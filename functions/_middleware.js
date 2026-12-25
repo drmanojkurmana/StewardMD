@@ -69,12 +69,36 @@ const AASA = {
   applinks: {
     apps: [],
     details: [
-      { appID: "5QY4LUKX23.in.stewardmd.app", paths: ["/", "/i/*", "/add/*"] },
-      { appIDs: ["5QY4LUKX23.in.stewardmd.app"],
-        components: [{ "?": { icujoin: "?*" }, comment: "ICU/Ward unit invite link" }] }
+      {
+        appIDs: ["5QY4LUKX23.in.stewardmd.app"],
+        components: [
+          { "/": "/i/*", comment: "Short invite links" },
+          { "/": "/add/*", comment: "Colleague add links" },
+          { "?": { icujoin: "?*" }, comment: "ICU/Ward unit invite link" },
+          { "/": "/", exclude: true, comment: "Root always opens marketing site in browser" }
+        ]
+      }
     ]
   }
 };
+
+// Self-unregistering kill-switch service worker served to browsers on stewardmd.in so any phone
+// with a previously cached app shell or old SW flushes caches, unregisters itself, and reloads to /.
+const SW_KILL_JS = [
+  "self.addEventListener('install', function () { self.skipWaiting(); });",
+  "self.addEventListener('activate', function (e) {",
+  "  e.waitUntil((async function () {",
+  "    try { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } catch (err) {}",
+  "    try { await self.registration.unregister(); } catch (err) {}",
+  "    try {",
+  "      var cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });",
+  "      for (var i = 0; i < cs.length; i++) {",
+  "        try { if (cs[i].navigate) await cs[i].navigate('/'); } catch (err) {}",
+  "      }",
+  "    } catch (err) {}",
+  "  })());",
+  "});"
+].join("\n");
 // Android App Links + credential association. sha256_cert_fingerprints lists EVERY signing cert that
 // ships the installed app: [0] = local DEBUG keystore (Pixel 9 adb builds), [1] = the Google Play
 // "App signing key" SHA-256 (Play Console → Test and release → Setup → App signing) — Play re-signs
@@ -95,10 +119,35 @@ export async function onRequest(context) {
 
   // App-association files — public, uncached-by-gate, application/json. Must resolve before the gate.
   if (url.pathname === "/.well-known/apple-app-site-association") {
-    return new Response(JSON.stringify(AASA), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } });
+    return new Response(JSON.stringify(AASA), { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } });
   }
   if (url.pathname === "/.well-known/assetlinks.json") {
-    return new Response(JSON.stringify(ASSETLINKS), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } });
+    return new Response(JSON.stringify(ASSETLINKS), { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } });
+  }
+  if (url.pathname === "/.well-known/security.txt") {
+    return new Response(
+      "Contact: mailto:support@stewardmd.in\nExpires: 2027-12-21T00:00:00.000Z\nPreferred-Languages: en\nCanonical: https://stewardmd.in/.well-known/security.txt\n",
+      { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } }
+    );
+  }
+  if (url.pathname.startsWith("/.well-known/")) {
+    return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+  }
+
+  // Kill-switch for any previously cached web-app service worker on phones/browsers.
+  // Clears all Cache Storage entries, unregisters itself, and navigates open tabs to /.
+  if (/^\/(sw|service-worker|wardsynq-sw|firebase-messaging-sw)\.js$/i.test(url.pathname)) {
+    return new Response(SW_KILL_JS, {
+      status: 200,
+      headers: {
+        "content-type": "application/javascript; charset=utf-8",
+        "cache-control": "no-store, no-cache, must-revalidate, max-age=0",
+        "pragma": "no-cache",
+        "expires": "0",
+        "service-worker-allowed": "/",
+        "clear-site-data": "\"cache\""
+      }
+    });
   }
 
   // Internal source / docs / native-project files must NEVER be publicly served — Pages serves the
@@ -225,6 +274,10 @@ export async function onRequest(context) {
   //     _rx_store.js never writes a patient field and functions/_rx_public.js decides what may be
   //     said), it is rate-limited per IP, it runs no script at all, and it is served noindex.
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin") ||
+      // /c/<slug> is the clinic's public page (functions/c/[slug].js): login-free by design, it shows
+      // only what the admin typed for that page. It must work on stewardmd.in and wardsynq.com alike;
+      // both are served by this same Pages project, so this one allow covers both hosts.
+      url.pathname.startsWith("/c/") ||
       url.pathname.startsWith("/vendor/") || url.pathname.startsWith("/followcare") ||
       url.pathname.startsWith("/pglog/v/") ||
       // /add/<StewardMD ID>: the colleague invite link (functions/add/[id].js). Opens the app through
@@ -286,7 +339,14 @@ export async function onRequest(context) {
       // literal text instead of an icon on every one of those pages.
       /^\/assets\/fonts\/[\w.-]+\.(woff2?|ttf|otf)$/i.test(url.pathname) ||
       url.pathname.startsWith("/atlas/")) {
-    return next();
+    const res = await next();
+    if (url.pathname.startsWith("/api/") && (res.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+      return new Response(JSON.stringify({ error: "not_found" }), {
+        status: 404,
+        headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
+    return res;
   }
 
   // Legal / support pages are PUBLIC even while the app is private — App Store & Play Store review
@@ -354,8 +414,11 @@ export async function onRequest(context) {
   if (marketing && marketing.ok) {
     const h = new Headers(marketing.headers);
     h.set("content-type", "text/html; charset=utf-8");
-    h.set("cache-control", "public, max-age=300");
+    h.set("cache-control", "no-store, no-cache, must-revalidate, max-age=0");
+    h.set("pragma", "no-cache");
+    h.set("expires", "0");
     h.set("x-robots-tag", isPreviewHost ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+    h.delete("access-control-allow-origin");
     return new Response(marketing.body, { status: 200, headers: h });
   }
   // Fallback only if the marketing page is somehow unavailable.

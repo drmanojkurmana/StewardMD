@@ -225,6 +225,37 @@
   function sliderPair(v) { return !!(v && v.pair && v.ar && v.pair.ar && Math.abs(v.ar / v.pair.ar - 1) <= 0.12); }
   function nextSpeed(r) { var i = SPEEDS.indexOf(r); return SPEEDS[(i + 1) % SPEEDS.length]; }
   function speedLabel(r) { return String(r).replace(/^0\./, ".") + "x"; }
+  /* assignRedrawSteps(steps, figs) -> { byStep: { <idx>: [fig] }, all: [fig] }: maps up to 6 redrawn figures to
+     distinct step(s) whose text best matches the figure title/caption/tags (at most 1 per step), favouring steps without an existing image. */
+  function assignRedrawSteps(steps, figs) {
+    var out = { byStep: {}, all: [] }, st = Array.isArray(steps) ? steps : [], fl = Array.isArray(figs) ? figs.slice(0, 6) : [];
+    if (!st.length || !fl.length) return out;
+    var used = {};
+    var stepWs = st.map(function (s) {
+      var ws = normText(plain((s && s.tx) || "") + " " + ((s && s.say) || "")).split(" "), m = {};
+      for (var i = 0; i < ws.length; i++) if (ws[i].length > 2) m[ws[i]] = 1;
+      return m;
+    });
+    function normText(s) { return str(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+    fl.forEach(function (f) {
+      if (!f) return;
+      var fws = normText((f.t || "") + " " + (f.tg ? f.tg.join(" ") : "")).split(" ");
+      var cws = f.c ? normText(f.c).split(" ") : [];
+      var bestI = -1, bestSc = -1;
+      for (var i = 0; i < st.length; i++) {
+        if (used[i]) continue;
+        var sc = (st[i] && st[i].vis && st[i].vis.kind === "image") ? 0 : 10;
+        for (var j = 0; j < fws.length; j++) if (fws[j].length > 2 && stepWs[i][fws[j]]) sc += 4;
+        for (var k = 0; k < cws.length; k++) if (cws[k].length > 3 && stepWs[i][cws[k]]) sc += 1;
+        if (sc > bestSc) { bestSc = sc; bestI = i; }
+      }
+      if (bestI < 0) return;
+      used[bestI] = 1;
+      out.byStep[bestI] = [f];
+      out.all.push(f);
+    });
+    return out;
+  }
   function xpFor(l) { return (l && l.steps ? l.steps.length : 0) * XP_STEP; }
   /* swipeDir(dx, dy) -> 1 (next), -1 (back) or 0: a clear horizontal swipe of 56 px or more. */
   function swipeDir(dx, dy) { return Math.abs(dx) >= 56 && Math.abs(dx) > 1.5 * Math.abs(dy) ? (dx < 0 ? 1 : -1) : 0; }
@@ -473,7 +504,7 @@
   var PURE = { mergeIx: mergeIx, SPEEDS: SPEEDS, XP_STEP: XP_STEP, LIM: LIM, IMG_RE: IMG_RE, plain: plain, words: words, boldHtml: boldHtml, boldTerms: boldTerms, visText: visText,
     flowLevels: flowLevels, checkVis: checkVis, checkStep: checkStep, checkLesson: checkLesson, nextSpeed: nextSpeed, speedLabel: speedLabel, xpFor: xpFor,
     swipeDir: swipeDir, pickQuiz: pickQuiz, QUIZ_FROM: QUIZ_FROM, lessonImages: lessonImages, lessonsFor: lessonsFor, subjectLessons: subjectLessons, groups: groups, moduleOf: moduleOf, isNew: isNew, imgUrl: imgUrl, lessonImgUrl: lessonImgUrl,
-    XP_HIT: XP_HIT, spotOk: spotOk, marksOk: marksOk, pairOk: pairOk, qcOk: qcOk, isTF: isTF, tidyLesson: tidyLesson, hitBox: hitBox, pages: pages, interactions: interactions, sliderPair: sliderPair, startPage: startPage, sayText: sayText, sayChunks: sayChunks, visSay: visSay, stepSay: stepSay, stepSentences: stepSentences, alignSay: alignSay, voiceScore: voiceScore, bestVoice: bestVoice };
+    XP_HIT: XP_HIT, spotOk: spotOk, marksOk: marksOk, pairOk: pairOk, qcOk: qcOk, isTF: isTF, tidyLesson: tidyLesson, hitBox: hitBox, pages: pages, interactions: interactions, sliderPair: sliderPair, startPage: startPage, sayText: sayText, sayChunks: sayChunks, visSay: visSay, stepSay: stepSay, stepSentences: stepSentences, alignSay: alignSay, voiceScore: voiceScore, bestVoice: bestVoice, assignRedrawSteps: assignRedrawSteps };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
 
   /* ================= app ================= */
@@ -790,7 +821,7 @@
   }
   // width and height from the image's shape reserve its box before it loads (no jump under the text).
   function imgTag(src, alt, ar) {
-    return '<img src="' + escH(imgSrc(src)) + '" alt="' + escH(alt) + '"' + (ar ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "") + ' loading="lazy" decoding="async" onerror="var C=window.PREP_BANK_CLIENT;C&&!(C.mediaFallback&&C.mediaFallback(this))&&C.resignImg&&C.resignImg(this)">';
+    return '<img src="' + escH(imgSrc(src)) + '" alt="' + escH(alt) + '"' + (ar ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "") + ' draggable="false" loading="lazy" decoding="async" onerror="var C=window.PREP_BANK_CLIENT;C&&!(C.mediaFallback&&C.mediaFallback(this))&&C.resignImg&&C.resignImg(this)">';
   }
   // The brand watermark (image-watermark.js) over a lesson figure, as on every other content image: inside PrepNucleus
   // that is the faint centre mark plus the PrepNucleus lockup in the corner (image-viewer.css). Drawn over the image,
@@ -1047,6 +1078,20 @@
     (sb.sections || []).forEach(function (x) { if (!sec && (x.modules || []).some(function (m) { return m.id === les.module; })) sec = x; });
     return { subject: tx(sb.name), section: sec ? tx(sec.name) : "" };
   }
+  function lessonRedrawPlan(les, key, mid) {
+    if (!host || !host.redrawFigsOn || !host.redrawFigsOn()) return { byStep: {}, all: [] };
+    var d = host.redrawLinksData && host.redrawLinksData();
+    if (!d || !d.figures) return { byStep: {}, all: [] };
+    var ids = (d.lessons && key && d.lessons[key]) || (d.modules && (d.modules[(les && les.module) || mid] || d.modules[mid])) || null;
+    if (!ids || !ids.length) return { byStep: {}, all: [] };
+    var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean).slice(0, 6);
+    return assignRedrawSteps(les && les.steps, figs);
+  }
+  function stepRedrawHtml(les, key, mid, p) {
+    var plan = lessonRedrawPlan(les, key, mid), figs = plan.byStep[p];
+    if (!figs || !figs.length || !host.redrawFigsHtml) return "";
+    return host.redrawFigsHtml(figs, "l-rzoom", "pn-rfig-lsn");
+  }
   function readerHtml() {
     var les = L.les, pg = pages(les), n = pg.length, p = pg[L.i], s = store(), step = typeof p === "number" ? les.steps[p] : null;
     var autoBtn = canSpeak() ? '<button type="button" class="pn-lsn-auto' + (s.lsp.au ? " on" : "") + '" data-act="l-auto" aria-pressed="' + !!s.lsp.au + '" aria-label="Auto-advance with narration">Auto</button>' : "";
@@ -1055,7 +1100,7 @@
     var IDS0 = G.PREP_IDS, lid0 = IDS0 ? IDS0.ofLesson(L.key) : null;
     var body = step ? '<article class="pn-lsn-step' + (isP ? " pn-pearl" : "") + anim + '" tabindex="-1" aria-roledescription="lesson step">' +
         (isP && L.i === 0 ? PEARL.headerHtml(les, lid0, crumbNames(les)) : "") +
-        '<p class="pn-lsn-tx" data-hl-key="' + escH("ls:" + L.key + ":" + p) + '">' + stepSentences(step.tx).map(function (t, k) { return '<span class="pn-sent" data-act="l-say" data-k="' + k + '">' + boldHtml(t) + "</span>"; }).join(" ") + "</p>" + visHtml(step.vis, p) + figChip(step) + (step.qc ? qcHtml(step.qc, p) : "") +
+        '<p class="pn-lsn-tx" data-hl-key="' + escH("ls:" + L.key + ":" + p) + '">' + stepSentences(step.tx).map(function (t, k) { return '<span class="pn-sent" data-act="l-say" data-k="' + k + '">' + boldHtml(t) + "</span>"; }).join(" ") + "</p>" + visHtml(step.vis, p) + figChip(step) + stepRedrawHtml(les, L.key, L.mid, p) + (step.qc ? qcHtml(step.qc, p) : "") +
         (isP && step.vis ? PEARL.attributionLink(step.vis) : "") +
         "</article>"
       : '<article class="pn-lsn-step pn-lsn-pg pn-pg-' + p + anim + '" tabindex="-1" aria-roledescription="lesson step">' + (p === "cards" ? cardsPage() : keysPage()) + "</article>";
@@ -1087,7 +1132,7 @@
   function zoomHtml() {
     var z = L.zoom;
     return '<div class="pn-zoom" role="dialog" aria-modal="true" aria-label="Image, enlarged" id="pnZoom"><div class="pn-zoom-top"><p>' + escH(z.caption) + '</p><button type="button" class="pn-ib" data-act="l-unzoom" aria-label="Close image">' + ic("close") + "</button></div>" +
-      '<div class="pn-zoom-sc"><button type="button" class="pn-zoom-b" data-act="l-zoom2" aria-pressed="false" aria-label="Enlarge further"><img src="' + escH(imgSrc(z.src)) + '" alt="' + escH(z.alt) + '" onerror="var C=window.PREP_BANK_CLIENT;C&&!(C.mediaFallback&&C.mediaFallback(this))&&C.resignImg&&C.resignImg(this)"></button></div><p class="pn-zoom-h">Pinch or tap to zoom, drag to look around</p></div>';
+      '<div class="pn-zoom-sc"><button type="button" class="pn-zoom-b" data-act="l-zoom2" aria-pressed="false" aria-label="Enlarge further"><img src="' + escH(imgSrc(z.src)) + '" alt="' + escH(z.alt) + '" draggable="false" onerror="var C=window.PREP_BANK_CLIENT;C&&!(C.mediaFallback&&C.mediaFallback(this))&&C.resignImg&&C.resignImg(this)"></button></div><p class="pn-zoom-h">Pinch or tap to zoom, drag to look around</p></div>';
   }
   function zoomOf(z) {
     var p = page(), v = typeof p === "number" && L.les.steps[p].vis;
@@ -1100,11 +1145,11 @@
     var r = host.root && host.root(); if (!r) return;
     host.paint(L.fin ? finishHtml() : readerHtml() + (L.zoom ? zoomHtml() : ""), focus || (L.fin ? ".pn-lsn-fin" : L.zoom ? "[data-act=l-unzoom]" : null));
     L.dir = 0;
-    if (!L.fin) { bindSwipe(r.querySelector("#pnLsn")); bindIx(r); if (!L.playing) primeVoice(); inlinePictures(r); }
+    if (!L.fin) { bindSwipe(r.querySelector("#pnLsn")); bindIx(r); if (!L.playing) primeVoice(); inlinePictures(r); if (host.wireRedrawImgs) host.wireRedrawImgs(r); }
     if (L.zoom) bindPinch(r.querySelector(".pn-zoom-sc"));
     // Finished: more pictures and animations on this topic from the shared Image Library bank (owner 2026-11-23).
     if (L.fin && G.SMD_IMGLIB && G.SMD_IMGLIB.strip) {
-      var fb = r.querySelector(".pn-body"), own = lessonImages(L.les).map(function (u) { return String(u).split("/").pop(); });
+      var fb = r.querySelector(".pn-body"), own = lessonImages(L.les).concat(lessonRedrawPlan(L.les, L.key, L.mid).all.map(function (f) { return f.s; })).map(function (u) { return String(u).split("/").pop(); });
       if (fb) G.SMD_IMGLIB.strip(fb, [L.les.title], { skip: function (s) { return own.indexOf(String(s).split("/").pop()) >= 0; } });
     }
   }
@@ -1340,7 +1385,9 @@
     L.view = view; L.loading = loading;
     var jump = L.jumpStep; L.jumpStep = null;   // a second tap while loading carries its own step
     host.push(loading);
-    lessonFile(key).then(function (les) {
+    var rfP = (host && host.redrawFigsOn && host.redrawFigsOn() && host.loadRedrawLinks) ? host.loadRedrawLinks().catch(function () { return null; }) : Promise.resolve(null);
+    Promise.all([lessonFile(key), rfP]).then(function (res) {
+      var les = res[0];
       if (host.stackTop() !== loading) return;   // left while loading
       var s = store(), p = s.ls[key];
       L.les = les; L.i = startPage(les, jump, !fromStart && p && !p.done && p.i < pages(les).length ? p.i : 0); L.dir = 0;
@@ -1375,6 +1422,11 @@
       if (zz && PV && typeof PV.open === "function") { try { PV.open({ src: imgSrc(zz.src), alt: zz.alt, caption: zz.caption, from: b }); return; } catch (e) {} }
       L.zoom = zz; if (L.zoom) { L.zret = b.getAttribute("data-z") ? '[data-act=l-zoom][data-z="' + b.getAttribute("data-z") + '"]' : "[data-act=l-zoom]"; draw(); } return; }
     if (a === "l-fig") return figOpen(b);
+    if (a === "l-rzoom") {
+      if (host && host.openRedrawZoom && host.openRedrawZoom(b)) return;
+      if (G.PREP_VIEWER && G.PREP_VIEWER.open) G.PREP_VIEWER.open({ src: b.getAttribute("data-u"), alt: b.getAttribute("data-cap"), caption: b.getAttribute("data-cap"), from: b });
+      return;
+    }
     if (a === "fig-open") { if (G.SMD_FIG) G.SMD_FIG.openFig(b.getAttribute("data-f"), b.getAttribute("data-q"), b); return; }
     if (a === "l-show" || a === "l-qc" || a === "l-marks" || a === "l-mark" || a === "l-flip" || a === "l-cmp") return ixAct(a, b);
     if (a === "l-zoom2") {

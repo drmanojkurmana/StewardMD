@@ -13,7 +13,7 @@
  */
 (function () {
   "use strict";
-  if (window.SMD_RX) return;
+  if (window.SMD_RX && !window.SMD_RX.__lazyBoot) return;
   function rxIco(n){ return (window.ICONS && ICONS.get) ? ICONS.get(n, "rx-ico") : ""; }
 
   function uid() { try { return (window.SMD_ACCOUNT && SMD_ACCOUNT.uid && SMD_ACCOUNT.uid()) || "guest"; } catch (e) { return "guest"; } }
@@ -92,7 +92,7 @@
       ".rx-pt-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6px;width:100%;box-sizing:border-box}.rx-pt-grid input{min-width:0;width:100%;box-sizing:border-box}" +
       ".rx-in{border:1px solid var(--hbd,#e2e8f0);border-radius:10px;padding:8.5px 11px;font:400 13px var(--hfont,system-ui);background:var(--hpanel,#fff);color:var(--hink,#0f172a);transition:border-color .15s,box-shadow .15s;box-sizing:border-box;width:100%}" +
       ".rx-in::placeholder{color:var(--hmut,#94a3b8)}" +
-      ".rx-in:focus{outline:none;border-color:var(--teal,#0e6e63);box-shadow:0 0 0 3px color-mix(in srgb, var(--teal,#0e6e63) 18%, transparent)}" +
+      ".rx-in:focus{outline:none;border-color:color-mix(in srgb, var(--hink,#0f172a) 32%, var(--hbd,#e2e8f0));box-shadow:none}" +
       ".rx-sec-head{display:flex;align-items:center;gap:8px;margin:14px 0 8px}.rx-symbol{font:800 22px var(--hfont,system-ui);color:#0e6e63;line-height:1}.rx-sec-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b}" +
       ".rx-line{border:1px solid var(--hbd,#e2e8f0);border-radius:12px;padding:10px 11px;margin:10px 0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.03);transition:border-color .15s,box-shadow .15s;box-sizing:border-box;width:100%!important;overflow:hidden}" +
       ".rx-line:focus-within{border-color:#cbd5e1;box-shadow:0 3px 10px rgba(0,0,0,.05)}.rx-line.unv{border-color:#f59e0b;background:#fffdfa}.rx-line.adv{background:#f8fafc}" +
@@ -898,11 +898,11 @@
     var P = rxPlugins();
     if (P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
       P.Filesystem.writeFile({ path: "stewardmd-prescription.html", data: html, directory: "CACHE", encoding: "utf8" })
-        .then(function (res) { return P.Share.share({ title: "StewardMD Prescription", url: res.uri, dialogTitle: "Print or share prescription" }); })
-        .catch(function () { try { if (P.Share && P.Share.share) P.Share.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); } catch (e) {} });
+        .then(function (res) { rxHaptic("light"); return P.Share.share({ title: "StewardMD Prescription", url: res.uri, dialogTitle: "Print or share prescription" }); })
+        .catch(function () { try { if (P.Share && P.Share.share) { rxHaptic("light"); P.Share.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); } } catch (e) {} });
       return true;
     }
-    try { if (navigator.share) { navigator.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); return true; } } catch (e) {}
+    try { if (navigator.share) { rxHaptic("light"); navigator.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); return true; } } catch (e) {}
     return false;
   }
   function doRxPrint(topic, regNo) {
@@ -1007,13 +1007,13 @@
     }).join("");
     return '<div class="' + cls + '" data-i="' + i + '">' +
       '<div class="r1"><input class="rx-in rx-drug" data-f="drug" value="' + esc(l.drug) + '" placeholder="Drug (generic)">' +
-      '<input class="rx-in rx-brand" data-f="brand" value="' + esc(l.brand || "") + '" placeholder="Brand — tap for brands + prices"><button class="rx-del" title="Remove">'+rxIco("close")+'</button></div>' +
+      '<input class="rx-in rx-brand" data-f="brand" value="' + esc(l.brand || "") + '" placeholder="Brand: tap for brands + prices"><button class="rx-del" title="Remove">'+rxIco("close")+'</button></div>' +
       '<div class="r2"><input class="rx-in rx-dose" data-f="dose" value="' + esc(l.dose || "") + '" placeholder="Dose">' +
       '<input class="rx-in rx-freq" data-f="freq" value="' + esc(l.freq || "") + '" placeholder="Freq">' +
       '<input class="rx-in rx-dur" data-f="duration" value="' + esc(l.duration || "") + '" placeholder="Duration"></div>' +
       '<div class="rx-freq-pills">' + pills + '</div>' +
       timingHtml +
-      (l.unverified ? '<div class="rx-flag">'+rxIco("warn")+' Not from the Drug Index — confirm this dose before signing</div>' : "") +
+      (l.unverified ? '<div class="rx-flag">'+rxIco("warn")+' Not from the Drug Index: confirm this dose before signing</div>' : "") +
       '</div>';
   }
 
@@ -1391,9 +1391,9 @@
       counseling: "Take 1 hour before or 2 hours after meals (or with light food if stomach upset occurs). Complete the full 3–5 day course.",
       timingBadge: "1h Before / 2h After Food",
       interactions: [
-        { withTags: ["qt_prolonging", "ondansetron", "ciprofloxacin", "amiodarone"], sev: "major", text: "Additive QT prolongation risk — monitor cardiac rhythm and electrolytes." },
-        { withTags: ["antacids"], sev: "moderate", text: "Aluminum/magnesium antacids reduce peak absorption — separate doses by 2 hours." },
-        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect — monitor INR." }
+        { withTags: ["qt_prolonging", "ondansetron", "ciprofloxacin", "amiodarone"], sev: "major", text: "Additive QT prolongation risk: monitor cardiac rhythm and electrolytes." },
+        { withTags: ["antacids"], sev: "moderate", text: "Aluminum/magnesium antacids reduce peak absorption: separate doses by 2 hours." },
+        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect: monitor INR." }
       ]
     },
     "amoxicillin + clavulanic acid": {
@@ -1406,7 +1406,7 @@
       timingBadge: "Start of Meals / With Food",
       interactions: [
         { withTags: ["allopurinol"], sev: "moderate", text: "Increased risk of drug-induced skin rash." },
-        { withTags: ["methotrexate"], sev: "major", text: "Reduces renal methotrexate clearance — risk of methotrexate toxicity." },
+        { withTags: ["methotrexate"], sev: "major", text: "Reduces renal methotrexate clearance: risk of methotrexate toxicity." },
         { withTags: ["warfarin"], sev: "moderate", text: "May prolong prothrombin time / INR." }
       ]
     },
@@ -1480,7 +1480,7 @@
       cls: "Fluoroquinolone Antibiotic",
       tags: ["fluoroquinolone", "antibiotic", "qt_prolonging"],
       sideEffects: ["Nausea, mild diarrhea, insomnia, lightheadedness"],
-      redFlags: ["Tendon pain, swelling or tenderness (especially Achilles tendon) — stop and rest immediately", "Palpitations / irregular heart rhythm", "Burning or tingling nerve pain"],
+      redFlags: ["Tendon pain, swelling or tenderness (especially Achilles tendon): stop and rest immediately", "Palpitations / irregular heart rhythm", "Burning or tingling nerve pain"],
       counseling: "Drink plenty of water. Do NOT take with milk, dairy, antacids, or iron within 2 hours. Protect skin from direct sunlight.",
       timingBadge: "With Water · Avoid Dairy",
       interactions: [
@@ -1525,7 +1525,7 @@
       timingBadge: "With Water · Stay Upright 30m",
       interactions: [
         { withTags: ["antacids", "iron", "calcium"], sev: "moderate", text: "Divalent cations chelate doxycycline and severely impair absorption." },
-        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect — monitor INR." }
+        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect: monitor INR." }
       ]
     },
     "aspirin": {
@@ -1537,7 +1537,7 @@
       counseling: "Take with or immediately after meals. Avoid in children/teens with fever/flu due to Reye’s syndrome risk.",
       timingBadge: "With or After Food",
       interactions: [
-        { withTags: ["anticoagulant", "warfarin", "clopidogrel"], sev: "major", text: "Substantial bleeding risk — co-prescribe gastroprotection if indicated." },
+        { withTags: ["anticoagulant", "warfarin", "clopidogrel"], sev: "major", text: "Substantial bleeding risk: co-prescribe gastroprotection if indicated." },
         { withTags: ["nsaid", "ibuprofen"], sev: "major", text: "Ibuprofen interferes with irreversible aspirin antiplatelet effect." }
       ]
     },
@@ -1572,7 +1572,7 @@
       cls: "ACE Inhibitor",
       tags: ["acei", "antihypertensive"],
       sideEffects: ["Persistent dry cough, mild dizziness upon standing"],
-      redFlags: ["Facial, lip, or tongue swelling (angioedema) — seek emergency care", "Severe lightheadedness, decreased urination"],
+      redFlags: ["Facial, lip, or tongue swelling (angioedema): seek emergency care", "Severe lightheadedness, decreased urination"],
       counseling: "Take once daily at the same time every day. Avoid potassium supplements unless advised by physician.",
       timingBadge: "Morning · Same Time Daily",
       interactions: [
@@ -1625,7 +1625,7 @@
       counseling: "May be taken with or without food. Complete the full course as prescribed.",
       timingBadge: "With or Without Food",
       interactions: [
-        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect — monitor INR." }
+        { withTags: ["warfarin"], sev: "moderate", text: "May enhance anticoagulant effect: monitor INR." }
       ]
     },
     "metronidazole": {
@@ -1638,7 +1638,7 @@
       timingBadge: "With Food · Avoid Alcohol",
       interactions: [
         { withTags: ["alcohol"], sev: "critical", text: "Disulfiram-like reaction with severe vomiting, tachycardia and flushing." },
-        { withTags: ["warfarin"], sev: "major", text: "Potentiates warfarin effect via CYP2C9 inhibition — monitor INR." }
+        { withTags: ["warfarin"], sev: "major", text: "Potentiates warfarin effect via CYP2C9 inhibition: monitor INR." }
       ]
     },
     "metformin": {
@@ -1663,7 +1663,7 @@
       counseling: "Take once daily at the same time each day. Elevate feet if mild ankle swelling occurs.",
       timingBadge: "Once Daily (Morning)",
       interactions: [
-        { withTags: ["simvastatin"], sev: "moderate", text: "Increases simvastatin levels — do not exceed simvastatin 20mg daily." }
+        { withTags: ["simvastatin"], sev: "moderate", text: "Increases simvastatin levels: do not exceed simvastatin 20mg daily." }
       ]
     },
     "telmisartan": {
@@ -1789,7 +1789,7 @@
             outFindings.push({
               sev: "critical",
               type: "allergy",
-              txt: "Documented Allergy — patient has reported reaction to “" + a + "”; " + (m.drug || m.brand) + " is prescribed"
+              txt: "Documented Allergy: patient has reported reaction to “" + a + "”; " + (m.drug || m.brand) + " is prescribed"
             });
           }
         });
@@ -1884,7 +1884,7 @@
       outFindings.push({
         sev: "critical",
         type: "high_risk",
-        txt: "CRITICAL: High-Risk 'Triple Whammy' — Concurrent NSAID (" + nsaidNames.join("/") + ") + Diuretic (" + diureticNames.join("/") + ") + ACEi/ARB (" + aceiArbNames.join("/") + ") severely impairs renal hemodynamics, precipitating Acute Kidney Injury (AKI)."
+        txt: "CRITICAL: High-Risk 'Triple Whammy'; Concurrent NSAID (" + nsaidNames.join("/") + ") + Diuretic (" + diureticNames.join("/") + ") + ACEi/ARB (" + aceiArbNames.join("/") + ") severely impairs renal hemodynamics, precipitating Acute Kidney Injury (AKI)."
       });
     }
 
@@ -1893,7 +1893,7 @@
       outFindings.push({
         sev: "major",
         type: "duplicate",
-        txt: "Duplicate NSAID therapy: " + nsaidNames.join(" + ") + " — concurrent NSAIDs increase gastrointestinal ulceration and hemorrhage risk without added analgesia."
+        txt: "Duplicate NSAID therapy: " + nsaidNames.join(" + ") + ": concurrent NSAIDs increase gastrointestinal ulceration and hemorrhage risk without added analgesia."
       });
     }
 
@@ -1902,7 +1902,7 @@
       outFindings.push({
         sev: "moderate",
         type: "duplicate",
-        txt: "Duplicate PPI therapy: " + ppiNames.join(" + ") + " — redundant acid suppression."
+        txt: "Duplicate PPI therapy: " + ppiNames.join(" + ") + ": redundant acid suppression."
       });
     }
 
@@ -1914,7 +1914,7 @@
             outFindings.push({
               sev: sev,
               type: "ddi",
-              txt: (f.drugs || []).join(" + ") + ": " + (f.effect || f.mechanism || "interaction") + (f.action ? " — " + f.action : "")
+              txt: (f.drugs || []).join(" + ") + ": " + (f.effect || f.mechanism || "interaction") + (f.action ? ": " + f.action : "")
             });
           });
         });
@@ -2202,7 +2202,7 @@
         var brands = ((c && c.brands) || []).filter(function (b) { return b.mrp != null && !b.discontinued; });
         if (!brands.length) { hint.textContent = ""; return; }
         var cheap = brands[0], costly = brands[brands.length - 1];
-        var txt = "₹ lowest brand: " + cheap.brand + " ₹" + cheap.mrp + (costly && costly.mrp > cheap.mrp ? " (vs ₹" + costly.mrp + " — same molecule)" : "") + " · tap the brand field to switch";
+        var txt = "₹ lowest brand: " + cheap.brand + " ₹" + cheap.mrp + (costly && costly.mrp > cheap.mrp ? " (vs ₹" + costly.mrp + ": same molecule)" : "") + " · tap the brand field to switch";
         hint.textContent = txt;
       });
     }).catch(function () { hint.textContent = ""; });
@@ -2333,7 +2333,9 @@
       var b = ensureBox();
       var lineObj = { drug: drug, brand: brand, dose: dose, freq: freq, duration: duration };
 
-      SMD_RXCHOICE_UI.resolveLine(lineObj).then(function (res) {
+      /* show(res) paints one resolution. onStrengthPick re-resolves at the strength the doctor
+       * tapped (the core never guesses an unstated strength) and paints that instead. */
+      function show(res) {
         if (!res) { if (b) b.innerHTML = ""; return; }
         var curDrug = String((drugIn && drugIn.value) || "").trim();
         var curBrand = String((brandIn && brandIn.value) || "").trim();
@@ -2353,7 +2355,7 @@
           var lineKey = drug || ("line" + (line.getAttribute("data-i") || "0"));
           sheet._rxChoice[lineKey] = opt;
 
-          SMD_RXCHOICE_UI.renderInlineTray(b, res, opt.brand, onPick);
+          SMD_RXCHOICE_UI.renderInlineTray(b, res, opt.brand, onPick, onStrengthPick);
 
           syncRxChoiceState();
           var lineIdx = 0;
@@ -2370,7 +2372,7 @@
           } catch (e) {}
         }
 
-        SMD_RXCHOICE_UI.renderInlineTray(b, res, curBrand, onPick);
+        SMD_RXCHOICE_UI.renderInlineTray(b, res, curBrand, onPick, onStrengthPick);
 
         if (!sheet._rxChoice) sheet._rxChoice = {};
         var lineKey = drug || ("line" + (line.getAttribute("data-i") || "0"));
@@ -2387,7 +2389,19 @@
         if (!sheet._rxChoice._allSelected[lineIdx]) {
           sheet._rxChoice._allSelected[lineIdx] = "prescribed";
         }
-      }).catch(function () {
+      }
+
+      function onStrengthPick(key) {
+        SMD_RXCHOICE_UI.resolveLine(lineObj, { strengthKey: key }).then(function (res2) {
+          if (!res2) { if (b) b.innerHTML = ""; return; }
+          var curDrug2 = String((drugIn && drugIn.value) || "").trim();
+          var curBrand2 = String((brandIn && brandIn.value) || "").trim();
+          if (curDrug2 !== drug || curBrand2 !== brand) return;
+          show(res2);
+        }).catch(function () { if (b) b.innerHTML = ""; });
+      }
+
+      SMD_RXCHOICE_UI.resolveLine(lineObj).then(function (res) { show(res); }).catch(function () {
         if (b) b.innerHTML = "";
       });
     }
@@ -2471,7 +2485,7 @@
         '</div>' +
       '</div>' +
       '<div class="rx-scroll-body" id="rxScrollBody">' +
-        '<div class="rx-disc">Draft prescription — verify every drug, dose, route and interaction against the patient and local protocol. The prescriber is responsible for what they sign.</div>' +
+        '<div class="rx-disc">Draft prescription: verify every drug, dose, route and interaction against the patient and local protocol. The prescriber is responsible for what they sign.</div>' +
         '<div class="rx-clinic-slot" id="rxClinicSlot">' + clinicSummaryHTML() + '</div>' +
         '<div class="rx-pt-card">' +
           '<div class="rx-pt-card-title">Patient &amp; Clinical Summary</div>' +
@@ -2698,7 +2712,7 @@
     if (sheet) sheet._waPhone = (ctx && (ctx.phone || ctx.patientPhone)) || "";
     try {
       if (typeof smdLazy === "function") {
-        smdLazy('/interaction-rules.js?v=ddisync20261002').then(function () {
+        smdLazy('/interaction-rules.js?v=ddisync20261002-dsh1').then(function () {
           try { refreshSafety(); } catch (e) {}
         });
       }
@@ -2769,11 +2783,11 @@
     ov.addEventListener("click", function(e){ if(e.target===ov) ov.remove(); });
     MEDAPI.composition(drug, "price", "all", 40, 0).then(function(d){
       var list=ov.querySelector(".rx-bp-list"), arr=(d&&d.brands)||[];
-      if(!arr.length){ list.innerHTML='<div class="rx-ac-empty">No brands found — try the exact molecule name.</div>'; return; }
+      if(!arr.length){ list.innerHTML='<div class="rx-ac-empty">No brands found: try the exact molecule name.</div>'; return; }
       list.innerHTML=arr.map(function(b,i){ var meta=[b.manufacturer,b.form].filter(Boolean).join(" · ");
         return '<button class="rx-bp-it" data-i="'+i+'"><span class="rx-bp-nm">'+esc(b.brand)+(b.discontinued?' <em>(discontinued)</em>':'')+'</span>'+(meta?'<span class="rx-bp-mf">'+esc(meta)+'</span>':'')+'<span class="rx-bp-pr">'+(b.mrp!=null?'₹'+b.mrp:'')+'</span></button>'; }).join("");
       Array.prototype.forEach.call(list.querySelectorAll(".rx-bp-it"), function(btn){ btn.addEventListener("click", function(){ var b=arr[+btn.getAttribute("data-i")]; if(brandIn) brandIn.value=b.brand; ov.remove(); }); });
-    }).catch(function(){ var l=ov.querySelector(".rx-bp-list"); if(l) l.innerHTML='<div class="rx-ac-empty">Couldn’t load brands — check connection.</div>'; });
+    }).catch(function(){ var l=ov.querySelector(".rx-bp-list"); if(l) l.innerHTML='<div class="rx-ac-empty">Couldn’t load brands: check connection.</div>'; });
   }
   // ---- Signature: draw or upload, optional save & reuse on this device ----
   function signKey(){ return "smd_rx_sign_" + uid(); }
@@ -2903,6 +2917,7 @@
             return { uri: "" };
           })
           .then(function (res) {
+            rxHaptic("light");
             return P.Share.share({ title: "Prescription", url: (res && res.uri) || "", dialogTitle: "Save or share prescription" });
           })
           .catch(function () { rxToast("Export failed"); });
@@ -3176,7 +3191,7 @@
 
   // openVerify is deliberately NOT gated on canPrescribe(): checking someone else's prescription is
   // not prescribing, and the pharmacist doing it may not be a prescriber at all.
-  window.SMD_RX = { open: open, openVerify: openVerify, canPrescribe: canPrescribe, verifiedInfo: verifiedInfo, _getNmc: getNmc, _setNmc: setNmc, getClinic: getClinic, _parseVoiceRx: parseVoiceRx, _analyzeRegimenSafety: analyzeRegimenSafety, _getDrugTimingBadge: getDrugTimingBadge, _rxDoc: rxDoc };
+  window.SMD_RX = { open: open, openVerify: openVerify, canPrescribe: canPrescribe, verifiedInfo: verifiedInfo, _getNmc: getNmc, _setNmc: setNmc, getClinic: getClinic, getSign: getSign, _templates: rxTemplates, _verifiedSync: function () { return !!(_vcache && _vcache.verified && !_vcache.trainee); }, _regNoSync: function () { return (_vcache && _vcache.verified && !_vcache.trainee && _vcache.regNo) || ""; }, _parseVoiceRx: parseVoiceRx, _analyzeRegimenSafety: analyzeRegimenSafety, _getDrugTimingBadge: getDrugTimingBadge, _rxDoc: rxDoc };
 
   /* Prime the verification cache at boot.
    * canPrescribe() is a SYNCHRONOUS read of _vcache, but ONLY verifiedInfo() fills it — and that

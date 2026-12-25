@@ -259,6 +259,7 @@
     if (!text) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
+        try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {}
         if (p2().flashNotice) p2().flashNotice(container, msg || "Copied to clipboard.", "info");
       }).catch(function () {
         fallbackCopy(text, container, msg);
@@ -276,7 +277,7 @@
     document.body.appendChild(ta);
     ta.select();
     try {
-      document.execCommand("copy");
+      if (document.execCommand("copy")) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }
       if (p2().flashNotice) p2().flashNotice(container, msg || "Copied to clipboard.", "info");
     } catch (e) {}
     document.body.removeChild(ta);
@@ -312,6 +313,7 @@
       topicNote: "",
       topicAppliedStamp: "",
       planSavedFromDisk: false,
+      ssUsingExamples: true,
 
       /* IEC form state */
       iecOpen: false,
@@ -473,7 +475,30 @@
         });
       }
     } catch (e) {
-      return null;
+      var msg = String((e && e.message) || "").replace(/^research:\s*/i, "");
+      var hint = "";
+      var dropNum = Number(inp.dropout);
+      if (/dropout/i.test(msg)) {
+        hint = (isFinite(dropNum) && dropNum > 1 && dropNum <= 100)
+          ? "Enter loss to follow-up as a decimal between 0 and 0.99 (for example, " + (dropNum / 100).toFixed(2) + " for " + dropNum + "%, not " + dropNum + ")."
+          : "Enter loss to follow-up as a decimal from 0 to 0.99 (for example, 0.10 for 10%).";
+      } else if (/\b(p|p1|p2|p0|prevalence|sensitivity|specificity|power|alpha)\b/i.test(msg)) {
+        var mField = msg.match(/\b(p1|p2|p0|prevalence|sensitivity|specificity|power|alpha|p)\b/i);
+        var fKey = mField ? mField[1] : "";
+        var fVal = fKey ? Number(inp[fKey]) : NaN;
+        if (isFinite(fVal) && fVal > 1 && fVal <= 100) {
+          hint = "Enter " + fKey + " as a decimal between 0.01 and 0.99 (for example, " + (fVal / 100).toFixed(2) + " for " + fVal + "%, not " + fVal + ").";
+        } else {
+          hint = "Check your inputs: " + msg + ". Enter proportions and percentages as decimals between 0 and 1 (for example, 0.30 for 30%).";
+        }
+      } else if (/proportions must not be equal/i.test(msg)) {
+        hint = "Group 1 (p1) and Group 2 (p2) must be different so there is a difference to detect.";
+      } else if (msg) {
+        hint = "Check your numbers: " + msg + ".";
+      } else {
+        hint = "Check the sample size numbers you entered.";
+      }
+      return { ok: false, warnings: [hint] };
     }
     return null;
   }
@@ -640,7 +665,15 @@
     s.textContent = [
       "#researchMD .rmd-plan-screen .rmd-btn, #researchMD .rmd-plan-screen label.rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-plan-screen input[type=text], #researchMD .rmd-plan-screen input[type=number], #researchMD .rmd-plan-screen input[type=date], #researchMD .rmd-plan-screen select, #researchMD .rmd-plan-screen textarea { min-height: 44px; }",
-      "#researchMD .rmd-plan-screen input[type=date] { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }"
+      "#researchMD .rmd-plan-screen input[type=date] { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
+      "#researchMD .rmd-plan-topbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-card, 16px); padding: 10px 14px; }",
+      "#researchMD .rmd-plan-topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }",
+      "#researchMD .rmd-plan-topbar-title { font: 700 15px/1.25 var(--rmd-f); color: var(--rmd-ink); margin: 0; }",
+      "#researchMD .rmd-plan-save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; height: 44px; padding: 0 14px; white-space: nowrap; }",
+      "#researchMD .rmd-plan-warn-row { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 8px 0; padding: 8px 10px; }",
+      "#researchMD .rmd-plan-warn-row details { flex: 1 1 170px; min-width: 0; font-size: 12.5px; line-height: 1.35; }",
+      "#researchMD .rmd-plan-warn-row summary { cursor: pointer; font-weight: 600; color: var(--rmd-ink); }",
+      "#researchMD .rmd-plan-warn-row details p { margin: 4px 0 0; color: var(--rmd-mut); }"
     ].join("\n");
     D.head.appendChild(s);
   }
@@ -682,6 +715,61 @@
     ].join("\n") + "\n";
   }
 
+  function sampleSizeResultHtml(inp) {
+    var h = [];
+    if (st.ssResult && st.ssResult.ok === false) {
+      h.push('    <div class="rmd-banner rmd-banner-warn" style="margin-top:8px;">');
+      h.push('      <p style="margin:0;">' + esc((st.ssResult.warnings || []).join(" ")) + '</p>');
+      h.push('    </div>');
+    } else if (st.ssResult) {
+      var r = st.ssResult;
+      var hasDrop = ssHasDropout();
+      var dropPct = Math.round((Number(inp.dropout) || 0) * 100);
+      h.push('    <div class="rmd-data-box" style="margin-top:8px;">');
+      if (st.ssUsingExamples) {
+        h.push('      <div class="rmd-banner rmd-banner-warn" role="status" data-rmd-ss-example-note="1" style="margin:0 0 8px;">Using example starting values (not your study data). Replace and confirm each number before copying into your synopsis.</div>');
+      }
+      h.push('      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
+      if (r.cases != null) {
+        h.push('        <div><strong style="font-size:16px;">' + r.cases + ' cases</strong> <span class="rmd-mut">and ' + r.controls + ' controls (' + r.total + ' total)</span></div>');
+      } else if (r.events != null) {
+        h.push('        <div><strong style="font-size:16px;">' + r.events + ' events</strong> <span class="rmd-mut">(' + r.total + ' patients total)</span></div>');
+      } else if (typeof r.nPerGroup === "number") {
+        h.push('        <div><strong style="font-size:16px;">' + r.nPerGroup + ' per group</strong> <span class="rmd-mut">(' + r.total + ' total)</span></div>');
+        if (hasDrop && typeof r.withDropout === "number") {
+          h.push('        <div><span class="rmd-mut">With ' + dropPct + '% loss to follow-up:</span> <strong>' + r.withDropout + ' per group</strong> <span class="rmd-mut">(' + r.totalWithDropout + ' total)</span></div>');
+        }
+      } else {
+        h.push('        <div><strong style="font-size:16px;">' + r.n + ' total</strong></div>');
+        if (hasDrop && typeof r.withDropout === "number") {
+          h.push('        <div><span class="rmd-mut">With ' + dropPct + '% loss to follow-up:</span> <strong>' + r.withDropout + ' total</strong></div>');
+        }
+      }
+      h.push('      </div>');
+      if (r.nSens != null && r.nSpec != null) {
+        h.push('      <div style="font-size:12.5px;color:var(--rmd-mut);margin-top:4px;">Sensitivity sample: ' + r.nSens + ' | Specificity sample: ' + r.nSpec + '</div>');
+      }
+      if (r.method) {
+        h.push('      <div style="font-size:12.5px;color:var(--rmd-mut);margin-top:4px;">Method: ' + esc(r.method) + '</div>');
+      }
+      if (r.continuityCorrected && typeof r.continuityCorrected.nPerGroup === "number") {
+        var cc = r.continuityCorrected;
+        h.push('      <div style="font-size:12.5px;color:var(--rmd-mut);margin-top:4px;">');
+        h.push('        Continuity-corrected: ' + cc.nPerGroup + ' per group (' + cc.total + ' total' + (hasDrop && typeof cc.totalWithDropout === "number" ? '; ' + cc.totalWithDropout + ' with dropout' : '') + ')');
+        h.push('      </div>');
+      }
+      h.push('      <div class="rmd-quote-block" style="margin-top:10px;">');
+      h.push('        <div class="rmd-quote-tag">Synopsis paragraph</div>');
+      h.push('        <blockquote id="rmd_ss_paragraph">' + esc(r.paragraph) + '</blockquote>');
+      h.push('      </div>');
+      h.push('      <div style="display:flex;justify-content:flex-end;margin-top:8px;">');
+      h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="ss-copy">Copy paragraph</button>');
+      h.push('      </div>');
+      h.push('    </div>');
+    }
+    return h.join("\n");
+  }
+
   function render(container) {
     injectCss();
     var store = SMD.store;
@@ -697,7 +785,12 @@
       st = defaultPlanState();
       st.projectId = proj.id;
       st.planSavedFromDisk = loadSaved(proj.id);
-      if (!st.planSavedFromDisk) st.aim = defaultAimForProject(proj);
+      if (st.planSavedFromDisk) {
+        st.ssUsingExamples = false;
+      } else {
+        st.aim = defaultAimForProject(proj);
+        st.ssUsingExamples = true;
+      }
       maybeApplyTopicPrefill(proj.id);
     }
     maybeApplyTopicPrefill(proj.id);
@@ -711,15 +804,13 @@
     var h = [];
     h.push('<div class="rmd-p2-screen rmd-plan-screen">');
 
-    // Header
-    h.push('  <div class="rmd-screen-header">');
-    h.push('    <div>');
-    h.push('      <h2 class="rmd-screen-title">Plan my study</h2>');
-    h.push('      <p class="rmd-screen-subtitle">Sample size, ethics committee application, consent form, and trial registry.</p>');
+    // Compact symmetrical action row (no duplicate step heading/subtitle)
+    h.push('  <div class="rmd-plan-topbar">');
+    h.push('    <div class="rmd-plan-topbar-left">');
+    h.push('      <span class="rmd-plan-topbar-title">Sample size &amp; study setup</span>');
+    h.push('      <span class="rmd-badge rmd-badge-pill" style="font-weight:600;">0 MaiK tokens</span>');
     h.push('    </div>');
-    h.push('    <div>');
-    h.push('      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="plan-save">Save plan</button>');
-    h.push('    </div>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-plan-save-btn" data-rmd="plan-save" aria-label="Save plan">' + (SMD.icon ? SMD.icon("save", 16) : '') + '<span>Save</span></button>');
     h.push('  </div>');
 
     if (st.topicNote) {
@@ -730,10 +821,13 @@
 
     // CARD 1: Sample size
     h.push('  <div class="rmd-card" id="rmdCardSampleSize">');
-    h.push('    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
-    h.push('      <h3 class="rmd-card-heading">Sample size (how many patients you need)</h3>');
-    h.push('      <span class="rmd-badge rmd-badge-pill" style="font-weight:600;">0 MaiK tokens</span>');
-    h.push('    </div>');
+    h.push('    <h3 class="rmd-card-heading" style="margin:0 0 8px;">Sample size</h3>');
+    if (st.ssUsingExamples) {
+      h.push('    <div class="rmd-banner rmd-banner-warn rmd-plan-warn-row" role="status" id="rmdSsExampleBanner" data-rmd-ss-example-banner="1">');
+      h.push('      <details><summary>Example starting values shown (tap to read)</summary><p>Not your study data. Replace and confirm every number using a similar published study or your pilot before saving.</p></details>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="ss-confirm-examples" style="min-height:44px;white-space:nowrap;">Confirm values</button>');
+      h.push('    </div>');
+    }
 
     // Study aim picker
     h.push('    <div class="rmd-field">');
@@ -751,11 +845,11 @@
     h.push('    <div class="rmd-form-row">');
     if (st.aim === "two_proportions") {
       h.push('      <div class="rmd-field">');
-      h.push('        <label for="rmd_ss_p1">Group 1 proportion (p1) (e.g. 0.30 for 30%)</label>');
+      h.push('        <label for="rmd_ss_p1">Group 1 proportion (p1) (example: 0.30 for 30% - confirm)</label>');
       h.push('        <input type="number" id="rmd_ss_p1" step="0.01" min="0.001" max="0.999" value="' + esc(inp.p1) + '">');
       h.push('      </div>');
       h.push('      <div class="rmd-field">');
-      h.push('        <label for="rmd_ss_p2">Group 2 proportion (p2) (e.g. 0.15 for 15%)</label>');
+      h.push('        <label for="rmd_ss_p2">Group 2 proportion (p2) (example: 0.15 for 15% - confirm)</label>');
       h.push('        <input type="number" id="rmd_ss_p2" step="0.01" min="0.001" max="0.999" value="' + esc(inp.p2) + '">');
       h.push('      </div>');
     } else if (st.aim === "two_means") {
@@ -830,7 +924,7 @@
       h.push('        <input type="number" id="rmd_ss_spec" step="0.01" min="0.01" max="0.99" value="' + esc(inp.specificity) + '">');
       h.push('      </div>');
       h.push('      <div class="rmd-field">');
-      h.push('        <label for="rmd_ss_prev">Expected disease prevalence (e.g. 0.30 for 30%)</label>');
+      h.push('        <label for="rmd_ss_prev">Expected disease prevalence (example: 0.30 for 30% - confirm)</label>');
       h.push('        <input type="number" id="rmd_ss_prev" step="0.01" min="0.01" max="0.99" value="' + esc(inp.prevalence) + '">');
       h.push('      </div>');
       h.push('      <div class="rmd-field">');
@@ -853,7 +947,7 @@
       h.push('      </div>');
     }
     h.push('      <div class="rmd-field">');
-    h.push('        <label for="rmd_ss_dropout">Loss to follow-up (dropout) (e.g. 0.10 for 10%)</label>');
+    h.push('        <label for="rmd_ss_dropout">Loss to follow-up (dropout) (example: 0.10 for 10% - confirm)</label>');
     h.push('        <input type="number" id="rmd_ss_dropout" step="0.05" min="0" max="0.5" value="' + esc(inp.dropout) + '">');
     h.push('      </div>');
     if (st.aim === "single_proportion") {
@@ -865,53 +959,7 @@
     h.push('    </div>');
 
     // Live result
-    if (st.ssResult && st.ssResult.ok === false) {
-      h.push('    <div class="rmd-banner rmd-banner-warn" style="margin-top:8px;">');
-      h.push('      <p style="margin:0;">' + esc((st.ssResult.warnings || []).join(" ")) + '</p>');
-      h.push('    </div>');
-    } else if (st.ssResult) {
-      var r = st.ssResult;
-      var hasDrop = ssHasDropout();
-      var dropPct = Math.round((Number(inp.dropout) || 0) * 100);
-      h.push('    <div class="rmd-data-box" style="margin-top:8px;">');
-      h.push('      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
-      if (r.cases != null) {
-        h.push('        <div><strong style="font-size:16px;">' + r.cases + ' cases</strong> <span class="rmd-mut">and ' + r.controls + ' controls (' + r.total + ' total)</span></div>');
-      } else if (r.events != null) {
-        h.push('        <div><strong style="font-size:16px;">' + r.events + ' events</strong> <span class="rmd-mut">(' + r.total + ' patients total)</span></div>');
-      } else if (typeof r.nPerGroup === "number") {
-        h.push('        <div><strong style="font-size:16px;">' + r.nPerGroup + ' per group</strong> <span class="rmd-mut">(' + r.total + ' total)</span></div>');
-        if (hasDrop && typeof r.withDropout === "number") {
-          h.push('        <div><span class="rmd-mut">With ' + dropPct + '% loss to follow-up:</span> <strong>' + r.withDropout + ' per group</strong> <span class="rmd-mut">(' + r.totalWithDropout + ' total)</span></div>');
-        }
-      } else {
-        h.push('        <div><strong style="font-size:16px;">' + r.n + ' total</strong></div>');
-        if (hasDrop && typeof r.withDropout === "number") {
-          h.push('        <div><span class="rmd-mut">With ' + dropPct + '% loss to follow-up:</span> <strong>' + r.withDropout + ' total</strong></div>');
-        }
-      }
-      h.push('      </div>');
-      if (r.nSens != null && r.nSpec != null) {
-        h.push('      <div style="font-size:12.5px;color:var(--rmd-mut);margin-top:4px;">Sensitivity sample: ' + r.nSens + ' | Specificity sample: ' + r.nSpec + '</div>');
-      }
-      if (r.method) {
-        h.push('      <div style="font-size:12.5px;color:var(--rmd-mut);margin-top:4px;">Method: ' + esc(r.method) + '</div>');
-      }
-      if (r.continuityCorrected && typeof r.continuityCorrected.nPerGroup === "number") {
-        var cc = r.continuityCorrected;
-        h.push('      <div style="font-size:12.5px;color:var(--rmd-mut);margin-top:4px;">');
-        h.push('        Continuity-corrected: ' + cc.nPerGroup + ' per group (' + cc.total + ' total' + (hasDrop && typeof cc.totalWithDropout === "number" ? '; ' + cc.totalWithDropout + ' with dropout' : '') + ')');
-        h.push('      </div>');
-      }
-      h.push('      <div class="rmd-quote-block" style="margin-top:10px;">');
-      h.push('        <div class="rmd-quote-tag">Synopsis paragraph</div>');
-      h.push('        <blockquote id="rmd_ss_paragraph">' + esc(r.paragraph) + '</blockquote>');
-      h.push('      </div>');
-      h.push('      <div style="display:flex;justify-content:flex-end;margin-top:8px;">');
-      h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="ss-copy">Copy paragraph</button>');
-      h.push('      </div>');
-      h.push('    </div>');
-    }
+    h.push('    <div id="rmdSsResult">' + sampleSizeResultHtml(inp) + '</div>');
     h.push('  </div>'); // End Card 1
 
     // CARD 1b: Choosing controls (case-control guidance, 0 MaiK tokens)
@@ -1069,9 +1117,9 @@
     h.push('        <input type="text" id="rmd_iec_vuln" data-iec="vulnerablePopulations" value="' + esc(id.vulnerablePopulations) + '">' + noteBadge(st.iecDrafted, "vulnerablePopulations", id.vulnerablePopulations));
     h.push('      </div>');
     h.push('      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;">');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="iec-copy">Copy</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("copy", "Copy ethics draft", 'data-rmd="iec-copy"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="iec-copy">Copy</button>'));
     h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="iec-docx">Download (DOCX)</button>');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="iec-save">Save</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("save", "Save ethics draft", 'data-rmd="iec-save"', "rmd-icon-btn-primary") : '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="iec-save">Save</button>'));
     h.push('      </div>');
     h.push('    </div>');
     h.push('  </div>'); // End Card 2
@@ -1182,9 +1230,9 @@
     }
     h.push('      <div id="rmd_consent_status" style="margin-top:8px;font-size:13px;"></div>');
     h.push('      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;">');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="consent-copy">Copy</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("copy", "Copy consent form", 'data-rmd="consent-copy"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="consent-copy">Copy</button>'));
     h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="consent-docx">Download (DOCX)</button>');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="consent-save">Save</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("save", "Save consent form", 'data-rmd="consent-save"', "rmd-icon-btn-primary") : '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="consent-save">Save</button>'));
     h.push('      </div>');
     h.push('    </div>');
     h.push('  </div>'); // End Card 3
@@ -1290,9 +1338,9 @@
     h.push('        <textarea id="rmd_ctri_sum" data-ctri="briefSummary" rows="3">' + esc(ctd.briefSummary) + '</textarea>' + noteBadge(st.ctriDrafted, "briefSummary", ctd.briefSummary));
     h.push('      </div>');
     h.push('      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;">');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="ctri-copy">Copy</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("copy", "Copy CTRI summary", 'data-rmd="ctri-copy"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="ctri-copy">Copy</button>'));
     h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="ctri-docx">Download (DOCX)</button>');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="ctri-save">Save</button>');
+    h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("save", "Save CTRI draft", 'data-rmd="ctri-save"', "rmd-icon-btn-primary") : '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="ctri-save">Save</button>'));
     h.push('      </div>');
     h.push('    </div>');
     h.push('  </div>'); // End Card 4
@@ -1361,7 +1409,20 @@
         if (el) {
           el.oninput = function () {
             st.ssInputs[item.k] = this.value;
+            st.ssUsingExamples = false;
+            var exBan = container.querySelector("#rmdSsExampleBanner");
+            if (exBan && exBan.parentNode) exBan.parentNode.removeChild(exBan);
             st.ssResult = calculateSampleSize();
+            var ssOut = container.querySelector("#rmdSsResult");
+            if (ssOut) {
+              ssOut.innerHTML = sampleSizeResultHtml(st.ssInputs);
+              on('[data-rmd="ss-copy"]', function () {
+                if (st.ssResult && st.ssResult.paragraph) {
+                  copyToClipboard(st.ssResult.paragraph, container, "Synopsis paragraph copied.");
+                }
+              });
+              return;
+            }
             render(container);
           };
         }
@@ -1373,6 +1434,10 @@
       if (st.ssResult && st.ssResult.paragraph) {
         copyToClipboard(st.ssResult.paragraph, container, "Synopsis paragraph copied.");
       }
+    });
+    on('[data-rmd="ss-confirm-examples"]', function () {
+      st.ssUsingExamples = false;
+      render(container);
     });
 
     // Copy Choosing controls methods paragraph

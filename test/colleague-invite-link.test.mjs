@@ -57,5 +57,8 @@ test("the stewardmd.in gate lets /add/<ID> through to its function, not the mark
 test("the Universal Link association covers /add/* so the link opens the app on iOS", async () => {
   const res = await gate({ request: new Request("https://stewardmd.in/.well-known/apple-app-site-association"), env: {}, next: async () => new Response("x"), params: {}, waitUntil() {} });
   const aasa = await res.json();
-  assert.ok(aasa.applinks.details.some((d) => (d.paths || []).includes("/add/*")));
+  // The association uses Apple's "components" form (iOS 13 and later) since the site-gate change of 2026-12-19, which also
+  // excludes "/" so the root opens the marketing site. The older "paths" form is still accepted here.
+  const covers = (d) => (d.paths || []).includes("/add/*") || (d.components || []).some((c) => c["/"] === "/add/*" && !c.exclude);
+  assert.ok(aasa.applinks.details.some(covers), "an app-link entry covers /add/*");
 });

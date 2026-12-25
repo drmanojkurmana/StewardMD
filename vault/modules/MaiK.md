@@ -648,3 +648,113 @@ Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the use
 - Three-way effort control (`#maikEffortBar`: `Low` / `Medium` / `High`) in `.maik-cmp` (`home.js`, `maik-polish.css`), synced with `#maikLen` / `depth` (`brief` -> Low = Runware `openai:gpt@6-luna`, `normal` -> Medium = `gemini-3.1-flash-lite`, `detailed` -> High = `gemini-3.8-flash`).
 - High is subscriber-only and capped at 2/day in KV; after 2, answers at Medium with one quiet `.maik-tiernote` line (`Daily Detailed limit (2 per day) reached. Answered as Balanced.`).
 - Kill switches: client `smd_maik_aitiers="0"` (`?aitiers=0`), server `MAIK_EFFORT_TIERS="0"`. Tests: `test/ai-effort-tiers.test.mjs`, `test/maik-effort-tiers-client.test.mjs`, `test/run-maik-effort-tiers-ui.mjs`.
+
+## Rust book search on Android (2026-12-13)
+- `local-plugins/capacitor-maik-book/android/`: Java plugin `MaikBook` (same JS surface as iOS: open/search/rows/openVec/vecSearch/close, results as `{json}`) over JNI exports in `rust/maik-book/src/android.rs` (feature `jni`). Registered in `MainActivity` and the capacitor gradle files.
+- `libmaik_book.so` (arm64-v8a, armeabi-v7a, x86_64, 16 KB pages) is COMMITTED in the plugin's `jniLibs`, built by `.github/workflows/maik-book-android.yml` (runner NDK, `scripts/build-maik-book-android.sh`) on push to a claude/ branch or by hand; the container has no NDK.
+- `kb/ai/maik-lite-kb-store.js`: `NATIVE` on Android only when the plugin exists (new Android build). Old Android builds keep the WebView book. A Rust open failure on Android falls back to the WebView build for that session; a library that cannot load sets `smd_maik_book_native_off`="1" for good. `smd_maik_book_native_android`="0" switches it off. iOS unchanged.
+- Native code: reaches phones only with a new Android app build, not OTA. Tests: `test/maik-book-android-jni.test.mjs` (real Java class on a desktop JVM vs JS Book and the iOS C path), `test/maik-kb-guide1.test.mjs` (selection + fallback). Not yet run on a real Android phone.
+
+
+## Clinical Kompact V1 on-device pack (owner decision 2026-12-16)
+- `maik-models.js` `clinical-kompact-v1`: StewardMD fine-tune of MedGemma 1.5 4B (run grpo-rag-full), Q4_K_M, 2.49 GB, R2
+  `stewardmd-models/maik/clinical-kompact-v1-Q4_K_M.gguf`. Added beside MAiK Clinical Compact, which is unchanged. Text only, no MLX build.
+  Like MAiK Clinical it turns the guideline book on by itself (rule in BOTH `maik-engine.js` guideBookOn and `maik-lite-kb-store.js` guideOn).
+- Mac tests of the Q4 file: 77.6% on 539 guideline questions with book notes (69.9% before the notes training round), 68.4% on
+  933 questions without notes (68.5% before). Not yet measured on a phone.
+- wrangler caps `r2 object put` at 300 MiB; bigger files go up as 40 MB multipart parts through a remote R2 binding.
+
+## Clinical Kompact V1 phone faults and fixes (iPhone 15 Pro, 2026-12-16, branch maik-kompact-convo)
+Ward-round test through the real chat box over USB. Faults and where each is fixed:
+- "Per standard international guidelines" opener: training habit (a fifth of the rows). `dropOpener()` in maik-local.js; a named guideline (NICE 2024) stays.
+- One paragraph: the model ignores layout rules in the system prompt but follows named headings after the question. `outlineFor()` (pack flag `outline`), only with book passages: from memory, long answers invented doses (hyperkalaemia "insulin 10 U/kg"). `breakUp()` is the net for a block of 4 or more sentences.
+- Lost topic: "indetail" read as a new subject. `maikDeslang()` / `unglue()`; "if not improving", "he is allergic to" now continue; a Knowledge Base card sets the topic.
+- Wrong dose with no warning while the book switch was off (magnesium 4 g for asthma). An unchecked dose is now removed (book on) or carries a warning (book off).
+- "dose of magnesium" after asthma opened the supplement label. `drug-dose.js covers()`: the label must list that use, else the book answers.
+- Heat: "Stopped early" note sat inside the medical text and hid a half-written line. `STOPPED_HOT`, `dropHalfLine()`. Serious heat = about 2 words a second, so a warm phone gets 4 to 6 bullets.
+Open: the model itself should be retrained on chat-style, multi-turn answers; these are app-side fixes.
+
+### Card answers (2026-12-16, same branch, inert until the card data ships)
+`maik-cards.js`: a plain disease question ("scrub typhus", "treatment?", "tell me in detail") is laid out from its checked encyclopedia card, with
+headings, bold, bullets and book names. No model run: about 10 ms, works on a hot phone. Anything narrower returns null and the model answers.
+Data = `kb/cards/` (names.json + 64 shards, 16 MB, 5.4 MB zipped) built by medgemma-train `lookup/enc_pack.py`; NOT in the repo yet (owner yes needed).
+No data, or the book switch off = old behaviour. Why not let the model draw dose tables: asked for one it invented total-body irradiation and
+laryngectomy for nasopharyngeal carcinoma.
+
+### Card answers: protocols first (2026-12-16)
+- `maik-cards.js` answers a plain disease question without the model. Order: clinical protocol (`kb/clinical-protocols/<id>.json`, steps plus drug and dose table), then encyclopedia card (`kb/cards/NN.json`), then the book and model.
+- `kb/cards/protocols.json` is hand-written: protocol id to the names that open it. Its `_book` list holds emergencies with no protocol whose card treatment is too thin; those go to the book and model. Add a protocol for one, then move its names out of `_book`.
+- Why: the cards' emergency treatment had holes (hyperkalaemia without insulin, DKA with insulin listed before fluids). A card with no first-line treatment never answers a treatment question.
+- The protocols are `ai_drafted`; clinician review is pending (shown inside Reference, see below).
+- The chat keeps the last question at the top while the answer streams; there is no "Show more" fold (`test/run-maik-answer-start-ui.mjs`).
+
+## Follow-ups and the list under an answer (2026-12-17)
+- The topic of a chat changes only when a question names its own disease. "reaction to it?", "when to start potassium" and "what next" keep the earlier one
+  (`maikCanonTopic` + `SMD_MAIK_CARDS.disease` + `continues()`); `maikResolveFollowup` no longer turns the topic into "next steps for X" or "antibiotics for X".
+  `pkg.asked` carries the typed words, so "treatment" late in a chat opens the protocol. Test: `test/run-maik-long-chat-ui.mjs` (4 long chats on the real screen).
+- Reference, KB page, prescription and web research are rows of one list (`.maik-next`). Card answers return `refs` (full book names, `BOOKS` in `maik-cards.js`); the text has
+  no source line and no "by AI" line (owner: never show it). A protocol not yet clinician-reviewed says so as the last line inside Reference.
+- The Reference list has class `smd-books-keep`: without it `emoji-icons.js` (smd_nobooks) replaces the real books with a fixed "Harrison, Oxford, Davidson" line.
+
+- **Sheets:** `maik-proof.js` draws every heading as a sheet for every engine; a plain bullet list becomes "Key points"; the model's own points sit under "From MaiK's own knowledge". Visible wording is always "Knowledge Base", never "book".
+- **Related clinical figures** (`kb/ai/maik-figs.js` `aboutTest`): the figure's title must name the disease asked (or the chat's topic on a follow-up); children's, pregnancy and single-site figures need the question to say so; a treatment question gets a treatment figure. Nothing fits = no strip. The online strip (`functions/_figures.js`) needs two thirds of the topic words.
+- **Model test on the Mac:** `~/medgemma-train/chat/bench.mjs` runs 100 synthetic chats through `maik-cards.js` + `maik-local.js` with the real model on port 8090.
+
+**How-to-explain follow-ups (2026-12-17).** "Not very naive in medical terms" or "I mean the same topic" carries no new subject: `maikResolveFollowup` asks the held topic again in that style, `maikCanonTopic` drops a trailing "explain simply" from the topic, the server history header tells the model never to define the message's own words, and offline uses `SMD_MAIK_CARDS.how()`.
+
+**Pages cut mid-dose and runaway lists (2026-12-17).** Encyclopedia treatment rows reached the on-phone model as raw `{"line","what","source"}` text sliced at 700 characters: 40% of treatment pages ended mid-treatment and the model invented the rest (atropine "2 mg, then 4 mg ..." into billions). `cleanPassage` now writes rows as plain text, `promptText`/`cutAt` drop source names and end at a finished statement, and `isLooping`/`cutRunaway` stop and remove a runaway line.
+
+**The claim check broke tables and headings (2026-12-17).** `groundAnswer` (kb/ai/maik-grounding.js) split every line into claims, so `## ` marks were stripped, a table's header row was moved out as an unsupported claim and `[n]` landed outside the row. Headings and table rows are now parsed as layout: a row is checked as one claim, a wrong dose in a row or heading is still caught, and a heading or table left empty is removed. Replayed on 510 saved answers: headings kept 38 of 253 -> 251, whole tables 0 of 28 -> 25.
+
+### Guideline library: 3 better pages (2026-12-18, branch maik-lean-pages)
+- `rerankPassages` with `mixed` (guideline library + meaning search): keeps the order both searches agreed on, limits by the full heading (the part before ">" is a whole source there), and keeps a top-5 page found by BOTH searches even without the topic word. Answer page among 5: 58.5% to 70.2%.
+- Pages per question 5 to 3, each cut by `trimToQuestion` to at most 900 characters. 539-question exam with the phone's own search and the shipped model: before 76.1%, 3 pages 79.0%, 4 pages 78.5%, 5 pages 77.4% (3 pages against before: won 56, lost 40, p=0.125, so not proven better). Reading length is about the same as before (762 against 755 tokens).
+- Dropping reference-list pages from the search did not help the exam. Rewriting pages as facts and adding search questions to pages did not help either.
+- `kb/ai/maik-figs.js`: in a chat, a figure must match the kind of question asked, or none is shown.
+- Earlier 77.6% for this model came from a stronger search (with a reranker model) that the phone does not have. Compare phone changes with 76.1%.
+- **Kidney follow-up (2026-12-18, flag `smd_maik_kidney`, "0" turns it off):** "he also has CKD" inside a protocol chat is answered by `composeKidney` in `maik-cards.js`: that protocol's own kidney lines and whole drug rows, word for word, no model. A protocol with none says so and names no drug. Spelling the question out for the model was tried first and gave unsafe advice (avoid salbutamol in asthma, avoid penicillin in leptospirosis). `drug-dose.js` renal data is online-only, so it cannot help offline. Other added illnesses still go to the model. Tests: `test/maik-cards-kidney.test.mjs`.
+- **Mistakes and referral follow-ups (2026-12-18):** "what mistakes should I avoid" lays out the protocol's pitfalls section; "when do I refer" lays out its referral, ICU and specialist lines (`composeRefer`), only when one is in the escalate section or starts with refer, admit, ICU or transfer. No model. "Which single test" still goes to the model.
+- **Pregnancy and liver disease follow-ups (2026-12-18):** "she is pregnant" and "he also has cirrhosis" use the same path as kidney disease (`ALSO`, `composeAlso`; same flag `smd_maik_kidney`). Protocol lines and drug rows word for word. If the protocol is silent, or two such illnesses are named together, the model answers. Blood-test lines ("renal and liver function", "pregnancy test") do not count as advice. No regex lookbehind here: iOS before 16.4 cannot parse it.
+
+## Unchecked doses show the Drug Database's dose (2026-12-18)
+Owner decision: a dose the model wrote that the Knowledge Base did not confirm stays visible, with a warning, and the answer opens with the
+stored dose of each drug it doses (`dbDoses` in `maik-local.js`, card "Doses from the StewardMD Drug Database"). Source: the ward formulary
+(`drugs.js`) and `data/dose-rules.json.gz`, matched to the illness under discussion; no match is said plainly. The dose calculator is lazy,
+so `doseFinder()` loads it: before this, offline drug questions could not see its 1,554 drugs until the calculator had been opened once.
+A Knowledge Base link card now counts as a chat turn, so "she is pregnant" after it reaches the stored protocol.
+
+### Which protocol a chat is about (2026-12-19)
+`chatProtocol()` in `maik-local.js`: a finding that points one way (`labProtocolId`, `CLUES`) decides, then the illness the chat opened with
+(`SMD_MAIK_CARDS.protocolOf`, illness names only). An illness merely mentioned later does not move the chat. `withProtocol()` puts that
+protocol's matching lines in the model's evidence. High and low sugar answer straight from the stored protocol (`urgentId`). A dose with no
+drug named is removed (`dropNoDrug`). The `CLUES` patterns were tuned on the owner's 15 question sets, so those sets are not an independent
+test of the matching. Clinical sign-off of the patterns is pending.
+
+## Tools opened from the doctor's words (2026-12-19)
+`edge-router.js` `toolAsk()` / `calcAsk()` decide; `clinical-params.js` reads the numbers; `calc-prefill.js` fills them;
+`home.js` `maikEdgeRender` / `maikEdgeAutoOpen` draw and open. A chip that must pass the tool rules uses `data-maik-send`
+(as if typed); `data-maik-q` goes straight to the model. The chat body empties on close and is restored on open, so a test
+must reopen MaiK before reading the card. Tests: `test/edge-tool-asks.test.mjs`, `test/run-maik-calc-prefill-ui.mjs`.
+
+## PDF attach: every page's text on-device (2026-12-20)
+`maikPdfRead` (home.js) reads the PDF with the Rust reader: page 1's picture is the scan's own JPEG when it is one
+(else pdf.js draws it, `maikPdfFirstPageDataUrl`), and every page's text (up to 40 pages) is kept as
+`__MAIK_IMAGES.docText()`. `maik-engine.js localAnswer` passes it as `opts.docText`; `maik-local.js` puts it before
+the prompt on the image path, clipped by `docClip` to about a third of the context. MaiK Cloud still sends page 1's
+picture only (`maikPdfPage1`). Kill switch `smd_rust_pdf=0`.
+
+## Library page order (2026-12-18)
+- Guideline library mode (keyword + meaning search) keeps the fused order: RRF with k = 6 (`BV.fuse` 5th argument) and no re-scoring by topic words, value or treatment rules afterwards. The encyclopedia path is unchanged.
+- 539 exam with the shipped model on the same Mac: 79.0% to 81.6% (won 38, lost 24, p=0.098). NOT confirmed: the Kaggle repeat with the same prompts gave 79.8% to 80.1% (won 36, lost 34, p=0.905), so treat the accuracy as unchanged. Right page among the 3 given: 63.8% to 63.6% on exam questions, 71.8% to 74.2% on 1,200 practice questions. 30-chat test: numbers not in pages 22 to 25 of 76, repeats 9 to 7, middle time 4.6 to 3.8 s.
+- Why it was worth trying: when the right page is among the 3, the model scores 87.4%, against 64.8% without it; 154 of 193 misses were found by search but ranked out.
+- Re-ordering helper tried and dropped: bge-reranker-v2-m3 put the right page in the 3 given for 76.5% of questions against 67.7%, but the exam was lower in both Kaggle runs (80.0 vs 80.9%, 79.4 vs 80.3%). Two identical runs differ on about 34 of 539 answers, so run every exam twice.
+- Middle-size library (small word index, full 768 vectors, about 405 MB against 573): 79.4% against 80.1% in the same Kaggle run (won 29, lost 33, p=0.704).
+- Caveat: many practice questions were written from bibliography pages, which `isIndexPage` rightly drops; judge search changes on the exam, not on practice right-page counts.
+
+## Separate Knowledge Base sources (flag smd_maik_kb_sources, default OFF)
+Independent tickable sources, each in exactly one place (no passage repeats): Standard, Cancer notes only, Guidelines and textbooks only (own word index + meaning vectors), Meaning search pack (EmbeddingGemma). `kb/ai/maik-kb-sources.js` holds the registry (bytes/sha PENDING until upload), dedup (normalised hash + 5-word shingle Jaccard 0.8, most specific wins) and merged search; `kb/ai/maik-lite-kb-store.js` adds per-source download/Remove and old nested file cleanup; `scripts/split-maik-kb-sources.mjs` writes the split files, dedup report and sha manifest under `build/maik-kb-sources/` (gitignored). Rust `MultiBook` opens N books and merges; iOS/Android bridges gained `openMulti`/`searchMulti` and need a native rebuild. Flag off keeps the nested books byte for byte.
+
+## Which page a question reaches (2026-12-24)
+- `BEDSIDE` in `maik-local.js` (findings that point one way) is read only when nothing else matched. `PAGE_SWAP` corrects four known wrong pages. Add a clue only with its look-alikes in `test/maik-bedside-emergencies.test.mjs`.
+- `readable()` reads Hinglish and misspelt questions again in plain English, only when the typed words reach no page. Short words are fixed from the `MISSPELT` list, never by rule ("strike" is one letter from "stroke").
+- `doseLines()` answers a dose question from the matched page's own drug list, without the model. It stays silent for kidney, liver, pregnancy, allergy and repeat-dose questions.

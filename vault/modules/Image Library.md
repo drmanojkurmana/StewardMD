@@ -85,11 +85,20 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
   Test: `test/run-imglib-links-ui.mjs`. Larger entries leave a little less of each system's Commons budget.
 - **Teaching animations (owner 2026-11-23):** one GIF per mechanism, shared by every module (KB, PrepNucleus, CliniX,
   Drugs, SurgX). Each is three files in `media/anim/` (owner 2026-11-24, "both"): `NAME.webp` a still poster (middle frame; the grid, strip and thumbnails stay `<img>`), `NAME.av1.mp4` (SVT-AV1 crf 32) and `NAME.mp4` (HEVC crf 24, `hvc1` tag), encoded from the Gemini GIFs at the same timing. The viewer (`playAnim` in `image-library.js`) plays a muted looping `<video>`, AV1 when `canPlayType` says so, else HEVC. About 4 to 5 times smaller than the GIFs; animated WebP was dropped because it saved only 28% and was bigger than the GIF for 45 of 311. Owner 2026-11-23: kept in Cloudflare storage. `scripts/build-www.sh` copies them, and with `SMD_REMOTE_MEDIA=1` leaves them out: `remote-media.js` then loads `/media/anim/*` from R2 `app/media/anim/` (signed-in, cached on the phone), uploaded by `tools/upload-app-media.mjs`, listed with title, caption and system in
-  `kb/imglib/gifs.json`; the builder adds them as kind "Animation", from "Animations", credit "AI-generated with Google
-  Gemini", licence "StewardMD original". The 3 SurgX GIFs stay in `surgx/media/` and are listed in place. Made by
+  `kb/imglib/gifs.json`; the builder adds them as kind "Animation", from "Animations", credit "StewardMD" (owner
+  2026-12-16: "No gemini anywhere"; was "AI-generated with Google Gemini"), licence "StewardMD original". The 3 SurgX GIFs stay in `surgx/media/` and are listed in place. Made by
   Gemini (Nano Banana keyframes, Python only to join them and write the labels) from prompts GIF1 to GIF4, topics
   ranked by how many modules mention them. GIF2, GIF3 and GIF4 are in (158 GIFs with GIF1, about 150 MB). Left out for errors: gif077 P2Y12 (platelets drawn as red cells), gif114 urinary catheter (balloon labelled in the urethra). Not yet shown inline
   inside KB articles, lessons or drug pages; that needs a topic-to-GIF lookup per module.
+  **3D procedure animations (owner 2026-12-20):** 253 more from `~/Downloads/ANIMATED_OUTPUT_3D_V2` (Gemini, from the
+  SMD PROCEDURES drawings), named `media/anim/proc3d_<specialty>_<procedure>`, same three files and same encoding.
+  Captions from three frames each and title capitals by the local Qwen 4 35B RCO (llama.cpp, `--cpu-moe`, one at a
+  time: the 26 GB model fits the 32 GB Mac only with its experts left in the mmap). Left out: `DEPRECATED_old_amniocentesis`.
+  Adding pictures to a system moves later pictures' positions: run `python3 tools/place-images.py --remap HEAD`
+  after the build, or the placement test fails (0 lost here).
+  Shipped in #3181, live as OTA 1095. Upload BEFORE the OTA: the "App media upload" action's `only` input defaults to
+  the heart and lung sound folders, so a plain run skips new media. Run `gh workflow run app-media-upload.yml -f only=media/anim`
+  (or the new folder) and wait for "all N files answer 200" (2,637 here), then publish.
 - **One picture bank reused by every module (owner 2026-11-23):** the builder tags every picture with the topics its
   title and caption name (KB disease and reference names and aliases, drug generics from `drugs.js` and
   `prep/figures/figures.json`, drug classes via the figure `terms` so a class picture reaches every drug in the class,
@@ -117,6 +126,12 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
     takes the 40 best pairs per screen, and judges them with the bge-reranker-v2-m3 cross-encoder. Writes
     `kb/dist/imglib/place/` (index + 108 shards by FNV(screen id), about 0.5 MB); `--write-only --min X` re-cuts
     the saved scores without the models.
+  - Since 2026-12-19 a vision model decides, not the 0.8 cut. Every pair scoring 0.3 or more (61,828) was shown to
+    Qwen4-35B-A3B on Kaggle: picture, stored caption and paragraph, answer A (shows it), B (acceptable) or C (no).
+    Placed when A + B is 0.5 or more (owner: one model, low rejection). Write it with `place-images.py --write-only
+    --verdicts FILE --min 0.5`; pairs with no verdict are left out. Redrawn figures take part, and one figure's
+    versions never share a screen. `at` in place/index.json holds a count and hash per system, checked by the test.
+  - Older text-only cut, used before that:
   - Cut at 0.8, chosen on a hand-checked sample of 200 pairs (2026-12-03): good fit about 70% at 0.4 to 0.6, 79% at
     0.6 to 0.7, 87% at 0.7 to 0.8, 95% at 0.8 and above. At 0.8: 10,692 placements; screens with pictures KB
     2,790/5,310, CliniX skills 687/1,440, SurgX 89/140, lessons 755/1,411. At most 3 after one block, 12 per screen.
@@ -132,3 +147,24 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
     repeats, every module), map coverage and `blockKey` in `test/image-library.test.mjs`.
   - Fixed on the way: `captionOf` in the builder turned `{en, hi}` captions into "[object Object]" (505 Ophthalmós,
     Tokós and Narkē pictures).
+- **Credit only on tap (owner 2026-12-16):** "No image should have a credit line unless i icon is pressed and seen" and
+  "No gemini anywhere, I should see only StewardMD ORIGINAL". `smd-attrib.js` + `smd-attrib.css` give every module one
+  11px grey "Image attribution and license (i)" line under a picture (8px was unreadable on a phone; the row is 44px
+  tall to tap). A tap opens a small sheet: "StewardMD original" (plus "AI-generated image" for the Animations), or the
+  outside author, licence and "Open the source page". The sheet never names a model (`clean()` strips Gemini, Nano
+  Banana, Vertex, "authored with Claude" and so on). Used by this viewer and strip, KB figures (`kb-figure.js` splits
+  the credit tail off the caption), PrepNucleus, Tokos, CliniX practicals, Kardia clips and echo, SurgX
+  steps via prep. Ophthalmos too (module repo PR 28, same `attribLine` with a tap-to-open fallback outside StewardMD; StewardMD's copies keep their patches, hashes in `test/ophthalmos-sync.json`). `kb/dist/imglib/*.json` were patched in place, not rebuilt: a rebuild with shorter credits frees
+  COMMONS_BUDGET bytes, adds Commons items and shifts the redraw indexes that `kb/dist/imglib/place/` points at.
+  Tests: `test/smd-attrib.test.mjs`, `test/image-library.test.mjs`.
+- **Exact redrawn pictures (owner 2026-12-17):** `redraw-figures.json` points at `figs-redraw/<book>-x/`; the small first
+  look is the same name as `.webp` under `figs-redraw/<book>/`, so upload BOTH when adding a figure
+  (`tools/upload-redraw-figures.mjs --dir`). `libraryOnly: true` keeps a figure out of lessons, modules and Ask MaiK.
+  Add new figures at the END of `redraw-figures.json`: `place/` shards point at library items by position.
+  Gemini logo: normally 96 px from the right and bottom edge, but one photo (paediatrics-v2 fig 0210) had it bigger and
+  higher; check the corner after removal, a miss leaves a dark star beside the logo.
+
+## Pictures under MaiK's answers (2026-12-19)
+- `kb/ai/maik-figs.js` picks at most 2. Candidates: the redrawn figures, plus `SMD_IMGLIB.placed(id)` (every checked placement on the knowledge page of the disease asked; `SMD_MAIK_CARDS.kbIds` turns the name into page ids). No AI call.
+- A scan or test in the question (ECG, X-ray, CT, MRI, ultrasound, smear, fundus) needs a picture of that kind. Follow-ups such as "when to refer" or "monitoring" get none. A picture is not repeated in the same chat.
+- Gotcha: pass `topic` only for a follow-up (`_maikFollowUp`). Until 2026-12-19 every new question passed its own words as the topic, and any question the cards did not name got no picture.

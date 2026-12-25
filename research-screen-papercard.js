@@ -43,7 +43,7 @@
       ".rmd-paste-title-lbl { font: 600 13px var(--rmd-f); color: var(--rmd-ink); margin: 0; }",
       ".rmd-paste-input-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }",
       ".rmd-paste-input { flex: 1 1 180px; min-width: 0; max-width: 100%; min-height: 44px; box-sizing: border-box; padding: 10px 14px; font: 14.5px var(--rmd-f); border: 1px solid var(--rmd-line); border-radius: 10px; background: var(--rmd-bg); color: var(--rmd-ink); }",
-      ".rmd-paste-input:focus { outline: none; border-color: var(--rmd-acc); box-shadow: 0 0 0 2px var(--rmd-acc-soft); }",
+      ".rmd-paste-input:focus, .rmd-paste-input:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink) 32%, var(--rmd-line)); }",
       ".rmd-btn-read { flex-shrink: 0; min-height: 44px; padding: 0 16px; font-weight: 600; cursor: pointer; }",
       ".rmd-paste-hint { font-size: 12px; color: var(--rmd-mut); line-height: 1.4; margin-top: 2px; }",
       ".rmd-papercard-status-target { margin-top: 10px; }",
@@ -51,7 +51,7 @@
       ".rmd-calm-spinner { animation: rmdSpin 1s linear infinite; flex-shrink: 0; }",
       "@keyframes rmdSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }",
       ".rmd-papercard { max-width: 880px; margin: 12px auto 0; background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 18px 20px; box-sizing: border-box; color: var(--rmd-ink); font-family: var(--rmd-f); text-align: left; }",
-      ".rmd-papercard button:focus-visible, .rmd-papercard input:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      ".rmd-papercard button:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
       ".rmd-papercard-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }",
       ".rmd-papercard-title { margin: 0; font: 700 17px/1.35 var(--rmd-f); color: var(--rmd-ink); word-break: break-word; }",
       ".rmd-papercard-close { border: none; background: transparent; color: var(--rmd-mut); padding: 6px; cursor: pointer; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; }",
@@ -242,6 +242,7 @@
   function copyTextToClipboard(text, cb) {
     if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
       G.navigator.clipboard.writeText(text).then(function () {
+        try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {}
         cb(true);
       }).catch(function () {
         fallbackCopy(text, cb);
@@ -261,6 +262,7 @@
       ta.select();
       var ok = D.execCommand("copy");
       D.body.removeChild(ta);
+      if (ok) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} }
       cb(ok);
     } catch (e) {
       cb(false);
@@ -294,7 +296,7 @@
       h.push('  <div class="rmd-pico-line"><strong>Conclusion:</strong> <span>' + esc(ai.conclusion) + '</span></div>');
     }
     if (costMt != null && SMD.pricing && SMD.pricing.formatMt) {
-      h.push('  <div class="rmd-ai-charged" role="status">Charged: ' + esc(SMD.pricing.formatMt(costMt)) + (costMt === 0 ? " (cached)" : "* (*Conditions apply)") + '</div>');
+      h.push('  <div class="rmd-ai-charged" role="status">Charged: ' + esc(SMD.pricing.formatMt(costMt)) + (costMt === 0 ? " (cached)" : "*") + '</div>');
     }
     h.push('</div>');
     return h.join("\n");
@@ -644,6 +646,12 @@
     h.push('      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>');
     h.push('      <span>Open paper</span>');
     h.push('    </button>');
+    if (card.doi) {
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="card-get-pdf">');
+      h.push('      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>');
+      h.push('      <span>Get PDF</span>');
+      h.push('    </button>');
+    }
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="card-copy-summary">');
     h.push('      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>');
     h.push('      <span>Copy summary</span>');
@@ -700,6 +708,50 @@
       openBtn.onclick = function () {
         var openUrl = card.url || (card.doi ? "https://doi.org/" + encodeURIComponent(card.doi) : (card.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(card.pmid) + "/" : ""));
         if (openUrl) G.open(openUrl, "_blank", "noopener,noreferrer");
+      };
+    }
+
+    // Get PDF button - run the DOI -> PDF ladder, then download/open the bytes.
+    var pdfBtn = cardEl.querySelector('[data-rmd="card-get-pdf"]');
+    if (pdfBtn) {
+      pdfBtn.onclick = function () {
+        if (!card.doi || pdfBtn.getAttribute("data-busy") === "1") return;
+        var label = pdfBtn.querySelector("span");
+        var prevHtml = pdfBtn.innerHTML;
+        pdfBtn.setAttribute("data-busy", "1");
+        pdfBtn.disabled = true;
+        pdfBtn.innerHTML = '<svg class="rmd-calm-spinner" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> <span>Finding PDF...</span>';
+        var note = cardEl.querySelector('[data-rmd="card-pdf-note"]');
+        if (note) note.remove();
+
+        fetchPdfBinary(pid, card.doi, card.title).then(function (res) {
+          saveBlob(res.blob, res.filename || slugFilename(card.title, card.doi), card.title);
+          pdfBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>' + (res.source === "cache" ? "Opened from cache" : "PDF ready") + '</span>';
+          var n = cardEl.querySelector('[data-rmd="card-pdf-note"]');
+          if (!n) {
+            n = D.createElement("div");
+            n.setAttribute("data-rmd", "card-pdf-note");
+            n.className = "rmd-paste-hint";
+            var actionsRow = pdfBtn.parentNode;
+            (actionsRow && actionsRow.appendChild) ? actionsRow.appendChild(n) : null;
+          }
+          if (n) {
+            var srcLabel = ({ cache: "cached copy", unpaywall: "open access (Unpaywall)", epmc: "Europe PMC full text", scibot: "via SCI-Bot", scihub: "Sci-Hub" })[res.source] || res.source;
+            n.textContent = srcLabel ? ("Source: " + srcLabel) : "";
+          }
+          setTimeout(function () { pdfBtn.innerHTML = prevHtml; pdfBtn.disabled = false; pdfBtn.removeAttribute("data-busy"); }, 2500);
+        }).catch(function (err) {
+          pdfBtn.innerHTML = prevHtml; pdfBtn.disabled = false; pdfBtn.removeAttribute("data-busy");
+          var msg = err && err.code === "no_pdf" ? "No PDF found for this DOI yet. It may be too new or behind a mirror that is down." : ((err && err.message) || "Could not fetch the PDF.");
+          var n2 = cardEl.querySelector('[data-rmd="card-pdf-note"]');
+          if (!n2) {
+            n2 = D.createElement("div");
+            n2.setAttribute("data-rmd", "card-pdf-note");
+            n2.className = "rmd-banner rmd-banner-warn";
+            pdfBtn.parentNode && pdfBtn.parentNode.appendChild(n2);
+          }
+          if (n2) n2.innerHTML = '<span>' + esc(msg) + '</span>';
+        });
       };
     }
 
@@ -1198,6 +1250,82 @@
 
   SMD.screens = SMD.screens || {};
   SMD.screens["read-study"] = { render: renderReadStudyScreen };
+
+  function slugFilename(name, doi) {
+    var base = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70);
+    if (!base && doi) base = String(doi).replace(/[/]/g, "_");
+    return (base || "paper") + ".pdf";
+  }
+
+  /* POST /papers/fetch-pdf and read the raw PDF bytes + headers. apiRequest only parses JSON,
+   * so we build an authenticated fetch here that mirrors it but keeps the blob. */
+  function fetchPdfBinary(pid, doi, title) {
+    var tokenP;
+    try {
+      var u = G.SMD_AUTH && G.SMD_AUTH.currentUser;
+      tokenP = (u && u.getIdToken) ? u.getIdToken() : Promise.resolve(null);
+    } catch (e) { tokenP = Promise.resolve(null); }
+    return Promise.resolve(tokenP).then(function (token) {
+      /* Content-Type is load-bearing on the phone: CapacitorHttp's iOS bridge only sets an HTTP body
+       * when the request carries a Content-Type, so without it the server sees an empty body and
+       * answers 400 invalid_body ("Invalid PDF payload"). */
+      var headers = { "Accept": "application/pdf", "Content-Type": "application/json" };
+      if (token) headers["Authorization"] = "Bearer " + token;
+      return G.fetch("/api/research/v1/projects/" + encodeURIComponent(pid) + "/papers/fetch-pdf", {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify({ doi: String(doi || "").trim(), title: String(title || "").slice(0, 300) }),
+        responseType: "arraybuffer",
+        readTimeout: 120000
+      });
+    }).then(function (res) {
+      var ct = res.headers.get("content-type") || "";
+      if (!res.ok) {
+        return res.text().then(function (txt) {
+          var env = {}; try { env = JSON.parse(txt).error || {}; } catch (e) {}
+          var err = new Error(env.message || ("No PDF returned (HTTP " + res.status + ")."));
+          err.status = res.status; err.code = env.code || ("http_" + res.status);
+          throw err;
+        });
+      }
+      return res.arrayBuffer().then(function (buf) {
+        var bytes = new Uint8Array(buf);
+        if (bytes.byteLength < 5120 || String(bytes[0]) !== "%" || String(bytes[3]) !== "F") {
+          throw Object.assign(new Error("The PDF came back unreadable. Try again."), { code: "bad_pdf" });
+        }
+        var fn = res.headers.get("x-rmd-filename") || "";
+        try { fn = decodeURIComponent(fn); } catch (e) {}
+        return { blob: new Blob([bytes], { type: "application/pdf" }), filename: fn, source: res.headers.get("x-rmd-source") || "" };
+      });
+    }).catch(function (e) {
+      if (e && e.code) throw e;
+      var net = new Error("Cannot reach the research service. Check your connection and retry.");
+      net.code = "network"; throw net;
+    });
+  }
+
+  function saveBlob(blob, filename, title) {
+    /* Native: SMD.p2.saveFile writes to the app cache and opens the share sheet (an anchor download
+     * is a no-op inside the Capacitor WebView). Web: SMD.p2.saveFile does the anchor itself. */
+    if (SMD.p2 && typeof SMD.p2.saveFile === "function") {
+      return SMD.p2.saveFile(filename || "paper.pdf", blob, title || filename || "paper");
+    }
+    try {
+      if (G.URL && G.URL.createObjectURL) {
+        var url = G.URL.createObjectURL(blob);
+        var a = D.createElement("a");
+        a.href = url; a.download = filename || "paper.pdf";
+        D.body.appendChild(a); a.click();
+        setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 1500);
+        return true;
+      }
+    } catch (e) {}
+    /* Fallback: open inline (iOS Safari / webview). */
+    var fr = new G.FileReader();
+    fr.onloadend = function () { try { G.open(fr.result, "_blank"); } catch (e) {} };
+    fr.readAsDataURL(blob);
+    return true;
+  }
 
   SMD.paperCard = {
     render: renderCard,

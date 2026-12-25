@@ -291,6 +291,18 @@
     var out = [], lines = String(text || "").replace(/\r/g, "").split("\n");
     for (var li = 0; li < lines.length; li++) {
       var line = lines[li];
+      // Layout is not a claim: a heading keeps its marks, a table row is checked whole (2026-12-17: every table was broken, most headings lost).
+      var mHead = /^\s*(#{1,6}\s+)(.*\S)/.exec(line);
+      if (mHead) {
+        var hp = mHead[2].replace(/\*\*|__|`/g, "");
+        out.push({ line: li, prefix: mHead[1], text: mHead[2], plain: hp, refs: [], kind: namesDrug(hp) && /\d/.test(hp) ? "claim" : "meta", head: mHead[1].trim().length, last: true });
+        continue;
+      }
+      if (/^\s*\|/.test(line)) {
+        var rp = line.replace(CITE, " ").replace(/\*\*|__|`/g, "").replace(/\|/g, " ").replace(/\s+/g, " ").trim(), first = !li || !/^\s*\|/.test(lines[li - 1]), rule = !/[a-z0-9]/i.test(rp);
+        out.push({ line: li, prefix: "", text: line.replace(CITE, " ").trim(), plain: rp, refs: [], kind: rule || (first && !(namesDrug(rp) && /\d/.test(rp))) ? "meta" : "claim", row: rule ? "rule" : first ? "top" : "row", last: true });
+        continue;
+      }
       var mBullet = /^(\s*(?:[-*•]|\d+[.)])\s+)/.exec(line);
       var prefix = mBullet ? mBullet[1] : "";
       var body = line.slice(prefix.length).replace(/^#+\s*/, "").trim();
@@ -326,6 +338,26 @@
   }
 
   /** One claim against the passages. passagesF: facts(passage.text) per passage, in order. */
+  /* "300,000 IU colecalciferol orally once" passed because the figure is on the page, which says "300,000 IU in total over 6 to 10 weeks"
+   * (phone model on the Mac, 2026-12-24). Wrong when a sentence with that figure spreads it out and none gives it as a single dose. */
+  var ONE_DOSE = /\b(?:single dose|one[- ]time|one dose|stat|once(?!\s*(?:daily|weekly|monthly|yearly|nightly|a |an |per |every|each|in |after|before|the |if |when|stable|bleeding|\w+ing)))\b/i;
+  var SPREAD = /\b(?:in total|total (?:dose )?(?:of|over)|over (?:about )?\d+(?:\s*(?:to|-|\u2013)\s*\d+)?\s*(?:days?|weeks?|months?)|(?:in|into) (?:\w+ )?(?:divided|equal) doses)\b/i;
+  function spreadDose(text, F, passagesF) {
+    if (!ONE_DOSE.test(text)) return null;
+    for (var i = 0; i < F.nums.length; i++) {
+      if (F.nums[i].fam === "time" || F.nums[i].fam === "n") continue;
+      var on = -1, one = false;
+      for (var p = 0; p < passagesF.length; p++) {
+        var parts = String(passagesF[p].src || "").split(/[.;]\s+|\n+/);
+        for (var k = 0; k < parts.length; k++) {
+          if (!hasNum(facts(parts[k]), F.nums[i].key)) continue;
+          if (ONE_DOSE.test(parts[k])) one = true; else if (SPREAD.test(parts[k])) on = p;
+        }
+      }
+      if (on >= 0 && !one) return { p: on, dose: F.nums[i].raw };
+    }
+    return null;
+  }
   function verifyClaim(claim, passagesF, questionF) {
     if (claim.kind !== "claim") return { status: "meta", refs: [], why: [] };
     var F = facts(claim.plain), why = [], refs = {}, clinician = false, missing = 0, pairOk = false;
@@ -362,6 +394,8 @@
       else { missing++; why.push(F.drugs[d].name + " not in the reference"); }
     }
     if (missing) return { status: "unsupported", refs: [], why: why };
+    var spread = spreadDose(claim.plain, F, passagesF);
+    if (spread) return { status: "contradicted", refs: [spread.p + 1], why: ["the reference spreads " + spread.dose + " over time, it is not one dose"] };
     // 4. concept overlap for the prose of the claim (paraphrase, never phrase match)
     var best = { cov: 0, hit: 0, n: 0 }, bestP = -1;
     for (var s = 0; s < passagesF.length; s++) { var cv = coverage(F.terms, passagesF[s]); if (cv.cov > best.cov || (cv.cov === best.cov && cv.hit > best.hit)) { best = cv; bestP = s; } }
@@ -393,6 +427,31 @@
    * opts: allowGeneral, inlineRefs, expand(q), drugs[] (tagger names), lexicon (drug-lexicon.js shape
    *       { generics[], brands{} } or a plain array of names; absent = suffix rule only).
    */
+  /** "| **RMSF** | tick bite | no eschar |" as a plain statement: "**RMSF**: tick bite; no eschar". */
+  function rowText(t) {
+    var c = t.replace(/^\s*\||\|\s*$/g, "").split("|").map(function (x) { return x.trim(); }).filter(Boolean);
+    return c.length > 1 ? c[0] + ": " + c.slice(1).join("; ") : c.join("");
+  }
+  /** A table that lost its header or all its rows, and a heading that lost everything under it, do not stay behind. */
+  function tidyLayout(items) {
+    var out = [], i, j;
+    for (i = 0; i < items.length; i++) {
+      if (!items[i].row) { out.push(items[i]); continue; }
+      var rows = [], top = null, rule = null;
+      for (; i < items.length && items[i].row; i++) { if (items[i].row === "top") top = items[i]; else if (items[i].row === "rule") rule = items[i]; else rows.push(items[i]); }
+      i--;
+      if (top && rows.length) { out.push(top); if (rule) out.push(rule); out = out.concat(rows); }
+      else if (top && !rule) out.push(top);
+      else rows.forEach(function (r) { r.prefix = "- "; r.out = rowText(r.out); out.push(r); });
+    }
+    for (i = out.length - 1; i >= 0; i--) {
+      if (!out[i].head) continue;
+      for (j = i + 1; j < out.length && out[j].kind === "blank"; j++);
+      if (j >= out.length || (out[j].head && out[j].head <= out[i].head) || /^verify against/i.test(out[j].plain || "")) out.splice(i, 1);
+    }
+    return out;
+  }
+
   function groundAnswer(answer, passages, question, opts) {
     try { return groundOnce(answer, passages, question, opts || {}); }
     // The per-call lexicon and tagger names never leak into a later standalone facts() call.
@@ -409,7 +468,7 @@
         if (nm.length >= 3 && !NOT_DRUG[nm] && _extraDrugs.indexOf(nm) < 0) _extraDrugs.push(nm);
       }
     }
-    var pf = (passages || []).map(function (p) { return facts(p && p.text || ""); });
+    var pf = (passages || []).map(function (p) { var f = facts(p && p.text || ""); f.src = p && (p.page || p.text) || ""; return f; });
     var qf = facts(question || "");
     var claims = splitClaims(answer), stats = { supported: 0, clinician: 0, unsupported: 0, contradicted: 0, meta: 0 };
     var kept = [], general = [], removed = [], cites = {};
@@ -422,13 +481,15 @@
       if (v.status === "supported" || v.status === "clinician" || v.status === "meta") {
         if (v.status === "supported" && opts.inlineRefs !== false && v.refs.length) {
           v.refs.slice(0, 2).forEach(function (n) { cites[n] = passages[n - 1]; });
-          c.out = c.text + " [" + v.refs.slice(0, 2).join(",") + "]";
+          var mark = " [" + v.refs.slice(0, 2).join(",") + "]";
+          c.out = c.row ? c.text.replace(/\s*\|?\s*$/, mark + " |") : c.text + mark;
         } else c.out = c.text;
         kept.push(c);
-      } else if (v.status === "unsupported" && opts.allowGeneral) { general.push(c); }
+      } else if (v.status === "unsupported" && opts.allowGeneral && !c.head && c.row !== "top") { general.push(c); }
       else removed.push(c);
     }
     // rebuild lines: a bullet whose every sentence was removed disappears with it
+    kept = tidyLayout(kept);
     var lines = [], cur = null;
     for (var k = 0; k < kept.length; k++) {
       var kc = kept[k];
@@ -443,7 +504,7 @@
     var verdict = supported === 0 ? "ungrounded" : (stats.unsupported + stats.contradicted === 0 ? "grounded" : "partial");
     return {
       text: text,
-      general: general.map(function (g) { return "- " + g.text; }).join("\n"),
+      general: general.map(function (g) { return "- " + (g.row ? rowText(g.text) : g.text); }).join("\n"),
       removed: removed.map(function (r) { return { text: r.text, status: r.status, why: r.why }; }),
       claims: claims.filter(function (c) { return c.kind !== "blank"; }).map(function (c) { return { text: c.text, status: c.status, refs: c.refsOut || [], why: c.why || [] }; }),
       stats: stats, verdict: verdict, citations: cites

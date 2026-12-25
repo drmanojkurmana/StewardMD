@@ -471,10 +471,17 @@ test("RxChoice Phase C: prescription pad selection wiring re-runs safety and tra
   assert.ok(modal.indexOf("refreshSafety()") >= 0, "modal selection re-runs safety with the new product");
   assert.ok(modal.indexOf('[data-f="drug"]') === -1 && modal.indexOf('[data-f="dose"]') === -1, "modal selection touches no clinical field");
 
-  const inline = code.slice(code.indexOf("function onPick(cat, opt, allRes)"), code.indexOf("SMD_RXCHOICE_UI.renderInlineTray(b, res, curBrand, onPick);"));
+  const inline = code.slice(code.indexOf("function onPick(cat, opt, allRes)"), code.indexOf("function onStrengthPick(key)"));
   assert.ok(inline.indexOf("brandIn.value = opt.brand") >= 0, "inline selection writes only the brand input");
   assert.ok(inline.indexOf("recordSelection") >= 0, "inline selection records the audit event");
   assert.ok(inline.indexOf("refreshSafety()") >= 0, "inline selection re-runs safety with the new product");
+  assert.ok(inline.indexOf("onStrengthPick") >= 0, "the tray receives the strength-pick callback");
+
+  // Audit P0: tapping a strength re-resolves the same line at that strength and repaints.
+  const pick = code.slice(code.indexOf("function onStrengthPick(key)"), code.indexOf("SMD_RXCHOICE_UI.resolveLine(lineObj).then"));
+  assert.ok(pick.indexOf("resolveLine(lineObj, { strengthKey: key })") >= 0, "strength tap re-resolves with the tapped key");
+  assert.ok(pick.indexOf("show(res2)") >= 0, "strength tap repaints through the same show() path");
+  assert.ok(pick.indexOf("brandIn.value =") === -1, "a strength tap never writes the brand (reading the inputs back to guard against edits is fine)");
 });
 
 test("RxChoice Phase C: modal results are copied to print state, never aliased", () => {
@@ -541,19 +548,32 @@ test("RxChoice Sprint 2: resolves standard adult combinations (Montair LC) and r
     duration: "10"
   };
 
+  // Audit P0 (2026-12-12): "Montair LC" states no strength, so nothing is auto-picked any more.
+  // The old FDC_REGISTRY stamped brand:5mg|10mg onto it. Now the doctor picks the strength from
+  // the groups the alternatives establish themselves, then the same four cards appear.
   const res = await env.SMD_RXCHOICE_UI.resolveLine(line);
   assert.ok(res, "Montair LC should resolve");
-  assert.equal(res.reason, "ok");
   assert.equal(res.prescribed.brand, "Montair-LC Tablet");
-  assert.ok(res.generic, "Generic should be populated");
-  assert.equal(res.generic.brand, "Pilzine M 5mg/10mg Tablet");
-  assert.ok(res.balanced, "Balanced should be populated");
-  assert.ok(res.premium, "Premium should be populated");
+  assert.equal(res.needsStrength, true, "an unstated strength must ask, never guess");
+  assert.equal(res.generic, null, "no card is offered before the pick");
+  assert.equal(res.strengthGroups.length, 1);
+  assert.equal(res.strengthGroups[0].key, "brand:5mg|10mg");
+  assert.equal(res.strengthGroups[0].provenance, "brand name");
+  assert.equal(res.strengthGroups[0].count, 3, "the three explicit adult products; the Kid product is population-excluded and bare Montair-LC itself joins no group");
+
+  const picked = await env.SMD_RXCHOICE_UI.resolveLine(line, { strengthKey: res.strengthGroups[0].key });
+  assert.equal(picked.reason, "ok");
+  assert.equal(picked.prescribed.brand, "Montair-LC Tablet");
+  assert.equal(picked.strengthProvenance, "doctor");
+  assert.ok(picked.generic, "Generic should be populated after the pick");
+  assert.equal(picked.generic.brand, "Pilzine M 5mg/10mg Tablet");
+  assert.ok(picked.balanced, "Balanced should be populated");
+  assert.ok(picked.premium, "Premium should be populated");
 
   // Invariant: Pediatric product must NEVER be chosen for adult prescription
-  assert.notEqual(res.generic.brand, "Miontizee-L Kid Tablet");
-  assert.notEqual(res.balanced.brand, "Miontizee-L Kid Tablet");
-  assert.notEqual(res.premium.brand, "Miontizee-L Kid Tablet");
+  assert.notEqual(picked.generic.brand, "Miontizee-L Kid Tablet");
+  assert.notEqual(picked.balanced.brand, "Miontizee-L Kid Tablet");
+  assert.notEqual(picked.premium.brand, "Miontizee-L Kid Tablet");
 });
 
 test("RxChoice Safety: prevents cross-molecule brand match (Ascoril LD Syrup must NEVER resolve to Deflazacort)", async () => {
@@ -617,9 +637,11 @@ test("RxChoice Safety: prevents cross-molecule brand match (Ascoril LD Syrup mus
 
 test("RxChoice: uncatalogued brand fallback (Ambro GT Syrup) resolves alternatives for generic", async () => {
   const env = createEnv();
+  // Candidates state their strength in the composition. The typed line does not, so (audit P0)
+  // the fallback must ask for a strength pick instead of stamping a registry default onto both.
   const AMBRO_GUAIF_ROWS = [
-    { id: 501, brand: "Ambrodil Syrup", composition: "Ambroxol + Guaifenesin", manufacturer: "Aristo Pharmaceuticals", mrp: 65, form: "syrup", pack: "bottle of 100 ml", discontinued: 0 },
-    { id: 502, brand: "Mucolite Syrup", composition: "Ambroxol + Guaifenesin", manufacturer: "Dr Reddy's Laboratories", mrp: 95, form: "syrup", pack: "bottle of 100 ml", discontinued: 0 }
+    { id: 501, brand: "Ambrodil Syrup", composition: "Ambroxol (30mg) + Guaifenesin (50mg)", manufacturer: "Aristo Pharmaceuticals", mrp: 65, form: "syrup", pack: "bottle of 100 ml", discontinued: 0 },
+    { id: 502, brand: "Mucolite Syrup", composition: "Ambroxol (30mg) + Guaifenesin (50mg)", manufacturer: "Dr Reddy's Laboratories", mrp: 95, form: "syrup", pack: "bottle of 100 ml", discontinued: 0 }
   ];
 
   // Brand "Ambro GT Syrup" is not in searchBrands
@@ -637,9 +659,76 @@ test("RxChoice: uncatalogued brand fallback (Ambro GT Syrup) resolves alternativ
   const res = await env.SMD_RXCHOICE_UI.resolveLine(line);
   assert.ok(res, "Result must resolve");
   assert.equal(res.prescribed.brand, "Ambro GT Syrup");
-  assert.ok(res.generic, "Generic syrup should be found");
-  assert.equal(res.generic.brand, "Ambrodil Syrup");
-  assert.ok(res.balanced, "Balanced syrup should be found");
+  assert.equal(res.needsStrength, true, "the typed line states no strength, so it must ask");
+  assert.equal(res.generic, null);
+  assert.equal(res.strengthGroups.length, 1);
+  assert.equal(res.strengthGroups[0].key, "comp:ambroxol=30mg|guaifenesin=50mg");
+  assert.equal(res.strengthGroups[0].provenance, "composition");
+
+  const picked = await env.SMD_RXCHOICE_UI.resolveLine(line, { strengthKey: res.strengthGroups[0].key });
+  assert.ok(picked.generic, "Generic syrup should be found after the pick");
+  assert.equal(picked.generic.brand, "Ambrodil Syrup");
+  assert.ok(picked.balanced, "Balanced syrup should be found");
+});
+
+/* Audit P0: the inline tray shows one tappable button per stated strength and fires the pick. */
+function makeStrengthContainer() {
+  var btns = [];
+  var c = {
+    _html: "",
+    querySelectorAll: function (sel) { return sel === "[data-rxc-strength]" ? btns : []; }
+  };
+  Object.defineProperty(c, "innerHTML", {
+    get: function () { return this._html; },
+    set: function (h) {
+      this._html = String(h);
+      btns = [];
+      var re = /data-rxc-strength="([^"]+)"/g, m;
+      while ((m = re.exec(this._html))) {
+        btns.push({
+          _v: m[1], listeners: {},
+          getAttribute: function () { return this._v; },
+          addEventListener: function (ev, fn) { this.listeners[ev] = fn; },
+          click: function () { this.listeners.click({ preventDefault: function () {} }); }
+        });
+      }
+    }
+  });
+  return c;
+}
+
+test("RxChoice Audit P0: tray strength picker fires the tapped strength and changes no brand", async () => {
+  const env = createEnv();
+  const ROWS = [
+    { id: 601, brand: "Pan-D Tablet", composition: "Domperidone + Pantoprazole", manufacturer: "Alkem", mrp: 150, form: "tablet", pack: "strip of 10 tablets", discontinued: 0 },
+    { id: 602, brand: "Pandole 10mg/40mg Tablet", composition: "Domperidone + Pantoprazole", manufacturer: "Mankind", mrp: 60, form: "tablet", pack: "strip of 10 tablets", discontinued: 0 },
+    { id: 603, brand: "Pantodac DSR Tablet", composition: "Pantoprazole (40mg) + Domperidone (30mg)", manufacturer: "Zydus", mrp: 190, form: "tablet", pack: "strip of 10 tablets", discontinued: 0 }
+  ];
+  env.MEDAPI.searchBrands = (q) => Promise.resolve({ results: ROWS.filter(r => r.brand.toLowerCase().indexOf(String(q).toLowerCase()) >= 0) });
+  env.MEDAPI.composition = (name) => Promise.resolve({ composition: name, brands: ROWS });
+  const ui = env.SMD_RXCHOICE_UI;
+  const line = { drug: "Domperidone + Pantoprazole", brand: "Pan-D", dose: "1 tab", freq: "OD", duration: "5 days" };
+  const res = await ui.resolveLine(line);
+  assert.equal(res.needsStrength, true);
+  assert.equal(res.strengthGroups.length, 2);
+
+  const box = makeStrengthContainer();
+  let pickedKey = null, pickedResult = null;
+  ui.renderInlineTray(box, res, "Pan-D", () => { throw new Error("brand must not be written on a strength tap"); }, (key, r2) => { pickedKey = key; pickedResult = r2; });
+  assert.ok(box.innerHTML.indexOf("not stated") >= 0, "the tray explains the missing strength");
+  assert.ok(box.innerHTML.indexOf("from brand name") >= 0, "provenance is shown on the button");
+  assert.ok(box.innerHTML.indexOf("from composition") >= 0, "both provenances appear");
+  assert.ok(box.innerHTML.indexOf("rxc-icard") === -1, "no product cards before the pick");
+
+  const btns = box.querySelectorAll("[data-rxc-strength]");
+  assert.equal(btns.length, 2, "one tap target per stated strength");
+  btns[0].click();
+  assert.equal(pickedKey, res.strengthGroups[0].key);
+  assert.equal(pickedResult, res);
+
+  const picked = await ui.resolveLine(line, { strengthKey: pickedKey });
+  assert.equal(picked.reason, "ok");
+  assert.equal(ui.strengthLine(picked.prescribed), "Strength: 10mg, 40mg (from brand name) · picked by you");
 });
 
 

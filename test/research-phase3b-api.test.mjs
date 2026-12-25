@@ -782,7 +782,7 @@ test("suggest: extraction suggestions stored unverified, never auto-applied; PHI
   /* Gateway framing + tier routing + no tools. */
   assert.equal(llm.calls.length, 1);
   assert.ok(llm.calls[0].opts.system.startsWith(RESEARCH_FRAMING));
-  assert.equal(llm.calls[0].opts.model, "gemini-3.1-flash-lite");
+  assert.equal(llm.calls[0].opts.model, "deepseek:v4.1@flash-1214");
   assert.equal(llm.calls[0].opts.tools, undefined);
   /* Usage logged + credits settled (reserve/release/settle on the suggestion ref). */
   const usage = env.RESEARCH_DB._db.prepare("SELECT * FROM research_ai_usage WHERE step='extraction_suggestion'").all();

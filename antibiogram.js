@@ -580,7 +580,7 @@
   }
 
   /* ───────────────────────────  STATE / DOM  ─────────────────────────── */
-  var root = null, tab = "coverage", lastTab = null, covSel = null, covSelType = null, srcKey = "national", tEl, tTimer;
+  var root = null, tab = "coverage", lastTab = null, covSel = null, covSelType = null, selCell = null, srcKey = "national", tEl, tTimer;
   var filterQuery = "", filterBand = "all";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -751,6 +751,7 @@
 
     h += '<div class="abg-dossier-actions">' +
       '<button class="abg-dossier-btn-isolate" data-act="isolate-drug-from-modal" data-drug-idx="' + di + '">Show on the grid</button>' +
+      ((window.BC_UI && window.BC_UI.on()) ? '<button class="abg-dossier-btn-done" data-act="bc-add-cart" data-agent="' + esc(d.agent) + '">Add to BugCompass cart</button>' : '') +
     '</div>';
 
     h += '</div></div>';
@@ -903,6 +904,7 @@
 
     h += '<div class="abg-dossier-actions">' +
       '<button class="abg-dossier-btn-isolate" data-act="isolate-from-dossier" data-org-id="' + esc(orgId) + '">Show on the grid</button>' +
+      ((window.BC_UI && window.BC_UI.on()) ? '<button class="abg-dossier-btn-isolate" data-act="bc-add-wanted" data-org-id="' + esc(orgId) + '">Add to Most Wanted</button>' : '') +
       '<button class="abg-dossier-btn-done" data-act="dismiss-dossier">Done</button>' +
     '</div>';
 
@@ -997,12 +999,19 @@
     _rotateDismissed = false;
     if (opts && opts.tab) tab = opts.tab;
     if (opts && opts.scope && window.ABG_V2) window.ABG_V2.state.scope = opts.scope;
-    if (root) { root.classList.add("on"); document.body.style.overflow = "hidden"; enableRotate(); if (opts) render(); return; }
+    if (opts && opts.rxPatient && window.BC_RX && typeof window.BC_RX.setPatient === "function") {
+      window.BC_RX.setPatient(opts.rxPatient, opts.rxSource || "");
+    }
+    var overHost = !!(opts && (opts.fromHost === "icu" || opts.fromHost === "ward"));
+    if (root) {
+      if (overHost) root.classList.add("abg-over-host");
+      root.classList.add("on"); document.body.style.overflow = "hidden"; enableRotate(); if (opts) render(); return;
+    }
     injectCSS();
     // smd-books-keep: page numbers here are source locators ("page 12"), not textbook citations for
     // the app-wide book scrub (emoji-icons.js) to remove.
     // no-druglink (pro): drug-link.js leaves names in this data screen plain (no glow, no bold).
-    root = document.createElement("div"); root.className = "abg smd-books-keep" + (pro() ? " abg-pro no-druglink" : ""); root.id = "abgOverlay";
+    root = document.createElement("div"); root.className = "abg smd-books-keep" + (pro() ? " abg-pro no-druglink" : "") + (overHost ? " abg-over-host" : ""); root.id = "abgOverlay";
     root.innerHTML = shell();
     document.body.appendChild(root);
     render();
@@ -1011,7 +1020,11 @@
     document.body.style.overflow = "hidden";
     enableRotate();
   }
-  function close() { if (root) { root.classList.remove("on"); document.body.style.overflow = ""; } disableRotate(); }
+  function close() {
+    if (root) { root.classList.remove("on"); root.classList.remove("abg-over-host"); document.body.style.overflow = ""; }
+    disableRotate();
+    try { if (window.BC_RX && typeof window.BC_RX.clearPatientMemory === "function") window.BC_RX.clearPatientMemory(); } catch (e) {}
+  }
 
   /* ─────────────── Rotation: unlock for the wide grid + rotate hint ─────────────── */
   var _isPortrait = function () {
@@ -1032,6 +1045,7 @@
   function onOrient() {
     if (_isPortrait()) { if (root && root.classList.contains("on")) showRotateHint(); }
     else hideRotateHint();   // rotated to landscape — the hint has done its job
+    if (root && root.classList.contains("on") && tab === "coverage") syncStickyHeaderOffsets();
   }
   var _rotateTimer = null;
   var _rotateDismissed = false;  // once dismissed (auto or manual), never re-show until next open()
@@ -1062,15 +1076,16 @@
   function shell() {
     return '' +
       '<div class="abg-top">' +
-        '<button class="abg-back" data-act="close" aria-label="Back">‹ Back</button>' +
         '<div class="abg-ttl-wrap">' +
           '<div class="abg-ttl">Antibiogram</div>' +
           '<div class="abg-subttl">' + (pro() ? "Expected spectrum of activity, for teaching. Tap a drug, organism or cell." : "Spectrum &amp; Susceptibility Guide") + '</div>' +
         '</div>' +
-        '<button class="abg-reset-btn" data-act="reset-all" title="Reset selections and filters">Reset</button>' +
+        '<button class="abg-reset-btn" data-act="reset-all" title="Reset selections and filters" aria-label="Reset selections and filters">' + ((pro() && abIco("refresh")) || "Reset") + '</button>' +
+        '<button class="abg-back" data-act="close" aria-label="Close" title="Close">' + ((pro() && abIco("close")) || "‹ Back") + '</button>' +
       '</div>' +
       '<div class="abg-tabs" role="tablist">' +
         '<button class="abg-tab on" data-tab="coverage" role="tab">' + (pro() && v2() ? "Spectrum" : "Antibiotic coverage") + '</button>' +
+        ((window.BC_UI && window.BC_UI.on()) ? '<button class="abg-tab" data-tab="compass" role="tab">BugCompass</button>' : '') +
         (v2() ? window.ABG_V2.tabs().map(function (t) { return '<button class="abg-tab" data-tab="' + t[0] + '" role="tab">' + t[1] + '</button>'; }).join("") :
           '<button class="abg-tab" data-tab="resistance" role="tab">Resistance rates</button>') +
       '</div>' +
@@ -1088,17 +1103,27 @@
     return { root: root, render: render, toast: toast,
       setTab: function (t) { tab = t; render(); },
       openDrug: function (name) { showDrugModal(name); },
-      openOrg: function (name) { showOrgDossierByName(name); } };
+      openOrg: function (name) { showOrgDossierByName(name); },
+      openOrgId: function (id) { showOrgDossier(id); } };
   }
 
   /* ───────────────────────────  RENDER  ─────────────────────────── */
   function render() {
+    var compassOn = !!(window.BC_UI && window.BC_UI.on());
+    if (tab === "compass" && !compassOn) tab = "coverage";
     var shownTab = (tab === "sources" && !root.querySelector('.abg-tab[data-tab="sources"]')) ? "resistance" : tab;
+    root.classList.toggle("abg-on-spectrum", tab === "coverage");
+    root.classList.toggle("abg-on-compass", tab === "compass");   // iPhone: the page never pans sideways (owner recording 2026-12-13)   // landscape phone: grid only (owner 2026-12-13)
     [].forEach.call(root.querySelectorAll(".abg-tab"), function (b) { var on = b.getAttribute("data-tab") === shownTab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
     var body = root.querySelector("#abgBody"), keep = body.scrollTop;
-    if (tab !== "coverage" && v2()) body.innerHTML = window.ABG_V2.render(tab, function () { if (root && tab !== "coverage") render(); });
+    var prevSc = (tab === "coverage" && lastTab === "coverage") ? body.querySelector(".abg-scroll") : null;
+    var keepGridY = prevSc ? prevSc.scrollTop : 0, keepGridX = prevSc ? prevSc.scrollLeft : 0;
+    if (tab === "compass" && compassOn) body.innerHTML = window.BC_UI.render(v2api());
+    else if (tab !== "coverage" && v2()) body.innerHTML = window.ABG_V2.render(tab, function () { if (root && tab !== "coverage" && tab !== "compass") render(); });
     else body.innerHTML = tab === "coverage" ? coverageView() : resistanceView();
     body.scrollTop = (tab === lastTab) ? keep : 0; lastTab = tab;
+    if (tab === "coverage") wireGridScroll(keepGridY, keepGridX);
+    if (tab === "compass" && compassOn && window.BC_UI.mounted) window.BC_UI.mounted(body, v2api());
   }
 
   /* Coverage grid + interactive summary + search & category filters */
@@ -1128,7 +1153,12 @@
   function updateGridOnly() {
     if (!root) return;
     var container = root.querySelector("#abgGridContainer");
-    if (container) container.innerHTML = gridTableHtml();
+    var prevSc = container && container.querySelector(".abg-scroll");
+    var keepY = prevSc ? prevSc.scrollTop : 0, keepX = prevSc ? prevSc.scrollLeft : 0;
+    if (container) {
+      container.innerHTML = gridTableHtml();
+      wireGridScroll(keepY, keepX);
+    }
     var sum = root.querySelector("#abgSum");
     if (sum) sum.innerHTML = coverageSummary();
     var searchBox = root.querySelector(".abg-search-box");
@@ -1177,7 +1207,7 @@
       '</div>';
     }
 
-    var h = '<div class="abg-scroll"><table class="abg-grid"><thead>';
+    var h = '<div class="abg-scroll" tabindex="0" role="region" aria-label="Antibiotic spectrum grid"><table class="abg-grid"><thead>';
     if (filterBand === "all") {
       var solo = {}; BANDS.forEach(function (b) { if (b.groups.length === 1) solo[b.groups[0]] = 1; });
       var span = {}; GROUPS.forEach(function (g) { span[g.id] = g.cols.length; });
@@ -1203,9 +1233,11 @@
 
     h += '<tr class="abg-orgh">';
     viewCols.forEach(function (c) {
-      var on = (covSelType === "org" && covSel === c.id) ? " sel" : "";
-      h += '<th class="abg-ch g-' + c.group + on + '" data-org="' + c.id + '" title="Details for this organism">' +
-        '<button class="abg-ch-btn" data-act="show-org-dossier" data-org-id="' + esc(c.id) + '" title="Microbiology notes">' +
+      var isColSel = (covSelType === "org" && covSel === c.id);
+      var isColCross = (selCell && selCell.org === c.id && !isColSel);
+      var cls = (isColSel ? " sel" : "") + (isColCross ? " cross" : "");
+      h += '<th class="abg-ch g-' + c.group + cls + '" data-org="' + c.id + '" scope="col" aria-selected="' + (isColSel ? "true" : "false") + '" title="Tap to highlight; tap again for details">' +
+        '<button type="button" class="abg-ch-btn" data-org-id="' + esc(c.id) + '" aria-pressed="' + (isColSel ? "true" : "false") + '" title="Tap to highlight; tap again for details">' +
           esc(c.label) +
         '</button>' +
       '</th>';
@@ -1215,14 +1247,15 @@
     var lastCls = null;
     viewDrugs.forEach(function (item) {
       var d = item.d, i = item.i;
-      var rowOn = (covSelType === "drug" && covSel === i) ? " sel" : "";
-      var dim = covSel !== null && !rowOn && covSelType === "drug" ? " dim" : "";
+      var rowOn = (covSelType === "drug" && covSel === i && !selCell);
+      var rowCross = (selCell && selCell.drug === i);
+      var rowCls = (rowOn ? " sel" : "") + (rowCross ? " cross" : "");
       var newCls = d.cls !== lastCls; lastCls = d.cls;
-      h += '<tr class="abg-drow' + rowOn + dim + '" data-drug="' + i + '">';
-      h += '<td class="abg-rowh">' +
+      h += '<tr class="abg-drow' + rowCls + '" data-drug="' + i + '">';
+      h += '<td class="abg-rowh" role="rowheader" aria-selected="' + (rowOn ? "true" : "false") + '">' +
         (newCls ? '<span class="abg-cls">' + esc(d.cls) + '</span>' : '') +
         '<div class="abg-agent-wrap">' +
-          '<button class="abg-agent-btn" data-act="open-abx" data-agent="' + esc(d.agent) + '" title="Coverage of this antibiotic">' +
+          '<button type="button" class="abg-agent-btn" data-agent="' + esc(d.agent) + '" aria-pressed="' + (rowOn ? "true" : "false") + '" title="Tap to highlight; tap again for details">' +
             esc(d.agent) +
           '</button>' +
         '</div>' +
@@ -1230,8 +1263,10 @@
       viewCols.forEach(function (c) {
         var st = (d.cov && d.cov[c.id]) || 0;
         var hl = "";
-        if (covSelType === "org" && covSel === c.id) hl = " col";
-        if ((covSelType === "org" && covSel === c.id) || (covSelType === "drug" && covSel === i)) hl += " hit";
+        if (covSelType === "org" && covSel === c.id) hl += " col";
+        if (rowOn) hl += " row";
+        if (selCell && selCell.org === c.id && !(covSelType === "org" && covSel === c.id)) hl += " cross-col";
+        if (selCell && selCell.drug === i && selCell.org === c.id) hl += " hit";
         var cls = st === 2 ? "on" : st === 1 ? "part" : "no";
         var sym = ABG_SVG[cls];
         h += '<td class="abg-cell ' + cls + hl + '" data-org-id="' + esc(c.id) + '"><i class="abg-cell-sym">' + sym + '</i></td>';
@@ -1242,6 +1277,111 @@
     h += '</tbody></table></div>';
     h += '<div class="abg-legend"><span><i class="sw on"></i>Reliably active</span><span><i class="sw part"></i>Variable or not first-line</span><span><i class="sw no"></i>Not active</span><span class="abg-src">Reference spectrum (IDSA; CLSI M100, 2024). Check it against your local antibiogram.</span></div>';
     return h;
+  }
+
+  function syncStickyHeaderOffsets() {
+    if (!root) return;
+    var sc = root.querySelector(".abg-scroll");
+    if (!sc) return;
+    var hd = sc.querySelector("thead");
+    var bandCell = hd && (hd.querySelector("tr.abg-band th.abg-band-h:not([rowspan])") || hd.querySelector("tr.abg-band th.abg-band-h"));
+    var grpCell = hd && hd.querySelector("tr.abg-grp th");
+    var orghCell = hd && hd.querySelector("tr.abg-orgh th");
+    if (!hd || !bandCell) return;
+    var z = sc.offsetHeight > 0 ? (sc.getBoundingClientRect().height / sc.offsetHeight) : 1;
+    if (!(z > 0)) z = 1;
+    var h1 = bandCell.getBoundingClientRect().height / z;
+    var h2 = grpCell ? (grpCell.getBoundingClientRect().height / z) : 0;
+    var h3 = orghCell ? (orghCell.getBoundingClientRect().height / z) : 0;
+    sc.style.setProperty("--abg-r1", h1.toFixed(2) + "px");
+    sc.style.setProperty("--abg-r2", (h1 + h2).toFixed(2) + "px");
+    sc.style.setProperty("--abg-hd-h", Math.ceil(h1 + h2 + h3) + "px");
+  }
+
+  function wireGridScroll(keepY, keepX) {
+    if (!root) return;
+    var sc = root.querySelector(".abg-scroll");
+    if (!sc) return;
+    syncStickyHeaderOffsets();
+    if (keepY) sc.scrollTop = keepY;
+    if (keepX) sc.scrollLeft = keepX;
+    var syncScrollFlags = function () {
+      var sy = sc.scrollTop > 2, sx = sc.scrollLeft > 2;
+      if (sy !== !!sc.__abgSy) { sc.__abgSy = sy; sc.classList.toggle("is-scrolled-y", sy); }
+      if (sx !== !!sc.__abgSx) { sc.__abgSx = sx; sc.classList.toggle("is-scrolled-x", sx); }
+    };
+    if (!sc.__abgScrollWired) {
+      sc.__abgScrollWired = true;
+      sc.addEventListener("scroll", syncScrollFlags, { passive: true });
+    }
+    syncScrollFlags();
+    try {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { if (root && tab === "coverage") syncStickyHeaderOffsets(); });
+      }
+    } catch (e) {}
+  }
+
+  function showTapHint() {
+    try {
+      if (localStorage.getItem("smd_abg_tap_hint") === "1") return;
+      localStorage.setItem("smd_abg_tap_hint", "1");
+    } catch (e) {}
+    toast("Tap again for details");
+  }
+
+  function syncGridSelection(keepVisibleEl) {
+    if (!root) return;
+    var grid = root.querySelector("#abgGridContainer .abg-grid");
+    if (!grid) return render();
+    [].forEach.call(grid.querySelectorAll("th.abg-ch[data-org]"), function (th) {
+      var oid = th.getAttribute("data-org");
+      var isColSel = (covSelType === "org" && covSel === oid);
+      var isColCross = (selCell && selCell.org === oid && !isColSel);
+      th.classList.toggle("sel", !!isColSel);
+      th.classList.toggle("cross", !!isColCross);
+      th.setAttribute("aria-selected", isColSel ? "true" : "false");
+      var cbtn = th.querySelector(".abg-ch-btn");
+      if (cbtn) cbtn.setAttribute("aria-pressed", isColSel ? "true" : "false");
+    });
+    [].forEach.call(grid.querySelectorAll("tbody tr.abg-drow[data-drug]"), function (tr) {
+      var di = +tr.getAttribute("data-drug");
+      var isRowSel = (covSelType === "drug" && covSel === di && !selCell);
+      var isRowCross = (selCell && selCell.drug === di);
+      tr.classList.toggle("sel", !!isRowSel);
+      tr.classList.toggle("cross", !!isRowCross);
+      var rowh = tr.querySelector(".abg-rowh");
+      if (rowh) rowh.setAttribute("aria-selected", isRowSel ? "true" : "false");
+      var abtn = tr.querySelector(".abg-agent-btn");
+      if (abtn) abtn.setAttribute("aria-pressed", isRowSel ? "true" : "false");
+      [].forEach.call(tr.querySelectorAll("td.abg-cell[data-org-id]"), function (td) {
+        var oid = td.getAttribute("data-org-id");
+        var isCol = (covSelType === "org" && covSel === oid);
+        var isCrossCol = (selCell && selCell.org === oid && !isCol);
+        var isHit = (selCell && selCell.drug === di && selCell.org === oid);
+        td.classList.toggle("col", !!isCol);
+        td.classList.toggle("row", !!isRowSel);
+        td.classList.toggle("cross-col", !!isCrossCol);
+        td.classList.toggle("hit", !!isHit);
+      });
+    });
+    var sum = root.querySelector("#abgSum");
+    if (sum) sum.innerHTML = coverageSummary();
+    if (keepVisibleEl) {
+      var sc = root.querySelector(".abg-scroll");
+      var body = root.querySelector("#abgBody");
+      if (sc && body) {
+        var sr = sc.getBoundingClientRect();
+        var br = body.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        if (sr.top + Math.min(280, sr.height) > vh) {
+          body.scrollTop += Math.max(0, sr.top - br.top - 8);
+        } else if (keepVisibleEl.closest && keepVisibleEl.closest("tbody")) {
+          var rect = keepVisibleEl.getBoundingClientRect();
+          if (rect.bottom > vh - 16) body.scrollTop += (rect.bottom - (vh - 16));
+        }
+      }
+    }
   }
 
   function coverageSummary() {
@@ -1406,6 +1546,7 @@
   /* ───────────────────────────  EVENTS  ─────────────────────────── */
   function bind() {
     root.addEventListener("click", function (e) {
+      if (tab === "compass" && window.BC_UI && window.BC_UI.on() && window.BC_UI.click(e, v2api())) return;
       if (v2() && window.ABG_V2.click(e, v2api())) return;
       // 0. Backdrop click dismiss for all modal sheets
       if (e.target && e.target.classList && e.target.classList.contains("abg-modal-sheet")) {
@@ -1421,9 +1562,16 @@
       if (btn) {
         var act = btn.getAttribute("data-act");
         if (act === "close") return close();
-        if (act === "clearcov") { covSel = null; covSelType = null; return render(); }
+        if (act === "clearcov") {
+          covSel = null;
+          covSelType = null;
+          selCell = null;
+          if (tab === "coverage" && root.querySelector("#abgGridContainer .abg-grid")) { syncGridSelection(); return; }
+          return render();
+        }
         if (act === "set-band") {
           filterBand = btn.getAttribute("data-band") || "all";
+          selCell = null;
           return render();
         }
         if (act === "clear-search") {
@@ -1437,6 +1585,7 @@
           filterBand = "all";
           covSel = null;
           covSelType = null;
+          selCell = null;
           return render();
         }
         if (act === "open-abx") {
@@ -1454,7 +1603,8 @@
           if (soid) {
             covSel = soid;
             covSelType = "org";
-            render();
+            selCell = null;
+            syncGridSelection();
             showOrgDossier(soid);
           }
           return;
@@ -1466,7 +1616,8 @@
               if (COVERAGE[ki].agent === agName) {
                 covSel = ki;
                 covSelType = "drug";
-                render();
+                selCell = null;
+                syncGridSelection();
                 showDrugModal(ki);
                 return;
               }
@@ -1492,7 +1643,8 @@
           if (oid) {
             covSel = oid;
             covSelType = "org";
-            render();
+            selCell = null;
+            syncGridSelection();
             showOrgDossier(oid);
           }
           return;
@@ -1542,6 +1694,7 @@
           tab = "coverage";
           covSel = isDrugIdx;
           covSelType = "drug";
+          selCell = null;
           render();
           var sumEl = root.querySelector("#abgSum");
           if (sumEl) sumEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1553,9 +1706,30 @@
           tab = "coverage";
           covSel = isOrgId;
           covSelType = "org";
+          selCell = null;
           render();
           var sumEl = root.querySelector("#abgSum");
           if (sumEl) sumEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+        if (act === "bc-add-cart") {
+          var bcAgent = btn.getAttribute("data-agent");
+          hideDrugModal();
+          if (bcAgent && window.BC_UI && window.BC_UI.on()) {
+            window.BC_UI.addToCart(bcAgent, v2api());
+            tab = "compass";
+            render();
+          }
+          return;
+        }
+        if (act === "bc-add-wanted") {
+          var bcOrg = btn.getAttribute("data-org-id");
+          hideOrgDossier();
+          if (bcOrg && window.BC_UI && window.BC_UI.on()) {
+            window.BC_UI.addToWanted(bcOrg, v2api());
+            tab = "compass";
+            render();
+          }
           return;
         }
       }
@@ -1567,15 +1741,20 @@
         return render();
       }
 
-      // 3. Grid interactions
+      // 3. Grid interactions (first tap highlights; second tap on the same selection opens details)
       if (tab === "coverage") {
         var colHeader = e.target.closest(".abg-ch[data-org]");
         if (colHeader) {
           var oid = colHeader.getAttribute("data-org");
-          covSel = oid;
-          covSelType = "org";
-          render();
-          showOrgDossier(oid);
+          if (covSelType === "org" && covSel === oid && !selCell) {
+            showOrgDossier(oid);
+          } else {
+            covSel = oid;
+            covSelType = "org";
+            selCell = null;
+            syncGridSelection(colHeader);
+            showTapHint();
+          }
           return;
         }
         var cell = e.target.closest(".abg-cell");
@@ -1585,21 +1764,31 @@
             var di = +tr.getAttribute("data-drug");
             var targetOid = cell.getAttribute("data-org-id");
             if (targetOid) {
-              covSel = di;
-              covSelType = "drug";
-              render();
-              showCellAction(di, targetOid);
+              if (selCell && selCell.drug === di && selCell.org === targetOid) {
+                showCellAction(di, targetOid);
+              } else {
+                selCell = { drug: di, org: targetOid };
+                covSel = di;
+                covSelType = "drug";
+                syncGridSelection(cell);
+                showTapHint();
+              }
               return;
             }
           }
         }
-        var dr = e.target.closest("[data-drug]");
-        if (dr && dr.classList.contains("abg-drow")) {
+        var dr = e.target.closest("tr.abg-drow[data-drug]");
+        if (dr) {
           var di = +dr.getAttribute("data-drug");
-          covSel = di;
-          covSelType = "drug";
-          render();
-          showDrugModal(di);
+          if (covSelType === "drug" && covSel === di && !selCell) {
+            showDrugModal(di);
+          } else {
+            covSel = di;
+            covSelType = "drug";
+            selCell = null;
+            syncGridSelection(dr);
+            showTapHint();
+          }
           return;
         }
       }
@@ -1617,6 +1806,7 @@
     });
 
     root.addEventListener("input", function (e) {
+      if (tab === "compass" && window.BC_UI && window.BC_UI.on() && window.BC_UI.input && window.BC_UI.input(e, v2api())) return;
       if (v2() && window.ABG_V2.input(e, v2api())) return;
       if (e.target && e.target.id === "abgSearch") {
         filterQuery = e.target.value;
@@ -1625,6 +1815,7 @@
     });
 
     root.addEventListener("change", function (e) {
+      if (tab === "compass" && window.BC_UI && window.BC_UI.on() && window.BC_UI.change(e, v2api())) return;
       if (v2() && window.ABG_V2.change(e, v2api())) return;
       if (e.target && e.target.id === "abgSrc") {
         if (window.HOSPITAL && window.HOSPITAL.setProfile) window.HOSPITAL.setProfile(e.target.value);
@@ -1657,6 +1848,7 @@
     s.textContent = [
       ".abg{--bg:#F8FAFC;--panel:#FFFFFF;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--tl:#0F766E;--tls:#CCFBF1;--f:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;position:fixed;inset:0;z-index:950;background:var(--bg);color:var(--ink);font-family:var(--f);display:flex;flex-direction:column;opacity:0;transform:translateY(8px);transition:opacity .22s cubic-bezier(.2,.8,.2,1),transform .22s cubic-bezier(.2,.8,.2,1);pointer-events:none}",
       ".abg.on{opacity:1;transform:none;pointer-events:auto}",
+      ".abg.abg-over-host{z-index:12600}",
       "body.dark .abg{--bg:#0B0F19;--panel:#111827;--ink:#F1F5F9;--mut:#94A3B8;--line:#1E293B;--tls:#0d3b36}",
       ".abg-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}",
       "body.dark .abg-top{background:rgba(17,24,39,.88)}",
@@ -1668,6 +1860,24 @@
       ".abg-reset-btn{border:none;background:rgba(100,116,139,.1);color:var(--mut);font:700 12px var(--f);padding:6px 11px;border-radius:20px;cursor:pointer;transition:background .15s,color .15s}",
       ".abg-reset-btn:active{background:var(--tls);color:var(--tl)}",
       ".abg-tabs{display:flex;gap:4px;padding:5px;margin:8px 16px 6px;background:rgba(0,0,0,.05);border-radius:14px;position:relative;z-index:10}",
+      "html #abgOverlay.abg-on-compass.abg:not(#_):not(#_) .abg-body{overflow-x:hidden;overscroll-behavior-x:none}",
+      /* Owner 2026-12-13 (iPhone, larger text): the tab row stretched the whole screen wider than the phone,
+         cutting the right edge. Tabs now scroll inside their own row; the screen is capped at the phone width.
+         Reset is a round icon on the Back row (owner drawing). */
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_){overflow-x:hidden}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;min-width:0;max-width:100%}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs::-webkit-scrollbar{display:none}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tab{flex:none}",
+      /* Owner 2026-12-13: tab text lines up with the content edges; on phones the row spans edge to edge. */
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs{padding:0 16px;gap:12px;justify-content:space-between}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tab{padding-left:0;padding-right:0}",
+      "@media (min-width:700px){html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs{padding:0 15px;gap:32px;justify-content:flex-start}}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn{width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;justify-self:end;background:var(--track);color:var(--ink2)}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn svg{width:19px;height:19px}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn:active{opacity:.6}",
+      /* Owner 2026-12-13: keep the big Antibiogram heading and subtitle; move the heading up into the top row,
+         with Reset and Close as two round buttons on the right. */
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-top{grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px;align-items:start;padding:calc(8px + env(safe-area-inset-top)) 14px 6px}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-ttl-wrap{grid-row:1;grid-column:1;padding:2px 2px 0}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn{grid-row:1;grid-column:2}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-back{grid-row:1;grid-column:3;width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--track);color:var(--ink2)}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-back svg{width:18px;height:18px}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-back:active{opacity:.6}",
+      "@media (orientation:landscape) and (max-height:560px){html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) .abg-top,html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) .abg-tabs,html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) .abg-filter-bar{display:none}html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) #abgBody{padding-top:4px;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}",
       "body.dark .abg-tabs{background:rgba(255,255,255,.07)}",
       ".abg-tab{flex:1;border:none;background:none;color:var(--mut);font:700 12.5px var(--f);padding:8px 10px;border-radius:10px;cursor:pointer;transition:all .18s cubic-bezier(.2,.8,.2,1);text-align:center}",
       ".abg-tab.on{background:var(--panel);color:var(--tl);box-shadow:0 2px 8px rgba(0,0,0,.08)}",
@@ -1676,7 +1886,7 @@
       /* Filter Bar & Search */
       ".abg-filter-bar{margin-bottom:10px;display:flex;flex-direction:column;gap:8px}",
       ".abg-search-box{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.02);transition:border-color .15s,box-shadow .15s}",
-      ".abg-search-box:focus-within{border-color:var(--tl);box-shadow:0 0 0 3px rgba(15,118,110,.12)}",
+      ".abg-search-box:focus-within{border-color:color-mix(in srgb,var(--ink) 32%,var(--line));box-shadow:none}",
       ".abg-search-icon{color:var(--mut);display:flex;align-items:center;flex:none}",
       ".abg-search-icon svg{width:15px;height:15px}",
       ".abg-search-input{flex:1;border:none;background:none;font:600 13px var(--f);color:var(--ink);outline:none;padding:0}",
@@ -1730,15 +1940,26 @@
       ".abg-empty-filter p{font:500 12.5px var(--f);margin-bottom:12px}",
       ".abg-reset-filter-btn{border:none;background:var(--tl);color:#fff;font:700 12px var(--f);padding:8px 16px;border-radius:20px;cursor:pointer}",
       /* Grid Table */
-      ".abg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 4px 16px rgba(0,0,0,.03)}",
+      ".abg-scroll{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:220px;max-height:calc(100vh - 340px);max-height:max(240px,calc(100vh - 340px));max-height:max(240px,calc(100dvh - 340px));scroll-padding-top:var(--abg-hd-h,108px);scroll-padding-left:160px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 4px 16px rgba(0,0,0,.03)}",
+      "@media (max-height:520px){.abg-scroll{min-height:200px;max-height:calc(100vh - 110px);max-height:max(200px,calc(100dvh - 110px))}}",
+      ".abg-scroll:focus-visible{outline:2px solid var(--tl);outline-offset:2px}",
       ".abg-grid{border-collapse:separate;border-spacing:0;font:600 11px var(--f);width:max-content;min-width:100%}",
       ".abg-grid th,.abg-grid td{border-bottom:1px solid var(--line);border-right:1px solid var(--line)}",
-      ".abg-rowh{position:sticky;left:0;z-index:2;background:var(--panel);text-align:left;padding:7px 10px;width:38vw;min-width:124px;max-width:154px;vertical-align:middle;box-shadow:2px 0 5px rgba(0,0,0,.02)}",
-      ".abg-corner{z-index:4;font:800 11px var(--f);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}",
+      ".abg-grid thead th{position:-webkit-sticky;position:sticky;z-index:3}",
+      ".abg-grid thead tr.abg-band th{top:0}",
+      ".abg-grid thead tr.abg-grp th{top:var(--abg-r1,27px)}",
+      ".abg-grid thead tr.abg-orgh th{top:var(--abg-r2,54px)}",
+      ".abg-rowh{position:-webkit-sticky;position:sticky;left:0;z-index:2;background:var(--panel);text-align:left;padding:7px 10px;width:38vw;min-width:124px;max-width:154px;vertical-align:middle;box-shadow:var(--abg-rh-in,0 0 0 transparent),var(--abg-sh-x,2px 0 5px rgba(0,0,0,.02));cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .12s ease-out}",
+      ".abg-grid th.abg-corner{top:0;left:0;z-index:6;background:var(--panel);font:800 11px var(--f);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);cursor:default;box-shadow:var(--abg-sh-y,0 0 0 transparent),var(--abg-sh-x,0 0 0 transparent)}",
+      ".abg-scroll.is-scrolled-y{--abg-sh-y:0 4px 8px -4px rgba(15,23,42,.16)}",
+      "body.dark .abg-scroll.is-scrolled-y{--abg-sh-y:0 4px 10px -4px rgba(0,0,0,.55)}",
+      ".abg-scroll.is-scrolled-x{--abg-sh-x:4px 0 8px -4px rgba(15,23,42,.12)}",
+      "body.dark .abg-scroll.is-scrolled-x{--abg-sh-x:4px 0 10px -4px rgba(0,0,0,.5)}",
       ".abg-cls{display:block;font:800 9px var(--f);text-transform:uppercase;letter-spacing:.05em;color:var(--tl);margin-bottom:1px}",
       ".abg-agent-wrap{display:flex;align-items:center;justify-content:space-between;gap:4px}",
-      ".abg-agent-btn{border:none;background:none;padding:0;text-align:left;font:700 12px/1.25 var(--f);color:var(--ink);cursor:pointer;flex:1}",
-      ".abg-agent-btn:hover,.abg-agent-btn:active{color:var(--tl);text-decoration:underline}",
+      ".abg-agent-btn{border:none;background:none;padding:0;text-align:left;font:700 12px/1.25 var(--f);color:var(--ink);cursor:pointer;flex:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:color .12s ease-out}",
+      ".abg-agent-btn:active{color:var(--tl)}",
+      ".abg-agent-btn:focus-visible,.abg-ch-btn:focus-visible{outline:2px solid var(--tl);outline-offset:2px;border-radius:4px}",
       ".abg-drug-link-btn{border:none;background:rgba(15,118,110,.08);color:var(--tl);border-radius:6px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:all .14s}",
       ".abg-drug-link-btn:active{transform:scale(.92);background:var(--tl);color:#fff}",
       ".abg-drug-link-btn svg{width:11px;height:11px}",
@@ -1746,16 +1967,22 @@
       ".abg-gh{padding:6px 8px;text-align:center;font:800 10px var(--f);text-transform:uppercase;letter-spacing:.04em;color:#fff}",
       ".g-gpc{background:#2563EB}.g-entero{background:#B91C1C}.g-nonferm{background:#C2410C}.g-fast{background:#7E22CE}.g-ana{background:#92702A}.g-aty{background:#475569}.g-gneg{background:#991B1B}",
       ".abg-band-h{font-size:10px;letter-spacing:.07em;border-bottom:1px solid rgba(255,255,255,.25)}",
-      ".abg-ch{padding:7px 5px;min-width:58px;max-width:74px;vertical-align:bottom;text-align:center;background:var(--panel)}",
-      ".abg-ch-btn{border:none;background:none;padding:0;font:700 9.5px/1.15 var(--f);color:var(--ink);cursor:pointer;word-break:break-word;width:100%}",
-      ".abg-ch-btn:hover,.abg-ch-btn:active{color:#2563EB;text-decoration:underline}",
-      ".abg-ch.sel{outline:2px solid var(--tl);outline-offset:-2px}",
-      ".abg-drow{cursor:pointer;transition:background .12s}",
-      ".abg-drow.sel .abg-rowh{background:var(--tls)}",
-      ".abg-drow.dim{opacity:.35}",
+      ".abg-ch{padding:6px 5px;min-width:58px;max-width:74px;vertical-align:bottom;text-align:center;background:var(--panel);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:var(--abg-ch-in,0 0 0 transparent),var(--abg-sh-y,0 0 0 transparent);transition:background-color .12s ease-out}",
+      ".abg-ch-btn{display:block;border:none;background:none;padding:2px 0;min-height:36px;font:700 9.5px/1.15 var(--f);color:var(--ink);cursor:pointer;word-break:break-word;width:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:color .12s ease-out}",
+      ".abg-ch-btn:active{color:var(--tl)}",
+      "@media (hover:hover) and (pointer:fine){.abg-agent-btn:hover,.abg-ch-btn:hover{color:var(--tl);text-decoration:underline}}",
+      ".abg-ch.sel{background:var(--tls);--abg-ch-in:inset 2px 0 0 var(--tl),inset -2px 0 0 var(--tl),inset 0 -2px 0 var(--tl)}",
+      ".abg-ch.sel .abg-ch-btn{font-weight:800;color:var(--ink)}",
+      ".abg-ch.cross{background:var(--tls);background:color-mix(in srgb,var(--tl) 8%,var(--panel));--abg-ch-in:inset 1px 0 0 color-mix(in srgb,var(--tl) 45%,transparent),inset -1px 0 0 color-mix(in srgb,var(--tl) 45%,transparent),inset 0 -2px 0 var(--tl)}",
+      ".abg-ch.cross .abg-ch-btn{font-weight:700;color:var(--ink)}",
+      ".abg-drow{cursor:pointer}",
+      ".abg-drow.sel .abg-rowh{background:var(--tls);--abg-rh-in:inset 2px 0 0 var(--tl),inset 0 2px 0 var(--tl),inset 0 -2px 0 var(--tl)}",
+      ".abg-drow.sel .abg-agent-btn{font-weight:800;color:var(--ink)}",
+      ".abg-drow.cross .abg-rowh{background:var(--tls);background:color-mix(in srgb,var(--tl) 8%,var(--panel));--abg-rh-in:inset 2px 0 0 var(--tl),inset 0 1px 0 color-mix(in srgb,var(--tl) 45%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--tl) 45%,transparent)}",
+      ".abg-drow.cross .abg-agent-btn{font-weight:700;color:var(--ink)}",
       /* Grid Cells */
-      ".abg-cell{width:56px;min-width:56px;height:34px;text-align:center;background:var(--panel);cursor:pointer;user-select:none;transition:transform .12s,filter .12s}",
-      ".abg-cell:active{transform:scale(.88);opacity:.8}",
+      ".abg-cell{width:56px;min-width:56px;height:34px;text-align:center;background:var(--panel);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:background-color .12s ease-out}",
+      ".abg-cell:active{opacity:.82}",
       ".abg-cell-sym{display:inline-flex;align-items:center;justify-content:center;font-style:normal}",
       ".abg-cell-sym svg{width:12px;height:12px;stroke-width:2.8}",
       ".abg-cell.on{background:linear-gradient(135deg,#059669 0%,#047857 100%);color:#fff}",
@@ -1766,7 +1993,19 @@
       "body.dark .abg-cell.part .abg-cell-sym{color:#FCD34D}",
       ".abg-cell.no{background:var(--bg);color:var(--mut);opacity:.45}",
       ".abg-cell.no .abg-cell-sym{font-size:11px;font-weight:600;color:var(--mut)}",
-      ".abg-cell.hit{box-shadow:inset 0 0 0 2px var(--ink)}",
+      ".abg-cell.col{box-shadow:inset 2px 0 0 var(--tl),inset -2px 0 0 var(--tl);box-shadow:inset 2px 0 0 color-mix(in srgb,var(--tl) 45%,transparent),inset -2px 0 0 color-mix(in srgb,var(--tl) 45%,transparent)}",
+      ".abg-cell.no.col{background:var(--tls);opacity:1}",
+      ".abg-cell.no.col .abg-cell-sym{opacity:.55}",
+      ".abg-cell.cross-col{box-shadow:inset 1.5px 0 0 color-mix(in srgb,var(--tl) 30%,transparent),inset -1.5px 0 0 color-mix(in srgb,var(--tl) 30%,transparent)}",
+      ".abg-cell.no.cross-col{background:var(--tls);background:color-mix(in srgb,var(--tl) 6%,var(--panel));opacity:1}",
+      ".abg-drow.sel .abg-cell{box-shadow:inset 0 2px 0 var(--tl),inset 0 -2px 0 var(--tl);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--tl) 45%,transparent),inset 0 -2px 0 color-mix(in srgb,var(--tl) 45%,transparent)}",
+      ".abg-drow.sel .abg-cell.no{background:var(--tls);opacity:1}",
+      ".abg-drow.sel .abg-cell.no .abg-cell-sym{opacity:.55}",
+      ".abg-drow.cross .abg-cell{box-shadow:inset 0 1.5px 0 color-mix(in srgb,var(--tl) 30%,transparent),inset 0 -1.5px 0 color-mix(in srgb,var(--tl) 30%,transparent)}",
+      ".abg-drow.cross .abg-cell.no{background:var(--tls);background:color-mix(in srgb,var(--tl) 6%,var(--panel));opacity:1}",
+      ".abg-cell.hit{box-shadow:inset 0 0 0 2px var(--tl)!important}",
+      ".abg-cell.no.hit{background:var(--tls);opacity:1}",
+      "@media (prefers-reduced-motion:reduce){.abg-grid th,.abg-grid td,.abg-ch-btn,.abg-agent-btn{transition:none!important}}",
       /* Legend */
       ".abg-legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;font:600 11px var(--f);color:var(--mut)}",
       ".abg-legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:5px;background:var(--panel)}",
@@ -1916,7 +2155,7 @@
       ".abg.abg-pro{--h5b:#d4eedd;--h5f:#13502b;--h5s:#2f8f5b;--h4b:#e7f1cc;--h4f:#3c5a0e;--h4s:#7ea428;--h3b:#fbefc1;--h3f:#664705;--h3s:#d4a21a;--h2b:#fbdcc4;--h2f:#77300c;--h2s:#e07b33;--h1b:#f7cfd3;--h1f:#7c1522;--h1s:#c24141;--on-b:#d6ede5;--on-f:#0f5b45;--no-b:#fdf0ef;--no-f:#c0281d}",
       "body.dark .abg.abg-pro{--h5b:#123524;--h5f:#8ae0ab;--h5s:#3fae72;--h4b:#25320f;--h4f:#c4e27d;--h4s:#8fb536;--h3b:#3a2f09;--h3f:#f2d36d;--h3s:#d9a92a;--h2b:#3d200d;--h2f:#f6ab74;--h2s:#e58644;--h1b:#43151d;--h1f:#f59ea9;--h1s:#d65a61;--on-b:#10352b;--on-f:#86dcc0;--no-b:#2c1619;--no-f:#f4877d}",
       ".abg-pro{font-family:var(--f)}",
-      ".abg-pro :focus-visible{outline:2px solid var(--tl);outline-offset:2px}.abg-pro button:focus:not(:focus-visible){outline:none}",
+      ".abg-pro :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--tl);outline-offset:2px}.abg-pro button:focus:not(:focus-visible){outline:none}",
       ".abg-pro .abg-top,body.dark .abg-pro .abg-top{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;gap:8px}",
       ".abg-pro .abg-back{background:none;color:var(--tl);font:600 15px var(--f);padding:6px 4px;border-radius:6px;min-width:64px;justify-content:flex-start}.abg-pro .abg-back:active{background:none;color:var(--tl);opacity:.6;transform:none}",
       ".abg-pro .abg-ttl{font:600 16px/1.2 var(--f);letter-spacing:-.01em}.abg-pro .abg-subttl{font:500 11.5px var(--f);text-transform:none;letter-spacing:0;margin-top:2px}",
@@ -1926,7 +2165,7 @@
       ".abg-pro .abg-tab.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.1),0 0 0 .5px rgba(15,23,42,.05)}",
       "body.dark .abg-pro .abg-tab.on{background:color-mix(in srgb,var(--ink) 14%,var(--panel));color:var(--ink);box-shadow:none}",
       ".abg-pro .abg-body{padding:12px 16px calc(32px + env(safe-area-inset-bottom))}",
-      ".abg-pro .abg-search-box{border-radius:8px;padding:9px 11px;box-shadow:none}.abg-pro .abg-search-box:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--tl) 16%,transparent)}",
+      ".abg-pro .abg-search-box{border-radius:8px;padding:9px 11px;box-shadow:none}.abg-pro .abg-search-box:focus-within{border-color:color-mix(in srgb,var(--ink) 32%,var(--line));box-shadow:none}",
       ".abg-pro .abg-search-input{font:500 14px var(--f)}",
       ".abg-pro .abg-filter-pills{scrollbar-width:none;padding-bottom:0}.abg-pro .abg-filter-pill{border-radius:8px;padding:6px 11px;font:600 12.5px var(--f);color:var(--ink2);min-height:32px}",
       ".abg-pro .abg-filter-pill.active{background:var(--tls);border-color:color-mix(in srgb,var(--tl) 42%,transparent);color:var(--tl);box-shadow:none}.abg-pro .abg-filter-pill:active{transform:none}",
@@ -1938,12 +2177,12 @@
       // Organism headings break between words only: "Streptococci" and "aeruginosa" were split mid-word ("Streptoc / occi")
       // because the column was capped at 74 px and break-word was on. The column now widens to its longest word.
       ".abg-pro .abg-ch{max-width:none}.abg-pro .abg-ch-btn{word-break:normal;overflow-wrap:normal;hyphens:none}",
-      ".abg-pro .abg-rowh{box-shadow:none;border-right:1px solid var(--line)}.abg-pro .abg-corner{font:600 11.5px var(--f);text-transform:none;letter-spacing:0}",
+      ".abg-pro .abg-rowh{box-shadow:var(--abg-rh-in,0 0 0 transparent),var(--abg-sh-x,0 0 0 transparent);border-right:1px solid var(--line)}.abg-pro .abg-corner{font:600 11.5px var(--f);text-transform:none;letter-spacing:0}",
       ".abg-pro .abg-cls{font:600 9.5px var(--f);color:var(--mut);letter-spacing:.04em}.abg-pro .abg-agent-btn{font:600 12.5px/1.25 var(--f)}",
       ".abg-pro .abg-drug-link-btn{background:none;color:var(--mut)}.abg-pro .abg-drug-link-btn:active{background:var(--track);color:var(--tl);transform:none}.abg-pro .abg-link-arrow{display:none}",
       ".abg.abg-pro .abg-gh{background:var(--panel);color:var(--ink2);font:600 11px var(--f);text-transform:none;letter-spacing:0;border-top:3px solid var(--gc,var(--line));border-bottom:1px solid var(--line)}",
       ".abg-pro .g-gpc{--gc:#3867d6}.abg-pro .g-entero{--gc:#c0392b}.abg-pro .g-gneg{--gc:#9b2c2c}.abg-pro .g-nonferm{--gc:#d0661f}.abg-pro .g-fast{--gc:#7d4bc2}.abg-pro .g-ana{--gc:#8d6e2c}.abg-pro .g-aty{--gc:#56657a}",
-      ".abg.abg-pro .abg-ch{background:var(--panel)}.abg-pro .abg-ch-btn{font:600 10px/1.2 var(--f)}.abg-pro .abg-ch-btn:hover,.abg-pro .abg-ch-btn:active{color:var(--tl)}",
+      ".abg.abg-pro .abg-ch{background:var(--panel)}.abg-pro .abg-ch-btn{font:600 10px/1.2 var(--f)}.abg-pro .abg-ch-btn:active{color:var(--tl)}@media (hover:hover) and (pointer:fine){.abg-pro .abg-ch-btn:hover{color:var(--tl)}}",
       ".abg-pro .abg-cell:active{transform:none;opacity:.7}",
       ".abg-pro .abg-cell.on,body.dark .abg-pro .abg-cell.on{background:var(--on-b);color:var(--on-f)}",
       ".abg-pro .abg-cell.part,body.dark .abg-pro .abg-cell.part{background:var(--h3b);color:var(--h3f)}.abg-pro .abg-cell.part .abg-cell-sym,body.dark .abg-pro .abg-cell.part .abg-cell-sym{color:var(--h3f);font-size:12px}",
@@ -2038,12 +2277,12 @@
       "#abgOverlay.abg-pro .abg-gh{font:600 11.5px var(--f);color:var(--ink2);border-top:0;box-shadow:inset 0 3px 0 var(--gc,var(--line))}",
       "#abgOverlay.abg-pro .abg-ch-btn{font:600 10.5px/1.2 var(--f);color:var(--ink2)}",
       "#abgOverlay.abg-pro .abg-cell,#abgOverlay.abg-pro .abg-cell.on,#abgOverlay.abg-pro .abg-cell.part,#abgOverlay.abg-pro .abg-cell.no{background:transparent;padding:4px 3px;height:40px}",
-      "#abgOverlay.abg-pro .abg-cell .abg-cell-sym{display:grid;place-items:center;width:34px;height:26px;margin:0 auto;border-radius:7px;transition:transform .18s cubic-bezier(.16,1,.3,1)}",
+      "#abgOverlay.abg-pro .abg-cell .abg-cell-sym{display:grid;place-items:center;width:34px;height:26px;margin:0 auto;border-radius:7px;transition:transform .12s cubic-bezier(.23,1,.32,1)}",
       "#abgOverlay.abg-pro .abg-cell.on .abg-cell-sym{background:var(--on-f);color:var(--panel,#fff)}#abgOverlay.abg-pro .abg-cell.on .abg-mk{width:13px;height:13px}",
       "#abgOverlay.abg-pro .abg-cell.part .abg-cell-sym{background:linear-gradient(to top,var(--h3s) 50%,var(--h3b) 50%)}#abgOverlay.abg-pro .abg-cell.part .abg-mk{display:none}",
       "#abgOverlay.abg-pro .abg-cell.no .abg-cell-sym{color:var(--no-f)}#abgOverlay.abg-pro .abg-cell.no .abg-mk{width:11px;height:11px;opacity:.7}",
       "#abgOverlay.abg-pro .abg-cell:active .abg-cell-sym{transform:scale(.88)}#abgOverlay.abg-pro .abg-cell:active{opacity:1}",
-      "#abgOverlay.abg-pro .abg-cell.hit .abg-cell-sym{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--tl)}#abgOverlay.abg-pro .abg-cell.hit{box-shadow:none}",
+      "#abgOverlay.abg-pro .abg-cell.hit .abg-cell-sym{box-shadow:none}#abgOverlay.abg-pro .abg-cell.part.hit .abg-cell-sym{box-shadow:inset 0 0 0 1.75px var(--h3s)}",
       "#abgOverlay.abg-pro .abg-drow.sel .abg-rowh{background:color-mix(in srgb,var(--tl) 9%,var(--panel))}",
       "#abgOverlay.abg-pro .abg-legend .sw{border-radius:3px}#abgOverlay.abg-pro .abg-legend .sw.on{background:var(--on-f)}#abgOverlay.abg-pro .abg-legend .sw.part{background:linear-gradient(to top,var(--h3s) 50%,var(--h3b) 50%)}",
       "@media (prefers-reduced-motion:reduce){#abgOverlay.abg-pro .abg-cell .abg-cell-sym{transition:none}}",
@@ -2070,12 +2309,11 @@
       "#abgOverlay.abg-pro .abg-rowh{border-right:0!important}",
       "#abgOverlay.abg-pro .abg-gh{box-shadow:none;text-align:left;font:600 11px var(--f);color:var(--ink2);padding:10px 8px 4px}",
       "#abgOverlay.abg-pro .abg-gh:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gc,var(--line));margin-right:6px;vertical-align:1px}",
-      "#abgOverlay.abg-pro .abg-ch{border-bottom:1px solid var(--ink)!important}",
+      "#abgOverlay.abg-pro .abg-ch,#abgOverlay.abg-pro .abg-corner{border-bottom:1px solid var(--ink)!important}",
       "#abgOverlay.abg-pro .abg-cell .abg-cell-sym,#abgOverlay.abg-pro .abg-cell.on .abg-cell-sym{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto;background:none}",
       "#abgOverlay.abg-pro .abg-cell.on .abg-cell-sym{background:var(--on-f)}#abgOverlay.abg-pro .abg-cell.on .abg-mk{display:none}",
       "#abgOverlay.abg-pro .abg-cell.part .abg-cell-sym{background:linear-gradient(90deg,var(--h3s) 50%,transparent 50%);box-shadow:inset 0 0 0 1.75px var(--h3s)}",
       "#abgOverlay.abg-pro .abg-cell.no .abg-cell-sym{width:auto;height:auto;border-radius:0;display:grid;place-items:center}#abgOverlay.abg-pro .abg-cell.no .abg-mk{width:10px;height:10px;opacity:.65}",
-      "#abgOverlay.abg-pro .abg-cell.hit .abg-cell-sym{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--ink)}#abgOverlay.abg-pro .abg-cell.part.hit .abg-cell-sym{box-shadow:inset 0 0 0 1.75px var(--h3s),0 0 0 3px var(--bg),0 0 0 4.5px var(--ink)}",
       "#abgOverlay.abg-pro .abg-cell{height:44px}#abgOverlay.abg-pro .abg-cell:active .abg-cell-sym{transform:scale(.8)}",
       "#abgOverlay.abg-pro .abg-legend .sw{border-radius:50%;width:10px;height:10px}#abgOverlay.abg-pro .abg-legend .sw.part{background:linear-gradient(90deg,var(--h3s) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--h3s)}",
       "html #abgOverlay.abg-pro.abg:not(#_) .abg-ttl-wrap,html #abgOverlay.abg-pro.abg:not(#_) .abg-ttl,html #abgOverlay.abg-pro.abg:not(#_) .abg-subttl{text-align:left!important;justify-self:stretch;align-items:flex-start}",
@@ -2083,16 +2321,25 @@
       "html #abgOverlay.abg-pro.abg:not(#_) .abg-tab,html #abgOverlay.abg-pro.abg:not(#_) .abg-tab.on{border:0!important;outline:0}",
       "html #abgOverlay.abg-pro.abg:not(#_) .abg-scroll{border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
       "html #abgOverlay.abg-pro.abg:not(#_) .abg-grid td,html #abgOverlay.abg-pro.abg:not(#_) .abg-grid th{background:var(--bg)!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-grid th.abg-ch.sel,html #abgOverlay.abg-pro.abg:not(#_) .abg-grid td.abg-cell.col,html #abgOverlay.abg-pro.abg:not(#_) .abg-grid tr.abg-drow.sel td.abg-rowh,html #abgOverlay.abg-pro.abg:not(#_) .abg-grid tr.abg-drow.sel td.abg-cell{background:var(--tls)!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-grid th.abg-ch.cross,html #abgOverlay.abg-pro.abg:not(#_) .abg-grid td.abg-cell.cross-col,html #abgOverlay.abg-pro.abg:not(#_) .abg-grid tr.abg-drow.cross td.abg-rowh,html #abgOverlay.abg-pro.abg:not(#_) .abg-grid tr.abg-drow.cross td.abg-cell{background:var(--tls)!important;background:color-mix(in srgb,var(--tl) 6%,var(--bg))!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-grid td.abg-cell.hit{background:var(--tls)!important}",
+      "#abgOverlay.abg-pro .abg-ch.sel .abg-ch-btn,#abgOverlay.abg-pro .abg-ch.cross .abg-ch-btn,#abgOverlay.abg-pro .abg-drow.sel .abg-agent-btn,#abgOverlay.abg-pro .abg-drow.cross .abg-agent-btn{font-weight:700;color:var(--ink)}",
+      "#abgOverlay.abg-pro .abg-ch.sel,#abgOverlay.abg-pro .abg-ch.cross{border-bottom:1px solid var(--tl)!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-grid td.abg-cell.col{box-shadow:inset 2px 0 0 color-mix(in srgb,var(--tl) 55%,transparent),inset -2px 0 0 color-mix(in srgb,var(--tl) 55%,transparent)}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-grid tr.abg-drow.sel td.abg-cell{box-shadow:inset 0 2px 0 color-mix(in srgb,var(--tl) 55%,transparent),inset 0 -2px 0 color-mix(in srgb,var(--tl) 55%,transparent)}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-grid tr.abg-drow.cross td.abg-cell.cross-col{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--tl) 30%,transparent),inset -1px 0 0 color-mix(in srgb,var(--tl) 30%,transparent),inset 0 1px 0 color-mix(in srgb,var(--tl) 30%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--tl) 30%,transparent)}",
+      "@media (prefers-reduced-motion:reduce){#abgOverlay.abg-pro .abg-cell .abg-cell-sym,#abgOverlay.abg-pro .abg-drow .abg-rowh{transition:none!important}}",
       /* Grid: drawn marks in the cells */
-      ".abg-pro .abg-corner,.abg.abg-pro .abg-band-h{vertical-align:bottom;padding-bottom:9px}.abg-pro .abg-drow .abg-rowh{transition:background .2s}.abg-pro .abg-agent-btn{text-wrap:pretty}",
+      ".abg-pro .abg-corner,.abg.abg-pro .abg-band-h{vertical-align:bottom;padding-bottom:9px}.abg-pro .abg-drow .abg-rowh{transition:background-color .12s ease-out}.abg-pro .abg-agent-btn{text-wrap:pretty}",
       ".abg-cell-sym .abg-mk{width:15px;height:15px;vertical-align:middle}.abg-pro .abg-cell.no .abg-mk{width:13px;height:13px}",
       /* The app-wide appearance styles (appearance.css, data-appearance) turn every tab into its own glass
          tile. In the redesign the tabs are one segmented control: only the selected segment is raised. */
       "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-tab:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
       "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-note{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}"
-    ].join("") + (window.ABG_V2 ? window.ABG_V2.css : "");
+    ].join("") + (window.ABG_V2 ? window.ABG_V2.css : "") + (window.BC_UI ? window.BC_UI.css : "");
     (document.head || document.documentElement).appendChild(s);
   }
 
-  window.ABG = { open: open, close: close, toast: toast, _data: { COVERAGE: COVERAGE, COLS: COLS } };
+  window.ABG = { open: open, close: close, toast: toast, _data: { COVERAGE: COVERAGE, COLS: COLS, GROUPS: GROUPS }, _openDrug: showDrugModal };
 })();

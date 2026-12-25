@@ -60,7 +60,7 @@
     }
   },
   { id:"egfr_cysc", cat:"Renal", icon:"", title:"eGFR (cystatin C, CKD-EPI)",
-    desc:"Race-free estimated GFR from serum cystatin C (CKD-EPI cystatin C) — useful when creatinine is confounded.",
+    desc:"Race-free estimated GFR from serum cystatin C (CKD-EPI cystatin C): useful when creatinine is confounded.",
     inputs:[
       { id:"cysc", label:"Cystatin C", type:"number", unit:"mg/L", step:"0.01" },
       { id:"age", label:"Age", type:"number", unit:"yrs", step:"1" },
@@ -89,7 +89,7 @@
     ],
     compute:function(v){
       var s=(+v.temp||0)+(+v.cns||0)+(+v.gi||0)+(+v.hr||0)+(+v.chf||0)+(+v.af||0)+(+v.precip||0);
-      var i = s>=45?"<b>≥45 — highly suggestive of thyroid storm</b>":s>=25?"25–44 — impending storm; treat aggressively":"<25 — thyroid storm unlikely";
+      var i = s>=45?"<b>≥45: highly suggestive of thyroid storm</b>":s>=25?"25–44: impending storm; treat aggressively":"<25: thyroid storm unlikely";
       return { v:s, u:"points", i:i+"." };
     }
   },
@@ -104,13 +104,13 @@
       // withholding N-acetylcysteine. Require both time and level.
       if(!ok(v.t)||!ok(v.lvl)) return { v:"—", u:"", i:"Enter time since ingestion and paracetamol level." };
       var t=+v.t||0, lvl=+v.lvl||0;
-      if(t<4) return { v:"—", u:"", i:"Levels before 4 h are uninterpretable — repeat at 4 h post-ingestion." };
-      if(t>24) return { v:"—", u:"", i:"Nomogram not validated beyond 24 h — treat with NAC if any detectable level or hepatotoxicity; seek toxicology advice." };
+      if(t<4) return { v:"—", u:"", i:"Levels before 4 h are uninterpretable: repeat at 4 h post-ingestion." };
+      if(t>24) return { v:"—", u:"", i:"Nomogram not validated beyond 24 h: treat with NAC if any detectable level or hepatotoxicity; seek toxicology advice." };
       var line = 150 * Math.pow(2, -(t-4)/4);   // 150 µg/mL at 4 h, t½≈4 h (US treatment line; UK/MHRA uses a single 100 mg/L line since 2012)
       var treat = lvl >= line;
       return { v:Math.round(line), u:"µg/mL (line at "+t+" h)", i: treat
-        ? "<b>Level "+lvl+" ≥ line ("+line.toFixed(0)+") — ABOVE the treatment line: start N-acetylcysteine.</b>"
-        : "Level "+lvl+" &lt; line ("+line.toFixed(0)+") — below the treatment line. Treat anyway if staggered/unknown-time ingestion or clinical concern." };
+        ? "<b>Level "+lvl+" ≥ line ("+line.toFixed(0)+"), ABOVE the treatment line: start N-acetylcysteine.</b>"
+        : "Level "+lvl+" &lt; line ("+line.toFixed(0)+"): below the treatment line. Treat anyway if staggered/unknown-time ingestion or clinical concern." };
     }
   },
   { id:"scorten", cat:"Dermatology", icon:"", title:"SCORTEN (SJS/TEN)",
@@ -149,14 +149,14 @@
       if(v.aeti==="para"){
         var met = !!v.ph || (v.inr65 && v.cr34 && v.enceph34);
         return { v: met?"Met":"Not met", u:"", i: met
-          ? "<b>Meets King's College criteria — refer for emergency liver-transplant assessment.</b>"
+          ? "<b>Meets King's College criteria: refer for emergency liver-transplant assessment.</b>"
           : "Not met (need pH <7.30, OR all of INR >6.5 + creatinine >3.4 + grade III–IV encephalopathy)." };
       }
       var n5=["nage","naeti","njaun","ninr35","nbili"].reduce(function(a,k){return a+(v[k]?1:0);},0);
       var met2 = !!v.ninr || n5>=3;
       return { v: met2?"Met":"Not met", u:"", i: met2
-        ? "<b>Meets King's College criteria — refer for emergency liver-transplant assessment.</b> (INR >6.5 alone, or ≥3 of 5 minor criteria — "+n5+"/5.)"
-        : "Not met (need INR >6.5 alone, or ≥3 of 5 minor criteria — currently "+n5+"/5)." };
+        ? "<b>Meets King's College criteria: refer for emergency liver-transplant assessment.</b> (INR >6.5 alone, or ≥3 of 5 minor criteria, "+n5+"/5.)"
+        : "Not met (need INR >6.5 alone, or ≥3 of 5 minor criteria: currently "+n5+"/5)." };
     }
   },
   { id:"psi", cat:"Respiratory", icon:"", title:"PSI / PORT (pneumonia)",
@@ -239,7 +239,7 @@
     ],
     compute:function(v){
       var s=0;["htn","renal","liver","stroke","bleed","inr","elderly","drugs","alcohol"].forEach(function(k){if(v[k])s++;});
-      var risk=s>=3?"High — major-bleed risk ~3.7–8.7%/yr; review reversible factors, do not withhold anticoagulation on score alone":"Low–moderate — major-bleed risk ~1.0–1.9%/yr";
+      var risk=s>=3?"High: major-bleed risk ~3.7–8.7%/yr; review reversible factors, do not withhold anticoagulation on score alone":"Low–moderate: major-bleed risk ~1.0–1.9%/yr";
       return { v:s, u:"points", i:risk+"." };
     } },
 
@@ -255,8 +255,8 @@
       var rr=60/v.hr;
       var baz=v.qt/Math.sqrt(rr), fri=v.qt/Math.cbrt(rr);
       var lim=v.sex==="f"?470:450;
-      var flag=baz>500?"markedly prolonged — high torsades-de-pointes risk":baz>=(v.sex==="f"?480:470)?"prolonged":baz>lim?"borderline prolonged":"normal";
-      return { v:r0(baz), u:"ms (Bazett)", i:"Fridericia QTc = <b>"+r0(fri)+" ms</b>. QTc is <b>"+flag+"</b> (sex threshold "+lim+" ms; torsades risk rises sharply above 500 ms). Bazett over-corrects at high rates — prefer Fridericia if HR >100." };
+      var flag=baz>500?"markedly prolonged: high torsades-de-pointes risk":baz>=(v.sex==="f"?480:470)?"prolonged":baz>lim?"borderline prolonged":"normal";
+      return { v:r0(baz), u:"ms (Bazett)", i:"Fridericia QTc = <b>"+r0(fri)+" ms</b>. QTc is <b>"+flag+"</b> (sex threshold "+lim+" ms; torsades risk rises sharply above 500 ms). Bazett over-corrects at high rates: prefer Fridericia if HR >100." };
     } },
 
   { id:"map", cat:"Cardiovascular", icon:"", title:"Mean Arterial Pressure",
@@ -268,7 +268,7 @@
     compute:function(v){
       if(!ok(v.sbp)||!ok(v.dbp)) return ERR;
       var map=(v.sbp+2*v.dbp)/3;
-      return { v:r0(map), u:"mmHg", i:(map<65?"Below 65 mmHg — inadequate organ perfusion; resuscitate.":"≥65 mmHg — usual resuscitation target in sepsis/shock.") };
+      return { v:r0(map), u:"mmHg", i:(map<65?"Below 65 mmHg: inadequate organ perfusion; resuscitate.":"≥65 mmHg: usual resuscitation target in sepsis/shock.") };
     } },
 
   { id:"timi_nstemi", cat:"Cardiovascular", icon:"", title:"TIMI risk (UA/NSTEMI)",
@@ -288,7 +288,7 @@
       return { v:s, u:"/7", i:"14-day risk of death / MI / urgent revascularisation ≈ <b>"+rate+"%</b>. Score ≥3 favours early invasive strategy." };
     } },
 
-  { id:"wells_pe", cat:"Cardiovascular", onc:1, icon:"", title:"Wells score — PE",
+  { id:"wells_pe", cat:"Cardiovascular", onc:1, icon:"", title:"Wells score: PE",
     desc:"Pre-test probability of pulmonary embolism.",
     inputs:[
       { id:"dvt", label:"Clinical signs of DVT", type:"check" },
@@ -302,11 +302,11 @@
     compute:function(v){
       var s=0; if(v.dvt)s+=3; if(v.alt)s+=3; if(v.hr)s+=1.5; if(v.immob)s+=1.5; if(v.prev)s+=1.5; if(v.hemo)s+=1; if(v.malig)s+=1;
       var tier=s>6?"High":s>=2?"Moderate":"Low";
-      var two=s<=4?"PE unlikely — use D-dimer (or PERC) to exclude":"PE likely — proceed to CT pulmonary angiography";
+      var two=s<=4?"PE unlikely: use D-dimer (or PERC) to exclude":"PE likely: proceed to CT pulmonary angiography";
       return { v:s, u:"points", i:"3-tier: <b>"+tier+"</b> probability. 2-tier: <b>"+two+"</b>." };
     } },
 
-  { id:"wells_dvt", cat:"Cardiovascular", onc:1, icon:"", title:"Wells score — DVT",
+  { id:"wells_dvt", cat:"Cardiovascular", onc:1, icon:"", title:"Wells score: DVT",
     desc:"Pre-test probability of deep vein thrombosis.",
     inputs:[
       { id:"cancer", label:"Active cancer", type:"check" },
@@ -324,7 +324,7 @@
       var s=0;["cancer","paralysis","bed","tender","swollen","calf","edema","veins","prev"].forEach(function(k){if(v[k])s++;});
       if(v.alt)s-=2;
       var tier=s>=3?"High":s>=1?"Moderate":"Low";
-      var two=s<=1?"DVT unlikely — D-dimer to exclude":"DVT likely — proceed to compression ultrasound";
+      var two=s<=1?"DVT unlikely: D-dimer to exclude":"DVT likely: proceed to compression ultrasound";
       return { v:s, u:"points", i:"3-tier: <b>"+tier+"</b> probability. 2-tier: <b>"+two+"</b>." };
     } },
 
@@ -343,11 +343,11 @@
     compute:function(v){
       var met=0;["age","hr","spo2","hemo","estrogen","prior","leg","surg"].forEach(function(k){if(v[k])met++;});
       var neg=met===8;
-      return { v:met, u:"/8 criteria met", i:neg?"<b>PERC negative</b> — in a low pre-test-probability patient, PE is excluded; no D-dimer needed.":"<b>PERC positive</b> — cannot exclude PE on PERC; pursue D-dimer/imaging." };
+      return { v:met, u:"/8 criteria met", i:neg?"<b>PERC negative</b>: in a low pre-test-probability patient, PE is excluded; no D-dimer needed.":"<b>PERC positive</b>: cannot exclude PE on PERC; pursue D-dimer/imaging." };
     } },
 
   { id:"shock_index", cat:"Cardiovascular", icon:"", title:"Shock Index",
-    desc:"Heart rate / systolic BP — occult shock marker.",
+    desc:"Heart rate / systolic BP: occult shock marker.",
     inputs:[
       { id:"hr", label:"Heart rate", type:"number", unit:"bpm" },
       { id:"sbp", label:"Systolic BP", type:"number", unit:"mmHg" }
@@ -355,21 +355,30 @@
     compute:function(v){
       if(!ok(v.hr)||!ok(v.sbp)||v.sbp<=0) return ERR;
       var si=v.hr/v.sbp;
-      return { v:r1(si), u:"", i:(si>=0.9?"Elevated (≥0.9) — suggests haemodynamic compromise / occult hypoperfusion.":si>=0.7?"Borderline (0.7–0.9) — recheck and monitor.":"Normal (≤0.7).") };
+      return { v:r1(si), u:"", i:(si>=0.9?"Elevated (≥0.9): suggests haemodynamic compromise / occult hypoperfusion.":si>=0.7?"Borderline (0.7–0.9): recheck and monitor.":"Normal (≤0.7).") };
     } },
 
   { id:"ldl", cat:"Cardiovascular", icon:"", title:"LDL (Friedewald)",
-    desc:"Estimated LDL cholesterol.",
+    desc:"Estimated LDL cholesterol from a fasting lipid profile (mg/dL or mmol/L).",
     inputs:[
-      { id:"tc", label:"Total cholesterol", type:"number", unit:"mg/dL", lab:"chol" },
-      { id:"hdl", label:"HDL", type:"number", unit:"mg/dL", lab:"hdl" },
-      { id:"tg", label:"Triglycerides", type:"number", unit:"mg/dL", lab:"tg" }
+      { id:"unit", label:"Unit", type:"select", def:"mgdl", opts:[{v:"mgdl",t:"mg/dL"},{v:"mmol",t:"mmol/L"}] },
+      { id:"tc", label:"Total cholesterol", type:"number", step:"0.1", lab:"chol" },
+      { id:"hdl", label:"HDL", type:"number", step:"0.1", lab:"hdl" },
+      { id:"tg", label:"Triglycerides", type:"number", step:"0.1", lab:"tg" }
     ],
     compute:function(v){
-      if(!ok(v.tc)||!ok(v.hdl)||!ok(v.tg)) return ERR;
-      if(v.tg>400) return { v:"n/a", u:"", i:"Friedewald is invalid when triglycerides >400 mg/dL — measure LDL directly." };
+      if(!ok(v.tc)||!ok(v.hdl)||!ok(v.tg)||v.tc<0||v.hdl<0||v.tg<0) return ERR;
+      var si=v.unit==="mmol";
+      if(si){
+        if(v.tg>4.5) return { err:"Friedewald is invalid when triglycerides >4.5 mmol/L (>400 mg/dL) - measure LDL directly." };
+        var ldlSi=v.tc-v.hdl-v.tg/2.2;
+        if(ldlSi<0) return { err:"Calculation gives a negative value - check inputs or measure directly." };
+        return { v:r1(ldlSi), u:"mmol/L", i:"Estimated LDL-C (Friedewald 1972). Invalid in non-fasting samples or triglycerides >4.5 mmol/L (>400 mg/dL). Treatment targets depend on ASCVD risk category." };
+      }
+      if(v.tg>400) return { err:"Friedewald is invalid when triglycerides >400 mg/dL - measure LDL directly." };
       var ldl=v.tc-v.hdl-v.tg/5;
-      return { v:r0(ldl), u:"mg/dL", i:"Estimated LDL-C. Treatment targets depend on ASCVD risk category." };
+      if(ldl<0) return { err:"Calculation gives a negative value - check inputs or measure directly." };
+      return { v:r0(ldl), u:"mg/dL", i:"Estimated LDL-C (Friedewald 1972). Invalid in non-fasting samples or triglycerides >400 mg/dL. Treatment targets depend on ASCVD risk category." };
     } },
 
   /* ----------------------------- CRITICAL CARE ----------------------------- */
@@ -384,7 +393,7 @@
     ],
     compute:function(v){
       var s=0;["conf","urea","rr","bp","age"].forEach(function(k){if(v[k])s++;});
-      var d=s<=1?"Low severity — consider outpatient management":s===2?"Moderate — consider short-stay/inpatient":"Severe — admit; assess for ICU";
+      var d=s<=1?"Low severity: consider outpatient management":s===2?"Moderate: consider short-stay/inpatient":"Severe: admit; assess for ICU";
       return { v:s, u:"/5", i:"<b>"+d+"</b>. 30-day mortality rises steeply at ≥3." };
     } },
 
@@ -397,7 +406,7 @@
     ],
     compute:function(v){
       var s=0;["rr","ams","sbp"].forEach(function(k){if(v[k])s++;});
-      return { v:s, u:"/3", i:(s>=2?"<b>≥2 — high risk</b>: assess for organ dysfunction, escalate, consider sepsis.":"Low risk by qSOFA — does not rule out sepsis; reassess.") };
+      return { v:s, u:"/3", i:(s>=2?"<b>≥2, high risk</b>: assess for organ dysfunction, escalate, consider sepsis.":"Low risk by qSOFA: does not rule out sepsis; reassess.") };
     } },
 
   { id:"hacor", cat:"Critical care", icon:"", title:"HACOR score (NIV failure)",
@@ -457,7 +466,7 @@
       var PAO2=(v.fio2/100)*(760-47)-v.paco2/0.8;
       var aa=PAO2-v.pao2;
       var exp=ok(v.age)?(2.5+0.21*v.age):null;
-      return { v:r0(aa), u:"mmHg", i:(exp!=null?"Expected for age ≈ "+r0(exp)+" mmHg. ":"")+(exp!=null&&aa>exp?"Elevated — V/Q mismatch, shunt, or diffusion defect.":"Within expected range — consider hypoventilation/low FiO₂ if hypoxic.") };
+      return { v:r0(aa), u:"mmHg", i:(exp!=null?"Expected for age ≈ "+r0(exp)+" mmHg. ":"")+(exp!=null&&aa>exp?"Elevated: V/Q mismatch, shunt, or diffusion defect.":"Within expected range: consider hypoventilation/low FiO₂ if hypoxic.") };
     } },
 
   { id:"anion_gap", cat:"Critical care", icon:"", title:"Anion gap (corrected)",
@@ -529,7 +538,7 @@
     ],
     compute:function(v){
       var s=0;["age","wbc","glu","ast","ldh"].forEach(function(k){if(v[k])s++;});
-      return { v:s, u:"/5 (admission)", i:"Admission component only — 48-hour criteria add to the total. ≥3 of the full 11 suggests severe pancreatitis." };
+      return { v:s, u:"/5 (admission)", i:"Admission component only: 48-hour criteria add to the total. ≥3 of the full 11 suggests severe pancreatitis." };
     } },
 
   { id:"gbs", cat:"Critical care", icon:"", title:"Glasgow-Blatchford (GI bleed)",
@@ -547,7 +556,7 @@
     compute:function(v){
       var s=Number(v.bun)+Number(v.hb)+Number(v.sbp);
       if(v.other)s+=1; if(v.melena)s+=1; if(v.syncope)s+=2; if(v.liver)s+=2; if(v.cardiac)s+=2;
-      return { v:s, u:"points", i:(s===0?"Score 0 — very low risk; consider outpatient management.":"Score ≥1 — increased risk; admit and arrange endoscopy.") };
+      return { v:s, u:"points", i:(s===0?"Score 0: very low risk; consider outpatient management.":"Score ≥1: increased risk; admit and arrange endoscopy.") };
     } },
 
   /* ----------------------------- RENAL / ELECTROLYTES ----------------------------- */
@@ -595,7 +604,7 @@
     } },
 
   { id:"fena", cat:"Renal", icon:"", title:"FENa",
-    desc:"Fractional excretion of sodium — pre-renal vs ATN.",
+    desc:"Fractional excretion of sodium: pre-renal vs ATN.",
     inputs:[
       { id:"una", label:"Urine sodium", type:"number", unit:"mEq/L" },
       { id:"pna", label:"Plasma sodium", type:"number", unit:"mEq/L", lab:"na" },
@@ -605,7 +614,7 @@
     compute:function(v){
       if(!ok(v.una)||!ok(v.pna)||!ok(v.ucr)||!ok(v.pcr)||v.pna<=0||v.ucr<=0) return ERR;
       var fe=(v.una*v.pcr)/(v.pna*v.ucr)*100;
-      return { v:r1(fe), u:"%", i:(fe<1?"<1% → pre-renal (or contrast/glomerular).":fe>2?">2% → intrinsic (ATN).":"1–2% → indeterminate.")+" Unreliable on diuretics — use FEUrea instead." };
+      return { v:r1(fe), u:"%", i:(fe<1?"<1% → pre-renal (or contrast/glomerular).":fe>2?">2% → intrinsic (ATN).":"1–2% → indeterminate.")+" Unreliable on diuretics: use FEUrea instead." };
     } },
 
   { id:"feurea", cat:"Renal", icon:"", title:"FEUrea",
@@ -646,7 +655,7 @@
       if(!ok(v.wt)||!ok(v.na)) return ERR;
       var tbw=(v.sex==="f"?0.5:0.6)*v.wt;
       var def=tbw*((v.na/140)-1);
-      return { v:r1(def), u:"L", i:"Replace slowly — lower serum Na by ≤10 mEq/L/24 h (cerebral oedema risk). Add ongoing losses." };
+      return { v:r1(def), u:"L", i:"Replace slowly: lower serum Na by ≤10 mEq/L/24 h (cerebral oedema risk). Add ongoing losses." };
     } },
 
   { id:"na_deficit", cat:"Renal", icon:"", title:"Sodium deficit (hyponatraemia)",
@@ -673,7 +682,7 @@
     compute:function(v){
       if(!ok(v.ca)||!ok(v.alb)) return ERR;
       var c=v.ca+0.8*(4-v.alb);
-      return { v:r1(c), u:"mg/dL", i:(c>10.5?"Corrected calcium high — investigate hypercalcaemia.":c<8.5?"Corrected calcium low.":"Within normal range (8.5–10.5).")+" Ionised calcium is definitive if acid-base disturbed." };
+      return { v:r1(c), u:"mg/dL", i:(c>10.5?"Corrected calcium high: investigate hypercalcaemia.":c<8.5?"Corrected calcium low.":"Within normal range (8.5–10.5).")+" Ionised calcium is definitive if acid-base disturbed." };
     } },
 
   { id:"holliday", cat:"Renal", icon:"", title:"Maintenance fluids (4-2-1)",
@@ -739,7 +748,7 @@
     compute:function(v){
       if(!ok(v.pt)||!ok(v.ctrl)||!ok(v.bili)) return ERR;
       var df=4.6*(v.pt-v.ctrl)+v.bili;
-      return { v:r1(df), u:"", i:(df>=32?"≥32 — severe alcoholic hepatitis; high short-term mortality. Consider corticosteroids (assess infection, calculate Lille at day 7).":"<32 — non-severe.") };
+      return { v:r1(df), u:"", i:(df>=32?"≥32: severe alcoholic hepatitis; high short-term mortality. Consider corticosteroids (assess infection, calculate Lille at day 7).":"<32: non-severe.") };
     } },
 
   { id:"fib4", cat:"Hepatology", icon:"", title:"FIB-4 index",
@@ -753,7 +762,7 @@
     compute:function(v){
       if(!ok(v.age)||!ok(v.ast)||!ok(v.alt)||!ok(v.plt)||v.plt<=0||v.alt<=0) return ERR;
       var f=(v.age*v.ast)/(v.plt*Math.sqrt(v.alt));
-      return { v:r1(f), u:"", i:(f<1.3?"<1.3 — advanced fibrosis unlikely (use 2.0 if age >65).":f<=2.67?"1.3–2.67 — indeterminate; consider elastography.":">2.67 — advanced fibrosis likely.") };
+      return { v:r1(f), u:"", i:(f<1.3?"<1.3: advanced fibrosis unlikely (use 2.0 if age >65).":f<=2.67?"1.3–2.67: indeterminate; consider elastography.":">2.67: advanced fibrosis likely.") };
     } },
 
   { id:"apri", cat:"Hepatology", icon:"", title:"APRI score",
@@ -766,7 +775,7 @@
     compute:function(v){
       if(!ok(v.ast)||!ok(v.uln)||!ok(v.plt)||v.uln<=0||v.plt<=0) return ERR;
       var a=(v.ast/v.uln)/v.plt*100;
-      return { v:r1(a), u:"", i:(a>1?">1.0 — significant fibrosis/cirrhosis likely.":a<0.5?"<0.5 — significant fibrosis unlikely.":"0.5–1.0 — indeterminate.") };
+      return { v:r1(a), u:"", i:(a>1?">1.0: significant fibrosis/cirrhosis likely.":a<0.5?"<0.5: significant fibrosis unlikely.":"0.5–1.0: indeterminate.") };
     } },
 
   /* ----------------------------- NEUROLOGY ----------------------------- */
@@ -780,13 +789,13 @@
     compute:function(v){
       var s=Number(v.e)+Number(v.vrb)+Number(v.m);
       var sev=s>=13?"mild":s>=9?"moderate":"severe";
-      return { v:s, u:"/15", i:"E"+v.e+" V"+v.vrb+" M"+v.m+" — <b>"+sev+"</b> brain injury. GCS ≤8 → consider airway protection." };
+      return { v:s, u:"/15", i:"E"+v.e+" V"+v.vrb+" M"+v.m+": <b>"+sev+"</b> brain injury. GCS ≤8 → consider airway protection." };
     } },
 
   { id:"nihss", cat:"Neurology", icon:"", title:"NIHSS (stroke severity)",
-    desc:"NIH Stroke Scale — select the finding for each item; the score is calculated for you.",
+    desc:"NIH Stroke Scale: select the finding for each item; the score is calculated for you.",
     inputs:[
-      { id:"loc", label:"1a Level of consciousness", type:"select", opts:[{v:"0",t:"Alert, keenly responsive"},{v:"1",t:"Drowsy — arousable by minor stimulation"},{v:"2",t:"Obtunded — needs repeated/painful stimulation"},{v:"3",t:"Unresponsive, or reflex responses only"}] },
+      { id:"loc", label:"1a Level of consciousness", type:"select", opts:[{v:"0",t:"Alert, keenly responsive"},{v:"1",t:"Drowsy: arousable by minor stimulation"},{v:"2",t:"Obtunded: needs repeated/painful stimulation"},{v:"3",t:"Unresponsive, or reflex responses only"}] },
       { id:"locq", label:"1b LOC questions (month, age)", type:"select", opts:[{v:"0",t:"Both answered correctly"},{v:"1",t:"One answered correctly (or intubated/dysarthric)"},{v:"2",t:"Neither correct (or aphasic/stuporous)"}] },
       { id:"locc", label:"1c LOC commands (open eyes, grip)", type:"select", opts:[{v:"0",t:"Performs both tasks correctly"},{v:"1",t:"Performs one task"},{v:"2",t:"Performs neither"}] },
       { id:"gaze", label:"2 Best gaze (horizontal)", type:"select", opts:[{v:"0",t:"Normal"},{v:"1",t:"Partial gaze palsy (overcome by oculocephalic)"},{v:"2",t:"Forced deviation / total gaze paresis"}] },
@@ -820,7 +829,7 @@
     ],
     compute:function(v){
       var s=0; if(v.age)s+=1; if(v.af)s+=1; if(v.dysphagia)s+=2; if(v.sex==="m")s+=1; s+=Number(v.nihss);
-      return { v:s, u:"/10", i:(s>=5?"Higher score — substantially increased stroke-associated pneumonia risk; heighten aspiration precautions and monitoring.":"Lower score — lower pneumonia risk.") };
+      return { v:s, u:"/10", i:(s>=5?"Higher score: substantially increased stroke-associated pneumonia risk; heighten aspiration precautions and monitoring.":"Lower score: lower pneumonia risk.") };
     } },
 
   { id:"abcd2", cat:"Neurology", icon:"", title:"ABCD² (TIA stroke risk)",
@@ -864,7 +873,7 @@
     ],
     compute:function(v){
       var s=0;["exudate","nodes","fever","cough"].forEach(function(k){if(v[k])s++;}); s+=Number(v.age);
-      var d=s<=0?"~1–2.5% — no testing/antibiotics":s<=2?"~5–17% — consider rapid antigen test":s===3?"~28–35% — test; treat if positive":"~51% — test; empirical antibiotics reasonable";
+      var d=s<=0?"~1–2.5%: no testing/antibiotics":s<=2?"~5–17%: consider rapid antigen test":s===3?"~28–35%: test; treat if positive":"~51%: test; empirical antibiotics reasonable";
       return { v:s, u:"points", i:"Strep probability <b>"+d+"</b>." };
     } },
 
@@ -873,7 +882,7 @@
     desc:"Body mass index and dosing body weights.",
     inputs:[
       { id:"ht", label:"Height", type:"number", unit:"cm" },
-      { id:"wt", label:"Weight (optional — for BMI/AdjBW)", type:"number", unit:"kg" },
+      { id:"wt", label:"Weight (optional: for BMI/AdjBW)", type:"number", unit:"kg" },
       { id:"sex", label:"Sex", type:"select", opts:[{v:"m",t:"Male"},{v:"f",t:"Female"}] }
     ],
     compute:function(v){
@@ -937,7 +946,7 @@
     } },
 
   { id:"tsat", cat:"General", icon:"", title:"Transferrin saturation",
-    desc:"Iron status — serum iron / TIBC.",
+    desc:"Iron status: serum iron / TIBC.",
     inputs:[
       { id:"iron", label:"Serum iron", type:"number", unit:"µg/dL", lab:"iron" },
       { id:"tibc", label:"TIBC", type:"number", unit:"µg/dL", lab:"tibc" }
@@ -945,7 +954,7 @@
     compute:function(v){
       if(!ok(v.iron)||!ok(v.tibc)||v.tibc<=0) return ERR;
       var t=v.iron/v.tibc*100;
-      return { v:r0(t), u:"%", i:(t<20?"<20% — iron deficiency.":t>45?">45% — iron overload / haemochromatosis screening.":"Normal (20–45%).") };
+      return { v:r0(t), u:"%", i:(t<20?"<20%: iron deficiency.":t>45?">45%: iron overload / haemochromatosis screening.":"Normal (20–45%).") };
     } },
 
   { id:"phenytoin", cat:"General", icon:"", title:"Corrected phenytoin",
@@ -963,7 +972,7 @@
     } },
 
   { id:"mentzer", cat:"General", icon:"", title:"Mentzer index",
-    desc:"Microcytosis — thalassaemia trait vs iron deficiency.",
+    desc:"Microcytosis: thalassaemia trait vs iron deficiency.",
     inputs:[
       { id:"mcv", label:"MCV", type:"number", unit:"fL", lab:"mcv" },
       { id:"rbc", label:"RBC count", type:"number", unit:"×10¹²/L", step:"0.1", lab:"rbc" }
@@ -971,12 +980,12 @@
     compute:function(v){
       if(!ok(v.mcv)||!ok(v.rbc)||v.rbc<=0) return ERR;
       var idx=v.mcv/v.rbc;
-      return { v:r1(idx), u:"", i:(idx<13?"<13 — favours β-thalassaemia trait.":">13 — favours iron-deficiency anaemia.")+" Confirm with ferritin / Hb electrophoresis." };
+      return { v:r1(idx), u:"", i:(idx<13?"<13: favours β-thalassaemia trait.":">13: favours iron-deficiency anaemia.")+" Confirm with ferritin / Hb electrophoresis." };
     } },
 
   /* ----------------------------- INFECTIOUS DISEASE ----------------------------- */
   { id:"sirs", cat:"Infectious disease", icon:"", title:"SIRS criteria",
-    desc:"Systemic inflammatory response syndrome — ≥2 of 4 criteria.",
+    desc:"Systemic inflammatory response syndrome: ≥2 of 4 criteria.",
     kw:["sepsis","infection","systemic","inflammatory"],
     inputs:[
       { id:"temp", label:"Temperature", type:"number", unit:"°C" },
@@ -993,7 +1002,7 @@
       if(v.hr>90)s++;
       if(v.rr>20||(ok(v.paco2)&&v.paco2<32))s++;
       if(v.wbc>12||v.wbc<4||v.bands)s++;
-      return { v:s, u:"/4", i:(s>=2?"<b>SIRS positive</b> (≥2 criteria). ":"<b>SIRS not met.</b> ")+"Sensitive but non-specific — for sepsis use organ-dysfunction scores (qSOFA / SOFA). Ref: ACCP/SCCM 1992; Sepsis-3, JAMA 2016." };
+      return { v:s, u:"/4", i:(s>=2?"<b>SIRS positive</b> (≥2 criteria). ":"<b>SIRS not met.</b> ")+"Sensitive but non-specific: for sepsis use organ-dysfunction scores (qSOFA / SOFA). Ref: ACCP/SCCM 1992; Sepsis-3, JAMA 2016." };
     } },
 
   { id:"mascc", cat:"Infectious disease", onc:1, icon:"", title:"MASCC febrile neutropenia",
@@ -1018,7 +1027,7 @@
       if(!v.dehyd)s+=3;
       if(!v.inpt)s+=3;
       if(v.age<60)s+=2;
-      return { v:s, u:"/26", i:(s>=21?"<b>Low risk</b> (≥21) — consider oral / outpatient antibiotics per protocol.":"<b>High risk</b> (&lt;21) — IV antibiotics & admission.")+" Ref: Klastersky, MASCC, J Clin Oncol 2000; IDSA FN 2010." };
+      return { v:s, u:"/26", i:(s>=21?"<b>Low risk</b> (≥21): consider oral / outpatient antibiotics per protocol.":"<b>High risk</b> (&lt;21): IV antibiotics & admission.")+" Ref: Klastersky, MASCC, J Clin Oncol 2000; IDSA FN 2010." };
     } },
 
   { id:"drip", cat:"Infectious disease", icon:"", title:"DRIP score (drug-resistant pneumonia)",
@@ -1040,12 +1049,12 @@
       var s=0;
       if(v.abx)s+=2; if(v.ltc)s+=2; if(v.tube)s+=2; if(v.priordr)s+=2;
       if(v.hosp)s++; if(v.pulm)s++; if(v.func)s++; if(v.ppi)s++; if(v.wound)s++; if(v.mrsa)s++;
-      return { v:s, u:"points", i:(s>=4?"<b>High risk</b> (≥4) of drug-resistant pathogen — consider broader empiric cover.":"<b>Low risk</b> (&lt;4) — standard CAP cover usually adequate.")+" Ref: Webb et al, Antimicrob Agents Chemother 2016." };
+      return { v:s, u:"points", i:(s>=4?"<b>High risk</b> (≥4) of drug-resistant pathogen: consider broader empiric cover.":"<b>Low risk</b> (&lt;4): standard CAP cover usually adequate.")+" Ref: Webb et al, Antimicrob Agents Chemother 2016." };
     } },
 
   /* ----------------------------- CRITICAL CARE (additions) ----------------------------- */
   { id:"news2", cat:"Critical care", icon:"", title:"NEWS2 (early warning)",
-    desc:"National Early Warning Score 2 — deterioration / sepsis screening (Scale 1).",
+    desc:"National Early Warning Score 2: deterioration / sepsis screening (Scale 1).",
     kw:["news","deterioration","sepsis","early warning","track trigger"],
     inputs:[
       { id:"rr", label:"Respiratory rate", type:"number", unit:"/min" },
@@ -1067,7 +1076,7 @@
       add(v.sbp<=90?3:v.sbp<=100?2:v.sbp<=110?1:v.sbp<=219?0:3);
       add(v.hr<=40?3:v.hr<=50?1:v.hr<=90?0:v.hr<=110?1:v.hr<=130?2:3);
       add(v.acvpu==="a"?0:3);
-      var band = s>=7?"<b>High</b> — emergency assessment, consider critical care.":(s>=5||mx===3)?"<b>Medium</b> — urgent review (or any single parameter scoring 3).":"<b>Low</b> — routine monitoring.";
+      var band = s>=7?"<b>High</b>: emergency assessment, consider critical care.":(s>=5||mx===3)?"<b>Medium</b>: urgent review (or any single parameter scoring 3).":"<b>Low</b>: routine monitoring.";
       return { v:s, u:"points", i:band+" Ref: Royal College of Physicians, NEWS2, 2017." };
     } },
 
@@ -1092,7 +1101,7 @@
       if(v.cancer)s+=3; if(v.prior)s+=3; if(v.mob)s+=3; if(v.thromb)s+=3;
       if(v.trauma)s+=2;
       if(v.age70)s++; if(v.cardresp)s++; if(v.mistroke)s++; if(v.infl)s++; if(v.obese)s++; if(v.horm)s++;
-      return { v:s, u:"points", i:(s>=4?"<b>High risk</b> (≥4) — pharmacologic thromboprophylaxis if no contraindication.":"<b>Low risk</b> (&lt;4).")+" Ref: Barbar et al, J Thromb Haemost 2010." };
+      return { v:s, u:"points", i:(s>=4?"<b>High risk</b> (≥4): pharmacologic thromboprophylaxis if no contraindication.":"<b>Low risk</b> (&lt;4).")+" Ref: Barbar et al, J Thromb Haemost 2010." };
     } },
 
   /* ----------------------------- CARDIOVASCULAR (addition) ----------------------------- */
@@ -1109,7 +1118,7 @@
     compute:function(v){
       if(!v.hist||!v.ecg||!v.rf||!v.trop||!ok(v.age)) return ERR;
       var s=(+v.hist)+(+v.ecg)+(+v.rf)+(+v.trop)+(v.age>=65?2:v.age>=45?1:0);
-      var band = s<=3?"<b>Low</b> (0–3): ~1.7% 6-week MACE — consider early discharge.":s<=6?"<b>Moderate</b> (4–6): ~16.6% — admit / observe.":"<b>High</b> (7–10): ~50% — early invasive strategy.";
+      var band = s<=3?"<b>Low</b> (0–3): ~1.7% 6-week MACE; consider early discharge.":s<=6?"<b>Moderate</b> (4–6): ~16.6%; admit / observe.":"<b>High</b> (7–10): ~50%; early invasive strategy.";
       return { v:s, u:"/10", i:band+" Ref: Six/Backus, Neth Heart J 2008; Crit Pathw Cardiol 2013." };
     } },
 
@@ -1126,7 +1135,7 @@
     compute:function(v){
       if(!v.thrombo||!v.timing||!v.thrombosis||!v.other) return ERR;
       var s=(+v.thrombo)+(+v.timing)+(+v.thrombosis)+(+v.other);
-      var band = s<=3?"<b>Low</b> (0–3): HIT very unlikely (~&lt;5%).":s<=5?"<b>Intermediate</b> (4–5): ~14% — send HIT antibody, consider stopping heparin.":"<b>High</b> (6–8): ~64% — stop heparin, start non-heparin anticoagulant, test.";
+      var band = s<=3?"<b>Low</b> (0–3): HIT very unlikely (~&lt;5%).":s<=5?"<b>Intermediate</b> (4–5): ~14%; send HIT antibody, consider stopping heparin.":"<b>High</b> (6–8): ~64%; stop heparin, start non-heparin anticoagulant, test.";
       return { v:s, u:"/8", i:band+" Ref: Lo, Warkentin, J Thromb Haemost 2006." };
     } },
 
@@ -1144,7 +1153,7 @@
       if(!ok(v.pprot)||!ok(v.sprot)||!ok(v.pldh)||!ok(v.sldh)||!ok(v.uln)||v.sprot<=0||v.sldh<=0||v.uln<=0) return ERR;
       var pr=v.pprot/v.sprot, lr=v.pldh/v.sldh, c3=v.pldh>(2/3)*v.uln;
       var ex=(pr>0.5)||(lr>0.6)||c3;
-      return { v:ex?"Exudate":"Transudate", u:"", i:"Protein ratio "+r1(pr)+" (>0.5), LDH ratio "+r1(lr)+" (>0.6), pleural LDH "+(c3?"&gt;":"≤")+" ⅔ ULN. <b>"+(ex?"Exudate":"Transudate")+"</b> — exudate if ANY criterion met. Ref: Light et al, Ann Intern Med 1972." };
+      return { v:ex?"Exudate":"Transudate", u:"", i:"Protein ratio "+r1(pr)+" (>0.5), LDH ratio "+r1(lr)+" (>0.6), pleural LDH "+(c3?"&gt;":"≤")+" ⅔ ULN. <b>"+(ex?"Exudate":"Transudate")+"</b>: exudate if ANY criterion met. Ref: Light et al, Ann Intern Med 1972." };
     } },
 
   { id:"alvarado", cat:"General", icon:"", title:"Alvarado score (appendicitis)",
@@ -1167,7 +1176,7 @@
       if(v.temp>=37.3)s++;
       if(v.wbc>=10)s+=2;
       if(v.shift>=75)s++;
-      var band = s<=4?"<b>Unlikely</b> (≤4) — appendicitis improbable.":s<=6?"<b>Possible</b> (5–6) — observe / imaging.":"<b>Probable</b> (7–10) — surgical consult.";
+      var band = s<=4?"<b>Unlikely</b> (≤4): appendicitis improbable.":s<=6?"<b>Possible</b> (5–6): observe / imaging.":"<b>Probable</b> (7–10): surgical consult.";
       return { v:s, u:"/10", i:band+" Ref: Alvarado, Ann Emerg Med 1986." };
     } },
 
@@ -1185,7 +1194,7 @@
       if(!v.temp||!v.mental) return ERR;
       var s=(+v.temp)+(+v.mental);
       if(v.hypo)s+=2; if(v.vent)s+=2; if(v.arrest)s+=4;
-      return { v:s, u:"points", i:(s>=4?"<b>High acuity</b> (≥4) — markedly increased mortality.":"<b>Lower acuity</b> (&lt;4).")+" Useful for risk-adjustment in bacteraemia. Ref: Paterson, Ann Intern Med 2004 (Pitt bacteraemia score)." };
+      return { v:s, u:"points", i:(s>=4?"<b>High acuity</b> (≥4): markedly increased mortality.":"<b>Lower acuity</b> (&lt;4).")+" Useful for risk-adjustment in bacteraemia. Ref: Paterson, Ann Intern Med 2004 (Pitt bacteraemia score)." };
     } },
 
   { id:"rockall", cat:"Critical care", icon:"", title:"Rockall score (UGIB)",
@@ -1193,7 +1202,7 @@
     kw:["gi bleed","ugib","rebleed","endoscopy","rockall"],
     inputs:[
       { id:"age", label:"Age", type:"number", unit:"yrs" },
-      { id:"shock", label:"Shock", type:"select", opts:[{v:"0",t:"None — SBP ≥100, HR <100 (0)"},{v:"1",t:"Tachycardia — SBP ≥100, HR ≥100 (1)"},{v:"2",t:"Hypotension — SBP <100 (2)"}] },
+      { id:"shock", label:"Shock", type:"select", opts:[{v:"0",t:"None: SBP ≥100, HR <100 (0)"},{v:"1",t:"Tachycardia: SBP ≥100, HR ≥100 (1)"},{v:"2",t:"Hypotension: SBP <100 (2)"}] },
       { id:"comorb", label:"Comorbidity", type:"select", opts:[{v:"0",t:"None (0)"},{v:"2",t:"CHF / IHD / major (2)"},{v:"3",t:"Renal/liver failure or metastatic Ca (3)"}] },
       { id:"dx", label:"Diagnosis", type:"select", opts:[{v:"0",t:"Mallory-Weiss / no lesion (0)"},{v:"1",t:"All other diagnoses (1)"},{v:"2",t:"Upper-GI malignancy (2)"}] },
       { id:"srh", label:"Stigmata of recent haemorrhage", type:"select", opts:[{v:"0",t:"None / dark spot (0)"},{v:"2",t:"Blood, clot, visible/spurting vessel (2)"}] }
@@ -1202,7 +1211,7 @@
       if(!ok(v.age)||!v.shock||!v.comorb||!v.dx||!v.srh) return ERR;
       var ap=v.age>=80?2:v.age>=60?1:0;
       var s=ap+(+v.shock)+(+v.comorb)+(+v.dx)+(+v.srh);
-      var band=s<=2?"<b>Low risk</b> (0–2) — good prognosis, consider early discharge.":s<=4?"<b>Intermediate</b> (3–4).":"<b>High risk</b> (≥5) — high rebleed/mortality.";
+      var band=s<=2?"<b>Low risk</b> (0–2): good prognosis, consider early discharge.":s<=4?"<b>Intermediate</b> (3–4).":"<b>High risk</b> (≥5): high rebleed/mortality.";
       return { v:s, u:"/11", i:band+" (Pre-endoscopy 'clinical' Rockall = age + shock + comorbidity.) Ref: Rockall et al, Gut 1996." };
     } },
 
@@ -1224,12 +1233,12 @@
     compute:function(v){
       var ks=["nau","tre","swe","anx","agi","tac","aud","vis","hea","ori"];
       var s=0; for(var i=0;i<ks.length;i++){ s += Number(v[ks[i]])||0; }
-      var band=s<=8?"<b>Minimal / absent</b> (≤8) — usually no medication.":s<=15?"<b>Mild–moderate</b> (9–15).":s<=20?"<b>Moderate–severe</b> (16–20) — treat.":"<b>Severe</b> (&gt;20) — high risk of seizures / DTs; treat promptly.";
+      var band=s<=8?"<b>Minimal / absent</b> (≤8): usually no medication.":s<=15?"<b>Mild–moderate</b> (9–15).":s<=20?"<b>Moderate–severe</b> (16–20): treat.":"<b>Severe</b> (&gt;20): high risk of seizures / DTs; treat promptly.";
       return { v:s, u:"/67", i:band+" Use symptom-triggered benzodiazepine dosing per protocol; reassess hourly. Ref: Sullivan et al, Br J Addict 1989." };
     } },
 
   { id:"crb65", cat:"Infectious disease", icon:"", title:"CRB-65 (CAP, no labs)",
-    desc:"Community-acquired pneumonia severity without urea — primary-care friendly.",
+    desc:"Community-acquired pneumonia severity without urea: primary-care friendly.",
     kw:["pneumonia","cap","severity","outpatient","crb"],
     inputs:[
       { id:"conf", label:"New confusion", type:"check" },
@@ -1245,7 +1254,7 @@
       if(v.rr>=30)s++;
       if(v.sbp<90||v.dbp<=60)s++;
       if(v.age>=65)s++;
-      var band=s===0?"<b>Low</b> (0) — consider home treatment.":s<=2?"<b>Intermediate</b> (1–2) — consider hospital assessment.":"<b>High</b> (3–4) — urgent admission, assess for ICU.";
+      var band=s===0?"<b>Low</b> (0): consider home treatment.":s<=2?"<b>Intermediate</b> (1–2): consider hospital assessment.":"<b>High</b> (3–4): urgent admission, assess for ICU.";
       return { v:s, u:"/4", i:band+" Ref: Lim et al, Thorax 2003 (BTS)." };
     } },
 
@@ -1263,12 +1272,12 @@
       if(!ok(v.bun)||!ok(v.age)) return ERR;
       var s=0;
       if(v.bun>25)s++; if(v.ams)s++; if(v.sirs)s++; if(v.age>60)s++; if(v.eff)s++;
-      var band=s<=2?"<b>Lower risk</b> (0–2): mortality &lt;2%.":"<b>Higher risk</b> (≥3): mortality ~5–22% — consider HDU/ICU.";
+      var band=s<=2?"<b>Lower risk</b> (0–2): mortality &lt;2%.":"<b>Higher risk</b> (≥3): mortality ~5–22%; consider HDU/ICU.";
       return { v:s, u:"/5", i:band+" Ref: Wu et al, Gut 2008 (BISAP)." };
     } },
 
   { id:"spesi", cat:"Cardiovascular", icon:"", title:"sPESI (PE severity)",
-    desc:"Simplified Pulmonary Embolism Severity Index — 30-day risk.",
+    desc:"Simplified Pulmonary Embolism Severity Index: 30-day risk.",
     kw:["pe","pulmonary embolism","spesi","outpatient","risk"],
     inputs:[
       { id:"age", label:"Age", type:"number", unit:"yrs" },
@@ -1283,7 +1292,7 @@
       var s=0;
       if(v.age>80)s++; if(v.cancer)s++; if(v.cardiopulm)s++;
       if(v.hr>=110)s++; if(v.sbp<100)s++; if(v.sao2<90)s++;
-      var band=s===0?"<b>Low risk</b> (0): ~1% 30-day mortality — consider outpatient management.":"<b>High risk</b> (≥1): ~10.9% 30-day mortality.";
+      var band=s===0?"<b>Low risk</b> (0): ~1% 30-day mortality; consider outpatient management.":"<b>High risk</b> (≥1): ~10.9% 30-day mortality.";
       return { v:s, u:"points", i:band+" Ref: Jiménez et al, Arch Intern Med 2010." };
     } },
 
@@ -1292,10 +1301,10 @@
     kw:["killip","acs","mi","heart failure","class"],
     inputs:[
       { id:"cls", label:"Clinical findings", type:"select", opts:[
-        {v:"1",t:"I — no clinical heart failure"},
-        {v:"2",t:"II — rales / S₃ / raised JVP"},
-        {v:"3",t:"III — frank pulmonary oedema"},
-        {v:"4",t:"IV — cardiogenic shock"} ] }
+        {v:"1",t:"I: no clinical heart failure"},
+        {v:"2",t:"II: rales / S₃ / raised JVP"},
+        {v:"3",t:"III: frank pulmonary oedema"},
+        {v:"4",t:"IV: cardiogenic shock"} ] }
     ],
     compute:function(v){
       if(!v.cls) return ERR;
@@ -1309,8 +1318,8 @@
     inputs:[
       { id:"dys", label:"Dyspnoea (eMRCD)", type:"select", opts:[
         {v:"0",t:"Not too breathless to leave house (0)"},
-        {v:"1",t:"5a — too breathless, independent washing/dressing (1)"},
-        {v:"2",t:"5b — too breathless, needs help (2)"} ] },
+        {v:"1",t:"5a: too breathless, independent washing/dressing (1)"},
+        {v:"2",t:"5b: too breathless, needs help (2)"} ] },
       { id:"eos", label:"Eosinopenia (<0.05 ×10⁹/L)", type:"check" },
       { id:"cons", label:"Consolidation on CXR", type:"check" },
       { id:"acid", label:"Acidaemia (pH <7.30)", type:"check" },
@@ -1320,7 +1329,7 @@
       if(!v.dys) return ERR;
       var s=(+v.dys);
       if(v.eos)s++; if(v.cons)s++; if(v.acid)s++; if(v.af)s++;
-      var band=s<=1?"<b>Low risk</b> (0–1): mortality ~1–4%.":s===2?"<b>Intermediate</b> (2): ~8–14%.":"<b>High risk</b> (3–6): ~24–70% — consider escalation / ceiling-of-care discussion.";
+      var band=s<=1?"<b>Low risk</b> (0–1): mortality ~1–4%.":s===2?"<b>Intermediate</b> (2): ~8–14%.":"<b>High risk</b> (3–6): ~24–70%; consider escalation / ceiling-of-care discussion.";
       return { v:s, u:"/6", i:band+" Ref: Steer et al, Thorax 2012 (DECAF)." };
     } },
 
@@ -1342,7 +1351,7 @@
       var ks=["q1","q2","q3","q4","q5","q6","q7","q8","q9"];
       var s=0; for(var j=0;j<ks.length;j++){ s += Number(v[ks[j]])||0; }
       var band=s<=4?"Minimal (0–4).":s<=9?"Mild (5–9).":s<=14?"Moderate (10–14).":s<=19?"Moderately severe (15–19).":"Severe (20–27).";
-      var flag=(Number(v.q9)>=1)?" ⚠ Item 9 positive — assess suicide risk.":""; // @emoji-ok clinical safety flag in PHQ-9 result
+      var flag=(Number(v.q9)>=1)?" ⚠ Item 9 positive: assess suicide risk.":""; // @emoji-ok clinical safety flag in PHQ-9 result
       return { v:s, u:"/27", i:"<b>"+band+"</b>"+flag+" ≥10 has good sensitivity/specificity for major depression. Ref: Kroenke, J Gen Intern Med 2001." };
     } },
 
@@ -1378,7 +1387,7 @@
       if(!v.freq||!v.qty||!v.binge||!v.sex) return ERR;
       var s=(+v.freq)+(+v.qty)+(+v.binge);
       var thr=v.sex==="f"?3:4;
-      return { v:s, u:"/12", i:(s>=thr?"<b>Positive</b> (≥"+thr+" for "+(v.sex==="f"?"women":"men")+") — likely hazardous use; assess further.":"<b>Negative</b> (&lt;"+thr+").")+" Ref: Bush, Arch Intern Med 1998." };
+      return { v:s, u:"/12", i:(s>=thr?"<b>Positive</b> (≥"+thr+" for "+(v.sex==="f"?"women":"men")+"): likely hazardous use; assess further.":"<b>Negative</b> (&lt;"+thr+").")+" Ref: Bush, Arch Intern Med 1998." };
     } },
 
   { id:"rox", cat:"Critical care", icon:"", title:"ROX index (HFNC)",
@@ -1393,7 +1402,7 @@
       if(!ok(v.spo2)||!ok(v.fio2)||!ok(v.rr)||v.fio2<=0||v.rr<=0) return ERR;
       var rox=(v.spo2/v.fio2*100)/v.rr; // FiO2 entered as %
       rox=r1(rox);
-      var band=rox>=4.88?"<b>≥4.88</b> — lower risk of HFNC failure (esp. at 2–12 h).":"<b>&lt;4.88</b> — higher risk of HFNC failure; reassess, consider escalation.";
+      var band=rox>=4.88?"<b>≥4.88</b>: lower risk of HFNC failure (esp. at 2–12 h).":"<b>&lt;4.88</b>: higher risk of HFNC failure; reassess, consider escalation.";
       return { v:rox, u:"", i:band+" Validate at 2, 6 and 12 h. Ref: Roca et al, Am J Respir Crit Care Med 2019." };
     } },
 
@@ -1408,7 +1417,7 @@
     compute:function(v){
       if(!ok(v.una)||!ok(v.uk)||!ok(v.ucl)) return ERR;
       var uag=r1(v.una+v.uk-v.ucl);
-      var i = uag<0 ? "<b>Negative</b> — appropriate ↑NH₄⁺ excretion; suggests GI bicarbonate loss (e.g. diarrhoea)." : "<b>Positive / zero</b> — impaired NH₄⁺ excretion; suggests renal tubular acidosis (distal RTA).";
+      var i = uag<0 ? "<b>Negative</b>: appropriate ↑NH₄⁺ excretion; suggests GI bicarbonate loss (e.g. diarrhoea)." : "<b>Positive / zero</b>: impaired NH₄⁺ excretion; suggests renal tubular acidosis (distal RTA).";
       return { v:uag, u:"mEq/L", i:i+" Interpret only in hyperchloraemic (normal-AG) metabolic acidosis. Ref: Goldstein, Am J Nephrol 1986." };
     } },
 
@@ -1437,7 +1446,7 @@
       if(v.ant)s++;
       if(v.time)s++;
       var band=s<=3?"Lower risk":s<=6?"Intermediate":"High risk";
-      return { v:s, u:"/14", i:"<b>"+band+"</b> — 30-day mortality rises steeply with score (≈0.8% at 0 to >35% at ≥8). Ref: Morrow, Circulation 2000." };
+      return { v:s, u:"/14", i:"<b>"+band+"</b>: 30-day mortality rises steeply with score (≈0.8% at 0 to >35% at ≥8). Ref: Morrow, Circulation 2000." };
     } },
 
   { id:"geneva", cat:"Cardiovascular", icon:"", title:"Geneva score (revised, PE)",
@@ -1485,11 +1494,11 @@
     desc:"Whether ankle/foot radiographs are needed after acute injury (adults).",
     inputs:[
       { id:"mall_pain", label:"Pain in the malleolar zone", type:"check" },
-      { id:"lat", label:"Bone tenderness — posterior edge/tip of lateral malleolus", type:"check" },
-      { id:"med", label:"Bone tenderness — posterior edge/tip of medial malleolus", type:"check" },
+      { id:"lat", label:"Bone tenderness: posterior edge/tip of lateral malleolus", type:"check" },
+      { id:"med", label:"Bone tenderness: posterior edge/tip of medial malleolus", type:"check" },
       { id:"mid_pain", label:"Pain in the midfoot zone", type:"check" },
-      { id:"mt5", label:"Bone tenderness — base of 5th metatarsal", type:"check" },
-      { id:"navic", label:"Bone tenderness — navicular", type:"check" },
+      { id:"mt5", label:"Bone tenderness: base of 5th metatarsal", type:"check" },
+      { id:"navic", label:"Bone tenderness: navicular", type:"check" },
       { id:"noweight", label:"Unable to bear weight 4 steps (both immediately and in ED)", type:"check" }
     ],
     compute:function(v){
@@ -1527,7 +1536,7 @@
     ],
     compute:function(v){
       var anyPos = v.midline||v.deficit||v.alert||v.intox||v.distract;
-      return { v: anyPos?"Imaging indicated":"No imaging — can clear clinically", i: anyPos?"One or more criteria present — image the cervical spine.":"All five low-risk criteria absent — cervical spine can be cleared clinically. Ref: Hoffman, NEJM 2000." };
+      return { v: anyPos?"Imaging indicated":"No imaging: can clear clinically", i: anyPos?"One or more criteria present: image the cervical spine.":"All five low-risk criteria absent: cervical spine can be cleared clinically. Ref: Hoffman, NEJM 2000." };
     } },
 
   { id:"canadian_ct_head", cat:"Neurology", icon:"", title:"Canadian CT Head Rule",
@@ -1559,7 +1568,7 @@
     ],
     compute:function(v){
       var s = (Number(v.dil)||0)+(Number(v.eff)||0)+(Number(v.sta)||0)+(Number(v.con)||0)+(Number(v.pos)||0);
-      var band = s>=8?"Favourable cervix — high likelihood of successful induction":s>=5?"Intermediate favourability":"Unfavourable cervix — consider cervical ripening";
+      var band = s>=8?"Favourable cervix: high likelihood of successful induction":s>=5?"Intermediate favourability":"Unfavourable cervix: consider cervical ripening";
       return { v:s, u:"points", i:band+" (range 0–13). Ref: Bishop, Obstet Gynecol 1964." };
     } },
 
@@ -1574,7 +1583,7 @@
     ],
     compute:function(v){
       var s = (Number(v.col)||0)+(Number(v.hr)||0)+(Number(v.gri)||0)+(Number(v.act)||0)+(Number(v.res)||0);
-      var band = s>=7?"Reassuring":s>=4?"Moderately abnormal — may need intervention":"Low — resuscitation usually required";
+      var band = s>=7?"Reassuring":s>=4?"Moderately abnormal: may need intervention":"Low: resuscitation usually required";
       return { v:s, u:"/10", i:band+". A low or falling score guides resuscitation; it does not by itself define asphyxia. Ref: Apgar, 1953." };
     } },
 
@@ -1597,13 +1606,13 @@
     desc:"Global disability/dependence after stroke.",
     inputs:[
       { id:"g", label:"Functional status", type:"select", opts:[
-        {v:"0",t:"0 — No symptoms"},
-        {v:"1",t:"1 — No significant disability despite symptoms"},
-        {v:"2",t:"2 — Slight disability; independent"},
-        {v:"3",t:"3 — Moderate disability; needs some help, walks unaided"},
-        {v:"4",t:"4 — Moderately severe; unable to walk/attend needs unassisted"},
-        {v:"5",t:"5 — Severe disability; bedridden, incontinent"},
-        {v:"6",t:"6 — Dead"} ] }
+        {v:"0",t:"0: No symptoms"},
+        {v:"1",t:"1: No significant disability despite symptoms"},
+        {v:"2",t:"2: Slight disability; independent"},
+        {v:"3",t:"3: Moderate disability; needs some help, walks unaided"},
+        {v:"4",t:"4: Moderately severe; unable to walk/attend needs unassisted"},
+        {v:"5",t:"5: Severe disability; bedridden, incontinent"},
+        {v:"6",t:"6: Dead"} ] }
     ],
     compute:function(v){
       var g = Number(v.g)||0;
@@ -1615,11 +1624,11 @@
     desc:"Clinical severity and surgical risk in aneurysmal subarachnoid haemorrhage.",
     inputs:[
       { id:"g", label:"Clinical grade", type:"select", opts:[
-        {v:"1",t:"I — Asymptomatic or mild headache"},
-        {v:"2",t:"II — Moderate–severe headache, nuchal rigidity, no deficit (± cranial nerve palsy)"},
-        {v:"3",t:"III — Drowsiness/confusion or mild focal deficit"},
-        {v:"4",t:"IV — Stupor, moderate–severe hemiparesis"},
-        {v:"5",t:"V — Coma, decerebrate posturing"} ] }
+        {v:"1",t:"I: Asymptomatic or mild headache"},
+        {v:"2",t:"II: Moderate–severe headache, nuchal rigidity, no deficit (± cranial nerve palsy)"},
+        {v:"3",t:"III: Drowsiness/confusion or mild focal deficit"},
+        {v:"4",t:"IV: Stupor, moderate–severe hemiparesis"},
+        {v:"5",t:"V: Coma, decerebrate posturing"} ] }
     ],
     compute:function(v){
       var g = Number(v.g)||1;
@@ -1637,7 +1646,7 @@
     ],
     compute:function(v){
       var s=0; if(v.cut)s++; if(v.ann)s++; if(v.gui)s++; if(v.eye)s++;
-      return { v:s, u:"/4", i:(s>=2?"≥2 is clinically significant — suggests problem drinking; assess further":"Below the usual threshold of 2")+". Screening only. Ref: Ewing, JAMA 1984." };
+      return { v:s, u:"/4", i:(s>=2?"≥2 is clinically significant: suggests problem drinking; assess further":"Below the usual threshold of 2")+". Screening only. Ref: Ewing, JAMA 1984." };
     } },
 
   { id:"feverpain", cat:"Infectious disease", icon:"", title:"FeverPAIN Score",
@@ -1645,13 +1654,13 @@
     inputs:[
       { id:"fev", label:"Fever in the past 24 hours", type:"check" },
       { id:"pus", label:"Purulence (pus on tonsils)", type:"check" },
-      { id:"att", label:"Attend rapidly — symptom onset ≤3 days", type:"check" },
+      { id:"att", label:"Attend rapidly: symptom onset ≤3 days", type:"check" },
       { id:"inf", label:"Severely Inflamed tonsils", type:"check" },
       { id:"noc", label:"No cough or coryza", type:"check" }
     ],
     compute:function(v){
       var s=0; if(v.fev)s++; if(v.pus)s++; if(v.att)s++; if(v.inf)s++; if(v.noc)s++;
-      var band = s<=1?"Low (~13–18% streptococcus) — antibiotics not usually needed":s<=3?"Moderate (~34–40%) — consider delayed prescription":"High (~62–65%) — consider antibiotics";
+      var band = s<=1?"Low (~13–18% streptococcus): antibiotics not usually needed":s<=3?"Moderate (~34–40%): consider delayed prescription":"High (~62–65%): consider antibiotics";
       return { v:s, u:"/5", i:band+". Ref: Little, BMJ Open 2013 / NICE." };
     } },
 
@@ -1666,17 +1675,17 @@
     ],
     compute:function(v){
       var s=0; if(v.conc_ste)s+=5; if(v.conc_std)s+=3; if(v.disc_ste)s+=2;
-      return { v:s, u:"points", i:(s>=3?"≥3 is specific for acute MI in LBBB/paced rhythm":"Below 3 — not specific; consider the modified Sgarbossa (proportional) criteria and clinical context")+". Ref: Sgarbossa, NEJM 1996." };
+      return { v:s, u:"points", i:(s>=3?"≥3 is specific for acute MI in LBBB/paced rhythm":"Below 3, not specific; consider the modified Sgarbossa (proportional) criteria and clinical context")+". Ref: Sgarbossa, NEJM 1996." };
     } },
 
   { id:"fisher", cat:"Neurology", icon:"", title:"Fisher Grade (SAH on CT)",
     desc:"Amount/pattern of subarachnoid blood on CT; relates to vasospasm risk.",
     inputs:[
       { id:"g", label:"CT appearance", type:"select", opts:[
-        {v:"1",t:"1 — No subarachnoid blood detected"},
-        {v:"2",t:"2 — Diffuse or thin layer (<1 mm)"},
-        {v:"3",t:"3 — Localised clot or thick layer (≥1 mm)"},
-        {v:"4",t:"4 — Intracerebral or intraventricular blood with diffuse/absent SAH"} ] }
+        {v:"1",t:"1: No subarachnoid blood detected"},
+        {v:"2",t:"2: Diffuse or thin layer (<1 mm)"},
+        {v:"3",t:"3: Localised clot or thick layer (≥1 mm)"},
+        {v:"4",t:"4: Intracerebral or intraventricular blood with diffuse/absent SAH"} ] }
     ],
     compute:function(v){
       var g=Number(v.g)||1;
@@ -1710,7 +1719,7 @@
     compute:function(v){
       if(!ok(v.dose)) return ERR;
       var f=parseFloat(v.drug)||1; var mme=r1(v.dose*f);
-      var band = mme>=90?"≥90 MME/day — high risk; specialist review advised":mme>=50?"≥50 MME/day — increased overdose risk; use caution":"Lower range";
+      var band = mme>=90?"≥90 MME/day: high risk; specialist review advised":mme>=50?"≥50 MME/day: increased overdose risk; use caution":"Lower range";
       return { v:mme, u:"MME/day", i:band+". Methadone and transdermal fentanyl are NOT included (non-linear / route-specific). Ref: CDC opioid guidance." };
     } },
 
@@ -1723,7 +1732,7 @@
     compute:function(v){
       if(!ok(v.salb)||!ok(v.aalb)) return ERR;
       var g=r1(v.salb - v.aalb);
-      return { v:g, u:"g/dL", i:(g>=1.1?"≥1.1 g/dL — portal hypertension likely (cirrhosis, heart failure, Budd-Chiari)":"<1.1 g/dL — non-portal cause (malignancy, TB, pancreatic, nephrotic)")+". Ref: Runyon, Ann Intern Med 1992." };
+      return { v:g, u:"g/dL", i:(g>=1.1?"≥1.1 g/dL: portal hypertension likely (cirrhosis, heart failure, Budd-Chiari)":"<1.1 g/dL: non-portal cause (malignancy, TB, pancreatic, nephrotic)")+". Ref: Runyon, Ann Intern Med 1992." };
     } },
 
   { id:"ttkg", cat:"Renal", icon:"", title:"Transtubular Potassium Gradient (TTKG)",
@@ -1741,16 +1750,18 @@
     } },
 
   { id:"ebv", cat:"General", icon:"", title:"Estimated Blood Volume",
-    desc:"Weight-based estimate of total blood volume.",
+    desc:"Weight-based estimate of total blood volume by age and sex group.",
     inputs:[
-      { id:"wt", label:"Weight", type:"number", unit:"kg", step:"0.5" },
+      { id:"wt", label:"Weight", type:"number", unit:"kg", step:"0.1" },
       { id:"grp", label:"Patient group", type:"select", opts:[
-        {v:"75",t:"Adult male"},{v:"65",t:"Adult female"},{v:"70",t:"Child (1–12 y)"},{v:"80",t:"Infant (<1 y)"},{v:"85",t:"Term neonate"},{v:"95",t:"Premature neonate"} ] }
+        {v:"75",t:"Adult male (75 mL/kg)"},{v:"65",t:"Adult female (65 mL/kg)"},{v:"70",t:"Child 1 to 12 y (70 mL/kg)"},{v:"80",t:"Infant under 1 y (80 mL/kg)"},{v:"85",t:"Term neonate (85 mL/kg)"},{v:"95",t:"Premature neonate (95 mL/kg)"} ] }
     ],
     compute:function(v){
       if(!ok(v.wt)||v.wt<=0) return ERR;
-      var f=parseFloat(v.grp)||70; var ml=r0(v.wt*f);
-      return { v:ml, u:"mL", i:"≈ "+f+" mL/kg for this group. Useful for transfusion, exchange and blood-loss estimates." };
+      var f=parseFloat(v.grp);
+      if(!ok(f)||f<=0) return ERR;
+      var ml=r0(v.wt*f);
+      return { v:ml, u:"mL", i:f+" mL/kg for this group. Useful for transfusion, exchange and blood-loss estimates." };
     } },
 
   { id:"cows", cat:"Psychiatry", icon:"", title:"Clinical Opiate Withdrawal Scale (COWS)",
@@ -1791,7 +1802,7 @@
       s += v.urea<5?1:2;
       s += v.inr<1.5?1:(v.inr<=2.0?2:3);
       s += v.bili<125?1:(v.bili<=250?2:3);
-      return { v:s, u:"points", i:(s>=9?"≥9 — poor prognosis; corticosteroids may be considered (with Maddrey/MELD and after excluding sepsis/GI bleed)":"<9 — better prognosis")+" (range 5–12). Ref: Forrest, Gut 2005." };
+      return { v:s, u:"points", i:(s>=9?"≥9: poor prognosis; corticosteroids may be considered (with Maddrey/MELD and after excluding sepsis/GI bleed)":"<9: better prognosis")+" (range 5–12). Ref: Forrest, Gut 2005." };
     } },
 
   { id:"das28", cat:"Rheumatology", icon:"", title:"DAS28-ESR (rheumatoid activity)",
@@ -1830,7 +1841,7 @@
       return { v:s, u:"/8", i:band+" (0–2 low, 3–4 intermediate, 5–8 high). Consider sleep study for higher scores. Ref: Chung, Anesthesiology 2008." };
     } },
 
-  { id:"smartcop", cat:"Respiratory", icon:"", title:"SMART-COP (pneumonia — intensive support)",
+  { id:"smartcop", cat:"Respiratory", icon:"", title:"SMART-COP (pneumonia: intensive support)",
     desc:"Predicts need for intensive respiratory or vasopressor support in community-acquired pneumonia.",
     inputs:[
       { id:"sbp", label:"Systolic BP <90 mmHg", type:"check" },
@@ -1875,7 +1886,7 @@
       if(!ok(v.age)||!ok(v.bmi)||!ok(v.ast)||!ok(v.alt)||!ok(v.plt)||!ok(v.alb)||v.alt<=0||v.plt<=0) return ERR;
       var s = -1.675 + 0.037*v.age + 0.094*v.bmi + 1.13*(v.dm?1:0) + 0.99*(v.ast/v.alt) - 0.013*v.plt - 0.66*(v.alb/10);
       s=r1(s*100)/100;
-      var band = s < -1.455 ? "Advanced fibrosis unlikely (F0–F2)" : s > 0.676 ? "Advanced fibrosis likely (F3–F4)" : "Indeterminate — consider further assessment (e.g. elastography)";
+      var band = s < -1.455 ? "Advanced fibrosis unlikely (F0–F2)" : s > 0.676 ? "Advanced fibrosis likely (F3–F4)" : "Indeterminate: consider further assessment (e.g. elastography)";
       return { v:s, u:"", i:band+" (low <−1.455, high >0.676). Ref: Angulo, Hepatology 2007." };
     } },
 
@@ -1893,7 +1904,7 @@
     ],
     compute:function(v){
       var s=0; ["po2","age","wcc","ca","urea","ldh","alb","glu"].forEach(function(k){ if(v[k])s++; });
-      return { v:s, u:"points", i:(s>=3?"≥3 — predicts severe pancreatitis; consider HDU/ICU care":"<3 — predicts milder course")+". Best applied at 48 h. Ref: Blamey/Imrie, Gut 1984." };
+      return { v:s, u:"points", i:(s>=3?"≥3: predicts severe pancreatitis; consider HDU/ICU care":"<3: predicts milder course")+". Best applied at 48 h. Ref: Blamey/Imrie, Gut 1984." };
     } },
 
   { id:"4at", cat:"Neurology", icon:"", title:"4AT (delirium screening)",
@@ -1921,7 +1932,7 @@
     ],
     compute:function(v){
       var pos = v.chf||v.hct||v.ecg||v.sob||v.sbp;
-      return { v: pos?"High risk":"Low risk", i: pos?"Any CHESS factor present — higher risk of serious 7-day outcome; consider admission/workup.":"No CHESS factor — low risk of serious short-term outcome. Ref: Quinn, Ann Emerg Med 2004." };
+      return { v: pos?"High risk":"Low risk", i: pos?"Any CHESS factor present: higher risk of serious 7-day outcome; consider admission/workup.":"No CHESS factor: low risk of serious short-term outcome. Ref: Quinn, Ann Emerg Med 2004." };
     } },
 
   { id:"bode", cat:"Respiratory", icon:"", title:"BODE Index (COPD)",
@@ -1934,7 +1945,7 @@
     ],
     compute:function(v){
       var s=(Number(v.bmi)||0)+(Number(v.fev1)||0)+(Number(v.mmrc)||0)+(Number(v.walk)||0);
-      var band = s<=2?"Lower quartile — better 4-year survival":s<=4?"Second quartile":s<=6?"Third quartile":"Highest quartile — worst prognosis";
+      var band = s<=2?"Lower quartile: better 4-year survival":s<=4?"Second quartile":s<=6?"Third quartile":"Highest quartile: worst prognosis";
       return { v:s, u:"/10", i:band+". Higher BODE predicts higher mortality than FEV₁ alone. Ref: Celli, NEJM 2004." };
     } },
 
@@ -1957,11 +1968,11 @@
     desc:"World Federation of Neurosurgical Societies grade for subarachnoid haemorrhage.",
     inputs:[
       { id:"g", label:"Grade (GCS ± motor deficit)", type:"select", opts:[
-        {v:"1",t:"I — GCS 15, no motor deficit"},
-        {v:"2",t:"II — GCS 13–14, no motor deficit"},
-        {v:"3",t:"III — GCS 13–14 with motor deficit"},
-        {v:"4",t:"IV — GCS 7–12"},
-        {v:"5",t:"V — GCS 3–6"} ] }
+        {v:"1",t:"I: GCS 15, no motor deficit"},
+        {v:"2",t:"II: GCS 13–14, no motor deficit"},
+        {v:"3",t:"III: GCS 13–14 with motor deficit"},
+        {v:"4",t:"IV: GCS 7–12"},
+        {v:"5",t:"V: GCS 3–6"} ] }
     ],
     compute:function(v){
       var g=Number(v.g)||1;
@@ -2030,7 +2041,7 @@
     ],
     compute:function(v){
       var s = (v.vom?1:0)+(v.rif?1:0)+(Number(v.reb)||0)+(v.temp?1:0)+(Number(v.poly)||0)+(Number(v.wcc)||0)+(Number(v.crp)||0);
-      var band = s<=4?"Low probability — outpatient observation may be appropriate":s<=8?"Indeterminate — active observation / imaging":"High probability — surgical assessment";
+      var band = s<=4?"Low probability: outpatient observation may be appropriate":s<=8?"Indeterminate: active observation / imaging":"High probability: surgical assessment";
       return { v:s, u:"/12", i:band+". Ref: Andersson, World J Surg 2008." };
     } },
 
@@ -2045,7 +2056,7 @@
     compute:function(v){
       var s=0; if(v.nwb)s++; if(v.fever)s++; if(v.esr)s++; if(v.wcc)s++;
       var prob = ["<0.2%","~3%","~40%","~93%","~99%"][s];
-      return { v:s, u:"/4", i:"Approximate probability of septic arthritis "+prob+" — a high score warrants joint aspiration. Ref: Kocher, J Bone Joint Surg 1999." };
+      return { v:s, u:"/4", i:"Approximate probability of septic arthritis "+prob+": a high score warrants joint aspiration. Ref: Kocher, J Bone Joint Surg 1999." };
     } },
 
   { id:"orbit_bleed", cat:"Cardiovascular", icon:"", title:"ORBIT Bleeding Score (AF)",
@@ -2072,11 +2083,11 @@
     compute:function(v){
       if(!ok(v.pre)||!ok(v.post)||v.pre<=0) return ERR;
       var u=r0((v.pre - v.post)/v.pre*100);
-      return { v:u, u:"%", i:(u>=65?"≥65% — generally adequate for thrice-weekly haemodialysis":"<65% — below the usual adequacy target")+". Kt/V is the preferred measure. Ref: NKF-KDOQI." };
+      return { v:u, u:"%", i:(u>=65?"≥65%: generally adequate for thrice-weekly haemodialysis":"<65%: below the usual adequacy target")+". Kt/V is the preferred measure. Ref: NKF-KDOQI." };
     } },
 
   { id:"cdai_ra", cat:"Rheumatology", icon:"", title:"CDAI (rheumatoid arthritis)",
-    desc:"Clinical Disease Activity Index — no laboratory value required.",
+    desc:"Clinical Disease Activity Index: no laboratory value required.",
     inputs:[
       { id:"tjc", label:"Tender joint count (of 28)", type:"number", step:"1", min:"0" },
       { id:"sjc", label:"Swollen joint count (of 28)", type:"number", step:"1", min:"0" },
@@ -2094,11 +2105,11 @@
     desc:"Global outcome after brain injury.",
     inputs:[
       { id:"g", label:"Outcome", type:"select", opts:[
-        {v:"5",t:"5 — Good recovery"},
-        {v:"4",t:"4 — Moderate disability (independent but disabled)"},
-        {v:"3",t:"3 — Severe disability (conscious but dependent)"},
-        {v:"2",t:"2 — Persistent vegetative state"},
-        {v:"1",t:"1 — Death"} ] }
+        {v:"5",t:"5: Good recovery"},
+        {v:"4",t:"4: Moderate disability (independent but disabled)"},
+        {v:"3",t:"3: Severe disability (conscious but dependent)"},
+        {v:"2",t:"2: Persistent vegetative state"},
+        {v:"1",t:"1: Death"} ] }
     ],
     compute:function(v){
       var g=Number(v.g)||1;
@@ -2132,7 +2143,7 @@
     ],
     compute:function(v){
       var s=0; if(v.prev)s+=3; if(v.throm)s+=2; if(v.paral)s+=2; if(v.cancer)s+=2; if(v.immob)s++; if(v.icu)s++; if(v.age60)s++;
-      var band = s<=1?"Low VTE risk — pharmacological prophylaxis often not warranted":s<=3?"Moderate risk — consider prophylaxis":"High risk — prophylaxis generally indicated (weigh bleeding risk)";
+      var band = s<=1?"Low VTE risk: pharmacological prophylaxis often not warranted":s<=3?"Moderate risk: consider prophylaxis":"High risk: prophylaxis generally indicated (weigh bleeding risk)";
       return { v:s, u:"points", i:band+". Ref: Spyropoulos, Chest 2011 (IMPROVE)." };
     } },
 
@@ -2159,7 +2170,7 @@
       if(!ok(v.retic)||!ok(v.hct)||v.hct<=0) return ERR;
       var mf = v.hct>=35?1.0 : v.hct>=25?1.5 : v.hct>=20?2.0 : 2.5;
       var rpi = (v.retic*(v.hct/45))/mf;
-      var b = rpi>=3?"Adequate marrow response (e.g. haemolysis or blood loss)":rpi<2?"Inadequate response — suggests a hypoproliferative/marrow cause":"Borderline response";
+      var b = rpi>=3?"Adequate marrow response (e.g. haemolysis or blood loss)":rpi<2?"Inadequate response: suggests a hypoproliferative/marrow cause":"Borderline response";
       return { v:r1(rpi), u:"index", i:b+" (maturation factor "+mf+"). Ref: standard haematology." };
     } },
 
@@ -2178,11 +2189,11 @@
       s += Number(v.marker);
       s += v.ptp>6?2 : v.ptp>=3?1 : 0;
       s += v.fib<1?1:0;
-      var b = s>=5?"Compatible with overt DIC — repeat scoring daily":"Not suggestive of overt DIC — repeat if clinical suspicion persists";
+      var b = s>=5?"Compatible with overt DIC: repeat scoring daily":"Not suggestive of overt DIC: repeat if clinical suspicion persists";
       return { v:s, u:"points", i:b+". Ref: Taylor, Thromb Haemost 2001 (ISTH)." };
     } },
 
-  { id:"sdai", cat:"Rheumatology", icon:"", title:"Simplified Disease Activity Index (SDAI) — RA",
+  { id:"sdai", cat:"Rheumatology", icon:"", title:"Simplified Disease Activity Index (SDAI): RA",
     desc:"Rheumatoid arthritis disease activity from joint counts, global assessments and CRP.",
     inputs:[
       { id:"tjc", label:"Tender joint count (of 28)", type:"number", step:"1" },
@@ -2257,7 +2268,7 @@
     compute:function(v){
       if(!ok(v.time)||!ok(v.st)) return ERR;
       var dts = v.time - 5*v.st - 4*Number(v.angina);
-      var b = dts>=5?"Low risk (excellent 5-year survival)":dts>=-10?"Moderate risk":"High risk (poor prognosis — consider angiography)";
+      var b = dts>=5?"Low risk (excellent 5-year survival)":dts>=-10?"Moderate risk":"High risk (poor prognosis: consider angiography)";
       return { v:r1(dts), u:"", i:b+". Ref: Mark, N Engl J Med 1991." };
     } },
 
@@ -2350,11 +2361,11 @@
     ],
     compute:function(v){
       var s=0; if(v.size)s+=2; if(v.shape)s+=2; if(v.colour)s+=2; if(v.diam)s++; if(v.inflam)s++; if(v.ooze)s++; if(v.sensory)s++;
-      var b=s>=3?"Refer for specialist assessment (suspicious for melanoma)":"Lower suspicion — assess clinically and safety-net";
+      var b=s>=3?"Refer for specialist assessment (suspicious for melanoma)":"Lower suspicion: assess clinically and safety-net";
       return { v:s, u:"points", i:b+". Any major feature warrants concern. Ref: MacKie (Glasgow 7-point)." };
     } },
 
-  { id:"dlqi", cat:"Dermatology", icon:"", title:"DLQI — Score Interpreter",
+  { id:"dlqi", cat:"Dermatology", icon:"", title:"DLQI: Score Interpreter",
     desc:"Interprets a Dermatology Life Quality Index total. Administer the official DLQI (© Cardiff University, free for clinical use from cardiff.ac.uk) and enter the total here.",
     inputs:[
       { id:"total", label:"DLQI total (0–30)", type:"number", step:"1" }
@@ -2377,7 +2388,7 @@
     ],
     compute:function(v){
       var s=0; if(v.breath)s+=2; if(v.move)s+=2; if(v.tone)s+=2; if(v.fluid)s+=2; if(v.nst)s+=2;
-      var b=s>=8?"Normal (low risk of fetal asphyxia)":s===6?"Equivocal — repeat / further assessment":"Abnormal — consider delivery per obstetric judgement";
+      var b=s>=8?"Normal (low risk of fetal asphyxia)":s===6?"Equivocal: repeat / further assessment":"Abnormal: consider delivery per obstetric judgement";
       return { v:s, u:"/10", i:b+". Ref: Manning, Am J Obstet Gynecol 1980." };
     } },
 
@@ -2405,7 +2416,7 @@
     ],
     compute:function(v){
       var s=Number(v.site)+Number(v.pain)+Number(v.lesion)+Number(v.size);
-      var b=s>=9?"Impending fracture — prophylactic fixation generally recommended":s===8?"Borderline — consider fixation":"Lower risk — radiotherapy/observation may be appropriate";
+      var b=s>=9?"Impending fracture: prophylactic fixation generally recommended":s===8?"Borderline: consider fixation":"Lower risk: radiotherapy/observation may be appropriate";
       return { v:s, u:"points", i:b+". Ref: Mirels, Clin Orthop Relat Res 1989." };
     } },
 
@@ -2477,7 +2488,7 @@
       if(!ok(v.psa1)||!ok(v.psa2)||!ok(v.months)||v.psa1<=0||v.psa2<=0||v.months<=0) return ERR;
       if(v.psa2<=v.psa1) return { v:"—", u:"", i:"PSA is not rising between these two values, so a doubling time cannot be computed. Use serial values with PSA2 > PSA1." };
       var dt=Math.log(2)*v.months/Math.log(v.psa2/v.psa1);
-      var b=dt<3?"Rapid rise (< 3 months) — associated with higher risk":dt<12?"Intermediate":"Slower rise";
+      var b=dt<3?"Rapid rise (< 3 months): associated with higher risk":dt<12?"Intermediate":"Slower rise";
       return { v:Math.round(dt*10)/10, u:"months", i:b+". PSADT = ln(2) × interval ÷ ln(PSA2/PSA1). Two points only; more measurements improve accuracy. Ref: standard PSA kinetics (Pound, JAMA 1999)." };
     } },
 
@@ -2654,8 +2665,8 @@
     compute:function(v){
       var s=0; for(var i=1;i<=10;i++) s+=Number(v["q"+i]);
       var self=Number(v.q10)>0;
-      var b=s>=13?"Probable depression — further assessment indicated":s>=10?"Possible depression — consider follow-up":"Lower likelihood of depression";
-      return { v:s, u:"/30", i:b+(self?". POSITIVE self-harm item — assess safety urgently":"")+". Ref: Cox, Br J Psychiatry 1987." };
+      var b=s>=13?"Probable depression: further assessment indicated":s>=10?"Possible depression: consider follow-up":"Lower likelihood of depression";
+      return { v:s, u:"/30", i:b+(self?". POSITIVE self-harm item: assess safety urgently":"")+". Ref: Cox, Br J Psychiatry 1987." };
     } },
 
   { id:"gds15", cat:"Psychiatry", icon:"", title:"Geriatric Depression Scale (GDS-15)",
@@ -2687,10 +2698,10 @@
     desc:"Functional status in cancer / palliative care.",
     inputs:[
       { id:"kps", label:"Performance status", type:"select", opts:[
-        {v:"100",t:"100 — Normal, no complaints"},{v:"90",t:"90 — Minor symptoms"},{v:"80",t:"80 — Normal activity with effort"},
-        {v:"70",t:"70 — Cares for self, cannot work"},{v:"60",t:"60 — Needs occasional assistance"},{v:"50",t:"50 — Needs considerable assistance"},
-        {v:"40",t:"40 — Disabled, needs special care"},{v:"30",t:"30 — Severely disabled"},{v:"20",t:"20 — Very sick, active support needed"},
-        {v:"10",t:"10 — Moribund"},{v:"0",t:"0 — Dead"} ] }
+        {v:"100",t:"100: Normal, no complaints"},{v:"90",t:"90: Minor symptoms"},{v:"80",t:"80: Normal activity with effort"},
+        {v:"70",t:"70: Cares for self, cannot work"},{v:"60",t:"60: Needs occasional assistance"},{v:"50",t:"50: Needs considerable assistance"},
+        {v:"40",t:"40: Disabled, needs special care"},{v:"30",t:"30: Severely disabled"},{v:"20",t:"20: Very sick, active support needed"},
+        {v:"10",t:"10: Moribund"},{v:"0",t:"0: Dead"} ] }
     ],
     compute:function(v){
       var k=Number(v.kps);
@@ -2702,8 +2713,8 @@
     desc:"Functional status grade used in oncology.",
     inputs:[
       { id:"ps", label:"ECOG grade", type:"select", opts:[
-        {v:"0",t:"0 — Fully active"},{v:"1",t:"1 — Restricted in strenuous activity, ambulatory"},{v:"2",t:"2 — Ambulatory, self-care, up >50% of waking hours"},
-        {v:"3",t:"3 — Limited self-care, confined to bed/chair >50%"},{v:"4",t:"4 — Completely disabled, no self-care"},{v:"5",t:"5 — Dead"} ] }
+        {v:"0",t:"0: Fully active"},{v:"1",t:"1: Restricted in strenuous activity, ambulatory"},{v:"2",t:"2: Ambulatory, self-care, up >50% of waking hours"},
+        {v:"3",t:"3: Limited self-care, confined to bed/chair >50%"},{v:"4",t:"4: Completely disabled, no self-care"},{v:"5",t:"5: Dead"} ] }
     ],
     compute:function(v){
       var e=Number(v.ps);
@@ -2733,7 +2744,7 @@
     ],
     compute:function(v){
       var r=Number(v.rass);
-      var m={"4":"Combative — immediate danger to staff","3":"Very agitated","2":"Agitated","1":"Restless","0":"Alert and calm","-1":"Drowsy","-2":"Light sedation","-3":"Moderate sedation","-4":"Deep sedation","-5":"Unarousable"};
+      var m={"4":"Combative: immediate danger to staff","3":"Very agitated","2":"Agitated","1":"Restless","0":"Alert and calm","-1":"Drowsy","-2":"Light sedation","-3":"Moderate sedation","-4":"Deep sedation","-5":"Unarousable"};
       return { v:(r>0?"+":"")+r, u:"", i:m[String(r)]+". Target is usually 0 to −2 unless deep sedation indicated. Ref: Sessler, AJRCCM 2002." };
     } },
 
@@ -2752,8 +2763,8 @@
     desc:"Structured delirium assessment for the ventilated or non-verbal ICU patient. Assess RASS first. Distinct from the general CAM (Inouye 1990, under Neurology), which needs a patient who can be interviewed.",
     inputs:[
       { id:"rass", label:"RASS at assessment", type:"select", opts:[
-        {v:"0",t:"−3 to +4 (patient is arousable — proceed)"},
-        {v:"1",t:"−4 or −5 (deep sedation / unarousable — stop and reassess later)"} ] },
+        {v:"0",t:"−3 to +4 (patient is arousable: proceed)"},
+        {v:"1",t:"−4 or −5 (deep sedation / unarousable: stop and reassess later)"} ] },
       { id:"f1", label:"Feature 1: acute change from baseline mental status, OR a fluctuating course in the last 24 h", type:"check" },
       { id:"f2", label:"Feature 2: inattention (2 or more errors on the 10-letter ASE / picture test)", type:"check" },
       { id:"f3", label:"Feature 3: altered level of consciousness (RASS anything other than 0)", type:"check" },
@@ -2761,13 +2772,13 @@
     ],
     compute:function(v){
       if (Number(v.rass) === 1) {
-        return { v:"UTA", u:"", i:"Unable to assess: at RASS −4 or −5 the patient cannot be assessed. This is NOT a negative result — stop and reassess when sedation lightens. Ref: Ely, JAMA 2001; SCCM PADIS 2018." };
+        return { v:"UTA", u:"", i:"Unable to assess: at RASS −4 or −5 the patient cannot be assessed. This is NOT a negative result: stop and reassess when sedation lightens. Ref: Ely, JAMA 2001; SCCM PADIS 2018." };
       }
       var f1=!!v.f1, f2=!!v.f2, f3=!!v.f3, f4=!!v.f4;
       var pos = f1 && f2 && (f3 || f4);
       var why;
-      if (pos) why = "CAM-ICU POSITIVE — delirium present. Look for a cause (sepsis, hypoxia, pain, drugs, withdrawal, retention), review deliriogenic medication, and use non-pharmacological measures first.";
-      else if (!f1) why = "Negative: Feature 1 absent, so the assessment stops there — without an acute change or a fluctuating course CAM-ICU cannot be positive.";
+      if (pos) why = "CAM-ICU POSITIVE: delirium present. Look for a cause (sepsis, hypoxia, pain, drugs, withdrawal, retention), review deliriogenic medication, and use non-pharmacological measures first.";
+      else if (!f1) why = "Negative: Feature 1 absent, so the assessment stops there; without an acute change or a fluctuating course CAM-ICU cannot be positive.";
       else if (!f2) why = "Negative: Feature 1 present but Feature 2 (inattention) absent. Inattention is the cardinal feature and is required.";
       else why = "Negative: Features 1 and 2 present but neither Feature 3 nor Feature 4. Re-assess if the picture changes.";
       return { v: pos ? "Positive" : "Negative", u:"",
@@ -2785,7 +2796,7 @@
     ],
     compute:function(v){
       var s=Number(v.rr)+Number(v.cyan)+Number(v.air)+Number(v.grunt)+Number(v.retr);
-      var b=s===0?"No respiratory distress":s<4?"Mild respiratory distress":s<=6?"Moderate distress — monitor closely":"Impending respiratory failure — urgent support";
+      var b=s===0?"No respiratory distress":s<4?"Mild respiratory distress":s<=6?"Moderate distress: monitor closely":"Impending respiratory failure: urgent support";
       return { v:s, u:"/10", i:b+". Ref: Downes, Clin Pediatr 1970." };
     } },
 
@@ -2803,7 +2814,7 @@
     ],
     compute:function(v){
       var s=0; if(v.cough)s+=2; if(v.rlq)s+=2; if(v.anorexia)s++; if(v.fever)s++; if(v.nausea)s++; if(v.migration)s++; if(v.leuko)s++; if(v.neutro)s++;
-      var b=s<=3?"Low probability — appendicitis unlikely":s<=6?"Indeterminate — observe / consider imaging":"High probability — surgical assessment";
+      var b=s<=3?"Low probability: appendicitis unlikely":s<=6?"Indeterminate: observe / consider imaging":"High probability: surgical assessment";
       return { v:s, u:"/10", i:b+". Ref: Samuel, J Pediatr Surg 2002." };
     } },
 
@@ -2817,7 +2828,7 @@
     ],
     compute:function(v){
       var xr = v.mech && (v.young || v.old || v.walk);
-      return { v: xr?"X-ray indicated":"X-ray not indicated", u:"", i:(xr?"Meets Pittsburgh criteria — radiograph the knee":"Does not meet criteria — imaging can usually be deferred")+". Requires a fall/blunt-trauma mechanism. Ref: Seaberg, Ann Emerg Med 1998." };
+      return { v: xr?"X-ray indicated":"X-ray not indicated", u:"", i:(xr?"Meets Pittsburgh criteria: radiograph the knee":"Does not meet criteria: imaging can usually be deferred")+". Requires a fall/blunt-trauma mechanism. Ref: Seaberg, Ann Emerg Med 1998." };
     } },
 
   { id:"fai", cat:"Endocrine", icon:"", title:"Free Androgen Index (FAI)",
@@ -2844,17 +2855,17 @@
       if(!isFinite(d)||d===0) return ERR;
       var q=1/d, qr=Math.round(q*1000)/1000;
       var b=q>=0.37?"Within the insulin-sensitive range":q>=0.33?"Reduced insulin sensitivity":"Marked insulin resistance";
-      return { v:qr, u:"", i:b+" (glucose mg/dL; higher = more sensitive). No universal cut-off — healthy mean ≈0.38, obese ≈0.33, type-2 diabetes ≈0.30; interpret against local reference. Ref: Katz, J Clin Endocrinol Metab 2000." };
+      return { v:qr, u:"", i:b+" (glucose mg/dL; higher = more sensitive). No universal cut-off: healthy mean ≈0.38, obese ≈0.33, type-2 diabetes ≈0.30; interpret against local reference. Ref: Katz, J Clin Endocrinol Metab 2000." };
     } },
 
-  { id:"basdai", cat:"Rheumatology", icon:"", title:"BASDAI — Score Interpreter",
+  { id:"basdai", cat:"Rheumatology", icon:"", title:"BASDAI: Score Interpreter",
     desc:"Interprets a Bath Ankylosing Spondylitis Disease Activity Index result. Administer the official BASDAI and enter the 0–10 score.",
     inputs:[
       { id:"score", label:"BASDAI score (0–10)", type:"number", step:"0.1" }
     ],
     compute:function(v){
       if(!ok(v.score)||v.score<0||v.score>10) return ERR;
-      var b=v.score>=4?"Active disease — consider treatment escalation":"Lower disease activity";
+      var b=v.score>=4?"Active disease: consider treatment escalation":"Lower disease activity";
       return { v:r1(v.score), u:"/10", i:b+" (≥4 indicates active disease). Ref: Garrett, J Rheumatol 1994 (BASDAI)." };
     } },
 
@@ -2862,11 +2873,11 @@
     desc:"Endoscopic appearance of a peptic ulcer and rebleeding risk.",
     inputs:[
       { id:"cls", label:"Endoscopic appearance", type:"select", opts:[
-        {v:"ia",t:"Ia — active spurting"},{v:"ib",t:"Ib — active oozing"},{v:"iia",t:"IIa — non-bleeding visible vessel"},
-        {v:"iib",t:"IIb — adherent clot"},{v:"iic",t:"IIc — flat pigmented spot"},{v:"iii",t:"III — clean base"} ] }
+        {v:"ia",t:"Ia: active spurting"},{v:"ib",t:"Ib: active oozing"},{v:"iia",t:"IIa: non-bleeding visible vessel"},
+        {v:"iib",t:"IIb: adherent clot"},{v:"iic",t:"IIc: flat pigmented spot"},{v:"iii",t:"III: clean base"} ] }
     ],
     compute:function(v){
-      var m={ia:"High rebleed risk — endoscopic haemostasis indicated",ib:"High rebleed risk — endoscopic haemostasis indicated",iia:"High rebleed risk — endoscopic haemostasis indicated",iib:"Intermediate risk — consider clot removal and treatment",iic:"Low rebleed risk",iii:"Low rebleed risk"};
+      var m={ia:"High rebleed risk: endoscopic haemostasis indicated",ib:"High rebleed risk: endoscopic haemostasis indicated",iia:"High rebleed risk: endoscopic haemostasis indicated",iib:"Intermediate risk: consider clot removal and treatment",iic:"Low rebleed risk",iii:"Low rebleed risk"};
       return { v:"Forrest "+v.cls.toUpperCase(), u:"", i:m[v.cls]+". Ref: Forrest, Lancet 1974." };
     } },
 
@@ -2887,7 +2898,7 @@
       s += v.fvc>75?0 : v.fvc>=50?1 : 2;
       s += v.nodlco?3 : (v.dlco>55?0 : v.dlco>=36?1 : 2);
       var stage=s<=3?"I":s<=5?"II":"III";
-      var b=stage==="I"?"Stage I — lowest mortality":stage==="II"?"Stage II — intermediate mortality":"Stage III — highest mortality";
+      var b=stage==="I"?"Stage I: lowest mortality":stage==="II"?"Stage II: intermediate mortality":"Stage III: highest mortality";
       return { v:"Stage "+stage+" ("+s+" pts)", u:"", i:b+". Ref: Ley, Ann Intern Med 2012 (GAP)." };
     } },
 
@@ -2919,7 +2930,7 @@
       if(!ok(v.bili)||!ok(v.alb)||v.bili<=0||v.alb<=0) return ERR;
       var score=(Math.log10(v.bili)*0.66)+(v.alb*-0.085);
       var grade=score<=-2.60?"1":score<=-1.39?"2":"3";
-      var b=grade==="1"?"Grade 1 — best liver function / prognosis":grade==="2"?"Grade 2 — intermediate":"Grade 3 — worst liver function / prognosis";
+      var b=grade==="1"?"Grade 1: best liver function / prognosis":grade==="2"?"Grade 2: intermediate":"Grade 3: worst liver function / prognosis";
       return { v:"Grade "+grade, u:"", i:b+" (bilirubin µmol/L, albumin g/L). Ref: Johnson, J Clin Oncol 2015 (ALBI)." };
     } },
 
@@ -2934,7 +2945,7 @@
     ],
     compute:function(v){
       var s=Number(v.site); if(v.plt)s++; if(v.hb)s++; if(v.wbc)s++; if(v.bmi)s++;
-      var b=s===0?"Low VTE risk":s<=2?"Intermediate VTE risk":"High VTE risk — consider thromboprophylaxis";
+      var b=s===0?"Low VTE risk":s<=2?"Intermediate VTE risk":"High VTE risk: consider thromboprophylaxis";
       return { v:s, u:"points", i:b+". Ref: Khorana, Blood 2008." };
     } },
 
@@ -2948,7 +2959,7 @@
     compute:function(v){
       if(!ok(v.bmi)) return ERR;
       var s=0; s += v.bmi>20?0 : v.bmi>=18.5?1 : 2; s+=Number(v.loss); if(v.acute)s+=2;
-      var b=s===0?"Low malnutrition risk — routine care":s===1?"Medium risk — observe and document intake":"High risk — treat / refer to dietitian";
+      var b=s===0?"Low malnutrition risk: routine care":s===1?"Medium risk: observe and document intake":"High risk: treat / refer to dietitian";
       return { v:s, u:"points", i:b+". Ref: BAPEN (MUST)." };
     } },
 
@@ -2956,11 +2967,11 @@
     desc:"Symptom-based functional class in heart failure.",
     inputs:[
       { id:"cls", label:"Functional status", type:"select", opts:[
-        {v:"1",t:"I — no limitation of ordinary activity"},{v:"2",t:"II — slight limitation; symptoms with ordinary activity"},
-        {v:"3",t:"III — marked limitation; symptoms with less-than-ordinary activity"},{v:"4",t:"IV — symptoms at rest"} ] }
+        {v:"1",t:"I: no limitation of ordinary activity"},{v:"2",t:"II: slight limitation; symptoms with ordinary activity"},
+        {v:"3",t:"III: marked limitation; symptoms with less-than-ordinary activity"},{v:"4",t:"IV: symptoms at rest"} ] }
     ],
     compute:function(v){
-      var m={1:"Class I — no limitation of physical activity",2:"Class II — slight limitation; comfortable at rest",3:"Class III — marked limitation; comfortable only at rest",4:"Class IV — symptoms at rest, worsened by any activity"};
+      var m={1:"Class I: no limitation of physical activity",2:"Class II: slight limitation; comfortable at rest",3:"Class III: marked limitation; comfortable only at rest",4:"Class IV: symptoms at rest, worsened by any activity"};
       return { v:"Class "+["","I","II","III","IV"][Number(v.cls)], u:"", i:m[Number(v.cls)]+". Ref: New York Heart Association." };
     } },
 
@@ -2968,12 +2979,12 @@
     desc:"Clinical staging of Parkinson's disease severity.",
     inputs:[
       { id:"stage", label:"Stage", type:"select", opts:[
-        {v:"1",t:"1 — unilateral involvement only"},{v:"2",t:"2 — bilateral, no balance impairment"},
-        {v:"3",t:"3 — bilateral with postural instability; physically independent"},{v:"4",t:"4 — severe disability; still able to walk/stand unassisted"},
-        {v:"5",t:"5 — wheelchair-bound or bedridden unless aided"} ] }
+        {v:"1",t:"1: unilateral involvement only"},{v:"2",t:"2: bilateral, no balance impairment"},
+        {v:"3",t:"3: bilateral with postural instability; physically independent"},{v:"4",t:"4: severe disability; still able to walk/stand unassisted"},
+        {v:"5",t:"5: wheelchair-bound or bedridden unless aided"} ] }
     ],
     compute:function(v){
-      var m={1:"Unilateral disease — minimal functional impairment",2:"Bilateral disease without balance impairment",3:"Bilateral disease with postural instability; remains independent",4:"Severe disability but still able to walk or stand unassisted",5:"Wheelchair-bound or bedridden without assistance"};
+      var m={1:"Unilateral disease: minimal functional impairment",2:"Bilateral disease without balance impairment",3:"Bilateral disease with postural instability; remains independent",4:"Severe disability but still able to walk or stand unassisted",5:"Wheelchair-bound or bedridden without assistance"};
       return { v:"Stage "+v.stage, u:"", i:m[Number(v.stage)]+". Ref: Hoehn & Yahr, Neurology 1967." };
     } },
 
@@ -3045,7 +3056,7 @@
     ],
     compute:function(v){
       var within=(v.single||v.multi)&&v.novasc&&v.noextra;
-      return { v: within?"Within Milan criteria":"Outside Milan criteria", u:"", i:(within?"Generally eligible for liver transplantation on tumour burden":"Exceeds Milan tumour burden — standard criteria not met (consider extended criteria)")+". Ref: Mazzaferro, N Engl J Med 1996." };
+      return { v: within?"Within Milan criteria":"Outside Milan criteria", u:"", i:(within?"Generally eligible for liver transplantation on tumour burden":"Exceeds Milan tumour burden: standard criteria not met (consider extended criteria)")+". Ref: Mazzaferro, N Engl J Med 1996." };
     } },
 
   { id:"findrisc", cat:"Endocrine", icon:"", title:"FINDRISC (Type 2 Diabetes Risk)",
@@ -3114,11 +3125,11 @@
     ],
     compute:function(v){
       var s=0; ["plt","hemol","nocancer","notransplant","mcv","inr","cr"].forEach(function(k){ if(v[k])s++; });
-      var b=s<=4?"Low probability of severe ADAMTS13 deficiency":s===5?"Intermediate probability":"High probability — consider urgent plasma exchange and ADAMTS13 testing";
+      var b=s<=4?"Low probability of severe ADAMTS13 deficiency":s===5?"Intermediate probability":"High probability: consider urgent plasma exchange and ADAMTS13 testing";
       return { v:s, u:"/7", i:b+". Ref: Bendapudi, Lancet Haematol 2017 (PLASMIC)." };
     } },
 
-  { id:"cfs", cat:"General", onc:1, icon:"", title:"Clinical Frailty Scale — Level Interpreter",
+  { id:"cfs", cat:"General", onc:1, icon:"", title:"Clinical Frailty Scale: Level Interpreter",
     desc:"Assign the CFS level (1–9) using the official Rockwood scale (© Dalhousie University; free for non-commercial clinical use), then enter it here for outcome context.",
     inputs:[
       { id:"level", label:"CFS level (1–9)", type:"number", step:"1" }
@@ -3245,7 +3256,7 @@
         || (v.ocular && (v.agit||v.diaph))
         || (v.tremor && v.hyperref)
         || (v.hypertonia && v.hyperthermia && (v.ocular||v.induce));
-      return { v: pos?"Meets serotonin toxicity criteria":"Does not meet criteria", u:"", i:(pos?"Consistent with serotonin toxicity in the context of a serotonergic agent — stop the agent and treat supportively":"Hunter criteria not met; reassess if the picture evolves")+". Ref: Dunkley, QJM 2003 (Hunter)." };
+      return { v: pos?"Meets serotonin toxicity criteria":"Does not meet criteria", u:"", i:(pos?"Consistent with serotonin toxicity in the context of a serotonergic agent: stop the agent and treat supportively":"Hunter criteria not met; reassess if the picture evolves")+". Ref: Dunkley, QJM 2003 (Hunter)." };
     } },
 
   { id:"ganzoni", cat:"Haematology", icon:"", title:"Ganzoni Iron Deficit",
@@ -3274,7 +3285,7 @@
     compute:function(v){
       if(!ok(v.upo4)||!ok(v.pcr)||!ok(v.ppo4)||!ok(v.ucr)||v.ppo4<=0||v.ucr<=0) return ERR;
       var fe=(v.upo4*v.pcr)/(v.ppo4*v.ucr)*100;
-      var b=fe>20?"Elevated — suggests renal phosphate wasting":"Lower — suggests appropriate renal conservation";
+      var b=fe>20?"Elevated: suggests renal phosphate wasting":"Lower: suggests appropriate renal conservation";
       return { v:r1(fe), u:"%", i:b+" (enter both creatinines in the same unit). Ref: standard nephrology." };
     } },
 
@@ -3326,7 +3337,7 @@
     ],
     compute:function(v){
       var s=(v.predispose?1:0)+(v.pain?1:0)+(v.exam?1:0);
-      var b=s===0?"Low risk — consider D-dimer / alternative diagnoses":s===1?"Intermediate risk — D-dimer or imaging per pathway":"High risk — proceed to definitive aortic imaging";
+      var b=s===0?"Low risk: consider D-dimer / alternative diagnoses":s===1?"Intermediate risk: D-dimer or imaging per pathway":"High risk: proceed to definitive aortic imaging";
       return { v:s, u:"/3", i:b+". Ref: Rogers, Circulation 2011 (ADD-RS)." };
     } },
 
@@ -3354,7 +3365,7 @@
     compute:function(v){
       if(!ok(v.uua)||!ok(v.pcr)||!ok(v.pua)||!ok(v.ucr)||v.pua<=0||v.ucr<=0) return ERR;
       var fe=(v.uua*v.pcr)/(v.pua*v.ucr)*100;
-      var b=fe>11?"Elevated — seen in SIADH and renal urate wasting":"Normal or low fractional excretion";
+      var b=fe>11?"Elevated: seen in SIADH and renal urate wasting":"Normal or low fractional excretion";
       return { v:r1(fe), u:"%", i:b+" (enter both creatinines in the same unit). Ref: standard nephrology." };
     } },
 
@@ -3380,7 +3391,7 @@
     compute:function(v){
       var n=0; for(var i=1;i<=13;i++) if(v["q"+i]) n++;
       var pos=n>=7 && v.same && Number(v.problem)>=2;
-      return { v: pos?"Positive screen ("+n+"/13)":"Negative screen ("+n+"/13)", u:"", i:(pos?"Suggestive of a bipolar spectrum disorder — warrants clinical evaluation":"Below the MDQ threshold (needs ≥7 symptoms, same time period, and at least moderate problems)")+". A screen, not a diagnosis. Ref: Hirschfeld, Am J Psychiatry 2000 (MDQ)." };
+      return { v: pos?"Positive screen ("+n+"/13)":"Negative screen ("+n+"/13)", u:"", i:(pos?"Suggestive of a bipolar spectrum disorder: warrants clinical evaluation":"Below the MDQ threshold (needs ≥7 symptoms, same time period, and at least moderate problems)")+". A screen, not a diagnosis. Ref: Hirschfeld, Am J Psychiatry 2000 (MDQ)." };
     } },
 
   { id:"eutos", cat:"Haematology", onc:1, icon:"", title:"EUTOS Score (Chronic Myeloid Leukaemia)",
@@ -3422,7 +3433,7 @@
     ],
     compute:function(v){
       var s=0; if(v.chf)s++; if(v.htn)s++; if(v.age75)s++; if(v.dm)s++; if(v.stroke)s+=2;
-      var b=s===0?"Low risk":s===1?"Low–moderate risk":"Moderate–high risk — anticoagulation usually indicated";
+      var b=s===0?"Low risk":s===1?"Low–moderate risk":"Moderate–high risk: anticoagulation usually indicated";
       return { v:s, u:"points", i:b+". CHA₂DS₂-VASc is now generally preferred. Ref: Gage, JAMA 2001." };
     } },
 
@@ -3435,7 +3446,7 @@
     compute:function(v){
       if(!ok(v.ca)||!ok(v.phos)||v.ca<0||v.phos<0) return ERR;
       var p=v.ca*v.phos;
-      var b=p>4.4?"Elevated — increased risk of vascular / soft-tissue calcification":"Within the usually acceptable range";
+      var b=p>4.4?"Elevated: increased risk of vascular / soft-tissue calcification":"Within the usually acceptable range";
       return { v:r1(p), u:"mmol²/L²", i:b+" (units mmol²/L²). Ref: KDIGO CKD-MBD guidance." };
     } },
 
@@ -3447,9 +3458,9 @@
       { id:"inter", label:"Intermediate: (<2y) occipital/parietal/temporal haematoma, LOC ≥5s, severe mechanism, not acting normally per parent; (≥2y) any LOC, vomiting, severe mechanism, or severe headache", type:"check" }
     ],
     compute:function(v){
-      if(v.high) return { v:"CT recommended", u:"", i:"High-risk predictor present — head CT recommended (higher risk of clinically important TBI). Ref: Kuppermann, Lancet 2009 (PECARN)." };
-      if(v.inter) return { v:"Observation vs CT", u:"", i:"Intermediate risk — observation or CT via shared decision-making (clinician experience, clinical worsening, parental preference, multiple findings). Ref: PECARN 2009." };
-      return { v:"CT not recommended", u:"", i:"No PECARN predictors — very low risk of clinically important TBI; CT not routinely recommended. Ref: PECARN 2009." };
+      if(v.high) return { v:"CT recommended", u:"", i:"High-risk predictor present: head CT recommended (higher risk of clinically important TBI). Ref: Kuppermann, Lancet 2009 (PECARN)." };
+      if(v.inter) return { v:"Observation vs CT", u:"", i:"Intermediate risk: observation or CT via shared decision-making (clinician experience, clinical worsening, parental preference, multiple findings). Ref: PECARN 2009." };
+      return { v:"CT not recommended", u:"", i:"No PECARN predictors: very low risk of clinically important TBI; CT not routinely recommended. Ref: PECARN 2009." };
     } },
 
   { id:"berlin_ards", cat:"Critical care", icon:"", title:"Berlin Definition (ARDS)",
@@ -3494,12 +3505,12 @@
     ],
     compute:function(v){
       var s=(v.agesex?1:0)+(v.cad?1:0)+(v.exercise?1:0)+(v.notpalp?1:0)+(v.cardiac?1:0);
-      var b=s<=2?"CAD unlikely — low probability":"Higher probability — consider further cardiac evaluation";
+      var b=s<=2?"CAD unlikely: low probability":"Higher probability: consider further cardiac evaluation";
       return { v:s, u:"/5", i:b+". Ref: Bösner, CMAJ 2010 (Marburg Heart Score)." };
     } },
 
   { id:"effective_osm", cat:"Endocrine", icon:"", title:"Effective Serum Osmolality (Tonicity)",
-    desc:"Effective osmolality (excludes urea) — e.g. in hyperglycaemic emergencies.",
+    desc:"Effective osmolality (excludes urea): e.g. in hyperglycaemic emergencies.",
     inputs:[
       { id:"na", label:"Sodium", type:"number", unit:"mmol/L", step:"1" },
       { id:"glu", label:"Glucose", type:"number", unit:"mmol/L", step:"0.1" }
@@ -3524,9 +3535,9 @@
       if(!ok(v.pre)||!ok(v.post)||!ok(v.t)||!ok(v.uf)||!ok(v.wt)||v.pre<=0||v.wt<=0||v.t<0) return ERR;
       var R=v.post/v.pre;
       var inner=R-0.008*v.t;
-      if(inner<=0) return { err:"Inputs give an invalid logarithm — check urea and time values" };
+      if(inner<=0) return { err:"Inputs give an invalid logarithm: check urea and time values" };
       var ktv=-Math.log(inner)+(4-3.5*R)*(v.uf/v.wt);
-      var b=ktv>=1.2?"Adequate single-pool Kt/V (target ≥ 1.2)":"Below target — review dialysis prescription";
+      var b=ktv>=1.2?"Adequate single-pool Kt/V (target ≥ 1.2)":"Below target: review dialysis prescription";
       return { v:r1(ktv*100)/100, u:"", i:b+". Ref: Daugirdas, J Am Soc Nephrol 1993." };
     } },
 
@@ -3562,7 +3573,7 @@
     compute:function(v){
       function n(x){ return Math.abs(Number(String(x).replace("b",""))); }
       var s=n(v.sbp)+n(v.hr)+n(v.rr)+n(v.temp)+n(v.avpu);
-      var b=s>=5?"High — urgent clinical review":s>=3?"Intermediate — increase monitoring/review":"Low";
+      var b=s>=5?"High: urgent clinical review":s>=3?"Intermediate: increase monitoring/review":"Low";
       return { v:s, u:"points", i:b+" (a score of ≥5, or 3 in any single parameter, should prompt escalation). Ref: Subbe, QJM 2001 (MEWS)." };
     } },
 
@@ -3585,8 +3596,8 @@
     desc:"Patient-rated breathlessness intensity.",
     inputs:[
       { id:"score", label:"Breathlessness rating", type:"select", opts:[
-        {v:"0",t:"0 — Nothing at all"},{v:"0.5",t:"0.5 — Very, very slight"},{v:"1",t:"1 — Very slight"},{v:"2",t:"2 — Slight"},{v:"3",t:"3 — Moderate"},
-        {v:"4",t:"4 — Somewhat severe"},{v:"5",t:"5 — Severe"},{v:"6",t:"6"},{v:"7",t:"7 — Very severe"},{v:"8",t:"8"},{v:"9",t:"9 — Very, very severe"},{v:"10",t:"10 — Maximal"} ] }
+        {v:"0",t:"0: Nothing at all"},{v:"0.5",t:"0.5: Very, very slight"},{v:"1",t:"1: Very slight"},{v:"2",t:"2: Slight"},{v:"3",t:"3: Moderate"},
+        {v:"4",t:"4: Somewhat severe"},{v:"5",t:"5: Severe"},{v:"6",t:"6"},{v:"7",t:"7: Very severe"},{v:"8",t:"8"},{v:"9",t:"9: Very, very severe"},{v:"10",t:"10: Maximal"} ] }
     ],
     compute:function(v){
       var s=Number(v.score);
@@ -3603,7 +3614,7 @@
     compute:function(v){
       if(!ok(v.ast)||!ok(v.alt)||v.alt<=0) return ERR;
       var r=v.ast/v.alt;
-      var b=r>=2?"Ratio ≥ 2 — suggests alcoholic liver disease or advanced fibrosis/cirrhosis":r>=1?"Ratio ≥ 1 — may indicate cirrhosis; interpret with context":"Ratio < 1 — typical of viral hepatitis or non-alcoholic fatty liver disease";
+      var b=r>=2?"Ratio ≥ 2: suggests alcoholic liver disease or advanced fibrosis/cirrhosis":r>=1?"Ratio ≥ 1: may indicate cirrhosis; interpret with context":"Ratio < 1: typical of viral hepatitis or non-alcoholic fatty liver disease";
       return { v:r1(r*100)/100, u:"", i:b+". Ref: De Ritis ratio (standard hepatology)." };
     } },
 
@@ -3646,8 +3657,8 @@
     desc:"Muscle tone / spasticity on passive movement.",
     inputs:[
       { id:"grade", label:"Tone", type:"select", opts:[
-        {v:"0",t:"0 — No increase in tone"},{v:"1",t:"1 — Slight (catch and release, or minimal resistance at end of ROM)"},{v:"1p",t:"1+ — Slight increase, minimal resistance through < half ROM"},
-        {v:"2",t:"2 — More marked through most of ROM, part still moved easily"},{v:"3",t:"3 — Considerable increase, passive movement difficult"},{v:"4",t:"4 — Rigid in flexion or extension"} ] }
+        {v:"0",t:"0: No increase in tone"},{v:"1",t:"1: Slight (catch and release, or minimal resistance at end of ROM)"},{v:"1p",t:"1+: Slight increase, minimal resistance through < half ROM"},
+        {v:"2",t:"2: More marked through most of ROM, part still moved easily"},{v:"3",t:"3: Considerable increase, passive movement difficult"},{v:"4",t:"4: Rigid in flexion or extension"} ] }
     ],
     compute:function(v){
       var m={"0":"No increase in muscle tone","1":"Slight increase (catch and release)","1p":"Slight increase, resistance through less than half the range","2":"Marked increase through most of the range, but limb moved easily","3":"Considerable increase, passive movement difficult","4":"Rigid in flexion or extension"};
@@ -3881,7 +3892,7 @@
     ],
     compute:function(v){
       var s=Number(v.q1)+Number(v.q2);
-      var b=s>=3?"Positive screen — proceed to a full assessment (e.g. PHQ-9)":"Negative screen";
+      var b=s>=3?"Positive screen: proceed to a full assessment (e.g. PHQ-9)":"Negative screen";
       return { v:s, u:"/6", i:b+". Ref: Kroenke, Med Care 2003 (PHQ-2)." };
     } },
 
@@ -3896,7 +3907,7 @@
       if(!ok(v.waist)||!ok(v.hip)||v.hip<=0||v.waist<=0) return ERR;
       var r=v.waist/v.hip;
       var thr=v.sex==="f"?0.85:0.90;
-      var b=r>thr?"Above the threshold — increased cardiometabolic risk":"Within the lower-risk range";
+      var b=r>thr?"Above the threshold: increased cardiometabolic risk":"Within the lower-risk range";
       return { v:r1(r*100)/100, u:"", i:b+" (threshold "+thr+" for the selected sex). Ref: WHO waist-hip ratio guidance." };
     } },
 
@@ -3904,8 +3915,8 @@
     desc:"Classifies stool form as a marker of transit.",
     inputs:[
       { id:"type", label:"Stool appearance", type:"select", opts:[
-        {v:"1",t:"Type 1 — separate hard lumps"},{v:"2",t:"Type 2 — lumpy sausage"},{v:"3",t:"Type 3 — sausage with cracks"},{v:"4",t:"Type 4 — smooth soft sausage"},
-        {v:"5",t:"Type 5 — soft blobs with clear edges"},{v:"6",t:"Type 6 — mushy, ragged edges"},{v:"7",t:"Type 7 — entirely liquid"} ] }
+        {v:"1",t:"Type 1: separate hard lumps"},{v:"2",t:"Type 2: lumpy sausage"},{v:"3",t:"Type 3: sausage with cracks"},{v:"4",t:"Type 4: smooth soft sausage"},
+        {v:"5",t:"Type 5: soft blobs with clear edges"},{v:"6",t:"Type 6: mushy, ragged edges"},{v:"7",t:"Type 7: entirely liquid"} ] }
     ],
     compute:function(v){
       var n=Number(v.type);
@@ -3971,7 +3982,7 @@
     ],
     compute:function(v){
       var s=0; for(var i=1;i<=8;i++) if(v["q"+i]) s++;
-      var b=s>=2?"Suggests cognitive impairment — further assessment indicated":"Cognitive impairment unlikely on this screen";
+      var b=s>=2?"Suggests cognitive impairment: further assessment indicated":"Cognitive impairment unlikely on this screen";
       return { v:s, u:"/8", i:b+". Ref: Galvin, Neurology 2005 (AD8)." };
     } },
 
@@ -4046,7 +4057,7 @@
     ],
     compute:function(v){
       var s=Number(v.strength)+Number(v.walk)+Number(v.chair)+Number(v.stairs)+Number(v.falls);
-      var b=s>=4?"Suggestive of sarcopenia — assess muscle strength/mass":"Lower likelihood of sarcopenia";
+      var b=s>=4?"Suggestive of sarcopenia: assess muscle strength/mass":"Lower likelihood of sarcopenia";
       return { v:s, u:"/10", i:b+". Ref: Malmstrom, J Cachexia Sarcopenia Muscle 2016 (SARC-F)." };
     } },
 
@@ -4060,7 +4071,7 @@
     ],
     compute:function(v){
       var pos=v.acute && v.inattention && (v.disorganized || v.loc);
-      return { v: pos?"Delirium likely (CAM positive)":"CAM negative", u:"", i:(pos?"Meets CAM criteria — features 1 and 2 plus 3 or 4":"Does not meet CAM criteria; reassess as delirium fluctuates")+". Ref: Inouye, Ann Intern Med 1990 (CAM)." };
+      return { v: pos?"Delirium likely (CAM positive)":"CAM negative", u:"", i:(pos?"Meets CAM criteria: features 1 and 2 plus 3 or 4":"Does not meet CAM criteria; reassess as delirium fluctuates")+". Ref: Inouye, Ann Intern Med 1990 (CAM)." };
     } },
 
   { id:"meld_na", cat:"Hepatology", icon:"", title:"MELD-Na Score",
@@ -4119,7 +4130,7 @@
     compute:function(v){
       var keys=["unstable","thrombolysis","bleeding","oxygen","anticoag_fail","pain","social","renal","liver","pregnant","hit"];
       var n=keys.filter(function(k){return v[k];}).length;
-      return { v: n===0?"May be suitable for outpatient care":n+" criterion/criteria present — admit", u:"", i:(n===0?"No Hestia criteria met — consider outpatient PE management with anticoagulation":"One or more Hestia criteria present — outpatient management not advised")+". Ref: Zondag, J Thromb Haemost 2011 (Hestia)." };
+      return { v: n===0?"May be suitable for outpatient care":n+" criterion/criteria present: admit", u:"", i:(n===0?"No Hestia criteria met: consider outpatient PE management with anticoagulation":"One or more Hestia criteria present: outpatient management not advised")+". Ref: Zondag, J Thromb Haemost 2011 (Hestia)." };
     } },
 
   { id:"sokal", cat:"Haematology", icon:"", title:"Sokal Index (Chronic Myeloid Leukaemia)",
@@ -4147,7 +4158,7 @@
     compute:function(v){
       if(!ok(v.neut)||!ok(v.lymph)||v.lymph<=0||v.neut<0) return ERR;
       var r=v.neut/v.lymph;
-      var b=r>=3?"Raised — associated with inflammation, infection or worse prognosis":"Within the usual range";
+      var b=r>=3?"Raised: associated with inflammation, infection or worse prognosis":"Within the usual range";
       return { v:r1(r), u:"", i:b+". Interpret with the clinical picture. Ref: standard haematology." };
     } },
 
@@ -4198,7 +4209,7 @@
     compute:function(v){
       if(!ok(v.bun)||!ok(v.cr)||v.cr<=0||v.bun<0) return ERR;
       var r=v.bun/v.cr;
-      var b=r>20?"Elevated — suggests a prerenal cause or GI bleeding":r<10?"Low — may reflect intrinsic renal disease or low-protein/low-urea states":"Within the usual range";
+      var b=r>20?"Elevated: suggests a prerenal cause or GI bleeding":r<10?"Low: may reflect intrinsic renal disease or low-protein/low-urea states":"Within the usual range";
       return { v:r0(r), u:"", i:b+" (uses BUN, not urea). Ref: standard nephrology." };
     } },
 
@@ -4214,7 +4225,7 @@
       var map=v.dbp+(v.sbp-v.dbp)/3;
       if(map<=0) return ERR;
       var msi=v.hr/map;
-      var b=msi>1.3?"Elevated — associated with hypovolaemia / haemodynamic stress":msi<0.7?"Low":"Within the usual range";
+      var b=msi>1.3?"Elevated: associated with hypovolaemia / haemodynamic stress":msi<0.7?"Low":"Within the usual range";
       return { v:r1(msi*100)/100, u:"", i:b+" (MAP "+r0(map)+" mmHg). Ref: standard critical care." };
     } },
 
@@ -4228,7 +4239,7 @@
       if(!ok(v.sbp)||!ok(v.dbp)) return ERR;
       var pp=v.sbp-v.dbp;
       if(pp<0) return { err:"Systolic pressure should exceed diastolic" };
-      var b=pp<25?"Narrow — may reflect low stroke volume, tamponade or severe heart failure":pp>100?"Wide — may reflect aortic regurgitation, stiff vessels or a high-output state":"Within the usual range";
+      var b=pp<25?"Narrow: may reflect low stroke volume, tamponade or severe heart failure":pp>100?"Wide: may reflect aortic regurgitation, stiff vessels or a high-output state":"Within the usual range";
       return { v:r0(pp), u:"mmHg", i:b+". Ref: standard cardiovascular physiology." };
     } },
 
@@ -4241,7 +4252,7 @@
     compute:function(v){
       if(!ok(v.ag)||!ok(v.alb)||v.alb<0) return ERR;
       var c=v.ag+0.25*(40-v.alb);
-      var b=c>16?"Raised corrected anion gap — investigate for a high anion gap acidosis":"Corrected anion gap not raised";
+      var b=c>16?"Raised corrected anion gap: investigate for a high anion gap acidosis":"Corrected anion gap not raised";
       return { v:r1(c), u:"mmol/L", i:b+" (adds ~0.25 mmol/L per g/L of albumin below 40). Ref: Figge, 1998." };
     } },
 
@@ -4290,23 +4301,8 @@
       ["arthroscopic","major_surgery","laparoscopic","malignancy","bedrest72","cast","cvc"].forEach(function(k){ if(v[k])s+=2; });
       ["hx_vte","fhx_vte","fvl","pt20210","lupus_ac","acl","homocysteine","hit","thrombophilia"].forEach(function(k){ if(v[k])s+=3; });
       ["stroke","arthroplasty","fracture","sci"].forEach(function(k){ if(v[k])s+=5; });
-      var b=s===0?"Lowest risk":s<=2?"Low risk":s<=4?"Moderate risk":"High risk — pharmacological prophylaxis usually indicated";
+      var b=s===0?"Lowest risk":s<=2?"Low risk":s<=4?"Moderate risk":"High risk: pharmacological prophylaxis usually indicated";
       return { v:s, u:"points", i:b+" (weigh against bleeding risk). Ref: Caprini, Dis Mon 2005." };
-    } },
-
-  { id:"ldl_friedewald", cat:"Cardiovascular", icon:"", title:"LDL Cholesterol (Friedewald)",
-    desc:"Estimates LDL cholesterol from a fasting lipid profile.",
-    inputs:[
-      { id:"tc", label:"Total cholesterol", type:"number", unit:"mmol/L", step:"0.1" },
-      { id:"hdl", label:"HDL cholesterol", type:"number", unit:"mmol/L", step:"0.1" },
-      { id:"tg", label:"Triglycerides", type:"number", unit:"mmol/L", step:"0.1" }
-    ],
-    compute:function(v){
-      if(!ok(v.tc)||!ok(v.hdl)||!ok(v.tg)||v.tc<0||v.hdl<0||v.tg<0) return ERR;
-      if(v.tg>4.5) return { err:"Not valid when triglycerides exceed ~4.5 mmol/L — measure LDL directly" };
-      var ldl=v.tc-v.hdl-v.tg/2.2;
-      if(ldl<0) return { err:"Calculation gives a negative value — check inputs or measure directly" };
-      return { v:r1(ldl), u:"mmol/L", i:"Estimated LDL cholesterol (Friedewald); invalid in non-fasting samples or high triglycerides. Ref: Friedewald 1972." };
     } },
 
   { id:"non_hdl", cat:"Cardiovascular", icon:"", title:"Non-HDL Cholesterol",
@@ -4322,18 +4318,6 @@
       return { v:r1(n), u:"mmol/L", i:"Non-HDL cholesterol (valid in non-fasting samples); a target in lipid guidelines. Ref: standard lipidology." };
     } },
 
-  { id:"blood_volume", cat:"General", icon:"", title:"Estimated Blood Volume",
-    desc:"Total blood volume from weight and patient group.",
-    inputs:[
-      { id:"group", label:"Patient group", type:"select", opts:[{v:"75",t:"Adult male (75 mL/kg)"},{v:"65",t:"Adult female (65 mL/kg)"},{v:"80",t:"Child (80 mL/kg)"},{v:"85",t:"Infant (85 mL/kg)"},{v:"90",t:"Neonate (90 mL/kg)"},{v:"95",t:"Premature neonate (95 mL/kg)"}] },
-      { id:"wt", label:"Weight", type:"number", unit:"kg", step:"0.1" }
-    ],
-    compute:function(v){
-      if(!ok(v.wt)||v.wt<=0) return ERR;
-      var vol=Number(v.group)*v.wt;
-      return { v:r0(vol), u:"mL", i:"Estimated total blood volume ("+Number(v.group)+" mL/kg). Useful for exchange transfusion and maximal allowable blood loss. Ref: standard reference." };
-    } },
-
   { id:"femg", cat:"Renal", icon:"", title:"Fractional Excretion of Magnesium (FEMg)",
     desc:"Assesses renal magnesium handling in hypomagnesaemia.",
     inputs:[
@@ -4345,7 +4329,7 @@
     compute:function(v){
       if(!ok(v.umg)||!ok(v.pcr)||!ok(v.pmg)||!ok(v.ucr)||v.pmg<=0||v.ucr<=0) return ERR;
       var fe=(v.umg*v.pcr)/(0.7*v.pmg*v.ucr)*100;
-      var b=fe>4?"Elevated — suggests renal magnesium wasting":"Low — suggests appropriate renal conservation (extrarenal loss or low intake)";
+      var b=fe>4?"Elevated: suggests renal magnesium wasting":"Low: suggests appropriate renal conservation (extrarenal loss or low intake)";
       return { v:r1(fe), u:"%", i:b+" (0.7 factor corrects for protein-bound magnesium; use consistent creatinine units). Ref: standard nephrology." };
     } },
 
@@ -4357,7 +4341,7 @@
     ],
     compute:function(v){
       var s=Number(v.q1)+Number(v.q2);
-      var b=s>=3?"Positive screen — consider GAD-7 and further assessment":"Negative screen";
+      var b=s>=3?"Positive screen: consider GAD-7 and further assessment":"Negative screen";
       return { v:s, u:"/6", i:b+". Ref: Kroenke, Ann Intern Med 2007 (GAD-2)." };
     } },
 
@@ -4377,7 +4361,7 @@
       return { v:s, u:"/10", i:b+". Ref: Heatherton, Br J Addict 1991 (FTND)." };
     } },
 
-  { id:"qtcf", cat:"Cardiovascular", icon:"", title:"Corrected QT — Fridericia (QTcF)",
+  { id:"qtcf", cat:"Cardiovascular", icon:"", title:"Corrected QT: Fridericia (QTcF)",
     desc:"Rate-corrected QT using the Fridericia (cube-root) formula.",
     inputs:[
       { id:"qt", label:"Measured QT interval", type:"number", unit:"ms", step:"1" },
@@ -4387,20 +4371,20 @@
       if(!ok(v.qt)||!ok(v.hr)||v.qt<=0||v.hr<=0) return ERR;
       var rr=60/v.hr;
       var qtcf=v.qt/Math.pow(rr,1/3);
-      var b=qtcf>=500?"Markedly prolonged — high torsades risk":qtcf>=470?"Prolonged":"Within the usual range";
+      var b=qtcf>=500?"Markedly prolonged: high torsades risk":qtcf>=470?"Prolonged":"Within the usual range";
       return { v:r0(qtcf), u:"ms", i:b+" (Fridericia; more reliable than Bazett at extremes of heart rate). Ref: Fridericia 1920." };
     } },
 
   { id:"nrs2002", cat:"General", icon:"", title:"Nutritional Risk Screening (NRS-2002)",
     desc:"Screens hospitalised adults for nutritional risk.",
     inputs:[
-      { id:"nut", label:"Impaired nutritional status", type:"select", opts:[{v:"0",t:"Normal"},{v:"1",t:"Mild — wt loss >5% in 3 months or intake 50–75%"},{v:"2",t:"Moderate — wt loss >5% in 2 months, BMI 18.5–20.5 + impaired condition, or intake 25–50%"},{v:"3",t:"Severe — wt loss >5% in 1 month, BMI <18.5 + impaired condition, or intake 0–25%"}] },
-      { id:"dis", label:"Severity of disease (increased requirements)", type:"select", opts:[{v:"0",t:"None"},{v:"1",t:"Mild — chronic illness, hip fracture, cirrhosis, COPD, diabetes, cancer"},{v:"2",t:"Moderate — major abdominal surgery, stroke, severe pneumonia, haematological malignancy"},{v:"3",t:"Severe — head injury, bone-marrow transplant, ICU (APACHE >10)"}] },
+      { id:"nut", label:"Impaired nutritional status", type:"select", opts:[{v:"0",t:"Normal"},{v:"1",t:"Mild: wt loss >5% in 3 months or intake 50–75%"},{v:"2",t:"Moderate: wt loss >5% in 2 months, BMI 18.5–20.5 + impaired condition, or intake 25–50%"},{v:"3",t:"Severe: wt loss >5% in 1 month, BMI <18.5 + impaired condition, or intake 0–25%"}] },
+      { id:"dis", label:"Severity of disease (increased requirements)", type:"select", opts:[{v:"0",t:"None"},{v:"1",t:"Mild: chronic illness, hip fracture, cirrhosis, COPD, diabetes, cancer"},{v:"2",t:"Moderate: major abdominal surgery, stroke, severe pneumonia, haematological malignancy"},{v:"3",t:"Severe: head injury, bone-marrow transplant, ICU (APACHE >10)"}] },
       { id:"age70", label:"Age ≥ 70 years", type:"check" }
     ],
     compute:function(v){
       var s=Number(v.nut)+Number(v.dis)+(v.age70?1:0);
-      var b=s>=3?"At nutritional risk — start a nutritional care plan":"Not currently at risk — rescreen weekly";
+      var b=s>=3?"At nutritional risk: start a nutritional care plan":"Not currently at risk: rescreen weekly";
       return { v:s, u:"points", i:b+". Ref: Kondrup, Clin Nutr 2003 (NRS-2002)." };
     } },
 
@@ -4429,7 +4413,7 @@
     compute:function(v){
       if(!ok(v.na)||!ok(v.k)||v.na<0||v.k<0) return ERR;
       var gap=290-2*(v.na+v.k);
-      var b=gap>100?"Wide gap — suggests osmotic diarrhoea":gap<50?"Narrow gap — suggests secretory diarrhoea":"Indeterminate range";
+      var b=gap>100?"Wide gap: suggests osmotic diarrhoea":gap<50?"Narrow gap: suggests secretory diarrhoea":"Indeterminate range";
       return { v:r0(gap), u:"mOsm/kg", i:b+" (assumes a stool osmolality of ~290). Ref: standard gastroenterology." };
     } },
 
@@ -4443,7 +4427,7 @@
     compute:function(v){
       if(!ok(v.a)||!ok(v.b)||!ok(v.c)||v.a<0||v.b<0||v.c<0) return ERR;
       var vol=(v.a*v.b*v.c)/2;
-      var big=vol>=30?"Large volume — associated with worse outcome. ":"";
+      var big=vol>=30?"Large volume: associated with worse outcome. ":"";
       return { v:r1(vol), u:"mL", i:big+"Ellipsoid approximation of intracerebral haematoma volume. Ref: Kothari, Stroke 1996 (ABC/2)." };
     } },
 
@@ -4456,7 +4440,7 @@
     compute:function(v){
       if(!ok(v.waist)||!ok(v.height)||v.height<=0||v.waist<=0) return ERR;
       var r=v.waist/v.height;
-      var b=r>=0.6?"High central adiposity / increased cardiometabolic risk":r>=0.5?"Increased risk — consider lifestyle action":"Within the lower-risk range";
+      var b=r>=0.6?"High central adiposity / increased cardiometabolic risk":r>=0.5?"Increased risk: consider lifestyle action":"Within the lower-risk range";
       return { v:r1(r*100)/100, u:"", i:b+" (a simple rule: keep waist under half of height). Ref: Ashwell, standard reference." };
     } },
 
@@ -4484,7 +4468,7 @@
       if(!ok(v.lvedd)||!ok(v.lvesd)||v.lvedd<=0||v.lvesd<0) return ERR;
       if(v.lvesd>=v.lvedd) return { err:"End-systolic diameter should be smaller than end-diastolic" };
       var fs=(v.lvedd-v.lvesd)/v.lvedd*100;
-      var b=fs>=25?"Normal fractional shortening":"Reduced — suggests impaired LV systolic function";
+      var b=fs>=25?"Normal fractional shortening":"Reduced: suggests impaired LV systolic function";
       return { v:r1(fs), u:"%", i:b+" (normal ~25–45%). Ref: standard echocardiography." };
     } },
 
@@ -4526,7 +4510,7 @@
     ],
     compute:function(v){
       var pos=v.concordant_ste||v.concordant_std||v.discordant_ratio;
-      return { v: pos?"Positive — acute MI likely":"Negative", u:"", i:(pos?"At least one modified Sgarbossa criterion met — consistent with acute coronary occlusion":"No criterion met; does not exclude MI — correlate clinically and with serial ECG/troponin")+". Ref: Smith, Ann Emerg Med 2012." };
+      return { v: pos?"Positive: acute MI likely":"Negative", u:"", i:(pos?"At least one modified Sgarbossa criterion met: consistent with acute coronary occlusion":"No criterion met; does not exclude MI: correlate clinically and with serial ECG/troponin")+". Ref: Smith, Ann Emerg Med 2012." };
     } },
 
   { id:"cao2", cat:"Critical care", icon:"", title:"Arterial Oxygen Content (CaO₂)",
@@ -4556,7 +4540,7 @@
       return { v:r1(idx), u:"", i:b+" (cut-off ~72; confirm with ferritin and haemoglobin studies). Ref: Green & King 1989." };
     } },
 
-  { id:"qtc_fram", cat:"Cardiovascular", icon:"", title:"Corrected QT — Framingham (QTcFram)",
+  { id:"qtc_fram", cat:"Cardiovascular", icon:"", title:"Corrected QT: Framingham (QTcFram)",
     desc:"Linear heart-rate correction of the QT interval.",
     inputs:[
       { id:"qt", label:"Measured QT interval", type:"number", unit:"ms", step:"1" },
@@ -4570,7 +4554,7 @@
       return { v:r0(qtc), u:"ms", i:b+" (Framingham linear correction). Ref: Sagie, Am J Cardiol 1992." };
     } },
 
-  { id:"qtc_hodges", cat:"Cardiovascular", icon:"", title:"Corrected QT — Hodges (QTcH)",
+  { id:"qtc_hodges", cat:"Cardiovascular", icon:"", title:"Corrected QT: Hodges (QTcH)",
     desc:"Heart-rate correction of the QT interval (Hodges).",
     inputs:[
       { id:"qt", label:"Measured QT interval", type:"number", unit:"ms", step:"1" },
@@ -4592,7 +4576,7 @@
     compute:function(v){
       if(!ok(v.rr)||!ok(v.vt)||v.rr<0||v.vt<0) return ERR;
       var mv=v.rr*v.vt/1000;
-      var b=mv>10?"High — seen in metabolic acidosis, sepsis or anxiety":mv<5?"Low — hypoventilation":"Within the usual adult range";
+      var b=mv>10?"High: seen in metabolic acidosis, sepsis or anxiety":mv<5?"Low: hypoventilation":"Within the usual adult range";
       return { v:r1(mv), u:"L/min", i:b+". Ref: standard respiratory physiology." };
     } },
 
@@ -4612,14 +4596,14 @@
     compute:function(v){
       var keys=["lip","chin","chest","upper_abdo","lower_abdo","arm","thigh","upper_back","lower_back"];
       var s=keys.reduce(function(a,k){return a+Number(v[k]);},0);
-      var b=s>=8?"Suggests hirsutism — evaluate for androgen excess (e.g. PCOS)":"Below the usual hirsutism threshold";
+      var b=s>=8?"Suggests hirsutism: evaluate for androgen excess (e.g. PCOS)":"Below the usual hirsutism threshold";
       return { v:s, u:"/36", i:b+" (threshold ~8 in many populations; lower in some East Asian groups). Ref: Ferriman & Gallwey 1961." };
     } },
 
   { id:"rancho", cat:"Neurology", icon:"", title:"Rancho Los Amigos Cognitive Scale",
     desc:"Level of cognitive functioning after brain injury.",
     inputs:[
-      { id:"level", label:"Level", type:"select", opts:[{v:"I",t:"I — No response"},{v:"II",t:"II — Generalised response"},{v:"III",t:"III — Localised response"},{v:"IV",t:"IV — Confused, agitated"},{v:"V",t:"V — Confused, inappropriate, non-agitated"},{v:"VI",t:"VI — Confused, appropriate"},{v:"VII",t:"VII — Automatic, appropriate"},{v:"VIII",t:"VIII — Purposeful, appropriate"},{v:"IX",t:"IX — Purposeful with standby assistance"},{v:"X",t:"X — Purposeful, modified independent"}] }
+      { id:"level", label:"Level", type:"select", opts:[{v:"I",t:"I: No response"},{v:"II",t:"II: Generalised response"},{v:"III",t:"III: Localised response"},{v:"IV",t:"IV: Confused, agitated"},{v:"V",t:"V: Confused, inappropriate, non-agitated"},{v:"VI",t:"VI: Confused, appropriate"},{v:"VII",t:"VII: Automatic, appropriate"},{v:"VIII",t:"VIII: Purposeful, appropriate"},{v:"IX",t:"IX: Purposeful with standby assistance"},{v:"X",t:"X: Purposeful, modified independent"}] }
     ],
     compute:function(v){
       var m={I:"No response to stimuli",II:"Inconsistent, non-purposeful generalised responses",III:"Localised responses to specific stimuli",IV:"Confused and agitated; bizarre behaviour",V:"Confused, inappropriate, non-agitated; needs structure",VI:"Confused but appropriate; follows simple commands",VII:"Automatic-appropriate; robot-like, poor insight",VIII:"Purposeful-appropriate; recalls and integrates, needs some cueing",IX:"Purposeful; independent with standby assistance on request",X:"Purposeful; modified independent with extra time/aids"};
@@ -4629,7 +4613,7 @@
   { id:"asia_impairment", cat:"Neurology", icon:"", title:"ASIA Impairment Scale (Spinal Cord Injury)",
     desc:"Grades severity of spinal cord injury.",
     inputs:[
-      { id:"grade", label:"Grade", type:"select", opts:[{v:"A",t:"A — Complete: no motor or sensory function in S4–S5"},{v:"B",t:"B — Sensory incomplete"},{v:"C",t:"C — Motor incomplete: majority of key muscles below level grade < 3"},{v:"D",t:"D — Motor incomplete: majority grade ≥ 3"},{v:"E",t:"E — Normal motor and sensory"}] }
+      { id:"grade", label:"Grade", type:"select", opts:[{v:"A",t:"A, Complete: no motor or sensory function in S4–S5"},{v:"B",t:"B: Sensory incomplete"},{v:"C",t:"C, Motor incomplete: majority of key muscles below level grade < 3"},{v:"D",t:"D, Motor incomplete: majority grade ≥ 3"},{v:"E",t:"E: Normal motor and sensory"}] }
     ],
     compute:function(v){
       var m={A:"Complete injury",B:"Sensory incomplete, motor complete",C:"Motor incomplete, weaker (most key muscles < grade 3)",D:"Motor incomplete, stronger (most key muscles ≥ grade 3)",E:"Normal sensory and motor function"};
@@ -4639,7 +4623,7 @@
   { id:"house_brackmann", cat:"Neurology", icon:"", title:"House-Brackmann Facial Nerve Grading",
     desc:"Severity of facial nerve dysfunction.",
     inputs:[
-      { id:"grade", label:"Grade", type:"select", opts:[{v:"I",t:"I — Normal"},{v:"II",t:"II — Mild dysfunction"},{v:"III",t:"III — Moderate dysfunction"},{v:"IV",t:"IV — Moderately severe dysfunction"},{v:"V",t:"V — Severe dysfunction"},{v:"VI",t:"VI — Total paralysis"}] }
+      { id:"grade", label:"Grade", type:"select", opts:[{v:"I",t:"I: Normal"},{v:"II",t:"II: Mild dysfunction"},{v:"III",t:"III: Moderate dysfunction"},{v:"IV",t:"IV: Moderately severe dysfunction"},{v:"V",t:"V: Severe dysfunction"},{v:"VI",t:"VI: Total paralysis"}] }
     ],
     compute:function(v){
       var m={I:"Normal facial function",II:"Slight weakness on close inspection; normal symmetry at rest",III:"Obvious but not disfiguring difference; complete eye closure with effort",IV:"Obvious weakness/disfiguring asymmetry; incomplete eye closure",V:"Barely perceptible motion; asymmetry at rest",VI:"No movement (total paralysis)"};
@@ -4670,14 +4654,14 @@
     compute:function(v){
       if(!ok(v.areas)||v.areas<0||v.areas>5) return ERR;
       var stage=(v.anaemia||v.thrombocytopenia)?"C":(v.areas>=3)?"B":"A";
-      var m={A:"Stage A — good prognosis",B:"Stage B — intermediate prognosis",C:"Stage C — poorer prognosis"};
+      var m={A:"Stage A: good prognosis",B:"Stage B: intermediate prognosis",C:"Stage C: poorer prognosis"};
       return { v:"Stage "+stage, u:"", i:m[stage]+". Ref: Binet, Cancer 1981." };
     } },
 
   { id:"ann_arbor", cat:"Oncology", icon:"", title:"Ann Arbor Staging (Lymphoma)",
     desc:"Anatomical staging of Hodgkin and non-Hodgkin lymphoma.",
     inputs:[
-      { id:"stage", label:"Extent of disease", type:"select", opts:[{v:"1",t:"I — one node region or single extralymphatic site"},{v:"2",t:"II — ≥2 node regions, same side of diaphragm"},{v:"3",t:"III — node regions both sides of the diaphragm"},{v:"4",t:"IV — diffuse extralymphatic involvement"}] },
+      { id:"stage", label:"Extent of disease", type:"select", opts:[{v:"1",t:"I: one node region or single extralymphatic site"},{v:"2",t:"II: ≥2 node regions, same side of diaphragm"},{v:"3",t:"III: node regions both sides of the diaphragm"},{v:"4",t:"IV: diffuse extralymphatic involvement"}] },
       { id:"bsymptoms", label:"B symptoms (fever, night sweats, >10% weight loss)", type:"check" },
       { id:"extranodal", label:"Localised extranodal extension (E)", type:"check" }
     ],
@@ -4696,7 +4680,7 @@
     compute:function(v){
       if(!ok(v.b2m)||!ok(v.alb)||v.b2m<0||v.alb<0) return ERR;
       var stage=v.b2m>=5.5?"III":(v.b2m<3.5&&v.alb>=35)?"I":"II";
-      var m={I:"Stage I — best median survival",II:"Stage II — intermediate",III:"Stage III — poorest median survival"};
+      var m={I:"Stage I: best median survival",II:"Stage II: intermediate",III:"Stage III: poorest median survival"};
       return { v:"Stage "+stage, u:"", i:m[stage]+" (albumin in g/L). Consider R-ISS adding LDH and cytogenetics. Ref: Greipp, J Clin Oncol 2005 (ISS)." };
     } },
 
@@ -4737,10 +4721,10 @@
   { id:"mjoa", cat:"Neurology", icon:"", title:"modified JOA Score (Cervical Myelopathy)",
     desc:"Severity of degenerative cervical myelopathy.",
     inputs:[
-      { id:"upper", label:"Motor — upper extremity", type:"select", opts:[{v:"5",t:"5 — normal"},{v:"4",t:"4 — slight clumsiness"},{v:"3",t:"3 — mild clumsiness"},{v:"2",t:"2 — uses knife/fork with difficulty"},{v:"1",t:"1 — cannot use knife/fork, feeds with spoon"},{v:"0",t:"0 — cannot feed self"}] },
-      { id:"lower", label:"Motor — lower extremity", type:"select", opts:[{v:"7",t:"7 — normal"},{v:"6",t:"6 — walks with slight difficulty"},{v:"5",t:"5 — mild clumsiness walking"},{v:"4",t:"4 — walks with mild deficit"},{v:"3",t:"3 — lacks stability"},{v:"2",t:"2 — needs rail on stairs"},{v:"1",t:"1 — needs aid on flat ground"},{v:"0",t:"0 — unable to walk"}] },
-      { id:"sensory", label:"Sensory — upper extremity", type:"select", opts:[{v:"3",t:"3 — normal"},{v:"2",t:"2 — minimal loss"},{v:"1",t:"1 — mild loss"},{v:"0",t:"0 — severe sensory loss"}] },
-      { id:"sphincter", label:"Sphincter function", type:"select", opts:[{v:"3",t:"3 — normal"},{v:"2",t:"2 — mild difficulty"},{v:"1",t:"1 — marked difficulty"},{v:"0",t:"0 — unable to void"}] }
+      { id:"upper", label:"Motor: upper extremity", type:"select", opts:[{v:"5",t:"5: normal"},{v:"4",t:"4: slight clumsiness"},{v:"3",t:"3: mild clumsiness"},{v:"2",t:"2: uses knife/fork with difficulty"},{v:"1",t:"1: cannot use knife/fork, feeds with spoon"},{v:"0",t:"0: cannot feed self"}] },
+      { id:"lower", label:"Motor: lower extremity", type:"select", opts:[{v:"7",t:"7: normal"},{v:"6",t:"6: walks with slight difficulty"},{v:"5",t:"5: mild clumsiness walking"},{v:"4",t:"4: walks with mild deficit"},{v:"3",t:"3: lacks stability"},{v:"2",t:"2: needs rail on stairs"},{v:"1",t:"1: needs aid on flat ground"},{v:"0",t:"0: unable to walk"}] },
+      { id:"sensory", label:"Sensory: upper extremity", type:"select", opts:[{v:"3",t:"3: normal"},{v:"2",t:"2: minimal loss"},{v:"1",t:"1: mild loss"},{v:"0",t:"0: severe sensory loss"}] },
+      { id:"sphincter", label:"Sphincter function", type:"select", opts:[{v:"3",t:"3: normal"},{v:"2",t:"2: mild difficulty"},{v:"1",t:"1: marked difficulty"},{v:"0",t:"0: unable to void"}] }
     ],
     compute:function(v){
       var s=Number(v.upper)+Number(v.lower)+Number(v.sensory)+Number(v.sphincter);
@@ -4771,7 +4755,7 @@
       return { v:r1(s), u:"points", i:"Estimated peak VO₂ ≈ "+r1(mets)+" METs (max DASI 58.2; higher = better functional capacity). Ref: Hlatky, Am J Cardiol 1989 (DASI)." };
     } },
 
-  { id:"basfi", cat:"Rheumatology", icon:"", title:"BASFI — Score Interpreter",
+  { id:"basfi", cat:"Rheumatology", icon:"", title:"BASFI: Score Interpreter",
     desc:"Interprets a Bath Ankylosing Spondylitis Functional Index result. Administer the official BASFI and enter the 0–10 score.",
     inputs:[
       { id:"score", label:"BASFI score (0–10)", type:"number", step:"0.1" }
@@ -4820,7 +4804,7 @@
     compute:function(v){
       var keys=["head","ant_trunk","post_trunk","right_arm","left_arm","right_leg","left_leg","perineum"];
       var s=keys.reduce(function(a,k){return a+(Number(v[k])||0);},0);
-      return { v:r1(s), u:"% TBSA", i:"Adult rule of nines (children differ — larger head, smaller legs). For patchy burns the patient's palm ≈ 1% TBSA. Ref: Wallace rule of nines." };
+      return { v:r1(s), u:"% TBSA", i:"Adult rule of nines (children differ: larger head, smaller legs). For patchy burns the patient's palm ≈ 1% TBSA. Ref: Wallace rule of nines." };
     } },
 
   { id:"amts", cat:"Neurology", icon:"", title:"Abbreviated Mental Test Score (AMTS, 10-item)",
@@ -4839,27 +4823,27 @@
     ],
     compute:function(v){
       var s=["age","time","address","year","place","persons","dob","history","monarch","count"].filter(function(k){return v[k];}).length;
-      var b=s<=6?"Suggests cognitive impairment — consider formal assessment":"Normal range";
+      var b=s<=6?"Suggests cognitive impairment: consider formal assessment":"Normal range";
       return { v:s, u:"/10", i:b+" (a score of ≤ 6 is the usual cut-off). Ref: Hodkinson, Age Ageing 1972 (AMTS)." };
     } },
 
   { id:"hama", cat:"Psychiatry", icon:"", title:"Hamilton Anxiety Rating Scale (HAM-A)",
     desc:"Clinician-rated severity of anxiety (14 domains, each 0–4).",
     inputs:[
-      { id:"anxious_mood", label:"Anxious mood", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"tension", label:"Tension", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"fears", label:"Fears", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"insomnia", label:"Insomnia", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"intellectual", label:"Intellectual (cognitive)", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"depressed_mood", label:"Depressed mood", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"somatic_muscular", label:"Somatic (muscular)", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"somatic_sensory", label:"Somatic (sensory)", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"cardiovascular", label:"Cardiovascular symptoms", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"respiratory", label:"Respiratory symptoms", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"gastrointestinal", label:"Gastrointestinal symptoms", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"genitourinary", label:"Genitourinary symptoms", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"autonomic", label:"Autonomic symptoms", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] },
-      { id:"behaviour", label:"Behaviour at interview", type:"select", opts:[{v:"0",t:"0 — absent"},{v:"1",t:"1 — mild"},{v:"2",t:"2 — moderate"},{v:"3",t:"3 — severe"},{v:"4",t:"4 — very severe"}] }
+      { id:"anxious_mood", label:"Anxious mood", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"tension", label:"Tension", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"fears", label:"Fears", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"insomnia", label:"Insomnia", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"intellectual", label:"Intellectual (cognitive)", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"depressed_mood", label:"Depressed mood", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"somatic_muscular", label:"Somatic (muscular)", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"somatic_sensory", label:"Somatic (sensory)", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"cardiovascular", label:"Cardiovascular symptoms", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"respiratory", label:"Respiratory symptoms", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"gastrointestinal", label:"Gastrointestinal symptoms", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"genitourinary", label:"Genitourinary symptoms", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"autonomic", label:"Autonomic symptoms", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] },
+      { id:"behaviour", label:"Behaviour at interview", type:"select", opts:[{v:"0",t:"0: absent"},{v:"1",t:"1: mild"},{v:"2",t:"2: moderate"},{v:"3",t:"3: severe"},{v:"4",t:"4: very severe"}] }
     ],
     compute:function(v){
       var keys=["anxious_mood","tension","fears","insomnia","intellectual","depressed_mood","somatic_muscular","somatic_sensory","cardiovascular","respiratory","gastrointestinal","genitourinary","autonomic","behaviour"];
@@ -4868,8 +4852,8 @@
       return { v:s, u:"/56", i:b+". Ref: Hamilton, Br J Med Psychol 1959 (HAM-A)." };
     } },
 
-  { id:"mna_sf", cat:"General", icon:"", title:"MNA-SF — Score Interpreter",
-    desc:"Interprets a Mini Nutritional Assessment — Short Form total. Administer the official MNA®-SF (© Société des Produits Nestlé; free for clinical use from mna-elderly.com) and enter the total.",
+  { id:"mna_sf", cat:"General", icon:"", title:"MNA-SF: Score Interpreter",
+    desc:"Interprets a Mini Nutritional Assessment: Short Form total. Administer the official MNA®-SF (© Société des Produits Nestlé; free for clinical use from mna-elderly.com) and enter the total.",
     inputs:[
       { id:"total", label:"MNA-SF total (0–14)", type:"number", step:"1" }
     ],
@@ -4889,7 +4873,7 @@
     compute:function(v){
       if(!ok(v.retic)||!ok(v.rbc)||v.retic<0||v.rbc<0) return ERR;
       var arc=v.retic/100*v.rbc*1000;
-      var b=arc>100?"Elevated — active erythropoiesis (haemolysis, blood loss, treatment response)":arc<25?"Low — inadequate marrow response":"Within the usual range";
+      var b=arc>100?"Elevated: active erythropoiesis (haemolysis, blood loss, treatment response)":arc<25?"Low: inadequate marrow response":"Within the usual range";
       return { v:r0(arc), u:"×10⁹/L", i:b+". Ref: standard haematology." };
     } },
 
@@ -4902,7 +4886,7 @@
     compute:function(v){
       if(!ok(v.alb)||!ok(v.cr)||v.cr<=0||v.alb<0) return ERR;
       var acr=v.alb/v.cr;
-      var b=acr<3?"A1 — normal to mildly increased":acr<=30?"A2 — moderately increased (microalbuminuria)":"A3 — severely increased (macroalbuminuria)";
+      var b=acr<3?"A1: normal to mildly increased":acr<=30?"A2: moderately increased (microalbuminuria)":"A3: severely increased (macroalbuminuria)";
       return { v:r1(acr), u:"mg/mmol", i:b+" (KDIGO albuminuria category). Ref: KDIGO CKD guideline." };
     } },
 
@@ -4922,10 +4906,10 @@
   { id:"west_haven", cat:"Hepatology", icon:"", title:"West Haven Grade (Hepatic Encephalopathy)",
     desc:"Severity of overt hepatic encephalopathy.",
     inputs:[
-      { id:"grade", label:"Clinical grade", type:"select", opts:[{v:"0",t:"0 — Minimal (covert); no clinical signs"},{v:"1",t:"I — Trivial lack of awareness, altered sleep, mild disorientation"},{v:"2",t:"II — Lethargy, disorientation to time, obvious personality change"},{v:"3",t:"III — Somnolence to stupor, gross disorientation, confusion"},{v:"4",t:"IV — Coma"}] }
+      { id:"grade", label:"Clinical grade", type:"select", opts:[{v:"0",t:"0: Minimal (covert); no clinical signs"},{v:"1",t:"I: Trivial lack of awareness, altered sleep, mild disorientation"},{v:"2",t:"II: Lethargy, disorientation to time, obvious personality change"},{v:"3",t:"III: Somnolence to stupor, gross disorientation, confusion"},{v:"4",t:"IV: Coma"}] }
     ],
     compute:function(v){
-      var m={"0":"Minimal/covert HE — detectable only on specialised testing","1":"Grade I — trivial lack of awareness","2":"Grade II — lethargy and disorientation to time (asterixis usually present)","3":"Grade III — marked confusion and somnolence, rousable","4":"Grade IV — coma, unresponsive"};
+      var m={"0":"Minimal/covert HE: detectable only on specialised testing","1":"Grade I: trivial lack of awareness","2":"Grade II: lethargy and disorientation to time (asterixis usually present)","3":"Grade III: marked confusion and somnolence, rousable","4":"Grade IV: coma, unresponsive"};
       return { v:"Grade "+(v.grade==="0"?"0":["","I","II","III","IV"][Number(v.grade)]), u:"", i:m[v.grade]+". Ref: Conn / West Haven criteria." };
     } },
 
@@ -4938,7 +4922,7 @@
     ],
     compute:function(v){
       var n=(v.face?1:0)+(v.arm?1:0)+(v.speech?1:0);
-      var b=n>=1?"Any abnormality — stroke likely; activate stroke pathway urgently":"No CPSS abnormality (does not fully exclude stroke)";
+      var b=n>=1?"Any abnormality: stroke likely; activate stroke pathway urgently":"No CPSS abnormality (does not fully exclude stroke)";
       return { v:n, u:"/3", i:b+". Ref: Kothari, Ann Emerg Med 1999 (CPSS)." };
     } },
 
@@ -4955,7 +4939,7 @@
     ],
     compute:function(v){
       var s=(v.face?1:0)+(v.arm?1:0)+(v.leg?1:0)+(v.speech?1:0)+(v.visual?1:0)-(v.loc?1:0)-(v.seizure?1:0);
-      var b=s>0?"Stroke likely — assess for acute stroke pathway":"Stroke less likely (score ≤ 0) — consider a mimic, but clinical judgement overrides";
+      var b=s>0?"Stroke likely: assess for acute stroke pathway":"Stroke less likely (score ≤ 0): consider a mimic, but clinical judgement overrides";
       return { v:s, u:"points", i:b+". Ref: Nor, Lancet Neurol 2005 (ROSIER)." };
     } },
 
@@ -4979,10 +4963,10 @@
   { id:"fontaine", cat:"Cardiovascular", icon:"", title:"Fontaine Classification (Peripheral Arterial Disease)",
     desc:"Clinical stage of lower-limb peripheral arterial disease.",
     inputs:[
-      { id:"stage", label:"Stage", type:"select", opts:[{v:"1",t:"I — Asymptomatic"},{v:"2a",t:"IIa — Mild claudication (>200 m)"},{v:"2b",t:"IIb — Moderate–severe claudication (<200 m)"},{v:"3",t:"III — Ischaemic rest pain"},{v:"4",t:"IV — Ulceration or gangrene"}] }
+      { id:"stage", label:"Stage", type:"select", opts:[{v:"1",t:"I: Asymptomatic"},{v:"2a",t:"IIa: Mild claudication (>200 m)"},{v:"2b",t:"IIb: Moderate–severe claudication (<200 m)"},{v:"3",t:"III: Ischaemic rest pain"},{v:"4",t:"IV: Ulceration or gangrene"}] }
     ],
     compute:function(v){
-      var m={"1":"Asymptomatic disease","2a":"Mild intermittent claudication","2b":"Moderate-to-severe claudication","3":"Ischaemic rest pain (critical limb ischaemia)","4":"Tissue loss — ulceration or gangrene (critical limb ischaemia)"};
+      var m={"1":"Asymptomatic disease","2a":"Mild intermittent claudication","2b":"Moderate-to-severe claudication","3":"Ischaemic rest pain (critical limb ischaemia)","4":"Tissue loss: ulceration or gangrene (critical limb ischaemia)"};
       var lab={"1":"I","2a":"IIa","2b":"IIb","3":"III","4":"IV"};
       return { v:"Stage "+lab[v.stage], u:"", i:m[v.stage]+". Stages III–IV = critical limb ischaemia. Ref: Fontaine classification." };
     } },
@@ -4990,28 +4974,28 @@
   { id:"rutherford", cat:"Cardiovascular", icon:"", title:"Rutherford Classification (Peripheral Arterial Disease)",
     desc:"Category of chronic limb ischaemia.",
     inputs:[
-      { id:"cat", label:"Category", type:"select", opts:[{v:"0",t:"0 — Asymptomatic (no haemodynamically significant disease)"},{v:"1",t:"1 — Mild claudication (completes treadmill; AP > 50 mmHg post-exercise)"},{v:"2",t:"2 — Moderate claudication (between 1 and 3)"},{v:"3",t:"3 — Severe claudication (cannot complete treadmill; AP < 50 mmHg post-exercise)"},{v:"4",t:"4 — Ischaemic rest pain"},{v:"5",t:"5 — Minor tissue loss (non-healing ulcer, focal gangrene)"},{v:"6",t:"6 — Major tissue loss (above transmetatarsal, foot not salvageable)"}] }
+      { id:"cat", label:"Category", type:"select", opts:[{v:"0",t:"0: Asymptomatic (no haemodynamically significant disease)"},{v:"1",t:"1: Mild claudication (completes treadmill; AP > 50 mmHg post-exercise)"},{v:"2",t:"2: Moderate claudication (between 1 and 3)"},{v:"3",t:"3: Severe claudication (cannot complete treadmill; AP < 50 mmHg post-exercise)"},{v:"4",t:"4: Ischaemic rest pain"},{v:"5",t:"5: Minor tissue loss (non-healing ulcer, focal gangrene)"},{v:"6",t:"6: Major tissue loss (above transmetatarsal, foot not salvageable)"}] }
     ],
     compute:function(v){
       var n=Number(v.cat);
       var m=["Asymptomatic","Mild claudication","Moderate claudication","Severe claudication","Ischaemic rest pain","Minor tissue loss (non-healing ulcer, focal gangrene)","Major tissue loss (extending above transmetatarsal, functional foot no longer salvageable)"];
-      return { v:"Category "+n, u:"", i:m[n]+(n>=4?" — critical limb ischaemia":"")+". Ref: Rutherford, J Vasc Surg 1997." };
+      return { v:"Category "+n, u:"", i:m[n]+(n>=4?": critical limb ischaemia":"")+". Ref: Rutherford, J Vasc Surg 1997." };
     } },
 
   { id:"salter_harris", cat:"Musculoskeletal", icon:"", title:"Salter-Harris Classification (Physeal Fracture)",
     desc:"Classifies growth-plate (physeal) fractures in children.",
     inputs:[
-      { id:"type", label:"Type", type:"select", opts:[{v:"1",t:"I — through the physis only"},{v:"2",t:"II — physis + metaphysis"},{v:"3",t:"III — physis + epiphysis (intra-articular)"},{v:"4",t:"IV — epiphysis + physis + metaphysis"},{v:"5",t:"V — crush injury of the physis"}] }
+      { id:"type", label:"Type", type:"select", opts:[{v:"1",t:"I: through the physis only"},{v:"2",t:"II: physis + metaphysis"},{v:"3",t:"III: physis + epiphysis (intra-articular)"},{v:"4",t:"IV: epiphysis + physis + metaphysis"},{v:"5",t:"V: crush injury of the physis"}] }
     ],
     compute:function(v){
-      var m={"1":"Type I — fracture through the growth plate only (often radiographically occult)","2":"Type II — through the physis and metaphysis (commonest)","3":"Type III — through the physis into the epiphysis; intra-articular","4":"Type IV — across metaphysis, physis and epiphysis; intra-articular","5":"Type V — crush of the physis; high risk of growth arrest"};
+      var m={"1":"Type I: fracture through the growth plate only (often radiographically occult)","2":"Type II: through the physis and metaphysis (commonest)","3":"Type III: through the physis into the epiphysis; intra-articular","4":"Type IV: across metaphysis, physis and epiphysis; intra-articular","5":"Type V: crush of the physis; high risk of growth arrest"};
       return { v:"Type "+["","I","II","III","IV","V"][Number(v.type)], u:"", i:m[v.type]+" (higher types carry greater growth-disturbance risk). Ref: Salter & Harris 1963." };
     } },
 
   { id:"fitzpatrick", cat:"Dermatology", icon:"", title:"Fitzpatrick Skin Phototype",
     desc:"Classifies skin type by response to ultraviolet light.",
     inputs:[
-      { id:"type", label:"Phototype", type:"select", opts:[{v:"1",t:"I — always burns, never tans (pale white)"},{v:"2",t:"II — usually burns, tans minimally"},{v:"3",t:"III — sometimes burns, tans uniformly"},{v:"4",t:"IV — burns minimally, tans easily (olive)"},{v:"5",t:"V — rarely burns, tans profusely (brown)"},{v:"6",t:"VI — never burns (deeply pigmented)"}] }
+      { id:"type", label:"Phototype", type:"select", opts:[{v:"1",t:"I: always burns, never tans (pale white)"},{v:"2",t:"II: usually burns, tans minimally"},{v:"3",t:"III: sometimes burns, tans uniformly"},{v:"4",t:"IV: burns minimally, tans easily (olive)"},{v:"5",t:"V: rarely burns, tans profusely (brown)"},{v:"6",t:"VI: never burns (deeply pigmented)"}] }
     ],
     compute:function(v){
       var n=Number(v.type);
@@ -5028,7 +5012,7 @@
     ],
     compute:function(v){
       var s=Number(v.face)+Number(v.arm)+Number(v.grip);
-      var b=s>=4?"High — suggests large-vessel occlusion; consider a thrombectomy-capable centre":"Lower likelihood of large-vessel occlusion";
+      var b=s>=4?"High: suggests large-vessel occlusion; consider a thrombectomy-capable centre":"Lower likelihood of large-vessel occlusion";
       return { v:s, u:"/5", i:b+". Ref: Nazliel, Stroke 2008 (LAMS)." };
     } },
 
@@ -5062,7 +5046,7 @@
     ],
     compute:function(v){
       var s=Number(v.joints)+Number(v.serology)+Number(v.acute)+Number(v.duration);
-      var b=s>=6?"Definite rheumatoid arthritis (score ≥ 6/10)":"Does not meet classification (may still be RA — reassess over time)";
+      var b=s>=6?"Definite rheumatoid arthritis (score ≥ 6/10)":"Does not meet classification (may still be RA: reassess over time)";
       return { v:s, u:"/10", i:b+". Ref: Aletaha, Arthritis Rheum 2010 (ACR/EULAR)." };
     } },
 
@@ -5105,13 +5089,13 @@
       return { v:r1(c), u:"×10⁹/L", i:"True white cell count after removing nucleated red cells that were counted as leukocytes. Ref: standard haematology." };
     } },
 
-  { id:"gose", cat:"Neurology", icon:"", title:"Glasgow Outcome Scale — Extended (GOS-E)",
+  { id:"gose", cat:"Neurology", icon:"", title:"Glasgow Outcome Scale: Extended (GOS-E)",
     desc:"Functional outcome after traumatic brain injury.",
     inputs:[
-      { id:"grade", label:"Outcome category", type:"select", opts:[{v:"8",t:"8 — Upper good recovery: no current problems"},{v:"7",t:"7 — Lower good recovery: minor problems affecting daily life"},{v:"6",t:"6 — Upper moderate disability: independent, some reduction in work/social capacity"},{v:"5",t:"5 — Lower moderate disability: independent, unable to resume prior work/social life"},{v:"4",t:"4 — Upper severe disability: dependent, some independence at home"},{v:"3",t:"3 — Lower severe disability: totally dependent"},{v:"2",t:"2 — Vegetative state: unresponsive"},{v:"1",t:"1 — Dead"}] }
+      { id:"grade", label:"Outcome category", type:"select", opts:[{v:"8",t:"8, Upper good recovery: no current problems"},{v:"7",t:"7, Lower good recovery: minor problems affecting daily life"},{v:"6",t:"6, Upper moderate disability: independent, some reduction in work/social capacity"},{v:"5",t:"5, Lower moderate disability: independent, unable to resume prior work/social life"},{v:"4",t:"4, Upper severe disability: dependent, some independence at home"},{v:"3",t:"3, Lower severe disability: totally dependent"},{v:"2",t:"2, Vegetative state: unresponsive"},{v:"1",t:"1: Dead"}] }
     ],
     compute:function(v){
-      var m={"1":"Dead","2":"Vegetative state — unresponsive","3":"Lower severe disability — dependent for daily support","4":"Upper severe disability — dependent but some independence at home","5":"Lower moderate disability — independent but cannot resume prior work/social life","6":"Upper moderate disability — some reduction in work/social capacity","7":"Lower good recovery — minor deficits affecting daily life","8":"Upper good recovery — full recovery or minor residual symptoms"};
+      var m={"1":"Dead","2":"Vegetative state: unresponsive","3":"Lower severe disability: dependent for daily support","4":"Upper severe disability: dependent but some independence at home","5":"Lower moderate disability: independent but cannot resume prior work/social life","6":"Upper moderate disability: some reduction in work/social capacity","7":"Lower good recovery: minor deficits affecting daily life","8":"Upper good recovery: full recovery or minor residual symptoms"};
       return { v:"GOS-E "+v.grade, u:"", i:m[v.grade]+". Ref: Wilson, J Neurotrauma 1998 (GOS-E)." };
     } },
 
@@ -5124,7 +5108,7 @@
       if(!ok(v.age)||v.age<0||v.age>12) return { err:"For age > 12 use measured or adult weight (APLS estimate validated 1–12 y)" };
       if(v.age<1) return { err:"Use a length-based method (e.g. Broselow tape) for infants < 1 year" };
       var wt=(v.age<=5)?2*v.age+8:3*v.age+7;
-      return { v:r1(wt), u:"kg", i:"Estimated weight (APLS: 1–5y = 2×age+8; 6–12y = 3×age+7). An emergency estimate — weigh the child as soon as feasible. Ref: APLS." };
+      return { v:r1(wt), u:"kg", i:"Estimated weight (APLS: 1–5y = 2×age+8; 6–12y = 3×age+7). An emergency estimate: weigh the child as soon as feasible. Ref: APLS." };
     } },
 
   { id:"ett_size", cat:"Paediatrics", icon:"", title:"Paediatric ETT Size & Depth",
@@ -5159,7 +5143,7 @@
     compute:function(v){
       if(!ok(v.co)||!ok(v.bsa)||v.bsa<=0||v.co<0) return ERR;
       var ci=v.co/v.bsa;
-      var b=ci<2.2?"Low — consistent with a cardiogenic-shock / low-output state":ci>4?"High-output state":"Within the usual range";
+      var b=ci<2.2?"Low: consistent with a cardiogenic-shock / low-output state":ci>4?"High-output state":"Within the usual range";
       return { v:r1(ci), u:"L/min/m²", i:b+" (normal ~2.5–4.0). Ref: standard haemodynamics." };
     } },
 
@@ -5232,7 +5216,7 @@
     compute:function(v){
       if(!ok(v.map)||!ok(v.cvp)||!ok(v.co)||v.co<=0) return ERR;
       var svr=(v.map-v.cvp)/v.co*80;
-      var b=svr<800?"Low SVR — vasodilatory (e.g. sepsis, anaphylaxis)":svr>1200?"High SVR — vasoconstriction (e.g. cardiogenic/hypovolaemic shock)":"Within the usual range";
+      var b=svr<800?"Low SVR: vasodilatory (e.g. sepsis, anaphylaxis)":svr>1200?"High SVR: vasoconstriction (e.g. cardiogenic/hypovolaemic shock)":"Within the usual range";
       return { v:r0(svr), u:"dyn·s·cm⁻⁵", i:b+" (normal ~800–1200). Ref: standard haemodynamics." };
     } },
 
@@ -5240,16 +5224,16 @@
     desc:"Modified Medical Research Council breathlessness grade.",
     inputs:[
       { id:"grade", label:"Breathlessness", type:"select", opts:[
-        {v:"0",t:"Grade 0 — only with strenuous exercise"},
-        {v:"1",t:"Grade 1 — hurrying on the level or up a slight hill"},
-        {v:"2",t:"Grade 2 — walks slower than peers, or stops for breath at own pace"},
-        {v:"3",t:"Grade 3 — stops for breath after ~100 m or a few minutes on the level"},
-        {v:"4",t:"Grade 4 — too breathless to leave the house / breathless when dressing"}
+        {v:"0",t:"Grade 0: only with strenuous exercise"},
+        {v:"1",t:"Grade 1: hurrying on the level or up a slight hill"},
+        {v:"2",t:"Grade 2: walks slower than peers, or stops for breath at own pace"},
+        {v:"3",t:"Grade 3: stops for breath after ~100 m or a few minutes on the level"},
+        {v:"4",t:"Grade 4: too breathless to leave the house / breathless when dressing"}
       ] }
     ],
     compute:function(v){
       var g=Number(v.grade)||0;
-      var b=g>=2?"More symptoms (mMRC ≥2) — higher symptom-burden category in COPD assessment":"Fewer symptoms (mMRC 0–1)";
+      var b=g>=2?"More symptoms (mMRC ≥2): higher symptom-burden category in COPD assessment":"Fewer symptoms (mMRC 0–1)";
       return { v:g, u:"grade", i:b+". Ref: Fletcher CM; mMRC scale (GOLD)." };
     } },
 
@@ -5269,10 +5253,10 @@
     compute:function(v){
       var highRisk = v.hr_age||v.hr_mech||v.hr_paraes;
       var anyLowRisk = v.lr_rearend||v.lr_sitting||v.lr_ambulatory||v.lr_delayed||v.lr_no_tenderness;
-      if(highRisk) return { v:"Imaging indicated", u:"", i:"A high-risk factor is present — radiography is recommended before assessing neck movement." };
-      if(!anyLowRisk) return { v:"Imaging indicated", u:"", i:"No low-risk factor permits safe assessment of movement — radiography is recommended." };
-      if(!v.rotate) return { v:"Imaging indicated", u:"", i:"Low-risk factor present but unable to rotate the neck 45° both ways — radiography is recommended." };
-      return { v:"No imaging", u:"", i:"No high-risk factor, a low-risk factor allows safe assessment, and the neck rotates 45° both ways — imaging can be safely deferred. Applies only when GCS 15 and haemodynamically stable. Ref: Stiell IG, JAMA 2001." };
+      if(highRisk) return { v:"Imaging indicated", u:"", i:"A high-risk factor is present: radiography is recommended before assessing neck movement." };
+      if(!anyLowRisk) return { v:"Imaging indicated", u:"", i:"No low-risk factor permits safe assessment of movement: radiography is recommended." };
+      if(!v.rotate) return { v:"Imaging indicated", u:"", i:"Low-risk factor present but unable to rotate the neck 45° both ways: radiography is recommended." };
+      return { v:"No imaging", u:"", i:"No high-risk factor, a low-risk factor allows safe assessment, and the neck rotates 45° both ways: imaging can be safely deferred. Applies only when GCS 15 and haemodynamically stable. Ref: Stiell IG, JAMA 2001." };
     } },
 
   { id:"nutric", cat:"Critical care", icon:"", title:"mNUTRIC Score (Nutrition Risk)",
@@ -5286,7 +5270,7 @@
     ],
     compute:function(v){
       var s=(Number(v.age)||0)+(Number(v.apache)||0)+(Number(v.sofa)||0)+(Number(v.comorb)||0)+(Number(v.days)||0);
-      var b=s>=5?"High nutritional risk (5–9) — associated with worse outcomes; likely to benefit from aggressive nutrition support":"Low nutritional risk (0–4)";
+      var b=s>=5?"High nutritional risk (5–9): associated with worse outcomes; likely to benefit from aggressive nutrition support":"Low nutritional risk (0–4)";
       return { v:s, u:"/9", i:b+". Modified NUTRIC. Ref: Heyland, Crit Care 2011; Rahman, Clin Nutr 2016." };
     } },
 
@@ -5300,7 +5284,7 @@
     compute:function(v){
       if(!ok(v.wt)||!ok(v.ht)||v.wt<=0||v.ht<=0) return ERR;
       var lbm = v.sex==="f" ? 0.252*v.wt+0.473*v.ht-48.3 : 0.407*v.wt+0.267*v.ht-19.2;
-      if(lbm<=0) return { err:"Inputs give a non-physiological result — check weight and height" };
+      if(lbm<=0) return { err:"Inputs give a non-physiological result: check weight and height" };
       return { v:r1(lbm), u:"kg", i:"Estimated lean body mass (Boer formula); useful for weight-based drug dosing. Ref: Boer P, Am J Physiol 1984." };
     } },
 
@@ -5317,7 +5301,7 @@
       var tbw;
       if(v.sex==="f"){ tbw = -2.097 + 0.1069*v.ht + 0.2466*v.wt; }
       else { if(!ok(v.age)||v.age<=0) return ERR; tbw = 2.447 - 0.09156*v.age + 0.1074*v.ht + 0.3362*v.wt; }
-      if(tbw<=0) return { err:"Inputs give a non-physiological result — check entries" };
+      if(tbw<=0) return { err:"Inputs give a non-physiological result: check entries" };
       return { v:r1(tbw), u:"L", i:"Estimated total body water (Watson formula); used in Kt/V and free-water calculations. Ref: Watson PE, Am J Clin Nutr 1980." };
     } },
 
@@ -5330,11 +5314,11 @@
     compute:function(v){
       if(!ok(v.protein)||!ok(v.uun)||v.protein<0||v.uun<0) return ERR;
       var nb = v.protein/6.25 - (v.uun + 4);
-      var b = nb>0 ? "Positive balance (anabolic) — intake exceeds estimated losses" : nb<0 ? "Negative balance (catabolic) — losses exceed intake" : "Neutral balance";
+      var b = nb>0 ? "Positive balance (anabolic): intake exceeds estimated losses" : nb<0 ? "Negative balance (catabolic): losses exceed intake" : "Neutral balance";
       return { v:r1(nb), u:"g N/day", i:b+". The constant of 4 g approximates non-urea and non-urinary losses. Ref: standard clinical-nutrition reference." };
     } },
 
-  { id:"pcl5", cat:"Psychiatry", icon:"", title:"PCL-5 (PTSD Checklist) — score interpreter",
+  { id:"pcl5", cat:"Psychiatry", icon:"", title:"PCL-5 (PTSD Checklist): score interpreter",
     desc:"Interprets a PCL-5 total for provisional DSM-5 PTSD.",
     inputs:[
       { id:"total", label:"PCL-5 total (0–80)", type:"number", step:"1" }
@@ -5342,7 +5326,7 @@
     compute:function(v){
       if(!ok(v.total)||v.total<0||v.total>80) return ERR;
       var s=Math.round(v.total);
-      var b = s>=33 ? "At or above the common provisional-PTSD cut-off (~31–33) — a diagnostic interview is warranted" : "Below the common provisional-PTSD cut-off (~31–33)";
+      var b = s>=33 ? "At or above the common provisional-PTSD cut-off (~31–33): a diagnostic interview is warranted" : "Below the common provisional-PTSD cut-off (~31–33)";
       return { v:s, u:"/80", i:b+". Administer the full instrument from the US National Center for PTSD (public domain). Ref: Blevins, J Trauma Stress 2015." };
     } },
 
@@ -5350,14 +5334,16 @@
     desc:"Estimated allowable blood loss before a chosen haematocrit threshold.",
     inputs:[
       { id:"wt", label:"Weight", type:"number", unit:"kg", step:"0.1" },
-      { id:"ebv", label:"Estimated blood volume", type:"select", opts:[{v:"75",t:"Adult male (75 mL/kg)"},{v:"65",t:"Adult female (65 mL/kg)"},{v:"80",t:"Child (80 mL/kg)"},{v:"85",t:"Infant (85 mL/kg)"},{v:"90",t:"Neonate (90 mL/kg)"}] },
+      { id:"ebv", label:"Estimated blood volume", type:"select", opts:[{v:"75",t:"Adult male (75 mL/kg)"},{v:"65",t:"Adult female (65 mL/kg)"},{v:"70",t:"Child 1 to 12 y (70 mL/kg)"},{v:"80",t:"Infant under 1 y (80 mL/kg)"},{v:"85",t:"Term neonate (85 mL/kg)"},{v:"95",t:"Premature neonate (95 mL/kg)"}] },
       { id:"hi", label:"Initial haematocrit", type:"number", unit:"%", step:"0.1" },
       { id:"hf", label:"Lowest acceptable haematocrit", type:"number", unit:"%", step:"0.1" }
     ],
     compute:function(v){
       if(!ok(v.wt)||!ok(v.hi)||!ok(v.hf)||v.wt<=0||v.hi<=0||v.hf<=0) return ERR;
+      var f=parseFloat(v.ebv);
+      if(!ok(f)||f<=0) return ERR;
       if(v.hf>=v.hi) return { err:"Lowest acceptable haematocrit must be below the initial value" };
-      var ebv=Number(v.ebv)*v.wt;
+      var ebv=f*v.wt;
       var abl=ebv*(v.hi-v.hf)/v.hi;
       return { v:r0(abl), u:"mL", i:"Estimated maximum allowable blood loss before reaching the chosen haematocrit. Ref: Gross JB, Anesthesiology 1983." };
     } },
@@ -5396,7 +5382,7 @@
       var s=Math.round(v.age);
       if(v.male)s+=10; if(v.cancer)s+=30; if(v.chf)s+=10; if(v.lung)s+=10; if(v.hr110)s+=20;
       if(v.sbp100)s+=30; if(v.rr30)s+=20; if(v.temp36)s+=20; if(v.ams)s+=60; if(v.sat90)s+=20;
-      var cls=s<=65?"Class I — very low 30-day mortality":s<=85?"Class II — low":s<=105?"Class III — intermediate":s<=125?"Class IV — high":"Class V — very high";
+      var cls=s<=65?"Class I: very low 30-day mortality":s<=85?"Class II: low":s<=105?"Class III: intermediate":s<=125?"Class IV: high":"Class V: very high";
       return { v:s, u:"points", i:cls+". Classes I–II may be considered for outpatient management. Ref: Aujesky, Am J Respir Crit Care Med 2005." };
     } },
 
@@ -5408,22 +5394,22 @@
     ],
     compute:function(v){
       var g = v.exac ? "E" : (v.symp ? "B" : "A");
-      var d = g==="E" ? "Group E — high exacerbation risk; consider LABA+LAMA (add ICS if blood eosinophilia)" : g==="B" ? "Group B — more symptoms, low exacerbation risk; LABA+LAMA" : "Group A — few symptoms, low exacerbation risk; a bronchodilator";
+      var d = g==="E" ? "Group E: high exacerbation risk; consider LABA+LAMA (add ICS if blood eosinophilia)" : g==="B" ? "Group B: more symptoms, low exacerbation risk; LABA+LAMA" : "Group A: few symptoms, low exacerbation risk; a bronchodilator";
       return { v:"Group "+g, u:"", i:d+". Ref: GOLD 2023 report." };
     } },
 
   { id:"scorad", cat:"Dermatology", icon:"", title:"SCORAD (Atopic Dermatitis Severity)",
     desc:"SCORing Atopic Dermatitis index (extent + intensity + subjective symptoms).",
     inputs:[
-      { id:"extent", label:"Extent — % body surface affected (rule of nines)", type:"number", unit:"%", step:"1" },
+      { id:"extent", label:"Extent: % body surface affected (rule of nines)", type:"number", unit:"%", step:"1" },
       { id:"erythema", label:"Erythema (redness)", type:"select", opts:[{v:"0",t:"None"},{v:"1",t:"Mild"},{v:"2",t:"Moderate"},{v:"3",t:"Severe"}] },
       { id:"oedema", label:"Oedema / papulation", type:"select", opts:[{v:"0",t:"None"},{v:"1",t:"Mild"},{v:"2",t:"Moderate"},{v:"3",t:"Severe"}] },
       { id:"oozing", label:"Oozing / crusting", type:"select", opts:[{v:"0",t:"None"},{v:"1",t:"Mild"},{v:"2",t:"Moderate"},{v:"3",t:"Severe"}] },
       { id:"excoriation", label:"Excoriation (scratch marks)", type:"select", opts:[{v:"0",t:"None"},{v:"1",t:"Mild"},{v:"2",t:"Moderate"},{v:"3",t:"Severe"}] },
       { id:"lichen", label:"Lichenification (skin thickening)", type:"select", opts:[{v:"0",t:"None"},{v:"1",t:"Mild"},{v:"2",t:"Moderate"},{v:"3",t:"Severe"}] },
       { id:"dryness", label:"Dryness of uninvolved skin", type:"select", opts:[{v:"0",t:"None"},{v:"1",t:"Mild"},{v:"2",t:"Moderate"},{v:"3",t:"Severe"}] },
-      { id:"pruritus", label:"Pruritus — patient VAS last 3 days", type:"number", unit:"0–10", step:"1" },
-      { id:"sleep", label:"Sleeplessness — patient VAS last 3 days", type:"number", unit:"0–10", step:"1" }
+      { id:"pruritus", label:"Pruritus: patient VAS last 3 days", type:"number", unit:"0–10", step:"1" },
+      { id:"sleep", label:"Sleeplessness: patient VAS last 3 days", type:"number", unit:"0–10", step:"1" }
     ],
     compute:function(v){
       if(!ok(v.extent)||v.extent<0||v.extent>100||!ok(v.pruritus)||v.pruritus<0||v.pruritus>10||!ok(v.sleep)||v.sleep<0||v.sleep>10) return ERR;
@@ -5467,11 +5453,11 @@
   { id:"flacc", cat:"Paediatrics", icon:"", title:"FLACC Pain Scale",
     desc:"Behavioural pain assessment for young or non-verbal children.",
     inputs:[
-      { id:"face", label:"Face", type:"select", opts:[{v:"0",t:"0 — no expression/smile"},{v:"1",t:"1 — occasional grimace, withdrawn"},{v:"2",t:"2 — frequent/constant frown, clenched jaw"}] },
-      { id:"legs", label:"Legs", type:"select", opts:[{v:"0",t:"0 — normal/relaxed"},{v:"1",t:"1 — uneasy, restless, tense"},{v:"2",t:"2 — kicking or legs drawn up"}] },
-      { id:"activity", label:"Activity", type:"select", opts:[{v:"0",t:"0 — lying quietly, moves easily"},{v:"1",t:"1 — squirming, tense"},{v:"2",t:"2 — arched, rigid or jerking"}] },
-      { id:"cry", label:"Cry", type:"select", opts:[{v:"0",t:"0 — no cry"},{v:"1",t:"1 — moans/whimpers, occasional complaint"},{v:"2",t:"2 — steady crying, screams, frequent complaints"}] },
-      { id:"consol", label:"Consolability", type:"select", opts:[{v:"0",t:"0 — content, relaxed"},{v:"1",t:"1 — reassured by touch/talk"},{v:"2",t:"2 — difficult to console"}] }
+      { id:"face", label:"Face", type:"select", opts:[{v:"0",t:"0: no expression/smile"},{v:"1",t:"1: occasional grimace, withdrawn"},{v:"2",t:"2: frequent/constant frown, clenched jaw"}] },
+      { id:"legs", label:"Legs", type:"select", opts:[{v:"0",t:"0: normal/relaxed"},{v:"1",t:"1: uneasy, restless, tense"},{v:"2",t:"2: kicking or legs drawn up"}] },
+      { id:"activity", label:"Activity", type:"select", opts:[{v:"0",t:"0: lying quietly, moves easily"},{v:"1",t:"1: squirming, tense"},{v:"2",t:"2: arched, rigid or jerking"}] },
+      { id:"cry", label:"Cry", type:"select", opts:[{v:"0",t:"0: no cry"},{v:"1",t:"1: moans/whimpers, occasional complaint"},{v:"2",t:"2: steady crying, screams, frequent complaints"}] },
+      { id:"consol", label:"Consolability", type:"select", opts:[{v:"0",t:"0: content, relaxed"},{v:"1",t:"1: reassured by touch/talk"},{v:"2",t:"2: difficult to console"}] }
     ],
     compute:function(v){
       var s=(Number(v.face)||0)+(Number(v.legs)||0)+(Number(v.activity)||0)+(Number(v.cry)||0)+(Number(v.consol)||0);
@@ -5490,7 +5476,7 @@
     ],
     compute:function(v){
       var s=0;["gram","csf_anc","csf_protein","blood_anc","seizure"].forEach(function(k){if(v[k])s++;});
-      var b=s===0?"Very low risk of bacterial meningitis — bacterial meningitis is very unlikely":"Not very low risk — a predictor is present; manage for possible bacterial meningitis";
+      var b=s===0?"Very low risk of bacterial meningitis: bacterial meningitis is very unlikely":"Not very low risk: a predictor is present; manage for possible bacterial meningitis";
       return { v:s, u:"/5", i:b+". Validated in children >2 months, not critically ill and not pre-treated with antibiotics. Ref: Nigrovic, JAMA 2007." };
     } },
 
@@ -5546,7 +5532,7 @@
     inputs:[
       { id:"iss", label:"ISS stage", type:"select", opts:[{v:"1",t:"Stage I (β2M <3.5 mg/L & albumin ≥35 g/L)"},{v:"2",t:"Stage II (neither I nor III)"},{v:"3",t:"Stage III (β2M >5.5 mg/L)"}] },
       { id:"ldh", label:"Serum LDH", type:"select", opts:[{v:"0",t:"Normal (< upper limit)"},{v:"1",t:"Elevated (≥ upper limit)"}] },
-      { id:"cyto", label:"High-risk cytogenetics — del(17p), t(4;14) or t(14;16)", type:"select", opts:[{v:"0",t:"Absent (standard risk)"},{v:"1",t:"Present (high risk)"}] }
+      { id:"cyto", label:"High-risk cytogenetics: del(17p), t(4;14) or t(14;16)", type:"select", opts:[{v:"0",t:"Absent (standard risk)"},{v:"1",t:"Present (high risk)"}] }
     ],
     compute:function(v){
       var iss=Number(v.iss)||1; var highLDH=Number(v.ldh)===1; var highCyto=Number(v.cyto)===1;
@@ -5592,7 +5578,7 @@
     compute:function(v){
       if(!ok(v.map)||!ok(v.co)||v.map<0||v.co<0) return ERR;
       var cpo=v.map*v.co/451;
-      var b=cpo<0.6?"Low — associated with high mortality in cardiogenic shock":"Above the common cardiogenic-shock threshold";
+      var b=cpo<0.6?"Low: associated with high mortality in cardiogenic shock":"Above the common cardiogenic-shock threshold";
       return { v:Math.round(cpo*100)/100, u:"W", i:b+" (a value <0.6 W predicts worse outcomes in cardiogenic shock). Ref: Fincke, J Am Coll Cardiol 2004." };
     } },
 
@@ -5656,7 +5642,7 @@
       var tbw=Number(v.sex)*v.wt;
       var change=(Number(v.fluid)-v.na)/(tbw+1);
       var dir=change>0?"rise":change<0?"fall":"no change";
-      return { v:Math.round(change*100)/100, u:"mmol/L per L", i:"Estimated "+dir+" in serum sodium per litre infused (TBW ≈ "+r1(tbw)+" L). Correct hyponatraemia slowly — generally no more than ~8–10 mmol/L in 24 h. Ref: Adrogué & Madias, N Engl J Med 2000." };
+      return { v:Math.round(change*100)/100, u:"mmol/L per L", i:"Estimated "+dir+" in serum sodium per litre infused (TBW ≈ "+r1(tbw)+" L). Correct hyponatraemia slowly: generally no more than ~8–10 mmol/L in 24 h. Ref: Adrogué & Madias, N Engl J Med 2000." };
     } },
 
   { id:"measured_crcl", cat:"Renal", onc:1, icon:"", title:"Measured Creatinine Clearance",
@@ -5686,7 +5672,7 @@
       if(!ok(v.bmi)||!ok(v.ast)||!ok(v.alt)||v.bmi<=0||v.ast<0||v.alt<=0) return ERR;
       var ratio=v.ast/v.alt;
       var s=(v.bmi>=28?1:0)+(ratio>=0.8?2:0)+(v.dm?1:0);
-      var b=s>=2?"Higher risk of advanced fibrosis — consider further assessment":"Low risk — advanced fibrosis unlikely (high negative predictive value)";
+      var b=s>=2?"Higher risk of advanced fibrosis: consider further assessment":"Low risk: advanced fibrosis unlikely (high negative predictive value)";
       return { v:s, u:"/4", i:b+" (AST/ALT ratio "+(Math.round(ratio*100)/100)+"). Ref: Harrison, Gut 2008 (BARD)." };
     } },
 
@@ -5702,7 +5688,7 @@
     ],
     compute:function(v){
       var s=(Number(v.temp)||0)+(Number(v.wbc)||0)+(Number(v.secretions)||0)+(Number(v.oxy)||0)+(Number(v.cxr)||0)+(Number(v.culture)||0);
-      var b=s>6?"Score >6 supports investigation/treatment for VAP":"Score ≤6 — pneumonia less likely";
+      var b=s>6?"Score >6 supports investigation/treatment for VAP":"Score ≤6: pneumonia less likely";
       return { v:s, u:"/12", i:b+". A guide only, with modest accuracy. Ref: Pugin, Am Rev Respir Dis 1991 (CPIS)." };
     } },
 
@@ -5719,7 +5705,7 @@
     compute:function(v){
       var f=0;["conj","oral","nodes","extremity","rash"].forEach(function(k){if(v[k])f++;});
       var complete = v.fever && f>=4;
-      var b = complete ? "Meets criteria for complete Kawasaki disease ("+f+"/5 principal features with fever)" : v.fever ? "Does not meet complete criteria ("+f+"/5 features) — consider incomplete Kawasaki disease, especially in infants; check CRP/ESR and echocardiography" : "Fever ≥5 days is generally required (diagnosis is possible on day 4 with ≥4 features)";
+      var b = complete ? "Meets criteria for complete Kawasaki disease ("+f+"/5 principal features with fever)" : v.fever ? "Does not meet complete criteria ("+f+"/5 features): consider incomplete Kawasaki disease, especially in infants; check CRP/ESR and echocardiography" : "Fever ≥5 days is generally required (diagnosis is possible on day 4 with ≥4 features)";
       return { v:(complete?"Complete KD":f+"/5 features"), u:"", i:b+". Ref: McCrindle, Circulation 2017 (AHA)." };
     } },
 
@@ -5735,7 +5721,7 @@
       if(!ok(v.pre)||!ok(v.post)||!ok(v.bsa)||!ok(v.dose)||v.bsa<=0||v.dose<=0) return ERR;
       var inc=v.post-v.pre;
       var cci=(inc*1000)*v.bsa/v.dose;
-      var b=cci<7500?"Low increment — suggests refractoriness if measured ~10–60 min post-transfusion (consider immune and non-immune causes)":"Adequate increment";
+      var b=cci<7500?"Low increment: suggests refractoriness if measured ~10–60 min post-transfusion (consider immune and non-immune causes)":"Adequate increment";
       return { v:r0(cci), u:"", i:b+" (increment "+r0(inc)+" ×10⁹/L). A 10–60 min CCI <7500 (or 1 h <5000) suggests refractoriness. Ref: standard transfusion reference." };
     } },
 
@@ -5749,7 +5735,7 @@
       if(!ok(v.lvot)||!ok(v.av)||v.lvot<=0||v.av<=0) return ERR;
       var dvi=v.lvot/v.av;
       var b=dvi<=0.25?"Severe aortic stenosis":dvi<0.5?"Non-severe / moderate range":"Unlikely severe stenosis";
-      return { v:Math.round(dvi*100)/100, u:"", i:b+" (DVI ≤0.25 indicates severe AS; use the same measure — VTI or peak velocity — for both). Ref: ASE valve-stenosis guideline." };
+      return { v:Math.round(dvi*100)/100, u:"", i:b+" (DVI ≤0.25 indicates severe AS; use the same measure, VTI or peak velocity, for both). Ref: ASE valve-stenosis guideline." };
     } },
 
   { id:"lv_mass", cat:"Cardiovascular", icon:"", title:"LV Mass (ASE Cube Formula)",
@@ -5777,7 +5763,7 @@
     compute:function(v){
       if(!ok(v.e)||!ok(v.eprime)||v.e<0||v.eprime<=0) return ERR;
       var r=v.e/v.eprime;
-      var b=r>14?"Elevated — suggests raised LV filling pressure/LAP":r<8?"Normal LV filling pressure":"Indeterminate — use additional diastolic parameters";
+      var b=r>14?"Elevated: suggests raised LV filling pressure/LAP":r<8?"Normal LV filling pressure":"Indeterminate: use additional diastolic parameters";
       return { v:Math.round(r*10)/10, u:"", i:b+" (average E/e′ >14 suggests elevated filling pressure; <8 normal). Ref: ASE/EACVI diastolic-function guideline 2016." };
     } },
 
@@ -5790,7 +5776,7 @@
     compute:function(v){
       if(!ok(v.rr)||!ok(v.vt)||v.rr<0||v.vt<=0) return ERR;
       var rsbi=v.rr/(v.vt/1000);
-      var b=rsbi>105?"High — predicts a higher chance of weaning/extubation failure":"≤105 — more consistent with successful weaning";
+      var b=rsbi>105?"High: predicts a higher chance of weaning/extubation failure":"≤105: more consistent with successful weaning";
       return { v:r0(rsbi), u:"breaths/min/L", i:b+" (threshold ~105). Ref: Yang & Tobin, N Engl J Med 1991." };
     } },
 
@@ -5808,7 +5794,7 @@
       var dop=Number(v.dopamine)||0, dob=Number(v.dobutamine)||0, mil=Number(v.milrinone)||0, adr=Number(v.adrenaline)||0, nor=Number(v.noradrenaline)||0, vaso=Number(v.vasopressin)||0;
       if(dop<0||dob<0||mil<0||adr<0||nor<0||vaso<0) return ERR;
       var vis=dop+dob+10*mil+100*adr+100*nor+10000*vaso;
-      var b=vis>=20?"High vasoactive support — associated with worse outcomes":vis>0?"Moderate/low support":"No vasoactive support";
+      var b=vis>=20?"High vasoactive support: associated with worse outcomes":vis>0?"Moderate/low support":"No vasoactive support";
       return { v:Math.round(vis*10)/10, u:"", i:b+" (a VIS ≥20–25 has been linked to poorer outcomes). Ref: Gaies, Pediatr Crit Care Med 2010 (VIS)." };
     } },
 
@@ -5881,11 +5867,11 @@
     compute:function(v){
       if(!ok(v.mg)||!ok(v.wt)||v.mg<0||v.wt<=0) return ERR;
       var dose=v.mg/v.wt;
-      var b=dose<20?"Minimal toxicity expected":dose<40?"Mild — usually gastrointestinal symptoms":dose<60?"Moderate — systemic toxicity possible":"Potentially serious/lethal — urgent assessment";
+      var b=dose<20?"Minimal toxicity expected":dose<40?"Mild: usually gastrointestinal symptoms":dose<60?"Moderate: systemic toxicity possible":"Potentially serious/lethal: urgent assessment";
       return { v:r1(dose), u:"mg/kg", i:b+" (<20 minimal, 20–60 mild–moderate, >60 potentially serious). Ferrous sulfate is ~20% elemental iron. Ref: standard toxicology reference." };
     } },
 
-  { id:"mmse", cat:"Neurology", icon:"", title:"MMSE — score interpreter",
+  { id:"mmse", cat:"Neurology", icon:"", title:"MMSE: score interpreter",
     desc:"Interprets a Mini-Mental State Examination total.",
     inputs:[
       { id:"total", label:"MMSE total (0–30)", type:"number", step:"1" }
@@ -5894,25 +5880,25 @@
       if(!ok(v.total)||v.total<0||v.total>30) return ERR;
       var s=Math.round(v.total);
       var b=s>=24?"No / borderline impairment (adjust for age and education)":s>=19?"Mild cognitive impairment":s>=10?"Moderate cognitive impairment":"Severe cognitive impairment";
-      return { v:s, u:"/30", i:b+". The MMSE is copyrighted (PAR Inc.) — administer the official form; banding here is indicative only. Ref: Folstein, J Psychiatr Res 1975." };
+      return { v:s, u:"/30", i:b+". The MMSE is copyrighted (PAR Inc.): administer the official form; banding here is indicative only. Ref: Folstein, J Psychiatr Res 1975." };
     } },
 
-  { id:"insulin_rules", cat:"Endocrine", icon:"", title:"Insulin dosing — TDD, basal/bolus, ICR & correction",
+  { id:"insulin_rules", cat:"Endocrine", icon:"", title:"Insulin dosing: TDD, basal/bolus, ICR & correction",
     desc:"Starting total daily dose (weight-based if insulin-naive), 50/50 basal–bolus split, carb ratio and correction factor/dose. Analogue (500/1800) vs regular human insulin (450/1500).",
     inputs:[
       { id:"type", label:"Prandial insulin", type:"select", opts:[
-        {v:"rapid",t:"Rapid-acting analogue — lispro / aspart / glulisine (500 & 1800 rules)"},
-        {v:"reg",t:"Regular human insulin — Actrapid / Huminsulin R (450 & 1500 rules)"} ] },
-      { id:"tdd", label:"Total daily insulin dose — if already on insulin", type:"number", unit:"units/day", step:"1", min:"0" },
-      { id:"wt", label:"Weight — to estimate TDD if insulin-naive", type:"number", unit:"kg", step:"0.5", min:"0" },
+        {v:"rapid",t:"Rapid-acting analogue: lispro / aspart / glulisine (500 & 1800 rules)"},
+        {v:"reg",t:"Regular human insulin: Actrapid / Huminsulin R (450 & 1500 rules)"} ] },
+      { id:"tdd", label:"Total daily insulin dose: if already on insulin", type:"number", unit:"units/day", step:"1", min:"0" },
+      { id:"wt", label:"Weight: to estimate TDD if insulin-naive", type:"number", unit:"kg", step:"0.5", min:"0" },
       { id:"factor", label:"Starting intensity (used only when TDD is blank)", type:"select", opts:[
-        {v:"0.4",t:"0.4 U/kg/day — usual adult start"},
-        {v:"0.3",t:"0.3 U/kg/day — elderly, eGFR <30, lean, hypo-prone"},
-        {v:"0.2",t:"0.2 U/kg/day — very cautious (frail, recurrent hypoglycaemia)"},
-        {v:"0.5",t:"0.5 U/kg/day — standard / type 1 at diagnosis"},
-        {v:"0.7",t:"0.7 U/kg/day — obese, insulin-resistant"},
-        {v:"1",t:"1.0 U/kg/day — marked resistance, glucocorticoids"} ] },
-      { id:"glu", label:"Current glucose — optional, for a correction dose", type:"number", unit:"mg/dL", step:"1", min:"0" },
+        {v:"0.4",t:"0.4 U/kg/day: usual adult start"},
+        {v:"0.3",t:"0.3 U/kg/day: elderly, eGFR <30, lean, hypo-prone"},
+        {v:"0.2",t:"0.2 U/kg/day: very cautious (frail, recurrent hypoglycaemia)"},
+        {v:"0.5",t:"0.5 U/kg/day: standard / type 1 at diagnosis"},
+        {v:"0.7",t:"0.7 U/kg/day: obese, insulin-resistant"},
+        {v:"1",t:"1.0 U/kg/day: marked resistance, glucocorticoids"} ] },
+      { id:"glu", label:"Current glucose: optional, for a correction dose", type:"number", unit:"mg/dL", step:"1", min:"0" },
       { id:"tgt", label:"Correction target", type:"number", unit:"mg/dL", step:"5", def:150 }
     ],
     compute:function(v){
@@ -5932,19 +5918,19 @@
       var tgt = (ok(v.tgt) && v.tgt > 0) ? v.tgt : 150;
 
       var W = [];                            // safety flags shown above the numbers
-      if (kg != null && (tdd / kg) > 2) W.push("Total daily dose is <b>" + r1(tdd / kg) + " U/kg/day</b> — above the usual range (recheck the entry; >2 U/kg/day is rarely appropriate outside severe resistance).");
-      if (est) W.push("TDD is an <b>estimate</b> from weight (" + r1(kg) + " kg × " + f + " U/kg/day) — a starting point only, not a validated dose.");
+      if (kg != null && (tdd / kg) > 2) W.push("Total daily dose is <b>" + r1(tdd / kg) + " U/kg/day</b>: above the usual range (recheck the entry; >2 U/kg/day is rarely appropriate outside severe resistance).");
+      if (est) W.push("TDD is an <b>estimate</b> from weight (" + r1(kg) + " kg × " + f + " U/kg/day): a starting point only, not a validated dose.");
 
       var corr = "";
       if (ok(v.glu)) {
         if (v.glu < 70) {
-          corr = '<div class="mc-warn"><b>Glucose ' + r0(v.glu) + ' mg/dL — hypoglycaemia.</b> Do NOT give correction insulin. Treat: 15–20 g fast-acting oral carbohydrate (or IV dextrose / IM glucagon if unable to swallow), recheck in 15 min.</div>';
+          corr = '<div class="mc-warn"><b>Glucose ' + r0(v.glu) + ' mg/dL: hypoglycaemia.</b> Do NOT give correction insulin. Treat: 15–20 g fast-acting oral carbohydrate (or IV dextrose / IM glucagon if unable to swallow), recheck in 15 min.</div>';
         } else if (v.glu <= tgt) {
-          corr = "<div><b>Correction dose:</b> none — glucose " + r0(v.glu) + " mg/dL is at or below the target of " + r0(tgt) + " mg/dL.</div>";
+          corr = "<div><b>Correction dose:</b> none; glucose " + r0(v.glu) + " mg/dL is at or below the target of " + r0(tgt) + " mg/dL.</div>";
         } else {
           var units = (v.glu - tgt) / isf;
           corr = "<div><b>Correction dose:</b> ≈ <b>" + (Math.round(units * 2) / 2) + " units</b> &nbsp;<small>((" + r0(v.glu) + " − " + r0(tgt) + ") ÷ " + r0(isf) + ")</small>" +
-            "<div class='mc-sub'>Round to the nearest unit your pen/syringe delivers. This is a <i>correction</i> dose — add it to the mealtime dose, do not repeat it within the insulin's action window (stacking causes hypoglycaemia).</div></div>";
+            "<div class='mc-sub'>Round to the nearest unit your pen/syringe delivers. This is a <i>correction</i> dose: add it to the mealtime dose, do not repeat it within the insulin's action window (stacking causes hypoglycaemia).</div></div>";
         }
       }
 
@@ -5956,8 +5942,8 @@
           "<div><b>Carb ratio (" + carbK + " rule):</b> 1 unit per <b>" + r1(icr) + " g</b> carbohydrate.</div>" +
           "<div><b>Correction factor (" + corrK + " rule):</b> 1 unit lowers glucose ≈ <b>" + r0(isf) + " mg/dL</b> (" + r1(isfM) + " mmol/L).</div>" +
           corr +
-          "<div class='mc-sub'>Rules assume <b>" + (rapid ? "rapid-acting analogue" : "regular human insulin") + "</b>; switching insulin type changes both constants. Estimates only — titrate to capillary glucose over days.</div>" +
-          "<div class='mc-warn'>Not for DKA/HHS — use a fixed-rate IV insulin infusion (0.1 U/kg/h) with fluids and potassium, not these rules. Reduce TDD ~25% if eGFR &lt;30 (insulin clearance falls); review with steroids, sepsis, fasting, hepatic impairment and pregnancy.</div>"
+          "<div class='mc-sub'>Rules assume <b>" + (rapid ? "rapid-acting analogue" : "regular human insulin") + "</b>; switching insulin type changes both constants. Estimates only: titrate to capillary glucose over days.</div>" +
+          "<div class='mc-warn'>Not for DKA/HHS: use a fixed-rate IV insulin infusion (0.1 U/kg/h) with fluids and potassium, not these rules. Reduce TDD ~25% if eGFR &lt;30 (insulin clearance falls); review with steroids, sepsis, fasting, hepatic impairment and pregnancy.</div>"
       };
     } },
 
@@ -5994,7 +5980,7 @@
       var s=Number(v.age)||0;
       if(v.smoker)s++; if(v.dm)s++; if(v.mi)s++; if(v.priorpci)s++; if(v.smallstent)s++; if(v.paclitaxel)s++;
       if(v.chf)s+=2; if(v.vein)s+=2;
-      var b=s>=2?"Score ≥2 — favourable benefit/risk for prolonged DAPT":"Score <2 — prolonged DAPT less likely to be beneficial (bleeding risk may outweigh)";
+      var b=s>=2?"Score ≥2: favourable benefit/risk for prolonged DAPT":"Score <2: prolonged DAPT less likely to be beneficial (bleeding risk may outweigh)";
       return { v:s, u:"points", i:b+". Applies to patients who completed 12 months of DAPT without event/bleed. Ref: Yeh, JAMA 2016 (DAPT score)." };
     } },
 
@@ -6067,11 +6053,11 @@
     ],
     compute:function(v){
       var all=v.well&&v.healthy&&v.noinfection&&v.wbc&&v.bands&&v.urine&&v.stool;
-      var b=all?"LOW risk of serious bacterial infection — all Rochester criteria met":"NOT low risk — one or more criteria unmet; manage per protocol for possible serious bacterial infection";
+      var b=all?"LOW risk of serious bacterial infection: all Rochester criteria met":"NOT low risk: one or more criteria unmet; manage per protocol for possible serious bacterial infection";
       return { v:(all?"Low risk":"Not low risk"), u:"", i:b+". A decision aid, not a rule-out; use with clinical judgement and local pathways. Ref: Jaskiewicz, Pediatrics 1994 (Rochester)." };
     } },
 
-  { id:"hamd", cat:"Psychiatry", icon:"", title:"HAM-D (Hamilton Depression) — interpreter",
+  { id:"hamd", cat:"Psychiatry", icon:"", title:"HAM-D (Hamilton Depression): interpreter",
     desc:"Interprets a 17-item Hamilton Depression Rating Scale total.",
     inputs:[
       { id:"total", label:"HAM-D 17-item total (0–52)", type:"number", step:"1" }
@@ -6083,7 +6069,7 @@
       return { v:s, u:"/52", i:b+". Common severity bands for the 17-item HDRS. Ref: Hamilton, J Neurol Neurosurg Psychiatry 1960." };
     } },
 
-  { id:"moca", cat:"Neurology", icon:"", title:"MoCA — score interpreter",
+  { id:"moca", cat:"Neurology", icon:"", title:"MoCA: score interpreter",
     desc:"Interprets a Montreal Cognitive Assessment total.",
     inputs:[
       { id:"total", label:"MoCA total (0–30)", type:"number", step:"1" },
@@ -6092,11 +6078,11 @@
     compute:function(v){
       if(!ok(v.total)||v.total<0||v.total>30) return ERR;
       var s=Math.round(v.total)+(v.lowedu?1:0); if(s>30)s=30;
-      var b=s>=26?"Normal range (≥26)":"Below the usual normal threshold — suggests possible cognitive impairment";
-      return { v:s, u:"/30", i:b+" (education-adjusted). MoCA is copyrighted — administer the official version and complete required training. Ref: Nasreddine, J Am Geriatr Soc 2005." };
+      var b=s>=26?"Normal range (≥26)":"Below the usual normal threshold: suggests possible cognitive impairment";
+      return { v:s, u:"/30", i:b+" (education-adjusted). MoCA is copyrighted: administer the official version and complete required training. Ref: Nasreddine, J Am Geriatr Soc 2005." };
     } },
 
-  { id:"madrs", cat:"Psychiatry", icon:"", title:"MADRS — score interpreter",
+  { id:"madrs", cat:"Psychiatry", icon:"", title:"MADRS: score interpreter",
     desc:"Interprets a Montgomery-Åsberg Depression Rating Scale total.",
     inputs:[
       { id:"total", label:"MADRS total (0–60)", type:"number", step:"1" }
@@ -6131,7 +6117,7 @@
       if(!ok(v.sao2)||!ok(v.svo2)||v.sao2<=0||v.sao2>100||v.svo2<0||v.svo2>100) return ERR;
       if(v.svo2>v.sao2) return { err:"Venous saturation cannot exceed arterial saturation" };
       var er=(v.sao2-v.svo2)/v.sao2;
-      var b=er>0.35?"High extraction — suggests inadequate delivery relative to demand":er<0.2?"Low extraction — impaired utilisation or high delivery (e.g. sepsis, shunt)":"Within the usual range";
+      var b=er>0.35?"High extraction: suggests inadequate delivery relative to demand":er<0.2?"Low extraction: impaired utilisation or high delivery (e.g. sepsis, shunt)":"Within the usual range";
       return { v:Math.round(er*100)/100, u:"O₂ER", i:b+" ("+r0(er*100)+"%; normal ~0.25–0.30). Ref: standard oxygen-transport physiology." };
     } },
 
@@ -6147,7 +6133,7 @@
     ],
     compute:function(v){
       var s=0; if(v.heavy)s+=2; if(v.htn)s++; if(v.af)s+=3; if(v.ph)s++; if(v.elder)s++; if(v.filling)s++;
-      var b=s<=1?"Low probability of HFpEF":s<=5?"Intermediate probability — consider further testing":"High probability of HFpEF";
+      var b=s<=1?"Low probability of HFpEF":s<=5?"Intermediate probability: consider further testing":"High probability of HFpEF";
       return { v:s, u:"/9", i:b+". Ref: Reddy, Circulation 2018 (H₂FPEF)." };
     } },
 
@@ -6180,7 +6166,7 @@
     compute:function(v){
       var s=Number(v.age)||0;
       if(v.male)s+=6; if(v.riskyoung)s+=4; if(v.diaphoresis)s+=3; if(v.radiates)s+=5; if(v.inspiration)s-=4; if(v.palpation)s-=6;
-      var b=s<16?"Low risk (EDACS <16) — with a non-ischaemic ECG and negative troponins, a low-risk pathway may apply":"Not low risk (EDACS ≥16) — further assessment indicated";
+      var b=s<16?"Low risk (EDACS <16): with a non-ischaemic ECG and negative troponins, a low-risk pathway may apply":"Not low risk (EDACS ≥16): further assessment indicated";
       return { v:s, u:"points", i:b+". Ref: Than, Emerg Med Australas 2014 (EDACS)." };
     } },
 
@@ -6197,7 +6183,7 @@
       var items=(v.dvt?1:0)+(v.haemoptysis?1:0)+(v.pemostlikely?1:0);
       var threshold = items===0 ? 1000 : 500;
       var excluded = v.ddimer < threshold;
-      var b = excluded ? "PE considered excluded — D-dimer below the applicable threshold ("+threshold+" ng/mL for "+items+" YEARS item"+(items===1?"":"s")+")" : "PE not excluded — CT pulmonary angiography indicated (D-dimer ≥ "+threshold+" ng/mL)";
+      var b = excluded ? "PE considered excluded: D-dimer below the applicable threshold ("+threshold+" ng/mL for "+items+" YEARS item"+(items===1?"":"s")+")" : "PE not excluded: CT pulmonary angiography indicated (D-dimer ≥ "+threshold+" ng/mL)";
       return { v:(excluded?"PE excluded":"CTPA indicated"), u:"", i:b+". Use an FEU-calibrated D-dimer; not validated in haemodynamic instability. Ref: van der Hulle, Lancet 2017 (YEARS)." };
     } },
 
@@ -6212,7 +6198,7 @@
     ],
     compute:function(v){
       var s=(Number(v.nihss)||0)+(Number(v.age)||0); if(v.htn)s++; if(v.dm)s++; if(v.af)s++;
-      var b=s<=2?"Lower risk — better chance of good outcome":s<=4?"Intermediate":"Higher risk — greater mortality and disability";
+      var b=s<=2?"Lower risk: better chance of good outcome":s<=4?"Intermediate":"Higher risk: greater mortality and disability";
       return { v:s, u:"/9", i:b+". Ref: Flint AC, et al. (THRIVE)." };
     } },
 
@@ -6244,7 +6230,7 @@
     ],
     compute:function(v){
       var any=v.age60||v.decel||v.chestpain||v.intox||v.ams||v.distracting||v.tenderness;
-      var b=any?"NOT very low risk — a criterion is present; chest imaging may be indicated":"Very low risk of thoracic injury — imaging can reasonably be deferred";
+      var b=any?"NOT very low risk: a criterion is present; chest imaging may be indicated":"Very low risk of thoracic injury: imaging can reasonably be deferred";
       return { v:(any?"Imaging may be indicated":"Very low risk"), u:"", i:b+". Applies to blunt trauma; use with clinical judgement. Ref: Rodriguez RM, et al. PLoS Med 2015 (NEXUS Chest)." };
     } },
 
@@ -6264,7 +6250,7 @@
       return { v:r1(hsi), u:"", i:b+". Ref: Lee JH, et al. Dig Liver Dis 2010 (HSI)." };
     } },
 
-  { id:"ybocs", cat:"Psychiatry", icon:"", title:"Y-BOCS — score interpreter",
+  { id:"ybocs", cat:"Psychiatry", icon:"", title:"Y-BOCS: score interpreter",
     desc:"Interprets a Yale-Brown Obsessive Compulsive Scale total.",
     inputs:[
       { id:"total", label:"Y-BOCS total (0–40)", type:"number", step:"1" }
@@ -6276,7 +6262,7 @@
       return { v:s, u:"/40", i:b+" OCD symptom severity. Administer the full clinician-rated scale. Ref: Goodman WK, et al. Arch Gen Psychiatry 1989." };
     } },
 
-  { id:"ymrs", cat:"Psychiatry", icon:"", title:"YMRS — score interpreter",
+  { id:"ymrs", cat:"Psychiatry", icon:"", title:"YMRS: score interpreter",
     desc:"Interprets a Young Mania Rating Scale total.",
     inputs:[
       { id:"total", label:"YMRS total (0–60)", type:"number", step:"1" }
@@ -6288,7 +6274,7 @@
       return { v:s, u:"/60", i:b+". Thresholds vary between studies; administer the full clinician-rated scale. Ref: Young RC, et al. Br J Psychiatry 1978 (YMRS)." };
     } },
 
-  { id:"odi", cat:"Musculoskeletal", icon:"", title:"Oswestry Disability Index — interpreter",
+  { id:"odi", cat:"Musculoskeletal", icon:"", title:"Oswestry Disability Index: interpreter",
     desc:"Interprets an Oswestry Disability Index percentage for low-back disability.",
     inputs:[
       { id:"pct", label:"ODI (%)", type:"number", unit:"%", step:"1" }
@@ -6296,11 +6282,11 @@
     compute:function(v){
       if(!ok(v.pct)||v.pct<0||v.pct>100) return ERR;
       var s=Math.round(v.pct);
-      var b=s<=20?"Minimal disability":s<=40?"Moderate disability":s<=60?"Severe disability":s<=80?"Crippled — back pain impinges on all aspects of life":"Bed-bound or symptom magnification — reassess";
+      var b=s<=20?"Minimal disability":s<=40?"Moderate disability":s<=60?"Severe disability":s<=80?"Crippled: back pain impinges on all aspects of life":"Bed-bound or symptom magnification: reassess";
       return { v:s, u:"%", i:b+". Ref: Fairbank JCT, et al. (ODI)." };
     } },
 
-  { id:"ndi", cat:"Musculoskeletal", icon:"", title:"Neck Disability Index — interpreter",
+  { id:"ndi", cat:"Musculoskeletal", icon:"", title:"Neck Disability Index: interpreter",
     desc:"Interprets a Neck Disability Index total for neck-related disability.",
     inputs:[
       { id:"total", label:"NDI total (0–50)", type:"number", step:"1" }
@@ -6335,7 +6321,7 @@
     ],
     compute:function(v){
       if(!ok(v.lead1)||!ok(v.avf)) return ERR;
-      if(v.lead1===0&&v.avf===0) return { err:"Both leads isoelectric — axis indeterminate" };
+      if(v.lead1===0&&v.avf===0) return { err:"Both leads isoelectric: axis indeterminate" };
       var deg=Math.atan2(v.avf, v.lead1)*180/Math.PI;
       var cls=(deg>=-30&&deg<=90)?"Normal axis":(deg<-30&&deg>=-90)?"Left axis deviation":(deg>90&&deg<=180)?"Right axis deviation":"Extreme axis (northwest)";
       return { v:r0(deg), u:"°", i:cls+" (normal −30° to +90°). Ref: standard vectorcardiographic convention." };
@@ -6367,11 +6353,11 @@
       if(!ok(v.spap)||!ok(v.dpap)||v.spap<0||v.dpap<0) return ERR;
       if(v.dpap>v.spap) return { err:"Diastolic pressure cannot exceed systolic pressure" };
       var mpap=(v.spap+2*v.dpap)/3;
-      var b=mpap>20?"Elevated — meets the current haemodynamic threshold for pulmonary hypertension (>20 mmHg)":"Within normal limits";
+      var b=mpap>20?"Elevated: meets the current haemodynamic threshold for pulmonary hypertension (>20 mmHg)":"Within normal limits";
       return { v:r0(mpap), u:"mmHg", i:b+". Ref: standard formula; ESC/ERS 2022 pulmonary hypertension definition." };
     } },
 
-  { id:"midas", cat:"Neurology", icon:"", title:"MIDAS — migraine disability interpreter",
+  { id:"midas", cat:"Neurology", icon:"", title:"MIDAS: migraine disability interpreter",
     desc:"Interprets a MIDAS total (days lost over 3 months).",
     inputs:[
       { id:"total", label:"MIDAS total (sum of Q1–Q5, days)", type:"number", step:"1" }
@@ -6379,11 +6365,11 @@
     compute:function(v){
       if(!ok(v.total)||v.total<0) return ERR;
       var s=Math.round(v.total);
-      var b=s<=5?"Grade I — little or no disability":s<=10?"Grade II — mild disability":s<=20?"Grade III — moderate disability":"Grade IV — severe disability";
+      var b=s<=5?"Grade I: little or no disability":s<=10?"Grade II: mild disability":s<=20?"Grade III: moderate disability":"Grade IV: severe disability";
       return { v:s, u:"days", i:b+". Ref: Stewart WF, et al. Neurology 2001 (MIDAS)." };
     } },
 
-  { id:"isi", cat:"Psychiatry", icon:"", title:"Insomnia Severity Index — interpreter",
+  { id:"isi", cat:"Psychiatry", icon:"", title:"Insomnia Severity Index: interpreter",
     desc:"Interprets an Insomnia Severity Index total.",
     inputs:[
       { id:"total", label:"ISI total (0–28)", type:"number", step:"1" }
@@ -6395,7 +6381,7 @@
       return { v:s, u:"/28", i:b+". Ref: Bastien CH, et al. Sleep Med 2001 (ISI)." };
     } },
 
-  { id:"hit6", cat:"Neurology", icon:"", title:"HIT-6 — headache impact interpreter",
+  { id:"hit6", cat:"Neurology", icon:"", title:"HIT-6: headache impact interpreter",
     desc:"Interprets a Headache Impact Test-6 total.",
     inputs:[
       { id:"total", label:"HIT-6 total (36–78)", type:"number", step:"1" }
@@ -6404,10 +6390,10 @@
       if(!ok(v.total)||v.total<36||v.total>78) return ERR;
       var s=Math.round(v.total);
       var b=s<=49?"Little or no impact":s<=55?"Some impact":s<=59?"Substantial impact":"Severe impact";
-      return { v:s, u:"/78", i:b+". HIT-6 is copyrighted (QualityMetric) — administer the official form. Ref: Kosinski M, et al. Qual Life Res 2003." };
+      return { v:s, u:"/78", i:b+". HIT-6 is copyrighted (QualityMetric): administer the official form. Ref: Kosinski M, et al. Qual Life Res 2003." };
     } },
 
-  { id:"hads", cat:"Psychiatry", icon:"", title:"HADS — score interpreter",
+  { id:"hads", cat:"Psychiatry", icon:"", title:"HADS: score interpreter",
     desc:"Interprets Hospital Anxiety and Depression Scale subscale totals.",
     inputs:[
       { id:"anx", label:"Anxiety subscale (0–21)", type:"number", step:"1" },
@@ -6416,10 +6402,10 @@
     compute:function(v){
       if(!ok(v.anx)||!ok(v.dep)||v.anx<0||v.anx>21||v.dep<0||v.dep>21) return ERR;
       function band(x){return x<=7?"normal":x<=10?"borderline":"abnormal (probable case)";}
-      return { v:Math.round(v.anx)+" / "+Math.round(v.dep), u:"A / D", i:"Anxiety "+Math.round(v.anx)+" — "+band(v.anx)+"; Depression "+Math.round(v.dep)+" — "+band(v.dep)+" (each subscale: 0–7 normal, 8–10 borderline, 11–21 case). Ref: Zigmond AS, Snaith RP. Acta Psychiatr Scand 1983." };
+      return { v:Math.round(v.anx)+" / "+Math.round(v.dep), u:"A / D", i:"Anxiety "+Math.round(v.anx)+": "+band(v.anx)+"; Depression "+Math.round(v.dep)+": "+band(v.dep)+" (each subscale: 0–7 normal, 8–10 borderline, 11–21 case). Ref: Zigmond AS, Snaith RP. Acta Psychiatr Scand 1983." };
     } },
 
-  { id:"womac", cat:"Musculoskeletal", icon:"", title:"WOMAC — osteoarthritis index interpreter",
+  { id:"womac", cat:"Musculoskeletal", icon:"", title:"WOMAC: osteoarthritis index interpreter",
     desc:"Interprets a total WOMAC (Likert 3.1) score for hip/knee osteoarthritis.",
     inputs:[
       { id:"total", label:"WOMAC total (0–96)", type:"number", step:"1" }
@@ -6428,10 +6414,10 @@
       if(!ok(v.total)||v.total<0||v.total>96) return ERR;
       var s=Math.round(v.total); var pct=s/96*100;
       var b=pct<25?"Mild symptoms":pct<50?"Moderate symptoms":pct<75?"Severe symptoms":"Very severe symptoms";
-      return { v:s, u:"/96", i:b+" (~"+r0(pct)+"% of maximum; higher = worse; bands approximate — no validated cut-offs). WOMAC is a copyrighted, licence-required instrument — administer the official version. Subscales: pain 0–20, stiffness 0–8, function 0–68. Ref: Bellamy N, et al. J Rheumatol 1988 (WOMAC)." };
+      return { v:s, u:"/96", i:b+" (~"+r0(pct)+"% of maximum; higher = worse; bands approximate: no validated cut-offs). WOMAC is a copyrighted, licence-required instrument: administer the official version. Subscales: pain 0–20, stiffness 0–8, function 0–68. Ref: Bellamy N, et al. J Rheumatol 1988 (WOMAC)." };
     } },
 
-  { id:"zarit", cat:"Psychiatry", icon:"", title:"Zarit Burden Interview — interpreter",
+  { id:"zarit", cat:"Psychiatry", icon:"", title:"Zarit Burden Interview: interpreter",
     desc:"Interprets a Zarit caregiver-burden total.",
     inputs:[
       { id:"total", label:"Zarit total (0–88)", type:"number", step:"1" }
@@ -6472,7 +6458,7 @@
     ],
     compute:function(v){
       var s=(Number(v.mobility)||1)+(Number(v.activity)||1)+(Number(v.sensory)||1)+(Number(v.moisture)||1)+(Number(v.friction)||1)+(Number(v.nutrition)||1)+(Number(v.perfusion)||1);
-      var b=s<=16?"At risk of pressure injury (≤16) — institute prevention":"Lower risk";
+      var b=s<=16?"At risk of pressure injury (≤16): institute prevention":"Lower risk";
       return { v:s, u:"/28", i:b+" (lower total = higher risk). Ref: Curley MAQ, et al. Nurs Res 2003 (Braden Q)." };
     } },
 
@@ -6487,7 +6473,7 @@
     ],
     compute:function(v){
       var s=(Number(v.physical)||1)+(Number(v.mental)||1)+(Number(v.activity)||1)+(Number(v.mobility)||1)+(Number(v.incontinence)||1);
-      var b=s<=14?"At risk of pressure ulceration (≤14) — institute prevention":"Lower risk";
+      var b=s<=14?"At risk of pressure ulceration (≤14): institute prevention":"Lower risk";
       return { v:s, u:"/20", i:b+" (≤14 at risk, ≤12 high risk). Ref: Norton D, et al. 1962." };
     } },
 
@@ -6502,7 +6488,7 @@
       if(!ok(v.mpap)||!ok(v.pcwp)||!ok(v.co)||v.co<=0) return ERR;
       if(v.pcwp>v.mpap) return { err:"Wedge pressure cannot exceed mean PA pressure" };
       var wu=(v.mpap-v.pcwp)/v.co;
-      var b=wu>2?"Elevated PVR (>2 Wood units) — supports pre-capillary pulmonary vascular disease":"Normal PVR";
+      var b=wu>2?"Elevated PVR (>2 Wood units): supports pre-capillary pulmonary vascular disease":"Normal PVR";
       return { v:Math.round(wu*100)/100, u:"Wood units", i:b+" ("+r0(wu*80)+" dyn·s·cm⁻⁵). Ref: standard haemodynamics; 2022 PH definition uses PVR >2 WU." };
     } },
 
@@ -6516,7 +6502,7 @@
       if(!ok(v.mpap)||!ok(v.pcwp)) return ERR;
       if(v.pcwp>v.mpap) return { err:"Wedge pressure cannot exceed mean PA pressure" };
       var tpg=v.mpap-v.pcwp;
-      var b=tpg>12?"Elevated (>12 mmHg) — suggests a pulmonary vascular (pre-capillary) component":"Not elevated";
+      var b=tpg>12?"Elevated (>12 mmHg): suggests a pulmonary vascular (pre-capillary) component":"Not elevated";
       return { v:r0(tpg), u:"mmHg", i:b+". The diastolic pulmonary gradient (diastolic PAP − wedge) is now often preferred. Ref: standard haemodynamics." };
     } },
 
@@ -6529,11 +6515,11 @@
     compute:function(v){
       if(!ok(v.map)||!ok(v.icp)) return ERR;
       var cpp=v.map-v.icp;
-      var b=cpp<60?"Below the usual target — risk of cerebral ischaemia":cpp>70?"Above the usual target range":"Within the common target range (~60–70)";
+      var b=cpp<60?"Below the usual target: risk of cerebral ischaemia":cpp>70?"Above the usual target range":"Within the common target range (~60–70)";
       return { v:r0(cpp), u:"mmHg", i:b+" (typical traumatic-brain-injury target ~60–70 mmHg). Ref: Brain Trauma Foundation guidelines." };
     } },
 
-  { id:"bdi", cat:"Psychiatry", icon:"", title:"Beck Depression Inventory — interpreter",
+  { id:"bdi", cat:"Psychiatry", icon:"", title:"Beck Depression Inventory: interpreter",
     desc:"Interprets a BDI / BDI-II total.",
     inputs:[
       { id:"total", label:"BDI-II total (0–63)", type:"number", step:"1" }
@@ -6542,10 +6528,10 @@
       if(!ok(v.total)||v.total<0||v.total>63) return ERR;
       var s=Math.round(v.total);
       var b=s<=13?"Minimal depression":s<=19?"Mild depression":s<=28?"Moderate depression":"Severe depression";
-      return { v:s, u:"/63", i:b+". BDI is copyrighted (Pearson) — administer the official form. Ref: Beck AT, et al. 1996 (BDI-II)." };
+      return { v:s, u:"/63", i:b+". BDI is copyrighted (Pearson): administer the official form. Ref: Beck AT, et al. 1996 (BDI-II)." };
     } },
 
-  { id:"bai", cat:"Psychiatry", icon:"", title:"Beck Anxiety Inventory — interpreter",
+  { id:"bai", cat:"Psychiatry", icon:"", title:"Beck Anxiety Inventory: interpreter",
     desc:"Interprets a Beck Anxiety Inventory total.",
     inputs:[
       { id:"total", label:"BAI total (0–63)", type:"number", step:"1" }
@@ -6554,10 +6540,10 @@
       if(!ok(v.total)||v.total<0||v.total>63) return ERR;
       var s=Math.round(v.total);
       var b=s<=7?"Minimal anxiety":s<=15?"Mild anxiety":s<=25?"Moderate anxiety":"Severe anxiety";
-      return { v:s, u:"/63", i:b+". BAI is copyrighted (Pearson) — administer the official form. Ref: Beck AT, et al. 1988 (BAI)." };
+      return { v:s, u:"/63", i:b+". BAI is copyrighted (Pearson): administer the official form. Ref: Beck AT, et al. 1988 (BAI)." };
     } },
 
-  { id:"psqi", cat:"Psychiatry", icon:"", title:"PSQI — sleep quality interpreter",
+  { id:"psqi", cat:"Psychiatry", icon:"", title:"PSQI: sleep quality interpreter",
     desc:"Interprets a Pittsburgh Sleep Quality Index global score.",
     inputs:[
       { id:"total", label:"PSQI global score (0–21)", type:"number", step:"1" }
@@ -6592,11 +6578,11 @@
     compute:function(v){
       if(!ok(v.ubic)||!ok(v.pbic)||!ok(v.ucr)||!ok(v.pcr)||v.pbic<=0||v.ucr<=0||v.pcr<0||v.ubic<0) return ERR;
       var fe=(v.ubic*v.pcr)/(v.pbic*v.ucr)*100;
-      var b=fe>15?">15% — consistent with proximal (type 2) RTA during bicarbonate loading":fe<5?"<5% — consistent with distal (type 1) RTA":"Intermediate";
+      var b=fe>15?">15%: consistent with proximal (type 2) RTA during bicarbonate loading":fe<5?"<5%: consistent with distal (type 1) RTA":"Intermediate";
       return { v:Math.round(fe*10)/10, u:"%", i:b+". Interpret during a bicarbonate load / with a normal plasma bicarbonate. Ref: standard nephrology reference." };
     } },
 
-  { id:"lysholm", cat:"Musculoskeletal", icon:"", title:"Lysholm Knee Score — interpreter",
+  { id:"lysholm", cat:"Musculoskeletal", icon:"", title:"Lysholm Knee Score: interpreter",
     desc:"Interprets a Lysholm knee score.",
     inputs:[
       { id:"total", label:"Lysholm total (0–100)", type:"number", step:"1" }
@@ -6608,7 +6594,7 @@
       return { v:s, u:"/100", i:b+" knee function (higher = better). Ref: Lysholm J, Gillquist J. Am J Sports Med 1982." };
     } },
 
-  { id:"harris_hip", cat:"Musculoskeletal", icon:"", title:"Harris Hip Score — interpreter",
+  { id:"harris_hip", cat:"Musculoskeletal", icon:"", title:"Harris Hip Score: interpreter",
     desc:"Interprets a Harris Hip Score.",
     inputs:[
       { id:"total", label:"Harris Hip Score (0–100)", type:"number", step:"1" }
@@ -6620,7 +6606,7 @@
       return { v:s, u:"/100", i:b+" hip function (higher = better). Ref: Harris WH. J Bone Joint Surg Am 1969." };
     } },
 
-  { id:"tampa", cat:"Musculoskeletal", icon:"", title:"Tampa Scale of Kinesiophobia — interpreter",
+  { id:"tampa", cat:"Musculoskeletal", icon:"", title:"Tampa Scale of Kinesiophobia: interpreter",
     desc:"Interprets a Tampa Scale of Kinesiophobia (TSK-17) total.",
     inputs:[
       { id:"total", label:"TSK-17 total (17–68)", type:"number", step:"1" }
@@ -6632,7 +6618,7 @@
       return { v:s, u:"/68", i:b+" (a common cut-off is >37). Ref: Miller RP, et al. 1991 (TSK)." };
     } },
 
-  { id:"constant_shoulder", cat:"Musculoskeletal", icon:"", title:"Constant-Murley Shoulder Score — interpreter",
+  { id:"constant_shoulder", cat:"Musculoskeletal", icon:"", title:"Constant-Murley Shoulder Score: interpreter",
     desc:"Interprets a Constant-Murley shoulder score.",
     inputs:[
       { id:"total", label:"Constant-Murley total (0–100)", type:"number", step:"1" }
@@ -6713,7 +6699,7 @@
       return { v:r1(p), u:"D", i:"Estimated emmetropic IOL power (SRK II). Modern eyes are better served by newer formulae (SRK/T, Barrett). Ref: Sanders, Retzlaff & Kraff (SRK II)." };
     } },
 
-  { id:"oxford_knee", cat:"Musculoskeletal", icon:"", title:"Oxford Knee Score — interpreter",
+  { id:"oxford_knee", cat:"Musculoskeletal", icon:"", title:"Oxford Knee Score: interpreter",
     desc:"Interprets an Oxford Knee Score.",
     inputs:[
       { id:"total", label:"Oxford Knee Score (0–48)", type:"number", step:"1" }
@@ -6722,10 +6708,10 @@
       if(!ok(v.total)||v.total<0||v.total>48) return ERR;
       var s=Math.round(v.total);
       var b=s>=40?"Satisfactory joint function":s>=30?"Mild to moderate knee arthritis":s>=20?"Moderate to severe knee arthritis":"Severe knee arthritis";
-      return { v:s, u:"/48", i:b+" (higher = better; bands indicative). Oxford Knee Score is copyrighted (Oxford University Innovation) — administer the official licensed form. Ref: Dawson J, et al. J Bone Joint Surg Br 1998." };
+      return { v:s, u:"/48", i:b+" (higher = better; bands indicative). Oxford Knee Score is copyrighted (Oxford University Innovation): administer the official licensed form. Ref: Dawson J, et al. J Bone Joint Surg Br 1998." };
     } },
 
-  { id:"oxford_hip", cat:"Musculoskeletal", icon:"", title:"Oxford Hip Score — interpreter",
+  { id:"oxford_hip", cat:"Musculoskeletal", icon:"", title:"Oxford Hip Score: interpreter",
     desc:"Interprets an Oxford Hip Score.",
     inputs:[
       { id:"total", label:"Oxford Hip Score (0–48)", type:"number", step:"1" }
@@ -6734,10 +6720,10 @@
       if(!ok(v.total)||v.total<0||v.total>48) return ERR;
       var s=Math.round(v.total);
       var b=s>=40?"Satisfactory joint function":s>=30?"Mild to moderate hip arthritis":s>=20?"Moderate to severe hip arthritis":"Severe hip arthritis";
-      return { v:s, u:"/48", i:b+" (higher = better; bands indicative). Oxford Hip Score is copyrighted (Oxford University Innovation) — administer the official licensed form. Ref: Dawson J, et al. J Bone Joint Surg Br 1996." };
+      return { v:s, u:"/48", i:b+" (higher = better; bands indicative). Oxford Hip Score is copyrighted (Oxford University Innovation): administer the official licensed form. Ref: Dawson J, et al. J Bone Joint Surg Br 1996." };
     } },
 
-  { id:"quickdash", cat:"Musculoskeletal", icon:"", title:"QuickDASH — interpreter",
+  { id:"quickdash", cat:"Musculoskeletal", icon:"", title:"QuickDASH: interpreter",
     desc:"Interprets a QuickDASH upper-limb disability score.",
     inputs:[
       { id:"total", label:"QuickDASH score (0–100)", type:"number", step:"1" }
@@ -6770,7 +6756,7 @@
       return { v:s, u:"/10", i:b+". Ref: Bouhassira D, et al. Pain 2005 (DN4)." };
     } },
 
-  { id:"phq15", cat:"Psychiatry", icon:"", title:"PHQ-15 — somatic symptom interpreter",
+  { id:"phq15", cat:"Psychiatry", icon:"", title:"PHQ-15: somatic symptom interpreter",
     desc:"Interprets a PHQ-15 somatic symptom severity total.",
     inputs:[
       { id:"total", label:"PHQ-15 total (0–30)", type:"number", step:"1" }
@@ -6809,7 +6795,7 @@
       var risk=(1-Math.pow(S0,Math.exp(sum-mean)))*100;
       if(risk<0)risk=0; if(risk>100)risk=100;
       var b=risk<10?"Low risk":risk<20?"Intermediate risk":"High risk";
-      return { v:r1(risk), u:"% (10-yr)", i:b+" of a general cardiovascular event (includes coronary, cerebrovascular, heart failure and peripheral disease — runs higher than hard-ASCVD estimates). Cholesterol in mg/dL (mmol/L × 38.67). Ref: D'Agostino, Circulation 2008." };
+      return { v:r1(risk), u:"% (10-yr)", i:b+" of a general cardiovascular event (includes coronary, cerebrovascular, heart failure and peripheral disease: runs higher than hard-ASCVD estimates). Cholesterol in mg/dL (mmol/L × 38.67). Ref: D'Agostino, Circulation 2008." };
     } },
 
   { id:"epvs", cat:"Cardiovascular", icon:"", title:"Estimated Plasma Volume Status (ePVS)",
@@ -6821,7 +6807,7 @@
     compute:function(v){
       if(!ok(v.hct)||!ok(v.hb)||v.hct<=0||v.hct>=100||v.hb<=0) return ERR;
       var epvs=(100-v.hct)/v.hb;
-      var b=epvs>5.5?"Elevated — suggests plasma-volume expansion/congestion":"Within the usual range";
+      var b=epvs>5.5?"Elevated: suggests plasma-volume expansion/congestion":"Within the usual range";
       return { v:Math.round(epvs*100)/100, u:"mL/g", i:b+" (Duarte ratio; higher values track congestion in heart failure). Ref: Duarte K, et al. JACC Heart Fail 2015 (ePVS)." };
     } },
 
@@ -6847,7 +6833,7 @@
     ],
     compute:function(v){
       if(!ok(v.secs)||v.secs<=0) return ERR;
-      var b=v.secs>=30?"Markedly impaired mobility — often dependent for transfers/ADLs":v.secs>=13.5?"Increased fall risk":v.secs>=12?"Borderline — possible increased fall risk":"Within the usual range for independent adults";
+      var b=v.secs>=30?"Markedly impaired mobility: often dependent for transfers/ADLs":v.secs>=13.5?"Increased fall risk":v.secs>=12?"Borderline: possible increased fall risk":"Within the usual range for independent adults";
       return { v:r1(v.secs), u:"s", i:b+" (a common fall-risk cut-off is ≥12–13.5 s). Ref: Podsiadlo D, Richardson S. J Am Geriatr Soc 1991 (TUG)." };
     } },
 
@@ -6864,11 +6850,11 @@
     ],
     compute:function(v){
       var s=0; if(v.age85)s++; if(v.male)s++; if(v.health)s++; if(v.help)s++; if(v.home)s++; if(v.nosupport)s++; if(v.walkaid)s++;
-      var b=s>=3?"Positive screen (≥3) — further frailty assessment recommended":"Negative screen (<3)";
+      var b=s>=3?"Positive screen (≥3): further frailty assessment recommended":"Negative screen (<3)";
       return { v:s, u:"/7", i:b+". Ref: Raîche M, et al. Arch Gerontol Geriatr 2008 (PRISMA-7)." };
     } },
 
-  { id:"gds30", cat:"Psychiatry", icon:"", title:"Geriatric Depression Scale (GDS-30) — interpreter",
+  { id:"gds30", cat:"Psychiatry", icon:"", title:"Geriatric Depression Scale (GDS-30): interpreter",
     desc:"Interprets a 30-item Geriatric Depression Scale total.",
     inputs:[
       { id:"total", label:"GDS-30 total (0–30)", type:"number", step:"1" }
@@ -6883,7 +6869,7 @@
   { id:"cdr", cat:"Neurology", icon:"", title:"Clinical Dementia Rating (global)",
     desc:"Interprets a Clinical Dementia Rating global score.",
     inputs:[
-      { id:"score", label:"CDR global score", type:"select", opts:[{v:"0",t:"0 — none: no memory loss, fully independent"},{v:"0.5",t:"0.5 — questionable: mild consistent forgetfulness, fully capable"},{v:"1",t:"1 — mild: moderate memory loss affecting function; cannot function independently in community"},{v:"2",t:"2 — moderate: severe memory loss; disoriented; no independent function outside home"},{v:"3",t:"3 — severe: only fragments of memory remain; needs much help with personal care"}] }
+      { id:"score", label:"CDR global score", type:"select", opts:[{v:"0",t:"0, none: no memory loss, fully independent"},{v:"0.5",t:"0.5, questionable: mild consistent forgetfulness, fully capable"},{v:"1",t:"1, mild: moderate memory loss affecting function; cannot function independently in community"},{v:"2",t:"2, moderate: severe memory loss; disoriented; no independent function outside home"},{v:"3",t:"3, severe: only fragments of memory remain; needs much help with personal care"}] }
     ],
     compute:function(v){
       var s=v.score||"0"; var map={"0":"No dementia","0.5":"Questionable / very mild impairment (often MCI)","1":"Mild dementia","2":"Moderate dementia","3":"Severe dementia"};
@@ -7298,7 +7284,7 @@
     wells_dvt:["wells","dvt probability","leg clot","deep vein thrombosis"],
     perc:["perc rule","pe rule out"],
     shock_index:["shock index","hr sbp ratio"],
-    ldl:["friedewald","ldl cholesterol","calculated ldl"],
+    ldl:["friedewald","ldl cholesterol","calculated ldl","ldl estimate"],
     curb65:["curb 65","pneumonia severity","cap severity"],
     qsofa:["quick sofa","sepsis screen"],
     sofa:["organ failure","sequential organ failure"],
@@ -7357,7 +7343,7 @@
     mme:["morphine milligram equivalents","mme","opioid conversion","morphine equivalent"],
     saag:["serum ascites albumin gradient","saag","ascites","portal hypertension ascites"],
     ttkg:["transtubular potassium gradient","ttkg","potassium handling","hyperkalaemia aldosterone"],
-    ebv:["estimated blood volume","blood volume","transfusion volume","exchange transfusion"],
+    ebv:["estimated blood volume","blood volume","total blood volume","ebv","transfusion volume","exchange transfusion","allowable blood loss"],
     cows:["clinical opiate withdrawal scale","cows","opioid withdrawal"],
     gahs:["glasgow alcoholic hepatitis score","gahs","alcoholic hepatitis prognosis"],
     das28:["das28","disease activity score","rheumatoid arthritis activity","das 28 esr"],
@@ -7490,9 +7476,7 @@
     pulse_pressure:["pulse pressure","widened pulse pressure","narrow pulse pressure"],
     corrected_anion_gap:["albumin corrected anion gap","corrected anion gap","albumin adjusted anion gap"],
     caprini:["caprini score","vte risk surgical","venous thromboembolism risk","dvt prophylaxis risk"],
-    ldl_friedewald:["ldl cholesterol","friedewald","calculated ldl","ldl estimate"],
     non_hdl:["non hdl cholesterol","non-hdl","atherogenic cholesterol"],
-    blood_volume:["estimated blood volume","total blood volume","ebv","allowable blood loss"],
     femg:["fractional excretion of magnesium","femg","magnesium wasting","renal magnesium"],
     gad2:["gad-2","gad2","anxiety screen","brief anxiety"],
     fagerstrom:["fagerstrom","nicotine dependence","ftnd","smoking dependence"],
@@ -7692,7 +7676,7 @@
     wells_dvt:"Wells PS et al. Lancet 1997;350(9094):1795–8.",
     perc:"Kline JA et al. J Thromb Haemost 2004;2(8):1247–55.",
     shock_index:"Allgöwer M, Burri C. Dtsch Med Wochenschr 1967.",
-    ldl:"Friedewald WT et al. Clin Chem 1972;18(6):499–502.",
+    ldl:"Friedewald WT et al. Clin Chem 1972;18(6):499-502.",
     curb65:"Lim WS et al. Thorax 2003;58(5):377–82.",
     qsofa:"Singer M et al. (Sepsis-3) JAMA 2016;315(8):801–10.",
     sofa:"Vincent JL et al. Intensive Care Med 1996;22(7):707–10.",
@@ -7841,9 +7825,7 @@
     pulse_pressure:"Standard cardiovascular physiology reference.",
     corrected_anion_gap:"Figge J, et al. 1998 (albumin-corrected anion gap).",
     caprini:"Caprini JA. Dis Mon 2005;51(2-3):70–8.",
-    ldl_friedewald:"Friedewald WT, et al. Clin Chem 1972;18(6):499–502.",
     non_hdl:"Standard lipidology reference (total − HDL cholesterol).",
-    blood_volume:"Standard reference (weight-based blood volume estimation).",
     femg:"Standard nephrology reference (fractional excretion of magnesium).",
     gad2:"Kroenke K, et al. Ann Intern Med 2007;146(5):317–25 (GAD-2).",
     fagerstrom:"Heatherton TF, et al. Br J Addict 1991;86(9):1119–27 (FTND).",
@@ -7915,7 +7897,7 @@
     tbw_watson:"Watson PE, et al. Am J Clin Nutr 1980;33(1):27–39 (total body water).",
     nitrogen_balance:"Standard clinical-nutrition reference (protein intake ÷ 6.25 − (UUN + 4)).",
     pcl5:"Blevins CA, et al. J Trauma Stress 2015;28(6):489–98 (PCL-5); US National Center for PTSD.",
-    allowable_blood_loss:"Gross JB. Anesthesiology 1983;58(3):277–80 (allowable blood loss).",
+    allowable_blood_loss:"Gross JB. Anesthesiology 1983;58(3):277-80; Morgan & Mikhail's Clinical Anesthesiology, 7th ed & Litman RS, Basics of Pediatric Anesthesia, 3rd ed (EBV mL/kg).",
     sokolow_lyon:"Sokolow M, Lyon TP. Am Heart J 1949;37(2):161–86.",
     pesi:"Aujesky D, et al. Am J Respir Crit Care Med 2005;172(8):1041–6 (PESI).",
     gold_group:"Global Initiative for Chronic Obstructive Lung Disease (GOLD) 2023 report.",
@@ -7951,7 +7933,7 @@
     mipi:"Hoster E, et al. Blood 2008;111(2):558–65 (MIPI).",
     iron_ingestion:"Standard toxicology reference (elemental iron dose thresholds).",
     mmse:"Folstein MF, et al. J Psychiatr Res 1975;12(3):189–98 (MMSE; © PAR Inc.).",
-    insulin_rules:"ADA Standards of Care (insulin initiation ~0.2–0.5 U/kg/day, 50/50 basal–bolus); 500/450 carbohydrate rule and 1800/1500 correction rule — analogue vs regular human insulin. DKA/HHS: fixed-rate IV infusion 0.1 U/kg/h (JBDS/ADA), not these rules.",
+    insulin_rules:"ADA Standards of Care (insulin initiation ~0.2–0.5 U/kg/day, 50/50 basal–bolus); 500/450 carbohydrate rule and 1800/1500 correction rule: analogue vs regular human insulin. DKA/HHS: fixed-rate IV infusion 0.1 U/kg/h (JBDS/ADA), not these rules.",
     romhilt_estes:"Romhilt DW, Estes EH. Am Heart J 1968;75(6):752–8.",
     dapt:"Yeh RW, et al. JAMA 2016;315(16):1735–49 (DAPT score).",
     mehran:"Mehran R, et al. J Am Coll Cardiol 2004;44(7):1393–9 (contrast nephropathy).",
@@ -8079,7 +8061,7 @@
     mme:"CDC Guideline for Prescribing Opioids for Chronic Pain. CDC 2016, updated 2022. MME conversion table.",
     saag:"Runyon BA et al. Ann Intern Med 1992;117(3):215-220.",
     ttkg:"Standard physiology definition of transtubular potassium gradient; no single defining paper exists.",
-    ebv:"Standard per-kilogram blood volume estimates (adult male 75, adult female 65, child 70, infant 80, term neonate 85, preterm 95 mL/kg), as used in anaesthesia texts.",
+    ebv:"Butterworth JF, Mackey DC, Wasnick JD. Morgan and Mikhail's Clinical Anesthesiology, 7th ed (adult male 75, adult female 65, infant 80 mL/kg); Litman RS. Basics of Pediatric Anesthesia, 3rd ed (child >1 y 70, term neonate 85, preterm neonate 95 mL/kg).",
     cows:"Wesson DR, Ling W. J Psychoactive Drugs 2003;35(2):253-259.",
     gahs:"Forrest EH et al. Gut 2005;54(8):1174-1179.",
     das28:"Prevoo ML et al. Arthritis Rheum 1995;38(1):92-99.",
@@ -8151,10 +8133,25 @@
   var _resultCb = null, _resultCbId = null, _suppressCb = false;   // opener write-back: fired on an explicit Calculate (see open()/run())
 
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-  function byId(id){ for(var i=0;i<CALCS.length;i++) if(CALCS[i].id===id) return CALCS[i]; return null; }
+  var ID_ALIAS = { blood_volume: "ebv", ldl_friedewald: "ldl" };
+  function resolveCalcId(id){ return ID_ALIAS[id] || id; }
+  function dedupeIds(arr){
+    var out=[], seen={};
+    for(var i=0;i<arr.length;i++){ var cid=resolveCalcId(arr[i]); if(cid && !seen[cid]){ seen[cid]=1; out.push(cid); } }
+    return out;
+  }
+  function normalizeCalcInputs(canonId, inputs){
+    var out={};
+    if(inputs && typeof inputs==="object"){
+      for(var k in inputs) if(Object.prototype.hasOwnProperty.call(inputs, k)) out[k]=inputs[k];
+    }
+    if(canonId==="ebv" && out.grp==null && out.group!=null) out.grp=out.group;
+    return out;
+  }
+  function byId(id){ var cid=resolveCalcId(id); for(var i=0;i<CALCS.length;i++) if(CALCS[i].id===cid) return CALCS[i]; return null; }
   function calcV2On(){ try{ return localStorage.getItem("smd_calc_v2")!=="0"; }catch(e){ return true; } }
-  function calcRecent(){ try{ var a=JSON.parse(localStorage.getItem("smd_calc_recent")||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
-  function pushRecent(id){ try{ var a=calcRecent().filter(function(x){return x!==id;}); a.unshift(id); localStorage.setItem("smd_calc_recent", JSON.stringify(a.slice(0,8))); }catch(e){} }
+  function calcRecent(){ try{ var a=JSON.parse(localStorage.getItem("smd_calc_recent")||"[]"); return Array.isArray(a)?dedupeIds(a):[]; }catch(e){ return []; } }
+  function pushRecent(id){ id=resolveCalcId(id); try{ var a=calcRecent().filter(function(x){return x!==id;}); a.unshift(id); localStorage.setItem("smd_calc_recent", JSON.stringify(a.slice(0,8))); }catch(e){} }
   function cleanLabel(label, unit){
     var s=String(label||"");
     if(unit){
@@ -8310,9 +8307,10 @@
 
   // Apple Watch favourites: which calculators to relay to the wrist. Stored as a
   // localStorage id list; toggling triggers an immediate watch re-sync (native only).
-  function watchFavs(){ try{ var a=JSON.parse(localStorage.getItem("smd_watch_calc_favs")||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
-  function isWatchFav(id){ return watchFavs().indexOf(id)>=0; }
+  function watchFavs(){ try{ var a=JSON.parse(localStorage.getItem("smd_watch_calc_favs")||"[]"); return Array.isArray(a)?dedupeIds(a):[]; }catch(e){ return []; } }
+  function isWatchFav(id){ return watchFavs().indexOf(resolveCalcId(id))>=0; }
   function toggleWatchFav(id){
+    id=resolveCalcId(id);
     var a=watchFavs(), i=a.indexOf(id);
     if(i>=0) a.splice(i,1); else a.push(id);
     try{ localStorage.setItem("smd_watch_calc_favs", JSON.stringify(a)); }catch(e){}
@@ -8652,6 +8650,7 @@
   }
   function openCalcView(id){
     var c=byId(id); if(!c) return;
+    id=c.id;
     pushRecent(id); openId=id;
     var view=root.querySelector("#mcCalcView");
     view.hidden=false;
@@ -8838,7 +8837,7 @@
   function afNoteRows(r){
     var h="";
     if(r.filled.length) h+='<div class="mc-af-ok">'+r.filled.map(function(x){ return mcIco("check")+' '+esc(x.label)+': <b>'+esc(x.val)+'</b>'+(x.units?" "+esc(x.units):"")+' <span>'+esc(x.src)+'</span>'; }).join("")+'</div>';
-    if(r.missing.length) h+='<div class="mc-af-miss">Not found — enter manually: '+r.missing.map(esc).join(", ")+'</div>';
+    if(r.missing.length) h+='<div class="mc-af-miss">Not found, enter manually: '+r.missing.map(esc).join(", ")+'</div>';
     if(!r.filled.length && !r.missing.length) h+='<div class="mc-af-miss">No matching lab values found for this patient.</div>';
     return h;
   }
@@ -8866,8 +8865,8 @@
         var ageP=parseInt(p.dob,10);
         var demo={ age:(!isNaN(ageP)&&ageP>0&&ageP<130)?ageP:null, sex:p.gender, src:"Ward Sync" };
         var r=fillFields(c, extractAnalytes(rows), photo(), demo); run();
-        body.innerHTML='<div class="mc-af-note"><div class="mc-af-note-h">'+mcIco("cloud")+' '+esc(p.patientFirstName||p.patientId)+' · Ward Sync</div>'+afNoteRows(r)+'<div class="mc-af-verify">'+mcIco("warn")+' Auto-filled from the hospital record — verify each value before relying on the result.</div></div>';
-      }).catch(function(){ body.innerHTML='<div class="mc-af-msg">Couldn’t fetch labs — check the Ward Sync connection and try again.</div>'; });
+        body.innerHTML='<div class="mc-af-note"><div class="mc-af-note-h">'+mcIco("cloud")+' '+esc(p.patientFirstName||p.patientId)+' · Ward Sync</div>'+afNoteRows(r)+'<div class="mc-af-verify">'+mcIco("warn")+' Auto-filled from the hospital record: verify each value before relying on the result.</div></div>';
+      }).catch(function(){ body.innerHTML='<div class="mc-af-msg">Couldn’t fetch labs: check the Ward Sync connection and try again.</div>'; });
     }
     function renderPicker(){
       var connected = window.GHIS && GHIS.isConnected && GHIS.isConnected();
@@ -8877,7 +8876,7 @@
         wirePhotoBtn(); return;
       }
       var pts = (GHIS.getPatients && GHIS.getPatients()) || [];
-      body.innerHTML='<input class="mc-af-search" id="mcAFq_'+c.id+'" placeholder="Select patient — name or ID…" autocomplete="off"><div class="mc-af-list" id="mcAFlist_'+c.id+'"></div>'+photoBtnHTML();
+      body.innerHTML='<input class="mc-af-search" id="mcAFq_'+c.id+'" placeholder="Select patient: name or ID…" autocomplete="off"><div class="mc-af-list" id="mcAFlist_'+c.id+'"></div>'+photoBtnHTML();
       var q=document.getElementById("mcAFq_"+c.id);
       q.addEventListener("keydown", function(e){ e.stopPropagation(); });
       q.addEventListener("input", function(){ list(q.value); });
@@ -8886,7 +8885,7 @@
         term=(term||"").toLowerCase().trim();
         var f=pts.filter(function(p){ return !term || String(p.patientFirstName||"").toLowerCase().indexOf(term)>=0 || String(p.patientId||"").toLowerCase().indexOf(term)>=0; }).slice(0,40);
         var lst=document.getElementById("mcAFlist_"+c.id);
-        if(!f.length){ lst.innerHTML='<div class="mc-af-empty">No patients — refresh Ward Sync.</div>'; return; }
+        if(!f.length){ lst.innerHTML='<div class="mc-af-empty">No patients: refresh Ward Sync.</div>'; return; }
         lst.innerHTML=f.map(function(p){ return '<button class="mc-af-pt" data-i="'+pts.indexOf(p)+'"><b>'+esc(p.patientFirstName||"—")+'</b><span>· '+esc(p.patientId||"")+(p.deptDescription?" · "+esc(p.deptDescription):"")+'</span></button>'; }).join("");
         lst.querySelectorAll(".mc-af-pt").forEach(function(b){ b.addEventListener("click", function(){ pick(pts[+b.getAttribute("data-i")]); }); });
       }
@@ -9042,11 +9041,21 @@
     var det=card.querySelector(".mc-score-detail");
     if(miss>0){
       main.innerHTML='<span class="mc-score-todo">Answer '+miss+' more</span>';
-      det.innerHTML="";
-      card.classList.remove("mc-score-done");
+      det.innerHTML=""; det.hidden=true;
+      card.classList.remove("mc-score-done","mc-band-hi","mc-band-lo","mc-score-open","mc-score-is-err");
+      var bar0=document.getElementById("mcScoreBar_"+c.id); if(bar0) bar0.setAttribute("aria-expanded","false");
       return;
     }
-    if(!out||out.err){ main.innerHTML='<span class="mc-score-todo">Answer '+Math.max(miss,1)+' more</span>'; det.innerHTML=""; return; }
+    if(!out||out.err){
+      var errTxt=(out&&out.err)?String(out.err):"Enter valid values.";
+      main.innerHTML='<span class="mc-score-err">'+esc(errTxt)+'</span>';
+      det.innerHTML=""; det.hidden=true;
+      card.classList.remove("mc-score-done","mc-band-hi","mc-band-lo","mc-score-open");
+      card.classList.add("mc-score-is-err");
+      var bar1=document.getElementById("mcScoreBar_"+c.id); if(bar1) bar1.setAttribute("aria-expanded","false");
+      return;
+    }
+    card.classList.remove("mc-score-is-err");
     if(out.html){ main.innerHTML='<div class="mc-score-html">'+out.html+'</div>'; det.innerHTML=""; card.classList.add("mc-score-done"); return; }
     try { if (window.SMD_KU) SMD_KU.emit("calc", c.id); } catch(e){}
     var sc=scaleFor(c, out);
@@ -9077,7 +9086,7 @@
     var cp=document.getElementById("mcCopy_"+c.id);
     if(cp) cp.addEventListener("click", function(){
       var txt=c.title+": "+out.v+(out.u?" "+out.u:"")+". "+stripTags(out.i||"");
-      try{ if(navigator.clipboard) navigator.clipboard.writeText(txt); }catch(e){}
+      try{ if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ try{ window.SMD_HAPTICS && SMD_HAPTICS.success(); }catch(e0){} }, function(){}); }catch(e){}
       var cpl=cp.querySelector("span"); if(cpl){ cpl.textContent="Copied"; setTimeout(function(){ cpl.textContent="Copy result"; }, 1200); }
     });
   }
@@ -9127,6 +9136,7 @@
   }
   function renderPanelV2(id){
     var c=byId(id); if(!c) return;
+    id=c.id;
     var view=root.querySelector("#mcCalcView"); if(!view) return;
     loadHow(function(){});
     var favOn=isWatchFav(id);
@@ -9206,6 +9216,7 @@
     });
     var bar=document.getElementById("mcScoreBar_"+id), det=view.querySelector(".mc-score-detail");
     bar.addEventListener("click", function(){
+      if(!det.innerHTML) return;
       var open=det.hidden;
       det.hidden=!open; bar.setAttribute("aria-expanded", open?"true":"false");
       view.querySelector(".mc-score").classList.toggle("mc-score-open", open);
@@ -9233,6 +9244,7 @@
   }
   function renderPanel(id){
     var c=byId(id); if(!c) return;
+    id=c.id;
     if(calcV2On()){ renderPanelV2(id); return; }
     var el=document.getElementById("mcPanel_"+id); if(!el) return;
     var hasLab=calcHasLab(c);
@@ -9245,7 +9257,7 @@
       (c.ref?'<div class="mc-ref">'+mcIco("book")+' <b>Reference:</b> '+esc(c.ref)+'</div>':"")+
       (c.srcHtml||"");
     function run(fromBtn){
-      var out; try { out=c.compute(readValues(c)); } catch(e){ out={err:"Could not compute — check the inputs."}; }
+      var out; try { out=c.compute(readValues(c)); } catch(e){ out={err:"Could not compute: check the inputs."}; }
       var res=document.getElementById("mcRes_"+id);
       if(!out){ res.innerHTML=""; return; }
       if(out.err){ res.innerHTML='<div class="mc-res-err">'+esc(out.err)+'</div>'; return; }
@@ -9269,6 +9281,7 @@
 
   /* ---- open/close + public API ---- */
   function openList(cat){
+    try { if (window.SMD_FRONT && window.SMD_FRONT.want) window.SMD_FRONT.want("mcOverlay"); } catch (e) {}   // already open under another module
     ensureRoot();
     root.classList.toggle("mc-v2", calcV2On());
     activeCat = (cat && CAT_ORDER.indexOf(cat)>=0) ? cat : "";
@@ -9286,6 +9299,8 @@
   // (exact string), number->number. Unknown/blank/NaN values are skipped.
   function applyPrefill(id, prefill){
     var c=byId(id); if(!c || !prefill || typeof prefill!=="object") return;
+    id=c.id;
+    prefill=normalizeCalcInputs(id, prefill);
     c.inputs.forEach(function(f){
       if(!Object.prototype.hasOwnProperty.call(prefill, f.id)) return;
       var val=prefill[f.id];
@@ -9302,9 +9317,11 @@
   // open(id, prefill, onResult): onResult(scoreId, out) is called when the user hits Calculate, so
   // an opener (e.g. the ICU dashboard) can store the computed result back on the patient.
   function open(id, prefill, onResult){
+    var c=byId(id);
+    id=c?c.id:resolveCalcId(id);
     _resultCb = (typeof onResult === "function") ? onResult : null; _resultCbId = _resultCb ? id : null;
     openList();
-    var c=byId(id); if(!c) return;
+    if(!c) return;
     if(calcV2On()){
       activeCat=""; renderCats();
       openCalcView(id);
@@ -9427,223 +9444,226 @@
   function v2CSS(){
     var Q="html body #mcOverlay#mcOverlay#mcOverlay.mc-v2";
     return [
-      Q+" .mc-top{background:var(--paper,#f6f7f5);border-bottom:none;padding-bottom:2px}",
+      Q+" .mc-top{background:var(--a-bg,#F0F8FF);border-bottom:none;padding-bottom:2px}",
       Q+" .mc-title{font-size:28px;font-weight:800;text-align:left;letter-spacing:-.02em}",
-      Q+" .mc-title .mc-count{font-size:13px;background:none;color:var(--slate-soft,#5a7184);padding:0;font-weight:600}",
-      Q+" .mc-back{border:none;color:var(--teal,#0e6e63);font-size:15px;height:44px}",
+      Q+" .mc-title .mc-count{font-size:13px;background:none;color:var(--a-mut,#52627D);padding:0;font-weight:600}",
+      Q+" .mc-back{border:none;color:var(--a-acc,#191970);font-size:15px;height:44px}",
       Q+" .mc-pin{transition:transform .2s ease,opacity .2s ease}",
       Q+" .mc-pin.mc-pin-hide{transform:translateY(-8px);opacity:0;pointer-events:none;height:0;overflow:hidden;padding:0;border:none}",
-      Q+" .mc-search{background:var(--line,#e5ebee);border:none;border-radius:10px;height:38px}",
+      Q+" .mc-search{background:var(--a-field,#E4EEF8);border:none;border-radius:10px;height:38px}",
       Q+" .mc-cats .mc-cat{border-radius:14px;min-height:28px;padding:4px 11px;font-size:12.5px;box-shadow:none!important}",
-      Q+" .mc-grp-h{text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:var(--slate-soft,#5a7184);margin:16px 4px 6px}",
-      Q+" .mc-grid.mc-group{background:var(--panel,#fff);border:1px solid var(--line,#e3eaee);border-radius:12px;overflow:hidden;display:block}",
-      Q+" .mc-row{display:flex;align-items:center;min-height:56px;border:none;border-bottom:1px solid var(--line,#e3eaee);border-radius:0;box-shadow:none!important;background:var(--panel,#fff);content-visibility:auto}",
+      Q+" .mc-grp-h{text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:var(--a-mut,#52627D);margin:16px 4px 6px}",
+      Q+" .mc-grid.mc-group{background:var(--a-card,#FFFFFF);border:1px solid var(--a-line,#DCE6F2);border-radius:12px;overflow:hidden;display:block}",
+      Q+" .mc-row{display:flex;align-items:center;min-height:56px;border:none;border-bottom:1px solid var(--a-line,#DCE6F2);border-radius:0;box-shadow:none!important;background:var(--a-card,#FFFFFF);content-visibility:auto}",
       Q+" .mc-row:last-child{border-bottom:none}",
       Q+" .mc-row-main{flex:1;display:flex;align-items:center;gap:11px;padding:8px 4px 8px 12px;text-align:left;background:none;border:none;min-height:56px;cursor:pointer}",
-      Q+" .mc-row-main:active{background:var(--paper,#f6f7f5)}",
-      Q+" .mc-ic{width:26px;height:26px;border-radius:7px;background:var(--teal-soft,#e3f1ee);color:var(--teal,#0e6e63);display:grid;place-items:center;flex:0 0 auto}",
+      Q+" .mc-row-main:active{background:var(--a-soft,#E8EEFA)}",
+      Q+" .mc-ic{width:26px;height:26px;border-radius:7px;background:var(--a-soft,#E8EEFA);color:var(--a-acc,#191970);display:grid;place-items:center;flex:0 0 auto}",
       Q+" .mc-ic svg{width:15px;height:15px}",
       Q+" .mc-card-t{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       Q+" .mc-card-d{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}",
-      Q+" .mc-card-d mark,"+Q+" .mc-card-t mark{background:var(--teal-soft,#e3f1ee);color:inherit;padding:0 1px;border-radius:2px}",
+      Q+" .mc-card-d mark,"+Q+" .mc-card-t mark{background:var(--a-soft,#E8EEFA);color:var(--a-acc,#191970);padding:0 2px;border-radius:3px}",
       Q+" .mc-row .mc-star{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:#d69e2e;cursor:pointer;flex:0 0 auto}",
-      Q+" .mc-row .mc-chev{position:static;width:22px;height:44px;display:flex;align-items:center;justify-content:center;color:#b8c3ca;margin:0}",
-      Q+" .mc-empty-t{font-size:15px;font-weight:700;color:var(--ink,#14202b);margin-bottom:4px}",
-      Q+" .mc-calcview{position:absolute;inset:0;background:var(--paper,#f6f7f5);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:120px;z-index:4}",
+      Q+" .mc-row .mc-chev{position:static;width:22px;height:44px;display:flex;align-items:center;justify-content:center;color:#7E91B0;margin:0}",
+      Q+" .mc-empty-t{font-size:15px;font-weight:700;color:var(--a-ink,#0F1B33);margin-bottom:4px}",
+      Q+" .mc-calcview{position:absolute;inset:0;background:var(--a-bg,#F0F8FF);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:120px;z-index:4}",
       Q+" .mc-calcview.mc-push{animation:mcPush .22s ease}",
       "@keyframes mcPush{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}",
       "@media(prefers-reduced-motion:reduce){"+Q+" .mc-calcview.mc-push{animation:none}"+Q+" .mc-pin{transition:none}}",
       Q+" .mc-cv-head{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 8px 0}",
-      Q+" .mc-cv-back{background:none;border:none;color:var(--teal,#0e6e63);font:600 15px var(--sans,system-ui);min-height:44px;cursor:pointer}",
-      Q+" .mc-cv-star{width:44px;height:44px;background:none;border:none;color:#b6bcc4;cursor:pointer;display:flex;align-items:center;justify-content:center}",
+      Q+" .mc-cv-back{background:none;border:none;color:var(--a-acc,#191970);font:600 15px var(--sans,system-ui);min-height:44px;cursor:pointer}",
+      Q+" .mc-cv-star{width:44px;height:44px;background:none;border:none;color:var(--a-mut,#52627D);cursor:pointer;display:flex;align-items:center;justify-content:center}",
       Q+" .mc-cv-star.on{color:#d69e2e}",
       Q+" .mc-cv-title{padding:2px 16px 0}",
-      Q+" .mc-cv-title h2{margin:0;font:800 21px var(--sans,system-ui);letter-spacing:-.01em;color:var(--ink,#14202b)}",
-      Q+" .mc-cv-title p{margin:4px 0 0;font:500 13px var(--sans,system-ui);color:var(--slate-soft,#5a7184);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      Q+" .mc-cv-title h2{margin:0;font:800 21px var(--sans,system-ui);letter-spacing:-.01em;color:var(--a-ink,#0F1B33)}",
+      Q+" .mc-cv-title p{margin:4px 0 0;font:500 13px var(--sans,system-ui);color:var(--a-mut,#52627D);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       Q+" .mc-action-row{display:flex;gap:8px;padding:12px 16px 0}",
-      Q+" .mc-act-btn{flex:1;min-height:44px;border:1px solid var(--line,#e3eaee);background:var(--panel,#fff);border-radius:10px;font:700 13px var(--sans,system-ui);color:var(--teal,#0e6e63);cursor:pointer}",
-      Q+" .mc-act-btn:active{background:var(--teal-soft,#e3f1ee)}",
+      Q+" .mc-act-btn{flex:1;min-height:44px;border:1px solid var(--a-line,#DCE6F2);background:var(--a-card,#FFFFFF);border-radius:10px;font:700 13px var(--sans,system-ui);color:var(--a-acc,#191970);cursor:pointer}",
+      Q+" .mc-act-btn:active{background:var(--a-soft,#E8EEFA)}",
       Q+" #mcCalcView [id^=mcAFnote_]:not(:empty){padding:8px 16px 0}",
-      Q+" .mc-form{margin:12px 16px 0;background:var(--panel,#fff);border:1px solid var(--line,#e3eaee);border-radius:12px;overflow:hidden}",
-      Q+" .mc-frow{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-bottom:1px solid var(--line,#e3eaee);flex-wrap:wrap}",
-      Q+" .mc-ipssr-field{padding:12px 14px;border-bottom:1px solid var(--a-line,var(--line,#e3eaee))}",
-      Q+" .mc-frow+.mc-ipssr-field{border-top:1px solid var(--a-line,var(--line,#e3eaee))}",
+      Q+" .mc-form{margin:12px 16px 0;background:var(--a-card,#FFFFFF);border:1px solid var(--a-line,#DCE6F2);border-radius:12px;overflow:hidden}",
+      Q+" .mc-frow{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-bottom:1px solid var(--a-line,#DCE6F2);flex-wrap:wrap}",
+      Q+" .mc-ipssr-field{padding:12px 14px;border-bottom:1px solid var(--a-line,#DCE6F2)}",
+      Q+" .mc-frow+.mc-ipssr-field{border-top:1px solid var(--a-line,#DCE6F2)}",
       Q+" .mc-ipssr-field:last-child{border-bottom:none}",
-      Q+" .mc-ipssr-label{font:600 15px/1.3 var(--a-font,var(--sans,system-ui));color:var(--a-ink,var(--ink,#14202b));margin:0 0 10px}",
-      Q+" .mc-ipssr-options{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--a-line,var(--line,#d8dfdc));border-radius:11px;overflow:hidden;background:var(--a-card,var(--panel,#fff))}",
-      Q+" .mc-ipssr-option{display:flex;align-items:flex-start;gap:12px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--a-line,var(--line,#d8dfdc));background:transparent;color:var(--a-ink,var(--ink,#27333a));text-align:left;cursor:pointer;font:500 13.5px/1.45 var(--a-font,var(--sans,system-ui));min-height:44px}",
+      Q+" .mc-ipssr-label{font:600 15px/1.3 var(--a-font,var(--sans,system-ui));color:var(--a-ink,#0F1B33);margin:0 0 10px}",
+      Q+" .mc-ipssr-options{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--a-line,#DCE6F2);border-radius:11px;overflow:hidden;background:var(--a-card,#FFFFFF)}",
+      Q+" .mc-ipssr-option{display:flex;align-items:flex-start;gap:12px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--a-line,#DCE6F2);background:transparent;color:var(--a-ink,#0F1B33);text-align:left;cursor:pointer;font:500 13.5px/1.45 var(--a-font,var(--sans,system-ui));min-height:44px}",
       Q+" .mc-ipssr-option:last-child{border-bottom:0}",
-      Q+" .mc-ipssr-option:active{background:var(--a-soft,var(--teal-soft,#e5f2ee))}",
-      Q+" .mc-ipssr-option.on{background:#0F766E;color:#fff}",
+      Q+" .mc-ipssr-option:active{background:var(--a-soft,#E8EEFA)}",
+      Q+" .mc-ipssr-option.on{background:var(--a-acc,#191970);color:var(--a-on-acc,#FFFFFF)}",
       Q+" .mc-ipssr-criterion{flex:1;min-width:0}",
-      Q+" .mc-ipssr-points{flex:0 0 34px;text-align:right;white-space:nowrap;color:var(--slate-soft,#78817f);font:800 15px var(--sans,system-ui);font-variant-numeric:tabular-nums}",
-      Q+" .mc-ipssr-option.on .mc-ipssr-points{color:rgba(255,255,255,.78)}",
+      Q+" .mc-ipssr-points{flex:0 0 34px;text-align:right;white-space:nowrap;color:var(--a-mut,#52627D);font:800 15px var(--sans,system-ui);font-variant-numeric:tabular-nums}",
+      Q+" .mc-ipssr-option.on .mc-ipssr-points{color:var(--a-on-acc,#FFFFFF);opacity:.82}",
       Q+" .mc-ipssr-field .mc-seg-select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}",
       Q+" .mc-frow:last-child{border-bottom:none}",
-      Q+" .mc-flbl{flex:1;min-width:120px;font:600 14px var(--sans,system-ui);color:var(--ink,#14202b)}",
+      Q+" .mc-flbl{flex:1;min-width:120px;font:600 14px var(--sans,system-ui);color:var(--a-ink,#0F1B33)}",
       Q+" .mc-fval{display:flex;align-items:center;gap:6px}",
-      Q+" .mc-numwrap{background:var(--paper,#f6f7f5);border:1px solid var(--line,#e3eaee);border-radius:8px;padding:0 8px}",
-      Q+" .mc-num{border:none;background:none;text-align:right;font:700 15px var(--sans,system-ui);font-variant-numeric:tabular-nums;width:84px;padding:8px 0;color:var(--ink,#14202b)}",
+      Q+" .mc-numwrap{background:var(--a-field,#E4EEF8);border:1px solid var(--a-line,#DCE6F2);border-radius:8px;padding:0 8px}",
+      Q+" .mc-num{border:none;background:none;text-align:right;font:700 15px var(--sans,system-ui);font-variant-numeric:tabular-nums;width:84px;padding:8px 0;color:var(--a-ink,#0F1B33)}",
       Q+" .mc-num:focus{outline:none}",
-      Q+" .mc-numwrap:focus-within{border-color:var(--teal,#0e6e63);outline:2px solid var(--teal,#0e6e63);outline-offset:1px}",
-      Q+" .mc-suffix{font:500 12px var(--sans,system-ui);color:var(--slate-soft,#5a7184)}",
-      Q+" .mc-select{border:1px solid var(--line,#e3eaee);border-radius:8px;padding:8px;font:600 14px var(--sans,system-ui);background:var(--paper,#f6f7f5);color:var(--ink,#14202b);max-width:190px}",
-      Q+" .mc-seg{display:flex;background:var(--line,#e8edf0);border-radius:8px;padding:2px}",
-      Q+" .mc-seg-btn{border:none;background:none;padding:7px 12px;border-radius:6px;font:600 12.5px var(--sans,system-ui);color:var(--slate,#2d4356);cursor:pointer;min-height:32px}",
-      Q+" .mc-seg-btn.on{background:var(--panel,#fff);color:var(--ink,#14202b);box-shadow:0 1px 2px rgba(0,0,0,.12)}",
+      Q+" .mc-numwrap:focus-within{border-color:color-mix(in srgb,var(--a-ink,#0F1B33) 32%,var(--a-line,#DCE6F2));outline:none}",
+      Q+" .mc-suffix{font:500 12px var(--sans,system-ui);color:var(--a-mut,#52627D)}",
+      Q+" .mc-select{border:1px solid var(--a-line,#DCE6F2);border-radius:8px;padding:8px;font:600 14px var(--sans,system-ui);background:var(--a-seg,#E4EEF8);color:var(--a-ink,#0F1B33);max-width:190px}",
+      Q+" .mc-seg{display:flex;background:var(--a-seg,#E4EEF8);border-radius:8px;padding:2px}",
+      Q+" .mc-seg-btn{border:none;background:none;padding:7px 12px;border-radius:6px;font:600 12.5px var(--sans,system-ui);color:var(--a-mut,#52627D);cursor:pointer;min-height:32px}",
+      Q+" .mc-seg-btn.on{background:var(--a-acc,#191970);color:var(--a-on-acc,#FFFFFF)}",
       Q+" .mc-seg-select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}",
-      Q+" .mc-switch{width:46px;height:28px;border-radius:14px;background:#dce3e7;border:none;position:relative;cursor:pointer;flex:0 0 auto;padding:0}",
-      Q+" .mc-switch span{position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:2px;left:2px;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .18s ease}",
-      Q+" .mc-switch.on{background:var(--teal,#0e6e63)}",
+      Q+" .mc-switch{width:46px;height:28px;border-radius:14px;background:var(--a-sw-off,#CFDCEB);border:none;position:relative;cursor:pointer;flex:0 0 auto;padding:0}",
+      Q+" .mc-switch span{position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:2px;left:2px;box-shadow:0 1px 2px rgba(15,27,51,.18);transition:left .18s ease}",
+      Q+" .mc-switch.on{background:var(--a-acc,#191970)}",
       Q+" .mc-switch.on span{left:20px}",
       Q+" .mc-check-hidden{position:absolute;width:1px;height:1px;opacity:0}",
-      Q+" .mc-src{font:500 11px var(--sans,system-ui);color:var(--slate-soft,#5a7184);width:100%}",
+      Q+" .mc-src{font:500 11px var(--sans,system-ui);color:var(--a-mut,#52627D);width:100%}",
       Q+" .mc-src:empty{display:none}",
       Q+" .mc-panel{border-top:none;padding:0 0 8px}",
       Q+" .mc-panel .mc-af{margin:12px 16px 0}",
       Q+" .mc-calc-btn{margin:12px 16px 0;width:calc(100% - 32px)}",
-      Q+" .mc-reset-btn{display:block;margin:10px auto 0;background:none;border:none;color:var(--slate-soft,#5a7184);font:600 13px var(--sans,system-ui);min-height:44px;cursor:pointer;text-decoration:underline}",
-      Q+" .mc-score{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--panel,#fff);border:1px solid var(--line,#e3eaee);border-radius:16px;z-index:5;max-height:70vh;overflow:hidden}",
-      "body.dark "+Q+" .mc-score,body.v3-dark "+Q+" .mc-score{background:#0d1d23;border-color:#17303a}",
-      Q+" .mc-score-bar{width:100%;background:none;border:none;text-align:left;padding:10px 14px;cursor:pointer;color:var(--ink,#14202b);font:inherit}",
-      Q+" .mc-score-grab{display:block;width:34px;height:4px;border-radius:2px;background:var(--line,#d5dde2);margin:0 auto 8px}",
-      Q+" .mc-score-todo{font:700 15px var(--sans,system-ui);color:var(--slate,#2d4356)}",
+      Q+" .mc-reset-btn{display:block;margin:10px auto 0;background:none;border:none;color:var(--a-mut,#52627D);font:600 13px var(--sans,system-ui);min-height:44px;cursor:pointer;text-decoration:underline}",
+      Q+" .mc-score{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--a-card,#FFFFFF);border:1px solid var(--a-line,#DCE6F2);border-radius:16px;z-index:5;max-height:70vh;overflow:hidden}",
+      Q+" .mc-score-bar{width:100%;background:none;border:none;text-align:left;padding:10px 14px;cursor:pointer;color:var(--a-ink,#0F1B33);font:inherit}",
+      Q+" .mc-score-grab{display:block;width:34px;height:4px;border-radius:2px;background:var(--a-line,#DCE6F2);margin:0 auto 8px}",
+      Q+" .mc-score-todo{font:700 15px var(--sans,system-ui);color:var(--a-mut,#52627D)}",
       Q+" .mc-score-top{display:flex;align-items:baseline;justify-content:space-between}",
-      Q+" .mc-score-lbl{font:700 11px var(--sans,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--slate-soft,#5a7184)}",
+      Q+" .mc-score-lbl{font:700 11px var(--sans,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--a-mut,#52627D)}",
       Q+" .mc-score-num{font:800 30px var(--sans,system-ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em}",
-      Q+" .mc-score-num small{font-size:13px;color:var(--slate-soft,#5a7184);font-weight:600}",
-      Q+" .mc-scale{position:relative;height:8px;border-radius:4px;margin:10px 0 4px;background:var(--line,#e3eaee);overflow:hidden}",
-      Q+" .mc-scale-lo{position:absolute;left:0;top:0;bottom:0;background:var(--teal,#0e6e63)}",
-      Q+" .mc-scale-hi{position:absolute;top:0;bottom:0;background:var(--red,#ab1c2c)}",
-      Q+" .mc-scale-mark{position:absolute;top:-2px;width:3px;height:12px;background:var(--ink,#14202b);border-radius:2px;transform:translateX(-1px)}",
-      Q+" .mc-scale-lab{display:flex;justify-content:space-between;font:600 11px var(--mono,monospace);color:var(--slate-soft,#5a7184)}",
-      Q+" .mc-score-verdict{font:500 12.5px var(--sans,system-ui);color:var(--slate,#2d4356);margin-top:6px;line-height:1.45}",
+      Q+" .mc-score-num small{font-size:13px;color:var(--a-mut,#52627D);font-weight:600}",
+      Q+" .mc-scale{position:relative;height:8px;border-radius:4px;margin:10px 0 4px;background:var(--a-line,#DCE6F2);overflow:hidden}",
+      Q+" .mc-scale-lo{position:absolute;left:0;top:0;bottom:0;background:var(--a-lo,#157347)}",
+      Q+" .mc-scale-hi{position:absolute;top:0;bottom:0;background:var(--a-hi,#B4231C)}",
+      Q+" .mc-scale-mark{position:absolute;top:-2px;width:3px;height:12px;background:var(--a-ink,#0F1B33);border-radius:2px;transform:translateX(-1px)}",
+      Q+" .mc-scale-lab{display:flex;justify-content:space-between;font:600 11px var(--mono,monospace);color:var(--a-mut,#52627D)}",
+      Q+" .mc-score-verdict{font:500 12.5px var(--sans,system-ui);color:var(--a-ink,#0F1B33);margin-top:6px;line-height:1.45}",
       Q+" .mc-score-detail{padding:0 14px 14px;max-height:46vh;overflow-y:auto}",
-      Q+" .mc-score-interp{font:500 13px var(--sans,system-ui);line-height:1.55;color:var(--ink,#14202b)}",
-      Q+" .mc-bd{margin-top:10px;border-top:1px solid var(--line,#e3eaee)}",
-      Q+" .mc-bd-row{display:grid;grid-template-columns:1fr auto 44px;gap:10px;padding:7px 0;border-bottom:1px solid var(--line,#e3eaee);font:500 13px var(--sans,system-ui)}",
+      Q+" .mc-score-interp{font:500 13px var(--sans,system-ui);line-height:1.55;color:var(--a-ink,#0F1B33)}",
+      Q+" .mc-bd{margin-top:10px;border-top:1px solid var(--a-line,#DCE6F2)}",
+      Q+" .mc-bd-row{display:grid;grid-template-columns:1fr auto 44px;gap:10px;padding:7px 0;border-bottom:1px solid var(--a-line,#DCE6F2);font:500 13px var(--sans,system-ui)}",
       Q+" .mc-bd-val{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}",
-      Q+" .mc-bd-pt{font-weight:700;text-align:right;color:var(--slate-soft,#5a7184)}",
-      Q+" .mc-copy-btn{margin-top:10px;min-height:44px;padding:0 16px;border:1px solid var(--line,#e3eaee);background:var(--paper,#f6f7f5);border-radius:10px;font:700 13px var(--sans,system-ui);color:var(--teal,#0e6e63);cursor:pointer}",
-      Q+" .mc-score-src{font:500 11px var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:8px;line-height:1.5}",
-      Q+" :focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
+      Q+" .mc-bd-pt{font-weight:700;text-align:right;color:var(--a-mut,#52627D)}",
+      Q+" .mc-copy-btn{margin-top:10px;min-height:44px;padding:0 16px;border:1px solid var(--a-line,#DCE6F2);background:var(--a-card,#FFFFFF);border-radius:10px;font:700 13px var(--sans,system-ui);color:var(--a-acc,#191970);cursor:pointer}",
+      Q+" .mc-score-src{font:500 11px var(--sans,system-ui);color:var(--a-mut,#52627D);margin-top:8px;line-height:1.5}",
+      Q+" :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--a-acc,#191970);outline-offset:2px}",
       "@media(max-width:360px){"+Q+" .mc-num{width:64px}"+Q+" .mc-select{max-width:150px}}",
       /* Review fixes: appearance.css glass and the .mc-card rules use !important, so the plain variant A look must too. */
-      Q+" .mc-top,"+Q+" .mc-pin{background:var(--paper,#f6f7f5)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:none!important}",
+      Q+" .mc-top,"+Q+" .mc-pin{background:var(--a-bg,#F0F8FF)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:none!important}",
       Q+" .mc-back{background:none!important;box-shadow:none!important;border:none!important;padding:0 4px!important}",
-      Q+" .mc-search{box-shadow:none!important;border:none!important;outline:none;background:var(--line,#e5ebee)!important}",
-      Q+" .mc-search:focus{outline:2px solid var(--teal,#0e6e63)!important;outline-offset:1px}",
-      Q+" .mc-cats .mc-cat{background:var(--panel,#fff)!important;border:1px solid var(--line,#e3eaee)!important;backdrop-filter:none!important}",
-      Q+" .mc-cats .mc-cat.on{background:#0F766E!important;border-color:#0F766E!important;color:#fff!important}",
-      Q+" .mc-grid.mc-group,"+Q+" .mc-grid{display:block!important;gap:0!important;background:var(--panel,#fff)!important;border:1px solid var(--line,#e3eaee)!important;border-radius:12px!important;overflow:hidden!important;box-shadow:none!important}",
-      Q+" .mc-card.mc-row{margin:0!important;border:none!important;border-bottom:1px solid var(--line,#e3eaee)!important;border-radius:0!important;box-shadow:none!important;background:var(--panel,#fff)!important;backdrop-filter:none!important}",
+      Q+" .mc-search{box-shadow:none!important;border:none!important;outline:none;background:var(--a-field,#E4EEF8)!important}",
+      Q+" .mc-search:focus{outline:none!important;box-shadow:none!important}",
+      Q+" .mc-cats .mc-cat{background:var(--a-card,#FFFFFF)!important;border:1px solid var(--a-line,#DCE6F2)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
+      Q+" .mc-cats .mc-cat.on{background:var(--a-acc,#191970)!important;border-color:var(--a-acc,#191970)!important;color:var(--a-on-acc,#FFFFFF)!important}",
+      Q+" .mc-grid.mc-group,"+Q+" .mc-grid{display:block!important;gap:0!important;background:var(--a-card,#FFFFFF)!important;border:1px solid var(--a-line,#DCE6F2)!important;border-radius:12px!important;overflow:hidden!important;box-shadow:none!important}",
+      Q+" .mc-card.mc-row{margin:0!important;border:none!important;border-bottom:1px solid var(--a-line,#DCE6F2)!important;border-radius:0!important;box-shadow:none!important;background:var(--a-card,#FFFFFF)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
       Q+" .mc-card.mc-row:last-child{border-bottom:none!important}",
       Q+" .mc-row-main,"+Q+" .mc-card-main{min-width:0!important;flex:1 1 auto}",
       Q+" .mc-card-main{display:flex;flex-direction:column}",
       Q+" #mcCalcView .mc-result,"+Q+" #mcCalcView .mc-ref{display:none!important}",
       Q+" #mcCalcView .mc-calc-btn:not(.mc-use){display:none!important}",
-      Q+","+Q+" .mc-body,"+Q+" #mcList{background:var(--paper,#f6f7f5)!important;background-image:none!important}",
-      /* Fidelity pass: variant A mockup values exactly (owner 2026-11-21: "100% similar, other than the score card as type C"). */
-      Q+"{--a-bg:var(--paper,#F2F5F7);--a-card:var(--panel,#FFFFFF);--a-ink:var(--ink,#13262B);--a-mut:var(--slate-soft,#64788A);--a-line:var(--line,#E3EAEE);--a-acc:var(--teal,#0F766E);--a-soft:color-mix(in srgb,var(--a-acc) 13%,var(--a-card));--a-field:color-mix(in srgb,var(--a-ink) 8%,var(--a-card));--a-seg:color-mix(in srgb,var(--a-ink) 7%,var(--a-card));--a-font:'Manrope','Atkinson Hyperlegible Next',-apple-system,'Segoe UI',Roboto,sans-serif;font-family:var(--a-font)!important;color:var(--a-ink)}",
-      "body.dark "+Q+",body.v3-dark "+Q+"{--a-bg:#071318;--a-card:#0D1D23;--a-ink:#E3F0EC;--a-mut:#8CA7A0;--a-line:#17303A;--a-acc:#42CDB5;--a-soft:#12302F;--a-field:#13262D;--a-seg:#13262D}",
+      Q+","+Q+" .mc-body,"+Q+" #mcList{background:var(--a-bg,#F0F8FF)!important;background-image:none!important}",
+      /* Ice & Royal Blue palette + Newsreader / Atkinson Hyperlegible Next typography (scoped to #mcOverlay). */
+      "@font-face{font-family:'Newsreader';src:url(/assets/fonts/newsreader-latin.woff2) format('woff2');font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}",
+      "@font-face{font-family:'Newsreader';src:url(/assets/fonts/newsreader-latin-ext.woff2) format('woff2');font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}",
+      Q+"{--a-font:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',-apple-system,'Segoe UI',Roboto,sans-serif;--a-serif:'Newsreader',Georgia,'Times New Roman',serif;font-family:var(--a-font)!important;color:var(--a-ink)}",
       Q+" *{font-family:inherit}",
       Q+","+Q+" .mc-body,"+Q+" #mcList,"+Q+" .mc-top,"+Q+" .mc-pin,"+Q+" .mc-calcview{background:var(--a-bg)!important;background-image:none!important}",
       Q+" .mc-top.mc-top2{display:block!important;padding:calc(6px + env(safe-area-inset-top)) 16px 8px!important;border:none!important;box-shadow:none!important}",
       Q+" .mc-top2 .mc-back{display:inline-flex!important;align-items:center;gap:2px;height:32px;padding:0!important;margin:0!important;background:none!important;border:none!important;box-shadow:none!important;color:var(--a-acc)!important;font:600 15px/1 var(--a-font)!important}",
       Q+" .mc-top2 .mc-back svg,"+Q+" .mc-cv-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
-      Q+" .mc-top2 .mc-title{display:flex!important;align-items:baseline;gap:8px;margin:4px 0 0!important;font:800 30px/1.15 var(--a-font)!important;letter-spacing:-.02em;color:var(--a-ink)!important;text-align:left!important}",
+      Q+" .mc-top2 .mc-title{display:flex!important;align-items:baseline;gap:8px;margin:4px 0 0!important;font:600 32px/1.15 var(--a-serif)!important;letter-spacing:-.015em!important;color:var(--a-ink)!important;text-align:left!important}",
       Q+" .mc-top2 .mc-title .mc-count{font:600 14px var(--a-font)!important;color:var(--a-mut)!important;background:none!important;padding:0!important;border:none!important}",
       Q+" .mc-pin{padding:2px 16px 0!important;border:none!important}",
-      Q+" .mc-sbox{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--a-field);color:var(--a-mut);margin:6px 0 10px;cursor:text}",
+      Q+" .mc-sbox{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--a-field)!important;border:1px solid var(--a-line);color:var(--a-mut);margin:6px 0 10px;cursor:text}",
       Q+" .mc-sbox svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}",
-      Q+" .mc-sbox .mc-search{flex:1;min-width:0;height:38px!important;margin:0!important;padding:0!important;border:none!important;outline:none!important;box-shadow:none!important;background:transparent!important;font:500 16px var(--a-font)!important;color:var(--a-ink)!important}",
+      Q+" .mc-sbox .mc-search{flex:1;min-width:0;height:38px!important;margin:0!important;padding:0 36px 0 0!important;border:none!important;outline:none!important;box-shadow:none!important;background:transparent!important;font:500 16px var(--a-font)!important;color:var(--a-ink)!important}",
       Q+" .mc-sbox .mc-search::placeholder{color:var(--a-mut);opacity:1}",
-      Q+" .mc-sbox:focus-within{background:color-mix(in srgb,var(--a-ink) 12%,var(--a-card))}",
+      Q+" .mc-sbox:focus-within{background:var(--a-card)!important;border-color:color-mix(in srgb,var(--a-ink) 32%,var(--a-line));outline:none}",
       Q+" .mc-sub{font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif!important}",
-      Q+" .mc-pin .mc-cats{margin:0 -16px!important;padding:0 16px 8px!important;gap:8px!important}",
-      Q+" .mc-cats .mc-cat{height:32px!important;min-height:32px!important;padding:0 14px!important;border-radius:16px!important;background:var(--a-card)!important;border:1px solid var(--a-line)!important;color:var(--a-ink)!important;font:600 13.5px var(--a-font)!important;box-shadow:none!important}",
-      Q+" .mc-cats .mc-cat.on{background:#0F766E!important;border-color:#0F766E!important;color:#fff!important}",
+      Q+" .mc-pin .mc-cats{margin:0 -16px!important;padding:0 16px 12px!important;gap:8px!important}",
+      Q+" .mc-cats .mc-cat{height:32px!important;min-height:32px!important;padding:0 14px!important;border-radius:16px!important;background:var(--a-card)!important;border:1px solid var(--a-line)!important;color:var(--a-ink)!important;font:600 13.5px var(--a-font)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .15s ease,border-color .15s ease!important}",
+      Q+" .mc-cats .mc-cat.on{background:var(--a-acc)!important;border-color:var(--a-acc)!important;color:var(--a-on-acc)!important;box-shadow:none!important}",
       Q+" .mc-body{padding:0!important}",
       Q+" .mc-list{padding:0 16px 24px!important;margin:0!important}",
-      Q+" #mcInteractionsBtn,"+Q+" .mc-disc{margin-left:16px!important;margin-right:16px!important;width:calc(100% - 32px)!important}",
+      Q+" #mcInteractionsBtn,"+Q+" .mc-disc{margin-left:16px!important;margin-right:16px!important;width:calc(100% - 32px)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}",
+      Q+" #mcInteractionsBtn{min-height:44px;background:var(--a-card)!important;border:1px solid var(--a-line)!important;color:var(--a-acc)!important}",
+      Q+" .mc-disc{background:var(--a-card)!important;border:1px dashed var(--a-line)!important;color:var(--a-mut)!important}",
       Q+" .mc-grp-h{display:block!important;margin:0!important;padding:16px 14px 7px!important;font:700 12.5px var(--a-font)!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--a-mut)!important;background:none!important}",
       Q+" .mc-grp-h svg{display:none}",
       Q+" .mc-grp-h span{color:inherit!important;background:none!important;padding:0!important;font:inherit!important}",
       Q+" .mc-grp-h span:before{content:'· '}",
-      Q+" .mc-grid.mc-group,"+Q+" .mc-grid{background:var(--a-card)!important;border:none!important;border-radius:12px!important;margin:0!important}",
-      Q+" .mc-card.mc-row{position:relative;background:var(--a-card)!important;border:none!important;min-height:60px}",
-      Q+" .mc-card.mc-row+.mc-card.mc-row:before{content:'';position:absolute;left:58px;right:0;top:0;border-top:1px solid var(--a-line)}",
+      Q+" .mc-grid.mc-group,"+Q+" .mc-grid{background:var(--a-card)!important;border:1px solid var(--a-line)!important;border-radius:12px!important;margin:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      Q+" .mc-card.mc-row{position:relative;background:var(--a-card)!important;border:none!important;min-height:60px;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      Q+" .mc-card.mc-row+.mc-card.mc-row:before{content:'';position:absolute;left:72px;right:0;top:0;border-top:1px solid var(--a-line)}",
       Q+" .mc-row-main{gap:12px!important;padding:10px 6px 10px 14px!important}",
-      Q+" .mc-ic{width:30px!important;height:30px!important;border-radius:8px!important;background:var(--a-soft)!important;color:var(--a-acc)!important}",
-      Q+" .mc-ic svg{width:16px!important;height:16px!important}",
+      Q+" .mc-ic.mc-mono{width:44px!important;height:40px!important;overflow:hidden;border-radius:10px!important;background:var(--a-soft)!important;border:1px solid var(--a-line)!important;box-shadow:none!important;color:var(--a-acc)!important;font:600 14px/1 var(--a-serif)!important;letter-spacing:-.01em;display:flex!important;align-items:center!important;justify-content:center!important;font-variant-numeric:lining-nums;flex:0 0 auto}",
+      Q+" .mc-ic.mc-mono.mc-mono4{font-size:11px!important;letter-spacing:-.03em}",
       Q+" .mc-card-t{font:700 15.5px/1.25 var(--a-font)!important;color:var(--a-ink)!important}",
       Q+" .mc-card-d{font:500 13.5px/1.3 var(--a-font)!important;color:var(--a-mut)!important;margin-top:2px}",
-      Q+" .mc-row .mc-chev{color:#B8C3CA!important;width:30px!important}",
+      Q+" .mc-row .mc-chev{color:var(--a-chev,#7E91B0)!important;width:30px!important}",
       Q+" .mc-row .mc-star{color:#D69E2E!important}",
       Q+" .mc-row .mc-star svg{fill:#D69E2E}",
       Q+" .mc-cv-head{padding:calc(6px + env(safe-area-inset-top)) 10px 0 16px!important}",
       Q+" .mc-cv-back{display:inline-flex;align-items:center;gap:2px;padding:0!important;color:var(--a-acc)!important;font:600 15px var(--a-font)!important}",
-      Q+" .mc-cv-star{color:#B6BCC4!important}",
+      Q+" .mc-cv-star{color:var(--a-mut)!important}",
       Q+" .mc-cv-star.on{color:#D69E2E!important}",
       Q+" .mc-cv-title{padding:4px 16px 0!important}",
-      Q+" .mc-cv-title h2{font:800 23px/1.2 var(--a-font)!important;color:var(--a-ink)!important;letter-spacing:-.01em}",
+      Q+" .mc-cv-title h2{font:600 26px/1.2 var(--a-serif)!important;color:var(--a-ink)!important;letter-spacing:-.01em!important}",
       Q+" .mc-cv-title p{font:500 14px/1.4 var(--a-font)!important;color:var(--a-mut)!important;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px!important}",
       Q+" .mc-action-row{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;padding:14px 16px 0!important;gap:8px!important}",
-      Q+" .mc-fill-link{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:50px;padding:0 12px;border:1px solid var(--a-line);border-radius:12px;background:var(--a-card);color:var(--a-ink);font:600 15px var(--a-font);letter-spacing:-.005em;text-align:left;cursor:pointer;min-width:0}",
+      Q+" .mc-fill-link{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:50px;padding:0 12px;border:1px solid var(--a-line)!important;border-radius:12px;background:var(--a-card)!important;color:var(--a-ink);font:600 15px var(--a-font);letter-spacing:-.005em;text-align:left;cursor:pointer;min-width:0;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .12s ease!important}",
       Q+" .mc-fill-link svg,"+Q+" .mc-copy-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}",
-      Q+" .mc-fill-link:active,"+Q+" .mc-copy-btn:active{opacity:.6}",
-      Q+" .mc-maik-btn{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:50px;padding:0 18px 0 10px;border:1px solid var(--a-line);border-radius:12px;background:var(--a-card);color:var(--a-ink);font:600 15px var(--a-font);letter-spacing:-.005em;text-align:left;cursor:pointer;transition:transform .12s ease,background-color .12s ease}",
+      Q+" .mc-fill-link:active,"+Q+" .mc-copy-btn:active,"+Q+" .mc-reset-btn:active,"+Q+" .mc-cats .mc-cat:active,"+Q+" .mc-calc-btn:active{transform:scale(.97)!important}",
+      Q+" .mc-fill-link:active,"+Q+" .mc-copy-btn:active{background:var(--a-soft)!important}",
+      Q+" .mc-maik-btn{display:flex;align-items:center;justify-content:flex-start;gap:10px!important;width:100%;min-height:50px;padding:0 12px 0 9px!important;border:1px solid var(--a-line)!important;border-radius:12px;background:var(--a-card)!important;color:var(--a-ink);font:600 15px var(--a-font);letter-spacing:-.005em;text-align:left;cursor:pointer;min-width:0;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .12s ease!important}",
       Q+" .mc-maik-av{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:0 0 auto;display:block;background:none}",
       Q+" .mc-maik-av svg,"+Q+" .mc-maik-av img{width:100%!important;height:100%!important;display:block}",
-      Q+" .mc-maik-btn:active{transform:translateY(1px);background:color-mix(in srgb,var(--a-ink) 4%,var(--a-card))}",
+      Q+" .mc-maik-btn:active{transform:scale(.97)!important;background:var(--a-soft)!important}",
       Q+" .mc-maik-btn:focus-visible{outline:2px solid var(--a-acc);outline-offset:2px}",
       Q+" .mc-fill-link svg{width:32px!important;height:32px!important;padding:7px;border-radius:10px;background:var(--a-soft);color:var(--a-acc);box-sizing:border-box}",
-      Q+" .mc-maik-btn{gap:10px!important;padding:0 12px 0 9px!important;min-width:0}",
-      "@media(prefers-reduced-motion:reduce){"+Q+" .mc-maik-btn{transition:none}}",
-      Q+" .mc-score-actions{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px}",
-      Q+" .mc-copy-btn{display:inline-flex!important;align-items:center;gap:6px;min-height:44px!important;margin:0!important;padding:0!important;border:none!important;background:none!important;color:var(--a-acc)!important;font:600 14.5px var(--a-font)!important}",
-      Q+" .mc-score-src{margin-top:0!important}",
-      Q+" .mc-form{margin:12px 16px 0!important;background:var(--a-card)!important;border:none!important;border-radius:12px!important}",
+      Q+" .mc-score-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px!important;margin-top:12px!important}",
+      Q+" .mc-copy-btn{display:inline-flex!important;align-items:center;gap:6px;min-height:40px!important;margin:0!important;padding:0 14px!important;border:1px solid var(--a-line)!important;border-radius:10px!important;background:var(--a-card)!important;color:var(--a-acc)!important;font:700 14px var(--a-font)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      Q+" .mc-score-src{margin-top:0!important;color:var(--a-mut)!important}",
+      Q+" .mc-form{margin:12px 16px 0!important;background:var(--a-card)!important;border:1px solid var(--a-line)!important;border-radius:12px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
       Q+" .mc-frow{position:relative;min-height:52px!important;padding:6px 14px!important;border:none!important;gap:10px!important}",
       Q+" .mc-frow+.mc-frow:before{content:'';position:absolute;left:14px;right:0;top:0;border-top:1px solid var(--a-line)}",
       Q+" .mc-flbl{font:500 15.5px/1.3 var(--a-font)!important;color:var(--a-ink)!important}",
       Q+" .mc-numwrap{background:none!important;border:none!important;padding:0!important;border-radius:6px;display:flex;align-items:baseline;gap:5px}",
-      Q+" .mc-numwrap:focus-within{outline:2px solid var(--a-acc)!important;outline-offset:4px}",
-      Q+" .mc-num{width:70px!important;padding:6px 0!important;font:700 17px var(--a-font)!important;color:var(--a-ink)!important;background:none!important;border:none!important;text-align:right!important;box-shadow:none!important}",
-      Q+" .mc-num::placeholder{color:#B8C3CA;font-weight:600}",
+      Q+" .mc-numwrap:focus-within{outline:none!important;background:color-mix(in srgb,var(--a-ink) 7%,transparent)}",
+      Q+" .mc-num{width:70px!important;padding:6px 0!important;font:700 17px var(--a-font)!important;font-variant-numeric:tabular-nums;color:var(--a-ink)!important;background:none!important;border:none!important;text-align:right!important;box-shadow:none!important}",
+      Q+" .mc-num::placeholder{color:var(--a-mut);opacity:.65;font-weight:600}",
       Q+" .mc-suffix{font:500 14px var(--a-font)!important;color:var(--a-mut)!important}",
       Q+" .mc-seg{background:var(--a-seg)!important;border-radius:9px!important;padding:2px!important}",
       Q+" .mc-seg-btn{min-height:34px!important;padding:0 14px!important;border-radius:7px!important;font:600 14px var(--a-font)!important;color:var(--a-mut)!important}",
-      Q+" .mc-seg-btn.on{background:var(--a-card)!important;color:var(--a-ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}",
-      Q+" .mc-switch{width:46px!important;height:28px!important;background:#DCE3E7!important}",
-      Q+" .mc-switch.on{background:#0F766E!important}",
-      Q+" .mc-select{background:var(--a-seg)!important;border:none!important;color:var(--a-ink)!important;font:600 14px var(--a-font)!important}",
-      Q+" .mc-score{background:var(--a-card)!important;border:1px solid var(--a-line)!important;border-radius:18px!important;box-shadow:0 6px 20px rgba(19,38,43,.10)!important}",
-      Q+" .mc-reset-btn{color:var(--a-mut)!important;font:600 14px var(--a-font)!important}",
+      Q+" .mc-seg-btn.on{background:var(--a-acc)!important;color:var(--a-on-acc)!important;box-shadow:none!important}",
+      Q+" .mc-switch{width:46px!important;height:28px!important;background:var(--a-sw-off,#B8C8DC)!important;box-shadow:inset 0 0 0 1px var(--a-line)}",
+      Q+" .mc-switch.on{background:var(--a-acc)!important;box-shadow:none}",
+      Q+" .mc-switch.on span{background:var(--a-on-acc,#fff)!important}",
+      Q+" .mc-select{background:var(--a-seg)!important;border:1px solid var(--a-line)!important;color:var(--a-ink)!important;font:600 14px var(--a-font)!important}",
+      Q+" .mc-calc-btn.mc-use{background:var(--a-acc)!important;color:var(--a-on-acc)!important;box-shadow:none!important}",
+      Q+" .mc-reset-btn{display:flex!important;align-items:center;justify-content:center;min-height:40px!important;margin:16px auto 0!important;padding:0 20px!important;border-radius:10px!important;text-decoration:none!important;font:700 14px var(--a-font)!important;color:var(--a-ink)!important;background:var(--a-card)!important;border:1px solid var(--a-line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      Q+" .mc-af-note-h,"+Q+" .mc-af-ok b{color:var(--a-acc)!important}",
+      Q+" .mc-af-miss{color:var(--a-miss,#B45309)}",
+      /* Score card: variant C. Flat full-width panel, Newsreader score figures, red high-risk vs calm clinical green low-risk. */
+      Q+" .mc-score{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;border:none!important;border-top:1px solid var(--a-line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--a-card)!important}",
       Q+" .mc-score-todo,"+Q+" .mc-score-bar,"+Q+" .mc-score-num,"+Q+" .mc-score-verdict,"+Q+" .mc-bd-row{color:var(--a-ink)!important}",
-      Q+" .mc-score-grab{background:var(--a-line)!important}",
-      /* Score card: variant C exactly (owner 2026-11-21). Flat full-width panel, mono figures, band-coloured total and verdict word. */
-      Q+" .mc-score{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;border:none!important;border-top:1px solid var(--a-line)!important;box-shadow:none!important;background:var(--a-card)!important;--a-hi:#B4231C;--a-lo:#0F766E}",
-      Q.replace("html body ","html body.dark ")+" .mc-score,"+Q.replace("html body ","html body.v3-dark ")+" .mc-score{--a-hi:#F08A7E;--a-lo:#6FD1BC}",
-      Q+" .mc-score-bar{padding:18px 20px calc(16px + env(safe-area-inset-bottom))!important}",
       Q+" .mc-score-grab{display:none!important}",
+      Q+" .mc-score-bar{padding:18px 20px calc(16px + env(safe-area-inset-bottom))!important}",
       Q+" .mc-score-top{display:flex!important;align-items:baseline!important;justify-content:space-between!important}",
       Q+" .mc-score-lbl{font:700 13px var(--a-font)!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--a-mut)!important}",
-      Q+" .mc-score-num{display:flex;align-items:baseline;gap:14px;font-family:ui-monospace,'SF Mono','JetBrains Mono',Menlo,monospace!important;color:var(--a-ink)!important}",
-      Q+" .mc-score-num b{font-size:38px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--a-ink)}",
-      Q+" .mc-score-num small{font-size:16px!important;font-weight:700!important;color:var(--a-mut)!important}",
+      Q+" .mc-score-num{display:flex;align-items:baseline;gap:14px;font-family:var(--a-serif)!important;font-variant-numeric:lining-nums tabular-nums;color:var(--a-ink)!important}",
+      Q+" .mc-score-num b{font-family:var(--a-serif)!important;font-size:44px!important;font-weight:600!important;line-height:1;letter-spacing:-.02em;color:var(--a-ink)}",
+      Q+" .mc-score-num small{font-family:var(--a-serif)!important;font-size:18px!important;font-weight:500!important;color:var(--a-mut)!important}",
       Q+".mc-band-hi .mc-score-num b,"+Q+" .mc-band-hi .mc-score-num b,"+Q+" .mc-band-hi .mc-score-verdict b{color:var(--a-hi)!important}",
       Q+" .mc-band-lo .mc-score-num b,"+Q+" .mc-band-lo .mc-score-verdict b{color:var(--a-lo)!important}",
       Q+" .mc-scale{height:10px!important;border-radius:5px!important;margin:16px 0 6px!important;overflow:visible!important;background:var(--a-hi)!important}",
       Q+" .mc-scale-lo{background:var(--a-lo)!important;border-radius:5px 0 0 5px}",
       Q+" .mc-scale-hi{background:var(--a-hi)!important;opacity:.85;border-radius:0 5px 5px 0}",
-      Q+" .mc-scale-mark{top:-5px!important;width:4px!important;height:20px!important;border-radius:2px!important;background:var(--a-card)!important;box-shadow:0 0 0 1px var(--a-mut)!important;transform:translateX(-2px)!important}",
-      Q+" .mc-scale-lab{font:600 13px ui-monospace,'SF Mono',Menlo,monospace!important;color:var(--a-mut)!important}",
+      Q+" .mc-scale-mark{top:-5px!important;width:4px!important;height:20px!important;border-radius:2px!important;background:var(--a-card)!important;box-shadow:0 0 0 1px var(--a-ink)!important;transform:translateX(-2px)!important}",
+      Q+" .mc-scale-lab{font:600 13px var(--a-font)!important;font-variant-numeric:tabular-nums;color:var(--a-mut)!important}",
       Q+" .mc-score-verdict{margin-top:12px!important;font:500 15.5px/1.45 var(--a-font)!important;color:var(--a-ink)!important}",
       Q+" .mc-score-verdict b{font-weight:800}",
       Q+" .mc-score-todo{font:700 16px var(--a-font)!important}",
+      Q+" .mc-score-err{display:block;font:600 14.5px/1.45 var(--a-font)!important;color:var(--a-hi)!important}",
       Q+" .mc-score-detail{padding:0 20px 16px!important}",
-      Q+" .mc-how-pill{display:inline-flex;align-items:center;gap:4px;margin-top:12px;min-height:32px;padding:0 12px;border:1px solid var(--a-line);border-radius:16px;font:600 13px var(--a-font);color:var(--a-mut)}",
+      Q+" .mc-how-pill{display:inline-flex;align-items:center;gap:4px;margin-top:12px;min-height:32px;padding:0 12px;border:1px solid var(--a-line);border-radius:16px;background:var(--a-soft);font:600 13px var(--a-font);color:var(--a-acc)}",
       Q+" .mc-how-pill svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 200ms cubic-bezier(.23,1,.32,1)}",
       Q+" .mc-how-hide,"+Q+" .mc-score-open .mc-how-show{display:none}",
       Q+" .mc-score-open .mc-how-hide{display:inline}",
@@ -9653,6 +9673,7 @@
       Q+" .mc-how .mc-bd{margin-top:0;border-top:1px solid var(--a-line)}",
       Q+" .mc-bd-row.mc-bd-2{grid-template-columns:1fr auto}",
       Q+" .mc-bd-zero .mc-bd-pt{opacity:.55}",
+      Q+" .mc-bd-pt{color:var(--a-mut)!important}",
       Q+" .mc-how-h2{margin-top:16px}",
       Q+" .mc-steps{border-top:1px solid var(--a-line)}",
       Q+" .mc-st{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid var(--a-line);font:500 13.5px/1.45 var(--a-font);color:var(--a-ink)}",
@@ -9662,64 +9683,6 @@
       Q+" .mc-st-x,"+Q+" .mc-st-v{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}",
       Q+" .mc-st-v{font-weight:700}",
       Q+" .mc-how-sum{margin-top:10px;font:600 15px ui-monospace,'SF Mono',Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--a-ink);overflow-wrap:anywhere}",
-      "body.dark "+Q+",body.dark "+Q+" .mc-body,body.dark "+Q+" #mcList,body.v3-dark "+Q+",body.v3-dark "+Q+" .mc-body,body.v3-dark "+Q+" #mcList,"+"body.dark "+Q+" .mc-top,body.dark "+Q+" .mc-pin,body.v3-dark "+Q+" .mc-top,body.v3-dark "+Q+" .mc-pin{background:#071318!important}"
-,
-      /* Ivory and forest (owner 2026-11-21): Newsreader for headings and score figures (licensed stand-in for Tiempos Text,
-         OFL, assets/fonts/newsreader-OFL.txt), Atkinson Hyperlegible Next for all clinical data, warm ivory, forest green,
-         subtle borders, restrained shadows, raised (3D) buttons that press down. */
-      "@font-face{font-family:'Newsreader';src:url(/assets/fonts/newsreader-latin.woff2) format('woff2');font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}",
-      "@font-face{font-family:'Newsreader';src:url(/assets/fonts/newsreader-latin-ext.woff2) format('woff2');font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}",
-      Q+"{--a-font:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',-apple-system,'Segoe UI',Roboto,sans-serif;--a-serif:'Newsreader',Georgia,'Times New Roman',serif;--a-bg:#F6F1E6;--a-card:#FFFCF5;--a-ink:#1E2A22;--a-mut:#686D61;--a-line:#E4DBC8;--a-edge:#D6CBB3;--a-hl:rgba(255,255,255,.85);--a-acc:#1F5C3F;--a-acc-edge:#143D2A;--a-soft:#E3ECE2;--a-field:#EEE7D8;--a-seg:#ECE4D4;--a-sh:rgba(70,52,20,.10)}",
-      Q.replace("html body ","html body.dark ")+","+Q.replace("html body ","html body.v3-dark ")+"{--a-bg:#0E1410;--a-card:#172019;--a-ink:#EDE7D8;--a-mut:#A3A898;--a-line:#28332A;--a-edge:#060906;--a-hl:rgba(255,255,255,.05);--a-acc:#7DC59A;--a-acc-edge:#3F7A57;--a-soft:#1E2D23;--a-field:#1C251E;--a-seg:#1E2820;--a-sh:rgba(0,0,0,.35)}",
-      Q+" .mc-score{--a-hi:#A8321F;--a-lo:#1F5C3F}",
-      Q.replace("html body ","html body.dark ")+" .mc-score,"+Q.replace("html body ","html body.v3-dark ")+" .mc-score{--a-hi:#E88E79;--a-lo:#7DC59A}",
-      Q+" .mc-top2 .mc-title{font-family:var(--a-serif)!important;font-weight:600!important;font-size:32px!important;letter-spacing:-.015em!important}",
-      Q+" .mc-top2 .mc-title .mc-count{font-family:var(--a-font)!important}",
-      Q+" .mc-cv-title h2{font-family:var(--a-serif)!important;font-weight:600!important;font-size:26px!important;letter-spacing:-.01em!important}",
-      Q+" .mc-score-num,"+Q+" .mc-score-num b,"+Q+" .mc-score-num small{font-family:var(--a-serif)!important;font-variant-numeric:lining-nums tabular-nums}",
-      Q+" .mc-score-num b{font-size:44px!important;font-weight:600!important}",
-      Q+" .mc-score-num small{font-size:18px!important;font-weight:500!important}",
-      Q+" .mc-scale-lab{font-family:var(--a-font)!important;font-variant-numeric:tabular-nums;font-size:13px!important}",
-      Q+" .mc-card-t{font-weight:700!important}",
-      Q+" .mc-num{font-variant-numeric:tabular-nums}",
-      /* subtle borders, restrained shadows */
-      Q+" .mc-grid.mc-group,"+Q+" .mc-grid,"+Q+" .mc-form{border:1px solid var(--a-line)!important;box-shadow:0 1px 2px var(--a-sh)!important}",
-      Q+" .mc-score{border-top:1px solid var(--a-line)!important;box-shadow:0 -6px 18px var(--a-sh)!important}",
-      /* raised buttons: a hairline border, a darker bottom edge and a top highlight; pressing sinks them by the edge height */
-      Q+" .mc-fill-link,"+Q+" .mc-maik-btn,"+Q+" .mc-copy-btn,"+Q+" .mc-reset-btn,"+Q+" .mc-cats .mc-cat{background:var(--a-card)!important;border:1px solid var(--a-line)!important;box-shadow:0 2px 0 var(--a-edge),0 3px 8px var(--a-sh),inset 0 1px 0 var(--a-hl)!important;transition:transform .1s ease,box-shadow .1s ease!important}",
-      Q+" .mc-fill-link:active,"+Q+" .mc-maik-btn:active,"+Q+" .mc-copy-btn:active,"+Q+" .mc-reset-btn:active,"+Q+" .mc-cats .mc-cat:active{transform:translateY(2px)!important;box-shadow:0 0 0 var(--a-edge),0 1px 2px var(--a-sh),inset 0 1px 0 var(--a-hl)!important}",
-      Q+" .mc-cats .mc-cat.on{background:var(--a-acc)!important;border-color:var(--a-acc)!important;color:#fff!important;box-shadow:0 2px 0 var(--a-acc-edge),0 3px 8px var(--a-sh),inset 0 1px 0 rgba(255,255,255,.18)!important}",
-      Q.replace("html body ","html body.dark ")+" .mc-cats .mc-cat.on,"+Q.replace("html body ","html body.v3-dark ")+" .mc-cats .mc-cat.on{color:#0E1410!important}",
-      Q+" .mc-pin .mc-cats{padding-bottom:12px!important}",
-      Q+" .mc-copy-btn{min-height:40px!important;padding:0 14px!important;border-radius:10px!important;font:700 14px var(--a-font)!important;color:var(--a-acc)!important}",
-      Q+" .mc-reset-btn{display:flex!important;align-items:center;justify-content:center;min-height:40px!important;margin:16px auto 0!important;padding:0 20px!important;border-radius:10px!important;text-decoration:none!important;font:700 14px var(--a-font)!important;color:var(--a-ink)!important}",
-      Q+" .mc-score-actions{gap:12px!important;margin-top:12px!important}",
-      Q+" .mc-switch.on{background:var(--a-acc)!important}",
-      Q+" .mc-switch:not(.on){background:var(--a-seg)!important;box-shadow:inset 0 0 0 1px var(--a-line)}",
-      Q+" .mc-score-src,"+Q+" .mc-bd-pt{color:var(--a-mut)!important}",
-      Q+" .mc-seg-btn.on{box-shadow:0 1px 0 var(--a-edge),0 1px 3px var(--a-sh)!important}",
-      /* monogram tile: white, hairline, soft top-lit gradient and a 1px raised edge; forest serif letters */
-      Q+" .mc-ic.mc-mono{width:44px!important;height:40px!important;overflow:hidden;border-radius:10px!important;background:linear-gradient(180deg,#FFFFFF,#F7F2E7)!important;border:1px solid var(--a-line)!important;box-shadow:0 1px 0 var(--a-edge),0 2px 5px var(--a-sh)!important;color:var(--a-acc)!important;font:600 14px/1 var(--a-serif)!important;letter-spacing:-.01em;display:flex!important;align-items:center!important;justify-content:center!important;font-variant-numeric:lining-nums;flex:0 0 auto}",
-      Q+" .mc-ic.mc-mono.mc-mono4{font-size:11px!important;letter-spacing:-.03em}",
-      Q.replace("html body ","html body.dark ")+" .mc-ic.mc-mono,"+Q.replace("html body ","html body.v3-dark ")+" .mc-ic.mc-mono{background:linear-gradient(180deg,#223026,#18221B)!important}",
-      Q+" .mc-card.mc-row+.mc-card.mc-row:before{left:72px!important}",
-      /* White glass (owner 2026-11-21): soft white page with a faint forest wash; frosted white panels and buttons. */
-      Q+"{--a-bg:#F7F9F7;--a-card:rgba(255,255,255,.72);--a-glass-edge:rgba(255,255,255,.95);--a-line:rgba(30,42,34,.09);--a-edge:rgba(30,42,34,.12);--a-sh:rgba(30,42,34,.08);--a-field:rgba(30,42,34,.05);--a-seg:rgba(30,42,34,.06)}",
-      Q.replace("html body ","html body.dark ")+","+Q.replace("html body ","html body.v3-dark ")+"{--a-bg:#0C120E;--a-card:rgba(30,42,33,.62);--a-glass-edge:rgba(255,255,255,.07);--a-line:rgba(255,255,255,.08);--a-edge:rgba(0,0,0,.55);--a-sh:rgba(0,0,0,.4);--a-field:rgba(255,255,255,.06);--a-seg:rgba(255,255,255,.07)}",
-      Q+","+Q+" .mc-body,"+Q+" #mcList,"+Q+" .mc-top,"+Q+" .mc-pin,"+Q+" .mc-calcview{background:var(--a-bg) radial-gradient(120% 60% at 85% -10%,rgba(31,92,63,.07),transparent 60%) fixed!important}",
-      Q.replace("html body ","html body.dark ")+","+Q.replace("html body ","html body.v3-dark ")+","+Q.replace("html body ","html body.dark ")+" .mc-body,"+Q.replace("html body ","html body.dark ")+" #mcList,"+Q.replace("html body ","html body.dark ")+" .mc-top,"+Q.replace("html body ","html body.dark ")+" .mc-pin,"+Q.replace("html body ","html body.dark ")+" .mc-calcview{background:var(--a-bg) radial-gradient(120% 60% at 85% -10%,rgba(125,197,154,.10),transparent 60%) fixed!important}",
-      Q+" .mc-grid.mc-group,"+Q+" .mc-grid,"+Q+" .mc-form,"+Q+" .mc-score,"+Q+" .mc-fill-link,"+Q+" .mc-maik-btn,"+Q+" .mc-copy-btn,"+Q+" .mc-reset-btn,"+Q+" .mc-cats .mc-cat:not(.on){background:var(--a-card)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4)!important;backdrop-filter:blur(16px) saturate(1.4)!important}",
-      Q+" .mc-grid.mc-group,"+Q+" .mc-grid,"+Q+" .mc-form{border:1px solid var(--a-glass-edge)!important;box-shadow:0 0 0 1px var(--a-line),0 6px 20px var(--a-sh)!important}",
-      Q+" .mc-card.mc-row{background:transparent!important}",
-      Q+" .mc-score{border-top:1px solid var(--a-glass-edge)!important;box-shadow:0 -1px 0 var(--a-line),0 -8px 24px var(--a-sh)!important}",
-      Q+" .mc-fill-link,"+Q+" .mc-maik-btn,"+Q+" .mc-copy-btn,"+Q+" .mc-reset-btn,"+Q+" .mc-cats .mc-cat:not(.on){border:1px solid var(--a-glass-edge)!important;box-shadow:0 0 0 1px var(--a-line),0 2px 0 var(--a-edge),0 4px 12px var(--a-sh),inset 0 1px 0 var(--a-glass-edge)!important}",
-      Q+" .mc-ic.mc-mono{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.7))!important;border:1px solid var(--a-glass-edge)!important;box-shadow:0 0 0 1px var(--a-line),0 2px 6px var(--a-sh)!important}",
-      Q.replace("html body ","html body.dark ")+" .mc-ic.mc-mono,"+Q.replace("html body ","html body.v3-dark ")+" .mc-ic.mc-mono{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important}",
-      Q+" .mc-sbox{background:var(--a-field)!important}",
-      /* Dark mode: true black with iOS dark grey panels (owner 2026-11-21), green kept only as the accent. */
-      Q.replace("html body ","html body.dark ")+","+Q.replace("html body ","html body.v3-dark ")+"{--a-bg:#000000;--a-card:rgba(28,28,30,.92);--a-glass-edge:rgba(255,255,255,.06);--a-line:rgba(255,255,255,.10);--a-edge:rgba(0,0,0,.7);--a-sh:rgba(0,0,0,.5);--a-ink:#F2F2F7;--a-mut:#98989F;--a-acc:#7DC59A;--a-acc-edge:#3F7A57;--a-soft:rgba(125,197,154,.14);--a-field:rgba(255,255,255,.08);--a-seg:rgba(255,255,255,.08)}",
-      Q.replace("html body ","html body.dark ")+","+Q.replace("html body ","html body.v3-dark ")+","+Q.replace("html body ","html body.dark ")+" .mc-body,"+Q.replace("html body ","html body.dark ")+" #mcList,"+Q.replace("html body ","html body.dark ")+" .mc-top,"+Q.replace("html body ","html body.dark ")+" .mc-pin,"+Q.replace("html body ","html body.dark ")+" .mc-calcview,"+Q.replace("html body ","html body.v3-dark ")+" .mc-body,"+Q.replace("html body ","html body.v3-dark ")+" #mcList,"+Q.replace("html body ","html body.v3-dark ")+" .mc-top,"+Q.replace("html body ","html body.v3-dark ")+" .mc-pin,"+Q.replace("html body ","html body.v3-dark ")+" .mc-calcview{background:#000000!important;background-image:none!important}",
-      Q.replace("html body ","html body.dark ")+" .mc-ic.mc-mono,"+Q.replace("html body ","html body.v3-dark ")+" .mc-ic.mc-mono{background:linear-gradient(180deg,#2C2C2E,#1C1C1E)!important}",
       /* iPad and wider: one centred 720px column instead of full-width stretched rows and forms */
       "@media(min-width:700px){"+
         Q+" .mc-top.mc-top2,"+Q+" .mc-pin,"+Q+" #mcList{padding-left:max(16px,calc((100vw - 720px)/2))!important;padding-right:max(16px,calc((100vw - 720px)/2))!important}"+
@@ -9737,47 +9700,61 @@
         Q+" .mc-row.mc-sel{background:var(--a-soft)!important}"+
         Q+" .mc-row.mc-sel .mc-card-t{color:var(--a-acc)!important}"+
       "}",
-      "@media(prefers-reduced-motion:reduce){"+Q+" .mc-fill-link,"+Q+" .mc-maik-btn,"+Q+" .mc-copy-btn,"+Q+" .mc-reset-btn,"+Q+" .mc-cats .mc-cat{transition:none!important}}"
+      "@media(prefers-reduced-motion:reduce){"+Q+" .mc-fill-link,"+Q+" .mc-maik-btn,"+Q+" .mc-copy-btn,"+Q+" .mc-reset-btn,"+Q+" .mc-cats .mc-cat,"+Q+" .mc-calc-btn{transition:none!important;transform:none!important}}"
     ].join("");
   }
 
-  /* Polish pass (owner 2026-11-11: "just polish this rather than changing whole UI"). Same screen, same
-     glass; this only repairs what was broken on it. The id is tripled and the contested declarations are
-     !important because appearance.css (which already doubles the id with :not(#_)), refined.css and the
-     body.ui-v2 block in home.js all restyle .mc-* after this sheet. */
+  /* Polish pass (owner 2026-11-11: "just polish this rather than changing whole UI").
+     Also defines the Calculators-only Ice & Royal Blue tokens on #mcOverlay#mcOverlay#mcOverlay
+     so both v2 and legacy (smd_calc_v2="0") views get Alice Blue + Royal Blue in light mode
+     and Deep Navy + #8FA3FF in dark mode without affecting Drugs (#mdOverlay) or other screens. */
   function polishCSS(){
     var Q="html body #mcOverlay#mcOverlay#mcOverlay";
+    var QD="html body.dark #mcOverlay#mcOverlay#mcOverlay,html body.v3-dark #mcOverlay#mcOverlay#mcOverlay";
     return [
+      Q+"{--a-bg:#F0F8FF;--a-card:#FFFFFF;--a-ink:#0F1B33;--a-mut:#52627D;--a-line:#DCE6F2;--a-acc:#191970;--a-on-acc:#FFFFFF;--a-soft:#E8EEFA;--a-field:#E4EEF8;--a-seg:#E4EEF8;--a-sw-off:#B8C8DC;--a-chev:#7E91B0;--a-miss:#B45309;--a-hi:#B4231C;--a-lo:#157347;accent-color:var(--a-acc)}",
+      QD+"{--a-bg:#0B1026;--a-card:#121A36;--a-ink:#F1F5FF;--a-mut:#9AA8C7;--a-line:#24315A;--a-acc:#8FA3FF;--a-on-acc:#0B1026;--a-soft:#1A254B;--a-field:#172142;--a-seg:#0B1026;--a-sw-off:#26335C;--a-chev:#6E7FA8;--a-miss:#F0C060;--a-hi:#F08A7E;--a-lo:#5CD699}",
+      Q+","+Q+" .mc-body,"+Q+" .mc-pin{background:var(--a-bg)!important;background-image:none!important}",
+      Q+" .mc-top{background:var(--a-card)!important;border-bottom:1px solid var(--a-line)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
+      Q+" .mc-title,"+Q+" .mc-card-t,"+Q+" .mc-res-i,"+Q+" .mc-af-note{color:var(--a-ink)!important}",
+      Q+" .mc-card-d,"+Q+" .mc-grp-h,"+Q+" .mc-lbl,"+Q+" .mc-unit,"+Q+" .mc-res-num small,"+Q+" .mc-disc,"+Q+" .mc-ref,"+Q+" .mc-af-msg,"+Q+" .mc-af-empty,"+Q+" .mc-af-verify{color:var(--a-mut)!important}",
+      Q+" .mc-count{background:var(--a-soft)!important;color:var(--a-acc)!important}",
+      Q+" .mc-back{border-color:var(--a-acc)!important;color:var(--a-acc)!important;background:transparent!important}",
+      Q+" .mc-search,"+Q+" .mc-af-search{background:var(--a-card)!important;border-color:var(--a-line)!important;color:var(--a-ink)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
+      Q+" .mc-search:focus,"+Q+" .mc-input:focus,"+Q+" .mc-af-search:focus,"+Q+" .mc-af-pt:hover{border-color:var(--a-acc)!important}",
+      Q+" .mc-input,"+Q+" .mc-check{background:var(--a-field)!important;border-color:var(--a-line)!important;color:var(--a-ink)!important}",
+      Q+" .mc-disc,"+Q+" .mc-af-pt,"+Q+" .mc-af-open,"+Q+" .mc-af-photo{background:var(--a-card)!important;border-color:var(--a-line)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
+      Q+" .mc-af-open,"+Q+" .mc-af-photo{border-color:var(--a-acc)!important;color:var(--a-acc)!important}",
+      Q+" .mc-ic svg,"+Q+" .mc-grp-h svg,"+Q+" .mc-res-num,"+Q+" .mc-res-i b,"+Q+" .mc-af-note-h,"+Q+" .mc-af-ok b{color:var(--a-acc)!important}",
+      Q+" .mc-res-box,"+Q+" .mc-af{background:var(--a-soft)!important;border-color:var(--a-acc)!important}",
+      Q+" .mc-calc-btn,"+Q+" .mc-af-btn{background:var(--a-acc)!important;color:var(--a-on-acc)!important}",
       /* pinned strip: search + category rail */
-      Q+" .mc-pin{flex:0 0 auto;position:relative;z-index:2;padding:12px 14px 0;border-bottom:1px solid rgba(15,23,42,.07)}",
-      "html body.dark #mcOverlay#mcOverlay#mcOverlay .mc-pin,html body.v3-dark #mcOverlay#mcOverlay#mcOverlay .mc-pin{border-bottom-color:rgba(255,255,255,.09)}",
+      Q+" .mc-pin{flex:0 0 auto;position:relative;z-index:2;padding:12px 14px 0;border-bottom:1px solid var(--a-line)}",
       "@media(min-width:700px){"+Q+" .mc-pin{padding-left:max(28px,env(safe-area-inset-left,0px),calc((100vw - 1100px)/2));padding-right:max(28px,env(safe-area-inset-right,0px),calc((100vw - 1100px)/2))}}",
       Q+" .mc-pin .mc-search{margin-bottom:10px!important}",
       /* the rail runs edge to edge, so a chip slides off the screen instead of being cut at an inner margin */
       Q+" .mc-pin .mc-cats{margin:0 -14px!important;padding:2px 14px 12px!important;scroll-padding-left:14px}",
       Q+" .mc-body{padding-top:2px!important}",
       Q+" .mc-list>.mc-grp-h:first-child{margin-top:8px!important}",
-      /* chips: the glass layer gave each a 30px drop shadow, which the rail clipped into a grey band */
-      Q+" .mc-cat{display:inline-flex!important;align-items:center;gap:5px;min-height:36px;box-shadow:0 1px 2px rgba(15,23,42,.07)!important}",
+      /* chips: restrained hairline on white/navy, no blur backdrop or heavy shadow */
+      Q+" .mc-cat{display:inline-flex!important;align-items:center;gap:5px;min-height:36px;background:var(--a-card)!important;border:1px solid var(--a-line)!important;color:var(--a-ink)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
       Q+" .mc-cat svg{margin-right:0!important}",
       Q+" .mc-cat span{margin-left:1px}",
-      /* the selected chip was white text on white glass: unreadable */
-      Q+" .mc-cat.on{background:var(--teal,#0f766e)!important;border-color:var(--teal,#0f766e)!important;color:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 1px 3px rgba(15,23,42,.18)!important}",
-      /* dark: the Refined look's deeper teal keeps white text above 4.5:1; with that look off the chip keeps its own teal */
-      "html.smd-refined body.dark #mcOverlay#mcOverlay#mcOverlay .mc-cat.on,html.smd-refined body.v3-dark #mcOverlay#mcOverlay#mcOverlay .mc-cat.on{background:#1F7A6E!important;border-color:#1F7A6E!important}",
+      Q+" .mc-cat.on{background:var(--a-acc)!important;border-color:var(--a-acc)!important;color:var(--a-on-acc)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}",
       Q+" .mc-cat.on span{opacity:.85}",
-      /* cards: a light lift instead of the heavy shadow that muddied the gaps between them */
-      Q+" .mc-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-bottom:0!important;box-shadow:0 1px 2px rgba(15,23,42,.05),0 3px 10px rgba(15,23,42,.05)!important}",
+      /* cards: crisp white/navy with cool hairline, no blur or glow */
+      Q+" .mc-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-bottom:0!important;background:var(--a-card)!important;border:1px solid var(--a-line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      Q+" .mc-card.open{border-color:var(--a-acc)!important}",
       Q+" .mc-card-head{position:relative;grid-column:1/-1;grid-row:1;min-height:60px;padding:11px 84px 11px 14px!important;gap:12px}",
-      Q+" .mc-card .mc-panel{grid-column:1/-1;grid-row:2;min-width:0}",
+      Q+" .mc-card .mc-panel{grid-column:1/-1;grid-row:2;min-width:0;border-top:1px solid var(--a-line)!important}",
       Q+" .mc-card-d{line-height:1.35}",
       /* star and chevron: centred on the row, star with a full-size touch target */
-      Q+" .mc-star{grid-column:2;grid-row:1;position:relative!important;top:auto!important;right:auto!important;z-index:2;width:44px;height:44px;margin:0 34px 0 0;padding:0!important;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:12px;cursor:pointer;line-height:0;color:#b6bcc4}",
+      Q+" .mc-star{grid-column:2;grid-row:1;position:relative!important;top:auto!important;right:auto!important;z-index:2;width:44px;height:44px;margin:0 34px 0 0;padding:0!important;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:12px;cursor:pointer;line-height:0;color:var(--a-mut)}",
       Q+" .mc-star.on{color:#e0a800}",
       Q+" .mc-star .mc-fav{width:19px;height:19px}",
-      Q+" .mc-chev{position:absolute;right:12px;top:50%;width:22px;height:22px;margin-top:-11px;display:flex;align-items:center;justify-content:center;font-size:0;transition:transform .16s ease}",
+      Q+" .mc-chev{position:absolute;right:12px;top:50%;width:22px;height:22px;margin-top:-11px;display:flex;align-items:center;justify-content:center;font-size:0;transition:transform .16s ease;color:var(--a-mut)}",
       Q+" .mc-chev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}",
-      Q+" .mc-card.open .mc-chev{transform:rotate(90deg);color:var(--teal,#0f766e)}",
+      Q+" .mc-card.open .mc-chev{transform:rotate(90deg);color:var(--a-acc)!important}",
       "@media(prefers-reduced-motion:reduce){"+Q+" .mc-chev{transition:none}}"
     ].join("");
   }
@@ -9785,12 +9762,12 @@
   // ── Headless facade (for MaiKBrain / programmatic use — no UI) ──────────────
   // get(id) → the calc definition; list() → lightweight schema; run(id, inputs) → the
   // computed result {id,title,value,unit,interpretation,raw}. Additive; UI is unchanged.
-  function calcById(id) { for (var i = 0; i < CALCS.length; i++) if (CALCS[i].id === id) return CALCS[i]; return null; }
+  function calcById(id) { return byId(id); }
   function calcRun(id, inputs) {
     var c = calcById(id); if (!c || typeof c.compute !== "function") return null;
-    var r; try { r = c.compute(inputs || {}); } catch (e) { return null; }
+    var r; try { r = c.compute(normalizeCalcInputs(c.id, inputs)); } catch (e) { return null; }
     if (!r || r === undefined) return null;
-    return { id: id, title: c.title, cat: c.cat, value: r.v, unit: r.u || "", interpretation: r.i || "", raw: r };
+    return { id: c.id, title: c.title, cat: c.cat, value: r.v, unit: r.u || "", interpretation: r.i || "", raw: r };
   }
   function calcList() {
     return CALCS.map(function (c) {
@@ -9816,7 +9793,7 @@
   var FIND_ALIAS = { gcs: "glasgow coma", crcl: "cockcroft gault", map: "mean arterial pressure", "p f": "pao2 fio2", pf: "pao2 fio2", hasbled: "has bled", chadsvasc: "cha 2 ds 2 vasc", chads: "cha 2 ds 2", childpugh: "child pugh", qtc: "qtc" };
   // Extra names a calculator answers to, by id. Kept here rather than on the entries so the
   // registry's clinical content stays untouched by a search concern.
-  var FIND_EXTRA = { crcl: ["creatinine clearance"], gcs: ["gcs"], bmi: ["body mass index"], map: ["mean arterial pressure"], meld3: ["meld"], chadsvasc: ["cha 2 ds 2 vasc"] };
+  var FIND_EXTRA = { crcl: ["creatinine clearance"], gcs: ["gcs"], bmi: ["body mass index"], map: ["mean arterial pressure"], meld3: ["meld"], chadsvasc: ["cha 2 ds 2 vasc"], ebv: ["ebv", "blood volume"], ldl: ["ldl cholesterol", "friedewald"] };
   function findNorm(s) {
     return String(s || "").toLowerCase()
       .replace(/₀/g, "0").replace(/₁/g, "1").replace(/₂/g, "2").replace(/₃/g, "3")

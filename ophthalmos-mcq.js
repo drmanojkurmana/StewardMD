@@ -5,6 +5,20 @@
    loaded the first time the bank opens. */
 (function (G) {
   "use strict";
+
+  /* Credit only on tap (owner 2026-12-16: "No image should have a credit line unless i icon is pressed and seen",
+     "No gemini anywhere, I should see only StewardMD ORIGINAL"). Inside StewardMD this is its small
+     "Image attribution and license (i)" line (smd-attrib.js); elsewhere a tap-to-open line with the same words. */
+  function attribLine(info) {
+    if (G.SMD_ATTRIB) return G.SMD_ATTRIB.link(info);
+    var e = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+    var cr = String(info.cr || "").replace(/\s*\([^)]*\b(?:claude|gemini|ai-generated)\b[^)]*\)/ig, "");
+    var who = /stewardmd|maik(?:nowledge)?|redrawn|^$/i.test(cr) ? "StewardMD original" : cr;
+    var bits = [e(who)];
+    if (who !== "StewardMD original" && info.li) bits.push(e(info.li));
+    if (who !== "StewardMD original" && /^https:\/\//.test(info.u || "")) bits.push('<a href="' + e(info.u) + '" target="_blank" rel="noopener noreferrer">Source</a>');
+    return '<details class="oph-attrib" style="font-size:11px;margin-top:2px"><summary style="min-height:44px;cursor:pointer">Image attribution and license \u24d8</summary>' + bits.join(" · ") + "</details>";
+  }
   var O = G.OPHTHALMOS;
   if (!O || !O._internal) return;
   var I = O._internal, st = O._st, C = G.OPHTHALMOS_CORE, D = G.OPHTHALMOS_DATA, A = I.ACTIONS, K = I.KEYS;
@@ -184,13 +198,44 @@
     I.haptic(right ? "success" : "error");
     var note = $("mcqNote");
     note.innerHTML = explain(it, right, k);
+    wireRedrawSlots(note);
     var nx = $("mcqNext"); nx.hidden = false;
     try { nx.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function wireRedrawSlots(scope) {
+    if (!scope || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor)) return;
+    var slots = scope.querySelectorAll ? scope.querySelectorAll(".oph-redraw-slot[data-rf-key]") : [];
+    if (!slots || !slots.length) return;
+    [].forEach.call(slots, function (sl) {
+      if (sl.getAttribute("data-rf-done")) return;
+      sl.setAttribute("data-rf-done", "1");
+      var key = sl.getAttribute("data-rf-key") || "";
+      G.SMD_IMGLIB.redrawLinksFor("ophthalmos", key).then(function (figs) {
+        if (!sl.isConnected || !figs || !figs.length) return;
+        sl.innerHTML = figs.slice(0, 6).map(function (f) {
+          var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+          var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+          var cap = (f.t || "") + (f.c ? ": " + f.c : "");
+          var leg = f.c || f.t || "";
+          var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+            ? G.KBFigure.redrawCaptionHtml(f, { creditClass: "oph-credit" })
+            : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t">' + esc(f.t || "") + "</b>" +
+              (leg ? '<span class="smd-rfig-leg">' + esc(leg) + "</span>" : "") +
+              '<span class="smd-rfig-cr oph-credit">Credits: StewardMD Original</span></figcaption>');
+          return '<figure class="oph-fig oph-redraw-fig"><button class="oph-fig-b" data-act="mcq-rzoom" data-rf-id="' + esc(f.id || "") + '" data-rf-cap="' + esc(cap) + '" data-rf-leg="' + esc(leg) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '">' +
+            '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
+            figCap + "</figure>";
+        }).join("");
+        if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(sl, { selector: "img.oph-redraw-img" });
+      });
+    });
   }
   function explain(it, right, k) {
     return '<div class="mcq-x oph-reveal"><p class="oph-verdict ' + (right ? "ok" : "bad") + '">' + ico(right ? "check" : "close") + (right ? " Right" : " Not this one") + "</p>" +
       (right ? "" : '<p class="mcq-key">Answer <b>' + LETTERS[it.a] + ". " + esc(it.o[it.a]) + "</b>" + (k != null ? "; you chose " + LETTERS[k] + "." : ".") + "</p>") +
       '<h3 class="oph-h3">Explanation</h3><p class="mcq-xt">' + esc(it.x) + "</p>" +
+      (G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && it.t
+        ? '<div class="oph-redraw-slot" data-rf-key="mcq:' + esc(it.t) + '"></div>' : "") +
       I.maikBtn("Ophthalmology question: " + it.q + " Options: " + it.o.map(function (o, j) { return LETTERS[j] + ") " + o; }).join("; ") +
         ". The keyed answer is " + LETTERS[it.a] + ") " + it.o[it.a] + ". Explain why it is correct and why the others are not.") + "</div>";
   }
@@ -240,6 +285,7 @@
       '<div class="oph-foot"><div class="mcq-foot2">' +
       (wrong.length ? '<button class="oph-btn sec" data-act="mcqredo">Retry the missed</button>' : '<button class="oph-btn sec" data-act="mcqbank">Question bank</button>') +
       '<button class="oph-btn pri" data-act="mcqstart">Next set</button></div></div>', "#mcqScore");
+    wireRedrawSlots(G.document.getElementById("smdOphthalmos"));
   }
   function nextDueLine() {
     var n = 0, tomorrow = I.today() + 1, k;
@@ -281,6 +327,21 @@
     start(items, false);
   };
   A.mcqans = function (b) { answer(+b.getAttribute("data-k")); };
+  A["mcq-rzoom"] = function (b) {
+    var im = b && b.querySelector ? b.querySelector("img") : null;
+    var src = (im && (im.currentSrc || (im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src")))) || (im && im.getAttribute("data-kb-src")) || "";
+    var cap = (b && b.getAttribute("data-rf-cap")) || "";
+    var leg = (b && b.getAttribute("data-rf-leg")) || cap;
+    var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
+    if (G.PREP_VIEWER && G.PREP_VIEWER.open && src) { G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, legend: leg, isRedraw: true, from: b }); return; }
+    var fid = b && b.getAttribute("data-rf-id");
+    if (fid && G.SMD_IMGLIB && G.SMD_IMGLIB.loadRedrawLinks && G.SMD_IMGLIB.openList) {
+      G.SMD_IMGLIB.loadRedrawLinks().then(function (d) {
+        var fig = d && d.figures && d.figures[fid];
+        if (fig) G.SMD_IMGLIB.openList([fig], 0);
+      });
+    }
+  };
   A.mcqnext = next;
   A.mcqflag = function (b) {
     var it = Q.run.items[Q.run.i], f = flags(), on = !f[it.id];

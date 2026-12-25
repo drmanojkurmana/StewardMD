@@ -103,6 +103,7 @@ const EXTRA_ALIASES = {
   "Fluorouracil": ["5-fluorouracil", "5-FU"],
   "Mercaptopurine": ["6-mercaptopurine", "6-MP"],
   "Aspirin": ["acetylsalicylic acid"],
+  "Ciclosporin": ["cyclosporine", "cyclosporin"],
   "Dactinomycin": ["actinomycin D"],
   "leucovorin": ["calcium folinate", "folinic acid"],
   "Deferoxamine": ["desferrioxamine"],
@@ -195,6 +196,12 @@ for (const key of Object.keys(struct)) {
 /* Label-only drugs (data/fda-labels/, scripts/build-fda-monographs.py): name-only rows so they can be
  * found. Their monograph is fetched on open, so the row carries no class or tags. */
 const haveName = new Set(rows.map((r) => r.n.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()));
+/* A synonym of a full record (EXTRA_ALIASES) also blocks a label-only row of that name, so "cyclosporine"
+ * opens the Ciclosporin monograph instead of listing a second, thinner label-only row beside it. */
+for (const [n, al] of Object.entries(EXTRA_ALIASES)) {
+  if (!haveName.has(n.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim())) continue;
+  for (const a of al) haveName.add(String(a).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+}
 const labelDir = join(ROOT, "data", "fda-labels");
 let labelRows = 0;
 try {

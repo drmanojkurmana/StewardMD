@@ -33,6 +33,15 @@
 @media (hover: hover) and (pointer: fine) { .pv-b:hover { background: rgba(255, 255, 255, .22); } }
 @media (prefers-reduced-motion: reduce) { .pv-b, .pv-top, .pv-bot { transition: none; } }
 .pv-rep { padding: 0 14px; font-size: 13px; }
+.smd-rfig-cap { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.smd-rfig-t { display: block; font-size: 14px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.smd-rfig-leg { display: block; font-size: 13.5px; line-height: 1.48; overflow-wrap: anywhere; }
+.smd-rfig-cr { display: block; font-size: 12px; font-weight: 500; line-height: 1.35; opacity: .78; overflow-wrap: anywhere; }
+.pv.pv-has-rfig .pv-stage { padding-bottom: calc(156px + env(safe-area-inset-bottom, 0px)); }
+.pv-rfig-cap { width: 100%; max-width: 560px; text-align: center; pointer-events: auto; }
+.pv-rfig-leg { font-size: 13.5px; line-height: 1.45; color: #e2e8f0; }
+.pv-rfig-cr { font-size: 12px; color: #94a3b8; opacity: 1; }
+.pv.pv-zoomed .pv-rfig-cap { opacity: 0; pointer-events: none; }
 
 /* Report this image (image-zoom.js). A card above everything, light and dark, 44 px targets. */
 .izr { position: fixed; inset: 0; z-index: 2147483001; display: flex; align-items: flex-end; justify-content: center; font-family: var(--sans, -apple-system, "Segoe UI", Roboto, sans-serif); }
@@ -58,7 +67,7 @@
 .izr-b { min-height: 44px; padding: 0 16px; border: 1px solid #c9cfd8; border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .izr-send { border-color: #0f766e; background: #0f766e; color: #fff; }
 .izr-send:disabled { opacity: .55; }
-.izr :focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+.izr :not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]):focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
 body.dark .izr-card { background: #171b22; color: #eef1f5; }
 body.dark :is(.izr-sub, .izr-reasons legend, .izr-l, .izr-fname, .izr-note) { color: #aab3c0; }
 body.dark .izr-r, body.dark .izr-card textarea { border-color: #2e3542; background: #10141a; }
@@ -76,7 +85,7 @@ body.dark .izr-msg { color: #7fd1c5; }
    Marks are masks of the logo alpha in the brand ink. Sized from the image (container units), so a thumbnail and a
    full-screen image carry the same share. Never takes a tap. */
 .smd-wm-host { position: relative; }
-.smd-wm-host img, .igl-vimg { -webkit-touch-callout: none; }
+.smd-wm-host img, .igl-vimg, .pv-img, .pv-stage, .igl-vstage, img[data-kb-src], img[data-smd-rm], img[src*="/api/prep/bank/"], .maik-rfig-img, .pn-rfig-img, .cx-redraw-img, .kbr-redraw-fig img, .kbp-redraw-fig img, .sp-redraw-img, .oph-redraw-img, .nh-redraw-img, .igl-strip-it img, .igl-thumb img, .igl-sysimg img, .maik-lb-wrap img, .pn-zoom-b img, #lnZImg, #ophZImg { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .smd-wm { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; container-type: size; border-radius: inherit; -webkit-user-select: none; user-select: none; }
 /* Hold fades the corner badges only. The big centre PrepNucleus mark never fades or disappears (owner 2026-11-11). */
 .smd-wm-by, .smd-wm-sm { transition: opacity 160ms ease-out; }

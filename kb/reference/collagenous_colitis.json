@@ -54,16 +54,18 @@
     ],
     "references": [
       "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
-      "British Society of Gastroenterology guidance on microscopic colitis"
+      "British Society of Gastroenterology guidance on microscopic colitis",
+      "Miehlke S et al: European guidelines on microscopic colitis: United European Gastroenterology and European Microscopic Colitis Group statements and recommendations. United European Gastroenterol J 9:13, 2021",
+      "Nguyen GC et al: American Gastroenterological Association Institute guideline on the medical management of microscopic colitis. Gastroenterology 150:242, 2016"
     ],
     "crossLinks": [],
     "management": [
       "Induce remission with oral budesonide as first-line therapy",
-      "Withdraw implicated drugs, particularly non-steroidal anti-inflammatory drugs and proton-pump inhibitors",
+      "Withdraw drugs whose start matches symptom onset, particularly non-steroidal anti-inflammatory drugs, proton-pump inhibitors and SSRIs",
       "Symptomatic relief of mild disease with antidiarrhoeals such as loperamide",
-      "Consider a bile-acid sequestrant such as colestyramine where bile-acid malabsorption contributes",
+      "Consider a bile-acid sequestrant such as colestyramine where bile-acid diarrhoea is shown, and test for it if budesonide fails",
       "Identify and treat associated coeliac disease and thyroid dysfunction",
-      "Low-dose maintenance budesonide for frequent relapse, reserving immunomodulators or biologics for refractory disease",
+      "Low-dose maintenance budesonide when symptoms return after stopping; thiopurines, anti-TNF drugs or vedolizumab for selected budesonide-refractory patients, avoiding mesalazine, probiotics, bismuth and systemic prednisolone",
       "Advise smoking cessation and arrange gastroenterology follow-up given the relapsing course"
     ]
   },
@@ -258,7 +260,7 @@
           "parameter": "Withdraw implicated drugs",
           "cells": [
             {
-              "text": "Particularly NSAIDs and proton-pump inhibitors"
+              "text": "NSAIDs, proton-pump inhibitors and SSRIs whose start matches symptom onset"
             }
           ],
           "cite": "c1"
@@ -294,7 +296,7 @@
           "parameter": "Maintenance budesonide",
           "cells": [
             {
-              "text": "Low dose for frequent relapse; immunomodulators or biologics for refractory disease"
+              "text": "Low dose when symptoms return after stopping; thiopurine, anti-TNF or vedolizumab if refractory; not mesalazine or probiotics"
             }
           ],
           "cite": "c1"

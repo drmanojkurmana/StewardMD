@@ -649,7 +649,7 @@
         }, function () {
           S.remoteBusy = false; S.remoteWake = true;
           S.wakeUri = (S.now && S.now.trackUri) || "";
-          diag("remote: connect failed (Spotify not running) — Wake Spotify offered");
+          diag("remote: connect failed (Spotify not running); Wake Spotify offered");
           if (S.sheet) paintSheet();
           return false;
         });
@@ -771,7 +771,7 @@
       var t = S.player.track;
       h += '<div class="pn-sound-sp-now"><b>' + esc(t.name) + "</b><small>" + esc(t.artists) + (S.player.device ? " · " + esc(S.player.device.name) : "") + "</small></div>";
     } else {
-      h += '<p class="pn-sound-sp-note">Nothing is playing. Pick a playlist or search below — it starts on your Spotify.</p>';
+      h += '<p class="pn-sound-sp-note">Nothing is playing. Pick a playlist or search below: it starts on your Spotify.</p>';
     }
     if (!G.PREP_SOUND_PLAYER && S.premium) {
       var playing = !!(S.player && S.player.playing);

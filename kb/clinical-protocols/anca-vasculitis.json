@@ -1,0 +1,125 @@
+{
+ "id": "anca-vasculitis",
+ "title": "ANCA vasculitis",
+ "subject": "rheumatology-dermatology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "ANCA vasculitis",
+  "wegener's granulomatosis",
+  "anca associated vasculitis",
+  "GPA",
+  "Wegener granulomatosis",
+  "MPA",
+  "Microscopic polyangiitis",
+  "EGPA",
+  "Churg-Strauss"
+ ],
+ "summary": "Suspect ANCA-associated vasculitis urgently in any patient with rapidly progressive glomerulonephritis (haematuria + rising creatinine), haemoptysis/diffuse alveolar haemorrhage, chronic crusting sinusitis, or mononeuritis multiplex.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Pulmonary-renal syndrome (medical emergency): haemoptysis/diffuse alveolar haemorrhage (bilateral alveolar infiltrates, falling Hb) + rapidly progressive glomerulonephritis (dysmorphic RBCs, RBC casts, rising creatinine).",
+    "GPA (c-ANCA / PR3-ANCA): chronic crusting/bloody sinusitis, septal perforation/saddle-nose deformity, subglottic stenosis (stridor), cavitating pulmonary nodules, orbital pseudotumour, and RPGN.",
+    "MPA (p-ANCA / MPO-ANCA): pauci-immune necrotising RPGN, alveolar haemorrhage, palpable purpura, and mononeuritis multiplex (foot drop/wrist drop), without granulomatous ENT disease.",
+    "EGPA (Churg-Strauss): adult-onset severe asthma, chronic rhinosinusitis/polyps, marked peripheral eosinophilia (>10% or >1500/uL), neuropathy, and cardiomyopathy (ANCA positive in ~40%)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Suspect ANCA-associated vasculitis urgently in any patient with rapidly progressive glomerulonephritis (haematuria + rising creatinine), haemoptysis/diffuse alveolar haemorrhage, chronic crusting sinusitis, or mononeuritis multiplex; never delay high-dose corticosteroids when organ/life-threatening disease is present, and induce remission with Rituximab (or Cyclophosphamide) plus glucocorticoids and mandatory PJP prophylaxis.",
+    "Check immediately for life-threatening alveolar haemorrhage (SpO2, haemoptysis, CXR, rapid Hb drop), AKI/hyperkalaemia, or stridor (subglottic stenosis).",
+    "Send urgent ANCA (PR3-ELISA and MPO-ELISA + IIF), anti-GBM antibody (to exclude Goodpasture), urinalysis/microscopy, RFT, CBC, and chest CT.",
+    "Exclude active infection/TB (in India, cavitating lung nodules + haemoptysis closely mimic pulmonary TB, check sputum Xpert MTB/RIF + blood cultures) BEFORE escalating heavy immunosuppression, without delaying lifesaving IV steroids if confirmed/highly likely DAH or RPGN.",
+    "Arrange urgent rheumatology + nephrology consult and kidney (or affected organ) biopsy."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "PR3-ANCA and MPO-ANCA (antigen-specific ELISA, superior to IIF alone) PLUS anti-GBM antibody, ANA, dsDNA, C3/C4 (normal C3/C4 in AAV vs low in lupus/cryoglobulinaemia).",
+    "Urine microscopy (dysmorphic RBCs, RBC casts), UPCR, serial serum creatinine, CBC (eosinophilia in EGPA), ESR/CRP.",
+    "HRCT chest (nodules/cavities, ground-glass DAH) and renal biopsy (pauci-immune crescentic glomerulonephritis, confirms diagnosis and prognosis).",
+    "Mandatory pre-immunosuppression screen: Sputum Xpert/CXR/IGRA (TB), HBsAg/anti-HBc, anti-HCV, HIV."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Organ- or life-threatening GPA/MPA induction (KDIGO 2024 / EULAR 2022): IV Methylprednisolone pulse (500 to 1000 mg/day x 1 to 3 d) -> reduced-dose oral Prednisolone taper (PEXIVAS protocol, OR Avacopan 30 mg BID steroid-sparer) PLUS Rituximab (preferred, especially in relapsing/PR3+/young fertility-preserving) OR IV/oral Cyclophosphamide.",
+    "Plasma exchange (PLEX): Consider in severe RPGN (serum creatinine >3.4 mg/dL / >300 umol/L or dialysis-requiring) or refractory DAH / dual anti-GBM positivity.",
+    "Remission maintenance (>=24 to 48 months): Rituximab 500 mg IV every 6 months (1st-line) OR Azathioprine / Methotrexate (if eGFR >60).",
+    "Mandatory infection prophylaxis: TMP-SMX (PJP prophylaxis) for all patients on cyclophosphamide, rituximab, or >=20 mg prednisolone, plus bone protection and inactivated vaccines."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate ICU/hospital admission for diffuse alveolar haemorrhage, RPGN/AKI, subglottic stenosis, cardiac involvement, or mononeuritis multiplex.",
+    "Mandatory urgent rheumatology and nephrology co-management."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Misdiagnosing GPA cavitating lung nodules as 'smear-negative pulmonary TB' and giving months of ATT while irreversible renal failure develops (always check urine microscopy and ANCA).",
+    "Forgetting PJP prophylaxis (TMP-SMX) during induction with cyclophosphamide/rituximab + high-dose steroids.",
+    "Failing to screen for Hepatitis B and TB before rituximab/cyclophosphamide."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Glucocorticoid induction",
+   "dose": "IV Methylprednisolone 500 to 1000 mg IV OD x 1 to 3 days (for severe RPGN/DAH), then PEXIVAS weight-based reduced-dose Prednisolone (<50 kg: 50 mg; 50-75 kg: 60 mg; >75 kg: 75 mg/day; halved in Week 2 [25/30/40 mg], 5 mg/day by Weeks 15-20); optional steroid-sparer: Avacopan 30 mg PO BID."
+  },
+  {
+   "name": "Remission induction (1st-line)",
+   "dose": "Rituximab 375 mg/m2 IV weekly x 4 doses (OR 1000 mg IV Day 1 & Day 15) OR IV Cyclophosphamide 15 mg/kg (max 1.2 g) every 2 wk x 3 doses then every 3 wk x 3 to 6 doses (with Mesna + hydration)."
+  },
+  {
+   "name": "Remission maintenance",
+   "dose": "Rituximab 500 mg IV every 6 months (preferred) OR Azathioprine 2 mg/kg/day PO."
+  },
+  {
+   "name": "PJP prophylaxis (mandatory)",
+   "dose": "TMP-SMX (Cotrimoxazole) 160/800 mg (DS) PO 3x/week (or 80/400 mg OD)."
+  },
+  {
+   "name": "EGPA (non-severe relapsing)",
+   "dose": "Mepolizumab 300 mg SC every 4 weeks + low-dose steroid."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Paediatric AAV is rare, managed by paediatric rheumatology/nephrology with weight-based rituximab (375 mg/m2 x 4) or cyclophosphamide + reduced-dose steroids."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust IV Cyclophosphamide per CYCLOPS table (max 1.2 g/pulse): creatinine below 300 umol/L: age <60: 15 mg/kg, age 60 to 70: 12.5 mg/kg, age >70: 10 mg/kg; creatinine 300 to 500 umol/L: age <60: 12.5 mg/kg, age 60 to 70: 10 mg/kg, age >70: 7.5 mg/kg. PJP prophylaxis TMP-SMX: CrCl 15-30 -> 80/400 mg (1 SS tab) 3x/wk (CrCl <15: avoid per label or specialist 1 SS 3x/wk with K+/Cr monitoring). Rituximab needs no renal dose adjustment; avoid Methotrexate if eGFR <60. (CYCLOPS dose table; KDIGO, 2024 also takes off 2.5 mg/kg if GFR <30: use one table, do not combine.)"
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Active severe AAV is high-risk; glucocorticoids, azathioprine, and IVIG are safest; STRICTLY AVOID cyclophosphamide, methotrexate, and mycophenolate; defer pregnancy until >=6 to 12 months of stable remission."
+  }
+ ],
+ "sources": [
+  {
+   "org": "KDIGO",
+   "title": "KDIGO 2024 Clinical Practice Guideline for the Management of Antineutrophil Cytoplasmic Antibody (ANCA)-Associated Vasculitis",
+   "year": 2024,
+   "url": "https://doi.org/10.1016/j.kint.2023.10.008"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

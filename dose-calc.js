@@ -248,7 +248,7 @@
   if (typeof module !== "undefined" && module.exports) { module.exports = ENGINE; return; }
 
   /* ================================ DATA ================================ */
-  var VER = "dr1", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
+  var VER = "dr4", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
   function gunzipText(gz) {
     // A server that sends the .gz with Content-Encoding: gzip has already inflated it.
     if (!(gz[0] === 0x1f && gz[1] === 0x8b)) return Promise.resolve(new TextDecoder().decode(gz));
@@ -337,19 +337,20 @@
   function listPatients() {
     var out = [], seen = {};
     try {
-      if (G.ICU && G.ICU.state) { var cur = G.ICU.state(); if (cur && cur.patient && (cur.patient.name || cur.patient.weightKg)) { var c = fromIcuState(cur); c.src = "ICU, open now"; out.push(c); seen[cur.patient._id || c.label] = 1; } }
+      if (G.ICU && G.ICU.state) { var cur = G.ICU.state(); if (cur && cur.patient && (cur.patient.name || cur.patient.weightKg)) { var c = fromIcuState(cur); c.src = "ICU, open now"; c.id = cur.patient._id || ""; c.kind = "icu_open"; out.push(c); seen[cur.patient._id || c.label] = 1; } }
     } catch (e) {}
     try {
       if (G.ICU && G.ICU.listPatients) G.ICU.listPatients().forEach(function (e) {
         var st = e && e.state; if (!st || !st.patient) return;
         var k = st.patient._id || e.id || e.name; if (seen[k]) return; seen[k] = 1;
-        var x = fromIcuState(st, e.name); x.src = e.source === "ward" || e.ward ? "Ward Sync" : "Saved patient"; out.push(x);
+        var isWard = !!(e.source === "ward" || e.ward);
+        var x = fromIcuState(st, e.name); x.src = isWard ? "Ward Sync" : "Saved patient"; x.id = e.id || st.patient._id || ""; x.kind = isWard ? "ward_sync" : "icu_saved"; out.push(x);
       });
     } catch (e) {}
     try {
       if (G.OPDEMR && G.OPDEMR._state) {
         var o = G.OPDEMR._state(), op = (o && o.patient) || null, v = (o && o.assessVals) || {};
-        if (op && (op.name || v.Weight)) out.push({ label: op.name || "OPD patient", src: "OPD, open now", sub: [op.age ? op.age + " y" : "", op.sex || op.gender || "", v.Weight ? v.Weight + " kg" : "no weight"].filter(Boolean).join(" · "),
+        if (op && (op.name || v.Weight)) out.push({ label: op.name || "OPD patient", src: "OPD, open now", id: op.id || "", kind: "opd_open", sub: [op.age ? op.age + " y" : "", op.sex || op.gender || "", v.Weight ? v.Weight + " kg" : "no weight"].filter(Boolean).join(" · "),
           patient: { weight: v.Weight || "", height: v.Height || "", age: op.age || "", ageUnit: "years", sex: /^m/i.test(op.sex || op.gender || "") ? "M" : /^f/i.test(op.sex || op.gender || "") ? "F" : "", scr: "" } });
       }
     } catch (e) {}
@@ -395,7 +396,7 @@
       "#doseCalc input::placeholder{color:var(--dc-mut);opacity:1}",
       "#doseCalc label{display:flex;flex-direction:column;gap:4px;font:600 12.5px var(--dc-f);color:var(--dc-mut);min-width:0}",
       "#doseCalc input,#doseCalc select{width:100%;box-sizing:border-box;font:400 16px var(--dc-f);color:var(--dc-ink);background:var(--dc-fill);border:0;border-radius:10px;padding:10px 12px;min-height:44px;-webkit-appearance:none;appearance:none}",
-      "#doseCalc input:focus,#doseCalc select:focus{outline:2px solid var(--dc-acc);outline-offset:-2px}",
+      "#doseCalc input:focus,#doseCalc select:focus{outline:none;box-shadow:none}",
       "#doseCalc .dc-req{color:var(--dc-bad)}",
       "#doseCalc .dc-age{display:flex;align-items:center;flex:1;min-width:0;gap:10px}#doseCalc .dc-age input{flex:1;min-width:0}#doseCalc .dc-age select{flex:0 0 78px;width:78px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' fill='none' stroke='%23808b90' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5l3.5-3.5L8 5M1 9l3.5 3.5L8 9'/%3E%3C/svg%3E\") right center no-repeat;color:var(--dc-acc);padding:0 14px 0 0;min-height:44px;border-radius:0;text-align:right;text-align-last:right}",
       "#doseCalc .dc-seg{display:flex;flex:0 0 190px;background:var(--dc-fill);border-radius:9px;padding:2px}#doseCalc .dc-seg button{position:relative;flex:1;min-height:32px;border:0;border-radius:7px;background:none;color:var(--dc-ink);font:500 14px var(--dc-f);cursor:pointer;transition:background-color .16s ease-out,box-shadow .16s ease-out}#doseCalc .dc-seg button::after{content:'';position:absolute;inset:-6px 0}#doseCalc .dc-seg button[aria-pressed=true]{background:var(--dc-on);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.16)}#doseCalc button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}#doseCalc button:active{opacity:.65}",
@@ -530,6 +531,20 @@
       '<div class="dc-der">Neonatal band table from the baby record: ' + esc(N.summary() || "no baby entered") + '. <button class="dc-chg" data-neo-babyrec="' + esc(band.id) + '">Baby record</button></div></div>' };
   }
   function withNeo(p) { var o = {}; Object.keys(p).forEach(function (k) { o[k] = p[k]; }); o.neoStrict = true; return o; }
+  /* The drug list's own line for this drug (drugs.js), read live so the list and the calculator cannot disagree. Adults only. */
+  function wardEntry(x) {
+    var L = (G.MEDDRUGS && G.MEDDRUGS._list) || [];
+    for (var i = 0; i < L.length; i++) if (findDrug(L[i].generic) === x) return L[i];
+    return null;
+  }
+  function wardLine(x, res) {
+    var w = wardEntry(x), age = res.derived && res.derived.ageY; if (!w || (age != null && age < 18)) return "";
+    return '<div class="dc-row"><div class="dc-ctx">Usual adult dose</div><div class="dc-fixed">' + esc(w.dose) + '</div><div class="dc-src">' +
+      (w.label ? "From the US FDA drug label." : w.checked ? "Ward dose, checked against the US FDA label and guidelines." : "Usual practice dose, not from a US drug label.") + "</div>" +
+      (w.more ? '<div class="dc-src">' + esc(w.more) + "</div>" : "") +
+      (w.guide ? '<div class="dc-src"><b>Guideline use, not on the label:</b> ' + esc(w.guide) + "</div>" : "") + "</div>";
+  }
+  function footText(x) { return "Calculated from the StewardMD monograph" + (x.lb ? ", which cites the US FDA drug label" : "") + ". Decision support: verify before prescribing."; }
   function resultHtml() {
     var x = S.drug, strict = neoOn(), res = compute(x, strict ? withNeo(S.p) : S.p), h = '<section class="dc-card" aria-live="polite"><div class="dc-drug"><b>' + esc(x.n) + '</b><button class="dc-chg" data-dc="change">Change drug</button></div><div class="dc-cls">' + esc(x.c) + "</div>";
     if (res.errors) return h + res.errors.map(function (e) { return '<div class="dc-err">' + esc(e) + "</div>"; }).join("") + "</section>";
@@ -584,7 +599,7 @@
       if (H.text) h += "<details" + (H.noRule ? " open" : "") + "><summary>Monograph liver note</summary><div class=\"dc-src\">" + esc(H.text) + "</div></details>";
       h += "</div>";
     }
-    return h + other + '<div class="dc-foot">Calculated from the StewardMD monograph shown above. Decision support: verify before prescribing.</div></section>';
+    return h + wardLine(x, res) + other + '<div class="dc-foot">' + footText(x) + "</div></section>";
   }
 
   /* ---------------- Result-first layout (flag smd_dose_v3) ----------------
@@ -653,13 +668,13 @@
     h += '<h3 class="dc-sec">Check before prescribing</h3><div class="dc-alerts">' + alerts3(x, res, row).map(alertHtml).join("") + "</div>";
     if (res.other.length) h += "<details><summary>Other doses for this drug (" + res.other.length + ")</summary>" + res.other.map(function (o) { return '<div class="dc-row"><div class="dc-ctx">' + esc(o.ctx || "Dose") + (o.rt ? " · " + esc(o.rt) : "") + '</div><div class="dc-fixed">' + esc(o.d) + "</div>" + (o.t || o.note ? '<div class="dc-src">' + esc([o.t, o.note].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>"; }).join("") + "</details>";
     S._copy = x.n + ": " + (A ? A.value : l0.value) + (row.row.rt ? ", " + row.row.rt : "") + (row.row.ctx ? " (" + row.row.ctx + ")" : "") + (A ? ". " + A.pct + "% of " + l0.value + " for " + A.why + " function" : "") + ". " + l0.working + ". StewardMD dose calculator: verify before prescribing.";
-    return h + '<div class="dc-foot">Calculated from the StewardMD monograph. Decision support: verify before prescribing.</div></section>';
+    return h + wardLine(x, res) + '<div class="dc-foot">' + footText(x) + "</div></section>";
   }
   // Keep the chosen indication chip in view (the strip scrolls sideways; long names run off screen).
   function showChip() { var c = root && root.querySelector(".dc-ind [aria-pressed=true]"); if (c) { var st = c.parentNode; st.scrollLeft = Math.max(0, c.offsetLeft - 16); } }
   function resHtml() { return root && root.classList.contains("dc3") ? resultHtml3() : resultHtml(); }
   function copyDose(btn) {
-    var t = S._copy || "", done = function () { haptic(); btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy dose"; }, 1500); };
+    var t = S._copy || "", done = function () { try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.success) G.SMD_HAPTICS.success(); } catch (e0) {} btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy dose"; }, 1500); };
     try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () { fallback(); }); return; } } catch (e) {}
     fallback();
     function fallback() { try { var a = D.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0"; D.body.appendChild(a); a.select(); D.execCommand("copy"); a.remove(); done(); } catch (e) {} }

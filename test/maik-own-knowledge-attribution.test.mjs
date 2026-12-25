@@ -43,7 +43,7 @@ test("searchQuestion spells out potassium/sodium values and mx/abx, but not vita
 test("stripDoseLines marks unchecked dose sentences, keeps unit-less targets and the rest", () => {
   const L = loadLocal();
   const r = L.stripDoseLines("- For high-risk TLS, rasburicase (10-20 mg IV every 12 hours) is used. Monitor potassium closely.\nTarget INR is 2.5-3.5.");
-  assert.match(r.text, /rasburicase \(10-20 mg IV every 12 hours\) is used \(dose not checked against your book\)\./);
+  assert.match(r.text, /rasburicase \(10-20 mg IV every 12 hours\) is used \(dose not checked: confirm it in the Drug Database\)\./);
   assert.match(r.text, /Monitor potassium closely\.$/m);
   assert.match(r.text, /Target INR is 2\.5-3\.5\.$/m);
   assert.doesNotMatch(r.text, /INR is 2\.5-3\.5 \(dose not checked/);
@@ -74,4 +74,13 @@ test("gemma4Turns wraps system and user in Gemma 4 turns only for a chatFormat g
   assert.equal(g.system, "");
   assert.equal(g.nPredict, 10);
   assert.equal(a.system, "You are MaiK.", "the caller's object is not mutated");
+});
+
+test("NeoPulse on a critical phone shows the sources without running the model", async () => {
+  const L = loadLocal();
+  L.noteHeat({ thermalEnd: "critical" });
+  const r = await L.webPolish("CAP?", [{ url: "https://www.cdc.gov/cap", title: "CDC", site: "CDC", text: "Amoxicillin 500 mg three times daily for 5 days." }], { pack: "maik-lite", neopulse: true });
+  assert.equal(r.polished, false);
+  assert.match(r.text, /too hot/);
+  L.noteHeat({ thermalEnd: "nominal" });
 });

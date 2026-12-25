@@ -179,77 +179,14 @@
     return POPULATION_RE.test(String(text || "")) ? "pediatric" : "adult";
   }
 
-  /* Comprehensive Fixed-Dose Combination (FDC) standard strength registry for Indian practice.
-   * Enables exact substitution matching for major combination medicines that lack numeric tokens
-   * in brand names (e.g. Zerodol-P, Combiflam, Pan-D, Ultracet, Ciplox-TZ, Ascoril-LS). */
-  var FDC_REGISTRY = {
-    "levocetirizine+montelukast": {
-      defaultAdult: "brand:5mg|10mg",
-      defaultPed: "brand:2.5mg|4mg"
-    },
-    "aceclofenac+paracetamol": {
-      defaultAdult: "brand:100mg|325mg"
-    },
-    "ibuprofen+paracetamol": {
-      defaultAdult: "brand:400mg|325mg",
-      defaultPed: "brand:100mg|162.5mg"
-    },
-    "domperidone+pantoprazole": {
-      defaultAdult: "brand:30mg|40mg"
-    },
-    "domperidone+rabeprazole": {
-      defaultAdult: "brand:30mg|20mg"
-    },
-    "domperidone+omeprazole": {
-      defaultAdult: "brand:10mg|20mg"
-    },
-    "domperidone+esomeprazole": {
-      defaultAdult: "brand:30mg|40mg"
-    },
-    "paracetamol+tramadol": {
-      defaultAdult: "brand:325mg|37.5mg"
-    },
-    "ciprofloxacin+tinidazole": {
-      defaultAdult: "brand:500mg|600mg"
-    },
-    "ofloxacin+ornidazole": {
-      defaultAdult: "brand:200mg|500mg"
-    },
-    "cefixime+ofloxacin": {
-      defaultAdult: "brand:200mg|200mg"
-    },
-    "ambroxol+guaifenesin": {
-      defaultAdult: "brand:30mg|50mg",
-      defaultPed: "brand:15mg|50mg"
-    },
-    "ambroxol+guaifenesin+levosalbutamol": {
-      defaultAdult: "brand:1mg|30mg|50mg"
-    },
-    "ambroxol+guaifenesin+terbutaline": {
-      defaultAdult: "brand:1.25mg|30mg|50mg"
-    },
-    "diclofenac+paracetamol": {
-      defaultAdult: "brand:50mg|325mg"
-    },
-    "glimepiride+metformin": {
-      defaultAdult: "brand:1mg|500mg"
-    },
-    "amlodipine+telmisartan": {
-      defaultAdult: "brand:5mg|40mg"
-    },
-    "hydrochlorothiazide+telmisartan": {
-      defaultAdult: "brand:12.5mg|40mg"
-    },
-    "hydrochlorothiazide+losartan": {
-      defaultAdult: "brand:12.5mg|50mg"
-    },
-    "atorvastatin+clopidogrel": {
-      defaultAdult: "brand:10mg|75mg"
-    },
-    "drotaverine+mefenamic acid": {
-      defaultAdult: "brand:80mg|250mg"
-    }
-  };
+  /* NO strength registry, on purpose (audit 02-clinical-tools P0, owner-approved 2026-12-12).
+   * A previous FDC_REGISTRY stamped one hardcoded "standard" strength onto 21 bare Indian
+   * fixed-dose combinations (Pan-D, Montair LC, Zerodol-P, Combiflam and kin) whenever the brand
+   * name carried no numbers. Those combinations exist at several strengths, so the stamp could
+   * pick a 2x or 3x wrong dose (plain pantoprazole+domperidone 40mg+10mg was read as 40mg+30mg).
+   * Removed entirely: a strength now comes only from the composition parentheses, from explicit
+   * numbers in a brand name, or from the doctor tapping one strength in the picker (choose()
+   * returns strengthGroups for that). Nothing in this file guesses a strength. */
 
   /* The provenance-tagged strength key. "" means the strength could not be established, which makes
    * the product ineligible as either side of a substitution. */
@@ -263,27 +200,36 @@
     var bs = brandStrengths(rec && rec.brand, formFamily);
     if (bs.length) return "brand:" + bs.map(strengthText).join("|");
 
-    // Rx line dose fallback (e.g. prescribed dose "40", "650", "500", "500mg")
-    if (rec && rec.dose) {
-      var dStr = String(rec.dose).trim();
-      var hasUnit = /(?:mg|mcg|ug|g|gm|iu|%)\b/i.test(dStr);
-      var num = parseFloat(dStr);
-      if (hasUnit || (num > 10)) {
-        var ds = brandStrengths(dStr, formFamily);
-        if (ds.length) return "brand:" + ds.map(strengthText).join("|");
-      }
-    }
-
-    // Standard fixed-dose combination resolution (e.g. Levocetirizine + Montelukast, Zerodol-P, Combiflam, Pan-D)
-    var compKey = compositionKey(rec && rec.composition);
-    var fdc = FDC_REGISTRY[compKey];
-    if (fdc) {
-      var s = String((rec && rec.brand) || "");
-      if (fdc.defaultPed && POPULATION_RE.test(s)) return fdc.defaultPed;
-      return fdc.defaultAdult;
-    }
-
+    // No dose fallback and no registry fallback: the Rx line's dose field is a count ("1 tab")
+    // as often as a strength, and a bare combination's "standard" strength does not exist.
+    // "" means not explicit, and choose() then asks the doctor to pick (strengthGroups).
     return "";
+  }
+
+  /* Where a strength key came from, as one honest word for display: "composition" (the
+   * parentheses), "brand name" (numbers in the brand), "doctor" (tapped in the picker) or
+   * "unknown". The prefix already encodes the first two; a doctor-picked key keeps the prefix
+   * of the group it came from, so provenance is never rewritten after the tap. */
+  function strengthProvenance(key) {
+    if (!key) return "unknown";
+    if (key.indexOf("comp:") === 0) return "composition";
+    if (key.indexOf("brand:") === 0) return "brand name";
+    return "unknown";
+  }
+
+  /* Human label for a strength key, with its provenance kept in the words: a comp: key can name
+   * each ingredient, a brand: key cannot pair numbers to ingredients so it lists the numbers. */
+  function strengthLabel(key) {
+    if (!key) return "";
+    if (key.indexOf("comp:") === 0) {
+      return key.slice(5).split("|").map(function (p) {
+        return p.replace("=", " ");
+      }).join(" + ") + " (from composition)";
+    }
+    if (key.indexOf("brand:") === 0) {
+      return key.slice(6).split("|").join(", ") + " (from brand name)";
+    }
+    return key;
   }
 
   /* ======================================================================
@@ -332,25 +278,16 @@
    *   same population target (adult vs pediatric)
    *   on the market (not discontinued)
    * Anything else returns a reason, which the UI can show instead of a product. */
+  /* Strict identity, provenance included (audit P0): the earlier version stripped the comp:/brand:
+   * prefixes and the ingredient names before comparing, so a composition-established strength could
+   * match a brand-name-established one and numbers could pair to the wrong ingredients. Keys are
+   * built canonically (ingredients sorted, brand numbers sorted), so identical truths already
+   * produce identical strings and nothing needs normalising here. */
   function strengthsEqual(k1, k2) {
-    if (!k1 || !k2) return false;
-    if (k1 === k2) return true;
-    var normVal = function (k) {
-      if (k.indexOf("comp:") === 0) {
-        return k.slice(5).split("|").map(function (p) {
-          var eq = p.indexOf("=");
-          return eq >= 0 ? p.slice(eq + 1) : p;
-        }).sort().join("|");
-      }
-      if (k.indexOf("brand:") === 0) {
-        return k.slice(6).split("|").sort().join("|");
-      }
-      return k;
-    };
-    return normVal(k1) === normVal(k2);
+    return !!k1 && k1 === k2;
   }
 
-  function eligibility(rx, cand) {
+  function eligibility(rx, cand, opts) {
     if (!rx || !cand) return { ok: false, reason: "missing_record" };
     if (cand.discontinued) return { ok: false, reason: "discontinued" };
     var rxComp = rx.composition || "";
@@ -371,12 +308,55 @@
     if (!cand.composition && rxComp) {
       candForStrength = Object.assign({}, cand, { composition: rxComp });
     }
-    var rk = strengthKey(rx), ck = strengthKey(candForStrength);
+    // opts.strengthKey is a strength the doctor tapped in the picker for this line. It stands in
+    // for the prescribed side only; the candidate still has to establish that same key itself.
+    var rk = (opts && opts.strengthKey) || strengthKey(rx), ck = strengthKey(candForStrength);
     if (!rk || !ck) return { ok: false, reason: "strength_unknown" };
     if (!strengthsEqual(rk, ck)) return { ok: false, reason: "strength_mismatch" };
     return { ok: true, reason: "exact" };
   }
-  function eligible(rx, cand) { return eligibility(rx, cand).ok; }
+  function eligible(rx, cand, opts) { return eligibility(rx, cand, opts).ok; }
+
+  /* The alternatives the doctor may pick from when the prescribed strength is not explicit:
+   * every candidate that passes every NON-strength check (same ingredients, form, release,
+   * population, on the market, priceable), grouped by the strength it establishes itself.
+   * Candidates with no explicit strength join no group: grouping them would mean guessing.
+   * Groups carry their provenance and product count, cheapest course first for display. */
+  function strengthGroups(rx, candidates, required) {
+    var groups = {}, order = [];
+    var rxComp = (rx && rx.composition) || "";
+    var rf = normalizeForm(rx && rx.form) || normalizeForm(rx && rx.brand);
+    (candidates || []).forEach(function (rec) {
+      if (!rec || !rec.brand || rec.discontinued) return;
+      var candComp = rec.composition || rxComp;
+      if (compositionKey(rxComp) !== compositionKey(candComp)) return;
+      var cf = normalizeForm(rec.form) || normalizeForm(rec.brand);
+      if (!rf || !cf || rf !== cf) return;
+      if (releaseKey((rx.brand || "") + " " + (rx.form || "")) !== releaseKey((rec.brand || "") + " " + (rec.form || ""))) return;
+      if (populationKey((rx.brand || "") + " " + (rx.form || "")) !== populationKey((rec.brand || "") + " " + (rec.form || ""))) return;
+      var candForStrength = rec;
+      if (!rec.composition && rxComp) candForStrength = Object.assign({}, rec, { composition: rxComp });
+      var ck = strengthKey(candForStrength);
+      if (!ck) return;
+      var cost = required ? courseCost(rec, required) : null;
+      if (required && !cost) return;
+      var g = groups[ck];
+      if (!g) {
+        g = groups[ck] = {
+          key: ck, label: strengthLabel(ck), provenance: strengthProvenance(ck),
+          count: 0, minCourseCost: null
+        };
+        order.push(g);
+      }
+      g.count++;
+      if (cost && (g.minCourseCost == null || cost.courseCost < g.minCourseCost)) g.minCourseCost = cost.courseCost;
+    });
+    order.sort(function (a, b) {
+      var av = parseFloat(a.key.replace(/^[^0-9]*/, "")), bv = parseFloat(b.key.replace(/^[^0-9]*/, ""));
+      return (av - bv) || String(a.key).localeCompare(String(b.key));
+    });
+    return order;
+  }
 
   /* ======================================================================
    * 4. PRICE — course cost, not pack MRP
@@ -558,6 +538,7 @@
   }
 
   function option(c, category, sub) {
+    var sk = c.strengthKey || strengthKey(c.rec) || null;
     return {
       category: category, label: sub,
       id: c.rec.id, brand: c.rec.brand, manufacturer: c.rec.manufacturer || "",
@@ -567,6 +548,12 @@
       packsRequired: c.cost ? c.cost.packsRequired : null,
       unitsPerPack: c.cost ? c.cost.unitsPerPack : null,
       requiredUnits: c.cost ? c.cost.requiredUnits : null,
+      // The strength this option was matched at, and where it came from. For the prescribed card
+      // after a picker tap this is the tapped key with provenance "doctor"; the key itself still
+      // carries its composition/brand-name prefix, so the source is never rewritten.
+      strengthKey: sk,
+      strengthLabel: sk ? strengthLabel(sk) : "",
+      strengthProvenance: c.strengthProvenance || strengthProvenance(sk),
       tier: c.tier, score: c.score || null, record: c.rec
     };
   }
@@ -584,11 +571,26 @@
     var required = requiredQuantity(rx || {}, formFamily);
     var rxTier = tierOf(rx && rx.manufacturer);
     var rxCost = required ? courseCost(rx, required) : null;
-    var prescribed = option({ rec: rx || {}, cost: rxCost, tier: rxTier }, "prescribed", "Original Choice");
+    /* The strength this line matches at. Explicit (composition or brand-name numbers) matches on
+     * its own. opts.strengthKey is the doctor's one-tap pick from strengthGroups below. Anything
+     * else is unknown and stays unknown: no default is ever substituted (see the registry note). */
+    var rxOwnKey = strengthKey(rx || {});
+    var rxKey = opts.strengthKey || rxOwnKey;
+    var rxProv = opts.strengthKey ? "doctor" : strengthProvenance(rxOwnKey);
+    var prescribed = option({ rec: rx || {}, cost: rxCost, tier: rxTier, strengthKey: rxKey || null, strengthProvenance: rxProv }, "prescribed", "Original Choice");
 
     var block = restricted(rx || {});
-    if (block) return { prescribed: prescribed, generic: null, balanced: null, premium: null, eligibleCount: 0, required: required, blocked: true, reason: block };
-    if (!required) return { prescribed: prescribed, generic: null, balanced: null, premium: null, eligibleCount: 0, required: null, blocked: false, reason: "no_course_quantity" };
+    if (block) return { prescribed: prescribed, generic: null, balanced: null, premium: null, eligibleCount: 0, required: required, blocked: true, reason: block, strengthKey: rxKey || null, strengthProvenance: rxProv, needsStrength: false };
+    if (!required) return { prescribed: prescribed, generic: null, balanced: null, premium: null, eligibleCount: 0, required: null, blocked: false, reason: "no_course_quantity", strengthKey: rxKey || null, strengthProvenance: rxProv, needsStrength: false };
+
+    if (!rxKey) {
+      return {
+        prescribed: prescribed, generic: null, balanced: null, premium: null,
+        eligibleCount: 0, required: required, blocked: false, reason: "strength_unknown",
+        strengthKey: null, strengthProvenance: "unknown", needsStrength: true,
+        strengthGroups: strengthGroups(rx || {}, candidates || [], required)
+      };
+    }
 
     var pool = [];
     (candidates || []).forEach(function (rec) {
@@ -596,12 +598,12 @@
       if (rx && rx.id != null && rec.id != null && String(rec.id) === String(rx.id)) return;  // the doctor's own product has its own card
       if (!rec.composition && rx && rx.composition) rec.composition = rx.composition;
       if (!rec.pack && rec.form) rec.pack = rec.form;
-      if (!eligible(rx, rec)) return;
+      if (!eligible(rx, rec, { strengthKey: rxKey })) return;
       var cost = courseCost(rec, required);
       if (!cost) return;                      // no readable price or pack -> cannot be offered as a cost option
       pool.push({ rec: rec, cost: cost, tier: tierOf(rec.manufacturer) });
     });
-    if (!pool.length) return { prescribed: prescribed, generic: null, balanced: null, premium: null, eligibleCount: 0, required: required, blocked: false, reason: "no_validated_alternatives" };
+    if (!pool.length) return { prescribed: prescribed, generic: null, balanced: null, premium: null, eligibleCount: 0, required: required, blocked: false, reason: "no_validated_alternatives", strengthKey: rxKey, strengthProvenance: rxProv, needsStrength: false };
 
     var costs = pool.map(function (c) { return c.cost.courseCost; });
     var lo = Math.min.apply(null, costs), hi = Math.max.apply(null, costs);
@@ -632,6 +634,7 @@
     return {
       prescribed: prescribed, generic: generic, balanced: balanced, premium: premium,
       eligibleCount: pool.length, required: required, blocked: false, reason: "ok",
+      strengthKey: rxKey, strengthProvenance: rxProv, needsStrength: false,
       weights: opts.weights || WEIGHTS
     };
   }
@@ -662,10 +665,17 @@
    * never lost by recording a selection. */
   function auditEntry(o) {
     o = o || {};
+    var prod = function (p) {
+      if (!p) return null;
+      return {
+        id: p.id, brand: p.brand, manufacturer: p.manufacturer, composition: p.composition, mrp: p.mrp,
+        strengthKey: p.strengthKey || null, strengthProvenance: p.strengthProvenance || "unknown"
+      };
+    };
     return {
       prescriptionId: o.prescriptionId || null,
-      originalProduct: o.original ? { id: o.original.id, brand: o.original.brand, manufacturer: o.original.manufacturer, composition: o.original.composition, mrp: o.original.mrp } : null,
-      alternativeProduct: o.alternative ? { id: o.alternative.id, brand: o.alternative.brand, manufacturer: o.alternative.manufacturer, composition: o.alternative.composition, mrp: o.alternative.mrp } : null,
+      originalProduct: prod(o.original),
+      alternativeProduct: prod(o.alternative),
       category: o.category || null,
       reasonShown: o.reasonShown || null,
       priceAtTime: o.alternative ? o.alternative.mrp : null,
@@ -698,6 +708,8 @@
   var API = {
     norm: norm, canonStrength: canonStrength, parseComposition: parseComposition, compositionKey: compositionKey,
     normalizeForm: normalizeForm, releaseKey: releaseKey, brandStrengths: brandStrengths, strengthKey: strengthKey,
+    strengthProvenance: strengthProvenance, strengthLabel: strengthLabel, strengthGroups: strengthGroups,
+    strengthsEqual: strengthsEqual,
     restricted: restricted, eligibility: eligibility, eligible: eligible,
     parsePack: parsePack, requiredQuantity: requiredQuantity, courseCost: courseCost,
     tierOf: tierOf, choose: choose, totals: totals, auditEntry: auditEntry,

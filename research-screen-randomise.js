@@ -312,7 +312,7 @@
     h.push('<div id="rmd-blinding-result-box" style="margin-top:14px; background: var(--rmd-fill); border:1px solid var(--rmd-line); color: var(--rmd-ink); padding:12px; border-radius:6px;">');
     h.push('<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">');
     h.push('<strong style="font-size:13px; color: var(--rmd-acc);">Methods Section Paragraph:</strong>');
-    h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="copy-blinding-para">Copy</button>');
+    h.push(SMD.iconBtn ? SMD.iconBtn("copy", "Copy methods paragraph", 'data-rmd="copy-blinding-para"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="copy-blinding-para">Copy</button>');
     h.push('</div>');
     h.push('<p id="rmd-blinding-text" style="font-size:13px; margin:0; line-height:1.45; color: var(--rmd-ink);">' + esc(currentParagraph) + '</p>');
     h.push('</div>');
@@ -421,6 +421,7 @@
         var textEl = container.querySelector("#rmd-blinding-text");
         if (textEl && G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
           G.navigator.clipboard.writeText(textEl.textContent).then(function () {
+            try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {}
             copyBlindingBtn.textContent = "Copied!";
             setTimeout(function () { copyBlindingBtn.textContent = "Copy"; }, 2000);
           });

@@ -6,10 +6,10 @@
    Kill switch (same rule as the home tile in home.js): localStorage smd_tokos = "0" or ?tokos=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "tok14";
-  var CSS = ["specialty.css", "tokos.css", "tokos-sim-labour.css", "tokos-explore-ui.css", "tokos-clinic-us.css", "tokos-clinic-instruments.css"];
+  var V = "tok36-les1";
+  var CSS = ["specialty.css", "tokos.css", "tokos-sim-labour.css", "tokos-explore-ui.css", "tokos-clinic-us.css", "tokos-clinic-instruments.css", "tokos-clinic.css"];
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
-    "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "tokos.js", "tokos-calipers.js", "tokos-ctg.js", "tokos-sim-labour.js", "tokos-explore-ui.js", "tokos-clinic-us.js", "tokos-clinic-instruments.js"];
+    "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "tokos.js", "tokos-calipers.js", "tokos-ctg.js", "tokos-sim-labour.js", "tokos-explore-ui.js", "tokos-clinic-us.js", "tokos-clinic-instruments.js", "tokos-clinic.js"];
   var BASE = G.SMD_TOKOS_BASE || "/tokos/";
   var loading = null;
 
@@ -53,7 +53,7 @@
   }
   function fail() { try { if (G.toast) G.toast("Tokós could not load. Check your connection and try again."); } catch (e) {} }
   // Full-screen loader with a medical fact while the files download (smd-loader.js).
-  function shown(p) { return G.SMD_LOADER ? G.SMD_LOADER.during(p) : p; }
+  function shown(p) { return G.SMD_LOADER ? G.SMD_LOADER.during(p, "TOKOS") : p; }
   function real() { return G.TOKOS && G.TOKOS !== stub ? G.TOKOS : null; }
 
   var stub = {

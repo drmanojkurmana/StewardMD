@@ -513,7 +513,7 @@
       drug: "Vinca Alkaloids (Vincristine / Vinblastine)",
       title: "FATAL IF INTRATHECAL & Severe Paralytic Ileus / Neuropathy",
       symptoms: "FATAL ascending myeloencephalopathy if administered intrathecally. Severe constipation, paralytic ileus, sensorimotor neuropathy.",
-      management: "CRITICAL SAFETY: NEVER administer intrathecally — dispense in a minibag IV infusion ONLY, NEVER in a syringe. Prominently label: 'FOR INTRAVENOUS USE ONLY - FATAL IF GIVEN BY OTHER ROUTES'.\nSingle-Dose Cap: Vincristine capped at 2.0 mg max per single dose to prevent paralytic ileus.\nExtravasation Management: Warm compress (NOT cold) + Hyaluronidase 150–1500 units SC around site."
+      management: "CRITICAL SAFETY: NEVER administer intrathecally; dispense in a minibag IV infusion ONLY, NEVER in a syringe. Prominently label: 'FOR INTRAVENOUS USE ONLY - FATAL IF GIVEN BY OTHER ROUTES'.\nSingle-Dose Cap: Vincristine capped at 2.0 mg max per single dose to prevent paralytic ileus.\nExtravasation Management: Warm compress (NOT cold) + Hyaluronidase 150–1500 units SC around site."
     },
     {
       id: "methotrexate-rescue",
@@ -1633,6 +1633,7 @@
 
     var N = G.SMD_NATIVE;
     if (G.SMD_IS_NATIVE && N && N.sharePdfFromHtml) {
+      try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
       N.sharePdfFromHtml(fullHtml, name, "StewardMD - " + (pr.name || "Protocol sheet")).catch(function () {
         if (G.SMD_PDF && G.SMD_PDF.fromHtml) {
           G.SMD_PDF.fromHtml(fullHtml, name, "StewardMD - " + (pr.name || "Protocol sheet")).catch(function () {

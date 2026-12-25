@@ -10,6 +10,9 @@
    Pure helpers (validate, topics, search, exam picks, due topics) load under node for tests. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var EXAM_N = 30, EXAM_SEC = 90;
 
   /* ================= pure ================= */
@@ -166,6 +169,9 @@
     var ico = I.ico, esc = I.esc, fmt = I.fmt;
     var DECK = opts.id || "mcq", INDEX = opts.index || "decks/mcq/index.json", SEARCH = opts.search || null, SIZE = 20, NEW_CAP = 20, MIX_TOPICS = 3;
     var LETTERS = ["A", "B", "C", "D"];
+    /* A host whose questions live behind another module passes getJSON(path) for the index and topic files,
+       gate(items) -> a {en, hi} reason not to start or null, used(item) for each answer, searchable: false when it has no search, and examByLevel: true when MBBS may sit the exam too. */
+    var getJSON = opts.getJSON || function (p) { return I.getJSON(p); };
     function T(en, hi) { return { en: en, hi: hi }; }
     var STR = {
       title: T("Question bank", "प्रश्न बैंक"), sub: T("Explained answers", "व्याख्या सहित उत्तर"),
@@ -222,7 +228,7 @@
       if (Q.ix) return Promise.resolve(Q.ix);
       if (Q.loading) return Q.loading;
       Q.err = null;
-      Q.loading = I.getJSON(INDEX).then(function (ix) {
+      Q.loading = getJSON(INDEX).then(function (ix) {
         Q.ix = ix; Q.missing = false;
         if (ix.items) { var m = byTopic(ix.items); topics(ix).forEach(function (t) { Q.items[t.id] = m[t.id] || []; }); }
       }, function (e) { if (e && e.status === 404) Q.missing = true; else Q.err = e; }).then(function () { Q.loading = null; return Q.ix; });
@@ -234,7 +240,7 @@
       if (keep !== false && Q.inflight[id]) return Q.inflight[id];
       var t = topicOf(id);
       if (!t || !t.file) return Promise.reject(new Error("no topic " + id));
-      var pr = I.getJSON("decks/" + t.file).then(function (f) {
+      var pr = getJSON("decks/" + t.file).then(function (f) {
         var items = (f.items || []).filter(function (it) { return it.t === id || it.t == null; });
         items.forEach(function (it) { if (it.t == null) it.t = id; });
         if (keep === false) return items;
@@ -254,7 +260,7 @@
     }
     function loadSearch() {
       if (Q.sx) return Promise.resolve(Q.sx);
-      return Q.sxLoad || (Q.sxLoad = I.getJSON(SEARCH).then(function (x) { Q.sx = x; return x; }, function (e) { Q.sxLoad = null; throw e; }));
+      return Q.sxLoad || (Q.sxLoad = getJSON(SEARCH).then(function (x) { Q.sx = x; return x; }, function (e) { Q.sxLoad = null; throw e; }));
     }
     function itemById(id) { var r = null, t; for (t in Q.items) Q.items[t].forEach(function (it) { if (!r && String(it.id) === String(id)) r = it; }); return r; }
     function stats() {
@@ -280,6 +286,7 @@
         '<button type="button" class="sp-btn pri" data-act="mcqbank">' + ico("refresh") + " " + s("retry") + "</button></div></div>", ".sp-btn");
     }
     function open() {
+      Q.stop = null;
       stopTimer();
       I.leave();
       if (Q.mode === "exam" && I.trial("exam") === "used") Q.mode = "study";
@@ -321,11 +328,11 @@
         '<div class="sp-levelrow">' + seg + '<span class="sp-small">' + (Q.mode === "exam" ? s("examLine", { n: EXAM_N, m: EXAM_N * EXAM_SEC / 60 }) : s("studyLine")) + "</span></div>" +
         '<section class="sp-today" aria-label="' + s("title") + '"><p class="sp-small mcq-level">' + (lv === "resident" ? s("resLine") + (I.trial("bank.resident") === "open" ? "" : " " + I.lockBadge("bank.resident")) : s("mbbsLine")) +
         (L() === "hi" ? " " + s("qEnglish") : "") + '</p><p class="sp-today-line">' +
-        (sx.due ? "<b>" + s("due", { n: fmt(sx.due) }) + "</b>" : sx.seen ? s("noDue") : s("fresh")) + "</p>" +
+        (sx.due ? "<b>" + s("due", { n: fmt(sx.due) }) + "</b>" : sx.seen ? s("noDue") : s("fresh")) + "</p>" + (Q.stop ? '<p class="sp-small" role="alert">' + I.tx(Q.stop) + "</p>" : "") +
         '<button type="button" class="sp-btn pri sp-wide" data-act="mcqstart">' + ico("play") + " " + (Q.mode === "exam" ? s("startExam") : s("startQ")) + "</button></section>" +
         '<h2 class="sp-h2">' + s("topics") + "</h2>" + rows +
-        '<h2 class="sp-h2" id="mcqSearchH">' + s("search") + '</h2><div class="mcq-search"><input type="search" id="mcqSearch" placeholder="' + s("searchPh") + '" aria-labelledby="mcqSearchH" aria-describedby="mcqSearchS" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>' +
-        '<p class="sp-small" id="mcqSearchS" role="status"></p><ul class="mcq-results" id="mcqResults"></ul>' +
+        (opts.searchable === false ? "" : '<h2 class="sp-h2" id="mcqSearchH">' + s("search") + '</h2><div class="mcq-search"><input type="search" id="mcqSearch" placeholder="' + s("searchPh") + '" aria-labelledby="mcqSearchH" aria-describedby="mcqSearchS" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>' +
+        '<p class="sp-small" id="mcqSearchS" role="status"></p><ul class="mcq-results" id="mcqResults"></ul>') +
         (nf ? '<p class="sp-small">' + s("flagged", { n: fmt(nf) }) + ' <button type="button" class="sp-link" data-act="mcqflagged">' + s("reviewFlagged") + "</button></p>" : "") +
         '<p class="sp-note">' + s("srcLine", { c: src.citation || src.source || "", l: src.licence || src.license || "", m: src.modifications || "" }) + "</p></div></div>", focusSel);
       var inp = $("mcqSearch"), tm = 0;
@@ -364,6 +371,8 @@
     /* ---------- a run of questions ---------- */
     function start(items, exam) {
       if (!items.length) { I.toast(rawS("nothing")); renderBank(); return; }
+      Q.stop = opts.gate ? opts.gate(items) : null;
+      if (Q.stop) { renderBank(); return; }
       Q.run = { items: items, i: 0, exam: !!exam, picks: [], done: false, t0: Date.now(), limit: exam ? items.length * EXAM_SEC : 0 };
       renderQ();
       if (exam) startTimer();
@@ -377,7 +386,7 @@
           var ts = topicList(), ids = examTopics(ts, ts.length);
           wait(s("loading"));
           // the exam takes every difficulty (Pro); two topic files in memory at a time; 6 topics feed the exam, the rest only if a pool runs short
-          examDraw(ids, function (t) { return loadTopic(t, false); }, function (l) { return l; }, EXAM_N, 6, null, function (d) { progressLine(Math.min(d, 6), Math.min(6, ids.length)); }).then(function (all) { if (st.view === "mcq-load") start(all, true); }, failed);
+          examDraw(ids, function (t) { return loadTopic(t, false); }, opts.examByLevel ? pool : function (l) { return l; }, EXAM_N, 6, null, function (d) { progressLine(Math.min(d, 6), Math.min(6, ids.length)); }).then(function (all) { if (st.view === "mcq-load") start(all, true); }, failed);
         });
       }
       n = n > 0 ? n : SIZE;
@@ -423,7 +432,9 @@
         b.setAttribute("aria-disabled", "true");
         if (j === it.a) b.querySelector(".k").innerHTML = ico("check") || LETTERS[j];
       });
-      $("mcqNote").innerHTML = explain(it, key === it.a, key);
+      var noteEl = $("mcqNote");
+      noteEl.innerHTML = explain(it, key === it.a, key);
+      wireRedrawSlots(noteEl);
     }
 
     function answer(key) {
@@ -452,12 +463,46 @@
       var lines = it.flags.map(function (f) { return leg[f] ? "<li>" + I.tx(leg[f]) + "</li>" : ""; }).join("");
       return '<div class="mcq-doubt" role="note">' + (ico("info") || "") + "<div><b>" + s("doubt") + "</b>" + (lines ? "<ul>" + lines + "</ul>" : "<p>" + s("doubtAny") + "</p>") + "</div></div>";
     }
+    function redrawSlotHtml(it) {
+      if (!(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn()) || !it || !it.t) return "";
+      return '<div class="sp-redraw-slot" data-rf-bucket="' + esc(cfg.id) + '" data-rf-key="mcq:' + esc(it.t) + '"></div>';
+    }
+    function wireRedrawSlots(scope) {
+      if (!scope || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor)) return;
+      var slots = scope.querySelectorAll ? scope.querySelectorAll(".sp-redraw-slot[data-rf-key]") : [];
+      if (!slots || !slots.length) return;
+      [].forEach.call(slots, function (sl) {
+        if (sl.getAttribute("data-rf-done")) return;
+        sl.setAttribute("data-rf-done", "1");
+        var bk = sl.getAttribute("data-rf-bucket") || cfg.id, key = sl.getAttribute("data-rf-key") || "";
+        G.SMD_IMGLIB.redrawLinksFor(bk, key).then(function (figs) {
+          if (!sl.isConnected || !figs || !figs.length) return;
+          sl.innerHTML = '<div class="ln-more sp-mcq-rfigs">' + figs.slice(0, 6).map(function (f) {
+            var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+            var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+            var ar = Number(f.ar), arS = (ar > 0 && isFinite(ar)) ? ' style="aspect-ratio:' + ar.toFixed(4) + '"' : "";
+            var cap = (f.t || "") + (f.c ? ": " + f.c : "");
+            var leg = f.c || f.t || "";
+            var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+              ? G.KBFigure.redrawCaptionHtml(f, { creditClass: "sp-credit" })
+              : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t">' + esc(f.t || "") + "</b>" +
+                (leg ? '<span class="smd-rfig-leg">' + esc(leg) + "</span>" : "") +
+                '<span class="smd-rfig-cr sp-credit" lang="en">Credits: StewardMD Original</span></figcaption>');
+            return '<figure class="ln-mfig sp-redraw-fig"><button type="button" class="ln-mpic" data-act="mcq-rzoom" data-rf-id="' + esc(f.id || "") + '" data-rf-cap="' + esc(cap) + '" data-rf-leg="' + esc(leg) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '"' + arS + ">" +
+              '<img class="sp-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
+              figCap + "</figure>";
+          }).join("") + "</div>";
+          if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(sl, { selector: "img.sp-redraw-img" });
+        });
+      });
+    }
     function explain(it, right, key) {
       var x = explanation(it);
       return '<div class="mcq-x sp-reveal"><p class="sp-verdict ' + (right ? "ok" : "bad") + '">' + (ico(right ? "check" : "close") || "") + "<span>" + s(right ? "right" : "wrong") + "</span></p>" +
         (right ? "" : '<p class="mcq-key">' + D.t(STR.answer, L()).replace("{k}", LETTERS[it.a]).replace("{o}", "") + "<b>" + en(it.o[it.a]) + "</b>" + (key != null ? esc(D.t(STR.chose, L()).replace("{k}", LETTERS[key])) : ".") + "</p>") +
         doubtHtml(it) +
         '<h3 class="sp-h3">' + s("expl") + "</h3>" + (x ? '<p class="mcq-xt">' + en(x) + "</p>" : '<p class="mcq-xt sp-mut">' + s("noExpl") + "</p>") +
+        redrawSlotHtml(it) +
         I.maikBtn("Question: " + it.q + " Options: " + it.o.map(function (o2, j) { return LETTERS[j] + ") " + o2; }).join("; ") +
           ". The keyed answer is " + LETTERS[it.a] + ") " + it.o[it.a] + ". Explain why it is correct and why the others are not.") + "</div>";
     }
@@ -466,6 +511,7 @@
       C.review(st.store, DECK, it.id, C.gradeFor(right), I.today());
       (st.store.mcqT || (st.store.mcqT = {}))[it.id] = it.t;
       I.save();
+      if (opts.used) opts.used(it);
     }
     function next() {
       var r = Q.run;
@@ -507,6 +553,7 @@
         '<div class="sp-foot"><div class="mcq-foot2">' +
         (wrong.length ? '<button type="button" class="sp-btn sec" data-act="mcqredo">' + s("retryMissed") + "</button>" : '<button type="button" class="sp-btn sec" data-act="mcqbank">' + s("title") + "</button>") +
         '<button type="button" class="sp-btn pri" data-act="mcqstart">' + s("nextSet") + "</button></div></div>", "#mcqScore");
+      wireRedrawSlots(I.root());
     }
     function nextDueLine() {
       var n = D.dueOn(st.store, DECK + ":", I.today() + 1);
@@ -561,6 +608,21 @@
       start(items, false);
     };
     A.mcqans = function (b) { answer(+b.getAttribute("data-k")); };
+    A["mcq-rzoom"] = function (b) {
+      var im = b && b.querySelector ? b.querySelector("img") : null;
+      var src = (im && (im.currentSrc || (im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src")))) || (im && im.getAttribute("data-kb-src")) || "";
+      var cap = (b && b.getAttribute("data-rf-cap")) || "";
+      var leg = (b && b.getAttribute("data-rf-leg")) || cap;
+      var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
+      if (G.PREP_VIEWER && G.PREP_VIEWER.open && src) { G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, legend: leg, isRedraw: true, from: b }); return; }
+      var fid = b && b.getAttribute("data-rf-id");
+      if (fid && G.SMD_IMGLIB && G.SMD_IMGLIB.loadRedrawLinks && G.SMD_IMGLIB.openList) {
+        G.SMD_IMGLIB.loadRedrawLinks().then(function (d) {
+          var fig = d && d.figures && d.figures[fid];
+          if (fig) G.SMD_IMGLIB.openList([fig], 0);
+        });
+      }
+    };
     A.mcqnext = next;
     A.mcqflag = function (b) {
       var it = Q.run.items[Q.run.i], f = flags(), on = !f[it.id];

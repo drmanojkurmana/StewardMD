@@ -1,0 +1,39 @@
+/* StewardMD - liquid-header.css: the melting header (liquid-header.js), ADDED TO A SCREEN AS IT IS.
+ * Owner, 2026-12-16: "add this effect to existing screens without changing them". So nothing here restyles a screen:
+ * no new colour, font, size or layout. These rules only let the top section stay put while the content scrolls over
+ * it, and hand its surface to the goo while it melts. Only transform and opacity move while scrolling. */
+
+/* ---------------- generic ---------------- */
+/* The scroller is its own stacking layer, so the top section can sit UNDER the content that follows it (z-index -1)
+ * without falling behind the screen's background. */
+.lqh-on { isolation: isolate; }
+.lqh-hero { position: sticky; z-index: -1; contain: layout style; }
+.lqh-goo { position: absolute; inset: 0; pointer-events: none; }
+.lqh-goo-svg { position: absolute; transform-origin: 0 0; overflow: visible; pointer-events: none; }
+.lqh-gone { visibility: hidden; }
+.lqh-inert { pointer-events: none; }
+/* The goo stands in for the surface only while it melts; at rest the screen draws its own surface as always. */
+.lqh-hero:not(.lqh-melt) .lqh-goo { visibility: hidden; }
+.lqh-rm .lqh-goo { display: none; }
+/* The liquid layer over the scroller's top band (cards melting under the bar). The engine places it; it sits after the
+ * scroller in the same layer, so it is drawn over the content and under the bar, and it never takes a tap. Its bottom
+ * edge clips the liquid, so the part of a card still solid below the band shows no liquid outline. */
+.lqh-sheet-goo { position: absolute; z-index: 1; overflow: hidden; pointer-events: none; contain: strict; }
+.lqh-sheet-goo:not(.lqh-melt) { visibility: hidden; }
+.lqh-sheet-goo.lqh-rm { display: none; }
+/* Other modules' home screens (lqh-modules.js): the liquid over the top band of the screen's own panel, drawn in the
+   colour of the screen's own cards (--lqh-fill, read from the first card) as clear glass. */
+.lqh-content-goo { position: absolute; overflow: hidden; pointer-events: none; contain: strict; }
+.lqh-content-goo:not(.lqh-melt) { visibility: hidden; }
+.lqh-content-goo.lqh-rm { display: none; }
+.lqh-content-goo circle, .lqh-content-goo rect { fill: var(--lqh-fill, Canvas); }
+
+/* ---------------- PrepNucleus home (prep-lqh.js) ---------------- */
+/* The goo covers the top section, under its own content (the ring, the words). It is drawn as clear liquid: the ring
+ * disc's own colour (prep.css .pl-orb .pl-ring .rt is the card colour) at low strength, with a thin rim in the screen's
+ * text colour and a white highlight (liquid-header.js glassFx). At rest it is hidden and the disc is drawn as always. */
+.pn-root .lqh-hero > .lqh-goo { z-index: -1; }
+.pn-root .lqh-hero > .lqh-goo circle, .pn-root .lqh-hero > .lqh-goo rect { fill: var(--pn-card); }
+/* PrepNucleus: melting scoped to the countdown hero (owner 2026-12-20). No sheet-goo layer over content below it. */
+.pn-root { --lqh-rim: color-mix(in srgb, var(--pn-text) 26%, transparent); }
+.pn-root .lqh-hero .pl-ring > svg, .pn-root .lqh-hero .pl-num, .pn-root .lqh-hero .pl-hs > * { will-change: transform, opacity; }

@@ -73,13 +73,12 @@ export function prepareNppaRows(records) {
       source_url: String(r.source_url || "").trim(),
       fetched_at: String(r.fetched_at || "").trim(),
     };
+    // Same (generic, strength, form, unit, so_number) is stored once; the
+    // first occurrence wins (norm_key already encodes generic+strength+form).
     const dedupeKey = [
       row.norm_key,
       row.unit,
-      row.ceiling_price,
       row.so_number,
-      row.notification_date,
-      row.nlem_version,
     ].join("\t");
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);

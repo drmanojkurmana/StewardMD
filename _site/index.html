@@ -2401,6 +2401,11 @@ body { -webkit-tap-highlight-color:transparent; }
   else boot();
 })();
 </script>
+<script>
+// Flush any legacy web-app service worker or Cache Storage entries on stewardmd.in so phones
+// always load the public marketing site, never a stale cached app shell.
+(function(){try{if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}).catch(function(){});}if('caches' in window){caches.keys().then(function(ks){ks.forEach(function(k){try{caches.delete(k);}catch(e){}});}).catch(function(){});}}catch(e){}})();
+</script>
 </body>
 </html>
 

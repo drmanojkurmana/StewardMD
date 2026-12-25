@@ -259,7 +259,7 @@
   /* ================================= browser ================================= */
   var D = G.document, ROOT_ID = "ob2Root", FLAG = "smd_onboard_v2";
   var _animStep = null;
-  var S = null, _decision = null, _arm = "none", _doneHere = false, _resolve = null, _root = null, _t0 = 0;
+  var S = null, _decision = null, _arm = "none", _doneHere = false, _resolve = null, _root = null, _t0 = 0, _wh = null;
 
   function flag() {
     try {
@@ -346,7 +346,7 @@
       ".ob2-mut{color:var(--o-mut);font-size:.875rem}.ob2-big{font:700 1.375rem/1.2 var(--o-f);margin:6px 0}" +
       ".ob2-foot{padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px);max-width:560px;width:100%;margin:0 auto;background:var(--o-bg)}" +
       ".ob2-btn{width:100%;min-height:56px;border:none;border-radius:18px;background:var(--o-ink);color:var(--o-bg);font:700 1.0625rem/1 var(--o-f);cursor:pointer;transition:transform .14s ease,opacity .2s ease}.ob2-btn:active{transform:scale(.98)}" +
-      ".ob2-btn[disabled]{opacity:.32;cursor:default}.ob2-btn[disabled]:active{transform:none}#ob2Root :focus-visible{outline:2px solid var(--o-acc);outline-offset:2px}#ob2Root .ob2-h:focus,#ob2Root .ob2-h:focus-visible{outline:none}.ob2-h:focus{outline:none}" +
+      ".ob2-btn[disabled]{opacity:.32;cursor:default}.ob2-btn[disabled]:active{transform:none}#ob2Root :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--o-acc);outline-offset:2px}#ob2Root .ob2-h:focus,#ob2Root .ob2-h:focus-visible{outline:none}.ob2-h:focus{outline:none}" +
       ".ob2-tonal{min-height:44px;padding:0 16px;border:none;border-radius:12px;background:var(--o-acc-soft);color:var(--o-ink);font:600 .9375rem/1 var(--o-f);cursor:pointer;margin-top:12px}" +
       ".ob2-ref-row{display:flex;gap:8px;margin-top:10px;align-items:stretch}" +
       ".ob2-ref-in{flex:1;min-width:0;min-height:44px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--o-line);background:var(--o-card);color:var(--o-ink);font:600 16px/1.3 var(--o-f);letter-spacing:.06em;text-transform:uppercase}" +
@@ -425,6 +425,62 @@
       track("ob2_story_done", {});
       playCase();
     }, after);
+  }
+
+  /* ------------------------------- welcome (after sign-up) ------------------------------- */
+  /* Owner, 2026-12-16: a full-screen, interactive welcome (welcome-hero.js, flag smd_welcome_hero, default ON).
+     It first opened the before-sign-in onboarding. Owner, 2026-12-18: "Use this after sign up is done", "Not at
+     start": it no longer shows before sign-in at all (runPre starts at firstPreStep() again). It shows once per
+     account, the first time Home is in front after sign-up: onboarding.js maybeAuto asks welcomeAfter() first.
+     Get started carries on to whatever came next before (the setup questions, or the short welcome and tour);
+     Skip goes straight to Home. Not shown after "Sign in" with a known account (the returning mark).
+     step9 is kept so a resumed pre-sign-in state saved at step 9 still renders, and moves on from there. */
+  function welcomeOn() { return !!(G.SMD_WELCOME && G.SMD_WELCOME.enabled && G.SMD_WELCOME.enabled()); }
+  function firstPreStep() { return personaOn() ? 10 : storyReady() ? 0 : 1; }
+  function whOff() {
+    if (_wh) { try { _wh.destroy(); } catch (e) {} _wh = null; }
+    D.documentElement.classList.remove("smd-wh-on");
+  }
+  function step9() {
+    if (_wh) return;
+    _root.innerHTML = "";
+    D.documentElement.classList.add("smd-wh-on");
+    _wh = G.SMD_WELCOME.mount(_root, {
+      dots: 3, active: 0, hap: hap,
+      onNext: function () { if (!S || S.finished) return; track("ob2_welcome_next", {}); S.step = firstPreStep(); render(); },
+      onSkip: function () { track("ob2_welcome_skip", {}); finishPre("signin"); }
+    });
+    if (!S.viewed9) { S.viewed9 = 1; track("ob2_welcome_view", {}); }
+  }
+  var _whPost = null;
+  function welcomeAfter(next) {
+    var u = user();
+    if (!u || !u.uid || _whPost || !welcomeOn() || !G.SMD_WELCOME.mount) return false;
+    var k = "smd_wh_seen:" + u.uid;
+    try {
+      if (G.localStorage.getItem(k) === "1" || G.localStorage.getItem(RETURNING) === "1") return false;
+      G.localStorage.setItem(k, "1");   // once per account on this phone, even if the app is closed on it
+    } catch (e) { return false; }
+    var box = D.createElement("div"); box.id = "smdWhPost";
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Welcome to StewardMD");
+    box.style.cssText = "position:fixed;inset:0;z-index:2147482100";
+    D.body.appendChild(box);
+    var ov = D.body.style.overflow; D.body.style.overflow = "hidden";
+    function close(skipped) {
+      if (!_whPost) return;
+      try { _whPost.destroy(); } catch (e) {}
+      _whPost = null;
+      try { box.remove(); } catch (e) {}
+      D.body.style.overflow = ov;
+      try { if (next) next(skipped); } catch (e) {}
+    }
+    _whPost = G.SMD_WELCOME.mount(box, {
+      hap: hap,
+      onNext: function () { track("ob2_welcome_next", {}); close(false); },
+      onSkip: function () { track("ob2_welcome_skip", {}); close(true); }
+    });
+    track("ob2_welcome_view", {});
+    return true;
   }
 
   /* ------------------------------- persona: who, toolkit, Pro ------------------------------- */
@@ -955,6 +1011,8 @@
   function render() {
     if (!_root) return;
     var n = S.step;
+    if (n !== 9) whOff();
+    if (n === 9) { return step9(); }
     if (n === 0) { return step0(); }
     if (n === 10) { step10(); if (!S.viewed10) { S.viewed10 = 1; track("ob2_who_view", {}); } }
     else if (n === 11) { step11(); }
@@ -1088,7 +1146,7 @@
   }
   function accountSignedIn() {
     if (user()) return true;
-    try { var a = JSON.parse(G.localStorage.getItem("stewardmd_account") || "null"); return !!a && a.type !== "guest" && (a.type === "google" || a.type === "email" || a.type === "apple" || a.type === "tester" || !!a.email); } catch (e) { return false; }
+    try { var a = JSON.parse(G.localStorage.getItem("stewardmd_account") || "null"); return !!a && a.type !== "guest" && (a.type === "google" || a.type === "email" || a.type === "apple" || (a.type !== "tester" && !!a.email)); } catch (e) { return false; }
   }
   function isShown(id) {
     var el = D.getElementById(id);
@@ -1119,7 +1177,7 @@
     css(); preCss();
     D.documentElement.classList.add("smd-ob2pre");
     var pa = preAnswers() || {};
-    S = { v: 1, pre: true, step: personaOn() ? 10 : storyReady() ? 0 : 1, role: pa.role || null, job: pa.job || null, pain: pa.pain || null, speciality: pa.speciality || null,
+    S = { v: 1, pre: true, step: firstPreStep(), role: pa.role || null, job: pa.job || null, pain: pa.pain || null, speciality: pa.speciality || null,
       practice: [], state: null, exam: null, examMonth: "undecided", push: null, startedAt: Date.now(), finished: false, storyRunning: false };
     _t0 = Date.now(); _animStep = null;
     _root = D.createElement("div"); _root.id = ROOT_ID; _root.setAttribute("role", "dialog"); _root.setAttribute("aria-modal", "true"); _root.setAttribute("aria-label", "Welcome to StewardMD");
@@ -1145,6 +1203,7 @@
     try { G.sessionStorage.setItem(PRE_DONE, "1"); } catch (e) {}
     try { if (how === "signin") G.localStorage.setItem(RETURNING, "1"); else G.localStorage.removeItem(RETURNING); } catch (e) {}
     if (_root) { try { if (G.SMD_FLOW) G.SMD_FLOW.releaseEl(_root); } catch (e) {} try { _root.remove(); } catch (e) {} _root = null; }
+    whOff();   // after the dust copy of the screen is taken, so the welcome itself crumbles away
     if (_bar) { try { _bar.remove(); } catch (e) {} _bar = null; }
     D.documentElement.classList.remove("smd-ob2pre"); D.body.style.overflow = "";
     S = null;
@@ -1196,7 +1255,7 @@
     try { G.addEventListener(ev, function () { try { G.localStorage.removeItem(PRE_DONE); G.sessionStorage.removeItem(PRE_DONE); G.localStorage.removeItem(PRE_KEY); G.localStorage.removeItem(RETURNING); } catch (e) {} }); } catch (e) {}
   });
 
-  G.SMD_OB2 = { runPre: runPre, preActive: preActive, returning: function () { try { return G.localStorage.getItem(RETURNING) === "1"; } catch (e) { return false; } }, decide: decide, pending: pending, shouldRun: shouldRun, run: run, active: active, doneHere: doneHere, _pure: PURE };
+  G.SMD_OB2 = { runPre: runPre, preActive: preActive, welcomeAfter: welcomeAfter, returning: function () { try { return G.localStorage.getItem(RETURNING) === "1"; } catch (e) { return false; } }, decide: decide, pending: pending, shouldRun: shouldRun, run: run, active: active, doneHere: doneHere, _pure: PURE };
 
   // Decide as soon as the session is signed in, so onboarding.js has an answer by the time home is up.
   function boot() {

@@ -63,6 +63,27 @@
         "the PrepNucleus layout (top wash, round header buttons, grouped cards, capsule buttons) in CliniX's " +
         "own palette: Candle, Juniper, Coral, Leaf. Off (?clinixpn=0) restores the teal CliniX look. CSS only, scoped to #clinixRoot.cx-pn."
     },
+    smd_clinix_habit: {
+      type: "bool", def: true, query: "clinixhabit",
+      desc: "Daily habit (owner 2026-12-16): the Today card on CliniX home (learn, practise, spaced review, MCQs), " +
+        "the study plan, the CliniX reminders and the streak CliniX shares with PrepNucleus (clinix-habit.js, " +
+        "clinix-bridge.js). Honest by design: every tick comes from real activity. Off (?clinixhabit=0): none of it shows."
+    },
+    smd_clinix_bridge: {
+      type: "bool", def: true, query: "clinixbridge",
+      desc: "PrepNucleus <-> CliniX links (owner 2026-12-16): a topic's MCQs in PrepNucleus, a PrepNucleus answer's " +
+        "CliniX topic, the CliniX row on PrepNucleus home (clinix-bridge.js). Off (?clinixbridge=0): no cross links."
+    },
+    smd_clinix_heartsounds: {
+      type: "bool", def: true, query: "clinixheart",
+      desc: "Heart sounds course (owner 2026-12-16, his recorded lessons): step lessons that explain then play each sound, " +
+        "a live trace, timing drawings, drills, compare and the listening test (clinix-sounds.js). Off (?clinixheart=0): the row is hidden."
+    },
+    smd_clinix_lungsounds: {
+      type: "bool", def: true, query: "clinixlung",
+      desc: "Lung sounds course (owner 2026-12-16, his recorded lessons), the same engine as the heart course, with a breath " +
+        "drawing and a chest map (clinix-sounds.js). Off (?clinixlung=0): the row is hidden."
+    },
     smd_clinix_haptics: {
       type: "bool", def: true, query: "clinixhaptics",
       desc: "Haptic feedback on lesson turns and answer checks (iOS native only)."

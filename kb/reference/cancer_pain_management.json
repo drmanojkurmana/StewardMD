@@ -57,16 +57,18 @@
       "Treating physical pain while neglecting the psychological and spiritual dimensions of suffering"
     ],
     "references": [
-      "Hazzard's Geriatric Medicine and Gerontology"
+      "Hazzard's Geriatric Medicine and Gerontology",
+      "Paice JA et al: Use of opioids for adults with pain from cancer or cancer treatment: ASCO guideline. J Clin Oncol, 2022 (doi 10.1200/JCO.22.02198)"
     ],
     "crossLinks": [],
     "management": [
-      "Follow the WHO analgesic ladder, escalating from non-opioid analgesics to weak then strong opioids as severity increases",
+      "Follow the WHO analgesic ladder, escalating from non-opioid analgesics to opioids as severity increases; any approved opioid may be used for moderate to severe pain, and tramadol and codeine have limitations that make them less desirable choices",
       "Use paracetamol and NSAIDs at the base of the ladder and as opioid-sparing agents",
-      "Give strong opioids regularly around the clock for persistent moderate-to-severe pain, with a short-acting rescue dose for breakthrough pain",
+      "Start opioids at the lowest dose that gives acceptable relief, preferring immediate-release doses as needed with early review, then move to regular around-the-clock dosing with an immediate-release rescue dose for breakthrough pain once pain is persistent",
       "Add adjuvants for neuropathic pain, such as an antidepressant or an anticonvulsant, rather than escalating opioids alone",
-      "Rotate to an alternative opioid when analgesia is poor or toxicity is troublesome",
+      "Rotate to an alternative opioid when pain does not respond to dose titration or side effects are troublesome; methadone is an option in renal impairment, prescribed with palliative care or pain specialist input",
       "Prescribe prophylactic laxatives with every opioid and manage nausea and sedation proactively",
+      "Discuss expected benefits and side effects with the patient and carers before starting, and work with palliative care, pain or addiction specialists when there is a substance use disorder",
       "Use targeted measures for specific problems, including radiotherapy for painful bone metastases, bisphosphonates and interventional nerve blocks",
       "Refer to specialist palliative care and address the psychological and spiritual dimensions of total pain"
     ]
@@ -101,7 +103,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Follow the WHO analgesic ladder, escalating from non-opioid analgesics to weak then strong opioids as severity increases"
+          "action": "Targeted management: Follow the WHO analgesic ladder, escalating from non-opioid analgesics to opioids as severity increases; any approved opioid may be used for moderate to severe pain, and tramadol and codeine have limitations that make them less desirable choices"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -143,7 +145,7 @@
         ],
         [
           "Management Strategy",
-          "Follow the WHO analgesic ladder, escalating from non-opioid analgesics to weak then strong opioids as severity increases",
+          "Follow the WHO analgesic ladder, escalating from non-opioid analgesics to opioids as severity increases",
           "Core treatment modality"
         ],
         [
@@ -263,7 +265,7 @@
           "parameter": "WHO analgesic ladder",
           "cells": [
             {
-              "text": "Escalate from non-opioids to weak then strong opioids as severity increases; adjuvants at any step"
+              "text": "Escalate from non-opioids to opioids as severity increases; tramadol and codeine are less desirable; adjuvants at any step"
             },
             {
               "text": "Stepwise"
@@ -287,7 +289,7 @@
           "parameter": "Regular opioid dosing",
           "cells": [
             {
-              "text": "Around the clock for persistent moderate-to-severe pain; short-acting rescue for breakthrough pain"
+              "text": "Start low with immediate-release doses as needed; then around the clock with immediate-release rescue for breakthrough pain"
             },
             {
               "text": "Persistent pain"
@@ -311,7 +313,7 @@
           "parameter": "Opioid rotation",
           "cells": [
             {
-              "text": "Switch opioid when analgesia is poor or toxicity troublesome"
+              "text": "Switch opioid when titration fails or side effects are troublesome; methadone with specialist input"
             },
             {
               "text": "Poor response"

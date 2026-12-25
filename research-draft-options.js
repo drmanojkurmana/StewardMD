@@ -149,6 +149,29 @@
       poCallBudget: 64,
       poExpectedMultiplier: 1.1,
       maxOutTokens: 4000
+    },
+    thesis: {
+      id: "thesis",
+      label: "PG Thesis / Dissertation (MD/MS/DNB)",
+      shortLabel: "PG Thesis",
+      description: "Full university dissertation chapters: Introduction, Review of Literature (with study summary table), Material & Methods, Observations & Results, Discussion, Conclusion (~7,500 to 13,500 words).",
+      targets: {
+        abstract: { min: 250, max: 350, paragraphs: "4 to 6 (structured)" },
+        introduction: { min: 800, max: 1400, paragraphs: "6 to 9" },
+        review_of_literature: { min: 2000, max: 4000, paragraphs: "12 to 20 (with summary table)" },
+        methods: { min: 1200, max: 2000, paragraphs: "8 to 14" },
+        results: { min: 1500, max: 2500, paragraphs: "10 to 16 (with tables and charts)" },
+        discussion: { min: 1800, max: 3000, paragraphs: "10 to 16" },
+        conclusion: { min: 250, max: 400, paragraphs: "2 to 3" },
+        declarations: { min: 100, max: 200, paragraphs: "1 to 2" },
+        totalMain: { min: 7500, max: 13500 }
+      },
+      needsExpand: true,
+      quoteMultiplier: 3.0,
+      sectionQuoteMultiplier: 1.0,
+      poCallBudget: 80,
+      poExpectedMultiplier: 1.8,
+      maxOutTokens: 6500
     }
   };
 

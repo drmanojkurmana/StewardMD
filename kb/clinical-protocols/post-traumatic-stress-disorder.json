@@ -1,0 +1,103 @@
+{
+ "id": "post-traumatic-stress-disorder",
+ "title": "Post-traumatic stress disorder (PTSD)",
+ "subject": "psychiatry",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Post-traumatic stress disorder (PTSD)",
+  "Post-traumatic stress disorder",
+  "Acute stress disorder",
+  "Complex PTSD"
+ ],
+ "summary": "Offer trauma-focused psychotherapy (Trauma-Focused CBT, Prolonged Exposure, Cognitive Processing Therapy, or EMDR) as first-line treatment for PTSD; add an SSRI (sertraline, paroxetine, or fluoxetine) or venlafaxine for moderate-to-severe symptoms or comorbid depression, use prazosin for severe trauma nightmares, and strictly AVOID benzodiazepines (they worsen PTSD outcomes and cause dependence).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Symptoms lasting >1 month after direct/witnessed exposure to severe trauma (violence, sexual assault, major accident, disaster, combat, medical trauma; <1 month = Acute Stress Disorder).",
+    "Four core symptom clusters: (1) Intrusion (flashbacks, distressing trauma nightmares, intrusive memories), (2) Avoidance (places, people, conversations, thoughts), (3) Negative mood/cognition (guilt, shame, detachment, anhedonia), and (4) Hyperarousal (hypervigilance, exaggerated startle, irritability, insomnia).",
+    "High comorbidity with major depression, alcohol/substance misuse, chronic pain, and suicidal ideation."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Ensure immediate physical and emotional safety (screen for ongoing domestic violence, abuse, or active suicidal ideation).",
+    "Use trauma-informed, non-judgmental communication, do NOT force detailed graphic retelling of the trauma in an initial primary-care visit (psychological debriefing immediately post-trauma is ineffective/harmful).",
+    "Screen for comorbid depression, alcohol/drug use, and sleep disruption (PCL-5 checklist)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Clinical diagnosis (DSM-5 / ICD-11) + PCL-5 (PTSD Checklist for DSM-5) to establish baseline severity and monitor response.",
+    "Screen for comorbid depression (PHQ-9), substance use (AUDIT-C), and medical mimics of hyperarousal/insomnia (TSH if indicated)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "1st-line (strongest evidence, VA/DoD 2023 & NICE): Trauma-Focused Psychotherapy, Trauma-Focused CBT (TF-CBT), Cognitive Processing Therapy (CPT), Prolonged Exposure (PE), or EMDR (8 to 16 structured sessions).",
+    "1st-line Pharmacotherapy (when psychotherapy is unavailable, declined, or symptoms are severe/comorbid with depression): Sertraline, Paroxetine, Fluoxetine, or Venlafaxine ER (trial 8 to 12 weeks; continue >=6 to 12 months after remission).",
+    "Trauma-related nightmares & sleep disturbance: Prazosin at bedtime (monitor orthostatic hypotension) + CBT for insomnia (CBT-I).",
+    "STRICTLY AVOID benzodiazepines (alprazolam, clonazepam, lorazepam), associated with worse PTSD severity, impaired fear extinction, disinhibition, and high substance misuse risk."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate psychiatric admission for active suicidal/homicidal ideation, severe dissociation with inability to keep safe, or acute psychosis.",
+    "Refer to clinical psychologist/psychiatrist trained in trauma-focused CBT/EMDR, and social/legal protection services if ongoing domestic/sexual violence."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing benzodiazepines (clonazepam/alprazolam) for PTSD anxiety or insomnia, they actively worsen long-term PTSD recovery and carry high addiction risk.",
+    "Forcing single-session 'critical incident debriefing' immediately after trauma (can worsen PTSD; offer Psychological First Aid and practical support instead).",
+    "Overlooking hidden alcohol/substance self-medication or ongoing domestic abuse."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "1st-line SSRI/SNRI",
+   "dose": "Sertraline 25 to 50 mg PO OD -> titrate to 100 to 200 mg/day; OR Paroxetine 20 mg -> 40 to 60 mg/day; OR Fluoxetine 20 mg -> 40 to 60 mg/day; OR Venlafaxine ER 37.5 to 75 mg -> 150 to 225 mg/day (monitor BP)."
+  },
+  {
+   "name": "Severe trauma nightmares (off-label adjunct)",
+   "dose": "Prazosin 1 mg PO at bedtime (first-dose syncope risk, take lying down!), titrate slowly by 1 to 2 mg/week to 2 to 6 mg HS (up to 10 to 15 mg in severe combat PTSD; check standing BP)."
+  },
+  {
+   "name": "Child/adolescent dose",
+   "dose": "Trauma-Focused CBT (TF-CBT) is strongly preferred 1st-line; pharmacotherapy (Sertraline/Fluoxetine) reserved for severe refractory cases or comorbid major depression under child psychiatry."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "SSRIs need no renal dose adjustment; reduce Venlafaxine by 25 to 50% if CrCl <30."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Trauma-focused psychotherapy is 1st-line; Sertraline is preferred if medication is needed (avoid Paroxetine in 1st trimester); avoid Prazosin unless hypertension/severe specialist indication."
+  }
+ ],
+ "sources": [
+  {
+   "org": "NICE",
+   "title": "Post-traumatic stress disorder (NG116)",
+   "year": 2018,
+   "url": "https://www.nice.org.uk/guidance/ng116"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -253,15 +253,20 @@
         '<span class="smd-rar" style="color:' + rc + '">' + esc(b.rarity) + '</span>' +
         '</div>';
     }).join("");
-    return '<div class="smd-card"><h4>Achievements <span class="smd-muted smd-sm smd-num">' + unlocked + ' of ' + badges.length + '</span></h4>' +
-      '<div class="smd-bar" style="margin-top:-4px"><i style="width:' + pct(unlocked, badges.length) + '%"></i></div>' +
-      '<div class="smd-srch">' + egIco("search") + '<input class="smd-input" data-search type="search" placeholder="Search achievements" aria-label="Search achievements" value="' + esc(state.q || "") + '"></div>' +
-      '<div class="smd-chips">' + chips + '</div>' +
-      '<div class="smd-seg" role="group" aria-label="Show">' + seg + '</div>' +
-      '<div class="smd-sortrow"><span class="smd-num">' + filtered.length + (filtered.length === 1 ? ' achievement' : ' achievements') + '</span><label>Sort <select class="smd-sort" data-sortsel aria-label="Sort achievements">' +
-        [["default", "Suggested"], ["progress", "Closest to unlock"], ["recent", "Recently unlocked"]].map(function (x) { return '<option value="' + x[0] + '"' + ((state.sort || "default") === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join("") +
-      '</select></label></div></div>' +
-      '<div class="smd-badges">' + (tiles || '<div class="smd-empty" style="grid-column:1/-1">No achievements match.</div>') + '</div>';
+    var countEl = '<span class="smd-num" data-ach-count>' + filtered.length + (filtered.length === 1 ? ' achievement' : ' achievements') + '</span>';
+    return {
+      html: '<div class="smd-card"><h4>Achievements <span class="smd-muted smd-sm smd-num">' + unlocked + ' of ' + badges.length + '</span></h4>' +
+        '<div class="smd-bar" style="margin-top:-4px"><i style="width:' + pct(unlocked, badges.length) + '%"></i></div>' +
+        '<div class="smd-srch">' + egIco("search") + '<input class="smd-input" data-search type="search" placeholder="Search achievements" aria-label="Search achievements" value="' + esc(state.q || "") + '"></div>' +
+        '<div class="smd-chips">' + chips + '</div>' +
+        '<div class="smd-seg" role="group" aria-label="Show">' + seg + '</div>' +
+        '<div class="smd-sortrow">' + countEl + '<label>Sort <select class="smd-sort" data-sortsel aria-label="Sort achievements">' +
+          [["default", "Suggested"], ["progress", "Closest to unlock"], ["recent", "Recently unlocked"]].map(function (x) { return '<option value="' + x[0] + '"' + ((state.sort || "default") === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join("") +
+        '</select></label></div></div>' +
+        '<div class="smd-badges" data-ach-badges>' + (tiles || '<div class="smd-empty" style="grid-column:1/-1">No achievements match.</div>') + '</div>',
+      countText: filtered.length + (filtered.length === 1 ? ' achievement' : ' achievements'),
+      tilesHtml: tiles || '<div class="smd-empty" style="grid-column:1/-1">No achievements match.</div>'
+    };
   }
 
   function renderStats(s) {
@@ -336,7 +341,7 @@
       // First open before the server has answered: a skeleton, not a page of zeros that then jumps.
       if (!cache() && !loaded) { bodyEl.innerHTML = '<div class="smd-sk" style="height:178px"></div><div class="smd-sk" style="height:150px"></div><div class="smd-sk" style="height:130px"></div>'; return; }
       if (cur === "dashboard") bodyEl.innerHTML = renderDashboard(s, sp);
-      else if (cur === "achievements") bodyEl.innerHTML = renderAchievements(s, achState);
+      else if (cur === "achievements") bodyEl.innerHTML = renderAchievements(s, achState).html;
       else if (cur === "stats") bodyEl.innerHTML = renderStats(s);
       else bodyEl.innerHTML = renderTimeline(s);
       afterPaint();
@@ -371,14 +376,28 @@
       var srt = t.closest && t.closest("[data-sort]"); if (srt) { achState.sort = srt.getAttribute("data-sort"); paint(); return; }
       var pin = t.closest && t.closest("[data-pin]"); if (pin) { togglePin(pin.getAttribute("data-pin"), s2()); paint(); return; }
     });
-    bodyEl.addEventListener("input", function (e) { var se = e.target.closest && e.target.closest("[data-search]"); if (se) { achState.q = se.value; var v = se.value; paint(); var ns = bodyEl.querySelector("[data-search]"); if (ns) { ns.focus(); ns.value = v; ns.setSelectionRange(v.length, v.length); } } });
+    bodyEl.addEventListener("input", function (e) {
+      var se = e.target.closest && e.target.closest("[data-search]");
+      if (se) {
+        achState.q = se.value;
+        var outEl = bodyEl.querySelector("[data-ach-badges]");
+        var cntEl = bodyEl.querySelector("[data-ach-count]");
+        if (outEl && cache()) {
+          var res = renderAchievements(cache() || {}, achState);
+          outEl.innerHTML = res.tilesHtml;
+          if (cntEl) cntEl.textContent = res.countText;
+          return;
+        }
+        var v = se.value; paint(); var ns = bodyEl.querySelector("[data-search]"); if (ns) { ns.focus(); ns.value = v; ns.setSelectionRange(v.length, v.length); }
+      }
+    });
     bodyEl.addEventListener("change", function (e) { var sel = e.target.closest && e.target.closest("[data-sortsel]"); if (sel) { achState.sort = sel.value; paint(); var ns = bodyEl.querySelector("[data-sortsel]"); if (ns) ns.focus(); } });
     // Drag the handle or the title bar down to close, like every other sheet in the app.
     (function () {
       var sheet = ov.querySelector(".smd-eng"), y0 = 0, dy = 0, on = false;
       function start(e) { if (!e.touches || e.touches.length !== 1) return; if (!e.target.closest(".smd-eng-grab, .smd-eng-hd") || e.target.closest(".smd-eng-x")) return; on = true; y0 = e.touches[0].clientY; dy = 0; sheet.classList.add("drag"); }
       function move(e) { if (!on) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = dy ? "translateY(" + dy + "px)" : ""; }
-      function end() { if (!on) return; on = false; sheet.classList.remove("drag"); if (dy > 110) { close(); return; } sheet.style.transition = "transform .2s ease"; sheet.style.transform = ""; setTimeout(function () { sheet.style.transition = ""; }, 220); }
+      function end() { if (!on) return; on = false; sheet.classList.remove("drag"); if (dy > 110) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (x) {} close(); return; } sheet.style.transition = "transform .2s ease"; sheet.style.transform = ""; setTimeout(function () { sheet.style.transition = ""; }, 220); }
       sheet.addEventListener("touchstart", start, { passive: true }); sheet.addEventListener("touchmove", move, { passive: true });
       sheet.addEventListener("touchend", end); sheet.addEventListener("touchcancel", end);
     })();

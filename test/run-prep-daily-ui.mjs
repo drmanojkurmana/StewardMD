@@ -142,7 +142,7 @@ try {
   const openPrep = async () => { await ev(`PREP.close(); PREP.open(); return 1;`); return until(`return !!document.querySelector("#smdPrep .pn-tile[data-s=anatomy] small") && /MCQs/.test(document.querySelector("#smdPrep .pn-tile[data-s=anatomy] small").textContent);`, 20000); };
 
   await call("Page.navigate", { url: BASE }); await until(`return !!window.PREP;`, 30000);
-  await ev(`try{localStorage.removeItem("smd_prep_arena"); localStorage.removeItem("smd_prep_arena_in"); localStorage.removeItem("smd_prep_daily"); localStorage.removeItem("smd_prep_v1");}catch(e){} indexedDB.deleteDatabase("prep-bank"); return 1;`);
+  await ev(`try{localStorage.removeItem("smd_prep_arena"); localStorage.removeItem("smd_prep_arena_in"); localStorage.removeItem("smd_prep_daily"); localStorage.removeItem("smd_prep_v1"); localStorage.setItem("smd_prep_shuffle","0");}catch(e){} indexedDB.deleteDatabase("prep-bank"); return 1;`);
   await load(BASE + "?prep=1");
   // guest
   await ev(`Object.defineProperty(window, "SMD_AUTH", { configurable: true, get: function(){ return { currentUser: null }; }, set: function(){} }); return 1;`);

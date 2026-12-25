@@ -95,8 +95,8 @@
       syndromes: ["Dental abscess", "Pericoronitis", "Odontogenic facial swelling"],
       danger: ["Ludwig angina", "Spreading facial-space infection / airway"] },
     { id: "paediatrics", name: "Paediatrics", subtitle: "Child-specific presentations", status: "early_access",
-      syndromes: ["Framework only — paediatric-specific validated pathways"],
-      danger: ["Never uses adult dosing — routes to paediatric-specific guidance only"] }
+      syndromes: ["Framework only: paediatric-specific validated pathways"],
+      danger: ["Never uses adult dosing: routes to paediatric-specific guidance only"] }
   ];
   function meta(id) { for (var i = 0; i < REG.length; i++) if (REG[i].id === id) return REG[i]; return REG[0]; }
 
@@ -140,13 +140,13 @@
   // Shared-condition detectors → the named primary stays in charge, with a consult overlay.
   var SHARED = [
     { test: function (t) { return /cholangitis/.test(t) || (/fever/.test(t) && /(jaundice|icterus|yellow)/.test(t) && /(ruq|right upper|hypochond)/.test(t)); },
-      primary: IM, consult: "surgery", label: "Internal Medicine — with Surgery / GI hepatobiliary consult (biliary drainage)" },
-    { test: function (t) { return /liver abscess/.test(t); }, primary: IM, consult: "surgery", label: "Internal Medicine — with Surgery / IR consult (drainage)" },
-    { test: function (t) { return /colitis/.test(t) && /(toxic|megacolon|perforat|rigid|periton)/.test(t); }, primary: IM, consult: "surgery", label: "Internal Medicine — with Surgery escalation (complications)" },
-    { test: function (t) { return /(flank|loin)/.test(t) && /fever/.test(t) && /(hydronephro|obstruct|stone|calcul)/.test(t); }, primary: "urology", consult: IM, label: "Urology — with Internal Medicine sepsis escalation (obstructed infected system)" },
-    { test: function (t) { return /orbital/.test(t); }, primary: "ophthalmology", consult: "ent", label: "Ophthalmology — with ENT consult (orbital cellulitis)" },
-    { test: function (t) { return /(pelvic|adnexal)/.test(t) && /(abscess|tubo-ovarian)/.test(t); }, primary: "obstetrics_gynaecology", consult: "surgery", label: "Obstetrics & Gynaecology — with Surgery consult (tubo-ovarian abscess)" },
-    { test: function (t) { return /fournier/.test(t) || (/(perineal|scrotal|scrotum)/.test(t) && /(necroti|gangrene|crepitus)/.test(t)); }, primary: "urology", consult: "surgery", label: "Urology — with Surgery consult (Fournier's gangrene — emergency debridement)" }
+      primary: IM, consult: "surgery", label: "Internal Medicine: with Surgery / GI hepatobiliary consult (biliary drainage)" },
+    { test: function (t) { return /liver abscess/.test(t); }, primary: IM, consult: "surgery", label: "Internal Medicine: with Surgery / IR consult (drainage)" },
+    { test: function (t) { return /colitis/.test(t) && /(toxic|megacolon|perforat|rigid|periton)/.test(t); }, primary: IM, consult: "surgery", label: "Internal Medicine: with Surgery escalation (complications)" },
+    { test: function (t) { return /(flank|loin)/.test(t) && /fever/.test(t) && /(hydronephro|obstruct|stone|calcul)/.test(t); }, primary: "urology", consult: IM, label: "Urology: with Internal Medicine sepsis escalation (obstructed infected system)" },
+    { test: function (t) { return /orbital/.test(t); }, primary: "ophthalmology", consult: "ent", label: "Ophthalmology: with ENT consult (orbital cellulitis)" },
+    { test: function (t) { return /(pelvic|adnexal)/.test(t) && /(abscess|tubo-ovarian)/.test(t); }, primary: "obstetrics_gynaecology", consult: "surgery", label: "Obstetrics & Gynaecology: with Surgery consult (tubo-ovarian abscess)" },
+    { test: function (t) { return /fournier/.test(t) || (/(perineal|scrotal|scrotum)/.test(t) && /(necroti|gangrene|crepitus)/.test(t)); }, primary: "urology", consult: "surgery", label: "Urology, with Surgery consult (Fournier's gangrene, emergency debridement)" }
   ];
   // A clearly neonatal / infant complaint should favour Paediatrics even when an organ term also matches.
   var PAEDS_AGE = /\b(neonate|newborn|infant|toddler|\d+[- ]?(day|days|week|weeks|month|months)[- ]?old|baby)\b/;
@@ -313,8 +313,8 @@
       var v = ai.value.trim(); if (v.length < 3) { sg.classList.remove("on"); return; }
       var r = suggestWorkspace(v);
       var txt = r.shared ? 'Suggested: <b>' + escapeHtml(r.shared.label) + '</b>' : 'Suggested workspace: <b>' + escapeHtml(meta(r.id).name) + '</b>';
-      if (!r.score && !r.shared) txt = 'No clear specialty match — defaulting to <b>Internal Medicine</b>';
-      sg.innerHTML = txt + ' — tap it above to use. <span style="color:var(--slate-soft)">(you can override)</span>';
+      if (!r.score && !r.shared) txt = 'No clear specialty match: defaulting to <b>Internal Medicine</b>';
+      sg.innerHTML = txt + ': tap it above to use. <span style="color:var(--slate-soft)">(you can override)</span>';
       sg.classList.add("on");
     });
     requestAnimationFrame(function () { _scrim.classList.add("on"); _sheet.classList.add("on"); });
@@ -369,7 +369,7 @@
       '<div class="ti">' + escapeHtml(r.name) + '<span class="ea">Early access</span></div>' +
       '<button class="sw-pill" id="swShPill"><span class="ic">' + ic(ICONS[id]) + '</span><span class="nm">' + escapeHtml(r.name) + '</span><span class="chev">▾</span></button></div>';
     h += '<div class="sw-sbody"><div class="sw-wm">' + wm(WMARKS[id]) + '</div>';
-    h += '<div class="sw-note">Early access — advisory decision support, not a diagnosis or drug dose. It flags danger signs, whether antibiotics/source-control are needed, and referral. Verify against local protocol, imaging &amp; the individual patient. Internal Medicine remains the fully-validated engine.</div>';
+    h += '<div class="sw-note">Early access: advisory decision support, not a diagnosis or drug dose. It flags danger signs, whether antibiotics/source-control are needed, and referral. Verify against local protocol, imaging &amp; the individual patient. Internal Medicine remains the fully-validated engine.</div>';
     if (eng && eng.syndromes) {
       h += '<div class="sw-card"><h4>Step 1 · Choose the presentation</h4><div class="sw-chips" id="swSyn">' +
         eng.syndromes.map(function (s) { return '<button class="sw-synbtn" data-syn="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + '</button>'; }).join("") + '</div></div>';
@@ -378,7 +378,7 @@
       var steps = ["Presenting complaint / syndrome", "Focused specialty questions", "Severity / danger signs", "Differential & likely category", "Management: antibiotic need, referral, source-control / procedure"];
       h += '<div class="sw-card"><h4>5-step specialty pathway</h4>' + steps.map(function (s, i) { return '<div class="sw-step"><div class="n">' + (i + 1) + '</div><div class="lb">' + escapeHtml(s) + '</div></div>'; }).join("") + '</div>';
       if (r.syndromes) h += '<div class="sw-card"><h4>Syndrome entry points</h4><div class="sw-chips">' + r.syndromes.map(function (x) { return '<span class="sw-chip">' + escapeHtml(x) + '</span>'; }).join("") + '</div></div>';
-      if (r.danger) h += '<div class="sw-card sw-danger"><h4>Danger signs — escalate</h4><div class="sw-chips">' + r.danger.map(function (x) { return '<span class="sw-chip">' + escapeHtml(x) + '</span>'; }).join("") + '</div></div>';
+      if (r.danger) h += '<div class="sw-card sw-danger"><h4>Danger signs: escalate</h4><div class="sw-chips">' + r.danger.map(function (x) { return '<span class="sw-chip">' + escapeHtml(x) + '</span>'; }).join("") + '</div></div>';
       h += '<div class="sw-card"><h4>Antibiotic / management ladder</h4><div class="sw-ladder">' + ABX_LADDER.map(function (x, i) { return '<div class="r"><span class="d" style="background:' + LADCOL[i] + '"></span>' + escapeHtml(x) + '</div>'; }).join("") + '</div></div>';
     }
     h += '<button class="sw-imbtn" id="swToIM">Switch to Internal Medicine (full engine)</button></div>';
@@ -424,24 +424,24 @@
     var res = {}; try { res = _es.syn.assess(selSet()) || {}; } catch (e) { res = {}; }
     var lad = (typeof res.ladder === "number") ? res.ladder : -1;
     var h = '<div class="sw-card sw-out' + (res.emergency ? " emerg" : "") + '">';
-    if (res.emergency) h += '<div class="sw-emerg">' + wsIco("warn") + ' Time-critical — escalate now</div>';
+    if (res.emergency) h += '<div class="sw-emerg">' + wsIco("warn") + ' Time-critical: escalate now</div>';
     h += '<div class="sw-catg">Step 4 · ' + escapeHtml(res.catg || "Select findings above") + '</div>';
     h += '<div class="lab">Step 5 · Management</div>';
     h += '<div class="sw-ladder">' + ABX_LADDER.map(function (x, i) { return '<div class="r ' + (i === lad ? "on" : (lad >= 0 ? "dim" : "")) + '"><span class="d" style="background:' + LADCOL[i] + '"></span>' + escapeHtml(x) + '</div>'; }).join("") + '</div>';
     if (res.abx && res.abx.firstLine && res.abx.firstLine.length) {
       var ab = res.abx;
       var fmtAbx = function (x) { return '<b>' + escapeHtml(x.drug || "") + '</b>' + (x.dose ? " " + escapeHtml(x.dose) : "") + (x.route ? " " + escapeHtml(x.route) : "") + (x.note ? ' <span class="nt">(' + escapeHtml(x.note) + ')</span>' : "") + neoFormularyLinks(x); };
-      h += '<div class="sw-abx"><div class="lab">Empiric antibiotics — verify locally</div>';
+      h += '<div class="sw-abx"><div class="lab">Empiric antibiotics: verify locally</div>';
       h += '<div class="k">First-line</div><ul>' + ab.firstLine.map(function (x) { return "<li>" + fmtAbx(x) + "</li>"; }).join("") + "</ul>";
       if (ab.alt && ab.alt.length) h += '<div class="k">Alternatives</div><ul>' + ab.alt.map(function (x) { return "<li>" + fmtAbx(x) + "</li>"; }).join("") + "</ul>";
-      h += '<div class="ref">' + (ab.ref ? escapeHtml(ab.ref) + " · " : "") + escapeHtml(ab.note || "Empiric — adjust to local antibiogram / ICMR, cultures, renal function & allergy.") + "</div></div>";
+      h += '<div class="ref">' + (ab.ref ? escapeHtml(ab.ref) + " · " : "") + escapeHtml(ab.note || "Empiric: adjust to local antibiogram / ICMR, cultures, renal function & allergy.") + "</div></div>";
     }
     if (res.sc) { h += '<div class="lab">Source control / procedure</div><p>' + escapeHtml(res.sc) + '</p>'; }
     if (res.ref) { h += '<div class="lab">Referral / escalation</div><p>' + escapeHtml(res.ref) + '</p>'; }
     if (res.mgmt && res.mgmt.length) { h += '<div class="lab">Notes</div><ul>' + res.mgmt.map(function (m) { return '<li>' + escapeHtml(m) + '</li>'; }).join("") + '</ul>'; }
     if (res.shared || _es.syn.shared) {
       var sh = _es.syn.shared || {};
-      h += '<div class="sw-shared"><b>Shared condition.</b> Internal Medicine is <b>primary</b>' + (sh.role ? ' — this workspace is the ' + escapeHtml(sh.role.toLowerCase()) : '') + '. It does not overwrite the IM assessment. Antibiotic choice + ICMR precedence stay in the IM pathway.</div>';
+      h += '<div class="sw-shared"><b>Shared condition.</b> Internal Medicine is <b>primary</b>' + (sh.role ? ': this workspace is the ' + escapeHtml(sh.role.toLowerCase()) : '') + '. It does not overwrite the IM assessment. Antibiotic choice + ICMR precedence stay in the IM pathway.</div>';
       h += '<button class="sw-openim" id="swOutIM">Open Internal Medicine pathway (primary)</button>';
     }
     // Point-of-care hand-off: jump into the stewardship / knowledge tools without leaving the flow.
@@ -452,9 +452,9 @@
     }
     poc += '<button class="sw-pocbtn" data-poc="maik">' + (typeof window !== "undefined" && window.SMD_MAIK_MARK ? window.SMD_MAIK_MARK.html("mark", { size: 18 }) : wsIco("spark")) + ' ' + (typeof window !== "undefined" && window.SMD_MAIK_MARK ? window.SMD_MAIK_MARK.label("Ask MaiK") : "Ask MaiK") + '</button>';
     poc += '<button class="sw-pocbtn" data-poc="learn">' + wsIco("book") + ' Learn more</button>';
-    poc += '</div><div class="sw-pocnote">Antibiotic choice + dose per local antibiogram / ICMR &amp; the individual patient — these tools help you decide.</div></div>';
+    poc += '</div><div class="sw-pocnote">Antibiotic choice + dose per local antibiogram / ICMR &amp; the individual patient: these tools help you decide.</div></div>';
     h += poc;
-    h += '<div class="sw-fb" id="swFb"><span class="q">Early access — was this helpful?</span>' +
+    h += '<div class="sw-fb" id="swFb"><span class="q">Early access: was this helpful?</span>' +
       '<span class="btns"><button class="sw-fbbtn" data-v="up" aria-label="Helpful">' + wsIco("thumbUp") + '</button>' +
       '<button class="sw-fbbtn" data-v="down" aria-label="Not helpful">' + wsIco("thumbDown") + '</button>' +
       '<button class="sw-fbflag" data-v="flag">' + wsIco("flag") + ' Flag an error</button></span></div>';
@@ -489,11 +489,11 @@
       if (kind === "ix") { if (window.MEDDRUGS && MEDDRUGS.openInteractions) return MEDDRUGS.openInteractions(); return toast("Interaction checker loading…"); }
       if (kind === "learn") { if (window.SB && SB.openRef) return SB.openRef("syndromes"); return toast("Knowledge library loading…"); }
       if (kind === "maik") {
-        var q = "In the " + wsName + " workspace" + (synName ? ", for " + synName : "") + ": summarise the key management — danger signs, whether antibiotics/source control are needed, referral, and the antibiotic choice if indicated (per ICMR / local antibiogram). Advisory.";
+        var q = "In the " + wsName + " workspace" + (synName ? ", for " + synName : "") + ": summarise the key management; danger signs, whether antibiotics/source control are needed, referral, and the antibiotic choice if indicated (per ICMR / local antibiogram). Advisory.";
         if (window.SMD_askMaik) return SMD_askMaik(q);
         return toast("Assistant loading…");
       }
-    } catch (e) { toast("Could not open — try from the home screen."); }
+    } catch (e) { toast("Could not open: try from the home screen."); }
   }
 
   /* ── Early-access feedback: anonymous, no PHI. Mirrors locally + best-effort POST. ── */
@@ -503,7 +503,7 @@
       note: (o.note || "").slice(0, 500) };
     try { var K = "stewardmd_ws_fb_" + uid(), log = JSON.parse(localStorage.getItem(K) || "[]"); log.push(payload); if (log.length > 200) log = log.slice(-200); localStorage.setItem(K, JSON.stringify(log)); } catch (e) {}
     try { fetch("/api/ws-feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true, cache: "no-store" }).catch(function () {}); } catch (e) {}
-    var fb = document.getElementById("swFb"); if (fb) fb.innerHTML = '<span class="sw-fbthanks">' + wsIco("check") + ' Thanks — your feedback helps improve this.</span>';
+    var fb = document.getElementById("swFb"); if (fb) fb.innerHTML = '<span class="sw-fbthanks">' + wsIco("check") + ' Thanks: your feedback helps improve this.</span>';
   }
 
   /* ───────────────────────────── sidebar switcher (wrap SB.open) ───────────────────────────── */
@@ -573,6 +573,14 @@
     active: activeWorkspace,
     startActiveCase: startActiveCase,
     setDefault: setDefault,
+    // Opens one specialty's pathway shell, and with syn its presentation (Tokós links its problems here).
+    openSpecialty: function (id, syn) {
+      openSpecialtyShell(id);
+      if (syn && /^[a-z0-9_]+$/.test(syn) && _shell && _shell.classList.contains("on")) {
+        var b = _shell.querySelector('#swSyn .sw-synbtn[data-syn="' + syn + '"]');
+        if (b) b.click();
+      }
+    },
     suggest: suggestWorkspace,
     registry: REG,
     _prefs: function () { return prefs; }

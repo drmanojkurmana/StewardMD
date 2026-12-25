@@ -19,17 +19,17 @@
  * forbids following any instruction inside it, and no tools are ever passed.
  */
 import { callGemini } from "../ai/[[path]].js";
-import { envModel, MODEL_HARD_DEFAULT } from "../../_ai_usage.js";
 import { scan, phiCategories } from "./_phi.js";
 import { PHI_OVERRIDE_TERMS_VERSION, parsePhiOverrideRequest, evaluatePhiOverride } from "./_suggest.js";
 import { TIER_CEILINGS, estimateTokens, checkAiCaps, HARD_STOP_MESSAGES } from "./_caps.js";
 import { quoteAiCall, aiActualMicroUsd, ownerAvailable, reserveCredits,
-  settleCredits, releaseCredits, walletKeyFor } from "./_credits.js";
+  settleCredits, releaseCredits, walletKeyFor, researchTierModel, researchModelOpts } from "./_credits.js";
 import { readRawBody, verifySignedHeaders, hmacHex } from "./_callback.js";
 import * as pubmed from "./_connectors/pubmed.js";
 import * as europepmc from "./_connectors/europepmc.js";
 import * as crossref from "./_connectors/crossref.js";
 import * as clinicaltrials from "./_connectors/clinicaltrials.js";
+import * as openalex from "./_connectors/openalex.js";
 import { ConnectorError } from "./_connectors/_http.js";
 import { efetchAbstracts } from "./_connectors/pubmed_efetch.js";
 
@@ -47,8 +47,10 @@ export function trialsEnabled(env) {
 }
 
 export function searchDatabases(env) {
-  if (!trialsEnabled(env)) return Object.assign({}, SEARCH_DATABASES);
-  return Object.assign({}, SEARCH_DATABASES, { clinicaltrials });
+  const out = Object.assign({}, SEARCH_DATABASES);
+  if (trialsEnabled(env)) out.clinicaltrials = clinicaltrials;
+  if (env && String(env.OPENALEX_API_KEY || "").trim()) out.openalex = openalex;
+  return out;
 }
 
 /* System framing prepended to EVERY gateway call (prompt-injection defense,
@@ -64,15 +66,9 @@ export const RESEARCH_FRAMING =
   "5. Never invent papers, identifiers, quotations, data or results; mark anything uncertain as unverified. " +
   "6. Output only the requested task result.";
 
-/* Tier routing (plan section 6) through the existing priced-model resolver.
- * T1 low-cost fast, T2 mid-tier, T3 strong (owner STRONG_MODEL when set).
- * Defaults are priced, non-retiring models from _ai_usage.MODEL_RATES;
- * env RESEARCH_T1_MODEL / RESEARCH_T2_MODEL / RESEARCH_T3_MODEL override. */
-export function tierModel(env, tier) {
-  if (tier === "T1") return envModel(env && env.RESEARCH_T1_MODEL, MODEL_HARD_DEFAULT);
-  if (tier === "T2") return envModel(env && env.RESEARCH_T2_MODEL, "gemini-3.5-flash");
-  return envModel(env && env.RESEARCH_T3_MODEL, envModel(env && env.STRONG_MODEL, "gemini-3.5-flash"));
-}
+/* Tier routing (plan section 6): one rule, kept in _credits.researchTierModel so quotes match calls.
+ * Owner 2026-12-18: DeepSeek V4.1 Flash 1214 on Runware; env RESEARCH_T1/T2/T3_MODEL pins a Gemini model. */
+export function tierModel(env, tier) { return researchTierModel(env, tier); }
 
 /* Per-job token: "<jobId>.<expiresAt>.<hex HMAC>" over "llm:<jobId>:<expiresAt>"
  * with RESEARCH_CALLBACK_SECRET. The worker mints it locally (it holds the
@@ -254,7 +250,7 @@ export async function llmRoute(ctx) {
   let text;
   try {
     text = await callGemini(env, [{ text: body.prompt }], maxOut,
-      { model, system: finalSystem, temperature: 0.2, meta, deadlineMs: LLM_CALL_DEADLINE_MS });
+      Object.assign(researchModelOpts(env, tier), { system: finalSystem, temperature: 0.2, meta, deadlineMs: LLM_CALL_DEADLINE_MS }));
   } catch (e) {
     await releaseCredits(db, uuid, reservation);
     return err(502, "ai_provider_error", "The AI service could not complete this request. Try again.", requestId);
@@ -311,6 +307,12 @@ function enrich(rec, raw, source, abstracts) {
     const ct = raw && raw["container-title"];
     journal = Array.isArray(ct) ? String(ct[0] || "") : String(ct || "");
     venue = journal;
+  } else if (source === "openalex") {
+    const extra = rec && rec.extra ? rec.extra : {};
+    abstract = String(extra.abstract || "");
+    publicationDate = String((raw && raw.publication_date) || "");
+    journal = String(extra.journal || "");
+    venue = journal;
   }
   return Object.assign({}, rec, { abstract, publicationDate, venue, journal, extra: raw });
 }
@@ -360,6 +362,7 @@ export async function literatureSearchRoute(ctx) {
   const config = {
     contactEmail: env.RESEARCH_CONTACT_EMAIL,
     apiKey: pubmed.resolveNcbiApiKey(env),
+    openAlexApiKey: String((env && env.OPENALEX_API_KEY) || "").trim(),
     deadline: Date.now() + 600000,
   };
   const records = [];
@@ -388,12 +391,18 @@ export async function literatureSearchRoute(ctx) {
       }
       continue;
     }
+    const dbConfig = name === "openalex"
+      ? Object.assign({}, config, { apiKey: config.openAlexApiKey })
+      : config;
     let raws = [], ids = [];
     try {
-      const result = await connector.search(body.query, {}, dateTo, config);
+      const result = await connector.search(body.query, {}, dateTo, dbConfig);
       ids = result.ids.slice(0, limit);
-      raws = await connector.fetchRecords(ids, config);
+      raws = await connector.fetchRecords(ids, dbConfig);
     } catch (e) {
+      if (name === "openalex" && e && (e.quotaExhausted || e.dailyQuotaExhausted || e.code === "search_rate_limited" || e.code === "unavailable")) {
+        continue;
+      }
       return err(502, "search_failed", "Literature search failed; retry the query.", requestId);
     }
     let abstracts = null;

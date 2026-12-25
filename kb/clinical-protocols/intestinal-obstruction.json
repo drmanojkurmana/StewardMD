@@ -1,0 +1,142 @@
+{
+ "id": "intestinal-obstruction",
+ "title": "Intestinal obstruction",
+ "subject": "surgery-trauma",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "SBO",
+  "LBO",
+  "Small bowel obstruction",
+  "Large bowel obstruction",
+  "Subacute intestinal obstruction"
+ ],
+ "summary": "Keep nil by mouth, decompress with a nasogastric tube, resuscitate aggressively with IV crystalloids and potassium, and call surgery immediately if any sign of strangulation, closed-loop obstruction, or peritonitis is present.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Cardinal tetrad: colicky abdominal pain, vomiting (early/bilious in proximal SBO; late/faeculent in distal SBO/LBO), abdominal distension, and absolute constipation (obstipation, no stool or flatus).",
+    "High-pitched tinkling bowel sounds early, progressing to absent sounds in late obstruction/ischaemia.",
+    "Top causes in India: postoperative adhesions, obstructed external hernias, intestinal TB strictures, malignancy (especially LBO in older adults), and sigmoid volvulus.",
+    "Strangulation/ischaemia red flags: continuous severe pain, fever, tachycardia >100/min, peritoneal guarding/rigidity, WBC >15,000, or rising lactate/metabolic acidosis."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Resuscitate ABCs: secure two IV lines, infuse balanced crystalloids (Ringer's lactate/NS) to restore intravascular volume, and insert Foley catheter to track hourly urine output (>=0.5 mL/kg/h).",
+    "Keep strictly nil by mouth (NPO) and insert a wide-bore nasogastric (Ryle's) tube on intermittent suction to decompress stomach and prevent aspiration.",
+    "Examine all hernial orifices (inguinal, femoral, umbilical, incisional) and surgical scars immediately.",
+    "Correct electrolyte deficits (especially hypokalaemia and metabolic alkalosis/acidosis) and request early surgical consultation."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Contrast-enhanced CT abdomen/pelvis (gold standard: identifies transition point, cause, closed-loop obstruction, volvulus, pneumatosis, and bowel ischaemia).",
+    "Erect abdominal X-ray (dilated loops, multiple air-fluid levels, step-ladder pattern; erect CXR for free air under diaphragm).",
+    "CBC, serum electrolytes (Na, K, Cl, HCO3), RFT, venous blood gas/lactate, LFT, amylase/lipase, and blood group/crossmatch."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Emergency surgery immediately for: peritonitis, strangulation/ischaemia, closed-loop obstruction, irreducible hernia, perforation, or caecal volvulus.",
+    "Uncomplicated adhesive SBO (no ischaemia/peritonitis): Non-operative trial ('drip and suck', NPO, NG decompression, IV fluids/K+) for 48 to 72 hours; water-soluble oral contrast (Gastrografin 100 mL via NG) predicts resolution and is therapeutic (if contrast reaches colon in 24 h -> >90% resolve without surgery).",
+    "Sigmoid volvulus (viable bowel): Flexible endoscopic detorsion + rectal tube, followed by semi-elective resection.",
+    "Malignant LBO: Emergency resection, diverting stoma, or self-expanding metal stent as bridge to surgery."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL patients with suspected mechanical intestinal obstruction require urgent hospital admission under surgical care.",
+    "Immediate operating theatre for peritonitis, rising lactate, closed-loop obstruction on CT, strangulated hernia, or failure of conservative SBO management after 48 to 72 hours."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving oral laxatives, prokinetics (metoclopramide), or barium enema in mechanical bowel obstruction (risks perforation).",
+    "Forgetting to examine the groins for an occult incarcerated femoral or inguinal hernia.",
+    "Delaying surgery in closed-loop obstruction or strangulation while trying conservative 'drip and suck'."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "IV resuscitation",
+   "dose": "Ringer's lactate or 0.9% NaCl 1 to 2 L bolus then 100 to 150 mL/h + replace NG aspirate volume 1:1 with NS + KCl 20 to 40 mEq/L once urine output established."
+  },
+  {
+   "name": "Analgesia/antiemetic",
+   "dose": "Paracetamol 1 g IV q6 to 8h + Ondansetron 4 mg IV q8h PRN; titrated IV morphine/fentanyl (analgesia does NOT mask peritonitis)."
+  },
+  {
+   "name": "Empiric IV antibiotics (ONLY if strangulation, perforation, fever, or proceeding to surgery)",
+   "dose": "Piperacillin-tazobactam 4.5 g IV q6 to 8h OR Ceftriaxone 2 g IV q24h + Metronidazole 500 mg IV q8h."
+  },
+  {
+   "name": "Child dose",
+   "dose": "NS/RL 20 mL/kg IV bolus if shocked, maintenance + NG replacement; Ceftriaxone 50 mg/kg IV + Metronidazole 7.5 to 10 mg/kg IV q8h if ischaemia/surgery."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Monitor K+ and urine output before potassium replacement; adjust piperacillin-tazobactam if CrCl <40 mL/min."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Resuscitate aggressively and involve obstetrics + surgery early; CT/MRI with shielding is justified if strangulation suspected."
+  }
+ ],
+ "sources": [
+  {
+   "org": "WSES",
+   "title": "Bologna guidelines for diagnosis and management of adhesive small bowel obstruction (ASBO): 2017 update of the evidence-based guidelines from the world society of emergency surgery ASBO working group",
+   "year": 2018,
+   "url": "https://doi.org/10.1186/s13017-018-0185-2"
+  },
+  {
+   "org": "CRC Press",
+   "title": "Bailey and Love's Short Practice of Surgery, 28th edition",
+   "year": 2023,
+   "url": "https://www.routledge.com/Bailey--Loves-Short-Practice-of-Surgery---28th-Edition/OConnell-McCaskie-Sayers/p/book/9780367548117"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "intestinal-obstruction-and-colonic-volvulus-fig2",
+   "type": "image",
+   "title": "Small bowel obstruction with air-fluid levels",
+   "src": "v1/kb/media/intestinal-obstruction-and-colonic-volvulus-fig2.webp",
+   "alt": "Erect abdominal radiograph showing dilated central small bowel loops with valvulae conniventes and multiple air-fluid levels.",
+   "caption": "Erect abdominal radiograph showing dilated small bowel loops with valvulae conniventes and multiple air-fluid levels. Image: Igboeze, CC BY-SA 4.0, Wikimedia Commons.",
+   "ar": 1.3848,
+   "credit": "Igboeze",
+   "licence": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1._Bowel-obstruction-x-ray.jpg"
+  },
+  {
+   "id": "acute-intestinal-obstruction-fig1",
+   "type": "image",
+   "title": "Acute Intestinal Obstruction",
+   "src": "v1/kb/media/acute-intestinal-obstruction-fig1.webp",
+   "alt": "Medical illustration showing a fibrous adhesion band compressing small bowel with dilated proximal and collapsed distal loops, alongside an abdominal X-ray demonstrating multiple air-fluid levels.",
+   "caption": "Bowel loops constricted by fibrous adhesion band with radiograph showing air-fluid levels. Illustration: StewardMD original.",
+   "ar": 1.3333,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

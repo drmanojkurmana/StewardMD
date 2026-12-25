@@ -80,6 +80,8 @@ export async function onRequest(context) {
     let body = {}; try { body = await request.json(); } catch (e) {}
     const sub = body.subscription || body;
     if (!sub || !sub.endpoint) return json({ error: "no-subscription" }, 400);
+    // The server POSTs to this address later: a real push service is always https.
+    if (!/^https:\/\//i.test(String(sub.endpoint))) return json({ error: "bad-endpoint" }, 400);
     const uid = await identify(request, env);                       // null for guests
     const okSave = await saveSubscription(env, sub, { uid, workspaces: cleanWorkspaces(body.workspaces) });
     return okSave ? json({ ok: true }) : json({ error: "store-unavailable" }, 501);

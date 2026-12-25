@@ -614,7 +614,7 @@
       if (typeof document === "undefined" || !document.createElement || !document.head) return Promise.resolve(null);
       return new Promise(function (resolve) {
         var s = document.createElement("script");
-        s.src = "/prep-bank-client.js?v=dp1";
+        s.src = "/prep-bank-client.js?v=img3-sso1";
         s.async = true;
         s.onload = function () { resolve(getPrepBankClient()); };
         s.onerror = function () { resolve(null); };
@@ -695,7 +695,7 @@
     // ---- Dynamic manifest discovery ----
     function resolveDynamicManifests(fetchMissing, signal, persisted) {
       var opts = CORE ? CORE.DEFAULTS : {};
-      var kbEnrichUrl = "/kb/dist/enrich/manifest.json?v=" + (opts.kbEnrichManifestVer || "gold411-s1");
+      var kbEnrichUrl = "/kb/dist/enrich/manifest.json?v=" + (opts.kbEnrichManifestVer || "gold411-dsh1-s1");
       var protoIndexUrl = "/kb/clinical-protocols/index.json?v=" + encodeURIComponent(opts.protocolsVer || "bd81955dcc91");
       var prepTaxUrl = "/prep/taxonomy.json";
 

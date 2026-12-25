@@ -84,7 +84,7 @@ body.dark .ps-overlay, body.v3-dark .ps-overlay, html.dark .ps-overlay { --ps-in
 .ps-f > b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; color: var(--ps-ink); }
 .ps-card-grid .ps-f > b { font-size: 14px; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
 .ps-card-grid .ps-f input, .ps-card-grid .ps-select-field { width: 100%; min-height: 44px; border: 1px solid var(--ps-line); border-radius: 10px; background: var(--ps-card); padding: 10px 12px; font-size: 15px; }
-.ps-card-grid .ps-f input:focus, .ps-card-grid .ps-select-field:focus { border-color: var(--ps-primary); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ps-primary) 18%, transparent); }
+.ps-card-grid .ps-f input:focus, .ps-card-grid .ps-select-field:focus { border-color: color-mix(in srgb, var(--ps-ink) 32%, var(--ps-line)); outline: none; box-shadow: none; }
 
 /* Highlighted biometrics: auto values read as results, not footnotes */
 .ps-card-bio { border-color: color-mix(in srgb, var(--ps-primary) 35%, var(--ps-line)); }
@@ -261,7 +261,7 @@ body.dark .ps-oral-lang-title { color: #60a5fa; }
 .ps-note-chip:hover { background: color-mix(in srgb, var(--ps-primary) 10%, var(--ps-card)); }
 .ps-note-chip:active { transform: scale(0.96); }
 .ps-note-textarea { width: 100%; min-height: 80px; border: 1px solid var(--ps-line); border-radius: 9px; padding: 8px 10px; font: 500 12.5px system-ui; background: var(--ps-card); color: var(--ps-ink); resize: vertical; outline: none; }
-.ps-note-textarea:focus { border-color: var(--ps-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ps-primary) 18%, transparent); }
+.ps-note-textarea:focus { outline: none; border-color: color-mix(in srgb, var(--ps-ink) 32%, var(--ps-line)); box-shadow: none; }
 .ps-note-footer { display: flex; align-items: center; justify-content: flex-end; margin-top: 6px; }
 .ps-note-toggle { display: inline-flex; align-items: center; gap: 6px; font: 600 11px system-ui; color: var(--ps-muted); cursor: pointer; }
 .ps-note-display { font-size: 11.5px; line-height: 1.5; color: var(--ps-ink); white-space: pre-line; background: var(--ps-card); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--ps-line); }
@@ -292,7 +292,7 @@ body.dark .ps-oral-lang-title { color: #60a5fa; }
 .ps-modal-label span, .ps-modal-label-span { font: 700 11px system-ui; color: var(--ps-muted); }
 .ps-modal-label input, .ps-modal-label select, .ps-modal-label textarea { width: 100%; min-height: 40px; border: 1px solid var(--ps-line); border-radius: 9px; padding: 8px 12px; font: 600 13px system-ui; background: var(--ps-card); color: var(--ps-ink); outline: none; }
 .ps-modal-label textarea { min-height: 64px; resize: vertical; }
-.ps-modal-label input:focus, .ps-modal-label select:focus, .ps-modal-label textarea:focus { border-color: var(--ps-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ps-primary) 18%, transparent); }
+.ps-modal-label input:focus, .ps-modal-label select:focus, .ps-modal-label textarea:focus { outline: none; border-color: color-mix(in srgb, var(--ps-ink) 32%, var(--ps-line)); box-shadow: none; }
 .ps-modal-grid-2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
 .ps-modal-info { background: color-mix(in srgb, var(--ps-primary) 8%, var(--ps-card)); border: 1px solid color-mix(in srgb, var(--ps-primary) 22%, transparent); border-radius: 9px; padding: 8px 12px; font-size: 12px; color: var(--ps-ink); }
 .ps-modal-subinfo { font-size: 10.5px; color: var(--ps-primary); margin-top: 2px; }

@@ -88,12 +88,18 @@
   }
   function signed(n) { n = Math.round(Number(n) || 0); return (n > 0 ? "+" : n < 0 ? "minus " : "") + Math.abs(n); }
   // The answers map an event submit sends: { itemId: optionIndex } for answered items only.
-  function answersOf(items, ans) { var out = {}; items.forEach(function (it, i) { if (ans[i] >= 0) out[it.id] = ans[i]; }); return out; }
+  // The server speaks stored order, so a shuffled clone's shown pick unmaps through its _shuf.
+  function answersOf(items, ans) { var out = {}; items.forEach(function (it, i) { if (ans[i] >= 0) out[it.id] = it._shuf && it._shuf[ans[i]] != null ? it._shuf[ans[i]] : ans[i]; }); return out; }
+  // Battle option order (phase 2): perm is shown index -> stored index. shownOf maps a stored index
+  // (server key, opponent pick) to the shown seat; storedOf maps a shown pick back for the send.
+  function shownOf(perm, stored) { if (!perm || stored == null || stored < 0) return stored; var at = perm.indexOf(stored); return at >= 0 ? at : stored; }
+  function storedOf(perm, shown) { if (!perm || shown == null || shown < 0) return shown; var v = perm[shown]; return v == null ? shown : v; }
+  function shuffleOf() { return (G && G.PREP_SHUFFLE) || (typeof globalThis !== "undefined" ? globalThis.PREP_SHUFFLE : null); }
 
   /* Battle state from the server's messages (protocol in the plan). Unknown or malformed messages leave it unchanged.
      phase: queue (connecting or waiting) -> match -> q (a question) -> r (its result) -> ... -> end; or nobody, or lost
      (the socket closed before the end). */
-  function battleNew() { return { phase: "queue", waiting: false, opp: null, n: 7, secs: 20, i: -1, q: "", o: [], deadline: 0, got: 0, pick: -1, a: -1, you: null, them: null, score: [0, 0], result: null, rating: null, forfeit: null }; }
+  function battleNew() { return { phase: "queue", waiting: false, opp: null, n: 7, secs: 50, i: -1, q: "", o: [], deadline: 0, got: 0, pick: -1, a: -1, you: null, them: null, score: [0, 0], result: null, rating: null, forfeit: null }; }
   function isInt(x) { return typeof x === "number" && isFinite(x) && Math.floor(x) === x; }
   function battleStep(b, m, now) {
     if (!m || typeof m !== "object" || typeof m.t !== "string") return b;
@@ -105,12 +111,18 @@
     // match; with resume:true (a reconnect, also after "lost") it carries the score so far and the open question follows.
     if (m.t === "match" && m.opp && (b.phase === "queue" || b.phase === "lost" || m.resume)) {
       x.phase = "match"; x.opp = { name: String(m.opp.name || "Doctor").slice(0, 40), rating: Number(m.opp.rating) || 0 };
-      x.n = isInt(m.n) && m.n > 0 ? m.n : 7; x.secs = Number(m.secs) > 0 ? Number(m.secs) : 20; x.id = String(m.id || ""); x.resumed = !!m.resume;
+      x.n = isInt(m.n) && m.n > 0 ? m.n : 7; x.secs = Number(m.secs) > 0 ? Number(m.secs) : 50; x.id = String(m.id || ""); x.resumed = !!m.resume;
       if (m.resume && Array.isArray(m.score) && m.score.length === 2) x.score = [Number(m.score[0]) || 0, Number(m.score[1]) || 0];
       return x;
     }
     if (m.t === "q" && isInt(m.i) && m.i >= 0 && Array.isArray(m.o) && m.o.length >= 2 && m.o.length <= 6 && (b.phase === "match" || b.phase === "r" || b.phase === "q")) {
       x.phase = "q"; x.i = m.i; x.q = String(m.q || ""); x.o = m.o.map(String); x.pick = -1; x.a = -1; x.you = null; x.them = null;
+      // Shown order for this round (prep-shuffle.js when loaded and on; stored order otherwise).
+      // Seeded by battle and round, so a reconnect that resends the question shows the same order.
+      // b.o, the result key and both picks stay in stored order; only the paint and the send map.
+      var shf = shuffleOf(), perm = null;
+      try { if (shf && shf.enabled && shf.enabled() && shf.permFor) perm = shf.permFor({ o: x.o, q: x.q }, String(x.id || b.id || "") + "|" + m.i); } catch (e) { perm = null; }
+      x.perm = perm && perm.length === x.o.length ? perm : null;
       // The round's time on this phone: the server deadline, held to the round length so a skewed clock cannot stretch it.
       var left = Number(m.deadline) - now, full = x.secs * 1000;
       x.got = now; x.deadline = now + (left > 0 && left <= full ? left : full); return x;
@@ -209,7 +221,7 @@
   }
   var PCT_MIN_N = 20;   // below this many takers a percentile says little: the result names the count instead
   var PURE = { enabled: enabled, dailyBadge: dailyBadge, beatOf: beatOf, dailyRun: dailyRun, dailyState: dailyState, dailyGrid: dailyGrid, dailyShare: dailyShare, ordinal: ordinal, isDaily2: isDaily2, PCT_MIN_N: PCT_MIN_N, ms: ms, normEvent: normEvent, eventsFrom: eventsFrom, phase: phase, pickEvent: pickEvent, countdown: countdown, eventLine: eventLine,
-    lastDays: lastDays, heatWeeks: heatWeeks, heatLevel: heatLevel, bestStreak: bestStreak, accuracyBySubject: accuracyBySubject, signed: signed, answersOf: answersOf, battleNew: battleNew, battleStep: battleStep, battleClosed: battleClosed, canPick: canPick, liveBattle: liveBattle, errWord: errWord, soonFor: soonFor };
+    lastDays: lastDays, heatWeeks: heatWeeks, heatLevel: heatLevel, bestStreak: bestStreak, accuracyBySubject: accuracyBySubject, signed: signed, answersOf: answersOf, shownOf: shownOf, storedOf: storedOf, battleNew: battleNew, battleStep: battleStep, battleClosed: battleClosed, canPick: canPick, liveBattle: liveBattle, errWord: errWord, soonFor: soonFor };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
 
   /* ================= browser ================= */
@@ -258,7 +270,7 @@
     return '<div class="pn-group">' +
       H.row("a-event", H.ico("bolt"), isDaily2(d) ? "The Daily" : "Daily sprint", '<span class="pn-cd"' + cdAttr(d) + ">" + esc(line(d)) + "</span>", ' data-k="daily"') +
       H.row("a-event", H.ico("cal"), "Weekly grand test", '<span class="pn-cd"' + cdAttr(w) + ">" + esc(line(w)) + "</span>", ' data-k="weekly"') +
-      H.row("a-battle", H.ico("versus"), "1v1 battle", "7 questions, 20 seconds each, live") +
+      H.row("a-battle", H.ico("versus"), "1v1 battle", "7 QBank questions, 50 seconds each, live") +
       H.row("a-boards", H.ico("trophy"), "Leaderboard", "Today's sprint, this week, all time") + "</div>";
   }
   function homeMounted(host) {
@@ -429,7 +441,7 @@
     r.arena = { state: "sending" }; H.rerender();
     api("POST", "events/" + encodeURIComponent(ev.id) + "/submit", { ans: answersOf(r.items, r.ans), ms: Math.round(r.secs * 1000) }).then(function (j) {
       var key = j.key || {};
-      r.items.forEach(function (it) { if (key[it.id] != null) it.a = Number(key[it.id]); });
+      r.items.forEach(function (it) { if (key[it.id] != null) { var storedKey = Number(key[it.id]); it.a = it._shuf ? shownOf(it._shuf, storedKey) : storedKey; } });
       ev.done = true;
       if (isDaily2(ev)) { saveDaily(ev.id, { r: j.right || 0, n: r.items.length, g: dailyGrid(r.items, r.ans), s: j.score }); if (G.PREP_METRICS) G.PREP_METRICS.daily(); if (G.PREP_GOAL) G.PREP_GOAL.add("daily"); }
       r.arena = { state: "done", res: j }; H.rerender();
@@ -730,7 +742,7 @@
   function pick(k) {
     var b = A.battle, now = Date.now();
     if (!b || !canPick(b, k, now) || !A.ws) return;
-    try { A.ws.send(JSON.stringify({ t: "a", i: b.i, k: k })); } catch (e) { return; }
+    try { A.ws.send(JSON.stringify({ t: "a", i: b.i, k: storedOf(b.perm, k) })); } catch (e) { return; }
     var x = {}, f; for (f in b) x[f] = b[f]; x.pick = k; A.battle = x; paintBattle();
   }
   // Initials in a gradient ring, the hue fixed by the name (so a player keeps their colour across battles).
@@ -782,12 +794,13 @@
     else if (b.phase === "match") { body = vsIntroHtml(b); A.lastScore = [b.score[0], b.score[1]]; }
     else if (b.phase === "q" || b.phase === "r") {
       var shown = b.phase === "r", now = Date.now(), total = Math.max(1, b.deadline - b.got), left = Math.max(0, b.deadline - now);
+      var dispO = b.perm ? b.perm.map(function (si) { return b.o[si]; }) : b.o, dA = shownOf(b.perm, b.a), dYou = b.you ? shownOf(b.perm, b.you.k) : -1, dThem = b.them ? shownOf(b.perm, b.them.k) : -1;
       body = versus(b) +
         '<div class="pn-tbar' + (shown ? " stop" : "") + '" role="timer" aria-label="' + Math.ceil(left / 1000) + ' seconds left"><i style="animation-duration:' + total + "ms;animation-delay:-" + (total - left) + 'ms"></i></div>' +
-        '<div class="pn-q">' + (G.PREP_LISTFMT ? G.PREP_LISTFMT.stem(b.q) : esc(b.q)) + '</div><ol class="pn-opts">' + b.o.map(function (o, k) {
+        '<div class="pn-q">' + (G.PREP_LISTFMT ? G.PREP_LISTFMT.stem(b.q) : esc(b.q)) + '</div><ol class="pn-opts">' + dispO.map(function (o, k) {
           var cls = "pn-opt";
-          if (shown) { if (k === b.a) cls += " right"; else if (k === b.you.k) cls += " wrong"; } else if (k === b.pick) cls += " sel";
-          var them = shown && b.them && b.them.k === k ? '<span class="pn-them">' + esc(b.opp.name.split(" ")[0]) + "</span>" : "";
+          if (shown) { if (k === dA) cls += " right"; else if (k === dYou) cls += " wrong"; } else if (k === b.pick) cls += " sel";
+          var them = shown && b.them && dThem === k ? '<span class="pn-them">' + esc(b.opp.name.split(" ")[0]) + "</span>" : "";
           return '<li><button type="button" class="' + cls + '" data-act="a-pick" data-k="' + k + '"' + (shown || b.pick >= 0 ? ' aria-disabled="true"' : "") + ' aria-pressed="' + (k === b.pick) + '"><span class="pn-l">' + L[k] + "</span><span>" + (G.PREP_LISTFMT ? G.PREP_LISTFMT.opt(o) : esc(o)) + "</span>" + them + "</button></li>";
         }).join("") + "</ol>" +
         (shown ? '<section class="pn-round" role="status"><p><b>' + (b.you.k === b.a ? "Right, +" + b.you.pts : b.you.k < 0 ? "No answer, 0" : "Wrong, 0") + "</b> for you</p><p>" + esc(b.opp.name) + ": " + (b.them.k === b.a ? "right, +" + b.them.pts : b.them.k < 0 ? "no answer" : "wrong") + '</p><p class="pn-mut pn-small">' + (b.i + 1 < b.n ? "Next round in a moment" : "Final result in a moment") + "</p></section>"

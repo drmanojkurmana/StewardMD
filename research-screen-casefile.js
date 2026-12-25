@@ -144,6 +144,81 @@
     return out;
   }
 
+  /* Pure SVG visual CARE clinical timeline diagram for manuscripts and PDFs. */
+  function buildTimelineSvg(casefile, opts) {
+    opts = opts || {};
+    var entries = Object.prototype.toString.call(casefile) === "[object Array]" ? casefile : buildTimeline(casefile);
+    if (!entries.length) return "";
+    function svgEsc(v) {
+      return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function wrapTxt(strVal, maxLen) {
+      var words = String(strVal || "").replace(/\s+/g, " ").trim().split(" ");
+      var lines = [], cur = "";
+      for (var wi = 0; wi < words.length; wi++) {
+        var w = words[wi];
+        if (!cur) cur = w;
+        else if (cur.length + 1 + w.length <= maxLen) cur += " " + w;
+        else { lines.push(cur); cur = w; }
+      }
+      if (cur) lines.push(cur);
+      return lines.slice(0, 3);
+    }
+    function phaseMeta(text) {
+      var low = String(text || "").toLowerCase();
+      if (/^presenting complaint:/.test(low)) return { tag: "PRESENTATION", col: "#1b41bf", bg: "#eef2ff" };
+      if (/^diagnosis:/.test(low)) return { tag: "DIAGNOSIS", col: "#be123c", bg: "#fff1f2" };
+      if (/^treatment:/.test(low)) return { tag: "INTERVENTION", col: "#047857", bg: "#ecfdf5" };
+      if (/^outcome:/.test(low)) return { tag: "OUTCOME", col: "#b45309", bg: "#fffbeb" };
+      if (/^follow-up:/.test(low)) return { tag: "FOLLOW-UP", col: "#0f766e", bg: "#f0fdfa" };
+      return { tag: "INVESTIGATION", col: "#4338ca", bg: "#f5f3ff" };
+    }
+    var width = opts.width || 720;
+    var title = opts.title || "Clinical Timeline (CARE Chronological Summary)";
+    var items = entries.slice(0, 14);
+    var rowYs = [], curY = 58, i;
+    for (i = 0; i < items.length; i++) {
+      var lines = wrapTxt(items[i].text, 74);
+      var cardH = Math.max(38, 18 + lines.length * 14);
+      rowYs.push({ item: items[i], lines: lines, y: curY, h: cardH, meta: phaseMeta(items[i].text) });
+      curY += cardH + 10;
+    }
+    var height = Math.max(150, curY + 14);
+    var spineX = 118;
+    var s = [];
+    s.push('<svg class="smd-care-timeline-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    s.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#ffffff" rx="6"/>');
+    s.push('<text x="20" y="28" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111c44">' + svgEsc(title) + '</text>');
+    s.push('<line x1="20" y1="38" x2="' + (width - 20) + '" y2="38" stroke="#e2e8f0" stroke-width="1"/>');
+    if (rowYs.length > 1) {
+      s.push('<line x1="' + spineX + '" y1="' + (rowYs[0].y + 16) + '" x2="' + spineX + '" y2="' + (rowYs[rowYs.length - 1].y + 16) + '" stroke="#cbd5e1" stroke-width="2.5"/>');
+    }
+    function relativeWhen(txt) {
+      var sTxt = trim(txt);
+      var m = sTxt.match(/\b(Day\s+\d+|Week\s+\d+|Month\s+\d+|Within\s+\d+\s+(?:hours?|days?|weeks?|months?)|At\s+discharge|Discharge|\d+\s+(?:hours?|days?|weeks?|months?)\s+(?:later|after|before|of\s+therapy))\b/i);
+      return m ? m[1] : "Clinical course";
+    }
+    for (i = 0; i < rowYs.length; i++) {
+      var r = rowYs[i];
+      var dayLbl = r.item.day === null ? relativeWhen(r.item.text) : (r.item.day === 0 ? "Day 0" : ("Day " + r.item.day));
+      var dateLbl = r.item.date || "";
+      s.push('<text x="' + (spineX - 14) + '" y="' + (r.y + 15) + '" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111c44">' + svgEsc(dayLbl) + '</text>');
+      if (dateLbl) {
+        s.push('<text x="' + (spineX - 14) + '" y="' + (r.y + 28) + '" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748b">' + svgEsc(dateLbl) + '</text>');
+      }
+      s.push('<circle cx="' + spineX + '" cy="' + (r.y + 16) + '" r="6" fill="' + r.meta.col + '" stroke="#ffffff" stroke-width="2"/>');
+      var cx = spineX + 18, cw = width - cx - 20;
+      s.push('<rect x="' + cx + '" y="' + r.y + '" width="' + cw + '" height="' + r.h + '" rx="5" fill="' + r.meta.bg + '" stroke="#dbe3ef" stroke-width="1"/>');
+      s.push('<rect x="' + cx + '" y="' + r.y + '" width="3.5" height="' + r.h + '" rx="1.5" fill="' + r.meta.col + '"/>');
+      s.push('<text x="' + (cx + 11) + '" y="' + (r.y + 14) + '" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" fill="' + r.meta.col + '">' + svgEsc(r.meta.tag) + '</text>');
+      for (var li = 0; li < r.lines.length; li++) {
+        s.push('<text x="' + (cx + 11) + '" y="' + (r.y + 28 + li * 13) + '" font-family="Helvetica, Arial, sans-serif" font-size="10.8" fill="#1e293b">' + svgEsc(r.lines[li]) + '</text>');
+      }
+    }
+    s.push('</svg>');
+    return s.join("");
+  }
+
   function splitValueUnit(rawVal, rawUnit) {
     var u = trim(rawUnit);
     var v = trim(rawVal);
@@ -206,12 +281,44 @@
     return hasCasefile && hasChart ? "series" : "report";
   }
 
-  function freshState(pid, mode) {
+  function freshState(pid, altPid, mode) {
     return {
-      pid: pid, mode: mode, container: null,
+      pid: pid, altPid: altPid || null, mode: mode, container: null,
       patients: [], patientId: mode === "series" ? "1" : "case",
-      cf: emptyCasefile(), loading: true, error: null, saved: false, busy: false
+      cf: emptyCasefile(), loading: true, error: null, saved: false, busy: false,
+      showExample: false, phiWarning: ""
     };
+  }
+
+  function checkCasefilePhi(cf) {
+    if (!G.RMDPhi || typeof G.RMDPhi.prepareCaseText !== "function" || !cf) return "";
+    var parts = [cf.presenting, cf.history, cf.examination, cf.diagnosis, cf.treatment, cf.outcome, cf.followup, cf.unusual];
+    var text = parts.join("\n").replace(/^\s+|\s+$/g, "");
+    if (!text) return "";
+    try {
+      var res = G.RMDPhi.prepareCaseText(text, {});
+      if (res && (res.blocked || (res.findings && res.findings.length))) {
+        return "Possible patient identifier found in your case file. Remove patient names, hospital numbers, phone numbers, emails, or addresses before drafting or sharing.";
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function examplePreviewHtml() {
+    var ex = exampleCasefile();
+    var h = '<div class="rmd-card" id="rmdCfExampleCard" style="border-color:var(--rmd-acc,#1b41bf); background:var(--rmd-acc-soft,#eef2ff);">';
+    h += '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">';
+    h += '<h3 style="margin:0;">Example only - not saved to your case file</h3>';
+    h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-cf="close-example">Close example</button>';
+    h += '</div>';
+    h += '<p class="rmd-muted">Synthetic sample (zinc phosphide MI) shown for structure only. Your real patient notes below are untouched.</p>';
+    h += '<p><strong>Age / Sex:</strong> ' + esc(ex.age) + ' / ' + esc(ex.sex) + '</p>';
+    h += '<p><strong>Presenting complaint (' + esc(ex.presentingDate) + '):</strong> ' + esc(ex.presenting) + '</p>';
+    h += '<p><strong>Diagnosis:</strong> ' + esc(ex.diagnosis) + '</p>';
+    h += '<p><strong>Treatment:</strong> ' + esc(ex.treatment) + '</p>';
+    h += '<p><strong>Outcome:</strong> ' + esc(ex.outcome) + '</p>';
+    h += '</div>';
+    return h;
   }
 
   function injectCss() {
@@ -220,22 +327,32 @@
     var s = D.createElement("style");
     s.id = "rmdCasefileCss";
     s.textContent = [
-      "#researchMD .rmd-cf-patients { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }",
-      "#researchMD .rmd-cf-patient { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 600 14px var(--rmd-f); cursor: pointer; }",
+      "#researchMD .rmd-casefile-screen { --rmd-sp-1: 6px; --rmd-sp-2: 10px; --rmd-sp-3: 14px; display: flex; flex-direction: column; gap: var(--rmd-sp-2); }",
+      "#researchMD .rmd-casefile-screen .rmd-step-slim { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px; margin: 0; border-radius: 12px; background: var(--rmd-acc-soft, #e4e9f8); border: 1px solid rgba(27, 65, 191, 0.18); font: 500 13px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-casefile-screen .rmd-step-slim .rmd-next-line { margin: 0; font: 500 12px/1.3 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-casefile-screen .rmd-card { padding: 12px 14px; margin: 0; border-radius: 14px; }",
+      "#researchMD .rmd-casefile-screen .rmd-compact-banner { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; font: 500 13px/1.35 var(--rmd-f); }",
+      "#researchMD .rmd-casefile-screen .rmd-how { margin-top: 5px; font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-casefile-screen .rmd-how summary { cursor: pointer; min-height: 44px; font-weight: 600; color: var(--rmd-acc); list-style: none; display: inline-flex; align-items: center; gap: 4px; }",
+      "#researchMD .rmd-casefile-screen .rmd-how summary::-webkit-details-marker { display: none; }",
+      "#researchMD .rmd-casefile-screen .rmd-how p { margin: 4px 0 0; color: var(--rmd-mut); }",
+      "#researchMD .rmd-cf-patients { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }",
+      "#researchMD .rmd-cf-patient { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 600 13.5px var(--rmd-f); cursor: pointer; }",
       "#researchMD .rmd-cf-patient-active { border-color: var(--rmd-acc); background: var(--rmd-acc-soft); color: var(--rmd-acc); }",
       "#researchMD .rmd-cf-timeline { list-style: none; margin: 8px 0 0; padding: 0; }",
-      "#researchMD .rmd-cf-tl-row { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-cf-tl-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-cf-tl-row:first-child { border-top: 0; }",
       "#researchMD .rmd-cf-day { flex: 0 0 auto; min-width: 64px; padding: 4px 8px; border-radius: 8px; background: var(--rmd-acc-soft); color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); text-align: center; font-variant-numeric: tabular-nums; }",
       "#researchMD .rmd-cf-tl-text { font: 400 14px/1.45 var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-cf-invrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 0; border-top: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-cf-invrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-cf-invrow:first-child { border-top: 0; padding-top: 0; }",
       "#researchMD .rmd-cf-invrow .rmd-field { margin: 0; }",
       "#researchMD .rmd-cf-invremove { grid-column: 1 / -1; justify-self: start; }",
       "#researchMD .rmd-cf-savestatus { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); margin: 6px 0 0; }",
       /* Shared base only forces 44px targets at iPad width and skips date inputs; scope phone fixes here. */
-      "#researchMD .rmd-casefile-screen .rmd-btn, #researchMD .rmd-casefile-screen label.rmd-btn { min-height: 44px; }",
-      "#researchMD .rmd-casefile-screen input[type=text], #researchMD .rmd-casefile-screen input[type=number], #researchMD .rmd-casefile-screen input[type=date], #researchMD .rmd-casefile-screen select, #researchMD .rmd-casefile-screen textarea { min-height: 44px; }",
-      "#researchMD .rmd-casefile-screen input[type=date] { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
+      "#researchMD .rmd-casefile-screen .rmd-btn, #researchMD .rmd-casefile-screen label.rmd-btn { min-height: 44px; border-radius: 999px; }",
+      "#researchMD .rmd-casefile-screen input[type=text], #researchMD .rmd-casefile-screen input[type=number], #researchMD .rmd-casefile-screen input[type=date], #researchMD .rmd-casefile-screen select, #researchMD .rmd-casefile-screen textarea { min-height: 44px; width: 100%; box-sizing: border-box; border-radius: 10px; }",
+      "#researchMD .rmd-casefile-screen input[type=date] { border: 1px solid var(--rmd-line); padding: 9px 10px; font: 400 14px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
       "@media (min-width: 900px) {",
       "  #researchMD .rmd-cf-invrow { grid-template-columns: 1fr 1fr 1fr 1fr auto; align-items: end; }",
       "  #researchMD .rmd-cf-invremove { grid-column: auto; }",
@@ -253,10 +370,10 @@
     var stepNo = idx >= 0 ? idx + 1 : 1;
     var stepCount = journey.length || 1;
     var nextLabel = nextName ? labelFor(nextName) : "continue when this step is ready";
-    var h = '<div class="rmd-step-banner" role="status">';
-    h += '<div class="rmd-step-line"><span class="rmd-step-text"><strong>Step ' + stepNo + ' of ' + stepCount + '</strong> ' + esc(labelFor(KEY)) + '</span></div>';
+    var h = '<div class="rmd-step-banner rmd-step-slim" role="status">';
+    h += '<span class="rmd-step-text"><strong>Step ' + stepNo + ' of ' + stepCount + '</strong> &middot; ' + esc(labelFor(KEY)) + '</span>';
+    h += '<span class="rmd-next-line">Next: ' + esc(nextLabel) + '</span>';
     h += '</div>';
-    h += '<p class="rmd-next-line">Next: ' + esc(nextLabel) + '</p>';
     return h;
   }
 
@@ -284,8 +401,7 @@
   function formHtml() {
     var cf = st.cf, h = [], i, inv;
     h.push('<div class="rmd-card">');
-    h.push('<h3>Case file</h3>');
-    h.push('<p class="rmd-muted">Fill this in CARE order (the reporting checklist for case reports). Do not type the patient\u2019s name, hospital number, address or phone number. This case file stays on this phone.</p>');
+    h.push('<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="note">De-identified notes only; stays on this phone.<details class="rmd-how"><summary>How?</summary><p>Fill this in CARE order (the reporting checklist for case reports). Do not type the patient\u2019s name, hospital number, address or phone number. This case file stays on this phone.</p></details></div>');
     h.push('<div class="rmd-form">');
     h.push('<div class="rmd-cf-invrow">');
     h.push(fieldHtml("rmdCfAge", "Age (years)", '<input type="number" id="rmdCfAge" data-rmd-cf-field="age" min="0" max="120" inputmode="numeric" value="' + esc(cf.age) + '" autocomplete="off">'));
@@ -328,6 +444,9 @@
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-cf="example">See an example (zinc phosphide MI)</button>');
     h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-cf="save">Save case file</button>');
     h.push('</div>');
+    if (st.phiWarning) {
+      h.push('<div class="rmd-banner rmd-banner-error" id="rmdCfPhiWarn" role="alert" style="margin-top:8px;">' + esc(st.phiWarning) + '</div>');
+    }
     h.push('<p class="rmd-cf-savestatus" id="rmdCfSaveStatus" role="status" aria-live="polite">' + (st.saved ? "Saved on this phone. Nothing was uploaded." : "") + '</p>');
     h.push('</div></div>');
     return h.join("");
@@ -393,6 +512,7 @@
     } else if (st.error) {
       h.push('<div class="rmd-card">' + (SMD.p2 ? SMD.p2.errHtml(st.error) : '<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.error.message) + '</div>') + '</div>');
     } else {
+      if (st.showExample) h.push(examplePreviewHtml());
       if (st.mode === "series") h.push(patientsHtml());
       h.push(formHtml());
       h.push(timelineHtml());
@@ -434,17 +554,25 @@
     var store = G.RMDStore;
     if (!store || !st) return Promise.resolve();
     var snapshot = normCasefile(st.cf);
+    st.phiWarning = checkCasefilePhi(snapshot);
     return store.put(st.pid, "casefile", st.patientId, snapshot).then(function (res) {
       if (res && res.ok === false) {
         st.error = { message: (res.warnings && res.warnings[0]) || "Could not save the case file on this phone." };
         draw();
         return;
       }
+      if (st.altPid) {
+        store.put(st.altPid, "casefile", st.patientId, snapshot).catch(function () {});
+      }
       st.saved = true;
       for (var i = 0; i < st.patients.length; i++) {
         if (st.patients[i].id === st.patientId) st.patients[i].value = snapshot;
       }
-      saveStatus("Saved on this phone. Nothing was uploaded.");
+      if (st.phiWarning) {
+        draw();
+      } else {
+        saveStatus("Saved on this phone. Nothing was uploaded.");
+      }
     }).catch(function () {
       st.error = { message: "Could not save the case file on this phone. Try again." };
       draw();
@@ -469,6 +597,11 @@
       return;
     }
     store.list(st.pid, "casefile").then(function (recs) {
+      if ((!recs || !recs.length) && st.altPid) {
+        return store.list(st.altPid, "casefile");
+      }
+      return recs;
+    }).then(function (recs) {
       st.patients = recs || [];
       var i, rec = null;
       if (st.mode === "series") {
@@ -593,6 +726,7 @@
       if (st.patients[i].id === id) {
         st.patientId = id;
         st.cf = normCasefile(st.patients[i].value);
+        st.phiWarning = "";
         st.saved = true;
         draw();
         return;
@@ -604,9 +738,12 @@
     var store = G.RMDStore, i;
     if (action === "save") { save(); return; }
     if (action === "example") {
-      st.cf = exampleCasefile();
-      st.saved = false;
-      save();
+      st.showExample = true;
+      draw();
+      return;
+    }
+    if (action === "close-example") {
+      st.showExample = false;
       draw();
       return;
     }
@@ -663,22 +800,29 @@
   function render(container, params) {
     if (!container) return;
     var proj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
-    var pid = (params && params.projectId) || (proj && proj.id) || "local";
-    st = freshState(pid, modeFor(proj));
+    var pid = (params && params.projectId) || (proj && (proj.serverId || proj.id)) || "local";
+    var altPid = (proj && proj.serverId && proj.id && proj.id !== proj.serverId) ? (pid === proj.serverId ? proj.id : proj.serverId) : null;
+    st = freshState(pid, altPid, modeFor(proj));
     st.container = container;
     injectCss();
     draw();
     load();
   }
 
-  SMD.screens[KEY] = { render: render };
+  SMD.screens[KEY] = {
+    render: render,
+    buildTimeline: buildTimeline,
+    buildTimelineSvg: buildTimelineSvg
+  };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       render: render,
       buildTimeline: buildTimeline,
+      buildTimelineSvg: buildTimelineSvg,
       emptyCasefile: emptyCasefile,
       normCasefile: normCasefile,
       exampleCasefile: exampleCasefile,
+      checkCasefilePhi: checkCasefilePhi,
       chartFromCasefiles: chartFromCasefiles
     };
   }

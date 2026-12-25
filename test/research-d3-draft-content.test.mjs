@@ -1036,3 +1036,39 @@ test("Prospective Cohort: manuscript_draft serializes STROBE flow, omits spuriou
   assert.ok(!sys.includes("why logistic and Cox share the same adjustment set"), "Cox-only survival prompt does not demand missing logistic regression");
   assert.ok(sys.includes("Figure 3 (Kaplan-Meier survival curve"), "Cohort survival prompt instructs Figure 3 KM callout");
 });
+
+test("Observational manuscript_draft without datasetSource omits [@dataset_source] prompt and strips hallucinated [@dataset_source] tokens", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const cr = await api(env, "POST", "v1/projects", {
+    title: "Congestion signs and mortality in heart failure",
+    studyType: "Cohort Study",
+    researchQuestion: "Are bedside signs of congestion associated with mortality?"
+  });
+  assert.equal(cr.http, 201);
+  const pid = cr.project.id;
+
+  llmResponder = async () => JSON.stringify({
+    title: "Congestion signs and mortality in heart failure",
+    sections: [
+      { id: "methods", heading: "Methods", text: "Cohort data were extracted from 200 records. [@dataset_source] Missingness was 0%." }
+    ]
+  });
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: {
+      title: "Congestion signs and mortality in heart failure",
+      studyType: "Cohort Study",
+      sectionIds: ["methods"],
+      fetchBackgroundRefs: false,
+      backgroundRefs: [],
+      masterchart: { rowCount: 200, columnCount: 8, variables: [{ name: "age", label: "Age", unit: "years", type: "numeric", missing: 0 }] },
+      resultsText: "Cohort n = 200, 53 events."
+    }
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  const sys = llmCalls[0].opts.system;
+  assert.ok(!sys.includes("[@dataset_source]"), "Prompt does not ask for [@dataset_source] when no datasetSource ref exists");
+  const meth = (res.draft.sections || []).find((s) => s.id === "methods");
+  assert.ok(meth && !meth.text.includes("[@dataset_source]"), "Sanitizer strips ungrounded [@dataset_source] token even when pass has 0 refs");
+});

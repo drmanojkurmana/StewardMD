@@ -1,0 +1,163 @@
+{
+ "id": "ner1-plexus-foot-drop",
+ "unit": "ner1",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Foot drop: test inversion and hip abduction. Weak means L5."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Plexus lesions and foot drop",
+  "hi": "Plexus के लीज़न और foot drop"
+ },
+ "idea": {
+  "en": "Look one step beyond the obvious nerve. Horner syndrome, foot inversion and hip abduction move the lesion upwards.",
+  "hi": "सामने दिखती nerve से एक कदम आगे देखें। Horner syndrome, पंजा अंदर मोड़ना और जाँघ बाहर ले जाना लीज़न को ऊपर ले जाते हैं।"
+ },
+ "see": {
+  "diagram": "diagrams/ner1-plexus-foot-drop.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "The brachial plexus with the lower trunk, C8 and T1, marked red.",
+   "hi": "Brachial plexus, निचला trunk (C8 और T1) लाल।"
+  },
+  "caption": {
+   "en": "The lower trunk lies on the top of the lung. A tumour there takes the hand and the sympathetic fibres.",
+   "hi": "निचला trunk फेफड़े के शिखर पर होता है। वहाँ का tumour हाथ और sympathetic fibres दोनों ले जाता है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.3,
+    "y": 0.72,
+    "label": {
+     "en": "Lower trunk",
+     "hi": "निचला trunk"
+    },
+    "note": {
+     "en": "Small muscles of the hand and the inner arm.",
+     "hi": "हाथ की छोटी मांसपेशियाँ और बाँह का भीतरी भाग।"
+    }
+   },
+   {
+    "x": 0.3,
+    "y": 0.25,
+    "label": {
+     "en": "Upper trunk",
+     "hi": "ऊपरी trunk"
+    },
+    "note": {
+     "en": "Lifting the shoulder and bending the elbow. Biceps jerk.",
+     "hi": "कंधा उठाना और कोहनी मोड़ना। Biceps jerk।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "C5 and C6 torn: the arm hangs turned in, with the palm facing back. The hand works.",
+    "hi": "C5 और C6 फटे: बाँह अंदर मुड़ी लटकती है, हथेली पीछे। हाथ चलता है।"
+   },
+   {
+    "en": "C8 and T1 hit: a thin claw hand with a numb inner arm. Look at the pupil. A small pupil with a low lid means the root is hit close to the spine, or a lung apex tumour.",
+    "hi": "C8 और T1 कटे: पतला पंजे जैसा हाथ और बाँह का भीतरी भाग सुन्न। पुतली देखें। छोटी पुतली और झुकी पलक का मतलब root रीढ़ के पास कटा है, या फेफड़े के शिखर का tumour।"
+   },
+   {
+    "en": "Foot drop is the same puzzle in the leg. The peroneal nerve lifts the foot and turns it out. The tibial nerve turns it in, and the gluteal nerve moves the thigh out. All of them use L5.",
+    "hi": "Foot drop पैर की वही पहेली है। Peroneal nerve पंजा उठाती और बाहर मोड़ती है। Tibial nerve अंदर मोड़ती है, और gluteal nerve जाँघ बाहर ले जाती है। सब L5 से चलती हैं।"
+   },
+   {
+    "en": "If turning in and the hip are weak too, the lesion is at L5 or the plexus, not at the knee.",
+    "hi": "अगर अंदर मोड़ना और कूल्हा भी कमज़ोर हैं तो लीज़न L5 या plexus में है, घुटने पर नहीं।"
+   }
+  ],
+  "analogy": {
+   "en": "If two shops on different streets lose power, the fault is at the substation.",
+   "hi": "अलग सड़कों की दो दुकानों में बिजली न हो तो खराबी substation में है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Shoulder pain with a wasting hand in a smoker needs a chest film that shows the lung apex.",
+   "hi": "धूम्रपान करने वाले में कंधे का दर्द और सूखता हाथ हो तो फेफड़े का शिखर दिखाने वाला chest film चाहिए।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Cut the left L5 root and the left peroneal nerve. Compare Foot in and Move the thigh out.",
+   "hi": "बायाँ L5 root और बाईं peroneal nerve काटें। पंजा अंदर और जाँघ बाहर ले जाना की तुलना करें।"
+  }
+ ],
+ "remember": {
+  "en": "Foot drop: test inversion and hip abduction. Weak means L5.",
+  "hi": "Foot drop: पंजा अंदर मोड़ना और जाँघ बाहर ले जाना जाँचें। कमज़ोर हों तो L5।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Foot drop with strong inversion and strong hip abduction. Where?",
+    "hi": "Foot drop, पर अंदर मोड़ना और जाँघ बाहर ले जाना मज़बूत। कहाँ?"
+   },
+   "o": [
+    {
+     "en": "L5 root",
+     "hi": "L5 root"
+    },
+    {
+     "en": "Common peroneal nerve",
+     "hi": "Common peroneal nerve"
+    },
+    {
+     "en": "Lumbosacral plexus",
+     "hi": "Lumbosacral plexus"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Both strong movements also need L5, so the root is working.",
+    "hi": "दोनों मज़बूत गतियाँ भी L5 से चलती हैं, इसलिए root काम कर रहा है।"
+   }
+  },
+  {
+   "q": {
+    "en": "A wasted hand, a numb inner arm and a small pupil, all on the right. Where?",
+    "hi": "सूखा हाथ, बाँह का भीतरी भाग सुन्न और छोटी पुतली, सब दाईं ओर। कहाँ?"
+   },
+   "o": [
+    {
+     "en": "Right ulnar nerve at the elbow",
+     "hi": "कोहनी पर दाईं ulnar nerve"
+    },
+    {
+     "en": "Right lower trunk",
+     "hi": "दायाँ निचला trunk"
+    },
+    {
+     "en": "Right upper trunk",
+     "hi": "दायाँ ऊपरी trunk"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Hand, inner arm and Horner syndrome together point to C8 and T1 near the spine.",
+    "hi": "हाथ, बाँह का भीतरी भाग और Horner syndrome साथ मिलकर रीढ़ के पास C8 और T1 बताते हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Erb Palsy. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK513260/",
+  "Klumpke Palsy. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK531500/",
+  "Peroneal Nerve Injury. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK549859/",
+  "Foot Drop: An Anatomical, Clinical, and Electrodiagnostic Approach to Localization. PubMed Central, https://pmc.ncbi.nlm.nih.gov/articles/PMC13591402/"
+ ]
+}

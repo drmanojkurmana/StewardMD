@@ -42,12 +42,12 @@
       var mr=highOdsRisk(pt,L)?6:8, tgt=Math.min(130,na+mr), def=r0(tbw*(tgt-na));
       lines.push(["Corrected Na (glucose)", (glu!=null&&glu>100)? cNa+" mEq/L (measured "+na+")":"n/a"]);
       lines.push(["Max correction / 24 h","≤ "+mr+" mEq/L"+(highOdsRisk(pt,L)?" (high ODS risk → conservative)":"")]);
-      lines.push(["24 h target","≈ "+tgt+" mEq/L — do not exceed"]);
+      lines.push(["24 h target","≈ "+tgt+" mEq/L: do not exceed"]);
       lines.push(["Na deficit to target",def+" mEq (TBW "+r1(tbw)+" L)"]);
       lines.push(["First-line fluid","Assess volume: hypovolaemic → 0.9% saline; euvolaemic/SIADH → fluid restriction ± hypertonic; hypervolaemic → restrict + treat cause."]);
       lines.push(["Severe / symptomatic","3% saline 100–150 mL IV over 10 min; may repeat ×1–2 to raise Na 4–6 mEq/L, then STOP & reassess."]);
       lines.push(["Monitoring","Serum Na q2–4 h during active correction."]);
-      lines.push(["ODS risk", highOdsRisk(pt,L)?"HIGH — overcorrection risk; consider DDAVP-clamp, re-lower with D5W if overcorrected.":"Standard — still avoid overcorrection."]);
+      lines.push(["ODS risk", highOdsRisk(pt,L)?"HIGH: overcorrection risk; consider DDAVP-clamp, re-lower with D5W if overcorrected.":"Standard: still avoid overcorrection."]);
       lines.push(["Likely cause (assess)","Volume status + urine Na/osm: SIADH, hypovolaemia, diuretics, heart/liver failure, adrenal/thyroid."]);
     } else {
       sev=na>160?"Critical hypernatraemia":na>155?"Severe hypernatraemia":"Hypernatraemia";
@@ -66,20 +66,20 @@
     if(k>=3.5&&k<=5.0){level="ok";sev="Normal";lines.push(["Status","Within normal range (3.5–5.0)."]);}
     else if(k<3.5){
       sev=k<2.5?"Severe hypokalaemia":k<3.0?"Moderate hypokalaemia":"Mild hypokalaemia"; level=k<2.5?"red":"amber";
-      lines.push(["ECG risk", k<2.5?"HIGH — U waves, ST depression, arrhythmia; continuous cardiac monitoring.":"Monitor ECG if symptomatic."]);
+      lines.push(["ECG risk", k<2.5?"HIGH: U waves, ST depression, arrhythmia; continuous cardiac monitoring.":"Monitor ECG if symptomatic."]);
       lines.push(["Estimated total deficit", (k<3.0?"200–400 mEq":"100–200 mEq")+" (approx; non-linear below 3.0)"]);
       lines.push(["Route", k<2.5?"IV (severe).":"Oral KCl if tolerating & asymptomatic; IV if severe / NPO / cardiac."]);
       lines.push(["Max IV rate","Peripheral ≤10 mEq/h (≤40 mEq/L). Central ≤20 mEq/h with continuous cardiac monitoring."]);
       lines.push(["Line", k<2.5?"Central preferred for higher rate/concentration.":"Peripheral acceptable at ≤10 mEq/h."]);
       lines.push(["Expected rise","≈0.1 mEq/L per 10 mEq IV (transient; recheck)."]);
       lines.push(["Recheck","Serum K q2–4 h during IV repletion."]);
-      lines.push(["Replace magnesium","Check & correct Mg — hypomagnesaemia causes refractory hypokalaemia."]);
-      lines.push(["Caution", renal?"RENAL IMPAIRMENT / dialysis — reduce dose, recheck early.":"Ensure adequate urine output before aggressive IV K."]);
+      lines.push(["Replace magnesium","Check & correct Mg: hypomagnesaemia causes refractory hypokalaemia."]);
+      lines.push(["Caution", renal?"RENAL IMPAIRMENT / dialysis: reduce dose, recheck early.":"Ensure adequate urine output before aggressive IV K."]);
     } else {
       sev=k>6.5?"Critical hyperkalaemia":k>6.0?"Severe hyperkalaemia":k>5.5?"Moderate hyperkalaemia":"Mild hyperkalaemia";
       level=k>6.0?"crit":k>5.5?"red":"amber";
-      lines.push(["ECG","Obtain immediately — peaked T, wide QRS, sine wave = emergency."]);
-      lines.push(["Membrane stabilisation","If K >6.0 or ECG changes: IV calcium gluconate 10% 10 mL over 2–3 min (repeat if needed)."]);
+      lines.push(["ECG","Obtain immediately: peaked T, wide QRS, sine wave = emergency."]);
+      lines.push(["Membrane stabilisation","If K >6.0 or ECG changes: IV calcium gluconate 10% 30 mL over 10 min (repeat if ECG changes persist)."]);
       lines.push(["Shift intracellular","Insulin 10 U IV + 25 g dextrose; salbutamol 10–20 mg neb; NaHCO₃ if acidotic."]);
       lines.push(["Remove K","Loop diuretic if making urine; K-binder (patiromer/SZC); dialysis if refractory/anuric."]);
       lines.push(["Recheck","K + glucose q1 h after insulin."]);
@@ -96,7 +96,7 @@
       lines.push(["MgSO₄ dose", mg<1.0?"4–6 g IV over 8–24 h (severe).":"1–2 g IV (mild–moderate)."]);
       lines.push(["Infusion duration","1–2 g over 1 h; 1–2 g over 15 min if torsades / unstable arrhythmia."]);
       lines.push(["Relationship to K & Ca","Correct Mg to enable correction of refractory hypokalaemia & hypocalcaemia."]);
-      lines.push(["Monitoring", renal?"RENAL IMPAIRMENT — halve dose; monitor levels & deep-tendon reflexes for hypermagnesaemia.":"Recheck level; monitor reflexes; slow if flushing/hypotension."]);
+      lines.push(["Monitoring", renal?"RENAL IMPAIRMENT: halve dose; monitor levels & deep-tendon reflexes for hypermagnesaemia.":"Recheck level; monitor reflexes; slow if flushing/hypotension."]);
     } else {sev="Hypermagnesaemia";level="amber";lines.push(["Management","Stop Mg sources; IV calcium gluconate if symptomatic; fluids + loop diuretic; dialysis if renal failure."]);}
     return {name:"Magnesium",value:mg,unit:"mg/dL",severity:sev,level:level,lines:lines,ev:ev};
   }
@@ -104,15 +104,15 @@
   function analyzeCa(L,pt){
     var ca=N(L.ca); if(ca==null)return null; var alb=N(L.alb), c=correctedCa(ca,alb);
     var lines=[],level,sev,ev=["UpToDate: Ca disorders","Harrison's"];
-    lines.push(["Corrected calcium", alb!=null? c+" mg/dL (measured "+ca+", albumin "+alb+")":"albumin not entered — using measured "+ca]);
+    lines.push(["Corrected calcium", alb!=null? c+" mg/dL (measured "+ca+", albumin "+alb+")":"albumin not entered: using measured "+ca]);
     lines.push(["Ionised calcium","If available, ionised Ca is preferred in ICU (acid–base & albumin affect total Ca)."]);
     if(c>=8.5&&c<=10.5){level="ok";sev="Normal";lines.push(["Status","Corrected Ca normal (8.5–10.5)."]);}
     else if(c<8.5){
       sev=c<7?"Severe hypocalcaemia":"Mild–moderate hypocalcaemia"; level=c<7?"red":"amber";
       lines.push(["IV indication","Symptomatic (tetany, seizures, ↑QTc, arrhythmia) or corrected <7 mg/dL."]);
       lines.push(["Calcium gluconate","10% 10–20 mL (1–2 g) IV over 10–20 min, then infusion 0.5–1.5 mg/kg/h elemental Ca. Peripheral-safe."]);
-      lines.push(["Calcium chloride","10% 5–10 mL via CENTRAL line only (3× elemental Ca; vesicant) — reserve for arrest/refractory."]);
-      lines.push(["Correct magnesium","Replace Mg first/concurrently — hypomagnesaemia causes refractory hypocalcaemia."]);
+      lines.push(["Calcium chloride","10% 5–10 mL via CENTRAL line only (3× elemental Ca; vesicant): reserve for arrest/refractory."]);
+      lines.push(["Correct magnesium","Replace Mg first/concurrently: hypomagnesaemia causes refractory hypocalcaemia."]);
       lines.push(["Monitoring","Ionised Ca q4–6 h; continuous ECG if symptomatic."]);
     } else {
       sev=c>14?"Severe hypercalcaemia":c>12?"Moderate hypercalcaemia":"Mild hypercalcaemia"; level=c>14?"red":"amber";
@@ -127,14 +127,14 @@
   function analyzeICa(L,pt){
     var ica=N(L.ica); if(ica==null)return null;
     var lines=[],level,sev,ev=["UpToDate: Ca disorders","Harrison's"];
-    lines.push(["Measured ionised Ca", ica+" mmol/L (ICU-preferred — not confounded by albumin/acid–base)."]);
+    lines.push(["Measured ionised Ca", ica+" mmol/L (ICU-preferred, not confounded by albumin/acid–base)."]);
     if(ica>=1.10&&ica<=1.30){level="ok";sev="Normal";lines.push(["Status","Ionised Ca normal (1.10–1.30 mmol/L)."]);}
     else if(ica<1.10){
       sev=ica<0.80?"Severe hypocalcaemia":ica<1.00?"Moderate hypocalcaemia":"Mild hypocalcaemia"; level=ica<0.80?"red":"amber";
       lines.push(["IV indication","Symptomatic (tetany, seizures, ↑QTc, arrhythmia) or ionised <0.80 mmol/L."]);
       lines.push(["Calcium gluconate","10% 10–20 mL (1–2 g) IV over 10–20 min, then infusion 0.5–1.5 mg/kg/h elemental Ca. Peripheral-safe."]);
-      lines.push(["Calcium chloride","10% 5–10 mL via CENTRAL line only (3× elemental Ca; vesicant) — reserve for arrest/refractory."]);
-      lines.push(["Correct magnesium","Replace Mg first/concurrently — hypomagnesaemia causes refractory hypocalcaemia."]);
+      lines.push(["Calcium chloride","10% 5–10 mL via CENTRAL line only (3× elemental Ca; vesicant): reserve for arrest/refractory."]);
+      lines.push(["Correct magnesium","Replace Mg first/concurrently: hypomagnesaemia causes refractory hypocalcaemia."]);
       lines.push(["Monitoring","Repeat ionised Ca q4–6 h; continuous ECG if symptomatic."]);
     } else {
       sev=ica>1.60?"Severe hypercalcaemia":ica>1.50?"Moderate hypercalcaemia":"Mild hypercalcaemia"; level=ica>1.60?"red":"amber";
@@ -153,7 +153,7 @@
       var dose=p<1.5?r1(0.16*wt):r1(0.08*wt);
       lines.push(["Route", p<1.5?"IV (severe / symptomatic).":"Oral phosphate preferred if mild & tolerating."]);
       lines.push(["Replacement dose", (p<1.5?"0.16 mmol/kg ≈ "+dose:"0.08 mmol/kg ≈ "+dose)+" mmol IV over 6 h (Na or K phosphate)."]);
-      lines.push(["Caution", renal?"RENAL IMPAIRMENT — reduce dose; monitor Ca/PO₄.":"Watch for hypocalcaemia; do not co-infuse with calcium."]);
+      lines.push(["Caution", renal?"RENAL IMPAIRMENT: reduce dose; monitor Ca/PO₄.":"Watch for hypocalcaemia; do not co-infuse with calcium."]);
       lines.push(["Recheck","PO₄ + Ca q6–12 h."]);
     } else {
       sev="Hyperphosphataemia";level="amber";
@@ -169,7 +169,7 @@
     var lines=[],level="ok",sev="Normal",ev=["Harrison's acid–base"];
     if(cl>=98&&cl<=107){lines.push(["Status","Within normal range (98–107)."]);}
     else if(cl>107){sev="Hyperchloraemia";level="amber";
-      lines.push(["Significance", (hco3!=null&&hco3<22&&ag!=null&&ag<=12)?"Hyperchloraemic (normal-AG) metabolic acidosis — GI bicarbonate loss, RTA, or saline-related.":"Often dilutional / saline-related."]);
+      lines.push(["Significance", (hco3!=null&&hco3<22&&ag!=null&&ag<=12)?"Hyperchloraemic (normal-AG) metabolic acidosis: GI bicarbonate loss, RTA, or saline-related.":"Often dilutional / saline-related."]);
       lines.push(["Fluid suggestion","Prefer balanced crystalloid (Ringer's lactate / Plasma-Lyte) over 0.9% saline."]);
     } else {sev="Hypochloraemia";level="amber";
       lines.push(["Significance", (hco3!=null&&hco3>28)?"With high HCO₃ → metabolic alkalosis (vomiting, NG loss, diuretics).":"May accompany hyponatraemia or alkalosis."]);
@@ -186,12 +186,12 @@
     if(hco3>=22&&hco3<=26){lines.push(["Status","Bicarbonate normal (22–26)."]);}
     else if(hco3<22){
       sev=hco3<10?"Severe metabolic acidosis":"Metabolic acidosis"; level=hco3<10?"red":"amber";
-      lines.push(["Type", (ag!=null&&ag>12)?"High-anion-gap (AG "+ag+") — lactate, ketones, toxins, uraemia.":"Normal-anion-gap"+(ag!=null?" (AG "+ag+")":"")+" — GI/renal HCO₃ loss, RTA, saline."]);
+      lines.push(["Type", (ag!=null&&ag>12)?"High-anion-gap (AG "+ag+"): lactate, ketones, toxins, uraemia.":"Normal-anion-gap"+(ag!=null?" (AG "+ag+")":"")+": GI/renal HCO₃ loss, RTA, saline."]);
       lines.push(["Bicarbonate therapy","Generally treat the CAUSE. Consider IV NaHCO₃ if pH <7.1 (or severe NAGMA / hyperkalaemia / specific toxins). Avoid routine use in lactic acidosis/DKA."]);
       lines.push(["Dose if indicated","HCO₃ deficit ≈ 0.5 × wt × (target − measured) = "+(ph!=null&&ph<7.1?(r0(0.5*wt*(Math.max(0,15-hco3)))+" mEq toward HCO₃ 15; give ~½, recheck"):"calculate vs target HCO₃ ~15; give ½, recheck")+"."]);
     } else {
       sev="Metabolic alkalosis"; level="amber";
-      lines.push(["Type","↑HCO₃ — vomiting/NG loss, diuretics, hypokalaemia, hypovolaemia (chloride-responsive) vs mineralocorticoid excess."]);
+      lines.push(["Type","↑HCO₃: vomiting/NG loss, diuretics, hypokalaemia, hypovolaemia (chloride-responsive) vs mineralocorticoid excess."]);
       lines.push(["Management","Correct volume/Cl/K (0.9% saline + KCl) if chloride-responsive; treat cause."]);
     }
     return {name:"Bicarbonate",value:hco3,unit:"mEq/L",severity:sev,level:level,lines:lines,ev:ev};
@@ -200,23 +200,23 @@
   function detectWarnings(L,pt){
     var W=[], na=N(L.na),k=N(L.k),mg=N(L.mg),po4=N(L.po4),ca=correctedCa(N(L.ca),N(L.alb)),hco3=N(L.hco3);
     if(na!=null&&na<125) W.push({t:"Severe hyponatraemia",d:"If symptomatic (seizure/coma): 3% saline now; cap rise ≤6–8 mEq/L/24 h."});
-    if(k!=null&&k>6.0) W.push({t:"Hyperkalaemia — ECG risk",d:"Obtain ECG NOW. If changes: IV calcium → insulin/dextrose + salbutamol → remove K."});
+    if(k!=null&&k>6.0) W.push({t:"Hyperkalaemia: ECG risk",d:"Obtain ECG NOW. If changes: IV calcium → insulin/dextrose + salbutamol → remove K."});
     if(ca!=null&&ca<7) W.push({t:"Severe hypocalcaemia",d:"Risk of tetany/seizure/arrhythmia. IV calcium gluconate; correct Mg."});
     if(k!=null&&po4!=null&&ca!=null&&k>5.5&&po4>4.5&&ca<8.5) W.push({t:"Tumour lysis pattern",d:"↑K + ↑PO₄ + ↓Ca. Aggressive hydration, rasburicase/allopurinol, treat hyperK; nephrology."});
     if(po4!=null&&po4<2.5&&((k!=null&&k<3.5)||(mg!=null&&mg<1.7))) W.push({t:"Refeeding syndrome pattern",d:"↓PO₄ ± ↓K ± ↓Mg. Replace electrolytes, give thiamine, escalate calories slowly."});
     if(na!=null&&na<130&&highOdsRisk(pt,L)) W.push({t:"High osmotic-demyelination risk",d:"Strict ≤6 mEq/L/24 h; consider DDAVP clamp; re-lower if overcorrected."});
-    if((k!=null&&k>=6.5&&renalImp(pt,L))||(hco3!=null&&hco3<10&&renalImp(pt,L))||(mg!=null&&mg>4&&renalImp(pt,L))) W.push({t:"Dialysis may be required",d:"Refractory/severe derangement with renal failure — discuss urgent dialysis with nephrology."});
+    if((k!=null&&k>=6.5&&renalImp(pt,L))||(hco3!=null&&hco3<10&&renalImp(pt,L))||(mg!=null&&mg>4&&renalImp(pt,L))) W.push({t:"Dialysis may be required",d:"Refractory/severe derangement with renal failure: discuss urgent dialysis with nephrology."});
     return W;
   }
 
   function detectInsights(L,pt){
     var I=[], na=N(L.na),k=N(L.k),mg=N(L.mg),po4=N(L.po4),cl=N(L.cl),hco3=N(L.hco3),ag=anionGap(N(L.na),cl,hco3,N(L.alb));
-    if(mg!=null&&k!=null&&mg<1.7&&k<3.5) I.push("Hypomagnesaemia is likely contributing to refractory hypokalaemia — correct magnesium before/with potassium.");
-    if(na!=null&&k!=null&&na<135&&k>5.0) I.push("Hyponatraemia + hyperkalaemia — consider adrenal insufficiency (random cortisol, ACTH stimulation).");
-    if(na!=null&&na<135) I.push("Hyponatraemia — assess volume status & urine Na/osmolality: SIADH (euvolaemic, concentrated urine) vs hypovolaemia vs hypervolaemia.");
-    if(k!=null&&hco3!=null&&k<3.5&&hco3>28) I.push("Hypokalaemia with metabolic alkalosis — consider diuretics, vomiting, or renal K wasting (hyperaldosteronism, Bartter/Gitelman).");
-    if(ag!=null&&hco3!=null&&ag>12&&hco3<22) I.push("High-anion-gap metabolic acidosis — consider lactate, ketones, toxins, uraemia (GOLDMARK).");
-    if(po4!=null&&k!=null&&mg!=null&&po4<2.5&&k<3.5&&mg<1.7) I.push("↓PO₄ + ↓K + ↓Mg, especially after starvation/malnutrition — pattern suggests refeeding syndrome.");
+    if(mg!=null&&k!=null&&mg<1.7&&k<3.5) I.push("Hypomagnesaemia is likely contributing to refractory hypokalaemia: correct magnesium before/with potassium.");
+    if(na!=null&&k!=null&&na<135&&k>5.0) I.push("Hyponatraemia + hyperkalaemia: consider adrenal insufficiency (random cortisol, ACTH stimulation).");
+    if(na!=null&&na<135) I.push("Hyponatraemia, assess volume status & urine Na/osmolality: SIADH (euvolaemic, concentrated urine) vs hypovolaemia vs hypervolaemia.");
+    if(k!=null&&hco3!=null&&k<3.5&&hco3>28) I.push("Hypokalaemia with metabolic alkalosis: consider diuretics, vomiting, or renal K wasting (hyperaldosteronism, Bartter/Gitelman).");
+    if(ag!=null&&hco3!=null&&ag>12&&hco3<22) I.push("High-anion-gap metabolic acidosis: consider lactate, ketones, toxins, uraemia (GOLDMARK).");
+    if(po4!=null&&k!=null&&mg!=null&&po4<2.5&&k<3.5&&mg<1.7) I.push("↓PO₄ + ↓K + ↓Mg, especially after starvation/malnutrition: pattern suggests refeeding syndrome.");
     return I;
   }
 
@@ -399,7 +399,7 @@
       ".ece *{box-sizing:border-box}.ece button,.ece input,.ece select{font-family:var(--ece-font)}",
       ".ece-top{flex:none;padding:calc(8px + env(safe-area-inset-top)) 20px 0;background:var(--ece-bg)}",
       ".ece-back{display:inline-flex;align-items:center;gap:7px;min-height:44px;border:0;background:none;color:var(--ece-accent);font-size:14px;font-weight:700;cursor:pointer;padding:0 4px}",
-      ".ece :is(button,input,select):focus-visible{outline:2px solid var(--ece-accent);outline-offset:3px}",
+      ".ece button:focus-visible{outline:2px solid var(--ece-accent);outline-offset:3px}",
       ".ece-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 20px calc(105px + env(safe-area-inset-bottom));scrollbar-gutter:stable}",
       ".ece-scroll>*{max-width:760px;margin-left:auto;margin-right:auto}",
       ".ece-hero{padding:23px 0 13px}.ece-h1{max-width:18ch;font-size:clamp(30px,5vw,39px);line-height:1.12;font-weight:740;letter-spacing:-.035em;margin:0}.ece-sub{font-size:14px;line-height:1.5;color:var(--ece-muted);margin:10px 0 0}",

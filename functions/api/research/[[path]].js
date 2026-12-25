@@ -26,6 +26,7 @@ import * as pubmedConnector from "./_connectors/pubmed.js";
 import * as europepmcConnector from "./_connectors/europepmc.js";
 import * as crossrefConnector from "./_connectors/crossref.js";
 import * as s2Connector from "./_connectors/semanticscholar.js";
+import * as openalexConnector from "./_connectors/openalex.js";
 import { parseImport, matchesExistingRecord } from "./_connectors/import.js";
 import { dedupRecords, normaliseDoi } from "./_dedup.js";
 /* Phase 3 server side (docs/research/contracts/phase-3): jobs v2 + PDFs
@@ -50,6 +51,8 @@ import { extractionTemplates, getExtraction, putExtraction, verifyExtraction,
   listArtifacts, uploadPdfArtifact, uploadDeviceExtraction, artifactResult } from "./_extraction.js";
 import { extractionSuggestions, screeningSuggestion, listScreeningSuggestions } from "./_suggest.js";
 import { thesisTopics, refineThesisTopic } from "./_thesis_topics.js";
+import { gapCheckRoute } from "./_gap_check.js";
+import { fetchGuidelineRoute } from "./_guideline_fetch.js";
 import { robTools, getRob, submitRob, listRobConflicts, resolveRobConflict, robAudit } from "./_rob.js";
 import { getDictionary, putDictionary, uploadData, createDataImport,
   listDataImports, getDataImport, getDataSnapshot, freezeDataImport } from "./_data.js";
@@ -86,6 +89,7 @@ import { listVersions, createVersion, getManuscript, putSection, putReferences, 
 import { suggestPubmedCitations } from "./_citations.js";
 import { listChecklists, getChecklist, checklistSnapshot, getManual, putManual } from "./_checklists.js";
 import { findStudies, autoAddStudies } from "./_auto_studies.js";
+import { fetchPdf, listPdfCache, scibotDoiSearch } from "./_pdf_fetch.js";
 import { aiDraft } from "./_ai_draft.js";
 import { paperCard, explainPaperCard } from "./_paper_card.js";
 import { formatCheck } from "./_format_check.js";
@@ -727,6 +731,7 @@ async function submitMetaAnalysis(db, queue, uid, projectId, body, requestId) {
 const SEARCH_DATABASES = {
   pubmed: pubmedConnector, europe_pmc: europepmcConnector,
   crossref: crossrefConnector, semantic_scholar: s2Connector,
+  openalex: openalexConnector,
 };
 const VOTE_ROLES = ["owner", "editor", "analyst", "reviewer"];
 const RESOLVER_ROLES = ["owner", "editor"];
@@ -1294,7 +1299,7 @@ async function listDecisions(db, uid, kind, itemId, requestId) {
     }
   }
   entries.sort((a, b) => (a.reviewer === "self" ? -1 : b.reviewer === "self" ? 1 : (a.createdTs || 0) - (b.createdTs || 0)));
-  return json({ votes: entries, outcome }, 200, { "x-request-id": requestId });
+  return json({ votes: entries, outcome, solo: votes.length < 2 && (await soloVoters(db, projectId)) }, 200, { "x-request-id": requestId });
 }
 async function listConflicts(db, uid, projectId, url, requestId) {
   const gate = await projectGate(db, projectId, uid, ["owner", "editor", "analyst", "reviewer", "viewer"]);
@@ -1380,12 +1385,20 @@ async function resolveConflict(db, uid, conflictId, body, requestId) {
 
 /* ---- Records and reports (read shapes + report lifecycle) ------------------ */
 
+/* Each reference format files the abstract under its own key. */
+function abstractOf(meta) {
+  const tags = meta.tags || {}, row = meta.row || {};
+  const hit = meta.abstract || (tags.AB && tags.AB.join(" ")) || (tags.N2 && tags.N2.join(" ")) ||
+    row[Object.keys(row).find((k) => /^(abstract|ab)$/i.test(k.trim()))] || "";
+  return typeof hit === "string" ? hit.slice(0, 6000) : "";
+}
 function recordOf(row) {
+  const metadata = JSON.parse(row.metadata_json || "{}");
   return {
     id: row.id, projectId: row.project_id, searchRunId: row.search_run_id || null,
     source: row.source, externalId: row.external_id, title: row.title,
     authors: JSON.parse(row.authors_json || "[]"), year: row.year, doi: row.doi || "",
-    metadata: JSON.parse(row.metadata_json || "{}"), createdTs: row.created_ts,
+    abstract: abstractOf(metadata), metadata, createdTs: row.created_ts,
   };
 }
 function reportOf(row) {
@@ -1565,7 +1578,18 @@ async function createSearchRun(env, db, uid, projectId, body, requestId) {
   if (gate.status) return gateErr(gate, "Searches need an owner, editor or analyst role", requestId);
   const database = body.database;
   if (!SEARCH_DATABASES[database])
-    return err(400, "invalid_search", "database must be pubmed, europe_pmc, crossref or semantic_scholar", requestId);
+    return err(400, "invalid_search", "database must be pubmed, europe_pmc, crossref, openalex or semantic_scholar", requestId);
+  if (database === "openalex" && !String(env.OPENALEX_API_KEY || "").trim()) {
+    const g = openalexConnector.buildQuotaGuidance();
+    return json({
+      available: false,
+      deferred: true,
+      database: "openalex",
+      retryAfterUtc: g.retryAfterUtc,
+      guidedRecovery: g,
+      notice: g.userGuidance,
+    }, 200, { "x-request-id": requestId });
+  }
   const query = typeof body.query === "string" ? body.query : "";
   if (!query.trim() || query.length > 4000)
     return err(400, "invalid_search", "query must be 1-4000 characters", requestId);
@@ -1586,29 +1610,54 @@ async function createSearchRun(env, db, uid, projectId, body, requestId) {
   const budgetMs = isEpmc ? 60000 : 80000;
   const config = {
     contactEmail: env.RESEARCH_CONTACT_EMAIL,
-    apiKey: pubmedConnector.resolveNcbiApiKey(env),
+    apiKey: database === "openalex" ? String(env.OPENALEX_API_KEY || "").trim() : pubmedConnector.resolveNcbiApiKey(env),
     plusToken: env.RESEARCH_CROSSREF_TOKEN,
     deadline: Date.now() + budgetMs,
     timeoutMs: 30000,
     maxRetries: isEpmc ? 1 : 5,
     partialOnBudget: isEpmc,
   };
+  const isOpenAlexQuotaErr = (e) => database === "openalex" && e && (e.quotaExhausted || e.dailyQuotaExhausted || e.code === "search_rate_limited" || e.code === "unavailable");
   let result;
   try {
     result = await connector.search(query, filters, dateTo, config);
-  } catch (e) { return searchFailure(env, db, uid, projectId, spec, e, requestId); }
+  } catch (e) {
+    if (isOpenAlexQuotaErr(e)) {
+      const g = e.quotaGuidance || openalexConnector.buildQuotaGuidance();
+      return json({
+        available: false,
+        deferred: true,
+        database: "openalex",
+        retryAfterUtc: g.retryAfterUtc,
+        guidedRecovery: g,
+        notice: g.userGuidance,
+      }, 200, { "x-request-id": requestId });
+    }
+    return searchFailure(env, db, uid, projectId, spec, e, requestId);
+  }
   let raws = [];
   let partial = !!result.partial;
   try {
     const fetchIds = isEpmc && result.ids.length > 200 ? result.ids.slice(0, 200) : result.ids;
     if (fetchIds.length < result.ids.length) partial = true;
-    raws = await connector.fetchRecords(fetchIds, config);
+    raws = Array.isArray(result.records) && result.records.length ? result.records : await connector.fetchRecords(fetchIds, config);
     if (isEpmc && (!raws || !raws.length) && Array.isArray(result.liteRecords) && result.liteRecords.length) {
       raws = result.liteRecords;
       partial = true;
     }
     if (isEpmc && raws.length < result.ids.length) partial = true;
   } catch (e) {
+    if (isOpenAlexQuotaErr(e)) {
+      const g = e.quotaGuidance || openalexConnector.buildQuotaGuidance();
+      return json({
+        available: false,
+        deferred: true,
+        database: "openalex",
+        retryAfterUtc: g.retryAfterUtc,
+        guidedRecovery: g,
+        notice: g.userGuidance,
+      }, 200, { "x-request-id": requestId });
+    }
     if (isEpmc && Array.isArray(result.liteRecords) && result.liteRecords.length) {
       raws = result.liteRecords;
       partial = true;
@@ -1722,6 +1771,9 @@ async function createImport(env, db, uid, projectId, body, requestId) {
   try { entries = parseImport(format, text); }
   catch (e) { return err(400, "invalid_search", String((e && e.message) || e).slice(0, 300), requestId); }
   const now = Date.now(), runId = uuid("srch_");
+  /* The storage key is the file's hash: the same file again adds nothing. */
+  const sameFile = await db.prepare("SELECT id FROM research_search_runs WHERE project_id=? AND database='import' AND query=?")
+    .bind(projectId, storageKey).first();
   const archive = { database: "import", query: storageKey, filters: { format }, dateTo: null,
     apiVersion: "import-v1", executedAt: new Date(now).toISOString(), queryEcho: "",
     totalCount: entries.length, ids: entries.map((e) => e.externalId) };
@@ -1736,16 +1788,18 @@ async function createImport(env, db, uid, projectId, body, requestId) {
     const source = entry.source || ("import:" + format);
     const existing = await db.prepare("SELECT id FROM research_records WHERE project_id=? AND source=? AND external_id=?")
       .bind(projectId, source, entry.externalId).first();
-    if (existing) { skipped++; entryIds.push(existing.id); continue; }
-    /* A paper already in the project (any source) is not inserted again.
-     * Within this file, duplicates are still stored and flagged below, so
-     * PRISMA can count them. */
-    const dupId = matchesExistingRecord(priorRows, entry);
-    if (dupId) { skipped++; entryIds.push(dupId); continue; }
+    if (sameFile) {
+      const dupId = existing ? existing.id : matchesExistingRecord(priorRows, entry);
+      if (dupId) { skipped++; entryIds.push(dupId); continue; }
+    }
+    /* A paper found again, in this file or by another database, is stored and
+     * flagged by the dedup below: PRISMA must report it as identified and then
+     * removed as a duplicate. The suffix keeps the stored ID unique. */
     const id = uuid("rec_");
+    const externalId = existing ? entry.externalId + "#dup-" + id.slice(-8) : entry.externalId;
     await db.prepare("INSERT INTO research_records (id,project_id,search_run_id,source,external_id,title,authors_json,year,doi,metadata_json,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
-      .bind(id, projectId, runId, source, entry.externalId, entry.title, JSON.stringify(entry.authors),
-        entry.year, entry.doi, JSON.stringify(entry.extra || {}), now).run();
+      .bind(id, projectId, runId, source, externalId, entry.title, JSON.stringify(entry.authors),
+        entry.year, entry.doi, JSON.stringify(entry.extra || {}), now + recordsAdded).run();
     recordsAdded++; addedIds.push(id); entryIds.push(id);
   }
   const dedup = await persistDedup(db, projectId, null, now);
@@ -2458,6 +2512,20 @@ export async function onRequest({ request, env, params }) {
     let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid study payload", requestId); }
     return autoAddStudies(p3Ctx, autoAddRoute[1], body);
   }
+  const pdfFetchRoute = path.match(/^\/v1\/projects\/([^/]+)\/papers\/fetch-pdf$/);
+  if (pdfFetchRoute && request.method === "POST") {
+    let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid PDF payload", requestId); }
+    return fetchPdf(p3Ctx, pdfFetchRoute[1], body);
+  }
+  const pdfCacheRoute = path.match(/^\/v1\/projects\/([^/]+)\/pdf-cache$/);
+  if (pdfCacheRoute && request.method === "GET") {
+    return listPdfCache(p3Ctx, pdfCacheRoute[1]);
+  }
+  const doiSearchRoute = path.match(/^\/v1\/projects\/([^/]+)\/papers\/doi-search$/);
+  if (doiSearchRoute && request.method === "POST") {
+    let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid search payload", requestId); }
+    return scibotDoiSearch(p3Ctx, doiSearchRoute[1], body);
+  }
   const aiDraftRoute = path.match(/^\/v1\/projects\/([^/]+)\/ai-draft$/);
   if (aiDraftRoute && request.method === "POST") {
     let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid draft payload", requestId); }
@@ -2470,6 +2538,14 @@ export async function onRequest({ request, env, params }) {
   if (path === "/v1/thesis-topics/refine" && request.method === "POST") {
     let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid topic refine payload", requestId); }
     return refineThesisTopic(p3Ctx, body);
+  }
+  if (path === "/v1/gap-check" && request.method === "POST") {
+    let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid gap check payload", requestId); }
+    return gapCheckRoute(p3Ctx, body);
+  }
+  if (path === "/v1/guidelines/fetch" && request.method === "POST") {
+    let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid guideline fetch payload", requestId); }
+    return fetchGuidelineRoute(p3Ctx, body);
   }
   const paperExplainStandalone = path === "/v1/paper-card/explain";
   if (paperExplainStandalone && request.method === "POST") {

@@ -15,9 +15,9 @@
       "steps": [
         "Unstable (shock, ischaemia, pulmonary oedema): emergency synchronised DC cardioversion.",
         "Stable: rate control with a beta-blocker or diltiazem/verapamil (digoxin if HF/hypotension).",
-        "Rhythm control (drug/electrical cardioversion) for selected/recent-onset; anticoagulate appropriately around cardioversion.",
-        "Anticoagulate per CHA2DS2-VASc (DOAC preferred) for stroke prevention.",
-        "Identify/treat triggers — sepsis, thyroid, electrolytes, alcohol, ischaemia."
+        "Rhythm control (drug/electrical cardioversion) for selected/recent-onset; consider early rhythm control within 12 months of diagnosis in higher-risk patients (EAST-AFNET 4); early cardioversion without prior anticoagulation or TOE only when AF has lasted under 24 hours (ESC 2024).",
+        "Anticoagulate by stroke risk, DOAC preferred: ESC 2024 uses CHA2DS2-VA (sex removed), anticoagulating at 2 or more and considering it at 1; ACC/AHA 2023 still uses CHA2DS2-VASc.",
+        "Identify/treat triggers: sepsis, thyroid, electrolytes, alcohol, ischaemia."
       ],
       "drugRefs": [
         {
@@ -56,9 +56,11 @@
       "evidence": {
         "source": "Harrison 22e · ESC AF",
         "refs": [
-          "Harrison's Principles of Internal Medicine, 22e — Atrial Fibrillation",
+          "Harrison's Principles of Internal Medicine, 22e: Atrial Fibrillation",
           "2024 ESC Guidelines for the Management of Atrial Fibrillation",
-          "ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation"
+          "ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation",
+          "Van Gelder IC, Rienstra M, Bunting KV, et al. 2024 ESC Guidelines for the management of atrial fibrillation. Eur Heart J 2024;45:3314-3414",
+          "Joglar JA, Chung MK, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation 2024;149:e1-e156"
         ]
       }
     }

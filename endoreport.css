@@ -1,0 +1,237 @@
+/* Endoscopy Clinical Reporting (endoreport.js). Same dark look as the Endoscopy Lab, its own erp- classes so the two
+   modules never share state. Text at least 4.5:1 on --er-bg and --er-s1. display:none when closed is load-bearing for
+   swipe-back.js; safe-area insets applied once on the fixed overlay. */
+.erp-overlay {
+  --er-bg: #0e1114; --er-s1: #171b20; --er-s2: #20262d; --er-s3: #2b333c; --er-line: #323b45;
+  --er-text: #eef1f4; --er-mut: #a9b2bd; --er-acc: #5fd3b8; --er-acc-fill: #1f8a74; --er-ok: #6fdc8c; --er-bad: #ff8a80; --er-warn: #ffc163;
+  position: fixed; inset: 0; z-index: 881;
+  background: var(--er-bg); color: var(--er-text);
+  display: none; flex-direction: column; overflow: hidden;
+  font-family: inherit; font-size: 16px; line-height: 1.45;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
+  -webkit-font-smoothing: antialiased; color-scheme: dark;
+}
+.erp-overlay.on { display: flex; }
+body.erp-lock { overflow: hidden; }
+.erp-overlay * { box-sizing: border-box; }
+.erp-overlay button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; cursor: pointer; touch-action: manipulation; }
+.erp-overlay button:focus-visible, .erp-overlay input:focus-visible, .erp-overlay select:focus-visible, .erp-overlay textarea:focus-visible { outline: 2px solid var(--er-acc); outline-offset: 2px; }
+.erp-overlay button:disabled { opacity: .45; cursor: default; }
+.erp-ic { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; display: inline-block; vertical-align: middle;
+  -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; }
+
+.erp-top { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--er-line); flex: 0 0 auto; }
+.erp-back, .erp-icbtn { width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--er-s1); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.erp-title { flex: 1 1 auto; min-width: 0; }
+.erp-title h1 { margin: 0; font-size: 18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.erp-title p { margin: 0; font-size: 13px; color: var(--er-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.erp-finish { border: 1px solid var(--er-line); background: var(--er-s1); border-radius: 12px; padding: 8px 14px; font-weight: 600; }
+.erp-val { margin: 0; padding: 6px 12px; font-size: 13px; background: #3a2c10; color: #ffe2a8; display: flex; gap: 6px; align-items: center; flex: 0 0 auto; }
+.erp-val .erp-ic { font-size: 18px; }
+.erp-msg { position: absolute; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 10px 14px; border-radius: 12px;
+  background: var(--er-s3); color: var(--er-text); font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.4); z-index: 3; }
+
+.erp-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 14px 14px calc(28px + env(safe-area-inset-bottom, 0px)); margin: 0; }
+.erp-col { max-width: 680px; margin: 0 auto; }
+.erp-lead { margin: 0 0 14px; }
+.erp-mut { color: var(--er-mut); }
+.erp-small { font-size: 13px; }
+.erp-big { font-size: 18px; font-weight: 650; margin: 6px 0 12px; }
+.erp-h2 { font-size: 15px; font-weight: 700; margin: 22px 0 8px; letter-spacing: .01em; }
+.erp-warnline { color: var(--er-warn); font-size: 14px; }
+
+.erp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 1px solid var(--er-line); background: var(--er-s1); border-radius: 12px; padding: 8px 14px; font-weight: 600; }
+.erp-pri { background: var(--er-acc-fill); border-color: var(--er-acc-fill); color: #fff; }
+.erp-danger { border-color: #6b2b28; color: var(--er-bad); }
+.erp-wide { width: 100%; margin-top: 16px; }
+.erp-link { border: 0; background: none; padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 2px; }
+.erp-row2, .erp-row3 { display: grid; gap: 8px; margin: 10px 0; }
+.erp-row2 { grid-template-columns: 1fr 1fr; }
+.erp-row3 { grid-template-columns: 1fr 1fr 1fr; }
+.erp-end { margin-top: 20px; }
+.erp-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; width: 100%; border: 1px solid var(--er-line); background: var(--er-s1); border-radius: 16px; padding: 14px; }
+.erp-card-t { font-weight: 650; display: inline-flex; gap: 6px; align-items: center; }
+.erp-card-b { font-size: 13px; }
+.erp-alert { display: flex; gap: 10px; align-items: flex-start; background: var(--er-s2); border: 1px solid var(--er-line); border-radius: 14px; padding: 10px 12px; margin: 10px 0; }
+.erp-alert > div { flex: 1 1 auto; }
+.erp-alert p { margin: 2px 0 8px; }
+
+.erp-list { display: grid; gap: 8px; }
+.erp-item { display: flex; gap: 8px; align-items: center; }
+.erp-item-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; border: 1px solid var(--er-line); background: var(--er-s1); border-radius: 14px; padding: 10px 12px; }
+.erp-item-t { font-weight: 650; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.erp-item-b { font-size: 13px; color: var(--er-mut); }
+
+.erp-field { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; font-size: 14px; color: var(--er-mut); }
+.erp-field input, .erp-field select, .erp-ta, .erp-type input { font: inherit; font-size: 16px; color: var(--er-text); background: var(--er-s1); border: 1px solid var(--er-line); border-radius: 10px; padding: 10px 12px; width: 100%; }
+.erp-ta { resize: vertical; min-height: 80px; }
+.erp-check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 15px; }
+.erp-check input { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 1px; accent-color: var(--er-acc-fill); }
+.erp-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.erp-seg-o { position: relative; }
+.erp-seg-o input { position: absolute; opacity: 0; inset: 0; }
+.erp-seg-o span { display: inline-block; padding: 8px 14px; border-radius: 10px; background: var(--er-s1); border: 1px solid var(--er-line); font-weight: 600; color: var(--er-mut); }
+.erp-seg-o input:checked + span { background: var(--er-s3); color: var(--er-text); border-color: var(--er-acc); }
+.erp-seg-o input:focus-visible + span { outline: 2px solid var(--er-acc); }
+.erp-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+
+/* capture */
+.erp-live { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 12px calc(20px + env(safe-area-inset-bottom, 0px)); }
+/* Viewfinder: the camera at its own shape (no stretch), never taller than 58% of the screen so the shutter stays in reach. */
+.erp-vf { max-width: 680px; margin: 0 auto 10px; }
+.erp-stage { position: relative; aspect-ratio: 16 / 9; width: min(100%, calc(58svh * var(--vfw, 16) / var(--vfh, 9))); margin: 0 auto;
+  background: #000; border-radius: 16px; overflow: hidden; }
+.erp-vid, .erp-video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.erp-video { object-fit: fill; }
+.erp-quad { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: none; }
+.erp-quad.erp-edit { pointer-events: auto; }
+/* What is kept: the monitor outlined, the rest of the room dimmed. While searching: a dashed amber guess. */
+.erp-qdim { fill: rgba(0, 0, 0, .55); }
+.erp-qpoly { fill: none; stroke: var(--er-acc); stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.erp-qpoly.erp-qcand { stroke: var(--er-warn); stroke-dasharray: 8 6; }
+.erp-quad.erp-edit .erp-qpoly { fill: rgba(95, 211, 184, .08); }
+.erp-qdot { fill: var(--er-acc); stroke: #000; stroke-width: .4; }
+/* REC badge: the recorder convention, top left, on any picture. */
+.erp-vf-rec { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px;
+  border-radius: 8px; background: rgba(0, 0, 0, .66); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
+.erp-vf-rec[hidden] { display: none; }
+.erp-vf-rec i { width: 9px; height: 9px; border-radius: 50%; background: #ff5a4f; animation: erp-rec-pulse 1.6s ease-in-out infinite; }
+/* On-camera instruction: one line, bottom of the picture, solid so it reads over any image. */
+.erp-guide { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px);
+  margin: 0; padding: 8px 14px; border-radius: 12px; background: rgba(8, 10, 12, .84); color: #fff;
+  font-size: 15px; font-weight: 600; line-height: 1.35; text-align: center; }
+.erp-guide[hidden] { display: none; }
+.erp-guide-ok::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--er-ok); vertical-align: 1px; }
+.erp-guide-warn { color: var(--er-warn); }
+.erp-guide-bad { color: var(--er-bad); }
+.erp-lost { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; background: rgba(0,0,0,.82); color: var(--er-bad); text-align: center; padding: 16px; }
+.erp-lost[hidden] { display: none; }
+/* Shutter row: one big round capture in the middle (the camera convention), the two helpers either side. */
+.erp-shutter-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 12px 4px 4px; }
+.erp-shutter { width: 72px; height: 72px; border-radius: 50%; border: 4px solid #fff; background: transparent; padding: 4px; cursor: pointer; }
+.erp-shutter span { display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff; transition: transform .12s ease; }
+.erp-shutter:active span { transform: scale(.88); }
+.erp-side { justify-self: center; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 88px; min-height: 56px;
+  padding: 6px 8px; border: 0; border-radius: 12px; background: transparent; color: var(--er-text); font-size: 13px; font-weight: 600; cursor: pointer; }
+.erp-side:active { background: var(--er-s2); }
+.erp-shutter:focus-visible, .erp-side:focus-visible { outline: 3px solid var(--er-acc); outline-offset: 2px; }
+/* Recording bar: sticks to the top of the live screen. Red dot = recording (the camera/recorder convention),
+   amber = paused, the meter's green bars = sound is reaching the phone. Solid surface so scrolled content never shows through. */
+.erp-rec { position: sticky; top: -8px; z-index: 2; max-width: 680px; margin: 0 auto 8px; padding: 10px 12px;
+  background: var(--er-s1); border: 1px solid var(--er-line); border-radius: 14px; }
+.erp-rec-row { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.erp-rec-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--er-s3); flex: 0 0 auto; }
+.erp-rec-lab { font-weight: 700; font-size: 16px; min-width: 0; }
+.erp-rec-time { font-variant-numeric: tabular-nums; color: var(--er-mut); font-size: 15px; }
+.erp-rec-sp { flex: 1 1 auto; }
+.erp-meter { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+.erp-meter[hidden] { display: none; }
+.erp-meter i { width: 4px; border-radius: 2px; background: var(--er-s3); }
+.erp-meter i:nth-child(1) { height: 6px; } .erp-meter i:nth-child(2) { height: 9px; } .erp-meter i:nth-child(3) { height: 12px; }
+.erp-meter i:nth-child(4) { height: 16px; } .erp-meter i:nth-child(5) { height: 20px; }
+.erp-meter i.on { background: var(--er-ok); }
+.erp-rec-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 12px;
+  border: 1px solid var(--er-line); background: var(--er-s2); font-weight: 700; flex: 0 0 auto; }
+.erp-rec-btn:active, .erp-rec-ic:active { background: var(--er-s3); }
+.erp-rec-ic { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--er-line); background: var(--er-s2);
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.erp-rec-live { margin: 8px 0 0; min-height: 2.9em; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+.erp-rec-live:empty { display: none; }
+.erp-rec-last { color: var(--er-mut); }
+.erp-rec-now { color: var(--er-text); font-weight: 600; }
+.erp-rec-on { border-color: #6b2b28; }
+.erp-rec-on .erp-rec-dot { background: #ff5a4f; animation: erp-rec-pulse 1.6s ease-in-out infinite; }
+.erp-rec-warn .erp-rec-dot { background: var(--er-warn); }
+.erp-rec-warn .erp-rec-lab { color: var(--er-warn); }
+.erp-rec-bad { border-color: #6b2b28; }
+.erp-rec-bad .erp-rec-dot { background: var(--er-bad); }
+.erp-rec-bad .erp-rec-lab { color: var(--er-bad); }
+.erp-rec-bad .erp-rec-btn { background: var(--er-acc-fill); border-color: var(--er-acc-fill); color: #fff; }
+@keyframes erp-rec-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (max-width: 380px) { .erp-rec-lab { font-size: 15px; } .erp-rec-row { gap: 8px; } }
+.erp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px auto; max-width: 680px; }
+.erp-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--er-s1); border: 1px solid var(--er-line); color: var(--er-mut); }
+.erp-chip .erp-ic { font-size: 16px; }
+button.erp-chip { font: inherit; font-size: 13px; cursor: pointer; }
+.erp-chip.erp-ok { color: var(--er-ok); }
+.erp-chip.erp-bad { color: var(--er-bad); }
+.erp-chip.erp-warn { color: var(--er-warn); }
+.erp-live .erp-row3, .erp-live .erp-type, .erp-live .erp-h2, .erp-live #erpAsk, .erp-live #erpTray, .erp-find, .erp-heard { max-width: 680px; margin-left: auto; margin-right: auto; }
+.erp-type { display: flex; gap: 8px; margin-top: 8px; }
+.erp-type input { flex: 1 1 auto; min-width: 0; }
+.erp-find { display: grid; gap: 6px; }
+.erp-fchip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; text-align: left; border: 1px solid var(--er-line); background: var(--er-s1); border-radius: 12px; padding: 8px 10px; width: 100%; }
+.erp-fchip.erp-ok { border-color: #2e6b45; }
+.erp-fchip.erp-warn { border-color: #7a5a1c; }
+.erp-fid { font-weight: 700; color: var(--er-acc); }
+.erp-tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--er-s3); color: var(--er-warn); display: inline-flex; align-items: center; gap: 3px; }
+.erp-tag .erp-ic { font-size: 14px; }
+.erp-heard { padding-left: 22px; font-size: 14px; }
+.erp-heard li { margin: 4px 0; }
+.erp-orig { display: block; color: var(--er-mut); font-size: 13px; }
+.erp-tray { background: var(--er-s2); border: 1px solid var(--er-acc-fill); border-radius: 14px; padding: 10px 12px; margin: 10px 0; }
+.erp-tray p { margin: 0 0 6px; }
+.erp-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 8px 0; }
+.erp-thumb { border: 2px solid var(--er-line); background: #000; border-radius: 10px; padding: 0; overflow: hidden; aspect-ratio: 4 / 3; display: flex; flex-direction: column; }
+.erp-thumb img, .erp-thumbw img { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; min-height: 60px; }
+.erp-thumbw { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--er-mut); }
+.erp-thumbw img { aspect-ratio: 4 / 3; border-radius: 8px; }
+.erp-said { font-size: 14px; padding-left: 18px; }
+
+/* review */
+.erp-issues { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.erp-issues li { position: relative; padding: 8px 10px 8px 26px; border-radius: 10px; background: var(--er-s1); border: 1px solid var(--er-line); font-size: 14px; }
+.erp-issues li::before { content: ""; position: absolute; left: 10px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--er-line); }
+.erp-issues li.erp-bad::before { background: var(--er-bad); }
+.erp-issues li.erp-warn::before { background: var(--er-warn); }
+.erp-sites { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.erp-site { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--er-mut); }
+.erp-site select { font: inherit; font-size: 15px; color: var(--er-text); background: var(--er-s1); border: 1px solid var(--er-line); border-radius: 8px; padding: 6px 8px; }
+.erp-how { margin-top: 18px; background: var(--er-s1); border-radius: 14px; padding: 10px 14px; }
+.erp-how summary { font-weight: 650; cursor: pointer; }
+.erp-how ul { padding-left: 18px; margin: 8px 0 4px; font-size: 13px; }
+
+/* preview: a light page, read the way the PDF will be */
+.erp-paper { background: #fbfbf9; color: #1a1d21; border-radius: 6px; padding: 18px 18px 22px; font-size: 14px; }
+.erp-paper h2 { font-size: 17px; margin: 12px 0 8px; }
+.erp-paper h3 { font-size: 15px; margin: 14px 0 6px; }
+.erp-paper p { margin: 4px 0; }
+.erp-paper .erp-thumbw { color: #444; }
+.erp-logo { max-height: 48px; vertical-align: middle; background: #fff; border-radius: 4px; }
+
+/* sheet */
+.erp-sheet { position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; z-index: 4; }
+.erp-sheet-in { width: 100%; max-width: 680px; max-height: 88%; overflow-y: auto; overscroll-behavior: contain; background: var(--er-s1); border-radius: 18px 18px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+.erp-sheet-in .erp-h2 { margin-top: 4px; }
+.erp-sheetact { position: sticky; bottom: -18px; background: var(--er-s1); padding-top: 8px; }
+
+@media (max-width: 380px) {
+  .erp-row3 { grid-template-columns: 1fr 1fr; }
+  .erp-grid2, .erp-sites { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .erp-overlay * { transition: none !important; animation: none !important; } }
+
+/* EndoVision clinical workspace. Keep validation, recording and warning colours distinct. */
+.erp-overlay { --er-bg:#090c0e; --er-s1:#141a20; --er-s2:#202932; --er-mut:#bac7d1; --er-acc-fill:#126c59; }
+.erp-top { background:#10161a; padding:8px 12px; }
+.erp-title h1 { white-space:normal; font-size:17px; letter-spacing:-.025em; line-height:1.22; }
+.erp-title p { color:var(--er-acc); margin-top:3px; white-space:normal; overflow-wrap:anywhere; }
+.erp-back, .erp-icbtn, .erp-finish { min-width:44px; min-height:44px; }
+.erp-overlay .erp-pri { background:#86e2ca; border-color:transparent; color:#08251e; font-weight:700; }
+.erp-overlay .erp-btn { min-height:48px; overflow-wrap:anywhere; }
+.erp-overlay .erp-btn:active { filter:brightness(.82); }
+.erp-h2 { font-size:19px; letter-spacing:-.02em; margin:22px 0 10px; }
+.erp-field { color:#c7d4df; font-weight:500; }
+.erp-field input, .erp-field select, .erp-ta, .erp-type input { font-size:16px; min-height:46px; border-radius:12px; background:#10161c; }
+.erp-card, .erp-item, .erp-tray, .erp-issues { border:1px solid var(--er-line); border-radius:16px; padding:14px; background:var(--er-s1); }
+.erp-item-t, .erp-item-b, .erp-paper { overflow-wrap:anywhere; }
+.erp-sheet-in { border:1px solid var(--er-line); border-bottom:none; border-radius:22px 22px 0 0; }
+.erp-sheetact { padding-top:12px; border-top:1px solid var(--er-line); }
+.erp-live .erp-shutter-row { background:#10161a; border-bottom:1px solid var(--er-line); }
+.erp-paper { border-radius:12px; line-height:1.55; }
+@media (max-width:359px) {
+  .erp-grid2, .erp-row3 { grid-template-columns:1fr; }
+}
+.erp-live .erp-shutter { min-width:72px; min-height:72px; }

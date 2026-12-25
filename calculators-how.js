@@ -27,7 +27,7 @@ window.MEDCALC_HOW={
     };}},
 "burch":{x:0,t:[{"k":"s","n":"s","e":"({temp} or 0) + ({cns} or 0) + ({gi} or 0) + ({hr} or 0) + ({chf} or 0) + ({af} or 0) + ({precip} or 0)","r":[],"i":["temp","cns","gi","hr","chf","af","precip"]},{"k":"s","n":"i","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(+v.temp||0)+(+v.cns||0)+(+v.gi||0)+(+v.hr||0)+(+v.chf||0)+(+v.af||0)+(+v.precip||0);__S(0,s,[]);
-      var i = s>=45?"<b>≥45 — highly suggestive of thyroid storm</b>":s>=25?"25–44 — impending storm; treat aggressively":"<25 — thyroid storm unlikely";__S(1,i,[(typeof s==="undefined"?void 0:s)]);
+      var i = s>=45?"<b>≥45: highly suggestive of thyroid storm</b>":s>=25?"25–44: impending storm; treat aggressively":"<25: thyroid storm unlikely";__S(1,i,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:i+"." });
     };}},
 "rumack":{x:0,t:[{"k":"c","n":null,"e":null,"r":[],"i":["t","lvl"],"g":1},{"k":"r","n":null,"e":"“—”","r":[],"i":[]},{"k":"s","n":"t","e":"{t} or 0","r":[],"i":["t"]},{"k":"s","n":"lvl","e":"{lvl} or 0","r":[],"i":["lvl"]},{"k":"c","n":null,"e":"[t] < 4","r":["t"],"i":[],"g":1},{"k":"r","n":null,"e":"“—”","r":[],"i":[]},{"k":"c","n":null,"e":"[t] > 24","r":["t"],"i":[],"g":1},{"k":"r","n":null,"e":"“—”","r":[],"i":[]},{"k":"s","n":"line","e":"150 × 2^(−([t] − 4) ÷ 4)","r":["t"],"i":[]},{"k":"s","n":"treat","e":"[lvl] ≥ [line]","r":["lvl","line"],"i":[]},{"k":"r","n":null,"e":"[line]","r":["line"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok;return function(v){
@@ -35,13 +35,13 @@ window.MEDCALC_HOW={
       // withholding N-acetylcysteine. Require both time and level.
       if(__C(0,[],(!ok(v.t)||!ok(v.lvl)))) return __R(1,[],{ v:"—", u:"", i:"Enter time since ingestion and paracetamol level." });
       var t=+v.t||0, lvl=+v.lvl||0;__S(2,t,[]);__S(3,lvl,[]);
-      if(__C(4,[(typeof t==="undefined"?void 0:t)],(t<4))) return __R(5,[],{ v:"—", u:"", i:"Levels before 4 h are uninterpretable — repeat at 4 h post-ingestion." });
-      if(__C(6,[(typeof t==="undefined"?void 0:t)],(t>24))) return __R(7,[],{ v:"—", u:"", i:"Nomogram not validated beyond 24 h — treat with NAC if any detectable level or hepatotoxicity; seek toxicology advice." });
+      if(__C(4,[(typeof t==="undefined"?void 0:t)],(t<4))) return __R(5,[],{ v:"—", u:"", i:"Levels before 4 h are uninterpretable: repeat at 4 h post-ingestion." });
+      if(__C(6,[(typeof t==="undefined"?void 0:t)],(t>24))) return __R(7,[],{ v:"—", u:"", i:"Nomogram not validated beyond 24 h: treat with NAC if any detectable level or hepatotoxicity; seek toxicology advice." });
       var line = 150 * Math.pow(2, -(t-4)/4);__S(8,line,[(typeof t==="undefined"?void 0:t)]);   // 150 µg/mL at 4 h, t½≈4 h (US treatment line; UK/MHRA uses a single 100 mg/L line since 2012)
       var treat = lvl >= line;__S(9,treat,[(typeof lvl==="undefined"?void 0:lvl),(typeof line==="undefined"?void 0:line)]);
       return __R(10,[(typeof line==="undefined"?void 0:line)],{ v:Math.round(line), u:"µg/mL (line at "+t+" h)", i: treat
-        ? "<b>Level "+lvl+" ≥ line ("+line.toFixed(0)+") — ABOVE the treatment line: start N-acetylcysteine.</b>"
-        : "Level "+lvl+" &lt; line ("+line.toFixed(0)+") — below the treatment line. Treat anyway if staggered/unknown-time ingestion or clinical concern." });
+        ? "<b>Level "+lvl+" ≥ line ("+line.toFixed(0)+"), ABOVE the treatment line: start N-acetylcysteine.</b>"
+        : "Level "+lvl+" &lt; line ("+line.toFixed(0)+"): below the treatment line. Treat anyway if staggered/unknown-time ingestion or clinical concern." });
     };}},
 "scorten":{x:0,t:[{"k":"s","n":"s","e":null,"r":["a","k"],"i":[]},{"k":"s","n":"mort","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=["age","malig","hr","bsa","urea","gluc","bicarb"].reduce(function(a,k){return a+(v[k]?1:0);},0);__S(0,s,[(typeof a==="undefined"?void 0:a),(typeof k==="undefined"?void 0:k)]);
@@ -52,14 +52,14 @@ window.MEDCALC_HOW={
       if(__C(0,[],(v.aeti==="para"))){
         var met = !!v.ph || (v.inr65 && v.cr34 && v.enceph34);__S(1,met,[]);
         return __R(2,[(typeof met==="undefined"?void 0:met)],{ v: met?"Met":"Not met", u:"", i: met
-          ? "<b>Meets King's College criteria — refer for emergency liver-transplant assessment.</b>"
+          ? "<b>Meets King's College criteria: refer for emergency liver-transplant assessment.</b>"
           : "Not met (need pH <7.30, OR all of INR >6.5 + creatinine >3.4 + grade III–IV encephalopathy)." });
       }
       var n5=["nage","naeti","njaun","ninr35","nbili"].reduce(function(a,k){return a+(v[k]?1:0);},0);__S(3,n5,[(typeof a==="undefined"?void 0:a),(typeof k==="undefined"?void 0:k)]);
       var met2 = !!v.ninr || n5>=3;__S(4,met2,[(typeof n5==="undefined"?void 0:n5)]);
       return __R(5,[(typeof met2==="undefined"?void 0:met2)],{ v: met2?"Met":"Not met", u:"", i: met2
-        ? "<b>Meets King's College criteria — refer for emergency liver-transplant assessment.</b> (INR >6.5 alone, or ≥3 of 5 minor criteria — "+n5+"/5.)"
-        : "Not met (need INR >6.5 alone, or ≥3 of 5 minor criteria — currently "+n5+"/5)." });
+        ? "<b>Meets King's College criteria: refer for emergency liver-transplant assessment.</b> (INR >6.5 alone, or ≥3 of 5 minor criteria, "+n5+"/5.)"
+        : "Not met (need INR >6.5 alone, or ≥3 of 5 minor criteria: currently "+n5+"/5)." });
     };}},
 "psi":{x:0,t:[{"k":"s","n":"age","e":"{age} or 0","r":[],"i":["age"]},{"k":"s","n":"s","e":null,"r":["age"],"i":["sex","nh","neo","liver","chf","cva","renal","ams","rr","sbp","temp","pulse","ph","bun","na","gluc","hct","hypox","eff"]},{"k":"c","n":null,"e":"[s] ≤ 70","r":["s"],"i":[]},{"k":"s","n":"cls","e":"“I–II”","r":[],"i":[]},{"k":"s","n":"mort","e":"“0.6–0.9%”","r":[],"i":[]},{"k":"s","n":"dispo","e":"“outpatient”","r":[],"i":[]},{"k":"c","n":null,"e":"[s] ≤ 90","r":["s"],"i":[]},{"k":"s","n":"cls","e":"“III”","r":[],"i":[]},{"k":"s","n":"mort","e":"“0.9–2.8%”","r":[],"i":[]},{"k":"s","n":"dispo","e":"“brief admission / observation”","r":[],"i":[]},{"k":"c","n":null,"e":"[s] ≤ 130","r":["s"],"i":[]},{"k":"s","n":"cls","e":"“IV”","r":[],"i":[]},{"k":"s","n":"mort","e":"“8.2–9.3%”","r":[],"i":[]},{"k":"s","n":"dispo","e":"“admit”","r":[],"i":[]},{"k":"s","n":"cls","e":"“V”","r":[],"i":[]},{"k":"s","n":"mort","e":"“27–31%”","r":[],"i":[]},{"k":"s","n":"dispo","e":"“admit; consider ICU”","r":[],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       // Guard: age is the dominant term — a blank age must NOT score as 0 (falsely "class I–II,
@@ -87,9 +87,9 @@ window.MEDCALC_HOW={
       var rate=["0.2","0.6","2.2","3.2","4.8","7.2","9.7","11.2","10.8","12.2"][Math.min(s,9)];__S(17,rate,[(typeof s==="undefined"?void 0:s)]);
       return __R(18,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:"Adjusted annual stroke/TE risk ≈ <b>"+rate+"%</b>. Oral anticoagulation recommended at ≥2 (men) / ≥3 (women); consider at 1 (men) / 2 (women)." });
     };}},
-"hasbled":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"risk","e":"(if [s] ≥ 3 then “High — major-bleed risk ~3.7–8.7%/yr; review reversible factors, do not withhold anticoagulation on score alone” else “Low–moderate — major-bleed risk ~1.0–1.9%/yr”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"hasbled":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"risk","e":"(if [s] ≥ 3 then “High: major-bleed risk ~3.7–8.7%/yr; review reversible factors, do not withhold anticoagulation on score alone” else “Low–moderate: major-bleed risk ~1.0–1.9%/yr”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]);["htn","renal","liver","stroke","bleed","inr","elderly","drugs","alcohol"].forEach(function(k){if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=s;s++;__S(2,s,[__P[2]]);}});
-      var risk=s>=3?"High — major-bleed risk ~3.7–8.7%/yr; review reversible factors, do not withhold anticoagulation on score alone":"Low–moderate — major-bleed risk ~1.0–1.9%/yr";__S(3,risk,[(typeof s==="undefined"?void 0:s)]);
+      var risk=s>=3?"High: major-bleed risk ~3.7–8.7%/yr; review reversible factors, do not withhold anticoagulation on score alone":"Low–moderate: major-bleed risk ~1.0–1.9%/yr";__S(3,risk,[(typeof s==="undefined"?void 0:s)]);
       return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:risk+"." });
     };}},
 "qtc":{x:0,t:[{"k":"s","n":"rr","e":"60 ÷ {hr}","r":[],"i":["hr"]},{"k":"s","n":"baz","e":"{qt} ÷ √([rr])","r":["rr"],"i":["qt"]},{"k":"s","n":"fri","e":null,"r":["rr"],"i":["qt"]},{"k":"s","n":"lim","e":"(if {sex} = “f” then 470 else 450)","r":[],"i":["sex"]},{"k":"s","n":"flag","e":null,"r":["baz","lim"],"i":["sex"]},{"k":"r","n":null,"e":"[baz]","r":["baz"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
@@ -97,56 +97,64 @@ window.MEDCALC_HOW={
       var rr=60/v.hr;__S(0,rr,[]);
       var baz=v.qt/Math.sqrt(rr), fri=v.qt/Math.cbrt(rr);__S(1,baz,[(typeof rr==="undefined"?void 0:rr)]);__S(2,fri,[(typeof rr==="undefined"?void 0:rr)]);
       var lim=v.sex==="f"?470:450;__S(3,lim,[]);
-      var flag=baz>500?"markedly prolonged — high torsades-de-pointes risk":baz>=(v.sex==="f"?480:470)?"prolonged":baz>lim?"borderline prolonged":"normal";__S(4,flag,[(typeof baz==="undefined"?void 0:baz),(typeof lim==="undefined"?void 0:lim)]);
-      return __R(5,[(typeof baz==="undefined"?void 0:baz)],{ v:r0(baz), u:"ms (Bazett)", i:"Fridericia QTc = <b>"+r0(fri)+" ms</b>. QTc is <b>"+flag+"</b> (sex threshold "+lim+" ms; torsades risk rises sharply above 500 ms). Bazett over-corrects at high rates — prefer Fridericia if HR >100." });
+      var flag=baz>500?"markedly prolonged: high torsades-de-pointes risk":baz>=(v.sex==="f"?480:470)?"prolonged":baz>lim?"borderline prolonged":"normal";__S(4,flag,[(typeof baz==="undefined"?void 0:baz),(typeof lim==="undefined"?void 0:lim)]);
+      return __R(5,[(typeof baz==="undefined"?void 0:baz)],{ v:r0(baz), u:"ms (Bazett)", i:"Fridericia QTc = <b>"+r0(fri)+" ms</b>. QTc is <b>"+flag+"</b> (sex threshold "+lim+" ms; torsades risk rises sharply above 500 ms). Bazett over-corrects at high rates: prefer Fridericia if HR >100." });
     };}},
 "map":{x:0,t:[{"k":"s","n":"map","e":"({sbp} + 2 × {dbp}) ÷ 3","r":[],"i":["sbp","dbp"]},{"k":"r","n":null,"e":"[map]","r":["map"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.sbp)||!ok(v.dbp)) return ERR;
       var map=(v.sbp+2*v.dbp)/3;__S(0,map,[]);
-      return __R(1,[(typeof map==="undefined"?void 0:map)],{ v:r0(map), u:"mmHg", i:(map<65?"Below 65 mmHg — inadequate organ perfusion; resuscitate.":"≥65 mmHg — usual resuscitation target in sepsis/shock.") });
+      return __R(1,[(typeof map==="undefined"?void 0:map)],{ v:r0(map), u:"mmHg", i:(map<65?"Below 65 mmHg: inadequate organ perfusion; resuscitate.":"≥65 mmHg: usual resuscitation target in sepsis/shock.") });
     };}},
 "timi_nstemi":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"rate","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]);["age","risk3","cad","asa","angina","st","marker"].forEach(function(k){if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=s;s++;__S(2,s,[__P[2]]);}});
       var rate=["4.7","4.7","8.3","13.2","19.9","26.2","40.9","40.9"][s];__S(3,rate,[(typeof s==="undefined"?void 0:s)]);
       return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/7", i:"14-day risk of death / MI / urgent revascularisation ≈ <b>"+rate+"%</b>. Score ≥3 favours early invasive strategy." });
     };}},
-"wells_pe":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{dvt}","r":[],"i":["dvt"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{alt}","r":[],"i":["alt"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hr}","r":[],"i":["hr"]},{"k":"s","n":"s","e":"[s] + 1.5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{immob}","r":[],"i":["immob"]},{"k":"s","n":"s","e":"[s] + 1.5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{prev}","r":[],"i":["prev"]},{"k":"s","n":"s","e":"[s] + 1.5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hemo}","r":[],"i":["hemo"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{malig}","r":[],"i":["malig"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"tier","e":null,"r":["s"],"i":[]},{"k":"s","n":"two","e":"(if [s] ≤ 4 then “PE unlikely — use D-dimer (or PERC) to exclude” else “PE likely — proceed to CT pulmonary angiography”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"wells_pe":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{dvt}","r":[],"i":["dvt"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{alt}","r":[],"i":["alt"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hr}","r":[],"i":["hr"]},{"k":"s","n":"s","e":"[s] + 1.5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{immob}","r":[],"i":["immob"]},{"k":"s","n":"s","e":"[s] + 1.5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{prev}","r":[],"i":["prev"]},{"k":"s","n":"s","e":"[s] + 1.5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hemo}","r":[],"i":["hemo"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{malig}","r":[],"i":["malig"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"tier","e":null,"r":["s"],"i":[]},{"k":"s","n":"two","e":"(if [s] ≤ 4 then “PE unlikely: use D-dimer (or PERC) to exclude” else “PE likely: proceed to CT pulmonary angiography”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.dvt))){__P[2]=s;s+=3;__S(2,s,[__P[2]]);} if(__C(3,[],(v.alt))){__P[4]=s;s+=3;__S(4,s,[__P[4]]);} if(__C(5,[],(v.hr))){__P[6]=s;s+=1.5;__S(6,s,[__P[6]]);} if(__C(7,[],(v.immob))){__P[8]=s;s+=1.5;__S(8,s,[__P[8]]);} if(__C(9,[],(v.prev))){__P[10]=s;s+=1.5;__S(10,s,[__P[10]]);} if(__C(11,[],(v.hemo))){__P[12]=s;s+=1;__S(12,s,[__P[12]]);} if(__C(13,[],(v.malig))){__P[14]=s;s+=1;__S(14,s,[__P[14]]);}
       var tier=s>6?"High":s>=2?"Moderate":"Low";__S(15,tier,[(typeof s==="undefined"?void 0:s)]);
-      var two=s<=4?"PE unlikely — use D-dimer (or PERC) to exclude":"PE likely — proceed to CT pulmonary angiography";__S(16,two,[(typeof s==="undefined"?void 0:s)]);
+      var two=s<=4?"PE unlikely: use D-dimer (or PERC) to exclude":"PE likely: proceed to CT pulmonary angiography";__S(16,two,[(typeof s==="undefined"?void 0:s)]);
       return __R(17,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:"3-tier: <b>"+tier+"</b> probability. 2-tier: <b>"+two+"</b>." });
     };}},
-"wells_dvt":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{alt}","r":[],"i":["alt"]},{"k":"s","n":"s","e":"[s] − 2","r":["s"],"i":[],"o":"-"},{"k":"s","n":"tier","e":null,"r":["s"],"i":[]},{"k":"s","n":"two","e":"(if [s] ≤ 1 then “DVT unlikely — D-dimer to exclude” else “DVT likely — proceed to compression ultrasound”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"wells_dvt":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{alt}","r":[],"i":["alt"]},{"k":"s","n":"s","e":"[s] − 2","r":["s"],"i":[],"o":"-"},{"k":"s","n":"tier","e":null,"r":["s"],"i":[]},{"k":"s","n":"two","e":"(if [s] ≤ 1 then “DVT unlikely: D-dimer to exclude” else “DVT likely: proceed to compression ultrasound”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]);["cancer","paralysis","bed","tender","swollen","calf","edema","veins","prev"].forEach(function(k){if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=s;s++;__S(2,s,[__P[2]]);}});
       if(__C(3,[],(v.alt))){__P[4]=s;s-=2;__S(4,s,[__P[4]]);}
       var tier=s>=3?"High":s>=1?"Moderate":"Low";__S(5,tier,[(typeof s==="undefined"?void 0:s)]);
-      var two=s<=1?"DVT unlikely — D-dimer to exclude":"DVT likely — proceed to compression ultrasound";__S(6,two,[(typeof s==="undefined"?void 0:s)]);
+      var two=s<=1?"DVT unlikely: D-dimer to exclude":"DVT likely: proceed to compression ultrasound";__S(6,two,[(typeof s==="undefined"?void 0:s)]);
       return __R(7,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:"3-tier: <b>"+tier+"</b> probability. 2-tier: <b>"+two+"</b>." });
     };}},
 "perc":{x:0,t:[{"k":"s","n":"met","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"met","e":"[met] + 1","r":["met"],"i":[],"o":"+"},{"k":"s","n":"neg","e":"[met] = 8","r":["met"],"i":[]},{"k":"r","n":null,"e":"[met]","r":["met"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var met=0;__S(0,met,[]);["age","hr","spo2","hemo","estrogen","prior","leg","surg"].forEach(function(k){if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=met;met++;__S(2,met,[__P[2]]);}});
       var neg=met===8;__S(3,neg,[(typeof met==="undefined"?void 0:met)]);
-      return __R(4,[(typeof met==="undefined"?void 0:met)],{ v:met, u:"/8 criteria met", i:neg?"<b>PERC negative</b> — in a low pre-test-probability patient, PE is excluded; no D-dimer needed.":"<b>PERC positive</b> — cannot exclude PE on PERC; pursue D-dimer/imaging." });
+      return __R(4,[(typeof met==="undefined"?void 0:met)],{ v:met, u:"/8 criteria met", i:neg?"<b>PERC negative</b>: in a low pre-test-probability patient, PE is excluded; no D-dimer needed.":"<b>PERC positive</b>: cannot exclude PE on PERC; pursue D-dimer/imaging." });
     };}},
 "shock_index":{x:0,t:[{"k":"s","n":"si","e":"{hr} ÷ {sbp}","r":[],"i":["hr","sbp"]},{"k":"r","n":null,"e":"[si]","r":["si"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.hr)||!ok(v.sbp)||v.sbp<=0) return ERR;
       var si=v.hr/v.sbp;__S(0,si,[]);
-      return __R(1,[(typeof si==="undefined"?void 0:si)],{ v:r1(si), u:"", i:(si>=0.9?"Elevated (≥0.9) — suggests haemodynamic compromise / occult hypoperfusion.":si>=0.7?"Borderline (0.7–0.9) — recheck and monitor.":"Normal (≤0.7).") });
+      return __R(1,[(typeof si==="undefined"?void 0:si)],{ v:r1(si), u:"", i:(si>=0.9?"Elevated (≥0.9): suggests haemodynamic compromise / occult hypoperfusion.":si>=0.7?"Borderline (0.7–0.9): recheck and monitor.":"Normal (≤0.7).") });
     };}},
-"ldl":{x:0,t:[{"k":"c","n":null,"e":"{tg} > 400","r":[],"i":["tg"],"g":1},{"k":"r","n":null,"e":"“n/a”","r":[],"i":[]},{"k":"s","n":"ldl","e":"{tc} − {hdl} − {tg} ÷ 5","r":[],"i":["tc","hdl","tg"]},{"k":"r","n":null,"e":"[ldl]","r":["ldl"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
-      if(!ok(v.tc)||!ok(v.hdl)||!ok(v.tg)) return ERR;
-      if(__C(0,[],(v.tg>400))) return __R(1,[],{ v:"n/a", u:"", i:"Friedewald is invalid when triglycerides >400 mg/dL — measure LDL directly." });
-      var ldl=v.tc-v.hdl-v.tg/5;__S(2,ldl,[]);
-      return __R(3,[(typeof ldl==="undefined"?void 0:ldl)],{ v:r0(ldl), u:"mg/dL", i:"Estimated LDL-C. Treatment targets depend on ASCVD risk category." });
+"ldl":{x:0,t:[{"k":"s","n":"si","e":"{unit} = “mmol”","r":[],"i":["unit"]},{"k":"s","n":"ldlSi","e":"{tc} − {hdl} − {tg} ÷ 2.2","r":[],"i":["tc","hdl","tg"]},{"k":"r","n":null,"e":"[ldlSi]","r":["ldlSi"],"i":[]},{"k":"s","n":"ldl","e":"{tc} − {hdl} − {tg} ÷ 5","r":[],"i":["tc","hdl","tg"]},{"k":"r","n":null,"e":"[ldl]","r":["ldl"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1,r0=H.r0;return function(v){
+      if(!ok(v.tc)||!ok(v.hdl)||!ok(v.tg)||v.tc<0||v.hdl<0||v.tg<0) return ERR;
+      var si=v.unit==="mmol";__S(0,si,[]);
+      if(si){
+        if(v.tg>4.5) return { err:"Friedewald is invalid when triglycerides >4.5 mmol/L (>400 mg/dL) - measure LDL directly." };
+        var ldlSi=v.tc-v.hdl-v.tg/2.2;__S(1,ldlSi,[]);
+        if(ldlSi<0) return { err:"Calculation gives a negative value - check inputs or measure directly." };
+        return __R(2,[(typeof ldlSi==="undefined"?void 0:ldlSi)],{ v:r1(ldlSi), u:"mmol/L", i:"Estimated LDL-C (Friedewald 1972). Invalid in non-fasting samples or triglycerides >4.5 mmol/L (>400 mg/dL). Treatment targets depend on ASCVD risk category." });
+      }
+      if(v.tg>400) return { err:"Friedewald is invalid when triglycerides >400 mg/dL - measure LDL directly." };
+      var ldl=v.tc-v.hdl-v.tg/5;__S(3,ldl,[]);
+      if(ldl<0) return { err:"Calculation gives a negative value - check inputs or measure directly." };
+      return __R(4,[(typeof ldl==="undefined"?void 0:ldl)],{ v:r0(ldl), u:"mg/dL", i:"Estimated LDL-C (Friedewald 1972). Invalid in non-fasting samples or triglycerides >400 mg/dL. Treatment targets depend on ASCVD risk category." });
     };}},
 "curb65":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"d","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]);["conf","urea","rr","bp","age"].forEach(function(k){if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=s;s++;__S(2,s,[__P[2]]);}});
-      var d=s<=1?"Low severity — consider outpatient management":s===2?"Moderate — consider short-stay/inpatient":"Severe — admit; assess for ICU";__S(3,d,[(typeof s==="undefined"?void 0:s)]);
+      var d=s<=1?"Low severity: consider outpatient management":s===2?"Moderate: consider short-stay/inpatient":"Severe: admit; assess for ICU";__S(3,d,[(typeof s==="undefined"?void 0:s)]);
       return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/5", i:"<b>"+d+"</b>. 30-day mortality rises steeply at ≥3." });
     };}},
 "qsofa":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]);["rr","ams","sbp"].forEach(function(k){if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=s;s++;__S(2,s,[__P[2]]);}});
-      return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/3", i:(s>=2?"<b>≥2 — high risk</b>: assess for organ dysfunction, escalate, consider sepsis.":"Low risk by qSOFA — does not rule out sepsis; reassess.") });
+      return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/3", i:(s>=2?"<b>≥2, high risk</b>: assess for organ dysfunction, escalate, consider sepsis.":"Low risk by qSOFA: does not rule out sepsis; reassess.") });
     };}},
 "hacor":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s","k"],"i":[],"o":"+"},{"k":"s","n":"d","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]);["hr","ph","gcs","pf","rr"].forEach(function(k){ {__P[1]=s;s+=parseInt(v[k]||"0",10)||0;__S(1,s,[__P[1],(typeof k==="undefined"?void 0:k)]);} });
@@ -169,7 +177,7 @@ window.MEDCALC_HOW={
       var PAO2=(v.fio2/100)*(760-47)-v.paco2/0.8;__S(0,PAO2,[]);
       var aa=PAO2-v.pao2;__S(1,aa,[(typeof PAO2==="undefined"?void 0:PAO2)]);
       var exp=ok(v.age)?(2.5+0.21*v.age):null;__S(2,exp,[]);
-      return __R(3,[(typeof aa==="undefined"?void 0:aa)],{ v:r0(aa), u:"mmHg", i:(exp!=null?"Expected for age ≈ "+r0(exp)+" mmHg. ":"")+(exp!=null&&aa>exp?"Elevated — V/Q mismatch, shunt, or diffusion defect.":"Within expected range — consider hypoventilation/low FiO₂ if hypoxic.") });
+      return __R(3,[(typeof aa==="undefined"?void 0:aa)],{ v:r0(aa), u:"mmHg", i:(exp!=null?"Expected for age ≈ "+r0(exp)+" mmHg. ":"")+(exp!=null&&aa>exp?"Elevated: V/Q mismatch, shunt, or diffusion defect.":"Within expected range: consider hypoventilation/low FiO₂ if hypoxic.") });
     };}},
 "anion_gap":{x:0,t:[{"k":"s","n":"ag","e":"{na} − ({cl} + {hco3})","r":[],"i":["na","cl","hco3"]},{"k":"s","n":"cag","e":null,"r":["ag"],"i":["alb"]},{"k":"r","n":null,"e":"[ag]","r":["ag"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.na)||!ok(v.cl)||!ok(v.hco3)) return ERR;
@@ -199,12 +207,12 @@ window.MEDCALC_HOW={
     };}},
 "ranson":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]);["age","wbc","glu","ast","ldh"].forEach(function(k){if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=s;s++;__S(2,s,[__P[2]]);}});
-      return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/5 (admission)", i:"Admission component only — 48-hour criteria add to the total. ≥3 of the full 11 suggests severe pancreatitis." });
+      return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/5 (admission)", i:"Admission component only: 48-hour criteria add to the total. ≥3 of the full 11 suggests severe pancreatitis." });
     };}},
 "gbs":{x:0,t:[{"k":"s","n":"s","e":"{bun} + {hb} + {sbp}","r":[],"i":["bun","hb","sbp"]},{"k":"c","n":null,"e":"{other}","r":[],"i":["other"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{melena}","r":[],"i":["melena"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{syncope}","r":[],"i":["syncope"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{liver}","r":[],"i":["liver"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{cardiac}","r":[],"i":["cardiac"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.bun)+Number(v.hb)+Number(v.sbp);__S(0,s,[]);
       if(__C(1,[],(v.other))){__P[2]=s;s+=1;__S(2,s,[__P[2]]);} if(__C(3,[],(v.melena))){__P[4]=s;s+=1;__S(4,s,[__P[4]]);} if(__C(5,[],(v.syncope))){__P[6]=s;s+=2;__S(6,s,[__P[6]]);} if(__C(7,[],(v.liver))){__P[8]=s;s+=2;__S(8,s,[__P[8]]);} if(__C(9,[],(v.cardiac))){__P[10]=s;s+=2;__S(10,s,[__P[10]]);}
-      return __R(11,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s===0?"Score 0 — very low risk; consider outpatient management.":"Score ≥1 — increased risk; admit and arrange endoscopy.") });
+      return __R(11,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s===0?"Score 0: very low risk; consider outpatient management.":"Score ≥1: increased risk; admit and arrange endoscopy.") });
     };}},
 "crcl":{x:0,t:[{"k":"c","n":null,"e":"{age} ≤ 0 or {age} > 120 or {wt} ≤ 0","r":[],"i":["age","wt"],"g":1},{"k":"r","n":null,"e":"“—”","r":[],"i":[]},{"k":"s","n":"crcl","e":"(140 − {age}) × {wt} ÷ (72 × {scr})","r":[],"i":["age","wt","scr"]},{"k":"c","n":null,"e":"{sex} = “f”","r":[],"i":["sex"]},{"k":"s","n":"crcl","e":"[crcl] × 0.85","r":["crcl"],"i":[],"o":"*"},{"k":"r","n":null,"e":"[crcl]","r":["crcl"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.age)||!ok(v.wt)||!ok(v.scr)||v.scr<=0) return ERR;
@@ -227,7 +235,7 @@ window.MEDCALC_HOW={
 "fena":{x:0,t:[{"k":"s","n":"fe","e":"{una} × {pcr} ÷ ({pna} × {ucr}) × 100","r":[],"i":["una","pcr","pna","ucr"]},{"k":"r","n":null,"e":"[fe]","r":["fe"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.una)||!ok(v.pna)||!ok(v.ucr)||!ok(v.pcr)||v.pna<=0||v.ucr<=0) return ERR;
       var fe=(v.una*v.pcr)/(v.pna*v.ucr)*100;__S(0,fe,[]);
-      return __R(1,[(typeof fe==="undefined"?void 0:fe)],{ v:r1(fe), u:"%", i:(fe<1?"<1% → pre-renal (or contrast/glomerular).":fe>2?">2% → intrinsic (ATN).":"1–2% → indeterminate.")+" Unreliable on diuretics — use FEUrea instead." });
+      return __R(1,[(typeof fe==="undefined"?void 0:fe)],{ v:r1(fe), u:"%", i:(fe<1?"<1% → pre-renal (or contrast/glomerular).":fe>2?">2% → intrinsic (ATN).":"1–2% → indeterminate.")+" Unreliable on diuretics: use FEUrea instead." });
     };}},
 "feurea":{x:0,t:[{"k":"s","n":"fe","e":"{uurea} × {pcr} ÷ ({bun} × {ucr}) × 100","r":[],"i":["uurea","pcr","bun","ucr"]},{"k":"r","n":null,"e":"[fe]","r":["fe"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.uurea)||!ok(v.bun)||!ok(v.ucr)||!ok(v.pcr)||v.bun<=0||v.ucr<=0) return ERR;
@@ -244,7 +252,7 @@ window.MEDCALC_HOW={
       if(!ok(v.wt)||!ok(v.na)) return ERR;
       var tbw=(v.sex==="f"?0.5:0.6)*v.wt;__S(0,tbw,[]);
       var def=tbw*((v.na/140)-1);__S(1,def,[(typeof tbw==="undefined"?void 0:tbw)]);
-      return __R(2,[(typeof def==="undefined"?void 0:def)],{ v:r1(def), u:"L", i:"Replace slowly — lower serum Na by ≤10 mEq/L/24 h (cerebral oedema risk). Add ongoing losses." });
+      return __R(2,[(typeof def==="undefined"?void 0:def)],{ v:r1(def), u:"L", i:"Replace slowly: lower serum Na by ≤10 mEq/L/24 h (cerebral oedema risk). Add ongoing losses." });
     };}},
 "na_deficit":{x:0,t:[{"k":"s","n":"tbw","e":"(if {sex} = “f” then 0.5 else 0.6) × {wt}","r":[],"i":["sex","wt"]},{"k":"s","n":"def","e":"[tbw] × ({tgt} − {cur})","r":["tbw"],"i":["tgt","cur"]},{"k":"r","n":null,"e":"[def]","r":["def"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.wt)||!ok(v.cur)||!ok(v.tgt)) return ERR;
@@ -255,7 +263,7 @@ window.MEDCALC_HOW={
 "corr_ca":{x:0,t:[{"k":"s","n":"c","e":"{ca} + 0.8 × (4 − {alb})","r":[],"i":["ca","alb"]},{"k":"r","n":null,"e":"[c]","r":["c"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.ca)||!ok(v.alb)) return ERR;
       var c=v.ca+0.8*(4-v.alb);__S(0,c,[]);
-      return __R(1,[(typeof c==="undefined"?void 0:c)],{ v:r1(c), u:"mg/dL", i:(c>10.5?"Corrected calcium high — investigate hypercalcaemia.":c<8.5?"Corrected calcium low.":"Within normal range (8.5–10.5).")+" Ionised calcium is definitive if acid-base disturbed." });
+      return __R(1,[(typeof c==="undefined"?void 0:c)],{ v:r1(c), u:"mg/dL", i:(c>10.5?"Corrected calcium high: investigate hypercalcaemia.":c<8.5?"Corrected calcium low.":"Within normal range (8.5–10.5).")+" Ionised calcium is definitive if acid-base disturbed." });
     };}},
 "holliday":{x:0,t:[{"k":"s","n":"w","e":"{wt}","r":[],"i":["wt"]},{"k":"c","n":null,"e":"[w] ≤ 10","r":["w"],"i":[]},{"k":"s","n":"rate","e":"4 × [w]","r":["w"],"i":[]},{"k":"c","n":null,"e":"[w] ≤ 20","r":["w"],"i":[]},{"k":"s","n":"rate","e":"40 + 2 × ([w] − 10)","r":["w"],"i":[]},{"k":"s","n":"rate","e":"60 + 1 × ([w] − 20)","r":["w"],"i":[]},{"k":"r","n":null,"e":"[rate]","r":["rate"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.wt)) return ERR;
@@ -288,22 +296,22 @@ window.MEDCALC_HOW={
 "maddrey":{x:0,t:[{"k":"s","n":"df","e":"4.6 × ({pt} − {ctrl}) + {bili}","r":[],"i":["pt","ctrl","bili"]},{"k":"r","n":null,"e":"[df]","r":["df"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.pt)||!ok(v.ctrl)||!ok(v.bili)) return ERR;
       var df=4.6*(v.pt-v.ctrl)+v.bili;__S(0,df,[]);
-      return __R(1,[(typeof df==="undefined"?void 0:df)],{ v:r1(df), u:"", i:(df>=32?"≥32 — severe alcoholic hepatitis; high short-term mortality. Consider corticosteroids (assess infection, calculate Lille at day 7).":"<32 — non-severe.") });
+      return __R(1,[(typeof df==="undefined"?void 0:df)],{ v:r1(df), u:"", i:(df>=32?"≥32: severe alcoholic hepatitis; high short-term mortality. Consider corticosteroids (assess infection, calculate Lille at day 7).":"<32: non-severe.") });
     };}},
 "fib4":{x:0,t:[{"k":"s","n":"f","e":"{age} × {ast} ÷ ({plt} × √({alt}))","r":[],"i":["age","ast","plt","alt"]},{"k":"r","n":null,"e":"[f]","r":["f"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.age)||!ok(v.ast)||!ok(v.alt)||!ok(v.plt)||v.plt<=0||v.alt<=0) return ERR;
       var f=(v.age*v.ast)/(v.plt*Math.sqrt(v.alt));__S(0,f,[]);
-      return __R(1,[(typeof f==="undefined"?void 0:f)],{ v:r1(f), u:"", i:(f<1.3?"<1.3 — advanced fibrosis unlikely (use 2.0 if age >65).":f<=2.67?"1.3–2.67 — indeterminate; consider elastography.":">2.67 — advanced fibrosis likely.") });
+      return __R(1,[(typeof f==="undefined"?void 0:f)],{ v:r1(f), u:"", i:(f<1.3?"<1.3: advanced fibrosis unlikely (use 2.0 if age >65).":f<=2.67?"1.3–2.67: indeterminate; consider elastography.":">2.67: advanced fibrosis likely.") });
     };}},
 "apri":{x:0,t:[{"k":"s","n":"a","e":"{ast} ÷ {uln} ÷ {plt} × 100","r":[],"i":["ast","uln","plt"]},{"k":"r","n":null,"e":"[a]","r":["a"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.ast)||!ok(v.uln)||!ok(v.plt)||v.uln<=0||v.plt<=0) return ERR;
       var a=(v.ast/v.uln)/v.plt*100;__S(0,a,[]);
-      return __R(1,[(typeof a==="undefined"?void 0:a)],{ v:r1(a), u:"", i:(a>1?">1.0 — significant fibrosis/cirrhosis likely.":a<0.5?"<0.5 — significant fibrosis unlikely.":"0.5–1.0 — indeterminate.") });
+      return __R(1,[(typeof a==="undefined"?void 0:a)],{ v:r1(a), u:"", i:(a>1?">1.0: significant fibrosis/cirrhosis likely.":a<0.5?"<0.5: significant fibrosis unlikely.":"0.5–1.0: indeterminate.") });
     };}},
 "gcs":{x:0,t:[{"k":"s","n":"s","e":"{e} + {vrb} + {m}","r":[],"i":["e","vrb","m"]},{"k":"s","n":"sev","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.e)+Number(v.vrb)+Number(v.m);__S(0,s,[]);
       var sev=s>=13?"mild":s>=9?"moderate":"severe";__S(1,sev,[(typeof s==="undefined"?void 0:s)]);
-      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/15", i:"E"+v.e+" V"+v.vrb+" M"+v.m+" — <b>"+sev+"</b> brain injury. GCS ≤8 → consider airway protection." });
+      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/15", i:"E"+v.e+" V"+v.vrb+" M"+v.m+": <b>"+sev+"</b> brain injury. GCS ≤8 → consider airway protection." });
     };}},
 "nihss":{x:0,t:[{"k":"s","n":"keys","e":null,"r":[],"i":[]},{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s","keys","i"],"i":[],"o":"+"},{"k":"s","n":"sev","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var keys=["loc","locq","locc","gaze","vis","face","larm","rarm","lleg","rleg","ataxia","sens","lang","dys","ext"];__S(0,keys,[]);
@@ -313,7 +321,7 @@ window.MEDCALC_HOW={
     };}},
 "a2ds2":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{age}","r":[],"i":["age"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{af}","r":[],"i":["af"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{dysphagia}","r":[],"i":["dysphagia"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sex} = “m”","r":[],"i":["sex"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"s","e":"[s] + {nihss}","r":["s"],"i":["nihss"],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.age))){__P[2]=s;s+=1;__S(2,s,[__P[2]]);} if(__C(3,[],(v.af))){__P[4]=s;s+=1;__S(4,s,[__P[4]]);} if(__C(5,[],(v.dysphagia))){__P[6]=s;s+=2;__S(6,s,[__P[6]]);} if(__C(7,[],(v.sex==="m"))){__P[8]=s;s+=1;__S(8,s,[__P[8]]);} {__P[9]=s;s+=Number(v.nihss);__S(9,s,[__P[9]]);}
-      return __R(10,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:(s>=5?"Higher score — substantially increased stroke-associated pneumonia risk; heighten aspiration precautions and monitoring.":"Lower score — lower pneumonia risk.") });
+      return __R(10,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:(s>=5?"Higher score: substantially increased stroke-associated pneumonia risk; heighten aspiration precautions and monitoring.":"Lower score: lower pneumonia risk.") });
     };}},
 "abcd2":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{age}","r":[],"i":["age"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{bp}","r":[],"i":["bp"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{dm}","r":[],"i":["dm"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"s","e":"[s] + {clin} + {dur}","r":["s"],"i":["clin","dur"],"o":"+"},{"k":"s","n":"risk","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.age))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.bp))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.dm))){__P[6]=s;s++;__S(6,s,[__P[6]]);} {__P[7]=s;s+=Number(v.clin)+Number(v.dur);__S(7,s,[__P[7]]);}
@@ -327,7 +335,7 @@ window.MEDCALC_HOW={
     };}},
 "centor":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"s","e":"[s] + {age}","r":["s"],"i":["age"],"o":"+"},{"k":"s","n":"d","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]);["exudate","nodes","fever","cough"].forEach(function(k){if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=s;s++;__S(2,s,[__P[2]]);}}); {__P[3]=s;s+=Number(v.age);__S(3,s,[__P[3]]);}
-      var d=s<=0?"~1–2.5% — no testing/antibiotics":s<=2?"~5–17% — consider rapid antigen test":s===3?"~28–35% — test; treat if positive":"~51% — test; empirical antibiotics reasonable";__S(4,d,[(typeof s==="undefined"?void 0:s)]);
+      var d=s<=0?"~1–2.5%: no testing/antibiotics":s<=2?"~5–17%: consider rapid antigen test":s===3?"~28–35%: test; treat if positive":"~51%: test; empirical antibiotics reasonable";__S(4,d,[(typeof s==="undefined"?void 0:s)]);
       return __R(5,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:"Strep probability <b>"+d+"</b>." });
     };}},
 "bmi":{x:0,t:[{"k":"s","n":"inch","e":"{ht} ÷ 2.54","r":[],"i":["ht"]},{"k":"s","n":"over","e":"[inch] − 60","r":["inch"],"i":[]},{"k":"s","n":"ibw","e":"(if {sex} = “f” then 45.5 else 50) + (if [over] > 0 then 2.3 × [over] else 0)","r":["over"],"i":["sex"]},{"k":"c","n":null,"e":null,"r":[],"i":["wt"],"g":1},{"k":"r","n":null,"e":"[ibw]","r":["ibw"],"i":[]},{"k":"s","n":"m","e":"{ht} ÷ 100","r":[],"i":["ht"]},{"k":"s","n":"bmi","e":"{wt} ÷ ([m] × [m])","r":["m"],"i":["wt"]},{"k":"s","n":"cat","e":null,"r":["bmi"],"i":[]},{"k":"s","n":"adj","e":"[ibw] + 0.4 × ({wt} − [ibw])","r":["ibw"],"i":["wt"]},{"k":"r","n":null,"e":"[bmi]","r":["bmi"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1,r0=H.r0;return function(v){
@@ -370,7 +378,7 @@ window.MEDCALC_HOW={
 "tsat":{x:0,t:[{"k":"s","n":"t","e":"{iron} ÷ {tibc} × 100","r":[],"i":["iron","tibc"]},{"k":"r","n":null,"e":"[t]","r":["t"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.iron)||!ok(v.tibc)||v.tibc<=0) return ERR;
       var t=v.iron/v.tibc*100;__S(0,t,[]);
-      return __R(1,[(typeof t==="undefined"?void 0:t)],{ v:r0(t), u:"%", i:(t<20?"<20% — iron deficiency.":t>45?">45% — iron overload / haemochromatosis screening.":"Normal (20–45%).") });
+      return __R(1,[(typeof t==="undefined"?void 0:t)],{ v:r0(t), u:"%", i:(t<20?"<20%: iron deficiency.":t>45?">45%: iron overload / haemochromatosis screening.":"Normal (20–45%).") });
     };}},
 "phenytoin":{x:0,t:[{"k":"s","n":"factor","e":"(if {renal} then 0.1 else 0.2)","r":[],"i":["renal"]},{"k":"s","n":"corr","e":"{level} ÷ ([factor] × {alb} + 0.1)","r":["factor"],"i":["level","alb"]},{"k":"r","n":null,"e":"[corr]","r":["corr"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.level)||!ok(v.alb)) return ERR;
@@ -381,7 +389,7 @@ window.MEDCALC_HOW={
 "mentzer":{x:0,t:[{"k":"s","n":"idx","e":"{mcv} ÷ {rbc}","r":[],"i":["mcv","rbc"]},{"k":"r","n":null,"e":"[idx]","r":["idx"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.mcv)||!ok(v.rbc)||v.rbc<=0) return ERR;
       var idx=v.mcv/v.rbc;__S(0,idx,[]);
-      return __R(1,[(typeof idx==="undefined"?void 0:idx)],{ v:r1(idx), u:"", i:(idx<13?"<13 — favours β-thalassaemia trait.":">13 — favours iron-deficiency anaemia.")+" Confirm with ferritin / Hb electrophoresis." });
+      return __R(1,[(typeof idx==="undefined"?void 0:idx)],{ v:r1(idx), u:"", i:(idx<13?"<13: favours β-thalassaemia trait.":">13: favours iron-deficiency anaemia.")+" Confirm with ferritin / Hb electrophoresis." });
     };}},
 "sirs":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{temp} > 38 or {temp} < 36","r":[],"i":["temp"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hr} > 90","r":[],"i":["hr"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":[],"i":["rr","paco2"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{wbc} > 12 or {wbc} < 4 or {bands}","r":[],"i":["wbc","bands"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.temp)||!ok(v.hr)||!ok(v.rr)||!ok(v.wbc)) return ERR;
@@ -390,7 +398,7 @@ window.MEDCALC_HOW={
       if(__C(3,[],(v.hr>90))){__P[4]=s;s++;__S(4,s,[__P[4]]);}
       if(__C(5,[],(v.rr>20||(ok(v.paco2)&&v.paco2<32)))){__P[6]=s;s++;__S(6,s,[__P[6]]);}
       if(__C(7,[],(v.wbc>12||v.wbc<4||v.bands))){__P[8]=s;s++;__S(8,s,[__P[8]]);}
-      return __R(9,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/4", i:(s>=2?"<b>SIRS positive</b> (≥2 criteria). ":"<b>SIRS not met.</b> ")+"Sensitive but non-specific — for sepsis use organ-dysfunction scores (qSOFA / SOFA). Ref: ACCP/SCCM 1992; Sepsis-3, JAMA 2016." });
+      return __R(9,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/4", i:(s>=2?"<b>SIRS positive</b> (≥2 criteria). ":"<b>SIRS not met.</b> ")+"Sensitive but non-specific: for sepsis use organ-dysfunction scores (qSOFA / SOFA). Ref: ACCP/SCCM 1992; Sepsis-3, JAMA 2016." });
     };}},
 "mascc":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s"],"i":["burden"],"o":"+"},{"k":"c","n":null,"e":"not {hypo}","r":[],"i":["hypo"]},{"k":"s","n":"s","e":"[s] + 5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"not {copd}","r":[],"i":["copd"]},{"k":"s","n":"s","e":"[s] + 4","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{tumor}","r":[],"i":["tumor"]},{"k":"s","n":"s","e":"[s] + 4","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"not {dehyd}","r":[],"i":["dehyd"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"not {inpt}","r":[],"i":["inpt"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{age} < 60","r":[],"i":["age"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!v.burden||!ok(v.age)) return ERR;
@@ -402,13 +410,13 @@ window.MEDCALC_HOW={
       if(__C(8,[],(!v.dehyd))){__P[9]=s;s+=3;__S(9,s,[__P[9]]);}
       if(__C(10,[],(!v.inpt))){__P[11]=s;s+=3;__S(11,s,[__P[11]]);}
       if(__C(12,[],(v.age<60))){__P[13]=s;s+=2;__S(13,s,[__P[13]]);}
-      return __R(14,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/26", i:(s>=21?"<b>Low risk</b> (≥21) — consider oral / outpatient antibiotics per protocol.":"<b>High risk</b> (&lt;21) — IV antibiotics & admission.")+" Ref: Klastersky, MASCC, J Clin Oncol 2000; IDSA FN 2010." });
+      return __R(14,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/26", i:(s>=21?"<b>Low risk</b> (≥21): consider oral / outpatient antibiotics per protocol.":"<b>High risk</b> (&lt;21): IV antibiotics & admission.")+" Ref: Klastersky, MASCC, J Clin Oncol 2000; IDSA FN 2010." });
     };}},
 "drip":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{abx}","r":[],"i":["abx"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ltc}","r":[],"i":["ltc"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{tube}","r":[],"i":["tube"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{priordr}","r":[],"i":["priordr"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hosp}","r":[],"i":["hosp"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{pulm}","r":[],"i":["pulm"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{func}","r":[],"i":["func"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ppi}","r":[],"i":["ppi"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{wound}","r":[],"i":["wound"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{mrsa}","r":[],"i":["mrsa"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]);
       if(__C(1,[],(v.abx))){__P[2]=s;s+=2;__S(2,s,[__P[2]]);} if(__C(3,[],(v.ltc))){__P[4]=s;s+=2;__S(4,s,[__P[4]]);} if(__C(5,[],(v.tube))){__P[6]=s;s+=2;__S(6,s,[__P[6]]);} if(__C(7,[],(v.priordr))){__P[8]=s;s+=2;__S(8,s,[__P[8]]);}
       if(__C(9,[],(v.hosp))){__P[10]=s;s++;__S(10,s,[__P[10]]);} if(__C(11,[],(v.pulm))){__P[12]=s;s++;__S(12,s,[__P[12]]);} if(__C(13,[],(v.func))){__P[14]=s;s++;__S(14,s,[__P[14]]);} if(__C(15,[],(v.ppi))){__P[16]=s;s++;__S(16,s,[__P[16]]);} if(__C(17,[],(v.wound))){__P[18]=s;s++;__S(18,s,[__P[18]]);} if(__C(19,[],(v.mrsa))){__P[20]=s;s++;__S(20,s,[__P[20]]);}
-      return __R(21,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=4?"<b>High risk</b> (≥4) of drug-resistant pathogen — consider broader empiric cover.":"<b>Low risk</b> (&lt;4) — standard CAP cover usually adequate.")+" Ref: Webb et al, Antimicrob Agents Chemother 2016." });
+      return __R(21,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=4?"<b>High risk</b> (≥4) of drug-resistant pathogen: consider broader empiric cover.":"<b>Low risk</b> (&lt;4): standard CAP cover usually adequate.")+" Ref: Webb et al, Antimicrob Agents Chemother 2016." });
     };}},
 "news2":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"mx","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":"[s] + [p]","r":["s","p"],"i":[],"o":"+"},{"k":"c","n":null,"e":"[p] > [mx]","r":["p","mx"],"i":[]},{"k":"s","n":"mx","e":"[p]","r":["p"],"i":[]},{"k":"s","n":"band","e":null,"r":["s","mx"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.rr)||!ok(v.spo2)||!ok(v.temp)||!ok(v.sbp)||!ok(v.hr)||!v.acvpu) return ERR;
@@ -421,7 +429,7 @@ window.MEDCALC_HOW={
       add(v.sbp<=90?3:v.sbp<=100?2:v.sbp<=110?1:v.sbp<=219?0:3);
       add(v.hr<=40?3:v.hr<=50?1:v.hr<=90?0:v.hr<=110?1:v.hr<=130?2:3);
       add(v.acvpu==="a"?0:3);
-      var band = s>=7?"<b>High</b> — emergency assessment, consider critical care.":(s>=5||mx===3)?"<b>Medium</b> — urgent review (or any single parameter scoring 3).":"<b>Low</b> — routine monitoring.";__S(5,band,[(typeof s==="undefined"?void 0:s),(typeof mx==="undefined"?void 0:mx)]);
+      var band = s>=7?"<b>High</b>: emergency assessment, consider critical care.":(s>=5||mx===3)?"<b>Medium</b>: urgent review (or any single parameter scoring 3).":"<b>Low</b>: routine monitoring.";__S(5,band,[(typeof s==="undefined"?void 0:s),(typeof mx==="undefined"?void 0:mx)]);
       return __R(6,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:band+" Ref: Royal College of Physicians, NEWS2, 2017." });
     };}},
 "padua":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{cancer}","r":[],"i":["cancer"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{prior}","r":[],"i":["prior"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{mob}","r":[],"i":["mob"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{thromb}","r":[],"i":["thromb"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{trauma}","r":[],"i":["trauma"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{age70}","r":[],"i":["age70"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{cardresp}","r":[],"i":["cardresp"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{mistroke}","r":[],"i":["mistroke"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{infl}","r":[],"i":["infl"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{obese}","r":[],"i":["obese"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{horm}","r":[],"i":["horm"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -429,25 +437,25 @@ window.MEDCALC_HOW={
       if(__C(1,[],(v.cancer))){__P[2]=s;s+=3;__S(2,s,[__P[2]]);} if(__C(3,[],(v.prior))){__P[4]=s;s+=3;__S(4,s,[__P[4]]);} if(__C(5,[],(v.mob))){__P[6]=s;s+=3;__S(6,s,[__P[6]]);} if(__C(7,[],(v.thromb))){__P[8]=s;s+=3;__S(8,s,[__P[8]]);}
       if(__C(9,[],(v.trauma))){__P[10]=s;s+=2;__S(10,s,[__P[10]]);}
       if(__C(11,[],(v.age70))){__P[12]=s;s++;__S(12,s,[__P[12]]);} if(__C(13,[],(v.cardresp))){__P[14]=s;s++;__S(14,s,[__P[14]]);} if(__C(15,[],(v.mistroke))){__P[16]=s;s++;__S(16,s,[__P[16]]);} if(__C(17,[],(v.infl))){__P[18]=s;s++;__S(18,s,[__P[18]]);} if(__C(19,[],(v.obese))){__P[20]=s;s++;__S(20,s,[__P[20]]);} if(__C(21,[],(v.horm))){__P[22]=s;s++;__S(22,s,[__P[22]]);}
-      return __R(23,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=4?"<b>High risk</b> (≥4) — pharmacologic thromboprophylaxis if no contraindication.":"<b>Low risk</b> (&lt;4).")+" Ref: Barbar et al, J Thromb Haemost 2010." });
+      return __R(23,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=4?"<b>High risk</b> (≥4): pharmacologic thromboprophylaxis if no contraindication.":"<b>Low risk</b> (&lt;4).")+" Ref: Barbar et al, J Thromb Haemost 2010." });
     };}},
 "heart":{x:0,t:[{"k":"s","n":"s","e":null,"r":[],"i":["hist","ecg","rf","trop","age"]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!v.hist||!v.ecg||!v.rf||!v.trop||!ok(v.age)) return ERR;
       var s=(+v.hist)+(+v.ecg)+(+v.rf)+(+v.trop)+(v.age>=65?2:v.age>=45?1:0);__S(0,s,[]);
-      var band = s<=3?"<b>Low</b> (0–3): ~1.7% 6-week MACE — consider early discharge.":s<=6?"<b>Moderate</b> (4–6): ~16.6% — admit / observe.":"<b>High</b> (7–10): ~50% — early invasive strategy.";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
+      var band = s<=3?"<b>Low</b> (0–3): ~1.7% 6-week MACE; consider early discharge.":s<=6?"<b>Moderate</b> (4–6): ~16.6%; admit / observe.":"<b>High</b> (7–10): ~50%; early invasive strategy.";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:band+" Ref: Six/Backus, Neth Heart J 2008; Crit Pathw Cardiol 2013." });
     };}},
 "fourts":{x:0,t:[{"k":"s","n":"s","e":"{thrombo} + {timing} + {thrombosis} + {other}","r":[],"i":["thrombo","timing","thrombosis","other"]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ERR=H.ERR;return function(v){
       if(!v.thrombo||!v.timing||!v.thrombosis||!v.other) return ERR;
       var s=(+v.thrombo)+(+v.timing)+(+v.thrombosis)+(+v.other);__S(0,s,[]);
-      var band = s<=3?"<b>Low</b> (0–3): HIT very unlikely (~&lt;5%).":s<=5?"<b>Intermediate</b> (4–5): ~14% — send HIT antibody, consider stopping heparin.":"<b>High</b> (6–8): ~64% — stop heparin, start non-heparin anticoagulant, test.";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
+      var band = s<=3?"<b>Low</b> (0–3): HIT very unlikely (~&lt;5%).":s<=5?"<b>Intermediate</b> (4–5): ~14%; send HIT antibody, consider stopping heparin.":"<b>High</b> (6–8): ~64%; stop heparin, start non-heparin anticoagulant, test.";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/8", i:band+" Ref: Lo, Warkentin, J Thromb Haemost 2006." });
     };}},
 "lights":{x:0,t:[{"k":"s","n":"pr","e":"{pprot} ÷ {sprot}","r":[],"i":["pprot","sprot"]},{"k":"s","n":"lr","e":"{pldh} ÷ {sldh}","r":[],"i":["pldh","sldh"]},{"k":"s","n":"c3","e":"{pldh} > 2 ÷ 3 × {uln}","r":[],"i":["pldh","uln"]},{"k":"s","n":"ex","e":"[pr] > 0.5 or [lr] > 0.6 or [c3]","r":["pr","lr","c3"],"i":[]},{"k":"r","n":null,"e":"(if [ex] then “Exudate” else “Transudate”)","r":["ex"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.pprot)||!ok(v.sprot)||!ok(v.pldh)||!ok(v.sldh)||!ok(v.uln)||v.sprot<=0||v.sldh<=0||v.uln<=0) return ERR;
       var pr=v.pprot/v.sprot, lr=v.pldh/v.sldh, c3=v.pldh>(2/3)*v.uln;__S(0,pr,[]);__S(1,lr,[]);__S(2,c3,[]);
       var ex=(pr>0.5)||(lr>0.6)||c3;__S(3,ex,[(typeof pr==="undefined"?void 0:pr),(typeof lr==="undefined"?void 0:lr),(typeof c3==="undefined"?void 0:c3)]);
-      return __R(4,[(typeof ex==="undefined"?void 0:ex)],{ v:ex?"Exudate":"Transudate", u:"", i:"Protein ratio "+r1(pr)+" (>0.5), LDH ratio "+r1(lr)+" (>0.6), pleural LDH "+(c3?"&gt;":"≤")+" ⅔ ULN. <b>"+(ex?"Exudate":"Transudate")+"</b> — exudate if ANY criterion met. Ref: Light et al, Ann Intern Med 1972." });
+      return __R(4,[(typeof ex==="undefined"?void 0:ex)],{ v:ex?"Exudate":"Transudate", u:"", i:"Protein ratio "+r1(pr)+" (>0.5), LDH ratio "+r1(lr)+" (>0.6), pleural LDH "+(c3?"&gt;":"≤")+" ⅔ ULN. <b>"+(ex?"Exudate":"Transudate")+"</b>: exudate if ANY criterion met. Ref: Light et al, Ann Intern Med 1972." });
     };}},
 "alvarado":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{mig}","r":[],"i":["mig"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ano}","r":[],"i":["ano"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{nau}","r":[],"i":["nau"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{tend}","r":[],"i":["tend"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{reb}","r":[],"i":["reb"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{temp} ≥ 37.3","r":[],"i":["temp"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{wbc} ≥ 10","r":[],"i":["wbc"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{shift} ≥ 75","r":[],"i":["shift"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.temp)||!ok(v.wbc)||!ok(v.shift)) return ERR;
@@ -456,26 +464,26 @@ window.MEDCALC_HOW={
       if(__C(11,[],(v.temp>=37.3))){__P[12]=s;s++;__S(12,s,[__P[12]]);}
       if(__C(13,[],(v.wbc>=10))){__P[14]=s;s+=2;__S(14,s,[__P[14]]);}
       if(__C(15,[],(v.shift>=75))){__P[16]=s;s++;__S(16,s,[__P[16]]);}
-      var band = s<=4?"<b>Unlikely</b> (≤4) — appendicitis improbable.":s<=6?"<b>Possible</b> (5–6) — observe / imaging.":"<b>Probable</b> (7–10) — surgical consult.";__S(17,band,[(typeof s==="undefined"?void 0:s)]);
+      var band = s<=4?"<b>Unlikely</b> (≤4): appendicitis improbable.":s<=6?"<b>Possible</b> (5–6): observe / imaging.":"<b>Probable</b> (7–10): surgical consult.";__S(17,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(18,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:band+" Ref: Alvarado, Ann Emerg Med 1986." });
     };}},
 "pitt":{x:0,t:[{"k":"s","n":"s","e":"{temp} + {mental}","r":[],"i":["temp","mental"]},{"k":"c","n":null,"e":"{hypo}","r":[],"i":["hypo"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{vent}","r":[],"i":["vent"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{arrest}","r":[],"i":["arrest"]},{"k":"s","n":"s","e":"[s] + 4","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ERR=H.ERR;return function(v){
       if(!v.temp||!v.mental) return ERR;
       var s=(+v.temp)+(+v.mental);__S(0,s,[]);
       if(__C(1,[],(v.hypo))){__P[2]=s;s+=2;__S(2,s,[__P[2]]);} if(__C(3,[],(v.vent))){__P[4]=s;s+=2;__S(4,s,[__P[4]]);} if(__C(5,[],(v.arrest))){__P[6]=s;s+=4;__S(6,s,[__P[6]]);}
-      return __R(7,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=4?"<b>High acuity</b> (≥4) — markedly increased mortality.":"<b>Lower acuity</b> (&lt;4).")+" Useful for risk-adjustment in bacteraemia. Ref: Paterson, Ann Intern Med 2004 (Pitt bacteraemia score)." });
+      return __R(7,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=4?"<b>High acuity</b> (≥4): markedly increased mortality.":"<b>Lower acuity</b> (&lt;4).")+" Useful for risk-adjustment in bacteraemia. Ref: Paterson, Ann Intern Med 2004 (Pitt bacteraemia score)." });
     };}},
 "rockall":{x:0,t:[{"k":"s","n":"ap","e":null,"r":[],"i":["age"]},{"k":"s","n":"s","e":"[ap] + {shock} + {comorb} + {dx} + {srh}","r":["ap"],"i":["shock","comorb","dx","srh"]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.age)||!v.shock||!v.comorb||!v.dx||!v.srh) return ERR;
       var ap=v.age>=80?2:v.age>=60?1:0;__S(0,ap,[]);
       var s=ap+(+v.shock)+(+v.comorb)+(+v.dx)+(+v.srh);__S(1,s,[(typeof ap==="undefined"?void 0:ap)]);
-      var band=s<=2?"<b>Low risk</b> (0–2) — good prognosis, consider early discharge.":s<=4?"<b>Intermediate</b> (3–4).":"<b>High risk</b> (≥5) — high rebleed/mortality.";__S(2,band,[(typeof s==="undefined"?void 0:s)]);
+      var band=s<=2?"<b>Low risk</b> (0–2): good prognosis, consider early discharge.":s<=4?"<b>Intermediate</b> (3–4).":"<b>High risk</b> (≥5): high rebleed/mortality.";__S(2,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/11", i:band+" (Pre-endoscopy 'clinical' Rockall = age + shock + comorbidity.) Ref: Rockall et al, Gut 1996." });
     };}},
 "ciwa":{x:0,t:[{"k":"s","n":"ks","e":null,"r":[],"i":[]},{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s","ks","i"],"i":[],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var ks=["nau","tre","swe","anx","agi","tac","aud","vis","hea","ori"];__S(0,ks,[]);
       var s=0;__S(1,s,[]); for(var i=0;i<ks.length;i++){ {__P[2]=s;s += Number(v[ks[i]])||0;__S(2,s,[__P[2],(typeof ks==="undefined"?void 0:ks),(typeof i==="undefined"?void 0:i)]);} }
-      var band=s<=8?"<b>Minimal / absent</b> (≤8) — usually no medication.":s<=15?"<b>Mild–moderate</b> (9–15).":s<=20?"<b>Moderate–severe</b> (16–20) — treat.":"<b>Severe</b> (&gt;20) — high risk of seizures / DTs; treat promptly.";__S(3,band,[(typeof s==="undefined"?void 0:s)]);
+      var band=s<=8?"<b>Minimal / absent</b> (≤8): usually no medication.":s<=15?"<b>Mild–moderate</b> (9–15).":s<=20?"<b>Moderate–severe</b> (16–20): treat.":"<b>Severe</b> (&gt;20): high risk of seizures / DTs; treat promptly.";__S(3,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/67", i:band+" Use symptom-triggered benzodiazepine dosing per protocol; reassess hourly. Ref: Sullivan et al, Br J Addict 1989." });
     };}},
 "crb65":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{conf}","r":[],"i":["conf"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{rr} ≥ 30","r":[],"i":["rr"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sbp} < 90 or {dbp} ≤ 60","r":[],"i":["sbp","dbp"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{age} ≥ 65","r":[],"i":["age"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -485,22 +493,22 @@ window.MEDCALC_HOW={
       if(__C(3,[],(v.rr>=30))){__P[4]=s;s++;__S(4,s,[__P[4]]);}
       if(__C(5,[],(v.sbp<90||v.dbp<=60))){__P[6]=s;s++;__S(6,s,[__P[6]]);}
       if(__C(7,[],(v.age>=65))){__P[8]=s;s++;__S(8,s,[__P[8]]);}
-      var band=s===0?"<b>Low</b> (0) — consider home treatment.":s<=2?"<b>Intermediate</b> (1–2) — consider hospital assessment.":"<b>High</b> (3–4) — urgent admission, assess for ICU.";__S(9,band,[(typeof s==="undefined"?void 0:s)]);
+      var band=s===0?"<b>Low</b> (0): consider home treatment.":s<=2?"<b>Intermediate</b> (1–2): consider hospital assessment.":"<b>High</b> (3–4): urgent admission, assess for ICU.";__S(9,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(10,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/4", i:band+" Ref: Lim et al, Thorax 2003 (BTS)." });
     };}},
-"bisap":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{bun} > 25","r":[],"i":["bun"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ams}","r":[],"i":["ams"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sirs}","r":[],"i":["sirs"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{age} > 60","r":[],"i":["age"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{eff}","r":[],"i":["eff"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"band","e":"(if [s] ≤ 2 then “<b>Lower risk</b> (0–2): mortality &lt;2%.” else “<b>Higher risk</b> (≥3): mortality ~5–22% — consider HDU/ICU.”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
+"bisap":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{bun} > 25","r":[],"i":["bun"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ams}","r":[],"i":["ams"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sirs}","r":[],"i":["sirs"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{age} > 60","r":[],"i":["age"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{eff}","r":[],"i":["eff"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"band","e":"(if [s] ≤ 2 then “<b>Lower risk</b> (0–2): mortality &lt;2%.” else “<b>Higher risk</b> (≥3): mortality ~5–22%; consider HDU/ICU.”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.bun)||!ok(v.age)) return ERR;
       var s=0;__S(0,s,[]);
       if(__C(1,[],(v.bun>25))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.ams))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.sirs))){__P[6]=s;s++;__S(6,s,[__P[6]]);} if(__C(7,[],(v.age>60))){__P[8]=s;s++;__S(8,s,[__P[8]]);} if(__C(9,[],(v.eff))){__P[10]=s;s++;__S(10,s,[__P[10]]);}
-      var band=s<=2?"<b>Lower risk</b> (0–2): mortality &lt;2%.":"<b>Higher risk</b> (≥3): mortality ~5–22% — consider HDU/ICU.";__S(11,band,[(typeof s==="undefined"?void 0:s)]);
+      var band=s<=2?"<b>Lower risk</b> (0–2): mortality &lt;2%.":"<b>Higher risk</b> (≥3): mortality ~5–22%; consider HDU/ICU.";__S(11,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(12,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/5", i:band+" Ref: Wu et al, Gut 2008 (BISAP)." });
     };}},
-"spesi":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{age} > 80","r":[],"i":["age"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{cancer}","r":[],"i":["cancer"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{cardiopulm}","r":[],"i":["cardiopulm"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hr} ≥ 110","r":[],"i":["hr"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sbp} < 100","r":[],"i":["sbp"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sao2} < 90","r":[],"i":["sao2"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"band","e":"(if [s] = 0 then “<b>Low risk</b> (0): ~1% 30-day mortality — consider outpatient management.” else “<b>High risk</b> (≥1): ~10.9% 30-day mortality.”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
+"spesi":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{age} > 80","r":[],"i":["age"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{cancer}","r":[],"i":["cancer"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{cardiopulm}","r":[],"i":["cardiopulm"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hr} ≥ 110","r":[],"i":["hr"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sbp} < 100","r":[],"i":["sbp"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sao2} < 90","r":[],"i":["sao2"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"band","e":"(if [s] = 0 then “<b>Low risk</b> (0): ~1% 30-day mortality; consider outpatient management.” else “<b>High risk</b> (≥1): ~10.9% 30-day mortality.”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.age)||!ok(v.hr)||!ok(v.sbp)||!ok(v.sao2)) return ERR;
       var s=0;__S(0,s,[]);
       if(__C(1,[],(v.age>80))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.cancer))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.cardiopulm))){__P[6]=s;s++;__S(6,s,[__P[6]]);}
       if(__C(7,[],(v.hr>=110))){__P[8]=s;s++;__S(8,s,[__P[8]]);} if(__C(9,[],(v.sbp<100))){__P[10]=s;s++;__S(10,s,[__P[10]]);} if(__C(11,[],(v.sao2<90))){__P[12]=s;s++;__S(12,s,[__P[12]]);}
-      var band=s===0?"<b>Low risk</b> (0): ~1% 30-day mortality — consider outpatient management.":"<b>High risk</b> (≥1): ~10.9% 30-day mortality.";__S(13,band,[(typeof s==="undefined"?void 0:s)]);
+      var band=s===0?"<b>Low risk</b> (0): ~1% 30-day mortality; consider outpatient management.":"<b>High risk</b> (≥1): ~10.9% 30-day mortality.";__S(13,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(14,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:band+" Ref: Jiménez et al, Arch Intern Med 2010." });
     };}},
 "killip":{x:0,t:[{"k":"s","n":"mort","e":null,"r":[],"i":["cls"]},{"k":"r","n":null,"e":null,"r":[],"i":["cls"]}],f:function(H,__S,__C,__R,__P){var ERR=H.ERR;return function(v){
@@ -512,14 +520,14 @@ window.MEDCALC_HOW={
       if(!v.dys) return ERR;
       var s=(+v.dys);__S(0,s,[]);
       if(__C(1,[],(v.eos))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.cons))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.acid))){__P[6]=s;s++;__S(6,s,[__P[6]]);} if(__C(7,[],(v.af))){__P[8]=s;s++;__S(8,s,[__P[8]]);}
-      var band=s<=1?"<b>Low risk</b> (0–1): mortality ~1–4%.":s===2?"<b>Intermediate</b> (2): ~8–14%.":"<b>High risk</b> (3–6): ~24–70% — consider escalation / ceiling-of-care discussion.";__S(9,band,[(typeof s==="undefined"?void 0:s)]);
+      var band=s<=1?"<b>Low risk</b> (0–1): mortality ~1–4%.":s===2?"<b>Intermediate</b> (2): ~8–14%.":"<b>High risk</b> (3–6): ~24–70%; consider escalation / ceiling-of-care discussion.";__S(9,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(10,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/6", i:band+" Ref: Steer et al, Thorax 2012 (DECAF)." });
     };}},
-"phq9":{x:0,t:[{"k":"s","n":"ks","e":null,"r":[],"i":[]},{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s","ks","j"],"i":[],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"s","n":"flag","e":"(if {q9} ≥ 1 then “ ⚠ Item 9 positive — assess suicide risk.” else “”)","r":[],"i":["q9"]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"phq9":{x:0,t:[{"k":"s","n":"ks","e":null,"r":[],"i":[]},{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s","ks","j"],"i":[],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"s","n":"flag","e":"(if {q9} ≥ 1 then “ ⚠ Item 9 positive: assess suicide risk.” else “”)","r":[],"i":["q9"]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var ks=["q1","q2","q3","q4","q5","q6","q7","q8","q9"];__S(0,ks,[]);
       var s=0;__S(1,s,[]); for(var j=0;j<ks.length;j++){ {__P[2]=s;s += Number(v[ks[j]])||0;__S(2,s,[__P[2],(typeof ks==="undefined"?void 0:ks),(typeof j==="undefined"?void 0:j)]);} }
       var band=s<=4?"Minimal (0–4).":s<=9?"Mild (5–9).":s<=14?"Moderate (10–14).":s<=19?"Moderately severe (15–19).":"Severe (20–27).";__S(3,band,[(typeof s==="undefined"?void 0:s)]);
-      var flag=(Number(v.q9)>=1)?" ⚠ Item 9 positive — assess suicide risk.":"";__S(4,flag,[]); // @emoji-ok clinical safety flag in PHQ-9 result
+      var flag=(Number(v.q9)>=1)?" ⚠ Item 9 positive: assess suicide risk.":"";__S(4,flag,[]); // @emoji-ok clinical safety flag in PHQ-9 result
       return __R(5,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/27", i:"<b>"+band+"</b>"+flag+" ≥10 has good sensitivity/specificity for major depression. Ref: Kroenke, J Gen Intern Med 2001." });
     };}},
 "gad7":{x:0,t:[{"k":"s","n":"ks","e":null,"r":[],"i":[]},{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s","ks","j"],"i":[],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -532,19 +540,19 @@ window.MEDCALC_HOW={
       if(!v.freq||!v.qty||!v.binge||!v.sex) return ERR;
       var s=(+v.freq)+(+v.qty)+(+v.binge);__S(0,s,[]);
       var thr=v.sex==="f"?3:4;__S(1,thr,[]);
-      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/12", i:(s>=thr?"<b>Positive</b> (≥"+thr+" for "+(v.sex==="f"?"women":"men")+") — likely hazardous use; assess further.":"<b>Negative</b> (&lt;"+thr+").")+" Ref: Bush, Arch Intern Med 1998." });
+      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/12", i:(s>=thr?"<b>Positive</b> (≥"+thr+" for "+(v.sex==="f"?"women":"men")+"): likely hazardous use; assess further.":"<b>Negative</b> (&lt;"+thr+").")+" Ref: Bush, Arch Intern Med 1998." });
     };}},
-"rox":{x:0,t:[{"k":"s","n":"rox","e":"{spo2} ÷ {fio2} × 100 ÷ {rr}","r":[],"i":["spo2","fio2","rr"]},{"k":"s","n":"rox","e":"[rox]","r":["rox"],"i":[]},{"k":"s","n":"band","e":"(if [rox] ≥ 4.88 then “<b>≥4.88</b> — lower risk of HFNC failure (esp. at 2–12 h).” else “<b>&lt;4.88</b> — higher risk of HFNC failure; reassess, consider escalation.”)","r":["rox"],"i":[]},{"k":"r","n":null,"e":"[rox]","r":["rox"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"rox":{x:0,t:[{"k":"s","n":"rox","e":"{spo2} ÷ {fio2} × 100 ÷ {rr}","r":[],"i":["spo2","fio2","rr"]},{"k":"s","n":"rox","e":"[rox]","r":["rox"],"i":[]},{"k":"s","n":"band","e":"(if [rox] ≥ 4.88 then “<b>≥4.88</b>: lower risk of HFNC failure (esp. at 2–12 h).” else “<b>&lt;4.88</b>: higher risk of HFNC failure; reassess, consider escalation.”)","r":["rox"],"i":[]},{"k":"r","n":null,"e":"[rox]","r":["rox"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.spo2)||!ok(v.fio2)||!ok(v.rr)||v.fio2<=0||v.rr<=0) return ERR;
       var rox=(v.spo2/v.fio2*100)/v.rr;__S(0,rox,[]); // FiO2 entered as %
       {__P[1]=rox;rox=r1(rox);__S(1,rox,[__P[1]]);}
-      var band=rox>=4.88?"<b>≥4.88</b> — lower risk of HFNC failure (esp. at 2–12 h).":"<b>&lt;4.88</b> — higher risk of HFNC failure; reassess, consider escalation.";__S(2,band,[(typeof rox==="undefined"?void 0:rox)]);
+      var band=rox>=4.88?"<b>≥4.88</b>: lower risk of HFNC failure (esp. at 2–12 h).":"<b>&lt;4.88</b>: higher risk of HFNC failure; reassess, consider escalation.";__S(2,band,[(typeof rox==="undefined"?void 0:rox)]);
       return __R(3,[(typeof rox==="undefined"?void 0:rox)],{ v:rox, u:"", i:band+" Validate at 2, 6 and 12 h. Ref: Roca et al, Am J Respir Crit Care Med 2019." });
     };}},
-"uag":{x:0,t:[{"k":"s","n":"uag","e":"{una} + {uk} − {ucl}","r":[],"i":["una","uk","ucl"]},{"k":"s","n":"i","e":"(if [uag] < 0 then “<b>Negative</b> — appropriate ↑NH₄⁺ excretion; suggests GI bicarbonate loss (e.g. diarrhoea).” else “<b>Positive / zero</b> — impaired NH₄⁺ excretion; suggests renal tubular acidosis (distal RTA).”)","r":["uag"],"i":[]},{"k":"r","n":null,"e":"[uag]","r":["uag"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"uag":{x:0,t:[{"k":"s","n":"uag","e":"{una} + {uk} − {ucl}","r":[],"i":["una","uk","ucl"]},{"k":"s","n":"i","e":"(if [uag] < 0 then “<b>Negative</b>: appropriate ↑NH₄⁺ excretion; suggests GI bicarbonate loss (e.g. diarrhoea).” else “<b>Positive / zero</b>: impaired NH₄⁺ excretion; suggests renal tubular acidosis (distal RTA).”)","r":["uag"],"i":[]},{"k":"r","n":null,"e":"[uag]","r":["uag"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.una)||!ok(v.uk)||!ok(v.ucl)) return ERR;
       var uag=r1(v.una+v.uk-v.ucl);__S(0,uag,[]);
-      var i = uag<0 ? "<b>Negative</b> — appropriate ↑NH₄⁺ excretion; suggests GI bicarbonate loss (e.g. diarrhoea)." : "<b>Positive / zero</b> — impaired NH₄⁺ excretion; suggests renal tubular acidosis (distal RTA).";__S(1,i,[(typeof uag==="undefined"?void 0:uag)]);
+      var i = uag<0 ? "<b>Negative</b>: appropriate ↑NH₄⁺ excretion; suggests GI bicarbonate loss (e.g. diarrhoea)." : "<b>Positive / zero</b>: impaired NH₄⁺ excretion; suggests renal tubular acidosis (distal RTA).";__S(1,i,[(typeof uag==="undefined"?void 0:uag)]);
       return __R(2,[(typeof uag==="undefined"?void 0:uag)],{ v:uag, u:"mEq/L", i:i+" Interpret only in hyperchloraemic (normal-AG) metabolic acidosis. Ref: Goldstein, Am J Nephrol 1986." });
     };}},
 "timistemi":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s"],"i":["age"],"o":"+"},{"k":"c","n":null,"e":"{risk}","r":[],"i":["risk"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sbp} < 100","r":[],"i":["sbp"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hr} > 100","r":[],"i":["hr"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{killip}","r":[],"i":["killip"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{wt}","r":[],"i":["wt"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ant}","r":[],"i":["ant"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{time}","r":[],"i":["time"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -559,7 +567,7 @@ window.MEDCALC_HOW={
       if(__C(12,[],(v.ant))){__P[13]=s;s++;__S(13,s,[__P[13]]);}
       if(__C(14,[],(v.time))){__P[15]=s;s++;__S(15,s,[__P[15]]);}
       var band=s<=3?"Lower risk":s<=6?"Intermediate":"High risk";__S(16,band,[(typeof s==="undefined"?void 0:s)]);
-      return __R(17,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/14", i:"<b>"+band+"</b> — 30-day mortality rises steeply with score (≈0.8% at 0 to >35% at ≥8). Ref: Morrow, Circulation 2000." });
+      return __R(17,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/14", i:"<b>"+band+"</b>: 30-day mortality rises steeply with score (≈0.8% at 0 to >35% at ≥8). Ref: Morrow, Circulation 2000." });
     };}},
 "geneva":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{age}","r":[],"i":["age"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{prev}","r":[],"i":["prev"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{surg}","r":[],"i":["surg"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{malig}","r":[],"i":["malig"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{pain}","r":[],"i":["pain"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hemo}","r":[],"i":["hemo"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{palp}","r":[],"i":["palp"]},{"k":"s","n":"s","e":"[s] + 4","r":["s"],"i":[],"o":"+"},{"k":"s","n":"s","e":null,"r":["s"],"i":["hr"],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.hr)) return ERR;
@@ -588,9 +596,9 @@ window.MEDCALC_HOW={
       var pos = v.age55||v.fib||v.pat||v.flex||v.noweight;__S(0,pos,[]);
       return __R(1,[(typeof pos==="undefined"?void 0:pos)],{ v: pos?"Knee X-ray indicated":"No X-ray required by the rule", i:"Any positive criterion indicates radiography; highly sensitive for fracture. Ref: Stiell, Ann Emerg Med 1995." });
     };}},
-"nexus_cspine":{x:0,t:[{"k":"s","n":"anyPos","e":"{midline} or {deficit} or {alert} or {intox} or {distract}","r":[],"i":["midline","deficit","alert","intox","distract"]},{"k":"r","n":null,"e":"(if [anyPos] then “Imaging indicated” else “No imaging — can clear clinically”)","r":["anyPos"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"nexus_cspine":{x:0,t:[{"k":"s","n":"anyPos","e":"{midline} or {deficit} or {alert} or {intox} or {distract}","r":[],"i":["midline","deficit","alert","intox","distract"]},{"k":"r","n":null,"e":"(if [anyPos] then “Imaging indicated” else “No imaging: can clear clinically”)","r":["anyPos"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var anyPos = v.midline||v.deficit||v.alert||v.intox||v.distract;__S(0,anyPos,[]);
-      return __R(1,[(typeof anyPos==="undefined"?void 0:anyPos)],{ v: anyPos?"Imaging indicated":"No imaging — can clear clinically", i: anyPos?"One or more criteria present — image the cervical spine.":"All five low-risk criteria absent — cervical spine can be cleared clinically. Ref: Hoffman, NEJM 2000." });
+      return __R(1,[(typeof anyPos==="undefined"?void 0:anyPos)],{ v: anyPos?"Imaging indicated":"No imaging: can clear clinically", i: anyPos?"One or more criteria present: image the cervical spine.":"All five low-risk criteria absent: cervical spine can be cleared clinically. Ref: Hoffman, NEJM 2000." });
     };}},
 "canadian_ct_head":{x:0,t:[{"k":"s","n":"high","e":"{gcs2h} or {openfx} or {basalfx} or {vomit} or {age65}","r":[],"i":["gcs2h","openfx","basalfx","vomit","age65"]},{"k":"s","n":"med","e":"{amnesia} or {mechanism}","r":[],"i":["amnesia","mechanism"]},{"k":"s","n":"ct","e":"[high] or [med]","r":["high","med"],"i":[]},{"k":"r","n":null,"e":"(if [ct] then “CT head indicated” else “CT not required by the rule”)","r":["ct"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var high = v.gcs2h||v.openfx||v.basalfx||v.vomit||v.age65;__S(0,high,[]);
@@ -600,12 +608,12 @@ window.MEDCALC_HOW={
     };}},
 "bishop":{x:0,t:[{"k":"s","n":"s","e":"({dil} or 0) + ({eff} or 0) + ({sta} or 0) + ({con} or 0) + ({pos} or 0)","r":[],"i":["dil","eff","sta","con","pos"]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s = (Number(v.dil)||0)+(Number(v.eff)||0)+(Number(v.sta)||0)+(Number(v.con)||0)+(Number(v.pos)||0);__S(0,s,[]);
-      var band = s>=8?"Favourable cervix — high likelihood of successful induction":s>=5?"Intermediate favourability":"Unfavourable cervix — consider cervical ripening";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
+      var band = s>=8?"Favourable cervix: high likelihood of successful induction":s>=5?"Intermediate favourability":"Unfavourable cervix: consider cervical ripening";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:band+" (range 0–13). Ref: Bishop, Obstet Gynecol 1964." });
     };}},
 "apgar":{x:0,t:[{"k":"s","n":"s","e":"({col} or 0) + ({hr} or 0) + ({gri} or 0) + ({act} or 0) + ({res} or 0)","r":[],"i":["col","hr","gri","act","res"]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s = (Number(v.col)||0)+(Number(v.hr)||0)+(Number(v.gri)||0)+(Number(v.act)||0)+(Number(v.res)||0);__S(0,s,[]);
-      var band = s>=7?"Reassuring":s>=4?"Moderately abnormal — may need intervention":"Low — resuscitation usually required";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
+      var band = s>=7?"Reassuring":s>=4?"Moderately abnormal: may need intervention":"Low: resuscitation usually required";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:band+". A low or falling score guides resuscitation; it does not by itself define asphyxia. Ref: Apgar, 1953." });
     };}},
 "westley_croup":{x:0,t:[{"k":"s","n":"s","e":"({loc} or 0) + ({cya} or 0) + ({str} or 0) + ({air} or 0) + ({ret} or 0)","r":[],"i":["loc","cya","str","air","ret"]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -625,16 +633,16 @@ window.MEDCALC_HOW={
     };}},
 "cage":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{cut}","r":[],"i":["cut"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ann}","r":[],"i":["ann"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{gui}","r":[],"i":["gui"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{eye}","r":[],"i":["eye"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.cut))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.ann))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.gui))){__P[6]=s;s++;__S(6,s,[__P[6]]);} if(__C(7,[],(v.eye))){__P[8]=s;s++;__S(8,s,[__P[8]]);}
-      return __R(9,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/4", i:(s>=2?"≥2 is clinically significant — suggests problem drinking; assess further":"Below the usual threshold of 2")+". Screening only. Ref: Ewing, JAMA 1984." });
+      return __R(9,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/4", i:(s>=2?"≥2 is clinically significant: suggests problem drinking; assess further":"Below the usual threshold of 2")+". Screening only. Ref: Ewing, JAMA 1984." });
     };}},
 "feverpain":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{fev}","r":[],"i":["fev"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{pus}","r":[],"i":["pus"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{att}","r":[],"i":["att"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{inf}","r":[],"i":["inf"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{noc}","r":[],"i":["noc"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.fev))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.pus))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.att))){__P[6]=s;s++;__S(6,s,[__P[6]]);} if(__C(7,[],(v.inf))){__P[8]=s;s++;__S(8,s,[__P[8]]);} if(__C(9,[],(v.noc))){__P[10]=s;s++;__S(10,s,[__P[10]]);}
-      var band = s<=1?"Low (~13–18% streptococcus) — antibiotics not usually needed":s<=3?"Moderate (~34–40%) — consider delayed prescription":"High (~62–65%) — consider antibiotics";__S(11,band,[(typeof s==="undefined"?void 0:s)]);
+      var band = s<=1?"Low (~13–18% streptococcus): antibiotics not usually needed":s<=3?"Moderate (~34–40%): consider delayed prescription":"High (~62–65%): consider antibiotics";__S(11,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(12,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/5", i:band+". Ref: Little, BMJ Open 2013 / NICE." });
     };}},
 "sgarbossa":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{conc_ste}","r":[],"i":["conc_ste"]},{"k":"s","n":"s","e":"[s] + 5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{conc_std}","r":[],"i":["conc_std"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{disc_ste}","r":[],"i":["disc_ste"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.conc_ste))){__P[2]=s;s+=5;__S(2,s,[__P[2]]);} if(__C(3,[],(v.conc_std))){__P[4]=s;s+=3;__S(4,s,[__P[4]]);} if(__C(5,[],(v.disc_ste))){__P[6]=s;s+=2;__S(6,s,[__P[6]]);}
-      return __R(7,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=3?"≥3 is specific for acute MI in LBBB/paced rhythm":"Below 3 — not specific; consider the modified Sgarbossa (proportional) criteria and clinical context")+". Ref: Sgarbossa, NEJM 1996." });
+      return __R(7,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=3?"≥3 is specific for acute MI in LBBB/paced rhythm":"Below 3, not specific; consider the modified Sgarbossa (proportional) criteria and clinical context")+". Ref: Sgarbossa, NEJM 1996." });
     };}},
 "fisher":{x:0,t:[{"k":"s","n":"g","e":"{g} or 1","r":[],"i":["g"]},{"k":"s","n":"vs","e":null,"r":["g"],"i":[]},{"k":"r","n":null,"e":"[g]","r":["g"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var g=Number(v.g)||1;__S(0,g,[]);
@@ -650,23 +658,25 @@ window.MEDCALC_HOW={
 "mme":{x:0,t:[{"k":"s","n":"f","e":"{drug} or 1","r":[],"i":["drug"]},{"k":"s","n":"mme","e":"{dose} × [f]","r":["f"],"i":["dose"]},{"k":"s","n":"band","e":null,"r":["mme"],"i":[]},{"k":"r","n":null,"e":"[mme]","r":["mme"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.dose)) return ERR;
       var f=parseFloat(v.drug)||1;__S(0,f,[]); var mme=r1(v.dose*f);__S(1,mme,[(typeof f==="undefined"?void 0:f)]);
-      var band = mme>=90?"≥90 MME/day — high risk; specialist review advised":mme>=50?"≥50 MME/day — increased overdose risk; use caution":"Lower range";__S(2,band,[(typeof mme==="undefined"?void 0:mme)]);
+      var band = mme>=90?"≥90 MME/day: high risk; specialist review advised":mme>=50?"≥50 MME/day: increased overdose risk; use caution":"Lower range";__S(2,band,[(typeof mme==="undefined"?void 0:mme)]);
       return __R(3,[(typeof mme==="undefined"?void 0:mme)],{ v:mme, u:"MME/day", i:band+". Methadone and transdermal fentanyl are NOT included (non-linear / route-specific). Ref: CDC opioid guidance." });
     };}},
 "saag":{x:0,t:[{"k":"s","n":"g","e":"{salb} − {aalb}","r":[],"i":["salb","aalb"]},{"k":"r","n":null,"e":"[g]","r":["g"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.salb)||!ok(v.aalb)) return ERR;
       var g=r1(v.salb - v.aalb);__S(0,g,[]);
-      return __R(1,[(typeof g==="undefined"?void 0:g)],{ v:g, u:"g/dL", i:(g>=1.1?"≥1.1 g/dL — portal hypertension likely (cirrhosis, heart failure, Budd-Chiari)":"<1.1 g/dL — non-portal cause (malignancy, TB, pancreatic, nephrotic)")+". Ref: Runyon, Ann Intern Med 1992." });
+      return __R(1,[(typeof g==="undefined"?void 0:g)],{ v:g, u:"g/dL", i:(g>=1.1?"≥1.1 g/dL: portal hypertension likely (cirrhosis, heart failure, Budd-Chiari)":"<1.1 g/dL: non-portal cause (malignancy, TB, pancreatic, nephrotic)")+". Ref: Runyon, Ann Intern Med 1992." });
     };}},
 "ttkg":{x:0,t:[{"k":"s","n":"t","e":"{uk} ÷ {pk} ÷ ({uosm} ÷ {posm})","r":[],"i":["uk","pk","uosm","posm"]},{"k":"r","n":null,"e":"[t]","r":["t"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,r1=H.r1;return function(v){
       if(!ok(v.uk)||!ok(v.pk)||!ok(v.uosm)||!ok(v.posm)||v.pk<=0||v.posm<=0||v.uosm<v.posm) return { err:"Enter valid values (urine osmolality must exceed plasma; requires urine Na adequate)." };
       var t=r1((v.uk/v.pk)/(v.uosm/v.posm));__S(0,t,[]);
       return __R(1,[(typeof t==="undefined"?void 0:t)],{ v:t, u:"", i:"In hyperkalaemia TTKG <7 suggests hypoaldosteronism (expected >7); in hypokalaemia >3 suggests renal potassium wasting. Valid only when urine osmolality > plasma and urine Na is adequate. Interpretation is debated." });
     };}},
-"ebv":{x:0,t:[{"k":"s","n":"f","e":"{grp} or 70","r":[],"i":["grp"]},{"k":"s","n":"ml","e":"{wt} × [f]","r":["f"],"i":["wt"]},{"k":"r","n":null,"e":"[ml]","r":["ml"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
+"ebv":{x:0,t:[{"k":"s","n":"f","e":"{grp}","r":[],"i":["grp"]},{"k":"s","n":"ml","e":"{wt} × [f]","r":["f"],"i":["wt"]},{"k":"r","n":null,"e":"[ml]","r":["ml"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.wt)||v.wt<=0) return ERR;
-      var f=parseFloat(v.grp)||70;__S(0,f,[]); var ml=r0(v.wt*f);__S(1,ml,[(typeof f==="undefined"?void 0:f)]);
-      return __R(2,[(typeof ml==="undefined"?void 0:ml)],{ v:ml, u:"mL", i:"≈ "+f+" mL/kg for this group. Useful for transfusion, exchange and blood-loss estimates." });
+      var f=parseFloat(v.grp);__S(0,f,[]);
+      if(!ok(f)||f<=0) return ERR;
+      var ml=r0(v.wt*f);__S(1,ml,[(typeof f==="undefined"?void 0:f)]);
+      return __R(2,[(typeof ml==="undefined"?void 0:ml)],{ v:ml, u:"mL", i:f+" mL/kg for this group. Useful for transfusion, exchange and blood-loss estimates." });
     };}},
 "cows":{x:0,t:[{"k":"s","n":"s","e":null,"r":["a","k"],"i":[]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=["pulse","sweat","restless","pupil","ache","nose","gi","tremor","yawn","anx","skin"].reduce(function(a,k){return a+(Number(v[k])||0);},0);__S(0,s,[(typeof a==="undefined"?void 0:a),(typeof k==="undefined"?void 0:k)]);
@@ -681,7 +691,7 @@ window.MEDCALC_HOW={
       {__P[3]=s;s += v.urea<5?1:2;__S(3,s,[__P[3]]);}
       {__P[4]=s;s += v.inr<1.5?1:(v.inr<=2.0?2:3);__S(4,s,[__P[4]]);}
       {__P[5]=s;s += v.bili<125?1:(v.bili<=250?2:3);__S(5,s,[__P[5]]);}
-      return __R(6,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=9?"≥9 — poor prognosis; corticosteroids may be considered (with Maddrey/MELD and after excluding sepsis/GI bleed)":"<9 — better prognosis")+" (range 5–12). Ref: Forrest, Gut 2005." });
+      return __R(6,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=9?"≥9: poor prognosis; corticosteroids may be considered (with Maddrey/MELD and after excluding sepsis/GI bleed)":"<9: better prognosis")+" (range 5–12). Ref: Forrest, Gut 2005." });
     };}},
 "das28":{x:0,t:[{"k":"s","n":"d","e":"0.56 × √(max(0, {tjc})) + 0.28 × √(max(0, {sjc})) + 0.7 × ln({esr}) + 0.014 × {gh}","r":[],"i":["tjc","sjc","esr","gh"]},{"k":"s","n":"d","e":"[d]","r":["d"],"i":[]},{"k":"s","n":"band","e":null,"r":["d"],"i":[]},{"k":"r","n":null,"e":"[d]","r":["d"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.tjc)||!ok(v.sjc)||!ok(v.esr)||!ok(v.gh)||v.esr<=0) return ERR;
@@ -709,12 +719,12 @@ window.MEDCALC_HOW={
       if(!ok(v.age)||!ok(v.bmi)||!ok(v.ast)||!ok(v.alt)||!ok(v.plt)||!ok(v.alb)||v.alt<=0||v.plt<=0) return ERR;
       var s = -1.675 + 0.037*v.age + 0.094*v.bmi + 1.13*(v.dm?1:0) + 0.99*(v.ast/v.alt) - 0.013*v.plt - 0.66*(v.alb/10);__S(0,s,[]);
       {__P[1]=s;s=r1(s*100)/100;__S(1,s,[__P[1]]);}
-      var band = s < -1.455 ? "Advanced fibrosis unlikely (F0–F2)" : s > 0.676 ? "Advanced fibrosis likely (F3–F4)" : "Indeterminate — consider further assessment (e.g. elastography)";__S(2,band,[(typeof s==="undefined"?void 0:s)]);
+      var band = s < -1.455 ? "Advanced fibrosis unlikely (F0–F2)" : s > 0.676 ? "Advanced fibrosis likely (F3–F4)" : "Indeterminate: consider further assessment (e.g. elastography)";__S(2,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"", i:band+" (low <−1.455, high >0.676). Ref: Angulo, Hepatology 2007." });
     };}},
 "glasgow_imrie":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); ["po2","age","wcc","ca","urea","ldh","alb","glu"].forEach(function(k){ if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=s;s++;__S(2,s,[__P[2]]);} });
-      return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=3?"≥3 — predicts severe pancreatitis; consider HDU/ICU care":"<3 — predicts milder course")+". Best applied at 48 h. Ref: Blamey/Imrie, Gut 1984." });
+      return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:(s>=3?"≥3: predicts severe pancreatitis; consider HDU/ICU care":"<3: predicts milder course")+". Best applied at 48 h. Ref: Blamey/Imrie, Gut 1984." });
     };}},
 "4at":{x:0,t:[{"k":"s","n":"s","e":"({alert} or 0) + ({amt4} or 0) + ({att} or 0) + ({acute} or 0)","r":[],"i":["alert","amt4","att","acute"]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(Number(v.alert)||0)+(Number(v.amt4)||0)+(Number(v.att)||0)+(Number(v.acute)||0);__S(0,s,[]);
@@ -723,11 +733,11 @@ window.MEDCALC_HOW={
     };}},
 "sf_syncope":{x:0,t:[{"k":"s","n":"pos","e":"{chf} or {hct} or {ecg} or {sob} or {sbp}","r":[],"i":["chf","hct","ecg","sob","sbp"]},{"k":"r","n":null,"e":"(if [pos] then “High risk” else “Low risk”)","r":["pos"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var pos = v.chf||v.hct||v.ecg||v.sob||v.sbp;__S(0,pos,[]);
-      return __R(1,[(typeof pos==="undefined"?void 0:pos)],{ v: pos?"High risk":"Low risk", i: pos?"Any CHESS factor present — higher risk of serious 7-day outcome; consider admission/workup.":"No CHESS factor — low risk of serious short-term outcome. Ref: Quinn, Ann Emerg Med 2004." });
+      return __R(1,[(typeof pos==="undefined"?void 0:pos)],{ v: pos?"High risk":"Low risk", i: pos?"Any CHESS factor present: higher risk of serious 7-day outcome; consider admission/workup.":"No CHESS factor: low risk of serious short-term outcome. Ref: Quinn, Ann Emerg Med 2004." });
     };}},
 "bode":{x:0,t:[{"k":"s","n":"s","e":"({bmi} or 0) + ({fev1} or 0) + ({mmrc} or 0) + ({walk} or 0)","r":[],"i":["bmi","fev1","mmrc","walk"]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(Number(v.bmi)||0)+(Number(v.fev1)||0)+(Number(v.mmrc)||0)+(Number(v.walk)||0);__S(0,s,[]);
-      var band = s<=2?"Lower quartile — better 4-year survival":s<=4?"Second quartile":s<=6?"Third quartile":"Highest quartile — worst prognosis";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
+      var band = s<=2?"Lower quartile: better 4-year survival":s<=4?"Second quartile":s<=6?"Third quartile":"Highest quartile: worst prognosis";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:band+". Higher BODE predicts higher mortality than FEV₁ alone. Ref: Celli, NEJM 2004." });
     };}},
 "ottawa_sah":{x:0,t:[{"k":"s","n":"pos","e":"{age40} or {neck} or {los} or {exert} or {thunder} or {flex}","r":[],"i":["age40","neck","los","exert","thunder","flex"]},{"k":"r","n":null,"e":"(if [pos] then “Investigate for SAH” else “No investigation required by the rule”)","r":["pos"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -757,13 +767,13 @@ window.MEDCALC_HOW={
     };}},
 "air_score":{x:0,t:[{"k":"s","n":"s","e":"(if {vom} then 1 else 0) + (if {rif} then 1 else 0) + ({reb} or 0) + (if {temp} then 1 else 0) + ({poly} or 0) + ({wcc} or 0) + ({crp} or 0)","r":[],"i":["vom","rif","reb","temp","poly","wcc","crp"]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s = (v.vom?1:0)+(v.rif?1:0)+(Number(v.reb)||0)+(v.temp?1:0)+(Number(v.poly)||0)+(Number(v.wcc)||0)+(Number(v.crp)||0);__S(0,s,[]);
-      var band = s<=4?"Low probability — outpatient observation may be appropriate":s<=8?"Indeterminate — active observation / imaging":"High probability — surgical assessment";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
+      var band = s<=4?"Low probability: outpatient observation may be appropriate":s<=8?"Indeterminate: active observation / imaging":"High probability: surgical assessment";__S(1,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/12", i:band+". Ref: Andersson, World J Surg 2008." });
     };}},
 "kocher":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{nwb}","r":[],"i":["nwb"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{fever}","r":[],"i":["fever"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{esr}","r":[],"i":["esr"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{wcc}","r":[],"i":["wcc"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"prob","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.nwb))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.fever))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.esr))){__P[6]=s;s++;__S(6,s,[__P[6]]);} if(__C(7,[],(v.wcc))){__P[8]=s;s++;__S(8,s,[__P[8]]);}
       var prob = ["<0.2%","~3%","~40%","~93%","~99%"][s];__S(9,prob,[(typeof s==="undefined"?void 0:s)]);
-      return __R(10,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/4", i:"Approximate probability of septic arthritis "+prob+" — a high score warrants joint aspiration. Ref: Kocher, J Bone Joint Surg 1999." });
+      return __R(10,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/4", i:"Approximate probability of septic arthritis "+prob+": a high score warrants joint aspiration. Ref: Kocher, J Bone Joint Surg 1999." });
     };}},
 "orbit_bleed":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{age}","r":[],"i":["age"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{anaemia}","r":[],"i":["anaemia"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{bleed}","r":[],"i":["bleed"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{renal}","r":[],"i":["renal"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{antiplt}","r":[],"i":["antiplt"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.age))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.anaemia))){__P[4]=s;s+=2;__S(4,s,[__P[4]]);} if(__C(5,[],(v.bleed))){__P[6]=s;s+=2;__S(6,s,[__P[6]]);} if(__C(7,[],(v.renal))){__P[8]=s;s++;__S(8,s,[__P[8]]);} if(__C(9,[],(v.antiplt))){__P[10]=s;s++;__S(10,s,[__P[10]]);}
@@ -773,7 +783,7 @@ window.MEDCALC_HOW={
 "urr":{x:0,t:[{"k":"s","n":"u","e":"({pre} − {post}) ÷ {pre} × 100","r":[],"i":["pre","post"]},{"k":"r","n":null,"e":"[u]","r":["u"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.pre)||!ok(v.post)||v.pre<=0) return ERR;
       var u=r0((v.pre - v.post)/v.pre*100);__S(0,u,[]);
-      return __R(1,[(typeof u==="undefined"?void 0:u)],{ v:u, u:"%", i:(u>=65?"≥65% — generally adequate for thrice-weekly haemodialysis":"<65% — below the usual adequacy target")+". Kt/V is the preferred measure. Ref: NKF-KDOQI." });
+      return __R(1,[(typeof u==="undefined"?void 0:u)],{ v:u, u:"%", i:(u>=65?"≥65%: generally adequate for thrice-weekly haemodialysis":"<65%: below the usual adequacy target")+". Kt/V is the preferred measure. Ref: NKF-KDOQI." });
     };}},
 "cdai_ra":{x:0,t:[{"k":"s","n":"s","e":"max(0, {tjc}) + max(0, {sjc}) + {pga} + {ega}","r":[],"i":["tjc","sjc","pga","ega"]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.tjc)||!ok(v.sjc)||!ok(v.pga)||!ok(v.ega)) return ERR;
@@ -794,7 +804,7 @@ window.MEDCALC_HOW={
     };}},
 "improve_vte":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{prev}","r":[],"i":["prev"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{throm}","r":[],"i":["throm"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{paral}","r":[],"i":["paral"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{cancer}","r":[],"i":["cancer"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{immob}","r":[],"i":["immob"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{icu}","r":[],"i":["icu"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{age60}","r":[],"i":["age60"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.prev))){__P[2]=s;s+=3;__S(2,s,[__P[2]]);} if(__C(3,[],(v.throm))){__P[4]=s;s+=2;__S(4,s,[__P[4]]);} if(__C(5,[],(v.paral))){__P[6]=s;s+=2;__S(6,s,[__P[6]]);} if(__C(7,[],(v.cancer))){__P[8]=s;s+=2;__S(8,s,[__P[8]]);} if(__C(9,[],(v.immob))){__P[10]=s;s++;__S(10,s,[__P[10]]);} if(__C(11,[],(v.icu))){__P[12]=s;s++;__S(12,s,[__P[12]]);} if(__C(13,[],(v.age60))){__P[14]=s;s++;__S(14,s,[__P[14]]);}
-      var band = s<=1?"Low VTE risk — pharmacological prophylaxis often not warranted":s<=3?"Moderate risk — consider prophylaxis":"High risk — prophylaxis generally indicated (weigh bleeding risk)";__S(15,band,[(typeof s==="undefined"?void 0:s)]);
+      var band = s<=1?"Low VTE risk: pharmacological prophylaxis often not warranted":s<=3?"Moderate risk: consider prophylaxis":"High risk: prophylaxis generally indicated (weigh bleeding risk)";__S(15,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(16,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:band+". Ref: Spyropoulos, Chest 2011 (IMPROVE)." });
     };}},
 "eag":{x:0,t:[{"k":"s","n":"mg","e":"28.7 × {a1c} − 46.7","r":[],"i":["a1c"]},{"k":"s","n":"mmol","e":"1.59 × {a1c} − 2.59","r":[],"i":["a1c"]},{"k":"r","n":null,"e":"[mg]","r":["mg"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0,r1=H.r1;return function(v){
@@ -808,17 +818,17 @@ window.MEDCALC_HOW={
       if(!ok(v.retic)||!ok(v.hct)||v.hct<=0) return ERR;
       var mf = v.hct>=35?1.0 : v.hct>=25?1.5 : v.hct>=20?2.0 : 2.5;__S(0,mf,[]);
       var rpi = (v.retic*(v.hct/45))/mf;__S(1,rpi,[(typeof mf==="undefined"?void 0:mf)]);
-      var b = rpi>=3?"Adequate marrow response (e.g. haemolysis or blood loss)":rpi<2?"Inadequate response — suggests a hypoproliferative/marrow cause":"Borderline response";__S(2,b,[(typeof rpi==="undefined"?void 0:rpi)]);
+      var b = rpi>=3?"Adequate marrow response (e.g. haemolysis or blood loss)":rpi<2?"Inadequate response: suggests a hypoproliferative/marrow cause":"Borderline response";__S(2,b,[(typeof rpi==="undefined"?void 0:rpi)]);
       return __R(3,[(typeof rpi==="undefined"?void 0:rpi)],{ v:r1(rpi), u:"index", i:b+" (maturation factor "+mf+"). Ref: standard haematology." });
     };}},
-"isth_dic":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s"],"i":["plt"],"o":"+"},{"k":"s","n":"s","e":"[s] + {marker}","r":["s"],"i":["marker"],"o":"+"},{"k":"s","n":"s","e":null,"r":["s"],"i":["ptp"],"o":"+"},{"k":"s","n":"s","e":"[s] + (if {fib} < 1 then 1 else 0)","r":["s"],"i":["fib"],"o":"+"},{"k":"s","n":"b","e":"(if [s] ≥ 5 then “Compatible with overt DIC — repeat scoring daily” else “Not suggestive of overt DIC — repeat if clinical suspicion persists”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
+"isth_dic":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s"],"i":["plt"],"o":"+"},{"k":"s","n":"s","e":"[s] + {marker}","r":["s"],"i":["marker"],"o":"+"},{"k":"s","n":"s","e":null,"r":["s"],"i":["ptp"],"o":"+"},{"k":"s","n":"s","e":"[s] + (if {fib} < 1 then 1 else 0)","r":["s"],"i":["fib"],"o":"+"},{"k":"s","n":"b","e":"(if [s] ≥ 5 then “Compatible with overt DIC: repeat scoring daily” else “Not suggestive of overt DIC: repeat if clinical suspicion persists”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.plt)||!ok(v.ptp)||!ok(v.fib)) return ERR;
       var s=0;__S(0,s,[]);
       {__P[1]=s;s += v.plt>100?0 : v.plt>=50?1 : 2;__S(1,s,[__P[1]]);}
       {__P[2]=s;s += Number(v.marker);__S(2,s,[__P[2]]);}
       {__P[3]=s;s += v.ptp>6?2 : v.ptp>=3?1 : 0;__S(3,s,[__P[3]]);}
       {__P[4]=s;s += v.fib<1?1:0;__S(4,s,[__P[4]]);}
-      var b = s>=5?"Compatible with overt DIC — repeat scoring daily":"Not suggestive of overt DIC — repeat if clinical suspicion persists";__S(5,b,[(typeof s==="undefined"?void 0:s)]);
+      var b = s>=5?"Compatible with overt DIC: repeat scoring daily":"Not suggestive of overt DIC: repeat if clinical suspicion persists";__S(5,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(6,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Ref: Taylor, Thromb Haemost 2001 (ISTH)." });
     };}},
 "sdai":{x:0,t:[{"k":"s","n":"s","e":"{tjc} + {sjc} + {pga} + {ega} + {crp}","r":[],"i":["tjc","sjc","pga","ega","crp"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
@@ -848,7 +858,7 @@ window.MEDCALC_HOW={
 "duke_treadmill":{x:0,t:[{"k":"s","n":"dts","e":"{time} − 5 × {st} − 4 × {angina}","r":[],"i":["time","st","angina"]},{"k":"s","n":"b","e":null,"r":["dts"],"i":[]},{"k":"r","n":null,"e":"[dts]","r":["dts"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.time)||!ok(v.st)) return ERR;
       var dts = v.time - 5*v.st - 4*Number(v.angina);__S(0,dts,[]);
-      var b = dts>=5?"Low risk (excellent 5-year survival)":dts>=-10?"Moderate risk":"High risk (poor prognosis — consider angiography)";__S(1,b,[(typeof dts==="undefined"?void 0:dts)]);
+      var b = dts>=5?"Low risk (excellent 5-year survival)":dts>=-10?"Moderate risk":"High risk (poor prognosis: consider angiography)";__S(1,b,[(typeof dts==="undefined"?void 0:dts)]);
       return __R(2,[(typeof dts==="undefined"?void 0:dts)],{ v:r1(dts), u:"", i:b+". Ref: Mark, N Engl J Med 1991." });
     };}},
 "mayo_uc":{x:0,t:[{"k":"s","n":"s","e":"{stool} + {bleed} + {endo} + {pga}","r":[],"i":["stool","bleed","endo","pga"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -881,9 +891,9 @@ window.MEDCALC_HOW={
       var b=s>=9?"Definite ADR":s>=5?"Probable ADR":s>=1?"Possible ADR":"Doubtful ADR";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Ref: Naranjo, Clin Pharmacol Ther 1981." });
     };}},
-"glasgow_7point":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{size}","r":[],"i":["size"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{shape}","r":[],"i":["shape"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{colour}","r":[],"i":["colour"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{diam}","r":[],"i":["diam"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{inflam}","r":[],"i":["inflam"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ooze}","r":[],"i":["ooze"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sensory}","r":[],"i":["sensory"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":"(if [s] ≥ 3 then “Refer for specialist assessment (suspicious for melanoma)” else “Lower suspicion — assess clinically and safety-net”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"glasgow_7point":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{size}","r":[],"i":["size"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{shape}","r":[],"i":["shape"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{colour}","r":[],"i":["colour"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{diam}","r":[],"i":["diam"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{inflam}","r":[],"i":["inflam"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ooze}","r":[],"i":["ooze"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{sensory}","r":[],"i":["sensory"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":"(if [s] ≥ 3 then “Refer for specialist assessment (suspicious for melanoma)” else “Lower suspicion: assess clinically and safety-net”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.size))){__P[2]=s;s+=2;__S(2,s,[__P[2]]);} if(__C(3,[],(v.shape))){__P[4]=s;s+=2;__S(4,s,[__P[4]]);} if(__C(5,[],(v.colour))){__P[6]=s;s+=2;__S(6,s,[__P[6]]);} if(__C(7,[],(v.diam))){__P[8]=s;s++;__S(8,s,[__P[8]]);} if(__C(9,[],(v.inflam))){__P[10]=s;s++;__S(10,s,[__P[10]]);} if(__C(11,[],(v.ooze))){__P[12]=s;s++;__S(12,s,[__P[12]]);} if(__C(13,[],(v.sensory))){__P[14]=s;s++;__S(14,s,[__P[14]]);}
-      var b=s>=3?"Refer for specialist assessment (suspicious for melanoma)":"Lower suspicion — assess clinically and safety-net";__S(15,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=3?"Refer for specialist assessment (suspicious for melanoma)":"Lower suspicion: assess clinically and safety-net";__S(15,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(16,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Any major feature warrants concern. Ref: MacKie (Glasgow 7-point)." });
     };}},
 "dlqi":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -894,7 +904,7 @@ window.MEDCALC_HOW={
     };}},
 "bpp":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{breath}","r":[],"i":["breath"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{move}","r":[],"i":["move"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{tone}","r":[],"i":["tone"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{fluid}","r":[],"i":["fluid"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{nst}","r":[],"i":["nst"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.breath))){__P[2]=s;s+=2;__S(2,s,[__P[2]]);} if(__C(3,[],(v.move))){__P[4]=s;s+=2;__S(4,s,[__P[4]]);} if(__C(5,[],(v.tone))){__P[6]=s;s+=2;__S(6,s,[__P[6]]);} if(__C(7,[],(v.fluid))){__P[8]=s;s+=2;__S(8,s,[__P[8]]);} if(__C(9,[],(v.nst))){__P[10]=s;s+=2;__S(10,s,[__P[10]]);}
-      var b=s>=8?"Normal (low risk of fetal asphyxia)":s===6?"Equivocal — repeat / further assessment":"Abnormal — consider delivery per obstetric judgement";__S(11,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=8?"Normal (low risk of fetal asphyxia)":s===6?"Equivocal: repeat / further assessment":"Abnormal: consider delivery per obstetric judgement";__S(11,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(12,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:b+". Ref: Manning, Am J Obstet Gynecol 1980." });
     };}},
 "calvert":{x:0,t:[{"k":"s","n":"g","e":"{gfr}","r":[],"i":["gfr"]},{"k":"s","n":"note","e":"“”","r":[],"i":[]},{"k":"c","n":null,"e":"[g] > 125","r":["g"],"i":[]},{"k":"s","n":"g","e":"125","r":[],"i":[]},{"k":"s","n":"note","e":"“ (GFR capped at 125 mL/min to avoid overdosing)”","r":[],"i":[]},{"k":"s","n":"dose","e":"{auc} × ([g] + 25)","r":["g"],"i":["auc"]},{"k":"r","n":null,"e":"[dose]","r":["dose"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
@@ -906,7 +916,7 @@ window.MEDCALC_HOW={
     };}},
 "mirels":{x:0,t:[{"k":"s","n":"s","e":"{site} + {pain} + {lesion} + {size}","r":[],"i":["site","pain","lesion","size"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.site)+Number(v.pain)+Number(v.lesion)+Number(v.size);__S(0,s,[]);
-      var b=s>=9?"Impending fracture — prophylactic fixation generally recommended":s===8?"Borderline — consider fixation":"Lower risk — radiotherapy/observation may be appropriate";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=9?"Impending fracture: prophylactic fixation generally recommended":s===8?"Borderline: consider fixation":"Lower risk: radiotherapy/observation may be appropriate";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Ref: Mirels, Clin Orthop Relat Res 1989." });
     };}},
 "nccn_ipi":{x:0,t:[{"k":"s","n":"s","e":"{age} + {ldh} + {stage} + {extra} + {ecog}","r":[],"i":["age","ldh","stage","extra","ecog"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -935,7 +945,7 @@ window.MEDCALC_HOW={
       if(!ok(v.psa1)||!ok(v.psa2)||!ok(v.months)||v.psa1<=0||v.psa2<=0||v.months<=0) return ERR;
       if(__C(0,[],(v.psa2<=v.psa1))) return __R(1,[],{ v:"—", u:"", i:"PSA is not rising between these two values, so a doubling time cannot be computed. Use serial values with PSA2 > PSA1." });
       var dt=Math.log(2)*v.months/Math.log(v.psa2/v.psa1);__S(2,dt,[]);
-      var b=dt<3?"Rapid rise (< 3 months) — associated with higher risk":dt<12?"Intermediate":"Slower rise";__S(3,b,[(typeof dt==="undefined"?void 0:dt)]);
+      var b=dt<3?"Rapid rise (< 3 months): associated with higher risk":dt<12?"Intermediate":"Slower rise";__S(3,b,[(typeof dt==="undefined"?void 0:dt)]);
       return __R(4,[(typeof dt==="undefined"?void 0:dt)],{ v:Math.round(dt*10)/10, u:"months", i:b+". PSADT = ln(2) × interval ÷ ln(PSA2/PSA1). Two points only; more measurements improve accuracy. Ref: standard PSA kinetics (Pound, JAMA 1999)." });
     };}},
 "bed_eqd2":{x:0,t:[{"k":"s","n":"D","e":"{n} × {d}","r":[],"i":["n","d"]},{"k":"s","n":"bed","e":"[D] × (1 + {d} ÷ {ab})","r":["D"],"i":["d","ab"]},{"k":"s","n":"eqd2","e":"[bed] ÷ (1 + 2 ÷ {ab})","r":["bed"],"i":["ab"]},{"k":"r","n":null,"e":"[eqd2] × 100 ÷ 100","r":["eqd2"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -1004,8 +1014,8 @@ window.MEDCALC_HOW={
 "epds":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s","i"],"i":[],"o":"+"},{"k":"s","n":"self","e":"{q10} > 0","r":[],"i":["q10"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); for(var i=1;i<=10;i++) {__P[1]=s;s+=Number(v["q"+i]);__S(1,s,[__P[1],(typeof i==="undefined"?void 0:i)]);}
       var self=Number(v.q10)>0;__S(2,self,[]);
-      var b=s>=13?"Probable depression — further assessment indicated":s>=10?"Possible depression — consider follow-up":"Lower likelihood of depression";__S(3,b,[(typeof s==="undefined"?void 0:s)]);
-      return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/30", i:b+(self?". POSITIVE self-harm item — assess safety urgently":"")+". Ref: Cox, Br J Psychiatry 1987." });
+      var b=s>=13?"Probable depression: further assessment indicated":s>=10?"Possible depression: consider follow-up":"Lower likelihood of depression";__S(3,b,[(typeof s==="undefined"?void 0:s)]);
+      return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/30", i:b+(self?". POSITIVE self-harm item: assess safety urgently":"")+". Ref: Cox, Br J Psychiatry 1987." });
     };}},
 "gds15":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); ["ga","gb","gc","gd","ge","gf","gg","gh","gi","gj","gk","gl","gm","gn","go"].forEach(function(k){ if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))) {__P[2]=s;s++;__S(2,s,[__P[2]]);} });
@@ -1030,18 +1040,18 @@ window.MEDCALC_HOW={
     };}},
 "rass":{x:0,t:[{"k":"s","n":"r","e":"{rass}","r":[],"i":["rass"]},{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":"(if [r] > 0 then “+” else “”) + [r]","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var r=Number(v.rass);__S(0,r,[]);
-      var m={"4":"Combative — immediate danger to staff","3":"Very agitated","2":"Agitated","1":"Restless","0":"Alert and calm","-1":"Drowsy","-2":"Light sedation","-3":"Moderate sedation","-4":"Deep sedation","-5":"Unarousable"};__S(1,m,[]);
+      var m={"4":"Combative: immediate danger to staff","3":"Very agitated","2":"Agitated","1":"Restless","0":"Alert and calm","-1":"Drowsy","-2":"Light sedation","-3":"Moderate sedation","-4":"Deep sedation","-5":"Unarousable"};__S(1,m,[]);
       return __R(2,[(typeof r==="undefined"?void 0:r)],{ v:(r>0?"+":"")+r, u:"", i:m[String(r)]+". Target is usually 0 to −2 unless deep sedation indicated. Ref: Sessler, AJRCCM 2002." });
     };}},
-"camicu":{x:0,t:[{"k":"c","n":null,"e":"{rass} = 1","r":[],"i":["rass"],"g":1},{"k":"r","n":null,"e":"“UTA”","r":[],"i":[]},{"k":"s","n":"f1","e":"{f1}","r":[],"i":["f1"]},{"k":"s","n":"f2","e":"{f2}","r":[],"i":["f2"]},{"k":"s","n":"f3","e":"{f3}","r":[],"i":["f3"]},{"k":"s","n":"f4","e":"{f4}","r":[],"i":["f4"]},{"k":"s","n":"pos","e":"[f1] and [f2] and ([f3] or [f4])","r":["f1","f2","f3","f4"],"i":[]},{"k":"c","n":null,"e":"[pos]","r":["pos"],"i":[]},{"k":"s","n":"why","e":"“CAM-ICU POSITIVE — delirium present. Look for a cause (sepsis, hypoxia, pain, drugs, withdrawal, retention), review deliriogenic medication, and use non-pharmacological measures first.”","r":[],"i":[]},{"k":"c","n":null,"e":"not [f1]","r":["f1"],"i":[]},{"k":"s","n":"why","e":"“Negative: Feature 1 absent, so the assessment stops there — without an acute change or a fluctuating course CAM-ICU cannot be positive.”","r":[],"i":[]},{"k":"c","n":null,"e":"not [f2]","r":["f2"],"i":[]},{"k":"s","n":"why","e":"“Negative: Feature 1 present but Feature 2 (inattention) absent. Inattention is the cardinal feature and is required.”","r":[],"i":[]},{"k":"s","n":"why","e":"“Negative: Features 1 and 2 present but neither Feature 3 nor Feature 4. Re-assess if the picture changes.”","r":[],"i":[]},{"k":"r","n":null,"e":"(if [pos] then “Positive” else “Negative”)","r":["pos"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"camicu":{x:0,t:[{"k":"c","n":null,"e":"{rass} = 1","r":[],"i":["rass"],"g":1},{"k":"r","n":null,"e":"“UTA”","r":[],"i":[]},{"k":"s","n":"f1","e":"{f1}","r":[],"i":["f1"]},{"k":"s","n":"f2","e":"{f2}","r":[],"i":["f2"]},{"k":"s","n":"f3","e":"{f3}","r":[],"i":["f3"]},{"k":"s","n":"f4","e":"{f4}","r":[],"i":["f4"]},{"k":"s","n":"pos","e":"[f1] and [f2] and ([f3] or [f4])","r":["f1","f2","f3","f4"],"i":[]},{"k":"c","n":null,"e":"[pos]","r":["pos"],"i":[]},{"k":"s","n":"why","e":"“CAM-ICU POSITIVE: delirium present. Look for a cause (sepsis, hypoxia, pain, drugs, withdrawal, retention), review deliriogenic medication, and use non-pharmacological measures first.”","r":[],"i":[]},{"k":"c","n":null,"e":"not [f1]","r":["f1"],"i":[]},{"k":"s","n":"why","e":"“Negative: Feature 1 absent, so the assessment stops there; without an acute change or a fluctuating course CAM-ICU cannot be positive.”","r":[],"i":[]},{"k":"c","n":null,"e":"not [f2]","r":["f2"],"i":[]},{"k":"s","n":"why","e":"“Negative: Feature 1 present but Feature 2 (inattention) absent. Inattention is the cardinal feature and is required.”","r":[],"i":[]},{"k":"s","n":"why","e":"“Negative: Features 1 and 2 present but neither Feature 3 nor Feature 4. Re-assess if the picture changes.”","r":[],"i":[]},{"k":"r","n":null,"e":"(if [pos] then “Positive” else “Negative”)","r":["pos"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       if (__C(0,[],(Number(v.rass) === 1))) {
-        return __R(1,[],{ v:"UTA", u:"", i:"Unable to assess: at RASS −4 or −5 the patient cannot be assessed. This is NOT a negative result — stop and reassess when sedation lightens. Ref: Ely, JAMA 2001; SCCM PADIS 2018." });
+        return __R(1,[],{ v:"UTA", u:"", i:"Unable to assess: at RASS −4 or −5 the patient cannot be assessed. This is NOT a negative result: stop and reassess when sedation lightens. Ref: Ely, JAMA 2001; SCCM PADIS 2018." });
       }
       var f1=!!v.f1, f2=!!v.f2, f3=!!v.f3, f4=!!v.f4;__S(2,f1,[]);__S(3,f2,[]);__S(4,f3,[]);__S(5,f4,[]);
       var pos = f1 && f2 && (f3 || f4);__S(6,pos,[(typeof f1==="undefined"?void 0:f1),(typeof f2==="undefined"?void 0:f2),(typeof f3==="undefined"?void 0:f3),(typeof f4==="undefined"?void 0:f4)]);
       var why;
-      if (__C(7,[(typeof pos==="undefined"?void 0:pos)],(pos))) {why = "CAM-ICU POSITIVE — delirium present. Look for a cause (sepsis, hypoxia, pain, drugs, withdrawal, retention), review deliriogenic medication, and use non-pharmacological measures first.";__S(8,why,[]);}
-      else if (__C(9,[(typeof f1==="undefined"?void 0:f1)],(!f1))) {why = "Negative: Feature 1 absent, so the assessment stops there — without an acute change or a fluctuating course CAM-ICU cannot be positive.";__S(10,why,[]);}
+      if (__C(7,[(typeof pos==="undefined"?void 0:pos)],(pos))) {why = "CAM-ICU POSITIVE: delirium present. Look for a cause (sepsis, hypoxia, pain, drugs, withdrawal, retention), review deliriogenic medication, and use non-pharmacological measures first.";__S(8,why,[]);}
+      else if (__C(9,[(typeof f1==="undefined"?void 0:f1)],(!f1))) {why = "Negative: Feature 1 absent, so the assessment stops there; without an acute change or a fluctuating course CAM-ICU cannot be positive.";__S(10,why,[]);}
       else if (__C(11,[(typeof f2==="undefined"?void 0:f2)],(!f2))) {why = "Negative: Feature 1 present but Feature 2 (inattention) absent. Inattention is the cardinal feature and is required.";__S(12,why,[]);}
       else {why = "Negative: Features 1 and 2 present but neither Feature 3 nor Feature 4. Re-assess if the picture changes.";__S(13,why,[]);}
       return __R(14,[(typeof pos==="undefined"?void 0:pos)],{ v: pos ? "Positive" : "Negative", u:"",
@@ -1049,17 +1059,17 @@ window.MEDCALC_HOW={
     };}},
 "downes":{x:0,t:[{"k":"s","n":"s","e":"{rr} + {cyan} + {air} + {grunt} + {retr}","r":[],"i":["rr","cyan","air","grunt","retr"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.rr)+Number(v.cyan)+Number(v.air)+Number(v.grunt)+Number(v.retr);__S(0,s,[]);
-      var b=s===0?"No respiratory distress":s<4?"Mild respiratory distress":s<=6?"Moderate distress — monitor closely":"Impending respiratory failure — urgent support";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s===0?"No respiratory distress":s<4?"Mild respiratory distress":s<=6?"Moderate distress: monitor closely":"Impending respiratory failure: urgent support";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:b+". Ref: Downes, Clin Pediatr 1970." });
     };}},
 "pas":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{cough}","r":[],"i":["cough"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{rlq}","r":[],"i":["rlq"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{anorexia}","r":[],"i":["anorexia"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{fever}","r":[],"i":["fever"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{nausea}","r":[],"i":["nausea"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{migration}","r":[],"i":["migration"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{leuko}","r":[],"i":["leuko"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{neutro}","r":[],"i":["neutro"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.cough))){__P[2]=s;s+=2;__S(2,s,[__P[2]]);} if(__C(3,[],(v.rlq))){__P[4]=s;s+=2;__S(4,s,[__P[4]]);} if(__C(5,[],(v.anorexia))){__P[6]=s;s++;__S(6,s,[__P[6]]);} if(__C(7,[],(v.fever))){__P[8]=s;s++;__S(8,s,[__P[8]]);} if(__C(9,[],(v.nausea))){__P[10]=s;s++;__S(10,s,[__P[10]]);} if(__C(11,[],(v.migration))){__P[12]=s;s++;__S(12,s,[__P[12]]);} if(__C(13,[],(v.leuko))){__P[14]=s;s++;__S(14,s,[__P[14]]);} if(__C(15,[],(v.neutro))){__P[16]=s;s++;__S(16,s,[__P[16]]);}
-      var b=s<=3?"Low probability — appendicitis unlikely":s<=6?"Indeterminate — observe / consider imaging":"High probability — surgical assessment";__S(17,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<=3?"Low probability: appendicitis unlikely":s<=6?"Indeterminate: observe / consider imaging":"High probability: surgical assessment";__S(17,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(18,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:b+". Ref: Samuel, J Pediatr Surg 2002." });
     };}},
 "pittsburgh_knee":{x:0,t:[{"k":"s","n":"xr","e":"{mech} and ({young} or {old} or {walk})","r":[],"i":["mech","young","old","walk"]},{"k":"r","n":null,"e":"(if [xr] then “X-ray indicated” else “X-ray not indicated”)","r":["xr"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var xr = v.mech && (v.young || v.old || v.walk);__S(0,xr,[]);
-      return __R(1,[(typeof xr==="undefined"?void 0:xr)],{ v: xr?"X-ray indicated":"X-ray not indicated", u:"", i:(xr?"Meets Pittsburgh criteria — radiograph the knee":"Does not meet criteria — imaging can usually be deferred")+". Requires a fall/blunt-trauma mechanism. Ref: Seaberg, Ann Emerg Med 1998." });
+      return __R(1,[(typeof xr==="undefined"?void 0:xr)],{ v: xr?"X-ray indicated":"X-ray not indicated", u:"", i:(xr?"Meets Pittsburgh criteria: radiograph the knee":"Does not meet criteria: imaging can usually be deferred")+". Requires a fall/blunt-trauma mechanism. Ref: Seaberg, Ann Emerg Med 1998." });
     };}},
 "fai":{x:0,t:[{"k":"s","n":"fai","e":"{testo} ÷ {shbg} × 100","r":[],"i":["testo","shbg"]},{"k":"r","n":null,"e":"[fai]","r":["fai"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.testo)||!ok(v.shbg)||v.shbg<=0) return ERR;
@@ -1072,15 +1082,15 @@ window.MEDCALC_HOW={
       if(!isFinite(d)||d===0) return ERR;
       var q=1/d, qr=Math.round(q*1000)/1000;__S(1,q,[(typeof d==="undefined"?void 0:d)]);__S(2,qr,[(typeof q==="undefined"?void 0:q)]);
       var b=q>=0.37?"Within the insulin-sensitive range":q>=0.33?"Reduced insulin sensitivity":"Marked insulin resistance";__S(3,b,[(typeof q==="undefined"?void 0:q)]);
-      return __R(4,[(typeof qr==="undefined"?void 0:qr)],{ v:qr, u:"", i:b+" (glucose mg/dL; higher = more sensitive). No universal cut-off — healthy mean ≈0.38, obese ≈0.33, type-2 diabetes ≈0.30; interpret against local reference. Ref: Katz, J Clin Endocrinol Metab 2000." });
+      return __R(4,[(typeof qr==="undefined"?void 0:qr)],{ v:qr, u:"", i:b+" (glucose mg/dL; higher = more sensitive). No universal cut-off: healthy mean ≈0.38, obese ≈0.33, type-2 diabetes ≈0.30; interpret against local reference. Ref: Katz, J Clin Endocrinol Metab 2000." });
     };}},
-"basdai":{x:0,t:[{"k":"s","n":"b","e":"(if {score} ≥ 4 then “Active disease — consider treatment escalation” else “Lower disease activity”)","r":[],"i":["score"]},{"k":"r","n":null,"e":"{score}","r":[],"i":["score"]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"basdai":{x:0,t:[{"k":"s","n":"b","e":"(if {score} ≥ 4 then “Active disease: consider treatment escalation” else “Lower disease activity”)","r":[],"i":["score"]},{"k":"r","n":null,"e":"{score}","r":[],"i":["score"]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.score)||v.score<0||v.score>10) return ERR;
-      var b=v.score>=4?"Active disease — consider treatment escalation":"Lower disease activity";__S(0,b,[]);
+      var b=v.score>=4?"Active disease: consider treatment escalation":"Lower disease activity";__S(0,b,[]);
       return __R(1,[],{ v:r1(v.score), u:"/10", i:b+" (≥4 indicates active disease). Ref: Garrett, J Rheumatol 1994 (BASDAI)." });
     };}},
 "forrest":{x:0,t:[{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":null,"r":[],"i":["cls"]}],f:function(H,__S,__C,__R,__P){return function(v){
-      var m={ia:"High rebleed risk — endoscopic haemostasis indicated",ib:"High rebleed risk — endoscopic haemostasis indicated",iia:"High rebleed risk — endoscopic haemostasis indicated",iib:"Intermediate risk — consider clot removal and treatment",iic:"Low rebleed risk",iii:"Low rebleed risk"};__S(0,m,[]);
+      var m={ia:"High rebleed risk: endoscopic haemostasis indicated",ib:"High rebleed risk: endoscopic haemostasis indicated",iia:"High rebleed risk: endoscopic haemostasis indicated",iib:"Intermediate risk: consider clot removal and treatment",iic:"Low rebleed risk",iii:"Low rebleed risk"};__S(0,m,[]);
       return __R(1,[],{ v:"Forrest "+v.cls.toUpperCase(), u:"", i:m[v.cls]+". Ref: Forrest, Lancet 1974." });
     };}},
 "gap_ipf":{x:0,t:[{"k":"s","n":"s","e":"{sex}","r":[],"i":["sex"]},{"k":"s","n":"s","e":null,"r":["s"],"i":["age"],"o":"+"},{"k":"s","n":"s","e":null,"r":["s"],"i":["fvc"],"o":"+"},{"k":"s","n":"s","e":null,"r":["s"],"i":["nodlco","dlco"],"o":"+"},{"k":"s","n":"stage","e":null,"r":["s"],"i":[]},{"k":"s","n":"b","e":null,"r":["stage"],"i":[]},{"k":"r","n":null,"e":"“Stage ” + [stage] + “ (” + [s] + “ pts)”","r":["stage","s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -1091,7 +1101,7 @@ window.MEDCALC_HOW={
       {__P[2]=s;s += v.fvc>75?0 : v.fvc>=50?1 : 2;__S(2,s,[__P[2]]);}
       {__P[3]=s;s += v.nodlco?3 : (v.dlco>55?0 : v.dlco>=36?1 : 2);__S(3,s,[__P[3]]);}
       var stage=s<=3?"I":s<=5?"II":"III";__S(4,stage,[(typeof s==="undefined"?void 0:s)]);
-      var b=stage==="I"?"Stage I — lowest mortality":stage==="II"?"Stage II — intermediate mortality":"Stage III — highest mortality";__S(5,b,[(typeof stage==="undefined"?void 0:stage)]);
+      var b=stage==="I"?"Stage I: lowest mortality":stage==="II"?"Stage II: intermediate mortality":"Stage III: highest mortality";__S(5,b,[(typeof stage==="undefined"?void 0:stage)]);
       return __R(6,[(typeof stage==="undefined"?void 0:stage),(typeof s==="undefined"?void 0:s)],{ v:"Stage "+stage+" ("+s+" pts)", u:"", i:b+". Ref: Ley, Ann Intern Med 2012 (GAP)." });
     };}},
 "canadian_syncope":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{vaso}","r":[],"i":["vaso"]},{"k":"s","n":"s","e":"[s] − 1","r":["s"],"i":[],"o":"-"},{"k":"c","n":null,"e":"{heart}","r":[],"i":["heart"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{bp}","r":[],"i":["bp"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{trop}","r":[],"i":["trop"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{axis}","r":[],"i":["axis"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{qrs}","r":[],"i":["qrs"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{qtc}","r":[],"i":["qtc"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"s","n":"s","e":"[s] + {dx}","r":["s"],"i":["dx"],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1103,26 +1113,26 @@ window.MEDCALC_HOW={
       if(!ok(v.bili)||!ok(v.alb)||v.bili<=0||v.alb<=0) return ERR;
       var score=(Math.log10(v.bili)*0.66)+(v.alb*-0.085);__S(0,score,[]);
       var grade=score<=-2.60?"1":score<=-1.39?"2":"3";__S(1,grade,[(typeof score==="undefined"?void 0:score)]);
-      var b=grade==="1"?"Grade 1 — best liver function / prognosis":grade==="2"?"Grade 2 — intermediate":"Grade 3 — worst liver function / prognosis";__S(2,b,[(typeof grade==="undefined"?void 0:grade)]);
+      var b=grade==="1"?"Grade 1: best liver function / prognosis":grade==="2"?"Grade 2: intermediate":"Grade 3: worst liver function / prognosis";__S(2,b,[(typeof grade==="undefined"?void 0:grade)]);
       return __R(3,[(typeof grade==="undefined"?void 0:grade)],{ v:"Grade "+grade, u:"", i:b+" (bilirubin µmol/L, albumin g/L). Ref: Johnson, J Clin Oncol 2015 (ALBI)." });
     };}},
 "khorana":{x:0,t:[{"k":"s","n":"s","e":"{site}","r":[],"i":["site"]},{"k":"c","n":null,"e":"{plt}","r":[],"i":["plt"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{hb}","r":[],"i":["hb"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{wbc}","r":[],"i":["wbc"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{bmi}","r":[],"i":["bmi"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.site);__S(0,s,[]); if(__C(1,[],(v.plt))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.hb))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.wbc))){__P[6]=s;s++;__S(6,s,[__P[6]]);} if(__C(7,[],(v.bmi))){__P[8]=s;s++;__S(8,s,[__P[8]]);}
-      var b=s===0?"Low VTE risk":s<=2?"Intermediate VTE risk":"High VTE risk — consider thromboprophylaxis";__S(9,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s===0?"Low VTE risk":s<=2?"Intermediate VTE risk":"High VTE risk: consider thromboprophylaxis";__S(9,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(10,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Ref: Khorana, Blood 2008." });
     };}},
 "must":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s"],"i":["bmi"],"o":"+"},{"k":"s","n":"s","e":"[s] + {loss}","r":["s"],"i":["loss"],"o":"+"},{"k":"c","n":null,"e":"{acute}","r":[],"i":["acute"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.bmi)) return ERR;
       var s=0;__S(0,s,[]); {__P[1]=s;s += v.bmi>20?0 : v.bmi>=18.5?1 : 2;__S(1,s,[__P[1]]);} {__P[2]=s;s+=Number(v.loss);__S(2,s,[__P[2]]);} if(__C(3,[],(v.acute))){__P[4]=s;s+=2;__S(4,s,[__P[4]]);}
-      var b=s===0?"Low malnutrition risk — routine care":s===1?"Medium risk — observe and document intake":"High risk — treat / refer to dietitian";__S(5,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s===0?"Low malnutrition risk: routine care":s===1?"Medium risk: observe and document intake":"High risk: treat / refer to dietitian";__S(5,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(6,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Ref: BAPEN (MUST)." });
     };}},
 "nyha":{x:0,t:[{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":null,"r":[],"i":["cls"]}],f:function(H,__S,__C,__R,__P){return function(v){
-      var m={1:"Class I — no limitation of physical activity",2:"Class II — slight limitation; comfortable at rest",3:"Class III — marked limitation; comfortable only at rest",4:"Class IV — symptoms at rest, worsened by any activity"};__S(0,m,[]);
+      var m={1:"Class I: no limitation of physical activity",2:"Class II: slight limitation; comfortable at rest",3:"Class III: marked limitation; comfortable only at rest",4:"Class IV: symptoms at rest, worsened by any activity"};__S(0,m,[]);
       return __R(1,[],{ v:"Class "+["","I","II","III","IV"][Number(v.cls)], u:"", i:m[Number(v.cls)]+". Ref: New York Heart Association." });
     };}},
 "hoehn_yahr":{x:0,t:[{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":"“Stage ” + {stage}","r":[],"i":["stage"]}],f:function(H,__S,__C,__R,__P){return function(v){
-      var m={1:"Unilateral disease — minimal functional impairment",2:"Bilateral disease without balance impairment",3:"Bilateral disease with postural instability; remains independent",4:"Severe disability but still able to walk or stand unassisted",5:"Wheelchair-bound or bedridden without assistance"};__S(0,m,[]);
+      var m={1:"Unilateral disease: minimal functional impairment",2:"Bilateral disease without balance impairment",3:"Bilateral disease with postural instability; remains independent",4:"Severe disability but still able to walk or stand unassisted",5:"Wheelchair-bound or bedridden without assistance"};__S(0,m,[]);
       return __R(1,[],{ v:"Stage "+v.stage, u:"", i:m[Number(v.stage)]+". Ref: Hoehn & Yahr, Neurology 1967." });
     };}},
 "epworth":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s","i"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1146,7 +1156,7 @@ window.MEDCALC_HOW={
     };}},
 "milan":{x:0,t:[{"k":"s","n":"within","e":"({single} or {multi}) and {novasc} and {noextra}","r":[],"i":["single","multi","novasc","noextra"]},{"k":"r","n":null,"e":"(if [within] then “Within Milan criteria” else “Outside Milan criteria”)","r":["within"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var within=(v.single||v.multi)&&v.novasc&&v.noextra;__S(0,within,[]);
-      return __R(1,[(typeof within==="undefined"?void 0:within)],{ v: within?"Within Milan criteria":"Outside Milan criteria", u:"", i:(within?"Generally eligible for liver transplantation on tumour burden":"Exceeds Milan tumour burden — standard criteria not met (consider extended criteria)")+". Ref: Mazzaferro, N Engl J Med 1996." });
+      return __R(1,[(typeof within==="undefined"?void 0:within)],{ v: within?"Within Milan criteria":"Outside Milan criteria", u:"", i:(within?"Generally eligible for liver transplantation on tumour burden":"Exceeds Milan tumour burden: standard criteria not met (consider extended criteria)")+". Ref: Mazzaferro, N Engl J Med 1996." });
     };}},
 "findrisc":{x:0,t:[{"k":"s","n":"s","e":"{age} + {bmi} + {waist} + {active} + {veg} + {bpmed} + {gluc} + {fhx}","r":[],"i":["age","bmi","waist","active","veg","bpmed","gluc","fhx"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.age)+Number(v.bmi)+Number(v.waist)+Number(v.active)+Number(v.veg)+Number(v.bpmed)+Number(v.gluc)+Number(v.fhx);__S(0,s,[]);
@@ -1165,7 +1175,7 @@ window.MEDCALC_HOW={
     };}},
 "plasmic":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); ["plt","hemol","nocancer","notransplant","mcv","inr","cr"].forEach(function(k){ if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=s;s++;__S(2,s,[__P[2]]);} });
-      var b=s<=4?"Low probability of severe ADAMTS13 deficiency":s===5?"Intermediate probability":"High probability — consider urgent plasma exchange and ADAMTS13 testing";__S(3,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<=4?"Low probability of severe ADAMTS13 deficiency":s===5?"Intermediate probability":"High probability: consider urgent plasma exchange and ADAMTS13 testing";__S(3,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/7", i:b+". Ref: Bendapudi, Lancet Haematol 2017 (PLASMIC)." });
     };}},
 "cfs":{x:0,t:[{"k":"s","n":"n","e":"{level}","r":[],"i":["level"]},{"k":"s","n":"b","e":null,"r":["n"],"i":[]},{"k":"r","n":null,"e":"[n]","r":["n"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -1219,7 +1229,7 @@ window.MEDCALC_HOW={
         || (v.ocular && (v.agit||v.diaph))
         || (v.tremor && v.hyperref)
         || (v.hypertonia && v.hyperthermia && (v.ocular||v.induce));__S(0,pos,[]);
-      return __R(1,[(typeof pos==="undefined"?void 0:pos)],{ v: pos?"Meets serotonin toxicity criteria":"Does not meet criteria", u:"", i:(pos?"Consistent with serotonin toxicity in the context of a serotonergic agent — stop the agent and treat supportively":"Hunter criteria not met; reassess if the picture evolves")+". Ref: Dunkley, QJM 2003 (Hunter)." });
+      return __R(1,[(typeof pos==="undefined"?void 0:pos)],{ v: pos?"Meets serotonin toxicity criteria":"Does not meet criteria", u:"", i:(pos?"Consistent with serotonin toxicity in the context of a serotonergic agent: stop the agent and treat supportively":"Hunter criteria not met; reassess if the picture evolves")+". Ref: Dunkley, QJM 2003 (Hunter)." });
     };}},
 "ganzoni":{x:0,t:[{"k":"s","n":"d","e":"{wt} × ({target} − {hb}) × 2.4 + {stores}","r":[],"i":["wt","target","hb","stores"]},{"k":"r","n":null,"e":"[d]","r":["d"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.wt)||!ok(v.hb)||!ok(v.target)||!ok(v.stores)||v.wt<=0||v.stores<0) return ERR;
@@ -1227,10 +1237,10 @@ window.MEDCALC_HOW={
       var d=v.wt*(v.target-v.hb)*2.4+v.stores;__S(0,d,[]);
       return __R(1,[(typeof d==="undefined"?void 0:d)],{ v:r0(d), u:"mg", i:"Total iron deficit (Ganzoni). Adult iron stores typically ~500 mg. Verify against the chosen iron product. Ref: Ganzoni 1970." });
     };}},
-"fepo4":{x:0,t:[{"k":"s","n":"fe","e":"{upo4} × {pcr} ÷ ({ppo4} × {ucr}) × 100","r":[],"i":["upo4","pcr","ppo4","ucr"]},{"k":"s","n":"b","e":"(if [fe] > 20 then “Elevated — suggests renal phosphate wasting” else “Lower — suggests appropriate renal conservation”)","r":["fe"],"i":[]},{"k":"r","n":null,"e":"[fe]","r":["fe"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"fepo4":{x:0,t:[{"k":"s","n":"fe","e":"{upo4} × {pcr} ÷ ({ppo4} × {ucr}) × 100","r":[],"i":["upo4","pcr","ppo4","ucr"]},{"k":"s","n":"b","e":"(if [fe] > 20 then “Elevated: suggests renal phosphate wasting” else “Lower: suggests appropriate renal conservation”)","r":["fe"],"i":[]},{"k":"r","n":null,"e":"[fe]","r":["fe"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.upo4)||!ok(v.pcr)||!ok(v.ppo4)||!ok(v.ucr)||v.ppo4<=0||v.ucr<=0) return ERR;
       var fe=(v.upo4*v.pcr)/(v.ppo4*v.ucr)*100;__S(0,fe,[]);
-      var b=fe>20?"Elevated — suggests renal phosphate wasting":"Lower — suggests appropriate renal conservation";__S(1,b,[(typeof fe==="undefined"?void 0:fe)]);
+      var b=fe>20?"Elevated: suggests renal phosphate wasting":"Lower: suggests appropriate renal conservation";__S(1,b,[(typeof fe==="undefined"?void 0:fe)]);
       return __R(2,[(typeof fe==="undefined"?void 0:fe)],{ v:r1(fe), u:"%", i:b+" (enter both creatinines in the same unit). Ref: standard nephrology." });
     };}},
 "gcs_p":{x:0,t:[{"k":"s","n":"s","e":"{gcs} − {pupils}","r":[],"i":["gcs","pupils"]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -1247,7 +1257,7 @@ window.MEDCALC_HOW={
     };}},
 "add_rs":{x:0,t:[{"k":"s","n":"s","e":"(if {predispose} then 1 else 0) + (if {pain} then 1 else 0) + (if {exam} then 1 else 0)","r":[],"i":["predispose","pain","exam"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(v.predispose?1:0)+(v.pain?1:0)+(v.exam?1:0);__S(0,s,[]);
-      var b=s===0?"Low risk — consider D-dimer / alternative diagnoses":s===1?"Intermediate risk — D-dimer or imaging per pathway":"High risk — proceed to definitive aortic imaging";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s===0?"Low risk: consider D-dimer / alternative diagnoses":s===1?"Intermediate risk: D-dimer or imaging per pathway":"High risk: proceed to definitive aortic imaging";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/3", i:b+". Ref: Rogers, Circulation 2011 (ADD-RS)." });
     };}},
 "hat":{x:0,t:[{"k":"s","n":"s","e":"{nihss} + (if {glu} then 1 else 0) + {ct}","r":[],"i":["nihss","glu","ct"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1255,16 +1265,16 @@ window.MEDCALC_HOW={
       var b=s<=1?"Lower risk of symptomatic haemorrhage":s<=2?"Intermediate risk":"High risk of symptomatic haemorrhage";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/5", i:b+". Ref: Lou, Neurology 2008 (HAT)." });
     };}},
-"feua":{x:0,t:[{"k":"s","n":"fe","e":"{uua} × {pcr} ÷ ({pua} × {ucr}) × 100","r":[],"i":["uua","pcr","pua","ucr"]},{"k":"s","n":"b","e":"(if [fe] > 11 then “Elevated — seen in SIADH and renal urate wasting” else “Normal or low fractional excretion”)","r":["fe"],"i":[]},{"k":"r","n":null,"e":"[fe]","r":["fe"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"feua":{x:0,t:[{"k":"s","n":"fe","e":"{uua} × {pcr} ÷ ({pua} × {ucr}) × 100","r":[],"i":["uua","pcr","pua","ucr"]},{"k":"s","n":"b","e":"(if [fe] > 11 then “Elevated: seen in SIADH and renal urate wasting” else “Normal or low fractional excretion”)","r":["fe"],"i":[]},{"k":"r","n":null,"e":"[fe]","r":["fe"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.uua)||!ok(v.pcr)||!ok(v.pua)||!ok(v.ucr)||v.pua<=0||v.ucr<=0) return ERR;
       var fe=(v.uua*v.pcr)/(v.pua*v.ucr)*100;__S(0,fe,[]);
-      var b=fe>11?"Elevated — seen in SIADH and renal urate wasting":"Normal or low fractional excretion";__S(1,b,[(typeof fe==="undefined"?void 0:fe)]);
+      var b=fe>11?"Elevated: seen in SIADH and renal urate wasting":"Normal or low fractional excretion";__S(1,b,[(typeof fe==="undefined"?void 0:fe)]);
       return __R(2,[(typeof fe==="undefined"?void 0:fe)],{ v:r1(fe), u:"%", i:b+" (enter both creatinines in the same unit). Ref: standard nephrology." });
     };}},
 "mdq":{x:0,t:[{"k":"s","n":"n","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["i"],"i":[]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"s","n":"pos","e":"[n] ≥ 7 and {same} and {problem} ≥ 2","r":["n"],"i":["same","problem"]},{"k":"r","n":null,"e":"(if [pos] then “Positive screen (” + [n] + “/13)” else “Negative screen (” + [n] + “/13)”)","r":["pos","n"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var n=0;__S(0,n,[]); for(var i=1;i<=13;i++) if(__C(1,[(typeof i==="undefined"?void 0:i)],(v["q"+i]))) {__P[2]=n;n++;__S(2,n,[__P[2]]);}
       var pos=n>=7 && v.same && Number(v.problem)>=2;__S(3,pos,[(typeof n==="undefined"?void 0:n)]);
-      return __R(4,[(typeof pos==="undefined"?void 0:pos),(typeof n==="undefined"?void 0:n)],{ v: pos?"Positive screen ("+n+"/13)":"Negative screen ("+n+"/13)", u:"", i:(pos?"Suggestive of a bipolar spectrum disorder — warrants clinical evaluation":"Below the MDQ threshold (needs ≥7 symptoms, same time period, and at least moderate problems)")+". A screen, not a diagnosis. Ref: Hirschfeld, Am J Psychiatry 2000 (MDQ)." });
+      return __R(4,[(typeof pos==="undefined"?void 0:pos),(typeof n==="undefined"?void 0:n)],{ v: pos?"Positive screen ("+n+"/13)":"Negative screen ("+n+"/13)", u:"", i:(pos?"Suggestive of a bipolar spectrum disorder: warrants clinical evaluation":"Below the MDQ threshold (needs ≥7 symptoms, same time period, and at least moderate problems)")+". A screen, not a diagnosis. Ref: Hirschfeld, Am J Psychiatry 2000 (MDQ)." });
     };}},
 "eutos":{x:0,t:[{"k":"s","n":"s","e":"7 × {baso} + 4 × {spleen}","r":[],"i":["baso","spleen"]},{"k":"s","n":"b","e":"(if [s] > 87 then “High risk” else “Low risk”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.baso)||!ok(v.spleen)||v.baso<0||v.spleen<0) return ERR;
@@ -1280,19 +1290,19 @@ window.MEDCALC_HOW={
     };}},
 "chads2":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{chf}","r":[],"i":["chf"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{htn}","r":[],"i":["htn"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{age75}","r":[],"i":["age75"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{dm}","r":[],"i":["dm"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{stroke}","r":[],"i":["stroke"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.chf))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.htn))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.age75))){__P[6]=s;s++;__S(6,s,[__P[6]]);} if(__C(7,[],(v.dm))){__P[8]=s;s++;__S(8,s,[__P[8]]);} if(__C(9,[],(v.stroke))){__P[10]=s;s+=2;__S(10,s,[__P[10]]);}
-      var b=s===0?"Low risk":s===1?"Low–moderate risk":"Moderate–high risk — anticoagulation usually indicated";__S(11,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s===0?"Low risk":s===1?"Low–moderate risk":"Moderate–high risk: anticoagulation usually indicated";__S(11,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(12,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". CHA₂DS₂-VASc is now generally preferred. Ref: Gage, JAMA 2001." });
     };}},
-"ca_phos_product":{x:0,t:[{"k":"s","n":"p","e":"{ca} × {phos}","r":[],"i":["ca","phos"]},{"k":"s","n":"b","e":"(if [p] > 4.4 then “Elevated — increased risk of vascular / soft-tissue calcification” else “Within the usually acceptable range”)","r":["p"],"i":[]},{"k":"r","n":null,"e":"[p]","r":["p"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"ca_phos_product":{x:0,t:[{"k":"s","n":"p","e":"{ca} × {phos}","r":[],"i":["ca","phos"]},{"k":"s","n":"b","e":"(if [p] > 4.4 then “Elevated: increased risk of vascular / soft-tissue calcification” else “Within the usually acceptable range”)","r":["p"],"i":[]},{"k":"r","n":null,"e":"[p]","r":["p"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.ca)||!ok(v.phos)||v.ca<0||v.phos<0) return ERR;
       var p=v.ca*v.phos;__S(0,p,[]);
-      var b=p>4.4?"Elevated — increased risk of vascular / soft-tissue calcification":"Within the usually acceptable range";__S(1,b,[(typeof p==="undefined"?void 0:p)]);
+      var b=p>4.4?"Elevated: increased risk of vascular / soft-tissue calcification":"Within the usually acceptable range";__S(1,b,[(typeof p==="undefined"?void 0:p)]);
       return __R(2,[(typeof p==="undefined"?void 0:p)],{ v:r1(p), u:"mmol²/L²", i:b+" (units mmol²/L²). Ref: KDIGO CKD-MBD guidance." });
     };}},
 "pecarn_head":{x:0,t:[{"k":"c","n":null,"e":"{high}","r":[],"i":["high"],"g":1},{"k":"r","n":null,"e":"“CT recommended”","r":[],"i":[]},{"k":"c","n":null,"e":"{inter}","r":[],"i":["inter"],"g":1},{"k":"r","n":null,"e":"“Observation vs CT”","r":[],"i":[]},{"k":"r","n":null,"e":"“CT not recommended”","r":[],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
-      if(__C(0,[],(v.high))) return __R(1,[],{ v:"CT recommended", u:"", i:"High-risk predictor present — head CT recommended (higher risk of clinically important TBI). Ref: Kuppermann, Lancet 2009 (PECARN)." });
-      if(__C(2,[],(v.inter))) return __R(3,[],{ v:"Observation vs CT", u:"", i:"Intermediate risk — observation or CT via shared decision-making (clinician experience, clinical worsening, parental preference, multiple findings). Ref: PECARN 2009." });
-      return __R(4,[],{ v:"CT not recommended", u:"", i:"No PECARN predictors — very low risk of clinically important TBI; CT not routinely recommended. Ref: PECARN 2009." });
+      if(__C(0,[],(v.high))) return __R(1,[],{ v:"CT recommended", u:"", i:"High-risk predictor present: head CT recommended (higher risk of clinically important TBI). Ref: Kuppermann, Lancet 2009 (PECARN)." });
+      if(__C(2,[],(v.inter))) return __R(3,[],{ v:"Observation vs CT", u:"", i:"Intermediate risk: observation or CT via shared decision-making (clinician experience, clinical worsening, parental preference, multiple findings). Ref: PECARN 2009." });
+      return __R(4,[],{ v:"CT not recommended", u:"", i:"No PECARN predictors: very low risk of clinically important TBI; CT not routinely recommended. Ref: PECARN 2009." });
     };}},
 "berlin_ards":{x:0,t:[{"k":"c","n":null,"e":"not ({timing} and {imaging} and {origin} and {peep})","r":[],"i":["timing","imaging","origin","peep"],"g":1},{"k":"r","n":null,"e":"“Criteria not met”","r":[],"i":[]},{"k":"c","n":null,"e":"{pf} > 300","r":[],"i":["pf"],"g":1},{"k":"r","n":null,"e":"“Does not meet ARDS”","r":[],"i":[]},{"k":"s","n":"sev","e":null,"r":[],"i":["pf"]},{"k":"r","n":null,"e":"[sev]","r":["sev"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.pf)||v.pf<=0) return ERR;
@@ -1306,9 +1316,9 @@ window.MEDCALC_HOW={
       var b=s>=13?"Mild impairment of consciousness":s>=7?"Moderate impairment":"Severe impairment of consciousness";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/16", i:b+" (lower = worse; 0 suggests brain death evaluation). Ref: Wijdicks, Ann Neurol 2005 (FOUR)." });
     };}},
-"marburg":{x:0,t:[{"k":"s","n":"s","e":"(if {agesex} then 1 else 0) + (if {cad} then 1 else 0) + (if {exercise} then 1 else 0) + (if {notpalp} then 1 else 0) + (if {cardiac} then 1 else 0)","r":[],"i":["agesex","cad","exercise","notpalp","cardiac"]},{"k":"s","n":"b","e":"(if [s] ≤ 2 then “CAD unlikely — low probability” else “Higher probability — consider further cardiac evaluation”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"marburg":{x:0,t:[{"k":"s","n":"s","e":"(if {agesex} then 1 else 0) + (if {cad} then 1 else 0) + (if {exercise} then 1 else 0) + (if {notpalp} then 1 else 0) + (if {cardiac} then 1 else 0)","r":[],"i":["agesex","cad","exercise","notpalp","cardiac"]},{"k":"s","n":"b","e":"(if [s] ≤ 2 then “CAD unlikely: low probability” else “Higher probability: consider further cardiac evaluation”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(v.agesex?1:0)+(v.cad?1:0)+(v.exercise?1:0)+(v.notpalp?1:0)+(v.cardiac?1:0);__S(0,s,[]);
-      var b=s<=2?"CAD unlikely — low probability":"Higher probability — consider further cardiac evaluation";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<=2?"CAD unlikely: low probability":"Higher probability: consider further cardiac evaluation";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/5", i:b+". Ref: Bösner, CMAJ 2010 (Marburg Heart Score)." });
     };}},
 "effective_osm":{x:0,t:[{"k":"s","n":"e","e":"2 × {na} + {glu}","r":[],"i":["na","glu"]},{"k":"s","n":"b","e":null,"r":["e"],"i":[]},{"k":"r","n":null,"e":"[e]","r":["e"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
@@ -1317,13 +1327,13 @@ window.MEDCALC_HOW={
       var b=e>320?"Markedly raised (as in hyperosmolar hyperglycaemic state)":e>295?"Raised":"Within/near the usual range";__S(1,b,[(typeof e==="undefined"?void 0:e)]);
       return __R(2,[(typeof e==="undefined"?void 0:e)],{ v:r0(e), u:"mmol/kg", i:b+" (glucose entered in mmol/L; urea excluded). Ref: standard biochemistry." });
     };}},
-"ktv":{x:0,t:[{"k":"s","n":"R","e":"{post} ÷ {pre}","r":[],"i":["post","pre"]},{"k":"s","n":"inner","e":"[R] − 0.008 × {t}","r":["R"],"i":["t"]},{"k":"s","n":"ktv","e":"−ln([inner]) + (4 − 3.5 × [R]) × {uf} ÷ {wt}","r":["inner","R"],"i":["uf","wt"]},{"k":"s","n":"b","e":"(if [ktv] ≥ 1.2 then “Adequate single-pool Kt/V (target ≥ 1.2)” else “Below target — review dialysis prescription”)","r":["ktv"],"i":[]},{"k":"r","n":null,"e":"[ktv] × 100 ÷ 100","r":["ktv"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"ktv":{x:0,t:[{"k":"s","n":"R","e":"{post} ÷ {pre}","r":[],"i":["post","pre"]},{"k":"s","n":"inner","e":"[R] − 0.008 × {t}","r":["R"],"i":["t"]},{"k":"s","n":"ktv","e":"−ln([inner]) + (4 − 3.5 × [R]) × {uf} ÷ {wt}","r":["inner","R"],"i":["uf","wt"]},{"k":"s","n":"b","e":"(if [ktv] ≥ 1.2 then “Adequate single-pool Kt/V (target ≥ 1.2)” else “Below target: review dialysis prescription”)","r":["ktv"],"i":[]},{"k":"r","n":null,"e":"[ktv] × 100 ÷ 100","r":["ktv"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.pre)||!ok(v.post)||!ok(v.t)||!ok(v.uf)||!ok(v.wt)||v.pre<=0||v.wt<=0||v.t<0) return ERR;
       var R=v.post/v.pre;__S(0,R,[]);
       var inner=R-0.008*v.t;__S(1,inner,[(typeof R==="undefined"?void 0:R)]);
-      if(inner<=0) return { err:"Inputs give an invalid logarithm — check urea and time values" };
+      if(inner<=0) return { err:"Inputs give an invalid logarithm: check urea and time values" };
       var ktv=-Math.log(inner)+(4-3.5*R)*(v.uf/v.wt);__S(2,ktv,[(typeof inner==="undefined"?void 0:inner),(typeof R==="undefined"?void 0:R)]);
-      var b=ktv>=1.2?"Adequate single-pool Kt/V (target ≥ 1.2)":"Below target — review dialysis prescription";__S(3,b,[(typeof ktv==="undefined"?void 0:ktv)]);
+      var b=ktv>=1.2?"Adequate single-pool Kt/V (target ≥ 1.2)":"Below target: review dialysis prescription";__S(3,b,[(typeof ktv==="undefined"?void 0:ktv)]);
       return __R(4,[(typeof ktv==="undefined"?void 0:ktv)],{ v:r1(ktv*100)/100, u:"", i:b+". Ref: Daugirdas, J Am Soc Nephrol 1993." });
     };}},
 "audit_full":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["s","i"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1334,7 +1344,7 @@ window.MEDCALC_HOW={
 "mews":{x:0,t:[{"k":"s","n":"s","e":null,"r":["n"],"i":["sbp","hr","rr","temp","avpu"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       function n(x){ return Math.abs(Number(String(x).replace("b",""))); }
       var s=n(v.sbp)+n(v.hr)+n(v.rr)+n(v.temp)+n(v.avpu);__S(0,s,[(typeof n==="undefined"?void 0:n)]);
-      var b=s>=5?"High — urgent clinical review":s>=3?"Intermediate — increase monitoring/review":"Low";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=5?"High: urgent clinical review":s>=3?"Intermediate: increase monitoring/review":"Low";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+" (a score of ≥5, or 3 in any single parameter, should prompt escalation). Ref: Subbe, QJM 2001 (MEWS)." });
     };}},
 "apfel":{x:0,t:[{"k":"s","n":"s","e":"(if {female} then 1 else 0) + (if {nonsmoker} then 1 else 0) + (if {history} then 1 else 0) + (if {opioids} then 1 else 0)","r":[],"i":["female","nonsmoker","history","opioids"]},{"k":"s","n":"risk","e":null,"r":["s"],"i":[]},{"k":"s","n":"b","e":"(if [s] ≥ 2 then “Consider prophylactic antiemetics” else “Low baseline risk”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1351,7 +1361,7 @@ window.MEDCALC_HOW={
 "aar":{x:0,t:[{"k":"s","n":"r","e":"{ast} ÷ {alt}","r":[],"i":["ast","alt"]},{"k":"s","n":"b","e":null,"r":["r"],"i":[]},{"k":"r","n":null,"e":"[r] × 100 ÷ 100","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.ast)||!ok(v.alt)||v.alt<=0) return ERR;
       var r=v.ast/v.alt;__S(0,r,[]);
-      var b=r>=2?"Ratio ≥ 2 — suggests alcoholic liver disease or advanced fibrosis/cirrhosis":r>=1?"Ratio ≥ 1 — may indicate cirrhosis; interpret with context":"Ratio < 1 — typical of viral hepatitis or non-alcoholic fatty liver disease";__S(1,b,[(typeof r==="undefined"?void 0:r)]);
+      var b=r>=2?"Ratio ≥ 2: suggests alcoholic liver disease or advanced fibrosis/cirrhosis":r>=1?"Ratio ≥ 1: may indicate cirrhosis; interpret with context":"Ratio < 1: typical of viral hepatitis or non-alcoholic fatty liver disease";__S(1,b,[(typeof r==="undefined"?void 0:r)]);
       return __R(2,[(typeof r==="undefined"?void 0:r)],{ v:r1(r*100)/100, u:"", i:b+". Ref: De Ritis ratio (standard hepatology)." });
     };}},
 "barthel":{x:0,t:[{"k":"s","n":"s","e":"{feed} + {bathe} + {groom} + {dress} + {bowels} + {bladder} + {toilet} + {transfer} + {mobility} + {stairs}","r":[],"i":["feed","bathe","groom","dress","bowels","bladder","toilet","transfer","mobility","stairs"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1472,16 +1482,16 @@ window.MEDCALC_HOW={
       {__P[5]=msg;msg+=" Smoking index is not the same as pack-years: it does not divide by 20, so the numbers are not interchangeable. Use PACK-YEARS for screening: USPSTF 2021 recommends annual low-dose CT from age 50 to 80 with 20 or more pack-years, still smoking or quit within 15 years (the older age 55 / 30 pack-year rule is superseded). India has no LDCT screening programme and high TB prevalence raises false positives. The <100 / 101-300 / >300 bands and the lung-cancer association above 300 are Indian textbook convention. Ref: USPSTF 2021; smoking index per standard Indian texts.";__S(5,msg,[__P[5]]);}
       return __R(6,[(typeof si==="undefined"?void 0:si)],{ v:r1(si), u:"", i:msg });
     };}},
-"phq2":{x:0,t:[{"k":"s","n":"s","e":"{q1} + {q2}","r":[],"i":["q1","q2"]},{"k":"s","n":"b","e":"(if [s] ≥ 3 then “Positive screen — proceed to a full assessment (e.g. PHQ-9)” else “Negative screen”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"phq2":{x:0,t:[{"k":"s","n":"s","e":"{q1} + {q2}","r":[],"i":["q1","q2"]},{"k":"s","n":"b","e":"(if [s] ≥ 3 then “Positive screen: proceed to a full assessment (e.g. PHQ-9)” else “Negative screen”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.q1)+Number(v.q2);__S(0,s,[]);
-      var b=s>=3?"Positive screen — proceed to a full assessment (e.g. PHQ-9)":"Negative screen";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=3?"Positive screen: proceed to a full assessment (e.g. PHQ-9)":"Negative screen";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/6", i:b+". Ref: Kroenke, Med Care 2003 (PHQ-2)." });
     };}},
-"whr":{x:0,t:[{"k":"s","n":"r","e":"{waist} ÷ {hip}","r":[],"i":["waist","hip"]},{"k":"s","n":"thr","e":"(if {sex} = “f” then 0.85 else 0.9)","r":[],"i":["sex"]},{"k":"s","n":"b","e":"(if [r] > [thr] then “Above the threshold — increased cardiometabolic risk” else “Within the lower-risk range”)","r":["r","thr"],"i":[]},{"k":"r","n":null,"e":"[r] × 100 ÷ 100","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"whr":{x:0,t:[{"k":"s","n":"r","e":"{waist} ÷ {hip}","r":[],"i":["waist","hip"]},{"k":"s","n":"thr","e":"(if {sex} = “f” then 0.85 else 0.9)","r":[],"i":["sex"]},{"k":"s","n":"b","e":"(if [r] > [thr] then “Above the threshold: increased cardiometabolic risk” else “Within the lower-risk range”)","r":["r","thr"],"i":[]},{"k":"r","n":null,"e":"[r] × 100 ÷ 100","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.waist)||!ok(v.hip)||v.hip<=0||v.waist<=0) return ERR;
       var r=v.waist/v.hip;__S(0,r,[]);
       var thr=v.sex==="f"?0.85:0.90;__S(1,thr,[]);
-      var b=r>thr?"Above the threshold — increased cardiometabolic risk":"Within the lower-risk range";__S(2,b,[(typeof r==="undefined"?void 0:r),(typeof thr==="undefined"?void 0:thr)]);
+      var b=r>thr?"Above the threshold: increased cardiometabolic risk":"Within the lower-risk range";__S(2,b,[(typeof r==="undefined"?void 0:r),(typeof thr==="undefined"?void 0:thr)]);
       return __R(3,[(typeof r==="undefined"?void 0:r)],{ v:r1(r*100)/100, u:"", i:b+" (threshold "+thr+" for the selected sex). Ref: WHO waist-hip ratio guidance." });
     };}},
 "bristol":{x:0,t:[{"k":"s","n":"n","e":"{type}","r":[],"i":["type"]},{"k":"s","n":"b","e":null,"r":["n"],"i":[]},{"k":"r","n":null,"e":"“Type ” + [n]","r":["n"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1502,9 +1512,9 @@ window.MEDCALC_HOW={
       var b=s<=1.5?"Very low risk":s<=3?"Low risk":s<=4.5?"Intermediate risk":s<=6?"High risk":"Very high risk";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:r1(s), u:"points", i:b+" (IPSS-R prognostic category). Ref: Greenberg, Blood 2012 (IPSS-R)." });
     };}},
-"ad8":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["i"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":"(if [s] ≥ 2 then “Suggests cognitive impairment — further assessment indicated” else “Cognitive impairment unlikely on this screen”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"ad8":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["i"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":"(if [s] ≥ 2 then “Suggests cognitive impairment: further assessment indicated” else “Cognitive impairment unlikely on this screen”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); for(var i=1;i<=8;i++) if(__C(1,[(typeof i==="undefined"?void 0:i)],(v["q"+i]))) {__P[2]=s;s++;__S(2,s,[__P[2]]);}
-      var b=s>=2?"Suggests cognitive impairment — further assessment indicated":"Cognitive impairment unlikely on this screen";__S(3,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=2?"Suggests cognitive impairment: further assessment indicated":"Cognitive impairment unlikely on this screen";__S(3,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/8", i:b+". Ref: Galvin, Neurology 2005 (AD8)." });
     };}},
 "rome4_ibs":{x:0,t:[{"k":"s","n":"assoc","e":"(if {defaec} then 1 else 0) + (if {freq} then 1 else 0) + (if {form} then 1 else 0)","r":[],"i":["defaec","freq","form"]},{"k":"s","n":"meets","e":"{pain} and {onset} and [assoc] ≥ 2","r":["assoc"],"i":["pain","onset"]},{"k":"r","n":null,"e":"(if [meets] then “Meets Rome IV IBS criteria” else “Does not meet criteria”)","r":["meets"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1530,14 +1540,14 @@ window.MEDCALC_HOW={
       var b=sum>thr?"Meets Cornell voltage criteria for LVH":"Does not meet Cornell voltage criteria";__S(2,b,[(typeof sum==="undefined"?void 0:sum),(typeof thr==="undefined"?void 0:thr)]);
       return __R(3,[(typeof sum==="undefined"?void 0:sum)],{ v:r1(sum), u:"mm", i:b+" (threshold "+thr+" mm for the selected sex). Ref: Casale, Circulation 1987 (Cornell)." });
     };}},
-"sarcf":{x:0,t:[{"k":"s","n":"s","e":"{strength} + {walk} + {chair} + {stairs} + {falls}","r":[],"i":["strength","walk","chair","stairs","falls"]},{"k":"s","n":"b","e":"(if [s] ≥ 4 then “Suggestive of sarcopenia — assess muscle strength/mass” else “Lower likelihood of sarcopenia”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"sarcf":{x:0,t:[{"k":"s","n":"s","e":"{strength} + {walk} + {chair} + {stairs} + {falls}","r":[],"i":["strength","walk","chair","stairs","falls"]},{"k":"s","n":"b","e":"(if [s] ≥ 4 then “Suggestive of sarcopenia: assess muscle strength/mass” else “Lower likelihood of sarcopenia”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.strength)+Number(v.walk)+Number(v.chair)+Number(v.stairs)+Number(v.falls);__S(0,s,[]);
-      var b=s>=4?"Suggestive of sarcopenia — assess muscle strength/mass":"Lower likelihood of sarcopenia";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=4?"Suggestive of sarcopenia: assess muscle strength/mass":"Lower likelihood of sarcopenia";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:b+". Ref: Malmstrom, J Cachexia Sarcopenia Muscle 2016 (SARC-F)." });
     };}},
 "cam":{x:0,t:[{"k":"s","n":"pos","e":"{acute} and {inattention} and ({disorganized} or {loc})","r":[],"i":["acute","inattention","disorganized","loc"]},{"k":"r","n":null,"e":"(if [pos] then “Delirium likely (CAM positive)” else “CAM negative”)","r":["pos"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var pos=v.acute && v.inattention && (v.disorganized || v.loc);__S(0,pos,[]);
-      return __R(1,[(typeof pos==="undefined"?void 0:pos)],{ v: pos?"Delirium likely (CAM positive)":"CAM negative", u:"", i:(pos?"Meets CAM criteria — features 1 and 2 plus 3 or 4":"Does not meet CAM criteria; reassess as delirium fluctuates")+". Ref: Inouye, Ann Intern Med 1990 (CAM)." });
+      return __R(1,[(typeof pos==="undefined"?void 0:pos)],{ v: pos?"Delirium likely (CAM positive)":"CAM negative", u:"", i:(pos?"Meets CAM criteria: features 1 and 2 plus 3 or 4":"Does not meet CAM criteria; reassess as delirium fluctuates")+". Ref: Inouye, Ann Intern Med 1990 (CAM)." });
     };}},
 "meld_na":{x:0,t:[{"k":"s","n":"b","e":"max({bili}, 1)","r":[],"i":["bili"]},{"k":"s","n":"i","e":"max({inr}, 1)","r":[],"i":["inr"]},{"k":"s","n":"c","e":"(if {dialysis} then 4 else min(max({creat}, 1), 4))","r":[],"i":["dialysis","creat"]},{"k":"s","n":"meld","e":"3.78 × ln([b]) + 11.2 × ln([i]) + 9.57 × ln([c]) + 6.43","r":["b","i","c"],"i":[]},{"k":"s","n":"na","e":"min(max({na}, 125), 137)","r":[],"i":["na"]},{"k":"s","n":"mn","e":"(if [meld] > 11 then [meld] + 1.32 × (137 − [na]) − 0.033 × [meld] × (137 − [na]) else [meld])","r":["meld","na"],"i":[]},{"k":"s","n":"mn","e":"max(6, min(40, [mn]))","r":["mn"],"i":[]},{"k":"s","n":"band","e":null,"r":["mn"],"i":[]},{"k":"r","n":null,"e":"[mn]","r":["mn"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.bili)||!ok(v.inr)||!ok(v.creat)||!ok(v.na)) return ERR;
@@ -1559,10 +1569,10 @@ window.MEDCALC_HOW={
       var band=rts>=7?"Low mortality risk":rts>=4?"Intermediate":"High mortality risk";__S(4,band,[(typeof rts==="undefined"?void 0:rts)]);
       return __R(5,[(typeof rts==="undefined"?void 0:rts)],{ v:r1(rts*100)/100, u:"", i:band+" (range 0–7.84; higher = better). Ref: Champion, J Trauma 1989 (RTS)." });
     };}},
-"hestia":{x:0,t:[{"k":"s","n":"keys","e":null,"r":[],"i":[]},{"k":"s","n":"n","e":null,"r":["keys","k"],"i":[]},{"k":"r","n":null,"e":"(if [n] = 0 then “May be suitable for outpatient care” else [n] + “ criterion/criteria present — admit”)","r":["n"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"hestia":{x:0,t:[{"k":"s","n":"keys","e":null,"r":[],"i":[]},{"k":"s","n":"n","e":null,"r":["keys","k"],"i":[]},{"k":"r","n":null,"e":"(if [n] = 0 then “May be suitable for outpatient care” else [n] + “ criterion/criteria present: admit”)","r":["n"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var keys=["unstable","thrombolysis","bleeding","oxygen","anticoag_fail","pain","social","renal","liver","pregnant","hit"];__S(0,keys,[]);
       var n=keys.filter(function(k){return v[k];}).length;__S(1,n,[(typeof keys==="undefined"?void 0:keys),(typeof k==="undefined"?void 0:k)]);
-      return __R(2,[(typeof n==="undefined"?void 0:n)],{ v: n===0?"May be suitable for outpatient care":n+" criterion/criteria present — admit", u:"", i:(n===0?"No Hestia criteria met — consider outpatient PE management with anticoagulation":"One or more Hestia criteria present — outpatient management not advised")+". Ref: Zondag, J Thromb Haemost 2011 (Hestia)." });
+      return __R(2,[(typeof n==="undefined"?void 0:n)],{ v: n===0?"May be suitable for outpatient care":n+" criterion/criteria present: admit", u:"", i:(n===0?"No Hestia criteria met: consider outpatient PE management with anticoagulation":"One or more Hestia criteria present: outpatient management not advised")+". Ref: Zondag, J Thromb Haemost 2011 (Hestia)." });
     };}},
 "sokal":{x:0,t:[{"k":"s","n":"e","e":"0.0116 × ({age} − 43.4) + 0.0345 × ({spleen} − 7.51) + 0.188 × (({plt} ÷ 700)^2 − 0.563) + 0.0887 × ({blasts} − 2.1)","r":[],"i":["age","spleen","plt","blasts"]},{"k":"s","n":"s","e":"e^([e])","r":["e"],"i":[]},{"k":"s","n":"band","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s] × 100 ÷ 100","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.age)||!ok(v.spleen)||!ok(v.plt)||!ok(v.blasts)||v.age<0||v.spleen<0||v.plt<0||v.blasts<0) return ERR;
@@ -1571,10 +1581,10 @@ window.MEDCALC_HOW={
       var band=s<0.8?"Low risk":s<=1.2?"Intermediate risk":"High risk";__S(2,band,[(typeof s==="undefined"?void 0:s)]);
       return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:r1(s*100)/100, u:"", i:band+". Ref: Sokal, Blood 1984." });
     };}},
-"nlr":{x:0,t:[{"k":"s","n":"r","e":"{neut} ÷ {lymph}","r":[],"i":["neut","lymph"]},{"k":"s","n":"b","e":"(if [r] ≥ 3 then “Raised — associated with inflammation, infection or worse prognosis” else “Within the usual range”)","r":["r"],"i":[]},{"k":"r","n":null,"e":"[r]","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"nlr":{x:0,t:[{"k":"s","n":"r","e":"{neut} ÷ {lymph}","r":[],"i":["neut","lymph"]},{"k":"s","n":"b","e":"(if [r] ≥ 3 then “Raised: associated with inflammation, infection or worse prognosis” else “Within the usual range”)","r":["r"],"i":[]},{"k":"r","n":null,"e":"[r]","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.neut)||!ok(v.lymph)||v.lymph<=0||v.neut<0) return ERR;
       var r=v.neut/v.lymph;__S(0,r,[]);
-      var b=r>=3?"Raised — associated with inflammation, infection or worse prognosis":"Within the usual range";__S(1,b,[(typeof r==="undefined"?void 0:r)]);
+      var b=r>=3?"Raised: associated with inflammation, infection or worse prognosis":"Within the usual range";__S(1,b,[(typeof r==="undefined"?void 0:r)]);
       return __R(2,[(typeof r==="undefined"?void 0:r)],{ v:r1(r), u:"", i:b+". Interpret with the clinical picture. Ref: standard haematology." });
     };}},
 "plr":{x:0,t:[{"k":"s","n":"r","e":"{plt} ÷ {lymph}","r":[],"i":["plt","lymph"]},{"k":"r","n":null,"e":"[r]","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
@@ -1597,7 +1607,7 @@ window.MEDCALC_HOW={
 "bun_cr_ratio":{x:0,t:[{"k":"s","n":"r","e":"{bun} ÷ {cr}","r":[],"i":["bun","cr"]},{"k":"s","n":"b","e":null,"r":["r"],"i":[]},{"k":"r","n":null,"e":"[r]","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.bun)||!ok(v.cr)||v.cr<=0||v.bun<0) return ERR;
       var r=v.bun/v.cr;__S(0,r,[]);
-      var b=r>20?"Elevated — suggests a prerenal cause or GI bleeding":r<10?"Low — may reflect intrinsic renal disease or low-protein/low-urea states":"Within the usual range";__S(1,b,[(typeof r==="undefined"?void 0:r)]);
+      var b=r>20?"Elevated: suggests a prerenal cause or GI bleeding":r<10?"Low: may reflect intrinsic renal disease or low-protein/low-urea states":"Within the usual range";__S(1,b,[(typeof r==="undefined"?void 0:r)]);
       return __R(2,[(typeof r==="undefined"?void 0:r)],{ v:r0(r), u:"", i:b+" (uses BUN, not urea). Ref: standard nephrology." });
     };}},
 "modified_shock_index":{x:0,t:[{"k":"s","n":"map","e":"{dbp} + ({sbp} − {dbp}) ÷ 3","r":[],"i":["dbp","sbp"]},{"k":"s","n":"msi","e":"{hr} ÷ [map]","r":["map"],"i":["hr"]},{"k":"s","n":"b","e":null,"r":["msi"],"i":[]},{"k":"r","n":null,"e":"[msi] × 100 ÷ 100","r":["msi"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1,r0=H.r0;return function(v){
@@ -1605,20 +1615,20 @@ window.MEDCALC_HOW={
       var map=v.dbp+(v.sbp-v.dbp)/3;__S(0,map,[]);
       if(map<=0) return ERR;
       var msi=v.hr/map;__S(1,msi,[(typeof map==="undefined"?void 0:map)]);
-      var b=msi>1.3?"Elevated — associated with hypovolaemia / haemodynamic stress":msi<0.7?"Low":"Within the usual range";__S(2,b,[(typeof msi==="undefined"?void 0:msi)]);
+      var b=msi>1.3?"Elevated: associated with hypovolaemia / haemodynamic stress":msi<0.7?"Low":"Within the usual range";__S(2,b,[(typeof msi==="undefined"?void 0:msi)]);
       return __R(3,[(typeof msi==="undefined"?void 0:msi)],{ v:r1(msi*100)/100, u:"", i:b+" (MAP "+r0(map)+" mmHg). Ref: standard critical care." });
     };}},
 "pulse_pressure":{x:0,t:[{"k":"s","n":"pp","e":"{sbp} − {dbp}","r":[],"i":["sbp","dbp"]},{"k":"s","n":"b","e":null,"r":["pp"],"i":[]},{"k":"r","n":null,"e":"[pp]","r":["pp"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.sbp)||!ok(v.dbp)) return ERR;
       var pp=v.sbp-v.dbp;__S(0,pp,[]);
       if(pp<0) return { err:"Systolic pressure should exceed diastolic" };
-      var b=pp<25?"Narrow — may reflect low stroke volume, tamponade or severe heart failure":pp>100?"Wide — may reflect aortic regurgitation, stiff vessels or a high-output state":"Within the usual range";__S(1,b,[(typeof pp==="undefined"?void 0:pp)]);
+      var b=pp<25?"Narrow: may reflect low stroke volume, tamponade or severe heart failure":pp>100?"Wide: may reflect aortic regurgitation, stiff vessels or a high-output state":"Within the usual range";__S(1,b,[(typeof pp==="undefined"?void 0:pp)]);
       return __R(2,[(typeof pp==="undefined"?void 0:pp)],{ v:r0(pp), u:"mmHg", i:b+". Ref: standard cardiovascular physiology." });
     };}},
-"corrected_anion_gap":{x:0,t:[{"k":"s","n":"c","e":"{ag} + 0.25 × (40 − {alb})","r":[],"i":["ag","alb"]},{"k":"s","n":"b","e":"(if [c] > 16 then “Raised corrected anion gap — investigate for a high anion gap acidosis” else “Corrected anion gap not raised”)","r":["c"],"i":[]},{"k":"r","n":null,"e":"[c]","r":["c"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"corrected_anion_gap":{x:0,t:[{"k":"s","n":"c","e":"{ag} + 0.25 × (40 − {alb})","r":[],"i":["ag","alb"]},{"k":"s","n":"b","e":"(if [c] > 16 then “Raised corrected anion gap: investigate for a high anion gap acidosis” else “Corrected anion gap not raised”)","r":["c"],"i":[]},{"k":"r","n":null,"e":"[c]","r":["c"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.ag)||!ok(v.alb)||v.alb<0) return ERR;
       var c=v.ag+0.25*(40-v.alb);__S(0,c,[]);
-      var b=c>16?"Raised corrected anion gap — investigate for a high anion gap acidosis":"Corrected anion gap not raised";__S(1,b,[(typeof c==="undefined"?void 0:c)]);
+      var b=c>16?"Raised corrected anion gap: investigate for a high anion gap acidosis":"Corrected anion gap not raised";__S(1,b,[(typeof c==="undefined"?void 0:c)]);
       return __R(2,[(typeof c==="undefined"?void 0:c)],{ v:r1(c), u:"mmol/L", i:b+" (adds ~0.25 mmol/L per g/L of albumin below 40). Ref: Figge, 1998." });
     };}},
 "caprini":{x:0,t:[{"k":"s","n":"s","e":"{age} or 0","r":[],"i":["age"]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 5","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1627,15 +1637,8 @@ window.MEDCALC_HOW={
       ["arthroscopic","major_surgery","laparoscopic","malignancy","bedrest72","cast","cvc"].forEach(function(k){ if(__C(3,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[4]=s;s+=2;__S(4,s,[__P[4]]);} });
       ["hx_vte","fhx_vte","fvl","pt20210","lupus_ac","acl","homocysteine","hit","thrombophilia"].forEach(function(k){ if(__C(5,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[6]=s;s+=3;__S(6,s,[__P[6]]);} });
       ["stroke","arthroplasty","fracture","sci"].forEach(function(k){ if(__C(7,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[8]=s;s+=5;__S(8,s,[__P[8]]);} });
-      var b=s===0?"Lowest risk":s<=2?"Low risk":s<=4?"Moderate risk":"High risk — pharmacological prophylaxis usually indicated";__S(9,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s===0?"Lowest risk":s<=2?"Low risk":s<=4?"Moderate risk":"High risk: pharmacological prophylaxis usually indicated";__S(9,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(10,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+" (weigh against bleeding risk). Ref: Caprini, Dis Mon 2005." });
-    };}},
-"ldl_friedewald":{x:0,t:[{"k":"s","n":"ldl","e":"{tc} − {hdl} − {tg} ÷ 2.2","r":[],"i":["tc","hdl","tg"]},{"k":"r","n":null,"e":"[ldl]","r":["ldl"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
-      if(!ok(v.tc)||!ok(v.hdl)||!ok(v.tg)||v.tc<0||v.hdl<0||v.tg<0) return ERR;
-      if(v.tg>4.5) return { err:"Not valid when triglycerides exceed ~4.5 mmol/L — measure LDL directly" };
-      var ldl=v.tc-v.hdl-v.tg/2.2;__S(0,ldl,[]);
-      if(ldl<0) return { err:"Calculation gives a negative value — check inputs or measure directly" };
-      return __R(1,[(typeof ldl==="undefined"?void 0:ldl)],{ v:r1(ldl), u:"mmol/L", i:"Estimated LDL cholesterol (Friedewald); invalid in non-fasting samples or high triglycerides. Ref: Friedewald 1972." });
     };}},
 "non_hdl":{x:0,t:[{"k":"s","n":"n","e":"{tc} − {hdl}","r":[],"i":["tc","hdl"]},{"k":"r","n":null,"e":"[n]","r":["n"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.tc)||!ok(v.hdl)||v.tc<0||v.hdl<0) return ERR;
@@ -1643,20 +1646,15 @@ window.MEDCALC_HOW={
       if(n<0) return { err:"HDL should not exceed total cholesterol" };
       return __R(1,[(typeof n==="undefined"?void 0:n)],{ v:r1(n), u:"mmol/L", i:"Non-HDL cholesterol (valid in non-fasting samples); a target in lipid guidelines. Ref: standard lipidology." });
     };}},
-"blood_volume":{x:0,t:[{"k":"s","n":"vol","e":"{group} × {wt}","r":[],"i":["group","wt"]},{"k":"r","n":null,"e":"[vol]","r":["vol"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
-      if(!ok(v.wt)||v.wt<=0) return ERR;
-      var vol=Number(v.group)*v.wt;__S(0,vol,[]);
-      return __R(1,[(typeof vol==="undefined"?void 0:vol)],{ v:r0(vol), u:"mL", i:"Estimated total blood volume ("+Number(v.group)+" mL/kg). Useful for exchange transfusion and maximal allowable blood loss. Ref: standard reference." });
-    };}},
-"femg":{x:0,t:[{"k":"s","n":"fe","e":"{umg} × {pcr} ÷ (0.7 × {pmg} × {ucr}) × 100","r":[],"i":["umg","pcr","pmg","ucr"]},{"k":"s","n":"b","e":"(if [fe] > 4 then “Elevated — suggests renal magnesium wasting” else “Low — suggests appropriate renal conservation (extrarenal loss or low intake)”)","r":["fe"],"i":[]},{"k":"r","n":null,"e":"[fe]","r":["fe"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"femg":{x:0,t:[{"k":"s","n":"fe","e":"{umg} × {pcr} ÷ (0.7 × {pmg} × {ucr}) × 100","r":[],"i":["umg","pcr","pmg","ucr"]},{"k":"s","n":"b","e":"(if [fe] > 4 then “Elevated: suggests renal magnesium wasting” else “Low: suggests appropriate renal conservation (extrarenal loss or low intake)”)","r":["fe"],"i":[]},{"k":"r","n":null,"e":"[fe]","r":["fe"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.umg)||!ok(v.pcr)||!ok(v.pmg)||!ok(v.ucr)||v.pmg<=0||v.ucr<=0) return ERR;
       var fe=(v.umg*v.pcr)/(0.7*v.pmg*v.ucr)*100;__S(0,fe,[]);
-      var b=fe>4?"Elevated — suggests renal magnesium wasting":"Low — suggests appropriate renal conservation (extrarenal loss or low intake)";__S(1,b,[(typeof fe==="undefined"?void 0:fe)]);
+      var b=fe>4?"Elevated: suggests renal magnesium wasting":"Low: suggests appropriate renal conservation (extrarenal loss or low intake)";__S(1,b,[(typeof fe==="undefined"?void 0:fe)]);
       return __R(2,[(typeof fe==="undefined"?void 0:fe)],{ v:r1(fe), u:"%", i:b+" (0.7 factor corrects for protein-bound magnesium; use consistent creatinine units). Ref: standard nephrology." });
     };}},
-"gad2":{x:0,t:[{"k":"s","n":"s","e":"{q1} + {q2}","r":[],"i":["q1","q2"]},{"k":"s","n":"b","e":"(if [s] ≥ 3 then “Positive screen — consider GAD-7 and further assessment” else “Negative screen”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"gad2":{x:0,t:[{"k":"s","n":"s","e":"{q1} + {q2}","r":[],"i":["q1","q2"]},{"k":"s","n":"b","e":"(if [s] ≥ 3 then “Positive screen: consider GAD-7 and further assessment” else “Negative screen”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.q1)+Number(v.q2);__S(0,s,[]);
-      var b=s>=3?"Positive screen — consider GAD-7 and further assessment":"Negative screen";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=3?"Positive screen: consider GAD-7 and further assessment":"Negative screen";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/6", i:b+". Ref: Kroenke, Ann Intern Med 2007 (GAD-2)." });
     };}},
 "fagerstrom":{x:0,t:[{"k":"s","n":"s","e":"{time} + {refrain} + {giveup} + {cpd} + {morning} + {ill}","r":[],"i":["time","refrain","giveup","cpd","morning","ill"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1668,12 +1666,12 @@ window.MEDCALC_HOW={
       if(!ok(v.qt)||!ok(v.hr)||v.qt<=0||v.hr<=0) return ERR;
       var rr=60/v.hr;__S(0,rr,[]);
       var qtcf=v.qt/Math.pow(rr,1/3);__S(1,qtcf,[(typeof rr==="undefined"?void 0:rr)]);
-      var b=qtcf>=500?"Markedly prolonged — high torsades risk":qtcf>=470?"Prolonged":"Within the usual range";__S(2,b,[(typeof qtcf==="undefined"?void 0:qtcf)]);
+      var b=qtcf>=500?"Markedly prolonged: high torsades risk":qtcf>=470?"Prolonged":"Within the usual range";__S(2,b,[(typeof qtcf==="undefined"?void 0:qtcf)]);
       return __R(3,[(typeof qtcf==="undefined"?void 0:qtcf)],{ v:r0(qtcf), u:"ms", i:b+" (Fridericia; more reliable than Bazett at extremes of heart rate). Ref: Fridericia 1920." });
     };}},
-"nrs2002":{x:0,t:[{"k":"s","n":"s","e":"{nut} + {dis} + (if {age70} then 1 else 0)","r":[],"i":["nut","dis","age70"]},{"k":"s","n":"b","e":"(if [s] ≥ 3 then “At nutritional risk — start a nutritional care plan” else “Not currently at risk — rescreen weekly”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"nrs2002":{x:0,t:[{"k":"s","n":"s","e":"{nut} + {dis} + (if {age70} then 1 else 0)","r":[],"i":["nut","dis","age70"]},{"k":"s","n":"b","e":"(if [s] ≥ 3 then “At nutritional risk: start a nutritional care plan” else “Not currently at risk: rescreen weekly”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.nut)+Number(v.dis)+(v.age70?1:0);__S(0,s,[]);
-      var b=s>=3?"At nutritional risk — start a nutritional care plan":"Not currently at risk — rescreen weekly";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=3?"At nutritional risk: start a nutritional care plan":"Not currently at risk: rescreen weekly";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Ref: Kondrup, Clin Nutr 2003 (NRS-2002)." });
     };}},
 "harris_benedict":{x:0,t:[{"k":"s","n":"bmr","e":"(if {sex} = “f” then 447.593 + 9.247 × {wt} + 3.098 × {ht} − 4.33 × {age} else 88.362 + 13.397 × {wt} + 4.799 × {ht} − 5.677 × {age})","r":[],"i":["sex","wt","ht","age"]},{"k":"s","n":"tdee","e":"[bmr] × {activity}","r":["bmr"],"i":["activity"]},{"k":"r","n":null,"e":"[bmr]","r":["bmr"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
@@ -1685,19 +1683,19 @@ window.MEDCALC_HOW={
 "stool_osmotic_gap":{x:0,t:[{"k":"s","n":"gap","e":"290 − 2 × ({na} + {k})","r":[],"i":["na","k"]},{"k":"s","n":"b","e":null,"r":["gap"],"i":[]},{"k":"r","n":null,"e":"[gap]","r":["gap"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.na)||!ok(v.k)||v.na<0||v.k<0) return ERR;
       var gap=290-2*(v.na+v.k);__S(0,gap,[]);
-      var b=gap>100?"Wide gap — suggests osmotic diarrhoea":gap<50?"Narrow gap — suggests secretory diarrhoea":"Indeterminate range";__S(1,b,[(typeof gap==="undefined"?void 0:gap)]);
+      var b=gap>100?"Wide gap: suggests osmotic diarrhoea":gap<50?"Narrow gap: suggests secretory diarrhoea":"Indeterminate range";__S(1,b,[(typeof gap==="undefined"?void 0:gap)]);
       return __R(2,[(typeof gap==="undefined"?void 0:gap)],{ v:r0(gap), u:"mOsm/kg", i:b+" (assumes a stool osmolality of ~290). Ref: standard gastroenterology." });
     };}},
-"abc2_ich_volume":{x:0,t:[{"k":"s","n":"vol","e":"{a} × {b} × {c} ÷ 2","r":[],"i":["a","b","c"]},{"k":"s","n":"big","e":"(if [vol] ≥ 30 then “Large volume — associated with worse outcome. ” else “”)","r":["vol"],"i":[]},{"k":"r","n":null,"e":"[vol]","r":["vol"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"abc2_ich_volume":{x:0,t:[{"k":"s","n":"vol","e":"{a} × {b} × {c} ÷ 2","r":[],"i":["a","b","c"]},{"k":"s","n":"big","e":"(if [vol] ≥ 30 then “Large volume: associated with worse outcome. ” else “”)","r":["vol"],"i":[]},{"k":"r","n":null,"e":"[vol]","r":["vol"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.a)||!ok(v.b)||!ok(v.c)||v.a<0||v.b<0||v.c<0) return ERR;
       var vol=(v.a*v.b*v.c)/2;__S(0,vol,[]);
-      var big=vol>=30?"Large volume — associated with worse outcome. ":"";__S(1,big,[(typeof vol==="undefined"?void 0:vol)]);
+      var big=vol>=30?"Large volume: associated with worse outcome. ":"";__S(1,big,[(typeof vol==="undefined"?void 0:vol)]);
       return __R(2,[(typeof vol==="undefined"?void 0:vol)],{ v:r1(vol), u:"mL", i:big+"Ellipsoid approximation of intracerebral haematoma volume. Ref: Kothari, Stroke 1996 (ABC/2)." });
     };}},
 "whtr":{x:0,t:[{"k":"s","n":"r","e":"{waist} ÷ {height}","r":[],"i":["waist","height"]},{"k":"s","n":"b","e":null,"r":["r"],"i":[]},{"k":"r","n":null,"e":"[r] × 100 ÷ 100","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.waist)||!ok(v.height)||v.height<=0||v.waist<=0) return ERR;
       var r=v.waist/v.height;__S(0,r,[]);
-      var b=r>=0.6?"High central adiposity / increased cardiometabolic risk":r>=0.5?"Increased risk — consider lifestyle action":"Within the lower-risk range";__S(1,b,[(typeof r==="undefined"?void 0:r)]);
+      var b=r>=0.6?"High central adiposity / increased cardiometabolic risk":r>=0.5?"Increased risk: consider lifestyle action":"Within the lower-risk range";__S(1,b,[(typeof r==="undefined"?void 0:r)]);
       return __R(2,[(typeof r==="undefined"?void 0:r)],{ v:r1(r*100)/100, u:"", i:b+" (a simple rule: keep waist under half of height). Ref: Ashwell, standard reference." });
     };}},
 "pbw_ardsnet":{x:0,t:[{"k":"s","n":"base","e":"(if {sex} = “f” then 45.5 else 50)","r":[],"i":["sex"]},{"k":"s","n":"pbw","e":"[base] + 0.91 × ({ht} − 152.4)","r":["base"],"i":["ht"]},{"k":"r","n":null,"e":"[pbw]","r":["pbw"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1,r0=H.r0;return function(v){
@@ -1707,11 +1705,11 @@ window.MEDCALC_HOW={
       if(pbw<20) return { err:"Height too low for the formula" };
       return __R(2,[(typeof pbw==="undefined"?void 0:pbw)],{ v:r1(pbw), u:"kg", i:"Predicted body weight; lung-protective tidal volume ≈ "+r0(6*pbw)+" mL (6 mL/kg PBW). Ref: ARDSNet, N Engl J Med 2000." });
     };}},
-"fractional_shortening":{x:0,t:[{"k":"s","n":"fs","e":"({lvedd} − {lvesd}) ÷ {lvedd} × 100","r":[],"i":["lvedd","lvesd"]},{"k":"s","n":"b","e":"(if [fs] ≥ 25 then “Normal fractional shortening” else “Reduced — suggests impaired LV systolic function”)","r":["fs"],"i":[]},{"k":"r","n":null,"e":"[fs]","r":["fs"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
+"fractional_shortening":{x:0,t:[{"k":"s","n":"fs","e":"({lvedd} − {lvesd}) ÷ {lvedd} × 100","r":[],"i":["lvedd","lvesd"]},{"k":"s","n":"b","e":"(if [fs] ≥ 25 then “Normal fractional shortening” else “Reduced: suggests impaired LV systolic function”)","r":["fs"],"i":[]},{"k":"r","n":null,"e":"[fs]","r":["fs"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.lvedd)||!ok(v.lvesd)||v.lvedd<=0||v.lvesd<0) return ERR;
       if(v.lvesd>=v.lvedd) return { err:"End-systolic diameter should be smaller than end-diastolic" };
       var fs=(v.lvedd-v.lvesd)/v.lvedd*100;__S(0,fs,[]);
-      var b=fs>=25?"Normal fractional shortening":"Reduced — suggests impaired LV systolic function";__S(1,b,[(typeof fs==="undefined"?void 0:fs)]);
+      var b=fs>=25?"Normal fractional shortening":"Reduced: suggests impaired LV systolic function";__S(1,b,[(typeof fs==="undefined"?void 0:fs)]);
       return __R(2,[(typeof fs==="undefined"?void 0:fs)],{ v:r1(fs), u:"%", i:b+" (normal ~25–45%). Ref: standard echocardiography." });
     };}},
 "mifflin":{x:0,t:[{"k":"s","n":"bmr","e":"10 × {wt} + 6.25 × {ht} − 5 × {age} + (if {sex} = “f” then −161 else 5)","r":[],"i":["wt","ht","age","sex"]},{"k":"s","n":"tdee","e":"[bmr] × {activity}","r":["bmr"],"i":["activity"]},{"k":"r","n":null,"e":"[bmr]","r":["bmr"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
@@ -1725,9 +1723,9 @@ window.MEDCALC_HOW={
       var bf=1.20*v.bmi+0.23*v.age-10.8*(v.sex==="m"?1:0)-5.4;__S(0,bf,[]);
       return __R(1,[(typeof bf==="undefined"?void 0:bf)],{ v:r1(bf), u:"%", i:"Estimated body fat (Deurenberg); a population estimate, less accurate at extremes of physique. Ref: Deurenberg, Br J Nutr 1991." });
     };}},
-"sgarbossa_smith":{x:0,t:[{"k":"s","n":"pos","e":"{concordant_ste} or {concordant_std} or {discordant_ratio}","r":[],"i":["concordant_ste","concordant_std","discordant_ratio"]},{"k":"r","n":null,"e":"(if [pos] then “Positive — acute MI likely” else “Negative”)","r":["pos"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"sgarbossa_smith":{x:0,t:[{"k":"s","n":"pos","e":"{concordant_ste} or {concordant_std} or {discordant_ratio}","r":[],"i":["concordant_ste","concordant_std","discordant_ratio"]},{"k":"r","n":null,"e":"(if [pos] then “Positive: acute MI likely” else “Negative”)","r":["pos"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var pos=v.concordant_ste||v.concordant_std||v.discordant_ratio;__S(0,pos,[]);
-      return __R(1,[(typeof pos==="undefined"?void 0:pos)],{ v: pos?"Positive — acute MI likely":"Negative", u:"", i:(pos?"At least one modified Sgarbossa criterion met — consistent with acute coronary occlusion":"No criterion met; does not exclude MI — correlate clinically and with serial ECG/troponin")+". Ref: Smith, Ann Emerg Med 2012." });
+      return __R(1,[(typeof pos==="undefined"?void 0:pos)],{ v: pos?"Positive: acute MI likely":"Negative", u:"", i:(pos?"At least one modified Sgarbossa criterion met: consistent with acute coronary occlusion":"No criterion met; does not exclude MI: correlate clinically and with serial ECG/troponin")+". Ref: Smith, Ann Emerg Med 2012." });
     };}},
 "cao2":{x:0,t:[{"k":"s","n":"cao2","e":"1.34 × {hb} × {sao2} ÷ 100 + 0.003 × {pao2}","r":[],"i":["hb","sao2","pao2"]},{"k":"r","n":null,"e":"[cao2]","r":["cao2"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.hb)||!ok(v.sao2)||!ok(v.pao2)||v.hb<0||v.sao2<0||v.sao2>100||v.pao2<0) return ERR;
@@ -1756,13 +1754,13 @@ window.MEDCALC_HOW={
 "minute_ventilation":{x:0,t:[{"k":"s","n":"mv","e":"{rr} × {vt} ÷ 1000","r":[],"i":["rr","vt"]},{"k":"s","n":"b","e":null,"r":["mv"],"i":[]},{"k":"r","n":null,"e":"[mv]","r":["mv"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.rr)||!ok(v.vt)||v.rr<0||v.vt<0) return ERR;
       var mv=v.rr*v.vt/1000;__S(0,mv,[]);
-      var b=mv>10?"High — seen in metabolic acidosis, sepsis or anxiety":mv<5?"Low — hypoventilation":"Within the usual adult range";__S(1,b,[(typeof mv==="undefined"?void 0:mv)]);
+      var b=mv>10?"High: seen in metabolic acidosis, sepsis or anxiety":mv<5?"Low: hypoventilation":"Within the usual adult range";__S(1,b,[(typeof mv==="undefined"?void 0:mv)]);
       return __R(2,[(typeof mv==="undefined"?void 0:mv)],{ v:r1(mv), u:"L/min", i:b+". Ref: standard respiratory physiology." });
     };}},
-"ferriman_gallwey":{x:0,t:[{"k":"s","n":"keys","e":null,"r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["keys","a","k"],"i":[]},{"k":"s","n":"b","e":"(if [s] ≥ 8 then “Suggests hirsutism — evaluate for androgen excess (e.g. PCOS)” else “Below the usual hirsutism threshold”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"ferriman_gallwey":{x:0,t:[{"k":"s","n":"keys","e":null,"r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["keys","a","k"],"i":[]},{"k":"s","n":"b","e":"(if [s] ≥ 8 then “Suggests hirsutism: evaluate for androgen excess (e.g. PCOS)” else “Below the usual hirsutism threshold”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var keys=["lip","chin","chest","upper_abdo","lower_abdo","arm","thigh","upper_back","lower_back"];__S(0,keys,[]);
       var s=keys.reduce(function(a,k){return a+Number(v[k]);},0);__S(1,s,[(typeof keys==="undefined"?void 0:keys),(typeof a==="undefined"?void 0:a),(typeof k==="undefined"?void 0:k)]);
-      var b=s>=8?"Suggests hirsutism — evaluate for androgen excess (e.g. PCOS)":"Below the usual hirsutism threshold";__S(2,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=8?"Suggests hirsutism: evaluate for androgen excess (e.g. PCOS)":"Below the usual hirsutism threshold";__S(2,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/36", i:b+" (threshold ~8 in many populations; lower in some East Asian groups). Ref: Ferriman & Gallwey 1961." });
     };}},
 "rancho":{x:0,t:[{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":"“Level ” + {level}","r":[],"i":["level"]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1785,7 +1783,7 @@ window.MEDCALC_HOW={
 "binet":{x:0,t:[{"k":"s","n":"stage","e":null,"r":[],"i":["anaemia","thrombocytopenia","areas"]},{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":"“Stage ” + [stage]","r":["stage"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.areas)||v.areas<0||v.areas>5) return ERR;
       var stage=(v.anaemia||v.thrombocytopenia)?"C":(v.areas>=3)?"B":"A";__S(0,stage,[]);
-      var m={A:"Stage A — good prognosis",B:"Stage B — intermediate prognosis",C:"Stage C — poorer prognosis"};__S(1,m,[]);
+      var m={A:"Stage A: good prognosis",B:"Stage B: intermediate prognosis",C:"Stage C: poorer prognosis"};__S(1,m,[]);
       return __R(2,[(typeof stage==="undefined"?void 0:stage)],{ v:"Stage "+stage, u:"", i:m[stage]+". Ref: Binet, Cancer 1981." });
     };}},
 "ann_arbor":{x:0,t:[{"k":"s","n":"roman","e":null,"r":[],"i":["stage"]},{"k":"s","n":"suffix","e":"(if {extranodal} and {stage} < 4 then “E” else “”) + (if {bsymptoms} then “B” else “A”)","r":[],"i":["extranodal","stage","bsymptoms"]},{"k":"r","n":null,"e":"“Stage ” + [roman] + [suffix]","r":["roman","suffix"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1796,7 +1794,7 @@ window.MEDCALC_HOW={
 "iss_myeloma":{x:0,t:[{"k":"s","n":"stage","e":null,"r":[],"i":["b2m","alb"]},{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":"“Stage ” + [stage]","r":["stage"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.b2m)||!ok(v.alb)||v.b2m<0||v.alb<0) return ERR;
       var stage=v.b2m>=5.5?"III":(v.b2m<3.5&&v.alb>=35)?"I":"II";__S(0,stage,[]);
-      var m={I:"Stage I — best median survival",II:"Stage II — intermediate",III:"Stage III — poorest median survival"};__S(1,m,[]);
+      var m={I:"Stage I: best median survival",II:"Stage II: intermediate",III:"Stage III: poorest median survival"};__S(1,m,[]);
       return __R(2,[(typeof stage==="undefined"?void 0:stage)],{ v:"Stage "+stage, u:"", i:m[stage]+" (albumin in g/L). Consider R-ISS adding LDH and cytogenetics. Ref: Greipp, J Clin Oncol 2005 (ISS)." });
     };}},
 "katz_adl":{x:0,t:[{"k":"s","n":"s","e":null,"r":["k"],"i":[]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1834,11 +1832,11 @@ window.MEDCALC_HOW={
 "burn_tbsa":{x:0,t:[{"k":"s","n":"keys","e":null,"r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["keys","a","k"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var r1=H.r1;return function(v){
       var keys=["head","ant_trunk","post_trunk","right_arm","left_arm","right_leg","left_leg","perineum"];__S(0,keys,[]);
       var s=keys.reduce(function(a,k){return a+(Number(v[k])||0);},0);__S(1,s,[(typeof keys==="undefined"?void 0:keys),(typeof a==="undefined"?void 0:a),(typeof k==="undefined"?void 0:k)]);
-      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:r1(s), u:"% TBSA", i:"Adult rule of nines (children differ — larger head, smaller legs). For patchy burns the patient's palm ≈ 1% TBSA. Ref: Wallace rule of nines." });
+      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:r1(s), u:"% TBSA", i:"Adult rule of nines (children differ: larger head, smaller legs). For patchy burns the patient's palm ≈ 1% TBSA. Ref: Wallace rule of nines." });
     };}},
-"amts":{x:0,t:[{"k":"s","n":"s","e":null,"r":["k"],"i":[]},{"k":"s","n":"b","e":"(if [s] ≤ 6 then “Suggests cognitive impairment — consider formal assessment” else “Normal range”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"amts":{x:0,t:[{"k":"s","n":"s","e":null,"r":["k"],"i":[]},{"k":"s","n":"b","e":"(if [s] ≤ 6 then “Suggests cognitive impairment: consider formal assessment” else “Normal range”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=["age","time","address","year","place","persons","dob","history","monarch","count"].filter(function(k){return v[k];}).length;__S(0,s,[(typeof k==="undefined"?void 0:k)]);
-      var b=s<=6?"Suggests cognitive impairment — consider formal assessment":"Normal range";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<=6?"Suggests cognitive impairment: consider formal assessment":"Normal range";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:b+" (a score of ≤ 6 is the usual cut-off). Ref: Hodkinson, Age Ageing 1972 (AMTS)." });
     };}},
 "hama":{x:0,t:[{"k":"s","n":"keys","e":null,"r":[],"i":[]},{"k":"s","n":"s","e":null,"r":["keys","a","k"],"i":[]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1856,13 +1854,13 @@ window.MEDCALC_HOW={
 "absolute_retic":{x:0,t:[{"k":"s","n":"arc","e":"{retic} ÷ 100 × {rbc} × 1000","r":[],"i":["retic","rbc"]},{"k":"s","n":"b","e":null,"r":["arc"],"i":[]},{"k":"r","n":null,"e":"[arc]","r":["arc"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.retic)||!ok(v.rbc)||v.retic<0||v.rbc<0) return ERR;
       var arc=v.retic/100*v.rbc*1000;__S(0,arc,[]);
-      var b=arc>100?"Elevated — active erythropoiesis (haemolysis, blood loss, treatment response)":arc<25?"Low — inadequate marrow response":"Within the usual range";__S(1,b,[(typeof arc==="undefined"?void 0:arc)]);
+      var b=arc>100?"Elevated: active erythropoiesis (haemolysis, blood loss, treatment response)":arc<25?"Low: inadequate marrow response":"Within the usual range";__S(1,b,[(typeof arc==="undefined"?void 0:arc)]);
       return __R(2,[(typeof arc==="undefined"?void 0:arc)],{ v:r0(arc), u:"×10⁹/L", i:b+". Ref: standard haematology." });
     };}},
 "uacr":{x:0,t:[{"k":"s","n":"acr","e":"{alb} ÷ {cr}","r":[],"i":["alb","cr"]},{"k":"s","n":"b","e":null,"r":["acr"],"i":[]},{"k":"r","n":null,"e":"[acr]","r":["acr"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.alb)||!ok(v.cr)||v.cr<=0||v.alb<0) return ERR;
       var acr=v.alb/v.cr;__S(0,acr,[]);
-      var b=acr<3?"A1 — normal to mildly increased":acr<=30?"A2 — moderately increased (microalbuminuria)":"A3 — severely increased (macroalbuminuria)";__S(1,b,[(typeof acr==="undefined"?void 0:acr)]);
+      var b=acr<3?"A1: normal to mildly increased":acr<=30?"A2: moderately increased (microalbuminuria)":"A3: severely increased (macroalbuminuria)";__S(1,b,[(typeof acr==="undefined"?void 0:acr)]);
       return __R(2,[(typeof acr==="undefined"?void 0:acr)],{ v:r1(acr), u:"mg/mmol", i:b+" (KDIGO albuminuria category). Ref: KDIGO CKD guideline." });
     };}},
 "upcr":{x:0,t:[{"k":"s","n":"pcr","e":"{prot} ÷ {cr}","r":[],"i":["prot","cr"]},{"k":"s","n":"b","e":null,"r":["pcr"],"i":[]},{"k":"r","n":null,"e":"[pcr]","r":["pcr"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
@@ -1872,17 +1870,17 @@ window.MEDCALC_HOW={
       return __R(2,[(typeof pcr==="undefined"?void 0:pcr)],{ v:r1(pcr), u:"mg/mmol", i:b+" (nephrotic range roughly ≥ 300 mg/mmol). Ref: standard nephrology." });
     };}},
 "west_haven":{x:0,t:[{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":null,"r":[],"i":["grade"]}],f:function(H,__S,__C,__R,__P){return function(v){
-      var m={"0":"Minimal/covert HE — detectable only on specialised testing","1":"Grade I — trivial lack of awareness","2":"Grade II — lethargy and disorientation to time (asterixis usually present)","3":"Grade III — marked confusion and somnolence, rousable","4":"Grade IV — coma, unresponsive"};__S(0,m,[]);
+      var m={"0":"Minimal/covert HE: detectable only on specialised testing","1":"Grade I: trivial lack of awareness","2":"Grade II: lethargy and disorientation to time (asterixis usually present)","3":"Grade III: marked confusion and somnolence, rousable","4":"Grade IV: coma, unresponsive"};__S(0,m,[]);
       return __R(1,[],{ v:"Grade "+(v.grade==="0"?"0":["","I","II","III","IV"][Number(v.grade)]), u:"", i:m[v.grade]+". Ref: Conn / West Haven criteria." });
     };}},
-"cpss":{x:0,t:[{"k":"s","n":"n","e":"(if {face} then 1 else 0) + (if {arm} then 1 else 0) + (if {speech} then 1 else 0)","r":[],"i":["face","arm","speech"]},{"k":"s","n":"b","e":"(if [n] ≥ 1 then “Any abnormality — stroke likely; activate stroke pathway urgently” else “No CPSS abnormality (does not fully exclude stroke)”)","r":["n"],"i":[]},{"k":"r","n":null,"e":"[n]","r":["n"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"cpss":{x:0,t:[{"k":"s","n":"n","e":"(if {face} then 1 else 0) + (if {arm} then 1 else 0) + (if {speech} then 1 else 0)","r":[],"i":["face","arm","speech"]},{"k":"s","n":"b","e":"(if [n] ≥ 1 then “Any abnormality: stroke likely; activate stroke pathway urgently” else “No CPSS abnormality (does not fully exclude stroke)”)","r":["n"],"i":[]},{"k":"r","n":null,"e":"[n]","r":["n"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var n=(v.face?1:0)+(v.arm?1:0)+(v.speech?1:0);__S(0,n,[]);
-      var b=n>=1?"Any abnormality — stroke likely; activate stroke pathway urgently":"No CPSS abnormality (does not fully exclude stroke)";__S(1,b,[(typeof n==="undefined"?void 0:n)]);
+      var b=n>=1?"Any abnormality: stroke likely; activate stroke pathway urgently":"No CPSS abnormality (does not fully exclude stroke)";__S(1,b,[(typeof n==="undefined"?void 0:n)]);
       return __R(2,[(typeof n==="undefined"?void 0:n)],{ v:n, u:"/3", i:b+". Ref: Kothari, Ann Emerg Med 1999 (CPSS)." });
     };}},
-"rosier":{x:0,t:[{"k":"s","n":"s","e":"(if {face} then 1 else 0) + (if {arm} then 1 else 0) + (if {leg} then 1 else 0) + (if {speech} then 1 else 0) + (if {visual} then 1 else 0) − (if {loc} then 1 else 0) − (if {seizure} then 1 else 0)","r":[],"i":["face","arm","leg","speech","visual","loc","seizure"]},{"k":"s","n":"b","e":"(if [s] > 0 then “Stroke likely — assess for acute stroke pathway” else “Stroke less likely (score ≤ 0) — consider a mimic, but clinical judgement overrides”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"rosier":{x:0,t:[{"k":"s","n":"s","e":"(if {face} then 1 else 0) + (if {arm} then 1 else 0) + (if {leg} then 1 else 0) + (if {speech} then 1 else 0) + (if {visual} then 1 else 0) − (if {loc} then 1 else 0) − (if {seizure} then 1 else 0)","r":[],"i":["face","arm","leg","speech","visual","loc","seizure"]},{"k":"s","n":"b","e":"(if [s] > 0 then “Stroke likely: assess for acute stroke pathway” else “Stroke less likely (score ≤ 0): consider a mimic, but clinical judgement overrides”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(v.face?1:0)+(v.arm?1:0)+(v.leg?1:0)+(v.speech?1:0)+(v.visual?1:0)-(v.loc?1:0)-(v.seizure?1:0);__S(0,s,[]);
-      var b=s>0?"Stroke likely — assess for acute stroke pathway":"Stroke less likely (score ≤ 0) — consider a mimic, but clinical judgement overrides";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>0?"Stroke likely: assess for acute stroke pathway":"Stroke less likely (score ≤ 0): consider a mimic, but clinical judgement overrides";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Ref: Nor, Lancet Neurol 2005 (ROSIER)." });
     };}},
 "fick_co":{x:0,t:[{"k":"s","n":"avd","e":"13.4 × {hb} × ({sao2} − {svo2}) ÷ 100","r":[],"i":["hb","sao2","svo2"]},{"k":"s","n":"co","e":"{vo2} ÷ [avd]","r":["avd"],"i":["vo2"]},{"k":"s","n":"b","e":null,"r":["co"],"i":[]},{"k":"r","n":null,"e":"[co]","r":["co"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
@@ -1894,17 +1892,17 @@ window.MEDCALC_HOW={
       return __R(3,[(typeof co==="undefined"?void 0:co)],{ v:r1(co), u:"L/min", i:b+" (Fick principle). Ref: standard cardiovascular physiology." });
     };}},
 "fontaine":{x:0,t:[{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"s","n":"lab","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":null,"r":["lab"],"i":["stage"]}],f:function(H,__S,__C,__R,__P){return function(v){
-      var m={"1":"Asymptomatic disease","2a":"Mild intermittent claudication","2b":"Moderate-to-severe claudication","3":"Ischaemic rest pain (critical limb ischaemia)","4":"Tissue loss — ulceration or gangrene (critical limb ischaemia)"};__S(0,m,[]);
+      var m={"1":"Asymptomatic disease","2a":"Mild intermittent claudication","2b":"Moderate-to-severe claudication","3":"Ischaemic rest pain (critical limb ischaemia)","4":"Tissue loss: ulceration or gangrene (critical limb ischaemia)"};__S(0,m,[]);
       var lab={"1":"I","2a":"IIa","2b":"IIb","3":"III","4":"IV"};__S(1,lab,[]);
       return __R(2,[(typeof lab==="undefined"?void 0:lab)],{ v:"Stage "+lab[v.stage], u:"", i:m[v.stage]+". Stages III–IV = critical limb ischaemia. Ref: Fontaine classification." });
     };}},
 "rutherford":{x:0,t:[{"k":"s","n":"n","e":"{cat}","r":[],"i":["cat"]},{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":"“Category ” + [n]","r":["n"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var n=Number(v.cat);__S(0,n,[]);
       var m=["Asymptomatic","Mild claudication","Moderate claudication","Severe claudication","Ischaemic rest pain","Minor tissue loss (non-healing ulcer, focal gangrene)","Major tissue loss (extending above transmetatarsal, functional foot no longer salvageable)"];__S(1,m,[]);
-      return __R(2,[(typeof n==="undefined"?void 0:n)],{ v:"Category "+n, u:"", i:m[n]+(n>=4?" — critical limb ischaemia":"")+". Ref: Rutherford, J Vasc Surg 1997." });
+      return __R(2,[(typeof n==="undefined"?void 0:n)],{ v:"Category "+n, u:"", i:m[n]+(n>=4?": critical limb ischaemia":"")+". Ref: Rutherford, J Vasc Surg 1997." });
     };}},
 "salter_harris":{x:0,t:[{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":null,"r":[],"i":["type"]}],f:function(H,__S,__C,__R,__P){return function(v){
-      var m={"1":"Type I — fracture through the growth plate only (often radiographically occult)","2":"Type II — through the physis and metaphysis (commonest)","3":"Type III — through the physis into the epiphysis; intra-articular","4":"Type IV — across metaphysis, physis and epiphysis; intra-articular","5":"Type V — crush of the physis; high risk of growth arrest"};__S(0,m,[]);
+      var m={"1":"Type I: fracture through the growth plate only (often radiographically occult)","2":"Type II: through the physis and metaphysis (commonest)","3":"Type III: through the physis into the epiphysis; intra-articular","4":"Type IV: across metaphysis, physis and epiphysis; intra-articular","5":"Type V: crush of the physis; high risk of growth arrest"};__S(0,m,[]);
       return __R(1,[],{ v:"Type "+["","I","II","III","IV","V"][Number(v.type)], u:"", i:m[v.type]+" (higher types carry greater growth-disturbance risk). Ref: Salter & Harris 1963." });
     };}},
 "fitzpatrick":{x:0,t:[{"k":"s","n":"n","e":"{type}","r":[],"i":["type"]},{"k":"s","n":"b","e":null,"r":["n"],"i":[]},{"k":"r","n":null,"e":null,"r":["n"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1912,9 +1910,9 @@ window.MEDCALC_HOW={
       var b=n<=2?"Higher photosensitivity and skin-cancer risk; counsel strict photoprotection":n<=4?"Intermediate photosensitivity":"Lower burn risk but still counsel photoprotection; higher risk of dyspigmentation";__S(1,b,[(typeof n==="undefined"?void 0:n)]);
       return __R(2,[(typeof n==="undefined"?void 0:n)],{ v:"Type "+["","I","II","III","IV","V","VI"][n], u:"", i:b+". Ref: Fitzpatrick 1988." });
     };}},
-"lams":{x:0,t:[{"k":"s","n":"s","e":"{face} + {arm} + {grip}","r":[],"i":["face","arm","grip"]},{"k":"s","n":"b","e":"(if [s] ≥ 4 then “High — suggests large-vessel occlusion; consider a thrombectomy-capable centre” else “Lower likelihood of large-vessel occlusion”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"lams":{x:0,t:[{"k":"s","n":"s","e":"{face} + {arm} + {grip}","r":[],"i":["face","arm","grip"]},{"k":"s","n":"b","e":"(if [s] ≥ 4 then “High: suggests large-vessel occlusion; consider a thrombectomy-capable centre” else “Lower likelihood of large-vessel occlusion”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.face)+Number(v.arm)+Number(v.grip);__S(0,s,[]);
-      var b=s>=4?"High — suggests large-vessel occlusion; consider a thrombectomy-capable centre":"Lower likelihood of large-vessel occlusion";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=4?"High: suggests large-vessel occlusion; consider a thrombectomy-capable centre":"Lower likelihood of large-vessel occlusion";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/5", i:b+". Ref: Nazliel, Stroke 2008 (LAMS)." });
     };}},
 "robson":{x:0,t:[{"k":"c","n":null,"e":"{fetuses} = “multiple”","r":[],"i":["fetuses"]},{"k":"s","n":"g","e":"8","r":[],"i":[]},{"k":"c","n":null,"e":"{lie} = “transverse”","r":[],"i":["lie"]},{"k":"s","n":"g","e":"9","r":[],"i":[]},{"k":"c","n":null,"e":"{lie} = “breech”","r":[],"i":["lie"]},{"k":"s","n":"g","e":"(if {parity} = “nulliparous” then 6 else 7)","r":[],"i":["parity"]},{"k":"c","n":null,"e":"{gestation} = “preterm”","r":[],"i":["gestation"]},{"k":"s","n":"g","e":"10","r":[],"i":[]},{"k":"c","n":null,"e":"{prevcs} = “yes”","r":[],"i":["prevcs"]},{"k":"s","n":"g","e":"5","r":[],"i":[]},{"k":"c","n":null,"e":"{parity} = “nulliparous”","r":[],"i":["parity"]},{"k":"s","n":"g","e":"(if {onset} = “spontaneous” then 1 else 2)","r":[],"i":["onset"]},{"k":"s","n":"g","e":"(if {onset} = “spontaneous” then 3 else 4)","r":[],"i":["onset"]},{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":"“Group ” + [g]","r":["g"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -1926,9 +1924,9 @@ window.MEDCALC_HOW={
       var m={1:"Nulliparous, single cephalic, ≥37wk, spontaneous labour",2:"Nulliparous, single cephalic, ≥37wk, induced or pre-labour CS",3:"Multiparous (no prior CS), single cephalic, ≥37wk, spontaneous",4:"Multiparous (no prior CS), single cephalic, ≥37wk, induced or pre-labour CS",5:"Previous caesarean, single cephalic, ≥37wk",6:"Nulliparous, single breech",7:"Multiparous, single breech (incl. prior CS)",8:"Multiple pregnancy (incl. prior CS)",9:"Transverse or oblique lie (incl. prior CS)",10:"Single cephalic, <37wk (incl. prior CS)"};__S(13,m,[]);
       return __R(14,[(typeof g==="undefined"?void 0:g)],{ v:"Group "+g, u:"", i:m[g]+". Ref: Robson 2001 (WHO-endorsed CS audit)." });
     };}},
-"acr_eular_ra":{x:0,t:[{"k":"s","n":"s","e":"{joints} + {serology} + {acute} + {duration}","r":[],"i":["joints","serology","acute","duration"]},{"k":"s","n":"b","e":"(if [s] ≥ 6 then “Definite rheumatoid arthritis (score ≥ 6/10)” else “Does not meet classification (may still be RA — reassess over time)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"acr_eular_ra":{x:0,t:[{"k":"s","n":"s","e":"{joints} + {serology} + {acute} + {duration}","r":[],"i":["joints","serology","acute","duration"]},{"k":"s","n":"b","e":"(if [s] ≥ 6 then “Definite rheumatoid arthritis (score ≥ 6/10)” else “Does not meet classification (may still be RA: reassess over time)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.joints)+Number(v.serology)+Number(v.acute)+Number(v.duration);__S(0,s,[]);
-      var b=s>=6?"Definite rheumatoid arthritis (score ≥ 6/10)":"Does not meet classification (may still be RA — reassess over time)";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=6?"Definite rheumatoid arthritis (score ≥ 6/10)":"Does not meet classification (may still be RA: reassess over time)";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:b+". Ref: Aletaha, Arthritis Rheum 2010 (ACR/EULAR)." });
     };}},
 "corrected_age":{x:0,t:[{"k":"s","n":"corr","e":"{chrono} − (40 − {ga})","r":[],"i":["chrono","ga"]},{"k":"c","n":null,"e":"[corr] < 0","r":["corr"],"i":[]},{"k":"s","n":"corr","e":"0","r":[],"i":[]},{"k":"s","n":"wk","e":"[corr]","r":["corr"],"i":[]},{"k":"s","n":"d","e":"([corr] − [wk]) × 7","r":["corr","wk"],"i":[]},{"k":"r","n":null,"e":"[corr]","r":["corr"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
@@ -1950,14 +1948,14 @@ window.MEDCALC_HOW={
       return __R(1,[(typeof c==="undefined"?void 0:c)],{ v:r1(c), u:"×10⁹/L", i:"True white cell count after removing nucleated red cells that were counted as leukocytes. Ref: standard haematology." });
     };}},
 "gose":{x:0,t:[{"k":"s","n":"m","e":null,"r":[],"i":[]},{"k":"r","n":null,"e":"“GOS-E ” + {grade}","r":[],"i":["grade"]}],f:function(H,__S,__C,__R,__P){return function(v){
-      var m={"1":"Dead","2":"Vegetative state — unresponsive","3":"Lower severe disability — dependent for daily support","4":"Upper severe disability — dependent but some independence at home","5":"Lower moderate disability — independent but cannot resume prior work/social life","6":"Upper moderate disability — some reduction in work/social capacity","7":"Lower good recovery — minor deficits affecting daily life","8":"Upper good recovery — full recovery or minor residual symptoms"};__S(0,m,[]);
+      var m={"1":"Dead","2":"Vegetative state: unresponsive","3":"Lower severe disability: dependent for daily support","4":"Upper severe disability: dependent but some independence at home","5":"Lower moderate disability: independent but cannot resume prior work/social life","6":"Upper moderate disability: some reduction in work/social capacity","7":"Lower good recovery: minor deficits affecting daily life","8":"Upper good recovery: full recovery or minor residual symptoms"};__S(0,m,[]);
       return __R(1,[],{ v:"GOS-E "+v.grade, u:"", i:m[v.grade]+". Ref: Wilson, J Neurotrauma 1998 (GOS-E)." });
     };}},
 "paeds_weight":{x:0,t:[{"k":"s","n":"wt","e":"(if {age} ≤ 5 then 2 × {age} + 8 else 3 × {age} + 7)","r":[],"i":["age"]},{"k":"r","n":null,"e":"[wt]","r":["wt"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,r1=H.r1;return function(v){
       if(!ok(v.age)||v.age<0||v.age>12) return { err:"For age > 12 use measured or adult weight (APLS estimate validated 1–12 y)" };
       if(v.age<1) return { err:"Use a length-based method (e.g. Broselow tape) for infants < 1 year" };
       var wt=(v.age<=5)?2*v.age+8:3*v.age+7;__S(0,wt,[]);
-      return __R(1,[(typeof wt==="undefined"?void 0:wt)],{ v:r1(wt), u:"kg", i:"Estimated weight (APLS: 1–5y = 2×age+8; 6–12y = 3×age+7). An emergency estimate — weigh the child as soon as feasible. Ref: APLS." });
+      return __R(1,[(typeof wt==="undefined"?void 0:wt)],{ v:r1(wt), u:"kg", i:"Estimated weight (APLS: 1–5y = 2×age+8; 6–12y = 3×age+7). An emergency estimate: weigh the child as soon as feasible. Ref: APLS." });
     };}},
 "ett_size":{x:0,t:[{"k":"s","n":"uncuffed","e":"{age} ÷ 4 + 4","r":[],"i":["age"]},{"k":"s","n":"cuffed","e":"{age} ÷ 4 + 3.5","r":[],"i":["age"]},{"k":"s","n":"depth","e":"{age} ÷ 2 + 12","r":[],"i":["age"]},{"k":"r","n":null,"e":"[uncuffed]","r":["uncuffed"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.age)||v.age<1||v.age>14) return ERR;
@@ -1973,7 +1971,7 @@ window.MEDCALC_HOW={
 "cardiac_index":{x:0,t:[{"k":"s","n":"ci","e":"{co} ÷ {bsa}","r":[],"i":["co","bsa"]},{"k":"s","n":"b","e":null,"r":["ci"],"i":[]},{"k":"r","n":null,"e":"[ci]","r":["ci"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.co)||!ok(v.bsa)||v.bsa<=0||v.co<0) return ERR;
       var ci=v.co/v.bsa;__S(0,ci,[]);
-      var b=ci<2.2?"Low — consistent with a cardiogenic-shock / low-output state":ci>4?"High-output state":"Within the usual range";__S(1,b,[(typeof ci==="undefined"?void 0:ci)]);
+      var b=ci<2.2?"Low: consistent with a cardiogenic-shock / low-output state":ci>4?"High-output state":"Within the usual range";__S(1,b,[(typeof ci==="undefined"?void 0:ci)]);
       return __R(2,[(typeof ci==="undefined"?void 0:ci)],{ v:r1(ci), u:"L/min/m²", i:b+" (normal ~2.5–4.0). Ref: standard haemodynamics." });
     };}},
 "stroke_volume":{x:0,t:[{"k":"s","n":"sv","e":"{co} × 1000 ÷ {hr}","r":[],"i":["co","hr"]},{"k":"s","n":"svi","e":null,"r":["sv"],"i":["bsa"]},{"k":"s","n":"b","e":null,"r":["sv"],"i":[]},{"k":"r","n":null,"e":"[sv]","r":["sv"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
@@ -2005,31 +2003,31 @@ window.MEDCALC_HOW={
 "svr":{x:0,t:[{"k":"s","n":"svr","e":"({map} − {cvp}) ÷ {co} × 80","r":[],"i":["map","cvp","co"]},{"k":"s","n":"b","e":null,"r":["svr"],"i":[]},{"k":"r","n":null,"e":"[svr]","r":["svr"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.map)||!ok(v.cvp)||!ok(v.co)||v.co<=0) return ERR;
       var svr=(v.map-v.cvp)/v.co*80;__S(0,svr,[]);
-      var b=svr<800?"Low SVR — vasodilatory (e.g. sepsis, anaphylaxis)":svr>1200?"High SVR — vasoconstriction (e.g. cardiogenic/hypovolaemic shock)":"Within the usual range";__S(1,b,[(typeof svr==="undefined"?void 0:svr)]);
+      var b=svr<800?"Low SVR: vasodilatory (e.g. sepsis, anaphylaxis)":svr>1200?"High SVR: vasoconstriction (e.g. cardiogenic/hypovolaemic shock)":"Within the usual range";__S(1,b,[(typeof svr==="undefined"?void 0:svr)]);
       return __R(2,[(typeof svr==="undefined"?void 0:svr)],{ v:r0(svr), u:"dyn·s·cm⁻⁵", i:b+" (normal ~800–1200). Ref: standard haemodynamics." });
     };}},
-"mmrc_dyspnoea":{x:0,t:[{"k":"s","n":"g","e":"{grade} or 0","r":[],"i":["grade"]},{"k":"s","n":"b","e":"(if [g] ≥ 2 then “More symptoms (mMRC ≥2) — higher symptom-burden category in COPD assessment” else “Fewer symptoms (mMRC 0–1)”)","r":["g"],"i":[]},{"k":"r","n":null,"e":"[g]","r":["g"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"mmrc_dyspnoea":{x:0,t:[{"k":"s","n":"g","e":"{grade} or 0","r":[],"i":["grade"]},{"k":"s","n":"b","e":"(if [g] ≥ 2 then “More symptoms (mMRC ≥2): higher symptom-burden category in COPD assessment” else “Fewer symptoms (mMRC 0–1)”)","r":["g"],"i":[]},{"k":"r","n":null,"e":"[g]","r":["g"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var g=Number(v.grade)||0;__S(0,g,[]);
-      var b=g>=2?"More symptoms (mMRC ≥2) — higher symptom-burden category in COPD assessment":"Fewer symptoms (mMRC 0–1)";__S(1,b,[(typeof g==="undefined"?void 0:g)]);
+      var b=g>=2?"More symptoms (mMRC ≥2): higher symptom-burden category in COPD assessment":"Fewer symptoms (mMRC 0–1)";__S(1,b,[(typeof g==="undefined"?void 0:g)]);
       return __R(2,[(typeof g==="undefined"?void 0:g)],{ v:g, u:"grade", i:b+". Ref: Fletcher CM; mMRC scale (GOLD)." });
     };}},
 "canadian_cspine":{x:0,t:[{"k":"s","n":"highRisk","e":"{hr_age} or {hr_mech} or {hr_paraes}","r":[],"i":["hr_age","hr_mech","hr_paraes"]},{"k":"s","n":"anyLowRisk","e":"{lr_rearend} or {lr_sitting} or {lr_ambulatory} or {lr_delayed} or {lr_no_tenderness}","r":[],"i":["lr_rearend","lr_sitting","lr_ambulatory","lr_delayed","lr_no_tenderness"]},{"k":"c","n":null,"e":"[highRisk]","r":["highRisk"],"i":[],"g":1},{"k":"r","n":null,"e":"“Imaging indicated”","r":[],"i":[]},{"k":"c","n":null,"e":"not [anyLowRisk]","r":["anyLowRisk"],"i":[],"g":1},{"k":"r","n":null,"e":"“Imaging indicated”","r":[],"i":[]},{"k":"c","n":null,"e":"not {rotate}","r":[],"i":["rotate"],"g":1},{"k":"r","n":null,"e":"“Imaging indicated”","r":[],"i":[]},{"k":"r","n":null,"e":"“No imaging”","r":[],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var highRisk = v.hr_age||v.hr_mech||v.hr_paraes;__S(0,highRisk,[]);
       var anyLowRisk = v.lr_rearend||v.lr_sitting||v.lr_ambulatory||v.lr_delayed||v.lr_no_tenderness;__S(1,anyLowRisk,[]);
-      if(__C(2,[(typeof highRisk==="undefined"?void 0:highRisk)],(highRisk))) return __R(3,[],{ v:"Imaging indicated", u:"", i:"A high-risk factor is present — radiography is recommended before assessing neck movement." });
-      if(__C(4,[(typeof anyLowRisk==="undefined"?void 0:anyLowRisk)],(!anyLowRisk))) return __R(5,[],{ v:"Imaging indicated", u:"", i:"No low-risk factor permits safe assessment of movement — radiography is recommended." });
-      if(__C(6,[],(!v.rotate))) return __R(7,[],{ v:"Imaging indicated", u:"", i:"Low-risk factor present but unable to rotate the neck 45° both ways — radiography is recommended." });
-      return __R(8,[],{ v:"No imaging", u:"", i:"No high-risk factor, a low-risk factor allows safe assessment, and the neck rotates 45° both ways — imaging can be safely deferred. Applies only when GCS 15 and haemodynamically stable. Ref: Stiell IG, JAMA 2001." });
+      if(__C(2,[(typeof highRisk==="undefined"?void 0:highRisk)],(highRisk))) return __R(3,[],{ v:"Imaging indicated", u:"", i:"A high-risk factor is present: radiography is recommended before assessing neck movement." });
+      if(__C(4,[(typeof anyLowRisk==="undefined"?void 0:anyLowRisk)],(!anyLowRisk))) return __R(5,[],{ v:"Imaging indicated", u:"", i:"No low-risk factor permits safe assessment of movement: radiography is recommended." });
+      if(__C(6,[],(!v.rotate))) return __R(7,[],{ v:"Imaging indicated", u:"", i:"Low-risk factor present but unable to rotate the neck 45° both ways: radiography is recommended." });
+      return __R(8,[],{ v:"No imaging", u:"", i:"No high-risk factor, a low-risk factor allows safe assessment, and the neck rotates 45° both ways: imaging can be safely deferred. Applies only when GCS 15 and haemodynamically stable. Ref: Stiell IG, JAMA 2001." });
     };}},
-"nutric":{x:0,t:[{"k":"s","n":"s","e":"({age} or 0) + ({apache} or 0) + ({sofa} or 0) + ({comorb} or 0) + ({days} or 0)","r":[],"i":["age","apache","sofa","comorb","days"]},{"k":"s","n":"b","e":"(if [s] ≥ 5 then “High nutritional risk (5–9) — associated with worse outcomes; likely to benefit from aggressive nutrition support” else “Low nutritional risk (0–4)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"nutric":{x:0,t:[{"k":"s","n":"s","e":"({age} or 0) + ({apache} or 0) + ({sofa} or 0) + ({comorb} or 0) + ({days} or 0)","r":[],"i":["age","apache","sofa","comorb","days"]},{"k":"s","n":"b","e":"(if [s] ≥ 5 then “High nutritional risk (5–9): associated with worse outcomes; likely to benefit from aggressive nutrition support” else “Low nutritional risk (0–4)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(Number(v.age)||0)+(Number(v.apache)||0)+(Number(v.sofa)||0)+(Number(v.comorb)||0)+(Number(v.days)||0);__S(0,s,[]);
-      var b=s>=5?"High nutritional risk (5–9) — associated with worse outcomes; likely to benefit from aggressive nutrition support":"Low nutritional risk (0–4)";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=5?"High nutritional risk (5–9): associated with worse outcomes; likely to benefit from aggressive nutrition support":"Low nutritional risk (0–4)";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/9", i:b+". Modified NUTRIC. Ref: Heyland, Crit Care 2011; Rahman, Clin Nutr 2016." });
     };}},
 "lbm":{x:0,t:[{"k":"s","n":"lbm","e":"(if {sex} = “f” then 0.252 × {wt} + 0.473 × {ht} − 48.3 else 0.407 × {wt} + 0.267 × {ht} − 19.2)","r":[],"i":["sex","wt","ht"]},{"k":"r","n":null,"e":"[lbm]","r":["lbm"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.wt)||!ok(v.ht)||v.wt<=0||v.ht<=0) return ERR;
       var lbm = v.sex==="f" ? 0.252*v.wt+0.473*v.ht-48.3 : 0.407*v.wt+0.267*v.ht-19.2;__S(0,lbm,[]);
-      if(lbm<=0) return { err:"Inputs give a non-physiological result — check weight and height" };
+      if(lbm<=0) return { err:"Inputs give a non-physiological result: check weight and height" };
       return __R(1,[(typeof lbm==="undefined"?void 0:lbm)],{ v:r1(lbm), u:"kg", i:"Estimated lean body mass (Boer formula); useful for weight-based drug dosing. Ref: Boer P, Am J Physiol 1984." });
     };}},
 "tbw_watson":{x:0,t:[{"k":"c","n":null,"e":"{sex} = “f”","r":[],"i":["sex"]},{"k":"s","n":"tbw","e":"−2.097 + 0.1069 × {ht} + 0.2466 × {wt}","r":[],"i":["ht","wt"]},{"k":"s","n":"tbw","e":"2.447 − 0.09156 × {age} + 0.1074 × {ht} + 0.3362 × {wt}","r":[],"i":["age","ht","wt"]},{"k":"r","n":null,"e":"[tbw]","r":["tbw"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
@@ -2037,27 +2035,29 @@ window.MEDCALC_HOW={
       var tbw;
       if(__C(0,[],(v.sex==="f"))){ tbw = -2.097 + 0.1069*v.ht + 0.2466*v.wt;__S(1,tbw,[]); }
       else { if(!ok(v.age)||v.age<=0) return ERR; tbw = 2.447 - 0.09156*v.age + 0.1074*v.ht + 0.3362*v.wt;__S(2,tbw,[]); }
-      if(tbw<=0) return { err:"Inputs give a non-physiological result — check entries" };
+      if(tbw<=0) return { err:"Inputs give a non-physiological result: check entries" };
       return __R(3,[(typeof tbw==="undefined"?void 0:tbw)],{ v:r1(tbw), u:"L", i:"Estimated total body water (Watson formula); used in Kt/V and free-water calculations. Ref: Watson PE, Am J Clin Nutr 1980." });
     };}},
 "nitrogen_balance":{x:0,t:[{"k":"s","n":"nb","e":"{protein} ÷ 6.25 − ({uun} + 4)","r":[],"i":["protein","uun"]},{"k":"s","n":"b","e":null,"r":["nb"],"i":[]},{"k":"r","n":null,"e":"[nb]","r":["nb"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.protein)||!ok(v.uun)||v.protein<0||v.uun<0) return ERR;
       var nb = v.protein/6.25 - (v.uun + 4);__S(0,nb,[]);
-      var b = nb>0 ? "Positive balance (anabolic) — intake exceeds estimated losses" : nb<0 ? "Negative balance (catabolic) — losses exceed intake" : "Neutral balance";__S(1,b,[(typeof nb==="undefined"?void 0:nb)]);
+      var b = nb>0 ? "Positive balance (anabolic): intake exceeds estimated losses" : nb<0 ? "Negative balance (catabolic): losses exceed intake" : "Neutral balance";__S(1,b,[(typeof nb==="undefined"?void 0:nb)]);
       return __R(2,[(typeof nb==="undefined"?void 0:nb)],{ v:r1(nb), u:"g N/day", i:b+". The constant of 4 g approximates non-urea and non-urinary losses. Ref: standard clinical-nutrition reference." });
     };}},
-"pcl5":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":"(if [s] ≥ 33 then “At or above the common provisional-PTSD cut-off (~31–33) — a diagnostic interview is warranted” else “Below the common provisional-PTSD cut-off (~31–33)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
+"pcl5":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":"(if [s] ≥ 33 then “At or above the common provisional-PTSD cut-off (~31–33): a diagnostic interview is warranted” else “Below the common provisional-PTSD cut-off (~31–33)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0||v.total>80) return ERR;
       var s=Math.round(v.total);__S(0,s,[]);
-      var b = s>=33 ? "At or above the common provisional-PTSD cut-off (~31–33) — a diagnostic interview is warranted" : "Below the common provisional-PTSD cut-off (~31–33)";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b = s>=33 ? "At or above the common provisional-PTSD cut-off (~31–33): a diagnostic interview is warranted" : "Below the common provisional-PTSD cut-off (~31–33)";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/80", i:b+". Administer the full instrument from the US National Center for PTSD (public domain). Ref: Blevins, J Trauma Stress 2015." });
     };}},
-"allowable_blood_loss":{x:0,t:[{"k":"s","n":"ebv","e":"{ebv} × {wt}","r":[],"i":["ebv","wt"]},{"k":"s","n":"abl","e":"[ebv] × ({hi} − {hf}) ÷ {hi}","r":["ebv"],"i":["hi","hf"]},{"k":"r","n":null,"e":"[abl]","r":["abl"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
+"allowable_blood_loss":{x:0,t:[{"k":"s","n":"f","e":"{ebv}","r":[],"i":["ebv"]},{"k":"s","n":"ebv","e":"[f] × {wt}","r":["f"],"i":["wt"]},{"k":"s","n":"abl","e":"[ebv] × ({hi} − {hf}) ÷ {hi}","r":["ebv"],"i":["hi","hf"]},{"k":"r","n":null,"e":"[abl]","r":["abl"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.wt)||!ok(v.hi)||!ok(v.hf)||v.wt<=0||v.hi<=0||v.hf<=0) return ERR;
+      var f=parseFloat(v.ebv);__S(0,f,[]);
+      if(!ok(f)||f<=0) return ERR;
       if(v.hf>=v.hi) return { err:"Lowest acceptable haematocrit must be below the initial value" };
-      var ebv=Number(v.ebv)*v.wt;__S(0,ebv,[]);
-      var abl=ebv*(v.hi-v.hf)/v.hi;__S(1,abl,[(typeof ebv==="undefined"?void 0:ebv)]);
-      return __R(2,[(typeof abl==="undefined"?void 0:abl)],{ v:r0(abl), u:"mL", i:"Estimated maximum allowable blood loss before reaching the chosen haematocrit. Ref: Gross JB, Anesthesiology 1983." });
+      var ebv=f*v.wt;__S(1,ebv,[(typeof f==="undefined"?void 0:f)]);
+      var abl=ebv*(v.hi-v.hf)/v.hi;__S(2,abl,[(typeof ebv==="undefined"?void 0:ebv)]);
+      return __R(3,[(typeof abl==="undefined"?void 0:abl)],{ v:r0(abl), u:"mL", i:"Estimated maximum allowable blood loss before reaching the chosen haematocrit. Ref: Gross JB, Anesthesiology 1983." });
     };}},
 "sokolow_lyon":{x:0,t:[{"k":"s","n":"sum","e":"{sv1} + max({rv5}, {rv6})","r":[],"i":["sv1","rv5","rv6"]},{"k":"s","n":"b","e":"(if [sum] ≥ 35 then “Meets Sokolow-Lyon voltage criteria for LVH” else “Does not meet voltage criteria”)","r":["sum"],"i":[]},{"k":"r","n":null,"e":"[sum]","r":["sum"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.sv1)||!ok(v.rv5)||!ok(v.rv6)||v.sv1<0||v.rv5<0||v.rv6<0) return ERR;
@@ -2070,12 +2070,12 @@ window.MEDCALC_HOW={
       var s=Math.round(v.age);__S(0,s,[]);
       if(__C(1,[],(v.male))){__P[2]=s;s+=10;__S(2,s,[__P[2]]);} if(__C(3,[],(v.cancer))){__P[4]=s;s+=30;__S(4,s,[__P[4]]);} if(__C(5,[],(v.chf))){__P[6]=s;s+=10;__S(6,s,[__P[6]]);} if(__C(7,[],(v.lung))){__P[8]=s;s+=10;__S(8,s,[__P[8]]);} if(__C(9,[],(v.hr110))){__P[10]=s;s+=20;__S(10,s,[__P[10]]);}
       if(__C(11,[],(v.sbp100))){__P[12]=s;s+=30;__S(12,s,[__P[12]]);} if(__C(13,[],(v.rr30))){__P[14]=s;s+=20;__S(14,s,[__P[14]]);} if(__C(15,[],(v.temp36))){__P[16]=s;s+=20;__S(16,s,[__P[16]]);} if(__C(17,[],(v.ams))){__P[18]=s;s+=60;__S(18,s,[__P[18]]);} if(__C(19,[],(v.sat90))){__P[20]=s;s+=20;__S(20,s,[__P[20]]);}
-      var cls=s<=65?"Class I — very low 30-day mortality":s<=85?"Class II — low":s<=105?"Class III — intermediate":s<=125?"Class IV — high":"Class V — very high";__S(21,cls,[(typeof s==="undefined"?void 0:s)]);
+      var cls=s<=65?"Class I: very low 30-day mortality":s<=85?"Class II: low":s<=105?"Class III: intermediate":s<=125?"Class IV: high":"Class V: very high";__S(21,cls,[(typeof s==="undefined"?void 0:s)]);
       return __R(22,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:cls+". Classes I–II may be considered for outpatient management. Ref: Aujesky, Am J Respir Crit Care Med 2005." });
     };}},
 "gold_group":{x:0,t:[{"k":"s","n":"g","e":null,"r":[],"i":["exac","symp"]},{"k":"s","n":"d","e":null,"r":["g"],"i":[]},{"k":"r","n":null,"e":"“Group ” + [g]","r":["g"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var g = v.exac ? "E" : (v.symp ? "B" : "A");__S(0,g,[]);
-      var d = g==="E" ? "Group E — high exacerbation risk; consider LABA+LAMA (add ICS if blood eosinophilia)" : g==="B" ? "Group B — more symptoms, low exacerbation risk; LABA+LAMA" : "Group A — few symptoms, low exacerbation risk; a bronchodilator";__S(1,d,[(typeof g==="undefined"?void 0:g)]);
+      var d = g==="E" ? "Group E: high exacerbation risk; consider LABA+LAMA (add ICS if blood eosinophilia)" : g==="B" ? "Group B: more symptoms, low exacerbation risk; LABA+LAMA" : "Group A: few symptoms, low exacerbation risk; a bronchodilator";__S(1,d,[(typeof g==="undefined"?void 0:g)]);
       return __R(2,[(typeof g==="undefined"?void 0:g)],{ v:"Group "+g, u:"", i:d+". Ref: GOLD 2023 report." });
     };}},
 "scorad":{x:0,t:[{"k":"s","n":"B","e":"({erythema} or 0) + ({oedema} or 0) + ({oozing} or 0) + ({excoriation} or 0) + ({lichen} or 0) + ({dryness} or 0)","r":[],"i":["erythema","oedema","oozing","excoriation","lichen","dryness"]},{"k":"s","n":"C","e":"{pruritus} + {sleep}","r":[],"i":["pruritus","sleep"]},{"k":"s","n":"score","e":"{extent} ÷ 5 + 7 × [B] ÷ 2 + [C]","r":["B","C"],"i":["extent"]},{"k":"s","n":"b","e":null,"r":["score"],"i":[]},{"k":"r","n":null,"e":"[score]","r":["score"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
@@ -2106,9 +2106,9 @@ window.MEDCALC_HOW={
       var b=s===0?"Relaxed and comfortable":s<=3?"Mild discomfort":s<=6?"Moderate pain":"Severe discomfort/pain";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:b+". Ref: Merkel S, Pediatr Nurs 1997 (FLACC)." });
     };}},
-"bacterial_meningitis_score":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":"(if [s] = 0 then “Very low risk of bacterial meningitis — bacterial meningitis is very unlikely” else “Not very low risk — a predictor is present; manage for possible bacterial meningitis”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"bacterial_meningitis_score":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":"(if [s] = 0 then “Very low risk of bacterial meningitis: bacterial meningitis is very unlikely” else “Not very low risk: a predictor is present; manage for possible bacterial meningitis”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]);["gram","csf_anc","csf_protein","blood_anc","seizure"].forEach(function(k){if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=s;s++;__S(2,s,[__P[2]]);}});
-      var b=s===0?"Very low risk of bacterial meningitis — bacterial meningitis is very unlikely":"Not very low risk — a predictor is present; manage for possible bacterial meningitis";__S(3,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s===0?"Very low risk of bacterial meningitis: bacterial meningitis is very unlikely":"Not very low risk: a predictor is present; manage for possible bacterial meningitis";__S(3,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/5", i:b+". Validated in children >2 months, not critically ill and not pre-treated with antibiotics. Ref: Nigrovic, JAMA 2007." });
     };}},
 "modified_fisher":{x:0,t:[{"k":"s","n":"sah","e":"{sah} or 0","r":[],"i":["sah"]},{"k":"s","n":"ivh","e":"(if {ivh} then 1 else 0)","r":[],"i":["ivh"]},{"k":"c","n":null,"e":"[sah] = 0","r":["sah"],"i":[]},{"k":"s","n":"g","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"[sah] = 1","r":["sah"],"i":[]},{"k":"s","n":"g","e":"(if [ivh] then 2 else 1)","r":["ivh"],"i":[]},{"k":"s","n":"g","e":"(if [ivh] then 4 else 3)","r":["ivh"],"i":[]},{"k":"s","n":"risk","e":null,"r":["g"],"i":[]},{"k":"r","n":null,"e":"[g]","r":["g"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -2153,10 +2153,10 @@ window.MEDCALC_HOW={
       var b=mva<1?"Severe mitral stenosis":mva<=1.5?"Moderate mitral stenosis":mva<2?"Mild mitral stenosis":"Normal valve area";__S(1,b,[(typeof mva==="undefined"?void 0:mva)]);
       return __R(2,[(typeof mva==="undefined"?void 0:mva)],{ v:Math.round(mva*100)/100, u:"cm²", i:b+" (severe <1.0, moderate 1.0–1.5, mild 1.5–2.0 cm²). The empirical constant 220 is unreliable soon after valvuloplasty or with significant aortic regurgitation. Ref: Hatle, Circulation 1979." });
     };}},
-"cardiac_power":{x:0,t:[{"k":"s","n":"cpo","e":"{map} × {co} ÷ 451","r":[],"i":["map","co"]},{"k":"s","n":"b","e":"(if [cpo] < 0.6 then “Low — associated with high mortality in cardiogenic shock” else “Above the common cardiogenic-shock threshold”)","r":["cpo"],"i":[]},{"k":"r","n":null,"e":"[cpo] × 100 ÷ 100","r":["cpo"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
+"cardiac_power":{x:0,t:[{"k":"s","n":"cpo","e":"{map} × {co} ÷ 451","r":[],"i":["map","co"]},{"k":"s","n":"b","e":"(if [cpo] < 0.6 then “Low: associated with high mortality in cardiogenic shock” else “Above the common cardiogenic-shock threshold”)","r":["cpo"],"i":[]},{"k":"r","n":null,"e":"[cpo] × 100 ÷ 100","r":["cpo"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.map)||!ok(v.co)||v.map<0||v.co<0) return ERR;
       var cpo=v.map*v.co/451;__S(0,cpo,[]);
-      var b=cpo<0.6?"Low — associated with high mortality in cardiogenic shock":"Above the common cardiogenic-shock threshold";__S(1,b,[(typeof cpo==="undefined"?void 0:cpo)]);
+      var b=cpo<0.6?"Low: associated with high mortality in cardiogenic shock":"Above the common cardiogenic-shock threshold";__S(1,b,[(typeof cpo==="undefined"?void 0:cpo)]);
       return __R(2,[(typeof cpo==="undefined"?void 0:cpo)],{ v:Math.round(cpo*100)/100, u:"W", i:b+" (a value <0.6 W predicts worse outcomes in cardiogenic shock). Ref: Fincke, J Am Coll Cardiol 2004." });
     };}},
 "do2":{x:0,t:[{"k":"s","n":"dissolved","e":null,"r":[],"i":["pao2"]},{"k":"s","n":"cao2","e":"1.34 × {hb} × {sao2} ÷ 100 + [dissolved]","r":["dissolved"],"i":["hb","sao2"]},{"k":"s","n":"do2","e":"{co} × [cao2] × 10","r":["cao2"],"i":["co"]},{"k":"s","n":"b","e":null,"r":["do2"],"i":[]},{"k":"r","n":null,"e":"[do2]","r":["do2"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0,r1=H.r1;return function(v){
@@ -2187,7 +2187,7 @@ window.MEDCALC_HOW={
       var tbw=Number(v.sex)*v.wt;__S(0,tbw,[]);
       var change=(Number(v.fluid)-v.na)/(tbw+1);__S(1,change,[(typeof tbw==="undefined"?void 0:tbw)]);
       var dir=change>0?"rise":change<0?"fall":"no change";__S(2,dir,[(typeof change==="undefined"?void 0:change)]);
-      return __R(3,[(typeof change==="undefined"?void 0:change)],{ v:Math.round(change*100)/100, u:"mmol/L per L", i:"Estimated "+dir+" in serum sodium per litre infused (TBW ≈ "+r1(tbw)+" L). Correct hyponatraemia slowly — generally no more than ~8–10 mmol/L in 24 h. Ref: Adrogué & Madias, N Engl J Med 2000." });
+      return __R(3,[(typeof change==="undefined"?void 0:change)],{ v:Math.round(change*100)/100, u:"mmol/L per L", i:"Estimated "+dir+" in serum sodium per litre infused (TBW ≈ "+r1(tbw)+" L). Correct hyponatraemia slowly: generally no more than ~8–10 mmol/L in 24 h. Ref: Adrogué & Madias, N Engl J Med 2000." });
     };}},
 "measured_crcl":{x:0,t:[{"k":"s","n":"mins","e":"{hours} × 60","r":[],"i":["hours"]},{"k":"s","n":"crcl","e":"{ucr} × {uvol} ÷ ({pcr} × [mins])","r":["mins"],"i":["ucr","uvol","pcr"]},{"k":"r","n":null,"e":"[crcl]","r":["crcl"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.ucr)||!ok(v.uvol)||!ok(v.pcr)||!ok(v.hours)||v.ucr<0||v.uvol<0||v.pcr<=0||v.hours<=0) return ERR;
@@ -2195,36 +2195,36 @@ window.MEDCALC_HOW={
       var crcl=(v.ucr*v.uvol)/(v.pcr*mins);__S(1,crcl,[(typeof mins==="undefined"?void 0:mins)]);
       return __R(2,[(typeof crcl==="undefined"?void 0:crcl)],{ v:r1(crcl), u:"mL/min", i:"Measured creatinine clearance (units cancel provided urine and serum creatinine are in the same units). Consider indexing to body surface area. Ref: standard clearance formula." });
     };}},
-"bard":{x:0,t:[{"k":"s","n":"ratio","e":"{ast} ÷ {alt}","r":[],"i":["ast","alt"]},{"k":"s","n":"s","e":"(if {bmi} ≥ 28 then 1 else 0) + (if [ratio] ≥ 0.8 then 2 else 0) + (if {dm} then 1 else 0)","r":["ratio"],"i":["bmi","dm"]},{"k":"s","n":"b","e":"(if [s] ≥ 2 then “Higher risk of advanced fibrosis — consider further assessment” else “Low risk — advanced fibrosis unlikely (high negative predictive value)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
+"bard":{x:0,t:[{"k":"s","n":"ratio","e":"{ast} ÷ {alt}","r":[],"i":["ast","alt"]},{"k":"s","n":"s","e":"(if {bmi} ≥ 28 then 1 else 0) + (if [ratio] ≥ 0.8 then 2 else 0) + (if {dm} then 1 else 0)","r":["ratio"],"i":["bmi","dm"]},{"k":"s","n":"b","e":"(if [s] ≥ 2 then “Higher risk of advanced fibrosis: consider further assessment” else “Low risk: advanced fibrosis unlikely (high negative predictive value)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.bmi)||!ok(v.ast)||!ok(v.alt)||v.bmi<=0||v.ast<0||v.alt<=0) return ERR;
       var ratio=v.ast/v.alt;__S(0,ratio,[]);
       var s=(v.bmi>=28?1:0)+(ratio>=0.8?2:0)+(v.dm?1:0);__S(1,s,[(typeof ratio==="undefined"?void 0:ratio)]);
-      var b=s>=2?"Higher risk of advanced fibrosis — consider further assessment":"Low risk — advanced fibrosis unlikely (high negative predictive value)";__S(2,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=2?"Higher risk of advanced fibrosis: consider further assessment":"Low risk: advanced fibrosis unlikely (high negative predictive value)";__S(2,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/4", i:b+" (AST/ALT ratio "+(Math.round(ratio*100)/100)+"). Ref: Harrison, Gut 2008 (BARD)." });
     };}},
-"cpis":{x:0,t:[{"k":"s","n":"s","e":"({temp} or 0) + ({wbc} or 0) + ({secretions} or 0) + ({oxy} or 0) + ({cxr} or 0) + ({culture} or 0)","r":[],"i":["temp","wbc","secretions","oxy","cxr","culture"]},{"k":"s","n":"b","e":"(if [s] > 6 then “Score >6 supports investigation/treatment for VAP” else “Score ≤6 — pneumonia less likely”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"cpis":{x:0,t:[{"k":"s","n":"s","e":"({temp} or 0) + ({wbc} or 0) + ({secretions} or 0) + ({oxy} or 0) + ({cxr} or 0) + ({culture} or 0)","r":[],"i":["temp","wbc","secretions","oxy","cxr","culture"]},{"k":"s","n":"b","e":"(if [s] > 6 then “Score >6 supports investigation/treatment for VAP” else “Score ≤6: pneumonia less likely”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(Number(v.temp)||0)+(Number(v.wbc)||0)+(Number(v.secretions)||0)+(Number(v.oxy)||0)+(Number(v.cxr)||0)+(Number(v.culture)||0);__S(0,s,[]);
-      var b=s>6?"Score >6 supports investigation/treatment for VAP":"Score ≤6 — pneumonia less likely";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>6?"Score >6 supports investigation/treatment for VAP":"Score ≤6: pneumonia less likely";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/12", i:b+". A guide only, with modest accuracy. Ref: Pugin, Am Rev Respir Dis 1991 (CPIS)." });
     };}},
 "kawasaki":{x:0,t:[{"k":"s","n":"f","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"f","e":"[f] + 1","r":["f"],"i":[],"o":"+"},{"k":"s","n":"complete","e":"{fever} and [f] ≥ 4","r":["f"],"i":["fever"]},{"k":"s","n":"b","e":null,"r":["complete","f"],"i":["fever"]},{"k":"r","n":null,"e":"(if [complete] then “Complete KD” else [f] + “/5 features”)","r":["complete","f"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var f=0;__S(0,f,[]);["conj","oral","nodes","extremity","rash"].forEach(function(k){if(__C(1,[(typeof k==="undefined"?void 0:k)],(v[k]))){__P[2]=f;f++;__S(2,f,[__P[2]]);}});
       var complete = v.fever && f>=4;__S(3,complete,[(typeof f==="undefined"?void 0:f)]);
-      var b = complete ? "Meets criteria for complete Kawasaki disease ("+f+"/5 principal features with fever)" : v.fever ? "Does not meet complete criteria ("+f+"/5 features) — consider incomplete Kawasaki disease, especially in infants; check CRP/ESR and echocardiography" : "Fever ≥5 days is generally required (diagnosis is possible on day 4 with ≥4 features)";__S(4,b,[(typeof complete==="undefined"?void 0:complete),(typeof f==="undefined"?void 0:f)]);
+      var b = complete ? "Meets criteria for complete Kawasaki disease ("+f+"/5 principal features with fever)" : v.fever ? "Does not meet complete criteria ("+f+"/5 features): consider incomplete Kawasaki disease, especially in infants; check CRP/ESR and echocardiography" : "Fever ≥5 days is generally required (diagnosis is possible on day 4 with ≥4 features)";__S(4,b,[(typeof complete==="undefined"?void 0:complete),(typeof f==="undefined"?void 0:f)]);
       return __R(5,[(typeof complete==="undefined"?void 0:complete),(typeof f==="undefined"?void 0:f)],{ v:(complete?"Complete KD":f+"/5 features"), u:"", i:b+". Ref: McCrindle, Circulation 2017 (AHA)." });
     };}},
-"cci_platelet":{x:0,t:[{"k":"s","n":"inc","e":"{post} − {pre}","r":[],"i":["post","pre"]},{"k":"s","n":"cci","e":"[inc] × 1000 × {bsa} ÷ {dose}","r":["inc"],"i":["bsa","dose"]},{"k":"s","n":"b","e":"(if [cci] < 7500 then “Low increment — suggests refractoriness if measured ~10–60 min post-transfusion (consider immune and non-immune causes)” else “Adequate increment”)","r":["cci"],"i":[]},{"k":"r","n":null,"e":"[cci]","r":["cci"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
+"cci_platelet":{x:0,t:[{"k":"s","n":"inc","e":"{post} − {pre}","r":[],"i":["post","pre"]},{"k":"s","n":"cci","e":"[inc] × 1000 × {bsa} ÷ {dose}","r":["inc"],"i":["bsa","dose"]},{"k":"s","n":"b","e":"(if [cci] < 7500 then “Low increment: suggests refractoriness if measured ~10–60 min post-transfusion (consider immune and non-immune causes)” else “Adequate increment”)","r":["cci"],"i":[]},{"k":"r","n":null,"e":"[cci]","r":["cci"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.pre)||!ok(v.post)||!ok(v.bsa)||!ok(v.dose)||v.bsa<=0||v.dose<=0) return ERR;
       var inc=v.post-v.pre;__S(0,inc,[]);
       var cci=(inc*1000)*v.bsa/v.dose;__S(1,cci,[(typeof inc==="undefined"?void 0:inc)]);
-      var b=cci<7500?"Low increment — suggests refractoriness if measured ~10–60 min post-transfusion (consider immune and non-immune causes)":"Adequate increment";__S(2,b,[(typeof cci==="undefined"?void 0:cci)]);
+      var b=cci<7500?"Low increment: suggests refractoriness if measured ~10–60 min post-transfusion (consider immune and non-immune causes)":"Adequate increment";__S(2,b,[(typeof cci==="undefined"?void 0:cci)]);
       return __R(3,[(typeof cci==="undefined"?void 0:cci)],{ v:r0(cci), u:"", i:b+" (increment "+r0(inc)+" ×10⁹/L). A 10–60 min CCI <7500 (or 1 h <5000) suggests refractoriness. Ref: standard transfusion reference." });
     };}},
 "dvi_aortic":{x:0,t:[{"k":"s","n":"dvi","e":"{lvot} ÷ {av}","r":[],"i":["lvot","av"]},{"k":"s","n":"b","e":null,"r":["dvi"],"i":[]},{"k":"r","n":null,"e":"[dvi] × 100 ÷ 100","r":["dvi"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.lvot)||!ok(v.av)||v.lvot<=0||v.av<=0) return ERR;
       var dvi=v.lvot/v.av;__S(0,dvi,[]);
       var b=dvi<=0.25?"Severe aortic stenosis":dvi<0.5?"Non-severe / moderate range":"Unlikely severe stenosis";__S(1,b,[(typeof dvi==="undefined"?void 0:dvi)]);
-      return __R(2,[(typeof dvi==="undefined"?void 0:dvi)],{ v:Math.round(dvi*100)/100, u:"", i:b+" (DVI ≤0.25 indicates severe AS; use the same measure — VTI or peak velocity — for both). Ref: ASE valve-stenosis guideline." });
+      return __R(2,[(typeof dvi==="undefined"?void 0:dvi)],{ v:Math.round(dvi*100)/100, u:"", i:b+" (DVI ≤0.25 indicates severe AS; use the same measure, VTI or peak velocity, for both). Ref: ASE valve-stenosis guideline." });
     };}},
 "lv_mass":{x:0,t:[{"k":"s","n":"sum","e":"{lvidd} + {pwtd} + {ivsd}","r":[],"i":["lvidd","pwtd","ivsd"]},{"k":"s","n":"mass","e":"0.8 × 1.04 × ([sum]^3 − {lvidd}^3) + 0.6","r":["sum"],"i":["lvidd"]},{"k":"s","n":"idx","e":null,"r":["mass"],"i":["bsa"]},{"k":"r","n":null,"e":"[mass]","r":["mass"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.lvidd)||!ok(v.ivsd)||!ok(v.pwtd)||v.lvidd<=0||v.ivsd<0||v.pwtd<0) return ERR;
@@ -2236,20 +2236,20 @@ window.MEDCALC_HOW={
 "e_over_e_prime":{x:0,t:[{"k":"s","n":"r","e":"{e} ÷ {eprime}","r":[],"i":["e","eprime"]},{"k":"s","n":"b","e":null,"r":["r"],"i":[]},{"k":"r","n":null,"e":"[r] × 10 ÷ 10","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.e)||!ok(v.eprime)||v.e<0||v.eprime<=0) return ERR;
       var r=v.e/v.eprime;__S(0,r,[]);
-      var b=r>14?"Elevated — suggests raised LV filling pressure/LAP":r<8?"Normal LV filling pressure":"Indeterminate — use additional diastolic parameters";__S(1,b,[(typeof r==="undefined"?void 0:r)]);
+      var b=r>14?"Elevated: suggests raised LV filling pressure/LAP":r<8?"Normal LV filling pressure":"Indeterminate: use additional diastolic parameters";__S(1,b,[(typeof r==="undefined"?void 0:r)]);
       return __R(2,[(typeof r==="undefined"?void 0:r)],{ v:Math.round(r*10)/10, u:"", i:b+" (average E/e′ >14 suggests elevated filling pressure; <8 normal). Ref: ASE/EACVI diastolic-function guideline 2016." });
     };}},
-"rsbi":{x:0,t:[{"k":"s","n":"rsbi","e":"{rr} ÷ ({vt} ÷ 1000)","r":[],"i":["rr","vt"]},{"k":"s","n":"b","e":"(if [rsbi] > 105 then “High — predicts a higher chance of weaning/extubation failure” else “≤105 — more consistent with successful weaning”)","r":["rsbi"],"i":[]},{"k":"r","n":null,"e":"[rsbi]","r":["rsbi"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
+"rsbi":{x:0,t:[{"k":"s","n":"rsbi","e":"{rr} ÷ ({vt} ÷ 1000)","r":[],"i":["rr","vt"]},{"k":"s","n":"b","e":"(if [rsbi] > 105 then “High: predicts a higher chance of weaning/extubation failure” else “≤105: more consistent with successful weaning”)","r":["rsbi"],"i":[]},{"k":"r","n":null,"e":"[rsbi]","r":["rsbi"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.rr)||!ok(v.vt)||v.rr<0||v.vt<=0) return ERR;
       var rsbi=v.rr/(v.vt/1000);__S(0,rsbi,[]);
-      var b=rsbi>105?"High — predicts a higher chance of weaning/extubation failure":"≤105 — more consistent with successful weaning";__S(1,b,[(typeof rsbi==="undefined"?void 0:rsbi)]);
+      var b=rsbi>105?"High: predicts a higher chance of weaning/extubation failure":"≤105: more consistent with successful weaning";__S(1,b,[(typeof rsbi==="undefined"?void 0:rsbi)]);
       return __R(2,[(typeof rsbi==="undefined"?void 0:rsbi)],{ v:r0(rsbi), u:"breaths/min/L", i:b+" (threshold ~105). Ref: Yang & Tobin, N Engl J Med 1991." });
     };}},
 "vis_score":{x:0,t:[{"k":"s","n":"dop","e":"{dopamine} or 0","r":[],"i":["dopamine"]},{"k":"s","n":"dob","e":"{dobutamine} or 0","r":[],"i":["dobutamine"]},{"k":"s","n":"mil","e":"{milrinone} or 0","r":[],"i":["milrinone"]},{"k":"s","n":"adr","e":"{adrenaline} or 0","r":[],"i":["adrenaline"]},{"k":"s","n":"nor","e":"{noradrenaline} or 0","r":[],"i":["noradrenaline"]},{"k":"s","n":"vaso","e":"{vasopressin} or 0","r":[],"i":["vasopressin"]},{"k":"s","n":"vis","e":"[dop] + [dob] + 10 × [mil] + 100 × [adr] + 100 × [nor] + 10000 × [vaso]","r":["dop","dob","mil","adr","nor","vaso"],"i":[]},{"k":"s","n":"b","e":null,"r":["vis"],"i":[]},{"k":"r","n":null,"e":"[vis] × 10 ÷ 10","r":["vis"],"i":[]}],f:function(H,__S,__C,__R,__P){var ERR=H.ERR;return function(v){
       var dop=Number(v.dopamine)||0, dob=Number(v.dobutamine)||0, mil=Number(v.milrinone)||0, adr=Number(v.adrenaline)||0, nor=Number(v.noradrenaline)||0, vaso=Number(v.vasopressin)||0;__S(0,dop,[]);__S(1,dob,[]);__S(2,mil,[]);__S(3,adr,[]);__S(4,nor,[]);__S(5,vaso,[]);
       if(dop<0||dob<0||mil<0||adr<0||nor<0||vaso<0) return ERR;
       var vis=dop+dob+10*mil+100*adr+100*nor+10000*vaso;__S(6,vis,[(typeof dop==="undefined"?void 0:dop),(typeof dob==="undefined"?void 0:dob),(typeof mil==="undefined"?void 0:mil),(typeof adr==="undefined"?void 0:adr),(typeof nor==="undefined"?void 0:nor),(typeof vaso==="undefined"?void 0:vaso)]);
-      var b=vis>=20?"High vasoactive support — associated with worse outcomes":vis>0?"Moderate/low support":"No vasoactive support";__S(7,b,[(typeof vis==="undefined"?void 0:vis)]);
+      var b=vis>=20?"High vasoactive support: associated with worse outcomes":vis>0?"Moderate/low support":"No vasoactive support";__S(7,b,[(typeof vis==="undefined"?void 0:vis)]);
       return __R(8,[(typeof vis==="undefined"?void 0:vis)],{ v:Math.round(vis*10)/10, u:"", i:b+" (a VIS ≥20–25 has been linked to poorer outcomes). Ref: Gaies, Pediatr Crit Care Med 2010 (VIS)." });
     };}},
 "fli":{x:0,t:[{"k":"s","n":"L","e":"0.953 × ln({tg}) + 0.139 × {bmi} + 0.718 × ln({ggt}) + 0.053 × {waist} − 15.745","r":[],"i":["tg","bmi","ggt","waist"]},{"k":"s","n":"fli","e":"e^([L]) ÷ (1 + e^([L])) × 100","r":["L"],"i":[]},{"k":"s","n":"b","e":null,"r":["fli"],"i":[]},{"k":"r","n":null,"e":"[fli]","r":["fli"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
@@ -2277,16 +2277,16 @@ window.MEDCALC_HOW={
 "iron_ingestion":{x:0,t:[{"k":"s","n":"dose","e":"{mg} ÷ {wt}","r":[],"i":["mg","wt"]},{"k":"s","n":"b","e":null,"r":["dose"],"i":[]},{"k":"r","n":null,"e":"[dose]","r":["dose"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.mg)||!ok(v.wt)||v.mg<0||v.wt<=0) return ERR;
       var dose=v.mg/v.wt;__S(0,dose,[]);
-      var b=dose<20?"Minimal toxicity expected":dose<40?"Mild — usually gastrointestinal symptoms":dose<60?"Moderate — systemic toxicity possible":"Potentially serious/lethal — urgent assessment";__S(1,b,[(typeof dose==="undefined"?void 0:dose)]);
+      var b=dose<20?"Minimal toxicity expected":dose<40?"Mild: usually gastrointestinal symptoms":dose<60?"Moderate: systemic toxicity possible":"Potentially serious/lethal: urgent assessment";__S(1,b,[(typeof dose==="undefined"?void 0:dose)]);
       return __R(2,[(typeof dose==="undefined"?void 0:dose)],{ v:r1(dose), u:"mg/kg", i:b+" (<20 minimal, 20–60 mild–moderate, >60 potentially serious). Ferrous sulfate is ~20% elemental iron. Ref: standard toxicology reference." });
     };}},
 "mmse":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0||v.total>30) return ERR;
       var s=Math.round(v.total);__S(0,s,[]);
       var b=s>=24?"No / borderline impairment (adjust for age and education)":s>=19?"Mild cognitive impairment":s>=10?"Moderate cognitive impairment":"Severe cognitive impairment";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
-      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/30", i:b+". The MMSE is copyrighted (PAR Inc.) — administer the official form; banding here is indicative only. Ref: Folstein, J Psychiatr Res 1975." });
+      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/30", i:b+". The MMSE is copyrighted (PAR Inc.): administer the official form; banding here is indicative only. Ref: Folstein, J Psychiatr Res 1975." });
     };}},
-"insulin_rules":{x:0,t:[{"k":"s","n":"rapid","e":"{type} ≠ “reg”","r":[],"i":["type"]},{"k":"s","n":"carbK","e":"(if [rapid] then 500 else 450)","r":["rapid"],"i":[]},{"k":"s","n":"corrK","e":"(if [rapid] then 1800 else 1500)","r":["rapid"],"i":[]},{"k":"s","n":"kg","e":null,"r":[],"i":["wt"]},{"k":"s","n":"f","e":"{factor} or 0.4","r":[],"i":["factor"]},{"k":"s","n":"tdd","e":null,"r":[],"i":["tdd"]},{"k":"s","n":"est","e":"no","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["tdd","kg"],"i":[]},{"k":"s","n":"tdd","e":"[kg] × [f]","r":["kg","f"],"i":[]},{"k":"s","n":"est","e":"yes","r":[],"i":[]},{"k":"s","n":"icr","e":"[carbK] ÷ [tdd]","r":["carbK","tdd"],"i":[]},{"k":"s","n":"isf","e":"[corrK] ÷ [tdd]","r":["corrK","tdd"],"i":[]},{"k":"s","n":"isfM","e":"[isf] ÷ 18","r":["isf"],"i":[]},{"k":"s","n":"basal","e":"[tdd] × 0.5","r":["tdd"],"i":[]},{"k":"s","n":"meal","e":"[tdd] × 0.5 ÷ 3","r":["tdd"],"i":[]},{"k":"s","n":"tgt","e":null,"r":[],"i":["tgt"]},{"k":"s","n":"W","e":null,"r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["kg","tdd"],"i":[]},{"k":"c","n":null,"e":"[est]","r":["est"],"i":[]},{"k":"s","n":"corr","e":"“”","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":[],"i":["glu"]},{"k":"c","n":null,"e":"{glu} < 70","r":[],"i":["glu"]},{"k":"s","n":"corr","e":null,"r":[],"i":["glu"]},{"k":"c","n":null,"e":"{glu} ≤ [tgt]","r":["tgt"],"i":["glu"]},{"k":"s","n":"corr","e":"“<div><b>Correction dose:</b> none — glucose ” + {glu} + “ mg/dL is at or below the target of ” + [tgt] + “ mg/dL.</div>”","r":["tgt"],"i":["glu"]},{"k":"s","n":"units","e":"({glu} − [tgt]) ÷ [isf]","r":["tgt","isf"],"i":["glu"]},{"k":"s","n":"corr","e":null,"r":["units","tgt","isf"],"i":["glu"]},{"k":"r","n":null,"e":"[tdd]","r":["tdd"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,r1=H.r1,r0=H.r0;return function(v){
+"insulin_rules":{x:0,t:[{"k":"s","n":"rapid","e":"{type} ≠ “reg”","r":[],"i":["type"]},{"k":"s","n":"carbK","e":"(if [rapid] then 500 else 450)","r":["rapid"],"i":[]},{"k":"s","n":"corrK","e":"(if [rapid] then 1800 else 1500)","r":["rapid"],"i":[]},{"k":"s","n":"kg","e":null,"r":[],"i":["wt"]},{"k":"s","n":"f","e":"{factor} or 0.4","r":[],"i":["factor"]},{"k":"s","n":"tdd","e":null,"r":[],"i":["tdd"]},{"k":"s","n":"est","e":"no","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["tdd","kg"],"i":[]},{"k":"s","n":"tdd","e":"[kg] × [f]","r":["kg","f"],"i":[]},{"k":"s","n":"est","e":"yes","r":[],"i":[]},{"k":"s","n":"icr","e":"[carbK] ÷ [tdd]","r":["carbK","tdd"],"i":[]},{"k":"s","n":"isf","e":"[corrK] ÷ [tdd]","r":["corrK","tdd"],"i":[]},{"k":"s","n":"isfM","e":"[isf] ÷ 18","r":["isf"],"i":[]},{"k":"s","n":"basal","e":"[tdd] × 0.5","r":["tdd"],"i":[]},{"k":"s","n":"meal","e":"[tdd] × 0.5 ÷ 3","r":["tdd"],"i":[]},{"k":"s","n":"tgt","e":null,"r":[],"i":["tgt"]},{"k":"s","n":"W","e":null,"r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["kg","tdd"],"i":[]},{"k":"c","n":null,"e":"[est]","r":["est"],"i":[]},{"k":"s","n":"corr","e":"“”","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":[],"i":["glu"]},{"k":"c","n":null,"e":"{glu} < 70","r":[],"i":["glu"]},{"k":"s","n":"corr","e":null,"r":[],"i":["glu"]},{"k":"c","n":null,"e":"{glu} ≤ [tgt]","r":["tgt"],"i":["glu"]},{"k":"s","n":"corr","e":"“<div><b>Correction dose:</b> none; glucose ” + {glu} + “ mg/dL is at or below the target of ” + [tgt] + “ mg/dL.</div>”","r":["tgt"],"i":["glu"]},{"k":"s","n":"units","e":"({glu} − [tgt]) ÷ [isf]","r":["tgt","isf"],"i":["glu"]},{"k":"s","n":"corr","e":null,"r":["units","tgt","isf"],"i":["glu"]},{"k":"r","n":null,"e":"[tdd]","r":["tdd"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,r1=H.r1,r0=H.r0;return function(v){
       var rapid = (v.type !== "reg");__S(0,rapid,[]);
       // Rule constants are insulin-specific: analogues 500/1800, regular human insulin 450/1500.
       var carbK = rapid ? 500 : 450, corrK = rapid ? 1800 : 1500;__S(1,carbK,[(typeof rapid==="undefined"?void 0:rapid)]);__S(2,corrK,[(typeof rapid==="undefined"?void 0:rapid)]);
@@ -2303,19 +2303,19 @@ window.MEDCALC_HOW={
       var tgt = (ok(v.tgt) && v.tgt > 0) ? v.tgt : 150;__S(15,tgt,[]);
 
       var W = [];__S(16,W,[]);                            // safety flags shown above the numbers
-      if (__C(17,[(typeof kg==="undefined"?void 0:kg),(typeof tdd==="undefined"?void 0:tdd)],(kg != null && (tdd / kg) > 2))) W.push("Total daily dose is <b>" + r1(tdd / kg) + " U/kg/day</b> — above the usual range (recheck the entry; >2 U/kg/day is rarely appropriate outside severe resistance).");
-      if (__C(18,[(typeof est==="undefined"?void 0:est)],(est))) W.push("TDD is an <b>estimate</b> from weight (" + r1(kg) + " kg × " + f + " U/kg/day) — a starting point only, not a validated dose.");
+      if (__C(17,[(typeof kg==="undefined"?void 0:kg),(typeof tdd==="undefined"?void 0:tdd)],(kg != null && (tdd / kg) > 2))) W.push("Total daily dose is <b>" + r1(tdd / kg) + " U/kg/day</b>: above the usual range (recheck the entry; >2 U/kg/day is rarely appropriate outside severe resistance).");
+      if (__C(18,[(typeof est==="undefined"?void 0:est)],(est))) W.push("TDD is an <b>estimate</b> from weight (" + r1(kg) + " kg × " + f + " U/kg/day): a starting point only, not a validated dose.");
 
       var corr = "";__S(19,corr,[]);
       if (__C(20,[],(ok(v.glu)))) {
         if (__C(21,[],(v.glu < 70))) {
-          corr = '<div class="mc-warn"><b>Glucose ' + r0(v.glu) + ' mg/dL — hypoglycaemia.</b> Do NOT give correction insulin. Treat: 15–20 g fast-acting oral carbohydrate (or IV dextrose / IM glucagon if unable to swallow), recheck in 15 min.</div>';__S(22,corr,[]);
+          corr = '<div class="mc-warn"><b>Glucose ' + r0(v.glu) + ' mg/dL: hypoglycaemia.</b> Do NOT give correction insulin. Treat: 15–20 g fast-acting oral carbohydrate (or IV dextrose / IM glucagon if unable to swallow), recheck in 15 min.</div>';__S(22,corr,[]);
         } else if (__C(23,[(typeof tgt==="undefined"?void 0:tgt)],(v.glu <= tgt))) {
-          corr = "<div><b>Correction dose:</b> none — glucose " + r0(v.glu) + " mg/dL is at or below the target of " + r0(tgt) + " mg/dL.</div>";__S(24,corr,[(typeof tgt==="undefined"?void 0:tgt)]);
+          corr = "<div><b>Correction dose:</b> none; glucose " + r0(v.glu) + " mg/dL is at or below the target of " + r0(tgt) + " mg/dL.</div>";__S(24,corr,[(typeof tgt==="undefined"?void 0:tgt)]);
         } else {
           var units = (v.glu - tgt) / isf;__S(25,units,[(typeof tgt==="undefined"?void 0:tgt),(typeof isf==="undefined"?void 0:isf)]);
           corr = "<div><b>Correction dose:</b> ≈ <b>" + (Math.round(units * 2) / 2) + " units</b> &nbsp;<small>((" + r0(v.glu) + " − " + r0(tgt) + ") ÷ " + r0(isf) + ")</small>" +
-            "<div class='mc-sub'>Round to the nearest unit your pen/syringe delivers. This is a <i>correction</i> dose — add it to the mealtime dose, do not repeat it within the insulin's action window (stacking causes hypoglycaemia).</div></div>";__S(26,corr,[(typeof units==="undefined"?void 0:units),(typeof tgt==="undefined"?void 0:tgt),(typeof isf==="undefined"?void 0:isf)]);
+            "<div class='mc-sub'>Round to the nearest unit your pen/syringe delivers. This is a <i>correction</i> dose: add it to the mealtime dose, do not repeat it within the insulin's action window (stacking causes hypoglycaemia).</div></div>";__S(26,corr,[(typeof units==="undefined"?void 0:units),(typeof tgt==="undefined"?void 0:tgt),(typeof isf==="undefined"?void 0:isf)]);
         }
       }
 
@@ -2327,8 +2327,8 @@ window.MEDCALC_HOW={
           "<div><b>Carb ratio (" + carbK + " rule):</b> 1 unit per <b>" + r1(icr) + " g</b> carbohydrate.</div>" +
           "<div><b>Correction factor (" + corrK + " rule):</b> 1 unit lowers glucose ≈ <b>" + r0(isf) + " mg/dL</b> (" + r1(isfM) + " mmol/L).</div>" +
           corr +
-          "<div class='mc-sub'>Rules assume <b>" + (rapid ? "rapid-acting analogue" : "regular human insulin") + "</b>; switching insulin type changes both constants. Estimates only — titrate to capillary glucose over days.</div>" +
-          "<div class='mc-warn'>Not for DKA/HHS — use a fixed-rate IV insulin infusion (0.1 U/kg/h) with fluids and potassium, not these rules. Reduce TDD ~25% if eGFR &lt;30 (insulin clearance falls); review with steroids, sepsis, fasting, hepatic impairment and pregnancy.</div>"
+          "<div class='mc-sub'>Rules assume <b>" + (rapid ? "rapid-acting analogue" : "regular human insulin") + "</b>; switching insulin type changes both constants. Estimates only: titrate to capillary glucose over days.</div>" +
+          "<div class='mc-warn'>Not for DKA/HHS: use a fixed-rate IV insulin infusion (0.1 U/kg/h) with fluids and potassium, not these rules. Reduce TDD ~25% if eGFR &lt;30 (insulin clearance falls); review with steroids, sepsis, fasting, hepatic impairment and pregnancy.</div>"
       });
     };}},
 "romhilt_estes":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{voltage}","r":[],"i":["voltage"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"s","n":"s","e":"[s] + ({strain} or 0)","r":["s"],"i":["strain"],"o":"+"},{"k":"c","n":null,"e":"{la}","r":[],"i":["la"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{lad}","r":[],"i":["lad"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{qrs}","r":[],"i":["qrs"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{intrins}","r":[],"i":["intrins"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -2336,11 +2336,11 @@ window.MEDCALC_HOW={
       var b=s>=5?"Definite LVH (≥5 points)":s===4?"Probable LVH (4 points)":"LVH not diagnosed by these criteria";__S(12,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(13,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Ref: Romhilt & Estes, Am Heart J 1968." });
     };}},
-"dapt":{x:0,t:[{"k":"s","n":"s","e":"{age} or 0","r":[],"i":["age"]},{"k":"c","n":null,"e":"{smoker}","r":[],"i":["smoker"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{dm}","r":[],"i":["dm"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{mi}","r":[],"i":["mi"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{priorpci}","r":[],"i":["priorpci"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{smallstent}","r":[],"i":["smallstent"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{paclitaxel}","r":[],"i":["paclitaxel"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{chf}","r":[],"i":["chf"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{vein}","r":[],"i":["vein"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":"(if [s] ≥ 2 then “Score ≥2 — favourable benefit/risk for prolonged DAPT” else “Score <2 — prolonged DAPT less likely to be beneficial (bleeding risk may outweigh)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"dapt":{x:0,t:[{"k":"s","n":"s","e":"{age} or 0","r":[],"i":["age"]},{"k":"c","n":null,"e":"{smoker}","r":[],"i":["smoker"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{dm}","r":[],"i":["dm"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{mi}","r":[],"i":["mi"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{priorpci}","r":[],"i":["priorpci"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{smallstent}","r":[],"i":["smallstent"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{paclitaxel}","r":[],"i":["paclitaxel"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{chf}","r":[],"i":["chf"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{vein}","r":[],"i":["vein"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":"(if [s] ≥ 2 then “Score ≥2: favourable benefit/risk for prolonged DAPT” else “Score <2: prolonged DAPT less likely to be beneficial (bleeding risk may outweigh)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.age)||0;__S(0,s,[]);
       if(__C(1,[],(v.smoker))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.dm))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.mi))){__P[6]=s;s++;__S(6,s,[__P[6]]);} if(__C(7,[],(v.priorpci))){__P[8]=s;s++;__S(8,s,[__P[8]]);} if(__C(9,[],(v.smallstent))){__P[10]=s;s++;__S(10,s,[__P[10]]);} if(__C(11,[],(v.paclitaxel))){__P[12]=s;s++;__S(12,s,[__P[12]]);}
       if(__C(13,[],(v.chf))){__P[14]=s;s+=2;__S(14,s,[__P[14]]);} if(__C(15,[],(v.vein))){__P[16]=s;s+=2;__S(16,s,[__P[16]]);}
-      var b=s>=2?"Score ≥2 — favourable benefit/risk for prolonged DAPT":"Score <2 — prolonged DAPT less likely to be beneficial (bleeding risk may outweigh)";__S(17,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=2?"Score ≥2: favourable benefit/risk for prolonged DAPT":"Score <2: prolonged DAPT less likely to be beneficial (bleeding risk may outweigh)";__S(17,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(18,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Applies to patients who completed 12 months of DAPT without event/bleed. Ref: Yeh, JAMA 2016 (DAPT score)." });
     };}},
 "mehran":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{hypotension}","r":[],"i":["hypotension"]},{"k":"s","n":"s","e":"[s] + 5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{iabp}","r":[],"i":["iabp"]},{"k":"s","n":"s","e":"[s] + 5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{chf}","r":[],"i":["chf"]},{"k":"s","n":"s","e":"[s] + 5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{age75}","r":[],"i":["age75"]},{"k":"s","n":"s","e":"[s] + 4","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{anaemia}","r":[],"i":["anaemia"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{dm}","r":[],"i":["dm"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"s","n":"s","e":"[s] + ({egfr} or 0)","r":["s"],"i":["egfr"],"o":"+"},{"k":"s","n":"s","e":"[s] + {contrast} ÷ 100","r":["s"],"i":["contrast"],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -2362,9 +2362,9 @@ window.MEDCALC_HOW={
       var b=s<=3?"Low risk (~1–2% mortality)":s<=8?"Intermediate (~10%)":s<=14?"High (~30%)":"Very high (~60%+)";__S(7,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(8,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/21", i:b+". Ref: Knight, BMJ 2020 (ISARIC 4C)." });
     };}},
-"rochester_criteria":{x:0,t:[{"k":"s","n":"all","e":"{well} and {healthy} and {noinfection} and {wbc} and {bands} and {urine} and {stool}","r":[],"i":["well","healthy","noinfection","wbc","bands","urine","stool"]},{"k":"s","n":"b","e":"(if [all] then “LOW risk of serious bacterial infection — all Rochester criteria met” else “NOT low risk — one or more criteria unmet; manage per protocol for possible serious bacterial infection”)","r":["all"],"i":[]},{"k":"r","n":null,"e":"(if [all] then “Low risk” else “Not low risk”)","r":["all"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"rochester_criteria":{x:0,t:[{"k":"s","n":"all","e":"{well} and {healthy} and {noinfection} and {wbc} and {bands} and {urine} and {stool}","r":[],"i":["well","healthy","noinfection","wbc","bands","urine","stool"]},{"k":"s","n":"b","e":"(if [all] then “LOW risk of serious bacterial infection: all Rochester criteria met” else “NOT low risk: one or more criteria unmet; manage per protocol for possible serious bacterial infection”)","r":["all"],"i":[]},{"k":"r","n":null,"e":"(if [all] then “Low risk” else “Not low risk”)","r":["all"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var all=v.well&&v.healthy&&v.noinfection&&v.wbc&&v.bands&&v.urine&&v.stool;__S(0,all,[]);
-      var b=all?"LOW risk of serious bacterial infection — all Rochester criteria met":"NOT low risk — one or more criteria unmet; manage per protocol for possible serious bacterial infection";__S(1,b,[(typeof all==="undefined"?void 0:all)]);
+      var b=all?"LOW risk of serious bacterial infection: all Rochester criteria met":"NOT low risk: one or more criteria unmet; manage per protocol for possible serious bacterial infection";__S(1,b,[(typeof all==="undefined"?void 0:all)]);
       return __R(2,[(typeof all==="undefined"?void 0:all)],{ v:(all?"Low risk":"Not low risk"), u:"", i:b+". A decision aid, not a rule-out; use with clinical judgement and local pathways. Ref: Jaskiewicz, Pediatrics 1994 (Rochester)." });
     };}},
 "hamd":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -2373,11 +2373,11 @@ window.MEDCALC_HOW={
       var b=s<=7?"Normal / no depression":s<=13?"Mild depression":s<=18?"Moderate depression":s<=22?"Severe depression":"Very severe depression";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/52", i:b+". Common severity bands for the 17-item HDRS. Ref: Hamilton, J Neurol Neurosurg Psychiatry 1960." });
     };}},
-"moca":{x:0,t:[{"k":"s","n":"s","e":"{total} + (if {lowedu} then 1 else 0)","r":[],"i":["total","lowedu"]},{"k":"c","n":null,"e":"[s] > 30","r":["s"],"i":[]},{"k":"s","n":"s","e":"30","r":[],"i":[]},{"k":"s","n":"b","e":"(if [s] ≥ 26 then “Normal range (≥26)” else “Below the usual normal threshold — suggests possible cognitive impairment”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
+"moca":{x:0,t:[{"k":"s","n":"s","e":"{total} + (if {lowedu} then 1 else 0)","r":[],"i":["total","lowedu"]},{"k":"c","n":null,"e":"[s] > 30","r":["s"],"i":[]},{"k":"s","n":"s","e":"30","r":[],"i":[]},{"k":"s","n":"b","e":"(if [s] ≥ 26 then “Normal range (≥26)” else “Below the usual normal threshold: suggests possible cognitive impairment”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0||v.total>30) return ERR;
       var s=Math.round(v.total)+(v.lowedu?1:0);__S(0,s,[]); if(__C(1,[(typeof s==="undefined"?void 0:s)],(s>30))){s=30;__S(2,s,[]);}
-      var b=s>=26?"Normal range (≥26)":"Below the usual normal threshold — suggests possible cognitive impairment";__S(3,b,[(typeof s==="undefined"?void 0:s)]);
-      return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/30", i:b+" (education-adjusted). MoCA is copyrighted — administer the official version and complete required training. Ref: Nasreddine, J Am Geriatr Soc 2005." });
+      var b=s>=26?"Normal range (≥26)":"Below the usual normal threshold: suggests possible cognitive impairment";__S(3,b,[(typeof s==="undefined"?void 0:s)]);
+      return __R(4,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/30", i:b+" (education-adjusted). MoCA is copyrighted: administer the official version and complete required training. Ref: Nasreddine, J Am Geriatr Soc 2005." });
     };}},
 "madrs":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0||v.total>60) return ERR;
@@ -2395,12 +2395,12 @@ window.MEDCALC_HOW={
       if(!ok(v.sao2)||!ok(v.svo2)||v.sao2<=0||v.sao2>100||v.svo2<0||v.svo2>100) return ERR;
       if(v.svo2>v.sao2) return { err:"Venous saturation cannot exceed arterial saturation" };
       var er=(v.sao2-v.svo2)/v.sao2;__S(0,er,[]);
-      var b=er>0.35?"High extraction — suggests inadequate delivery relative to demand":er<0.2?"Low extraction — impaired utilisation or high delivery (e.g. sepsis, shunt)":"Within the usual range";__S(1,b,[(typeof er==="undefined"?void 0:er)]);
+      var b=er>0.35?"High extraction: suggests inadequate delivery relative to demand":er<0.2?"Low extraction: impaired utilisation or high delivery (e.g. sepsis, shunt)":"Within the usual range";__S(1,b,[(typeof er==="undefined"?void 0:er)]);
       return __R(2,[(typeof er==="undefined"?void 0:er)],{ v:Math.round(er*100)/100, u:"O₂ER", i:b+" ("+r0(er*100)+"%; normal ~0.25–0.30). Ref: standard oxygen-transport physiology." });
     };}},
 "h2fpef":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{heavy}","r":[],"i":["heavy"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{htn}","r":[],"i":["htn"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{af}","r":[],"i":["af"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ph}","r":[],"i":["ph"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{elder}","r":[],"i":["elder"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{filling}","r":[],"i":["filling"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.heavy))){__P[2]=s;s+=2;__S(2,s,[__P[2]]);} if(__C(3,[],(v.htn))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.af))){__P[6]=s;s+=3;__S(6,s,[__P[6]]);} if(__C(7,[],(v.ph))){__P[8]=s;s++;__S(8,s,[__P[8]]);} if(__C(9,[],(v.elder))){__P[10]=s;s++;__S(10,s,[__P[10]]);} if(__C(11,[],(v.filling))){__P[12]=s;s++;__S(12,s,[__P[12]]);}
-      var b=s<=1?"Low probability of HFpEF":s<=5?"Intermediate probability — consider further testing":"High probability of HFpEF";__S(13,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<=1?"Low probability of HFpEF":s<=5?"Intermediate probability: consider further testing":"High probability of HFpEF";__S(13,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(14,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/9", i:b+". Ref: Reddy, Circulation 2018 (H₂FPEF)." });
     };}},
 "atria_bleed":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{anaemia}","r":[],"i":["anaemia"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{renal}","r":[],"i":["renal"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{age75}","r":[],"i":["age75"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{bleed}","r":[],"i":["bleed"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{htn}","r":[],"i":["htn"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -2408,10 +2408,10 @@ window.MEDCALC_HOW={
       var b=s<=3?"Low risk (~0.8%/yr major bleeding)":s===4?"Intermediate risk (~2.6%/yr)":"High risk (~5.8%/yr)";__S(11,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(12,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/10", i:b+". Ref: Fang, J Am Coll Cardiol 2011 (ATRIA)." });
     };}},
-"edacs":{x:0,t:[{"k":"s","n":"s","e":"{age} or 0","r":[],"i":["age"]},{"k":"c","n":null,"e":"{male}","r":[],"i":["male"]},{"k":"s","n":"s","e":"[s] + 6","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{riskyoung}","r":[],"i":["riskyoung"]},{"k":"s","n":"s","e":"[s] + 4","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{diaphoresis}","r":[],"i":["diaphoresis"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{radiates}","r":[],"i":["radiates"]},{"k":"s","n":"s","e":"[s] + 5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{inspiration}","r":[],"i":["inspiration"]},{"k":"s","n":"s","e":"[s] − 4","r":["s"],"i":[],"o":"-"},{"k":"c","n":null,"e":"{palpation}","r":[],"i":["palpation"]},{"k":"s","n":"s","e":"[s] − 6","r":["s"],"i":[],"o":"-"},{"k":"s","n":"b","e":"(if [s] < 16 then “Low risk (EDACS <16) — with a non-ischaemic ECG and negative troponins, a low-risk pathway may apply” else “Not low risk (EDACS ≥16) — further assessment indicated”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"edacs":{x:0,t:[{"k":"s","n":"s","e":"{age} or 0","r":[],"i":["age"]},{"k":"c","n":null,"e":"{male}","r":[],"i":["male"]},{"k":"s","n":"s","e":"[s] + 6","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{riskyoung}","r":[],"i":["riskyoung"]},{"k":"s","n":"s","e":"[s] + 4","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{diaphoresis}","r":[],"i":["diaphoresis"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{radiates}","r":[],"i":["radiates"]},{"k":"s","n":"s","e":"[s] + 5","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{inspiration}","r":[],"i":["inspiration"]},{"k":"s","n":"s","e":"[s] − 4","r":["s"],"i":[],"o":"-"},{"k":"c","n":null,"e":"{palpation}","r":[],"i":["palpation"]},{"k":"s","n":"s","e":"[s] − 6","r":["s"],"i":[],"o":"-"},{"k":"s","n":"b","e":"(if [s] < 16 then “Low risk (EDACS <16): with a non-ischaemic ECG and negative troponins, a low-risk pathway may apply” else “Not low risk (EDACS ≥16): further assessment indicated”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=Number(v.age)||0;__S(0,s,[]);
       if(__C(1,[],(v.male))){__P[2]=s;s+=6;__S(2,s,[__P[2]]);} if(__C(3,[],(v.riskyoung))){__P[4]=s;s+=4;__S(4,s,[__P[4]]);} if(__C(5,[],(v.diaphoresis))){__P[6]=s;s+=3;__S(6,s,[__P[6]]);} if(__C(7,[],(v.radiates))){__P[8]=s;s+=5;__S(8,s,[__P[8]]);} if(__C(9,[],(v.inspiration))){__P[10]=s;s-=4;__S(10,s,[__P[10]]);} if(__C(11,[],(v.palpation))){__P[12]=s;s-=6;__S(12,s,[__P[12]]);}
-      var b=s<16?"Low risk (EDACS <16) — with a non-ischaemic ECG and negative troponins, a low-risk pathway may apply":"Not low risk (EDACS ≥16) — further assessment indicated";__S(13,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<16?"Low risk (EDACS <16): with a non-ischaemic ECG and negative troponins, a low-risk pathway may apply":"Not low risk (EDACS ≥16): further assessment indicated";__S(13,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(14,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points", i:b+". Ref: Than, Emerg Med Australas 2014 (EDACS)." });
     };}},
 "years_pe":{x:0,t:[{"k":"s","n":"items","e":"(if {dvt} then 1 else 0) + (if {haemoptysis} then 1 else 0) + (if {pemostlikely} then 1 else 0)","r":[],"i":["dvt","haemoptysis","pemostlikely"]},{"k":"s","n":"threshold","e":"(if [items] = 0 then 1000 else 500)","r":["items"],"i":[]},{"k":"s","n":"excluded","e":"{ddimer} < [threshold]","r":["threshold"],"i":["ddimer"]},{"k":"s","n":"b","e":null,"r":["excluded","threshold","items"],"i":[]},{"k":"r","n":null,"e":"(if [excluded] then “PE excluded” else “CTPA indicated”)","r":["excluded"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -2419,12 +2419,12 @@ window.MEDCALC_HOW={
       var items=(v.dvt?1:0)+(v.haemoptysis?1:0)+(v.pemostlikely?1:0);__S(0,items,[]);
       var threshold = items===0 ? 1000 : 500;__S(1,threshold,[(typeof items==="undefined"?void 0:items)]);
       var excluded = v.ddimer < threshold;__S(2,excluded,[(typeof threshold==="undefined"?void 0:threshold)]);
-      var b = excluded ? "PE considered excluded — D-dimer below the applicable threshold ("+threshold+" ng/mL for "+items+" YEARS item"+(items===1?"":"s")+")" : "PE not excluded — CT pulmonary angiography indicated (D-dimer ≥ "+threshold+" ng/mL)";__S(3,b,[(typeof excluded==="undefined"?void 0:excluded),(typeof threshold==="undefined"?void 0:threshold),(typeof items==="undefined"?void 0:items)]);
+      var b = excluded ? "PE considered excluded: D-dimer below the applicable threshold ("+threshold+" ng/mL for "+items+" YEARS item"+(items===1?"":"s")+")" : "PE not excluded: CT pulmonary angiography indicated (D-dimer ≥ "+threshold+" ng/mL)";__S(3,b,[(typeof excluded==="undefined"?void 0:excluded),(typeof threshold==="undefined"?void 0:threshold),(typeof items==="undefined"?void 0:items)]);
       return __R(4,[(typeof excluded==="undefined"?void 0:excluded)],{ v:(excluded?"PE excluded":"CTPA indicated"), u:"", i:b+". Use an FEU-calibrated D-dimer; not validated in haemodynamic instability. Ref: van der Hulle, Lancet 2017 (YEARS)." });
     };}},
 "thrive":{x:0,t:[{"k":"s","n":"s","e":"({nihss} or 0) + ({age} or 0)","r":[],"i":["nihss","age"]},{"k":"c","n":null,"e":"{htn}","r":[],"i":["htn"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{dm}","r":[],"i":["dm"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{af}","r":[],"i":["af"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(Number(v.nihss)||0)+(Number(v.age)||0);__S(0,s,[]); if(__C(1,[],(v.htn))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.dm))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.af))){__P[6]=s;s++;__S(6,s,[__P[6]]);}
-      var b=s<=2?"Lower risk — better chance of good outcome":s<=4?"Intermediate":"Higher risk — greater mortality and disability";__S(7,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<=2?"Lower risk: better chance of good outcome":s<=4?"Intermediate":"Higher risk: greater mortality and disability";__S(7,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(8,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/9", i:b+". Ref: Flint AC, et al. (THRIVE)." });
     };}},
 "stone_score":{x:0,t:[{"k":"s","n":"s","e":"({timing} or 0) + ({nausea} or 0)","r":[],"i":["timing","nausea"]},{"k":"c","n":null,"e":"{male}","r":[],"i":["male"]},{"k":"s","n":"s","e":"[s] + 2","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{nonblack}","r":[],"i":["nonblack"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{haematuria}","r":[],"i":["haematuria"]},{"k":"s","n":"s","e":"[s] + 3","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -2432,9 +2432,9 @@ window.MEDCALC_HOW={
       var b=s<=5?"Low probability of ureteric stone":s<=9?"Moderate probability":"High probability of ureteric stone";__S(7,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(8,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/13", i:b+". Ref: Moore CL, et al. BMJ 2014 (STONE score)." });
     };}},
-"nexus_chest":{x:0,t:[{"k":"s","n":"any","e":"{age60} or {decel} or {chestpain} or {intox} or {ams} or {distracting} or {tenderness}","r":[],"i":["age60","decel","chestpain","intox","ams","distracting","tenderness"]},{"k":"s","n":"b","e":"(if [any] then “NOT very low risk — a criterion is present; chest imaging may be indicated” else “Very low risk of thoracic injury — imaging can reasonably be deferred”)","r":["any"],"i":[]},{"k":"r","n":null,"e":"(if [any] then “Imaging may be indicated” else “Very low risk”)","r":["any"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"nexus_chest":{x:0,t:[{"k":"s","n":"any","e":"{age60} or {decel} or {chestpain} or {intox} or {ams} or {distracting} or {tenderness}","r":[],"i":["age60","decel","chestpain","intox","ams","distracting","tenderness"]},{"k":"s","n":"b","e":"(if [any] then “NOT very low risk: a criterion is present; chest imaging may be indicated” else “Very low risk of thoracic injury: imaging can reasonably be deferred”)","r":["any"],"i":[]},{"k":"r","n":null,"e":"(if [any] then “Imaging may be indicated” else “Very low risk”)","r":["any"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var any=v.age60||v.decel||v.chestpain||v.intox||v.ams||v.distracting||v.tenderness;__S(0,any,[]);
-      var b=any?"NOT very low risk — a criterion is present; chest imaging may be indicated":"Very low risk of thoracic injury — imaging can reasonably be deferred";__S(1,b,[(typeof any==="undefined"?void 0:any)]);
+      var b=any?"NOT very low risk: a criterion is present; chest imaging may be indicated":"Very low risk of thoracic injury: imaging can reasonably be deferred";__S(1,b,[(typeof any==="undefined"?void 0:any)]);
       return __R(2,[(typeof any==="undefined"?void 0:any)],{ v:(any?"Imaging may be indicated":"Very low risk"), u:"", i:b+". Applies to blunt trauma; use with clinical judgement. Ref: Rodriguez RM, et al. PLoS Med 2015 (NEXUS Chest)." });
     };}},
 "hsi":{x:0,t:[{"k":"s","n":"hsi","e":"8 × {alt} ÷ {ast} + {bmi} + (if {female} then 2 else 0) + (if {dm} then 2 else 0)","r":[],"i":["alt","ast","bmi","female","dm"]},{"k":"s","n":"b","e":null,"r":["hsi"],"i":[]},{"k":"r","n":null,"e":"[hsi]","r":["hsi"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
@@ -2458,7 +2458,7 @@ window.MEDCALC_HOW={
 "odi":{x:0,t:[{"k":"s","n":"s","e":"{pct}","r":[],"i":["pct"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.pct)||v.pct<0||v.pct>100) return ERR;
       var s=Math.round(v.pct);__S(0,s,[]);
-      var b=s<=20?"Minimal disability":s<=40?"Moderate disability":s<=60?"Severe disability":s<=80?"Crippled — back pain impinges on all aspects of life":"Bed-bound or symptom magnification — reassess";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<=20?"Minimal disability":s<=40?"Moderate disability":s<=60?"Severe disability":s<=80?"Crippled: back pain impinges on all aspects of life":"Bed-bound or symptom magnification: reassess";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"%", i:b+". Ref: Fairbank JCT, et al. (ODI)." });
     };}},
 "ndi":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -2474,7 +2474,7 @@ window.MEDCALC_HOW={
     };}},
 "qrs_axis":{x:0,t:[{"k":"s","n":"deg","e":null,"r":[],"i":["avf","lead1"]},{"k":"s","n":"cls","e":null,"r":["deg"],"i":[]},{"k":"r","n":null,"e":"[deg]","r":["deg"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.lead1)||!ok(v.avf)) return ERR;
-      if(v.lead1===0&&v.avf===0) return { err:"Both leads isoelectric — axis indeterminate" };
+      if(v.lead1===0&&v.avf===0) return { err:"Both leads isoelectric: axis indeterminate" };
       var deg=Math.atan2(v.avf, v.lead1)*180/Math.PI;__S(0,deg,[]);
       var cls=(deg>=-30&&deg<=90)?"Normal axis":(deg<-30&&deg>=-90)?"Left axis deviation":(deg>90&&deg<=180)?"Right axis deviation":"Extreme axis (northwest)";__S(1,cls,[(typeof deg==="undefined"?void 0:deg)]);
       return __R(2,[(typeof deg==="undefined"?void 0:deg)],{ v:r0(deg), u:"°", i:cls+" (normal −30° to +90°). Ref: standard vectorcardiographic convention." });
@@ -2488,17 +2488,17 @@ window.MEDCALC_HOW={
       var b=ef>=55?"Normal":ef>=45?"Mildly reduced":ef>=30?"Moderately reduced":"Severely reduced";__S(3,b,[(typeof ef==="undefined"?void 0:ef)]);
       return __R(4,[(typeof ef==="undefined"?void 0:ef)],{ v:r0(ef), u:"%", i:b+" LV systolic function. Teichholz is unreliable with regional wall-motion abnormalities. Ref: Teichholz, Am J Cardiol 1976." });
     };}},
-"mpap":{x:0,t:[{"k":"s","n":"mpap","e":"({spap} + 2 × {dpap}) ÷ 3","r":[],"i":["spap","dpap"]},{"k":"s","n":"b","e":"(if [mpap] > 20 then “Elevated — meets the current haemodynamic threshold for pulmonary hypertension (>20 mmHg)” else “Within normal limits”)","r":["mpap"],"i":[]},{"k":"r","n":null,"e":"[mpap]","r":["mpap"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
+"mpap":{x:0,t:[{"k":"s","n":"mpap","e":"({spap} + 2 × {dpap}) ÷ 3","r":[],"i":["spap","dpap"]},{"k":"s","n":"b","e":"(if [mpap] > 20 then “Elevated: meets the current haemodynamic threshold for pulmonary hypertension (>20 mmHg)” else “Within normal limits”)","r":["mpap"],"i":[]},{"k":"r","n":null,"e":"[mpap]","r":["mpap"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.spap)||!ok(v.dpap)||v.spap<0||v.dpap<0) return ERR;
       if(v.dpap>v.spap) return { err:"Diastolic pressure cannot exceed systolic pressure" };
       var mpap=(v.spap+2*v.dpap)/3;__S(0,mpap,[]);
-      var b=mpap>20?"Elevated — meets the current haemodynamic threshold for pulmonary hypertension (>20 mmHg)":"Within normal limits";__S(1,b,[(typeof mpap==="undefined"?void 0:mpap)]);
+      var b=mpap>20?"Elevated: meets the current haemodynamic threshold for pulmonary hypertension (>20 mmHg)":"Within normal limits";__S(1,b,[(typeof mpap==="undefined"?void 0:mpap)]);
       return __R(2,[(typeof mpap==="undefined"?void 0:mpap)],{ v:r0(mpap), u:"mmHg", i:b+". Ref: standard formula; ESC/ERS 2022 pulmonary hypertension definition." });
     };}},
 "midas":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0) return ERR;
       var s=Math.round(v.total);__S(0,s,[]);
-      var b=s<=5?"Grade I — little or no disability":s<=10?"Grade II — mild disability":s<=20?"Grade III — moderate disability":"Grade IV — severe disability";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<=5?"Grade I: little or no disability":s<=10?"Grade II: mild disability":s<=20?"Grade III: moderate disability":"Grade IV: severe disability";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"days", i:b+". Ref: Stewart WF, et al. Neurology 2001 (MIDAS)." });
     };}},
 "isi":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -2511,18 +2511,18 @@ window.MEDCALC_HOW={
       if(!ok(v.total)||v.total<36||v.total>78) return ERR;
       var s=Math.round(v.total);__S(0,s,[]);
       var b=s<=49?"Little or no impact":s<=55?"Some impact":s<=59?"Substantial impact":"Severe impact";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
-      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/78", i:b+". HIT-6 is copyrighted (QualityMetric) — administer the official form. Ref: Kosinski M, et al. Qual Life Res 2003." });
+      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/78", i:b+". HIT-6 is copyrighted (QualityMetric): administer the official form. Ref: Kosinski M, et al. Qual Life Res 2003." });
     };}},
 "hads":{x:0,t:[{"k":"r","n":null,"e":"{anx} + “ / ” + {dep}","r":[],"i":["anx","dep"]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.anx)||!ok(v.dep)||v.anx<0||v.anx>21||v.dep<0||v.dep>21) return ERR;
       function band(x){return x<=7?"normal":x<=10?"borderline":"abnormal (probable case)";}
-      return __R(0,[],{ v:Math.round(v.anx)+" / "+Math.round(v.dep), u:"A / D", i:"Anxiety "+Math.round(v.anx)+" — "+band(v.anx)+"; Depression "+Math.round(v.dep)+" — "+band(v.dep)+" (each subscale: 0–7 normal, 8–10 borderline, 11–21 case). Ref: Zigmond AS, Snaith RP. Acta Psychiatr Scand 1983." });
+      return __R(0,[],{ v:Math.round(v.anx)+" / "+Math.round(v.dep), u:"A / D", i:"Anxiety "+Math.round(v.anx)+": "+band(v.anx)+"; Depression "+Math.round(v.dep)+": "+band(v.dep)+" (each subscale: 0–7 normal, 8–10 borderline, 11–21 case). Ref: Zigmond AS, Snaith RP. Acta Psychiatr Scand 1983." });
     };}},
 "womac":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"pct","e":"[s] ÷ 96 × 100","r":["s"],"i":[]},{"k":"s","n":"b","e":null,"r":["pct"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.total)||v.total<0||v.total>96) return ERR;
       var s=Math.round(v.total);__S(0,s,[]); var pct=s/96*100;__S(1,pct,[(typeof s==="undefined"?void 0:s)]);
       var b=pct<25?"Mild symptoms":pct<50?"Moderate symptoms":pct<75?"Severe symptoms":"Very severe symptoms";__S(2,b,[(typeof pct==="undefined"?void 0:pct)]);
-      return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/96", i:b+" (~"+r0(pct)+"% of maximum; higher = worse; bands approximate — no validated cut-offs). WOMAC is a copyrighted, licence-required instrument — administer the official version. Subscales: pain 0–20, stiffness 0–8, function 0–68. Ref: Bellamy N, et al. J Rheumatol 1988 (WOMAC)." });
+      return __R(3,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/96", i:b+" (~"+r0(pct)+"% of maximum; higher = worse; bands approximate: no validated cut-offs). WOMAC is a copyrighted, licence-required instrument: administer the official version. Subscales: pain 0–20, stiffness 0–8, function 0–68. Ref: Bellamy N, et al. J Rheumatol 1988 (WOMAC)." });
     };}},
 "zarit":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0||v.total>88) return ERR;
@@ -2535,47 +2535,47 @@ window.MEDCALC_HOW={
       var b=s<10?"Remission":s<=34?"Mild activity":s<=64?"Moderate activity":"Severe activity";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/85", i:b+" (remission <10, mild 10–34, moderate 35–64, severe ≥65). Ref: Turner D, et al. Gastroenterology 2007 (PUCAI)." });
     };}},
-"braden_q":{x:0,t:[{"k":"s","n":"s","e":"({mobility} or 1) + ({activity} or 1) + ({sensory} or 1) + ({moisture} or 1) + ({friction} or 1) + ({nutrition} or 1) + ({perfusion} or 1)","r":[],"i":["mobility","activity","sensory","moisture","friction","nutrition","perfusion"]},{"k":"s","n":"b","e":"(if [s] ≤ 16 then “At risk of pressure injury (≤16) — institute prevention” else “Lower risk”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"braden_q":{x:0,t:[{"k":"s","n":"s","e":"({mobility} or 1) + ({activity} or 1) + ({sensory} or 1) + ({moisture} or 1) + ({friction} or 1) + ({nutrition} or 1) + ({perfusion} or 1)","r":[],"i":["mobility","activity","sensory","moisture","friction","nutrition","perfusion"]},{"k":"s","n":"b","e":"(if [s] ≤ 16 then “At risk of pressure injury (≤16): institute prevention” else “Lower risk”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(Number(v.mobility)||1)+(Number(v.activity)||1)+(Number(v.sensory)||1)+(Number(v.moisture)||1)+(Number(v.friction)||1)+(Number(v.nutrition)||1)+(Number(v.perfusion)||1);__S(0,s,[]);
-      var b=s<=16?"At risk of pressure injury (≤16) — institute prevention":"Lower risk";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<=16?"At risk of pressure injury (≤16): institute prevention":"Lower risk";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/28", i:b+" (lower total = higher risk). Ref: Curley MAQ, et al. Nurs Res 2003 (Braden Q)." });
     };}},
-"norton":{x:0,t:[{"k":"s","n":"s","e":"({physical} or 1) + ({mental} or 1) + ({activity} or 1) + ({mobility} or 1) + ({incontinence} or 1)","r":[],"i":["physical","mental","activity","mobility","incontinence"]},{"k":"s","n":"b","e":"(if [s] ≤ 14 then “At risk of pressure ulceration (≤14) — institute prevention” else “Lower risk”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"norton":{x:0,t:[{"k":"s","n":"s","e":"({physical} or 1) + ({mental} or 1) + ({activity} or 1) + ({mobility} or 1) + ({incontinence} or 1)","r":[],"i":["physical","mental","activity","mobility","incontinence"]},{"k":"s","n":"b","e":"(if [s] ≤ 14 then “At risk of pressure ulceration (≤14): institute prevention” else “Lower risk”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=(Number(v.physical)||1)+(Number(v.mental)||1)+(Number(v.activity)||1)+(Number(v.mobility)||1)+(Number(v.incontinence)||1);__S(0,s,[]);
-      var b=s<=14?"At risk of pressure ulceration (≤14) — institute prevention":"Lower risk";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s<=14?"At risk of pressure ulceration (≤14): institute prevention":"Lower risk";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/20", i:b+" (≤14 at risk, ≤12 high risk). Ref: Norton D, et al. 1962." });
     };}},
-"pvr":{x:0,t:[{"k":"s","n":"wu","e":"({mpap} − {pcwp}) ÷ {co}","r":[],"i":["mpap","pcwp","co"]},{"k":"s","n":"b","e":"(if [wu] > 2 then “Elevated PVR (>2 Wood units) — supports pre-capillary pulmonary vascular disease” else “Normal PVR”)","r":["wu"],"i":[]},{"k":"r","n":null,"e":"[wu] × 100 ÷ 100","r":["wu"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
+"pvr":{x:0,t:[{"k":"s","n":"wu","e":"({mpap} − {pcwp}) ÷ {co}","r":[],"i":["mpap","pcwp","co"]},{"k":"s","n":"b","e":"(if [wu] > 2 then “Elevated PVR (>2 Wood units): supports pre-capillary pulmonary vascular disease” else “Normal PVR”)","r":["wu"],"i":[]},{"k":"r","n":null,"e":"[wu] × 100 ÷ 100","r":["wu"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.mpap)||!ok(v.pcwp)||!ok(v.co)||v.co<=0) return ERR;
       if(v.pcwp>v.mpap) return { err:"Wedge pressure cannot exceed mean PA pressure" };
       var wu=(v.mpap-v.pcwp)/v.co;__S(0,wu,[]);
-      var b=wu>2?"Elevated PVR (>2 Wood units) — supports pre-capillary pulmonary vascular disease":"Normal PVR";__S(1,b,[(typeof wu==="undefined"?void 0:wu)]);
+      var b=wu>2?"Elevated PVR (>2 Wood units): supports pre-capillary pulmonary vascular disease":"Normal PVR";__S(1,b,[(typeof wu==="undefined"?void 0:wu)]);
       return __R(2,[(typeof wu==="undefined"?void 0:wu)],{ v:Math.round(wu*100)/100, u:"Wood units", i:b+" ("+r0(wu*80)+" dyn·s·cm⁻⁵). Ref: standard haemodynamics; 2022 PH definition uses PVR >2 WU." });
     };}},
-"tpg":{x:0,t:[{"k":"s","n":"tpg","e":"{mpap} − {pcwp}","r":[],"i":["mpap","pcwp"]},{"k":"s","n":"b","e":"(if [tpg] > 12 then “Elevated (>12 mmHg) — suggests a pulmonary vascular (pre-capillary) component” else “Not elevated”)","r":["tpg"],"i":[]},{"k":"r","n":null,"e":"[tpg]","r":["tpg"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
+"tpg":{x:0,t:[{"k":"s","n":"tpg","e":"{mpap} − {pcwp}","r":[],"i":["mpap","pcwp"]},{"k":"s","n":"b","e":"(if [tpg] > 12 then “Elevated (>12 mmHg): suggests a pulmonary vascular (pre-capillary) component” else “Not elevated”)","r":["tpg"],"i":[]},{"k":"r","n":null,"e":"[tpg]","r":["tpg"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.mpap)||!ok(v.pcwp)) return ERR;
       if(v.pcwp>v.mpap) return { err:"Wedge pressure cannot exceed mean PA pressure" };
       var tpg=v.mpap-v.pcwp;__S(0,tpg,[]);
-      var b=tpg>12?"Elevated (>12 mmHg) — suggests a pulmonary vascular (pre-capillary) component":"Not elevated";__S(1,b,[(typeof tpg==="undefined"?void 0:tpg)]);
+      var b=tpg>12?"Elevated (>12 mmHg): suggests a pulmonary vascular (pre-capillary) component":"Not elevated";__S(1,b,[(typeof tpg==="undefined"?void 0:tpg)]);
       return __R(2,[(typeof tpg==="undefined"?void 0:tpg)],{ v:r0(tpg), u:"mmHg", i:b+". The diastolic pulmonary gradient (diastolic PAP − wedge) is now often preferred. Ref: standard haemodynamics." });
     };}},
 "cpp":{x:0,t:[{"k":"s","n":"cpp","e":"{map} − {icp}","r":[],"i":["map","icp"]},{"k":"s","n":"b","e":null,"r":["cpp"],"i":[]},{"k":"r","n":null,"e":"[cpp]","r":["cpp"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r0=H.r0;return function(v){
       if(!ok(v.map)||!ok(v.icp)) return ERR;
       var cpp=v.map-v.icp;__S(0,cpp,[]);
-      var b=cpp<60?"Below the usual target — risk of cerebral ischaemia":cpp>70?"Above the usual target range":"Within the common target range (~60–70)";__S(1,b,[(typeof cpp==="undefined"?void 0:cpp)]);
+      var b=cpp<60?"Below the usual target: risk of cerebral ischaemia":cpp>70?"Above the usual target range":"Within the common target range (~60–70)";__S(1,b,[(typeof cpp==="undefined"?void 0:cpp)]);
       return __R(2,[(typeof cpp==="undefined"?void 0:cpp)],{ v:r0(cpp), u:"mmHg", i:b+" (typical traumatic-brain-injury target ~60–70 mmHg). Ref: Brain Trauma Foundation guidelines." });
     };}},
 "bdi":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0||v.total>63) return ERR;
       var s=Math.round(v.total);__S(0,s,[]);
       var b=s<=13?"Minimal depression":s<=19?"Mild depression":s<=28?"Moderate depression":"Severe depression";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
-      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/63", i:b+". BDI is copyrighted (Pearson) — administer the official form. Ref: Beck AT, et al. 1996 (BDI-II)." });
+      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/63", i:b+". BDI is copyrighted (Pearson): administer the official form. Ref: Beck AT, et al. 1996 (BDI-II)." });
     };}},
 "bai":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0||v.total>63) return ERR;
       var s=Math.round(v.total);__S(0,s,[]);
       var b=s<=7?"Minimal anxiety":s<=15?"Mild anxiety":s<=25?"Moderate anxiety":"Severe anxiety";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
-      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/63", i:b+". BAI is copyrighted (Pearson) — administer the official form. Ref: Beck AT, et al. 1988 (BAI)." });
+      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/63", i:b+". BAI is copyrighted (Pearson): administer the official form. Ref: Beck AT, et al. 1988 (BAI)." });
     };}},
 "psqi":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":"(if [s] > 5 then “Poor sleep quality (>5)” else “Good sleep quality (≤5)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0||v.total>21) return ERR;
@@ -2592,7 +2592,7 @@ window.MEDCALC_HOW={
 "fe_bicarb":{x:0,t:[{"k":"s","n":"fe","e":"{ubic} × {pcr} ÷ ({pbic} × {ucr}) × 100","r":[],"i":["ubic","pcr","pbic","ucr"]},{"k":"s","n":"b","e":null,"r":["fe"],"i":[]},{"k":"r","n":null,"e":"[fe] × 10 ÷ 10","r":["fe"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.ubic)||!ok(v.pbic)||!ok(v.ucr)||!ok(v.pcr)||v.pbic<=0||v.ucr<=0||v.pcr<0||v.ubic<0) return ERR;
       var fe=(v.ubic*v.pcr)/(v.pbic*v.ucr)*100;__S(0,fe,[]);
-      var b=fe>15?">15% — consistent with proximal (type 2) RTA during bicarbonate loading":fe<5?"<5% — consistent with distal (type 1) RTA":"Intermediate";__S(1,b,[(typeof fe==="undefined"?void 0:fe)]);
+      var b=fe>15?">15%: consistent with proximal (type 2) RTA during bicarbonate loading":fe<5?"<5%: consistent with distal (type 1) RTA":"Intermediate";__S(1,b,[(typeof fe==="undefined"?void 0:fe)]);
       return __R(2,[(typeof fe==="undefined"?void 0:fe)],{ v:Math.round(fe*10)/10, u:"%", i:b+". Interpret during a bicarbonate load / with a normal plasma bicarbonate. Ref: standard nephrology reference." });
     };}},
 "lysholm":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -2663,13 +2663,13 @@ window.MEDCALC_HOW={
       if(!ok(v.total)||v.total<0||v.total>48) return ERR;
       var s=Math.round(v.total);__S(0,s,[]);
       var b=s>=40?"Satisfactory joint function":s>=30?"Mild to moderate knee arthritis":s>=20?"Moderate to severe knee arthritis":"Severe knee arthritis";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
-      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/48", i:b+" (higher = better; bands indicative). Oxford Knee Score is copyrighted (Oxford University Innovation) — administer the official licensed form. Ref: Dawson J, et al. J Bone Joint Surg Br 1998." });
+      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/48", i:b+" (higher = better; bands indicative). Oxford Knee Score is copyrighted (Oxford University Innovation): administer the official licensed form. Ref: Dawson J, et al. J Bone Joint Surg Br 1998." });
     };}},
 "oxford_hip":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0||v.total>48) return ERR;
       var s=Math.round(v.total);__S(0,s,[]);
       var b=s>=40?"Satisfactory joint function":s>=30?"Mild to moderate hip arthritis":s>=20?"Moderate to severe hip arthritis":"Severe hip arthritis";__S(1,b,[(typeof s==="undefined"?void 0:s)]);
-      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/48", i:b+" (higher = better; bands indicative). Oxford Hip Score is copyrighted (Oxford University Innovation) — administer the official licensed form. Ref: Dawson J, et al. J Bone Joint Surg Br 1996." });
+      return __R(2,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/48", i:b+" (higher = better; bands indicative). Oxford Hip Score is copyrighted (Oxford University Innovation): administer the official licensed form. Ref: Dawson J, et al. J Bone Joint Surg Br 1996." });
     };}},
 "quickdash":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.total)||v.total<0||v.total>100) return ERR;
@@ -2704,12 +2704,12 @@ window.MEDCALC_HOW={
       var risk=(1-Math.pow(S0,Math.exp(sum-mean)))*100;__S(14,risk,[(typeof S0==="undefined"?void 0:S0),(typeof sum==="undefined"?void 0:sum),(typeof mean==="undefined"?void 0:mean)]);
       if(__C(15,[(typeof risk==="undefined"?void 0:risk)],(risk<0))){risk=0;__S(16,risk,[]);} if(__C(17,[(typeof risk==="undefined"?void 0:risk)],(risk>100))){risk=100;__S(18,risk,[]);}
       var b=risk<10?"Low risk":risk<20?"Intermediate risk":"High risk";__S(19,b,[(typeof risk==="undefined"?void 0:risk)]);
-      return __R(20,[(typeof risk==="undefined"?void 0:risk)],{ v:r1(risk), u:"% (10-yr)", i:b+" of a general cardiovascular event (includes coronary, cerebrovascular, heart failure and peripheral disease — runs higher than hard-ASCVD estimates). Cholesterol in mg/dL (mmol/L × 38.67). Ref: D'Agostino, Circulation 2008." });
+      return __R(20,[(typeof risk==="undefined"?void 0:risk)],{ v:r1(risk), u:"% (10-yr)", i:b+" of a general cardiovascular event (includes coronary, cerebrovascular, heart failure and peripheral disease: runs higher than hard-ASCVD estimates). Cholesterol in mg/dL (mmol/L × 38.67). Ref: D'Agostino, Circulation 2008." });
     };}},
-"epvs":{x:0,t:[{"k":"s","n":"epvs","e":"(100 − {hct}) ÷ {hb}","r":[],"i":["hct","hb"]},{"k":"s","n":"b","e":"(if [epvs] > 5.5 then “Elevated — suggests plasma-volume expansion/congestion” else “Within the usual range”)","r":["epvs"],"i":[]},{"k":"r","n":null,"e":"[epvs] × 100 ÷ 100","r":["epvs"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
+"epvs":{x:0,t:[{"k":"s","n":"epvs","e":"(100 − {hct}) ÷ {hb}","r":[],"i":["hct","hb"]},{"k":"s","n":"b","e":"(if [epvs] > 5.5 then “Elevated: suggests plasma-volume expansion/congestion” else “Within the usual range”)","r":["epvs"],"i":[]},{"k":"r","n":null,"e":"[epvs] × 100 ÷ 100","r":["epvs"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
       if(!ok(v.hct)||!ok(v.hb)||v.hct<=0||v.hct>=100||v.hb<=0) return ERR;
       var epvs=(100-v.hct)/v.hb;__S(0,epvs,[]);
-      var b=epvs>5.5?"Elevated — suggests plasma-volume expansion/congestion":"Within the usual range";__S(1,b,[(typeof epvs==="undefined"?void 0:epvs)]);
+      var b=epvs>5.5?"Elevated: suggests plasma-volume expansion/congestion":"Within the usual range";__S(1,b,[(typeof epvs==="undefined"?void 0:epvs)]);
       return __R(2,[(typeof epvs==="undefined"?void 0:epvs)],{ v:Math.round(epvs*100)/100, u:"mL/g", i:b+" (Duarte ratio; higher values track congestion in heart failure). Ref: Duarte K, et al. JACC Heart Fail 2015 (ePVS)." });
     };}},
 "frail_scale":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":null,"r":["k"],"i":[]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
@@ -2719,12 +2719,12 @@ window.MEDCALC_HOW={
     };}},
 "tug":{x:0,t:[{"k":"s","n":"b","e":null,"r":[],"i":["secs"]},{"k":"r","n":null,"e":"{secs}","r":[],"i":["secs"]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.secs)||v.secs<=0) return ERR;
-      var b=v.secs>=30?"Markedly impaired mobility — often dependent for transfers/ADLs":v.secs>=13.5?"Increased fall risk":v.secs>=12?"Borderline — possible increased fall risk":"Within the usual range for independent adults";__S(0,b,[]);
+      var b=v.secs>=30?"Markedly impaired mobility: often dependent for transfers/ADLs":v.secs>=13.5?"Increased fall risk":v.secs>=12?"Borderline: possible increased fall risk":"Within the usual range for independent adults";__S(0,b,[]);
       return __R(1,[],{ v:r1(v.secs), u:"s", i:b+" (a common fall-risk cut-off is ≥12–13.5 s). Ref: Podsiadlo D, Richardson S. J Am Geriatr Soc 1991 (TUG)." });
     };}},
-"prisma7":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{age85}","r":[],"i":["age85"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{male}","r":[],"i":["male"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{health}","r":[],"i":["health"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{help}","r":[],"i":["help"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{home}","r":[],"i":["home"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{nosupport}","r":[],"i":["nosupport"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{walkaid}","r":[],"i":["walkaid"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":"(if [s] ≥ 3 then “Positive screen (≥3) — further frailty assessment recommended” else “Negative screen (<3)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
+"prisma7":{x:0,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{age85}","r":[],"i":["age85"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{male}","r":[],"i":["male"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{health}","r":[],"i":["health"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{help}","r":[],"i":["help"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{home}","r":[],"i":["home"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{nosupport}","r":[],"i":["nosupport"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{walkaid}","r":[],"i":["walkaid"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"b","e":"(if [s] ≥ 3 then “Positive screen (≥3): further frailty assessment recommended” else “Negative screen (<3)”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){
       var s=0;__S(0,s,[]); if(__C(1,[],(v.age85))){__P[2]=s;s++;__S(2,s,[__P[2]]);} if(__C(3,[],(v.male))){__P[4]=s;s++;__S(4,s,[__P[4]]);} if(__C(5,[],(v.health))){__P[6]=s;s++;__S(6,s,[__P[6]]);} if(__C(7,[],(v.help))){__P[8]=s;s++;__S(8,s,[__P[8]]);} if(__C(9,[],(v.home))){__P[10]=s;s++;__S(10,s,[__P[10]]);} if(__C(11,[],(v.nosupport))){__P[12]=s;s++;__S(12,s,[__P[12]]);} if(__C(13,[],(v.walkaid))){__P[14]=s;s++;__S(14,s,[__P[14]]);}
-      var b=s>=3?"Positive screen (≥3) — further frailty assessment recommended":"Negative screen (<3)";__S(15,b,[(typeof s==="undefined"?void 0:s)]);
+      var b=s>=3?"Positive screen (≥3): further frailty assessment recommended":"Negative screen (<3)";__S(15,b,[(typeof s==="undefined"?void 0:s)]);
       return __R(16,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"/7", i:b+". Ref: Raîche M, et al. Arch Gerontol Geriatr 2008 (PRISMA-7)." });
     };}},
 "gds30":{x:0,t:[{"k":"s","n":"s","e":"{total}","r":[],"i":["total"]},{"k":"s","n":"b","e":null,"r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){
@@ -4863,7 +4863,7 @@ return __R(3,[(typeof dens==="undefined"?void 0:dens)],{ v:Math.round(dens*100)/
 "smast_g_geriatric":{x:1,t:[{"k":"s","n":"s","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{g1}","r":[],"i":["g1"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{g2}","r":[],"i":["g2"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{g3}","r":[],"i":["g3"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{g4}","r":[],"i":["g4"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{g5}","r":[],"i":["g5"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{g6}","r":[],"i":["g6"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{g7}","r":[],"i":["g7"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{g8}","r":[],"i":["g8"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{g9}","r":[],"i":["g9"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{g10}","r":[],"i":["g10"]},{"k":"s","n":"s","e":"[s] + 1","r":["s"],"i":[],"o":"+"},{"k":"s","n":"msg","e":"(if [s] ≥ 2 then “<b>Positive</b> (2 or more): positive screen for alcohol misuse in older adults, brief intervention and follow up.” else “<b>Negative</b> (0 to 1): negative screen.”)","r":["s"],"i":[]},{"k":"r","n":null,"e":"[s]","r":["s"],"i":[]}],f:function(H,__S,__C,__R,__P){return function(v){ var s=0;__S(0,s,[]); if(__C(1,[],(v.g1))){__P[2]=s;s+=1;__S(2,s,[__P[2]]);} if(__C(3,[],(v.g2))){__P[4]=s;s+=1;__S(4,s,[__P[4]]);} if(__C(5,[],(v.g3))){__P[6]=s;s+=1;__S(6,s,[__P[6]]);} if(__C(7,[],(v.g4))){__P[8]=s;s+=1;__S(8,s,[__P[8]]);} if(__C(9,[],(v.g5))){__P[10]=s;s+=1;__S(10,s,[__P[10]]);} if(__C(11,[],(v.g6))){__P[12]=s;s+=1;__S(12,s,[__P[12]]);} if(__C(13,[],(v.g7))){__P[14]=s;s+=1;__S(14,s,[__P[14]]);} if(__C(15,[],(v.g8))){__P[16]=s;s+=1;__S(16,s,[__P[16]]);} if(__C(17,[],(v.g9))){__P[18]=s;s+=1;__S(18,s,[__P[18]]);} if(__C(19,[],(v.g10))){__P[20]=s;s+=1;__S(20,s,[__P[20]]);} var msg=s>=2?"<b>Positive</b> (2 or more): positive screen for alcohol misuse in older adults, brief intervention and follow up.":"<b>Negative</b> (0 to 1): negative screen.";__S(21,msg,[(typeof s==="undefined"?void 0:s)]); return __R(22,[(typeof s==="undefined"?void 0:s)],{ v:s, u:"points (0 to 10)", i:msg }); };}},
 "asa_status":{x:1,t:[{"k":"s","n":"c","e":"{cls}","r":[],"i":["cls"]},{"k":"s","n":"e","e":"{emergency} = yes or {emergency} = “true” or {emergency} = “on” or {emergency} = 1 or {emergency} = “1”","r":[],"i":["emergency"]},{"k":"s","n":"R","e":null,"r":[],"i":[]},{"k":"s","n":"def","e":null,"r":[],"i":[]},{"k":"s","n":"ex","e":null,"r":[],"i":[]},{"k":"s","n":"msg","e":null,"r":["def","c","ex"],"i":[]},{"k":"c","n":null,"e":"[e]","r":["e"],"i":[]},{"k":"s","n":"msg","e":"[msg] + “E marks an emergency: delay in treatment would clearly add to the threat to life or a body part. ”","r":["msg"],"i":[],"o":"+"},{"k":"s","n":"msg","e":"[msg] + “The class is a clinical judgement of health before anaesthesia. It is not a risk score by itself. Surgery type, frailty and other factors also shape perioperative risk.”","r":["msg"],"i":[],"o":"+"},{"k":"r","n":null,"e":null,"r":["R","c","e"],"i":[]}],f:function(H,__S,__C,__R,__P){var ERR=H.ERR;return function(v){ if(v.cls==null||v.cls==="") return ERR; var c=Number(v.cls);__S(0,c,[]); if(!(c>=1&&c<=6&&c%1===0)) return ERR; var e=(v.emergency===true||v.emergency==="true"||v.emergency==="on"||v.emergency===1||v.emergency==="1");__S(1,e,[]); var R=["","I","II","III","IV","V","VI"];__S(2,R,[]); var def=["","ASA I: a normal healthy patient.","ASA II: mild systemic disease that does not limit daily function.","ASA III: severe systemic disease with real limits on function.","ASA IV: severe systemic disease that is a constant threat to life.","ASA V: a moribund patient not expected to survive without the operation.","ASA VI: a declared brain-dead patient whose organs are being removed for donation."];__S(3,def,[]); var ex=["","Example: healthy, does not smoke, drinks little or no alcohol.","Examples: current smoker, social drinker, pregnancy, BMI 30 to below 40. Also well controlled diabetes or hypertension, and mild lung disease.","Examples: poorly controlled diabetes or hypertension, COPD, BMI 40 or more, active hepatitis. Also alcohol dependence, a pacemaker, moderately reduced ejection fraction, ESRD on regular dialysis. Also MI, stroke, TIA or coronary stent more than 3 months ago.","Examples: MI, stroke, TIA or coronary stent within the last 3 months, ongoing cardiac ischaemia. Also severe valve disease, severely reduced ejection fraction, shock, sepsis, DIC. Also ESRD not on regular dialysis.","Examples: ruptured abdominal or thoracic aneurysm, massive trauma, intracranial bleed with mass effect. Also ischaemic bowel with major cardiac disease or failure of several organs.",""];__S(4,ex,[]); var msg=def[c]+" "+ex[c]+" ";__S(5,msg,[(typeof def==="undefined"?void 0:def),(typeof c==="undefined"?void 0:c),(typeof ex==="undefined"?void 0:ex)]); if(__C(6,[(typeof e==="undefined"?void 0:e)],(e))) {__P[7]=msg;msg+="E marks an emergency: delay in treatment would clearly add to the threat to life or a body part. ";__S(7,msg,[__P[7]]);} {__P[8]=msg;msg+="The class is a clinical judgement of health before anaesthesia. It is not a risk score by itself. Surgery type, frailty and other factors also shape perioperative risk.";__S(8,msg,[__P[8]]);} return __R(9,[(typeof R==="undefined"?void 0:R),(typeof c==="undefined"?void 0:c),(typeof e==="undefined"?void 0:e)],{ v:R[c]+(e?" E":""), u:"ASA class", i:msg }); };}},
 "airway_predict":{x:1,t:[{"k":"s","n":"mp","e":"{mp}","r":[],"i":["mp"]},{"k":"s","n":"ul","e":"{ulbt}","r":[],"i":["ulbt"]},{"k":"s","n":"mo","e":null,"r":[],"i":["mouth"]},{"k":"s","n":"tm","e":null,"r":[],"i":["tmd"]},{"k":"s","n":"parts","e":null,"r":[],"i":[]},{"k":"s","n":"n","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"[mp] ≥ 3","r":["mp"],"i":[]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":["mo"],"i":[]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":["tm"],"i":[]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{neck} = “limited”","r":[],"i":["neck"]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"c","n":null,"e":"[ul] = 3","r":["ul"],"i":[]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"s","n":"head","e":null,"r":["n"],"i":[]},{"k":"s","n":"msg","e":"[head]","r":["head"],"i":[]},{"k":"c","n":null,"e":null,"r":["parts"],"i":[]},{"k":"s","n":"msg","e":null,"r":["msg","parts"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":["mo"],"i":[]},{"k":"s","n":"msg","e":"[msg] + “Mouth opening not measured. ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":["tm"],"i":[]},{"k":"s","n":"msg","e":"[msg] + “Thyromental distance not measured. ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":["parts"],"i":[]},{"k":"s","n":"msg","e":"[msg] + “This does not rule out a difficult airway. ”","r":["msg"],"i":[],"o":"+"},{"k":"s","n":"msg","e":"[msg] + “Single bedside tests have limited accuracy. This is a list, not a probability. Have a rescue airway plan for every patient.”","r":["msg"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[n]","r":["n"],"i":[]}],f:function(H,__S,__C,__R,__P){var ERR=H.ERR,ok=H.ok;return function(v){ var mp=Number(v.mp), ul=Number(v.ulbt);__S(0,mp,[]);__S(1,ul,[]); if(!(mp>=1&&mp<=4&&mp%1===0)) return ERR; if(!(ul>=1&&ul<=3&&ul%1===0)) return ERR; if(v.neck!=="normal"&&v.neck!=="limited") return ERR; var mo=ok(v.mouth)?v.mouth:null, tm=ok(v.tmd)?v.tmd:null;__S(2,mo,[]);__S(3,tm,[]); if(mo!==null&&(mo<0||mo>8)) return ERR; if(tm!==null&&(tm<1||tm>15)) return ERR; var parts=[], n=0;__S(4,parts,[]);__S(5,n,[]); if(__C(6,[(typeof mp==="undefined"?void 0:mp)],(mp>=3))){ {__P[7]=n;n++;__S(7,n,[__P[7]]);} parts.push("Mallampati class "+(mp===3?"III":"IV")+" (uvula not fully seen; ASA cut-off over class II)"); } if(__C(8,[(typeof mo==="undefined"?void 0:mo)],(mo!==null&&mo<3))){ {__P[9]=n;n++;__S(9,n,[__P[9]]);} parts.push("Mouth opening "+mo+" cm (cut-off under 3 cm, ASA)"); } if(__C(10,[(typeof tm==="undefined"?void 0:tm)],(tm!==null&&tm<6))){ {__P[11]=n;n++;__S(11,n,[__P[11]]);} parts.push("Thyromental distance "+tm+" cm (cut-off under 6 cm, Patil)"); } if(__C(12,[],(v.neck==="limited"))){ {__P[13]=n;n++;__S(13,n,[__P[13]]);} parts.push("Limited neck movement (cannot touch chin to chest or extend, ASA)"); } if(__C(14,[(typeof ul==="undefined"?void 0:ul)],(ul===3))){ {__P[15]=n;n++;__S(15,n,[__P[15]]);} parts.push("Upper lip bite class III (Khan 2003)"); } var head=n>=3?"<b>Difficult airway likely</b>. "+n+" predictors present. ":n>0?"<b>Possible difficulty</b>. "+n+" predictor(s) present. ":"<b>No predictor present</b>. 0 predictors. ";__S(16,head,[(typeof n==="undefined"?void 0:n)]); var msg=head;__S(17,msg,[(typeof head==="undefined"?void 0:head)]); if(__C(18,[(typeof parts==="undefined"?void 0:parts)],(parts.length))) {__P[19]=msg;msg+=parts.join("; ")+". ";__S(19,msg,[__P[19],(typeof parts==="undefined"?void 0:parts)]);} if(__C(20,[(typeof mo==="undefined"?void 0:mo)],(mo===null))) {__P[21]=msg;msg+="Mouth opening not measured. ";__S(21,msg,[__P[21]]);} if(__C(22,[(typeof tm==="undefined"?void 0:tm)],(tm===null))) {__P[23]=msg;msg+="Thyromental distance not measured. ";__S(23,msg,[__P[23]]);} if(__C(24,[(typeof parts==="undefined"?void 0:parts)],(!parts.length))) {__P[25]=msg;msg+="This does not rule out a difficult airway. ";__S(25,msg,[__P[25]]);} {__P[26]=msg;msg+="Single bedside tests have limited accuracy. This is a list, not a probability. Have a rescue airway plan for every patient.";__S(26,msg,[__P[26]]);} return __R(27,[(typeof n==="undefined"?void 0:n)],{ v:n, u:"predictors", i:msg }); };}},
-"la_maxdose":{x:1,t:[{"k":"s","n":"D","e":null,"r":[],"i":[]},{"k":"s","n":"d","e":null,"r":["D"],"i":["drug"]},{"k":"s","n":"w","e":"{weight}","r":[],"i":["weight"]},{"k":"s","n":"c","e":null,"r":[],"i":["conc"]},{"k":"s","n":"dk","e":null,"r":["d"],"i":[]},{"k":"s","n":"dcap","e":null,"r":["d"],"i":[]},{"k":"s","n":"byKg","e":"[dk] × [w]","r":["dk","w"],"i":[]},{"k":"s","n":"mg","e":"min([byKg], [dcap])","r":["byKg","dcap"],"i":[]},{"k":"s","n":"ml","e":null,"r":["c","mg"],"i":[]},{"k":"s","n":"msg","e":null,"r":["d","mg"],"i":[]},{"k":"s","n":"msg","e":null,"r":["msg","byKg","dk","dcap","w"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":["ml"],"i":[]},{"k":"s","n":"msg","e":"[msg] + [c] + “% is ” + [c] × 10 + “ mg/mL, so at most ” + [ml] + “ mL. ”","r":["msg","c","ml"],"i":[],"o":"+"},{"k":"s","n":"msg","e":"[msg] + “Enter the concentration to see the volume in mL. ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{drug} = “lido”","r":[],"i":["drug"]},{"k":"s","n":"msg","e":"[msg] + “This follows UK SmPC/BNF labelling (3 mg/kg, max 200 mg); US FDA Xylocaine / ASRA labels allow 4.5 mg/kg, max 300 mg. ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{drug} = “bupi” or {drug} = “bupiadr”","r":[],"i":["drug"]},{"k":"s","n":"msg","e":"[msg] + “The 2 mg/kg, 150 mg single-dose cap follows UK SmPC 6621/BNF; US FDA Marcaine labels allow 175 mg plain or 225 mg with epinephrine. ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{drug} = “ropi” or {drug} = “ropiadr”","r":[],"i":["drug"]},{"k":"s","n":"msg","e":"[msg] + “The 200 mg single-dose ceiling follows UK/EU Naropin SmPC field block and 1% lumbar epidural limits (major brachial plexus block labels allow 225 to 300 mg). ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{drug} = “prilo” or {drug} = “priloadr”","r":[],"i":["drug"]},{"k":"s","n":"msg","e":"[msg] + “Prilocaine doses above 400 mg risk methaemoglobinaemia (treat with methylene blue 1 to 2 mg/kg IV). ”","r":["msg"],"i":[],"o":"+"},{"k":"s","n":"msg","e":null,"r":["msg"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[mg]","r":["mg"],"i":[]}],f:function(H,__S,__C,__R,__P){var ERR=H.ERR,ok=H.ok,r1=H.r1;return function(v){ var D={lido:{id:"lidocaine",prep:"plain",k:3,cap:200,en:"Lidocaine plain"},lidoadr:{id:"lidocaine",prep:"withAdrenaline",k:7,cap:500,en:"Lidocaine with adrenaline"},bupi:{id:"bupivacaine",prep:"plain",k:2,cap:150,en:"Bupivacaine plain"},bupiadr:{id:"bupivacaine",prep:"withAdrenaline",k:2,cap:150,en:"Bupivacaine with adrenaline"},levo:{id:"levobupivacaine",prep:"plain",k:2,cap:150,en:"Levobupivacaine"},ropi:{id:"ropivacaine",prep:"plain",k:3,cap:200,en:"Ropivacaine plain"},ropiadr:{id:"ropivacaine",prep:"withAdrenaline",k:3,cap:200,en:"Ropivacaine with adrenaline"},prilo:{id:"prilocaine",prep:"plain",k:6,cap:400,en:"Prilocaine plain"},priloadr:{id:"prilocaine",prep:"withAdrenaline",k:8,cap:600,en:"Prilocaine with adrenaline"}};__S(0,D,[]); var d=D[v.drug];__S(1,d,[(typeof D==="undefined"?void 0:D)]); if(!d) return ERR; if(!ok(v.weight)||v.weight<2||v.weight>200) return ERR; var w=v.weight, c=ok(v.conc)?v.conc:null;__S(2,w,[]);__S(3,c,[]); if(c!==null&&(c<0.1||c>5)) return ERR; var sh=(typeof window!=="undefined"&&window.SMD_LA_DOSES)||null; if(!sh&&typeof require==="function"){ try{ sh=require("./la-doses.js"); }catch(e){} } var sd=sh&&sh.calc?sh.calc({drugId:d.id,prep:d.prep,weightKg:w,strengthPct:c}):null; var dk=sd&&sd.p&&sd.p.mgPerKg!=null?sd.p.mgPerKg:d.k, dcap=sd&&sd.p&&sd.p.maxMg!=null?sd.p.maxMg:d.cap;__S(4,dk,[d]);__S(5,dcap,[d]); var byKg=r1(dk*w), mg=sd?sd.mg:Math.min(byKg,dcap), ml=sd?sd.ml:(c===null?null:r1(mg/(c*10)));__S(6,byKg,[dk,w]);__S(7,mg,[byKg,dcap]);__S(8,ml,[c,mg]); var msg="<b>"+d.en+" max "+mg+" mg</b>. ";__S(9,msg,[d,mg]); {__P[10]=msg;msg+=byKg>dcap?dk+" mg/kg gives "+byKg+" mg, above the "+dcap+" mg cap, so the cap applies. ":dk+" mg/kg x "+w+" kg = "+byKg+" mg, under the "+dcap+" mg cap. ";__S(10,msg,[__P[10],byKg,dk,dcap,w]);} if(__C(11,[ml],(ml!==null))) {__P[12]=msg;msg+=c+"% is "+r1(c*10)+" mg/mL, so at most "+ml+" mL. ";__S(12,msg,[__P[12],c,ml]);} else {__P[13]=msg;msg+="Enter the concentration to see the volume in mL. ";__S(13,msg,[__P[13]]);} if(__C(14,[],(v.drug==="lido"))) {__P[15]=msg;msg+="This follows UK SmPC/BNF labelling (3 mg/kg, max 200 mg); US FDA Xylocaine / ASRA labels allow 4.5 mg/kg, max 300 mg. ";__S(15,msg,[__P[15]]);} if(__C(16,[],(v.drug==="bupi"||v.drug==="bupiadr"))) {__P[17]=msg;msg+="The 2 mg/kg, 150 mg single-dose cap follows UK SmPC 6621/BNF; US FDA Marcaine labels allow 175 mg plain or 225 mg with epinephrine. ";__S(17,msg,[__P[17]]);} if(__C(18,[],(v.drug==="ropi"||v.drug==="ropiadr"))) {__P[19]=msg;msg+="The 200 mg single-dose ceiling follows UK/EU Naropin SmPC field block and 1% lumbar epidural limits (major brachial plexus block labels allow 225 to 300 mg). ";__S(19,msg,[__P[19]]);} if(__C(20,[],(v.drug==="prilo"||v.drug==="priloadr"))) {__P[21]=msg;msg+="Prilocaine doses above 400 mg risk methaemoglobinaemia (treat with methylene blue 1 to 2 mg/kg IV). ";__S(21,msg,[__P[21]]);} {__P[22]=msg;msg+="Maximum dose = min(mg/kg x lean body weight, product-label cap); do not apply a separate 70 kg weight cutoff. Volume (mL) = dose (mg) / (concentration % x 10). Doses of different local anaesthetics add up. Keep 20% lipid emulsion ready wherever blocks are done.";__S(22,msg,[__P[22]]);} return __R(23,[mg],{ v:mg, u:"mg", i:msg }); };}},
+"la_maxdose":{x:1,t:[{"k":"s","n":"D","e":null,"r":[],"i":[]},{"k":"s","n":"d","e":null,"r":["D"],"i":["drug"]},{"k":"s","n":"w","e":"{weight}","r":[],"i":["weight"]},{"k":"s","n":"c","e":null,"r":[],"i":["conc"]},{"k":"s","n":"sh","e":null,"r":["window"],"i":[]},{"k":"c","n":null,"e":null,"r":["sh","require"],"i":[]},{"k":"s","n":"sd","e":null,"r":["sh","d","w","c"],"i":[]},{"k":"s","n":"dk","e":null,"r":["sd","d"],"i":[]},{"k":"s","n":"dcap","e":null,"r":["sd","d"],"i":[]},{"k":"s","n":"byKg","e":"[dk] × [w]","r":["dk","w"],"i":[]},{"k":"s","n":"mg","e":null,"r":["sd","byKg","dcap"],"i":[]},{"k":"s","n":"ml","e":null,"r":["sd","c","mg"],"i":[]},{"k":"s","n":"msg","e":null,"r":["d","mg"],"i":[]},{"k":"s","n":"msg","e":null,"r":["msg","byKg","dcap","dk","w"],"i":[],"o":"+"},{"k":"c","n":null,"e":null,"r":["ml"],"i":[]},{"k":"s","n":"msg","e":"[msg] + [c] + “% is ” + [c] × 10 + “ mg/mL, so at most ” + [ml] + “ mL. ”","r":["msg","c","ml"],"i":[],"o":"+"},{"k":"s","n":"msg","e":"[msg] + “Enter the concentration to see the volume in mL. ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{drug} = “lido”","r":[],"i":["drug"]},{"k":"s","n":"msg","e":"[msg] + “This follows UK SmPC/BNF labelling (3 mg/kg, max 200 mg); US FDA Xylocaine / ASRA labels allow 4.5 mg/kg, max 300 mg. ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{drug} = “bupi” or {drug} = “bupiadr”","r":[],"i":["drug"]},{"k":"s","n":"msg","e":"[msg] + “The 2 mg/kg, 150 mg single-dose cap follows UK SmPC 6621/BNF; US FDA Marcaine labels allow 175 mg plain or 225 mg with epinephrine. ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{drug} = “ropi” or {drug} = “ropiadr”","r":[],"i":["drug"]},{"k":"s","n":"msg","e":"[msg] + “The 200 mg single-dose ceiling follows UK/EU Naropin SmPC field block and 1% lumbar epidural limits (major brachial plexus block labels allow 225 to 300 mg). ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{drug} = “prilo” or {drug} = “priloadr”","r":[],"i":["drug"]},{"k":"s","n":"msg","e":"[msg] + “Prilocaine doses above 400 mg risk methaemoglobinaemia (treat with methylene blue 1 to 2 mg/kg IV). ”","r":["msg"],"i":[],"o":"+"},{"k":"s","n":"msg","e":null,"r":["msg"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[mg]","r":["mg"],"i":[]}],f:function(H,__S,__C,__R,__P){var ERR=H.ERR,ok=H.ok,window=H.window,require=H.require,r1=H.r1;return function(v){ var D={lido:{id:"lidocaine",prep:"plain",k:3,cap:200,en:"Lidocaine plain"},lidoadr:{id:"lidocaine",prep:"withAdrenaline",k:7,cap:500,en:"Lidocaine with adrenaline"},bupi:{id:"bupivacaine",prep:"plain",k:2,cap:150,en:"Bupivacaine plain"},bupiadr:{id:"bupivacaine",prep:"withAdrenaline",k:2,cap:150,en:"Bupivacaine with adrenaline"},levo:{id:"levobupivacaine",prep:"plain",k:2,cap:150,en:"Levobupivacaine"},ropi:{id:"ropivacaine",prep:"plain",k:3,cap:200,en:"Ropivacaine plain"},ropiadr:{id:"ropivacaine",prep:"withAdrenaline",k:3,cap:200,en:"Ropivacaine with adrenaline"},prilo:{id:"prilocaine",prep:"plain",k:6,cap:400,en:"Prilocaine plain"},priloadr:{id:"prilocaine",prep:"withAdrenaline",k:8,cap:600,en:"Prilocaine with adrenaline"}};__S(0,D,[]); var d=D[v.drug];__S(1,d,[(typeof D==="undefined"?void 0:D)]); if(!d) return ERR; if(!ok(v.weight)||v.weight<2||v.weight>200) return ERR; var w=v.weight, c=ok(v.conc)?v.conc:null;__S(2,w,[]);__S(3,c,[]); if(c!==null&&(c<0.1||c>5)) return ERR; var sh=(typeof window!=="undefined"&&window.SMD_LA_DOSES)||null;__S(4,sh,[(typeof window==="undefined"?void 0:window)]); if(__C(5,[(typeof sh==="undefined"?void 0:sh),(typeof require==="undefined"?void 0:require)],(!sh&&typeof require==="function"))){ try{ sh=require("./la-doses.js"); }catch(e){} } var sd=sh&&sh.calc?sh.calc({drugId:d.id,prep:d.prep,weightKg:w,strengthPct:c}):null;__S(6,sd,[(typeof sh==="undefined"?void 0:sh),(typeof d==="undefined"?void 0:d),(typeof w==="undefined"?void 0:w),(typeof c==="undefined"?void 0:c)]); var dk=sd&&sd.p&&sd.p.mgPerKg!=null?sd.p.mgPerKg:d.k, dcap=sd&&sd.p&&sd.p.maxMg!=null?sd.p.maxMg:d.cap;__S(7,dk,[(typeof sd==="undefined"?void 0:sd),(typeof d==="undefined"?void 0:d)]);__S(8,dcap,[(typeof sd==="undefined"?void 0:sd),(typeof d==="undefined"?void 0:d)]); var byKg=r1(dk*w), mg=sd?sd.mg:Math.min(byKg,dcap), ml=sd?sd.ml:(c===null?null:r1(mg/(c*10)));__S(9,byKg,[(typeof dk==="undefined"?void 0:dk),(typeof w==="undefined"?void 0:w)]);__S(10,mg,[(typeof sd==="undefined"?void 0:sd),(typeof byKg==="undefined"?void 0:byKg),(typeof dcap==="undefined"?void 0:dcap)]);__S(11,ml,[(typeof sd==="undefined"?void 0:sd),(typeof c==="undefined"?void 0:c),(typeof mg==="undefined"?void 0:mg)]); var msg="<b>"+d.en+" max "+mg+" mg</b>. ";__S(12,msg,[(typeof d==="undefined"?void 0:d),(typeof mg==="undefined"?void 0:mg)]); {__P[13]=msg;msg+=byKg>dcap?dk+" mg/kg gives "+byKg+" mg, above the "+dcap+" mg cap, so the cap applies. ":dk+" mg/kg x "+w+" kg = "+byKg+" mg, under the "+dcap+" mg cap. ";__S(13,msg,[__P[13],(typeof byKg==="undefined"?void 0:byKg),(typeof dcap==="undefined"?void 0:dcap),(typeof dk==="undefined"?void 0:dk),(typeof w==="undefined"?void 0:w)]);} if(__C(14,[(typeof ml==="undefined"?void 0:ml)],(ml!==null))) {__P[15]=msg;msg+=c+"% is "+r1(c*10)+" mg/mL, so at most "+ml+" mL. ";__S(15,msg,[__P[15],(typeof c==="undefined"?void 0:c),(typeof ml==="undefined"?void 0:ml)]);} else {__P[16]=msg;msg+="Enter the concentration to see the volume in mL. ";__S(16,msg,[__P[16]]);} if(__C(17,[],(v.drug==="lido"))) {__P[18]=msg;msg+="This follows UK SmPC/BNF labelling (3 mg/kg, max 200 mg); US FDA Xylocaine / ASRA labels allow 4.5 mg/kg, max 300 mg. ";__S(18,msg,[__P[18]]);} if(__C(19,[],(v.drug==="bupi"||v.drug==="bupiadr"))) {__P[20]=msg;msg+="The 2 mg/kg, 150 mg single-dose cap follows UK SmPC 6621/BNF; US FDA Marcaine labels allow 175 mg plain or 225 mg with epinephrine. ";__S(20,msg,[__P[20]]);} if(__C(21,[],(v.drug==="ropi"||v.drug==="ropiadr"))) {__P[22]=msg;msg+="The 200 mg single-dose ceiling follows UK/EU Naropin SmPC field block and 1% lumbar epidural limits (major brachial plexus block labels allow 225 to 300 mg). ";__S(22,msg,[__P[22]]);} if(__C(23,[],(v.drug==="prilo"||v.drug==="priloadr"))) {__P[24]=msg;msg+="Prilocaine doses above 400 mg risk methaemoglobinaemia (treat with methylene blue 1 to 2 mg/kg IV). ";__S(24,msg,[__P[24]]);} {__P[25]=msg;msg+="Maximum dose = min(mg/kg x lean body weight, product-label cap); do not apply a separate 70 kg weight cutoff. Volume (mL) = dose (mg) / (concentration % x 10). Doses of different local anaesthetics add up. Keep 20% lipid emulsion ready wherever blocks are done.";__S(25,msg,[__P[25]]);} return __R(26,[(typeof mg==="undefined"?void 0:mg)],{ v:mg, u:"mg", i:msg }); };}},
 "fasting_deficit":{x:1,t:[{"k":"s","n":"w","e":"{weight}","r":[],"i":["weight"]},{"k":"s","n":"t","e":"{hours}","r":[],"i":["hours"]},{"k":"s","n":"m","e":null,"r":["w"],"i":[]},{"k":"s","n":"d","e":"[m] × [t]","r":["m","t"],"i":[]},{"k":"s","n":"mr","e":"[m]","r":["m"],"i":[]},{"k":"s","n":"h1","e":"[d] × 0.5 + [m]","r":["d","m"],"i":[]},{"k":"s","n":"h23","e":"[d] × 0.25 + [m]","r":["d","m"],"i":[]},{"k":"s","n":"msg","e":null,"r":["d","mr","t","h1","h23"],"i":[]},{"k":"r","n":null,"e":"[d]","r":["d"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){ if(!ok(v.weight)||v.weight<3||v.weight>150) return ERR; if(!ok(v.hours)||v.hours<1||v.hours>24) return ERR; var w=v.weight, t=v.hours, m=w<=10?4*w:(w<=20?40+2*(w-10):60+(w-20));__S(0,w,[]);__S(1,t,[]);__S(2,m,[(typeof w==="undefined"?void 0:w)]); var d=Math.round(m*t), mr=Math.round(m), h1=Math.round(d*0.5+m), h23=Math.round(d*0.25+m);__S(3,d,[(typeof m==="undefined"?void 0:m),(typeof t==="undefined"?void 0:t)]);__S(4,mr,[(typeof m==="undefined"?void 0:m)]);__S(5,h1,[(typeof d==="undefined"?void 0:d),(typeof m==="undefined"?void 0:m)]);__S(6,h23,[(typeof d==="undefined"?void 0:d),(typeof m==="undefined"?void 0:m)]); var msg="<b>Deficit "+d+" mL</b>. Maintenance by 4-2-1: "+mr+" mL/h, for "+t+" hours. Hour 1: half the deficit plus maintenance, "+h1+" mL. Hours 2 and 3: a quarter of the deficit plus maintenance, "+h23+" mL each. Use an isotonic fluid. Replace blood loss and other ongoing losses separately. Deficit = hourly maintenance (4-2-1) x hours without fluid.";__S(7,msg,[(typeof d==="undefined"?void 0:d),(typeof mr==="undefined"?void 0:mr),(typeof t==="undefined"?void 0:t),(typeof h1==="undefined"?void 0:h1),(typeof h23==="undefined"?void 0:h23)]); return __R(8,[(typeof d==="undefined"?void 0:d)],{ v:d, u:"mL", i:msg }); };}},
 "rmi":{x:1,t:[{"k":"s","n":"n","e":"0","r":[],"i":[]},{"k":"c","n":null,"e":"{multilocular}","r":[],"i":["multilocular"]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{solid}","r":[],"i":["solid"]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{bilateral}","r":[],"i":["bilateral"]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{ascites}","r":[],"i":["ascites"]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"c","n":null,"e":"{metastases}","r":[],"i":["metastases"]},{"k":"s","n":"n","e":"[n] + 1","r":["n"],"i":[],"o":"+"},{"k":"s","n":"u","e":null,"r":["n"],"i":[]},{"k":"s","n":"m","e":"(if {post} then 3 else 1)","r":[],"i":["post"]},{"k":"s","n":"r","e":"[u] × [m] × {ca125}","r":["u","m"],"i":["ca125"]},{"k":"s","n":"msg","e":"“U = ” + [u] + “ (” + [n] + “ ultrasound features), M = ” + [m] + “, CA125 = ” + {ca125} + “. RMI I = U x M x CA125. ”","r":["u","n","m"],"i":["ca125"]},{"k":"c","n":null,"e":"[r] ≥ 250","r":["r"],"i":[]},{"k":"s","n":"msg","e":"[msg] + “<b>High risk</b>. 250 or more: refer to a specialist gynaecological cancer multidisciplinary team (NICE CG122). ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":"[r] ≥ 200","r":["r"],"i":[]},{"k":"s","n":"msg","e":"[msg] + “<b>Borderline</b>. 200 to 249: above the original Jacobs cut-off of 200 but below the NICE referral level of 250; use clinical judgement. ”","r":["msg"],"i":[],"o":"+"},{"k":"s","n":"msg","e":"[msg] + “<b>Lower risk</b>. Below 200: lower risk on this index. ”","r":["msg"],"i":[],"o":"+"},{"k":"c","n":null,"e":"[u] = 0","r":["u"],"i":[]},{"k":"s","n":"msg","e":"[msg] + “RMI is 0 when no ultrasound feature is present. A markedly raised CA125 still needs evaluation. ”","r":["msg"],"i":[],"o":"+"},{"k":"r","n":null,"e":"[r]","r":["r"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){ if(!ok(v.ca125)||v.ca125<0||v.ca125>100000) return ERR; var n=0;__S(0,n,[]); if(__C(1,[],(v.multilocular))) {__P[2]=n;n++;__S(2,n,[__P[2]]);} if(__C(3,[],(v.solid))) {__P[4]=n;n++;__S(4,n,[__P[4]]);} if(__C(5,[],(v.bilateral))) {__P[6]=n;n++;__S(6,n,[__P[6]]);} if(__C(7,[],(v.ascites))) {__P[8]=n;n++;__S(8,n,[__P[8]]);} if(__C(9,[],(v.metastases))) {__P[10]=n;n++;__S(10,n,[__P[10]]);} var u=n===0?0:(n===1?1:3), m=v.post?3:1, r=u*m*v.ca125;__S(11,u,[(typeof n==="undefined"?void 0:n)]);__S(12,m,[]);__S(13,r,[(typeof u==="undefined"?void 0:u),(typeof m==="undefined"?void 0:m)]); var msg="U = "+u+" ("+n+" ultrasound features), M = "+m+", CA125 = "+v.ca125+". RMI I = U x M x CA125. ";__S(14,msg,[(typeof u==="undefined"?void 0:u),(typeof n==="undefined"?void 0:n),(typeof m==="undefined"?void 0:m)]); if(__C(15,[(typeof r==="undefined"?void 0:r)],(r>=250))) {__P[16]=msg;msg+="<b>High risk</b>. 250 or more: refer to a specialist gynaecological cancer multidisciplinary team (NICE CG122). ";__S(16,msg,[__P[16]]);} else if(__C(17,[(typeof r==="undefined"?void 0:r)],(r>=200))) {__P[18]=msg;msg+="<b>Borderline</b>. 200 to 249: above the original Jacobs cut-off of 200 but below the NICE referral level of 250; use clinical judgement. ";__S(18,msg,[__P[18]]);} else {__P[19]=msg;msg+="<b>Lower risk</b>. Below 200: lower risk on this index. ";__S(19,msg,[__P[19]]);} if(__C(20,[(typeof u==="undefined"?void 0:u)],(u===0))) {__P[21]=msg;msg+="RMI is 0 when no ultrasound feature is present. A markedly raised CA125 still needs evaluation. ";__S(21,msg,[__P[21]]);} return __R(22,[(typeof r==="undefined"?void 0:r)],{ v:r, u:"points", i:msg }); };}},
 "vbac":{x:1,t:[{"k":"s","n":"pv","e":"{priorVaginal}","r":[],"i":["priorVaginal"]},{"k":"s","n":"x","e":null,"r":["pv"],"i":["age","weight","height","arrest","htn"]},{"k":"s","n":"p","e":"1000 × e^([x]) ÷ (1 + e^([x])) ÷ 10","r":["x"],"i":[]},{"k":"s","n":"msg","e":null,"r":["p"],"i":[]},{"k":"r","n":null,"e":"[p]","r":["p"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR;return function(v){ if(!ok(v.age)||v.age<14||v.age>55) return ERR; if(!ok(v.weight)||v.weight<30||v.weight>200) return ERR; if(!ok(v.height)||v.height<120||v.height>200) return ERR; var pv=v.priorVaginal;__S(0,pv,[]); if(pv!=="none"&&pv!=="before"&&pv!=="vbac") return ERR; var x=-5.952-0.023*v.age-0.024*v.weight+0.056*v.height-0.597*(v.arrest?1:0)+(pv==="before"?0.868:(pv==="vbac"?1.869:0))-0.966*(v.htn?1:0);__S(1,x,[(typeof pv==="undefined"?void 0:pv)]); var p=Math.round(1000*Math.exp(x)/(1+Math.exp(x)))/10;__S(2,p,[(typeof x==="undefined"?void 0:x)]); var msg="<b>Predicted chance of VBAC "+p+"%</b>. P = 100 x exp(w) / (1 + exp(w)). Derived in term, singleton, cephalic pregnancies with one prior low-transverse cesarean, using data available at the first prenatal visit. It does not use race or ethnicity. A probability to inform counselling, not a decision by itself. The published coefficients are rounded, so results can differ from the MFMU web calculator by up to about 0.5 percentage points. Derived in a US cohort and not validated in Indian women. Their shorter height lowers the predicted value.";__S(3,msg,[(typeof p==="undefined"?void 0:p)]); return __R(4,[(typeof p==="undefined"?void 0:p)],{ v:p, u:"%", i:msg }); };}},

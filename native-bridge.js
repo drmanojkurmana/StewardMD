@@ -44,19 +44,22 @@
   var WHISPER_MODELS = {
     // Default: small English-only q5_1 (~181 MB) — best accuracy for accented (Indian) English +
     // medical terms among the on-device options; English-only because Clinical Dictation is English-locked.
-    "small.en-q5_1": { file: "ggml-small.en-q5_1.bin", sha256: "bfdff4894dcb76bbf647d56263ea2a96645423f1669176f4844a1bf8e478ad30", bytes: 190098681 },
+    "small.en-q5_1": { label: "Whisper Small · English only", onlyLanguage: "en", file: "ggml-small.en-q5_1.bin", sha256: "bfdff4894dcb76bbf647d56263ea2a96645423f1669176f4844a1bf8e478ad30", bytes: 190098681 },
     // base-q5_1 RETIRED 2026-08-14 (owner: "remove base") — hallucinated on hard audio; small-q8_0 replaces it everywhere.
-    "tiny-q5_1": { file: "ggml-tiny-q5_1.bin", sha256: "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7", bytes: 32152673 },
+    "tiny-q5_1": { label: "Whisper Tiny", file: "ggml-tiny-q5_1.bin", sha256: "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7", bytes: 32152673 },
     // ── Steward Voice tiers (MULTILINGUAL). Gated behind smd_voice_tiers (voice.js). Each file must be
     //    published by scripts/host-whisper-models.sh + a native rebuild BEFORE the flag is flipped ON. ──
     // BASE + PRO(non-Telugu): multilingual Whisper Small INT8 (q8_0, ~252 MB) — English/Hindi/Telugu/code-switch.
-    "small-q8_0": { file: "ggml-small-q8_0.bin", sha256: "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f", bytes: 264464607 },
+    "small-q8_0": { label: "Whisper Small", file: "ggml-small-q8_0.bin", sha256: "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f", bytes: 264464607 },
     // ULTIMATE(non-Telugu): Large-v3-Turbo Q5_0 (~547 MB) — best on-device English/Hindi (measured en 6.2% WER).
-    "large-v3-turbo-q5_0": { file: "ggml-large-v3-turbo-q5_0.bin", sha256: "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2", bytes: 574041195 },
+    "large-v3-turbo-q5_0": { label: "Whisper Large V3 Turbo", file: "ggml-large-v3-turbo-q5_0.bin", sha256: "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2", bytes: 574041195 },
     // PRO + ULTIMATE Telugu route: vasista22 Telugu-small → ggml → INT8 (q8_0). Benchmark-best Telugu
     // (te WER 14.7%). NOT an off-the-shelf HF file — built by scripts/convert-telugu-whisper-ggml.sh;
     // sha256/bytes stay PENDING (feature flag-gated OFF) until that conversion + upload is done.
-    "telugu-small-q8_0": { file: "ggml-telugu-small-q8_0.bin", sha256: "355cef20a0d433ca6ffae35d414c817e0aeecfce21b934d68203efee1e72dcba", bytes: 264464607 },
+    "telugu-small-q8_0": { label: "Whisper Small · Telugu", onlyLanguage: "te", file: "ggml-telugu-small-long-q8_0.bin", sha256: "92a6c8c77f30d3a56a3fa7fcd106d5a73863e151b0d3000ebef060fd06c2b55f", bytes: 265840880,
+      // Trained further, with the text limit raised (scripts/raise-whisper-text-limit.py): the first file stopped
+      // writing after 220 pieces, about 8 s of Telugu. A phone still holding that file is offered an update.
+      oldBytes: 264464607 },
     // Hindi specialist route (voice.js flag smd_voice_hi_model, DEFAULT OFF). Mirrors the Telugu
     // route: a Hindi fine-tuned Whisper small, converted to ggml + INT8 (q8_0).
     // TODO(unpublished): the file is NOT hosted yet and its sha256/bytes are UNKNOWN. They are left
@@ -64,8 +67,9 @@
     // Android `sha.isEmpty()`) and by downloadWhisperModel() below, so this entry FAILS CLOSED:
     // nothing can download or install it. Publish the file, then fill in the real sha256 + bytes
     // (see scripts/host-whisper-models.sh) before the flag is flipped on.
-    "hindi-small-q8_0": { file: "ggml-hindi-small-q8_0.bin", sha256: "", bytes: 0, unpublished: true }
+    "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-q8_0.bin", sha256: "", bytes: 0, unpublished: true }
   };
+  function whisperOutdated(key, r) { var m = WHISPER_MODELS[key]; return !!(m && m.oldBytes && r && r.installed && r.bytes === m.oldBytes); }
 
   // ---- Native helpers (native-only; stay UNDEFINED on web because this file
   // early-returns above). Callers gate on window.SMD_IS_NATIVE / window.SMD_NATIVE
@@ -106,7 +110,7 @@
   }
   // Wrap an HTML fragment into a standalone, print/PDF-friendly light-theme document.
   function buildHtmlDoc(fragment, title) {
-    var t = String(title || "StewardMD — Clinical decision");
+    var t = String(title || "StewardMD: Clinical decision");
     return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + t.replace(/[&<>]/g, function (c) { return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"; }) + '</title>' +
@@ -162,7 +166,7 @@
     try { if (localStorage.getItem("smd_rust_pdf_make") === "0") return null; } catch (e) {}
     if (typeof WebAssembly === "undefined") return null;
     var p1 = window.SMD_PDFMAKE ? Promise.resolve() : loadScript("/smd-pdf.js?v=sp2");
-    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph3");
+    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph4");
     return Promise.all([p1, p2]);
   }
   function rustPdfFromHtml(html, title) {
@@ -205,7 +209,8 @@
       host.innerHTML = style + '<div class="smd-pdf-container" style="padding:16px 20px;box-sizing:border-box;width:794px;background:#fff">' + bodyInner + "</div>";
       document.body.appendChild(host);
 
-      var pdf = new JS({ unit: "pt", format: "a4" });
+      var pdfFmt = (window.SMD_PDF_HTML && window.SMD_PDF_HTML._pageFormat) ? window.SMD_PDF_HTML._pageFormat(s) : "a4";
+      var pdf = new JS({ unit: "pt", format: pdfFmt });
       var pw = pdf.internal.pageSize.getWidth();
       var ph = pdf.internal.pageSize.getHeight();
       var pageCount = 0;
@@ -301,6 +306,7 @@
         if (window.SMD_IS_NATIVE && P && P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
           var b64 = (uri.split(",")[1] || "");
           return P.Filesystem.writeFile({ path: name + ".pdf", data: b64, directory: "CACHE" }).then(function (res) {
+            try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
             return P.Share.share({ title: title || "StewardMD", url: res.uri, files: [res.uri], dialogTitle: "Save PDF / Print / Share" });
           });
         } else {
@@ -357,7 +363,7 @@
     // Route to the iOS share sheet (offers Save to Files / Print / Markup / Mail).
     share: function (opts) {
       var P = plugins();
-      if (P && P.Share && P.Share.share) { try { return P.Share.share(opts || {}); } catch (e) {} }
+      if (P && P.Share && P.Share.share) { try { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share(opts || {}); } catch (e) {} }
       return Promise.reject(new Error("share-unavailable"));
     },
     // There is NO print plugin on iOS — share the case as text so the share sheet
@@ -381,7 +387,7 @@
       var doc = buildHtmlDoc(frag, title);
       return P.Filesystem.writeFile({ path: name, data: doc, directory: "CACHE", encoding: "utf8" })
         .then(function () { return P.Filesystem.getUri({ path: name, directory: "CACHE" }); })
-        .then(function (r) { return P.Share.share({ title: title || "StewardMD", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); });
+        .then(function (r) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: title || "StewardMD", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); });
     },
     // Render a FULL HTML document to a real PDF natively (VisionOcr.htmlToPdf → WKWebView →
     // UIPrintPageRenderer) and Share the .pdf. Rejects if the plugin/Share is missing so callers can
@@ -402,7 +408,7 @@
           var file = name.replace(/\.pdf$/i, "") + ".pdf";
           return P.Filesystem.writeFile({ path: file, data: b64(bytes), directory: "CACHE" })
             .then(function () { return P.Filesystem.getUri({ path: file, directory: "CACHE" }); })
-            .then(function (r) { return P.Share.share({ title: title || "StewardMD report", files: [r.uri], dialogTitle: "Save PDF / Print / Share" }); },
+            .then(function (r) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: title || "StewardMD report", files: [r.uri], dialogTitle: "Save PDF / Print / Share" }); },
               function () { return nativeOrJs(); });
         });
       }
@@ -411,6 +417,7 @@
         return V.htmlToPdf({ html: String(html == null ? "" : html), filename: name }).then(function (res) {
           var uri = res && (res.uri || res.path);
           if (!uri) throw new Error("no-pdf");
+          try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
           return P.Share.share({ title: title || "StewardMD report", files: [uri], dialogTitle: "Save PDF / Print / Share" });
         }).catch(function () { return pdfFromHtmlJs(html, name, title); });
       }
@@ -749,16 +756,17 @@
       self._removeWhisperSubs();
       var done = false;
       function fail(code) { if (done || !current()) return; done = true; self._removeWhisperSubs(); try { if (W.cancel) W.cancel(); } catch (e) {} if (opts.onError) opts.onError(code || "transcription-failure"); }
-      function finalText(txt) { if (done || !current()) return; done = true; self._removeWhisperSubs(); if (opts.onFinal) opts.onFinal(String(txt != null ? txt : "")); }
+      // The whole event goes along as a second argument, so a build that reports speech times can pass them on.
+      function finalText(txt, d) { if (done || !current()) return; done = true; self._removeWhisperSubs(); if (opts.onFinal) opts.onFinal(String(txt != null ? txt : ""), d || {}); }
 
       self._wSubs = [];
       function on(ev, fn) { try { self._wSubs.push(W.addListener(ev, function (d) { if (current()) fn(d || {}); })); } catch (e) {} }
       on("whisperState", function (d) { if (opts.onStateChange) opts.onStateChange(d.state); });
       on("whisperPartial", function (d) { if (opts.onPartial && d.text != null) opts.onPartial(String(d.text)); });
-      on("whisperFinal", function (d) { finalText(d.text); });
+      on("whisperFinal", function (d) { finalText(d.text, d); });
       // CONTINUOUS CAPTURE (opt-in): a segment transcribed mid-recording by flushWhisper(). The mic
       // is still open and more segments follow, so this must NOT set `done` the way finalText does.
-      on("whisperFlush", function (d) { if (opts.onFlush && d.text != null) opts.onFlush(String(d.text)); });
+      on("whisperFlush", function (d) { if (opts.onFlush && d.text != null) opts.onFlush(String(d.text), d); });
       on("whisperError", function (d) { fail(d.code || "transcription-failure"); });
       on("whisperDownloadProgress", function (d) { if (opts.onDownloadProgress) opts.onDownloadProgress(Number(d.progress) || 0); });
 
@@ -766,8 +774,16 @@
       function begin() {
         if (!current()) return;
         try { console.info("[SV-native] startTranscribe model=" + modelKey + " lang=" + lang); } catch (e) {}
-        W.startTranscribe({ model: modelKey, language: lang, initialPrompt: opts.initialPrompt || "",
-            silenceEndpointMs: Number(opts.silenceEndpointMs) || 0 })
+        var sargs = { model: modelKey, language: lang, initialPrompt: opts.initialPrompt || "",
+            silenceEndpointMs: Number(opts.silenceEndpointMs) || 0 };
+        // Opt-in extras (Endoscopy Clinical Reporting). Sent only when asked for, so every other
+        // caller's startTranscribe call is byte-for-byte what it was. Older binaries ignore them.
+        if (opts.timing) sargs.timing = true;
+        if (opts.allowBluetooth) sargs.allowBluetooth = true;
+        if (opts.inputUID) sargs.inputUID = String(opts.inputUID);
+        // Only a model TRAINED for it (WHISPER_MODELS[..].windowPad): listen just past the speech, not a full 30 s.
+        if (m.windowPad > 0) sargs.windowPad = m.windowPad;
+        W.startTranscribe(sargs)
           .catch(function (e) { try { console.info("[SV-native] startTranscribe FAIL " + ((e && e.code) || e)); } catch (e2) {} fail((e && e.code) || "recording-failure"); });
       }
       // Ensure the model is installed (download only if missing), then start recording.
@@ -792,12 +808,16 @@
         // small-q8_0 handles Telugu/Hindi/English + code-switch (the Telugu specialist is only MORE
         // accurate, not required). Only download when no usable model is installed at all.
         var FB = "small-q8_0";
-        if (modelKey !== FB && WHISPER_MODELS[FB]) {
+        if (!opts.requireModel && modelKey !== FB && WHISPER_MODELS[FB]) {
           W.isModelInstalled({ model: FB }).then(function (fr) {
             if (!current()) return;
             if (fr && fr.installed) {
               try { console.info("[SV-native] " + modelKey + " missing -> using installed " + FB); } catch (e) {}
-              modelKey = FB; m = WHISPER_MODELS[FB]; begin();
+              modelKey = FB; m = WHISPER_MODELS[FB];
+              // The caller pinned a language only because of the model it asked for (the Telugu specialist
+              // under Auto): on the multilingual fallback, decode the language it really meant.
+              if (opts.fallbackLanguage) lang = opts.fallbackLanguage;
+              begin();
             } else { startDownload(); }
           }).catch(function () { startDownload(); });
           return;
@@ -816,6 +836,19 @@
     flushWhisper: function () { var P = plugins(); var W = P && P.Whisper; try { if (W && W.flushTranscribe) W.flushTranscribe(); } catch (e) {} },
     // Does THIS build's native plugin support flush-without-stopping? False on every older binary,
     // which is why the continuous-capture path stays inert until the app is rebuilt.
+    // The uptime clock that timed whisperFinal / whisperFlush events use (ms). Rejects on binaries
+    // without clockNow, which is every build before the endoscopy reporting native change.
+    whisperClock: function () {
+      var P = plugins(); var W = P && P.Whisper;
+      if (!(W && typeof W.clockNow === "function")) return Promise.reject(new Error("clock-unavailable"));
+      return W.clockNow();
+    },
+    // Microphones the system offers now: [{ uid, name, type, current }]. [] where the build cannot list them.
+    whisperInputs: function () {
+      var P = plugins(); var W = P && P.Whisper;
+      if (!(W && typeof W.audioInputs === "function")) return Promise.resolve([]);
+      return W.audioInputs().then(function (r) { return (r && r.inputs) || []; }).catch(function () { return []; });
+    },
     whisperCanFlush: function () { var P = plugins(); var W = P && P.Whisper; return !!(W && typeof W.flushTranscribe === "function"); },
     // Abort with no transcription (release native resources).
     // Bumps the session token too: a session still checking/loading its model must not start the mic later.
@@ -827,7 +860,7 @@
       if (!(W && W.isModelInstalled)) return Promise.resolve({ installed: false, bytes: 0 });
       var keys = model ? [model] : Object.keys(WHISPER_MODELS);
       return Promise.all(keys.map(function (k) { return W.isModelInstalled({ model: k }).catch(function () { return { installed: false, bytes: 0 }; }); }))
-        .then(function (rs) { var any = false, bytes = 0; rs.forEach(function (r) { if (r && r.installed) { any = true; bytes += (r.bytes || 0); } }); return { installed: any, bytes: bytes }; });
+        .then(function (rs) { var any = false, bytes = 0, update = false; rs.forEach(function (r, i) { if (r && r.installed) { any = true; bytes += (r.bytes || 0); if (whisperOutdated(keys[i], r)) update = true; } }); return { installed: any, bytes: bytes, update: update }; });
     },
     // Delete the given Clinical model, or ALL known models (no arg) to fully free the storage.
     // Re-downloads automatically on next Clinical use.
@@ -851,8 +884,12 @@
       if (opts.onProgress) { try { sub = W.addListener("whisperDownloadProgress", function (d) { opts.onProgress(Number(d && d.progress) || 0); }); } catch (e) {} }
       function cleanup() { try { if (sub) { if (sub.remove) sub.remove(); else if (sub.then) sub.then(function (h) { try { h && h.remove && h.remove(); } catch (e) {} }); } } catch (e) {} }
       return W.isModelInstalled({ model: model }).then(function (r) {
-        if (r && r.installed) { cleanup(); return { installed: true, bytes: r.bytes || 0 }; }
-        return W.downloadModel({ model: model, url: WHISPER_MODEL_HOST + "/" + m.file, sha256: m.sha256 })
+        var old = whisperOutdated(model, r);
+        if (r && r.installed && !old) { cleanup(); return { installed: true, bytes: r.bytes || 0 }; }
+        // The plugin keeps any file it already has, so an outdated one must go first. Never while offline.
+        if (old && navigator.onLine === false) throw { code: "model-download-failed" };
+        return (old ? W.deleteModel({ model: model }) : Promise.resolve())
+          .then(function () { return W.downloadModel({ model: model, url: WHISPER_MODEL_HOST + "/" + m.file, sha256: m.sha256 }); })
           .then(function () { cleanup(); return { installed: true }; });
       }).catch(function (e) { cleanup(); throw new Error((e && e.code) || "model-download-failed"); });
     },
@@ -1021,6 +1058,17 @@
   function capHttp() {
     return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp) || window.CapacitorHttp || null;
   }
+  /* CapacitorHttp returns a binary body (responseType arraybuffer|blob) as base64. */
+  function base64ToBytes(b64) {
+    var bin = atob(String(b64 || "")), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToBase64(u8) {
+    var s = "";
+    for (var i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
+    return btoa(s);
+  }
   function headersToObj(h) {
     var o = {};
     try {
@@ -1060,6 +1108,10 @@
     var data = init.body;
     // CapacitorHttp wants string or JSON object on iOS; hand JSON bodies as objects so it encodes them.
     if (typeof data === "string" && /json/i.test(ct)) { try { data = JSON.parse(data); } catch (e) {} }
+    /* Binary responses (a PDF, an image): ask CapacitorHttp for arraybuffer/blob so the bytes come
+     * back base64. The default "text" would UTF-8 decode a PDF and corrupt it. */
+    var rtype = String(init.responseType || "");
+    var binary = (rtype === "arraybuffer" || rtype === "blob");
     var reqOpts = {
       url: url, method: (init.method || "GET").toUpperCase(),
       headers: headers, data: data, connectTimeout: 30000,
@@ -1068,6 +1120,7 @@
         return rt > 0 ? Math.min(rt, 180000) : 30000;
       }())
     };
+    if (binary) reqOpts.responseType = rtype;
     /* NETWORK RECOVERY AFTER SLEEP.
      *
      * Measured on a Pixel 9, 2026-08-26: after the phone slept, EVERY CapacitorHttp request failed
@@ -1092,20 +1145,28 @@
           // Shape the web response like a CapacitorHttp one so the mapper below is untouched.
           return web(url, { method: reqOpts.method, headers: headers, body: init.body })
             .then(function (wr) {
-              return wr.text().then(function (t) {
-                var wh = {}; try { wr.headers.forEach(function (v, k) { wh[k] = v; }); } catch (e) {}
-                return { status: wr.status, data: t, headers: wh };
-              });
+              var wh = {}; try { wr.headers.forEach(function (v, k) { wh[k] = v; }); } catch (e) {}
+              if (binary) {
+                return wr.arrayBuffer().then(function (ab) {
+                  return { status: wr.status, data: bytesToBase64(new Uint8Array(ab)), headers: wh };
+                });
+              }
+              return wr.text().then(function (t) { return { status: wr.status, data: t, headers: wh }; });
             })
             .catch(function () { throw netLostError(); });
         });
       });
     }).then(function (res) {
       var body = res && res.data;
-      if (body != null && typeof body !== "string") { try { body = JSON.stringify(body); } catch (e) { body = String(body); } }
-      var rh = headersToObj(res && res.headers), hasCT = false;
-      for (var kk in rh) if (kk.toLowerCase() === "content-type") hasCT = true;
+      var rh = headersToObj(res && res.headers), hasCT = false, ctVal = "";
+      for (var kk in rh) if (kk.toLowerCase() === "content-type") { hasCT = true; ctVal = String(rh[kk] || "").toLowerCase(); }
       if (!hasCT) rh["Content-Type"] = (res && typeof res.data === "object") ? "application/json" : "text/plain";
+      /* base64 -> bytes, so the caller's res.arrayBuffer()/res.blob() is the file itself. A text-ish
+       * body (an HTML/plain error page, which is not base64 and would decode to junk) stays text. */
+      if (binary && typeof body === "string" && !/json|text\/|html|xml/.test(ctVal)) {
+        try { return new Response(base64ToBytes(body), { status: (res && res.status) || 0, headers: rh }); } catch (e) {}
+      }
+      if (body != null && typeof body !== "string") { try { body = JSON.stringify(body); } catch (e) { body = String(body); } }
       return new Response(body == null ? "" : body, { status: (res && res.status) || 0, headers: rh });
     });
   }
@@ -1215,11 +1276,13 @@
       // scheme; kardia.js openDeep lands on that exact item). Additive: prep parsing above is untouched.
       var km = /^stewardmd:\/\/kardia\/([A-Za-z]+)\/([A-Za-z0-9_.\-]{1,64})(?:[/?#].*)?$/.exec(s);
       if (km && !ropts) ropts = { deep: { kind: km[1].toLowerCase(), id: km[2] } };
+      var cm = /^stewardmd:\/\/calculators\/([A-Za-z0-9_.\-]{1,64})(?:[/?#].*)?$/.exec(s);
+      if (cm && !ropts) ropts = { id: cm[1] };
       var tries = 0;
       (function go() {
         if (route === "codeblue") {
           var P2 = plugins(); var cbp = P2 && P2.WatchBridge;
-          if (cbp && cbp.openCodeBlue) { try { cbp.openCodeBlue().catch(function () {}); } catch (e) {} return; }
+          if (cbp && cbp.openCodeBlue) { try { cbp.openCodeBlue(window.SMD_WATCH_CHART ? window.SMD_WATCH_CHART() : {}).catch(function () {}); } catch (e) {} return; }
         }
         if (window.SMD_openRoute) { try { window.SMD_openRoute(route, ropts); } catch (e) {} return; }
         if (tries++ < 40) setTimeout(go, 250);

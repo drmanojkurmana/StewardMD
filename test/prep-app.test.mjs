@@ -360,6 +360,12 @@ test("arena local stats: 30 day row oldest first, accuracy by subject weakest fi
   assert.deepEqual(acc.map((x) => [x.sid, x.t, x.ok, x.pct]), [["physiology", 4, 1, 25], ["anatomy", 20, 12, 60]]);
 });
 
+test("battle timer: 50 seconds a question by default (owner 2026-12-16), the server's secs win when sent", () => {
+  assert.equal(AR.battleNew().secs, 50);
+  assert.equal(AR.battleStep(AR.battleNew(), { t: "match", id: "m", opp: { name: "R", rating: 1200 }, n: 7 }, 0).secs, 50, "no secs in the match message");
+  assert.equal(AR.battleStep(AR.battleNew(), { t: "match", id: "m", opp: { name: "R", rating: 1200 }, n: 7, secs: 50 }, 0).secs, 50);
+});
+
 test("battle state machine: queue, match, rounds, end; busy, slow, nobody, resume, forfeit; bad messages ignored", () => {
   const t0 = 1000;
   let b = AR.battleNew();
@@ -548,3 +554,34 @@ test("image credit chip, sheet, and menu screen wiring", () => {
   assert.match(J, /if \(closeCreditSheet\(\)\) return true;/, "back() closes credit sheet first");
 });
 
+// Owner 2026-12-19: "create mcqs" from MaiK opened the wrong module. Real module list, the words a doctor types.
+test("findModule on the real list: spelling, short forms and a shared general word", () => {
+  const tax = JSON.parse(read("prep/taxonomy.json"));
+  const mbbs = tax.branches[0].subjects, all = tax.branches.flatMap((b) => b.subjects);
+  const title = (q, list = mbbs) => { const h = P.findModule(list, q); if (!h) return null; if (!h.module) return "subject " + h.subject;
+    const sb = list.find((x) => x.id === h.subject); return sb.id + ": " + sb.sections.flatMap((c) => c.modules).find((m) => m.id === h.module).name.en; };
+  for (const [q, want] of [["acute leukemia", /^medicine: Acute leukaemias/], ["heart failure", /^medicine: Heart failure/], ["stroke", /^medicine: Stroke/], ["diabetes", /^medicine: Diabetes/], ["tb", /^medicine: Tuberculosis/],
+    ["MI", /^medicine: Acute coronary/], ["renal failure", /^medicine: Acute kidney/], ["anemia", /^medicine: .*anaemia/], ["pharmacology", /^subject pharmacology$/], ["beta blockers", /^pharmacology: Beta/]]) assert.match(String(title(q)), want, q);
+  assert.equal(title("medical oncology", all), "subject ss-medical-oncology");
+  assert.equal(title("acute disease"), null, "general words alone pick nothing");
+});
+
+test("findModule on the real list: common chat topics land on their own module (iPhone 2026-12-23)", () => {
+  const tax = JSON.parse(read("prep/taxonomy.json"));
+  const mbbs = tax.branches[0].subjects;
+  const title = (q) => { const h = P.findModule(mbbs, q); if (!h) return null; if (!h.module) return "subject " + h.subject;
+    const sb = mbbs.find((x) => x.id === h.subject); return sb.id + ": " + sb.sections.flatMap((c) => c.modules).find((m) => m.id === h.module).name.en; };
+  assert.match(String(title("hypertension")), /^medicine: Systemic hypertension/, "not cirrhosis and portal hypertension");
+  assert.match(String(title("rheumatic fever")), /^medicine: Valvular and rheumatic/, "not rheumatoid arthritis");
+  assert.match(String(title("appendicitis")), /^surgery: Appendix/);
+  assert.match(String(title("preeclampsia")), /^obstetrics-gynaecology: Hypertensive disorders/);
+  assert.equal(title("cardiology"), "subject medicine", "a section named outright opens its subject");
+  assert.match(String(title("heart failure")), /^medicine: Heart failure/);
+});
+
+test("findModule: generic words (examination, findings, spectrum) never pick the module alone (iPhone 2026-12-23)", () => {
+  const subs = [{ id: "medicine", name: { en: "Medicine" }, sections: [{ id: "s1", name: { en: "Neurology" }, modules: [{ id: "neuro-exam", name: { en: "Neurological examination" } }] },
+    { id: "s2", name: { en: "Electrolytes" }, modules: [{ id: "k", name: { en: "Potassium disorders and hyperkalaemia" } }] }] }];
+  assert.deepEqual(P.findModule(subs, "ecg findings in hyperkalaemia"), { subject: "medicine", module: "k" });
+  assert.equal(P.findModule(subs, "abdominal examination"), null);
+});

@@ -226,8 +226,7 @@
       h2("Your seat,<br><em>in 10 min a day.</em>") +
       '<p class="sub">MBBS, Intern or PG: PrepNucleus has a stream for each of you. Tell us who you are first, and we\'ll build the plan for <b>your</b> specialty and <b>your</b> group. Not a generic one.</p>' +
       '<img class="mascot" src="/prep/art/ob-mascot-336.webp" alt="PrepNucleus mascot: a friendly young doctor waving with a textbook" width="160" height="160">' +
-      '<div class="social"><div class="avatars" aria-hidden="true"><i style="background:#0f3460">AK</i><i style="background:#334155">RS</i><i style="background:#B7791F">PM</i></div>' +
-      '<blockquote><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><br>“First prep app I actually open after a duty day. Ten minutes, then I\'m done.”<br><b>Dr Ananya K., MD · Trivandrum · 47-day streak</b></blockquote></div>' +
+      '<div class="social"><blockquote>“Ten focused minutes a day, planned for your stream and your specialty.”<br><b>StewardMD AI</b></blockquote></div>' +
       '<p class="sub" style="margin-top:16px"><b>First: who are you?</b></p>' +
       '<div class="choices" role="radiogroup" aria-label="Who are you">' + STREAMS.map(function (s) { return choice("p-o2-stream", s.id, c.stream === s.id, s.ic, s.label, s.sub); }).join("") + "</div>" +
       '<div class="cta" data-key="o2-cta">' + btn("Continue →", canNext(0, c)) + '<p class="micro">' + (st ? "You're in the " + esc(st.v) + " stream. Next: your specialty." : "Pick one: you can change it later") + "</p></div>");
@@ -325,6 +324,8 @@
           var it = pickQuestion(p2, seed);
           if (!it) return tryAt(k + 1);
           if (!it._s) it._s = sid; if (!it._m) it._m = m.id;
+          // First question shuffles like every other render (phase 2); record unmaps for stats.
+          try { if (G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled()) it = G.PREP_SHUFFLE.shuffleItem(it, "ob2:" + seed); } catch (e) {}
           return { it: it, sid: sid };
         });
       }, function () { return tryAt(k + 1); }).then(null, function () { return tryAt(k + 1); });

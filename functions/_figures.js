@@ -74,6 +74,8 @@ export function pickFigure(html, pageUrl, topic, opts) {
   const tm = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(h);
   const pageTitle = ((opts && opts.pageTitle) || "") + " " + (tm ? tm[1] : "");
   const hit = (s) => toks.reduce((n, t) => n + (String(s || "").toLowerCase().includes(t) ? 1 : 0), 0);
+  const us = (s) => String(s).toLowerCase().replace(/ae/g, "e").replace(/oe/g, "e");   // hyperkalaemia = hyperkalemia
+  const enough = (s) => { const l = us(s); return need.filter((t) => l.includes(us(t))).length >= Math.ceil(need.length * 2 / 3); };
   const want = opts && INTENT[opts.intent] ? INTENT[opts.intent].re : null;
   let best = null, bestDiagram = null;
   const re = /<img\b[^>]*>/gi;
@@ -100,8 +102,9 @@ export function pickFigure(html, pageUrl, topic, opts) {
     const about = alt + " " + title + " " + src + " " + caption;
     // Real journal figures often have alt="" / "Figure 1": there the PAGE title must carry a topic word.
     if (toks.length && !hit(about) && !(need.length ? need : toks).some((t) => pageTitle.toLowerCase().includes(t))) continue;
-    // When the query has discriminating words, one must appear in the page title or this figure's text.
-    if (need.length && !need.some((t) => (pageTitle + " " + about).toLowerCase().includes(t))) continue;
+    // Two thirds of the discriminating words must appear in the page title or this figure's text: one was
+    // enough until 2026-12-17, so "community" alone carried any page into community-acquired pneumonia.
+    if (!enough(pageTitle + " " + about)) continue;
     if (NOT_CLINICAL.test(alt + " " + title + " " + caption)) continue;
     let score = own;
     if (want && want.test(alt + " " + title + " " + caption)) score += 3;   // the figure answers what was asked
@@ -123,7 +126,7 @@ export function pickFigure(html, pageUrl, topic, opts) {
     // Must look like an image file: aafp.org's og:image for its pancreatitis review was the article
     // URL itself (text/html), which would have rendered as a broken card (production, 2026-09-18).
     const looksImage = /\.(?:jpe?g|png|webp)(?:\?|$)/i.test(ogSrc) || /\/(?:image|images|media|img)\//i.test(ogSrc);
-    if (ogSrc && looksImage && !JUNK.test(ogSrc) && hit(ogSrc) && (!need.length || need.some((t) => (pageTitle + ogSrc).toLowerCase().includes(t)))) best = { img: ogSrc, alt: "", score: 1, diagram: DIAGRAM.test(ogSrc) };
+    if (ogSrc && looksImage && !JUNK.test(ogSrc) && hit(ogSrc) && (!need.length || enough(pageTitle + " " + ogSrc))) best = { img: ogSrc, alt: "", score: 1, diagram: DIAGRAM.test(ogSrc) };
   }
   return best;
 }

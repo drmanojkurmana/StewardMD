@@ -510,7 +510,7 @@
     });
     H.push(function () {
       H.paint(H.bar(escH(NUCLEUS360.name + " summary"), escH(topic.title), "back") + '<div class="pn-body"><section class="pn-panel"><p class="pn-t2eb">' + escH(NUCLEUS360.tagline) + "</p>" +
-        '<ul class="pn-t2dl">' + per.map(function (p) { return "<li><b>" + escH(p.title) + "</b> — " + escH(p.conf ? p.conf : "not attempted") + (p.revise ? " · revise" : " · done") + "</li>"; }).join("") + "</ul></section>" +
+        '<ul class="pn-t2dl">' + per.map(function (p) { return "<li><b>" + escH(p.title) + "</b>: " + escH(p.conf ? p.conf : "not attempted") + (p.revise ? " · revise" : " · done") + "</li>"; }).join("") + "</ul></section>" +
         '<h2 class="pn-sec">One-page revision list</h2><section class="pn-panel"><ul class="pn-t2dl">' + lines.map(function (l) { return "<li>" + escH(l) + "</li>"; }).join("") + "</ul></section>" +
         '<p class="pn-mut pn-small">Shared from ' + escH(NUCLEUS360.name + ": " + NUCLEUS360.tagline) + ".</p></div>");
     });

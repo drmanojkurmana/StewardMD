@@ -14,7 +14,9 @@ fail=0
 
 echo "== preflight 1/3: Firebase config present =="
 # Android phone Firebase config is REQUIRED (its absence crashes the app on launch).
-if [ -f android/app/google-services.json ]; then
+if [ "${PLATFORM:-all}" = ios ]; then
+  echo "  iOS-only build, checking the iOS configuration"
+elif [ -f android/app/google-services.json ]; then
   echo "  ok: android/app/google-services.json"
 else
   echo "  FAIL: android/app/google-services.json MISSING -> app WILL crash on launch."
@@ -23,7 +25,14 @@ else
 fi
 # Wear + iOS are warnings (wear degrades to no-Firebase gracefully; iOS plist path varies).
 [ -f android/wear/google-services.json ] && echo "  ok: android/wear/google-services.json" || echo "  warn: android/wear/google-services.json missing (Wear Firebase off)"
-ls ios/App/App/GoogleService-Info.plist >/dev/null 2>&1 && echo "  ok: iOS GoogleService-Info.plist" || echo "  warn: iOS GoogleService-Info.plist missing"
+if [ -f ios/App/App/GoogleService-Info.plist ]; then
+  echo "  ok: iOS GoogleService-Info.plist"
+elif [ "${PLATFORM:-all}" = ios ]; then
+  echo "  FAIL: iOS GoogleService-Info.plist missing"
+  fail=1
+else
+  echo "  warn: iOS GoogleService-Info.plist missing"
+fi
 
 echo "== preflight 2/3: no unresolved merge markers in web entry files =="
 if grep -RIlnE '^(<<<<<<<|>>>>>>>|=======$)' index.html ./*.js 2>/dev/null; then
@@ -38,7 +47,7 @@ if [ "${RUN_TESTS:-1}" = "0" ]; then
   echo "  skipped (RUN_TESTS=0)"
 elif command -v node >/dev/null 2>&1; then
   # Flagged form, as CI and npm test: bare `node --test` fails every file that calls mock.module().
-  if node --test --experimental-test-module-mocks --experimental-sqlite test/*.test.mjs >/tmp/smd-preflight-tests.log 2>&1; then
+  if node --test --import ./test/_appcheck-standin.mjs --experimental-test-module-mocks --experimental-sqlite test/*.test.mjs >/tmp/smd-preflight-tests.log 2>&1; then
     echo "  ok: unit tests pass"
   else
     echo "  FAIL: unit tests failed (tail below)"; tail -15 /tmp/smd-preflight-tests.log

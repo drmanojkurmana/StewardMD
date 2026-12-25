@@ -35,18 +35,22 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[Neonatal]] - NICU layer: baby record + dosing bands, prep, infusions, fluids/GIR, growth, bilirubin, scores, reference values, procedures, TDM; flag `smd_neo` default ON (Beta); every number quoted, ai_drafted
 - [[Adult Normal Values]] - adult lab reference ranges (ABIM 2026 + RCPA harmonised), a source per row, review pending; MaiK value questions ground on it
 - [[RxChoice]] — same prescribed therapy, four price choices over the same drug DB
+- [[Personal Clinic]] — on-device EMR (AES-256-GCM at rest, PBKDF2 verifier, encrypted `.smdbak` backups, flag `smd_personal_clinic` default ON)
 - [[ICU]] — the ICU flagship workstation
 - [[FollowCare]] — post-discharge recovery intelligence
 - [[KardiQ X]] — ECG interpretation + unified Learn (ECG atlas, echo lessons, cases, ProbeLab, AngioLAB, MCQs)
 - [[Kardia]] — echo and ECG trainer on the Specialty Engine (opened from KardiQ X Learn and `stewardmd://kardia/*` deep links; separate Home tile merged into KardiQ X on 2026-12-09); flag `smd_kardia` default ON
-- [[RadioAnatome]] — cross-sectional CT/MRI atlas · [[RadioAnatome 3D]] — BodyParts3D 3D layer on the same ontology
+- [[RadioAnatome]] — cross-sectional CT/MRI atlas · [[RadioAnatome 3D]] — BodyParts3D 3D layer on the same ontology · [[AnatoMotion]] — muscles in real 3D motion (upper limb)
 - [[ThoreX]] — chest X-ray support
 - [[FundX]] — smartphone fundus/retinal imaging
 - [[Image Library]] — one central bank of every captioned image in the app (flag `smd_imglib`, default ON); opened from the Knowledge Library, PrepNucleus and Ophthalmós Learn
+- [[Redrawn Figures]] — 1,570 redrawn textbook figures across Image Library, MaiK HybridRAG, CliniX and PrepNucleus (flag `smd_redraw_figs`, default OFF)
 - [[Text Highlights]] - highlight and bold text while reading, in PrepNucleus Learn and the KB disease reader (flag `smd_hl`, default ON)
 - [[Ophthalmós]] — eye-imaging clinic trainer (OCT, disc, DR grading, ROP, case conference); flag
   `smd_ophthalmos` default ON (kill switch "0"): clinics, 3,035-question bank, notes, retinoscopy and neuro simulators, calculators; images on R2; content ai_drafted pending sign-off
+- [[Otós]]: Ear, Nose and Throat with Hearing, Vertigo, Ear and Scope labs; flag `smd_otos` default ON, free; content ai_drafted pending ENT review
 - [[Tokós]]: OBGYN CTG reading trainer (12 real CTU-UHB traces, FIGO checklist, calipers); flag `smd_tokos` default OFF; content ai_drafted pending obstetrician review
+- [[Endoscopy Lab]]: drawn OGD and colonoscopy simulator (steer, photo set, Forrest, LA, Paris, Boston); flag `smd_endolab` default ON; content ai_drafted
 - [[PrepNucleus]]: exam question bank (NEET-PG / INI-CET, NEET-SS, USMLE), about 1,750 modules, FSRS; flag `smd_prep` default OFF
 - [[Study Studio]] (shown as **NoteBook** since 2026-11-27): PDF library, notebooks, viewer and pen inside PrepNucleus; flag `smd_study` default ON, needs `smd_prep`
 - [[CliniX]] — clinical learning + bedside skills for medical students (flag OFF, content pending R1)
@@ -67,6 +71,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 ## Cross-cutting
 - [[Iso Figures]] - working isometric equipment figures (circle system, vaporizer, capnography line, syringe pump,
   BP cuff, chest drain, retinoscope) drawn at build time with the MIT Anatomy kit; flag `smd_iso` (default ON)
+- [[Lazy Boot]] - on-demand module script loading at launch (`lazy-boot.js`, 39 module groups / 241 scripts); flag `smd_lazy_boot` (default OFF until owner phone verification)
 - [[Settings]] — grouped settings, search, model disclosures and Display return flow; presentation flag `smd_settings_redesign` defaults ON.
 - [[WhatsApp Share]] - send Rx, follow-up/diet sheets, and clinical documents via WhatsApp (Capacitor Share or `+91` `wa.me`, de-identified for colleagues, flag `smd_wa_share` default OFF).
 - [[OTA Updates]] — push-to-devices update system, self-hosted (Cloudflare R2 + admin console).
@@ -74,11 +79,13 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
   before touching this.
 - [[Bug Reports]] - ONE Help & Support centre: shake to report bugs, questions, feedback; live chat with the team; solved expire in 30 days
 - [[StewardMD ID]] — the universal per-user SMD-XXXXXX handle (units, referrals, entitlements)
+- [[One Sign-In]] — `SMD_SSO`: one sign-in for every module, one door per module, subscriptions switch (`MODULE_SUBSCRIPTIONS_LIVE`)
 - [[Referral]] — two-sided colleague invites (30 days Pro / PrepNucleus Pro after phone + clinician verification; flag `smd_referral2` default OFF)
 - [[Push]] — APNs/FCM. Read the "one thing to understand" first: the server can see no further
   than Apple, so "sent but nothing arrived" is the normal shape of a DEVICE-side failure.
 - [[Refined Look]] — "Refined clinical" skin for INNER screens only (never the home page). `smd_refined=0` turns it off.
 - [[Premium Motion]] — iOS-like layer: draggable sheets + depth, shared-element transitions, large
+- [[Liquid Header]] - melting header: the dark summary card melts (SVG goo) as the list sheet rises; title and day strip morph into a pinned bar. PrepNucleus home first.
   titles, pull to refresh, picker haptics, skeletons, long-press previews, Live Activities; round 2: swipe
   actions, tab-bar hide + status-tap, A-Z scrubber, keyboard-aware, Undo cards, blur-up, launch morph, sounds. One kill switch each.
 - [[Today in Medical History]] - the home Pro banner flips to today's event and back every 5 s; tap for the day's sheet. Flag `smd_today_history` (default on)

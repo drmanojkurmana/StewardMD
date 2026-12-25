@@ -37,6 +37,9 @@ test("registry: an article gets disease figures only for itself, drug figures fr
   assert.ok(!ids.includes("mitral-stenosis") && !ids.includes("infective-endocarditis"), "differentials do not pull disease figures: " + ids);
   assert.ok(ids.includes("anticoagulants"), "a drug named in the treatment still links its figure");
   assert.ok(F.forArticle("Infective endocarditis", "Duke criteria and vegetations", 2).some((m) => m.id === "infective-endocarditis"), "the disease's own article keeps its figure");
+  const aitl = "Some patients remit with corticosteroids alone during work-up. Use corticosteroids and other immunomodulators for symptoms; CHOP-based chemotherapy.";
+  assert.equal(F.forArticle("Angioimmunoblastic T-cell lymphoma", aitl, 2).length, 0, "a steroid class said twice in passing links no steroid figure");
+  assert.ok(F.forArticle("Rheumatoid arthritis", "Methotrexate first; low-dose prednisolone as a bridge", 2).some((m) => m.id === "nsaids-steroids" || m.id === "glucocorticoid-effects"), "a named steroid still links one");
 });
 test("registry: chip html is escaped", async () => {
   const F = load(); await F.ready();

@@ -22,7 +22,7 @@
       "Iron deficiency is a key and treatable contributor, so serum ferritin and transferrin saturation should be checked even when the haemoglobin is normal",
       "Common secondary associations include pregnancy, chronic kidney disease and uraemia, and peripheral neuropathy",
       "Certain drugs, including many antidepressants, antihistamines, and dopamine antagonists, can precipitate or aggravate symptoms",
-      "Treatment principles include iron repletion when stores are low, alpha-2-delta ligands, and dopaminergic agents, with attention to non-pharmacological measures",
+      "Treatment principles include iron repletion, alpha-2-delta ligands as first-line drugs, and avoidance of routine dopaminergic agents, with attention to non-pharmacological measures",
       "Long-term dopamine agonist use can lead to augmentation, a worsening and earlier onset of symptoms that requires careful management"
     ],
     "pathophysiology": "Restless legs syndrome is a sensorimotor disorder linked to dysfunction of central dopaminergic transmission and to abnormal brain iron handling, since iron is a cofactor for dopamine synthesis. Reduced iron availability within the central nervous system, even with normal peripheral stores, is thought to impair dopaminergic signalling in circuits including the spinal cord and diencephalon. There is a strong genetic contribution, and it may be primary or secondary to iron deficiency, uraemia, pregnancy, or neuropathy.",
@@ -56,17 +56,18 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Bradley's Neurology in Clinical Practice"
+      "Bradley's Neurology in Clinical Practice",
+      "American Academy of Sleep Medicine. The treatment of restless legs syndrome and periodic limb movement disorder: an American Academy of Sleep Medicine clinical practice guideline. J Clin Sleep Med 2024. doi:10.5664/jcsm.11390"
     ],
     "crossLinks": [],
     "management": [
-      "Check iron status and replace iron with oral or intravenous supplementation when ferritin or transferrin saturation is low, even with a normal haemoglobin",
+      "Check iron status in everyone with RLS and repeat it regularly; replace iron when indices are low for RLS (targets are higher than for anaemia, so treat even with a normal haemoglobin), with intravenous ferric carboxymaltose strongly recommended",
       "Review and withdraw aggravating drugs where possible, including many antidepressants, sedating antihistamines and dopamine antagonists",
       "Advise sleep hygiene and reduced caffeine and alcohol intake as first-line non-pharmacological measures",
-      "For troublesome symptoms start an alpha-2-delta ligand such as gabapentin or pregabalin, often preferred to limit augmentation",
-      "Use a dopamine agonist such as pramipexole, ropinirole or rotigotine with caution, monitoring for augmentation and impulse-control disorders",
+      "For troublesome symptoms start an alpha-2-delta ligand (gabapentin, gabapentin enacarbil or pregabalin) as first-line drug therapy, a strong recommendation",
+      "Avoid standard use of dopamine agonists (pramipexole, ropinirole, rotigotine) and levodopa, which are now conditionally recommended against because of long-term augmentation; if already used, monitor for augmentation and impulse-control disorders",
       "Treat secondary contributors including uraemia and pregnancy-related symptoms",
-      "Reserve low-potency opioids for refractory cases or dopaminergic augmentation under specialist supervision"
+      "Consider extended-release oxycodone or other low-dose opioids, with caution, for refractory symptoms or dopaminergic augmentation; bilateral high-frequency peroneal nerve stimulation and dipyridamole are further conditional options"
     ]
   },
   "review": {
@@ -99,7 +100,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Check iron status and replace iron with oral or intravenous supplementation when ferritin or transferrin saturation is low, even with a normal haemoglobin"
+          "action": "Targeted management: Check iron status in everyone with RLS and repeat it regularly; replace iron when indices are low for RLS (targets are higher than for anaemia, so treat even with a normal haemoglobin), with intravenous ferric carboxymaltose strongly recommended"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -141,7 +142,7 @@
         ],
         [
           "Management Strategy",
-          "Check iron status and replace iron with oral or intravenous supplementation when ferritin or transferrin saturation is low, even",
+          "Iron repletion (IV ferric carboxymaltose), then gabapentin or pregabalin; avoid routine dopamine agonists",
           "Core treatment modality"
         ],
         [
@@ -257,10 +258,10 @@
           "cite": "c1"
         },
         {
-          "parameter": "Dopaminergic therapy",
+          "parameter": "Alpha-2-delta ligand first; avoid dopamine agonists",
           "cells": [
             {
-              "text": "Monitor for augmentation"
+              "text": "Gabapentin, gabapentin enacarbil or pregabalin; dopamine agonists conditionally not recommended because of augmentation"
             }
           ],
           "cite": "c1"

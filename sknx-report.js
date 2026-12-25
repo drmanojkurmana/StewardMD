@@ -201,7 +201,7 @@
         var name = filename + ".html";
         P.Filesystem.writeFile({ path: name, data: docHtml, directory: "CACHE", encoding: "utf8" })
           .then(function () { return P.Filesystem.getUri({ path: name, directory: "CACHE" }); })
-          .then(function (r) { return P.Share.share({ title: "StewardMD - SknX educational skin report", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); })
+          .then(function (r) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: "StewardMD - SknX educational skin report", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); })
           .catch(function () {});
         return;
       }

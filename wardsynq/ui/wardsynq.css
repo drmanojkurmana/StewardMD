@@ -210,8 +210,13 @@ button, input, select, textarea { font: inherit; color: inherit; font-variant-nu
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 :where(input, select, textarea):hover { border-color: var(--ink-3); }
-:where(input, select, textarea):focus-visible,
-button:focus-visible {
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea):is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--ink) 32%, var(--hair));
+}
+button:focus-visible,
+:where(input[type="checkbox"], input[type="radio"], input[type="range"]):focus-visible {
   outline: none;
   border-color: var(--focus);
   box-shadow: 0 0 0 3px var(--focus-wash);

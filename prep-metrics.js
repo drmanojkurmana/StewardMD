@@ -55,7 +55,9 @@
   function lsGet(k) { try { return G.localStorage.getItem(k); } catch (e) { return null; } }
   function rec() { var r = null; try { r = JSON.parse(lsGet(KEY) || "null"); } catch (e) { r = null; } return dayRec(r, dnOf(Date.now())); }
   function put(r) { try { G.localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} }
-  function user() { try { var a = G.SMD_AUTH || (G.firebase && G.firebase.auth && G.firebase.auth()); return a && a.currentUser; } catch (e) { return null; } }
+  // The one sign-in (smd-sso.js): signed in and a fresh token, never the Firebase session read directly.
+  function user() { try { return !!(G.SMD_SSO && G.SMD_SSO.signedIn()); } catch (e) { return false; } }
+  function idToken() { try { return G.SMD_SSO && G.SMD_SSO.token ? Promise.resolve(G.SMD_SSO.token()) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
   function host() { return H || (G.PREP && G.PREP._host) || null; }
   // Today's plan (prep-plan.js store `pt`), the streak and the goal, read when sending.
   function extra() {
@@ -79,8 +81,8 @@
     if (lsGet(OFF) === String(r.dn)) return;
     if (!force && now - (r.sent || 0) < 10 * 60e3) return;
     if (!r.q && !Object.keys(r.s).length && !r.daily) return;
-    var u = user(); busy = true; r.sent = now; put(r);
-    Promise.resolve(u.getIdToken ? u.getIdToken() : null).then(function (tok) {
+    busy = true; r.sent = now; put(r);
+    idToken().then(function (tok) {
       if (!tok) return;
       return G.fetch(API, { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" }, body: JSON.stringify(body(r, extra())), keepalive: true, cache: "no-store" })
         .then(function (res) { if (res && res.status === 404) { try { G.localStorage.setItem(OFF, String(r.dn)); } catch (e) {} } });

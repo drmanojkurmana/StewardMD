@@ -39,12 +39,16 @@ struct StewardMDWatchApp: App {
                 connectivity.activate()
                 await features.refresh()
             }
+            .onChange(of: session.session.uid) { old, new in
+                if old != nil && old != new { router.path = NavigationPath() }
+            }
             .onOpenURL { router.open($0) }
             .onReceive(NotificationCenter.default.publisher(for: .smdPhoneCodeStart)) { _ in
                 router.routePhoneCode(connectivity.phoneCode)
             }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
+                    connectivity.retryWrites()
                     router.consumePending()
                     router.routePhoneCode(connectivity.phoneCode)
                     Task { await features.refresh() }

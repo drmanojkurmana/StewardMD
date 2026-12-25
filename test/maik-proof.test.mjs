@@ -292,7 +292,7 @@ test("Phase 2: computeCoverage computes honest coverage grades and omits when no
   const high = MaiKProof.computeCoverage([{ supported: true }, { supported: true }, { supported: true }, { supported: false }]);
   assert.equal(high.level, "high");
   assert.equal(high.pct, 75);
-  assert.equal(high.text, "High source coverage · 3/4 sentences");
+  assert.equal(high.text, "High reference coverage · 3/4 sentences");
   assert.doesNotMatch(high.text, /correct|accurate|true|verified/i);
 
   const mid = MaiKProof.computeCoverage([{ supported: true }, { supported: false }]);
@@ -306,7 +306,7 @@ test("Phase 2: computeCoverage computes honest coverage grades and omits when no
   assert.equal(none.level, "none");
 
   assert.equal(MaiKProof.renderCoverageHTML([{ supported: true }], false), "");
-  assert.ok(MaiKProof.renderCoverageHTML([{ supported: true }], true).includes("High source coverage · 1/1 sentence"));
+  assert.ok(MaiKProof.renderCoverageHTML([{ supported: true }], true).includes("High reference coverage · 1/1 sentence"));
 });
 
 test("Phase 2: parseClinicalStructure & renderStructuredHTML render calm cards, drop empty Danger signs, and keep chat prose plain", () => {
@@ -350,6 +350,16 @@ test("Phase 2: parseClinicalStructure & renderStructuredHTML render calm cards, 
   const chatHtml = MaiKProof.renderStructuredHTML(chat, fakeMd);
   assert.ok(!chatHtml.includes("maik-sec"));
   assert.ok(!chatHtml.includes("maik-proof-assumed"));
+});
+
+test("every heading or list is a sheet; the own-knowledge label is never lost", () => {
+  const secs = (md) => MaiKProof.parseClinicalStructure(md).sections;
+  assert.deepEqual(secs("Intro.\n\n## Treatment\n- a").map((s) => s.title), ["Treatment"]);
+  assert.deepEqual(secs("Intro.\n\n- a\n- b").map((s) => [s.title, s.md]), [["Key points", "- a\n- b"]]);
+  const own = secs("Intro.\n\nFrom MaiK's own knowledge (not in the StewardMD Knowledge Base):\n## Treatment\n- a");
+  assert.deepEqual(own.map((s) => s.title), ["From MaiK's own knowledge", "Treatment"]);
+  assert.match(own[0].md, /Not in the StewardMD Knowledge Base/);
+  assert.equal(MaiKProof.parseClinicalStructure("It is usually viral. Rest and fluids help.").hasStructure, false);
 });
 
 test("Phase 3: extractFollowups, stripFollowups, and splitAnswerSentences handle @@FOLLOWUP cleanly", () => {

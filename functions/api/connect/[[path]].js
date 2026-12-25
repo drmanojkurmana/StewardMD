@@ -94,7 +94,7 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/^\/api\/connect/, "") || "/";
 
-  if (path === "/health") return jsonResponse({ ok: true, service: "stewardmd-connect", phase: 0 });
+  if (path === "/health") return jsonResponse({ ok: true });
   // ABDM HIU inbound webhook (Stage-4 Task-4, R6): ABDM-authenticated (no StewardMD actor). Identity is the
   // verified body-signature + the correlation row -- tenant from the row, never the body. Fetch is wired for
   // getPinnedJwks; jwks is left unset so it is fetched+pinned per env.ABDM_JWKS_URL (fail-closed if unset).

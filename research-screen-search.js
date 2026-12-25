@@ -36,6 +36,7 @@
     { id: "pubmed", label: "PubMed", hint: "PubMed syntax, e.g. (BCG[MeSH] OR vaccine[tiab]) AND tuberculosis[tiab]…" },
     { id: "europe_pmc", label: "Europe PMC", hint: "Europe PMC syntax, e.g. (TITLE:bcg) AND (ABSTRACT:tuberculosis)…" },
     { id: "crossref", label: "Crossref", hint: "Crossref terms, e.g. BCG vaccine tuberculosis prevention…" },
+    { id: "openalex", label: "OpenAlex", hint: "Plain topic words, e.g. BCG vaccine tuberculosis trial..." },
     { id: "semantic_scholar", label: "Semantic Scholar", hint: "Plain terms, e.g. BCG vaccine tuberculosis prevention…" }
   ];
 
@@ -83,12 +84,13 @@
     runs: [],
     nextCursor: null,
     database: "pubmed",
-    queries: { pubmed: "", europe_pmc: "", crossref: "", semantic_scholar: "" },
+    queries: { pubmed: "", europe_pmc: "", crossref: "", openalex: "", semantic_scholar: "" },
     dateTo: todayStr(),
     language: "",
     studyType: "",
     busy: false,
     runError: null,
+    runGuidedNotice: null,
     ai: null,
     topicQuery: "",
     topicBusy: false,
@@ -296,6 +298,7 @@
       st.runs = [];
       st.nextCursor = null;
       st.runError = null;
+      st.runGuidedNotice = null;
       st.ai = null;
       st.topicQuery = "";
       st.topicBusy = false;
@@ -368,7 +371,7 @@
     h.push('<h3 class="rmd-card-heading">Quick Search (All Online Sources)</h3>');
     h.push('<p class="rmd-muted" style="margin-top:0;">Type any topic in plain words. Searches PubMed, Europe PMC, and Crossref together (0 MaiK tokens) so you can add papers directly.</p>');
     h.push('<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;">');
-    h.push('<input type="search" id="rmd_topic_q" value="' + esc(st.topicQuery) + '" maxlength="500" placeholder="e.g. BCG vaccine tuberculosis randomised trial" aria-label="Search topic across PubMed, Europe PMC, and Crossref" style="flex:1 1 220px;min-width:0;">');
+    h.push('<input type="search" id="rmd_topic_q" value="' + esc(st.topicQuery) + '" maxlength="500" placeholder="e.g. BCG vaccine tuberculosis randomised trial" aria-label="Search topic across PubMed, Europe PMC, and Crossref" style="flex:1 1 220px;min-width:0;min-height:44px;padding:10px 14px;border-radius:12px;font-size:15px;box-sizing:border-box;">');
     h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="topic-search"' + (st.topicBusy ? " disabled" : "") + '>' + (st.topicBusy ? "Searching…" : "Search All Sources") + '</button>');
     h.push('</div>');
     h.push('<p class="rmd-field-hint" style="margin:6px 0 0;">Search words go to PubMed, Europe PMC, Crossref, ClinicalTrials.gov and OpenAlex (mostly US-hosted). Do not type patient information.</p>');
@@ -523,6 +526,18 @@
          * triggered it. At 390px the old position above the query textarea was
          * off-screen, so the doctor never saw why the search failed. */
         if (st.runError) h.push('<div data-rmd="search-run-error" style="margin-top:10px;">' + p2().errHtml(st.runError, "search-run-retry") + '</div>');
+        if (st.runGuidedNotice) {
+          h.push('<div class="rmd-banner rmd-banner-info" data-rmd="search-run-guided-notice" role="status" style="margin-top:10px;">');
+          h.push('<strong>OpenAlex daily budget refreshes after UTC midnight</strong>');
+          h.push('<p style="margin:6px 0 8px;">' + esc(st.runGuidedNotice.userGuidance || "OpenAlex refreshes daily at 00:00 UTC. You can keep working right now with PubMed, Europe PMC, or Crossref, or import a RIS/CSV file, and retry OpenAlex after 00:00 UTC.") + '</p>');
+          if (st.runGuidedNotice.retryAfterUtc) {
+            h.push('<div class="rmd-muted" style="font-size:12px;margin-bottom:8px;">Refreshes at: ' + esc(st.runGuidedNotice.retryAfterUtc) + '</div>');
+          }
+          h.push('<div style="display:flex;gap:8px;flex-wrap:wrap;">');
+          h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="switch-db-pubmed">Search PubMed instead</button>');
+          h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="switch-db-epmc">Search Europe PMC instead</button>');
+          h.push('</div></div>');
+        }
       } else {
         h.push('<p class="rmd-muted">Only owner, editor or analyst can run searches.</p>');
       }
@@ -541,7 +556,7 @@
       var run = st.runs[r];
       h.push('<div class="rmd-row-btn" role="listitem" style="cursor:default">');
       h.push('<span class="rmd-row-title">' + esc(dbLabel(run.database)) + ' <span class="rmd-badge rmd-badge-pill">' + run.resultCount + ' records</span></span>');
-      if (run.query) h.push('<span class="rmd-row-meta rmd-mono-sm" translate="no">' + esc(run.query) + '</span>');
+      if (run.query) h.push('<span class="rmd-row-meta rmd-mono-sm" translate="no">' + esc(run.database === "import" ? "Reference file (." + String(run.query).split(".").pop() + ")" : run.query) + '</span>');
       h.push('<span class="rmd-row-meta">' + (run.dateTo ? "Up to " + esc(run.dateTo) + " · " : "") + esc(p2().fmtTs(run.createdTs)) + (run.apiVersion ? ' · API <span translate="no">' + esc(run.apiVersion) + '</span>' : "") + '</span>');
       h.push('</div>');
     }
@@ -656,6 +671,9 @@
       st.topicBusy = false;
       st.topicResults = (data && data.results) || [];
       st.topicNotice = (data && data.notice) ? String(data.notice) : "";
+      if (!st.topicNotice && data && Array.isArray(data.sourceGuidance) && data.sourceGuidance.length) {
+        st.topicNotice = String((data.sourceGuidance[0] && data.sourceGuidance[0].userGuidance) || "");
+      }
       st.topicRetrievedAt = Date.now();
       render(container);
     }).catch(function (err) {
@@ -781,6 +799,9 @@
         if (mySeq !== seq) return;
         try { saveLocalStub(); } catch (e) {}
         st.topicStudyAdded[tk] = true;
+        if (SMD.screens && SMD.screens.screening && typeof SMD.screens.screening.invalidate === "function") {
+          SMD.screens.screening.invalidate(project && project.id);
+        }
         render(container);
       }).catch(function (err) {
         delete st.topicStudyAdding[tk];
@@ -829,14 +850,24 @@
     if (st.dateTo) body.dateTo = st.dateTo;
     st.busy = true;
     st.runError = null;
+    st.runGuidedNotice = null;
     st.announce = "";
     render(container);
     var mySeq = ++seq;
     SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(apiPidFor(project)) + "/searches", body).then(function (data) {
       if (mySeq !== seq) return;
       st.busy = false;
+      if (data && data.deferred && data.guidedRecovery) {
+        st.runError = null;
+        st.runGuidedNotice = data.guidedRecovery;
+        render(container);
+        return;
+      }
       var run = data.searchRun;
       st.runs.unshift(run);
+      if (SMD.screens && SMD.screens.screening && typeof SMD.screens.screening.invalidate === "function") {
+        SMD.screens.screening.invalidate(project && project.id);
+      }
       st.announce = (data && data.notice)
         ? String(data.notice)
         : (dbLabel(run.database) + " search complete: " + run.resultCount + " records. The full ID list is archived for replay.");
@@ -871,6 +902,9 @@
       if (mySeq !== seq) return;
       st.importBusy = false;
       st.importResult = (data && data.import) || data || {};
+      if (SMD.screens && SMD.screens.screening && typeof SMD.screens.screening.invalidate === "function") {
+        SMD.screens.screening.invalidate(project && project.id);
+      }
       st.importPreview = null;
       st.importFileName = "";
       importFile = null;
@@ -1173,6 +1207,18 @@
     on('[data-rmd="topic-add-all"]', function () { addAllTopicRecords(container, project); });
     on('[data-rmd="search-retry"]', function () { st.loaded = false; render(container); });
     on('[data-rmd="search-run-retry"]', function () { runSearch(container, project); });
+    on('[data-rmd="switch-db-pubmed"]', function () {
+      if (!st.queries.pubmed && st.queries.openalex) st.queries.pubmed = st.queries.openalex;
+      st.database = "pubmed";
+      st.runGuidedNotice = null;
+      render(container);
+    });
+    on('[data-rmd="switch-db-epmc"]', function () {
+      if (!st.queries.europe_pmc && st.queries.openalex) st.queries.europe_pmc = st.queries.openalex;
+      st.database = "europe_pmc";
+      st.runGuidedNotice = null;
+      render(container);
+    });
     on('[data-rmd="search-run"]', function () { runSearch(container, project); });
     on('[data-rmd="search-more"]', function () { load(container, st.nextCursor); });
     on('[data-rmd="import-run"]', function () { runImport(container, project); });
@@ -1247,6 +1293,7 @@
           if (qDb && Object.prototype.hasOwnProperty.call(st.queries, qDb)) st.queries[qDb] = curQ.value;
         }
         st.database = this.getAttribute("data-rmd-db");
+        st.runGuidedNotice = null;
         render(container);
       };
     }

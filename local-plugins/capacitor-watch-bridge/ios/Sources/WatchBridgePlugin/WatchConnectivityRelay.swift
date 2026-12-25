@@ -19,13 +19,70 @@ final class WatchConnectivityRelay: NSObject, WCSessionDelegate {
         WCSession.default.activate()
     }
 
-    func updateContext(_ dict: [String: Any]) {
+    private let lock = NSLock()
+    private let defaults = UserDefaults.standard
+
+    func receiptStatus() -> [String: Any] {
+        lock.lock()
+        defer { lock.unlock() }
+        return defaults.dictionary(forKey: "watch.receipt") ?? [:]
+    }
+
+    private func receive(_ info: [String: Any]) {
+        lock.lock()
+        defer { lock.unlock() }
+        guard let id = info["receiptID"] as? String,
+              id == defaults.string(forKey: "watch.expected") else { return }
+        var status = defaults.dictionary(forKey: "watch.receipt") ?? [:]
+        guard status["waiting"] as? Bool == true else { return }
+        status["waiting"] = false
+        let now = Date().timeIntervalSince1970 * 1000
+        status["received"] = now
+        if info["complete"] as? Bool == true { status["clinical"] = now }
+        status["cleared"] = info["cleared"] as? Bool ?? false
+        status["pending"] = info["pending"] as? Int ?? 0
+        status["version"] = info["version"] as? String ?? ""
+        var history = status["history"] as? [Double] ?? []
+        history.insert(now, at: 0)
+        status["history"] = Array(history.prefix(5))
+        defaults.set(status, forKey: "watch.receipt")
+    }
+
+    @discardableResult
+    func updateContext(_ input: [String: Any]) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        var dict = input
+        let id = UUID().uuidString
+        let revision = max(Date().timeIntervalSince1970 * 1000, defaults.double(forKey: "watch.revision") + 1)
+        defaults.set(revision, forKey: "watch.revision")
+        dict["revision"] = revision
+        dict["receiptID"] = id
+        defaults.set(id, forKey: "watch.expected")
+        var status = defaults.dictionary(forKey: "watch.receipt") ?? [:]
+        if dict["cleared"] as? Bool == true { status = [:] }
+        status["waiting"] = true
+        status["failed"] = false
+        defaults.set(status, forKey: "watch.receipt")
         latest = dict
-        guard WCSession.isSupported() else { return }
+        guard WCSession.isSupported() else { return false }
         let s = WCSession.default
-        // Queue until the session is activated; the delegate flushes on activation.
-        guard s.activationState == .activated else { return }
-        try? s.updateApplicationContext(dict)
+        guard s.activationState == .activated else { return true }
+        return submit(s)
+    }
+
+    private func submit(_ session: WCSession) -> Bool {
+        do {
+            try session.updateApplicationContext(latest)
+            latest = [:]
+            return true
+        } catch {
+            var status = defaults.dictionary(forKey: "watch.receipt") ?? [:]
+            status["failed"] = true
+            status["waiting"] = false
+            defaults.set(status, forKey: "watch.receipt")
+            return false
+        }
     }
 
     // MARK: WCSessionDelegate
@@ -33,8 +90,10 @@ final class WatchConnectivityRelay: NSObject, WCSessionDelegate {
                  activationDidCompleteWith activationState: WCSessionActivationState,
                  error: Error?) {
         // Flush any state queued before activation completed.
+        lock.lock()
+        defer { lock.unlock() }
         if activationState == .activated, !latest.isEmpty {
-            try? session.updateApplicationContext(latest)
+            _ = submit(session)
         }
     }
 
@@ -50,6 +109,7 @@ final class WatchConnectivityRelay: NSObject, WCSessionDelegate {
     func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         // sendMessage (immediate relay) — route by kind, same targets as transferUserInfo.
         switch message["kind"] as? String {
+        case "snapshotReceipt": receive(message)
         case "taskStatus":
             NotificationCenter.default.post(name: WatchConnectivityRelay.taskStatusRequested, object: nil, userInfo: message)
         case "labAck":
@@ -121,6 +181,7 @@ final class WatchConnectivityRelay: NSObject, WCSessionDelegate {
 
     func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any]) {
         switch userInfo["kind"] as? String {
+        case "snapshotReceipt": receive(userInfo)
         case "taskStatus":
             NotificationCenter.default.post(name: WatchConnectivityRelay.taskStatusRequested,
                                             object: nil, userInfo: userInfo)
@@ -164,6 +225,7 @@ final class WatchConnectivityRelay: NSObject, WCSessionDelegate {
 #else
 /// Non-iOS fallback so the package still compiles everywhere.
 final class WatchConnectivityRelay {
-    func updateContext(_ dict: [String: Any]) {}
+    func receiptStatus() -> [String: Any] { [:] }
+    func updateContext(_ input: [String: Any]) -> Bool { false }
 }
 #endif

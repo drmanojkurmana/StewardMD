@@ -260,21 +260,41 @@
     var left = r.list.length - r.i - 1;
     return '<div class="pk-stack" id="pkStack">' + (left > 1 ? '<div class="pk-peek p2" aria-hidden="true"></div>' : "") + (left > 0 ? '<div class="pk-peek p1" aria-hidden="true"></div>' : "") + cardHtml(r) + "</div>";
   }
+  function cardRedrawHtml(c) {
+    if (!c || !host || !host.redrawFigsOn || !host.redrawFigsOn() || !host.redrawFigsHtml) return "";
+    var d = host.redrawLinksData && host.redrawLinksData();
+    if (!d || !d.figures) return "";
+    var kbId = c.src && c.src.kb ? String(c.src.kb) : "";
+    var ids = (kbId && d.kb && d.kb[kbId]) || (c._m && d.modules && d.modules[c._m]) || null;
+    if (!ids || !ids.length) return "";
+    var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean);
+    if (figs.length > 1) {
+      var hay0 = normText(plainFront(c) + " " + str(c.bk)).split(" "), set = {};
+      for (var i = 0; i < hay0.length; i++) if (hay0[i].length > 2) set[hay0[i]] = 1;
+      figs = figs.slice().sort(function (a, b) {
+        var sa = 0, sb = 0;
+        normText((a.t || "") + " " + (a.tg ? a.tg.join(" ") : "")).split(" ").forEach(function (w) { if (set[w]) sa++; });
+        normText((b.t || "") + " " + (b.tg ? b.tg.join(" ") : "")).split(" ").forEach(function (w) { if (set[w]) sb++; });
+        return sb - sa;
+      });
+    }
+    return figs.length ? host.redrawFigsHtml(figs.slice(0, 6), "k-rzoom", "pk-rfig") : "";
+  }
   function cardHtml(r) {
-    var c = curCard(), shown = r.shown, enter = r.enter ? " in" : "";
+    var c = curCard(), shown = r.shown, enter = r.enter ? " in" : "", rfig = cardRedrawHtml(c);
     r.enter = false;
     if (c.kind === "occl") {
       return '<section class="pk-card pk-plain' + enter + '" id="pkCard" aria-label="Card ' + (r.i + 1) + '">' +
         '<p class="pk-fr pk-fr-s">' + escH(c.fr) + "</p>" + occlHtml(c, r) +
-        '<div class="pk-bk-w' + (shown ? " on" : "") + '" id="pkBack" tabindex="-1">' + (c.bk ? '<p class="pk-bk">' + escH(c.bk) + "</p>" : "") + "</div></section>";
+        '<div class="pk-bk-w' + (shown ? " on" : "") + '" id="pkBack" tabindex="-1">' + (c.bk ? '<p class="pk-bk">' + escH(c.bk) + "</p>" : "") + rfig + "</div></section>";
     }
     if (c.kind === "cloze") {
       return '<section class="pk-card pk-plain pk-cloze' + (shown ? " on" : "") + enter + '" id="pkCard" aria-label="Card ' + (r.i + 1) + '"' + (shown ? "" : ' data-act="k-flip"') + ">" +
-        frontHtml(c, shown) + '<div class="pk-bk-w' + (shown ? " on" : "") + '" id="pkBack" tabindex="-1"><p class="pk-bk">' + escH(c.bk) + "</p></div></section>";
+        frontHtml(c, shown) + '<div class="pk-bk-w' + (shown ? " on" : "") + '" id="pkBack" tabindex="-1"><p class="pk-bk">' + escH(c.bk) + "</p>" + rfig + "</div></section>";
     }
     return '<section class="pk-card pk-flip' + (shown ? " on" : "") + enter + '" id="pkCard" aria-label="Card ' + (r.i + 1) + '"' + (shown ? "" : ' data-act="k-flip"') + ">" +
       '<div class="pk-face pk-front"' + (shown ? ' aria-hidden="true"' : "") + ">" + frontHtml(c) + '<p class="pk-tap">Tap to turn over</p></div>' +
-      '<div class="pk-face pk-back" id="pkBack" tabindex="-1"' + (shown ? "" : ' aria-hidden="true"') + '><p class="pk-q">' + escH(c.fr) + '</p><p class="pk-bk">' + escH(c.bk) + "</p></div></section>";
+      '<div class="pk-face pk-back" id="pkBack" tabindex="-1"' + (shown ? "" : ' aria-hidden="true"') + '><p class="pk-q">' + escH(c.fr) + '</p><p class="pk-bk">' + escH(c.bk) + "</p>" + rfig + "</div></section>";
   }
   function barHtml(r) {
     var c = curCard();
@@ -330,7 +350,7 @@
     var r = K.run, done = r.i >= r.list.length;
     if (!r.list.length) return host.paint(emptyHtml(), "#pkEnd");
     host.paint(done ? endHtml() : runHtml(), focus || (done ? "#pkEnd" : null));
-    if (!done) { bindSwipe(); ringFrom(r); }
+    if (!done) { bindSwipe(); ringFrom(r); if (host.wireRedrawImgs) host.wireRedrawImgs(rootEl()); }
   }
 
   // The ring moves from the last value it showed (the screen is repainted per card, so a CSS transition cannot).
@@ -425,7 +445,7 @@
       armed = now;
     };
     ON(el, "pk", "pointerdown", function (e) {
-      if (!r.shown || r.busy || on || e.pointerType === "mouse" || e.clientX < 28) return;
+      if (!r.shown || r.busy || on || e.pointerType === "mouse" || e.clientX < 28 || (e.target && e.target.closest && e.target.closest(".pn-rfigs"))) return;
       on = true; moved = false; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); dx = dy = 0; armed = 0;
     });
     ON(el, "pk", "pointermove", function (e) {
@@ -484,7 +504,9 @@
     var view = function () { draw(); };
     K.view = view; K.loading = loading;
     host.push(loading);
-    deckFile(mid).then(function (d) {
+    var rfP = (host && host.redrawFigsOn && host.redrawFigsOn() && host.loadRedrawLinks) ? host.loadRedrawLinks().catch(function () { return null; }) : Promise.resolve(null);
+    Promise.all([deckFile(mid), rfP]).then(function (res) {
+      var d = res[0];
       if (host.stackTop() !== loading) return;
       var s = store(), list = session(tag(d), mid, s, host.today(), C());
       startRun(title, [mid], list, Math.max(0, newRemaining([d]) - list.filter(function (c) { return !s.cards[C().key(deckKey(mid), c.id)]; }).length));
@@ -504,7 +526,9 @@
     var view = function () { draw(); };
     K.view = view; K.loading = loading;
     host.push(loading);
-    Promise.all(mids.map(function (m) { return deckFile(m).then(function (d) { return d; }, function () { return null; }); })).then(function (decks) {
+    var rfP = (host && host.redrawFigsOn && host.redrawFigsOn() && host.loadRedrawLinks) ? host.loadRedrawLinks().catch(function () { return null; }) : Promise.resolve(null);
+    Promise.all([Promise.all(mids.map(function (m) { return deckFile(m).then(function (d) { return d; }, function () { return null; }); })), rfP]).then(function (res) {
+      var decks = res[0];
       if (host.stackTop() !== loading) return;
       var list = [];
       decks.filter(Boolean).forEach(function (d) {
@@ -562,6 +586,11 @@
     if (!K.run) return;
     if (a === "k-flip") return reveal(false);
     if (a === "k-ask") { var kc = curCard(); if (kc && G.PREP_ASK) G.PREP_ASK.open({ kind: "card", fr: kc.fr, bk: kc.bk, title: K.run.title }, h); return; }
+    if (a === "k-rzoom") {
+      if (host && host.openRedrawZoom && host.openRedrawZoom(b)) return;
+      if (G.PREP_VIEWER && G.PREP_VIEWER.open) G.PREP_VIEWER.open({ src: b.getAttribute("data-u"), alt: b.getAttribute("data-cap"), caption: b.getAttribute("data-cap"), from: b });
+      return;
+    }
     if (a === "k-box") return boxTap(Number(b.getAttribute("data-i")));
     if (a === "k-grade") return doGrade(Number(b.getAttribute("data-g")), "tap");
     if (a === "k-more") return learnMore();

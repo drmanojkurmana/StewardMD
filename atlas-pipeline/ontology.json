@@ -2891,6 +2891,456 @@
         "note": "24 ribs as individual meshes."
       }
     },
+    "RIB_1": {
+      "canonical_id": "RIB_1",
+      "display_name": "1st rib",
+      "aliases": [
+        "rib-1",
+        "rib_left_1",
+        "rib_right_1"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The first rib is the shortest, broadest and most curved rib. The subclavian artery and vein cross its upper surface.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA7597",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA7987",
+        "right": "FMA7857",
+        "note": "Written by levels.py from the BodyParts3D concept 'first rib'."
+      }
+    },
+    "RIB_10": {
+      "canonical_id": "RIB_10",
+      "display_name": "10th rib",
+      "aliases": [
+        "rib-10",
+        "rib_left_10",
+        "rib_right_10"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The tenth rib, a false rib: its costal cartilage joins the cartilage of the rib above, not the sternum.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA8418",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA8472",
+        "right": "FMA8445",
+        "note": "Written by levels.py from the BodyParts3D concept 'tenth rib'."
+      }
+    },
+    "RIB_11": {
+      "canonical_id": "RIB_11",
+      "display_name": "11th rib",
+      "aliases": [
+        "rib-11",
+        "rib_left_11",
+        "rib_right_11"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal"
+      ],
+      "definition": "The eleventh rib, a floating rib: its front end is free and ends in the muscles of the abdominal wall.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA8499",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA8532",
+        "right": "FMA8531",
+        "note": "Written by levels.py from the BodyParts3D concept 'eleventh rib'."
+      }
+    },
+    "RIB_2": {
+      "canonical_id": "RIB_2",
+      "display_name": "2nd rib",
+      "aliases": [
+        "rib-2",
+        "rib_left_2",
+        "rib_right_2"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The second rib joins the sternum at the sternal angle, the usual landmark for counting ribs from the front.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA7620",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA8012",
+        "right": "FMA7882",
+        "note": "Written by levels.py from the BodyParts3D concept 'second rib'."
+      }
+    },
+    "RIB_3": {
+      "canonical_id": "RIB_3",
+      "display_name": "3rd rib",
+      "aliases": [
+        "rib-3",
+        "rib_left_3",
+        "rib_right_3"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The third rib, a true rib: its costal cartilage joins the sternum directly.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA7638",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA8039",
+        "right": "FMA7909",
+        "note": "Written by levels.py from the BodyParts3D concept 'third rib'."
+      }
+    },
+    "RIB_4": {
+      "canonical_id": "RIB_4",
+      "display_name": "4th rib",
+      "aliases": [
+        "rib-4",
+        "rib_left_4",
+        "rib_right_4"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The fourth rib, a true rib: its costal cartilage joins the sternum directly.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA7749",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA8148",
+        "right": "FMA7957",
+        "note": "Written by levels.py from the BodyParts3D concept 'fourth rib'."
+      }
+    },
+    "RIB_5": {
+      "canonical_id": "RIB_5",
+      "display_name": "5th rib",
+      "aliases": [
+        "rib-5",
+        "rib_left_5",
+        "rib_right_5"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The fifth rib, a true rib: its costal cartilage joins the sternum directly.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA7776",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA8093",
+        "right": "FMA8066",
+        "note": "Written by levels.py from the BodyParts3D concept 'fifth rib'."
+      }
+    },
+    "RIB_6": {
+      "canonical_id": "RIB_6",
+      "display_name": "6th rib",
+      "aliases": [
+        "rib-6",
+        "rib_left_6",
+        "rib_right_6"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The sixth rib, a true rib: its costal cartilage joins the sternum directly.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA8147",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA8202",
+        "right": "FMA8175",
+        "note": "Written by levels.py from the BodyParts3D concept 'sixth rib'."
+      }
+    },
+    "RIB_7": {
+      "canonical_id": "RIB_7",
+      "display_name": "7th rib",
+      "aliases": [
+        "rib-7",
+        "rib_left_7",
+        "rib_right_7"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The seventh rib, a true rib: its costal cartilage joins the sternum directly (it is the last true rib).",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA7830",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA8256",
+        "right": "FMA8229",
+        "note": "Written by levels.py from the BodyParts3D concept 'seventh rib'."
+      }
+    },
+    "RIB_8": {
+      "canonical_id": "RIB_8",
+      "display_name": "8th rib",
+      "aliases": [
+        "rib-8",
+        "rib_left_8",
+        "rib_right_8"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The eighth rib, a false rib: its costal cartilage joins the cartilage of the rib above, not the sternum.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA8120",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA8310",
+        "right": "FMA8283",
+        "note": "Written by levels.py from the BodyParts3D concept 'eighth rib'."
+      }
+    },
+    "RIB_9": {
+      "canonical_id": "RIB_9",
+      "display_name": "9th rib",
+      "aliases": [
+        "rib-9",
+        "rib_left_9",
+        "rib_right_9"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "CHEST",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The ninth rib, a false rib: its costal cartilage joins the cartilage of the rib above, not the sternum.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA8337",
+        "fmas": null,
+        "coverage": "full",
+        "left": "FMA8391",
+        "right": "FMA8364",
+        "note": "Written by levels.py from the BodyParts3D concept 'ninth rib'."
+      }
+    },
     "SACRUM": {
       "canonical_id": "SACRUM",
       "display_name": "Sacrum",
@@ -4114,6 +4564,958 @@
         "left": null,
         "right": null,
         "note": null
+      }
+    },
+    "VERTEBRA_C1": {
+      "canonical_id": "VERTEBRA_C1",
+      "display_name": "C1 vertebra (atlas)",
+      "aliases": [
+        "vertebra-c1",
+        "vertebrae_C1"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The first cervical vertebra (atlas) carries the skull. It has no body and no spinous process: an anterior and a posterior arch join two lateral masses, which hold the occipital condyles.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA12519",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'atlas'."
+      }
+    },
+    "VERTEBRA_C2": {
+      "canonical_id": "VERTEBRA_C2",
+      "display_name": "C2 vertebra (axis)",
+      "aliases": [
+        "vertebra-c2",
+        "vertebrae_C2"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The second cervical vertebra (axis) carries the dens, a peg rising from its body around which the atlas and the head turn.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA12520",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'axis'."
+      }
+    },
+    "VERTEBRA_C3": {
+      "canonical_id": "VERTEBRA_C3",
+      "display_name": "C3 vertebra",
+      "aliases": [
+        "vertebra-c3",
+        "vertebrae_C3"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The third cervical vertebra (C3). Cervical vertebrae have small bodies and a hole in each transverse process (foramen transversarium) for the vertebral artery.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA12521",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'third cervical vertebra'."
+      }
+    },
+    "VERTEBRA_C4": {
+      "canonical_id": "VERTEBRA_C4",
+      "display_name": "C4 vertebra",
+      "aliases": [
+        "vertebra-c4",
+        "vertebrae_C4"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal"
+      ],
+      "definition": "The fourth cervical vertebra (C4). Cervical vertebrae have small bodies and a hole in each transverse process (foramen transversarium) for the vertebral artery.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA12522",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'fourth cervical vertebra'."
+      }
+    },
+    "VERTEBRA_C5": {
+      "canonical_id": "VERTEBRA_C5",
+      "display_name": "C5 vertebra",
+      "aliases": [
+        "vertebra-c5",
+        "vertebrae_C5"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal"
+      ],
+      "definition": "The fifth cervical vertebra (C5). Cervical vertebrae have small bodies and a hole in each transverse process (foramen transversarium) for the vertebral artery.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA12523",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'fifth cervical vertebra'."
+      }
+    },
+    "VERTEBRA_C6": {
+      "canonical_id": "VERTEBRA_C6",
+      "display_name": "C6 vertebra",
+      "aliases": [
+        "vertebra-c6",
+        "vertebrae_C6"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal"
+      ],
+      "definition": "The sixth cervical vertebra (C6). Cervical vertebrae have small bodies and a hole in each transverse process (foramen transversarium) for the vertebral artery.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA12524",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'sixth cervical vertebra'."
+      }
+    },
+    "VERTEBRA_C7": {
+      "canonical_id": "VERTEBRA_C7",
+      "display_name": "C7 vertebra",
+      "aliases": [
+        "vertebra-c7",
+        "vertebrae_C7"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The seventh cervical vertebra (vertebra prominens) has a long spinous process that is not split in two and is usually the first one felt at the base of the neck.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA12525",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'seventh cervical vertebra'."
+      }
+    },
+    "VERTEBRA_L1": {
+      "canonical_id": "VERTEBRA_L1",
+      "display_name": "L1 vertebra",
+      "aliases": [
+        "vertebra-l1",
+        "vertebrae_L1"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The first lumbar vertebra. In adults the spinal cord usually ends near the L1-L2 level.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA13072",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'first lumbar vertebra'."
+      }
+    },
+    "VERTEBRA_L2": {
+      "canonical_id": "VERTEBRA_L2",
+      "display_name": "L2 vertebra",
+      "aliases": [
+        "vertebra-l2",
+        "vertebrae_L2"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The second lumbar vertebra (L2). Lumbar vertebrae have the largest bodies in the column and no rib facets or transverse foramina.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA13073",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'second lumbar vertebra'."
+      }
+    },
+    "VERTEBRA_L3": {
+      "canonical_id": "VERTEBRA_L3",
+      "display_name": "L3 vertebra",
+      "aliases": [
+        "vertebra-l3",
+        "vertebrae_L3"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The third lumbar vertebra (L3). Lumbar vertebrae have the largest bodies in the column and no rib facets or transverse foramina.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA13074",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'third lumbar vertebra'."
+      }
+    },
+    "VERTEBRA_L4": {
+      "canonical_id": "VERTEBRA_L4",
+      "display_name": "L4 vertebra",
+      "aliases": [
+        "vertebra-l4",
+        "vertebrae_L4"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The fourth lumbar vertebra (L4). Lumbar vertebrae have the largest bodies in the column and no rib facets or transverse foramina.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA13075",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'fourth lumbar vertebra'."
+      }
+    },
+    "VERTEBRA_L5": {
+      "canonical_id": "VERTEBRA_L5",
+      "display_name": "L5 vertebra",
+      "aliases": [
+        "vertebra-l5",
+        "vertebrae_L5"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The fifth lumbar vertebra, the largest of the column. It sits on the sacrum at the lumbosacral joint.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA13076",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'fifth lumbar vertebra'."
+      }
+    },
+    "VERTEBRA_T1": {
+      "canonical_id": "VERTEBRA_T1",
+      "display_name": "T1 vertebra",
+      "aliases": [
+        "vertebra-t1",
+        "vertebrae_T1"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The first thoracic vertebra, where the neck meets the chest. Like every thoracic vertebra it carries facets for the heads of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA9165",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'first thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T10": {
+      "canonical_id": "VERTEBRA_T10",
+      "display_name": "T10 vertebra",
+      "aliases": [
+        "vertebra-t10",
+        "vertebrae_T10"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal"
+      ],
+      "definition": "The tenth thoracic vertebra (T10). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA10037",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'tenth thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T11": {
+      "canonical_id": "VERTEBRA_T11",
+      "display_name": "T11 vertebra",
+      "aliases": [
+        "vertebra-t11",
+        "vertebrae_T11"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The eleventh thoracic vertebra (T11). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA10059",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'eleventh thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T12": {
+      "canonical_id": "VERTEBRA_T12",
+      "display_name": "T12 vertebra",
+      "aliases": [
+        "vertebra-t12",
+        "vertebrae_T12"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The twelfth thoracic vertebra, the last to carry a rib (the 12th). Its lower joints are shaped like those of a lumbar vertebra.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA10081",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'twelfth thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T2": {
+      "canonical_id": "VERTEBRA_T2",
+      "display_name": "T2 vertebra",
+      "aliases": [
+        "vertebra-t2",
+        "vertebrae_T2"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The second thoracic vertebra (T2). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA9187",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'second thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T3": {
+      "canonical_id": "VERTEBRA_T3",
+      "display_name": "T3 vertebra",
+      "aliases": [
+        "vertebra-t3",
+        "vertebrae_T3"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The third thoracic vertebra (T3). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA9209",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'third thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T4": {
+      "canonical_id": "VERTEBRA_T4",
+      "display_name": "T4 vertebra",
+      "aliases": [
+        "vertebra-t4",
+        "vertebrae_T4"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The fourth thoracic vertebra (T4). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA9248",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'fourth thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T5": {
+      "canonical_id": "VERTEBRA_T5",
+      "display_name": "T5 vertebra",
+      "aliases": [
+        "vertebra-t5",
+        "vertebrae_T5"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial"
+      ],
+      "definition": "The fifth thoracic vertebra (T5). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA9922",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'fifth thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T6": {
+      "canonical_id": "VERTEBRA_T6",
+      "display_name": "T6 vertebra",
+      "aliases": [
+        "vertebra-t6",
+        "vertebrae_T6"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal"
+      ],
+      "definition": "The sixth thoracic vertebra (T6). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA9945",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'sixth thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T7": {
+      "canonical_id": "VERTEBRA_T7",
+      "display_name": "T7 vertebra",
+      "aliases": [
+        "vertebra-t7",
+        "vertebrae_T7"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The seventh thoracic vertebra (T7). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA9968",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'seventh thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T8": {
+      "canonical_id": "VERTEBRA_T8",
+      "display_name": "T8 vertebra",
+      "aliases": [
+        "vertebra-t8",
+        "vertebrae_T8"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The eighth thoracic vertebra (T8). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA9991",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'eighth thoracic vertebra'."
+      }
+    },
+    "VERTEBRA_T9": {
+      "canonical_id": "VERTEBRA_T9",
+      "display_name": "T9 vertebra",
+      "aliases": [
+        "vertebra-t9",
+        "vertebrae_T9"
+      ],
+      "modality": [
+        "3D",
+        "CT"
+      ],
+      "laterality": "NONE_ASSERTED",
+      "region": "SPINE",
+      "source_model": [
+        "expert-masks-supplied"
+      ],
+      "source_dataset": [
+        "totalsegmentator-dataset"
+      ],
+      "licence": [
+        "see sources.json for the dataset that produced each module"
+      ],
+      "confidence": "GOOD",
+      "validation": "HU_AND_POSITION_CHECKED",
+      "modules": [
+        "ct-live-body-axial",
+        "ct-live-body-coronal",
+        "ct-live-body-sagittal"
+      ],
+      "definition": "The ninth thoracic vertebra (T9). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+      "bp3d": {
+        "kind": "concept",
+        "fma": "FMA10014",
+        "fmas": null,
+        "coverage": "full",
+        "left": null,
+        "right": null,
+        "note": "Written by levels.py from the BodyParts3D concept 'ninth thoracic vertebra'."
       }
     }
   }

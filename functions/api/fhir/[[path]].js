@@ -36,9 +36,12 @@ import { smartEnabled, smartConfiguration, authorize, decide, token, revoke, res
 
 const str = (v) => (v == null ? "" : String(v).trim());
 
+const CORS_ORIGINS = ["https://stewardmd.in","https://www.stewardmd.in","https://wardsynq.com","https://www.wardsynq.com","https://stewardmd.pages.dev","capacitor://localhost","ionic://localhost","http://localhost","https://localhost"];
 function cors(request) {
   const origin = (request && request.headers && request.headers.get("Origin")) || "";
-  return { "Access-Control-Allow-Origin": origin || "*", "Access-Control-Allow-Headers": "Content-Type, Authorization, Prefer, If-Match", "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS", "Access-Control-Expose-Headers": "ETag, Last-Modified, Location, Content-Location, X-Progress, Retry-After", Vary: "Origin" };
+  const h = { "Access-Control-Allow-Headers": "Content-Type, Authorization, Prefer, If-Match", "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS", "Access-Control-Expose-Headers": "ETag, Last-Modified, Location, Content-Location, X-Progress, Retry-After", Vary: "Origin" };
+  if (CORS_ORIGINS.indexOf(origin) > -1) h["Access-Control-Allow-Origin"] = origin;
+  return h;
 }
 const oauth = (obj, status, request, extra) => new Response(JSON.stringify(obj), { status, headers: Object.assign({ "Content-Type": "application/json", "Cache-Control": "no-store", Pragma: "no-cache" }, cors(request), extra || {}) });
 /* The consent page: no script of its own, no external asset, and a policy that says so. Not CORS-exposed: it is a page a person sees. */

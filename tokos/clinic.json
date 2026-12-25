@@ -1,0 +1,5857 @@
+{
+  "v": 3,
+  "review": {
+    "status": "ai_drafted",
+    "checked": "2026-12-18",
+    "note": "Every value was read in the reference named beside it on the date above. Pending obstetrician review in the Review Desk."
+  },
+  "refs": {
+    "who-pph-2025": {
+      "label": "WHO, FIGO and ICM. Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage, 2025 (recommendations 22, 24, 25, 27, 29)",
+      "url": "https://www.who.int/publications/i/item/9789240115637",
+      "short": "WHO 2025"
+    },
+    "icmr-pph-2025": {
+      "label": "ICMR and MoHFW. Standard Treatment Workflow: Postpartum haemorrhage, December 2025",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382528_updatedpostpartumhaemorrhage.pdf",
+      "short": "ICMR 2025"
+    },
+    "rcog-gtg52": {
+      "label": "RCOG Green-top Guideline 52. Prevention and management of postpartum haemorrhage, 2016 (carboprost interval)",
+      "url": "https://www.rcog.org.uk/en/guidelines-research-services/guidelines/gtg52/",
+      "short": "RCOG GTG 52"
+    },
+    "fogsi-hdp-2019": {
+      "label": "FOGSI, Gestosis and ICOG. Hypertensive disorders in pregnancy: Good Clinical Practice Recommendations, 2019",
+      "url": "https://icogonline.org/wp-content/uploads/pdf/gcpr/hdp_fogsi_gestosis_icog_gcpr_2019.pdf",
+      "short": "FOGSI 2019"
+    },
+    "nice-ng133": {
+      "label": "NICE NG133. Hypertension in pregnancy: diagnosis and management (recommendations 1.1, 1.2, 1.3.9, 1.8.4)",
+      "url": "https://www.nice.org.uk/guidance/ng133/chapter/Recommendations",
+      "short": "NICE NG133"
+    },
+    "nhs-scot-sd-2026": {
+      "label": "NHS Scotland Right Decisions. Shoulder dystocia, February 2026 (based on RCOG Green-top Guideline 42)",
+      "url": "https://www.rightdecisions.scot.nhs.uk/media/qpdfnxiy/shoulder-dystocia-february-2026.pdf",
+      "short": "NHS Scotland 2026"
+    },
+    "rcog-gtg50": {
+      "label": "RCOG Green-top Guideline 50. Umbilical cord prolapse, 2014 (sections 4.5 and 4.6), as applied by NHS Scotland Right Decisions",
+      "url": "https://www.rightdecisions.scot.nhs.uk/maternity-gynaecology-guidelines/maternity/common-obstetric-problems-intrapartum-labour-ward/umbilical-cord-prolapse-344/",
+      "short": "RCOG GTG 50"
+    },
+    "who-anc-2016": {
+      "label": "WHO recommendations on antenatal care for a positive pregnancy experience, 2016",
+      "url": "https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience",
+      "short": "WHO 2016"
+    },
+    "mohfw-gdm-2018": {
+      "label": "MoHFW, Government of India. National Guidelines for Diagnosis and Management of Gestational Diabetes Mellitus, 2018 (sections 4.4, 4.5, 4.7)",
+      "url": "https://nhm.gov.in/New_Updates_2018/NHM_Components/RMNCH_MH_Guidelines/Gestational-Diabetes-Mellitus.pdf",
+      "short": "MoHFW 2018"
+    },
+    "ada-2026-s15": {
+      "label": "American Diabetes Association. Standards of Care in Diabetes 2026, Section 15: Management of diabetes in pregnancy (recommendations 15.8, 15.9, 15.23)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690181",
+      "short": "ADA 2026"
+    },
+    "cdc-vax-preg": {
+      "label": "CDC. Guidelines for vaccinating pregnant women (updated August 2025)",
+      "url": "https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html",
+      "short": "CDC 2025"
+    },
+    "cdc-spr-2024-ec": {
+      "label": "CDC. U.S. Selected Practice Recommendations for Contraceptive Use, 2024: Emergency contraception",
+      "url": "https://www.cdc.gov/contraception/hcp/usspr/emergency-contraception.html",
+      "short": "CDC 2024"
+    },
+    "asrm-2026": {
+      "label": "ASRM Practice Committee. Fertility evaluation of infertile women: a committee opinion, 2026",
+      "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/fertility-evaluation-of-infertile-women-a-committee-opinion-2026/",
+      "short": "ASRM 2026"
+    },
+    "nice-ng201": {
+      "label": "NICE NG201 Antenatal care (August 2021)",
+      "url": "https://www.nice.org.uk/guidance/ng201",
+      "short": "NICE NG201"
+    },
+    "fogsi-anc-2023": {
+      "label": "FOGSI-ICOG Good Clinical Practice Recommendations: Routine antenatal care for the healthy pregnant woman (2023)",
+      "url": "https://fogsi.org/wp-content/uploads/2024/08/Binder_Routine-Antenatal-Care-for-the-Healthy-Pregnant-Women.pdf",
+      "short": "FOGSI 2023"
+    },
+    "nice-ng25": {
+      "label": "NICE NG25 Preterm labour and birth (2015, updated June 2022)",
+      "url": "https://www.nice.org.uk/guidance/ng25",
+      "short": "NICE NG25"
+    },
+    "who-acs-2022": {
+      "label": "WHO recommendations on antenatal corticosteroids for improving preterm birth outcomes (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240057296",
+      "short": "WHO 2022"
+    },
+    "rcuk-2025": {
+      "label": "Resuscitation Council UK 2025 guidelines: special circumstances, cardiac arrest in pregnancy",
+      "url": "https://www.resus.org.uk/library/2025-resuscitation-guidelines/special-circumstances-guidelines",
+      "short": "RCUK 2025"
+    },
+    "mohfw-td": {
+      "label": "MoHFW, National Health Mission: Td vaccine operational guidelines",
+      "url": "https://nhm.gov.in/New_Updates_2018/NHM_Components/Immunization/Guildelines_for_immunization/Td_vaccine_operational_guidelines.pdf",
+      "short": "MoHFW Td"
+    },
+    "cdc-us-mec-2024": {
+      "label": "CDC. US Medical Eligibility Criteria for Contraceptive Use, 2024 (MMWR Recomm Rep 2024;73(4))",
+      "url": "https://www.cdc.gov/mmwr/volumes/73/rr/rr7304a1.htm",
+      "short": "US MEC 2024"
+    },
+    "cdc-sti-2021-pid": {
+      "label": "CDC. Sexually Transmitted Infections Treatment Guidelines, 2021: Pelvic inflammatory disease",
+      "url": "https://www.cdc.gov/std/treatment-guidelines/pid.htm",
+      "short": "CDC STI 2021"
+    },
+    "cdc-sti-2021-bv": {
+      "label": "CDC. Sexually Transmitted Infections Treatment Guidelines, 2021: Bacterial vaginosis",
+      "url": "https://www.cdc.gov/std/treatment-guidelines/bv.htm",
+      "short": "CDC STI 2021"
+    },
+    "cdc-sti-2021-vvc": {
+      "label": "CDC. Sexually Transmitted Infections Treatment Guidelines, 2021: Vulvovaginal candidiasis",
+      "url": "https://www.cdc.gov/std/treatment-guidelines/candidiasis.htm",
+      "short": "CDC STI 2021"
+    },
+    "cdc-sti-2021-chart": {
+      "label": "CDC. Summary of STI Treatment Guidelines, 2021 (wall chart)",
+      "url": "https://www.cdc.gov/std/treatment-guidelines/wall-chart.pdf",
+      "short": "CDC STI 2021"
+    },
+    "acog-co797": {
+      "label": "ACOG Committee Opinion No. 797 (2020): Prevention of group B streptococcal early-onset disease in newborns",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31977795/",
+      "short": "ACOG 2020"
+    },
+    "cdc-gbs": {
+      "label": "CDC. Prevent Group B Strep: intrapartum antibiotic regimens",
+      "url": "https://www2.cdc.gov/vaccines/m/gbs3/antibiotics.html",
+      "short": "CDC GBS"
+    },
+    "idsa-asb-2019": {
+      "label": "Nicolle LE et al. Clinical Practice Guideline for the Management of Asymptomatic Bacteriuria: 2019 Update by IDSA. Clin Infect Dis 2019",
+      "url": "https://doi.org/10.1093/cid/ciy1121",
+      "short": "IDSA 2019"
+    },
+    "ggc-vte-2023": {
+      "label": "NHS Greater Glasgow and Clyde. Thromboprophylaxis during pregnancy and the puerperium (580), based on RCOG Green-top Guideline No. 37a",
+      "url": "https://www.rightdecisions.scot.nhs.uk/maternity-gynaecology-guidelines/maternity/antenatal-general/thromboprophylaxis-during-pregnancy-and-the-puerperium-580/",
+      "short": "RCOG 37a via NHS GGC"
+    },
+    "delphi-fgr-2016": {
+      "label": "Gordijn SJ et al. Consensus definition of fetal growth restriction: a Delphi procedure. Ultrasound Obstet Gynecol 2016",
+      "url": "https://doi.org/10.1002/uog.15884",
+      "short": "Gordijn 2016"
+    },
+    "isuog-fgr-2020": {
+      "label": "ISUOG Practice Guidelines (2020): diagnosis and management of small-for-gestational-age fetus and fetal growth restriction",
+      "url": "https://doi.org/10.1002/uog.22134",
+      "short": "ISUOG 2020"
+    },
+    "figo-cervix-2021": {
+      "label": "FIGO Cancer Report 2021: Cancer of the cervix uteri (FIGO 2018 staging). Int J Gynaecol Obstet 2021",
+      "url": "https://doi.org/10.1002/ijgo.13865",
+      "short": "FIGO 2018"
+    },
+    "who-pnc-2022": {
+      "label": "WHO recommendations on maternal and newborn care for a positive postnatal experience (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240045989",
+      "short": "WHO 2022"
+    },
+    "ata-2017": {
+      "label": "Alexander EK et al. 2017 Guidelines of the American Thyroid Association for the diagnosis and management of thyroid disease during pregnancy and the postpartum. Thyroid 2017",
+      "url": "https://doi.org/10.1089/thy.2016.0457",
+      "short": "ATA 2017"
+    },
+    "nams-2022": {
+      "label": "The 2022 hormone therapy position statement of The North American Menopause Society. Menopause 2022",
+      "url": "https://doi.org/10.1097/GME.0000000000002028",
+      "short": "NAMS 2022"
+    },
+    "aha-nrp-2025": {
+      "label": "AHA and AAP. Part 5: Neonatal resuscitation, 2025 Guidelines for CPR and Emergency Cardiovascular Care (Circulation 2025;152(16 suppl 2):S385-S423)",
+      "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/neonatal-resuscitation",
+      "short": "AHA/AAP 2025"
+    },
+    "smfm-sepsis-2023": {
+      "label": "SMFM Consult Series #67: Maternal sepsis (Am J Obstet Gynecol 2023;229(3):B2-B19)",
+      "url": "https://doi.org/10.1016/j.ajog.2023.05.019",
+      "short": "SMFM #67 2023"
+    },
+    "smfm-afe-2016": {
+      "label": "SMFM Clinical Guideline No. 9: Amniotic fluid embolism, diagnosis and management (Am J Obstet Gynecol 2016;215(2):B16-B24)",
+      "url": "https://doi.org/10.1016/j.ajog.2016.03.012",
+      "short": "SMFM AFE 2016"
+    },
+    "nice-ng229": {
+      "label": "NICE NG229 Fetal monitoring in labour (December 2022)",
+      "url": "https://www.nice.org.uk/guidance/ng229",
+      "short": "NICE NG229"
+    },
+    "ggc-rupture": {
+      "label": "NHS Greater Glasgow and Clyde. Uterine rupture, guideline 565 (based on RCOG Green-top Guideline 45)",
+      "url": "https://www.rightdecisions.scot.nhs.uk/maternity-gynaecology-guidelines/maternity/common-obstetric-problems-intrapartum-labour-ward/uterine-rupture-565/",
+      "short": "NHS GGC 565"
+    },
+    "ggc-aph": {
+      "label": "NHS Greater Glasgow and Clyde. Antepartum haemorrhage, guideline 1036 (based on RCOG Green-top Guideline 63)",
+      "url": "https://www.rightdecisions.scot.nhs.uk/ggc-primary-care/maternity/maternity-clinical-guidelines/antepartum-haemorrhage-aph-1036",
+      "short": "NHS GGC APH"
+    },
+    "rcog-gtg27a": {
+      "label": "RCOG Green-top Guideline 27a: Placenta praevia and placenta accreta, diagnosis and management (BJOG 2019;126:e1-e48)",
+      "url": "https://doi.org/10.1111/1471-0528.15306",
+      "short": "RCOG GTG 27a"
+    },
+    "nice-ng137": {
+      "label": "NICE NG137 Twin and triplet pregnancy (September 2019)",
+      "url": "https://www.nice.org.uk/guidance/ng137",
+      "short": "NICE NG137"
+    },
+    "who-abortion-2022": {
+      "label": "WHO. Abortion care guideline, 2022",
+      "url": "https://www.who.int/publications-detail-redirect/9789240045163",
+      "short": "WHO abortion 2022"
+    },
+    "mtp-act-2021": {
+      "label": "Government of India. The Medical Termination of Pregnancy (Amendment) Act, 2021",
+      "url": "https://mohfw.gov.in/sites/default/files/MTP%20Amendment%20Act%202021.pdf",
+      "short": "MTP Act 2021"
+    },
+    "nice-ng126": {
+      "label": "NICE NG126 Ectopic pregnancy and miscarriage: diagnosis and initial management (2019, updated August 2023)",
+      "url": "https://www.nice.org.uk/guidance/ng126",
+      "short": "NICE NG126"
+    },
+    "figo-aub-2023": {
+      "label": "Jain V, Munro MG, Critchley HOD. FIGO AUB Systems 1 and 2: contemporary evaluation and management of AUB (Int J Gynecol Obstet 2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10952771/",
+      "short": "FIGO AUB 2023"
+    },
+    "acog-co734": {
+      "label": "ACOG Committee Opinion 734: The role of transvaginal ultrasonography in evaluating the endometrium of women with postmenopausal bleeding (2018)",
+      "url": "https://doi.org/10.1097/AOG.0000000000002631",
+      "short": "ACOG CO 734"
+    },
+    "nice-ng12": {
+      "label": "NICE NG12 Suspected cancer: recognition and referral",
+      "url": "https://www.nice.org.uk/guidance/ng12",
+      "short": "NICE NG12"
+    },
+    "figo-endo-2023": {
+      "label": "Berek JS et al. FIGO staging of endometrial cancer: 2023 (Int J Gynecol Obstet 2023;162:383-394)",
+      "url": "https://doi.org/10.1002/ijgo.14923",
+      "short": "FIGO 2023"
+    },
+    "figo-vulva-2021": {
+      "label": "Olawaiye AB et al. FIGO staging for carcinoma of the vulva: 2021 revision (Int J Gynecol Obstet 2021;155:43-47)",
+      "url": "https://doi.org/10.1002/ijgo.13880",
+      "short": "FIGO 2021"
+    },
+    "figo-ovary-2014": {
+      "label": "Prat J. Staging classification for cancer of the ovary, fallopian tube and peritoneum, FIGO 2014 (Int J Gynecol Obstet 2014;124:1-5)",
+      "url": "https://doi.org/10.1016/j.ijgo.2013.10.001",
+      "short": "FIGO 2014"
+    },
+    "abm-36": {
+      "label": "Academy of Breastfeeding Medicine Clinical Protocol #36: The mastitis spectrum (Breastfeed Med 2022;17:360-376)",
+      "url": "https://doi.org/10.1089/bfm.2022.29207.kbm",
+      "short": "ABM #36"
+    },
+    "pcos-2023": {
+      "label": "Teede HJ et al. Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of PCOS (J Clin Endocrinol Metab 2023;108:2447-2469)",
+      "url": "https://doi.org/10.1210/clinem/dgad463",
+      "short": "PCOS 2023"
+    },
+    "who-semen-2021": {
+      "label": "WHO laboratory manual for the examination and processing of human semen, 6th edition (2021): lower reference limits, as tabulated by Manchester University NHS FT",
+      "url": "https://mft.nhs.uk/app/uploads/sites/4/2023/01/Lower-reference-limits-2021.pdf",
+      "short": "WHO semen 2021"
+    },
+    "cdc-us-mec-2024-app": {
+      "label": "CDC. US MEC 2024, Appendix: postpartum and breastfeeding categories (MMWR Recomm Rep 2024;73(4))",
+      "url": "https://www.cdc.gov/mmwr/volumes/73/rr/rr7304a1_appendix.htm",
+      "short": "US MEC 2024"
+    },
+    "who-cxscreen-2021": {
+      "label": "WHO. Guideline for screening and treatment of cervical pre-cancer lesions, 2nd edition, 2021",
+      "url": "https://www.who.int/news/item/06-07-2021-new-recommendations-for-screening-and-treatment-to-prevent-cervical-cancer",
+      "short": "WHO cervical screening 2021"
+    },
+    "rcog-37a-ps": {
+      "label": "RCOG. Position statement: amendments to Green-top Guideline No. 37a (reducing the risk of venous thromboembolism in pregnancy and the puerperium), in force until the full update",
+      "url": "https://www.rcog.org.uk/media/bzkdicre/position-statement-gtg37a-final-version.pdf",
+      "short": "RCOG 37a position statement"
+    },
+    "fogsi-hdp-2026": {
+      "label": "FOGSI, Gestosis India and ICOG. Hypertensive disorders in pregnancy: Good Clinical Practice Recommendations, 3rd edition, 2026",
+      "url": "https://www.fogsi.org/wp-content/uploads/2026/01/Hypertensive-Disorders-in-Pregnancy-Final-pdf.pdf",
+      "short": "FOGSI 2026"
+    },
+    "acog-co767": {
+      "label": "ACOG Committee Opinion No. 767. Emergent therapy for acute-onset, severe hypertension during pregnancy and the postpartum period. Obstet Gynecol 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30575639/",
+      "short": "ACOG CO 767"
+    },
+    "acog-co700": {
+      "label": "ACOG Committee Opinion No. 700. Methods for estimating the due date. Obstet Gynecol 2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28426621/",
+      "short": "ACOG CO 700"
+    },
+    "acog-pb229": {
+      "label": "ACOG Practice Bulletin No. 229. Antepartum fetal surveillance. Obstet Gynecol 2021",
+      "url": "https://doi.org/10.1097/AOG.0000000000004410",
+      "short": "ACOG PB 229"
+    },
+    "acog-cpg10": {
+      "label": "ACOG Clinical Practice Guideline No. 10. Intrapartum fetal heart rate monitoring: interpretation and management. Obstet Gynecol, October 2025",
+      "url": "https://www.acog.org/clinical/clinical-guidance/clinical-practice-guideline",
+      "short": "ACOG CPG 10"
+    },
+    "nice-ng235": {
+      "label": "NICE NG235 Intrapartum care (September 2023, updated June 2026), recommendations 1.8.54 to 1.8.58",
+      "url": "https://www.nice.org.uk/guidance/ng235",
+      "short": "NICE NG235"
+    },
+    "acog-pb107": {
+      "label": "ACOG Practice Bulletin No. 107. Induction of labor. Obstet Gynecol 2009 (low-dose and high-dose oxytocin table)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19623003/",
+      "short": "ACOG PB 107"
+    },
+    "smpc-oxytocin": {
+      "label": "Oxytocin 10 IU/mL concentrate for solution for infusion, UK Summary of Product Characteristics, section 4.2",
+      "url": "https://www.medicines.org.uk/emc/product/1769/smpc",
+      "short": "Oxytocin SmPC (UK)"
+    },
+    "abbassi-2009": {
+      "label": "Abbassi-Ghanavati M, Greer LG, Cunningham FG. Pregnancy and laboratory studies: a reference table for clinicians. Obstet Gynecol 2009",
+      "url": "https://doi.org/10.1097/AOG.0b013e3181c2bde8",
+      "short": "Abbassi-Ghanavati 2009"
+    },
+    "ciobanu-2019": {
+      "label": "Ciobanu A et al. Fetal Medicine Foundation reference ranges for umbilical artery and middle cerebral artery pulsatility index and cerebroplacental ratio. Ultrasound Obstet Gynecol 2019",
+      "url": "https://doi.org/10.1002/uog.20157",
+      "short": "FMF 2019 (Ciobanu)"
+    },
+    "fullpiers-2011": {
+      "label": "von Dadelszen P et al. Prediction of adverse maternal outcomes in pre-eclampsia: development and validation of the fullPIERS model. Lancet 2011",
+      "url": "https://doi.org/10.1016/S0140-6736(10)61351-7",
+      "short": "fullPIERS 2011"
+    },
+    "nice-plgf": {
+      "label": "NICE. PlGF-based testing to help diagnose suspected preterm pre-eclampsia (update of DG23): the diagnostic tests and their cut-offs",
+      "url": "https://www.nice.org.uk/guidance/htg630/chapter/the-diagnostic-tests",
+      "short": "NICE PlGF testing"
+    },
+    "ims-2020": {
+      "label": "Indian Menopause Society. Clinical practice guidelines on menopause: an executive summary and recommendations, 2019-2020. J Midlife Health 2020",
+      "url": "https://doi.org/10.4103/jmh.JMH_137_20",
+      "short": "IMS 2020"
+    },
+    "who-mec-2025": {
+      "label": "WHO. Medical eligibility criteria for contraceptive use, 6th edition, 3 November 2025",
+      "url": "https://www.who.int/publications/i/item/9789240115583",
+      "short": "WHO MEC 2025"
+    },
+    "nice-ng229-2025": {
+      "label": "NICE NG229 Fetal monitoring in labour (December 2022, updated 12 November 2025), recommendations 1.4.12 to 1.4.32",
+      "url": "https://www.nice.org.uk/guidance/ng229",
+      "short": "NICE NG229 (2025)"
+    }
+  },
+  "emergencies": [
+    {
+      "id": "pph",
+      "icon": "droplet",
+      "title": "Postpartum haemorrhage",
+      "line": "First-response bundle, tranexamic acid, uterotonics",
+      "recognise": "Treat as PPH when measured blood loss reaches 300 mL with any abnormal sign (pulse above 100, shock index above 1, systolic BP below 100 mmHg or diastolic below 60 mmHg), or reaches 500 mL, whichever comes first within 24 hours of birth.",
+      "recogniseRefs": [
+        "who-pph-2025"
+      ],
+      "steps": [
+        {
+          "t": "Call for help. Two wide-bore IV lines (16 to 18 gauge). Indwelling catheter.",
+          "refs": [
+            "icmr-pph-2025"
+          ]
+        },
+        {
+          "t": "Start the whole first-response bundle at once: uterine Massage, an Oxytocic drug, Tranexamic acid, IV fluids, Vaginal and genital tract examination, Escalation if bleeding continues.",
+          "refs": [
+            "who-pph-2025"
+          ]
+        },
+        {
+          "t": "Bleeding not controlled: bimanual compression, intrauterine balloon tamponade, non-pneumatic anti-shock garment or external aortic compression while you escalate to a senior or a higher centre.",
+          "refs": [
+            "who-pph-2025"
+          ]
+        },
+        {
+          "t": "Theatre: exploration under GA, uterine compression sutures, uterine, ovarian and internal iliac artery ligation, hysterectomy.",
+          "refs": [
+            "icmr-pph-2025"
+          ]
+        }
+      ],
+      "drugs": [
+        {
+          "name": "Oxytocin",
+          "dose": "IV oxytocin is the first uterotonic for treatment. Infusion 20 IU in 500 mL Ringer lactate or normal saline at 40 to 60 drops a minute, then 5 to 10 IU an hour. No more than 100 IU in 24 hours.",
+          "refs": [
+            "who-pph-2025",
+            "icmr-pph-2025"
+          ]
+        },
+        {
+          "name": "Tranexamic acid",
+          "dose": "1 g IV at 1 mL a minute (over 10 minutes), within 3 hours of birth. Second 1 g if bleeding continues after 30 minutes or restarts within 24 hours. Not started after 3 hours.",
+          "refs": [
+            "who-pph-2025"
+          ]
+        },
+        {
+          "name": "Methylergometrine",
+          "dose": "0.2 mg IM or slow IV. Repeat after 15 minutes, up to 5 doses (1 mg).",
+          "caution": "Contraindicated in hypertension, severe anaemia and heart disease.",
+          "refs": [
+            "icmr-pph-2025"
+          ]
+        },
+        {
+          "name": "Carboprost",
+          "dose": "250 micrograms IM. Repeat every 20 minutes, up to 8 doses (2 mg). RCOG allows repeats at intervals of not less than 15 minutes.",
+          "caution": "Contraindicated in asthma.",
+          "refs": [
+            "icmr-pph-2025",
+            "rcog-gtg52"
+          ]
+        },
+        {
+          "name": "Misoprostol",
+          "dose": "800 micrograms sublingually or rectally, when oxytocin is unavailable or bleeding does not respond.",
+          "refs": [
+            "who-pph-2025",
+            "icmr-pph-2025"
+          ]
+        }
+      ],
+      "drill": "pph",
+      "tool": null,
+      "learn": [
+        "ob6-pph-first-response",
+        "ob6-pph-escalation",
+        "obr3-moh-resuscitation"
+      ]
+    },
+    {
+      "id": "eclampsia",
+      "icon": "bolt",
+      "title": "Eclampsia and severe hypertension",
+      "line": "Magnesium sulphate, its checks, and BP control",
+      "recognise": "Severe hypertension: systolic above 160 mmHg or diastolic above 110 mmHg. Eclampsia: a fit in a woman with pre-eclampsia.",
+      "recogniseRefs": [
+        "nice-ng133"
+      ],
+      "steps": [
+        {
+          "t": "Call for help. Left lateral, protect the airway, oxygen.",
+          "refs": [],
+          "generic": true
+        },
+        {
+          "t": "Magnesium sulphate, Pritchard: 4 g slow IV (4 ampoules of 50% in 12 mL water, about 1 g a minute) plus 5 g deep IM in each buttock. Then 5 g deep IM every 4 hours in alternate buttocks.",
+          "refs": [
+            "fogsi-hdp-2026"
+          ]
+        },
+        {
+          "t": "Magnesium sulphate, Zuspan: 4 g slow IV, then 1 g an hour (5 g in 500 mL Ringer lactate at 100 mL an hour, by pump if possible). Continue for 24 hours after birth or the last fit, whichever is later.",
+          "refs": [
+            "fogsi-hdp-2026",
+            "nice-ng133"
+          ]
+        },
+        {
+          "t": "Before every maintenance dose: patellar reflexes present, respiratory rate above 16 a minute, urine above 100 mL in the last 4 hours. If any is missing, withhold the dose.",
+          "refs": [
+            "fogsi-hdp-2026"
+          ]
+        },
+        {
+          "t": "Another fit: a further 2 to 4 g IV over 5 to 15 minutes.",
+          "refs": [
+            "nice-ng133"
+          ]
+        },
+        {
+          "t": "Magnesium toxicity: stop magnesium, give 10 mL of 10% calcium gluconate slow IV over 10 minutes with ECG monitoring, oxygen, intubate if needed.",
+          "refs": [
+            "fogsi-hdp-2026"
+          ]
+        },
+        {
+          "t": "Lower the BP alongside magnesium. FOGSI aims below 140/90; NICE aims for 135/85.",
+          "refs": [
+            "fogsi-hdp-2026",
+            "nice-ng133"
+          ]
+        }
+      ],
+      "drugs": [
+        {
+          "name": "Nifedipine",
+          "dose": "10 to 30 mg by mouth, never sublingual. Repeat in 30 to 45 minutes if BP is not controlled. Maximum 120 mg.",
+          "refs": [
+            "fogsi-hdp-2026"
+          ]
+        },
+        {
+          "name": "Labetalol",
+          "dose": "20 mg slow IV, then double every 20 to 30 minutes up to 80 mg a dose. Maximum 300 mg in total. Or an infusion from 1 to 2 mg a minute.",
+          "refs": [
+            "fogsi-hdp-2026"
+          ]
+        },
+        {
+          "name": "Hydralazine",
+          "dose": "5 mg IV or IM, then 5 to 10 mg every 20 to 40 minutes (infusion 0.5 to 10 mg an hour). Change drug if 20 mg IV or 30 mg IM has not worked.",
+          "refs": [
+            "fogsi-hdp-2026"
+          ]
+        }
+      ],
+      "drill": "eclampsia",
+      "tool": "mgso4",
+      "learn": [
+        "ob5-eclampsia",
+        "ob5-magnesium"
+      ]
+    },
+    {
+      "id": "shoulder",
+      "icon": "baby",
+      "title": "Shoulder dystocia",
+      "line": "Manoeuvres in order, what to avoid, what to record",
+      "recognise": "The head is born but the shoulders do not follow with gentle traction.",
+      "recogniseRefs": [],
+      "steps": [
+        {
+          "t": "Call for help: an obstetric and neonatal emergency. Note the time the head was born.",
+          "refs": [
+            "nhs-scot-sd-2026"
+          ]
+        },
+        {
+          "t": "McRoberts: lie her flat, buttocks to the end of the bed, thighs to her abdomen.",
+          "refs": [
+            "nhs-scot-sd-2026"
+          ]
+        },
+        {
+          "t": "Continuous suprapubic pressure, hand in a CPR-like grip.",
+          "refs": [
+            "nhs-scot-sd-2026"
+          ]
+        },
+        {
+          "t": "Consider an episiotomy for access. It is not mandatory.",
+          "refs": [
+            "nhs-scot-sd-2026"
+          ]
+        },
+        {
+          "t": "Deliver the posterior arm: whole hand into the sacral hollow.",
+          "refs": [
+            "nhs-scot-sd-2026"
+          ]
+        },
+        {
+          "t": "Internal rotation: pressure on the front of the baby's posterior shoulder.",
+          "refs": [
+            "nhs-scot-sd-2026"
+          ]
+        },
+        {
+          "t": "Roll her onto hands and knees and try again.",
+          "refs": [
+            "nhs-scot-sd-2026"
+          ]
+        },
+        {
+          "t": "If all fail: further manoeuvres such as cephalic replacement (Zavanelli) and caesarean birth.",
+          "refs": [
+            "nhs-scot-sd-2026"
+          ]
+        },
+        {
+          "t": "Never use fundal pressure, excessive force on the head, or downward traction.",
+          "refs": [
+            "nhs-scot-sd-2026"
+          ]
+        },
+        {
+          "t": "Record: who was present, each manoeuvre with its order and time, time of birth of head and of body, which shoulder was anterior, Apgar scores and paired cord gases.",
+          "refs": [
+            "nhs-scot-sd-2026"
+          ]
+        }
+      ],
+      "drugs": [],
+      "drill": "shoulder",
+      "tool": null,
+      "recogniseGeneric": true,
+      "learn": [
+        "ob10-shoulder"
+      ]
+    },
+    {
+      "id": "cord",
+      "icon": "warn",
+      "title": "Cord prolapse",
+      "line": "Lift the presenting part, position, deliver",
+      "recognise": "Cord seen or felt at or below the presenting part after the membranes have ruptured.",
+      "recogniseRefs": [],
+      "steps": [
+        {
+          "t": "Call for help. Stop any oxytocin infusion.",
+          "refs": [
+            "rcog-gtg50"
+          ]
+        },
+        {
+          "t": "Lift the presenting part off the cord with fingers in the vagina, or by filling the bladder: 500 to 750 mL of saline through a catheter, then clamp it. Empty the bladder before any birth.",
+          "refs": [
+            "rcog-gtg50"
+          ]
+        },
+        {
+          "t": "Knee-chest, or left lateral with head down and a pillow under the left hip.",
+          "refs": [
+            "rcog-gtg50"
+          ]
+        },
+        {
+          "t": "Handle loops of cord outside the vagina as little as possible, to prevent vasospasm. Do not push the cord back above the presenting part.",
+          "refs": [
+            "rcog-gtg50"
+          ]
+        },
+        {
+          "t": "Tocolysis can help: terbutaline 0.25 mg subcutaneously.",
+          "refs": [
+            "rcog-gtg50"
+          ]
+        },
+        {
+          "t": "Cervix not fully dilated: category 1 caesarean, aiming for birth within 30 minutes. Fully dilated: vaginal birth, usually operative, if it can be quick and safe.",
+          "refs": [
+            "rcog-gtg50"
+          ]
+        }
+      ],
+      "drugs": [],
+      "drill": null,
+      "tool": null,
+      "recogniseGeneric": true
+    },
+    {
+      "id": "arrest",
+      "icon": "heart",
+      "title": "Maternal cardiac arrest",
+      "line": "Uterine displacement, early hysterotomy, the 4 Ps",
+      "recognise": "Unresponsive with no normal breathing in a pregnant woman. Above 20 weeks the uterus compresses the aorta and vena cava, so relieve it as early as possible.",
+      "recogniseRefs": [
+        "rcuk-2025"
+      ],
+      "steps": [
+        {
+          "t": "Call for help and start CPR by adult life support.",
+          "refs": [],
+          "generic": true
+        },
+        {
+          "t": "Above 20 weeks: manual left uterine displacement, started as early as possible and kept up throughout. Manual displacement is preferred over tilting her.",
+          "refs": [
+            "rcuk-2025"
+          ]
+        },
+        {
+          "t": "Prepare early for resuscitative hysterotomy. It is time-sensitive: do it as soon as possible, at the site of the arrest, by a skilled team.",
+          "refs": [
+            "rcuk-2025"
+          ]
+        },
+        {
+          "t": "Look for reversible causes: the 4 Hs and 4 Ts, and the 4 Ps: pre-eclampsia and eclampsia, puerperal sepsis, placental and uterine complications, peripartum cardiomyopathy.",
+          "refs": [
+            "rcuk-2025"
+          ]
+        }
+      ],
+      "drugs": [],
+      "drill": "collapse",
+      "learn": [
+        "obr4-collapse-first-minutes",
+        "obr4-collapse-causes"
+      ]
+    },
+    {
+      "id": "rupture",
+      "x": true,
+      "icon": "warn",
+      "title": "Uterine rupture",
+      "line": "Scar or labour collapse, bradycardia, category 1 birth",
+      "recognise": "Suspect rupture in labour, above all with a uterine scar: a prolonged fetal bradycardia is the commonest sign. Others are constant pain or scar tenderness, vaginal bleeding, maternal tachycardia, hypotension or collapse, contractions that stop, loss of station, and blood in the urine.",
+      "recogniseRefs": [
+        "ggc-rupture"
+      ],
+      "steps": [
+        {
+          "t": "Call for help: senior obstetrician, anaesthetist and neonatal team. Stop oxytocin.",
+          "refs": [
+            "ggc-rupture"
+          ]
+        },
+        {
+          "t": "ABC and oxygen. Two large-bore IV lines. Full blood count, clotting and crossmatch 4 units.",
+          "refs": [
+            "ggc-rupture"
+          ]
+        },
+        {
+          "t": "Category 1 birth by laparotomy: repair the uterus or perform hysterectomy.",
+          "refs": [
+            "ggc-rupture"
+          ]
+        },
+        {
+          "t": "Move fast: the baby is likely to be compromised if birth is delayed beyond 18 minutes.",
+          "refs": [
+            "ggc-rupture"
+          ]
+        },
+        {
+          "t": "Expect heavy bleeding after birth: run the PPH bundle and major haemorrhage protocol.",
+          "refs": [
+            "ggc-rupture"
+          ]
+        }
+      ],
+      "drugs": [],
+      "related": [
+        {
+          "kind": "em",
+          "id": "pph"
+        },
+        {
+          "kind": "em",
+          "id": "fetal"
+        },
+        {
+          "kind": "em",
+          "id": "neonate"
+        }
+      ],
+      "learn": [
+        "ob10-rupture",
+        "obr5-tolac-labour"
+      ]
+    },
+    {
+      "id": "afe",
+      "x": true,
+      "icon": "heart",
+      "title": "Amniotic fluid embolism",
+      "line": "Sudden collapse in labour or just after birth",
+      "recognise": "Consider amniotic fluid embolism in sudden cardiorespiratory collapse in labour or soon after birth, often with bleeding from disseminated clotting. It is a clinical diagnosis: no laboratory test confirms or excludes it.",
+      "recogniseRefs": [
+        "smfm-afe-2016"
+      ],
+      "steps": [
+        {
+          "t": "Start high-quality CPR at once with basic and advanced life support. Call the obstetric, anaesthetic, neonatal and critical care teams.",
+          "refs": [
+            "smfm-afe-2016"
+          ]
+        },
+        {
+          "t": "In arrest with a fetus at 23 weeks or more, deliver immediately.",
+          "refs": [
+            "smfm-afe-2016"
+          ]
+        },
+        {
+          "t": "Secure oxygenation and ventilation. Support the circulation with vasopressors and inotropes, and avoid giving too much fluid.",
+          "refs": [
+            "smfm-afe-2016"
+          ]
+        },
+        {
+          "t": "Check clotting early and start the massive transfusion protocol for bleeding.",
+          "refs": [
+            "smfm-afe-2016"
+          ]
+        }
+      ],
+      "related": [
+        {
+          "kind": "em",
+          "id": "arrest"
+        },
+        {
+          "kind": "em",
+          "id": "pph"
+        }
+      ],
+      "drugs": [],
+      "learn": [
+        "obr4-afe"
+      ]
+    },
+    {
+      "id": "sepsis",
+      "x": true,
+      "icon": "warn",
+      "title": "Maternal sepsis",
+      "line": "One-hour bundle: cultures, lactate, antibiotics, fluids",
+      "recognise": "Suspect sepsis in a pregnant or postpartum woman with a suspected infection and unexplained organ dysfunction, even without fever.",
+      "recogniseRefs": [
+        "smfm-sepsis-2023"
+      ],
+      "steps": [
+        {
+          "t": "Take cultures, including blood cultures, before antibiotics, without delaying them. Measure lactate.",
+          "refs": [
+            "smfm-sepsis-2023"
+          ]
+        },
+        {
+          "t": "Give empiric broad-spectrum antibiotics within 1 hour of recognising sepsis or septic shock.",
+          "refs": [
+            "smfm-sepsis-2023"
+          ]
+        },
+        {
+          "t": "If hypotensive or with signs of hypoperfusion, give 1 to 2 L of balanced crystalloid in the first 3 hours. Do not use starches or gelatin.",
+          "refs": [
+            "smfm-sepsis-2023"
+          ]
+        },
+        {
+          "t": "Norepinephrine is the first-line vasopressor. Add IV corticosteroids if vasopressors are still needed.",
+          "refs": [
+            "smfm-sepsis-2023"
+          ]
+        },
+        {
+          "t": "Find and control the focus of infection. If it is in the uterus, deliver or evacuate the uterus promptly, at any gestation.",
+          "refs": [
+            "smfm-sepsis-2023"
+          ]
+        },
+        {
+          "t": "In septic shock give pharmacological VTE prophylaxis. Start insulin if blood glucose is above 180 mg/dL.",
+          "refs": [
+            "smfm-sepsis-2023"
+          ]
+        }
+      ],
+      "tool": "meows",
+      "drugs": [],
+      "related": [
+        {
+          "kind": "em",
+          "id": "arrest"
+        }
+      ],
+      "learn": [
+        "obr4-maternal-sepsis"
+      ]
+    },
+    {
+      "id": "abruption",
+      "x": true,
+      "icon": "droplet",
+      "title": "Antepartum haemorrhage and abruption",
+      "line": "Bleeding from 24 weeks: grade, resuscitate, deliver",
+      "recognise": "Antepartum haemorrhage is bleeding from the genital tract from 24+0 weeks. Spotting; minor under 50 mL that has settled; major 50 to 1000 mL without shock; massive over 1000 mL or with signs of shock. Abruption often comes with pain and a tense, tender uterus, and the visible loss can underestimate the real loss.",
+      "recogniseRefs": [
+        "ggc-aph"
+      ],
+      "steps": [
+        {
+          "t": "Call for help. ABC, left lateral tilt and high-flow oxygen.",
+          "refs": [
+            "ggc-aph"
+          ]
+        },
+        {
+          "t": "Two 16 gauge lines. Full blood count, clotting with fibrinogen, Kleihauer, urea and electrolytes, and crossmatch. Crystalloid up to 2 L while blood is coming. Urinary catheter.",
+          "refs": [
+            "ggc-aph"
+          ]
+        },
+        {
+          "t": "Do not examine the vagina until the placental site is known.",
+          "refs": [
+            "ggc-aph"
+          ]
+        },
+        {
+          "t": "Assess the fetus with CTG or ultrasound. Deliver if the mother or fetus is compromised.",
+          "refs": [
+            "ggc-aph"
+          ]
+        },
+        {
+          "t": "Below 30+0 weeks give magnesium sulfate for neuroprotection, without delaying delivery. Consider corticosteroids.",
+          "refs": [
+            "ggc-aph"
+          ]
+        },
+        {
+          "t": "Expect PPH and disseminated clotting. Kleihauer and anti-D for RhD-negative women.",
+          "refs": [
+            "ggc-aph"
+          ]
+        }
+      ],
+      "tool": "mgso4",
+      "drugs": [],
+      "related": [
+        {
+          "kind": "em",
+          "id": "pph"
+        },
+        {
+          "kind": "em",
+          "id": "fetal"
+        }
+      ],
+      "learn": [
+        "ob6-abruption",
+        "ob6-aph-approach"
+      ]
+    },
+    {
+      "id": "praevia",
+      "x": true,
+      "icon": "droplet",
+      "title": "Bleeding with placenta praevia",
+      "line": "No vaginal examination, resuscitate, plan birth",
+      "recognise": "Placenta praevia lies directly over the internal os; a low-lying placenta has its edge within 20 mm of the os after 16 weeks. Bleeding is often painless and can be heavy.",
+      "recogniseRefs": [
+        "rcog-gtg27a"
+      ],
+      "steps": [
+        {
+          "t": "No vaginal examination until praevia is excluded. Transvaginal ultrasound is safe and more accurate.",
+          "refs": [
+            "ggc-aph",
+            "rcog-gtg27a"
+          ]
+        },
+        {
+          "t": "Resuscitate as for any antepartum haemorrhage: two 16 gauge lines, bloods and crossmatch, fetal assessment.",
+          "refs": [
+            "ggc-aph"
+          ]
+        },
+        {
+          "t": "Deliver by caesarean if the mother or fetus is compromised. Involve the blood bank early.",
+          "refs": [
+            "ggc-aph",
+            "rcog-gtg27a"
+          ]
+        },
+        {
+          "t": "Give a single course of antenatal corticosteroids between 34+0 and 36+0 weeks when birth is planned then.",
+          "refs": [
+            "rcog-gtg27a"
+          ]
+        },
+        {
+          "t": "Do not send home while bleeding is more than spotting or while praevia has not been excluded.",
+          "refs": [
+            "ggc-aph"
+          ]
+        }
+      ],
+      "related": [
+        {
+          "kind": "ref",
+          "id": "praevia-plan"
+        }
+      ],
+      "drugs": [],
+      "learn": [
+        "ob6-placenta-previa",
+        "ob6-aph-approach"
+      ]
+    },
+    {
+      "id": "fetal",
+      "x": true,
+      "icon": "heart",
+      "title": "Fetal bradycardia in labour",
+      "line": "Intrauterine resuscitation, the 9 minute rule",
+      "recognise": "An acute bradycardia, or a single prolonged deceleration lasting 3 minutes or more, needs urgent obstetric review.",
+      "recogniseRefs": [
+        "nice-ng229"
+      ],
+      "steps": [
+        {
+          "t": "Look for an acute event: cord prolapse, abruption or uterine rupture. If you find one, expedite birth.",
+          "refs": [
+            "nice-ng229"
+          ]
+        },
+        {
+          "t": "Conservative measures: move her off her back or change position, reduce or stop oxytocin, and consider a tocolytic.",
+          "refs": [
+            "nice-ng229"
+          ]
+        },
+        {
+          "t": "No IV fluids for fetal heart rate changes unless she is hypotensive or septic. For hypotension after an epidural: IV fluids, left lateral position, and call the anaesthetist.",
+          "refs": [
+            "nice-ng229"
+          ]
+        },
+        {
+          "t": "Do not give facial oxygen for fetal heart rate changes: it may harm the baby. Give it only for maternal hypoxia.",
+          "refs": [
+            "nice-ng229"
+          ]
+        },
+        {
+          "t": "Prepare for urgent birth with neonatal support. Expedite birth if the bradycardia lasts 9 minutes, or sooner with other risk factors. If it recovers within 9 minutes, reassess.",
+          "refs": [
+            "nice-ng229"
+          ]
+        }
+      ],
+      "drugs": [
+        {
+          "name": "Terbutaline (tocolytic)",
+          "dose": "0.25 mg subcutaneously, the dose NICE suggests for a tocolytic",
+          "refs": [
+            "nice-ng229"
+          ]
+        }
+      ],
+      "related": [
+        {
+          "kind": "em",
+          "id": "cord"
+        },
+        {
+          "kind": "em",
+          "id": "rupture"
+        },
+        {
+          "kind": "calc",
+          "id": "ctg",
+          "title": "CTG classification"
+        }
+      ],
+      "learn": [
+        "ob12-ctg-decels",
+        "ob12-ctg-read"
+      ]
+    },
+    {
+      "id": "neonate",
+      "x": true,
+      "icon": "baby",
+      "title": "Newborn resuscitation",
+      "line": "Golden minute, ventilation, compressions, epinephrine",
+      "recognise": "A baby who is not breathing or crying, has poor tone, or has a heart rate below 100/min after the initial steps needs help to breathe.",
+      "recogniseRefs": [
+        "aha-nrp-2025"
+      ],
+      "steps": [
+        {
+          "t": "Warm, dry and stimulate. Babies who are breathing well: skin-to-skin and defer cord clamping for at least 60 seconds.",
+          "refs": [
+            "aha-nrp-2025"
+          ]
+        },
+        {
+          "t": "Start ventilation within 60 seconds of birth if apnoeic, gasping or with a heart rate below 100/min despite the initial steps.",
+          "refs": [
+            "aha-nrp-2025"
+          ]
+        },
+        {
+          "t": "Starting oxygen: 21% at 35 weeks or more, 21 to 30% at 32 to 34+6 weeks, 30 to 100% below 32 weeks.",
+          "refs": [
+            "aha-nrp-2025"
+          ]
+        },
+        {
+          "t": "Chest compressions if the heart rate stays below 60/min despite 30 seconds of ventilation: 3 compressions to 1 breath.",
+          "refs": [
+            "aha-nrp-2025"
+          ]
+        },
+        {
+          "t": "Keep the temperature between 36.5 and 37.5 C from birth to admission.",
+          "refs": [
+            "aha-nrp-2025"
+          ]
+        },
+        {
+          "t": "If no heart rate is detected at 20 minutes after every step has been done well, discuss redirecting care with the team and family.",
+          "refs": [
+            "aha-nrp-2025"
+          ]
+        }
+      ],
+      "drugs": [
+        {
+          "name": "Epinephrine (adrenaline), IV or IO",
+          "dose": "0.01 to 0.03 mg/kg",
+          "refs": [
+            "aha-nrp-2025"
+          ]
+        },
+        {
+          "name": "Epinephrine (adrenaline), endotracheal",
+          "dose": "0.05 to 0.1 mg/kg, only while vascular access is obtained",
+          "refs": [
+            "aha-nrp-2025"
+          ]
+        }
+      ],
+      "related": [
+        {
+          "kind": "proto",
+          "id": "neonatal-resuscitation",
+          "title": "Neonatal resuscitation protocol"
+        },
+        {
+          "kind": "neo",
+          "id": "",
+          "title": "Neonatal tools"
+        }
+      ],
+      "learn": [
+        "ob3-newborn-first-minutes"
+      ]
+    }
+  ],
+  "quick": [
+    {
+      "id": "anc",
+      "group": "Pregnancy",
+      "title": "Antenatal contacts (WHO)",
+      "rows": [
+        [
+          "Contacts",
+          "At least 8"
+        ],
+        [
+          "First",
+          "In the first 12 weeks"
+        ],
+        [
+          "Then at",
+          "20, 26, 30, 34, 36, 38 and 40 weeks"
+        ],
+        [
+          "Ultrasound",
+          "One scan before 24 weeks"
+        ]
+      ],
+      "refs": [
+        "who-anc-2016"
+      ],
+      "learn": [
+        "ob2-schedule-pmsma",
+        "ob2-investigations-scans"
+      ]
+    },
+    {
+      "id": "gdm",
+      "group": "Pregnancy",
+      "title": "Gestational diabetes (India)",
+      "rows": [
+        [
+          "Test",
+          "75 g glucose by mouth whatever the time of the last meal; plasma glucose at 2 hours"
+        ],
+        [
+          "GDM",
+          "2-hour value 140 mg/dL or more"
+        ],
+        [
+          "When",
+          "First antenatal contact; repeat at 24 to 28 weeks if negative"
+        ],
+        [
+          "Start",
+          "Diet (MNT) and exercise for 2 weeks"
+        ],
+        [
+          "Add medicine",
+          "If the 2-hour post-meal value stays 120 mg/dL or more; metformin can start from 20 weeks"
+        ],
+        [
+          "Targets (ADA)",
+          "Fasting below 95; 1 hour below 140 or 2 hours below 120 mg/dL"
+        ],
+        [
+          "HbA1c (ADA)",
+          "Below 6% ideally; below 7% if needed to avoid hypoglycaemia"
+        ]
+      ],
+      "refs": [
+        "mohfw-gdm-2018",
+        "ada-2026-s15"
+      ],
+      "tool": "dipsi",
+      "learn": [
+        "ob7-gdm"
+      ]
+    },
+    {
+      "id": "htn",
+      "group": "Pregnancy",
+      "title": "Hypertension in pregnancy (NICE)",
+      "rows": [
+        [
+          "Hypertension",
+          "140/90 mmHg or more"
+        ],
+        [
+          "Severe",
+          "Above 160 systolic or above 110 diastolic"
+        ],
+        [
+          "Pre-eclampsia",
+          "New hypertension after 20 weeks with, for example, significant proteinuria"
+        ],
+        [
+          "Proteinuria",
+          "uPCR 30 mg/mmol or more, or uACR 8 mg/mmol or more"
+        ],
+        [
+          "BP target",
+          "135/85 mmHg"
+        ],
+        [
+          "Drugs",
+          "Labetalol first; nifedipine if unsuitable; methyldopa if both unsuitable"
+        ]
+      ],
+      "refs": [
+        "nice-ng133"
+      ],
+      "learn": [
+        "ob5-classification",
+        "ob5-bp-control"
+      ]
+    },
+    {
+      "id": "sevhtn",
+      "group": "Pregnancy",
+      "title": "Severe BP in pregnancy: the first hour (ACOG)",
+      "rows": [
+        [
+          "Treat when",
+          "160 systolic or 110 diastolic or more, confirmed and lasting 15 minutes; start within 30 to 60 minutes"
+        ],
+        [
+          "Labetalol IV",
+          "20 mg over 2 minutes; BP at 10 minutes. Still severe: 40 mg, then 80 mg, each 10 minutes later. Then change to hydralazine"
+        ],
+        [
+          "Avoid labetalol",
+          "Asthma, heart failure, or a maternal pulse under 60"
+        ],
+        [
+          "Hydralazine IV",
+          "5 to 10 mg over 2 minutes; BP at 20 minutes. Still severe: 10 mg. Then change drug"
+        ],
+        [
+          "Nifedipine immediate-release",
+          "10 mg by mouth, swallowed, never sublingual; BP at 20 minutes. Still severe: 20 mg, then 20 mg again 20 minutes later. Then change drug"
+        ],
+        [
+          "Goal",
+          "Systolic 140 to 150 and diastolic 90 to 100"
+        ],
+        [
+          "Magnesium",
+          "Give magnesium sulphate alongside when pre-eclampsia has severe features"
+        ],
+        [
+          "Not controlled after a full sequence",
+          "Urgent help from an anaesthetist, maternal-fetal medicine or critical care"
+        ]
+      ],
+      "refs": [
+        "acog-co767"
+      ],
+      "note": {
+        "title": "Indian guideline note (FOGSI 2026)",
+        "rows": [
+          [
+            "Labetalol",
+            "20 mg slow IV, then double every 20 to 30 minutes up to 80 mg a dose; total no more than 300 mg. Or an infusion of 1 to 2 mg a minute"
+          ],
+          [
+            "Nifedipine",
+            "10 to 30 mg by mouth, never sublingual; repeat in 30 to 45 minutes; total no more than 120 mg"
+          ],
+          [
+            "Hydralazine",
+            "5 mg IV or IM, then 5 to 10 mg every 20 to 40 minutes; change drug after 20 mg IV or 30 mg IM"
+          ],
+          [
+            "Target",
+            "140/90 or lower, lowered slowly"
+          ]
+        ],
+        "refs": [
+          "fogsi-hdp-2026"
+        ]
+      },
+      "links": [
+        {
+          "kind": "em",
+          "id": "eclampsia"
+        },
+        {
+          "kind": "tool",
+          "id": "mgso4"
+        }
+      ],
+      "learn": [
+        "ob5-bp-control"
+      ],
+      "y": true
+    },
+    {
+      "id": "labs",
+      "group": "Pregnancy",
+      "title": "Lab values in pregnancy",
+      "rows": [
+        [
+          "Platelets, reference (x10^9/L)",
+          "Trimester 1: 174 to 391; 2: 155 to 409; 3: 146 to 429"
+        ],
+        [
+          "Creatinine, reference (mg/dL)",
+          "Trimester 1: 0.4 to 0.7; 2: 0.4 to 0.8; 3: 0.4 to 0.9"
+        ],
+        [
+          "Act now: platelets",
+          "Below 100 x10^9/L is a severe feature of pre-eclampsia"
+        ],
+        [
+          "Act now: creatinine",
+          "Above 1.1 mg/dL, or double the baseline, is a severe feature"
+        ],
+        [
+          "Act now: liver enzymes",
+          "AST or ALT twice the upper limit of normal or more, with right upper quadrant pain or other signs"
+        ],
+        [
+          "TSH and free T4",
+          "Use the reporting laboratory's own pregnancy range, since it depends on the assay"
+        ]
+      ],
+      "refs": [
+        "abbassi-2009",
+        "fogsi-hdp-2026"
+      ],
+      "y": true
+    },
+    {
+      "id": "aspirin",
+      "group": "Pregnancy",
+      "title": "Aspirin for pre-eclampsia risk",
+      "rows": [
+        [
+          "Dose",
+          "75 to 150 mg once a day from 12 weeks until birth (NICE)"
+        ],
+        [
+          "India (FOGSI 2026)",
+          "75 mg a day at bedtime; 150 mg if positive on combined screening. Start before 16 weeks (up to 20 still helps) and continue to at least 36 weeks"
+        ],
+        [
+          "Give if",
+          "1 high-risk factor, or more than 1 moderate-risk factor"
+        ],
+        [
+          "High risk",
+          "Hypertensive disease in a previous pregnancy, chronic kidney disease, SLE or antiphospholipid syndrome, type 1 or 2 diabetes, chronic hypertension"
+        ],
+        [
+          "Moderate risk",
+          "First pregnancy, age 40 or more, more than 10 years since the last pregnancy, BMI 35 or more at booking, family history of pre-eclampsia, multiple pregnancy"
+        ],
+        [
+          "Diabetes (ADA)",
+          "100 to 150 mg a day from 12 to 16 weeks"
+        ],
+        [
+          "Calcium (FOGSI)",
+          "1 to 1.5 g a day if dietary calcium is low"
+        ]
+      ],
+      "refs": [
+        "nice-ng133",
+        "fogsi-hdp-2026",
+        "ada-2026-s15"
+      ],
+      "learn": [
+        "ob5-pathophysiology"
+      ],
+      "check": {
+        "groups": [
+          {
+            "label": "High risk (1 is enough)",
+            "need": 1,
+            "items": [
+              "Hypertensive disease in a previous pregnancy",
+              "Chronic kidney disease",
+              "Autoimmune disease such as SLE or antiphospholipid syndrome",
+              "Type 1 or type 2 diabetes",
+              "Chronic hypertension"
+            ]
+          },
+          {
+            "label": "Moderate risk (2 or more)",
+            "need": 2,
+            "items": [
+              "First pregnancy",
+              "Age 40 or more",
+              "More than 10 years since the last pregnancy",
+              "BMI 35 or more at the first visit",
+              "Family history of pre-eclampsia",
+              "Multiple pregnancy"
+            ]
+          }
+        ],
+        "yes": "Advise aspirin 75 to 150 mg once a day from 12 weeks until birth.",
+        "no": "These ticks do not meet the NICE criteria for aspirin.",
+        "x": true,
+        "refs": [
+          "nice-ng133"
+        ]
+      }
+    },
+    {
+      "id": "vaccines",
+      "group": "Pregnancy",
+      "title": "Vaccines in pregnancy (CDC)",
+      "rows": [
+        [
+          "Tdap",
+          "Every pregnancy, best at 27 to 36 weeks"
+        ],
+        [
+          "Influenza",
+          "Inactivated vaccine, any time in pregnancy in the flu season"
+        ],
+        [
+          "RSV (Abrysvo)",
+          "One dose at 32+0 to 36+6 weeks, in the RSV season"
+        ],
+        [
+          "Never in pregnancy",
+          "MMR, varicella, live attenuated (nasal) influenza"
+        ]
+      ],
+      "refs": [
+        "cdc-vax-preg"
+      ],
+      "learn": [
+        "ob2-supplements-vaccines"
+      ]
+    },
+    {
+      "id": "ec",
+      "group": "Gynaecology",
+      "title": "Emergency contraception (CDC 2024)",
+      "rows": [
+        [
+          "Copper IUD",
+          "Within 5 days of unprotected sex; the most effective option"
+        ],
+        [
+          "Ulipristal 30 mg",
+          "Single dose, as soon as possible within 5 days; better than levonorgestrel at 3 to 5 days"
+        ],
+        [
+          "Levonorgestrel 1.5 mg",
+          "Single dose, as soon as possible within 5 days"
+        ],
+        [
+          "After ulipristal",
+          "Start or restart hormonal contraception no sooner than 5 days later"
+        ]
+      ],
+      "refs": [
+        "cdc-spr-2024-ec"
+      ],
+      "tool": "mec",
+      "learn": [
+        "gy8-emergency"
+      ]
+    },
+    {
+      "id": "infertility",
+      "group": "Gynaecology",
+      "title": "When and how to start an infertility work-up (ASRM)",
+      "rows": [
+        [
+          "Under 35",
+          "After 12 months of trying"
+        ],
+        [
+          "35 or older",
+          "After 6 months"
+        ],
+        [
+          "Over 40",
+          "Evaluate and treat sooner"
+        ],
+        [
+          "Ovulation",
+          "Confirm ovulatory status"
+        ],
+        [
+          "Tubes",
+          "HSG or contrast sonography (HyCoSy)"
+        ],
+        [
+          "Uterus",
+          "Transvaginal ultrasound, saline sonography, HSG or hysteroscopy"
+        ],
+        [
+          "Ovarian reserve",
+          "AMH, antral follicle count or day 3 FSH with estradiol can guide; never use them to deny treatment"
+        ],
+        [
+          "Partner",
+          "At least one semen analysis at the start"
+        ]
+      ],
+      "refs": [
+        "asrm-2026"
+      ],
+      "learn": [
+        "gy7-when-to-look",
+        "gy7-treatment-ladder"
+      ]
+    },
+    {
+      "id": "preterm",
+      "group": "Pregnancy",
+      "title": "Preterm birth: steroids and magnesium",
+      "drill": "steroids",
+      "rows": [
+        [
+          "Steroids, when (WHO)",
+          "24 to 34 weeks, when gestational age is accurately known, preterm birth is considered imminent, there is no clinical maternal infection, and adequate childbirth and newborn care are available"
+        ],
+        [
+          "Dexamethasone (WHO)",
+          "6 mg IM every 12 hours, 4 doses (24 mg in all)"
+        ],
+        [
+          "Betamethasone (WHO)",
+          "12 mg IM every 24 hours, 2 doses (24 mg in all)"
+        ],
+        [
+          "Repeat course (WHO)",
+          "One repeat course only, if she has not given birth 7 or more days after the first course and birth is again likely within 7 days, still within 24 to 34 weeks"
+        ],
+        [
+          "Steroids not advised (WHO)",
+          "Planned caesarean at 34+0 to 36+6 weeks"
+        ],
+        [
+          "Magnesium for neuroprotection (NICE)",
+          "Offer at 24+0 to 29+6 weeks; consider at 30+0 to 33+6 weeks; discuss at 23+0 to 23+6 weeks. In established preterm labour or a planned preterm birth within 24 hours"
+        ],
+        [
+          "Magnesium dose (NICE)",
+          "4 g IV over 15 minutes, then 1 g an hour until birth or for 24 hours, whichever is sooner"
+        ],
+        [
+          "Monitoring (NICE)",
+          "Pulse, BP, respiratory rate and deep tendon reflexes at least every 4 hours; with oliguria or renal failure, monitor more often and reduce or stop the dose"
+        ]
+      ],
+      "refs": [
+        "who-acs-2022",
+        "nice-ng25"
+      ],
+      "learn": [
+        "ob8-preterm-steroids",
+        "ob8-tocolysis"
+      ]
+    },
+    {
+      "id": "supplements",
+      "group": "Pregnancy",
+      "title": "Supplements and anti-D (FOGSI)",
+      "tool": "antid",
+      "rows": [
+        [
+          "Folic acid",
+          "400 µg a day"
+        ],
+        [
+          "Iron",
+          "100 mg elemental iron a day for at least 180 days, from the second trimester"
+        ],
+        [
+          "Calcium",
+          "1.5 g elemental calcium a day in 3 divided doses with meals, from the first trimester"
+        ],
+        [
+          "Deworming",
+          "Can be considered in the second trimester"
+        ],
+        [
+          "Anti-D, routine",
+          "300 µg at 28 weeks if Rh-negative with no antibodies"
+        ],
+        [
+          "Anti-D dose",
+          "150 µg IM (deltoid) before 20 weeks; 300 µg IM (deltoid) after 20 weeks"
+        ]
+      ],
+      "refs": [
+        "fogsi-anc-2023"
+      ],
+      "learn": [
+        "ob2-supplements-vaccines",
+        "ob9-rh-antid"
+      ]
+    },
+    {
+      "id": "td",
+      "group": "Pregnancy",
+      "title": "Td vaccine in pregnancy (India)",
+      "rows": [
+        [
+          "Td-1",
+          "Early in pregnancy"
+        ],
+        [
+          "Td-2",
+          "4 weeks after Td-1"
+        ],
+        [
+          "Td booster",
+          "One dose if this pregnancy is within 3 years of the last and she had 2 Td doses then"
+        ],
+        [
+          "Dose",
+          "0.5 mL IM, upper arm"
+        ],
+        [
+          "Tdap instead (FOGSI)",
+          "A single dose of Tdap at 27 to 36 weeks in place of 2 doses of Td"
+        ]
+      ],
+      "refs": [
+        "mohfw-td",
+        "fogsi-anc-2023"
+      ],
+      "learn": [
+        "ob2-supplements-vaccines"
+      ]
+    },
+    {
+      "id": "pid",
+      "group": "Gynaecology",
+      "title": "Pelvic inflammatory disease (CDC 2021)",
+      "rows": [
+        [
+          "Treat when",
+          "Pelvic or lower abdominal pain with no other cause found, and cervical motion, uterine or adnexal tenderness on examination"
+        ],
+        [
+          "Outpatient",
+          "Ceftriaxone 500 mg IM once, plus doxycycline 100 mg orally twice daily for 14 days, plus metronidazole 500 mg orally twice daily for 14 days"
+        ],
+        [
+          "Inpatient",
+          "Ceftriaxone 1 g IV every 24 hours, plus doxycycline 100 mg orally or IV every 12 hours, plus metronidazole 500 mg orally or IV every 12 hours"
+        ],
+        [
+          "Switch to oral",
+          "Usually within 24 to 48 hours of clinical improvement; doxycycline and metronidazole complete 14 days in all"
+        ],
+        [
+          "Admit when",
+          "A surgical emergency such as appendicitis cannot be excluded, tubo-ovarian abscess, pregnancy, severe illness, vomiting or temperature over 38.5 °C, cannot take oral treatment, or no response to oral treatment"
+        ],
+        [
+          "Tubo-ovarian abscess",
+          "Observe in hospital for more than 24 hours"
+        ],
+        [
+          "Over 150 kg with gonorrhoea",
+          "Ceftriaxone 1 g"
+        ]
+      ],
+      "refs": [
+        "cdc-sti-2021-pid"
+      ],
+      "learn": [
+        "gy4-pid"
+      ]
+    },
+    {
+      "id": "vaginitis",
+      "group": "Gynaecology",
+      "title": "Vaginal discharge: BV, candida and trichomonas (CDC 2021)",
+      "rows": [
+        [
+          "Bacterial vaginosis",
+          "Metronidazole 500 mg orally twice daily for 7 days, or metronidazole gel 0.75% 5 g vaginally once daily for 5 days, or clindamycin cream 2% 5 g vaginally at bedtime for 7 days"
+        ],
+        [
+          "BV in pregnancy",
+          "Treat if symptomatic, with any recommended regimen; oral clindamycin and clindamycin ovules can also be used. Avoid tinidazole and secnidazole. Do not screen and treat BV without symptoms to prevent preterm birth"
+        ],
+        [
+          "Trichomonas (women)",
+          "Metronidazole 500 mg orally twice daily for 7 days"
+        ],
+        [
+          "Candida, uncomplicated",
+          "Fluconazole 150 mg orally once, or a vaginal azole such as clotrimazole 1% cream 5 g daily for 7 to 14 days"
+        ],
+        [
+          "Candida in pregnancy",
+          "Vaginal azole for 7 days only. Do not use oral fluconazole"
+        ],
+        [
+          "Recurrent candida",
+          "Vaginal azole for 7 to 14 days, or fluconazole on days 1, 4 and 7; then fluconazole 100, 150 or 200 mg weekly for 6 months"
+        ]
+      ],
+      "refs": [
+        "cdc-sti-2021-bv",
+        "cdc-sti-2021-vvc",
+        "cdc-sti-2021-chart"
+      ],
+      "learn": [
+        "gy4-discharge"
+      ]
+    },
+    {
+      "id": "sti",
+      "group": "Gynaecology",
+      "title": "Chlamydia, gonorrhoea and syphilis (CDC 2021)",
+      "rows": [
+        [
+          "Chlamydia",
+          "Doxycycline 100 mg orally twice daily for 7 days"
+        ],
+        [
+          "Chlamydia in pregnancy",
+          "Azithromycin 1 g orally once; alternative amoxicillin 500 mg orally three times daily for 7 days"
+        ],
+        [
+          "Gonorrhoea (under 150 kg), pregnancy too",
+          "Ceftriaxone 500 mg IM once"
+        ],
+        [
+          "Early syphilis (primary, secondary, early latent), pregnancy too",
+          "Benzathine penicillin G 2.4 million units IM once"
+        ],
+        [
+          "Late latent syphilis",
+          "Benzathine penicillin G 2.4 million units IM weekly for 3 doses (7.2 million units in all)"
+        ]
+      ],
+      "refs": [
+        "cdc-sti-2021-chart"
+      ],
+      "learn": [
+        "gy4-cervicitis",
+        "ob7-syphilis"
+      ]
+    },
+    {
+      "id": "asb",
+      "group": "Pregnancy",
+      "title": "Bacteria in the urine without symptoms (IDSA 2019)",
+      "rows": [
+        [
+          "Screen",
+          "Urine culture at one of the first antenatal visits"
+        ],
+        [
+          "Counts as bacteriuria",
+          "At least 10^5 CFU/mL in a voided urine sample, with no urinary symptoms"
+        ],
+        [
+          "Treat",
+          "Yes, in pregnancy (strong recommendation)"
+        ],
+        [
+          "How long",
+          "4 to 7 days of antibiotics rather than a shorter course; use the shortest effective course"
+        ]
+      ],
+      "refs": [
+        "idsa-asb-2019"
+      ],
+      "learn": [
+        "ob7-uti"
+      ]
+    },
+    {
+      "id": "gbs",
+      "group": "Labour and birth",
+      "title": "Group B strep prophylaxis in labour (ACOG 2020)",
+      "rows": [
+        [
+          "Screen",
+          "Vaginal-rectal culture at 36+0 to 37+6 weeks, whatever the planned mode of birth"
+        ],
+        [
+          "Give antibiotics in labour if",
+          "GBS-positive culture this pregnancy, GBS in the urine at any time this pregnancy, or a previous baby with invasive GBS disease"
+        ],
+        [
+          "Also if GBS status unknown and",
+          "Birth before 37+0 weeks, membranes ruptured 18 hours or more, or temperature 38.0 °C or more in labour; or GBS in a previous pregnancy at term"
+        ],
+        [
+          "Not needed",
+          "Caesarean before labour with intact membranes; negative culture at 36+0 weeks or later with no risk factors"
+        ],
+        [
+          "Penicillin G (first choice)",
+          "5 million units IV, then 2.5 to 3.0 million units IV every 4 hours until birth"
+        ],
+        [
+          "Ampicillin",
+          "2 g IV, then 1 g IV every 4 hours until birth"
+        ],
+        [
+          "Penicillin allergy, low risk",
+          "Cefazolin 2 g IV, then 1 g IV every 8 hours until birth"
+        ],
+        [
+          "High-risk allergy, isolate clindamycin-sensitive",
+          "Clindamycin 900 mg IV every 8 hours until birth"
+        ],
+        [
+          "High-risk allergy, resistant or unknown",
+          "Vancomycin 20 mg/kg IV every 8 hours, at most 2 g a dose"
+        ]
+      ],
+      "refs": [
+        "acog-co797",
+        "cdc-gbs"
+      ]
+    },
+    {
+      "id": "vte",
+      "group": "Pregnancy",
+      "title": "Clot risk in pregnancy and after birth (RCOG)",
+      "rows": [
+        [
+          "Previous VTE (not a single event after major surgery)",
+          "4"
+        ],
+        [
+          "Previous VTE after major surgery",
+          "3"
+        ],
+        [
+          "Known high-risk thrombophilia",
+          "3"
+        ],
+        [
+          "Medical comorbidity: cancer, heart failure, active autoimmune or inflammatory disease, nephrotic syndrome, diabetes with nephropathy, sickle cell disease, current IV drug use",
+          "3"
+        ],
+        [
+          "Family history of unprovoked or oestrogen-related VTE in a first-degree relative",
+          "1"
+        ],
+        [
+          "Known low-risk thrombophilia (no VTE)",
+          "1"
+        ],
+        [
+          "Age over 35, parity 3 or more, smoker, gross varicose veins",
+          "1 each"
+        ],
+        [
+          "BMI 30 to 39",
+          "1"
+        ],
+        [
+          "BMI 40 to 49",
+          "2"
+        ],
+        [
+          "BMI 50 or more",
+          "4, and offer LMWH through pregnancy and for 6 weeks after birth"
+        ],
+        [
+          "Pre-eclampsia, assisted reproduction or IVF (antenatal only), multiple pregnancy",
+          "1 each"
+        ],
+        [
+          "Caesarean in labour",
+          "2"
+        ],
+        [
+          "Elective caesarean, mid-cavity or rotational operative birth, labour over 24 hours, PPH over 1 litre or transfusion, preterm birth before 37 weeks, stillbirth",
+          "1 each"
+        ],
+        [
+          "Surgery in pregnancy or the puerperium (not immediate perineal repair)",
+          "4"
+        ],
+        [
+          "Hyperemesis",
+          "3"
+        ],
+        [
+          "OHSS",
+          "4"
+        ],
+        [
+          "Systemic infection needing IV antibiotics or admission",
+          "4"
+        ],
+        [
+          "Immobility or dehydration",
+          "4"
+        ],
+        [
+          "Antenatal score 4 or more",
+          "Consider prophylaxis from the first trimester"
+        ],
+        [
+          "Antenatal score 3",
+          "Consider prophylaxis from 28 weeks"
+        ],
+        [
+          "Postnatal score 2 or more",
+          "Consider prophylaxis for at least 10 days"
+        ],
+        [
+          "Admitted antenatally, or readmitted after birth",
+          "Consider prophylaxis"
+        ],
+        [
+          "Transient risk factor",
+          "Continue LMWH while it lasts and for 7 days after"
+        ],
+        [
+          "Enoxaparin by booking weight",
+          "Under 100 kg: 40 mg daily; 100 to 129 kg: 60 mg; 130 to 169 kg: 80 mg; 170 kg or more: 0.6 mg/kg a day (the higher doses may be split)"
+        ]
+      ],
+      "refs": [
+        "rcog-37a-ps"
+      ]
+    },
+    {
+      "id": "fullpiers",
+      "group": "Pregnancy",
+      "title": "fullPIERS: risk in pre-eclampsia",
+      "rows": [
+        [
+          "Use for",
+          "A woman admitted with pre-eclampsia: the chance of a serious maternal complication within 48 hours"
+        ],
+        [
+          "Inputs",
+          "Gestation, chest pain or breathlessness, SpO2, platelets, creatinine, AST"
+        ],
+        [
+          "Not a delivery rule",
+          "No cut-off tells you to deliver; severe features still decide"
+        ]
+      ],
+      "refs": [
+        "fullpiers-2011"
+      ],
+      "calc": {
+        "kind": "fullpiers",
+        "refs": [
+          "fullpiers-2011"
+        ]
+      },
+      "y": true
+    },
+    {
+      "id": "sflt",
+      "group": "Pregnancy",
+      "title": "sFlt-1/PlGF ratio (Elecsys only)",
+      "rows": [
+        [
+          "Assay",
+          "These cut-offs are for the Roche Elecsys ratio only; another assay needs its own"
+        ],
+        [
+          "20 to 33+6 weeks",
+          "33 or less: pre-eclampsia unlikely. 85 or more: supports the diagnosis"
+        ],
+        [
+          "34 weeks to birth",
+          "33 or less: pre-eclampsia unlikely. 110 or more: supports the diagnosis"
+        ],
+        [
+          "24 to 36+6 weeks, prediction",
+          "38 or less rules out pre-eclampsia for 1 week; over 38 points to pre-eclampsia within 4 weeks"
+        ],
+        [
+          "Never",
+          "Let a reassuring ratio delay treatment or birth when severe features are present"
+        ]
+      ],
+      "refs": [
+        "nice-plgf"
+      ],
+      "calc": {
+        "kind": "sflt",
+        "refs": [
+          "nice-plgf"
+        ]
+      },
+      "y": true
+    },
+    {
+      "id": "fgr",
+      "group": "Pregnancy",
+      "title": "Fetal growth restriction (Delphi consensus, ISUOG)",
+      "rows": [
+        [
+          "Early FGR (before 32 weeks)",
+          "AC or EFW below the 3rd centile, or absent end-diastolic flow in the umbilical artery"
+        ],
+        [
+          "Or early, combined",
+          "AC or EFW below the 10th centile with uterine artery PI above the 95th centile and/or umbilical artery PI above the 95th centile"
+        ],
+        [
+          "Late FGR (32 weeks or later)",
+          "AC or EFW below the 3rd centile"
+        ],
+        [
+          "Or late, 2 of these 3",
+          "AC or EFW below the 10th centile; AC or EFW crossing more than two quartiles; cerebroplacental ratio below the 5th centile or umbilical artery PI above the 95th centile"
+        ],
+        [
+          "Applies to",
+          "Fetuses without congenital anomalies"
+        ]
+      ],
+      "refs": [
+        "delphi-fgr-2016",
+        "isuog-fgr-2020"
+      ],
+      "learn": [
+        "obr1-fgr-definition",
+        "obr1-doppler-surveillance",
+        "obr1-fgr-delivery"
+      ]
+    },
+    {
+      "id": "doppler",
+      "group": "Pregnancy",
+      "title": "Fetal Doppler: how to read it",
+      "rows": [
+        [
+          "Chart",
+          "Use one chart for all three: FMF 2019 (Ciobanu), 20 to 41 weeks, by exact weeks and days. Do not mix charts"
+        ],
+        [
+          "Umbilical artery PI above the 95th centile",
+          "Raised placental resistance; counts toward late FGR"
+        ],
+        [
+          "CPR below the 5th centile",
+          "Redistribution; counts toward late FGR"
+        ],
+        [
+          "Absent or reversed end-diastolic flow",
+          "Severe finding whatever the centile; defines early FGR on its own"
+        ],
+        [
+          "Report",
+          "Write the gestation, the value, its centile and the chart's name"
+        ]
+      ],
+      "refs": [
+        "ciobanu-2019",
+        "delphi-fgr-2016"
+      ],
+      "links": [
+        {
+          "kind": "ref",
+          "id": "fgr"
+        }
+      ],
+      "y": true
+    },
+    {
+      "id": "bpp-act",
+      "group": "Pregnancy",
+      "title": "Biophysical profile: what to do",
+      "rows": [
+        [
+          "8 or 10",
+          "Reassuring"
+        ],
+        [
+          "6",
+          "Equivocal: at 37 weeks or more, strongly consider birth; under 37 weeks, repeat within 24 hours"
+        ],
+        [
+          "4",
+          "Birth recommended at 32 weeks or more; under 32 weeks, individualise with extended monitoring"
+        ],
+        [
+          "2 or 0",
+          "Usually birth"
+        ],
+        [
+          "Low fluid, any score",
+          "Evaluate further, including for ruptured membranes; it stays a finding even when the total looks reassuring"
+        ],
+        [
+          "Fluid measure",
+          "Single deepest pocket: normal is over 2 cm"
+        ],
+        [
+          "Persistent low fluid, membranes intact",
+          "Birth at 36 weeks or more; earlier, weigh the risk of deterioration against prematurity"
+        ]
+      ],
+      "refs": [
+        "acog-pb229"
+      ],
+      "links": [
+        {
+          "kind": "calc",
+          "id": "bpp",
+          "title": "Biophysical profile"
+        },
+        {
+          "kind": "calc",
+          "id": "afi",
+          "title": "Amniotic fluid index"
+        }
+      ],
+      "y": true
+    },
+    {
+      "id": "ivf-dating",
+      "group": "Pregnancy",
+      "title": "Due date after IVF (ACOG)",
+      "rows": [
+        [
+          "Day-5 embryo",
+          "Due date is 261 days after the transfer"
+        ],
+        [
+          "Day-3 embryo",
+          "Due date is 263 days after the transfer"
+        ],
+        [
+          "Which date wins",
+          "After assisted reproduction the transfer date sets the due date; do not re-date by LMP or a later scan"
+        ]
+      ],
+      "refs": [
+        "acog-co700"
+      ],
+      "calc": {
+        "kind": "ivf",
+        "refs": [
+          "acog-co700"
+        ]
+      },
+      "y": true
+    },
+    {
+      "id": "oxytocin",
+      "group": "Labour and birth",
+      "title": "Oxytocin infusion: low dose",
+      "rows": [
+        [
+          "Start",
+          "1 to 2 mU a minute (ACOG low dose starts at 0.5 to 2; the UK licence at 1 to 4)"
+        ],
+        [
+          "Increase",
+          "By 1 to 2 mU a minute, no more often than every 30 minutes"
+        ],
+        [
+          "Aim",
+          "3 to 4 contractions in 10 minutes"
+        ],
+        [
+          "Too many",
+          "More than 4 in 10 minutes: reduce or stop until there are 4 or fewer"
+        ],
+        [
+          "Stop at once",
+          "If the CTG is pathological"
+        ],
+        [
+          "Maximum",
+          "20 mU a minute (UK licence); higher only with senior review and a written unit protocol"
+        ],
+        [
+          "Standard dilution",
+          "5 IU in 500 mL normal saline is 10 mU per mL, so 1 mU a minute is 6 mL an hour"
+        ],
+        [
+          "Review",
+          "Vaginal examination 4 hours after regular contractions start"
+        ]
+      ],
+      "refs": [
+        "nice-ng235",
+        "acog-pb107",
+        "smpc-oxytocin"
+      ],
+      "calc": {
+        "kind": "oxy",
+        "refs": [
+          "smpc-oxytocin"
+        ]
+      },
+      "links": [
+        {
+          "kind": "calc",
+          "id": "ctg",
+          "title": "CTG classification (FIGO 2015)"
+        }
+      ],
+      "y": true
+    },
+    {
+      "id": "ctg-nice",
+      "group": "Labour and birth",
+      "title": "CTG in labour: NICE features (2025)",
+      "rows": [
+        [
+          "Baseline",
+          "White 110 to 160. Amber 100 to 109, a rise of 20 or more since labour began or since the last hourly review, or not determinable. Red below 100 or above 160"
+        ],
+        [
+          "Variability",
+          "White 5 to 25. Amber under 5 for 30 to 50 minutes, or over 25 for up to 10 minutes. Red under 5 for over 50 minutes, over 25 for over 10 minutes, or sinusoidal"
+        ],
+        [
+          "Decelerations",
+          "White none, early, or variable without concerning features. Amber repetitive variable with concerning features for under 30 minutes, or non-repetitive with concerning features for over 30 minutes. Red repetitive variable with concerning features for over 30 minutes, any late deceleration, or one deceleration of 3 minutes or more"
+        ],
+        [
+          "Concerning features of a variable",
+          "Over 60 seconds, reduced variability within it, slow return to baseline, or loss of shouldering"
+        ],
+        [
+          "Contractions",
+          "White under 5 in 10 minutes. Amber 5 or more in 10 minutes, or one lasting 2 minutes or more"
+        ],
+        [
+          "Overall",
+          "All white: normal. One amber: suspicious. One red, or two or more amber: pathological. Always read with the risk factors"
+        ],
+        [
+          "Pathological",
+          "Urgent obstetric and senior midwife review; exclude cord prolapse, abruption and uterine rupture; conservative measures; expedite birth if it stays pathological"
+        ],
+        [
+          "Bradycardia or a deceleration of 3 minutes or more",
+          "Urgent review, prepare for birth, call the neonatal team; expedite if it lasts 9 minutes, sooner with risk factors"
+        ],
+        [
+          "Conservative measures",
+          "Change position, avoid lying flat; IV fluids only if hypotensive or septic; reduce or stop oxytocin; no maternal oxygen for the trace"
+        ]
+      ],
+      "refs": [
+        "nice-ng229-2025"
+      ],
+      "links": [
+        {
+          "kind": "calc",
+          "id": "ctg",
+          "title": "CTG classification (FIGO 2015)"
+        },
+        {
+          "kind": "em",
+          "id": "fetal"
+        }
+      ],
+      "learn": [
+        "ob12-ctg-read",
+        "ob12-ctg-decels"
+      ],
+      "y": true
+    },
+    {
+      "id": "ctg-acog",
+      "group": "Labour and birth",
+      "title": "CTG in labour: ACOG three categories (2025)",
+      "rows": [
+        [
+          "Category I",
+          "Baseline 110 to 160, moderate variability, no late or variable decelerations; early decelerations and accelerations may or may not be present"
+        ],
+        [
+          "Category III",
+          "Absent variability with recurrent late decelerations, recurrent variable decelerations or bradycardia; or a sinusoidal pattern"
+        ],
+        [
+          "Category II",
+          "Everything that is neither I nor III"
+        ],
+        [
+          "Category III action",
+          "Start intrauterine resuscitation at once; if it does not respond, expedite birth"
+        ],
+        [
+          "Sinusoidal over 30 minutes",
+          "Not expected to respond to resuscitation: move to operative birth promptly"
+        ],
+        [
+          "Oxygen",
+          "Not routinely for category II or III without maternal hypoxia"
+        ],
+        [
+          "Do not mix",
+          "NICE, ACOG and FIGO are separate systems; read a trace in one system at a time"
+        ]
+      ],
+      "refs": [
+        "acog-cpg10"
+      ],
+      "links": [
+        {
+          "kind": "calc",
+          "id": "ctg",
+          "title": "CTG classification (FIGO 2015)"
+        },
+        {
+          "kind": "em",
+          "id": "fetal"
+        }
+      ],
+      "learn": [
+        "ob12-ctg-read"
+      ],
+      "y": true
+    },
+    {
+      "id": "cxscreen",
+      "group": "Gynae oncology",
+      "title": "Cervical screening (WHO 2021)",
+      "x": true,
+      "rows": [
+        [
+          "First choice",
+          "HPV DNA test, in a screen-and-treat or a screen, triage and treat approach"
+        ],
+        [
+          "Start",
+          "Age 30; age 25 for women living with HIV"
+        ],
+        [
+          "Interval, HPV DNA",
+          "Every 5 to 10 years; every 3 to 5 years for women living with HIV"
+        ],
+        [
+          "Where HPV DNA is not yet available",
+          "VIA or cytology every 3 years"
+        ],
+        [
+          "Priority",
+          "Women aged 30 to 49"
+        ],
+        [
+          "After 50",
+          "Stop after two consecutive negative results"
+        ],
+        [
+          "Self-sampling",
+          "The HPV DNA test can use a sample the woman collects herself"
+        ]
+      ],
+      "refs": [
+        "who-cxscreen-2021"
+      ],
+      "learn": [
+        "gy10-who-when",
+        "gy10-three-tests",
+        "gy10-positive-result"
+      ]
+    },
+    {
+      "id": "figo-cervix",
+      "group": "Gynae oncology",
+      "title": "Cervical cancer staging (FIGO 2018)",
+      "rows": [
+        [
+          "IA1",
+          "Microscopic only; stromal invasion 3 mm deep or less"
+        ],
+        [
+          "IA2",
+          "Microscopic only; stromal invasion over 3 mm and up to 5 mm"
+        ],
+        [
+          "IB1",
+          "Invasion over 5 mm deep and 2 cm or less in greatest dimension"
+        ],
+        [
+          "IB2",
+          "Over 2 cm and up to 4 cm"
+        ],
+        [
+          "IB3",
+          "Over 4 cm, still confined to the cervix"
+        ],
+        [
+          "IIA1, IIA2",
+          "Upper two-thirds of the vagina, no parametrial spread; 4 cm or less, or over 4 cm"
+        ],
+        [
+          "IIB",
+          "Parametrial spread, not to the pelvic wall"
+        ],
+        [
+          "IIIA",
+          "Lower third of the vagina, not to the pelvic wall"
+        ],
+        [
+          "IIIB",
+          "Pelvic wall, or hydronephrosis or non-functioning kidney"
+        ],
+        [
+          "IIIC1, IIIC2",
+          "Pelvic lymph nodes only; para-aortic lymph nodes (any tumour size)"
+        ],
+        [
+          "IVA",
+          "Biopsy-proven bladder or rectal mucosa, or spread to adjacent pelvic organs"
+        ],
+        [
+          "IVB",
+          "Distant spread"
+        ]
+      ],
+      "refs": [
+        "figo-cervix-2021"
+      ],
+      "learn": [
+        "gy12-cervix",
+        "gyr5-cervix"
+      ]
+    },
+    {
+      "id": "postnatal",
+      "group": "Labour and birth",
+      "title": "Postnatal care (WHO 2022)",
+      "rows": [
+        [
+          "After a facility birth",
+          "Care in the facility for at least 24 hours"
+        ],
+        [
+          "Postnatal contacts",
+          "At least three more in the first 6 weeks: at 48 to 72 hours, between days 7 and 14, and in week 6; home visits where feasible"
+        ],
+        [
+          "More contacts",
+          "When a risk is found in the mother or the baby"
+        ],
+        [
+          "At each contact",
+          "Screen for postnatal depression and anxiety, counsel on exclusive breastfeeding, and offer contraception"
+        ]
+      ],
+      "refs": [
+        "who-pnc-2022"
+      ],
+      "learn": [
+        "ob4-postnatal-care"
+      ]
+    },
+    {
+      "id": "thyroid",
+      "group": "Pregnancy",
+      "title": "Thyroid in pregnancy (ATA 2017)",
+      "rows": [
+        [
+          "TSH range",
+          "Use a pregnancy-specific range from the local laboratory or population"
+        ],
+        [
+          "No local range",
+          "Use an upper limit of 4.0 mU/L"
+        ],
+        [
+          "Treat with levothyroxine",
+          "TPO antibody positive and TSH above 4.0 mU/L"
+        ],
+        [
+          "May consider treating",
+          "TPO antibody positive and TSH above 2.5 mU/L; or TPO antibody negative and TSH 4.0 to 10.0 mU/L"
+        ],
+        [
+          "Already on levothyroxine",
+          "Raise the dose by about 25 to 30% once pregnancy is confirmed; aim for TSH below 2.5 mU/L; check every 4 weeks in the first half and again near 30 weeks"
+        ]
+      ],
+      "refs": [
+        "ata-2017"
+      ],
+      "learn": [
+        "ob7-thyroid"
+      ]
+    },
+    {
+      "id": "mht",
+      "group": "Gynaecology",
+      "title": "Menopause hormone therapy (IMS, NAMS)",
+      "rows": [
+        [
+          "India (IMS)",
+          "MHT is the most effective treatment for hot flushes; local oestrogen first for genitourinary symptoms"
+        ],
+        [
+          "Early or surgical menopause (IMS)",
+          "Premature ovarian insufficiency: start early and continue to the usual age of menopause. Surgical menopause under 50: consider MHT"
+        ],
+        [
+          "Before starting (IMS)",
+          "Check endometrial thickness by transvaginal scan; add a progestogen when the uterus is present"
+        ],
+        [
+          "Not for (IMS)",
+          "Preventing heart disease or dementia on its own"
+        ],
+        [
+          "Under 60 or within 10 years of menopause (NAMS)",
+          "Benefit outweighs risk for bothersome hot flushes and bone protection, if no contraindication"
+        ],
+        [
+          "Over 60 or more than 10 years after menopause (NAMS)",
+          "Benefit-risk less favourable: higher absolute risk of heart disease, stroke, VTE and dementia"
+        ],
+        [
+          "Risk depends on",
+          "Type, dose, duration, route, timing of starting, and whether a progestogen is used"
+        ],
+        [
+          "Vaginal symptoms only",
+          "Low-dose vaginal oestrogen, or vaginal DHEA or oral ospemifene, if over-the-counter treatments fail"
+        ],
+        [
+          "Longer use",
+          "For a documented reason such as persistent hot flushes, with shared decisions and regular review"
+        ],
+        [
+          "Availability in India",
+          "Testosterone made for women is not available (IMS)"
+        ]
+      ],
+      "refs": [
+        "ims-2020",
+        "nams-2022"
+      ],
+      "learn": [
+        "gy9-hrt-who",
+        "gy9-hrt-regimens"
+      ]
+    },
+    {
+      "id": "figo-endometrium",
+      "group": "Gynae oncology",
+      "title": "FIGO staging: endometrial cancer (2023)",
+      "drill": "endo",
+      "rows": [
+        [
+          "IA1",
+          "Non-aggressive type, limited to a polyp or confined to the endometrium"
+        ],
+        [
+          "IA2",
+          "Non-aggressive, less than half the myometrium, no or focal LVSI"
+        ],
+        [
+          "IA3",
+          "Low-grade endometrioid in the uterus with low-grade endometrioid ovarian involvement at the same time"
+        ],
+        [
+          "IB",
+          "Non-aggressive, half or more of the myometrium, no or focal LVSI"
+        ],
+        [
+          "IC",
+          "Aggressive type (serous, high-grade endometrioid, clear cell, carcinosarcoma, undifferentiated, mixed) without myometrial invasion"
+        ],
+        [
+          "IIA",
+          "Non-aggressive, invades the cervical stroma"
+        ],
+        [
+          "IIB",
+          "Non-aggressive with substantial LVSI"
+        ],
+        [
+          "IIC",
+          "Aggressive type with any myometrial invasion"
+        ],
+        [
+          "IIIA",
+          "Adnexa or uterine serosa"
+        ],
+        [
+          "IIIB",
+          "Vagina, parametria or pelvic peritoneum"
+        ],
+        [
+          "IIIC",
+          "Pelvic or para-aortic lymph nodes (micro or macro metastases)"
+        ],
+        [
+          "IVA",
+          "Bladder or bowel mucosa"
+        ],
+        [
+          "IVB",
+          "Abdominal peritoneum beyond the pelvis"
+        ],
+        [
+          "IVC",
+          "Distant metastasis"
+        ],
+        [
+          "Molecular",
+          "POLEmut, MMRd, NSMP, p53abn, written with m. p53abn in stage I or II becomes IICm; POLEmut in stage I or II becomes IAm"
+        ]
+      ],
+      "refs": [
+        "figo-endo-2023"
+      ],
+      "x": true,
+      "learn": [
+        "gyr5-endometrium"
+      ]
+    },
+    {
+      "id": "figo-ovary",
+      "group": "Gynae oncology",
+      "title": "FIGO staging: ovary, tube and peritoneum (2014)",
+      "rows": [
+        [
+          "IA",
+          "One ovary or tube, capsule intact, no surface tumour, washings negative"
+        ],
+        [
+          "IB",
+          "Both ovaries or tubes, otherwise as IA"
+        ],
+        [
+          "IC1",
+          "Surgical spill"
+        ],
+        [
+          "IC2",
+          "Capsule ruptured before surgery, or tumour on the surface"
+        ],
+        [
+          "IC3",
+          "Malignant cells in ascites or washings"
+        ],
+        [
+          "IIA",
+          "Extension to the uterus or tubes"
+        ],
+        [
+          "IIB",
+          "Other pelvic intraperitoneal tissues"
+        ],
+        [
+          "IIIA1(i)",
+          "Retroperitoneal nodes only, metastasis up to 10 mm"
+        ],
+        [
+          "IIIA1(ii)",
+          "Retroperitoneal nodes only, metastasis over 10 mm"
+        ],
+        [
+          "IIIA2",
+          "Microscopic peritoneal spread beyond the pelvis, with or without nodes"
+        ],
+        [
+          "IIIB",
+          "Visible peritoneal spread beyond the pelvis up to 2 cm"
+        ],
+        [
+          "IIIC",
+          "Peritoneal spread beyond the pelvis over 2 cm, including the liver or spleen capsule"
+        ],
+        [
+          "IVA",
+          "Pleural effusion with positive cytology"
+        ],
+        [
+          "IVB",
+          "Liver or spleen parenchyma, organs outside the abdomen, inguinal nodes and nodes outside the abdominal cavity"
+        ]
+      ],
+      "refs": [
+        "figo-ovary-2014"
+      ],
+      "x": true,
+      "learn": [
+        "gyr5-ovary",
+        "gy12-ovarian"
+      ]
+    },
+    {
+      "id": "figo-vulva",
+      "group": "Gynae oncology",
+      "title": "FIGO staging: vulval cancer (2021)",
+      "rows": [
+        [
+          "IA",
+          "Confined to the vulva, 2 cm or less, stromal invasion 1 mm or less"
+        ],
+        [
+          "IB",
+          "Confined to the vulva, over 2 cm or stromal invasion over 1 mm"
+        ],
+        [
+          "II",
+          "Lower third of the urethra, vagina or anus, nodes negative"
+        ],
+        [
+          "IIIA",
+          "Upper two-thirds of urethra or vagina, bladder or rectal mucosa, or regional nodes 5 mm or less"
+        ],
+        [
+          "IIIB",
+          "Regional node metastases over 5 mm"
+        ],
+        [
+          "IIIC",
+          "Regional nodes with extracapsular spread"
+        ],
+        [
+          "IVA",
+          "Fixed to pelvic bone, or fixed or ulcerated regional nodes"
+        ],
+        [
+          "IVB",
+          "Distant metastases"
+        ],
+        [
+          "Notes",
+          "Regional nodes are inguinal and femoral. Depth is measured from the basement membrane of the deepest adjacent tumour-free rete ridge. Not for melanoma."
+        ]
+      ],
+      "refs": [
+        "figo-vulva-2021"
+      ],
+      "x": true,
+      "learn": [
+        "gy12-staging"
+      ]
+    },
+    {
+      "id": "cancer-referral",
+      "group": "Gynae oncology",
+      "title": "Suspected gynaecological cancer: when to refer",
+      "rows": [
+        [
+          "Bleeding after menopause, age 55 or more",
+          "Refer on the suspected cancer pathway (bleeding more than 12 months after the last period)"
+        ],
+        [
+          "Bleeding after menopause, under 55",
+          "Consider referral on the suspected cancer pathway"
+        ],
+        [
+          "Ascites or pelvic or abdominal mass",
+          "Refer urgently for suspected ovarian cancer (mass not from fibroids)"
+        ],
+        [
+          "Persistent bloating, early fullness, pelvic pain or urinary urgency",
+          "Measure CA125, above all at 50 or more. CA125 35 IU/mL or more: ultrasound of abdomen and pelvis"
+        ],
+        [
+          "Cervix looks abnormal",
+          "Consider referral for suspected cervical cancer"
+        ],
+        [
+          "Unexplained vulval lump, ulcer or bleeding",
+          "Consider referral for suspected vulval cancer"
+        ],
+        [
+          "Unexplained vaginal mass",
+          "Consider referral for suspected vaginal cancer"
+        ]
+      ],
+      "refs": [
+        "nice-ng12"
+      ],
+      "x": true,
+      "learn": [
+        "gyr5-adnexal-triage"
+      ]
+    },
+    {
+      "id": "pmb",
+      "group": "Gynaecology",
+      "title": "Bleeding after the menopause",
+      "drill": "pmb",
+      "rows": [
+        [
+          "First test",
+          "Transvaginal ultrasound or endometrial sampling are both reasonable first steps"
+        ],
+        [
+          "Endometrium 4 mm or less",
+          "Negative predictive value over 99% for endometrial cancer"
+        ],
+        [
+          "Endometrium over 4 mm",
+          "Sample the endometrium"
+        ],
+        [
+          "Bleeding persists or returns",
+          "Hysteroscopy and D and C, even after a thin endometrium or a benign sample"
+        ],
+        [
+          "No bleeding, endometrium over 4 mm found by chance",
+          "Need not trigger evaluation routinely; ultrasound is not a screening test"
+        ],
+        [
+          "Age 55 or more",
+          "Refer on the suspected cancer pathway (NICE NG12)"
+        ]
+      ],
+      "refs": [
+        "acog-co734",
+        "nice-ng12"
+      ],
+      "x": true,
+      "learn": [
+        "gy12-pmb"
+      ]
+    },
+    {
+      "id": "aub",
+      "group": "Gynaecology",
+      "title": "Abnormal uterine bleeding: FIGO workup",
+      "drill": "fibroid",
+      "rows": [
+        [
+          "Normal cycle",
+          "24 to 38 days; up to 8 days of flow; volume is what the woman calls normal"
+        ],
+        [
+          "Regular",
+          "Shortest to longest cycle varies by 9 days or less at 18 to 25 and 42 to 45 years, 7 days or less at 26 to 41"
+        ],
+        [
+          "Causes (PALM-COEIN)",
+          "Polyp, Adenomyosis, Leiomyoma (submucous or other), Malignancy and hyperplasia; Coagulopathy, Ovulatory dysfunction, Endometrial, Iatrogenic, Not otherwise classified"
+        ],
+        [
+          "First",
+          "Pregnancy test. Examine the vulva, vagina, cervix and perineum"
+        ],
+        [
+          "Bleeding disorder",
+          "Screen with the FIGO structured history (about 90% sensitive); if positive, test von Willebrand factor, ristocetin cofactor and aPTT"
+        ],
+        [
+          "Anaemia",
+          "Check haemoglobin and iron stores"
+        ],
+        [
+          "Imaging",
+          "Transvaginal ultrasound first; saline infusion sonography for the cavity; MRI second line, for example for adenomyosis"
+        ],
+        [
+          "Endometrial sampling",
+          "Decide by risk, for example a woman in her late 40s or with risk factors, or when medical treatment has failed"
+        ]
+      ],
+      "refs": [
+        "figo-aub-2023"
+      ],
+      "x": true,
+      "learn": [
+        "gy2-palm-coein",
+        "gy2-aub-care"
+      ]
+    },
+    {
+      "id": "early",
+      "group": "Gynaecology",
+      "title": "Early pregnancy: bleeding and pain",
+      "drill": "pul",
+      "rows": [
+        [
+          "Shocked or unstable",
+          "Send to the emergency department now"
+        ],
+        [
+          "Positive test with pain or tenderness",
+          "Refer to an early pregnancy service the same day"
+        ],
+        [
+          "Bleeding without pain, under 6 weeks",
+          "Expectant care; repeat a urine pregnancy test after 7 to 10 days; return if bleeding continues or pain starts"
+        ],
+        [
+          "CRL under 7 mm, no heartbeat",
+          "Rescan in at least 7 days before diagnosing miscarriage"
+        ],
+        [
+          "Mean sac diameter 25 mm or more, no fetal pole",
+          "Get a second opinion or rescan in at least 7 days"
+        ],
+        [
+          "hCG at 48 hours (pregnancy of unknown location)",
+          "Rise over 63%: transvaginal scan in 7 to 14 days. Fall over 50%: urine test at 14 days. Otherwise: review within 24 hours"
+        ],
+        [
+          "Methotrexate for ectopic",
+          "No significant pain, unruptured, under 35 mm, no heartbeat, hCG under 1500 IU/L, no intrauterine pregnancy, able to return"
+        ],
+        [
+          "Surgery for ectopic",
+          "Significant pain, mass 35 mm or more, fetal heartbeat, or hCG 5000 IU/L or more"
+        ],
+        [
+          "Missed miscarriage, medical",
+          "Mifepristone 200 mg orally, then misoprostol 800 micrograms 48 hours later"
+        ],
+        [
+          "Incomplete miscarriage, medical",
+          "Misoprostol 600 micrograms (800 micrograms is an alternative); no mifepristone"
+        ],
+        [
+          "Anti-D",
+          "250 IU for RhD-negative women having surgical management; not for medical management, threatened, complete miscarriage or unknown location"
+        ]
+      ],
+      "refs": [
+        "nice-ng126"
+      ],
+      "x": true,
+      "learn": [
+        "gyr7-pul-hcg",
+        "gyr7-ectopic",
+        "gyr7-miscarriage"
+      ]
+    },
+    {
+      "id": "abortion",
+      "group": "Abortion care",
+      "title": "Medical abortion regimens (WHO 2022)",
+      "rows": [
+        [
+          "Under 12 weeks",
+          "Mifepristone 200 mg orally, then 1 to 2 days later misoprostol 800 micrograms vaginal, sublingual or buccal (at least 24 hours apart)"
+        ],
+        [
+          "Under 12 weeks, misoprostol alone",
+          "Misoprostol 800 micrograms; repeat doses may be needed"
+        ],
+        [
+          "Under 12 weeks, letrozole",
+          "Letrozole 10 mg orally daily for 3 days, then misoprostol 800 micrograms sublingual on day 4"
+        ],
+        [
+          "12 weeks or more",
+          "Mifepristone 200 mg, then 1 to 2 days later misoprostol 400 micrograms every 3 hours; or misoprostol 400 micrograms every 3 hours alone"
+        ],
+        [
+          "Uterine scar at 12 weeks or more",
+          "Take care with the maximum misoprostol dose"
+        ],
+        [
+          "Incomplete abortion, uterus under 14 weeks",
+          "Misoprostol 600 micrograms orally or 400 micrograms sublingually"
+        ],
+        [
+          "Incomplete abortion, uterus 14 weeks or more",
+          "Misoprostol 400 micrograms every 3 hours"
+        ],
+        [
+          "Fetal death 14 to 28 weeks",
+          "Mifepristone 200 mg, then misoprostol 400 micrograms every 4 to 6 hours; or misoprostol alone"
+        ],
+        [
+          "Anti-D",
+          "Not needed for abortion under 12 weeks"
+        ]
+      ],
+      "refs": [
+        "who-abortion-2022"
+      ],
+      "x": true,
+      "learn": [
+        "gyr8-mtp-practice"
+      ]
+    },
+    {
+      "id": "mtp",
+      "group": "Abortion care",
+      "title": "MTP Act 2021 (India): who may terminate and when",
+      "rows": [
+        [
+          "Up to 20 weeks",
+          "On the opinion, in good faith, of one registered medical practitioner"
+        ],
+        [
+          "20 to 24 weeks",
+          "For the categories of women the rules prescribe, on the opinion of two registered medical practitioners"
+        ],
+        [
+          "Grounds",
+          "Risk to the woman's life or grave injury to physical or mental health, or substantial risk of a serious abnormality in the baby"
+        ],
+        [
+          "Contraceptive failure",
+          "Failure of a method used by any woman or her partner is presumed to be grave injury to mental health"
+        ],
+        [
+          "Beyond 24 weeks",
+          "Only for substantial fetal abnormalities diagnosed by the state Medical Board (gynaecologist, paediatrician, radiologist or sonologist)"
+        ],
+        [
+          "Confidentiality",
+          "Her name and details may be revealed only to a person authorised by law; breach is punishable with up to 1 year in prison, a fine, or both"
+        ]
+      ],
+      "refs": [
+        "mtp-act-2021"
+      ],
+      "x": true,
+      "learn": [
+        "gyr8-mtp-act",
+        "ob10-mtp"
+      ]
+    },
+    {
+      "id": "twins",
+      "group": "Pregnancy",
+      "title": "Twins: chorionicity, scans and birth timing",
+      "drill": "twins",
+      "rows": [
+        [
+          "Chorionicity",
+          "At the first scan from the number of placental masses, the membranes and their thickness, and the lambda or T sign; after 14+0 weeks add discordant sex. If unclear, get a second opinion; if still unclear, manage as monochorionic"
+        ],
+        [
+          "DCDA scans",
+          "First scan at CRL 45 to 84 mm, then 20, 24, 28, 32 and 36 weeks; at least 8 antenatal appointments"
+        ],
+        [
+          "MCDA scans",
+          "First scan at CRL 45 to 84 mm, then every 2 weeks from 16 to 34 weeks; at least 11 appointments"
+        ],
+        [
+          "Twin to twin transfusion",
+          "From 16 weeks measure the deepest vertical pocket in each sac. Difference 4 cm or more: weekly scans with umbilical artery Doppler"
+        ],
+        [
+          "Refer for transfusion syndrome",
+          "One sac under 2 cm with the other over 8 cm before 20+0 weeks, or over 10 cm from 20+0 weeks"
+        ],
+        [
+          "Weight discordance",
+          "(Larger minus smaller) divided by larger, times 100. 20% or more, or a baby below the 10th centile: at least weekly scans with umbilical artery Doppler. 25% or more with a baby below the 10th centile: refer to a tertiary unit"
+        ],
+        [
+          "Birth, uncomplicated",
+          "DCDA at 37 weeks; MCDA at 36 weeks after considering steroids; MCMA between 32+0 and 33+6 weeks"
+        ]
+      ],
+      "refs": [
+        "nice-ng137"
+      ],
+      "x": true,
+      "learn": [
+        "ob9-twins-chorion",
+        "obr2-chorionicity-surveillance"
+      ]
+    },
+    {
+      "id": "praevia-plan",
+      "group": "Pregnancy",
+      "title": "Low-lying placenta and praevia: planning",
+      "rows": [
+        [
+          "Definitions (over 16 weeks)",
+          "Praevia: over the internal os. Low-lying: edge within 20 mm of the os"
+        ],
+        [
+          "Follow-up scan",
+          "Transvaginal scan at 32 weeks; if it persists without symptoms, again at about 36 weeks"
+        ],
+        [
+          "Birth, uncomplicated praevia",
+          "Consider birth between 36 and 37 weeks"
+        ],
+        [
+          "Birth, praevia or low-lying with bleeding or other risk",
+          "Consider late preterm birth, planned around her circumstances"
+        ],
+        [
+          "Suspected accreta",
+          "Planned birth at 35+0 to 36+6 weeks, in a specialist centre"
+        ],
+        [
+          "Corticosteroids",
+          "Single course between 34+0 and 36+0 weeks; earlier in women at higher risk of preterm birth"
+        ],
+        [
+          "Care",
+          "Tailor antenatal care, including admission, to her history, such as earlier bleeding"
+        ]
+      ],
+      "refs": [
+        "rcog-gtg27a"
+      ],
+      "x": true,
+      "learn": [
+        "obr3-pas-diagnosis",
+        "obr3-pas-birth-plan"
+      ]
+    },
+    {
+      "id": "mastitis",
+      "group": "Labour and birth",
+      "title": "Mastitis and breast inflammation",
+      "rows": [
+        [
+          "Feeding",
+          "Keep breastfeeding on demand from the affected side; do not try to empty the breast; pump only what the baby takes"
+        ],
+        [
+          "Comfort",
+          "Ice every hour; gentle lymphatic drainage; avoid deep massage; heat may worsen swelling"
+        ],
+        [
+          "Pain relief",
+          "Ibuprofen 800 mg every 8 hours; paracetamol 1000 mg every 8 hours"
+        ],
+        [
+          "Bacterial mastitis, first line",
+          "Dicloxacillin or flucloxacillin 500 mg four times a day, or cephalexin 500 mg four times a day, for 10 to 14 days"
+        ],
+        [
+          "Penicillin allergy or second line",
+          "Clindamycin 300 mg four times a day, or trimethoprim-sulfamethoxazole DS twice a day"
+        ],
+        [
+          "Ultrasound",
+          "When an abscess is suspected"
+        ],
+        [
+          "Escalate",
+          "Systemic symptoms for over 24 hours, sepsis or cannot take oral treatment: admit. No better after 48 hours: send milk for culture. Recurs in the same place: image it. Suspected inflammatory breast cancer: refer urgently"
+        ]
+      ],
+      "refs": [
+        "abm-36"
+      ],
+      "x": true,
+      "learn": [
+        "ob4-breast-problems"
+      ]
+    },
+    {
+      "id": "ppcontra",
+      "group": "Labour and birth",
+      "title": "Contraception after birth (US MEC 2024)",
+      "rows": [
+        [
+          "Breastfeeding, under 21 days",
+          "Combined pill, patch or ring 4; progestogen-only pill 2; DMPA 2; implant 2"
+        ],
+        [
+          "Breastfeeding, 21 to 29 days",
+          "Combined 3; progestogen-only pill 2; DMPA 2; implant 2"
+        ],
+        [
+          "Breastfeeding, 30 to 42 days",
+          "Combined 3 with other VTE risk factors, 2 without; progestogen-only pill 1; DMPA 2 with VTE risk, 1 without; implant 1"
+        ],
+        [
+          "Breastfeeding, over 42 days",
+          "Combined 2; progestogen-only pill, DMPA and implant 1"
+        ],
+        [
+          "Not breastfeeding, under 21 days",
+          "Combined 4; progestogen-only pill 1; DMPA 2; implant 1"
+        ],
+        [
+          "Not breastfeeding, 21 to 42 days",
+          "Combined 3 with other VTE risk factors, 2 without; progestogen-only pill and implant 1; DMPA 2 with VTE risk, 1 without"
+        ],
+        [
+          "Not breastfeeding, over 42 days",
+          "All of these 1"
+        ],
+        [
+          "Copper or LNG IUD",
+          "Within 10 minutes of the placenta: 2. From 10 minutes to under 4 weeks: 2. From 4 weeks: 1. Postpartum sepsis: 4"
+        ],
+        [
+          "Categories",
+          "1 no restriction; 2 benefits generally outweigh risks; 3 risks usually outweigh benefits; 4 unacceptable risk"
+        ],
+        [
+          "WHO",
+          "WHO MEC 6th edition (November 2025) is the current WHO reference; the categories here are US MEC 2024"
+        ]
+      ],
+      "refs": [
+        "cdc-us-mec-2024-app",
+        "who-mec-2025"
+      ],
+      "x": true,
+      "learn": [
+        "ob4-postpartum-contraception"
+      ]
+    },
+    {
+      "id": "pcos",
+      "group": "Gynaecology",
+      "title": "PCOS: diagnosis and ovulation induction (2023)",
+      "drill": "pcos",
+      "rows": [
+        [
+          "Irregular cycles",
+          "From 3 years after the first period to perimenopause: cycles under 21 or over 35 days, or fewer than 8 a year"
+        ],
+        [
+          "Diagnosis in adults",
+          "Two of: irregular cycles, clinical or biochemical hyperandrogenism, polycystic ovaries on ultrasound or a raised AMH; other causes excluded"
+        ],
+        [
+          "Ultrasound or AMH",
+          "Not needed when irregular cycles and hyperandrogenism are both present. Use either AMH or ultrasound, not both; AMH is not a test on its own"
+        ],
+        [
+          "Polycystic ovary on ultrasound",
+          "20 or more follicles per ovary in at least one ovary"
+        ],
+        [
+          "Hirsutism",
+          "On its own indicates hyperandrogenism"
+        ],
+        [
+          "Cycles and hirsutism",
+          "Combined oral contraceptive pill first; add metformin in adults with BMI 25 or more"
+        ],
+        [
+          "Ovulation induction",
+          "Letrozole first line, ahead of clomiphene. Clomiphene is preferred over metformin alone; clomiphene with metformin over clomiphene alone. Gonadotrophins second line"
+        ]
+      ],
+      "refs": [
+        "pcos-2023"
+      ],
+      "x": true,
+      "learn": [
+        "gy3-diagnose",
+        "gy3-manage"
+      ]
+    },
+    {
+      "id": "semen",
+      "group": "Gynaecology",
+      "title": "Semen analysis: WHO lower reference limits (2021)",
+      "drill": "ovulation",
+      "rows": [
+        [
+          "Volume",
+          "1.4 mL"
+        ],
+        [
+          "Concentration",
+          "16 million per mL"
+        ],
+        [
+          "Total number",
+          "39 million per ejaculate"
+        ],
+        [
+          "Progressive motility",
+          "30%"
+        ],
+        [
+          "Vitality",
+          "54%"
+        ],
+        [
+          "Normal forms",
+          "4%"
+        ],
+        [
+          "pH",
+          "7.2 or more"
+        ],
+        [
+          "Reading it",
+          "These are 5th centiles of fertile men, not cut-offs for fertility: a value below one is a reason to repeat and assess, not a diagnosis"
+        ]
+      ],
+      "refs": [
+        "who-semen-2021"
+      ],
+      "x": true,
+      "learn": [
+        "gy7-semen"
+      ]
+    }
+  ],
+  "calcGroups": [
+    {
+      "title": "Pregnancy",
+      "tools": [
+        "edd",
+        "weightgain",
+        "dipsi",
+        "ganzoni",
+        "antid"
+      ]
+    },
+    {
+      "title": "Labour and birth",
+      "tools": [
+        "bishop",
+        "vbac",
+        "efw",
+        "apgar"
+      ]
+    },
+    {
+      "title": "Acute care",
+      "tools": [
+        "mgso4",
+        "meows"
+      ]
+    },
+    {
+      "title": "Gynaecology",
+      "tools": [
+        "mec",
+        "rmi"
+      ]
+    }
+  ],
+  "explorers": [
+    "palm-coein",
+    "ovarian-triage",
+    "cervical-screening",
+    "popq"
+  ],
+  "dating": {
+    "tool": "edd",
+    "note": "EDD here is LMP plus 280 days, for a regular 28-day cycle. Confirm or correct the dates with an early scan."
+  },
+  "checked": "2026-12-18",
+  "antenatal": {
+    "note": "Visits follow the FOGSI and WHO schedule of 8 contacts plus 41 weeks. NICE offers 10 appointments in a first pregnancy and 7 after.",
+    "noteRefs": [
+      "fogsi-anc-2023",
+      "who-anc-2016",
+      "nice-ng201"
+    ],
+    "visits": [
+      {
+        "id": "v12",
+        "title": "First contact",
+        "when": "As early as possible, ideally by 12 weeks",
+        "from": 0,
+        "to": 97,
+        "items": [
+          {
+            "t": "Book early: by 10+0 weeks (NICE), in the first 12 weeks (WHO, FOGSI).",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "Height, weight and BMI; BP; urine dipstick for protein.",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "Blood group, Rh and antibody screen; haemoglobin; offer HIV, syphilis and hepatitis B tests.",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "TSH, rubella status and urine culture for asymptomatic bacteriuria.",
+            "refs": [
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "GDM test: 75 g glucose by mouth, plasma glucose at 2 hours; 140 mg/dL or more is GDM.",
+            "refs": [
+              "fogsi-anc-2023",
+              "mohfw-gdm-2018"
+            ]
+          },
+          {
+            "t": "Dating scan; combined screening at 11+2 to 14+1 weeks where offered.",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "Pre-eclampsia risk: if high risk, aspirin from 11+0 to 14+6 weeks (FOGSI) or from 12 weeks (NICE).",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng133"
+            ]
+          },
+          {
+            "t": "Folic acid 400 µg a day; calcium 1.5 g a day; Td-1.",
+            "refs": [
+              "fogsi-anc-2023",
+              "mohfw-td"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "kind": "ref",
+            "id": "aspirin"
+          },
+          {
+            "kind": "ref",
+            "id": "gdm"
+          },
+          {
+            "kind": "tool",
+            "id": "dipsi"
+          },
+          {
+            "kind": "ref",
+            "id": "supplements"
+          },
+          {
+            "kind": "ref",
+            "id": "td"
+          }
+        ]
+      },
+      {
+        "id": "v20",
+        "title": "20 weeks",
+        "when": "14 to 20 weeks",
+        "from": 98,
+        "to": 146,
+        "items": [
+          {
+            "t": "BP and urine dipstick for protein.",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "Anomaly scan at 18+0 to 20+6 weeks (NICE); FOGSI allows up to 23+6 weeks.",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "Td-2, 4 weeks after Td-1.",
+            "refs": [
+              "mohfw-td"
+            ]
+          },
+          {
+            "t": "Start iron, 100 mg elemental a day for at least 180 days, in the second trimester.",
+            "refs": [
+              "fogsi-anc-2023"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "kind": "ref",
+            "id": "supplements"
+          },
+          {
+            "kind": "ref",
+            "id": "td"
+          }
+        ]
+      },
+      {
+        "id": "v26",
+        "title": "26 weeks",
+        "when": "21 to 26 weeks",
+        "from": 147,
+        "to": 188,
+        "items": [
+          {
+            "t": "BP and urine dipstick for protein.",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "From 24 weeks: symphysis-fundal height, plotted; ask about fetal movements.",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "Repeat the GDM test at 24 to 28 weeks if the first was negative.",
+            "refs": [
+              "fogsi-anc-2023",
+              "mohfw-gdm-2018"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "kind": "ref",
+            "id": "gdm"
+          },
+          {
+            "kind": "tool",
+            "id": "dipsi"
+          }
+        ]
+      },
+      {
+        "id": "v30",
+        "title": "28 to 30 weeks",
+        "when": "27 to 30 weeks",
+        "from": 189,
+        "to": 216,
+        "items": [
+          {
+            "t": "BP and urine dipstick for protein.",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "Symphysis-fundal height, plotted; ask about fetal movements.",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "At 28 weeks: haemoglobin and antibody screen.",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "Rh-negative with no antibodies: anti-D 300 µg at 28 weeks.",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "If giving Tdap instead of Td: one dose at 27 to 36 weeks.",
+            "refs": [
+              "fogsi-anc-2023",
+              "cdc-vax-preg"
+            ]
+          },
+          {
+            "t": "Advise her not to go to sleep on her back after 28 weeks.",
+            "refs": [
+              "nice-ng201"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "kind": "tool",
+            "id": "antid"
+          },
+          {
+            "kind": "ref",
+            "id": "vaccines"
+          }
+        ]
+      },
+      {
+        "id": "v34",
+        "title": "34 weeks",
+        "when": "31 to 34 weeks",
+        "from": 217,
+        "to": 244,
+        "items": [
+          {
+            "t": "BP and urine dipstick for protein.",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "Symphysis-fundal height, plotted; ask about fetal movements.",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "Reassess her risk of venous thromboembolism.",
+            "refs": [
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "Growth scan in the third trimester where feasible.",
+            "refs": [
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "RSV vaccine (Abrysvo) at 32+0 to 36+6 weeks in the RSV season, where it is used.",
+            "refs": [
+              "cdc-vax-preg"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "kind": "ref",
+            "id": "vaccines"
+          },
+          {
+            "kind": "tool",
+            "id": "efw"
+          }
+        ]
+      },
+      {
+        "id": "v36",
+        "title": "36 weeks",
+        "when": "35 to 36 weeks",
+        "from": 245,
+        "to": 258,
+        "items": [
+          {
+            "t": "BP and urine dipstick for protein.",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "Symphysis-fundal height, plotted; ask about fetal movements.",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "From 36+0 weeks: check for breech presentation by abdominal palpation.",
+            "refs": [
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "Talk through the birth plan, breastfeeding and contraception after birth.",
+            "refs": [
+              "fogsi-anc-2023"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "kind": "drill",
+            "id": "breech"
+          },
+          {
+            "kind": "mec",
+            "id": "pp_bf_lt21"
+          }
+        ]
+      },
+      {
+        "id": "v38",
+        "title": "38 weeks",
+        "when": "37 to 38 weeks",
+        "from": 259,
+        "to": 272,
+        "items": [
+          {
+            "t": "BP and urine dipstick for protein.",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "Symphysis-fundal height, plotted; ask about fetal movements.",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "Check presentation.",
+            "refs": [
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "Discuss the options if the pregnancy goes beyond 41 weeks.",
+            "refs": [
+              "nice-ng201"
+            ]
+          }
+        ],
+        "links": []
+      },
+      {
+        "id": "v40",
+        "title": "40 weeks",
+        "when": "39 to 40 weeks",
+        "from": 273,
+        "to": 286,
+        "items": [
+          {
+            "t": "BP and urine dipstick for protein.",
+            "refs": [
+              "fogsi-anc-2023",
+              "nice-ng201"
+            ]
+          },
+          {
+            "t": "Symphysis-fundal height, plotted; ask about fetal movements.",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "Check presentation.",
+            "refs": [
+              "nice-ng201"
+            ]
+          }
+        ],
+        "links": []
+      },
+      {
+        "id": "v41",
+        "title": "41 weeks",
+        "when": "41 weeks onwards",
+        "from": 287,
+        "to": 308,
+        "items": [
+          {
+            "t": "More frequent monitoring: BP, urine protein, fetal movements, symphysis-fundal height and fetal position.",
+            "refs": [
+              "fogsi-anc-2023"
+            ]
+          },
+          {
+            "t": "Offer induction of labour (NICE). FOGSI: consider induction if she is suitable and the cervix is favourable; refer if needed.",
+            "refs": [
+              "nice-ng201",
+              "fogsi-anc-2023"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "kind": "tool",
+            "id": "bishop"
+          }
+        ]
+      }
+    ],
+    "every": [
+      {
+        "t": "Ask how she is and review her risks; new problems change the plan.",
+        "refs": [
+          "nice-ng201"
+        ]
+      },
+      {
+        "t": "Blood pressure.",
+        "refs": [
+          "fogsi-anc-2023",
+          "nice-ng201"
+        ]
+      },
+      {
+        "t": "Urine dipstick for protein.",
+        "refs": [
+          "fogsi-anc-2023",
+          "nice-ng201"
+        ]
+      },
+      {
+        "t": "Pulse, pallor and oedema.",
+        "refs": [
+          "fogsi-anc-2023"
+        ]
+      },
+      {
+        "t": "Abdominal palpation after 14 weeks.",
+        "refs": [
+          "fogsi-anc-2023"
+        ]
+      },
+      {
+        "t": "After 24 weeks: symphysis-fundal height, plotted, no more often than every 2 weeks.",
+        "refs": [
+          "nice-ng201",
+          "fogsi-anc-2023"
+        ]
+      },
+      {
+        "t": "After 24 weeks: ask about fetal movements and tell her to report reduced movements. Daily formal counting is not recommended.",
+        "refs": [
+          "nice-ng201",
+          "fogsi-anc-2023"
+        ]
+      },
+      {
+        "t": "From 36 weeks: check presentation.",
+        "refs": [
+          "nice-ng201"
+        ]
+      },
+      {
+        "t": "Check she is taking iron, folic acid and calcium.",
+        "refs": [
+          "fogsi-anc-2023"
+        ]
+      }
+    ]
+  },
+  "mecRefs": [
+    "cdc-us-mec-2024"
+  ],
+  "navigator": [
+    {
+      "group": "Pregnancy",
+      "title": "High BP in pregnancy",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "htn"
+        },
+        {
+          "kind": "ref",
+          "id": "aspirin"
+        },
+        {
+          "kind": "em",
+          "id": "eclampsia"
+        },
+        {
+          "kind": "tool",
+          "id": "mgso4"
+        },
+        {
+          "kind": "proto",
+          "id": "pre-eclampsia-eclampsia-india",
+          "title": "Pre-eclampsia and eclampsia protocol (FOGSI)"
+        }
+      ],
+      "ylinks": [
+        {
+          "kind": "ref",
+          "id": "sevhtn"
+        },
+        {
+          "kind": "ref",
+          "id": "fullpiers"
+        },
+        {
+          "kind": "ref",
+          "id": "sflt"
+        },
+        {
+          "kind": "ref",
+          "id": "labs"
+        }
+      ]
+    },
+    {
+      "group": "Pregnancy",
+      "title": "Raised blood sugar in pregnancy",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "gdm"
+        },
+        {
+          "kind": "tool",
+          "id": "dipsi"
+        },
+        {
+          "kind": "proto",
+          "id": "gestational-diabetes",
+          "title": "GDM protocol (DIPSI pathway)"
+        }
+      ]
+    },
+    {
+      "group": "Pregnancy",
+      "title": "Threatened preterm birth",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "preterm"
+        },
+        {
+          "kind": "drill",
+          "id": "steroids"
+        },
+        {
+          "kind": "drill",
+          "id": "cerclage"
+        },
+        {
+          "kind": "proto",
+          "id": "preterm-labour",
+          "title": "Preterm labour and PPROM protocol"
+        },
+        {
+          "kind": "ref",
+          "id": "gbs"
+        }
+      ]
+    },
+    {
+      "group": "Pregnancy",
+      "title": "Small for dates",
+      "links": [
+        {
+          "kind": "drill",
+          "id": "fgr"
+        },
+        {
+          "kind": "tool",
+          "id": "efw"
+        },
+        {
+          "kind": "ref",
+          "id": "fgr"
+        },
+        {
+          "kind": "calc",
+          "id": "afi",
+          "title": "Amniotic fluid index"
+        },
+        {
+          "kind": "calc",
+          "id": "bpp",
+          "title": "Biophysical profile"
+        }
+      ],
+      "ylinks": [
+        {
+          "kind": "ref",
+          "id": "doppler"
+        },
+        {
+          "kind": "ref",
+          "id": "bpp-act"
+        }
+      ]
+    },
+    {
+      "group": "Pregnancy",
+      "title": "Twins or breech",
+      "links": [
+        {
+          "kind": "drill",
+          "id": "twins"
+        },
+        {
+          "kind": "drill",
+          "id": "breech"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "ref",
+          "id": "twins"
+        }
+      ]
+    },
+    {
+      "group": "Pregnancy",
+      "title": "Heart disease in pregnancy",
+      "links": [
+        {
+          "kind": "drill",
+          "id": "cardiac"
+        }
+      ]
+    },
+    {
+      "group": "Labour and birth",
+      "title": "Labour",
+      "links": [
+        {
+          "kind": "drill",
+          "id": "labour"
+        },
+        {
+          "kind": "tool",
+          "id": "bishop"
+        },
+        {
+          "kind": "tool",
+          "id": "vbac"
+        },
+        {
+          "kind": "tool",
+          "id": "apgar"
+        },
+        {
+          "kind": "kit",
+          "id": "obgyn",
+          "tool": "labour-care",
+          "title": "WHO Labour Care Guide"
+        },
+        {
+          "kind": "calc",
+          "id": "partograph",
+          "title": "Partograph"
+        },
+        {
+          "kind": "calc",
+          "id": "ctg",
+          "title": "CTG classification (FIGO 2015)"
+        },
+        {
+          "kind": "ref",
+          "id": "gbs"
+        }
+      ],
+      "ylinks": [
+        {
+          "kind": "ref",
+          "id": "oxytocin"
+        },
+        {
+          "kind": "ref",
+          "id": "ctg-nice"
+        },
+        {
+          "kind": "ref",
+          "id": "ctg-acog"
+        }
+      ]
+    },
+    {
+      "group": "Labour and birth",
+      "title": "Bleeding after birth",
+      "links": [
+        {
+          "kind": "em",
+          "id": "pph"
+        },
+        {
+          "kind": "drill",
+          "id": "pph"
+        },
+        {
+          "kind": "calc",
+          "id": "shock_index",
+          "title": "Shock index"
+        },
+        {
+          "kind": "proto",
+          "id": "postpartum-haemorrhage-india",
+          "title": "PPH protocol (ICMR)"
+        },
+        {
+          "kind": "drug",
+          "id": "Carboprost",
+          "title": "Carboprost"
+        },
+        {
+          "kind": "drug",
+          "id": "Tranexamic Acid",
+          "title": "Tranexamic acid"
+        }
+      ]
+    },
+    {
+      "group": "Labour and birth",
+      "title": "Collapse",
+      "links": [
+        {
+          "kind": "em",
+          "id": "arrest"
+        },
+        {
+          "kind": "drill",
+          "id": "collapse"
+        },
+        {
+          "kind": "tool",
+          "id": "meows"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "em",
+          "id": "afe"
+        },
+        {
+          "kind": "em",
+          "id": "sepsis"
+        },
+        {
+          "kind": "em",
+          "id": "rupture"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Pain or bleeding in early pregnancy",
+      "links": [
+        {
+          "kind": "drill",
+          "id": "ectopic"
+        },
+        {
+          "kind": "drill",
+          "id": "pul"
+        },
+        {
+          "kind": "path",
+          "id": "ectopic_pregnancy",
+          "title": "Ectopic pregnancy pathway"
+        },
+        {
+          "kind": "path",
+          "id": "miscarriage",
+          "title": "Miscarriage pathway"
+        },
+        {
+          "kind": "proto",
+          "id": "ectopic-pregnancy",
+          "title": "Ectopic pregnancy protocol"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "tree",
+          "id": "early-bleed"
+        },
+        {
+          "kind": "ref",
+          "id": "early"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Heavy or irregular bleeding",
+      "links": [
+        {
+          "kind": "explorer",
+          "id": "palm-coein"
+        },
+        {
+          "kind": "drill",
+          "id": "fibroid"
+        },
+        {
+          "kind": "drill",
+          "id": "pcos"
+        },
+        {
+          "kind": "proto",
+          "id": "heavy-menstrual-bleeding",
+          "title": "Heavy menstrual bleeding protocol"
+        },
+        {
+          "kind": "proto",
+          "id": "polycystic-ovary-syndrome",
+          "title": "PCOS protocol"
+        },
+        {
+          "kind": "calc",
+          "id": "ferriman_gallwey",
+          "title": "Ferriman-Gallwey score"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "tree",
+          "id": "aub-tree"
+        },
+        {
+          "kind": "ref",
+          "id": "aub"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Bleeding after the menopause",
+      "links": [
+        {
+          "kind": "drill",
+          "id": "pmb"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "tree",
+          "id": "pmb-tree"
+        },
+        {
+          "kind": "ref",
+          "id": "pmb"
+        },
+        {
+          "kind": "ref",
+          "id": "cancer-referral"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Pelvic or ovarian mass",
+      "links": [
+        {
+          "kind": "explorer",
+          "id": "ovarian-triage"
+        },
+        {
+          "kind": "tool",
+          "id": "rmi"
+        },
+        {
+          "kind": "calc",
+          "id": "orads",
+          "title": "O-RADS"
+        },
+        {
+          "kind": "calc",
+          "id": "iota_simple_rules",
+          "title": "IOTA simple rules"
+        },
+        {
+          "kind": "path",
+          "id": "ovarian_torsion",
+          "title": "Ovarian torsion pathway"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "ref",
+          "id": "figo-ovary"
+        },
+        {
+          "kind": "ref",
+          "id": "cancer-referral"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Pelvic pain, discharge or fever",
+      "links": [
+        {
+          "kind": "drill",
+          "id": "pid"
+        },
+        {
+          "kind": "drill",
+          "id": "endo"
+        },
+        {
+          "kind": "drill",
+          "id": "ectopic"
+        },
+        {
+          "kind": "ref",
+          "id": "pid"
+        },
+        {
+          "kind": "ref",
+          "id": "vaginitis"
+        },
+        {
+          "kind": "ref",
+          "id": "sti"
+        },
+        {
+          "kind": "path",
+          "id": "pid",
+          "title": "PID pathway"
+        },
+        {
+          "kind": "path",
+          "id": "tubo_ovarian_abscess",
+          "title": "Tubo-ovarian abscess pathway"
+        },
+        {
+          "kind": "path",
+          "id": "vaginitis",
+          "title": "Vaginitis pathway"
+        },
+        {
+          "kind": "proto",
+          "id": "sexually-transmitted-infections",
+          "title": "STI treatment protocol"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "tree",
+          "id": "pelvic-pain"
+        },
+        {
+          "kind": "tree",
+          "id": "discharge"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Trouble conceiving",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "infertility"
+        },
+        {
+          "kind": "drill",
+          "id": "ovulation"
+        },
+        {
+          "kind": "drill",
+          "id": "pcos"
+        },
+        {
+          "kind": "drug",
+          "id": "Letrozole",
+          "title": "Letrozole"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "ref",
+          "id": "pcos"
+        },
+        {
+          "kind": "ref",
+          "id": "semen"
+        }
+      ],
+      "ylinks": [
+        {
+          "kind": "ref",
+          "id": "ivf-dating"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Contraception",
+      "links": [
+        {
+          "kind": "mec",
+          "id": "htn_severe"
+        },
+        {
+          "kind": "tool",
+          "id": "mec"
+        },
+        {
+          "kind": "ref",
+          "id": "ec"
+        },
+        {
+          "kind": "proto",
+          "id": "contraception",
+          "title": "Contraception protocol"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "ref",
+          "id": "ppcontra"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Menopause",
+      "links": [
+        {
+          "kind": "drill",
+          "id": "hrt"
+        },
+        {
+          "kind": "ref",
+          "id": "mht"
+        },
+        {
+          "kind": "proto",
+          "id": "menopause",
+          "title": "Menopause and HRT protocol"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Prolapse",
+      "links": [
+        {
+          "kind": "explorer",
+          "id": "popq"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Cervical screening",
+      "links": [
+        {
+          "kind": "explorer",
+          "id": "cervical-screening"
+        },
+        {
+          "kind": "calc",
+          "id": "bethesda_cervical",
+          "title": "Bethesda system"
+        },
+        {
+          "kind": "ref",
+          "id": "figo-cervix"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "ref",
+          "id": "cxscreen"
+        }
+      ]
+    },
+    {
+      "group": "Pregnancy",
+      "title": "Anaemia in pregnancy",
+      "links": [
+        {
+          "kind": "proto",
+          "id": "anaemia-in-pregnancy",
+          "title": "Anaemia in pregnancy protocol"
+        },
+        {
+          "kind": "tool",
+          "id": "ganzoni"
+        },
+        {
+          "kind": "ref",
+          "id": "supplements"
+        }
+      ]
+    },
+    {
+      "group": "Pregnancy",
+      "title": "Nausea and vomiting",
+      "links": [
+        {
+          "kind": "calc",
+          "id": "puqe_score",
+          "title": "PUQE score"
+        },
+        {
+          "kind": "drug",
+          "id": "Doxylamine",
+          "title": "Doxylamine in pregnancy"
+        },
+        {
+          "kind": "drug",
+          "id": "Ondansetron",
+          "title": "Ondansetron in pregnancy"
+        }
+      ]
+    },
+    {
+      "group": "Pregnancy",
+      "title": "Urine infection",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "asb"
+        },
+        {
+          "kind": "drug",
+          "id": "Nitrofurantoin",
+          "title": "Nitrofurantoin in pregnancy"
+        },
+        {
+          "kind": "drug",
+          "id": "Cefalexin",
+          "title": "Cefalexin in pregnancy"
+        }
+      ]
+    },
+    {
+      "group": "Pregnancy",
+      "title": "Thyroid in pregnancy",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "thyroid"
+        },
+        {
+          "kind": "proto",
+          "id": "hypothyroidism",
+          "title": "Primary hypothyroidism protocol"
+        }
+      ]
+    },
+    {
+      "group": "Pregnancy",
+      "title": "Clot risk",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "vte"
+        },
+        {
+          "kind": "drug",
+          "id": "Enoxaparin",
+          "title": "Enoxaparin in pregnancy"
+        }
+      ]
+    },
+    {
+      "group": "Labour and birth",
+      "title": "After birth",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "postnatal"
+        },
+        {
+          "kind": "calc",
+          "id": "epds",
+          "title": "EPDS for low mood"
+        },
+        {
+          "kind": "ref",
+          "id": "vte"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "ref",
+          "id": "mastitis"
+        },
+        {
+          "kind": "ref",
+          "id": "ppcontra"
+        }
+      ]
+    },
+    {
+      "group": "Labour and birth",
+      "title": "Newborn",
+      "links": [
+        {
+          "kind": "neo",
+          "id": "",
+          "title": "Neonatal tools"
+        },
+        {
+          "kind": "proto",
+          "id": "neonatal-resuscitation",
+          "title": "Neonatal resuscitation at birth"
+        },
+        {
+          "kind": "proto",
+          "id": "neonatal-sepsis",
+          "title": "Neonatal sepsis"
+        },
+        {
+          "kind": "proto",
+          "id": "neonatal-jaundice-india",
+          "title": "Neonatal jaundice (IAP)"
+        },
+        {
+          "kind": "calc",
+          "id": "ballard",
+          "title": "New Ballard score"
+        }
+      ],
+      "xlinks": [
+        {
+          "kind": "em",
+          "id": "neonate"
+        }
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Cervical cancer",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "figo-cervix"
+        }
+      ]
+    },
+    {
+      "group": "Labour and birth",
+      "title": "Bleeding before birth",
+      "links": [
+        {
+          "kind": "em",
+          "id": "abruption"
+        },
+        {
+          "kind": "em",
+          "id": "praevia"
+        },
+        {
+          "kind": "ref",
+          "id": "praevia-plan"
+        },
+        {
+          "kind": "em",
+          "id": "rupture"
+        }
+      ],
+      "x": true
+    },
+    {
+      "group": "Labour and birth",
+      "title": "Fetal heart rate drops in labour",
+      "links": [
+        {
+          "kind": "em",
+          "id": "fetal"
+        },
+        {
+          "kind": "em",
+          "id": "cord"
+        },
+        {
+          "kind": "em",
+          "id": "rupture"
+        },
+        {
+          "kind": "calc",
+          "id": "ctg",
+          "title": "CTG classification"
+        }
+      ],
+      "x": true,
+      "ylinks": [
+        {
+          "kind": "ref",
+          "id": "ctg-nice"
+        },
+        {
+          "kind": "ref",
+          "id": "ctg-acog"
+        }
+      ]
+    },
+    {
+      "group": "Labour and birth",
+      "title": "Fever or suspected infection",
+      "links": [
+        {
+          "kind": "em",
+          "id": "sepsis"
+        },
+        {
+          "kind": "tool",
+          "id": "meows"
+        },
+        {
+          "kind": "path",
+          "id": "chorioamnionitis",
+          "title": "Chorioamnionitis pathway"
+        },
+        {
+          "kind": "path",
+          "id": "postpartum_endometritis",
+          "title": "Postpartum endometritis pathway"
+        }
+      ],
+      "x": true
+    },
+    {
+      "group": "Labour and birth",
+      "title": "Baby not breathing at birth",
+      "links": [
+        {
+          "kind": "em",
+          "id": "neonate"
+        },
+        {
+          "kind": "proto",
+          "id": "neonatal-resuscitation",
+          "title": "Neonatal resuscitation protocol"
+        }
+      ],
+      "x": true
+    },
+    {
+      "group": "Labour and birth",
+      "title": "Breast pain or redness",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "mastitis"
+        }
+      ],
+      "x": true
+    },
+    {
+      "group": "Labour and birth",
+      "title": "Contraception after birth",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "ppcontra"
+        }
+      ],
+      "x": true
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Termination of pregnancy",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "mtp"
+        },
+        {
+          "kind": "ref",
+          "id": "abortion"
+        },
+        {
+          "kind": "path",
+          "id": "septic_abortion",
+          "title": "Septic abortion pathway"
+        }
+      ],
+      "x": true
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Missed or absent periods",
+      "links": [
+        {
+          "kind": "tree",
+          "id": "amenorrhoea"
+        },
+        {
+          "kind": "ref",
+          "id": "pcos"
+        }
+      ],
+      "x": true
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Vaginal discharge",
+      "links": [
+        {
+          "kind": "tree",
+          "id": "discharge"
+        },
+        {
+          "kind": "ref",
+          "id": "vaginitis"
+        },
+        {
+          "kind": "ref",
+          "id": "sti"
+        }
+      ],
+      "x": true
+    },
+    {
+      "group": "Gynaecology",
+      "title": "Staging a gynaecological cancer",
+      "links": [
+        {
+          "kind": "ref",
+          "id": "figo-cervix"
+        },
+        {
+          "kind": "ref",
+          "id": "figo-endometrium"
+        },
+        {
+          "kind": "ref",
+          "id": "figo-ovary"
+        },
+        {
+          "kind": "ref",
+          "id": "figo-vulva"
+        },
+        {
+          "kind": "ref",
+          "id": "cancer-referral"
+        }
+      ],
+      "x": true
+    }
+  ],
+  "apps": [
+    {
+      "kind": "kit",
+      "id": "obgyn",
+      "tool": "labour-care",
+      "title": "WHO Labour Care Guide",
+      "line": "Labour monitoring with alert thresholds, in the O&G kit"
+    },
+    {
+      "kind": "kit",
+      "id": "obgyn",
+      "title": "O&G specialty kit",
+      "line": "Pregnancy dating, labour care, protocols and investigations"
+    },
+    {
+      "kind": "path",
+      "id": "",
+      "title": "O&G infection and emergency pathways",
+      "line": "PID, ectopic, miscarriage, sepsis, torsion and more, step by step"
+    },
+    {
+      "kind": "proto",
+      "id": "",
+      "title": "Clinical protocols",
+      "line": "Antenatal care, pre-eclampsia, PPH, GDM, anaemia and more"
+    },
+    {
+      "kind": "neo",
+      "id": "",
+      "title": "Neonatal tools",
+      "line": "Newborn doses, fluids, growth, jaundice and resuscitation"
+    },
+    {
+      "kind": "drug",
+      "id": "",
+      "title": "Drug database",
+      "line": "Every drug's full page: doses, brands, cautions"
+    }
+  ],
+  "appCalcs": [
+    {
+      "group": "Pregnancy",
+      "ids": [
+        [
+          "ga_crl",
+          "Gestational age from CRL"
+        ],
+        [
+          "iom_weight_gain",
+          "Pregnancy weight-gain target (IOM)"
+        ],
+        [
+          "puqe_score",
+          "PUQE score for nausea and vomiting"
+        ],
+        [
+          "afi",
+          "Amniotic fluid index"
+        ],
+        [
+          "bpp",
+          "Biophysical profile"
+        ]
+      ]
+    },
+    {
+      "group": "Labour and birth",
+      "ids": [
+        [
+          "partograph",
+          "Partograph (WHO labour curve)"
+        ],
+        [
+          "ctg",
+          "CTG classification (FIGO 2015)"
+        ],
+        [
+          "robson",
+          "Robson ten-group classification"
+        ],
+        [
+          "shock_index",
+          "Shock index"
+        ]
+      ]
+    },
+    {
+      "group": "After birth",
+      "ids": [
+        [
+          "epds",
+          "Edinburgh Postnatal Depression Scale (EPDS)"
+        ],
+        [
+          "ballard",
+          "New Ballard score (newborn gestational age)"
+        ]
+      ]
+    },
+    {
+      "group": "Gynaecology",
+      "ids": [
+        [
+          "orads",
+          "O-RADS ovarian categories"
+        ],
+        [
+          "iota_simple_rules",
+          "IOTA simple rules"
+        ],
+        [
+          "bethesda_cervical",
+          "Bethesda system (cervical cytology)"
+        ],
+        [
+          "ferriman_gallwey",
+          "Ferriman-Gallwey hirsutism score"
+        ]
+      ]
+    },
+    {
+      "group": "Infusions and fluids",
+      "ids": [
+        [
+          "iv_drip",
+          "IV drip rate (drops per minute)"
+        ],
+        [
+          "glucose_infusion_rate",
+          "Glucose infusion rate (newborn)"
+        ],
+        [
+          "shock_index",
+          "Shock index"
+        ],
+        [
+          "apgar",
+          "Apgar score"
+        ]
+      ]
+    }
+  ],
+  "drugChips": [
+    "Labetalol",
+    "Nifedipine",
+    "Methyldopa",
+    "Magnesium Sulphate",
+    "Oxytocin",
+    "Misoprostol",
+    "Carboprost",
+    "Tranexamic Acid",
+    "Metformin",
+    "Ondansetron",
+    "Doxylamine",
+    "Paracetamol",
+    "Ibuprofen",
+    "Cefalexin",
+    "Nitrofurantoin",
+    "Metronidazole",
+    "Azithromycin",
+    "Fluconazole",
+    "Enoxaparin",
+    "Aspirin",
+    "Folic Acid",
+    "Iron Sucrose",
+    "Sertraline",
+    "Dydrogesterone",
+    "Progesterone",
+    "Betamethasone",
+    "Methylergometrine",
+    "Ceftriaxone",
+    "Doxycycline",
+    "Cabergoline",
+    "Letrozole"
+  ],
+  "trees": [
+    {
+      "id": "early-bleed",
+      "group": "Pregnancy",
+      "title": "Pain or bleeding in early pregnancy",
+      "refs": [
+        "nice-ng126"
+      ],
+      "start": "a",
+      "nodes": {
+        "a": {
+          "q": "Is she shocked or haemodynamically unstable?",
+          "opts": [
+            [
+              "Yes",
+              "@unstable"
+            ],
+            [
+              "No",
+              "b"
+            ]
+          ]
+        },
+        "b": {
+          "q": "Does she have pain or abdominal tenderness?",
+          "opts": [
+            [
+              "Yes",
+              "@epas"
+            ],
+            [
+              "No",
+              "c"
+            ]
+          ]
+        },
+        "c": {
+          "q": "Is the pregnancy under 6 weeks by dates?",
+          "opts": [
+            [
+              "Yes",
+              "@expect"
+            ],
+            [
+              "No, or not sure",
+              "@epas"
+            ]
+          ]
+        },
+        "@unstable": {
+          "out": "Send to the emergency department now. Treat as a possible ruptured ectopic until proven otherwise.",
+          "refs": [
+            "nice-ng126"
+          ],
+          "links": [
+            {
+              "kind": "path",
+              "id": "ectopic_pregnancy",
+              "title": "Ectopic pregnancy pathway"
+            }
+          ]
+        },
+        "@epas": {
+          "out": "Refer to an early pregnancy service for transvaginal ultrasound, and hCG if the location is unknown.",
+          "refs": [
+            "nice-ng126"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "early"
+            },
+            {
+              "kind": "drill",
+              "id": "pul"
+            }
+          ]
+        },
+        "@expect": {
+          "out": "Expectant care. Repeat a urine pregnancy test after 7 to 10 days, and return if bleeding continues or pain starts.",
+          "refs": [
+            "nice-ng126"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "early"
+            }
+          ]
+        }
+      },
+      "x": true,
+      "learn": [
+        "gyr7-pul-hcg",
+        "ob11-ectopic-dx"
+      ]
+    },
+    {
+      "id": "pelvic-pain",
+      "group": "Gynaecology",
+      "title": "Acute pelvic pain",
+      "refs": [],
+      "start": "a",
+      "nodes": {
+        "a": {
+          "q": "Is the pregnancy test positive?",
+          "opts": [
+            [
+              "Yes",
+              "@preg"
+            ],
+            [
+              "No",
+              "b"
+            ],
+            [
+              "Not done yet",
+              "@test"
+            ]
+          ]
+        },
+        "b": {
+          "q": "Fever, cervical motion tenderness or abnormal discharge?",
+          "opts": [
+            [
+              "Yes",
+              "@pid"
+            ],
+            [
+              "No",
+              "c"
+            ]
+          ]
+        },
+        "c": {
+          "q": "Sudden one-sided pain, with a known or found ovarian cyst or mass?",
+          "opts": [
+            [
+              "Yes",
+              "@torsion"
+            ],
+            [
+              "No",
+              "@other"
+            ]
+          ]
+        },
+        "@test": {
+          "out": "Do a pregnancy test first in any woman who could be pregnant, before you call it PID or a cyst.",
+          "generic": true,
+          "links": [
+            {
+              "kind": "tree",
+              "id": "early-bleed"
+            }
+          ]
+        },
+        "@preg": {
+          "out": "Positive test with pain: exclude ectopic pregnancy.",
+          "refs": [
+            "nice-ng126"
+          ],
+          "links": [
+            {
+              "kind": "tree",
+              "id": "early-bleed"
+            },
+            {
+              "kind": "ref",
+              "id": "early"
+            }
+          ]
+        },
+        "@pid": {
+          "out": "Think of PID. Treat on clinical suspicion and test for sexually transmitted infections.",
+          "refs": [
+            "cdc-sti-2021-pid"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "pid"
+            },
+            {
+              "kind": "path",
+              "id": "pid",
+              "title": "PID pathway"
+            },
+            {
+              "kind": "path",
+              "id": "tubo_ovarian_abscess",
+              "title": "Tubo-ovarian abscess pathway"
+            }
+          ]
+        },
+        "@torsion": {
+          "out": "Suspect ovarian torsion: a surgical emergency. Arrange urgent gynaecology review.",
+          "generic": true,
+          "links": [
+            {
+              "kind": "path",
+              "id": "ovarian_torsion",
+              "title": "Ovarian torsion pathway"
+            },
+            {
+              "kind": "explorer",
+              "id": "ovarian-triage"
+            }
+          ]
+        },
+        "@other": {
+          "out": "Consider other gynaecological and non-gynaecological causes, and reassess if pain worsens.",
+          "generic": true,
+          "links": [
+            {
+              "kind": "explorer",
+              "id": "ovarian-triage"
+            }
+          ]
+        }
+      },
+      "x": true,
+      "learn": [
+        "ob11-ectopic-dx",
+        "gy4-pid"
+      ]
+    },
+    {
+      "id": "discharge",
+      "group": "Gynaecology",
+      "title": "Vaginal discharge",
+      "refs": [
+        "cdc-sti-2021-chart"
+      ],
+      "start": "a",
+      "nodes": {
+        "a": {
+          "q": "Pelvic pain, cervical motion tenderness or fever?",
+          "opts": [
+            [
+              "Yes",
+              "@pid"
+            ],
+            [
+              "No",
+              "b"
+            ]
+          ]
+        },
+        "b": {
+          "q": "What does the discharge look like?",
+          "opts": [
+            [
+              "Thin, grey-white, fishy smell",
+              "@bv"
+            ],
+            [
+              "Thick white with itch or soreness",
+              "@vvc"
+            ],
+            [
+              "Frothy yellow-green, or a new partner",
+              "@sti"
+            ],
+            [
+              "Pus from the cervix",
+              "@sti"
+            ]
+          ]
+        },
+        "@pid": {
+          "out": "Treat as possible PID and test for sexually transmitted infections.",
+          "refs": [
+            "cdc-sti-2021-pid"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "pid"
+            },
+            {
+              "kind": "tree",
+              "id": "pelvic-pain"
+            }
+          ]
+        },
+        "@bv": {
+          "out": "Looks like bacterial vaginosis. Confirm with the Amsel criteria or a Gram stain.",
+          "refs": [
+            "cdc-sti-2021-bv"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "vaginitis"
+            }
+          ]
+        },
+        "@vvc": {
+          "out": "Looks like vulvovaginal candidiasis. Confirm with a wet mount or culture if it keeps coming back.",
+          "refs": [
+            "cdc-sti-2021-vvc"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "vaginitis"
+            }
+          ]
+        },
+        "@sti": {
+          "out": "Test for trichomonas, gonorrhoea and chlamydia, and treat as the STI chart sets out.",
+          "refs": [
+            "cdc-sti-2021-chart"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "sti"
+            },
+            {
+              "kind": "path",
+              "id": "vaginitis",
+              "title": "Vaginitis pathway"
+            }
+          ]
+        }
+      },
+      "x": true,
+      "learn": [
+        "gy4-discharge",
+        "gy4-syndromic"
+      ]
+    },
+    {
+      "id": "aub-tree",
+      "group": "Gynaecology",
+      "title": "Heavy or irregular bleeding",
+      "refs": [
+        "figo-aub-2023"
+      ],
+      "start": "a",
+      "nodes": {
+        "a": {
+          "q": "Could she be pregnant?",
+          "opts": [
+            [
+              "Yes or not sure",
+              "@preg"
+            ],
+            [
+              "No",
+              "b"
+            ]
+          ]
+        },
+        "b": {
+          "q": "Has she had no period for 12 months or more (after the menopause)?",
+          "opts": [
+            [
+              "Yes",
+              "@pmb"
+            ],
+            [
+              "No",
+              "c"
+            ]
+          ]
+        },
+        "c": {
+          "q": "Is she bleeding heavily now with signs of shock?",
+          "opts": [
+            [
+              "Yes",
+              "@acute"
+            ],
+            [
+              "No",
+              "@workup"
+            ]
+          ]
+        },
+        "@preg": {
+          "out": "Do a pregnancy test first.",
+          "refs": [
+            "figo-aub-2023"
+          ],
+          "links": [
+            {
+              "kind": "tree",
+              "id": "early-bleed"
+            }
+          ]
+        },
+        "@pmb": {
+          "out": "This is bleeding after the menopause: follow the postmenopausal bleeding steps.",
+          "refs": [
+            "nice-ng12"
+          ],
+          "links": [
+            {
+              "kind": "tree",
+              "id": "pmb-tree"
+            },
+            {
+              "kind": "ref",
+              "id": "pmb"
+            }
+          ]
+        },
+        "@acute": {
+          "out": "Resuscitate first, then find the cause with the FIGO workup.",
+          "generic": true,
+          "links": [
+            {
+              "kind": "ref",
+              "id": "aub"
+            }
+          ]
+        },
+        "@workup": {
+          "out": "Work through PALM-COEIN: examination, bleeding-disorder screen, haemoglobin and iron, transvaginal ultrasound, and endometrial sampling by risk.",
+          "refs": [
+            "figo-aub-2023"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "aub"
+            },
+            {
+              "kind": "explorer",
+              "id": "palm-coein"
+            },
+            {
+              "kind": "proto",
+              "id": "heavy-menstrual-bleeding",
+              "title": "Heavy menstrual bleeding protocol"
+            }
+          ]
+        }
+      },
+      "x": true,
+      "learn": [
+        "gy2-palm-coein",
+        "gy2-aub-care"
+      ]
+    },
+    {
+      "id": "pmb-tree",
+      "group": "Gynaecology",
+      "title": "Bleeding after the menopause",
+      "refs": [
+        "nice-ng12",
+        "acog-co734"
+      ],
+      "start": "a",
+      "nodes": {
+        "a": {
+          "q": "Is she 55 or older?",
+          "opts": [
+            [
+              "Yes",
+              "@refer"
+            ],
+            [
+              "No",
+              "b"
+            ]
+          ]
+        },
+        "b": {
+          "q": "Transvaginal ultrasound: endometrial thickness?",
+          "opts": [
+            [
+              "4 mm or less",
+              "@thin"
+            ],
+            [
+              "Over 4 mm",
+              "@thick"
+            ],
+            [
+              "Not done yet",
+              "@scan"
+            ]
+          ]
+        },
+        "@refer": {
+          "out": "Refer on the suspected cancer pathway, and arrange ultrasound or endometrial sampling.",
+          "refs": [
+            "nice-ng12",
+            "acog-co734"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "pmb"
+            },
+            {
+              "kind": "drill",
+              "id": "pmb"
+            }
+          ]
+        },
+        "@scan": {
+          "out": "Transvaginal ultrasound or endometrial sampling are both reasonable first steps. Consider referral on the suspected cancer pathway.",
+          "refs": [
+            "acog-co734",
+            "nice-ng12"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "pmb"
+            }
+          ]
+        },
+        "@thin": {
+          "out": "Endometrial cancer is unlikely (negative predictive value over 99%). If bleeding continues or returns, hysteroscopy and D and C.",
+          "refs": [
+            "acog-co734"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "pmb"
+            }
+          ]
+        },
+        "@thick": {
+          "out": "Sample the endometrium. If bleeding continues despite a benign sample, hysteroscopy and D and C.",
+          "refs": [
+            "acog-co734"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "pmb"
+            },
+            {
+              "kind": "drill",
+              "id": "pmb"
+            }
+          ]
+        }
+      },
+      "x": true,
+      "learn": [
+        "gy12-pmb"
+      ]
+    },
+    {
+      "id": "amenorrhoea",
+      "group": "Gynaecology",
+      "title": "Missed or absent periods",
+      "refs": [
+        "pcos-2023"
+      ],
+      "start": "a",
+      "nodes": {
+        "a": {
+          "q": "Is the pregnancy test positive?",
+          "opts": [
+            [
+              "Yes",
+              "@preg"
+            ],
+            [
+              "No",
+              "b"
+            ]
+          ]
+        },
+        "b": {
+          "q": "Has she ever had a period?",
+          "opts": [
+            [
+              "Yes",
+              "c"
+            ],
+            [
+              "No, never",
+              "@primary"
+            ]
+          ]
+        },
+        "c": {
+          "q": "Irregular cycles with acne, hirsutism or raised androgens?",
+          "opts": [
+            [
+              "Yes",
+              "@pcos"
+            ],
+            [
+              "No",
+              "@other"
+            ]
+          ]
+        },
+        "@preg": {
+          "out": "Date the pregnancy and start antenatal care.",
+          "refs": [
+            "who-anc-2016"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "anc"
+            },
+            {
+              "kind": "calc",
+              "id": "ga_crl",
+              "title": "Gestational age from CRL"
+            }
+          ]
+        },
+        "@primary": {
+          "out": "Primary amenorrhoea: arrange specialist assessment.",
+          "generic": true,
+          "links": []
+        },
+        "@pcos": {
+          "out": "Assess for PCOS by the 2023 criteria once other causes are excluded.",
+          "refs": [
+            "pcos-2023"
+          ],
+          "links": [
+            {
+              "kind": "ref",
+              "id": "pcos"
+            },
+            {
+              "kind": "drill",
+              "id": "pcos"
+            },
+            {
+              "kind": "proto",
+              "id": "polycystic-ovary-syndrome",
+              "title": "PCOS protocol"
+            }
+          ]
+        },
+        "@other": {
+          "out": "Look for other causes of secondary amenorrhoea, including thyroid disease, raised prolactin and early menopause, before deciding on treatment.",
+          "generic": true,
+          "links": [
+            {
+              "kind": "ref",
+              "id": "thyroid"
+            },
+            {
+              "kind": "ref",
+              "id": "mht"
+            }
+          ]
+        }
+      },
+      "x": true,
+      "learn": [
+        "gy2-amenorrhoea",
+        "gyr2-primary-amenorrhoea"
+      ]
+    }
+  ],
+  "library": [
+    {
+      "kind": "proto",
+      "id": "routine-antenatal-care",
+      "title": "Routine antenatal care"
+    },
+    {
+      "kind": "proto",
+      "id": "anaemia-in-pregnancy",
+      "title": "Anaemia in pregnancy (Anaemia Mukt Bharat)"
+    },
+    {
+      "kind": "proto",
+      "id": "anaemia-in-pregnancy-international",
+      "title": "Anaemia in pregnancy (BSH, WHO, ACOG)"
+    },
+    {
+      "kind": "proto",
+      "id": "gestational-diabetes",
+      "title": "Gestational diabetes (India DIPSI)"
+    },
+    {
+      "kind": "proto",
+      "id": "gestational-diabetes-international",
+      "title": "Gestational diabetes (ADA, NICE, WHO)"
+    },
+    {
+      "kind": "proto",
+      "id": "pre-eclampsia-eclampsia-india",
+      "title": "Pre-eclampsia and eclampsia (India, FOGSI)"
+    },
+    {
+      "kind": "proto",
+      "id": "pre-eclampsia-eclampsia",
+      "title": "Pre-eclampsia and eclampsia"
+    },
+    {
+      "kind": "proto",
+      "id": "preterm-labour",
+      "title": "Preterm labour and PPROM"
+    },
+    {
+      "kind": "proto",
+      "id": "postpartum-haemorrhage-india",
+      "title": "Postpartum haemorrhage (India, ICMR)"
+    },
+    {
+      "kind": "proto",
+      "id": "postpartum-haemorrhage",
+      "title": "Postpartum haemorrhage"
+    },
+    {
+      "kind": "proto",
+      "id": "ectopic-pregnancy",
+      "title": "Ectopic pregnancy"
+    },
+    {
+      "kind": "proto",
+      "id": "heavy-menstrual-bleeding",
+      "title": "Heavy menstrual bleeding"
+    },
+    {
+      "kind": "proto",
+      "id": "polycystic-ovary-syndrome",
+      "title": "Polycystic ovary syndrome"
+    },
+    {
+      "kind": "proto",
+      "id": "menopause",
+      "title": "Menopause and HRT"
+    },
+    {
+      "kind": "proto",
+      "id": "contraception",
+      "title": "Contraception"
+    },
+    {
+      "kind": "proto",
+      "id": "sexually-transmitted-infections",
+      "title": "Sexually transmitted infections"
+    },
+    {
+      "kind": "proto",
+      "id": "urinary-incontinence-women",
+      "title": "Urinary incontinence in women"
+    },
+    {
+      "kind": "proto",
+      "id": "neonatal-resuscitation",
+      "title": "Neonatal resuscitation"
+    },
+    {
+      "kind": "proto",
+      "id": "neonatal-sepsis",
+      "title": "Neonatal sepsis"
+    },
+    {
+      "kind": "proto",
+      "id": "neonatal-jaundice-india",
+      "title": "Neonatal jaundice (India, IAP)"
+    },
+    {
+      "kind": "path",
+      "id": "pid",
+      "title": "Pelvic inflammatory disease"
+    },
+    {
+      "kind": "path",
+      "id": "tubo_ovarian_abscess",
+      "title": "Tubo-ovarian abscess"
+    },
+    {
+      "kind": "path",
+      "id": "ectopic_pregnancy",
+      "title": "Ectopic pregnancy pathway"
+    },
+    {
+      "kind": "path",
+      "id": "miscarriage",
+      "title": "Miscarriage"
+    },
+    {
+      "kind": "path",
+      "id": "chorioamnionitis",
+      "title": "Chorioamnionitis"
+    },
+    {
+      "kind": "path",
+      "id": "postpartum_endometritis",
+      "title": "Postpartum endometritis"
+    },
+    {
+      "kind": "path",
+      "id": "septic_abortion",
+      "title": "Septic abortion"
+    },
+    {
+      "kind": "path",
+      "id": "ovarian_torsion",
+      "title": "Ovarian torsion"
+    },
+    {
+      "kind": "path",
+      "id": "bartholin_abscess",
+      "title": "Bartholin abscess"
+    },
+    {
+      "kind": "path",
+      "id": "vaginitis",
+      "title": "Vaginitis"
+    }
+  ]
+}

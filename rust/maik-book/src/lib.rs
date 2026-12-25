@@ -221,13 +221,53 @@ impl Book {
     }
 }
 
+/// N books opened at once (separate Knowledge Base sources). Each book is memory-mapped as before.
+pub struct MultiBook { pub books: Vec<Book> }
+impl MultiBook {
+    pub fn open(pairs: &[(String, String)]) -> Result<MultiBook, String> {
+        let mut books = Vec::new();
+        for (mbx, book) in pairs { books.push(Book::open(mbx, book)?); }
+        Ok(MultiBook { books })
+    }
+    /// Query each book, merge by score. Ties keep source order, then in-book order: one source is unchanged.
+    pub fn search(&self, r: &Request) -> Vec<(f64, String)> {
+        let mut all: Vec<(f64, usize, usize, u32)> = Vec::new();
+        for (si, bk) in self.books.iter().enumerate() {
+            for (ri, (s, row)) in bk.search(r).into_iter().enumerate() { all.push((s, si, ri, row)); }
+        }
+        all.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+        all.into_iter().take(r.k).map(|(s, si, _, row)| (s, format!("{si}:{row}"))).collect()
+    }
+    pub fn row(&self, source: usize, row: usize) -> Option<&str> { self.books.get(source).and_then(|b| b.row(row)) }
+}
+pub fn multi_search_json(mb: &MultiBook, req: &str) -> String {
+    match catch_unwind(std::panic::AssertUnwindSafe(|| serde_json::from_str::<Request>(req).map(|r| mb.search(&r)))) {
+        Ok(Ok(hits)) => serde_json::json!({ "hits": hits }).to_string(),
+        Ok(Err(e)) => err(&format!("bad request: {e}")),
+        Err(_) => err("search panicked"),
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn req(qt: Vec<&str>) -> Request { Request { k: 5, k1: 1.5, b: 0.75, qt: qt.iter().map(|s| s.to_string()).collect(), topic_hit: vec![], want_mask: 0, page_cap: 2 } }
+    #[test]
+    fn merge_keeps_single_source_order_and_breaks_ties_by_source() {
+        // Merge logic exercised without files: equal scores keep earlier source first.
+        let mut v: Vec<(f64, usize, usize, u32)> = vec![(10.0, 1, 0, 7), (10.0, 0, 0, 3), (9.0, 0, 0, 1)];
+        v.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap().then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+        assert_eq!(v[0].3, 3); assert_eq!(v[1].3, 7);
+        let _ = req(vec!["fever"]);
+    }
+}
+
 // ---- C ABI for the iOS plugin. Every call returns a heap string the caller frees with mb_free; errors are {"error": ...}. ----
 use std::ffi::{c_char, CStr, CString};
 use std::panic::catch_unwind;
 
 fn cstr(p: *const c_char) -> String { if p.is_null() { String::new() } else { unsafe { CStr::from_ptr(p) }.to_string_lossy().into_owned() } }
 fn out(s: String) -> *mut c_char { CString::new(s).unwrap_or_else(|_| CString::new("{\"error\":\"nul\"}").unwrap()).into_raw() }
-fn err(e: &str) -> String { serde_json::json!({ "error": e }).to_string() }
+pub(crate) fn err(e: &str) -> String { serde_json::json!({ "error": e }).to_string() }
 
 /// Opens the index + book. Returns a handle, or null (error text in *err_out if given, free with mb_free).
 #[no_mangle]
@@ -240,30 +280,46 @@ pub extern "C" fn mb_open(mbx: *const c_char, book: *const c_char, err_out: *mut
     }
 }
 
+/// The JSON answers shared by the C ABI (iOS) and the JNI layer (Android), so both platforms return the same bytes.
+/// {"hits": [[score, row], ...]} or {"error": ...}
+pub fn search_json(bk: &Book, req: &str) -> String {
+    match catch_unwind(std::panic::AssertUnwindSafe(|| serde_json::from_str::<Request>(req).map(|r| bk.search(&r)))) {
+        Ok(Ok(hits)) => serde_json::json!({ "hits": hits }).to_string(),
+        Ok(Err(e)) => err(&format!("bad request: {e}")),
+        Err(_) => err("search panicked"),
+    }
+}
+
+/// ids JSON [1,2,3] -> {"rows": ["<json line>", ...]} or {"error": ...}
+pub fn rows_json(bk: &Book, ids: &str) -> String {
+    match catch_unwind(std::panic::AssertUnwindSafe(|| serde_json::from_str::<Vec<usize>>(ids).map(|v| v.iter().map(|&i| bk.row(i).unwrap_or("")).collect::<Vec<_>>()))) {
+        Ok(Ok(rows)) => serde_json::json!({ "rows": rows }).to_string(),
+        Ok(Err(e)) => err(&format!("bad ids: {e}")),
+        Err(_) => err("rows panicked"),
+    }
+}
+
+/// {"q":[...],"k":40,"scale":...} -> {"hits": [[cosine, row], ...]} or {"error": ...}
+pub fn vec_search_json(bk: &Book, req: &str) -> String {
+    match catch_unwind(std::panic::AssertUnwindSafe(|| serde_json::from_str::<VecRequest>(req).map_err(|e| e.to_string()).and_then(|r| bk.vec_search(&r)))) {
+        Ok(Ok(hits)) => serde_json::json!({ "hits": hits }).to_string(),
+        Ok(Err(e)) => err(&e),
+        Err(_) => err("vector search panicked"),
+    }
+}
+
 /// {"hits": [[score, row], ...]}
 #[no_mangle]
 pub extern "C" fn mb_search(h: *const Book, req: *const c_char) -> *mut c_char {
     if h.is_null() { return out(err("book not open")); }
-    let bk = unsafe { &*h };
-    let q = cstr(req);
-    out(match catch_unwind(|| serde_json::from_str::<Request>(&q).map(|r| bk.search(&r))) {
-        Ok(Ok(hits)) => serde_json::json!({ "hits": hits }).to_string(),
-        Ok(Err(e)) => err(&format!("bad request: {e}")),
-        Err(_) => err("search panicked"),
-    })
+    out(search_json(unsafe { &*h }, &cstr(req)))
 }
 
 /// ids JSON [1,2,3] -> {"rows": ["<json line>", ...]}
 #[no_mangle]
 pub extern "C" fn mb_rows(h: *const Book, ids: *const c_char) -> *mut c_char {
     if h.is_null() { return out(err("book not open")); }
-    let bk = unsafe { &*h };
-    let q = cstr(ids);
-    out(match catch_unwind(|| serde_json::from_str::<Vec<usize>>(&q).map(|v| v.iter().map(|&i| bk.row(i).unwrap_or("")).collect::<Vec<_>>())) {
-        Ok(Ok(rows)) => serde_json::json!({ "rows": rows }).to_string(),
-        Ok(Err(e)) => err(&format!("bad ids: {e}")),
-        Err(_) => err("rows panicked"),
-    })
+    out(rows_json(unsafe { &*h }, &cstr(ids)))
 }
 
 /// Maps the vectors file. Returns null on success, else an error string (free with mb_free).
@@ -283,17 +339,34 @@ pub extern "C" fn mb_open_vec(h: *mut Book, path: *const c_char, dims: u32) -> *
 #[no_mangle]
 pub extern "C" fn mb_vec_search(h: *const Book, req: *const c_char) -> *mut c_char {
     if h.is_null() { return out(err("book not open")); }
-    let bk = unsafe { &*h };
-    let q = cstr(req);
-    out(match catch_unwind(|| serde_json::from_str::<VecRequest>(&q).map_err(|e| e.to_string()).and_then(|r| bk.vec_search(&r))) {
-        Ok(Ok(hits)) => serde_json::json!({ "hits": hits }).to_string(),
-        Ok(Err(e)) => err(&e),
-        Err(_) => err("vector search panicked"),
-    })
+    out(vec_search_json(unsafe { &*h }, &cstr(req)))
 }
+
+/// Opens N books: JSON [["mbx","book"],...] -> MultiBook handle. Native rebuild required (new symbols).
+#[no_mangle]
+pub extern "C" fn mb_multi_open(pairs_json: *const c_char, err_out: *mut *mut c_char) -> *mut MultiBook {
+    let s = cstr(pairs_json);
+    let parsed: Result<Vec<(String, String)>, String> = serde_json::from_str(&s).map_err(|e| e.to_string());
+    match catch_unwind(|| parsed.and_then(|p| MultiBook::open(&p))) {
+        Ok(Ok(mb)) => Box::into_raw(Box::new(mb)),
+        Ok(Err(e)) => { if !err_out.is_null() { unsafe { *err_out = out(e) } } std::ptr::null_mut() }
+        Err(_) => { if !err_out.is_null() { unsafe { *err_out = out("panic opening books".into()) } } std::ptr::null_mut() }
+    }
+}
+#[no_mangle]
+pub extern "C" fn mb_multi_search(h: *const MultiBook, req: *const c_char) -> *mut c_char {
+    if h.is_null() { return out(err("books not open")); }
+    out(multi_search_json(unsafe { &*h }, &cstr(req)))
+}
+#[no_mangle]
+pub extern "C" fn mb_multi_close(h: *mut MultiBook) { if !h.is_null() { unsafe { drop(Box::from_raw(h)) } } }
 
 #[no_mangle]
 pub extern "C" fn mb_free(s: *mut c_char) { if !s.is_null() { unsafe { drop(CString::from_raw(s)) } } }
 
 #[no_mangle]
 pub extern "C" fn mb_close(h: *mut Book) { if !h.is_null() { unsafe { drop(Box::from_raw(h)) } } }
+
+// ---- JNI for the Android plugin (owner 2026-12-13: Android on the same Rust book as iPhone). ----
+#[cfg(feature = "jni")]
+mod android;

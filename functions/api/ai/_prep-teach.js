@@ -24,7 +24,7 @@
  */
 import { checkQuota, usageKv, identify, usageKeyFor, meterEmail, addDailyCostInr, estTokens } from "../../_usage.js";
 import { gateAndCount, buildUsageRecord, recordAiUsage, estCostInr, envModel, MODEL_HARD_DEFAULT, poolKeyFor } from "../../_ai_usage.js";
-import { getCredits, inrToMt, costCapOn } from "../../_credits.js";
+import { getCredits, inrToMt, costCapOn, uidFromWho } from "../../_credits.js";
 import { bump, istDay } from "../../_counters.js";
 import { ownerOK } from "../../_adminauth.js";
 import { cleanText, prepScrub, missingNumbers } from "../../_prep-core.js";
@@ -304,7 +304,7 @@ export async function handlePrepTeach(ctx) {
   let commit = null;
   try {
     const owner = await Promise.resolve(ownerOK(request, env)).catch(() => false);
-    const mq = await gateAndCount(env, store, "prep_tutor", usageKeyFor(who), "unknown", now, meterEmail(who), ctx.waitUntil, owner, true);
+    const mq = await gateAndCount(env, store, "prep_tutor", usageKeyFor(who), "unknown", now, meterEmail(who), ctx.waitUntil, owner, true, uidFromWho(who));
     if (mq && !mq.ok) {
       if (mq.reason === "ai-cost-cap") {
         return quota("ai-cost-cap", "You have used today's free MaiK Tokens. Add MaiK Tokens or go Pro to keep asking MaiK online.",

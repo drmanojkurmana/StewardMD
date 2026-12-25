@@ -1022,7 +1022,7 @@
       "#researchMD .rmd-doc-btn { appearance: none; min-height: 44px; min-width: 44px; padding: 8px 12px; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 8px; background: var(--rmd-panel, #fffdf9); color: var(--rmd-ink, #111c44); font: 600 13px/1.2 var(--rmd-f, system-ui, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 4px; touch-action: manipulation; cursor: pointer; transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease-out; }",
       "#researchMD .rmd-doc-btn:active { transform: scale(0.97); }",
       "#researchMD .rmd-doc-btn[aria-pressed=\"true\"] { background: var(--rmd-acc-soft, #e4e9f8); color: var(--rmd-acc, #1b41bf); border-color: var(--rmd-acc, #1b41bf); }",
-      "#researchMD .rmd-doc-btn-primary { background: var(--rmd-acc, #1b41bf); border-color: transparent; color: #fff; }",
+      "#researchMD .rmd-doc-btn-primary { background: var(--rmd-acc-grad, #1b41bf); border-color: transparent; color: #fff; }",
       "#researchMD .rmd-doc-btn[disabled] { opacity: 0.45; cursor: default; transform: none; }",
       "#researchMD .rmd-doc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0; border-top: 1px solid var(--rmd-line, #e5ddce); border-bottom: 1px solid var(--rmd-line, #e5ddce); background: var(--rmd-panel, #fffdf9); position: sticky; top: 0; z-index: 5; }",
       "#researchMD .rmd-doc-group { display: flex; flex-wrap: wrap; gap: 6px; padding-right: 6px; border-right: 1px solid var(--rmd-line, #e5ddce); }",
@@ -1050,7 +1050,7 @@
       "#researchMD .rmd-doc-sub { min-width: 0; margin: 0 0 12px; }",
       "#researchMD .rmd-doc-h3 { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; justify-content: space-between; margin: 0 0 4px; font: 600 13.5px/1.35 var(--rmd-f, system-ui, sans-serif); color: var(--rmd-mut, #5b607a); }",
       "#researchMD .rmd-doc-body { min-height: 92px; padding: 10px 12px; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 10px; background: var(--rmd-bg, #f8f1e4); color: var(--rmd-ink, #111c44); font: 400 16px/1.6 var(--rmd-f, system-ui, sans-serif); outline: none; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }",
-      "#researchMD .rmd-doc-body:focus { border-color: var(--rmd-acc, #1b41bf); box-shadow: 0 0 0 3px var(--rmd-acc-soft, #e4e9f8); }",
+      "#researchMD .rmd-doc-body:focus, #researchMD .rmd-doc-body:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink, #111c44) 30%, var(--rmd-line, #e5ddce)); }",
       "#researchMD .rmd-doc-body:empty:before { content: attr(data-placeholder); color: var(--rmd-mut, #5b607a); }",
       "#researchMD .rmd-doc-body h2, #researchMD .rmd-doc-body h3 { margin: 8px 0 4px; font: 700 16px/1.3 var(--rmd-f, system-ui, sans-serif); color: var(--rmd-ink, #111c44); }",
       "#researchMD .rmd-doc-body ul, #researchMD .rmd-doc-body ol { margin: 6px 0; padding-left: 22px; }",
@@ -1065,13 +1065,15 @@
       "  #researchMD .rmd-doc { padding: 10px; border-radius: 10px; }",
       "  #researchMD .rmd-doc-h2 { font-size: 15px; }",
       "  #researchMD .rmd-doc-body { min-height: 84px; }",
-      "  #researchMD .rmd-doc-toolbar { flex-wrap: nowrap; gap: 3px; justify-content: space-between; }",
+      "  #researchMD .rmd-doc:not(.is-focused) .rmd-doc-toolbar { display: none; }",
+      "  #researchMD .rmd-doc.is-focused .rmd-doc-toolbar { position: fixed; left: 6px; right: 6px; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--rmd-kb-offset, 8px)); top: auto; z-index: 65; flex-wrap: nowrap; gap: 3px; justify-content: space-between; padding: 6px; box-sizing: border-box; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 14px; background: var(--rmd-panel, #fffdf9); box-shadow: 0 8px 28px rgba(17, 28, 68, 0.18); }",
+      "  #researchMD .rmd-doc.is-focused .rmd-doc-more-menu { top: auto; bottom: calc(100% + 6px); transform-origin: bottom right; }",
       "  #researchMD .rmd-doc-group { display: contents; border-right: 0; padding-right: 0; }",
-      "  #researchMD .rmd-doc-toolbar .rmd-doc-btn { flex: 1 1 0; min-width: 47px; min-height: 47px; padding: 0 4px; }",
+      "  #researchMD .rmd-doc-toolbar .rmd-doc-btn { flex: 1 1 0; min-width: 45px; min-height: 47px; padding: 0 2px; box-sizing: border-box; font-size: 12px; }",
       "  #researchMD .rmd-doc-toolbar [data-doc-tier=\"extra\"] { display: none; }",
       "  #researchMD .rmd-doc-lbl-wide { display: none; }",
       "  #researchMD .rmd-doc-lbl-compact { display: inline-flex; }",
-      "  #researchMD .rmd-doc-more-wrap { display: block; flex: 1 1 0; min-width: 47px; }",
+      "  #researchMD .rmd-doc-more-wrap { display: block; flex: 1 1 0; min-width: 45px; }",
       "}",
       "@media (prefers-reduced-motion: reduce) {",
       "  #researchMD .rmd-doc *, #researchMD .rmd-doc *:before, #researchMD .rmd-doc *:after { animation: none !important; transition: none !important; }",
@@ -1568,7 +1570,7 @@
     function allHtml() {
       var h = [];
       var i, j, sec, subs, hasAny;
-      h.push('<div class="rmd-doc">');
+      h.push('<div class="rmd-doc' + (state.focused ? ' is-focused' : '') + '">');
       h.push('<div class="rmd-doc-head">');
       h.push('<div><h3 class="rmd-doc-title">Manuscript</h3><p class="rmd-doc-subtitle">' + esc(outline.name || "Reporting checklist") + '. Write each part here. The checklist marks an item filled when its part has text.</p></div>');
       h.push('<div class="rmd-doc-actions">');
@@ -1690,10 +1692,60 @@
       if (saveBtn) saveBtn.onclick = function () { saveNow(); };
       var expBtn = host.querySelector("[data-doc-export]");
       if (expBtn) expBtn.onclick = function () { exportDocx(); };
+      var docRoot = host.querySelector(".rmd-doc");
+      var docTb = host.querySelector(".rmd-doc-toolbar");
+      var docBlurTimer = null;
+      function updateDocKbOffset() {
+        if (!docTb) return;
+        try {
+          var vv = G.visualViewport;
+          if (vv && typeof G.innerHeight === "number") {
+            var kb = Math.round(G.innerHeight - (vv.offsetTop + vv.height));
+            var gap = kb > 40 ? kb + 8 : 56;
+            docTb.style.setProperty("--rmd-kb-offset", gap + "px");
+            return;
+          }
+        } catch (eVv) {}
+        docTb.style.setProperty("--rmd-kb-offset", "56px");
+      }
+      function setDocFocused(on) {
+        if (docBlurTimer) { clearTimeout(docBlurTimer); docBlurTimer = null; }
+        state.focused = !!on;
+        if (!docRoot) return;
+        if (on) {
+          updateDocKbOffset();
+          if (docRoot.classList) docRoot.classList.add("is-focused");
+          else if (String(docRoot.className || "").indexOf("is-focused") < 0) docRoot.className += " is-focused";
+        } else {
+          if (docRoot.classList) docRoot.classList.remove("is-focused");
+          else docRoot.className = String(docRoot.className || "").replace(/\bis-focused\b/g, "").replace(/\s+/g, " ").trim();
+        }
+      }
+      if (!state.vvBound && G.visualViewport && typeof G.visualViewport.addEventListener === "function") {
+        state.vvBound = true;
+        G.visualViewport.addEventListener("resize", updateDocKbOffset);
+        G.visualViewport.addEventListener("scroll", updateDocKbOffset);
+      }
+
       var bodies = host.querySelectorAll("[data-doc-body]");
+      if (D.activeElement && host.contains(D.activeElement) && D.activeElement.getAttribute && D.activeElement.getAttribute("data-doc-body")) {
+        setDocFocused(true);
+      }
+      if (!state.focusInBound && host.addEventListener) {
+        state.focusInBound = true;
+        host.addEventListener("focusin", function (ev) {
+          var t = ev && ev.target;
+          if (t && t.getAttribute && t.getAttribute("data-doc-body")) {
+            state.activeBody = t;
+            setDocFocused(true);
+            saveSelection();
+          }
+        });
+      }
       for (i = 0; i < bodies.length; i++) {
         bodies[i].onfocus = function () {
           state.activeBody = this;
+          setDocFocused(true);
           saveSelection();
         };
         bodies[i].oninput = function () {
@@ -1701,7 +1753,21 @@
         };
         bodies[i].onkeyup = function () { saveSelection(); };
         bodies[i].onmouseup = function () { saveSelection(); };
-        bodies[i].onblur = function () { saveSelection(); };
+        bodies[i].onblur = function () {
+          saveSelection();
+          if (docBlurTimer) clearTimeout(docBlurTimer);
+          docBlurTimer = setTimeout(function () {
+            docBlurTimer = null;
+            if (!D.contains(host)) return;
+            if (state.moreOpen) return;
+            if (D.activeElement && host.contains(D.activeElement) &&
+              ((D.activeElement.getAttribute && D.activeElement.getAttribute("data-doc-body")) ||
+                (docTb && docTb.contains(D.activeElement)))) {
+              return;
+            }
+            setDocFocused(false);
+          }, 180);
+        };
         bodies[i].onpaste = function (ev) {
           pasteInto(this, ev);
         };
@@ -1967,6 +2033,19 @@
         } catch (e) {}
         el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
         el.className = (el.className || "") + " rmd-doc-target";
+        /* Put the cursor in the box, at the end, so the doctor can type at once. */
+        var box = el.querySelector ? el.querySelector("[data-doc-body]") : null;
+        if (box && typeof box.focus === "function") {
+          box.focus({ preventScroll: true });
+          var sel = G.getSelection && G.getSelection();
+          if (sel && D.createRange) {
+            var range = D.createRange();
+            range.selectNodeContents(box);
+            range.collapse(false);
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        }
         setTimeout(function () {
           el.className = String(el.className || "").replace(/\s*rmd-doc-target/g, "");
         }, 1400);

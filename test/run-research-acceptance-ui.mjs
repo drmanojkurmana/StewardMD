@@ -112,6 +112,8 @@ try {
   await call('Emulation.setDeviceMetricsOverride', { width: 1100, height: 900, deviceScaleFactor: 2, mobile: false });
   await call('Page.navigate', { url: `http://127.0.0.1:${PORT}/?research=1` });
 
+  await until("document.readyState !== 'loading' && !!window.SMD_LAZY", 30000);
+  await ev(`(window.SMD_LAZY && SMD_LAZY.isLazy('research')) ? SMD_LAZY.load('research').then(() => 1) : 1`);
   ok(await until('!!(window.SMD_RESEARCH && SMD_RESEARCH.screens && SMD_RESEARCH.pdfFromSections && SMD_RESEARCH.screens.masterchart)', 30000), 'App + ResearchMD + PDF exporter loaded');
 
   // Seed observational project AND SR project with serverId + practice:false so server screens mount cleanly
@@ -189,17 +191,17 @@ try {
   // 5) Manuscript Pre-Submission Peer-Review Gate fixes p = 0.000 -> p < 0.001 with 0 tokens
   await ev(`(function(){
     SMD_RESEARCH.store.setActiveProject(window.__pObsId);
-    localStorage.setItem('smd_rmd_manuscript_' + window.__pObsId, JSON.stringify({
-      version: 1,
-      status: 'draft',
+    var allD = JSON.parse(localStorage.getItem('smd_rmd_manuscript_local_v1') || '{}');
+    allD[window.__pObsId] = {
       title: 'NLR and UACR',
-      sections: [
-        { id: 'abstract', heading: 'Abstract', text: 'Background: Test.' },
-        { id: 'methods', heading: 'Methods', text: 'Statistical analyses were performed using ResearchMD (MaiKnowledge LLP, India).' },
-        { id: 'results', heading: 'Results', text: 'Effect size was OR 2.45 (95% CI 1.30 to 4.62, p = 0.000).' }
-      ],
-      references: []
-    }));
+      sections: {
+        abstract: 'Background: Test.',
+        methods: 'Statistical analyses were performed using ResearchMD (MaiKnowledge LLP, India).',
+        results: 'Effect size was OR 2.45 (95% CI 1.30 to 4.62, p = 0.000).'
+      },
+      order: ['abstract', 'methods', 'results']
+    };
+    localStorage.setItem('smd_rmd_manuscript_local_v1', JSON.stringify(allD));
     SMD_RESEARCH.navigate('manuscript', {});
     return 1;
   })()`);
@@ -233,7 +235,7 @@ try {
   })()`);
   ok(topicQuoteClean, 'Topic review step shows zero Rs/INR currency');
 
-  await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await ev(`(function(){
     SMD_RESEARCH.api.request = function(m, p) {
       if (p === '/v1/thesis-topics') return new Promise(function(){});
@@ -251,7 +253,32 @@ try {
   })()`);
   ok(snakeMetrics.w > 200 && snakeMetrics.btnCount === 4 && snakeMetrics.minBtnH >= 44, '390px wait screen renders Snake canvas + 4 D-pad buttons >=44px');
 
+  // 7) Master Chart 1-click Auto-Battery in real headless Chromium
+  await ev(`(function(){
+    SMD_RESEARCH.store.setActiveProject(window.__pObsId);
+    SMD_RESEARCH.navigate('masterchart', {});
+    return 1;
+  })()`);
+  await until(`!!document.querySelector('#researchMD [data-rmd-mc="sample"]')`, 6000);
+  await ev(`document.querySelector('#researchMD [data-rmd-mc="sample"]').click(); 1`);
+  await until(`!!document.querySelector('#researchMD [data-rmd-mc="continue-identifiers"]')`, 6000);
+  await ev(`document.querySelector('#researchMD [data-rmd-mc="continue-identifiers"]').click(); 1`);
+  await until(`!!document.querySelector('#researchMD [data-rmd-mc="continue-columns"]')`, 6000);
+  await ev(`document.querySelector('#researchMD [data-rmd-mc="continue-columns"]').click(); 1`);
+  await until(`!!document.querySelector('#researchMD [data-rmd-mc="run-auto-battery"]')`, 6000);
+  await ev(`document.querySelector('#researchMD [data-rmd-mc="run-auto-battery"]').click(); 1`);
+  await until(`/All Publication Tables/.test((document.getElementById('researchMD')||{}).innerText || '')`, 8000);
+  const mcAutoOk = await ev(`(function(){
+    var all = JSON.parse(localStorage.getItem('smd_rmd_mc_analyses_v1') || '{}');
+    var e = all[window.__pObsId] || {};
+    return !!(e.audit && e.table1 && (e.logistic || e.survival));
+  })()`);
+  ok(mcAutoOk, 'Master Chart 1-click Auto-Battery saves Audit, Table 1, and regression/survival in live UI');
+
   ok(runtimeErrors.length === 0, 'Zero runtime exceptions across acceptance checks (errs=' + runtimeErrors.length + ')');
+} catch (fatalErr) {
+  console.error('FATAL UI TEST ERROR:', fatalErr);
+  failures++;
 } finally {
   if (ws) try { ws.close(); } catch {}
   if (chrome) try { chrome.kill('SIGKILL'); } catch {}

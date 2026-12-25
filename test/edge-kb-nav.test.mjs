@@ -44,3 +44,18 @@ test("KB navigation eval set: rules policy, 0 wrong opens, every navigation row 
   assert.equal(rep.by.kind.kb.coverage, 1);
   assert.equal(rep.by.kind.kb.accepted_route_accuracy, 1);
 });
+
+test("'protocol', 'guideline' and 'Knowledge Base page on' around the name still open the page (iPhone 2026-12-23)", () => {
+  for (const [q, id] of [["Open the sepsis protocol", "SEPSIS"], ["Open the anaphylaxis protocol", "anaphylaxis"], ["Open DKA protocol", "dka"],
+    ["Open the Knowledge Base page on diabetic ketoacidosis", "dka"], ["Open snake bite protocol", "snake_envenomation"]]) {
+    const r = E.rules(q); assert.equal(r && r.kind, "kb", q); assert.equal(r.id, id, q);
+  }
+  for (const q of ["pneumonia antibiotics dose", "what is dengue", "fever"]) assert.equal(E.rules(q), null, q);
+});
+
+test("a calculator's own name plus the word calculator opens that calculator, not the disease page (iPhone 2026-12-23)", () => {
+  if (!globalThis.MEDCALC) return;   // loadKB without the calculators: covered by the browser check
+  const r = E.rules("Open the Wells DVT calculator");
+  assert.equal(r && r.kind, "calculator"); assert.equal(r.id, "wells_dvt");
+  assert.equal(E.rules("open dvt calculator"), null);
+});

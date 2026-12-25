@@ -62,11 +62,12 @@ test("legacy journeys stay on their old paths", function () {
   assert.ok(thesis.indexOf("manuscript") >= 0);
   assert.equal(journey("Systematic Review & Meta-Analysis").length, 15);
   const obs = journey("Observational Study");
-  assert.equal(obs.indexOf("iec"), -1);
+  // Submit needs ethics for every patient study, so the steps must include it.
+  assert.equal(obs[2], "iec");
   assert.equal(obs.indexOf("ctri"), -1);
-  assert.notDeepEqual(obs, journey("Cohort study"));
+  assert.deepEqual(obs, journey("Cohort study"));
   const chart = journey("Original Study (Master Chart)");
-  assert.deepEqual(chart, ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"]);
+  assert.deepEqual(chart, ["plan", "protocol", "iec", "masterchart", "manuscript", "checklist", "ready"]);
   const synth = journey("cohort synthesis");
   assert.equal(synth.indexOf("iec"), -1);
   assert.equal(SMD.checklistFor({ studyType: "Observational Study" }, "publication"), "strobe");

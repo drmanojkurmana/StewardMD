@@ -70,7 +70,7 @@
       "#" + ROOT_ID + " .phv-s b{color:var(--pv-ink);font-weight:700}",
       "#" + ROOT_ID + " .phv-l{display:block;font:700 11px/1 var(--pv-font);letter-spacing:.1em;text-transform:uppercase;color:var(--pv-mut);margin:0 0 8px}",
       "#" + ROOT_ID + " .phv-field{display:flex;align-items:center;gap:10px;border:1px solid var(--pv-line);background:var(--pv-slot);border-radius:16px;padding:0 14px;min-height:56px;transition:box-shadow .2s,border-color .2s}",
-      "#" + ROOT_ID + " .phv-field:focus-within{border-color:var(--pv-teal);box-shadow:0 0 0 4px var(--pv-glow)}",
+      "#" + ROOT_ID + " .phv-field:focus-within{border-color:color-mix(in srgb,var(--pv-ink) 32%,var(--pv-line));box-shadow:none}",
       "#" + ROOT_ID + " .phv-field svg{width:20px;height:20px;color:var(--pv-mut);flex:0 0 auto}",
       "#" + ROOT_ID + " .phv-in{flex:1;min-width:0;border:0;background:transparent;font:600 18px var(--pv-font);letter-spacing:.02em;color:var(--pv-ink);padding:14px 0;outline:none}",
       "#" + ROOT_ID + " .phv-in::placeholder{color:var(--pv-mut);opacity:.7;font-weight:500}",
@@ -417,7 +417,7 @@
     // The error line collapses when empty, so there is no dead gap above the buttons when nothing
     // is wrong, and the message is scrolled into view inside the card body when there is.
     e.classList.toggle("on", !!msg);
-    if (msg) { try { e.scrollIntoView({ block: "nearest" }); } catch (x) {} }
+    if (msg) { try { window.SMD_HAPTICS && SMD_HAPTICS.error(); } catch (x) {} try { e.scrollIntoView({ block: "nearest" }); } catch (x) {} }
   }
   function busy(on, id, label) {
     state.busy = on;

@@ -56,12 +56,14 @@ function fakeKv(seed = {}) {
 }
 
 const flush = () => new Promise((r) => setImmediate(r));
-async function waitUntilCond(pred, maxTurns = 50) {
-  for (let i = 0; i < maxTurns; i++) {
-    if (pred()) return;
-    await flush();
+// Authentication runs on real time before the simulated streaming clock starts.
+const realTimeout = globalThis.setTimeout;
+async function waitUntilCond(pred) {
+  const deadline = performance.now() + 5000;
+  while (!pred()) {
+    if (performance.now() >= deadline) throw new Error("mock stream did not start within 5 seconds");
+    await new Promise((resolve) => realTimeout(resolve, 2));
   }
-  throw new Error("condition not met after " + maxTurns + " turns");
 }
 
 const Q = {
@@ -84,11 +86,11 @@ async function callExplain(env, body, opts = {}) {
   return { status: res.status, text, json: (() => { try { return JSON.parse(text); } catch { return null; } })() };
 }
 
-test("tier map, MODEL_RATES, and Gemini-only console list exclusion for deepseek:v4.1@flash-1017", () => {
+test("tier map, MODEL_RATES, and Gemini-only console list exclusion for deepseek:v4.1@flash-1214", () => {
   assert.equal(RUNWARE_MEDIUM_MODEL, "deepseek:v4@flash");
   assert.equal(TIER_MODELS.low, "openai:gpt@6-luna");
   assert.equal(TIER_MODELS.medium, "deepseek:v4@flash");
-  assert.equal(TIER_MODELS.high, "deepseek:v4.1@flash-1017");
+  assert.equal(TIER_MODELS.high, "deepseek:v4.1@flash-1214");
   assert.equal(tierModel({}, "medium"), "deepseek:v4@flash");
   assert.equal(MEDIUM_FIRST_TOKEN_MS_DEFAULT, 20000);
   assert.equal(mediumFirstTokenMs({}), 20000);
@@ -96,16 +98,16 @@ test("tier map, MODEL_RATES, and Gemini-only console list exclusion for deepseek
   assert.equal(mediumFirstTokenMs({ MAIK_MEDIUM_FIRST_TOKEN_MS: "bad" }), 20000);
 
   // $0.15 in / $0.60 out per 1M at Rs 96/USD -> 0.0144 / 0.0576 INR per 1k
-  assert.deepEqual(MODEL_RATES["deepseek:v4.1@flash-1017"], { in: 0.0144, out: 0.0576 });
-  assert.deepEqual(modelRate({}, "deepseek:v4.1@flash-1017"), { in: 0.0144, out: 0.0576 });
-  assert.equal(rateConfirmed({}, "deepseek:v4.1@flash-1017"), true);
-  assert.equal(estCostInr({}, "deepseek:v4.1@flash-1017", 2000, 1000), 0.0864);
+  assert.deepEqual(MODEL_RATES["deepseek:v4.1@flash-1214"], { in: 0.0144, out: 0.0576 });
+  assert.deepEqual(modelRate({}, "deepseek:v4.1@flash-1214"), { in: 0.0144, out: 0.0576 });
+  assert.equal(rateConfirmed({}, "deepseek:v4.1@flash-1214"), true);
+  assert.equal(estCostInr({}, "deepseek:v4.1@flash-1214", 2000, 1000), 0.0864);
 
   // Excluded from Gemini-only console list (like Luna)
-  assert.equal(ALLOWED_MODELS.indexOf("deepseek:v4.1@flash-1017"), -1);
-  assert.equal(allowedModels().indexOf("deepseek:v4.1@flash-1017"), -1);
-  assert.equal(envModel("deepseek:v4.1@flash-1017", "fb"), "fb");
-  assert.equal(overrideModel("deepseek:v4.1@flash-1017"), null);
+  assert.equal(ALLOWED_MODELS.indexOf("deepseek:v4.1@flash-1214"), -1);
+  assert.equal(allowedModels().indexOf("deepseek:v4.1@flash-1214"), -1);
+  assert.equal(envModel("deepseek:v4.1@flash-1214", "fb"), "fb");
+  assert.equal(overrideModel("deepseek:v4.1@flash-1214"), null);
 });
 
 test("MEDIUM -> DeepSeek on Runware request shape (non-thinking, system prompt, SSE) + metering + D1/KV counters", { skip: SKIP_SQLITE }, async () => {
@@ -389,7 +391,7 @@ test("runwareGenerate turns deepseek thinking off via reasoning_effort (never th
     bodies.push(JSON.parse(init.body));
     return new Response(JSON.stringify({ choices: [{ message: { content: "ok" }, finish_reason: "stop" }], usage: { prompt_tokens: 10, completion_tokens: 5 } }));
   };
-  await runwareGenerate({ RUNWARE_API_KEY: "rk" }, [{ text: "q" }], { model: "deepseek:v4.1@flash-1017", system: "SYS" }, fakeFetch);
+  await runwareGenerate({ RUNWARE_API_KEY: "rk" }, [{ text: "q" }], { model: "deepseek:v4.1@flash-1214", system: "SYS" }, fakeFetch);
   await runwareGenerate({ RUNWARE_API_KEY: "rk" }, [{ text: "q" }], { model: "openai:gpt@6-luna", system: "SYS" }, fakeFetch);
   await runwareGenerate({ RUNWARE_API_KEY: "rk", RUNWARE_REASONING: "off" }, [{ text: "q" }], { model: "deepseek:v4@flash", system: "SYS" }, fakeFetch);
   assert.equal(bodies[2].thinking, undefined);

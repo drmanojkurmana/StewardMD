@@ -11,28 +11,30 @@
     {
       "tier": "guideline",
       "line": "management",
-      "regimenLabel": "Valve replacement — no disease-modifying pharmacotherapy",
+      "regimenLabel": "Valve replacement: no disease-modifying pharmacotherapy",
       "steps": [
         "Echocardiography to grade severity; refer cardiology.",
-        "Avoid aggressive vasodilators/nitrates in severe AS (preload-dependent — risk of collapse).",
-        "Symptomatic severe AS → aortic valve replacement (surgical or TAVI).",
+        "Avoid aggressive vasodilators/nitrates in severe AS (preload-dependent: risk of collapse).",
+        "Symptomatic severe AS → aortic valve replacement chosen by the Heart Team: TAVI from age 70 or at higher surgical risk, surgery for younger low-risk patients (ESC/EACTS 2025).",
         "Treat heart failure cautiously; manage concomitant CAD.",
-        "Endocarditis awareness/dental hygiene."
+        "Endocarditis awareness/dental hygiene.",
+        "Asymptomatic severe high-gradient AS with normal LV function: early valve intervention can be offered when procedural risk is low, rather than watchful waiting (ESC/EACTS 2025, EARLY TAVR)."
       ],
       "drugRefs": [],
       "evidence": {
         "source": "Harrison 22e · ESC/AHA valve",
         "refs": [
-          "Harrison's Principles of Internal Medicine, 22e — Valvular Heart Disease (Aortic Stenosis)",
+          "Harrison's Principles of Internal Medicine, 22e: Valvular Heart Disease (Aortic Stenosis)",
           "ESC/EACTS 2021 Guidelines for the Management of Valvular Heart Disease",
-          "ACC/AHA 2020 Guideline for the Management of Patients with Valvular Heart Disease"
+          "ACC/AHA 2020 Guideline for the Management of Patients with Valvular Heart Disease",
+          "Praz F, Borger MA, Lanz J, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J 2025"
         ]
       }
     }
   ],
   "decision": {
     "status": "amber",
-    "label": "Cardiology referral — definitive Rx is valve replacement"
+    "label": "Cardiology referral: definitive Rx is valve replacement"
   },
   "antibioticRelevant": false,
   "confirm": "Exertional syncope/angina/dyspnoea with an ejection-systolic murmur radiating to carotids, slow-rising pulse. Echo confirms severity.",

@@ -49,14 +49,14 @@
       "Primary biliary cholangitis and primary sclerosing cholangitis overlap"
     ],
     "additionalInvestigations": [
-      "ANA and anti-smooth-muscle antibody — supports type 1 AIH diagnosis",
-      "Anti-LKM1 antibody — supports type 2 AIH, more typical in pediatric cases",
-      "Serum IgG level — characteristic hypergammaglobulinemia aids diagnosis and monitoring",
-      "Liver biopsy — confirms interface hepatitis and plasma cell infiltrate, stages fibrosis",
-      "Viral hepatitis serologies (hepatitis B and C) — exclude viral etiology",
-      "Ceruloplasmin and copper studies — exclude Wilson disease, especially in younger patients",
-      "Alkaline phosphatase and antimitochondrial antibody — screen for overlap with primary biliary cholangitis",
-      "Standardized AIH scoring system (simplified diagnostic criteria) — integrates autoantibodies, IgG, histology, and viral exclusion"
+      "ANA and anti-smooth-muscle antibody: supports type 1 AIH diagnosis",
+      "Anti-LKM1 antibody: supports type 2 AIH, more typical in pediatric cases",
+      "Serum IgG level: characteristic hypergammaglobulinemia aids diagnosis and monitoring",
+      "Liver biopsy: confirms interface hepatitis and plasma cell infiltrate, stages fibrosis",
+      "Viral hepatitis serologies (hepatitis B and C): exclude viral etiology",
+      "Ceruloplasmin and copper studies: exclude Wilson disease, especially in younger patients",
+      "Alkaline phosphatase and antimitochondrial antibody: screen for overlap with primary biliary cholangitis",
+      "Standardized AIH scoring system (simplified diagnostic criteria): integrates autoantibodies, IgG, histology, and viral exclusion"
     ],
     "redFlags": [
       "Acute presentation with coagulopathy or encephalopathy suggesting evolution to acute liver failure",
@@ -73,14 +73,15 @@
     ],
     "prognosis": "With timely immunosuppressive treatment, most patients achieve biochemical remission and have a favorable long-term prognosis, though relapse after treatment withdrawal is common and many require long-term maintenance therapy. Untreated or refractory disease can progress to cirrhosis, liver failure, and the need for liver transplantation.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Autoimmune Hepatitis chapter (Chronic Hepatitis section)"
+      "Harrison's Principles of Internal Medicine, 22e, Autoimmune Hepatitis chapter (Chronic Hepatitis section)",
+      "EASL Clinical Practice Guidelines on the management of autoimmune hepatitis. J Hepatol, 2025"
     ],
     "crossLinks": [
       "PRIMARY_BILIARY_CHOLANGITIS",
       "PRIMARY_SCLEROSING_CHOLANGITIS"
     ],
     "management": [
-      "Induction of remission with corticosteroids such as prednisolone, commonly combined with azathioprine, using budesonide as a steroid alternative in non-cirrhotic disease.",
+      "Induction of remission with corticosteroids such as prednisolone, combined with azathioprine or, as an equally valid first-line choice, mycophenolate mofetil (avoid in pregnancy); the EASL 2025 guideline no longer endorses budesonide, and response is judged over 6 to 12 months.",
       "Maintenance immunosuppression, typically azathioprine with steroid tapering, and second-line mycophenolate mofetil or tacrolimus for intolerance or refractory disease.",
       "Thiopurine methyltransferase testing before azathioprine, with monitoring of liver function and serum IgG to confirm and sustain biochemical remission.",
       "Bone protection and vaccination before and during long-term immunosuppression.",
@@ -112,7 +113,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Induction of remission with corticosteroids such as prednisolone, commonly combined with azathioprine, using budesonide as a steroid alternative in non-cirrhotic disease."
+          "action": "Targeted management: Induction of remission with corticosteroids such as prednisolone, combined with azathioprine or, as an equally valid first-line choice, mycophenolate mofetil (avoid in pregnancy); the EASL 2025 guideline no longer endorses budesonide, and response is judged over 6 to 12 months."
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -154,7 +155,7 @@
         ],
         [
           "Management Strategy",
-          "Induction of remission with corticosteroids such as prednisolone, commonly combined with azathioprine, using budesonide as a",
+          "Induction with prednisolone plus azathioprine or mycophenolate mofetil (EASL 2025)",
           "Core treatment modality"
         ],
         [
@@ -383,7 +384,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Values the sources did not state are left out."
+      "footnote": "Values the references did not state are left out."
     },
     {
       "id": "AUTOIMMUNE_HEPATITIS-treatment",

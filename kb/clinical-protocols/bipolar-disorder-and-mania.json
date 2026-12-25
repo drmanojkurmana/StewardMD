@@ -1,0 +1,118 @@
+{
+ "id": "bipolar-disorder-and-mania",
+ "title": "Bipolar disorder and mania",
+ "subject": "psychiatry",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Bipolar disorder and mania",
+  "bipolar disorder",
+  "mania",
+  "BPAD",
+  "Bipolar affective disorder",
+  "Acute mania",
+  "Hypomania",
+  "Manic episode"
+ ],
+ "summary": "Assess suicide, aggression, and medical/substance mimics first, stop any antidepressant immediately in acute mania, start a mood stabiliser (lithium or valproate, strictly avoid valproate in females of childbearing potential) and/or second-generation antipsychotic, and check pregnancy status before prescribing.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Acute mania (>=7 days or requiring hospitalisation): elevated/irritable mood, decreased need for sleep, grandiosity, pressured speech, flight of ideas, distractibility, and reckless spending/sexual/driving behaviour (may include psychosis).",
+    "Hypomania (>=4 days): milder elevation without marked functional impairment or psychosis (Bipolar II).",
+    "Bipolar depression: depressive episodes alternating with mania/hypomania, treating with antidepressant monotherapy risks switching to mania.",
+    "Rule out secondary mania: hyperthyroidism, corticosteroids, stimulants/cannabis, CNS tumour/stroke, or delirium."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Assess immediate safety: risk of self-harm, aggression, reckless behaviour, and need for inpatient psychiatric admission.",
+    "Discontinue any antidepressant immediately if the patient is manic or hypomanic.",
+    "Perform a urine pregnancy test in ALL females of childbearing potential before initiating mood stabilisers.",
+    "Manage acute severe agitation safely with verbal de-escalation plus short-term oral/IM antipsychotic (olanzapine/haloperidol) or lorazepam."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Urine pregnancy test (mandatory in reproductive-age females), CBC, RFT/eGFR, serum electrolytes, LFT, TSH/free T4, fasting glucose/HbA1c, lipid profile, and baseline ECG.",
+    "Urine toxicology screen if substance-induced mania suspected.",
+    "Monitoring: Lithium trough level (12 h post-dose; target 0.6 to 0.8 mEq/L maintenance, 0.8 to 1.2 acute) + eGFR/TSH/Ca every 3 to 6 months; Valproate LFT/CBC/level (50 to 100 mcg/mL)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Acute mania (1st-line): Second-generation antipsychotic (olanzapine, risperidone, quetiapine, aripiprazole) OR mood stabiliser (lithium; valproate ONLY in males >=55 or when no alternative exists under strict Pregnancy Prevention Programme); combine SGA + mood stabiliser for severe mania.",
+    "Acute bipolar depression: Quetiapine, lurasidone, olanzapine-fluoxetine, or lamotrigine (slow titration to prevent SJS), avoid unopposed SSRI monotherapy.",
+    "Long-term maintenance: Lithium (gold standard, reduces suicide risk), quetiapine, lamotrigine (for depressive polarity), or SGA; combine with psychoeducation, sleep hygiene, and substance avoidance."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Acute mania with severe agitation, psychosis, suicidality, inability to care for self, or dangerous impulsivity (urgent psychiatric admission).",
+    "Unplanned pregnancy on valproate or lithium (urgent psychiatry + high-risk obstetrics review, do NOT abruptly stop mood stabilisers without specialist plan).",
+    "Signs of lithium toxicity (coarse tremor, ataxia, dysarthria, vomiting, confusion, level >1.5 mEq/L), emergency medical admission."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing sodium valproate to young women of childbearing potential without exhausting safer alternatives and strict contraception.",
+    "Treating bipolar depression with SSRI monotherapy (triggers manic switch or rapid cycling).",
+    "Co-prescribing NSAIDs, thiazides, or ACE inhibitors with lithium without monitoring levels (precipitates acute lithium toxicity)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Lithium carbonate (1st-line mania/maintenance)",
+   "dose": "Start 300 mg PO BID-TID (or 400 mg SR nocte); titrate by 12-h trough to 0.6-0.8 mEq/L maintenance (0.8-1.2 mEq/L acute); typical 600-1,200 mg/day. Warn against NSAIDs, ACEi/ARBs, thiazides, and dehydration."
+  },
+  {
+   "name": "Olanzapine (1st-line acute mania)",
+   "dose": "10 to 20 mg PO OD (acute agitation: 10 mg IM, do NOT combine with parenteral benzodiazepine); OR Risperidone 2 to 6 mg/day PO; OR Quetiapine 400 to 800 mg/day PO; OR Aripiprazole 15 to 30 mg/day PO."
+  },
+  {
+   "name": "Valproate (RESTRICTED, UK MHRA 2024/2025)",
+   "dose": "Do NOT initiate in ANY patient <55 yr, male or female, unless 2 specialists independently document no effective/tolerated alternative. Sodium valproate start 600 mg/day PO (or valproate semisodium/divalproex 750 mg/day div BID-TID; acute inpatient mania loading 20-30 mg/kg/day); target 1,000-2,000 mg/day."
+  },
+  {
+   "name": "Lamotrigine (bipolar depression/maintenance)",
+   "dose": "Slow titration ONLY, 25 mg OD x 2 wk -> 50 mg OD x 2 wk -> 100 mg OD x 1 wk -> target 200 mg/day. If ON valproate (exact schedule, NOT generic 'halve'): 25 mg every other day x 2 wk -> 25 mg OD x 2 wk -> 50 mg OD x 1 wk -> target 100 mg/day. Stop immediately if rash."
+  },
+  {
+   "name": "Child/adolescent dose",
+   "dose": "Specialist pediatric psychiatry only (lithium/aripiprazole/risperidone weight-adjusted)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Lithium is renally cleared, avoid/reduce cautiously in CKD (eGFR <45 to 60 mL/min) with frequent levels; quetiapine/olanzapine/valproate require minimal renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "VALPROATE IS CONTRAINDICATED (~10% malformation + 30-40% neurodevelopmental harm). Lithium carries small dose-dependent cardiac malformation risk (0.60% vs 0.18% RVOTO/Ebstein; 2.41% vs 1.15% overall cardiac defects; fetal echo at 16-20 wk; monthly levels as levels drop ~36% in 2nd trimester; plan peripartum hold 24-48 h pre-delivery with OB/psychiatry). Quetiapine, olanzapine, aripiprazole, and lamotrigine are preferred safer options."
+  }
+ ],
+ "sources": [
+  {
+   "org": "NICE",
+   "title": "Bipolar disorder: assessment and management (CG185)",
+   "year": 2025,
+   "url": "https://www.nice.org.uk/guidance/cg185"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

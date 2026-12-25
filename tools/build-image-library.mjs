@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { placement } from "../kb/tools/kb-placement.mjs";
+import ATTRIB from "../smd-attrib.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -219,6 +220,9 @@ export function buildAll(root = ROOT) {
     if (!e.s || !e.c) return;
     if (seen.has(e.s)) { dupes++; return; }
     seen.add(e.s);
+    // Owner 2026-12-16: no AI model name in any credit.
+    const cr = ATTRIB.clean(e.cr);
+    if (e.cr && cr !== e.cr) e.cr = cr || (e.o === "stewardmd" ? "StewardMD" : "");
     items.push(e);
   };
   const taxSubjects = {};
@@ -428,15 +432,71 @@ export function buildAll(root = ROOT) {
     push(e);
   }
 
+  /* 9. Redrawn textbook figures (kb/imglib/redraw-figures.json): phone-sized WebPs on R2 (/api/prep/bank/figs-redraw/).
+   *    Appended after Commons so every existing item keeps its exact index in <slug>.json (placement shards).
+   *    Internal provenance (book/page) is NEVER emitted into kb/dist/imglib/. */
+  const REDRAW_KINDS = {
+    diagram: "Diagram", chart: "Chart", table: "Table", flowchart: "Flowchart",
+    anatomy: "Anatomy", procedure: "Procedure",
+    clinical_photo: "Clinical photo", photo: "Clinical photo", microscopy: "Clinical photo", ecg_tracing: "Clinical photo",
+    other: "Illustration",
+  };
+  const rf = readJSON(path.join(root, "kb/imglib/redraw-figures.json"));
+  for (const m of (rf && rf.items) || []) {
+    const src = clean(m && m.src);
+    const cap = clean(m && m.caption);
+    if (!/^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]{2,40}\/[a-z0-9_-]{2,80}\.(?:webp|jpg)$/.test(src) || !cap) continue;
+    const system = canonicalSystem(m.system);
+    const slug = slugify(system);
+    const k = REDRAW_KINDS[String(m.kind || "").toLowerCase()] || "Illustration";
+    const tags = Array.isArray(m.tags) ? m.tags.map(clean).filter(Boolean) : [];
+    push({ s: src, t: clean(m.title) || m.id, c: cap, a: clean(m.alt),
+      ar: Number(m.ar) || null, k, o: "stewardmd", f: "Redrawn figures",
+      ri: clean(m.id), rn: clean(m.title), ...(tags.length ? { tg: tags } : {}),
+      cr: "StewardMD original", li: "StewardMD original", lk: "redraw", rf: 1,
+      sys: slug, sysName: sysName(slug, system) });
+  }
+
+  /* 10. Owner plates (kb/imglib/owner-plates.json, owner 2026-12-21): StewardMD
+   * original plates added straight to the library, inlined as data URIs
+   * (connector cannot push binary; same pixels, ships offline). Appended after the redrawn figures and written to
+   * <slug>-extra.json (ex: 1) so every existing item keeps its exact index in
+   * topics.json and the placement shards. The app always loads the extra file,
+   * redraw toggle or not, so an owner plate never hides with that toggle. */
+  const plates = readJSON(path.join(root, "kb/imglib/owner-plates.json"));
+  for (const m of (plates && plates.items) || []) {
+    const cap = clean(m && m.caption);
+    if (!m || !/^[\w./-]+\.(?:webp|jpg|png)$/.test(String(m.file || "")) || !cap) continue;
+    const system = canonicalSystem(m.system);
+    const slug = slugify(system);
+    const tags = Array.isArray(m.tags) ? m.tags.map(clean).filter(Boolean) : [];
+    const les = m.lesson && typeof m.lesson === "object" ? m.lesson : {};
+    push({ s: /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(String(m.data || "")) ? m.data : "/" + m.file, t: clean(m.title) || m.id, c: cap, a: clean(m.alt),
+      ar: m.w && m.h ? +(m.w / m.h).toFixed(4) : null, k: clean(m.kind) || "Illustration",
+      o: "stewardmd", f: clean(m.from) || "Library", ri: clean(m.id), rn: clean(m.title),
+      ...(tags.length ? { tg: tags } : {}),
+      cr: clean(plates.credit) || "StewardMD", li: clean(plates.licence) || "StewardMD original",
+      lk: "ophthalmos", ex: 1,
+      ...(les.ls ? { ls: clean(les.ls), lm: clean(les.lm), lsj: clean(les.lsj), lst: Number(les.lst) || 0 } : {}),
+      sys: slug, sysName: sysName(slug, system) });
+  }
+
   /* Group by system, stable order: count desc, then name. */
   const bySys = new Map();
   for (const e of items) {
     if (!bySys.has(e.sys)) bySys.set(e.sys, { slug: e.sys, name: e.sysName, items: [] });
     bySys.get(e.sys).items.push(e);
   }
-  const systems = [...bySys.values()].map((g) => ({
-    slug: g.slug, name: g.name, count: g.items.length, sample: g.items[0] ? g.items[0].s : "",
-  })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  const systems = [...bySys.values()].map((g) => {
+    const base0 = g.items.find((e) => !e.rf) || g.items[0];
+    return {
+      slug: g.slug, name: g.name, count: g.items.length,
+      baseCount: g.items.filter((e) => !e.rf && !e.ex).length,
+      redrawCount: g.items.filter((e) => !!e.rf).length,
+      extraCount: g.items.filter((e) => !!e.ex).length,
+      sample: base0 ? base0.s : "",
+    };
+  }).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   const bySystem = {};
   for (const g of bySys.values()) bySystem[g.slug] = g.items.map(({ sys, sysName, ...rest }) => rest);
   return { total: items.length, dupes, systems, bySystem };
@@ -445,14 +505,65 @@ export function buildAll(root = ROOT) {
 export function writeIndex(outDir, data) {
   fs.mkdirSync(outDir, { recursive: true });
   for (const f of fs.readdirSync(outDir)) if (f.endsWith(".json")) fs.unlinkSync(path.join(outDir, f));
-  const index = { v: 1, total: data.total, systems: data.systems };
-  fs.writeFileSync(path.join(outDir, "index.json"), JSON.stringify(index));
   const sizes = {};
+  const sysMeta = [];
+  let baseTotal = 0, extraTotal = 0;
   for (const s of data.systems) {
-    const body = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: data.bySystem[s.slug] });
+    const all = data.bySystem[s.slug] || [];
+    const base = all.filter((e) => !e.rf && !e.ex);
+    const redraw = all.filter((e) => !!e.rf);
+    const extra = all.filter((e) => !!e.ex);
+    baseTotal += base.length;
+    extraTotal += extra.length;
+    const body = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: base });
     fs.writeFileSync(path.join(outDir, s.slug + ".json"), body);
     sizes[s.slug] = Buffer.byteLength(body);
+    if (extra.length) {
+      const ebody = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: extra });
+      fs.writeFileSync(path.join(outDir, s.slug + "-extra.json"), ebody);
+      sizes[s.slug + "-extra"] = Buffer.byteLength(ebody);
+    }
+    if (redraw.length) {
+      const MAX_PART = 650 * 1024;
+      const parts = [];
+      let cur = [];
+      const hdrLen = Buffer.byteLength(JSON.stringify({ v: 1, system: s.slug, name: s.name, items: [] }));
+      let curLen = hdrLen;
+      for (const item of redraw) {
+        const itemLen = Buffer.byteLength(JSON.stringify(item)) + (cur.length ? 1 : 0);
+        if (cur.length && curLen + itemLen > MAX_PART) {
+          parts.push(cur);
+          cur = [item];
+          curLen = hdrLen + Buffer.byteLength(JSON.stringify(item));
+        } else {
+          cur.push(item);
+          curLen += itemLen;
+        }
+      }
+      if (cur.length) parts.push(cur);
+      parts.forEach((part, pi) => {
+        const suffix = pi === 0 ? "-redraw" : `-redraw-${pi + 1}`;
+        const rbody = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: part });
+        fs.writeFileSync(path.join(outDir, s.slug + suffix + ".json"), rbody);
+        sizes[s.slug + suffix] = Buffer.byteLength(rbody);
+      });
+      sysMeta.push({
+        slug: s.slug, name: s.name, count: s.count, baseCount: base.length,
+        redrawCount: redraw.length,
+        ...(extra.length ? { extraCount: extra.length } : {}),
+        ...(parts.length > 1 ? { redrawParts: parts.length } : {}),
+        sample: s.sample,
+      });
+    } else {
+      sysMeta.push({
+        slug: s.slug, name: s.name, count: s.count, baseCount: base.length,
+        ...(extra.length ? { extraCount: extra.length } : {}),
+        sample: s.sample,
+      });
+    }
   }
+  const index = { v: 1, total: data.total, baseTotal, extraTotal, systems: sysMeta };
+  fs.writeFileSync(path.join(outDir, "index.json"), JSON.stringify(index));
   return sizes;
 }
 
@@ -507,12 +618,13 @@ export function buildTopics(data, root = ROOT, cap = 16) {
   // Short picture titles are topics too ("Pneumonia", "Appendicitis"), so a lesson or article of that name finds them.
   for (const slug of Object.keys(data.bySystem)) for (const e of data.bySystem[slug]) if (topicWords(e.t).length <= 4) addName(e.t);
 
-  const sys = data.systems.map((s) => s.slug), direct = new Map(), byClass = new Map();
+  const sys = data.systems.map((s) => s.slug), bc = data.systems.map((s) => (s.baseCount != null ? s.baseCount : s.count)),
+    rc = data.systems.map((s) => s.redrawCount || 0), direct = new Map(), byClass = new Map();
   // Order inside a topic: named in the picture's title before only in its caption, then animation, own, Commons.
   const rank = (e, inTitle) => (inTitle ? 0 : 3) + (e.k === "Animation" ? 0 : e.o === "stewardmd" ? 1 : 2);
   const classRe = figs.map((fg) => { try { return new RegExp("\\b(?:" + (fg.terms || []).join("|") + ")", "i"); } catch { return null; } });
   sys.forEach((slug, si) => (data.bySystem[slug] || []).forEach((e, ii) => {
-    const text = [e.t, e.c, e.rn].join(" "), tg = ngrams(topicWords(e.t));
+    const text = [e.t, e.c, e.rn, ...(e.tg || [])].join(" "), tg = ngrams(topicWords(e.t));
     for (const g of ngrams(topicWords(text))) if (vocab.has(g)) { if (!direct.has(g)) direct.set(g, []); direct.get(g).push([si, ii, rank(e, tg.has(g))]); }
     figs.forEach((fg, fi) => { if (classRe[fi] && (fg.terms || []).length && classRe[fi].test(text)) { if (!byClass.has(fi)) byClass.set(fi, []); byClass.get(fi).push([si, ii, rank(e, classRe[fi].test(e.t))]); } });
   }));
@@ -528,7 +640,7 @@ export function buildTopics(data, root = ROOT, cap = 16) {
     for (const g of Object.keys(fg.drugs || {})) put(topicKey(g), refs);
     for (const k of phrasesOf(fg.title)) if (k.includes(" ")) put(k, refs);
   });
-  return { v: 1, sys, t };
+  return { v: 1, sys, bc, rc, t };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

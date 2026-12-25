@@ -97,7 +97,7 @@
     } else if (state === "partial") {
       meta = r.verifiedItems + "/" + r.totalCoreItems + " files · " + fmtBytes(r.bytesCached);
     } else {
-      meta = "Duty pack · Tap to prepare";
+      meta = "Duty pack · Tap to download";
     }
 
     return {
@@ -487,7 +487,7 @@
         if (!dragging) return;
         dragging = false;
         sh.style.transition = "";
-        if (dy > 90) closeSheet();
+        if (dy > 90) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (x) {} closeSheet(); }
         else sh.style.transform = "";
       }
       sh.addEventListener("touchend", endDrag);

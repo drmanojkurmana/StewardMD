@@ -6,8 +6,20 @@ import StewardMDWatchCore
 /// full chart / notes stay on the phone.
 struct PatientGlanceView: View {
     let entry: WatchlistEntry
+    @EnvironmentObject private var patients: WatchlistModel
+    @Environment(\.dismiss) private var dismiss
 
     private let columns = [GridItem(.flexible()), GridItem(.flexible())]
+
+    private var timestampInfo: (text: String, isStale: Bool, isUnknown: Bool) {
+        guard let ts = entry.updatedAt, ts > 0 else {
+            return ("Updated time unknown", false, true)
+        }
+        let date = Date(timeIntervalSince1970: ts)
+        let stale = StalenessPolicy.isStale(asOf: date)
+        let label = "Updated \(StalenessPolicy.asOfLabel(date))"
+        return (stale ? "\(label) (stale)" : label, stale, false)
+    }
 
     var body: some View {
         ScrollView {
@@ -25,6 +37,17 @@ struct PatientGlanceView: View {
                     SeverityChip(tier: entry.severity, text: flag)
                 }
 
+                HStack(spacing: 4) {
+                    Image(systemName: timestampInfo.isUnknown ? "clock.badge.questionmark"
+                          : (timestampInfo.isStale ? "exclamationmark.triangle.fill" : "clock"))
+                        .font(.caption2)
+                        .accessibilityHidden(true)
+                    Text(timestampInfo.text)
+                        .font(.caption2)
+                }
+                .foregroundStyle(timestampInfo.isStale ? SMDPalette.warning.color : SMDPalette.text2.color)
+                .accessibilityElement(children: .combine)
+
                 if let vitals = entry.vitals, !vitals.isEmpty {
                     LazyVGrid(columns: columns, spacing: SMDSpacing.s) {
                         ForEach(vitals) { VitalTile(vital: $0) }
@@ -39,12 +62,17 @@ struct PatientGlanceView: View {
                         Label("Open full chart on iPhone", systemImage: "iphone")
                             .font(.caption)
                     }
+                    .frame(minHeight: SMDSpacing.minTapTarget)
                     .tint(SMDPalette.info.color)
                 }
             }
             .padding(SMDSpacing.screenMargin)
         }
         .navigationTitle(entry.name)
+        .onChange(of: patients.entries) { _, entries in
+            if !entries.contains(entry) { dismiss() }
+        }
+        .safeAreaInset(edge: .top) { ConnectivityBanner() }
     }
 
     /// Percent-encoded deep link (patient ids can contain URL-unsafe characters).

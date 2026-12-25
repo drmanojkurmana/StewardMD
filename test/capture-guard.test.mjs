@@ -40,8 +40,10 @@ function makeEnv({ native = true, platform = "android", pluginAvailable = true, 
   };
   const document = {
     readyState: "complete", head, documentElement,
+    getElementById: () => null,
+    body: { appendChild() {} },
     getElementsByTagName: (t) => (t === "img" ? imgs : []),
-    createElement: (t) => ({ tagName: t, textContent: "" }),
+    createElement: (t) => ({ tagName: t, textContent: "", id: "", setAttribute() {} }),
     addEventListener() {},
   };
   const plugin = {
@@ -49,8 +51,10 @@ function makeEnv({ native = true, platform = "android", pluginAvailable = true, 
     getState: () => Promise.resolve({ captured: false, platform }),
     setSecure: (o) => { calls.setSecure.push(o.secure); return Promise.resolve({ applied: platform === "android" }); },
   };
+  const store = {};
   const window = {
     innerWidth: 390, innerHeight: 844,
+    localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
     addEventListener() {},
     getComputedStyle: (e) => ({ position: e.position }),
     MutationObserver: class { constructor(cb) { this.cb = cb; observers.push(this); } observe() {} },
@@ -84,17 +88,17 @@ function makeEnv({ native = true, platform = "android", pluginAvailable = true, 
   return { window, document, calls, listeners, classes, head, flush, addImg, removeImg, mutate, guard: window.SMD_CaptureGuard, observers };
 }
 
-test("android: FLAG_SECURE turns on while a real image is on screen and off when it leaves", () => {
+test("android: screenshots allowed within daily allowance, FLAG_SECURE only after it is used up (other modules 10/day)", () => {
   const env = makeEnv({ platform: "android" });
-  assert.deepEqual(env.calls.setSecure, [false], "initial scan reports no image");
+  assert.deepEqual(env.calls.setSecure, [false], "allowance remains: not secure");
   const img = env.addImg("/" + REAL);
   env.mutate();
-  assert.deepEqual(env.calls.setSecure, [false, true]);
-  env.mutate();
-  assert.deepEqual(env.calls.setSecure, [false, true], "no repeat call while state is unchanged");
-  env.removeImg(img);
-  env.mutate();
-  assert.deepEqual(env.calls.setSecure, [false, true, false]);
+  assert.deepEqual(env.calls.setSecure, [false], "real image alone no longer blocks within allowance");
+  for (let i = 0; i < 10; i++) env.listeners.screenshot({});
+  assert.deepEqual(env.calls.setSecure, [false, true], "10 other-module screenshots used: secure on");
+  assert.equal(env.guard.state().counts.other, 10);
+  assert.equal(env.guard.state().limits.other, 10);
+  assert.equal(env.guard.state().limits.prep, 20);
 });
 
 test("android: an off-screen or zero-size real image does not set FLAG_SECURE", () => {
@@ -113,7 +117,7 @@ test("only /learn/media/real/ images count, for any module", () => {
   assert.deepEqual(env.calls.setSecure, [false]);
   env.addImg("https://img.stewardmd.in/ophthalmos/learn/media/real/oct-1.webp");
   env.mutate();
-  assert.deepEqual(env.calls.setSecure, [false, true]);
+  assert.deepEqual(env.calls.setSecure, [false], "within allowance: still screenshot-able");
 });
 
 test("containers are marked; static ones get the 's' marker so the overlay can position", () => {

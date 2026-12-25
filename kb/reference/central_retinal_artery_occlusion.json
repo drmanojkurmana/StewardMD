@@ -20,9 +20,9 @@
       "Presents as sudden, painless, profound loss of vision in one eye, often to counting fingers or worse",
       "A relative afferent pupillary defect is present in the affected eye",
       "Fundoscopy shows a pale, oedematous retina with a classic cherry-red spot at the fovea and attenuated, segmented ('cattle-trucking') arterioles",
-      "It is effectively a stroke of the eye — treat as a time-critical emergency and investigate the same as an acute cerebral ischaemic event",
+      "It is effectively a stroke of the eye: treat as a time-critical emergency and investigate the same as an acute cerebral ischaemic event",
       "Always exclude giant cell arteritis in older patients by asking about jaw claudication, scalp tenderness, and headache and checking inflammatory markers",
-      "Immediate measures aim to dislodge or reperfuse (ocular massage, lowering intraocular pressure), though evidence for benefit is limited once the window has passed",
+      "Conservative measures to dislodge or reperfuse (ocular massage, lowering intraocular pressure) have no proven benefit, and IV thrombolysis did not beat aspirin in the 2026 TenCRAOS trial",
       "Urgent referral for stroke workup (carotid imaging, cardiac source, vascular risk factors) is essential to prevent a subsequent cerebral stroke"
     ],
     "pathophysiology": "Central retinal artery occlusion results from acute interruption of blood flow in the central retinal artery, most often from an embolus (carotid or cardiac) or from thrombosis, arteritis, or vasospasm. The inner retina, supplied by this artery, is exquisitely sensitive to ischaemia; sudden occlusion causes rapid infarction and oedema of the inner retinal layers. The fovea, supplied by the underlying choroid, retains its colour and stands out as a cherry-red spot against the surrounding pale, opaque ischaemic retina. Irreversible neuronal damage occurs within a short ischaemic window.",
@@ -43,7 +43,7 @@
       "Blood pressure, glucose, and lipid assessment; OCT and fluorescein angiography as adjuncts"
     ],
     "redFlags": [
-      "Time-critical emergency — inner retinal infarction becomes irreversible within a short window, so treat and refer immediately",
+      "Time-critical emergency: inner retinal infarction becomes irreversible within a short window, so treat and refer immediately",
       "Suspected giant cell arteritis threatens the fellow eye and requires urgent systemic treatment without waiting for biopsy",
       "It is a warning of systemic embolic disease with high risk of subsequent cerebral stroke",
       "Bilateral or ophthalmic artery involvement suggesting a major vascular or arteritic process"
@@ -57,12 +57,15 @@
     ],
     "references": [
       "Parsons' Diseases of the Eye",
-      "Kanski's Clinical Ophthalmology"
+      "Kanski's Clinical Ophthalmology",
+      "Mac Grory B, Schrag M, Biousse V, et al. Management of Central Retinal Artery Occlusion: A Scientific Statement From the American Heart Association. Stroke 2021;52(6):e282-e294. doi:10.1161/STR.0000000000000366",
+      "Ryan SJ, Jorstad OK, Skjelland M, et al. A Randomized Trial of Tenecteplase in Acute Central Retinal Artery Occlusion (TenCRAOS). N Engl J Med 2026. PMID 41604638"
     ],
     "crossLinks": [],
     "management": [
       "Treat as a stroke of the eye with emergency referral and the same acute pathway and workup as cerebral ischaemia",
-      "Immediate reperfusion attempts within the ischaemic window using ocular massage and measures to lower intraocular pressure such as anterior chamber paracentesis and pressure-lowering drugs",
+      "Conservative measures such as ocular massage, anterior chamber paracentesis and pressure-lowering drugs have no proven benefit and may cause harm, so they should not delay stroke-pathway assessment",
+      "In the TenCRAOS randomised trial (2026), IV tenecteplase 0.25 mg/kg within 4.5 hours did not improve visual recovery compared with aspirin 300 mg (20% vs 24%) and caused serious bleeding, including one fatal intracranial haemorrhage, so routine thrombolysis outside a trial is not supported",
       "Urgent exclusion and treatment of giant cell arteritis with high-dose corticosteroids when suspected in older patients",
       "Secondary prevention with antiplatelet therapy and control of hypertension, diabetes and hyperlipidaemia",
       "Carotid and cardiac evaluation for an embolic source with directed treatment such as carotid endarterectomy or anticoagulation for atrial fibrillation",
@@ -242,13 +245,13 @@
           "cite": "c1"
         },
         {
-          "parameter": "Ocular massage and pressure lowering",
+          "parameter": "Avoid unproven conservative measures",
           "cells": [
             {
-              "text": "Ocular massage; anterior chamber paracentesis and pressure-lowering drugs"
+              "text": "Ocular massage, anterior chamber paracentesis and pressure-lowering drugs are not recommended"
             },
             {
-              "text": "Reperfusion attempts; benefit limited once the window has passed"
+              "text": "No proven benefit and possible harm (AHA 2021); IV thrombolysis was not better than aspirin in TenCRAOS"
             }
           ],
           "cite": "c1"
@@ -367,7 +370,7 @@
         {
           "id": "n8",
           "type": "action",
-          "text": "Ocular massage and measures to lower intraocular pressure within the window",
+          "text": "Urgent stroke-pathway assessment; ocular massage and pressure lowering are not recommended",
           "cite": "c1"
         },
         {

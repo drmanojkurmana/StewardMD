@@ -75,13 +75,13 @@
   // group by section exactly like the design; steps whose target is absent auto-skip.
   var APP_TOUR = [
     { sel: ".rnav-qa,.v4-qc,.v3-primary", title: "Start here every shift",
-      body: "Your most-used actions sit up top — start a structured Case, get a live differential with Dx Patient, check drugs, or open the calculators. Whatever the moment calls for." },
+      body: "Your most-used actions sit up top: start a structured Case, get a live differential with Dx Patient, check drugs, or open the calculators. Whatever the moment calls for." },
     { sel: ".rnav-qrow,.v4-tiles,.v3-qc", title: "Jump to any ward tool",
-      body: "Syndromes, Ward Sync, the ICU dashboard and your unit Antibiogram are one tap away — no digging through menus mid-round." },
+      body: "Syndromes, Ward Sync, the ICU dashboard and your unit Antibiogram are one tap away: no digging through menus mid-round." },
     { sel: ".rnav-grid,.v4-grid", title: "Reference at the bedside",
-      body: "Calculators, a Drugs & interactions checker, Electrolyte correction and protocol Guides — the everyday tools, always to hand." },
+      body: "Calculators, a Drugs & interactions checker, Electrolyte correction and protocol Guides: the everyday tools, always to hand." },
     { sel: ".rnav-tabbar,.v3-tabbar", title: "Always know where you are",
-      body: "Home, Cases, Drugs and More stay pinned to the bottom, with MaiK — your AI assistant — front and centre. One tap always brings you back here." },
+      body: "Home, Cases, Drugs and More stay pinned to the bottom, with MaiK, your AI assistant, front and centre. One tap always brings you back here." },
     { sel: '.rnav-qc[data-act="hospital"],[data-act="hospital"]', kind: "tap", optional: true,
       title: "Open your patient hub", tapHint: "Tap Hospital+",
       body: "ICU, OPD, Ward Sync and FollowCare all live inside Hospital+, your admitted-patient hub. Tap it to take a look." }
@@ -96,17 +96,17 @@
   var ICU_TOUR = [
     // ── Board orientation ──
     { group: "board", live: ".icu-v2-uhead-top,.icu-v2-uhead", title: "Your whole unit, one screen",
-      body: "This is your ICU unit board — every patient you’re covering in one place. The header shows the unit and how many patients are on your list." },
+      body: "This is your ICU unit board: every patient you’re covering in one place. The header shows the unit and how many patients are on your list." },
     { group: "board", live: ".icu-v2-strip", title: "Triage in a single glance",
-      body: "Patients are counted by acuity — Critical, Needs review, Stable. Tap any count to filter the board, so on a busy shift you see the sickest first." },
+      body: "Patients are counted by acuity: Critical, Needs review, Stable. Tap any count to filter the board, so on a busy shift you see the sickest first." },
     { group: "board", live: ".icu-v2-attn", title: "Who needs you first",
       body: "“Needs your attention” pulls the critical and review patients to the top, each with the reason why. Start your round here." },
     // ── Group mode / shared unit ──
     { group: "board", live: '.icu-v2-gswitch,.icu-v2-utitle,[data-icu-act="grppick"],[data-icu-act="unitpick"]', title: "Work as a team",
-      body: "Tap the unit name to open or create a shared unit. Your whole team then sees the same live board, patients, tasks and handovers in real time — and presence shows who else is viewing." },
+      body: "Tap the unit name to open or create a shared unit. Your whole team then sees the same live board, patients, tasks and handovers in real time, and presence shows who else is viewing." },
     // ── Notifications ──
     { group: "board", live: '.icu-v2-ubtn[data-icu-act="icualerts"],[data-icu-act="icualerts"]', title: "Never miss a change",
-      body: "The bell badges unread alerts. Tap it for the Alerts feed — critical changes, new orders, completed tasks and handovers, gathered across every bed." },
+      body: "The bell badges unread alerts. Tap it for the Alerts feed: critical changes, new orders, completed tasks and handovers, gathered across every bed." },
     // ── Open a patient ── (stays on the board so the USER taps; only runs when a real card exists)
     { group: "board", open: true, live: ".icu-v2-card", kind: "tap", doneSel: ".icu-v2-banner", tapHint: "Tap a patient card", title: "Anatomy of a patient card",
       body: "Each card shows the bed, name, diagnosis, an acuity pill and key vitals, colour-tinted so danger stands out. Tap a card to open that patient." },
@@ -114,35 +114,35 @@
     { group: "patient", live: ".icu-v2-banner", title: "The patient workspace",
       body: "The banner takes the patient’s acuity colour, and carries the name, bed, age/sex, ICU day and diagnosis. Tap ‹ any time to go back to the board." },
     { group: "patient", live: ".icu-v2-banner-vitals", title: "Live vitals, always in view",
-      body: "Key vitals stay pinned under the banner as you move between sections — never more than a glance away." },
+      body: "Key vitals stay pinned under the banner as you move between sections: never more than a glance away." },
     { group: "patient", live: ".icu-v2-presence", title: "Saved, and in sync",
-      body: "Everything you enter is saved automatically. In a shared unit you’ll see teammates’ avatars here — who else is viewing — and a live-sync indicator." },
+      body: "Everything you enter is saved automatically. In a shared unit you’ll see teammates’ avatars here, who else is viewing, and a live-sync indicator." },
     { group: "patient", live: ".icu-v2-tabwrap,.icu-v2-tabs", title: "Five focused workspaces",
       body: "Overview, Monitoring, Care Plan, Rounds and Records. Each groups the tools for one part of the work, so the screen never feels crowded." },
-    { group: "patient", tab: "overview", live: ".icu-vitals", title: "Overview — the full picture",
+    { group: "patient", tab: "overview", live: ".icu-vitals", title: "Overview: the full picture",
       body: "The Overview brings every vital and key lab onto one screen, with today’s goals. Values outside the safe range are flagged so what needs action stands out." },
     { group: "patient", live: '[data-icu-act="ws:monitoring"]', kind: "tap", doneSel: ".icu-subnav,.icu-elyte-alerts", tapHint: "Tap Monitoring", title: "Let’s look at Monitoring",
       body: "Open the Monitoring workspace to see how StewardMD interprets results and guides correction." },
     { group: "patient", ws: "monitoring", tab: "lytes", live: ".icu-elyte-alerts", title: "The app flags the danger for you",
-      body: "StewardMD interprets every result and surfaces the alerts first — severe hyperkalaemia, hyponatraemia, acidosis — so you read the clinical picture, not just raw numbers." },
+      body: "StewardMD interprets every result and surfaces the alerts first, severe hyperkalaemia, hyponatraemia, acidosis, so you read the clinical picture, not just raw numbers." },
     { group: "patient", ws: "monitoring", tab: "lytes", live: ".icu-elyte-alerts,.icu-v2-body", title: "Colour tells the story",
-      body: "Each electrolyte is colour-coded — red critical, amber out-of-range, normal in white. Tap a tile to enter a value and get a suggested correction." },
+      body: "Each electrolyte is colour-coded: red critical, amber out-of-range, normal in white. Tap a tile to enter a value and get a suggested correction." },
     // ── Deep clinical review (Care Plan → Diagnosis) ──
     { group: "patient", ws: "careplan", live: '[data-icu-act="corrdeep"]', title: "Deep clinical review",
-      body: "In Care Plan → Diagnosis, StewardMD can run a deep clinical review — correlating findings, labs, imaging and vitals against the evidence to sharpen the differential and flag what’s been missed." },
+      body: "In Care Plan → Diagnosis, StewardMD can run a deep clinical review: correlating findings, labs, imaging and vitals against the evidence to sharpen the differential and flag what’s been missed." },
     // ── Rounds & tasks ──
     { group: "patient", tab: "rounds", live: '.icu-v2-addround,[data-icu-act="grpround"],.icu-v2-tab[data-icu-act="tab:rounds"]', title: "Rounds & tasks",
-      body: "Rounds captures instructions and tasks — each with a priority and who it’s for. In a shared unit, posting an instruction pushes it to the right people and tracks it through to completion." },
+      body: "Rounds captures instructions and tasks: each with a priority and who it’s for. In a shared unit, posting an instruction pushes it to the right people and tracks it through to completion." },
     // ── Handover ──
     { group: "patient", live: '.icu-v2-handover,[data-icu-act="tab:handover"]', title: "Handover in one tap",
-      body: "The ⇄ button builds a clean SBAR summary — vitals, labs, active problems and plan — ready for the on-call team." },
+      body: "The ⇄ button builds a clean SBAR summary, vitals, labs, active problems and plan, ready for the on-call team." },
     { group: "patient", live: '.icu-v2-back,[data-icu-act="icuboard"]', kind: "tap", doneSel: ".icu-v2-uhead", tapHint: "Tap ‹ to go back", title: "Back to the whole unit",
       body: "Tap ‹ to return to the board and switch patients. Each keeps their own vitals, labs, goals and tasks." },
     // ── Unit tools + notification settings ──
     { group: "board", live: ".icu-v2-bottombar", title: "Your unit tools",
       body: "Unit brings you here; Alerts collects events across every bed; Team shows who’s on and lets you share the unit; Admit adds a new patient." },
     { group: "board", live: '.icu-v2-bottombar [data-icu-act="icusettings"],[data-icu-act="icusettings"]', title: "Tune it to you",
-      body: "Settings is where you switch on group mode and fine-tune notifications — mute routine chatter while critical and overdue alerts always come through." },
+      body: "Settings is where you switch on group mode and fine-tune notifications: mute routine chatter while critical and overdue alerts always come through." },
     { group: "board", live: null, title: "You’re ready to round 🎉", cta: "Finish",
       body: "That’s the ICU end to end: scan the unit → open a patient → review, correct and reason → assign tasks → hand over → move on, with your team in sync. Replay this tour any time from Menu → About & Help." }
   ];
@@ -632,7 +632,7 @@
     });
     if (!hasCards) {
       var done = list[list.length - 1];
-      if (done && !done.live) done.body = "Your unit board lives here — patients, acuity and alerts in one place. Admit a patient and you unlock the full workspace: vitals, labs, deep clinical review, tasks and one-tap handover. Replay this tour any time from Menu → About & Help.";
+      if (done && !done.live) done.body = "Your unit board lives here: patients, acuity and alerts in one place. Admit a patient and you unlock the full workspace: vitals, labs, deep clinical review, tasks and one-tap handover. Replay this tour any time from Menu → About & Help.";
     }
     return list;
   }
@@ -691,7 +691,7 @@
       ICU.reset();
       var st = ICU.state();
       st.patient.name = "Test Patient"; st.patient.age = 58; st.patient.sex = "m"; st.patient.bed = "04";
-      st.patient.diagnosis = "Septic shock — demo"; st.patient.weightKg = 70; st.patient.icuDay = 3;
+      st.patient.diagnosis = "Septic shock: demo"; st.patient.weightKg = 70; st.patient.icuDay = 3;
       st.patient.mrn = "DEMO-TOUR"; st.patient.doctor = "Dr Test";                   // markers for purge
       try { st.patient._id = "demo_tour_" + Date.now(); } catch (e) {}
       // Septic-shock picture, randomised within critical bands so it lights every feature.
@@ -764,11 +764,11 @@
         '<div class="smdt-wel-ic"><img src="/mark-white.png" alt="StewardMD"></div>' +
         '<div class="smdt-wel-brand">Steward<b>MD</b></div>' +
         '<div class="smdt-wel-h">Welcome, Doctor.</div>' +
-        '<p class="smdt-wel-p">Let’s take two minutes to get you comfortable. First — which best describes you? We’ll tailor the tour.</p>' +
+        '<p class="smdt-wel-p">Let’s take two minutes to get you comfortable. First, which best describes you? We’ll tailor the tour.</p>' +
         '<div class="smdt-roles">' + roles + "</div>" +
       "</div>" +
       '<button class="smdt-wel-cta" data-w="start">Start the guided tour  →</button>' +
-      '<button class="smdt-wel-skip" data-w="skip">Skip — I’ll explore on my own</button>';
+      '<button class="smdt-wel-skip" data-w="skip">Skip: I’ll explore on my own</button>';
     _welEl.style.display = "flex";
     _welEl.onclick = function (e) {
       var role = e.target.closest && e.target.closest("[data-role]");
@@ -928,6 +928,13 @@
       if (_sessionShown || !shouldAuto() || !homeForeground()) return;
       _sessionShown = true;
       var O = window.SMD_OB2;
+      // Owner, 2026-12-18: the full-screen welcome (welcome-hero.js) shows here, once per account, right after
+      // sign-up. Get started carries on below exactly as before; Skip goes straight to Home.
+      if (O && O.welcomeAfter && O.welcomeAfter(function (skipped) { if (!skipped) firstRun(O); })) return;
+      firstRun(O);
+    }, 650);
+  }
+  function firstRun(O) {
       if (O && O.shouldRun()) {
         O.run().then(function (r) { if (!(r && r.inPrep)) setTimeout(function () { try { startAppTour(); } catch (e) {} }, 400); });
         return;
@@ -941,7 +948,6 @@
       // Finished v2 on this device: the role was asked there, so go straight to the tour.
       if (O && O.doneHere()) { try { startAppTour(); } catch (e) {} return; }
       try { showWelcome(false); } catch (e) {}
-    }, 650);
   }
   function watch() {
     var tries = 0;

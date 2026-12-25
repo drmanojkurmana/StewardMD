@@ -35,6 +35,7 @@ struct ReferenceGauge: View {
             }
         }
         .frame(height: 14)
-        .accessibilityLabel("Reference range \(low) to \(high), value \(value)")
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Reference range \(String(format: "%g", low)) to \(String(format: "%g", high)), value \(String(format: "%g", value))")
     }
 }

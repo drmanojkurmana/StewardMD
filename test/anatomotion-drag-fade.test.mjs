@@ -1,0 +1,14 @@
+import assert from 'node:assert'; import fs from 'node:fs';
+const mjs=fs.readFileSync(new URL('../anatomotion.mjs',import.meta.url),'utf8');
+const css=fs.readFileSync(new URL('../anatomotion.css',import.meta.url),'utf8');
+assert.match(mjs,/controls\.enablePan = true/,'pan enabled');
+assert.match(mjs,/screenSpacePanning = true/,'screen-space pan drags model up/down');
+assert.match(mjs,/TWO: THREE\.TOUCH\.DOLLY_PAN/,'two-finger pan');
+assert.match(mjs,/sheetFrac \/ 2 - 0\.05/,'model centred in visible stage above sheet');
+assert.doesNotMatch(mjs,/setViewOffset\(w, h, 0, w > 700 \? -h/,'old downward offset gone');
+assert.match(mjs,/E\.panMax/,'pan clamped so model cannot be lost');
+assert.match(mjs,/setTimeout\(\(\) => \{[^}]*am-boxes-faded[^}]*\}, 2000\)/,'boxes fade after 2s');
+assert.match(mjs,/pointerdown.*wakeBoxes/,'touch/click brings boxes back');
+assert.match(css,/\.am-boxes-faded :is\([^)]*\.am-meters[^)]*\) \{ background-color: transparent;[^}]*text-shadow: var\(--st-halo\)/,'boxes melt away, the words stay readable (am15)');
+assert.doesNotMatch(css,/\.am-boxes-faded[^}]*opacity: \.\d/,'words are never faded to near nothing');
+console.log('anatomotion drag-fade assertions pass');

@@ -59,16 +59,10 @@
     Object.keys(row).forEach(function (k) { if (!skip[k] && row[k] != null && typeof row[k] !== "object") p.push(k.replace(/_/g, " ") + " " + row[k]); });
     return p.join(", ") + (row.unit ? " (" + row.unit + ")" : "");
   }
-  function calcHtml(A, doc, c, d) {
+  function calcResultHtml(A, doc, c, d) {
     var esc = A.esc, rv = recordVals(d), vals = {}, h = "";
     (c.inputs || []).forEach(function (i) { vals[i.var] = S.vals[c.id + ":" + i.var] != null && S.vals[c.id + ":" + i.var] !== "" ? S.vals[c.id + ":" + i.var] : rv[i.var]; });
     var r = evaluate(c, vals, PE().context(d), { maturity: S.maturity });
-    h += '<div class="nh-row"><div class="nh-lbl">' + esc(c.name) + "</div>";
-    (c.inputs || []).forEach(function (i) {
-      if (i.var === "maturity") { h += '<span class="nh-seg" role="group" aria-label="Maturity"><button type="button" data-proc-mat="preterm" aria-pressed="' + (S.maturity === "preterm") + '">Preterm</button><button type="button" data-proc-mat="term" aria-pressed="' + (S.maturity === "term") + '">Term</button></span>'; return; }
-      var fromRec = rv[i.var] != null && (S.vals[c.id + ":" + i.var] == null || S.vals[c.id + ":" + i.var] === "");
-      h += '<label>' + esc(i.label) + '<span class="nh-u"><input inputmode="decimal" data-proc="' + esc(c.id + ":" + i.var) + '" value="' + esc(S.vals[c.id + ":" + i.var] || "") + '" placeholder="' + esc(fromRec ? String(rv[i.var]) + " (from baby details)" : "") + '"><span>' + esc(i.unit || "") + "</span></span></label>";
-    });
     var line = "";
     if (r.error) h += A.note(r.error, "info");
     else if (r.needs) h += A.note("Enter " + r.needs.map(function (n) { var i = (c.inputs || []).filter(function (x) { return x.var === n; })[0]; return i ? i.label.toLowerCase() : n; }).join(", ") + ".", "info");
@@ -83,18 +77,28 @@
     }
     h += '<div class="nh-work" style="font-family:inherit">' + esc(c.formula.text || "") + "</div>" + A.srcLine(doc, c) + (c.also ? A.srcLine(doc, c.also) : "");
     (c.notes || []).forEach(function (n) { h += A.note(n.text, "info") + A.srcLine(doc, n); });
-    h += "</div>";
     return { html: h, line: line ? c.name + ": " + line : "" };
+  }
+  function calcHtml(A, doc, c, d) {
+    var esc = A.esc, rv = recordVals(d), h = '<div class="nh-row"><div class="nh-lbl">' + esc(c.name) + "</div>";
+    (c.inputs || []).forEach(function (i) {
+      if (i.var === "maturity") { h += '<span class="nh-seg" role="group" aria-label="Maturity"><button type="button" data-proc-mat="preterm" aria-pressed="' + (S.maturity === "preterm") + '">Preterm</button><button type="button" data-proc-mat="term" aria-pressed="' + (S.maturity === "term") + '">Term</button></span>'; return; }
+      var fromRec = rv[i.var] != null && (S.vals[c.id + ":" + i.var] == null || S.vals[c.id + ":" + i.var] === "");
+      h += '<label>' + esc(i.label) + '<span class="nh-u"><input inputmode="decimal" data-proc="' + esc(c.id + ":" + i.var) + '" value="' + esc(S.vals[c.id + ":" + i.var] || "") + '" placeholder="' + esc(fromRec ? String(rv[i.var]) + " (from baby details)" : "") + '"><span>' + esc(i.unit || "") + "</span></span></label>";
+    });
+    var res = calcResultHtml(A, doc, c, d);
+    h += '<div data-proc-res="' + esc(c.id) + '">' + res.html + "</div></div>";
+    return { html: h, line: res.line };
   }
   function screen(el, A) {
     el.innerHTML = '<section class="nh-card"><div class="nh-none">Loading…</div></section>';
     A.dataOrNull("procedures").then(function (doc) {
-      var esc = A.esc, d = A.neo();
+      var esc = A.esc, d = A.neo(), calcs = [];
       var h = '<section class="nh-card"><h3>Lines and tubes ' + (doc ? A.badge(doc) : "") + '</h3><div class="nh-work" style="font-family:inherit">Pick what you are doing:</div><div class="nh-tabs" role="group" aria-label="Procedure">' + GROUPS.map(function (g) { return '<button type="button" data-proc-grp="' + esc(g[0]) + '" aria-pressed="' + (S.grp === g[0]) + '">' + esc(LABEL[g[0]] || g[0]) + "</button>"; }).join("") + "</div>";
       if (!doc) h += A.noData("procedures");
       else {
         var re = GROUPS.filter(function (g) { return g[0] === S.grp; })[0][1], lines = [];
-        var calcs = (doc.calcs || []).filter(function (c) { return re.test(c.id) && (S.grp !== "UAC" || !/^uvc-/.test(c.id) && (c.catheter !== "UVC")) && (S.grp !== "UVC" || !/^uac-/.test(c.id) && (c.catheter !== "UAC")); });
+        calcs = (doc.calcs || []).filter(function (c) { return re.test(c.id) && (S.grp !== "UAC" || !/^uvc-/.test(c.id) && (c.catheter !== "UVC")) && (S.grp !== "UVC" || !/^uac-/.test(c.id) && (c.catheter !== "UAC")); });
         if (!calcs.length) h += A.noData(S.grp);
         calcs.forEach(function (c) { var x = calcHtml(A, doc, c, d); h += x.html; if (x.line) lines.push(x.line); });
         h += A.note("Check every line and tube tip on an X-ray or scan before using it.", "info") + A.actionsHtml("proc");
@@ -102,7 +106,19 @@
       }
       h += '<div class="nh-row"><div class="nh-lbl">Step-by-step guides</div>' + GUIDES.map(function (g) { return '<button type="button" class="nh-li" data-proc-guide="' + esc(g[0]) + '"><span>' + esc(g[1]) + "</span><small>Knowledge Library</small></button>"; }).join("") + "</div></section>";
       el.innerHTML = h;
-      el.oninput = function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-proc"); if (!k) return; S.vals[k] = e.target.value; var pos = e.target.selectionStart; screen(el, A); setTimeout(function () { var n = el.querySelector('[data-proc="' + k + '"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } }, 0); };
+      el.oninput = function (e) {
+        var k = e.target.getAttribute && e.target.getAttribute("data-proc"); if (!k) return;
+        S.vals[k] = e.target.value;
+        if (!doc) return;
+        var nextLines = [], curD = A.neo();
+        calcs.forEach(function (c) {
+          var box = el.querySelector('[data-proc-res="' + c.id + '"]');
+          var res = calcResultHtml(A, doc, c, curD);
+          if (box) box.innerHTML = res.html;
+          if (res.line) nextLines.push(res.line);
+        });
+        A.setSheet("proc", { title: S.grp + " calculations", tag: "Neonatal procedures", lines: ["Baby: " + G.SMD_NEO.summary()].concat(nextLines) });
+      };
       el.onclick = function (e) {
         var t = e.target.closest && e.target; if (!t) return;
         var g = t.closest("[data-proc-grp]"); if (g) { S.grp = g.getAttribute("data-proc-grp"); screen(el, A); return; }

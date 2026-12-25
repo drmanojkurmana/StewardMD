@@ -44,7 +44,7 @@ function pmidOf(rec) {
   return /^[0-9]+$/.test(pmid) ? pmid : "";
 }
 
-/* The three match keys for one record. A key is "" when it cannot match. */
+/* The match keys for one record. A key is "" when it cannot match. */
 export function recordKeys(rec) {
   const title = normaliseTitle(rec.title);
   const author = firstAuthorKey(rec.authors);
@@ -55,6 +55,9 @@ export function recordKeys(rec) {
     title: title && author && year !== null && Number.isFinite(year)
       ? title + "|" + year + "|" + author
       : "",
+    /* A repeat stored with a "#dup-" suffix is the same source record. A "t..." ID is
+     * only a hash of the title, year and author, which may be blank, so it proves nothing. */
+    self: rec.source && rec.externalId && !/^t[0-9a-z]+(#|$)/.test(String(rec.externalId)) ? rec.source + "|" + String(rec.externalId).replace(/#dup-\w+$/, "") : "",
   };
 }
 
@@ -79,10 +82,10 @@ export function dedupRecords(records) {
     parent.set(rec.id, rec.id);
     byId.set(rec.id, rec);
   }
-  const doiSeen = new Map(), pmidSeen = new Map(), titleSeen = new Map();
+  const doiSeen = new Map(), pmidSeen = new Map(), titleSeen = new Map(), selfSeen = new Map();
   for (const rec of records) {
     const keys = recordKeys(rec);
-    for (const [key, seen] of [["doi", doiSeen], ["pmid", pmidSeen], ["title", titleSeen]]) {
+    for (const [key, seen] of [["doi", doiSeen], ["pmid", pmidSeen], ["title", titleSeen], ["self", selfSeen]]) {
       const v = keys[key];
       if (!v) continue;
       if (seen.has(v)) union(rec.id, seen.get(v));

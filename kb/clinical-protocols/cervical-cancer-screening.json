@@ -1,0 +1,104 @@
+{
+ "id": "cervical-cancer-screening",
+ "title": "Cervical cancer screening",
+ "subject": "obstetrics-gynaecology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Cervical cancer screening",
+  "Pap smear",
+  "HPV DNA testing",
+  "Visual inspection with acetic acid",
+  "CIN screening"
+ ],
+ "summary": "Screen women using primary high-risk HPV DNA testing every 5 to 10 years (WHO/FOGSI gold standard, starting age 25 to 30) or Pap cytology every 3 years (or VIA every 3 to 5 years in resource-limited Indian clinics), refer any visible suspicious cervical growth directly for punch biopsy regardless of Pap result, and vaccinate girls against HPV.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Cervical cancer is the second most common cancer in Indian women and is >99% driven by persistent high-risk HPV (especially types 16 and 18) with a 10 to 15 year precancerous CIN window.",
+    "Screening is strictly for ASYMPTOMATIC women; post-coital bleeding, intermenstrual bleeding, postmenopausal bleeding, or foul-smelling blood-stained discharge are SYMPTOMS requiring direct speculum exam and biopsy, NOT a routine Pap smear.",
+    "Risk factors: early sexual debut, multiple partners, high parity, smoking, HIV/immunosuppression."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Ask specifically for red-flag bleeding symptoms (post-coital, intermenstrual, postmenopausal), if present, perform a direct speculum exam and biopsy any visible lesion immediately.",
+    "Select the best available screening modality: Primary hrHPV DNA test (preferred q5 yr; WHO q5 to 10 yr) > Co-testing (HPV + Pap q5 yr) > Liquid-based/conventional Pap smear (q3 yr) > VIA (3 to 5% acetic acid visual inspection q3 to 5 yr in low-resource Indian settings).",
+    "Start screening at age 25 (ACOG/ACS/FOGSI) or 30 (WHO/NPCDCS India); for women living with HIV, start at age 25 (or within 1 yr of sexual activity) and screen every 3 years.",
+    "Confirm HPV vaccination status and offer catch-up HPV vaccination where eligible."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Primary high-risk HPV DNA test (clinician-collected or validated self-sampling; genotyping for HPV 16/18).",
+    "Cervical cytology (Liquid-Based Cytology or conventional Pap smear).",
+    "Visual Inspection with 3 to 5% Acetic Acid (VIA) for screen-and-treat primary care programmes in India.",
+    "Colposcopy with directed biopsy for abnormal results (HPV 16/18+, persistent hrHPV+, HSIL, ASC-H, AGC, or persistent LSIL/ASC-US)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Normal screening: Routine interval recall; exit screening at age 65 ONLY if adequate prior negative screening (2 consecutive negative HPV tests or 3 negative Pap smears in past 10 yr) and no CIN2+ in past 25 yr.",
+    "CIN 1 (low-grade): Usually regresses spontaneously, observe with repeat HPV/cytology in 12 months (do NOT overtreat young women).",
+    "CIN 2/3 (high-grade precancer): Excisional therapy, LEEP/LLETZ (Loop Electrosurgical Excision Procedure) or cold-knife conisation (preferred), OR thermal ablation/cryotherapy in VIA screen-and-treat programmes if fully visible transformation zone and no suspicion of invasion.",
+    "Invasive cancer on biopsy: Immediate referral to gynaecologic oncology for FIGO staging (MRI pelvis/PET-CT) and radical hysterectomy or concurrent cisplatin-chemoradiation.",
+    "No drug treats CIN; prevention is via HPV vaccination."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Any visible ulcerated, fungating, or friable cervical mass (urgent gynaecology/oncology referral for immediate biopsy, do NOT wait for Pap!).",
+    "HPV 16/18 positive, HSIL, ASC-H, AGC, or VIA-positive lesion ineligible for ablation (refer for colposcopy)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Doing a Pap smear on a visible bleeding cervical tumour instead of a direct punch biopsy (necrotic blood causes false-negative Pap smears!).",
+    "Overtreating CIN 1 in young women with LEEP/conisation (increases future preterm birth risk).",
+    "Stopping screening in a woman over 65 who has NEVER had adequate prior negative tests."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "HPV Vaccine (Cervarix / Gardasil 4 / Gardasil 9 / Cervavac India)",
+   "dose": "India UIP (2026): single dose for girls age 14; IAP-ACVIP 2025: girls 9 to <15 yr = 1 dose (or 2 doses 0, 6 mo); boys 9 to <15 yr = 2 doses (0, 6 mo); age 15 to 26 yr or immunocompromised = 3 doses (0, 2, 6 mo) 0.5 mL IM deltoid."
+  },
+  {
+   "name": "Child/adolescent dose",
+   "dose": "Routine HPV vaccination starts at age 9 to 14 years; do NOT perform Pap smears in <21 to 25 yr."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "HPV vaccine is safe and recommended at standard doses."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Defer routine HPV vaccination until postpartum; Pap/HPV screening and colposcopy are safe in pregnancy, but avoid endocervical curettage (ECC) and defer LEEP unless invasive cancer is suspected."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ASCCP",
+   "title": "2019 ASCCP Risk-Based Management Consensus Guidelines for Abnormal Cervical Cancer Screening Tests and Cancer Precursors",
+   "year": 2020,
+   "url": "https://doi.org/10.1097/lgt.0000000000000525"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

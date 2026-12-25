@@ -31,3 +31,12 @@ test("a screen swapped inside a module fades up; a repaint of the same screen do
   assert.match(src, /function innerSwap/);
   assert.match(src, /same screen repainted/);
 });
+test("typing repaints never push: search lists update in place (Calculators Me -> Med, 2026-12-20)", () => {
+  // Focus in a text field means the mutation is a keystroke repaint, not a screen swap.
+  assert.match(src, /function typing\(\)/);
+  assert.match(src, /isContentEditable/);
+  assert.match(src, /reduced\(\) \|\| typing\(\)/);
+  // A list/grid block replaced by another of the same class is the same region repainted.
+  assert.match(src, /same list region repainted/);
+  assert.match(src, /goneCls\.indexOf\(String\(n\.className\)\)/);
+});

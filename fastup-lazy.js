@@ -61,7 +61,7 @@
     }, function (e) { m.loading = null; throw e; });
     return m.loading;
   }
-  function shown(p) { try { return G.SMD_LOADER && G.SMD_LOADER.during ? G.SMD_LOADER.during(p) : p; } catch (e) { return p; } }
+  function shown(p, name) { try { return G.SMD_LOADER && G.SMD_LOADER.during ? G.SMD_LOADER.during(p, name) : p; } catch (e) { return p; } }
   function toast(msg) { try { if (G.toast) G.toast(msg); else if (G.SMD_TOAST && G.SMD_TOAST.show) G.SMD_TOAST.show(msg); } catch (e) {} }
   function idle(fn, ms) { if (G.requestIdleCallback) G.requestIdleCallback(fn, { timeout: ms || 4000 }); else setTimeout(fn, 200); }
 
@@ -82,7 +82,7 @@
     var R = G.SMD_RESEARCH = G.SMD_RESEARCH || {};
     G.SMD_RMD_MARK = { svg: mark };
     function stubOpen(opts) {
-      return shown(load("research")).then(function () {
+      return shown(load("research"), "research").then(function () {
         var S = G.SMD_RESEARCH;
         try { delete S.__lazy; } catch (e) {}
         if (S && S.open && S.open !== stubOpen) return S.open(opts);
@@ -107,7 +107,7 @@
       var stub = { __lazy: true, isOpen: function () { return false; }, close: function () {} };
       stub.open = function () {
         var args = arguments;
-        return shown(load(mod)).then(function () {
+        return shown(load(mod), mod).then(function () {
           var real = G[g];
           if (real && real.open && real !== stub) return real.open.apply(real, args);
           throw new Error(label + " did not start");
@@ -128,6 +128,21 @@
 
   // Insulin calculator (7 files). Its only outside use is Home's tile: INSULIN.open().
   STUBS.insulin = function () { openers("insulin", ["INSULIN"], "The insulin calculator"); };
+
+  // lazyparity1: once the app is up and idle, ResearchMD and the insulin calculator load in the background too, so every
+  // function other screens look for (thesis reminders, MaiK research actions, the offline queue) is there within seconds,
+  // as before. Kill switch: ?lazyidle=0 or localStorage smd_lazy_idle = "0".
+  (function () {
+    if (read("lazyidle", "smd_lazy_idle") === "0") return;
+    function warmAll() {
+      setTimeout(function () {
+        ["insulin", "research"].forEach(function (n, i) {
+          setTimeout(function () { idle(function () { if (mods[n] && !mods[n].loaded) load(n).then(null, function () {}); }, 8000); }, 4000 + i * 3000);
+        });
+      }, 2500);
+    }
+    if (D.readyState === "complete") warmAll(); else if (G.addEventListener) G.addEventListener("load", warmAll);
+  })();
 
   // Shared flag check for every FASTUP item: own flag (?fastup<item>= / smd_fastup_<item>) wins, else the umbrella.
   G.SMD_FASTUP = { on: function (item) { var v = read("fastup" + item, "smd_fastup_" + item); return v ? v === "1" : read("fastup", "smd_fastup") !== "0"; } };

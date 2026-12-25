@@ -24,7 +24,7 @@ const lv = (html, v) => html.match(new RegExp('<button[^>]*data-me-booklevel="' 
 test("one choice, three levels (2026-11-30): Standard by default, nothing removed", () => {
   const { E } = load();
   const h = E.bookExtrasHTML();
-  assert.match(h, /role="group" aria-label="Book on this phone"/);
+  assert.match(h, /role="group" aria-label="Knowledge base on this phone"/);
   // real switches: settings-ui.css restyles every [role=radio] as a transparent row (no track, no green), owner 2026-11-30
   assert.doesNotMatch(h, /data-me-booklevel="[a-z]+" role="radio"/);
   assert.match(lv(h, "std"), /class="smd-nav-sw on"[^>]*role="switch" aria-checked="true"/);
@@ -45,6 +45,7 @@ test("cancer level keeps its meaning-search switch: waits for the search pack, t
 test("guideline level: chosen automatically with MAiK Clinical; an explicit Standard choice wins", () => {
   const auto = load({ "stewardmd.maikPack": "maik-clinical" }, true).E.bookExtrasHTML();
   assert.match(lv(auto, "guide"), /aria-checked="true"/);
+  assert.equal(load({ "stewardmd.maikPack": "clinical-kompact-v1" }, true).E.bookExtrasHTML(), auto, "Clinical Kompact V1 gets the same book");
   const off = load({ "stewardmd.maikPack": "maik-clinical", smd_maik_kb_guide1: "0" }, true).E.bookExtrasHTML();
   assert.match(lv(off, "std"), /aria-checked="true"/);
 });
@@ -76,8 +77,8 @@ test("download lines: restart first, then a Download button for each, then 'down
   assert.doesNotMatch(h, /data-me-bookdl/);
   h = loadWith(ON, { SMD_EMBED_LOCAL: pack, SMD_MAIK_KB_STORE: kb("maik-lite-kb-onco1.jsonl", false), SMD_MAIK_BOOK_VEC: bv(false) }).bookExtrasHTML();
   assert.match(h, /data-me-bookdl="book"/); assert.match(h, /data-me-bookdl="vec"/);
-  assert.match(h, /Cancer book is not on this phone, 45 MB\./); assert.match(h, /Search data is not on this phone, 43 MB\./);
+  assert.match(h, /Cancer knowledge base is not on this phone, 45 MB\./); assert.match(h, /Search data is not on this phone, 43 MB\./);
   h = loadWith(ON, { SMD_EMBED_LOCAL: pack, SMD_MAIK_KB_STORE: kb("maik-lite-kb-onco1.jsonl", false, { downloading: true, frac: 0.42 }), SMD_MAIK_BOOK_VEC: bv(true) }).bookExtrasHTML();
-  assert.match(h, /Downloading cancer book, 42%/); assert.match(h, /Search data downloaded \(43 MB\)\./);
+  assert.match(h, /Downloading cancer knowledge base, 42%/); assert.match(h, /Search data downloaded \(43 MB\)\./);
   assert.doesNotMatch(h, /—/);
 });

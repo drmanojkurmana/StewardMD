@@ -5,6 +5,20 @@
    Loaded after ophthalmos-screens.js. */
 (function (G) {
   "use strict";
+
+  /* Credit only on tap (owner 2026-12-16: "No image should have a credit line unless i icon is pressed and seen",
+     "No gemini anywhere, I should see only StewardMD ORIGINAL"). Inside StewardMD this is its small
+     "Image attribution and license (i)" line (smd-attrib.js); elsewhere a tap-to-open line with the same words. */
+  function attribLine(info) {
+    if (G.SMD_ATTRIB) return G.SMD_ATTRIB.link(info);
+    var e = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+    var cr = String(info.cr || "").replace(/\s*\([^)]*\b(?:claude|gemini|ai-generated)\b[^)]*\)/ig, "");
+    var who = /stewardmd|maik(?:nowledge)?|redrawn|^$/i.test(cr) ? "StewardMD original" : cr;
+    var bits = [e(who)];
+    if (who !== "StewardMD original" && info.li) bits.push(e(info.li));
+    if (who !== "StewardMD original" && /^https:\/\//.test(info.u || "")) bits.push('<a href="' + e(info.u) + '" target="_blank" rel="noopener noreferrer">Source</a>');
+    return '<details class="oph-attrib" style="font-size:11px;margin-top:2px"><summary style="min-height:44px;cursor:pointer">Image attribution and license \u24d8</summary>' + bits.join(" · ") + "</details>";
+  }
   var O = G.OPHTHALMOS, I = O._internal, st = O._st, S = G.OPHTHALMOS_STAGE, D = G.OPHTHALMOS_DATA;
   var esc = I.esc, ico = I.ico, fmt = I.fmt;
   var GROUPS = [
@@ -72,7 +86,7 @@
       var m = b.img;
       return '<figure class="oph-fig"><button class="oph-fig-b" data-act="zoomfig" data-k="' + k + '" aria-label="Enlarge: ' + esc(m.alt) + '">' +
         '<img src="' + esc(I.imgUrl(m.src)) + '" alt="' + esc(m.alt) + '" width="' + m.w + '" height="' + m.h + '" loading="lazy" decoding="async"></button>' +
-        "<figcaption>" + md(m.caption) + ' <span class="oph-credit">' + esc(m.credit) + "</span></figcaption></figure>";
+        "<figcaption>" + md(m.caption) + attribLine({ cr: m.credit }) + "</figcaption></figure>";
     }
     return "";
   }
@@ -109,6 +123,9 @@
       '<p class="oph-meta">' + n.minutes + " min read · " + imgCount(n) + (imgCount(n) === 1 ? " real image" : " real images") +
       "</p>" +
       n.blocks.map(block).join("") +
+      (G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn()
+        ? '<div class="oph-redraw-slot" data-rf-key="note:' + esc(n.id) + '"></div>'
+        : "") +
       '<section class="oph-practise" aria-label="Practise this">' + practiseHtml(n) + "</section>" +
       '<h2 class="oph-nh" id="ophSrc">Sources</h2><ol class="oph-refs">' + srcs + "</ol>" +
       (nx ? '<button class="oph-nextnote" data-act="note" data-n="' + esc(nx.id) + '"><span class="oph-small">Next note</span><b>' + esc(nx.title) + "</b>" +
@@ -130,6 +147,29 @@
     } else markRead(n.id);
     st.onBack = function () { if (zoomEl) { closeZoom(); return true; } if (st.ret) return false; openList(n.id); return true; }; // st.ret: opened from a lesson
     st.onLeave = function () { if (io) io.disconnect(); io = null; if (zoomEl) { zoomEl.remove(); zoomEl = null; } };
+    if (G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor) {
+      var rfSlot = scroller && scroller.querySelector('.oph-redraw-slot[data-rf-key="note:' + n.id + '"]');
+      if (rfSlot) {
+        G.SMD_IMGLIB.redrawLinksFor("ophthalmos", "note:" + n.id).then(function (figs) {
+          if (!rfSlot.isConnected || !cur || cur.id !== n.id || !figs || !figs.length) return;
+          rfSlot.innerHTML = figs.slice(0, 6).map(function (f) {
+            var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+            var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+            var cap = (f.t || "") + (f.c ? ": " + f.c : "");
+            var leg = f.c || f.t || "";
+            var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+              ? G.KBFigure.redrawCaptionHtml(f, { creditClass: "oph-credit" })
+              : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t">' + esc(f.t || "") + "</b>" +
+                (leg ? '<span class="smd-rfig-leg">' + esc(leg) + "</span>" : "") +
+                '<span class="smd-rfig-cr oph-credit">Credits: StewardMD Original</span></figcaption>');
+            return '<figure class="oph-fig oph-redraw-fig"><button class="oph-fig-b" data-act="zoomrfig" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" data-rf-leg="' + esc(leg) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '">' +
+              '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
+              figCap + "</figure>";
+          }).join("");
+          if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(rfSlot, { selector: "img.oph-redraw-img" });
+        });
+      }
+    }
   }
 
   function markRead(id) {
@@ -175,6 +215,35 @@
   var A = I.ACTIONS;
   A.note = function (b) { openNote(b.getAttribute("data-n")); };
   A.zoomfig = function (b) { zoom(+b.getAttribute("data-k")); };
+  A.zoomrfig = function (b) {
+    var root = G.document.getElementById("smdOphthalmos");
+    if (!b || !root || zoomEl) return;
+    var im = b.querySelector("img");
+    var live = (im && (im.currentSrc || (im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src")))) || b.getAttribute("data-rf-src") || "";
+    var alt = b.getAttribute("data-rf-alt") || "Figure";
+    var cap = b.getAttribute("data-rf-cap") || "";
+    var leg = b.getAttribute("data-rf-leg") || cap;
+    var w = (im && im.naturalWidth) || 800, h = (im && im.naturalHeight) || 600;
+    zoomEl = G.document.createElement("div");
+    zoomEl.className = "oph-zoom pre";
+    zoomEl.setAttribute("role", "dialog");
+    zoomEl.setAttribute("aria-label", "Enlarged image");
+    var zCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+      ? G.KBFigure.redrawCaptionHtml({ c: leg }, { showTitle: false, captionClass: "oph-zcap", creditClass: "oph-credit" })
+      : ('<figcaption class="smd-rfig-cap oph-zcap"><span class="smd-rfig-leg">' + esc(leg) + '</span><span class="smd-rfig-cr oph-credit">Credits: StewardMD Original</span></figcaption>');
+    zoomEl.innerHTML = I.top("Close image", "Enlarged image", "Pinch, double-tap or + and -",
+        '<button class="oph-icon" data-act="zoomin" aria-label="Zoom in">' + ico("plus") + "</button>" +
+        '<button class="oph-icon" data-act="zoomfit" aria-label="Fit image">' + ico("target") + "</button>") +
+      '<div class="oph-stage" id="ophZStage"><img id="ophZImg" src="' + esc(live) + '" alt="' + esc(alt) + '" width="' + w + '" height="' + h + '" draggable="false" decoding="async"></div>' +
+      zCap;
+    zoomEl.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    Array.prototype.forEach.call(root.children, function (c) { c.inert = true; });
+    root.appendChild(zoomEl);
+    zoomEl._z = S.attach(G.document.getElementById("ophZStage"), G.document.getElementById("ophZImg"));
+    zoomEl._from = -1;
+    G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { if (zoomEl) zoomEl.classList.remove("pre"); }); });
+    try { zoomEl.querySelector(".oph-back").focus({ preventScroll: true }); } catch (e) {}
+  };
   A.zoomin = function () { if (zoomEl) zoomEl._z.zoomBy(1.5); };
   A.zoomfit = function () { if (zoomEl) zoomEl._z.reset(); };
   I.KEYS.note = function (e) {

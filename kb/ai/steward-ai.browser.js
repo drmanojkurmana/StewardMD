@@ -61,6 +61,7 @@
     try {
       var u = window.firebase && firebase.auth && firebase.auth().currentUser;
       p = (u && u.getIdToken) ? u.getIdToken().then(function (t) { if (t) headers["Authorization"] = "Bearer " + t; }).catch(function () {}) : Promise.resolve();
+      p = p.then(function(){ try{ if(window.firebase&&window.firebase.appCheck) return window.firebase.appCheck().getToken(false).then(function(r){ if(r&&r.token) headers["X-Firebase-AppCheck"]=r.token; }).catch(function(){}); }catch(e){} });
     } catch (e) { p = Promise.resolve(); }
     // Bounded: hybrid must never delay a MaiK answer if /api/retrieve is slow.
     var ac = (typeof AbortController !== "undefined") ? new AbortController() : null;
@@ -98,6 +99,10 @@
   var PRIORITY = ["reasoning", "harrison.pearl", "harrison.differential", "harrison.redFlag",
     "redFlags", "harrison.investigation", "investigation", "harrison.pathophysiology",
     "harrison.infectionMimic", "harrison.nonInfectiousMimic", "harrison.pitfall", "overview"];
+  // Cite2 (smd_maik_cite2, default OFF): when on, the package also carries the enrichment
+  // entry's own management items, full dose figures in treatment chunks, extra name forms
+  // and a matched clinical protocol. Flag off = byte-identical packages to before.
+  function cite2FlagOn() { try { return !!(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()); } catch (e) { return false; } }
 
   function loadScript(src) {
     return new Promise(function (res, rej) {
@@ -157,7 +162,8 @@
   // Derive citable chunks from loaded globals, mirroring kb/tools/build-kb-index.mjs
   // (Harrison enrichment sections + a disease overview). Offline; no 12 MB download.
   function deriveChunks() {
-    var out = [];
+    var out = [], NONE = [];   // one shared empty list, not two per chunk (148k chunks)
+    var _cite2 = cite2FlagOn();
     var EN = (window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId) || {};
     var CORE = (window.KB_CORE && (window.KB_CORE.diseases || window.KB_CORE.byId)) || null;
     var coreById = {};
@@ -167,7 +173,7 @@
       if (!text) return;
       var n = 0; for (var i = out.length - 1; i >= 0 && out[i].diseaseId === id; i--) if (out[i].section === section) n++;
       out.push({ chunkId: id + "#" + section + "#" + (n + 1), diseaseId: id, diseaseName: name, class: cls, system: system,
-        section: section, text: String(text).trim(), source: src, aliases: (SMD_ALIASES[id] || ""), crossLinks: [], drugRefs: [] });
+        section: section, text: String(text).trim(), source: src, aliases: (SMD_ALIASES[id] || ""), crossLinks: NONE, drugRefs: NONE });
     }
     Object.keys(EN).forEach(function (id) {
       // dist KB_ENRICHMENT.byId stores harrison fields FLAT on the entry; raw KB files
@@ -186,6 +192,13 @@
       (h.redFlags || []).forEach(function (t) { push(id, name, cls, system, "harrison.redFlag", t, src); });
       (h.pitfalls || []).forEach(function (t) { push(id, name, cls, system, "harrison.pitfall", t, src); });
       if (core && (core.redFlags || []).length) push(id, name, cls, system, "redFlags", "Red flags: " + core.redFlags.join("; "), src);
+      // Cite2 only: the enrichment entry's own MANAGEMENT items. deriveChunks never indexed
+      // them, so reference-only entries with no DX_MGMT/KB_RAG regimen (eclampsia's MgSO4
+      // 4 g, acromegaly, status epilepticus) sent zero management text to prompt or checker.
+      if (_cite2) {
+        var _em = Array.isArray(e.management) ? e.management : (h && Array.isArray(h.management)) ? h.management : [];
+        _em.forEach(function (t) { if (typeof t === "string" && t.trim()) push(id, name, cls, system, "management", t, src); });
+      }
       (core && core.investigations || []).forEach(function (iv) { push(id, name, cls, system, "investigation", (iv.test || "") + (iv.why ? " — " + iv.why : ""), src); });
 
       // ── MANAGEMENT / TREATMENT chunks (gold122) ──────────────────────────
@@ -202,7 +215,12 @@
       if (tx) {
         var drugSrc = { ref: "StewardMD Drug Index / protocol", page: null };
         (tx.recommendations || []).forEach(function (r) {
-          var drugs = (r.drugRefs || []).map(function (d) { return (d.composition || d.regimenLabel || "") + (d.why ? " — " + d.why : ""); }).filter(Boolean);
+          var drugs = (r.drugRefs || []).map(function (d) {
+            var nm = d.composition || d.regimenLabel || "";
+            // Cite2 only: carry the dose figures in the chunk too (flag off keeps name+why).
+            var dose = _cite2 ? [d.dose, d.route, d.freq, d.duration && ("for " + d.duration)].filter(Boolean).join(" ") : "";
+            return nm + (dose ? ": " + dose : "") + (d.why ? " — " + d.why : "");
+          }).filter(Boolean);
           if (drugs.length) push(id, name, cls, system, "management.treatment", "Treatment (" + (r.line || "empiric") + ") for " + name + ": " + drugs.join("; "), drugSrc);
           if (r.steps && r.steps.length) push(id, name, cls, system, "management", "Management steps (" + (r.line || "management") + ") for " + name + ": " + r.steps.join(" "), mgmtSrc);
         });
@@ -395,6 +413,13 @@
     mdr_tuberculosis: "mdr tb",
     neonatal_jaundice: "newborn jaundice, jaundice in newborn, jaundice in a newborn, neonatal hyperbilirubinemia"
   };
+  // Cite2-only name forms (gateIndex adds them only while smd_maik_cite2 is on, so flag-off
+  // matching is unchanged). "ME/CFS management" named no form: the entry's name carries
+  // "Chronic Fatigue Syndrome" but never the typed abbreviation "CFS", so the real app
+  // matched NOTHING for the question the lead test forced onto the record.
+  var CITE2_KB_NAMES = {
+    myalgic_encephalomyelitis_chronic_fatigue: "cfs, me cfs, chronic fatigue, myalgic encephalomyelitis"
+  };
   // One spelling for British/US variants, plurals, poisoning words and Roman numerals, applied to
   // questions and names alike, so "haemophilia A" = "hemophilia a" and "factor VIII" = "factor 8".
   var ROMAN = { ii: "2", iii: "3", iv: "4", v: "5", vi: "6", vii: "7", viii: "8", ix: "9", x: "10", xi: "11", xii: "12", xiii: "13" };
@@ -421,7 +446,17 @@
   function plainWord(t) { return !!(CONNECT[t] || Q_STOP[t] || GENERIC_TOPIC[t] || LEAD_Q[t] || HEAD_Q[t]) || /^\d+$/.test(t); }
   // A form must carry identity: a word of 5+ letters that is not a qualifier or a question word
   // (4+ inside a longer form).
-  function validForm(f) { return f.some(function (w) { return w.length >= (f.length > 1 ? 4 : 5) && !LEAD_Q[w] && !HEAD_Q[w] && !GENERIC_TOPIC[w]; }); }
+  // Everyday and ward words that a title shortens to ("Still disease" -> "still", "Sweet syndrome" -> "sweet",
+  // "Protein S deficiency" -> "protein"). Alone they name nothing: "bp still 195/112, pt still having pain"
+  // put juvenile arthritis under a heart attack answer (owner, 2026-12-19). The full name still matches.
+  var NOT_ALONE = {};
+  ("still sweet protein access emergency surgical systemic bedside block bloom brown charge conduct consent copper crest crush dress eating " +
+   "excess environmental enzyme genetic grading growth hereditary hunter inhaled intersection involution levator locked margin metal monitoring " +
+   "movement multiple muscle occupational pediatric personality phase potency procedure receptor related rupture salvage silver spectrum staging " +
+   "survey taper temple transition vascular arterial abdomen abdominal bladder calcium cervical classification complement confluent eyelid " +
+   "febrile gastric intestinal lactate metabolic nasal neonatal ovarian pelvic platelet pulmonary shunt spinal spine spleen steroid stent " +
+   "thyroid tonsil trauma valve finnish poland").split(" ").forEach(function (w) { NOT_ALONE[w] = 1; });
+  function validForm(f) { return !(f.length === 1 && NOT_ALONE[f[0]]) && f.some(function (w) { return w.length >= (f.length > 1 ? 4 : 5) && !LEAD_Q[w] && !HEAD_Q[w] && !GENERIC_TOPIC[w]; }); }
   function nameForms(name) {
     var pieces = [], out = [], seen = {}, raw = String(name || "");
     // "(Typhoid)" at the end is a synonym; "Giant cell (temporal) arteritis" means "temporal arteritis".
@@ -461,6 +496,7 @@
     Object.keys(names).forEach(function (id) {
       var f = nameForms(names[id]);
       String(KB_NAMES[id] || "").split(",").forEach(function (p) { var t = foldToks(p).filter(function (w) { return !CONNECT[w]; }); if (t.length) f.push(t); });
+      if (cite2FlagOn()) String(CITE2_KB_NAMES[id] || "").split(",").forEach(function (p) { var t = foldToks(p).filter(function (w) { return !CONNECT[w]; }); if (t.length) f.push(t); });
       if (!/_/.test(id)) f.push([foldTok(id.toLowerCase())]);   // "dvt", "pe", "aki", "dengue"
       var o = {};
       f.concat([foldToks(names[id]), foldToks(String(id).replace(/_/g, " "))]).forEach(function (t) { t.forEach(function (w) { o[w] = 1; words[w] = 1; }); });
@@ -481,6 +517,7 @@
   function clash(qa, s, e, own, acro) {
     var p = qa[s - 1], n = qa[e + 1];
     if (p && (p.length >= 3 || acro[p]) && !plainWord(p) && !ownWord(p, own)) return true;   // "heat" stroke
+    if (s === e && qa[s] === "ra" && p && /^(on|at|in|\d+)$/.test(p)) return true;              // "spo2 92% on RA" is room air
     return !!(n && /^([a-z]|\d+)$/.test(n) && !own[n]);                                       // hepatitis "b"
   }
   // id -> longest form of that entry the question names (in order, connectives skipped, no clash).
@@ -516,7 +553,9 @@
       return b;
     }
     var hits = nameHits(qa, acro), b = best(hits), mode = "confident";
-    if (!b) {
+    // Short questions only: a ward story has many shorthand words, and one near a disease name is chance
+    // ("chlorpyrifos, crepts" -> CREST).
+    if (!b && raw.length <= 12) {
       // A spelling slip: a word the KB text never uses, one or two letters from a name word with the
       // same first letter ("malria", "clostridiym"). A real word is never "corrected": "value" is not
       // "valve", "anion" is not "Anton", "brucella" is not "rubella".
@@ -549,9 +588,9 @@
         // FASTUP 1.1b: launch loads only the lite KB; retrieval reads every disease's text, so load it all first
         var K = window.SMD_KBDATA; return K && K.full ? K.full() : true;
       }).then(function () {
-        return !window.KB_RAG ? loadScript("/kb/dist/kb.rag.js?v=gold118") : Promise.resolve();
+        return !window.KB_RAG ? loadScript("/kb/dist/kb.rag.js?v=gold118-dsh1-dose1") : Promise.resolve();
       }).then(function () {
-        return import("/kb/ai/interface.mjs?v=gold1035-kbgate");
+        return import("/kb/ai/interface.mjs?v=gold1035-kbgate-mem1");
       }).then(function (mod) {
         var CORE = (window.KB_CORE && (window.KB_CORE.diseases || window.KB_CORE.byId)) || [];
         var diseases = {}; (Array.isArray(CORE) ? CORE : Object.values(CORE)).forEach(function (d) { if (d && d.id) diseases[d.id] = d; });
@@ -581,9 +620,16 @@
     var boost = g.diseaseId && _vecSections[g.diseaseId];
     var pri = function (s) { if (boost && s === boost) return -1; var i = PRIORITY.indexOf(s); return i < 0 ? 99 : i; };
     var byPri = g.knowledge.slice().sort(function (a, b) { return pri(a.section) - pri(b.section); }).slice(0, PER_DISEASE);
-    return { diseaseId: g.diseaseId, name: g.name, class: g.class,
+    var cite2 = false; try { cite2 = !!(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()); } catch (e) {}
+    if (cite2) { // full record for cite2: management + workup chunks the priority trim drops, plus aliases
+      var extra = g.knowledge.filter(function (c) { return /^management/.test(c.section) || /investigation/.test(c.section); });
+      extra.forEach(function (c) { if (!byPri.some(function (k) { return k.text === c.text; })) byPri.push(c); });
+    }
+    var outGc = { diseaseId: g.diseaseId, name: g.name, class: g.class,
       knowledge: byPri.map(function (c) { return { section: c.section, text: c.text, source: c.source }; }),
       provenance: g.provenance, drugRefs: (g.drugRefs || []).slice(0, 12) };
+    if (cite2) outGc.aliases = ((SMD_ALIASES[g.diseaseId] || "") + (CITE2_KB_NAMES[g.diseaseId] ? ", " + CITE2_KB_NAMES[g.diseaseId] : "")).trim();
+    return outGc;
   }
 
   // Assemble the compact, de-identified, citable grounding package. Only the
@@ -841,7 +887,7 @@
         if (t && t.stewardship) refs.stewardship = Array.isArray(t.stewardship) ? t.stewardship.slice(0, 6) : [t.stewardship];
       }
 
-      return {
+      var _outPkg = {
         schema: "steward-rag-1",
         hospitalId: hospitalId,
         patientCase: patientCase,
@@ -853,6 +899,79 @@
         topicMatch: topicMatch,          // knowledge-Q relevance: null=case/NA, {matched:false}=topic not in KB
         question: opts.question || ""
       };
+      // Cite2 only: fill the matched clinical protocol when home.js's TREAT_Q-gated attach
+      // would miss it ("eclampsia magnesium", "septic shock first hour" name no TREAT_Q word,
+      // so dose-bearing protocol summaries never reached prompt or checker). protocolFor is
+      // the same matcher home.js uses, minus the treatment-word gate. Flag off: untouched.
+      if (cite2FlagOn() && !_outPkg.protocol) {
+        try {
+          var _ml = window.SMD_MAIK_LOCAL;
+          if (_ml && _ml.protocolFor && _ml.loadProtocols) {
+            var _plist = await _ml.loadProtocols();
+            // protocolFor's child penalty rejects mixed-population protocols ("Adults and
+            // children") for adult questions (acromegaly, status epilepticus measured). Retry
+            // with population flattened to Adults; child-TITLED protocols still lose on title.
+            var _adultList = (_plist || []).map(function (p) { var c = {}; for (var k in p) c[k] = p[k]; c.population = "Adults"; return c; });
+            // Sanity: a picked protocol must share a distinctive title token with the question
+            // or the grounded name's head. Without it, "uncomplicated UTI in a pregnant woman"
+            // picked Prostatitis (a substring of the compound UTI entry name) over the UTI
+            // protocol. Rejected picks are removed and the matcher retried.
+            var _qLow = String(opts.question || "").toLowerCase();
+            var _head = String((_outPkg.topicMatch && _outPkg.topicMatch.grounded) || "").toLowerCase().split(/[:,]/)[0];
+            var _protoOk = function (p) {
+              var toks = String(p.title || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(function (w) { return w.length >= 6 && !GENERIC_TOPIC[w]; });
+              if (toks.some(function (w) { return _qLow.indexOf(w) >= 0 || _head.indexOf(w) >= 0; })) return true;
+              // An alias PHRASE named whole in the question or grounded head also counts
+              // ("pulmonary embolism"); loose alias tokens must not ("febrile status
+              // epilepticus" must not pass a plain status-epilepticus question).
+              var _aliasOk = (p.aliases || []).some(function (a) {
+                var aph = String(a || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+                return aph.length >= 6 && (_qLow.indexOf(aph) >= 0 || _head.indexOf(aph) >= 0);
+              });
+              if (_aliasOk) return true;
+              return !toks.length;
+            };
+            var _pr = null;
+            for (var _vi = 0; _vi < 2 && !_pr; _vi++) {
+              var _cand = _vi === 0 ? _plist : _adultList;
+              var _dead = {};
+              for (var _try = 0; _try < 3 && !_pr; _try++) {
+                var _left = (_cand || []).filter(function (p) { return !_dead[p.id]; });
+                var _pick = _ml.protocolFor(_outPkg, _left);
+                if (!_pick) break;
+                if (_protoOk(_pick)) _pr = _pick;
+                else _dead[_pick.id] = 1;
+              }
+            }
+            if (_pr && _pr.summary) {
+              _outPkg.protocol = { id: _pr.id, title: _pr.title, summary: String(_pr.summary).slice(0, 700) };
+              // Job K step 1: the index entry carries only the summary; the dose regimen lives
+              // in the protocol file's drug rows and section items. Fetch it (same URL pattern
+              // maik-local withProtocol uses) and attach its dose lines so they reach prompt
+              // and checker. Cite2 only: this whole block already runs flag-on only.
+              try {
+                var _presp = await fetch("/kb/clinical-protocols/" + _pr.id + ".json");
+                if (_presp && _presp.ok) {
+                  var _pfull = await _presp.json();
+                  var _plines = [];
+                  var _pushLine = function (t) {
+                    t = String(t || "").replace(/\s+/g, " ").trim();
+                    if (t.length < 8) return;
+                    var _joined = _plines.join(" ").length;
+                    if (_plines.length >= 48 || _joined + t.length > 4500) return;
+                    _plines.push(t);
+                  };
+                  (_pfull.drugs || []).forEach(function (d) { if (d && d.name) _pushLine(d.name + ": " + (d.dose || "") + (d.notes ? ". " + d.notes : "")); });
+                  var _doseRe = /\d+(?:\.\d+)?\s*(?:mg|mcg|gm?|g|ml|iu|units?|mmol|meq|mmhg|%|bpm|\/kg|\/min)|\b(?:above|below|at least|or more|or less)\b|\u2265|\u2264/i;
+                  (_pfull.sections || []).forEach(function (s) { (s.items || []).forEach(function (it) { if (_doseRe.test(String(it || ""))) _pushLine(it); }); });
+                  if (_plines.length) _outPkg.protocol.lines = _plines;
+                }
+              } catch (e) {}
+            }
+          }
+        } catch (e) {}
+      }
+      return _outPkg;
     });
   }
 

@@ -13,6 +13,7 @@
     { key: "kb",       label: "Diseases",     icon: "book",     weight: -5 },
     { key: "proto",    label: "Protocols",    icon: "list",     weight: 0 },
     { key: "kits",     label: "Specialty kits", icon: "grid",   weight: 0 },
+    { key: "learn",    label: "Lessons",      icon: "book",     weight: -3 },
     { key: "syn",      label: "Syndromes",    icon: "microbe",  weight: 0 },
     { key: "icd",      label: "ICD codes",    icon: "list",     weight: -2 },
     { key: "settings", label: "Settings",     icon: "settings", weight: 0 }
@@ -81,7 +82,8 @@
     kardiox: "kardia echo echocardiography ecg electrocardiogram kardiq heart simulator probelab angiolab",
     kxlearn: "kardia echo echocardiography ecg electrocardiogram kardiq heart simulator probelab angiolab learn quiz",
     thorex: "chest xray cxr radiograph", sknx: "skin derm lesion rash dermatology",
-    clinix: "learning students clinical skills viva osce", surgx: "surgery surgical notes procedures protocols",
+    clinix: "learning students clinical skills viva osce practice exam", ophthalmos: "ophthalmos ophthalmology eye ophthal", tokos: "tokos obgyn obg obstetrics gynaecology gynecology",
+    neuron: "neuron neurology lesion lab brain spinal cord stroke localisation localization cranial nerve reflex", otos: "otos ent ear nose throat otology audiogram hearing tuning fork tympanogram vertigo bppv epley otoscope laryngoscopy larynx", narke: "narke anaesthesia anesthesia anaesthetica ventilator lab airway", endolab: "endovision endoscopy scope", prep: "prepnucleus prep nucleus mcq neet pg exam practice", surgx: "surgery surgical notes procedures protocols",
     pglog: "logbook nmc pg residents e-logbook", followcare: "follow up discharge recovery",
     maitri: "maitri patient companion", queue: "opd queue token clinic outpatient",
     oncohome: "oncology cancer oncqis chemo", oncotree: "oncology tree staging",
@@ -89,7 +91,7 @@
     guidelines: "guidelines protocols reference", atlas: "radiology anatomy ct mri atlas radioanatome",
     electrolytes: "electrolytes sodium potassium correction", hospital: "hospital hub ward icu opd",
     govschemes: "scheme pmjay arogyasri insurance package rates", icdsearch: "icd code diagnosis coding icd10 icd11",
-    icu: "icu critical care patients labs", ward: "ghis ward sync labs radiology inpatient",
+    icu: "icu critical care patients labs", ward: "ghis ward sync wardsynq labs radiology inpatient",
     connect: "emr hospital connect integration", agentconnect: "connect hospital emr onboarding",
     startcase: "new case antibiotic", reasoning: "differential diagnosis dx reasoning",
     askai: "maik ai ask assistant chat", drugmenu: "drugs medicines brands database prices",
@@ -102,9 +104,10 @@
   var EXTRA_TOOLS = [
     { act: "cases", tt: "My Cases", sub: "Saved cases", kw: "cases saved patients" },
     { act: "recent", tt: "Recent", sub: "Last 5 cases", kw: "recent history" },
+    { act: "settings", tt: "Settings", sub: "App settings", kw: "settings preferences options" },
     { act: "theme", tt: "Appearance", sub: "Theme and dark mode", kw: "dark mode light theme colour appearance" },
     { act: "about", tt: "About StewardMD", sub: "Version and licence", kw: "about version" },
-    { act: "drugs", tt: "Drugs database", sub: "Generics, brands, prices", kw: "drug database brands prices" },
+    { act: "drugs", tt: "Drugs database", sub: "Generics, brands, prices", kw: "drug database drug index drug list brands prices" },
     { act: "adultref", tt: "Adult normal values", sub: "Lab reference ranges with sources", kw: "normal values normal range reference range reference ranges lab laboratory adult electrolytes sodium potassium chloride bicarbonate calcium magnesium phosphate creatinine urea bun uric acid lft bilirubin alt ast alp ggt albumin cbc haemoglobin hemoglobin platelets wbc inr pt aptt glucose hba1c lipids cholesterol triglycerides tsh thyroid troponin bnp abg lactate urine ferritin iron crp esr" },
     { act: "alltools", tt: "All tools", sub: "Every tool in one list, open any of them", kw: "all tools list open every tool" },
     { act: "customizetools", tt: "Customize home tools", sub: "Show, hide, reorder tiles", kw: "customize tiles reorder home" }
@@ -150,15 +153,25 @@
   }
   function kbProvider(q) {
     // FASTUP 3.1: the KB search worker answers off the main thread (same hits); else the synchronous search
-    var mk = function (hits) { return (hits || []).map(function (d) { return { cat: "kb", id: d.id, title: d.name, sub: d.sys || "", kw: "", open: function () { G.SMD_KB.open(d.id); } }; }); };
+    var mk = function (hits) {
+      return (hits || []).map(function (d) {
+        var al = d.aliasN || d.aliases || [];
+        return { cat: "kb", id: d.id, title: d.name, sub: d.sys || "", kw: al.length ? al.join(" ") : "", open: function () { G.SMD_KB.open(d.id); } };
+      });
+    };
     try { if (G.SMD_KB && G.SMD_KB.searchAsync) return G.SMD_KB.searchAsync(q, 40).then(mk, function () { return []; }); } catch (e0) {}
     return new Promise(function (res) {
       var hits = [];
       try { hits = (G.SMD_KB && G.SMD_KB.search) ? G.SMD_KB.search(q, 40) : []; } catch (e) { hits = []; }
-      res(hits.map(function (d) { return { cat: "kb", id: d.id, title: d.name, sub: d.sys || "", kw: "", open: function () { G.SMD_KB.open(d.id); } }; }));
+      res(mk(hits));
     });
   }
   function drugsProvider(q) {
+    try {
+      if (G.SMD_LAZY_BOOT && G.SMD_LAZY_BOOT.isLazy && G.SMD_LAZY_BOOT.isLazy("drugs_ddi") && !G.SMD_LAZY_BOOT.loaded("drugs_ddi")) {
+        G.SMD_LAZY_BOOT.load("drugs_ddi").then(function () { if (isOpen) render(); }, function () {});
+      }
+    } catch (e) {}
     var local = [], B = (G.SMD_BRANDS && G.SMD_BRANDS.BRANDS) || {}, ql = q.toLowerCase(), k;
     for (k in B) if (k.indexOf(ql) === 0) B[k].forEach(function (gen) {          // brand typed: its generics show instantly
       local.push({ cat: "drugs", id: gen, title: gen, sub: "Brand: " + k, kw: k, open: (function (g) { return function () { G.MEDDB.openComposition(g); }; })(gen) });
@@ -206,6 +219,56 @@
       return out;
     }, function () { return []; });
   }
+  // Every lesson of the learning modules and every CliniX topic ("glaucoma lesson", "squint"): none could be found from outside
+  // its module (owner 2026-12-25). The lists load once, on the first search; a module that is switched off is left out.
+  var LEARN = [["OPHTHALMOS", "ophthalmos", "Ophthalm\u00f3s"], ["TOKOS", "tokos", "Tok\u00f3s"], ["NARKE", "narke", "Anaesthetica"], ["NEURON", "neuron", "Ne\u00fbron"], ["OTOS", "otos", "Ot\u00f3s"], ["KARDIA", "kardia", "KardiQ X"]];
+  var learnP = null;
+  function getJ(u) { if (!G.fetch) return Promise.resolve(null); return G.fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(null, function () { return null; }); }
+  function openLesson(key, id) {
+    function go() {
+      var M = G[key]; if (!M || !M.open) return;
+      if (M.openLesson) return M.openLesson(id);
+      M.open();
+      // Ophthalm\u00f3s is a copy of its own repo and must stay identical, so its lesson row's own action is used once its list has loaded.
+      var A = M._internal && M._internal.ACTIONS, n = 0;
+      (function wait() {
+        if (!M.isOpen()) return;
+        if (A && A.lesson && M._st.cfg && M._learn && M._learn.meta(id)) return A.lesson({ getAttribute: function () { return id; } });
+        if (++n < 60) setTimeout(wait, 150);
+      })();
+    }
+    var L = G[key + "_LOADER"]; if (L && L.load) L.load().then(go, function () { if (G[key]) G[key].open(); }); else go();
+  }
+  function lessonItems(ix, m) {
+    var out = [];
+    ((ix && ix.units) || []).forEach(function (u) {
+      var un = (u.title && u.title.en) || "";
+      (u.lessons || []).forEach(function (id) {
+        var l = ix.lessons && ix.lessons[id], t = l && l.title && l.title.en; if (!t) return;
+        out.push({ cat: "learn", id: m[1] + ":" + id, title: t, sub: "Lesson \u00b7 " + m[2] + (un ? " \u00b7 " + un : ""), kw: "learn lessons teach " + m[1] + " " + id.replace(/[-_]/g, " "), open: function () { openLesson(m[0], id); } });
+      });
+    });
+    return out;
+  }
+  function clinixItems(mf) {
+    var out = [];
+    ((mf && mf.systems) || []).forEach(function (s) { (s.diseases || []).forEach(function (d) {
+      out.push({ cat: "learn", id: "clinix:" + d.id, title: d.title, sub: "Case and viva \u00b7 CliniX \u00b7 " + s.title, kw: "learn lessons teach clinix osce " + (d.subtitle || ""), open: function () { G.CLINIX.openTopic(d.id); } });
+    }); });
+    return out;
+  }
+  function learnProvider() {
+    if (!learnP) learnP = Promise.all(LEARN.map(function (m) { return getJ((G["SMD_" + m[0] + "_BASE"] || "/" + m[1] + "/") + "learn/index.json").then(function (ix) { return lessonItems(ix, m); }); })
+      .concat([getJ("/clinix/manifest.json").then(clinixItems)])).then(function (l) { if (!l.some(function (x) { return x.length; })) learnP = null; return l; });
+    return learnP.then(function (l) {
+      var out = [];
+      l.forEach(function (x, i) {
+        var m = LEARN[i], L = m && G[m[0] + "_LOADER"];
+        if (m ? G[m[0]] && !(L && L.enabled && !L.enabled()) : G.CLINIX && G.CLINIX.isOn && G.CLINIX.isOn()) out = out.concat(x);
+      });
+      return out;
+    });
+  }
   function icdProvider(q) {
     if (!G.SMD_ICD || !G.SMD_ICD.localSearch) return Promise.resolve([]);
     return G.SMD_ICD.localSearch(q, 10).then(function (rows) {
@@ -215,9 +278,10 @@
   function providers() {
     return [
       { cat: "tools", items: toolsProvider }, { cat: "calcs", items: calcsProvider },
-      { cat: "drugs", query: drugsProvider }, { cat: "kb", query: kbProvider },
-      { cat: "proto", query: protoProvider }, { cat: "kits", query: kitsProvider },
-      { cat: "syn", items: synProvider }, { cat: "icd", query: icdProvider },
+      { cat: "drugs", query: drugsProvider, preRanked: true }, { cat: "kb", query: kbProvider, preRanked: true },
+      { cat: "proto", query: protoProvider, preRanked: true }, { cat: "kits", query: kitsProvider },
+      { cat: "learn", query: learnProvider },
+      { cat: "syn", items: synProvider }, { cat: "icd", query: icdProvider, preRanked: true },
       { cat: "settings", items: settingsProvider }
     ];
   }
@@ -226,7 +290,7 @@
       open: function () { if (G.SMD_askMaik) G.SMD_askMaik(q); else if (G.SMD_openRoute) G.SMD_openRoute("askai"); } };
   }
 
-  var API = { CATS: CATS, terms: terms, score: score, rank: rank, providers: providers, askItem: askItem, _version: 1 };
+  var API = { CATS: CATS, terms: terms, score: score, rank: rank, providers: providers, askItem: askItem, lessonItems: lessonItems, _version: 1 };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   G.SMD_SEARCH = API;
   if (typeof document === "undefined") return;   // node: ranking only
@@ -333,7 +397,7 @@
           if (!p.query) return;
           p.query(q).then(function (items) {
             if (tok !== ST.token) return;                        // stale response; a newer query is live
-            ST.async[p.cat] = { pending: false, items: rank(q, items) };
+            ST.async[p.cat] = { pending: false, items: p.preRanked ? (items || []) : rank(q, items) };
             render();
           }).catch(function () {
             if (tok !== ST.token) return;
@@ -494,6 +558,15 @@
     }, 50);   // rAF stalls in background tabs; never leave the panel unstyled
     setQuery("");                                                 // fresh open always starts at zero state (recents + browse)
     if (input) input.focus();                                     // synchronous: same tap, keyboard rises on iOS
+    try {
+      if (G.SMD_LAZY_BOOT && G.SMD_LAZY_BOOT.isLazy) {
+        ["calculators", "drugs_ddi"].forEach(function (mod) {
+          if (G.SMD_LAZY_BOOT.isLazy(mod) && !G.SMD_LAZY_BOOT.loaded(mod)) {
+            G.SMD_LAZY_BOOT.load(mod).then(function () { if (isOpen) setQuery(ST.q); }, function () {});
+          }
+        });
+      }
+    } catch (e) {}
   }
   function close() {
     if (!root) return;

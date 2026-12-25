@@ -1,0 +1,259 @@
+{
+  "id": "en3-sudden-loss",
+  "unit": "en3",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "AAO-HNS 2019 SSNHL definition (>=30 dB across >=3 consecutive frequencies within 72 h)",
+      "Prednisolone 1 mg/kg/day (max 60 mg/day) x 10 to 14 days plus taper, pantoprazole 40 mg OD, and IT dexamethasone/methylprednisolone salvage from kb/clinical-protocols/sudden-hearing-loss.json",
+      "MRI IAC mandatory to exclude vestibular schwannoma (1 to 4% present as SSNHL)"
+    ]
+  },
+  "competencies": ["EN4.14"],
+  "title": {
+    "en": "Sudden sensorineural hearing loss",
+    "hi": "अचानक संवेदी-तंत्रिकीय बहरापन (SSNHL)"
+  },
+  "idea": {
+    "en": "[[en3-ssnhl]] is an ENT emergency often disguised as a harmless 'blocked ear'. Check otoscopy and 512 Hz tuning forks immediately, exclude AICA stroke, start corticosteroids promptly (within 14 days, best within 72 hours) and always order MRI of the internal auditory canals.",
+    "hi": "[[en3-ssnhl]] एक ENT आपातकाल है जो अक्सर साधारण 'कान बंद' जैसा लगता है। तुरंत ओटोस्कोपी और 512 Hz ट्यूनिंग फ़ॉर्क जाँच करें, AICA स्ट्रोक खारिज करें, जल्दी कॉर्टिकॉस्टेरॉइड शुरू करें (14 दिन के भीतर, सर्वोत्तम 72 घंटे में) और हमेशा MRI IAC कराएँ।"
+  },
+  "see": {
+    "img": "learn/media/en3-sudden-loss.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Axial medical illustration at the level of the pons (seen from below; patient's right on the viewer's left) showing the smooth pons and diamond-shaped fourth ventricle, a normal narrow left internal auditory canal, and a right vestibular schwannoma filling the widened internal auditory canal and bulging into the cerebellopontine angle. The intact facial nerve runs anteriorly in front of the tumour toward its own canal beside a single coiled cochlea, and a small red AICA loop curves behind the tumour near the porus acusticus.",
+      "hi": "पोंस (pons) के स्तर पर अक्षीय चिकित्सीय चित्र (नीचे से दृश्य; मरीज़ का दायाँ भाग दर्शक के बाएँ है)। इसमें चिकना पोंस, हीरे के आकार का fourth ventricle, बाईं ओर सामान्य सँकरा internal auditory canal (IAC), और दाईं ओर चौड़े IAC को भरकर cerebellopontine angle (CPA) में उभरता vestibular schwannoma दिखता है। फ़ेशियल नर्व (facial nerve, CN VII) ट्यूमर के आगे से अलग नली में एकल कॉक्लिया (cochlea) के पास से गुज़रती है, और लाल AICA लूप ट्यूमर के पीछे porus acusticus के पास मुड़ता है।"
+    },
+    "caption": {
+      "en": "Axial view at the pons (patient's right on the viewer's left): a vestibular schwannoma widens the internal auditory canal and bulges into the cerebellopontine angle. The facial nerve passes anteriorly in front of the tumour, and the AICA loops behind it.",
+      "hi": "पोंस के स्तर का अक्षीय दृश्य (मरीज़ का दायाँ, दर्शक के बाएँ): vestibular schwannoma चौड़े IAC से cerebellopontine angle में उभरता है। फ़ेशियल नर्व ट्यूमर के आगे से गुज़रती है और AICA पीछे से मुड़ती है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.388,
+        "y": 0.525,
+        "label": {
+          "en": "Vestibular schwannoma",
+          "hi": "Vestibular schwannoma"
+        },
+        "note": {
+          "en": "Ice-cream-cone mass extending from the widened IAC into the CPA cistern against the pons. Always exclude with MRI IAC in SSNHL.",
+          "hi": "चौड़े IAC से CPA सिस्टर्न में पोंस के पास तक फैला आइसक्रीम-कोन आकार का ट्यूमर। SSNHL में MRI IAC से इसे हमेशा नकारें।"
+        }
+      },
+      {
+        "x": 0.28,
+        "y": 0.48,
+        "label": {
+          "en": "Internal auditory canal",
+          "hi": "Internal auditory canal (IAC)"
+        },
+        "note": {
+          "en": "Widened bony canal on the right compared with the narrow normal canal on the opposite side. Carries CN VII, cochlear nerve and vestibular nerves.",
+          "hi": "दूसरी ओर की सामान्य सँकरी नली की तुलना में दाईं ओर चौड़ा हुआ हड्डी का मार्ग। इससे CN VII, कॉक्लियर और वेस्टिबुलर तंत्रिकाएँ गुज़रती हैं।"
+        }
+      },
+      {
+        "x": 0.31,
+        "y": 0.392,
+        "label": {
+          "en": "Facial nerve (CN VII)",
+          "hi": "फ़ेशियल नर्व (CN VII)"
+        },
+        "note": {
+          "en": "Runs separately and anteriorly in front of the tumour into its own bony canal past the cochlea; facial weakness is therefore a late sign.",
+          "hi": "ट्यूमर के आगे से अलग होकर कॉक्लिया के पास अपनी हड्डी की नली में जाती है; इसलिए चेहरे की कमज़ोरी देर से दिखने वाला लक्षण है।"
+        }
+      },
+      {
+        "x": 0.325,
+        "y": 0.555,
+        "label": {
+          "en": "AICA loop in CPA",
+          "hi": "CPA में AICA लूप"
+        },
+        "note": {
+          "en": "Anterior inferior cerebellar artery supplies the labyrinthine artery; occlusion causes combined stroke and acute deafness.",
+          "hi": "AICA से लैबिरिंथाइन धमनी निकलती है; इसके बंद होने पर स्ट्रोक और अचानक बहरापन एक साथ हो सकता है।"
+        }
+      },
+      {
+        "x": 0.202,
+        "y": 0.425,
+        "label": {
+          "en": "Cochlea",
+          "hi": "कॉक्लिया (Cochlea)"
+        },
+        "note": {
+          "en": "Single coiled end-organ anterolateral to the IAC; MRI rules out retrocochlear pathology beyond it.",
+          "hi": "IAC के आगे-बाहर स्थित एकल कुंडलित संवेदी अंग; MRI इसके पार की समस्या (retrocochlear) जाँचता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Definition: sensorineural loss of 30 dB or more affecting at least 3 consecutive frequencies, developing within 72 hours. Most patients wake up noticing a 'blocked' ear, tinnitus (around 80%) or vertigo (30 to 40%).",
+        "hi": "परिभाषा: 72 घंटे के भीतर लगातार कम से कम 3 आवृत्तियों पर 30 dB या अधिक की संवेदी-तंत्रिकीय गिरावट। अधिकतर मरीज़ सुबह 'कान बंद', टिनिटस (लगभग 80%) या चक्कर (30 से 40%) के साथ आते हैं।"
+      },
+      {
+        "en": "First bedside step: examine both canals with an otoscope to rule out wax, foreign body or middle-ear effusion. Then do 512 Hz Weber and Rinne tests: Weber to the GOOD ear with positive Rinne bilaterally signals SSNHL.",
+        "hi": "पहला बेडसाइड कदम: मैल, बाहरी वस्तु या द्रव खारिज करने हेतु दोनों कान ओटोस्कोप से देखें। फिर 512 Hz वेबर और रिने करें: अच्छे कान की ओर वेबर और दोनों कानों में पॉज़िटिव रिने SSNHL दर्शाता है।"
+      },
+      {
+        "en": "Check for posterior circulation stroke (AICA infarct) immediately! Severe vertigo, inability to walk, diplopia, facial numbness or weakness, dysarthria or skew deviation means emergency stroke imaging (MRI-DWI), not outpatient steroid drops.",
+        "hi": "तुरंत पोस्टीरियर सर्कुलेशन स्ट्रोक (AICA इन्फ़ार्क्ट) जाँचें। तेज़ चक्कर, चलने में असमर्थता, दोहरा दिखना, चेहरे में सुन्नपन/कमज़ोरी, बोली लड़खड़ाना या स्क्यू डेविएशन हो तो तुरंत स्ट्रोक पाथवे (MRI-DWI) शुरू करें।"
+      },
+      {
+        "en": "Do NOT dismiss a sudden 'blocked ear' as a cold or Eustachian tube dysfunction and prescribe decongestants for weeks. That common mistake misses the steroid treatment window.",
+        "hi": "अचानक 'कान बंद' को साधारण जुकाम या यूस्टेशियन ट्यूब ब्लॉक मानकर हफ़्तों डिकॉन्जेस्टेंट न दें। यही गलती स्टेरॉइड से सुनने की वापसी का मौका गँवा देती है।"
+      },
+      {
+        "en": "First-line treatment (start within 14 days, ideally within 72 hours; do not wait weeks for audiometry): oral prednisolone 1 mg/kg/day OD (usual max 60 mg/day) for 10 to 14 days then taper over 5 to 7 days, with pantoprazole 40 mg OD and strict blood glucose monitoring in diabetics.",
+        "hi": "पहली पसंद (14 दिन के भीतर, सर्वोत्तम 72 घंटे में शुरू करें): मौखिक प्रेडनिसोलोन 1 mg/kg/दिन OD (सामान्य अधिकतम 60 mg/दिन) 10 से 14 दिन और फिर 5 से 7 दिन में धीरे बंद करें, साथ में पैंटोप्राज़ोल 40 mg OD दें और मधुमेह में शुगर की कड़ी निगरानी रखें।"
+      },
+      {
+        "en": "Intratympanic steroid injection by ENT (dexamethasone 10 to 24 mg/mL or methylprednisolone 40 mg/mL, 0.4 to 0.8 mL every 3 to 7 days for 3 to 4 doses) is used first-line when systemic steroids are unsafe (uncontrolled diabetes, first-trimester pregnancy, active TB, severe ulcer) or as salvage within 2 to 6 weeks for incomplete recovery.",
+        "hi": "ENT द्वारा इंट्राटिम्पैनिक स्टेरॉइड इंजेक्शन (डेक्सामेथासोन 10 से 24 mg/mL या मेथिलप्रेडनिसोलोन 40 mg/mL, 0.4 से 0.8 mL हर 3 से 7 दिन में 3 से 4 बार) तब पहली पसंद है जब मौखिक स्टेरॉइड असुरक्षित हों (अनियंत्रित मधुमेह, पहली तिमाही गर्भावस्था, सक्रिय TB), या अधूरे सुधार पर 2 से 6 सप्ताह में साल्वेज हेतु देते हैं।"
+      },
+      {
+        "en": "Do NOT routinely prescribe antivirals (aciclovir, valaciclovir), vasodilators, ginkgo biloba, pentoxifylline, betahistine or broad lab panels for typical idiopathic SSNHL. Arrange urgent audiometry (within 24 to 72 hours), MRI IAC with contrast for all confirmed cases, and follow-up audiometry at 2 to 6 weeks and 6 months.",
+        "hi": "सामान्य SSNHL में एंटीवायरल, वैसोडाइलेटर, जिन्को, पेंटोक्सिफ़ाइलिन, बीटाहिस्टीन या अनावश्यक खून जाँचें न लिखें। 24 से 72 घंटे में ऑडियोमेट्री, सभी पुष्ट मामलों में कॉन्ट्रास्ट MRI IAC और 2 से 6 सप्ताह व 6 महीने पर फॉलो-अप ऑडियोमेट्री कराएँ।"
+      }
+    ],
+    "analogy": {
+      "en": "Treat sudden sensorineural hearing loss like a mini stroke of the inner ear: the diagnosis is fast at the bedside and every lost week narrows the chance of recovery.",
+      "hi": "अचानक संवेदी-तंत्रिकीय बहरेपन को आंतरिक कान के छोटे स्ट्रोक की तरह मानिए: बेडसाइड पहचान तेज़ होनी चाहिए, क्योंकि बीतता हर सप्ताह सुनने की वापसी की संभावना घटाता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Normal otoscopy plus Weber lateralising to the opposite (healthy) ear flags sudden SNHL immediately.",
+      "hi": "सामान्य ओटोस्कोपी के साथ वेबर का स्वस्थ कान की ओर जाना तुरंत अचानक SNHL बताता है।"
+    },
+    {
+      "en": "Sudden hearing loss paired with vertigo and focal brainstem signs or inability to walk points to AICA stroke.",
+      "hi": "अचानक बहरेपन के साथ चक्कर, फ़ोकल ब्रेनस्टेम संकेत या न चल पाना AICA स्ट्रोक दर्शाता है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Check finger-rub hearing and 512 Hz tuning forks in every adult who reports sudden 'blocked ear' or fullness.",
+      "hi": "अचानक 'कान बंद' बताने वाले हर वयस्क में फिंगर-रब और 512 Hz ट्यूनिंग फ़ॉर्क जाँच जरूर करें।"
+    },
+    {
+      "en": "Check capillary blood glucose before starting high-dose prednisolone and arrange urgent ENT review for audiometry and MRI IAC.",
+      "hi": "हाई-डोज़ प्रेडनिसोलोन शुरू करने से पहले ब्लड शुगर जाँचें और ऑडियोमेट्री व MRI IAC हेतु तुरंत ENT को भेजें।"
+    }
+  ],
+  "remember": {
+    "en": "Sudden loss >=30 dB over 3 frequencies in 72 hours is an emergency: normal drum plus Weber to the good ear means steroids now (not decongestants), screen for AICA stroke, and always get MRI IAC.",
+    "hi": "72 घंटे में 3 आवृत्तियों पर >=30 dB गिरावट आपातकाल है: सामान्य पर्दे के साथ वेबर अच्छे कान की ओर हो तो तुरंत स्टेरॉइड दें (डिकॉन्जेस्टेंट नहीं), AICA स्ट्रोक जाँचें और हमेशा MRI IAC कराएँ।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 42-year-old man wakes up with a 'blocked' left ear and ringing. Otoscopy is completely normal. On 512 Hz testing, Rinne is positive on both sides and Weber is heard in the right ear. What is the priority?",
+        "hi": "42 वर्षीय पुरुष सुबह 'बंद' बाएँ कान और घंटी की आवाज़ के साथ आया है। ओटोस्कोपी सामान्य है। 512 Hz पर दोनों तरफ रिने पॉज़िटिव और वेबर दाएँ कान में सुनाई देता है। प्राथमिकता क्या है?"
+      },
+      "o": [
+        {
+          "en": "Start prednisolone and urgent ENT referral",
+          "hi": "प्रेडनिसोलोन शुरू करें और तुरंत ENT भेजें"
+        },
+        {
+          "en": "Give nasal decongestant for three weeks",
+          "hi": "तीन सप्ताह नाक की डिकॉन्जेस्टेंट स्प्रे दें"
+        },
+        {
+          "en": "Start oral valaciclovir without steroids",
+          "hi": "बिना स्टेरॉइड केवल वैलासिक्लोविर दें"
+        },
+        {
+          "en": "Irrigate the left canal with warm water",
+          "hi": "बाएँ कान की गुनगुने पानी से धुलाई करें"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Normal otoscopy with Weber to the good ear and bilateral positive Rinne indicates sudden SNHL. Start high-dose oral prednisolone promptly (within 14 days, best within 72 hours) and refer urgently for audiometry and MRI IAC. Decongestants (the nearest wrong common error) waste the steroid salvage window.",
+        "hi": "सामान्य ओटोस्कोपी, अच्छे कान की ओर वेबर और दोनों ओर पॉज़िटिव रिने SSNHL बताते हैं। तुरंत प्रेडनिसोलोन शुरू कर ऑडियोमेट्री व MRI IAC हेतु ENT भेजें। डिकॉन्जेस्टेंट (निकटतम आम गलती) स्टेरॉइड का समय गँवा देते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 61-year-old diabetic with HbA1c 11.4% and mild renal impairment has confirmed idiopathic SSNHL of 5 days duration. Which option is safest first-line?",
+        "hi": "61 वर्षीय मधुमेह मरीज़ (HbA1c 11.4%) को 5 दिन से पुष्ट SSNHL है। कौन-सा विकल्प पहली पसंद के लिए सबसे सुरक्षित है?"
+      },
+      "o": [
+        {
+          "en": "Oral prednisolone without sugar monitoring",
+          "hi": "बिना शुगर जाँच मौखिक प्रेडनिसोलोन"
+        },
+        {
+          "en": "Intratympanic dexamethasone injections",
+          "hi": "इंट्राटिम्पैनिक डेक्सामेथासोन इंजेक्शन"
+        },
+        {
+          "en": "High-dose oral aciclovir for ten days",
+          "hi": "दस दिन हाई-डोज़ मौखिक एसीक्लोविर"
+        },
+        {
+          "en": "Oral betahistine and ginkgo tablets",
+          "hi": "मौखिक बीटाहिस्टीन और जिन्को गोलियाँ"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Intratympanic dexamethasone gives high inner-ear steroid levels with minimal systemic glucose rise, making it ideal when systemic steroids are risky (uncontrolled diabetes). Unmonitored oral prednisolone (the nearest wrong steroid option) can trigger severe hyperglycaemia or ketoacidosis.",
+        "hi": "इंट्राटिम्पैनिक डेक्सामेथासोन शरीर की शुगर बढ़ाए बिना आंतरिक कान में उच्च स्टेरॉइड स्तर देता है, इसलिए अनियंत्रित मधुमेह में सर्वोत्तम है। बिना निगरानी मौखिक प्रेडनिसोलोन (निकटतम गलत विकल्प) गंभीर हाइपरग्लाइसीमिया करा सकता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A patient's sudden left SNHL completely recovers after oral prednisolone. Should you still order an MRI of the internal auditory canals?",
+        "hi": "मौखिक प्रेडनिसोलोन के बाद मरीज़ का अचानक बाएँ कान का SNHL पूरी तरह ठीक हो गया। क्या फिर भी MRI IAC कराएँगे?"
+      },
+      "o": [
+        {
+          "en": "No, recovery excludes all tumours",
+          "hi": "नहीं, सुधार से सभी ट्यूमर खारिज होते हैं"
+        },
+        {
+          "en": "Only if the patient develops diplopia",
+          "hi": "केवल तभी जब दोहरा दिखना शुरू हो"
+        },
+        {
+          "en": "Yes, to exclude vestibular schwannoma",
+          "hi": "हाँ, वेस्टिबुलर श्वानोमा खारिज करने हेतु"
+        },
+        {
+          "en": "No, plain skull X-ray is enough now",
+          "hi": "नहीं, अब सामान्य खोपड़ी X-रे पर्याप्त है"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Vestibular schwannoma accounts for 1 to 4% of SSNHL and can still improve temporarily after steroids, so MRI IAC is mandatory even after recovery. Relying on recovery alone (the nearest wrong option) misses an underlying cerebellopontine angle tumour.",
+        "hi": "1 से 4% SSNHL मामलों में वेस्टिबुलर श्वानोमा होता है और स्टेरॉइड से अस्थायी सुधार तब भी हो सकता है, इसलिए सुधार के बाद भी MRI IAC अनिवार्य है। केवल सुधार पर भरोसा करना (निकटतम गलत विकल्प) ट्यूमर को छोड़ सकता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "snhl-implant"
+  },
+  "glossary": [
+    "en3-ssnhl"
+  ],
+  "sources": [
+    "AAO-HNS. Clinical practice guideline: sudden hearing loss (update) (2019). https://doi.org/10.1177/0194599819859885",
+    "StewardMD reviewed protocol kb/clinical-protocols/sudden-hearing-loss.json (compiled 2026-12-19).",
+    "StewardMD Otos rules docs/otos/rules-hearing.md (rule H25)."
+  ]
+}

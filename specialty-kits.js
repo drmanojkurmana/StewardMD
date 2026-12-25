@@ -23,7 +23,7 @@
 (function (root) {
   "use strict";
   var G = root, D = root.document;
-  var KITS_V = "6a6f86f0c9ed";
+  var KITS_V = "c287d0d7fc7f";
   var GROWTH_V = "3f0c86f21010";
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -652,8 +652,8 @@
     } catch (e) { return false; }
   }
   function copyText(text) {
-    if (legacyCopy(text)) { toast("Copied to the clipboard."); return; }
-    var settled = false, finish = function (ok) { if (settled) return; settled = true; toast(ok ? "Copied to the clipboard." : "Could not copy. " + text); };
+    if (legacyCopy(text)) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} toast("Copied to the clipboard."); return; }
+    var settled = false, finish = function (ok) { if (settled) return; settled = true; if (ok) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} } toast(ok ? "Copied to the clipboard." : "Could not copy. " + text); };
     try {
       if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
         G.navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(false); });
@@ -1332,7 +1332,7 @@
     var adv = (kit.advice || []).length ? '<section class="kit-card"><h3>' + ms("record_voice_over") + "Patient advice</h3>" + kit.advice.map(function (a) {
       return '<div class="kit-adv"><b>' + esc(a.title) + "</b><p>" + esc(a.text) + "</p>" + addBtn("adv:" + a.id, host, host.kind === "opd" ? "Add to " + targetName(host, a.target) : "Copy") + "</div>";
     }).join("") + "</section>" : "";
-    var src = '<section class="kit-card kit-src"><h3>' + ms("menu_book") + "Sources</h3><ol>" + (kit.sources || []).map(function (s) {
+    var src = '<section class="kit-card kit-src"><h3>' + ms("menu_book") + "Reference</h3><ol>" + (kit.sources || []).map(function (s) {
       return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a><span>" + esc(s.org) + " · " + esc(s.year) + "</span></li>";
     }).join("") + '</ol><p class="kit-muted">Decision support only. The kit adds text for you to check and edit; it never saves, signs or orders anything.</p>' +
       '<p class="kit-duty">' + esc(DUTY_LINE) + "</p></section>";

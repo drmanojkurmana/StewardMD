@@ -19,7 +19,8 @@ globalThis.document = { createElement: () => ({ style: {}, setAttribute() {}, ap
 globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
 globalThis.SMD_HOME_TOOLS = () => [
   { act: "antibiogram", tt: "Antibiogram", sub: "Local resistance" },
-  { act: "icu", tt: "ICU", sub: "Critical care dashboard" }
+  { act: "icu", tt: "ICU", sub: "Critical care dashboard" },
+  { act: "prep", tt: "PrepNucleus", sub: "MCQs" }, { act: "surgx", tt: "SURG\u02e3", sub: "Operative notes" }, { act: "codeblue", tt: "Code Blue", sub: "Timer" }
 ];
 ["calculators.js", "clinical-params.js", "calc-prefill.js", "search.js", "edge-runtime.js", "edge-router.js"].forEach((f) =>
   vm.runInThisContext(fs.readFileSync(path.join(ROOT, f), "utf8"), { filename: f }));
@@ -154,4 +155,39 @@ test("frozen sets: with the flag ON no row is read as a quiz (rules coverage unc
     }
   }
   assert.ok(n > 1000, "the frozen sets were read (" + n + " rows)");
+});
+
+test("making words and pronouns are never the topic; an exam name after \"for\" does not hide it", () => {
+  prepFlag = true;
+  for (const [q, topic] of [["create 10 mcqs", null], ["create mcqs on this", null], ["make 5 hard mcqs on sepsis", "sepsis"], ["breast cancer mcqs for neet ss", "breast cancer"], ["generate 20 mcq on dka", "dka"]]) assert.equal(E.mcqParse(q).topic, topic, q);
+});
+
+test("previous year questions and spot diagnosis questions start a practice set (phone run 2026-12-23)", () => {
+  const r1 = globalThis.SMD_EDGE.rules("Previous year question on tetralogy of Fallot");
+  assert.equal(r1 && r1.kind, "start_mcq"); assert.match(r1.id, /tetralogy of fallot/);
+  const r2 = globalThis.SMD_EDGE.rules("Spot diagnosis questions dermatology");
+  assert.equal(r2 && r2.kind, "start_mcq"); assert.match(r2.id, /dermatology/);
+  assert.equal(globalThis.SMD_EDGE.rules("pyqs on thyroid").kind, "start_mcq");
+  for (const q of ["previous year he had an MI, now chest pain", "spot the diagnosis: fever and rash"]) {
+    const r = globalThis.SMD_EDGE.rules(q); assert.notEqual(r && r.kind, "start_mcq", q);
+  }
+});
+
+test("previous-year asks are marked pyq so PrepNucleus opens its PYQ bank (iPhone 2026-12-23)", () => {
+  assert.equal(E.mcqParse("pyqs on diabetes").pyq, true);
+  assert.equal(E.mcqParse("PYQs").pyq, true);
+  assert.equal(E.mcqParse("previous year questions on tetralogy of fallot").pyq, true);
+  assert.equal(E.mcqParse("10 mcqs on asthma").pyq, undefined);
+});
+
+test("naming a module opens that module (owner 2026-12-25)", () => {
+  prepFlag = true;
+  for (const [q, id] of [["open prepnucleus", "prep"], ["open prep nucleus", "prep"], ["prepnucleus", "prep"], ["open surgx", "surgx"], ["start code blue", "codeblue"]]) {
+    const r = E.rules(q);
+    assert.ok(r && r.kind === "tool" && r.id === id, q + " -> " + JSON.stringify(r && [r.kind, r.id]));
+  }
+  assert.equal(E.mcqParse("prepnucleus dengue").topic, "dengue");
+  assert.equal(E.mcqParse("prepnucleus mcqs").topic, null);
+  assert.equal(E.rules("start heparin"), null);
+  prepFlag = false;
 });

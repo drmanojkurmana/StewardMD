@@ -1,0 +1,109 @@
+{
+ "id": "tension-type-headache",
+ "title": "Tension-type headache",
+ "subject": "neurology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Tension-type headache",
+  "TTH",
+  "Tension headache",
+  "Stress headache",
+  "Muscle contraction headache"
+ ],
+ "summary": "Screen for secondary headache red flags (SNOOP4) first, treat episodic attacks with simple analgesics (ibuprofen or paracetamol) strictly limited to <10 to 15 days/month to prevent medication-overuse headache, and use amitriptyline plus non-pharmacologic stress/posture therapy for frequent or chronic TTH.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Bilateral, dull, pressing or tight band-like non-pulsating headache of mild-to-moderate intensity lasting 30 minutes to 7 days.",
+    "NOT aggravated by routine physical activity (walking/climbing stairs); no nausea/vomiting, and at most one of mild photophobia or phonophobia (distinguishes from migraine).",
+    "Pericranial/neck muscle tenderness on palpation is common.",
+    "Chronic TTH: >=15 headache days/month for >3 months (screen carefully for medication-overuse headache!)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Screen systematically for SNOOP4 red flags: Systemic symptoms/fever/cancer/HIV, Neurologic deficits/papilloedema, Onset sudden/thunderclap, Older age (>50 yr new onset), Pattern change/positional/precipitated by Valsalva/pregnancy.",
+    "Check blood pressure, fundoscopy (rule out papilloedema), and brief neurological exam.",
+    "Count monthly analgesic days carefully, using paracetamol/NSAIDs >=15 days/month or combination analgesics/opioids >=10 days/month causes medication-overuse headache (MOH)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Clinical diagnosis, NO routine CT/MRI brain when neurological exam is normal and no red flags exist.",
+    "Order neuroimaging (MRI/CT) ONLY if red flags are present; check ESR/CRP if new headache in age >50 yr (rule out giant-cell arteritis)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Acute episodic TTH: Single-agent NSAID (ibuprofen, naproxen, aspirin) or paracetamol; strictly limit to <=2 days/week (<10 to 15 days/month).",
+    "Avoid opioids, barbiturate/butalbital combinations, and routine muscle relaxants.",
+    "Frequent episodic (>=2 days/wk) or chronic TTH (>=15 days/mo): Start preventive therapy, Amitriptyline is 1st-line (start low at bedtime, allow 6 to 8 wk for full benefit); alternatives: mirtazapine or venlafaxine.",
+    "Non-pharmacologic: Regular aerobic exercise, sleep regularity, ergonomic posture/physiotherapy, relaxation/CBT, and headache diary."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Any SNOOP4 red flag (thunderclap onset, fever/meningism, focal deficit, papilloedema, new headache >50 yr or in pregnancy/cancer/HIV), urgent ED/neuroimaging.",
+    "Chronic daily headache refractory to amitriptyline or complicated by severe medication-overuse headache (neurology referral)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing daily combination analgesics (paracetamol + caffeine + tramadol/codeine), which rapidly induces refractory medication-overuse headache.",
+    "Ordering unnecessary brain CT scans for young patients with classic band-like headaches and normal exams.",
+    "Expecting amitriptyline to work within 1 week (preventive benefit takes 4 to 8 weeks at target dose)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Acute attack (1st-line)",
+   "dose": "Ibuprofen 400 mg PO (or Naproxen 500 mg PO) OR Paracetamol 1,000 mg PO at onset (avoid >=15 days/month)."
+  },
+  {
+   "name": "Prevention (1st-line, frequent/chronic TTH)",
+   "dose": "Amitriptyline start 10 mg PO 1 to 2 h before bedtime, increase by 10 to 25 mg every 1 to 2 wk to usual effective dose 25 to 75 mg nocte (watch dry mouth, sedation, orthostasis, urinary retention in elderly)."
+  },
+  {
+   "name": "Prevention (2nd-line if amitriptyline contraindicated)",
+   "dose": "Mirtazapine 15 to 30 mg PO nocte OR Venlafaxine XR 75 to 150 mg PO OD."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Ibuprofen 10 mg/kg or Paracetamol 15 mg/kg PO PRN; lifestyle/stress management first; avoid amitriptyline routinely unless pediatric neurology-directed."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Avoid NSAIDs in CKD; use paracetamol acutely and low-dose amitriptyline for prevention."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Paracetamol is 1st-line acutely; avoid NSAIDs (especially 3rd trimester) and start non-pharmacologic prevention first."
+  }
+ ],
+ "sources": [
+  {
+   "org": "EFNS",
+   "title": "EFNS guideline on the treatment of tension-type headache - report of an EFNS task force",
+   "year": 2010,
+   "url": "https://doi.org/10.1111/j.1468-1331.2010.03070.x"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

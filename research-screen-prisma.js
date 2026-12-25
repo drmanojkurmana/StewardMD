@@ -29,7 +29,7 @@
     prisma: null,
     generatedTs: null,
     reasons: [],
-    fitMode: false
+    fitMode: true
   };
   var seq = 0;
 
@@ -43,16 +43,18 @@
     var el = D.createElement("style");
     el.id = "rmdPrismaCss";
     el.textContent = [
-      "#researchMD .rmd-prisma-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }",
-      "#researchMD .rmd-prisma-head .rmd-card-heading { margin: 0; }",
-      "#researchMD .rmd-prisma-fit-btn { min-height: 44px; padding: 8px 12px; font-size: 12.5px; }",
-      "#researchMD .rmd-prisma-scroll-wrap { position: relative; max-width: 100%; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 10px; background: var(--rmd-bg, #f8f1e4); overflow: hidden; }",
-      "#researchMD .rmd-svg-scroll-container { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 8px; box-sizing: border-box; }",
-      "#researchMD .rmd-prisma-scroll-wrap.is-scrollable::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 28px; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0), var(--rmd-bg, #f8f1e4) 92%); }",
+      "#researchMD .rmd-prisma-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; min-width: 0; max-width: 100%; }",
+      "#researchMD .rmd-prisma-head .rmd-card-heading { margin: 0; min-width: 0; }",
+      "#researchMD .rmd-prisma-fit-btn { min-height: 44px; padding: 8px 12px; font-size: 12.5px; flex: 0 0 auto; }",
+      "#researchMD .rmd-prisma-scroll-wrap { position: relative; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 10px; background: var(--rmd-bg, #f8f1e4); overflow: hidden; }",
+      "#researchMD .rmd-svg-scroll-container { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; padding: 6px; box-sizing: border-box; }",
+      "#researchMD .rmd-prisma-svg { width: 100%; min-width: 0; max-width: 100%; height: auto; display: block; }",
+      "#researchMD .rmd-prisma-scroll-wrap.is-scrollable .rmd-prisma-svg { min-width: 560px; max-width: none; }",
+      "#researchMD .rmd-prisma-scroll-wrap.is-scrollable::after { content: '→'; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font: 700 14px/1 var(--rmd-f, system-ui, sans-serif); color: var(--rmd-acc, #1d4ed8); position: absolute; top: 0; right: 0; bottom: 0; width: 34px; pointer-events: none; background: linear-gradient(90deg, rgba(248, 241, 228, 0), var(--rmd-bg, #f8f1e4) 72%); }",
       "#researchMD .rmd-prisma-scroll-wrap.is-at-end::after, #researchMD .rmd-prisma-scroll-wrap.is-fit::after { display: none; }",
       "#researchMD .rmd-prisma-scroll-wrap.is-fit .rmd-svg-scroll-container { overflow-x: hidden; padding: 6px; }",
-      "#researchMD .rmd-prisma-scroll-wrap.is-fit .rmd-prisma-svg { min-width: 0; width: 100%; }",
-      "#researchMD .rmd-prisma-hint { margin: 6px 0 0; font: 400 12.5px/1.4 var(--rmd-f, system-ui, sans-serif); color: var(--rmd-mut, #5b607a); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
+      "#researchMD .rmd-prisma-scroll-wrap.is-fit .rmd-prisma-svg { min-width: 0; max-width: 100%; width: 100%; height: auto; }",
+      "#researchMD .rmd-prisma-hint { margin: 0 0 8px; font: 500 12.5px/1.4 var(--rmd-f, system-ui, sans-serif); color: var(--rmd-mut, #5b607a); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
       "@media (min-width: 700px) { #researchMD .rmd-prisma-hint, #researchMD .rmd-prisma-fit-btn { display: none; } }"
     ].join("\n");
     D.head.appendChild(el);
@@ -100,13 +102,14 @@
     });
   }
 
-  function svgBox(x, y, w, h, lines, count, countFor, highlight) {
+  function svgBox(x, y, w, h, lines, count, countFor, highlight, countYOffset) {
     var s = [];
     s.push('<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + (highlight ? "var(--rmd-acc-soft, #e4e9f8)" : "var(--rmd-panel, #fffdf9)") + '" stroke="' + (highlight ? "var(--rmd-acc, #1b41bf)" : "var(--rmd-line, #e5ddce)") + '" stroke-width="1.5"/>');
     for (var i = 0; i < lines.length; i++) {
       s.push('<text x="' + (x + 14) + '" y="' + (y + 22 + i * 15) + '" class="rp-label">' + esc(lines[i]) + '</text>');
     }
-    s.push('<text x="' + (x + 14) + '" y="' + (y + h - 12) + '" class="rp-count" data-count-for="' + countFor + '">' + count + '</text>');
+    var countY = countYOffset != null ? (y + countYOffset) : (y + h - 12);
+    s.push('<text x="' + (x + 14) + '" y="' + countY + '" class="rp-count" data-count-for="' + countFor + '">' + count + '</text>');
     return s.join("\n");
   }
 
@@ -145,10 +148,10 @@
     var dbSource = (opts && opts.databases) || (pr && pr.databases) || (st && st.databases) || null;
     var dbLabel = formatDatabaseList(dbSource);
     var boxH = 74;
-    var reasonH = boxH + byReason.length * 18;
+    var reasonH = byReason.length ? (boxH + 12 + byReason.length * 18) : boxH;
     var totalH = Math.max(660, 442 + reasonH + 24);
     var s = [];
-    s.push('<svg class="rmd-prisma-svg" viewBox="0 0 720 ' + totalH + '" role="img" aria-label="PRISMA 2020 flow diagram" xmlns="http://www.w3.org/2000/svg">');
+    s.push('<svg class="rmd-prisma-svg" viewBox="0 0 720 ' + totalH + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="PRISMA 2020 flow diagram" xmlns="http://www.w3.org/2000/svg">');
     s.push('<title>PRISMA 2020 flow: records, reports and studies through screening</title>');
     s.push('<defs><marker id="rpArrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--rmd-mut, #5b607a)"/></marker></defs>');
     s.push('<style>');
@@ -185,11 +188,11 @@
     // Reports assessed
     s.push(svgBox(20, 442, 340, boxH, ["Reports assessed for eligibility", "(full text)"], pr.reportsAssessed, "reportsAssessed", false));
     s.push(svgArrow(360, 479, 418, 479));
-    s.push(svgBox(420, 442, 280, reasonH, ["Reports excluded, with reasons"], pr.reportsExcluded, "reportsExcluded", false));
+    s.push(svgBox(420, 442, 280, reasonH, ["Reports excluded, with reasons"], pr.reportsExcluded, "reportsExcluded", false, byReason.length ? (boxH - 18) : null));
     for (var i = 0; i < byReason.length; i++) {
       var rFn = p2().reasonLabel;
       var label = rFn ? rFn(byReason[i].reasonCode, reasonList) : String(byReason[i].reasonCode || "Excluded");
-      s.push('<text x="434" y="' + (442 + boxH + 14 + i * 18) + '" class="rp-reason">' + esc(label) + ': ' + byReason[i].count + '</text>');
+      s.push('<text x="434" y="' + (442 + boxH + 4 + i * 18) + '" class="rp-reason">' + esc(label) + ': ' + byReason[i].count + '</text>');
     }
     s.push(svgArrow(190, 516, 190, 564));
 
@@ -246,10 +249,10 @@
       h.push('<h3 class="rmd-card-heading">Flow Diagram</h3>');
       h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm rmd-prisma-fit-btn" data-rmd="prisma-fit" aria-pressed="' + (st.fitMode ? "true" : "false") + '">' + (st.fitMode ? "Full size" : "Fit screen") + '</button>');
       h.push('</div>');
+      h.push('<p class="rmd-prisma-hint" data-rmd="prisma-hint">' + (st.fitMode ? "Fitted to screen width. Tap Full size to read larger text." : "Full size: swipe diagram sideways (← / →) to see excluded branches, or tap Fit screen.") + '</p>');
       h.push('<div class="rmd-prisma-scroll-wrap ' + (st.fitMode ? "is-fit" : "is-scrollable") + '">');
       h.push('<div class="rmd-svg-scroll-container" tabindex="0" aria-label="PRISMA 2020 flow diagram scroll area">' + buildDiagramSvg(pr) + '</div>');
       h.push('</div>');
-      h.push('<p class="rmd-prisma-hint" data-rmd="prisma-hint">' + (st.fitMode ? "Fitted to screen width. Tap Full size to read larger text." : "Swipe sideways to view full diagram, or tap Fit screen.") + '</p>');
       h.push('</div>');
 
       h.push('<div class="rmd-card">');
@@ -270,6 +273,25 @@
 
     h.push('</div>');
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      var prismaHasCounts = false;
+      if (pr) {
+        for (var ci = 0; ci < COUNT_ROWS.length; ci++) {
+          if (Number(pr[COUNT_ROWS[ci][0]]) > 0) { prismaHasCounts = true; break; }
+        }
+      }
+      var prismaEmpty = !prismaHasCounts && st.loaded && !st.loading && !st.error;
+      if (prismaEmpty) {
+        SMD.setStepBannerGateLock("prisma", {
+          blocked: true,
+          text: "Search and screen studies to build PRISMA counts",
+          ctaLabel: "Fix: Go to Search",
+          targetTab: "search"
+        });
+      } else {
+        SMD.setStepBannerGateLock("prisma", { blocked: false });
+      }
+    }
     bindEvents(container);
   }
 

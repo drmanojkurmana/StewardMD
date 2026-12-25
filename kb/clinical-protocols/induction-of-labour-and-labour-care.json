@@ -1,0 +1,113 @@
+{
+ "id": "induction-of-labour-and-labour-care",
+ "title": "Induction of labour and labour care",
+ "subject": "obstetrics-gynaecology",
+ "population": "Pregnancy",
+ "basis": "international",
+ "aliases": [
+  "Induction of labour and labour care",
+  "induction of labour",
+  "labour induction",
+  "induction of labor",
+  "Cervical ripening",
+  "Oxytocin augmentation",
+  "Partograph labour care"
+ ],
+ "summary": "Verify valid obstetric indication, gestational age, presentation, and reassuring fetal heart tracing before ripening an unfavourable cervix (Bishop <6) with low-dose misoprostol, dinoprostone, or Foley balloon, then titrate IV oxytocin safely.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Common indications: post-term pregnancy (>=41 weeks), pre-eclampsia/gestational hypertension, prelabour rupture of membranes (PROM), diabetes, fetal growth restriction.",
+    "Unfavourable cervix (Bishop score <6) requires cervical ripening before oxytocin; favourable cervix (Bishop >=6) permits amniotomy and/or oxytocin.",
+    "Monitor active labour with WHO Labour Care Guide/partograph: contractions (target 3 to 5 in 10 min, never >5), cervical dilatation, fetal heart rate, maternal vitals.",
+    "Watch for uterine tachysystole (>5 contractions/10 min averaged over 30 min) or non-reassuring fetal heart patterns."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Confirm cephalic presentation, estimated fetal weight, placental location, and absence of contraindications (placenta/vasa previa, prior classical C-section, transverse lie, active genital herpes).",
+    "Obtain informed consent and perform a 20-minute baseline CTG/fetal heart assessment before any uterotonic.",
+    "Calculate Bishop score to choose cervical ripening vs direct oxytocin/amniotomy.",
+    "In women with prior lower-segment C-section (VBAC/TOLAC), strictly avoid prostaglandins (misoprostol/dinoprostone) and use mechanical Foley catheter if ripening is needed."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Baseline ultrasound confirmation of dating, presentation, amniotic fluid index, and placental site.",
+    "Pre-induction and intrapartum cardiotocography (CTG) or intermittent auscultation per risk status.",
+    "Blood group and screen, CBC (Hb/platelets), and urine protein/glucose as clinically indicated."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Cervical ripening (Bishop <6): Oral misoprostol (preferred low-dose option), vaginal misoprostol, dinoprostone gel/insert, or transcervical Foley balloon (30 to 60 mL saline for 12 to 24 h).",
+    "Active labour support: continuous companion support, upright/mobile positioning, oral fluids, adequate analgesia, and WHO Labour Care Guide monitoring.",
+    "Tachysystole management: stop oxytocin immediately (or remove dinoprostone insert), place left lateral, give 250 to 500 mL IV Ringer's lactate bolus, and give terbutaline 0.25 mg SC if fetal distress persists.",
+    "AMTSL (vaginal birth): oxytocin 10 IU IM, or 5 IU slow IV over 3 to 5 min (for women given oxytocin in labour), to prevent PPH. Never give rapid IV bolus (hypotension, QTc prolongation). (NICE NG235, 2026; UK oxytocin SmPC, 2025.)"
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "All pharmacologic labour inductions require facility admission with continuous fetal monitoring and emergency C-section capability.",
+    "Immediate obstetric/theatre escalation for category III FHR tracing, cord prolapse, suspected uterine rupture, placental abruption, or failed induction/arrest of labour."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving misoprostol to a woman with a previous caesarean scar (markedly increases uterine rupture risk).",
+    "Starting oxytocin too soon (<4 hours after misoprostol or <6 hours after dinoprostone gel), triggering hyperstimulation.",
+    "Escalating oxytocin every 5 to 10 minutes before steady state (40 minutes) is reached."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Misoprostol (PGE1), intact unscarred uterus only",
+   "dose": "25 mcg PO q2h (or 50 mcg PO q4h, max 4 to 6 doses) OR 25 mcg PV q4 to 6h. Wait >=4 hours after last misoprostol dose before starting oxytocin."
+  },
+  {
+   "name": "Dinoprostone (PGE2), unscarred uterus only",
+   "dose": "0.5 mg intracervical gel q6h (max 3 doses in 24 h) OR 10 mg vaginal insert for 12 h (remove before oxytocin; wait >=6 h after gel)."
+  },
+  {
+   "name": "Oxytocin IV (low-dose regimen)",
+   "dose": "Start 0.5 to 2 mU/min via infusion pump; increase by 1 to 2 mU/min every 30 to 40 min until 3 to 5 contractions/10 min (typical max 20 to 32 mU/min)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Not applicable."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Avoid oral misoprostol if eGFR <15 mL/min without senior obstetric review; oxytocin needs careful fluid balance (antidiuretic effect at high doses causes hyponatraemia)."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Intrapartum obstetric use only; prostaglandins are contraindicated in prior uterine scar (high uterine rupture risk)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "NICE",
+   "title": "Inducing labour (NG207)",
+   "year": 2021,
+   "url": "https://www.nice.org.uk/guidance/ng207"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

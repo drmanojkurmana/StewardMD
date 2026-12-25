@@ -6,6 +6,20 @@
    registers the screens (O._explore) and the Learn home lists them. */
 (function (G) {
   "use strict";
+
+  /* Credit only on tap (owner 2026-12-16: "No image should have a credit line unless i icon is pressed and seen",
+     "No gemini anywhere, I should see only StewardMD ORIGINAL"). Inside StewardMD this is its small
+     "Image attribution and license (i)" line (smd-attrib.js); elsewhere a tap-to-open line with the same words. */
+  function attribLine(info) {
+    if (G.SMD_ATTRIB) return G.SMD_ATTRIB.link(info);
+    var e = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+    var cr = String(info.cr || "").replace(/\s*\([^)]*\b(?:claude|gemini|ai-generated)\b[^)]*\)/ig, "");
+    var who = /stewardmd|maik(?:nowledge)?|redrawn|^$/i.test(cr) ? "StewardMD original" : cr;
+    var bits = [e(who)];
+    if (who !== "StewardMD original" && info.li) bits.push(e(info.li));
+    if (who !== "StewardMD original" && /^https:\/\//.test(info.u || "")) bits.push('<a href="' + e(info.u) + '" target="_blank" rel="noopener noreferrer">Source</a>');
+    return '<details class="oph-attrib" style="font-size:11px;margin-top:2px"><summary style="min-height:44px;cursor:pointer">Image attribution and license \u24d8</summary>' + bits.join(" · ") + "</details>";
+  }
   var R = G.OPHTHALMOS_RETINO || (typeof require === "function" ? require("./ophthalmos-retino-model.js") : null);
 
   /* ================= visual field model ================= */
@@ -376,12 +390,8 @@
   // Credit as the licence asks (same wording as the lesson figures); originals name MAIKNOWLEDGE LLP.
   function creditOf(m) {
     if (!m) return "";
-    var c = D.mediaCredit(m), parts = [];
-    function a(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + "</a>"; }
-    if (c.by) parts.push(esc(c.by));
-    parts.push(c.licenceUrl ? a(c.licenceUrl, c.licence) : esc(c.licence));
-    if (c.source) parts.push(a(c.source, /commons\.wikimedia\.org/.test(c.source) ? "Wikimedia Commons" : "Source") + (c.adapted ? ", adapted" : ""));
-    return tx(m.caption) + ' <span class="oph-credit" lang="en">' + parts.join(" · ") + "</span>";
+    var c = D.mediaCredit(m);
+    return tx(m.caption) + attribLine({ cr: c.by, li: c.licence + (c.adapted ? ", adapted" : ""), u: c.source || "" });
   }
   function anPanel() {
     var a = EX.an, q = a.quiz;
@@ -957,7 +967,7 @@
   function tourCredit(t) {
     if (t.m) return creditOf(W().media && W().media[t.m]);
     var tr = st.cfg && I.track("oct"), src = tr && st.cfg.sources[tr.source];
-    return src ? '<span class="oph-credit" lang="en">OCT, normal macula · ' + esc(src.name) + " · " + esc(src.license) + "</span>" : "";
+    return src ? "OCT, normal macula" + attribLine({ cr: src.name, li: src.license }) : "";
   }
   function tours(focusSel) {
     var o = EX.to, t = TOURS[o.which];

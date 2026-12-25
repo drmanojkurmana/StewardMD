@@ -59,13 +59,22 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
     func clearPhoneCode() { phoneCode = nil; ResusAlerts.cancel(["phone-code"]) }
 
     func activate() {
+        lastReceived = UserDefaults.standard.object(forKey: "smd.clinicalAt") as? Date
         // Seed the UI from the last-known relayed data so it isn't empty on launch.
         WatchServices.watchlist.set(store.loadWatchlist())
         WatchServices.labs.ingest(store.loadCriticals())
         WatchServices.tasks.ingest(store.loadTasks())
         GlancePublisher.setOpenTasks(WatchServices.tasks.openCount)
-        WatchServices.tasks.onAction = { [weak self] action in Task { await self?.writeTaskAction(action) } }
-        WatchServices.labs.onAcknowledge = { [weak self] alert in Task { await self?.writeLabAck(alert) } }
+        WatchServices.tasks.onAction = { [weak self] action in
+            self?.enqueue(group: action.groupId, patient: action.patientId, task: action.taskId, status: action.status)
+        }
+        WatchServices.labs.onAcknowledge = { [weak self] alert in
+            guard let group = alert.groupId, let patient = alert.patientId,
+                  alert.id.hasPrefix("icu-result-") else { return }
+            self?.enqueue(group: group, patient: patient, lab: alert.id,
+                          title: "Acknowledged " + alert.analyte + " " + alert.value + " " + (alert.units ?? ""))
+        }
+        retryWrites()
         WatchServices.calcs.set(store.loadCalcs())
         #if canImport(WatchConnectivity)
         guard WCSession.isSupported() else { return }
@@ -74,33 +83,68 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
         #endif
     }
 
-    /// Task write-back — DIRECT API first (writes status + timeline server-side,
-    /// no phone needed), falling back to the phone relay on any failure (queued,
-    /// applied by native-watch.js). Belt-and-braces so one path always lands it.
-    func writeTaskAction(_ action: WatchTaskAction) async {
-        do {
-            try await WatchServices.appAPI.setTaskStatus(gid: action.groupId, pid: action.patientId,
-                                                         taskId: action.taskId, status: action.status)
-        } catch {
-            sendTaskAction(action)   // direct write failed → fall back to the phone relay
+    private let outboxKey = "smd.watch.writes.v1"
+    private var writing = false
+    @Published private(set) var pendingCount = 0
+    @Published private(set) var blocked = false
+    func pending(task: WatchTask) -> Bool {
+        outbox.contains { $0["taskId"] == task.id && $0["patientId"] == task.patientId && $0["groupId"] == task.groupId }
+    }
+
+    func pending(lab: String) -> Bool { outbox.contains { $0["labId"] == lab } }
+
+    private var outbox: [[String: String]] {
+        get { UserDefaults.standard.array(forKey: outboxKey) as? [[String: String]] ?? [] }
+        set {
+            UserDefaults.standard.set(newValue, forKey: outboxKey)
+            pendingCount = newValue.count
         }
     }
 
-    /// Critical-ack write-back — direct API first, relay fallback. Group patients
-    /// only (gid/pid); open/local criticals have no shared timeline.
-    func writeLabAck(_ alert: LabAlert) async {
-        // Group patient with ids → write the ICU timeline server-side directly from the watch.
-        if let gid = alert.groupId, let pid = alert.patientId, !gid.isEmpty, !pid.isEmpty {
-            let label = [alert.analyte, alert.value].filter { !$0.isEmpty }.joined(separator: " ")
-            do {
-                try await WatchServices.appAPI.appendTimeline(gid: gid, pid: pid,
-                    title: "Acknowledged — " + (label.isEmpty ? "critical value" : label))
-                return
-            } catch { /* fall through to the phone relay */ }
+    private func enqueue(group: String, patient: String, task: String? = nil, status: String? = nil,
+                         lab: String? = nil, title: String? = nil) {
+        guard let uid = store.loadSession()?.uid, !group.isEmpty, !patient.isEmpty else { return }
+        var row = ["groupId": group, "patientId": patient, "uid": uid,
+                   "operationId": UUID().uuidString, "kind": task == nil ? "labAck" : "taskStatus"]
+        row["taskId"] = task
+        row["status"] = status
+        row["labId"] = lab
+        row["title"] = title
+        outbox.append(row)
+        retryWrites()
+    }
+
+    func retryWrites() {
+        pendingCount = outbox.count
+        guard !writing else { return }
+        blocked = false
+        writing = true
+        Task {
+            defer { writing = false }
+            var attempted: Set<String> = []
+            while let row = outbox.first(where: { !attempted.contains($0["operationId"] ?? "") }),
+                  let session = store.loadSession(), session.uid == row["uid"],
+                  let group = row["groupId"], let patient = row["patientId"], let id = row["operationId"] {
+                attempted.insert(id)
+                guard session.isValid, let token = session.idToken else { requestToken(); return }
+                let api = AppAPI(client: APIClient(tokenProvider: WatchToken(value: token)))
+                do {
+                    if let task = row["taskId"], let status = row["status"] {
+                        try await api.setTaskStatus(gid: group, pid: patient, taskId: task, status: status, operationId: id)
+                    } else if let title = row["title"], let lab = row["labId"] {
+                        try await api.appendTimeline(gid: group, pid: patient, title: title, detail: lab, operationId: id)
+                    } else { return }
+                    outbox.removeAll { $0 == row }
+                } catch {
+                    guard outbox.contains(row), store.loadSession()?.uid == row["uid"] else { return }
+                    if case APIError.http(let code) = error, [400, 403, 404, 409].contains(code) {
+                        blocked = true
+                        continue
+                    }
+                    relaySend(row)
+                }
+            }
         }
-        // No ids (open/local critical) or the direct write failed: ALWAYS relay to the phone, which
-        // resolves the currently-open patient if the ack didn't carry ids and appends the event there.
-        sendLabAck(alert)
     }
 
     /// Send a relay payload to the phone: `sendMessage` when reachable (immediate),
@@ -110,6 +154,7 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
         #if canImport(WatchConnectivity)
         let s = WCSession.default
         guard WCSession.isSupported() else { return }
+        guard s.activationState == .activated else { return }
         if s.isReachable {
             s.sendMessage(info, replyHandler: nil, errorHandler: { _ in s.transferUserInfo(info) })
         } else {
@@ -169,39 +214,12 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
         #endif
     }
 
-    /// Relay a task-status change to the phone (→ SMD_ICU_GROUPS.setTaskStatus).
-    /// Uses `transferUserInfo` — guaranteed, FIFO, background delivery even when
-    /// the phone app is not foregrounded (unlike `sendMessage`).
-    func sendTaskAction(_ action: WatchTaskAction) {
-        #if canImport(WatchConnectivity)
-        guard WCSession.isSupported() else { return }
-        guard let data = try? JSONEncoder().encode(action),
-              var info = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return }
-        info["kind"] = "taskStatus"
-        relaySend(info)
-        #endif
-    }
-
     /// Relay this watch's APNs device token to the phone, which registers it with
     /// the backend (`/api/push/register-native`, platform "watch").
     func sendWatchPushToken(_ token: String) {
         #if canImport(WatchConnectivity)
         guard WCSession.isSupported() else { return }
         WCSession.default.transferUserInfo(["kind": "watchPushToken", "token": token])
-        #endif
-    }
-
-    /// Relay a critical-lab acknowledge to the phone so it appends an ICU-timeline event. Sent for
-    /// every ack: ids ride along when known; otherwise the phone maps it to the currently-open patient.
-    func sendLabAck(_ alert: LabAlert) {
-        #if canImport(WatchConnectivity)
-        guard WCSession.isSupported() else { return }
-        var info: [String: Any] = ["kind": "labAck", "analyte": alert.analyte, "value": alert.value]
-        // Include ids when known (group patient); omit for open/local — the phone resolves the open patient.
-        if let gid = alert.groupId, let pid = alert.patientId, !gid.isEmpty, !pid.isEmpty {
-            info["gid"] = gid; info["pid"] = pid
-        }
-        relaySend(info)
         #endif
     }
 
@@ -241,36 +259,78 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
     }
 
     /// Decode a received context and fan it out to the App Group + shared models.
-    fileprivate func apply(_ context: [String: Any]) {
-        if context["cleared"] as? Bool == true {
+    fileprivate func apply(_ context: [String: Any]) async {
+        let defaults = UserDefaults.standard
+        let revision = context["revision"] as? Double ?? 0
+        let last = defaults.double(forKey: "smd.watch.revision")
+        guard last == 0 || revision > last else { return }
+        let clear = context["cleared"] as? Bool == true
+        let session = (context["session"] as? Data).flatMap { try? JSONDecoder().decode(Session.self, from: $0) }
+        guard clear || session?.uid != nil else { return }
+        let changed = session?.uid != store.loadSession()?.uid
+        defaults.set(revision, forKey: "smd.watch.revision")
+        if clear || changed {
             store.clear()
+            outbox = []
+            blocked = false
+            WatchServices.calcs.set([])
+            role = nil
+            lastReceived = nil
+            defaults.removeObject(forKey: "smd.clinicalAt")
+        }
+        let hidden = context["privateMode"] as? Bool == true
+        if hidden {
+            store.saveWatchlist([])
+            store.saveTasks([])
+            store.saveCriticals([])
+            store.saveGlance(GlanceState())
+        }
+        if clear || changed || hidden {
+            WatchServices.labs.resetSnapshot()
+            WatchServices.tasks.replaceSnapshot([])
+            WatchServices.watchlist.set([])
+            GlancePublisher.setCritical(count: 0, top: nil)
+        }
+        if changed || clear || WatchServices.labs.accountID != session?.uid {
+            await WatchServices.labs.setAccount(session?.uid)
+            guard defaults.double(forKey: "smd.watch.revision") <= revision else { return }
+        }
+        if clear {
+            receipt(context, complete: false)
             broadcast()
             return
         }
-        if let d = context["session"] as? Data, let s = try? JSONDecoder().decode(Session.self, from: d) {
-            store.saveSession(s)
-        }
+        guard let session else { return }
+        store.saveSession(session)
+        defaults.set(context["homeTool"] as? String, forKey: "smd.homeTool")
+        defaults.set(hidden, forKey: "smd.privateMode")
         if let d = context["favorites"] as? Data, let f = try? JSONDecoder().decode([Favorite].self, from: d) {
             store.saveFavorites(f)
         }
-        // Merge phone-owned census fields into the stored glance — never clobber
-        // the watch-owned critical count/badge (which is push-driven).
-        if let d = context["glance"] as? Data,
-           let dict = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] {
-            store.saveGlance(store.loadGlance().merged(with: dict))
-        }
-        if let d = context["watchlist"] as? Data, let w = try? JSONDecoder().decode([WatchlistEntry].self, from: d) {
-            store.saveWatchlist(w)          // persist for relaunch + the widget
+        let complete = context["snapshotReady"] as? Bool == true
+        if complete {
+            let decoder = JSONDecoder()
+            guard let wData = context["watchlist"] as? Data, let cData = context["criticals"] as? Data,
+                  let tData = context["tasks"] as? Data,
+                  let w = try? decoder.decode([WatchlistEntry].self, from: wData),
+                  let c = try? decoder.decode([LabAlert].self, from: cData),
+                  let t = try? decoder.decode([WatchTask].self, from: tData) else { broadcast(); return }
+            store.saveWatchlist(w)
+            store.saveCriticals(c)
+            store.saveTasks(t)
             WatchServices.watchlist.set(w)
-        }
-        if let d = context["criticals"] as? Data, let c = try? JSONDecoder().decode([LabAlert].self, from: d) {
-            store.saveCriticals(c)          // persist for relaunch + patient-less syncs
-            WatchServices.labs.ingest(c)    // feeds the Critical Labs screen + badge
-        }
-        if let d = context["tasks"] as? Data, let t = try? JSONDecoder().decode([WatchTask].self, from: d) {
-            store.saveTasks(t)          // persist for relaunch + patient-less syncs
-            WatchServices.tasks.ingest(t)
-            GlancePublisher.setOpenTasks(WatchServices.tasks.openCount)   // Rounds/Tasks glance
+            WatchServices.labs.replaceSnapshot(c)
+            WatchServices.tasks.replaceSnapshot(t)
+            var glance = GlanceState()
+            if let data = context["glance"] as? Data,
+               let dict = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
+                glance = glance.merged(with: dict)
+            }
+            glance.tasksDue = WatchServices.tasks.openCount
+            store.saveGlance(glance)
+            GlancePublisher.setCritical(count: WatchServices.labs.unacknowledgedCount, top: nil)
+            lastReceived = Date(timeIntervalSince1970: revision / 1000)
+            defaults.set(lastReceived, forKey: "smd.clinicalAt")
         }
         if let s = context["role"] as? String {
             role = s
@@ -282,8 +342,21 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
         if let d = context["notifPrefs"] as? Data, let p = try? JSONDecoder().decode([String: Bool].self, from: d) {
             store.saveNotifPrefs(p)
         }
-        lastReceived = Date()
+        retryWrites()
+        Task { await WatchServices.labs.syncAcknowledgements() }
+        receipt(context, complete: complete)
         broadcast()
+    }
+
+    private func receipt(_ context: [String: Any], complete: Bool) {
+        guard let id = context["receiptID"] as? String else { return }
+        let pending = pendingCount
+        Task {
+            let count = await WatchServices.ackQueue.pendingCount
+            relaySend(["kind": "snapshotReceipt", "receiptID": id, "pending": count + pending,
+                       "complete": complete, "cleared": context["cleared"] as? Bool ?? false,
+                       "version": WatchServices.appVersion])
+        }
     }
 
     private func broadcast() {
@@ -308,12 +381,13 @@ extension WatchConnectivityManager: WCSessionDelegate {
         let reachable = session.isReachable
         Task { @MainActor in
             self.isReachable = reachable
-            if !ctx.isEmpty { self.apply(ctx) }
+            if !ctx.isEmpty { await self.apply(ctx) }
+            self.retryWrites()
         }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
-        Task { @MainActor in self.apply(applicationContext) }
+        Task { @MainActor in await self.apply(applicationContext) }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
@@ -326,7 +400,7 @@ extension WatchConnectivityManager: WCSessionDelegate {
 
     nonisolated func sessionReachabilityDidChange(_ session: WCSession) {
         let reachable = session.isReachable
-        Task { @MainActor in self.isReachable = reachable }
+        Task { @MainActor in self.isReachable = reachable; if reachable { self.retryWrites() } }
     }
 }
 #endif

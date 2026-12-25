@@ -135,7 +135,7 @@
       category = "High-risk chest pain";
       severity = "warn"; priority = 3;
       pathway = "High-risk (HEART " + h.total + "/" + t.total + " TIMI). Admit / early invasive consideration; " +
-        "obtain SERIAL troponin — a single negative troponin does NOT exclude NSTEMI.";
+        "obtain SERIAL troponin: a single negative troponin does NOT exclude NSTEMI.";
     } else if (h.band === "moderate" || t.total >= 2) {
       category = "Moderate-risk chest pain";
       severity = "warn"; priority = 4;
@@ -144,9 +144,9 @@
       category = "Low-risk chest pain";
       severity = "info"; priority = 5;
       pathway = "Low risk (HEART " + h.total + ", TIMI " + t.total + ", troponin " + trop + "). The HEART pathway supports " +
-        "considering discharge with early follow-up — clinical judgment governs; safety-net advice given.";
+        "considering discharge with early follow-up: clinical judgment governs; safety-net advice given.";
     } else {
-      category = "Indeterminate — clinical correlation";
+      category = "Indeterminate: clinical correlation";
       severity = "warn"; priority = 4;
       pathway = "Insufficient data for confident stratification (troponin " + trop + "). Correlate clinically; obtain/repeat troponin.";
     }

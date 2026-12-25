@@ -198,6 +198,23 @@ test("bank: no binding is a clear 503", async () => {
   assert.equal((await get("v1/anatomy/index.json", {})).status, 503);
 });
 
+test("bank: redrawn textbook figures (figs-redraw/<book>/<stem>.webp, private caching, image/webp); nothing else", async () => {
+  const env = { PREP_BANK_R2: r2({ "prep-bank/figs-redraw/anaesthesia/anae-0022-p115.webp": "RIFF" }) };
+  const r = await get("figs-redraw/anaesthesia/anae-0022-p115.webp", env);
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get("Content-Type"), "image/webp");
+  assert.match(r.headers.get("Cache-Control"), /private/);
+  const jpg = await get("figs-redraw/surgery-x/surgery-fig-0001-g.jpg", { PREP_BANK_R2: r2({ "prep-bank/figs-redraw/surgery-x/surgery-fig-0001-g.jpg": "JFIF" }) });
+  assert.equal(jpg.status, 200);
+  assert.equal(jpg.headers.get("Content-Type"), "image/jpeg");
+  let asked = 0;
+  const spy = { PREP_BANK_R2: { get: async () => { asked++; return { body: "x" }; } } };
+  for (const p of ["figs-redraw/anaesthesia/anae-0022-p115.png", "figs-redraw/Anaesthesia/anae.webp", "figs-redraw/anaesthesia/a/b.webp", "figs-redraw/../v1/manifest.json", "figs-redraw/a.webp"]) {
+    assert.equal((await get(p, spy)).status, 404, p);
+  }
+  assert.equal(asked, 0);
+});
+
 const post = (body, token, env) => flag.onRequestPost({ request: new Request("https://stewardmd.in/api/prep/flag", { method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) }, body: JSON.stringify(body) }), env });
 const GOOD = { itemId: "e9ad821a-c438-4965-9f77-760819dfa155", subject: "anatomy", module: "ana-gametogenesis", reason: "wrong-key" };
 

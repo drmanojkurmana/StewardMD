@@ -27,10 +27,12 @@
   function ms(n) { return '<span class="material-symbols-outlined kit-ic" aria-hidden="true">' + n + "</span>"; }
   function toast(m) { try { (G.toast || G.SMD_toast) && (G.toast || G.SMD_toast)(m); } catch (e) {} }
   var DECISIONS = [["approve", "Approve as it is"], ["approve-minor", "Approve after the minor edits I describe"], ["changes", "Needs changes before use"]];
-  var KINDS = [["protocol", "Protocols"], ["kit", "Specialty kits"], ["consent", "Consent templates"], ["tokos", "Tokós"], ["narke", "Anaesthetica"]];
+  var KINDS = [["protocol", "Protocols"], ["kit", "Specialty kits"], ["consent", "Consent templates"], ["tokos", "Tokós"], ["narke", "Anaesthetica"], ["otos", "Otós"], ["neuron", "Neûron"]];
   // Specialty-engine hosts with a Review Desk tab: display name, data base, models global, loader global.
   var SPEC = { tokos: { name: "Tokós", base: "SMD_TOKOS_BASE", dir: "/tokos/", models: "TOKOS_MODELS", loader: "TOKOS_LOADER" },
-    narke: { name: "Anaesthetica", base: "SMD_NARKE_BASE", dir: "/narke/", models: "NARKE_MODELS", loader: "NARKE_LOADER" } };
+    narke: { name: "Anaesthetica", base: "SMD_NARKE_BASE", dir: "/narke/", models: "NARKE_MODELS", loader: "NARKE_LOADER" },
+    otos: { name: "Otós", base: "SMD_OTOS_BASE", dir: "/otos/", models: "OTOS_MODELS", loader: "OTOS_LOADER" },
+    neuron: { name: "Neûron", base: "SMD_NEURON_BASE", dir: "/neuron/", models: "NEURON_MODELS", loader: "NEURON_LOADER" } };
   function specBase(h) { return G[SPEC[h].base] || SPEC[h].dir; }
 
   function loadDecisions() { try { var o = JSON.parse((G.localStorage && G.localStorage.getItem(LS_KEY)) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
@@ -41,7 +43,7 @@
     return { schema: 1, app: "StewardMD review desk", exportedAt: now || new Date().toISOString(), reviewer: { name: reviewer.name || "", regNo: reviewer.regNo || "", speciality: reviewer.speciality || "", verified: !!reviewer.verified }, decisions: list };
   }
 
-  var S = { deskOn: false, kind: "protocol", sel: "", showText: false, items: { protocol: null, kit: null, consent: null, tokos: null, narke: null }, specBank: { tokos: {}, narke: {} }, specLearn: {}, reviewer: { name: "", regNo: "", speciality: "", verified: false }, q: "" };
+  var S = { deskOn: false, kind: "protocol", sel: "", showText: false, items: { protocol: null, kit: null, consent: null, tokos: null, narke: null, otos: null, neuron: null }, specBank: { tokos: {}, narke: {}, otos: {}, neuron: {} }, specLearn: {}, reviewer: { name: "", regNo: "", speciality: "", verified: false }, q: "" };
 
   /* ---------- Tokós (CTG trainer) ---------- */
   var TOK_TEXT = [["rationale", "review", "Tokós teaching points", "The Why notes on the answer screen, English and Hindi"],
@@ -87,9 +89,26 @@
       if (M.signals) { add("clinic-capno", "Anaesthetica clinic: capnography", "Teaching points per pattern, synthetic signals"); add("clinic-monitor", "Anaesthetica clinic: monitor reading", "Teaching points per crisis scenario, synthetic signals"); }
       return out;
     }
+    if (host === "otos") { // the four labs: rules, cases and findings in each lab's content file (S.otosLabs)
+      [["hearing", "Hearing Lab"], ["vertigo", "Vertigo Lab"], ["ear", "Ear Lab"], ["scope", "Scope Lab"]].forEach(function (l) { if (M[l[0]]) add("lab-" + l[0], "Otós: " + l[1], "Cases, findings and teaching text, English and Hindi"); });
+      return out;
+    }
+    if (host === "neuron") { // the check table (signs of every lesion) and the patients
+      [["lesion", "Lesion Lab", "Signs of each lesion, patients and teaching text"], ["stroke", "Stroke Lab", "20 patients: NIHSS, CT reports, decisions and doses"], ["eeg", "EEG Lab", "24 records and teaching text"], ["nerve", "Nerve Lab", "16 studies, normal limits and teaching text"]].forEach(function (l) { if (M[l[0]]) add("lab-" + l[0], "Neûron: " + l[1], l[2] + ", English and Hindi"); });
+      return out;
+    }
     if (host !== "tokos") return out;
     add("clinic-fetal-planes", "Tokós clinic: fetal ultrasound planes", "Teaching points per plane (ISUOG), English and Hindi");
     add("clinic-hc-biometry", "Tokós clinic: fetal head circumference", "Teaching points, HC scoring bands and GA from HC");
+    var K = x.clinic;
+    if (K) { // the Clinic tab's bedside cards (tokos/clinic.json): each emergency and reference card, the visits, the problem list
+      var chk = K.checked ? "values checked " + K.checked : "values checked against the named guidelines";
+      (K.emergencies || []).forEach(function (e) { add("clinic-em-" + e.id, "Tokós Clinic emergency: " + e.title, (e.steps || []).length + " steps, " + (e.drugs || []).length + " drug doses; " + chk); });
+      (K.quick || []).forEach(function (q) { add("clinic-ref-" + q.id, "Tokós Clinic reference: " + q.title, (q.rows || []).length + " rows; " + chk); });
+      (K.trees || []).forEach(function (t) { add("clinic-tree-" + t.id, "Tokós Clinic decision tree: " + t.title, Object.keys(t.nodes || {}).length + " questions and outcomes; " + chk); });
+      if (K.antenatal) add("clinic-antenatal", "Tokós Clinic: antenatal visits", (K.antenatal.visits || []).length + " visits and the every-visit checklist; " + chk);
+      if (K.navigator) add("clinic-nav", "Tokós Clinic: by problem", K.navigator.length + " problems and where each one leads");
+    }
     return out;
   }
   function words(s) { var w = String(s || "").replace(/_/g, " ").replace(/\./g, ": "); return w.charAt(0).toUpperCase() + w.slice(1); }
@@ -172,6 +191,8 @@
       if (m.subtitle) rows.push(["What it shows", tt(m.subtitle).en, tt(m.subtitle).hi]);
       if (host === "narke" && /^explorer-/.test(id)) bilingual(m, "", 0, rows); // Narkē explorers carry no examples: list every {en, hi} they show
       srcs(m.sources);
+    } else if ((host === "otos" || host === "neuron") && /^lab-/.test(id)) {
+      (((host === "neuron" ? S.neuronLabs : S.otosLabs) || {})[id.slice(4)] || []).forEach(function (d) { bilingual(d, "", 0, rows); });
     } else if (host === "narke" && /^clinic-(capno|monitor)$/.test(id) && (m = M.signals)) {
       var T = id === "clinic-capno" ? m.CAPNO : m.MONITOR;
       Object.keys(T || {}).forEach(function (k) {
@@ -181,6 +202,38 @@
         (c.points || []).forEach(function (pt) { rows.push([h, pt.en, pt.hi]); });
       });
       Object.keys(m.SOURCES || {}).forEach(function (k) { rows.push(["Source", m.SOURCES[k].label, ""]); });
+    } else if (host === "tokos" && /^clinic-(em-|ref-|tree-|antenatal$|nav$)/.test(id)) {
+      var K = S.tokosClinic, refs = (K && K.refs) || {};
+      function refRows(list) { (list || []).forEach(function (k) { if (refs[k]) rows.push(["Reference", refs[k].label + " " + refs[k].url, ""]); }); }
+      if (!K) return rows;
+      var e = /^clinic-em-/.test(id) && (K.emergencies || []).filter(function (x) { return "clinic-em-" + x.id === id; })[0];
+      var q = /^clinic-ref-/.test(id) && (K.quick || []).filter(function (x) { return "clinic-ref-" + x.id === id; })[0];
+      var seen = [];
+      function keep(list) { (list || []).forEach(function (k) { if (seen.indexOf(k) < 0) seen.push(k); }); }
+      if (e) {
+        rows.push(["Recognise", e.recognise, ""]); keep(e.recogniseRefs);
+        (e.steps || []).forEach(function (x, i) { rows.push(["Step " + (i + 1), x.t, ""]); keep(x.refs); });
+        (e.drugs || []).forEach(function (x) { rows.push(["Dose: " + x.name, x.dose + (x.caution ? " Caution: " + x.caution : ""), ""]); keep(x.refs); });
+      } else if (q) {
+        (q.rows || []).forEach(function (r) { rows.push([r[0], r[1], ""]); }); keep(q.refs);
+      } else if (id === "clinic-antenatal" && K.antenatal) {
+        (K.antenatal.visits || []).forEach(function (v) { (v.items || []).forEach(function (x) { rows.push([v.title + " (" + v.when + ")", x.t, ""]); keep(x.refs); }); });
+        (K.antenatal.every || []).forEach(function (x) { rows.push(["Every visit", x.t, ""]); keep(x.refs); });
+        if (K.antenatal.note) { rows.push(["Note", K.antenatal.note, ""]); keep(K.antenatal.noteRefs); }
+      } else if (/^clinic-tree-/.test(id)) {
+        var tr = (K.trees || []).filter(function (x) { return "clinic-tree-" + x.id === id; })[0];
+        if (tr) {
+          keep(tr.refs);
+          Object.keys(tr.nodes || {}).forEach(function (k) {
+            var nd = tr.nodes[k];
+            if (nd.opts) rows.push(["Question " + k, nd.q + " " + nd.opts.map(function (o) { return o[0] + " leads to " + o[1]; }).join("; "), ""]);
+            else { rows.push(["Outcome " + k, nd.out, ""]); keep(nd.refs); }
+          });
+        }
+      } else if (id === "clinic-nav") {
+        (K.navigator || []).forEach(function (n) { rows.push([n.group + ": " + n.title, n.links.map(function (l) { return l.title || (l.kind + " " + l.id); }).join("; "), ""]); });
+      }
+      refRows(seen);
     } else if (host === "tokos" && /^clinic-/.test(id) && G.TOKOS_US) {
       var U = G.TOKOS_US;
       if (id === "clinic-fetal-planes") Object.keys(U.PLANES).forEach(function (k) { U.PLANES[k].points.forEach(function (pt) { rows.push([words(k), pt.en, pt.hi]); }); });
@@ -196,19 +249,24 @@
     // Tokós switched off (smd_tokos "0" / ?tokos=0): list its content from the data files only, never load its code.
     var code = L && L.load && (!L.enabled || L.enabled()) ? L.load().then(null, function () {}) : Promise.resolve();
     function soft(p) { return j(p).then(null, function () { return null; }); } // Tokós 2.0 files: a missing one lists nothing
-    return Promise.all([j("decks/ctg.json"), j("rationale.json"), code, soft("learn/index.json"), soft("decks/mcq/index.json"), soft("reviews.json")]).then(function (res) {
-      S.tokosRat = res[1]; S.specLearn.tokos = res[3];
-      return tokosItems(res[0], res[1], { learn: res[3], bank: res[4], models: G.TOKOS_MODELS, ledger: res[5] && res[5].items });
+    return Promise.all([j("decks/ctg.json"), j("rationale.json"), code, soft("learn/index.json"), soft("decks/mcq/index.json"), soft("reviews.json"), soft("clinic.json")]).then(function (res) {
+      S.tokosRat = res[1]; S.specLearn.tokos = res[3]; S.tokosClinic = res[6];
+      return tokosItems(res[0], res[1], { learn: res[3], bank: res[4], models: G.TOKOS_MODELS, ledger: res[5] && res[5].items, clinic: res[6] });
     });
   }
   // Narkē: learn, bank and reviews from its data files; its code (models) loads only when it is switched on.
-  function loadNarke() {
-    var base = specBase("narke"), L = G.NARKE_LOADER;
+  function loadNarke() { return loadSpec("narke"); }
+  function loadSpec(host) {
+    var base = specBase(host), L = G[SPEC[host].loader];
     function soft(p) { return G.fetch(base + p).then(function (r) { return r.ok ? r.json() : null; }).then(null, function () { return null; }); }
     var code = L && L.load && (!L.enabled || L.enabled()) ? L.load().then(null, function () {}) : Promise.resolve();
-    return Promise.all([code, soft("learn/index.json"), soft("decks/mcq/index.json"), soft("reviews.json")]).then(function (res) {
-      S.specLearn.narke = res[1];
-      return tokosMore({ learn: res[1], bank: res[2], models: G.NARKE_MODELS, ledger: res[3] && res[3].items }, "narke");
+    var labs = host === "otos" ? ["hearing/cases.json", "vertigo/cases.json", "vertigo/manoeuvres.json", "ear/findings.json", "scope/content.json"].map(soft) : host === "neuron" ? ["lesion/cases.json", "stroke/cases.json", "eeg/cases.json", "nerve/cases.json", "nerve/norms.json"].map(soft) : [];
+    return Promise.all([code, soft("learn/index.json"), soft("decks/mcq/index.json"), soft("reviews.json")].concat(labs)).then(function (res) {
+      S.specLearn[host] = res[1];
+      if (host === "neuron") S.neuronLabs = { lesion: [res[4]], stroke: [res[5]], eeg: [res[6]], nerve: [res[7], res[8]] };
+      else if (labs.length) S.otosLabs = { hearing: [res[4]], vertigo: [res[5], res[6]], ear: [res[7]], scope: [res[8]] };
+      return tokosMore({ learn: res[1], bank: res[2] && res[2].source === "prepnucleus" ? null : res[2], // PrepNucleus questions are reviewed there
+        models: G[SPEC[host].models], ledger: res[3] && res[3].items }, host);
     });
   }
   function loadItems(kind) {
@@ -216,6 +274,7 @@
     var p = kind === "protocol" ? (G.SMD_KBPROTO && G.SMD_KBPROTO.loadIndex ? G.SMD_KBPROTO.loadIndex().then(function (idx) { return (idx.protocols || []).map(function (x) { return { id: x.id, title: x.title, sub: (G.SMD_KBPROTO.subjectLabel ? G.SMD_KBPROTO.subjectLabel(x.subject) : x.subject), status: x.status }; }); }) : Promise.resolve([]))
       : kind === "tokos" ? (G.fetch ? loadTokos() : Promise.resolve([]))
       : kind === "narke" ? (G.fetch ? loadNarke() : Promise.resolve([]))
+      : kind === "otos" || kind === "neuron" ? (G.fetch ? loadSpec(kind) : Promise.resolve([]))
       : kind === "kit" ? (G.SMD_KITS && G.SMD_KITS.loadKits ? G.SMD_KITS.loadKits().then(function (b) { return (b.kits || []).map(function (k) { return { id: k.id, title: k.label, sub: (k.sections || []).length + " sections, " + (k.tools || []).length + " tools", status: (k.review || {}).status }; }); }) : Promise.resolve([]))
       : (G.SMD_DOCS && G.SMD_DOCS.load ? G.SMD_DOCS.load().then(function (b) { return (b.consent || []).map(function (c) { return { id: c.id, title: c.title.en, sub: "English, Telugu, Hindi", status: (c.review || {}).status }; }); }) : Promise.resolve([]));
     return p.then(function (list) { S.items[kind] = list; return list; }, function () { return []; });
@@ -249,7 +308,7 @@
     if (!list) { loadItems(S.kind).then(render); html = tabs + '<p class="kit-muted">Loading…</p>'; }
     if (list && S.sel) {
       var it = list.filter(function (x) { return x.id === S.sel; })[0] || { id: S.sel, title: S.sel }, d = dec[S.kind + ":" + S.sel] || {}, r = reviewer();
-      var tokText = (S.kind === "tokos" || S.kind === "narke") && !it.c;
+      var tokText = (S.kind === "tokos" || S.kind === "narke" || S.kind === "otos" || S.kind === "neuron") && !it.c;
       detail = (split ? "" : '<button type="button" class="kit-link" data-rv-act="back">' + ms("arrow_back") + "Back to the list</button>") + "<h2 class=\"dl-h\">" + esc(it.title) + "</h2>" + statusPill(it.status) +
         (it.c ? tokosCaseHtml(it.c) : "") +
         '<div class="kit-row"><button type="button" class="kit-pill" data-rv-act="read"' + (tokText ? ' aria-expanded="' + S.showText + '"' : "") + ">" + ms("menu_book") + (tokText && S.showText ? "Hide the text" : "Read it") + "</button></div>" +
@@ -337,10 +396,10 @@
     var C = G.Capacitor, P = (C && C.Plugins) || {}, native = false;
     try { native = !!(C && (C.isNativePlatform ? C.isNativePlatform() : C.isNative)); } catch (e) {}
     if (native && P.Filesystem && P.Share) {
-      P.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" }).then(function (r) { return P.Share.share({ title: "StewardMD review", url: r.uri, dialogTitle: "Send your review" }); }).catch(function () { toast("Could not open the share sheet."); });
+      P.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" }).then(function (r) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: "StewardMD review", url: r.uri, dialogTitle: "Send your review" }); }).catch(function () { toast("Could not open the share sheet."); });
       return;
     }
-    try { G.navigator.clipboard.writeText(text).then(function () { toast("Review copied. Paste it into an email to the StewardMD team."); }, function () { toast("Copy is blocked here."); }); } catch (e) { toast("Copy is blocked here."); }
+    try { G.navigator.clipboard.writeText(text).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} toast("Review copied. Paste it into an email to the StewardMD team."); }, function () { toast("Copy is blocked here."); }); } catch (e) { toast("Copy is blocked here."); }
   }
   function onClick(e) {
     var b = e.target && e.target.closest && e.target.closest("[data-rv-act]"); if (!b || !b.closest("#smdReview")) return;
@@ -368,7 +427,7 @@
         if (/^case-/.test(S.sel)) { if (G.TOKOS && G.TOKOS.openCase) { if (G.TOKOS.openCase(S.sel.slice(5)) === false) toast("Tokós is switched off on this phone."); } else toast("Tokós is loading. Try again in a moment."); }
         else { S.showText = !S.showText; render(); }
       }
-      else if (S.kind === "narke") { S.showText = !S.showText; render(); }
+      else if (S.kind === "narke" || S.kind === "otos" || S.kind === "neuron") { S.showText = !S.showText; render(); }
       return;
     }
     if (cmd === "save") {

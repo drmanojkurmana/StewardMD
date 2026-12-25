@@ -28,6 +28,7 @@ done
 # Multi-hospital core (window.SMD_HOSPITALS, loaded by index.html before
 # connect-agent-boot.js). The *.js loop above already copies it; this explicit
 # guard keeps the native bundle complete even if that loop ever gains excludes.
+[ -f drugs-safety.js ] && cp drugs-safety.js "$WWW/"
 [ -f hospital-registry.js ] && cp hospital-registry.js "$WWW/"
 [ -f research-ondevice-checkpoint.js ] && cp research-ondevice-checkpoint.js "$WWW/"
 [ -f research-ondevice-jobs.js ] && cp research-ondevice-jobs.js "$WWW/"
@@ -115,6 +116,8 @@ if [ -d assets/celebrate ]; then mkdir -p "$WWW/assets/celebrate"; cp assets/cel
 [ -f assets/maik-mark-white.webp ] && cp assets/maik-mark-white.webp "$WWW/assets/"
 # Knowledge Base real clinical images (authentic X-rays, CTs, ECGs, photographs under assets/kb-real-images/)
 if [ -d assets/kb-real-images ]; then mkdir -p "$WWW/assets/kb-real-images"; cp assets/kb-real-images/* "$WWW/assets/kb-real-images/" 2>/dev/null || true; fi
+# Endoscopy Lab real mucosa textures (tiles made from HyperKvasir photos, CC BY 4.0; credits in assets/endolab/CREDITS.md)
+if [ -d assets/endolab ]; then mkdir -p "$WWW/assets/endolab"; cp assets/endolab/* "$WWW/assets/endolab/" 2>/dev/null || true; fi
 # Learn-ECG atlas images (bundled ECGs for kardiox-content-pack.js lessons)
 # Learn-ECG atlas images (~182 MB, 1,007 lessons) are intentionally NOT bundled — that would
 # bloat the native download. They are served on-demand from Pages (stewardmd.in/assets/kardiox-learn);
@@ -155,8 +158,11 @@ if [ -d data/authored ]; then mkdir -p "$WWW/data/authored"; cp data/authored/*.
 # India access on Clinical Bulletins cards (bulletins.js): NLEM 2022 (scripts/india/build_nlem.py) and, when the
 # owner has run scripts/india/fetch-janaushadhi.mjs, the Jan Aushadhi price list. Read offline from the bundle.
 if ls data/india/*.json >/dev/null 2>&1; then mkdir -p "$WWW/data/india"; cp data/india/*.json "$WWW/data/india/"; fi
-# ResearchMD consent templates (research-screen-start.js & research-screen-pubconsent.js).
+# ResearchMD consent templates, 58-university guidelines, 208-institution crosswalk & logos.
 [ -f data/research-consent-templates.json ] && mkdir -p "$WWW/data" && cp data/research-consent-templates.json "$WWW/data/"
+[ -f data/indian-medical-universities.json ] && mkdir -p "$WWW/data" && cp data/indian-medical-universities.json "$WWW/data/"
+[ -f data/institution-registry.json ] && mkdir -p "$WWW/data" && cp data/institution-registry.json "$WWW/data/"
+if [ -d assets/india_medical_institution_logos ]; then mkdir -p "$WWW/assets/india_medical_institution_logos"; cp -R assets/india_medical_institution_logos/. "$WWW/assets/india_medical_institution_logos/"; fi
 # CME/CPD state medical council requirements table (cme-store.js fetches /data/cme/councils.json).
 if ls data/cme/*.json >/dev/null 2>&1; then mkdir -p "$WWW/data/cme"; cp data/cme/*.json "$WWW/data/cme/"; fi
 
@@ -211,11 +217,19 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 [ -d kb/dist/v2 ] && mkdir -p "$WWW/kb/dist/v2" && cp kb/dist/v2/*.json "$WWW/kb/dist/v2/"
 # Image Library index (tools/build-image-library.mjs): one small JSON per system, lazy loaded by image-library.js.
 [ -d kb/dist/imglib ] && mkdir -p "$WWW/kb/dist/imglib" && cp kb/dist/imglib/*.json "$WWW/kb/dist/imglib/"
+# Redrawn textbook figure links for CliniX and PrepNucleus (tools/build-redraw-links.mjs); encrypted inside www/kb/.
+[ -f kb/imglib/redraw-figures-links.json ] && mkdir -p "$WWW/kb/imglib" && cp kb/imglib/redraw-figures-links.json "$WWW/kb/imglib/"
 # Which bank picture goes after which paragraph of each screen (tools/place-images.py; SMD_IMGLIB.inline reads it).
 [ -d kb/dist/imglib/place ] && mkdir -p "$WWW/kb/dist/imglib/place" && cp kb/dist/imglib/place/*.json "$WWW/kb/dist/imglib/place/"
 # Teaching animations (still WebP poster + AV1 and HEVC MP4) shared by every module; kb/imglib/gifs.json lists them for the Image Library.
 # With SMD_REMOTE_MEDIA=1 they are left out below and load from R2 (app/media/anim/).
 [ -d media/anim ] && mkdir -p "$WWW/media/anim" && cp media/anim/*.webp media/anim/*.mp4 "$WWW/media/anim/"
+# Owner plates (kb/imglib/owner-plates.json): StewardMD original plates added straight to the
+# Image Library. Always bundled (not a remote-media prefix), so they show offline and in OTA builds.
+[ -d media/plates ] && mkdir -p "$WWW/media/plates" && cp media/plates/*.webp "$WWW/media/plates/"
+# BugCompass 3D characters (~1.2 MB WebP): always bundled, so the Antibiogram tab works offline and is not
+# subject to SMD_REMOTE_MEDIA (media/bugcompass is not a remote-media prefix).
+[ -d media/bugcompass ] && mkdir -p "$WWW/media/bugcompass/bugs" "$WWW/media/bugcompass/warriors" && cp media/bugcompass/*.webp "$WWW/media/bugcompass/" 2>/dev/null; [ -d media/bugcompass ] && cp media/bugcompass/bugs/*.webp "$WWW/media/bugcompass/bugs/" && cp media/bugcompass/warriors/*.webp "$WWW/media/bugcompass/warriors/"
 # Patient handouts: 64 on-demand buckets (kb/tools/build-handouts.mjs), plain JSON.
 [ -d kb/dist/handouts ] && mkdir -p "$WWW/kb/dist/handouts" && cp kb/dist/handouts/*.json "$WWW/kb/dist/handouts/"
 [ -d kb/treatments ] && cp -R kb/treatments/. "$WWW/kb/treatments/"
@@ -224,6 +238,7 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 [ -d kb/protocols ] && cp -R kb/protocols/. "$WWW/kb/protocols/"
 # Knowledge Library clinical protocols (kb-protocols.js): the catalogue + one JSON per protocol, plain
 # static content in the same trust tier. Built/validated by scripts/build-clinical-protocols.mjs.
+[ -d kb/cards ] && mkdir -p "$WWW/kb/cards" && cp kb/cards/*.json "$WWW/kb/cards/"   # offline MaiK card answers
 [ -d kb/clinical-protocols ] && mkdir -p "$WWW/kb/clinical-protocols" && cp kb/clinical-protocols/*.json "$WWW/kb/clinical-protocols/"
 # Specialty kits (specialty-kits.js): the built kit bundle, plus the WHO growth-standard LMS tables the
 # paediatric growth tool fetches on first use. Plain static content, same trust tier. Built/validated by
@@ -242,6 +257,19 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 # rendered empty on the device because the data never reached www/.)
 [ -d kb/onco ] && mkdir -p "$WWW/kb/onco" && cp -R kb/onco/. "$WWW/kb/onco/"
 # MaiK Ask clinical pathways (fetched at runtime by pathways.js SMD_PATHWAYS.loadAll)
+# AnatoMotion (anatomotion-loader.js / anatomotion.mjs): the manifests (*.json) and the muscle facts ship in the bundle.
+# The 3D geometry packs (*.<hash>.bin.gz) are NOT in git (owner 2026-12-18: "loads from server only on app so no one
+# can steal it"): they live on R2 at prep-bank/app/anatomotion/ and the app loads them, signed in, through
+# /api/prep/bank/app/anatomotion/ (tools/upload-app-media.mjs). A local pack (pipeline output, or fetched by the
+# anatomotion-ui workflow) is copied for test builds only; SMD_REMOTE_MEDIA=1 (OTA) never ships one.
+if [ -d anatomotion ]; then
+  mkdir -p "$WWW/anatomotion"
+  cp anatomotion/*.json "$WWW/anatomotion/"
+  if [ "${SMD_REMOTE_MEDIA:-}" != "1" ]; then
+    for f in anatomotion/*.bin.gz; do [ -f "$f" ] && cp "$f" "$WWW/anatomotion/"; done
+  fi
+fi
+
 # RadioAnatome: ship the JSON but NOT the .webp slices -- those stay on Pages and
 # atlas.js rewrites their URLs natively, mirroring kardiox-screens.js kxImg().
 if [ -d atlas ]; then
@@ -256,6 +284,13 @@ if [ -d atlas ]; then
   if [ -d atlas/3d ]; then
     mkdir -p "$WWW/atlas/3d"
     cp atlas/3d/manifest.json atlas/3d/index.json "$WWW/atlas/3d/" 2>/dev/null || true
+  fi
+  if [ -d atlas/anatoscale ]; then
+    mkdir -p "$WWW/atlas/anatoscale"
+    cp atlas/anatoscale/manifest.json "$WWW/atlas/anatoscale/" 2>/dev/null || true
+    if [ "${SMD_REMOTE_MEDIA:-}" != "1" ]; then
+      for f in atlas/anatoscale/*.bin.gz; do [ -f "$f" ] && cp "$f" "$WWW/atlas/anatoscale/"; done
+    fi
   fi
 fi
 # Ophthalmós: ship tracks.json + decks/*.json (JSON only, no images -- the 6,241 WebP
@@ -310,6 +345,15 @@ rm -rf "$WWW/tokos/learn/units" "$WWW/tokos/learn/media"/credits-*.json "$WWW/to
 [ -d narke ] && mkdir -p "$WWW/narke" && cp -R narke/. "$WWW/narke/"
 rm -rf "$WWW/narke/learn/units" "$WWW/narke/learn/media"/credits-*.json "$WWW/narke/learn/competencies.json" "$WWW/narke/learn/competency-map.json"
 [ -d narke-models ] && mkdir -p "$WWW/narke-models" && cp -R narke-models/. "$WWW/narke-models/"
+# Otós (otos.js on the specialty engine, Ear, Nose and Throat): the same layout as Tokós.
+[ -d otos ] && mkdir -p "$WWW/otos" && cp -R otos/. "$WWW/otos/"
+rm -rf "$WWW/otos/learn/units" "$WWW/otos/learn/media"/credits-*.json "$WWW/otos/learn/competencies.json" "$WWW/otos/learn/competency-map.json" "$WWW/otos/vertigo/truth.json"
+# The shared 3D patient (specialty-patient.mjs). Dropped again below when the media comes from R2.
+[ -d patient ] && mkdir -p "$WWW/patient" && cp patient/*.glb patient/*.webp "$WWW/patient/"
+[ -d otos-models ] && mkdir -p "$WWW/otos-models" && cp -R otos-models/. "$WWW/otos-models/"
+# Neûron (neuron.js on the specialty engine, Neurology): the same layout. The check table is for tests only.
+[ -d neuron ] && mkdir -p "$WWW/neuron" && cp -R neuron/. "$WWW/neuron/" && rm -rf "$WWW/neuron/lesion/truth.json" "$WWW/neuron/learn/units"
+[ -d neuron-models ] && mkdir -p "$WWW/neuron-models" && cp -R neuron-models/. "$WWW/neuron-models/"
 # Kardia (kardia.js on the specialty engine, Echo + ECG learning): the same layout as Tokós. The root
 # kardia-*.js / kardia.css files are copied by the root globs; the kardia/ DATA directory is not, so it
 # needs this line (tracks.json, fetched on first open by the engine). Same failure mode as clinix/surgx:
@@ -418,12 +462,14 @@ fi
 if [ "${SMD_REMOTE_MEDIA:-}" = "1" ]; then
   find "$WWW/prep/lessons/v1" -name '*.json' ! -name 'index.json' -delete 2>/dev/null || true
   find "$WWW/prep/lessons/media" -type f \( -name '*.svg' -o -name '*.webp' \) -delete 2>/dev/null || true
-  rm -rf "$WWW/clinix/media/practicals" "$WWW/clinix/media/skills" "$WWW/media/anim"
+  rm -rf "$WWW/clinix/media/practicals" "$WWW/clinix/media/skills" "$WWW/media/anim" "$WWW/patient"
   # Pictures and clips only. Every .json stays (manifests and credits). SurgX GIFs stay (three files).
   # ProbeLab stays: its iframe loads hashed scripts that fetch same-origin files and never see this loader.
   # Tokos explorer mechanism frames stay: they are not under tokos/media or tokos/learn.
   find "$WWW/surgx/media" -type f \( -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' \) -delete 2>/dev/null || true
   find "$WWW/kardia/media/clips" -type f -name '*.mp4' -delete 2>/dev/null || true
+  # CliniX Heart and Lung sounds clips (AAC audio in .mp4, ~12 MB). The lesson JSON stays; clinix-sounds.js resolves each clip.
+  rm -rf "$WWW/clinix/heart-sounds/audio" "$WWW/clinix/lung-sounds/audio"
   find "$WWW/kardia/learn/diagrams" -type f -name '*.svg' -delete 2>/dev/null || true
   find "$WWW/tokos/media" -type f \( -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.svg' \) -delete 2>/dev/null || true
   find "$WWW/tokos/learn" -type f \( -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.svg' \) -delete 2>/dev/null || true

@@ -1,4 +1,4 @@
-// Real-browser test: MaiK FreeCheck shows "Not found in the cited sources: <items>. Check before use."
+// Real-browser test: MaiK FreeCheck shows "Not found in the cited references: <items>. Check before use."
 // using existing .maik-verify styles without blocking or rewriting the answer, and honours ?freecheck=0.
 //   node test/run-maik-freecheck-ui.mjs      (CHROME=/path/to/chrome to override the browser)
 import { spawn } from 'node:child_process';
@@ -150,7 +150,7 @@ try {
 
   ok(/Start amoxicillin 999 mg PO TDS for 21 days or inventicillin 250 mg daily\./.test(sseInfo.bubText),
     'answer text is intact and never blocked or rewritten');
-  ok(sseInfo.fcText === 'Not found in the cited sources: 999 mg, 21 days, inventicillin. Check before use.',
+  ok(sseInfo.fcText === 'Not found in the cited references: 999 mg, 21 days, inventicillin. Check before use.',
     'exact quiet line shown: ' + JSON.stringify(sseInfo.fcText));
   ok(sseInfo.role === 'note' && sseInfo.hasVerifyClass, 'uses .maik-verify with role="note"');
   ok(!sseInfo.overflow && sseInfo.fitsWidth, `390px mobile layout has no horizontal overflow (fitsWidth=${sseInfo.fitsWidth})`);
@@ -172,20 +172,18 @@ try {
   await shot('freecheck-dark');
   await ev(`document.body.classList.remove('v3-dark');1`);
 
-  // 3. JSON response path (streaming off)
+  // 3. The server answers with JSON instead of a stream
   serverMode = 'json-unsupported';
-  await ev(`try{localStorage.setItem("smd_maik_stream","0")}catch(e){};1`);
   await ask('Management of unusual xyzzy digoxin toxicity?');
-  const gotJson = await until(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return !!(b&&/Administer digoxin 500 mg once daily/.test(b.innerText||''));})()`, 15000);
+  const gotJson = await until(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return !!(b&&b.querySelector(".maik-fb")&&/Administer digoxin 500 mg once daily/.test(b.innerText||''));})()`, 15000);
   const jsonFc = await ev(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return (b&&b.querySelector('.maik-freecheck')||{}).innerText||'';})()`);
-  ok(gotJson && jsonFc === 'Not found in the cited sources: 500 mg. Check before use.',
+  ok(gotJson && jsonFc === 'Not found in the cited references: 500 mg. Check before use.',
     'JSON /explain path renders quiet line: ' + JSON.stringify(jsonFc));
 
   // 4. Supported answer (no unsupported items -> no .maik-freecheck)
   serverMode = 'sse-supported';
-  await ev(`try{localStorage.removeItem("smd_maik_stream")}catch(e){};1`);
   await ask('Management of unusual xyzzy bronchitis?');
-  const gotSup = await until(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return !!(b&&/Start amoxicillin 500 mg PO TDS for 5 days/.test(b.innerText||''));})()`, 15000);
+  const gotSup = await until(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return !!(b&&b.querySelector(".maik-fb")&&/Start amoxicillin 500 mg PO TDS for 5 days/.test(b.innerText||''));})()`, 15000);
   const supFc = await ev(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return !!(b&&b.querySelector('.maik-freecheck'));})()`);
   ok(gotSup && !supFc, 'supported answer shows no .maik-freecheck line');
 
@@ -195,7 +193,7 @@ try {
   await ev(`document.getElementById('maikNew')?.click();1`);
   await sleep(200);
   await ask('Management of unusual xyzzy cellulitis?');
-  const gotOff = await until(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return !!(b&&/Start amoxicillin 999 mg PO TDS/.test(b.innerText||''));})()`, 15000);
+  const gotOff = await until(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return !!(b&&b.querySelector(".maik-fb")&&/Start amoxicillin 999 mg PO TDS/.test(b.innerText||''));})()`, 15000);
   const offFc = await ev(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return b?b.querySelectorAll('.maik-freecheck').length:0;})()`);
   ok(gotOff && offFc === 0, '?freecheck=0 suppresses .maik-freecheck while keeping answer intact');
 } catch (e) {

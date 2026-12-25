@@ -209,7 +209,8 @@ const colCard = (name) => text(`[data-rmd-mc-colcard="${name}"]`);
 
 try {
   let version;
-  for (let i = 0; i < 60; i++) {
+  // Up to 60 s: a busy CI runner can take over 12 s to start Chrome.
+  for (let i = 0; i < 300; i++) {
     try {
       version = await (await fetch(`http://localhost:${CDP}/json/version`)).json();
       break;
@@ -235,6 +236,9 @@ try {
 
   await viewport(390, 844, true);
   await call('Page.navigate', { url: `http://localhost:${PORT}/?research=1` });
+  // FASTUP 1.2: ResearchMD loads on first open when smd_fastup_lazy is on (default ON since 2fbc73da8).
+  await until("document.readyState !== 'loading' && !!window.SMD_LAZY", 30000);
+  await ev(`(window.SMD_LAZY && SMD_LAZY.isLazy('research')) ? SMD_LAZY.load('research').then(() => 1) : 1`);
   ok(await until('!!window.SMD_RESEARCH && !!window.SMD_RESEARCH_STATFILE && !!window.SMD_RESEARCH.screens.masterchart', 30000), 'app loaded with ResearchMD, the SPSS/Stata reader and the master chart screen');
 
   await resetToSeed();
@@ -245,12 +249,21 @@ try {
   ok(await until(`!!document.querySelector('#rmdStartForm')`, 3000), 'naming form appears');
   await ev(`(()=>{document.getElementById('rmd_start_title').value='SPSS thesis';return true})()`);
   await click('[data-rmd="start-create"]');
+  // Patient data upload stays locked until ethics approval or a waiver is recorded.
+  ok(await until(`!!document.querySelector('[data-rmd-mc="upload-locked"]')`, 5000), 'new study: upload is locked until ethics approval');
+  ok(await ev(`!document.querySelector('#rmdMcFile')`), 'locked step has no file picker');
+  await ev(`(async()=>{
+    const pid = SMD_RESEARCH.store.getActiveProject().id;
+    await RMDStore.put(pid, 'iec', 'iec', { status: 'approved', reference: 'IEC/2026/1', date: '2026-01-05' });
+    SMD_RESEARCH.navigate('masterchart', {});
+    return 1;
+  })()`);
   ok(await until(`!!document.querySelector('#rmdMcFile')`, 5000), 'lands on the master chart upload step');
 
   // 1. Upload wording and file picker accept list.
   const upText = await text('.rmd-mc-screen');
-  ok(/\.sav or \.dta/.test(upText), 'upload button names .sav and .dta');
-  ok(/SPSS \(\.sav\) and Stata \(\.dta\) files are read on this phone\. Nothing is uploaded\./.test(upText), 'upload step says SPSS and Stata are read on the phone');
+  ok(/SPSS \(\.sav\), or Stata \(\.dta\)/.test(upText), 'upload step names .sav and .dta');
+  ok(/Your master chart stays on this phone\. Nothing is uploaded\./.test(upText), 'upload step says the file stays on the phone');
   const accept = await ev(`document.querySelector('#rmdMcFile').getAttribute('accept')`);
   ok(/\.sav/.test(accept) && /\.zsav/.test(accept) && /\.dta/.test(accept), 'file picker accepts .sav, .zsav and .dta');
   await shot('phone-390-upload');
@@ -298,7 +311,7 @@ try {
   await until(`!!document.querySelector('[data-rmd-mc="back-upload"]')`, 3000);
   await click('[data-rmd-mc="back-upload"]');
   ok(await until(`!!document.querySelector('#rmdMcFile')`, 3000), 'upload step redrawn');
-  ok(/\(\.csv or \.xlsx\)/.test(await text('.rmd-mc-screen')), 'with smd_rmd_statfile = 0 the upload offers CSV and Excel only');
+  ok(!/\.sav|\.dta/.test(await text('.rmd-mc-screen')) && /Excel \(\.xlsx\)/.test(await text('.rmd-mc-screen')), 'with smd_rmd_statfile = 0 the upload offers CSV and Excel only');
   ok(!/\.sav/.test(await ev(`document.querySelector('#rmdMcFile').getAttribute('accept')`)), 'with the kill switch the picker no longer accepts .sav');
   await ev(`localStorage.removeItem('smd_rmd_statfile');1`);
 

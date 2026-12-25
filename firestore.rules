@@ -15,8 +15,17 @@ service cloud.firestore {
     // unconditionally true — NO account is ever denied a group/share create for lacking a `pro`
     // claim. (Previously gated on token.pro with a promo cutoff; a stale DEPLOYED ruleset still
     // requiring the claim would deny every non-owner and churn the client — this removes that risk.)
+    // Require a real (non-anonymous) Firebase Auth session on every protected Firestore rule.
+    function isRealUser() {
+      return request.auth != null
+             && request.auth.token.firebase.get('sign_in_provider', '') != 'anonymous';
+    }
+    function isSignedIn() {
+      return isRealUser();
+    }
+
     function isProUser() {
-      return request.auth != null;
+      return isSignedIn();
     }
 
     // DPDP retention cap. `expiresAt` is the field the ICU 7-day Firestore TTL policy acts on, and it
@@ -37,25 +46,25 @@ service cloud.firestore {
     // A user's saved cases are PRIVATE to that user. (Previously this allowed any
     // signed-in user to read/write ANY user's cases — broken access control / PHI IDOR.)
     match /users/{userId}/cases/{caseId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
     }
 
     // A user's privacy consent record — PRIVATE to that user (data-control baseline).
     match /users/{userId}/consent/{doc} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
     }
 
     // A user's privacy requests (access/correction/deletion/complaint) — PRIVATE.
     // The owner may create and read their own; requests are not editable/deletable
     // by the user once filed (status is managed out-of-band by the operator).
     match /users/{userId}/privacyRequests/{reqId} {
-      allow read, create: if request.auth != null && request.auth.uid == userId;
+      allow read, create: if isSignedIn() && request.auth.uid == userId;
     }
 
     // A user's profile — a PRIVATE per-user cache (holds the StewardMD Doctor ID so we never
     // re-mint). The public-ish lookup surface is doctorDirectory (below), not this doc.
     match /users/{userId}/profile/{doc} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
     }
 
     // StewardMD shareable case codes (public by code, 30-day TTL).
@@ -73,7 +82,7 @@ service cloud.firestore {
 
       // Signed-in PRO users create their OWN share; expiry is required and capped (~32 days
       // max, so a share can't be made effectively permanent); public payload size bounded.
-      allow create: if request.auth != null
+      allow create: if isSignedIn()
                     && isProUser()
                     && request.resource.data.ownerUid == request.auth.uid
                     && request.resource.data.expiresAt is number
@@ -81,12 +90,12 @@ service cloud.firestore {
                     && (!('html' in request.resource.data) || request.resource.data.html.size() < 100000);
 
       // Only the owner may edit; ownership cannot be reassigned on update.
-      allow update: if request.auth != null
+      allow update: if isSignedIn()
                     && resource.data.ownerUid == request.auth.uid
                     && request.resource.data.ownerUid == resource.data.ownerUid;
 
       // Only the owner may revoke a live share (delete it).
-      allow delete: if request.auth != null
+      allow delete: if isSignedIn()
                     && resource.data.ownerUid == request.auth.uid;
     }
 
@@ -97,11 +106,11 @@ service cloud.firestore {
     // public roster of every doctor. A user may only create/own the entry that points to
     // THEIR uid (which also guards smdId uniqueness: nobody can overwrite another's entry).
     match /doctorDirectory/{key} {
-      allow get: if request.auth != null;
+      allow get: if isSignedIn();
       allow list: if false;
-      allow create: if request.auth != null
+      allow create: if isSignedIn()
                     && request.resource.data.uid == request.auth.uid;
-      allow update: if request.auth != null
+      allow update: if isSignedIn()
                     && resource.data.uid == request.auth.uid
                     && request.resource.data.uid == resource.data.uid;
       allow delete: if false;
@@ -114,18 +123,18 @@ service cloud.firestore {
     // changing the parties; the sender may revoke. NEVER listable in bulk — the inbox is a
     // where('toUid','==',me) query, satisfied by the read predicate below. DENY BY DEFAULT.
     match /referrals/{id} {
-      allow read: if request.auth != null
+      allow read: if isSignedIn()
                   && (resource.data.toUid == request.auth.uid || resource.data.fromUid == request.auth.uid);
-      allow create: if request.auth != null
+      allow create: if isSignedIn()
                     && request.resource.data.fromUid == request.auth.uid
                     && request.resource.data.toUid is string
                     && request.resource.data.expiresAt is number
                     && request.resource.data.expiresAt <= request.time.toMillis() + 32 * 24 * 60 * 60 * 1000;
-      allow update: if request.auth != null
+      allow update: if isSignedIn()
                     && resource.data.toUid == request.auth.uid
                     && request.resource.data.toUid == resource.data.toUid
                     && request.resource.data.fromUid == resource.data.fromUid;
-      allow delete: if request.auth != null && resource.data.fromUid == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.fromUid == request.auth.uid;
       allow list: if false;
     }
 
@@ -140,7 +149,7 @@ service cloud.firestore {
       // read committed state (this is why createGroup writes the group then the head member doc
       // sequentially, not in one batch — a batched member-create would not yet see its group).
       function isMember(gid) {
-        return request.auth != null
+        return isSignedIn()
                && exists(/databases/$(database)/documents/icuGroups/$(gid)/members/$(request.auth.uid));
       }
       function roleOf(gid) {
@@ -153,7 +162,7 @@ service cloud.firestore {
       allow read: if isMember(groupId);
       // Create: a PRO creator must stamp THEMSELVES as createdBy (their head member doc follows).
       // Collaboration is a Pro feature; the launch promo keeps it open for everyone until 16 Sep 2026.
-      allow create: if request.auth != null && isProUser() && request.auth.uid == request.resource.data.createdBy;
+      allow create: if isSignedIn() && isProUser() && request.auth.uid == request.resource.data.createdBy;
       // Update unit metadata (name/unit/hospital): admins only.
       allow update: if isAdmin(groupId);
       // Delete the whole unit: the head only.
@@ -167,7 +176,7 @@ service cloud.firestore {
         allow read: if isMember(groupId);
 
         // A member doc may be created by exactly ONE of three paths:
-        allow create: if request.auth != null && (
+        allow create: if isSignedIn() && (
           // (a) SELF-JOIN VIA LINK — role comes from a valid, unexpired invite and is a LINK role
           //     ONLY (never head/professor). 'via' names the invite code.
           ( request.auth.uid == uid
@@ -195,12 +204,13 @@ service cloud.firestore {
                       && resource.data.role != 'head'
                       && request.resource.data.role != 'head'
                       && (request.resource.data.role != 'professor' || roleOf(groupId) == 'head'))
-                      || (request.auth.uid == uid
+                      || (isSignedIn()
+                          && request.auth.uid == uid
                           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notif']));
 
         // Delete: leave on your OWN (any non-head member) OR an admin removes a non-head member.
         // The head can never be removed by anyone.
-        allow delete: if (request.auth.uid == uid && resource.data.role != 'head')
+        allow delete: if (isSignedIn() && request.auth.uid == uid && resource.data.role != 'head')
                       || (isAdmin(groupId) && resource.data.role != 'head');
       }
 
@@ -209,7 +219,7 @@ service cloud.firestore {
       // listable. Only admins create/manage them. (Client + rules both clamp the role so a link
       // can never confer head/professor — enforced in members-create (a) above.)
       match /invites/{code} {
-        allow get: if request.auth != null;
+        allow get: if isSignedIn();
         allow list: if false;
         allow create, update, delete: if isAdmin(groupId);
       }
@@ -255,7 +265,7 @@ service cloud.firestore {
     // icuGroups/{gid}/members/{uid} rule does NOT cover them, so without this they hit the catch-all
     // deny. Read-only + self-scoped: you can only read member docs whose `uid` field is your own.
     match /{path=**}/members/{mid} {
-      allow read: if request.auth != null && request.auth.uid == resource.data.uid;
+      allow read: if isSignedIn() && request.auth.uid == resource.data.uid;
     }
 
     // ── Experimental Access framework (functions/_experimental.js) ────────────
@@ -313,6 +323,7 @@ service cloud.firestore {
     // org isolation + capability checks enforced at the API layer. q_patients holds encrypted PHI.
     match /q_patients/{patientId}    { allow read, write: if false; }   // portable patient registry (encrypted name/mobile)
     match /q_patient_seq/{orgId}     { allow read, write: if false; }   // per-org MRN sequence counter
+    match /q_receipt_seq/{seriesId}  { allow read, write: if false; }   // per-org receipt number, one series a financial year
     match /q_orders/{orderId}        { allow read, write: if false; }   // first-class investigation/med orders
     match /q_tariff/{tariffId}       { allow read, write: if false; }   // price catalog (integer paise)
     match /q_invoices/{invoiceId}    { allow read, write: if false; }   // invoices + payment record

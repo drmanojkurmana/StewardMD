@@ -7,6 +7,8 @@
  *   node tools/upload-app-media.mjs                    # list what would go up, and the total size
  *   node tools/upload-app-media.mjs --yes [--jobs 6]   # upload (R2 S3 keys from tools/prep-r2-s3.mjs, else wrangler)
  *   node tools/upload-app-media.mjs --check            # every file answers 200 from stewardmd.in (needs the tool token)
+ *   ... --only clinix/heart-sounds/audio,clinix/lung-sounds/audio   # limit an upload or a check to these folders
+ *   GitHub: Actions > "App media upload" (manual) runs the upload and the check with the repo's Cloudflare secrets.
  *   SMD_REMOTE_MEDIA=1 npm run build:www               # ONLY after --check passes: the app stops carrying them
  *
  * Uploads from www/ (not the repo) so R2 holds exactly the shipped bytes: citations stripped (sanitize-sources.mjs) and
@@ -32,10 +34,17 @@ export const SOURCES = [
   { dir: "tokos/learn", re: /^(?:[a-z0-9_-]{1,40}\/){1,2}[a-z0-9_-]{2,80}\.(?:webp|svg|png|jpe?g)$/, skip: /\.json$/i },
   { dir: "ophthalmos/learn/media", re: /^[a-z0-9_-]{2,40}\/[a-z0-9_-]{2,80}\.(?:webp|svg|png|jpe?g)$/, skip: /\.json$/i },
   { dir: "ophthalmos/learn/diagrams", re: /^[a-z0-9_-]{2,80}\.svg$/ },
+  { dir: "clinix/heart-sounds/audio", re: /^hs\d{2}\/[a-z0-9_-]{2,80}\.mp4$/ },
+  { dir: "clinix/lung-sounds/audio", re: /^rs\d{2}\/[a-z0-9_-]{2,80}\.mp4$/ },
+  { dir: "patient", re: /^[a-z0-9-]{2,40}\.(?:glb|webp)$/ },
+  // AnatoMotion 3D geometry packs (owner 2026-12-18: "loads from server only on app so no one can steal it").
+  // The manifest and the facts stay in the app; the pack name carries its content hash, so a rebuild never overwrites.
+  { dir: "anatomotion", re: /^[a-z0-9-]{2,40}\.[0-9a-f]{8}\.bin\.gz$/, skip: /\.json$/i },
 ];
-const MEDIA_EXT = /\.(?:json|svg|webp|png|jpe?g|mp4)$/i;
+const MEDIA_EXT = /\.(?:json|svg|webp|png|jpe?g|mp4|bin\.gz|glb)$/i;
 export function contentType(f) {
   if (/\.mp4$/i.test(f)) return "video/mp4";
+  if (/\.(?:bin\.gz|glb)$/i.test(f)) return "application/octet-stream";
   if (/\.svg$/i.test(f)) return "image/svg+xml";
   if (/\.png$/i.test(f)) return "image/png";
   if (/\.jpe?g$/i.test(f)) return "image/jpeg";
@@ -73,9 +82,15 @@ export function listFiles(www) {
   return out;
 }
 
+/* onlyIn(files, ["clinix/heart-sounds/audio"]) keeps the files under those folders; an empty list keeps all. */
+export function onlyIn(files, only) {
+  if (!only || !only.length) return files;
+  return files.filter((f) => only.some((d) => f.rel === d || f.rel.indexOf(d + "/") === 0));
+}
+
 function wrangler(f) {
   return new Promise((res, rej) => {
-    const p = spawn("npx", ["wrangler", "r2", "object", "put", `${BUCKET}/${f.key}`, "--file", f.src, "--content-type", contentType(f.src), "--cache-control", "private, max-age=31536000", "--remote"], { stdio: ["ignore", "ignore", "pipe"] });
+    const p = spawn("npx", ["--yes", "wrangler", "r2", "object", "put", `${BUCKET}/${f.key}`, "--file", f.src, "--content-type", contentType(f.src), "--cache-control", "private, max-age=31536000", "--remote"], { stdio: ["ignore", "ignore", "pipe"] });
     let err = ""; p.stderr.on("data", (d) => { err += d; });
     p.on("close", (c) => (c === 0 ? res() : rej(new Error(err.slice(-400)))));
   });
@@ -102,7 +117,9 @@ async function main(argv = process.argv.slice(2)) {
   const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
   const www = path.resolve(ROOT, arg("--from", "www"));
   const jobs = Math.max(1, Math.min(16, Number(arg("--jobs", 6)) || 6));
-  const files = listFiles(www);
+  const only = String(arg("--only", "") || "").split(",").map((x) => x.trim().replace(/\/+$/, "")).filter(Boolean);
+  const files = onlyIn(listFiles(www), only);
+  if (only.length && !files.length) throw new Error("--only matched no files: " + only.join(", "));
   const mb = (files.reduce((a, f) => a + f.bytes, 0) / 1e6).toFixed(1);
 
   if (argv.includes("--check")) {

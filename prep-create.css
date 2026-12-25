@@ -16,7 +16,7 @@ body.dark .pn-root { --pc-warn-bg: #33270f; --pc-warn-line: #6b5420; }
 .pn-root .pc-lbl { font-size: 13px; font-weight: 700; color: var(--pn-mut); text-transform: uppercase; letter-spacing: .04em; padding-top: 4px; }
 .pn-root #pcCreateView .pn-chip { min-height: 44px; }
 .pn-root .pc-in { width: 100%; min-height: 48px; padding: 12px 14px; border: 1.5px solid var(--pn-line); border-radius: var(--pn-r-md); background: var(--pn-card); color: var(--pn-text); font: inherit; font-size: 16px; }
-.pn-root .pc-in:focus { outline: none; border-color: var(--pn-pri); }
+.pn-root .pc-in:focus, .pn-root .pc-in:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--pn-text) 32%, var(--pn-line)); }
 .pn-root .pc-ta { min-height: 180px; resize: vertical; line-height: 1.5; }
 .pn-root .pc-file { padding: 10px 14px; border-radius: var(--pn-r-md); background: var(--pn-s1); overflow-wrap: anywhere; }
 .pn-root .pc-check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--pn-edge); box-shadow: var(--pn-elev); border-radius: var(--pn-r-lg); background: var(--pn-card); text-align: left; font-size: 15px; }

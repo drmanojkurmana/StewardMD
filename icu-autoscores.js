@@ -223,7 +223,7 @@
     },
     {
       id: "apache2", label: "APACHE II", always: true,
-      note: "Assumes no chronic organ insufficiency and no acute renal failure — set these in the full calculator.",
+      note: "Assumes no chronic organ insufficiency and no acute renal failure: set these in the full calculator.",
       adapt: function (s) {
         var v = V(s), l = L(s), a = s.abg || {}, age = s.patient && s.patient.age, m = [];
         if (!has(v.temp)) m.push("temp"); if (!has(v.map)) m.push("MAP"); if (!has(v.hr)) m.push("HR"); if (!has(v.rr)) m.push("RR");

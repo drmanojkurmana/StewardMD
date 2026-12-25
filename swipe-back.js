@@ -43,6 +43,13 @@
   // overlay header has BOTH (e.g. insulin: aria-label="Back" then aria-label="Close"), swipe-back must
   // click Back — clicking Close dumped the user to home instead of the previous screen.
   var BACK_ONLY = '[data-act="back"],[aria-label^="Back"],[aria-label^="back"],.step-nav-back,[class*="-back"],[class*="-sback"]';
+  // Click the control; an element without .click() (an SVG) gets a real bubbling click so its button's handler still runs.
+  function press(el) {
+    try {
+      if (typeof el.click === "function") el.click();
+      else el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+    } catch (e) {}
+  }
   function isBack(el) { try { return !!(el.matches && el.matches(BACK_ONLY)); } catch (e) { return false; } }
 
   function onScreen(el) {
@@ -73,7 +80,13 @@
   // The element goBack() activates at step 1: the top-most overlay's control, preferring a Back control
   // (step one screen back) over a Close control (dismiss to home). null when no overlay control is on screen.
   function topBackControl() {
-    var els = [].slice.call(document.querySelectorAll(BACK_SEL)).filter(function (el) { return onScreen(el) && interactive(el); });
+    // An icon inside a Back button can match the pattern too (Drugs' "db-back-ic", Scheme Search / ICD's "r2-backic"
+    // SVGs). An SVG has no .click(), so back pressed nothing and those screens never closed by swipe or Android back
+    // (whole-app UI audit 2026-12-16). Such a match stands for the button that holds it.
+    var els = [].slice.call(document.querySelectorAll(BACK_SEL)).map(function (el) {
+      if (typeof HTMLElement !== "undefined" && !(el instanceof HTMLElement)) return el.closest ? el.closest('button,a,[role="button"],[data-act],[onclick]') : null;
+      return el;
+    }).filter(function (el, i, all) { return el && all.indexOf(el) === i && onScreen(el) && interactive(el); });
     if (!els.length) return null;
     // A control the user can actually see wins over one buried under another screen. onScreen() passes a covered
     // control (owner 2026-11-22: Android back in SURGX steps went home, i.e. a "Back to home" control left on a layer
@@ -175,13 +188,19 @@
   // True when there is somewhere to go back to (drives the universal edge back-handle's visibility).
   function canGoBack() {
     if (homeIsForeground()) return false;
+    // AnatoMotion sits above RadioAnatome (z 890 over 880), so it is asked first.
+    try { if (window.ANATOMOTION && window.ANATOMOTION.isOpen && window.ANATOMOTION.isOpen()) return true; } catch (e) {}
     try { if (window.ATLAS && window.ATLAS.isOpen && window.ATLAS.isOpen()) return true; } catch (e) {}
     try { if (window.OPHTHALMOS && window.OPHTHALMOS.isOpen && window.OPHTHALMOS.isOpen()) return true; } catch (e) {}
     try { if (window.TOKOS && window.TOKOS.isOpen && window.TOKOS.isOpen()) return true; } catch (e) {}
     try { if (window.PREP && window.PREP.isOpen && window.PREP.isOpen()) return true; } catch (e) {}
     try { if (window.NARKE && window.NARKE.isOpen && window.NARKE.isOpen()) return true; } catch (e) {}
+    try { if (window.NEURON && window.NEURON.isOpen && window.NEURON.isOpen()) return true; } catch (e) {}
+    try { if (window.OTOS && window.OTOS.isOpen && window.OTOS.isOpen()) return true; } catch (e) {}
     try { if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen()) return true; } catch (e) {}
     try { if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) return true; } catch (e) {}
+    try { if (window.ENDOLAB && window.ENDOLAB.isOpen && window.ENDOLAB.isOpen()) return true; } catch (e) {}
+    try { if (window.ENDOREPORT && window.ENDOREPORT.isOpen && window.ENDOREPORT.isOpen()) return true; } catch (e) {}
     if (topBackControl()) return true;
     return !!(engineActive() && typeof window._SMD_goBack === "function");
   }
@@ -198,14 +217,21 @@
     // 0) FundX / Atlas AI full-screen overlay owns back while open, unless the MaiK sheet sits above it
     // (Ophthalmós "Ask MaiK" opens MaiK over the overlay): then step 1 below closes MaiK first.
     var maikOver = false; try { maikOver = document.body.classList.contains("maik-open"); } catch (e) {}
+    // AnatoMotion (anatomotion.mjs) can open over RadioAnatome, so it steps back first: info, list, 3D view, module home.
+    try { if (window.ANATOMOTION && window.ANATOMOTION.isOpen && window.ANATOMOTION.isOpen()) { _last = now; return window.ANATOMOTION.back() !== false; } } catch (e) {}
     if (!maikOver) try { if (window.ATLAS && window.ATLAS.isOpen && window.ATLAS.isOpen()) { _last = now; return window.ATLAS.back() !== false; }
     if (window.OPHTHALMOS && window.OPHTHALMOS.isOpen && window.OPHTHALMOS.isOpen()) { _last = now; return window.OPHTHALMOS.back() !== false; }
     // Tokós opens the CliniX OSCE above itself (CLINIX.openDeep): while CliniX is open, back belongs to CliniX (step 1).
     if (window.TOKOS && window.TOKOS.isOpen && window.TOKOS.isOpen() && !(window.CLINIX && window.CLINIX.isOpen && window.CLINIX.isOpen())) { _last = now; return window.TOKOS.back() !== false; }
-    if (window.PREP && window.PREP.isOpen && window.PREP.isOpen()) { _last = now; return window.PREP.back() !== false; }
+    // PrepNucleus opens a CliniX topic above itself (clinix-bridge.js): while CliniX is on top, back belongs to CliniX (step 1).
+    if (window.PREP && window.PREP.isOpen && window.PREP.isOpen() && !(window.CLINIX && window.CLINIX.isOnTop && window.CLINIX.isOnTop())) { _last = now; return window.PREP.back() !== false; }
+    if (window.NEURON && window.NEURON.isOpen && window.NEURON.isOpen()) { _last = now; return window.NEURON.back() !== false; }
+    if (window.OTOS && window.OTOS.isOpen && window.OTOS.isOpen()) { _last = now; return window.OTOS.back() !== false; }
     if (window.NARKE && window.NARKE.isOpen && window.NARKE.isOpen() && !(window.CLINIX && window.CLINIX.isOpen && window.CLINIX.isOpen())) { _last = now; return window.NARKE.back() !== false; }
     try { var kxRoot = document.getElementById("kardioxRoot"); var kxOpen = !!(kxRoot && kxRoot.classList && kxRoot.classList.contains("kx-open")); if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen() && !kxOpen) { _last = now; return window.KARDIA.back() !== false; } } catch (e) {}
-    if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) { _last = now; return window.FUNDX.back() !== false; } } catch (e) {}
+    if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) { _last = now; return window.FUNDX.back() !== false; }
+    if (window.ENDOLAB && window.ENDOLAB.isOpen && window.ENDOLAB.isOpen()) { _last = now; return window.ENDOLAB.back() !== false; } } catch (e) {}
+    try { if (window.ENDOREPORT && window.ENDOREPORT.isOpen && window.ENDOREPORT.isOpen()) { _last = now; return window.ENDOREPORT.back() !== false; } } catch (e) {}
     // 0b) home's bottom-sheet system (#hvSheet + #hvScrim): the More sheet, the settings sheets,
     // Customize tools, Account. Its rows are `.hv-mi` buttons and it ships NO back/close control, so
     // the BACK_SEL scan below finds nothing inside it and instead clicks a stray match on the home
@@ -220,7 +246,7 @@
     // the control found when the drag started is the one to press (owner recording 2026-11-20: from Settings the swipe
     // found nothing, fell through to "open the menu", and Settings slid back over an open menu with its scroll lock).
     var ctrl = topBackControl() || (_heldCtrl && _heldCtrl.isConnected ? _heldCtrl : null);
-    if (ctrl) { _last = now; try { ctrl.click(); } catch (e) {} return true; }
+    if (ctrl) { _last = now; press(ctrl); return true; }
     // 2) clinical engine (incl. the Clinical Decision output, which has no visible Back button)
     if (engineActive() && typeof window._SMD_goBack === "function") {
       _last = now;
@@ -240,7 +266,7 @@
      home is NOT the screen, whatever the layer test says. Owner 2026-11-19: the menu opened BEHIND PrepNucleus and
      its scroll lock froze PrepNucleus. Belt and braces with homeIsForeground(). */
   function moduleOpen() {
-    var W = window, mods = ["PREP", "ATLAS", "OPHTHALMOS", "TOKOS", "NARKE", "KARDIA", "FUNDX", "CLINIX", "SURGX"];
+    var W = window, mods = ["PREP", "ATLAS", "OPHTHALMOS", "TOKOS", "NARKE", "OTOS", "NEURON", "KARDIA", "FUNDX", "CLINIX", "SURGX"];
     for (var i = 0; i < mods.length; i++) { try { var m = W[mods[i]]; if (m && m.isOpen && m.isOpen()) return true; } catch (e) {} }
     try {
       var de = document.documentElement, b = document.body;
@@ -318,7 +344,8 @@
 
   var enable = isNative || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
   if (enable) {
-    var sx = 0, sy = 0, t0 = 0, tracking = false, dragging = false, dragEl = null, curDx = 0, finishing = false;
+    var sx = 0, sy = 0, t0 = 0, tracking = false, dragging = false, crossed = false, dragEl = null, curDx = 0, finishing = false;
+    function hap(kind) { try { var H = window.SMD_HAPTICS; if (H && typeof H[kind] === "function") H[kind](); } catch (e) {} }
     var lx = 0, lt = 0, vx = 0;                               // last sample + smoothed finger velocity (px/ms)
     var DIST = 70, EDGE = 30, MAXTIME = 800;                  // start <=30px from the left edge; >=70px (or 32% width) completes
     // (The drawer settle curve lives in settleTransition below.)
@@ -354,8 +381,9 @@
     }
     function clearEl(el) { try { el.style.transition = ""; el.style.transform = ""; el.style.boxShadow = ""; } catch (e) {} }
     function endDrag(complete) {
-      var el = dragEl; dragging = false; dragEl = null;
+      var el = dragEl; dragging = false; dragEl = null; crossed = false;
       if (complete) {
+        hap("light");
         if (el && depthOn()) {
           // Finish the slide off-screen on the drawer curve, THEN go back, so the screen is not yanked.
           var ms = settleMs(vw() - curDx, vx);
@@ -379,7 +407,7 @@
     document.addEventListener("touchstart", function (e) {
       armMove(false);
       if (finishing) return;
-      dragging = false; dragEl = null; curDx = 0; tracking = false; vx = 0;
+      dragging = false; crossed = false; dragEl = null; curDx = 0; tracking = false; vx = 0;
       if (e.touches.length !== 1) return;
       var t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); lx = sx; lt = t0;
       if (!swipeOn()) return;                                  // switched off in Settings
@@ -408,6 +436,9 @@
       curDx = Math.max(0, dx);
       var nt = Date.now();
       if (nt > lt) { vx = vx * 0.6 + ((t.clientX - lx) / (nt - lt)) * 0.4; lx = t.clientX; lt = nt; }
+      var over = swipeCommit(curDx, nt - t0, vx, vw(), depthOn());
+      if (over && !crossed) { crossed = true; hap("selection"); }
+      else if (!over && crossed) { crossed = false; }
       if (dragEl) { setX(dragEl, curDx, false); if (e.cancelable) e.preventDefault(); }   // own the horizontal drag
     }
     if (!lazyMove) document.addEventListener("touchmove", onTouchMove, { passive: false });
@@ -427,7 +458,7 @@
       var dx = t ? (t.clientX - sx) : curDx, dyEnd = t ? Math.abs(t.clientY - sy) : 0;
       var far = swipeCommit(dx, dt, vx, vw(), depthOn()) && dyEnd <= Math.max(48, dx * 0.5);
       if (dragging) endDrag(far);
-      else if (far) edgeSwipeAction();                          // valid edge flick with no draggable overlay (at home: opens the menu)
+      else if (far) { hap("light"); edgeSwipeAction(); }                          // valid edge flick with no draggable overlay (at home: opens the menu)
     }, { passive: true });
   }
 

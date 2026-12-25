@@ -8,7 +8,7 @@
 import { elo } from "../../functions/_prep-arena.js";
 import { mulberry32, seedFrom } from "../../functions/_prep-core.js";
 
-export const N_ROUNDS = 7, ROUND_SECS = 20;
+export const N_ROUNDS = 7, ROUND_SECS = 50;   // owner 2026-12-16: "give 50secs time each 20sec is too less"
 export const LEAD_MS = 3000;          // match screen before the first question
 export const GAP_MS = 2500;           // round result before the next question
 export const GRACE_MS = 10e3;         // disconnect grace, then forfeit
@@ -99,15 +99,15 @@ export function botPlan(s, now) {
   const r = mulberry32(seedFrom(s.id + ":" + s.i));
   const it = s.items[s.i], remaining = s.n - s.i, b = s.score[1], u = s.score[0], lead = b - u;
   const wrong = () => { let k = Math.floor(r() * 3); if (k >= it.a) k++; return k; };
-  const secs = s.secs * 1000;
+  const secs = s.secs * 1000, f = s.secs / 20;   // pauses were tuned for 20 s rounds: keep the same share of a longer round
   let correct, delay;
   if (s.bot.wins) {
     correct = lead > 20 + 4 * remaining ? r() > 0.3 : true;
-    delay = 3000 + r() * 5500;
+    delay = (3000 + r() * 5500) * f;
   } else {
     const last = remaining === 1;
     correct = !last && b + 14 <= u * 0.85 + 6 && r() > 0.12;
-    delay = 6000 + r() * 8000;
+    delay = (6000 + r() * 8000) * f;
   }
   delay = Math.min(delay, secs - 2500);
   return { k: correct ? it.a : wrong(), at: now + Math.round(delay) };

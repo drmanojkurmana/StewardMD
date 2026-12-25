@@ -245,8 +245,9 @@
     h.push('      </div>');
     h.push('    </div>');
 
+    var isVerifiedReady = verifiedCount >= 2;
     h.push('    <div class="rmd-topbar-actions">');
-    h.push('      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="find-studies">');
+    h.push('      <button type="button" class="rmd-btn ' + (isVerifiedReady ? 'rmd-btn-subtle' : 'rmd-btn-primary') + '" data-rmd="find-studies">');
     h.push('        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>');
     h.push('        <span>Find and add studies</span>');
     h.push('      </button>');
@@ -255,8 +256,8 @@
     h.push('        <span>Add manually</span>');
     h.push('      </button>');
 
-    var runDisabled = verifiedCount < 2;
-    h.push('      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="to-run"' + (runDisabled ? ' title="At least 2 verified studies are required to pool"' : '') + '>');
+    var runDisabled = !isVerifiedReady;
+    h.push('      <button type="button" class="rmd-btn ' + (isVerifiedReady ? 'rmd-btn-primary' : 'rmd-btn-subtle') + '" data-rmd="to-run"' + (runDisabled ? ' title="At least 2 verified studies are required to pool"' : '') + '>');
     h.push('        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>');
     h.push('        <span>Run Meta-Analysis (' + verifiedCount + ' verified)</span>');
     h.push('      </button>');
@@ -492,7 +493,7 @@
     h.push('    <button type="button" class="rmd-btn-close" data-rmd="cancel-study" aria-label="Cancel">&times;</button>');
     h.push('  </div>');
 
-    h.push('  <form id="rmdStudyForm" class="rmd-form">');
+    h.push('  <form id="rmdStudyForm" class="rmd-form" novalidate>');
     if (formError) {
       h.push((SMD.p2 && SMD.p2.errHtml) ? SMD.p2.errHtml(formError) : '<div class="rmd-banner rmd-banner-error" role="alert"><strong>' + esc(formError.message || "Something went wrong.") + '</strong></div>');
     }
@@ -667,7 +668,7 @@
     h.push('      </div>');
     h.push('    </div>');
 
-    h.push('    <details class="rmd-banner-details"><summary>Details for support</summary><span class="rmd-banner-code">Code: stale_version (HTTP 409)</span></details>');
+    h.push('    <details class="rmd-banner-details"><summary>Details for support</summary><span class="rmd-banner-code">Code: stale_version</span></details>');
 
     h.push('  </div>');
     h.push('</div>');

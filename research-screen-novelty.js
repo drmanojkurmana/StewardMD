@@ -69,13 +69,28 @@
 
   var st = null;
 
-  function freshState(pid) {
+  function freshState(pid, altPid, storePid) {
     return {
-      pid: pid, container: null,
+      pid: pid, altPid: altPid || null, storePid: storePid || pid, container: null,
       cf: null, patientNote: "", query: "",
       results: null, searching: false, searched: false,
       error: null, addError: null, adding: {}, added: {}, expanded: {}
     };
+  }
+
+  function isNetworkErr(err) {
+    if (!err) return false;
+    return err.code === "network" || err.status === 0 || /^Type/.test(String(err.name || "")) || /network|offline|timeout/i.test(String(err.message || ""));
+  }
+
+  function normaliseSearchError(err) {
+    if (isNetworkErr(err)) return { message: "Check your connection and tap Retry." };
+    if (SMD.p2 && typeof SMD.p2.friendlyError === "function") {
+      var f = SMD.p2.friendlyError(err);
+      if (typeof f === "string") return { message: f };
+      if (f && f.message) return f;
+    }
+    return { message: "Could not search published cases right now. Try again." };
   }
 
   function injectCss() {
@@ -84,7 +99,18 @@
     var s = D.createElement("style");
     s.id = "rmdNoveltyCss";
     s.textContent = [
-      "#researchMD .rmd-nv-result { padding: 12px 0; border-top: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-novelty-screen { --rmd-sp-1: 6px; --rmd-sp-2: 10px; --rmd-sp-3: 14px; display: flex; flex-direction: column; gap: var(--rmd-sp-2); }",
+      "#researchMD .rmd-novelty-screen .rmd-step-slim { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px; margin: 0; border-radius: 12px; background: var(--rmd-acc-soft, #e4e9f8); border: 1px solid rgba(27, 65, 191, 0.18); font: 500 13px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-novelty-screen .rmd-step-slim .rmd-next-line { margin: 0; font: 500 12px/1.3 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-novelty-screen .rmd-card { padding: 12px 14px; margin: 0; border-radius: 14px; }",
+      "#researchMD .rmd-novelty-screen .rmd-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }",
+      "#researchMD .rmd-novelty-screen .rmd-card-head h3 { margin: 0; font: 700 15px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-novelty-screen .rmd-compact-banner { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; font: 500 13px/1.35 var(--rmd-f); }",
+      "#researchMD .rmd-novelty-screen .rmd-how { margin-top: 5px; font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-novelty-screen .rmd-how summary { cursor: pointer; min-height: 44px; font-weight: 600; color: var(--rmd-acc); list-style: none; display: inline-flex; align-items: center; gap: 4px; }",
+      "#researchMD .rmd-novelty-screen .rmd-how summary::-webkit-details-marker { display: none; }",
+      "#researchMD .rmd-novelty-screen .rmd-how p { margin: 4px 0 0; color: var(--rmd-mut); }",
+      "#researchMD .rmd-nv-result { padding: 10px 0; border-top: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-nv-result:first-child { border-top: 0; }",
       "#researchMD .rmd-nv-title { font: 600 14.5px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-nv-meta { font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-mut); margin-top: 3px; }",
@@ -92,10 +118,9 @@
       "#researchMD .rmd-nv-abstract-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }",
       "#researchMD .rmd-nv-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }",
       "#researchMD .rmd-nv-added { font: 600 12.5px var(--rmd-f); color: var(--rmd-acc); }",
-      /* Shared base only forces 44px targets at iPad width; scope phone fixes here. */
-      "#researchMD .rmd-novelty-screen .rmd-btn, #researchMD .rmd-novelty-screen label.rmd-btn { min-height: 44px; }",
+      "#researchMD .rmd-novelty-screen .rmd-btn, #researchMD .rmd-novelty-screen label.rmd-btn { min-height: 44px; border-radius: 999px; }",
       "#researchMD .rmd-novelty-screen .rmd-btn:focus-visible { outline: 2px solid var(--rmd-acc, #1b41bf); outline-offset: 2px; }",
-      "#researchMD .rmd-novelty-screen input[type=text], #researchMD .rmd-novelty-screen select, #researchMD .rmd-novelty-screen textarea { min-height: 44px; }"
+      "#researchMD .rmd-novelty-screen input[type=text], #researchMD .rmd-novelty-screen select, #researchMD .rmd-novelty-screen textarea { min-height: 44px; width: 100%; box-sizing: border-box; border-radius: 10px; }"
     ].join("\n");
     D.head.appendChild(s);
   }
@@ -109,10 +134,10 @@
     var stepNo = idx >= 0 ? idx + 1 : 1;
     var stepCount = journey.length || 1;
     var nextLabel = nextName ? labelFor(nextName) : "continue when this step is ready";
-    var h = '<div class="rmd-step-banner" role="status">';
-    h += '<div class="rmd-step-line"><span class="rmd-step-text"><strong>Step ' + stepNo + ' of ' + stepCount + '</strong> ' + esc(labelFor(KEY)) + '</span></div>';
+    var h = '<div class="rmd-step-banner rmd-step-slim" role="status">';
+    h += '<span class="rmd-step-text"><strong>Step ' + stepNo + ' of ' + stepCount + '</strong> &middot; ' + esc(labelFor(KEY)) + '</span>';
+    h += '<span class="rmd-next-line">Next: ' + esc(nextLabel) + '</span>';
     h += '</div>';
-    h += '<p class="rmd-next-line">Next: ' + esc(nextLabel) + '</p>';
     return h;
   }
 
@@ -152,14 +177,17 @@
     h.push('<div class="rmd-p2-screen rmd-' + KEY + '-screen">');
     h.push(stepBannerHtml());
     h.push('<div class="rmd-card">');
-    h.push('<h3>Is this case new? <span class="rmd-badge rmd-badge-soft">0 MaiK tokens</span></h3>');
-    h.push('<p class="rmd-muted">We search published cases using your diagnosis and what is new or unusual. No age, sex, dates or patient details are sent.</p>');
-    if (st.patientNote) h.push('<p class="rmd-muted">' + esc(st.patientNote) + '</p>');
+    h.push('<div class="rmd-card-head"><h3>Is this case new?</h3><span class="rmd-badge rmd-badge-soft">0 MaiK tokens</span></div>');
+    var nvHow = '<details class="rmd-how"><summary>How?</summary><p>We search published cases using your diagnosis and what is new or unusual. No age, sex, dates or patient details are sent.</p></details>';
+    if (!trim(st.query) && !st.searched && !st.searching) {
+      h.push('<div class="rmd-banner rmd-banner-warn rmd-compact-banner" id="rmdNvEmptyGuide" role="status">No diagnosis or unusual feature found in your case file yet. Open Case file or type a query below. <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-nv="goto-casefile" style="margin-left:6px;">Open Case file</button>' + nvHow + '</div>');
+    } else {
+      h.push('<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="note">' + (st.patientNote ? esc(st.patientNote) : 'Query uses diagnosis and unusual feature only (no patient details).') + nvHow + '</div>');
+    }
     h.push('<div class="rmd-form">');
     h.push('<div class="rmd-field"><label for="rmdNvQuery">Search query</label>');
-    h.push('<textarea id="rmdNvQuery" rows="3">' + esc(st.query) + '</textarea>');
-    h.push('<p class="rmd-muted">Built from the case file. Edit it if you want, but keep patient details out.</p></div>');
-    h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-nv="search"' + (st.searching || !trim(st.query) ? " disabled" : "") + '>' + (st.searching ? "Searching" : "Search published cases") + '</button>');
+    h.push('<textarea id="rmdNvQuery" rows="2">' + esc(st.query) + '</textarea></div>');
+    h.push('<div style="display:flex;justify-content:flex-end;"><button type="button" class="rmd-btn rmd-btn-primary" data-rmd-nv="search"' + (st.searching || !trim(st.query) ? " disabled" : "") + '>' + (st.searching ? "Searching" : "Search published cases") + '</button></div>');
     h.push('</div></div>');
 
     if (st.searching) {
@@ -180,7 +208,7 @@
           }).join("") +
           '</ul></div></div>');
       } else {
-        h.push('<div class="rmd-card">' + (SMD.p2 ? SMD.p2.errHtml(st.error, "nv-retry") : '<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.error.message) + '</div>') + '</div>');
+        h.push('<div class="rmd-card">' + (SMD.p2 && typeof SMD.p2.errHtml === "function" ? SMD.p2.errHtml(st.error, "nv-retry") : '<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.error.message) + ' <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="nv-retry" style="margin-left:8px;">Retry</button></div>') + '</div>');
       }
     } else if (st.searched && st.results) {
       h.push('<div class="rmd-card">');
@@ -203,7 +231,7 @@
 
   function alreadyAdded(item) {
     if (!SMD.store || !SMD.store.getStudies) return false;
-    var studies = SMD.store.getStudies(st.pid) || [];
+    var studies = SMD.store.getStudies(st.storePid) || [];
     var pmid = item.pmid ? "PMID: " + item.pmid : "";
     var doi = item.doi ? "doi:" + item.doi : "";
     for (var i = 0; i < studies.length; i++) {
@@ -262,10 +290,16 @@
       return;
     }
 
+    if (!SMD.api || typeof SMD.api.request !== "function") {
+      st.searching = false;
+      st.error = { message: "Check your connection and tap Retry." };
+      draw();
+      return;
+    }
     st.searching = true;
     st.error = null;
     draw();
-    var apiProj = (SMD.store && SMD.store.getProject) ? SMD.store.getProject(st.pid) : null;
+    var apiProj = (SMD.store && SMD.store.getProject) ? SMD.store.getProject(st.storePid) : null;
     var apiPid = (apiProj && apiProj.serverId) || st.pid;
     SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(apiPid) + "/find-studies", { q: q, limit: 20 })
       .then(function (data) {
@@ -280,7 +314,7 @@
       })
       .catch(function (err) {
         st.searching = false;
-        st.error = (SMD.p2 && SMD.p2.friendlyError) ? SMD.p2.friendlyError(err) : { message: "Search failed. Try again." };
+        st.error = normaliseSearchError(err);
         draw();
       });
   }
@@ -292,12 +326,12 @@
     }
     if (!item || st.added[k] || (st.adding && st.adding[k])) return;
     st.addError = null;
-    var apiProj = (SMD.store && SMD.store.getProject) ? SMD.store.getProject(st.pid) : null;
+    var apiProj = (SMD.store && SMD.store.getProject) ? SMD.store.getProject(st.storePid) : null;
     var apiPid = (apiProj && apiProj.serverId) || st.pid;
     var isLocalOnly = !!(apiProj && !apiProj.serverId && (apiProj.practice || apiProj.tutorial || String(apiProj.id || "").indexOf("loc_") === 0));
     function saveLocalRef() {
       if (!SMD.store || !SMD.store.createStudy) return;
-      SMD.store.createStudy(st.pid, {
+      SMD.store.createStudy(st.storePid, {
         label: trim(item.title || "Published case").slice(0, 120) || "Published case",
         measure: "RR",
         inputs: {},
@@ -328,9 +362,9 @@
         draw();
       }).catch(function (err) {
         delete st.adding[k];
-        st.addError = (SMD.p2 && SMD.p2.friendlyError)
-          ? SMD.p2.friendlyError(err)
-          : { message: (err && err.message) || "Could not add this reference. Try again." };
+        st.addError = isNetworkErr(err)
+          ? { message: "Check your connection and try again." }
+          : ((SMD.p2 && SMD.p2.friendlyError) ? SMD.p2.friendlyError(err) : { message: "Could not add this reference. Try again." });
         draw();
       });
       return;
@@ -361,6 +395,7 @@
         if (el.getAttribute) {
           attr = el.getAttribute("data-rmd-nv");
           if (attr === "search") { doSearch(); return; }
+          if (attr === "goto-casefile") { if (SMD.navigate) SMD.navigate("casefile"); return; }
           attr = el.getAttribute("data-rmd");
           if (attr === "nv-retry") { doSearch(); return; }
           attr = el.getAttribute("data-rmd-nv-add");
@@ -385,31 +420,28 @@
       draw();
       return;
     }
-      var myPid = st.pid;
-      store.list(myPid, "casefile").then(function (recs) {
-        if (!st || st.pid !== myPid) return;
-        var list = recs || [], i, rec = null;
-        for (i = 0; i < list.length; i++) if (list[i].id === "case") rec = list[i];
-        if (!rec && list.length) rec = list[0];
-        st.cf = rec ? rec.value : {};
-        if (rec && rec.id !== "case") st.patientNote = "Using patient " + rec.id + "\u2019s case file for the search.";
-        var inputEl = st.container ? st.container.querySelector("#rmdNvQuery") : null;
-        if (inputEl && trim(inputEl.value)) st.query = inputEl.value;
-        if (trim(st.query) || st.error || st.searched) {
-          draw();
-          return;
-        }
-        st.query = buildNoveltyQuery(st.cf);
-        draw();
-      if (!st.query) {
-        var card = st.container.querySelector(".rmd-card");
-        if (card) {
-          var note = G.document.createElement("p");
-          note.className = "rmd-muted";
-          note.textContent = "Add the diagnosis and what is new or unusual in the Case file step, or type a query here yourself.";
-          card.appendChild(note);
-        }
+    var myPid = st.pid;
+    var myAltPid = st.altPid;
+    store.list(myPid, "casefile").then(function (recs) {
+      if ((!recs || !recs.length) && myAltPid) {
+        return store.list(myAltPid, "casefile");
       }
+      return recs;
+    }).then(function (recs) {
+      if (!st || st.pid !== myPid) return;
+      var list = recs || [], i, rec = null;
+      for (i = 0; i < list.length; i++) if (list[i].id === "case") rec = list[i];
+      if (!rec && list.length) rec = list[0];
+      st.cf = rec ? rec.value : {};
+      if (rec && rec.id !== "case") st.patientNote = "Using patient " + rec.id + "\u2019s case file for the search.";
+      var inputEl = st.container ? st.container.querySelector("#rmdNvQuery") : null;
+      if (inputEl && trim(inputEl.value)) st.query = inputEl.value;
+      if (trim(st.query) || st.error || st.searched) {
+        draw();
+        return;
+      }
+      st.query = buildNoveltyQuery(st.cf);
+      draw();
     }).catch(function () {
       st.cf = {};
       st.query = "";
@@ -420,8 +452,10 @@
   function render(container, params) {
     if (!container) return;
     var proj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
-    var pid = (params && params.projectId) || (proj && proj.id) || "local";
-    st = freshState(pid);
+    var pid = (params && params.projectId) || (proj && (proj.serverId || proj.id)) || "local";
+    var altPid = (proj && proj.serverId && proj.id && proj.id !== proj.serverId) ? (pid === proj.serverId ? proj.id : proj.serverId) : null;
+    var storePid = (proj && proj.id) || pid;
+    st = freshState(pid, altPid, storePid);
     st.container = container;
     injectCss();
     draw();

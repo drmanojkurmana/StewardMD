@@ -28,6 +28,7 @@ export const AI_MODULES = {
   kb:          { id: "kb",          label: "Knowledge Base",     group: "Knowledge Base", daily: 0,  provider: "local"  }, // semantic search — unlimited
   clinix:      { id: "clinix",      label: "CliniX tutor",       group: "CliniX",        daily: 60,  provider: "vertex" }, // student tutor turns. Higher than maik's 50 because a Socratic lesson is many SHORT turns, not few long ones. Counted separately so a student's revision never eats their MaiK clinical allowance (and vice versa).
   surgx_note:  { id: "surgx_note",  label: "SURGX note structuring", group: "SURGX",     daily: 30,  provider: "vertex" }, // dictation -> note FIELD PLACEMENT only (never content). Its own bucket so a surgeon's documentation load is visible separately from their MaiK questions, and so exhausting one never blocks the other.
+  endo_report: { id: "endo_report", label: "Endoscopy report drafting", group: "Endoscopy", daily: 40, provider: "vertex" }, // MaiK wording of an endoscopy draft from minimised, ID-tagged findings. Off server-side unless ENDOREPORT_AI="1". Own bucket so a procedure list never eats MaiK or OCR allowances.
   surgx_case:  { id: "surgx_case",  label: "SURGX Senior Surgeon Mode", group: "SURGX",  daily: 40,  provider: "vertex" }, // case mentor turns. Many SHORT turns per case, like the clinix tutor, so it is metered apart from maik's 50/day.
   stt:         { id: "stt",         label: "Speech-to-Text",     group: "Voice",         daily: 50,  provider: "vertex" },
   tts:         { id: "tts",         label: "Text-to-Speech",     group: "Voice",         daily: 50,  provider: "vertex" },
@@ -36,7 +37,7 @@ export const AI_MODULES = {
   prep_qgen:   { id: "prep_qgen",   label: "PrepNucleus MaiK modules", group: "PrepNucleus", daily: 60, provider: "anthropic" }, // "Create a module with MaiK" (Claude). Unit = requests (one round = generate + verify). The real student limits are in _prep-qgen.js (modules a day, questions a module, daily USD breaker); this is the per-user backstop. env AI_LIMIT_PREP_QGEN / admin KV override.
   prep_tutor:  { id: "prep_tutor",  label: "PrepNucleus Ask MaiK", group: "PrepNucleus", daily: 0, provider: "vertex" }, // Ask MaiK online. daily 0 = unlimited ON PURPOSE: the owner meters it by the student's MaiK Token balance (gateAndCount + AI_COST_CAP_ON), not a count cap.
 };
-import { costCapOn, dailyCostCap, checkCostCap } from "./_credits.js";
+import { costCapOn, dailyCostCap, checkCostCap, resolveCostCapRole } from "./_credits.js";
 import { cfgFlag, warmBillingCfg } from "./_billingcfg.js";
 import { bump, readDay, mergeCounters, AIU_GROUPS, istDay, istNextMidnightMs, readSpend, spendKey, readMediumSpeed } from "./_counters.js";   // atomic D1 rollups (T53)
 export function isAiModule(m) { return Object.prototype.hasOwnProperty.call(AI_MODULES, m); }
@@ -114,6 +115,8 @@ export const MODEL_RATES = {
   // Runware DeepSeek V4.1 Flash: $0.15 in / $0.60 out per 1M tokens at Rs 96/USD (INR/1k = USD/1M * 0.096).
   // Source: runware.ai/models/deepseek-v4-1-flash-1017 (read 2026-12-10).
   "deepseek:v4.1@flash-1017": { in: 0.0144, out: 0.0576 },
+  // Runware DeepSeek V4.1 Flash 1214: same $0.15 / $0.60 per 1M. Source: runware.ai/models/deepseek-v4-1-flash-1214 (read 2026-12-18).
+  "deepseek:v4.1@flash-1214": { in: 0.0144, out: 0.0576 },
   // Runware DeepSeek V4 Flash 0731: $0.076 in / $0.153 out per 1M tokens at Rs 96/USD.
   // Source: runware.ai/models/deepseek-v4-flash and runware.ai/baseten-alternative (read 2026-12-10).
   "deepseek:v4@flash":        { in: 0.0073, out: 0.0147 },
@@ -305,6 +308,12 @@ export function scribeCaps(env) {
 export const SCRIBE_CALL_SEC = { assessment: 0, "opd-scribe": 45, translate: 15 };
 export const SCRIBE_SEC_MAX_CALL = 300;
 export function isScribeKind(kind) { return Object.prototype.hasOwnProperty.call(SCRIBE_CALL_SEC, kind); }
+/* Kinds metered on the dedicated daily scribe counter (_usage.js type "scribe", env SCRIBE_DAILY)
+ * instead of the 10/day OCR cap: every Scribe refine kind plus the MaiK Ask per-turn kinds
+ * (next question + extraction). Image/report extraction kinds stay on "ocr". */
+export function isScribeDailyKind(kind) {
+  return isScribeKind(kind) || kind === "maik-ask-next" || kind === "maik-ask-extract";
+}
 export function scribeChargeSec(kind, sec) {
   if (!isScribeKind(kind)) return 0;
   const n = Number(sec);
@@ -604,7 +613,7 @@ export async function poolKeyFor(store, doctorId) {
 /* deferRecord (optional, T36): check the cap now but DON'T count yet. The result carries commit(), which
  * the caller runs only once an answer was actually generated, so a cache hit or a failed generation
  * never uses up one of the doctor's daily questions. The cap check itself is unchanged. */
-export async function gateAndCount(env, store, moduleId, doctorId, subscription, now, email, waitUntil, ownerExempt, deferRecord) {
+export async function gateAndCount(env, store, moduleId, doctorId, subscription, now, email, waitUntil, ownerExempt, deferRecord, uid) {
   const _t = { t0: Date.now() };
   const [, pooled] = await Promise.all([
     warmBillingCfg(store).catch(function () {}),           // live enforce/cost-cap flags (cached 30s)
@@ -618,7 +627,8 @@ export async function gateAndCount(env, store, moduleId, doctorId, subscription,
   if (!q.ok && !ownerExempt) return q;                     // at the per-module daily cap → block
   // Per-user daily AI-COST cap (rupees), then prepaid credits. Inert unless AI_COST_CAP_ON=1.
   if (costCapOn(env) && !ownerExempt) {
-    const cap = await dailyCostCap(env, store, email, null);   // role-based cap wired in Phase 4
+    const capRole = uid ? await resolveCostCapRole(env, store, uid, now) : null;
+    const cap = await dailyCostCap(env, store, email, capRole);
     const cc = await checkCostCap(env, store, doctorId, cap, now);
     if (!cc.ok) return cc;                                 // { ok:false, reason:"ai-cost-cap", resetAt, ... }
   }

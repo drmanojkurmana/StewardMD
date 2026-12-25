@@ -657,7 +657,7 @@
 #thorexRoot .tx-clin-mic .material-symbols-rounded{font-size:16px}
 #thorexRoot .tx-clin-mic:active{transform:scale(.97)}
 #thorexRoot .tx-clin-ta{width:100%;box-sizing:border-box;border:1px solid var(--tx-hairline);border-radius:12px;padding:10px 12px;font:500 13px/1.5 var(--tx-sans);background:var(--tx-card);color:var(--tx-text);resize:vertical;text-align:left}
-#thorexRoot .tx-clin-ta:focus-visible{outline:2px solid var(--tx-primary);outline-offset:-1px}
+#thorexRoot .tx-clin-ta:focus,#thorexRoot .tx-clin-ta:focus-visible{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--tx-text) 32%,var(--tx-hairline))}
 /* dialog field: MaiK Scribe pill (right) above a full-width textarea, inside the centered sheet */
 #thorexRoot .tx-clin-dlg-field{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:2px 0 14px}
 #thorexRoot .tx-clin-dlg-field .tx-clin-mic{align-self:flex-end}
@@ -739,3 +739,8 @@ body.dark #thorexRoot .tx-maik-glow{opacity:.16}
 #thorexRoot .tx-maik-txt span{font:500 12.5px/1.4 var(--q-sans,system-ui);color:var(--on-surface-variant,#64748b)}
 #thorexRoot .tx-maik-cta::after{content:"\203A";position:relative;z-index:1;flex:0 0 auto;font:700 21px var(--q-sans,system-ui);color:var(--on-surface-variant,#64748b);line-height:1}
 @media (prefers-reduced-motion: reduce){#thorexRoot .tx-maik-cta,#thorexRoot .tx-maik-glow{animation:none}#thorexRoot .tx-maik-cta{box-shadow:0 4px 18px -8px rgba(124,58,237,.45)}}
+
+/* Home close sits top RIGHT, after the settings gear, like CliniX and ONCQIS (owner 2026-12-16). */
+#thorexRoot .tx-land-head .tx-land-close[data-act="tx-close"] { order: 3; }
+#thorexRoot .tx-land-head .tx-land-gear { order: 2; }
+#thorexRoot .tx-land-head .tx-land-titles { order: 1; }

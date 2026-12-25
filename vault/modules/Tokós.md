@@ -17,6 +17,98 @@ model list in `tokos/models.json` (`tokos-models/<id>.js`; `build-www.sh` copies
 `index.json`, `glossary.json` and `media/credits.json` (checked by `test/tokos-learn-content.test.mjs`) and
 `docs/tokos/competency-coverage.md` (NMC OG codes taught; 131 of 142 at integration).
 
+**Clinic tab (2026-12-17, `tokos-clinic.js`, `tokos-clinic.css`, `tokos/clinic.json`):** owner asked for Tokós to serve
+clinical use as well as teaching ("rather than just learning type now"). A third hub tab, Clinic, beside Learn and Test
+(also offered on the first-run screen; the last tab is remembered). One bedside screen: search across everything; four
+emergency cards (PPH, eclampsia and severe hypertension, shoulder dystocia, cord prolapse) with numbered steps, drug cards
+with cautions, a "Practise the drill" button and a Reference list; a dating line (GA today and EDD from the LMP, LMP plus
+280 days); seven quick reference tables (antenatal contacts, GDM, hypertension, aspirin, vaccines, emergency contraception,
+infertility work-up); the calculators grouped Pregnancy / Labour and birth / Acute care / Gynaecology; the bedside
+explorers. Every value in `clinic.json` names the guideline it was checked against on 2026-12-17 (WHO/FIGO/ICM PPH 2025,
+ICMR PPH STW Dec 2025, RCOG GTG 52 and 50, FOGSI HDP 2019, NICE NG133, NHS Scotland shoulder dystocia Feb 2026, WHO ANC
+2016, MoHFW GDM 2018, ADA Standards 2026 s15, CDC vaccines 2025, CDC US SPR 2024, ASRM 2026). Left out because the current
+guideline text could not be read: GBS intrapartum prophylaxis, BPP scoring and liquor (AFI/SVP) cut-offs, ACOG acute
+severe-hypertension doses, India's Td schedule (added on 2026-12-18), Doppler/MCA-PSV/biometry tables. Clinical text stays English (a Hindi
+note says why); chrome is bilingual. Kill switch `smd_tokos_clinic = "0"` or `?tokosclinic=0` (the hub falls back to
+Test). `test/tokos-clinic.test.mjs` fails any value without a reference, any link to a missing calculator, drill or
+explorer, an em dash or the word "source"; `test/run-tokos-ui.mjs` drives the tab at 390 px. Loader token `tok22`.
+**Clinic, second round (2026-12-18):** owner: "Build the rest". Added an antenatal visit schedule (9 visits, first contact
+to 41 weeks, windows in days from the LMP with no gaps; the dates box shows the visit due now and the list marks it), a
+tickable every-visit checklist (ticks are never saved), contraception by condition (all six US MEC 2024 methods for one
+condition, from `tool-mec.js`'s new `matrix()`; no new values), a maternal cardiac arrest card (RCUK 2025, linked to the
+collapse drill), quick references for preterm birth (WHO 2022 antenatal corticosteroids, NICE NG25 magnesium for
+neuroprotection, linked to the steroids drill), supplements and anti-D (FOGSI 2023) and Td in pregnancy (MoHFW Td
+operational guidelines; FOGSI 2023 for Tdap), a by-problem list that only links to the app's own cards, calculators,
+drills and explorers, and copy buttons on every dose. Checked 2026-12-18 against NICE NG201 and NG25, FOGSI-ICOG 2023
+routine antenatal care, WHO 2022 corticosteroids, RCUK 2025 special circumstances and the MoHFW Td guidelines. India's Td
+schedule is now in. Still left out (no readable current guideline): GBS intrapartum prophylaxis, BPP and AFI/SVP
+cut-offs, ACOG acute severe-hypertension doses, Doppler/MCA-PSV/biometry tables, IVF dating (ACOG CO 700 not reachable),
+Robson groups (WHO manual not reachable), TSH ranges in pregnancy, NICE NG229 CTG, fullPIERS and sFlt-1/PlGF. Second kill
+switch for the newer parts only: `smd_tokos_clinic_more = "0"` or `?tokosmore=0`.
+Same change: every Tokós and engine heading that said "Sources" now says "Reference"; the Wikipedia lines were removed
+from the EDD and Bishop calculators. The carboprost line in the PPH drill (every 20 minutes, up to 8 doses) matches ICMR
+Dec 2025 and is correct.
+
+**Clinic, third round (2026-12-18):** owner: build everything left in one run and reuse what StewardMD already has.
+Nothing new was built where the app already had it; Tokós now links to it: 15 calculators (`MEDCALC.open`, e.g. CRL,
+EPDS, AFI, BPP, partograph, CTG, Robson, shock index, O-RADS, Bethesda, Ferriman-Gallwey, Ballard), the O&G specialty kit
+and its WHO Labour Care Guide tool (`SMD_KITS`), the O&G infection and emergency pathways (`SMD_WS.openSpecialty`, new,
+opens a syndrome directly), clinical protocols (`SMD_KBPROTO`), neonatal tools (`SMD_NEO_HUB`, only when `smd_neo` is on)
+and the drug database. A pregnancy and breastfeeding drug finder searches the app's drug database (`MEDAPI` with the
+offline database as fallback, merged and deduplicated) and shows each drug's class, pregnancy and breastfeeding text and
+its https references, with "Open the full drug page" (`MEDDB.openComposition`); 31 common pregnancy drugs as chips, all in
+the bundled database. Back from a drug returns to where it was opened. html class `tcl-lift` raises the calculator,
+protocol and kit overlays above Tokós while one is open. New quick references: PID, vaginitis, STI treatment (CDC STI
+2021), asymptomatic bacteriuria (IDSA 2019), GBS (ACOG CO 797, CDC), VTE risk (RCOG 37a via NHS GGC 580), FGR (Delphi 2016,
+ISUOG 2020), FIGO 2018 cervix staging, postnatal care (WHO 2022), thyroid in pregnancy (ATA 2017) and menopause hormone
+therapy (NAMS 2022). The by-problem list grew to 27 problems with links of every kind. Patient board: up to 30 entries of
+a 12-character label, optional LMP and an 80-character note, kept in `localStorage` key `smd_tokos_board` on this phone
+only, never synced, each removed 48 hours after it was added; shows GA, EDD and the visit due. Review workflow: every
+Clinic card has a Review Desk item (`clinic-em-*`, `clinic-ref-*`, `clinic-antenatal`, `clinic-nav`); a card marked
+reviewed shows "Reviewed by {name}" instead of the checked date, once a named reviewer signs off. Kill switches:
+`smd_tokos_clinic_wide = "0"` / `?tokoswide=0` (links, drug finder, board, new cards) and `smd_tokos_board = "0"` /
+`?tokosboard=0` (board only). Recovery branch `recovery/pre-tokos-all`. Still open: RCOG BMI-band points in the VTE
+score, ACOG acute severe-hypertension doses, NICE NG229 CTG and NICHD categories, NICE NG235 oxytocin regimen, NICE NG23
+MHT specifics, trimester-specific lab ranges, Doppler centiles, BPP and AFI cut-offs in a card (the calculators exist),
+IVF dating, fullPIERS, sFlt-1/PlGF, a WHO MEC 2015 mode, the named reviewer's sign-off and a native home-screen widget.
+
+**Clinic, fourth round (2026-12-18, kill switch `smd_tokos_clinic_x = "0"` / `?tokosx=0`, needs the wide round on):**
+items marked `"x": true` in clinic.json. Seven more emergency cards (uterine rupture, amniotic fluid embolism, sepsis
+bundle SMFM 67, abruption, praevia bleeding, fetal compromise with intrauterine resuscitation NICE NG229, newborn life
+support AHA NRP 2025), each with links to related cards (`related`). A red Emergency button opens every emergency on a
+dark screen; emergency cards are always dark and carry one event timer (memory only, keeps running across the cards,
+marks, screen wake lock while it runs). Decision trees (`trees`: early pregnancy bleeding, pelvic pain, discharge, AUB,
+postmenopausal bleeding, amenorrhoea): each node is `{q, opts: [[label, next]]}` or an outcome `"@id": {out, refs, links}`;
+validate() checks that every answer leads to a node, every node is reachable and every outcome has its reference. Quick
+cards for FIGO endometrium 2023, ovary 2014 and vulva 2021 staging, NICE NG12 cancer referral, PMB, AUB workup, early
+pregnancy (NICE NG126), abortion regimens (WHO 2022), MTP Act 2021, twins (NICE NG137), praevia and accreta planning,
+mastitis (ABM 36), postpartum contraception (US MEC 2024), PCOS (2023 guideline) and semen analysis (WHO 2021). A library
+of the app's own O&G protocols and pathways (`library`). On-device only: favourites (`smd_tokos_favs`), a note per card
+(`smd_tokos_notes`) and your own protocol cards (`smd_tokos_mine`, up to 40, never synced). Share (Capacitor Share, then
+Web Share, then copy) and print on every card; a contraction timer (memory only); the search hands drug words to the drug
+finder. Every emergency, quick card and tree links the Learn lessons behind it (`learn`, lesson ids checked against
+`tokos/learn/index.json`, opened with the Learn `lesson` action). Every card toolbar has a red Emergency button. The
+aspirin card has a tick-box checker (`check`: groups with `need`, NICE NG133; ticks are never stored). A WHO 2021
+cervical screening card. Review Desk adds `clinic-tree-*`. Recovery branch `recovery/pre-tokos-x`. Left out: lochia day ranges, the
+letrozole ovulation-induction dose, the RCOG GTG 27a window for complicated praevia, amenorrhoea test cut-offs and the
+newborn volume dose.
+
+**Clinic, fifth round (2026-12-18, kill switch `smd_tokos_clinic_y = "0"` / `?tokosy=0`, needs the fourth round on):**
+items marked `"y": true` in clinic.json, built from Manoj's answers to the twelve open questions, each value read in the
+primary guideline first. Severe BP first hour (ACOG CO 767) with the FOGSI 2026 differences folded under it (`note`:
+title, rows, refs); CTG cards in the NICE NG229 (updated 12 Nov 2025) and ACOG CPG 10 (Oct 2025) systems beside the FIGO
+2015 calculator, never merged; low-dose oxytocin (NICE NG235 titration, ACOG PB 107 low dose, UK SmPC maximum 20 mU/min);
+lab values in pregnancy (Abbassi-Ghanavati platelets and creatinine as reference intervals, FOGSI 2026 act-now values
+apart, TSH from the lab's own range); a Doppler reading card (FMF 2019 rules, no centile table); BPP actions (ACOG PB 229);
+IVF dating (ACOG CO 700). Calculators on cards (`calc.kind`: fullpiers, sflt, ivf, oxy; pure functions exported as
+`fullpiers`, `sflt`, `ivfDue`, `oxyRate`): fullPIERS (Lancet 2011 equation), sFlt-1/PlGF interpreted for Roche Elecsys only
+(NICE cut-offs 33/85/110, prediction 38), IVF due date (+261 day 5, +263 day 3), oxytocin pump rate. Quick cards can carry
+`links`; problems can carry `ylinks`. Updated to the newer guideline: VTE card to the RCOG 37a position statement (BMI 50 or
+more scores 4, surgery, infection and immobility 4, new enoxaparin bands); eclampsia and aspirin to FOGSI 2026 (3rd
+edition); MHT with the Indian Menopause Society first; WHO MEC 6th edition (Nov 2025) named on postpartum contraception.
+Recovery branch `recovery/pre-tokos-y`. Left out: a Doppler centile calculator (FMF 2019 equations not readable), the WHO
+MEC 6th edition matrix (not extracted), trimester ranges other than platelets and creatinine, an "adequate at 12 mU/min" line.
+
 **Integrated 2026-09-30 (branch `feat/tokos2`):** 40 units / 227 lessons, 9,196-question bank, 13 calculators, 6 drills,
 labour room simulator (`tokos-sim-labour.js`), 6 explorers (`tokos-explore-ui.js`), CTG + fetal planes + HC biometry
 clinics (`tokos-clinic-us.js`), and an "OSCE and viva stations" entry that calls `CLINIX.openDeep("tokos-osce")`. The loader
@@ -174,8 +266,8 @@ gynaecological instruments in 6 groups from an owner-supplied practicals sheet (
 `tokos/media/instruments/in-01.webp` .. `in-29.webp`). Dual registration: "Instrument atlas" explorer (`host.registerExplorer`,
 group filter, search by name/aka, 1/2/3 column responsive cards, zoom stage, detail with image above and text below,
 Ask MaiK, prev/next) and "Instruments" spotter clinic (`host.registerClinic`, id `instruments`, FSRS-6, MBBS 4 options,
-Resident 6 options with 2-step use matching; same-group distractor preference, deterministic). All images are a temporary
-base with unconfirmed licence to be replaced prior to public release. Clinical text `ai_drafted` pending obstetrician review
+Resident 6 options with 2-step use matching; same-group distractor preference, deterministic). Images come from the owner's own
+department's practicals sheet; the owner holds the rights (confirmed 2026-12-13). Clinical text `ai_drafted` pending obstetrician review
 (`docs/tokos/instruments-review.md`).
 
 ## Gotchas

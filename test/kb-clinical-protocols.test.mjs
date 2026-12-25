@@ -162,7 +162,7 @@ test("flag defaults ON and has a per-device kill switch", () => {
 
 test("wiring: scripts load after reasoning.js, content ships in the native bundle, SW cache bumped", () => {
   const html = read("index.html");
-  const r = html.indexOf('src="/reasoning.js'), f = html.indexOf('src="/kb-protocols-flags.js'), k = html.indexOf('src="/kb-protocols.js');
+  const r = html.indexOf('src="/reasoning.js'), f = html.indexOf('src="/kb-protocols-flags.js'), k = html.indexOf('/kb-protocols.js?v=');
   assert.ok(r > 0 && f > r && k > f, "kb-protocols-flags.js then kb-protocols.js, after reasoning.js");
   assert.ok(html.indexOf('href="/kb-protocols.css') > html.indexOf('href="/knowledge-library.css'), "protocol CSS after the library CSS");
   assert.match(read("scripts/build-www.sh"), /cp kb\/clinical-protocols\/\*\.json "\$WWW\/kb\/clinical-protocols\/"/);
@@ -171,4 +171,16 @@ test("wiring: scripts load after reasoning.js, content ships in the native bundl
 
 test("app-facing UI strings carry no em or en dash", () => {
   for (const f of ["kb-protocols.js", "kb-protocols-flags.js", "kb-protocols.css"]) assert.doesNotMatch(read(f), /[–—]/, f);
+});
+
+test("pictures on clinical pages: allowed source, words for a blind reader, and a credit", async () => {
+  const { readFileSync, readdirSync } = await import("node:fs"), dir = new URL("../kb/clinical-protocols/", import.meta.url); let n = 0;
+  for (const f of readdirSync(dir)) {
+    if (f === "index.json") continue;
+    for (const g of (JSON.parse(readFileSync(new URL(f, dir), "utf8")).figures || []).filter((x) => x.type === "image")) {
+      n++; assert.match(g.src, /^v\d{1,3}\/kb\/media\/[a-z0-9-]{2,80}\.webp$/, f); assert.ok(g.alt && g.caption && g.ar > 0, f);
+      assert.ok(g.credit || /Image: |Illustration: StewardMD original/.test(g.caption), f + " " + g.id + " has no credit");
+    }
+  }
+  assert.ok(n >= 60, "pictures went missing: " + n);
 });

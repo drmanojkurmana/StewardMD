@@ -74,6 +74,8 @@ project(':stewardmd-capacitor-kardia-ble').projectDir = new File('../local-plugi
 include ':stewardmd-capacitor-llama'
 project(':stewardmd-capacitor-llama').projectDir = new File('../local-plugins/capacitor-llama/android')
 
+include ':stewardmd-capacitor-maik-book'
+project(':stewardmd-capacitor-maik-book').projectDir = new File('../local-plugins/capacitor-maik-book/android')
 
 include ':stewardmd-capacitor-prep-sound'
 project(':stewardmd-capacitor-prep-sound').projectDir = new File('../local-plugins/capacitor-prep-sound/android')
@@ -86,6 +88,9 @@ project(':stewardmd-capacitor-spotify-remote').projectDir = new File('../local-p
 
 include ':stewardmd-capacitor-doc-scan'
 project(':stewardmd-capacitor-doc-scan').projectDir = new File('../local-plugins/capacitor-doc-scan/android')
+
+include ':stewardmd-capacitor-endo-capture'
+project(':stewardmd-capacitor-endo-capture').projectDir = new File('../local-plugins/capacitor-endo-capture/android')
 
 include ':stewardmd-capacitor-vision-ocr'
 project(':stewardmd-capacitor-vision-ocr').projectDir = new File('../local-plugins/capacitor-vision-ocr/android')

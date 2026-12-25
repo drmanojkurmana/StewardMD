@@ -225,3 +225,22 @@ It now hides while a query is typed (`image-library.css`, `.kblib-searching`), l
 `#sbrefBody .kblib-imglib{display:flex}` (an ID), so a hide rule must carry `#sbrefBody` too.
 Test harness note: `run-kb-live-search-ui.mjs` on Linux Chrome needs `--hide-scrollbars` (a classic 15 px scrollbar
 breaks the iPad centring check; phones and iPads use overlay scrollbars).
+
+## Disease page tidy: figure cards, picture row, chips, relevance (2026-12-16, branch claude/project-thread-9bfg6j)
+Owner screenshot (Android, AITL page): "Fix UI looks ugly. And Scroll horizontal not working."
+- **Interactive figures** (reasoning.js `kbFigRow`) are cards: play tile, left-aligned title (2 lines max), one line from the
+  registry blurb, chevron. Same `data-act="fig-open"` wiring. Styles at the end of knowledge-library.css.
+- **Figure relevance** (fig-viewer.js `forArticle`): a drug figure needs a named drug, or its class term said 3+ times.
+  "Corticosteroids" said twice in passing on the AITL page linked both steroid figures. `matchText` now returns `named`.
+- **Picture relevance** (image-library.js `related(phrases, max, strict)`, KB reader passes `strict: id`): when the page's
+  last word is a topic ending ("lymphoma", "pneumonia"), parent top-up keys must end in it, a one-word side topic
+  ("diffuse") is dropped, and a picture naming another kind of that head ("Hepatosplenic T-cell lymphoma" on AITL) is left
+  off (`foreignHead`, spelling- and accent-tolerant). Pictures of the page's own full-name topic, or filed under the page's
+  id (`ka`), always stay. Other modules' strips are unchanged. Checked over ~2,600 disease names: wrong-kind pictures drop,
+  pages left with no picture went 464 -> 468.
+- **Sideways scroll**: not reproduced (no device in the session). Likely cause: `.dx-mgmt-body` had `touch-action: pan-y`
+  (reasoning-workspace.css); an engine that intersects touch-action up the tree refuses a sideways pan on the picture row
+  inside it. The reader now sets `pan-x pan-y` on its scroller (overflow-x hidden + `overscroll-behavior-x: none`, so the
+  page itself still cannot move sideways), and `kbStripNav` adds prev/next arrow buttons beside the heading as a sure way
+  through the row. If a swipe still fails on a phone, check the live WebView's computed touch-action on `.igl-strip-row`.
+- **Section chips**: visible pill 34 px inside the 44 px tap area, 13.5 px text.

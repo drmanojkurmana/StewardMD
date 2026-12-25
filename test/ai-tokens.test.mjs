@@ -19,7 +19,7 @@ function fakeKv(seed = {}) {
 }
 const ID = "em:doc@x.in";
 // The live pack table (functions/api/billing/[[path]].js) — kept here as the contract under test.
-const PACKS = { boost: 50000, plus: 250000, power: 750000 };
+const PACKS = { boost: 50000, plus: 200000, power: 500000 };
 
 test("a token pack credits EXACTLY the tokens the doctor was shown", async () => {
   for (const [pack, mt] of Object.entries(PACKS)) {
@@ -38,10 +38,10 @@ test("tokens stack on an existing balance", async () => {
 });
 
 test("MT <-> INR is one conversion, both ways", () => {
-  assert.equal(MT_PER_INR, 2000);
-  assert.equal(inrToMt(25), 50000);
-  assert.equal(mtToInr(50000), 25);
-  assert.equal(inrToMt(mtToInr(750000)), 750000);
+  assert.equal(MT_PER_INR, 6000);
+  assert.equal(inrToMt(10), 60000);
+  assert.equal(mtToInr(60000), 10);
+  assert.equal(inrToMt(mtToInr(500000)), 500000);
   assert.equal(inrToMt(-5), 0);              // never a negative wallet
   assert.equal(inrToMt("nonsense"), 0);
 });
@@ -50,15 +50,15 @@ test("the token packs are defined once: the paywall and the wallet quote the sam
   const t = tokenPacks({});
   assert.deepEqual(Object.keys(t), ["boost", "plus", "power"]);
   assert.deepEqual([t.boost.mt, t.boost.amount], [50000, 4900]);     // App Store: in.stewardmd.tokens.boost, INR 49
-  assert.deepEqual([t.plus.mt, t.plus.amount, t.plus.regular, t.plus.popular], [250000, 19900, 24500, true]);
-  assert.deepEqual([t.power.mt, t.power.amount, t.power.regular], [750000, 49900, 73500]);
-  assert.deepEqual(tokenPackList({}), [{ id: "boost", mt: 50000, inr: 49 }, { id: "plus", mt: 250000, inr: 199 }, { id: "power", mt: 750000, inr: 499 }]);
+  assert.deepEqual([t.plus.mt, t.plus.amount, t.plus.regular, t.plus.popular], [200000, 19900, 24500, true]);
+  assert.deepEqual([t.power.mt, t.power.amount, t.power.regular], [500000, 49900, 73500]);
+  assert.deepEqual(tokenPackList({}), [{ id: "boost", mt: 50000, inr: 49 }, { id: "plus", mt: 200000, inr: 199 }, { id: "power", mt: 500000, inr: 499 }]);
   // A live price change reaches both (env here; the KV override goes through the same cfgPrice).
   assert.equal(tokenPackList({ TOKENS_BOOST: "5900" })[0].inr, 59);
   assert.equal(tokenPacks({ TOKENS_BOOST: "5900" }).boost.amount, 5900);
-  // The wallet's worth is at the selling price, not the AI cost rate: 20k tokens = Rs 19.6, not Rs 10.
+  // Wallet balance vs internal AI cost (6x retail markup: 60,000 MT = Rs 60 sold vs Rs 10 AI cost).
   assert.equal(Math.round(20000 * 49 / 50000 * 10) / 10, 19.6);
-  assert.equal(20000 / MT_PER_INR, 10);
+  assert.equal(60000 / MT_PER_INR, 10);
 });
 
 test("only token packs are fulfilled as tokens; subscriptions still grant Pro", () => {
@@ -76,15 +76,15 @@ test("only token packs are fulfilled as tokens; subscriptions still grant Pro", 
 test("rate card is priced off the same cost model that debits the wallet", () => {
   const env = {}, model = "gemini-2.5-flash";
   const r = modelRate(env, model);
-  // Google's published price ($0.30 / $2.50 per 1M) at Rs 96 per USD (2026-10-02).
-  assert.equal(inrToMt(r.in), 58);                                        // ₹0.0288/1k in
-  assert.equal(inrToMt(r.out), 480);                                      // ₹0.24/1k out
-  assert.equal(inrToMt(estCostInr(env, model, 0, 0, { images: 1 })), 700);
-  assert.equal(inrToMt(estCostInr(env, model, 0, 0, { audioSeconds: 1 })), 8);     // Rs 0.004/s (Vertex audio)
+  // Google's published price ($0.30 / $2.50 per 1M) at Rs 96 per USD, billed at 6x (MT_PER_INR=6000).
+  assert.equal(inrToMt(r.in), 173);                                       // ₹0.0288/1k in * 6000
+  assert.equal(inrToMt(r.out), 1440);                                     // ₹0.24/1k out * 6000
+  assert.equal(inrToMt(estCostInr(env, model, 0, 0, { images: 1 })), 2100);
+  assert.equal(inrToMt(estCostInr(env, model, 0, 0, { audioSeconds: 1 })), 24);    // Rs 0.004/s * 6000
   // A real call: 2k in + 1k out must cost in-rate*2 + out-rate*1.
-  assert.equal(inrToMt(estCostInr(env, model, 2000, 1000)), Math.round((0.0288 * 2 + 0.24) * 2000));
+  assert.equal(inrToMt(estCostInr(env, model, 2000, 1000)), Math.round((0.0288 * 2 + 0.24) * 6000));
   // Env override moves the rate card and the charge together.
-  assert.equal(inrToMt(modelRate({ AI_RATE_GEMINI_2_5_FLASH_IN: "0.01" }, model).in), 20);
+  assert.equal(inrToMt(modelRate({ AI_RATE_GEMINI_2_5_FLASH_IN: "0.01" }, model).in), 60);
 });
 
 test("a doctor is never quoted an ESTIMATED price", () => {

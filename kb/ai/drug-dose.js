@@ -64,7 +64,7 @@
   // route, titration and renal-adjustment principles. Verify locally." That frame named "renal", so the
   // renal section was shown instead of the adult dose (owner transcript, 2026-09-19). The leading
   // population word is authoritative; the frame after the dash is not part of the ask.
-  var REWRITE = /^\s*(adult|paediatric|pediatric|renal-adjusted|hepatic-adjusted|pregnancy)\s+(?:first-line\s+drug\s+and\s+)?dos(?:e|ing)\s+(?:of\s+)?(.+?)(?:\s+for\s+.+)?$/i;
+  var REWRITE = /^\s*(adult|paediatric|pediatric|renal-adjusted|hepatic-adjusted|pregnancy)\s+(?:first-line\s+drug\s+and\s+)?dos(?:e|ing)\s+(?:of\s+)?(.+?)(?:\s+for\s+(.+))?$/i;
   var POP = { adult: "adult", paediatric: "ped", pediatric: "ped", "renal-adjusted": "renal", "hepatic-adjusted": "hepatic", pregnancy: "pregnancy" };
 
   // -> { name, section } for a dose question, else null.
@@ -124,6 +124,8 @@
   // best-vs-second, so a tie stays unresolved and the model answers instead.
   var FUZZ = { maxDist: 3, ratio: 0.34 };
 
+  // Plain "colistin" means the IV drug; the prefix match alone picked the oral sulphate's gut dose (iPhone 2026-12-23).
+  var PREFER = { colistin: "colistimethate sodium" };
   function pick(name, cands, fuzzy) {
     var q = norm(name), i;
     for (i = 0; i < cands.length; i++) if (norm(cands[i]) === q) return { name: cands[i], corrected: false };
@@ -158,6 +160,8 @@
   function resolve(name, deps) {
     var M = deps.MEDAPI, fuzzy = deps.DrugFuzzy;
     if (!M || !M.searchCompositions) return Promise.resolve(null);
+    var pref = PREFER[norm(name)];
+    if (pref) name = pref;
     return searchComps(M, name).then(function (rows) {
       var hit = pick(name, bases(rows), fuzzy);
       if (hit) { hit.viaBrand = false; return hit; }
@@ -195,14 +199,25 @@
     return "- **" + (r.c || "Dose") + "** — " + (r.d || "") + tail + (r.n ? ". " + r.n : "");
   }
   // gold = the curated monograph object (api.js goldHTML keys); s = the plain structured record.
-  function body(section, gold, s) {
+  function body(section, gold, s, illness) {
     var out = [], i;
     if (gold) {
       var rows = gold.dosage || [];
+      // Age group from the row's own label and route/timing: a child view never shows adult rows under a
+      // "Paediatric dose" title, an adult view drops child-only rows (phone run 2026-12-23: ondansetron, ceftriaxone).
+      var KID = /child|p(?:a)?ediatric|infant|neonat|kids?\b/i, ADULT = /\badults?\b/i;
+      var adultRow = function (r) { return ADULT.test((r.c || "") + " " + (r.r || "") + " " + (r.t || "")); };
+      var kidRow = function (r) { return KID.test((r.c || "") + " " + (r.r || "") + " " + (r.t || "")) || (!adultRow(r) && KID.test(r.d || "")); };
       if (section === "ped") {
-        var kid = [];
-        for (i = 0; i < rows.length; i++) if (/child|p(a)?ediatric|infant|neonat|kg/i.test((rows[i].c || "") + " " + (rows[i].d || ""))) kid.push(rows[i]);
-        rows = kid.length ? kid : rows;
+        rows = rows.filter(kidRow);
+        if (!rows.length) return s && hasDose(s.ped_dose) ? [String(s.ped_dose)] : [];
+      } else if (section === "adult") {
+        var grown = rows.filter(function (r) { return adultRow(r) || !kidRow(r); });
+        if (grown.length) rows = grown;
+      }
+      if (illness && (section === "adult" || section === "ped")) {
+        var hay = norm(rows.map(function (r) { return (r.c || "") + " " + (r.d || "") + " " + (r.n || ""); }).join(" "));
+        if (!illness.some(function (w) { return hay.indexOf(w.slice(0, 6)) >= 0; })) return [];
       }
       if (section === "renal") return gold.renal ? [String(gold.renal)] : [];
       if (section === "hepatic") return gold.hepatic ? [String(gold.hepatic)] : [];
@@ -215,18 +230,20 @@
       return out;
     }
     if (!s) return [];
-    var keys = PLAIN[section] || PLAIN.adult;
-    for (i = 0; i < keys.length; i++) if (s[keys[i]]) { out.push(String(s[keys[i]])); break; }
+    var keys = section === "ped" ? ["ped_dose"] : (PLAIN[section] || PLAIN.adult);
+    for (i = 0; i < keys.length; i++) if (s[keys[i]] && (section !== "ped" || hasDose(s[keys[i]]))) { out.push(String(s[keys[i]])); break; }
     return out;
   }
+  // A label's "Pediatric Use" paragraph ("safety and effectiveness ... established") is not a dose (iPhone 2026-12-23, ondansetron).
+  function hasDose(t) { return /\d\s*(?:mg|mcg|microgram|µg|g|units?|iu|ml)\b/i.test(String(t || "")); }
 
   var FOOT = "Source: StewardMD Drugs Database (official label). Verify against your local formulary.";
 
-  function render(hit, section, resp, typed) {
+  function render(hit, section, resp, typed, illness) {
     var data = (resp && resp.data) || null;
     var gold = null;
     try { if (data && data.gold) gold = JSON.parse(data.gold); } catch (e) { gold = null; }
-    var lines = body(section, gold, data);
+    var lines = body(section, gold, data, illness);
     if (!lines.length) return null;                       // no dose text -> let the model answer
 
     var head = "**" + hit.name + "** - " + (SEC_LABEL[section] || SEC_LABEL.adult);
@@ -246,6 +263,24 @@
     return md.join("\n");
   }
 
+  // Does the dose text name the thread's disease? Words of five letters or more, matched on their first six.
+  function covers(data, topic) {
+    var d = data || {}, hay = norm(String(d.gold || "") + " " + String(d.adult_dose || ""));
+    var ws = String(topic).toLowerCase().match(/[a-z]{5,}/g) || [];
+    ws = ws.filter(function (w) { return !/^(acute|chronic|severe|adult|adults|disease|syndrome|management|treatment|infection)$/.test(w); });
+    return !ws.length || ws.some(function (w) { return hay.indexOf(w.slice(0, 6)) >= 0; });
+  }
+
+  // Illness words typed beside the drug ("ceftriaxone dose meningitis adult" -> ["meningitis"]). A card whose rows never
+  // name it steps aside for the normal grounded answer, like a disease thread does through covers().
+  var NOT_ILLNESS = /^(?:dose|doses|dosing|dosage|adult|adults|child|children|patient|years|weight|loading|maintenance|bolus|infusion|starting|initial|usual|maximum|minimum|treatment|management|infection|acute|severe|chronic|disease|syndrome|daily|tablet|tablets|injection|syrup|route|given|should|please|what|which|first|single|mg\/kg|grams?)$/;
+  function illnessWords(q, name) {
+    var own = norm(name || ""), s = String(q || "").split(/\s+[\u2014\u2013-]\s+/)[0];
+    var ws = s.toLowerCase().replace(MODIFIER, " ").match(/[a-z]{5,}/g) || [];
+    ws = ws.filter(function (w) { return !NOT_ILLNESS.test(w) && own.indexOf(w.slice(0, 6)) < 0; });
+    return ws.length ? ws : null;
+  }
+
   /* ── entry point ─────────────────────────────────────────────────────────────────────────── */
   // -> Promise<{ text, drug, section } | null>. null means "not a dose question I can answer from
   // the database" and the caller must run its normal grounded answer.
@@ -253,13 +288,16 @@
     deps = deps || {};
     var W = (typeof window !== "undefined") ? window : {};
     var M = deps.MEDAPI || W.MEDAPI, fuzzy = deps.DrugFuzzy || W.DrugFuzzy;
-    var it = intent(q);
+    var it = intent(q), rw = REWRITE.exec(String(q || "").split(/\s+[—–-]\s+/)[0].trim()), topic = (rw && rw[3]) || "";
     if (!it || !M || !M.structured) return Promise.resolve(null);
     return resolve(it.name, { MEDAPI: M, DrugFuzzy: fuzzy }).then(function (hit) {
       if (!hit) return null;
       return Promise.resolve(M.structured(hit.name)).then(function (resp) {
         if (!resp || !resp.found) return null;
-        var text = render(hit, it.section, resp, it.name);
+        // Asked inside a disease thread: the label answers only if it lists that use. "dose of magnesium" after acute severe asthma
+        // came back as the dietary supplement dose (iPhone 2026-12-16); without a match the normal answer runs.
+        if (topic && !covers(resp.data, topic)) return null;
+        var text = render(hit, it.section, resp, it.name, illnessWords(q, hit.name + " " + it.name));
         return text ? { text: text, drug: hit.name, section: it.section, engine: "drugdb" } : null;
       }, function () { return null; });
     }, function () { return null; });

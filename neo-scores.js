@@ -60,7 +60,7 @@
     var S = doc.sources || {}, ids = {};
     function add(o) { if (o && o.src) ids[o.src] = 1; }
     add(score); (score.items || []).forEach(function (it) { (it.options || []).forEach(add); }); (score.levels || []).forEach(add); (score.groups || []).forEach(function (g) { (g.items || []).forEach(add); }); (score.interpretation || []).forEach(add); add(score.formula);
-    return '<div class="mc-src"><b>Sources</b> (each item summarised in our own words from its source; tap the Neonatal tools for details):' + Object.keys(ids).map(function (k) { var s = S[k] || {}; return "<br>" + esc(s.title || k) + (s.licence ? " · " + esc(s.licence) : ""); }).join("") + "</div>";
+    return '<div class="mc-src"><b>References</b> (each item summarised in our own words from its reference; tap the Neonatal tools for details):' + Object.keys(ids).map(function (k) { var s = S[k] || {}; return "<br>" + esc(s.title || k) + (s.licence ? " · " + esc(s.licence) : ""); }).join("") + "</div>";
   }
   function toCalc(doc, score) {
     var inputs = [];
@@ -92,7 +92,10 @@
       registerAll();
       el.innerHTML = '<section class="nh-card"><h3>Scores ' + A.badge(doc) + '</h3><div class="nh-list">' + doc.scores.map(function (s) { return '<button type="button" class="nh-li" data-score="' + A.esc("neo_" + s.id.replace(/-/g, "_")) + '"><span>' + A.esc(s.name) + "<br><small>" + A.esc(s.purpose || "") + "</small></span></button>"; }).join("") + "</div>" +
         ((doc.notes || []).map(function (n) { return A.note(n.text, "info") + A.srcLine(doc, n); }).join("")) +
-        ((doc.not_included || []).length ? A.note("Not on file: " + doc.not_included.map(function (x) { return x.id.toUpperCase(); }).join(", ") + " (no source defining them was found).", "info") : "") + '<div class="nh-foot">Tap a score to fill it in. It opens in Calculators (Neonatology).</div></section>';
+        ((doc.not_included || []).length ? A.note("Not on file: " + doc.not_included.map(function (x) { return x.id.toUpperCase(); }).join(", ") + " (no source defining them was found).", "info") : "") +
+        (A.redrawSlotHtml ? A.redrawSlotHtml("scores") : "") +
+        '<div class="nh-foot">Tap a score to fill it in. It opens in Calculators (Neonatology).</div></section>';
+      if (A.wireRedraw) A.wireRedraw(el, "scores");
       el.onclick = function (e) { var b = e.target.closest && e.target.closest("[data-score]"); if (!b || !G.MEDCALC) return; var id = b.getAttribute("data-score"); G.SMD_NEO_HUB.close(); setTimeout(function () { G.MEDCALC.open(id); }, 30); };
     });
   }

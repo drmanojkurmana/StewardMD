@@ -122,21 +122,21 @@ function makeHappyFixtures() {
   const gzSup = zlib.gzipSync(Buffer.from(JSON.stringify({ struct: {} })));
 
   const routes = new Map([
-    ["/dose-rules.json.gz?v=dr1", { body: gzDose, ct: "application/gzip" }],
-    ["/clinical-index.js?v=idx17", { body: "window.CLIN_IDX={};", ct: "application/javascript" }],
+    ["/dose-rules.json.gz?v=dr4", { body: gzDose, ct: "application/gzip" }],
+    ["/clinical-index.js?v=idx18", { body: "window.CLIN_IDX={};", ct: "application/javascript" }],
     ["/offline-clinical.json.gz?v=gold241", { body: gzClin, ct: "application/gzip" }],
-    ["/clinical-supplement.json.gz?v=sup4", { body: gzSup, ct: "application/gzip" }],
+    ["/clinical-supplement.json.gz?v=sup5", { body: gzSup, ct: "application/gzip" }],
     ["/kb/antibiogram/antibiogram.json?v=cf3668260f3d", { body: JSON.stringify({ version: 3, sources: [], rows: [] }), ct: "application/json" }],
     ["/kb/antibiogram/antibiogram-detail.json?v=cf3668260f3d", { body: JSON.stringify({ sources: {} }), ct: "application/json" }],
     ["/calculators.js", { body: "window.MEDCALC={};", ct: "application/javascript" }],
     ["/calculators-how.js", { body: "window.MEDCALC_HOW={};", ct: "application/javascript" }],
     ["/calculators-ext.js?v=ext2", { body: "window.MEDCALC_EXT=1;", ct: "application/javascript" }],
     ["/icd/icd10.min.json", { body: JSON.stringify([["A00", "Cholera"]]), ct: "application/json" }],
-    ["/kb/dist/kb.core.js?v=gold364", { body: "window.KB={};", ct: "application/javascript" }],
-    ["/kb/dist/kb.clinical.js?v=gold364", { body: "window.KB_CLIN=1;", ct: "application/javascript" }],
-    ["/kb/dist/kb.expanded.js?v=gold364", { body: "window.KB_EXP=1;", ct: "application/javascript" }],
-    ["/kb/dist/kb.rag.js?v=gold118", { body: "window.KB_RAG=1;", ct: "application/javascript" }],
-    ["/kb/dist/enrich/manifest.json?v=gold411-s1", { body: JSON.stringify({ meta: { version: 1 }, files: ["c00.json"] }), ct: "application/json" }],
+    ["/kb/dist/kb.core.js?v=gold364-dsh1", { body: "window.KB={};", ct: "application/javascript" }],
+    ["/kb/dist/kb.clinical.js?v=gold364-dsh1", { body: "window.KB_CLIN=1;", ct: "application/javascript" }],
+    ["/kb/dist/kb.expanded.js?v=gold364-dsh1", { body: "window.KB_EXP=1;", ct: "application/javascript" }],
+    ["/kb/dist/kb.rag.js?v=gold118-dsh1-dose1", { body: "window.KB_RAG=1;", ct: "application/javascript" }],
+    ["/kb/dist/enrich/manifest.json?v=gold411-dsh1-s1", { body: JSON.stringify({ meta: { version: 1 }, files: ["c00.json"] }), ct: "application/json" }],
     ["/kb/dist/enrich/c00.json", { body: JSON.stringify({ sepsis: { name: "Sepsis" } }), ct: "application/json" }],
     ["/kb/clinical-protocols/index.json?v=bd81955dcc91", { body: JSON.stringify({ protocols: [{ id: "sepsis-adult", title: "Sepsis" }] }), ct: "application/json" }],
     ["/kb/clinical-protocols/sepsis-adult.json?v=bd81955dcc91", { body: JSON.stringify({ id: "sepsis-adult", steps: [] }), ct: "application/json" }],
@@ -155,7 +155,7 @@ function makeHappyFixtures() {
 
   for (let b = 0; b < 64; b++) {
     const pad = (b < 10 ? "0" : "") + b;
-    routes.set(`/kb/dist/v2/b${pad}.json?v=kbv24-nopdf`, { body: JSON.stringify({}), ct: "application/json" });
+    routes.set(`/kb/dist/v2/b${pad}.json?v=kbv25-dose1-asth1-stroke26`, { body: JSON.stringify({}), ct: "application/json" });
     routes.set(`/kb/dist/handouts/b${pad}.json?v=kbh1`, { body: JSON.stringify({}), ct: "application/json" });
   }
   return routes;
@@ -284,7 +284,7 @@ test("strict readback: catches 0-byte put corruption, HTML script fallback, and 
     // Server returns HTML SPA fallback for calculators-how.js
     "/calculators-how.js": new Response("<!DOCTYPE html><html><body>404</body></html>", { status: 200, headers: { "Content-Type": "text/html" } }),
     // Corrupt gzip bytes for dose-rules
-    "/dose-rules.json.gz?v=dr1": new Response(new Uint8Array([0x1f, 0x8b, 0x08, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), { status: 200 })
+    "/dose-rules.json.gz?v=dr4": new Response(new Uint8Array([0x1f, 0x8b, 0x08, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), { status: 200 })
   });
   const caches = makeMockCaches({
     // Simulate silent 0-byte truncation on CacheStorage put for antibiogram
@@ -300,7 +300,7 @@ test("strict readback: catches 0-byte put corruption, HTML script fallback, and 
 
   const failedUrls = snap.failureReport.items.map((x) => x.url);
   assert.ok(failedUrls.includes("/calculators-how.js"), "HTML fallback script flagged");
-  assert.ok(failedUrls.includes("/dose-rules.json.gz?v=dr1"), "corrupt gzip flagged");
+  assert.ok(failedUrls.includes("/dose-rules.json.gz?v=dr4"), "corrupt gzip flagged");
   assert.ok(failedUrls.includes("/kb/antibiogram/antibiogram-detail.json?v=cf3668260f3d"), "0-byte cache readback flagged");
 });
 

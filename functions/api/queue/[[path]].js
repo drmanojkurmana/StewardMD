@@ -18,7 +18,9 @@
  */
 import { queueEnabled, isQueueConfigured, mintDisplayToken, verifyDisplayToken, ticketIdFromToken } from "../../_queue.js";
 import { identify, sha256hex } from "../../_usage.js";
-import { ownerEmails, ownerOK } from "../../_adminauth.js";
+import { ownerEmails, ownerOK, tokenMatch } from "../../_adminauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
+import { cfAccessEmail } from "../../_fbauth.js";
 import { lookupUidByEmail } from "../../_fbadmin.js";
 // NOTE: roleForActor is deliberately NOT imported. It prefers actor.role, which resolveActor
 // hardcodes to "viewer" for staff sessions, so using it here would silently demote every nurse
@@ -34,6 +36,7 @@ import { submitFormResponse, patientFormResponses, intakeResponses, reviewIntake
 import { vaccineCatalogue, buildImmunisation } from "../../_vaccines.js";
 import { notifyTimeline, notifyTeleLink } from "../../_queue_notify.js";
 import * as TELE from "../../_telehealth.js";
+import * as PP from "../../_public_page.js";
 import { msgRefusalIfOut } from "../../_quota.js";
 import { getEntitlement as msgEntitlement } from "../../_entitlements.js";
 import { importRoster, importFromSource } from "../../_queue_ghis.js";
@@ -249,6 +252,7 @@ import { legalView, validateStateConfig, stateConfigFor } from "../../_wardsynq/
 import { controlledSet, isControlledDrug, regimeOf, quarantineRefusal, estimateRefusal } from "../../_wardsynq/controlled-drugs.js";
 import { imagingStudies } from "../../_wardsynq/imaging-viewer.js";
 import { imagingSeries, imagingInstance } from "../../_wardsynq/dicom-viewer.js";
+import { imagingAiResults, imagingAiReport } from "../../_wardsynq/imaging-ai.js";
 import { protocolContext, recordProtocol } from "../../_wardsynq/radiology-protocol.js";
 import { imagingWorklist } from "../../_wardsynq/dicom.js";
 /* TASK 8: the governed AI layer over the clinical record. Distinct from the MaiK product routes
@@ -583,7 +587,7 @@ function activeStandardProtocols() { return Object.keys(ONCO_PROTOCOLS).map(func
 const CORS_ORIGINS = ["https://localhost", "capacitor://localhost", "http://localhost", "ionic://localhost", "https://stewardmd.in", "https://www.stewardmd.in", "https://wardsynq.com", "https://www.wardsynq.com"];
 function corsHeaders(request) {
   const o = request.headers.get("Origin") || ""; const h = { "Vary": "Origin" };
-  if (CORS_ORIGINS.indexOf(o) >= 0) { h["Access-Control-Allow-Origin"] = o; h["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"; h["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-App-Token, X-Admin-Token, X-Staff-Token, X-Offline-Created-At, X-Offline-Conflict-Reason"; h["Access-Control-Max-Age"] = "86400"; }
+  if (CORS_ORIGINS.indexOf(o) >= 0) { h["Access-Control-Allow-Origin"] = o; h["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"; h["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-App-Token, X-Admin-Token, X-Staff-Token, X-Offline-Created-At, X-Offline-Conflict-Reason, X-Firebase-AppCheck"; h["Access-Control-Max-Age"] = "86400"; }
   return h;
 }
 /* `extra` is optional response headers. Added for TASK 9.15's 429s: a rate-limit refusal without a
@@ -1043,6 +1047,18 @@ async function documentStorageProbe(env) {
   return result;
 }
 
+/* Routes that run before staff authentication because each carries its own proof (PIN or password with lockouts, a
+ * signed link or ticket token, a gateway signature, a connector key) or serves only public data. Their callers are
+ * browsers, patients and other servers, none of which can attest. Keep this in step with the routes above resolveActor. */
+function queueSelfProved(method, seg, sub, url) {
+  const t = !!url.searchParams.get("t");
+  if (method === "POST") return (seg === "auth" && (sub === "pin" || sub === "email" || sub === "mfa"))
+    || seg === "payment-callback" || seg === "nhcx-callback" || seg === "lab-connector" || (seg === "tele" && sub === "room");
+  if (method !== "GET") return false;
+  return (seg === "ward" && sub === "document-file") || seg === "portal" || (seg === "tele" && sub === "wait") || seg === "lab-connector"
+    || ((seg === "timeline" || seg === "live" || seg === "display") && t) || seg === "branding" || seg === "vaccines";
+}
+
 export async function onRequest(context) {
   const __t0 = Date.now();
   const { request, env } = context;
@@ -1052,7 +1068,10 @@ export async function onRequest(context) {
   const parts = url.pathname.replace(/^\/api\/queue\/?/, "").replace(/\/+$/, "").split("/");
   const seg = parts[0] || "", sub = parts[1] || "";
 
-  if (method === "GET" && seg === "ready") return json({ ok: true, enabled: queueEnabled(env), configured: isQueueConfigured(env), documentStorage: await documentStorageProbe(env) }, 200, request);
+  if (method === "GET" && seg === "ready") {
+    if (!(await ownerOK(request, env))) return json({ ok: true }, 200, request);
+    return json({ ok: true, enabled: queueEnabled(env), configured: isQueueConfigured(env), documentStorage: await documentStorageProbe(env) }, 200, request);
+  }
 
   // When deployed under an auxiliary domain/project (e.g. wardsynq.com) without direct Firebase service account credentials,
   // proxy the queue request upstream to stewardmd.in where the service account and databases are configured.
@@ -1081,6 +1100,23 @@ export async function onRequest(context) {
 
   if (!queueEnabled(env)) return json({ ok: false, error: "disabled" }, 404, request);
 
+  // Fail-closed App Check gate for queue routes (exempting trusted ops: X-Admin-Token / verified Cf-Access).
+  const _adminTok = request.headers.get("X-Admin-Token") || "";
+  const _trustedOps = tokenMatch(_adminTok, env.UPDATES_ADMIN_TOKEN)
+    || tokenMatch(_adminTok, env.VERIFY_ADMIN_TOKEN)
+    || !!(await cfAccessEmail(request, env));
+  if (!_trustedOps && !queueSelfProved(method, seg, sub, url)) {
+    /* A browser (WardSynQ) cannot produce an App Check token, so a caller this router can already name passes: a verified
+     * non-anonymous account or a live staff session. No credential, or an anonymous one, is still refused. */
+    const acErr = await requireAppCheck(request, env);
+    if (acErr && !(await resolveActor(request, env).catch(() => null))) {
+      const h = new Headers(acErr.headers);
+      const cors = corsHeaders(request);
+      Object.keys(cors).forEach((k) => h.set(k, cors[k]));
+      return new Response(acErr.body, { status: acErr.status, headers: h });
+    }
+  }
+
   try {
     // ---- StewardMD-native staff login (email / PIN) — GHIS-INDEPENDENT (Phase 5), pre-auth ----
     if (method === "POST" && seg === "auth" && (sub === "pin" || sub === "email" || sub === "mfa")) {   // SEC-15: one address, all sign-in doors
@@ -1093,8 +1129,13 @@ export async function onRequest(context) {
       if (!staffEnabled(env)) return json({ ok: false, error: "staff_disabled" }, 404, request);
       const b = await readBody(request);
       if (sub === "pin") {
+        const cleanPin = String(b.pin || "").trim();
         const orgId = await ORG.resolveOrgId(env, b.clinicCode || b.orgId || "");   // accept the SMD-XXXXXX clinic code
-        if (!orgId) return json({ ok: false, error: "invalid_login" }, 401, request);
+        if (!orgId) {
+          // L-1: burn the same PBKDF2 work as a wrong PIN so clinic-code non-existence is constant-time.
+          await verifySecret(cleanPin || "000000", "0000000000000000", "0000000000000000000000000000000000000000000000000000000000000000");
+          return json({ ok: false, error: "invalid_login" }, 401, request);
+        }
         /* THE LOGIN NAME IS MATCHED EXACTLY FIRST, THEN IN LOWER CASE.
          *
          * The staff console lowercases a login name when it creates the member (mobile keyboards
@@ -1110,12 +1151,12 @@ export async function onRequest(context) {
         /* EVERY OUTCOME IS AUDITED under the hospital, so "who tried to get in as this nurse at 3am"
          * has an answer. Unknown IDs are recorded too when the hospital resolved. Never the PIN. */
         if (!auth || !auth.active || !auth.pinHash) {
+          await verifySecret(cleanPin || "000000", "0000000000000000", "0000000000000000000000000000000000000000000000000000000000000000");
           if (orgId) await loginAudit(orgId, b.identity, "login:pin_refused", !auth ? "unknown" : !auth.active ? "disabled" : "no_pin");
           return json({ ok: false, error: "invalid_login" }, 401, request);
         }
         const gate = pinLocked(auth, Date.now());
         if (gate.locked) { await loginAudit(auth.orgId, auth.identity, "login:pin_locked", ""); return json({ ok: false, error: "locked", retryInMs: gate.remainingMs }, 429, request); }
-        const cleanPin = String(b.pin || "").trim();
         const ok = await verifySecret(cleanPin, auth.pinSalt, auth.pinHash);
         const nx = nextPinState(auth, Date.now(), ok);
         await ORG.recordMemberPinAttempt(env, auth.orgId, auth.identity, nx);
@@ -2134,6 +2175,9 @@ export async function onRequest(context) {
         /* The in-app viewer (dicom-viewer.js): the study's series and each image, proxied from the hospital's
          * archive. Looking at a study is reading the chart, so it is the same bar as the link above. */
         "imaging-series": CAPS.EMR_VIEW, "imaging-instance": CAPS.EMR_VIEW,
+        /* PACS-AI model results (imaging-ai.js): reading the AI draft is reading the chart;
+         * filing it as the preliminary report is the reporter's act, like report-imaging. */
+        "imaging-ai-results": CAPS.EMR_VIEW, "imaging-ai-report": CAPS.LAB_RESULT,
         /* TASK 8. ASKING reads the chart and writes no clinical content, so it is emr.view - the same
          * capability that reads the record it summarises, and no wider. REVIEWING is emr.treat:
          * accepting a drafted note puts an unsigned note on the chart, which is a clinical act, and
@@ -4562,6 +4606,15 @@ export async function onRequest(context) {
         if (!r.ok) return json(r, r.status || 502, request);
         return new Response(r.bytes, { status: 200, headers: Object.assign({ "Content-Type": r.contentType, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" }, corsHeaders(request)) });
       }
+      if (sub === "imaging-ai-results" && method === "GET") {
+        const r = await imagingAiResults(request, env, { ...deps, studyId: url.searchParams.get("studyId") || "" });
+        return json(r, r.ok ? 200 : (r.status || 502), request);
+      }
+      if (sub === "imaging-ai-report" && method === "POST") {
+        const r = await imagingAiReport(request, env, { ...deps, studyId: body.studyId, serviceRequestId: body.serviceRequestId,
+          formFCheck: (sr, modality, texts) => formFGate(deps, sr, modality, texts) });
+        return json(r, r.ok ? 200 : (r.status || 502), request);
+      }
       if (sub === "report-imaging" && method === "POST") {
         const r = await reportImaging(request, env, { ...deps, serviceRequestId: body.serviceRequestId, findings: body.findings, impression: body.impression, status: body.status, modality: body.modality, critical: !!body.critical, reportedAt: body.reportedAt, idempotencyKey: body.idempotencyKey || null,
           templateId: body.templateId, templateVersion: body.templateVersion, sections: body.sections, templates: (wsqCfg && wsqCfg.radiologyTemplates) || null,
@@ -5920,7 +5973,7 @@ export async function onRequest(context) {
         patient: method === "POST" ? CAPS.QUEUE_ADD : CAPS.ORDER_READ,
         order: CAPS.ORDER_CREATE, orders: CAPS.ORDER_READ, queue: CAPS.BILLING_VIEW,
         tariff: method === "POST" ? CAPS.STAFF_ADMIN : CAPS.BILLING_VIEW,
-        invoice: method === "POST" ? CAPS.BILLING_CHARGE : CAPS.BILLING_VIEW, pay: CAPS.BILLING_CHARGE, refund: CAPS.BILLING_CHARGE,   // OPD plan item 9: the cashier who takes money gives it back, with a reason
+        invoice: method === "POST" ? CAPS.BILLING_CHARGE : CAPS.BILLING_VIEW, pay: CAPS.BILLING_CHARGE, receipt: CAPS.BILLING_CHARGE, receipts: CAPS.BILLING_VIEW, refund: CAPS.BILLING_CHARGE,   // OPD plan item 9: the cashier who takes money gives it back, with a reason
         // Day-end shift report: read-only takings by tender for the cashier closing the drawer.
         shift: CAPS.BILLING_VIEW,
         // Pharmacy station: read what is owed, and hand it over. Separate caps from billing on purpose -
@@ -5999,6 +6052,16 @@ export async function onRequest(context) {
       }
       if (sub === "invoice" && method === "GET") { const inv = await BILL.getInvoice(env, bOrg, url.searchParams.get("id") || ""); return json(inv ? Object.assign({ ok: true }, inv) : { ok: false, error: "not_found" }, 200, request); }
       if (sub === "pay" && method === "POST") return json(await BILL.payInvoice(env, bOrg, body.invoiceId || "", body.method || "cash", aid, body.split), 200, request);
+      if (sub === "receipts" && method === "GET") return json({ ok: true, receipts: await BILL.paidInvoices(env, bOrg, url.searchParams.get("patientId") || "") }, 200, request);
+      if (sub === "receipt" && method === "POST") {
+        const rc = await BILL.issueReceipt(env, bOrg, body.invoiceId || "", aid, body.print === true);
+        if (!rc.ok) return json(rc, rc.error === "not_found" ? 404 : 422, request);
+        const rcOrg = await ORG.getOrg(env, bOrg);
+        const rcBrand = await brandingFor(env, bOrg).catch(() => null);
+        const own = (rcOrg && rcOrg.publicPage) || {};   // address and phone as the clinic typed them for its own page
+        rc.receipt.clinic = { name: (rcBrand && rcBrand.clinicName) || (rcOrg && rcOrg.name) || "", hasLogo: !!(rcBrand && rcBrand.ext), address: own.address || "", phone: own.phone || "" };
+        return json(rc, 200, request);
+      }
       if (sub === "refund" && method === "POST") { const rf = await BILL.refundOrder(env, bOrg, body.orderId || "", body.reason, aid); return json(rf, rf.ok ? 200 : rf.error === "not_found" ? 404 : 422, request); }
       if (sub === "shift" && method === "GET") {
         const rep = await BILL.shiftReport(env, bOrg).catch((e) => { if (e && e.status === 507) throw e; return null; });
@@ -6108,7 +6171,7 @@ export async function onRequest(context) {
     if (seg === "accounts") {
       const ab = method === "POST" ? await readBody(request) : {};
       const orgId = url.searchParams.get("orgId") || ab.orgId || "";
-      const az = await ORG.authorizeOrg(env, actor, orgId, method === "POST" ? CAPS.STAFF_ADMIN : CAPS.BILLING_VIEW);
+      const az = await ORG.authorizeOrg(env, actor, orgId, method === "POST" || sub === "income-expense" ? CAPS.STAFF_ADMIN : CAPS.BILLING_VIEW);
       if (!az.ok) return json(azRefusal(az), az.reason === "org_not_found" ? 404 : 403, request);
       const out = (r) => json(r, r.ok ? 200 : r.error === "not_found" ? 404 : 422, request);
       const q = (k) => url.searchParams.get(k) || "";
@@ -6116,6 +6179,7 @@ export async function onRequest(context) {
       if (method === "GET" && sub === "trial-balance") return out(await ACCOUNTS.trialBalanceAt(env, orgId, q("to")));
       if (method === "GET" && sub === "ledger") return out(await ACCOUNTS.ledger(env, orgId, q("account"), q("from"), q("to")));
       if (method === "GET" && sub === "periods") return out(await ACCOUNTS.periods(env, orgId));
+      if (method === "GET" && sub === "income-expense") return out(await ACCOUNTS.incomeExpense(env, orgId, q("from"), q("to")));
       if (method === "POST" && sub === "account") return out(await ACCOUNTS.saveAccount(env, orgId, ab, actor.id));
       if (method === "POST" && sub === "entry") return out(await ACCOUNTS.postEntry(env, orgId, ab, actor.id));
       if (method === "POST" && sub === "reverse") return out(await ACCOUNTS.reverseEntry(env, orgId, ab.entryId, ab.date, ab.reason, actor.id));
@@ -6649,6 +6713,64 @@ export async function onRequest(context) {
       if (back.enabled !== value.enabled || back.hour !== value.hour || back.mobile !== value.mobile) return json({ ok: false, error: "not_saved", message: "The setting did not read back as sent, so do not rely on it. Try again." }, 502, request);
       return json({ ok: true, settings: await view(saved) }, 200, request);
     }
+    /* The free-review window (org.wardsynq.freeReviewDays, read by bill/order): how many days after a paid
+     * consultation a follow-up costs nothing. staff.admin reads and saves; 0 means off. Works for native and
+     * wardsynq orgs alike. /org/update cannot change it (see the guard there). */
+    if (seg === "org" && sub === "free-review-settings") {
+      const cb = method === "POST" ? await readBody(request) : {};
+      const orgId = url.searchParams.get("orgId") || cb.orgId || "";
+      const az = await ORG.authorizeOrg(env, actor, orgId, CAPS.STAFF_ADMIN);
+      if (!az.ok) return json(azRefusal(az), az.reason === "org_not_found" ? 404 : 403, request);
+      const o = await ORG.getOrg(env, orgId);
+      if (!o) return json({ ok: false, error: "org_not_found" }, 404, request);
+      const cur = (org) => { const v = org && org.wardsynq && org.wardsynq.freeReviewDays; return Number.isInteger(v) && v >= 0 && v <= 60 ? v : 0; };
+      if (method === "GET") return json({ ok: true, settings: { freeReviewDays: cur(o) } }, 200, request);
+      if (method !== "POST") return json({ ok: false, error: "not_found" }, 404, request);
+      const asked = cb.settings && cb.settings.freeReviewDays;
+      if (!Number.isInteger(asked) || asked < 0 || asked > 60) return json({ ok: false, error: "invalid_free_review_days", message: "Free review days must be a whole number from 0 to 60. Nothing was saved." }, 422, request);
+      if (asked === cur(o)) return json({ ok: true, changed: [], settings: { freeReviewDays: asked } }, 200, request);
+      await ORG.updateOrg(env, orgId, { wardsynq: { freeReviewDays: asked } }, actor.id, { action: "org:free_review_settings", meta: JSON.stringify({ from: cur(o), to: asked }) });
+      const saved = await ORG.getOrg(env, orgId);
+      if (cur(saved) !== asked) return json({ ok: false, error: "not_saved", message: "The setting did not read back as sent, so do not rely on it. Try again." }, 502, request);
+      return json({ ok: true, changed: ["freeReviewDays"], settings: { freeReviewDays: asked } }, 200, request);
+    }
+    /* Public clinic page (functions/_public_page.js): only what the admin types for this page.
+     * staff.admin reads and saves the draft; publishing needs its own explicit confirmation.
+     * /org/update cannot change it (see the guard there). No booking in v1. */
+    if (seg === "org" && sub === "public-page") {
+      const isPublish = parts[2] === "publish";
+      const cb = method === "POST" ? await readBody(request) : {};
+      const orgId = url.searchParams.get("orgId") || cb.orgId || "";
+      const az = await ORG.authorizeOrg(env, actor, orgId, CAPS.STAFF_ADMIN);
+      if (!az.ok) return json(azRefusal(az), az.reason === "org_not_found" ? 404 : 403, request);
+      const o = await ORG.getOrg(env, orgId);
+      if (!o) return json({ ok: false, error: "org_not_found" }, 404, request);
+      const curPage = PP.normalizePublicPage(o.publicPage);
+      const view = (pg) => ({ ok: true, publicPage: pg, publicUrl: pg.slug ? PP.publicUrl(url.origin, pg.slug) : "" });
+      if (!isPublish && method === "GET") return json(view(curPage), 200, request);
+      if (method !== "POST") return json({ ok: false, error: "not_found" }, 404, request);
+      if (isPublish) {
+        const want = cb.published === true;
+        if (want && !PP.publishingOn(env)) return json({ ok: false, error: "publishing_off", message: "Public pages are not open yet. Your details are saved as a draft." }, 409, request);
+        if (want && String(cb.confirm || "") !== PP.CONFIRM_TEXT) return json({ ok: false, error: "confirm_required", message: "Type the confirmation to publish: " + PP.CONFIRM_TEXT + " Nothing was saved." }, 422, request);
+        if (want && !curPage.slug) return json({ ok: false, error: "slug_required", message: "Save a page address before publishing. Nothing was saved." }, 422, request);
+        if (want === curPage.published) return json(Object.assign(view(curPage), { changed: [] }), 200, request);
+        const r = await ORG.savePublicPage(env, orgId, Object.assign({}, curPage, { published: want }), actor.id, want ? "org:public_page_publish" : "org:public_page_unpublish", curPage);
+        if (!r.ok) return json({ ok: false, error: r.error, message: r.error === "conflict" ? "Someone else changed this page while you were editing. Close it, open it again and retry. Nothing was saved." : "That page address is taken by another clinic. Nothing was saved." }, 409, request);
+        const back = PP.normalizePublicPage(r.org && r.org.publicPage);
+        if (back.published !== want) return json({ ok: false, error: "not_saved", message: "The page did not read back as sent, so do not rely on it. Try again." }, 502, request);
+        return json(Object.assign(view(back), { changed: ["published"] }), 200, request);
+      }
+      const chk = PP.validatePublicPage(cb.publicPage || {});
+      if (!chk.ok) return json({ ok: false, error: "invalid_public_page", errors: chk.errors, message: "Nothing was saved. " + Object.values(chk.errors).join(" ") }, 422, request);
+      const value = Object.assign({}, chk.value, { published: curPage.published });
+      if (JSON.stringify(value) === JSON.stringify(curPage)) return json(Object.assign(view(curPage), { changed: [] }), 200, request);
+      const r = await ORG.savePublicPage(env, orgId, value, actor.id, "org:public_page", curPage);
+      if (!r.ok) return json({ ok: false, error: r.error, message: r.error === "slug_taken" ? "That page address is taken by another clinic. Nothing was saved." : r.error === "conflict" ? "Someone else changed this page while you were editing. Close it, open it again and retry. Nothing was saved." : "Nothing was saved." }, r.error === "slug_taken" || r.error === "conflict" ? 409 : 422, request);
+      const back = PP.normalizePublicPage(r.org && r.org.publicPage);
+      if (back.slug !== value.slug || back.name !== value.name) return json({ ok: false, error: "not_saved", message: "The page did not read back as sent, so do not rely on it. Try again." }, 502, request);
+      return json(Object.assign(view(back), { changed: ["publicPage"] }), 200, request);
+    }
     if (method === "GET" && (seg === "org" || seg === "rooms" || seg === "members" || seg === "wards" || seg === "beds")) {
       const orgId = url.searchParams.get("orgId") || "";
       const az = await ORG.authorizeOrg(env, actor, orgId, seg === "members" ? CAPS.STAFF_ADMIN : CAPS.QUEUE_VIEW);
@@ -7087,6 +7209,20 @@ export async function onRequest(context) {
         /* Video visits are switched on Admin > Hospital (POST /org/telehealth-settings): checked, with a reason, audited. */
         if (wb && typeof wb === "object" && "telehealth" in wb)
           return json({ ok: false, error: "use_telehealth_settings_route", message: "Video visits are set on Admin Center > Hospital (POST /org/telehealth-settings), where the address is checked and the change is recorded with its reason. Nothing was saved." }, 422, request);
+        /* The free-review window is set only on the price list (POST /org/free-review-settings), checked and audited.
+         * A whole-blob save that carries the saved value unchanged is not a change: drop it and carry on. */
+        if (wb && typeof wb === "object" && "freeReviewDays" in wb) {
+          const curOrg = await ORG.getOrg(env, body.orgId);
+          const curFrd = curOrg && curOrg.wardsynq && curOrg.wardsynq.freeReviewDays;
+          if (wb.freeReviewDays !== curFrd) return json({ ok: false, error: "use_free_review_settings_route", message: "The free review window is changed in the price list (POST /org/free-review-settings), where it is checked and audited. Nothing was saved." }, 422, request);
+          delete wb.freeReviewDays;
+        }
+        /* The public page is set only on POST /org/public-page (and published on its publish route). */
+        if (body.publicPage !== undefined) {
+          const curOrg2 = await ORG.getOrg(env, body.orgId);
+          if (JSON.stringify(PP.normalizePublicPage(body.publicPage)) !== JSON.stringify(PP.normalizePublicPage(curOrg2 && curOrg2.publicPage))) return json({ ok: false, error: "use_public_page_route", message: "The public page is changed under Branding > Public page (POST /org/public-page), where it is checked and audited. Nothing was saved." }, 422, request);
+          delete body.publicPage;
+        }
         /* Owner decision 2026-09-15: level 2 tells the on-duty ward team by a named rule; only the rules built may be saved. */
         const wardRuleRefusal = level2WardRuleRefusal(body.wardsynq && body.wardsynq.criticalEscalation);
         if (wardRuleRefusal) return json({ ok: false, error: "level2_ward_rule_not_built", message: wardRuleRefusal }, 422, request);
@@ -7386,6 +7522,24 @@ export async function onRequest(context) {
         return json({ ok: false, error: "not_found" }, 404, request);
       }
       const { s, err } = await loadSessionFor(env, body.sessionId, actor, request); if (err) return err;
+      if (seg === "ticket" && sub === "contact") {
+        await requireSessionCap(env, actor, s, CAPS.QUEUE_ADD);
+        try {
+          const t = await Q.updateTicketContact(env, s, body.ticketId, body.mobile, actor.id);
+          return json({ ok: true, ticket: (await ticketView(env, [t]))[0], patientRecordChanged: false }, 200, request);
+        } catch (e) { if (e && e.status) return json({ ok: false, error: e.message, message: e.detail || "" }, e.status, request); throw e; }
+      }
+      if (seg === "ticket" && sub === "resend") {
+        await requireSessionCap(env, actor, s, CAPS.QUEUE_ADD);
+        try {
+          const r = await Q.resendTicketMessage(env, s, body.ticketId, actor.id);
+          const tv = r.ticket ? (await ticketView(env, [r.ticket]))[0] : undefined;
+          if (r.state === "sent") return json({ ok: true, state: "sent", event: r.event, channel: r.channel || "", resendCount: r.resendCount, ticket: tv }, 200, request);
+          if (r.state === "limit_reached") return json({ ok: false, state: "limit_reached", error: "resend_limit", message: "Resend limit reached. Wait a minute between resends, and at most 3 per visit.", retryAfterSeconds: r.retryAfterSeconds || 0, resendCount: r.resendCount }, 429, request);
+          if (r.state === "not_configured") return json({ ok: false, state: "not_configured", error: "not_configured", message: "Messaging is not set up for this hospital, so no message was sent.", resendCount: r.resendCount }, 409, request);
+          return json({ ok: false, state: "failed", error: "send_failed", reason: r.reason || "send_failed", message: "The message could not be sent: " + (r.reason || "send_failed") + ".", event: r.event, channel: r.channel || "", resendCount: r.resendCount, ticket: tv }, 502, request);
+        } catch (e) { if (e && e.status) return json({ ok: false, error: e.message, message: e.detail || "" }, e.status, request); throw e; }
+      }
       /* VIDEO VISIT, THE HOSPITAL'S SIDE (functions/_telehealth.js). Every route refuses with 409 while the hospital has no
        * video server saved. enable: the desk records who agreed (the consent and its audit row are one commit) and the visit
        * gets its room. start: the doctor takes the patient in and gets the room address (audited). send-link: the patient's

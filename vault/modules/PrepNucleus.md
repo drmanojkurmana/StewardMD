@@ -40,7 +40,10 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
   pattern (`MOCKS`: NEET-PG +4/-1, INI-CET +1/-1/3, NEET-SS +4/-1, USMLE block, FMGE +1/0 in parts of 150) with per-subject analysis.
 - Offline teacher: `prep-teacher.js` ("Why is B wrong? Ask MaiK offline", native with a downloaded pack only;
   answers checked for numbers and drug names against the grounding, else the stored explanation).
-- Edge: `start_mcq` in `edge-router.js` opens `PREP.open({ query, n, mode })` ([[StewardMD Edge]]).
+- Edge: `start_mcq` in `edge-router.js` opens `PREP.open({ query, n, mode })` ([[StewardMD Edge]]). MaiK closes its sheet
+  first (it sits above PrepNucleus), and "create 10 MCQs" with no topic uses the chat's topic. `findModule` (2026-12-19) reads
+  US and UK spelling alike, knows short forms (`FM_SHORT`), needs the rarest word to match, and opens a whole subject by name.
+  Test: `test/run-maik-mcq-prep-ui.mjs`.
 - Review Desk: "PrepNucleus reports" tab (owners and signers see the tab; the list is owner-only).
 - Build tools (dev only, `tools/` is 404 on the web): `prep-embed.py` (local bge-small classifier, $0),
   `prep-build-bank.mjs` (Layer A from MedMCQA, $0; `--upload`; writes `vault/plans/prep-bank-<date>.md`),
@@ -108,7 +111,7 @@ was opt-in.
 - **One-time claim:** the pre-existing unowned store goes to the first account that signs in (`smd_prep_claimed`); a copy
   stays in `smd_prep_v1:legacy`. Later accounts start empty and get their progress from the server.
 - **Sync on by default** for a signed-in account (`PREP_SYNC.auto()`), unless the user switched it off for that uid on this
-  phone (`smd_prep_sync_v1.optout`). Needs the D1 `prep_sync` table (migration 0001) applied on the server.
+  phone (`smd_prep_sync_v1.optout`). The D1 `prep_sync` table exists on production (checked 2026-12-05).
 - **Flag:** `smd_prep_acct`, default ON, `"0"` = old behaviour (also stops auto sync). Reset: delete `smd_prep_owner`.
 - **Not scoped:** IndexedDB decks (already per uid via /api/prep/decks), device prefs (buddy, flags), Focus/Play data inside
   the store are scoped because they live in it. `onboard-v2.js` still writes the active store before PrepNucleus opens.
@@ -350,6 +353,16 @@ Plan: [[plans/PrepNucleus-Arena]] (deviations listed there). Flags `smd_prep` + 
   replaced by `?u=`; never deploy `smoke/`).
 - **Gotchas:** NEET-SS has no bank items yet, so its events answer 503 `bank-empty` and battles answer `nobody`.
   One active battle per uid holds per exam (one Matchmaker each), not across exams.
+
+## Arena battles from the QBank, 50 s rounds (2026-12-16, `?v=prep272`)
+Owner: "Use qbank questions in 1vs1 battle and give 50secs time each 20sec is too less." Decision: [[decisions/Decisions]] 2026-12-16.
+- Worker `drawFor`: `drawItems(bank, exam, 7, id, { qbank: true, ovc, fixes })` (bank file + overlay files per module, Review
+  Desk fixes, text-only), then bank files only, then the prebuilt pool. `ovc` = bundled `prep/bank/overlay-counts.json` sets +
+  R2 MaiK manifest counts (`bankFrom().maikCounts()`, pointer re-read every 5 min). Fixes from `PREP_FIX_URL` (default
+  `https://stewardmd.in/api/prep/fix`). Both players get the same 7 (one draw per match, as before).
+- `ROUND_SECS` 50; bot pauses scale by `secs / 20`. Client default `secs` 50; home row "7 QBank questions, 50 seconds each, live".
+- Gotcha: overlay-counts.json is bundled at deploy, so a new non-MaiK overlay set reaches battles on the next `wrangler deploy`.
+- Tests: `test/prep-arena-qbank.test.mjs`; battle/bot tests updated for 50 s.
 
 ## Arena client (2026-10-06, merged into `feat/prepnucleus`)
 Plan: [[plans/PrepNucleus-Arena]] (client half; the server half and its deviations are on `feat/prep-arena-server`).
@@ -656,7 +669,7 @@ Owner checklist: [[plans/PrepNucleus-Phase4-OwnerChecklist]]. Cache token `prep8
 - **Sync (opt-in, off by default, needs sign-in):** `prep-sync.js` (`window.PREP_SYNC`: `status/enable/disable({wipe})/sync/onChange`),
   route `functions/api/prep/sync/[[path]].js` (GET/PUT/DELETE, base64 body because native `/api/*` goes through
   CapacitorHttp string bodies; 256 KB cap; `If-Match` + salt compare-and-set; DELETE returns 200 `{deleted}`), table
-  `prep_sync` in `PREP_ARENA_DB` (`prep-arena-worker/migrations/0001_prep_sync.sql`, NOT applied). Row key
+  `prep_sync` in `PREP_ARENA_DB` (`prep-arena-worker/migrations/0001_prep_sync.sql`, applied on production, checked 2026-12-05). Row key
   sha256("prep-sync|"+uid); the uid is never stored.
   Crypto: HKDF-SHA256(uid, per-user random server salt) -> AES-GCM-256, gzip (CompressionStream; raw-JSON flag fallback).
   Merge: `specialty-core.js review()` appends `[key, day, g, ts]` to `store.rl` only when the store has `rl` (sync on);
@@ -2565,7 +2578,7 @@ MEDICAL ONCOLOGY SECTION" (a 433-page PDF export, 302 questions).
 - **Tests** `test/prep-pyqss.test.mjs` (parser, tidy, figures, sets on made-up text), `test/prep-server.test.mjs`
   (route), `test/run-prep-pyq-ui.mjs` bank section (fixture `test/fixtures/prep/api/v2/pyq-ssb/` + `v5/pyq-ssb/img/`).
 
-## 10x bets 1, 3, 4, 5 (2026-12-13, loader `prep265`, branch `claude/kind-fermi-w8kw5m`)
+## 10x bets 1, 3, 4, 5 (2026-12-13, loader `prep265`, merged with main as `prep287` on 2026-12-25, branch `claude/kind-fermi-w8kw5m`)
 Owner approved Bets 1, 3, 4 (Daily 19:00 to 23:00 IST), 5 and 6 of [[plans/prep-competitor-audit-2026-12-12]]; Bet 2
 (Verified Core) was not approved. Owner, mid-build: "premium, motion, graphics, achievement, celebration". Recovery point:
 local tag `prep-pre-10x-2026-12-13` (main at c6ab6acd). Checklist: [[plans/prep-10x-owner-checklist-2026-12-13]].
@@ -2605,3 +2618,77 @@ local tag `prep-pre-10x-2026-12-13` (main at c6ab6acd). Checklist: [[plans/prep-
   `test/run-prep-daily-ui.mjs`, `test/run-prep-goal-ui.mjs`. `run-prep-arena-ui`, `run-prep-plan-ui`,
   `run-prep-play-ui`, `run-prep-home-live-ui` fail the same checks as main before this work (compared in a worktree).
 - **Not seen on a phone yet.** Needs build-www, cap sync and a native build or OTA.
+
+## Option shuffle (2026-12-12, `prep-shuffle.js`, loader `prep263`, brief p1shuffle phase 1)
+Owner-approved audit P1 fix: the bank keys option A in about 44% of items as stored, so position alone leaked the key.
+Options now permute per question at render time. `window.PREP_SHUFFLE` (`prep-shuffle.js`, loaded just before `prep.js`,
+optional) clones each item with a seeded Fisher-Yates order and remaps every position-keyed field: `a`, per-option `r`,
+letter-keyed `x.others`/`why_wrong`, `options` notes, and letter references in `exp`/`x.key` text ("Ans. (A)", "option B",
+"(C)" move; bare letters like "vitamin A" never do). `_o0`/`_a0`/`_shuf` keep the stored order on the clone;
+`unmapIndex(item, shown)` speaks stored indices again.
+- **Stability:** seed = attempt seed + question id. One attempt shows one order (re-renders and a resumed saved
+  session included: `sessPack` saves `run.shufSeed` as `sh`, `prep-tests.js resume()` passes it back as `shufSeed`,
+  and a resume with no seed, saved before this existed, is not shuffled). A new attempt draws a new seed.
+- **Never shuffled:** "All/none of the above" style options stay pinned last in their original relative order;
+  ordinal option sets (1, 2, 3, 4; 10 mg, 20 mg...; I, II, III; one, two, three) and letter-combination options
+  ("A and B only") keep the whole question in its stored order.
+- **Flag:** `smd_prep_shuffle`, default ON (2026-12-12 owner-approved P1 fix, brief exception to the default-off
+  rule); `"0"` or `?shuffle=0` off, `?shuffle=1` on. With it off, or without the file, every screen renders as before.
+- **Wired (phase 1):** the central runner in `prep.js runQuestions` only, for non-custom runs: practice, tests
+  (legacy and Tests 2), lesson quizzes and Play runs that use the runner. Custom runs (Arena events) are NOT
+  shuffled yet: their submit speaks stored indices to the server, so they need an unmap at submit (phase 2,
+  with Arena battle, `prep-play.js` voice feed, `prep-ob2.js`, `prep-medigram.js`, saved practice sets via
+  `openSet`, stats `chosen` indices, and KardiQ X quiz).
+- **Tests:** `test/prep-shuffle.test.mjs` (distribution over the 312-item real corpus in
+  `test/prep-expfmt-corpus.json`: stored A share 47%, shuffled 22%; pinned last; ordinal sets; letter remap;
+  flag). No headless UI run yet (phase 2). Not seen on a phone yet.
+
+### Phase 2 (2026-12-12, loader `prep264`, `sw.js` `-shuf2`)
+Every remaining MCQ surface shuffles, and every stored-order boundary unmaps:
+- **Runner custom runs** (`prep.js runQuestions`): the `!opts.custom` guard is gone. Arena events unmap at the seam
+  (`prep-arena.js answersOf` sends stored indices; the returned key maps back to the shown seat in `submitEvent`),
+  Boss battles and Revenge compare shown answers with shown keys.
+- **Arena battle** (`prep-arena.js`): `battleStep` stores `b.perm` (shown -> stored, seeded by battle id + round,
+  so a reconnect resend shows the same order). State, result key, both picks and the Revenge log stay stored;
+  only the paint (`dispO`, mapped key/picks) and the pick send (`storedOf`) convert. `shownOf`/`storedOf` exported.
+- **Own renders:** Play swipe feed cards (`prep-play.js`, one seed per feed session; voice mode already rides the
+  runner; Spot diagnosis already shuffles seeded per day for everyone), onboarding first question (`prep-ob2.js`),
+  MediGram reels and the Saved reel (`prep-medigram.js`, one seed per reel session).
+- **Saved sets:** `psPack` stores answers in stored order; `openSet` shuffles afresh and maps stored answers into
+  the shown order. Sets saved by phase 1 alone (same day) kept shown answers and may highlight the wrong pick.
+- **Statistics in stored order:** `record()` unmaps for the confusion matrix, coach pairs and anonymous practice
+  stats (`prep-tools.js statRow` compares against `_a0`); `peerHtml` walks stored percentages in shown order;
+  Tests 2 `prep-assess.js result()` sends stored `chosen` and stored confused-pair indices.
+- `PREP_SHUFFLE.mapIndex(item, stored)` added (inverse of `unmapIndex`).
+- **Tests:** `test/prep-shuffle.test.mjs` now 15/15 (phase 2: mapIndex inverse, Arena answers/key, battle perm and
+  stored log, Tests 2 stored chosen, psPack stored answers); `prep-assess`, `prep-play`, `prep-tools`,
+  `prep-expfmt`, `sw-activate` and `prep-app` suites pass. Headless UI harnesses could not run in the phase 2
+  sandbox (`listen EPERM`, escalation denied); still not seen on a phone. KardiQ X quiz is phase 3.
+
+### Phase 3 (2026-12-12, loader `prep265`, `sw.js` `-shuf3`): KardiQ X quiz
+The last surface from the brief. `kardiox-screens.js` `render10` (lesson quiz, daily challenge, practice set and
+analysis quiz all resolve through the same seam) now shuffles options at `state.questions = shufList(res.questions)`,
+one seed per quiz session, so repaints keep the order and a new quiz reshuffles.
+- **Adapter:** `PREP_SHUFFLE.shuffleQuizQuestion(s)` in `prep-shuffle.js` maps the KardiQ X shape
+  (`stem/options/correctIndex/explanation`, plus `category`/`lessonId`/`stemImg`) onto the bank shape and back, so the
+  pinned-last, ordinal-set and explanation-letter rules are shared. Stored questions are never mutated; broken
+  questions (no options, key out of range) pass through. `recordQuiz` items carry only a correct boolean, so no
+  stored-order unmap is needed there.
+- **Availability:** KardiQ X does not load the PrepNucleus loader, so `index.html` now loads `prep-shuffle.js`
+  (at boot, before `kardiox-screens.js`, token `prep265`); the loader skips its own copy when `PREP_SHUFFLE` exists.
+  Flag `smd_prep_shuffle` governs both, default ON. The design-fallback question shuffles with the same session seed,
+  so the fallback paint and its resolved re-paint show one order.
+- **Checked, left as is:** Kardia Practice spot diagnosis already shuffles seeded per day at build time; its POCUS
+  protocol decisions are not A-biased (3 of 24 steps keyed first in `kardia/practice/protocols.json`) and are a timed
+  scenario, not in the brief's list.
+- **Tests:** `test/prep-shuffle.test.mjs` now 19/19 (phase 3: KardiQ X remap and stored-untouched, session stability,
+  pinned/ordinal/broken, resolve-seam and index load-order source checks); `kardiox-screens`, `prep-app` and
+  `sw-activate` suites pass (38 tests). Headless UI harness retried (`test/run-kardiox-progress-ui.mjs`): Chrome does
+  not launch in this sandbox (`webSocketDebuggerUrl` undefined), same blocker as phase 2; still not seen on a phone.
+
+## CliniX bridge (2026-12-16, loader `prep273`, flag `smd_clinix_bridge` in clinix-flags.js)
+- Answer feedback / review "Learn more" group gains "<topic> in CliniX" (`cxRowHtml`, act `cxb-topic`) when the module maps to a CliniX topic
+  (`SMD_CX_BRIDGE.forModule`). Home Practise group gains a CliniX row ("CliniX today: <topic>" once a CliniX plan exists, act `cxb-open`).
+- `PREP.goModule(sid, mid)`: used by CliniX when PrepNucleus is already open underneath. Refuses while a run is in progress.
+- Shared streak: `save()` mirrors days to `SMD_STUDY.prepSaved`; `load()` adds a non-enumerable `store.xdays` getter (CliniX days) that
+  specialty-core.js `streak()` now counts. Not saved into smd_prep_v1. See [[CliniX]].

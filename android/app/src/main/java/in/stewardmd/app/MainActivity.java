@@ -18,6 +18,7 @@ import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
 import com.getcapacitor.community.speechrecognition.SpeechRecognition;
 import in.stewardmd.captureguard.CaptureGuardPlugin;
+import in.stewardmd.maikbook.MaikBookPlugin;
 import in.stewardmd.prepsound.PrepSoundPlugin;
 import in.stewardmd.whisper.WhisperPlugin;
 
@@ -43,6 +44,9 @@ public class MainActivity extends BridgeActivity {
         // PrepNucleus Sound: background ambient service + Keystore secure storage.
         // Registered explicitly like CaptureGuard so it exists even if capacitor.plugins.json is stale.
         registerPlugin(PrepSoundPlugin.class);
+        // MaiK offline book search in Rust (same core as iOS): the guideline book built in the WebView could run the phone out
+        // of memory. Registered explicitly so it exists even if capacitor.plugins.json is stale.
+        registerPlugin(MaikBookPlugin.class);
         // App-local power state (Battery Saver) + system haptics for the web layer (Premium-Feel
         // plan, owner decisions 2026-10-03).
         registerPlugin(SmdDevicePlugin.class);
@@ -56,7 +60,7 @@ public class MainActivity extends BridgeActivity {
         if (getBridge() != null && getBridge().getWebView() != null) {
             getBridge().getWebView().setBackgroundColor(getColor(R.color.launch_background));
         }
-        showLaunchLogo();
+        // Owner 2026-12-23: empty screen first, logo forms in the web splash. No native formed-logo overlay.
         // Patient privacy in recents (owner decision 2026-10-03): the app switcher thumbnail would
         // show the ward list or a note in full. API 33+ shows a placeholder card instead. Unlike FLAG_SECURE
         // this does not block the user's own screenshots, which is intended; the capture guard's

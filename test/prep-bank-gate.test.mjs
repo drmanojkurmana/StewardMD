@@ -12,8 +12,8 @@
  * 9. Session user mismatch -> 401 session-user-mismatch
  * 10. Image signed query params: valid -> 200 private max-age=300; expired -> 401; forged -> 401
  * 11. Rate limit minute burst (120 req/min) -> 429
- * 12. Sequential enumeration (>30 module files/min) -> 429 enumeration-detected and 24h account flag
- * 13. Flagged user rejected -> 429 account-flagged
+ * 12. Too many question files in a minute (>60) -> 429 until the minute ends, no 24h lock
+ * 13. Pictures are never held up by the question limits
  * 14. Shadow mode (ENFORCE=0): unauthenticated requests return 200 private, no-store (shadow logged)
  * 15. Guard test: all bank paths classified public or gated; no question file is public
  * 16. Guard test: gated responses are NEVER public or immutable
@@ -406,35 +406,35 @@ test("gate [ENFORCE=1]: rate limit burst (120 req/min) returns 429", async () =>
   assert.equal(rlDenied.code, "minute-limit");
 });
 
-test("gate [ENFORCE=1]: bulk download enumeration (>30 module files/min) flags account 24h and returns 429", async () => {
-  gate.resetBankGateMemory();
-  const memKv = kv();
-  const env = {
-    PREP_BANK_ENFORCE: "1",
-    MAIK_KV: memKv,
-    PREP_BANK_R2: r2({}),
-  };
+test("gate [ENFORCE=1]: more than 60 question files in a minute is refused until the minute ends; pictures keep loading", async () => {
+  const env = { PREP_BANK_ENFORCE: "1", MAIK_KV: kv(), PREP_BANK_R2: r2({}) };
+  const user = { id: "fb:u-scrapper" }, now = Date.UTC(2026, 11, 16, 6, 0, 0);
+  env.MAIK_KV.m.set("pbf:" + await (await import("../functions/_usage.js")).sha256hex(user.id), '{"reason":"enumeration"}');   // an old 24 h lock
+  const ask = (p, t = now) => gate.checkBankRateLimits(env, user, p, null, t);
+  for (let i = 0; i < 60; i++) assert.equal((await ask(`v1/anatomy/mcq/ana-topic-${i}.json`)).ok, true);
+  const denied = await ask("v1/anatomy/mcq/ana-topic-61.json");
+  assert.equal(denied.status, 429);
+  assert.equal(denied.code, "enumeration-detected");
+  assert.equal((await ask("app/clinix/media/skills/a.webp")).ok, true, "a picture still loads");
+  assert.equal((await ask("v1/anatomy/mcq/ana-topic-61.json", now + 61000)).ok, true, "open again in the next minute");
+});
 
-  const user = { id: "fb:u-scrapper" };
-  const now = Date.now();
+test("gate: a screen of pictures or overlay files costs few KV writes, and the caps still count", async () => {
+  const env = { MAIK_KV: kv() }, put = env.MAIK_KV.put, real = Math.random, now = Date.UTC(2026, 11, 16, 6, 0, 0);
+  let writes = 0, n = 0;
+  env.MAIK_KV.put = (k, v) => { writes++; return put(k, v); };
+  Math.random = () => (n++ % 20) / 20;
+  try { for (let i = 0; i < 1000; i++) await gate.checkBankRateLimits(env, { id: "fb:u-w" }, `v90/img/x-${i}.webp`, null, now); } finally { Math.random = real; }
+  assert.equal(writes, 100, "50 counted requests, hour and day");
+  assert.deepEqual([...env.MAIK_KV.m.values()], ["1000", "1000"]);
+});
 
-  // 30 module file requests pass
-  for (let i = 0; i < 30; i++) {
-    const rl = await gate.checkBankRateLimits(env, user, `v1/anatomy/mcq/ana-topic-${i}.json`, null, now);
-    assert.equal(rl.ok, true);
-  }
-
-  // 31st module file request triggers enumeration detection and 24h flag
-  const rlDenied = await gate.checkBankRateLimits(env, user, "v1/anatomy/mcq/ana-topic-31.json", null, now);
-  assert.equal(rlDenied.ok, false);
-  assert.equal(rlDenied.status, 429);
-  assert.equal(rlDenied.code, "enumeration-detected");
-
-  // Subsequent request within 24h is rejected with account-flagged
-  const rlFlagged = await gate.checkBankRateLimits(env, user, "v1/anatomy/mcq/ana-topic-0.json", null, now + 1000);
-  assert.equal(rlFlagged.ok, false);
-  assert.equal(rlFlagged.status, 429);
-  assert.equal(rlFlagged.code, "account-flagged");
+test("gate: pictures have their own hour and day caps", async () => {
+  const env = { MAIK_KV: kv() }, user = { id: "fb:u-pics" }, now = Date.UTC(2026, 11, 16, 6, 0, 0);
+  for (let i = 0; i < 400; i++) assert.equal((await gate.checkBankRateLimits(env, user, `v90/img/x-${i}.webp`, null, now)).ok, true);
+  for (const k of [...env.MAIK_KV.m.keys()]) if (k.startsWith("rl:pid:")) env.MAIK_KV.m.set(k, "10000");
+  assert.equal((await gate.checkBankRateLimits(env, user, "v90/img/y.webp", null, now)).code, "daily-limit");
+  assert.equal((await gate.checkBankRateLimits(env, user, "v1/anatomy/search.json", null, now)).ok, true);
 });
 
 test("gate [ENFORCE=0 / default OFF]: shadow mode logs would-deny but allows request", async () => {
@@ -629,32 +629,49 @@ test("gate [ENFORCE=1]: tools credential reads the bank without login; wrong, mi
   assert.equal((await get({ PREP_BANK_ENFORCE: "1", PREP_BANK_R2: r2(file) }, { "X-SMD-Tool": secret })).status, 401, "no KV: refused");
 });
 
-test("gate [ENFORCE=1]: opening a module with 26 overlay sets is ONE open, not 27 files toward the lockouts", async () => {
-  gate.resetBankGateMemory();
+test("gate [ENFORCE=1]: a mixed test of 40 modules with 26 overlay sets each opens without a refusal, on any server", async () => {
   const env = { PREP_BANK_ENFORCE: "1", MAIK_KV: kv(), PREP_BANK_R2: r2({}) };
   const user = { id: "fb:u-real" }, now = Date.now();
-  // five modules in one minute, each = 1 bank file + 26 overlay files (135 requests): normal reading, must all pass
-  for (let m = 0; m < 5; m++) {
-    const rl0 = await gate.checkBankRateLimits(env, user, `v5/ss-endocrinology/mcq/mod-${m}.json`, null, now);
-    assert.equal(rl0.ok, true);
-    for (let s = 0; s < 26; s++) {
-      const rl = await gate.checkBankRateLimits(env, user, `overlay/set${s}/ss-endocrinology/mod-${m}.json`, null, now);
-      assert.equal(rl.ok, true, "module " + m + " overlay " + s);
-    }
+  for (let m = 0; m < 40; m++) {
+    gate.resetBankGateMemory();   // every request may land on another server
+    assert.equal((await gate.checkBankRateLimits(env, user, `v5/ss-endocrinology/mcq/mod-${m}.json`, null, now)).ok, true);
+    for (let s = 0; s < 26; s++) assert.equal((await gate.checkBankRateLimits(env, user, `overlay/set${s}/ss-endocrinology/mod-${m}.json`, null, now)).ok, true);
   }
-  assert.equal(gate.moduleUnitOf("v5/ss-endocrinology/mcq/mod-1.json"), "ss-endocrinology/mod-1");
-  assert.equal(gate.moduleUnitOf("overlay/maiknuc3/ss-endocrinology/mod-1.json"), "ss-endocrinology/mod-1");
-  assert.equal(gate.moduleUnitOf("v1/anatomy/search.json"), null);
-  // enumeration across MANY modules is still caught: the 31st distinct module in a minute flags the account
-  const bot = { id: "fb:u-bot" };
-  for (let i = 0; i < 30; i++) assert.equal((await gate.checkBankRateLimits(env, bot, `v5/ss-endocrinology/mcq/m-${i}.json`, null, now)).ok, true);
-  const denied = await gate.checkBankRateLimits(env, bot, "v5/ss-endocrinology/mcq/m-31.json", null, now);
-  assert.equal(denied.code, "enumeration-detected");
-  // the same file again does not ride free
+  assert.equal(gate.bankFileKind("overlay/maiknuc3/ss-endocrinology/mod-1.json"), "overlay");
+  assert.equal(gate.bankFileKind("v1/anatomy/mcq/a-b.json"), "module");
+  assert.equal(gate.bankFileKind("v1/anatomy/search.json"), "other");
+});
+
+test("gate: a sealed session works on a server that never saw it, without KV; a changed one does not", async () => {
+  const env = { PREP_BANK_ENFORCE: "1", WATERMARK_SECRET: "wm-secret", PREP_BANK_R2: r2({ "prep-bank/v90/img/fx-1.webp": "RIFF" }) };
+  const sess = await gate.mintBankSession({ id: "fb:u-a" }, env, { deviceId: "d1" });
+  assert.doesNotMatch(sess.sessionId, /u-a/, "the account id is not readable in the address");
   gate.resetBankGateMemory();
-  const rep = { id: "fb:u-rep" };
-  for (let i = 0; i < 30; i++) assert.equal((await gate.checkBankRateLimits(env, rep, "v5/ss-endocrinology/mcq/same.json", null, now)).ok, true);
-  assert.equal((await gate.checkBankRateLimits(env, rep, "v5/ss-endocrinology/mcq/same.json", null, now)).code, "enumeration-detected", "hammering one file still counts");
+  const p = "v90/img/fx-1.webp", get = async (id) => {
+    const q = await gate.signImagePath(sess.sessionKey, id, p);
+    return bank.onRequestGet({ env, params: { path: p.split("/") }, request: new Request("https://stewardmd.in/api/prep/bank/" + p + "?" + q, { headers: { Origin: "capacitor://localhost" } }) });
+  };
+  assert.equal((await get(sess.sessionId)).status, 200);
+  const bad = sess.sessionId.slice(0, -6) + (sess.sessionId.endsWith("A") ? "B" : "A").repeat(6);
+  const refused = await get(bad);
+  assert.equal(refused.status, 401);
+  assert.equal(refused.headers.get("Access-Control-Allow-Origin"), "capacitor://localhost", "the app can read the refusal");
+  gate.resetBankGateMemory();
+  const other = { ...env, WATERMARK_SECRET: "another" };
+  assert.equal(await gate.getBankSession(other, sess.sessionId), null);
+});
+
+test("ECG atlas pictures pass the signed gate and come from the deployed site files", async () => {
+  const asked = [];
+  const env = { PREP_BANK_ENFORCE: "1", WATERMARK_SECRET: "s", ASSETS: { fetch: async (r) => { asked.push(r.url); return new Response("JPEG", { headers: { "Content-Type": "image/jpeg" } }); } } };
+  const p = "app/assets/kardiox-learn/5f1cb0c76aa9.jpg", call = (q) => bank.onRequestGet({ env, params: { path: p.split("/") }, request: new Request("https://stewardmd.in/api/prep/bank/" + p + q) });
+  assert.equal((await call("")).status, 401, "not without a signature");
+  const sess = await gate.mintBankSession({ id: "fb:u-a" }, env);
+  const ok = await call("?" + await gate.signImagePath(sess.sessionKey, sess.sessionId, p));
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get("Content-Type"), "image/jpeg");
+  assert.deepEqual(asked, ["https://stewardmd.in/assets/kardiox-learn/5f1cb0c76aa9.jpg"]);
+  assert.equal(bank.bankPath({ path: ["app", "assets", "other", "x.jpg"] }), null);
 });
 
 test("KB figure images are public and immutable: an unsigned <img> request is served even with the gate enforced", async () => {

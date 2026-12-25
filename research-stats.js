@@ -479,7 +479,7 @@
 
   function detectDelim(text) {
     var i = 0, n = text.length, inQ = false, c;
-    var commas = 0, semis = 0, tabs = 0, best = ",", bestN;
+    var commas = 0, semis = 0, tabs = 0, linesScanned = 0, best = ",", bestN;
     while (i < n) {
       c = text.charAt(i);
       if (inQ) {
@@ -491,7 +491,13 @@
         continue;
       }
       if (c === '"') { inQ = true; i++; continue; }
-      if (c === "\n" || c === "\r") break;
+      if (c === "\n" || c === "\r") {
+        linesScanned++;
+        if (linesScanned >= 10 && (commas > 0 || semis > 0 || tabs > 0)) break;
+        if (linesScanned >= 15) break;
+        i++;
+        continue;
+      }
       if (c === ",") commas++;
       else if (c === ";") semis++;
       else if (c === "\t") tabs++;
@@ -562,18 +568,68 @@
       row.push(field);
       records.push(row);
     }
+    while (records.length && rowBlank(records[0])) records.shift();
     while (records.length && rowBlank(records[records.length - 1])) records.pop();
     if (!records.length) bad("csv is empty");
-    columns = records[0];
+    var skippedBannerRows = 0;
+    var skippedBlankRows = 0;
+    function nonEmptyCount(recArr) {
+      var cnt = 0;
+      for (var k = 0; k < recArr.length; k++) {
+        if (trim(recArr[k]) !== "") cnt++;
+      }
+      return cnt;
+    }
+    while (records.length > 1 && nonEmptyCount(records[0]) <= 1) {
+      var foundMultiColBelow = false;
+      for (var nextIdx = 1; nextIdx < records.length; nextIdx++) {
+        if (nonEmptyCount(records[nextIdx]) >= 2) { foundMultiColBelow = true; break; }
+      }
+      if (foundMultiColBelow) {
+        if (rowBlank(records[0])) skippedBlankRows++;
+        else skippedBannerRows++;
+        records.shift();
+        while (records.length && rowBlank(records[0])) {
+          skippedBlankRows++;
+          records.shift();
+        }
+      } else {
+        break;
+      }
+    }
+    columns = [];
+    for (r = 0; r < records[0].length; r++) {
+      columns.push(trim(records[0][r]));
+    }
+    while (columns.length && columns[columns.length - 1] === "") columns.pop();
     if (!columns.length) bad("csv header is empty");
     rows = [];
     for (r = 1; r < records.length; r++) {
       rec = records[r];
-      if (rec.length > columns.length) bad("row has more columns than the header");
+      if (rowBlank(rec)) { skippedBlankRows++; continue; }
+      if (rec.length > columns.length) {
+        var extraNonEmpty = false;
+        for (var ex = columns.length; ex < rec.length; ex++) {
+          if (trim(rec[ex]) !== "") { extraNonEmpty = true; break; }
+        }
+        if (extraNonEmpty) bad("Row " + (r + 1) + " has more filled cells than the header row. In Excel, delete any extra merged title rows at the top so row 1 holds your column names (e.g. patient_id, age, group, event).");
+        rec = rec.slice(0, columns.length);
+      }
       while (rec.length < columns.length) rec.push("");
+      if (delim === ";") {
+        for (var dci = 0; dci < rec.length; dci++) {
+          var dv = trim(rec[dci]);
+          if (/^-?\d+,\d+$/.test(dv)) rec[dci] = dv.replace(",", ".");
+          else if (/^-?\d+,\d+\s*(mg|mcg|g|ml|iu)$/i.test(dv)) rec[dci] = dv.replace(",", ".");
+        }
+      }
       rows.push(rec);
     }
-    return { columns: columns, rows: rows };
+    return {
+      columns: columns,
+      rows: rows,
+      parseMeta: { skippedBannerRows: skippedBannerRows, skippedBlankRows: skippedBlankRows, delimiter: delim }
+    };
   }
 
   function inferColumn(name, values) {
@@ -3361,6 +3417,87 @@
     };
   }
 
+  /* The Newton loop of cox(): beta from 0, step-halving line search, separation checks, then the final information matrix.
+   * rust/research-stats/src/cox_core.rs is a line-for-line port (research-stats-rust.js runs it); cox() uses that when it is
+   * loaded and falls back to this. Same return shape from both. */
+  function coxNewtonJs(subjects, p, ties, maxIter, eps) {
+    var beta, fit0, ll0, ll, iterations, converged, sep, prevAbs, grow, iter, parts, step, scale, h, trial, trialFit, j;
+    var oldLL, dll, absb, sepFlag, finalFit, variances, col, unit;
+    beta = zerosVec(p);
+    fit0 = coxPartial(subjects, beta, ties, true);
+    if (!fit0) return { started: false };
+    ll0 = fit0.ll;
+    ll = ll0;
+    iterations = 0;
+    converged = false;
+    sep = [];
+    prevAbs = zerosVec(p);
+    grow = zerosVec(p);
+    for (j = 0; j < p; j++) sep.push(false);
+    sepFlag = false;
+    parts = fit0;
+    for (iter = 0; iter < maxIter; iter++) {
+      if (iter > 0) {
+        parts = coxPartial(subjects, beta, ties, true);
+        if (!parts) break;
+        ll = parts.ll;
+      }
+      step = solveLinear(parts.info, parts.score);
+      if (!step) {
+        for (j = 0; j < p; j++) if (Math.abs(beta[j]) > 15) { sep[j] = true; sepFlag = true; }
+        break;
+      }
+      scale = 1;
+      trialFit = null;
+      for (h = 0; h <= 10; h++) {
+        trial = [];
+        for (j = 0; j < p; j++) trial.push(beta[j] + scale * step[j]);
+        trialFit = coxPartial(subjects, trial, ties, false);
+        if (trialFit && isFinite(trialFit.ll) && trialFit.ll >= ll - eps * Math.max(1, Math.abs(ll))) break;
+        trialFit = null;
+        scale *= 0.5;
+      }
+      if (!trialFit) break;
+      oldLL = ll;
+      beta = trial;
+      ll = trialFit.ll;
+      iterations += 1;
+      dll = Math.abs(ll - oldLL);
+      for (j = 0; j < p; j++) {
+        absb = Math.abs(beta[j]);
+        if (!isFinite(absb)) { sep[j] = true; sepFlag = true; }
+        else {
+          if (dll < 1e-6 && absb > prevAbs[j] + 1e-12) grow[j] += 1;
+          else grow[j] = 0;
+          prevAbs[j] = absb;
+          if (absb > 15 || grow[j] >= 3) { sep[j] = true; sepFlag = true; }
+        }
+      }
+      if (sepFlag) break;
+      if (dll <= eps * Math.max(1, Math.abs(ll))) { converged = true; break; }
+    }
+    if (sepFlag) converged = false;
+    finalFit = coxPartial(subjects, beta, ties, true);
+    variances = [];
+    for (j = 0; j < p; j++) variances.push(null);
+    if (finalFit) {
+      ll = finalFit.ll;
+      for (j = 0; j < p; j++) {
+        unit = zerosVec(p);
+        unit[j] = 1;
+        col = solveLinear(finalFit.info, unit);
+        if (col && isFinite(col[j]) && col[j] > 1e-16) variances[j] = col[j];
+      }
+    }
+    return { started: true, ll0: ll0, ll: ll, iterations: iterations, converged: converged, sepFlag: sepFlag, beta: beta, sep: sep, variances: variances };
+  }
+
+  var _rustKernel = null, _lastCoxEngine = null;
+  function rustKernel() {
+    var R = _rustKernel || (G && G.SMD_RESEARCH_STATS_RUST) || null;
+    return (R && R.ready && R.ready()) ? R : null;
+  }
+
   function cox(rows, opts) {
     try {
       var ties, maxIter, eps, confLevel, zcrit, j, prep, columns, p, subjects, nSub, nEvents, badTE, missCov;
@@ -3395,75 +3532,16 @@
         return coxFail({ ok: false, n: nSub, nEvents: 0, nExcluded: badTE + missCov, warnings: warnings });
       }
       if (nEvents < 10 * p) warnings.push(MSG_TOO_FEW);
-      beta = zerosVec(p);
-      fit0 = coxPartial(subjects, beta, ties, true);
-      if (!fit0) {
+      var rk = opts.engine === "js" ? null : rustKernel(), nf = null;
+      if (rk) { try { nf = rk.coxFit(subjects, p, ties === "breslow", maxIter, eps); } catch (eRust) { nf = null; } }
+      _lastCoxEngine = nf ? "rust" : "js";
+      if (!nf) nf = coxNewtonJs(subjects, p, ties, maxIter, eps);
+      if (!nf.started) {
         warnings.push(MSG_NOT_SETTLED);
         return coxFail({ n: nSub, nEvents: nEvents, nExcluded: badTE + missCov, warnings: warnings });
       }
-      ll0 = fit0.ll;
-      ll = ll0;
-      iterations = 0;
-      converged = false;
-      sep = [];
-      prevAbs = zerosVec(p);
-      grow = zerosVec(p);
-      for (j = 0; j < p; j++) sep.push(false);
-      sepFlag = false;
-      parts = fit0;
-      for (iter = 0; iter < maxIter; iter++) {
-        if (iter > 0) {
-          parts = coxPartial(subjects, beta, ties, true);
-          if (!parts) break;
-          ll = parts.ll;
-        }
-        step = solveLinear(parts.info, parts.score);
-        if (!step) {
-          for (j = 0; j < p; j++) if (Math.abs(beta[j]) > 15) { sep[j] = true; sepFlag = true; }
-          break;
-        }
-        scale = 1;
-        trialFit = null;
-        for (h = 0; h <= 10; h++) {
-          trial = [];
-          for (j = 0; j < p; j++) trial.push(beta[j] + scale * step[j]);
-          trialFit = coxPartial(subjects, trial, ties, false);
-          if (trialFit && isFinite(trialFit.ll) && trialFit.ll >= ll - eps * Math.max(1, Math.abs(ll))) break;
-          trialFit = null;
-          scale *= 0.5;
-        }
-        if (!trialFit) break;
-        oldLL = ll;
-        beta = trial;
-        ll = trialFit.ll;
-        iterations += 1;
-        dll = Math.abs(ll - oldLL);
-        for (j = 0; j < p; j++) {
-          absb = Math.abs(beta[j]);
-          if (!isFinite(absb)) { sep[j] = true; sepFlag = true; }
-          else {
-            if (dll < 1e-6 && absb > prevAbs[j] + 1e-12) grow[j] += 1;
-            else grow[j] = 0;
-            prevAbs[j] = absb;
-            if (absb > 15 || grow[j] >= 3) { sep[j] = true; sepFlag = true; }
-          }
-        }
-        if (sepFlag) break;
-        if (dll <= eps * Math.max(1, Math.abs(ll))) { converged = true; break; }
-      }
-      if (sepFlag) converged = false;
-      finalFit = coxPartial(subjects, beta, ties, true);
-      variances = [];
-      for (j = 0; j < p; j++) variances.push(null);
-      if (finalFit) {
-        ll = finalFit.ll;
-        for (j = 0; j < p; j++) {
-          unit = zerosVec(p);
-          unit[j] = 1;
-          col = solveLinear(finalFit.info, unit);
-          if (col && isFinite(col[j]) && col[j] > 1e-16) variances[j] = col[j];
-        }
-      }
+      beta = nf.beta; ll0 = nf.ll0; ll = nf.ll; iterations = nf.iterations; converged = nf.converged;
+      sepFlag = nf.sepFlag; sep = nf.sep; variances = nf.variances;
       if (!converged && !sepFlag) warnings.push(MSG_NOT_SETTLED);
       if (sepFlag) warnings.push(MSG_SEPARATION);
       coefficients = [];
@@ -4616,7 +4694,10 @@
     roc: roc,
     aucBand: aucBand,
     defaultPositiveLevel: function (levels) { return eventLevel(sortLevels(levels || [])); },
-    _rank: { mannWhitney: mannWhitney, wilcoxonSigned: wilcoxonSigned } /* exposed for the R parity tests */
+    _rank: { mannWhitney: mannWhitney, wilcoxonSigned: wilcoxonSigned }, /* exposed for the R parity tests */
+    /* Rust Cox kernel (research-stats-rust.js): tests inject one in Node; the app picks up window/self.SMD_RESEARCH_STATS_RUST. */
+    _useRust: function (R) { _rustKernel = R || null; },
+    _coxEngine: function () { return _lastCoxEngine; }
   };
 
   if (typeof module !== "undefined" && module.exports) { module.exports = STATS; }

@@ -1,0 +1,104 @@
+{
+ "id": "pityriasis-versicolor",
+ "title": "Pityriasis versicolor",
+ "subject": "rheumatology-dermatology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Pityriasis versicolor",
+  "Tinea versicolor",
+  "Malassezia infection",
+  "Sun fungus",
+  "Senhua"
+ ],
+ "summary": "Treat localised disease with topical ketoconazole 2% shampoo/cream or selenium sulphide 2.5% wash for 1 to 2 weeks, reserve short-course oral itraconazole or fluconazole for extensive/recurrent disease (never oral terbinafine), and warn patients that pigment recovery takes 2 to 6 months.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Well-demarcated hypopigmented, hyperpigmented, or fawn-coloured macules and patches with fine branny scale on upper chest, back, neck, and proximal arms.",
+    "Common in young adults in hot, humid Indian climates due to overgrowth of commensal Malassezia yeasts (non-contagious).",
+    "Mildly pruritic or asymptomatic; fine scale becomes more visible on gentle scratching (besnier/coup d'ongle sign).",
+    "Differentiate from vitiligo (depigmented, no scale), pityriasis alba (ill-defined face patches in children), and indeterminate leprosy (check sensation!)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Test light touch and pinprick sensation over hypopigmented patches in Indian practice, ALWAYS rule out Hansen's disease (leprosy) before labelling hypopigmented patches as fungal.",
+    "Assess extent (localised vs widespread/refractory) to decide topical vs oral therapy.",
+    "Counsel upfront that skin colour takes 2 to 6 months to normalise even after the yeast is completely eradicated."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Usually clinical; KOH 10% skin scraping confirms 'spaghetti and meatballs' (short hyphae and yeast spores).",
+    "Wood's lamp shows yellowish-green fluorescence in some cases."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line (localised/mild): Topical antifungal wash (ketoconazole 2% shampoo or selenium sulphide 2.5% lotion) applied to entire affected trunk/neck, left on 5 to 10 minutes before rinsing, for 5 to 7 days (or ketoconazole/clotrimazole/terbinafine cream BID x 2 weeks).",
+    "Second-line (extensive, refractory, or frequent recurrence): Oral itraconazole or oral fluconazole (note: oral terbinafine is INEFFECTIVE against Malassezia).",
+    "Prophylaxis for frequent tropical recurrence: Ketoconazole 2% shampoo wash once weekly or monthly during summer/monsoon."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Sensory loss, nerve thickening, or trophic changes (refer immediately for leprosy/dermatology evaluation).",
+    "Atypical presentation failing topical and oral therapy (dermatology review to exclude vitiligo, mycosis fungoides, or pityriasis rosea)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing oral terbinafine for pityriasis versicolor, it is ineffective against Malassezia (only topical terbinafine works).",
+    "Missing hypopigmented tuberculoid/indeterminate leprosy by failing to check cutaneous sensation.",
+    "Re-treating repeatedly with oral azoles because hypopigmentation has not yet faded after 2 weeks."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Topical 1st-line",
+   "dose": "Ketoconazole 2% shampoo applied to wet affected skin (lather 5 to 10 min, then rinse) OD x 5 days (or 2x/wk x 2 to 4 wk); OR Selenium sulphide 2.5% lotion OD x 7 days (leave 10 min, rinse); OR Ketoconazole 2% cream / Clotrimazole 1% cream BID x 2 weeks."
+  },
+  {
+   "name": "Oral 2nd-line (extensive/recurrent, adults)",
+   "dose": "Itraconazole 200 mg PO OD x 5 to 7 days (with food) OR Fluconazole 300 mg PO once weekly x 2 weeks (or 400 mg single dose)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Topical ketoconazole 2% shampoo/cream or clotrimazole 1% cream (same as adult); oral fluconazole 6 mg/kg/wk x 2 wk only if extensive/refractory."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Topicals need no adjustment; halve fluconazole if CrCl <50 mL/min; itraconazole capsules need no renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Use topical clotrimazole or ketoconazole cream/shampoo ONLY; avoid oral azoles (fluconazole/itraconazole) and selenium sulphide in pregnancy."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Danish Society of Dermatology",
+   "title": "Evidence-based Danish guidelines for the treatment of Malassezia-related skin diseases",
+   "year": 2015,
+   "url": "https://doi.org/10.2340/00015555-1825"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

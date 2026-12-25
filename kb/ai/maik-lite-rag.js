@@ -285,13 +285,15 @@
           if (t < w) lo = mid + 1; else hi = mid - 1;
         }
         return undefined;
-      }
+      },
+      _terms: terms, _starts: starts, _termAt: termAt   // lets maik-kb-sources.js unifyBookStats enumerate terms
     };
   }
 
-  function Book(rows, idx) {
+  function Book(rows, idx, opts) {
     this.rows = rows;
     this.k1 = 1.5; this.b = 0.75;
+    this.minChunk = (opts && opts.minChunk != null) ? opts.minChunk : MIN_CHUNK;
     var rawHead = rows.map(function (r) { return (r.headings || []).join(" > "); });
     this.topic = inheritTopics(rawHead);
     this.head = this.topic.map(function (t, i) { return (t && t !== rawHead[i]) ? (t + " > " + rawHead[i]) : rawHead[i]; });
@@ -426,7 +428,7 @@
     var out = [];
     for (idx = 0; idx < n; idx++) {
       var s = score[idx];
-      if (s <= 0 || this.rows[idx].text.length < MIN_CHUNK) continue;
+      if (s <= 0 || this.rows[idx].text.length < this.minChunk) continue;
       var cover = coverArr[idx] / totalIdf;
       s *= (0.4 + 0.6 * cover);
       if (must && !mustHit[idx] && !topicHit[idx]) s *= 0.35;

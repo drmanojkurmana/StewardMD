@@ -346,3 +346,44 @@ Unchanged and still in force - these are product safeguards, not the review gate
 
 Future sessions: do NOT re-raise the R1 gate as outstanding. It is closed. If the DKA or
 paediatric CLINICAL CONTENT is materially changed, that is a new review, not this one.
+
+## 2026-12-21 - Gate + fast lane (ADA 2027 checked, owner-approved preview merged)
+- Gate cards shorter/stacked, repeated explanation deleted, no Back (X only), plain words
+  ("meal insulin (prandial)").
+- New dx types: `gdm` Pregnancy/GDM (usual band, sets existing `ctx.pregnancy` + target
+  tightening to 100 mg/dL overridable, NO new dose factor; ADA 2027 Sec 15 rec 15.8 targets
+  fasting <95, 1-h <140 or 2-h <120 verified unchanged) and `unsure` Type unsure/already on
+  insulin (general usual scale, no type warnings, dashboard chip stays prominent).
+- Skip is SESSION-ONLY now (was persist-forever): text "general scale only, no
+  type-specific warnings, asked again next time"; legacy persisted `SET.dxSkipped` purged
+  on open, gate re-asks each open until a type is set.
+- Secondary names malnutrition-related diabetes (ADA 2027 Sec 2 rec 2.26); conservative
+  secondary handling, no invented factor.
+- Dashboard fast lane above Ask/search/questions: Correction now / Start (by type:
+  t1/secondary/gdm -> basal-bolus, steroid -> steroid cover, stress -> correction scale,
+  else basalT2) / Titrate basal / Last used from dose log. ADA 2027 notes: hospital CGM
+  confirm with point-of-care glucose (Sec 16 rec 16.6); T2 GLP-1 before insulin if no
+  crisis/catabolism + reassess/reduce insulin on starting it (Sec 9 rec 9.22); weekly basal
+  icodec/efsitora T2 only, per week never daily (caution note only, no weekly calculator).
+- Basal start verified vs ADA 2027 Sec 9 (0.1-0.2 u/kg/day, titrate fasting): unchanged.
+  No dosing-math change. Tokens: insulin.css ins15-fr1-ipad1-ns1-gatefl1, engine
+  ins18-gatefl1, insulin.js ins19-gatefl1, sw CACHE -insgatefl1. 259 insulin tests pass.
+
+## 2026-12-21 - 10/10 v2 (owner-approved preview merged, ADA 2027)
+- Double tabs removed: one-line AI note + single searchable Change calculator sheet, all
+  modes grouped by 5 clinical tasks, <=2 taps. Plain words with terms in brackets
+  (ISF/ICR/IOB/basal/bolus/TDD). Dashboard first screen patient+type+fast lane+search+
+  top 4 questions; Ask/library/conversion/recent under More tools, nothing removed.
+  Glucose autofocus + numeric keypad.
+- Weekly basal insulin, 23rd calculator, hard type 2 gate in engine (blocked T1/GDM/
+  steroid/stress/secondary/unsure/unset; pregnancy context also blocks). Icodec + efsitora
+  per ADA 2027 Sec 9 + FDA labels (Awiqli rev 10/2026, Onswik rev 09/2026), cited in UI.
+  India: icodec CDSCO-approved adults, prescriber restriction; efsitora India approval
+  NOT verified (CDSCO search found none) - stated in UI, never claimed.
+- Ask MaiK routes weekly sentences (icodec/Awiqli/efsitora/Onswik/once weekly) to weekly
+  mode, slots only never a dose; type is never inferred from a weekly mention, so unstated
+  type stays engine-blocked; switch without daily dose asks, never defaults.
+- Weekly log unit is units/week, shown u/week in history/recent/CSV; excluded from daily
+  total and insulin-on-board (test-asserted).
+- Tokens: css/engine/ask/insulin.js +ins10v2, sw CACHE -ins10v2. 276 insulin tests pass.
+  Phone check still owed: Change sheet, autofocus/keypad, weekly confirm/log, skip re-ask.

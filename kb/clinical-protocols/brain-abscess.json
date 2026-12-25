@@ -1,0 +1,119 @@
+{
+ "id": "brain-abscess",
+ "title": "Brain abscess",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Brain abscess",
+  "Cerebral abscess",
+  "Intracranial abscess",
+  "Pyogenic brain abscess"
+ ],
+ "summary": "NEVER perform a lumbar puncture (high risk of fatal brain herniation); confirm with contrast MRI brain, consult neurosurgery immediately for stereotactic aspiration (abscess >=2.5 cm), and start broad-spectrum IV ceftriaxone plus metronidazole (plus vancomycin if post-surgical/trauma/MRSA risk).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classic triad (present in <20%): headache (most common, progressive), fever (~50%), and focal neurological deficit (hemiparesis, aphasia, visual field cut) or new-onset seizures.",
+    "Signs of raised ICP: vomiting, papilloedema, drowsiness, CN VI palsy.",
+    "Contiguous sources (40 to 50%): CSOM/mastoiditis (temporal lobe/cerebellum), sinusitis (frontal lobe), dental infection; Haematogenous (25 to 35%): cyanotic congenital heart disease, infective endocarditis, lung abscess, HIV/immunocompromised (Toxoplasma, Nocardia, Aspergillus, TB)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "DO NOT perform a lumbar puncture, LP has low diagnostic yield and high risk of fatal transtentorial/tonsillar herniation!",
+    "Stabilise ABCs, elevate head of bed 30°, treat active seizures with IV benzodiazepines + levetiracetam, and manage acute herniation with IV mannitol or 3% hypertonic saline.",
+    "Order urgent contrast MRI brain (DWI shows bright central restricted diffusion, distinguishes abscess from necrotic tumour) or CECT head.",
+    "Consult neurosurgery immediately for stereotactic aspiration/drainage; if stable and aspiration is imminent (<24 h), briefly hold antibiotics until pus is aspirated, EXCEPT in sepsis, deteriorating GCS, or impending intraventricular rupture (give IV antibiotics immediately)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Contrast MRI brain with DWI/ADC (gold standard: smooth ring-enhancing lesion with restricted diffusion on DWI and surrounding vasogenic oedema).",
+    "Aspirated pus for Gram stain, aerobic/anaerobic/AFB/fungal cultures, Xpert MTB/RIF, and 16S rRNA PCR.",
+    "Two sets of blood cultures, HIV test (mandatory!), CBC, CRP, RFT, LFT, chest X-ray, dental/ENT exam, and echocardiogram (if haematogenous/cyanotic CHD)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Neurosurgical stereotactic aspiration/drainage for abscesses >=2.5 cm, mass effect, or diagnostic certainty (reduces ICP and yields exact pathogen).",
+    "Empiric IV antibiotics (6 to 8 weeks total): Community/ENT/dental source -> Ceftriaxone (or Cefotaxime) + Metronidazole (add Vancomycin if post-neurosurgery, head trauma, endocarditis, or MRSA suspected; substitute Cefepime/Meropenem for Ceftriaxone if neurosurgical/Pseudomonas/immunocompromised).",
+    "Corticosteroids (dexamethasone) ONLY for significant symptomatic mass effect/vasogenic oedema with risk of herniation, taper rapidly once oedema improves (avoid routine steroids as they blunt capsule formation and antibiotic penetration).",
+    "Treat the primary source (ENT mastoidectomy/sinus drainage, dental extraction)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL suspected or confirmed brain abscesses require immediate hospital admission with neurosurgery and infectious disease co-management.",
+    "Immediate ICU and emergent theatre for GCS drop, pupillary asymmetry, intraventricular rupture (ventriculitis), or posterior fossa/cerebellar abscess (rapid brainstem compression)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Performing a lumbar puncture in a patient with fever, headache, and focal deficit before neuroimaging (risk of fatal herniation).",
+    "Using oral antibiotics prematurely before adequate IV course and radiological shrinkage on repeat MRI.",
+    "Forgetting to check HIV status (multiple ring-enhancing lesions in HIV+ patients are often cerebral toxoplasmosis)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Empiric community / ENT / dental (adult, 6 to 8 weeks)",
+   "dose": "Ceftriaxone 2 g IV q12h + Metronidazole 500 mg IV q8h (add Vancomycin 15 to 20 mg/kg IV q8 to 12h if MRSA/endocarditis/trauma/neurosurgery)."
+  },
+  {
+   "name": "Post-neurosurgery / Pseudomonas / immunocompromised (adult)",
+   "dose": "Meropenem 2 g IV q8h (or Cefepime 2 g IV q8h + Metronidazole 500 mg IV q8h) + Vancomycin 15 to 20 mg/kg IV q8 to 12h (add TMP-SMX if Nocardia or Voriconazole if Aspergillus suspected)."
+  },
+  {
+   "name": "Mass effect/oedema ONLY",
+   "dose": "Dexamethasone 10 mg IV load, then 4 mg IV q6h (taper promptly as symptoms resolve)."
+  },
+  {
+   "name": "Seizure treatment (if seizures occur)",
+   "dose": "Levetiracetam 500 to 1,000 mg IV/PO BID."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Ceftriaxone 50 mg/kg IV q12h (max 2 g q12h; contraindicated if preterm <=41 wk PMA, neonate <=28 d with hyperbilirubinaemia, jaundice, hypoalbuminaemia or acidosis, or needing/expected IV calcium; use cefotaxime; hold IV calcium 48 h after ceftriaxone in neonates) + Metronidazole 10 mg/kg IV q8h (max 500 mg/dose) (+ Vancomycin 15 mg/kg IV q6h if MRSA/post-op/CHD). (FDA Ceftriaxone label; UK SmPC)"
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Ceftriaxone needs no renal adjustment; adjust vancomycin by levels/CrCl and meropenem/cefepime if CrCl <50 mL/min."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Ceftriaxone + metronidazole (and vancomycin if indicated) are safe and lifesaving."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ESCMID",
+   "title": "European society of Clinical Microbiology and Infectious Diseases guidelines on diagnosis and treatment of brain abscess in children and adults",
+   "year": 2024,
+   "url": "https://doi.org/10.1016/j.cmi.2023.08.016"
+  },
+  {
+   "org": "McGraw Hill",
+   "title": "Harrison's Principles of Internal Medicine, 21st edition",
+   "year": 2022,
+   "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3095"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

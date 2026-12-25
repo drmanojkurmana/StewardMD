@@ -52,7 +52,7 @@
     ].join("\n");
   }
 
-  /* ---------------- custom prompt: PrepNucleus asks, ChatGPT or Gemini writes ---------------- */
+  /* ---------------- custom prompt: PrepNucleus asks, ChatGPT, Gemini or Claude writes ---------------- */
   var EXAMS = [["neet-pg", "NEET-PG"], ["ini-cet", "INI-CET"], ["fmge", "FMGE"], ["neet-ss", "NEET-SS"], ["ini-ss", "INI-SS"], ["usmle-step1", "USMLE Step 1"], ["usmle-step2-ck", "USMLE Step 2 CK"]];
   var DIFFS = [["mix", "Exam mix"], ["easy", "Easy"], ["moderate", "Moderate"], ["hard", "Hard"]];
   var COUNTS = [10, 20, 30, 40];
@@ -67,7 +67,7 @@
   };
   function examLabel(id) { for (var i = 0; i < EXAMS.length; i++) if (EXAMS[i][0] === id) return EXAMS[i][1]; return "NEET-PG"; }
   function diffLine(id) { return id === "easy" ? "All easy (direct recall of a core fact)." : id === "moderate" ? "All moderate (one reasoning step)." : id === "hard" ? "All hard (two-step reasoning, close distractors)." : "Mix: about 30% easy, 50% moderate, 20% hard."; }
-  /* promptFor({ exam, subject, topic, n, diff }) -> the text a doctor pastes into ChatGPT or Gemini. */
+  /* promptFor({ exam, subject, topic, n, diff }) -> the text a doctor pastes into ChatGPT, Gemini or Claude. */
   function promptFor(o) {
     o = o || {};
     var exam = EXAMS.some(function (x) { return x[0] === o.exam; }) ? o.exam : "neet-pg", n = Math.max(1, Math.min(40, parseInt(o.n, 10) || 10));
@@ -183,7 +183,7 @@
     if (items.length > MAX_Q) { problems.push("Only the first " + MAX_Q + " questions are used."); items = items.slice(0, MAX_Q); }
     var notes = [];
     if (filler) notes.push(filler + " generic wrong-option line" + (filler === 1 ? " was" : "s were") + " ignored (they said nothing about the option).");
-    if (gapQ) notes.push(gapQ + " question" + (gapQ === 1 ? " has" : "s have") + " no reason for some wrong options. Use Copy the prompt so ChatGPT or Gemini writes one for every wrong option.");
+    if (gapQ) notes.push(gapQ + " question" + (gapQ === 1 ? " has" : "s have") + " no reason for some wrong options. Use Copy the prompt so ChatGPT, Gemini or Claude writes one for every wrong option.");
     return { title: clean(title, 120), items: items, problems: problems, notes: notes, noTopic: !!items.length && noNotes === items.length };
   }
 
@@ -337,17 +337,19 @@
   function shareText(text, what) {
     var P = capShare(), p = null;
     try { p = P ? P.share({ text: text, dialogTitle: what }) : G.navigator.share ? G.navigator.share({ text: text }) : null; } catch (e) { p = null; }
+    if (p) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} }
     if (p && p.then) p.then(null, function () {});
     return !!p;
   }
   // @capacitor/clipboard (native, from the next store build): copy and paste with no WebView rules at all.
   function capClip() { var C = G.Capacitor; return C && C.Plugins && C.Plugins.Clipboard && C.Plugins.Clipboard.write ? C.Plugins.Clipboard : null; }
   function copy(host, text, what) {
+    var okHap = function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} };
     var N = capClip();
-    if (N) return N.write({ string: text }).then(function () { host.toast(what + " copied."); }, function () { if (execCopy(text)) host.toast(what + " copied."); else shareText(text, what); });
-    if (execCopy(text)) return host.toast(what + " copied.");
+    if (N) return N.write({ string: text }).then(function () { okHap(); host.toast(what + " copied."); }, function () { if (execCopy(text)) { okHap(); host.toast(what + " copied."); } else shareText(text, what); });
+    if (execCopy(text)) { okHap(); return host.toast(what + " copied."); }
     function share() { if (!shareText(text, what)) host.toast("Copy is blocked on this phone. Use Open ChatGPT."); }
-    try { if (G.navigator.clipboard && G.navigator.clipboard.writeText) return G.navigator.clipboard.writeText(text).then(function () { host.toast(what + " copied."); }, share); } catch (e) {}
+    try { if (G.navigator.clipboard && G.navigator.clipboard.writeText) return G.navigator.clipboard.writeText(text).then(function () { okHap(); host.toast(what + " copied."); }, share); } catch (e) {}
     share();
   }
   function subjectNames(host) {
@@ -371,7 +373,7 @@
     }
     var subs = subjectNames(host);
     host.paint(host.bar("Import MCQs", owner ? "Owner: goes to Author review" : "Private module, yours on every phone", "back") + '<div class="pn-body" id="imView">' +
-      '<p class="pn-mut">No MaiK Tokens. PrepNucleus writes the prompt, ChatGPT or Gemini writes the questions and explanations, and you bring the reply back here.</p>' +
+      '<p class="pn-mut">No MaiK Tokens. PrepNucleus writes the prompt, an AI chat (ChatGPT, Gemini or Claude) writes the questions and explanations, and you bring the reply back here.</p>' +
       '<h2 class="pn-sec">1. Make a prompt</h2>' +
       seg("Exam", "imEL", EXAMS.map(function (x) { return chip("g-imp-exam", x[0], x[1], g.exam === x[0]); }).join("")) +
       '<label class="pc-lbl" for="imSub">Subject</label><input id="imSub" name="subject" class="pc-in" maxlength="80" autocomplete="off" list="imSubList" placeholder="For example Medical Oncology" value="' + esc(g.subject) + '">' +
@@ -380,16 +382,16 @@
       seg("How many questions", "imNL", COUNTS.map(function (n) { return chip("g-imp-n", n, String(n), g.n === n); }).join("")) +
       seg("Difficulty", "imDL", DIFFS.map(function (d) { return chip("g-imp-diff", d[0], d[1], g.diff === d[0]); }).join("")) +
       '<button type="button" class="pn-btn pri" data-act="g-imp-copyg">Copy the prompt</button>' +
-      '<div class="pn-wrap"><button type="button" class="pn-btn" data-act="g-imp-chatgpt">Open ChatGPT</button><button type="button" class="pn-btn" data-act="g-imp-gemini">Open Gemini</button>' +
+      '<div class="pn-wrap"><button type="button" class="pn-btn" data-act="g-imp-chatgpt">Open ChatGPT</button><button type="button" class="pn-btn" data-act="g-imp-gemini">Open Gemini</button><button type="button" class="pn-btn" data-act="g-imp-claude">Open Claude</button>' +
       (canShare() ? '<button type="button" class="pn-btn" data-act="g-imp-share">Share</button>' : "") + "</div>" +
-      '<p class="pn-mut pn-small">Paste the prompt into ChatGPT or Gemini and send. It answers with one code block: tap its copy button, come back here and paste. A downloadable .json file works too.</p>' +
+      '<p class="pn-mut pn-small">Paste the prompt into ChatGPT, Gemini or Claude and send. It answers with one code block: tap its copy button, come back here and paste. A downloadable .json file works too.</p>' +
       '<h2 class="pn-sec">2. Bring the reply back</h2>' +
       '<label class="pc-lbl" for="imText">Paste the reply</label><textarea id="imText" name="json" class="pc-in pc-ta" rows="5" placeholder="{ &quot;format&quot;: &quot;' + FORMAT + '&quot; ... }">' + esc(is.text) + "</textarea>" +
       '<div class="pn-wrap"><button type="button" class="pn-btn pri" data-act="g-imp-paste"' + (is.busy ? " disabled" : "") + ">Paste the reply</button>" +
       '<button type="button" class="pn-btn" data-act="g-imp-read"' + (is.busy ? " disabled" : "") + ">Read what is in the box</button></div>" +
-      '<button type="button" class="pc-drop" data-act="g-imp-pick"' + (is.busy ? " disabled" : "") + '><span class="pn-ic sm" style="--h:174" aria-hidden="true">' + host.ico("dl") + "</span><span><b>" + (is.src ? esc(is.src) : "Or choose a file") + "</b><small>The .json or .txt file ChatGPT or Gemini gave you, or a PDF in the INI-SS recall layout</small></span></button>" +
+      '<button type="button" class="pc-drop" data-act="g-imp-pick"' + (is.busy ? " disabled" : "") + '><span class="pn-ic sm" style="--h:174" aria-hidden="true">' + host.ico("dl") + "</span><span><b>" + (is.src ? esc(is.src) : "Or choose a file") + "</b><small>The .json or .txt file ChatGPT, Gemini or Claude gave you, or a PDF in the INI-SS recall layout</small></span></button>" +
       '<input type="file" id="imFile" accept="application/pdf,.pdf,application/json,.json,.txt,text/plain" hidden aria-hidden="true" tabindex="-1">' +
-      '<p class="pn-mut pn-small">Already have the questions in a PDF? <button type="button" class="pn-link" data-act="g-imp-copyp">Copy the convert prompt</button> and give it to ChatGPT or Gemini with the PDF.</p>' +
+      '<p class="pn-mut pn-small">Already have the questions in a PDF? <button type="button" class="pn-link" data-act="g-imp-copyp">Copy the convert prompt</button> and give it to ChatGPT, Gemini or Claude with the PDF.</p>' +
       (is.busy ? '<section class="pn-panel pc-readp" role="status" aria-live="polite"><span class="pc-spin" aria-hidden="true"></span><p class="pn-load">' + esc(is.busy) + "</p></section>" : "") +
       (is.err ? '<p class="pn-err" role="alert" id="imErr" tabindex="-1">' + esc(is.err) + "</p>" : "") + sum +
       (p && p.items.length && !owner ? '<label class="pc-lbl" for="imTitle">Module name</label><input id="imTitle" name="title" class="pc-in" maxlength="120" autocomplete="off" value="' + esc(is.title || p.title) + '">' +
@@ -463,7 +465,7 @@
       }
       function done() {
         if (!looksLikePdf(lines)) {
-          return fail(host, "This PDF is not laid out like the recall documents (MCQ 1:, Question Stem, Options, Correct Answer). Copy the prompt, give the PDF to ChatGPT or Gemini, and paste the JSON it returns.");
+          return fail(host, "This PDF is not laid out like the recall documents (MCQ 1:, Question Stem, Options, Correct Answer). Copy the prompt, give the PDF to ChatGPT, Gemini or Claude, and paste the JSON it returns.");
         }
         setParsed(host, parsePdfLines(lines, file.name.replace(/\.pdf$/i, "")), file.name);
       }
@@ -509,7 +511,7 @@
     if (!clean(is.gen.topic) && !clean(is.gen.subject)) { host.toast("Type a subject or a topic first."); return null; }
     return promptFor(is.gen);
   }
-  /* Fix the answer key on your own copy (owner 2026-12-07): ChatGPT and Gemini get keys wrong. Shown under the
+  /* Fix the answer key on your own copy (owner 2026-12-07): ChatGPT, Gemini and Claude get keys wrong. Shown under the
      explanation of a question from your own deck (prep.js runner); the change is saved on this phone and syncs with
      the deck backup. keyIt is the question on screen (set on every paint). */
   var keyIt = null, keyOpen = "";
@@ -538,7 +540,7 @@
      bubble), else the box gets focus. Whatever arrives, by button or by a paste into the box, becomes the module at once. */
   function takeReply(host, t) {
     t = String(t || "");
-    if (!t.trim()) return host.toast("The clipboard is empty. Copy the reply in ChatGPT or Gemini first.");
+    if (!t.trim()) return host.toast("The clipboard is empty. Copy the reply in ChatGPT, Gemini or Claude first.");
     var ta = host.root() && host.root().querySelector("#imText");
     if (ta) ta.value = t;
     is.text = t; readJson(host);
@@ -568,6 +570,7 @@
     if (a === "g-imp-copyg") { var t0 = readGen(host); return t0 && copy(host, t0, "Prompt"); }
     if (a === "g-imp-chatgpt") { var t1 = readGen(host); if (!t1) return; copy(host, t1, "Prompt"); return openOut(host, "https://chatgpt.com/?q=" + encodeURIComponent(t1)); }
     if (a === "g-imp-gemini") { var t2 = readGen(host); if (!t2) return; copy(host, t2, "Prompt"); return openOut(host, "https://gemini.google.com/app"); }
+    if (a === "g-imp-claude") { var t3 = readGen(host); if (!t3) return; copy(host, t3, "Prompt"); return openOut(host, "https://claude.ai/new"); }
     if (a === "g-imp-share") { var t3 = readGen(host); if (!t3) return; return shareText(t3, "Prompt") || copy(host, t3, "Prompt"); }
     if (a === "g-imp-copyp") return copy(host, prompt(), "Prompt");
     if (a === "g-imp-read") return readJson(host);

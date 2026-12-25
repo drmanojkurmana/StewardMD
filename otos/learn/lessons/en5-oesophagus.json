@@ -1,0 +1,257 @@
+{
+  "id": "en5-oesophagus",
+  "unit": "en5",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "ESGE 2016 and ESPGHAN 2021 button battery removal timing (emergency endoscopy ideally within 2 hours, latest 6 hours for complete obstruction/sharp object/battery in adults)",
+      "WSES 2019 corrosive injury: early endoscopy within 12 to 24 hours (Zargar grading 0 to 4), avoid blind NG tube and neutralising agents, avoid delayed endoscopy during tissue sloughing phase",
+      "ACG 2020 achalasia: exclude pseudoachalasia with endoscopy, confirm with high-resolution manometry; pneumatic dilatation, Heller myotomy or POEM",
+      "Plummer-Vinson syndrome (Paterson-Brown-Kelly): iron deficiency anaemia, postcricoid web, squamous cell carcinoma risk commonly cited ~3 to 16%"
+    ]
+  },
+  "competencies": [
+    "EN4.45"
+  ],
+  "title": {
+    "en": "Oesophageal disease for ENT",
+    "hi": "ENT के लिए ग्रासनली रोग (oesophageal disease)"
+  },
+  "idea": {
+    "en": "ENT meets the oesophagus in emergencies (stuck foreign body, button battery, corrosive burn, perforation) and classic structural or motility lesions (pharyngeal pouch, Plummer-Vinson web, achalasia, reflux stricture and carcinoma). Never pass an instrument blindly into a suspected pouch or perforated gullet.",
+    "hi": "ENT में ग्रासनली की आपात स्थितियाँ (अटका विदेशी पदार्थ, बटन बैटरी, संक्षारक जलन, छेद) और मुख्य बीमारियाँ (फ़ैरिंजियल पाउच, प्लमर-विंसन वेब, अकेलेज़िया, रिफ़्लक्स स्ट्रिक्चर व कैंसर) आती हैं। संदिग्ध पाउच या छेद में कभी बिना देखे उपकरण न डालें।"
+  },
+  "see": {
+    "img": "learn/media/en5-oesophagus.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Lateral neck barium swallow. A round pouch lies behind the oesophagus and in front of the spine, with a flat barium level and air above it. A short neck joins the top of the pouch to the back wall of the lower pharynx. The barium-filled oesophagus runs down in front of the pouch.",
+      "hi": "गर्दन का पार्श्व बेरियम स्वॉलो। ग्रासनली के पीछे और रीढ़ के आगे एक गोल थैली है, जिसमें बेरियम का सपाट स्तर और ऊपर हवा है। छोटी गर्दन थैली के ऊपरी भाग को निचली ग्रसनी की पिछली दीवार से जोड़ती है। बेरियम भरी ग्रासनली थैली के आगे से नीचे जाती है।"
+    },
+    "caption": {
+      "en": "Barium swallow showing a Zenker diverticulum: a posterior sac at Killian dehiscence trapping contrast and food behind the true oesophageal lumen.",
+      "hi": "ज़ेंकर डाइवर्टिकुलम का बेरियम स्वॉलो: किलियन डीहिसेंस पर पिछली थैली, जो असली ग्रासनली के पीछे खाना और कॉन्ट्रास्ट जमा रखती है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.53,
+        "y": 0.375,
+        "label": {
+          "en": "Killian dehiscence",
+          "hi": "किलियन डीहिसेंस (Killian dehiscence)"
+        },
+        "note": {
+          "en": "Weak triangular gap on the posterior pharyngeal wall between the oblique thyropharyngeus and horizontal cricopharyngeus muscles.",
+          "hi": "पिछली ग्रसनी दीवार पर थायरॉफ़ैरिंजियस और क्रिकोफ़ैरिंजियस मांसपेशियों के बीच का कमज़ोर त्रिकोणीय स्थान।"
+        }
+      },
+      {
+        "x": 0.655,
+        "y": 0.43,
+        "label": {
+          "en": "Pouch sac",
+          "hi": "पाउच थैली (pouch sac)"
+        },
+        "note": {
+          "en": "A false pulsion diverticulum made of mucosa and submucosa only, protruding backwards between the pharynx and cervical spine.",
+          "hi": "झूठा पल्शन डाइवर्टिकुलम, जिसमें केवल म्यूकोसा और सबम्यूकोसा होती है और यह ग्रसनी व रीढ़ की हड्डी के बीच पीछे फैलता है।"
+        }
+      },
+      {
+        "x": 0.6,
+        "y": 0.6,
+        "label": {
+          "en": "Retained contrast pool",
+          "hi": "जमा हुआ कॉन्ट्रास्ट (fluid level)"
+        },
+        "note": {
+          "en": "Trapped undigested food explains regurgitation hours after eating, foul breath, gurgling neck noise and night aspiration.",
+          "hi": "रुका हुआ बिना पचा खाना घंटों बाद उल्टी, मुँह की बदबू, गर्दन में गुड़गुड़ाहट और रात में एस्पिरेशन कराता है।"
+        }
+      },
+      {
+        "x": 0.505,
+        "y": 0.7,
+        "label": {
+          "en": "True oesophageal lumen",
+          "hi": "असली ग्रासनली नली (true lumen)"
+        },
+        "note": {
+          "en": "Lies anterior to the pouch. Blind tubes or scopes enter the pouch instead and can perforate it; always diagnose with barium swallow first.",
+          "hi": "यह पाउच के आगे होती है। बिना देखे ट्यूब या स्कोप डालने पर वह पाउच में जाकर छेद कर सकता है; इसलिए पहले बेरियम स्वॉलो कराएँ।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Foreign bodies lodge most often at the cricopharyngeus (upper narrowing, about 15 cm from incisors), aortic arch or lower sphincter. Complete obstruction (drooling, cannot swallow saliva), sharp objects and button batteries need emergency endoscopic removal (ideally within 2 hours, latest 6 hours in adults; never blind pushing). On X-ray, look for the double-ring halo that distinguishes a button battery from a coin.",
+        "hi": "विदेशी पदार्थ सबसे ज़्यादा क्रिकोफ़ैरिंजियस (सबसे ऊपरी सँकरापन), एऑर्टिक आर्च या निचले स्फ़िंक्टर पर अटकते हैं। पूरी रुकावट (लार न निगल पाना), तीखी चीज़ और बटन बैटरी में तुरंत एंडोस्कोपी से निकालें (आदर्शतः 2 घंटे के भीतर, वयस्कों में अधिकतम 6 घंटे; कभी अंधेरे में नीचे न धकेलें)। एक्स-रे पर दोहरे छल्ले (double ring) से बटन बैटरी को सिक्के से अलग पहचानें।"
+      },
+      {
+        "en": "A [[en5-zenker-pouch]] is a false pulsion diverticulum herniating posteriorly through Killian dehiscence. It typically affects older adults, causing high dysphagia, neck gurgling, halitosis, regurgitation of undigested food hours after meals and nocturnal coughing. Diagnose with a barium swallow first to avoid perforating the pouch with a blind tube or scope. Treatment divides the cricopharyngeus (endoscopic septotomy/Z-POEM or open myotomy with pouch excision/suspension).",
+        "hi": "[[en5-zenker-pouch]] किलियन डीहिसेंस से पीछे की ओर निकला झूठा पल्शन डाइवर्टिकुलम है। यह ज़्यादातर बुज़ुर्गों में ऊपरी डिस्फ़ेजिया, गर्दन की गुड़गुड़ाहट, मुँह की बदबू, घंटों बाद बिना पचे खाने की उल्टी और रात की खाँसी करता है। बिना देखे स्कोप या ट्यूब से छेद के ख़तरे के कारण पहले बेरियम स्वॉलो कराएँ। इलाज में क्रिकोफ़ैरिंजियस को काटना (myotomy) मुख्य है।"
+      },
+      {
+        "en": "Plummer-Vinson (Paterson-Brown-Kelly) syndrome links chronic iron-deficiency anaemia, postcricoid oesophageal webs and dysphagia with glossitis, angular cheilitis and koilonychia. Correct iron deficiency and dilate persistent webs. Because upper alimentary squamous cancer risk is increased (commonly cited 4 to 16%), maintain cancer surveillance (see also the hypopharynx cancer lesson).",
+        "hi": "प्लमर-विंसन (Paterson-Brown-Kelly) सिंड्रोम में पुरानी आयरन की कमी, पोस्टक्रिकोइड वेब और डिस्फ़ेजिया के साथ जीभ की सूजन, मुँह के कोनों में दरार और चम्मच जैसे नाखून मिलते हैं। आयरन की पूर्ति करें और ज़रूरत पर वेब फैलाएँ। इसमें ऊपरी ग्रासनली व हाइपोफ़ैरिंक्स के स्क्वैमस कैंसर का ख़तरा बढ़ा होता है (लगभग 4 से 16%), इसलिए नियमित निगरानी ज़रूरी है।"
+      },
+      {
+        "en": "Corrosive (caustic) ingestion: strong alkalis cause deep liquefactive necrosis; strong acids cause coagulative necrosis. Protect the airway first, do not induce vomiting and do not give neutralising agents or blind nasogastric tubes. Perform early endoscopy within 12 to 24 hours to grade injury (Zargar 0 to 4: grade 2b deep circumferential ulcer and grade 3 necrosis carry high stricture risk). Delayed stricture forms over weeks.",
+        "hi": "संक्षारक (corrosive) पदार्थ निगलने पर तेज़ क्षार (alkali) गहरा गलाने वाला नुकसान और तेज़ाब (acid) ऊतक जलाने वाला नुकसान करते हैं। पहले वायुमार्ग बचाएँ, उल्टी न कराएँ, उदासीन करने वाले द्रव या बिना देखे नेज़ोगैस्ट्रिक ट्यूब न दें। चोट की गंभीरता (Zargar ग्रेड 0 से 4) देखने के लिए 12 से 24 घंटे के भीतर एंडोस्कोपी कराएँ; ग्रेड 2b और 3 में आगे हफ़्तों में स्ट्रिक्चर बनने का ख़तरा बहुत अधिक है।"
+      },
+      {
+        "en": "Achalasia is failed lower oesophageal sphincter relaxation with absent peristalsis. Both solids and liquids stick from the start, with regurgitation of undigested food and chest discomfort. Barium shows a dilated body tapering to a bird-beak narrowing. Do endoscopy first to exclude pseudoachalasia from a cardia tumour, then confirm with high-resolution manometry. Treatment options are pneumatic dilatation, laparoscopic Heller myotomy or peroral endoscopic myotomy (POEM).",
+        "hi": "अकेलेज़िया में निचला स्फ़िंक्टर नहीं खुलता और पेरिस्टाल्सिस खत्म हो जाता है। शुरुआत से ठोस और तरल दोनों अटकते हैं, बिना पचे खाने की उल्टी और छाती में भारीपन होता है। बेरियम में फैली नली नीचे चोंच जैसी (bird-beak) पतली दिखती है। पहले एंडोस्कोपी से कैंसर (pseudoachalasia) बाहर करें, फिर हाई-रेज़ोल्यूशन मैनोमेट्री से पुष्टि करें। इलाज में न्यूमैटिक डायलेशन, हेलर मायोटोमी या POEM होते हैं।"
+      },
+      {
+        "en": "Chronic gastro-oesophageal reflux causes benign peptic strictures (smooth, lower oesophagus, history of heartburn) and increases Barrett oesophagus risk. Oesophageal carcinoma presents with rapidly progressive solid dysphagia, weight loss and sometimes hoarseness from left recurrent laryngeal nerve involvement; urgent endoscopy with biopsy is mandatory.",
+        "hi": "पुराने एसिड रिफ़्लक्स से निचली ग्रासनली में चिकनी पेप्टिक स्ट्रिक्चर और बैरेट इसोफ़ेगस का ख़तरा बनता है। ग्रासनली का कैंसर तेज़ी से बढ़ती ठोस खाने की रुकावट, वज़न घटने और कभी-कभी बाईं रिकरेंट तंत्रिका दबने से बैठी आवाज़ के साथ दिखता है; इसमें तुरंत बायोप्सी सहित एंडोस्कोपी चाहिए।"
+      },
+      {
+        "en": "Oesophageal perforation (from rigid endoscopy, dilatation, sharp foreign body, corrosive burn or forceful vomiting) is life-threatening. Watch for severe neck or chest pain, fever, tachycardia, dysphagia and subcutaneous emphysema (crackling skin). Keep nil by mouth, give IV fluids and broad-spectrum antibiotics, confirm with CT neck/chest (water-soluble contrast if needed) and involve surgical or cardiothoracic teams at once.",
+        "hi": "ग्रासनली में छेद (एंडोस्कोपी, डायलेशन, तीखे विदेशी पदार्थ, तेज़ाब/क्षार या ज़ोर की उल्टी से) जानलेवा आपात स्थिति है। तेज़ गर्दन या छाती दर्द, बुख़ार, तेज़ नाड़ी और त्वचा के नीचे हवा की चरचराहट (subcutaneous emphysema) पहचानें। मुँह से कुछ न दें, IV तरल और ब्रॉड-स्पेक्ट्रम एंटीबायोटिक शुरू करें, CT से पुष्टि करें और तुरंत सर्जरी टीम को बुलाएँ।"
+      }
+    ],
+    "analogy": {
+      "en": "Picture a single freight chute: a button battery burns straight through the wall, a pouch hangs off the back wall stealing parcels, a web catches boxes at the top, achalasia locks the bottom door, and perforation spills cargo into the building frame (mediastinum).",
+      "hi": "ग्रासनली को एक सामान उतारने वाली नली समझें: बटन बैटरी दीवार जलाकर छेद कर देती है, पाउच पीछे की दीवार में लटकी जेब है, वेब ऊपर सामान अटकाता है, अकेलेज़िया निचला दरवाज़ा बंद रखता है, और छेद होने पर सब कुछ छाती के भीतरी हिस्से (mediastinum) में फैल जाता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "A smooth round coin-like opacity on a child's neck X-ray needs a close look for a double-ring halo: button batteries burn through the gullet within hours.",
+      "hi": "बच्चे के गर्दन के एक्स-रे में गोल सिक्के जैसी छाया पर दोहरा छल्ला (double ring) ज़रूर देखें: बटन बैटरी कुछ ही घंटों में दीवार जला सकती है।"
+    },
+    {
+      "en": "Regurgitation of recognisable food eaten hours earlier, with neck gurgling and halitosis in an older adult, is a Zenker pouch until barium swallow excludes it.",
+      "hi": "बुज़ुर्ग में खाने के घंटों बाद बिना पचे खाने की उल्टी, गर्दन की गुड़गुड़ाहट और मुँह की बदबू बेरियम स्वॉलो से बाहर होने तक ज़ेंकर पाउच है।"
+    },
+    {
+      "en": "Chest pain, fever and crackling air under the neck skin after swallowing trauma or endoscopy mean oesophageal perforation and mediastinitis risk.",
+      "hi": "विदेशी पदार्थ या एंडोस्कोपी के बाद छाती दर्द, बुख़ार और गर्दन की त्वचा में चरचराहट ग्रासनली में छेद (perforation) और मीडियास्टिनाइटिस का संकेत है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Check a paediatric coin X-ray example alongside a button battery X-ray so you recognise the double-ring halo immediately on casualty duty.",
+      "hi": "इमरजेंसी में तुरंत पहचान सकें इसके लिए सिक्के और बटन बैटरी के एक्स-रे साथ रखकर दोहरे छल्ले (double ring) का अंतर अभ्यास करें।"
+    },
+    {
+      "en": "Confirm a barium swallow has been checked before any blind tube insertion in an older patient with regurgitation and high dysphagia.",
+      "hi": "उल्टी और ऊपरी डिस्फ़ेजिया वाले बुज़ुर्ग में कोई भी ट्यूब बिना देखे डालने से पहले जाँच लें कि बेरियम स्वॉलो से पाउच बाहर हो चुका है।"
+    }
+  ],
+  "remember": {
+    "en": "Button battery = remove ideally within 2 hours; Zenker pouch = barium first, myotomy to cure; caustic burn = scope in 12 to 24 hours (Zargar grading); achalasia = scope then manometry; perforation = NBM, IV antibiotics, CT and urgent surgery.",
+    "hi": "बटन बैटरी = आदर्शतः 2 घंटे में निकालें; ज़ेंकर पाउच = पहले बेरियम, इलाज में मायोटोमी; संक्षारक जलन = 12 से 24 घंटे में एंडोस्कोपी; अकेलेज़िया = पहले एंडोस्कोपी फिर मैनोमेट्री; छेद = NBM, IV एंटीबायोटिक, CT व तुरंत सर्जरी।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 2-year-old swallowed a round metal object 1 hour ago. Neck X-ray shows a double-ring halo in the upper oesophagus. What is the safest immediate plan?",
+        "hi": "2 साल के बच्चे ने 1 घंटे पहले एक गोल धातु की चीज़ निगली है। एक्स-रे में ऊपरी ग्रासनली में दोहरा छल्ला (double ring) दिखता है। सबसे सुरक्षित तुरंत कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Observe at home for 24 hours",
+          "hi": "24 घंटे घर पर निगरानी रखें"
+        },
+        {
+          "en": "Repeat neck film in 48 hours",
+          "hi": "48 घंटे बाद दोबारा एक्स-रे"
+        },
+        {
+          "en": "Emergency endoscopic removal",
+          "hi": "तुरंत आपात एंडोस्कोपी से निकालना"
+        },
+        {
+          "en": "Induce vomiting with salt water",
+          "hi": "नमक के पानी से उल्टी कराना"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "A double-ring halo identifies an oesophageal button battery, which causes rapid caustic and electrical necrosis within hours and needs emergency endoscopic removal (ideally within 2 hours). Waiting 24 to 48 hours (appropriate for some blunt coins, the closest distractor) risks perforation and fatal aorto-oesophageal fistula.",
+        "hi": "दोहरा छल्ला बटन बैटरी की पहचान है, जो कुछ ही घंटों में दीवार को जला देती है और तुरंत (आदर्शतः 2 घंटे में) एंडोस्कोपी से निकलानी चाहिए। 24 से 48 घंटे इंतज़ार करना (जो कुछ गोल सिक्कों में किया जाता है) छेद और जानलेवा फ़िस्टुला का ख़तरा बढ़ाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 74-year-old man complains of neck gurgling, bad breath and coughing up undigested food hours after meals. Which test comes first?",
+        "hi": "74 वर्षीय व्यक्ति को गर्दन में गुड़गुड़ाहट, मुँह की बदबू और खाने के घंटों बाद बिना पचे खाने की उल्टी है। पहली जाँच कौन-सी होगी?"
+      },
+      "o": [
+        {
+          "en": "Barium swallow radiograph",
+          "hi": "बेरियम स्वॉलो एक्स-रे जाँच"
+        },
+        {
+          "en": "Blind nasogastric tube pass",
+          "hi": "बिना देखे नेज़ोगैस्ट्रिक ट्यूब"
+        },
+        {
+          "en": "Immediate rigid oesophagoscopy",
+          "hi": "सीधी कठोर इसोफ़ैगोस्कोपी"
+        },
+        {
+          "en": "High-resolution manometry",
+          "hi": "हाई-रेज़ोल्यूशन मैनोमेट्री"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "This classic history indicates a Zenker diverticulum, and a barium swallow safely maps the pouch and its neck before any instrument enters the throat. Blind tube passage or unguided rigid endoscopy (the nearest dangerous distractors) can enter the pouch and perforate the pharynx.",
+        "hi": "यह लक्षण ज़ेंकर डाइवर्टिकुलम बताते हैं और बेरियम स्वॉलो किसी भी उपकरण से पहले पाउच को सुरक्षित दिखा देता है। बिना देखे ट्यूब या कठोर स्कोप डालने से पाउच फट सकता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "In a patient with dysphagia for both solids and liquids, barium swallow shows a dilated oesophagus tapering smoothly to a bird-beak narrowing. What confirms achalasia after endoscopy excludes a cardia tumour?",
+        "hi": "ठोस और तरल दोनों में डिस्फ़ेजिया वाले मरीज़ के बेरियम स्वॉलो में फैली ग्रासनली चोंच जैसी (bird-beak) पतली दिखती है। एंडोस्कोपी से कैंसर बाहर करने के बाद अकेलेज़िया की पुष्टि किस जाँच से होती है?"
+      },
+      "o": [
+        {
+          "en": "Lateral soft-tissue neck X-ray",
+          "hi": "गर्दन का पार्श्व सादा एक्स-रे"
+        },
+        {
+          "en": "High-resolution manometry",
+          "hi": "हाई-रेज़ोल्यूशन मैनोमेट्री"
+        },
+        {
+          "en": "Contrast CT of the chest",
+          "hi": "छाती का कॉन्ट्रास्ट CT स्कैन"
+        },
+        {
+          "en": "Empirical antacid response",
+          "hi": "एंटासिड दवा से आराम जाँचना"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "High-resolution manometry is the gold standard confirming failed lower oesophageal sphincter relaxation and absent peristalsis. Contrast CT (the nearest imaging distractor) helps look for mass lesions in pseudoachalasia, not functional sphincter relaxation.",
+        "hi": "हाई-रेज़ोल्यूशन मैनोमेट्री अकेलेज़िया की पुष्टि की मानक जाँच है क्योंकि यह स्फ़िंक्टर न खुलने और पेरिस्टाल्सिस की कमी मापती है। छाती का CT गांठ या ट्यूमर देखने में मदद करता है, पर गति की पुष्टि नहीं करता।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "oral-tonsil-pharynx"
+  },
+  "glossary": [
+    "en5-zenker-pouch"
+  ],
+  "sources": [
+    "Chirica M, Kelly MD, Siboni S, et al. Esophageal emergencies: WSES guidelines. World J Emerg Surg 2019. https://pubmed.ncbi.nlm.nih.gov/31164915/",
+    "Birk M, Bauerfeind P, Deprez PH, et al. Removal of foreign bodies in the upper gastrointestinal tract in adults: ESGE Clinical Guideline. Endoscopy 2016. https://pubmed.ncbi.nlm.nih.gov/26862844/",
+    "Mubarak A, Benninga MA, Broekaert I, et al. ESPGHAN Position Paper: Button Battery Ingestion in Childhood. J Pediatr Gastroenterol Nutr 2021. https://pubmed.ncbi.nlm.nih.gov/33555169/",
+    "Vaezi MF, Pandolfino JE, Yadlapati RH, et al. ACG Clinical Guidelines: Diagnosis and Management of Achalasia. Am J Gastroenterol 2020. https://pubmed.ncbi.nlm.nih.gov/32773454/",
+    "Nesheiwat Z, Antunes C. Zenker Diverticulum. StatPearls (2023). https://pubmed.ncbi.nlm.nih.gov/29763172/",
+    "Kassama Z, Goosenberg E. Plummer-Vinson Syndrome. StatPearls (2026). https://pubmed.ncbi.nlm.nih.gov/30855890/"
+  ]
+}

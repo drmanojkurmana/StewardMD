@@ -9,14 +9,36 @@ import AVFoundation
 /// Wall-clock cues (rhythm check, epinephrine) are scheduled here by epoch time, so
 /// they fire even while the WebView is throttled. Timer, reminder and documentation
 /// aid only; it never decides treatment.
-final class CodeBlueAudioEngine: NSObject, AVSpeechSynthesizerDelegate {
+final class CodeBlueAudioEngine: NSObject {
+    private final class SpeechCompletion: NSObject, AVSpeechSynthesizerDelegate {
+        func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) {
+            restoreVolume()
+        }
+
+        func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) {
+            restoreVolume()
+        }
+
+        private func restoreVolume() {
+            DispatchQueue.main.async {
+                let audio = CodeBlueAudioEngine.shared
+                if !audio.synth.isSpeaking { audio.metroNode.volume = 1 }
+            }
+        }
+    }
+
     static let shared = CodeBlueAudioEngine()
 
     private let queue = DispatchQueue(label: "in.stewardmd.codeblue.audio", qos: .userInteractive)
     private let engine = AVAudioEngine()
     private let metroNode = AVAudioPlayerNode()
     private let cueNode = AVAudioPlayerNode()
-    private let synth = AVSpeechSynthesizer()
+    private let speechCompletion = SpeechCompletion()
+    @MainActor private lazy var synth: AVSpeechSynthesizer = {
+        let synthesizer = AVSpeechSynthesizer()
+        synthesizer.delegate = speechCompletion
+        return synthesizer
+    }()
     private let sampleRate: Double = 44_100
     private lazy var format: AVAudioFormat = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1)!
 
@@ -56,7 +78,6 @@ final class CodeBlueAudioEngine: NSObject, AVSpeechSynthesizerDelegate {
                 wired = true
             }
             if !engine.isRunning { try engine.start() }
-            synth.delegate = self
             observeInterruptions()
             started = true
             return true
@@ -72,7 +93,7 @@ final class CodeBlueAudioEngine: NSObject, AVSpeechSynthesizerDelegate {
             stopMetronomeLocked()
             stopBreathsLocked()
             cancelCuesLocked()
-            DispatchQueue.main.async { [synth] in synth.stopSpeaking(at: .immediate) }
+            DispatchQueue.main.async { [self] in synth.stopSpeaking(at: .immediate) }
             cueNode.stop()
             if engine.isRunning { engine.stop() }
             started = false
@@ -116,7 +137,7 @@ final class CodeBlueAudioEngine: NSObject, AVSpeechSynthesizerDelegate {
         queue.async { [self] in
             if let v = voice {
                 voiceOn = !v
-                if v { DispatchQueue.main.async { [synth] in synth.stopSpeaking(at: .immediate) } }
+                if v { DispatchQueue.main.async { [self] in synth.stopSpeaking(at: .immediate) } }
             }
             if let m = metronome {
                 metroMuted = m
@@ -203,20 +224,18 @@ final class CodeBlueAudioEngine: NSObject, AVSpeechSynthesizerDelegate {
         let phrase = String(text.prefix(80))
         queue.async { [self] in
             guard started, voiceOn, !phrase.isEmpty else { return }
+            let rate = voiceRate
             DispatchQueue.main.async { [self] in
                 if synth.isSpeaking { synth.stopSpeaking(at: .immediate) }
                 let u = AVSpeechUtterance(string: phrase)
                 u.voice = AVSpeechSynthesisVoice(language: "en-GB") ?? AVSpeechSynthesisVoice(language: "en-IN")
-                u.rate = AVSpeechUtteranceDefaultSpeechRate * voiceRate
+                u.rate = AVSpeechUtteranceDefaultSpeechRate * rate
                 u.volume = 1
                 metroNode.volume = 0.5
                 synth.speak(u)
             }
         }
     }
-
-    func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { metroNode.volume = 1 }
-    func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { metroNode.volume = 1 }
 
     // MARK: Wall-clock cues (fire while the WebView is throttled)
 

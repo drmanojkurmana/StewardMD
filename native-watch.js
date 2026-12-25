@@ -55,6 +55,38 @@
   // PUBLIC SMD_ICU_GROUPS API (never icu.js internals). Re-publishes (debounced)
   // on any snapshot change.
   var _grp = { groups: [], patients: {}, tasks: {}, role: {}, meta: {}, subs: [], ptSubs: {} };
+  var localSourcesAllowed = true, sourceVersion = 0;
+  var owner = null, generation = 0, loaded = false, retryPublish = false;
+  function changeOwner(user) {
+    var next = user && user.uid || null;
+    if (owner === next && next) return;
+    generation++;
+    _grp.subs.splice(0).forEach(function (off) { try { off(); } catch (e) {} });
+    Object.keys(_grp.ptSubs).forEach(teardownGroup);
+    _grp.groups = []; _grp.tasks = {}; _grp.patients = {}; _grp.role = {}; _grp.meta = {};
+    loaded = false;
+    var previous = owner;
+    owner = next;
+    try {
+      previous = previous || localStorage.getItem("smd_watch_owner");
+      if (next) localStorage.setItem("smd_watch_owner", next);
+      else localStorage.removeItem("smd_watch_owner");
+      if (!next || previous !== next) localStorage.removeItem("smd_watch_last_sync");
+    } catch (e) {}
+    if (!next || (previous && previous !== next)) {
+      if (previous) localSourcesAllowed = false;
+      var bridge = plugin();
+      if (bridge && bridge.clear) Promise.resolve(bridge.clear()).catch(function () {});
+    }
+  }
+  function snapshotReady() {
+    if (!groupsOn()) return !localSourcesAllowed || !!openState() || !!(window.ICU && ICU.listPatients) || !!(window.GHIS && GHIS.getPatients);
+    return loaded && _grp.groups.every(function (g) {
+      var slot = _grp.ptSubs[g.id];
+      return slot && Array.isArray(_grp.patients[g.id]) &&
+        Object.keys(slot.taskOffs).every(function (pid) { return Array.isArray(_grp.tasks[g.id + "/" + pid]); });
+    });
+  }
   var _grpMax = 6;            // cap live units
   var _grpPtMax = 40;         // cap total patients we hold task listeners for
   function groupsApi() { try { return window.SMD_ICU_GROUPS || null; } catch (e) { return null; } }
@@ -62,6 +94,7 @@
 
   var _repubT = null;
   function republishSoon() {
+    sourceVersion++;
     if (_repubT) return;
     _repubT = setTimeout(function () { _repubT = null; autoPublish(); }, 400);
   }
@@ -75,7 +108,10 @@
     // calls this again on every auth-state change, so it self-heals post-login.
     try { if (!(auth() && auth().currentUser)) return; } catch (e) { return; }
     // one groups listener; (re)build per-group patient + task listeners on change
+    var epoch = generation;
     _grp.subs.push(api.subscribeGroups(function (groups) {
+      if (epoch !== generation || !Array.isArray(groups)) return;
+      loaded = true;
       _grp.groups = (groups || []).slice(0, _grpMax);
       _grp.role = {};
       _grp.meta = {};
@@ -85,7 +121,11 @@
       });
       rebuildGroupPatientSubs();
       republishSoon();
-    }, function () {}));
+    }, function () {
+      if (epoch !== generation) return;
+      loaded = false;
+      republishSoon();
+    }));
   }
 
   function rebuildGroupPatientSubs() {
@@ -94,12 +134,17 @@
     _grp.groups.forEach(function (g) {
       wanted[g.id] = 1;
       if (!_grp.ptSubs[g.id]) {
-        _grp.ptSubs[g.id] = { patientsOff: null, taskOffs: {} };
+        var slot = _grp.ptSubs[g.id] = { patientsOff: null, taskOffs: {} };
         _grp.ptSubs[g.id].patientsOff = api.subscribePatients(g.id, function (pts) {
-          _grp.patients[g.id] = pts || [];
+          if (slot !== _grp.ptSubs[g.id] || !Array.isArray(pts)) return;
+          _grp.patients[g.id] = pts;
           syncTaskSubs(g.id, pts || []);
           republishSoon();
-        }, function () {});
+        }, function () {
+          if (slot !== _grp.ptSubs[g.id]) return;
+          delete _grp.patients[g.id];
+          republishSoon();
+        });
       }
     });
     // tear down units we've left
@@ -119,7 +164,12 @@
       if (!slot.taskOffs[p.id] && total < _grpPtMax) {
         total++;
         slot.taskOffs[p.id] = api.subscribeTasks(gid, p.id, function (tasks) {
-          _grp.tasks[gid + "/" + p.id] = tasks || [];
+          if (slot !== _grp.ptSubs[gid] || !Array.isArray(tasks) || !(_grp.patients[gid] || []).some(function (pt) { return pt.id === p.id; })) return;
+          _grp.tasks[gid + "/" + p.id] = tasks;
+          republishSoon();
+        }, function () {
+          if (slot !== _grp.ptSubs[gid]) return;
+          delete _grp.tasks[gid + "/" + p.id];
           republishSoon();
         });
       }
@@ -160,6 +210,7 @@
   // Available even when nothing is saved to the roster and the GHIS cache is
   // empty — which is the common case — so it's the PRIMARY watchlist source.
   function openState() {
+    if (!localSourcesAllowed) return null;
     try { return (window.ICU && ICU.state) ? ICU.state() : null; } catch (e) { return null; }
   }
   function news2Of(st) {
@@ -170,7 +221,7 @@
     return null;
   }
 
-  // Patient watchlist for the watch's "My patients". Sources, deduped by name+bed:
+  // Patient watchlist for the watch's "My patients". Sources, deduped by source ID:
   //   1. the OPEN ICU patient (ICU.state()) — live scores/vitals,
   //   2. the saved ICU roster (ICU.listPatients()) — NEWS2 + vitals,
   //   3. GHIS worklist fallback (demographics/bed only).
@@ -179,7 +230,7 @@
     var out = [], seen = {};
     function push(e) {
       if (!e || !e.id) return;
-      var k = (e.name || "") + "|" + (e.bed || "");
+      var k = JSON.stringify([e.unitKind || "local", e.id]);
       if (seen[k]) return; seen[k] = 1; out.push(e);
     }
     // 1. Open patient
@@ -192,6 +243,7 @@
           bed: String(pt.bed || ""),
           news2: news2Of(st),
           flag: String(pt.diagnosis || "") || null,
+          updatedAt: resultTime({ ts: st.meta && st.meta.savedAt }),
           vitals: vitalsFrom(st)
         });
       }
@@ -211,6 +263,7 @@
             bed: String(p.bed || (st2.patient && st2.patient.bed) || ""),
             news2: news2Of(st2),
             flag: String(p.dx || (st2.patient && st2.patient.diagnosis) || "") || null,
+            updatedAt: resultTime({ ts: p.savedAt }),
             vitals: vitalsFrom(st2),
             unit: unitName,
             unitKind: kind || null
@@ -220,7 +273,7 @@
     } catch (e) {}
     // 2. Saved ICU roster
     try {
-      if (window.ICU && ICU.listPatients) {
+      if (localSourcesAllowed && window.ICU && ICU.listPatients) {
         (ICU.listPatients() || []).forEach(function (e) {
           if (!e) return;
           var st2 = e.state || {}, pt2 = st2.patient || {};
@@ -230,6 +283,7 @@
             bed: String(e.bed || pt2.bed || ""),
             news2: news2Of(st2),
             flag: String(e.dx || pt2.diagnosis || "") || null,
+            updatedAt: resultTime({ ts: e.savedAt }),
             vitals: vitalsFrom(st2)
           });
         });
@@ -237,7 +291,7 @@
     } catch (e) {}
     // 3. GHIS worklist fallback (only if we still have nothing)
     try {
-      if (!out.length && window.GHIS && GHIS.getPatients) {
+      if (localSourcesAllowed && !out.length && window.GHIS && GHIS.getPatients) {
         (GHIS.getPatients() || []).forEach(function (p) {
           if (!p) return;
           push({
@@ -288,61 +342,47 @@
     } catch (e) { return null; }
   }
 
-  function criticals() {
-    var out = [];
-    try {
-      var st = openState(), pt = st && st.patient, alerts = st && st.alerts;
-      if (pt && alerts && alerts.length) {
-        var label = [pt.bed ? ("Bed " + pt.bed) : null, pt.name].filter(Boolean).join(" · ");
-        // The open patient's shared-unit ids (when synced) so a wrist "Acknowledge" can be written back
-        // to THIS patient's ICU timeline. Previously omitted here, so the watch dropped the ack.
-        var openIds = null;
-        try { var _oa = groupsApi(); if (_oa && _oa.currentOpenPatient) openIds = _oa.currentOpenPatient(); } catch (e) {}
-        alerts.forEach(function (a) {
-          if (!a || (a.severity !== "crit" && a.severity !== "warn")) return;
-          var m = String(a.msg || "").match(/([\d.]+)\s*([A-Za-z%\/]+)?/);
-          var alert = {
-            id: "icu-" + String(pt.mrn || pt.name || "cur") + "-" + String(a.title || ""),
-            analyte: String(a.title || "Alert"),
-            value: m ? m[1] : "",
-            units: (m && m[2]) ? m[2] : null,
-            refRange: null,
-            patientLabel: label || null,
-            severity: a.severity === "crit" ? "critical" : "warning",
-            ts: Math.floor(Date.now() / 1000),
-            trend: trendFor(st, analyteKeyFor((a.title || "") + " " + (a.msg || "")))
-          };
-          if (openIds && openIds.gid && openIds.pid) { alert.groupId = String(openIds.gid); alert.patientId = String(openIds.pid); }
-          out.push(alert);
-        });
-      }
-    } catch (e) {}
-    // Unit-wide: every shared patient's alerts across all the doctor's units.
-    try {
-      Object.keys(_grp.patients).forEach(function (gid) {
-        (_grp.patients[gid] || []).forEach(function (p) {
-          var st2 = p.state || {}, alerts = st2.alerts || [];
-          if (!alerts.length) return;
-          var label = [p.bed ? ("Bed " + p.bed) : null, p.name].filter(Boolean).join(" · ");
-          alerts.forEach(function (a) {
-            if (!a || (a.severity !== "crit" && a.severity !== "warn")) return;
-            var m = String(a.msg || "").match(/([\d.]+)\s*([A-Za-z%\/]+)?/);
-            out.push({
-              id: "icu-" + String(gid + ":" + (p.id || "")) + "-" + String(a.title || ""),
-              analyte: String(a.title || "Alert"),
-              value: m ? m[1] : "", units: (m && m[2]) ? m[2] : null, refRange: null,
-              patientLabel: label || null,
-              severity: a.severity === "crit" ? "critical" : "warning",
-              ts: Math.floor(Date.now() / 1000),
-              trend: trendFor(st2, analyteKeyFor((a.title || "") + " " + (a.msg || ""))),
-              groupId: String(gid),
-              patientId: String(p.id || "")
-            });
-          });
-        });
+  function resultTime(a) {
+    var raw = a.collectedAt || a.reportedAt || a.ts;
+    var ms = typeof raw === "number" ? (raw < 1e11 ? raw * 1000 : raw) :
+      typeof raw === "string" && /^\d{4}-\d\d-\d\dT.*(Z|[+-]\d\d:\d\d)$/.test(raw) ? Date.parse(raw) : NaN;
+    return ms > 0 && ms <= Date.now() ? Math.floor(ms / 1000) : null;
+  }
+
+  async function criticals() {
+    var rows = [], seen = {};
+    function collect(st, pt, gid, pid) {
+      if (!st || !pt || !Array.isArray(st.alerts)) return;
+      st.alerts.forEach(function (a) {
+        if (!a || (a.severity !== "crit" && a.severity !== "warn")) return;
+        var result = a.resultId || a.observationId, ts = resultTime(a);
+        var verified = !!(gid && pid && typeof result === "string" && result.trim());
+        var label = [pt.bed ? "Bed " + pt.bed : null, pt.name].filter(Boolean).join(" · ");
+        var identity = JSON.stringify([owner, gid, pid || pt.mrn || label, result, a.revision, ts, a.title, a.msg, a.value, a.units]);
+        if (seen[identity]) return;
+        seen[identity] = true;
+        var key = analyteKeyFor(a.title);
+        var value = a.value != null ? String(a.value) : String(a.msg || "");
+        rows.push({ identity: identity, verified: verified, alert: {
+          analyte: String(a.title || "Alert"), value: value, units: a.value != null ? a.units || null : null,
+          patientLabel: label || null, severity: a.severity === "crit" ? "critical" : "warning",
+          ts: ts, trend: trendFor(st, key), groupId: verified ? gid : null, patientId: verified ? pid : null
+        } });
       });
-    } catch (e) {}
-    return out.slice(0, 20);
+    }
+    var st = openState();
+    if (st) collect(st, st.patient, null, null);
+    Object.keys(_grp.patients).forEach(function (gid) {
+      _grp.patients[gid].forEach(function (pt) { collect(pt.state, pt, gid, pt.id); });
+    });
+    rows.sort(function (a, b) { return Number(b.alert.severity === "critical") - Number(a.alert.severity === "critical"); });
+    return Promise.all(rows.slice(0, 20).map(async function (row) {
+      var bytes = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(row.identity));
+      row.alert.id = (row.verified ? "icu-result-" : "icu-review-") + Array.from(new Uint8Array(bytes), function (v) {
+        return ("0" + v.toString(16)).slice(-2);
+      }).join("");
+      return row.alert;
+    }));
   }
 
   // Flatten every shared unit's tasks into the relay shape. assignedTo carries
@@ -360,6 +400,8 @@
           var label = [p.bed ? ("Bed " + p.bed) : null, p.name].filter(Boolean).join(" · ");
           (_grp.tasks[key] || []).forEach(function (t) {
             if (!t || !t.id) return;
+            var instructor = ["head", "professor", "assistant", "senior_resident"].indexOf(_grp.role[gid]) >= 0;
+            if (!instructor && t.assignedTo && t.assignedTo !== owner) return;
             out.push({
               id: String(t.id),
               groupId: String(gid), patientId: String(pid),
@@ -403,9 +445,11 @@
     try {
       var mc = window.MEDCALC; if (!mc || !mc._calcs) return out;
       var favs = calcFavIds(); if (!favs.length) return out;
-      var byId = {}; mc._calcs.forEach(function (c) { if (c && c.id) byId[c.id] = c; });
+      var byId = {}, seen = {}; mc._calcs.forEach(function (c) { if (c && c.id) byId[c.id] = c; });
       favs.forEach(function (id) {
-        var c = byId[id]; if (!c || typeof c.compute !== "function") return;
+        var c = (mc.get ? mc.get(id) : null) || byId[id];
+        if (!c || typeof c.compute !== "function" || seen[c.id]) return;
+        seen[c.id] = 1;
         var inputs = (c.inputs || []).map(function (f) {
           var o = { id: String(f.id), label: String(f.label || f.id), type: String(f.type || "number") };
           if (f.unit != null) o.unit = String(f.unit);
@@ -438,17 +482,17 @@
       // Rounds checklist progress for the currently-open patient (real; {0,0} when none open).
       var rp = { done: 0, total: 0 };
       try {
-        if (window.ICU && ICU.roundsProgress && ICU.state && ICU.state() && ICU.state().patient) rp = ICU.roundsProgress();
+        if (localSourcesAllowed && window.ICU && ICU.roundsProgress && ICU.state && ICU.state() && ICU.state().patient) rp = ICU.roundsProgress();
       } catch (e) {}
       var occupied = 0;
-      if (window.GHIS && GHIS.getPatients) {
+      if (localSourcesAllowed && window.GHIS && GHIS.getPatients) {
         occupied = (GHIS.getPatients() || []).filter(function (p) { return p && /occupied/i.test(String(p.queueStatus || "")); }).length;
       }
       var critList = (crit || []).filter(function (c) { return c && c.severity === "critical"; });
       var critCount = critList.length, taskCount = (tk && tk.length) || 0;
-      if (!patientCount && !critCount && !taskCount) return null;   // nothing meaningful to relay
+
       var ward = "";
-      try { if (window.ICU && ICU.currentUnitLabel) ward = ICU.currentUnitLabel() || ""; } catch (e) {}
+      try { if (localSourcesAllowed && window.ICU && ICU.currentUnitLabel) ward = ICU.currentUnitLabel() || ""; } catch (e) {}
       var top = null;
       if (critList.length) {
         var c0 = critList[0];
@@ -496,12 +540,17 @@
 
   var publishing = false;
   async function publish() {
-    if (publishing) return false;
+    if (publishing) {
+      retryPublish = true;
+      return false;
+    }
     var p = plugin(); var a = auth();
     if (!p) return false;
     if (!a) return false;
     var u = a.currentUser;
     if (!u) { try { await p.clear(); } catch (e) {} return false; }
+    if (u.uid !== owner) return false;
+    var epoch = generation;
     publishing = true;
     try {
       var res = await u.getIdTokenResult();
@@ -513,27 +562,45 @@
         recents: recents(),
         notifPrefs: notifPrefs()
       };
-      // Only include census/watchlist/criticals when we actually have data, so a
-      // cold-start (before ICU/Ward Sync are loaded) never wipes the watch's
-      // last-known data.
-      var wl = watchlist(); if (wl.length) payload.watchlist = wl;
-      var crit = criticals(); if (crit.length) payload.criticals = crit;
-      var tk = tasks(); if (tk.length) payload.tasks = tk;
-      var role = roleForRelay(); if (role) payload.role = role;
-      var cd = calcDefs(); if (cd.length) payload.calcDefs = cd;
-      var cen = census(wl, crit, tk); if (cen) payload.glance = cen;
+      var version = sourceVersion;
+      var privateMode = localStorage.getItem("smd_watch_private") === "1";
+      var ready = !privateMode && snapshotReady();
+      var wl = ready ? watchlist() : [], tk = ready ? tasks() : [], crit = ready ? await criticals() : [];
+      if (version !== sourceVersion || privateMode !== (localStorage.getItem("smd_watch_private") === "1")) {
+        retryPublish = true;
+        return false;
+      }
+      payload.snapshotReady = ready || privateMode;
+      payload.privateMode = privateMode;
+      payload.homeTool = localStorage.getItem("smd_watch_home") || "calculators";
+      if (ready || privateMode) {
+        payload.watchlist = privateMode ? [] : wl;
+        payload.criticals = privateMode ? [] : crit;
+        payload.tasks = privateMode ? [] : tk;
+        payload.glance = census(payload.watchlist, payload.criticals, payload.tasks);
+        if (privateMode && payload.glance) {
+          payload.glance.ward = ""; payload.glance.censusOccupied = 0;
+          payload.glance.roundsDone = 0; payload.glance.roundsTotal = 0;
+        }
+      }
+      payload.role = privateMode ? "" : roleForRelay() || "";
+      payload.calcDefs = calcDefs();
+      if (privateMode || !localSourcesAllowed) payload.recents = [];
       // W2: doctor's name for the watch home header (below the StewardMD wordmark).
       // NOTE: don't send HOSPITAL.current() — that's the antibiogram data source (e.g. "ICMR"),
       // not the doctor's hospital, so it would mislabel the watch. Name only.
       try { var dn = (u.displayName || "").trim(); if (dn) payload.doctorName = dn; } catch (e) {}
+      if (generation !== epoch || !a.currentUser || a.currentUser.uid !== u.uid) return false;
       await p.publish(payload);
-      markSynced();
+      if (generation !== epoch) return false;
+      if (payload.snapshotReady) markSynced();
       return true;
     } catch (e) {
       // Never surface — the watch degrades to cached/offline on a stale token.
       return false;
     } finally {
       publishing = false;
+      if (retryPublish) { retryPublish = false; republishSoon(); }
     }
   }
 
@@ -579,6 +646,16 @@
   };
   // Auto-triggered sync respects the toggle and battery-optimization throttle
   // (min 2h between background syncs when low-power is on).
+  window.SMD_WATCH_CHART = function () {
+    var api = groupsApi(), open;
+    try { open = api && api.currentOpenPatient && api.currentOpenPatient(); } catch (e) { return {}; }
+    if (!open || !owner || !open.gid || !open.pid || !loaded) return {};
+    var match = (_grp.patients[open.gid] || []).filter(function (p) { return p.id === open.pid; });
+    if (match.length !== 1 || !match[0].name) return {};
+    var pt = match[0];
+    return { uid: owner, gid: open.gid, pid: open.pid,
+      chartLabel: [pt.bed ? "Bed " + pt.bed : "", pt.name].filter(Boolean).join(" · ") };
+  };
   function autoPublish() {
     if (!autoSyncOn()) return;
     if (lowPower() && (Date.now() - lastSyncMs()) < 2 * 60 * 60 * 1000) return;
@@ -599,7 +676,7 @@
     // Attach the shared-unit sync on auth-state change too: subscribeGroups needs a
     // resolved currentUser, which isn't ready at boot. startGroupSync() is idempotent,
     // so firing it here (login) + below (in case auth already resolved) is safe.
-    if (a && a.onAuthStateChanged) { a.onAuthStateChanged(function () { deferIdle(function () { startGroupSync(); autoPublish(); }); }); }
+    if (a && a.onAuthStateChanged) { a.onAuthStateChanged(function (user) { changeOwner(user); deferIdle(function () { startGroupSync(); autoPublish(); }); }); }
     else { setTimeout(start, 1500); return; }        // Firebase not booted yet — retry
 
     // Live shared-unit sync (ICU + ward) — publishes on any snapshot change. Deferred to idle so the
@@ -619,48 +696,37 @@
     // The watch can ask for a fresh token (plugin re-emits the WC request) —
     // always honor a token request even if auto-sync is off.
     var p = plugin();
-    try { if (p && p.addListener) p.addListener("tokenRequested", function () { publish(); }); }
+    try { if (p && p.addListener) p.addListener("tokenRequested", function () { if (autoSyncOn()) publish(); }); }
     catch (e) {}
 
-    // Watch → phone: apply a task-status change to Firestore. taskId is the raw
-    // Firestore id (== WatchTask.id); groupId/patientId locate the task doc.
-    try {
-      if (p && p.addListener) p.addListener("taskStatus", function (a) {
-        try {
-          var api = groupsApi(); if (!api || !api.setTaskStatus || !a) return;
-          if (!(a.groupId && a.patientId && a.taskId && a.status)) return;
-          api.setTaskStatus(a.groupId, a.patientId, a.taskId, a.status);
-          // Mirror the phone: completing a task appends an author-stamped timeline
-          // event (setTaskStatus only updates the task doc). Look up the task text
-          // from the live cache for a matching title.
-          if (a.status === "done" && api.addTimelineEvent) {
-            var text = "";
-            try {
-              (_grp.tasks[a.groupId + "/" + a.patientId] || []).forEach(function (t) {
-                if (t && String(t.id) === String(a.taskId)) text = t.text || "";
-              });
-            } catch (e) {}
-            try { api.addTimelineEvent(a.groupId, a.patientId, { type: "task", title: "Task completed — " + (text || "task") }); } catch (e) {}
-          }
-        } catch (e) {}
-      });
-    } catch (e) {}
-
-    // Watch → phone: a critical acknowledged on the wrist → append an ICU-timeline
-    // event on that shared patient (mirrors the phone; open/local patients omit gid/pid).
-    try {
-      if (p && p.addListener) p.addListener("labAck", function (a) {
-        try {
-          var api = groupsApi(); if (!api || !api.addTimelineEvent || !a) return;
-          var gid = a.gid, pid = a.pid;
-          // Watch didn't carry ids (open/local critical) → map to the patient the phone has open.
-          if ((!gid || !pid) && api.currentOpenPatient) { var o = api.currentOpenPatient(); if (o) { gid = o.gid; pid = o.pid; } }
-          if (!gid || !pid) return;
-          var label = [a.analyte, a.value].filter(Boolean).join(" ");
-          api.addTimelineEvent(gid, pid, { type: "note", title: "Acknowledged — " + (label || "critical value") });
-        } catch (e) {}
-      });
-    } catch (e) {}
+    async function replay(kind, action) {
+      var account = auth(), user = account && account.currentUser;
+      if (!user || !action || action.uid !== user.uid || !action.operationId) return;
+      var body = { gid: action.groupId, pid: action.patientId, operationId: action.operationId };
+      if (!body.gid || !body.pid) return;
+      if (kind === "task") {
+        if (!action.taskId || !action.status) return;
+        body.taskId = action.taskId; body.status = action.status;
+      } else {
+        if (!/^icu-result-[a-f0-9]{64}$/.test(action.labId)) return;
+        body.title = action.title; body.detail = action.labId;
+      }
+      try {
+        var token = await user.getIdToken();
+        if (account.currentUser !== user || !token) return;
+        var response = await fetch((window.SMD_API_BASE || "") + "/api/watch/" + kind, {
+          method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        if (response.ok && account.currentUser === user) republishSoon();
+      } catch (e) {
+        // The watch retains unconfirmed actions for retry.
+      }
+    }
+    if (p && p.addListener) {
+      p.addListener("taskStatus", function (a) { return replay("task", a); });
+      p.addListener("labAck", function (a) { return replay("timeline", a); });
+    }
 
     // Code Blue alert banner — appears center-screen when a code is started on the
     // watch: a blue StewardMD badge flips in with a blinking "CODE BLUE". Tap the
@@ -693,15 +759,15 @@
         document.head.appendChild(css);
         var el = document.createElement("div");
         el.id = "cbAlert"; el.setAttribute("role", "alertdialog");
-        el.setAttribute("aria-label", "Code Blue active — tap to open the Command Center");
+        el.setAttribute("aria-label", "Code Blue active: tap to open the Command Center");
         el.innerHTML = '<div class="cbc"><div class="cbmark"></div><div class="cbl">Steward<span>MD</span></div>' +
           '<div class="cbf">CODE BLUE</div><div class="cbh">Tap to join the code</div></div>';
         el.addEventListener("click", function (e) {
           if (e.target.closest(".cbc")) {
             try {
               if (window.CodeBlueLive && window.CodeBlueLive.open) window.CodeBlueLive.open({ join: true });
-              else if (p && p.openCodeBlue) p.openCodeBlue().catch(function () {});
-            } catch (err) { if (p && p.openCodeBlue) p.openCodeBlue().catch(function () {}); }
+              else if (p && p.openCodeBlue) p.openCodeBlue(window.SMD_WATCH_CHART()).catch(function () {});
+            } catch (err) { if (p && p.openCodeBlue) p.openCodeBlue(window.SMD_WATCH_CHART()).catch(function () {}); }
           }
           el.classList.remove("show");   // tapping the card (opened) or the backdrop (dismiss) both hide it
         });
@@ -715,7 +781,7 @@
         else { cbShownForCode = false; cbHide(); }
       });
 
-      // Export tap on the native Command Center → append to the open ICU patient timeline.
+      // The export must still match the chart confirmed in Command Center.
       if (p && p.addListener) p.addListener("codeBlueExport", function (ev) {
         try {
           var v2 = (ev && (ev.payload || ev.json)) || null;
@@ -723,18 +789,17 @@
             try { window.CodeBlueSheet.open(v2); } catch (e2) {}
           }
         } catch (e3) {}
-        try {
-          var detail = (ev && ev.detail) || "";
-          var api = groupsApi();
-          if (api && api.currentOpenPatient && api.addTimelineEvent) {
-            var pt = api.currentOpenPatient();
-            if (pt && pt.gid && pt.pid) {
-              api.addTimelineEvent(pt.gid, pt.pid, { type: "codeblue", title: "Code Blue summary", detail: detail });
-              return;
-            }
-          }
-          console.log("[SMD-CodeBlue] export (no patient in context) — kept on device only");
-        } catch (e) {}
+        var target = window.SMD_WATCH_CHART();
+        var api = groupsApi();
+        if (!ev || !ev.detail || !ev.gid || !ev.pid || !ev.uid || !auth() || !auth().currentUser ||
+            ev.uid !== auth().currentUser.uid || ev.uid !== target.uid || ev.gid !== target.gid ||
+            ev.pid !== target.pid || ev.chartLabel !== target.chartLabel || !api || !api.addTimelineEvent) {
+          if (window.toast) window.toast("Patient changed. Record kept on iPhone.");
+          return;
+        }
+        return api.addTimelineEvent(ev.gid, ev.pid, { type: "codeblue", title: "Code Blue summary", detail: ev.detail })
+          .then(function () { if (window.toast) window.toast("Record exported"); },
+                function () { if (window.toast) window.toast("Export failed. Record kept on iPhone."); });
       });
     } catch (e) {}
 

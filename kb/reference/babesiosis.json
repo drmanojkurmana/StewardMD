@@ -31,7 +31,7 @@
       "Other causes of febrile hemolytic anemia"
     ],
     "infectionMimics": [
-      "Malaria (Plasmodium falciparum and others) — intraerythrocytic febrile illness most readily confused with babesiosis",
+      "Malaria (Plasmodium falciparum and others): intraerythrocytic febrile illness most readily confused with babesiosis",
       "Lyme disease (Borrelia burgdorferi)",
       "Anaplasmosis (Anaplasma phagocytophilum)",
       "Borrelia miyamotoi infection"
@@ -41,13 +41,13 @@
       "Other hemolytic anemias / thrombotic microangiopathies presenting with hemolysis and thrombocytopenia"
     ],
     "additionalInvestigations": [
-      "Giemsa-stained thin blood smear (microscopy) — definitive diagnosis; trophozoites appear as ring/ameboid forms, and merozoites arranged in tetrads form the pathognomonic 'Maltese cross'",
+      "Giemsa-stained thin blood smear (microscopy): definitive diagnosis; trophozoites appear as ring/ameboid forms, and merozoites arranged in tetrads form the pathognomonic 'Maltese cross'",
       "Real-time PCR amplifying the parasite 18S rRNA gene (detects 1–10 parasites/uL; allows speciation; used to monitor low-grade infection and relapse risk)",
       "Complete blood count (anemia, often severe thrombocytopenia preceding severe anemia; WBC may be low, normal, or high) and reticulocyte count",
       "Hemolysis markers: low haptoglobin, elevated LDH, elevated total bilirubin",
       "Liver enzymes (alkaline phosphatase, AST, ALT) and renal function (BUN, creatinine)",
       "Urinalysis (urobilinogen, hemoglobinuria, proteinuria)",
-      "Indirect fluorescent antibody serology (IgM and IgG titers) — a single positive result is NOT sufficient for diagnosis because antibodies can persist for over a year",
+      "Indirect fluorescent antibody serology (IgM and IgG titers): a single positive result is NOT sufficient for diagnosis because antibodies can persist for over a year",
       "CT for suspected splenic infarction or rupture"
     ],
     "redFlags": [
@@ -62,14 +62,15 @@
     "prognosis": "With first-line atovaquone plus azithromycin, a fatal outcome is rare; of 7612 CDC-reported cases in 2011–2015, 46 (0.6%) ended in death. Older regimens (clindamycin plus quinine) had fatality rates of 5–9%. Death is more frequent in those 65 years or older. Among Medicare recipients diagnosed 2006–2013, ~1% died within 30 days; fatality was ~3% among hospitalized patients. Fatality is high in immunocompromised patients (~20%) and in those with splenic rupture or infarction (~6%). Fatigue may persist for weeks to months after treatment. Highly immunocompromised patients are at risk of persistent, relapsing infection (p.1778).",
     "pitfalls": [
       "Misidentifying Babesia as malaria on the blood smear: distinguish by absence of central brownish hemozoin pigment, presence of extracellular merozoites, absence of gametocytes and schizonts, and the pathognomonic tetrad ('Maltese cross'); a negative BinaxNOW malaria test helps rule out falciparum malaria when microscopy is ambiguous (p.1779).",
-      "Relying on a single positive serology for diagnosis — antibodies persist for over a year after the parasite is cleared (p.1779).",
+      "Relying on a single positive serology for diagnosis: antibodies persist for over a year after the parasite is cleared (p.1779).",
       "Missing co-infection: failing to evaluate for Lyme disease (and other tick-borne pathogens) when babesiosis is diagnosed, or for babesiosis when Lyme symptoms worsen or fail to abate on appropriate antibiotics (p.1778).",
       "Overlooking splenic complications, which can occur with low-grade parasitemia and in young, otherwise healthy patients (p.1777, 1780).",
       "Routine follow-up PCR is not recommended in immunocompetent patients (parasite DNA detectable up to 3 months) since relapse is unlikely, and persistent fatigue alone does not warrant extending or resuming therapy (p.1779)."
     ],
     "severityClassification": "Severe babesiosis requires hospital admission (median stay 4 days). Severe, complicated babesiosis is defined as illness requiring ICU admission; complicated by ARDS, heart failure, or shock; or requiring dialysis, intubation, or RBC exchange. Diarrhea and nausea/vomiting are strong predictors of severe disease, and asplenia and autoimmune disorders predispose to it. Parasitemia is typically 0.1–10% in immunocompetent patients (up to 30–40% in immunocompromised); parasitemia >4% is a risk factor for severe complicated disease (p.1777-1778).",
     "references": [
-      "Harrison 22e p.1775"
+      "Harrison 22e p.1775",
+      "Krause PJ, Auwaerter PG, Bannuru RR, et al. Clinical Practice Guidelines by the Infectious Diseases Society of America (IDSA): 2020 Guideline on Diagnosis and Management of Babesiosis. Clin Infect Dis 2021;72(2):e49-e64; CDC Clinical Care of Babesiosis"
     ],
     "crossLinks": [
       "MALARIA",
@@ -77,9 +78,10 @@
       "hemolytic_anemia"
     ],
     "management": [
-      "Treat with antiparasitic combination therapy, using atovaquone plus azithromycin for mild-to-moderate disease and clindamycin plus quinine for severe illness",
+      "Treat with antiparasitic combination therapy, using atovaquone plus azithromycin as the preferred regimen for mild-to-moderate and severe illness (azithromycin IV when severe), with clindamycin plus quinine as the alternative and the usual choice in pregnancy",
       "Provide supportive care with intravenous fluids and antipyretics, and red cell transfusion for severe haemolytic anaemia",
       "Consider red cell exchange transfusion for high-grade parasitaemia, severe haemolysis or end-organ compromise",
+      "Doses (IDSA 2020): atovaquone 750 mg twice daily with food plus azithromycin 500 mg on day 1 then 250 mg daily, or 500 mg IV daily when severe, for at least 7 to 10 days; exchange transfusion is usually considered above 10% parasitaemia; in immunocompromised patients treat for at least 6 weeks and until smears are negative for 2 consecutive weeks",
       "Screen for and treat co-transmitted Ixodes-borne infections, particularly Lyme disease and anaplasmosis",
       "Monitor parasitaemia on serial blood films with haemolysis and renal markers, watching asplenic, elderly or immunocompromised patients for splenic rupture and organ failure",
       "Extend and intensify therapy in immunocompromised or relapsing disease, guided by clearance of parasite PCR",
@@ -109,7 +111,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat with antiparasitic combination therapy, using atovaquone plus azithromycin for mild-to-moderate disease and clindamycin plus quinine for severe illness"
+          "action": "Targeted management: Treat with antiparasitic combination therapy, using atovaquone plus azithromycin as the preferred regimen for mild-to-moderate and severe illness (azithromycin IV when severe), with clindamycin plus quinine as the alternative and the usual choice in pregnancy"
         },
         {
           "step": "Monitoring & Critical Pitfalls",

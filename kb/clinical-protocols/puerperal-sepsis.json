@@ -1,0 +1,115 @@
+{
+ "id": "puerperal-sepsis",
+ "title": "Puerperal sepsis",
+ "subject": "obstetrics-gynaecology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Puerperal sepsis",
+  "postpartum infection",
+  "Postpartum sepsis",
+  "Puerperal pyrexia",
+  "Endometritis",
+  "Maternal sepsis",
+  "Postpartum endometritis"
+ ],
+ "summary": "Give broad-spectrum IV antibiotics within 1 hour of recognising severe sepsis, resuscitate with IV crystalloids, and rapidly identify and remove the source (retained products, wound/pelvic abscess).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Fever >=38°C (or hypothermia <36°C) within 42 days of delivery or miscarriage.",
+    "Lower abdominal or pelvic pain, uterine tenderness, subinvolution, or foul-smelling lochia.",
+    "Tachycardia (>100 to 120/min), tachypnoea (>=22/min), hypotension, oliguria, or altered mentation (red flags for sepsis).",
+    "Check other postpartum sources: C-section/episiotomy wound, mastitis/breast abscess, UTI/pyelonephritis, septic pelvic thrombophlebitis."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Assess airway, breathing, circulation; give oxygen to keep SpO2 >=94% and secure two large-bore IV lines.",
+    "Draw 2 sets of blood cultures, serum lactate, CBC, RFT, LFT, and coagulation profile before antibiotics, never delay antibiotics beyond 1 hour.",
+    "Start broad-spectrum IV antibiotics immediately and infuse 20 to 30 mL/kg isotonic crystalloid bolus if hypotensive or lactate >4 mmol/L.",
+    "Monitor hourly urine output (target >=0.5 mL/kg/h) and arrange urgent pelvic ultrasound/surgical review for retained products or abscess."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Two sets of peripheral blood cultures, high vaginal/endocervical swab, urine culture, and wound swab.",
+    "Serum lactate, CBC with differential, CRP/procalcitonin, RFT, LFT, and coagulation screen (PT/INR, aPTT, fibrinogen, D-dimer).",
+    "Pelvic ultrasound (retained products of conception, haematoma, pelvic collection); CT abdomen/pelvis if no response by 48 to 72 hours.",
+    "Chest X-ray if tachypnoea, hypoxia, or pulmonary crackles."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Administer empiric IV polymicrobial coverage (Gram-positive, Gram-negative, anaerobes) immediately; continue IV until afebrile and clinically improved for 24 to 48 hours.",
+    "Perform prompt source control: uterine evacuation for retained products, incision and drainage of wound/pelvic abscess, or debridement of necrotising fasciitis.",
+    "In septic shock refractory to fluids, start noradrenaline infusion targeting MAP >=65 mmHg.",
+    "Consider LMWH anticoagulation if fever persists despite appropriate antibiotics and imaging suggests septic pelvic thrombophlebitis."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "All patients with suspected puerperal sepsis require inpatient admission for IV antibiotics and monitoring.",
+    "Urgent ICU/HDU transfer for hypotension (SBP <90 mmHg or MAP <65 mmHg), lactate >2 to 4 mmol/L, oliguria, hypoxia, confusion, or DIC.",
+    "Suspected necrotising fasciitis, uterine rupture/necrosis, or pelvic abscess requiring urgent surgical theatre."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Delaying the first IV antibiotic dose while waiting for ultrasound or swab results.",
+    "Underestimating Group A Streptococcus sepsis, which can progress to shock within hours even with minimal pelvic tenderness.",
+    "Omitting clindamycin in severe toxic-shock-like maternal sepsis."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "First-line endometritis (mild-to-moderate)",
+   "dose": "Clindamycin 900 mg IV q8h + Gentamicin 5 mg/kg IV q24h; add Ampicillin 2 g IV q6h if inadequate response or enterococcal risk. Alternative (FOGSI): Ampicillin 2 g IV q6h + Gentamicin 5 mg/kg IV q24h + Metronidazole 500 mg IV q8h."
+  },
+  {
+   "name": "Severe sepsis / septic shock / MDR risk",
+   "dose": "Piperacillin-tazobactam 4.5 g IV q6h (or Meropenem 1 g IV q8h if ESBL/recent hospitalisation) + Clindamycin 900 mg IV q8h (suppresses GAS/staphylococcal exotoxins)."
+  },
+  {
+   "name": "Severe penicillin allergy",
+   "dose": "Aztreonam 2 g IV q8h + clindamycin 900 mg IV q8h (or metronidazole 500 mg IV q8h; use clindamycin if Group A Strep suspected) + vancomycin 15 to 20 mg/kg IV q8 to 12h, or linezolid 600 mg IV/PO q12h if severe vancomycin allergy. (Antibiotics, 2025)"
+  },
+  {
+   "name": "Child dose",
+   "dose": "Not applicable."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Prefer ceftriaxone/clindamycin or renally adjusted piperacillin-tazobactam/meropenem; if gentamicin is repeated beyond one 3 to 5 mg/kg dose, extend interval and check trough levels."
+  },
+  {
+   "name": "Pregnancy/lactation",
+   "dose": "Beta-lactams, clindamycin, gentamicin, and metronidazole are compatible with breastfeeding; counsel to monitor infant for loose stools."
+  }
+ ],
+ "sources": [
+  {
+   "org": "RCOG",
+   "title": "Identification and Management of Maternal Sepsis during and following Pregnancy: Green-top Guideline No. 64",
+   "year": 2025,
+   "url": "https://doi.org/10.1111/1471-0528.18009"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

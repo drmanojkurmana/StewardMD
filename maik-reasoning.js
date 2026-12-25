@@ -176,15 +176,17 @@
       }).catch(function () { return fallbackQuestion(ctx); });
     },
 
-    // Validate -> retry once -> empty findings (the engine's deterministic layer already ran first).
+    // Validate -> findings (possibly empty). ONE provider call per turn: a valid empty extraction
+    // (a negative or off-topic answer yields findings: []) is an answer, not a failure, so it must
+    // never fire a second extraction. The old retry-on-empty doubled the latency and the quota
+    // spend of every "no" answer (audit 01-ai). An unusable response validates to empty findings
+    // and the engine's next turn re-asks; generateNextQuestion above keeps its invalid-response
+    // retry because a missing question blocks the interview, unlike one lost finding.
     extractPatientAnswer: function (ctx, transcript) {
       ctx = ctx || {};
       var pathway = ctx.pathway;
       return call(function () { return _provider.extract(ctx, transcript); }).then(function (raw) {
-        var v = validateExtract(raw, pathway);
-        if (v.findings.length) return v;
-        return call(function () { return _provider.extract(ctx, transcript, { constrained: true }); })
-          .then(function (raw2) { return validateExtract(raw2, pathway); });
+        return validateExtract(raw, pathway);
       }).catch(function () { return { findings: [] }; });
     },
 

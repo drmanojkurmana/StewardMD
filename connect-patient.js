@@ -140,6 +140,9 @@
   function msg(k, t) { var m = document.getElementById("cptMsg"); if (m) { m.textContent = t || ""; m.style.color = k === "err" ? "#e5484d" : k === "warn" ? "#d9a441" : "var(--slate,#9bb0c2)"; } }
 
   function open(preTenant, prePatient, preConn, preName) {
+    // The ICU dashboard and the medication list may still be lazy stubs; start loading them so a sync or
+    // "Send to med list" finds them (lazyparity1).
+    try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { SMD_LAZY_BOOT.load("icu"); SMD_LAZY_BOOT.load("drugs_ddi"); } } catch (e) {}
     if (!flagOn()) { tt("Connect EMR is off."); return; }
     close();
     var ov = document.createElement("div"); ov.id = "smdConnectPtOverlay";
@@ -348,7 +351,7 @@
         if (!(window.ICU && ICU.addWardPatientToRoster)) { tt("Open the ICU dashboard and pick a unit first."); return false; }
         return Promise.resolve(ICU.addWardPatientToRoster({ patient: dem, patientId: p.patientId, source: "Connect EMR", labs: labRows(b) })).then(function () {
           tt("Added " + (dem.name ? pv("name", dem.name) : "patient") + " to " + (ICU.currentUnitLabel ? ICU.currentUnitLabel() : "the dashboard")); return true;
-        }, function () { tt("Couldn’t add — open the dashboard and choose a unit first."); return false; });
+        }, function () { tt("Couldn’t add: open the dashboard and choose a unit first."); return false; });
       });
     }
     function loadRoster(id) {

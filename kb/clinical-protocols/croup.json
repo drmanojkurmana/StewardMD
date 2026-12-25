@@ -1,0 +1,125 @@
+{
+ "id": "croup",
+ "title": "Croup (laryngotracheobronchitis)",
+ "subject": "paediatrics",
+ "population": "Children",
+ "basis": "international",
+ "setting": "Primary care, emergency department, ward",
+ "aliases": [
+  "croup",
+  "acute laryngotracheobronchitis",
+  "viral croup",
+  "barking cough",
+  "barking cough with stridor",
+  "barking cough in a child",
+  "stridor in a child with cough"
+ ],
+ "summary": "Viral upper airway swelling, usually between 6 months and 6 years, with barking cough, hoarseness and stridor. Keep the child calm. If stridor is present give one oral steroid: dexamethasone 0.15 mg/kg or prednisolone 1 mg/kg. Severe croup needs nebulised adrenaline plus dexamethasone 0.6 mg/kg (maximum 12 mg) and senior airway help (RCH Melbourne 2024).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise and grade",
+   "items": [
+    "Barking cough, hoarse voice or cry and stridor, often worse at night, with or without fever. The child does not look toxic. It is uncommon under 6 months and rare under 3 months, so look for another cause at those ages.",
+    "Mild: alert, normal breathing, stridor absent or only when active or upset.",
+    "Moderate: stridor comes and goes at rest, breathing rate is up, with intercostal and subcostal recession and tracheal tug. The child is alert but may be intermittently agitated.",
+    "Severe: stridor persists at rest or is heard in both phases of breathing, with marked recession, pallor, and growing agitation or drowsiness.",
+    "Life-threatening: confusion, drowsiness, exhaustion, poor respiratory effort, mottling or cyanosis. Stridor may become soft.",
+    "Think of anaphylaxis, inhaled foreign body, epiglottitis, bacterial tracheitis, retropharyngeal abscess, quinsy and airway burns."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Keep the child with the carer in the position they choose. Avoid distress; crying can worsen the obstruction.",
+    "Do not examine the throat routinely and do not force monitoring that upsets the child.",
+    "Severe or life-threatening: move to a resuscitation area, give nebulised adrenaline and call a senior clinician who can manage the airway.",
+    "Life-threatening: also give 100% oxygen at 15 L/min by non-rebreather mask and prepare for intubation by an experienced clinician."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Investigations",
+   "items": [
+    "Croup is a clinical diagnosis. Swabs, blood tests and X-rays are not needed in a typical case; use them only if another diagnosis is suspected."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment by severity",
+   "items": [
+    "Barking cough alone with no history of stridor: no steroid needed.",
+    "Mild with stridor, or with risk factors such as young age or poor access to urgent review: consider oral dexamethasone 0.15 mg/kg or prednisolone 1 mg/kg.",
+    "Moderate: oral dexamethasone 0.15 mg/kg or prednisolone 1 mg/kg. Consider nebulised adrenaline if symptoms persist or worsen.",
+    "Severe: nebulised adrenaline 5 mL of 1:1000 plus dexamethasone 0.6 mg/kg (maximum 12 mg) by mouth, IM or IV.",
+    "Life-threatening: nebulised adrenaline 5 mL of 1:1000, repeated until senior airway help arrives, plus dexamethasone 0.6 mg/kg (maximum 12 mg) IM or IV.",
+    "Antibiotics have no role in uncomplicated croup. Humidified air has no proven benefit."
+   ]
+  },
+  {
+   "kind": "monitoring",
+   "title": "After adrenaline",
+   "items": [
+    "Observe for longer than the 3 hours after adrenaline if the child presents overnight, has poor access to care, has come back with stridor in the same illness, or has risk factors for severe croup."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "Get senior or paediatric help",
+   "items": [
+    "Severe obstruction, age under 6 months, doubt about the diagnosis, or risk factors (previous severe croup, narrowed airway, low airway tone).",
+    "No improvement after nebulised adrenaline, or repeated doses needed: arrange transfer to a unit with paediatric intensive care."
+   ]
+  },
+  {
+   "kind": "disposition",
+   "title": "Discharge",
+   "items": [
+    "Send home when there is no stridor at rest and at least 3 hours have passed since any nebulised adrenaline.",
+    "Tell carers to come back urgently if stridor returns at rest, even after a steroid."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Loud stridor does not mean worse obstruction. Stridor that becomes soft in a tiring child can mean the airway is about to close.",
+    "Low oxygen saturation is a late sign; do not wait for it.",
+    "Avoid codeine and other cough suppressants; they can depress breathing and cause sedation."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Dexamethasone (mild with stridor, or moderate)",
+   "dose": "0.15 mg/kg orally"
+  },
+  {
+   "name": "Prednisolone (alternative to dexamethasone)",
+   "dose": "1 mg/kg orally"
+  },
+  {
+   "name": "Dexamethasone (severe or life-threatening)",
+   "dose": "0.6 mg/kg, maximum 12 mg",
+   "notes": "By mouth, IM or IV in severe croup; IM or IV if life-threatening."
+  },
+  {
+   "name": "Nebulised adrenaline (severe or life-threatening)",
+   "dose": "5 mL of 1:1000 by nebuliser. UK (BNFC): 0.4 mL/kg of 1:1000, maximum 5 mL",
+   "notes": "Can be repeated until senior airway help arrives. Observe for at least 3 hours after the last dose."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Royal Children's Hospital Melbourne",
+   "title": "Clinical Practice Guideline: Croup (Laryngotracheobronchitis)",
+   "year": 2024,
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "id": "silicosis-and-occupational-lung-disease",
+ "title": "Silicosis and occupational lung disease",
+ "subject": "respiratory",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Silicosis and occupational lung disease",
+  "silicosis",
+  "occupational lung disease",
+  "Pneumoconiosis",
+  "Silicotuberculosis",
+  "Asbestosis",
+  "Byssinosis",
+  "Coal worker's pneumoconiosis"
+ ],
+ "summary": "Remove the patient immediately from further crystalline silica or occupational dust exposure, actively screen for pulmonary tuberculosis (silicotuberculosis is extremely common in India), and provide supportive pulmonary care, vaccinations, and statutory occupational notification/compensation.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Progressive exertional dyspnoea and chronic cough in stone quarry/crusher, mining, foundry, glass, ceramic, agate, sandblasting, or construction workers.",
+    "Simple chronic silicosis: upper-lobe bilateral small rounded nodules (<10 mm) and eggshell hilar lymph node calcification; progressive massive fibrosis (PMF): coalescent upper-lobe masses >1 cm.",
+    "Acute silicoproteinosis (intense exposure): rapid dyspnoea and crazy-paving alveolar filling within months to 2 years.",
+    "High risk (3 to 30x) of pulmonary TB (silicotuberculosis), COPD, lung cancer, and systemic sclerosis/autoimmune disease."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Take a complete lifetime occupational exposure history (job role, years exposed, wet vs dry cutting, respirator use).",
+    "Screen aggressively for active pulmonary TB (sputum Xpert MTB/RIF + AFB smear) whenever cough worsens, fever/weight loss appears, or upper-lobe cavitation develops.",
+    "Advise strict removal from further silica/dust exposure and immediate smoking cessation.",
+    "Check resting and exertional SpO2 to screen for hypoxaemia and cor pulmonale."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Chest X-ray (ILO classification) and HRCT chest (upper-zone perilymphatic/centrilobular nodules, PMF, eggshell calcification, cavitation).",
+    "Sputum Xpert MTB/RIF and AFB culture (mandatory in India to exclude silicotuberculosis).",
+    "Spirometry with bronchodilator and DLCO (restrictive, obstructive, or mixed pattern) + 6-minute walk test."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "No proven antifibrotic drug cures established silicosis; strict exposure cessation is the single most critical intervention.",
+    "Treat concurrent COPD/airway obstruction with inhaled bronchodilators (LAMA/LABA) and pulmonary rehabilitation.",
+    "Long-term oxygen therapy (LTOT) if resting PaO2 <=55 mmHg or SpO2 <=88% (or <=89% with cor pulmonale/polycythaemia).",
+    "Treat active silicotuberculosis with standard NTEP ATT (often monitored closely for relapse); give influenza, pneumococcal, and COVID-19 vaccines.",
+    "Notify occupational health authorities (silicosis is a notifiable occupational disease in India under the Factories Act/Mines Act for worker compensation)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Acute hypoxaemic respiratory failure, spontaneous pneumothorax, massive haemoptysis, or decompensated cor pulmonale.",
+    "Pulmonology referral for HRCT/PFT evaluation, progressive massive fibrosis, suspected lung cancer, or lung transplant assessment (severe young patients)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Missing active pulmonary TB in a silicosis worker because new upper-lobe cavities or weight loss are blamed on 'just silicosis'.",
+    "Failing to take an occupational history and misdiagnosing chronic silicosis as idiopathic pulmonary fibrosis or miliary TB.",
+    "Forgetting statutory notification and worker compensation certification in India."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Airway obstruction/dyspnoea",
+   "dose": "Tiotropium 18 mcg DPI OD (or Formoterol/Glycopyrrolate inhaler) + Salbutamol 100 mcg MDI PRN."
+  },
+  {
+   "name": "If active silicotuberculosis confirmed",
+   "dose": "Standard NTEP 2HRZE / 4HRE (extend CP if delayed sputum conversion; check DST)."
+  },
+  {
+   "name": "Latent TB infection (after excluding active TB)",
+   "dose": "Isoniazid 300 mg PO OD x 6 to 9 mo + Pyridoxine 10 to 25 mg OD OR 3HP (weekly INH + Rifapentine x 12 wk)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Adult occupational disease (screen adolescents/family if cottage-industry agate/stone exposure)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Inhaled bronchodilators need no renal adjustment; adjust Z/E if active TB and CrCl <30."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Inhaled bronchodilators and exposure avoidance are safe."
+  }
+ ],
+ "sources": [
+  {
+   "org": "McGraw Hill",
+   "title": "Harrison's Principles of Internal Medicine, 21st edition",
+   "year": 2022,
+   "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3095"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "occupational-lung-disease-fig1",
+   "type": "image",
+   "title": "Pneumoconiosis Radiographic Patterns",
+   "src": "v1/kb/media/occupational-lung-disease-fig1.webp",
+   "alt": "A composite image showing characteristic chest X-ray or CT findings for silicosis (small rounded opacities, eggshell calcification of hilar nodes) and asbestosis (small linear irregular opacities, pleural plaques).",
+   "caption": "Key radiographic findings distinguishing silicosis from asbestosis. Illustration: StewardMD original.",
+   "ar": 1.8349,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  },
+  {
+   "id": "coal-workers-pneumoconiosis-fig1",
+   "type": "image",
+   "title": "Severe Coal Workers' Pneumoconiosis",
+   "src": "v1/kb/media/coal-workers-pneumoconiosis-fig1.webp",
+   "alt": "Gross pathology specimen of a human lung, showing extensive black discoloration from coal dust (anthracosis) and a large, greyish conglomerate mass, indicative of severe coal workers' pneumoconiosis.",
+   "caption": "Gross pathology of lung with extensive anthracosis and conglomerate mass. Image: Yale Rosen from USA, CC BY-SA 2.0, Wikimedia Commons.",
+   "ar": 1.165,
+   "credit": "Yale Rosen from USA",
+   "licence": "CC BY-SA 2.0"
+  }
+ ]
+}

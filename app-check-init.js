@@ -7,13 +7,14 @@
  * That way the existing firebase.firestore()/auth() calls in app.js carry a verified App Check token
  * WITHOUT touching the (minified) app.js boot code.
  *
- * FAIL-OPEN by design — on ANY missing piece (non-native platform, plugin absent, app-check compat
- * script not loaded, firebase not yet initialised, native token error) this is a silent no-op and
- * the app behaves EXACTLY as before. It never blocks or delays Firestore/Auth.
+ * Token fetch is NON-BLOCKING on the client (a missing plugin/token never delays Firestore/Auth or
+ * the clinical UI), but enforcement is FAIL-CLOSED on the server: every server gate that accepts
+ * App Check (functions/_appcheck.js, worker/src/auth.js) treats a missing/invalid token as no
+ * credential at all, and there is NO client kill-switch that can turn attestation off.
  *
- * ENFORCEMENT is a Firebase-console setting, NOT here. Keep Firestore/Auth on **Monitor** until the
- * App Check dashboard shows this shipped build producing verified tokens; only THEN switch to
- * Enforce. Browsers (preview/QA) intentionally skip App Check — the app is mobile-only.
+ * ENFORCEMENT for Firestore/Auth is a Firebase-console setting, NOT here. Keep them on **Monitor**
+ * until the App Check dashboard shows this shipped build producing verified tokens; only THEN
+ * switch to Enforce. Browsers (preview/QA) intentionally skip App Check — the app is mobile-only.
  */
 (function () {
   "use strict";
@@ -29,15 +30,14 @@
   // RE-ENABLED (2026-08-16): the app is now registered in the Firebase App Check console (owner). It was
   // DISABLED 2026-07-30 because an UNREGISTERED app's DeviceCheck/Play-Integrity exchange failed and the
   // SDK retry-STORMED ("Too many attempts"), saturating the WebView bridge and starving /api/ai (the
-  // on-device slowness). Two guards keep that from recurring: (1) auto-refresh is OFF below, so there is
-  // no background refresh loop to storm even if a given build's attestation fails (on-demand + fail-open
-  // only); (2) a localStorage kill-switch (smd_appcheck_off=1) disables it instantly on any device, no
-  // rebuild. ROLLOUT: keep Firestore/Auth on MONITOR in the console until the App Check dashboard shows
-  // THIS shipped RELEASE build producing verified tokens; only THEN switch to Enforce. A DEBUG build may
-  // fail attestation (debug cert not registered) - set smd_appcheck_off=1 on that device if it slows.
-  var APPCHECK_ON = true;
-  if (!APPCHECK_ON) { try { console.log("[app-check] disabled by flag"); } catch (e) {} return; }
-  try { if (window.localStorage && window.localStorage.getItem("smd_appcheck_off") === "1") { console.log("[app-check] disabled via smd_appcheck_off kill-switch"); return; } } catch (e) {}
+  // on-device slowness). The guard that keeps that from recurring is auto-refresh OFF below: no
+  // background refresh loop to storm even if a given build's attestation fails (on-demand only).
+  // There is deliberately NO localStorage kill-switch: a value any script on the device can set must
+  // not be able to switch attestation off (removed 2026-12-22; a stale key is cleared and ignored).
+  // ROLLOUT: keep Firestore/Auth on MONITOR in the console until the App Check dashboard shows
+  // THIS shipped RELEASE build producing verified tokens; only THEN switch to Enforce. A DEBUG build
+  // may fail attestation (debug cert not registered) — register its debug token in the console instead.
+  try { if (window.localStorage) window.localStorage.removeItem("smd_appcheck_off"); } catch (e) {}
 
   function plugin() {
     try { return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseAppCheck) || null; }
@@ -48,22 +48,69 @@
               window.firebase.appCheck && window.firebase.appCheck.CustomProvider);
   }
 
-  /* Fail-open token helper for native-ota.js (and any other API that wants App Check). Always
-   * exposed — even before activate — so a check that races init still resolves to null instead of
-   * throwing. Never rejects. */
-  function getAppCheckToken(forceRefresh) {
-    try {
+  /* The native provider (App Attest / Play Integrity) exists only after initialize(), so every token request waits for
+   * it, once, whether or not the Firebase web SDK has loaded yet. A failed attestation is not retried for a minute:
+   * without that, every API call would start another exchange (the 2026-07-30 retry storm). */
+  var readyP = null, failedAt = 0, RETRY_MS = 60000;
+  function nativeReady() {
+    if (!readyP) {
       var P = plugin();
-      if (!P || !P.getToken) return Promise.resolve(null);
-      return P.getToken({ forceRefresh: !!forceRefresh }).then(function (r) {
-        return (r && r.token) || null;
-      }, function () { return null; });
-    } catch (e) { return Promise.resolve(null); }
+      if (!P || !P.initialize) return Promise.reject(new Error("no-app-check"));
+      readyP = Promise.resolve().then(function () { return P.initialize({ isTokenAutoRefreshEnabled: false }); });
+      readyP.catch(function () { readyP = null; });
+    }
+    return readyP;
+  }
+  /* Token helper for native-ota.js and the API header below. Resolves to null instead of rejecting. */
+  function getAppCheckToken(forceRefresh) {
+    if (failedAt && Date.now() - failedAt < RETRY_MS) return Promise.resolve(null);
+    return nativeReady().then(function () { return plugin().getToken({ forceRefresh: !!forceRefresh }); }).then(function (r) {
+      var tok = (r && r.token) || null;
+      failedAt = tok ? 0 : Date.now();
+      return tok;
+    }, function () { failedAt = Date.now(); return null; });
   }
   try {
     window.SMD_APPCHECK = window.SMD_APPCHECK || {};
     window.SMD_APPCHECK.getToken = getAppCheckToken;
   } catch (e) {}
+
+  /* The API now refuses a request without X-Firebase-AppCheck (functions/_appcheck.js requireAppCheck), and most
+   * callers never added it. It is attached here, once, for StewardMD's own API only, never to another host. A missing
+   * or slow token (4 s) sends the request unchanged: the server decides. Loads after native-bridge.js. */
+  var OWN_API = /^(?:\/api\/|https:\/\/(?:www\.)?stewardmd\.in\/api\/|https:\/\/api\.stewardmd\.in\/)/;
+  function tokenSoon() {
+    return new Promise(function (resolve) {
+      var t = setTimeout(function () { resolve(null); }, 4000);
+      getAppCheckToken(false).then(function (tok) { clearTimeout(t); resolve(tok); });
+    });
+  }
+  function withToken(orig) {
+    return function (input, init) {
+      var self = this;
+      var url = typeof input === "string" ? input : (input && (input.url || input.href)) || "";
+      if (!OWN_API.test(url)) return orig.call(self, input, init);
+      return tokenSoon().then(function (tok) {
+        if (!tok) return orig.call(self, input, init);
+        var src = (init && init.headers) || (input && input.headers) || {};
+        var headers;
+        if (typeof window.Headers === "function" && src instanceof window.Headers) {
+          headers = new window.Headers(src);
+          if (!headers.has("X-Firebase-AppCheck")) headers.set("X-Firebase-AppCheck", tok);
+        } else {
+          headers = {};
+          for (var k in src) headers[k] = src[k];
+          if (!headers["X-Firebase-AppCheck"]) headers["X-Firebase-AppCheck"] = tok;
+        }
+        var next = {};
+        for (var i in (init || {})) next[i] = init[i];
+        next.headers = headers;
+        return orig.call(self, input, next);
+      });
+    };
+  }
+  if (typeof window.fetch === "function") window.fetch = withToken(window.fetch);
+  if (typeof window.CapacitorWebFetch === "function") window.CapacitorWebFetch = withToken(window.CapacitorWebFetch);
 
   var initStarted = false, activated = false;
 
@@ -75,11 +122,8 @@
     // Native provider is chosen automatically when no `provider` is passed on native platforms
     // (App Attest / DeviceCheck / Play Integrity). initialize() is async; activate AFTER it resolves
     // so the first getToken() the JS SDK triggers has a live native provider behind it.
-    Promise.resolve()
-      // auto-refresh OFF on purpose: a background refresh loop is what retry-stormed when attestation
-      // failed (2026-07-30). On-demand fetch + fail-open is storm-safe; a registered release build still
-      // gets a fresh token whenever a Firestore/Auth call needs one.
-      .then(function () { return P.initialize({ isTokenAutoRefreshEnabled: false }); })
+    // auto-refresh OFF on purpose (nativeReady): a background refresh loop is what retry-stormed (2026-07-30).
+    nativeReady()
       .then(function () {
         var provider = new window.firebase.appCheck.CustomProvider({
           getToken: function () {
@@ -94,7 +138,7 @@
         // the top of this file. It used to be `true` here, which quietly re-enabled in the JS SDK the
         // very background refresh loop the native side had just disabled - and a failing attestation
         // on that loop is what retry-STORMED on 2026-07-30, saturating the WebView bridge. On-demand
-        // fetch + fail-open is storm-safe: a registered build still gets a fresh token whenever a
+        // fetch is storm-safe: a registered build still gets a fresh token whenever a
         // Firestore or Auth call actually needs one.
         window.firebase.appCheck().activate(provider, false);
         activated = true;
@@ -106,7 +150,8 @@
         try { console.log("[app-check] active (native attestation bridged to JS SDK)"); } catch (e) {}
       })
       .catch(function (e) {
-        // Fail-open: leave Firestore/Auth unverified (Monitor). Never block the app on App Check.
+        // Non-blocking: leave Firestore/Auth unverified (Monitor) and let the server gates decide.
+        // Never block the clinical UI on attestation; protected APIs fail closed without a token.
         try { console.warn("[app-check] init skipped:", (e && e.message) || e); } catch (x) {}
       });
     return true;

@@ -78,7 +78,7 @@ instant it does, unless you also block those two URLs at the network layer (CDP 
 never by calling an internal function name directly — there isn't one to call.
 
 ## Default ON (2026-12-05)
-Automatic updates are ON by default on every phone (`isAuto()` true unless `smd_ota_auto` = "0"; a one-time `smd_ota_auto_mig1` switches older "0" phones on). Every cold open checks and downloads; the bundle applies on the next open (`next()`). Statements below that say "opt-in" describe the earlier posture. See [[Decisions]].
+Automatic updates are ON by default on every phone (`isAuto()` true unless `smd_ota_auto` = "0"; a one-time `smd_ota_auto_mig1` switches older "0" phones on). Every cold open checks and downloads quietly; since 2026-12-18 the app then ASKS (see the section at the end); `next()` is no longer used by the automatic path. Statements below that say "opt-in" describe the earlier posture. See [[Decisions]].
 
 ## Phase 2 — the native client (built)
 - `native-ota.js` (`window.SMD_OTA`) — implements the contract `home.js`'s Settings page has
@@ -240,3 +240,95 @@ fetching each missing file as its own request (8-16 at a time). `install()` now 
 one request from the edge-cached R2 object, then one unzip. Delta is opt-in (`localStorage smd_ota_delta =
 "1"`) and `run-ota-delta-ui.mjs` opts in, plus a check that the default asks for no scan and no file list.
 Trade-off: iOS reports no bytes during a zip download, so the card's MB figure is the speed-probe estimate.
+
+## Gotcha: "97%, about 3 s left" for 30+ minutes (2026-12-17)
+Owner's iPhone, 294.6 MB zip (bundle 999 to 1008). The card's MB and ETA come from the speed probe (`/api/ota/probe`
+on the API host), not from the download (iOS zip sends nothing until 70%), and the estimate stops at 97%. So once
+it reached 97% it showed "about 3 s left" for as long as the real file took. Two more things made the real file slow:
+- **Two downloads at once.** Automatic updates start a silent download on every open; a tap on "Download and install"
+  started a second full download of the same bundle beside it. `install()` now keeps one job per version
+  (`_job`); a second caller joins it (own card and meter), the silent caller still `next()`s, the tap `set()`s.
+- **A retry starts from zero.** `CapgoUpdater.download()` gives each try a new random bundle id, and the partial file
+  is keyed by that id, so the JS retry after the 905 s per-try cap (`responseTimeout` 900 + 5) re-downloads the whole
+  zip. At 295 MB a try needs about 330 KB/s or better to finish inside the cap.
+Card now: once the estimate hits its ceiling it says "Still downloading" with the time so far and a moving bar (no
+percent, no countdown); the retry is named ("second try", "Downloading again"); a failure in Settings turns the card
+into "Download didn't finish" with Try again (`progressUI().fail(msg, retry)`). CI: `.github/workflows/ota-progress-ui.yml`.
+Root size problem untouched: every OTA is the whole app as one zip; delta is still opt-in.
+
+## Ask before restarting (2026-12-18)
+Owner: "When automatic updates are on they should be automatically downloaded in background once app is open and ask can
+we restart to use new version before restart". His phone sat on "Installing 100%, verifying and unpacking" (bundle 1027).
+- **Why `next()` had to go:** @capgo/capacitor-updater applies a `next()` bundle on ANY move to the background
+  (`appMovedToBackground` -> `installNext()` -> `set` + reload), so the "silent" path restarted the app without asking.
+  `setMultiDelay` "kill" still applies on a background event, so it is not a fix either.
+- **Now:** `maybeAutoApply` -> `install(pending, null, "ready")` downloads only (no `next`, no `set`, no `setMyVersion`)
+  and stores `smd_ota_ready` = `{id, version, at, tries}`, then `askRestart()` shows `#smdOtaAsk` (Apple-style alert,
+  "Later" / "Restart now"), gated by `SMD_PROMPT` like the banner. Restart now -> `applyNow()` -> `set({id})`.
+  Later -> `smd_ota_later_at`, not asked again for 24 h; the update is applied at the next app start by
+  `applyReadyAtLaunch()` (after `reconcileVersion`, from `callAppReady`), at most 2 tries, so a bad bundle cannot loop.
+- A Settings tap for the same version uses the stored bundle (no second download); Settings shows "Restart to update"
+  while one waits (`SMD_OTA.ready()`, `SMD_OTA.restartNow()`). A stored bundle that has gone from `list()` is dropped
+  and downloaded again.
+- Tests: `test/native-ota-progress.test.mjs` (ready mode, fast path, launch apply, two-try limit), browser check
+  `test/run-ota-progress-ui.mjs` (question on phone + iPad, light + dark; Later; Restart now).
+
+
+### Three looks, each where it fits (2026-12-18)
+Owner on the first look (blue download tile, Apple alert): "This looks vibe coded". Three looks were made (real app icon
+`apple-touch-icon.png`, system font, glass surface, light and dark). Shown all three he said "Use as per situation", so
+`askSituation()` in `native-ota.js` picks one each time:
+- **wait, show nothing** while he types in a field, dictates (`.smdv-sheet[data-state=recording|listening|transcribing]`), a
+  scribe session listens (`SMD_AMBIENT.live()`, added in `voice-ambient.js`) or a video/audio plays;
+- **card** (centred) when he asks himself (`askRestart(true)`) or on Home after he has said Later once (`smd_ota_later_n`);
+- **sheet** (bottom) for the first ask on Home with nothing open (`#homeV2.on`, no `.v3-screen.on`, centre of screen is Home);
+- **banner** (top, no dim, `pointer-events:none` outside the box) inside any other screen; slides away by itself after 10 s
+  (not a Later) and comes once per app session, then the question waits for Home.
+All still take their turn through `SMD_PROMPT`. `localStorage smd_ota_ask_style` forces one look (tests and pictures only).
+`readyClear()` also clears the Later time and count. Pictures: `test/run-ota-progress-ui.mjs` writes
+`otp-sit-<home-first|home-after-later|in-screen>-<size>-<mode>.jpg`.
+
+## Leaving the page or the app while it downloads (2026-12-19)
+Owner's Android: "Once I switch app or go back to app home page it stops downloading". The download never depended on
+the page (it runs in @capgo/capacitor-updater), but each Software update card kept its own meter: leaving the page threw
+it away and coming back showed "Check for updates", then a new card from 0%, which looks like a stopped download.
+- The meter, phase and the plugin's `download` events now live on the job (`ensureMeter`, `jobEvent`, `job.views` in
+  native-ota.js). `SMD_OTA.downloading()` returns the running download; the Software update page reattaches its card to
+  it on open. The speed probe runs only while a card is on screen.
+- A tapped download that lands after the card left the screen is kept (`smd_ota_ready`) and asked about (askRestart),
+  not applied with set(): `install(pending, cb, fn)` takes a function as `immediate`, read when the download lands.
+- iPhone: the plugin's request is a plain one (ephemeral URLSession data task, no background session), so iOS kills it a
+  few seconds after the app leaves the screen. tryDownload now treats a failure that happened while the app was away as
+  "wait until back on screen, then download again" (up to 20 times), not as a network error. It restarts from zero:
+  the plugin names each try's partial file with a new random bundle id, so a later download() cannot resume it.
+- Android: the plugin downloads in a WorkManager job (DownloadService), which keeps running in the background and
+  resumes its own partial file with a Range request if the system stops it. Progress events come every 10%.
+- Needs a native (store) build, not an OTA: true background download on iPhone (a background URLSession, or resuming
+  across tries) and an Android foreground download with a notification (survives battery saver). Both mean patching the
+  plugin's native code.
+- Checks: test/native-ota-progress.test.mjs ("leaving the page", "switching apps") and test/run-ota-progress-ui.mjs
+  (reopened page shows the same download at the same point; landing while elsewhere asks; iPhone background retry).
+
+## Background download (native, needs a store build) - 2026-12-19
+Owner: "Background download that never stops" (answer 4 A). `patches/@capgo+capacitor-updater+8.51.14.patch`
+(patch-package, applied on `npm install`) changes the plugin itself, so it reaches phones only with a new App Store /
+Play build, never by OTA. If `@capgo/capacitor-updater` is upgraded, the patch must be re-made for the new version.
+- **iOS:** new `SmdOtaDownloader.swift` in the plugin. A fresh bundle download goes through one background
+  URLSession (`in.stewardmd.ota.download`) instead of the ephemeral Alamofire request, split into 32 MB ranged parts
+  (iOS throttles a background transfer per task; same lesson as `ModelDownloader` in capacitor-llama), at most 4 at a
+  time, each written into `Application Support/smd-ota/<version>.bin` with a `.parts` sidecar. It keeps going while
+  the app is in the background or closed by the system, and a later try asks only for missing parts. A user
+  force-quit still cancels it (iOS rule); parts already written are kept. Progress now reaches the app (0-70%).
+  `AppDelegate.handleEventsForBackgroundURLSession` wakes it by ObjC name `SmdOtaDownloader`. Parts are kept per
+  URL without its query, because the server re-signs the file link (expiry in the query) on every check.
+- **Server:** `functions/api/ota/[[path]].js` answers ranged requests from the edge copy when it is there (Cache API
+  gives 206 from a cached full response), and a ranged request at offset 0 (the size probe) puts one full copy at the
+  edge, so the iPhone's ranged parts keep edge speed. Live on push, unlike the native part.
+- **Android:** `DownloadService` (WorkManager) promotes itself to foreground work of type dataSync with a quiet
+  "Downloading StewardMD update" progress notification, so battery saver and app standby do not pause it. Manifest:
+  `FOREGROUND_SERVICE_DATA_SYNC` and `SystemForegroundService` with `foregroundServiceType="dataSync"`. Play Console
+  asks for a foreground-service declaration (type dataSync) on the next release.
+- JS side (`native-ota.js` `leaveNote`) still tells iPhone users that switching apps stops the download; change it
+  once the store build with this patch is what people run.
+- Check: `test/ota-background-native.test.mjs` (the patch applies to the files it names and carries each piece).
+  Not compiled in CI (no Xcode / Android SDK there): the first native build is the compile check.

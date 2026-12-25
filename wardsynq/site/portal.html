@@ -22,7 +22,8 @@
   #portal .plist { padding-left: 18px; }
   #portal .plist > li { margin: 10px 0; }
   #portal h1 { font-size: 22px; }
-  #portal :focus-visible { outline: 3px solid #1c3048; outline-offset: 2px; }
+  #portal :focus-visible:not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]) { outline: 3px solid #1c3048; outline-offset: 2px; }
+  #portal :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select):is(:focus, :focus-visible) { outline: none; box-shadow: none; }
   #portal .ds-full h4 { margin: 14px 0 4px; font-size: 17px; }
   #portal .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
   #portal .lang-switch { text-align: right; margin-bottom: 8px; }
@@ -38,8 +39,8 @@
 </head>
 <body>
 <main id="portal" aria-live="polite"></main>
-<script src="/wardsynq/site/i18n.js?v=63"></script>
+<script src="/wardsynq/site/i18n.js?v=65"></script>
 <script src="/wardsynq/site/portal.js?v=44"></script>
-<script src="/wardsynq/site/bug-reporter.js?v=4"></script>
+<script src="/wardsynq/site/bug-reporter.js?v=5"></script>
 </body>
 </html>

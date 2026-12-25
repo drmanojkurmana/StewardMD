@@ -8,6 +8,16 @@ Whisper only; consultation audio never leaves the phone.
   On by default; off via `localStorage.setItem("smd_opd_maik","off")`.
 - `smd_opd_emr` / `smd_opd_emr_write` — gate the EMR overlay and its save buttons.
 - `smd_whisper_clinical_dictation`, `smd_voice_tiers`, `smd_voice_tier` — on-device engine + tier.
+- 2026-12-16 sheet redesign (voice.js `openDialog`): one mic, a quiet language button, one main button. No Fast/Clinical,
+  no Base/Pro/Ultimate, no remove-model row, no debug line (it is in the sheet's `data-sv` and the console).
+  `smd_voice_tier_mode` ("manual" = obey `smd_voice_tier`; else automatic by device RAM, cached in
+  `smd_voice_tier_auto`); `smd_scribe_lang` (default "en"); `smd_voice_autodl="0"` stops the background download;
+  `smd_scribe_flush="1"` turns on continuous decode in the sheet (DEFAULT OFF, unproven on a device). The wait for a
+  transcript grows with the recording (`decodeWaitMs`) and never cancels it. Auto language now decodes as "auto" when it
+  falls back to the multilingual model (native-bridge `fallbackLanguage`). Layout harness: `test/run-maik-scribe-sheet-ui.mjs`.
+  Owner same day: "Give model selection option too on other side opposite to english": a quiet model button sits
+  opposite the language button (iOS only, like Settings), Automatic / Standard / Best, saved with the same keys as
+  Settings; it reads "Auto · Best" / "Auto · Standard" when automatic.
 - `smd_scribe_live` — DEFAULT ON, localStorage only. Live-draft cadence (refineEveryChunks 2 instead
   of 8, plus an idle-speech-triggered refine); OFF restores the original ~2 min cadence byte-identically.
   Cost-guarded independently via `smd_scribe_live_mingap_ms` (default 45000) — see `gatedRefine`.
@@ -51,6 +61,12 @@ Whisper only; consultation audio never leaves the phone.
   The same engine inside the ward round note (`ward.js`) and a discharge summary section
   (`discharge.js`). Accept-per-note, append-only, never overwrites.
 - Server: `SCRIBE_MODEL`, `SCRIBE_CAPS` (Pro-only + time caps), `SCRIBE_SEC_DAY` / `SCRIBE_SEC_WEEK`.
+- Server quota (2026-12-12, audit 01-ai P0, ships ON): Scribe refines (`opd-scribe`/`assessment`/
+  `translate`) and MaiK Ask turns (`maik-ask-next`/`maik-ask-extract`) draw on their own daily
+  counter (`u.scribe`, `_usage.js` type `"scribe"`, env `SCRIBE_DAILY` default 60 for Pro/verified,
+  `SCRIBE_DAILY_OTHER` default 15 otherwise, enforced only under `MAIK_ENFORCE_CAPS=1` like every
+  per-user cap). OCR/image extraction stays on `ocrDaily` (10). Routing: `isScribeDailyKind` in
+  `functions/_ai_usage.js`. Tests: `test/scribe-daily-quota.test.mjs`.
 
 ## Key files
 - `opd-emr.js` — Scribe UI (`oe-vc-*`), `startVoice`/`stopVoice`, `doRefine` (LLM pass), `_applyRefine`
@@ -68,6 +84,16 @@ Whisper only; consultation audio never leaves the phone.
     machine, keyed per visit — `episodeId`/`visitId`/`ticketId`/mrn fallback chain), `askScribeConsent`,
     localStorage key `smd_scribe_consent_visits`; `recordingBanner` (sticky, every tab, not just
     Assessment's orb) with its own elapsed timer (`#oeRecTimer`, ticked by the existing `tickElapsed`).
+- **Telugu text limit (2026-12-23):** whisper.cpp stops at `n_text_ctx/2 - 4` pieces per block (220), about 8 s of Telugu.
+  `scripts/raise-whisper-text-limit.py` stores 896 instead of 448 in the model file, so no engine change is needed.
+  Weights: half vasista22/whisper-telugu-small, half that model trained further on Telugu speech (CC BY 4.0 sets from
+  `astaxmjyorewa/indic-asr-ccby`: indicvoices, kathbath, respin). Realistic 15 s blocks: 56.4% to 27.6% wrong words;
+  FLEURS single sentences 38.4% to 23.4% (iPhone settings). Do not give this file a long starting word list.
+  Upload the file BEFORE shipping the pin. Test: `test/whisper-telugu-update.test.mjs`.
+- **Short listening window (plugin, 2026-12-23):** Whisper listens to 30 s even for a 5 s sentence. A model TRAINED for it
+  can set `windowPad` (extra 20 ms steps past the speech, 64 or 160) in `WHISPER_MODELS` (`native-bridge.js`); both
+  phones then set `audio_ctx`, rounded up to 256. Never set it on an untrained model: it repeats or drops words.
+  No model uses it yet. Test: `test/whisper-short-window.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script

@@ -709,7 +709,7 @@
       .catch(function (err) {
         p.extracting = false;
         if (err && (err.code === "insufficient_credits" || err.status === 402)) {
-          p.text = "You need more MaiK Tokens* for AI extraction (*Conditions apply). Tap Add to studies or Open Extract (0 tokens).";
+          p.text = "You need more MaiK Tokens* for AI extraction. Tap Add to studies or Open Extract (0 tokens).";
         } else {
           p.text = "Could not extract automatically" + (err && err.message ? " (" + String(err.message).slice(0, 120) + ")" : "") + ". Tap Add to studies or Open Extract to enter numbers directly.";
         }
@@ -1120,6 +1120,21 @@
     render();
     D.addEventListener("keydown", onKey, true);
     if (!state.localOnly && state.pid) prefillOutcome();
+    if (G.RMDStore && typeof G.RMDStore.get === "function" && state.project && state.project.id) {
+      G.RMDStore.get(state.project.id, "gap", "candidates").then(function (gapRec) {
+        if (!gapRec || !state.open || state.results.length || state.searched) return;
+        var items = Array.isArray(gapRec.items) ? gapRec.items : [];
+        if (!items.length && !gapRec.queryText) return;
+        if (gapRec.queryText && !state.query) state.query = String(gapRec.queryText);
+        if (gapRec.outcome && !state.outcome) state.outcome = String(gapRec.outcome);
+        if (items.length) {
+          state.results = items.slice(0, 10);
+          state.searched = true;
+          state.retrievedAt = Date.now();
+        }
+        render();
+      }).catch(function () {});
+    }
   }
 
   function close() {

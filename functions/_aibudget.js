@@ -78,7 +78,10 @@ export async function clearBudgetCache(env, uid, deps) {
   if (!uid) return false;
   const kv = (deps && deps.kv) || usageKv(env);
   if (!kv) return false;
-  try { await kv.delete(cacheKey(uid)); return true; } catch (e) { return false; }
+  let ok = false;
+  try { await kv.delete(cacheKey(uid)); ok = true; } catch (e) {}
+  try { await kv.delete("ai:caprole:" + uid); } catch (e) {}
+  return ok;
 }
 
 /* The cache entry records the inputs it was computed from (`in`), and is used only when they match.

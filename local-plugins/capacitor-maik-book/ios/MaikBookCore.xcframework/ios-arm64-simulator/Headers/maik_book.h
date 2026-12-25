@@ -13,3 +13,7 @@ char *mb_open_vec(MaikBook *h, const char *path, uint32_t dims);
 char *mb_vec_search(const MaikBook *h, const char *req);
 void mb_free(char *s);
 void mb_close(MaikBook *h);
+typedef struct MaikMultiBook MaikMultiBook;
+MaikMultiBook *mb_multi_open(const char *pairs_json, char **err);
+char *mb_multi_search(const MaikMultiBook *h, const char *req);
+void mb_multi_close(MaikMultiBook *h);

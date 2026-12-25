@@ -269,9 +269,6 @@ html[data-appearance] #dbOverlay:not(#_) .db-search,
 html[data-appearance] #dbOverlay:not(#_) .db-comp,
 html[data-appearance] #dbOverlay:not(#_) .db-sec,
 html[data-appearance] #dbOverlay:not(#_) .db-msec,
-html[data-appearance] #dbOverlay:not(#_) .db-brand,
-html[data-appearance] #dbOverlay:not(#_) .db-tier,
-html[data-appearance] #dbOverlay:not(#_) .db-drawer,
 html[data-appearance] #dbOverlay:not(#_) .db-cmono,
 html[data-appearance] #rxSheet:not(#_),
 html[data-appearance] #rxSheet:not(#_) .rx-line,
@@ -421,9 +418,6 @@ html[data-appearance="frosted"] #dbOverlay:not(#_) .db-search,
 html[data-appearance="frosted"] #dbOverlay:not(#_) .db-comp,
 html[data-appearance="frosted"] #dbOverlay:not(#_) .db-sec,
 html[data-appearance="frosted"] #dbOverlay:not(#_) .db-msec,
-html[data-appearance="frosted"] #dbOverlay:not(#_) .db-brand,
-html[data-appearance="frosted"] #dbOverlay:not(#_) .db-tier,
-html[data-appearance="frosted"] #dbOverlay:not(#_) .db-drawer,
 html[data-appearance="frosted"] #dbOverlay:not(#_) .db-cmono,
 html[data-appearance="frosted"] #rxSheet:not(#_),
 html[data-appearance="frosted"] #rxSheet:not(#_) .rx-line,
@@ -568,9 +562,6 @@ html[data-appearance="liquid"] #dbOverlay:not(#_) .db-search,
 html[data-appearance="liquid"] #dbOverlay:not(#_) .db-comp,
 html[data-appearance="liquid"] #dbOverlay:not(#_) .db-sec,
 html[data-appearance="liquid"] #dbOverlay:not(#_) .db-msec,
-html[data-appearance="liquid"] #dbOverlay:not(#_) .db-brand,
-html[data-appearance="liquid"] #dbOverlay:not(#_) .db-tier,
-html[data-appearance="liquid"] #dbOverlay:not(#_) .db-drawer,
 html[data-appearance="liquid"] #dbOverlay:not(#_) .db-cmono,
 html[data-appearance="liquid"] #rxSheet:not(#_),
 html[data-appearance="liquid"] #rxSheet:not(#_) .rx-line,
@@ -721,9 +712,6 @@ html[data-appearance="tinted3d"] #dbOverlay:not(#_) .db-search,
 html[data-appearance="tinted3d"] #dbOverlay:not(#_) .db-comp,
 html[data-appearance="tinted3d"] #dbOverlay:not(#_) .db-sec,
 html[data-appearance="tinted3d"] #dbOverlay:not(#_) .db-msec,
-html[data-appearance="tinted3d"] #dbOverlay:not(#_) .db-brand,
-html[data-appearance="tinted3d"] #dbOverlay:not(#_) .db-tier,
-html[data-appearance="tinted3d"] #dbOverlay:not(#_) .db-drawer,
 html[data-appearance="tinted3d"] #dbOverlay:not(#_) .db-cmono,
 html[data-appearance="tinted3d"] #rxSheet:not(#_),
 html[data-appearance="tinted3d"] #rxSheet:not(#_) .rx-line,
@@ -868,9 +856,6 @@ html[data-appearance="blend"] #dbOverlay:not(#_) .db-search,
 html[data-appearance="blend"] #dbOverlay:not(#_) .db-comp,
 html[data-appearance="blend"] #dbOverlay:not(#_) .db-sec,
 html[data-appearance="blend"] #dbOverlay:not(#_) .db-msec,
-html[data-appearance="blend"] #dbOverlay:not(#_) .db-brand,
-html[data-appearance="blend"] #dbOverlay:not(#_) .db-tier,
-html[data-appearance="blend"] #dbOverlay:not(#_) .db-drawer,
 html[data-appearance="blend"] #dbOverlay:not(#_) .db-cmono,
 html[data-appearance="blend"] #rxSheet:not(#_),
 html[data-appearance="blend"] #rxSheet:not(#_) .rx-line,
@@ -1122,4 +1107,101 @@ html[data-appearance="liquid"] #homeV2.rnav .rnav-tile:not(.kx-tile):not(.fx-til
 html[data-appearance="tinted3d"] #homeV2.rnav .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile)::before,
 html[data-appearance="tinted3d"] #homeV2.rnav .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile)::after {
   display: none !important;
+}
+
+/* ---------------- readability fixes (owner 2026-12-16) ----------------
+ * 1. MaiK is a reading surface. The glass material above (60% panel + blur) let the Home
+ *    screen show through it, and on the phone the blur did not hold, so the greeting, the
+ *    "This day in medical history" card and the Clinical Tools tiles sat sharp under MaiK's own
+ *    heading and cards. The sheet itself is now solid in every appearance and every theme
+ *    (its own --mk-bg: white, dark navy, Graphite black). The glass look stays where it reads
+ *    well: MaiK's aurora, its cards, bubbles and composer float frosted over MaiK's own page.
+ * 2. Dark-designed cards and screens keep readable text. The ECG of the Day card was white
+ *    text on a dark gradient; the glass replaced the gradient with a light panel and left the
+ *    text white. KardiQ X analysis and ThoraX processing paint their own dark screen; the glass
+ *    turned the screen and its top bar light under white titles. */
+html[data-appearance] body #maikSheet:not(#_):not(#_) {
+  background: var(--mk-bg, var(--panel, #fff)) !important;
+}
+html[data-appearance] #kardioxRoot:not(#_) .kx-dc-card:not(#_) { color: var(--kx-text, var(--ink, #0d1b24)) !important; }
+html[data-appearance] #kardioxRoot:not(#_) .kx-dc-card:not(#_) .kx-dc-pill { background: color-mix(in srgb, var(--kx-text, var(--ink, #0d1b24)) 9%, transparent); }
+html[data-appearance] body:not(.dark):not(.v3-dark) #kardioxRoot:not(#_) .kx-dc-card:not(#_) .kx-dc-pill .material-symbols-rounded { color: #b86e00; }
+html[data-appearance] #kardioxRoot:not(#_) .kx-dc-card:not(#_) .kx-dc-meta { opacity: 1; color: var(--kx-text-2, var(--slate, #475569)); }
+html[data-appearance] #kardioxRoot:not(#_) .kx-dc-card:not(#_) .kx-dc-start { box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px color-mix(in srgb, var(--kx-text, #0d1b24) 10%, transparent); }
+html[data-appearance] #kardioxRoot:not(#_):not(#_):has(.kx-analysis),
+html[data-appearance] #thorexRoot:not(#_):not(#_):has(.tx-proc) { background: #0d1922 !important; }
+html[data-appearance] #kardioxRoot:not(#_):not(#_):has(.kx-analysis) .kx-topbar,
+html[data-appearance] #thorexRoot:not(#_):not(#_):has(.tx-proc) .tx-topbar {
+  background: #0d1922 !important;
+  border-color: #16283a !important;
+  box-shadow: none !important;
+}
+
+/* 3. Top bars stay solid (whole-app UI audit, owner 2026-12-16: "I dont want ui mistakes pls").
+ *    The glass material made the My Cases and Drug Interactions top bars 60% see-through, so the
+ *    list scrolled up underneath showed through behind the title and the Back button (the same
+ *    ghosting fixed in MaiK above and in Settings). The bar now takes the screen's own solid panel
+ *    colour in every appearance and theme; the cards below keep their glass. */
+html[data-appearance] body #myCasesPanel:not(#_):not(#_) .mcp-header,
+html[data-appearance] body #miOverlay:not(#_):not(#_) .ddi-head {
+  background: var(--panel, #ffffff) !important;
+}
+
+/* 4. Knowledge Library filter chips in dark mode (whole-app UI audit 2026-12-16). Dark mode lifts the
+ *    accent to a light lavender (#bebaff), and the glass rule above painted the selected chip's label
+ *    white on it (1.8:1, hard to read). The selected chip keeps the lavender and gets a deep ink label. */
+html[data-appearance] body.dark #sbrefOverlay:not(#_):not(#_) .kblib-discover .kblib-f.on {
+  color: #17153a !important;
+}
+
+/* 5. Sheets and pop-up dialogs are solid where the phone cannot draw the blur (owner 2026-12-19).
+ *    His Android: "Fix this shit". The glass material made every bottom sheet see-through and relied on
+ *    the blur to hide what was behind it. On his Android phone the blur does not hold (fastup-blur.js
+ *    turns it off there and marks <html> with .smd-noblur), so the Drugs & Interactions sheet showed the
+ *    Home screen's Clinical Tools heading, tabs, tiles and tab bar sharp underneath its own rows.
+ *    Owner's pick (2026-12-19, "B"): glass where the phone can blur, solid where it can't. So a sheet or
+ *    dialog takes its own solid panel colour on html.smd-noblur (Android, low-memory phones, Reduce
+ *    Transparency) and on any browser engine without backdrop-filter, in every appearance including
+ *    Standard. Where the blur works (iPhone, iPad) the sheets keep their glass, including the
+ *    "Sheets v4" liquid glass in home.js. */
+html.smd-noblur body .hv-sheet:not(#_):not(#_) {
+  background: var(--hpanel, var(--panel, #ffffff)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html.smd-noblur body .rds-sheet:not(#_):not(#_),
+html.smd-noblur body .rds-dialog:not(#_):not(#_) {
+  background: var(--rds-surface, var(--panel, #ffffff)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html.smd-noblur body .sw-sheet:not(#_):not(#_),
+html.smd-noblur body .sw-confirm:not(#_):not(#_) .box,
+html.smd-noblur body #miOverlay:not(#_):not(#_) .ml-sheet,
+html.smd-noblur body #smdAfSheet:not(#_):not(#_) > div[role="dialog"] {
+  background: var(--panel, #ffffff) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html.smd-noblur body #kardioxRoot:not(#_):not(#_) .kx-perm-sheet { background: var(--kx-bg, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.smd-noblur body #thorexRoot:not(#_):not(#_) .tx-perm-sheet { background: var(--tx-bg, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.smd-noblur body .kx-pdf-sheet:not(#_):not(#_) .kx-pdf-card { background: var(--kx-card, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+html body .hv-sheet:not(#_):not(#_) {
+  background: var(--hpanel, var(--panel, #ffffff)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html body .rds-sheet:not(#_):not(#_),
+html body .rds-dialog:not(#_):not(#_) {
+  background: var(--rds-surface, var(--panel, #ffffff)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html body .sw-sheet:not(#_):not(#_),
+html body .sw-confirm:not(#_):not(#_) .box,
+html body #miOverlay:not(#_):not(#_) .ml-sheet,
+html body #smdAfSheet:not(#_):not(#_) > div[role="dialog"] {
+  background: var(--panel, #ffffff) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html body #kardioxRoot:not(#_):not(#_) .kx-perm-sheet { background: var(--kx-bg, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body #thorexRoot:not(#_):not(#_) .tx-perm-sheet { background: var(--tx-bg, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body .kx-pdf-sheet:not(#_):not(#_) .kx-pdf-card { background: var(--kx-card, var(--panel, #ffffff)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }

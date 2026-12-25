@@ -50,7 +50,9 @@
   function host() { return H || (G.PREP && G.PREP._host) || null; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmt(n) { var h = host(); return h && h.fmt ? h.fmt(n) : String(n); }
-  function user() { try { var a = G.SMD_AUTH || (G.firebase && G.firebase.auth && G.firebase.auth()); return a && a.currentUser; } catch (e) { return null; } }
+  // The one sign-in (smd-sso.js): signed in and a fresh token, never the Firebase session read directly.
+  function user() { try { return !!(G.SMD_SSO && G.SMD_SSO.signedIn()); } catch (e) { return false; } }
+  function idToken() { try { return G.SMD_SSO && G.SMD_SSO.token ? Promise.resolve(G.SMD_SSO.token()) : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
   function online() { return !(G.navigator && G.navigator.onLine === false); }
   function reduced() { try { return !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return true; } }
   function st() { var h = host(); return h && h.store ? h.store() : null; }
@@ -80,8 +82,9 @@
 
   /* ---------- league network ---------- */
   function api(method, path, body) {
-    var u = user(); if (!u || !u.getIdToken) return Promise.reject(new Error("signin"));
-    return Promise.resolve(u.getIdToken()).then(function (tok) {
+    if (!user()) return Promise.reject(new Error("signin"));
+    return idToken().then(function (tok) {
+      if (!tok) throw new Error("signin");
       var o = { method: method, headers: { Authorization: "Bearer " + tok }, cache: "no-store" };
       if (body) { o.headers["Content-Type"] = "application/json"; o.body = JSON.stringify(body); }
       return G.fetch(API + (path ? "/" + path : ""), o);

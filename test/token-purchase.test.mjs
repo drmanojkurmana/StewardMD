@@ -1,4 +1,4 @@
-/* test/token-purchase.test.mjs — ₹499 -> 750,000 MaiK Tokens -> wallet -> spent by AI.
+/* test/token-purchase.test.mjs — ₹499 -> 500,000 MaiK Tokens -> wallet -> spent by AI.
  *
  * Drives the REAL chain with the real modules: selectAmount() builds the order exactly as the
  * checkout route does, its `key`/`months` ride in a genuine Razorpay `payment.captured` payload, and
@@ -26,15 +26,15 @@ function razorpayCaptured(sel, uid) {
   return { event: "payment.captured", payload: { payment: { entity: { notes: { uid, plan: sel.key, months: sel.months } } } } };
 }
 
-test("the Power pack is priced at ₹499 for 750,000 tokens", () => {
+test("the Power pack is priced at ₹499 for 500,000 tokens", () => {
   const sel = selectAmount({}, { pack: "power" });
   assert.equal(sel.amount, 49900, "₹499 in paise");
-  assert.equal(sel.mt, 750000);
+  assert.equal(sel.mt, 500000);
   assert.equal(sel.key, "tokens:power");
   assert.equal(sel.months, 0, "a token pack buys no subscription months");
 });
 
-test("₹499 captured -> 750,000 MaiK Tokens in the wallet", async () => {
+test("₹499 captured -> 500,000 MaiK Tokens in the wallet", async () => {
   const kv = fakeKv();
   const sel = selectAmount({}, { pack: "power" });
   const evt = razorpayCaptured(sel, UID);
@@ -42,13 +42,11 @@ test("₹499 captured -> 750,000 MaiK Tokens in the wallet", async () => {
 
   const r = await fulfilPurchase({}, notes.uid, notes.plan, notes.months, "razorpay", deps(kv));
   assert.equal(r.ok, true);
-  assert.equal(r.tokens, 750000, "the advertised pack size is what is credited");
+  assert.equal(r.tokens, 500000, "the advertised pack size is what is credited");
   assert.equal(r.email, EMAIL, "credited against the email the AI meter keys on");
-  assert.equal(inrToMt(await getCredits(kv, KEY)), 750000, "wallet reads back 750k MT");
-  // ₹499 paid buys ₹375 of AI at our internal cost — a 75% payout, vs the 50% that CREDIT_CONVERSION
-  // applies to a raw rupee top-up. That gap is a PRICING decision (owner to confirm), not a bug: the
-  // advertised pack size is deliberately what the doctor receives.
-  assert.equal(await getCredits(kv, KEY), 375, "…which is ₹375 of AI allowance");
+  assert.equal(inrToMt(await getCredits(kv, KEY)), 500000, "wallet reads back 500k MT");
+  // ₹499 paid buys 500,000 MT = ₹83.333333 of internal provider AI cost (exact 6x markup).
+  assert.equal(await getCredits(kv, KEY), mtToInr(500000), "…which is ₹83.333333 of AI allowance");
 });
 
 test("THE REGRESSION: a token pack must not grant Pro months", async () => {
@@ -58,7 +56,7 @@ test("THE REGRESSION: a token pack must not grant Pro months", async () => {
   const sel = selectAmount({}, { pack: "power" });
   await fulfilPurchase({}, UID, sel.key, sel.months, "razorpay", d);
   assert.equal(granted, false, "grantPro must never fire for a token pack (it used to, for 1 month)");
-  assert.equal(inrToMt(await getCredits(kv, KEY)), 750000);
+  assert.equal(inrToMt(await getCredits(kv, KEY)), 500000);
 });
 
 test("a subscription purchase still grants Pro, and credits nothing", async () => {
@@ -93,7 +91,7 @@ test("the bought tokens are then SPENT by AI usage, and run out honestly", async
   const env = { AI_COST_CAP_ON: "1" };
   const sel = selectAmount({}, { pack: "power" });
   await fulfilPurchase({}, UID, sel.key, sel.months, "razorpay", deps(kv));
-  assert.equal(inrToMt(await getCredits(kv, KEY)), 750000);
+  assert.equal(inrToMt(await getCredits(kv, KEY)), 500000);
 
   const cap = 2;                                  // ₹2/day free allowance
   const spend = (inr) => kv.m.set("aiu:doc:" + KEY + ":" + DAY, JSON.stringify({ cost: inr }));
@@ -102,18 +100,18 @@ test("the bought tokens are then SPENT by AI usage, and run out honestly", async
   spend(1.5);
   let c = await checkCostCap(env, kv, KEY, cap, NOW);
   assert.equal(c.ok, true);
-  assert.equal(inrToMt(await getCredits(kv, KEY)), 750000, "free allowance is used first");
+  assert.equal(inrToMt(await getCredits(kv, KEY)), 500000, "free allowance is used first");
 
-  // Over the cap by ₹10: exactly ₹10 (20,000 MT) comes out of the wallet.
+  // Over the cap by ₹10: ₹10 provider cost (60,000 MT = ₹60 retail) comes out of the wallet.
   spend(12);
   c = await checkCostCap(env, kv, KEY, cap, NOW);
   assert.equal(c.ok, true);
   assert.equal(c.onCredits, true, "AI keeps working, now on the wallet");
-  assert.equal(inrToMt(await getCredits(kv, KEY)), 750000 - 20000, "the deduction is the over-cap spend, to the token");
-  assert.equal(c.creditsMt, 730000, "and the sheet is told the balance in tokens");
+  assert.equal(inrToMt(await getCredits(kv, KEY)), 500000 - 60000, "the deduction is the over-cap spend, to the token");
+  assert.equal(c.creditsMt, 440000, "and the sheet is told the balance in tokens");
 
   // Spend the whole pack: balance floors at zero and AI is blocked, not negative.
-  spend(2 + mtToInr(750000) + 5);
+  spend(2 + mtToInr(500000) + 5);
   c = await checkCostCap(env, kv, KEY, cap, NOW);
   assert.equal(await getCredits(kv, KEY), 0);
   assert.equal(c.ok, false);
@@ -128,5 +126,5 @@ test("double-charging is impossible within a day (chargedToday tally)", async ()
   await fulfilPurchase({}, UID, "tokens:power", 0, "razorpay", deps(kv));
   kv.m.set("aiu:doc:" + KEY + ":" + DAY, JSON.stringify({ cost: 12 }));
   for (let i = 0; i < 5; i++) await checkCostCap(env, kv, KEY, 2, NOW);   // 5 gate calls, same spend
-  assert.equal(inrToMt(await getCredits(kv, KEY)), 750000 - 20000, "the same ₹10 overage is charged once, not five times");
+  assert.equal(inrToMt(await getCredits(kv, KEY)), 500000 - 60000, "the same ₹10 overage is charged once, not five times");
 });

@@ -51,7 +51,7 @@ test("quotes use the wallet unit and the server model rates", () => {
   const env = {};
   const view = researchPricingView(env);
   assert.equal(view.mtPerInr, MT_PER_INR);
-  assert.equal(view.mtPerInr, 2000, "Rs 49 pack = 50,000 MaiK Tokens");
+  assert.equal(view.mtPerInr, 6000, "Rs 10 AI cost = 60,000 MaiK Tokens (6x retail markup)");
   const q = quoteTaskPricing(env, "manuscript_draft", 6000);
   assert.ok(q.minMt > 1 && q.maxMt > q.minMt, "a draft is a token range, not 2 tokens");
   assert.ok(q.minInr > 0 && q.maxInr > q.minInr);
@@ -95,8 +95,8 @@ test("client pricing keeps multi-call task range and still fetches live /v1/ai-q
     };
     await SMD.pricing.ensureLoaded();
     const initial = SMD.pricing.quoteText("thesis_topics", { inputLength: 2647 });
-    assert.match(initial, /283 to 1,248 MaiK Tokens/, "sync fallback does not shrink multi-call range: " + initial);
-    assert.match(initial, /\*\s*\(\*Conditions apply\)/, "quotes include *Conditions apply footnote marker");
+    assert.match(initial, /354 to 1,590 MaiK Tokens\*/, "sync fallback keeps * marker: " + initial);
+    assert.ok(!/Conditions apply/i.test(initial), "inline quotes omit Conditions apply text (footer only)");
     assert.doesNotMatch(initial, /(\bRs\b|₹|\bINR\b|\$)/, "client quote omits currency: " + initial);
     await new Promise((r) => setTimeout(r, 20));
     assert.ok(seenUrls.some((u) => /\/v1\/ai-quote\?task=thesis_topics&inputChars=2647/.test(u)), "live server quote fetched: " + seenUrls.join(", "));

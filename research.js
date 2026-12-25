@@ -56,7 +56,7 @@
    * confirming that the flag is a false detection. This is legal copy, so the
    * app's no-em-dash rule does not apply to it. The only em dash is in
    * PHI_OVERRIDE_TITLE, per the approved wording, and must not be "fixed". */
-  var PHI_OVERRIDE_TITLE = "Before you send \u2014 patient information check";
+  var PHI_OVERRIDE_TITLE = "Before you send: patient information check";
   var PHI_OVERRIDE_BODY = "This text was flagged because it may contain patient identifiers. If you have checked it and it does not identify any patient, you can continue. Otherwise remove the identifiers first.";
   var PHI_OVERRIDE_CONFIRM = "By continuing, you confirm that the flagged text does not identify any patient. The text will be sent to our AI providers: Runware, which passes it to an OpenAI GPT model, and Google Vertex AI (Gemini), whose servers may be outside India. StewardMD logs this override (your user ID, the time, the type of identifier flagged and these terms version) but never the text itself.";
   var PHI_OVERRIDE_BUTTON = "False detection, ignore and go ahead";
@@ -402,6 +402,69 @@
     });
   }
 
+  function friendlyStatusMsg(statusCode) {
+    var st = Number(statusCode) || 0;
+    if (st === 0) return "Check your connection and try again.";
+    if (st === 401) return "Please sign in again to continue.";
+    if (st === 402) return "You have used today's free MaiK Tokens. Add tokens or go Pro to continue.";
+    if (st === 403) return "You don't have access to this project. Ask the owner to share it.";
+    if (st === 404) return "We couldn't find that item. Refresh and try again.";
+    if (st === 408 || st === 504 || st === 524) return "That took too long. Check your connection and try again.";
+    if (st === 409) return "Someone updated this record. Refresh to see the latest version.";
+    if (st === 429) return "Too many requests just now. Wait a moment and try again.";
+    return "Something went wrong on our side. Please try again.";
+  }
+
+  function stripRawErrorText(msg) {
+    var s = String(msg || "").trim();
+    if (!s) return "";
+    if (/HTTP\s*\d{3}|Firebase:|firestore|auth\/|Failed to fetch|NetworkError|TypeError:|SyntaxError:|ReferenceError:|Unexpected token|Unexpected end of JSON|is not valid JSON|\bat\s+\S+\s+\(|Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|PERMISSION_DENIED|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|^\d{3}$|\(\s*[45]\d{2}\s*\)|^[45]\d{2}\b/i.test(s)) {
+      return "";
+    }
+    return s;
+  }
+  SMD.stripRawErrorText = stripRawErrorText;
+
+  function buildCoverEthicsArg(iecRec, iecStatus, iecRef) {
+    var ref = String(iecRef || (iecRec && (iecRec.reference || iecRec.number || iecRec.approvalNumber)) || "").replace(/^\s+|\s+$/g, "");
+    var board = String((iecRec && (iecRec.board || iecRec.committee || iecRec.iecName || iecRec.committeeName)) || "").replace(/^\s+|\s+$/g, "");
+    var consent = String((iecRec && (iecRec.consent || iecRec.consentStatus)) || "").replace(/^\s+|\s+$/g, "");
+    if (iecStatus === "waiver" || (iecRec && iecRec.status === "waiver")) {
+      return { notRequired: true, reason: "Ethics waiver/exemption as recorded on the Ethics step" + (ref ? " (" + ref + ")" : "") + ".", board: board, number: ref, consent: consent };
+    }
+    return { notRequired: false, board: board, number: ref, consent: consent };
+  }
+
+  /* Crisp shared SVG icons (Feather/Lucide 1.85px stroke) + accessible icon-only button helper. */
+  var RMD_ICONS = {
+    save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+    edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+    trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+    add: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+    back: '<polyline points="15 18 9 12 15 6"/>',
+    close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    chevron: '<polyline points="6 9 12 15 18 9"/>'
+  };
+  function rmdIcon(name, size) {
+    var sz = size || 18;
+    var body = RMD_ICONS[name] || "";
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+  function rmdIconBtn(iconName, ariaLabel, attrs, cls) {
+    return '<button type="button" class="rmd-icon-btn' + (cls ? ' ' + cls : '') + '" aria-label="' + esc(ariaLabel) + '" title="' + esc(ariaLabel) + '"' + (attrs ? ' ' + attrs : '') + '>' + rmdIcon(iconName, 18) + '</button>';
+  }
+  function maikAskHtml(label, size) {
+    var M = G.SMD_MAIK_MARK;
+    var txt = label || "Ask MaiK";
+    var ico = M ? M.html("tile", { size: size || 26 }) : '';
+    return ico + '<span>' + (M ? M.label(txt) : esc(txt)) + '</span>';
+  }
+
   function dispatchRequest(method, path, body, options) {
     var headers = { "Accept": "application/json" };
     var opts = { method: method, headers: headers };
@@ -409,7 +472,7 @@
       headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(body);
     }
-    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
+    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|gap-check|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
     var timeoutMs = (options && options.timeout) || (isLongAiRoute ? 90000 : 30000);
     opts.timeout = timeoutMs;
     opts.readTimeout = timeoutMs;
@@ -441,7 +504,7 @@
           var statusCode = (res && res.status) || 200;
           if (statusCode >= 400 || statusCode === 0) {
             var env = (data && data.error) || {};
-            var err = new Error(env.message || ("Request failed (HTTP " + statusCode + "). Retry, or check the project role."));
+            var err = new Error(stripRawErrorText(env.message) || friendlyStatusMsg(statusCode));
             err.status = statusCode;
             err.code = env.code || ("http_" + statusCode);
             err.current = data && data.current;
@@ -459,7 +522,7 @@
           try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
           if (!res.ok) {
             var env = (data && data.error) || {};
-            var err = new Error(env.message || ("Request failed (HTTP " + res.status + "). Retry, or check the project role."));
+            var err = new Error(stripRawErrorText(env.message) || friendlyStatusMsg(res.status));
             err.status = res.status;
             err.code = env.code || ("http_" + res.status);
             err.current = data && data.current;
@@ -482,7 +545,7 @@
         throw tout;
       }
       if (e && e.code) throw e;
-      var net = new Error("Cannot reach the research service. Check the connection and retry.");
+      var net = new Error("Check your connection and try again.");
       net.code = "network";
       net.status = 0;
       throw net;
@@ -567,7 +630,7 @@
         try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
         if (!res.ok) {
           var env = (data && data.error) || {};
-          var err = new Error(env.message || ("Upload failed (HTTP " + res.status + "). Retry with a smaller file."));
+          var err = new Error(stripRawErrorText(env.message) || "Upload couldn't finish. Check your connection or try a smaller file.");
           err.status = res.status;
           err.code = env.code || ("http_" + res.status);
           throw err;
@@ -576,7 +639,7 @@
       });
     }).catch(function (e) {
       if (e && e.code) throw e;
-      var net = new Error("Cannot reach the research service. Check the connection and retry.");
+      var net = new Error("Check your connection and try again.");
       net.code = "network";
       net.status = 0;
       throw net;
@@ -584,6 +647,9 @@
   }
 
   SMD.api = { request: apiRequest, upload: apiUpload };
+  /* A tutorial reopened after the app was closed needs its practice server too,
+   * not only one launched in this session. research-tutorial.js loads first. */
+  if (typeof SMD.installTutorialApi === "function") SMD.installTutorialApi();
 
   /* Shared Phase 2 screen helpers (one escaping helper above, one date
    * formatter, one error banner, one download path). */
@@ -607,7 +673,8 @@
       if (/SocketTimeoutException|timed?\s*out|ETIMEDOUT/i.test(String(e.message || ""))) {
         return { message: "MaiK is taking longer than usual. Try again.", action: "retry", actionLabel: "Try again" };
       }
-      return { message: e.message || "Something went wrong on our side.", action: "retry", actionLabel: "Try again" };
+      var cleanMsg = stripRawErrorText(e.message);
+      return { message: cleanMsg || "Check your connection and try again.", action: "retry", actionLabel: "Try again" };
     }
     if (code === "link_unrecognised") {
       return { message: e.message || "We could not recognise this link. Check the link and try again.", action: "retry", actionLabel: "Try again" };
@@ -709,11 +776,11 @@
       return { message: e.message || "The uploaded file could not be processed. Try a selectable-text PDF or Word (.docx) file.", action: "retry", actionLabel: "Try again" };
     }
     if (code === "invalid_protocol" || code === "invalid_study" || code === "invalid_extraction") {
-      return { message: e.message || "Check the required fields and try again.", action: "retry", actionLabel: "Try again" };
+      return { message: e.message || "Check the required fields and try again.", action: "none", actionLabel: "" };
     }
     var isTimeout = code === "timeout" || code === "timed_out" || code === "SocketTimeoutException" ||
-      code === "http_504" || code === "http_524" || code === "http_408" ||
-      status === 504 || status === 524 || status === 408 ||
+      code === "http_502" || code === "http_504" || code === "http_524" || code === "http_408" ||
+      status === 502 || status === 504 || status === 524 || status === 408 ||
       /SocketTimeoutException|timed?\s*out|ETIMEDOUT|origin_response_timeout/i.test(String(code + " " + (e.message || "")));
     if (isTimeout) {
       return { message: "MaiK is taking longer than usual. Try again.", action: "retry", actionLabel: "Try again" };
@@ -727,10 +794,13 @@
   function errHtml(err, retryAttr) {
     var e = err || {};
     var f = friendlyError(e);
-    var h = '<div class="rmd-banner rmd-banner-error" role="alert">';
+    var isValOnly = f.action === "none";
+    var h = '<div class="rmd-banner ' + (isValOnly ? 'rmd-banner-warn' : 'rmd-banner-error') + '" role="alert">';
     h += '<strong>' + esc(f.message) + '</strong>';
     if (f.sub) h += '<span class="rmd-banner-sub">' + esc(f.sub) + '</span>';
-    if (f.action === "signin") {
+    if (isValOnly) {
+      // Client-side validation error: guide the user to fix fields; never show a useless Try again button.
+    } else if (f.action === "signin") {
       h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="signin">' + esc(f.actionLabel) + '</button>';
     } else if (f.action === "credits") {
       h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="credits">' + esc(f.actionLabel) + '</button>';
@@ -747,9 +817,9 @@
     } else {
       h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="retry">Try again</button>';
     }
-    if ((e.code || e.status) && e.code !== "link_unrecognised") {
+    if (!isValOnly && (e.code || e.status) && e.code !== "link_unrecognised") {
       h += '<details class="rmd-banner-details"><summary>Details for support</summary>';
-      h += '<span class="rmd-banner-code">Code: ' + esc(e.code || "unknown") + (e.status ? " (HTTP " + e.status + ")" : "") + '</span>';
+      h += '<span class="rmd-banner-code">Code: ' + esc(e.code || "unknown") + '</span>';
       h += '</details>';
     }
     h += '</div>';
@@ -1013,7 +1083,12 @@
     }, 9000) : null;
     return G.fetch(url, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) {
-        if (!r || !r.ok) throw new Error("Europe PMC HTTP " + (r ? r.status : 0));
+        if (!r || !r.ok) {
+          var epErr = new Error("Check your connection and try again.");
+          epErr.status = r ? r.status : 0;
+          epErr.code = r ? ("http_" + r.status) : "network";
+          throw epErr;
+        }
         return r.json();
       })
       .then(function (data) {
@@ -1185,7 +1260,8 @@
     flashNotice: flashNotice,
     saveProjectToAccount: saveActiveProjectToAccount,
     openPhiOverrideDialog: openPhiOverrideDialog,
-    phiNeverOverridable: phiNeverOverridable
+    phiNeverOverridable: phiNeverOverridable,
+    buildCoverEthicsArg: buildCoverEthicsArg
   };
 
   /* Shared "Ask MaiK to draft it" bar. One helper for every step: the draft
@@ -1452,7 +1528,7 @@
     var minMt = Math.max(0, Math.round(Number(q.minMt) || 0));
     var maxMt = Math.max(minMt, Math.round(Number(q.maxMt) || 0));
     var tokText = minMt === maxMt ? formatMt(minMt) : formatMtRange(minMt, maxMt);
-    return "Estimated " + tokText + "* (*Conditions apply)";
+    return "Estimated " + tokText + "*";
   }
 
   function quoteTextFor(task, opts) {
@@ -1529,7 +1605,7 @@
 
   function chargedHtml(st) {
     if (!st || st.lastCostMt == null) return "";
-    var suffix = st.lastCostMt === 0 ? " (cached or free)" : "* (*Conditions apply)";
+    var suffix = st.lastCostMt === 0 ? " (cached or free)" : "*";
     return '<p class="rmd-ai-charged" role="status">Charged: ' + esc(formatMt(st.lastCostMt)) + suffix + '</p>';
   }
 
@@ -1746,15 +1822,21 @@
     s.textContent = [
       "/* ResearchMD Shell & Overlay */",
       "#researchMD {",
-      "  /* Owner palette 2026-11-24: Deep Navy #111C44, Dark Ocean #002B4C, Cobalt #2457FF, Pale Sky #D8E3FF, Ice #C0EBFF, Cream #F8F1E4, Sand #B7AD9E, Summer Orange #F59E71 */",
+      "  /* Owner palette 2026-11-24: Deep Navy #111C44, Dark Ocean #002B4C, Cobalt #2457FF, Pale Sky #D8E3FF, Ice #C0EBFF, Cream #F8F1E4, Sand #B7AD9E, Summer Orange #F59E71 - gradient theme restored same-to-same from 2026-12-14 per owner 2026-12-21 */",
       "  --rmd-bg: #f8f1e4;",
       "  --rmd-panel: #fffdf9;",
       "  --rmd-ink: #111c44;",
+      "  --rmd-body: var(--rmd-ink);",
+      "  --rmd-card: var(--rmd-panel);",
+      "  --rmd-surface: var(--rmd-panel);",
+      "  --rmd-muted: var(--rmd-mut);",
       "  --rmd-mut: #475069;",
       "  --rmd-line: #e5ddce;",
       "  --rmd-acc: #1b41bf;",
       "  --rmd-acc-soft: #e4e9f8;",
       "  --rmd-acc-dark: #142f8c;",
+      "  --rmd-ok: #15803d;",
+      "  --rmd-ok-soft: #ecfdf5;",
       "  --rmd-warn: #a34e1c;",
       "  --rmd-warn-soft: #fdebdf;",
       "  --rmd-bad: #b42318;",
@@ -1762,6 +1844,14 @@
       "  --rmd-fill: rgba(17, 28, 68, 0.055);",
       "  --rmd-acc-grad: linear-gradient(180deg, #2349c9 0%, #1b41bf 50%, #17379f 100%);",
       "  --rmd-wash: radial-gradient(85% 60% at 0 0, rgba(216, 227, 255, 0.95) 0, rgba(216, 227, 255, 0) 72%), radial-gradient(70% 55% at 100% 0, rgba(192, 235, 255, 0.9) 0, rgba(192, 235, 255, 0) 70%), radial-gradient(45% 38% at 92% 4%, rgba(245, 158, 113, 0.22) 0, rgba(245, 158, 113, 0) 100%), linear-gradient(180deg, #dde5fa 0, #e8ecf4 40%, rgba(248, 241, 228, 0) 100%);",
+      "  --rmd-s1: 4px;",
+      "  --rmd-s2: 8px;",
+      "  --rmd-s3: 12px;",
+      "  --rmd-s4: 16px;",
+      "  --rmd-r-card: 16px;",
+      "  --rmd-r-ctl: 12px;",
+      "  --rmd-r-chip: 999px;",
+      "  --rmd-r-chk: 6px;",
       "  --rmd-logo-a: #2457ff;",
       "  --rmd-logo-b: #111c44;",
       "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(17, 28, 68, 0.22), 0 3px 8px -3px rgba(17, 28, 68, 0.28);",
@@ -1794,6 +1884,8 @@
       "  --rmd-acc: #8aa6ff;",
       "  --rmd-acc-soft: #1b2a66;",
       "  --rmd-acc-dark: #5c7fff;",
+      "  --rmd-ok: #5fd08a;",
+      "  --rmd-ok-soft: #12351f;",
       "  --rmd-warn: #f59e71;",
       "  --rmd-warn-soft: #3a2418;",
       "  --rmd-bad: #ff7b6e;",
@@ -1806,7 +1898,7 @@
       "#researchMD * { box-sizing: border-box; }",
       "#researchMD { accent-color: var(--rmd-acc); caret-color: var(--rmd-acc); }",
       "#researchMD ::selection { background: rgba(27, 65, 191, 0.2); }",
-      "#researchMD :focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "#researchMD :focus-visible:not(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]), textarea, select, [contenteditable]) { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
       "/* Top Shell Bar */",
       "#researchMD .rmd-shell-top {",
       "  display: grid;",
@@ -1823,8 +1915,9 @@
       "#researchMD .rmd-nav-back {",
       "  border: 0; background: none; color: var(--rmd-acc); font: 600 15px var(--rmd-f);",
       "  display: inline-flex; align-items: center; gap: 4px; padding: 8px 6px; cursor: pointer;",
-      "  min-height: 44px; min-width: 44px; touch-action: manipulation;",
+      "  min-height: 44px; min-width: 44px; width: auto; flex: 0 0 auto; justify-content: flex-start; white-space: nowrap; touch-action: manipulation;",
       "}",
+      "#researchMD .rmd-nav-back svg { flex: 0 0 auto; }",
       "#researchMD .rmd-shell-brand { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }",
       "#researchMD .rmd-logo { width: auto; height: 30px; flex: none; display: block; }",
       "#researchMD .rmd-shell-brand strong { font: 700 24px var(--rmd-f); letter-spacing: -0.02em; color: var(--rmd-ink); }",
@@ -1832,21 +1925,22 @@
       "#researchMD .rmd-logo-b { fill: var(--rmd-logo-b); }",
       "#researchMD .rmd-shell-brand strong b { font-weight: 800; color: var(--rmd-acc); }",
       "#researchMD .rmd-shell-brand span { font: 500 15.5px var(--rmd-f); color: var(--rmd-mut); padding-left: 2px; }",
-      "@media (max-width: 960px) { #researchMD .rmd-shell-brand span { display: none; } }",
+      "@media (max-width: 520px) { #researchMD .rmd-shell-brand span { display: none; } }",
       "#researchMD .rmd-shell-center { display: flex; align-items: center; justify-content: center; min-width: 0; }",
       "#researchMD .rmd-head-read-bar { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 440px; min-width: 0; }",
       "#researchMD .rmd-head-read-bar .rmd-head-read-input { flex: 1 1 0; width: auto; min-width: 0; height: 36px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); font: 400 13px var(--rmd-f); color: var(--rmd-ink); box-sizing: border-box; }",
       "#researchMD .rmd-head-read-bar .rmd-head-read-btn { min-height: 36px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; flex: 0 0 auto; }",
       "#researchMD .rmd-shell-right { display: flex; align-items: center; gap: 8px; justify-content: flex-end; flex: 0 0 auto; }",
-      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; flex: 0 0 auto; }",
+      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; flex: 0 0 auto; gap: 5px; border: 1px solid rgba(27, 65, 191, 0.24); background: #fbf8f1; color: var(--rmd-ink); box-shadow: 0 1px 3px rgba(17, 28, 68, 0.10); }",
+      "#researchMD .rmd-shell-right .rmd-head-rstu-btn svg { flex: 0 0 auto; color: var(--rmd-acc); }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-shell-top { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding-left: 10px; padding-right: 10px; }",
+      "  #researchMD .rmd-shell-top { grid-template-columns: minmax(0, 1fr) auto; gap: var(--rmd-s2); min-height: 48px; padding: calc(var(--rmd-s2) + env(safe-area-inset-top, 0px)) var(--rmd-s4) var(--rmd-s2); }",
       "  #researchMD .rmd-shell-brand { gap: 6px; }",
-      "  #researchMD .rmd-shell-right { gap: 5px; }",
+      "  #researchMD .rmd-shell-right { gap: 6px; }",
       "  #researchMD .rmd-sync-pill { padding: 4px 10px; font-size: 11px; min-height: 48px; min-width: 48px; }",
       "  #researchMD .rmd-shell-close { width: 44px; height: 44px; }",
       "  #researchMD .rmd-shell-center { display: none; }",
-      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; min-height: 44px; padding: 0 11px; font-size: 12px; }",
+      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; align-items: center; min-height: 44px; height: 44px; padding: 0 var(--rmd-s3); font-size: 12.5px; }",
       "}",
       "#researchMD .rmd-sync-pill {",
       "  font: 500 12px/1.3 var(--rmd-f); border-radius: 999px; padding: 6px 12px;",
@@ -1874,10 +1968,10 @@
       "#researchMD .rmd-sync-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--rmd-line); padding-top: 14px; margin-top: 4px; }",
       "#researchMD .rmd-sync-actions button, #researchMD .rmd-sync-confirm-actions button, #researchMD .rmd-sync-discard-wrap button { min-height: 44px; min-width: 44px; }",
       "#researchMD .rmd-shell-close {",
-      "  border: 0; width: 44px; height: 44px; border-radius: 999px; padding: 0; cursor: pointer;",
+      "  border: 1px solid rgba(27, 65, 191, 0.18); width: 44px; height: 44px; border-radius: 999px; padding: 0; cursor: pointer;",
       "  display: inline-flex; align-items: center; justify-content: center; flex: none;",
-      "  color: var(--rmd-ink); background: color-mix(in srgb, var(--rmd-panel) 72%, transparent);",
-      "  box-shadow: 0 1px 2px rgba(17, 28, 68, 0.12); transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);",
+      "  color: var(--rmd-ink); background: #fbf8f1;",
+      "  box-shadow: 0 1px 3px rgba(17, 28, 68, 0.12); transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);",
       "}",
       "#researchMD .rmd-shell-close:active { transform: scale(0.92); }",
       "/* Body Screen Mount */",
@@ -1885,11 +1979,14 @@
       "#researchMD .rmd-shell-body {",
       "  flex: 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;",
       "  display: flex; flex-direction: column; width: 100%; max-width: 100%; min-width: 0;",
+      "  scroll-padding-top: 64px; scroll-padding-bottom: 108px;",
       "}",
+      "#researchMD #rmdScreenBody { flex: 1 0 auto; }",
+      "#researchMD .rmd-field, #researchMD .rmd-field label, #researchMD .rmd-field input, #researchMD .rmd-field textarea, #researchMD .rmd-field select, #researchMD .rmd-form-card { scroll-margin-top: 64px; scroll-margin-bottom: 108px; }",
       "/* Common Components: Buttons, Badges, Cards */",
       "#researchMD .rmd-btn {",
       "  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;",
-      "  border: 0; border-radius: 8px; padding: 8px 14px; font: 600 14px var(--rmd-f); cursor: pointer;",
+      "  border: 0; border-radius: var(--rmd-r-ctl, 12px); padding: 8px 14px; font: 600 14px var(--rmd-f); cursor: pointer;",
       "  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), filter 140ms ease, background 140ms ease; touch-action: manipulation;",
       "}",
       "#researchMD .rmd-btn:active { transform: scale(0.97); }",
@@ -1897,7 +1994,7 @@
       "#researchMD .rmd-btn-primary { background: var(--rmd-acc-grad); color: #fff; box-shadow: var(--rmd-lift); }",
       "@media (hover: hover) { #researchMD .rmd-btn-primary:hover { filter: brightness(1.07); } }",
       "#researchMD .rmd-btn-subtle { background: var(--rmd-fill); color: var(--rmd-ink); }",
-      "#researchMD .rmd-btn-sm { padding: 5px 10px; font-size: 13px; border-radius: 6px; }",
+      "#researchMD .rmd-btn-sm { padding: 6px 12px; font-size: 13px; border-radius: var(--rmd-r-ctl, 12px); }",
       "#researchMD .rmd-btn-block { width: 100%; }",
       "#researchMD .rmd-btn-close { border: 0; background: none; color: var(--rmd-mut); font: 400 24px/1 var(--rmd-f); cursor: pointer; padding: 4px 8px; }",
       "#researchMD .rmd-badge { font: 600 11.5px var(--rmd-f); border-radius: 6px; padding: 2px 7px; display: inline-block; }",
@@ -1912,8 +2009,8 @@
       "#researchMD .rmd-status-pill { border: 0; border-radius: 999px; padding: 3px 9px; font: 600 11.5px var(--rmd-f); cursor: pointer; }",
       "#researchMD .rmd-status-verified { background: var(--rmd-acc-soft); color: var(--rmd-acc); }",
       "#researchMD .rmd-status-unverified { background: var(--rmd-warn-soft); color: var(--rmd-warn); }",
-      "#researchMD .rmd-card { background: var(--rmd-panel); border-radius: 14px; border: 1px solid var(--rmd-line); padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 3px rgba(17, 28, 68, 0.05); }",
-      "#researchMD .rmd-card-heading { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--rmd-line); font: 700 18px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
+      "#researchMD .rmd-card { background: var(--rmd-panel); border-radius: var(--rmd-r-card, 20px); border: 1px solid var(--rmd-line); padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 3px rgba(16, 24, 32, 0.04); min-width: 0; max-width: 100%; box-sizing: border-box; }",
+      "#researchMD .rmd-card-heading { margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--rmd-line); font: 700 20px/1.3 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
       "#researchMD .rmd-form { display: flex; flex-direction: column; gap: 14px; }",
       "#researchMD .rmd-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }",
       "#researchMD .rmd-ai-bar { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--rmd-line); border-radius: 12px; padding: 14px; background: var(--rmd-fill); }",
@@ -1953,16 +2050,19 @@
       "#researchMD .rmd-ai-note { display: inline-block; font: 500 11.5px var(--rmd-f); color: var(--rmd-acc); background: var(--rmd-acc-soft); border-radius: 999px; padding: 2px 8px; margin-top: 4px; }",
       "#researchMD .rmd-fillin-note { display: inline-block; font: 500 11.5px var(--rmd-f); color: var(--rmd-warn); background: var(--rmd-warn-soft); border-radius: 999px; padding: 2px 8px; margin-top: 4px; }",
       "#researchMD .rmd-consent-preview { font-size: 13.5px; color: var(--rmd-ink); background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 12px; white-space: pre-wrap; }",
-      "#researchMD .rmd-field { display: flex; flex-direction: column; gap: 5px; }",
-      "#researchMD .rmd-field label { font: 600 12.5px var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; max-width: 100%; }",
+      "#researchMD .rmd-field label { font: 500 13px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-req { color: var(--rmd-bad); }",
-      "#researchMD .rmd-field-hint { font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
-      "#researchMD input[type=text], #researchMD input[type=email], #researchMD input[type=number], #researchMD select, #researchMD textarea {",
-      "  width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f);",
+      "#researchMD .rmd-field-hint { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD input[type=text], #researchMD input[type=email], #researchMD input[type=number], #researchMD input[type=date], #researchMD select, #researchMD textarea {",
+      "  width: 100%; max-width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-ctl, 12px); padding: 10px 12px; font: 400 15px/1.4 var(--rmd-f);",
       "  color: var(--rmd-ink); background: var(--rmd-panel); outline: none;",
       "}",
+      "#researchMD input::placeholder, #researchMD textarea::placeholder { color: #8a97a3; opacity: 1; }",
+      "#researchMD input[type=checkbox] { border-radius: var(--rmd-r-chk, 6px); }",
+      "#researchMD input[type=date] { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; }",
       "#researchMD select { padding-right: 34px; text-overflow: ellipsis; }",
-      "#researchMD input:focus, #researchMD select:focus, #researchMD textarea:focus { border-color: var(--rmd-acc); box-shadow: 0 0 0 2px var(--rmd-acc-soft); }",
+      "#researchMD input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]):focus, #researchMD input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]):focus-visible, #researchMD select:focus, #researchMD select:focus-visible, #researchMD textarea:focus, #researchMD textarea:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink) 32%, var(--rmd-line)); }",
       "#researchMD .rmd-icon-btn { border: 0; background: none; color: var(--rmd-mut); cursor: pointer; padding: 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }",
       "#researchMD .rmd-icon-btn:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
       "#researchMD .rmd-icon-danger:hover { color: var(--rmd-bad); }",
@@ -1972,20 +2072,21 @@
       "#researchMD .rmd-empty-state h3 { margin: 0; font: 600 17px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-empty-state p { margin: 0; max-width: 400px; font-size: 13.5px; }",
       "/* Projects Screen */",
-      "#researchMD .rmd-projects-screen { padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 20px; max-width: 1080px; margin: 0 auto; width: 100%; }",
-      "#researchMD .rmd-screen-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }",
-      "#researchMD .rmd-screen-title { margin: 0; font: 800 24px/1.25 var(--rmd-f); letter-spacing: -0.025em; text-wrap: balance; }",
-      "#researchMD .rmd-screen-subtitle { margin: 4px 0 0; font: 400 15px/1.5 var(--rmd-f); color: var(--rmd-mut); }",
-      "#researchMD .rmd-project-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }",
-      "#researchMD .rmd-project-card { cursor: pointer; transition: transform 0.1s ease, box-shadow 0.15s ease; }",
+      "#researchMD .rmd-projects-screen { padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 20px; max-width: 1080px; margin: 0 auto; width: 100%; min-width: 0; box-sizing: border-box; }",
+      "#researchMD .rmd-screen-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; min-width: 0; max-width: 100%; }",
+      "#researchMD .rmd-screen-header > div { min-width: 0; flex: 1 1 200px; max-width: 100%; }",
+      "#researchMD .rmd-screen-title { margin: 0; font: 700 28px/1.2 var(--rmd-f); letter-spacing: -0.02em; color: var(--rmd-ink); text-wrap: balance; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }",
+      "#researchMD .rmd-screen-subtitle { margin: 4px 0 0; font: 400 15px/1.45 var(--rmd-f); color: var(--rmd-body); max-width: 100%; overflow-wrap: anywhere; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }",
+      "#researchMD .rmd-project-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; max-width: 100%; }",
+      "#researchMD .rmd-project-card { cursor: pointer; transition: transform 0.1s ease, box-shadow 0.15s ease; min-width: 0; max-width: 100%; overflow: hidden; box-sizing: border-box; }",
       "#researchMD .rmd-project-card:hover { border-color: var(--rmd-acc); }",
       "#researchMD .rmd-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }",
-      "#researchMD .rmd-card-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }",
-      "#researchMD .rmd-project-title { margin: 0; font: 700 18px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
+      "#researchMD .rmd-card-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }",
+      "#researchMD .rmd-project-title { margin: 0; font: 700 18px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; max-width: 100%; min-width: 0; overflow-wrap: anywhere; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
       "#researchMD .rmd-project-q { margin: 0; font: 400 14.5px/1.55 var(--rmd-f); color: var(--rmd-mut); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
       "#researchMD .rmd-project-meta { display: flex; align-items: center; justify-content: space-between; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); border-top: 1px solid var(--rmd-line); padding-top: 10px; margin-top: 2px; }",
       "#researchMD .rmd-meta-val { font-weight: 700; color: var(--rmd-ink); }",
-      "#researchMD .rmd-card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 4px; }",
+      "#researchMD .rmd-card-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 4px; }",
       "/* Studies Screen & Two-Pane Layout */",
       "#researchMD .rmd-studies-screen { display: flex; flex-direction: column; flex: 1; height: 100%; min-height: 0; width: 100%; max-width: 100%; min-width: 0; }",
       "#researchMD .rmd-studies-paste-wrap { width: 100%; max-width: 100%; min-width: 0; padding: 10px 14px 4px; }",
@@ -1993,7 +2094,8 @@
       "#researchMD .rmd-topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 260px; max-width: 100%; }",
       "#researchMD .rmd-topbar-left [data-rmd='to-projects'] { flex: 0 0 auto; }",
       "#researchMD .rmd-topbar-proj-info { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1 1 0; flex-wrap: wrap; }",
-      "#researchMD .rmd-topbar-proj-title { margin: 0; font: 600 16px var(--rmd-f); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+      "#researchMD .rmd-topbar-proj-title { margin: 0; font: 600 16px var(--rmd-f); max-width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+      "#researchMD .rmd-topbar-proj-info > .rmd-badge { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-sizing: border-box; }",
       "#researchMD .rmd-topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 0 1 auto; min-width: 0; max-width: 100%; }",
       "#researchMD .rmd-phone-seg { display: none; background: var(--rmd-fill); padding: 3px; border-bottom: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-seg-btn { flex: 1; min-height: 44px; box-sizing: border-box; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px; border-radius: 6px; cursor: pointer; }",
@@ -2015,8 +2117,8 @@
       "#researchMD .rmd-studies-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }",
       "#researchMD .rmd-studies-welcome-actions .rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }",
-      "#researchMD .rmd-chip { border: 0; background: var(--rmd-fill); color: var(--rmd-mut); font: 500 12.5px var(--rmd-f); border-radius: 999px; padding: 4px 10px; cursor: pointer; }",
-      "#researchMD .rmd-chip.rmd-chip-active { background: var(--rmd-acc-grad); color: #fff; font-weight: 600; }",
+      "#researchMD .rmd-chip { border: 1px solid transparent; background: var(--rmd-fill); color: var(--rmd-mut); font: 500 12.5px var(--rmd-f); border-radius: 999px; padding: 4px 10px; cursor: pointer; min-height: 36px; }",
+      "#researchMD .rmd-chip.rmd-chip-active { background: var(--rmd-acc-soft); color: var(--rmd-acc); border-color: rgba(27, 65, 191, 0.35); font-weight: 600; }",
       "#researchMD .rmd-studies-list { display: flex; flex-direction: column; min-width: 0; }",
       "#researchMD .rmd-study-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--rmd-line); cursor: pointer; transition: background 0.1s ease; min-width: 0; max-width: 100%; }",
       "#researchMD .rmd-study-row:hover { background: var(--rmd-acc-soft); }",
@@ -2115,14 +2217,16 @@
       "#researchMD .rmd-fig-custom-actions .rmd-btn { min-height: 48px; }",
       "#researchMD .rmd-mobile-back-studies { display: none; margin-bottom: 10px; }",
       "/* Modals */",
-      "#researchMD .rmd-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10060; display: flex; align-items: center; justify-content: center; padding: 16px; }",
-      "#researchMD .rmd-modal-card { background: var(--rmd-panel); border-radius: 14px; width: 100%; max-width: 500px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }",
+      "#researchMD .rmd-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10060; display: flex; align-items: center; justify-content: center; padding: 16px 16px max(24px, env(safe-area-inset-bottom, 0px)); }",
+      "#researchMD .rmd-modal-card { background: var(--rmd-panel); border-radius: 14px; width: 100%; max-width: 500px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); max-height: calc(90vh - env(safe-area-inset-bottom, 0px)); overflow-y: auto; }",
       "#researchMD .rmd-modal-wide { max-width: 680px; }",
       "#researchMD .rmd-modal-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rmd-line); padding-bottom: 10px; }",
       "#researchMD .rmd-modal-header h3 { margin: 0; font: 700 17px var(--rmd-f); }",
       "#researchMD .rmd-modal-warn { border-bottom-color: var(--rmd-warn); }",
       "#researchMD .rmd-warn-hdr-icon { color: var(--rmd-warn); flex-shrink: 0; margin-right: 8px; }",
-      "#researchMD .rmd-modal-footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--rmd-line); padding-top: 12px; margin-top: 6px; }",
+      "#researchMD .rmd-modal-footer { position: sticky; bottom: -22px; background: var(--rmd-panel); z-index: 2; display: flex; align-items: center; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--rmd-line); padding: 12px 0 max(20px, env(safe-area-inset-bottom, 0px)); margin-top: 6px; }",
+      "#researchMD #rmdProjCreateErr, #researchMD #rmdRenameErr { margin-bottom: 6px; position: relative; z-index: 1; scroll-margin-bottom: 84px; }",
+      "#researchMD #rmdProjCreateErr:empty, #researchMD #rmdRenameErr:empty { display: none; }",
       "/* Glossary sheet */",
       "#researchMD .rmd-glossary-card { max-width: 560px; }",
       "#researchMD .rmd-glossary-search { width: 100%; box-sizing: border-box; font: 400 15px var(--rmd-f); padding: 10px 12px; border: 1px solid var(--rmd-line); border-radius: 10px; background: var(--rmd-fill); color: var(--rmd-ink); }",
@@ -2149,10 +2253,15 @@
       "#researchMD .rmd-conflict-ver { font-size: 12px; color: var(--rmd-mut); }",
       "/* Responsive Breakpoints: Tablet (>= 768px) vs Phone (< 768px) */",
       "@media (max-width: 767px) {",
+      "  #researchMD .rmd-shell-tabs { padding: 2px 10px 6px; }",
+      "  #researchMD #rmdHelpWrap { padding: 0 10px; }",
       "  #researchMD .rmd-studies-screen { flex: 0 0 auto; height: auto; min-height: 0; overflow: visible; }",
+      "  #researchMD .rmd-studies-topbar { padding: 8px 12px; gap: 8px; }",
+      "  #researchMD .rmd-studies-topbar [data-rmd='to-projects'] { display: none; }",
+      "  #researchMD .rmd-pane-header { padding: 8px 12px; }",
+      "  #researchMD .rmd-study-row { flex-wrap: wrap; padding: 10px 12px; }",
       "  #researchMD .rmd-topbar-actions { width: 100%; }",
       "  #researchMD .rmd-topbar-actions .rmd-btn { flex: 1 1 auto; min-height: 44px; min-width: 0; max-width: 100%; }",
-      "  #researchMD .rmd-study-row { flex-wrap: wrap; }",
       "  #researchMD .rmd-split-layout { flex-direction: column; flex: none; min-height: auto; overflow: visible; min-width: 0; width: 100%; }",
       "  #researchMD .rmd-pane-left { flex: none; border-right: 0; min-width: 0; width: 100%; overflow-y: visible; }",
       "  #researchMD .rmd-pane-right { flex: none; padding: 14px; min-width: 0; width: 100%; overflow-y: visible; }",
@@ -2172,28 +2281,77 @@
       "}",
       "#researchMD .rmd-topbar-proj-info .rmd-badge { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
       "@media (min-width: 768px) {",
-      "  #researchMD .rmd-project-grid { grid-template-columns: 1fr 1fr; }",
+      "  #researchMD .rmd-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }",
+      "  #researchMD .rmd-projects-screen, #researchMD .rmd-p2-screen { max-width: 1240px; padding: 20px max(24px, env(safe-area-inset-right)) 52px max(24px, env(safe-area-inset-left)); }",
+      "  #researchMD .rmd-shell-tabs { padding: 6px max(24px, env(safe-area-inset-right)) 10px max(24px, env(safe-area-inset-left)); gap: 8px; }",
+      "  #researchMD .rmd-tab { min-height: 44px; padding: 8px 16px; font-size: 14px; }",
+      "  #researchMD .rmd-modal-wide { max-width: 760px; }",
+      "  #researchMD .rmd-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }",
+      "}",
+      "@media (min-width: 768px) and (max-width: 1023px) {",
+      "  #researchMD .rmd-run-layout { grid-template-columns: 245px minmax(0, 1fr); gap: 16px; padding: 16px 20px 44px; }",
+      "  #researchMD .rmd-pane-left { flex: 0 0 36%; min-width: 250px; }",
       "}",
       "@media (min-width: 1024px) {",
-      "  #researchMD .rmd-project-grid { grid-template-columns: 1fr 1fr 1fr; }",
+      "  #researchMD .rmd-project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }",
       "}",
       "/* Phase 2: shell screen tabs */",
-      "#researchMD .rmd-shell-tabs { position: relative; display: flex; gap: 6px; padding: 4px 14px 10px; overflow-x: auto; scroll-padding-inline: 14px; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; }",
+      "#researchMD .rmd-shell-tabs-wrap { position: relative; display: flex; align-items: center; gap: 4px; padding: 0 8px; min-width: 0; max-width: 100%; box-sizing: border-box; background: linear-gradient(180deg, #e9f0fc 0%, #f7f4ec 100%); }",
+      "#researchMD .rmd-shell-tabs { position: relative; flex: 1; min-width: 0; display: flex; gap: 6px; padding: 4px 6px 8px; overflow-x: auto; scroll-padding-inline: 12px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; }",
       "#researchMD .rmd-shell-tabs::-webkit-scrollbar { display: none; }",
-      "#researchMD .rmd-tab { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 8px 12px; border-radius: 999px; cursor: pointer; min-height: 44px; white-space: nowrap; touch-action: manipulation; }",
-      "@media (hover: hover) and (pointer: fine) {",
-      "  #researchMD .rmd-tab:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
-      "  #researchMD .rmd-tab.rmd-tab-active:hover { background: var(--rmd-acc-grad); color: #fff; }",
+      "#researchMD .rmd-shell-tabs-wrap.has-left .rmd-shell-tabs { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 100%); mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 100%); }",
+      "#researchMD .rmd-shell-tabs-wrap.has-right .rmd-shell-tabs { -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent 100%); }",
+      "#researchMD .rmd-shell-tabs-wrap.has-left.has-right .rmd-shell-tabs { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }",
+      "#researchMD .rmd-tabs-cue { position: static; transform: none; flex: 0 0 28px; width: 28px; height: 34px; padding: 0; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-acc); font: 700 18px/1 var(--rmd-f); display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 1px 3px rgba(17, 28, 68, 0.08); touch-action: manipulation; }",
+      "#researchMD .rmd-tabs-cue-l { order: 0; }",
+      "#researchMD .rmd-shell-tabs { order: 1; }",
+      "#researchMD .rmd-tabs-cue-r { order: 2; }",
+      "#researchMD .rmd-shell-tabs-wrap.has-left .rmd-tabs-cue-l { display: inline-flex; }",
+      "#researchMD .rmd-shell-tabs-wrap.has-right .rmd-tabs-cue-r { display: inline-flex; }",
+      "#researchMD .rmd-tab { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(27, 65, 191, 0.14); background: rgba(251, 248, 241, 0.92); font: 500 13px/1.2 var(--rmd-f); color: var(--rmd-ink); padding: 6px 12px; border-radius: var(--rmd-r-chip, 999px); cursor: pointer; min-height: 40px; white-space: nowrap; max-width: none; overflow: visible; touch-action: manipulation; box-shadow: 0 1px 2px rgba(17, 28, 68, 0.05); }",
+      "#researchMD .rmd-tab-ico { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 1; }",
+      "#researchMD .rmd-tab-lbl { display: inline; }",
+      "@media (max-width: 767px) {",
+      "  #researchMD .rmd-shell-tabs-wrap:not(.rmd-shell-tabs-more-wrap) { padding: 0 var(--rmd-s4); }",
+      "  #researchMD .rmd-shell-tabs-wrap:not(.rmd-shell-tabs-more-wrap) .rmd-tabs-cue { display: none !important; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex-wrap: wrap; gap: 6px; padding: 4px 0 var(--rmd-s2); overflow-x: visible; -webkit-mask-image: none; mask-image: none; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { width: 100%; margin: 0; box-sizing: border-box; gap: 4px; padding: 0 6px; font-size: 12px; line-height: 1; min-width: 0; height: 44px; min-height: 44px; max-width: none; overflow: visible; justify-content: center; align-items: center; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab .rmd-tab-lbl { display: inline; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab-wide { grid-column: span 2; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab.rmd-tab-active { padding: 0 6px; }",
       "}",
-      "#researchMD .rmd-tab-active { background: var(--rmd-acc-grad); color: #fff; font-weight: 600; box-shadow: var(--rmd-lift); }",
+      "@media (hover: hover) and (pointer: fine) {",
+      "  #researchMD .rmd-tab:hover { background: #fbf8f1; color: var(--rmd-ink); border-color: rgba(27, 65, 191, 0.28); }",
+      "  #researchMD .rmd-tab.rmd-tab-active:hover { background: var(--rmd-acc-grad); color: #ffffff; }",
+      "}",
+      "#researchMD .rmd-tab-active { background: var(--rmd-acc-grad); color: #ffffff; border-color: transparent; font-weight: 600; box-shadow: 0 2px 6px rgba(27, 65, 191, 0.30); }",
+      "#researchMD .rmd-tab-active .rmd-tab-ico, #researchMD .rmd-tab-active .rmd-tab-lbl { color: #ffffff; }",
+      "@keyframes rmdScreenEnter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }",
+      "#researchMD #rmdScreenBody.rmd-screen-enter { animation: rmdScreenEnter 160ms ease-out; }",
       "#researchMD button:focus-visible, #researchMD a:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
       "/* Phase 2: shared screen scaffolding */",
-      "#researchMD .rmd-p2-screen { padding: 16px 16px 48px; display: flex; flex-direction: column; gap: 16px; max-width: 1080px; margin: 0 auto; width: 100%; }",
+      "#researchMD .rmd-p2-screen { padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 16px; max-width: 1080px; margin: 0 auto; width: 100%; min-width: 0; box-sizing: border-box; }",
       "#researchMD .rmd-p2-cols { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }",
       "#researchMD .rmd-banner { border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; align-items: flex-start; }",
+      "#researchMD .rmd-banner.rmd-banner-compact { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 6px 10px; margin: 4px 0 2px; font-size: 12.5px; }",
+      "#researchMD .rmd-banner.rmd-banner-compact > span { flex: 1 1 180px; min-width: 0; line-height: 1.3; }",
+      "#researchMD .rmd-banner.rmd-banner-compact .rmd-btn { background: var(--rmd-panel); color: var(--rmd-acc); border: 1px solid rgba(27, 65, 191, 0.25); flex: 0 0 auto; }",
       "#researchMD .rmd-banner-error { background: var(--rmd-bad-soft); border: 1px solid var(--rmd-bad); color: var(--rmd-bad); }",
       "#researchMD .rmd-banner-warn { background: var(--rmd-warn-soft); border: 1px solid var(--rmd-warn); color: var(--rmd-warn); }",
       "#researchMD .rmd-banner-info { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-acc); color: var(--rmd-acc); }",
+      "#researchMD .rmd-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-ctl); background: var(--rmd-panel); color: var(--rmd-ink); cursor: pointer; flex: 0 0 auto; transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s; -webkit-tap-highlight-color: transparent; }",
+      "#researchMD .rmd-icon-btn:hover { background: var(--rmd-fill); border-color: rgba(20, 32, 43, 0.24); }",
+      "#researchMD .rmd-icon-btn:active { transform: scale(0.95); }",
+      "#researchMD .rmd-icon-btn:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "#researchMD .rmd-icon-btn-primary { background: var(--rmd-acc); border-color: var(--rmd-acc); color: #ffffff; }",
+      "#researchMD .rmd-icon-btn-primary:hover { background: var(--rmd-acc-dark); border-color: var(--rmd-acc-dark); color: #ffffff; }",
+      "#researchMD .rmd-icon-btn-quiet { background: transparent; border-color: transparent; color: var(--rmd-mut); }",
+      "#researchMD .rmd-icon-btn-quiet:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
+      "#researchMD .rmd-icon-btn-danger:hover, #researchMD .rmd-icon-btn-danger:active { background: var(--rmd-bad-soft); border-color: rgba(180, 35, 24, 0.25); color: var(--rmd-bad); }",
+      "#researchMD .rmd-disclosure-summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 15px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-disclosure-summary::-webkit-details-marker { display: none; }",
+      "#researchMD .rmd-disclosure-chev { flex: 0 0 auto; color: var(--rmd-mut); transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1); }",
+      "#researchMD details[open] > .rmd-disclosure-summary .rmd-disclosure-chev { transform: rotate(180deg); }",
       "#researchMD .rmd-banner-code { font: 500 11.5px var(--rmd-mono); opacity: 0.85; }",
       "#researchMD .rmd-loading { padding: 16px 0; text-align: left; color: var(--rmd-ink); font-size: 15px; }",
       "#researchMD .rmd-loading-box { padding: 8px 0; }",
@@ -2240,7 +2398,7 @@
       "#researchMD .rmd-decision-uncertain { color: var(--rmd-warn); font-weight: 600; }",
       "#researchMD .rmd-progress-line { font: 500 12.5px var(--rmd-f); color: var(--rmd-mut); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
       "/* Phase 2: PRISMA */",
-      "#researchMD .rmd-prisma-svg { width: 100%; min-width: 560px; height: auto; display: block; }",
+      "#researchMD .rmd-prisma-svg { width: 100%; min-width: 0; max-width: 100%; height: auto; display: block; }",
       "#researchMD .rmd-count-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }",
       "#researchMD .rmd-count-table td { padding: 8px 10px; border-bottom: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-count-table td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }",
@@ -2272,7 +2430,8 @@
       "  #researchMD .rmd-pane-right { padding: 18px 16px 40px; }",
       "  #researchMD .rmd-modal-card { max-width: 880px; }",
       "  #researchMD .rmd-modal-wide { max-width: 880px; }",
-      "  #researchMD .rmd-shell-tabs { flex-wrap: wrap; overflow-x: visible; padding-left: 24px; padding-right: 24px; }",
+      "  #researchMD .rmd-shell-tabs { flex-wrap: wrap; overflow-x: visible; padding-left: 24px; padding-right: 24px; -webkit-mask-image: none; mask-image: none; }",
+      "  #researchMD .rmd-tabs-cue { display: none !important; }",
       "  #researchMD #rmdHelpWrap { padding: 0 24px; }",
       "  #researchMD .rmd-btn { min-height: 44px; }",
       "  #researchMD .rmd-tab { min-height: 44px; }",
@@ -2358,21 +2517,22 @@
       "#researchMD .rmd-banner-sub { display: block; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); margin-top: 2px; }",
       "#researchMD .rmd-banner-details { margin-top: 6px; font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-banner-details summary { cursor: pointer; }",
-      "#researchMD .rmd-step-banner { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-line); border-radius: 10px; margin: 8px 0; padding: 8px 10px; font: 500 13px var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-step-line { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }",
-      "#researchMD .rmd-step-text { flex: 1 1 180px; min-width: 0; line-height: 1.35; }",
+      "#researchMD .rmd-step-banner { background: linear-gradient(180deg, #eef3fd 0%, #e5edfc 100%); border: 1px solid rgba(27, 65, 191, 0.22); border-radius: var(--rmd-r-ctl, 12px); margin: var(--rmd-s2) 0 0; padding: 2px 6px 2px var(--rmd-s3); font: 500 12.5px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-step-line { display: flex; align-items: center; justify-content: space-between; gap: var(--rmd-s2); flex-wrap: nowrap; }",
+      "#researchMD .rmd-step-text { flex: 1 1 auto; min-width: 0; line-height: 1.3; }",
       "#researchMD .rmd-step-text strong { color: var(--rmd-acc); font-weight: 700; }",
-      "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }",
-      "#researchMD .rmd-step-next { border: 0; background: var(--rmd-acc-grad); color: #fff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
-      "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); cursor: pointer; padding: 6px 6px; min-height: 44px; text-decoration: underline; touch-action: manipulation; }",
-      "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
+      "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-left: auto; }",
+      "#researchMD .rmd-step-next { border: 1px solid rgba(27, 65, 191, 0.28); background: #fbf8f1; color: var(--rmd-acc); border-radius: 999px; padding: 4px 10px; font: 600 12px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; box-shadow: 0 1px 2px rgba(17, 28, 68, 0.08); }",
+      "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12px var(--rmd-f); cursor: pointer; padding: 4px 6px; min-height: 44px; min-width: 44px; text-decoration: underline; touch-action: manipulation; white-space: nowrap; }",
+      "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 0; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-step-banner { padding: 6px 10px; font-size: 12px; }",
-      "  #researchMD .rmd-step-line { flex-wrap: nowrap; gap: 6px; }",
-      "  #researchMD .rmd-step-text { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
-      "  #researchMD .rmd-step-next { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; font-size: 12px; min-height: 44px; }",
-      "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; padding: 6px 6px; }",
+      "  #researchMD .rmd-step-banner { padding: 2px 6px 2px var(--rmd-s3); font-size: 12.5px; }",
+      "  #researchMD .rmd-step-line { flex-wrap: nowrap; gap: 4px 8px; }",
+      "  #researchMD .rmd-step-text { flex: 1 1 auto; min-width: 0; white-space: normal; line-height: 1.3; overflow: visible; }",
+      "  #researchMD .rmd-step-actions { flex: 0 0 auto; justify-content: flex-end; }",
+      "  #researchMD .rmd-step-next { max-width: none; overflow: visible; white-space: nowrap; padding: 4px 10px; font-size: 12px; min-height: 44px; }",
+      "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; min-width: 44px; padding: 4px 6px; }",
       "  #researchMD .rmd-step-dismiss { min-height: 44px; min-width: 44px; }",
       "}",
       "#researchMD .rmd-step-tip { margin-top: 6px; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-mut); border-top: 1px solid var(--rmd-line); padding-top: 6px; }",
@@ -2381,10 +2541,14 @@
       "#researchMD .rmd-tab-later { color: var(--rmd-mut); opacity: 1; }",
       "#researchMD .rmd-tab-more { font-weight: 600; }",
       "#researchMD .rmd-tab-stepback { color: var(--rmd-acc); font-weight: 600; }",
-      "#researchMD .rmd-shell-tabs-more { padding-top: 0; }",
-      "#researchMD .rmd-more-search { padding: 0 14px 6px; display: flex; align-items: center; gap: 8px; }",
+      "#researchMD .rmd-shell-tabs-more-wrap { flex: 0 0 auto; }",
+      "#researchMD .rmd-shell-tabs-more { padding-top: 0; flex: 1 1 0; min-width: 0; overflow-x: auto; align-items: center; gap: 4px; scroll-padding-inline: 12px; }",
+      "#researchMD .rmd-shell-tabs-more .rmd-tab { gap: 4px; padding: 5px 10px; font-size: 12.5px; min-width: 44px; min-height: 44px; flex: 0 0 auto; }",
+      "#researchMD .rmd-shell-tabs-more .rmd-tab .rmd-tab-lbl { display: inline; }",
+      "#researchMD .rmd-more-search { flex: 0 0 auto; padding: 0 14px 6px; display: flex; align-items: center; gap: 8px; }",
       "#researchMD .rmd-more-search-input { width: 100%; max-width: 420px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 400 13.5px var(--rmd-f); box-sizing: border-box; }",
-      "#researchMD .rmd-proj-progress { padding: 0 14px 8px; display: flex; flex-direction: column; gap: 5px; }",
+      "#researchMD .rmd-proj-progress { padding: 4px 16px 10px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--rmd-line); background: var(--rmd-bg); position: relative; z-index: 9; box-shadow: 0 6px 10px -8px rgba(17, 28, 68, 0.16); }",
+      "#researchMD .rmd-proj-progress.rmd-proj-progress-slim { padding: 2px 16px 8px; gap: 0; border-bottom: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-proj-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
       "#researchMD .rmd-proj-progress-txt { font: 500 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-proj-progress-txt strong { color: var(--rmd-ink); font-weight: 600; }",
@@ -2393,6 +2557,7 @@
       "#researchMD .rmd-proj-bar { width: 100%; height: 4px; border-radius: 999px; background: var(--rmd-line); overflow: hidden; }",
       "#researchMD .rmd-proj-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--rmd-acc); transition: width 180ms ease; }",
       "@media (min-width: 768px) { #researchMD .rmd-more-search, #researchMD .rmd-proj-progress { padding-left: 24px; padding-right: 24px; } }",
+      "#researchMD #rmdHelpWrap, #researchMD #rmdTutWrap { flex: 0 0 auto; }",
       "#researchMD #rmdHelpWrap { padding: 0 16px; }",
       "#researchMD #rmdHelpWrap:empty { padding: 0; }",
       "#researchMD .rmd-help-card { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 8px 12px; margin: 8px 0; font: 400 13px var(--rmd-f); color: var(--rmd-ink); }",
@@ -2409,8 +2574,14 @@
       "#researchMD .rmd-start-choice { text-align: left; background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 14px 16px; cursor: pointer; font: 600 15px var(--rmd-f); color: var(--rmd-ink); display: flex; flex-direction: column; gap: 4px; }",
       "#researchMD .rmd-start-choice span { font: 400 13px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-start-choice:hover { border-color: var(--rmd-acc); }",
-      "#researchMD .rmd-ready-list { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }",
-      "#researchMD .rmd-ready-list li { display: flex; align-items: center; gap: 8px; font: 400 14px var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-ready-screen, #researchMD .rmd-iec-screen, #researchMD .rmd-plan-screen { padding: var(--rmd-s3) var(--rmd-s4) 124px; gap: var(--rmd-s3); }",
+      "#researchMD .rmd-ready-screen .rmd-card, #researchMD .rmd-iec-screen .rmd-card, #researchMD .rmd-plan-screen .rmd-card { padding: 14px var(--rmd-s4); border-radius: var(--rmd-r-card, 16px); }",
+      "#researchMD .rmd-ready-screen h3, #researchMD .rmd-iec-screen h3 { margin: 0 0 var(--rmd-s2); font-size: 16.5px; line-height: 1.3; }",
+      "#researchMD .rmd-ready-list { list-style: none; margin: 0 0 var(--rmd-s2); padding: 0; display: flex; flex-direction: column; gap: 6px; }",
+      "#researchMD .rmd-ready-list li { display: flex; align-items: flex-start; gap: 10px; font: 400 13.5px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-ready-list .rmd-badge { min-width: 68px; text-align: center; justify-content: center; flex: 0 0 auto; margin-top: 1px; }",
+      "#researchMD .rmd-ready-screen .rmd-help-eg { margin: 0 0 10px; font-size: 13px; line-height: 1.35; }",
+      "#researchMD .rmd-ready-screen .rmd-btn-primary { width: 100%; justify-content: center; }",
       "#researchMD .rmd-format-check-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }",
       "#researchMD .rmd-format-check-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--rmd-line); border-radius: 8px; background: var(--rmd-fill); }",
       "#researchMD .rmd-format-check-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 0; }",
@@ -2418,22 +2589,32 @@
       "#researchMD .rmd-format-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }",
       "#researchMD .rmd-format-check-label { font: 600 13.5px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-format-check-detail { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); line-height: 1.4; }",
-      "#researchMD .rmd-shell-footer { display: flex; justify-content: center; padding: 10px 16px 14px; }",
-      "#researchMD .rmd-footer-feedback { background: none; border: none; padding: 10px 14px; min-height: 44px; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; cursor: pointer; }",
+      "#researchMD .rmd-ready-screen { padding-bottom: max(124px, calc(96px + env(safe-area-inset-bottom, 0px))); scroll-padding-bottom: 124px; }",
+      "#researchMD .rmd-ready-screen .rmd-field-hint, #researchMD .rmd-ready-screen #rmdSpPreview { scroll-margin-bottom: 124px; }",
+      "#researchMD .rmd-ready-screen .rmd-btn { min-height: 44px; }",
+      "#researchMD .rmd-ready-screen .rmd-sp-zip { width: 100%; margin: 8px 0; }",
+      "#researchMD .rmd-ready-screen textarea { width: 100%; box-sizing: border-box; resize: vertical; }",
+      "#researchMD .rmd-ready-screen .rmd-sp-use { width: 100%; margin-top: 6px; text-align: left; white-space: normal; font-weight: 500; line-height: 1.35; }",
+      "#researchMD .rmd-sp-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 500 14px/1.35 var(--rmd-f); color: var(--rmd-ink); cursor: pointer; }",
+      "#researchMD .rmd-sp-check input { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; accent-color: var(--rmd-acc); }",
+      "#researchMD .rmd-shell-footer { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; padding: 6px 12px max(24px, env(safe-area-inset-bottom, 0px)); margin-top: auto; border-top: 1px solid var(--rmd-line); flex: 0 0 auto; }",
+      "#researchMD .rmd-footer-feedback { background: none; border: none; padding: 4px 8px; min-height: 28px; font: 500 11px/1.2 var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }",
+      "#researchMD .rmd-footer-conditions { background: none; border: none; padding: 4px 8px; min-height: 28px; font: 400 11px/1.2 var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }",
       "#researchMD .rmd-feedback-card { max-width: 480px; }",
       "#researchMD .rmd-feedback-note { font: 400 13px var(--rmd-f); color: var(--rmd-mut); margin: 8px 0; }",
       "#researchMD .rmd-feedback-text { width: 100%; box-sizing: border-box; font: 400 14px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 10px; resize: vertical; }",
       "#researchMD .rmd-feedback-status { font: 400 13px var(--rmd-f); color: var(--rmd-mut); margin: 8px 0; min-height: 18px; }",
       "#researchMD .rmd-feedback-actions { display: flex; gap: 8px; margin-top: 4px; }",
-      "#researchMD .rmd-tut-bar { margin: 8px 16px 0; padding: 12px 14px; border: 1.5px solid var(--rmd-acc); border-radius: 12px; background: var(--rmd-panel); box-sizing: border-box; }",
-      "#researchMD .rmd-tut-compact { display: flex; align-items: center; gap: 8px; justify-content: space-between; min-width: 0; }",
-      "#researchMD .rmd-tut-compact-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }",
-      "#researchMD .rmd-tut-compact-line { margin: 0; font: 600 13px/1.35 var(--rmd-f); color: var(--rmd-ink); display: flex; align-items: center; gap: 6px; min-width: 0; }",
-      "#researchMD .rmd-tut-step-tag { color: var(--rmd-acc); font-weight: 700; flex: 0 0 auto; white-space: nowrap; }",
-      "#researchMD .rmd-tut-short { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }",
-      "#researchMD .rmd-tut-meta { margin: 0; font: 500 11.5px/1.3 var(--rmd-f); color: var(--rmd-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
-      "#researchMD .rmd-tut-compact-btns { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }",
-      "#researchMD .rmd-tut-compact-btns .rmd-btn { min-height: 44px; min-width: 44px; white-space: nowrap; }",
+      "#researchMD .rmd-tut-bar { margin: 12px 20px 0; padding: 16px 20px; border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-card, 20px); background: var(--rmd-panel); box-sizing: border-box; box-shadow: 0 1px 3px rgba(16, 24, 32, 0.04); }",
+      "#researchMD .rmd-tut-compact { display: flex; flex-direction: column; gap: 12px; min-width: 0; }",
+      "#researchMD .rmd-tut-compact-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }",
+      "#researchMD .rmd-tut-eyebrow { margin: 0; font: 700 11px/1.2 var(--rmd-f); letter-spacing: 0.06em; text-transform: uppercase; color: var(--rmd-mut); }",
+      "#researchMD .rmd-tut-title { margin: 0; font: 600 17px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
+      "#researchMD .rmd-tut-meta { margin: 2px 0 0; font: 500 13px/1.4 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-tut-compact-btns { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; }",
+      "#researchMD .rmd-tut-compact-btns .rmd-btn { min-height: 44px; white-space: nowrap; }",
+      "#researchMD .rmd-tut-success { margin: 10px 0 0; padding: 4px 0 0; display: flex; align-items: flex-start; gap: 8px; font: 500 14px/1.45 var(--rmd-f); color: var(--rmd-ok); animation: rmdScreenEnter 160ms ease-out; }",
+      "#researchMD .rmd-tut-success svg { flex: 0 0 auto; margin-top: 2px; }",
       "#researchMD .rmd-tut-toggle { display: inline-flex; align-items: center; gap: 4px; }",
       "#researchMD .rmd-tut-toggle svg { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }",
       "#researchMD .rmd-tut-toggle[aria-expanded=\"true\"] svg { transform: rotate(180deg); }",
@@ -2450,11 +2631,7 @@
       "#researchMD .rmd-tut-how-tip[hidden] { display: none; }",
       "#researchMD .rmd-tut-how-tip p { margin: 3px 0; }",
       "@media (max-width: 600px) {",
-      "  #researchMD .rmd-tut-bar { margin: 6px 10px 0; padding: 8px 10px; border-radius: 10px; }",
-      "  #researchMD .rmd-tut-compact { flex-wrap: wrap; gap: 6px; }",
-      "  #researchMD .rmd-tut-compact-main { flex: 1 1 100%; }",
-      "  #researchMD .rmd-tut-short { white-space: normal; }",
-      "  #researchMD .rmd-tut-compact-btns .rmd-btn { padding: 6px 10px; font-size: 12.5px; }",
+      "  #researchMD .rmd-tut-bar { margin: 12px 16px 0; padding: 16px; border-radius: var(--rmd-r-card, 20px); }",
       "  #researchMD .rmd-tut-def { margin-left: 0; }",
       "}",
       "@media (prefers-reduced-motion: reduce) {",
@@ -2492,6 +2669,49 @@
       "#researchMD .rmd-phi-ovr-note { margin: 0; padding: 10px 12px; background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; font: 400 12.5px/1.5 var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-phi-ovr-footer .rmd-btn:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
       "#researchMD .rmd-phi-ovr-footer { flex-wrap: wrap; }",
+      "/* Dark header: shell/tab/banner surfaces follow the dark vars (were hard-coded light) */",
+      "body.dark #researchMD .rmd-shell-top, body.v3-dark #researchMD .rmd-shell-top { background: linear-gradient(180deg, #16235c 0%, #111c44 100%); }",
+      "body.dark #researchMD .rmd-shell-tabs-wrap, body.v3-dark #researchMD .rmd-shell-tabs-wrap { background: linear-gradient(180deg, #111c44 0%, var(--rmd-bg) 100%); }",
+      "body.dark #researchMD .rmd-tab, body.v3-dark #researchMD .rmd-tab { background: var(--rmd-panel); border-color: var(--rmd-line); color: var(--rmd-ink); }",
+      "body.dark #researchMD .rmd-tab-active, body.v3-dark #researchMD .rmd-tab-active { background: var(--rmd-acc-grad); color: #ffffff; border-color: transparent; }",
+      "body.dark #researchMD .rmd-shell-right .rmd-head-rstu-btn, body.dark #researchMD .rmd-shell-close, body.v3-dark #researchMD .rmd-shell-right .rmd-head-rstu-btn, body.v3-dark #researchMD .rmd-shell-close { background: var(--rmd-panel); border-color: var(--rmd-line); color: var(--rmd-ink); }",
+      "body.dark #researchMD .rmd-step-banner, body.v3-dark #researchMD .rmd-step-banner { background: var(--rmd-acc-soft); border-color: var(--rmd-line); }",
+      "body.dark #researchMD .rmd-step-next, body.v3-dark #researchMD .rmd-step-next { background: var(--rmd-panel); border-color: var(--rmd-line); }",
+      "/* hdrfix2: one header family. Back, Read paper, Close and every tab are the same 44px tonal control; the tab row",
+      "   sits on the same wash as the header (no second band); one gutter (16px phone, 24px tablet) for header, tabs,",
+      "   step banner and screen so every left edge lines up. */",
+      "#researchMD { --rmd-gutter: 16px; --rmd-tonal-bg: rgba(255, 253, 249, 0.92); --rmd-tonal-bd: rgba(27, 65, 191, 0.16); }",
+      "@media (min-width: 768px) { #researchMD { --rmd-gutter: 24px; } }",
+      "#researchMD .rmd-shell-top { padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "#researchMD .rmd-nav-back, #researchMD .rmd-shell-right .rmd-head-rstu-btn, #researchMD .rmd-shell-close, #researchMD .rmd-tab {",
+      "  height: 44px; min-height: 44px; box-sizing: border-box; border-radius: 999px; border: 1px solid var(--rmd-tonal-bd);",
+      "  background: var(--rmd-tonal-bg); color: var(--rmd-ink); box-shadow: none; font: 600 13px/1 var(--rmd-f); letter-spacing: 0;",
+      "}",
+      "#researchMD .rmd-nav-back { padding: 0 14px 0 10px; gap: 4px; color: var(--rmd-acc); }",
+      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { padding: 0 14px; gap: 6px; }",
+      "#researchMD .rmd-shell-close { width: 44px; padding: 0; }",
+      "#researchMD .rmd-shell-close svg, #researchMD .rmd-nav-back svg, #researchMD .rmd-head-rstu-btn svg, #researchMD .rmd-tab .rmd-tab-ico { width: 16px; height: 16px; flex: 0 0 16px; }",
+      "#researchMD .rmd-shell-tabs-wrap { background: transparent; padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "#researchMD .rmd-shell-tabs-wrap:not(.rmd-shell-tabs-more-wrap) { padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "#researchMD .rmd-shell-tabs { padding-left: 0; padding-right: 0; gap: 8px; }",
+      "#researchMD .rmd-tab { padding: 0 14px; gap: 6px; }",
+      "#researchMD .rmd-tab-active, #researchMD .rmd-tab.rmd-tab-active:hover { background: var(--rmd-acc-grad); color: #ffffff; border-color: transparent; box-shadow: none; }",
+      "#researchMD #rmdHelpWrap { padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "@media (max-width: 767px) {",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { gap: 8px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { font-size: 12.5px; padding: 0 8px; }",
+      "}",
+      "@media (max-width: 345px) {",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { gap: 6px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { font-size: 12px; padding: 0 3px; gap: 3px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab .rmd-tab-ico { width: 14px; height: 14px; flex-basis: 14px; }",
+      "}",
+      "#researchMD a:not([class]) { color: var(--rmd-acc); }",
+      "#researchMD .rmd-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }",
+      "#researchMD #rmdTopicEntryErr:empty { display: none; }",
+      "#researchMD .rmd-step-how { text-decoration: none; font-weight: 600; }",
+      "body.dark #researchMD, body.v3-dark #researchMD { --rmd-tonal-bg: var(--rmd-panel); --rmd-tonal-bd: var(--rmd-line); }",
+      "body.dark #researchMD .rmd-nav-back, body.v3-dark #researchMD .rmd-nav-back { color: #a9bcff; }",
       "#researchMD .rmd-phi-ovr-footer .rmd-btn { min-height: 44px; }"
     ].join("\n");
     D.head.appendChild(s);
@@ -2828,6 +3048,38 @@
     scheduleSyncCheck(q);
   }
 
+  function renderProjProgressHtml(proj, curScreen) {
+    var journey = journeyFor(proj);
+    if (curScreen === "topic" && journey.length === 1) return "";
+    var curIdx = -1;
+    for (var ji = 0; ji < journey.length; ji++) {
+      if (journey[ji] === curScreen) curIdx = ji;
+    }
+    var pct = journey.length ? Math.round(((curIdx >= 0 ? curIdx + 1 : 0) / journey.length) * 100) : 0;
+    var curLabel = TAB_LABELS[curScreen] || curScreen;
+    var nextScreen = (curIdx >= 0 && curIdx + 1 < journey.length) ? journey[curIdx + 1] : "";
+    var nextLabel = nextScreen ? (TAB_LABELS[nextScreen] || nextScreen) : "";
+    var hasStepBanner = !!(HELP[curScreen] && curIdx >= 0 && !(proj && proj.tutorial) && helpPrefs()[curScreen] !== "closed");
+    var p = [];
+    if (hasStepBanner) {
+      p.push('<div class="rmd-proj-progress rmd-proj-progress-slim" data-rmd="proj-progress-track">');
+      p.push('  <div class="rmd-proj-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>');
+      p.push('</div>');
+      return p.join("\n");
+    }
+    p.push('<div class="rmd-proj-progress" data-rmd="proj-progress">');
+    p.push('  <div class="rmd-proj-progress-row">');
+    if (curIdx >= 0) {
+      p.push('    <span class="rmd-proj-progress-txt">Step <strong>' + (curIdx + 1) + '</strong> of <strong>' + journey.length + '</strong> &middot; ' + esc(curLabel) + '</span>');
+    } else {
+      p.push('    <span class="rmd-proj-progress-txt">Tool &middot; <strong>' + esc(curLabel) + '</strong></span>');
+    }
+    p.push('  </div>');
+    p.push('  <div class="rmd-proj-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>');
+    p.push('</div>');
+    return p.join("\n");
+  }
+
   function renderShell() {
     if (!root) {
       root = D.createElement("div");
@@ -2849,9 +3101,9 @@
     h.push('<div class="rmd-shell-top">');
     h.push('  <div class="rmd-shell-nav">');
     if (showBack) {
-      h.push('    <button type="button" class="rmd-nav-back" data-rmd="back">');
+      h.push('    <button type="button" class="rmd-nav-back" data-rmd="back" aria-label="Back to projects">');
       h.push('      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>');
-      h.push('      <span>ResearchMD</span>');
+      h.push('      <span>Projects</span>');
       h.push('    </button>');
     } else {
       var brandProj = store ? store.getActiveProject() : null;
@@ -2867,93 +3119,140 @@
     h.push('  </div>');
 
     h.push('  <div class="rmd-shell-center">');
-    h.push('    <form class="rmd-head-read-bar" data-rmd="header-read-form">');
+    h.push('    <form class="rmd-head-read-bar" data-rmd="header-read-form" novalidate>');
     h.push('      <input type="text" class="rmd-head-read-input" data-rmd="header-paste-link" placeholder="Paste study link or DOI (10.xxxx)" aria-label="Paste study link or DOI" autocomplete="off" />');
     h.push('      <button type="submit" class="rmd-btn rmd-btn-primary rmd-btn-sm rmd-head-read-btn" data-rmd="header-read-study">Read study</button>');
     h.push('    </form>');
     h.push('  </div>');
 
     h.push('  <div class="rmd-shell-right">');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm rmd-head-rstu-btn" data-rmd="open-read-study" title="Read Study: open and highlight a published paper" aria-label="Open Read Study to inspect a published paper">RStudy</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm rmd-head-rstu-btn" data-rmd="open-read-study" title="Read paper: open and highlight a published paper" aria-label="Open Read paper to inspect a published paper"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Read paper</span></button>');
     h.push(getSyncBadgeHtml(syncState, queueCount, queue));
-    h.push('    <button type="button" class="rmd-shell-close" data-rmd="close" aria-label="Close ResearchMD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>');
+    h.push('    <button type="button" class="rmd-shell-close" data-rmd="close" title="Close ResearchMD" aria-label="Close ResearchMD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>');
     h.push('  </div>');
     h.push('</div>');
 
-    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study") {
+    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study" && currentScreen !== "gap") {
       var proj = store ? store.getActiveProject() : null;
       var journey = journeyFor(proj);
       var curIdx = -1;
       for (var ji = 0; ji < journey.length; ji++) {
         if (journey[ji] === currentScreen) curIdx = ji;
       }
+      h.push('<div class="rmd-shell-tabs-wrap" data-rmd-tabs-wrap="1">');
+      h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll research steps left">&#8249;</button>');
       h.push('<nav class="rmd-shell-tabs" aria-label="Research screens">');
-      if (navStack.length > 0) {
-        h.push('<button type="button" class="rmd-tab rmd-tab-stepback" data-rmd-action="step-back" aria-label="Go back to previous step">&lt; Back</button>');
-      }
       for (var t = 0; t < journey.length; t++) {
         var name = journey[t];
         var active = currentScreen === name;
         var stateCls = active ? " rmd-tab-active" : (curIdx >= 0 && t < curIdx ? " rmd-tab-done" : " rmd-tab-later");
         var pillLabel = PILL_LABELS[name] || TAB_LABELS[name] || name;
         var fullLabel = TAB_LABELS[name] || name;
-        var labelAttr = pillLabel !== fullLabel ? ' aria-label="' + esc(fullLabel) + '"' : '';
-        h.push('<button type="button" class="rmd-tab' + stateCls + '" data-rmd-tab="' + name + '"' + (active ? ' aria-current="page"' : '') + labelAttr + '>' + esc(pillLabel) + '</button>');
+        var shownLabel = pillLabel;
+        var a11yLabel = name === "search" ? "Search databases (PubMed, OpenAlex)" : fullLabel;
+        var labelAttr = ' aria-label="' + esc(a11yLabel) + '" title="' + esc(fullLabel) + '"';
+        h.push('<button type="button" class="rmd-tab' + stateCls + (shownLabel.length > 9 ? ' rmd-tab-wide' : '') + '" data-rmd-tab="' + name + '"' + (active ? ' aria-current="page"' : '') + labelAttr + '>' + tabIconSvg(name) + '<span class="rmd-tab-lbl">' + esc(shownLabel) + '</span></button>');
       }
-      h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-expanded="' + (moreOpen ? "true" : "false") + '">More</button>');
+      h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-label="More screens and tools" title="More screens and tools" aria-expanded="' + (moreOpen ? "true" : "false") + '">' + tabIconSvg("more") + '<span class="rmd-tab-lbl">More</span></button>');
       h.push('</nav>');
+      h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll research steps right">&#8250;</button>');
+      h.push('</div>');
       if (moreOpen) {
         h.push('<div class="rmd-more-search"><input type="search" class="rmd-more-search-input" data-rmd="feature-search" value="' + esc(featureQuery || "") + '" placeholder="Find any screen or tool (e.g. bias, journal, consort)" aria-label="Search ResearchMD screens and tools" autocomplete="off" /></div>');
+        h.push('<div class="rmd-shell-tabs-wrap rmd-shell-tabs-more-wrap" data-rmd-tabs-wrap="more">');
+        h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll more tools left">&#8249;</button>');
         h.push('<nav class="rmd-shell-tabs rmd-shell-tabs-more" data-rmd="more-results" aria-label="More tools">');
         h.push(renderMoreTabButtons(proj, journey, featureQuery));
         h.push('</nav>');
+        h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll more tools right">&#8250;</button>');
+        h.push('</div>');
       }
-      var pct = journey.length ? Math.round(((curIdx >= 0 ? curIdx + 1 : 0) / journey.length) * 100) : 0;
-      var curLabel = TAB_LABELS[currentScreen] || currentScreen;
-      var nextScreen = (curIdx >= 0 && curIdx + 1 < journey.length) ? journey[curIdx + 1] : "";
-      var nextLabel = nextScreen ? (TAB_LABELS[nextScreen] || nextScreen) : "";
-      h.push('<div class="rmd-proj-progress" data-rmd="proj-progress">');
-      h.push('  <div class="rmd-proj-progress-row">');
-      if (curIdx >= 0) {
-        h.push('    <span class="rmd-proj-progress-txt">Step <strong>' + (curIdx + 1) + '</strong> of <strong>' + journey.length + '</strong>: ' + esc(curLabel) + ' (' + pct + '%)</span>');
-      } else {
-        h.push('    <span class="rmd-proj-progress-txt">Tool: <strong>' + esc(curLabel) + '</strong></span>');
-      }
-      if (nextLabel) {
-        h.push('    <button type="button" class="rmd-proj-next" data-rmd-action="next-step">Next: ' + esc(nextLabel) + ' &gt;</button>');
-      }
-      h.push('  </div>');
-      h.push('  <div class="rmd-proj-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>');
-      h.push('</div>');
+      h.push(renderProjProgressHtml(proj, currentScreen));
     }
 
-    h.push('<div id="rmdHelpWrap"></div>');
-    h.push('<div id="rmdTutWrap"></div>');
-    h.push('<div class="rmd-shell-body" id="rmdScreenBody"></div>');
-    h.push('<div class="rmd-shell-footer"><button type="button" class="rmd-footer-feedback" data-rmd-action="feedback">Tell us what went wrong</button></div>');
+    h.push('<div class="rmd-shell-body">');
+    h.push('  <div id="rmdHelpWrap"></div>');
+    h.push('  <div id="rmdTutWrap"></div>');
+    h.push('  <div id="rmdScreenBody"></div>');
+    h.push('  <div class="rmd-shell-footer"><button type="button" class="rmd-footer-feedback" data-rmd-action="feedback">Feedback</button><button type="button" class="rmd-footer-conditions" data-rmd-action="conditions">*Conditions apply</button></div>');
+    h.push('</div>');
 
+    var oldTabs = root.querySelector(".rmd-shell-tabs");
+    var savedTabScroll = oldTabs ? oldTabs.scrollLeft : 0;
     root.innerHTML = h.join("\n");
+    var newTabs = root.querySelector(".rmd-shell-tabs");
+    if (newTabs && savedTabScroll > 0) newTabs.scrollLeft = savedTabScroll;
     bindShellEvents();
     scrollActiveTabsIntoView();
     if (G.requestAnimationFrame) G.requestAnimationFrame(scrollActiveTabsIntoView);
   }
 
+  function updateTabScrollCues() {
+    if (!root) return;
+    var wraps = root.querySelectorAll("[data-rmd-tabs-wrap]");
+    for (var wi = 0; wi < wraps.length; wi++) {
+      var wrap = wraps[wi];
+      var nav = wrap.querySelector(".rmd-shell-tabs");
+      if (!nav || !nav.clientWidth) continue;
+      var maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
+      var hasLeft = maxScroll > 4 && nav.scrollLeft > 4;
+      var hasRight = maxScroll > 4 && nav.scrollLeft < (maxScroll - 4);
+      wrap.classList.toggle("has-left", hasLeft);
+      wrap.classList.toggle("has-right", hasRight);
+    }
+  }
+
   function scrollActiveTabsIntoView() {
     if (!root) return;
-    var navs = root.querySelectorAll(".rmd-shell-tabs");
-    for (var i = 0; i < navs.length; i++) {
-      var nav = navs[i];
-      var active = nav.querySelector(".rmd-tab-active");
-      if (!active || !nav.clientWidth) continue;
-      var target = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
-      var max = Math.max(0, nav.scrollWidth - nav.clientWidth);
-      nav.scrollLeft = Math.max(0, Math.min(max, target));
+    function centerNavs() {
+      var navs = root.querySelectorAll(".rmd-shell-tabs");
+      for (var i = 0; i < navs.length; i++) {
+        var nav = navs[i];
+        var active = nav.querySelector(".rmd-tab-active");
+        if (!active || !nav.clientWidth) continue;
+        var prevBehavior = nav.style.scrollBehavior;
+        nav.style.scrollBehavior = "auto";
+        var target = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+        var max = Math.max(0, nav.scrollWidth - nav.clientWidth);
+        nav.scrollLeft = Math.max(0, Math.min(max, target));
+        nav.style.scrollBehavior = prevBehavior;
+      }
     }
+    centerNavs();
+    updateTabScrollCues();
+    // Re-center once after chevrons toggle (.has-left/.has-right) so active tab never clips behind a chevron
+    centerNavs();
+    updateTabScrollCues();
+    if (G.setTimeout) G.setTimeout(function () { centerNavs(); updateTabScrollCues(); }, 120);
   }
 
   function bindShellEvents() {
     if (!root) return;
     bindSyncBadgeEvent();
+    var tabWraps = root.querySelectorAll("[data-rmd-tabs-wrap]");
+    for (var wi = 0; wi < tabWraps.length; wi++) {
+      (function (tabWrap) {
+        var navEl = tabWrap.querySelector(".rmd-shell-tabs");
+        if (navEl) {
+          navEl.addEventListener("scroll", updateTabScrollCues, { passive: true });
+        }
+        var cueBtns = tabWrap.querySelectorAll("[data-rmd-tabs-scroll]");
+        for (var ci = 0; ci < cueBtns.length; ci++) {
+          cueBtns[ci].onclick = function () {
+            if (!navEl) return;
+            var dir = parseInt(this.getAttribute("data-rmd-tabs-scroll") || "1", 10) || 1;
+            var step = Math.max(120, Math.round((navEl.clientWidth || 240) * 0.65));
+            if (typeof navEl.scrollBy === "function") {
+              navEl.scrollBy({ left: dir * step, behavior: "smooth" });
+            } else {
+              navEl.scrollLeft += dir * step;
+            }
+            if (G.setTimeout) G.setTimeout(updateTabScrollCues, 220);
+          };
+        }
+      })(tabWraps[wi]);
+    }
+    if (tabWraps.length) updateTabScrollCues();
 
     var closeBtn = root.querySelector('[data-rmd="close"]');
     if (closeBtn) {
@@ -2986,18 +3285,74 @@
     }
     bindTabButtons(root);
 
-    var searchInp = root.querySelector('[data-rmd="feature-search"]');
-    if (searchInp) {
-      searchInp.oninput = function () {
+    function bindMoreSearchInput() {
+      var sInp = root.querySelector('[data-rmd="feature-search"]');
+      if (!sInp) return;
+      sInp.oninput = function () {
         featureQuery = String(this.value || "");
         var resultsNav = root.querySelector('[data-rmd="more-results"]');
         if (resultsNav) {
-          var proj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
-          resultsNav.innerHTML = renderMoreTabButtons(proj, journeyFor(proj), featureQuery);
+          var pNow = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+          resultsNav.innerHTML = renderMoreTabButtons(pNow, journeyFor(pNow), featureQuery);
           bindTabButtons(resultsNav);
+          updateTabScrollCues();
         }
       };
     }
+    bindMoreSearchInput();
+
+    function bindTabWrapCues(tabWrap) {
+      if (!tabWrap) return;
+      var navEl = tabWrap.querySelector(".rmd-shell-tabs");
+      if (navEl) navEl.addEventListener("scroll", updateTabScrollCues, { passive: true });
+      var cueBtns = tabWrap.querySelectorAll("[data-rmd-tabs-scroll]");
+      for (var ci = 0; ci < cueBtns.length; ci++) {
+        cueBtns[ci].onclick = function () {
+          if (!navEl) return;
+          var dir = parseInt(this.getAttribute("data-rmd-tabs-scroll") || "1", 10) || 1;
+          var step = Math.max(120, Math.round((navEl.clientWidth || 240) * 0.65));
+          if (typeof navEl.scrollBy === "function") navEl.scrollBy({ left: dir * step, behavior: "smooth" });
+          else navEl.scrollLeft += dir * step;
+          if (G.setTimeout) G.setTimeout(updateTabScrollCues, 220);
+        };
+      }
+    }
+
+    SMD._toggleMoreInPlace = function () {
+      if (!root) return false;
+      var mainWrap = root.querySelector('[data-rmd-tabs-wrap="1"]');
+      if (!mainWrap || !mainWrap.parentNode) return false;
+      var btn = root.querySelector('[data-rmd-action="toggle-more"]');
+      if (btn && btn.setAttribute) btn.setAttribute("aria-expanded", moreOpen ? "true" : "false");
+      var oldSearch = root.querySelector(".rmd-more-search");
+      var oldMoreWrap = root.querySelector('[data-rmd-tabs-wrap="more"]');
+      if (oldSearch && oldSearch.parentNode) oldSearch.parentNode.removeChild(oldSearch);
+      if (oldMoreWrap && oldMoreWrap.parentNode) oldMoreWrap.parentNode.removeChild(oldMoreWrap);
+      if (moreOpen && G.document && typeof G.document.createElement === "function") {
+        var pCur = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+        var sDiv = G.document.createElement("div");
+        sDiv.className = "rmd-more-search";
+        sDiv.innerHTML = '<input type="search" class="rmd-more-search-input" data-rmd="feature-search" value="' + esc(featureQuery || "") + '" placeholder="Find any screen or tool (e.g. bias, journal, consort)" aria-label="Search ResearchMD screens and tools" autocomplete="off" />';
+        var mDiv = G.document.createElement("div");
+        mDiv.className = "rmd-shell-tabs-wrap rmd-shell-tabs-more-wrap";
+        mDiv.setAttribute("data-rmd-tabs-wrap", "more");
+        mDiv.innerHTML = '<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll more tools left">&#8249;</button>' +
+          '<nav class="rmd-shell-tabs rmd-shell-tabs-more" data-rmd="more-results" aria-label="More tools">' +
+          renderMoreTabButtons(pCur, journeyFor(pCur), featureQuery) +
+          '</nav>' +
+          '<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll more tools right">&#8250;</button>';
+        var afterEl = mainWrap.nextSibling;
+        mainWrap.parentNode.insertBefore(sDiv, afterEl);
+        mainWrap.parentNode.insertBefore(mDiv, afterEl);
+        bindTabWrapCues(mDiv);
+        bindTabButtons(mDiv);
+        bindMoreSearchInput();
+        updateTabScrollCues();
+      }
+      return true;
+    };
+
+
 
     var rstuBtn = root.querySelector('[data-rmd="open-read-study"]');
     if (rstuBtn) {
@@ -3045,6 +3400,53 @@
             navigate("read-study", { link: val });
           }
         }, 0);
+      });
+    }
+    var shellBody = root.querySelector(".rmd-shell-body");
+    if (shellBody && shellBody.addEventListener) {
+      var ensureFocusedFieldClear = function (target) {
+        if (!target || !target.tagName) return;
+        var tag = String(target.tagName).toUpperCase();
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") return;
+        if (!shellBody.contains || !shellBody.contains(target)) return;
+        var field = (target.closest && target.closest(".rmd-field")) || target;
+        if (!field || !field.getBoundingClientRect || !shellBody.getBoundingClientRect) return;
+        var bodyRect = shellBody.getBoundingClientRect();
+        var progEl = root.querySelector(".rmd-proj-progress");
+        var headerBottom = bodyRect.top;
+        if (progEl && progEl.getBoundingClientRect) {
+          var progRect = progEl.getBoundingClientRect();
+          if (progRect.bottom > headerBottom) headerBottom = progRect.bottom;
+        }
+        var safeTop = headerBottom + 16;
+        var footerEl = shellBody.querySelector(".rmd-modal-footer");
+        var safeBottom = bodyRect.bottom - 12;
+        if (footerEl && footerEl.getBoundingClientRect) {
+          var fRect = footerEl.getBoundingClientRect();
+          if (fRect.height > 0 && fRect.top > safeTop && fRect.top < safeBottom) {
+            safeBottom = fRect.top - 12;
+          }
+        }
+        var fieldRect = field.getBoundingClientRect();
+        if (fieldRect.top < safeTop) {
+          var deltaUp = safeTop - fieldRect.top;
+          shellBody.scrollTop = Math.max(0, shellBody.scrollTop - deltaUp);
+        } else if (fieldRect.bottom > safeBottom && fieldRect.height < (safeBottom - safeTop)) {
+          var deltaDown = fieldRect.bottom - safeBottom;
+          shellBody.scrollTop = shellBody.scrollTop + deltaDown;
+        }
+      };
+      shellBody.addEventListener("focusin", function (ev) {
+        var t = ev && ev.target ? ev.target : null;
+        if (!t) return;
+        if (G.requestAnimationFrame) {
+          G.requestAnimationFrame(function () { ensureFocusedFieldClear(t); });
+        } else {
+          ensureFocusedFieldClear(t);
+        }
+        if (G.setTimeout) {
+          G.setTimeout(function () { ensureFocusedFieldClear(t); }, 220);
+        }
       });
     }
   }
@@ -3096,7 +3498,7 @@
   };
 
   function isScreenAllowedForSearch(name, proj) {
-    if (!name || name === "projects" || name === "start" || name === "pubconsent") return false;
+    if (!name || name === "projects" || name === "start" || name === "pubconsent" || name === "gap") return false;
     if (name === "strobe" && studyKey(proj) === "rct") return false;
     return true;
   }
@@ -3139,8 +3541,8 @@
       var isDiagStrobe = aName === "strobe" && proj && String(proj.studyType || proj.study_type || "").toLowerCase().indexOf("diagnostic") >= 0;
       var aPill = isDiagStrobe ? "STARD flow" : (PILL_LABELS[aName] || TAB_LABELS[aName] || aName);
       var aFull = isDiagStrobe ? "STARD flow" : (TAB_LABELS[aName] || aName);
-      var aAttr = aPill !== aFull ? ' aria-label="' + esc(aFull) + '"' : '';
-      out.push('<button type="button" class="rmd-tab' + (aActive ? ' rmd-tab-active' : '') + '" data-rmd-tab="' + aName + '"' + (aActive ? ' aria-current="page"' : '') + aAttr + '>' + esc(aPill) + '</button>');
+      var aAttr = aPill !== aFull ? ' aria-label="' + esc(aFull) + '" title="' + esc(aFull) + '"' : ' title="' + esc(aFull) + '"';
+      out.push('<button type="button" class="rmd-tab' + (aActive ? ' rmd-tab-active' : '') + '" data-rmd-tab="' + aName + '"' + (aActive ? ' aria-current="page"' : '') + aAttr + '>' + tabIconSvg(aName) + '<span class="rmd-tab-lbl">' + esc(aPill) + '</span></button>');
     }
     return out.join("\n");
   }
@@ -3157,7 +3559,7 @@
 
   function saveResumeScreen(projectId, screenName) {
     if (!projectId || !screenName) return;
-    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent") return;
+    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent" || screenName === "gap") return;
     try {
       if (!G.localStorage) return;
       var map = readResumeMap();
@@ -3172,21 +3574,53 @@
     if (!pid) return "";
     var map = readResumeMap();
     var saved = map[String(pid)] || (proj.serverId ? map[String(proj.serverId)] : "");
-    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent") return "";
+    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent" || saved === "gap") return "";
     if (saved === "strobe" && studyKey(proj) === "rct") return "";
     if (SMD.screens && !SMD.screens[saved]) return "";
     return saved;
   }
 
   var accountSaveNotice = "";
+  function tabIconSvg(name) {
+    var d = "M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z";
+    if (name === "plan" || name === "thesis-type") d = "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2";
+    else if (name === "search") d = "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2-4.35-4.35";
+    else if (name === "screening" || name === "checklist" || name === "ready") d = "M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11";
+    else if (name === "conflicts" || name === "iec") d = "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z";
+    else if (name === "prisma" || name === "consort" || name === "strobe") d = "M12 3v6m-6 6h12M6 15v4m12-4v4M8 3h8v4H8z";
+    else if (name === "pdf" || name === "thesis" || name === "casefile") d = "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6";
+    else if (name === "extract" || name === "thesis-tables" || name === "masterchart" || name === "data") d = "M3 3h18v18H3zM3 9h18M9 3v18";
+    else if (name === "rob" || name === "grade") d = "M12 20V10M18 20V4M6 20v-4";
+    else if (name === "run") d = "M5 3l14 9-14 9V3z";
+    else if (name === "manuscript" || name === "thesis-draft" || name === "protocol" || name === "novelty") d = "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z";
+    else if (name === "studies" || name === "thesis-refs" || name === "journals") d = "M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z";
+    else if (name === "ipd") d = "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.87";
+    else if (name === "credits") d = "M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6";
+    else if (name === "institution") d = "M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M2 9l10-6 10 6z";
+    else if (name === "templates") d = "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z";
+    else if (name === "sources") d = "M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 4c4 0 7-1 7-2M3 12c0 1.7 4 3 9 3s9-1.3 9-3";
+    else if (name === "timeline") d = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5v5l3.5 2";
+    else if (name === "topic") d = "M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2v.3h6v-.3c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z";
+    else if (name === "pubconsent") d = "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zm-3-9 2 2 4-4";
+    else if (name === "images") d = "M3 5h18v14H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm12.5 5-5-5-4 4-3-3-6 6";
+    else if (name === "ctri") d = "M9 3h6v4H9zM5 5h4m6 0h4v16H5V5zm4 7h6m-6 4h4";
+    else if (name === "more") d = "M4 6h16M4 12h16M4 18h16";
+    return '<span class="rmd-tab-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg></span>';
+  }
 
   var PILL_LABELS = {
     screening: "Screen",
     conflicts: "Conflicts",
     "thesis-auto": "One-tap",
     "thesis-type": "Type",
+    "thesis-journal": "Journal",
+    "thesis-draft": "Draft",
+    "thesis-tables": "Tables",
     "thesis-refs": "Refs",
     masterchart: "Chart",
+    manuscript: "Paper",
+    checklist: "Check",
+    rob: "Bias",
     iec: "Ethics",
     pubconsent: "Consent",
     consort: "CONSORT",
@@ -3278,7 +3712,7 @@
     "thesis-draft": {
       name: "Shape the draft",
       do: "Ask MaiK to map your thesis chapters to IMRaD and shorten to the word limit, or write it yourself. Every number is checked against your thesis.",
-      eg: "Tap a number to see where it came from, like page 54, Table 7.",
+      eg: "Tap a number to see where it came from, like Table 7 in the paper.",
       gloss: "New words: IMRaD (Introduction, Methods, Results and Discussion, the standard shape of a journal article).",
       action: { label: "Next: pick the tables", fallback: "thesis-tables" }
     },
@@ -3522,39 +3956,46 @@
     }
   };
 
+  function stepTipFor(screenName, proj) {
+    if (screenName === "plan" && proj && studyKey(proj) !== "rct") {
+      return "Calculate sample size, draft ethics, and consent";
+    }
+    return STEP_TIPS[screenName] || "";
+  }
+
   var STEP_TIPS = {
-    plan: "calculate sample size, draft ethics, consent and CTRI.",
-    studies: "add the studies to combine.",
-    protocol: "write your question first.",
-    search: "find papers for your question.",
-    screening: "keep or drop each study.",
-    conflicts: "settle reviewer disagreements.",
-    prisma: "count studies at each stage.",
-    pdf: "read each kept paper.",
-    extract: "copy the outcome numbers.",
-    rob: "rate each study for bias.",
-    data: "check the numbers for errors.",
-    run: "pool the studies into one answer.",
-    grade: "rate how sure you are.",
-    manuscript: "draft and approve the paper.",
-    checklist: "point items to your paper.",
-    ready: "check what is left to submit.",
-    thesis: "upload your thesis PDF or Word (.docx).",
-    "thesis-auto": "turn your thesis into a submission-ready paper.",
-    "thesis-type": "pick the paper type.",
-    "thesis-journal": "pick the target journal.",
-    "thesis-draft": "shape the draft, checking every number.",
-    "thesis-tables": "keep up to 3 tables.",
-    "thesis-refs": "check the references.",
-    masterchart: "upload your chart and pick the tests.",
-    casefile: "record the case without a name or hospital number.",
-    novelty: "see whether similar cases are already published.",
-    iec: "record the ethics committee decision.",
-    pubconsent: "get consent to publish the case.",
-    images: "hide anything that could identify the patient.",
-    ctri: "register the trial before the first patient.",
-    randomise: "make the allocation list and keep it hidden.",
-    timeline: "open the month plan, checkpoint by checkpoint."
+    plan: "Calculate sample size, draft ethics, consent, and CTRI",
+    studies: "Add the studies to combine",
+    protocol: "Write your question first",
+    search: "Find papers for your question",
+    screening: "Keep or drop each study",
+    conflicts: "Settle reviewer disagreements",
+    prisma: "Count studies at each stage",
+    pdf: "Read each kept paper",
+    extract: "Copy the outcome numbers",
+    rob: "Rate each study for bias",
+    data: "Check the numbers for errors",
+    run: "Pool the studies into one answer",
+    grade: "Rate how sure you are",
+    manuscript: "Draft and approve the paper",
+    checklist: "Link checklist items to your paper",
+    ready: "Check what's left before you submit",
+    thesis: "Upload your thesis PDF or Word (.docx)",
+    "thesis-auto": "Turn your thesis into a submission-ready paper",
+    "thesis-type": "Pick the paper type",
+    "thesis-journal": "Pick the target journal",
+    "thesis-draft": "Shape the draft, checking every number",
+    "thesis-tables": "Keep up to 3 tables",
+    "thesis-refs": "Check the references",
+    masterchart: "Upload your chart and pick the tests",
+    casefile: "Record the case without a name or hospital number",
+    novelty: "See whether similar cases are already published",
+    iec: "Record the ethics committee decision",
+    pubconsent: "Get consent to publish the case",
+    images: "Hide anything that could identify the patient",
+    ctri: "Register the trial before the first patient",
+    randomise: "Make the allocation list and keep it hidden",
+    timeline: "Open the month plan, checkpoint by checkpoint"
   };
 
   var FALLBACK_JOURNEYS = {
@@ -3623,15 +4064,16 @@
     }
     if (t.indexOf("master chart") >= 0 || t.indexOf("masterchart") >= 0 ||
         t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0) {
-      return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
+      return ["plan", "protocol", "iec", "masterchart", "manuscript", "checklist", "ready"];
     }
     /* Topic discovery is a short detour before a study type exists. Reopening
      * the placeholder project resumes the finder; Start this thesis changes
      * the type and enters the normal path. */
     if (t.indexOf("topic") >= 0) return ["topic"];
+    if (t.indexOf("gap") >= 0) return ["gap"];
     if (t.indexOf("thesis") >= 0) return ["thesis", "thesis-type", "thesis-journal", "thesis-draft", "thesis-tables", "thesis-refs", "manuscript", "checklist", "ready"];
     if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) {
-      return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
+      return ["plan", "protocol", "iec", "masterchart", "manuscript", "checklist", "ready"];
     }
     return ["studies", "protocol", "search", "screening", "conflicts", "prisma", "pdf", "extract", "rob", "data", "run", "grade", "manuscript", "checklist", "ready"];
   }
@@ -3813,6 +4255,41 @@
     }
   }
 
+  var conditionsKeyHandler = null;
+  function closeConditions() {
+    var m = root ? root.querySelector("#rmdConditionsModal") : null;
+    if (m && m.parentNode) m.parentNode.removeChild(m);
+    if (conditionsKeyHandler) {
+      document.removeEventListener("keydown", conditionsKeyHandler);
+      conditionsKeyHandler = null;
+    }
+  }
+
+  function openConditions() {
+    if (!root) return;
+    closeConditions();
+    var back = document.createElement("div");
+    back.className = "rmd-modal-backdrop";
+    back.id = "rmdConditionsModal";
+    back.innerHTML = '<div class="rmd-modal-card rmd-feedback-card" role="dialog" aria-modal="true" aria-labelledby="rmdConditionsTitle" style="max-width:560px;">' +
+      '<div class="rmd-modal-header"><h3 id="rmdConditionsTitle">MaiK Token Conditions &amp; Estimation Notice</h3>' +
+      '<button type="button" class="rmd-btn-close" data-rmd-conditions-close="1" aria-label="Close conditions">&times;</button></div>' +
+      '<div style="font-size:13.5px;line-height:1.55;color:var(--rmd-ink);max-height:68vh;overflow:auto;padding-right:4px;">' +
+      '<p><strong>1. Estimates Only (Can Be Falsely High or Low):</strong> All MaiK Token counts shown before or during AI actions (indicated by <code>*</code>) are indicative estimations only. Actual MaiK Token usage can be <strong>falsely high or falsely low</strong> compared with the estimate.</p>' +
+      '<p><strong>2. Upstream AI &amp; Complexity Variance:</strong> Actual token consumption can vary significantly (sometimes 10x to 100x higher, or lower when cached/short) depending on input length, PDF/chart complexity, multi-step verification passes, automatic retries, and upstream third-party AI model behaviour not controlled by MAIKNOWLEDGE LLP.</p>' +
+      '<p><strong>3. What Remains 0 MaiK Tokens:</strong> On-device statistical tests (Table 1, regression, ROC, survival, meta-analysis), sample-size calculators, study screening, clinical proforma/consent templates, and Word/PDF/Excel exports do not consume server AI tokens.</p>' +
+      '<p><strong>4. Failed Calls &amp; Transparency:</strong> Failed AI requests are not billed as completed outputs, and server-metered charges reflect actual upstream token usage converted at your plan rate.</p>' +
+      '<p><strong>5. Verification &amp; Terms:</strong> ResearchMD AI drafts are decision-support aids only and must be verified by a qualified clinician/researcher before ethics submission or publication. Governed by the <a href="https://stewardmd.in/terms" target="_blank" rel="noopener noreferrer">StewardMD Terms of Use</a> (MAIKNOWLEDGE LLP).</p>' +
+      '</div>' +
+      '<div class="rmd-feedback-actions"><button type="button" class="rmd-btn rmd-btn-primary" data-rmd-conditions-close="1">I understand</button></div></div>';
+    root.appendChild(back);
+    back.addEventListener("click", function (e) { if (e.target === back) closeConditions(); });
+    var closeBtns = back.querySelectorAll("[data-rmd-conditions-close]");
+    for (var ci = 0; ci < closeBtns.length; ci++) closeBtns[ci].onclick = closeConditions;
+    conditionsKeyHandler = function (e) { if (e.key === "Escape") closeConditions(); };
+    document.addEventListener("keydown", conditionsKeyHandler);
+  }
+
   function openFeedback() {
     if (!root) return;
     closeFeedback();
@@ -3892,9 +4369,9 @@
       accountSaveNotice = "";
     }
     if (screenName === "studies" && localOnly(proj)) {
-      h += '<div class="rmd-banner rmd-banner-info" role="status">';
-      h += '<span>' + (proj.practice ? "Practice project (on this phone only). The numbers work offline." : "This project is saved on this phone only.") + '</span>';
-      h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="save">' + (proj.practice ? "Make a copy for me" : "Save this project to your account") + '</button>';
+      h += '<div class="rmd-banner rmd-banner-info rmd-banner-compact" role="status">';
+      h += '<span>' + (proj.practice ? "Practice project (offline). Explore freely or make your own copy." : "Saved on this phone only.") + '</span>';
+      h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="save">' + (proj.practice ? "Make a copy for me" : "Save this project to your account") + '</button>';
       h += '</div>';
     }
     var info = HELP[screenName];
@@ -3905,12 +4382,15 @@
     }
     if (info && idx >= 0 && !(proj && proj.tutorial) && helpPrefs()[screenName] !== "closed") {
       var seen = seenPrefs();
-      var tip = STEP_TIPS[screenName] || "";
+      var tip = stepTipFor(screenName, proj);
       var label = TAB_LABELS[screenName] || info.name;
       var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
-      h += '<div class="rmd-step-banner" id="rmdStepBanner">';
+      h += '<div class="rmd-step-banner" id="rmdStepBanner" data-rmd="proj-progress">';
       h += '<div class="rmd-step-line">';
-      h += '<span class="rmd-step-text"><strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? ": " + esc(tip) : "") + '</span>';
+      var stepHead = (journey.length === 1 && screenName === "topic")
+        ? ('<strong>' + esc(label) + '</strong>')
+        : ('<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label));
+      h += '<span class="rmd-step-text">' + stepHead + '</span>';
       h += '<span class="rmd-step-actions">';
       if (nextName) {
         h += '<button type="button" class="rmd-step-next" data-rmd-action="help-next" data-help-sel="" data-help-fallback="' + esc(nextName) + '">Next: ' + esc(TAB_LABELS[nextName] || nextName) + '</button>';
@@ -3952,7 +4432,57 @@
         p[screenName] = "closed";
         try { localStorage.setItem("smd_rmd_help", JSON.stringify(p)); } catch (e) {}
         renderHelp(screenName, proj);
+        var progTrack = root ? root.querySelector('[data-rmd="proj-progress-track"]') : null;
+        if (progTrack && progTrack.parentNode) {
+          progTrack.outerHTML = renderProjProgressHtml(proj, screenName);
+        }
       };
+    }
+  }
+
+  function setStepBannerGateLock(screenName, lockState) {
+    if (!root || currentScreen !== screenName) return;
+    var banner = root.querySelector('[data-rmd="proj-progress"]');
+    if (!banner) return;
+    var store = SMD.store;
+    var proj = store && store.getActiveProject ? store.getActiveProject() : null;
+    if (!proj || proj.tutorial) return;
+    var journey = journeyFor(proj);
+    var idx = -1;
+    for (var i = 0; i < journey.length; i++) {
+      if (journey[i] === screenName) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var textEl = banner.querySelector(".rmd-step-text");
+    var nextBtn = banner.querySelector(".rmd-step-next");
+    var label = TAB_LABELS[screenName] || (HELP[screenName] && HELP[screenName].name) || screenName;
+    if (lockState && lockState.blocked) {
+      if (textEl) {
+        var lockedTip = lockState.text || (screenName === "masterchart"
+          ? "Prepare-only (patient upload locked until ethics approval)"
+          : "Prepare-only (drafting & approval locked until prerequisites)");
+        textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + ': ' + esc(lockedTip);
+      }
+      if (nextBtn) {
+        var targetScreen = lockState.targetTab || (lockState.iecMissing ? "iec" : (screenName === "manuscript" ? "masterchart" : "iec"));
+        var ctaLabel = lockState.ctaLabel || (lockState.iecMissing ? "Fix: Ethics approval" : "Fix: Upload Master chart");
+        nextBtn.textContent = ctaLabel;
+        if (lockState.fixSel) nextBtn.setAttribute("data-help-sel", lockState.fixSel);
+        else nextBtn.removeAttribute("data-help-sel");
+        nextBtn.setAttribute("data-help-fallback", targetScreen);
+      }
+      banner.setAttribute("data-rmd-step-locked", "1");
+    } else {
+      var tip = stepTipFor(screenName, proj);
+      var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
+      if (textEl) {
+        textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? (': ' + esc(tip)) : '');
+      }
+      if (nextBtn && nextName) {
+        nextBtn.textContent = "Next: " + (TAB_LABELS[nextName] || nextName);
+        nextBtn.setAttribute("data-help-fallback", nextName);
+      }
+      banner.removeAttribute("data-rmd-step-locked");
     }
   }
 
@@ -4008,7 +4538,23 @@
           locator: s.locator,
           quote: s.quote || ""
         }).then(function (r) {
-          if (r && r.study) copied.push(r.study);
+          var stCreated = r && r.study;
+          if (!stCreated) return;
+          if (s.verified && !stCreated.verified && stCreated.id) {
+            return SMD.api.request("PUT", "/v1/projects/" + encodeURIComponent(sp.id) + "/studies/" + encodeURIComponent(stCreated.id), {
+              version: stCreated.version || 1,
+              verified: true
+            }).then(function (r2) {
+              var cpRow = {}, ck;
+              if (r2 && r2.study) { copied.push(r2.study); return; }
+              for (ck in stCreated) { if (Object.prototype.hasOwnProperty.call(stCreated, ck)) cpRow[ck] = stCreated[ck]; }
+              cpRow.verified = true;
+              copied.push(cpRow);
+            }, function () {
+              copied.push(stCreated);
+            });
+          }
+          copied.push(stCreated);
         }).catch(function () { failed++; }).then(function () { return copyNext(i + 1); });
       }
       return copyNext(0).then(function () {
@@ -4053,12 +4599,14 @@
       openGlossary();
     } else if (act === "feedback") {
       openFeedback();
+    } else if (act === "conditions") {
+      openConditions();
     } else if (act === "retry") {
       navigate(currentScreen, {}, true);
     } else if (act === "toggle-more") {
       moreOpen = !moreOpen;
       if (!moreOpen) featureQuery = "";
-      navigate(currentScreen, {}, true);
+      if (!(SMD._toggleMoreInPlace && SMD._toggleMoreInPlace())) navigate(currentScreen, {}, true);
     } else if (act === "step-back") {
       var prevStep = null;
       while (navStack.length > 0) {
@@ -4128,6 +4676,75 @@
     return null;
   }
 
+  /* Statements are never pre-filled: "suggest" is offered and the author taps it. */
+  function submitFieldsFor(isReview, isCaseProj) {
+    var f = [
+      { id: "authors", key: "authors", label: "Authors (in submission order, separated by commas)", gap: "authors", ph: "e.g. A Sharma, R Nair" },
+      { id: "affil", key: "affiliations", label: "Department and institution (affiliations)", gap: "institution", ph: "e.g. Department of General Medicine, Government Medical College" },
+      { id: "corr", key: "corresponding", label: "Corresponding author email", gap: "email", ph: "name@hospital.edu", type: "email" },
+      { id: "credit", key: "credit", label: "Author contributions (CRediT roles)", gap: "author contributions", ph: "e.g. AS: study design, writing. RN: data collection, supervision." },
+      { id: "funding", key: "funding", label: "Funding statement", gap: "funding", suggest: "This work received no external funding." },
+      { id: "coi", key: "conflicts", label: "Competing interests (ICMJE)", gap: "competing interests", suggest: "The authors declare no competing interests." },
+      { id: "data", key: "dataAvailability", label: "Data availability statement", gap: "data availability", suggest: "De-identified data are available from the corresponding author on reasonable request." },
+      { id: "ai", key: "aiUse", label: "AI use statement", gap: "AI use", suggest: "The authors used StewardMD ResearchMD (MaiK) to help draft and organise this manuscript. The authors reviewed all content and take responsibility for it." }
+    ];
+    if (!isReview && !isCaseProj) f.push({ id: "consent", key: "consent", label: "Participant consent", gap: "participant consent", options: [["", "Choose one"], ["obtained", "Written informed consent was obtained"], ["waived", "The ethics committee waived consent"], ["none", "Anonymous records or survey, no consent needed"]] });
+    f.push({ id: "agreed", key: "allAgreed", label: "All authors approved this version, and no other journal is considering it.", gap: "author agreement", check: true });
+    return f;
+  }
+
+  function readSubmitDetails(key) {
+    var d = null, k;
+    try { d = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+    if (!d || typeof d !== "object") return {};
+    /* Older versions stored "[Author: ...]" prompts as if they were answers. */
+    for (k in d) if (Object.prototype.hasOwnProperty.call(d, k) && /^\s*\[Author:/i.test(String(d[k]))) d[k] = "";
+    return d;
+  }
+
+  function submitDetailGaps(d, fields) {
+    var out = [];
+    for (var i = 0; i < fields.length; i++) {
+      var v = String(d[fields[i].key] || "").replace(/^\s+|\s+$/g, "");
+      if (!v || (fields[i].type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))) out.push(fields[i].gap);
+    }
+    return out;
+  }
+
+  function submitFieldsHtml(fields, d) {
+    var h = "";
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i], id = "rmd_sp_" + f.id, v = String(d[f.key] || "");
+      var gap = submitDetailGaps(d, [f]).length ? "1" : "0";
+      if (f.check) {
+        h += '<label class="rmd-sp-check" data-rmd-sp-gap="' + gap + '"><input type="checkbox" id="' + id + '"' + (v ? " checked" : "") + '><span>' + esc(f.label) + '</span></label>';
+        continue;
+      }
+      h += '<div class="rmd-field" data-rmd-sp-gap="' + gap + '"><label for="' + id + '">' + esc(f.label) + '</label>';
+      if (f.options) {
+        h += '<select id="' + id + '">';
+        for (var o = 0; o < f.options.length; o++) h += '<option value="' + f.options[o][0] + '"' + (v === f.options[o][0] ? " selected" : "") + '>' + esc(f.options[o][1]) + '</option>';
+        h += '</select>';
+      } else if (f.suggest) {
+        h += '<textarea id="' + id + '" rows="2">' + esc(v) + '</textarea>';
+        if (!v) h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-sp-use" data-rmd-sp-use="' + f.id + '" data-rmd-sp-text="' + esc(f.suggest) + '">If true, use: ' + esc(f.suggest) + '</button>';
+      } else {
+        h += '<input id="' + id + '" type="' + (f.type || "text") + '"' + (f.type === "email" ? ' autocapitalize="none" autocorrect="off" inputmode="email"' : "") + ' placeholder="' + esc(f.ph || "") + '" value="' + esc(v) + '">';
+      }
+      h += '</div>';
+    }
+    return h;
+  }
+
+  /* Earlier versions made up a manuscript number and DOI for real projects. */
+  function withoutInventedIds(rec) {
+    var out = {}, k;
+    for (k in rec) if (Object.prototype.hasOwnProperty.call(rec, k)) out[k] = rec[k];
+    if (!out.subIdTyped && /^MS-2026-(\d{5}|RMD)$/.test(String(out.subId || ""))) out.subId = "";
+    if (/^10\.1000\/rmd\./.test(String(out.doi || ""))) out.doi = "";
+    return out;
+  }
+
   function renderReady(container) {
     var startScreen = currentScreen;
     var store = SMD.store;
@@ -4175,19 +4792,84 @@
     var waitThesis = (G.SMD_RESEARCH_THESIS && typeof G.SMD_RESEARCH_THESIS.pendingSave === "function")
       ? G.SMD_RESEARCH_THESIS.pendingSave()
       : Promise.resolve();
+    var readyDone = false;
+    var readyTimer = setTimeout(function () {
+      if (readyDone) return;
+      readyDone = true;
+      if (startScreen === "ready" && currentScreen !== "ready") return;
+      if (container && (!container.isConnected && root)) {
+        var lb = root.querySelector("#rmdScreenBody");
+        if (lb) container = lb;
+      }
+      if (!container) return;
+      container.innerHTML =
+        '<section class="rmd-card" role="alert" data-rmd-ready-timeout="1">' +
+        '<h3>Submission check timed out</h3>' +
+        '<p>Checking your manuscript, ethics, and checklist took too long. Check your connection and try again, or open any step directly.</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
+        '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-go="ready">Retry</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="iec">Ethics</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="manuscript">Manuscript</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="checklist">Checklist</button>' +
+        '</div></section>';
+      var goBtns = container.querySelectorAll("[data-rmd-go]");
+      for (var ri = 0; ri < goBtns.length; ri++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            var dest = b.getAttribute("data-rmd-go");
+            if (!dest) return;
+            if (SMD && typeof SMD.navigate === "function") {
+              SMD.navigate(dest, {});
+            } else {
+              navigate(dest, {});
+            }
+          });
+        })(goBtns[ri]);
+      }
+    }, 8000);
     waitThesis.then(function () {
       return SMD.api.request("GET", base + "/manuscript").catch(softFail);
     }).then(function (manRes) {
+      var readIecRec = (G.RMDStore && typeof G.RMDStore.get === "function")
+        ? G.RMDStore.get(proj.id, "iec", "iec").then(function (rec) {
+            if (rec || !proj.serverId || proj.serverId === proj.id) return rec || null;
+            return G.RMDStore.get(proj.serverId, "iec", "iec").catch(function () { return null; });
+          }).catch(function () { return null; })
+        : Promise.resolve(null);
+      var readCtriRec = (G.RMDStore && typeof G.RMDStore.get === "function")
+        ? G.RMDStore.get(proj.id, "ctri", "registration").then(function (rec) {
+            if (rec || !proj.serverId || proj.serverId === proj.id) return rec || null;
+            return G.RMDStore.get(proj.serverId, "ctri", "registration").catch(function () { return null; });
+          }).catch(function () { return null; })
+        : Promise.resolve(null);
+      function readPhoneRec(kind, id) {
+        if (!G.RMDStore || typeof G.RMDStore.get !== "function") return Promise.resolve(null);
+        return G.RMDStore.get(proj.id, kind, id).then(function (rec) {
+          if (rec || !proj.serverId || proj.serverId === proj.id) return rec || null;
+          return G.RMDStore.get(proj.serverId, kind, id).catch(function () { return null; });
+        }).catch(function () { return null; });
+      }
       var reqs = [
         SMD.api.request("GET", base + "/checklist-snapshot").catch(softFail),
         SMD.api.request("GET", "/v1/checklists/" + gid).catch(function () { return null; }),
         SMD.api.request("GET", "/v1/journals").catch(function () { return null; }),
-        SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; })
+        SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; }),
+        readIecRec,
+        readCtriRec,
+        readPhoneRec("masterchart", "chart"),
+        /* Server view of patient consent, unresolved numbers and citations. */
+        manRes && manRes.manuscript
+          ? SMD.api.request("GET", base + "/manuscript/gates").catch(function (e) { return { failed: true, code: (e && e.code) || "" }; })
+          : Promise.resolve(null),
+        SMD.api.request("GET", base + "/runs?limit=50").catch(function () { return null; })
       ];
       if (manRes && manRes.manuscript) {
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
       }
       return Promise.all(reqs).then(function (res) {
+      if (readyDone) return;
+      readyDone = true;
+      try { clearTimeout(readyTimer); } catch (_rt) {}
       if (startScreen === "ready" && currentScreen !== "ready") return;
       if (container && typeof container.isConnected === "boolean" && !container.isConnected) {
         var liveBody = root ? root.querySelector("#rmdScreenBody") : null;
@@ -4199,7 +4881,12 @@
       var checklist = res[1] && (res[1].checklist || res[1]);
       var journalsSeed = res[2] || null;
       var journalsCat = res[3] || null;
-      var formatCheck = res[4] || null;
+      var iecRec = res[4] || null;
+      var ctriRec = res[5] || null;
+      var chartRec = res[6] || null;
+      var serverGates = res[7] || null;
+      var savedRuns = (res[8] && res[8].runs) || [];
+      var formatCheck = res[9] || null;
       var mergedById = {};
       var mergedList = [];
       var catArr = (journalsCat && Array.isArray(journalsCat.journals)) ? journalsCat.journals : [];
@@ -4268,28 +4955,129 @@
         ? gid === "prisma2020"
         : (!isPrimaryObs && typeKey !== "case-report" && typeKey !== "case-series" && typeKey !== "case-control" && typeKey !== "rct" && typeKey !== "cohort");
       var flowDone = !isReview || !!(snap && snap.prisma && snap.prisma.studiesIncluded > 0);
-      var items = [
-        { done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" },
-        { done: checklistDone, yes: "The reporting checklist is complete.", no: "Some reporting checklist items are still missing.", screen: "checklist" }
-      ];
+      var checklistAllFilled = !!(counts && counts.missing === 0 && counts.partial === 0);
+      var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
+      var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
+      /* The worked example uses an obviously fake practice number on purpose. */
+      var iecJunkRef = !proj.tutorial && !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i.test(iecRef) || /[\/_\s-]0{3,}$/.test(iecRef) || iecRef.length < 4));
+      var iecBlankWhenApproved = (iecStatus === "approved" && !iecRef);
+      var iecCleared = (iecStatus === "approved" || iecStatus === "waiver") && !iecJunkRef && !iecBlankWhenApproved;
+      var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
+      var needsIecGate = !isReview && (typeKey !== "case-report" || iecMismatch || iecJunkRef);
+      // Prerequisite order: Ethics -> CTRI -> SR PRISMA counts -> Checklist -> Manuscript approval
+      var items = [];
+      if (needsIecGate) {
+        items.push({
+          done: iecCleared,
+          yes: iecStatus === "waiver" ? "Ethics waiver is recorded." : "Ethics committee approval is recorded.",
+          no: iecMismatch
+            ? "Ethics status is \"Not submitted\" while an approval reference is filled. Clear the reference or select Approved / Waiver granted."
+            : (iecJunkRef
+              ? ("Ethics reference (\"" + iecRef + "\") looks like a placeholder or repeated-character entry. Enter your real IEC letter number on the Ethics step before submitting.")
+              : (iecBlankWhenApproved
+                ? "Ethics status is Approved, but the approval reference number is blank. Enter your real IEC letter number on the Ethics step."
+                : "Ethics committee approval or waiver is not recorded yet.")),
+          screen: "iec"
+        });
+      }
+      if (typeKey === "rct") {
+        var ctriRawNum = String((ctriRec && (ctriRec.ctriNumber || ctriRec.number)) || "").trim().toUpperCase();
+        var ctriIsRef = /^REF\/\d{4}\/\d{2}\/\d{6}$/.test(ctriRawNum);
+        var ctriFormatOk = /^CTRI\/\d{4}\/\d{2}\/\d{6}$/.test(ctriRawNum);
+        var ctriStatus = String((ctriRec && ctriRec.status) || "").toLowerCase();
+        var ctriDone = ctriFormatOk && ctriStatus === "registered";
+        items.push({
+          done: ctriDone,
+          yes: "Trial registration (CTRI) is recorded (" + ctriRawNum + ").",
+          no: ctriIsRef
+            ? "CTRI number is a submission reference (" + ctriRawNum + "), not your final registration number. Update it on the CTRI step."
+            : (ctriRawNum && !ctriFormatOk
+              ? "CTRI registration number (\"" + ctriRawNum + "\") does not match CTRI/YYYY/MM/XXXXXX. Check it on the CTRI step."
+              : "Trial registration (CTRI) is not recorded yet. ICMJE journals require prospective registration before enrolment."),
+          screen: "ctri"
+        });
+      }
       if (isReview) items.push({ done: flowDone, yes: "The study flow counts are filled in.", no: "The study flow counts are still empty.", screen: "prisma" });
+      items.push({ done: checklistDone, yes: "The reporting checklist is complete.", no: (!fcChecklistFail && checklistAllFilled && !checklistApproved ? "All reporting checklist items are filled. Tap Approve on the Checklist tab." : "Some reporting checklist items are still missing."), screen: "checklist" });
+      items.push({ done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" });
+      var subPackKey = "smd_rmd_subpack_v1_" + (proj.serverId || proj.id);
+      var subPack = readSubmitDetails(subPackKey);
+      var isCaseProj = typeKey === "case-report" || typeKey === "case-series";
+      var submitFields = submitFieldsFor(isReview, isCaseProj);
+      var manScreen = SMD.screens && SMD.screens.manuscript;
+      var paperRecords = {
+        iec: iecRec, chart: chartRec, runs: savedRuns, registration: ctriRec,
+        consent: isCaseProj && serverGates && serverGates.code !== "publication_consent_required" && !serverGates.failed ? { date: "server" } : null
+      };
+      if (!proj.tutorial) {
+        if (isCaseProj) {
+          var consentOk = !!paperRecords.consent;
+          items.splice(needsIecGate ? 1 : 0, 0, {
+            done: consentOk,
+            yes: "Patient consent for publication is confirmed.",
+            no: !man ? "Patient consent is checked after the manuscript is saved." : (serverGates && serverGates.failed && serverGates.code !== "publication_consent_required"
+              ? "Could not check patient consent. Check your connection, then reopen Submit."
+              : "Patient consent for publication is not confirmed yet."),
+            screen: man ? "pubconsent" : "manuscript"
+          });
+        }
+        var detailGaps = submitDetailGaps(subPack, submitFields);
+        items.push({
+          done: !detailGaps.length,
+          yes: "Author details and statements are filled in.",
+          no: "Still to fill in below: " + detailGaps.join(", ") + ".",
+          screen: "details"
+        });
+        /* The same strict check the manuscript screen runs, with every answer
+         * already given on other steps. Repeats of the rows above are left out. */
+        if (man) {
+          var paperRes = manScreen && typeof manScreen._evaluateForSubmit === "function" ? manScreen._evaluateForSubmit(man, proj, paperRecords) : null;
+          var paperRed = [];
+          var seenAbove = /^(missing_ethics_approval|study_ethics_or_data_missing|missing_patient_consent|missing_real_authors|missing_affiliations|missing_corresponding_email)$/;
+          var paperAll = (paperRes && paperRes.red) || [];
+          for (var pri = 0; pri < paperAll.length; pri++) if (!seenAbove.test(String(paperAll[pri].code || ""))) paperRed.push(paperAll[pri]);
+          var numbersBad = serverGates && serverGates.gatesPassed === false;
+          var partsMissing = manScreen && typeof manScreen._missingPaperParts === "function" ? manScreen._missingPaperParts(man, proj) : [];
+          items.push({
+            done: !!paperRes && !partsMissing.length && !paperRed.length && !numbersBad && !(serverGates && serverGates.failed && serverGates.code !== "publication_consent_required"),
+            yes: "The paper check passed: numbers, citations and wording agree.",
+            no: partsMissing.length ? ("The paper still needs: " + partsMissing.join(", ") + ".") : paperRed.length ? ("Paper check: " + paperRed[0].message + (paperRed.length > 1 ? " (" + (paperRed.length - 1) + " more in Manuscript)" : ""))
+              : (numbersBad ? "Paper check: some numbers or citations in the manuscript are not linked to your data or references."
+                : "The paper check could not finish. Reopen Submit to try again."),
+            screen: "manuscript"
+          });
+        }
+      }
       var allDone = true;
+      var missingCount = 0;
       var firstMissing = "";
-      var h = '<div class="rmd-p2-screen rmd-ready-screen"><div class="rmd-card">';
-      h += '<h3>Ready to submit</h3>';
-      h += '<ul class="rmd-ready-list">';
+      var rowsHtml = "";
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
-        if (!it.done) { allDone = false; if (!firstMissing) firstMissing = it.screen; }
-        h += '<li><span class="rmd-badge ' + (it.done ? 'rmd-badge-soft' : 'rmd-badge-pill') + '">' + (it.done ? "Done" : "Missing") + '</span><span>' + esc(it.done ? it.yes : it.no) + '</span></li>';
+        if (!it.done) { allDone = false; missingCount++; if (!firstMissing) firstMissing = it.screen; }
+        rowsHtml += '<li><span class="rmd-badge ' + (it.done ? 'rmd-badge-soft' : 'rmd-badge-pill') + '">' + (it.done ? "Done" : "Missing") + '</span><span>' + esc(it.done ? it.yes : it.no) + '</span></li>';
       }
+      var readyHeading = allDone
+        ? "Ready to submit"
+        : ("Not ready yet - " + missingCount + (missingCount === 1 ? " thing missing" : " things missing"));
+      var h = '<div class="rmd-p2-screen rmd-ready-screen"><div class="rmd-card">';
+      h += '<h3 data-rmd-ready-heading="1">' + esc(readyHeading) + '</h3>';
+      h += '<ul class="rmd-ready-list">';
+      h += rowsHtml;
       h += '</ul>';
       h += '<p class="rmd-help-eg">ResearchMD prepares your files. You upload them on the journal site.</p>';
       if (allDone) {
-        h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="manuscript">Open the submission pack</button>';
+        h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="pack">Open the submission pack</button>';
       } else {
-        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : "Fill in the study counts");
+        var nextLabel = firstMissing === "iec" ? "Record ethics approval"
+          : (firstMissing === "ctri" ? "Record CTRI registration"
+          : (firstMissing === "prisma" ? "Fill in the study counts"
+          : (firstMissing === "pubconsent" ? "Confirm patient consent"
+          : (firstMissing === "details" ? "Fill in author details"
+          : (firstMissing === "checklist" ? "Finish the checklist"
+          : (approved ? "Open the manuscript" : "Get the manuscript approved"))))));
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="' + esc(firstMissing) + '">' + esc(nextLabel) + '</button>';
+        h += '<p class="rmd-field-hint" style="margin:6px 0 0;">You can do these in any order. The final files unlock when every line says Done.</p>';
       }
       h += '</div>';
 
@@ -4347,7 +5135,7 @@
         h += '<div class="rmd-card rmd-format-check-card" style="margin-top:14px;" data-rmd="format-check-card">';
         h += '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">';
         h += '<h3 style="margin:0;">Journal format check (is it ready for ' + esc(formatJournalName) + '?)</h3>';
-        h += '<span class="rmd-badge rmd-badge-pill">' + checks.length + ' checks</span>';
+        h += '<span class="rmd-badge rmd-badge-pill" style="white-space:nowrap;">' + checks.length + ' checks</span>';
         h += '</div>';
         h += '<p class="rmd-muted" style="margin:4px 0 0;font-size:13px;">Deterministic checks against author guidelines, limits, and declarations. No tokens spent.</p>';
 
@@ -4386,6 +5174,7 @@
 
       /* Submission & Publication milestone card (real projects & tutorials) */
       var pubRec = (SMD.tutorial && SMD.tutorial.getPubStatus) ? SMD.tutorial.getPubStatus(proj.id) : null;
+      if (pubRec && !proj.tutorial) pubRec = withoutInventedIds(pubRec);
       var pubStage = (pubRec && pubRec.status) || "draft";
       var catJournals = (journalsRes && Array.isArray(journalsRes.journals)) ? journalsRes.journals : [];
       var isCaseType = (readyStudyKey === "case-report" || readyStudyKey === "case-series");
@@ -4409,36 +5198,26 @@
       }
       var selJournal = (pubRec && pubRec.journal) || (selectedJObj && selectedJObj.name) || targetJournalName || (formatCheck && formatCheck.journalName) || journalTitle(targetJournal);
 
-      /* Submission Pack card: Title page, Cover letter, ICMJE/COI, CRediT, AI-use, Data availability */
-      var subPackKey = "smd_rmd_subpack_v1_" + (proj.serverId || proj.id);
-      var subPack = { authors: "", affiliations: "", corresponding: "", funding: "[Author: insert funding source or state no external funding received.]", conflicts: "[Author: declare any competing interests or state none declared.]", credit: "", dataAvailability: "All de-identified clinical data supporting this work are included in the manuscript.", aiUse: "StewardMD ResearchMD (MaiK) assisted with drafting structure from de-identified notes; all clinical details and conclusions were verified by the authors." };
-      try {
-        var savedSub = JSON.parse(localStorage.getItem(subPackKey) || "null");
-        if (savedSub && typeof savedSub === "object") {
-          for (var spk in savedSub) if (Object.prototype.hasOwnProperty.call(savedSub, spk) && savedSub[spk] != null) subPack[spk] = String(savedSub[spk]);
-        }
-      } catch (e) {}
-
-      h += '<div class="rmd-card" style="margin-top:14px;" data-rmd="submission-pack-card">';
+      /* Submission package: author details stay editable; only the final files wait. */
+      var spDis = allDone ? '' : ' disabled';
+      h += '<div class="rmd-card" style="margin-top:14px;" data-rmd="submission-pack-card" data-rmd-sp-locked="' + (allDone ? '0' : '1') + '">';
       h += '  <h3 style="margin:0;">Submission package (files journals ask for)</h3>';
-      h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">Fill your author and declaration details once, then download the Title page, Cover letter, ICMJE/COI, CRediT, and AI-use statements alongside your Word file and checklist.</p>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_authors">Authors (in submission order)</label><input id="rmd_sp_authors" type="text" placeholder="e.g. Dr A. Sharma, Dr R. Nair" value="' + esc(subPack.authors) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_affil">Department and institution (affiliations)</label><input id="rmd_sp_affil" type="text" placeholder="e.g. Department of General Medicine, Government Medical College" value="' + esc(subPack.affiliations) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_corr">Corresponding author email</label><input id="rmd_sp_corr" type="email" placeholder="e.g. author@hospital.edu" value="' + esc(subPack.corresponding) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_credit">Author contributions (CRediT roles)</label><input id="rmd_sp_credit" type="text" placeholder="e.g. Conceptualization, Data curation, Writing - original draft, Supervision" value="' + esc(subPack.credit) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_funding">Funding statement</label><input id="rmd_sp_funding" type="text" value="' + esc(subPack.funding) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_coi">Competing interests / ICMJE COI statement</label><input id="rmd_sp_coi" type="text" value="' + esc(subPack.conflicts) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_data">Data availability statement</label><input id="rmd_sp_data" type="text" value="' + esc(subPack.dataAvailability) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_ai">AI-use disclosure statement</label><input id="rmd_sp_ai" type="text" value="' + esc(subPack.aiUse) + '"></div>';
+      h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">' + (proj.tutorial
+        ? 'This is a practice project, so there is no package to send. In your own project, one ZIP file with every document appears here.'
+        : allDone
+        ? 'Everything is ready. Download one ZIP file with your paper, title page, cover letter, statements and checklist.'
+        : 'Fill these in any time; they save as you type. The files unlock when the list above is all Done.') + '</p>';
+      h += submitFieldsHtml(submitFields, subPack);
+      if (allDone && !proj.tutorial) h += '  <button type="button" class="rmd-btn rmd-btn-primary rmd-sp-zip" data-rmd="sp-zip">Download submission package (.zip)</button>';
       h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">';
       h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-save">Save details</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="sp-cover-dl">Download Cover Letter (.txt)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-title-dl">Download Title Page &amp; COI (.txt)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-man">Word file (.docx)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-pdf">PDF file (.pdf)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-chk">Checklist (.csv)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-cover-dl"' + spDis + '>Download Cover Letter (.txt)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-title-dl"' + spDis + '>Download Title Page &amp; COI (.txt)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-man"' + spDis + '>Word file (.docx)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-pdf"' + spDis + '>PDF file (.pdf)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-chk"' + spDis + '>Checklist (.csv)</button>';
       h += '  </div>';
-      h += '  <div id="rmdSpPreview" class="rmd-muted" style="margin-top:8px;font-size:12.5px;"></div>';
+      h += '  <div id="rmdSpPreview" role="status" aria-live="polite" class="rmd-muted" style="margin-top:8px;font-size:12.5px;">' + (allDone ? '' : 'Files unlock when every line in the list above says Done.') + '</div>';
       h += '</div>';
 
       h += '<div class="rmd-card rmd-pub-card" data-rmd="submission-tracker">';
@@ -4447,18 +5226,23 @@
       h += '    <span class="rmd-badge ' + (pubStage === "published" ? "rmd-badge-soft" : "rmd-badge-pill") + '">' + (pubStage === "published" ? "Published" : (pubStage === "submitted" ? "Submitted · Under Review" : (allDone ? "Ready to Submit" : "Draft"))) + '</span>';
       h += '  </div>';
       if (pubStage === "published") {
-        h += '  <div class="rmd-banner rmd-banner-info" style="margin-top:10px;" role="status"><strong>Published in ' + esc(selJournal) + '!</strong> DOI: ' + esc(pubRec.doi || "10.1000/rmd.2026") + '</div>';
+        h += '  <div class="rmd-banner rmd-banner-info" style="margin-top:10px;" role="status"><strong>Published in ' + esc(selJournal) + '.</strong> DOI: ' + esc(pubRec.doi || (proj.tutorial ? "10.1000/rmd.2026" : "not recorded yet")) + '</div>';
         h += '  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">';
         h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="celebrate-again">View Publication Celebration</button>';
         h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="to-start-own">Start my own real paper</button>';
         h += '  </div>';
       } else if (pubStage === "submitted") {
-        h += '  <p class="rmd-muted" style="margin-top:8px;">Submitted to <strong>' + esc(selJournal) + '</strong> (Ref: ' + esc(pubRec.subId || "MS-2026-RMD") + '). Waiting for peer review decision.</p>';
+        h += '  <p class="rmd-muted" style="margin-top:8px;">Submitted to <strong>' + esc(selJournal) + '</strong>. ' + (proj.tutorial ? 'Practice reference: ' + esc(pubRec.subId || "MS-2026-RMD") : 'Manuscript number: ' + esc(pubRec.subId || "not recorded")) + '. Waiting for the journal\'s decision.</p>';
+        if (!proj.tutorial) {
+          h += '  <div class="rmd-field"><label for="rmd_pub_subid">Manuscript number from the journal</label><input id="rmd_pub_subid" type="text" autocomplete="off" value="' + esc(pubRec.subId || "") + '"></div>';
+          h += '  <div class="rmd-field"><label for="rmd_pub_doi">DOI, once the journal gives you one</label><input id="rmd_pub_doi" type="text" autocomplete="off" autocapitalize="none" placeholder="10." value="' + esc(pubRec.doi || "") + '"></div>';
+          h += '  <p id="rmdPubMsg" class="rmd-field-hint" role="status" aria-live="polite" style="margin:0;"></p>';
+        }
         h += '  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">';
-        h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="publish-paper">' + (proj.tutorial ? "Simulate Peer Review Acceptance &amp; Publish" : "Record Acceptance &amp; Celebrate Publication") + '</button>';
+        h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="publish-paper">' + (proj.tutorial ? "Simulate Peer Review Acceptance &amp; Publish" : "The journal accepted it") + '</button>';
         h += '  </div>';
       } else {
-        h += '  <p class="rmd-muted" style="margin-top:6px;">Confirm your target journal and submit your verified manuscript pack.</p>';
+        h += '  <p class="rmd-muted" style="margin-top:6px;">' + (proj.tutorial ? 'Confirm your target journal and submit your verified manuscript pack.' : 'Choose your journal, then upload the package on its website. ResearchMD does not send anything to the journal.') + '</p>';
         h += '  <div class="rmd-field" style="margin-top:8px;">';
         h += '    <label for="rmd_sub_journal">Target Journal</label>';
         h += '    <select id="rmd_sub_journal">';
@@ -4499,8 +5283,8 @@
         }
         h += '  </div>';
         h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">';
-        h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="submit-paper"' + (!allDone ? ' disabled' : '') + '>Confirm &amp; Submit Paper</button>';
-        if (!allDone) h += '<span class="rmd-field-hint" style="margin:0;">Complete approval and checklist items above to unlock submit.</span>';
+        h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="submit-paper"' + (!allDone ? ' disabled' : '') + '>' + (proj.tutorial ? 'Confirm &amp; Submit Paper' : 'I uploaded it to the journal') + '</button>';
+        if (!allDone) h += '<span class="rmd-field-hint" style="margin:0;">Unlocks when every line in the list above says Done.</span>';
         h += '  </div>';
       }
       h += '</div>';
@@ -4509,7 +5293,18 @@
       container.innerHTML = h;
       var btn = container.querySelector("[data-rmd-ready]");
       if (btn) {
-        btn.onclick = function () { navigate(this.getAttribute("data-rmd-ready"), {}); };
+        btn.onclick = function () {
+          var dest = this.getAttribute("data-rmd-ready");
+          if (dest === "pack") {
+            var zipBtn = container.querySelector('[data-rmd="sp-zip"]');
+            if (!zipBtn) zipBtn = container.querySelector('[data-rmd="submit-paper"]');
+            if (zipBtn) { zipBtn.scrollIntoView({ block: "center" }); zipBtn.focus(); }
+            return;
+          }
+          if (dest !== "details") { navigate(dest, {}); return; }
+          var gap = container.querySelector('[data-rmd-sp-gap="1"] input, [data-rmd-sp-gap="1"] select, [data-rmd-sp-gap="1"] textarea');
+          if (gap) { gap.scrollIntoView({ block: "center" }); gap.focus(); }
+        };
       }
       var jSelEl = container.querySelector("#rmd_sub_journal");
       if (jSelEl) {
@@ -4523,19 +5318,47 @@
         };
       }
       function readSubPackInputs() {
-        var g = function (id) { var el = container.querySelector("#" + id); return el ? String(el.value || "").replace(/^\s+|\s+$/g, "") : ""; };
-        var d = {
-          authors: g("rmd_sp_authors"),
-          affiliations: g("rmd_sp_affil"),
-          corresponding: g("rmd_sp_corr"),
-          credit: g("rmd_sp_credit"),
-          funding: g("rmd_sp_funding"),
-          conflicts: g("rmd_sp_coi"),
-          dataAvailability: g("rmd_sp_data"),
-          aiUse: g("rmd_sp_ai")
+        for (var fi = 0; fi < submitFields.length; fi++) {
+          var fEl = container.querySelector("#rmd_sp_" + submitFields[fi].id);
+          if (fEl) subPack[submitFields[fi].key] = fEl.type === "checkbox" ? (fEl.checked ? "yes" : "") : String(fEl.value || "").replace(/^\s+|\s+$/g, "");
+        }
+        try { localStorage.setItem(subPackKey, JSON.stringify(subPack)); } catch (e) {}
+        return subPack;
+      }
+      function say(msg) { var pv = container.querySelector("#rmdSpPreview"); if (pv) pv.textContent = msg; }
+      var spCard = container.querySelector('[data-rmd="submission-pack-card"]');
+      if (spCard) {
+        spCard.addEventListener("input", readSubPackInputs);
+        spCard.addEventListener("click", function (ev) {
+          var sug = ev.target && ev.target.closest ? ev.target.closest("[data-rmd-sp-use]") : null;
+          if (!sug) return;
+          var into = container.querySelector("#rmd_sp_" + sug.getAttribute("data-rmd-sp-use"));
+          if (!into) return;
+          into.value = sug.getAttribute("data-rmd-sp-text");
+          readSubPackInputs();
+          into.focus();
+        });
+      }
+      var spZip = container.querySelector('[data-rmd="sp-zip"]');
+      if (spZip) {
+        spZip.onclick = function () {
+          var d = readSubPackInputs();
+          if (submitDetailGaps(d, submitFields).length) { renderReady(container); return; }
+          spZip.disabled = true;
+          say("Preparing your files...");
+          var csv = "";
+          try { csv = localStorage.getItem("smd_rmd_checklist_csv_v1_" + (proj.serverId || proj.id)) || ""; } catch (eCsv) {}
+          if (!csv) csv = (G.SMD_RESEARCH_CHECKLIST && checklist && snap) ? G.SMD_RESEARCH_CHECKLIST.toCsv(G.SMD_RESEARCH_CHECKLIST.fill(checklist, snap)) : "";
+          manScreen._buildSubmissionZip(man, proj, paperRecords, { details: d, journal: selJournal, checklistCsv: csv, ethics: buildCoverEthicsArg(iecRec, iecStatus, iecRef) }).then(function (pkg) {
+            return SMD.p2.downloadBytes(pkg.filename, pkg.bytes, "application/zip", pkg.filename);
+          }).then(function (res) {
+            spZip.disabled = false;
+            say(res && res.cancelled ? "Not saved yet. Tap the button again to save the ZIP." : "Package ready. Upload the files on the journal's website.");
+          }, function (e) {
+            spZip.disabled = false;
+            say(friendlyError(e).message);
+          });
         };
-        try { localStorage.setItem(subPackKey, JSON.stringify(d)); } catch (e) {}
-        return d;
       }
       function dlTextFile(filename, content) {
         try {
@@ -4547,19 +5370,20 @@
       if (spSaveBtn) {
         spSaveBtn.onclick = function () {
           readSubPackInputs();
-          var pv = container.querySelector("#rmdSpPreview");
-          if (pv) pv.textContent = "Submission details saved on this device.";
+          renderReady(container);
         };
       }
       var spCovBtn = container.querySelector('[data-rmd="sp-cover-dl"]');
       if (spCovBtn) {
         spCovBtn.onclick = function () {
+          if (!allDone) return;
           var d = readSubPackInputs();
           var SUB = G.SMD_RESEARCH_SUBMISSION;
           var today = new Date().toISOString().slice(0, 10);
+          var ethicsArg = buildCoverEthicsArg(iecRec, iecStatus, iecRef);
           var declRes = SUB && SUB.declarations ? SUB.declarations({
             funding: d.funding, conflicts: d.conflicts,
-            ethics: { notRequired: false, board: "Institutional Ethics Committee", consent: "Written informed consent obtained from patient." },
+            ethics: ethicsArg,
             dataAvailability: d.dataAvailability, aiUse: d.aiUse
           }) : { text: "" };
           var letter = SUB && SUB.coverLetter ? SUB.coverLetter({
@@ -4581,6 +5405,7 @@
       var spTitleBtn = container.querySelector('[data-rmd="sp-title-dl"]');
       if (spTitleBtn) {
         spTitleBtn.onclick = function () {
+          if (!allDone) return;
           var d = readSubPackInputs();
           var lines = [
             "TITLE PAGE & DECLARATIONS",
@@ -4604,9 +5429,10 @@
         };
       }
       var spGoMan = container.querySelector('[data-rmd="sp-go-man"]');
-      if (spGoMan) spGoMan.onclick = function () { navigate("manuscript", {}); };
+      if (spGoMan) spGoMan.onclick = function () { if (!allDone) return; navigate("manuscript", {}); };
       var spGoPdf = container.querySelector('[data-rmd="sp-go-pdf"]');
       if (spGoPdf) spGoPdf.onclick = function () {
+        if (!allDone) return;
         if (SMD.screens && SMD.screens.manuscript && typeof SMD.screens.manuscript._exportPdf === "function") {
           navigate("manuscript", {});
           setTimeout(function () {
@@ -4618,8 +5444,15 @@
         }
       };
       var spGoChk = container.querySelector('[data-rmd="sp-go-chk"]');
-      if (spGoChk) spGoChk.onclick = function () { navigate("checklist", {}); };
+      if (spGoChk) spGoChk.onclick = function () { if (!allDone) return; navigate("checklist", {}); };
 
+      var subIdEl = container.querySelector("#rmd_pub_subid");
+      if (subIdEl) subIdEl.onchange = function () {
+        var cur = SMD.tutorial.getPubStatus(proj.id) || {};
+        cur.subId = String(this.value || "").replace(/^\s+|\s+$/g, "");
+        cur.subIdTyped = true;
+        SMD.tutorial.setPubStatus(proj.id, cur);
+      };
       var subBtn = container.querySelector('[data-rmd="submit-paper"]');
       if (subBtn) {
         subBtn.onclick = function () {
@@ -4628,7 +5461,7 @@
           var rec = {
             status: "submitted",
             journal: jName,
-            subId: "MS-2026-" + String(Date.now()).slice(-5),
+            subId: proj.tutorial ? "MS-2026-" + String(Date.now()).slice(-5) : "",
             submittedAt: Date.now()
           };
           if (SMD.tutorial && SMD.tutorial.setPubStatus) SMD.tutorial.setPubStatus(proj.id, rec);
@@ -4638,15 +5471,24 @@
       var pubBtn = container.querySelector('[data-rmd="publish-paper"]');
       if (pubBtn) {
         pubBtn.onclick = function () {
+          var idEl = container.querySelector("#rmd_pub_subid");
+          var doiEl = container.querySelector("#rmd_pub_doi");
+          var realDoi = doiEl ? String(doiEl.value || "").replace(/^\s+|\s+$/g, "").replace(/^https?:\/\/(dx\.)?doi\.org\//i, "") : "";
+          if (realDoi && !/^10\.\d{4,9}\/\S+$/.test(realDoi)) {
+            var pm = container.querySelector("#rmdPubMsg");
+            if (pm) pm.textContent = "Check the DOI. It starts with 10. and has a slash, for example 10.1136/bmj.n71. Leave it blank if you do not have one yet.";
+            return;
+          }
           var curRec = (SMD.tutorial && SMD.tutorial.getPubStatus && SMD.tutorial.getPubStatus(proj.id)) || {};
           var keySlug = proj.tutorialKey || studyKey(proj) || "study";
           var nextRec = {
             status: "published",
             journal: curRec.journal || selJournal || "JAMA",
-            subId: curRec.subId || ("MS-2026-" + String(Date.now()).slice(-5)),
+            subId: proj.tutorial ? (curRec.subId || ("MS-2026-" + String(Date.now()).slice(-5))) : (idEl ? String(idEl.value || "").replace(/^\s+|\s+$/g, "") : ""),
+            subIdTyped: !proj.tutorial,
             submittedAt: curRec.submittedAt || Date.now(),
             publishedAt: Date.now(),
-            doi: "10.1000/rmd." + keySlug + ".2026"
+            doi: proj.tutorial ? "10.1000/rmd." + keySlug + ".2026" : realDoi
           };
           if (SMD.tutorial && SMD.tutorial.setPubStatus) SMD.tutorial.setPubStatus(proj.id, nextRec);
           renderReady(container);
@@ -4694,6 +5536,11 @@
       }
       });
     }).catch(function (err) {
+      /* The real reason stays on screen; the slow-network card must not replace it. */
+      if (readyDone) return;
+      readyDone = true;
+      clearTimeout(readyTimer);
+      if (currentScreen !== startScreen) return;
       container.innerHTML = '<div class="rmd-p2-screen">' + errHtml(err) + '</div>';
     });
   }
@@ -4702,7 +5549,7 @@
   SMD.screens.ready = { render: renderReady };
 
   function navigate(screenName, params, isBack) {
-    if (screenName === "projects" || screenName === "start") {
+    if (screenName === "projects" || screenName === "start" || screenName === "gap") {
       if (screenName === "projects") navStack = [];
       moreOpen = false;
       featureQuery = "";
@@ -4726,6 +5573,11 @@
     }
 
     var screen = SMD.screens && SMD.screens[screenName];
+    if (body.classList) {
+      body.classList.remove("rmd-screen-enter");
+      void body.offsetWidth;
+      body.classList.add("rmd-screen-enter");
+    }
     if (screen && screen.render) {
       screen.render(body, params);
     } else if (SMD.screens && SMD.screens.projects) {
@@ -4838,8 +5690,8 @@
           delete failedItemMap[item.id];
           return processNext(index + 1);
         }
-        // Network or 5xx error: record error on item and stop drain for now
-        var errMsg = (err && (err.message || err.code || (st ? "Server error " + st : ""))) || "Could not send";
+        // Network or 5xx error: friendly message only (never raw code / HTTP status)
+        var errMsg = (st === 0 || !st) ? "Check your connection and try again." : "Could not sync right now. We will retry automatically.";
         item.error = errMsg;
         failedItemMap[item.id] = errMsg;
         isDraining = false;
@@ -4884,7 +5736,7 @@
       currentScreen = opts.screen;
     } else {
       var curProj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
-      currentScreen = curProj ? (getResumeScreen(curProj) || journeyFor(curProj)[0] || "studies") : "projects";
+      currentScreen = (curProj && !curProj.practice) ? (getResumeScreen(curProj) || journeyFor(curProj)[0] || "studies") : "projects";
     }
     navStack = [];
     featureQuery = "";
@@ -4943,6 +5795,10 @@
     close: close,
     navigate: navigate,
     refreshScreen: function () { navigate(currentScreen, {}, true); },
+    friendlyError: friendlyError,
+    icon: rmdIcon,
+    iconBtn: rmdIconBtn,
+    maikAskHtml: maikAskHtml,
     esc: esc,
     orbHtml: orbHtml,
     haptic: haptic,
@@ -4954,6 +5810,7 @@
     queryEuropePmcDirect: queryEuropePmcDirect,
     HELP: HELP,
     STEP_TIPS: STEP_TIPS,
+    stepTipFor: stepTipFor,
     TAB_LABELS: TAB_LABELS,
     drainQueue: drainQueue,
     openSyncSheet: openSyncSheet,
@@ -4961,6 +5818,7 @@
     getSyncBadgeHtml: getSyncBadgeHtml,
     updateSyncBadge: updateSyncBadge,
     isObservationalDesign: isObservationalDesign,
+    setStepBannerGateLock: setStepBannerGateLock,
     getResumeScreen: getResumeScreen
   };
 

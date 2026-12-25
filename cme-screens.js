@@ -666,12 +666,12 @@
             '<button type="button" class="cme-btn cme-btn-pri cme-btn-full" data-cme-act="save-council">' + ic("check") + "Save council &amp; cycle</button>" +
           "</div>" +
         "</div>" +
-        '<div class="cme-sec-h"><h2 class="cme-sec-t">State Medical Council</h2><span class="cme-sec-meta">' + esc(filtered.length) + " listed</span></div>" +
+        '<div class="cme-sec-h"><h2 class="cme-sec-t">State Medical Council</h2><span class="cme-sec-meta" id="cmeCouncilCount">' + esc(filtered.length) + " listed</span></div>" +
         '<div class="cme-field">' +
           '<label class="cme-label" for="cmeCouncilSearch">Search state or council</label>' +
           '<input class="cme-input" id="cmeCouncilSearch" type="search" value="' + esc(state.councilQuery || "") + '" placeholder="Maharashtra, Delhi, NMC">' +
         "</div>" +
-        '<div class="cme-council-list">' + (listHtml || '<div class="cme-card">No matching council found.</div>') + "</div>" +
+        '<div class="cme-council-list" id="cmeCouncilList">' + (listHtml || '<div class="cme-card">No matching council found.</div>') + "</div>" +
       "</div></div>";
   }
 
@@ -810,6 +810,7 @@
     if (!v.ok) {
       state.formErrors = v.fieldErrors || {};
       state.formNotice = v.errors[0] || "Check the highlighted fields.";
+      haptic("error");
       paint();
       return;
     }
@@ -840,6 +841,7 @@
         state.formNotice = (res && res.reason === "no-crypto")
           ? "Device encryption unavailable; cannot save."
           : ((res && res.errors && res.errors[0]) || "Could not save CME entry.");
+        haptic("error");
         paint();
         return;
       }
@@ -1103,13 +1105,16 @@
       });
     });
 
-    state.root.querySelectorAll("[data-cme-pick-council]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (!state.councilDraft) state.councilDraft = {};
-        state.councilDraft.stateCouncilId = btn.getAttribute("data-cme-pick-council");
-        paint();
+    function bindCouncilPicks(scope) {
+      scope.querySelectorAll("[data-cme-pick-council]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!state.councilDraft) state.councilDraft = {};
+          state.councilDraft.stateCouncilId = btn.getAttribute("data-cme-pick-council");
+          paint();
+        });
       });
-    });
+    }
+    bindCouncilPicks(state.root);
 
     var formEl = state.root.querySelector("#cmeEntryForm");
     if (formEl) formEl.addEventListener("submit", handleFormSubmit);
@@ -1142,8 +1147,29 @@
     var searchEl = state.root.querySelector("#cmeCouncilSearch");
     if (searchEl) {
       searchEl.addEventListener("input", function () {
-        var pos = searchEl.selectionStart;
         state.councilQuery = searchEl.value;
+        var listBox = state.root.querySelector("#cmeCouncilList");
+        var countEl = state.root.querySelector("#cmeCouncilCount");
+        var m = C();
+        if (listBox && m && typeof m.filterCouncils === "function") {
+          var councils = m.filterCouncils(state.councilQuery);
+          var selId = state.councilDraft ? state.councilDraft.stateCouncilId : "";
+          var out = "";
+          for (var j = 0; j < councils.length; j++) {
+            var c = councils[j];
+            var isOn = selId && c.id === selId;
+            var revNote = m.isUnreviewed(c) ? " · Requirement to be confirmed" : "";
+            out += '<button type="button" class="cme-council-item' + (isOn ? " on" : "") + '" data-cme-pick-council="' + esc(c.id) + '">' +
+              '<span class="cme-council-item-t">' + esc(c.name) + "</span>" +
+              '<span class="cme-council-item-s">' + esc(c.hoursRequired) + " " + esc(c.unit || "credit hours") + " / " + esc(c.cycleYears) + " yrs" + esc(revNote) + "</span>" +
+            "</button>";
+          }
+          listBox.innerHTML = out || '<div class="cme-card">No matching council found.</div>';
+          if (countEl) countEl.textContent = councils.length + " listed";
+          bindCouncilPicks(listBox);
+          return;
+        }
+        var pos = searchEl.selectionStart;
         paint();
         var next = state.root.querySelector("#cmeCouncilSearch");
         if (next) {

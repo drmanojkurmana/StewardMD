@@ -1,0 +1,173 @@
+{
+ "id": "ne4-axon-or-myelin",
+ "unit": "ne4",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Axonal loss drops amplitude with near-normal speed; demyelination slows speed and prolongs latency."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Axon loss or myelin loss",
+  "hi": "Axon loss या myelin loss"
+ },
+ "idea": {
+  "en": "Small wave with normal speed means axonal loss. Slow wave with long latency means myelin loss.",
+  "hi": "सामान्य speed के साथ छोटी wave का मतलब axonal loss है। लंबी latency और धीमी speed का मतलब myelin loss है।"
+ },
+ "see": {
+  "diagram": "diagrams/ne4-axon-or-myelin.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Three stacked motor waveforms comparing normal, axonal loss and demyelination.",
+   "hi": "सामान्य, axonal loss और demyelination की तुलना करती तीन motor waveforms।"
+  },
+  "caption": {
+   "en": "Axons set the height of the wave. Myelin sets its speed and keeps the shape tight.",
+   "hi": "Axons wave की ऊँचाई तय करते हैं। Myelin उसकी speed तय करता है और आकार को समेटा रखता है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.403,
+    "y": 0.21,
+    "label": {
+     "en": "Normal trace",
+     "hi": "सामान्य wave"
+    },
+    "note": {
+     "en": "Tall, narrow and arrives early.",
+     "hi": "ऊँची, संकरी और जल्दी आने वाली।"
+    }
+   },
+   {
+    "x": 0.403,
+    "y": 0.48,
+    "label": {
+     "en": "Axonal loss",
+     "hi": "Axonal loss"
+    },
+    "note": {
+     "en": "Same timing and neat shape, just much shorter.",
+     "hi": "समय और आकार वही, बस काफ़ी छोटी।"
+    }
+   },
+   {
+    "x": 0.62,
+    "y": 0.755,
+    "label": {
+     "en": "Demyelination",
+     "hi": "Demyelination"
+    },
+    "note": {
+     "en": "Starts late, spreads wide and conducts slowly.",
+     "hi": "देर से शुरू, चौड़ी फैली हुई और धीमी speed।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "When axons die, fewer fibres fire together, so CMAP and SNAP heights fall. Surviving axons still have myelin, so speed stays normal or only slightly lower.",
+    "hi": "जब axons मरते हैं तो कम fibres एक साथ चलते हैं, इसलिए CMAP और SNAP की ऊँचाई गिरती है। बचे axons पर myelin होने से speed लगभग सामान्य रहती है।"
+   },
+   {
+    "en": "When myelin peels away, the electrical jump slows down. Distal latency stretches, conduction velocity drops, and uneven slowing smears the wave wider (temporal dispersion).",
+    "hi": "जब myelin खराब होता है तो बिजली का प्रवाह धीमा हो जाता है। Distal latency बढ़ती है, speed गिरती है और असमान धीमेपन से wave चौड़ी हो जाती है (temporal dispersion)।"
+   },
+   {
+    "en": "A focal myelin injury can also block impulses completely at one spot while leaving the distal nerve alive, creating a drop between distal and proximal waves.",
+    "hi": "एक जगह पर myelin का नुकसान वहीं संकेत रोक सकता है जबकि नीचे की नर्व जीवित रहती है, जिससे distal और proximal wave में अंतर आता है।"
+   }
+  ],
+  "analogy": {
+   "en": "Axon loss removes lanes from a highway while traffic keeps its speed limit. Myelin loss puts mud on every lane so cars crawl and arrive straggling.",
+   "hi": "Axon loss सड़क की लेन घटा देता है पर गाड़ियों की रफ़्तार वही रहती है। Myelin loss सड़क पर कीचड़ फैला देता है जिससे गाड़ियाँ रेंगती और बिखरकर पहुँचती हैं।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Check the sensory SNAP to separate root from nerve. A lesion proximal to the dorsal root ganglion keeps SNAP normal even when the limb is numb.",
+   "hi": "Root को nerve से अलग करने के लिए sensory SNAP देखें। Dorsal root ganglion से पहले के लीज़न में सुन्नपन होने पर भी SNAP सामान्य रहता है।"
+  },
+  {
+   "en": "Wallerian degeneration takes about 7 to 10 days for motor nerves. Testing a cut nerve on day 2 can mimic a harmless conduction block.",
+   "hi": "Motor नर्व में Wallerian degeneration को लगभग 7 से 10 दिन लगते हैं। दिन 2 पर जाँच करने से कटी नर्व भी conduction block जैसी दिख सकती है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Compare patient n-04 (diabetic axonal) with patient n-05 (demyelinating GBS) in Nerve Lab. Note which numbers move in each.",
+   "hi": "Nerve Lab में मरीज़ n-04 (diabetic axonal) की तुलना मरीज़ n-05 (demyelinating GBS) से करें। देखें किसमें कौन से मान बदलते हैं।"
+  }
+ ],
+ "remember": {
+  "en": "Low height, normal speed: axon. Long latency, slow speed: myelin.",
+  "hi": "कम ऊँचाई, सामान्य speed: axon। लंबी latency, धीमी speed: myelin।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A patient has burning feet, an absent sural SNAP, tibial CMAP 2.1 mV, and tibial speed 40.0 m/s. Which pattern is this?",
+    "hi": "एक मरीज़ के पैरों में जलन, गायब sural SNAP, tibial CMAP 2.1 mV और tibial speed 40.0 m/s है। यह कौन सा pattern है?"
+   },
+   "o": [
+    {
+     "en": "Axonal polyneuropathy",
+     "hi": "Axonal polyneuropathy"
+    },
+    {
+     "en": "Demyelinating polyneuropathy",
+     "hi": "Demyelinating polyneuropathy"
+    },
+    {
+     "en": "Postsynaptic junction defect",
+     "hi": "Postsynaptic junction गड़बड़ी"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Amplitudes have fallen sharply while tibial conduction velocity stays above the lower limit of normal.",
+    "hi": "Amplitude काफ़ी गिर चुका है जबकि tibial conduction velocity सामान्य सीमा से ऊपर है।"
+   }
+  },
+  {
+   "q": {
+    "en": "On day 12 after sleeping with an arm over a chair, radial CMAP is 5.2 mV below the spiral groove and 1.4 mV above it, with normal radial SNAP. What does that mean?",
+    "hi": "कुर्सी पर बाँह रखकर सोने के 12 दिन बाद radial CMAP spiral groove के नीचे 5.2 mV और ऊपर 1.4 mV है, और radial SNAP सामान्य है। इसका क्या मतलब?"
+   },
+   "o": [
+    {
+     "en": "Complete nerve transection",
+     "hi": "पूरी तरह कटी नर्व"
+    },
+    {
+     "en": "Focal conduction block with living axons",
+     "hi": "जीवित axons के साथ focal conduction block"
+    },
+    {
+     "en": "Motor neuron disease",
+     "hi": "Motor neuron disease"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Past day 10, a normal distal CMAP and normal SNAP show that Wallerian degeneration has not happened and the axons remain intact.",
+    "hi": "दस दिन बाद भी सामान्य distal CMAP और SNAP दिखाते हैं कि Wallerian degeneration नहीं हुआ और axons जीवित हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "nerve"
+ },
+ "glossary": [],
+ "sources": [
+  "Nerve Conduction Studies and Electromyography. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK611987/",
+  "Diabetic Peripheral Neuropathy. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK442009/"
+ ]
+}

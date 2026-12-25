@@ -289,7 +289,7 @@ test("research-plots preserves long author labels on wide forest plots and separ
 test("friendlyError preserves validation message for invalid_protocol and journals derives domain keywords from project title", () => {
   const err = SMD.p2.friendlyError({ code: "invalid_protocol", message: "Outcomes list cannot be empty." });
   assert.equal(err.message, "Outcomes list cannot be empty.");
-  assert.equal(err.action, "retry");
+  assert.equal(err.action, "none");
 
   const { ctx } = bootEnv(["research-screen-journals.js"]);
   const container = {

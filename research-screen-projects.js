@@ -18,13 +18,44 @@
       .replace(/'/g, "&#39;");
   };
 
+  /* Admin-only entry (Read Any Paper): same client owner check as mail.js.
+   * This only hides the card; the server re-checks every call. */
+  function rmdIsAdmin() {
+    if (SMD.isAdmin) { try { return !!SMD.isAdmin(); } catch (e) {} }
+    try { if (window.SMD_isOwner && window.SMD_isOwner()) return true; } catch (e) {}
+    try {
+      var u = window.SMD_AUTH && window.SMD_AUTH.currentUser;
+      var owners = ["drmanojkurmana@gmail.com", "mkkmanojkumar0@gmail.com", "kdiwakar45@gmail.com"];
+      return owners.indexOf(String((u && u.email) || "").toLowerCase()) >= 0;
+    } catch (e) { return false; }
+  }
+
+  function validateProjectTitle(title, opts) {
+    var t = String(title || "").trim();
+    if (!t || t.length > 180) {
+      return {
+        code: "blank",
+        message: (opts && opts.blankMessage) || 'Please enter a project title (for example, "SGLT2 Inhibitors in Heart Failure"). You can rename it anytime.'
+      };
+    }
+    var isJunk = t.length < 4 || /(.)\1{4,}/.test(t) || /^(.)\1{2,}$/i.test(t) || /^(test|demo|sample|example|placeholder|asdf|qwerty|abc|abcde|xyz|title|project|study|\d+)$/i.test(t);
+    if (isJunk) {
+      return {
+        code: "junk",
+        message: "This title looks like a placeholder or typo. Use your real study topic (at least a few clear words) so your checklist and manuscript match."
+      };
+    }
+    return null;
+  }
+
   var showCreateModal = false;
   var createBusy = false;
   var startChoice = null;
   var renamePid = "";
   var renameBusy = false;
   var startBusy = false;
-
+  var phase1RouteResult = null;
+  var phase1SelectedStudyType = "";
   var START_CHOICES = [
     {
       key: "topic",
@@ -236,14 +267,14 @@
     // Header & Action Bar
     h.push('  <div class="rmd-screen-header">');
     h.push('    <div class="rmd-header-titles">');
-    h.push('      <h2 class="rmd-screen-title">Research Projects</h2>');
+    h.push('      <h2 class="rmd-screen-title">Research projects</h2>');
     h.push('      <p class="rmd-screen-subtitle">Case reports, clinical trials, cohorts, master charts, theses, and systematic reviews</p>');
     h.push('    </div>');
     h.push('    <div class="rmd-header-actions">');
     h.push('      <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="start-guided">New here? Start guided</button>');
     h.push('      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="new-project">');
     h.push('        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>');
-    h.push('        <span>New Project</span>');
+    h.push('        <span>New project</span>');
     h.push('      </button>');
     h.push('    </div>');
     h.push('  </div>');
@@ -252,11 +283,79 @@
     h.push('  <div class="rmd-card" data-rmd="topic-entry" style="display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
     h.push('    <div style="min-width:0;flex:1 1 220px;">');
     h.push('      <h3 style="margin:0 0 4px;">Not sure what to study?</h3>');
-    h.push('      <p class="rmd-muted" style="margin:0;">Find a thesis topic. We check real published papers, sample size and the time you have.</p>');
+    h.push('      <p class="rmd-muted" style="margin:0;">Find a thesis topic. We check real papers, sample size, and your timeline.</p>');
     h.push('    </div>');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="find-topic">Find a thesis topic</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="find-topic">Find a thesis topic</button>');
     h.push('  </div>');
     h.push('  <div id="rmdTopicEntryErr"></div>');
+
+    // Phase 1 Gap Finder entry: one tap from Projects Hub before starting a Systematic Review.
+    h.push('  <div class="rmd-card" data-rmd="gap-entry" style="display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
+    h.push('    <div style="min-width:0;flex:1 1 220px;">');
+    h.push('      <h3 style="margin:0 0 4px;">Planning a systematic review?</h3>');
+    h.push('      <p class="rmd-muted" style="margin:0;">Check PubMed, Europe PMC, and PROSPERO before you start.</p>');
+    h.push('      <span class="rmd-badge rmd-badge-pill" style="margin-top:8px;display:inline-flex;white-space:nowrap;">0 MaiK tokens</span>');
+    h.push('    </div>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="check-gap">Check gap first</button>');
+    h.push('  </div>');
+
+    // Read Any Paper (admin only): SCI-Bot paper search inside ResearchMD.
+    if (rmdIsAdmin()) {
+      h.push('  <div class="rmd-card" data-rmd="readpaper-entry" style="display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
+      h.push('    <div style="min-width:0;flex:1 1 220px;">');
+      h.push('      <h3 style="margin:0 0 4px;">Read any paper</h3>');
+      h.push('      <p class="rmd-muted" style="margin:0;">Search papers and research answers in all languages, powered by SCI-Bot.</p>');
+      h.push('      <span class="rmd-badge rmd-badge-pill" style="margin-top:8px;display:inline-flex;white-space:nowrap;">Admin only</span>');
+      h.push('    </div>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="read-any-paper">' + (SMD.icon ? SMD.icon("search", 16) : "") + '<span>Read any paper</span></button>');
+      h.push('  </div>');
+    }
+
+    // Phase 1 Additive 5-Question Plain-English Route Recommender + Journal Limit Loader
+    if (SMD.phase1 && Array.isArray(SMD.phase1.INTAKE_QUESTIONS)) {
+      var p1Qs = SMD.phase1.INTAKE_QUESTIONS;
+      h.push('  <details class="rmd-card" data-rmd="phase1-route-wizard"' + (phase1RouteResult ? ' open' : '') + ' style="margin-bottom:14px;">');
+      h.push('    <summary class="rmd-disclosure-summary"><span>Not sure which design? Answer 5 plain questions to pick your study route &amp; journal limits</span>' + (SMD.icon ? SMD.icon("chevron", 18).replace('aria-hidden="true"', 'class="rmd-disclosure-chev" aria-hidden="true"') : '') + '</summary>');
+      h.push('    <p class="rmd-muted" style="margin:6px 0 10px;font-size:13px;">' + esc(SMD.phase1.POSITIONING_PROMISE || "We catch the mistakes that get papers rejected before review.") + '</p>');
+      h.push('    <div style="display:grid;gap:8px;">');
+      for (var pqi = 0; pqi < p1Qs.length; pqi++) {
+        var pq = p1Qs[pqi];
+        h.push('      <label style="font:600 12.5px/1.3 var(--rmd-f);color:var(--rmd-ink);">' + esc(pq.prompt));
+        h.push('        <select id="rmd_p1_' + esc(pq.id) + '" class="rmd-input" style="width:100%;margin-top:4px;">');
+        for (var poi = 0; poi < pq.options.length; poi++) {
+          var po = pq.options[poi];
+          h.push('          <option value="' + esc(po.value) + '">' + esc(po.label) + '</option>');
+        }
+        h.push('        </select>');
+        h.push('      </label>');
+      }
+      h.push('    </div>');
+      h.push('    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="phase1-recommend-route">Recommend Study Route &amp; Load Journal Limits</button>');
+      if (phase1RouteResult && !phase1RouteResult.needsClarification) {
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="phase1-start-recommended">Use Recommended Route: ' + esc(phase1RouteResult.studyType) + '</button>');
+      }
+      h.push('    </div>');
+      if (phase1RouteResult && phase1RouteResult.needsClarification) {
+        h.push('    <div data-rmd="phase1-route-clarification" style="margin-top:10px;padding:10px 12px;border:1px solid rgba(185,28,28,0.35);border-radius:8px;background:rgba(254,242,242,0.8);font-size:13px;">');
+        h.push('      <div><strong>Clarification needed:</strong> ' + esc(phase1RouteResult.clarificationQuestion || "") + '</div>');
+        var ambCands = Array.isArray(phase1RouteResult.candidateRoutes) ? phase1RouteResult.candidateRoutes : [];
+        for (var aci = 0; aci < ambCands.length; aci++) {
+          h.push('      <div style="margin-top:6px;">&bull; <strong>' + esc(ambCands[aci].label) + ':</strong> ' + esc(ambCands[aci].plainEnglishWhenToPick) + '</div>');
+        }
+        h.push('    </div>');
+      } else if (phase1RouteResult) {
+        var jProf = phase1RouteResult.journalProfile || {};
+        var mainLimTxt = jProf.maxMainWords ? (String(jProf.minMainWords || 0) + '-' + String(jProf.maxMainWords) + ' words') : ('min ' + String(jProf.minMainWords || 0) + ' words (no upper cap)');
+        var refLimTxt = jProf.maxReferences ? (String(jProf.minReferences || 0) + '-' + String(jProf.maxReferences)) : ('min ' + String(jProf.minReferences || 0) + ' (no upper cap)');
+        h.push('    <div data-rmd="phase1-route-result" style="margin-top:10px;padding:10px 12px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-panel);font-size:13px;">');
+        h.push('      <div><strong>Recommended Route:</strong> ' + esc(phase1RouteResult.studyType) + ' (' + esc(phase1RouteResult.reportingGuideline) + ')</div>');
+        h.push('      <div style="margin-top:4px;">' + esc(phase1RouteResult.plainEnglishRationale) + '</div>');
+        h.push('      <div style="margin-top:6px;"><strong>Loaded Target Journal Limits (' + esc(jProf.journalName || "") + '):</strong> Article Type = ' + esc(jProf.articleType || "") + ', Main Body = ' + esc(mainLimTxt) + ', Abstract &lt;= ' + esc(String(jProf.maxAbstractWords || "")) + ' words, References = ' + esc(refLimTxt) + ', Standard = ' + esc(jProf.checklistStandard || "") + (jProf.sourceUrl ? (' (<a href="' + esc(jProf.sourceUrl) + '" target="_blank" rel="noopener">Author Instructions</a>)') : '') + '.</div>');
+        h.push('    </div>');
+      }
+      h.push('  </details>');
+    }
 
     // Interactive Tutorials Hub across every study design
     var tut = SMD.tutorial;
@@ -264,8 +363,8 @@
       h.push('  <div class="rmd-tut-hub" data-rmd="tut-hub">');
       h.push('    <div class="rmd-tut-hub-head">');
       h.push('      <div>');
-      h.push('        <h3 style="margin:0;font:700 16px var(--rmd-f);color:var(--rmd-ink);">Interactive Tutorials: Learn Any Study Scratch to Published</h3>');
-      h.push('        <p class="rmd-muted" style="margin:3px 0 0;font-size:13px;">Try a real worked example first, free. Practice by clicking and entering yourself or tap Enter &amp; Show Me.</p>');
+      h.push('        <h3 style="margin:0;font:700 18px/1.3 var(--rmd-f);color:var(--rmd-ink);">Learn by example</h3>');
+      h.push('        <p class="rmd-muted" style="margin:4px 0 0;font-size:14px;line-height:1.45;">Walk through a real example step by step, or tap <strong>Do this step for me</strong>.</p>');
       h.push('      </div>');
       var globalDef = tut.isTutorialDefault ? tut.isTutorialDefault("") : true;
       h.push('      <label class="rmd-tut-def"><input type="checkbox" data-rmd-tut-global-def="1"' + (globalDef ? ' checked' : '') + '> Recommend tutorials by default</label>');
@@ -279,12 +378,12 @@
         h.push('          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">');
         h.push('            <span class="rmd-badge rmd-badge-soft">' + esc(ex.checklistLabel) + '</span>');
         if (done) h.push('            <span class="rmd-badge rmd-badge-pill" style="background:var(--rmd-acc);color:#fff;">Published</span>');
-        else if (tut.isTutorialDefault && tut.isTutorialDefault(ex.key)) h.push('            <span class="rmd-badge rmd-badge-pill">Default Tutorial</span>');
+        else if (tut.isTutorialDefault && tut.isTutorialDefault(ex.key)) h.push('            <span class="rmd-badge rmd-badge-pill">Default tutorial</span>');
         h.push('          </div>');
         h.push('          <h4 class="rmd-tut-card-title">' + esc(ex.label) + '</h4>');
         h.push('          <p class="rmd-tut-card-eg">' + esc(ex.exampleBlurb) + '</p>');
         h.push('        </div>');
-        h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-tut-launch="' + esc(ex.key) + '">' + (done ? 'Replay Example' : 'Try Example Tutorial') + '</button>');
+        h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-tut-launch="' + esc(ex.key) + '">' + (done ? 'Replay example' : 'Try example tutorial') + '</button>');
         h.push('      </div>');
       }
       h.push('    </div>');
@@ -339,9 +438,18 @@
         }
 
         h.push('      <div class="rmd-project-meta">');
+        var stLower = String(p.studyType || "").toLowerCase();
+        var isPatientOrThesis = /thesis|dissertation|case report|case series|cohort|case-control|case control|cross-sectional|cross sectional|random|rct|observational/.test(stLower);
         h.push('        <div class="rmd-meta-item">');
-        h.push('          <span class="rmd-meta-val">' + studies.length + '</span>');
-        h.push('          <span class="rmd-meta-lbl">studies (' + verifiedCount + ' verified)</span>');
+        if (isPatientOrThesis && studies.length === 0) {
+          var metaTxt = /thesis|dissertation/.test(stLower) ? "Dissertation workspace"
+            : /case report/.test(stLower) ? "Single patient case"
+            : "Patient dataset workspace";
+          h.push('          <span class="rmd-meta-lbl">' + esc(metaTxt) + '</span>');
+        } else {
+          h.push('          <span class="rmd-meta-val">' + studies.length + '</span>');
+          h.push('          <span class="rmd-meta-lbl">studies (' + verifiedCount + ' verified)</span>');
+        }
         h.push('        </div>');
         if (p.updatedAt) {
           h.push('        <div class="rmd-meta-date">Updated ' + esc(formatDate(p.updatedAt)) + '</div>');
@@ -352,8 +460,8 @@
 
         h.push('      <div class="rmd-card-actions">');
         h.push('        <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-open-project="' + esc(p.id) + '">Open Workspace</button>');
-        h.push('        <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-rename-project="' + esc(p.id) + '">Rename</button>');
-        h.push('        <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-delete-project="' + esc(p.id) + '">Delete</button>');
+        h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("edit", "Rename project", 'data-rmd-rename-project="' + esc(p.id) + '"', "rmd-icon-btn-quiet") : '<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-rename-project="' + esc(p.id) + '">Rename</button>'));
+        h.push('        ' + (SMD.iconBtn ? SMD.iconBtn("trash", "Delete project", 'data-rmd-delete-project="' + esc(p.id) + '"', "rmd-icon-btn-quiet rmd-icon-btn-danger") : '<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-delete-project="' + esc(p.id) + '">Delete</button>'));
         h.push('      </div>');
         h.push('    </div>');
       }
@@ -368,7 +476,7 @@
       h.push('        <h3 id="rmdNewProjTitle">Create New Research Project</h3>');
       h.push('        <button type="button" class="rmd-btn-close" data-rmd="create-project-cancel" aria-label="Close dialog">&times;</button>');
       h.push('      </div>');
-      h.push('      <form id="rmdNewProjForm" class="rmd-form">');
+      h.push('      <form id="rmdNewProjForm" class="rmd-form" novalidate>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_title">Project Title <span class="rmd-req">*</span></label>');
       h.push('          <input type="text" id="rmd_proj_title" name="title" maxlength="180" placeholder="e.g. SGLT2 Inhibitors in Heart Failure" required autofocus autocomplete="off">');
@@ -393,29 +501,38 @@
       h.push('          </div>');
       h.push('        </div>');
       h.push('        <div class="rmd-field">');
-      h.push('          <label for="rmd_proj_type">Study Design</label>');
-      h.push('          <select id="rmd_proj_type" name="studyType">');
-      h.push('            <option value="Systematic Review & Meta-Analysis" selected>Systematic Review &amp; Meta-Analysis (PRISMA)</option>');
-      h.push('            <option value="Case Report">Case Report (CARE)</option>');
-      h.push('            <option value="Case Series">Case Series (CARE)</option>');
-      h.push('            <option value="Cohort study">Cohort Study (STROBE)</option>');
-      h.push('            <option value="Case-Control study">Case-Control Study (STROBE)</option>');
-      h.push('            <option value="Randomized Controlled Trial">Randomized Controlled Trial (CONSORT)</option>');
+      h.push('          <label for="rmd_proj_type">Study Design <span class="rmd-req">*</span></label>');
+      h.push('          <select id="rmd_proj_type" name="studyType" required style="min-height:48px;font-size:16px;">');
+      h.push('            <option value=""' + (!phase1SelectedStudyType ? ' selected' : '') + '>Choose study design...</option>');
+      h.push('            <option value="Cross-Sectional / Master Chart Study"' + (phase1SelectedStudyType === "Cross-Sectional / Master Chart Study" ? ' selected' : '') + '>Ward Excel / Master Chart (STROBE)</option>');
+      h.push('            <option value="Cohort study"' + (phase1SelectedStudyType === "Cohort study" ? ' selected' : '') + '>Cohort Study (STROBE)</option>');
+      h.push('            <option value="Case-Control study"' + (phase1SelectedStudyType === "Case-Control study" ? ' selected' : '') + '>Case-Control Study (STROBE)</option>');
       h.push('            <option value="Cross-Sectional Survey">Cross-Sectional Survey (STROBE)</option>');
-      h.push('            <option value="Diagnostic Accuracy Study">Diagnostic Accuracy Study (STARD)</option>');
-      h.push('            <option value="Cross-Sectional / Master Chart Study">Original Study / Master Chart (STROBE)</option>');
-      h.push('            <option value="Thesis to Journal Article">Thesis to Journal Article</option>');
-      h.push('            <option value="Randomized Controlled Trials">Randomized Controlled Trials Review</option>');
-      h.push('            <option value="Observational Cohort Synthesis">Observational Cohort Synthesis</option>');
-      h.push('            <option value="Diagnostic Accuracy Review">Diagnostic Accuracy Review (STARD)</option>');
+      h.push('            <option value="Systematic Review & Meta-Analysis"' + (phase1SelectedStudyType === "Systematic Review & Meta-Analysis" ? ' selected' : '') + '>Systematic Review (PRISMA)</option>');
+      h.push('            <option value="Case Report"' + (phase1SelectedStudyType === "Case Report" ? ' selected' : '') + '>Case Report (CARE)</option>');
+      h.push('            <option value="Case Series"' + (phase1SelectedStudyType === "Case Series" ? ' selected' : '') + '>Case Series (CARE)</option>');
+      h.push('            <option value="Randomized Controlled Trial">RCT (CONSORT)</option>');
+      h.push('            <option value="Diagnostic Accuracy Study">Diagnostic Study (STARD)</option>');
+      h.push('            <option value="Postgraduate Dissertation (Thesis)"' + (phase1SelectedStudyType === "Postgraduate Dissertation (Thesis)" ? ' selected' : '') + '>PG Dissertation (Thesis)</option>');
+      h.push('            <option value="Thesis to Journal Article"' + (phase1SelectedStudyType === "Thesis to Journal Article" ? ' selected' : '') + '>Thesis to Journal Article</option>');
+      h.push('            <option value="Randomized Controlled Trials">RCT Review</option>');
+      h.push('            <option value="Observational Cohort Synthesis">Cohort Synthesis</option>');
+      h.push('            <option value="Diagnostic Accuracy Review">Diagnostic Review (STARD)</option>');
       h.push('          </select>');
+      h.push('          <div class="rmd-banner rmd-banner-info" id="rmd_proj_type_guide" data-rmd-design-guide="1" role="note" style="margin-top:6px;padding:8px 10px;font-size:12.5px;line-height:1.45;"><span>Have a ward Excel sheet or follow-up patients? Pick <strong>Ward Excel / Master Chart</strong> or <strong>Cohort Study</strong>. Combining published papers? Pick <strong>Systematic Review (PRISMA)</strong>. One patient? Pick <strong>Case Report</strong>.</span></div>');
+      if (SMD.phase1 && Array.isArray(SMD.phase1.INTAKE_QUESTIONS)) {
+        h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="open-5q-from-modal" style="align-self:flex-start;margin-top:4px;min-height:36px;">Not sure? Answer 5 plain questions</button>');
+      }
       h.push('        </div>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_q">Research Question (PICO)</label>');
-      h.push('          <textarea id="rmd_proj_q" name="researchQuestion" rows="3" maxlength="2000" placeholder="P: Patients with heart failure; I: SGLT2i; C: Placebo or standard care; O: Cardiovascular mortality or hospitalization"></textarea>');
+      h.push('          <textarea id="rmd_proj_q" name="researchQuestion" rows="4" maxlength="2000" placeholder="P: Heart failure; I: SGLT2i; C: Placebo; O: Death or hospitalization"></textarea>');
       h.push('        </div>');
-      h.push('        <div id="rmdProjCreateErr"></div>');
-      h.push('        <div class="rmd-modal-footer">');
+      var initConfirmLabel = phase1SelectedStudyType ? esc(phase1SelectedStudyType) : "Not selected yet (tap Study Design above)";
+      var initConfirmBg = phase1SelectedStudyType ? "background:#eef5fc;border:1px solid #b8d3ee;color:#1b4965;" : "background:#fff7e6;border:1px solid #f0cf85;color:#7a4f01;";
+      h.push('        <div id="rmd_proj_type_confirm" data-rmd-design-confirm="1" role="status" aria-live="polite" style="font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;margin-bottom:6px;' + initConfirmBg + '">Design to create: <strong>' + initConfirmLabel + '</strong>' + (phase1SelectedStudyType ? ' (tap Study Design above to change)' : '') + '</div>');
+      h.push('        <div id="rmdProjCreateErr" data-rmd-create-err-box="1"></div>');
+      h.push('        <div class="rmd-modal-footer" data-rmd-create-footer="1">');
       h.push('          <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="create-project-cancel">Cancel</button>');
       h.push('          <button type="submit" class="rmd-btn rmd-btn-primary" data-rmd="create-project-submit">Create Project</button>');
       h.push('        </div>');
@@ -433,7 +550,7 @@
       h.push('        <h3 id="rmdRenameTitle">Rename Project</h3>');
       h.push('        <button type="button" class="rmd-btn-close" data-rmd="rename-cancel" aria-label="Close dialog">&times;</button>');
       h.push('      </div>');
-      h.push('      <form id="rmdRenameForm" class="rmd-form">');
+      h.push('      <form id="rmdRenameForm" class="rmd-form" novalidate>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_rename_title">Project Title</label>');
       h.push('          <input type="text" id="rmd_rename_title" maxlength="180" required autofocus autocomplete="off" value="' + esc(renameProj ? renameProj.title : "") + '">');
@@ -468,6 +585,29 @@
       };
     }
 
+    var p1RecBtn = container.querySelector('[data-rmd="phase1-recommend-route"]');
+    if (p1RecBtn && SMD.phase1 && typeof SMD.phase1.recommendStudyRoute === "function") {
+      p1RecBtn.onclick = function () {
+        var ans = {};
+        var qs = SMD.phase1.INTAKE_QUESTIONS || [];
+        for (var qi = 0; qi < qs.length; qi++) {
+          var selEl = container.querySelector("#rmd_p1_" + qs[qi].id);
+          if (selEl) ans[qs[qi].id] = selEl.value;
+        }
+        phase1RouteResult = SMD.phase1.recommendStudyRoute(ans);
+        phase1SelectedStudyType = phase1RouteResult ? phase1RouteResult.studyType : "";
+        renderProjects(container);
+      };
+    }
+    var p1UseBtn = container.querySelector('[data-rmd="phase1-start-recommended"]');
+    if (p1UseBtn) {
+      p1UseBtn.onclick = function () {
+        phase1SelectedStudyType = phase1RouteResult ? phase1RouteResult.studyType : "";
+        showCreateModal = true;
+        renderProjects(container);
+      };
+    }
+
     // Cancel modal
     var cancelBtns = container.querySelectorAll('[data-rmd="create-project-cancel"]');
     for (var j = 0; j < cancelBtns.length; j++) {
@@ -475,6 +615,75 @@
         showCreateModal = false;
         renderProjects(container);
       };
+    }
+
+    var open5qBtn = container.querySelector('[data-rmd="open-5q-from-modal"]');
+    if (open5qBtn) {
+      open5qBtn.onclick = function () {
+        showCreateModal = false;
+        renderProjects(container);
+        var wiz = container.querySelector('[data-rmd="phase1-route-wizard"]');
+        if (wiz) {
+          wiz.open = true;
+          if (wiz.scrollIntoView) wiz.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      };
+    }
+
+    function updateDesignConfirm(selEl) {
+      var cEl = container.querySelector("#rmd_proj_type_confirm");
+      if (!cEl || !selEl) return;
+      var v = String(selEl.value || "").trim();
+      if (!v) {
+        cEl.style.background = "#fff7e6";
+        cEl.style.borderColor = "#f0cf85";
+        cEl.style.color = "#7a4f01";
+        cEl.innerHTML = 'Design to create: <strong>Not selected yet (tap Study Design above)</strong>';
+        return;
+      }
+      var opt = selEl.options && selEl.selectedIndex >= 0 ? selEl.options[selEl.selectedIndex] : null;
+      var label = opt && opt.textContent ? opt.textContent.trim() : v;
+      cEl.style.background = "#eef5fc";
+      cEl.style.borderColor = "#b8d3ee";
+      cEl.style.color = "#1b4965";
+      cEl.innerHTML = 'Design to create: <strong>' + esc(label) + '</strong> (tap Study Design above to change)';
+    }
+
+    var typeSelGuide = container.querySelector("#rmd_proj_type");
+    if (typeSelGuide) {
+      updateDesignConfirm(typeSelGuide);
+      typeSelGuide.onchange = function () {
+        updateDesignConfirm(this);
+        var gEl = container.querySelector("#rmd_proj_type_guide");
+        if (!gEl) return;
+        var v = String(this.value || "");
+        if (!v) {
+          gEl.innerHTML = '<span>Have a ward Excel sheet or follow-up patients? Pick <strong>Ward Excel / Master Chart</strong> or <strong>Cohort Study</strong>. Combining published papers? Pick <strong>Systematic Review (PRISMA)</strong>. One patient? Pick <strong>Case Report</strong>.</span>';
+        } else if (/Master Chart|Cohort|Case-Control|Survey/i.test(v)) {
+          gEl.innerHTML = '<span><strong>Good for patient Excel sheets:</strong> We will guide you through ethics, data checks (duplicates, units, identifiers), tables, and STROBE reporting.</span>';
+        } else if (/Systematic Review|Synthesis|Diagnostic Accuracy Review|RCT Review/i.test(v)) {
+          gEl.innerHTML = '<span><strong>Good for published papers only:</strong> Search PubMed/Europe PMC, screen studies, build a PRISMA flow diagram, and pool results. Do not pick this for a ward Excel sheet.</span>';
+        } else if (/Case Report|Case Series/i.test(v)) {
+          gEl.innerHTML = '<span><strong>Good for 1 to a few patients:</strong> Guided CARE checklist, consent for publication, and timeline.</span>';
+        } else if (/Thesis|Dissertation/i.test(v)) {
+          gEl.innerHTML = '<span><strong>Good for MD/MS/DNB thesis work:</strong> Structured dissertation or thesis-to-journal workflow.</span>';
+        } else {
+          gEl.innerHTML = '<span>Selected: <strong>' + esc(v) + '</strong>. You can switch later using the 5-question route picker.</span>';
+        }
+      };
+    }
+
+    function scrollCreateErrIntoView(formEl, errEl) {
+      var card = formEl && formEl.closest ? formEl.closest(".rmd-modal-card") : null;
+      var doScroll = function () {
+        if (card) {
+          card.scrollTop = card.scrollHeight;
+        } else if (errEl && typeof errEl.scrollIntoView === "function") {
+          errEl.scrollIntoView({ block: "end" });
+        }
+      };
+      doScroll();
+      if (typeof setTimeout === "function") setTimeout(doScroll, 30);
     }
 
     // Submit new project form
@@ -489,8 +698,24 @@
         var qInput = form.querySelector("#rmd_proj_q");
 
         var title = (titleInput ? titleInput.value : "").trim();
-        if (!title) {
-          if (titleInput) titleInput.focus();
+        var errBox = form.querySelector("#rmdProjCreateErr");
+        if (errBox) errBox.innerHTML = "";
+        var titleErr = validateProjectTitle(title);
+        if (titleErr) {
+          if (errBox) {
+            errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="' + titleErr.code + '">' + esc(titleErr.message) + '</div>';
+            scrollCreateErrIntoView(form, errBox);
+          }
+          if (titleInput && titleInput.focus && !errBox) titleInput.focus();
+          return false;
+        }
+        var chosenType = String(typeInput ? typeInput.value : "").trim();
+        if (!chosenType) {
+          if (errBox) {
+            errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-type-err="missing">Please choose a study design above (for example, Ward Excel / Master Chart or Cohort Study). Not sure? Tap "Not sure? Answer 5 plain questions".</div>';
+            scrollCreateErrIntoView(form, errBox);
+          }
+          if (typeInput && typeInput.focus && !errBox) typeInput.focus();
           return false;
         }
 
@@ -558,6 +783,20 @@
           if (errBox) errBox.innerHTML = bannerHtml(err && err.message
             ? err : { message: "Could not open the topic finder. Check your connection and sign in, then try again." });
         });
+      };
+    }
+
+    var gapBtn = container.querySelector('[data-rmd="check-gap"]');
+    if (gapBtn) {
+      gapBtn.onclick = function () {
+        if (SMD.navigate) SMD.navigate("gap", {});
+      };
+    }
+
+    var readPaperBtn = container.querySelector('[data-rmd="read-any-paper"]');
+    if (readPaperBtn) {
+      readPaperBtn.onclick = function () {
+        if (SMD.navigate) SMD.navigate("readpaper", {});
       };
     }
 
@@ -649,8 +888,9 @@
         var errBox = renameForm.querySelector("#rmdRenameErr");
         var submitBtn = renameForm.querySelector('[data-rmd="rename-submit"]');
         var title = (titleInput ? titleInput.value : "").trim();
-        if (!title || title.length > 180) {
-          if (errBox) errBox.innerHTML = bannerHtml({ message: "The project title must be between 1 and 180 characters." });
+        var renameErr = validateProjectTitle(title, { blankMessage: "The project title must be between 1 and 180 characters." });
+        if (renameErr) {
+          if (errBox) errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="' + renameErr.code + '">' + esc(renameErr.message) + '</div>';
           if (titleInput && titleInput.focus) titleInput.focus();
           return false;
         }
@@ -736,18 +976,18 @@
         if (ex) {
           h.push('<div class="rmd-start-tut-box" data-rmd="start-tut-box">');
           h.push('  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
-          h.push('    <strong style="font-size:14px;color:var(--rmd-ink);">Try Worked Example Tutorial First' + (isDef ? ' (Default)' : '') + '</strong>');
-          h.push('    <span class="rmd-badge rmd-badge-soft">Free · Scratch to Published</span>');
+          h.push('    <strong style="font-size:15px;color:var(--rmd-ink);">Try worked example tutorial first' + (isDef ? ' (default)' : '') + '</strong>');
+          h.push('    <span class="rmd-badge rmd-badge-soft">Free · Scratch to published</span>');
           h.push('  </div>');
-          h.push('  <p class="rmd-muted" style="margin:0;font-size:12.5px;">Practice with our real example (' + esc(ex.shortTitle) + ') where we ask you to click, enter, or tap Enter &amp; Show Me all the way to Published.</p>');
+          h.push('  <p class="rmd-muted" style="margin:0;font-size:13.5px;line-height:1.45;">Walk through a real example (' + esc(ex.shortTitle) + ') step by step to a finished paper.</p>');
           h.push('  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">');
-          h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="start-tut-launch">Try Example Tutorial</button>');
+          h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="start-tut-launch">Try example tutorial</button>');
           h.push('    <label class="rmd-tut-def"><input type="checkbox" data-rmd="start-tut-def"' + (isDef ? ' checked' : '') + '> Default for ' + esc(ex.label) + '</label>');
           h.push('  </div>');
           h.push('</div>');
         }
       }
-      h.push('<form id="rmdStartForm" class="rmd-form">');
+      h.push('<form id="rmdStartForm" class="rmd-form" novalidate>');
       h.push('  <div class="rmd-field">');
       h.push('    <label for="rmd_start_title">Or skip tutorial and name your own project</label>');
       h.push('    <input type="text" id="rmd_start_title" maxlength="180" required autocomplete="off" value="' + esc(startChoice.defaultTitle) + '">');
@@ -808,14 +1048,17 @@
         if (e && e.preventDefault) e.preventDefault();
         if (startBusy || !startChoice) return false;
         var input = form.querySelector("#rmd_start_title");
+        var errBox = form.querySelector("#rmdStartErr");
+        if (errBox) errBox.innerHTML = "";
         var title = (input ? input.value : "").trim();
-        if (!title) {
-          if (input) input.focus();
+        var startTitleErr = validateProjectTitle(title);
+        if (startTitleErr) {
+          if (errBox) errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="' + startTitleErr.code + '">' + esc(startTitleErr.message) + '</div>';
+          if (input && input.focus) input.focus();
           return false;
         }
         startBusy = true;
         var submitBtn = form.querySelector('[data-rmd="start-create"]');
-        var errBox = form.querySelector("#rmdStartErr");
         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Creating"; }
         if (errBox) errBox.innerHTML = "";
         var choice = startChoice;

@@ -1,0 +1,67 @@
+name: Android release bundle check
+
+# Builds the Android release bundle (AAB) the way docs/PRODUCTION-RELEASE-RUNBOOK.md does, UNSIGNED
+# (the upload key never leaves the owner's Mac), and checks that the native libraries the app needs
+# are packed for every CPU type. It uploads nothing to Google Play and keeps no AAB: it only proves
+# the release builds from this commit. The signed upload build is still made on the owner's Mac.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "android/app/build.gradle"
+      - ".github/workflows/android-release-check.yml"
+
+concurrency:
+  group: android-release-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Free disk space (node_modules, Gradle, NDK builds and a ~270 MB bundle)
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
+          df -h /
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install packages
+        run: npm ci --no-audit --no-fund
+      - name: Build www/ (media from R2, as the Play build of code 18 was)
+        env:
+          SMD_REMOTE_MEDIA: "1"
+        run: npm run build:www
+      - name: Copy the app into the Android project
+        run: |
+          npx cap sync android
+          bash scripts/strip-native-ondemand.sh
+          echo "Changes cap sync made to the plugin lists (none expected):"
+          git diff --stat -- android/capacitor.settings.gradle android/app/capacitor.build.gradle
+          grep -q "stewardmd-capacitor-maik-book" android/capacitor.settings.gradle
+      - name: Build the release bundle (unsigned)
+        working-directory: android
+        run: ./gradlew --no-daemon :app:bundleRelease
+      - name: Check the bundle
+        run: |
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          ls -l "$AAB"
+          unzip -l "$AAB" > /tmp/aab.txt
+          missing=0
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            if grep -q "base/lib/$abi/libmaik_book.so" /tmp/aab.txt; then echo "ok   $abi libmaik_book.so"; else echo "MISSING $abi libmaik_book.so"; missing=1; fi
+          done
+          echo "Native libraries in the bundle, by CPU type:"
+          grep -oE "base/lib/[^/]+/[^ ]+\.so" /tmp/aab.txt | sort | awk -F/ '{print $3}' | uniq -c
+          grep -q "base/assets/public/index.html" /tmp/aab.txt || { echo "MISSING the app's index.html"; missing=1; }
+          grep -q "base/assets/public/kb/ai/maik-lite-kb-store.js" /tmp/aab.txt || { echo "MISSING maik-lite-kb-store.js"; missing=1; }
+          exit $missing

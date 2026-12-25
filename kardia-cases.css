@@ -43,7 +43,7 @@
 .krd-root .kc-meas-row .kc-in { flex: 1 1 auto; min-width: 0; }
 .krd-root .kc-meas-row .sp-btn { flex: 0 0 auto; min-height: 52px; }
 .krd-root .kc-in { min-height: 52px; border: 1px solid var(--sp-line); border-radius: 12px; background: var(--sp-s1); color: var(--sp-text); padding: 0 14px; font: inherit; font-size: 16px; width: 100%; }
-.krd-root .kc-in:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.krd-root .kc-in:focus, .krd-root .kc-in:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sp-text) 32%, var(--sp-line)); }
 .krd-root .kc-fields { display: grid; gap: 4px; }
 .krd-root .kc-mark { font-size: 14px; font-weight: 650; }
 .krd-root .kc-mark.ok { color: var(--sp-ok); }
@@ -68,4 +68,38 @@
      under reduced motion; kill it so the whole case screen is still. */
   .krd-root .sp-btn { transition: none !important; }
   .krd-root .sp-btn:active, .krd-root .kc-q:active { transform: none; }
+}
+
+/* Lively Cases list only, v2 ECG colour identity. Default: rose ECG paper, muted coral accent
+   (.kc-paper--coral on section and rows list, user pick 2026-12-20).
+   Teal trace tokens remain as the base .kc-paper values. Static trace
+   line only -- nothing here touches case trace/vitals/values/diagnosis
+   inside a case, and the trace itself never animates. */
+.krd-root .kc-paper { --kc-paper-acc:#0f5e55; --kc-paper-acc2:#177a6c; --kc-paper-wash:#dff0ec; --kc-paper-paper:#f7f3ee; --kc-paper-grid:rgba(194,75,58,.14); --kc-paper-tile:#e1f0ec; --kc-paper-chip:#ffffff; }
+.krd-root .kc-paper--coral { --kc-paper-acc:#a83a2a; --kc-paper-acc2:#c24b3a; --kc-paper-wash:#fbe7e1; --kc-paper-paper:#fdf4f1; --kc-paper-grid:rgba(194,75,58,.20); --kc-paper-tile:#f9e2db; --kc-paper-chip:#ffffff; }
+.krd-root .kc-lively { margin:2px 0 18px; padding:20px 18px 18px; border-radius:24px; animation:kc-lively-in .55s cubic-bezier(.22,1,.36,1) both;
+  background:linear-gradient(180deg,var(--kc-paper-wash),var(--kc-paper-paper) 78%);
+  background-image:linear-gradient(var(--kc-paper-grid) 1px,transparent 1px),linear-gradient(90deg,var(--kc-paper-grid) 1px,transparent 1px),linear-gradient(180deg,var(--kc-paper-wash),var(--kc-paper-paper) 78%);
+  background-size:16px 16px,16px 16px,100% 100%; }
+.krd-root .kc-lively-eye { margin:0 0 4px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--kc-paper-acc); }
+.krd-root .kc-lively-h { margin:0 0 8px; font-size:34px; line-height:1.12; font-weight:300; letter-spacing:-.02em; color:var(--sp-text); text-wrap:balance; }
+.krd-root .kc-lively .sp-serif-i { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-weight:400; letter-spacing:-.01em; color:var(--kc-paper-acc); }
+.krd-root .kc-paper-trace { display:block; width:100%; height:28px; margin:2px 0 10px; }
+.krd-root .kc-paper-trace polyline { stroke:var(--kc-paper-acc2); }
+.krd-root .kc-lively-stats { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; }
+.krd-root .kc-lively-stats span { display:inline-flex; align-items:baseline; gap:5px; min-height:36px; box-sizing:border-box; padding:7px 13px; border-radius:999px; background:var(--kc-paper-chip); color:var(--sp-mut); font-size:13px; font-weight:600; }
+.krd-root .kc-lively-stats .sp-count { color:var(--kc-paper-acc); font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; }
+@keyframes kc-lively-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.krd-root .kc-lively-rows { background:var(--sp-card); border:1px solid var(--kc-paper-tile); border-radius:20px; padding:4px 14px; }
+.krd-root .kc-lively-rows li { animation:kc-lively-in .55s cubic-bezier(.22,1,.36,1) both; }
+.krd-root .kc-lively-rows li:nth-child(1){animation-delay:.06s}.krd-root .kc-lively-rows li:nth-child(2){animation-delay:.12s}.krd-root .kc-lively-rows li:nth-child(3){animation-delay:.18s}.krd-root .kc-lively-rows li:nth-child(4){animation-delay:.24s}.krd-root .kc-lively-rows li:nth-child(5){animation-delay:.30s}.krd-root .kc-lively-rows li:nth-child(6){animation-delay:.36s}
+.krd-root .kc-lively-rows li + li .sp-row { border-top:1px solid var(--kc-paper-tile); }
+.krd-root .kc-lively-rows .sp-tile { background:var(--kc-paper-tile) !important; color:var(--kc-paper-acc) !important; }
+.krd-root .kc-lively-rows .sp-chev { flex:0 0 auto; width:30px; height:30px; border-radius:50%; background:var(--kc-paper-tile); color:var(--kc-paper-acc); display:inline-flex; align-items:center; justify-content:center; font-size:14px; }
+.krd-root .kc-lively-rows .sp-chev svg { display:none; }
+.krd-root .kc-lively-rows .sp-chev::after { content:"\2197"; }
+body.dark .krd-root .kc-paper, body.v3-dark .krd-root .kc-paper { --kc-paper-acc:#7fd1c0; --kc-paper-acc2:#5fbfa9; --kc-paper-wash:#12332e; --kc-paper-paper:#17201e; --kc-paper-grid:rgba(255,150,130,.10); --kc-paper-tile:#1d3a35; --kc-paper-chip:#22302d; }
+body.dark .krd-root .kc-paper--coral, body.v3-dark .krd-root .kc-paper--coral { --kc-paper-acc:#f0a08e; --kc-paper-acc2:#e08a74; --kc-paper-wash:#3a211c; --kc-paper-paper:#241a18; --kc-paper-grid:rgba(255,150,130,.14); --kc-paper-tile:#3d2721; --kc-paper-chip:#30231f; }
+@media (prefers-reduced-motion: reduce) {
+  .krd-root .kc-lively, .krd-root .kc-lively-rows li { animation: none !important; }
 }

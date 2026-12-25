@@ -12,6 +12,7 @@
  * failure part-way never leaves a live sign-in with no data or clinical data with no owner.
  */
 import { verifiedClaimsFor } from "../../_fbauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
 import { deleteUser } from "../../_fbadmin.js";
 import { purgeUserData, deleteLifecycle } from "../../_lifecycle.js";
 
@@ -20,6 +21,8 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 export async function onRequest(context) {
   const { request, env } = context;
   if (request.method !== "POST") return json({ error: "method-not-allowed" }, 405);
+  const acErr = await requireAppCheck(request, env);
+  if (acErr) return acErr;
   // Firebase only: a Cloudflare Access identity is a staff login, not an app account.
   const claims = await verifiedClaimsFor(request, env);
   const uid = claims && typeof claims.sub === "string" ? claims.sub : "";

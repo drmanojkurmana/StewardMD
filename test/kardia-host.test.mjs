@@ -46,12 +46,12 @@ test("smd_kardia defaults ON for everyone (owner 2026-10-26); 0 or ?kardia=0 tur
 /* ---------- 2. boot loads only kardia-loader.js; the loader lists the engine + Kardia at one token ---------- */
 test("app boot loads only kardia-loader.js; the loader lists the engine and Kardia files at one version token", () => {
   const html = readFileSync("index.html", "utf8");
-  assert.ok(html.includes('<script src="/kardia-loader.js?v=krd24" defer></script>'), "loader tag at krd24");
-  const eng = /(?<![\w-])(specialty(-(core|data|stage|shell|learn|bank|explore|tools|notes))?|kardia[-.\w]*)\.(js|css)\?v=\w+/g;
+  const L = readFileSync("kardia-loader.js", "utf8"), v = /var V = "([^"]+)"/.exec(L)[1];
+  assert.match(v, /^krd\d+(?:-[\w-]+)*$/, "loader token keeps the krdN pattern");
+  assert.ok(html.includes('<script src="/kardia-loader.js?v=' + v + '" defer></script>'), "loader tag at the loader token");
+  const eng = /(?<![\w-])(specialty(-(core|data|stage|shell|learn|bank|explore|tools|notes))?|kardia[-.\w]*)\.(js|css)\?v=[\w-]+/g;
   const got = (html.match(eng) || []).filter((s) => !/kardiox/i.test(s));
-  assert.deepEqual(got, ["kardia-loader.js?v=krd24"], "boot requests no engine or Kardia file but the loader, and no KardiQ X file is mistaken for Kardia: " + got.join(","));
-  const L = readFileSync("kardia-loader.js", "utf8"), v = /var V = "(\w+)"/.exec(L)[1];
-  assert.equal(v, "krd24", "the loader injects at the same token as its own tag");
+  assert.deepEqual(got, ["kardia-loader.js?v=" + v], "boot requests no engine or Kardia file but the loader, and no KardiQ X file is mistaken for Kardia: " + got.join(","));
   for (const f of ["specialty.css", "kardia.css", "specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "kardia-flags.js", "kardia-links.js", "kardia.js", "kardia-teach.js"]) assert.ok(L.includes('"' + f + '"'), f);
   assert.ok(L.indexOf('"specialty-shell.js"') < L.indexOf('"kardia.js"'), "engine, then the host");
   assert.ok(L.indexOf('"kardia-links.js"') < L.indexOf('"kardia.js"'), "deep links load before the host reads them");

@@ -58,15 +58,16 @@
     ],
     "references": [
       "Williams Obstetrics",
-      "Novak's Gynecology"
+      "Novak's Gynecology",
+      "National Institute for Health and Care Excellence: Ectopic pregnancy and miscarriage: diagnosis and initial management (NG126), 2019, updated 2023"
     ],
     "crossLinks": [],
     "management": [
-      "Offer expectant management to selected stable women with low and falling beta-hCG and minimal symptoms, under close surveillance",
-      "Treat suitable stable cases medically with methotrexate, with follow-up beta-hCG monitoring to confirm resolution",
-      "Undertake surgical treatment, usually laparoscopic salpingectomy, or salpingotomy where fertility preservation is needed and the contralateral tube is damaged",
+      "Offer expectant management to clinically stable, pain-free women with a tubal ectopic under 35 mm, no visible heartbeat and hCG of 1,000 IU/L or less (consider it up to 1,500 IU/L) who can return for follow-up (NICE NG126)",
+      "Offer methotrexate when there is no significant pain, an unruptured tubal ectopic under 35 mm with no visible heartbeat, hCG under 1,500 IU/L and no intrauterine pregnancy, offering a choice of methotrexate or surgery at hCG 1,500 to 4,999 IU/L, with serial beta-hCG to confirm resolution",
+      "Offer surgery first line for significant pain, an adnexal mass of 35 mm or more, a visible heartbeat, hCG of 5,000 IU/L or more, or inability to attend follow-up, usually laparoscopic salpingectomy, or salpingotomy where other infertility risk factors such as a damaged contralateral tube are present",
       "In rupture, resuscitate with intravenous fluids and blood products and proceed to emergency operative control of haemorrhage as a surgical emergency",
-      "Give anti-D immunoglobulin to rhesus-negative women as indicated",
+      "Give anti-D immunoglobulin 250 IU to rhesus-negative women who have surgical management, but not to those managed solely with medication",
       "Monitor serial beta-hCG after conservative, medical or salpingotomy treatment to exclude persistent trophoblast",
       "Counsel on the increased recurrence risk and early scanning in future pregnancies, address modifiable risk factors and arrange gynaecology follow-up"
     ]
@@ -101,7 +102,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Offer expectant management to selected stable women with low and falling beta-hCG and minimal symptoms, under close surveillance"
+          "action": "Targeted management: Offer expectant management to clinically stable, pain-free women with a tubal ectopic under 35 mm, no visible heartbeat and hCG of 1,000 IU/L or less (consider it up to 1,500 IU/L) who can return for follow-up (NICE NG126)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -143,7 +144,7 @@
         ],
         [
           "Management Strategy",
-          "Offer expectant management to selected stable women with low and falling beta-hCG and minimal symptoms, under close surveillance",
+          "Offer expectant management to clinically stable, pain-free women with a tubal ectopic under 35 mm, no visible heartbeat and",
           "Core treatment modality"
         ],
         [
@@ -289,7 +290,7 @@
           "parameter": "Expectant management",
           "cells": [
             {
-              "text": "Selected stable women with low and falling beta-hCG and minimal symptoms"
+              "text": "Stable and pain free, under 35 mm, no heartbeat, hCG 1,000 IU/L or less"
             }
           ],
           "cite": "c1"
@@ -298,7 +299,7 @@
           "parameter": "Methotrexate",
           "cells": [
             {
-              "text": "Suitable stable cases, with beta-hCG follow-up to confirm resolution"
+              "text": "No significant pain, under 35 mm, no heartbeat, hCG under 1,500 IU/L (choice with surgery at 1,500 to 4,999); serial beta-hCG"
             }
           ],
           "cite": "c1"
@@ -307,7 +308,7 @@
           "parameter": "Laparoscopic salpingectomy or salpingotomy",
           "cells": [
             {
-              "text": "Surgery; salpingotomy when fertility preservation is needed"
+              "text": "First line for pain, mass 35 mm or more, heartbeat or hCG 5,000 or more; salpingotomy if other infertility risk factors"
             }
           ],
           "cite": "c1"
@@ -325,7 +326,7 @@
           "parameter": "Anti-D immunoglobulin",
           "cells": [
             {
-              "text": "Rhesus-negative women as indicated"
+              "text": "Rhesus-negative women having surgery; not after medical management alone"
             }
           ],
           "cite": "c1"
@@ -405,7 +406,7 @@
         {
           "id": "n10",
           "type": "action",
-          "text": "Anti-D immunoglobulin for rhesus-negative women",
+          "text": "Anti-D immunoglobulin for rhesus-negative women who have surgery",
           "cite": "c1"
         },
         {

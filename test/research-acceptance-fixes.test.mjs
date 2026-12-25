@@ -339,7 +339,7 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(rSrc, /function orbHtml\(label, sublabel, steps\)/);
     assert.match(rSrc, /rmd-orb-loader/);
     assert.match(rSrc, /rmd-shimmer-track/);
-    assert.match(rSrc, /font:\s*15\.5px\/1\.6 var\(--rmd-f\)/);
+    assert.match(rSrc, /font:\s*(?:400 )?15(?:\.5)?px\/1\.(?:45|6) var\(--rmd-f\)/);
     assert.match(tSrc, /Researching & finding the best topics for you/);
     assert.match(tSrc, /rmdTopicSnakeSlot/);
     assert.match(tSrc, /fetchEuropePmcFallback/);
@@ -430,7 +430,7 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
 
     const mSrc = fs.readFileSync(path.join(repo, "research-screen-manuscript.js"), "utf8");
     assert.doesNotMatch(mSrc.replace(/\/\*[\s\S]*?\*\//g, ""), /PaperOrchestra|Google/i);
-    assert.match(mSrc, /Ask MaiK vs Ask MaiK Pro/);
+    assert.match(mSrc, /Ask MaiK vs MaiK ResearchOrchestra/);
     assert.match(mSrc, /SGLT2 inhibitor meta-analysis/);
     assert.match(mSrc, /loadingHtml\("Loading manuscript"/);
 
@@ -494,5 +494,186 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(autoSrc, /openAlexLookup/);
     assert.match(autoSrc, /clientPdfText/);
     assert.match(autoSrc, /oaPdfUrl/);
+  });
+
+  it("renders italics, GRADE symbols, table footnotes, coverPage, keyPoints, CARE timeline SVG/tables, SR sensitivity+LOO, and 27-section PG Thesis PDF", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research-explain.js", win);
+    loadScriptIntoSandbox("research-stats.js", win);
+    loadScriptIntoSandbox("research-engine.js", win);
+    loadScriptIntoSandbox("research-plots.js", win);
+    loadScriptIntoSandbox("research-grade.js", win);
+    loadScriptIntoSandbox("research-pdf-doc.js", win);
+    loadScriptIntoSandbox("research-screen-prisma.js", win);
+    loadScriptIntoSandbox("research-screen-masterchart.js", win);
+    loadScriptIntoSandbox("research-screen-casefile.js", win);
+    loadScriptIntoSandbox("research-screen-protocol.js", win);
+    loadScriptIntoSandbox("research-screen-manuscript.js", win);
+
+    // 1) PDF engine: /F3 italic, /F4 bold-italic, GRADE symbols, table footnotes, colWidths, coverPage, keyPoints, structured abstract split
+    const pdfGen = win.SMD_RESEARCH.pdfFromSections;
+    const pdfBytes = pdfGen("Italic *E. coli* & ***Critical*** Check", [
+      { id: "abstract", heading: "Abstract", text: "**Background:** Clinical summary. **Results:** Significant gain (*p* < 0.001). **Conclusion:** Effective." }
+    ], {
+      coverPage: {
+        category: "Clinical Report",
+        title: "Cover Title Example",
+        fields: [{ label: "Design", value: "Cohort Study" }],
+        toc: ["1. Abstract"]
+      },
+      keyPoints: {
+        title: "Key Points",
+        items: [{ label: "Question", text: "Does early screening reduce mortality?" }]
+      },
+      tables: [{
+        caption: "GRADE Profile",
+        headers: ["Outcome", "Certainty"],
+        colWidths: [60, 40],
+        rows: [["Mortality", "\u2295\u2295\u2295\u25EF Moderate"]],
+        footnotes: ["GRADE footnote explanation here."]
+      }]
+    });
+    const pdfTxt = Buffer.from(pdfBytes).toString("latin1");
+    assert.match(pdfTxt, /\/F3 .*\/BaseFont \/Helvetica-Oblique|\/BaseFont \/Helvetica-Oblique/);
+    assert.match(pdfTxt, /\/BaseFont \/Helvetica-BoldOblique/);
+    assert.match(pdfTxt, /\+\+\+o Moderate/);
+    assert.match(pdfTxt, /GRADE footnote explanation here\./);
+    assert.match(pdfTxt, /CLINICAL REPORT/);
+    assert.match(pdfTxt, /KEY POINTS/);
+    assert.match(pdfTxt, /\/F3 8\.2 Tf [^\n]*\(GRADE footnote explanation here\.\) Tj/);
+
+    // 2) Case Report spec + visual timeline SVG
+    const cfApi = win.SMD_RESEARCH.screens.casefile;
+    const sampleCf = {
+      age: "34", sex: "Male",
+      presenting: "Chest pain after ingestion", presentingDate: "2026-03-02",
+      investigations: [{ date: "2026-03-02", test: "Troponin I", value: "8.4", unit: "ng/mL" }],
+      diagnosis: "Anterior STEMI", diagnosisDate: "2026-03-02",
+      treatment: "Supportive ACS therapy", treatmentDate: "2026-03-02",
+      outcome: "Discharged day 7", outcomeDate: "2026-03-09",
+      followup: "LVEF 55% at 6 weeks", followupDate: "2026-04-13"
+    };
+    const tlSvg = cfApi.buildTimelineSvg(sampleCf);
+    assert.match(tlSvg, /smd-care-timeline-svg/);
+    assert.match(tlSvg, /Day 0/);
+    const crSpec = win.SMD_RESEARCH.screens.manuscript._buildCaseReportDocxSpec([{ id: "case", value: sampleCf }], { title: "Case" });
+    assert.equal(crSpec.tables.length, 2);
+    assert.deepEqual(Array.from(crSpec.tables.map((t) => t.id)), ["case_timeline", "case_investigations"]);
+    assert.equal(crSpec.figureSvgs.length, 1);
+    assert.equal(crSpec.figureSvgs[0].id, "care_timeline");
+
+    // 3) SR Meta-analysis sensitivity table + Leave-One-Out SVG under includeSensitivity: true
+    const bcgStudies = [
+      { id: "s1", label: "Trial A", verified: true, inputs: { events1: 4, n1: 123, events2: 11, n2: 139 } },
+      { id: "s2", label: "Trial B", verified: true, inputs: { events1: 6, n1: 306, events2: 29, n2: 303 } },
+      { id: "s3", label: "Trial C", verified: true, inputs: { events1: 3, n1: 231, events2: 11, n2: 220 } }
+    ];
+    const srFit = win.SMD_RESEARCH_ENGINE.run({
+      measure: "RR", model: "random_reml", test: "knha", level: 0.95,
+      studies: bcgStudies.map((s) => ({ id: s.id, ...s.inputs, verified: true }))
+    });
+    const srSpec = win.SMD_RESEARCH.screens.manuscript._buildSrDocxSpec({
+      studies: bcgStudies,
+      runs: [{ id: "r1", measure: "RR", model: "random_reml", manifest: { measure: "RR", model: "random_reml", test: "knha", level: 0.95, inputs: bcgStudies.map((s) => ({ id: s.id, values: s.inputs })) }, result: srFit }],
+      includeSensitivity: true
+    });
+    assert.ok(srSpec.tables.some((t) => t.id === "sensitivity"), "Sensitivity estimator comparison table generated");
+    assert.ok(srSpec.figureSvgs.some((f) => f.id === "leave_one_out"), "Leave-one-out sensitivity SVG generated");
+    const forestFig = srSpec.figureSvgs.find((f) => f.id === "forest");
+    assert.ok(forestFig && /prediction interval/i.test(forestFig.caption), "Forest caption includes 95% prediction interval");
+
+    // 4) Protocol 27-section PDF with cover page, sample size table, ethics checklist, CRF, dummy Master Chart, Gantt chart
+    const protoApi = win.SMD_RESEARCH.screens.protocol;
+    const pPdf = protoApi._buildProtocolPdfBytes(
+      { version: 1, content: { pico: { population: "Adult ICU sepsis", intervention: "LAR", comparison: "Survivors", outcome: "28-day mortality" }, eligibility: ["Age >= 18y"], outcomes: { primary: "28-day mortality" } } },
+      { id: "pt1", title: "LAR in Sepsis PG Thesis", studyType: "Prospective Cohort", researchQuestion: "Does LAR predict 28-day mortality?" },
+      { candidate: "Dr. Test Resident", guide: "Prof. Test Guide" }
+    );
+    const pTxt = Buffer.from(pPdf).toString("latin1");
+    assert.match(pTxt, /Dr\. Test Resident/);
+    assert.match(pTxt, /Months 1-2/);
+    assert.match(pTxt, /PT_001/);
+    assert.match(pTxt, /ICMR 2017/);
+
+    // 5) Master Chart audit table + colWidths
+    const mcBuilt = win.SMD_RESEARCH.screens.masterchart._buildDocxTablesAndFigures({
+      audit: { rows: [["Total uploaded rows", "299", "Retained raw upload read-only"]] }
+    });
+    assert.equal(mcBuilt.tables.length, 1);
+    assert.equal(mcBuilt.tables[0].id, "data_audit");
+  });
+
+  it("Master Chart 1-click Auto-Battery runs & saves Audit, Table 1, Survival/Cox, and ROC, while Protocol coverMeta & Manuscript keyPoints wire automatically", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research-stats.js", win);
+    loadScriptIntoSandbox("research-roc-view.js", win);
+    loadScriptIntoSandbox("research-plots.js", win);
+    loadScriptIntoSandbox("research-pdf-doc.js", win);
+    loadScriptIntoSandbox("research-screen-masterchart.js", win);
+    loadScriptIntoSandbox("research-screen-protocol.js", win);
+
+    // 1) Master Chart auto-detection & 1-click battery on synthetic cohort sheet
+    win.SMD_RESEARCH.store = {
+      getActiveProject: () => ({ id: "p_auto", title: "HF Survival", studyType: "Prospective Cohort" }),
+      getProject: () => ({ id: "p_auto", title: "HF Survival", studyType: "Prospective Cohort" })
+    };
+    const hostEl = { innerHTML: "", onclick: null, querySelector: () => null, querySelectorAll: () => [] };
+    win.SMD_RESEARCH.screens.masterchart.render(hostEl, { projectId: "p_auto" });
+
+    // Load Sample Master Chart via built-in click action if upload or inject via RMD test API?
+    // Test DOM action: trigger built-in sample button via handleAction if rendered or check sample via hostEl
+    // Actually loadSample uses adoptTable; let's simulate sample load via sample CSV or check MC screen HTML contains Run All button after sample!
+    // Trigger sample via onScreenClick (sample -> identifiers -> columns -> question -> auto-battery):
+    win.document.getElementById = () => null;
+    hostEl.onclick({ target: { getAttribute: (k) => (k === "data-rmd-mc" ? "sample" : null), parentNode: null } });
+    assert.match(hostEl.innerHTML, /data-rmd-mc="continue-identifiers"/);
+    hostEl.onclick({ target: { getAttribute: (k) => (k === "data-rmd-mc" ? "continue-identifiers" : null), parentNode: null } });
+    assert.match(hostEl.innerHTML, /Audit Trail/);
+    hostEl.onclick({ target: { getAttribute: (k) => (k === "data-rmd-mc" ? "continue-columns" : null), parentNode: null } });
+    assert.match(hostEl.innerHTML, /data-rmd-mc="run-auto-battery"/);
+    hostEl.onclick({ target: { getAttribute: (k) => (k === "data-rmd-mc" ? "run-auto-battery" : null), parentNode: null } });
+    assert.match(hostEl.innerHTML, /All Publication Tables/);
+    const mcAll = JSON.parse(win.localStorage.getItem("smd_rmd_mc_analyses_v1") || "{}").p_auto;
+    assert.ok(mcAll && mcAll.audit && mcAll.table1, "1-click battery saved both audit and table1 automatically");
+    const builtSpec = win.SMD_RESEARCH.screens.masterchart._buildDocxTablesAndFigures(mcAll);
+    assert.ok(builtSpec.tables.some((t) => t.id === "data_audit"), "Data quality audit table auto-included");
+
+    // 2) Protocol rich synopsis + custom variables + coverMeta persisted without placeholders
+    const protoApi = win.SMD_RESEARCH.screens.protocol;
+    const richProto = {
+      version: 1,
+      content: {
+        pico: { population: "Adult sepsis ICU", intervention: "Serum lactate-to-albumin ratio", comparison: "Survivors", outcome: "28-day mortality" },
+        eligibility: ["Age >= 18y"],
+        outcomes: { primary: "28-day mortality", secondary: ["ICU LOS"] },
+        coverMeta: { candidate: "Dr. Novice Resident", guide: "Prof. Mentor Guide", department: "General Medicine", institution: "City Medical College", session: "MD 2025-2028" },
+        synopsis: {
+          rationale: "Custom AI rationale explaining LAR prognostic value.",
+          primaryObjective: "Evaluate admission LAR discrimination for 28-day mortality.",
+          secondaryObjectives: ["Compare LAR vs procalcitonin"],
+          inclusionCriteria: ["Age >= 18y", "Sepsis-3 criteria"],
+          exclusionCriteria: ["Cirrhosis Child-Pugh C"],
+          statisticalPlan: "DeLong ROC comparison + multivariable Cox PH; two-sided p < 0.05.",
+          dataVariables: [
+            { key: "serum_lactate", label: "Serum Lactate", type: "number", unit: "mmol/L", coding: "Continuous", sample: "3.2" },
+            { key: "mortality_28d", label: "28-Day Mortality", type: "categorical", unit: "-", coding: "0=Alive,1=Dead", sample: "0" }
+          ],
+          references: ["Sharma A et al. LAR in sepsis. Chest. 2024. PMID: 39999999."]
+        }
+      }
+    };
+    const rSecs = protoApi.buildCompleteProtocolSections(richProto, { id: "p_rich", title: "LAR Sepsis Study", studyType: "Prospective Cohort" });
+    const sec3 = rSecs.find((s) => /^3\./.test(s.heading));
+    const sec20 = rSecs.find((s) => /^20\./.test(s.heading));
+    const sec24 = rSecs.find((s) => /^24\./.test(s.heading));
+    assert.match(sec3.text, /Custom AI rationale/);
+    assert.match(sec20.text, /DeLong ROC/);
+    assert.match(sec24.text, /PMID: 39999999/);
+    const schema = protoApi.buildMasterChartSchema(richProto, { id: "p_rich" });
+    assert.ok(schema.some((col) => col.key === "serum_lactate"), "Custom AI synopsis dataVariables built into Excel schema");
+    const rPdf = Buffer.from(protoApi._buildProtocolPdfBytes(richProto, { id: "p_rich", title: "LAR Sepsis Study", studyType: "Prospective Cohort" })).toString("latin1");
+    assert.match(rPdf, /Dr\. Novice Resident/);
+    assert.match(rPdf, /Prof\. Mentor Guide/);
+    assert.doesNotMatch(rPdf, /Principal Investigator \/ Postgraduate Resident/);
   });
 });

@@ -16,6 +16,9 @@
    Flag: smd_prep (default OFF; "1" or ?prep=1 turns it on, "0" off). Pure helpers load under node for tests. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
 
   /* ================= pure ================= */
   var EXAMS = [
@@ -414,17 +417,53 @@
   }
   // Best module for a typed topic ("brachial plexus", "lymphoma"): word overlap with module, section and subject
   // names; ties go to the earlier module. null when nothing matches.
+  /* A typed topic to its module. American and British spellings read the same ("leukemia" = "leukaemia"), short forms are
+     spelled out, and a shared general word ("acute", "medical") is never enough on its own: "medical oncology" opened
+     Forensic Medicine and "acute leukemia" opened Acute inflammation (owner 2026-12-19). A clinical subject wins a near
+     tie over a basic one unless the subject is named. Naming a whole subject gives { subject, module: null }. */
+  var FM_SHORT = { mi: "acute coronary syndromes", "myocardial infarction": "acute coronary syndromes", "heart attack": "acute coronary syndromes", "renal failure": "kidney injury disease", "kidney failure": "kidney injury disease", anemia: "anemia microcytic", tb: "tuberculosis", dka: "diabetic ketoacidosis dka", ckd: "chronic kidney disease", aki: "acute kidney injury", copd: "chronic obstructive pulmonary disease", acs: "acute coronary syndromes",
+    sle: "lupus", uti: "urinary tract infection", dvt: "venous thromboembolism", pe: "pulmonary embolism", dm: "diabetes", htn: "systemic hypertension", pph: "postpartum haemorrhage", aml: "acute myeloid leukaemia", cll: "chronic lymphocytic leukaemia",
+    cml: "chronic myeloid leukaemia", ra: "rheumatoid arthritis", ca: "cancer", obg: "obstetrics gynaecology", ent: "ent", ortho: "orthopaedics", pharma: "pharmacology", gynae: "gynaecology", peds: "paediatrics",
+    hypertension: "systemic hypertension", "rheumatic fever": "valvular rheumatic heart", "rheumatic heart disease": "valvular rheumatic heart", appendicitis: "appendix", preeclampsia: "hypertensive pregnancy", "pre eclampsia": "hypertensive pregnancy", eclampsia: "hypertensive pregnancy",
+    hypokalemia: "potassium", hyperkalemia: "potassium", hyponatremia: "sodium", hypernatremia: "sodium", hypocalcemia: "calcium", hypercalcemia: "calcium" };
+  var FM_WEAK = /^(?:acut|chroni|diseas|disorder|syndrom|manageme|treatmen|medic|clinic|drug|approac|patien|diagnos|basic|advance|disease|general|and|the|with|for|from|examinat|spectru|finding|question|feature|sign|overview|review|types?)/
+  var FM_BASIC = /^(?:anatomy|physiology|biochemistry|pathology|pharmacology|microbiology|community-medicine|forensic-medicine)$/;
+  function fmNorm(t) { return String(t || "").toLowerCase().replace(/ae|\u00e6/g, "e").replace(/oe|\u0153/g, "e").replace(/tumour/g, "tumor").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function fmWords(q) {
+    var seen = {}, out = [];
+    fmNorm(Object.prototype.hasOwnProperty.call(FM_SHORT, fmNorm(q)) ? FM_SHORT[fmNorm(q)] : q).split(" ").map(function (w) { return Object.prototype.hasOwnProperty.call(FM_SHORT, w) ? fmNorm(FM_SHORT[w]) : w; }).join(" ").split(" ").forEach(function (w) {
+      if (w.length > 4) w = w.replace(/(?:ies|es|s|y|a|ic)$/, "");
+      if (w.length >= 3 && !seen[w]) { seen[w] = 1; out.push(w); }
+    });
+    return out;
+  }
   function findModule(subjects, query) {
-    var q = String(query || "").toLowerCase().match(/[a-z0-9]+/g) || [], best = null, bestS = 0;
+    var q = fmWords(query), qn = fmNorm(query), strong = q.filter(function (w) { return !FM_WEAK.test(w); }), best = null, bestS = 0, whole = null, df = {}, rows = [];
     if (!q.length) return null;
     subjects.forEach(function (sb) {
-      sb.sections.forEach(function (sec) {
-        sec.modules.forEach(function (m) {
-          var mt = (m.name.en || "").toLowerCase(), ct = (sec.name.en + " " + sb.name.en).toLowerCase(), sc = 0;
-          q.forEach(function (w) { if (w.length < 3) return; if (new RegExp("\\b" + w).test(mt)) sc += 3; else if (new RegExp("\\b" + w).test(ct)) sc += 1; });
-          if (sc > bestS) { bestS = sc; best = { subject: sb.id, module: m.id }; }
-        });
+      var sn = fmNorm(sb.name.en);
+      if (!whole && (sn === qn || sn === qn + " ss" || sn === fmNorm(FM_SHORT[qn]))) whole = { subject: sb.id, module: null };
+      sb.sections.forEach(function (sec) { sec.modules.forEach(function (m) { rows.push({ s: sb.id, m: m.id, t: " " + fmNorm(m.name.en), c: " " + fmNorm(sec.name.en) + " " + sn, sn: " " + sn }); }); });
+    });
+    // A section named outright ("cardiology"): its subject, before a superspeciality of the same name in another branch.
+    if (!whole) subjects.some(function (sb) { return sb.sections.some(function (sec) { if (fmNorm(sec.name.en) === qn) { whole = { subject: sb.id, module: null, sec: true }; return true; } return false; }); });
+    if (whole) return whole;
+    if (!strong.length) return null;
+    strong.forEach(function (w) { df[w] = rows.filter(function (r) { return r.t.indexOf(" " + w) >= 0; }).length; });
+    // The rarest strong word carries the topic: a module without it in the title or section is not this topic.
+    var known = strong.filter(function (w) { return df[w]; }), key = known.sort(function (a, b) { return df[a] - df[b]; })[0];
+    rows.forEach(function (r) {
+      var sc = 0, hit = 0, named = false;
+      q.forEach(function (w) {
+        var weak = FM_WEAK.test(w);
+        if (r.t.indexOf(" " + w) >= 0) { sc += weak ? 1 : 3; if (!weak) hit++; } else if (r.c.indexOf(" " + w) >= 0) { sc += weak ? 0.3 : 1; if (!weak) hit++; }
+        if (!weak && r.sn.indexOf(" " + w) >= 0) named = true;
       });
+      if (!hit || hit < strong.length / 2 || (key && r.t.indexOf(" " + key) < 0 && r.c.indexOf(" " + key) < 0)) return;
+      if (r.t.indexOf(" " + q[0]) === 0) sc += 1;               // the title opens with the topic
+      sc += 1 / r.t.split(" ").length;                           // and says little else
+      if (FM_BASIC.test(r.s) && !named) sc -= 1.5;
+      if (sc > bestS) { bestS = sc; best = Object.defineProperties({ subject: r.s, module: r.m }, { hits: { value: hit }, missing: { value: strong.length - known.length } }); }
     });
     return best;
   }
@@ -546,6 +585,8 @@
       if (out && out[i]) o.push(q.length);
       var x = ans && ans[i] != null ? ans[i] : -1;
       if (x >= 0 && x === it.a) ok++;
+      // Answers are kept in stored order (unmapped from the shown order); openSet shuffles afresh and maps back.
+      if (x >= 0 && it._shuf) x = it._shuf[x] != null ? it._shuf[x] : x;
       q.push([mi[k], String(it.id)]); a.push(x);
     });
     if (!q.length) return null;
@@ -859,9 +900,16 @@
     if (!s.ps || typeof s.ps !== "object") s.ps = {};
     // Saved practice sets expire 7 days after they were made: gone on the first load after that.
     if (psPurge(s.ps, Date.now()).length) { st.store = s; save(); }
+    // The study streak is shared with CliniX (clinix-bridge.js): specialty-core.js streak() also counts store.xdays, the
+    // CliniX study days. A getter, not a field: never saved, never synced, and absent (prep-only streak) without the bridge.
+    try { if (G.SMD_CX_BRIDGE && G.SMD_CX_BRIDGE.xdays && !Object.getOwnPropertyDescriptor(s, "xdays")) Object.defineProperty(s, "xdays", { get: function () { return G.SMD_CX_BRIDGE.xdays(); }, enumerable: false, configurable: true }); } catch (e) {}
     return (st.store = s);
   }
-  function save() { try { G.localStorage.setItem(KEY, JSON.stringify(st.store)); } catch (e) { toast("Progress could not be saved: the device storage is full."); } }
+  function save() {
+    try { G.localStorage.setItem(KEY, JSON.stringify(st.store)); } catch (e) { toast("Progress could not be saved: the device storage is full."); }
+    // CliniX shows the same streak: it reads PrepNucleus's study days from this mirror (clinix-bridge.js).
+    try { if (G.SMD_STUDY && G.SMD_STUDY.prepSaved) G.SMD_STUDY.prepSaved(st.store); } catch (e) {}
+  }
 
   /* ---------- data ---------- */
   function isBankUrl(u) {
@@ -1566,6 +1614,7 @@
     try { if (G.PREP_TIDE) G.PREP_TIDE.sync(root); } catch (e) {}
     try { if (G.PREP_NAV) G.PREP_NAV.sync(root); } catch (e) {}   // the floating tab bar (prep-nav.js)
     try { tableFit(root); } catch (e) {}
+    try { wireRedrawDom(root); } catch (e) {}
     // MaiK buddy (prep-buddy.js): stands in the corner of a practice set only, gone on every other screen.
     try { if (G.PREP_BUDDY) G.PREP_BUDDY.sync(top === renderRun ? st.run : null, HOST); } catch (e) {}
   }
@@ -1688,7 +1737,17 @@
   function open(opts) {
     // A shared ID (deep link stewardmd://prep/<ID>) while PrepNucleus is already open: open it over the current screen.
     // Still loading (the taxonomy): kept for the first screen, which opens it.
-    if (st.open) { if (opts && opts.id && G.PREP_IDS) { if (st.tax && st.stack.length) G.PREP_IDS.open(String(opts.id), HOST); else st.pendId = String(opts.id); } return true; }
+    if (st.open) { if (opts && opts.id && G.PREP_IDS) { if (st.tax && st.stack.length) G.PREP_IDS.open(String(opts.id), HOST); else st.pendId = String(opts.id); }
+      // A quiz asked for from the chat on top of it ("10 questions on lymphoma"): straight to that module, unless a set is running.
+      else if (opts && opts.pyq && !opts.query && st.tax && st.stack.length && G.PREP_PYQ) G.PREP_PYQ.act("y-home", { getAttribute: function () { return null; } }, HOST);
+      else if (opts && opts.query && st.tax && st.stack.length) { if (st.run && !st.run.done) toast("Finish or leave this set first, then ask again."); else openQuery(opts); }
+      // "My mistakes" or a lesson, asked from the chat on top of it: these did nothing while PrepNucleus was open (owner 2026-12-25).
+      else if (opts && (opts.mode === "mistakes" || (opts.lesson && opts.lesson.s && G.PREP_LESSONS && G.PREP_LESSONS.openAt)) && st.tax && st.stack.length) {
+        if (st.run && !st.run.done) toast("Finish or leave this set first, then ask again.");
+        else if (opts.mode === "mistakes") { st.stack = [renderHome]; mf.tag = "all"; push(renderMistakes); }
+        else openLessonAt(opts.lesson);
+      }
+      return true; }
     var play = false;
     try { play = !!(G.PREP_STARTUP && G.PREP_STARTUP.willPlay && G.PREP_STARTUP.willPlay(opts) && !G.PREP_STARTUP._active()); } catch (e) {}
     try { if (G.PREP_STARTUP && G.PREP_STARTUP.noteOpen) G.PREP_STARTUP.noteOpen(); } catch (e) {}
@@ -1706,6 +1765,10 @@
     // The lesson voice (Phonon 31M) loads the moment PrepNucleus opens, so a lesson's Play speaks at once (owner 2026-11-14).
     try { if (G.PREP_LESSONS && G.PREP_LESSONS.warmVoice) G.PREP_LESSONS.warmVoice(); } catch (e) {}
     root.addEventListener("click", onClick);
+    root.addEventListener("contextmenu", function (e) {
+      var t = e && e.target;
+      if (t && (t.tagName === "IMG" || (t.closest && t.closest(".pn-rfig, .pn-vimg, .pn-zoom")))) e.preventDefault();
+    });
     root.addEventListener("error", function (e) {
       var t = e && e.target;
       if (t && t.tagName === "IMG" && G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.resignImg) G.PREP_BANK_CLIENT.resignImg(t);
@@ -1738,12 +1801,11 @@
       else if (opts && opts.subject && subjectById(opts.subject)) { st.stack = [renderHome]; push(function () { renderSubject(opts.subject); }); if (opts.module) push(function () { renderModule(opts.subject, opts.module); }); }
       // A lesson at one step (the Image Library's "Open the lesson"): home, its subject, then the lesson. Back walks out.
       else if (opts && opts.lesson && opts.lesson.s && G.PREP_LESSONS && G.PREP_LESSONS.openAt) {
-        var lz = opts.lesson; st.stack = [renderHome];
-        if (subjectById(lz.s)) push(function () { renderSubject(lz.s); });
-        G.PREP_LESSONS.openAt(lz.s, lz.m, HOST, lz.key, lz.step);
+        openLessonAt(opts.lesson);
       }
       else if (opts && opts.mode === "mistakes") { st.stack = [renderHome]; mf.tag = "all"; push(renderMistakes); }
       else if (opts && opts.mode === "plan") { st.stack = [renderHome]; renderHome(); startPlan(); }
+      else if (opts && opts.pyq && !opts.query && G.PREP_PYQ) { st.stack = [renderHome]; G.PREP_PYQ.act("y-home", { getAttribute: function () { return null; } }, HOST); }
       else if (opts && opts.query) openQuery(opts);
       // A friends or boards nudge (server push, prep-nudges.js): home, then that tab.
       else if (opts && opts.social && G.PrepSocial) { push(renderHome); G.PrepSocial.open(String(opts.social)); }
@@ -1761,17 +1823,33 @@
     }, function () { paint(bar("PrepNucleus", "", "close") + '<div class="pn-body"><p class="pn-err" role="alert">PrepNucleus did not load. Check the connection and try again.</p><button type="button" class="pn-btn" data-act="retry">Try again</button></div>'); });
     return true;
   }
+  function openLessonAt(lz) {
+    st.stack = [renderHome];
+    if (subjectById(lz.s)) push(function () { renderSubject(lz.s); });
+    G.PREP_LESSONS.openAt(lz.s, lz.m, HOST, lz.key, lz.step);
+  }
   // Edge "start_mcq" (e.g. "10 questions on lymphoma"): the best-matching module of the current exam's subjects,
   // else of any subject; practice (or a timed test with mode "exam") of n questions, at most 50.
   function openQuery(opts) {
     var s = load(), hit = findModule(subjectsOf(s.exam), opts.query), all = [];
-    if (!hit) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); hit = findModule(all, opts.query); }
+    // Outside the exam's own subjects when nothing there matches, or when a whole subject is named ("medical oncology").
+    if (!hit || hit.module) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); var any = findModule(all, opts.query); if (!hit || (any && !any.module && !any.sec)) hit = any;
+      // A weak match in the exam's own courses loses to a fuller one elsewhere: on NEET-SS "biostatistics sensitivity" opened
+      // Gynaecological Oncology and "abdominal examination" a neurology module (iPhone 2026-12-23).
+      else if (any && any.module && hit.module && (any.hits > hit.hits || (any.hits === hit.hits && hit.missing > any.missing))) hit = any; }
     st.stack = [renderHome];
     if (!hit) { push(renderHome); return toast("No module matches \u201c" + String(opts.query).slice(0, 60) + "\u201d. Pick one from the list."); }
+    if (!hit.module) {   // a whole subject: its module list, and the practice sheet when a count or a test was asked for
+      push(function () { renderSubject(hit.subject); });
+      if (setupOn() && (opts.n || opts.mode === "exam")) setupSubject(hit.subject, { n: Number(opts.n) || 0, mode: opts.mode === "exam" ? "exam" : "study" });
+      return;
+    }
     loadIndex(hit.subject).then(function () {
       var n = Math.max(1, Math.min(50, Number(opts.n) || SESSION)), md = opts.mode === "exam" ? "exam" : "study";
       push(function () { renderSubject(hit.subject); });
       // With the mode sheet the deep link opens the module and the sheet, set to the asked count and mode.
+      // "PYQs on diabetes": the module with its PYQ panel showing, not a fresh practice set.
+      if (opts.pyq && G.PREP_PYQ && G.PREP_PYQ._st) { G.PREP_PYQ._st.mf[hit.module] = "pyq"; return push(function () { renderModule(hit.subject, hit.module); }); }
       if (setupOn()) return openModule(hit.subject, hit.module, { n: n, mode: md });
       push(function () { renderModule(hit.subject, hit.module); });
       startModule(hit.subject, hit.module, md, n);
@@ -2239,6 +2317,8 @@
       // Focus (prep-focus.js): its own tile, amber so it is seen (owner 2026-11-28); Play's Focus row stays too.
       (G.PREP_FOCUS ? G.PREP_FOCUS.homeRow(HOST) : "") +
       (G.STUDY ? G.STUDY.homeRow(HOST) : "") +
+      // CliniX (clinix-bridge.js): today's CliniX topic, one tap into the clinical side.
+      (G.SMD_CX_BRIDGE ? G.SMD_CX_BRIDGE.prepHomeRow(row) : "") +
       (lean ? "</div>" : "") + "</div>" +
       // IQoach (My coaching): due today, groups, pairs and Ask MaiK. Nothing without the coach file.
       coachHomeHtml() +
@@ -2255,6 +2335,9 @@
       (arena ? '<h2 class="pn-h">Compete</h2><div id="pnCompete">' + G.PREP_ARENA.homeHtml(HOST) + "</div>" : "") +
       (G.PrepPro ? G.PrepPro.homeHtml(HOST) : "") +
       '<p class="pn-note">Practice and progress stay on this device.</p></div>');
+    // Melting header (prep-lqh.js on liquid-header.js, owner 2026-12-16): added to home as it is, nothing in it changes;
+    // the score ring melts as the content scrolls over it and the title row pins. Off: home exactly as before.
+    if (G.PREP_LQH && G.PREP_LQH.on()) G.PREP_LQH.mounted(root);
     if (G.PREP_COHORT && G.PREP_COHORT.enabled()) G.PREP_COHORT.homeMounted(HOST);
     if (arena) G.PREP_ARENA.homeMounted(HOST);
     if (G.PREP_GOAL && G.PREP_GOAL.enabled()) G.PREP_GOAL.homeMounted(HOST);
@@ -2432,7 +2515,7 @@
       '<p><strong>Title:</strong> ' + esc(title) + '</p>' +
       '<p><strong>Author:</strong> ' + esc(author) + '</p>' +
       '<p><strong>Licence:</strong> ' + (licUrl ? '<a href="' + esc(licUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(lic) + '</a>' : esc(lic)) + '</p>' +
-      (srcUrl ? '<p><strong>Source:</strong> <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">View original source</a></p>' : '') +
+      (srcUrl ? '<p><strong>Reference:</strong> <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">View original</a></p>' : '') +
       '</div>' +
       '<div class="pn-sheet-act"><button type="button" class="pn-btn pri" data-act="credit-close">Close</button></div>' +
       '</section>';
@@ -2618,7 +2701,20 @@
     opts = opts || {};
     // PrepNucleus Pro (prep-pro.js): the free tier is checked when a set starts, never mid-set. Arena runs (custom) are free.
     if (!opts.custom && G.PrepPro && !G.PrepPro.can("questions", { items: items })) { rerender(); return G.PrepPro.openLimit("questions"); }
-    st.run = { m0: opts.custom ? null : snapNow(), xp0: opts.custom || opts.norec ? null : xpOfStore(load()), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null };
+    // Option shuffle (prep-shuffle.js, smd_prep_shuffle default ON): items are cloned with permuted options, so
+    // scoring, review and records all read the one order the student saw. Custom runs shuffle too (phase 2):
+    // a custom submit that speaks stored indices unmaps at its seam (Arena events answersOf and key mapping),
+    // while Boss and Revenge compare shown answers with shown keys. A resumed saved session carries
+    // its seed back (opts.shufSeed, saved by sessPack) so its answers still point at the tapped options; a
+    // resume with no seed (saved before the shuffle existed) is not shuffled either.
+    var shufSeed = null;
+    if (G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled() && !(opts.resume && !opts.shufSeed)) {
+      var shufOwner = "";
+      try { shufOwner = G.localStorage.getItem("smd_prep_owner") || ""; } catch (e) {}
+      shufSeed = String(opts.shufSeed || (shufOwner + ":" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36)));
+      items = G.PREP_SHUFFLE.shuffleItems(items, shufSeed);
+    }
+    st.run = { m0: opts.custom ? null : snapNow(), xp0: opts.custom || opts.norec ? null : xpOfStore(load()), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null, shufSeed: shufSeed };
     // IQoach capture (prep-coach.js): one confidence chip per question, null until tapped (skippable),
     // plus the confused pair. Shown in every mode; ignoring them changes nothing about the run.
     st.run.conf = items.map(function () { return null; });
@@ -2899,16 +2995,202 @@
   }
   /* The explanation under the answer: the key line and topic notes when the item has x, else its stored text (old "*"
      bullets made into a list), else a plain "not written yet" line. */
+  /* Redrawn clinical figures (smd_redraw_figs flag): lazy-loaded once from redraw-figures-links.json
+     and shared across PrepNucleus MCQs, Lessons, and Flashcards via HOST. */
+  var rfData = null, rfP = null;
+  var RF_ZOOM_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>';
+  function redrawFigsOn() {
+    try {
+      if (G.SMD_IMGLIB && typeof G.SMD_IMGLIB.redrawFigsOn === "function") return !!G.SMD_IMGLIB.redrawFigsOn();
+      var q = (G.location && G.location.search ? String(G.location.search) : "").match(/[?&]redrawfigs=([^&]+)/);
+      if (q && q[1] != null) return q[1] === "1" || q[1] === "on" || q[1] === "true";
+      if (G.SMD_FLAGS && typeof G.SMD_FLAGS.isOn === "function") return !!G.SMD_FLAGS.isOn("smd_redraw_figs");
+      return !!(G.localStorage && G.localStorage.getItem("smd_redraw_figs") !== "0");
+    } catch (e) { return false; }
+  }
+  function loadRedrawLinks() {
+    if (!redrawFigsOn()) return Promise.resolve(null);
+    if (rfData) return Promise.resolve(rfData);
+    if (rfP) return rfP;
+    var p = (G.SMD_IMGLIB && typeof G.SMD_IMGLIB.loadRedrawLinks === "function")
+      ? G.SMD_IMGLIB.loadRedrawLinks()
+      : (G.SMD_CONTENT && G.SMD_CONTENT.fetchJSON
+          ? G.SMD_CONTENT.fetchJSON("/kb/imglib/redraw-figures-links.json")
+          : (G.fetch ? G.fetch("/kb/imglib/redraw-figures-links.json").then(function (r) { if (!r || !r.ok) throw new Error(r && r.status); return r.json(); }) : Promise.resolve(null)));
+    rfP = Promise.resolve(p).then(function (d) { rfData = d; return d; }).catch(function () { rfP = null; return null; });
+    return rfP;
+  }
+  function redrawSrcUrl(raw) {
+    var s = String(raw || "");
+    if (!s) return "";
+    if (G.KBFigure && G.KBFigure.apiUrl) return G.KBFigure.apiUrl(s);
+    if (s.charAt(0) === "/" && G.SMD_API_BASE) s = G.SMD_API_BASE + s;
+    if (G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.signImageUrl) return G.PREP_BANK_CLIENT.signImageUrl(s);
+    return s;
+  }
+  function redrawFigsHtml(figs, actName, extraCls) {
+    if (!figs || !figs.length) return "";
+    var act = actName || "rfig-zoom", cls = extraCls ? " " + extraCls : "";
+    return '<div class="pn-rfigs" role="group" aria-label="Redrawn clinical figures">' + figs.slice(0, 6).map(function (f) {
+      var u = redrawSrcUrl(f.s), ar = Number(f.ar);
+      var st = (ar > 0 && isFinite(ar)) ? ' style="--ar:' + ar.toFixed(4) + '"' : "";
+      var attrs = (G.KBFigure && G.KBFigure.imgAttrs) ? G.KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
+      var leg = f.c || f.t || "";
+      var cap = f.c ? (f.t + ": " + f.c) : f.t;
+      var zoomHint = '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>Tap to enlarge</span></span>";
+      var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+        ? G.KBFigure.redrawCaptionHtml(f, { titleClass: "pn-rfig-t", legendClass: "pn-rfig-c", creditClass: "pn-rfig-cr", extraHtml: zoomHint })
+        : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t pn-rfig-t">' + esc(f.t) + "</b>" +
+          (leg ? '<span class="smd-rfig-leg pn-rfig-c">' + esc(leg) + "</span>" : "") +
+          '<span class="smd-rfig-cr pn-rfig-cr">Credits: StewardMD Original</span>' + zoomHint + "</figcaption>");
+      return '<figure class="pn-vfig pn-rfig' + cls + '">' +
+        '<button type="button" class="pn-vimg" data-act="' + esc(act) + '" data-u="' + esc(u) + '" data-id="' + esc(f.id || "") + '" data-cap="' + esc(cap) + '" data-leg="' + esc(leg) + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
+        '<span class="pn-rfig-box"' + st + '><img class="pn-rfig-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async" onerror="window.PREP_BANK_CLIENT&&window.PREP_BANK_CLIENT.resignImg&&window.PREP_BANK_CLIENT.resignImg(this)"></span></button>' +
+        figCap + "</figure>";
+    }).join("") + "</div>";
+  }
+  function rankFigsByText(figs, text) {
+    if (!figs || figs.length <= 1 || !text) return figs ? figs.slice(0, 6) : [];
+    var ws = String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" "), set = {};
+    for (var i = 0; i < ws.length; i++) if (ws[i].length > 2) set[ws[i]] = 1;
+    var scored = figs.map(function (f, idx) {
+      var hay = String((f.t || "") + " " + (f.tg ? f.tg.join(" ") : "")).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" "), sc = 0;
+      for (var j = 0; j < hay.length; j++) if (set[hay[j]]) sc++;
+      return { f: f, sc: sc, idx: idx };
+    });
+    scored.sort(function (a, b) { return b.sc - a.sc || a.idx - b.idx; });
+    return scored.slice(0, 6).map(function (x) { return x.f; });
+  }
+  function wireRedrawImgs(scope) {
+    if (scope && G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(scope, { selector: "img.pn-rfig-img" });
+  }
+  function openRedrawZoom(btn) {
+    if (!btn) return false;
+    var im = btn.querySelector ? btn.querySelector("img") : null;
+    var cur = im && im.currentSrc ? im.currentSrc : "";
+    var attr = im ? (im.getAttribute("src") || "") : "";
+    var live = cur || (attr && attr.charAt(0) !== "#" && attr.indexOf("data:image/gif") !== 0 ? attr : "");
+    var raw = live || (im && im.getAttribute("data-kb-src")) || btn.getAttribute("data-u") || "";
+    var src = redrawSrcUrl(raw);
+    if (live && (live.indexOf("blob:") === 0 || live.indexOf("data:") === 0 || live.indexOf("sig=") >= 0)) src = live;
+    var cap = btn.getAttribute("data-cap") || "";
+    var leg = btn.getAttribute("data-leg") || cap;
+    var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
+    if (G.PREP_VIEWER && G.PREP_VIEWER.open) return G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, legend: leg, isRedraw: true, from: btn });
+    var fig = null;
+    if (rfData && rfData.figures) fig = rfData.figures[btn.getAttribute("data-id")];
+    if (G.SMD_IMGLIB && G.SMD_IMGLIB.openList && fig) return G.SMD_IMGLIB.openList([fig], 0);
+    return false;
+  }
+  function rfKbOf(it) {
+    if (!it) return "";
+    if (it.kb) return String(it.kb);
+    var x = it.x;
+    if (!x) return "";
+    if (x.kb) return String(x.kb);
+    var l = x.links;
+    if (!l) return "";
+    if (l.kb) return Array.isArray(l.kb) ? String(l.kb[0] || "") : String(l.kb);
+    if (l.kb_ids && l.kb_ids.length) return String(l.kb_ids[0] || "");
+    return "";
+  }
+  function rfNormWords(s) {
+    return String(s || "").toLowerCase().replace(/[\u2019'"]/g, "")
+      .replace(/oedema/g, "edema").replace(/anaemia/g, "anemia").replace(/diarrhoea/g, "diarrhea")
+      .replace(/tumour/g, "tumor").replace(/labour/g, "labor").replace(/ae/g, "e").replace(/oe/g, "e")
+      .replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).map(function (w) {
+        if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y";
+        if (w.length > 4 && /[^s]s$/.test(w) && !/(?:is|us|os)$/.test(w)) return w.slice(0, -1);
+        return w;
+      });
+  }
+  var RF_STOP = { and: 1, or: 1, of: 1, in: 1, the: 1, a: 1, an: 1, to: 1, for: 1, with: 1, on: 1, by: 1, from: 1, at: 1, as: 1, is: 1, are: 1, type: 1, sign: 1, cause: 1, stage: 1, feature: 1, symptom: 1, patient: 1, clinical: 1, management: 1, treatment: 1, diagnosis: 1 };
+  function rfMatchPyqFigs(hint) {
+    if (!rfData || !rfData.figures || !hint) return [];
+    var ws = rfNormWords(hint), set = {}, i;
+    for (i = 0; i < ws.length; i++) if (ws[i].length > 2 && !RF_STOP[ws[i]]) set[ws[i]] = 1;
+    var hNorm = ws.join(" ");
+    var isPreg = /\b(pregnancy|pregnant|gestational|obstetric|maternal|intrapartum|postpartum|antenatal|labor|preeclampsia|eclampsia)\b/.test(hNorm);
+    var isCan = /\b(cancer|carcinoma|sarcoma|malignancy|malignant|neoplasm|tumor|lymphoma|leukemia|melanoma|myeloma)\b/.test(hNorm);
+    var scored = [], ids = Object.keys(rfData.figures);
+    for (i = 0; i < ids.length; i++) {
+      var f = rfData.figures[ids[i]];
+      if (!f || !f.tg || !f.tg.length) continue;
+      var tNorm = rfNormWords(f.t).join(" ");
+      if (!isPreg && /\b(pregnancy|pregnant|gestational|obstetric|maternal|intrapartum|postpartum|antenatal|labor|preeclampsia|eclampsia)\b/.test(tNorm)) continue;
+      if (isCan && !/\b(cancer|carcinoma|sarcoma|malignancy|malignant|neoplasm|tumor|lymphoma|leukemia|melanoma|myeloma)\b/.test(tNorm + " " + rfNormWords((f.tg || []).join(" ")).join(" "))) continue;
+      var best = 0;
+      for (var ti = 0; ti < f.tg.length; ti++) {
+        var tws = rfNormWords(f.tg[ti]).filter(function (w) { return w.length > 2 && !RF_STOP[w]; });
+        if (tws.length < 2) continue;
+        var allHit = true;
+        for (var j = 0; j < tws.length; j++) if (!set[tws[j]]) { allHit = false; break; }
+        if (allHit) {
+          var sc = tws.length * 10 + (ti <= 1 ? 4 : 0);
+          if (sc > best) best = sc;
+        }
+      }
+      if (!best) continue;
+      var titleWs = rfNormWords(f.t).filter(function (w) { return w.length > 3 && !RF_STOP[w] && set[w]; });
+      if (!titleWs.length) continue;
+      scored.push({ f: f, sc: best + titleWs.length * 3 });
+    }
+    scored.sort(function (a, b) { return b.sc - a.sc; });
+    return scored.slice(0, 6).map(function (x) { return x.f; });
+  }
+  function mcqRedrawFigs(mid, hint, kbId, isPyq) {
+    if (!rfData || !rfData.figures) return [];
+    var ids = (mid && mid !== "pyq" && rfData.modules && rfData.modules[mid]) || null;
+    if ((!ids || !ids.length) && kbId && rfData.kb && rfData.kb[kbId]) ids = rfData.kb[kbId];
+    if (ids && ids.length) {
+      var list = ids.map(function (fid) { return rfData.figures[fid]; }).filter(Boolean);
+      return rankFigsByText(list, hint);
+    }
+    if (isPyq || mid === "pyq") return rfMatchPyqFigs(hint);
+    return [];
+  }
+  function mcqRedrawSlot(it, xo, why) {
+    if (!redrawFigsOn()) return "";
+    var mid = (it && (it._m || it.t)) || "", kbId = rfKbOf(it), isPyq = !!(it && it._py);
+    if (!mid && !kbId && !isPyq) return "";
+    var hint = String((it && (it.topic || it.dom)) || "") + " " + String((it && it.q) || "") + " " + String((xo && xo.x && xo.x.key) || why || "");
+    if (rfData) {
+      var figs = mcqRedrawFigs(mid, hint, kbId, isPyq);
+      return figs.length ? redrawFigsHtml(figs, "rfig-zoom", "pn-xfig") : "";
+    }
+    return '<div class="pn-rfig-slot" data-rf-m="' + esc(mid) + '" data-rf-kb="' + esc(kbId) + '" data-rf-py="' + (isPyq ? "1" : "") + '" data-rf-q="' + esc(hint.slice(0, 320)) + '"></div>';
+  }
+  function wireRedrawDom(scope) {
+    if (!scope || !redrawFigsOn()) return;
+    wireRedrawImgs(scope);
+    var slots = scope.querySelectorAll ? scope.querySelectorAll(".pn-rfig-slot[data-rf-m]") : [];
+    if (!slots || !slots.length) return;
+    loadRedrawLinks().then(function () {
+      if (!rfData) return;
+      for (var i = 0; i < slots.length; i++) {
+        var sl = slots[i];
+        if (!sl.isConnected || sl.getAttribute("data-rf-done")) continue;
+        sl.setAttribute("data-rf-done", "1");
+        var figs = mcqRedrawFigs(sl.getAttribute("data-rf-m"), sl.getAttribute("data-rf-q"), sl.getAttribute("data-rf-kb"), sl.getAttribute("data-rf-py") === "1");
+        if (figs.length) {
+          sl.innerHTML = redrawFigsHtml(figs, "rfig-zoom", "pn-xfig");
+          wireRedrawImgs(sl);
+        }
+      }
+    });
+  }
+
   function whyHtml(it, xo, why, L, chosen) {
     // images placed in the explanation (imgPlace "exp") follow the notes, with the same tap to enlarge
     var fig = G.PREP_PYQ ? G.PREP_PYQ.figure(it, HOST, "exp") : "";
-    if (xo.x) return "<h3>Why " + L[it.a] + ' is right</h3><p class="pn-xkey">' + inlineMd(xo.x.key) + "</p>" + (xo.x.notes ? '<div class="pn-xnotes">' + mdLite(xo.x.notes) + "</div>" : "") + fig + (it._ax || it.ax ? '<p class="pn-mut pn-small pn-axby">Explanation written by MaiK AI. Report it if something looks wrong.</p>' : "");
-    if (why) return "<h3>" + (xo.r ? "Why " + L[it.a] + " is right" : "Explanation") + '</h3><div class="pn-exp">' + (lfExp(why) || xfExp(why, it) || mdLite(legacyExp(why))) + "</div>" + fig;
-    if (fig) return "<h3>Explanation</h3>" + fig;
+    var rfig = mcqRedrawSlot(it, xo, why);
+    if (xo.x) return "<h3>Why " + L[it.a] + ' is right</h3><p class="pn-xkey">' + inlineMd(xo.x.key) + "</p>" + (xo.x.notes ? '<div class="pn-xnotes">' + mdLite(xo.x.notes) + "</div>" : "") + fig + rfig + (it._ax || it.ax ? '<p class="pn-mut pn-small pn-axby">Explanation written by MaiK AI. Report it if something looks wrong.</p>' : "");
+    if (why) return "<h3>" + (xo.r ? "Why " + L[it.a] + " is right" : "Explanation") + '</h3><div class="pn-exp">' + (lfExp(why) || xfExp(why, it) || mdLite(legacyExp(why))) + "</div>" + fig + rfig;
+    if (fig) return "<h3>Explanation</h3>" + fig + rfig;
     // Nothing stored: MaiK writes one (autoExplain, /api/prep/explain), and the block fills in when it arrives.
-    if (!it || it._gone || !it.o) return '<p class="pn-mut">No explanation for this question.</p>';
+    if (!it || it._gone || !it.o) return '<p class="pn-mut">No explanation for this question.</p>' + rfig;
     if (autoExplain(it) && explainOf(it).x) return whyHtml(it, explainOf(it), "", L, chosen);
-    return '<div class="pn-ax" data-ax="' + axKey(it) + '" data-ch="' + (chosen >= 0 ? chosen : -1) + '" role="status" aria-live="polite"><h3>Explanation</h3><p class="pn-mut">' + (axState[axKey(it)] === "fail" ? 'The explanation could not be loaded. <button type="button" class="pn-link" data-act="axretry" data-v="' + axKey(it) + '">Try again</button>' : "MaiK is writing the explanation for this question...") + "</p></div>";
+    return '<div class="pn-ax" data-ax="' + axKey(it) + '" data-ch="' + (chosen >= 0 ? chosen : -1) + '" role="status" aria-live="polite"><h3>Explanation</h3><p class="pn-mut">' + (axState[axKey(it)] === "fail" ? 'The explanation could not be loaded. <button type="button" class="pn-link" data-act="axretry" data-v="' + axKey(it) + '">Try again</button>' : "MaiK is writing the explanation for this question...") + "</p></div>" + rfig;
   }
   /* Auto explanations (owner 2026-11-20: "I shouldnt see a single mcq without explanation"). An item with no exp, x, r
      or figure gets one written once by claude-haiku-5-5 on the server and kept there for every phone; this phone keeps
@@ -2977,6 +3259,7 @@
         return "<li" + (j === ch ? ' class="mine"' : "") + '><span class="pn-l">' + L[j] + "</span><p><small>" + (j === ch ? "Your pick: " : "") + lfOpt(it.o[j]) + "</small><span>" + xfInline(rs[j], it) + "</span></p></li>";
       }).join("") + "</ul>" : "") + pearlHtml(it, xo) + "</div>";
     }
+    try { wireRedrawDom(root); } catch (e) {}
   }
   /* One figure, every place it helps (fig-viewer.js registry): after the explanation, a "How it works" button when the question
      names a drug or class that has an interactive figure. A link only; the answer flow is unchanged. */
@@ -2987,6 +3270,8 @@
     // The kind line under the title, so the row reads like its Learn more neighbours.
     return m ? '<div class="pn-figrow">' + F.chipHtml(m, "pn-chip pn-figchip", "fig-open").replace(/<\/b><\/button>$/, "</b><small>Interactive figure</small></button>") + "</div>" : "";
   }
+  // CliniX (clinix-bridge.js): the clinical-reasoning topic this question's module maps to, as a Learn more row.
+  function cxRowHtml(it) { try { return G.SMD_CX_BRIDGE && it && !it._gone ? G.SMD_CX_BRIDGE.prepRowHtml(it) : ""; } catch (e) { return ""; } }
   // The Learn more group: one titled section holding the rows; nothing at all when there is nothing in it.
   function lmGroup(inner) {
     return inner ? '<section class="pn-lm" aria-label="Learn more"><h3 class="pn-lm-h">Learn more</h3><div class="pn-lm-list">' + inner + "</div></section>" : "";
@@ -3118,7 +3403,7 @@
         // targets, the interactive figure and Ask MaiK as one grouped list, every row the same height, icon and chevron.
         // Ask MaiK (prep-ask.js): on every answer, right or wrong, on this phone or online. Without prep-ask.js the
         // older offline-only button, shown only when MaiK runs on this phone.
-        lmGroup((RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) +
+        lmGroup((RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + cxRowHtml(it) +
         (G.PREP_ASK ? askBtn("ask", "Ask MaiK") :
           !ok && !tup && G.PREP_TEACHER && G.PREP_TEACHER.ready && G.PREP_TEACHER.ready() ? '<button type="button" class="pn-btn" data-act="teach">Why is ' + L[chosen] + " wrong? Ask MaiK offline</button>" : "")) +
         whyRowHtml(it, chosen, r.i) +
@@ -3398,8 +3683,11 @@
   }
   function record(it, chosen, cap) {
     var s = load(), ok = chosen === it.a, td = today(), dk = deckKey(it._m || it.t);
+    // Shuffled clones speak shown indices here; the confusion matrix and the anonymous statistics are
+    // keyed by stored order, so both unmap (identity when the item was never shuffled). ok stays as compared.
+    var storedA = it._a0 != null ? it._a0 : it.a, storedCh = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, chosen) : chosen;
     C.review(s, dk, it.id, C.gradeFor(ok), td);
-    C.recordAnswer(s, dk, String(it.a), String(chosen));
+    C.recordAnswer(s, dk, String(storedA), String(storedCh));
     if (G.PrepPro) G.PrepPro.use("questions", { items: [it] });
     var ms = s.mod[it._m || it.t] || (s.mod[it._m || it.t] = { t: 0, ok: 0 });
     ms.t++; if (ok) ms.ok++; ms.last = td;
@@ -3419,7 +3707,8 @@
       var P = cf === "confused" && pr && ASSESS && ASSESS.cleanPair ? ASSESS.cleanPair(pr, (it.o || []).length || 4) : null;
       if (P) {
         if (!s.coach_pairs) s.coach_pairs = {};
-        CO.notePair(s.coach_pairs, tk, { q: it.id, a: P[0], b: P[1], ta: it.o[P[0]] || "", tb: it.o[P[1]] || "", ts: Date.now() });
+        var pA = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, P[0]) : P[0], pB = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, P[1]) : P[1];
+        CO.notePair(s.coach_pairs, tk, { q: it.id, a: pA, b: pB, ta: it.o[P[0]] || "", tb: it.o[P[1]] || "", ts: Date.now() });
       }
     }
     if (chosen >= 0 && insightOn()) G.PREP_INSIGHT.noteAnswer(s, it, ok, cf, td);
@@ -3429,7 +3718,7 @@
     if (G.PREP_NUDGES) G.PREP_NUDGES.studied();
     if (G.PREP_NATIVE) G.PREP_NATIVE.changed();
     // Anonymous practice statistics (prep-tools.js, opt-in); a Tests 2 attempt sends its own from prep-tests.js.
-    if (G.PREP_TOOLS && !(st.run && st.run.t2)) G.PREP_TOOLS.noteAnswer(it, chosen, msT, s.exam);
+    if (G.PREP_TOOLS && !(st.run && st.run.t2)) G.PREP_TOOLS.noteAnswer(it, storedCh, msT, s.exam);
     // Play (prep-play.js): the study hour, this month's subject counts, earned streak freezes.
     if (G.PREP_PLAY && chosen >= 0) G.PREP_PLAY.noteAnswer(s, it, ok, td);
     // Focus (prep-focus.js): answers given during a focus session count toward it and tag it by subject.
@@ -3613,7 +3902,7 @@
         whyHtml(it, xo, why, L, a) + (others.length ? '<h3>Why the others are wrong</h3><ul class="pn-why">' + others.map(function (k) {
           return "<li" + (k === a ? ' class="mine"' : "") + '><span class="pn-l">' + L[k] + "</span><p><small>" + (k === a ? "Your pick: " : "") + lfOpt(it.o[k]) + "</small><span>" + xfInline(rs[k], it) + "</span></p></li>";
         }).join("") + "</ul>" : "") + pearlHtml(it, xo);
-      ex += lmGroup((RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it));
+      ex += lmGroup((RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + cxRowHtml(it));
       var rid = G.PREP_IDS && it._s !== "deck" && !it._gone ? G.PREP_IDS.ofItem(it) : null;
       // My-coaching capture: a timed exam shows no chips during the run; flagged questions are tagged here instead.
       var tagRow = r.mark[i] && !it._gone ? '<div class="pn-mtag" role="group" aria-label="How sure were you?"><span class="pn-mut pn-small">Marked for review: how sure were you? (optional)</span><div class="pn-wrap">' + [["guessing", "Guessing"], ["confident", "Confident"], ["confused", "Confused"]].map(function (t) {
@@ -3658,7 +3947,16 @@
       var u = psUnpack(e, by);
       st.stack.pop();
       if (!u.items.length) { toast("The questions of this set did not load. Check the connection and try again."); return rerender(); }
-      st.run = { m0: null, items: u.items, i: 0, mode: e.md, title: e.t, ans: u.ans, mark: {}, done: true, t0: e.f, secs: 0, limit: 0, qsec: 0, scheme: null, custom: null, psId: id, saved: true,
+      // Reopening is a new viewing: shuffle afresh (phase 2) and map the stored answers into the shown order.
+      var psSeed = null;
+      if (G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled()) {
+        var psOwner = "";
+        try { psOwner = G.localStorage.getItem("smd_prep_owner") || ""; } catch (err) {}
+        psSeed = psOwner + ":ps:" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+        u.items = G.PREP_SHUFFLE.shuffleItems(u.items, psSeed);
+        u.ans = u.ans.map(function (sa, i2) { return sa >= 0 ? G.PREP_SHUFFLE.mapIndex(u.items[i2], sa) : sa; });
+      }
+      st.run = { m0: null, items: u.items, i: 0, mode: e.md, title: e.t, ans: u.ans, mark: {}, done: true, t0: e.f, secs: 0, limit: 0, qsec: 0, scheme: null, custom: null, psId: id, saved: true, shufSeed: psSeed,
         qc: u.out.some(Boolean) ? { sec: 0, rem: [], out: u.out, on: -1, at: 0 } : null, cele: null, ml: "" };
       st.stack.push(renderRun); nav(1); renderRun();
     });
@@ -4209,7 +4507,7 @@
       whyHtml(it, xo, it.exp || (xo.r && xo.r[it.a]) || "", L, r.ans[i]) + (others.length ? '<h3>Why the others are wrong</h3><ul class="pn-why">' + others.map(function (k) {
         return "<li" + (k === r.ans[i] ? ' class="mine"' : "") + '><span class="pn-l">' + L[k] + "</span><p><small>" + (k === r.ans[i] ? "Your pick: " : "") + lfOpt(it.o[k]) + "</small><span>" + xfInline(xo.r[k], it) + "</span></p></li>";
       }).join("") + "</ul>" : "") + pearlHtml(it, xo);
-    var rvLm = (RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + (G.PREP_ASK ? askBtn("ask-rv", "Ask MaiK", ' data-i="' + i + '"') : "");
+    var rvLm = (RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + cxRowHtml(it) + (G.PREP_ASK ? askBtn("ask-rv", "Ask MaiK", ' data-i="' + i + '"') : "");
     var sRv = load(), rvBm = it._s !== "deck" && !it._py && !!(sRv.bm && sRv.bm[it.id]);
     var rvActs = (it._s === "deck" || it._py ? "" : '<button type="button" class="pn-ib' + (rvBm ? " on" : "") + '" data-act="rvbookmark" aria-pressed="' + rvBm + '" aria-label="' + (rvBm ? "Remove bookmark" : "Bookmark this question") + '">' + ico("bm", rvBm) + "</button>") + (rid ? G.PREP_IDS.shareBtn(rid) : "");
     paint(bar("Review", esc(r.title), "back", rvActs) + '<div class="pn-body pn-run pn-rv">' + pager + '<div class="pn-qw' + enter + '" id="pnRvQ">' + tu + (G.PREP_PYQ ? G.PREP_PYQ.chips(it, HOST) : "") + '<div class="pn-q">' + lfStem(it.q) + "</div>" + (G.PREP_PYQ ? G.PREP_PYQ.figure(it, HOST) : "") + (G.PREP_RAD ? G.PREP_RAD.figure(it, HOST) : "") + '<ol class="pn-opts">' + it.o.map(function (o, k) {
@@ -5102,9 +5400,10 @@
   }
   // A subject: every module when it is downloaded; otherwise the modules opened before plus others, 16 files at most.
   var SUBJECT_FILES = 16;
-  function scopeSubject(sid) {
+  function scopeSubject(sid, o) {
     var s = load(), sb = subjectById(sid), title = sb ? tx(sb.name) : "Practice";
-    return { kind: "subject", id: sid, title: title, sub: "Whole subject", hue: subjHue(sid),
+    o = o || {};
+    return { kind: "subject", id: sid, title: title, sub: "Whole subject", hue: subjHue(sid), mode: o.mode || null, n: o.n || 0,
       load: function () {
         return loadIndex(sid).then(function (ix) {
           var prog = progressByModule(s, today()), mods = ix.topics.filter(function (t) { return countFor(t, s.exam); });
@@ -5157,7 +5456,7 @@
     return null;
   }
   function setupModule(sid, mid, kind, o) { return G.PREP_SETUP.open(scopeModule(sid, mid, kind, o), HOST); }
-  function setupSubject(sid) { return G.PREP_SETUP.open(scopeSubject(sid), HOST); }
+  function setupSubject(sid, o) { return G.PREP_SETUP.open(scopeSubject(sid, o), HOST); }
   function setupCustom() { if (Object.keys(cm.subs).length) return G.PREP_SETUP.open(scopeCustom(), HOST); }
   function setupMistakes() { return G.PREP_SETUP.open(scopeMistakes(), HOST); }
   function setupBookmarks() { return G.PREP_SETUP.open(scopeBookmarks(), HOST); }
@@ -5257,6 +5556,7 @@
     if (a.indexOf("n-") === 0 && G.PREP_NAV) return G.PREP_NAV.act(a, b, HOST);
     if (a.indexOf("t2-") === 0 && G.PREP_TESTS) return G.PREP_TESTS.act(a, b, HOST);
     if (a.indexOf("x-") === 0 && G.PREP_TOOLS) return G.PREP_TOOLS.act(a, b, HOST);
+    if (a.indexOf("cxb-") === 0) { if (G.SMD_CX_BRIDGE) G.SMD_CX_BRIDGE.act(a, b, HOST); return; }
     if (a.indexOf("tt-") === 0 && G.PREP_TT) return G.PREP_TT.act(a, b, HOST);
     if (a.indexOf("fo-") === 0 && G.PREP_FOCUS) return G.PREP_FOCUS.act(a, b, HOST);
     if (a.indexOf("wl-") === 0 && G.PREP_WELCOME) return G.PREP_WELCOME.act(a, b, HOST);
@@ -5465,6 +5765,7 @@
     if (a === "qotd") return qotdAnswer(+b.getAttribute("data-k"));
     if (a === "qotd-why") return qotdAnswer(-1);
     if (a === "fig-open") { if (G.SMD_FIG) G.SMD_FIG.openFig(b.getAttribute("data-f"), b.getAttribute("data-q"), b); return; }
+    if (a === "rfig-zoom") { openRedrawZoom(b); return; }
     if (a === "dlget") return download(b.getAttribute("data-s"));
     if (a === "dlrm") return removeDownload(b.getAttribute("data-s"));
     // PrepNucleus Pro (prep-pro.js): a lesson or card batch checks the free tier before it starts; "pro-" acts are its own.
@@ -5631,10 +5932,19 @@
     // MaiK modules (prep-qgen.js): the bank and overlay files of a module, for the owner's duplicate check on the server.
     modulePath: modulePath, overlaysOf: function (sid) { return overlaysOfSid(sid); },
     // Play (prep-play.js): record an answer given outside the runner (the feed), finish the run in progress.
-    record: function (it, k, cap) { record(it, k, cap); }, finish: function () { finish(); }, poolFor: poolFor, countFor: countFor };
+    record: function (it, k, cap) { record(it, k, cap); }, finish: function () { finish(); }, poolFor: poolFor, countFor: countFor,
+    // Redrawn figures (smd_redraw_figs): shared loader/renderer/viewer for lessons and flashcards.
+    redrawFigsOn: redrawFigsOn, loadRedrawLinks: loadRedrawLinks, redrawLinksData: function () { return rfData; }, redrawSrcUrl: redrawSrcUrl, redrawFigsHtml: redrawFigsHtml, wireRedrawImgs: wireRedrawImgs, openRedrawZoom: openRedrawZoom };
 
   var API_OBJ = { open: open, close: close, back: back, loadItems: function (subject, module) { return loadModule(subject, module); }, fixesFor: fixesFor,
     // After an editor saves or reverts a fix on this phone: forget the cached index and the loaded modules so the next open shows it.
+    // CliniX (clinix-bridge.js) while PrepNucleus is open underneath it: this module's screen, from home. A run in progress is left alone.
+    goModule: function (sid, mid) {
+      if (!st.open || !subjectById(sid)) return false;
+      if (st.run && !st.run.done && st.stack.length && st.stack[st.stack.length - 1] !== renderHome) return false;
+      st.stack = [renderHome]; push(function () { renderSubject(sid); }); push(function () { renderModule(sid, mid); });
+      return true;
+    },
     refreshFixes: function () { var s = load(); delete s.fxix; save(); Object.keys(st.mem).forEach(function (k) { if (k.indexOf("mod:") === 0 || k.indexOf("fx:") === 0) delete st.mem[k]; }); }, isOpen: function () { return st.open; }, opened: function () { return st.openP || Promise.resolve(); }, _pure: PURE, _tableFit: tableFit, _st: st, _host: HOST, openCreditSheet: openCreditSheet, closeCreditSheet: closeCreditSheet, renderImageCredits: renderImageCredits };
   G.PREP = API_OBJ;
 })(typeof window !== "undefined" ? window : this);

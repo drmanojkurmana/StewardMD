@@ -1,0 +1,119 @@
+{
+ "id": "neonatal-seizures",
+ "title": "Neonatal seizures",
+ "subject": "paediatrics",
+ "population": "Neonates",
+ "basis": "international",
+ "aliases": [
+  "Neonatal seizures",
+  "Newborn seizures",
+  "Neonatal convulsions",
+  "HIE seizures",
+  "Neonatal fits"
+ ],
+ "summary": "Stabilise ABCs, check and correct hypoglycaemia (D10W 2 mL/kg IV) and hypocalcaemia immediately, give IV phenobarbitone 20 mg/kg as first-line anticonvulsant, and investigate urgently for HIE, sepsis/meningitis, and intracranial haemorrhage.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Often subtle in neonates: repetitive lip-smacking, cycling/pedalling movements, tonic eye deviation, blinking, or apnoea with tachycardia.",
+    "Focal clonic, multifocal clonic, or tonic posturing (true myoclonic jerks vs benign jitteriness, jitteriness stops on gentle passive flexion and lacks eye deviation).",
+    "Leading causes: hypoxic-ischaemic encephalopathy (first 24 h), hypoglycaemia, hypocalcaemia/hypomagnesaemia, CNS infection (meningitis), intracranial haemorrhage, stroke, and inborn errors of metabolism."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Ensure open airway, give O2 to keep SpO2 90 to 95%, maintain euthermia, and secure IV access.",
+    "Check bedside blood glucose IMMEDIATELY; if <45 mg/dL, give D10W 2 mL/kg IV bolus followed by continuous dextrose infusion (GIR 6 to 8 mg/kg/min).",
+    "Check ionised/total calcium and magnesium; if hypocalcaemia, give 10% calcium gluconate 2 mL/kg IV slowly over 10 min under continuous ECG/HR monitoring.",
+    "If seizures persist after metabolic correction, give IV phenobarbitone 20 mg/kg loading dose immediately."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Immediate bedside glucose, serum Ca, Mg, Na, K, blood gas/lactate, CBC, CRP, and blood culture.",
+    "Lumbar puncture (CSF cell count, glucose, protein, Gram stain, culture) once stable to rule out neonatal meningitis.",
+    "Cranial ultrasound (bedside for IVH) and MRI brain (HIE, stroke, malformation); aEEG/continuous video-EEG where available.",
+    "If refractory/unexplained: serum ammonia, urine/plasma amino & organic acids, and pyridoxine trial."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Treat underlying cause first (glucose, calcium, magnesium, empiric IV sepsis/meningitis antibiotics if infection cannot be excluded).",
+    "First-line antiseizure medication (WHO/ILAE/NNF India): IV phenobarbitone 20 mg/kg load; repeat 10 mg/kg q30 min up to max 40 mg/kg total load if seizures continue.",
+    "Second-line (if refractory to phenobarbitone 40 mg/kg): IV levetiracetam 40 to 60 mg/kg OR IV phenytoin/fosphenytoin 15 to 20 mg/kg (avoid phenytoin in cooled/bradycardic neonates).",
+    "Refractory: Midazolam infusion or trial of IV pyridoxine 100 mg (pyridoxine-dependent epilepsy)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL neonates with suspected or confirmed seizures require immediate NICU/SNCU admission for monitoring, metabolic/sepsis workup, and neuroprotection.",
+    "Transfer to tertiary NICU with aEEG/MRI/therapeutic hypothermia capability for moderate-to-severe HIE or refractory seizures."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving anticonvulsants before checking and correcting hypoglycaemia or hypocalcaemia.",
+    "Confusing benign jitteriness with seizures (or missing subtle neonatal seizures like lip-smacking and eye deviation).",
+    "Mixing phenytoin in dextrose or giving IV calcium gluconate rapidly through an unmonitored peripheral line (causes bradycardia/extravasation necrosis)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Hypoglycaemia rescue",
+   "dose": "D10W 2 mL/kg IV bolus, then GIR 6 to 8 mg/kg/min."
+  },
+  {
+   "name": "Hypocalcaemia rescue",
+   "dose": "10% Calcium gluconate 2 mL/kg (200 mg/kg) IV diluted 1:1 over 10 min with HR monitoring (stop if HR <100/min). Hypomagnesaemia: MgSO4 25 to 50 mg/kg IV in saline (<=20%) over 30 to 60 min (repeat q8h if needed) with ECG, BP and serum Mg monitoring; keep calcium ready. No IV access in tetany/convulsions: 100 mg/kg deep IM, repeat q12h. (ANMF Magnesium, 2025)"
+  },
+  {
+   "name": "Phenobarbitone (1st-line)",
+   "dose": "Load 20 mg/kg IV over 15 to 20 min; repeat 10 mg/kg q30 min up to max 40 mg/kg total. Maintenance: 3 to 5 mg/kg/day IV/PO OD to BID (start 12 to 24 h after load)."
+  },
+  {
+   "name": "Levetiracetam (2nd-line)",
+   "dose": "Load 40 to 60 mg/kg IV over 20 min (may repeat 20 mg/kg); maintenance 40 to 60 mg/kg/day IV/PO divided TID."
+  },
+  {
+   "name": "Phenytoin / Fosphenytoin (2nd-line)",
+   "dose": "Load 15 to 20 mg/kg (PE) IV in NS over 20 min (<=1 mg/kg/min) with ECG monitoring; maintenance 5 mg/kg/day div BID to TID."
+  },
+  {
+   "name": "Pyridoxine trial (refractory)",
+   "dose": "100 mg IV slowly (up to 500 mg in 100 mg increments) under cardiorespiratory monitoring."
+  },
+  {
+   "name": "Kidney disease / HIE",
+   "dose": "Clearance of phenobarbitone and levetiracetam is reduced in renal injury/therapeutic hypothermia, monitor levels and sedation closely."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Neonatal indication only."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ILAE",
+   "title": "Treatment of seizures in the neonate: Guidelines and consensus-based recommendations-Special report from the ILAE Task Force on Neonatal Seizures",
+   "year": 2023,
+   "url": "https://doi.org/10.1111/epi.17745"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

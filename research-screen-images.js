@@ -58,8 +58,22 @@
   var pinchDist = 0;
   var idCounter = 0;
 
-  function freshState(pid) {
-    return { pid: pid, container: null, saved: [], loading: true, error: null, notice: "", mode: "draw" };
+  function freshState(pid, altPid) {
+    return { pid: pid, altPid: altPid || null, container: null, saved: [], loading: true, error: null, notice: "", mode: "draw" };
+  }
+
+  function checkedCount() {
+    if (!editor) return 0;
+    var n = 0, i;
+    for (i = 0; i < CHECK_ITEMS.length; i++) if (editor.checklist[CHECK_ITEMS[i].key]) n++;
+    return n;
+  }
+
+  function checkGuideText() {
+    var n = checkedCount();
+    var total = CHECK_ITEMS.length;
+    if (n >= total) return "All " + total + " de-identification checks ticked. Tap Burn in and save to create a de-identified JPEG.";
+    return "Before saving, tick all " + total + " de-identification checks above (" + n + " of " + total + " ticked) to confirm no patient identifiers remain, then tap Burn in and save.";
   }
 
   function newId() {
@@ -73,17 +87,27 @@
     var s = D.createElement("style");
     s.id = "rmdImagesCss";
     s.textContent = [
-      "#researchMD .rmd-img-stage { overflow: auto; max-height: 60vh; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-bg); touch-action: pan-x pan-y; }",
-      "#researchMD .rmd-img-canvas { display: block; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; max-width: 100%; height: auto; }",
+      "#researchMD .rmd-images-screen { --rmd-sp-1: 6px; --rmd-sp-2: 10px; --rmd-sp-3: 14px; display: flex; flex-direction: column; gap: var(--rmd-sp-2); }",
+      "#researchMD .rmd-images-screen .rmd-step-slim { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px; margin: 0; border-radius: 12px; background: var(--rmd-acc-soft, #e4e9f8); border: 1px solid rgba(27, 65, 191, 0.18); font: 500 13px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-images-screen .rmd-step-slim .rmd-next-line { margin: 0; font: 500 12px/1.3 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-images-screen .rmd-card { padding: 12px 14px; margin: 0; border-radius: 14px; }",
+      "#researchMD .rmd-images-screen .rmd-compact-banner { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; font: 500 13px/1.35 var(--rmd-f); }",
+      "#researchMD .rmd-images-screen .rmd-how { margin-top: 5px; font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-images-screen .rmd-how summary { cursor: pointer; min-height: 44px; font-weight: 600; color: var(--rmd-acc); list-style: none; display: inline-flex; align-items: center; gap: 4px; }",
+      "#researchMD .rmd-images-screen .rmd-how summary::-webkit-details-marker { display: none; }",
+      "#researchMD .rmd-images-screen .rmd-how p { margin: 4px 0 0; color: var(--rmd-mut); }",
+      "#researchMD .rmd-img-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }",
+      "#researchMD .rmd-img-stage { overflow: auto; max-height: 55vh; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-bg); touch-action: pan-x pan-y; }",
       "@media (max-width: 767px) { #researchMD .rmd-img-stage { max-height: none; overflow: visible; } }",
-      "#researchMD .rmd-img-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }",
-      "#researchMD .rmd-img-tool { min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 600 13.5px var(--rmd-f); cursor: pointer; }",
+      "#researchMD .rmd-img-canvas { display: block; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; max-width: 100%; height: auto; }",
+      "#researchMD .rmd-img-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }",
+      "#researchMD .rmd-img-tool { min-height: 44px; min-width: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 600 13px var(--rmd-f); cursor: pointer; }",
       "#researchMD .rmd-img-tool-active { border-color: var(--rmd-acc); background: var(--rmd-acc-soft); color: var(--rmd-acc); }",
-      "#researchMD .rmd-img-check { list-style: none; margin: 8px 0 0; padding: 0; }",
-      "#researchMD .rmd-img-check li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--rmd-line); min-height: 44px; }",
+      "#researchMD .rmd-img-check { list-style: none; margin: 6px 0 0; padding: 0; }",
+      "#researchMD .rmd-img-check li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rmd-line); min-height: 40px; }",
       "#researchMD .rmd-img-check li:first-child { border-top: 0; }",
-      "#researchMD .rmd-img-check input[type=checkbox] { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--rmd-acc); }",
-      "#researchMD .rmd-img-check label { font: 400 14px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-img-check input[type=checkbox] { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: var(--rmd-acc); }",
+      "#researchMD .rmd-img-check label { font: 400 13.5px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-img-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 10px; }",
       "#researchMD .rmd-img-thumb { border: 1px solid var(--rmd-line); border-radius: 12px; overflow: hidden; background: var(--rmd-panel); }",
       "#researchMD .rmd-img-thumb img { display: block; width: 100%; height: 96px; object-fit: cover; }",
@@ -91,10 +115,8 @@
       "#researchMD .rmd-img-thumbname { font: 600 12.5px/1.3 var(--rmd-f); color: var(--rmd-ink); word-break: break-word; }",
       "#researchMD .rmd-img-thumbmeta { font: 400 11.5px var(--rmd-f); color: var(--rmd-mut); margin-top: 2px; }",
       "#researchMD .rmd-img-thumbactions { display: flex; gap: 6px; margin-top: 6px; }",
-      /* Shared base only forces 44px targets at iPad width; scope phone fixes here. */
-      "#researchMD .rmd-images-screen .rmd-btn, #researchMD .rmd-images-screen label.rmd-btn { min-height: 44px; }",
-      "#researchMD .rmd-images-screen input[type=text], #researchMD .rmd-images-screen select, #researchMD .rmd-images-screen textarea { min-height: 44px; }",
-      "#researchMD .rmd-images-screen .rmd-img-tool { min-height: 44px; }"
+      "#researchMD .rmd-images-screen .rmd-btn, #researchMD .rmd-images-screen label.rmd-btn { min-height: 44px; border-radius: 999px; }",
+      "#researchMD .rmd-images-screen input[type=text], #researchMD .rmd-images-screen select, #researchMD .rmd-images-screen textarea { min-height: 44px; width: 100%; box-sizing: border-box; border-radius: 10px; }"
     ].join("\n");
     D.head.appendChild(s);
   }
@@ -108,10 +130,10 @@
     var stepNo = idx >= 0 ? idx + 1 : 1;
     var stepCount = journey.length || 1;
     var nextLabel = nextName ? labelFor(nextName) : "continue when this step is ready";
-    var h = '<div class="rmd-step-banner" role="status">';
-    h += '<div class="rmd-step-line"><span class="rmd-step-text"><strong>Step ' + stepNo + ' of ' + stepCount + '</strong> ' + esc(labelFor(KEY)) + '</span></div>';
+    var h = '<div class="rmd-step-banner rmd-step-slim" role="status">';
+    h += '<span class="rmd-step-text"><strong>Step ' + stepNo + ' of ' + stepCount + '</strong> &middot; ' + esc(labelFor(KEY)) + '</span>';
+    h += '<span class="rmd-next-line">Next: ' + esc(nextLabel) + '</span>';
     h += '</div>';
-    h += '<p class="rmd-next-line">Next: ' + esc(nextLabel) + '</p>';
     return h;
   }
 
@@ -135,7 +157,7 @@
     h.push('<button type="button" class="rmd-img-tool" data-rmd-img="undo">Undo box</button>');
     h.push('</div>');
     h.push('<div class="rmd-img-stage" id="rmdImgStage"><canvas id="rmdImgCanvas" class="rmd-img-canvas" width="' + editor.width + '" height="' + editor.height + '" aria-label="Image being de-identified"></canvas></div>');
-    h.push('<p class="rmd-muted">' + editor.boxes.length + ' black box' + (editor.boxes.length === 1 ? "" : "es") + ' drawn. ' + editor.width + ' by ' + editor.height + ' pixels.</p>');
+    h.push('<p class="rmd-muted" id="rmdImgBoxCount">' + editor.boxes.length + ' black box' + (editor.boxes.length === 1 ? "" : "es") + ' drawn. ' + editor.width + ' by ' + editor.height + ' pixels.</p>');
     h.push('<div class="rmd-field"><label for="rmdImgName">Image label (no patient name)</label>');
     h.push('<input type="text" id="rmdImgName" value="' + esc(editor.name) + '" autocomplete="off" placeholder="e.g. ECG on admission"></div>');
     h.push('<h4>Before you save, tick each item you have covered or confirmed is not in the image</h4>');
@@ -145,6 +167,7 @@
       h.push('<li><input type="checkbox" id="rmdImgChk' + i + '" data-rmd-img-check="' + item.key + '"' + (editor.checklist[item.key] ? " checked" : "") + '><label for="rmdImgChk' + i + '">' + esc(item.label) + '</label></li>');
     }
     h.push('</ul>');
+    h.push('<div class="rmd-banner ' + (allChecked() ? "rmd-banner-info" : "rmd-banner-warn") + '" id="rmdImgCheckGuide" role="status" style="margin:10px 0;">' + esc(checkGuideText()) + '</div>');
     h.push('<div class="rmd-modal-footer">');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-img="cancel">Cancel</button>');
     h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-img="save"' + (allChecked() ? "" : " disabled") + '>Burn in and save</button>');
@@ -157,10 +180,12 @@
   function savedHtml() {
     var h = [], i, rec, v;
     h.push('<div class="rmd-card">');
-    h.push('<h3>Images</h3>');
-    h.push('<p class="rmd-muted">Add a clinical image, cover anything identifying, and save a de-identified copy. Everything stays on this phone.</p>');
-    h.push('<label class="rmd-btn rmd-btn-primary" for="rmdImgFile" style="display:inline-block;cursor:pointer;">Add an image</label>');
+    h.push('<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="note">De-identify images on this phone (never uploaded).<details class="rmd-how"><summary>How?</summary><p>Add a clinical image, draw black boxes over anything identifying, tick the 6 checks, and save a fresh EXIF-stripped JPEG locally.</p></details></div>');
+    h.push('<div class="rmd-img-head">');
+    h.push('<span class="rmd-muted" style="margin:0;">' + (st.saved.length ? (st.saved.length + ' de-identified image' + (st.saved.length === 1 ? '' : 's')) : 'No images saved yet.') + '</span>');
+    h.push('<label class="rmd-btn rmd-btn-primary" for="rmdImgFile" style="display:inline-flex;align-items:center;cursor:pointer;">Add an image</label>');
     h.push('<input type="file" id="rmdImgFile" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">');
+    h.push('</div>');
     if (st.saved.length) {
       h.push('<div class="rmd-img-thumbs">');
       for (i = 0; i < st.saved.length; i++) {
@@ -173,12 +198,10 @@
         h.push('<div class="rmd-img-thumbmeta">' + (v.width || 0) + ' by ' + (v.height || 0) + (v.redacted ? " · de-identified" : "") + '</div>');
         h.push('<div class="rmd-img-thumbactions">');
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-img-open="' + esc(rec.id) + '">Open</button>');
-        h.push('<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-img-del="' + esc(rec.id) + '">Delete</button>');
+        h.push(SMD.iconBtn ? SMD.iconBtn("trash", "Delete image", 'data-rmd-img-del="' + esc(rec.id) + '"', "rmd-icon-btn-quiet rmd-icon-btn-danger") : '<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-img-del="' + esc(rec.id) + '">Delete</button>');
         h.push('</div></div></div>');
       }
       h.push('</div>');
-    } else {
-      h.push('<p class="rmd-muted">No images saved yet.</p>');
     }
     h.push('</div>');
     return h.join("");
@@ -190,7 +213,7 @@
     h.push('<div class="rmd-p2-screen rmd-' + KEY + '-screen">');
     h.push(stepBannerHtml());
     if (st.notice) h.push('<div class="rmd-banner rmd-banner-info" role="status">' + esc(st.notice) + '</div>');
-    if (st.error) h.push('<div class="rmd-card">' + (SMD.p2 ? SMD.p2.errHtml(st.error) : '<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.error.message) + '</div>') + '</div>');
+    if (st.error) h.push('<div class="rmd-card">' + (SMD.p2 ? SMD.p2.errHtml(st.error, "images-retry") : '<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.error.message) + ' <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="images-retry" style="margin-left:8px;">Retry</button></div>') + '</div>');
     if (st.loading) {
       h.push('<div class="rmd-card">' + (SMD.p2 ? SMD.p2.loadingHtml("Opening images") : "Loading") + '</div>');
     } else {
@@ -233,6 +256,10 @@
     if (drag) {
       var r = normRect(drag);
       ctx.fillRect(r.x, r.y, r.w, r.h);
+    }
+    var cntEl = st.container.querySelector("#rmdImgBoxCount");
+    if (cntEl) {
+      cntEl.textContent = editor.boxes.length + " black box" + (editor.boxes.length === 1 ? "" : "es") + " drawn. " + editor.width + " by " + editor.height + " pixels.";
     }
   }
 
@@ -320,6 +347,16 @@
     if (!allChecked()) return Promise.resolve();
     var nameInput = st.container && st.container.querySelector("#rmdImgName");
     if (nameInput) editor.name = nameInput.value;
+    if (G.RMDPhi && typeof G.RMDPhi.scan === "function" && editor.name) {
+      try {
+        var labelHits = G.RMDPhi.scan(String(editor.name));
+        if (labelHits && labelHits.length) {
+          st.error = { message: "The image label appears to contain a patient identifier. Remove names, phone numbers, dates, or hospital IDs from the Image label, then tap Burn in and save again." };
+          draw();
+          return Promise.resolve();
+        }
+      } catch (e) {}
+    }
     var dataUrl = exportJpeg();
     var value = { dataUrl: dataUrl, width: editor.width, height: editor.height, name: editor.name, redacted: true };
     var id = editor.id;
@@ -329,7 +366,11 @@
         draw();
         return;
       }
+      if (st.altPid) {
+        store.put(st.altPid, "image", id, value).catch(function () {});
+      }
       editor = null;
+      st.error = null;
       st.notice = "Saved on this phone. Nothing was uploaded.";
       return loadSaved();
     }).catch(function () {
@@ -347,6 +388,11 @@
       return Promise.resolve();
     }
     return store.list(st.pid, "image").then(function (recs) {
+      if ((!recs || !recs.length) && st.altPid) {
+        return store.list(st.altPid, "image");
+      }
+      return recs;
+    }).then(function (recs) {
       st.saved = recs || [];
       st.loading = false;
       draw();
@@ -386,6 +432,11 @@
           if (allChecked()) saveBtn.removeAttribute("disabled");
           else saveBtn.setAttribute("disabled", "disabled");
         }
+        var guideEl = c.querySelector("#rmdImgCheckGuide");
+        if (guideEl) {
+          guideEl.textContent = checkGuideText();
+          guideEl.className = "rmd-banner " + (allChecked() ? "rmd-banner-info" : "rmd-banner-warn");
+        }
       };
     }
 
@@ -400,6 +451,8 @@
       var el = ev.target, attr;
       while (el && el !== c) {
         if (el.getAttribute) {
+          attr = el.getAttribute("data-rmd");
+          if (attr === "images-retry") { st.error = null; loadSaved(); return; }
           attr = el.getAttribute("data-rmd-img-mode");
           if (attr) { st.mode = attr; draw(); return; }
           attr = el.getAttribute("data-rmd-img");
@@ -500,6 +553,7 @@
     if (!store) return;
     if (G.confirm && !G.confirm("Delete this de-identified image from this phone?")) return;
     store.remove(st.pid, "image", id).then(function () {
+      if (st.altPid) store.remove(st.altPid, "image", id).catch(function () {});
       return loadSaved();
     }).catch(function () {
       st.error = { message: "Could not delete the image on this phone." };
@@ -510,8 +564,9 @@
   function render(container, params) {
     if (!container) return;
     var proj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
-    var pid = (params && params.projectId) || (proj && proj.id) || "local";
-    st = freshState(pid);
+    var pid = (params && params.projectId) || (proj && (proj.serverId || proj.id)) || "local";
+    var altPid = (proj && proj.serverId && proj.id && proj.id !== proj.serverId) ? (pid === proj.serverId ? proj.id : proj.serverId) : null;
+    st = freshState(pid, altPid);
     st.container = container;
     editor = null;
     drag = null;

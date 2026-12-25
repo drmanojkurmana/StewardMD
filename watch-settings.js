@@ -33,6 +33,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function relTime(ms) {
+    if (ms && Date.now() - ms > 7 * 86400000) return new Date(ms).toLocaleDateString();
     if (!ms) return "Never";
     var d = Date.now() - ms;
     if (d < 60000) return "Just now";
@@ -51,6 +52,19 @@
     if (document.getElementById("smdaw-css")) return;
     var st = document.createElement("style"); st.id = "smdaw-css";
     st.textContent = [
+      ".smdaw-ov.smdaw-ov{border:0;padding:0;margin:0;width:100%;height:100%;max-height:none;max-width:none}",
+      ".smdaw-ov .smdaw-x,.smdaw-ov .smdaw-btn,.smdaw-ov select{min-height:44px;min-width:44px;font-size:1rem}",
+      ".smdaw-ov select{background:transparent;color:inherit;border:1px solid currentColor;border-radius:9px;padding:0 8px;max-width:53%}",
+      ".smdaw-ov .smdaw-sw:after{content:'';position:absolute;inset:-10px -3px}",
+      ".smdaw-ov .smdaw-row{min-height:48px;overflow-wrap:anywhere}.smdaw-row>div+div{max-width:55%;text-align:right}",
+      ".smdaw-ov .smdaw-t{font-size:1rem}.smdaw-ov .smdaw-s,.smdaw-ov .smdaw-note,.smdaw-ov .smdaw-v{font-size:.9rem}",
+      ".smdaw-ov .smdaw-btn:not(.danger){background:#09685d;color:white}.smdaw-ov .smdaw-dot{box-shadow:none}",
+      ".smdaw-ov :focus-visible{outline:3px solid currentColor;outline-offset:3px}",
+      ".smdaw-ov details summary{font-weight:600;cursor:pointer;padding:14px 0}",
+      "@media(prefers-reduced-motion:reduce){.smdaw-ov,.smdaw-ov *{animation:none!important;transition:none!important;transform:none!important}}",
+      "body:is(.dark,.v3-dark) .smdaw-ov .smdaw-v{color:#c3d4dd}",
+      "body:is(.dark,.v3-dark) .smdaw-ov .smdaw-btn.danger{color:#ffa6a6;border-color:#ffa6a6}",
+      "body:is(.dark,.v3-dark) .smdaw-ov .smdaw-btn:not(.danger){background:#42CDB5;color:#071318}",
       "@keyframes smdawSlideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}",
       ".smdaw-ov{position:fixed;inset:0;z-index:100000;background:var(--paper,#f6f7f5);color:var(--ink,#14202b);display:flex;flex-direction:column;font-family:var(--sans,system-ui,-apple-system,sans-serif);overflow:hidden;animation:smdawSlideIn .24s cubic-bezier(.22,1,.36,1) both}",
       ".smdaw-ov,.smdaw-ov *{box-sizing:border-box}",
@@ -146,7 +160,7 @@
     return {
       text: !supported ? "Not supported"
         : !paired ? "No watch paired"
-        : !installed ? "Paired — app not installed"
+        : !installed ? "Paired: app not installed"
         : reachable ? "Connected"
         : "Not connected",
       dot: reachable ? "smdaw-ok" : (installed ? "smdaw-warn" : "smdaw-off")
@@ -177,51 +191,98 @@
     var conn0 = connLabel(st);
     var connText = conn0.text, connDot = conn0.dot;
     conn.appendChild(infoRow("StewardMD Watch", valueText(connText, connDot)));
-    conn.appendChild(infoRow("Paired", valueText(paired ? "Yes" : "No", paired ? "smdaw-ok" : "smdaw-off")));
-    conn.appendChild(infoRow("Watch app installed", valueText(installed ? "Yes" : "No", installed ? "smdaw-ok" : "smdaw-off")));
-    conn.appendChild(infoRow("Reachable now", valueText(st.reachable ? "Yes" : "No", st.reachable ? "smdaw-ok" : "smdaw-off")));
+    if (!installed) conn.appendChild(infoRow("Paired", valueText(paired ? "Yes" : "No", paired ? "smdaw-ok" : "smdaw-off")));
+    if (!installed) conn.appendChild(infoRow("Watch app installed", valueText(installed ? "Yes" : "No", installed ? "smdaw-ok" : "smdaw-off")));
+    var receipt = st.receipt || {};
+    var clinical = infoRow("Last clinical update", valueText(relTime(receipt.clinical)));
+    var pending = infoRow("Pending at last receipt", valueText(receipt.pending == null ? "Unknown" : String(receipt.pending)));
+    conn.appendChild(clinical);
+    conn.appendChild(pending);
     bd.appendChild(conn);
     if (!installed && paired) {
       bd.appendChild(Object.assign(document.createElement("div"), { className: "smdaw-note", textContent: "Open the Watch app on your iPhone ▸ StewardMD ▸ Install to add it to your watch." }));
-    } else if (installed && !reachable) {
-      bd.appendChild(Object.assign(document.createElement("div"), { className: "smdaw-note", textContent: "The watch app isn't running. Updates are queued and delivered the next time you open StewardMD on your watch." }));
+    } else if (!paired) {
+      bd.appendChild(Object.assign(document.createElement("div"), { className: "smdaw-note", textContent: supported ? "Pair a watch in the iPhone Watch app." : "Watch connectivity is unavailable on this device." }));
+    } else if (!reachable) {
+      bd.appendChild(Object.assign(document.createElement("div"), { className: "smdaw-note", textContent: "Open StewardMD on your watch to reconnect. Updates may arrive later." }));
     }
 
-    // ── Sync ────────────────────────────────────────────────────
-    bd.appendChild(sectionTitle("Sync"));
-    var sync = card();
-    var lastMs = 0; try { lastMs = parseInt(localStorage.getItem(LS.lastSync) || "0", 10) || 0; } catch (e) {}
-    var lastRow = infoRow("Last sync", valueText(relTime(lastMs)));
-    sync.appendChild(lastRow);
-    sync.appendChild(swRow("Automatic sync", "Keep the watch updated in the background", LS.autosync, true));
-    var syncBtn = document.createElement("button"); syncBtn.className = "smdaw-btn"; syncBtn.textContent = "Sync now";
-    syncBtn.addEventListener("click", async function () {
-      syncBtn.disabled = true; syncBtn.textContent = "Syncing…";
+    var lastMs = 0;
+    try { lastMs = Number(localStorage.getItem(LS.lastSync)) || 0; } catch (e) {}
+    var message = document.createElement("div");
+    message.className = "smdaw-note";
+    message.setAttribute("role", "status");
+    var history = document.createElement("details"), historyText = document.createElement("div");
+    history.innerHTML = "<summary>Sync history</summary>";
+    historyText.className = "smdaw-note";
+    historyText.style.whiteSpace = "pre-line";
+    history.appendChild(historyText);
+    function showReceipt(r) {
+      clinical.querySelector(".smdaw-v").textContent = relTime(r.clinical);
+      pending.querySelector(".smdaw-v").textContent = r.pending == null ? "Unknown" : String(r.pending);
+      message.textContent = r.failed ? "Transfer failed. Try again." : r.waiting ? "Waiting for the watch to confirm." :
+        r.cleared ? "Watch data cleared." : r.received ? "Watch confirmed receipt. " + (r.clinical === r.received ? "" : "Clinical data was not refreshed.") :
+        "No watch confirmation yet.";
+      historyText.textContent = (r.history || []).map(function (ms) {
+        return new Date(ms).toLocaleString() + " · Received";
+      }).join("\n") || "No receipts recorded.";
+    }
+    showReceipt(receipt);
+    var syncBtn = document.createElement("button");
+    syncBtn.className = "smdaw-btn";
+    syncBtn.textContent = "Sync now";
+    syncBtn.disabled = !installed;
+    var attempt = 0;
+    async function syncNow() {
+      var current = ++attempt;
+      syncBtn.disabled = true;
+      message.textContent = "Sending update…";
       var ok = false;
-      try { if (window.SMD_APPLE_WATCH_SYNC) ok = await window.SMD_APPLE_WATCH_SYNC(); } catch (e) {}
-      syncBtn.textContent = ok ? "Synced ✓" : "Sync failed";
-      try { var m = parseInt(localStorage.getItem(LS.lastSync) || "0", 10) || 0; lastRow.querySelector(".smdaw-v").textContent = relTime(m); } catch (e) {}
-      setTimeout(function () { syncBtn.disabled = false; syncBtn.textContent = "Sync now"; }, 1500);
-    });
-    sync.appendChild(swRow("Battery optimization", "Sync less often to save power", LS.lowpower, false));
-    sync.appendChild(syncBtn);
-    bd.appendChild(sync);
+      try { ok = await window.SMD_APPLE_WATCH_SYNC(); } catch (e) {}
+      if (current !== attempt) return;
+      syncBtn.disabled = !installed;
+      if (!ok) { message.textContent = "Could not send. Check your sign-in and try again."; return; }
+      message.textContent = "Waiting for the watch to confirm.";
+      refresh(current, 15);
+    }
+    async function refresh(current, left) {
+      var next = await status();
+      if (!bd.isConnected || current !== attempt) return;
+      if (next.receipt) showReceipt(next.receipt);
+      if (next.receipt && next.receipt.waiting && left > 0) setTimeout(function () { refresh(current, left - 1); }, 2000);
+    }
+    syncBtn.addEventListener("click", syncNow);
+    conn.appendChild(syncBtn);
+    conn.appendChild(message);
+    conn.appendChild(history);
+    if (receipt.waiting) refresh(attempt, 15);
+    bd.appendChild(sectionTitle("Watch preferences"));
+    var prefs = card(), tool = document.createElement("select");
+    tool.setAttribute("aria-label", "Home shortcut");
+    tool.innerHTML = '<option value="calculators">Calculators</option><option value="drugs">Drugs</option><option value="patients">Patients</option>';
+    tool.value = localStorage.getItem("smd_watch_home") || "calculators";
+    tool.addEventListener("change", function () { localStorage.setItem("smd_watch_home", tool.value); syncNow(); });
+    prefs.appendChild(infoRow("Home shortcut", tool));
+    prefs.appendChild(swRow("Hide patient lists", "Send empty patient, task and alert lists on sync. This does not change push notifications.", "smd_watch_private", false, syncNow));
+    prefs.appendChild(swRow("Automatic sync", "Update the watch when data changes", LS.autosync, true));
+    prefs.appendChild(swRow("Battery optimization", "Limit automatic updates to once every two hours", LS.lowpower, false));
+    bd.appendChild(prefs);
 
     // ── Offline ─────────────────────────────────────────────────
     bd.appendChild(sectionTitle("Offline"));
     var off = card();
-    off.appendChild(infoRow("Timers & calculators", valueText("Always available")));
+    off.appendChild(infoRow("Timers & built-in calculators", valueText("Always available")));
     off.appendChild(infoRow("Patient data", valueText("Cached · read-only")));
-    off.innerHTML += '<div class="smdaw-note">Code Blue, sepsis and calculators work with no signal. Acknowledgements you make offline queue on the watch and sync when reconnected.</div>';
+    off.innerHTML += '<div class="smdaw-note">Linked calculators need a reachable iPhone. Acknowledgements you make offline queue on the watch and sync when reconnected.</div>';
     bd.appendChild(off);
 
     // ── Notifications ───────────────────────────────────────────
     bd.appendChild(sectionTitle("Notifications"));
     var notif = card();
-    notif.appendChild(swRow("Critical labs", "Double haptic · may bypass Silent per hospital policy", LS.nCritical, true));
+    notif.appendChild(swRow("Critical labs", "Get notified about critical results", LS.nCritical, true));
     notif.appendChild(swRow("Warnings", "Abnormal labs, sepsis nudges, overdue tasks", LS.nWarning, true));
     notif.appendChild(swRow("Informational", "Assignments, guideline updates", LS.nInfo, false));
-    notif.innerHTML += '<div class="smdaw-note">Alerts mirror from your iPhone to the watch automatically. Critical Time-Sensitive delivery is governance-gated — confirm with your hospital.</div>';
+    notif.insertAdjacentHTML("beforeend", '<div class="smdaw-note">Sync after changing alert preferences. Delivery also depends on your watch notification settings.</div>');
     bd.appendChild(notif);
 
     // ── Widgets, complications & Smart Stack ────────────────────
@@ -230,7 +291,7 @@
     wid.innerHTML =
       '<div class="smdaw-row"><div class="smdaw-rl"><div class="smdaw-t">Complications</div><div class="smdaw-s">Add StewardMD to your watch face: long-press the face ▸ Edit ▸ tap a complication ▸ StewardMD.</div></div></div>' +
       '<div class="smdaw-row"><div class="smdaw-rl"><div class="smdaw-t">Smart Stack</div><div class="smdaw-s">Turn the Crown up from the face; StewardMD widgets rise by relevance (criticals, rounds, shift).</div></div></div>' +
-      '<div class="smdaw-row"><div class="smdaw-rl"><div class="smdaw-t">Complication enabled</div>' + (st.complicationEnabled ? '' : '<div class="smdaw-s">Add it on the watch (steps above) — this flips to Yes automatically. Apple doesn’t allow apps to add complications for you.</div>') + '</div></div>';
+      '<div class="smdaw-row"><div class="smdaw-rl"><div class="smdaw-t">Complication enabled</div>' + (st.complicationEnabled ? '' : '<div class="smdaw-s">Add it on the watch (steps above): this flips to Yes automatically. Apple doesn’t allow apps to add complications for you.</div>') + '</div></div>';
     wid.querySelector(".smdaw-row:last-child").appendChild(valueText(st.complicationEnabled ? "Yes" : "No", st.complicationEnabled ? "smdaw-ok" : "smdaw-off"));
     bd.appendChild(wid);
 
@@ -243,7 +304,7 @@
     // ── About this watch ────────────────────────────────────────
     bd.appendChild(sectionTitle("About"));
     var about = card();
-    var verRow = infoRow("Installed watch version", valueText(installed ? "2.0" : "—"));
+    var verRow = infoRow("Installed watch version", valueText(receipt.version || "Unknown"));
     verRow.style.cursor = "pointer";
     verRow.addEventListener("click", function () {
       devTaps++;
@@ -262,12 +323,16 @@
     var tr = card();
     tr.innerHTML = '<div class="smdaw-note">Not seeing data on your watch? 1) Ensure both devices are unlocked and nearby. 2) Tap “Sync now” above. 3) Reopen the StewardMD watch app. 4) If still stuck, reset the watch data below and sign in again on iPhone.</div>';
     var resetBtn = document.createElement("button"); resetBtn.className = "smdaw-btn danger"; resetBtn.textContent = "Reset watch data";
+    resetBtn.disabled = !installed;
     resetBtn.addEventListener("click", async function () {
-      try { var p = plugin(); if (p && p.clear) await p.clear(); } catch (e) {}
-      try { localStorage.removeItem(LS.lastSync); } catch (e) {}
-      resetBtn.textContent = "Cleared — re-syncing…";
-      try { if (window.SMD_APPLE_WATCH_SYNC) await window.SMD_APPLE_WATCH_SYNC(); } catch (e) {}
-      setTimeout(function () { resetBtn.textContent = "Reset watch data"; render(bd, st); }, 1200);
+      if (!window.confirm("Clear watch data, including unsent actions, and turn off automatic sync?")) return;
+      ++attempt;
+      try {
+        set(LS.autosync, false);
+        await plugin().clear();
+        localStorage.removeItem(LS.lastSync);
+        render(bd, await status());
+      } catch (e) { message.textContent = "Clear request failed. Try again."; }
     });
     tr.appendChild(resetBtn);
     bd.appendChild(tr);
@@ -304,15 +369,19 @@
   function open() {
     injectCSS();
     var existing = document.getElementById("smdaw-ov"); if (existing) existing.remove();
-    var ov = document.createElement("div"); ov.className = "smdaw-ov"; ov.id = "smdaw-ov";
+    var ov = document.createElement("dialog"); ov.setAttribute("aria-label", "Apple Watch"); ov.className = "smdaw-ov"; ov.id = "smdaw-ov";
     ov.innerHTML = '<div class="smdaw-hd"><h2>Apple Watch</h2><button class="smdaw-x" aria-label="Close">×</button></div><div class="smdaw-bd"></div>';
     document.body.appendChild(ov);
+    ov.addEventListener("close", function () { ov.remove(); });
+    if (ov.showModal) ov.showModal();
     var bd = ov.querySelector(".smdaw-bd");
-    ov.querySelector(".smdaw-x").addEventListener("click", function () { ov.remove(); });
+    ov.querySelector(".smdaw-x").addEventListener("click", function () { if (ov.close) ov.close(); else ov.remove(); });
     bd.innerHTML = '<div class="smdaw-note" style="padding:20px 4px">Loading…</div>';
     status().then(function (st) { render(bd, st); });
   }
 
-  window.SMD_APPLE_WATCH = { open: open };
+  // status/connLabel/lastSync let Settings show "Connected" and the last sync on its row without opening this page.
+  function lastSync() { try { return parseInt(localStorage.getItem(LS.lastSync) || "0", 10) || 0; } catch (e) { return 0; } }
+  window.SMD_APPLE_WATCH = { open: open, status: status, connLabel: connLabel, lastSync: lastSync };
   if (typeof module !== "undefined" && module.exports) module.exports = { connLabel: connLabel };
 })();

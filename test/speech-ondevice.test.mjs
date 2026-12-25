@@ -178,8 +178,14 @@ test("flag ON, PREFER: no mode event yet (Android waits for onReadyForSpeech) ->
   assert.equal(w.SMD_NATIVE.lastSpeechMode, null);
 });
 
-test("the dictation sheet paints a neutral label before listen() returns (flag ON)", () => {
-  assert.match(SRC_V, /\(engine \|\| \(speechOnDeviceOn\(\) \? "Device speech" : "On-device"\)\)/);
+test("the dictation sheet never claims an engine it has not confirmed (neutral label)", () => {
+  // Since 2026-12-16 the sheet shows no engine name at all ("Listening", "Recording 0:12"), so it cannot
+  // say "On-device" before the recognizer reports where the audio went.
+  const a = SRC_V.indexOf("function openDialog("), b = SRC_V.indexOf("function errMsg(", a);
+  const sheet = SRC_V.slice(a, b);
+  assert.ok(a > 0 && b > a);
+  assert.equal(/engEl\.(textContent|innerHTML)\s*=\s*[^;]*engine/.test(sheet), false, "the status line never prints the engine label");
+  assert.equal(/"On-device"/.test(sheet), false);
 });
 
 test("speechOnDevice() passes the per-language answer through (Android 13+ checkRecognitionSupport)", async () => {

@@ -47,7 +47,7 @@
     sessionDone: T("Session done", "सत्र पूरा"), caughtUp: T("All caught up for today", "आज के सभी केस पूरे"),
     doneLine: T("{n} cases read in this session.", "इस सत्र में {n} केस पढ़े।"), emptyLine: T("No cases are due. New and due cases come back tomorrow.", "अभी कोई केस बाकी नहीं। नए और बाकी केस कल आएंगे।"),
     tomorrow: T("{n} will be waiting tomorrow. Spaced review brings each case back just before you would forget it.", "कल {n} बाकी होंगे। अंतराल पर दोहराना हर केस को ठीक भूलने से पहले वापस लाता है।"),
-    progress: T("Your progress", "आपकी प्रगति"), sources: T("Sources and credits", "स्रोत और श्रेय"), sourcesSub: T("Open data, cited rules", "खुला डेटा, उद्धृत नियम"),
+    progress: T("Your progress", "आपकी प्रगति"), sources: T("Reference and credits", "संदर्भ और श्रेय"), sourcesSub: T("Open data, cited rules", "खुला डेटा, उद्धृत नियम"),
     noAnswers: T("No answers yet. Start a lesson or a clinic to see your memory, forecast and activity build up here.", "अभी कोई उत्तर नहीं। यहाँ अपनी याददाश्त, पूर्वानुमान और गतिविधि देखने के लिए कोई पाठ या क्लिनिक शुरू करें।"),
     start: T("Start", "शुरू करें"), answers: T("{n} answers", "{n} उत्तर"), right: T("{p}% right", "{p}% सही"), active: T("{n} days active", "{n} दिन सक्रिय"), active1: T("1 day active", "1 दिन सक्रिय"),
     memory: T("Memory now", "अभी की याददाश्त"), recall: T("{p}% predicted recall", "{p}% याद रहने का अनुमान"), notStarted: T("not started", "शुरू नहीं"),
@@ -71,7 +71,7 @@
     for (k in STR) if (has(STR, k)) S[k] = STR[k];
     var st = { view: "hub", cfg: null, decks: {}, store: null, prefs: null, loading: null, err: null, session: null,
       again: null, onBack: null, onLeave: null, ret: null, retLabel: null, _prevFocus: null, _shown: null };
-    var host = { cfg: cfg, _st: st, _clinics: [], _sims: [], _banks: [], _tools: [], _reads: [], _explore: [] };
+    var host = { cfg: cfg, _st: st, _clinics: [], _sims: [], _banks: [], _tools: [], _reads: [], _explore: [], _homes: [] };
 
     /* ---------- host helpers ---------- */
     function $(id) { return G.document.getElementById(id); }
@@ -314,8 +314,14 @@
       if (host._syncModels) host._syncModels();
       if (host._learn && D.firstRun(st.prefs)) return host._learn.firstRun();
       if (host._learn && st.prefs.tab === "learn") return host._learn.home(focusSel);
+      var hm = homeFor(st.prefs.tab);
+      if (hm) { st.view = "hub"; st.again = function (f) { hm.render(f); }; return hm.render(focusSel); }
       return renderTest(focusSel);
     }
+    // Extra hub tabs beside Learn and Test (host.registerHome). A home whose enabled() says no is left out, and a saved
+    // tab that names it falls back to Test.
+    function homes() { return host._homes.filter(function (x) { try { return !x.enabled || x.enabled(); } catch (e) { return false; } }); }
+    function homeFor(id) { var l = homes(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
     function renderTest(focusSel) {
       st.view = "hub"; st.again = renderTest;
       var lv = level(), locked = levelLocked(lv), pro = isPro();
@@ -509,6 +515,12 @@
       }, function () { if (isOpen()) renderLoadError(); return false; });
     }
 
+    // One lesson by its id (the app's search). The Pro lock and the trial are enforced inside openLesson, as for a tap on its row.
+    function openLessonById(id) {
+      if (!open()) return false;
+      return loadAll().then(function () { if (!isOpen() || !host._learn || !host._learn.meta(id)) return false; host._learn.openLesson(id); return true; }, function () { return false; });
+    }
+
     /* ---------- progress (stats) ---------- */
     function totalAnswers() { var n = 0; Object.keys(st.store.days).forEach(function (d) { n += st.store.days[d]; }); return n; }
     function summaryLine() {
@@ -649,9 +661,9 @@
       trial: trial, gate: gate, lockBadge: lockBadge, enabled: enabled, maikBtn: maikBtn, root: root, paint: paint, top: top, markTop: markTop,
       langBtn: langBtn, row: row, tile: tile, section: section, leave: leave, setRet: setRet, renderHub: renderHub, renderTest: renderTest,
       renderStats: renderStats, featuredHtml: featuredHtml, renderSources: renderSources, renderTools: renderTools, clinic: clinic, clinicItems: clinicItems, startClinic: startClinic,
-      loadAll: loadAll, ACTIONS: ACTIONS, KEYS: KEYS, BASE: BASE, SESSION_SIZE: SESSION_SIZE, NEW_CAP: NEW_CAP, FEW: FEW
+      loadAll: loadAll, homes: homes, homeFor: homeFor, ACTIONS: ACTIONS, KEYS: KEYS, BASE: BASE, SESSION_SIZE: SESSION_SIZE, NEW_CAP: NEW_CAP, FEW: FEW
     };
-    host.open = open; host.close = close; host.back = back; host.isOpen = isOpen; host.openCase = openCase;
+    host.open = open; host.close = close; host.back = back; host.isOpen = isOpen; host.openCase = openCase; host.openLesson = openLessonById;
     host.registerClinic = registerClinic;
     // A simulator's own UI replaces the placeholder entry the drills feature lists for its model.
     // pin: true lists it first on the Test hub; feature: {en, hi} also gives it a featured card above the plan.
@@ -660,6 +672,9 @@
       if (x.pin) host._sims.unshift(x); else host._sims.splice(i, 0, x);
       return x;
     };
+    // A home is a hub tab of its own: {id, icon, title, line, render(focusSel), enabled?()}. Its render paints the hub
+    // view (st.view "hub"), so back closes the module from it, as from Learn and Test.
+    host.registerHome = function (x) { if (x && x.id && x.id !== "learn" && x.id !== "test" && !host._homes.some(function (y) { return y.id === x.id; })) host._homes.push(x); return x; };
     host.registerExplorer = function (x) { if (!host._explore.some(function (y) { return y.id === x.id; })) host._explore.push(x); return x; };
     // Repaint the current screen (language, content reload); the hub when a screen has no repaint of its own.
     host._render = function (f) { if (!isOpen()) return; if (st.again) st.again(typeof f === "string" ? f : null); else renderHub(); };

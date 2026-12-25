@@ -171,7 +171,7 @@ test("facts: Vertex only, pinned model, labels, responseSchema, thinkingBudget 0
   assert.equal(r.json.dropped, 2);
   assert.equal(f[1].fid, "f_" + C.sha12(deckOf("f1") + "2"));
   assert.equal(f[1].quote, SENTS[1].tx); assert.deepEqual(f[1].p, [4]); assert.equal(f[1].h, "AML");
-  assert.deepEqual(r.json.usage, { inTok: 900, outTok: 300, thinkTok: 20, inr: r.json.usage.inr, mt: Math.round(r.json.usage.inr * 2000), deckTok: 1220, deckCapTok: 600000, dayDecks: 1, monthDecks: 1, deckQ: 0 });
+  assert.deepEqual(r.json.usage, { inTok: 900, outTok: 300, thinkTok: 20, inr: r.json.usage.inr, mt: Math.round(r.json.usage.inr * 6000), deckTok: 1220, deckCapTok: 600000, dayDecks: 1, monthDecks: 1, deckQ: 0 });
   assert.ok(r.json.usage.mt > 0, "MaiK Tokens for the call, the Ask MaiK unit");
   assert.deepEqual(r.json.wallet, { balanceMt: 0, costCapOn: false }, "the wallet comes back; the cost cap is off (owner: until 2026-11-01)");
   assert.ok(r.json.usage.inr > 0);
@@ -449,7 +449,7 @@ test("MaiK Tokens: every response carries usage.mt (inrToMt of the call's cost);
   const env = envFor({ AI_COST_CAP_ON: "1", AI_DAILY_COST_CAP_INR: "0.0001" }); reply = () => FACTS_REPLY; calls = [];
   const first = await post(env, factsBody(deckOf("mt1")), { token: "tok-h" });
   assert.equal(first.status, 200, JSON.stringify(first.json));
-  assert.ok(first.json.usage.mt > 0 && first.json.usage.mt === Math.round(first.json.usage.inr * 2000));
+  assert.ok(first.json.usage.mt > 0 && first.json.usage.mt === Math.round(first.json.usage.inr * 6000));
   assert.equal(first.json.wallet.costCapOn, true);
   const n = calls.length;
   const r = await post(env, factsBody(deckOf("mt1")), { token: "tok-h" });

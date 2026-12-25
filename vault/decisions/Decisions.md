@@ -5,6 +5,112 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-22 · ResearchMD: one readiness list, one submission package
+- **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal
+  package (one ZIP). The old JSON package button opens Submit. The answers on Submit replace older declarations inside the
+  packaged paper. Real projects never get a made-up manuscript number, DOI or statement; tutorials get no package.
+- **Why.** Two readiness systems disagreed, so a beginner could never reach a package (Sim B). Case reports, reviews and
+  theses had gates they could not pass.
+- **Also.** A repeat reference is stored and flagged as a duplicate, not skipped, so PRISMA counts are true.
+- **Trade-off.** Payments, pilots (0 of 3) and the clinical and statistician sign-off are still open.
+- **Status.** PR #3207. Proof: `test/run-research-atoz-ui.mjs <kind>` for 11 study types. See [[ResearchMD]].
+
+## 2026-12-22 · EndoVision 3D: shapes stay in code, one surface per lesion, measured colour
+- **Decision.** The 3D engine (`endolab-gl.js`) was rewritten: each lesion is one surface grown out of the wall, tissue colours are
+  fitted to real frames, and the same 3D polyp is drawn over the real video. No Blender, Sculta or FLiTo files ship.
+- **Why.** The audit averaged 4.5/10: polyps were spheres on discs, and Is and Isp looked alike in the quiz. The wall moves every
+  frame, so a fixed model file would not stay on it. FLiTo's model licence also bars product use (research only).
+- **Trade-off.** The old engine ships beside it (about 108 KB) until the owner approves. Rollback: `smd_endolab_models = "0"`.
+- **Status.** Merged and sent by OTA on the owner's word, 2026-12-22. No phone test and no clinical review yet. See [[Endoscopy Lab]].
+
+## 2026-12-19 · One sign-in for every module (SMD_SSO)
+- **Decision.** The live Firebase session is the only meaning of "signed in". `smd-sso.js` waits for Firebase to restore
+  it after launch, hands every module its token (`SMD_SSO.token()`), and brings back the ONE sign-in sheet when it is
+  really gone. Modules open through one door (`SMD_SSO.open(id)`): signed in, then entitled. Server side, one rule
+  (`functions/_module_access.js`) serves `/api/access` and guards each module's bank files.
+- **Why.** Owner: AnatoMotion, CliniX and others asked for sign-in after he had signed in. The gate read the saved account
+  record while ~100 files read Firebase on their own, before it had restored or after it was lost.
+- **Trade-off.** A phone whose Firebase session is really gone now shows the sign-in sheet once instead of looking signed
+  in with every module broken. Subscriptions stay off (`MODULE_SUBSCRIPTIONS_LIVE`) until payments and public rollout.
+  Older direct token reads remain (baseline list in the test); new code may not add any.
+- **Status.** PR open; not tried on a phone yet. See [[One Sign-In]].
+
+## 2026-12-17 · Redrawn pictures: exact copies, small first look, 1,235 new photos
+- **Decision.** Every redrawn picture has two files on R2: the exact copy `figs-redraw/<book>-x/<name>.webp|jpg` (drawings
+  as lossless WebP, photos as their own JPG data; only the 48 px maker's logo corner is changed) and the old 1600 px
+  quality 80 copy `figs-redraw/<book>/<name>.webp` as a small first look. Screens know only the exact address;
+  `remote-media.js` shows the small file at once, then swaps in the exact one where the picture is wider than 700 device
+  pixels. Thumbnails stay small. The phone keeps the last 150 exact copies (`smd-media-x1`), small ones as before.
+- **Why.** Owner: text flowcharts looked blurred; "dont sacrifice quality even 1 %". Exact files are about 1 MB against
+  80 KB, and slow pictures were his complaint the day before, so quality alone would have undone #3096.
+- **New pictures.** 1,235 (1,189 figures not in the app before, 46 with the drawing as v1 and the photo as v2). Two are
+  `libraryOnly` (Image Library, never lessons or answers): `oncology-fig-0003` (a doctor's portrait) and
+  `tropical-medicine-fig-0146-v2` (adult with a red cheek; the book figure is a child with a parotid abscess).
+- **Trade-off.** About 6.8 GB on R2 (about $0.10 a month) and a second request for each picture shown large.
+  5 animations and 4 anaesthesia drawings (full-size source not found) keep their old copy.
+- **Status.** PR open, not merged, not phone-tested.
+
+## 2026-12-16 · MaiK Scribe: the device picks the voice model and fetches it by itself
+- **Decision.** The Scribe sheet has no engine, tier or remove-model buttons. `voiceTier()` is automatic
+  (`smd_voice_tier_mode` unset/"auto"): iOS with 7 GB or more RAM gets the best model, everything else the standard
+  one; Settings > Voice models keeps Automatic / Standard / Best for a manual pick. Opening Scribe downloads the model
+  for the chosen language in the background (Wi-Fi only, off with `smd_voice_autodl="0"`); English uses live phone
+  speech until it is ready. Language defaults to English and is remembered (`smd_scribe_lang`).
+- **Why.** Owner: "give Audio Model as per device ... good one gets better models automatically downloaded ... single
+  button ... premium simple and classic UI". His iPad showed "Transcription took too long" with Pro + Auto: Auto routed
+  to the Telugu model pinned to Telugu, the needed model was missing, and a fixed 45 s guard gave up.
+- **Trade-off.** This sets aside "Nothing downloads without a tap" (2026-09-11, on-device packs) for the Scribe voice
+  model only. App Store builds cannot bundle the models, so "at install" became "first launch (one-tap sheet) or first
+  Scribe open". The beam-5 decode speed on device needs a native rebuild; not changed here.
+- **Status.** PR open, not merged, not phone-tested.
+
+## 2026-12-16 · Alerts: clean card text, weekly picks in Notifications
+- **Decision.** Alerts cards show plain text cut at a sentence or word boundary (`teaser()` in `functions/_updates_util.js`,
+  `nTeaser()` in `home.js`, same rules, tested for parity); the server rebuilds `body` from `summary` on read, so rows
+  stored with the old raw 240-character slice are fixed without a migration. The card link reads "Reference". The
+  Notifications tab (`?notices=1`) lists hand-published items plus up to 5 crawl items a week, picked by the Monday
+  06:00 UTC digest cron (`pickWeeklyNotices`, table `update_notices`, made on first use): stored in the last 7 days,
+  from an enabled registry source, with a reference link, most important first. `POST /api/updates/weekly-notices` runs it by hand.
+- **Why.** Owner (screenshot): raw `**` and `*` marks, text cut mid-word, newest item July; "automatic every week updates".
+  The tab only listed items published by hand, so it went quiet when nobody published.
+- **Trade-off.** No extra push for weekly picks (the daily crawl already queues one). The daily crawl itself could not be
+  checked from the cloud session (stewardmd.in not reachable); a quiet week picks nothing.
+- **Status.** Merged (PR 3105).
+
+## 2026-12-16 · Pictures: near host first, retry by themselves, no 24 h lock
+- **Decision.** One loader (`remote-media.js`) now fetches every bank picture, KB figures and ECG atlas pictures included:
+  near host first, 20 s timeout, up to 3 tries, what is on the screen first, and failed pictures come back by themselves.
+  Opening over 60 question files in a minute is refused until that minute ends; it no longer locks the account for 24 h.
+- **Why.** Owner: "i dont see images half of time and sometime broken everywhere". Found: one account locked for 24 h by
+  the bulk-download guard (pictures included); refusals without CORS headers, read by the phone as "no connection"; no
+  retry or timeout; Indian traffic answered from Europe; ECGs outside KardiQx had no signed route.
+- **Trade-off.** A copier is held by the hour and day caps (question files 2,000/h and 10,000/day, pictures 3,000/h and
+  10,000/day, overlay files 6,000/h and 20,000/day) instead of a lock. Pictures depend on a second host name.
+- **Status.** PR open, not merged. Screen-tested in a headless browser with dead, silent, busy and refusing servers; not
+  checked on a phone.
+
+## 2026-12-14 · Endoscopy Lab: 3D view in raw WebGL
+- **Decision.** The Endoscopy Lab wall is now a lit, wet 3D mesh (`endolab-gl.js`, WebGL 1, no libraries), behind
+  flag `smd_endolab3d` (default on, `"0"` or `?endolab3d=0` off). Owner tried v1, rated it "-1/100", and picked
+  "3D rebuild first" over real images.
+- **Why raw WebGL, not Three.js.** One tube mesh and one shader; a library would add a large lazy download for little.
+  The mesh is placed with the model's own `ringCentre`/`ringRadius`, so the tap test and `project()` stay the same.
+- **Trade-off.** Per-pixel shading costs GPU on older phones; it falls back to the 2D drawing with no WebGL or a lost
+  context, and the flag turns it off. Still procedural, not photographic. Content still ai_drafted.
+- **Status.** Draft PR, branch `feat/endoscopy-lab-3d`. Frames checked with headless-gl; not yet checked on a device.
+
+## 2026-12-14 · Endoscopy Lab: a drawn OGD and colonoscopy simulator
+- **Decision.** New module `endolab` (see [[Endoscopy Lab]]): a lazy-loaded simulator where the trainee steers a drawn
+  scope, takes the photo set and grades lesions (Forrest, Los Angeles, Paris, Boston). Owner asked for "an Endoscopy
+  stimulation like Kardia X has Probelab for echo".
+- **Why drawn, not photographed.** No licence question, small download, and the picture and the tap test come from one
+  model, so a lesion is markable exactly where it is drawn. Look and content are original, not a copy of Probe Lab.
+- **Why its own module, not the specialty engine.** It is a real-time sim with its own loop and input, closer to Scan
+  Lab than to the deck-based engines. Only `endolab-loader.js` loads at boot (same pattern as `kardia-loader.js`).
+- **Trade-off.** Canvas 2D drawing is schematic next to real video; content is ai_drafted until a gastroenterologist
+  reviews it. Default ON with kill switch `smd_endolab="0"` / `?endolab=0`.
+- **Status.** Draft PR, branch `feat/endoscopy-lab`. Unit tests and a node DOM smoke run pass; not yet checked on a device.
+
 ## 2026-12-05 · OTA on by default; launch never white; Code Blue film in every toolkit
 - Owner: "ON OTA BY DEFAULT FOR ALL PHONE AND SHOULD START AUTO DOWNLOAD UNLESS STOPPED ONCE OPENED". `native-ota.js` `isAuto()` is now true unless `smd_ota_auto` is "0" (Settings > Automatic updates off). Every phone is switched on once (`smd_ota_auto_mig1` clears an older "0"). Every cold open checks 4 s after launch (no cooldown); returning to the app checks at most every 30 min. The auto path still queues with `next()`, so the new bundle lands on the next open, never mid-session. Publishing stays an owner act (ota-publish).
 - Owner: "starting 1-2 sec blank or white screen". The phone was in light mode: iOS `LaunchBackground` and the light Splash images were white, Android `values/colors.xml launch_background` was #FFFFFF, and the HTML boot splash was #fff and only went dark under prefers-color-scheme dark. All are now the dark boot-splash teal #08302B in both modes, and `#smdBootSplash` always gets `sbs-dark`. The native part needs a native rebuild; the HTML part ships by OTA.
@@ -12979,6 +13085,14 @@ now removes them with the same statements as Leave Arena. Any new per-user serve
   probe finds the user there, so the unverified sweep does not scan tables for accounts that never used PrepNucleus.
 Keep it that way: new sync features get a request budget like this before they ship.
 
+## 2026-12-09 - RadioAnatome 3D: Z-Anatomy is the default body
+Owner: the BodyParts3D body "doesn't look like a perfect human body". Z-Anatomy (CC BY-SA 4.0, remodelled from BodyParts3D
+in Blender, with liver/lung segments, tendons, fasciae and tissue materials) is added as a fourth source ("atlas") and opens
+by default; BodyParts3D stays as "Reference" because it carries the FMA concepts and most CT/MRI links. Chosen over paid
+model sets (Zygote, CGTrader) because it is free, keeps the BodyParts3D frame (no re-registration) and was proven better in
+side-by-side renders. Share-alike applies to the adapted MODELS only; the credit is on the About screen and in snapshots.
+Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
+
 ## 2026-12-09 Owner decisions after the A-Z audit
 - New features ON for all: two-sided referral, offline duty pack, morning/night digest, WhatsApp send, CME tracker,
   PrepNucleus batch leaderboards, public /ref pages, UPI AutoPay. UPI AutoPay stays invisible until RZP_PLAN_* ids
@@ -13005,3 +13119,432 @@ core bank). Daily window chosen by the owner: 19:00 to 23:00 IST. Choices made i
 - The lean home hides rows, never removes them; the counters decide what comes back after 60 days.
 - Owner, mid-build: the result screens must feel premium (motion, achievement, celebration): dark stage, drawn ring,
   count-up, badge, confetti once per Daily for a strong night; reduced motion shows the final state.
+
+## 2026-12-13 - Android book search in Rust; Cox stats in Rust (owner: "1.,3 complete both and OTA")
+- Android uses the same `rust/maik-book` core as iOS through a JNI plugin; the .so files are committed (built on a GitHub runner) so an Android app build needs no Rust, like the iOS xcframework. Only Android builds with the plugin use it; on any Rust open failure Android falls back to the old WebView book. Needs a new Android app build; the JS side ships by OTA and stays inert until then.
+- Statistics: only the Cox fit moved to Rust (`research-stats-rust.js`), as a line-for-line port of the JS Newton loop so results stay identical; the rest of `research-stats.js` stays JS (KM/log-rank measured as fast or faster in JS). Not the `run_json` models of `rust/research-stats` (different convergence rules would change published numbers). Flag `smd_research_stats_rust` default ON, "0" = JS.
+
+
+## 2026-12-15 - RadioAnatome audit fixes (owner: "Fix all six", "Dont hide aythinf", "I want you to make it 10/10")
+- Nothing is hidden. The 7 rejected cadaver modules stay visible; fixes go in the data, and anything only a radiologist
+  can settle stays on the review list (`vault/modules/RadioAnatome.md`).
+- AI-drafted clinical notes now carry one small line, "Drafted with AI. Not yet reviewed by a radiologist." This reverses
+  the 2026-09-28 "no draft badge" choice and the 2026-12-09 "left as is", at the owner's ask. A line, not a badge.
+- Vertebra and rib levels (T1-L5, ribs 1-11) on the whole-body living CT come from that scan's own per-level masks
+  (`atlas-pipeline/levels.py`, run last after any 3D or living-CT pipeline step; `--check` in CI). A pin is kept generic
+  when two levels are within 3 mm.
+- Z-Anatomy links are curated by exact mesh name in `atlas-pipeline/za_links.py` (called from levels.py). A branch is not
+  its parent vessel: SMA, coeliac, renal, lumbar arteries etc. are unlinked (they showed as "Aorta" through a stamped
+  FMA), azygos and brachiocephalic veins left "Superior vena cava". 108 of 132 canon rows now show on the atlas body (was 73).
+- Cadaver modules point to the living CT ("On a living patient's CT" rows on a structure's sheet) instead of being hidden.
+- view-transitions.js keeps tap order: a second tap while one is held replays the held one first (rapid module
+  switching used to open the wrong module).
+- The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
+
+## 2026-12-16 - Melting header on PrepNucleus home (owner spec; "Start with PrepNucleus")
+- Built as a reusable engine (`liquid-header.js`) plus a per-screen adapter (`prep-lqh.js`), so other list screens
+  reuse it (owner: "Apply this type of UI transitions all over the APP"). No new library: SVG goo filter + smd-spring.js.
+- Goo technique: SVG blur + alpha threshold (not a shader, not a fade): it runs in every WebView we ship, needs no
+  WebGL context (PREP_TIDE already holds one on this screen), and only shape transforms change per frame.
+- The dark card shows today's plan progress (prep-plan.js snapshot): it is what the screen is for. The readiness orb stays
+  first on the sheet.
+- Flag `smd_liquid_header` default ON once merged (he asked for it applied across the app); kill switch "0" restores the old home. Merge waits for his yes.
+- SUPERSEDED the same day (owner, 1:05 PM IST: "add this effect to existing screens without changing them"): no new
+  header, day strip or dark card. The effect is added to a screen as it already is; on PrepNucleus home the score ring's
+  own frosted disc melts (goo in its own colour, `var(--pn-card)` at 55%), its words fade, the bar's own title moves into
+  the buttons' row. Every later screen follows the same rule. See [[Liquid Header]].
+
+## 2026-12-16 - Picture loading speed (owner: "None of the image loads in 1s takes 10 seconds everywhere")
+- Owner: "None of the image loads in 1s takes 10 seconds everywhere ... after using webP format too." File size was not
+  the cause (median 50 to 130 KB). Every gated picture (CliniX, lessons, SurgX, Tokos, Ophthalmos, animations, bank
+  images) went through the Pages Function with 4 to 5 KV reads one after another plus an R2 read, never edge-cached
+  (unique signed URL, private answer), and the phone loaded only 4 at a time, so a screen paid several waves of that.
+- Kept: the gate, signed URLs, rate limits and the signed-in-only rule (owner 2026-11-12). Changed: edge cache after the
+  gate, KV reads in parallel, 8 at a time, session warmed early and refreshed in the background. Making app/ media
+  public on media.stewardmd.in (like lesson/KB figures) would be faster still but reverses the signed-in-only choice;
+  not done without the owner's word.
+
+## 2026-12-16 - Arena 1v1 battles: QBank questions, 50 s a question (owner: "Use qbank questions in 1vs1 battle and give 50secs time each 20sec is too less")
+- Battle questions now come from the QBank as the app shows it: each module's bank file plus its overlay files (first id
+  wins, as prep.js mergeOverlay), the owner's Review Desk corrections applied (public `/api/prep/fix`, 2 s timeout like the
+  app), questions with a picture left out (battles show text only). Before, battles read the bank files only and, for
+  subjects whose questions live in overlays (most NEET-SS), a small static pool built in October without explanations.
+  `functions/_prep-arena.js drawItems(..., { qbank: true, ovc, fixes })`; the Worker bundles `prep/bank/overlay-counts.json`
+  and reads the MaiK manifest counts from R2 at run time. Fallbacks: bank files only, then the pool. Daily sprints and
+  grand tests are unchanged (no qbank option).
+- Round length 20 s -> 50 s (`prep-arena-worker/src/core.js ROUND_SECS`). Speed points stay 10 + up to 10, linear in the
+  time left of the 50 s. The practice opponent's pauses scale with the round (same share of the round as at 20 s).
+- Ships as: `wrangler deploy` of prep-arena-worker (server half: questions + timer) and an OTA (app half: the home row
+  reads "7 QBank questions, 50 seconds each"; the battle screen already uses the server's `secs`). No store build.
+
+## 2026-12-15 - Welcome screen (owner: "build it", spec "Adapt this as per our app")
+- New full-screen welcome (step 9) sits between the brand logo intro and "Who are you?". The logo intro stays (owner
+  restored it 12-05). Flag `smd_welcome_hero`, default ON, "0" goes back to the old flow.
+- Adapted from his reference (travel app): StewardMD teal instead of blue/pink, a glossy antibiotic capsule with the mark
+  instead of a suitcase (the mark is two capsule halves; the app began as antibiotic stewardship), ring text is the intro's
+  own tagline, no new claims.
+- Skip replaces the Sign in pill on this one screen and does the same thing. Built with CSS keyframes, no new library.
+
+## 2026-12-18 - Welcome screen moves to after sign-up (owner: "Use this after sign up is done", "Not at start")
+- No longer shown before sign-in: `runPre` starts at `firstPreStep()` again (Who are you? / story). `step9` stays only so a
+  saved pre-sign-in state at step 9 still renders.
+- New `SMD_OB2.welcomeAfter(next)` (onboard-v2.js): once per account per phone (`smd_wh_seen:<uid>`), not after "Sign in"
+  with a known account (`smd_ob2_returning`). onboarding.js `maybeAuto` asks it first, the first time Home is in front
+  after sign-up. Get started -> carries on to what came next before (v2 setup for the test group, else the short welcome
+  and tour). Skip -> straight to Home this time (the usual first run comes on the next open). Same flags:
+  `smd_welcome_hero` = "0" never shows it, `smd_welcome_gl` = "0" keeps the drawn capsule. Tokens: onboarding.js `-wh1`,
+  onboard-v2.js `-wh2`, welcome-hero.js `wh4`.
+
+## 2026-12-18 - Welcome screen: real 3D capsule, Get started button (owner's answers "AACBB")
+- Token `wh3`. New flag `smd_welcome_gl` ("0" or `?whgl=0` keeps the drawn SVG capsule); `smd_welcome_hero` unchanged.
+- The capsule is a real 3D object drawn by our own WebGL1 fragment shader (one quad, ray traced: two capsule shapes, cap
+  and body; key light, warm fill, sky/floor colours, tall softbox streak, fresnel; the S mark wrapped round the cap as a
+  texture). No three.js (ESM-only, ~650 KB, against the buildless ES5 app, same call as the earlier WebGL decision).
+  About 10 KB of code, nothing to download, the mark PNG is already in the bundle.
+- Cost kept down: canvas only round the capsule, at most 2x pixels, low-power context, stops when the app is hidden or the
+  screen is left. `failIfMajorPerformanceCaveat` so software GPUs, missing WebGL, shader failure or a lost context all
+  fall back to the SVG capsule. Spins on its long axis (about 8 s a turn), leans with the finger, tap adds a fast spin.
+  Reduced motion: one still frame.
+- The step dots and round arrow are replaced by one wide white "Get started" button (single screen, so dots misled).
+- Subtitle stays "Built for doctors and medical students." (owner picked it).
+- Not yet seen on a phone or in a browser here: the shader compiles (glslangValidator, GLSL ES 1.00) and a numpy port of
+  it was rendered to check the look. Needs a device check before it ships.
+
+## 2026-12-18 - Welcome screen polish (owner: "I think it can better", "Make it 10")
+- Same screen, same flag (`smd_welcome_hero`, "0" still restores the old flow), token `wh2`.
+- The capsule turns on its long axis: the mark rolls round the cap (x = sin, width = cos) under fixed highlights and hides
+  on the far half of each turn, so the hero reads as a 3D object instead of a flat picture inside a 3D ring. It drops in on
+  entry and does a full turn (with a haptic tick) when tapped.
+- Seven soft light motes drift up behind it for depth (CSS only). Ring letters use Bricolage's real top weight (800, the
+  font has no 900) and a firmer shadow so they read over the aqua band; back letters dimmer (.36).
+- Subtitle "Built for doctors and medical students." so it no longer repeats the ring's tagline (owner may pick other copy).
+- Animations pause while the app is in the background. Reduced motion: still capsule, no motes, no drop or twirl.
+- Kept as he set it from the reference: gradient, dots + arrow layout, Skip.
+
+## 2026-12-16 - Image credits only on tap, no AI model names (owner: "No gemini anywhere", "No image should have a credit line unless i icon is pressed and seen")
+- Every picture shows one small "Image attribution and license (i)" line (`smd-attrib.js`); the credit, licence and
+  source page open only on tap. AI-made pictures read "StewardMD original" with an "AI-generated image" note, never a
+  model or vendor name. Outside (CC BY, CC BY-SA) pictures keep author, licence and source one tap away.
+- Line size 11px, not the 6-8px asked: 8px is not legible on a phone. Tap row 44px (the app's touch-target rule).
+- Left as is: the privacy policy and AI consent text that name Google as a data processor (legal disclosures), and
+  the PrepNucleus "Open Gemini" paste button (a feature, not a credit). Owner to decide.
+
+## 2026-12-16 - CliniX daily habit + PrepNucleus bridge (owner: "able to make a plan and complete ... add a bridge ... keeping them as seperate modules")
+- One streak for both modules (a CliniX day or a PrepNucleus day counts), kept in a small shared store `smd_study_days_v1`, so neither module
+  writes the other's store. PrepNucleus counts CliniX days through a read-only `xdays` getter, never saved.
+- The CliniX plan is a queue of topics, not a calendar: a missed day moves the plan instead of piling up overdue work.
+- A topic counts as learnt only after an assessment (station, case, 3 viva answers) or the student's own "Mark as learnt", not after reading.
+- The topic map lives in code (clinix-bridge.js), checked by a unit test against both catalogs, because the PrepNucleus row must render
+  synchronously without CliniX loaded.
+- CliniX steps aside (hidden) for PrepNucleus rather than PrepNucleus being lifted over it (z-order of prep's overlays).
+- Reminders use the existing LocalNotifications plugin (no store build). Asked only from the reminder switch. No fake urgency.
+
+## 2026-12-16 - Melting content on other modules' home screens (owner: "Ship it and add this to all supported modules")
+- One adapter, `lqh-modules.js`, finds each module's overlay and panel and hands it to `SMD_LIQUID.content()`. No module file
+  is edited (other threads edit CliniX, ONCQIS, MaiK headers the same day), and each screen is unchanged at rest.
+- Module homes have no pinned bar, so there is no header morph: the band sits under the screen's own sticky header or the
+  status bar, opens with the scroll, and the liquid has no lift (the pool forms at the band's top edge).
+- On for every covered module; per-module kill switch `smd_liquid_<key>`. Skipped: Home, MaiK, OPD Queue, Ward list,
+  ResearchMD (reasons in vault/modules/Liquid Header.md).
+
+## 2026-12-16 - Melt on Home, MaiK, OPD Queue, Ward list and ResearchMD
+Owner: "Do and ship all" (after the list of screens first left out). Added to lqh-modules.js, each unchanged at rest with
+its own off switch (smd_liquid_home / maik / opd / ward / research). MaiK keeps the newest question and its answer out of
+the melt; ResearchMD only on the projects list (deeper screens have editors and two panes); Home stands still while tiles
+are rearranged. The engine now converts for the Display zoom (rects vs layout px). Not checked on a phone; frame rate
+not measured.
+
+## 2026-12-16 - CliniX Heart sounds and Lung sounds courses (owner: "build the best interactive heart sounds learning", "For respiratory sounds")
+One engine (clinix-sounds.js) for both, so they look and work the same; the old Sound lab is kept. Clips are AAC in .mp4 because the signed
+media route signs only mp4 among audio-capable types; streamed from R2 for signed-in users like photos, not bundled. No automatic S1 / S2
+labels (tested, not reliable enough to teach from). Drawings of one cycle and of where to listen are labelled as drawings. Lung recording
+sources sit behind the small attribution line (the credit rule hides credits, it does not drop required ones). MEDiscuss, EMSUK and
+Wikimedia clips need the owner's decision before paid release. Behind smd_clinix_heartsounds / smd_clinix_lungsounds.
+Same day, owner sent the fuller pack v3 in two parts (HS01, HS10-HS16, "more patients" clips): it replaces the two first zips. Built by one
+tool (tools/clinix-ausc-pack.mjs) that merges the parts' lessons.json / quiz.json by code. Heart recordings now come from several sources,
+so heart clips carry credits too, behind the same small line.
+Owner then said "All clips are mine, ship" and approved the quiz fix: HS11 now teaches that a continuous murmur is usually
+(not always) abnormal, since a venous hum is innocent (fixLesson in the tool, so a rebuild keeps it).
+
+## 2026-12-16 - A loader that fits each module (smd-loader.js kinds)
+Owner: the same heart + ECG + fact loader everywhere "doesn't suit everywhere" (it sat over the 3D Anatomy CT body).
+smd-loader.js now has 11 kinds: heart (KardiQ X), breath (ThoreX), capno (Anaesthetica), ctg (Tokós), scan (3D Anatomy),
+image (SknX, image library), eye (Ophthalmós, FundX), scope (EndoLab), think (ResearchMD, MaiK ask), study (PrepNucleus,
+CliniX, keeps the fact) and pulse (a small spinner, no fact, for every other screen). The kind comes from the module name
+passed to during()/hold(), or from the module root around an inline placeholder (ROOT_KIND, contextKind()). The full-screen
+cover keeps one fact (not on pulse); inline loaders show no fact except study. skeletons.js never covers a real progress bar
+or a note laid over a canvas/picture (keepsOwn); 3D Anatomy shows a scan line behind its own progress pill instead.
+Browser check: test/run-loaders-ui.mjs (CI job loaders-ui uploads pictures). Not checked on a phone.
+
+## 2026-12-16 - Settings v2: Apple-style drill-down, opaque surfaces, admin behind owner check
+Owner review of Settings + sidebar (ghosting, floating search over rows, name cut, admin console in prod, duplicates, endless
+scroll). Settings is now grouped inset lists with drill-down pages (flag smd_settings_v2, default on, legacy kept behind 0),
+every surface opaque, search sticky at the top, one row system with values on the right. Clinical-risk switches sit in their
+own group and ask before turning off. Admin tools (AI Control Center, Hospital requests, Mail) moved out of the sidebar into
+Settings > Admin, shown only to owner accounts (same isOwner check as before; the server re-checks). Sidebar is one list.
+Voice models no longer say PrepNucleus or show red "Not installed". See modules/Settings.md.
+
+## 2026-12-16 - Endoscopy Clinical Reporting, validation build (owner: "Build a separate, fully functional Clinical Reporting module ... Do not enable clinical use until physical-device testing and clinical validation are completed")
+A separate module (endoreport-*.js), reached from a card in the Endoscopy Lab hub that shows only when smd_endoreport is on; the
+simulator is unchanged. Every flag defaults off and CLINICAL_VALIDATED is a code constant (false), so no device setting can claim
+validation; screens, PDF pages and signatures say "not for clinical use". Decisions: no automatic photo choice without measured
+speech timing (Whisper gives text only today; the clinician picks from recent views); automatic links are proposals; no voice
+signing; signing needs the app lock, a ticked patient check and a preview of the current revision; reports are encrypted per case
+with keys wrapped by the Keychain/Keystore key; MaiK gets only minimised, ID-tagged findings (route off unless ENDOREPORT_AI=1,
+refused before quota when off) and its text is a suggestion the clinician copies in; RTSP and capture cards are refused in this
+build. Native work (Whisper timing, AirPods/headset input, EndoCapture plugin, local network text) is a separate draft PR because
+nothing here can compile Swift. Gates: docs/ENDOSCOPY_CLINICAL_REPORTING_VALIDATION.md.
+
+## 2026-12-16 - No melt on MaiK
+Owner, after it shipped there (OTA 989): remove the liquid melting effect from Ask MaiK. The MaiK entry is gone from
+lqh-modules.js; the other screens keep it. A test now fails if MaiK is added back.
+
+## 2026-12-16 - Melt kept only where it suits
+Owner, same evening: "Delete it", "Whole app", "Except Prepnucleus", "And where ever it suits". lqh-modules.js now lists
+only CliniX, KardiQ X and ThoreX (calm home screens: a hero card and a few choices). PrepNucleus keeps its own. Every
+work screen, list or form screen is plain again: Home, MaiK, OPD Queue, Ward list, My Clinic, ResearchMD, PG Logbook,
+SURGX, SknX, ONCQIS. A test fails if any of those is added back. This replaces the "No melt on MaiK" entry above.
+Same evening he added "Remove clinix too": only KardiQ X and ThoreX (plus PrepNucleus) keep it.
+
+## 2026-12-17 - Whole-body 3D model removed from 3D Anatomy; Atlas body gets a phone LOD
+Owner, on a screenshot of 3D Anatomy with the Whole body tab and the whole-body living-CT 3D model crossed out:
+"Remove this ... model see how it looks". It is switched off by default behind `smd_atlas3d_wholebody` / `?a3dbody=1`
+(the data stays, so it can come back); Immersive CT opens on the living torso. This overrides his Dec 15 "don't hide
+anything" rule for that one model only. The 2D whole-body CT modules stay. Same day, "Install meshoptimizer": the
+Atlas (Z-Anatomy) body gets a phone LOD (40% fewer triangles, 19.4 -> 11.8 MB), used on touch devices like the
+reference body's. Details: modules/RadioAnatome 3D.md.
+
+## 2026-12-17 - Every screen locked to fit the glass (screen-fit.js)
+Owner (RadioAnatome, CT brain, "only sometimes"): after full screen the app came back with white bands top and bottom,
+"like when we minimise and maximise window", and "make sure the app always locked in fit to screen" for every module.
+Not reproduced here (no device, no headless browser in the cloud session), so the fix covers every mechanism that leaves
+a body-level full-screen layer smaller than the glass, in one shared file instead of per module:
+- In the app (Capacitor native), Element.requestFullscreen only reports success and fires fullscreenchange. Android's
+  BridgeWebChromeClient cancels the custom view at once and iOS shows its own banner; both leave the page mis-sized
+  (the same reason kardia-unbrand.js and surgx-screens.js already emulate it). Video players keep their own button.
+- html and body get overscroll-behavior: none (no rubber band or stretch of the whole page; inner scrollers unchanged).
+- After resize, rotation, full screen change, return from background, page show, and on a tap (at most every 1.5 s):
+  a fixed inset:0 body child that is smaller than the glass (measured against a hidden fixed probe, so the app zoom
+  cannot fake a gap) gets leftover inline transform / scale / translate / clip-path and finished fill-forwards
+  animations removed; data-pm-ghost copies older than 2.5 s are removed; the app zoom is re-applied; one synthetic resize
+  is sent so modules re-measure. Never while animating, typing, a finger down, or for a layer parked off screen.
+Kill switch: localStorage smd_fit_screen = "0" or ?fitscreen=0. window.SMD_FIT.log on the phone shows every repair.
+
+## 2026-12-17 - iPad Settings: other modules' pages open in the right pane, not rebuilt
+Owner: "all should open by side". Profile, Appearance, Apple Watch, Experimental, About pages and the shared sheet
+belong to other modules; rebuilding each as a Settings page would duplicate them. Instead, on the iPad split view the
+page that opens is placed over the right pane (`.sv2-inpane`) and the list stays live. Kill switch
+`smd_settings_pane=0`. Classic look (`smd_settings_classic=0` to undo) follows the classic sidebar: line icons,
+soft tint for the open row instead of white on solid teal. Typeface stays the Apple system face (SF Pro), as in Apple's Settings.
+
+## 2026-12-17 - Tokós gets a Clinic tab for bedside use
+Owner: "Change UI Ux to make it both usefull for teaching learning and clinical purpose rather than just learning type
+now", then "Build it . Make it perfect. No failures. Use latest standard guidelines values only no hallucinations. Merge
+and Ota". Tokós keeps Learn and Test and gains a third tab, Clinic (emergency cards, doses, dating, quick references,
+grouped calculators). Every clinical value was checked against a current named guideline and cites it; anything that could
+not be confirmed from a readable current guideline was left out, not guessed (list in modules/Tokós.md). The shared
+engine gains `host.registerHome`. Kill switch `smd_tokos_clinic`. Engine and Tokós headings now say "Reference", not
+"Sources", per the owner's standing rule.
+
+## 2026-12-18 - DeepSeek V4.1 Flash 1214 for MaiK High and all of ResearchMD
+Owner: MaiK High moves from `deepseek:v4.1@flash-1017` to `deepseek:v4.1@flash-1214` (same price on Runware, $0.15 in / $0.60 out per 1M).
+Medium stays `deepseek:v4@flash`, Low stays Luna. ResearchMD used Gemini names that Runware ignored, so Luna answered it;
+now every ResearchMD tier asks for flash-1214 first (`researchTierModel` in functions/api/research/_credits.js, also used for quotes),
+with the old Gemini tier model as the fallback. `RESEARCH_T1/T2/T3_MODEL` still pins a Gemini model. One id: `RUNWARE_DEEPSEEK_MODEL` in functions/_runware.js.
+
+## 2026-12-18 - Images in Ask MaiK (MaiK Cloud)
+The composer's camera button now works for MaiK Cloud too: up to 3 photos or PDF first pages per question, shrunk to about 1600 px JPEG
+on the phone, sent once with the question and then cleared. An image question always answers at High on flash-1214 and does not spend a
+daily High answer. Images have their own daily counter per plan (functions/_maik_images.js, KV `aiu:img:<doctor>:<IST day>`):
+Free 5, Trainee 5, Co-Resident 8, Pro 10, Physician 15, Physician Pro 20, Ultimate 30 (`MAIK_IMAGE_LIMIT_<PLAN>` overrides).
+Sign-in required; owner not limited; image answers are never cached. Cost is metered at real token usage (about Rs 0.24 for 5 report
+photos), not the flat Rs 0.35 per image. One-time notice before the first upload asks the doctor to crop out names, faces and IDs.
+On-device image reading is unchanged.
+
+## 2026-12-18 - Tokós Clinic: antenatal visits, contraception by condition, preterm and arrest cards
+Owner: "Build the rest" of the Tokós plan, on the same standard (current guideline values only, cited as Reference, merge
+and OTA). Added the antenatal schedule with the visit due now, an every-visit checklist, contraception by condition, a
+maternal cardiac arrest card, preterm, supplements and Td references, a by-problem list and copy buttons. Values that
+still could not be read in a current guideline stay out (list in modules/Tokós.md). The checklist keeps no ticks and no
+patient data. Kill switch for the new parts `smd_tokos_clinic_more`; the whole Clinic still has `smd_tokos_clinic`.
+
+## 2026-12-18 - Tokós Clinic reuses the app's drug database, calculators, kits and pathways
+Owner asked for everything left in Tokós in one run, reusing the drug database, specialty kits and other backends the
+app already has instead of new data. Tokós now links to them and adds a pregnancy and breastfeeding drug finder on the
+existing drug database, more quick references (each value read in its current guideline), a by-problem list and a
+patient board kept on the phone only for 48 hours (no sync, no names asked). Each Clinic card can be signed off in the
+Review Desk by a named reviewer. Values that no current guideline could confirm stay out (list in modules/Tokós.md).
+Kill switches `smd_tokos_clinic_wide` and `smd_tokos_board`; recovery branch `recovery/pre-tokos-all`.
+
+## 2026-12-18 - Tokós Clinic fourth round: everything a bedside O&G app should have
+Owner asked for Tokós to be far ahead of the competitor app he showed, built in one run and shipped. Added the remaining
+emergencies, a dark emergency mode with an event timer, decision trees for the common gynae presentations, cancer staging,
+abortion care, twins, postpartum and infertility cards, a library of the app's own protocols, favourites, notes and own
+protocol cards kept only on the phone, share and print, and a contraction timer. Same rule: every value read in its
+current guideline and cited as Reference; what no guideline confirmed stays out (list in modules/Tokós.md). Kill switch
+`smd_tokos_clinic_x`; recovery branch `recovery/pre-tokos-x`.
+
+## 2026-12-18 Tokós Clinic fifth round: the twelve answers, checked at their sources
+
+Built the answers Manoj gave to the twelve open clinical questions, treating each value in them as a lead and reading the
+primary guideline before it shipped. Where a newer edition existed it won: FOGSI-Gestosis-ICOG HDP 3rd edition 2026 (over
+2019), NICE NG229 updated November 2025, ACOG CPG 10 (2025, replaces PB 106), the RCOG 37a position statement (changed VTE
+points and enoxaparin bands), WHO MEC 6th edition 2025. One system per view: ACOG first with a folded Indian note; FIGO,
+NICE and ACOG CTG views kept apart; sFlt-1/PlGF read only for the assay its cut-offs belong to. Content stays
+`ai_drafted` until a named obstetrician signs off. Kill switch `smd_tokos_clinic_y`; recovery branch `recovery/pre-tokos-y`.
+
+## 2026-12-19 Drug list: the ward dose comes first, label detail under it
+
+The 81 doses came back checked (C1 to C81). A full label dose as the headline was rejected: labels are narrow, some are old
+(fixed-dose heparin) and some are unsafe as a first dose (morphine 0.1 to 0.2 mg/kg). Cancer drugs mostly keep the label dose.
+The drug list and calculator show the same lines, with the source in small print.
+Uses that are not on the label (adrenaline in arrest, levetiracetam in status) stay, marked "Guideline use, not on the label".
+
+## 2026-12-18 AnatoMotion: real 3D muscle motion, upper limb first, data bundled in the app
+
+Owner approved the real 3D biceps preview ("This is what I need. Excellent") and asked for it in the app as both a
+RadioAnatome card and its own Home module, upper limb first (arm, shoulder, forearm and hand). Built on three.js with
+BodyParts3D (CC BY 4.0) and one Z-Anatomy mesh (CC BY-SA 4.0), credits only behind the info button. The geometry pack is
+bundled in the app (about 6 MB) because stewardmd.in sends no CORS headers for static files. Supinator roots follow the
+owner: C6 mainly, with C5 and sometimes C7. Facts stay a draft until he checks a sample. Kill switch `smd_anatomotion`.
+Update (same day, owner answer 2B): the pack moved OUT of the bundle and out of git. It is served only to signed-in app
+users through the existing gated bank route (R2 `prep-bank/app/anatomotion/`), like PrepNucleus lessons and CliniX media,
+so it cannot be downloaded from the site or the public repo. Copies in the PR's earlier commits stay on GitHub.
+
+## 2026-12-19 AnatoMotion stage 2: lower limb as its own pack, same engine
+Owner (5ABC): complete the whole body, same quality, save tokens. The lower limb ships as a second server-only pack with
+its own manifest rather than one whole-body pack, so the arm still opens fast and each limb downloads only when first
+opened. One engine rebuilds its scene on a limb switch. The pipeline was split into a shared core plus one file per limb.
+Back and trunk, then head and neck, follow the same pattern.
+
+## 2026-12-19 AnatoMotion: owner checked a sample of 10 muscles
+Nine were right. Supinator now uses his text: deep branch of radial nerve (C7, C8); lateral epicondyle, radial
+collateral and annular ligaments, and supinator crest of ulna to the proximal third of the radius. This replaces the
+2026-12-18 "C6 mainly" line (that came from myotome charts; the app keeps to Moore and Gray's tables). He also asked for
+latissimus dorsi's slip from the inferior angle of the scapula (FDP already listed the interosseous membrane).
+## 2026-12-19 AnatoMotion stage 3: back and trunk as a third pack
+Same pattern as the leg: its own server-only pack and manifest, one engine. Right-side muscles over a full skeleton
+(both hip bones and rib cages), the diaphragm whole. Each vertebra and rib is its own segment so bending, turning and
+breathing move the real bones. Flat muscles get a hand-picked line of pull (ATTACH) where an attachment centroid would
+measure the wrong length. Head and neck is next (stage 4).
+
+## 2026-12-19 AnatoMotion stage 4: head and neck, with hidden markers for facial muscles
+The fourth pack completes the whole body (167 muscles). Facial muscles insert into skin, which the model does not draw,
+so each one pulls a hidden marker segment (the mouth corner, lips, chin, eyebrow, root of the nose) that slides the way
+the muscle acts; the muscle mesh stretches and shortens with it. Sphincters (orbicularis oculi and oris) and nasalis
+are shown working in place.
+
+## 2026-12-19 MaiK opens the app's tools from the doctor's words, by rules and not by a model
+Owner: "his age is 53 and creat is 1.0 weight is 63kgs tell crcl should take me to the calculator, fill it and give the
+answer". Neither MaiK Cloud, the on-device model nor EmbeddingGemma calls tools, and the tool-picking models stay removed
+(2026-11-22). `edge-router.js` decides before either engine runs, so it works the same offline, online and free.
+- All values read (`er.go`): the calculator opens by itself, filled, and its card stays in the chat with the result.
+- Sex not stated: never one number (calculators default to male). The card shows both and asks Male or Female.
+- CrCl asked without a weight: CKD-EPI 2021, and the app says that it is eGFR and not CrCl. Under 18: Schwartz.
+- A result the doctor GIVES ("crcl 25 enoxaparin dose") is a clinical question and goes to MaiK.
+- "mcqs" with no topic asks which subject or topic. Insulin opens its own calculator with the words read in; MaiK never
+  writes an insulin dose. A child's dose opens the dose calculator only when age AND weight are given.
+- Not filled: scores made of tick boxes or choices (Child-Pugh, CHA2DS2-VASc, Wells). They open for the doctor to tick.
+
+## 2026-12-20 MaiK asks before writing over a Knowledge Base page, and always streams
+Owner: "why not ask still want agent write answer ? or stream answer rather than suddenly display agents answer. make a
+hardrule streaming is always on."
+- An exact Knowledge Base match ends the turn. "Write answer" under it starts MaiK; no model runs before that tap.
+  Regenerate, Try again, Let MaiK answer and an attached photo go straight to MaiK.
+- Every answer in the chat turn is typed out where it is painted (`onDelta`, `_typeOut`), whatever the engine sent: live
+  stream, replay, offline card, lookup. About 3 s when it all lands at once. Overrides the 2026-08-24 choice to show a
+  slow answer almost at once.
+- `smd_maik_stream` and `smd_maik_native_stream` are gone. Do not add an off switch.
+- Kept: for 30 s (was 3 min) after a dead native stream, the next question uses the whole-answer call, so one question
+  is not paid for twice. It is still typed out.
+- Not covered: "Research on the web" results still appear in one piece.
+
+## 2026-12-19 AnatoMotion stage 5: drawn 3D nerves from Z-Anatomy
+Owner said yes ("a") to drawn nerve paths. BodyParts3D has no limb nerves; Z-Anatomy (already in the app's atlas) does.
+Each pack now carries its nerves, skinned over the bones like the arteries so they bend with the joints. A muscle lights
+its nerve and the trunk it branches from (pattern match on the motor nerve text, so the facts stay the one source).
+Nerves with no 3D model are not invented: those muscles keep the nerve name and root strip, with a one-line note.
+
+## 2026-12-20 AnatoMotion: Test me view and info sheet
+- Test me adds the `testing` class to the root: the effort bars hide, and on a phone a sheet pulled up to Full drops to Half (2026-12-21, after the am12 draggable sheet replaced the fixed panel), and the model is framed again, so the 3D view is bigger to tap on. On wide screens the panel stays at the side.
+- The info (i) panel is now a bottom sheet like the muscle list, with Done in its header, so Done is always on screen (owner said the floating Done was cut off).
+## 2026-12-20 Fast PDF reading on the phone: the Rust reader hands over text and scan JPEGs
+Owner: "We need rust pdf reader to run fast on phone". The existing Rust reader (`backend/research/rust-pdf`,
+lopdf, MIT; WebAssembly in the app) gained `rs_pages`: each page's own text, or a scanned page's own JPEG (never
+decoded) with the turn that stands it upright. No new library. WebAssembly in the web view, not a native plugin, so
+it ships by OTA with no store build.
+- ICU report import: a page with a text layer goes straight to the on-device parser (`SMD_AI.readTextLocal`, the
+  same `parseFieldsOnDevice` as OCR text, no vitals from flat text); a scanned page's JPEG goes to the engine chooser
+  and OCR as before, without pdf.js drawing it; anything else is drawn by pdf.js. Text pages skip the engine chooser:
+  there are no pixels to read and nothing leaves the phone. A scanner app's page (picture + invisible OCR text) is
+  still read from its picture.
+- MaiK attach: page 1's picture is the scan's own JPEG when it is one; the on-device model also gets every page's
+  text (up to 40 pages, clipped to about a third of its context). MaiK Cloud still gets page 1's picture only:
+  sending the whole report's text to the cloud is the owner's call (asked 2026-12-20).
+- ResearchMD in-phone OCR of scanned pages reads the scan's JPEG instead of drawing the page (the native background
+  job is unchanged).
+- Kill switch: `localStorage.smd_rust_pdf = "0"` sends every path back to pdf.js. pdf.js stays for page views,
+  thumbnails and every page the reader cannot hand over.
+- Not changed: MedList's PDF branch is web-only (the app's scan uses the camera), so it was left as it is.
+
+## 2026-12-21 · Owner access needs a verified email; emailed codes are capped
+
+**Decision.** Every owner-by-email check uses `verifiedEmailOf()` (never `claims.email` or a decoded token). Code
+that merges an email into claims passes only `identify().email` and marks it `email_verified`. Emailed codes are
+capped per address per day, reset routes per IP (`functions/api/auth/[[path]].js`). `/api/ai/health` gives details
+to admins only. FollowCare photo upload needs a declared length.
+
+**Why.** Firebase signs tokens for unconfirmed addresses. A per-code try limit does not limit how many codes exist.
+
+**Limit.** The caps are KV fixed windows (not atomic). An exact limit needs D1 or a Durable Object.
+
+## 2026-12-21 · Tester / reviewer login removed
+
+**Decision.** The device-only tester login is gone from the sign-in screen and `app.js`. A session it saved on a phone
+is no longer accepted and is dropped. UI test runners seed a Google-type account with `smd_sso = "0"`.
+
+**Why.** Its credentials shipped inside the app bundle (owner asked for removal).
+
+**Follow-up.** App store reviewers need a real review account before the next store submission.
+
+## 2026-12-21 · The app sends App Check on every StewardMD API call
+
+**Decision.** `app-check-init.js` wraps `fetch` and `CapacitorWebFetch` and adds `X-Firebase-AppCheck` to StewardMD API
+hosts only. Push subscriptions must be `https`.
+
+**Why.** The server gate (`requireAppCheck`) is fail-closed but most callers never sent the header. Server switch if
+attestation fails in the field: `APPCHECK_EMERGENCY_OFF=1` (auth, anonymous rejection and limits stay).
+
+## 2026-12-22 · Queue accepts a named caller where App Check cannot exist
+
+**Decision.** The queue gate passes a verified non-anonymous account or live staff session, and the routes that carry
+their own proof (`queueSelfProved`). Deck backups get a second key when `PREP_DECK_KEY_SECRET` is set (never rotate it).
+`ownerOK` also accepts an `owner` custom claim (`scripts/set-owner-claims.mjs`).
+
+**Why.** WardSynQ browsers, patients and gateways cannot attest; anonymous and credential-less calls stay refused.
+
+## 2026-12-24 · Otós (Ear, Nose and Throat) ships ON for all and free
+
+**Decision.** Otós is the fourth host on the specialty engine: Learn, Test and four labs (Hearing, Vertigo, Ear, Scope).
+ON for everyone and free at both levels while the app is in testing (owner). Content is ai_drafted with the draft mark on.
+
+**Why.** ENT had questions and lessons but nothing to practise on. The labs compute their findings from rules, so tests
+agree with each other, and need no patient photographs (no eardrum image set has a confirmed licence).
+
+**Rule.** A camera cannot mirror. The larynx is drawn front-down for the flexible scope, front-up for the mirror view.
+See [[Otós]].
+
+## 2026-12-23 · AnatoScale multi-scale 3D viewer inside RadioAnatome
+
+**Decision.** Added AnatoScale (`anatoscale-loader.js`, `anatoscale.mjs`, `anatoscale.css`, `atlas-pipeline/anatoscale_pack.mjs`, `atlas/anatoscale/`) behind `smd_anatoscale` (default ON; `?anatoscale=0` disables). Uses a separate `.atlas-as-card` catalog card, dedicated `anatoscale-v1` cache, and renders credits only on `#asInfo`. Does not alter `atlas/modules.json` or `atlas/3d/`.
+
+**Why.** Bridges whole-body anatomy (including 201 named muscles via `_MID`), regional dissections linked to RadioAnatome CT/MRI slices, and 16 molecular drug targets and organelles in a single lazy-loaded viewer without increasing boot payload or touching existing 3D assets.
+
+## 2026-12-24 · AnatoMotion viewer: one dark or light mode for the whole screen
+
+**Decision.** The viewer's sun / moon button now drives the sheet, buttons and labels as well as the 3D stage (before, the
+sheet kept the app's theme). Nearby muscles are drawn much more solid and open over the chosen muscle. After 2 s idle only
+the boxes behind the labels melt away; the words stay readable.
+
+**Why.** Owner, with two phone pictures: muscles not clearly visible, buttons not right for dark or light, "not too dark or
+not too light keeping same premiumness".
