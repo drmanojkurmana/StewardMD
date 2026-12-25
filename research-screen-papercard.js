@@ -725,7 +725,7 @@
         if (note) note.remove();
 
         fetchPdfBinary(pid, card.doi, card.title).then(function (res) {
-          saveBlob(res.blob, res.filename || slugFilename(card.title, card.doi));
+          saveBlob(res.blob, res.filename || slugFilename(card.title, card.doi), card.title);
           pdfBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>' + (res.source === "cache" ? "Opened from cache" : "PDF ready") + '</span>';
           var n = cardEl.querySelector('[data-rmd="card-pdf-note"]');
           if (!n) {
@@ -1266,12 +1266,17 @@
       tokenP = (u && u.getIdToken) ? u.getIdToken() : Promise.resolve(null);
     } catch (e) { tokenP = Promise.resolve(null); }
     return Promise.resolve(tokenP).then(function (token) {
-      var headers = { "Accept": "application/pdf" };
+      /* Content-Type is load-bearing on the phone: CapacitorHttp's iOS bridge only sets an HTTP body
+       * when the request carries a Content-Type, so without it the server sees an empty body and
+       * answers 400 invalid_body ("Invalid PDF payload"). */
+      var headers = { "Accept": "application/pdf", "Content-Type": "application/json" };
       if (token) headers["Authorization"] = "Bearer " + token;
       return G.fetch("/api/research/v1/projects/" + encodeURIComponent(pid) + "/papers/fetch-pdf", {
         method: "POST",
         headers: headers,
-        body: JSON.stringify({ doi: String(doi || "").trim(), title: String(title || "").slice(0, 300) })
+        body: JSON.stringify({ doi: String(doi || "").trim(), title: String(title || "").slice(0, 300) }),
+        responseType: "arraybuffer",
+        readTimeout: 120000
       });
     }).then(function (res) {
       var ct = res.headers.get("content-type") || "";
@@ -1299,7 +1304,12 @@
     });
   }
 
-  function saveBlob(blob, filename) {
+  function saveBlob(blob, filename, title) {
+    /* Native: SMD.p2.saveFile writes to the app cache and opens the share sheet (an anchor download
+     * is a no-op inside the Capacitor WebView). Web: SMD.p2.saveFile does the anchor itself. */
+    if (SMD.p2 && typeof SMD.p2.saveFile === "function") {
+      return SMD.p2.saveFile(filename || "paper.pdf", blob, title || filename || "paper");
+    }
     try {
       if (G.URL && G.URL.createObjectURL) {
         var url = G.URL.createObjectURL(blob);

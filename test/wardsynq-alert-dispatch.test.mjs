@@ -9,9 +9,11 @@ import "./helpers/trust-cf-access-header.mjs"; // test identity = the Cf-Access 
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  H, ENV, KV, sent, docs, seedHospital, as, pushAs, admittedPatient, registerDevice, releasePotassium, loopOf, tickAll, idFor, OFFDUTY,
+  H, ENV, KV, sent, docs, seedHospital as seedHospitalRaw, as, pushAs, admittedPatient, registerDevice, releasePotassium, loopOf, tickAll, idFor, OFFDUTY,
   ORG, DOCTOR, NURSE, SUPERVISOR, LAB, ADMIN, PATIENT_NAME, WARD, BED,
 } from "./_wardsynq-alert-harness.mjs";
+const { resetRateMemory } = await import("../functions/_wardsynq/rate-limit.js");
+const seedHospital = (...a) => { resetRateMemory(); return seedHospitalRaw(...a); };
 // Loaded after the harness has registered its module mocks: a static import would link the real Firestore first.
 const { runTick } = await import("../functions/_wardsynq/ops-tick.js");
 const { notifyDepsFor } = await import("../functions/_wardsynq/alert-deps.js");

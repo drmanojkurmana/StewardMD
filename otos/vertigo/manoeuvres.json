@@ -1,0 +1,1075 @@
+{
+  "v": 1,
+  "manoeuvres": [
+    {
+      "id": "dixhallpike",
+      "title": {
+        "en": "Dix-Hallpike test",
+        "hi": "डिक्स-हॉलपाइक परीक्षण (Dix-Hallpike test)"
+      },
+      "for": "pc-canal, pc-cupula, ac-canal (diagnostic)",
+      "steps": {
+        "R": [
+          {
+            "yaw": 45,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit the patient upright so the head clears the couch edge when lying flat. Turn the head 45 degrees to the patient's right.",
+              "hi": "मरीज को सीधा बैठाएं ताकि लेटने पर सिर काउच के किनारे से बाहर रहे। सिर को मरीज की दाईं ओर 45 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Check there is no spontaneous nystagmus in primary gaze before moving.",
+              "hi": "हिलाने से पहले सीधी नजर में स्वतः निस्टैगमस (spontaneous nystagmus) न होने की जांच करें।"
+            }
+          },
+          {
+            "yaw": 45,
+            "pitch": 20,
+            "body": "supine",
+            "holdSec": 60,
+            "do": {
+              "en": "Lower the patient quickly to supine with the neck extended 20 degrees below horizontal and the right ear down. Support the head firmly.",
+              "hi": "गर्दन को क्षैतिज स्तर से 20 डिग्री पीछे झुकाते हुए और दायां कान नीचे रखते हुए मरीज को तेजी से पीठ के बल लिटाएं। सिर को मजबूती से सहारा दें।"
+            },
+            "watch": {
+              "en": "Watch for upbeating torsional nystagmus with the upper pole beating towards the patient's right ear after a brief latency (1 to 20 s), fading within 60 s.",
+              "hi": "थोड़ी देरी (1 से 20 सेकंड) के बाद ऊपर की ओर धड़कते और ऊपरी ध्रुव के दाएं कान की ओर घूमते निस्टैगमस (nystagmus) को देखें, जो 60 सेकंड में शांत हो जाता है।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Bring the patient slowly back to sitting upright and support the shoulders.",
+              "hi": "कंधों को सहारा देते हुए मरीज को धीरे से वापस सीधा बैठाएं।"
+            },
+            "watch": {
+              "en": "Watch for transient reversal nystagmus beating downwards with torsion towards the patient's left ear.",
+              "hi": "थोड़े समय के लिए उल्टी दिशा में (नीचे और बाएं कान की ओर घूमते) निस्टैगमस को देखें।"
+            }
+          }
+        ],
+        "L": [
+          {
+            "yaw": -45,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit the patient upright so the head clears the couch edge when lying flat. Turn the head 45 degrees to the patient's left.",
+              "hi": "मरीज को सीधा बैठाएं ताकि लेटने पर सिर काउच के किनारे से बाहर रहे। सिर को मरीज की बाईं ओर 45 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Check there is no spontaneous nystagmus in primary gaze before moving.",
+              "hi": "हिलाने से पहले सीधी नजर में स्वतः निस्टैगमस (spontaneous nystagmus) न होने की जांच करें।"
+            }
+          },
+          {
+            "yaw": -45,
+            "pitch": 20,
+            "body": "supine",
+            "holdSec": 60,
+            "do": {
+              "en": "Lower the patient quickly to supine with the neck extended 20 degrees below horizontal and the left ear down. Support the head firmly.",
+              "hi": "गर्दन को क्षैतिज स्तर से 20 डिग्री पीछे झुकाते हुए और बायां कान नीचे रखते हुए मरीज को तेजी से पीठ के बल लिटाएं। सिर को मजबूती से सहारा दें।"
+            },
+            "watch": {
+              "en": "Watch for upbeating torsional nystagmus with the upper pole beating towards the patient's left ear after a brief latency (1 to 20 s), fading within 60 s.",
+              "hi": "थोड़ी देरी (1 से 20 सेकंड) के बाद ऊपर की ओर धड़कते और ऊपरी ध्रुव के बाएं कान की ओर घूमते निस्टैगमस (nystagmus) को देखें, जो 60 सेकंड में शांत हो जाता है।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Bring the patient slowly back to sitting upright and support the shoulders.",
+              "hi": "कंधों को सहारा देते हुए मरीज को धीरे से वापस सीधा बैठाएं।"
+            },
+            "watch": {
+              "en": "Watch for transient reversal nystagmus beating downwards with torsion towards the patient's right ear.",
+              "hi": "थोड़े समय के लिए उल्टी दिशा में (नीचे और दाएं कान की ओर घूमते) निस्टैगमस को देखें।"
+            }
+          }
+        ]
+      },
+      "caution": {
+        "en": "Avoid forceful neck extension in severe cervical spondylosis, cervical instability, recent neck trauma or surgery, spinal stenosis, or suspected vertebral artery dissection.",
+        "hi": "गंभीर सर्वाइकल स्पोंडिलोसिस (cervical spondylosis), गर्दन की अस्थिरता, हाल की गर्दन की चोट या सर्जरी, स्पाइनल स्टेनोसिस या वर्टीब्रल धमनी विच्छेदन (artery dissection) के संदेह में गर्दन को जोर से पीछे न झुकाएं।"
+      },
+      "sources": [
+        "AAO-HNSF Clinical Practice Guideline: BPPV (Update) 2017, https://doi.org/10.1177/0194599816689667",
+        "von Brevern et al., J Vestib Res 2015, https://doi.org/10.3233/VES-150553"
+      ]
+    },
+    {
+      "id": "roll",
+      "title": {
+        "en": "Supine roll test (Pagnini-McClure)",
+        "hi": "सुपाइन रोल परीक्षण (Supine roll test)"
+      },
+      "for": "hc-geo, hc-apo (diagnostic)",
+      "steps": {
+        "R": [
+          {
+            "yaw": 0,
+            "pitch": -30,
+            "body": "supine",
+            "holdSec": 5,
+            "do": {
+              "en": "Lay the patient supine with the head flexed 30 degrees forward on a pillow so the horizontal canals sit vertically.",
+              "hi": "मरीज को पीठ के बल लिटाएं और सिर के नीचे तकिया रखकर गर्दन को 30 डिग्री आगे मोड़ें ताकि क्षैतिज नलिकाएं (horizontal canals) सीधी खड़ी रहें।"
+            },
+            "watch": {
+              "en": "Check midline gaze for baseline nystagmus before turning the head.",
+              "hi": "सिर घुमाने से पहले बीच की स्थिति में किसी आधारभूत निस्टैगमस (baseline nystagmus) की जांच करें।"
+            }
+          },
+          {
+            "yaw": 90,
+            "pitch": -30,
+            "body": "supine",
+            "holdSec": 60,
+            "do": {
+              "en": "Turn the head briskly 90 degrees to the patient's right while keeping the neck flexed 30 degrees.",
+              "hi": "गर्दन को 30 डिग्री आगे झुकाए रखते हुए सिर को तेजी से मरीज की दाईं ओर 90 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Note whether horizontal nystagmus beats towards the ground (patientRight, geotropic) or ceiling (patientLeft, apogeotropic), its duration, and compare its intensity with the left roll.",
+              "hi": "देखें कि क्षैतिज निस्टैगमस जमीन की ओर (patientRight, geotropic) धड़कता है या छत की ओर (patientLeft, apogeotropic), अवधि नोट करें और बाईं ओर के रोल से तीव्रता की तुलना करें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": -30,
+            "body": "supine",
+            "holdSec": 30,
+            "do": {
+              "en": "Return the head gently to midline and wait until dizziness settles before testing the other side.",
+              "hi": "सिर को धीरे से बीच में लाएं और दूसरी ओर जांचने से पहले चक्कर शांत होने दें।"
+            },
+            "watch": {
+              "en": "Confirm nystagmus has subsided before proceeding.",
+              "hi": "आगे बढ़ने से पहले निस्टैगमस के शांत होने की पुष्टि करें।"
+            }
+          }
+        ],
+        "L": [
+          {
+            "yaw": 0,
+            "pitch": -30,
+            "body": "supine",
+            "holdSec": 5,
+            "do": {
+              "en": "Lay the patient supine with the head flexed 30 degrees forward on a pillow so the horizontal canals sit vertically.",
+              "hi": "मरीज को पीठ के बल लिटाएं और सिर के नीचे तकिया रखकर गर्दन को 30 डिग्री आगे मोड़ें ताकि क्षैतिज नलिकाएं (horizontal canals) सीधी खड़ी रहें।"
+            },
+            "watch": {
+              "en": "Check midline gaze for baseline nystagmus before turning the head.",
+              "hi": "सिर घुमाने से पहले बीच की स्थिति में किसी आधारभूत निस्टैगमस (baseline nystagmus) की जांच करें।"
+            }
+          },
+          {
+            "yaw": -90,
+            "pitch": -30,
+            "body": "supine",
+            "holdSec": 60,
+            "do": {
+              "en": "Turn the head briskly 90 degrees to the patient's left while keeping the neck flexed 30 degrees.",
+              "hi": "गर्दन को 30 डिग्री आगे झुकाए रखते हुए सिर को तेजी से मरीज की बाईं ओर 90 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Note whether horizontal nystagmus beats towards the ground (patientLeft, geotropic) or ceiling (patientRight, apogeotropic), its duration, and compare its intensity with the right roll.",
+              "hi": "देखें कि क्षैतिज निस्टैगमस जमीन की ओर (patientLeft, geotropic) धड़कता है या छत की ओर (patientRight, apogeotropic), अवधि नोट करें और दाईं ओर के रोल से तीव्रता की तुलना करें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": -30,
+            "body": "supine",
+            "holdSec": 30,
+            "do": {
+              "en": "Return the head gently to midline and wait until dizziness settles before testing the other side.",
+              "hi": "सिर को धीरे से बीच में लाएं और दूसरी ओर जांचने से पहले चक्कर शांत होने दें।"
+            },
+            "watch": {
+              "en": "Confirm nystagmus has subsided before proceeding.",
+              "hi": "आगे बढ़ने से पहले निस्टैगमस के शांत होने की पुष्टि करें।"
+            }
+          }
+        ]
+      },
+      "caution": {
+        "en": "Turn the head together with the trunk if cervical rotation is painful or restricted. Avoid sudden rotation in suspected arterial dissection or cervical instability.",
+        "hi": "यदि गर्दन घुमाने में दर्द या जकड़न हो तो सिर को धड़ के साथ घुमाएं। धमनी विच्छेदन (artery dissection) या गर्दन की अस्थिरता के संदेह में अचानक न घुमाएं।"
+      },
+      "sources": [
+        "AAO-HNSF Clinical Practice Guideline: BPPV (Update) 2017, https://doi.org/10.1177/0194599816689667",
+        "von Brevern et al., J Vestib Res 2015, https://doi.org/10.3233/VES-150553"
+      ]
+    },
+    {
+      "id": "epley",
+      "title": {
+        "en": "Epley manoeuvre",
+        "hi": "एप्ली प्रक्रिया (Epley manoeuvre)"
+      },
+      "for": "pc-canal",
+      "steps": {
+        "R": [
+          {
+            "yaw": 45,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit the patient upright on the couch and turn the head 45 degrees to the patient's right.",
+              "hi": "मरीज को काउच पर सीधा बैठाएं और सिर को मरीज की दाईं ओर 45 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Warn the patient that brief spinning may occur in the next step and to keep eyes open.",
+              "hi": "मरीज को बताएं कि अगले चरण में थोड़ी देर चक्कर आ सकता है और आंखें खुली रखें।"
+            }
+          },
+          {
+            "yaw": 45,
+            "pitch": 25,
+            "body": "supine",
+            "holdSec": 45,
+            "do": {
+              "en": "Lower the patient quickly into the right Dix-Hallpike position with the neck extended 25 degrees. Hold for 30 to 60 s until vertigo and nystagmus stop.",
+              "hi": "गर्दन को 25 डिग्री पीछे झुकाकर मरीज को तेजी से दाईं डिक्स-हॉलपाइक स्थिति (Dix-Hallpike position) में लिटाएं। चक्कर और निस्टैगमस रुकने तक 30 से 60 सेकंड रोकें।"
+            },
+            "watch": {
+              "en": "Confirm upbeating torsional nystagmus with upper pole beating towards the patient's right ear.",
+              "hi": "ऊपर की ओर धड़कते और दाएं कान की ओर घूमते निस्टैगमस की पुष्टि करें।"
+            }
+          },
+          {
+            "yaw": -45,
+            "pitch": 25,
+            "body": "supine",
+            "holdSec": 45,
+            "do": {
+              "en": "Keeping the neck extended 25 degrees, turn the head smoothly 90 degrees to the left so the left ear faces down.",
+              "hi": "गर्दन को 25 डिग्री पीछे ही रखते हुए सिर को आराम से 90 डिग्री बाईं ओर घुमाएं ताकि बायां कान नीचे आ जाए।"
+            },
+            "watch": {
+              "en": "Orthotopic nystagmus continuing in the same direction (up and towards right ear) indicates debris moving towards the utricle.",
+              "hi": "निस्टैगमस का उसी दिशा में (ऊपर और दाएं कान की ओर) जारी रहना दर्शाता है कि कण यूट्रिकल (utricle) की ओर जा रहे हैं।"
+            }
+          },
+          {
+            "yaw": -45,
+            "pitch": -15,
+            "body": "side-left",
+            "holdSec": 45,
+            "do": {
+              "en": "Roll the body onto the left side and rotate the head further so the nose points 45 degrees downwards towards the floor with the chin slightly tucked.",
+              "hi": "शरीर को बाईं करवट लिटाएं और सिर को और घुमाएं ताकि नाक फर्श की ओर 45 डिग्री नीचे रहे और ठुड्डी हल्की अंदर रहे।"
+            },
+            "watch": {
+              "en": "Watch for brief dizziness as otoconia drop out of the common crus into the utricle.",
+              "hi": "कणों के यूट्रिकल में गिरते समय हल्के चक्कर पर नजर रखें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": -10,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Swing the legs over the left edge of the couch and sit the patient upright keeping the chin slightly tucked.",
+              "hi": "ठुड्डी हल्की अंदर रखते हुए पैरों को काउच के बाएं किनारे से नीचे लाकर मरीज को सीधा बैठाएं।"
+            },
+            "watch": {
+              "en": "Guard against sudden imbalance or falls. Do not prescribe upright sleeping or neck collars afterwards.",
+              "hi": "अचानक असंतुलन या गिरने से बचाएं। इसके बाद सीधा सोने या कॉलर पहनने की सलाह न दें।"
+            }
+          }
+        ],
+        "L": [
+          {
+            "yaw": -45,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit the patient upright on the couch and turn the head 45 degrees to the patient's left.",
+              "hi": "मरीज को काउच पर सीधा बैठाएं और सिर को मरीज की बाईं ओर 45 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Warn the patient that brief spinning may occur in the next step and to keep eyes open.",
+              "hi": "मरीज को बताएं कि अगले चरण में थोड़ी देर चक्कर आ सकता है और आंखें खुली रखें।"
+            }
+          },
+          {
+            "yaw": -45,
+            "pitch": 25,
+            "body": "supine",
+            "holdSec": 45,
+            "do": {
+              "en": "Lower the patient quickly into the left Dix-Hallpike position with the neck extended 25 degrees. Hold for 30 to 60 s until vertigo and nystagmus stop.",
+              "hi": "गर्दन को 25 डिग्री पीछे झुकाकर मरीज को तेजी से बाईं डिक्स-हॉलपाइक स्थिति (Dix-Hallpike position) में लिटाएं। चक्कर और निस्टैगमस रुकने तक 30 से 60 सेकंड रोकें।"
+            },
+            "watch": {
+              "en": "Confirm upbeating torsional nystagmus with upper pole beating towards the patient's left ear.",
+              "hi": "ऊपर की ओर धड़कते और बाएं कान की ओर घूमते निस्टैगमस की पुष्टि करें।"
+            }
+          },
+          {
+            "yaw": 45,
+            "pitch": 25,
+            "body": "supine",
+            "holdSec": 45,
+            "do": {
+              "en": "Keeping the neck extended 25 degrees, turn the head smoothly 90 degrees to the right so the right ear faces down.",
+              "hi": "गर्दन को 25 डिग्री पीछे ही रखते हुए सिर को आराम से 90 डिग्री दाईं ओर घुमाएं ताकि दायां कान नीचे आ जाए।"
+            },
+            "watch": {
+              "en": "Orthotopic nystagmus continuing in the same direction (up and towards left ear) indicates debris moving towards the utricle.",
+              "hi": "निस्टैगमस का उसी दिशा में (ऊपर और बाएं कान की ओर) जारी रहना दर्शाता है कि कण यूट्रिकल (utricle) की ओर जा रहे हैं।"
+            }
+          },
+          {
+            "yaw": 45,
+            "pitch": -15,
+            "body": "side-right",
+            "holdSec": 45,
+            "do": {
+              "en": "Roll the body onto the right side and rotate the head further so the nose points 45 degrees downwards towards the floor with the chin slightly tucked.",
+              "hi": "शरीर को दाईं करवट लिटाएं और सिर को और घुमाएं ताकि नाक फर्श की ओर 45 डिग्री नीचे रहे और ठुड्डी हल्की अंदर रहे।"
+            },
+            "watch": {
+              "en": "Watch for brief dizziness as otoconia drop out of the common crus into the utricle.",
+              "hi": "कणों के यूट्रिकल में गिरते समय हल्के चक्कर पर नजर रखें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": -10,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Swing the legs over the right edge of the couch and sit the patient upright keeping the chin slightly tucked.",
+              "hi": "ठुड्डी हल्की अंदर रखते हुए पैरों को काउच के दाएं किनारे से नीचे लाकर मरीज को सीधा बैठाएं।"
+            },
+            "watch": {
+              "en": "Guard against sudden imbalance or falls. Do not prescribe upright sleeping or neck collars afterwards.",
+              "hi": "अचानक असंतुलन या गिरने से बचाएं। इसके बाद सीधा सोने या कॉलर पहनने की सलाह न दें।"
+            }
+          }
+        ]
+      },
+      "caution": {
+        "en": "Modify or avoid neck extension in severe cervical disease, spinal instability, recent neck injury, or suspected arterial dissection. Do not impose post-manoeuvre postural restrictions.",
+        "hi": "गंभीर सर्वाइकल रोग, रीढ़ की अस्थिरता, हाल की गर्दन की चोट या धमनी विच्छेदन के संदेह में गर्दन को पीछे न झुकाएं। प्रक्रिया के बाद सोने या बैठने की पाबंदियां न लगाएं।"
+      },
+      "sources": [
+        "AAO-HNSF Clinical Practice Guideline: BPPV (Update) 2017, https://doi.org/10.1177/0194599816689667",
+        "StewardMD protocol: Benign paroxysmal positional vertigo (BPPV)"
+      ]
+    },
+    {
+      "id": "semont",
+      "title": {
+        "en": "Semont (liberatory) manoeuvre",
+        "hi": "सेमोंट प्रक्रिया (Semont manoeuvre)"
+      },
+      "for": "pc-canal, pc-cupula",
+      "steps": {
+        "R": [
+          {
+            "yaw": -45,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit the patient on the middle edge of the couch and turn the head 45 degrees to the left (away from the affected right ear).",
+              "hi": "मरीज को काउच के बीच के किनारे पर बैठाएं और सिर को बाईं ओर (प्रभावित दाएं कान से दूर) 45 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Explain the brisk swing before starting so the patient relaxes their shoulders.",
+              "hi": "शुरू करने से पहले तेज घुमाव के बारे में बता दें ताकि मरीज कंधे ढीले रख सके।"
+            }
+          },
+          {
+            "yaw": -45,
+            "pitch": 0,
+            "body": "side-right",
+            "holdSec": 60,
+            "do": {
+              "en": "Keeping the head angle fixed relative to the shoulders, lie the patient briskly onto the affected right side so the nose faces 45 degrees up towards the ceiling.",
+              "hi": "कंधों के सापेक्ष सिर का कोण वही रखते हुए मरीज को तेजी से प्रभावित दाईं करवट लिटाएं ताकि नाक छत की ओर 45 डिग्री ऊपर रहे।"
+            },
+            "watch": {
+              "en": "Wait at least 60 s or until upbeating torsional nystagmus stops.",
+              "hi": "कम से कम 60 सेकंड या ऊपर की ओर घूमते निस्टैगमस के रुकने तक प्रतीक्षा करें।"
+            }
+          },
+          {
+            "yaw": -45,
+            "pitch": 0,
+            "body": "side-left",
+            "holdSec": 60,
+            "do": {
+              "en": "In one rapid continuous movement through sitting, swing the patient onto the unaffected left side with the nose now facing 45 degrees down towards the floor.",
+              "hi": "बैठने की स्थिति से होते हुए एक ही तेज निरंतर गति में मरीज को स्वस्थ बाईं करवट लिटाएं ताकि नाक फर्श की ओर 45 डिग्री नीचे रहे।"
+            },
+            "watch": {
+              "en": "Same-direction nystagmus (up and towards right ear) signals effective repositioning.",
+              "hi": "उसी दिशा में (ऊपर और दाएं कान की ओर) निस्टैगमस आना सफल उपचार का संकेत है।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Return the patient slowly to sitting upright and support them until steady.",
+              "hi": "मरीज को धीरे से वापस सीधा बैठाएं और स्थिर होने तक सहारा दें।"
+            },
+            "watch": {
+              "en": "Guard against brief dizziness or falling forward.",
+              "hi": "हल्के चक्कर या आगे गिरने से बचाएं।"
+            }
+          }
+        ],
+        "L": [
+          {
+            "yaw": 45,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit the patient on the middle edge of the couch and turn the head 45 degrees to the right (away from the affected left ear).",
+              "hi": "मरीज को काउच के बीच के किनारे पर बैठाएं और सिर को दाईं ओर (प्रभावित बाएं कान से दूर) 45 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Explain the brisk swing before starting so the patient relaxes their shoulders.",
+              "hi": "शुरू करने से पहले तेज घुमाव के बारे में बता दें ताकि मरीज कंधे ढीले रख सके।"
+            }
+          },
+          {
+            "yaw": 45,
+            "pitch": 0,
+            "body": "side-left",
+            "holdSec": 60,
+            "do": {
+              "en": "Keeping the head angle fixed relative to the shoulders, lie the patient briskly onto the affected left side so the nose faces 45 degrees up towards the ceiling.",
+              "hi": "कंधों के सापेक्ष सिर का कोण वही रखते हुए मरीज को तेजी से प्रभावित बाईं करवट लिटाएं ताकि नाक छत की ओर 45 डिग्री ऊपर रहे।"
+            },
+            "watch": {
+              "en": "Wait at least 60 s or until upbeating torsional nystagmus stops.",
+              "hi": "कम से कम 60 सेकंड या ऊपर की ओर घूमते निस्टैगमस के रुकने तक प्रतीक्षा करें।"
+            }
+          },
+          {
+            "yaw": 45,
+            "pitch": 0,
+            "body": "side-right",
+            "holdSec": 60,
+            "do": {
+              "en": "In one rapid continuous movement through sitting, swing the patient onto the unaffected right side with the nose now facing 45 degrees down towards the floor.",
+              "hi": "बैठने की स्थिति से होते हुए एक ही तेज निरंतर गति में मरीज को स्वस्थ दाईं करवट लिटाएं ताकि नाक फर्श की ओर 45 डिग्री नीचे रहे।"
+            },
+            "watch": {
+              "en": "Same-direction nystagmus (up and towards left ear) signals effective repositioning.",
+              "hi": "उसी दिशा में (ऊपर और बाएं कान की ओर) निस्टैगमस आना सफल उपचार का संकेत है।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Return the patient slowly to sitting upright and support them until steady.",
+              "hi": "मरीज को धीरे से वापस सीधा बैठाएं और स्थिर होने तक सहारा दें।"
+            },
+            "watch": {
+              "en": "Guard against brief dizziness or falling forward.",
+              "hi": "हल्के चक्कर या आगे गिरने से बचाएं।"
+            }
+          }
+        ]
+      },
+      "caution": {
+        "en": "Requires brisk whole-body movement; use two helpers or choose the Epley manoeuvre for frail patients, severe obesity, hip or shoulder pain, or poor mobility.",
+        "hi": "इसमें पूरे शरीर की तेज गति की जरूरत होती है; कमजोर मरीजों, अधिक वजन, कूल्हे या कंधे के दर्द में दो सहायकों की मदद लें या एप्ली प्रक्रिया (Epley manoeuvre) चुनें।"
+      },
+      "sources": [
+        "AAO-HNSF Clinical Practice Guideline: BPPV (Update) 2017, https://doi.org/10.1177/0194599816689667"
+      ]
+    },
+    {
+      "id": "gufoni-geo",
+      "title": {
+        "en": "Gufoni manoeuvre (geotropic)",
+        "hi": "गुफोनी प्रक्रिया, जियोट्रोपिक (Gufoni manoeuvre, geotropic)"
+      },
+      "for": "hc-geo",
+      "steps": {
+        "R": [
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit the patient upright on the edge of the couch facing straight ahead.",
+              "hi": "मरीज को काउच के किनारे पर सीधा और सामने देखते हुए बैठाएं।"
+            },
+            "watch": {
+              "en": "Confirm the right ear is the affected side (stronger geotropic nystagmus on right supine roll).",
+              "hi": "पुष्टि करें कि दायां कान प्रभावित है (दाएं रोल पर अधिक तेज जियोट्रोपिक निस्टैगमस)।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "side-left",
+            "holdSec": 60,
+            "do": {
+              "en": "Lay the patient briskly onto the unaffected left side with the head aligned neutrally with the trunk.",
+              "hi": "सिर को धड़ की सीध में रखते हुए मरीज को तेजी से स्वस्थ बाईं करवट लिटाएं।"
+            },
+            "watch": {
+              "en": "Hold for 60 to 120 s until geotropic nystagmus settles.",
+              "hi": "जियोट्रोपिक निस्टैगमस शांत होने तक 60 से 120 सेकंड रोकें।"
+            }
+          },
+          {
+            "yaw": -45,
+            "pitch": 0,
+            "body": "side-left",
+            "holdSec": 120,
+            "do": {
+              "en": "Quickly rotate the head 45 degrees towards the patient's left so the nose points downwards towards the floor.",
+              "hi": "सिर को तेजी से मरीज की बाईं ओर 45 डिग्री घुमाएं ताकि नाक फर्श की ओर नीचे रहे।"
+            },
+            "watch": {
+              "en": "Hold for 120 s so debris enters the utricle from the long arm of the right horizontal canal.",
+              "hi": "120 सेकंड रोकें ताकि कण दाईं क्षैतिज नलिका से यूट्रिकल (utricle) में चले जाएं।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Help the patient back to sitting slowly, then straighten the head.",
+              "hi": "मरीज को धीरे से वापस बैठाएं और फिर सिर सीधा करें।"
+            },
+            "watch": {
+              "en": "Guard against transient imbalance; re-test with supine roll if symptoms remain.",
+              "hi": "हल्के असंतुलन से बचाएं; लक्षण रहने पर दोबारा सुपाइन रोल परीक्षण करें।"
+            }
+          }
+        ],
+        "L": [
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit the patient upright on the edge of the couch facing straight ahead.",
+              "hi": "मरीज को काउच के किनारे पर सीधा और सामने देखते हुए बैठाएं।"
+            },
+            "watch": {
+              "en": "Confirm the left ear is the affected side (stronger geotropic nystagmus on left supine roll).",
+              "hi": "पुष्टि करें कि बायां कान प्रभावित है (बाएं रोल पर अधिक तेज जियोट्रोपिक निस्टैगमस)।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "side-right",
+            "holdSec": 60,
+            "do": {
+              "en": "Lay the patient briskly onto the unaffected right side with the head aligned neutrally with the trunk.",
+              "hi": "सिर को धड़ की सीध में रखते हुए मरीज को तेजी से स्वस्थ दाईं करवट लिटाएं।"
+            },
+            "watch": {
+              "en": "Hold for 60 to 120 s until geotropic nystagmus settles.",
+              "hi": "जियोट्रोपिक निस्टैगमस शांत होने तक 60 से 120 सेकंड रोकें।"
+            }
+          },
+          {
+            "yaw": 45,
+            "pitch": 0,
+            "body": "side-right",
+            "holdSec": 120,
+            "do": {
+              "en": "Quickly rotate the head 45 degrees towards the patient's right so the nose points downwards towards the floor.",
+              "hi": "सिर को तेजी से मरीज की दाईं ओर 45 डिग्री घुमाएं ताकि नाक फर्श की ओर नीचे रहे।"
+            },
+            "watch": {
+              "en": "Hold for 120 s so debris enters the utricle from the long arm of the left horizontal canal.",
+              "hi": "120 सेकंड रोकें ताकि कण बाईं क्षैतिज नलिका से यूट्रिकल (utricle) में चले जाएं।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Help the patient back to sitting slowly, then straighten the head.",
+              "hi": "मरीज को धीरे से वापस बैठाएं और फिर सिर सीधा करें।"
+            },
+            "watch": {
+              "en": "Guard against transient imbalance; re-test with supine roll if symptoms remain.",
+              "hi": "हल्के असंतुलन से बचाएं; लक्षण रहने पर दोबारा सुपाइन रोल परीक्षण करें।"
+            }
+          }
+        ]
+      },
+      "caution": {
+        "en": "Confirm the affected side before lying down. Lying on the wrong side can push debris towards the ampulla instead of out of the canal.",
+        "hi": "लेटने से पहले प्रभावित कान की पुष्टि करें। गलत करवट लेटने से कण बाहर निकलने के बजाय एम्पुला (ampulla) की ओर जा सकते हैं।"
+      },
+      "sources": [
+        "AAO-HNSF Clinical Practice Guideline: BPPV (Update) 2017, https://doi.org/10.1177/0194599816689667",
+        "Kim et al., Neurology 2012, https://pubmed.ncbi.nlm.nih.gov/22592363/"
+      ]
+    },
+    {
+      "id": "gufoni-apo",
+      "title": {
+        "en": "Gufoni manoeuvre (apogeotropic, nose-up)",
+        "hi": "गुफोनी प्रक्रिया, एपोजियोट्रोपिक (Gufoni manoeuvre, apogeotropic)"
+      },
+      "for": "hc-apo",
+      "steps": {
+        "R": [
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit the patient upright on the edge of the couch facing straight ahead.",
+              "hi": "मरीज को काउच के किनारे पर सीधा और सामने देखते हुए बैठाएं।"
+            },
+            "watch": {
+              "en": "Confirm the right ear is the affected side (weaker apogeotropic nystagmus on right supine roll).",
+              "hi": "पुष्टि करें कि दायां कान प्रभावित है (दाएं रोल पर हल्का एपोजियोट्रोपिक निस्टैगमस)।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "side-right",
+            "holdSec": 60,
+            "do": {
+              "en": "Lay the patient briskly onto the affected right side with the head neutral.",
+              "hi": "सिर सीधा रखते हुए मरीज को तेजी से प्रभावित दाईं करवट लिटाएं।"
+            },
+            "watch": {
+              "en": "Hold for 60 to 120 s until persistent nystagmus subsides.",
+              "hi": "लगातार रहने वाला निस्टैगमस कम होने तक 60 से 120 सेकंड रोकें।"
+            }
+          },
+          {
+            "yaw": -45,
+            "pitch": 0,
+            "body": "side-right",
+            "holdSec": 120,
+            "do": {
+              "en": "Quickly rotate the head 45 degrees towards the patient's left so the nose points upwards towards the ceiling.",
+              "hi": "सिर को तेजी से मरीज की बाईं ओर 45 डिग्री घुमाएं ताकि नाक छत की ओर ऊपर रहे।"
+            },
+            "watch": {
+              "en": "Hold for 120 s to detach debris from the cupula or move it into the posterior arm.",
+              "hi": "कुपुला (cupula) से कण हटाने या पिछली भुजा में भेजने के लिए 120 सेकंड रोकें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Help the patient back to sitting upright slowly.",
+              "hi": "मरीज को धीरे से वापस सीधा बैठाएं।"
+            },
+            "watch": {
+              "en": "Repeat the supine roll test: if converted to geotropic nystagmus, follow with the geotropic Gufoni or barbecue roll.",
+              "hi": "सुपाइन रोल परीक्षण दोहराएं: यदि निस्टैगमस जियोट्रोपिक में बदल जाए तो जियोट्रोपिक गुफोनी या बारबेक्यू रोल करें।"
+            }
+          }
+        ],
+        "L": [
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit the patient upright on the edge of the couch facing straight ahead.",
+              "hi": "मरीज को काउच के किनारे पर सीधा और सामने देखते हुए बैठाएं।"
+            },
+            "watch": {
+              "en": "Confirm the left ear is the affected side (weaker apogeotropic nystagmus on left supine roll).",
+              "hi": "पुष्टि करें कि बायां कान प्रभावित है (बाएं रोल पर हल्का एपोजियोट्रोपिक निस्टैगमस)।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "side-left",
+            "holdSec": 60,
+            "do": {
+              "en": "Lay the patient briskly onto the affected left side with the head neutral.",
+              "hi": "सिर सीधा रखते हुए मरीज को तेजी से प्रभावित बाईं करवट लिटाएं।"
+            },
+            "watch": {
+              "en": "Hold for 60 to 120 s until persistent nystagmus subsides.",
+              "hi": "लगातार रहने वाला निस्टैगमस कम होने तक 60 से 120 सेकंड रोकें।"
+            }
+          },
+          {
+            "yaw": 45,
+            "pitch": 0,
+            "body": "side-left",
+            "holdSec": 120,
+            "do": {
+              "en": "Quickly rotate the head 45 degrees towards the patient's right so the nose points upwards towards the ceiling.",
+              "hi": "सिर को तेजी से मरीज की दाईं ओर 45 डिग्री घुमाएं ताकि नाक छत की ओर ऊपर रहे।"
+            },
+            "watch": {
+              "en": "Hold for 120 s to detach debris from the cupula or move it into the posterior arm.",
+              "hi": "कुपुला (cupula) से कण हटाने या पिछली भुजा में भेजने के लिए 120 सेकंड रोकें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Help the patient back to sitting upright slowly.",
+              "hi": "मरीज को धीरे से वापस सीधा बैठाएं।"
+            },
+            "watch": {
+              "en": "Repeat the supine roll test: if converted to geotropic nystagmus, follow with the geotropic Gufoni or barbecue roll.",
+              "hi": "सुपाइन रोल परीक्षण दोहराएं: यदि निस्टैगमस जियोट्रोपिक में बदल जाए तो जियोट्रोपिक गुफोनी या बारबेक्यू रोल करें।"
+            }
+          }
+        ]
+      },
+      "caution": {
+        "en": "In apogeotropic horizontal canal BPPV the affected ear is the side with the WEAKER nystagmus. Re-check if central positional nystagmus is possible before repeating manoeuvres.",
+        "hi": "एपोजियोट्रोपिक क्षैतिज नलिका बीपीपीवी (BPPV) में प्रभावित कान वह होता है जिधर निस्टैगमस हल्का हो। प्रक्रिया दोहराने से पहले केंद्रीय स्थितिज निस्टैगमस (central positional nystagmus) की संभावना जांच लें।"
+      },
+      "sources": [
+        "AAO-HNSF Clinical Practice Guideline: BPPV (Update) 2017, https://doi.org/10.1177/0194599816689667",
+        "Kim et al., Neurology 2012, https://pubmed.ncbi.nlm.nih.gov/22592363/"
+      ]
+    },
+    {
+      "id": "bbq",
+      "title": {
+        "en": "Barbecue (Lempert) roll manoeuvre",
+        "hi": "बारबेक्यू (लेम्पर्ट) रोल प्रक्रिया (Barbecue roll manoeuvre)"
+      },
+      "for": "hc-geo",
+      "steps": {
+        "R": [
+          {
+            "yaw": 90,
+            "pitch": 0,
+            "body": "supine",
+            "holdSec": 45,
+            "do": {
+              "en": "Lay the patient supine and turn the head 90 degrees to the affected right side.",
+              "hi": "मरीज को पीठ के बल लिटाएं और सिर को प्रभावित दाईं ओर 90 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Hold 30 to 60 s until geotropic nystagmus subsides.",
+              "hi": "जियोट्रोपिक निस्टैगमस शांत होने तक 30 से 60 सेकंड रोकें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "supine",
+            "holdSec": 45,
+            "do": {
+              "en": "Turn the head 90 degrees left to supine midline facing the ceiling.",
+              "hi": "सिर को 90 डिग्री बाईं ओर घुमाकर छत की तरफ सीधा करें।"
+            },
+            "watch": {
+              "en": "Wait until nystagmus stops before the next rotation.",
+              "hi": "अगले घुमाव से पहले निस्टैगमस रुकने का इंतजार करें।"
+            }
+          },
+          {
+            "yaw": -90,
+            "pitch": 0,
+            "body": "supine",
+            "holdSec": 45,
+            "do": {
+              "en": "Turn the head a further 90 degrees left so the unaffected left ear faces down.",
+              "hi": "सिर को और 90 डिग्री बाईं ओर घुमाएं ताकि स्वस्थ बायां कान नीचे रहे।"
+            },
+            "watch": {
+              "en": "Observe for horizontal nystagmus away from the affected right ear as debris moves towards the utricle.",
+              "hi": "कणों के यूट्रिकल की ओर बढ़ते समय क्षैतिज निस्टैगमस पर नजर रखें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "prone",
+            "holdSec": 45,
+            "do": {
+              "en": "Roll the body onto the stomach (prone) resting the forehead on crossed hands.",
+              "hi": "मरीज को पेट के बल (prone) लिटाएं और माथे को हाथों पर टिकाएं।"
+            },
+            "watch": {
+              "en": "Hold 30 to 60 s and check the patient can breathe comfortably.",
+              "hi": "30 से 60 सेकंड रोकें और सुनिश्चित करें कि मरीज आराम से सांस ले पा रहा है।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "side-right",
+            "holdSec": 45,
+            "do": {
+              "en": "Continue turning a further 90 degrees onto the right side to complete the 360 degree roll.",
+              "hi": "360 डिग्री का चक्र पूरा करने के लिए मरीज को और 90 डिग्री दाईं करवट घुमाएं।"
+            },
+            "watch": {
+              "en": "Hold 30 to 60 s before assisting the patient upright.",
+              "hi": "मरीज को उठाने से पहले 30 से 60 सेकंड रोकें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Assist the patient slowly up to sitting with the head level.",
+              "hi": "सिर सीधा रखते हुए मरीज को धीरे से बैठने में मदद करें।"
+            },
+            "watch": {
+              "en": "Guard against brief imbalance on sitting.",
+              "hi": "बैठने पर हल्के असंतुलन से बचाएं।"
+            }
+          }
+        ],
+        "L": [
+          {
+            "yaw": -90,
+            "pitch": 0,
+            "body": "supine",
+            "holdSec": 45,
+            "do": {
+              "en": "Lay the patient supine and turn the head 90 degrees to the affected left side.",
+              "hi": "मरीज को पीठ के बल लिटाएं और सिर को प्रभावित बाईं ओर 90 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Hold 30 to 60 s until geotropic nystagmus subsides.",
+              "hi": "जियोट्रोपिक निस्टैगमस शांत होने तक 30 से 60 सेकंड रोकें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "supine",
+            "holdSec": 45,
+            "do": {
+              "en": "Turn the head 90 degrees right to supine midline facing the ceiling.",
+              "hi": "सिर को 90 डिग्री दाईं ओर घुमाकर छत की तरफ सीधा करें।"
+            },
+            "watch": {
+              "en": "Wait until nystagmus stops before the next rotation.",
+              "hi": "अगले घुमाव से पहले निस्टैगमस रुकने का इंतजार करें।"
+            }
+          },
+          {
+            "yaw": 90,
+            "pitch": 0,
+            "body": "supine",
+            "holdSec": 45,
+            "do": {
+              "en": "Turn the head a further 90 degrees right so the unaffected right ear faces down.",
+              "hi": "सिर को और 90 डिग्री दाईं ओर घुमाएं ताकि स्वस्थ दायां कान नीचे रहे।"
+            },
+            "watch": {
+              "en": "Observe for horizontal nystagmus away from the affected left ear as debris moves towards the utricle.",
+              "hi": "कणों के यूट्रिकल की ओर बढ़ते समय क्षैतिज निस्टैगमस पर नजर रखें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "prone",
+            "holdSec": 45,
+            "do": {
+              "en": "Roll the body onto the stomach (prone) resting the forehead on crossed hands.",
+              "hi": "मरीज को पेट के बल (prone) लिटाएं और माथे को हाथों पर टिकाएं।"
+            },
+            "watch": {
+              "en": "Hold 30 to 60 s and check the patient can breathe comfortably.",
+              "hi": "30 से 60 सेकंड रोकें और सुनिश्चित करें कि मरीज आराम से सांस ले पा रहा है।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "side-left",
+            "holdSec": 45,
+            "do": {
+              "en": "Continue turning a further 90 degrees onto the left side to complete the 360 degree roll.",
+              "hi": "360 डिग्री का चक्र पूरा करने के लिए मरीज को और 90 डिग्री बाईं करवट घुमाएं।"
+            },
+            "watch": {
+              "en": "Hold 30 to 60 s before assisting the patient upright.",
+              "hi": "मरीज को उठाने से पहले 30 से 60 सेकंड रोकें।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "body": "sitting",
+            "holdSec": 30,
+            "do": {
+              "en": "Assist the patient slowly up to sitting with the head level.",
+              "hi": "सिर सीधा रखते हुए मरीज को धीरे से बैठने में मदद करें।"
+            },
+            "watch": {
+              "en": "Guard against brief imbalance on sitting.",
+              "hi": "बैठने पर हल्के असंतुलन से बचाएं।"
+            }
+          }
+        ]
+      },
+      "caution": {
+        "en": "Difficult for patients with restricted neck movement, obesity, or severe back pain; prefer the geotropic Gufoni manoeuvre when rolling prone is impractical.",
+        "hi": "गर्दन की जकड़न, अधिक वजन या कमर दर्द वाले मरीजों के लिए यह कठिन हो सकता है; यदि पेट के बल लेटना संभव न हो तो जियोट्रोपिक गुफोनी प्रक्रिया चुनें।"
+      },
+      "sources": [
+        "AAO-HNSF Clinical Practice Guideline: BPPV (Update) 2017, https://doi.org/10.1177/0194599816689667"
+      ]
+    },
+    {
+      "id": "impulse",
+      "title": {
+        "en": "Head impulse test (HIT)",
+        "hi": "हेड इम्पल्स परीक्षण (Head impulse test)"
+      },
+      "for": "neuritis, central-pica, central-aica, bilateral vestibulopathy (HINTS component)",
+      "steps": {
+        "R": [
+          {
+            "yaw": 0,
+            "pitch": -30,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit facing the patient with the head flexed 30 degrees forward. Hold both sides of the head firmly and ask them to fixate on your nose.",
+              "hi": "मरीज के सामने बैठें और सिर को 30 डिग्री आगे झुकाएं। सिर के दोनों ओर मजबूती से पकड़ें और अपनी नाक पर नजर टिकाने को कहें।"
+            },
+            "watch": {
+              "en": "Confirm relaxed neck muscles and steady fixation before the thrust.",
+              "hi": "झटके से पहले सुनिश्चित करें कि गर्दन की मांसपेशियां ढीली हैं और नजर स्थिर है।"
+            }
+          },
+          {
+            "yaw": 15,
+            "pitch": -30,
+            "body": "sitting",
+            "holdSec": 2,
+            "do": {
+              "en": "Deliver a small (10 to 20 degree), rapid, high-acceleration, unpredictable turn of the head to the patient's right.",
+              "hi": "मरीज के सिर को अचानक, तेजी से और अप्रत्याशित रूप से मरीज की दाईं ओर 10 से 20 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Eyes locked on target = normal (red flag for central stroke in continuous AVS). Eyes drift off and snap back (corrective saccade) = right peripheral VOR deficit.",
+              "hi": "आंखें लक्ष्य पर टिकी रहें तो सामान्य (लगातार चक्कर में स्ट्रोक का संकेत)। आंखें भटककर वापस झटके से आएं (corrective saccade) तो दाएं पेरिफेरल वीओआर (VOR) की कमी।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": -30,
+            "body": "sitting",
+            "holdSec": 2,
+            "do": {
+              "en": "Return the head gently to centre and pause briefly before unpredictable repeats.",
+              "hi": "सिर को धीरे से बीच में लाएं और दोहराने से पहले हल्का विराम लें।"
+            },
+            "watch": {
+              "en": "Remember an AICA stroke can cause an ipsilateral corrective saccade; always complete gaze-evoked nystagmus, skew, and hearing tests.",
+              "hi": "याद रखें एआईसीए (AICA) स्ट्रोक में भी उसी ओर करेक्टिव सैकेड मिल सकता है; हमेशा निस्टैगमस, स्क्यू (skew) और सुनने की जांच पूरी करें।"
+            }
+          }
+        ],
+        "L": [
+          {
+            "yaw": 0,
+            "pitch": -30,
+            "body": "sitting",
+            "holdSec": 5,
+            "do": {
+              "en": "Sit facing the patient with the head flexed 30 degrees forward. Hold both sides of the head firmly and ask them to fixate on your nose.",
+              "hi": "मरीज के सामने बैठें और सिर को 30 डिग्री आगे झुकाएं। सिर के दोनों ओर मजबूती से पकड़ें और अपनी नाक पर नजर टिकाने को कहें।"
+            },
+            "watch": {
+              "en": "Confirm relaxed neck muscles and steady fixation before the thrust.",
+              "hi": "झटके से पहले सुनिश्चित करें कि गर्दन की मांसपेशियां ढीली हैं और नजर स्थिर है।"
+            }
+          },
+          {
+            "yaw": -15,
+            "pitch": -30,
+            "body": "sitting",
+            "holdSec": 2,
+            "do": {
+              "en": "Deliver a small (10 to 20 degree), rapid, high-acceleration, unpredictable turn of the head to the patient's left.",
+              "hi": "मरीज के सिर को अचानक, तेजी से और अप्रत्याशित रूप से मरीज की बाईं ओर 10 से 20 डिग्री घुमाएं।"
+            },
+            "watch": {
+              "en": "Eyes locked on target = normal (red flag for central stroke in continuous AVS). Eyes drift off and snap back (corrective saccade) = left peripheral VOR deficit.",
+              "hi": "आंखें लक्ष्य पर टिकी रहें तो सामान्य (लगातार चक्कर में स्ट्रोक का संकेत)। आंखें भटककर वापस झटके से आएं (corrective saccade) तो बाएं पेरिफेरल वीओआर (VOR) की कमी।"
+            }
+          },
+          {
+            "yaw": 0,
+            "pitch": -30,
+            "body": "sitting",
+            "holdSec": 2,
+            "do": {
+              "en": "Return the head gently to centre and pause briefly before unpredictable repeats.",
+              "hi": "सिर को धीरे से बीच में लाएं और दोहराने से पहले हल्का विराम लें।"
+            },
+            "watch": {
+              "en": "Remember an AICA stroke can cause an ipsilateral corrective saccade; always complete gaze-evoked nystagmus, skew, and hearing tests.",
+              "hi": "याद रखें एआईसीए (AICA) स्ट्रोक में भी उसी ओर करेक्टिव सैकेड मिल सकता है; हमेशा निस्टैगमस, स्क्यू (skew) और सुनने की जांच पूरी करें।"
+            }
+          }
+        ]
+      },
+      "caution": {
+        "en": "Only interpret as part of HINTS in acute continuous vertigo with spontaneous nystagmus. Avoid rapid head thrusts in severe cervical spine disease, neck injury, or suspected arterial dissection.",
+        "hi": "इसे केवल स्वतः निस्टैगमस के साथ लगातार तीव्र चक्कर (AVS) में हिंट्स (HINTS) के हिस्से के रूप में परखें। गंभीर गर्दन रोग, चोट या धमनी विच्छेदन के संदेह में तेज झटके न दें।"
+      },
+      "sources": [
+        "Kattah et al., Stroke 2009, https://pubmed.ncbi.nlm.nih.gov/19762709/",
+        "Edlow et al., GRACE-3, Acad Emerg Med 2023, https://doi.org/10.1111/acem.14728"
+      ]
+    }
+  ]
+}

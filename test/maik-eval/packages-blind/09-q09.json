@@ -1,0 +1,537 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "SEVERE_CAP",
+    "name": "Severe Community Acquired Pneumonia",
+    "class": "infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Neither the Pneumonia Severity Index (PSI) nor CURB-65 accurately determines the need for ICU admission; they predict mortality/site of care but not ICU need (p.1026).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Patients with septic shock requiring vasopressors or acute respiratory failure requiring intubation and mechanical ventilation meet a major criterion and should be admitted directly to an ICU (p.1026).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Presence of three or more of the nine minor severe-CAP criteria warrants admission to an ICU or high-level monitoring unit (p.1026).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Late or delayed ICU admission is associated with increased mortality; less-ill patients placed on a general ward who then deteriorate fare worse than equally ill patients monitored in the ICU from the outset (p.1026).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "In ICU-admitted CAP specifically, treatment directed at an identified pathogen may be superior to empirical therapy, so etiologic workup carries more weight in severe disease (p.1025).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "The microbial spectrum of severe (ICU) CAP differs from milder CAP: Legionella tends to cause more serious disease, and S. aureus and gram-negative bacilli become more prominent (p.1024).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Prior respiratory-tract isolation of MRSA or P. aeruginosa within the past year is a stronger (more robust) risk factor for these pathogens than recent hospitalization plus parenteral antibiotic exposure (p.1028).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Procalcitonin (PCT) is insufficiently accurate to diagnose bacterial CAP and must NOT be used as a basis for withholding initial antibiotics; CRP is even less sensitive than PCT (p.1026).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CT chest (for suspected loculated effusion, cavitary disease, or postobstructive pneumonia from tumor/foreign body)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Deep-suction aspirate or bronchoalveolar lavage in intubated ICU patients (high culture yield when sent promptly)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Multiplex respiratory PCR / nasopharyngeal swab PCR (influenza, coronaviruses; also Legionella, M. pneumoniae, C. pneumoniae, mycobacteria)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "MRSA rapid nasal PCR (to guide adding/de-escalating MRSA coverage)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Diagnostic pleural fluid sampling (parapneumonic effusion: drainage indicated if pH <7.2, glucose <2.2 mmol/L, LDH >1000 U/L, or organisms seen/cultured)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Stains/cultures for M. tuberculosis and fungi in selected cases",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Bronchoscopy in delayed responders or worsening disease",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1023-1029"
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (empiric) for Severe Community Acquired Pneumonia: ceftriaxone: 2 g IV once daily for 7-10 days (step down to oral when stable) — Ceftriaxone provides reliable coverage for S. pneumoniae and H. influenzae, the core typical pathogens, with good CNS and tissue penetration appropriate for severe disease.; azithromycin: 500 mg IV/Oral once daily for 5 days (can switch to oral) — Added for atypical and Legionella coverage, which is essential in severe CAP given the disproportionate contribution of Legionella to severe and fatal presentations.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Severe Community Acquired Pneumonia: levofloxacin: 750 mg IV/Oral once daily for 7-10 days",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Severe Community Acquired Pneumonia: piperacillin-tazobactam + azithromycin: 4.5 g IV q6h + Azithromycin as above IV every 6 hours for 7-10 days",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "Stewardship principles for Severe Community Acquired Pneumonia: Antipseudomonal and MRSA coverage are not added by default: reserved for specific risk factors (structural lung disease, prior MRSA colonization, post-influenza necrotizing pneumonia). De-escalate from broad combination once an organism and susceptibility are identified. Reassess for early oral switch once clinically stable (afebrile, hemodynamically stable, tolerating oral intake).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "De-escalation for Severe Community Acquired Pneumonia: Narrow to pathogen-directed therapy once culture/antigen results return: e.g., positive pneumococcal urinary antigen with clinical improvement allows discontinuation of azithromycin and continuation of a beta-lactam alone.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD Drug Index / protocol",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "SEVERE_CAP#management.treatment#1",
+    "diseaseId": "SEVERE_CAP",
+    "section": "management.treatment",
+    "text": "Treatment (empiric) for Severe Community Acquired Pneumonia: ceftriaxone: 2 g IV once daily for 7-10 days (step down to oral when stable) — Ceftriaxone provides reliable coverage for S. pneumoniae and H. influenzae, the core typical pathogens, with good CNS and tissue penetration appropriate for severe disease.; azithromycin: 500 mg IV/Oral once daily for 5 days (can switch to oral) — Added for atypical and Legionella coverage, which is essential in severe CAP given the disproportionate contribution of Legionella to severe and fatal presentations.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 106.384
+   },
+   {
+    "chunkId": "CAP#management.treatment#1",
+    "diseaseId": "CAP",
+    "section": "management.treatment",
+    "text": "Treatment (empiric) for Community Acquired Pneumonia (non-severe): amoxicillin: 1 g Oral every 8 hours for 5 days — Amoxicillin is first-line for outpatient CAP without comorbidity: it reliably covers Streptococcus pneumoniae, the dominant pathogen, with a narrow spectrum that limits collateral damage.; azithromycin: 500 mg day 1, then 250 mg Oral once daily for 5 days total — Added when atypical features (dry cough, extrapulmonary symptoms) or comorbidities are present, to cover Mycoplasma, Chlamydophila and Legionella, which amoxicillin does not cover.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 93.414
+   },
+   {
+    "chunkId": "CAP#management.stewardship#1",
+    "diseaseId": "CAP",
+    "section": "management.stewardship",
+    "text": "Stewardship principles for Community Acquired Pneumonia (non-severe): No risk factors for Pseudomonas aeruginosa identified: antipseudomonal therapy is not indicated. No indication for respiratory fluoroquinolone as first-line: reserve for treatment failure or allergy. Avoid routine combination beta-lactam + macrolide unless atypical features or comorbidity present, to limit unnecessary macrolide exposure.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 85.289
+   },
+   {
+    "chunkId": "CAP#management.stewardship#2",
+    "diseaseId": "CAP",
+    "section": "management.stewardship",
+    "text": "De-escalation for Community Acquired Pneumonia (non-severe): If sputum or blood culture identifies a specific organism with known susceptibility, narrow to the most targeted agent (e.g., penicillin-susceptible S. pneumoniae → amoxicillin alone, discontinuing macrolide).",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 85.289
+   },
+   {
+    "chunkId": "CAP#management.treatment#2",
+    "diseaseId": "CAP",
+    "section": "management.treatment",
+    "text": "Treatment (alternative) for Community Acquired Pneumonia (non-severe): doxycycline: 100 mg Oral every 12 hours for 5-7 days",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 85.289
+   },
+   {
+    "chunkId": "CAP#management.treatment#3",
+    "diseaseId": "CAP",
+    "section": "management.treatment",
+    "text": "Treatment (alternative) for Community Acquired Pneumonia (non-severe): levofloxacin: 750 mg Oral once daily for 5 days",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 85.289
+   },
+   {
+    "chunkId": "SEVERE_CAP#management.stewardship#1",
+    "diseaseId": "SEVERE_CAP",
+    "section": "management.stewardship",
+    "text": "Stewardship principles for Severe Community Acquired Pneumonia: Antipseudomonal and MRSA coverage are not added by default: reserved for specific risk factors (structural lung disease, prior MRSA colonization, post-influenza necrotizing pneumonia). De-escalate from broad combination once an organism and susceptibility are identified. Reassess for early oral switch once clinically stable (afebrile, hemodynamically stable, tolerating oral intake).",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 85.289
+   },
+   {
+    "chunkId": "SEVERE_CAP#management.stewardship#2",
+    "diseaseId": "SEVERE_CAP",
+    "section": "management.stewardship",
+    "text": "De-escalation for Severe Community Acquired Pneumonia: Narrow to pathogen-directed therapy once culture/antigen results return: e.g., positive pneumococcal urinary antigen with clinical improvement allows discontinuation of azithromycin and continuation of a beta-lactam alone.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 80.355
+   }
+  ],
+  "treatment": {
+   "diseaseId": "SEVERE_CAP",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "empiric",
+    "source": null,
+    "regimenLabel": null,
+    "steps": null,
+    "drugRefs": [
+     "ceftriaxone",
+     "azithromycin"
+    ],
+    "dosing": [
+     {
+      "drug": "ceftriaxone",
+      "label": "Ceftriaxone",
+      "dose": "2 g",
+      "route": "IV",
+      "freq": "once daily",
+      "duration": "7-10 days (step down to oral when stable)",
+      "coverage": null,
+      "why": "Ceftriaxone provides reliable coverage for S. pneumoniae and H. influenzae, the core typical pathogens, with good CNS and tissue penetration appropriate for severe disease."
+     },
+     {
+      "drug": "azithromycin",
+      "label": "Azithromycin",
+      "dose": "500 mg",
+      "route": "IV/Oral",
+      "freq": "once daily",
+      "duration": "5 days (can switch to oral)",
+      "coverage": null,
+      "why": "Added for atypical and Legionella coverage, which is essential in severe CAP given the disproportionate contribution of Legionella to severe and fatal presentations."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "levofloxacin"
+     ],
+     "dosing": [
+      {
+       "drug": "levofloxacin",
+       "label": "Levofloxacin (monotherapy)",
+       "dose": "750 mg",
+       "route": "IV/Oral",
+       "freq": "once daily",
+       "duration": "7-10 days",
+       "coverage": "Single-agent alternative covering typical and atypical organisms including Legionella; useful in macrolide or beta-lactam intolerance.",
+       "why": null
+      }
+     ]
+    },
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "piperacillin-tazobactam + azithromycin"
+     ],
+     "dosing": [
+      {
+       "drug": "piperacillin-tazobactam + azithromycin",
+       "label": "Piperacillin-tazobactam + Azithromycin",
+       "dose": "4.5 g IV q6h + Azithromycin as above",
+       "route": "IV",
+       "freq": "every 6 hours",
+       "duration": "7-10 days",
+       "coverage": "Used when structural lung disease or risk factors raise concern for Pseudomonas.",
+       "why": null
+      }
+     ]
+    }
+   ],
+   "overlay": {
+    "hospitalId": "GIMSR",
+    "recommendation": {
+     "preferred": [
+      "Ceftriaxone + macrolide/doxycycline",
+      "ICU + Pseudomonas risk: Piperacillin–tazobactam + macrolide/doxycycline"
+     ],
+     "alternatives": [
+      "Cefepime / Imipenem + macrolide/doxycycline",
+      "Cefotaxime or piperacillin–tazobactam + macrolide"
+     ],
+     "duration": "7 days (longer if non-resolving / specific pathogens)",
+     "comments": "Carbapenems preferred over BL-BLI in septic shock. Add vancomycin/teicoplanin if CA-MRSA suspected. De-escalate on culture.",
+     "table": "Table 2.7",
+     "page": 25
+    }
+   },
+   "overlayApplied": true,
+   "conflicts": [
+    {
+     "type": "hospital_overlay",
+     "note": "Hospital overlay present — clinician-selected, does not replace national/guideline default by default."
+    }
+   ]
+  },
+  "refs": {
+   "drug": [
+    "ceftriaxone",
+    "azithromycin",
+    "levofloxacin",
+    "piperacillin-tazobactam + azithromycin"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": [
+    {
+     "coverageMatrix": {
+      "organisms": [
+       "S. pneumoniae",
+       "H. influenzae",
+       "Legionella",
+       "Atypicals",
+       "S. aureus"
+      ],
+      "drugs": [
+       "Ceftriaxone",
+       "Azithromycin",
+       "Combination"
+      ],
+      "grid": [
+       [
+        "✔",
+        "Partial",
+        "✔"
+       ],
+       [
+        "✔",
+        "Partial",
+        "✔"
+       ],
+       [
+        "✘",
+        "✔",
+        "✔"
+       ],
+       [
+        "✘",
+        "✔",
+        "✔"
+       ],
+       [
+        "Partial",
+        "✘",
+        "Partial"
+       ]
+      ],
+      "completeness": "Combination covers ~90% of severe CAP pathogens; MRSA not covered unless risk factors present.",
+      "gaps": [
+       "MRSA not covered: add vancomycin/linezolid only if post-influenza necrotizing pneumonia or risk factors are present.",
+       "Pseudomonas not covered unless structural lung disease present."
+      ]
+     },
+     "deescalation": "Narrow to pathogen-directed therapy once culture/antigen results return: e.g., positive pneumococcal urinary antigen with clinical improvement allows discontinuation of azithromycin and continuation of a beta-lactam alone.",
+     "regimens": [
+      {
+       "label": "First-line",
+       "drugs": [
+        {
+         "drug": "Ceftriaxone",
+         "dose": "2 g",
+         "route": "IV",
+         "frequency": "once daily",
+         "duration": "7-10 days (step down to oral when stable)",
+         "why": "Ceftriaxone provides reliable coverage for S. pneumoniae and H. influenzae, the core typical pathogens, with good CNS and tissue penetration appropriate for severe disease."
+        },
+        {
+         "drug": "Azithromycin",
+         "dose": "500 mg",
+         "route": "IV/Oral",
+         "frequency": "once daily",
+         "duration": "5 days (can switch to oral)",
+         "why": "Added for atypical and Legionella coverage, which is essential in severe CAP given the disproportionate contribution of Legionella to severe and fatal presentations."
+        }
+       ]
+      },
+      {
+       "label": "Alternative",
+       "drugs": [
+        {
+         "drug": "Levofloxacin (monotherapy)",
+         "dose": "750 mg",
+         "route": "IV/Oral",
+         "frequency": "once daily",
+         "duration": "7-10 days",
+         "coverage": "Single-agent alternative covering typical and atypical organisms including Legionella; useful in macrolide or beta-lactam intolerance."
+        },
+        {
+         "drug": "Piperacillin-tazobactam + Azithromycin",
+         "dose": "4.5 g IV q6h + Azithromycin as above",
+         "route": "IV",
+         "frequency": "every 6 hours",
+         "duration": "7-10 days",
+         "coverage": "Used when structural lung disease or risk factors raise concern for Pseudomonas."
+        }
+       ]
+      }
+     ],
+     "toxicityFactors": [
+      "fever",
+      "tachycardia",
+      "tachypnea",
+      "hypotension",
+      "hypoxia",
+      "alteredSensorium"
+     ],
+     "framework": [
+      "Antipseudomonal and MRSA coverage are not added by default: reserved for specific risk factors (structural lung disease, prior MRSA colonization, post-influenza necrotizing pneumonia).",
+      "De-escalate from broad combination once an organism and susceptibility are identified.",
+      "Reassess for early oral switch once clinically stable (afebrile, hemodynamically stable, tolerating oral intake)."
+     ]
+    }
+   ]
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "steroids given community acquired pneumonia",
+   "grounded": "Severe Community Acquired Pneumonia"
+  },
+  "question": "When should steroids be given in severe community-acquired pneumonia, and at what dose?",
+  "protocol": {
+   "id": "community-acquired-pneumonia",
+   "title": "Community-acquired pneumonia (adult)",
+   "summary": "Stratify by CURB-65 and IDSA/ATS criteria; outpatients get co-amoxiclav (plus a macrolide or doxycycline if comorbid), inpatients ceftriaxone plus a macrolide or doxycycline, with anti-pseudomonal or MRSA cover only for specific risks. Avoid empirical fluoroquinolones in India (TB), and stop at 5 days (outpatient) or about 7 days (inpatient) once stable.",
+   "lines": [
+    "Amoxicillin-clavulanate: 625 mg orally three times daily or 1 g twice daily; 1.2 g IV every 8 hours. ICMR preferred outpatient agent. Reduce dose if eGFR below 30 mL/min.",
+    "Cefuroxime / cefpodoxime: Cefuroxime 500 mg orally twice daily (1.5 g IV twice daily); cefpodoxime 200 mg orally twice daily. Outpatient alternatives.",
+    "Azithromycin: 500 mg orally or IV once daily. Atypical cover in combination; check QTc.",
+    "Clarithromycin: 500 mg orally twice daily. Alternative macrolide; drug interactions.",
+    "Doxycycline: 100 mg orally twice daily. Alternative to macrolide in combination; also covers scrub typhus and leptospirosis. Avoid in pregnancy.",
+    "Ceftriaxone: 2 g IV once daily (IDSA/ATS range 1 to 2 g daily). Ward and ICU backbone. Cefotaxime 2 g IV every 8 hours is an alternative.",
+    "Piperacillin-tazobactam: 4.5 g IV every 6 hours (IDSA/ATS; ICMR lists every 8 hours). Only with Pseudomonas risk. Renal adjustment.",
+    "Meropenem: 1 g IV every 8 hours. Pseudomonas or ESBL risk with septic shock. Renal adjustment.",
+    "Vancomycin / teicoplanin: Vancomycin 15 mg/kg IV every 12 hours adjusted to levels; teicoplanin 400 mg IV every 12 hours for 3 doses, then 400 mg once daily. MRSA risk only; stop if cultures negative at 48 hours.",
+    "Oseltamivir: 75 mg orally twice daily for 5 days. Influenza outbreak or positive test. 30 mg twice daily if CrCl 31 to 60 mL/min.",
+    "Acute lower respiratory symptoms (cough, dyspnoea, pleuritic pain) for under 1 week, a systemic feature (temperature above 37.7 C, rigors or severe malaise), new focal chest signs, and a new shadow on chest X-ray with no other cause (ICMR).",
+    "CURB-65, 1 point each: Confusion; Urea above 7 mmol/L (blood urea above 42 mg/dL); Respiratory rate 30/min or more; Blood pressure systolic below 90 or diastolic 60 mmHg or less; age 65 or more. Score 0 to 1: usually home; 2: hospital; 3 to 5: severe, assess for ICU (especially 4 to 5).",
+    "Severe CAP (IDSA/ATS): 1 major criterion (septic shock needing vasopressors, or respiratory failure needing mechanical ventilation) or 3 or more minor criteria.",
+    "IDSA/ATS minor criteria: respiratory rate 30/min or more, PaO2/FiO2 250 or less, multilobar infiltrates, confusion, BUN 20 mg/dL or more (urea about 43 mg/dL), WBC below 4000/microL, platelets below 100,000/microL, temperature below 36 C, hypotension needing aggressive fluids.",
+    "No comorbidity: amoxicillin-clavulanate (preferred in India because pneumococcal macrolide resistance is 25 to 30%); alternatives cefuroxime or cefpodoxime. Doxycycline or macrolide monotherapy is not recommended by ICMR.",
+    "Severe CAP (not influenza): systemic corticosteroid is suggested, ideally within 24 hours (ATS 2025); hydrocortisone 200 mg/day IV was the regimen studied. Do not give steroids for non-severe CAP.",
+    "Clinical stability: temperature 37.8 C or less, heart rate 100/min or less, respiratory rate 24/min or less, systolic BP 90 mmHg or more, SpO2 90% or more on air, normal mentation, eating.",
+    "Switch IV to oral once improving and able to swallow. Inpatient total about 7 days (ICMR); severe CAP 5 days or more (ATS 2025). Discharge when afebrile, eating and haemodynamically stable for 48 hours.",
+    "ICU or HDU for any major IDSA/ATS criterion, 3 or more minor criteria, or CURB-65 of 4 to 5.",
+    "Pleural effusion: aspirate under ultrasound; pH 7.2 or less or frank pus needs a chest drain (see pleural infection protocol)."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

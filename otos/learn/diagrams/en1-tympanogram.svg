@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="6" width="468" height="288" rx="14" fill="#0d1d23" stroke="#1f3b44" stroke-width="2"/>
+  <rect x="242" y="34" width="60" height="218" fill="#13313a" opacity="0.8"/>
+  <g stroke="#1f3b44" stroke-width="1">
+    <line x1="56" y1="62" x2="438" y2="62"/>
+    <line x1="56" y1="108" x2="438" y2="108"/>
+    <line x1="56" y1="154" x2="438" y2="154"/>
+    <line x1="56" y1="200" x2="438" y2="200"/>
+    <line x1="120" y1="34" x2="120" y2="252"/>
+    <line x1="196" y1="34" x2="196" y2="252"/>
+    <line x1="348" y1="34" x2="348" y2="252"/>
+    <line x1="424" y1="34" x2="424" y2="252"/>
+  </g>
+  <line x1="272" y1="34" x2="272" y2="252" stroke="#476c78" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="56" y1="34" x2="56" y2="252" stroke="#64838d" stroke-width="2"/>
+  <line x1="56" y1="252" x2="438" y2="252" stroke="#64838d" stroke-width="2"/>
+
+  <path d="M74 246 C190 245 244 240 258 148 C264 90 268 48 272 48 C276 48 280 90 286 148 C300 240 350 245 426 246" stroke="#38bdf8" stroke-width="3.5"/>
+  <path d="M74 246 C188 245 232 238 250 182 C259 152 266 126 272 126 C278 126 285 152 294 182 C312 238 352 245 426 246" stroke="#42cdb5" stroke-width="4"/>
+  <path d="M74 246 C186 246 226 242 248 222 C259 212 266 202 272 202 C278 202 285 212 296 222 C318 242 356 246 426 246" stroke="#f59e0b" stroke-width="3.5"/>
+  <path d="M74 246 C108 244 126 218 138 176 C145 148 150 130 156 130 C162 130 167 148 174 176 C188 232 222 244 426 246" stroke="#c084fc" stroke-width="3.5"/>
+  <path d="M74 241 C150 240 220 238 300 238 C355 238 395 239 426 240" stroke="#f87171" stroke-width="4"/>
+
+  <circle cx="272" cy="48" r="5" fill="#38bdf8"/>
+  <circle cx="272" cy="126" r="5" fill="#42cdb5"/>
+  <circle cx="272" cy="202" r="5" fill="#f59e0b"/>
+  <circle cx="156" cy="130" r="5" fill="#c084fc"/>
+  <circle cx="368" cy="238" r="5" fill="#f87171"/>
+
+  <g transform="translate(88 269)">
+    <rect x="0" y="0" width="22" height="8" rx="4" fill="#42cdb5"/>
+    <rect x="64" y="0" width="22" height="8" rx="4" fill="#f59e0b"/>
+    <rect x="128" y="0" width="22" height="8" rx="4" fill="#38bdf8"/>
+    <rect x="192" y="0" width="22" height="8" rx="4" fill="#f87171"/>
+    <rect x="256" y="0" width="22" height="8" rx="4" fill="#c084fc"/>
+  </g>
+</svg>

@@ -1,0 +1,173 @@
+{
+ "id": "ne4-weak-by-evening",
+ "unit": "ne4",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Fatigable weakness that spares pupils and jerks points to postsynaptic neuromuscular junction disease."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Weak by evening",
+  "hi": "शाम तक कमज़ोरी"
+ },
+ "idea": {
+  "en": "Strength that fades with use and returns with rest points to the neuromuscular junction, especially when pupils and jerks stay normal.",
+  "hi": "काम के साथ घटती और आराम से लौटती ताकत neuromuscular junction की गड़बड़ी बताती है, ख़ासकर जब पुतलियाँ और jerk सामान्य हों।"
+ },
+ "see": {
+  "diagram": "diagrams/ne4-weak-by-evening.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Neuromuscular junction with acetylcholine vesicles, receptors and a shrinking 3 Hz response train.",
+   "hi": "Acetylcholine vesicles, receptors और घटती 3 Hz wave वाला neuromuscular junction।"
+  },
+  "caption": {
+   "en": "Fewer working receptors shrink the safety margin, so repeated firing makes the muscle wave fade.",
+   "hi": "कम काम करने वाले receptors सुरक्षा का अंतर घटा देते हैं, इसलिए बार-बार उत्तेजना पर wave घटती है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.5,
+    "y": 0.14,
+    "label": {
+     "en": "Presynaptic terminal",
+     "hi": "Presynaptic सिरा"
+    },
+    "note": {
+     "en": "Releases acetylcholine packets when calcium enters.",
+     "hi": "Calcium अंदर आने पर acetylcholine के पैकेट छोड़ता है।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.56,
+    "label": {
+     "en": "Postsynaptic receptors",
+     "hi": "Postsynaptic receptors"
+    },
+    "note": {
+     "en": "Targeted in myasthenia gravis, cutting the safety margin.",
+     "hi": "Myasthenia gravis में इन पर हमला होता है, जिससे सुरक्षा का अंतर घट जाता है।"
+    }
+   },
+   {
+    "x": 0.67,
+    "y": 0.76,
+    "label": {
+     "en": "3 Hz decrement",
+     "hi": "3 Hz decrement"
+    },
+    "note": {
+     "en": "A drop above 10% between the 1st and 4th pulse marks failed transmission.",
+     "hi": "पहली से चौथी wave तक 10% से ज़्यादा गिरावट गड़बड़ी दिखाती है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "A healthy junction releases far more acetylcholine than needed to trigger a muscle twitch. That spare capacity is the safety margin.",
+    "hi": "सामान्य junction मांसपेशी चलाने के लिए ज़रूरत से बहुत ज़्यादा acetylcholine छोड़ता है। यही अतिरिक्त क्षमता सुरक्षा का अंतर है।"
+   },
+   {
+    "en": "In myasthenia gravis, antibodies destroy or block postsynaptic receptors. Routine sensory and motor waves stay normal because one fresh shock still fires most fibres.",
+    "hi": "Myasthenia gravis में antibodies postsynaptic receptors को कम कर देती हैं। एक अकेले झटके से ज़्यादातर fibres चल जाते हैं, इसलिए सामान्य nerve जाँच ठीक दिखती है।"
+   },
+   {
+    "en": "With repeated pulses at 3 Hz, acetylcholine drops slightly each time. Without a safety margin, some muscle fibres drop out and the wave falls by more than 10% by the fourth beat.",
+    "hi": "3 Hz पर बार-बार उत्तेजना देने से acetylcholine थोड़ा कम होता है। सुरक्षा का अंतर न होने से कुछ fibres छूट जाते हैं और चौथी wave 10% से ज़्यादा गिर जाती है।"
+   }
+  ],
+  "analogy": {
+   "en": "It is like starting a car on a weak battery: the first turn starts the engine, the fourth turn sputters.",
+   "hi": "यह कमज़ोर बैटरी से गाड़ी स्टार्ट करने जैसा है: पहली कोशिश चल जाती है, चौथी कोशिश में इंजन रुक जाता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Always check swallowing, voice, neck flexion and single breath count. These warn of impending myasthenic crisis before blood oxygen drops.",
+   "hi": "हमेशा निगलने, आवाज़, गर्दन मोड़ने और एक साँस की गिनती की जाँच करें। यह myasthenic crisis से पहले चेतावनी देती हैं।"
+  },
+  {
+   "en": "Avoid drugs that worsen neuromuscular transmission (such as fluoroquinolones, macrolides, aminoglycosides and beta-blockers) unless no safe choice exists.",
+   "hi": "जहाँ तक हो सके fluoroquinolones, macrolides, aminoglycosides और beta-blockers जैसी दवाओं से बचें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Inspect patient n-07 in Nerve Lab. Check the baseline CMAP height, then calculate the drop from pulse 1 to pulse 4.",
+   "hi": "Nerve Lab में मरीज़ n-07 देखें। Baseline CMAP की ऊँचाई पढ़ें और pulse 1 से pulse 4 की गिरावट निकालें।"
+  }
+ ],
+ "remember": {
+  "en": "Drooping lids by evening, normal pupils and jerks, >10% drop at 3 Hz: think myasthenia.",
+  "hi": "शाम को झुकती पलकें, सामान्य पुतलियाँ व jerk, 3 Hz पर 10% से अधिक गिरावट: myasthenia सोचें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Which finding is expected on routine nerve conduction study in mild myasthenia gravis?",
+    "hi": "हल्के myasthenia gravis में सामान्य nerve conduction जाँच कैसी दिखती है?"
+   },
+   "o": [
+    {
+     "en": "Absent sensory potentials",
+     "hi": "गायब sensory potentials"
+    },
+    {
+     "en": "Normal routine motor and sensory traces",
+     "hi": "सामान्य motor और sensory traces"
+    },
+    {
+     "en": "Markedly slow motor conduction speeds",
+     "hi": "बहुत धीमी motor conduction speed"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Axons and myelin are healthy in myasthenia. Trouble appears on repeated stimulation, not a single shock.",
+    "hi": "Myasthenia में axons और myelin ठीक रहते हैं। कमी बार-बार उत्तेजना देने पर ही सामने आती है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which feature separates myasthenia from a third nerve palsy due to an aneurysm?",
+    "hi": "Myasthenia को aneurysm की third nerve palsy से क्या अलग करता है?"
+   },
+   "o": [
+    {
+     "en": "Normal pupil size and reaction",
+     "hi": "सामान्य पुतली का आकार और प्रतिक्रिया"
+    },
+    {
+     "en": "Sudden severe headache",
+     "hi": "अचानक तेज़ सिरदर्द"
+    },
+    {
+     "en": "Lost ankle jerks",
+     "hi": "टखने के jerk गायब"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Myasthenia attacks skeletal muscle receptors and spares the pupil.",
+    "hi": "Myasthenia कंकाल मांसपेशियों को प्रभावित करती है और पुतली को छोड़ देती है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "nerve"
+ },
+ "glossary": [],
+ "sources": [
+  "Myasthenia Gravis. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK559331/",
+  "Bedside and laboratory diagnostic testing in myasthenia. J Neurol 2022, https://pmc.ncbi.nlm.nih.gov/articles/PMC9119875/"
+ ]
+}

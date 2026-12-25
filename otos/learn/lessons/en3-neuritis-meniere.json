@@ -1,0 +1,256 @@
+{
+  "id": "en3-neuritis-meniere",
+  "unit": "en3",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "ICVD/Barany Society 2022 acute unilateral vestibulopathy criteria and 2015 definite Meniere disease criteria from docs/otos/rules-vertigo.md rules V24, V26",
+      "Vestibular neuritis drug doses (max 2 to 3 days suppressants, prednisolone 60 mg OD x 5 d then taper) from kb/clinical-protocols/acute-vertigo-and-vestibular-neuritis.json",
+      "Meniere disease dosing (low sodium 1,500 to 2,000 mg/day, betahistine 16 mg TID, HCTZ 25 mg + triamterene 37.5 mg OD, IT dexamethasone) from kb/clinical-protocols/meniere-disease.json"
+    ]
+  },
+  "competencies": [
+    "EN4.17",
+    "EN4.18"
+  ],
+  "title": {
+    "en": "Vestibular neuritis, labyrinthitis and Meniere disease",
+    "hi": "वेस्टिबुलर न्यूराइटिस, लैबिरिंथाइटिस और मेनियर रोग"
+  },
+  "idea": {
+    "en": "Timing and hearing split the inner-ear vertigo syndromes cleanly: vestibular neuritis is continuous [[en3-avs]] without hearing loss; labyrinthitis adds acute hearing loss (always exclude AICA stroke first); Meniere disease causes recurrent 20-minute to 12-hour spells with fluctuating low-frequency loss.",
+    "hi": "समय और सुनने की स्थिति से आंतरिक कान के चक्कर अलग हो जाते हैं: वेस्टिबुलर न्यूराइटिस बिना बहरेपन का लगातार [[en3-avs]] है; लैबिरिंथाइटिस में नया बहरापन जुड़ता है (पहले AICA स्ट्रोक खारिज करें); मेनियर रोग में 20 मिनट से 12 घंटे के बार-बार दौरे और बदलता कम आवृत्ति का बहरापन होता है।"
+  },
+  "see": {
+    "img": "learn/media/en3-neuritis-meniere.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Cross-section of the cochlea showing distended endolymph-filled scala media bowing Reissner's membrane outward, contrasted with a normal cochlea inset.",
+      "hi": "कॉक्लिया का क्रॉस-सेक्शन जिसमें फूले हुए स्केला मीडिया के कारण रीस्नर मेम्ब्रेन बाहर की ओर मुड़ी हुई है, तुलना में सामान्य कॉक्लिया का इनसेट।"
+    },
+    "caption": {
+      "en": "Endolymphatic hydrops in Meniere disease: ballooning scala media bows Reissner's membrane toward scala vestibuli.",
+      "hi": "मेनियर रोग में एंडोलिम्फ़ेटिक हाइड्रोप्स: फूला हुआ स्केला मीडिया रीस्नर मेम्ब्रेन को स्केला वेस्टिबुलाई की ओर धकेलता है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.38,
+        "y": 0.42,
+        "label": {
+          "en": "Distended scala media",
+          "hi": "फूला हुआ स्केला मीडिया"
+        },
+        "note": {
+          "en": "Excess potassium-rich endolymph expands the cochlear duct, creating fluctuating pressure, aural fullness and low-frequency hearing loss.",
+          "hi": "अतिरिक्त पोटेशियम-युक्त एंडोलिम्फ़ कॉक्लियर डक्ट को फुला देता है, जिससे कान में भारीपन और कम आवृत्ति का बहरापन होता है।"
+        }
+      },
+      {
+        "x": 0.42,
+        "y": 0.245,
+        "label": {
+          "en": "Bowing Reissner's membrane",
+          "hi": "बाहर मुड़ी रीस्नर मेम्ब्रेन"
+        },
+        "note": {
+          "en": "Thin membrane separating endolymph from perilymph bulges upward into the scala vestibuli in endolymphatic hydrops.",
+          "hi": "एंडोलिम्फ़ और पेरिलिम्फ़ को अलग करने वाली यह पतली झिल्ली हाइड्रोप्स में ऊपर की ओर फूल जाती है।"
+        }
+      },
+      {
+        "x": 0.48,
+        "y": 0.595,
+        "label": {
+          "en": "Organ of Corti",
+          "hi": "ऑर्गन ऑफ़ कॉर्टी"
+        },
+        "note": {
+          "en": "Repeated pressure and fluid disturbance cause fluctuating hearing early and permanent flat sensorineural loss in later years.",
+          "hi": "बार-बार दबाव बढ़ने से शुरू में बदलता बहरापन और बाद में स्थायी समतल संवेदी-तंत्रिकीय बहरापन हो जाता है।"
+        }
+      },
+      {
+        "x": 0.86,
+        "y": 0.24,
+        "label": {
+          "en": "Normal cochlea (inset)",
+          "hi": "सामान्य कॉक्लिया (इनसेट)"
+        },
+        "note": {
+          "en": "Compare the flat, straight Reissner's membrane in a healthy ear with the ballooned duct on the left.",
+          "hi": "बाईं ओर के फूले हुए डक्ट की तुलना सामान्य कान की सीधी रीस्नर मेम्ब्रेन से करें।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Start with timing: seconds (<1 minute) triggered by position fits BPPV; hours to days continuous fits acute vestibular syndrome (neuritis, labyrinthitis or stroke); recurrent spontaneous attacks of 20 minutes to 12 hours fit Meniere disease (and 5 minutes to 72 hours with migraine features fit vestibular migraine).",
+        "hi": "हमेशा समय से शुरुआत करें: स्थिति बदलने पर 1 मिनट से कम = BPPV; घंटों से दिनों तक लगातार = एक्यूट वेस्टिबुलर सिंड्रोम (न्यूराइटिस, लैबिरिंथाइटिस या स्ट्रोक); 20 मिनट से 12 घंटे के बार-बार दौरे = मेनियर रोग (और 5 मिनट से 72 घंटे के साथ माइग्रेन लक्षण = वेस्टिबुलर माइग्रेन)।"
+      },
+      {
+        "en": "Vestibular neuritis gives sudden continuous vertigo lasting at least 24 hours with spontaneous unidirectional horizontal-torsional nystagmus beating AWAY from the damaged ear, abnormal head impulse test on the affected side, nausea and NO hearing loss or central signs. The nystagmus obeys Alexander's law (stronger looking toward the fast phase, weaker toward the slow phase, never changing direction) and is suppressed by visual fixation.",
+        "hi": "वेस्टिबुलर न्यूराइटिस में कम से कम 24 घंटे लगातार चक्कर, खराब कान से दूर दिशा में एकतरफ़ा निस्टैगमस, खराब तरफ असामान्य हेड इम्पल्स टेस्ट और सुनने की कोई हानि नहीं होती। यह अलेक्ज़ेंडर के नियम का पालन करता है (फ़ास्ट फ़ेज़ की ओर तेज़, दिशा कभी नहीं बदलती) और एक जगह देखने से कम होता है।"
+      },
+      {
+        "en": "In vestibular neuritis, restrict vestibular suppressants strictly to a maximum of 2 to 3 days (long courses block central brain compensation!): prochlorperazine 5 to 10 mg PO/IM/IV q8h, promethazine 25 mg PO/IM q6 to 8h, dimenhydrinate 50 mg PO/IV q6h or ondansetron 4 to 8 mg IV/PO q8h. Start oral prednisolone 60 mg OD for 5 days, then taper by 10 mg/day over 5 days (within 72 hours, no contraindication), plus early vestibular rehabilitation.",
+        "hi": "वेस्टिबुलर न्यूराइटिस में चक्कर दबाने की दवा अधिकतम 2 से 3 दिन ही दें (लंबा सेवन मस्तिष्क के तालमेल को रोकता है): प्रोक्लोरपेराज़ीन 5 से 10 mg PO/IM/IV हर 8 घंटे, प्रोमेथाज़ीन 25 mg हर 6 से 8 घंटे, डाइमेनहाइड्रिनेट 50 mg हर 6 घंटे या ओन्डैनसेट्रॉन 4 से 8 mg हर 8 घंटे। साथ में 72 घंटे के भीतर प्रेडनिसोलोन 60 mg OD 5 दिन और फिर 10 mg/दिन घटाकर 5 दिन दें, और जल्दी वेस्टिबुलर रिहैब शुरू करें।"
+      },
+      {
+        "en": "Labyrinthitis looks like neuritis plus acute unilateral sensorineural hearing loss and tinnitus. Because an AICA stroke can damage the labyrinthine artery and mimic labyrinthitis completely, always check full HINTS plus, cranial nerves, gait and urgent MRI-DWI whenever vascular risk or central signs exist. Treat confirmed viral sudden loss with the sudden hearing loss steroid protocol.",
+        "hi": "लैबिरिंथाइटिस में न्यूराइटिस के साथ नया एकतरफ़ा संवेदी-तंत्रिकीय बहरापन व टिनिटस होता है। AICA स्ट्रोक लैबिरिंथाइन धमनी बंद कर ठीक ऐसी ही तस्वीर बना सकता है, इसलिए हमेशा HINTS प्लस, तंत्रिका जाँच व MRI-DWI पर विचार करें।"
+      },
+      {
+        "en": "Definite Meniere disease requires: two or more spontaneous vertigo attacks lasting 20 minutes to 12 hours; audiometrically documented low- to medium-frequency SNHL in the affected ear; fluctuating aural symptoms (hearing, tinnitus or fullness); and no better vestibular explanation. Sudden drop attacks without loss of consciousness (Tumarkin crises) carry high injury risk.",
+        "hi": "निश्चित मेनियर रोग के मानदंड: 20 मिनट से 12 घंटे के 2 या अधिक स्वतः चक्कर के दौरे; ऑडियोमेट्री पर कम से मध्यम आवृत्ति का SNHL; बदलते कान के लक्षण (सुनना, टिनिटस या भारीपन); और कोई अन्य बेहतर कारण न होना। बिना बेहोशी अचानक गिरना (Tumarkin अटैक) चोट का बड़ा जोखिम है।"
+      },
+      {
+        "en": "Meniere acute attacks (max 72 hours) use short-term prochlorperazine 5 to 10 mg PO/IM q6 to 8h, meclizine 25 mg PO q6 to 8h or cinnarizine 25 to 50 mg PO TID, plus ondansetron 4 to 8 mg for severe vomiting. Prevention starts with low-sodium diet (1,500 to 2,000 mg/day), cutting caffeine/alcohol, and adding betahistine 16 mg PO TID and/or hydrochlorothiazide 25 mg with triamterene 37.5 mg PO OD (avoid triamterene if eGFR <30). Refractory attacks go to ENT for intratympanic dexamethasone before gentamicin. Always obtain MRI IAC once to exclude vestibular schwannoma.",
+        "hi": "मेनियर के तीव्र दौरे (अधिकतम 72 घंटे) में प्रोक्लोरपेराज़ीन 5 से 10 mg, मेक्लिज़ीन 25 mg या सिनारिज़ीन 25 से 50 mg और उल्टी हेतु ओन्डैनसेट्रॉन 4 से 8 mg दें। बचाव में कम नमक आहार (1,500 से 2,000 mg/दिन), कम कैफ़ीन/शराब, बीटाहिस्टीन 16 mg PO दिन में 3 बार और/या हाइड्रोक्लोरोथियाज़ाइड 25 mg + ट्रायएमटरीन 37.5 mg OD (eGFR <30 में ट्रायएमटरीन न दें)। न रुकने पर ENT द्वारा इंट्राटिम्पैनिक डेक्सामेथासोन देते हैं। श्वानोमा खारिज करने हेतु एक बार MRI IAC अनिवार्य है।"
+      },
+      {
+        "en": "Always separate Meniere disease from vestibular migraine: vestibular migraine needs 5 or more episodes (5 minutes to 72 hours) with migraine history and migraine features (headache, photophobia/phonophobia or visual aura) in at least 50% of attacks, and usually lacks progressive fluctuating low-frequency hearing loss.",
+        "hi": "मेनियर को वेस्टिबुलर माइग्रेन से अलग करें: वेस्टिबुलर माइग्रेन में 5 मिनट से 72 घंटे के कम से कम 5 दौरे, माइग्रेन का इतिहास और आधे से अधिक दौरों में सिरदर्द, तेज़ रोशनी/आवाज़ से चिढ़ या ऑरा मिलता है, पर बढ़ता कम आवृत्ति का बहरापन सामान्यतः नहीं होता।"
+      }
+    ],
+    "analogy": {
+      "en": "Neuritis is one broken balance cable that the brain learns to ignore once you stop sedating it; Meniere disease is a pressure tank that periodically overflows into both hearing and balance rooms.",
+      "hi": "न्यूराइटिस एक टूटे संतुलन तार जैसा है जिसे दवाएँ बंद होने पर मस्तिष्क खुद संतुलित करना सीख लेता है; मेनियर एक दबाव टैंक जैसा है जो समय-समय पर सुनने और संतुलन दोनों में उफ़ान मारता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Unidirectional nystagmus obeying Alexander's law (stronger looking toward the fast phase, never flipping direction) supports peripheral vestibular neuritis.",
+      "hi": "अलेक्ज़ेंडर नियम मानने वाला एकदिशीय निस्टैगमस (फ़ास्ट फ़ेज़ की ओर तेज़, दिशा न बदले) पेरिफ़ेरल न्यूराइटिस दर्शाता है।"
+    },
+    {
+      "en": "Early rising (low-frequency) unilateral SNHL that fluctuates across serial audiograms points classically to Meniere disease.",
+      "hi": "लगातार ऑडियोमेट्री में ऊपर-नीचे होने वाला कम आवृत्ति का एकतरफ़ा SNHL मेनियर रोग की पहचान है।"
+    },
+    {
+      "en": "Never leave older adults on chronic daily cinnarizine or prochlorperazine: it blocks compensation and causes drug-induced parkinsonism and falls.",
+      "hi": "बुज़ुर्गों को लंबे समय तक सिनारिज़ीन या प्रोक्लोरपेराज़ीन पर न रखें: यह मस्तिष्क का तालमेल रोकती है और पार्किंसनिज़्म व गिरने का कारण बनती है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Stop vestibular suppressants after 2 to 3 days in acute neuritis and start simple gaze-stabilisation head-turn exercises.",
+      "hi": "एक्यूट न्यूराइटिस में 2 से 3 दिन बाद चक्कर दबाने की दवा बंद कर दें और हल्के संतुलन अभ्यास शुरू कराएँ।"
+    },
+    {
+      "en": "Counsel patients with active Meniere attacks about driving and working at heights until attacks are controlled.",
+      "hi": "सक्रिय मेनियर दौरों वाले मरीज़ों को हमले नियंत्रित होने तक गाड़ी चलाने और ऊँचाई पर काम न करने की सलाह दें।"
+    }
+  ],
+  "remember": {
+    "en": "Neuritis = days of vertigo, NO hearing loss, suppressants <=3 days + steroid + rehab. Labyrinthitis adds hearing loss (rule out AICA stroke!). Meniere = 20 min to 12 h spells + fluctuating low-frequency SNHL + MRI IAC once.",
+    "hi": "न्यूराइटिस = दिनों का चक्कर, बहरापन नहीं, दवा <=3 दिन + स्टेरॉइड + रिहैब। लैबिरिंथाइटिस में बहरापन जुड़ता है (AICA स्ट्रोक खारिज करें)। मेनियर = 20 मिनट से 12 घंटे के दौरे + बदलता कम आवृत्ति SNHL + एक बार MRI IAC।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 38-year-old man has confirmed right vestibular neuritis with severe vomiting on day 1. How long should you continue prochlorperazine?",
+        "hi": "38 वर्षीय पुरुष को पहले दिन तेज़ उल्टी के साथ पुष्ट दायाँ वेस्टिबुलर न्यूराइटिस है। प्रोक्लोरपेराज़ीन कितने समय तक देना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Every day for three full months",
+          "hi": "पूरे तीन महीने तक प्रतिदिन दें"
+        },
+        {
+          "en": "Six weeks until caloric normalises",
+          "hi": "कैलोरिक सामान्य होने तक छह सप्ताह"
+        },
+        {
+          "en": "Lifelong maintenance to stop relapse",
+          "hi": "दोबारा रोकने के लिए आजीवन दें"
+        },
+        {
+          "en": "Maximum 2 to 3 days then stop it",
+          "hi": "अधिकतम 2 से 3 दिन फिर बंद करें"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "Vestibular suppressants should be stopped within 2 to 3 days because longer use delays central vestibular compensation and prolongs imbalance. Continuing for weeks or months (the nearest wrong option) worsens chronic dizziness and falls.",
+        "hi": "वेस्टिबुलर सप्रेसेंट 2 से 3 दिन में बंद कर देने चाहिए क्योंकि लंबा उपयोग मस्तिष्क के संतुलन तालमेल में बाधा डालता है। हफ़्तों या महीनों तक देना (निकटतम गलत विकल्प) लगातार चक्कर और गिरने का खतरा बढ़ाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 46-year-old woman has recurrent spontaneous vertigo attacks lasting 2 to 4 hours with roaring right tinnitus, ear fullness and fluctuating low-frequency SNHL on audiometry. Which diagnosis fits best?",
+        "hi": "46 वर्षीय महिला को दाएँ कान में गूँजती टिनिटस, भारीपन और ऑडियोमेट्री पर बदलते कम आवृत्ति SNHL के साथ 2 से 4 घंटे के स्वतः चक्कर आते हैं। कौन-सा निदान सबसे सटीक है?"
+      },
+      "o": [
+        {
+          "en": "Definite right Meniere disease",
+          "hi": "निश्चित दायाँ मेनियर रोग"
+        },
+        {
+          "en": "Posterior canal BPPV canalithiasis",
+          "hi": "पोस्टीरियर कैनाल BPPV कैनालिथियासिस"
+        },
+        {
+          "en": "Acute viral vestibular neuritis",
+          "hi": "एक्यूट वायरल वेस्टिबुलर न्यूराइटिस"
+        },
+        {
+          "en": "Uncomplicated Eustachian blockage",
+          "hi": "साधारण यूस्टेशियन ट्यूब ब्लॉक"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Recurrent 20-minute to 12-hour spontaneous vertigo plus fluctuating low-frequency SNHL, tinnitus and fullness meets Barany Society criteria for definite Meniere disease. Vestibular neuritis (the nearest wrong inner-ear option) lasts >=24 hours continuously with no hearing loss.",
+        "hi": "20 मिनट से 12 घंटे के बार-बार स्वतः चक्कर के साथ बदलता कम आवृत्ति SNHL, टिनिटस और भारीपन निश्चित मेनियर रोग के मानदंड पूरे करते हैं। वेस्टिबुलर न्यूराइटिस (निकटतम गलत विकल्प) बिना बहरेपन के 24 घंटे से अधिक लगातार चलता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A patient with Meniere disease has chronic kidney disease with eGFR 24 mL/min. Which maintenance drug must be avoided because of hyperkalaemia risk?",
+        "hi": "मेनियर रोग के एक मरीज़ को क्रोनिक किडनी रोग (eGFR 24 mL/min) है। हाइपरकलेमिया जोखिम के कारण कौन-सी दवा टालनी चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Oral betahistine 16 mg three daily",
+          "hi": "मौखिक बीटाहिस्टीन 16 mg दिन में 3 बार"
+        },
+        {
+          "en": "Triamterene-containing diuretic pill",
+          "hi": "ट्रायएमटरीन युक्त मूत्रवर्धक गोली"
+        },
+        {
+          "en": "Low-sodium dietary salt restriction",
+          "hi": "कम नमक वाला दैनिक आहार नियंत्रण"
+        },
+        {
+          "en": "Intratympanic dexamethasone injection",
+          "hi": "इंट्राटिम्पैनिक डेक्सामेथासोन इंजेक्शन"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Triamterene is a potassium-sparing diuretic and must be avoided when eGFR is below 30 mL/min due to dangerous hyperkalaemia. Betahistine (the nearest wrong maintenance drug option) is generally safe in renal impairment.",
+        "hi": "ट्रायएमटरीन पोटेशियम रोकने वाली मूत्रवर्धक है, जिसे eGFR 30 mL/min से कम होने पर हाइपरकलेमिया के खतरे से टालना चाहिए। बीटाहिस्टीन (निकटतम गलत विकल्प) सामान्यतः गुर्दे के रोग में सुरक्षित रहती है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "vertigo-vestibular"
+  },
+  "glossary": [
+    "en3-avs"
+  ],
+  "sources": [
+    "Strupp M, et al. Acute unilateral vestibulopathy / vestibular neuritis: diagnostic criteria (Barany Society / ICVD), J Vestib Res (2022). https://pmc.ncbi.nlm.nih.gov/articles/PMC9661346/",
+    "Lopez-Escamez JA, et al. Diagnostic criteria for Meniere's disease (Barany Society / ICVD), J Vestib Res (2015). https://doi.org/10.3233/VES-150549",
+    "AAO-HNS. Clinical practice guideline: Meniere's disease (2020). https://doi.org/10.1177/0194599820909438",
+    "StewardMD reviewed protocols kb/clinical-protocols/acute-vertigo-and-vestibular-neuritis.json and kb/clinical-protocols/meniere-disease.json.",
+    "StewardMD Otos rules docs/otos/rules-vertigo.md (rules V22 to V27)."
+  ]
+}

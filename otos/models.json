@@ -1,0 +1,18 @@
+{
+ "v": 1,
+ "note": "Ordered load list for otos-loader.js: each id loads otos-models/<id>.js after the engine, in this order (a shared core such as drill-core before the models that use it).",
+ "models": [
+  "drill-core",
+  "drill-epistaxis",
+  "drill-battery",
+  "drill-suddenloss",
+  "drill-stridor",
+  "drill-tonsilbleed",
+  "drill-deepneck",
+  "drill-trachy",
+  "hearing",
+  "hearcheck",
+  "vertigo",
+  "scope"
+ ]
+}
