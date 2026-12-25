@@ -10,17 +10,18 @@
   var WATCH = /\b(?:monitor\w*|watch|recheck|observe|complication\w*|check .{0,30}(?:every|hourly|daily)|red flags?)\b/i;
   var FORBID = /^\W*(?:do not|don'?t|avoid|never|no |strictly avoid|must not)\b/i;
   var ASKS = [
-    [/\b(?:dos(?:e|es|age)|kitn[aei]|how (?:much|long|often)|duration|course|(?:which|what|kaunsi|kaun si) (?:iv |oral )?(?:drugs?|antibiotics?|inhaler|antifungal|antipsychotic|dawai?|medicine))\b/i, ["drugs"]],
-    [/\b(?:tests?|labs?|confirm\w*|investigat\w*|scan|imaging|evaluate)\b/i, ["tests"]],
-    [/\b(?:admit|admission|refer\w*|discharge|send home)\b/i, ["admit"]],
-    [/\b(?:first steps?|immediate(?:ly)?|right now|sabse pehle|abhi)\b/i, ["first"]],
-    [/\b(?:next|not improving|failed|despite|refractory|persist\w*|nahi (?:ruka|mila)|aage)\b/i, ["next"]],
-    [/\b(?:watch|warning|red flags?|complications?|reactions?|monitor|vitals)\b/i, ["watch"]],
-    [/\bavoid\b/i, ["avoid"]]
+    [/\b(?:dos(?:e|es|ages?)|kitn[aei]|how (?:much|many)|duration|course|regimen|painkiller|antidote|vials?|units|infusion|fluids?|what to (?:give|start)|(?:which|what|first|kaunsi|kaun si) (?:iv |oral )?(?:drugs?|antibiotics?|inhaler|antifungal|antipsychotic|dawai?|medicines?|tablets?|injections?|insulin|steroids?|vitamins?|treatment)|kya (?:du|de|dein|dena))\b/i, ["drugs"]],
+    [/\b(?:tests?|labs?|confirm\w*|investigat\w*|scan|imaging|evaluate|cultures?|what to (?:check|send|order))\b/i, ["tests"]],
+    [/\b(?:admit|admission|refer\w*|transfer|discharge|send home)\b/i, ["admit"]],
+    [/\b(?:first steps?|immediate(?:ly)?|right now|sabse pehle|abhi|what (?:to do |to give |do i do )?(?:first|now)|how fast|before (?:the )?(?:\w+ )?(?:doctor|surgeon|surgery|theatre|endoscopy))\b/i, ["first"]],
+    [/\b(?:next|not (?:improving|settling)|failed|despite|refractory|persist\w*|nahi (?:ruka|mila)|aage)\b/i, ["next"]],
+    [/\b(?:watch|warning|red flags?|complications?|reactions?|monitor|observe|vitals|target)\b/i, ["watch"]],
+    [/\b(?:avoid|what to stop)\b/i, ["avoid"]]
   ];
   function asks(q) { var p = []; ASKS.forEach(function (a) { if (a[0].test(q)) p = p.concat(a[1]); }); return p; }
-  /** The answer. d: the page. sims: how close each of its lines is to the question, in page order. */
-  function answer(d, sims, q, kid) {
+  /** The answer. d: the page. sims: how close each of its lines is to the question, in page order. others: names of the next likely pages, when the model had to
+   *  choose: for a worst-ever headache with a normal CT it chose tension headache, and subarachnoid haemorrhage was the search's first page. */
+  function answer(d, sims, q, kid, others) {
     var n = 0, S = (d.sections || []).map(function (s) { return { k: s.kind, title: s.title, items: (s.items || []).map(function (t) { return { t: String(t), s: sims[n] || 0, n: n++, k: s.kind }; }) }; }), used = {}, out = [], size = 0;
     function every(re, kinds) { var r = []; S.forEach(function (s) { if (s.k !== "pitfalls" && (!kinds || kinds.test(s.k))) r = r.concat(s.items.filter(function (i) { return re.test(i.t); })); }); return r; }
     function add(title, items, max) {
@@ -46,13 +47,13 @@
         add("Doses", rows, 7); near("treatment", rows.length ? 1 : 2, 5);
       } else if (w === "next") { near("treatment", 1, 6); add("If the first treatment has not worked", every(FAIL, /^(?:immediate|treatment|escalate|special)$/), 7); kind("escalate", 5); if (!has("treatment")) first(); }
       else if (w === "tests") { kind("investigations"); if (!has("investigations")) { add("Tests", every(TEST, /^(?:immediate|recognise|treatment)$/), 6); near("recognise", 1, 4); } }
-      else if (w === "admit") { kind("escalate"); kind("disposition"); add("Admit, refer or discharge", every(ADM), 6); }
+      else if (w === "admit") { kind("escalate"); add("Admit, refer or discharge", every(ADM, /^(?!disposition)/), 6); kind("disposition"); }
       else if (w === "watch") { kind("monitoring"); kind("escalate", 5); add("Watch for", every(WATCH), 4); }
       else if (w === "avoid") { kind("pitfalls"); add("Avoid", every(FORBID), 5); }
       else first();
     });
     if (!out.length) first();
-    return "**From the StewardMD page \"" + d.title + "\"**\n" + (d.summary ? "**In short:** " + d.summary + "\n" : "") + "\n" + out.join("\n\n") + "\n\nReference: StewardMD Knowledge Base.";
+    return "**From the StewardMD page \"" + d.title + "\"**\n" + (others && others.length ? "**If it is not this illness, consider:** " + others.join(", ") + "\n" : "") + (d.summary ? "**In short:** " + d.summary + "\n" : "") + "\n" + out.join("\n\n") + "\n\nReference: StewardMD Knowledge Base.";
   }
   /** The search alone is sure: a wide lead, or a smaller one that the keyword page shares (34 of 36 right on 100 questions). */
   function sure(L) { return L.length > 1 && (L[0].score - L[1].score >= 0.1 || L[0].sure && L[0].score - L[1].score >= 0.04); }

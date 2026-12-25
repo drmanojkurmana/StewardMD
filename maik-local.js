@@ -2136,9 +2136,16 @@
       return (_nearV = { ids: j.ids, d: j.dims, v: v, pages: j.pages });
     }));
   }
+  /** How close each page is: its name and summary or how to recognise it, plus half of its closest typed case (scripts/maik-proto-cases.txt). The cases brought the
+   *  right page to the top for 68 of 100 questions that give only findings, against 59, and changed nothing for stated plans (2026-12-25). */
   function pageSims(N, qv) {
-    var out = {}, qn = 0, k; for (k = 0; k < N.d; k++) qn += qv[k] * qv[k];
-    for (var n = 0; n < N.pages; n++) { var dot = 0, dn = 0, w; for (k = 0; k < N.d; k++) { w = N.v[n * N.d + k]; dot += w * qv[k]; dn += w * w; } dot /= Math.sqrt(dn * qn) || 1; if (!(out[N.ids[n]] >= dot)) out[N.ids[n]] = dot; }
+    var out = {}, typed = {}, qn = 0, k, n, id; for (k = 0; k < N.d; k++) qn += qv[k] * qv[k];
+    for (n = 0; n < N.ids.length; n++) {
+      var dot = 0, dn = 0, w, to = n < N.pages ? out : typed; id = N.ids[n]; if (id === "-") continue;
+      for (k = 0; k < N.d; k++) { w = N.v[n * N.d + k]; dot += w * qv[k]; dn += w * w; }
+      dot /= Math.sqrt(dn * qn) || 1; if (!(to[id] >= dot)) to[id] = dot;
+    }
+    for (id in out) { k = typed[id.replace(/-(?:india|international)$/, "")]; out[id] += 0.5 * (k === undefined ? 0.45 : k); }
     return out;
   }
   function near(q) {
@@ -4482,23 +4489,26 @@
       var fits = function (id) { var pop = info[id] && info[id].population || ""; return kid ? pop !== "Adults" && pop !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop)); };
       var all = T.lineSims(x[3], x[0]), L = T.pickPages(all, pageSims(x[1], x[0]), fits, (chatProtocol(pkg, x[2]) || {}).id, G.CHOICES); if (!L.length) return null;
       var name = function (f) { return String((info[f.ids[0].id] || {}).title || f.f).split(/[:(]/)[0].trim(); };
-      return (G.sure(L) ? Promise.resolve(0) : releaseSearch().then(function () {
+      var others = []; return (G.sure(L) ? Promise.resolve(0) : releaseSearch().then(function () {
         return answerOnce({ question: G.choose(q, L.map(name)) }, { pack: (opts && opts.pack) || undefined, systemOverride: G.SYSTEM, _grounding: null, _noCard: true, nPredict: 70, enough: function (t) { return /Page:?\**\s*\d+\D/i.test(t); } });
       }).then(function (r) {
         var k = G.chosen(r && r.text, L.length), dx = G.otherName(r && r.text, k < 0 ? "" : name(L[k])), n = dx && G.byName(dx, (x[2] || []).filter(function (p) { return fits(p.id); }));
-        if (n) L.push({ f: n.id, ids: all.filter(function (p) { return p.id === n.id; }) }); return n && L[L.length - 1].ids.length ? L.length - 1 : Math.max(0, k);
+        if (n) L.push({ f: n.id, ids: all.filter(function (p) { return p.id === n.id; }) }); k = n && L[L.length - 1].ids.length ? L.length - 1 : Math.max(0, k); others = L.filter(function (f, i) { return i !== k; }).slice(0, 2).map(name); return k;
       })).then(function (k) {
         var p = L[k].ids.slice().sort(function (a, b) { return Math.max.apply(null, b.s) - Math.max.apply(null, a.s); })[0];
         return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
           var n = 0; ((d && d.sections) || []).forEach(function (s) { n += (s.items || []).length; }); if (!d || n !== p.s.length) return null;
-          var t = G.answer(d, p.s, q, kid); if (onDelta) try { onDelta(t); } catch (e) {}
+          var t = G.answer(d, p.s, q, kid, others); if (onDelta) try { onDelta(t); } catch (e) {}
           return { text: t, step: true, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
         });
       });
     }).catch(function () { return null; });
   }
   /** "Which test?", "what next?", "admit or discharge?" ask; "starting X, ok?" states a plan. */
-  function asksOpen(q) { return /\b(?:what|which|when|where|how|kya|kaun\w*|kitn\w*|kab|should (?:i|we) (?:admit|refer|discharge|send))\b/i.test(q) && !/\b(?:ok|okay|theek hai|right|correct|safe|can i give(?: it)?)\W*$/i.test(q); }
+function asksOpen(q) {
+    if (/\b(?:ok|okay|theek hai|right|correct|safe|can i give(?: it)?)\W*$/i.test(q)) return false;
+    return /\b(?:what|which|when|where|how|kya|kaun\w*|kitn\w*|kab|should (?:i|we) (?:admit|refer|discharge|send))\b/i.test(q) || /\b(?:dose|dose days|route|duration|drugs?|tests?|steroids?|regimen|target|antidote|calculation|order)\W*$|\?\W*$/i.test(q) && !/\b(?:i'?ll|i will|will|going to|giving|adding|planning|start karun|shuru)\b/i.test(q);
+  }
   function planOrPage(pkg, opts, onDelta) {
     var two = [stepAnswer, sectionAnswer]; if (asksOpen(String(pkg && (pkg.asked || pkg.question) || ""))) two.reverse();
     return two[0](pkg, opts, onDelta).then(function (r) { return r || two[1](pkg, opts, onDelta); });

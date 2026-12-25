@@ -22,7 +22,7 @@ test("a child's dose is not shown for an adult, nor an adult's for a child", () 
   const a = ans("tinea-corporis-cruris-india", "34M itchy plaques, which oral antifungal dose?"), c = ans("tinea-corporis-cruris-india", "6yo itchy plaques, which oral antifungal dose?", true); assert.doesNotMatch(a, /\(child, oral\)/); assert.match(c, /\(child, oral\)/); assert.doesNotMatch(c, /\(adult, oral\)/);
 });
 test("what a question asks for", () => {
-  assert.deepEqual(G.asks("which tests confirm this?"), ["tests"]); assert.deepEqual(G.asks("kitne din du?"), ["drugs"]); assert.deepEqual(G.asks("should I admit or discharge?"), ["admit"]); assert.deepEqual(G.asks("mechanism of action of digoxin"), []);
+  assert.deepEqual(G.asks("which tests confirm this?"), ["tests"]); assert.deepEqual(G.asks("kitne din du?"), ["drugs"]); assert.deepEqual(G.asks("should I admit or discharge?"), ["admit"]); assert.deepEqual(G.asks("ptosis after a bite. what to give and how many vials"), ["drugs"]); assert.deepEqual(G.asks("level pending, what now"), ["first"]); assert.deepEqual(G.asks("mechanism of action of digoxin"), []);
 });
 test("the search is sure only with a clear lead", () => {
   const L = (a, b, sure) => [{ score: a, sure }, { score: b }]; assert.ok(G.sure(L(1.5, 1.39))); assert.ok(G.sure(L(1.5, 1.45, true))); assert.ok(!G.sure(L(1.5, 1.45))); assert.ok(!G.sure(L(1.4, 1.5, true)));
@@ -31,8 +31,8 @@ test("the model's choice of page", () => { assert.equal(G.chosen("**Diagnosis:**
 test("asking and planning are told apart", () => {
   const doc = { addEventListener() {}, getElementById: () => null, readyState: "loading" }; globalThis.window = globalThis; globalThis.fetch = async () => ({ ok: false });
   new Function("window", "document", readFileSync(new URL("../maik-local.js", import.meta.url), "utf8"))(window, doc); const f = window.SMD_MAIK_LOCAL.asksOpen;
-  for (const q of ["26M pneumothorax, should I admit, refer or discharge?", "64F Ca 13.8, what are the first steps right now?", "ab next kya karein?", "kaunsa test bheju?"]) assert.ok(f(q), q);
-  for (const q of ["Ca 13.8, giving calcitonin alone, ok?", "AF, starting diltiazem, theek hai?", "chickenpox, aspirin for fever, can I give it?"]) assert.ok(!f(q), q);
+  for (const q of ["26M pneumothorax, should I admit, refer or discharge?", "64F Ca 13.8, what are the first steps right now?", "ab next kya karein?", "kaunsa test bheju?", "38F TSH 42, starting dose?", "31M hives, BP 76 systolic after ceftriaxone. dose and route", "68M pink froth. first drugs?"]) assert.ok(f(q), q);
+  for (const q of ["Ca 13.8, giving calcitonin alone, ok?", "AF, starting diltiazem, theek hai?", "chickenpox, aspirin for fever, can I give it?", "dengue, platelets 18000. Will give platelets?"]) assert.ok(!f(q), q);
 });
 test("the illness the model named beats a page about something else", () => {
   assert.equal(G.otherName("**Diagnosis:** Diphtheria (grey membrane).\n**Page:** 3", "Enteric fever"), "Diphtheria (grey membrane)."); assert.equal(G.otherName("Diagnosis: Status epilepticus (febrile)\nPage: 2", "Status epilepticus in children"), ""); assert.equal(G.otherName("Diagnosis: Acute ischemic stroke\nPage: 1", "Acute ischaemic stroke"), ""); assert.equal(G.otherName("", "x"), "");
@@ -40,4 +40,8 @@ test("the illness the model named beats a page about something else", () => {
 test("a page is found by the illness named, also with a word in between", () => {
   const P = [{ id: "s", title: "Sudden hearing loss" }, { id: "v", title: "Sudden loss of vision" }, { id: "y", title: "Yellow oleander poisoning", aliases: ["peeli kaner"] }, { id: "d", title: "Diphtheria" }, { id: "h", title: "Hyperemesis gravidarum" }];
   assert.equal(G.byName("Sudden unilateral sensorineural hearing loss (SSNHL)", P).id, "s"); assert.equal(G.byName("Cardiac glycoside poisoning (yellow oleander)", P).id, "y"); assert.equal(G.byName("Diphtheria", P).id, "d"); assert.equal(G.byName("Acute poisoning", P), null);
+});
+test("when the model had to choose, the other likely illnesses stand under the title", () => {
+  const d = page("tension-type-headache"), t = G.answer(d, lines(d).map(() => 0), "43F worst headache of life, CT normal, what next", false, ["Aneurysmal subarachnoid haemorrhage", "Acute migraine attack"]);
+  assert.match(t.split("\n")[1], /^\*\*If it is not this illness, consider:\*\* Aneurysmal subarachnoid haemorrhage, Acute migraine attack$/); assert.doesNotMatch(ans("scabies", "5yo, what next?", true), /not this illness/);
 });
