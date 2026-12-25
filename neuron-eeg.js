@@ -3,7 +3,7 @@
   "use strict";
   var host = G.NEURON, L = host && host._labs;
   if (!L) return;
-  var I = host._internal, A = I.ACTIONS, esc = I.esc, ico = I.ico, T = L.T, s = L.s, h = L.h, K = I.KEYS;
+  var I = host._internal, A = I.ACTIONS, esc = I.esc, ico = I.ico, T = L.T, s = L.s, h = L.h, K = I.KEYS, REAL = G.SPECIALTY_REAL.create(host);
   function M() { return G.NEURON_MODELS && G.NEURON_MODELS.eeg; }
   function $(id) { return G.document.getElementById(id); }
   var S = {
@@ -18,6 +18,7 @@
     lf: T("Low filter", "Low filter"), hf: T("High filter", "High filter"), notch: T("Notch filter", "Notch filter"), sens: T("Sensitivity", "Sensitivity"), off: T("Off", "बंद"), perMm: T("{n} uV/mm", "{n} uV/mm"),
     scale: T("Negative is up. More uV per mm makes the waves smaller.", "Negative ऊपर की ओर है। uV/mm बढ़ाने पर waves छोटी दिखती हैं।"),
     you: T("Your mark", "आपका निशान"), timeOk: T("Time: right", "समय: सही"), timeNo: T("Time: not right. The green part is the pattern.", "समय: सही नहीं। हरा भाग ही pattern है।"), placeOk: T("Place: right", "जगह: सही"), placeNo: T("Place: not right. It is largest at {c}.", "जगह: सही नहीं। यह {c} पर सबसे बड़ा है।"), placeGen: T("Place: this pattern is everywhere, so any channel is right.", "जगह: यह pattern पूरे सिर पर है, इसलिए कोई भी channel सही है।"), L: T("the left side", "बाईं ओर"), R: T("the right side", "दाईं ओर"),
+    realP: T("an EEG", "EEG"), realNote: T("To mark the pattern, go back to the drawn view.", "Pattern पर निशान लगाने के लिए बने हुए चित्र पर लौटें।"),
     see: T("See it on the trace", "Trace पर देखें"), whyH: T("Why", "क्यों"), trapH: T("Do not mix it up with", "इससे न मिलाएँ"), flat: T("A flat trace never proves brain death on its own.", "केवल सपाट trace से brain death कभी साबित नहीं होती।"), nextR: T("Next record", "अगला record"), allR: T("All records", "सभी record"),
     p1: T("Practice traces drawn by the app. Never load a real patient's recording.", "App की बनाई practice trace। असली मरीज़ की recording कभी न डालें।")
   };
@@ -54,6 +55,11 @@
     if (!c.ask.mark) return { time: !U.mark, place: !U.mark, right: !U.mark };
     if (U.mark) stretches().forEach(function (x) { x.foci.forEach(function (f) { var j = M().judgeMark({ t0: x.t0, t1: x.t1, focus: f }, { t0: U.mark.t0, focus: U.mark.focus }); if (2 * j.time + j.place > 2 * best.time + best.place) best = j; }); });
     return best;
+  }
+  // The patient's side of the pattern, for a real recording: odd electrodes are left, even ones right. Blinks and whole-head patterns have none.
+  function sideOf() {
+    var k = c.ask.mark, f = k && k.focus, n = f && /\d$/.exec(f), two = stretches().some(function (x) { return x.foci.length > 1; });
+    return !f || two ? null : f === "L" || f === "R" ? f : n ? (n[0] % 2 ? "L" : "R") : null;
   }
   function placeName(f) { return f === "gen" ? s(S.whole) : f === "L" || f === "R" ? s(S[f]) : f; }
 
@@ -136,8 +142,8 @@
   function show(focus) {
     var done = U.chosen != null, nx = L.nextOf(D, c.id), flat = c.trace.events.some(function (e) { return e.type === "flat"; });
     var html = '<p class="ne-story">' + esc(I.t(c.story)) + "</p>" +
-      '<canvas id="neTrace" class="ne-trace" role="application" tabindex="0" aria-label="' + h(S.trace) + ". " + h(S.keys) + '"></canvas>' +
-      '<div class="ne-nav"><button type="button" id="nePrev" class="ne-step" data-act="nego" data-v="-1" aria-label="' + h(S.prev) + '">' + ico("chev") + '</button><div class="ne-ov"><span id="neTicks" aria-hidden="true"></span><input type="range" id="neOv" min="0" step="0.1" aria-label="' + h(S.pos) + '"></div><button type="button" id="neNext" class="ne-step" data-act="nego" data-v="1" aria-label="' + h(S.next) + '">' + ico("chev") + '</button></div><p class="ne-page" id="nePage"></p>' +
+      REAL.html('<canvas id="neTrace" class="ne-trace" role="application" tabindex="0" aria-label="' + h(S.trace) + ". " + h(S.keys) + '"></canvas>' +
+      '<div class="ne-nav"><button type="button" id="nePrev" class="ne-step" data-act="nego" data-v="-1" aria-label="' + h(S.prev) + '">' + ico("chev") + '</button><div class="ne-ov"><span id="neTicks" aria-hidden="true"></span><input type="range" id="neOv" min="0" step="0.1" aria-label="' + h(S.pos) + '"></div><button type="button" id="neNext" class="ne-step" data-act="nego" data-v="1" aria-label="' + h(S.next) + '">' + ico("chev") + '</button></div><p class="ne-page" id="nePage"></p>', { key: "eeg-trace", lab: "eeg", id: c.id, tab: "trace", side: sideOf(), done: done, part: S.realP, note: S.realNote, wide: true }) +
       '<div id="neMark" class="ne-mark">' + markHtml() + "</div>" +
       '<div class="ne-set"><div class="ne-f ne-mont"><span>' + h(S.montage) + "</span>" + L.seg("nemont", [["banana", s(S.banana)], ["transverse", s(S.transverse)], ["average", s(S.average)]], U.mont, s(S.montage)) + "</div>" +
       '<div class="ne-fs">' + pick("lf", S.lf, hz([0.5, 1, 5]), U.lf) + pick("hf", S.hf, hz([15, 35, 70]), U.hf) + pick("notch", S.notch, [[0, s(S.off)], [50, "50 Hz"]], U.notch) + pick("sens", S.sens, SENS.map(function (x) { return [x, s(S.perMm, { n: x })]; }), U.sens) + "</div></div>" +
@@ -182,10 +188,10 @@
   A.nego = function (b) { scroll(U.t + b.getAttribute("data-v") * geo.span / 2); };
   A.nenone = function () { U.none = !U.none; U.nudge = false; refresh(); G.document.querySelector("[data-act=nenone]").focus({ preventScroll: true }); };
   A.neclear = function () { U.mark = null; refresh(); $("neTrace").focus({ preventScroll: true }); };
-  A.nesee = function () { $("neTrace").scrollIntoView({ block: "center", behavior: L.reduced() ? "auto" : "smooth" }); };
+  A.nesee = function () { REAL.show("eeg-trace", false); $("neTrace").scrollIntoView({ block: "center", behavior: L.reduced() ? "auto" : "smooth" }); };
   A.neans = function (b) {
     if (U.chosen != null) return;
-    if (!U.mark && !U.none) { U.nudge = true; refresh(); $("neTrace").scrollIntoView({ block: "end" }); $("neTrace").focus({ preventScroll: true }); return; }
+    if (!U.mark && !U.none) { REAL.show("eeg-trace", false); U.nudge = true; refresh(); $("neTrace").scrollIntoView({ block: "end" }); $("neTrace").focus({ preventScroll: true }); return; }
     U.chosen = b.getAttribute("data-o");
     var z = stretches(), hit = z.filter(function (x) { return U.mark && U.mark.t0 >= x.t0 - 1.5 && U.mark.t0 <= x.t1; })[0] || z[0];
     if (hit) U.t = (U.mark && U.mark.t0 >= hit.t0 && U.mark.t0 <= hit.t1 ? U.mark.t0 : hit.t0) - 1;
@@ -193,7 +199,7 @@
     show('[data-act=neans][data-o="' + U.chosen + '"]');
   };
   K.nec = function (e) { var n = e.target && e.target.tagName; if (n === "INPUT" || n === "SELECT") return; if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); scroll(U.t + (e.key === "ArrowRight" ? 1 : -1)); } };
-  function open(id) { L.withData("nel", s(S.title), ["eeg/cases.json"], function (d) { D = d.cases; if (!M()) return; if (id) start(id); else list(); }); }
+  function open(id) { L.withData("nel", s(S.title), ["eeg/cases.json"], function (d) { D = d.cases; if (!M()) return; REAL.load("real.json").then(function () { if (!host.isOpen()) return; if (id) start(id); else list(); }); }); }
   function list(focus) { L.screen({ view: "nel", title: s(S.title), again: list, back: function () { L.toLabs("eeg"); }, focus: focus, html: '<p class="ol-lede">' + h(S.intro) + '</p><p class="ne-note">' + h(S.p1) + "</p>" + L.caseList("eeg", D, { act: "necase", name: function (x) { return s(S.patient, { n: D.indexOf(x) + 1 }); }, line: function (x) { return L.who(x) + ". " + I.t(x.hook); } }) }); }
   A.necase = function (b) { start(b.getAttribute("data-t")); };
   function start(id) {

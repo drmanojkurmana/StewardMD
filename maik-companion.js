@@ -317,7 +317,6 @@
   var RISE = { heart: 1, sparkle: 1, zz: 1 };
 
   var CSS =
-    ".maik-cmp:has(>.mkc:not(.mkc-hidden) canvas){margin-top:24px}" +
     ".mkc{position:absolute;left:0;right:0;top:-36px;height:36px;pointer-events:none;z-index:1;overflow:visible}" +
     ".mkc-a{position:absolute;left:0;bottom:1px;width:46px;height:54px;pointer-events:auto;cursor:pointer;will-change:transform;transform-origin:23px 100%;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;filter:drop-shadow(0 1px 1.2px rgba(8,19,26,.26))}" +
     ".mkc-a::after{content:'';position:absolute;inset:-8px}" +

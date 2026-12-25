@@ -119,8 +119,8 @@
   }
 
   function isImagePath(p) {
-    // Pictures and clips. mp4 and jpeg use the same short-lived signed URL as webp (the bank streams the bytes).
-    return /\.(?:webp|svg|png|jpe?g|mp4)$/i.test(String(p || ""));
+    // Pictures, clips and the shared 3D patient (glb). mp4 and jpeg use the same short-lived signed URL as webp (the bank streams the bytes).
+    return /\.(?:webp|svg|png|jpe?g|mp4|glb)$/i.test(String(p || ""));
   }
 
   function extractBankPath(urlOrPath) {

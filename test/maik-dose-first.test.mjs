@@ -18,6 +18,8 @@ const src = readFileSync(at("/maik-local.js"), "utf8");
 new Function("window", "document", src)(window, doc);
 const L = window.SMD_MAIK_LOCAL, P = await L.loadProtocols(); await CARDS.answer("dengue", [], () => false);
 const ask = async (q, history = []) => ((await L.answer({ question: q, asked: q, history }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+// What is put FIRST as a single dose. The whole page, which the app always ended on for these questions and now shows without the model, is not that.
+const lead = async (q) => { const t = await ask(q), page = await L.pageDecides({ question: q, asked: q, history: [] }, {}); return page && t.startsWith(page) ? "" : t; };
 const drugs = (id) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + id + ".json"), "utf8")).drugs;
 const line = (id, start) => { const x = drugs(id).find((d) => d.name.startsWith(start)); return "- " + x.name + ": " + x.dose; };
 
@@ -36,10 +38,10 @@ test("the dose line is the page's own, word for word, right under the title", as
 test("another drug's dose is never shown", async () => {
   assert.doesNotMatch(await ask("community acquired pneumonia amoxicillin dose"), /^\*\*.*\n- Amoxicillin-clavulanate/);
   assert.doesNotMatch(await ask("bacterial meningitis ceftriaxone dose child 12 kg"), /^\*\*.*\n- Adjunctive steroid/);
-  assert.equal(await ask("bleeding pneumonia dose"), "");
+  assert.equal(await lead("bleeding pneumonia dose"), "");
 });
 test("a standard dose is not offered where it may not fit", async () => {
-  for (const q of ["enoxaparin dose DVT renal failure", "SVT adenosine failed, next dose", "septic shock noradrenaline 5 mcg dose ok?", "hyperkalaemia salbutamol dose in pregnancy", "VT on warfarin, amiodarone dose"]) assert.equal(await ask(q), "", q);
+  for (const q of ["enoxaparin dose DVT renal failure", "SVT adenosine failed, next dose", "septic shock noradrenaline 5 mcg dose ok?", "hyperkalaemia salbutamol dose in pregnancy", "VT on warfarin, amiodarone dose"]) assert.equal(await lead(q), "", q);
 });
 test("a grouped line is shown whole, with any line that says to avoid the drug", async () => {
   assert.ok((await ask("status epilepticus child 10 kg lorazepam dose")).split("\n")[1].startsWith(line("status-epilepticus-in-children", "1st-line")));
