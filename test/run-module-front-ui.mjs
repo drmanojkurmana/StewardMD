@@ -36,8 +36,10 @@ for (const [x, q, want, re] of Q) {
   await a.ev(`["introPoster","splash","accountGate","introOverlay","smdBootSplash","smdFlowCover"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); window.SMD_ACCOUNT=window.SMD_ACCOUNT||{}; SMD_ACCOUNT.profile=function(){return {signedIn:true,name:"T"}}`);
   if (x) { await a.ev(`SMD_openRoute(${JSON.stringify(x)})`); await sleep(4500); }
   await a.ev(`SMD_askMaik("")`); await sleep(1500); await a.ask(q); await sleep(2600);
-  const pick = await a.ev(`var b=[].slice.call(document.querySelectorAll("#maikBody .maik-b.ai")).pop();var t=b?[].slice.call(b.querySelectorAll("button")).filter(function(y){return /^(open|start)/i.test(y.innerText.trim())})[0]:null;if(!t)return "";t.click();return t.innerText.trim()`); await sleep(6500);
-  const top = await a.ev(`return ${TOPR}`), txt = await a.ev(`var e=document.getElementById(${JSON.stringify(want)});return e?e.innerText.replace(/\\s+/g," ").slice(0,900):""`);
+  const pick = await a.ev(`var b=[].slice.call(document.querySelectorAll("#maikBody .maik-b.ai")).pop();var t=b?[].slice.call(b.querySelectorAll("button")).filter(function(y){return /^(open|start)/i.test(y.innerText.trim())})[0]:null;if(!t)return "";t.click();return t.innerText.trim()`); await sleep(2500);
+  let top = ""; for (let i = 0; i < 40 && top !== want; i++) { await sleep(500); top = await a.ev(`return ${TOPR}`); }
+  await sleep(2000); top = await a.ev(`return ${TOPR}`);   // still in front once it has settled
+  const txt = await a.ev(`var e=document.getElementById(${JSON.stringify(want)});return e?e.innerText.replace(/\\s+/g," ").slice(0,900):""`);
   const good = top === want && (!re || re.test(txt));
   let back = ""; if (x && want !== (await a.ev(`return (window.SMD_FRONT&&SMD_FRONT.ROUTE||{})[${JSON.stringify(x)}]||""`))) { for (let i = 0; i < 6; i++) { const now = await a.ev(`return ${TOPR}`); if (now !== want) break; await a.ev(`SMD_SWIPE_BACK.goBack()`); await sleep(1100); } back = await a.ev(`return ${TOPR}`); }
   if (!good) bad++; console.log(good ? "OK  " : "BAD ", `[${x || "home"}] "${q}" tap:${pick} -> top ${top}${back ? " | after Back: " + back : ""}${good ? "" : " | " + txt.slice(0, 110) + " " + a.logs.filter((l) => /^EXC/.test(l)).slice(-1)}`);
