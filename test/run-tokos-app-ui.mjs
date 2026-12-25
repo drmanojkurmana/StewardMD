@@ -68,6 +68,8 @@ try {
   const ENG = /\/(specialty(-(core|data|stage|shell|learn|bank|explore|tools|notes))?\.(js|css)|tokos(-core|-data|-stage|-ctg|-calipers)?\.(js|css)|tokos-models\/)/;
   ok(reqs.some((u) => new RegExp("tokos-loader\\.js\\?v=" + TOK).test(u)) && !reqs.some((u) => ENG.test(u)), "app boot loads tokos-loader.js and no engine or Tokós file" + (reqs.filter((u) => ENG.test(u)).length ? ": " + reqs.filter((u) => ENG.test(u)).join(", ") : ""));
   ok(await until(tile, 10000), "default (no flag): the Tokós home tile renders without being added from Add Tool");
+  // Everything below starts from the tile: with it missing, add it as Add Tool does, so one fault is reported once.
+  if (await ev(tile) !== true) { await ev(`localStorage.setItem("smd_home_tools", JSON.stringify({ tokos: true })); return 1;`); await load(BASE); await until(tile, 10000); }
   await ev(`var t=document.querySelector('.rnav-tile[data-act=tokos]'); t.focus(); t.click(); return 1;`);
   ok(await until(`return TOKOS.isOpen() && !!document.getElementById("smdTokos");`, 10000), "tile opens the Tokós overlay");
   // Opening Tokós loads the engine and the host
