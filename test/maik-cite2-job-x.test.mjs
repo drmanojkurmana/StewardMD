@@ -312,7 +312,7 @@ test("X3+5: shoulder-dystocia description brings its page in beside the picked P
   const r = await callApi("explain", { package: pkg, cite2: 1 }, fetchImpl);
   assert.equal(r.status, 200);
   assert.deepEqual(r.data.pickedConditions, ["Shoulder dystocia"]);
-  assert.deepEqual(r.data.pickedProtocols, ["postpartum-haemorrhage"]);
+  assert.deepEqual(r.data.pickedProtocols, ["shoulder-dystocia", "postpartum-haemorrhage"], "the named condition's own protocol goes first (page added 2026-12-25)");
   const prompt = calls.explain.join("\n");
   const block = sourcesBlock(prompt);
   assert.ok(block.includes("Postpartum haemorrhage"), "picked protocol still a numbered source");
