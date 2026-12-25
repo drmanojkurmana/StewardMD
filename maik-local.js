@@ -4459,6 +4459,7 @@
         return answerOnce({ question: T.prompt(past ? "Earlier: " + past + "\nNow: " + plan : q, rows) }, o, onDelta && function (t) { var s = T.finish(t, rows, q, true); if (s && s !== last) { last = s; onDelta(s); } });
       }).then(function (r) {
         var t = r && r.text ? T.finish(full || r.text, rows, q) : ""; if (!t) return null;
+        if (onDelta) try { onDelta(t); } catch (e) {}   // the rest of the page's lines, handed over like any page answer
         r.text = t; r.step = true; r.checked = true; r.protocol = true; r.grounded = true; r.refs = []; r.sources = []; return r;
       });
     }).catch(function () { return null; });
