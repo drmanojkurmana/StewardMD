@@ -19,7 +19,7 @@ let clock = 1;
 export const fail = { commits: false };
 mock.module("../../functions/_fbfirestore.js", {
   namedExports: {
-    fsGet: async (_e, path) => { const d = docs.get(path); return d ? { id: path, name: path, fields: { ...d.fields }, updateTime: d.updateTime } : null; },
+    fsGet: async (_e, path) => { const d = docs.get(path); return d ? { id: path.split("/").pop(), name: path, fields: { ...d.fields }, updateTime: d.updateTime } : null; },
     fsQuery: async (_e, coll, opts) => {
       const where = opts && opts.where, limit = (opts && opts.limit) || 100, out = [];
       for (const [path, d] of docs) {

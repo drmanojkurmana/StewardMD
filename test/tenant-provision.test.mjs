@@ -102,7 +102,7 @@ test("only the platform owner may mint kind:institution through the queue route"
     "the queue org-create route must refuse a self-served institution");
   assert.match(q, /String\(body && body\.kind\) === "institution" && !\(await ownerOK\(request, env\)\)/,
     "the refusal must be gated on ownerOK, not on a client-supplied claim");
-  assert.match(q, /import \{ ownerEmails, ownerOK \}/, "ownerOK must actually be imported");
+  assert.match(q, /import \{[^}]*\bownerOK\b[^}]*\} from "\.\.\/\.\.\/_adminauth\.js"/, "ownerOK must actually be imported");
 });
 
 test("the eLOGBook console offers no self-serve create button", () => {

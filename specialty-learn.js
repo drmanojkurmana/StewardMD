@@ -247,7 +247,7 @@
       });
     }
 
-    // Lively Lessons header for hosts without a configured hub (Tokos keeps its own Today card):
+    // Lively Lessons header for hosts without a configured hub (a host with its own hub keeps its own Today card):
     // serif-italic headline, real count-up stats and progress, existing tokens only.
     function livelyHeadHtml() {
       var ids = allIds(), done = doneCount(ids), pct = ids.length ? Math.round(done * 100 / ids.length) : 0;

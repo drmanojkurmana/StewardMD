@@ -216,7 +216,7 @@ test("loader order: core, then the Bluetooth adapter, then the UI, (no internet 
   assert.ok(order.every((i) => i >= 0), "all SyncProbe files are listed");
   assert.ok(order[0] < order[1] && order[1] < order[2], "adapter before the UI");
   assert.equal(loader.indexOf('"kardia-sync-relay.js", "kardia-syncprobe.js"'), -1, "owner 2026-10-27: SyncProbe pairs over Bluetooth only, the relay is not loaded");
-  assert.match(loader, /var V = "krd\d+"/);   // any bump; the test is about load order
+  assert.match(loader, /var V = "krd\d+(?:-[^"]*)?"/);   // any bump; the test is about load order
   const build = readFileSync(new URL("../scripts/build-www.sh", import.meta.url), "utf8");
   assert.match(build, /for f in \*\.js/, "root glob already copies the SyncProbe files, so no build script entry is needed");
 });

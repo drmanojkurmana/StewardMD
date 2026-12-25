@@ -537,7 +537,7 @@ body.sp-lock { overflow: hidden; }
 }
 
 /* Lively Lessons (lnliv1): shared specialty Learn header for hosts without a configured hub.
-   Existing --sp-* tokens only, zero new colours. Tokos (hubToday, no .ln-lively) is untouched:
+   Existing --sp-* tokens only, zero new colours. A host with hubToday (no .ln-lively) is untouched:
    every grouped/stagger rule below is gated on :has(.ln-lively). */
 .sp-root .ln-lively { margin: 2px 0 18px; }
 .sp-root .ln-lively-eye { margin: 0 0 4px; font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--sp-mut); }

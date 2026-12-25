@@ -318,7 +318,7 @@ ok(!r.pageErrors.length, "no script errors", r.pageErrors[0]);
 // Phase 1 U4: no phone number, Aadhaar-shaped number or master chart row in any request.
 const LEAK = /(^|[^\d.])([6-9]\d{9}|\d{12})(?![\d.])|\bP\d{1,2}"?\s*,\s*"?\d{2}\b/;
 // Percent codes are read as text; 911280405587 is this app's own public Firebase number.
-const plainReq = (s) => s.replace(/%25/g, "%").replace(/%([0-7][0-9a-f])/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\b911280405587\b|[0-9a-f]{32,}/g, "");
+const plainReq = (s) => s.replace(/%25/g, "%").replace(/%([0-7][0-9a-f])/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\b911280405587\b|[0-9a-f]{32,}|\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b/g, "");   // random ids: a UUID can end in 12 digits
 ok(["P7,37,Pathway", "P7%2C37", '["P12","41"]', "tel=9876543210", "id%3A123412341234"].every((t) => LEAK.test(plainReq(t))), "the scan catches a planted patient row");
 for (const a of r.sent) a.req = plainReq(a.req);
 const leak = r.sent.find((a) => LEAK.test(a.req));

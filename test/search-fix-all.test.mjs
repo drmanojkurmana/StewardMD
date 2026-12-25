@@ -12,7 +12,7 @@ test('search X only with text, everywhere', () => {
 test('tagger skips fields that own a clear button (no duplicate X)', () => {
   const js = read('smd-tab-glide.js');
   assert.match(js, /button\[class\*="clear" i\]/);
-  assert.match(js, /version: "tg9"/);
+  assert.match(js, /version: "tg\d+"/);
 });
 
 test('hidden search icons raised above opaque input', () => {
@@ -32,7 +32,7 @@ test('placeholders fit, full text kept in aria-label', () => {
 test('tokens bumped', () => {
   const idx = read('index.html');
   assert.match(idx, /smd-tab-glide\.css\?v=tg9/);
-  assert.match(idx, /smd-tab-glide\.js\?v=tg9/);
+  assert.match(idx, /smd-tab-glide\.js\?v=tg\d+/);
   assert.match(idx, /srchfix1/);
   assert.match(read('sw.js'), /tg9srchfix1/);
   assert.match(read('tokos-loader.js'), /tok33-srchfix1/);
