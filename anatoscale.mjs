@@ -6,10 +6,13 @@
 import * as THREE from "./vendor/three/three.module.min.js";
 import { OrbitControls } from "./vendor/three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "./vendor/three/addons/environments/RoomEnvironment.js";
+import { tissueMaterial } from "./organ-tissue.mjs";
 
 const CREDIT_ANATOMY = "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan";
+const CREDIT_ORGANS = "Organ models adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0";
 const CREDIT_MOLECULES = "Molecular coordinate sets built from wwPDB entries (CC0), cited per structure.";
 const ATLAS_MEDIA_DEFAULT = "https://media.stewardmd.in/atlas";
+const ATLAS_LIVE = "https://stewardmd.in"; // a pack that is not on the media host yet
 const CACHE_NAME = "anatoscale-v1";
 const MANIFEST_URL = "/atlas/anatoscale/manifest.json";
 
@@ -44,8 +47,6 @@ const PART_LABELS = {
   veinbranch: "Systemic veins",
   pulmart: "Pulmonary arteries",
   pulmvein: "Pulmonary veins",
-  hair: "Scalp hair",
-  brows: "Eyebrows",
   muscles: "Named skeletal muscles",
   parietal: "Parietal lobe",
   frontal: "Frontal lobe",
@@ -107,7 +108,16 @@ const PART_LABELS = {
   rectum: "Rectum",
   esophagus: "Esophagus",
   jejunum: "Jejunum",
-  ileum: "Ileum"
+  ileum: "Ileum",
+  aorticValve: "Aortic valve",
+  costalCartilage: "Costal cartilage",
+  caudateLobe: "Caudate lobe of liver",
+  bileDuct: "Bile duct",
+  arteries: "Coeliac and mesenteric arteries",
+  taeniae: "Taeniae coli",
+  renalVessels: "Renal vessels",
+  discs: "Intervertebral discs",
+  brainstem: "Brainstem"
 };
 
 const WHOLE_TO_ORGAN = {
@@ -125,7 +135,12 @@ const WHOLE_TO_ORGAN = {
   kidneys: "organ",
   aorta: "heart",
   ivc: "heart",
-  portal: "liver"
+  portal: "liver",
+  coronaryArteries: "heart",
+  trachea: "lungs",
+  larynx: "lungs",
+  esophagus: "gut",
+  brainstem: "brain"
 };
 
 const SUBUNIT_INFO = [
@@ -258,7 +273,16 @@ const ANATOMY_COLORS = {
   leftLobe: 0xB8523E,
   hepaticArtery: 0xEE4252,
   gutVeins: 0x5C78CF,
-  veins: 0x4C80D4
+  veins: 0x4C80D4,
+  aorticValve: 0xF2D9A6,
+  costalCartilage: 0xCFE3EA,
+  caudateLobe: 0xC77B4E,
+  bileDuct: 0x7FBF4D,
+  arteries: 0xE05555,
+  taeniae: 0xF0DFC0,
+  renalVessels: 0x7A6FD0,
+  discs: 0xBFD8E2,
+  brainstem: 0xD9C08A
 };
 
 const SCALE_LABELS = {
@@ -514,7 +538,18 @@ export function parseNodeName(name) {
   return { name: raw, key, side, fma, label };
 }
 
+// The organ packs of anatoscale_organs.py store whole numbers marked "normalized": they stand for 0..1 (or -1..1).
 function readAccessor(gltf, binView, accessorIdx) {
+  const raw = readAccessorRaw(gltf, binView, accessorIdx);
+  const acc = gltf.accessors[accessorIdx];
+  const top = acc.normalized ? { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 }[acc.componentType] : 0;
+  if (!top) return raw;
+  const out = new Float32Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = Math.max(-1, raw[i] / top);
+  return out;
+}
+
+function readAccessorRaw(gltf, binView, accessorIdx) {
   const acc = gltf.accessors[accessorIdx];
   if (!acc) throw new Error("Missing GLB accessor " + accessorIdx);
   const bv = gltf.bufferViews[acc.bufferView];
@@ -631,7 +666,9 @@ export function parseGlb(input) {
         if (attrs.POSITION === undefined) continue;
         const positions = readAccessor(gltf, binSlice, attrs.POSITION);
         const colors = attrs.COLOR_0 !== undefined ? readAccessor(gltf, binSlice, attrs.COLOR_0) : null;
-        const mid = attrs._MID !== undefined ? readAccessor(gltf, binSlice, attrs._MID) : null;
+        const fib = attrs._FIB !== undefined ? new Float32Array(readAccessor(gltf, binSlice, attrs._FIB)) : null; // where a corner lies across and along its muscle (80 cm = 65535), and the muscle's number
+        let mid = attrs._MID !== undefined ? readAccessor(gltf, binSlice, attrs._MID) : null;
+        if (fib) { mid = new Float32Array(fib.length / 4); for (let i = 0; i < mid.length; i++) { mid[i] = fib[i * 4 + 3]; for (let k = 0; k < 3; k++) fib[i * 4 + k] *= 80 / 65535; fib[i * 4] -= 40; fib[i * 4 + 1] -= 40; } }
         const indices = prim.indices !== undefined ? readAccessor(gltf, binSlice, prim.indices) : null;
         const colorComp = attrs.COLOR_0 !== undefined && gltf.accessors[attrs.COLOR_0].type === "VEC4" ? 4 : 3;
         outNodes.push({
@@ -643,6 +680,8 @@ export function parseGlb(input) {
           positions,
           colors,
           colorComp,
+          fib,
+          lit: !!(gltf.asset && gltf.asset.extras && gltf.asset.extras.lit),
           mid,
           indices,
           matrix: world.toArray()
@@ -795,8 +834,8 @@ export function validateManifest(manifest) {
   if (!Array.isArray(manifest.muscleNames) || manifest.muscleNames.length !== 201) {
     errs.push("muscleNames must contain 201 entries");
   }
-  if (!Array.isArray(manifest.wholeBody) || manifest.wholeBody.length !== 5) {
-    errs.push("wholeBody must contain 5 entries");
+  if (!Array.isArray(manifest.wholeBody) || manifest.wholeBody.length !== 4) {
+    errs.push("wholeBody must contain 4 entries");
   }
   if (!Array.isArray(manifest.organs) || manifest.organs.length !== 6) {
     errs.push("organs must contain 6 entries");
@@ -858,7 +897,7 @@ function createRuntime() {
       skin: true
     },
     organFadeShell: true,
-    colorByRegion: true,
+    colorByRegion: false,
     laterality: "all", // "all" | "L" | "R"
     isolatedKey: null,
     selected: null,
@@ -1061,6 +1100,7 @@ function createRuntime() {
     const mUrl = mediaUrl(entry.url);
     if (mUrl && mUrl !== entry.url) urls.push(mUrl);
     urls.push(entry.url);
+    if (mUrl !== entry.url && window.SMD_IS_NATIVE) urls.push(ATLAS_LIVE + entry.url);
 
     const cacheHelper = window.SMD_THOREX_MODEL_CACHE;
     let lastErr = null;
@@ -1129,7 +1169,10 @@ function createRuntime() {
     if (node.indices) {
       geom.setIndex(new THREE.BufferAttribute(node.indices.slice(), 1));
     }
-    if (node.colors) {
+    if (node.lit) {
+      if (node.fib) geom.setAttribute("fib", new THREE.BufferAttribute(node.fib, 4));
+      geom.setAttribute("lit", new THREE.BufferAttribute(new Float32Array(node.colors), 4));
+    } else if (node.colors) {
       const nVerts = posCopy.length / 3;
       const rgb = new Float32Array(nVerts * 3);
       const stride = node.colorComp || 4;
@@ -1308,6 +1351,7 @@ function createRuntime() {
 
   function applyColorModeToMesh(mesh) {
     const ud = mesh.userData || {};
+    if (ud.stdMat && ud.stdMat.userData.teach) { ud.stdMat.userData.teach(state.colorByRegion); return; }
     if (!ud.origColors || !ud.regionColors) return;
     const colAttr = mesh.geometry && mesh.geometry.getAttribute("color");
     if (!colAttr) return;
@@ -1361,7 +1405,7 @@ function createRuntime() {
         if (ud.key === "skin") vis = state.layers.skin;
         else if (ud.key === "fat") vis = false;
         else if (ud.key === "muscle") vis = false;
-        else if (ud.key === "skeleton") vis = state.layers.skeleton;
+        else if (ud.key === "skeleton" || ud.key === "costalCartilage") vis = state.layers.skeleton;
         else vis = state.layers.organs;
       } else if (grp === "body_extra") {
         vis = state.layers.extra;
@@ -1413,7 +1457,7 @@ function createRuntime() {
   function applyOrganStyles() {
     if (state.mode !== "organ") return;
     const isSel = state.selected && state.selected.type === "part";
-    const shellKeys = new Set(["skull", "ribs", "sternum", "diaphragm"]);
+    const shellKeys = new Set(["skull", "ribs", "sternum", "costalCartilage", "teeth", "diaphragm"]);
     for (const m of activeMeshes) {
       const ud = m.userData || {};
       const sideOk = state.laterality === "all" || !ud.side || ud.side === "M" || ud.side === state.laterality;
@@ -1458,6 +1502,7 @@ function createRuntime() {
 
   function highlightMuscleMid(mid) {
     selectedMuscleMid = mid;
+    if (muscleMesh && muscleMesh.userData.stdMat.userData.pick) { muscleMesh.userData.stdMat.userData.pick(mid); needsRender = true; return; }
     if (!muscleMesh || !muscleBaseColors) return;
     const geom = muscleMesh.geometry;
     const colAttr = geom.getAttribute("color");
@@ -1513,19 +1558,20 @@ function createRuntime() {
   }
 
   function addParsedGlbToScene(parsed, packId) {
-    const shellKeys = new Set(["skin", "skull", "ribs", "sternum", "diaphragm"]);
+    const shellKeys = new Set(["skin", "skull", "ribs", "sternum", "costalCartilage", "teeth", "diaphragm"]);
     for (const node of parsed.nodes) {
       const geom = makeGeometryFromGlbNode(node);
       const isSkin = node.key === "skin";
       const isShell = shellKeys.has(node.key);
       const colAttr = geom.getAttribute("color");
-      const origColors = colAttr ? new Float32Array(colAttr.array) : null;
+      const living = !!node.lit;
+      const origColors = colAttr && !living ? new Float32Array(colAttr.array) : null;
       const dotHex = colorHexForKey(node.key, 0x8AA8C0);
       const regionColors = origColors && ANATOMY_COLORS[node.key] !== undefined && packId !== "muscles"
         ? buildRegionColors(origColors, dotHex)
         : null;
 
-      const stdMat = new THREE.MeshStandardMaterial({
+      const stdMat = living ? tissueMaterial(node.key, { teach: dotHex, fibres: !!node.fib }) : new THREE.MeshStandardMaterial({
         vertexColors: true,
         roughness: node.key === "skeleton" || node.key === "skull" || node.key === "teeth" ? 0.58 : (node.key === "heart" || node.key === "aorta" || node.key === "coronaryArteries" ? 0.38 : 0.48),
         metalness: 0.06,
@@ -1561,6 +1607,7 @@ function createRuntime() {
         restBox,
         restCenter
       };
+      if (living) stdMat.userData.teach(state.colorByRegion);
       if (regionColors && state.colorByRegion && colAttr) {
         colAttr.array.set(regionColors);
         colAttr.needsUpdate = true;
@@ -1571,7 +1618,7 @@ function createRuntime() {
       if (fresnelMat) activeDisposables.push(fresnelMat);
       if (packId === "muscles" && node.mid) {
         muscleMesh = mesh;
-        muscleBaseColors = new Float32Array(geom.getAttribute("color").array);
+        muscleBaseColors = living ? null : new Float32Array(geom.getAttribute("color").array);
       }
     }
     rebuildExplodeCenter();
@@ -1596,7 +1643,7 @@ function createRuntime() {
     labelsEl.innerHTML = "";
     labelAnchors = [];
     const seen = new Set();
-    const skipKeys = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "diaphragm", "nasalcart", "artbranch", "veinbranch"]);
+    const skipKeys = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "costalCartilage", "taeniae", "diaphragm", "nasalcart", "artbranch", "veinbranch"]);
     const maxLabels = window.innerWidth < 768 ? 7 : 12;
 
     const candidates = [];
@@ -1765,7 +1812,6 @@ function createRuntime() {
       const needed = ["body", "body_extra"];
       if (state.layers.vessels) needed.push("vessels");
       if (state.layers.muscles) needed.push("muscles");
-      if (state.layers.skin) needed.push("hair");
 
       for (let i = 0; i < needed.length; i++) {
         const id = needed[i];
@@ -1774,6 +1820,10 @@ function createRuntime() {
         });
         if (tok !== loadToken) return;
         addParsedGlbToScene(parsed, id);
+        if (i === 0) { // show the body at once, the rest joins it
+          applyWholeBodyVisibility();
+          if (!opts || !opts.keepCamera) frameCameraToBox(visibleBox(), new THREE.Vector3(0.24, 0.06, 1), true);
+        }
       }
       applyWholeBodyVisibility();
       if (selectedMuscleMid >= 0) highlightMuscleMid(selectedMuscleMid);
@@ -1795,8 +1845,8 @@ function createRuntime() {
 
   async function toggleWholeLayer(layerKey) {
     state.layers[layerKey] = !state.layers[layerKey];
-    if (state.layers[layerKey] && (layerKey === "vessels" || layerKey === "muscles" || layerKey === "skin")) {
-      const packId = layerKey === "skin" ? "hair" : layerKey;
+    if (state.layers[layerKey] && (layerKey === "vessels" || layerKey === "muscles")) {
+      const packId = layerKey;
       const alreadyInScene = activeMeshes.some((m) => m.userData.packId === packId);
       if (!alreadyInScene) {
         const tok = loadToken;
@@ -2254,7 +2304,7 @@ function createRuntime() {
   }
 
   function makeUmGlbMeshes(parsed, packId, targetGroup, isShellFade) {
-    const shellKeys = new Set(["skin", "skull", "ribs", "sternum", "diaphragm"]);
+    const shellKeys = new Set(["skin", "skull", "ribs", "sternum", "costalCartilage", "teeth", "diaphragm"]);
     const meshes = [];
     for (const node of parsed.nodes) {
       if (node.key === "fat" || node.key === "muscle") continue;
@@ -2262,7 +2312,7 @@ function createRuntime() {
       const isSkin = node.key === "skin";
       const isShell = shellKeys.has(node.key);
       const colAttr = geom.getAttribute("color");
-      if (colAttr && ANATOMY_COLORS[node.key] !== undefined && packId !== "muscles") {
+      if (colAttr && !node.lit && ANATOMY_COLORS[node.key] !== undefined && packId !== "muscles") {
         const stained = buildRegionColors(colAttr.array, colorHexForKey(node.key, 0x8AA8C0));
         colAttr.array.set(stained);
         colAttr.needsUpdate = true;
@@ -2281,6 +2331,8 @@ function createRuntime() {
         );
         baseOpacity = isLight ? (isSkin ? 0.24 : 0.36) : (isSkin ? 0.26 : 0.40);
         isFresnel = true;
+      } else if (node.lit) {
+        mat = tissueMaterial(node.key, { fibres: !!node.fib });
       } else {
         mat = new THREE.MeshStandardMaterial({
           vertexColors: true,
@@ -2537,7 +2589,7 @@ function createRuntime() {
 
     try {
       // 1. Preload whole human layers
-      const wholeIds = ["body", "body_extra", "vessels", "hair"];
+      const wholeIds = ["body", "body_extra", "vessels"];
       const parsedWhole = {};
       for (let i = 0; i < wholeIds.length; i++) {
         const parsed = await ensureGlbParsed("whole", wholeIds[i], (p) => {
@@ -3045,7 +3097,7 @@ function createRuntime() {
     if (!infoBodyEl || !manifest) return;
     const activeMol = state.mode === "molecule" ? manifest.molecules.find((m) => m.id === state.molId) : null;
     let html = '<div class="as-credit-block"><p>Educational reference only. Not for clinical diagnosis or patient care decisions.</p></div>';
-    html += '<div class="as-sec-label">Anatomy attribution</div><div class="as-credit-block"><p>' + esc(CREDIT_ANATOMY) + '</p><p>' + esc(CREDIT_MOLECULES) + "</p></div>";
+    html += '<div class="as-sec-label">Anatomy attribution</div><div class="as-credit-block"><p>' + esc(CREDIT_ANATOMY) + '</p><p>' + esc(CREDIT_ORGANS) + '</p><p>' + esc(CREDIT_MOLECULES) + "</p></div>";
     if (activeMol) {
       html += '<div class="as-sec-label">Active structure source</div><div class="as-credit-block"><p><b>' + esc(activeMol.title) + ':</b> ' + esc(activeMol.source) + "</p></div>";
     }
@@ -3597,7 +3649,7 @@ function createRuntime() {
       } else if (state.mode === "whole") {
         const pulse = Math.exp(-Math.pow(((simTime * 1.15) % 1 - 0.34) / 0.08, 2));
         for (const m of activeMeshes) {
-          if (m.userData && (m.userData.key === "heart" || m.userData.key === "aorta")) {
+          if (m.userData && (m.userData.key === "heart" || m.userData.key === "coronaryArteries" || m.userData.key === "aorta")) {
             const s = 1 + 0.025 * pulse;
             m.scale.set(s, s, s);
           }
@@ -3878,7 +3930,7 @@ function createRuntime() {
         frameCameraToBox(visibleBox(), new THREE.Vector3(0.32, 0.14, 1), false);
         renderToolbar();
       } else if (act === "colorRegion") {
-        state.colorByRegion = !state.colorByRegion;
+        state.colorByRegion = !state.colorByRegion; // living colours, or the teaching colours over them
         if (state.mode === "whole") applyWholeBodyVisibility();
         else applyOrganStyles();
         renderToolbar();

@@ -44,9 +44,9 @@ test("manifest schema and 201 muscle names", () => {
   assert.ok(manifest.muscleNames.every((n) => typeof n === "string" && n.trim().length > 0));
 });
 
-test("all 27 packs exist with matching SHA-256 and raw/gz sizes", () => {
+test("all 26 packs exist with matching SHA-256 and raw/gz sizes", () => {
   const all = [...manifest.wholeBody, ...manifest.organs, ...manifest.molecules];
-  assert.equal(all.length, 27);
+  assert.equal(all.length, 26);
   for (const entry of all) {
     loadPack(entry);
   }
@@ -193,4 +193,35 @@ test("zero em-dashes and zero emojis in user-facing AnatoScale files", () => {
     assert.ok(!text.includes("\u2014"), `${rel} must not contain em-dash`);
     assert.ok(!emojiRe.test(text), `${rel} must not contain emoji`);
   }
+});
+
+test("rebuilt organs and body: baked shade, no stray corner, all 201 muscles drawn, no wig", async () => {
+  const names = new Set();
+  for (const e of [...manifest.organs, ...manifest.wholeBody]) {
+    const g = parseGlb(gunzipSync(readFileSync(join(ROOT, e.url.slice(1)))));
+    assert.ok(g.nodes.length, e.id);
+    for (const n of g.nodes) {
+      assert.equal(n.lit, true, `${e.id} ${n.name} carries its light`);
+      assert.equal(n.colorComp, 4);
+      let dark = 0, top = 0;
+      for (let i = 0; i < n.colors.length; i += 4) { const v = n.colors[i]; assert.ok(v >= 0 && v <= 1); if (v < 0.05) dark++; if (v > top) top = v; }
+      assert.ok(top > 0.5, `${e.id} ${n.name} is lit somewhere`);
+      assert.ok(dark < n.colors.length / 4 * 0.5, `${e.id} ${n.name} is not black`);
+      for (let i = 0; i < n.positions.length; i += 997) assert.ok(Number.isFinite(n.positions[i]) && Math.abs(n.positions[i]) <= 1.0001);
+      const max = n.positions.length / 3; for (let i = 0; i < n.indices.length; i += 101) assert.ok(n.indices[i] < max);
+      if (n.fib) for (let i = 0; i < n.mid.length; i++) names.add(n.mid[i]);
+    }
+  }
+  assert.equal(names.size, 201);
+  assert.ok(!manifest.wholeBody.some((e) => e.id === "hair"));
+});
+
+test("living tissue: every part has a recipe of its own kind, and a lit material can show teaching colours", async () => {
+  const { recipe, tissueMaterial } = await import("../organ-tissue.mjs");
+  const want = { lv: "heart", aorta: "artery", ivc: "vein", rul: "lung", liver: "liver", jejunum: "bowel", frontal: "cortex", ribs: "bone", teeth: "tooth", eyes: "eye", muscles: "muscle", artbranch: "coronary", veinbranch: "vein" };
+  for (const k in want) assert.equal(recipe(k), want[k], k);
+  const keys = new Set([...manifest.organs].flatMap((o) => o.parts.map((q) => q.key)));
+  const plain = [...keys].filter((k) => recipe(k) === "white" && !/callosum|fornix|midbrain|pons|medulla|cord|vision|ureters|taeniae/.test(k));
+  assert.deepEqual(plain, []);
+  assert.equal(typeof tissueMaterial, "function");
 });
