@@ -982,6 +982,731 @@
       "reviewDate": "2026-08-05",
       "doseTimingSeparation": false,
       "specialistReview": true
+    },
+    {
+      "id": "pair-sacubitril-acei",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "sacubitril"
+        },
+        {
+          "kind": "class",
+          "value": "ace_inhibitor"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Both sacubitril (a neprilysin inhibitor) and ACE inhibitors slow the breakdown of bradykinin.",
+      "effect": "High risk of angioedema, which can close the airway.",
+      "action": "Do NOT co-administer. Stop the ACE inhibitor and wait 36 hours before starting sacubitril/valsartan, and wait 36 hours when switching back.",
+      "monitoring": "Swelling of the face, lips, tongue or throat; breathing difficulty.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=000dc81d-ab91-450c-8eae-8eb74e72296f",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-riociguat-pde5i",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "riociguat"
+        },
+        {
+          "kind": "class",
+          "value": "pde5_inhibitor"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Both raise cyclic GMP and widen blood vessels.",
+      "effect": "Severe hypotension.",
+      "action": "Do NOT co-administer.",
+      "monitoring": "Blood pressure; syncope.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b57509a-3d5d-41d4-8fed-1471e26372a3",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-riociguat-nitrate",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "riociguat"
+        },
+        {
+          "kind": "class",
+          "value": "nitrate"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Both act on the nitric oxide and cyclic GMP pathway.",
+      "effect": "Severe hypotension and syncope.",
+      "action": "Do NOT co-administer riociguat with a nitrate in any form.",
+      "monitoring": "Blood pressure; syncope.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b57509a-3d5d-41d4-8fed-1471e26372a3",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-pethidine-maoi",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "meperidine"
+        },
+        {
+          "kind": "class",
+          "value": "mao_inhibitor"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Pethidine (meperidine) blocks serotonin reuptake while the MAO inhibitor blocks its breakdown.",
+      "effect": "Serotonin syndrome or severe respiratory depression, coma and death.",
+      "action": "Do NOT give pethidine with an MAO inhibitor or within 14 days of stopping one. Use another opioid with care.",
+      "monitoring": "Temperature, rigidity, clonus, agitation, breathing.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=15bc51a8-1e24-4d33-9a2f-05a41c29acf0",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-methyleneblue-serotonergic",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "methylene blue"
+        },
+        {
+          "kind": "class",
+          "value": "serotonergic"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Methylene blue is a potent MAO-A inhibitor.",
+      "effect": "Serious or fatal serotonin syndrome.",
+      "action": "Avoid with SSRIs, SNRIs, MAO inhibitors and other serotonergic drugs. In a life-threatening emergency with no alternative, stop the serotonergic drug and observe closely.",
+      "monitoring": "Temperature, clonus, rigidity, agitation for at least 4 hours after the last dose.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2566ce72-9d19-42e5-80f9-8fc4612b1eff",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-mercaptopurine-xoi",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "mercaptopurine"
+        },
+        {
+          "kind": "class",
+          "value": "xanthine_oxidase_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Xanthine oxidase inhibitors block the breakdown of mercaptopurine.",
+      "effect": "Severe, possibly fatal bone marrow suppression.",
+      "action": "With allopurinol, reduce mercaptopurine to one third to one quarter of the dose. Avoid febuxostat with mercaptopurine.",
+      "monitoring": "Full blood count, frequently after any change.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a366cf3-91f0-4aa4-8f34-a7a27cad8f15",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-ergotamine-cyp3a4strong",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "ergotamine"
+        },
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Strong CYP3A4 inhibitors raise ergot levels sharply.",
+      "effect": "Ergotism: vasospasm with ischaemia of the brain or limbs; amputation has followed.",
+      "action": "Do NOT co-administer with clarithromycin, azole antifungals or protease inhibitors.",
+      "monitoring": "Cold, painful or pale limbs; pulses; neurological signs.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a31ad0c-7bdd-544b-f5df-a99d04cf541c",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-ergotamine-triptan",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "ergotamine"
+        },
+        {
+          "kind": "class",
+          "value": "triptan"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Both constrict blood vessels.",
+      "effect": "Prolonged coronary or peripheral vasospasm.",
+      "action": "Do NOT give within 24 hours of each other.",
+      "monitoring": "Chest pain; limb ischaemia.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01293e09-d49a-411d-9647-6f23318ac201",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-dihydroergotamine-cyp3a4strong",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "dihydroergotamine"
+        },
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Strong CYP3A4 inhibitors raise ergot levels sharply.",
+      "effect": "Ergotism: vasospasm with ischaemia of the brain or limbs; amputation has followed.",
+      "action": "Do NOT co-administer with clarithromycin, azole antifungals or protease inhibitors.",
+      "monitoring": "Cold, painful or pale limbs; pulses; neurological signs.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07a9112c-8c04-4849-8cb3-9463f58731d2",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-dihydroergotamine-triptan",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "dihydroergotamine"
+        },
+        {
+          "kind": "class",
+          "value": "triptan"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Both constrict blood vessels.",
+      "effect": "Prolonged coronary or peripheral vasospasm.",
+      "action": "Do NOT give within 24 hours of each other.",
+      "monitoring": "Chest pain; limb ischaemia.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01293e09-d49a-411d-9647-6f23318ac201",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-ivabradine-cyp3a4strong",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "ivabradine"
+        },
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Strong CYP3A4 inhibitors raise ivabradine levels.",
+      "effect": "Severe bradycardia and conduction block.",
+      "action": "Do NOT co-administer.",
+      "monitoring": "Heart rate; ECG.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=236cc914-7eef-600c-e063-6394a90a4bd1",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-ivabradine-nondhp-ccb",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "ivabradine"
+        },
+        {
+          "kind": "class",
+          "value": "non_dihydropyridine_ccb"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Diltiazem and verapamil raise ivabradine levels and also slow the heart.",
+      "effect": "Marked bradycardia and conduction disturbance.",
+      "action": "Avoid the combination.",
+      "monitoring": "Heart rate; ECG.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=236cc914-7eef-600c-e063-6394a90a4bd1",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-meropenem-valproate",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "meropenem"
+        },
+        {
+          "kind": "generic",
+          "value": "valproic acid"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Carbapenems lower valproate levels quickly and deeply.",
+      "effect": "Loss of seizure control. Raising the valproate dose does not reliably correct it.",
+      "action": "Avoid the combination. Use another antibiotic, or add another antiseizure medicine while the carbapenem is needed.",
+      "monitoring": "Seizures; valproate level.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06d84c55-94ff-46e5-8477-b8881c12eb0a",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-imipenem-valproate",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "imipenem"
+        },
+        {
+          "kind": "generic",
+          "value": "valproic acid"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Carbapenems lower valproate levels quickly and deeply.",
+      "effect": "Loss of seizure control. Raising the valproate dose does not reliably correct it.",
+      "action": "Avoid the combination. Use another antibiotic, or add another antiseizure medicine while the carbapenem is needed.",
+      "monitoring": "Seizures; valproate level.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a1dd9b9-ada1-4bff-9dcb-18961254e9e8",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-ertapenem-valproate",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "ertapenem"
+        },
+        {
+          "kind": "generic",
+          "value": "valproic acid"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Carbapenems lower valproate levels quickly and deeply.",
+      "effect": "Loss of seizure control. Raising the valproate dose does not reliably correct it.",
+      "action": "Avoid the combination. Use another antibiotic, or add another antiseizure medicine while the carbapenem is needed.",
+      "monitoring": "Seizures; valproate level.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=124775ed-1271-4581-be52-b7a08c91283d",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-apixaban-rifampicin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "apixaban"
+        },
+        {
+          "kind": "generic",
+          "value": "rifampin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Rifampicin (rifampin) lowers apixaban levels.",
+      "effect": "Loss of anticoagulant effect: stroke or thrombosis.",
+      "action": "Avoid the combination. Choose an anticoagulant that can be monitored, such as warfarin with frequent INR checks, or heparin.",
+      "monitoring": "Signs of stroke or thrombosis.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=095a08ac-cf0e-497e-a682-ddef38d6b29c",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-rivaroxaban-rifampicin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "rivaroxaban"
+        },
+        {
+          "kind": "generic",
+          "value": "rifampin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Rifampicin (rifampin) lowers rivaroxaban levels.",
+      "effect": "Loss of anticoagulant effect: stroke or thrombosis.",
+      "action": "Avoid the combination. Choose an anticoagulant that can be monitored, such as warfarin with frequent INR checks, or heparin.",
+      "monitoring": "Signs of stroke or thrombosis.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-dabigatran-rifampicin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "dabigatran"
+        },
+        {
+          "kind": "generic",
+          "value": "rifampin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Rifampicin (rifampin) lowers dabigatran levels.",
+      "effect": "Loss of anticoagulant effect: stroke or thrombosis.",
+      "action": "Avoid the combination. Choose an anticoagulant that can be monitored, such as warfarin with frequent INR checks, or heparin.",
+      "monitoring": "Signs of stroke or thrombosis.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13649035-a498-4e31-a7ea-8b18cedceca7",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-midazolam-cyp3a4strong",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "midazolam"
+        },
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong CYP3A4 inhibitors slow midazolam breakdown.",
+      "effect": "Deep, prolonged sedation and respiratory depression.",
+      "action": "Avoid oral midazolam. If IV midazolam is needed, use a much lower dose with monitoring.",
+      "monitoring": "Sedation, breathing rate, SpO2.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06e4f754-72df-4eb4-aaed-b538524f5277",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-fentanyl-cyp3a4strong",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "fentanyl"
+        },
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong CYP3A4 inhibitors raise fentanyl levels.",
+      "effect": "Fatal respiratory depression.",
+      "action": "Avoid if possible. If used, reduce the fentanyl dose and monitor closely, also after the inhibitor is stopped.",
+      "monitoring": "Sedation, breathing rate, SpO2.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c10e465-4117-48ba-a454-23ccb7a3fcc7",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-ethinylestradiol-rifampicin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "ethinyl estradiol"
+        },
+        {
+          "kind": "generic",
+          "value": "rifampin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Rifampicin (rifampin) speeds the breakdown of the contraceptive hormones.",
+      "effect": "Contraceptive failure and unplanned pregnancy.",
+      "action": "Do not rely on the pill, patch or ring. Use a method that is not affected, such as a copper IUD, during treatment and for 28 days after.",
+      "monitoring": "Pregnancy test if bleeding is missed.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0beef9d3-8326-48cf-b89a-fa794902c6c1",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-bedaquiline-rifampicin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "bedaquiline"
+        },
+        {
+          "kind": "generic",
+          "value": "rifampin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Rifampicin (rifampin) lowers bedaquiline levels.",
+      "effect": "Treatment failure and resistance.",
+      "action": "Avoid the combination.",
+      "monitoring": "Treatment response.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1534c9ae-4948-4cf4-9f66-222a99db6d0e",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-ticagrelor-cyp3a4strong",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "ticagrelor"
+        },
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Strong CYP3A4 inhibitors raise ticagrelor levels.",
+      "effect": "Bleeding and breathlessness.",
+      "action": "Avoid the combination.",
+      "monitoring": "Bleeding; haemoglobin.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1225fd45-9b56-1671-ee77-cd0c9f2174a5",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-voriconazole-rifampicin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "voriconazole"
+        },
+        {
+          "kind": "generic",
+          "value": "rifampin"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Rifampicin (rifampin) lowers voriconazole to levels that do not work.",
+      "effect": "Failure of antifungal treatment.",
+      "action": "Do NOT co-administer.",
+      "monitoring": "Choose another antifungal.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08d08721-1f4c-478a-8abf-d9c402d50553",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-clozapine-carbamazepine",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "clozapine"
+        },
+        {
+          "kind": "generic",
+          "value": "carbamazepine"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Carbamazepine lowers clozapine levels and both can suppress the bone marrow.",
+      "effect": "Relapse of psychosis; neutropenia.",
+      "action": "Avoid the combination.",
+      "monitoring": "Absolute neutrophil count; mental state.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09231d80-6343-4a34-bd5b-100c547fd3c9",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-disulfiram-metronidazole",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "disulfiram"
+        },
+        {
+          "kind": "generic",
+          "value": "metronidazole"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Mechanism not fully known.",
+      "effect": "Acute psychosis and confusion.",
+      "action": "Do NOT give disulfiram with metronidazole or within 2 weeks of it.",
+      "monitoring": "Mental state.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07abe950-3565-418c-8086-b804406a8c87",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-bupropion-maoi",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "bupropion"
+        },
+        {
+          "kind": "class",
+          "value": "mao_inhibitor"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Both raise noradrenaline and dopamine.",
+      "effect": "Hypertensive reactions.",
+      "action": "Do NOT co-administer or give within 14 days of an MAO inhibitor.",
+      "monitoring": "Blood pressure.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=004d8121-59d4-46c4-acb8-b2dd097bf556",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-nevirapine-rifampicin",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "nevirapine"
+        },
+        {
+          "kind": "generic",
+          "value": "rifampin"
+        }
+      ],
+      "severity": "major",
+      "mechanism": "Rifampicin (rifampin) lowers nevirapine levels.",
+      "effect": "Loss of HIV control and resistance.",
+      "action": "Avoid the combination.",
+      "monitoring": "Viral load.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2620b114-f53f-44f1-8708-697e86343090",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
+    },
+    {
+      "id": "pair-eplerenone-cyp3a4strong",
+      "type": "pair",
+      "subjects": [
+        {
+          "kind": "generic",
+          "value": "eplerenone"
+        },
+        {
+          "kind": "class",
+          "value": "cyp3a4_strong_inhibitor"
+        }
+      ],
+      "severity": "contraindicated",
+      "mechanism": "Strong CYP3A4 inhibitors raise eplerenone levels.",
+      "effect": "Dangerous hyperkalaemia.",
+      "action": "Do NOT co-administer.",
+      "monitoring": "Potassium; ECG.",
+      "sourceId": "openfda-labeling",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a52bedc-8e2c-4116-a296-a87770676b4a",
+      "evidence": "established",
+      "reviewDate": "2026-12-25",
+      "doseTimingSeparation": false,
+      "specialistReview": false
     }
   ]
 }

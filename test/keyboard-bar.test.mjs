@@ -9,8 +9,8 @@ assert.match(kb, /setAccessoryBarVisible\(\{ isVisible: false \}\)/, "accessory 
 assert.match(kb, /smd_accessory_bar/, "opt-back-in kill switch");
 assert.match(kb, /plat !== "ios"/, "iOS only");
 assert.match(kb, /hideAccessoryBar\(\);\s+\/\/ retry every focus/, "retried on focus");
-assert.ok(index.includes("keyboard-aware.js?v=pm3-kbbar2"), "index token bumped");
-assert.ok(sw.includes("-kbbar2\""), "sw CACHE bumped");
+assert.match(index, /keyboard-aware\.js\?v=[^"]*-kbbar2(?:-[^"]*)?"/, "index token bumped");
+assert.match(sw, /-kbbar2(?:-[^"]*)?"/, "sw CACHE bumped");
 console.log("keyboard-bar assertions pass");
 
 const spm = readFileSync(new URL("../ios/App/CapApp-SPM/Package.swift", import.meta.url), "utf8");

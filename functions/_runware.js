@@ -14,7 +14,7 @@
  * Replies are returned in Gemini's shape so callers keep one parser. Key: RUNWARE_API_KEY (Cloudflare
  * secret, never in the repo). Nothing here logs content. */
 
-import { sseFrames, sseFrameText, sseFrameUsage, sseFrameFinish, sseFrameError } from "./_sse_parse.js";
+import { sseFrames, sseFrameText, sseFrameReasoning, sseFrameUsage, sseFrameFinish, sseFrameError } from "./_sse_parse.js";
 
 export const RUNWARE_CHAT_URL = "https://api.runware.ai/v1/chat/completions";
 export const RUNWARE_TASK_URL = "https://api.runware.ai/v1";
@@ -43,6 +43,14 @@ export function runwareModel(env, model, native) {
 function reasoningEffort(env) {
   const r = String((env && env.RUNWARE_REASONING) || "").trim().toLowerCase();
   return r === "off" ? "" : (r || "none");
+}
+/* Hidden thinking spends the output budget (reasoning tokens count against max_completion_tokens),
+ * so an explicit thinking call carries this many extra tokens on top of the caller's cap. */
+export const REASONING_TOKEN_BUMP = 2500;
+/* The reasoning_effort for one call: an explicit o.reasoning rides only when the caller also set
+ * thinking:true (cite2 writer); every other caller keeps the env default exactly as before. */
+function effectiveReasoning(env, o) {
+  return (o && o.thinking === true && o.reasoning) ? String(o.reasoning) : reasoningEffort(env);
 }
 
 function partMedia(p) {
@@ -74,8 +82,15 @@ export function chatBody(model, parts, o) {
   const b = { model: model, messages: messages, temperature: typeof o.temperature === "number" ? o.temperature : 0.2, max_completion_tokens: o.maxTokens || 1024 };
   if (o.reasoning) b.reasoning_effort = o.reasoning;
   // Runware rejects `thinking` (2026-12-11: "Unsupported parameter 'thinking'; use 'reasoning_effort'"), so thinking off = reasoning_effort none.
+  // An explicit reasoning with thinking:true is honoured even for deepseek (cite2 writer); no other
+  // caller changes: deepseek without thinking:true still gets "none" here.
   if (o.thinking === false || (o.thinking !== true && String(model || "").indexOf("deepseek:") === 0)) {
     b.reasoning_effort = "none";
+  }
+  if (o.thinking === true && b.reasoning_effort && b.reasoning_effort !== "none") {
+    b.max_completion_tokens = (b.max_completion_tokens || 1024) + REASONING_TOKEN_BUMP;
+    // OpenAI models refuse any temperature but the default while they reason (400, live-checked 2026-12-23).
+    if (String(model || "").indexOf("openai:") === 0) delete b.temperature;
   }
   if (o.json) b.response_format = { type: "json_object" };
   if (o.stream) { b.stream = true; b.stream_options = { include_usage: true }; }
@@ -172,7 +187,7 @@ export async function runwareGenerate(env, parts, o, fetchImpl) {
   const useStream = !media && (firstTokenMs > 0 || o.collectStream === true);
   const body = media
     ? [nativeTask(model, parts, o, uuid())]
-    : chatBody(model, parts, Object.assign({}, o, { stream: useStream || undefined, reasoning: reasoningEffort(env) }));
+    : chatBody(model, parts, Object.assign({}, o, { stream: useStream || undefined, reasoning: effectiveReasoning(env, o) }));
   const t0 = Date.now();
   const ctl = new AbortController();
   let tm = null, ftTimer = null, reader = null, onExtAbort = null;
@@ -225,6 +240,10 @@ export async function runwareGenerate(env, parts, o, fetchImpl) {
             if (ftTimer) { clearTimeout(ftTimer); ftTimer = null; }
           }
           fullText += txt;
+        } else if (!tFirst && sseFrameReasoning(frame)) {
+          // A reasoning delta is a life sign, never shown: it satisfies the first-token guard so a
+          // thinking model is not aborted while it thinks. firstTokMs still measures content.
+          if (ftTimer) { clearTimeout(ftTimer); ftTimer = null; }
         }
         const fu = sseFrameUsage(frame); if (fu) usage = fu;
         const fr = sseFrameFinish(frame); if (fr) finishReason = fr;
@@ -284,5 +303,5 @@ export async function runwareGenerate(env, parts, o, fetchImpl) {
 /* Streaming (text and image): the raw upstream Response, OpenAI SSE. functions/_sse_parse.js reads it. */
 export function runwareStreamFetch(env, parts, o) {
   return fetch(RUNWARE_CHAT_URL, { method: "POST", headers: { "Authorization": "Bearer " + runwareKey(env), "Content-Type": "application/json" },
-    body: JSON.stringify(chatBody(runwareModel(env, o.model, false), parts, Object.assign({}, o, { stream: true, reasoning: reasoningEffort(env) }))), signal: o.signal });
+    body: JSON.stringify(chatBody(runwareModel(env, o.model, false), parts, Object.assign({}, o, { stream: true, reasoning: effectiveReasoning(env, o) }))), signal: o.signal });
 }

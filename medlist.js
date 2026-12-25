@@ -198,7 +198,7 @@
   }
   function getIngredients(genericStr) {
     if (!genericStr || typeof genericStr !== "string") return [];
-    return genericStr.split("+").map(normIngredient).filter(Boolean);
+    return genericStr.split(/\s*\+\s*|\s+\/\s+/).map(normIngredient).filter(Boolean);   // same split as interactions.js
   }
   // Canonical clinical generic for storage/display: the normalised active
   // ingredient(s), joined in composition order. Returns null when nothing survives

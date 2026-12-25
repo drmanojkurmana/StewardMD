@@ -23,7 +23,7 @@
   };
   var D = null, f = null, U = null, V = null, W = null;
   function stop() { if (V) { V.dispose(); V = null; } W = null; }
-  function open(id) { L.withData("osl", s(S.title), ["scope/content.json"], function (d) { D = d; L.levels(D.nose); L.levels(D.larynx); if (id) start(id); else list(); }); }
+  function open(id) { L.withData("osl", s(S.title), ["scope/content.json"], function (d) { D = d; L.levels(D.nose); L.levels(D.larynx); L.reals().then(function () { if (!host.isOpen()) return; if (id) start(id); else list(); }); }); }
   function all() { return D.nose.concat(D.larynx); }
   function isL(x) { return D.larynx.indexOf(x) >= 0; }
   function group(lst) { return L.caseList("scope", lst, { act: "oscase", name: function (x, r) { return r ? I.t(x.label) : s(S.caseN, { n: lst.indexOf(x) + 1 }); }, line: function (x) { return I.t(x.story); } }); }
@@ -72,7 +72,7 @@
     stop(); var lx = isL(f), pool = lx ? D.larynx : D.nose, ch = L.choices(f, pool), done = U.chosen != null, nx = L.nextOf(pool, f.id), ask = U.gate === "ask" || U.gate === "no";
     L.screen({ view: "osc", title: s(lx ? S.larynx : S.nose) + " " + (pool.indexOf(f) + 1), sub: null, again: show, leave: stop, focus: focus, backLabel: s("allCases"), back: function () { list('[data-act=oscase][data-t="' + f.id + '"]'); },
       html: ask ? '<p class="ol-story">' + esc(I.t(f.story)) + '</p><h2 class="ol-q">' + h(S.gate) + "</h2>" + L.options("osgate", [{ id: "scope", label: S.scopeNow }, { id: "team", label: S.team }], "team", U.gate === "no" ? "scope" : null, S.gateYes, { scope: S.gateNo }) + (U.gate === "no" ? '<button type="button" class="sp-btn pri sp-wide ol-go" data-act="osgate" data-o="team">' + h(S.team) + "</button>" : "")
-        : '<div class="os-lab"><div class="os-see">' + L.plate({ label: s(lx ? S.ariaL : S.ariaN), depth: lx ? 0.5 : 0.2 }) + (lx ? '<div class="os-modes">' + L.seg("osmode", [["breathe", s(S.breathe)], ["say", s(S.say)]], U.mode, s(S.breathe)) + '<button type="button" class="oh-toggle" data-act="osslow" aria-pressed="' + U.slow + '">' + h(S.slow) + "</button></div>" : "") + "</div>" +
+        : '<div class="os-lab"><div class="os-see">' + L.real(L.plate({ label: s(lx ? S.ariaL : S.ariaN), depth: lx ? 0.5 : 0.2 }) + (lx ? '<div class="os-modes">' + L.seg("osmode", [["breathe", s(S.breathe)], ["say", s(S.say)]], U.mode, s(S.breathe)) + '<button type="button" class="oh-toggle" data-act="osslow" aria-pressed="' + U.slow + '">' + h(S.slow) + "</button></div>" : ""), { key: "scope", lab: "scope", id: f.id, tab: "look", side: /^left/.test(f.id) ? "L" : /^right/.test(f.id) ? "R" : null, done: done, part: lx ? S.larynx : S.nose, word: "3d" }) + "</div>" +
           '<div class="os-ctl">' + (U.gate === "yes" ? '<p class="ov-end ok">' + h(S.gateYes) + "</p>" : "") + '<p class="ol-story os-story">' + esc(I.t(f.story)) + "</p>" + (f.voice ? '<p class="ov-w">' + h(S.voice) + ": " + esc(I.t(f.voice)) + "</p>" : "") + '<h2 class="ol-q">' + h(S.q) + "</h2>" + L.options("osans", ch.opts, f.id, U.chosen, f.look, ch.whyNot) +
           (done ? (f.redFlag ? '<p class="ol-warn"><b>' + h(S.red) + ".</b> " + h(S.redN) + "</p>" : "") + L.notes([["whyL", f.why], ["nextStep", f.next]]) + '<div class="ol-btns">' + (nx ? '<button type="button" class="sp-btn pri" data-act="oscase" data-t="' + nx.id + '">' + h("next") + "</button>" : "") + L.lessonBtn(lx ? "en5-hoarse-voice" : "en4-nose-sinus-anatomy") + "</div>" + L.sources(f.sources) : "") + (lx ? views() : "") + "</div></div>" });
     if (ask) return;

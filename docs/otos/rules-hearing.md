@@ -34,7 +34,7 @@ Indian ENT departments and most audiometers follow ISO/ASHA symbols; BSA 2018 di
 - Start with the better-hearing ear (if known) at 1000 Hz. Present a familiarisation tone at a clearly audible level (commonly 40 dB HL if normal hearing is suspected, or 30 dB above estimated threshold).
 - **Down 10, up 5:** after a response, decrease intensity by 10 dB until no response occurs. After no response, increase intensity by 5 dB until a response occurs.
 - Repeat the ascending runs. The threshold is the lowest level at which the patient responds on at least half of the ascending presentations (minimum 2 of 2, 2 of 3, or 2 of 4).
-- Typical frequency order: 1000 Hz, 2000 Hz, 4000 Hz, 8000 Hz, retest 1000 Hz (if it differs by more than 5 dB, re-establish), then 500 Hz and 250 Hz.
+- Typical frequency order: 1000 Hz, 2000 Hz, 4000 Hz, 8000 Hz, 500 Hz, 250 Hz, then retest 1000 Hz (if it differs by more than 5 dB, re-establish).
 - **Source:** BSA Pure-Tone Audiometry Recommended Procedure, 2018 (https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf).
 
 ---
@@ -278,6 +278,31 @@ Pathway: sound in stimulus ear -> cochlea -> CN VIII -> cochlear nucleus -> supe
 - **Performance-intensity (PI-PB) rollover:** as presentation intensity rises above the peak score (`PBmax`), the score paradoxically falls to `PBmin`.
 - **Jerger-Jerger rollover index:** `(PBmax - PBmin) / PBmax`. An index **>= 0.45** (some sources quote >= 0.40) suggests retrocochlear pathology.
 - **Source:** Jerger & Jerger (1971) rollover index described in standard audiology reviews (exact original citation in Verify list).
+
+---
+
+## Testing a real patient with a phone and headphones (otos-hearcheck.js)
+
+### H34. Setting zero (biological calibration)
+- Phone and headphone loudness is not calibrated, so a listener aged 18 to 35 with normal hearing takes the test first, on the same phone, headphones and volume. Their threshold at each tone becomes 0 dB. Up to three listeners are averaged. Zero is measured in the listener's right ear and used for both sides, so a left and right earbud that differ in loudness add an error.
+- The volume is reproduced by counting button presses from zero. The app cannot read the volume, so a changed volume gives a wrong result.
+- **Source:** Masalski et al. 2014 (https://doi.org/10.2196/jmir.2798) and 2016 (https://doi.org/10.2196/jmir.4987).
+
+### H35. Loudness limit
+- No tone is offered above 80 dB HL or above 3 dB below digital full scale. A tone not heard at the limit is plotted "not heard" at that level. The 80 dB limit is an app choice, not a guideline value. A setup that cannot reach 50 dB HL at 500 to 4000 Hz is refused with a higher volume count.
+
+### H36. Reliability
+- About one presentation in six is silent. Taps on a third or more of the silent ones, a 1000 Hz repeat that differs by more than 5 dB (BSA 2018), or a threshold that will not settle marks the test for repeating. The one third cut-off is an app choice.
+
+### H37. When to refer
+- Sudden loss (over 3 days or less) in the past 30 days: seen by ENT or an emergency department within 24 hours (NICE NG98, 1.1.2).
+- Asymmetry of 15 dB or more at any 2 adjacent tones of 500, 1000, 2000, 4000 and 8000 Hz: with a confirmed sensorineural loss, MRI is considered (NICE NG98, 1.3.2).
+- **Source:** https://www.nice.org.uk/guidance/ng98/chapter/Recommendations
+
+### H38. What it cannot do
+- Air conduction only, no masking. An ear difference of 40 dB or more may be cross-hearing (H13), so the worse ear can be worse than plotted.
+- Per-ear bands use the WHO 2021 cut-offs (H5); WHO grades a person by the better ear.
+- AirPods Pro 2 with an iPhone have Apple's own calibrated Hearing Test: 86.5% of thresholds within 10 dB of clinic audiometry in 25 adults (Kruger et al. 2026, https://doi.org/10.1002/ohn.70194). Our own test has no such validation yet.
 
 ---
 

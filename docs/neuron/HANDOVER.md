@@ -44,3 +44,10 @@ The median nerve at the wrist was corrected on 24 December 2026: the palm is spa
 - Real CT scans for the Stroke Lab.
 - A real phone and a signed-in account (the question bank was tested with made-up questions).
 - The Hindi needs a native medical reader.
+
+## Real pictures (25 Dec 2026)
+
+- `neuron/real.json` lists 163 entries from the 55 pictures the owner approved on 25 Dec 2026. The files are at `media.stewardmd.in/neuron/real/1/`, never in this public repository.
+- `specialty-real.js` draws the button. A picture shows before the answer only when `reveals` is false and its side matches the patient.
+- Sides: exam tabs use the side of the sign, `ct` the side of the lesion. Leave `side` null when the source does not say.
+- Still without a real picture: foot drop, Horner syndrome, and most EEG and nerve test patterns.

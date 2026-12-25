@@ -82,7 +82,8 @@
   // Case, Dx Patient, Drugs, Calculators; chips: Syndromes, Antibiogram, Dosing, Hospital; the Ask MaiK tab), so the grid adds to them.
   var ON_HOME_ALREADY = ["startcase", "reasoning", "drugmenu", "calculators", "syndromes", "antibiogram", "dosing", "hospital", "askai"];
   var STARTER = {
-    student: ["clinix", "prep", "research", "kxlearn", "askai", "codeblue", "atlas", "guidelines", "ophthalmos", "tokos", "narke", "otos", "neuron"],
+    // Owner 2026-12-25: students get Tokós as their 8th tool; ResearchMD is next in line and stays in Add Tool.
+    student: ["clinix", "prep", "kxlearn", "askai", "codeblue", "atlas", "guidelines", "ophthalmos", "tokos", "research", "narke", "otos", "neuron"],
     intern: ["askai", "dosecalc", "research", "icu", "docs", "interactions", "speckit", "dictate", "neo", "icdsearch"],
     resident: ["pglog", "research", "askai", "speckit", "kxinbox", "docs", "dictate", "ward", "dosecalc", "icdsearch"],
     doctor: ["askai", "research", "speckit", "docs", "followcare", "kxinbox", "dictate", "maitri", "cme", "govschemes", "icdsearch"],

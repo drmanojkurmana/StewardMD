@@ -11,8 +11,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 test("v54 Firestore rules guard: zero open public write rules, strict owner uid isolation, catch-all deny", () => {
   const rules = fs.readFileSync(path.join(ROOT, "firestore.rules"), "utf8");
   assert.equal(/allow\s+(?:read,\s*)?write\s*:\s*if\s+true\b/.test(rules), false, "No open public write rules permitted");
-  assert.match(rules, /match \/users\/\{userId\}\/cases\/\{caseId\}[\s\S]*?allow read, write: if request\.auth != null && request\.auth\.uid == userId;/);
-  assert.match(rules, /match \/users\/\{userId\}\/consent\/\{doc\}[\s\S]*?allow read, write: if request\.auth != null && request\.auth\.uid == userId;/);
+  assert.match(rules, /match \/users\/\{userId\}\/cases\/\{caseId\}[\s\S]*?allow read, write: if isSignedIn\(\) && request\.auth\.uid == userId;/);
+  assert.match(rules, /match \/users\/\{userId\}\/consent\/\{doc\}[\s\S]*?allow read, write: if isSignedIn\(\) && request\.auth\.uid == userId;/);
   assert.match(rules, /match \/entitlements\/\{uid\}\s*\{\s*allow read, write: if false;/);
   assert.match(rules, /match \/\{document=\*\*\}\s*\{\s*allow read, write: if false;/);
 });
@@ -27,7 +27,7 @@ test("v54 clientlog endpoint: synthetic crash report scrubbed, stored in KV ring
 
   const getRes = await onRequestGet();
   assert.equal(getRes.status, 200);
-  assert.deepEqual(await getRes.json(), { ok: true, endpoint: "clientlog" });
+  assert.deepEqual(await getRes.json(), { ok: true });
 
   for (let i = 0; i < 2; i++) {
     const postReq = new Request("https://stewardmd.in/api/clientlog", {

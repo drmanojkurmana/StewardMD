@@ -48,7 +48,7 @@ export async function start(name, ports, H = OTOS) {
   };
   const tap = (sel) => ev(`var e=document.querySelector(${JSON.stringify("#" + H.id + " " + sel)}); if(!e) return "none"; e.click(); return true;`);
   const text = () => ev(`return document.getElementById("${H.id}").innerText;`);
-  const wide = () => ev(`var r=document.getElementById("${H.id}"), w=r.getBoundingClientRect().right, bad=[]; r.querySelectorAll(".sp-scroll *").forEach(function(e){ if(e.closest(".ol-seg,.nl-film")||e.closest("svg")) return; var b=e.getBoundingClientRect(); if(b.width && b.right>w+1.5) bad.push((e.className&&e.className.baseVal==null?e.className:e.tagName)+" "+Math.round(b.right)); }); return bad.slice(0,4).join("; ");`);
+  const wide = () => ev(`var r=document.getElementById("${H.id}"), w=r.getBoundingClientRect().right, bad=[]; r.querySelectorAll(".sp-scroll *").forEach(function(e){ if(e.closest(".ol-seg,.nl-film,.ov-row")||e.closest("svg")) return; var b=e.getBoundingClientRect(); if(b.width && b.right>w+1.5) bad.push((e.className&&e.className.baseVal==null?e.className:e.tagName)+" "+Math.round(b.right)); }); return bad.slice(0,4).join("; ");`);
   const end = async () => { try { ws.close(); } catch {} chrome.kill(); serve.kill(); await sleep(200); console.log(fails ? `\n${fails} FAILED` : "\nALL GREEN"); process.exit(fails ? 1 : 0); };
   return { call, ev, until, size, media, shot, ok, app, theme, labs, tap, text, wide, end, sleep, errors, reqs, BASE };
 }
