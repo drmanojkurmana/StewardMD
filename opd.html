@@ -360,7 +360,7 @@
 <link rel="stylesheet" href="/opd-dashboard.css?v=3">
 <link rel="stylesheet" href="/ipad-hospital.css?v=ipm1">
 <script>/* ipad-native.css/js: a large touch screen (iPad, big Android tablet) gets html.smd-tablet before first paint. Kill switch: localStorage smd_ipad_native=0 */try{(function(){var s=window.screen||{};if((navigator.maxTouchPoints||0)>1&&Math.min(s.width||0,s.height||0)>=600&&localStorage.getItem("smd_ipad_native")!=="0")document.documentElement.classList.add("smd-tablet")})()}catch(e){}</script>
-<script src="/opd-dashboard.js?v=4"></script>
+<script src="/opd-dashboard.js?v=5"></script>
 <script src="/opd-pulse-model.js?v=2" defer></script>
 <script src="/opd-offline-desk.js?v=3" defer></script>
 <script src="/opd-live.js?v=1" defer></script>
@@ -821,6 +821,7 @@
         '<button class="ghost" id="opdScanBtn" title="Scan QR code, barcode, or tap Ni-Key">&#128247; Scan</button>'+
         (st.orgId&&can("queue.view")?'<button class="ghost" id="noshows">No-shows</button>':'')+
         (st.orgId&&st.orgId!=="demo"&&can("analytics.view")?'<button class="ghost" id="dayclose">Close the day</button>':'')+
+        (st.orgId&&st.orgId!=="demo"&&(st.ownsOrg||can("staff.admin"))?'<button class="ghost" id="expenses">Expenses</button>':'')+
         '<button class="ghost" id="billing">Billing</button>'+
         '<button class="ghost" id="bugReport">Report a problem</button>'+
         '<button class="ghost" id="pharmacy">Pharmacy</button>'+
@@ -831,6 +832,7 @@
       inner+'</div>';
     var nsb=document.getElementById("noshows"); if(nsb) nsb.onclick=openNoShows;
     var dcb=document.getElementById("dayclose"); if(dcb) dcb.onclick=openDayClose;
+    var exb=document.getElementById("expenses"); if(exb) exb.onclick=function(){ openExpenses(); };
     document.getElementById("lo").onclick=function(){logout();};
     var ref=document.getElementById("ref"); if(ref) ref.onclick=refresh;
     var scb=document.getElementById("opdScanBtn"); if(scb) scb.onclick=function(){ openOpdScanner(); };
@@ -1031,6 +1033,63 @@
       if(now) now.onclick=function(){ now.disabled=true; api("day-close/send",{method:"POST",body:{orgId:st.orgId}}).then(function(x){ now.disabled=false; say((x&&x.message)||"Not sent.",!(x&&x.ok)); },function(){ now.disabled=false; say("Not sent: the server could not be reached.",true); }); };
     }
     api("org/day-close-settings?orgId="+encodeURIComponent(st.orgId)).then(function(r){ if(r&&r.ok) render(r.settings); else host.innerHTML=""; },function(){ host.innerHTML=""; });
+  }
+  /* Expenses: a plain form over the clinic's own books (/accounts), which already hold every bill, payment and refund.
+   * An expense is a journal entry; a mistake is reversed with a reason, never deleted. */
+  function exMoney(p){ return "\u20b9"+((p||0)/100).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function openExpenses(month, said){
+    var now=new Date(), pad=function(n){ return (n<10?"0":"")+n; }, today=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+    month=/^\d{4}-\d{2}$/.test(month||"")?month:today.slice(0,7);
+    var last=month+"-"+pad(new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate()), q="?orgId="+encodeURIComponent(st.orgId);
+    open('<div class="dc"><h3>Expenses</h3><div class="empty">Reading the books...</div></div>',true);
+    Promise.all([api("accounts/income-expense"+q+"&from="+month+"-01&to="+last),api("accounts/chart"+q)]).then(function(res){
+      var r=res[0], ch=res[1], cx='<div class="row2"><button class="cancel" id="cx">Close</button></div>';
+      if(!r||!r.ok||!ch||!ch.ok){ open('<div class="dc"><h3>Expenses</h3><div class="dc-warn">The books could not be read ('+esc((r&&!r.ok&&(r.message||r.error))||(ch&&(ch.message||ch.error))||"no response")+'). Do not read this as no expenses.</div>'+cx+'</div>',true); sheet.querySelector("#cx").onclick=close; return; }
+      // Discounts, bad debts and medicine cost are posted by other screens, not typed here.
+      var types=ch.chart.filter(function(a){ return a.type==="expense"&&a.open&&["5000","5100","5200"].indexOf(a.code)<0; });
+      var tile=function(l,v,s){ return '<div class="dc-k"><div class="l">'+l+'</div><div class="v">'+exMoney(v)+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'</div>'; };
+      open('<div class="dc"><h3>Expenses</h3><p class="dc-sub">Income is what was billed, less refunds. Paid or not, a bill counts on the day it was made.</p>'+
+        '<label for="exMonth">Month</label><input type="month" id="exMonth" value="'+month+'" max="'+today.slice(0,7)+'">'+
+        (r.partial?'<div class="dc-warn">There are too many entries to read in full, so these totals are short.</div>':'')+
+        '<div class="dc-grid" style="margin-top:14px">'+tile("Income",r.totalIncome)+tile("Expenses",r.totalExpenses)+tile(r.net<0?"Loss":"Left over",Math.abs(r.net))+'</div>'+
+        '<h4>Add an expense</h4>'+(types.length?'<div class="dc-grid">'+
+          '<div><label for="exAmt">Amount (Rs.)</label><input id="exAmt" inputmode="decimal" autocomplete="off"></div>'+
+          '<div><label for="exType">Type</label><select id="exType">'+types.map(function(a){ return '<option value="'+esc(a.code)+'">'+esc(a.name)+'</option>'; }).join("")+'</select></div>'+
+          '<div><label for="exDate">Date</label><input type="date" id="exDate" max="'+today+'" value="'+(month===today.slice(0,7)?today:last)+'"></div>'+
+          '<div><label for="exBy">Paid from</label><select id="exBy"><option value="1000">Cash</option><option value="1010">Bank, UPI or card</option></select></div></div>'+
+          '<label for="exNote">Note</label><input id="exNote" maxlength="150" placeholder="For example: December rent" autocomplete="off">'+
+          '<button class="btn" id="exSave">Save expense</button>':'<div class="empty">Your chart of accounts has no expense types yet. Add them on the Accounts page.</div>')+
+        '<div id="exMsg" role="status" aria-live="polite" class="dc-sub" style="margin-top:8px">'+esc(said||"")+'</div>'+
+        '<h4>Entered this month</h4>'+(r.entered.length?'<table class="dc-t"><thead><tr><th>Date</th><th style="text-align:left">Expense</th><th>Amount</th><th></th></tr></thead><tbody>'+r.entered.map(function(e){
+          return '<tr><td>'+esc(e.date.slice(8)+"/"+e.date.slice(5,7))+'</td><td style="text-align:left">'+esc(e.account)+(e.memo?'<br><span style="color:var(--mut)">'+esc(e.memo)+'</span>':'')+'</td><td>'+exMoney(e.amount)+'</td><td>'+(e.reversed?'Reversed':'<button class="ghost" style="min-height:44px" data-exrev="'+esc(e.entryId)+'" aria-label="Reverse '+esc(e.account)+' '+exMoney(e.amount)+'">Reverse</button>')+'</td></tr>'; }).join("")+'</tbody></table>':'<div class="empty">No expenses entered for this month.</div>')+
+        cx+'</div>',true);
+      var msg=function(t){ sheet.querySelector("#exMsg").textContent=t; }, why=function(x){ return (x&&(x.message||x.error))||"No response. Check the list before trying again."; };
+      sheet.querySelector("#cx").onclick=close;
+      sheet.querySelector("#exMonth").onchange=function(){ if(this.value) openExpenses(this.value); };
+      var sv=sheet.querySelector("#exSave");
+      if(sv) sv.onclick=function(){
+        var raw=sheet.querySelector("#exAmt").value.replace(/,/g,"").trim(), d=sheet.querySelector("#exDate").value;
+        var paise=/^\d{1,9}(\.\d{1,2})?$/.test(raw)?Math.round(Number(raw)*100):0;
+        if(!paise){ msg("Enter an amount in rupees, up to two decimals."); sheet.querySelector("#exAmt").focus(); return; }
+        if(!d||d>today){ msg("Choose the date it was paid, not a future date."); sheet.querySelector("#exDate").focus(); return; }
+        sv.disabled=true; msg("Saving...");
+        api("accounts/entry",{method:"POST",body:{orgId:st.orgId,date:d,memo:sheet.querySelector("#exNote").value.trim(),lines:[{account:sheet.querySelector("#exType").value,debit:paise},{account:sheet.querySelector("#exBy").value,credit:paise}]}}).then(function(x){
+          if(x&&x.ok) openExpenses(d.slice(0,7),"Saved."); else { sv.disabled=false; msg("Not saved. "+why(x)); }
+        },function(){ sv.disabled=false; msg("Not confirmed. "+why()); });
+      };
+      Array.prototype.forEach.call(sheet.querySelectorAll("[data-exrev]"),function(b){ b.onclick=function(){
+        var reason=(prompt("Why is this expense being reversed?")||"").trim(); if(!reason) return;
+        b.disabled=true;
+        var rev=function(d){ return api("accounts/reverse",{method:"POST",body:{orgId:st.orgId,entryId:b.getAttribute("data-exrev"),date:d,reason:reason}}); }, day=last<today?last:today, said="Reversed.";
+        rev(day).then(function(x){
+          // A closed month stays as it was closed: the correction goes into today's month instead.
+          if(x&&x.error==="period_closed"&&day!==today){ said="Reversed. "+month+" is closed, so the correction is dated today."; return rev(today); }
+          return x;
+        }).then(function(x){
+          if(x&&x.ok) openExpenses(month,said); else { b.disabled=false; msg("Not reversed. "+why(x)); }
+        },function(){ b.disabled=false; msg("Not confirmed. "+why()); });
+      }; });
+    },function(){ open('<div class="dc"><h3>Expenses</h3><div class="dc-warn">The books could not be read. Do not read this as no expenses.</div><div class="row2"><button class="cancel" id="cx">Close</button></div></div>',true); sheet.querySelector("#cx").onclick=close; });
   }
   function openDayClose(){
     open('<div class="dc"><h3>Day close</h3><div class="empty">Reading the day...</div></div>',true);
