@@ -1740,6 +1740,12 @@
       // A quiz asked for from the chat on top of it ("10 questions on lymphoma"): straight to that module, unless a set is running.
       else if (opts && opts.pyq && !opts.query && st.tax && st.stack.length && G.PREP_PYQ) G.PREP_PYQ.act("y-home", { getAttribute: function () { return null; } }, HOST);
       else if (opts && opts.query && st.tax && st.stack.length) { if (st.run && !st.run.done) toast("Finish or leave this set first, then ask again."); else openQuery(opts); }
+      // "My mistakes" or a lesson, asked from the chat on top of it: these did nothing while PrepNucleus was open (owner 2026-12-25).
+      else if (opts && (opts.mode === "mistakes" || (opts.lesson && opts.lesson.s && G.PREP_LESSONS && G.PREP_LESSONS.openAt)) && st.tax && st.stack.length) {
+        if (st.run && !st.run.done) toast("Finish or leave this set first, then ask again.");
+        else if (opts.mode === "mistakes") { st.stack = [renderHome]; mf.tag = "all"; push(renderMistakes); }
+        else openLessonAt(opts.lesson);
+      }
       return true; }
     var play = false;
     try { play = !!(G.PREP_STARTUP && G.PREP_STARTUP.willPlay && G.PREP_STARTUP.willPlay(opts) && !G.PREP_STARTUP._active()); } catch (e) {}
@@ -1793,9 +1799,7 @@
       else if (opts && opts.subject && subjectById(opts.subject)) { st.stack = [renderHome]; push(function () { renderSubject(opts.subject); }); if (opts.module) push(function () { renderModule(opts.subject, opts.module); }); }
       // A lesson at one step (the Image Library's "Open the lesson"): home, its subject, then the lesson. Back walks out.
       else if (opts && opts.lesson && opts.lesson.s && G.PREP_LESSONS && G.PREP_LESSONS.openAt) {
-        var lz = opts.lesson; st.stack = [renderHome];
-        if (subjectById(lz.s)) push(function () { renderSubject(lz.s); });
-        G.PREP_LESSONS.openAt(lz.s, lz.m, HOST, lz.key, lz.step);
+        openLessonAt(opts.lesson);
       }
       else if (opts && opts.mode === "mistakes") { st.stack = [renderHome]; mf.tag = "all"; push(renderMistakes); }
       else if (opts && opts.mode === "plan") { st.stack = [renderHome]; renderHome(); startPlan(); }
@@ -1816,6 +1820,11 @@
     }, function () { paint(bar("PrepNucleus", "", "close") + '<div class="pn-body"><p class="pn-err" role="alert">PrepNucleus did not load. Check the connection and try again.</p><button type="button" class="pn-btn" data-act="retry">Try again</button></div>'); });
     return true;
   }
+  function openLessonAt(lz) {
+    st.stack = [renderHome];
+    if (subjectById(lz.s)) push(function () { renderSubject(lz.s); });
+    G.PREP_LESSONS.openAt(lz.s, lz.m, HOST, lz.key, lz.step);
+  }
   // Edge "start_mcq" (e.g. "10 questions on lymphoma"): the best-matching module of the current exam's subjects,
   // else of any subject; practice (or a timed test with mode "exam") of n questions, at most 50.
   function openQuery(opts) {
@@ -1827,7 +1836,11 @@
       else if (any && any.module && hit.module && (any.hits > hit.hits || (any.hits === hit.hits && hit.missing > any.missing))) hit = any; }
     st.stack = [renderHome];
     if (!hit) { push(renderHome); return toast("No module matches \u201c" + String(opts.query).slice(0, 60) + "\u201d. Pick one from the list."); }
-    if (!hit.module) return push(function () { renderSubject(hit.subject); });   // a whole subject: its module list
+    if (!hit.module) {   // a whole subject: its module list, and the practice sheet when a count or a test was asked for
+      push(function () { renderSubject(hit.subject); });
+      if (setupOn() && (opts.n || opts.mode === "exam")) setupSubject(hit.subject, { n: Number(opts.n) || 0, mode: opts.mode === "exam" ? "exam" : "study" });
+      return;
+    }
     loadIndex(hit.subject).then(function () {
       var n = Math.max(1, Math.min(50, Number(opts.n) || SESSION)), md = opts.mode === "exam" ? "exam" : "study";
       push(function () { renderSubject(hit.subject); });
@@ -5357,9 +5370,10 @@
   }
   // A subject: every module when it is downloaded; otherwise the modules opened before plus others, 16 files at most.
   var SUBJECT_FILES = 16;
-  function scopeSubject(sid) {
+  function scopeSubject(sid, o) {
     var s = load(), sb = subjectById(sid), title = sb ? tx(sb.name) : "Practice";
-    return { kind: "subject", id: sid, title: title, sub: "Whole subject", hue: subjHue(sid),
+    o = o || {};
+    return { kind: "subject", id: sid, title: title, sub: "Whole subject", hue: subjHue(sid), mode: o.mode || null, n: o.n || 0,
       load: function () {
         return loadIndex(sid).then(function (ix) {
           var prog = progressByModule(s, today()), mods = ix.topics.filter(function (t) { return countFor(t, s.exam); });
@@ -5412,7 +5426,7 @@
     return null;
   }
   function setupModule(sid, mid, kind, o) { return G.PREP_SETUP.open(scopeModule(sid, mid, kind, o), HOST); }
-  function setupSubject(sid) { return G.PREP_SETUP.open(scopeSubject(sid), HOST); }
+  function setupSubject(sid, o) { return G.PREP_SETUP.open(scopeSubject(sid, o), HOST); }
   function setupCustom() { if (Object.keys(cm.subs).length) return G.PREP_SETUP.open(scopeCustom(), HOST); }
   function setupMistakes() { return G.PREP_SETUP.open(scopeMistakes(), HOST); }
   function setupBookmarks() { return G.PREP_SETUP.open(scopeBookmarks(), HOST); }

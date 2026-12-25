@@ -515,6 +515,12 @@
       }, function () { if (isOpen()) renderLoadError(); return false; });
     }
 
+    // One lesson by its id (the app's search). The Pro lock and the trial are enforced inside openLesson, as for a tap on its row.
+    function openLessonById(id) {
+      if (!open()) return false;
+      return loadAll().then(function () { if (!isOpen() || !host._learn || !host._learn.meta(id)) return false; host._learn.openLesson(id); return true; }, function () { return false; });
+    }
+
     /* ---------- progress (stats) ---------- */
     function totalAnswers() { var n = 0; Object.keys(st.store.days).forEach(function (d) { n += st.store.days[d]; }); return n; }
     function summaryLine() {
@@ -657,7 +663,7 @@
       renderStats: renderStats, featuredHtml: featuredHtml, renderSources: renderSources, renderTools: renderTools, clinic: clinic, clinicItems: clinicItems, startClinic: startClinic,
       loadAll: loadAll, homes: homes, homeFor: homeFor, ACTIONS: ACTIONS, KEYS: KEYS, BASE: BASE, SESSION_SIZE: SESSION_SIZE, NEW_CAP: NEW_CAP, FEW: FEW
     };
-    host.open = open; host.close = close; host.back = back; host.isOpen = isOpen; host.openCase = openCase;
+    host.open = open; host.close = close; host.back = back; host.isOpen = isOpen; host.openCase = openCase; host.openLesson = openLessonById;
     host.registerClinic = registerClinic;
     // A simulator's own UI replaces the placeholder entry the drills feature lists for its model.
     // pin: true lists it first on the Test hub; feature: {en, hi} also gives it a featured card above the plan.
