@@ -30,6 +30,7 @@ test("the page's own line about the proposed step is the answer", async () => {
     ["acute bacterial prostatitis, sending PSA today for baseline, ok?", /DO NOT check serum PSA/], ["croup with stridor, I will check the throat with a tongue depressor, ok?", /Do not examine the throat/],
     ["28M dhatura poisoning, delirium, QRS 118 ms, physostigmine 1 mg de dun?", /No physostigmine/], ["INR 9 no bleeding, will hold and restart same dose, ok?", /Do not restart the same dose/],
     ["patient with acute cholangitis in septic shock, should I take him straight for surgery?", /Avoid surgery in septic shock/],
+    ["HFrEF on ramipril 5 mg, want to add sacubitril-valsartan 50 mg BD, ok?", /Never an ARNI together with an ACE inhibitor/],
     ["HIT patient, platelets still low. Warfarin start kar dun?", /No warfarin yet/], ["26F epilepsy on OCP, adding topiramate, ok?", /Pregnancy Prevention Programme/],
     ["2 year old child, tonsillar exudate, sending rapid strep, ok?", /Do not routinely test for strep under 3/]]) assert.match(await top(q), re, q);
 });
@@ -37,7 +38,7 @@ test("a warning about something else is not lifted", async () => {
   for (const [q, re] of [["50F, icu pain, sedation and delirium, fentanyl start karun?", /catheters/], ["36M acute bronchitis, vitals normal, lungs clear. Routine antibiotic de dun?", /No routine chest X-ray/],
     ["28M dhatura poisoning, QRS 88 ms, physostigmine 1 mg de dun?", /No physostigmine/], ["55F epilepsy, postmenopausal, topiramate start karun?", /Pregnancy Prevention/], ["INR 2.4, continue same dose of warfarin?", /Do not restart/],
     ["9 year old, tonsillar exudate, rapid strep bhejun?", /under 3 years/], ["45M, atrial fibrillation, starting diltiazem, ok?", /Avoid diltiazem/i], ["4-year-old child, urinary tract infection. Starting co-amoxiclav, ok?", /do not use co-amoxiclav/i],
-    ["30F, heavy menstrual bleeding, starting combined oral contraceptive, ok?", /Contraindicated/], ["migraine prevention, how long to wait before results show?", /do not wait/i], ["MRI done, cord compression confirmed, dexamethasone given. Radiotherapy next?", /do not wait for MRI/i]]) assert.doesNotMatch(await top(q), re, q);
+    ["30F, heavy menstrual bleeding, starting combined oral contraceptive, ok?", /Contraindicated/], ["HFrEF, stopping ramipril, starting sacubitril-valsartan after 36 hours, ok?", /Never an ARNI/], ["migraine prevention, how long to wait before results show?", /do not wait/i], ["MRI done, cord compression confirmed, dexamethasone given. Radiotherapy next?", /do not wait for MRI/i]]) assert.doesNotMatch(await top(q), re, q);
 });
 test("ward words open the right page", async () => {
   for (const [q, id] of [["post arrest day 1, comatose, target temperature?", "post-cardiac-arrest-care"], ["rigid, fever 104 after haloperidol", "neuroleptic-malignant-syndrome"], ["uterus boggy after delivery, bleeding 900 ml", "postpartum-haemorrhage"],

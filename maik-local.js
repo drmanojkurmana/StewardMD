@@ -3562,6 +3562,9 @@
       say: "**Do not restart the same dose until the cause of the high INR is found.**", from: [["high-inr-without-bleeding", /^do not restart the same dose/i], ["high-inr-without-bleeding", /^INR above 5: withhold 1 to 2 doses/i]] },
     { now: /\b(?:warfarin|acitrom|acenocoumarol)\b/i, chat: /\bHIT\b|\bheparin[- ]induced\b/, all: /\b(?:start\w*|switch\w*|give|shuru|bridge|de dun)\b/i, not: /\bplatelets? (?:have |now )?(?:recovered|normal\w*)|\b(?:1[5-9]\d|[2-4]\d\d)\b/i,
       say: "**No warfarin yet: in HIT it waits until the platelets have recovered.**", from: [["heparin-induced-thrombocytopenia", /^once platelets have recovered/i], ["heparin-induced-thrombocytopenia", /^if on warfarin at diagnosis/i]] },
+    // iPhone 2026-12-25: "on ramipril, want to add sacubitril-valsartan" got "Yes". The interaction table had no such pair.
+    { now: /\b(?:sacubitril|arni|entresto|vymada|azmarda)\b/i, chat: /\b(?:rami|enala|lisino|perindo|capto|quina|trandola|fosino)pril\b|\bace ?(?:i|inhibitors?)\b/i, not: /\b(?:stopp?\w*|switch\w*|after 36|36 ?(?:h|hours?|hrs?))\b/i,
+      say: "**No. Never an ARNI together with an ACE inhibitor: angioedema. Stop the ACE inhibitor and wait 36 hours first.**", from: [["chronic-heart-failure-hfref", /never give an ace inhibitor together with an arni/i], ["chronic-heart-failure-hfref", /when switching from an ace inhibitor/i]] },
     { now: /\bphysostig\w*/i, all: /\bqrs\D{0,14}(?:1(?:0[1-9]|[1-9]\d)|2\d\d)\b/i,
       say: "**No physostigmine: the QRS is above 100 ms.**", from: [["dhatura-poisoning", /^physostigmine \(if available/i]] },
     { now: /\b(?:topiramate|topamax)\b/i, all: /\b(?:1[2-9]|[2-4]\d) ?-?(?:years?|yrs?|y)?[- ]?(?:old )?(?:f|female|woman|girl|lady)\b|\b(?:ocps?|contracepti\w*|child ?-?bearing)\b/i, not: /\b(?:menopaus\w*|hysterectom\w*|sterili[sz]\w*|tubectomy)\b/i,
