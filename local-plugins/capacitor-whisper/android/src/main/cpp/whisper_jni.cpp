@@ -74,8 +74,10 @@ Java_in_stewardmd_whisper_WhisperNative_fullTranscribe(
     // Not zero retries: on noise it then writes long made-up text.
     p.temperature_inc  = 0.6f;   // 0, then 0.6
     // windowPad > 0 only for a model trained for it: listen to the speech plus that many 20 ms steps.
-    // Rounded up because whisper.cpp reads its audio memory in blocks of 256; 1500 steps = 30 s.
-    if (windowPad > 0) p.audio_ctx = std::min(1500, ((int) n / 320 + (int) windowPad + 255) / 256 * 256);
+    // Under 8 s: rounded up to 256 steps, the wider window that single drug names need; 1500 steps = 30 s.
+    // From 8 s: the speech plus 48 steps, exact (needs the corrected engine, see CMakeLists.txt). 20% less work a block.
+    if (windowPad > 0) p.audio_ctx = std::min(1500, n >= 8 * 16000 ? (int) n / 320 + 48
+                                                                  : ((int) n / 320 + (int) windowPad + 255) / 256 * 256);
     bool detect = (lang == nullptr || lang[0] == '\0' || std::string(lang) == "auto");
     p.language        = detect ? "auto" : lang;
     p.detect_language = detect;
