@@ -33,11 +33,11 @@
     "clinix/media/practicals/", "clinix/media/skills/", "prep/lessons/media/", "media/anim/",
     "surgx/media/", "kardia/media/clips/", "kardia/learn/diagrams/",
     "tokos/media/", "tokos/learn/", "ophthalmos/learn/media/", "ophthalmos/learn/diagrams/",
-    "assets/kardiox-learn/",
+    "assets/kardiox-learn/", "patient/",   // patient/: the shared 3D patient (specialty-patient.mjs)
     // CliniX Heart and Lung sounds clips (2026-12-16): AAC audio in .mp4. clinix-sounds.js plays them through resolve(); no element here.
     "clinix/heart-sounds/audio/", "clinix/lung-sounds/audio/"
   ];
-  var MEDIA_EXT = /\.(?:webp|svg|png|jpe?g|mp4)$/i;
+  var MEDIA_EXT = /\.(?:webp|svg|png|jpe?g|mp4|glb)$/i;
   var BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
   var XLINK = "http://www.w3.org/1999/xlink";
   /* Pictures in flight at once. 4 made a screen of 16 pictures wait for four waves of server round trips in a row
@@ -312,7 +312,7 @@
   }
   /* One file, up to TRIES times: a refused session is renewed once, a host that fails hands over to the other one. */
   function attempt(p, n) {
-    var ms = /\.mp4$/i.test(p) || smallPath(p) ? CLIP_TIMEOUT_MS : TIMEOUT_MS;
+    var ms = /\.(?:mp4|glb)$/i.test(p) || smallPath(p) ? CLIP_TIMEOUT_MS : TIMEOUT_MS;
     return client().then(function (C) {
       if (!C) throw { why: "offline" };
       var host = C.mediaHosts()[0], url = apiBase() + "/api/prep/bank/" + p;

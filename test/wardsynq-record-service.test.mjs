@@ -1964,7 +1964,7 @@ test("SHADOW does not alter GHIS: prescribing is hard-blocked upstream, and a re
   // The GHIS route refuses to prescribe at all until the real CreateDrugs payload is captured.
   const ghis = readFileSync(new URL("../functions/api/ghis/[[path]].js", import.meta.url), "utf8");
   assert.ok(ghis.includes("env.QUEUE_EMR_PRESCRIBE_OK !== '1'"), "the safety hard-block still guards prescribing");
-  assert.ok(ghis.includes("prescribe_not_verified"));
+  assert.ok(ghis.includes("json({ error: 'feature_disabled' }, 501)"), "the refusal is the minimised 501 (fd0949c3b1 renamed prescribe_not_verified)");
   // ...and the client returns on that 501 BEFORE mirroring anything to the timeline, so the
   // migration cannot file a medication order for a prescription that was never actually placed.
   const emr = readFileSync(new URL("../opd-emr.js", import.meta.url), "utf8");

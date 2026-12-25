@@ -20,6 +20,15 @@
   `node tools/tokos-learn-index.mjs otos/learn`. `otos/decks/mcq/`: built with `tools/otos-build-mcq.mjs`.
 
 ## The labs
+- **Test a patient** (`otos-hearcheck.js`, logic in `otos-models/hearcheck.js`): a real air-conduction screening test with any
+  headphones. Zero is set by a normal-hearing listener (localStorage `smd_otos_phones`); patient results are never stored. Off
+  switch for this test alone: `smd_otos_check="0"`. NOT validated against an audiometer yet. Rules H34 to H38. sound.js sets the
+  iOS audio session to "ambient" on every touch, so the test sets "playback" again before each tone.
+- **The shared patient** (`specialty-patient.mjs`, used by Otós and Neûron): made-up people from MakeHuman (CC0) with painted faces,
+  made by `tools/patient/`. State is plain numbers, right and left always the patient's. `studio()` draws several canvases from one
+  WebGL context. The files (`patient/*-1.glb`) are NOT in the app bundle: upload them with Actions > App media upload, only = patient,
+  BEFORE a build that needs them goes out. `otos-labyrinth.mjs` is the 3D inner ear of the manoeuvre screen.
+- **Tones tab** opens in the guided mode (one main button, same threshold search); "Set it myself" shows the full audiometer.
 - **Hearing:** one hidden ear state drives audiogram, Rinne, Weber and tympanogram. Masking noise follows the same air and
   bone paths as the tone, which is where the plateau, overmasking and the masking dilemma come from.
 - **Vertigo:** eye movements are worked out from canal physiology and compared row by row with an independently written table
@@ -47,3 +56,11 @@
 `test/otos-hearing|vertigo|scope|wiring|mcq-deck.test.mjs`. Browser: `run-otos-app-ui`, `run-otos-hearing-ui`,
 `run-otos-labs-ui` (`LAB=vertigo|ear|scope`), CI `.github/workflows/otos-ui.yml`. `test/otos-3d-preview.html?k=ear|larynx|nose|patient`
 draws every finding on one sheet for a visual check.
+
+## Real pictures (2026-12-25)
+Owner: "get the images from public dataset that allows usage". `otos/real.json` + `otos/real/p###.webp`: 55 photographs, traces and scans for 44 cases,
+shown by the shared `specialty-real.js` button (written by the Neûron session, keep one version). Only CC BY or CC0, credit and source under each
+picture after the answer. Built by `tools/otos-real-pictures.py` from checked crops; it stops on NC, ND, SA or unknown licences.
+Public datasets without a stated licence (OtitisMediaKPJ, eardrum.zip, Ear imagery database) and non-commercial ones (BAGLS-VF) were NOT used.
+No good free picture yet: marginal perforation, bullous myringitis, wax, otitis externa, foreign body, exostoses, granulation, Schwartze sign,
+Ramsay Hunt, inferior turbinate, Little's area, septal haematoma, septal perforation, angiofibroma, SLN palsy, Reinke oedema, acute laryngitis.

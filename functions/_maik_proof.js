@@ -284,7 +284,87 @@ function fcItemMatchesList(item, passItems) {
   return false;
 }
 
-function compileFactEntry(text) {
+function extractCiteIds(raw) {
+  const seen = new Set();
+  const out = [];
+  const s = String(raw || "");
+  CITE_RE.lastIndex = 0;
+  let m;
+  while ((m = CITE_RE.exec(s)) !== null) {
+    const nums = m[0].match(/\d+/g) || [];
+    for (let i = 0; i < nums.length; i++) {
+      const n = parseInt(nums[i], 10);
+      if (n > 0 && !seen.has(n)) { seen.add(n); out.push(n); }
+    }
+  }
+  return out;
+}
+
+export function splitAnswerSentencesWithCites(md) {
+  const cleaned = String(md == null ? "" : md)
+    .replace(/\r/g, "")
+    .replace(FOLLOWUP_LINE_RE, "")
+    .replace(/@@REFINE:[\s\S]*$/i, "")
+    .replace(/@@\s*MORE\s*@@/gi, "\n");
+  const lines = cleaned.split("\n");
+  const out = [];
+  for (let li = 0; li < lines.length; li++) {
+    const line = lines[li];
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    if (/^#{1,6}\s+/.test(trimmed)) continue;
+    if (/^(?:\*\*|__)?Assumed:(?:\*\*|__)?\s/i.test(trimmed)) continue;
+    if (/^```/.test(trimmed)) continue;
+    if (/^\s*\|.*\|\s*$/.test(trimmed)) continue;
+    if (/^[-*_]{3,}$/.test(trimmed)) continue;
+
+    const mBullet = /^(\s*(?:[-*•]|\d+[.)])\s+)/.exec(line);
+    const body = (mBullet ? line.slice(mBullet[1].length) : line).replace(/^#+\s*/, "").trim();
+    if (!body) continue;
+
+    const parts = [];
+    let start = 0;
+    for (let i = 1; i < body.length - 1; i++) {
+      const decimalGap = body[i] === "." && /\d/.test(body[i - 1]) && body[i + 1] === " " && /\d/.test(body[i + 2] || "");
+      if (!/[.!?]/.test(body[i]) || decimalGap) continue;
+      if (/\b(?:e\.g|i\.e|vs|etc|approx|dr|mr|mrs|no|ca|fig|st|prof|al|sp|spp|dept|ref)$/i.test(body.slice(Math.max(0, i - 8), i))) continue;
+      // Keep trailing [n] markers with the preceding sentence (e.g. "... text. [1] Next.").
+      let j = i + 1;
+      while (j < body.length) {
+        const m = /^(\s*\[\s*\d+(?:\s*[,;&]\s*\d+)*\s*\])+/.exec(body.slice(j));
+        if (m) j += m[0].length;
+        else break;
+      }
+      if (j >= body.length || !/\s/.test(body[j])) continue;
+      let k = j;
+      while (k < body.length && /\s/.test(body[k])) k++;
+      if (k < body.length && /[A-Z0-9"(]/.test(body[k])) {
+        parts.push(body.slice(start, j));
+        start = k;
+        i = k - 1;
+      }
+    }
+    parts.push(body.slice(start));
+
+    for (let p = 0; p < parts.length; p++) {
+      const s = parts[p].trim();
+      if (!s) continue;
+      const cites = extractCiteIds(s);
+      const noCites = s.replace(CITE_RE, " ").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim();
+      const plain = noCites
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/\*\*|__|`/g, "")
+        .replace(/\*([^*]+)\*/g, "$1")
+        .replace(/(^|\s)_([^_]+)_(\s|[.,;:!?]|$)/g, "$1$2$3")
+        .trim();
+      if (!plain || !/[a-z0-9]{2,}/i.test(plain)) continue;
+      out.push({ text: plain, cites });
+    }
+  }
+  return out;
+}
+
+export function compileFactEntry(text) {
   const fc = FreeCheck.extractFacts(text, PROOF_APP_INDEX.lex);
   const gf = MaiKGround.facts(text);
   const drugs = new Set();

@@ -1,0 +1,144 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "thyroid_levothyroxine_antithyroid_storm_coma",
+    "name": "Thyroid Drugs: Levothyroxine, Antithyroids, Storm and Coma",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Dawn empty thyroxine, minerals apart",
+      "source": {
+       "ref": "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Sore throat carbimazole: CBC",
+      "source": {
+       "ref": "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Storm: PTU then iodine plus steroids",
+      "source": {
+       "ref": "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Cold slow coma: steroids then T4",
+      "source": {
+       "ref": "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Carbimazole versus PTU by trimester and liver",
+      "source": {
+       "ref": "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Storm versus sepsis by thyroid history and score",
+      "source": {
+       "ref": "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Subclinical treat versus watch by TSH and pregnancy",
+      "source": {
+       "ref": "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "TSH with free T4 in fatigue and weight change",
+      "source": {
+       "ref": "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CBC with LFT in sore throat on antithyroid",
+      "source": {
+       "ref": "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Burch-Wartofsky in febrile tachycardic thyrotoxic",
+      "source": {
+       "ref": "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "KD Tripathi Essentials of Medical Pharmacology 8th Edition (topic map; text rewritten, no verbatim copy)"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "levothyroxine start angina",
+   "grounded": "Thyroid Drugs: Levothyroxine, Antithyroids, Storm and Coma"
+  },
+  "question": "levothyroxine start dose in elderly with angina",
+  "protocol": {
+   "id": "hypothyroidism",
+   "title": "Primary hypothyroidism (adult)",
+   "summary": "Confirm with TSH then FT4, start levothyroxine 1.6 mcg/kg/day in adults under 65 without heart disease (25 to 50 mcg/day if older or cardiac), keep TSH within the reference range, recheck 4 to 6 weeks after each dose change, and raise the dose 20 to 30% as soon as pregnancy is confirmed.",
+   "lines": [
+    "Levothyroxine (adult under 65, no heart disease): 1.6 mcg/kg/day orally once daily, rounded to the nearest 25 mcg. Titrate by 12.5 to 25 mcg/day every 4 to 6 weeks to a TSH in the reference range. Empty stomach, 60 minutes before breakfast or at bedtime.",
+    "Levothyroxine (65 or over, or cardiovascular disease): 25 to 50 mcg/day orally; 12.5 to 25 mcg/day in known coronary artery disease. Increase slowly; watch for angina and arrhythmia. Target TSH 4 to 6 mIU/L may be acceptable over 70 to 80 years.",
+    "Levothyroxine (pregnancy adjustment): Increase the pre-pregnancy dose by 20 to 30% on confirmation of pregnancy (2 extra daily doses per week). TSH every 4 weeks to mid-gestation; return to the pre-pregnancy dose after delivery.",
+    "Overt primary hypothyroidism: TSH above the reference range with low FT4. Subclinical hypothyroidism: raised TSH with normal FT4. Central hypothyroidism (pituitary or hypothalamic disease): low FT4 with low or inappropriately normal TSH.",
+    "Measure TSH first; if it is above the range, measure FT4 on the same sample. Measure TSH and FT4 together when pituitary disease is suspected.",
+    "Adults under 65 without cardiovascular disease: start 1.6 mcg/kg/day rounded to the nearest 25 mcg (for example 100 mcg/day for a 60 kg adult).",
+    "Age 65 or over, or cardiovascular disease: start 25 to 50 mcg/day and titrate. Known coronary artery disease: start 12.5 to 25 mcg/day and increase slowly, watching for angina or arrhythmia.",
+    "Mild disease (TSH 10 mIU/L or less, or subclinical): lower doses such as 25 to 50 mcg/day are usually enough (ATA).",
+    "Adjust in steps of 12.5 to 25 mcg/day according to TSH, rechecking 4 to 6 weeks after any change (time to steady state).",
+    "Take on an empty stomach, consistently, either 60 minutes before breakfast or at bedtime 3 or more hours after the evening meal. Separate from calcium, iron, antacids and sucralfate by about 4 hours.",
+    "TSH above the range but below 10 mIU/L with symptoms, age under 65: consider a 6-month trial of levothyroxine; if symptoms persist once TSH is in range, consider stopping.",
+    "Aim for TSH within the reference range (typically about 0.5 to 4 mIU/L). Avoid doses that lower TSH below the range, especially below 0.1 mIU/L: atrial fibrillation and osteoporosis risk in older people and postmenopausal women.",
+    "Women on levothyroxine planning pregnancy: aim for TSH below 2.5 mIU/L before conception and test promptly once pregnant.",
+    "As soon as pregnancy is confirmed, increase the dose by 20 to 30%, for example by taking 2 extra daily doses each week (9 doses per week), and inform the clinician."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

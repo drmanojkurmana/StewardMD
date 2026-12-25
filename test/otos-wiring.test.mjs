@@ -84,7 +84,7 @@ test("app files are ES5 and dash-free, and the module stays inside its file and 
   let n = 0, b = 0;
   const walk = (d) => readdirSync(d).forEach((x) => { const p = d + "/" + x, t = statSync(p); if (t.isDirectory()) walk(p); else { n++; b += t.size; } });
   walk("otos"); walk("otos-models");
-  assert.ok(n <= 260, n + " files");
+  assert.ok(n <= 340, n + " files"); // 59 real photographs since 2026-12-25
   assert.ok(b < 14e6, b + " bytes");
 });
 test("every reference in the labs and drills reads as text, never a file name", () => {
@@ -107,5 +107,11 @@ test("no lesson reference is a placeholder", () => {
   for (const f of readdirSync("otos/learn/lessons")) {
     const s = J("otos/learn/lessons/" + f).sources; assert.ok(s.length > 0, f);
     for (const x of s) assert.ok(!/\bverify\b|to be confirmed|\bTODO\b|Standard ENT clinical references|reference principles/i.test(x), f + ": " + x);
+  }
+});
+test("a patient's sex is written the way the labs read it, and fits the story", () => {
+  for (const f of ["otos/vertigo/cases.json", "otos/hearing/cases.json"]) for (const c of J(f).cases) {
+    assert.ok(c.sex === "f" || c.sex === "m", f + " " + c.id + " " + c.sex);
+    const w = JSON.stringify(c).match(/year-old (?:\w+ ){0,2}?(woman|man|girl|boy)\b/); if (w) assert.equal(c.sex, /^(woman|girl)$/.test(w[1]) ? "f" : "m", c.id);
   }
 });

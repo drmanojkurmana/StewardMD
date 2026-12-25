@@ -1,0 +1,354 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "pe",
+    "name": "Pulmonary embolism",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "PE is the 'great masquerader' because its symptoms and signs are nonspecific; unexplained breathlessness is the most common symptom (p.2159).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Suspect occult PE when a patient with congestive heart failure or pneumonia fails to improve as expected on standard treatment (p.2159).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Pleuritic chest pain typically reflects a small, peripherally lodged embolus near pleural nerves, whereas massive PE can cause severe substernal pain mimicking MI from pulmonary-artery distention and RV strain (p.2153, p.2159).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Pulmonary infarction usually signals a small (peripheral) PE and is exquisitely painful (p.2159).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "May-Thurner syndrome (left iliac vein compressed by the right iliac artery) should be considered in young women with recurrent left thigh swelling and associated DVT (p.2159).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "A diffusely edematous leg makes ordinary DVT unlikely, with phlegmasia cerulea dolens being the exception (p.2159).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Many patients with PE have no demonstrable DVT because the leg thrombus has already embolized to the lungs (p.2158).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "McConnell's sign on echocardiography (RV free-wall hypokinesis with preserved/hyperkinetic RV apex) is the best-known indirect echo sign of PE (p.2161).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Age-adjusted D-dimer (age x 10 ng/mL upper limit) for patients >50 years with low/intermediate clinical probability of PE; does not apply to suspected acute DVT (p.2159-2160)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Wells point-score clinical decision rule to stratify pretest probability (validated in ambulatory, not hospitalized, patients); low/low-to-moderate probability with normal D-dimer can avoid imaging (p.2159)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "BNP / NT-proBNP as markers of RV myocardial stretch (p.2160)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "ECG looking for S1Q3T3 (specific but insensitive) and T-wave inversion in V1-V4 from RV strain (p.2160)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Chest x-ray signs: focal oligemia (Westermark's sign), peripheral pleural-based density (Hampton's hump, from infarction), enlarged right descending pulmonary artery (Palla's sign); often normal (p.2160)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Echocardiography to assess RV dysfunction and to detect mimics (MI, tamponade, aortic dissection); usually normal in PE so not a reliable rule-out (p.2161)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Compression venous ultrasonography for DVT (loss of vein compressibility) (p.2160)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Ventilation/perfusion lung scan as second-line when IV contrast cannot be given (p.2161)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "MR pulmonary angiography / MR venography when CT or ultrasound is unsuitable (p.2161)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "RV-to-LV diameter ratio >1 on chest CT as a marker of RV enlargement (p.2161)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.290 (p.2154-2164), with chest-pain differential context Ch.11/15 (p.2153, supportive)"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Pulmonary embolism: Start anticoagulation on clinical suspicion if high probability (LMWH/DOAC). Massive PE (shock): thrombolysis (or embolectomy) and resuscitation. Confirm with CTPA (or V/Q); echo for RV strain in unstable patients. Continue DOAC/LMWH→oral; duration ≥3 months (longer if unprovoked/recurrent). Oxygen, analgesia; assess for cancer/thrombophilia if unprovoked.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: CTPA / V-Q; D-dimer (low prob); ECG, troponin, echo (severity)",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Pulmonary embolism: apixaban: 10 mg twice daily for 7 days, then 5 mg twice daily PO twice daily for ≥3 months (longer if unprovoked/recurrent) — First-line oral anticoagulation for haemodynamically stable PE; no parenteral lead-in required.; rivaroxaban: 15 mg twice daily for 21 days, then 20 mg once daily PO twice daily then once daily for ≥3 months (longer if unprovoked/recurrent) — Alternative first-line DOAC; take the 15/20 mg maintenance dose with food.; enoxaparin: 1.5 mg/kg once daily (or 1 mg/kg every 12 hours) SC once or twice daily — Parenteral option when DOACs are unsuitable and as a lead-in for warfarin; preferred in active cancer and pregnancy.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Pulmonary embolism: Start anticoagulation on clinical suspicion if high probability (LMWH/DOAC). Massive PE (shock): thrombolysis (or embolectomy) and resuscitation. Confirm with CTPA (or V/Q); echo for RV strain in unstable patients. Continue DOAC/LMWH→oral; duration ≥3 months (longer if unprovoked/recurrent). Oxygen, analgesia; assess for cancer/thrombophilia if unprovoked.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (adjunct) for Pulmonary embolism: alteplase: 100 mg IV over 2 hours IV infusion single course — For haemodynamically unstable (high-risk) PE; rapidly lyses clot. Surgical/catheter embolectomy if thrombolysis contraindicated or failed.; heparin (unfractionated): 80 units/kg bolus, then 18 units/kg/hour infusion titrated to APTT IV infusion continuous — Preferred anticoagulant when thrombolysis is planned, in haemodynamic instability, or severe renal impairment, because of its short half-life and reversibility.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [],
+  "treatment": {
+   "diseaseId": "pe",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Anticoagulation (DOAC or LMWH) on confirmed/high-probability PE",
+    "steps": [
+     "Start anticoagulation on clinical suspicion if high probability (LMWH/DOAC).",
+     "Massive PE (shock): thrombolysis (or embolectomy) and resuscitation.",
+     "Confirm with CTPA (or V/Q); echo for RV strain in unstable patients.",
+     "Continue DOAC/LMWH→oral; duration ≥3 months (longer if unprovoked/recurrent).",
+     "Oxygen, analgesia; assess for cancer/thrombophilia if unprovoked."
+    ],
+    "drugRefs": [
+     "apixaban",
+     "rivaroxaban",
+     "enoxaparin"
+    ],
+    "dosing": [
+     {
+      "drug": "apixaban",
+      "label": "DOAC (oral, single-drug approach)",
+      "dose": "10 mg twice daily for 7 days, then 5 mg twice daily",
+      "route": "PO",
+      "freq": "twice daily",
+      "duration": "≥3 months (longer if unprovoked/recurrent)",
+      "coverage": null,
+      "why": "First-line oral anticoagulation for haemodynamically stable PE; no parenteral lead-in required."
+     },
+     {
+      "drug": "rivaroxaban",
+      "label": "DOAC (alternative oral, single-drug approach)",
+      "dose": "15 mg twice daily for 21 days, then 20 mg once daily",
+      "route": "PO",
+      "freq": "twice daily then once daily",
+      "duration": "≥3 months (longer if unprovoked/recurrent)",
+      "coverage": null,
+      "why": "Alternative first-line DOAC; take the 15/20 mg maintenance dose with food."
+     },
+     {
+      "drug": "enoxaparin",
+      "label": "LMWH (parenteral; preferred in cancer/pregnancy/DOAC-unsuitable)",
+      "dose": "1.5 mg/kg once daily (or 1 mg/kg every 12 hours)",
+      "route": "SC",
+      "freq": "once or twice daily",
+      "duration": null,
+      "coverage": null,
+      "why": "Parenteral option when DOACs are unsuitable and as a lead-in for warfarin; preferred in active cancer and pregnancy."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "adjunct",
+     "drugRefs": [
+      "alteplase",
+      "heparin (unfractionated)"
+     ],
+     "dosing": [
+      {
+       "drug": "alteplase",
+       "label": "Systemic thrombolysis (massive/high-risk PE)",
+       "dose": "100 mg IV over 2 hours",
+       "route": "IV infusion",
+       "freq": "single course",
+       "duration": null,
+       "coverage": null,
+       "why": "For haemodynamically unstable (high-risk) PE; rapidly lyses clot. Surgical/catheter embolectomy if thrombolysis contraindicated or failed."
+      },
+      {
+       "drug": "heparin (unfractionated)",
+       "label": "IV unfractionated heparin (unstable / peri-thrombolysis / renal failure)",
+       "dose": "80 units/kg bolus, then 18 units/kg/hour infusion titrated to APTT",
+       "route": "IV infusion",
+       "freq": "continuous",
+       "duration": null,
+       "coverage": null,
+       "why": "Preferred anticoagulant when thrombolysis is planned, in haemodynamic instability, or severe renal impairment, because of its short half-life and reversibility."
+      }
+     ]
+    }
+   ],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "apixaban",
+    "rivaroxaban",
+    "enoxaparin",
+    "alteplase",
+    "heparin (unfractionated)"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "anticoagulation pe",
+   "grounded": "Pulmonary embolism"
+  },
+  "question": "anticoagulation in acute PE",
+  "protocol": {
+   "id": "pulmonary-embolism",
+   "title": "Acute pulmonary embolism: risk stratification and treatment",
+   "summary": "Assess clinical probability, use D-dimer and CT pulmonary angiography, stratify by haemodynamic status, sPESI, RV dysfunction and troponin; give systemic thrombolysis plus UFH for high-risk (shocked) PE, anticoagulation with monitoring for intermediate risk, and early discharge on a DOAC for low risk.",
+   "lines": [
+    "Alteplase (rtPA): 100 mg IV over 2 hours; accelerated regimen 0.6 mg/kg over 15 minutes (maximum 50 mg) in cardiac arrest or imminent arrest. UFH infusion may continue during alteplase; check aPTT after the infusion. Reduced-dose regimens are not guideline standard; specialist decision only.",
+    "Streptokinase: 250 000 IU IV over 30 minutes, then 100 000 IU/h for 12 to 24 hours; accelerated regimen 1.5 million IU over 2 hours. Stop UFH during the infusion. Hypotension, allergy; do not repeat after previous exposure.",
+    "Urokinase: 4400 IU/kg IV over 10 minutes, then 4400 IU/kg/h for 12 to 24 hours; accelerated regimen 3 million IU over 2 hours. Stop UFH during the infusion.",
+    "Unfractionated heparin (UFH): 80 IU/kg IV bolus, then 18 IU/kg/h infusion, adjusted to aPTT 1.5 to 2.5 times control. High-risk PE, planned reperfusion, CrCl below 30 mL/min.",
+    "Enoxaparin: 1 mg/kg SC every 12 hours (or 1.5 mg/kg once daily). CrCl below 30 mL/min: 1 mg/kg once daily or use UFH. Anti-Xa monitoring in pregnancy, extreme weight or renal impairment.",
+    "Apixaban: 10 mg orally twice daily for 7 days, then 5 mg twice daily; extended phase after 6 months 2.5 mg twice daily. Can be started without parenteral lead-in.",
+    "Rivaroxaban: 15 mg orally twice daily with food for 21 days, then 20 mg once daily; extended phase after 6 months 10 mg once daily. Can be started without parenteral lead-in. Avoid if CrCl below 15 mL/min.",
+    "Dabigatran or edoxaban: After at least 5 days of parenteral anticoagulation: dabigatran 150 mg twice daily, or edoxaban 60 mg once daily (30 mg if CrCl 15 to 50 mL/min, weight 60 kg or less, or strong P-gp inhibitor). Dabigatran contraindicated if CrCl below 30 mL/min.",
+    "Warfarin: Start with parenteral anticoagulant for at least 5 days and until INR is 2.0 or more for 24 hours; target INR 2.0 to 3.0. Use in antiphospholipid syndrome, mechanical valves or when DOACs are unsuitable.",
+    "High-risk PE means haemodynamic instability: cardiac arrest, obstructive shock (SBP below 90 mmHg or vasopressors needed, with hypoperfusion), or persistent hypotension (SBP below 90 mmHg or a fall of 40 mmHg or more for over 15 minutes not due to arrhythmia, hypovolaemia or sepsis).",
+    "Two-level Wells score: signs of DVT 3, PE the most likely diagnosis 3, heart rate above 100/min 1.5, immobilisation 3 days or more or surgery within 4 weeks 1.5, previous DVT or PE 1.5, haemoptysis 1, active cancer 1. PE likely if above 4, unlikely if 4 or less.",
+    "Low clinical probability and all PERC criteria met (age under 50, heart rate under 100/min, SpO2 95% or more, no haemoptysis, no oestrogen use, no previous VTE, no unilateral leg swelling, no surgery or trauma needing hospitalisation within 4 weeks): no further testing.",
+    "Resuscitate: oxygen, cautious fluid (no more than about 500 mL), noradrenaline for hypotension; avoid intubation where possible because induction can precipitate arrest.",
+    "PE unlikely: D-dimer first. Use the age-adjusted cut-off above 50 years (age x 10 mcg/L FEU). A negative D-dimer excludes PE; a positive one leads to CTPA.",
+    "For risk stratification: troponin, BNP or NT-proBNP, echocardiography or CT RV/LV ratio (1.0 or more suggests RV dysfunction), creatinine, CBC, coagulation, and blood gas if hypoxaemic.",
+    "sPESI (1 point each): age over 80, cancer, chronic heart failure or chronic lung disease, heart rate 110/min or more, SBP below 100 mmHg, SpO2 below 90%. Score 0 is low risk.",
+    "Intermediate-low risk (sPESI 1 or more with RV dysfunction or raised troponin, but not both): anticoagulation in hospital.",
+    "Intermediate-high risk (sPESI 1 or more with both RV dysfunction and raised troponin): anticoagulation (LMWH preferred, UFH if reperfusion may be needed) with close monitoring for 48 to 72 hours; rescue systemic thrombolysis if haemodynamic decompensation, with surgical embolectomy or catheter-directed treatment as alternatives. Do not give routine full-dose thrombolysis.",
+    "Reduced-dose systemic thrombolysis (for example alteplase 50 mg) is not an ESC 2019 recommended regimen. Some centres use it after a specialist or PE response team decision; do not treat it as standard.",
+    "Anticoagulant choice: LMWH or fondaparinux preferred over UFH initially in stable patients; DOAC (apixaban or rivaroxaban directly, or dabigatran or edoxaban after at least 5 days of parenteral therapy) preferred over VKA. Use UFH in shock, possible reperfusion, CrCl below 30 mL/min or severe obesity."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

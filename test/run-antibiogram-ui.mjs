@@ -135,7 +135,7 @@ try {
 
   /* ---- Sources: in the redesign (flag smd_abg_pro) it opens from the action row, not a tab ---- */
   ok(await ev(`[...document.querySelectorAll('#abgOverlay .abg-tab')].map(b=>b.dataset.tab).join(',')==='coverage,compass,resistance,mine'`), 'four tabs: Spectrum, BugCompass, Resistance, My hospital');
-  ok(await ev(`(()=>{const t=[...document.querySelectorAll('#abgOverlay .abg-tab')];return t.every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().height<44)})()`), 'each tab label fits on one line at 390 px');
+  ok(await ev(`(()=>{const t=[...document.querySelectorAll('#abgOverlay .abg-tab')];const one=b=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().height<1.7*parseFloat(getComputedStyle(b).fontSize)};return t.length===4&&t.every(b=>b.scrollWidth<=b.clientWidth+1&&one(b)&&b.offsetHeight>=44)})()`), 'each tab label fits on one line at 390 px, in a tab at least 44 px tall');
   ok(await ev(`[...document.querySelectorAll('#abgOverlay .v2-foot .v2-btn')].map(b=>b.textContent).join('|')==='Export CSV|Print or save as PDF|Sources'`), 'Sources sits beside the exports');
   await sleep(2500);   // drug-link decorates asynchronously (5 names here without the no-druglink class)
   ok(await ev(`!document.querySelector('#abgOverlay .smd-drug')`), 'drug names on this data screen are plain (drug-link leaves the overlay alone)');

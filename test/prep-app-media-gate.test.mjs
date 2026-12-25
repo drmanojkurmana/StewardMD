@@ -136,6 +136,7 @@ test("app/ routes the new pictures and clips, streams a clip, and refuses traver
     "app/tokos/learn/media/real/gy5-fibroid.webp": "image/webp",
     "app/ophthalmos/learn/media/photos/sim-amd.webp": "image/webp",
     "app/ophthalmos/learn/diagrams/pg-ted.svg": "image/svg+xml",
+    "app/patient/man-1.glb": "application/octet-stream",
     "app/surgx/media/prk/still.png": "image/png",
     "app/surgx/media/prk/still.jpg": "image/jpeg",
     [clip]: "video/mp4",

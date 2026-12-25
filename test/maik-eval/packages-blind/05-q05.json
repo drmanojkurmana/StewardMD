@@ -1,0 +1,31 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "newly diagnosed graves planning pregnancy",
+   "nearest": null
+  },
+  "question": "A 30-year-old woman with newly diagnosed Graves disease is planning pregnancy. Which treatment?"
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}
