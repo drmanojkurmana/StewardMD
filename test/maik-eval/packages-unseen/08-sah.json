@@ -1,0 +1,348 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "sah",
+    "name": "Subarachnoid hemorrhage",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "The single most important feature of aneurysmal SAH headache is its sudden (abrupt) onset, even more than its severity; ruptures may occasionally present as only moderate headache or as a change in the patient's usual headache pattern (p.3458).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Transient loss of consciousness occurs in nearly half of patients at the moment of rupture, reflecting an abrupt rise in intracranial pressure; many patients only report the headache after regaining consciousness (p.3458).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "A third nerve palsy with pupillary dilation and pain around/behind the eye suggests an expanding aneurysm at the posterior communicating artery-internal carotid junction; a sixth nerve palsy may indicate a cavernous-sinus aneurysm (p.3458).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Quivering, jerking, or extensor posturing accompanying loss of consciousness at SAH onset is usually caused by the sharp ICP rise rather than true seizure activity (p.3461).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "ECG changes mimicking cardiac ischaemia (ST/T changes, long QT, peaked or deeply inverted T waves) and a reversible (catecholamine-mediated) cardiomyopathy with regional wall-motion abnormalities can occur after SAH; an asymptomatic troponin rise is common (p.3459-3460).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Nimodipine improves outcomes in aneurysmal SAH, apparently by limiting ischaemic injury rather than by reducing vasospasm itself (knowledge, no dose) (p.3461).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Perimesencephalic (idiopathic) SAH localised to the perimesencephalic cisterns is benign, probably venous/capillary in origin, and angiography is typically unrevealing (p.3458).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Primary thunderclap headache / reversible cerebral vasoconstriction syndrome (RCVS): many otherwise-undiagnosed thunderclap headaches are attributed to RCVS (p.3462)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Noncontrast CT detects >95% of cases when obtained within 72 h; sensitivity falls as time from ictus increases (p.3459)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Four-vessel conventional x-ray (catheter) angiography: gold standard to localise/define aneurysm anatomy and detect additional aneurysms; ruptured aneurysm can be treated at the same sitting (p.3459)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CT perfusion imaging: adjunct to identify potentially reversible ischaemic deficits in suspected delayed cerebral ischaemia (p.3459)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Transcranial Doppler ultrasound: daily/alternate-day bedside monitoring detects rising flow velocities of vasospasm (p.3459)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serial (daily or twice-daily) serum electrolytes to detect early hyponatraemia (p.3459)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "ECG and echocardiography to detect neurogenic cardiac changes and stress (catecholamine) cardiomyopathy (p.3459-3460)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 440, p.3457-3461"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Subarachnoid hemorrhage: EMERGENCY: resuscitate (ABC), neurosurgery / stroke team immediately. CT angiography to localise aneurysm; secure aneurysm early (endovascular coiling or clipping). Nimodipine 60 mg PO q4h to reduce vasospasm-related deficits. Control pain and BP (avoid extreme swings); bed rest, analgesia, antiemetics. Monitor for hydrocephalus, rebleeding, vasospasm, hyponatraemia.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: Non-contrast CT; LP (xanthochromia); CT/DSA angiography",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Subarachnoid hemorrhage: nimodipine: 60 mg oral (NG if unable to swallow) every 4 h for 21 days — Reduces delayed cerebral ischaemia from vasospasm and improves neurological outcome; standard for 21 days.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Subarachnoid hemorrhage: EMERGENCY: resuscitate (ABC), neurosurgery / stroke team immediately. CT angiography to localise aneurysm; secure aneurysm early (endovascular coiling or clipping). Nimodipine 60 mg PO q4h to reduce vasospasm-related deficits. Control pain and BP (avoid extreme swings); bed rest, analgesia, antiemetics. Monitor for hydrocephalus, rebleeding, vasospasm, hyponatraemia.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (adjunct) for Subarachnoid hemorrhage: labetalol: 10-20 mg IV bolus, then infusion titrated IV titrated to target BP — Titratable control of hypertension before the aneurysm is secured, avoiding extreme swings.; paracetamol: 1 g oral or IV every 6 h (max 4 g/day) — First-line analgesia for the severe headache; opioids may be added if needed.; ondansetron: 4-8 mg IV/oral every 8 h as needed — Controls nausea/vomiting and reduces straining that could raise ICP or provoke rebleeding.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "sah#management#1",
+    "diseaseId": "sah",
+    "section": "management",
+    "text": "Management / how to treat Subarachnoid hemorrhage: EMERGENCY: resuscitate (ABC), neurosurgery / stroke team immediately. CT angiography to localise aneurysm; secure aneurysm early (endovascular coiling or clipping). Nimodipine 60 mg PO q4h to reduce vasospasm-related deficits. Control pain and BP (avoid extreme swings); bed rest, analgesia, antiemetics. Monitor for hydrocephalus, rebleeding, vasospasm, hyponatraemia.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 43.659
+   },
+   {
+    "chunkId": "sah#management#2",
+    "diseaseId": "sah",
+    "section": "management",
+    "text": "Management steps (management) for Subarachnoid hemorrhage: EMERGENCY: resuscitate (ABC), neurosurgery / stroke team immediately. CT angiography to localise aneurysm; secure aneurysm early (endovascular coiling or clipping). Nimodipine 60 mg PO q4h to reduce vasospasm-related deficits. Control pain and BP (avoid extreme swings); bed rest, analgesia, antiemetics. Monitor for hydrocephalus, rebleeding, vasospasm, hyponatraemia.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 29.353
+   },
+   {
+    "chunkId": "sah#management.treatment#1",
+    "diseaseId": "sah",
+    "section": "management.treatment",
+    "text": "Treatment (management) for Subarachnoid hemorrhage: nimodipine: 60 mg oral (NG if unable to swallow) every 4 h for 21 days — Reduces delayed cerebral ischaemia from vasospasm and improves neurological outcome; standard for 21 days.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 29.353
+   },
+   {
+    "chunkId": "sah#management.treatment#2",
+    "diseaseId": "sah",
+    "section": "management.treatment",
+    "text": "Treatment (adjunct) for Subarachnoid hemorrhage: labetalol: 10-20 mg IV bolus, then infusion titrated IV titrated to target BP — Titratable control of hypertension before the aneurysm is secured, avoiding extreme swings.; paracetamol: 1 g oral or IV every 6 h (max 4 g/day) — First-line analgesia for the severe headache; opioids may be added if needed.; ondansetron: 4-8 mg IV/oral every 8 h as needed — Controls nausea/vomiting and reduces straining that could raise ICP or provoke rebleeding.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 29.353
+   }
+  ],
+  "treatment": {
+   "diseaseId": "sah",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Nimodipine + BP/pain control (with early aneurysm securing)",
+    "steps": [
+     "EMERGENCY: resuscitate (ABC), neurosurgery / stroke team immediately.",
+     "CT angiography to localise aneurysm; secure aneurysm early (endovascular coiling or clipping).",
+     "Nimodipine 60 mg PO q4h to reduce vasospasm-related deficits.",
+     "Control pain and BP (avoid extreme swings); bed rest, analgesia, antiemetics.",
+     "Monitor for hydrocephalus, rebleeding, vasospasm, hyponatraemia."
+    ],
+    "drugRefs": [
+     "nimodipine"
+    ],
+    "dosing": [
+     {
+      "drug": "nimodipine",
+      "label": "Oral calcium-channel blocker (vasospasm prophylaxis)",
+      "dose": "60 mg",
+      "route": "oral (NG if unable to swallow)",
+      "freq": "every 4 h",
+      "duration": "21 days",
+      "coverage": null,
+      "why": "Reduces delayed cerebral ischaemia from vasospasm and improves neurological outcome; standard for 21 days."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "adjunct",
+     "drugRefs": [
+      "labetalol",
+      "paracetamol",
+      "ondansetron"
+     ],
+     "dosing": [
+      {
+       "drug": "labetalol",
+       "label": "IV BP control (avoid extreme swings)",
+       "dose": "10-20 mg IV bolus, then infusion titrated",
+       "route": "IV",
+       "freq": "titrated to target BP",
+       "duration": null,
+       "coverage": null,
+       "why": "Titratable control of hypertension before the aneurysm is secured, avoiding extreme swings."
+      },
+      {
+       "drug": "paracetamol",
+       "label": "Analgesia",
+       "dose": "1 g",
+       "route": "oral or IV",
+       "freq": "every 6 h (max 4 g/day)",
+       "duration": null,
+       "coverage": null,
+       "why": "First-line analgesia for the severe headache; opioids may be added if needed."
+      },
+      {
+       "drug": "ondansetron",
+       "label": "Antiemetic",
+       "dose": "4-8 mg",
+       "route": "IV/oral",
+       "freq": "every 8 h as needed",
+       "duration": null,
+       "coverage": null,
+       "why": "Controls nausea/vomiting and reduces straining that could raise ICP or provoke rebleeding."
+      }
+     ]
+    }
+   ],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "nimodipine",
+    "labetalol",
+    "paracetamol",
+    "ondansetron"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "subarachnoid haemorrhage",
+   "grounded": "Subarachnoid hemorrhage"
+  },
+  "question": "how to diagnose subarachnoid haemorrhage",
+  "protocol": {
+   "id": "subarachnoid-haemorrhage",
+   "title": "Aneurysmal subarachnoid haemorrhage (SAH)",
+   "summary": "Thunderclap headache needs CT, with LP if CT beyond 6 hours is negative; secure the aneurysm within 24 hours, avoid severe hypertension, hypotension and BP swings before securing, give oral nimodipine 60 mg every 4 hours for 21 days, keep euvolaemia and watch for delayed cerebral ischaemia on days 4 to 14.",
+   "lines": [
+    "Nimodipine: 60 mg orally or by NG tube every 4 hours for 21 days. If hypotension: 30 mg every 2 hours. Enteral route is the recommended route.",
+    "Labetalol: 10 to 20 mg IV over 1 to 2 minutes, may repeat; or infusion 2 to 8 mg/min. Short-acting control of severe hypertension before securing; avoid hypotension.",
+    "Nicardipine: 5 mg/h IV infusion, increase by 2.5 mg/h every 5 to 15 minutes, max 15 mg/h. Titratable alternative where available.",
+    "Paracetamol: 1 g orally or IV every 6 hours (max 4 g/day). Analgesia and fever; reduce max dose in low weight or liver disease.",
+    "Levetiracetam: 500 to 1000 mg orally or IV twice daily for 7 days. For new seizures after SAH; reduce in renal impairment. Avoid phenytoin.",
+    "Sudden severe headache reaching maximum within seconds to 1 hour, with or without vomiting, neck stiffness, collapse, seizure or focal deficit. A warning (sentinel) headache precedes 10 to 43% of cases.",
+    "Ottawa SAH rule (alert, age over 15, new severe non-traumatic headache peaking within 1 hour): investigate if age 40 or more, neck pain or stiffness, witnessed loss of consciousness, onset during exertion, instantly peaking pain, or limited neck flexion.",
+    "Presenting beyond 6 hours, or with a new neurological deficit, and CT negative: lumbar puncture (often performed 6 to 12 hours or more after onset) for xanthochromia and red cell count.",
+    "Airway: intubate if GCS 8 or less. Head up 30 degrees, analgesia (paracetamol, cautious opioid), antiemetic, bed rest, stool softener.",
+    "BP: frequent monitoring and short-acting titratable drugs to avoid severe hypertension, hypotension and variability. No target is proven; many units keep systolic below 160 mmHg. Lower gradually if systolic is above 180 to 200 mmHg and keep MAP at least 65 mmHg.",
+    "Nimodipine 60 mg orally or by nasogastric tube every 4 hours for 21 days. If it causes hypotension, give 30 mg every 2 hours (same daily dose) rather than stopping.",
+    "DCI affects about 30%, mostly on days 4 to 14: a new focal deficit or a fall of 2 or more GCS points lasting at least 1 hour, not explained by another cause.",
+    "Check sodium at least daily: hyponatraemia (cerebral salt wasting or SIADH) is common. Do not fluid restrict; mineralocorticoids (fludrocortisone) are reasonable for natriuresis and hyponatraemia."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}
