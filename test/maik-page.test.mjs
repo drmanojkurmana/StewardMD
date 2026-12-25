@@ -116,3 +116,7 @@ test("treatment lines are added only when treatment was asked for", () => {
   const d = { title: "Obesity", summary: "", drugs: [], sections: [{ kind: "escalate", title: "Refer", items: ["Refer if BMI is 40 or more."] }, { kind: "treatment", title: "Drugs", items: ["Naltrexone-bupropion is an option.", "Orlistat with meals.", "Diet and activity.", "Semaglutide weekly.", "Tirzepatide weekly.", "Set a 5% target.", "Review at 3 months."] }] };
   assert.doesNotMatch(G.answer(d, [], "45F BMI 36, should I refer or manage at the PHC?", false), /Naltrexone/);
 });
+test("Hindi and \"is safe?\" questions are seen as asking", () => {
+  for (const [q, w] of [["34M chest pain, EF 35%. Pehle kya karna hai?", "first"], ["55M on glargine, fasting. Kya dhyan rakhna hai?", "watch"], ["58F asthma, pulse 152, which rate-control drugs must be avoided?", "avoid"], ["19yo acne, benzoyl peroxide se kaam nahi kar raha, ab kya karein?", "next"], ["52F dry eyes, which lubricant drops, how often?", "drugs"], ["69M agitated, what are my first PADIS steps now?", "first"], ["42M fever and rash, ab kya karein?", "first"]]) assert.ok(G.asks(q).includes(w), q);
+  assert.deepEqual(G.asks("starting amoxicillin 500 mg for 5 days"), []);
+});

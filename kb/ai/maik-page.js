@@ -12,15 +12,15 @@
   /** "No IV access: buccal midazolam" and "No visual symptoms: prednisolone 40 mg" say what to do. 55 such lines were shown under "Avoid" (blind review, 2026-12-25). */
   function forbids(t) { return FORBID.test(t) && !/^\W*no\b[^.;]{0,140}?:/i.test(t); }
   var ASKS = [
-    [/\b(?:dos(?:e|es|ages?)|kitn[aei]|how (?:much|many)|duration|course|regimen|painkiller|antidote|vials?|units|infusion|fluids?|what to (?:give|start)|(?:which|what|first|kaunsi|kaun si) (?:iv |oral )?(?:drugs?|antibiotics?|inhaler|antifungal|antipsychotic|dawai?|medicines?|tablets?|injections?|insulin|steroids?|vitamins?|treatment)|kya (?:du|de|dein|dena))\b/i, ["drugs"]],
+    [/\b(?:dos(?:e|es|ages?)|kitn[aei]|how (?:much|many)|duration|course|regimen|painkiller|antidote|vials?|units|infusion|fluids?|what to (?:give|start)|(?:which|what|first|kaunsi|kaun si) (?:iv |oral )?(?:drugs?|antibiotics?|inhaler|antifungal|antipsychotic|dawai?|medicines?|tablets?|injections?|insulin|steroids?|vitamins?|treatment)|kya (?:du|de|dein|dena)|(?:which|what|kaunsi|kaunse) [\w-]+(?: [\w-]+)? (?:drugs?|drops|cream|ointment|analgesic|suppressor)|drugs in order|how often)\b/i, ["drugs"]],
     [/\b(?:tests?|labs?|confirm\w*|investigat\w*|scan|imaging|evaluate|cultures?|what to (?:check|send|order))\b/i, ["tests"]],
     [/\b(?:admit|admission|refer\w*|transfer|discharge|send home)\b/i, ["admit"]],
-    [/\b(?:first steps?|immediate(?:ly)?|right now|sabse pehle|abhi|what (?:to do |to give |do i do )?(?:first|now)|how fast|before (?:the )?(?:\w+ )?(?:doctor|surgeon|surgery|theatre|endoscopy))\b/i, ["first"]],
-    [/\b(?:next|not (?:improving|settling)|failed|despite|refractory|persist\w*|nahi (?:ruka|mila)|aage)\b/i, ["next"]],
-    [/\b(?:watch|warning|red flags?|complications?|reactions?|monitor|observe|vitals|target)\b/i, ["watch"]],
-    [/\b(?:avoid|what to stop)\b/i, ["avoid"]]
+    [/\b(?:first (?:[a-z]+ )?steps?|pehle kya|kya steps|immediate(?:ly)?|right now|sabse pehle|abhi|what (?:to do |to give |do i do )?(?:first|now)|how fast|before (?:the )?(?:\w+ )?(?:doctor|surgeon|surgery|theatre|endoscopy))\b/i, ["first"]],
+    [/\b(?:next|no improvement|not (?:improving|settling|working)|progressed|kaam nahi|failed|despite|refractory|persist\w*|nahi (?:ruka|mila)|aage)\b/i, ["next"]],
+    [/\b(?:watch|dhyan rakh\w*|kya dekh\w*|warning|red flags?|complications?|reactions?|monitor|observe|vitals|target)\b/i, ["watch"]],
+    [/\b(?:avoid(?:ed)?|what to stop)\b/i, ["avoid"]]
   ];
-  function asks(q) { var p = []; ASKS.forEach(function (a) { if (a[0].test(q)) p = p.concat(a[1]); }); return p; }
+  function asks(q) { var p = []; ASKS.forEach(function (a) { if (a[0].test(q)) p = p.concat(a[1]); }); return p.length || !/\bkya (?:kar\w*|kiya jaye)\b/i.test(q) ? p : ["first"]; }
   // The patient's other problems, and the words a page uses for each. 22 of 41 unsafe answers from the right page left out a line that was on it, most often the
   // line about the second illness: heart failure and 1 litre boluses, asthma and carboprost, HIV and a dog scratch (blind review, 2026-12-26).
   var OWN = [

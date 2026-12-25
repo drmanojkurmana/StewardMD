@@ -4551,7 +4551,7 @@
     }).catch(function () { return null; });
   }
   /** "62M sudden hemiparesis, which tests?": the sections of our page that the question asks for, word for word (kb/ai/maik-page.js). The model only says which page. */
-  var ABOUT_PATIENT = /\b\d{1,3} ?-?(?:[mf]|yo?|y\/o|yrs?|years?|months?|mo|days?|d|wks?|weeks?)\b|\b(?:patient|pt|neonate|newborn|infant|baby|child|bachcha)\b/i;
+  var ABOUT_PATIENT = /\b\d{1,3} ?-?(?:[mf]|yo?|y\/o|yrs?|years?|months?|mo|days?|d|wks?|weeks?)\b|\b(?:patient|pt|preterm|neonate|newborn|infant|baby|child|bachcha)\b/i;
   var CANT_MISS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|adrenal-crisis|cauda-equina-syndrome|nste-acs|stemi|acute-ischaemic-stroke|acute-bacterial-meningitis|ectopic-pregnancy|testicular-torsion|necrotising-soft-tissue-infection|acute-aortic-syndrome|pulmonary-embolism)$/;
   var WORD_WEIGHT = 0.3, _pageWords = null;
   function pageWords() { return _pageWords || (_pageWords = fetch("/kb/ai/maik-page-words.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (r) { if (!r) _pageWords = null; return r; })); }
@@ -4614,7 +4614,8 @@
   }
   /** "Which test?", "what next?", "admit or discharge?" ask; "starting X, ok?" states a plan. */
 function asksOpen(q) {
-    if (/\b(?:ok|okay|theek hai|right|correct|safe|can i give(?: it)?)\W*$/i.test(q)) return false;
+    // "What lorazepam dose is safe?" asks; "giving lorazepam 4 mg, safe?" states a plan.
+    if (/\b(?:ok|okay|theek hai|right|correct|safe|can i give(?: it)?)\W*$/i.test(q) && !/\b(?:what|which|kaunsi|kitni)\b[^.?;]{0,90}\b(?:dose|doses|drugs?|course|duration|analgesic|antibiotic)\b[^.?;]{0,60}\b(?:is|are) safe\W*$/i.test(q)) return false;
     return /\b(?:what|which|when|where|how|kya|kaun\w*|kitn\w*|kab|should (?:i|we) (?:admit|refer|discharge|send))\b/i.test(q) || /\b(?:dose|dose days|route|duration|drugs?|tests?|steroids?|regimen|target|antidote|calculation|order)\W*$|\?\W*$/i.test(q) && !/\b(?:i'?ll|i will|will|going to|giving|adding|planning|start karun|shuru)\b/i.test(q);
   }
   function planOrPage(pkg, opts, onDelta) {
