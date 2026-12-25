@@ -6701,6 +6701,27 @@ export async function onRequest(context) {
       if (back.enabled !== value.enabled || back.hour !== value.hour || back.mobile !== value.mobile) return json({ ok: false, error: "not_saved", message: "The setting did not read back as sent, so do not rely on it. Try again." }, 502, request);
       return json({ ok: true, settings: await view(saved) }, 200, request);
     }
+    /* The free-review window (org.wardsynq.freeReviewDays, read by bill/order): how many days after a paid
+     * consultation a follow-up costs nothing. staff.admin reads and saves; 0 means off. Works for native and
+     * wardsynq orgs alike. /org/update cannot change it (see the guard there). */
+    if (seg === "org" && sub === "free-review-settings") {
+      const cb = method === "POST" ? await readBody(request) : {};
+      const orgId = url.searchParams.get("orgId") || cb.orgId || "";
+      const az = await ORG.authorizeOrg(env, actor, orgId, CAPS.STAFF_ADMIN);
+      if (!az.ok) return json(azRefusal(az), az.reason === "org_not_found" ? 404 : 403, request);
+      const o = await ORG.getOrg(env, orgId);
+      if (!o) return json({ ok: false, error: "org_not_found" }, 404, request);
+      const cur = (org) => { const v = org && org.wardsynq && org.wardsynq.freeReviewDays; return Number.isInteger(v) && v >= 0 && v <= 60 ? v : 0; };
+      if (method === "GET") return json({ ok: true, settings: { freeReviewDays: cur(o) } }, 200, request);
+      if (method !== "POST") return json({ ok: false, error: "not_found" }, 404, request);
+      const asked = cb.settings && cb.settings.freeReviewDays;
+      if (!Number.isInteger(asked) || asked < 0 || asked > 60) return json({ ok: false, error: "invalid_free_review_days", message: "Free review days must be a whole number from 0 to 60. Nothing was saved." }, 422, request);
+      if (asked === cur(o)) return json({ ok: true, changed: [], settings: { freeReviewDays: asked } }, 200, request);
+      await ORG.updateOrg(env, orgId, { wardsynq: { freeReviewDays: asked } }, actor.id, { action: "org:free_review_settings", meta: JSON.stringify({ from: cur(o), to: asked }) });
+      const saved = await ORG.getOrg(env, orgId);
+      if (cur(saved) !== asked) return json({ ok: false, error: "not_saved", message: "The setting did not read back as sent, so do not rely on it. Try again." }, 502, request);
+      return json({ ok: true, changed: ["freeReviewDays"], settings: { freeReviewDays: asked } }, 200, request);
+    }
     if (method === "GET" && (seg === "org" || seg === "rooms" || seg === "members" || seg === "wards" || seg === "beds")) {
       const orgId = url.searchParams.get("orgId") || "";
       const az = await ORG.authorizeOrg(env, actor, orgId, seg === "members" ? CAPS.STAFF_ADMIN : CAPS.QUEUE_VIEW);
@@ -7139,6 +7160,14 @@ export async function onRequest(context) {
         /* Video visits are switched on Admin > Hospital (POST /org/telehealth-settings): checked, with a reason, audited. */
         if (wb && typeof wb === "object" && "telehealth" in wb)
           return json({ ok: false, error: "use_telehealth_settings_route", message: "Video visits are set on Admin Center > Hospital (POST /org/telehealth-settings), where the address is checked and the change is recorded with its reason. Nothing was saved." }, 422, request);
+        /* The free-review window is set only on the price list (POST /org/free-review-settings), checked and audited.
+         * A whole-blob save that carries the saved value unchanged is not a change: drop it and carry on. */
+        if (wb && typeof wb === "object" && "freeReviewDays" in wb) {
+          const curOrg = await ORG.getOrg(env, body.orgId);
+          const curFrd = curOrg && curOrg.wardsynq && curOrg.wardsynq.freeReviewDays;
+          if (wb.freeReviewDays !== curFrd) return json({ ok: false, error: "use_free_review_settings_route", message: "The free review window is changed in the price list (POST /org/free-review-settings), where it is checked and audited. Nothing was saved." }, 422, request);
+          delete wb.freeReviewDays;
+        }
         /* Owner decision 2026-09-15: level 2 tells the on-duty ward team by a named rule; only the rules built may be saved. */
         const wardRuleRefusal = level2WardRuleRefusal(body.wardsynq && body.wardsynq.criticalEscalation);
         if (wardRuleRefusal) return json({ ok: false, error: "level2_ward_rule_not_built", message: wardRuleRefusal }, 422, request);

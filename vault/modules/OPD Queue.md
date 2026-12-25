@@ -149,6 +149,11 @@ console's wizard already uses, `POST /api/queue/onboard/clinic` (native org plus
 in it). It used to `window.open("https://stewardmd.in/opd")`. The staff helper text now tells staff to sign
 in through "I'm front-desk staff" in the app. Still a browser link: `addhosp` (Connect EMR wizard).
 
+## Billing choice, free review setting, bug entry (2026-12-24)
+At a WardSynQ hospital the desk Billing button and per-patient Bill action open a choice sheet: "OPD fees" goes to /clinic-billing (orgId always; patientId and ticketId per patient), "Hospital cashier" keeps the ward.js cashier. The consultation fee lives only in q_orders, and the WardSynQ cashier reads /ward/charges (clinical charges, never q_orders), so one fee cannot be billed in both places. Native clinics go straight to /clinic-billing as before.
+`org.wardsynq.freeReviewDays` is now settable: GET/POST /org/free-review-settings (staff.admin, audited, read back; whole number 0 to 60, 0 is off, for native and wardsynq orgs). The price list admin (Tariff & Stock, Doctor Fees) carries "Free review within (days)". /org/update refuses a changed value and an unrelated update does not wipe it. Tests: `test/opd-billing-choice.test.mjs`, `test/opd-free-review-settings.test.mjs`.
+On opd.html only, the floating Report Bug pill is off (`WSQ_BUG_REPORTER_NO_FAB`); "Report a problem" in the sidebar (classic and dashboard layouts) opens the same reporter. Other pages keep the pill.
+
 ## Flags
 `smd_opd_q2` (the 2026-11 screen, default off), `smd_opd_patient_key` (default on), `smd_opd_queue`, `smd_opd_emr` (EMR overlay), `smd_opd_emr_write` (+ server `QUEUE_EMR_WRITE=1`),
 `smd_opd_maik` (localStorage-only kill switch, not in queue-flags DEFS), `smd_opd_wp` ("0" restores
