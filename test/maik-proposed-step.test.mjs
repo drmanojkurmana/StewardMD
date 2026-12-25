@@ -45,3 +45,10 @@ test("ward words open the right page", async () => {
     ["spiculated nodule right upper lobe lung on CT", "solitary-lung-nodule"], ["hot swollen knee with fever 3 days", "septic-arthritis"]]) assert.equal(await pageOf(q), id, q);
   for (const [q, id] of [["neck stiffness and fever, on olanzapine", "neuroleptic-malignant-syndrome"], ["arrest of descent, second stage 3 hours", "post-cardiac-arrest-care"], ["hot swollen knee, known gout, fever 99", "septic-arthritis"], ["boggy uterus on scan, adenomyosis, heavy bleeding", "postpartum-haemorrhage"]]) assert.notEqual(await pageOf(q), id, q);
 });
+test("a plan in a follow-up message is for the patient being discussed", async () => {
+  const c = (q1, q) => L.planCase({ question: q, asked: q, history: [{ q: q1, a: "" }] }, q), D = "28M dengue day 5, platelets 18000, no bleeding";
+  assert.equal(c(D, "I'll transfuse one unit of platelets tonight, ok?"), D); assert.match(c("58M SAH from ruptured aneurysm, day 6", "Starting IV magnesium for neuroprotection, ok?"), /SAH/);
+  assert.equal(c(D, "70M IPF confirmed on HRCT. Starting nintedanib 150 mg BD, ok?"), ""); assert.equal(L.planCase({ question: "x", history: [] }, "x"), "");
+  const p = { question: "I'll give 2 units of FFP, ok?", asked: "I'll give 2 units of FFP, ok?", history: [{ q: "Bed 7, warfarin, INR 6, no bleeding", a: "Withhold warfarin." }] };
+  assert.match(await L.decisiveTop(p, { pack: "maik-lite" }), /No plasma or PCC/);
+});
