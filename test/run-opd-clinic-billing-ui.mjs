@@ -371,6 +371,16 @@ try {
     await ev(`window.prompt=function(){return "typed twice";}; document.querySelector("[data-exrev]").click(); return 1;`);
     return (await until(`var t=document.getElementById("sheet").innerText; return /Reversed\\./.test(t) && !document.querySelector("[data-exrev]");`)) ? true : await ev(`return document.getElementById("sheet").innerText.slice(0,400);`);
   });
+  await step("admin: an expense of a closed month is reversed with today's date", async () => {
+    const [y, m] = istDay().split("-").map(Number), prev = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7);
+    const put = await H.api("/accounts/entry", "POST", { orgId: ORG, date: prev + "-10", memo: "Old rent", lines: [{ account: "5300", debit: 100 }, { account: "1000", credit: 100 }] }, OWNER);
+    const shut = await H.api("/accounts/close-period", "POST", { orgId: ORG, period: prev }, OWNER);
+    if (!put.ok || !shut.ok) return JSON.stringify([put, shut]);
+    await ev(`var i=document.getElementById("exMonth"); i.value="${prev}"; i.dispatchEvent(new Event("change")); return 1;`);
+    if (!(await until(`return !!document.querySelector("[data-exrev]");`))) return "the old expense is not listed";
+    await ev(`document.querySelector("[data-exrev]").click(); return 1;`);
+    return (await until(`return /dated today/.test(document.getElementById("exMsg").textContent) && !document.querySelector("[data-exrev]");`)) ? true : await ev(`return document.getElementById("sheet").innerText.slice(0,500);`);
+  });
   await step("no uncaught page exceptions", async () => (excs.length ? excs.join(" | ").slice(0, 500) : true));
 } finally { try { b.close(); } catch {} server.close(); }
 const failed = results.filter((r) => r[0] !== "PASS");

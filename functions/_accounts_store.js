@@ -122,6 +122,8 @@ export async function incomeExpense(env, orgId, from, to) {
   const reversed = new Set(read.entries.map((e) => e.reverses).filter(Boolean));
   const entered = inRange.filter((e) => !e.source && !e.reverses).flatMap((e) => e.lines.filter((l) => l.debit > 0 && name.has(l.account))
     .map((l) => ({ entryId: e.id, date: e.date, account: name.get(l.account), amount: l.debit, memo: e.memo, reversed: reversed.has(e.id) }))).sort((a, b) => b.date.localeCompare(a.date));
+  // A closed month is corrected from a later one, outside this range: its reversal has a fixed id (reverseEntry).
+  await Promise.all(entered.filter((e) => !e.reversed).map(async (e) => { e.reversed = !!(await fsGet(env, "q_acct_entries/rev-" + sanitize(e.entryId))); }));
   return { ok: true, from, to, income, expenses, totalIncome: sum(income), totalExpenses: sum(expenses), net: sum(income) - sum(expenses), entered, partial: read.partial };
 }
 

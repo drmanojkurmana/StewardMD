@@ -51,3 +51,15 @@ test("a cashier cannot see or enter expenses, nor another hospital's owner", asy
   assert.equal((await sheet(OWNER_A, "org-b")).__status, 403);
   assert.equal((await api("/accounts/income-expense?orgId=org-a&from=2026-01-01&to=2020-01-01", "GET", null, OWNER_A)).__status, 422);
 });
+
+test("an expense of a closed month is corrected from an open one, and its own month then shows it as reversed", async () => {
+  seed();
+  const past = "2026-05-20", month = "&from=2026-05-01&to=2026-05-31";
+  const e = await api("/accounts/entry", "POST", { orgId: "org-a", date: past, memo: "Rent", lines: [{ account: "5300", debit: 100 }, { account: "1000", credit: 100 }] }, OWNER_A);
+  assert.equal((await api("/accounts/close-period", "POST", { orgId: "org-a", period: "2026-05" }, OWNER_A)).ok, true);
+  const rev = (date) => api("/accounts/reverse", "POST", { orgId: "org-a", entryId: e.entry.id, date, reason: "typed twice" }, OWNER_A);
+  assert.equal((await rev("2026-05-31")).error, "period_closed");
+  assert.equal((await rev(day())).ok, true);
+  const s = await api("/accounts/income-expense?orgId=org-a" + month, "GET", null, OWNER_A);
+  assert.deepEqual([s.totalExpenses, s.entered[0].reversed], [100, true]);
+});

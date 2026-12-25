@@ -231,6 +231,10 @@ export async function refundOrder(env, orgId, orderId, reason, actor) {
   if (o.status === "refunded") return { ok: true, already: true };
   if (!canOrderTransition(o.status, "refunded")) return { ok: false, error: "not_refundable", status: o.status, message: o.status === "dispensed" ? "This medicine was handed over. Record it as a return, not a refund." : "Only a paid order can be refunded." };
   const amount = Math.max(0, Math.round(Number(o.unitPrice) || 0)) * Math.max(1, Math.round(Number(o.qty) || 1));
+  // How the bill was paid is read BEFORE anything is saved: a refund cannot be repeated to correct the books afterwards.
+  let inv = null;
+  try { inv = o.invoiceId ? await fsGet(env, "q_invoices/" + o.invoiceId) : null; }
+  catch (e) { return { ok: false, error: "bill_unreadable", message: "The bill could not be read, so nothing was refunded. Try again." }; }
   try {
     await fsCommit(env, [wUpdate(env, "q_orders/" + orderId, { status: "refunded", refundAmount: amount, refundReason: why.slice(0, 200), refundedBy: actor || "", refundedAt: Date.now(), refundedUtcDay: utcDay(Date.now()), updatedAt: Date.now() }, { updateTime: d.updateTime })]);
   } catch (e) {
@@ -240,7 +244,6 @@ export async function refundOrder(env, orgId, orderId, reason, actor) {
   await qAudit(env, { hospitalId: orgId, ticketId: o.patientId || "", actor: actor || "cashier", action: "order_refund", meta: (o.name || "") + " " + amount + " " + why.slice(0, 60) });
   if (amount > 0) {
     // Recorded as given back the way it was paid; a split bill's refund comes from the drawer.
-    const inv = o.invoiceId ? await fsGet(env, "q_invoices/" + o.invoiceId).catch(() => null) : null;
     const paidBy = (inv && inv.fields && inv.fields.paidMethod) || "cash";
     await toBooks(env, orgId, { kind: "refund", id: orderId, amountPaise: amount, date: today(), method: paidBy === "split" ? "cash" : paidBy, payer: "patient" }, actor);
     await toBooks(env, orgId, { kind: "credit_note", id: orderId, amountPaise: amount, date: today(), category: "consultation", payer: "patient" }, actor);

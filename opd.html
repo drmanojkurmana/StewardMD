@@ -1080,8 +1080,13 @@
       Array.prototype.forEach.call(sheet.querySelectorAll("[data-exrev]"),function(b){ b.onclick=function(){
         var reason=(prompt("Why is this expense being reversed?")||"").trim(); if(!reason) return;
         b.disabled=true;
-        api("accounts/reverse",{method:"POST",body:{orgId:st.orgId,entryId:b.getAttribute("data-exrev"),date:last<today?last:today,reason:reason}}).then(function(x){
-          if(x&&x.ok) openExpenses(month,"Reversed."); else { b.disabled=false; msg("Not reversed. "+why(x)); }
+        var rev=function(d){ return api("accounts/reverse",{method:"POST",body:{orgId:st.orgId,entryId:b.getAttribute("data-exrev"),date:d,reason:reason}}); }, day=last<today?last:today, said="Reversed.";
+        rev(day).then(function(x){
+          // A closed month stays as it was closed: the correction goes into today's month instead.
+          if(x&&x.error==="period_closed"&&day!==today){ said="Reversed. "+month+" is closed, so the correction is dated today."; return rev(today); }
+          return x;
+        }).then(function(x){
+          if(x&&x.ok) openExpenses(month,said); else { b.disabled=false; msg("Not reversed. "+why(x)); }
         },function(){ b.disabled=false; msg("Not confirmed. "+why()); });
       }; });
     },function(){ open('<div class="dc"><h3>Expenses</h3><div class="dc-warn">The books could not be read. Do not read this as no expenses.</div><div class="row2"><button class="cancel" id="cx">Close</button></div></div>',true); sheet.querySelector("#cx").onclick=close; });
