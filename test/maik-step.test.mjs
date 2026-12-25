@@ -1,0 +1,45 @@
+// "I'll give X, ok?" answered from the page lines about X (kb/ai/maik-step.js). The words below are what the 4B model really wrote, 2026-12-25.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const at = (f) => new URL("../" + f, import.meta.url);
+globalThis.window = globalThis;
+globalThis.fetch = async (p) => { const b = readFileSync(at(String(p).slice(1))); return { ok: true, json: async () => JSON.parse(b), arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) }; };
+new Function("window", "module", readFileSync(at("kb/ai/maik-step.js"), "utf8"))(window, undefined);
+const T = window.SMD_MAIK_STEP;
+const SAH = [{ id: "s", title: "Aneurysmal subarachnoid haemorrhage", k: "treatment", s: 0.8, t: "Do not use routine statins or IV magnesium. Control glucose (avoid hyperglycaemia and hypoglycaemia) and treat fever." }, { id: "s", title: "Aneurysmal subarachnoid haemorrhage", k: "treatment", s: 0.7, t: "Nimodipine 60 mg orally every 4 hours for 21 days." }];
+const say = (g, b) => "**Guide says:** " + g + "\n**Do now:**\n" + b.map((x) => "* " + x).join("\n");
+
+test("the index matches the pages", async () => {
+  const { docs, hash } = await import("../scripts/build-maik-step-vec.mjs"), j = JSON.parse(readFileSync(at("kb/ai/maik-step-vec.json"), "utf8"));
+  assert.equal(j.hash, hash(docs()), "a protocol changed: run scripts/build-maik-step-vec.mjs"); assert.ok(await T.load());
+});
+test("a step the quoted line forbids is dropped", () => {
+  const t = T.finish(say("Do not use routine statins or IV magnesium.", ["Start IV magnesium infusion for neuroprotection.", "Control glucose.", "Treat fever."]), SAH, "SAH, starting IV magnesium, ok?");
+  assert.doesNotMatch(t, /Start IV magnesium/); assert.match(t, /Check first[\s\S]*Do not use routine statins or IV magnesium/); assert.match(t, /Control glucose/);
+});
+test("the quote is the page's own line, never the model's wording", () => {
+  assert.match(T.finish(say("Do not use routine statins or magnesium IV", ["Treat fever."]), SAH, "ok?"), /Control glucose \(avoid hyperglycaemia and hypoglycaemia\)/);
+  assert.doesNotMatch(T.finish(say("Give magnesium 4 g to every patient with haemorrhage", ["Treat fever today.", "Control glucose today."]), SAH, "ok?"), /4 g/);
+});
+test("a dose that is not in the lines, or is another drug's, is dropped", () => {
+  const TB = [{ id: "t", title: "Tuberculosis", k: "treatment", s: 0.9, t: "Isoniazid 300 mg, rifampicin 600 mg and ethambutol 1100 mg daily with pyridoxine." }, { id: "t", title: "Tuberculosis", k: "treatment", s: 0.8, t: "Weight 40 to 54 kg takes three tablets a day of the fixed combination, each with its own strength; check the pack. Pyrazinamide 1200 mg daily." }];
+  const t = T.finish(say("Isoniazid 300 mg, rifampicin 600 mg and ethambutol 1100 mg daily", ["Rifampicin 1200 mg daily.", "Isoniazid 300 mg daily.", "Nimodipine 60 mg every 4 hours."]), TB, "HRZE, ok?");
+  assert.doesNotMatch(t, /1200 mg daily|Nimodipine/); assert.match(t, /- Isoniazid 300 mg daily/);
+});
+test("the doctor's own dose may be repeated", () => assert.match(T.finish(say("Nimodipine 60 mg orally every 4 hours", ["Give nimodipine 60 mg for 21 days."]), SAH, "nimodipine 60 mg, ok?"), /Give nimodipine 60 mg/));
+test("streaming shows only finished bullets and never shrinks", () => {
+  const full = say("Nimodipine 60 mg orally every 4 hours for 21 days.", ["Start nimodipine 60 mg orally.", "Continue for 21 days.", "Treat fever early."]); let last = "";
+  for (let i = 0; i <= full.length; i += 3) { const s = T.finish(full.slice(0, i), SAH, "ok?", true); assert.ok(s.startsWith(last.trimEnd()), JSON.stringify([last, s])); assert.doesNotMatch(s, /Reference/); last = s; }
+  assert.match(T.finish(full, SAH, "ok?"), /Reference: StewardMD Knowledge Base\.$/);
+});
+test("nothing usable gives nothing, so the usual answer follows", () => { assert.equal(T.finish("", SAH, "ok?"), ""); assert.equal(T.finish("I cannot help with that.", SAH, "ok?"), ""); });
+test("the same step said three ways is shown once", () => {
+  const D = [{ id: "d", title: "Scrub typhus", k: "treatment", s: 0.9, t: "Adults (45 kg or more): doxycycline 100 mg orally twice daily for 7 days." }];
+  const t = T.finish(say("doxycycline 100 mg orally twice daily for 7 days", ["Doxycycline 100 mg orally twice daily for 7 days.", "Start doxycycline 100 mg orally twice daily.", "Continue doxycycline 100 mg orally twice daily for 7 days."]), D, "doxycycline 100 mg, ok?");
+  assert.equal(t.split("**Do now**")[1].match(/^- /gm).length, 1);
+});
+test("the page the keyword search is sure of is always taken", () => {
+  const sims = ["a", "b", "c", "d"].map((id, i) => ({ id, s: [0.9 - i / 10, 0.8 - i / 10] }));
+  assert.ok(!T.pickPages(sims, {}, null).some((x) => x.f === "d")); assert.equal(T.pickPages(sims, {}, null, "d-india")[0].f, "d");
+});

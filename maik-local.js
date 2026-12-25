@@ -2125,13 +2125,21 @@
       && !(id === "acute-conjunctivitis" && /\b(?:stye|styes|hordeolum|chalazion|eye ?lids?|lid)\b/i.test(q))
       && !(/bleeding$/.test(id) && !/\b(?:bleed\w*|blood|mela?ena|ha?emat\w+|ha?emorrh\w*)\b/i.test(q.replace(RULED_OUT, " ")));   // "INR 7, no bleed" found the page that gives PCC
   }
+  function nearIndex() {
+    return Promise.resolve(_nearV || fetch("/kb/ai/maik-proto-vec.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j) return null; var b = atob(j.v), v = new Int8Array(b.length), i; for (i = 0; i < b.length; i++) v[i] = b.charCodeAt(i);
+      return (_nearV = { ids: j.ids, d: j.dims, v: v, pages: j.pages });
+    }));
+  }
+  function pageSims(N, qv) {
+    var out = {}, qn = 0, k; for (k = 0; k < N.d; k++) qn += qv[k] * qv[k];
+    for (var n = 0; n < N.pages; n++) { var dot = 0, dn = 0, w; for (k = 0; k < N.d; k++) { w = N.v[n * N.d + k]; dot += w * qv[k]; dn += w * w; } dot /= Math.sqrt(dn * qn) || 1; if (!(out[N.ids[n]] >= dot)) out[N.ids[n]] = dot; }
+    return out;
+  }
   function near(q) {
     var BV = window.SMD_MAIK_BOOK_VEC; q = String(q || "");
     if (!q || q in _near || !BV || !BV.queryVec || typeof fetch !== "function") return Promise.resolve();
-    return Promise.all([BV.queryVec(q.replace(/\b(?:no|not passed|not passing) urine\b/ig, "cannot pass urine").replace(RULED_OUT, " ").slice(0, 1500)), _nearV || fetch("/kb/ai/maik-proto-vec.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (!j) return null; var b = atob(j.v), v = new Int8Array(b.length), i; for (i = 0; i < b.length; i++) v[i] = b.charCodeAt(i);
-      return (_nearV = { ids: j.ids, d: j.dims, v: v, pages: j.pages });
-    })]).then(function (x) {
+    return Promise.all([BV.queryVec(q.replace(/\b(?:no|not passed|not passing) urine\b/ig, "cannot pass urine").replace(RULED_OUT, " ").slice(0, 1500)), nearIndex()]).then(function (x) {
       var qv = x[0], N = x[1], page = {}, cases = {}, qn = 0, k, top, t, m, at, big, sure, pair; if (!qv || !N || qv.length !== N.d) return;
       for (k = 0; k < N.d; k++) qn += qv[k] * qv[k];
       N.ids.forEach(function (id, n) {
@@ -4407,14 +4415,36 @@
   }
   /** True for a first question whose page was found from its findings, not from a name in it. */
   function byMeaning(pkg, p, L0) { return !!p && !((pkg && pkg.history) || []).length && (!L0 || chatProtocolPick(pkg, L0).fromNear) && String(_near[String(pkg && (pkg.asked || pkg.question) || "")] || "") === p.id; }
+  /* "I'll give X, ok?" with no checked line of its own: kb/ai/maik-step.js picks the page lines about X, the model quotes one and writes "Do now".
+   * force: the search model is enough, the book's own meaning search may be off. Off switch: localStorage smd_maik_step = "0". Resolves to null whenever anything it needs is missing, and the usual answer follows. */
+  function stepAnswer(pkg, opts, onDelta) {
+    var T = window.SMD_MAIK_STEP, BV = window.SMD_MAIK_BOOK_VEC, q = String(pkg && (pkg.asked || pkg.question) || ""), off = false;
+    try { off = localStorage.getItem("smd_maik_step") === "0"; } catch (e) {}
+    if (off || !T || !BV || !BV.queryVec || !ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) || ((pkg && pkg.history) || []).length ||
+      q.length > 600 || !STEP_ACT.test(q) || !proposes(q) || mcqOptions(q) || heatLevel() === 2) return Promise.resolve(null);
+    var kid = isChildQ(q) || /\b(?:newborn|neonat\w*|week(?:er)? baby)\b|\b(?:\d|1[0-7]) ?[mf]\b/i.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|y)\b/i.test(q);
+    return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols()]).then(function (x) {
+      var pop = {}; if (!x[0] || !x[1]) return []; (x[2] || []).forEach(function (p) { pop[p.id] = p.population || ""; });
+      return T.evidence(x[0], pageSims(x[1], x[0]), function (id) { return kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); }, (chatProtocol(pkg, x[2]) || {}).id);
+    }).then(function (rows) {
+      if (!rows.length) return null;
+      var last = "", o = { pack: (opts && opts.pack) || undefined, systemOverride: T.SYSTEM, _grounding: null, _noCard: true, nPredict: 260 };
+      return releaseSearch().then(function () {
+        return answerOnce({ question: T.prompt(q, rows) }, o, onDelta && function (t) { var s = T.finish(t, rows, q, true); if (s && s !== last) { last = s; onDelta(s); } });
+      }).then(function (r) {
+        var t = r && r.text ? T.finish(r.text, rows, q) : ""; if (!t) return null;
+        r.text = t; r.step = true; r.checked = true; r.protocol = true; r.grounded = true; r.refs = []; r.sources = []; return r;
+      });
+    }).catch(function () { return null; });
+  }
   function answerPlain(pkg, opts, onDelta) {
     return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
       // The page's own warning goes above the model's answer, never instead of it: replacing it lost the fuller answer on 5 of 228 chat questions (2026-12-22).
-      if (!top) return warnTop(pkg, opts).then(function (w) {
+      if (!top) return stepAnswer(pkg, opts, onDelta).then(function (st) { return st || warnTop(pkg, opts).then(function (w) {
         var pre = w ? "**" + WARN_HEAD + ":** " + w + "\n\n" : "", od = pre && onDelta ? function (t) { return onDelta(pre + t); } : onDelta;
         return answerBody(pkg, opts, od).then(function (r) { if (pre && r && r.text) r.text = pre + r.text; return r; });
-      }).then(function (r) {
-        if (!r || !r.text || (opts && (opts.mode || opts.systemOverride)) || r.text.indexOf(TOP_HEAD) >= 0) return r;
+      }); }).then(function (r) {
+        if (!r || !r.text || r.step || (opts && (opts.mode || opts.systemOverride)) || r.text.indexOf(TOP_HEAD) >= 0) return r;
         return loadProtocols().then(function (L0) {
           var p = chatProtocol(pkg, L0); if (byMeaning(pkg, p, L0) || p && /^(?:hyponatraemia|hypertensive-emergency)$/.test(p.id) && !((pkg && pkg.history) || []).length) r.text = "**Closest StewardMD page: " + p.title + "**\n" + shortPlan(p) + r.text;
           return r;
@@ -4747,6 +4777,7 @@
         // they are designed to". No per-pack cap: the answer may use every token the prompt leaves
         // free in the context window. (A 512 cap cut "tell me in detail" mid-sentence.)
         common.nPredict = openBudget(pk, common.system, common.prompt);
+        if (opts && opts.nPredict) common.nPredict = Math.min(common.nPredict, opts.nPredict);
         // Answer length (owner, 2026-09-24): Balanced by default, Short or Detailed on request. The
         // token budget follows the words so a short answer cannot ramble and a detailed one is never
         // cut; images, persona modes (their own "two to five sentences"), greetings and overrides keep
@@ -6822,7 +6853,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, stepAnswer: stepAnswer, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
