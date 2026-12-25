@@ -66,7 +66,7 @@ test("the example messages match their vectors, and every page has some", async 
 test("a line that says what to do is never listed under Avoid", () => {
   for (const l of ["No IV access: buccal midazolam (10 mg in adults)", "No visual or other cranial ischaemic symptoms: prednisolone 40 to 60 mg orally once daily", "No previous bacteriology: amoxicillin 500 mg three times daily"]) assert.ok(!G.forbids(l), l);
   for (const l of ["Do not give aspirin", "Avoid NSAIDs", "No aspirin, NSAIDs, steroids or intramuscular injections", "Never stop steroids suddenly"]) assert.ok(G.forbids(l), l);
-  const gca = ans("giant-cell-arteritis", "71yo new headache, jaw claudication and blurred vision, what to avoid"), a = gca.split("**Avoid**")[1] || ""; assert.doesNotMatch(a, /prednisolone 40 to 60 mg orally once daily/);
+  const gca = ans("giant-cell-arteritis", "71yo new headache, jaw claudication and blurred vision, what to avoid"), a = (gca.split("**Avoid**")[1] || "").split("\n\n**")[0]; assert.doesNotMatch(a, /prednisolone 40 to 60 mg orally once daily/);
 });
 test("the drugs a page shows are checked for this patient", async () => {
   const { createRequire } = await import("node:module"); globalThis.window = globalThis; createRequire(import.meta.url)("../maik-local.js"); const L = globalThis.SMD_MAIK_LOCAL, C = JSON.parse(readFileSync(new URL("../kb/ai/drug-cautions.json", import.meta.url)));
@@ -98,4 +98,9 @@ test("the page's own lines about this patient's other illness are shown first, w
   assert.doesNotMatch(G.answer(d, [], "82F CK 18000, no heart failure, first steps?", false), /for this patient/);
   const man = G.answer(d, [], "40M with HIV, CK 18000, first steps?", false); assert.match(man, /HIV: check the ART/); assert.doesNotMatch(man, /Pregnancy/); assert.match(man, /Check before treating\*\*\n- Baseline ECG/);
   assert.doesNotMatch(G.answer({ ...d, title: "Heart failure" }, [], "60F heart failure, first steps?", false), /for this patient/);
+});
+test("a medicine the doctor names always shows its own dose row; a symptom word does not", () => {
+  const d = { title: "Benzodiazepine poisoning", summary: "", drugs: [{ name: "Flumazenil (child)", dose: "0.01 mg/kg IV" }, { name: "Activated charcoal", dose: "1 g/kg" }], sections: [{ kind: "immediate", title: "First steps", items: ["Support the airway.", "Drowsiness alone: observe."] }] };
+  const t = G.answer(d, [], "4yo took lorazepam, drowsiness, what flumazenil dose?", true); assert.match(t, /The medicine you asked about\*\*\n- Flumazenil \(child\): 0\.01 mg\/kg IV/); assert.equal(t.split("Flumazenil (child)").length, 2);
+  assert.doesNotMatch(G.answer(d, [], "4yo drowsiness after tablets, first steps?", true), /you asked about/);
 });
