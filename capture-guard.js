@@ -147,9 +147,8 @@
 
   function reportEvent(kind, mod) {
     try {
-      var auth = W.firebase && W.firebase.auth && W.firebase.auth().currentUser;
-      if (!auth || typeof auth.getIdToken !== "function") return Promise.resolve(null);
-      return auth.getIdToken().then(function (tok) {
+      if (!W.SMD_SSO || !W.SMD_SSO.uid()) return Promise.resolve(null);
+      return W.SMD_SSO.token().then(function (tok) {
         if (!tok) return null;
         return fetch("/api/capture-event", {
           method: "POST",
@@ -179,9 +178,9 @@
     // Own admin-granted permission + server counts (signed-in only; silent otherwise).
     var mine = Promise.resolve(null);
     try {
-      var auth = W.firebase && W.firebase.auth && W.firebase.auth().currentUser;
-      if (auth && typeof auth.getIdToken === "function") {
-        mine = auth.getIdToken().then(function (tok) {
+      // uid() first: this runs as the app opens, and token() would load Firebase before the first paint.
+      if (W.SMD_SSO && W.SMD_SSO.uid()) {
+        mine = W.SMD_SSO.token().then(function (tok) {
           if (!tok) return null;
           return fetch("/api/capture-event?mode=myconfig", { cache: "no-store", headers: { "Authorization": "Bearer " + tok } })
             .then(function (r) { return r.ok ? r.json() : null; });
