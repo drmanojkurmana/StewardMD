@@ -36,7 +36,7 @@ const PAGE_KEY = /^(page|pages|pageNo|pageNum|pageStart|pageEnd|printedPage|pdfP
 // A value in a source field that names a book at all (short forms included) becomes the subject line.
 const SOURCE_KEY = /^(source|sources|primaryRef|reference|references|refs?|editions|citation|citations|textbook|book)$/i;
 const BOOKISH = /Textbook|Principles|Handbook|Manual|Synopsis|Practice of|\bGuide\b|Mandell|Harrison|Nelson|Sleisenger|Braunwald|Fitzpatrick|Sherlock|Sabiston|Bailey|Campbell|Kaplan|Robbins|Guyton|Davidson|Williams|Tintinalli|Rosen|Adams|Murray|Brenner|Rockwood|Novak|Berek|Kanski|Scott-Brown|Cummings|Kelley|Firestein|DeVita|Abeloff|Hoffman|Goldfrank|Katzung|Goodman|Oxford|Yamada|Rook|Andrews|Emery|Thompson|Hurst|Greenspan|Rudolph|Dewhurst|Apley|Parsons|Dhingra|Shafer|Burket|Peterson|reference texts?|\b\d{1,2}(?:st|nd|rd|th)?\s*(?:e|ed\.?|edition)\b/;
-const SKIP = /(^|\/)(vendor|node_modules|wardsynq\/site)\/|(^|\/)vendor-[^/]*\.js$|(^|\/)emoji-icons\.js$|\.min\.js$|(^|\/)sw\.js$/;
+const SKIP = /(^|\/)(vendor|node_modules|wardsynq\/site)\/|(^|\/)vendor-[^/]*\.js$|(^|\/)emoji-icons\.js$|\.min\.js$|(^|\/)sw\.js$|(^|\/)kb\/ai\/[\w-]*vec\.json$/;   // search indexes: "pages" is a count there, and base64 can look like a page reference (dead on every phone until 2026-12-25)
 const DATA_DIR = /^(kb|clinix|data)\//;
 
 // ── structural walk ────────────────────────────────────────────────────────────────────────────────
