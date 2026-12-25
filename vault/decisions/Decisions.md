@@ -5,6 +5,18 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-25 · Psychē: tests we may ship, and where patient details stay
+- **Decision.** Psychē ships only tests that are public domain or built by us: the IPIP Big Five statements, and tasks made
+  from published methods with our own layouts, words and shapes. Licensed tests are named in a guide with who gives them,
+  and none of their items, cards or norms are included. Results are raw numbers with no cut-off.
+- **Decision.** The clinic list stays on the phone, encrypted per account. Nothing is sent, and a notification never holds a
+  patient label.
+- **Why.** The owner asked for every test that needs no licence. Test publishers restrict their items, and a phone task has no
+  Indian norms, so a cut-off would mislead.
+- **Trade-off.** A new phone starts with an empty list. Hindi speakers get the personality statements in English, because no
+  tested Hindi version was found.
+- **Status.** On a branch until the owner has seen it. Content is ai_drafted until a psychiatrist signs off. See [[Psyche]].
+
 ## 2026-12-22 · ResearchMD: one readiness list, one submission package
 - **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal
   package (one ZIP). The old JSON package button opens Submit. The answers on Submit replace older declarations inside the

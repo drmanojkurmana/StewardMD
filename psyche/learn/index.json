@@ -1,0 +1,208 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "units": [
+  {
+   "id": "ps1",
+   "title": {
+    "en": "Seeing the patient",
+    "hi": "मरीज़ को देखना"
+   },
+   "level": "mbbs",
+   "lessons": [
+    "ps1-mental-state",
+    "ps1-delirium",
+    "ps1-alcohol",
+    "ps1-catatonia",
+    "ps1-suicide",
+    "ps1-capacity"
+   ]
+  },
+  {
+   "id": "ps2",
+   "title": {
+    "en": "Treating safely",
+    "hi": "सुरक्षित इलाज"
+   },
+   "level": "resident",
+   "lessons": [
+    "ps2-movement",
+    "ps2-lithium",
+    "ps2-clozapine",
+    "ps2-tests"
+   ]
+  }
+ ],
+ "lessons": {
+  "ps1-mental-state": {
+   "title": {
+    "en": "The mental state in eight parts",
+    "hi": "मानसिक स्थिति के आठ हिस्से"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "Examine a mind the way you examine a chest: in the same order, every time.",
+    "hi": "मन की जाँच वैसे ही करें जैसे छाती की: हर बार उसी क्रम में।"
+   },
+   "see": {
+    "diagram": "diagrams/ps1-mental-state.svg"
+   },
+   "test": {
+    "mcqTopic": "psy-classification-mse"
+   }
+  },
+  "ps1-delirium": {
+   "title": {
+    "en": "Delirium or psychosis?",
+    "hi": "Delirium या psychosis?"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "New confusion on a ward is the body until you have shown it is not.",
+    "hi": "वार्ड में नया भ्रम शरीर से है, जब तक आप कुछ और साबित न करें।"
+   },
+   "see": {
+    "diagram": "diagrams/ps1-delirium.svg"
+   },
+   "test": {
+    "mcqTopic": "psy-delirium"
+   }
+  },
+  "ps1-alcohol": {
+   "title": {
+    "en": "Counting from the last drink",
+    "hi": "आख़िरी शराब से घंटे गिनें"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "In alcohol withdrawal the clock tells you what comes next.",
+    "hi": "शराब छूटने पर घड़ी बताती है कि आगे क्या आएगा।"
+   },
+   "see": {
+    "diagram": "diagrams/ps1-alcohol.svg"
+   },
+   "test": {
+    "mcqTopic": "psy-alcohol"
+   }
+  },
+  "ps1-catatonia": {
+   "title": {
+    "en": "Do not miss catatonia",
+    "hi": "Catatonia न छूटे"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "A silent, still patient may be treatable within the hour.",
+    "hi": "चुप और स्थिर मरीज़ का इलाज एक घंटे में असर दिखा सकता है।"
+   },
+   "see": {
+    "diagram": "diagrams/ps1-catatonia.svg"
+   },
+   "test": {
+    "mcqTopic": "psy-schizophrenia"
+   }
+  },
+  "ps1-suicide": {
+   "title": {
+    "en": "Talking about suicide",
+    "hi": "आत्महत्या पर बात"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Write why now and what would change it. Do not write a colour or a number.",
+    "hi": "लिखें कि अभी क्यों और क्या बदल सकता है। रंग या नंबर न लिखें।"
+   },
+   "see": {
+    "diagram": "diagrams/ps1-suicide.svg"
+   },
+   "test": {
+    "mcqTopic": "psy-suicide"
+   }
+  },
+  "ps1-capacity": {
+   "title": {
+    "en": "Capacity under Indian law",
+    "hi": "भारतीय क़ानून में capacity"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "Everyone has capacity until you show, for one decision, that they do not.",
+    "hi": "हर व्यक्ति में capacity है, जब तक किसी एक फ़ैसले के लिए आप उल्टा न दिखाएँ।"
+   },
+   "see": {
+    "diagram": "diagrams/ps1-capacity.svg"
+   },
+   "test": {
+    "mcqTopic": "psy-legal-community"
+   }
+  },
+  "ps2-movement": {
+   "title": {
+    "en": "Movement effects by the clock",
+    "hi": "घड़ी से movement effects"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "When it started tells you which one it is.",
+    "hi": "कब शुरू हुआ, इसी से पता चलता है कि कौन सा है।"
+   },
+   "see": {
+    "diagram": "diagrams/ps2-movement.svg"
+   },
+   "test": {
+    "mcqTopic": "psy-antipsychotics"
+   }
+  },
+  "ps2-lithium": {
+   "title": {
+    "en": "Keeping lithium safe",
+    "hi": "Lithium को सुरक्षित रखना"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "The kidney treats lithium like salt. Whatever makes the body hold salt makes it hold lithium.",
+    "hi": "किडनी lithium को नमक जैसा मानती है। शरीर नमक रोके तो lithium भी रुकता है।"
+   },
+   "see": {
+    "diagram": "diagrams/ps2-lithium.svg"
+   },
+   "test": {
+    "mcqTopic": "psy-antidepressants-mood-stabilisers"
+   }
+  },
+  "ps2-clozapine": {
+   "title": {
+    "en": "Clozapine without surprises",
+    "hi": "Clozapine, बिना हैरानी के"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "It works when others fail. Its dangers are few, known and worth asking about each time.",
+    "hi": "जब दूसरी दवाएँ हारें तब यह काम करती है। ख़तरे गिने-चुने हैं और हर बार पूछने लायक़ हैं।"
+   },
+   "see": {
+    "diagram": "diagrams/ps2-clozapine.svg"
+   },
+   "test": {
+    "mcqTopic": "psy-antipsychotics"
+   }
+  },
+  "ps2-tests": {
+   "title": {
+    "en": "What a personality test can tell you",
+    "hi": "पर्सनैलिटी टेस्ट क्या बता सकता है"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "A test adds to an interview. It never replaces one.",
+    "hi": "टेस्ट इंटरव्यू में जोड़ता है। उसकी जगह नहीं लेता।"
+   },
+   "see": {
+    "diagram": "diagrams/ps2-tests.svg"
+   },
+   "test": {
+    "mcqTopic": "psy-psychological-tests"
+   }
+  }
+ }
+}
