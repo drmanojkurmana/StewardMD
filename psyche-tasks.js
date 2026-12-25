@@ -191,7 +191,7 @@
       function n(o) { return Object.keys(o || {}).filter(function (i) { return o[i]; }).length; }
       box.addEventListener("change", function (e) { var i = e.target.getAttribute && e.target.getAttribute("data-w"); if (i != null) got[k][i] = e.target.checked; });
       press(box, "[data-ex]", function (b) { ex++; b.textContent = "A word not on the list (" + ex + ")"; });
-      press(box, "[data-nx]", function () { if (k === 3) return done({ main: n(got[3]) + " of 10", unit: "words later", rows: [["Try 1, 2 and 3", [0, 1, 2].map(function (i) { return n(got[i]); }).join(", ") + " of 10"], ["Later, after " + Math.max(1, Math.round((got.t - tEnd) / 60000)) + " minutes", n(got[3]) + " of 10"], ["Words not on the list", ex]] }); k++; if (k === 3) { tEnd = Date.now(); wait(); } else draw(); });
+      press(box, "[data-nx]", function () { if (k === 3) return done({ main: n(got[3]) + " of 10", unit: "words later", rows: [["Try 1, 2 and 3", [0, 1, 2].map(function (i) { return n(got[i]); }).join(", ") + " of 10"], ["Later (" + Math.max(1, Math.round((got.t - tEnd) / 60000)) + " min)", n(got[3]) + " of 10"], ["Words not on the list", ex]] }); k++; if (k === 3) { tEnd = Date.now(); wait(); } else draw(); });
       press(box, "[data-late]", function () { got.t = Date.now(); draw(); }); draw();
     } });
 

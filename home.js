@@ -1196,6 +1196,10 @@
       if (window.PREP && PREP.open) PREP.open(opts); else toast("PrepNucleus loading…");
     },
     // Narkē (Anaesthesia), the same kill-switch rule as Tokós.
+    // Psychē (Psychiatry), the same rule.
+    psyche: function () {
+      if (window.PSYCHE && PSYCHE.open) PSYCHE.open(); else toast("Psychē loading…");
+    },
     // Neûron (Neurology), the same rule.
     neuron: function () {
       if (window.NEURON && NEURON.open) NEURON.open(); else toast("Neûron loading…");
@@ -2374,6 +2378,10 @@
       eligible: function () { try { var q = (location.search.match(/[?&]prep=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_prep") !== "0"; } catch (e) { return true; } } },
     // Narkē (narke.js on the specialty engine, loaded on first open by narke-loader.js): Anaesthesia learning. ON for all
     // (owner 2026-10-06); kill switch smd_narke="0" or ?narke=0. Content stays "draft" until an anaesthesiologist approves it.
+    // Psychē (psyche.js on the specialty engine, loaded on first open by psyche-loader.js): Psychiatry on call, the clinic
+    // list and tests. The rule and the kill switch are in PSYCHE_LOADER.enabled().
+    { act: "psyche", ic: "self_improvement", tt: "Psychē", sub: "Psychiatry on call and clinic",
+      eligible: function () { return !!(window.PSYCHE_LOADER && PSYCHE_LOADER.enabled()); } },
     // Neûron (neuron.js on the specialty engine, loaded on first open by neuron-loader.js): Neurology, stage 1 the Lesion
     // Lab. ON for all (owner 2026-12-24); the rule and the kill switch are in NEURON_LOADER.enabled().
     { act: "neuron", ic: "psychology", tt: "Neûron", sub: "Find the lesion",

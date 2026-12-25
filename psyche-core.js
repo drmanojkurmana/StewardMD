@@ -223,7 +223,8 @@
   }
   // n-back list: about a third are matches, with no match by chance elsewhere.
   function nback(n, len, k, r) {
-    var out = [], i, x; for (i = 0; i < len; i++) { if (i >= n && r() < 0.33) out.push(out[i - n]); else { do { x = Math.floor(r() * k); } while (i >= n && x === out[i - n]); out.push(x); } }
+    var out = [], at = [], hit = {}, i, x; for (i = n; i < len; i++) at.push(i); shuffle(at, r).slice(0, Math.round((len - n) / 3)).forEach(function (j) { hit[j] = 1; }); // always the same number of matches
+    for (i = 0; i < len; i++) { if (hit[i]) out.push(out[i - n]); else { do { x = Math.floor(r() * k); } while (i >= n && x === out[i - n]); out.push(x); } }
     return out;
   }
   // Picture patterns: a 3 by 3 grid where shape, count and shade each follow a rule. Returns {cells, answer, options}.

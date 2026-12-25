@@ -15,7 +15,7 @@
   var ROLE_ORDER = ["student", "intern", "resident", "doctor"];
   var GROUPS = [
     { role: "student", tt: "Students", sub: "Learn and practise",
-      acts: ["clinix", "prep", "kxlearn", "atlas", "anatomotion", "ophthalmos", "tokos", "narke", "otos", "neuron", "endolab", "guidelines", "codeblue", "research"] },
+      acts: ["clinix", "prep", "kxlearn", "atlas", "anatomotion", "ophthalmos", "tokos", "narke", "otos", "neuron", "psyche", "endolab", "guidelines", "codeblue", "research"] },
     { role: "intern", tt: "Interns", sub: "Bedside and ward work",
       acts: ["startcase", "reasoning", "askai", "drugmenu", "calculators", "dosecalc", "dosing", "insulin", "electrolytes",
         "interactions", "syndromes", "antibiogram", "neo", "icu", "speckit", "docs", "dictate", "icdsearch"] },
@@ -57,6 +57,7 @@
     narke: "Anaesthesia learning with working equipment models.",
     otos: "Ear, nose and throat: hearing, vertigo, ear and scope labs.",
     neuron: "Neurology: make a lesion, see the signs, find the lesion.",
+    psyche: "Psychiatry: urgent calls, the Act, clinic and tests.",
     electrolytes: "Correct sodium, potassium and other electrolytes.",
     hospital: "Your hospital's OPD, ICU and ward in one place.",
     govschemes: "Government scheme package codes and rates.",
@@ -83,7 +84,7 @@
   var ON_HOME_ALREADY = ["startcase", "reasoning", "drugmenu", "calculators", "syndromes", "antibiogram", "dosing", "hospital", "askai"];
   var STARTER = {
     // Owner 2026-12-25: students get Tokós as their 8th tool; ResearchMD is next in line and stays in Add Tool.
-    student: ["clinix", "prep", "kxlearn", "askai", "codeblue", "atlas", "guidelines", "ophthalmos", "tokos", "research", "narke", "otos", "neuron"],
+    student: ["clinix", "prep", "kxlearn", "askai", "codeblue", "atlas", "guidelines", "ophthalmos", "tokos", "research", "narke", "otos", "neuron", "psyche"],
     intern: ["askai", "dosecalc", "research", "icu", "docs", "interactions", "speckit", "dictate", "neo", "icdsearch"],
     resident: ["pglog", "research", "askai", "speckit", "kxinbox", "docs", "dictate", "ward", "dosecalc", "icdsearch"],
     doctor: ["askai", "research", "speckit", "docs", "followcare", "kxinbox", "dictate", "maitri", "cme", "govschemes", "icdsearch"],
@@ -94,7 +95,7 @@
     obgyn: ["tokos"], paediatrics: ["neo"], ophthalmology: ["ophthalmos", "retinalscan"], anaesthesia: ["narke", "electrolytes"],
     emergency: ["icu", "kardiox"], "general-surgery": ["surgx", "staging"], orthopaedics: ["surgx", "atlas", "anatomotion"],
     cardiology: ["kardiox", "kxlearn"], pulmonology: ["thorex"], dermatology: ["sknx"], "cancer-screening": ["oncotree", "staging"],
-    "diabetes-endocrine": ["insulin", "electrolytes"], "nephrology-urology": ["electrolytes", "dosecalc"], neurology: ["neuron", "atlas"],
+    "diabetes-endocrine": ["insulin", "electrolytes"], "nephrology-urology": ["electrolytes", "dosecalc"], neurology: ["neuron", "atlas"], psychiatry: ["psyche", "docs"],
     "community-medicine": ["govschemes"], "gastro-hepatology": ["endolab"], ent: ["otos", "surgx"]
   };
   var MAX_STARTER = 8, MAX_RECENT = 4, RECENT_KEY = "smd_tools_recent";
@@ -167,7 +168,7 @@
    * Flag: smd_home_tabs, default ON; "0" (localStorage) or ?hometabs=0 restores the single grid. */
   var TASKS = [
     { id: "learn", tt: "Learn", sub: "Study, practise and prepare for exams",
-      acts: ["prep", "kxlearn", "clinix", "atlas", "anatomotion", "ophthalmos", "tokos", "narke", "otos", "neuron", "endolab", "guidelines", "research"] },
+      acts: ["prep", "kxlearn", "clinix", "atlas", "anatomotion", "ophthalmos", "tokos", "narke", "otos", "neuron", "psyche", "endolab", "guidelines", "research"] },
     { id: "bedside", tt: "Bedside", sub: "For the patient in front of you",
       acts: ["dosecalc", "icu", "neo", "codeblue", "insulin", "electrolytes", "interactions", "speckit", "surgx", "oncohome", "oncotree",
         "staging", "kardiox", "thorex", "sknx", "retinalscan", "docs", "dictate", "icdsearch"] },
@@ -194,7 +195,7 @@
     { id: "neurology", tt: "Neurology", kits: ["neurology"], acts: ["neuron", "atlas"] },
     { id: "community", tt: "Community medicine", kits: ["community-medicine"], acts: ["govschemes", "followcare"] },
     { id: "ent", tt: "ENT", kits: ["ent"], acts: ["otos", "surgx", "atlas"] },
-    { id: "psychiatry", tt: "Psychiatry", kits: ["psychiatry"], acts: ["docs"] },
+    { id: "psychiatry", tt: "Psychiatry", kits: ["psychiatry"], acts: ["psyche", "docs"] },
     { id: "dental", tt: "Dental", kits: ["dental"], acts: ["atlas"] },
     { id: "palliative", tt: "Palliative care", kits: ["palliative"], acts: ["followcare", "maitri", "docs"] },
     { id: "rehabilitation", tt: "Rehabilitation", kits: ["rehabilitation"], acts: ["maitri", "followcare"] },
@@ -271,6 +272,7 @@
     ophthalmos: ["eye", "oct", "slit lamp", "glaucoma", "cataract"],
     tokos: ["pregnan", "ctg", "labour", "labor", "obstetric", "antenatal", "gynae", "pph"],
     endolab: ["endovision", "endosim", "endoscribe", "endoscop", "colonoscop", "ogd", "gastroscop", "polyp", "forrest", "oesophagitis", "esophagitis", "bowel prep", "upper gi bleed"],
+    psyche: ["psych", "mental", "agitat", "suicid", "delirium", "lithium", "clozapine", "personality"],
     neuron: ["neuro", "lesion", "stroke", "hemiplegia", "cranial nerve", "reflex", "dermatome", "myelopathy"],
     otos: ["ent", "audiogram", "hearing", "vertigo", "bppv", "otoscop", "laryngoscop", "ear pain", "tinnitus"],
     narke: ["anaesthe", "anesthe", "airway", "intubat", "capnog", "nerve block", "spinal", "ventilator"],
