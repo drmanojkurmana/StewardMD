@@ -14,7 +14,7 @@ for (const id of ["rr", "nhr", "drip", "timers", "pulse", "hands", "notes", "dut
   const f = await ev(fit); ok(!f, id + ": targets at least 48 px, no sideways scroll " + (f || ""));
 }
 await ev(`SMD_ACC.close(); SMD_ACC.open("rr"); return 1;`); await until(`return SMD_ACC.current()==="rr";`);
-ok(/--/.test(await ev(`return document.querySelector("#smdAcc .acc-num").innerText;`)), "no number before enough taps");
+{ const n = await ev(`return document.querySelector("#smdAcc .acc-num").textContent;`); ok(/--/.test(n) && !/\d/.test(n), "no number before enough taps: " + n); }
 await ev(`var p=document.querySelector("#smdAcc .pad"); for (var i=0;i<6;i++){ p.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true})); await new Promise(function(r){setTimeout(r,500);}); } return 1;`);
 const r = parseInt(await ev(`return document.querySelector("#smdAcc .acc-num").innerText;`), 10);
 ok(r > 105 && r <= 121, "taps every 500 ms read about 120: " + r);
