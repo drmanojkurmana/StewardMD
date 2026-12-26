@@ -20,7 +20,7 @@ def ward():   # night: moon through tall windows, one warm lamp at the nurses' d
     put(asset('chair', __import__('s_duty').chair), (-.1, 5.2, 0), pi+.4); [fan((0, y, H), .4, y, '#cfd2c9') for y in (0, 3.4, 6.8)]
     outside(-8, col='#1f2f4a', trees=6, near=20, a=.9); block((26, 120, -8), 40, 30, 7, .35); block((-30, 130, -8), 40, 22, 9, .3); ball(3.2, (-14, 210, 74), glow('#fff6dc', 9, 'moon')); world((.02, .036, .08), 1.6); sun(30, -10, 3.4, '#a9c4ff', .6); portal((0, Y1-.02, 1.95), (0, 0, 1.6), (2, 1.9)); area((0, -4.5, 3.0), (0, 2, .5), (4, 1), 40, '#9db7e6'); area((0, 3, H-.1), (0, 3, 0), (3, 9), 46, '#8fa8d8')
     camera((0, -3.5, 1.52), (0, 5, 1.42), 60, fstop=5.6, focus=(0, 5, 1))
-ward.near, ward.far, ward.exp = 2, 16, 1.15
+ward.near, ward.far, ward.exp = 2, 16, 1.0
 def day(e=3.5, rot=-40, p=.2, sp=9, elev=34, c='#ffe2b8'): k.sky(30, rot, p, 1, 1.6, 1); sun(elev, rot, sp, c, .7)
 def med():   # internal medicine: the morning round. One bed, the window, the chart, a stethoscope
     k.reset(); W, Y1, H = 2.5, 2.4, 3.0; wl = paint('#d9d6c8', .6); wood_ = wood('#a98055', '#86613c', '#c39d70', 'wpanel', 0, .4, .8); room(W, -4, Y1, H, wl, terrazzo('#cfc8ba', size=80, tile=.8), back=False); wallhole(-2.05, .35, .85, 2.55, W, H, Y1, wl); window((-.85, Y1+.1, .85), 2.4, 1.7, enamel('#eeece4'), 2, 2); box(2.6, .36, .04, (-.85, Y1+.06, .83), stone(), r=.008); box(2.1, .03, 1.25, (1.42, Y1-.015, .0), wood_, r=.004)

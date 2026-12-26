@@ -58,4 +58,18 @@ def film(name='film'):   # a chest film, painted softly for the light box
 def label(name, big, small='', bg='#ffffff', fg='#143f3b', w=600, h=300, band=None):
     im = Image.new('RGB', (w, h), bg); d = ImageDraw.Draw(im); 
     if band: d.rectangle((0, 0, w, h*.26), fill=band)
-    d.text((w/2, h*.5), big, font=ft(int(h*.2)), fill=fg, anchor='mm'); d.text((w/2, h*.76), small, font=ft(int(h*.1), 0), fill=fg, anchor='mm'); return save(im, name+'.png')
+    f_ = ft(int(h*(.2 if small else .66))); f_ = f_ if f_.getlength(big) < w*.94 else ft(int(h*(.2 if small else .66)*w*.94/f_.getlength(big))); d.text((w/2, h*.5), big, font=f_, fill=fg, anchor='mm'); d.text((w/2, h*.76), small, font=ft(int(h*.1), 0), fill=fg, anchor='mm'); return save(im, name+'.png')
+
+def shop(i):   # inside of a lit shop: shelves of goods, a counter, tube lights
+    import random; r=random.Random(40+i); W,H=1000,676; im=Image.new('RGB',(W,H),['#c9a878','#d6c6a2','#b9b49a','#cfa98a'][i%4]); d=ImageDraw.Draw(im); pal=[['#c9402e','#e2b04d','#f3ead2','#3f7f8f','#7b2a1f'],['#3b7fb0','#f3f3ec','#4fa07a','#e8e2cf','#b9c9d0'],['#8a5a34','#d98a2b','#f0d9a0','#7b3a24','#5f7f2c']][i%3]
+    for s in range(5):
+        y=70+s*96; d.rectangle((40,y+74,W-40,y+82),fill='#5d3f28'); x=50
+        while x<W-70:
+            w=r.randint(16,44); h=r.randint(34,70); n=r.randint(1,5); c=r.choice(pal)
+            for q in range(n):
+                if x<W-60: d.rounded_rectangle((x,y+74-h,x+w-3,y+73),4,fill=c); d.rectangle((x+2,y+74-h*0.62,x+w-6,y+74-h*0.35),fill=r.choice(pal)); x+=w
+            x+=r.randint(0,14)
+    d.rectangle((40,14,W-40,26),fill='#fffbe8'); d.rectangle((120,500,W-120,H),fill='#6b4526'); d.rectangle((110,486,W-110,506),fill='#a9764a'); [d.ellipse((x,440,x+46,488),fill=r.choice(pal)) for x in range(170,W-200,72)]
+    a=Image.new('L',(W,H),0); ad=ImageDraw.Draw(a); [ad.rectangle((0,y,W,y+1),fill=int(120*(y/H)**1.6)) for y in range(H)]; im=Image.composite(Image.new('RGB',(W,H),'#2a160c'),im,a); return save(im,'shop%d.png'%i)
+def shopsign(i):
+    n=['MEDICALS','TIFFINS','BOOKS','OPTICALS','SWEETS','STORES','BAKERY','FRUITS','TAILORS'][i%9]; c=[('#14603f','#ffffff'),('#a3271b','#ffe7a8'),('#1f4f7a','#ffffff'),('#e0a92e','#5a1d10')][i%4]; im=Image.new('RGB',(1000,196),c[0]); d=ImageDraw.Draw(im); d.rectangle((10,10,990,186),outline=c[1],width=5); d.text((500,100),n,font=ft(120),fill=c[1],anchor='mm'); return save(im,'sign%d.png'%i)

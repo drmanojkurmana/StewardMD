@@ -26,7 +26,7 @@
       s: [["ctg", "<em>1:05 AM.</em> Labour room.", "The CTG has changed."], ["baby", "Is this baby coping?", "And after the birth, is she bleeding?"], ["book", "Tokós teaches CTG on real patterns,", "and the doses you check in the labour room."]] },
     "Anaesthesiology": { tools: ["narke", "icu", "codeblue", "dosecalc", "electrolytes"], demo: "anaes",
       s: [["baby", "<em>9:40 AM.</em> OT 3.", "Spinal for an emergency caesarean."], ["lungs", "<em>2:10 PM.</em> ICU, bed 3.", "ARDS. Set the ventilator."], ["wave", "Anaesthetica teaches the drugs and the ventilator,", "Code Blue runs the arrest."]] },
-    "Orthopaedics": { tools: ["surgx", "atlas", "dictate", "docs", "drugmenu"], demo: null,
+    "Orthopaedics": { tools: ["osteon", "surgx", "atlas", "dictate", "docs", "drugmenu"], demo: null,
       s: [["bone", "<em>11 PM.</em> Casualty.", "Fall from a bike. Closed fracture, shaft of femur."], ["clipboard", "Fixation tomorrow.", "Clot prophylaxis, consent, the implant checklist."], ["scalpel", "SURGx keeps the checklist and the OT note.", "RadioAnatome shows the anatomy on CT."]] },
     "Radiodiagnosis": { tools: ["atlas", "thorex", "kardiox", "askai", "guidelines"], demo: null,
       s: [["ribs", "The reporting room.", "A chest X-ray from casualty, marked urgent."], ["target", "A thin line at the right apex.", "Pneumothorax, or a skin fold?"], ["eye", "ThoreX AI gives a second read on the film.", "RadioAnatome maps anatomy on CT and MRI."]] },

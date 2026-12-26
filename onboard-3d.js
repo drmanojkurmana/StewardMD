@@ -5,21 +5,18 @@
    onboard-v2.js. It hands back { role, specialty, first, tools } (tools are home.js acts) and leaves.
    Before sign-in the "Sign in" pill of onboard-v2.js stays on top of it, as on every other screen.
 
-   Falls back to the steps it replaces, so nobody is ever stuck: switched off, no WebGL 2, a phone with little memory,
-   reduced motion, not ready within READY_MS, an error before it is ready, or a lost graphics context that stays lost.
+   Since 2026-12-27 it shows pictures computed offline (onboard-3d/*.webp, bundled with the app), not models built on the phone.
+   Falls back to the steps it replaces, so nobody is ever stuck: switched off, not ready within READY_MS, a missing picture,
+   or an error before it is ready.
    Flag smd_ob3d, default ON: localStorage "0" or ?ob3d=0 turns it off, "1" or ?ob3d=1 forces it on. */
 (function (G) {
   "use strict";
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
-  var READY_MS = 12000, SRC = "/onboard-3d.html?v=ob3d2-capsule1", ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
+  var READY_MS = 15000, SRC = "/onboard-3d.html?v=ob3d3-real1", ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
 
-  // on: the flag ("1", "0" or null). env: { webgl2, memory (GB, or undefined when the phone does not say), still }.
-  function allowed(on, env) {
-    if (on === "0") return false;
-    if (!env.webgl2) return false;
-    if (on === "1") return true;
-    return !(env.memory && env.memory < 3) && !env.still;
-  }
+  // on: the flag ("1", "0" or null). The page is pictures now, not live 3D: it draws them with WebGL where there is one and
+  // with a plain canvas where there is not, and stands still for people who asked for less motion. So only the switch decides.
+  function allowed(on) { return on !== "0"; }
   // Nothing from the frame is trusted as it comes: a known role, a short text, plain act ids.
   function clean(d) {
     if (!d || ROLES.indexOf(d.role) < 0) return null;
@@ -30,20 +27,11 @@
   var PURE = { allowed: allowed, clean: clean, ROLES: ROLES };
   if (NODE) { module.exports = PURE; return; }
 
-  var D = G.document, box = null, frame = null, timer = 0, settle = null, gl = null;
+  var D = G.document, box = null, frame = null, timer = 0, settle = null;
   function flag() {
     try { var q = (G.location.search.match(/[?&]ob3d=([^&]+)/) || [])[1]; if (q != null) return q === "0" ? "0" : "1"; return G.localStorage.getItem("smd_ob3d"); } catch (e) { return null; }
   }
-  function webgl2() {
-    if (gl !== null) return gl;
-    try { var x = D.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); gl = !!x; var l = x && x.getExtension("WEBGL_lose_context"); if (l) l.loseContext(); } catch (e) { gl = false; }
-    return gl;
-  }
-  function can() {
-    var f = flag(), still = false; if (f === "0") return false;
-    try { still = G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-    return allowed(f, { webgl2: webgl2(), memory: G.navigator && G.navigator.deviceMemory, still: still });
-  }
+  function can() { return allowed(flag()); }
   // The Display setting shrinks or grows the whole page (home.js: documentElement.style.zoom). Safari does not pass that on
   // into a frame, which then comes out too large for its box, so it is cancelled on ours (as fig-viewer.js does).
   function unzoom() { var z = parseFloat(D.documentElement.style.zoom) || 1; return z === 1 ? "" : String(1 / z); }
@@ -63,22 +51,15 @@
     if (!D.getElementById("smdOb3dLoaderCss")) {
       var st = D.createElement("style"); st.id = "smdOb3dLoaderCss";
       st.textContent =
-        "@property --smdPct{syntax:'<integer>';initial-value:0;inherits:false}" +
-        "@keyframes smdOb3dFill{0%{transform:translateY(102%)}55%{transform:translateY(38%)}100%{transform:translateY(10%)}}" +
-        "@keyframes smdOb3dCount{0%{--smdPct:0}55%{--smdPct:62}100%{--smdPct:90}}" +
-        "@keyframes smdOb3dGlow{0%{opacity:.25;transform:scale(.82)}100%{opacity:.85;transform:scale(1.12)}}" +
+                "@keyframes smdOb3dGlow{0%{opacity:.25;transform:scale(.82)}100%{opacity:.85;transform:scale(1.12)}}" +
         "@keyframes smdOb3dWave{from{transform:translateX(0)}to{transform:translateX(-2.55px)}}" +
         "@keyframes smdOb3dSweep{0%{transform:translateX(-160%) skewX(-16deg);opacity:0}18%{opacity:1}55%,100%{transform:translateX(280%) skewX(-16deg);opacity:0}}" +
         "@keyframes smdOb3dBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}" +
         "#smdOb3dLoader .stage{animation:smdOb3dBreathe 3.6s ease-in-out infinite;will-change:transform}" +
         "#smdOb3dLoader .glow{animation:smdOb3dGlow 6s cubic-bezier(.22,.61,.21,1) forwards;will-change:transform,opacity}" +
-        "#smdOb3dLoader .fill{animation:smdOb3dFill 6s cubic-bezier(.22,.61,.21,1) forwards;will-change:transform}" +
+        "#smdOb3dLoader .fill{transform:translateY(calc((1 - var(--p,0)) * 102%));transition:transform .45s cubic-bezier(.22,.61,.21,1);will-change:transform}" +
         "#smdOb3dLoader .wave{animation:smdOb3dWave 1.5s linear infinite;will-change:transform}" +
         "#smdOb3dLoader .sweep{animation:smdOb3dSweep 3.4s ease-in-out infinite;will-change:transform,opacity}" +
-        "#smdOb3dLoader .pct{counter-reset:smdPct var(--smdPct);animation:smdOb3dCount 6s cubic-bezier(.22,.61,.21,1) forwards}" +
-        "#smdOb3dLoader .pct::after{content:counter(smdPct) '%'}" +
-        "#smdOb3dLoader.done .fill{animation:none;transform:translateY(0);transition:transform .38s cubic-bezier(.22,.61,.21,1)}" +
-        "#smdOb3dLoader.done .pct{animation:none;--smdPct:100}" +
         "#smdOb3dLoader.done .stage{animation:smdOb3dSettle .55s cubic-bezier(.22,.61,.21,1)}" +
         "@keyframes smdOb3dSettle{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}" +
         "#smdOb3dLoader.done .glow{animation:none;opacity:1;transform:scale(1.22);transition:all .45s ease}" +
@@ -86,7 +67,7 @@
       D.head.appendChild(st);
     }
     loader = D.createElement("div"); loader.id = "smdOb3dLoader";
-    loader.setAttribute("role", "status"); loader.setAttribute("aria-live", "polite"); loader.setAttribute("aria-label", "Loading the 3D tour");
+    loader.setAttribute("role", "status"); loader.setAttribute("aria-live", "polite"); loader.setAttribute("aria-label", "Loading the tour");
     loader.style.cssText = "position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fffaf0;text-align:center;padding:32px;font-family:inherit;transition:opacity .35s ease;background:linear-gradient(180deg,#052b28 0%,#0a4a44 36%,#14665c 60%,#9fc4ba 84%,#f3ead8 100%)";
     var svg = "<svg width='132' height='150' viewBox='-2.55 -2.85 5.1 5.7' aria-hidden='true' style='display:block;overflow:visible;filter:drop-shadow(0 18px 28px rgba(2,26,24,.45))'>" +
       "<defs><clipPath id='smdMarkClip'><path d='" + MARK_PATH + "'/></clipPath>" +
@@ -104,18 +85,24 @@
       "<div class='glow' style='position:absolute;top:-46px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.42) 0%,rgba(245,158,11,.16) 42%,transparent 68%);pointer-events:none'></div>" +
       "<div style='position:relative;overflow:hidden;border-radius:28px;padding:6px 10px'><div class='sweep' style='position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.20),transparent);pointer-events:none;z-index:1'></div>" + svg + "</div>" +
       "<div class='pct' style='margin-top:26px;font-size:40px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.4px;text-shadow:0 2px 14px rgba(2,26,24,.35)'></div>" +
-      "<div style='margin-top:12px;font-size:15.5px;font-weight:600;letter-spacing:.2px'>Preparing your 3D tour</div>" +
-      "<div data-slow style='margin-top:6px;font-size:13px;opacity:.8;max-width:260px;line-height:1.45'>Building your capsule and tools.</div>" +
-      "<button type='button' data-skip style='display:none;margin-top:18px;padding:11px 20px;border-radius:99px;border:1px solid rgba(255,250,240,.55);background:rgba(255,250,240,.10);color:#fffaf0;font-size:14.5px;font-weight:600'>Continue without 3D</button></div>";
+      "<div style='margin-top:12px;font-size:15.5px;font-weight:600;letter-spacing:.2px'>Preparing your tour</div>" +
+      "<div data-slow style='margin-top:6px;font-size:13px;opacity:.8;max-width:260px;line-height:1.45'>Loading the pictures.</div>" +
+      "<button type='button' data-skip style='display:none;margin-top:18px;padding:11px 20px;border-radius:99px;border:1px solid rgba(255,250,240,.55);background:rgba(255,250,240,.10);color:#fffaf0;font-size:14.5px;font-weight:600'>Continue without it</button></div>";
     loader.querySelector("[data-skip]").addEventListener("click", function () { end(null); });
-    box.appendChild(loader);
+    box.appendChild(loader); progress(0.05);
     slowTimer = G.setTimeout(function () {
       if (!loader) return;
-      var s = loader.querySelector("[data-slow]"); if (s) s.textContent = "Still loading. You can keep waiting, or continue without the 3D tour.";
+      var s = loader.querySelector("[data-slow]"); if (s) s.textContent = "Still loading. You can keep waiting, or continue without the tour.";
       var b = loader.querySelector("[data-skip]"); if (b) b.style.display = "block";
     }, 6500);
   }
+  // p: 0 to 1, told by the page as its pictures arrive (it used to be a timer, which said nothing true).
+  function progress(p) {
+    if (!loader || typeof p !== "number" || !(p >= 0)) return; p = Math.min(1, p);
+    loader.style.setProperty("--p", String(p)); loader.querySelector(".pct").textContent = Math.round(p * 100) + "%";
+  }
   function hideLoader() {
+    progress(1);
     G.clearTimeout(slowTimer);
     if (loader) { var l = loader; loader = null; l.classList.add("done"); l.style.pointerEvents = "none";
       G.setTimeout(function () { l.style.opacity = "0"; }, 400);
@@ -144,7 +131,7 @@
       box.style.cssText = "position:fixed;inset:0;z-index:2147482100;background:#0b3b3a;transition:opacity .35s ease";
       var up = false;
       G.SMD_OB3D_HOST = {
-        pre: !!(o && o.pre), insets: insets,
+        pre: !!(o && o.pre), insets: insets, progress: progress,
         haptics: function () { return G.SMD_HAPTICS || null; },
         ready: function () { up = true; G.clearTimeout(timer); hideLoader(); try { frame.contentWindow.focus(); } catch (e) {} },
         done: function (d) { end(clean(d)); },

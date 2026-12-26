@@ -1,9 +1,20 @@
 // The 3D onboarding's app side (onboard-3d.js): who gets it, what is accepted from its frame, and that it is wired and shipped.
-import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { createRequire } from "node:module";
+import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync, readdirSync } from "node:fs"; import { createRequire } from "node:module";
 const req = createRequire(import.meta.url), O = req("../onboard-3d.js"), P = req("../onboard-persona.js"), rd = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
-test("the off switch wins, and a phone that cannot draw it never gets it", () => {
-  assert.equal(O.allowed(null, { webgl2: true }), true); assert.equal(O.allowed("0", { webgl2: true }), false); assert.equal(O.allowed("1", { webgl2: false }), false);
-  assert.equal(O.allowed(null, { webgl2: true, memory: 2 }), false); assert.equal(O.allowed(null, { webgl2: true, memory: 4 }), true); assert.equal(O.allowed(null, { webgl2: true, still: true }), false);
+test("only the off switch keeps it away: every phone can show pictures", () => {
+  assert.equal(O.allowed(null), true); assert.equal(O.allowed("1"), true); assert.equal(O.allowed("0"), false);
+});
+test("every picture the page can ask for is in the bundle, and the bundle is copied", () => {
+  const html = rd("onboard-3d.html"), has = new Set(readdirSync(new URL("../onboard-3d/", import.meta.url)));
+  const acts = [...rd("vault/design/onboarding-3d/src/data.js").matchAll(/\['([a-z0-9]+)', '[^']+'\]/g)].map((m) => m[1]); assert.equal(acts.length, 53);
+  for (const a of acts) for (const f of [`t-${a}.webp`, `t-${a}-d.webp`, `s-${a}.webp`]) assert.ok(has.has(f), f);
+  const rooms = new Set([...rd("vault/design/onboarding-3d/src/data.js").match(/ROOM = \{[\s\S]*?\};|PLACE_ROOM = \[.*?\]/g).join(" ").matchAll(/: '([a-z]+)'|'([a-z]{3,8})'[,\]]/g)].map((m) => m[1] || m[2])); assert.ok(rooms.size >= 19);
+  for (const r of rooms) for (const f of [`${r}.webp`, `${r}-d.webp`]) assert.ok(has.has(f), f);
+  for (let i = 0; i < 20; i++) assert.ok(has.has(`cap-${String(i).padStart(2, "0")}.webp`)); assert.ok(html.includes("onboard-3d/")); assert.match(rd("scripts/build-www.sh"), /onboard-3d/);
+});
+test("the welcome screen never changes the role by itself, and Ask MaiK is in every toolkit", () => {
+  const src = rd("vault/design/onboarding-3d/src/main.js"); assert.ok(!/setInterval|swap\(/.test(src));
+  for (const r of P.ROLES) for (const s of P.needsSpecialty(r.id) ? P.TOP_SPECS : [""]) assert.ok(P.toolsFor(r.id, s).includes("askai"), r.id + " " + s);
 });
 test("only known roles and plain act ids come through", () => {
   assert.equal(O.clean(null), null); assert.equal(O.clean({ role: "admin" }), null);

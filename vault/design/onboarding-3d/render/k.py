@@ -288,6 +288,7 @@ def put(c, loc=(0, 0, 0), rot=0, sc=1, name=None):
 def gltf(path, name, height=None, width=None):   # a free-licence model, stood on its foot
     if name in ASSETS: return ASSETS[name]
     c = bpy.data.collections.new(name); before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=path); new = [o for o in bpy.data.objects if o not in before]
+    if name == 'vase': [bpy.data.objects.remove(o) for o in new if o.name.startswith(('Flowers1', 'GlassAlpha'))]; new = [o for o in bpy.data.objects if o not in before]   # the file holds two vases side by side
     lo, hi = Vector((1e9,)*3), Vector((-1e9,)*3); bpy.context.view_layer.update()
     for o in new:
         if o.type == 'MESH' and o.name[:9] != 'Icosphere':

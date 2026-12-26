@@ -89,14 +89,15 @@ def defib(loc, rot=0):
         tube([(-.12, .0, .255), (-.11, 0, .30), (.11, 0, .30), (.12, 0, .255)], .013, dk)
         for s in (-1, 1): box(.03, .15, .10, (s*.185, .02, .10), dk, r=.01); extrude(rrect(.085, .12, .02), .03, (s*.225, .02, .145), dk, r=.008, rot=(0, s*pi/2, 0)); extrude(rrect(.07, .1, .016), .004, (s*.258, .02, .145), chrome(), r=.001, rot=(0, s*pi/2, 0)) if 0 else None; tube([(s*.20, -.02, .19), (s*.225, -.02, .235), (s*.225, .06, .235), (s*.20, .06, .19)], .013, o_); cable([(s*.21, .08, .15), (s*.23, .13, .06), (s*.17, .12, .02), (s*.12, .1, .05)], .006, '#24272a')
     return group(g.objs, loc, (0, 0, rot))
-def ventilator(loc, rot=0):
+def ventilator(loc, rot=0, arm=False):
     with since() as g:
         e = enamel('#e8e8e3'); dg = plastic('#565e63', .4); [tube([(0, 0, .12), (.26*cos(a), .26*sin(a), .11)], .025, dg, fine=0) for a in (.785, 2.356, 3.927, 5.498)]; [castor((.27*cos(a), .27*sin(a), 0), .05) for a in (.785, 2.356, 3.927, 5.498)]; cyl(.035, .6, (0, .03, .12), metal('#c4c8c9', .3)); box(.34, .33, .30, (0, .02, .70), e, r=.025); box(.32, .01, .17, (0, -.147, .76), dg, r=.008); 
         for i, x in enumerate((-.1, .02, .11)): lathe([(.024, 0), (.024, .03), (.019, .034), (.019, .05), (.015, .05), (.015, 0)], (x, -.152, .80), plastic(['#dfe3e4', '#dfe3e4', '#6fa6b5'][i], .3), rot=(pi/2, 0, 0), seg=40)
         with since() as s: extrude(rrect(.40, .31, .02), .045, (0, .0225, 0), e, r=.008, rot=(pi/2, 0, 0)); extrude(rrect(.385, .295, .015), .004, (0, -.021, 0), plastic('#1b1f23', .3), r=.001, rot=(pi/2, 0, 0)); screen(.35, .25, (0, -.0262, .008), monpic('vent', ('co2', 'resp', 'art'))); lathe([(0, .016), (.017, .016), (.02, .012), (.021, 0)], (.17, -.024, -.12), dg, rot=(pi/2, 0, 0))
         group(s.objs, (0, -.02, 1.2), (.18, 0, 0)); box(.09, .05, .16, (0, .02, 1.0), dg, r=.012)
         hose = plastic('#dfeef2', .25, 'hose')
-        for i, (x, dx) in enumerate(((-.1, -.30), (.02, -.22))): P = [(x, -.2, .80), (x-.02, -.34, .78), (dx, -.52, .92), (dx-.25, -.62, 1.12), (dx-.6, -.55, 1.16)]; q = spline(P, 30); tube(q, .0125, hose, fine=0, radii=lambda t: 1+.16*sin(t*620))
+        for i, (x, dx) in enumerate(((-.1, -.30), (.02, -.22))): P = [(x, -.2, .80), (x-.02, -.34, .78), (dx, -.52, .92), (dx-.25, -.62, 1.12), (dx-.6, -.55, 1.16)] if not arm else [(x, -.2, .80), (x-.02, -.30, .74), (x-.14, -.36, .74), (-.36-.03*i, -.30, .92), (-.46, -.22, 1.06)]; q = spline(P, 30); tube(q, .0125, hose, fine=0, radii=lambda t: 1+.16*sin(t*620))
+        if arm: s_ = metal('#c4c8c9', .3); tube([(-.17, .10, .92), (-.30, .06, 1.20), (-.46, -.14, 1.13), (-.46, -.20, 1.09)], .008, s_, fine=0); [ball(.016, p, dg) for p in ((-.30, .06, 1.20), (-.46, -.14, 1.13))]; lathe([(0, 0), (.011, 0), (.011, .06), (.0075, .061), (.0075, .10), (0, .10)], (-.46, -.21, 1.03), plastic('#6fa6b5', .3)); lathe([(.010, 0), (.028, -.03), (.042, -.08), (.042, -.12), (.022, -.16), (0, -.165)][::-1], (-.46, -.21, 1.035), rubber('#3f7f8f'), seg=48)
         box(.16, .14, .12, (-.26, -.02, .62), e, r=.015); lathe([(0, 0), (.05, 0), (.052, .07), (.035, .085), (0, .085)], (-.26, -.02, .74), mat('humid', col='#d6edf5', rough=.05, Transmission_Weight=.9, IOR=1.33))
     return group(g.objs, loc, (0, 0, rot))
 def otlight(loc, aim, r=.34, n=5, power=60, arm=None, col='#fff4e2'):   # surgical light head on its ceiling arm
@@ -180,3 +181,20 @@ def curtainrail(P, z, m, folds, seed=0, drop=1.85, rail=True):   # ward curtain 
     for i in range(n):
         for j in range(m_): a = i*(m_+1)+j; F.append((a, a+1, a+m_+2, a+m_+1))
     o = mesh('curt', V, F, m, UV, True); o.pass_index = 8; rail and tube([Vector((p.x, p.y, z+.02)) for p in q], .011, metal('#d5d8d9', .3, 'rail2'), fine=0); return o
+# ---------- real anatomy, from the app's own BodyParts3D atlas (CC BY 4.0) ----------
+def bonemat(name='bone', col='#e4d6b8', col2='#b9a37c'):
+    def f(n, b):
+        o = n.obj(); a = n.noise(14, 6, .65, o); pt = n('ShaderNodeNewGeometry').outputs['Pointiness']; c = n.mix(n.ramp(a, (.35, 0), (.75, .8)), col, col2); c = n.mix(n.ramp(pt, (.42, .8), (.52, 0)), c, '#7b623f'); n.set(b, 'Base Color', c); n.set(b, 'Subsurface Weight', .15); n.set(b, 'Subsurface Radius', (.004, .002, .001)); n.set(b, 'Normal', n.bump(n.noise(220, 4, .7, o), .0004, .5)); n.set(b, 'Coat Weight', .12); n.set(b, 'Coat Roughness', .3)
+    return mat(name, f, rough=.5)
+def atlas(file, m=None, only=None, name=None, smooth=True, skip=None):   # one mesh per part, joined; m(name) gives its material
+    import re; L = json.load(open(f'{A}bp/{file}.json')); out = []
+    for q in L:
+        if only and not re.search(only, q['n']) or skip and re.search(skip, q['n']): continue
+        p = q['p']; o = mesh(q['n'][:40], [(p[i], p[i+1], p[i+2]) for i in range(0, len(p), 3)], [tuple(q['i'][i:i+3]) for i in range(0, len(q['i']), 3)], m(q['n']) if callable(m) else m or bonemat(), None, True); o['part'] = q['n']; out.append(o)
+    return out
+def skeleton(loc, rot=0, stand=True):   # the teaching skeleton on its hook and stand
+    def fn():
+        import re; bm = bonemat(); ob = atlas('skel', lambda n: mat('cartil', col='#cfc3a6', rough=.4, Subsurface_Weight=.2) if re.search('cartilage|disk|disc', n) else bm, skip='nail'); c = chrome()
+        lathe([(0, 0), (.02, 0), (.02, .02), (0, .02)], (0, .0, 1.66), c); tube([(0, .0, 1.67), (0, .02, 1.76), (0, .16, 1.80), (0, .20, 1.74), (0, .20, .1)], .011, c)
+        for i in range(5): a = i*2*pi/5+.3; tube([(0, .20, .14), (.30*cos(a), .20+.30*sin(a), .075)], .013, c, fine=0); castor((.30*cos(a), .20+.30*sin(a), -.04), .035)
+    return put(asset('skeleton', fn), loc, rot)

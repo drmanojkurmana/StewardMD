@@ -143,7 +143,7 @@ def coat(loc, rot=0, m=None, sc=1, seed=3):   # a white coat on a hanger: sleeve
     return group(g.objs, loc, (0, 0, rot), sc)
 
 def main(name, build, fov=None, near=1.5, far=60, exposure=.35):   # python3 s_x.py <px> <spp> [x0,y0,x1,y1] : a look. python3 s_x.py final : the real thing, with its depth picture
-    a = sys.argv[1:]; t = time.time(); build(); print('built', round(time.time()-t, 1), flush=True)
+    a = sys.argv[1:]; t = time.time(); build(); [setattr(o, 'visible_camera', False) for o in bpy.context.scene.objects if o.type == 'LIGHT' and o.data.type in ('POINT', 'SPOT')]; [setattr(o, 'visible_glossy', False) for o in bpy.context.scene.objects if o.type == 'LIGHT' and o.data.type == 'AREA' and o.location.y < -2]; print('built', round(time.time()-t, 1), flush=True)
     if a[0] == 'final':
         os.makedirs('/home/user/out', exist_ok=True); px = int(a[1]) if len(a) > 1 else 2200; spp = int(a[2]) if len(a) > 2 else 48; k.depthpass(f'/home/user/out/{name}_d.png', (700, 700), near, far); k.render(f'/home/user/out/{name}.png', (px, px), spp, exposure=exposure)
     else:

@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0, '/home/user/r')
-from s_b import *; import k, tex
+from s_b import *; from s_phc import weather; import k, tex
 def archP(w, h, cx=0, z=0, n=20, point=.0): r = w/2; return [(cx-r, z), (cx+r, z)]+[(cx+r*cos(pi*i/n), z+h-r+r*(1+point)*sin(pi*i/n)) for i in range(n+1)]
 def arcade(x0, x1, n, z, h, y, wall, trim, t=.5, aw=.62, ah=.78, inner=2.6, rail=True):   # a run of arches with white mouldings, a gallery behind
     w = (x1-x0)/n; H = [archP(w*aw, h*ah, w*(i+.5)-(x1-x0)/2, .35 if rail else .02) for i in range(n)]; L = x1-x0; P = [(-L/2, 0), (L/2, 0), (L/2, h), (-L/2, h)]; c = (x0+x1)/2; extrude(P, t, (c, y+t, z), wall, r=.004, rot=(pi/2, 0, 0), holes=[q[::-1] for q in H], seg=1)
@@ -78,7 +78,7 @@ def hospital():   # the big specialist hospital at four in the afternoon: stone,
     for x, y, s, r, t in ((-11.6, -9.5, .95, 0, T1), (11.8, -9.8, 1, 2, T2), (-16, -2.5, 1, 1, T2), (17, -2, 1.05, 3, T1), (-24, 0, 1.1, 2, T1), (25, 1, 1.1, 4, T2)): put(t, (x, y, .1), r, s)
     [put(palm(i % 3+1, 9), (x, y, 0), i) for i, (x, y) in enumerate(((-9.3, -4.4), (9.6, -4.2), (-20, -6), (21, -7)))]; [lampost((x, -5.4, 0)) for x in (-6, 6)]
     for y, a_ in ((5, .02), (40, .1), (120, .3)): haze(y, '#f5e2c4', a_, 50, 0, 900)
-    k.sky(17, -115, .17, 1, 2.0, 1); sun(24, -128, 6.8, '#ffd29a', .6); camera((-.6, -25, 1.7), (0, 0, 8.4), 54, fstop=11, focus=(0, -6, 1))
+    k.sky(17, -115, .17, 1, 2.0, 1); sun(24, -128, 6.8, '#ffd29a', .6); camera((-1.2, -40, 1.75), (0, 0, 9.4), 50, fstop=11, focus=(0, -12, 1))
 hospital.near, hospital.far, hospital.exp = 5, 100, .05
 def jet(loc):   # a low bubbling jet
     m = mat('foamw', col='#f4f8f8', rough=.2, Transmission_Weight=.6, IOR=1.33); r = random.Random(int(loc[0]*10)); 
