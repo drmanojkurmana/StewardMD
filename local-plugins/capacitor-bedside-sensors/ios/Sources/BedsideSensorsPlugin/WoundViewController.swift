@@ -45,7 +45,7 @@ final class WoundViewController: UIViewController, ARSessionDelegate {
         label.textAlignment = .center
         label.font = .preferredFont(forTextStyle: .headline)
         label.text = heading + "\nHold 20 to 40 cm away, straight on, then freeze."
-        for (button, title, action) in [(mainButton, "Freeze", #selector(next)), (closeButton, "Close", #selector(cancel))] {
+        for (button, title, action) in [(mainButton, "Freeze", #selector(nextStep)), (closeButton, "Close", #selector(cancel))] {
             button.setTitle(title, for: .normal)
             button.titleLabel?.font = .preferredFont(forTextStyle: .title3)
             button.backgroundColor = UIColor(white: 0.15, alpha: 1)
@@ -104,7 +104,7 @@ final class WoundViewController: UIViewController, ARSessionDelegate {
         busy = false
     }
 
-    @objc private func next() {
+    @objc private func nextStep() {
         if frozen == nil {
             guard let f = session.currentFrame, f.sceneDepth != nil else { label.text = "No depth yet. Move a little and try again."; return }
             frozen = f

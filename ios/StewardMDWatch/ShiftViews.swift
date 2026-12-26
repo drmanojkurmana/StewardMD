@@ -79,7 +79,7 @@ struct TapCountView: View {
                     .background(SMDPalette.surface.color, in: RoundedRectangle(cornerRadius: 20))
                 }
                 .buttonStyle(.plain)
-                .handGestureShortcut(.primaryAction)
+                .modifier(DoubleTapToCount())
                 .accessibilityLabel("Tap once for each \(use == .respiratory ? "breath" : use == .newborn ? "heartbeat" : "drop")")
                 .accessibilityValue(counter.rate.map { "\(Int($0.rounded())) per minute" } ?? status)
                 result
@@ -444,5 +444,12 @@ struct DutyView: View {
             }
         }
         .navigationTitle("Duty")
+    }
+}
+
+/// Double tap of the fingers counts too, on watchOS 11 and later. Older Watches keep the big button.
+private struct DoubleTapToCount: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(watchOS 11.0, *) { content.handGestureShortcut(.primaryAction) } else { content }
     }
 }
