@@ -8,7 +8,7 @@ dose or source; Sample or Example on anything made up; Tokos emergencies are dri
 on the opening; three.js from `vendor/three` only; no network; no em-dash in app text.
 
 Map: `src/data.js` (places, 52-tool map), `src/tries.js` + `src/try.js` (examples), `src/tools*.js` (objects), `src/worlds.js` (places),
-`src/pill.js` (SMD opening), `src/stage.js` (sky, light, blur), `src/main.js` (steps), `gen.mjs` (app data), `check.mjs` (map check).
+`src/pill.js` (the capsule opening), `src/stage.js` (sky, light, blur), `src/main.js` (steps), `gen.mjs` (app data), `check.mjs` (map check).
 Build: `NODE_DIR=<folder with esbuild> node build.mjs`. Tests in `test/` (Playwright): `flow.cjs A|B|C|D|E` (63 checks),
 `try1.cjs <part> <of> <height>` (every example, fit), `sizes.cjs`, `con2.cjs` (contrast), `pa.cjs` and `pb.cjs` (speed), `shots2.cjs` (screenshots).
 
@@ -81,6 +81,11 @@ Only `unit-tests` failed, the same 3 of 19,670 as main (`android-touch-action`, 
 - Checked on this build: 63 of 63 flow checks; 52 examples at 4 sizes with no problem; 63 layout screens with no problem; lowest text contrast 4.53; new objects looked at on the lowest picture quality.
 - Next weakest: KardiQ X heart (a glossy pear with ball-shaped atria; the great vessels do not cross properly). The atlas has real chamber walls, coronaries and great vessels under the same licence.
   Then Tokós (the figure), RadioAnatome (small object, slice hangs in the air).
+
+## Owner's correction, 2026-12-26: the opening must look like a capsule. Done
+The opening was two thick letter frames with an S across them; nobody read it as a pill. It is now a real two-part capsule (`src/pill.js`): a clear glass half with the place inside, a glossy amber
+half with a rolled lip, a locking ring and the SMD mark as its imprint. A tap twists it, the halves slide apart and the place grows out. All six places fit inside. The lamp in a place is scaled
+with the place, because the night ward was washed out behind clear glass. Do not go back to the letter shapes.
 
 ## CI on head `f38837394`: 3 of 19,670 fail, none ours (names read from the log)
 `android-touch-action` "cache tokens bumped with -and2", `prep-sound` "flag-off regression", `prep-why-chips` "cache-busting". GitHub tests this branch merged with today's main; main's `024322eed`

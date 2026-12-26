@@ -6,7 +6,7 @@ Status: preview for the owner, 2026-12-25. NOT wired into the app, not merged, n
 `StewardMD-3D.html` is one offline file (three.js, font and logo inside, no network). It replaces the first version, which
 was one round tower with a floor per role. Owner rule: no single big building.
 
-Flow: the StewardMD mark as a pill (M half, D half, the S turns like a lock), role, specialty, toolkit, order, save and restore,
+Flow: a capsule with a small place inside (clear half, amber half printed with the StewardMD mark; a tap opens it), role, specialty, toolkit, order, save and restore,
 plus "See where every tool lives".
 
 ## Every tool has a working example
@@ -47,15 +47,15 @@ emergencies are practice drills. Crosses are green or white, because the red cro
 
 ## Build and size
 `npm i esbuild` in any folder, then `NODE_DIR=<that folder> node build.mjs`. It uses the app's own `vendor/three` (r170).
-947 KB, 384 KB zipped. Inside the app three.js (473 KB of it) is
+949 KB, 385 KB zipped. Inside the app three.js (473 KB of it) is
 already there. `node gen.mjs` refreshes the data (needs ffmpeg, `cwebp` and Playwright), `NODE_DIR=<folder with meshoptimizer> node bake-brain.mjs` the brain, `node check.mjs` checks the map, the kits and the examples.
 
 ## Build
 `NODE_DIR=<folder with esbuild and rollup> node build.mjs`. `font-subset.woff2` is the app's Atkinson Hyperlegible Next cut to ASCII plus the four accented
 letters used here; a new accented letter in the text needs a new cut (`pyftsubset`).
 
-## Where the kilobytes go (947 KB, 384 KB zipped)
-three.js 473 KB, our code and texts 242 KB, pictures 153 KB, page and styles 28 KB, font 26 KB, brain 26 KB.
+## Where the kilobytes go (949 KB, 385 KB zipped)
+three.js 473 KB, our code and texts 244 KB, pictures 153 KB, page and styles 28 KB, font 26 KB, brain 26 KB.
 Pictures: three CT slices 44, skin cut 32, endoscope view 24 and its close-up 15, chest film 16, retina photo 10, mole 7, skin surface 6.
 From 906 KB: brain +26, endoscope pictures +8 (finer lining, sharper ulcer), hospital, review page and brain code +8. Tried and dropped: taking the VR headset part out of three.js
 saves 7.5 KB and means patching a library. The brain keeps one half (mirrored), no surface that can never be seen, 4 bytes a point and about 1 byte a triangle.
@@ -79,4 +79,5 @@ All 52 finished examples fit without scrolling at 320 x 568, 375 x 667, 667 x 37
 the subtitle or the 3D object step back when room runs out. `test/sizes.cjs` also checks that no panel covers a button or title.
 
 ## The mark
+It is the imprint on the capsule, the header logo and the badge on each place.
 `src/logo.js` is traced from `mark-white.png` in the repo root; `test/logo.cjs` compares the two (97.7% overlap).

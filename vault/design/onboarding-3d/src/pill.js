@@ -1,15 +1,27 @@
-// The StewardMD mark as a real pill: the M half, the D half, and the S across the middle that turns like a lock.
-import { T, WHITE, ease, clamp, sin, cos, PI } from './kit.js';
+// The opening: a real two-part capsule. A clear glass half holds the place, a glossy amber half slides over it and carries the StewardMD mark as its imprint.
+import { T, canv, ease, clamp, sin, cos, PI } from './kit.js';
 import { MARK } from './logo.js';
-const solid = (pts, d, mat) => { const s = new T.Shape(pts.map(p => new T.Vector2(...p))), g = new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: .035, bevelThickness: .06, bevelOffset: -.035, bevelSegments: 5 }); g.translate(0, 0, -d / 2); const m = new T.Mesh(g, mat); m.castShadow = true; return m; };
+export const TILT = .36; // how far the capsule leans; the gold dust inside uses it too
+const R = 1.24, END = 1.62, SEAM = -.52, OUT = 1.3; // glass radius, where the round ends begin, the join, amber radius (it slides over the glass)
+const dome = (r, y, s, n = 26) => [...Array(n + 1)].map((_, i) => { const a = i / n * PI / 2; return [Math.max(.0001, r * cos(a)), y + s * r * sin(a)]; });
+const lathe = p => new T.LatheGeometry(p.map(a => new T.Vector2(...a)), 96);
 export function makePill() {
-  const g = new T.Group(), gm = new T.MeshPhysicalMaterial({ color: '#d9f3ec', transparent: true, opacity: .15, roughness: .04, clearcoat: 1, depthWrite: false, side: T.DoubleSide }), white = new T.MeshPhysicalMaterial({ color: '#fffdf6', roughness: .3, clearcoat: 1, clearcoatRoughness: .14 }), gold = new T.MeshPhysicalMaterial({ color: '#f0b04a', metalness: .3, roughness: .3, clearcoat: 1, clearcoatRoughness: .16, emissive: '#a8630c', emissiveIntensity: .22 });
-  const half = (pts, sgn) => { // glass cap that fills this half of the mark; its arms run at 45 degrees
-    const q = new T.Group(), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), R = 1.42, cx = sgn < 0 ? Math.min(...xs) + R : Math.max(...xs) - R, cy = sgn < 0 ? Math.max(...ys) - R : Math.min(...ys) + R, r = 1.2, prof = [[r, -1.75]]; for (let i = 0; i <= 22; i++) prof.push([Math.max(.001, r * cos(i / 22 * PI / 2)), r * sin(i / 22 * PI / 2)]);
-    const c = new T.Mesh(new T.LatheGeometry(prof.map(a => new T.Vector2(...a)), 64), gm); c.rotation.z = sgn < 0 ? PI / 4 : PI / 4 + PI; c.position.set(cx, cy, 0); c.renderOrder = 9; q.add(c, solid(pts, .62, white)); g.add(q); return q; };
-  const mm = half(MARK.M, -1), dd = half(MARK.D, 1), ss = new T.Group(), sb = solid(MARK.S, .3, gold); sb.position.z = 1.05; sb.scale.setScalar(.955); ss.add(sb); g.add(ss); // the S lies across the front, dead centre
-  return { g, u(o, spin) { // o: 0 closed, 1 gone
-    const turn = ease(clamp(o / .34)), part = ease(clamp((o - .26) / .74)); g.visible = o < .985; g.rotation.y = spin;
-    ss.rotation.z = -turn * PI; ss.rotation.y = part * 2.2; ss.position.set(0, part * part * 7.5, part * 4.5); ss.scale.setScalar(1 + sin(turn * PI) * .1 - part * .5);
-    for (const [q, s] of [[mm, -1], [dd, 1]]) { const k = part * 6.2 + sin(turn * PI) * .04; q.position.set(s * k, -s * k, 0); q.rotation.z = part * .5 * s; } gm.opacity = .15 * (1 - part); } };
+  const g = new T.Group(), axis = new T.Group(), up = new T.Group(), low = new T.Group(); axis.rotation.z = TILT; g.add(axis); axis.add(up, low);
+  // glass: clear when you look straight through it, bright where it curves away, with two long window reflections
+  const U = { a: { value: 1 } }, glass = side => new T.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side, vertexShader: 'varying vec3 n, e; varying float y; void main(){ y = position.y; vec4 p = modelViewMatrix * vec4(position, 1.); n = normalMatrix * normal; e = -p.xyz; gl_Position = projectionMatrix * p; }',
+    fragmentShader: `varying vec3 n, e; varying float y; uniform float a; float strip(float x, float at, float w){ return smoothstep(w, w * .45, abs(x - at)); }
+      void main(){ vec3 N = normalize(n) * (gl_FrontFacing ? 1. : -1.), E = normalize(e); float f = pow(1. - clamp(dot(N, E), 0., 1.), 2.4), x = dot(N.xy, vec2(${cos(TILT).toFixed(4)}, ${sin(TILT).toFixed(4)})), ends = smoothstep(-.3, .1, y) * smoothstep(1.95, 1.45, y);
+        float hi = strip(x, -.66, .075) * ends * .8 + strip(x, -.5, .018) * ends * .5 + strip(x, .8, .035) * ends * .4 + smoothstep(.965, .995, dot(N, normalize(vec3(-.42, .72, .55)))) * .9; ${side === T.BackSide ? 'hi = 0.; f *= .55;' : ''}
+        gl_FragColor = vec4(mix(vec3(.62, .86, .82), vec3(.95, 1., .98), clamp(f + hi, 0., 1.)), clamp(.05 + f * .8 + hi, 0., .94) * a); }` });
+  const shell = lathe([[R, SEAM - .5], [R, END], ...dome(R, END, 1).slice(1)]); for (const [s, o] of [[T.BackSide, 8], [T.FrontSide, 10]]) { const m = new T.Mesh(shell, glass(s)); m.renderOrder = o; up.add(m); }
+  // the amber half: rolled lip, the shallow locking ring every hard capsule has, round end
+  const amber = new T.MeshPhysicalMaterial({ color: '#e08a1a', roughness: .24, clearcoat: 1, clearcoatRoughness: .08, side: T.DoubleSide, emissive: '#8a3d00', emissiveIntensity: .24 }), G = .03, ring = [];
+  for (let i = 0; i <= 10; i++) { const k = i / 10; ring.push([OUT - G * sin(k * PI) ** 2, SEAM - .2 - k * .17]); }
+  const body = new T.Mesh(lathe([[OUT - .05, SEAM - .1], [OUT - .05, SEAM + .005], [OUT - .025, SEAM + .03], [OUT, SEAM + .005], [OUT, SEAM - .12], ...ring, [OUT, -END], ...dome(OUT, -END, -1).slice(1)]), amber); body.castShadow = true; low.add(body); // takes no shadow: on a thin shell seen from both sides it breaks into patches
+  // the imprint: the logo outline, printed round the curve
+  const all = [...MARK.M, ...MARK.S, ...MARK.D], h = Math.max(...all.map(p => Math.abs(p[1]))), N = 512, k = N / 2 / h * .97, H = 1.12, map = canv(N, N, c => { c.fillStyle = '#fffaf0'; for (const o of [MARK.M, MARK.S, MARK.D]) { c.beginPath(); o.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](N / 2 + p[0] * k, N / 2 - p[1] * k)); c.closePath(); c.fill(); } });
+  const arc = H / OUT, print = new T.Mesh(new T.CylinderGeometry(OUT + .004, OUT + .004, H, 40, 1, true, -arc / 2, arc), new T.MeshBasicMaterial({ map, transparent: true, color: '#f6ead6', depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); print.position.y = SEAM - .48 - H / 2; print.renderOrder = 2; low.add(print);
+  return { g, u(o, spin) { // o: 0 closed, 1 gone. A twist, a small pop, then the two halves slide apart along their own length
+    const turn = ease(clamp(o / .3)), part = ease(clamp((o - .14) / .62)), pop = sin(clamp(o / .22) * PI) * .05; g.visible = o < .985;
+    low.rotation.y = spin + turn * PI * .5; up.rotation.y = -turn * .6; up.position.y = pop + part * 7.2; low.position.y = -pop - part * 6.4; up.rotation.z = part * -.18; low.rotation.z = part * -.14; U.a.value = 1 - part * .75; } };
 }
