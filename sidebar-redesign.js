@@ -183,6 +183,9 @@
     { id: "drugdrafts", title: "Draft drug monographs", sub: "Molecules with no regulatory label. AI-drafted from references, awaiting clinician review", def: false, key: "smd_drug_drafts" }
   ];
 
+  function neoHeld() { try { return window.SMD_NEO_FLAGS.held(); } catch (e) { return false; } }
+  if (neoHeld()) EXP_TOGGLES = EXP_TOGGLES.filter(function (t) { return t.id !== "neo"; });
+
   var TOGGLES = ADV_TOGGLES.concat(EXP_TOGGLES);
 
   function setToggle(id, key, on) {
@@ -978,10 +981,10 @@
         toggle({ id: "drugdrafts", title: "Draft drug monographs", sub: "Molecules with no regulatory label. AI-drafted from references, awaiting clinician review", def: false, key: "smd_drug_drafts" }) +
       '</div>' +
 
-      '<div class="sbr-sec">Neonatal (Beta)</div>' +
+      (neoHeld() ? "" : '<div class="sbr-sec">Neonatal (Beta)</div>' +
       '<div class="sbr-card">' +
         toggle({ id: "neo", title: "Neonatal layer (Beta)", sub: "NICU dosing, infusions, fluids, growth, bilirubin, scores. AI-drafted from cited references, awaiting neonatologist review · reload to apply", def: true, key: "smd_neo" }) +
-      '</div>' +
+      '</div>') +
 
       '<div class="sbr-sec">Voice &amp; Protocols</div>' +
       '<div class="sbr-card">' +

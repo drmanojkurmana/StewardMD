@@ -659,7 +659,7 @@ window.MEDCALC_HOW={
       if(!ok(v.dose)) return ERR;
       var f=parseFloat(v.drug)||1;__S(0,f,[]); var mme=r1(v.dose*f);__S(1,mme,[(typeof f==="undefined"?void 0:f)]);
       var band = mme>=90?"≥90 MME/day: high risk; specialist review advised":mme>=50?"≥50 MME/day: increased overdose risk; use caution":"Lower range";__S(2,band,[(typeof mme==="undefined"?void 0:mme)]);
-      return __R(3,[(typeof mme==="undefined"?void 0:mme)],{ v:mme, u:"MME/day", i:band+". Methadone and transdermal fentanyl are NOT included (non-linear / route-specific). Ref: CDC opioid guidance." });
+      return __R(3,[(typeof mme==="undefined"?void 0:mme)],{ v:mme, u:"MME/day", i:band+". Methadone and transdermal fentanyl are NOT included. Do not use this figure to convert one opioid to another. Ref: CDC 2022 opioid guideline." });
     };}},
 "saag":{x:0,t:[{"k":"s","n":"g","e":"{salb} − {aalb}","r":[],"i":["salb","aalb"]},{"k":"r","n":null,"e":"[g]","r":["g"],"i":[]}],f:function(H,__S,__C,__R,__P){var ok=H.ok,ERR=H.ERR,r1=H.r1;return function(v){
       if(!ok(v.salb)||!ok(v.aalb)) return ERR;

@@ -11,6 +11,8 @@ assert.deepEqual(A.classifyEmail("dr@icloud.com", "apple.com"), { status: "real"
 assert.deepEqual(A.classifyEmail("dr@notappleid.com", "password"), { status: "real", source: "password" });
 assert.deepEqual(A.classifyEmail("dr@myappleid.com", "password"), { status: "real", source: "password" });
 assert.deepEqual(A.classifyEmail("dr@appleid.com", "apple.com"), { status: "proxy", source: "apple" });
+assert.deepEqual(A.classifyEmail("x@private.icloud.com", "apple.com"), { status: "proxy", source: "apple" });
+assert.deepEqual(A.classifyEmail("dr@icloud.com", "apple.com"), { status: "real", source: "apple" });
 assert.equal(A.needsRealEmail(A.classifyEmail("x@privaterelay.appleid.com", "apple.com")), true);
 assert.equal(A.needsRealEmail(A.classifyEmail("dr@gmail.com", "google.com")), false);
 // resolve() reads a user object

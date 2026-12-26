@@ -399,3 +399,13 @@ test("ACT: 25 total control, 20 to 24 well controlled, 19 or less not well contr
   assert.equal(act(1, 1, 1, 1, 1).value, 5);
   assert.ok(run("act_asthma", { q1: "0" }).raw.err, "item outside 1 to 5 refused");
 });
+
+// ── Morphine milligram equivalents ──────────────────────────────────────────────────────────────
+// Factors from the CDC 2022 guideline table (doi:10.15585/mmwr.rr7103a1), which replaced the 2016 hydromorphone 4 and tramadol 0.1.
+test("MME: every opioid uses its CDC 2022 factor", () => {
+  const cdc = { Morphine: "1", Oxycodone: "1.5", Hydrocodone: "1", Hydromorphone: "5", Oxymorphone: "3", Codeine: "0.15", Tramadol: "0.2", Tapentadol: "0.4" };
+  const opts = Object.fromEntries(g.MEDCALC.get("mme").inputs[0].opts.map((o) => [o.t, o.v]));
+  assert.deepEqual(opts, cdc);
+  assert.equal(run("mme", { drug: "5", dose: 10 }).value, 50);
+  assert.equal(run("mme", { drug: "0.2", dose: 400 }).value, 80);
+});

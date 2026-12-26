@@ -530,6 +530,8 @@
     return { has: true, html: '<div class="neo-blk" data-neo-blk="1">' + ND.blockHtml(band, d, { prepare: true }) +
       '<div class="dc-der">Neonatal band table from the baby record: ' + esc(N.summary() || "no baby entered") + '. <button class="dc-chg" data-neo-babyrec="' + esc(band.id) + '">Baby record</button></div></div>' };
   }
+  // While the neonatal layer is held back (iOS), a newborn still never gets a child's or adult's dose.
+  function neoStrict() { try { return neoOn() || G.SMD_NEO_FLAGS.held(); } catch (e) { return neoOn(); } }
   function withNeo(p) { var o = {}; Object.keys(p).forEach(function (k) { o[k] = p[k]; }); o.neoStrict = true; return o; }
   /* The drug list's own line for this drug (drugs.js), read live so the list and the calculator cannot disagree. Adults only. */
   function wardEntry(x) {
@@ -546,10 +548,10 @@
   }
   function footText(x) { return "Calculated from the StewardMD monograph" + (x.lb ? ", which cites the US FDA drug label" : "") + ". Decision support: verify before prescribing."; }
   function resultHtml() {
-    var x = S.drug, strict = neoOn(), res = compute(x, strict ? withNeo(S.p) : S.p), h = '<section class="dc-card" aria-live="polite"><div class="dc-drug"><b>' + esc(x.n) + '</b><button class="dc-chg" data-dc="change">Change drug</button></div><div class="dc-cls">' + esc(x.c) + "</div>";
+    var x = S.drug, strict = neoStrict(), res = compute(x, strict ? withNeo(S.p) : S.p), h = '<section class="dc-card" aria-live="polite"><div class="dc-drug"><b>' + esc(x.n) + '</b><button class="dc-chg" data-dc="change">Change drug</button></div><div class="dc-cls">' + esc(x.c) + "</div>";
     if (res.errors) return h + res.errors.map(function (e) { return '<div class="dc-err">' + esc(e) + "</div>"; }).join("") + "</section>";
     var nb = null;
-    if (res.strictNeo) {
+    if (res.strictNeo && neoOn()) {
       nb = neoBlock(x, res);
       if (nb.has) return h + nb.html + '<div class="dc-foot">Neonate: the neonatal band table replaces the monograph rows. Decision support: verify before prescribing.</div></section>';
       if (nb.html && !nb.after) h += nb.html;
@@ -645,7 +647,7 @@
     return out.map(function (a, i) { a.i = i; return a; }).sort(function (a, b) { return rank[a.tone] - rank[b.tone] || a.i - b.i; });
   }
   function resultHtml3() {
-    var x = S.drug, res = compute(x, neoOn() ? withNeo(S.p) : S.p);
+    var x = S.drug, res = compute(x, neoStrict() ? withNeo(S.p) : S.p);
     if (res.errors || res.strictNeo || !res.weightBased) return resultHtml();
     var rows = res.rows.filter(function (r) { return r.lines.length; });
     var ri = Math.max(0, Math.min(S.ri, rows.length - 1)), row = rows[ri], l0 = row.lines[0], A = l0.adj;
