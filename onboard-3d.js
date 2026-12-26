@@ -11,7 +11,7 @@
 (function (G) {
   "use strict";
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
-  var READY_MS = 12000, SRC = "/onboard-3d.html?v=ob3d1", ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
+  var READY_MS = 12000, SRC = "/onboard-3d.html?v=ob3d2-capsule1", ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
 
   // on: the flag ("1", "0" or null). env: { webgl2, memory (GB, or undefined when the phone does not say), still }.
   function allowed(on, env) {
