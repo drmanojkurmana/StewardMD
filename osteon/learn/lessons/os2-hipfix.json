@@ -1,0 +1,132 @@
+{
+ "id": "os2-hipfix",
+ "unit": "os2",
+ "level": "resident",
+ "minutes": 5,
+ "review": "ai_drafted",
+ "title": {
+  "en": "Screw or nail for an intertrochanteric",
+  "hi": "Intertrochanteric: screw या nail"
+ },
+ "idea": {
+  "en": "A hip screw needs an outer wall to lean on. If there is none, use a nail.",
+  "hi": "Hip screw को टिकने के लिए बाहरी दीवार चाहिए। न हो तो nail।"
+ },
+ "see": {
+  "img": "films/intertroch.webp",
+  "alt": {
+   "en": "A break running between the trochanters",
+   "hi": "Trochanter के बीच से जाता फ्रैक्चर"
+  },
+  "caption": {
+   "en": "Intertrochanteric break",
+   "hi": "Intertrochanteric फ्रैक्चर"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.27,
+    "y": 0.46,
+    "label": {
+     "en": "Fracture line",
+     "hi": "फ्रैक्चर की रेखा"
+    },
+    "note": {
+     "en": "This way is stable. Running the other way is not.",
+     "hi": "यह दिशा स्थिर है। उलटी दिशा नहीं।"
+    }
+   },
+   {
+    "x": 0.48,
+    "y": 0.3,
+    "label": {
+     "en": "Head",
+     "hi": "सिर"
+    },
+    "note": {
+     "en": "The screw tip should sit deep and central here.",
+     "hi": "Screw का सिरा यहाँ गहरा और बीच में हो।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Weight pushes the head down and in.",
+    "hi": "वज़न सिर को नीचे और अंदर धकेलता है।"
+   },
+   {
+    "en": "A sliding screw lets the break close as they walk.",
+    "hi": "Sliding screw चलने पर फ्रैक्चर को बंद होने देता है।"
+   },
+   {
+    "en": "In reverse oblique breaks the shaft slides away instead.",
+    "hi": "Reverse oblique में shaft उलटा खिसक जाता है।"
+   },
+   {
+    "en": "So: stable, sliding hip screw. Reverse oblique or below the trochanter, nail.",
+    "hi": "इसलिए: स्थिर, sliding hip screw। Reverse oblique या trochanter के नीचे, nail।"
+   },
+   {
+    "en": "Tip to apex under 25 mm on both films added, or it cuts out.",
+    "hi": "दोनों फ़िल्मों का tip to apex जोड़ 25 mm से कम, वरना screw कट जाता है।"
+   }
+  ],
+  "analogy": {
+   "en": "A shelf bracket works only if the wall behind it is sound.",
+   "hi": "शेल्फ़ का ब्रैकेट तभी टिकता है जब दीवार मज़बूत हो।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Reduction first. No implant rescues a bad one.",
+   "hi": "पहले सही बिठाना। ख़राब reduction को कोई implant नहीं बचाता।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Measure tip to apex on one post-op film today.",
+   "hi": "आज एक post-op फ़िल्म पर tip to apex नापें।"
+  }
+ ],
+ "remember": {
+  "en": "Wall sound, screw. Wall gone, nail.",
+  "hi": "दीवार ठीक, screw। दीवार गई, nail।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Reverse oblique break. Which implant?",
+    "hi": "Reverse oblique फ्रैक्चर। कौन सा implant?"
+   },
+   "o": [
+    {
+     "en": "Sliding hip screw",
+     "hi": "Sliding hip screw"
+    },
+    {
+     "en": "Nail",
+     "hi": "Nail"
+    },
+    {
+     "en": "Three screws",
+     "hi": "तीन स्क्रू"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The outer wall cannot hold a sliding screw here.",
+    "hi": "यहाँ बाहरी दीवार sliding screw को नहीं थाम सकती।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-hip-injuries"
+ },
+ "glossary": [],
+ "sources": [
+  "NICE CG124: Hip fracture, management, https://www.nice.org.uk/guidance/cg124",
+  "ICMR Standard Treatment Workflow: Intertrochanteric femoral fractures, https://icmr.gov.in/icmrobject/uploads/STWs/1726645314_6_intertrochanteric_femoral_fractures.pdf"
+ ]
+}

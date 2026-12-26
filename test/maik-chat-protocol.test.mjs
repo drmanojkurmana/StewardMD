@@ -1025,3 +1025,21 @@ test("HIV with headache and a low CD4, and a likely pelvic infection, find their
   for (const q of ["HIV patient with headache, CD4 650", "HIV, CD4 80, headache, hemiparesis, ring enhancing lesion"]) assert.notDeepEqual(chat(q), ["cryptococcal-meningitis"], q);
   for (const q of ["18F lower abdominal pain, vaginal discharge, UPT positive", "8 yr girl lower abdominal pain, vaginal discharge", "day 5 after delivery, lower abdominal pain, foul discharge, fever"]) assert.notDeepEqual(chat(q), ["sexually-transmitted-infections"], q);
 });
+
+test("Child A, B or C is a liver score, not a child", () => {
+  const f = globalThis.window.SMD_MAIK_LOCAL.isChildQ;
+  for (const q of ["46M chronic hep C, compensated cirrhosis Child A, treatment naive, what drug dose", "55M cirrhosis child B ascites, spironolactone dose", "liver cirrhosis, Child C, paracetamol dose", "child's class A cirrhosis, 50F, propranolol?", "60M CLD child b"]) assert.equal(f(q), false, q);
+  for (const q of ["6yo child with fever", "child a bit drowsy with hepatitis A", "child a known case of liver disease, fever", "child c/o abdominal pain, hepatomegaly", "8 yr child b/l ascites", "child A positive blood group, jaundice"]) assert.equal(f(q), true, q);
+});
+
+test("a road accident with belly pain and a low BP is abdominal trauma, in Hindi too", () => {
+  const L = globalThis.window.SMD_MAIK_LOCAL, f = L.bedsideClue; assert.ok(f, "exported");
+  for (const q of ["28yo RTA patient, pet mein severe pain, guarding aur BP 80/50 hai, abhi first steps kya lena hai?", "accident, abdomen distended, bp 70/40"]) assert.equal(f(q, false), "abdominal-trauma", q);
+  for (const q of ["30F RTA, bicarb 12, belly pain, tender", "40M pet mein dard, guarding", "30M RTA, thigh swollen, BP 120/80"]) assert.notEqual(f(q, false), "abdominal-trauma", q);
+});
+test("newborn fever advice is for newborns: an age in months or years wins over the days of illness", async () => {
+  const say = async (q) => { const r = await top(q); return typeof r === "string" ? r : JSON.stringify(r || ""); };
+  for (const q of ["5mo infant 6 days fever strawberry tongue cracked lips rash in PHC, should I admit?", "9mo infant, 4 days high fever, platelet 62k, which test?", "infant 8 months 5 days fever, first steps?", "2 year old boy, fever 3 days, neonatal jaundice history, first steps?"]) assert.doesNotMatch(await say(q), /Under 1 month old/, q);
+  for (const q of ["10 day old baby with fever 38.5, feeding well, can I send home?", "newborn fever 38.6, feeding well", "infant 12 days, fever 38.4, first steps?", "3 week old boy fever 39"]) assert.match(await say(q), /Under 1 month old/, q);
+  assert.match(await say("6 week old baby fever 38.6, first steps?"), /under 3 months old/);
+});

@@ -1,0 +1,133 @@
+{
+ "id": "os2-ankle",
+ "unit": "os2",
+ "level": "resident",
+ "minutes": 4,
+ "review": "ai_drafted",
+ "title": {
+  "en": "Is this ankle stable?",
+  "hi": "क्या यह टखना स्थिर है?"
+ },
+ "idea": {
+  "en": "The talus sits in a box. If the box widens, the ankle fails.",
+  "hi": "Talus एक डिब्बे में बैठता है। डिब्बा चौड़ा हो तो टखना बिगड़ता है।"
+ },
+ "see": {
+  "img": "films/anklenormal.webp",
+  "alt": {
+   "en": "Normal ankle films, front and side",
+   "hi": "सामान्य टखना, सामने और बगल से"
+  },
+  "caption": {
+   "en": "The ankle mortise, even all the way round",
+   "hi": "Ankle mortise, चारों ओर बराबर"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.28,
+    "y": 0.6,
+    "label": {
+     "en": "Inner clear space",
+     "hi": "अंदर की जगह"
+    },
+    "note": {
+     "en": "Under 5 mm, and the same as the gap on top.",
+     "hi": "5 mm से कम, और ऊपर की जगह के बराबर।"
+    }
+   },
+   {
+    "x": 0.137,
+    "y": 0.53,
+    "label": {
+     "en": "Between tibia and fibula",
+     "hi": "Tibia और fibula के बीच"
+    },
+    "note": {
+     "en": "Under 6 mm.",
+     "hi": "6 mm से कम।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "One side broken, the other side sound: usually stable.",
+    "hi": "एक तरफ़ टूटी, दूसरी साबुत: आम तौर पर स्थिर।"
+   },
+   {
+    "en": "Both sides gone, bone or ligament: unstable.",
+    "hi": "दोनों तरफ़ गई, हड्डी या ligament: अस्थिर।"
+   },
+   {
+    "en": "Not sure: film it standing. A stable ankle stays shut.",
+    "hi": "शक हो: खड़े करके फ़िल्म लें। स्थिर टखना बंद रहता है।"
+   },
+   {
+    "en": "Stable: walk in a boot. Under 60 and unstable: fix it that day or the next.",
+    "hi": "स्थिर: boot में चलें। 60 से कम और अस्थिर: उसी दिन या अगले दिन जोड़ें।"
+   },
+   {
+    "en": "High up pain in the calf: X-ray the whole fibula.",
+    "hi": "पिंडली में ऊपर दर्द: पूरी fibula का एक्स-रे।"
+   }
+  ],
+  "analogy": {
+   "en": "A drawer in a loose frame jams and wears.",
+   "hi": "ढीले फ्रेम की दराज अटकती और घिसती है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Tight white skin: reduce first, X-ray after.",
+   "hi": "त्वचा कसी और सफ़ेद: पहले बिठाएँ, फिर एक्स-रे।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Measure the inner clear space with the X-ray ruler.",
+   "hi": "एक्स-रे रूलर से अंदर की जगह नापें।"
+  }
+ ],
+ "remember": {
+  "en": "Two broken sides, one operation.",
+  "hi": "दो तरफ़ टूटी, एक ऑपरेशन।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Fibula broken at the joint line, inner side quiet, standing film shows no widening. Plan?",
+    "hi": "जोड़ की रेखा पर fibula टूटी, अंदर दर्द नहीं, खड़े होने पर चौड़ाई नहीं। योजना?"
+   },
+   "o": [
+    {
+     "en": "Plate it today",
+     "hi": "आज plate"
+    },
+    {
+     "en": "Walk on it in a boot",
+     "hi": "Boot में चलें"
+    },
+    {
+     "en": "Six weeks in bed",
+     "hi": "छह हफ़्ते बिस्तर"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "It passed the test: stable.",
+    "hi": "परीक्षा पास की: स्थिर है।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-leg-ankle-foot-injuries"
+ },
+ "glossary": [],
+ "sources": [
+  "BOA Standard: Ankle fractures (August 2016), https://www.boa.ac.uk/asset/F8B1C499%2DC38A%2D4805%2D8CB8D8EB3087BCA7/",
+  "NICE NG38: Fractures (non-complex), assessment and management, https://www.nice.org.uk/guidance/ng38",
+  "Lower limb alignment and foot angles, review (2021), https://pmc.ncbi.nlm.nih.gov/articles/PMC8294812"
+ ]
+}

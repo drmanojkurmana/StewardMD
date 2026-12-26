@@ -196,6 +196,8 @@
     try { if (window.PREP && window.PREP.isOpen && window.PREP.isOpen()) return true; } catch (e) {}
     try { if (window.NARKE && window.NARKE.isOpen && window.NARKE.isOpen()) return true; } catch (e) {}
     try { if (window.NEURON && window.NEURON.isOpen && window.NEURON.isOpen()) return true; } catch (e) {}
+    try { if (window.PSYCHE && window.PSYCHE.isOpen && window.PSYCHE.isOpen()) return true; } catch (e) {}
+    try { if (window.OSTEON && window.OSTEON.isOpen && window.OSTEON.isOpen()) return true; } catch (e) {}
     try { if (window.OTOS && window.OTOS.isOpen && window.OTOS.isOpen()) return true; } catch (e) {}
     try { if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen()) return true; } catch (e) {}
     try { if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) return true; } catch (e) {}
@@ -226,6 +228,8 @@
     // PrepNucleus opens a CliniX topic above itself (clinix-bridge.js): while CliniX is on top, back belongs to CliniX (step 1).
     if (window.PREP && window.PREP.isOpen && window.PREP.isOpen() && !(window.CLINIX && window.CLINIX.isOnTop && window.CLINIX.isOnTop())) { _last = now; return window.PREP.back() !== false; }
     if (window.NEURON && window.NEURON.isOpen && window.NEURON.isOpen()) { _last = now; return window.NEURON.back() !== false; }
+    if (window.PSYCHE && window.PSYCHE.isOpen && window.PSYCHE.isOpen()) { _last = now; return window.PSYCHE.back() !== false; }
+    if (window.OSTEON && window.OSTEON.isOpen && window.OSTEON.isOpen()) { _last = now; return window.OSTEON.back() !== false; }
     if (window.OTOS && window.OTOS.isOpen && window.OTOS.isOpen()) { _last = now; return window.OTOS.back() !== false; }
     if (window.NARKE && window.NARKE.isOpen && window.NARKE.isOpen() && !(window.CLINIX && window.CLINIX.isOpen && window.CLINIX.isOpen())) { _last = now; return window.NARKE.back() !== false; }
     try { var kxRoot = document.getElementById("kardioxRoot"); var kxOpen = !!(kxRoot && kxRoot.classList && kxRoot.classList.contains("kx-open")); if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen() && !kxOpen) { _last = now; return window.KARDIA.back() !== false; } } catch (e) {}
@@ -266,7 +270,7 @@
      home is NOT the screen, whatever the layer test says. Owner 2026-11-19: the menu opened BEHIND PrepNucleus and
      its scroll lock froze PrepNucleus. Belt and braces with homeIsForeground(). */
   function moduleOpen() {
-    var W = window, mods = ["PREP", "ATLAS", "OPHTHALMOS", "TOKOS", "NARKE", "OTOS", "NEURON", "KARDIA", "FUNDX", "CLINIX", "SURGX"];
+    var W = window, mods = ["PREP", "ATLAS", "OPHTHALMOS", "TOKOS", "NARKE", "OTOS", "NEURON", "PSYCHE", "OSTEON", "KARDIA", "FUNDX", "CLINIX", "SURGX"];
     for (var i = 0; i < mods.length; i++) { try { var m = W[mods[i]]; if (m && m.isOpen && m.isOpen()) return true; } catch (e) {} }
     try {
       var de = document.documentElement, b = document.body;
@@ -483,6 +487,7 @@
   }
   // false → nothing left to do at this level, so the caller exits the app.
   function hardwareBack() {
+    try { if (window.SMD_OB3D && window.SMD_OB3D.back()) return true; } catch (e) {}   // the 3D onboarding steps back inside itself
     var wasOpen = drawerIsOpen();
     if (goBack()) { if (wasOpen) _menuClosedAt = Date.now(); return true; }   // incl. closing the menu via .sb-x
     if (moduleOpen()) return true;                                            // inside a module back never exits the app

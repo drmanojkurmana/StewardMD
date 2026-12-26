@@ -1238,7 +1238,7 @@
     var m0 = host.snap ? host.snap() : null, td = host.today(), core = host.core && host.core(), dayOf = function (ms) { try { return core.dayNum(ms, new Date(ms).getTimezoneOffset()); } catch (e) { return -1; } };
     var earlier = Object.keys(s.ls).some(function (k) { return k !== L.key && s.ls[k].done && dayOf(s.ls[k].done) === td; });
     L.fx = { m0: m0, cf: !earlier };
-    if (!p.done) { p.xp = xpFor(L.les) + XP_HIT * L.sc.ok; L.firstXp = p.xp; }
+    if (!p.done) { p.xp = xpFor(L.les) + XP_HIT * L.sc.ok; L.firstXp = p.xp; try { if (G.PREP_GOAL) G.PREP_GOAL.add("lesson"); } catch (e) {} }
     p.done = Date.now(); p.i = 0; host.save();
     L.fin = true; draw();
   }

@@ -26,7 +26,9 @@ const realAuth = await import("../functions/_fbauth.js");
 mock.module("../functions/_fbauth.js", { namedExports: { ...realAuth, verifiedClaimsFor: async (req) => CLAIMS[(req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "")] || null } });
 const route = await import("../functions/api/prep/arena/[[path]].js");
 
-const SCHEMA = fs.readFileSync(new URL("../prep-arena-worker/schema.sql", import.meta.url), "utf8");
+// schema.sql holds base tables; added columns live only in their migration (0012: arena_entries.ans for the Daily).
+const SCHEMA = fs.readFileSync(new URL("../prep-arena-worker/schema.sql", import.meta.url), "utf8") + "\n" +
+  fs.readFileSync(new URL("../prep-arena-worker/migrations/0012_daily_ans.sql", import.meta.url), "utf8");
 function d1() {
   const db = new DatabaseSync(":memory:");
   db.exec(SCHEMA);
@@ -210,7 +212,7 @@ test("route: no token is 401 everywhere; no DB is 503", async () => {
 test("consent: join stores a hash and the token name; email never stored; leave deletes everything", async () => {
   const env = envOf();
   assert.deepEqual((await call(env, "GET", "consent", "tok-a")).body, { joined: false, name: "Asha Rao" });
-  assert.equal((await call(env, "POST", `events/${EV}/start`, "tok-a")).status, 403, "start needs consent");
+  assert.equal((await call(env, "POST", `events/${EV}/start`, "tok-a")).status, 403, "start needs consent (an old sprint id)");
   assert.deepEqual((await call(env, "POST", "consent", "tok-a")).body, { joined: true, name: "Asha Rao" });
   assert.deepEqual((await call(env, "POST", "consent", "tok-c")).body.name.startsWith("Doctor "), true, "an email-shaped name is not shown");
   const rows = env.PREP_ARENA_DB.db.prepare("SELECT * FROM arena_players").all();
@@ -294,7 +296,7 @@ test("timing: late submits are refused after the entry's time + 60 s grace; junk
   const ok = await call(env, "POST", `events/${EV}/submit`, "tok-b", { ans: {} }, T0 + 1200e3 + 59000);
   assert.equal(ok.status, 200);
   assert.equal(ok.body.ms, 600e3, "ms stops at the window end; the grace minute does not count");
-  assert.equal((await call(env, "POST", `events/${EV}/start`, "tok-c", null, T0 + 1200e3)).status, 403, "no consent");
+  assert.equal((await call(env, "POST", `events/${EV}/start`, "tok-c", null, T0 + 1200e3)).status, 403, "no consent (an old 20:00 sprint still needs it)");
   await call(env, "POST", "consent", "tok-c");
   assert.equal((await call(env, "POST", `events/${EV}/start`, "tok-c", null, T0 + 1200e3)).status, 410, "window over: no new start");
 });
@@ -396,3 +398,84 @@ test("NEET-SS and FMGE full event flow: events query, start with sections, submi
   assert.deepEqual(startFMW.body.sections.map((s) => s.id), ["1A", "1B", "1C", "2A", "2B", "2C"]);
 });
 
+
+/* ---------- The Daily (owner 2026-12-13): 19:00-23:00 IST, open to every signed-in student ---------- */
+
+test("daily v2: 19:00-23:00 IST from 2026-12-14, 20 Q / 20 min per entry; older ids keep 20:00-20:20", () => {
+  const old = A.eventFromId("daily-neet-pg-20261213");
+  assert.equal(new Date(old.starts_at).toISOString(), "2026-12-13T14:30:00.000Z");
+  assert.equal(old.ends_at - old.starts_at, 20 * 60e3);
+  const d = A.eventFromId("daily-neet-pg-20261214");
+  assert.equal(new Date(d.starts_at).toISOString(), "2026-12-14T13:30:00.000Z", "19:00 IST");
+  assert.equal(new Date(d.ends_at).toISOString(), "2026-12-14T17:30:00.000Z", "23:00 IST");
+  assert.deepEqual([d.n, d.secs], [20, 1200]);
+  const at1830 = Date.parse("2026-12-15T13:00:00Z"), at2000 = Date.parse("2026-12-15T14:30:00Z");
+  assert.deepEqual(A.scheduleFor("neet-pg", at1830).slice(0, 2).map((e) => e.id), ["daily-neet-pg-20261214", "daily-neet-pg-20261215"]);
+  assert.equal(A.scheduleFor("neet-pg", at2000)[0].id, "daily-neet-pg-20261215");
+  const late = A.submitDeadline(d, d.ends_at - 5 * 60e3);
+  assert.equal(late, d.ends_at + A.EVENT_GRACE_MS, "an entry started at 22:55 ends at 23:00 (plus grace)");
+});
+
+test("dailyResult: percentile beats ties by speed, most-missed counts blank as wrong, rows without picks only count in rank", () => {
+  const items = [{ a: 0 }, { a: 1 }, { a: 2 }, { a: 3 }];
+  const rows = [
+    { score: 4, ms: 100, picks: [0, 1, 2, 3] },
+    { score: 3, ms: 200, picks: [0, 1, 2, -1] },
+    { score: 3, ms: 300, picks: [0, 1, 0, 3] },
+    { score: 1, ms: 50, picks: null },
+  ];
+  const r = A.dailyResult(rows, items, { score: 3, ms: 200 });
+  assert.equal(r.takers, 4);
+  assert.equal(r.mean, 2.8);
+  assert.deepEqual(r.me, { rank: 2, pct: 67 }, "beat 2 of the other 3");
+  assert.deepEqual(r.missed.map((x) => [x.i, x.right, x.of]), [[2, 2, 3], [3, 2, 3], [0, 3, 3]]);
+  assert.deepEqual(A.dailyResult([{ score: 2, ms: 1, picks: null }], items, { score: 2, ms: 1 }).me, { rank: 1, pct: 100 });
+  assert.deepEqual(A.dailyResult([], items, null), { takers: 0, mean: 0, me: null, missed: [] });
+  assert.deepEqual(A.picksOf([{ id: "x", o: [1, 2] }, { id: "y", o: [1, 2] }, { id: "z", o: [1, 2] }], { x: 1, y: 7, q: 0 }), [1, -1, -1]);
+});
+
+test("daily route: without the ans column (migration 0012 not applied) a submit still counts", async () => {
+  // another day than the next test: results are cached per isolate for 5 min by event id
+  const env = { PREP_ARENA_DB: d1(), PREP_BANK_R2: bankR2() }, ID = "daily-neet-pg-20261215", open = Date.parse("2026-12-15T14:00:00Z");
+  env.PREP_ARENA_DB.db.exec("CREATE TABLE t AS SELECT event_id, uidh, started_at, submitted_at, score, \"right\", wrong, blank, ms FROM arena_entries; DROP TABLE arena_entries; ALTER TABLE t RENAME TO arena_entries;");
+  await call(env, "POST", `events/${ID}/start`, "tok-a", {}, open);
+  assert.equal((await call(env, "POST", `events/${ID}/submit`, "tok-a", { ans: {} }, open + 60e3)).status, 200);
+  const res = await call(env, "GET", `events/${ID}/result`, "tok-a", null, Date.parse("2026-12-15T17:31:00Z"));
+  assert.equal(res.status, 200);
+  assert.deepEqual([res.body.takers, res.body.missed.length], [1, 0]);
+});
+
+test("daily route: no consent needed to take it; boards list only Arena players; result only after 23:00 with percentile and most-missed", async () => {
+  const env = envOf(), ID = "daily-neet-pg-20261214";
+  const open = Date.parse("2026-12-14T14:00:00Z");   // 19:30 IST
+  const s1 = await call(env, "POST", `events/${ID}/start`, "tok-a", {}, open);
+  assert.equal(s1.status, 200, "a non-player starts the Daily");
+  assert.equal(new Date(s1.body.endsAt).toISOString(), "2026-12-14T14:20:00.000Z", "own 20 min clock");
+  const ans = {}; s1.body.items.forEach((it, i) => { if (i < 10) ans[it.id] = 0; });
+  const sub = await call(env, "POST", `events/${ID}/submit`, "tok-a", { ans }, open + 5 * 60e3);
+  assert.equal(sub.status, 200);
+  const stored = env.PREP_ARENA_DB.db.prepare("SELECT ans FROM arena_entries WHERE uidh = ?").get(A.uidHash("u-a"));
+  const picks = JSON.parse(stored.ans);
+  assert.equal(picks.length, s1.body.items.length);
+  assert.ok(picks.every((k, i) => (i < 10 ? k === 0 : k === -1)), "picks in draw order, blank -1");
+  assert.ok(!stored.ans.includes(s1.body.items[0].q.slice(0, 12)), "no question text stored");
+
+  await call(env, "POST", "consent", "tok-b", {}, open);
+  await call(env, "POST", `events/${ID}/start`, "tok-b", {}, open + 60e3);
+  await call(env, "POST", `events/${ID}/submit`, "tok-b", { ans: {} }, open + 2 * 60e3);
+  const board = await call(env, "GET", `events/${ID}/board`, "tok-a", null, open + 10 * 60e3);
+  assert.deepEqual(board.body.rows.map((r) => r.name), ["Bilal K"], "the non-player is not on the public board");
+  assert.ok(board.body.me && board.body.me.rank >= 1, "but sees their own rank");
+
+  assert.equal((await call(env, "GET", `events/${ID}/result`, "tok-a", null, open)).status, 425, "no result before 23:00");
+  assert.equal((await call({ ...env, PREP_DAILY_OPEN: "0" }, "POST", "events/daily-neet-pg-20261214/start", "tok-c", {}, open)).status, 403, "PREP_DAILY_OPEN=0: consent again");
+  const res = await call(env, "GET", `events/${ID}/result`, "tok-a", null, Date.parse("2026-12-14T17:31:00Z"));
+  assert.equal(res.status, 200);
+  assert.equal(res.body.takers, 2);
+  const bScore = (await call(env, "GET", `events/${ID}/board`, "tok-b", null, open + 10 * 60e3)).body.me.score;
+  if (sub.body.score > bScore) assert.equal(res.body.me.pct, 100); else if (sub.body.score < bScore) assert.equal(res.body.me.pct, 0);
+  assert.equal(res.body.missed.length, 3);
+  assert.ok(res.body.missed.every((m) => m.q && Array.isArray(m.o) && Number.isInteger(m.a) && m.of === 2), "missed items carry the key after the close");
+  assert.equal((await call(env, "GET", "events/weekly-neet-pg-20261213/result", "tok-a", null, Date.parse("2026-12-14T17:31:00Z"))).status, 404, "weekly has no result route");
+  assert.equal((await call(env, "POST", "events/weekly-neet-pg-20261220/start", "tok-a", {}, Date.parse("2026-12-20T06:00:00Z"))).status, 403, "the weekly still needs consent");
+});

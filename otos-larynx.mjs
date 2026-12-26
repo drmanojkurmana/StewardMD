@@ -5,6 +5,8 @@
    Frame: r to the patient's right, a to the front of the neck, z up towards the scope; mm; the cords' upper surface is z = 0.
    In the file both cords stand open REST mm from the midline at the vocal process (a = -3). */
 import * as THREE from './vendor/three/three.module.min.js';
+import { detailCanvas, TRI } from './tissue-core.mjs';
+export { TRI };
 import { GLTFLoader } from './vendor/three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/three/addons/libs/meshopt_decoder.module.js';
 
@@ -13,7 +15,7 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + 
 const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.pow(v / 255, 2.2)); };
 
 /* ---------- the surfaces, each loaded once ---------- */
-const files = {}, read = (url) => (files[url] = files[url] || new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url).then((g) => {
+const files = {}; export const read = (url) => (files[url] = files[url] || new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url).then((g) => {
   const out = {}; g.scene.updateMatrixWorld(true); g.scene.traverse((m) => { if (!m.isMesh) return;
     const s = m.geometry, n = s.attributes.position.count, pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), v = new THREE.Vector3(), nm = new THREE.Matrix3().getNormalMatrix(m.matrixWorld);
     for (let i = 0; i < n; i++) { v.fromBufferAttribute(s.attributes.position, i).applyMatrix4(m.matrixWorld).toArray(pos, i * 3); v.fromBufferAttribute(s.attributes.normal, i).applyMatrix3(nm).normalize().toArray(nor, i * 3); }
@@ -37,19 +39,7 @@ function reach(g, edge) { let q = 0; for (let i = 0; i < g.pos.length; i += 3) {
 function growth(g, left) { if (!left) return g; const pos = g.pos.slice(), nor = g.nor.slice(), index = g.index.slice(); for (let i = 0; i < pos.length; i += 3) { pos[i] = -pos[i]; nor[i] = -nor[i]; } for (let i = 0; i < index.length; i += 3) { const t = index[i + 1]; index[i + 1] = index[i + 2]; index[i + 2] = t; } return { pos, nor, index, bake: g.bake }; }
 
 /* ---------- one tile of detail: red = vessels, green = mottling, blue = tiny relief ---------- */
-function detailTile() {
-  const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'); let sd = 77; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  g.fillStyle = 'rgb(0,128,128)'; g.fillRect(0, 0, N, N); g.globalCompositeOperation = 'lighter';
-  const wrap = (x, y, r, f) => { for (const i of [-N, 0, N]) for (const j of [-N, 0, N]) if (x + i > -r && x + i < N + r && y + j > -r && y + j < N + r) f(x + i, y + j); };
-  const spot = (x, y, r, col, a) => wrap(x, y, r, (X, Y) => { const q = g.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, `rgba(${col},${a})`); q.addColorStop(1, `rgba(${col},0)`); g.fillStyle = q; g.fillRect(X - r, Y - r, 2 * r, 2 * r); });
-  for (let i = 0; i < 260; i++) spot(R() * N, R() * N, 14 + R() * 60, '0,90,0', 0.16); for (let i = 0; i < 2600; i++) spot(R() * N, R() * N, 3 + R() * 7, '0,0,120', 0.22);
-  g.globalCompositeOperation = 'difference'; for (let i = 0; i < 160; i++) spot(R() * N, R() * N, 14 + R() * 50, '0,60,0', 0.2); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-  const grow = (x, y, a, len, w) => { if (len < 7 || w < 0.4) return; const p = [[x, y]]; for (let i = 0; i < 7; i++) { a += (R() - 0.5) * 0.6; x += Math.cos(a) * len / 7; y += Math.sin(a) * len / 7; p.push([x, y]); }
-    for (const i of [-N, 0, N]) for (const j of [-N, 0, N]) { g.beginPath(); p.forEach((q, k) => (k ? g.lineTo(q[0] + i, q[1] + j) : g.moveTo(q[0] + i, q[1] + j))); g.lineWidth = w * 2.6; g.strokeStyle = 'rgba(60,0,0,.35)'; g.stroke(); g.lineWidth = w; g.strokeStyle = `rgba(${Math.round(120 + 50 * w)},0,0,.8)`; g.stroke(); }
-    grow(x, y, a + 0.35 + R() * 0.5, len * 0.74, w * 0.7); if (R() < 0.8) grow(x, y, a - 0.35 - R() * 0.5, len * 0.66, w * 0.62); };
-  for (let i = 0; i < 20; i++) grow(R() * N, R() * N, R() * 6.28, 42 + R() * 46, 1.3 + R() * 1.5);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
-}
+export function detailTile() { const t = new THREE.CanvasTexture(detailCanvas()); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; }
 
 /* ---------- how the surface moves (vertex shader) ---------- */
 const MOVE = /* glsl */`
@@ -85,7 +75,7 @@ vec3 objectNormal = dot(nm, nm) > 1e-12 ? normalize(nm) : normal; vRest = positi
 const PAINT_HEAD = /* glsl */`
 uniform sampler2D uTile; uniform float uRed, uOedF, uKind, uT; uniform vec3 uLA, uLB; uniform vec2 uCordRed;
 varying vec3 vRest, vRestN; varying vec4 vBake; varying vec2 vLes; float gRough, gRelief, gBlood;
-vec3 tri(vec3 p, vec3 n, float k) { vec3 w = pow(abs(n), vec3(4.0)); w /= w.x + w.y + w.z; return texture2D(uTile, p.yz * k).rgb * w.x + texture2D(uTile, p.xz * k + 0.37).rgb * w.y + texture2D(uTile, p.xy * k + 0.71).rgb * w.z; }`;
+${TRI}`;
 const PAINT = /* glsl */`
 { vec3 p = vRest, n = normalize(vRestN), d = tri(p, n, 0.045), fine = tri(p, n, 0.13); float ao = vBake.x, curve = (vBake.y - 0.5) * 2.0 * (1.0 - vLes.x), cord = smoothstep(0.25, 0.75, vBake.z), leaf = vBake.w * (1.0 - step(0.5, uKind)) * smoothstep(0.35, 0.8, (p.y + 1.5) / max(1.0, length(p.xy + vec2(0.0, 1.5)))), side = p.x >= 0.0 ? uCordRed.x : uCordRed.y, deep = smoothstep(-2.0, -9.0, p.z);
   vec3 pink = mix(vec3(0.58, 0.130, 0.120), vec3(0.76, 0.285, 0.240), smoothstep(0.3, 0.7, d.g)); // mucosa over loose tissue
@@ -102,9 +92,9 @@ const PAINT = /* glsl */`
     else if (uKind < 5.5) { ves = 0.75; l = mix(l, vec3(0.80, 0.64, 0.46), 0.70 * smoothstep(0.55, 0.95, m2 * 0.5 + 0.5 * smoothstep(1.2, 2.6, p.z))); l = mix(l, vec3(0.30, 0.015, 0.02), smoothstep(0.40, 0.12, k) * 0.7); } else ves = 0.55;
     l = mix(l, vec3(0.42, 0.02, 0.03), ves * bl); c = mix(c, l, w); gRelief = mix(gRelief, uKind > 2.5 && uKind < 3.5 ? 1.3 : uKind > 4.5 && uKind < 5.5 ? 0.9 : 0.12, w); gRough = mix(gRough, uKind > 2.5 && uKind < 3.5 ? 0.62 : 0.25, w); gBlood *= 1.0 - w; }
   if (uKind > 2.5 && uKind < 3.5) ao = mix(ao, max(ao, 0.94), 0.85); c *= mix(1.0, 1.7, deep) * (1.0 - 0.94 * smoothstep(-32.0, -62.0, p.z)); float shade = mix(1.0, ao, 0.92); diffuseColor.rgb = c * mix(vec3(shade * shade * 0.9 + 0.1 * shade, shade * shade * shade, shade * shade * shade), vec3(1.0), smoothstep(0.6, 1.0, shade)); gRelief *= 0.35 + 0.65 * ao; }`;
-const PAINT_NORMAL = /* glsl */`
+export const PAINT_NORMAL = /* glsl */`
 { float px = length(fwidth(vRest)), hgt = (tri(vRest, normalize(vRestN), 0.021).b * 0.55 + tri(vRest, normalize(vRestN), 0.055).b * 0.20 * smoothstep(0.12, 0.03, px)) + gBlood * 0.010; float amp = gRelief * (1.0 - smoothstep(0.18, 0.55, px)); vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1) * faceDirection; vec2 dh = vec2(dFdx(hgt), dFdy(hgt)) * amp; vec3 g = sign(det) * (dh.x * r1 + dh.y * r2); normal = normalize(abs(det) * normal - g * 1.1); }`;
-const GLOW = /* glsl */`
+export const GLOW = /* glsl */`
 { float nv = saturate(dot(normal, normalize(vViewPosition))); reflectedLight.directDiffuse *= mix(vec3(1.10, 0.80, 0.74), vec3(1.0), smoothstep(0.0, 0.75, nv)); }`; // light that has passed through tissue comes back red
 
 /* ---------- the growths: how each is painted (kind of surface, clefts, crowns) ---------- */

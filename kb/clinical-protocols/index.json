@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "version": "bb21f39b3bf4",
- "count": 458,
+ "version": "0c37db25fcf5",
+ "count": 475,
  "subjects": [
   {
    "key": "emergency",
    "label": "Emergency and Resuscitation",
-   "count": 12
+   "count": 14
   },
   {
    "key": "critical-care",
@@ -16,7 +16,7 @@
   {
    "key": "cardiology",
    "label": "Cardiology",
-   "count": 28
+   "count": 30
   },
   {
    "key": "respiratory",
@@ -41,7 +41,7 @@
   {
    "key": "endocrinology",
    "label": "Endocrinology and Diabetes",
-   "count": 22
+   "count": 23
   },
   {
    "key": "neurology",
@@ -51,7 +51,7 @@
   {
    "key": "toxicology",
    "label": "Toxicology and Envenomation",
-   "count": 24
+   "count": 25
   },
   {
    "key": "haematology-oncology",
@@ -61,7 +61,7 @@
   {
    "key": "rheumatology-dermatology",
    "label": "Rheumatology and Dermatology",
-   "count": 31
+   "count": 32
   },
   {
    "key": "psychiatry",
@@ -71,17 +71,17 @@
   {
    "key": "obstetrics-gynaecology",
    "label": "Obstetrics and Gynaecology",
-   "count": 29
+   "count": 31
   },
   {
    "key": "paediatrics",
    "label": "Paediatrics and Neonatology",
-   "count": 49
+   "count": 53
   },
   {
    "key": "surgery-trauma",
    "label": "Surgery, Trauma and Orthopaedics",
-   "count": 29
+   "count": 32
   },
   {
    "key": "urology",
@@ -96,19 +96,19 @@
   {
    "key": "ophthalmology-ent",
    "label": "Ophthalmology and ENT",
-   "count": 20
+   "count": 21
   }
  ],
  "bases": [
   {
    "key": "international",
    "label": "International",
-   "count": 416
+   "count": 432
   },
   {
    "key": "india",
    "label": "India",
-   "count": 42
+   "count": 43
   }
  ],
  "protocols": [
@@ -472,6 +472,28 @@
     "CHEST 2020"
    ],
    "status": "ai_drafted"
+  },
+  {
+   "id": "acute-chest-pain-assessment",
+   "title": "Acute chest pain: first assessment",
+   "subject": "cardiology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "approach to acute chest pain",
+    "acute chest pain",
+    "chest pain assessment",
+    "suspected acute coronary syndrome",
+    "undifferentiated chest pain",
+    "chest pain diabetic"
+   ],
+   "summary": "Any adult with chest pain that could be cardiac gets a 12-lead ECG within 10 minutes and serial troponin. ST elevation: STEMI pathway. Suspected acute coronary syndrome: aspirin 300 mg unless allergic, bleeding or dissection is possible. Look for aortic dissection, pulmonary embolism and tension pneumothorax. Diabetes, older age and women often present atypically or without pain.",
+   "sources": [
+    "NICE 2016",
+    "ESC 2023"
+   ],
+   "status": "reviewed"
   },
   {
    "id": "acute-cholecystitis-cholangitis",
@@ -2250,6 +2272,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "bilious-vomiting-infant",
+   "title": "Bilious (green) vomiting in an infant",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "bilious vomiting infant",
+    "green vomit baby",
+    "bilious vomiting neonate",
+    "malrotation",
+    "midgut volvulus",
+    "infant green vomiting"
+   ],
+   "summary": "Green (bilious) vomiting in a baby is a surgical emergency: treat as malrotation with midgut volvulus until proven otherwise. Stop feeds, pass a nasogastric tube on free drainage, start IV fluids, and call the paediatric surgeon now. An upper GI contrast study confirms the diagnosis; a baby with shock or a tense, tender abdomen goes straight to theatre.",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2025"
+   ],
+   "status": "reviewed"
+  },
+  {
    "id": "bipolar-disorder-and-mania",
    "title": "Bipolar disorder and mania",
    "subject": "psychiatry",
@@ -3659,6 +3702,59 @@
    "status": "ai_drafted"
   },
   {
+   "id": "deep-neck-space-infection",
+   "title": "Deep neck infection, Ludwig angina and quinsy",
+   "subject": "ophthalmology-ent",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "deep neck space infection",
+    "DNSI",
+    "Ludwig angina",
+    "quinsy",
+    "peritonsillar abscess",
+    "PTA",
+    "retropharyngeal abscess",
+    "parapharyngeal abscess",
+    "Lemierre syndrome",
+    "gala soojan",
+    "dant ka abscess gale mein",
+    "trismus neck swelling"
+   ],
+   "summary": "Assess and secure the airway first before any CT or throat manipulation; call senior ENT and anaesthesia immediately for stridor, drooling, trismus or floor-of-mouth swelling. Start IV broad-spectrum antibiotics (ampicillin-sulbactam; in diabetes, ceftriaxone plus metronidazole first, to cover Klebsiella), drain pus early, and treat sepsis.",
+   "sources": [
+    "Am J Otolaryngol 2026",
+    "Indian J Otolaryngol Head Neck Surg 2018",
+    "Cureus 2026",
+    "Microorganisms 2026",
+    "Laryngoscope 2026",
+    "Laryngoscope 2014",
+    "Thrombosis Journal 2026",
+    "Eur Arch Otorhinolaryngol 2022",
+    "Royal Children's Hospital Melbourne 2024",
+    "Royal Children's Hospital Melbourne 2024",
+    "Royal Children's Hospital Melbourne 2024",
+    "Royal Children's Hospital Melbourne 2024",
+    "FDA / DailyMed 2025",
+    "FDA / DailyMed 2025",
+    "FDA / DailyMed 2025",
+    "FDA / DailyMed 2025",
+    "FDA / DailyMed 2024",
+    "FDA / DailyMed 2025",
+    "Difficult Airway Society 2020",
+    "Korean Bronchoesophagological Society 2020",
+    "Medicine (Baltimore) 2024",
+    "UK eMC / Baxter Healthcare Ltd 2026",
+    "Healthcare (Basel) 2026",
+    "IDSA/ASM 2013",
+    "International Archives of Otorhinolaryngology 2018",
+    "ICMR 2019",
+    "IDSA 2026"
+   ],
+   "status": "reviewed"
+  },
+  {
    "id": "deep-vein-thrombosis",
    "title": "Deep vein thrombosis of the leg: diagnosis and treatment",
    "subject": "cardiology",
@@ -4262,6 +4358,28 @@
     "RCOG / AEPU 2016"
    ],
    "status": "ai_drafted"
+  },
+  {
+   "id": "electrical-injury",
+   "title": "Electric shock and electrical injury",
+   "subject": "emergency",
+   "population": "All ages",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "electric shock",
+    "electrocution",
+    "electrical burn",
+    "electrical injury",
+    "high voltage injury",
+    "current laga"
+   ],
+   "summary": "Resuscitate as trauma and do an ECG. Monitor the heart for 24 hours after a high-voltage (1000 V or more) injury, chest pain, loss of consciousness or an abnormal ECG. Small skin burns can hide deep muscle damage: check CK, potassium and urine, and look for compartment syndrome.",
+   "sources": [
+    "Vanderbilt University Medical Center 2026",
+    "Perth Children's Hospital 2025"
+   ],
+   "status": "reviewed"
   },
   {
    "id": "endometriosis",
@@ -5779,6 +5897,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "hypoglycaemia-child",
+   "title": "Hypoglycaemia in children",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "hypoglycaemia in children",
+    "low blood sugar child",
+    "paediatric hypoglycaemia",
+    "dextrose for hypoglycaemia child",
+    "hypoglycemia pediatric",
+    "glucagon child dose"
+   ],
+   "summary": "Treat glucose below 70 mg/dL (3.9 mmol/L) in diabetes, or below 54 mg/dL (3.0 mmol/L) in any child. Awake: 0.3 g/kg glucose by mouth. Drowsy, fitting or vomiting: 10% dextrose 2 mL/kg IV, or IM glucagon if no vein. Recheck in 15 minutes. Without diabetes, take a critical blood sample first if it does not delay treatment.",
+   "sources": [
+    "ISPAD 2022"
+   ],
+   "status": "reviewed"
+  },
+  {
    "id": "hypoglycaemia",
    "title": "Hypoglycaemia in diabetes (adult)",
    "subject": "endocrinology",
@@ -5978,7 +6117,9 @@
    "summary": "ITP is a diagnosis of exclusion. Treat newly diagnosed adults with platelets below 30 x 10^9/L or bleeding using prednisolone 0.5 to 2 mg/kg/day (6 weeks or less in total) or dexamethasone 40 mg daily for 4 days, add IVIg 1 g/kg for bleeding or when a rapid rise is needed, and escalate urgently for life-threatening bleeding.",
    "sources": [
     "American Society of Hematology 2019",
-    "American Society of Hematology 2024"
+    "American Society of Hematology 2024",
+    "US FDA label (DailyMed) 2026",
+    "US FDA label (DailyMed) 2024"
    ],
    "status": "ai_drafted"
   },
@@ -6526,6 +6667,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "lithium-poisoning",
+   "title": "Lithium poisoning",
+   "subject": "toxicology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "lithium toxicity",
+    "lithium overdose",
+    "lithium poisoning",
+    "raised lithium level",
+    "lithium tremor confusion"
+   ],
+   "summary": "Stop lithium and any ACE inhibitor, ARB, NSAID or diuretic, replace fluid with IV crystalloid, and repeat the level every 4 to 6 hours. Activated charcoal does not work. Haemodialysis for reduced consciousness, seizures or dangerous arrhythmia at any level, or a level above 4.0 mEq/L with impaired kidney function.",
+   "sources": [
+    "EXTRIP Workgroup 2015",
+    "Austin Clinical Toxicology Service 2022"
+   ],
+   "status": "reviewed"
+  },
+  {
    "id": "local-anaesthetic-systemic-toxicity",
    "title": "Local anaesthetic systemic toxicity (LAST)",
    "subject": "anaesthesia",
@@ -6720,6 +6882,54 @@
     "Oxford University Press 2021"
    ],
    "status": "ai_drafted"
+  },
+  {
+   "id": "major-thoracic-trauma",
+   "title": "Major chest trauma",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "major chest trauma",
+    "thoracic trauma",
+    "tension pneumothorax",
+    "massive haemothorax",
+    "open pneumothorax",
+    "flail chest",
+    "ICD insertion",
+    "chest drain trauma",
+    "cardiac tamponade trauma",
+    "retained haemothorax",
+    "blunt cardiac injury",
+    "seene ki chot",
+    "chhati mein hawa ya khoon"
+   ],
+   "summary": "Check airway, breathing and bleeding in order (xABCDE). Decompress tension pneumothorax with shock or severe distress at once without waiting for imaging, cover an open chest wound, drain massive haemothorax with a large chest tube and blood products, and escalate to surgery if output exceeds 1,500 mL or 200 mL/hour for 3 hours.",
+   "sources": [
+    "WSES / AAST 2025",
+    "ICMR / MoHFW India 2024",
+    "NICE 2016",
+    "EAST 2021",
+    "EAST 2012",
+    "EAST 2015",
+    "European Task Force for Advanced Bleeding Care in Trauma 2023",
+    "UK-REBOA Study Group (JAMA) 2023",
+    "CRASH-2 Trial Collaborators (Lancet) 2011",
+    "Bauman ZM et al. (World J Surg) 2021",
+    "Sorino C et al. 2024",
+    "Sadighi M et al. 2022",
+    "Goodman LF et al. (EAST) 2025",
+    "Killeen RB, Goldin J (StatPearls) 2018",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026",
+    "World Journal of Emergency Surgery 2025",
+    "International Journal of Critical Illness and Injury Science 2014",
+    "Medicine Review 2026",
+    "British Thoracic Society 2017",
+    "ACC/AHA 2022"
+   ],
+   "status": "reviewed"
   },
   {
    "id": "major-haemorrhage-trauma",
@@ -8327,6 +8537,48 @@
    "status": "ai_drafted"
   },
   {
+   "id": "perforated-peptic-ulcer-hollow-viscus",
+   "title": "Perforated peptic ulcer and hollow viscus perforation (including typhoid ileal)",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "PPU",
+    "perforated peptic ulcer",
+    "hollow viscus perforation",
+    "HVP",
+    "perforation peritonitis",
+    "duodenal perforation",
+    "gastric perforation",
+    "typhoid ileal perforation",
+    "enteric perforation",
+    "pneumoperitoneum",
+    "Boey score",
+    "Graham patch",
+    "aant phatna",
+    "pet mein gas"
+   ],
+   "summary": "Resuscitate ABC immediately, draw blood cultures and give broad-spectrum IV antibiotics right away (within 1 hour in unstable patients). Give balanced crystalloid and noradrenaline if hypotensive. Keep nil by mouth with NG tube and urinary catheter, get CT or erect/decubitus X-ray, and arrange emergency surgery urgently. Typhoid ileal perforation always needs surgery.",
+   "sources": [
+    "WSES 2020",
+    "WSES 2020",
+    "WSES 2017",
+    "NCDC / ICMR, MoHFW 2025",
+    "ICMR 2019",
+    "SCCM / ESICM 2021",
+    "SCCM / ESICM 2026",
+    "EMA 2002",
+    "Zhang et al. 2026",
+    "US FDA / DailyMed 2024",
+    "US FDA / DailyMed 2024",
+    "US FDA / DailyMed 2024",
+    "US FDA / DailyMed 2024",
+    "US FDA / DailyMed 2024"
+   ],
+   "status": "reviewed"
+  },
+  {
    "id": "perianal-abscess-and-fistula",
    "title": "Perianal abscess and fistula",
    "subject": "surgery-trauma",
@@ -8375,6 +8627,44 @@
     "Case Rep Pediatr (Grandmougin D et al.) 2025"
    ],
    "status": "ai_drafted"
+  },
+  {
+   "id": "perinatal-asphyxia-hie",
+   "title": "Perinatal asphyxia and hypoxic ischaemic encephalopathy",
+   "subject": "paediatrics",
+   "population": "Neonates",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "HIE",
+    "perinatal asphyxia",
+    "birth asphyxia",
+    "hypoxic ischemic encephalopathy",
+    "hypoxic ischaemic encephalopathy",
+    "neonatal encephalopathy",
+    "therapeutic hypothermia",
+    "whole body cooling",
+    "Sarnat staging",
+    "HELIX trial",
+    "bachcha nahi roya",
+    "delayed cry at birth",
+    "der se rona"
+   ],
+   "summary": "Stabilise airway, breathing, circulation, glucose and normothermia first; avoid fever, hyperoxia and hypocarbia, and do not cool unmonitored. Screen every depressed baby of 36 weeks or more within 6 hours for moderate to severe HIE. In India after HELIX, cool only highly selected babies in Level III/IV NICUs with servo-controlled cooling and 1:1 nursing.",
+   "sources": [
+    "IAP / NNF India 2026",
+    "Thayyil et al., HELIX Consortium (The Lancet Global Health) 2021",
+    "ICMR / DHR, MoHFW 2020",
+    "ICMR / DHR, MoHFW 2020",
+    "ICMR / DHR, MoHFW 2020",
+    "AAP (Zanelli et al., Pediatrics) 2026",
+    "Canadian Paediatric Society 2018",
+    "FDA / DailyMed 2021",
+    "FDA / DailyMed 2023",
+    "FDA / DailyMed 2026",
+    "FDA / DailyMed 2026"
+   ],
+   "status": "reviewed"
   },
   {
    "id": "perioperative-anticoagulation-management",
@@ -9019,6 +9309,52 @@
    "status": "ai_drafted"
   },
   {
+   "id": "prosthetic-valve-thrombosis",
+   "title": "Prosthetic heart valve thrombosis",
+   "subject": "cardiology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "PVT",
+    "mechanical valve thrombosis",
+    "stuck valve",
+    "obstructed prosthetic valve",
+    "prosthetic valve clot",
+    "MVR stuck valve",
+    "AVR thrombosis",
+    "valve click muffled",
+    "bioprosthetic valve thrombosis",
+    "HALT",
+    "valve mein clot",
+    "nakli valve jam"
+   ],
+   "summary": "Assess airway, oxygen, ECG, INR and bedside echo immediately for any prosthetic valve patient with new dyspnoea, shock, embolism or a muffled click. Start weight-based IV unfractionated heparin if there is no bleeding, call a Heart Team, and choose urgent surgery or low-dose slow alteplase (25 mg IV over 6 to 25 hours, no bolus); streptokinase is an India option.",
+   "sources": [
+    "Brazilian Society of Cardiology (SBC) 2026",
+    "PROMETEE Trial (Am Heart J) 2015",
+    "TROIA Trial (JACC Cardiovasc Imaging) 2013",
+    "HATTUSHA Study (J Am Coll Cardiol) 2022",
+    "TENET RCT (JAMA Cardiol, AIIMS New Delhi) 2026",
+    "SAFE-PVT (Indian Heart J) 2024",
+    "Indian Heart J 2025",
+    "Heart Views (ABVIMS & Dr. RML Hospital, New Delhi) 2025",
+    "Global Cardiology Science & Practice 2024",
+    "J Pers Med 2023",
+    "FDA / DailyMed 2022",
+    "FDA / DailyMed 2025",
+    "FDA / DailyMed 2024",
+    "FDA / DailyMed 2023",
+    "Journal of the American Heart Association 2024",
+    "Cureus 2023",
+    "Wiener klinische Wochenschrift (ESC 2018 summary) 2020",
+    "Healthcare (Basel) 2023",
+    "Cardiology Clinics 2021",
+    "Methodist DeBakey Cardiovascular Journal 2024"
+   ],
+   "status": "reviewed"
+  },
+  {
    "id": "psoriasis",
    "title": "Psoriasis (adult): topical, phototherapy and systemic treatment",
    "subject": "rheumatology-dermatology",
@@ -9238,6 +9574,46 @@
    "status": "ai_drafted"
   },
   {
+   "id": "raised-tsh-in-pregnancy",
+   "title": "Raised TSH in pregnancy (subclinical hypothyroidism)",
+   "subject": "endocrinology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "raised tsh in pregnancy",
+    "subclinical hypothyroidism in pregnancy",
+    "high tsh pregnant",
+    "tsh in first trimester",
+    "tpo antibody positive pregnancy"
+   ],
+   "summary": "Use the laboratory's pregnancy range for TSH; if there is none, the upper limit is about 4.0 mIU/L. Check free T4 and TPO antibodies. Treat with levothyroxine if TSH is above 10, or above the range with TPO antibodies. With negative antibodies, treatment is optional if TSH is above the range but not above 10. Do not treat a normal TSH with negative antibodies.",
+   "sources": [
+    "Frontiers in Endocrinology 2020"
+   ],
+   "status": "reviewed"
+  },
+  {
+   "id": "asymptomatic-hyperuricaemia",
+   "title": "Raised uric acid without gout",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "asymptomatic hyperuricaemia",
+    "high uric acid no symptoms",
+    "raised uric acid without gout",
+    "incidental high uric acid",
+    "uric acid high no joint pain"
+   ],
+   "summary": "Do not start allopurinol or febuxostat for a raised uric acid alone. This also applies with kidney disease, heart disease, high blood pressure or kidney stones, and when a scan shows urate crystals. Treat only if gout develops.",
+   "sources": [
+    "American College of Rheumatology 2020"
+   ],
+   "status": "reviewed"
+  },
+  {
    "id": "rapid-sequence-intubation",
    "title": "Rapid sequence induction and failed intubation (adult)",
    "subject": "anaesthesia",
@@ -9339,6 +9715,43 @@
     "NICE 2019"
    ],
    "status": "ai_drafted"
+  },
+  {
+   "id": "neonatal-respiratory-distress-syndrome",
+   "title": "Respiratory distress syndrome in preterm newborns",
+   "subject": "paediatrics",
+   "population": "Neonates",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "RDS",
+    "neonatal RDS",
+    "hyaline membrane disease",
+    "HMD",
+    "preterm respiratory distress",
+    "surfactant deficiency",
+    "CPAP preterm",
+    "LISA",
+    "MIST",
+    "INSURE",
+    "bachche ki saans tez",
+    "samay se pehle paida bacha saans takleef",
+    "poractant alfa"
+   ],
+   "summary": "Start CPAP early in spontaneously breathing preterm babies with respiratory distress, keep preductal SpO2 at 91% to 95%, give early rescue surfactant within 2 hours if intubated or when oxygen need rises on CPAP (prefer a thin catheter), and start caffeine citrate early at 30 weeks or less.",
+   "sources": [
+    "NICE 2019",
+    "ICMR / DHR, MoHFW 2020",
+    "ICMR / DHR, MoHFW 2020",
+    "RBSK, MoHFW India 2017",
+    "WHO 2022",
+    "Canadian Paediatric Society 2021",
+    "ESPR / UENPS (Sweet et al.) 2026",
+    "FDA / DailyMed (Chiesi USA) 2025",
+    "FDA / DailyMed (AbbVie) 2024",
+    "FDA / DailyMed (Fresenius Kabi) 2026"
+   ],
+   "status": "reviewed"
   },
   {
    "id": "rhabdomyolysis",
@@ -9573,7 +9986,8 @@
    ],
    "summary": "Rule out delirium, substance intoxication, and organic CNS causes first, initiate a low-dose second-generation antipsychotic (risperidone, olanzapine, or aripiprazole) with baseline metabolic and ECG checks, and escalate early to clozapine if two adequate trials fail.",
    "sources": [
-    "Indian Psychiatric Society 2017"
+    "Indian Psychiatric Society 2017",
+    "US FDA label (DailyMed) 2026"
    ],
    "status": "ai_drafted"
   },
@@ -9794,6 +10208,53 @@
     "British Orthopaedic Association 2025"
    ],
    "status": "ai_drafted"
+  },
+  {
+   "id": "septic-abortion-incomplete-miscarriage",
+   "title": "Septic or unsafe abortion and incomplete miscarriage",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "septic abortion",
+    "unsafe abortion",
+    "incomplete miscarriage",
+    "incomplete abortion",
+    "RPOC",
+    "retained products of conception",
+    "post-abortion sepsis",
+    "MVA",
+    "manual vacuum aspiration",
+    "PAC",
+    "adhura garbhpat",
+    "garbhpat infection"
+   ],
+   "summary": "Give broad-spectrum IV antibiotics within 1 hour and start IV crystalloids for suspected septic abortion, then evacuate retained products once resuscitation is underway. Never delay antibiotics for scans or swabs. For uncomplicated incomplete miscarriage under 14 weeks, offer vacuum aspiration or misoprostol without mifepristone.",
+   "sources": [
+    "ICMR 2025",
+    "WHO 2024",
+    "WHO / UNFPA / UNICEF 2017",
+    "NICE 2026",
+    "NICE 2026",
+    "NICE 2025",
+    "ICMR / DHR, MoHFW 2026",
+    "PRS Legislative Research 2021",
+    "MSD Manual 2026",
+    "SCCM / ESICM 2021",
+    "SCCM / ESICM 2013",
+    "FDA DailyMed 2024",
+    "Medicine 2026",
+    "CREA 2024",
+    "British Society for Haematology (BSH) 2014",
+    "Surviving Sepsis Campaign 2021",
+    "NICE 2025",
+    "Antibiotics (Basel) 2025",
+    "IDSA 2014",
+    "FDA DailyMed 2026",
+    "Diagnostics (Basel) 2025"
+   ],
+   "status": "reviewed"
   },
   {
    "id": "paediatric-septic-shock",
@@ -10246,7 +10707,8 @@
     "AHA/ASA 2022",
     "NICE 2019",
     "NCS / SCCM 2016",
-    "Healio 2025"
+    "Healio 2025",
+    "Nebraska Stroke Advisory 2021"
    ],
    "status": "ai_drafted"
   },
@@ -10490,6 +10952,27 @@
     "British Association of Urological Surgeons 2026"
    ],
    "status": "ai_drafted"
+  },
+  {
+   "id": "button-battery-ingestion",
+   "title": "Swallowed button battery",
+   "subject": "emergency",
+   "population": "All ages",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "button battery ingestion",
+    "swallowed battery",
+    "battery in oesophagus",
+    "coin cell ingestion",
+    "disc battery ingestion",
+    "swallowed cell battery child"
+   ],
+   "summary": "X-ray at once in any child 12 years or younger, even with no symptoms: a battery stuck in the oesophagus can burn in 2 hours and must be removed immediately. While going for removal give honey (12 months or older) or sucralfate if it was swallowed within 12 hours. Do not induce vomiting.",
+   "sources": [
+    "National Capital Poison Center 2018"
+   ],
+   "status": "reviewed"
   },
   {
    "id": "syncope-evaluation",
@@ -11112,6 +11595,53 @@
    "status": "ai_drafted"
   },
   {
+   "id": "unstable-pelvic-fracture",
+   "title": "Unstable pelvic fracture with bleeding",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "pelvic fracture",
+    "unstable pelvis",
+    "open book pelvic fracture",
+    "pelvic ring injury",
+    "pelvic binder",
+    "pelvic haemorrhage",
+    "preperitoneal pelvic packing",
+    "PPP",
+    "APC injury",
+    "vertical shear pelvis",
+    "WSES pelvic",
+    "kule ki haddi fracture",
+    "pelvis tootna bleeding"
+   ],
+   "summary": "Apply a pelvic binder over the greater trochanters immediately after high-energy blunt trauma with suspected pelvic bleeding, start blood-product resuscitation and give tranexamic acid 1 g IV within 3 hours. Do not log roll before imaging or send an unstable patient to CT. Arrange pelvic packing or angioembolisation and transfer unstable patients at once.",
+   "sources": [
+    "WSES 2017",
+    "European Task Force for Advanced Bleeding Care in Trauma 2023",
+    "NICE 2016",
+    "NICE 2016",
+    "BOAST / BOA 2018",
+    "BOAST / BOA / BAUS 2016",
+    "UK-REBOA Study Group (JAMA) 2023",
+    "CRASH-2 Trial Collaborators (Lancet) 2011",
+    "Grant PT (Arch Emerg Med) 1990",
+    "Trauma Society of the Chinese Medical Association 2026",
+    "Killeen RB, Goldin J (StatPearls) 2018",
+    "PubMed Central 2026",
+    "Sadighi M et al. 2022",
+    "AABB 2025",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026"
+   ],
+   "status": "reviewed"
+  },
+  {
    "id": "urinary-incontinence-women",
    "title": "Urinary incontinence and overactive bladder in women",
    "subject": "urology",
@@ -11279,6 +11809,28 @@
     "EAACI, GA2LEN, EuroGuiDerm and APAAACI 2022"
    ],
    "status": "ai_drafted"
+  },
+  {
+   "id": "vulvovaginal-candidiasis",
+   "title": "Vaginal thrush (vulvovaginal candidiasis)",
+   "subject": "obstetrics-gynaecology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "vaginal thrush",
+    "vaginal candidiasis",
+    "vulvovaginal candidiasis",
+    "vaginal yeast infection",
+    "curdy white discharge",
+    "itching with white discharge",
+    "recurrent thrush"
+   ],
+   "summary": "Itching with thick curdy discharge and vaginal pH below 4.5. Not pregnant: fluconazole 150 mg by mouth once, or a vaginal azole for 3 to 14 days. Pregnant: only a vaginal azole for 7 days; do not give oral fluconazole. Partners need no routine treatment.",
+   "sources": [
+    "CDC 2021"
+   ],
+   "status": "reviewed"
   },
   {
    "id": "varicose-veins-and-venous-ulcer",

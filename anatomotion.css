@@ -313,3 +313,21 @@ body.am-lock { overflow: hidden; }
 .am-boxes-faded :is(.am-lab, .am-meters, .am-angle, .am-roots) { background-color: transparent; border-color: transparent; text-shadow: var(--st-halo); }
 .am-boxes-faded .am-roots .am-rt { text-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .am-lab, .am-meters, .am-angle, .am-roots { transition: none; } }
+
+/* Phase 1 + 2 (owner ticked 2026-12-25): same surfaces, chips, rows and tokens as the rest of the module.
+   No new colours, no backdrop-filter. */
+.am-hometabs { margin-top: 12px; }
+.am-hometabs .am-chip, .am-playback .am-chip { min-height: 44px; }
+.am-playback { margin-top: 8px; }
+.am-playback .am-ic { font-size: 18px; }
+.am-path { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; font-size: 13px; color: var(--am-mute); }
+.am-path span { border: 1px solid var(--am-line); background: var(--am-s1); border-radius: 999px; padding: 4px 10px; }
+.am-path span.on { color: var(--am-btn-ink); background: var(--am-btn); border-color: var(--am-btn); font-weight: 600; }
+.am-path i { font-style: normal; }
+.am-basic { margin-top: 12px; }
+.am-basic h2 { font-size: 17px; margin-bottom: 8px; }
+.am-basic p { margin: 0 0 8px; font-size: 15px; color: var(--am-ink); }
+.am-basic p:last-child { margin-bottom: 0; }
+.am-prog-stats { margin-top: 12px; }
+.am-exp-row { margin-top: 8px; }
+.am-soft-note { font-size: 13px; color: var(--am-mute); margin: 8px 0 0; }

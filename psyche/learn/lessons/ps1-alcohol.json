@@ -1,0 +1,135 @@
+{
+ "id": "ps1-alcohol",
+ "unit": "ps1",
+ "level": "mbbs",
+ "minutes": 4,
+ "review": { "status": "reviewed", "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine, 2026-12-26" },
+ "title": {
+  "en": "Counting from the last drink",
+  "hi": "आख़िरी शराब से घंटे गिनें"
+ },
+ "idea": {
+  "en": "In alcohol withdrawal the clock tells you what comes next.",
+  "hi": "शराब छूटने पर घड़ी बताती है कि आगे क्या आएगा।"
+ },
+ "see": {
+  "diagram": "diagrams/ps1-alcohol.svg",
+  "w": 340,
+  "h": 250,
+  "alt": {
+   "en": "Timeline from 0 to 96 hours after the last drink with four bars",
+   "hi": "आख़िरी शराब के बाद 0 से 96 घंटे की समयरेखा, चार पट्टियाँ"
+  },
+  "caption": {
+   "en": "Usual timing. Patients do not read timetables.",
+   "hi": "आम समय। हर मरीज़ अलग हो सकता है।"
+  },
+  "credit": "Original, MAIKNOWLEDGE LLP",
+  "hotspots": [
+   {
+    "x": 0.671,
+    "y": 0.788,
+    "label": {
+     "en": "Delirium tremens",
+     "hi": "Delirium tremens"
+    },
+    "note": {
+     "en": "Confusion, fever, sweating, visions. A medical emergency.",
+     "hi": "भ्रम, बुख़ार, पसीना, दिखाई देना। यह मेडिकल इमरजेंसी है।"
+    }
+   },
+   {
+    "x": 0.412,
+    "y": 0.62,
+    "label": {
+     "en": "Seizures",
+     "hi": "दौरे"
+    },
+    "note": {
+     "en": "Usually brief and general. Look again if focal, late or repeated.",
+     "hi": "आमतौर पर छोटे और पूरे शरीर के। एक तरफ़ के, देर से या बार-बार हों तो फिर सोचें।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Ask for the hour of the last drink, not only the amount.",
+    "hi": "मात्रा ही नहीं, आख़िरी शराब का समय भी पूछें।"
+   },
+   {
+    "en": "Voices with a clear mind are alcoholic hallucinosis. Voices with confusion are delirium.",
+    "hi": "साफ़ दिमाग के साथ आवाज़ें alcoholic hallucinosis हैं। भ्रम के साथ आवाज़ें delirium।"
+   },
+   {
+    "en": "Benzodiazepines treat withdrawal and prevent seizures. Antipsychotics alone do not.",
+    "hi": "Benzodiazepine withdrawal का इलाज करती हैं और दौरे रोकती हैं। अकेली antipsychotic नहीं।"
+   },
+   {
+    "en": "Give thiamine by injection early if they are unwell or poorly fed.",
+    "hi": "तबीयत ख़राब हो या पोषण कम हो तो thiamine इंजेक्शन जल्दी दें।"
+   }
+  ],
+  "analogy": {
+   "en": "The brain has been pushing hard against a brake. Take the brake away and it races.",
+   "hi": "दिमाग ब्रेक के ख़िलाफ़ ज़ोर लगा रहा था। ब्रेक हटते ही वह दौड़ पड़ता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Shaking on day 2 after an operation can be the first clue to drinking.",
+   "hi": "ऑपरेशन के दूसरे दिन कंपन शराब का पहला सुराग हो सकता है।"
+  },
+  {
+   "en": "Low sugar and low magnesium travel with it.",
+   "hi": "कम शुगर और कम magnesium साथ चलते हैं।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open CIWA-Ar and score one patient with it.",
+   "hi": "CIWA-Ar खोलें और एक मरीज़ पर स्कोर करें।"
+  }
+ ],
+ "remember": {
+  "en": "Shakes, then seizures, then delirium tremens.",
+  "hi": "कंपन, फिर दौरे, फिर delirium tremens।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "60 hours after the last drink he is feverish, confused and picking at the air. What is this?",
+    "hi": "आख़िरी शराब के 60 घंटे बाद बुख़ार, भ्रम और हवा में हाथ मारना। यह क्या है?"
+   },
+   "o": [
+    {
+     "en": "Alcoholic hallucinosis",
+     "hi": "Alcoholic hallucinosis"
+    },
+    {
+     "en": "Schizophrenia",
+     "hi": "Schizophrenia"
+    },
+    {
+     "en": "Delirium tremens",
+     "hi": "Delirium tremens"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Confusion and fever at this hour are delirium tremens. In hallucinosis the mind stays clear.",
+    "hi": "इस समय भ्रम और बुख़ार delirium tremens है। Hallucinosis में दिमाग साफ़ रहता है।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "psy-alcohol"
+ },
+ "glossary": [],
+ "sources": [
+  "ASAM (2020): alcohol withdrawal management, https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline",
+  "NICE CG100: alcohol-use disorders, physical complications, https://www.nice.org.uk/guidance/cg100",
+  "Acute alcohol withdrawal and delirium tremens. Patient.info for professionals, https://patient.info/doctor/Acute-Alcohol-Withdrawal-and-Delirium-Tremens.htm"
+ ]
+}

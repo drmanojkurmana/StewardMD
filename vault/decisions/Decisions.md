@@ -5,6 +5,39 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-26 · Ostéon: drawn films, limits kept as data
+- **Decision.** X-ray pictures are drawn from the app's own 3D bones (BodyParts3D) with the break cut in, and each says so.
+  No patient film and no picture from a book or website is used.
+- **Decision.** Every angle, gap and date limit is data in `osteon/*.json` beside its reference. The code only compares.
+- **Decision.** Operations, scores, protocols and disease pages are opened where they already are (SURGX, calculators,
+  library), not copied.
+- **Why.** Patient films need consent and licences. A surgeon in Review Desk must see and correct a number without reading code.
+- **Trade-off.** Drawn films show the pattern, not soft tissue or bone texture. The ruler on a phone photo is a guide only.
+- **Status.** Built on branch `osteon-module`. Content is ai_drafted. Merging and the phone update wait for the owner. See [[Osteon]].
+
+## 2026-12-26 · The 3D onboarding goes into the app, in place of who, story and toolkit
+- **Decision.** Owner: "merge ship it". `onboard-3d.html` (one offline file built from `vault/design/onboarding-3d`) opens in its own
+  frame through `onboard-3d.js`, at step 10 of `onboard-v2.js`. It hands back role, specialty and the tool that opens first; the Pro step,
+  sign-in, the setup questions and Home pins go on as before. Flag `smd_ob3d`, default ON, `"0"` turns it off.
+- **Why a frame.** Neither side's styles or scripts can reach the other, and closing it gives the graphics memory back at once.
+- **Never stuck.** No WebGL 2, under 3 GB of memory, reduced motion, not ready in 12 seconds, an early error or a lost graphics context
+  all lead to the steps it replaced. "Another specialty" opens the live picker with all 56.
+- **Trade-off.** 1.1 MB more in the bundle (three.js and the swarm stories are in it a second time).
+- **Status.** Shipped on the owner's word before a doctor signed `vault/design/onboarding-3d/REVIEW.md`; that sign-off is still open.
+  Recovery point: tag `before-ob3d-20261226`.
+
+## 2026-12-25 · Psychē: tests we may ship, and where patient details stay
+- **Decision.** Psychē ships only tests that are public domain or built by us: the IPIP Big Five statements, and tasks made
+  from published methods with our own layouts, words and shapes. Licensed tests are named in a guide with who gives them,
+  and none of their items, cards or norms are included. Results are raw numbers with no cut-off.
+- **Decision.** The clinic list stays on the phone, encrypted per account. Nothing is sent, and a notification never holds a
+  patient label.
+- **Why.** The owner asked for every test that needs no licence. Test publishers restrict their items, and a phone task has no
+  Indian norms, so a cut-off would mislead.
+- **Trade-off.** A new phone starts with an empty list. Hindi speakers get the personality statements in English, because no
+  tested Hindi version was found.
+- **Status.** Merged 2026-12-25, hidden the same day, shown to every doctor from 2026-12-26 on the owner's word. The owner checked the content on 2026-12-26 and had the draft labels removed; no psychiatrist has signed it off. See [[Psyche]].
+
 ## 2026-12-22 · ResearchMD: one readiness list, one submission package
 - **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal
   package (one ZIP). The old JSON package button opens Submit. The answers on Submit replace older declarations inside the
@@ -13105,6 +13138,20 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
   credential, so enforcing would strand them on old bundles. Revisit after the app sends App Check on every launch.
 - Left as is by owner: AI-drafted content labels, the 47 PUBLIC-RELEASE-GATE waivers, Play Billing (later),
   non-commercial image licences (after 11 Dec 2026).
+
+## 2026-12-13 - PrepNucleus 10x: The Daily for everyone, usage counters, one points system and leagues, lean home
+Owner approved Bets 1, 3, 4, 5, 6 of vault/plans/prep-competitor-audit-2026-12-12.md (not Bet 2, the doctor-checked
+core bank). Daily window chosen by the owner: 19:00 to 23:00 IST. Choices made in the build:
+- The Daily needs a sign-in, not Arena consent; the public board stays consent-first (non-players count in rank and
+  percentile, see only their own). Old sprint ids keep consent, so stored boards do not change meaning.
+- Usage counters are counts by hashed id with a fixed surface list, never question ids or text; max-merge so a resend
+  cannot inflate. Cost: at most one small D1 upsert per student per 10 min of use.
+- Leagues are default ON but anonymous ("Student 4f2a") until the student shows a short name; Leave deletes the rows.
+  Points are the phone's own count, capped and only raised within a week (the cohort board's trust model).
+- Points reward effort as well as accuracy (1 an answer, 1 more when right) so hard questions are not avoided.
+- The lean home hides rows, never removes them; the counters decide what comes back after 60 days.
+- Owner, mid-build: the result screens must feel premium (motion, achievement, celebration): dark stage, drawn ring,
+  count-up, badge, confetti once per Daily for a strong night; reduced motion shows the final state.
 
 ## 2026-12-13 - Android book search in Rust; Cox stats in Rust (owner: "1.,3 complete both and OTA")
 - Android uses the same `rust/maik-book` core as iOS through a JNI plugin; the .so files are committed (built on a GitHub runner) so an Android app build needs no Rust, like the iOS xcframework. Only Android builds with the plugin use it; on any Rust open failure Android falls back to the old WebView book. Needs a new Android app build; the JS side ships by OTA and stays inert until then.

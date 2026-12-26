@@ -1,0 +1,135 @@
+{
+ "id": "ps2-clozapine",
+ "unit": "ps2",
+ "level": "resident",
+ "minutes": 5,
+ "review": { "status": "reviewed", "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine, 2026-12-26" },
+ "title": {
+  "en": "Clozapine without surprises",
+  "hi": "Clozapine, बिना हैरानी के"
+ },
+ "idea": {
+  "en": "It works when others fail. Its dangers are few, known and worth asking about each time.",
+  "hi": "जब दूसरी दवाएँ हारें तब यह काम करती है। ख़तरे गिने-चुने हैं और हर बार पूछने लायक़ हैं।"
+ },
+ "see": {
+  "diagram": "diagrams/ps2-clozapine.svg",
+  "w": 340,
+  "h": 290,
+  "alt": {
+   "en": "Five boxes: fever, constipation, fast heart or chest pain, stopping smoking, missed doses",
+   "hi": "पाँच खाने: बुख़ार, क़ब्ज़, तेज़ दिल या छाती दर्द, धूम्रपान छोड़ना, छूटी खुराक"
+  },
+  "caption": {
+   "en": "Five questions for every clozapine visit",
+   "hi": "हर clozapine विज़िट के पाँच सवाल"
+  },
+  "credit": "Original, MAIKNOWLEDGE LLP",
+  "hotspots": [
+   {
+    "x": 0.5,
+    "y": 0.114,
+    "label": {
+     "en": "Fever",
+     "hi": "बुख़ार"
+    },
+    "note": {
+     "en": "It may be nothing. It may be a low count, the heart or the lungs. Test the same day.",
+     "hi": "कुछ नहीं भी हो सकता। Count, दिल या फेफड़ा भी हो सकता है। उसी दिन जाँचें।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.872,
+    "label": {
+     "en": "Missed doses",
+     "hi": "छूटी खुराक"
+    },
+    "note": {
+     "en": "After more than two days the UK and US labels go back to a small dose.",
+     "hi": "दो दिन से ज़्यादा छूटने पर UK और US label छोटी खुराक पर लौटते हैं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Blood count rules differ by country. India's 2025 guideline asks weekly for 18 weeks, monthly for two years, then yearly.",
+    "hi": "Blood count के नियम देश के हिसाब से अलग हैं। भारत की 2025 guideline: 18 हफ़्ते हर हफ़्ते, दो साल हर महीने, फिर साल में एक बार।"
+   },
+   {
+    "en": "Heart muscle inflammation comes mostly in the first weeks.",
+    "hi": "दिल की मांसपेशी की सूजन ज़्यादातर पहले हफ़्तों में होती है।"
+   },
+   {
+    "en": "Slow bowels can kill. Ask about them out loud.",
+    "hi": "सुस्त आँत जान ले सकती है। साफ़ पूछें।"
+   },
+   {
+    "en": "Tobacco smoke speeds up its removal. Stopping lets the level climb.",
+    "hi": "तंबाकू का धुआँ इसे जल्दी निकालता है। छोड़ने पर level बढ़ता है।"
+   }
+  ],
+  "analogy": {
+   "en": "A powerful tool with a short checklist taped to the handle.",
+   "hi": "एक ताक़तवर औज़ार, जिसके हत्थे पर छोटी checklist चिपकी है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Drooling at night is common and embarrassing. Patients stop for it without telling you.",
+   "hi": "रात में लार आम है और शर्मिंदा करती है। मरीज़ बिना बताए दवा छोड़ देते हैं।"
+  },
+  {
+   "en": "Seizures become more likely as the level rises.",
+   "hi": "Level बढ़ने पर दौरे की संभावना बढ़ती है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open the clozapine page in the Clinic tab and find your region's schedule.",
+   "hi": "Clinic टैब में clozapine पेज खोलें और अपने क्षेत्र का schedule देखें।"
+  }
+ ],
+ "remember": {
+  "en": "Fever, bowels, heart, smoke, missed doses.",
+  "hi": "बुख़ार, पेट, दिल, धुआँ, छूटी खुराक।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "He stopped smoking in hospital two weeks ago and is now very drowsy. Why?",
+    "hi": "दो हफ़्ते पहले अस्पताल में धूम्रपान छूटा, अब बहुत नींद में है। क्यों?"
+   },
+   "o": [
+    {
+     "en": "The illness is back",
+     "hi": "बीमारी लौटी"
+    },
+    {
+     "en": "The clozapine level has risen",
+     "hi": "Clozapine का level बढ़ा है"
+    },
+    {
+     "en": "He needs a stimulant",
+     "hi": "उसे stimulant चाहिए"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Smoke had been clearing the drug. Check a level and review the dose.",
+    "hi": "धुआँ दवा निकाल रहा था। Level जाँचें और खुराक देखें।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "psy-antipsychotics"
+ },
+ "glossary": [],
+ "sources": [
+  "Indian Psychiatric Society: clinical practice guidelines for schizophrenia, 2025 update (Indian J Psychiatry 2026), https://doi.org/10.4103/indianjpsychiatry_1341_25",
+  "Clozapine: UK product information (February 2026), https://www.medicines.org.uk/emc/product/15497/smpc",
+  "Clozapine: US product label (2026), https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019758Orig1s107lbl.pdf"
+ ]
+}

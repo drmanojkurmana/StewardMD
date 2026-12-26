@@ -83,6 +83,8 @@
     kxlearn: "kardia echo echocardiography ecg electrocardiogram kardiq heart simulator probelab angiolab learn quiz",
     thorex: "chest xray cxr radiograph", sknx: "skin derm lesion rash dermatology",
     clinix: "learning students clinical skills viva osce practice exam", ophthalmos: "ophthalmos ophthalmology eye ophthal", tokos: "tokos obgyn obg obstetrics gynaecology gynecology",
+    psyche: "psyche psychiatry psychiatrist mental health agitation agitated violent delirium catatonia suicide self harm lithium clozapine depot mental healthcare act capacity personality test big five stroop trail making digit span memory test",
+    osteon: "osteon orthopaedics orthopedics orthopaedic orthopedic bone bones fracture fractures break broken limb trauma casualty dislocation compartment syndrome open fracture gustilo plaster cast splint traction tourniquet timer goniometer scoliometer cobb angle bohler x-ray ruler clubfoot pirani ponseti graf joint injection synovial fluid screw drill sizes surgical approach",
     neuron: "neuron neurology lesion lab brain spinal cord stroke localisation localization cranial nerve reflex", otos: "otos ent ear nose throat otology audiogram hearing tuning fork tympanogram vertigo bppv epley otoscope laryngoscopy larynx", narke: "narke anaesthesia anesthesia anaesthetica ventilator lab airway", endolab: "endovision endoscopy scope", prep: "prepnucleus prep nucleus mcq neet pg exam practice", surgx: "surgery surgical notes procedures protocols",
     pglog: "logbook nmc pg residents e-logbook", followcare: "follow up discharge recovery",
     maitri: "maitri patient companion", queue: "opd queue token clinic outpatient",

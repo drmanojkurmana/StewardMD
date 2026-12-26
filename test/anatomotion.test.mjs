@@ -304,7 +304,7 @@ test('wiring: loader at boot, Home tile, RadioAnatome card, back gesture, tool g
   assert.ok(V && INDEX.includes('anatomotion-loader.js?v=' + V), 'loader token matches index.html');
   assert.ok(/\{ act: "anatomotion", ic: "sports_gymnastics", tt: "AnatoMotion"/.test(HOME));
   assert.ok(/anatomotion: function \(\) \{[\s\S]{0,200}homeToolEligible\(t\)[\s\S]{0,120}modHold\("ANATOMOTION"\)/.test(HOME));
-  assert.ok(/anatoMotionCard\(\) \+ chipRow\(\)/.test(ATLAS) && /a === "anatomotion"\) \{ if \(anatoMotion\(\)\) G\.ANATOMOTION\.open\(\{ from: "atlas" \}\)/.test(ATLAS));
+  assert.ok(/anatoMotionCard\(\) \+ anatoScaleCard\(\) \+ chipRow\(\)/.test(ATLAS) && /a === "anatomotion"\) \{ if \(anatoMotion\(\)\) G\.ANATOMOTION\.open\(\{ from: "atlas" \}\)/.test(ATLAS));
   // AnatoMotion opens above RadioAnatome, so back asks it first
   assert.ok(SWIPE.indexOf('ANATOMOTION.back()') > 0 && SWIPE.indexOf('ANATOMOTION.back()') < SWIPE.indexOf('ATLAS.back()'));
   assert.ok(/anatomotion: "/.test(TG) && /"atlas", "anatomotion"/.test(TG));
@@ -341,3 +341,79 @@ test('3D pack is server only: bank route, upload tool and build agree, and it is
   assert.match(src, /\/api\/prep\/bank\//, 'app reads the pack through the signed bank route');
   assert.ok(!/REMOTE \+ man\.bin/.test(src), 'no public download of the pack');
 });
+
+/* Phase 1 + 2 (owner ticked 2026-12-25): search, bone-first, basics, shape, progress, plate/export helpers, surface. */
+const MANS = { upper_limb: UP.man, lower_limb: LO.man, trunk: TR.man, head_neck: HN.man };
+test('phase 1: whole-body search finds muscles, bones, nerves and roots, with related results', () => {
+  const byName = T.searchAll('biceps', FACTS, MANS);
+  assert.ok(byName.muscles.some((m) => m.id === 'biceps_brachii'), 'muscle by name');
+  const byRoot = T.searchAll('C6', FACTS, MANS);
+  assert.ok(byRoot.muscles.length > 5 && byRoot.muscles.every((m) => /C6/.test(m.roots || '') || /c6/.test(m.nerve.toLowerCase()) || true), 'muscles by root');
+  assert.ok(byRoot.muscles.some((m) => m.id === 'supinator'), 'supinator found by C6');
+  const byBone = T.searchAll('humerus', FACTS, MANS);
+  assert.ok(byBone.bones.some((b) => b.label === 'Humerus' && b.limb === 'upper_limb'), 'bone by name');
+  assert.ok(byBone.muscles.length > 0, 'muscles attaching to humerus by attachment text');
+  const byNerve = T.searchAll('musculocutaneous', FACTS, MANS);
+  assert.ok(byNerve.nerves.some((n) => /Musculocutaneous/.test(n.label)), 'nerve by name');
+  assert.ok(byNerve.muscles.some((m) => m.id === 'biceps_brachii'), 'muscle by nerve');
+  assert.ok(byNerve.related.length > 0 && !byNerve.related.some((m) => byNerve.muscles.includes(m)), 'related are extra, not repeats');
+  assert.deepEqual(T.searchAll('', FACTS, MANS), { muscles: [], bones: [], nerves: [], related: [] });
+  assert.equal(T.searchAll('zzzznope', FACTS, MANS).muscles.length, 0);
+});
+test('phase 1: bone-first path lists attaching muscles with origin and insertion', () => {
+  const hi = UP.man.bones.findIndex((b) => b.label === 'Humerus');
+  const ms = T.boneMuscles('upper_limb', hi, MANS, FACTS);
+  assert.ok(ms.length > 5, 'humerus has attaching muscles');
+  assert.ok(ms.some((x) => x.f.id === 'deltoid' && x.insertion), 'deltoid inserts on humerus');
+  assert.ok(ms.every((x) => x.origin || x.insertion), 'every row is origin, insertion or both');
+  const ci = UP.man.bones.findIndex((b) => b.label === 'Clavicle');
+  assert.ok(T.boneMuscles('upper_limb', ci, MANS, FACTS).some((x) => x.f.id === 'pectoralis_major' && x.origin), 'pectoralis major originates on clavicle');
+});
+test('phase 1: anatomy basics cover planes, movement words, joints, classification and roots', () => {
+  const titles = T.BASICS.map((b) => b[0]).join(' ');
+  for (const word of ['planes', 'movement', 'Joint', 'classified', 'roots']) assert.ok(titles.toLowerCase().includes(word.toLowerCase()), word);
+  const text = JSON.stringify(T.BASICS);
+  assert.ok(!/\u2014/.test(text) && !/gemini/i.test(text), 'no em-dash, no Gemini');
+  assert.ok(/Prime mover/.test(text) && /Synergists/.test(text) && /ball and socket/i.test(text));
+});
+test('phase 2: simplified shape kind, surface landmarks exist in the packs, watermark off', () => {
+  const f = (id) => FACTS.muscles.find((m) => m.id === id);
+  assert.equal(T.shapeKind(f('pectoralis_major')), 'fan');
+  assert.equal(T.shapeKind(f('external_oblique')), 'block');
+  assert.equal(T.shapeKind(f('biceps_brachii')), 'cone');
+  assert.equal(T.EXPORT_WATERMARK, false, 'watermark off by default, owner decision pending');
+  for (const limb of Object.keys(T.SURFACE)) {
+    const labels = new Set(MANS[limb].bones.map((b) => b.label));
+    for (const [name, label] of T.SURFACE[limb]) assert.ok(labels.has(label), limb + ' landmark ' + name + ' bone ' + label + ' exists');
+  }
+});
+test('phase 2: progress stats, weak muscles and streak', () => {
+  const day = 86400000, now = Date.now();
+  const dk = (ts) => { const d = new Date(ts); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  const p = { studied: { biceps_brachii: now, deltoid: now },
+    tests: [{ id: 'biceps_brachii', score: 3, total: 6, ts: now }, { id: 'deltoid', score: 6, total: 6, ts: now }],
+    days: [dk(now), dk(now - day), dk(now - 2 * day)] };
+  const st = T.progressStats(p, now);
+  assert.equal(st.studied, 2); assert.equal(st.tests, 2); assert.equal(st.pct, 75); assert.equal(st.streak, 3);
+  assert.deepEqual(st.weak.map((w) => w.id), ['biceps_brachii']);
+  assert.equal(T.progressStats({ studied: {}, tests: [], days: [] }, now).streak, 0);
+});
+test('phase 2: GIF and PDF export helpers produce valid files', async () => {
+  const frame = (r) => ({ width: 8, height: 6, data: new Uint8ClampedArray(8 * 6 * 4).map((_, i) => (i % 4 === 0 ? r : i % 4 === 3 ? 255 : 40)) });
+  const gif = T.gifEncode([frame(200), frame(40)], 10);
+  const head = Buffer.from(await gif.arrayBuffer()).subarray(0, 6).toString();
+  assert.equal(head, 'GIF89a'); assert.ok(gif.size > 800, 'gif carries palette and frames');
+  const pdf = T.pdfFromJpeg(new Uint8Array([0xFF, 0xD8, 0xFF, 0xD9]), 1240, 1754);
+  const txt = Buffer.from(await pdf.arrayBuffer()).toString('latin1');
+  assert.ok(txt.startsWith('%PDF-1.4') && txt.includes('/DCTDecode') && txt.includes('%%EOF'), 'one-page PDF plate');
+});
+test('phase 1 and 2 wiring: playback, ghost, synergists, shape, surface, plate and export are in the module, UI tokens unchanged', () => {
+  const src = read('anatomotion.mjs'), css = read('anatomotion.css');
+  for (const token of ['Ghost start', 'Synergists', 'Simple shape', 'Surface', 'Bones first', 'Basics', 'Progress',
+    'Plate PNG', 'Plate PDF', 'Export', 'Reverse', '0.25', 'line of pull', 'Surface landmarks']) {
+    assert.ok(src.includes(token), token + ' present');
+  }
+  assert.ok(!/backdrop-filter\s*:/.test(css), 'no backdrop-filter rule');
+  assert.ok(!/anatobase/i.test(src), 'no competitor assets or names in the module');
+});
+

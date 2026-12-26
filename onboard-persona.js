@@ -106,7 +106,7 @@
     "Medical Oncology": ["oncohome", "staging", "oncotree"], "Radiation Oncology": ["oncohome", "staging"], "Surgical Oncology": ["surgx", "staging", "oncohome"],
     "Radiodiagnosis": ["atlas", "thorex"], "Respiratory Medicine": ["thorex", "narke"], "Nephrology": ["dosecalc", "electrolytes"],
     "Endocrinology": ["insulin"], "Infectious Diseases": ["antibiogram", "syndromes"], "Microbiology": ["antibiogram", "syndromes"],
-    "Pharmacology": ["interactions", "drugmenu"], "Psychiatry": ["drugmenu", "interactions"], "Anatomy": ["atlas"],
+    "Pharmacology": ["interactions", "drugmenu"], "Psychiatry": ["psyche", "drugmenu", "interactions"], "Anatomy": ["atlas"],
     "Neonatology": ["neo"], "Emergency Medicine": ["codeblue", "icu"], "Critical Care Medicine": ["icu", "narke"],
     "Ophthalmology": ["ophthalmos", "retinalscan"], "Anaesthesiology": ["narke"], "Otorhinolaryngology (ENT)": ["otos", "surgx"], "Obstetrics & Gynaecology": ["tokos"]
   };
@@ -235,7 +235,7 @@
   // Tool names and icons from Home itself (home.js SMD_HOME_TOOLS), so the toolkit always matches the app.
   var FALLBACK = { prep: ["PrepNucleus", "NEET-PG and exam questions", "quiz"], clinix: ["CliniX", "Exam skills, step by step", "school"],
     surgx: ["SURGx", "Surgery notes and checklists", "content_cut"], ophthalmos: ["Ophthalmós", "Learn eye scans and images", "eye"],
-    neuron: ["Neûron", "Find the lesion", "psychology"], otos: ["Otós", "Learn ear, nose and throat", "hearing"], narke: ["Anaesthetica", "Learn anaesthesia", "masks"], tokos: ["Tokós", "Learn O&G and CTG", "monitor_heart"],
+    psyche: ["Psychē", "Psychiatry on call and clinic", "self_improvement"], osteon: ["Ostéon", "Fractures, on call and clinic", "orthopedics"], neuron: ["Neûron", "Find the lesion", "psychology"], otos: ["Otós", "Learn ear, nose and throat", "hearing"], narke: ["Anaesthetica", "Learn anaesthesia", "masks"], tokos: ["Tokós", "Learn O&G and CTG", "monitor_heart"],
     neo: ["Neonatal", "Newborn and NICU care", "child_care"], queue: ["OPD Queue", "Manage your OPD patients", "groups"],
     followcare: ["FollowCare", "Follow up after discharge", "health_and_safety"], antibiogram: ["Antibiogram", "Your local resistance", "biotech"],
     askai: ["Ask MaiK", "Ask any clinical question", "auto_awesome"], dictate: ["Dictate", "Speak, get a written note", "mic"],

@@ -3,6 +3,7 @@
    no photographs. Anatomy is described for the RIGHT side as the examiner sees it; a left side is the mirror image.
    Each view returns {set..., resize, dispose} and draws only when something changes, except where anatomy moves. */
 import * as THREE from './vendor/three/three.module.min.js';
+import * as X from './otos-canal.mjs';
 
 const TAU = Math.PI * 2, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -111,38 +112,50 @@ export function paintDrum(g, S, d) {
    ===================================================================================================== */
 export function earView(canvas) {
   const S = stage(canvas, 50, '#080303'), root = new THREE.Group(), RAD = 4.7; S.scene.add(root); const lamp = lensLight(S, 95, 70);
-  let cur = null, bend = 1, bendTo = 1, depth = 0.25, depthTo = 0.25, look = [0, 0], lookTo = [0, 0], drum, canal, side = 'R', puff = null;
+  const fresh = X.on(); let up = null, cur = null, bend = 1, bendTo = 1, depth = 0.25, depthTo = 0.25, look = [0, 0], lookTo = [0, 0], drum, canal, side = 'R', puff = null;
   const cy = (z) => bend * 4.4 * Math.sin(Math.PI * clamp((z + 1) / 25, 0, 1)), cx = (z) => bend * 1.5 * Math.sin(Math.PI * clamp((z + 1) / 25, 0, 1));
   const drumZ = (x, y, d) => { // height of the drum over its rim, towards the examiner
     const r = Math.min(1, Math.hypot(x, y)), cone = -1.5 * Math.pow(1 - r, 1.35), t = clamp((x * 0.32 + y * 0.555) / 0.41, 0, 1), dx = x - 0.32 * t, dy = y - 0.555 * t, ridge = Math.exp(-(dx * dx + dy * dy) * 160);
     let z = d.bulge > 0 ? lerp(cone, 2.3 * (1 - r * r), d.bulge) : cone * (1 - d.bulge * 0.55); z += ridge * (d.bulge > 0.5 ? -0.5 : 0.24) + Math.exp(-((x - 0.32) ** 2 + (y - 0.555) ** 2) * 110) * 0.42;
-    if (d.bulge < -0.3) z -= Math.exp(-(x * x + (y - 0.86) ** 2) * 22) * 0.9; return z;
+    if (d.bulge < -0.3) z -= Math.exp(-(x * x + (y - 0.86) ** 2) * 22) * 0.9; return up ? z + up(x, y) : z;
   };
   function mesh(geo, mat, x, y, z, sx = 1, sy = 1, sz = 1) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); root.add(m); return m; }
   function build() {
-    clear(root); const d = cur, kind = d.canal, swollen = kind === 'swollen';
+    clear(root); const d = cur, kind = d.canal, swollen = kind === 'swollen', fine = fresh && d.mass; up = fine ? X.raise(d) : null;
     // drum
-    const geo = new THREE.BufferGeometry(), pos = [], uv = [], ix = [], NR = 40, NA = 96;
+    const geo = new THREE.BufferGeometry(), pos = [], uv = [], ix = [], NR = up ? 96 : 40, NA = up ? 200 : 96;
     for (let i = 0; i <= NR; i++) for (let j = 0; j <= NA; j++) { const r = i / NR, a = j / NA * TAU, x = Math.cos(a) * r, y = Math.sin(a) * r; pos.push(x * RAD, y * RAD, drumZ(x, y, d)); uv.push(0.5 + x * 0.485, 0.5 + y * 0.485); }
     for (let i = 0; i < NR; i++) for (let j = 0; j < NA; j++) { const a = i * (NA + 1) + j, b = a + NA + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ix); geo.computeVertexNormals();
-    drum = new THREE.Mesh(geo, wet({ map: canvasTex(1024, 1024, (g, w) => paintDrum(g, w, d)), roughness: 0.4, clearcoat: d.lightReflex === 'absent' ? 0.35 : 0.8, alphaTest: 0.5, emissive: col(d.colour).multiplyScalar(0.05) }));
+    drum = new THREE.Mesh(geo, wet({ map: canvasTex(1024, 1024, (g, w) => { paintDrum(g, w, d); if (fresh) X.paintMass(g, w, d); }), roughness: 0.4, clearcoat: d.lightReflex === 'absent' ? 0.35 : 0.8, alphaTest: 0.5, emissive: col(d.colour).multiplyScalar(0.05) }));
     const tilt = new THREE.Group(); tilt.rotation.set(0.33, 0.13, 0); tilt.add(drum); root.add(tilt);
     // middle ear behind it
     const me = new THREE.Mesh(new THREE.SphereGeometry(RAD * 1.12, 40, 24, 0, TAU, 0, Math.PI / 2), wet({ map: mucosa(d.vessels > 0.4 ? '#c4695a' : '#d59a86', '#8f4a3f', '#a3302c', 0.8, 5), side: THREE.BackSide })); me.rotation.x = -Math.PI / 2; me.scale.set(1, 0.95, 1); me.position.z = -0.6; tilt.add(me);
     const prom = new THREE.Mesh(lump(2.9, 0.1, 3), wet({ map: mucosa('#dba491', '#a35a4c', '#a3302c', 1, 8) })); prom.position.set(-0.4, -0.5, -5.7); tilt.add(prom);
     // canal, from the drum to the opening
-    const cp = [], cu = [], ci = [], NZ = 60, NT = 72, N = rng(17), ph = [N() * 6, N() * 6, N() * 6];
-    for (let i = 0; i <= NZ; i++) { const z = -3.6 + 29.4 * i / NZ; for (let j = 0; j <= NT; j++) { const a = j / NT * TAU; let r = RAD * (1.03 - 0.1 * smooth(1, 9, z) + 0.2 * smooth(12, 25, z)); r += 0.1 * Math.sin(a * 3 + z * 0.4 + ph[0]) + 0.07 * Math.sin(a * 5 - z * 0.7 + ph[1]) + 0.05 * Math.sin(z * 1.9 + ph[2]); if (swollen) r *= 1 - 0.42 * smooth(2, 9, z) * (0.82 + 0.18 * Math.sin(a * 2 + 1)); cp.push(cx(z) + Math.cos(a) * r, cy(z) + Math.sin(a) * r, z); cu.push(j / NT * 3, z / 9); } }
+    const skin = fresh ? X.canalSkin(d) : null, tint = [], cp = [], cu = [], ci = [], NZ = skin ? 190 : 60, NT = skin ? 200 : 72, N = rng(17), ph = [N() * 6, N() * 6, N() * 6];
+    for (let i = 0; i <= NZ; i++) { const z = -3.6 + 29.4 * i / NZ; for (let j = 0; j <= NT; j++) { const a = j / NT * TAU; let r = RAD * (1.03 - 0.1 * smooth(1, 9, z) + 0.2 * smooth(12, 25, z)); r += 0.1 * Math.sin(a * 3 + z * 0.4 + ph[0]) + 0.07 * Math.sin(a * 5 - z * 0.7 + ph[1]) + 0.05 * Math.sin(z * 1.9 + ph[2]); if (swollen) r *= 1 - 0.42 * smooth(2, 9, z) * (0.82 + 0.18 * Math.sin(a * 2 + 1)); if (skin) { const q = skin(z, a); r -= q[0]; tint.push(q[1], q[2], q[3], q[4]); } cp.push(cx(z) + Math.cos(a) * r, cy(z) + Math.sin(a) * r, z); cu.push(j / NT * 3, z / 9); } }
     for (let i = 0; i < NZ; i++) for (let j = 0; j < NT; j++) { const a = i * (NT + 1) + j, b = a + NT + 1; ci.push(a, a + 1, b, b, a + 1, b + 1); }
-    const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(cp, 3)); cg.setAttribute('uv', new THREE.Float32BufferAttribute(cu, 2)); cg.setIndex(ci); cg.computeVertexNormals();
-    canal = new THREE.Mesh(cg, new THREE.MeshPhysicalMaterial({ map: mucosa(swollen ? '#cf6d5e' : '#e0ab91', swollen ? '#a23a33' : '#c07f66', '#b23a34', swollen ? 1.5 : 0.7, 21), roughness: swollen ? 0.4 : 0.62, clearcoat: swollen ? 0.6 : 0.15, side: THREE.DoubleSide })); root.add(canal);
+    const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(cp, 3)); cg.setAttribute('uv', new THREE.Float32BufferAttribute(cu, 2)); cg.setIndex(ci); if (skin) cg.setAttribute('tint', new THREE.Float32BufferAttribute(tint, 4)); cg.computeVertexNormals();
+    canal = new THREE.Mesh(cg, new THREE.MeshPhysicalMaterial({ map: mucosa(swollen ? '#cf6d5e' : '#e0ab91', swollen ? '#a23a33' : '#c07f66', '#b23a34', swollen ? 1.5 : 0.7, 21), roughness: swollen ? 0.4 : 0.62, clearcoat: swollen ? 0.6 : 0.15, side: THREE.DoubleSide })); if (skin) X.painted(canal.material); root.add(canal);
     // hairs in the outer third
     const hp = []; for (let i = 0; i < 90; i++) { const z = 17 + N() * 7, a = N() * TAU, r = RAD * 1.13; let x = cx(z) + Math.cos(a) * r, y = cy(z) + Math.sin(a) * r, h = 0.8 + N() * 1.3; hp.push(x, y, z, x - Math.cos(a + 0.4) * h, y - Math.sin(a + 0.4) * h, z + 0.8 + N()); }
     const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(hp, 3)); root.add(new THREE.LineSegments(hg, new THREE.LineBasicMaterial({ color: 0x4a2f22, transparent: true, opacity: 0.7 })));
     // things in the canal and on the drum
     const m = d.mass, P = (k, r) => { const a = k / 12 * TAU; return [Math.sin(a) * r * RAD, Math.cos(a) * r * RAD]; }, on = (x, y, up) => { const v = new THREE.Vector3(x, y, drumZ(x / RAD, y / RAD, d) + up).applyEuler(tilt.rotation); return v; };
     const crumbs = (n, colour, z0, z1, size, seed) => { const Q = rng(seed); for (let i = 0; i < n; i++) { const z = lerp(z0, z1, Q()), a = -Math.PI / 2 + (Q() - 0.5) * 2.4, r = RAD * (0.86 - 0.1 * Q()) * (swollen ? 0.66 : 1); mesh(lump(size * (0.35 + Q()), 0.9, 40 + i, 16), wet({ color: col(colour).offsetHSL(0, 0, (Q() - 0.5) * 0.12), roughness: 0.3, transparent: true, opacity: 0.88 }), cx(z) + Math.cos(a) * r * 1.08, cy(z) + Math.sin(a) * r * 1.08, z, 1.5, 0.55, 1.3); } };
+    if (fresh) things(); else older(); root.scale.x = side === 'L' ? -1 : 1;
+    function things() {
+      if (kind === 'fungal') { const f = X.fungus(RAD * 1.03, m && m.kind === 'fungus_black'); f.position.set(cx(1.2), cy(1.2), 0.2); root.add(f); }
+      if (!m) return; const [x, y] = P(m.clockR, m.r), r = m.size * RAD, at = (o, p, e) => { o.position.copy(p); if (e) o.scale.set(...e); root.add(o); return o; };
+      if (m.kind === 'wax') { const w = X.wax(RAD * 1.02); w.position.set(cx(6.5), cy(6.5), 0); root.add(w); }
+      else if (m.kind === 'bead') at(X.bead(r * 0.86), new THREE.Vector3(0.5, -1.1, 6));
+      else if (m.kind === 'grommet') grommet(x, y);
+      else if (m.kind === 'keratin') { const p = on(x, y - 0.5, 0.25); at(X.blob(r * 0.92, 0.46, 2.0, 3, '#a98e62', '#f8f4ea', 0.5), p, [1.2, 0.78, 0.8]); const Q = rng(12); for (let i = 0; i < 9; i++) at(X.blob(0.22 + Q() * 0.34, 0.9, 1.7, 20 + i, '#c9b284', '#fbf8ef', 0.4, 8), on(x + (Q() - 0.5) * r * 2.3, y - 0.9 - Q() * 1.7, 0.2 + Q() * 0.25), [1.4, 0.8, 0.5]); }
+      else if (m.kind === 'polyp') { at(X.blob(r * 0.92, 0.27, 1.5, 6, '#8f2128', '#e08184', 1), on(x, y, 0.95), [1, 1.05, 0.95]); at(X.blob(r * 0.46, 0.27, 1.3, 9, '#8f2128', '#db7478', 1, 14), on(x + r * 0.85, y - r * 0.6, 0.6)); }
+    }
+    function grommet(x, y) { const p = on(x, y, 0.25), t = new THREE.Group(); t.position.copy(p); t.rotation.copy(tilt.rotation); t.add(new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.3, 16, 36), new THREE.MeshPhysicalMaterial({ color: '#2e7ab8', roughness: 0.25, clearcoat: 1 }))); const hole = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24), new THREE.MeshBasicMaterial({ color: 0x120706 })); hole.position.z = -0.05; t.add(hole); root.add(t); }
+    function older() {
     if (kind === 'debris') crumbs(20, d.vessels > 0.6 ? '#c9a45e' : '#cdb088', 0.2, 5, 0.38, 3);
     if (swollen && !(m && m.kind === 'vesicles')) crumbs(26, '#dccb96', 2.5, 11, 0.36, 4);
     if (kind === 'fungal') { const black = m && m.kind === 'fungus_black', Q = rng(8); for (let i = 0; i < 95; i++) { const a = Q() * TAU, r = Math.sqrt(Q()) * RAD * 0.92, z = 0.8 + Q() * 1.7; mesh(lump(0.35 + Q() * 0.62, 0.9, 60 + i, 14), new THREE.MeshStandardMaterial({ color: col(black ? '#b9b19a' : '#e9e2cd').offsetHSL(0, 0, (Q() - 0.5) * 0.12), roughness: 1 }), Math.cos(a) * r, Math.sin(a) * r * 0.9 - 0.4, z); } if (black) for (let i = 0; i < 240; i++) { const a = Q() * TAU, r = Math.sqrt(Q()) * RAD * 0.88; mesh(new THREE.SphereGeometry(0.05 + Q() * 0.06, 6, 5), new THREE.MeshStandardMaterial({ color: 0x151313, roughness: 0.8 }), Math.cos(a) * r, Math.sin(a) * r * 0.9 - 0.4, 2.1 + Q() * 1.1); } }
@@ -151,13 +164,13 @@ export function earView(canvas) {
       else if (m.kind === 'bead') { mesh(new THREE.SphereGeometry(r * 0.88, 40, 28), new THREE.MeshPhysicalMaterial({ color: '#2f7fb8', roughness: 0.12, clearcoat: 1 }), 0.5, -1, 6); }
       else if (m.kind === 'exostosis') { [[9, 0.95, 4.6], [2.6, 0.97, 5.8], [6.2, 1, 7]].forEach(([k, q, z], i) => { const e = P(k, q); mesh(lump(2.1 - i * 0.2, 0.08, 14 + i), new THREE.MeshPhysicalMaterial({ map: mucosa('#ead0bd', '#d3a78f', '#c0675c', 0.4, 23), roughness: 0.5, clearcoat: 0.25 }), cx(z) + e[0], cy(z) + e[1], z, 1, 1, 1.35); }); }
       else if (m.kind === 'vesicles') { const Q = rng(6); for (let i = 0; i < 22; i++) { const z = 2.5 + Q() * 9, a = -Math.PI * (0.3 + 0.55 * Q()), R2 = RAD * 0.62; mesh(new THREE.SphereGeometry(0.2 + Q() * 0.26, 18, 14), new THREE.MeshPhysicalMaterial({ color: '#efc9a4', roughness: 0.12, clearcoat: 1, transparent: true, opacity: 0.9 }), cx(z) + Math.cos(a) * R2, cy(z) + Math.sin(a) * R2, z); } }
-      else if (m.kind === 'grommet') { const p = on(x, y, 0.25), t = new THREE.Group(); t.position.copy(p); t.rotation.copy(tilt.rotation); t.add(new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.3, 16, 36), new THREE.MeshPhysicalMaterial({ color: '#2e7ab8', roughness: 0.25, clearcoat: 1 }))); const hole = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24), new THREE.MeshBasicMaterial({ color: 0x120706 })); hole.position.z = -0.05; t.add(hole); root.add(t); }
+      else if (m.kind === 'grommet') grommet(x, y);
       else if (m.kind === 'bulla') { const p = on(x, y, 0.35); mesh(lump(r * 0.92, 0.06, 15), new THREE.MeshPhysicalMaterial({ color: '#d98a7c', roughness: 0.12, clearcoat: 1, transparent: true, opacity: 0.93 }), p.x, p.y, p.z, 1, 1, 0.75); const p2 = on(-x * 0.6 + 1.4, y * 0.3 + 1.6, 0.3); mesh(lump(r * 0.5, 0.06, 16), new THREE.MeshPhysicalMaterial({ color: '#c45f52', roughness: 0.12, clearcoat: 1, transparent: true, opacity: 0.93 }), p2.x, p2.y, p2.z, 1, 1, 0.75); }
       else if (m.kind === 'vascular') { const p = on(x, y, -1.15); mesh(lump(r, 0.14, 17), wet({ map: mucosa('#a81f28', '#6d0f16', '#e0474a', 1.2, 24) }), p.x, p.y, p.z, 1, 1, 0.8); drum.material.transparent = true; drum.material.opacity = 0.62; drum.material.alphaTest = 0.05; }
       else if (m.kind === 'keratin') { const p = on(x, y - 0.3, 0.1), Q = rng(2); for (let i = 0; i < 9; i++) mesh(lump(0.45 + Q() * 0.6, 0.35, 70 + i, 14), new THREE.MeshPhysicalMaterial({ color: '#f1ecdd', roughness: 0.38, clearcoat: 0.4 }), p.x + (Q() - 0.5) * r * 1.5, p.y + (Q() - 0.5) * r * 0.8, p.z + Q() * 0.5); }
       else if (m.kind === 'polyp') { const p = on(x, y, 1.1); mesh(lump(r * 0.95, 0.18, 18, 34, 3), wet({ map: mucosa('#cf5358', '#8c2329', '#f08a86', 1.2, 25), clearcoat: 1 }), p.x, p.y, p.z); }
     }
-    root.scale.x = side === 'L' ? -1 : 1;
+    }
   }
   S.tick = (t, dt) => {
     const k = 1 - Math.exp(-dt * 9); let busy = false; const near = (a, b) => { if (Math.abs(a - b) > 0.002) { busy = true; return lerp(a, b, k); } return b; };
@@ -186,16 +199,19 @@ export function earView(canvas) {
    Larynx: the sculpted surface of otos-larynx.mjs. localStorage smd_otos_larynx = "0" (or a file that will not load) brings
    back the older drawing below it, a height field over (r, a).
    ===================================================================================================== */
-export function larynxView(canvas, model) {
-  let old = false; try { old = localStorage.getItem('smd_otos_larynx') === '0'; } catch (e) { /* no storage */ }
-  if (old) return larynxField(canvas, model);
-  const S = stage(canvas, 46, '#070202'), kept = {}, order = ['set', 'depth', 'steer', 'snap']; let v = null; const V = { ready: null };
-  const use = (x) => { if (!x || S.dead) return; v = x; order.forEach((k) => { if (kept[k] && v[k]) v[k](...kept[k]); }); };
-  V.ready = import('./otos-larynx.mjs').then((m) => m.sculptedLarynx(S, model)).then(use).catch((e) => { if (S.dead) return; console.warn('Otós larynx: older drawing in use', e); S.camera.clear(); clear(S.scene); use(larynxField(canvas, model, S)); });
-  order.forEach((k) => { V[k] = (...a) => { kept[k] = a; if (v && v[k]) v[k](...a); }; });
-  V.where = (r, a, z) => (v ? v.where(r, a, z) : null); V.resize = () => S.resize(); V.dispose = () => S.dispose();
+// A sculpted view (its own file and model) with the older drawing behind it. What the page asks for before the model has
+// arrived is kept and played back, in the order of the last call of each kind.
+function sculpted(canvas, fov, key, name, make, older) {
+  let old = false; try { old = localStorage.getItem(key) === '0'; } catch (e) { /* no storage */ }
+  if (old) return older(null);
+  const S = stage(canvas, fov, '#070202'); let kept = [], v = null; const V = { ready: null };
+  const use = (x) => { if (!x || S.dead) return; v = x; kept.forEach(([k, a]) => { if (v[k]) v[k](...a); }); kept = []; };
+  V.ready = make(S).then(use).catch((e) => { if (S.dead) return; console.warn('Otós ' + name + ': older drawing in use', e); S.camera.clear(); clear(S.scene); use(older(S)); });
+  ['set', 'route', 'depth', 'steer', 'visit', 'snap'].forEach((k) => { V[k] = (...a) => { if (v) return v[k] ? v[k](...a) : undefined; kept = kept.filter((q) => q[0] !== k && !(k === 'depth' && q[0] === 'visit') && !(k === 'visit' && q[0] === 'depth')); kept.push([k, a]); return undefined; }; });
+  V.where = (...a) => (v ? v.where(...a) : null); V.resize = () => S.resize(); V.dispose = () => S.dispose();
   return V;
 }
+export function larynxView(canvas, model) { return sculpted(canvas, 46, 'smd_otos_larynx', 'larynx', (S) => import('./otos-larynx.mjs').then((m) => m.sculptedLarynx(S, model)), (S) => larynxField(canvas, model, S)); }
 function larynxField(canvas, model, made) {
   const S = made || stage(canvas, 46, '#0a0303'), root = new THREE.Group(); S.scene.add(root); const lamp = lensLight(S, 900, 150);
   const NX = 190, NY = 190, W = 19, A0 = -20, A1 = 21, n = (NX + 1) * (NY + 1), geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), clr = new Float32Array(n * 3), uv = new Float32Array(n * 2), dim = new Float32Array(n), idx = [];
@@ -275,12 +291,19 @@ function larynxField(canvas, model, made) {
 /* =====================================================================================================
    Nose, right side: the septum is on the examiner's right, the turbinates on the left. Depth runs along -z (mm).
    ===================================================================================================== */
-export const NOSE_MARKS = {
+const NOSE_MARKS = {
   nf_vestibule: [-3, 9, -5], nf_littles: [3.6, 9, -13], nf_inf_meatus: [-8.5, 5, -24], nf_post_septum: [3, 14, -58], nf_eustachian: [-15, 13, -83], nf_rosenmuller: [-13, 17, -91], nf_adenoid: [2, 27, -90],
   nu_mid_turb_medial: [-3.6, 25, -40], nu_sup_turb: [-4.6, 33, -55], nu_ser: [-2.4, 35, -68], nu_sphenoid: [-1, 32.4, -69.3], nm_axilla: [-5.6, 29, -30], nm_uncinate: [-9.4, 22, -33], nm_hiatus: [-10, 20, -38], nm_bulla: [-9.2, 24, -43]
 };
+// Where each landmark of the sculpted nose lies along the way in (z, mm) and how high, so a stop can be set before the model has arrived.
+export const STOPS = { nf_vestibule: [-4, 9], nf_littles: [-13, 9], nf_inf_meatus: [-25, 2.4], nf_post_septum: [-60, 8], nf_eustachian: [-80.5, 12.6], nf_rosenmuller: [-90, 18], nf_adenoid: [-86.5, 25], nu_mid_turb_medial: [-40, 25], nu_sup_turb: [-55, 34], nu_ser: [-67, 36.5], nu_sphenoid: [-69, 32.7], nm_axilla: [-28.5, 33.5], nm_uncinate: [-34, 20.5, -19.5], nm_hiatus: [-37.4, 19.2, -27.5], nm_bulla: [-39.6, 23.6, -27.2] };
 export function noseView(canvas) {
-  const S = stage(canvas, 62, '#0a0303'), root = new THREE.Group(); S.scene.add(root); const lamp = lensLight(S, 420, 120);
+  const V = sculpted(canvas, 66, 'smd_otos_nose', 'nose', (S) => import('./otos-nose.mjs').then((m) => m.sculptedNose(S)), (S) => noseField(canvas, S)), go = V.visit;
+  V.visit = (id, stand) => { const d = go(id, stand), p = STOPS[id]; return d != null ? d : clamp((11 - (p[2] || p[0] + (stand || (p[1] > 28 ? 19 : 15)))) / 75, 0, 1); };
+  return V;
+}
+function noseField(canvas, made) {
+  const S = made || stage(canvas, 62, '#0a0303'), root = new THREE.Group(); S.scene.add(root); const lamp = lensLight(S, 420, 120);
   let depth = 0, depthTo = 0, y = 9, yTo = 9, x = -2.6, xTo = -2.6, look = [0, 0], lookTo = [0, 0], target = null, side = 'R', sept = 0, spur = 0;
   const M = (geo, mat, px, py, pz, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(geo, mat); m.position.set(px, py, pz); m.scale.set(sx, sy, sz); root.add(m); return m; };
   const devAt = (yy, z) => sept * 6.2 * Math.exp(-(((yy - 17) / 12) ** 2 + ((z + 28) / 15) ** 2)) + spur * 9 * Math.exp(-(((yy - 6) / 2.6) ** 2 + ((z + 36) / 9) ** 2));
