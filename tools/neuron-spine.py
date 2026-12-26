@@ -36,6 +36,17 @@ def part(name, names, tris, roots, low=None):
     dressed(name, m, m, np.where(cut, 1, 0)); out = {}
     for r, g in roots.items(): p = foramen(F, d, *g) if len(g) == 3 else np.array(g[:3]); out[r] = np.round(p, 1).tolist()
     OUT[name] = dict(canal=[[round(float(v), 1) for v in c] for c in canal], roots=out, y=[round(float(m.bounds[0][1]), 1), round(float(m.bounds[1][1]), 1)], bones={n.split('_')[-1]: round(float(q.centroid[1]), 1) for n, q in zip(names, M)}); print(name, out)
+def mend(L):
+    """The atlas joins three nerves to the wrong cord. Posterior cord: all three posterior divisions, and it gives the axillary and the radial nerve. Median nerve: a root from the lateral and one from the medial cord, which meet in front of the axillary artery (its middle: 97 -210 3, 113 -220 2, 123 -230 1, 130 -240 -2, radius 3.5)."""
+    by = {q['n']: q for q in L}; post = by['Posterior_cord_of_brachial_plexus']['p']; lateral, medial = by['Musculocutaneous_nerve']['p'][0], by['Ulnar_nerve']['p'][0]
+    d = by['Posterior_division_of_inferior_trunk_of_brachial_plexus']; d['p'] = [d['p'][0], [86, -198.5, -11], [91, -203.5, -14.8], [95.2, -207.6, -17.2], post[0]]
+    x = by['Axillary_nerve']; x['p'] = [post[-1], [125.5, -236, -16.6], [131.5, -240.3, -15.4]] + [q for q in x['p'] if q[0] > 137]
+    m = by['Median_nerve']; meet = [133, -241, 4]; m['p'] = [meet, [139, -245.5, 1], [145.5, -250, -1]] + [q for q in m['p'] if q[0] > 150]
+    for q in L:                                                                                             # a root runs into its trunk, it does not end beside it
+        if q['n'].startswith('Roots'):
+            s = min((by[w + '_trunk_of_brachial_plexus']['p'][0] for w in ('Superior', 'Middle', 'Inferior')), key=lambda s: sum((a - b) ** 2 for a, b in zip(s, q['p'][-1])))
+            if sum((a - b) ** 2 for a, b in zip(s, q['p'][-1])) > 0.01: q['p'][-1] = s
+    return [q for q in L if not q['n'].endswith('_root_of_median_nerve')] + [dict(n='Lateral_root_of_median_nerve', r=2.0, id=0, p=[lateral, [117, -216.5, -2.5], [124, -223, 2], [130, -232, 4.5], meet]), dict(n='Medial_root_of_median_nerve', r=2.0, id=0, p=[medial, [105, -218, 1.5], [112, -226, 5], [120, -232, 8], [127, -237, 8], meet])]
 if __name__ == '__main__':
     part('neck', ['Vertebra_C6', 'Vertebra_C7', 'Vertebra_T1'], 15000, {k: tuple(G[k]) + (0,) for k in ['C6', 'C7', 'C8', 'T1']})
     L4, L5, SA = K('Vertebra_L4'), K('Vertebra_L5'), K('Sacrum'); z = lambda m: m.centroid[2]
@@ -68,6 +79,6 @@ if __name__ == '__main__':
         if q['n'] == R_: continue
         ends = [np.array(o['p'][-1]) for o in LN[:i] if o['p'][-1][1] > -240]; d = [np.linalg.norm(e - q['p'][0]) for e in ends]; k = int(np.argmin(d))
         if 0.5 < d[k] < 22: q['p'] = [np.round(ends[k], 1).tolist()] + q['p'][(1 if d[k] < 5 else 0):]
-    OUT['plexus'] = LN; every = bones
+    OUT['plexus'] = mend(LN); every = bones
     v = trimesh.util.concatenate([A(n) for n in ['Left_subclavian_artery', 'Axillary_arteryl', 'Brachial_arteryl'] if n in A.j]); print([n for n in A.j if re.search('ubclav|xillary|Brachial_art', n)][:8]); c = v.triangles_center; v.update_faces((c[:, 1] > clip) & (c[:, 0] > 16)); v.remove_unreferenced_vertices(); dressed('limbart', v, every); OUT['shoulder'] = dict(ends={k: np.round(x[x[:, 1] > clip][np.argmin(x[x[:, 1] > clip][:, 1])], 1).tolist() for k, x in ((k, np.asarray(N(k + '_nervel').vertices)) for k in ['Musculocutaneous', 'Axillary', 'Median', 'Radial', 'Ulnar'])}, starts={k: np.round(G[k], 1).tolist() for k in ['C5', 'C6', 'C7', 'C8', 'T1']})
     B.scene.export(sys.argv[2], include_normals=False); json.dump(OUT, open(os.path.join(os.path.dirname(sys.argv[2]), 'spine.json'), 'w'), separators=(',', ':')); B.log('done')

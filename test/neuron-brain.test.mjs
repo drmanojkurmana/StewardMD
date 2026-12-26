@@ -64,3 +64,12 @@ test("the cortex by its own numbers: each territory in its place, none on the hi
   assert.ok(c(1)[0] < 12 && c(2)[0] > 25, "anterior artery inside, middle outside"); assert.ok(c(2)[2] > c(3)[2] && c(3)[2] > c(5)[2], "frontal, parietal, occipital from front to back"); assert.ok(c(4)[1] < c(2)[1] - 15, "temporal below");
 });
 
+test("the brachial plexus is joined as in life: cords to nerves, roots to trunks, the median nerve in front of the artery", () => {
+  const L = J("spine.json").plexus, one = (n) => L.find((q) => q.n === n), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), first = (q) => q.p[0], last = (q) => q.p[q.p.length - 1];
+  const post = one("Posterior_cord_of_brachial_plexus"), lateral = last(one("Anterior_division_of_superior_trunk_of_brachial_plexus")), medial = last(one("Anterior_division_of_inferior_trunk_of_brachial_plexus")), joins = (n, a) => assert.ok(d(first(one(n)), a) < 1.5, n + " starts " + first(one(n)));
+  for (const w of ["superior", "middle", "inferior"]) assert.ok(d(last(one("Posterior_division_of_" + w + "_trunk_of_brachial_plexus")), first(post)) < 1.5, w + ": its posterior division reaches the posterior cord");
+  assert.ok(d(last(one("Anterior_division_of_middle_trunk_of_brachial_plexus")), lateral) < 1.5, "C7 gives to the lateral cord");
+  joins("Axillary_nerve", last(post)); joins("Radial_nerve", last(post)); joins("Musculocutaneous_nerve", lateral); joins("Ulnar_nerve", medial); joins("Lateral_root_of_median_nerve", lateral); joins("Medial_root_of_median_nerve", medial);
+  const M = first(one("Median_nerve")); for (const s of ["Lateral", "Medial"]) assert.ok(d(last(one(s + "_root_of_median_nerve")), M) < 0.1, s + " root reaches the median nerve"); assert.ok(M[2] > -1.7 + 3.5, "they meet in front of the axillary artery");
+  const T = ["Superior", "Middle", "Inferior"].map((w) => first(one(w + "_trunk_of_brachial_plexus"))), R = L.filter((q) => q.n.startsWith("Roots")), into = T.map((t) => R.filter((q) => d(last(q), t) < 0.1).length); assert.deepEqual(into, [2, 1, 2], "C5 and C6, C7, C8 and T1");
+});
