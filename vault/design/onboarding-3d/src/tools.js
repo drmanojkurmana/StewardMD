@@ -91,21 +91,6 @@ function mic() {
   const bars = []; for (let i = 0; i < 26; i++) { const a = i / 26 * PI * 2, m = mk(b => b.box(.06, 1, .06, i % 2 ? '#d9a55b' : '#d8693f', 0, -.5, 0, { m: 'gloss', r: .025 })); m.position.set(cos(a) * .92, .5, sin(a) * .92); g.add(m); bars.push(m); }
   return { g, u(t, p) { bars.forEach((m, i) => { const v = Math.abs(sin(t * 3.1 + i * .9) * sin(t * 1.7 + i * .35)); m.scale.y = .07 + v * (.34 + p * .8); }); } };
 }
-/* ---- mother and newborn, warm lamp ---- */
-function mother() { // one abstract sculpture: a cloaked form curled round a small ivory bundle
-  const g = new T.Group(), S = new T.Group(), C = '#bd6748', C2 = '#d98f6c', o = { m: 'gloss', j: 0 }; g.add(S);
-  g.add(mk(b => { b.cyl(.66, .08, WOOD, 0, 0, 0, { m: 'gloss', n: 56 }); b.tor(.66, .014, GOLD, 0, .08, 0, { m: 'metal' }); }));
-  S.add(mk(b => {
-    b.lat([[0, .08], [.56, .08], [.6, .16], [.57, .34], [.46, .62], [.37, .9], [.31, 1.12], [.21, 1.27], [.09, 1.36], [0, 1.38]], C, 0, 0, -.04, { ...o, n: 64, c2: C2, s: [1, 1, .84] });
-    b.sph(.235, C, .03, 1.53, -.03, { ...o, n: 52, s: [.98, 1.16, 1], rz: -.16 }); b.sph(.178, C2, .055, 1.5, .115, { ...o, n: 44, s: [.86, 1.14, .8], rz: -.16, rx: .2 });
-    b.tube([[.02, 1.52, -.12], [-.01, 1.36, -.2], [-.01, 1.12, -.2], [0, .8, -.24]], .17, C, { ...o, n: 40, n2: 26 }); b.sph(.17, C, .02, 1.52, -.12, { ...o, n: 28 });
-    for (const s of [-1, 1]) b.sph(.128, C, s * .235, 1.1, -.01, { ...o, n: 30 });
-    b.tube([[-.24, 1.1, 0], [-.44, .92, .16], [-.36, .72, .4], [-.02, .68, .5], [.26, .78, .42]], .1, C2, { ...o, n: 70, n2: 22 }); b.tube([[.24, 1.1, 0], [.45, .96, .14], [.42, .82, .34], [.2, .74, .46]], .1, C2, { ...o, n: 60, n2: 22 }); b.sph(.1, C2, .26, .78, .42, o); b.sph(.1, C2, .2, .74, .46, o);
-  }));
-  const baby = mk(b => { b.cap(.135, .3, WHITE, .03, 0, 0, { ...o, n: 30, rz: PI / 2 - .3 }); b.sph(.115, '#f3e4c4', -.2, .1, .05, { ...o, n: 32 }); b.tor(.115, .022, WHITE, -.19, .1, .03, { ...o, rx: .3, ry: .5 }); }); baby.position.set(-.02, .9, .32); S.add(baby);
-  const h = new T.Mesh(new T.TorusGeometry(.82, .012, 8, 80), new T.MeshBasicMaterial({ color: new T.Color(1.7, .8, .28), transparent: true })); h.position.set(0, 1.12, -.5); g.add(h);
-  return { g, u(t, p) { S.rotation.z = sin(t * 1.1) * .025; baby.rotation.z = sin(t * 1.1 + .4) * .06; h.scale.setScalar(1 + sin(t * 1.1) * .015 + p * .08); h.material.opacity = .5 + p * .5; } };
-}
 /* ---- documents: a stamp that signs ---- */
 function docs() {
   const g = new T.Group(), pg = canv(360, 480, (c, w, h) => { c.fillStyle = '#fffcf4'; c.fillRect(0, 0, w, h); c.fillStyle = TEAL; c.fillRect(34, 34, 60, 60); c.fillStyle = INK; c.font = `700 34px ${FONT}`; c.fillText('Certificate', 114, 76); c.fillStyle = '#c4cfc5'; for (let i = 0; i < 8; i++) c.fillRect(34, 132 + i * 30, [292, 270, 284, 190, 292, 260, 276, 140][i], 9); c.strokeStyle = '#27476b'; c.lineWidth = 5; c.beginPath(); c.moveTo(44, 430); c.bezierCurveTo(80, 360, 90, 470, 120, 410); c.bezierCurveTo(140, 380, 150, 450, 190, 415); c.stroke(); });
@@ -197,7 +182,7 @@ function chest() {
 function ecgPrinter() {
   const g = new T.Group(), tx = canv(1024, 256, (c, w, h) => { grid(c, w, h); c.strokeStyle = '#17302f'; c.lineWidth = 5; c.lineJoin = 'round'; c.beginPath(); for (let x = 0; x <= w; x++) c.lineTo(x, 168 - ecg(x / 204.8) * 108); c.stroke(); c.fillStyle = '#17302f'; c.font = `600 30px ${FONT}`; for (const x of [30, 540]) c.fillText('Sample', x, 40); }); tx.wrapS = T.RepeatWrapping;
   g.add(mk(b => { b.box(1.36, .42, .82, WHITE, 0, .0, -.32, { r: .09, seg: 5, m: 'gloss' }); b.box(1.12, .035, .1, '#26302f', 0, .3, .1); b.box(.5, .02, .3, '#10282c', -.3, .415, -.4, { m: 'gloss', r: .008 }); for (let i = 0; i < 3; i++) b.cyl(.05, .035, [RED, GOLD, TEAL][i], .2 + i * .17, .41, -.4, { m: 'gloss', n: 20 }); }));
-  const n = 60, W = 1.0, pg = new T.PlaneGeometry(1, W, n, 1), p = pg.attributes.position, path = new T.CatmullRomCurve3([[.33, .1], [.36, .34], [.62, .62], [.95, .5], [1.2, .5], [1.66, .1], [1.96, .3]].map(([y, z]) => new T.Vector3(0, y, z)), false, 'catmullrom', .4), v = new T.Vector3(); for (let i = 0; i <= n; i++) { path.getPointAt(i / n, v); for (let k = 0; k < 2; k++) p.setXYZ(k * (n + 1) + i, (k ? 1 : -1) * W / 2, v.y, v.z); } pg.computeVertexNormals(); const m = new T.Mesh(pg, new T.MeshStandardMaterial({ map: tx, side: 2, roughness: .85 })); tx.repeat.set(.55, 1); m.castShadow = true; g.add(m);
+  const m = paper([[.33, .1], [.36, .34], [.62, .62], [.95, .5], [1.2, .5], [1.66, .1], [1.96, .3]], 1, tx); tx.repeat.set(.55, 1); g.add(m);
   const br = mk(b => { for (const sx of [-1, 1]) for (const sy of [-1, 1]) { b.box(.16, .025, .02, '#ffcf8c', sx * .42, sy * .3, 0, { m: 'glow', r: 0 }); b.box(.025, .16, .02, '#ffcf8c', sx * .49, sy * .3 - (sy > 0 ? .13 : 0), 0, { m: 'glow', r: 0 }); } }); br.position.set(0, 1.12, .62); br.rotation.x = -.1; g.add(br);
   return { g, u(t, p) { tx.offset.x = -(t * .12 + 0) % 1; br.position.y = 1.12 + sin(t * 1.1) * .2 * (1 - p); br.scale.setScalar(1 + p * .12); } };
 }
@@ -221,4 +206,5 @@ import { TOOLS_C } from './tools3.js';
 import { XRAY, SPOT } from './gen.js';
 import { TOOLS_D } from './tools4.js';
 import { heart } from './heart.js';
-export const TOOLS3D = { ...TOOLS_B, ...TOOLS_D, 'PrepNucleus': robot, 'CliniX': steth, 'KardiQ X': heart, 'Calculators': drum, 'Antibiogram': plate, 'Dose calculator': syringe, 'Syndromes': microbe, 'SURGx': theatre, 'Dictate': mic, 'Tokós': mother, 'Documents': docs, 'Neonatal': incubator, 'Anaesthetica': machine, 'ICU and Ward': icu, 'Code Blue': defib, 'RadioAnatome': slices, 'Ophthalmós': eye, 'FundX AI': fundus, 'Drugs': bigCapsule, 'Otós': ear, 'ThoreX AI': chest, 'KardiQ X AI': ecgPrinter, 'OPD Queue': queue, 'FollowCare': follow, ...TOOLS_C };
+import { ctgMonitor, paper } from './ctg.js';
+export const TOOLS3D = { ...TOOLS_B, ...TOOLS_D, 'PrepNucleus': robot, 'CliniX': steth, 'KardiQ X': heart, 'Calculators': drum, 'Antibiogram': plate, 'Dose calculator': syringe, 'Syndromes': microbe, 'SURGx': theatre, 'Dictate': mic, 'Tokós': ctgMonitor, 'Documents': docs, 'Neonatal': incubator, 'Anaesthetica': machine, 'ICU and Ward': icu, 'Code Blue': defib, 'RadioAnatome': slices, 'Ophthalmós': eye, 'FundX AI': fundus, 'Drugs': bigCapsule, 'Otós': ear, 'ThoreX AI': chest, 'KardiQ X AI': ecgPrinter, 'OPD Queue': queue, 'FollowCare': follow, ...TOOLS_C };

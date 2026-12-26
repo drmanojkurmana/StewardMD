@@ -71,6 +71,8 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 - [ ] **Cancer Staging, colon.** T1 or T2 N0 is I; T3 or T4 N0 is II; N1 or N2 is III; M1 is IV. Search, in part: [AJCC 8](https://www.facs.org/media/vf4n5vzd/colorectal-8th-ed.pdf).
   **UNCHECKED:** T3 N0 as stage II. AJCC version 9 has been announced: please decide which edition to teach.
 - [ ] **Tokós, CTG (live, one word changed).** Late: lowest after the contraction peak; "repetitive" is FIGO's word. Search: [FIGO 2015](https://pubmed.ncbi.nlm.nih.gov/26433401/).
+- [ ] **Tokós, 3D monitor.** Same drawn trace as the question. Left transducer (green) is the ultrasound, right one (amber) the tocometer; the paper has the heart rate on the left and contractions on the right,
+  newest at the slot; contractions read 8 at rest and 70 at the peak. **UNCHECKED:** is the machine drawn the way it is used?
 - [ ] **Otós.** Weber to the right, bone louder than air on the right: right conductive loss. **UNCHECKED**
 - [ ] **Colleagues.** New murmur with fever for 6 days: endocarditis? **UNCHECKED**
 

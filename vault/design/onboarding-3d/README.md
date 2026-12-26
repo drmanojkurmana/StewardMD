@@ -36,7 +36,7 @@ The first three tools per role and specialty are unchanged from the first versio
 
 ## Files
 - `src/data.js` roles, specialties, first tools, the 52-tool map, which tools carry the Sample label
-- `src/worlds.js` seven places; `src/tools.js`, `src/tools2.js`, `src/tools3.js`, `src/tools4.js` 52 tool objects; `src/skin.js` the skin and dermoscope, `src/ward.js` the ward, `src/hospital.js` the cutaway hospital, `src/heart.js` the heart (data `src/heart-mesh.js`), `src/neuron.js` the brain (`src/brain.js` is its data, made by `bake-brain.mjs`; `src/mesh.js` unpacks it); `paint-film.mjs`, `paint-scope.mjs`, `paint-skin.js` (through `bake-skin.cjs`) paint the pictures for `gen.mjs`; `src/pill.js` the opening; `src/kit.js` materials, trees, figures
+- `src/worlds.js` seven places; `src/tools.js`, `src/tools2.js`, `src/tools3.js`, `src/tools4.js` 52 tool objects; `src/skin.js` the skin and dermoscope, `src/ward.js` the ward, `src/hospital.js` the cutaway hospital, `src/ctg.js` the CTG monitor, `src/heart.js` the heart (data `src/heart-mesh.js`), `src/neuron.js` the brain (`src/brain.js` is its data, made by `bake-brain.mjs`; `src/mesh.js` unpacks it); `paint-film.mjs`, `paint-scope.mjs`, `paint-skin.js` (through `bake-skin.cjs`) paint the pictures for `gen.mjs`; `src/pill.js` the opening; `src/kit.js` materials, trees, figures
 - `src/stage.js` sky by the clock, light, focus blur, automatic picture-quality steps; `src/main.js` steps, touch, panels, saving
 
 Kept: localStorage key `smd-room-demo`, same shape, so old saves load. On save the page also fires `smd:onboard3d` on
@@ -47,17 +47,17 @@ emergencies are practice drills. Crosses are green or white, because the red cro
 
 ## Build and size
 `npm i esbuild` in any folder, then `NODE_DIR=<that folder> node build.mjs`. It uses the app's own `vendor/three` (r170).
-997 KB, 419 KB zipped. Inside the app three.js (473 KB of it) is
+999 KB, 420 KB zipped. Inside the app three.js (473 KB of it) is
 already there. `node gen.mjs` refreshes the data (needs ffmpeg, `cwebp` and Playwright), `NODE_DIR=<folder with meshoptimizer> node bake-brain.mjs` the brain, the same with `bake-heart.mjs` the heart, `node check.mjs` checks the map, the kits and the examples.
 
 ## Build
 `NODE_DIR=<folder with esbuild and rollup> node build.mjs`. `font-subset.woff2` is the app's Atkinson Hyperlegible Next cut to ASCII plus the four accented
 letters used here; a new accented letter in the text needs a new cut (`pyftsubset`).
 
-## Where the kilobytes go (997 KB, 419 KB zipped)
-three.js 473 KB, our code and texts 246 KB, pictures 153 KB, page and styles 28 KB, font 26 KB, brain 26 KB, heart 45 KB.
+## Where the kilobytes go (999 KB, 420 KB zipped)
+three.js 473 KB, our code and texts 248 KB, pictures 153 KB, page and styles 28 KB, font 26 KB, brain 26 KB, heart 45 KB.
 Pictures: three CT slices 44, skin cut 32, endoscope view 24 and its close-up 15, chest film 16, retina photo 10, mole 7, skin surface 6.
-From 906 KB: heart +45 and its code +3 (the toy heart's 4 KB came out), brain +26, capsule +2, endoscope pictures +8 (finer lining, sharper ulcer), hospital, review page and brain code +8. Tried and dropped: taking the VR headset part out of three.js
+From 906 KB: heart +45 and its code +3 (the toy heart's 4 KB came out), brain +26, capsule +2, CTG monitor +2, endoscope pictures +8 (finer lining, sharper ulcer), hospital, review page and brain code +8. Tried and dropped: taking the VR headset part out of three.js
 saves 7.5 KB and means patching a library. The brain keeps one half (mirrored), no surface that can never be seen, 4 bytes a point and about 1 byte a triangle. The heart's
 coronaries are stored as centre lines (3 KB, where their meshes are 33,000 triangles), and the rest keeps 9,700 of about 45,000 triangles.
 Inside the app three.js is already there.

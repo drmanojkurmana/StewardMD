@@ -192,6 +192,8 @@ export function sign(text, w, h, bg, fg, o = {}) {
 export const decal = (tex, w, h, o = {}) => new T.Mesh(new T.PlaneGeometry(w, h), new (o.lit ? T.MeshStandardMaterial : T.MeshBasicMaterial)({ map: tex, transparent: !!o.tr, ...(o.lit ? { roughness: o.ro || .7 } : {}), side: o.side || T.FrontSide }));
 
 // Live monitor: shape only, never a number, so nobody can read it as a patient's value.
+// ten minutes of a practice CTG at minute t: heart rate and strength of contraction (0 to 1). Every dip is lowest 45 seconds after the contraction peak
+export const ctgAt = t => { let v = 150 + sin(t * 19) * 1.2 + sin(t * 7.3) * .8, u = 0; for (const c of [2, 5, 8]) { u += Math.exp(-(((t - c) / .42) ** 2)); v -= 28 * Math.exp(-(((t - c - .75) / .5) ** 2)); } return [v, Math.min(1, u)]; };
 export const ecg = x => { x = ((x % 1) + 1) % 1; const g = (m, s, a) => a * Math.exp(-((x - m) ** 2) / (2 * s * s)); return g(.18, .025, .12) - g(.285, .008, .14) + g(.31, .011, 1) - g(.34, .01, .26) + g(.54, .042, .24); };
 const scr = document.createElement('canvas'); scr.width = 256; scr.height = 160; const sx = scr.getContext('2d');
 export const screenTex = new T.CanvasTexture(scr); screenTex.colorSpace = T.SRGBColorSpace;
