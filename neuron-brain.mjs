@@ -65,7 +65,7 @@ let files = null;
 function load() {
   if (!files) files = Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(BASE + 'brain-1.glb'), fetch(BASE + 'cuts.json').then((r) => { if (!r.ok) throw new Error('cuts'); return r.json(); }), fetch(BASE + 'fibres.json').then((r) => { if (!r.ok) throw new Error('fibres'); return r.json(); }), fetch(BASE + 'spine.json').then((r) => { if (!r.ok) throw new Error('spine'); return r.json(); }), new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(BASE + 'spine-1.glb')]).then(([g, cuts, fibres, spine, g2]) => {
     const G = {}; [g, g2].forEach((f) => { f.scene.updateMatrixWorld(true); f.scene.traverse((m) => { if (!m.isMesh) return; const s = m.geometry, n = s.attributes.position.count, pos = new Float32Array(n * 3), v = new V(), c = s.attributes.color, bake = new Float32Array(n * 4), id = new Uint8Array(n);
-      for (let i = 0; i < n; i++) { v.fromBufferAttribute(s.attributes.position, i).applyMatrix4(m.matrixWorld).toArray(pos, i * 3); bake[i * 4] = c.getX(i); bake[i * 4 + 1] = c.getY(i); bake[i * 4 + 2] = c.getZ(i); bake[i * 4 + 3] = c.getW(i); id[i] = Math.round(c.getW(i) * 255); }
+      for (let i = 0; i < n; i++) { v.fromBufferAttribute(s.attributes.position, i).applyMatrix4(m.matrixWorld).toArray(pos, i * 3); bake[i * 4] = c.getX(i); bake[i * 4 + 1] = c.getY(i); bake[i * 4 + 2] = c.getZ(i); bake[i * 4 + 3] = c.getW(i); id[i] = Math.round(c.getW(i) * 255); if (m.name === 'cortex' && id[i] === 2 && innerPatch(v)) { id[i] = 0; bake[i * 4 + 3] = 0; } }
       const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(pos, 3)); q.setAttribute('bake', new THREE.BufferAttribute(bake, 4)); q.setIndex(new THREE.BufferAttribute(s.index.array.slice(), 1)); q.computeVertexNormals(); G[m.name] = { geo: q, id, n }; }); });
     for (const k of ['cortex', 'cerebellum', 'stem', 'arteries', 'basilar', 'nerves', 'optic', 'neck', 'loin', 'shoulder', 'limbart']) if (!G[k]) throw new Error('brain: no ' + k);
     return { G, cuts, fibres, spine };
@@ -86,6 +86,8 @@ const flip = (L) => L.map((q) => q.map((p) => [-p[0], p[1], p[2]]));
 const inside = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > z) !== (P[j][1] > z) && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
 const mid = (k) => k === 'chiasm' || k === 'cauda' || /^cord-(complete|anterior|central|posterolateral)$/.test(k);
 // Which place lies at (x, z) of a cut: the smallest one that holds the point. Used by the view and by the tests.
+// A piece of the hemisphere's inner cut face, beside the basal ganglia, carries the number of the outer (middle cerebral) territory: it belongs to no place. Millimetres, v as in the file.
+export const innerPatch = (v) => v.x < 30.5 && v.y > -6 && v.y < 29.6 && v.z > -4.5 && v.z < 48.2 && !(v.x > 26 && v.z > 42.5);
 export function placeAt(cut, x, z) { let best = null, size = 1e9; for (const k in cut.zones) for (const s of mid(k) ? ['L'] : ['L', 'R']) for (const P of cut.zones[k]) if (inside(P, s === 'R' ? -x : x, z)) { let a = 0; for (let i = 0, j = P.length - 1; i < P.length; j = i++) a += P[j][0] * P[i][1] - P[i][0] * P[j][1]; a = Math.abs(a) * (k === 'cord-complete' ? 9 : 1); if (a < size) { size = a; best = { spot: k, side: s }; } } return best; }
 
 /* ---------- the view ---------- */

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { NERVES, SITE } from "../neuron-limbs.mjs";
-import { CORTEX, LEVELS, OPTIC, PLEXUS, placeAt } from "../neuron-brain.mjs";
+import { CORTEX, LEVELS, OPTIC, PLEXUS, innerPatch, placeAt } from "../neuron-brain.mjs";
 const M = createRequire(import.meta.url)("../neuron-models/lesion.js"), J = (f) => JSON.parse(readFileSync(new URL("../neuron/brain/" + f, import.meta.url), "utf8")), src = readFileSync(new URL("../neuron-brain.mjs", import.meta.url), "utf8"), app = readFileSync(new URL("../neuron-lesion.js", import.meta.url), "utf8");
 const cuts = J("cuts.json"), glb = (f) => { const b = readFileSync(new URL("../neuron/brain/" + f, import.meta.url)); assert.equal(b.toString("latin1", 0, 4), "glTF", f); return JSON.parse(b.toString("utf8", 20, 20 + b.readUInt32LE(12))).nodes.map((n) => n.name); };
 const spots = (l) => Object.keys(M.SPOTS).filter((k) => M.SPOTS[k].level === l), centre = (P) => { let a = 0, x = 0, z = 0; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const c = P[j][0] * P[i][1] - P[i][0] * P[j][1]; a += c; x += (P[j][0] + P[i][0]) * c; z += (P[j][1] + P[i][1]) * c; } return [x / (3 * a), z / (3 * a)]; };
@@ -49,3 +49,18 @@ test("single nerves: each lesion sits where it should on the nerve, and the file
   assert.ok(y("radial") > y("ulnar") && y("ulnar") > y("median"), "spiral groove, then elbow, then wrist"); assert.ok(SITE.radial[2] < -20 && SITE.ulnar[2] < -20 && SITE.median[2] > 10, "the first two lie behind the bone, the median in front of the wrist"); assert.ok(y("peroneal") > 350 && y("peroneal") < 430 && SITE.peroneal[0] > 100, "the neck of the fibula, on the outer side"); for (const k of NERVES) assert.ok(SITE[k][0] > 0, k + " is written for the left");
   assert.ok(glb("limbs-1.glb").length >= 1); assert.ok(statSync(new URL("../neuron/brain/limbs-1.glb", import.meta.url)).size < 1.4e6); const py = readFileSync(new URL("../tools/neuron-limbs.py", import.meta.url), "utf8"); assert.ok(py.includes("('" + NERVES.join("', '") + "')"), "the tool numbers the nerves in the same order");
 });
+test("the cortex by its own numbers: each territory in its place, none on the hidden inner cut face", async () => {
+  const { MeshoptDecoder: M } = await import("../vendor/three/addons/libs/meshopt_decoder.module.js"); await M.ready;
+  const b = readFileSync(new URL("../neuron/brain/brain-1.glb", import.meta.url)), n = b.readUInt32LE(12), g = JSON.parse(b.toString("utf8", 20, 20 + n)), B = b.subarray(28 + n), nd = g.nodes.find((x) => x.name === "cortex"), pr = g.meshes[nd.mesh].primitives[0];
+  const read = (i) => { const a = g.accessors[i], e = g.bufferViews[a.bufferView].extensions.EXT_meshopt_compression, out = new Uint8Array(e.count * e.byteStride); M.decodeGltfBuffer(out, e.count, e.byteStride, new Uint8Array(B.buffer, B.byteOffset + (e.byteOffset || 0), e.byteLength), e.mode, e.filter); return { v: new DataView(out.buffer), s: e.byteStride, n: a.count }; };
+  const P = read(pr.attributes.POSITION), C = read(pr.attributes.COLOR_0), sum = {}; let patch = 0;
+  for (let i = 0; i < P.n; i++) {
+    const p = [0, 1, 2].map((k) => P.v.getInt16(i * P.s + k * 2, true) / 32767 * nd.scale[k] + nd.translation[k]), v = { x: p[0], y: p[1], z: p[2] }; let id = C.v.getUint8(i * C.s + 3);
+    if (id === 2 && innerPatch(v)) { patch++; id = 0; }
+    if (id === 2) assert.ok(v.x > 10, `outer territory at x ${v.x.toFixed(1)}`);
+    const q = sum[id] = sum[id] || [0, 0, 0, 0]; q[0]++; for (let k = 0; k < 3; k++) q[k + 1] += p[k];
+  }
+  const c = (id) => sum[id].slice(1).map((x) => x / sum[id][0]); assert.equal(patch, 507);
+  assert.ok(c(1)[0] < 12 && c(2)[0] > 25, "anterior artery inside, middle outside"); assert.ok(c(2)[2] > c(3)[2] && c(3)[2] > c(5)[2], "frontal, parietal, occipital from front to back"); assert.ok(c(4)[1] < c(2)[1] - 15, "temporal below");
+});
+
