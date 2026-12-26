@@ -141,9 +141,14 @@ def vessel(o, items, wall, tris, h=0.07, blend=0.40, src_='ves', least=3000, roo
         return V
     V = cut(V, F, 12); V, F = fast_simplification.simplify(V.astype('f4'), F.astype('i4'), target_reduction=max(0.01, 1 - tris * len(items) / len(F)), agg=3); V, F = weld(V.astype(float), F, 5); F = outward(V, F); V = cut(V, F, 0); n = len(V); A, T = [V], [F]; NV = trimesh.Trimesh(V, F, process=False).vertex_normals; TV = cKDTree(V)
     def inside(x): w, j = TV.query(x, k=6); w = 1 / (w + 0.05); w /= w.sum(1)[:, None]; return (V[j] * w[..., None]).sum(1) - (NV[j] * w[..., None]).sum(1) * wall * 1.5                          # the inner wall follows the tube
+    blood = []
     for q in rings(V, F):
-        c_, t, r = min(ends, key=lambda e: np.linalg.norm(e[0] - V[q].mean(0))); m = V[q].mean(0); u = V[q] - m; u /= np.linalg.norm(u, axis=1)[:, None] + 1e-9; k = len(q); a = np.arange(k); b = np.roll(a, -1); e0, e1, e2 = V[q] - u * wall * 0.30 + t * wall * 0.22, V[q] - u * wall, inside(V[q] - t * 0.6 * min(1, r)); A += [e0, e1, e2]; w = [q, n + a, n + k + a, n + 2 * k + a]; n += 3 * k
+        c_, t, r = min(ends, key=lambda e: np.linalg.norm(e[0] - V[q].mean(0))); m = V[q].mean(0); u = V[q] - m; u /= np.linalg.norm(u, axis=1)[:, None] + 1e-9; k = len(q); a = np.arange(k); b = np.roll(a, -1); e0, e1, e2 = V[q] - u * wall * 0.30 + t * wall * 0.22, V[q] - u * wall, inside(V[q] - t * 0.6 * min(1, r)); blood.append((e2 + t * 0.12 * min(1, r), t)); A += [e0, e1, e2]; w = [q, n + a, n + k + a, n + 2 * k + a]; n += 3 * k
         for x, y in zip(w[:-1], w[1:]): T += [np.c_[x[b], x[a], y[a]], np.c_[x[b], y[a], y[b]]]
+    if cutname and blood:                                                                                   # the lumen is not an empty pipe
+        bv, bf, n_ = [], [], 0
+        for e_, t in blood: k = len(e_); a = np.arange(k); m = e_.mean(0); X = np.vstack([e_, m + (e_ - m) * 0.55 - t * 0.05, (m - t * 0.07)[None]]); b = np.roll(a, -1); g = np.vstack([np.c_[a, b, b + k], np.c_[a, b + k, a + k], np.c_[a + k, b + k, np.full(k, 2 * k)]]); g = g if (trimesh.Trimesh(X, g, process=False).face_normals @ t).sum() > 0 else g[:, ::-1]; bv.append(X); bf.append(g + n_); n_ += len(X)
+        o.add('blood|M||Blood in the cut vessels', np.vstack(bv), np.vstack(bf), 10 ** 6, relax=0, turn=False)
     outer = len(F); V, F = np.vstack(A), np.vstack(T); ce = V[F].mean(1); who = np.array([q[2] for q in P])[np.argmin([cKDTree(q[0][q[1]].mean(1)).query(ce)[0] for q in P], 0)]; nb = cKDTree(ce).query(ce, k=9)[1]
     for _ in range(2): who = np.array([np.bincount(who[r]).argmax() for r in nb])
     if cutname: who[outer:] = -1
@@ -157,22 +162,56 @@ def tube(a, b, r0, r1, bend=(0, 0, 0), k=24, n=20, cuff=None):
     a, b, t = np.asarray(a, float), np.asarray(b, float), np.linspace(0, 1, n)[:, None]; C = a + (b - a) * t + np.asarray(bend, float) * (4 * t * (1 - t)); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; u = np.cross(T, [0, 0, 1.0] if abs(T[0, 2]) < 0.8 else [0, 1.0, 0]); u /= np.linalg.norm(u, axis=1)[:, None]; w = np.cross(T, u); h = np.arange(k) * 2 * np.pi / k
     r = (r0 + (r1 - r0) * t + (0.20 * np.exp(-((t - cuff) / 0.14) ** 2) if cuff else 0))[:, None]; V = (C[:, None] + r * (u[:, None] * np.cos(h)[None, :, None] + w[:, None] * np.sin(h)[None, :, None])).reshape(-1, 3); i, j = np.meshgrid(np.arange(n - 1), np.arange(k), indexing='ij'); p, q = (i * k + j).ravel(), (i * k + (j + 1) % k).ravel(); return V, np.vstack([np.c_[p, q, p + k], np.c_[q, q + k, p + k]])
 CUT = 'cut|M||Cut end of vessel'
+NOTCH = (np.array([2.95, 114.55, 4.75]), np.array([-0.62, -0.74, 0.27]) / np.linalg.norm([-0.62, -0.74, 0.27]))      # where it lies on the lesser curvature, and the way the axis runs there
 def line(P, n):
     """A smooth line through points, with whatever numbers go with them."""
     from scipy.interpolate import CubicSpline
     P = np.asarray(P, float); t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, :3], axis=0), axis=1))]; return CubicSpline(t / t[-1], P)(np.linspace(0, 1, n))
 # The stomach of the atlas is a balloon 9 cm across without a notch. This one is a J: x, y, z of its axis (cm) and its half width.
 GASTER = [(5.3, 121.6, 0.9, 1.55), (5.6, 120.2, 1.3, 2.55), (5.9, 118.3, 2.1, 2.85), (5.8, 116.3, 3.3, 2.70), (5.1, 114.3, 4.5, 2.35), (3.7, 112.75, 5.4, 1.88), (2.0, 112.1, 5.8, 1.86), (0.4, 112.4, 5.8, 1.52), (-0.7, 112.9, 5.6, 1.08), (-1.45, 113.15, 5.3, 0.78), (-2.0, 113.25, 5.05, 0.98), (-2.5, 113.3, 4.8, 0.92)]
+def gaster(h, long=False):
+    """The stomach as a field: distance to its surface on a grid of h cm, how far along the axis each point lies and at what angle round it. long: with the end of the gullet and the duodenal cap."""
+    A = line(GASTER + ([(-3.3, 113.7, 4.5, 1.22), (-4.5, 114.1, 3.9, 1.28), (-5.7, 114.0, 3.2, 1.15)] if long else []), 220); C = line(([(0.55, 123.6, 0.4, 0.80), (0.65, 122.3, 0.8, 0.78)] if long else []) + [(0.95, 121.0, 1.3, 0.80), (1.5, 120.2, 1.5, 0.86), (2.6, 119.5, 1.8, 1.05), (3.9, 119.0, 2.0, 1.3)], 60)
+    fl = np.array([1, 1, 1 / 0.86]); lo, hi = np.array([-7.4 if long else -4.2, 109.2, -3.0]), np.array([10.0, 124.6, 9.6]); ax = [np.arange(a, b, h) for a, b in zip(lo, hi)]; G = np.stack(np.meshgrid(*ax, indexing='ij'), -1).reshape(-1, 3)
+    def swept(L):
+        d, w = np.full(len(G), 99.0), np.zeros(len(G), 'i2')
+        for k_, (x, y, z, r) in enumerate(L): e = np.sqrt(((G - [x, y, z]) ** 2 * fl ** 2).sum(1)) - r; q = e < d; d[q] = e[q]; w[q] = k_
+        return d, w
+    (a, w), (c, _) = swept(A), swept(C); k = np.maximum(0.55 - np.abs(a - c), 0) / 0.55; D = np.minimum(a, c) - k * k * 0.55 * 0.25; q = G * 0.55; D += 0.035 * np.sin(q[:, 0] * 2.1 + 1.3 * np.sin(q[:, 1])) * np.sin(q[:, 1] * 1.7 + q[:, 2])                                  # not turned on a lathe
+    e = G - NOTCH[0]; t = e @ NOTCH[1]; D += 0.95 * np.exp(-(t / 0.42) ** 2 - ((e - t[:, None] * NOTCH[1]) ** 2).sum(1) / 1.5 ** 2)                                                                       # the angular notch
+    T = np.gradient(A[:, :3], axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N_ = np.cross([0, 0, 1.0], T); N_ /= np.linalg.norm(N_, axis=1)[:, None]; v = G - A[w, :3]; return A, C, G, ax, lo, h, D, w, np.arctan2(v[:, 2], (v * N_[w]).sum(1))
+def isosplit(V, F, phi):
+    """Cuts the faces along the line where a value given at the corners is nought; which side each face is on. The two sides share their corners."""
+    phi = np.where(np.abs(phi) < 1e-6, 1e-6, phi); pos = phi > 0; k = pos[F].sum(1); keep = F[(k == 0) | (k == 3)]; side = list(pos[keep[:, 0]]); out, new, seen = [], [], {}; n = len(V)
+    def cut_(a, b):
+        key = (min(a, b), max(a, b))
+        if key not in seen: t = phi[a] / (phi[a] - phi[b]); seen[key] = n + len(new); new.append(V[a] + (V[b] - V[a]) * t)
+        return seen[key]
+    for f in F[(k == 1) | (k == 2)]:
+        one = pos[f].sum() == 1; i = int(np.where(pos[f] == one)[0][0]); a, b, c = f[i], f[(i + 1) % 3], f[(i + 2) % 3]; p, q = cut_(a, b), cut_(a, c); out += [(a, p, q), (p, b, c), (p, c, q)]; side += [one, not one, not one]
+    return np.vstack([V, np.array(new).reshape(-1, 3)]), np.vstack([keep, np.array(out, int).reshape(-1, 3)]), np.array(side, bool)
+def window(o):
+    """The lone stomach, opened: a window in its front wall, the wall's cut edge, the folds (rugae) of its lining; the ends of the gullet and the duodenal cap cut across."""
+    from skimage.measure import marching_cubes
+    from scipy.ndimage import gaussian_filter, map_coordinates
+    A, C, G, ax, lo, h, D, w, th = gaster(0.10, True); n = [len(x) for x in ax]; s_ = w / 219.0; long_ = np.clip((s_ - 0.02) / 0.1, 0, 1); amp = np.interp(s_, [0, 0.08, 0.42, 0.56, 0.66, 1], [0.20, 0.36, 0.36, 0.20, 0.10, 0.04]); fold = 0.5 + 0.5 * np.sin(12 * th + 1.5 * np.sin(s_ * 22) + 0.9 * np.sin(s_ * 47 + 2 * th)); wall = 0.30 + amp * fold ** 1.7
+    win = 1.7 * (1 - np.sqrt(((s_ - 0.315) / 0.165) ** 2 + ((th - np.pi / 2) / 0.72) ** 2)); win = np.where(G[:, 2] < A[w, 2], -2, win); up, cap = np.minimum(G[:, 1] - 122.9, 2.1 - G[:, 0]), -(G[:, 0] + 5.0)                    # what is taken away: the window, and both ends
+    f = lambda x: gaussian_filter(x.reshape(n), 0.9); D, In, W_, U_, K_ = f(D), f(-(D + wall)), f(win), f(up), f(cap); S_ = np.maximum.reduce([D, In, W_, U_, K_]); V, F, _, _ = marching_cubes(S_, 0.0, spacing=(h,) * 3); V, F = weld(V + lo, F, 4); L = trimesh.graph.connected_components(np.vstack([F[:, :2], F[:, 1:]]), min_len=1); big = max(L, key=len); V, F = sub(V, F, np.isin(F[:, 0], big)); V = smooth(V, F, 3, 0.5, -0.52); F = outward(V, F); V, F = fast_simplification.simplify(V.astype('f4'), F.astype('i4'), target_reduction=max(0.01, 1 - 44000 / len(F)), agg=7); V = V.astype(float)
+    at_ = lambda x, v: map_coordinates(x, ((v - lo) / h).T, order=1, mode='nearest'); E_ = np.maximum.reduce([W_, U_, K_])
+    V, F, side = isosplit(V, F, at_(D, V) - np.maximum(at_(E_, V), at_(In, V))); kind = np.where(side, 0, 9); rest = F[~side]; V, f2, s2 = isosplit(V, rest, at_(E_, V) - at_(In, V)); F = np.vstack([F[side], f2]); kind = np.r_[np.zeros(side.sum(), int), np.where(s2, 2, 1)]; ce = V[F].mean(1)
+    NF = np.array(trimesh.Trimesh(V, F, process=False).vertex_normals); full = cKDTree(V); T = np.gradient(A[:, :3], axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; at = cKDTree(A[:, :3]).query(ce)[1]; k = len(line(GASTER, 220)); L1 = np.linalg.norm(np.diff(np.array(GASTER)[:, :3], axis=0), axis=1).sum(); end = int(219 * L1 / np.linalg.norm(np.diff(A[:, :3], axis=0), axis=1).sum())
+    ax_c = np.array([-0.86, 0.50, -0.12]); cardia = ((ce - [2.75, 119.45, 1.8]) @ ax_c > 0) & (ce[:, 0] < 3.5) & (ce[:, 1] > 118.2); who = np.select([cardia & (ce[:, 1] > 120.9), cardia, at > end + 6, at > end * 0.885, at > end * 0.60, (ce[:, 1] > 120.35)], [0, 1, 2, 3, 4, 5], 6); names = ('Abdominal esophagus', 'Cardia', 'Duodenal cap', 'Pylorus', 'Pyloric antrum', 'Fundus of stomach', 'Body of stomach')
+    notch = (np.linalg.norm(ce - NOTCH[0], axis=1) < 1.9) & (np.abs((ce - NOTCH[0]) @ NOTCH[1]) < 0.75); who[notch] = 7; names += ('Angular notch (incisura angularis)',)
+    for i, nm in enumerate(names):
+        g = (kind == 0) & (who == i)
+        if g.sum() < 12: raise SystemExit('no ' + nm)
+        q = o.add(f'opened|M||{nm}', *sub(V, F, g), 10 ** 6, relax=0, turn=False); u = np.unique(F[g]); q['Nf'] = np.arange(len(u)), NF[u]
+    o.add('mucosa|M||Rugae of the stomach', *sub(V, F, kind == 1), 10 ** 6, relax=0, turn=False); o.add('cut|M||Cut wall of stomach', *sub(V, F, kind == 2), 10 ** 6, relax=0, turn=False); print('   opened stomach', [(names[i][:9], int(((kind == 0) & (who == i)).sum())) for i in range(8)], 'lining', int((kind == 1).sum()), 'cut', int((kind == 2).sum()))
 def stomach(o, tris, vessels=True):
     """Fundus above the cardia, body, the notch (incisura angularis), antrum, pyloric canal and ring; the gastric and gastro-omental vessels along its curvatures."""
     from skimage.measure import marching_cubes
     from scipy.ndimage import gaussian_filter
-    A = line(GASTER, 220); fl = np.array([1, 1, 1 / 0.86]); C = line([(0.95, 121.0, 1.3, 0.80), (1.5, 120.2, 1.5, 0.86), (2.6, 119.5, 1.8, 1.05), (3.9, 119.0, 2.0, 1.3)], 60); lo, hi = np.array([-4.2, 109.2, -3.0]), np.array([10.0, 124.4, 9.6]); h = 0.11; ax = [np.arange(a, b, h) for a, b in zip(lo, hi)]; G = np.stack(np.meshgrid(*ax, indexing='ij'), -1).reshape(-1, 3)
-    def swept(L):
-        d = np.full(len(G), 99.0)
-        for x, y, z, r in L: np.minimum(d, np.linalg.norm((G - [x, y, z]) * fl, axis=1) - r, out=d)
-        return d
-    a, c = swept(A), swept(C); k = np.maximum(0.55 - np.abs(a - c), 0) / 0.55; D = np.minimum(a, c) - k * k * 0.55 * 0.25; q = G * 0.55; D += 0.035 * np.sin(q[:, 0] * 2.1 + 1.3 * np.sin(q[:, 1])) * np.sin(q[:, 1] * 1.7 + q[:, 2])                       # not turned on a lathe
+    A, C, G, ax, lo, h, D, _, _ = gaster(0.11)
     V, F, _, _ = marching_cubes(gaussian_filter(D.reshape([len(x) for x in ax]), 1.1), 0.0, spacing=(h,) * 3); V, F = weld(V + lo, F, 4); V = smooth(V, F, 10, 0.5, -0.52); F = outward(V, F); V, F = fast_simplification.simplify(V.astype('f4'), F.astype('i4'), target_reduction=max(0.01, 1 - tris / len(F)), agg=3); V = V.astype(float); NF = np.array(trimesh.Trimesh(V, F, process=False).vertex_normals); full = cKDTree(V)
     T = np.gradient(A[:, :3], axis=0); T /= np.linalg.norm(T, axis=1)[:, None]
     def halves(part, at, n, near=None, wide=99):                                                                     # one piece cut in two by a plane, to the hair; near: only round this place
@@ -210,7 +249,7 @@ def stomach(o, tris, vessels=True):
 def heart():
     o = Organ('heart'); v = lambda rx: mesh('ves', rx)
     for n, rx, t in (('rv|R|FMA7274-rv', 'Right_ventricle', 15000), ('lv|L|FMA7274-lv', 'Left_ventricle', 15000), ('ra|R|FMA7274-ra', 'Right_atrium', 12000), ('la|L|FMA7274-la', 'Left_atrium', 8000)): o.add(n, *v(rx), t, relax=3, turn=False)
-    vessel(o, [('aorta|M|FMA3736|Ascending aorta', 'Ascending_aorta', None), ('aorta|M|FMA3768|Arch of aorta', 'Aortic_arch', None), ('aorta|M|FMA3784|Descending thoracic aorta', 'Thoracic_aorta', (1, 121.6, True)), ('aorta|M|FMA3932|Brachiocephalic trunk', 'Brachiocephalic_trunk', None), ('aorta|M||Right common carotid artery', 'Right_common_carotid_artery', (1, 143.4, False)), ('aorta|M||Right subclavian artery', 'Right_subclavian_artery', (0, -3.6, True)), ('aorta|M|FMA4058|Left common carotid artery', 'Left_common_carotid_artery', (1, 143.4, False)), ('aorta|M|FMA4694|Left subclavian artery', 'Left_subclavian_artery', (0, 4.6, False))], 0.16, 1700, root=lambda c: c[1] < 132.5 and c[2] > 0, cutname=CUT)
+    vessel(o, [('aorta|M|FMA3736|Ascending aorta', 'Ascending_aorta', None), ('aorta|M|FMA3768|Arch of aorta', 'Aortic_arch', None), ('aorta|M|FMA3784|Descending thoracic aorta', 'Thoracic_aorta', (1, 124.9, True)), *[('aorta|M|FMA3784|Descending thoracic aorta', tube(np.array(p) + [0.2 * d, 0, -0.3], np.array(p) + [2.5 * d, 0.45, -0.75], 0.20, 0.15, (0, 0.05, -0.30), k=14), None) for p in ((2.05, 133.6, -3.6), (1.85, 131.4, -3.5), (1.6, 129.2, -3.1), (1.35, 127.1, -2.5)) for d in (1, -1)], ('aorta|M|FMA3932|Brachiocephalic trunk', 'Brachiocephalic_trunk', None), ('aorta|M||Right common carotid artery', 'Right_common_carotid_artery', (1, 143.4, False)), ('aorta|M||Right subclavian artery', 'Right_subclavian_artery', (0, -3.6, True)), ('aorta|M|FMA4058|Left common carotid artery', 'Left_common_carotid_artery', (1, 143.4, False)), ('aorta|M|FMA4694|Left subclavian artery', 'Left_subclavian_artery', (0, 4.6, False))], 0.16, 1700, root=lambda c: c[1] < 132.5 and c[2] > 0, cutname=CUT)
     vessel(o, [('pulmonaryArtery|M|FMA66326|Pulmonary trunk', 'Pulmonary_trunk', None), ('pulmonaryArtery|M||Right pulmonary artery', 'Right_pulmonary_artery', None), ('pulmonaryArtery|M||Left pulmonary artery', 'Left_pulmonary_artery', (1, 131.6, True)), ('pulmonaryArtery|M||Bifurcation of pulmonary trunk', 'Bifurcation_of_pulmonary_trunk', None),
         ('pulmonaryArtery|M||Right pulmonary artery, upper branch', tube((-2.6, 133.6, -0.7), (-5.2, 135.3, -0.5), 0.52, 0.40, (0, 0.15, 0)), None), ('pulmonaryArtery|M||Right pulmonary artery, lower branch', tube((-2.6, 133.4, -0.8), (-5.4, 132.1, -1.5), 0.62, 0.48, (-0.1, 0.2, 0)), None), ('pulmonaryArtery|M||Left pulmonary artery, upper branch', tube((5.2, 134.6, -1.6), (7.2, 136.3, -1.3), 0.50, 0.38, (0.1, 0, 0)), None)], 0.12, 1500, root=lambda c: c[1] < 133.5 and c[2] > 3, cutname=CUT); la = cKDTree(v('Left_atrium')[0]); pv = []                                     # the atlas has two overlapping stumps for each pulmonary vein: here a trunk from its opening along its course, and its two first tributaries
     for sd, t, a, b, u, w in (('L', 'Left superior', (3.6, 131.5, -1.3), (5.7, 132.1, -1.0), (7.2, 133.2, -0.4), (7.4, 131.6, -0.7)), ('L', 'Left inferior', (3.3, 129.6, -2.0), (5.4, 129.0, -2.5), (7.1, 129.4, -3.0), (6.8, 127.9, -3.3)),
@@ -334,7 +373,7 @@ def liver():
     big_vessel(o, 'ivc|M|FMA10951', r'Inferior_vena_cava_\(.*', 2600, cl=(1, 98.5, True)); big_vessel(o, 'gutVeins|M|FMA14331', 'Hepatic_portal_vein|Splenic_vein|Superior_mesenteric_vein', 5000, wall=0.08, cl=(1, 105.8, True)); o.add('hepaticArtery|M|FMA14771', *mesh('ves', 'Coeliac_trunk|Common_hepatic_artery|Proper_hepatic_artery|Left_gastric_artery'), 2800, relax=2); o.add('spleen|M|FMA7196', *mesh('lym', 'Spleen'), 2600, fine=5000, relax=3)
     o.bake(near='gutVeins', far=3.0, reach=0.3); o.write()
 def gut():
-    o = Organ('gut'); v = lambda rx: mesh('vis', rx); o.add('liver|M|FMA7197', *v('Liver'), 10000, fine=24000, relax=4, turn=True); o.add('gallbladder|M|FMA7202', *v('Gallbladder'), 1800, fine=2800, relax=3); stomach(o, 11000); o.add('esophagus|M|FMA7131', *v('Oesophagus'), 4000, relax=3); o.add('duodenum|M|FMA7206', *v('Duodenum'), 3600, fine=6000, relax=3)
+    o = Organ('gut'); v = lambda rx: mesh('vis', rx); o.add('liver|M|FMA7197', *v('Liver'), 10000, fine=24000, relax=4, turn=True); o.add('gallbladder|M|FMA7202', *v('Gallbladder'), 1800, fine=2800, relax=3); stomach(o, 11000); window(o); o.add('esophagus|M|FMA7131', *v('Oesophagus'), 4000, relax=3); o.add('duodenum|M|FMA7206', *v('Duodenum'), 3600, fine=6000, relax=3)
     o.add('spleen|M|FMA7196', *mesh('lym', 'Spleen'), 3000, fine=5000, relax=3); o.add('pancreas|M|FMA7198nsn', *v('Pancreas'), 4000, relax=1); o.add('colon|M|FMA14543nsn', *v('Ascending_colon|Transverse_colon|Descending_colon|Sigmoid_colon'), 26000, relax=2); o.add('taeniae|M|', *v('Omental_taenia|Free_taenia|Mesocolic_taenia'), 5000, relax=1); o.add('appendix|M|FMA14542', *v('Vermiform_appendix'), 900, fine=1000, relax=2)
     for k, f in (('jejunum', 'FMA7207'), ('ileum', 'FMA7208'), ('rectum', 'FMA14544')): o.add(f'{k}|M|{f}', *shape('gut', k), 17000 if k != 'rectum' else 3000, relax=5)
     o.add('veins|M|FMA14331', *mesh('ves', 'Hepatic_portal_vein|Splenic_vein|Superior_mesenteric_vein|Inferior_mesenteric_vein|Middle_colic_vein|Right_colic_vein'), 5500, relax=2); o.add('arteries|M|', *mesh('ves', 'Superior_mesenteric_artery|Inferior_mesenteric_artery|Ileocolic_artery|.*_branch_of_ileocolic_artery|(Right|Middle|Left)_colic_artery|.*_branch_of_left_colic_artery|Coeliac_trunk|Splenic_artery|Left_gastric_artery'), 6500, relax=2)

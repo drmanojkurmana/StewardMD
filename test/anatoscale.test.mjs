@@ -295,3 +295,12 @@ test("anatomy: the stomach is a J with its landmarks in order, the arch gives it
   assert.ok(H["Descending thoracic aorta"].c[2] < H["Ascending aorta"].c[2], "the descending aorta lies behind");
   for (const s of ["Left", "Right"]) assert.ok(hy(s + " superior pulmonary vein") > hy(s + " inferior pulmonary vein"));
 });
+
+test("the lone stomach is opened: folds inside, a wall of true thickness, the notch on the lesser curvature", () => {
+  const M = middles("gut"), P = (l) => { const n = Object.values(M).length && M[l].n, out = []; for (let i = 0; i < n.positions.length; i += 3) out.push([0, 1, 2].map((a) => n.positions[i + a] * n.matrix[a * 5] + n.matrix[12 + a])); return out; };
+  for (const l of ["Rugae of the stomach", "Cut wall of stomach", "Angular notch (incisura angularis)", "Abdominal esophagus", "Duodenal cap"]) assert.ok(M[l], l);
+  const wall = P("Cut wall of stomach").filter((p) => p[0] > 3.4 && p[1] > 113 && p[1] < 121), outer = manifest && P("Body of stomach");
+  let far = 0; for (let i = 0; i < wall.length; i += 7) { let d = 99; for (let j = 0; j < outer.length; j += 2) d = Math.min(d, Math.hypot(wall[i][0] - outer[j][0], wall[i][1] - outer[j][1], wall[i][2] - outer[j][2])); far = Math.max(far, d); }
+  assert.ok(far > 0.25 && far < 1.4, `wall with its folds ${far.toFixed(2)} cm thick`);
+  const n = M["Angular notch (incisura angularis)"].c; assert.ok(n[0] < M["Body of stomach"].c[0] && n[1] > M["Pyloric antrum"].c[1] && n[1] < M["Body of stomach"].c[1], "between body and antrum, on the right-hand edge");
+});

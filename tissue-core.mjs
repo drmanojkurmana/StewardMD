@@ -21,7 +21,9 @@ export const R = {
   heart: { a: 0x6e211a, b: 0x8f3427, vein: [0x4a0a0a, 0.30], fib: 0.75, fat: 0.95, rough: 0.50, coat: 0.36, bump: 0.8 },
   atrium: { a: 0x7c3029, b: 0x9a463b, vein: [0x4a0a0a, 0.30], fib: 0.5, fat: 0.80, rough: 0.50, coat: 0.36, bump: 0.7 },
   artery: { a: 0xb9675a, b: 0xcb8571, vein: [0x8c2a22, 0.45], fib: 0.22, rough: 0.46, coat: 0.38, bump: 0.45 },
-  cut: { a: 0xe2c3b0, b: 0xf1dccb, rough: 0.55, coat: 0.25, bump: 0.2 },
+  blood: { a: 0x2c0506, b: 0x4a0b0c, rough: 0.22, coat: 0.9, bump: 0.05 },
+  mucosa: { a: 0xa9473f, b: 0xcf7467, vein: [0x7c1512, 0.35], rough: 0.30, coat: 0.8, bump: 0.4 },
+  cut: { a: 0xd9ab9b, b: 0xebc9ba, rough: 0.55, coat: 0.25, bump: 0.2 },
   coronary: { a: 0x8c1411, b: 0xc0392b, rough: 0.30, coat: 0.9, bump: 0.1 },
   pulmArtery: { a: 0x66719a, b: 0x858cae, vein: [0x5c2a3a, 0.40], fib: 0.22, rough: 0.46, coat: 0.38, bump: 0.45 },
   vein: { a: 0x3e4d7c, b: 0x586894, vein: [0x2a1230, 0.30], fib: 0.18, rough: 0.44, coat: 0.42, bump: 0.4 },
@@ -52,7 +54,7 @@ export const R = {
   muscle: { a: 0x4a0d0b, b: 0x8c2c22, vein: [0x3c0507, 0.2], fib: 0.8, rough: 0.44, coat: 0.55, bump: 0.8 }
 };
 const KIND = {
-  cut: 'cut', rv: 'heart', lv: 'heart', heart: 'heart', ra: 'atrium', la: 'atrium', papillary: 'heart', aorta: 'artery', hepaticArtery: 'artery', artbranch: 'coronary', coronaryArteries: 'coronary', cardiacVeins: 'vein', svc: 'vein', ivc: 'vein', veins: 'vein', portal: 'vein', gutVeins: 'vein', veinbranch: 'vein',
+  cut: 'cut', blood: 'blood', mucosa: 'mucosa', opened: 'stomach', rv: 'heart', lv: 'heart', heart: 'heart', ra: 'atrium', la: 'atrium', papillary: 'heart', aorta: 'artery', hepaticArtery: 'artery', artbranch: 'coronary', coronaryArteries: 'coronary', cardiacVeins: 'vein', svc: 'vein', ivc: 'vein', veins: 'vein', portal: 'vein', gutVeins: 'vein', veinbranch: 'vein',
   pulmonaryArtery: 'pulmArtery', pulmonaryArteries: 'pulmArtery', pulmart: 'pulmArtery', pulmonaryVeins: 'artery', pulmvein: 'artery', tricuspid: 'leaflet', mitral: 'leaflet', pulmonary: 'leaflet', aorticValve: 'leaflet',
   rul: 'lung', rml: 'lung', rll: 'lung', lul: 'lung', lll: 'lung', lungs: 'lung', trachea: 'cartilage', larynx: 'cartilage', bronchi: 'airway', diaphragm: 'muscle', ribs: 'bone', sternum: 'bone', skull: 'bone', skeleton: 'bone', vertebrae: 'bone', teeth: 'tooth',
   liver: 'liver', rightLobe: 'liver', leftLobe: 'liver', gallbladder: 'bile', spleen: 'spleen', pancreas: 'pancreas', stomach: 'stomach', esophagus: 'stomach', duodenum: 'bowel', jejunum: 'bowel', ileum: 'bowel', smallint: 'bowel', colon: 'colon', appendix: 'colon', rectum: 'colon', kidneys: 'kidney', adrenals: 'gland',

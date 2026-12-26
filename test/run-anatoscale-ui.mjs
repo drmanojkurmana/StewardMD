@@ -450,6 +450,22 @@ try {
     return (hi - lo) / c.height;`);
   ok(strip > 0.3, `Paused, the ECG still shows beats, not a flat line (height ${strip && strip.toFixed(2)})`);
 
+  await ev(`window.ANATOSCALE.openOrgan('gut'); return 1;`);
+  await until(`var s = window.ANATOSCALE._state; return s.organId === 'gut' && !s.loadingMsg && s.meshCount > 0;`, 40000);
+  const shut = await ev(`return window.ANATOSCALE._state.shownKeys;`);
+  await ev(`Array.from(document.querySelectorAll('#asSheetBody [data-part-key="stomach"]')).find(function(e){ return e.getAttribute('data-part-label') === 'Body of stomach'; }).click(); return 1;`);
+  await sleep(500);
+  await ev(`document.querySelector('[data-sheet-act="isolate"]').click(); return 1;`);
+  await sleep(1200);
+  await until(`return window.ANATOSCALE._state.labelsSettled;`, 20000);
+  const lone = await ev(`var s = window.ANATOSCALE._state; return { keys: s.shownKeys, proof: s.labelProof() };`);
+  ok(!shut.includes("mucosa") && !shut.includes("opened"), "Among the other organs the stomach is whole");
+  ok(lone.keys.includes("mucosa") && lone.keys.includes("opened") && !lone.keys.includes("stomach"), "Alone it is opened and shows its lining");
+  ok(lone.proof.some((q) => q.label === "Rugae of the stomach") && lone.proof.every((q) => q.label === q.hit), "The folds are named, every label on its part: " + lone.proof.map((q) => q.label).join(", "));
+  await shot("09c-stomach-opened.png");
+  await ev(`document.querySelector('[data-sheet-act="clearSel"]').click(); window.ANATOSCALE.openOrgan('heart'); return 1;`);
+  await until(`var s = window.ANATOSCALE._state; return s.organId === 'heart' && !s.loadingMsg && s.meshCount > 0;`, 40000);
+  await sleep(600);
   const drift = await ev(`return window.ANATOSCALE._state.swellShift.map(Math.abs);`);
   ok(drift[0] < 0.01 && drift[1] < 0.01, "A beat swells the heart about its own middle, it does not lift it");
 

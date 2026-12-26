@@ -37,3 +37,6 @@ The rainbow organs and the chalk-and-wig body are gone. Every organ and the whol
 - **Motion** (`swell`, `swellPart`): about the organ's own middle. The body's zero lies at the soles; scaling from there lifted the heart by centimetres at every beat.
 - **Scale bar** (`trueScale`): a real length for body and organs, following the zoom. It used to be a fixed drawing with a number per organ. Molecules still have a fixed label.
 - `_NRM` holds the normals of a tree split into named pieces, so the light runs on across the split.
+- **The lone stomach is opened** (`window()` in the pipeline, keys `opened`, `mucosa`, "Cut wall of stomach"; GI tract only): isolating the stomach swaps the whole model for one with a window in the front wall, so wall thickness, rugae and the angular notch are seen. `isosplit()` cuts the borders exactly along the crease. `standsAlone()` decides what shows.
+- **Label places** (`findSlots`): each label takes the place at either edge that hides least of the model, off the ECG card, the other labels and their dots.
+- **Blood** (`blood`): a dark face just inside every cut vessel; the descending aorta ends behind the heart and carries four pairs of intercostal arteries.

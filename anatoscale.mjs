@@ -97,6 +97,9 @@ const PART_LABELS = {
   lll: "Left lower lobe",
   trachea: "Trachea",
   cut: "Cut end of vessel",
+  blood: "Blood in the cut vessels",
+  mucosa: "Rugae of the stomach",
+  opened: "Stomach, opened",
   bronchi: "Bronchial tree",
   sternum: "Sternum",
   ribs: "Ribs",
@@ -193,6 +196,8 @@ const ANATOMY_COLORS = {
   liver: 0x9C4332,
   gallbladder: 0x45A86E,
   stomach: 0xD97D5E,
+  opened: 0xD97D5E,
+  mucosa: 0xC75A50,
   pancreas: 0xE0B05C,
   duodenum: 0xCE8968,
   smallint: 0xC98472,
@@ -1346,7 +1351,7 @@ function createRuntime() {
         return;
       }
     }
-    if (!state.selected || !state.selected.key) {
+    if (!state.selected || !state.selected.key || (state.mode === "organ" && state.isolatedKey)) { // an organ alone: all of it in view
       frameCameraToBox(visibleBox(), new THREE.Vector3(0.28, 0.14, 1), instant);
       return;
     }
@@ -1473,8 +1478,15 @@ function createRuntime() {
     needsRender = true;
   }
 
-  // What is shown when one organ is isolated: all its named pieces, and for the stomach the vessels along its curvatures.
-  const standsAlone = (ud) => ud.key === state.isolatedKey || (state.isolatedKey === "stomach" && /gastr|end of stomach/i.test(ud.label || ""));
+  // What is shown when one organ is isolated: all its named pieces. The stomach alone is shown opened, with its lining, its cut wall and the vessels
+  // along its curvatures, where the pack has that model; among the other organs it is whole.
+  const OPENED = /^(opened|mucosa)$/, hasOpened = () => activeMeshes.some((m) => m.userData.key === "opened");
+  const onlyOpened = (ud) => OPENED.test(ud.key) || ud.label === "Cut wall of stomach";
+  function standsAlone(ud) {
+    if (state.isolatedKey !== "stomach") return ud.key === state.isolatedKey && !onlyOpened(ud);
+    if (/gastr/i.test(ud.label || "") && !OPENED.test(ud.key)) return true;
+    return hasOpened() ? onlyOpened(ud) : ud.key === "stomach" || ud.label === "Cut end of stomach";
+  }
 
   function applyOrganStyles() {
     if (state.mode !== "organ") return;
@@ -1482,7 +1494,7 @@ function createRuntime() {
     for (const m of activeMeshes) {
       const ud = m.userData || {};
       const sideOk = state.laterality === "all" || !ud.side || ud.side === "M" || ud.side === state.laterality;
-      const isoOk = !state.isolatedKey || standsAlone(ud);
+      const isoOk = state.isolatedKey ? standsAlone(ud) : !onlyOpened(ud);
       m.visible = sideOk && isoOk;
       if (!m.visible) continue;
       const isMatch = isSel && isSelectedPart(ud, state.selected);
@@ -1676,7 +1688,7 @@ function createRuntime() {
 
   /* Labels point at what can be seen. The view is drawn once more, unseen, with one flat colour per part; a label is given only to a part that
      shows in it, and is tied to a corner of that very part. Glass parts are left out, parts hidden behind others get no label. */
-  const LABEL_SKIP = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "costalCartilage", "taeniae", "nasalcart", "artbranch", "veinbranch", "cut"]);
+  const LABEL_SKIP = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "costalCartilage", "taeniae", "nasalcart", "artbranch", "veinbranch", "cut", "blood"]);
   const SEE_STEP = 1; // css pixels to one dot of that picture: a fine artery must not slip between two dots
   let seeRT = null, seeCost = 0, seeAt = 0, seeView = "", seeDirty = true, seeMats = [];
 
@@ -1696,7 +1708,7 @@ function createRuntime() {
       if (!m.visible || !ud.stdMat || m.material !== ud.stdMat) { m.visible = false; return; }
       const mat = seeMats[i] || (seeMats[i] = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false, fog: false }));
       mat.color.setRGB(((i + 1) & 255) / 255, ((i + 1) >> 8) / 255, 1);
-      const on = !!sel && isSelectedPart(ud, sel); // the chosen part shines through the rest
+      const on = !!sel && !state.isolatedKey && isSelectedPart(ud, sel); // the chosen part shines through the rest, which is see-through then
       mat.depthTest = !on; m.renderOrder = on ? 9 : 0; m.material = mat;
     });
     const px = new Uint8Array(w * h * 4), was = renderer.getRenderTarget(), clear = renderer.getClearColor(new THREE.Color()), alpha = renderer.getClearAlpha();
@@ -1716,7 +1728,7 @@ function createRuntime() {
   }
 
   function isSelectedPart(ud, sel) {
-    if (sel.name) return ud.name === sel.name;
+    if (sel.name) return ud.name === sel.name || (ud.key === "opened" && sel.key === "stomach" && sel.title === ud.label);
     return ud.key === sel.key && (!sel.side || !ud.side || ud.side === sel.side);
   }
 
@@ -1756,7 +1768,7 @@ function createRuntime() {
   function placeLabels() {
     if (!labelsEl || !camera || !stageEl || stageEl.clientWidth < 10) return;
     seeDirty = false; seeAt = performance.now(); seeView = viewKey();
-    const see = seeParts(), groups = new Map(), W = see.w, H = see.h;
+    const see = seeNow = seeParts(), groups = new Map(), W = see.w, H = see.h;
     activeMeshes.forEach((m, i) => {
       const ud = m.userData || {};
       if (!m.visible || !ud.label || !ud.key || LABEL_SKIP.has(ud.key)) return;
@@ -1768,8 +1780,9 @@ function createRuntime() {
     list.forEach((o, k) => { for (const q of o.ids) of[q] = k; });
     const top = Math.ceil(64 / SEE_STEP), bot = H - Math.ceil(64 / SEE_STEP), id = see.id;
     for (let y = top; y < bot; y++) for (let x = 0, q = y * W; x < W; x++, q++) { const k = id[q] ? of[id[q]] : -1; if (k >= 0) { const o = list[k]; o.n++; o.x += x; o.y += y; } }
-    const had = new Set(labelAnchors.map((a) => a.g)), max = window.innerWidth < 768 ? 7 : 12;
-    const seen = list.filter((o) => o.n >= 110).sort((p, q) => q.n * (had.has(q.g) ? 1.6 : 1) - p.n * (had.has(p.g) ? 1.6 : 1));
+    const had = new Set(labelAnchors.map((a) => a.g)), max = window.innerWidth < 768 ? (state.isolatedKey ? 9 : 7) : 12;
+    const weight = (o) => o.n * (had.has(o.g) ? 1.6 : 1) * (/incisura|Rugae/.test(o.ud.label) ? 40 : 1); // what the opened stomach is opened for
+    const seen = list.filter((o) => o.n >= (/incisura/.test(o.ud.label) ? 40 : 110)).sort((p, q) => weight(q) - weight(p));
     const cand = seen.slice(0, max + 3), narrow = window.innerWidth < 768, best = new Array(list.length).fill(null);
     for (const o of cand) {
       const pill = Math.min(150, 34 + o.ud.label.length * 7) + 16; // clear of the label itself
@@ -1812,6 +1825,7 @@ function createRuntime() {
       return { g: o.g, mesh: at.mesh, key: ud.key, side: ud.side || "", label: o.ud.label, seen: o.n, at: new THREE.Vector3().fromBufferAttribute(P, at.i), el, w: 0, h: 0 };
     });
     for (const a of old.values()) a.el.remove();
+    slotsDirty = true;
     seeCost = Math.round(performance.now() - seeAt);
   }
 
@@ -1819,7 +1833,7 @@ function createRuntime() {
   function labelProof() {
     const w = stageEl.clientWidth, h = stageEl.clientHeight, ray = new THREE.Raycaster(), solid = activeMeshes.filter((m) => m.visible && m.userData.stdMat && m.material === m.userData.stdMat
       && !(state.mode === "whole" && /^(art|vein)branch$/.test(m.userData.key))); // seen from two metres most of these are thinner than a dot of the screen; the wider ones count as cover when the labels are placed
-    const chosen = state.selected && state.selected.type === "part" ? solid.filter((m) => isSelectedPart(m.userData, state.selected)) : [];
+    const chosen = state.selected && state.selected.type === "part" && !state.isolatedKey ? solid.filter((m) => isSelectedPart(m.userData, state.selected)) : [];
     return labelAnchors.map((a) => {
       const p = a.mesh.localToWorld(a.at.clone()).project(camera), out = { label: a.label, x: Math.round((p.x * 0.5 + 0.5) * w), y: Math.round((-p.y * 0.5 + 0.5) * h), seen: a.seen };
       ray.setFromCamera(new THREE.Vector2(p.x, p.y), camera);
@@ -1827,6 +1841,34 @@ function createRuntime() {
       out.hit = hit ? hit.object.userData.label : null;
       return out;
     });
+  }
+
+  // Every label looks for the free place at either edge that hides least of the model, keeps clear of the others, of their dots and of the ECG card,
+  // and lies near its own dot. seeNow is the unseen picture of placeLabels(): what is not zero there is model.
+  let slotsDirty = true, seeNow = null;
+  function findSlots(items, b) {
+    slotsDirty = false;
+    const W = seeNow ? seeNow.w : 0, H = seeNow ? seeNow.h : 0, sum = new Int32Array((W + 1) * (H + 1));
+    for (let y = 0; y < H; y++) for (let x = 0, row = 0; x < W; x++) { row += seeNow.id[y * W + x] ? 1 : 0; sum[(y + 1) * (W + 1) + x + 1] = sum[y * (W + 1) + x + 1] + row; }
+    const cl = (v, m) => Math.max(0, Math.min(m, Math.round(v))), under = (x0, y0, x1, y1) => { x0 = cl(x0, W); x1 = cl(x1, W); y0 = cl(y0, H); y1 = cl(y1, H); return sum[y1 * (W + 1) + x1] - sum[y0 * (W + 1) + x1] - sum[y1 * (W + 1) + x0] + sum[y0 * (W + 1) + x0]; };
+    const placed = [];
+    for (const it of items.slice().sort((p, q) => p.ay - q.ay)) {
+      const w = it.a.w, h = it.a.h;
+      let best = null;
+      for (const isLeft of [true, false]) for (let y = b.top; y <= b.bottom; y += 6) {
+        const x0 = isLeft ? b.left + 4 : b.right - 4 - w, x1 = x0 + w, t = y - h / 2, u = y + h / 2;
+        if (b.ecg && x1 > b.ecg.x0 && t < b.ecg.y1) continue;
+        if (placed.some((q) => x0 < q.x1 + 6 && q.x0 < x1 + 6 && t < q.u + 6 && q.t < u + 6)) continue;
+        let c = 90 * under(x0, t, x1, u) / (w * h) + 0.42 * Math.abs(y - it.ay) + 0.2 * Math.abs((isLeft ? x1 : x0) - it.ax);
+        if (it.ax > x0 - 4 && it.ax < x1 + 4 && it.ay > t - 4 && it.ay < u + 4) c += 70;
+        for (const o of items) if (o !== it && o.ax > x0 - 3 && o.ax < x1 + 3 && o.ay > t - 3 && o.ay < u + 3) c += 60;
+        for (const q of placed) if (q.isLeft === isLeft && (q.y - y) * (q.ay - it.ay) < 0) c += 45; // lines that would cross
+        if (!best || c < best.c) best = { c, x: (x0 + x1) / 2, y, isLeft, x0, x1, t, u, ay: it.ay };
+      }
+      if (!best) best = { x: b.left + 4 + w / 2, y: b.bottom, isLeft: true, x0: b.left, x1: b.left + w, t: b.bottom - h / 2, u: b.bottom + h / 2, ay: it.ay };
+      placed.push(best);
+      it.a.slot = best;
+    }
   }
 
   // A name on two lines: the pill is as wide as its longer line.
@@ -1913,56 +1955,19 @@ function createRuntime() {
       return;
     }
 
-    // Split labels into neat left/right flanking columns sorted top-to-bottom.
-    const leftCol = [];
-    const rightCol = [];
-    visibleItems.sort((p, q) => p.ay - q.ay);
-    for (const it of visibleItems) {
-      const own = /^Left /.test(it.a.label) ? 1 : /^Right /.test(it.a.label) ? -1 : 0; // seen from the front, a left part near the middle is named on its own side
-      const turned = camera.position.z < controls.target.z ? -1 : 1;
-      if (it.ax + (Math.abs(it.ax - midX) < 60 ? own * turned * 60 : 0) < midX) leftCol.push(it);
-      else rightCol.push(it);
-    }
-    // Rebalance if one side gets crowded.
-    while (leftCol.length > rightCol.length + 2) rightCol.push(leftCol.pop());
-    while (rightCol.length > leftCol.length + 2) leftCol.push(rightCol.pop());
-    leftCol.sort((p, q) => p.ay - q.ay);
-    rightCol.sort((p, q) => p.ay - q.ay);
-
-    const minGap = Math.max(34, ...visibleItems.map((it) => (it.a.h || 30) + 6));
+    if (slotsDirty || visibleItems.some((it) => !it.a.slot)) findSlots(visibleItems, { left: areaLeft, right: areaRight, top: topLeft, bottom: botPad, ecg: eb && { x0: eb.left - 8, y1: eb.bottom - y0 + 6 } });
     let svgHtml = "";
-
-    function layoutColumn(col, isLeft) {
-      if (!col.length) return;
-      const startY = Math.max(isLeft ? topLeft : topPad, Math.min(botPad - minGap * col.length, col[0].ay));
-      let prevY = startY - minGap;
-      for (let i = 0; i < col.length; i++) {
-        const it = col[i];
-        const halfW = Math.max(20, (it.a.w || 108) * 0.5);
-        const targetY = Math.max(prevY + minGap, Math.min(botPad - (col.length - 1 - i) * minGap, it.ay));
-        const sy = Math.max(isLeft ? topLeft : topPad, Math.min(botPad, targetY));
-        prevY = sy;
-
-        const sx = isLeft
-          ? Math.max(areaLeft + halfW, Math.min(midX - halfW - 14, areaLeft + halfW + 4))
-          : Math.min(areaRight - halfW, Math.max(midX + halfW + 14, areaRight - halfW - 4));
-
-        it.a.el.style.display = "inline-flex";
-        it.a.el.style.left = Math.round(sx) + "px";
-        it.a.el.style.top = Math.round(sy) + "px";
-        const isAct = !!(state.selected && state.selected.type === "part" && isSelectedPart(it.a.mesh.userData, state.selected));
-        it.a.el.classList.toggle("is-active", isAct);
-
-        const lx1 = isLeft ? sx + halfW : sx - halfW;
-        const elbowX = isLeft ? lx1 + 10 : lx1 - 10;
-        const cls = "as-lab-line" + (isAct ? " is-active" : "");
-        svgHtml += '<polyline class="' + cls + '" points="' + Math.round(lx1) + "," + Math.round(sy) + " " + Math.round(elbowX) + "," + Math.round(sy) + " " + Math.round(it.ax) + "," + Math.round(it.ay) + '"/>';
-        svgHtml += '<circle class="as-lab-anchor" cx="' + Math.round(it.ax) + '" cy="' + Math.round(it.ay) + '" r="2.2"/>';
-      }
+    for (const it of visibleItems) {
+      const { x: sx, y: sy, isLeft } = it.a.slot, halfW = it.a.w * 0.5;
+      it.a.el.style.display = "inline-flex";
+      it.a.el.style.left = Math.round(sx) + "px";
+      it.a.el.style.top = Math.round(sy) + "px";
+      const isAct = !!(state.selected && state.selected.type === "part" && isSelectedPart(it.a.mesh.userData, state.selected));
+      it.a.el.classList.toggle("is-active", isAct);
+      const lx1 = isLeft ? sx + halfW : sx - halfW, elbowX = isLeft ? lx1 + 10 : lx1 - 10;
+      svgHtml += '<polyline class="as-lab-line' + (isAct ? " is-active" : "") + '" points="' + Math.round(lx1) + "," + Math.round(sy) + " " + Math.round(elbowX) + "," + Math.round(sy) + " " + Math.round(it.ax) + "," + Math.round(it.ay) + '"/>';
+      svgHtml += '<circle class="as-lab-anchor" cx="' + Math.round(it.ax) + '" cy="' + Math.round(it.ay) + '" r="2.2"/>';
     }
-
-    layoutColumn(leftCol, true);
-    layoutColumn(rightCol, false);
     if (labSvgEl) labSvgEl.innerHTML = svgHtml;
   }
 
@@ -2994,6 +2999,7 @@ function createRuntime() {
       const dedup = [];
       const seen = new Set();
       for (const p of meta.parts) {
+        if (p.key === "opened") continue; // the same names, on the opened model
         const dk = p.key + "|" + p.side + "|" + p.label;
         if (seen.has(dk)) continue;
         seen.add(dk);
@@ -3219,6 +3225,7 @@ function createRuntime() {
         const dedup = [];
         const seen = new Set();
         for (const p of meta.parts) {
+        if (p.key === "opened") continue; // the same names, on the opened model
           const dk = p.key + "|" + p.side + "|" + p.label;
           if (seen.has(dk)) continue;
           seen.add(dk);
@@ -4202,14 +4209,15 @@ function createRuntime() {
         if (a === "isolate" && state.selected && state.selected.key) {
           state.isolatedKey = state.isolatedKey === state.selected.key ? null : state.selected.key;
           if (state.mode === "whole") applyWholeBodyVisibility();
-          else applyOrganStyles();
+          else { applyOrganStyles(); frameCameraToBox(visibleBox(), camera.position.clone().sub(controls.target), false); }
           renderInspector();
         } else if (a === "clearSel") {
+          const wasAlone = !!state.isolatedKey;
           state.selected = null;
           state.isolatedKey = null;
           if (selectedMuscleMid >= 0) highlightMuscleMid(-1);
           if (state.mode === "whole") applyWholeBodyVisibility();
-          else applyOrganStyles();
+          else { applyOrganStyles(); if (wasAlone) frameCameraToBox(visibleBox(), camera.position.clone().sub(controls.target), false); }
           renderInspector();
         } else if (a === "focus") {
           focusSelected(false);

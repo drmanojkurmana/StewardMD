@@ -212,12 +212,12 @@
     {
       "id": "body",
       "title": "Body Core",
-      "url": "/atlas/anatoscale/glb-body.0b630481.bin.gz",
-      "rawBytes": 6483472,
-      "gzBytes": 4353284,
-      "sha256": "0b630481f2be97be688f005d904c6a110a93aa2b584fa9ad8fd4645899a42072",
+      "url": "/atlas/anatoscale/glb-body.55f26b65.bin.gz",
+      "rawBytes": 6483496,
+      "gzBytes": 4353498,
+      "sha256": "55f26b65d8b3e69bcbbf38096c08a7e21da3389dd15216930f6d0d417ddf87ff",
       "nodeCount": 26,
-      "triCount": 468700,
+      "triCount": 468702,
       "defaultVisible": true
     },
     {
@@ -746,17 +746,17 @@
       "id": "heart",
       "title": "Heart",
       "subtitle": "Pale rings mark where vessels are cut",
-      "url": "/atlas/anatoscale/glb-heart.8079ba3e.bin.gz",
-      "rawBytes": 1741560,
-      "gzBytes": 1389404,
-      "sha256": "8079ba3e7b950bcb39aa6a67511f0574eda693374e22fa693df4f67eb40e0545",
+      "url": "/atlas/anatoscale/glb-heart.074b5070.bin.gz",
+      "rawBytes": 2001092,
+      "gzBytes": 1588819,
+      "sha256": "074b5070e0bad226aa75500fe51c17201896fbb66b45c735eab62cb989ba765e",
       "center": [
         1.354,
-        132.5,
+        133.007,
         1.625
       ],
-      "nodeCount": 59,
-      "triCount": 129863,
+      "nodeCount": 72,
+      "triCount": 147159,
       "parts": [
         {
           "name": "rv|R|FMA7274-rv",
@@ -787,6 +787,13 @@
           "fma": "FMA7274-la"
         },
         {
+          "name": "blood|M||Blood in the cut vessels",
+          "key": "blood",
+          "label": "Blood in the cut vessels",
+          "side": "M",
+          "fma": ""
+        },
+        {
           "name": "aorta|M|FMA3736|Ascending aorta",
           "key": "aorta",
           "label": "Ascending aorta",
@@ -799,6 +806,62 @@
           "label": "Arch of aorta",
           "side": "M",
           "fma": "FMA3768"
+        },
+        {
+          "name": "aorta|M|FMA3784|Descending thoracic aorta",
+          "key": "aorta",
+          "label": "Descending thoracic aorta",
+          "side": "M",
+          "fma": "FMA3784"
+        },
+        {
+          "name": "aorta|M|FMA3784|Descending thoracic aorta",
+          "key": "aorta",
+          "label": "Descending thoracic aorta",
+          "side": "M",
+          "fma": "FMA3784"
+        },
+        {
+          "name": "aorta|M|FMA3784|Descending thoracic aorta",
+          "key": "aorta",
+          "label": "Descending thoracic aorta",
+          "side": "M",
+          "fma": "FMA3784"
+        },
+        {
+          "name": "aorta|M|FMA3784|Descending thoracic aorta",
+          "key": "aorta",
+          "label": "Descending thoracic aorta",
+          "side": "M",
+          "fma": "FMA3784"
+        },
+        {
+          "name": "aorta|M|FMA3784|Descending thoracic aorta",
+          "key": "aorta",
+          "label": "Descending thoracic aorta",
+          "side": "M",
+          "fma": "FMA3784"
+        },
+        {
+          "name": "aorta|M|FMA3784|Descending thoracic aorta",
+          "key": "aorta",
+          "label": "Descending thoracic aorta",
+          "side": "M",
+          "fma": "FMA3784"
+        },
+        {
+          "name": "aorta|M|FMA3784|Descending thoracic aorta",
+          "key": "aorta",
+          "label": "Descending thoracic aorta",
+          "side": "M",
+          "fma": "FMA3784"
+        },
+        {
+          "name": "aorta|M|FMA3784|Descending thoracic aorta",
+          "key": "aorta",
+          "label": "Descending thoracic aorta",
+          "side": "M",
+          "fma": "FMA3784"
         },
         {
           "name": "aorta|M|FMA3784|Descending thoracic aorta",
@@ -846,6 +909,13 @@
           "name": "cut|M||Cut end of vessel",
           "key": "cut",
           "label": "Cut end of vessel",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "blood|M||Blood in the cut vessels",
+          "key": "blood",
+          "label": "Blood in the cut vessels",
           "side": "M",
           "fma": ""
         },
@@ -902,6 +972,13 @@
           "name": "cut|M||Cut end of vessel",
           "key": "cut",
           "label": "Cut end of vessel",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "blood|M||Blood in the cut vessels",
+          "key": "blood",
+          "label": "Blood in the cut vessels",
           "side": "M",
           "fma": ""
         },
@@ -1000,6 +1077,13 @@
           "fma": ""
         },
         {
+          "name": "blood|M||Blood in the cut vessels",
+          "key": "blood",
+          "label": "Blood in the cut vessels",
+          "side": "M",
+          "fma": ""
+        },
+        {
           "name": "svc|M|FMA4720|Superior vena cava",
           "key": "svc",
           "label": "Superior vena cava",
@@ -1031,6 +1115,13 @@
           "name": "cut|M||Cut end of vessel",
           "key": "cut",
           "label": "Cut end of vessel",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "blood|M||Blood in the cut vessels",
+          "key": "blood",
+          "label": "Blood in the cut vessels",
           "side": "M",
           "fma": ""
         },
@@ -1639,17 +1730,17 @@
       "id": "liver",
       "title": "Liver",
       "subtitle": "Hepatic lobes, biliary tree, and portal inflow",
-      "url": "/atlas/anatoscale/glb-liver.f7ae53b6.bin.gz",
-      "rawBytes": 1118036,
-      "gzBytes": 869499,
-      "sha256": "f7ae53b6bbe0c25704fc2de4d54e1db96dff5b4ba6b0b574d289d58d2de8c045",
+      "url": "/atlas/anatoscale/glb-liver.abe285b0.bin.gz",
+      "rawBytes": 1117744,
+      "gzBytes": 869363,
+      "sha256": "abe285b07a731e2969175a8b40752db58d16dba297074da4c721bb86668d69eb",
       "center": [
         -0.044,
         114.697,
         2.29
       ],
       "nodeCount": 21,
-      "triCount": 85686,
+      "triCount": 85680,
       "parts": [
         {
           "name": "rightLobe|M|FMA7197-rightLobe",
@@ -1839,17 +1930,17 @@
       "id": "gut",
       "title": "GI Tract",
       "subtitle": "Esophagus, stomach, bowel segments, and accessory organs",
-      "url": "/atlas/anatoscale/glb-gut.07358417.bin.gz",
-      "rawBytes": 1861060,
-      "gzBytes": 1493867,
-      "sha256": "073584173c409e64e34170e9bf67b8b990b805aeaefe95437cae1f3274d2d1a9",
+      "url": "/atlas/anatoscale/glb-gut.f6a6060c.bin.gz",
+      "rawBytes": 2478232,
+      "gzBytes": 1992944,
+      "sha256": "f6a6060c93ff9ad7985ef58d0ebf2c01f22ba15e44e815ab801d1a99a9505166",
       "center": [
         -0.021,
         113.481,
         1.206
       ],
-      "nodeCount": 24,
-      "triCount": 149228,
+      "nodeCount": 34,
+      "triCount": 195258,
       "parts": [
         {
           "name": "liver|M|FMA7197",
@@ -1935,6 +2026,76 @@
           "name": "veins|M||Left and right gastro-omental veins",
           "key": "veins",
           "label": "Left and right gastro-omental veins",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "opened|M||Abdominal esophagus",
+          "key": "opened",
+          "label": "Abdominal esophagus",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "opened|M||Cardia",
+          "key": "opened",
+          "label": "Cardia",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "opened|M||Duodenal cap",
+          "key": "opened",
+          "label": "Duodenal cap",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "opened|M||Pylorus",
+          "key": "opened",
+          "label": "Pylorus",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "opened|M||Pyloric antrum",
+          "key": "opened",
+          "label": "Pyloric antrum",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "opened|M||Fundus of stomach",
+          "key": "opened",
+          "label": "Fundus of stomach",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "opened|M||Body of stomach",
+          "key": "opened",
+          "label": "Body of stomach",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "opened|M||Angular notch (incisura angularis)",
+          "key": "opened",
+          "label": "Angular notch (incisura angularis)",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "mucosa|M||Rugae of the stomach",
+          "key": "mucosa",
+          "label": "Rugae of the stomach",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "cut|M||Cut wall of stomach",
+          "key": "cut",
+          "label": "Cut wall of stomach",
           "side": "M",
           "fma": ""
         },
@@ -2059,17 +2220,17 @@
       "id": "organ",
       "title": "Viscera Block",
       "subtitle": "Centered upper abdominal organs and major vessels",
-      "url": "/atlas/anatoscale/glb-organ.645b7bd9.bin.gz",
-      "rawBytes": 1201204,
-      "gzBytes": 938890,
-      "sha256": "645b7bd94803c72a25111a7629a3408cf204366f17fb638436c8357c5a3be8a4",
+      "url": "/atlas/anatoscale/glb-organ.6126a633.bin.gz",
+      "rawBytes": 1200916,
+      "gzBytes": 938573,
+      "sha256": "6126a633ca714433dc3d2fa0c83e71152f5c07dd7f69d0321da3a5392c84e310",
       "center": [
         -0.63,
         105.97,
         13.3
       ],
       "nodeCount": 22,
-      "triCount": 92043,
+      "triCount": 92037,
       "parts": [
         {
           "name": "liver",
