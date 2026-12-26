@@ -430,6 +430,7 @@ try {
         var ctl = Array.from(ov.querySelectorAll('.as-header button, .as-strip button, .as-toolbar button, .as-toolbar label, .as-lab')).filter(seen);
         var clip = ctl.filter(function(e){ var b=e.getBoundingClientRect(); return b.left < -0.5 || b.right > W + 0.5 || e.scrollWidth > e.clientWidth + 1; }).map(function(e){ return e.textContent; });
         var L = Array.from(ov.querySelectorAll('.as-lab')).filter(seen).map(function(e){ return e.getBoundingClientRect(); }), lap = 0;
+        var sb = ov.querySelector('.as-scalebar').getBoundingClientRect(); if (sb.width) L.forEach(function(a){ if (a.left < sb.right && sb.left < a.right && a.top < sb.bottom && sb.top < a.bottom) lap++; });
         L.forEach(function(a,i){ L.slice(0,i).forEach(function(b){ if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) lap++; }); });
         var small = Math.min.apply(null, ctl.map(function(e){ return e.textContent.trim() ? parseFloat(getComputedStyle(e).fontSize) : 99; }));
         var P = window.ANATOSCALE._state.labelProof();

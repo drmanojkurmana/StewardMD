@@ -1871,7 +1871,7 @@ function createRuntime() {
       let best = null;
       for (const isLeft of [true, false]) for (let y = b.top; y <= b.bottom; y += 6) {
         const x0 = isLeft ? b.left + 4 : b.right - 4 - w, x1 = x0 + w, t = y - h / 2, u = y + h / 2;
-        if (b.ecg && x1 > b.ecg.x0 && t < b.ecg.y1) continue;
+        if ((b.ecg && x1 > b.ecg.x0 && t < b.ecg.y1) || (b.scale && x0 < b.scale.x1 && u > b.scale.y0)) continue;
         if (placed.some((q) => x0 < q.x1 + 6 && q.x0 < x1 + 6 && t < q.u + 6 && q.t < u + 6)) continue;
         let c = 90 * under(x0, t, x1, u) / (w * h) + 0.42 * Math.abs(y - it.ay) + 0.2 * Math.abs((isLeft ? x1 : x0) - it.ax);
         if (it.ax > x0 - 4 && it.ax < x1 + 4 && it.ay > t - 4 && it.ay < u + 4) c += 70;
@@ -1916,7 +1916,7 @@ function createRuntime() {
 
     const isNarrow = window.innerWidth < 768;
     const box = (el) => (el && !el.hidden && el.offsetParent ? el.getBoundingClientRect() : null), y0 = stageEl.getBoundingClientRect().top;
-    const tb = box(stripEl), eb = box(ecgWrapEl), bb = box(toolbarEl), sb = state.sheetOpen ? box(sheetEl) : null;
+    const tb = box(stripEl), eb = box(ecgWrapEl), lb = box(scalebarEl), bb = box(toolbarEl), sb = state.sheetOpen ? box(sheetEl) : null;
     const topLeft = tb ? tb.bottom - y0 + 26 : 118, topPad = eb ? Math.max(topLeft, eb.bottom - y0 + 24) : topLeft;
     const botPad = Math.min(bb ? bb.top - y0 - 46 : h - 102, sb && isNarrow ? sb.top - y0 - 24 : h);
     const areaLeft = isNarrow ? 8 : 218;
@@ -1969,7 +1969,7 @@ function createRuntime() {
       return;
     }
 
-    if (slotsDirty || visibleItems.some((it) => !it.a.slot)) findSlots(visibleItems, { left: areaLeft, right: areaRight, top: topLeft, bottom: botPad, ecg: eb && { x0: eb.left - 8, y1: eb.bottom - y0 + 6 } });
+    if (slotsDirty || visibleItems.some((it) => !it.a.slot)) findSlots(visibleItems, { left: areaLeft, right: areaRight, top: topLeft, bottom: botPad, ecg: eb && { x0: eb.left - 8, y1: eb.bottom - y0 + 6 }, scale: lb && { x1: lb.right + 6, y0: lb.top - y0 - 6 } });
     let svgHtml = "";
     for (const it of visibleItems) {
       const { x: sx, y: sy, isLeft } = it.a.slot, halfW = it.a.w * 0.5;
