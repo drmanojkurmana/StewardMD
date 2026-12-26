@@ -14,8 +14,8 @@ Asset inventory, SHA-256 digests, and verbatim credits for the AnatoScale multi-
 - Output directory: `atlas/anatoscale/`
 - Total packs: 26 (4 whole body GLBs, 6 regional organ GLBs, 16 molecular JSON files)
 - Named muscles: 201
-- Total raw bytes: 33,934,826 (32.36 MiB)
-- Total gzip bytes: 22,484,901 (21.44 MiB)
+- Total raw bytes: 33,990,918 (32.42 MiB)
+- Total gzip bytes: 22,522,919 (21.48 MiB)
 
 ## Asset Table
 
@@ -26,7 +26,7 @@ Asset inventory, SHA-256 digests, and verbatim credits for the AnatoScale multi-
 | Whole body GLB | `vessels` | `glb-vessels.3910e130.bin.gz` | 2003924 | 1465509 | `3910e130b0ee0895d0a3d72e958bf8617912004379b7147deec683a81bb15b4e` | 4 parts, 161078 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
 | Whole body GLB | `muscles` | `glb-muscles.860bcf20.bin.gz` | 5136020 | 2708428 | `860bcf2095094ce413994a5050baa04886c11a9694f4121bda0d765eaa737d53` | 1 parts, 232416 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
 | Organ GLB | `brain` | `glb-brain.2419d7d1.bin.gz` | 3206884 | 2504035 | `2419d7d1eb96628816cbaa7aeadea371fd500a67e61e11e02bf6ccc39be1b369` | 51 parts, 261493 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
-| Organ GLB | `heart` | `glb-heart.074b5070.bin.gz` | 2001092 | 1588819 | `074b5070e0bad226aa75500fe51c17201896fbb66b45c735eab62cb989ba765e` | 72 parts, 147159 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
+| Organ GLB | `heart` | `glb-heart.d26d0b30.bin.gz` | 2057184 | 1626837 | `d26d0b303f203591bc76674b1175e92bae9d6c8eb06242c91fde9bc2f21e8ae7` | 73 parts, 151767 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
 | Organ GLB | `lungs` | `glb-lungs.0a9f0d88.bin.gz` | 2373660 | 1797716 | `0a9f0d889d069be834224e1ff25d2b4fd5d334138ec05681c1816caee9383150` | 49 parts, 188074 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
 | Organ GLB | `liver` | `glb-liver.abe285b0.bin.gz` | 1117744 | 869363 | `abe285b07a731e2969175a8b40752db58d16dba297074da4c721bb86668d69eb` | 21 parts, 85680 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
 | Organ GLB | `gut` | `glb-gut.f6a6060c.bin.gz` | 2478232 | 1992944 | `f6a6060c93ff9ad7985ef58d0ebf2c01f22ba15e44e815ab801d1a99a9505166` | 34 parts, 195258 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |

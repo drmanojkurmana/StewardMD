@@ -261,6 +261,11 @@ def heart():
     for n, rx in (('FMA4706', 'Coronary_sinus'), ('FMA4707', 'Great_cardiac_vein'), ('FMA4713', 'Middle_cardiac_vein'), ('', 'Inferior_vein_of_left_ventricle.*')): o.add('cardiacVeins|M|' + n + '|' + title(rx.rstrip('.*')), *v(rx), 4600, relax=1)
     o.add('tricuspid|M|FMA7234', *v('(Inferior|Septal|Anterior|Superior)_leaflet_of_right_atrioventricular_valve'), 4500, relax=1); o.add('mitral|M|FMA7235', *v('(Posterior|Anterior)_leaflet_of_left_atrioventricular_valve'), 3200, relax=1); o.add('pulmonary|M|FMA7246', *v('.*_leaflet_of_pulmonary_valve'), 2600, relax=1); o.add('aorticValve|M|FMA7236', *v('(Left|Right|Non-)_?coronary_leaflet'), 1800, relax=1, fine=1800)
     for n, rx in (('R|FMA7260', 'Anterior_papillary_muscle_of_right_ventricle'), ('R|FMA7261', 'Inferior_papillary_muscle_of_right_ventricle'), ('R|FMA7262', 'Septal_papillary_muscle_of_right_ventricle'), ('L|', 'Inferior_papillary_muscle_of_left_ventricle')): o.add('papillary|' + n + '|' + title(rx), *v(rx), 900, relax=2)
+    rng = np.random.default_rng(3); VC, FC, n_ = [], [], 0                                                    # a collar of fat where each great vessel leaves the heart
+    for rx, ok in (('Pulmonary_trunk', lambda c: c[1] < 133.5 and c[2] > 3), ('Ascending_aorta', lambda c: c[1] < 132.5)):
+        c, t, r_ = next((c, t, r_) for c, t, r_, _ in loops(*v(rx)) if ok(c)); t = -np.asarray(t); u = np.cross(t, [0, 0, 1.0]); u /= np.linalg.norm(u); w = np.cross(t, u); k, m = 72, 16; a = np.arange(k) * 2 * np.pi / k; b = np.arange(m) * 2 * np.pi / m; lump = 1 + 0.22 * np.sin(3 * a + 1) + 0.10 * np.sin(7 * a + 2.4); d = u * np.cos(a)[:, None] + w * np.sin(a)[:, None]
+        X = (c - t * 0.06 + d * (r_ - 0.02))[:, None] + 0.17 * lump[:, None, None] * (d[:, None] * np.cos(b)[None, :, None] + t * np.sin(b)[None, :, None] * 2.1); i, j = np.meshgrid(np.arange(k), np.arange(m), indexing='ij'); i, j = i.ravel(), j.ravel(); g = lambda x, y: (x % k) * m + y % m; VC.append(X.reshape(-1, 3)); FC.append(np.vstack([np.c_[g(i, j), g(i + 1, j), g(i + 1, j + 1)], np.c_[g(i, j), g(i + 1, j + 1), g(i, j + 1)]]) + n_); n_ += k * m
+    o.add('fat|M||Fat at the roots of the great vessels', np.vstack(VC), np.vstack(FC), 10 ** 6, relax=0)
     ch = {k: cKDTree(next(q['V'] for q in o.P if q['name'].startswith(k + '|'))) for k in ('rv', 'lv', 'ra', 'la')}; cv = [q for q in o.P if re.match('coronaryArteries|cardiacVeins', q['name'])]; Q, B = [], []
     for q in cv:                                                                                    # how thick the vessel is at each corner: across to the far wall
         N = np.array(trimesh.Trimesh(q['V'], q['F'], process=False).vertex_normals); R = RayMeshIntersector(trimesh.Trimesh(q['V'], q['F'], process=False)); loc, ri, _ = R.intersects_location(q['V'] - N * 0.004, -N, multiple_hits=False); t = np.zeros(len(N)); t[ri] = np.linalg.norm(loc - q['V'][ri], axis=1) / 2; Q.append(q['V']); B.append(np.clip((smooth(t[:, None], q['F'], 8, 0.5)[:, 0] - 0.075) / 0.07, 0, 1))
@@ -268,10 +273,14 @@ def heart():
     def fat(name, V, N):
         k = name.split('|')[0]
         if k in ch:
-            d, j = TV.query(V, k=4); a = (np.exp(-(d / 0.62) ** 2) * BV[j]).max(1); up = k in ('ra', 'la'); g = np.min([ch[x].query(V)[0] for x in (('rv', 'lv') if up else ('ra', 'la'))], 0); return np.clip(np.maximum(a, 0.95 * np.exp(-(g / (0.45 if up else 0.85)) ** 2)), 0, 1)
+            d, j = TV.query(V, k=4); a = np.maximum((np.exp(-(d / 0.62) ** 2) * BV[j]).max(1), 0.62 * np.exp(-(d[:, 0] / 0.13) ** 2)); up = k in ('ra', 'la'); g = np.min([ch[x].query(V)[0] for x in (('rv', 'lv') if up else ('ra', 'la'))], 0); return np.clip(np.maximum(a, 0.95 * np.exp(-(g / (0.45 if up else 0.85)) ** 2)), 0, 1)
         if k in ('aorta', 'pulmonaryArtery', 'svc', 'ivc'): d = np.min([ch[x].query(V)[0] for x in ch], 0); return 0.75 * np.exp(-(d / 0.9) ** 2)
         return np.zeros(len(V))
-    o.bake(fat=fat, far=2.2, reach=0.40, inner='tricuspid|mitral|pulmonary\\||aorticValve|papillary'); o.write()
+    o.bake(fat=fat, far=2.2, reach=0.40, inner='tricuspid|mitral|pulmonary\\||aorticValve|papillary');
+    for q in o.P:                                                                                           # the root of a vessel lies in fat, not in a black crack
+        if re.match('aorta|pulmonaryArtery|svc|ivc|pulmonaryVeins', q['name']): q['C'][:, 0] = 0.58 + 0.42 * q['C'][:, 0]
+        if q['name'].startswith('fat'): q['C'][:, 0] = 0.45 + 0.55 * q['C'][:, 0]
+    o.write()
 # What the packs called their parts before: the same key and side nearest by keeps its FMA number, and a few shapes the atlas does not have are taken from there.
 OLD = {}
 def old(organ):

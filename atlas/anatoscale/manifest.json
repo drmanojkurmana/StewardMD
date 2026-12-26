@@ -746,17 +746,17 @@
       "id": "heart",
       "title": "Heart",
       "subtitle": "Pale rings mark where vessels are cut",
-      "url": "/atlas/anatoscale/glb-heart.074b5070.bin.gz",
-      "rawBytes": 2001092,
-      "gzBytes": 1588819,
-      "sha256": "074b5070e0bad226aa75500fe51c17201896fbb66b45c735eab62cb989ba765e",
+      "url": "/atlas/anatoscale/glb-heart.d26d0b30.bin.gz",
+      "rawBytes": 2057184,
+      "gzBytes": 1626837,
+      "sha256": "d26d0b303f203591bc76674b1175e92bae9d6c8eb06242c91fde9bc2f21e8ae7",
       "center": [
         1.354,
         133.007,
         1.625
       ],
-      "nodeCount": 72,
-      "triCount": 147159,
+      "nodeCount": 73,
+      "triCount": 151767,
       "parts": [
         {
           "name": "rv|R|FMA7274-rv",
@@ -1281,6 +1281,13 @@
             "FMA7266",
             "FMA9352nsn"
           ]
+        },
+        {
+          "name": "fat|M||Fat at the roots of the great vessels",
+          "key": "fat",
+          "label": "Fat at the roots of the great vessels",
+          "side": "M",
+          "fma": ""
         }
       ],
       "molecules": [
