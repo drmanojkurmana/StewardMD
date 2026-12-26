@@ -804,7 +804,7 @@ export function buildSearchIndex(manifest) {
       hits.push({
         kind: "Part",
         title: p.label,
-        subtitle: o.title + (p.fma ? " / " + p.fma : ""),
+        subtitle: o.title + (/^FMA\d+$/.test(p.fma || "") ? " / " + p.fma : ""),
         search: (p.label + " " + p.key + " " + (p.fma || "") + " " + (p.also || []).join(" ") + " " + o.title).toLowerCase(),
         action: { type: "organPart", organId: o.id, key: p.key, side: p.side, fma: p.fma }
       });
@@ -1226,7 +1226,7 @@ function createRuntime() {
   // Phones: when the sheet opens or closes, the model moves into the room that is left, unless the view was zoomed by hand.
   let framed = null, roomAt = 0, roomWas = 0;
   function makeRoom(now) {
-    if (!framed || !framed.part || state.mode !== "organ" || state.umActive || state.sheetFull || window.innerWidth >= 768 || glide || now - roomAt < 200) return;
+    if (!framed || !framed.part || state.mode === "molecule" || state.umActive || state.sheetFull || window.innerWidth >= 768 || glide || now - roomAt < 200) return;
     const f = freeSpace(), still = f && Math.abs(f.part - roomWas) < 0.002;
     roomAt = now;
     roomWas = f ? f.part : 0;
@@ -1244,12 +1244,16 @@ function createRuntime() {
   }
 
   // Where the chips end and the control bar begins, for what is placed next to them.
+  // The page is zoomed on small phones and by the display setting: a measured rectangle is in zoomed dots, a style is not.
+  const unzoom = () => { const r = stageEl.getBoundingClientRect().width; return r ? stageEl.clientWidth / r : 1; };
   function measureBars() {
     if (!rootEl || !stageEl || !stripEl || !toolbarEl) return;
-    const s = rootEl.getBoundingClientRect(), a = stripEl.getBoundingClientRect(), b = toolbarEl.getBoundingClientRect();
-    if (a.height) rootEl.style.setProperty("--as-strip-end", Math.round(a.bottom - s.top) + "px");
-    if (b.height) rootEl.style.setProperty("--as-bar-top", Math.round(s.bottom - b.top) + "px");
+    const z = unzoom(), s = rootEl.getBoundingClientRect(), a = stripEl.getBoundingClientRect(), b = toolbarEl.getBoundingClientRect();
+    if (a.height) rootEl.style.setProperty("--as-strip-end", Math.round((a.bottom - s.top) * z) + "px");
+    if (b.height) rootEl.style.setProperty("--as-bar-top", Math.round((s.bottom - b.top) * z) + "px");
   }
+
+  const hasRail = () => window.innerWidth >= 1100; // narrower tablets have the parts in the side panel only
 
   function frameCameraToBox(box, dirVec, instant) {
     measureBars();
@@ -1263,15 +1267,15 @@ function createRuntime() {
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
     const phoneSheetOpen = window.innerWidth < 768 && state.sheetOpen;
     const isMobile = window.innerWidth < 768;
-    const desktopRail = window.innerWidth >= 768;
+    const desktopRail = hasRail();
     const usableHFrac = phoneSheetOpen ? 0.50 : (state.mode === "whole" && isMobile ? 0.66 : 0.78);
-    const usableWFrac = desktopRail ? 0.62 : 0.80;
+    const usableWFrac = isMobile ? 0.80 : 0.62;
     // phones: the model stands in the free space between the chips and the control bar (or the sheet)
-    const free = isMobile && state.mode === "organ" ? freeSpace() : null;
+    const free = isMobile && state.mode !== "molecule" ? freeSpace() : null;
     const distV = (Math.max(size.y, 0.5) / (2 * Math.tan(vFov / 2))) / (free ? free.part * 0.94 : usableHFrac);
     const distH = (Math.max(size.x, 0.5) / (2 * Math.tan(hFov / 2))) / usableWFrac;
     const distZ = Math.max(size.z, 0.5) * 0.9;
-    const dist = Math.max(distV, distH, distZ) * (state.mode === "whole" && isMobile ? 1.14 : 1.08);
+    const dist = Math.max(distV, distH, distZ) * (state.mode === "whole" && isMobile && !free ? 1.14 : 1.08);
     const dir = (dirVec || new THREE.Vector3(0.32, 0.16, 1)).clone().normalize();
     const toTarget = center.clone();
     if (free) {
@@ -1746,6 +1750,7 @@ function createRuntime() {
     return ud.key === sel.key && (!sel.side || !ud.side || ud.side === sel.side);
   }
 
+  const fmaShown = (f) => (/^FMA\d+$/.test(f || "") ? f : ""); // some parts carry a key of our own there
   const labelIdOf = (ud) => ud.key + "|" + (ud.side || "") + "|" + (ud.label || "");
 
   // The corner of the part that lies nearest to the middle of what shows of it, and shows itself.
@@ -1800,16 +1805,17 @@ function createRuntime() {
     const cand = seen.slice(0, max + 3), narrow = window.innerWidth < 768, best = new Array(list.length).fill(null);
     for (const o of cand) {
       const pill = Math.min(150, 34 + o.ud.label.length * 7) + 16; // clear of the label itself
-      best[list.indexOf(o)] = { cx: o.x / o.n, cy: o.y / o.n, x0: (narrow ? pill : 218 + pill) / SEE_STEP, x1: W - pill / SEE_STEP, d: Infinity, x: 0, y: 0 };
+      best[list.indexOf(o)] = { cx: o.x / o.n, cy: o.y / o.n, x0: (hasRail() ? 218 + pill : pill) / SEE_STEP, x1: W - pill / SEE_STEP, d: Infinity, x: 0, y: 0 };
     }
-    // the middle may lie outside a bent part: take its own dot nearest to it, off the rim if there is one
+    // where the part shows widest: how far each dot lies from the part's rim (two passes), less a little for lying off the middle
+    const kOf = (q) => (id[q] ? of[id[q]] : -1), room = new Uint16Array(W * H);
+    for (let y = 1; y < H - 1; y++) for (let x = 1, q = y * W + 1; x < W - 1; x++, q++) { const k = kOf(q); if (k >= 0 && kOf(q - 1) === k && kOf(q - W) === k) room[q] = 1 + Math.min(room[q - 1], room[q - W], room[q - W - 1]); }
+    for (let y = H - 2; y > 0; y--) for (let x = W - 2, q = y * W + W - 2; x > 0; x--, q--) { const k = kOf(q); room[q] = k >= 0 && kOf(q + 1) === k && kOf(q + W) === k ? Math.min(room[q], 1 + Math.min(room[q + 1], room[q + W], room[q + W + 1])) : 0; }
     for (let y = top; y < bot; y++) for (let x = 5, q = y * W + 5; x < W - 5; x++, q++) {
-      const k = id[q] ? of[id[q]] : -1, b = k >= 0 ? best[k] : null;
+      const k = kOf(q), b = k >= 0 ? best[k] : null;
       if (!b) continue;
-      let d = (x - b.cx) * (x - b.cx) + (y - b.cy) * (y - b.cy);
-      if (x < b.x0) d += (b.x0 - x) * 360; else if (x > b.x1) d += (x - b.x1) * 360;
-      if (d >= b.d) continue;
-      if (of[id[q - 4]] !== k || of[id[q + 4]] !== k || of[id[q - 4 * W]] !== k || of[id[q + 4 * W]] !== k) d += 8100;
+      let d = 0.22 * Math.hypot(x - b.cx, y - b.cy) - room[q];
+      if (x < b.x0) d += (b.x0 - x) * 0.5; else if (x > b.x1) d += (x - b.x1) * 0.5;
       if (d < b.d) { b.d = d; b.x = x; b.y = y; }
     }
     const picked = [];
@@ -1865,22 +1871,33 @@ function createRuntime() {
     const W = seeNow ? seeNow.w : 0, H = seeNow ? seeNow.h : 0, sum = new Int32Array((W + 1) * (H + 1));
     for (let y = 0; y < H; y++) for (let x = 0, row = 0; x < W; x++) { row += seeNow.id[y * W + x] ? 1 : 0; sum[(y + 1) * (W + 1) + x + 1] = sum[y * (W + 1) + x + 1] + row; }
     const cl = (v, m) => Math.max(0, Math.min(m, Math.round(v))), under = (x0, y0, x1, y1) => { x0 = cl(x0, W); x1 = cl(x1, W); y0 = cl(y0, H); y1 = cl(y1, H); return sum[y1 * (W + 1) + x1] - sum[y0 * (W + 1) + x1] - sum[y1 * (W + 1) + x0] + sum[y0 * (W + 1) + x0]; };
-    const placed = [];
-    for (const it of items.slice().sort((p, q) => p.ay - q.ay)) {
-      const w = it.a.w, h = it.a.h;
+    const order = items.slice().sort((p, q) => p.ay - q.ay), slot = new Map();
+    const side = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    const meet = (s, r) => { // the slanting part of two lines
+      const a = [s.ex, s.y, s.ax, s.ay], c = [r.ex, r.y, r.ax, r.ay];
+      return side(...a, c[0], c[1]) * side(...a, c[2], c[3]) < 0 && side(...c, a[0], a[1]) * side(...c, a[2], a[3]) < 0;
+    };
+    const through = (s, r) => { // a line that runs under another label
+      for (let i = 1; i < 12; i++) { const x = s.ex + (s.ax - s.ex) * i / 12, y = s.y + (s.ay - s.y) * i / 12; if (x > r.x0 && x < r.x1 && y > r.t && y < r.u) return 1; }
+      return 0;
+    };
+    // First each label by itself, then twice more with all the others in place.
+    for (let turn = 0; turn < 3; turn++) for (const it of order) {
+      const w = it.a.w, h = it.a.h, others = order.filter((o) => o !== it && slot.has(o)).map((o) => slot.get(o));
       let best = null;
       for (const isLeft of [true, false]) for (let y = b.top; y <= b.bottom; y += 6) {
         const x0 = isLeft ? b.left + 4 : b.right - 4 - w, x1 = x0 + w, t = y - h / 2, u = y + h / 2;
         if ((b.ecg && x1 > b.ecg.x0 && t < b.ecg.y1) || (b.scale && x0 < b.scale.x1 && u > b.scale.y0)) continue;
-        if (placed.some((q) => x0 < q.x1 + 6 && q.x0 < x1 + 6 && t < q.u + 6 && q.t < u + 6)) continue;
-        let c = 90 * under(x0, t, x1, u) / (w * h) + 0.42 * Math.abs(y - it.ay) + 0.2 * Math.abs((isLeft ? x1 : x0) - it.ax);
+        if (others.some((q) => x0 < q.x1 + 6 && q.x0 < x1 + 6 && t < q.u + 6 && q.t < u + 6)) continue;
+        const s = { x: (x0 + x1) / 2, y, isLeft, x0, x1, t, u, ax: it.ax, ay: it.ay, ex: isLeft ? x1 + 10 : x0 - 10 };
+        let c = 90 * under(x0, t, x1, u) / (w * h) + 0.58 * Math.abs(y - it.ay) + 0.34 * Math.abs((isLeft ? x1 : x0) - it.ax);
         if (it.ax > x0 - 4 && it.ax < x1 + 4 && it.ay > t - 4 && it.ay < u + 4) c += 70;
         for (const o of items) if (o !== it && o.ax > x0 - 3 && o.ax < x1 + 3 && o.ay > t - 3 && o.ay < u + 3) c += 60;
-        for (const q of placed) if (q.isLeft === isLeft && (q.y - y) * (q.ay - it.ay) < 0) c += 45; // lines that would cross
-        if (!best || c < best.c) best = { c, x: (x0 + x1) / 2, y, isLeft, x0, x1, t, u, ay: it.ay };
+        for (const q of others) c += (meet(s, q) ? 90 : 0) + 60 * (through(s, q) + through(q, s));
+        if (!best || c < best.c) best = Object.assign(s, { c });
       }
-      if (!best) best = { x: b.left + 4 + w / 2, y: b.bottom, isLeft: true, x0: b.left, x1: b.left + w, t: b.bottom - h / 2, u: b.bottom + h / 2, ay: it.ay };
-      placed.push(best);
+      if (!best) best = slot.get(it) || { x: b.left + 4 + w / 2, y: b.bottom, isLeft: true, x0: b.left, x1: b.left + w, t: b.bottom - h / 2, u: b.bottom + h / 2, ax: it.ax, ay: it.ay, ex: b.left + w + 10 };
+      slot.set(it, best);
       it.a.slot = best;
     }
   }
@@ -1915,11 +1932,12 @@ function createRuntime() {
     for (const a of labelAnchors) if (!a.w) { a.el.style.display = "inline-flex"; hugText(a.el); a.w = a.el.offsetWidth; a.h = a.el.offsetHeight; }
 
     const isNarrow = window.innerWidth < 768;
-    const box = (el) => (el && !el.hidden && el.offsetParent ? el.getBoundingClientRect() : null), y0 = stageEl.getBoundingClientRect().top;
+    const z = unzoom(), s0 = stageEl.getBoundingClientRect(), y0 = 0; // everything below in the stage's own dots
+    const box = (el) => { if (!el || el.hidden || !el.offsetParent) return null; const r = el.getBoundingClientRect(); return { left: (r.left - s0.left) * z, right: (r.right - s0.left) * z, top: (r.top - s0.top) * z, bottom: (r.bottom - s0.top) * z }; };
     const tb = box(stripEl), eb = box(ecgWrapEl), lb = box(scalebarEl), bb = box(toolbarEl), sb = state.sheetOpen ? box(sheetEl) : null;
     const topLeft = tb ? tb.bottom - y0 + 26 : 118, topPad = eb ? Math.max(topLeft, eb.bottom - y0 + 24) : topLeft;
     const botPad = Math.min(bb ? bb.top - y0 - 46 : h - 102, sb && isNarrow ? sb.top - y0 - 24 : h);
-    const areaLeft = isNarrow ? 8 : 218;
+    const areaLeft = hasRail() ? 218 : 8;
     const areaRight = w - 8;
     const midX = (areaLeft + areaRight) * 0.5;
     const proj = new THREE.Vector3();
@@ -2024,7 +2042,7 @@ function createRuntime() {
     } catch (err) {
       if (tok !== loadToken) return;
       state.errorCount++;
-      setStatus("Could not load anatomy: " + err.message, { error: true, onRetry: () => loadWholeBodyView(opts) });
+      setStatus("The body could not be loaded. Check the connection and try again.", { error: true, onRetry: () => loadWholeBodyView(opts) });
     }
   }
 
@@ -2045,7 +2063,7 @@ function createRuntime() {
           setStatus("");
         } catch (err) {
           state.errorCount++;
-          setStatus("Could not load " + layerKey + ": " + err.message, { error: true });
+          setStatus("This layer could not be loaded. Check the connection and turn it on again.", { error: true });
           return;
         }
       }
@@ -2117,7 +2135,7 @@ function createRuntime() {
     } catch (err) {
       if (tok !== loadToken) return;
       state.errorCount++;
-      setStatus("Could not load organ: " + err.message, { error: true, onRetry: () => loadOrganView(organId, opts) });
+      setStatus("This organ could not be loaded. Check the connection and try again.", { error: true, onRetry: () => loadOrganView(organId, opts) });
     }
   }
 
@@ -2452,7 +2470,7 @@ function createRuntime() {
     } catch (err) {
       if (tok !== loadToken) return;
       state.errorCount++;
-      setStatus("Could not load molecule: " + err.message, { error: true, onRetry: () => loadMoleculeView(molId) });
+      setStatus("This molecule could not be loaded. Check the connection and try again.", { error: true, onRetry: () => loadMoleculeView(molId) });
     }
   }
 
@@ -2910,7 +2928,7 @@ function createRuntime() {
     } catch (err) {
       if (tok !== loadToken) return;
       state.errorCount++;
-      setStatus("Could not prepare zoom: " + err.message, { error: true, onRetry: () => loadUmJourney(chainId) });
+      setStatus("The zoom could not be prepared. Check the connection and try again.", { error: true, onRetry: () => loadUmJourney(chainId) });
     }
   }
 
@@ -3160,7 +3178,6 @@ function createRuntime() {
         title = sel.name;
         sub = "Skeletal muscle #" + (sel.mid + 1) + " of 201";
         body =
-          '<div class="as-meta-row"><span class="as-code">MID ' + sel.mid + '</span></div>' +
           '<p class="as-summary">Selected from the BodyParts3D skeletal muscle atlas. Tap another muscle or clear the selection to inspect all layers.</p>' +
           '<div class="as-btn-row">' +
           '<button type="button" class="as-btn" data-sheet-act="clearSel">Show all</button>' +
@@ -3188,7 +3205,7 @@ function createRuntime() {
           '<p class="as-summary">Switch layers in the top strip, tap any organ to inspect it, or jump straight into a regional dissection below.</p>' +
           '<div class="as-sec-label">Dissections</div><div class="as-jump-list">' +
           manifest.organs.map((o) =>
-            '<button type="button" class="as-jump" data-jump-organ="' + esc(o.id) + '"><span>' + esc(o.title) + '</span><small>' + o.triCount.toLocaleString("en-US") + " tris</small></button>"
+            '<button type="button" class="as-jump" data-jump-organ="' + esc(o.id) + '"><span>' + esc(o.title) + '</span><small>' + new Set(o.parts.map((q) => q.label)).size + " named parts</small></button>"
           ).join("") + "</div>";
       }
     } else if (state.mode === "organ") {
@@ -3197,13 +3214,13 @@ function createRuntime() {
         const sel = state.selected;
         const isPart = sel && sel.type === "part";
         title = isPart ? sel.title : meta.title;
-        sub = isPart ? meta.title + (sel.fma ? " / " + sel.fma : "") : meta.subtitle;
+        sub = isPart ? meta.title + (fmaShown(sel.fma) ? " / " + sel.fma : "") : meta.subtitle;
 
         if (isPart) {
           const sameKeyParts = meta.parts.filter((p) => p.key === sel.key);
           const hasL = sameKeyParts.some((p) => p.side === "L");
           const hasR = sameKeyParts.some((p) => p.side === "R");
-          const fmas = Array.from(new Set(sameKeyParts.map((p) => p.fma).filter(Boolean)));
+          const fmas = Array.from(new Set(sameKeyParts.map((p) => fmaShown(p.fma)).filter(Boolean)));
           body += '<div class="as-meta-row">' + fmas.slice(0, 4).map((f) => '<span class="as-code">' + esc(f) + "</span>").join("") + "</div>";
           body += '<div class="as-btn-row">' +
             '<button type="button" class="as-btn' + (state.isolatedKey === sel.key ? " is-active" : "") + '" data-sheet-act="isolate">' + (state.isolatedKey === sel.key ? "Show all" : "Isolate") + "</button>" +
@@ -3248,7 +3265,7 @@ function createRuntime() {
         body += '<div class="as-sec-label">Parts (' + dedup.length + ')</div><ul class="as-part-list">' +
           dedup.map((p) => {
             const act = isPart && isSelectedPart(p, sel);
-            return '<li><button type="button" class="as-part-btn' + (act ? " is-active" : "") + '" data-part-name="' + esc(p.name || "") + '" data-part-key="' + esc(p.key) + '" data-part-side="' + esc(p.side) + '" data-part-fma="' + esc(p.fma) + '" data-part-label="' + esc(p.label) + '"><span>' + esc(p.label) + "</span><small>" + esc(p.fma) + "</small></button></li>";
+            return '<li><button type="button" class="as-part-btn' + (act ? " is-active" : "") + '" data-part-name="' + esc(p.name || "") + '" data-part-key="' + esc(p.key) + '" data-part-side="' + esc(p.side) + '" data-part-fma="' + esc(p.fma) + '" data-part-label="' + esc(p.label) + '"><span>' + esc(p.label) + "</span><small>" + esc(fmaShown(p.fma)) + "</small></button></li>";
           }).join("") + "</ul>";
       }
     } else {
@@ -3811,7 +3828,11 @@ function createRuntime() {
       if (ecgStill === key) return;
       ecgStill = key;
       const bps = Math.max(0.5, state.heartBpm / 60);
-      for (let i = 0; i < ecgHistory.length; i++) ecgHistory[(ecgCursor + i) % ecgHistory.length] = ecgSample((i / 60 * bps + 0.05) % 1);
+      for (let i = 0; i < ecgHistory.length; i++) { // the tallest value between two dots, so no R wave falls between them and looks short
+        let v = 0;
+        for (let k = 0; k < 8; k++) { const s = ecgSample(((i + k / 8) / 60 * bps + 0.05) % 1); if (Math.abs(s) > Math.abs(v)) v = s; }
+        ecgHistory[(ecgCursor + i) % ecgHistory.length] = v;
+      }
     } else {
       ecgStill = "";
       ecgHistory[ecgCursor] = ecgSample(beatPhase);
@@ -4415,7 +4436,7 @@ function createRuntime() {
       await ensureManifest();
     } catch (err) {
       state.errorCount++;
-      setStatus("Could not load AnatoScale manifest: " + err.message, { error: true });
+      setStatus("AnatoScale could not be loaded. Close it, check the connection and open it again.", { error: true });
       return false;
     }
 

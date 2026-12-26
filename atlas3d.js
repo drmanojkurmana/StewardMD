@@ -517,7 +517,7 @@
   function inflate(buf, rawBytes) {
     if (buf.byteLength === rawBytes) return Promise.resolve(buf);
     if (typeof G.DecompressionStream === "undefined" || typeof G.Blob === "undefined") {
-      var no = new Error("This browser cannot decompress the 3D data."); no.fatal = true;
+      var no = new Error("This phone's software is too old to open the 3D data. Update it, then try again."); no.fatal = true;
       return Promise.reject(no);
     }
     var stream = new G.Blob([buf]).stream().pipeThrough(new G.DecompressionStream("gzip"));
@@ -985,6 +985,7 @@
     return { p: p, u: u };
   }
 
+  var NO_3D = "3D Anatomy could not start on this phone. Close other apps, then open it again.";
   function initGL(canvas) {
     var gl = canvas.getContext("webgl", { antialias: true, alpha: false, depth: true, preserveDrawingBuffer: false, powerPreference: "high-performance" });
     if (!gl) throw new Error("This device could not start the 3D viewer (WebGL unavailable).");
@@ -1034,7 +1035,7 @@
   function onContextRestored(e) {
     if (e.target !== st.canvas || !st.gl) return;
     clearTimeout(st._lostTimer);
-    try { st.gl = buildGL(st.gl.gl); } catch (x) { st.err = x.message; paintProgress(); return; }
+    try { st.gl = buildGL(st.gl.gl); } catch (x) { st.err = NO_3D; if (G.console) G.console.warn(x); paintProgress(); return; }
     afterRestore();
   }
   // ponytail: last resort for a context that is never restored; a new canvas means a new context.
@@ -1042,7 +1043,7 @@
     var old = st.canvas; if (!st.lost || !old || !old.parentNode || !isOpen()) return;
     var cv = old.cloneNode(false);
     old.parentNode.replaceChild(cv, old); st.canvas = cv;
-    try { st.gl = initGL(cv); } catch (x) { st.err = x.message; paintProgress(); return; }
+    try { st.gl = initGL(cv); } catch (x) { st.err = NO_3D; if (G.console) G.console.warn(x); paintProgress(); return; }
     bindInput(cv); resizeCanvas();
     afterRestore();
   }
@@ -1933,7 +1934,7 @@
         return nav.share({ files: [file], title: r.title }).catch(function (e) { if (!e || e.name !== "AbortError") downloadBlob(r.blob, r.name); });
       }
       downloadBlob(r.blob, r.name); toast("Image saved");
-    }).catch(function (e) { if (!e || e.name !== "AbortError") toast((e && e.message) || "Could not create the image"); });
+    }).catch(function (e) { if (!e || e.name !== "AbortError") toast("The image could not be made. Try again."); });
   }
   function blobB64(b) { return new Promise(function (res, rej) { var fr = new G.FileReader(); fr.onload = function () { res(String(fr.result).split(",")[1] || ""); }; fr.onerror = rej; fr.readAsDataURL(b); }); }
   function downloadBlob(b, name) {
@@ -2557,7 +2558,7 @@
       if (!isOpen()) return;
       var cv = G.document.getElementById("a3dCanvas");
       st.canvas = cv;
-      try { st.gl = initGL(cv); } catch (e) { st.err = e.message; paintProgress(); return; }
+      try { st.gl = initGL(cv); } catch (e) { st.err = NO_3D; if (G.console) G.console.warn(e); paintProgress(); return; }
       bindInput(cv);
       resizeCanvas();
       if (!st.imm) showHint();
@@ -2580,7 +2581,7 @@
       if (opts.partId != null && d.byId[opts.partId] != null) select([d.byId[opts.partId]], { kind: "part", i: d.byId[opts.partId] });
       ensureChunks().then(function () { paintProgress(); if (st.sel.length && !st.plane) focusOn(st.sel, { pad: 1.25 }); invalidate(); });
       invalidate();
-    }).catch(function (e) { st.err = "Could not load the 3D anatomy manifest."; paintProgress(); });
+    }).catch(function (e) { st.err = "3D Anatomy could not be loaded. Check the connection, close this view and open it again."; paintProgress(); });
   }
   function close() {
     var el = G.document && G.document.getElementById("smdAtlas3d");
