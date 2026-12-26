@@ -1200,6 +1200,10 @@
     psyche: function () {
       if (window.PSYCHE && PSYCHE.open) PSYCHE.open(); else toast("Psychē loading…");
     },
+    // Ostéon (Orthopaedics), the same rule.
+    osteon: function () {
+      if (window.OSTEON && OSTEON.open) OSTEON.open(); else toast("Ostéon loading…");
+    },
     // Neûron (Neurology), the same rule.
     neuron: function () {
       if (window.NEURON && NEURON.open) NEURON.open(); else toast("Neûron loading…");
@@ -2382,6 +2386,10 @@
     // list and tests. The rule and the kill switch are in PSYCHE_LOADER.enabled().
     { act: "psyche", ic: "self_improvement", tt: "Psychē", sub: "Psychiatry on call and clinic",
       eligible: function () { return !!(window.PSYCHE_LOADER && PSYCHE_LOADER.enabled()); } },
+    // Ostéon (osteon.js on the specialty engine, loaded on first open by osteon-loader.js): Orthopaedics on call, fracture
+    // cards, the follow-up list and theatre tools. The rule and the kill switch are in OSTEON_LOADER.enabled().
+    { act: "osteon", ic: "orthopedics", tt: "Ostéon", sub: "Fractures, on call and clinic",
+      eligible: function () { return !!(window.OSTEON_LOADER && OSTEON_LOADER.enabled()); } },
     // Neûron (neuron.js on the specialty engine, loaded on first open by neuron-loader.js): Neurology, stage 1 the Lesion
     // Lab. ON for all (owner 2026-12-24); the rule and the kill switch are in NEURON_LOADER.enabled().
     { act: "neuron", ic: "psychology", tt: "Neûron", sub: "Find the lesion",

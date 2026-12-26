@@ -432,3 +432,7 @@ floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhaust
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
 
 - **No general word hint for the small medical English model (2026-12-25):** `noHint` in `WHISPER_MODELS`. It learned those words, and sending them cost about 10% of the time of every block. Exam without the hint: Android words 6.8% (6.7%), medicines clearly wrong 17.5% (17.7%); iPhone 6.3% (6.6%) and 16.5% (16.3%). Stand-in models still get the hint, and so does any screen that passes its own.
+- **English medical words in English letters (owner 2026-12-24):** `voice-med-english.js` turns "బ్లడ్" into "blood" and "ஹார்ட்டுக்கு"
+  into "heartக்கு" in finished on-device Telugu and Tamil speech (`dropGarbled` in `voice.js`). A list of medical words written by
+  hand, so everyday words stay. Training a model to do this made it less accurate; converting afterwards costs nothing. Off switch:
+  `smd_voice_med_english` = "0". Test: `test/voice-med-english.test.mjs`.

@@ -47,14 +47,14 @@
     return s;
   }
   function saveStore(ls, s, key) { saveJSON(ls, key, s); }
-  // tab: "learn" | "test" | "clinic" | "bedside" | "tests" (homes a host registers with host.registerHome), unset until the
+  // tab: "learn" | "test" | "clinic" | "bedside" | "tests" | "bones" (homes a host registers with host.registerHome), unset until the
   // first-run choice; lang: "en" | "hi"; level: "mbbs" | "resident". A tab whose home is not registered or is switched
   // off falls back to Test in renderHub.
   function loadPrefs(ls, key) {
     var p = loadJSON(ls, key, null) || {};
     if (p.level !== "resident") p.level = "mbbs";
     if (p.lang !== "hi") p.lang = "en";
-    if (p.tab !== "learn" && p.tab !== "test" && p.tab !== "clinic" && p.tab !== "bedside" && p.tab !== "tests") delete p.tab;
+    if (p.tab !== "learn" && p.tab !== "test" && p.tab !== "clinic" && p.tab !== "bedside" && p.tab !== "tests" && p.tab !== "bones") delete p.tab;
     return p;
   }
   function firstRun(prefs) { return !prefs.tab; }

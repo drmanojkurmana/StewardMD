@@ -1,0 +1,584 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "about": "Films are drawn from BodyParts3D meshes (© The Database Center for Life Science, CC BY 4.0). No patient X-rays.",
+ "names": {
+  "clavicle": "Clavicle fracture",
+  "shoulderdis": "Front shoulder dislocation",
+  "proxhumerus": "Proximal humerus fracture",
+  "humerusshaft": "Humeral shaft fracture",
+  "monteggia": "Monteggia fracture dislocation",
+  "galeazzi": "Galeazzi fracture dislocation",
+  "forearm": "Both bones of the forearm",
+  "wristnormal": "Normal wrist",
+  "colles": "Colles fracture",
+  "smith": "Smith fracture",
+  "scaphoid": "Scaphoid fracture",
+  "boxer": "Boxer's fracture",
+  "bennett": "Bennett fracture",
+  "hipnormal": "Normal pelvis and hips",
+  "hipdis": "Hip dislocation, backwards",
+  "neckfemur": "Neck of femur fracture",
+  "intertroch": "Intertrochanteric fracture",
+  "femurshaft": "Femoral shaft fracture",
+  "patella": "Patella fracture",
+  "tibiashaft": "Tibia and fibula shaft fracture",
+  "anklenormal": "Normal ankle",
+  "ankle": "Ankle fracture, both sides",
+  "calcaneus": "Calcaneus fracture",
+  "footnormal": "Normal foot",
+  "lisfranc": "Lisfranc injury",
+  "jones": "Fifth metatarsal base fracture",
+  "spine": "Wedge fracture of the spine",
+  "plateau": "Tibial plateau fracture",
+  "acj": "AC joint injury",
+  "perilunate": "Perilunate dislocation",
+  "talus": "Talus fracture",
+  "radialhead": "Radial head fracture",
+  "spinenormal": "Normal spine",
+  "slip": "Vertebra slipped forwards",
+  "discitis": "Disc infection"
+ },
+ "items": [
+  {
+   "id": "f-clavicle",
+   "film": "clavicle",
+   "level": "mbbs",
+   "say": {
+    "en": "Fell off a bicycle onto the shoulder.",
+    "hi": "साइकिल से कंधे पर गिरे।"
+   },
+   "o": [
+    "shoulderdis",
+    "clavicle",
+    "acj",
+    "proxhumerus"
+   ],
+   "a": "clavicle",
+   "why": {
+    "en": "The middle third has parted. The inner piece rides up.",
+    "hi": "बीच का हिस्सा टूटा है। अंदर का टुकड़ा ऊपर है।"
+   }
+  },
+  {
+   "id": "f-shoulderdis",
+   "film": "shoulderdis",
+   "level": "mbbs",
+   "say": {
+    "en": "Arm held out, shoulder looks square.",
+    "hi": "हाथ बाहर की ओर, कंधा चौकोर दिखता है।"
+   },
+   "o": [
+    "proxhumerus",
+    "acj",
+    "shoulderdis",
+    "clavicle"
+   ],
+   "a": "shoulderdis",
+   "why": {
+    "en": "The head sits below the coracoid, out of the socket.",
+    "hi": "Humerus का सिर coracoid के नीचे, socket से बाहर है।"
+   }
+  },
+  {
+   "id": "f-proxhumerus",
+   "film": "proxhumerus",
+   "level": "mbbs",
+   "say": {
+    "en": "70 years, tripped at home, bruised arm.",
+    "hi": "70 साल, घर में फिसले, बाँह नीली।"
+   },
+   "o": [
+    "proxhumerus",
+    "shoulderdis",
+    "humerusshaft",
+    "clavicle"
+   ],
+   "a": "proxhumerus",
+   "why": {
+    "en": "The break is just below the head, which stays in the socket.",
+    "hi": "फ्रैक्चर सिर के ठीक नीचे है, सिर socket में है।"
+   }
+  },
+  {
+   "id": "f-humerusshaft",
+   "film": "humerusshaft",
+   "level": "mbbs",
+   "say": {
+    "en": "Cannot lift the wrist after an arm wrestle.",
+    "hi": "पंजा लड़ाने के बाद कलाई नहीं उठती।"
+   },
+   "o": [
+    "forearm",
+    "proxhumerus",
+    "humerusshaft",
+    "monteggia"
+   ],
+   "a": "humerusshaft",
+   "why": {
+    "en": "A shaft break with a radial nerve palsy.",
+    "hi": "Shaft का फ्रैक्चर और radial नस की कमज़ोरी।"
+   }
+  },
+  {
+   "id": "f-monteggia",
+   "film": "monteggia",
+   "level": "resident",
+   "say": {
+    "en": "Hit on the forearm while guarding the face.",
+    "hi": "चेहरा बचाते हुए अग्रबाहु पर चोट।"
+   },
+   "o": [
+    "galeazzi",
+    "forearm",
+    "monteggia",
+    "radialhead"
+   ],
+   "a": "monteggia",
+   "why": {
+    "en": "Ulna broken, and the radius no longer points at the capitellum.",
+    "hi": "Ulna टूटी, और radius अब capitellum की ओर नहीं है।"
+   }
+  },
+  {
+   "id": "f-galeazzi",
+   "film": "galeazzi",
+   "level": "resident",
+   "say": {
+    "en": "Fell on the hand, wrist and forearm sore.",
+    "hi": "हाथ पर गिरे, कलाई और अग्रबाहु में दर्द।"
+   },
+   "o": [
+    "monteggia",
+    "galeazzi",
+    "colles",
+    "forearm"
+   ],
+   "a": "galeazzi",
+   "why": {
+    "en": "Radius broken low down with the wrist joint out.",
+    "hi": "Radius नीचे से टूटी और कलाई का जोड़ हट गया।"
+   }
+  },
+  {
+   "id": "f-forearm",
+   "film": "forearm",
+   "level": "mbbs",
+   "say": {
+    "en": "Fell from a tree, forearm bent.",
+    "hi": "पेड़ से गिरे, अग्रबाहु मुड़ी।"
+   },
+   "o": [
+    "galeazzi",
+    "monteggia",
+    "forearm",
+    "colles"
+   ],
+   "a": "forearm",
+   "why": {
+    "en": "Both shafts are broken at the same level.",
+    "hi": "दोनों हड्डियाँ एक ही ऊँचाई पर टूटी हैं।"
+   }
+  },
+  {
+   "id": "f-colles",
+   "film": "colles",
+   "level": "mbbs",
+   "say": {
+    "en": "62 years, fell on an open hand.",
+    "hi": "62 साल, खुली हथेली पर गिरीं।"
+   },
+   "o": [
+    "smith",
+    "colles",
+    "scaphoid",
+    "galeazzi"
+   ],
+   "a": "colles",
+   "why": {
+    "en": "On the side view the end tilts to the back of the hand.",
+    "hi": "बगल के व्यू में सिरा हाथ की पीठ की ओर झुका है।"
+   }
+  },
+  {
+   "id": "f-smith",
+   "film": "smith",
+   "level": "mbbs",
+   "say": {
+    "en": "Fell on the back of a bent wrist.",
+    "hi": "मुड़ी कलाई के पिछले हिस्से पर गिरे।"
+   },
+   "o": [
+    "colles",
+    "smith",
+    "wristnormal",
+    "galeazzi"
+   ],
+   "a": "smith",
+   "why": {
+    "en": "The end has gone towards the palm. A cast rarely holds it.",
+    "hi": "सिरा हथेली की ओर गया है। प्लास्टर शायद ही थामे।"
+   }
+  },
+  {
+   "id": "f-scaphoid",
+   "film": "scaphoid",
+   "level": "mbbs",
+   "say": {
+    "en": "24 years, fell on the hand, sore in the snuffbox.",
+    "hi": "24 साल, हाथ पर गिरे, snuffbox में दर्द।"
+   },
+   "o": [
+    "wristnormal",
+    "perilunate",
+    "scaphoid",
+    "bennett"
+   ],
+   "a": "scaphoid",
+   "why": {
+    "en": "A gap across the waist of the scaphoid.",
+    "hi": "Scaphoid की कमर पर दरार।"
+   }
+  },
+  {
+   "id": "f-wristnormal",
+   "film": "wristnormal",
+   "level": "mbbs",
+   "say": {
+    "en": "Fell yesterday, a little sore, full movement.",
+    "hi": "कल गिरे, हल्का दर्द, पूरी हरकत।"
+   },
+   "o": [
+    "colles",
+    "scaphoid",
+    "wristnormal",
+    "perilunate"
+   ],
+   "a": "wristnormal",
+   "why": {
+    "en": "No break. If the snuffbox is sore, still get an MRI or treat as a scaphoid.",
+    "hi": "फ्रैक्चर नहीं। Snuffbox दुखे तो MRI करें या scaphoid मानें।"
+   }
+  },
+  {
+   "id": "f-boxer",
+   "film": "boxer",
+   "level": "mbbs",
+   "say": {
+    "en": "Punched a wall.",
+    "hi": "दीवार पर मुक्का मारा।"
+   },
+   "o": [
+    "bennett",
+    "boxer",
+    "scaphoid",
+    "wristnormal"
+   ],
+   "a": "boxer",
+   "why": {
+    "en": "The neck of the fifth metacarpal has tilted forward. Check for a crossing finger.",
+    "hi": "पाँचवें metacarpal की गर्दन आगे झुकी। उँगली टेढ़ी तो नहीं, देखें।"
+   }
+  },
+  {
+   "id": "f-bennett",
+   "film": "bennett",
+   "level": "resident",
+   "say": {
+    "en": "Sore, swollen base of the thumb after a fight.",
+    "hi": "झगड़े के बाद अँगूठे की जड़ सूजी।"
+   },
+   "o": [
+    "boxer",
+    "scaphoid",
+    "bennett",
+    "wristnormal"
+   ],
+   "a": "bennett",
+   "why": {
+    "en": "The thumb shaft has slid off a small corner that stayed behind.",
+    "hi": "एक छोटा कोना रह गया और अँगूठे की हड्डी खिसक गई।"
+   }
+  },
+  {
+   "id": "f-hipdis",
+   "film": "hipdis",
+   "level": "mbbs",
+   "say": {
+    "en": "Knee hit the dashboard. Leg short and turned in.",
+    "hi": "घुटना डैशबोर्ड से टकराया। पैर छोटा और अंदर मुड़ा।"
+   },
+   "o": [
+    "neckfemur",
+    "hipdis",
+    "intertroch",
+    "hipnormal"
+   ],
+   "a": "hipdis",
+   "why": {
+    "en": "The head is out, above and behind the socket. Reduce within 6 hours.",
+    "hi": "सिर socket से बाहर, ऊपर और पीछे। 6 घंटे में बिठाएँ।"
+   }
+  },
+  {
+   "id": "f-hipnormal",
+   "film": "hipnormal",
+   "level": "mbbs",
+   "say": {
+    "en": "Groin strain from football, walks well.",
+    "hi": "फ़ुटबॉल में जाँघ खिंची, ठीक चलता है।"
+   },
+   "o": [
+    "neckfemur",
+    "hipnormal",
+    "hipdis",
+    "intertroch"
+   ],
+   "a": "hipnormal",
+   "why": {
+    "en": "Both Shenton lines are smooth.",
+    "hi": "दोनों Shenton रेखाएँ चिकनी हैं।"
+   }
+  },
+  {
+   "id": "f-neckfemur",
+   "film": "neckfemur",
+   "level": "mbbs",
+   "say": {
+    "en": "81 years, short leg turned out.",
+    "hi": "81 साल, पैर छोटा और बाहर मुड़ा।"
+   },
+   "o": [
+    "intertroch",
+    "hipdis",
+    "neckfemur",
+    "femurshaft"
+   ],
+   "a": "neckfemur",
+   "why": {
+    "en": "The break is through the neck, inside the capsule.",
+    "hi": "फ्रैक्चर गर्दन से है, capsule के अंदर।"
+   }
+  },
+  {
+   "id": "f-intertroch",
+   "film": "intertroch",
+   "level": "mbbs",
+   "say": {
+    "en": "85 years, fell in the bathroom, big thigh bruise.",
+    "hi": "85 साल, बाथरूम में गिरे, जाँघ पर बड़ा नील।"
+   },
+   "o": [
+    "neckfemur",
+    "intertroch",
+    "hipdis",
+    "femurshaft"
+   ],
+   "a": "intertroch",
+   "why": {
+    "en": "The line runs between the trochanters, outside the capsule.",
+    "hi": "रेखा trochanter के बीच है, capsule के बाहर।"
+   }
+  },
+  {
+   "id": "f-femurshaft",
+   "film": "femurshaft",
+   "level": "mbbs",
+   "say": {
+    "en": "Motorbike crash, thigh swollen and bent.",
+    "hi": "मोटरसाइकिल दुर्घटना, जाँघ सूजी और मुड़ी।"
+   },
+   "o": [
+    "intertroch",
+    "femurshaft",
+    "tibiashaft",
+    "patella"
+   ],
+   "a": "femurshaft",
+   "why": {
+    "en": "Shaft of femur. X-ray the hip too.",
+    "hi": "Femur का shaft। कूल्हे का भी एक्स-रे करें।"
+   }
+  },
+  {
+   "id": "f-patella",
+   "film": "patella",
+   "level": "mbbs",
+   "say": {
+    "en": "Fell on the knee, cannot lift the leg straight.",
+    "hi": "घुटने पर गिरे, सीधा पैर नहीं उठता।"
+   },
+   "o": [
+    "plateau",
+    "patella",
+    "femurshaft",
+    "tibiashaft"
+   ],
+   "a": "patella",
+   "why": {
+    "en": "The two pieces have parted: the extensor mechanism has gone.",
+    "hi": "दोनों टुकड़े अलग: extensor mechanism टूट गया।"
+   }
+  },
+  {
+   "id": "f-tibiashaft",
+   "film": "tibiashaft",
+   "level": "mbbs",
+   "say": {
+    "en": "Tackle at football, pain climbing.",
+    "hi": "फ़ुटबॉल में टक्कर, दर्द बढ़ रहा है।"
+   },
+   "o": [
+    "ankle",
+    "tibiashaft",
+    "plateau",
+    "femurshaft"
+   ],
+   "a": "tibiashaft",
+   "why": {
+    "en": "Both bones are broken. Watch the compartments.",
+    "hi": "दोनों हड्डियाँ टूटी हैं। Compartment पर नज़र रखें।"
+   }
+  },
+  {
+   "id": "f-ankle",
+   "film": "ankle",
+   "level": "mbbs",
+   "say": {
+    "en": "Rolled the ankle on a step.",
+    "hi": "सीढ़ी पर टखना मुड़ा।"
+   },
+   "o": [
+    "anklenormal",
+    "ankle",
+    "calcaneus",
+    "tibiashaft"
+   ],
+   "a": "ankle",
+   "why": {
+    "en": "Both sides have gone, so it is unstable.",
+    "hi": "दोनों तरफ़ टूटी है, इसलिए अस्थिर।"
+   }
+  },
+  {
+   "id": "f-anklenormal",
+   "film": "anklenormal",
+   "level": "mbbs",
+   "say": {
+    "en": "Twisted ankle, can walk four steps.",
+    "hi": "टखना मुड़ा, चार क़दम चल सकते हैं।"
+   },
+   "o": [
+    "ankle",
+    "calcaneus",
+    "talus",
+    "anklenormal"
+   ],
+   "a": "anklenormal",
+   "why": {
+    "en": "The joint space is even all round.",
+    "hi": "जोड़ की जगह चारों ओर बराबर है।"
+   }
+  },
+  {
+   "id": "f-calcaneus",
+   "film": "calcaneus",
+   "level": "resident",
+   "say": {
+    "en": "Fell from a ladder onto the heels.",
+    "hi": "सीढ़ी से एड़ियों पर गिरे।"
+   },
+   "o": [
+    "talus",
+    "anklenormal",
+    "calcaneus",
+    "ankle"
+   ],
+   "a": "calcaneus",
+   "why": {
+    "en": "The top of the heel bone is flat: Böhler angle is lost. Check the spine.",
+    "hi": "एड़ी की हड्डी ऊपर से सपाट: Böhler कोण ख़त्म। रीढ़ जाँचें।"
+   }
+  },
+  {
+   "id": "f-footnormal",
+   "film": "footnormal",
+   "level": "resident",
+   "say": {
+    "en": "Stubbed toe, sore for a day.",
+    "hi": "पैर ठोकर खाया, एक दिन से दर्द।"
+   },
+   "o": [
+    "lisfranc",
+    "jones",
+    "footnormal",
+    "talus"
+   ],
+   "a": "footnormal",
+   "why": {
+    "en": "The second metatarsal lines up with the middle cuneiform.",
+    "hi": "दूसरा metatarsal बीच के cuneiform की सीध में है।"
+   }
+  },
+  {
+   "id": "f-lisfranc",
+   "film": "lisfranc",
+   "level": "resident",
+   "say": {
+    "en": "Foot caught in a stirrup, bruise on the sole.",
+    "hi": "पैर रकाब में फँसा, तलवे पर नील।"
+   },
+   "o": [
+    "footnormal",
+    "lisfranc",
+    "jones",
+    "calcaneus"
+   ],
+   "a": "lisfranc",
+   "why": {
+    "en": "The outer metatarsals have shifted off their base together.",
+    "hi": "बाहरी metatarsal एक साथ अपनी जगह से खिसक गए।"
+   }
+  },
+  {
+   "id": "f-jones",
+   "film": "jones",
+   "level": "mbbs",
+   "say": {
+    "en": "Twisted the foot, sore on the outer edge.",
+    "hi": "पैर मुड़ा, बाहरी किनारे पर दर्द।"
+   },
+   "o": [
+    "lisfranc",
+    "footnormal",
+    "ankle",
+    "jones"
+   ],
+   "a": "jones",
+   "why": {
+    "en": "A line across the base of the fifth metatarsal.",
+    "hi": "पाँचवें metatarsal की जड़ पर आड़ी रेखा।"
+   }
+  },
+  {
+   "id": "f-spine",
+   "film": "spine",
+   "level": "mbbs",
+   "say": {
+    "en": "76 years, back pain after lifting a bucket.",
+    "hi": "76 साल, बाल्टी उठाने के बाद कमर दर्द।"
+   },
+   "o": [
+    "spinenormal",
+    "spine",
+    "slip",
+    "discitis"
+   ],
+   "a": "spine",
+   "why": {
+    "en": "The front of one vertebra is squashed. Think osteoporosis.",
+    "hi": "एक vertebra आगे से दबी है। Osteoporosis सोचें।"
+   }
+  }
+ ]
+}
