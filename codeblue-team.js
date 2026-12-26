@@ -38,7 +38,7 @@
     return loading;
   }
   function token() {
-    try { var u = G.SMD_AUTH && G.SMD_AUTH.currentUser; if (u && u.getIdToken) return u.getIdToken().then(function (x) { return x || "kardia-anon"; }, function () { return "kardia-anon"; }); } catch (e) {}
+    try { if (G.SMD_SSO && G.SMD_SSO.signedIn()) return Promise.resolve(G.SMD_SSO.token()).then(function (x) { return x || "kardia-anon"; }, function () { return "kardia-anon"; }); } catch (e) {}
     return Promise.resolve("kardia-anon");
   }
   function make() {
