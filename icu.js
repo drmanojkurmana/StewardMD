@@ -4916,7 +4916,9 @@
     return "{" + out.join(",") + "}";
   }
   function grpStateHash(st) {
-    var s; try { s = stableStringify(grpMirrorPayload(st)); } catch (e) { s = ""; }
+    // history (icu-timeline.js) is left out: it only follows other fields, and opening an old shared patient, which starts
+    // its history, must not write to the team or show as an update.
+    var s; try { var c = grpMirrorPayload(st); delete c.history; s = stableStringify(c); } catch (e) { s = ""; }
     var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; }
     return (h >>> 0).toString(36) + ":" + s.length;
   }
