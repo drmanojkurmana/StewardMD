@@ -14,7 +14,8 @@
     ["pulse", "smd_watch_shift", ["Guess the pulse", "नाड़ी पहचानें"], ["Feel it, answer, then see the strip", "महसूस करें, जवाब दें, फिर स्ट्रिप देखें"], ["codeblue-ecg.js", "shift-core.js", "shift-tools.js"]],
     ["hands", "smd_watch_shift", ["Hand hygiene coach", "हाथ की सफाई"], ["WHO steps with a timer", "WHO के चरण, टाइमर के साथ"], ["shift-core.js", "shift-tools.js"]],
     ["notes", "smd_watch_shift", ["Watch notes", "Watch नोट"], ["Notes you spoke on the Watch, waiting for review", "Watch पर बोले नोट, जांच के लिए"], ["shift-core.js", "shift-tools.js"]],
-    ["duty", "smd_duty_wrapped", ["Duty Wrapped", "ड्यूटी सार"], ["Your own steps and floors for one duty", "एक ड्यूटी के आपके कदम और मंज़िलें"], ["shift-core.js", "shift-tools.js"]]
+    ["duty", "smd_duty_wrapped", ["Duty Wrapped", "ड्यूटी सार"], ["Your own steps and floors for one duty", "एक ड्यूटी के आपके कदम और मंज़िलें"], ["shift-core.js", "shift-tools.js"]],
+    ["footvib", "smd_vibration_foot", ["Foot vibration (research)", "पैर में कंपन (शोध)"], ["Phone buzz, 128 Hz fork and 10 g monofilament", "फ़ोन का कंपन, 128 Hz फ़ोर्क और 10 g मोनोफ़िलामेंट"], ["foot-vibration.js"]]
   ];
   function flag(k) { return !!(G.SMD_ACC_FLAGS && G.SMD_ACC_FLAGS.on(k)); }
   function meta(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i][0] === id) return LIST[i]; return null; }
@@ -115,5 +116,7 @@
       .then(function (d) { return fs.writeFile({ path: "acc-out/" + name, data: d, directory: "CACHE", recursive: true }); })
       .then(function (r) { return N.share({ title: name, files: [r.uri], dialogTitle: "Share" }); }).then(function () { return true; }, function () { return false; });
   }
-  G.SMD_ACC = { vault: vault, share: share, add: add, open: open, close: close, back: back, isOpen: function () { return !!root; }, current: function () { return cur ? cur.id : null; }, enabled: enabled, LIST: LIST, load: load, js: js, t: t, esc: esc, lang: lang, flag: flag, buzz: buzz, V: V, _ctx: function () { return ctx; } };
+  /* adds text to the open MaiK Scribe notes box, as if typed; false when none is open. Nothing is filed until the doctor saves there. */
+  function toScribe(text) { var b = D.getElementById("oeNotesEdit"); if (!b) return false; b.value = (b.value ? b.value.replace(/\s+$/, "") + "\n" : "") + text; b.dispatchEvent(new Event("input", { bubbles: true })); return true; }
+  G.SMD_ACC = { toScribe: toScribe, vault: vault, share: share, add: add, open: open, close: close, back: back, isOpen: function () { return !!root; }, current: function () { return cur ? cur.id : null; }, enabled: enabled, LIST: LIST, load: load, js: js, t: t, esc: esc, lang: lang, flag: flag, buzz: buzz, V: V, _ctx: function () { return ctx; } };
 })(window);
