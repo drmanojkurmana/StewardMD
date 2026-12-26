@@ -18,12 +18,13 @@ vec3 tri(vec3 p, vec3 n, float k) { vec3 w = pow(abs(n), vec3(4.0)); w /= w.x + 
 /* a, b: the two colours it varies between. vein: colour and strength of the small vessels in its surface. cell: size (per cm) and strength of a
    lobule pattern. fib: strength of muscle streaks. fat: how much fat lies along its vessels. rough, coat: how wet it looks. bump: relief. */
 export const R = {
-  heart: { a: 0x4a0f0c, b: 0x8e2f22, vein: [0x3c0507, 0.35], fib: 0.55, fat: 0.95, rough: 0.42, coat: 0.75, bump: 0.7 },
-  atrium: { a: 0x5a1a17, b: 0x99433a, vein: [0x3c0507, 0.30], fib: 0.35, fat: 0.80, rough: 0.42, coat: 0.7, bump: 0.6 },
-  artery: { a: 0xa8493c, b: 0xd08a70, vein: [0x7c1512, 0.35], rough: 0.36, coat: 0.7, bump: 0.35 },
+  heart: { a: 0x6e211a, b: 0x8f3427, vein: [0x4a0a0a, 0.30], fib: 0.75, fat: 0.95, rough: 0.50, coat: 0.36, bump: 0.8 },
+  atrium: { a: 0x7c3029, b: 0x9a463b, vein: [0x4a0a0a, 0.30], fib: 0.5, fat: 0.80, rough: 0.50, coat: 0.36, bump: 0.7 },
+  artery: { a: 0xb9675a, b: 0xcb8571, vein: [0x8c2a22, 0.45], fib: 0.22, rough: 0.46, coat: 0.38, bump: 0.45 },
+  cut: { a: 0xe2c3b0, b: 0xf1dccb, rough: 0.55, coat: 0.25, bump: 0.2 },
   coronary: { a: 0x8c1411, b: 0xc0392b, rough: 0.30, coat: 0.9, bump: 0.1 },
-  pulmArtery: { a: 0x4a5a86, b: 0x8a90ae, vein: [0x5c1a2a, 0.30], rough: 0.36, coat: 0.7, bump: 0.35 },
-  vein: { a: 0x31406e, b: 0x62719c, vein: [0x2a1230, 0.25], rough: 0.34, coat: 0.75, bump: 0.3 },
+  pulmArtery: { a: 0x66719a, b: 0x858cae, vein: [0x5c2a3a, 0.40], fib: 0.22, rough: 0.46, coat: 0.38, bump: 0.45 },
+  vein: { a: 0x3e4d7c, b: 0x586894, vein: [0x2a1230, 0.30], fib: 0.18, rough: 0.44, coat: 0.42, bump: 0.4 },
   leaflet: { a: 0xc7a68a, b: 0xeadcc4, vein: [0xb0503c, 0.12], rough: 0.34, coat: 0.8, bump: 0.25 },
   membrane: { a: 0xb06a86, b: 0xe3aebb, vein: [0xa03048, 0.22], rough: 0.22, coat: 1.0, bump: 0.1 },
   lung: { a: 0xb5686a, b: 0xe0a5a0, vein: [0x6a2c34, 0.25], cell: [1.25, 0.55], rough: 0.46, coat: 0.6, bump: 0.55 },
@@ -33,7 +34,7 @@ export const R = {
   bile: { a: 0x2c4224, b: 0x5c7a42, vein: [0x6a2a1c, 0.35], rough: 0.28, coat: 1.0, bump: 0.15 },
   spleen: { a: 0x3a1226, b: 0x6b2a42, vein: [0x240614, 0.2], rough: 0.36, coat: 0.85, bump: 0.25 },
   pancreas: { a: 0xb98a55, b: 0xe2bd86, vein: [0xa03a2c, 0.35], cell: [2.6, 0.55], rough: 0.46, coat: 0.6, bump: 1.0 },
-  stomach: { a: 0xb0635a, b: 0xdc9c8a, vein: [0x90201e, 0.70], fib: 0.12, rough: 0.34, coat: 0.85, bump: 0.35 },
+  stomach: { a: 0xc07a6c, b: 0xd6998a, vein: [0x96302a, 0.65], fib: 0.30, rough: 0.48, coat: 0.34, bump: 0.45 },
   bowel: { a: 0xb86a5e, b: 0xe2a593, vein: [0x90201e, 0.75], rough: 0.32, coat: 0.9, bump: 0.35 },
   colon: { a: 0xa86a58, b: 0xd8a38c, vein: [0x842019, 0.60], fat: 0.0, rough: 0.34, coat: 0.85, bump: 0.35 },
   kidney: { a: 0x5a1c16, b: 0x8e3a2a, vein: [0x300808, 0.3], rough: 0.34, coat: 0.9, bump: 0.2 },
@@ -51,7 +52,7 @@ export const R = {
   muscle: { a: 0x4a0d0b, b: 0x8c2c22, vein: [0x3c0507, 0.2], fib: 0.8, rough: 0.44, coat: 0.55, bump: 0.8 }
 };
 const KIND = {
-  rv: 'heart', lv: 'heart', heart: 'heart', ra: 'atrium', la: 'atrium', papillary: 'heart', aorta: 'artery', hepaticArtery: 'artery', artbranch: 'coronary', coronaryArteries: 'coronary', cardiacVeins: 'vein', svc: 'vein', ivc: 'vein', veins: 'vein', portal: 'vein', gutVeins: 'vein', veinbranch: 'vein',
+  cut: 'cut', rv: 'heart', lv: 'heart', heart: 'heart', ra: 'atrium', la: 'atrium', papillary: 'heart', aorta: 'artery', hepaticArtery: 'artery', artbranch: 'coronary', coronaryArteries: 'coronary', cardiacVeins: 'vein', svc: 'vein', ivc: 'vein', veins: 'vein', portal: 'vein', gutVeins: 'vein', veinbranch: 'vein',
   pulmonaryArtery: 'pulmArtery', pulmonaryArteries: 'pulmArtery', pulmart: 'pulmArtery', pulmonaryVeins: 'artery', pulmvein: 'artery', tricuspid: 'leaflet', mitral: 'leaflet', pulmonary: 'leaflet', aorticValve: 'leaflet',
   rul: 'lung', rml: 'lung', rll: 'lung', lul: 'lung', lll: 'lung', lungs: 'lung', trachea: 'cartilage', larynx: 'cartilage', bronchi: 'airway', diaphragm: 'muscle', ribs: 'bone', sternum: 'bone', skull: 'bone', skeleton: 'bone', vertebrae: 'bone', teeth: 'tooth',
   liver: 'liver', rightLobe: 'liver', leftLobe: 'liver', gallbladder: 'bile', spleen: 'spleen', pancreas: 'pancreas', stomach: 'stomach', esophagus: 'stomach', duodenum: 'bowel', jejunum: 'bowel', ileum: 'bowel', smallint: 'bowel', colon: 'colon', appendix: 'colon', rectum: 'colon', kidneys: 'kidney', adrenals: 'gland',

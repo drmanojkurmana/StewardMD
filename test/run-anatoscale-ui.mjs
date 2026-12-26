@@ -453,6 +453,11 @@ try {
   const drift = await ev(`return window.ANATOSCALE._state.swellShift.map(Math.abs);`);
   ok(drift[0] < 0.01 && drift[1] < 0.01, "A beat swells the heart about its own middle, it does not lift it");
 
+  const bar = await ev(`
+    var s = window.ANATOSCALE._state, t = document.querySelector('.as-scalebar span').textContent, w = document.querySelector('.as-scalebar-line').offsetWidth, n = parseFloat(t) * (/mm/.test(t) ? 0.1 : 1);
+    return { text: t, w: w, says: w / n, is: s.pxPerCm };`);
+  ok(Math.abs(bar.says / bar.is - 1) < 0.05, `The scale bar is a true length (${bar.text} over ${bar.w} px, ${bar.is.toFixed(1)} px to a cm)`);
+
   // The sheet opens over the lower part: the model moves up into the room that is left
   if (await ev(`return window.ANATOSCALE._state.sheetOpen;`)) await ev(`document.getElementById('asSheetClose').click(); return 1;`);
   await until(`var s = window.ANATOSCALE._state; return !s.sheetOpen && s.freeSpace && Math.abs(s.framedFor - s.freeSpace.part) < 0.01 && s.labelsSettled;`, 15000);

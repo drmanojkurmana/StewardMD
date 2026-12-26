@@ -96,6 +96,7 @@ const PART_LABELS = {
   lul: "Left upper lobe",
   lll: "Left lower lobe",
   trachea: "Trachea",
+  cut: "Cut end of vessel",
   bronchi: "Bronchial tree",
   sternum: "Sternum",
   ribs: "Ribs",
@@ -673,6 +674,7 @@ export function parseGlb(input) {
         if (attrs.POSITION === undefined) continue;
         const positions = readAccessor(gltf, binSlice, attrs.POSITION);
         const colors = attrs.COLOR_0 !== undefined ? readAccessor(gltf, binSlice, attrs.COLOR_0) : null;
+        const nrm = attrs._NRM !== undefined ? readAccessor(gltf, binSlice, attrs._NRM) : null; // the way each corner faces, where a tree is split into named pieces: the light runs on across the split
         const fib = attrs._FIB !== undefined ? new Float32Array(readAccessor(gltf, binSlice, attrs._FIB)) : null; // where a corner lies across and along its muscle (80 cm = 65535), and the muscle's number
         let mid = attrs._MID !== undefined ? readAccessor(gltf, binSlice, attrs._MID) : null;
         if (fib) { mid = new Float32Array(fib.length / 4); for (let i = 0; i < mid.length; i++) { mid[i] = fib[i * 4 + 3]; for (let k = 0; k < 3; k++) fib[i * 4 + k] *= 80 / 65535; fib[i * 4] -= 40; fib[i * 4 + 1] -= 40; } }
@@ -688,6 +690,7 @@ export function parseGlb(input) {
           colors,
           colorComp,
           fib,
+          nrm,
           lit: !!(gltf.asset && gltf.asset.extras && gltf.asset.extras.lit),
           mid,
           indices,
@@ -1200,7 +1203,11 @@ function createRuntime() {
       geom.setAttribute("_mid", new THREE.BufferAttribute(new Float32Array(node.mid), 1));
     }
     geom.applyMatrix4(new THREE.Matrix4().fromArray(node.matrix));
-    geom.computeVertexNormals();
+    if (node.nrm) {
+      const n = new Float32Array(posCopy.length);
+      for (let i = 0, j = 0; i < n.length; i += 3, j += 4) { n[i] = node.nrm[j]; n[i + 1] = node.nrm[j + 1]; n[i + 2] = node.nrm[j + 2]; }
+      geom.setAttribute("normal", new THREE.BufferAttribute(n, 3));
+    } else geom.computeVertexNormals();
     geom.computeBoundingBox();
     geom.computeBoundingSphere();
     return geom;
@@ -1399,6 +1406,7 @@ function createRuntime() {
       dir.normalize();
       m.position.copy(ud.restPos).addScaledVector(dir, radiusScale * (0.45 + 0.55 * Math.min(1.3, len / Math.max(sz.length() * 0.25, 1))));
     }
+    for (const m of activeMeshes) if (m.userData) m.userData.home = m.position.clone();
     needsRender = true;
   }
 
@@ -1465,13 +1473,16 @@ function createRuntime() {
     needsRender = true;
   }
 
+  // What is shown when one organ is isolated: all its named pieces, and for the stomach the vessels along its curvatures.
+  const standsAlone = (ud) => ud.key === state.isolatedKey || (state.isolatedKey === "stomach" && /gastr|end of stomach/i.test(ud.label || ""));
+
   function applyOrganStyles() {
     if (state.mode !== "organ") return;
     const isSel = state.selected && state.selected.type === "part";
     for (const m of activeMeshes) {
       const ud = m.userData || {};
       const sideOk = state.laterality === "all" || !ud.side || ud.side === "M" || ud.side === state.laterality;
-      const isoOk = !state.isolatedKey || ud.key === state.isolatedKey;
+      const isoOk = !state.isolatedKey || standsAlone(ud);
       m.visible = sideOk && isoOk;
       if (!m.visible) continue;
       const isMatch = isSel && isSelectedPart(ud, state.selected);
@@ -1497,7 +1508,7 @@ function createRuntime() {
         m.renderOrder = 4; // after the see-through parts, before the glass
         mat.opacity = 1;
         mat.depthWrite = true;
-      } else if (isSel) {
+      } else if (isSel && !(state.isolatedKey && standsAlone(ud))) { // of an organ shown alone every named piece stays solid
         mat.emissive.setHex(0x000000);
         mat.emissiveIntensity = 0;
         mat.transparent = true;
@@ -1665,7 +1676,7 @@ function createRuntime() {
 
   /* Labels point at what can be seen. The view is drawn once more, unseen, with one flat colour per part; a label is given only to a part that
      shows in it, and is tied to a corner of that very part. Glass parts are left out, parts hidden behind others get no label. */
-  const LABEL_SKIP = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "costalCartilage", "taeniae", "nasalcart", "artbranch", "veinbranch"]);
+  const LABEL_SKIP = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "costalCartilage", "taeniae", "nasalcart", "artbranch", "veinbranch", "cut"]);
   const SEE_STEP = 1; // css pixels to one dot of that picture: a fine artery must not slip between two dots
   let seeRT = null, seeCost = 0, seeAt = 0, seeView = "", seeDirty = true, seeMats = [];
 
@@ -1818,6 +1829,17 @@ function createRuntime() {
     });
   }
 
+  // A name on two lines: the pill is as wide as its longer line.
+  function hugText(el) {
+    el.style.width = "";
+    const t = el.lastElementChild;
+    if (!t || t.offsetHeight < 26) return;
+    const r = document.createRange();
+    r.selectNodeContents(t);
+    const w = Math.max(0, ...Array.from(r.getClientRects(), (q) => q.width));
+    if (w) el.style.width = Math.ceil(w + el.offsetWidth - t.offsetWidth + 1) + "px";
+  }
+
   function updateLabels() {
     if (!labelsEl || !camera || !stageEl) return;
     if (state.showLabels && activeMeshes.length && !state.umActive && (seeDirty || seeView !== viewKey())) {
@@ -1834,7 +1856,7 @@ function createRuntime() {
     const w = stageEl.clientWidth;
     const h = stageEl.clientHeight;
     if (w < 10 || h < 10) return;
-    for (const a of labelAnchors) if (!a.w) { a.el.style.display = "inline-flex"; a.w = a.el.offsetWidth; a.h = a.el.offsetHeight; }
+    for (const a of labelAnchors) if (!a.w) { a.el.style.display = "inline-flex"; hugText(a.el); a.w = a.el.offsetWidth; a.h = a.el.offsetHeight; }
 
     const isNarrow = window.innerWidth < 768;
     const box = (el) => (el && !el.hidden && el.offsetParent ? el.getBoundingClientRect() : null), y0 = stageEl.getBoundingClientRect().top;
@@ -2904,11 +2926,23 @@ function createRuntime() {
     umProgressFillEl = umHudEl.querySelector("#asUmProgressFill");
   }
 
+  // Body and organs are in centimetres: the bar is a true length at the depth of the model's middle, and follows the zoom.
+  let scaleWas = "";
+  function trueScale() {
+    if (!scalebarEl || !camera || !stageEl || state.mode === "molecule" || state.umActive) return;
+    const cm = stageEl.clientHeight / (2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)); // css pixels to a centimetre
+    if (!(cm > 0)) return;
+    const L = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].find((v) => v * cm >= 34) || 100, w = Math.round(L * cm);
+    const text = L < 1 ? L * 10 + " mm" : L + " cm";
+    if (scaleWas === text + w) return;
+    scaleWas = text + w;
+    scalebarEl.innerHTML = '<div class="as-scalebar-line" style="width:' + w + 'px"></div><span>' + text + "</span>";
+  }
+
   function updateScaleBar() {
     if (!scalebarEl) return;
-    let spec = SCALE_LABELS.whole;
-    if (state.mode === "organ") spec = SCALE_LABELS[state.organId] || SCALE_LABELS.organ;
-    else if (state.mode === "molecule") spec = SCALE_LABELS[state.molId] || SCALE_LABELS.defaultMol;
+    if (state.mode !== "molecule") { scaleWas = ""; trueScale(); return; }
+    const spec = SCALE_LABELS[state.molId] || SCALE_LABELS.defaultMol;
     scalebarEl.innerHTML = '<div class="as-scalebar-line" style="width:' + spec.width + 'px"></div><span>' + esc(spec.label) + "</span>";
   }
 
@@ -3735,6 +3769,15 @@ function createRuntime() {
     contentGroup.position.set(c.x * (1 - x), c.y * (1 - y), c.z * (1 - z));
   }
 
+  // The same for one part among others: about its own middle, wherever Explode has put it.
+  function swellPart(m, x, y, z) {
+    const ud = m.userData, c = ud.restCenter;
+    m.scale.set(x, y, z);
+    if (!c) return;
+    if (!ud.home) ud.home = m.position.clone();
+    m.position.set(ud.home.x + c.x * (1 - x), ud.home.y + c.y * (1 - y), ud.home.z + c.z * (1 - z));
+  }
+
   let ecgStill = "";
   function drawEcgFrame(beatPhase) {
     if (!ecgCanvasEl || !ecgWrapEl || ecgWrapEl.hidden) return;
@@ -3814,7 +3857,7 @@ function createRuntime() {
         for (const m of activeMeshes) {
           if (m.userData && (m.userData.key === "heart" || m.userData.key === "coronaryArteries" || m.userData.key === "aorta")) {
             const s = 1 + 0.025 * pulse;
-            m.scale.set(s, s, s);
+            swellPart(m, s, s, s);
           }
         }
         needsRender = true;
@@ -3875,7 +3918,7 @@ function createRuntime() {
           if (umScene.organGroup) {
             for (const m of umScene.organMeshes) {
               if (m.userData && (m.userData.key === "lv" || m.userData.key === "rv" || m.userData.key === "la" || m.userData.key === "ra")) {
-                m.scale.set(sc, sc * (1 - 0.008 * beat), sc);
+                swellPart(m, sc, sc * (1 - 0.008 * beat), sc);
               }
             }
           }
@@ -3886,7 +3929,7 @@ function createRuntime() {
           const sc = 1 + 0.022 * breath;
           for (const m of umScene.organMeshes) {
             if (m.userData && /lobe|rul|rml|rll|lul|lll/.test(m.userData.key || "")) {
-              m.scale.set(sc, 1 + 0.014 * breath, sc);
+              swellPart(m, sc, 1 + 0.014 * breath, sc);
             }
           }
           needsRender = true;
@@ -3909,6 +3952,7 @@ function createRuntime() {
       seeLate = false;
       renderer.render(scene, camera);
       updateLabels();
+      trueScale();
       needsRender = false;
     }
   }
@@ -4474,6 +4518,7 @@ function createRuntime() {
         labelCount: labelAnchors.length,
         labelProof,
         swellShift: [contentGroup.position.x + explodeCenter.x * (contentGroup.scale.x - 1), contentGroup.position.y + explodeCenter.y * (contentGroup.scale.y - 1)],
+        pxPerCm: camera && stageEl ? stageEl.clientHeight / (2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)) : 0,
         labelMs: seeCost,
         labelsSettled: !!labelAnchors.length && !seeDirty && !!camera && seeView === viewKey(),
         framedFor: framed ? framed.part : 0,

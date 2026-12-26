@@ -267,12 +267,12 @@ test("anatomy: brain regions stand in their true order", () => {
 test("names: singular where one is meant, segments for the two livers, each vessel by its own name", () => {
   const all = manifest.organs.flatMap((o) => o.parts.map((q) => q.label));
   assert.ok(!all.some((l) => /main bronchi|(Left|Right) eyes|lobe of liver/.test(l)));
-  for (const l of ["Left bronchial tree", "Right bronchial tree", "Left eye", "Right liver, segments V to VIII", "Left liver, segments II to IV", "Arch of aorta", "Left anterior descending artery", "Right coronary artery", "Left superior pulmonary vein"]) assert.ok(all.includes(l), l);
+  for (const l of ["Left bronchial tree", "Right bronchial tree", "Left eye", "Right liver, segments V to VIII", "Left liver, segments II to IV", "Arch of aorta", "Left anterior descending artery", "Right coronary artery", "Left superior pulmonary vein", "Fundus of stomach", "Pyloric antrum", "Pylorus", "Left brachiocephalic vein"]) assert.ok(all.includes(l), l);
   for (const o of manifest.organs) for (const q of o.parts) assert.equal(parseNodeName(q.name).label, q.label, q.name);
 });
 
 test("a part shown alone has a light of its own, without its neighbours' shade", () => {
-  const n = middles("gut")["Stomach"].n; let near = 1, own = 1;
+  const n = middles("gut")["Body of stomach"].n; let near = 1, own = 1;
   for (let i = 0; i < n.colors.length; i += 4) { near = Math.min(near, n.colors[i]); own = Math.min(own, n.colors[i + 3]); }
   assert.ok(near < 0.35, "the liver shades the stomach"); assert.ok(own > near + 0.15, `alone it is lighter: ${own.toFixed(2)} against ${near.toFixed(2)}`);
 });
@@ -280,4 +280,18 @@ test("a part shown alone has a light of its own, without its neighbours' shade",
 test("the app ships only the packs the manifest names", () => {
   const sh = readFileSync(join(ROOT, "scripts", "build-www.sh"), "utf8");
   assert.match(sh, /grep -q "\$\(basename "\$f"\)" atlas\/anatoscale\/manifest\.json/);
+});
+
+test("anatomy: the stomach is a J with its landmarks in order, the arch gives its three branches from right to left", () => {
+  for (const id of ["gut", "liver", "organ"]) {
+    const M = middles(id), y = (l) => M[l].c[1], x = (l) => M[l].c[0];
+    assert.ok(y("Fundus of stomach") > y("Cardia") && y("Cardia") > y("Body of stomach") && y("Body of stomach") > y("Pyloric antrum"), id + ": fundus above the cardia, then body, then antrum");
+    assert.ok(x("Pylorus") < x("Pyloric antrum") && x("Pyloric antrum") < x("Body of stomach"), id + ": the outlet turns to the right");
+    assert.ok(y("Pylorus") > y("Pyloric antrum"), id + ": and rises a little");
+  }
+  const H = middles("heart"), hx = (l) => H[l].c[0], hy = (l) => H[l].c[1];
+  assert.ok(hx("Brachiocephalic trunk") < hx("Left common carotid artery") && hx("Left common carotid artery") < hx("Left subclavian artery"));
+  assert.ok(hx("Right brachiocephalic vein") < hx("Left brachiocephalic vein") && hy("Right brachiocephalic vein") > hy("Superior vena cava") && hx("Superior vena cava") < hx("Ascending aorta"));
+  assert.ok(H["Descending thoracic aorta"].c[2] < H["Ascending aorta"].c[2], "the descending aorta lies behind");
+  for (const s of ["Left", "Right"]) assert.ok(hy(s + " superior pulmonary vein") > hy(s + " inferior pulmonary vein"));
 });

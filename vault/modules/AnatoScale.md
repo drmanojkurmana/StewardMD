@@ -32,3 +32,8 @@ The rainbow organs and the chalk-and-wig body are gone. Every organ and the whol
 - **Names:** a fourth field in a node's name is its label as shown. The two livers are named by segments, because the parts are cut along the segments and not at the falciform ligament.
 - **Phones:** chips and control bar wrap; nothing scrolls sideways except the list of molecules. Paused, the ECG shows a still strip of beats, never a flat line.
 - **Replaced packs** stay in the repository until the owner says otherwise; `build-www.sh` ships only those the manifest names.
+- **The stomach is ours** (`stomach()`, axis `GASTER`): the atlas has a balloon 9 cm across without a notch. A J with cardia, fundus, body, antrum and pylorus as named parts, cut by planes, and the gastric and gastro-omental vessels along its curvatures; used in the GI tract, liver, viscera block and body.
+- **Cut ends:** `cut|M||...` parts are the pale rings where vessels and the lone stomach are cut; the heart's caption says so. The great vessels go to their first branches: both brachiocephalic veins, azygos, carotids, subclavians, lobar pulmonary arteries, two tributaries to each pulmonary vein.
+- **Motion** (`swell`, `swellPart`): about the organ's own middle. The body's zero lies at the soles; scaling from there lifted the heart by centimetres at every beat.
+- **Scale bar** (`trueScale`): a real length for body and organs, following the zoom. It used to be a fixed drawing with a number per organ. Molecules still have a fixed label.
+- `_NRM` holds the normals of a tree split into named pieces, so the light runs on across the split.

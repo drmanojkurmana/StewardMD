@@ -212,12 +212,12 @@
     {
       "id": "body",
       "title": "Body Core",
-      "url": "/atlas/anatoscale/glb-body.e0c11160.bin.gz",
-      "rawBytes": 6436020,
-      "gzBytes": 4313875,
-      "sha256": "e0c11160fada4430d110f839749210d5a1ebf483dc13573f325638fb18700d27",
+      "url": "/atlas/anatoscale/glb-body.0b630481.bin.gz",
+      "rawBytes": 6483472,
+      "gzBytes": 4353284,
+      "sha256": "0b630481f2be97be688f005d904c6a110a93aa2b584fa9ad8fd4645899a42072",
       "nodeCount": 26,
-      "triCount": 468702,
+      "triCount": 468700,
       "defaultVisible": true
     },
     {
@@ -745,18 +745,18 @@
     {
       "id": "heart",
       "title": "Heart",
-      "subtitle": "Chambers, valves, great vessels, and coronary tree",
-      "url": "/atlas/anatoscale/glb-heart.9f5fcf97.bin.gz",
-      "rawBytes": 1490628,
-      "gzBytes": 1207682,
-      "sha256": "9f5fcf978137414ee36a495298170b24608ec585bdb0e420df7780257a0d3e56",
+      "subtitle": "Pale rings mark where vessels are cut",
+      "url": "/atlas/anatoscale/glb-heart.8079ba3e.bin.gz",
+      "rawBytes": 1741560,
+      "gzBytes": 1389404,
+      "sha256": "8079ba3e7b950bcb39aa6a67511f0574eda693374e22fa693df4f67eb40e0545",
       "center": [
-        2.277,
-        132.787,
+        1.354,
+        132.5,
         1.625
       ],
-      "nodeCount": 38,
-      "triCount": 119785,
+      "nodeCount": 59,
+      "triCount": 129863,
       "parts": [
         {
           "name": "rv|R|FMA7274-rv",
@@ -815,6 +815,20 @@
           "fma": "FMA3932"
         },
         {
+          "name": "aorta|M||Right common carotid artery",
+          "key": "aorta",
+          "label": "Right common carotid artery",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "aorta|M||Right subclavian artery",
+          "key": "aorta",
+          "label": "Right subclavian artery",
+          "side": "M",
+          "fma": ""
+        },
+        {
           "name": "aorta|M|FMA4058|Left common carotid artery",
           "key": "aorta",
           "label": "Left common carotid artery",
@@ -827,6 +841,13 @@
           "label": "Left subclavian artery",
           "side": "M",
           "fma": "FMA4694"
+        },
+        {
+          "name": "cut|M||Cut end of vessel",
+          "key": "cut",
+          "label": "Cut end of vessel",
+          "side": "M",
+          "fma": ""
         },
         {
           "name": "pulmonaryArtery|M|FMA66326|Pulmonary trunk",
@@ -857,6 +878,34 @@
           "fma": ""
         },
         {
+          "name": "pulmonaryArtery|M||Right pulmonary artery, upper branch",
+          "key": "pulmonaryArtery",
+          "label": "Right pulmonary artery, upper branch",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "pulmonaryArtery|M||Right pulmonary artery, lower branch",
+          "key": "pulmonaryArtery",
+          "label": "Right pulmonary artery, lower branch",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "pulmonaryArtery|M||Left pulmonary artery, upper branch",
+          "key": "pulmonaryArtery",
+          "label": "Left pulmonary artery, upper branch",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "cut|M||Cut end of vessel",
+          "key": "cut",
+          "label": "Cut end of vessel",
+          "side": "M",
+          "fma": ""
+        },
+        {
           "name": "pulmonaryVeins|L||Left superior pulmonary vein",
           "key": "pulmonaryVeins",
           "label": "Left superior pulmonary vein",
@@ -867,10 +916,52 @@
           ]
         },
         {
+          "name": "pulmonaryVeins|L||Left superior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Left superior pulmonary vein",
+          "side": "L",
+          "fma": ""
+        },
+        {
+          "name": "pulmonaryVeins|L||Left superior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Left superior pulmonary vein",
+          "side": "L",
+          "fma": ""
+        },
+        {
           "name": "pulmonaryVeins|L||Left inferior pulmonary vein",
           "key": "pulmonaryVeins",
           "label": "Left inferior pulmonary vein",
           "side": "L",
+          "fma": ""
+        },
+        {
+          "name": "pulmonaryVeins|L||Left inferior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Left inferior pulmonary vein",
+          "side": "L",
+          "fma": ""
+        },
+        {
+          "name": "pulmonaryVeins|L||Left inferior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Left inferior pulmonary vein",
+          "side": "L",
+          "fma": ""
+        },
+        {
+          "name": "pulmonaryVeins|R||Right superior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Right superior pulmonary vein",
+          "side": "R",
+          "fma": ""
+        },
+        {
+          "name": "pulmonaryVeins|R||Right superior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Right superior pulmonary vein",
+          "side": "R",
           "fma": ""
         },
         {
@@ -888,11 +979,60 @@
           "fma": ""
         },
         {
-          "name": "svc|M|FMA4720",
+          "name": "pulmonaryVeins|R||Right inferior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Right inferior pulmonary vein",
+          "side": "R",
+          "fma": ""
+        },
+        {
+          "name": "pulmonaryVeins|R||Right inferior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Right inferior pulmonary vein",
+          "side": "R",
+          "fma": ""
+        },
+        {
+          "name": "cut|M||Cut end of vessel",
+          "key": "cut",
+          "label": "Cut end of vessel",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "svc|M|FMA4720|Superior vena cava",
           "key": "svc",
           "label": "Superior vena cava",
           "side": "M",
           "fma": "FMA4720"
+        },
+        {
+          "name": "svc|M||Right brachiocephalic vein",
+          "key": "svc",
+          "label": "Right brachiocephalic vein",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "svc|M||Left brachiocephalic vein",
+          "key": "svc",
+          "label": "Left brachiocephalic vein",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "svc|M||Azygos vein",
+          "key": "svc",
+          "label": "Azygos vein",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "cut|M||Cut end of vessel",
+          "key": "cut",
+          "label": "Cut end of vessel",
+          "side": "M",
+          "fma": ""
         },
         {
           "name": "ivc|M|FMA10951",
@@ -900,6 +1040,13 @@
           "label": "Inferior vena cava",
           "side": "M",
           "fma": "FMA10951"
+        },
+        {
+          "name": "cut|M||Cut end of vessel",
+          "key": "cut",
+          "label": "Cut end of vessel",
+          "side": "M",
+          "fma": ""
         },
         {
           "name": "coronaryArteries|M|FMA3802|Right coronary artery",
@@ -1492,17 +1639,17 @@
       "id": "liver",
       "title": "Liver",
       "subtitle": "Hepatic lobes, biliary tree, and portal inflow",
-      "url": "/atlas/anatoscale/glb-liver.ebcaba54.bin.gz",
-      "rawBytes": 780368,
-      "gzBytes": 595228,
-      "sha256": "ebcaba5477d81b8400489a77984a5bcf28b7bb259a0793b61b31ab999e360616",
+      "url": "/atlas/anatoscale/glb-liver.f7ae53b6.bin.gz",
+      "rawBytes": 1118036,
+      "gzBytes": 869499,
+      "sha256": "f7ae53b6bbe0c25704fc2de4d54e1db96dff5b4ba6b0b574d289d58d2de8c045",
       "center": [
         -0.044,
         114.697,
         2.29
       ],
-      "nodeCount": 12,
-      "triCount": 63758,
+      "nodeCount": 21,
+      "triCount": 85686,
       "parts": [
         {
           "name": "rightLobe|M|FMA7197-rightLobe",
@@ -1554,11 +1701,74 @@
           "fma": "FMA7206"
         },
         {
-          "name": "stomach|M|FMA7148",
+          "name": "cut|M||Cut end of stomach",
+          "key": "cut",
+          "label": "Cut end of stomach",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M||Cardia",
           "key": "stomach",
-          "label": "Stomach",
+          "label": "Cardia",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M||Fundus of stomach",
+          "key": "stomach",
+          "label": "Fundus of stomach",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M|FMA7148|Body of stomach",
+          "key": "stomach",
+          "label": "Body of stomach",
           "side": "M",
           "fma": "FMA7148"
+        },
+        {
+          "name": "stomach|M||Pyloric antrum",
+          "key": "stomach",
+          "label": "Pyloric antrum",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M||Pylorus",
+          "key": "stomach",
+          "label": "Pylorus",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "arteries|M||Left and right gastric arteries",
+          "key": "arteries",
+          "label": "Left and right gastric arteries",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "arteries|M||Left and right gastro-omental arteries",
+          "key": "arteries",
+          "label": "Left and right gastro-omental arteries",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "veins|M||Left and right gastric veins",
+          "key": "veins",
+          "label": "Left and right gastric veins",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "veins|M||Left and right gastro-omental veins",
+          "key": "veins",
+          "label": "Left and right gastro-omental veins",
+          "side": "M",
+          "fma": ""
         },
         {
           "name": "ivc|M|FMA10951",
@@ -1629,17 +1839,17 @@
       "id": "gut",
       "title": "GI Tract",
       "subtitle": "Esophagus, stomach, bowel segments, and accessory organs",
-      "url": "/atlas/anatoscale/glb-gut.72a5462b.bin.gz",
-      "rawBytes": 1532864,
-      "gzBytes": 1226552,
-      "sha256": "72a5462b0931d00a8f3db6935676df47bb8dc4eed9bebf04091975c191503a94",
+      "url": "/atlas/anatoscale/glb-gut.07358417.bin.gz",
+      "rawBytes": 1861060,
+      "gzBytes": 1493867,
+      "sha256": "073584173c409e64e34170e9bf67b8b990b805aeaefe95437cae1f3274d2d1a9",
       "center": [
         -0.021,
         113.481,
         1.206
       ],
-      "nodeCount": 15,
-      "triCount": 126300,
+      "nodeCount": 24,
+      "triCount": 149228,
       "parts": [
         {
           "name": "liver|M|FMA7197",
@@ -1656,11 +1866,77 @@
           "fma": "FMA7202"
         },
         {
-          "name": "stomach|M|FMA7148",
+          "name": "cut|M||Cut end of stomach",
+          "key": "cut",
+          "label": "Cut end of stomach",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M||Cardia",
           "key": "stomach",
-          "label": "Stomach",
+          "label": "Cardia",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M||Fundus of stomach",
+          "key": "stomach",
+          "label": "Fundus of stomach",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M|FMA7148|Body of stomach",
+          "key": "stomach",
+          "label": "Body of stomach",
           "side": "M",
           "fma": "FMA7148"
+        },
+        {
+          "name": "stomach|M||Pyloric antrum",
+          "key": "stomach",
+          "label": "Pyloric antrum",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M||Pylorus",
+          "key": "stomach",
+          "label": "Pylorus",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "arteries|M||Left and right gastric arteries",
+          "key": "arteries",
+          "label": "Left and right gastric arteries",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "arteries|M||Left and right gastro-omental arteries",
+          "key": "arteries",
+          "label": "Left and right gastro-omental arteries",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "veins|M||Left and right gastric veins",
+          "key": "veins",
+          "label": "Left and right gastric veins",
+          "side": "M",
+          "fma": "",
+          "also": [
+            "FMA14332"
+          ]
+        },
+        {
+          "name": "veins|M||Left and right gastro-omental veins",
+          "key": "veins",
+          "label": "Left and right gastro-omental veins",
+          "side": "M",
+          "fma": ""
         },
         {
           "name": "esophagus|M|FMA7131",
@@ -1737,10 +2013,7 @@
           "key": "veins",
           "label": "Portal and mesenteric veins",
           "side": "M",
-          "fma": "FMA14331",
-          "also": [
-            "FMA14332"
-          ]
+          "fma": "FMA14331"
         },
         {
           "name": "arteries|M|",
@@ -1786,17 +2059,17 @@
       "id": "organ",
       "title": "Viscera Block",
       "subtitle": "Centered upper abdominal organs and major vessels",
-      "url": "/atlas/anatoscale/glb-organ.6817b65d.bin.gz",
-      "rawBytes": 854004,
-      "gzBytes": 655819,
-      "sha256": "6817b65d9d2a90a167aaaabe9d2ba1cae18d06a48c27dd1260bb9747e547f970",
+      "url": "/atlas/anatoscale/glb-organ.645b7bd9.bin.gz",
+      "rawBytes": 1201204,
+      "gzBytes": 938890,
+      "sha256": "645b7bd94803c72a25111a7629a3408cf204366f17fb638436c8357c5a3be8a4",
       "center": [
         -0.63,
         105.97,
         13.3
       ],
-      "nodeCount": 13,
-      "triCount": 70115,
+      "nodeCount": 22,
+      "triCount": 92043,
       "parts": [
         {
           "name": "liver",
@@ -1813,10 +2086,73 @@
           "fma": ""
         },
         {
-          "name": "stomach",
+          "name": "cut|M||Cut end of stomach",
+          "key": "cut",
+          "label": "Cut end of stomach",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M||Cardia",
           "key": "stomach",
-          "label": "Stomach",
-          "side": "",
+          "label": "Cardia",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M||Fundus of stomach",
+          "key": "stomach",
+          "label": "Fundus of stomach",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M|FMA7148|Body of stomach",
+          "key": "stomach",
+          "label": "Body of stomach",
+          "side": "M",
+          "fma": "FMA7148"
+        },
+        {
+          "name": "stomach|M||Pyloric antrum",
+          "key": "stomach",
+          "label": "Pyloric antrum",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "stomach|M||Pylorus",
+          "key": "stomach",
+          "label": "Pylorus",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "arteries|M||Left and right gastric arteries",
+          "key": "arteries",
+          "label": "Left and right gastric arteries",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "arteries|M||Left and right gastro-omental arteries",
+          "key": "arteries",
+          "label": "Left and right gastro-omental arteries",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "veins|M||Left and right gastric veins",
+          "key": "veins",
+          "label": "Left and right gastric veins",
+          "side": "M",
+          "fma": ""
+        },
+        {
+          "name": "veins|M||Left and right gastro-omental veins",
+          "key": "veins",
+          "label": "Left and right gastro-omental veins",
+          "side": "M",
           "fma": ""
         },
         {
