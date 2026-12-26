@@ -37,27 +37,7 @@ function steth() {
   const rings = [0, 1, 2].map(() => { const m = new T.Mesh(new T.TorusGeometry(1, .02, 8, 60), new T.MeshBasicMaterial({ color: new T.Color(1.5, .52, .14), transparent: true, depthWrite: false })); m.position.set(.2, .74, .44); g.add(m); return m; });
   return { g, u(t, p) { const b = Math.exp(-((t * 1.2 % 1) * 7)) * .06; ch.scale.setScalar(1 + b + p * .1); rings.forEach((r, i) => { const k = (t * .6 + i / 3) % 1; r.scale.setScalar(.12 + k * (.35 + p * .4)); r.material.opacity = (1 - k) * (.35 + p * .6); }); } };
 }
-/* ---- heart with a live trace running round it ---- */
-export function heartMesh(k = 1) {
-  const geo = new T.SphereGeometry(.62, 72, 54), p = geo.attributes.position, c = new Float32Array(p.count * 3), A = new T.Color('#b0443e'), D = new T.Color('#8d2229'), F = new T.Color('#e9a857'), C = new T.Color();
-  for (let i = 0; i < p.count; i++) {
-    let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const v = clamp((y + .62) / 1.24), low = 1 - v; const w = .34 + .78 * Math.pow(v, .62) - .16 * v * v; x *= w * 1.12; z *= w * .92; y = y * 1.12 - .06; x += low * low * .26; z += low * .1;
-    const gr = Math.exp(-Math.pow((x + .05 - y * .42) / .05, 2)) * (z > 0 ? 1 : .3); const av = Math.exp(-Math.pow((y - .2 + x * .12) / .07, 2)); const d = 1 - .055 * gr - .06 * av; x *= d; z *= d; z += .06 * Math.exp(-((x + .22) ** 2 + (y - .1) ** 2) * 7);
-    p.setXYZ(i, x, y, z); C.copy(A).lerp(D, clamp(gr * .5 + low * .25)).lerp(F, clamp(av * .55 + gr * .3)); c.set([C.r, C.g, C.b], i * 3);
-  }
-  geo.setAttribute('color', new T.BufferAttribute(c, 3)); geo.computeVertexNormals(); const g = new T.Group(), m = new T.Mesh(geo, std('#fff', { vertexColors: true, roughness: .34 })); m.castShadow = true; g.add(m);
-  g.add(mk(b => { const o = { m: 'gloss' }; b.sph(.27, '#a8303a', -.33, .43, .02, { ...o, s: [1, .9, .95] }); b.sph(.23, '#b83a3a', .33, .45, -.1, { ...o, s: [1, .8, .9] }); b.tube([[.02, .35, .05], [.0, .72, .08], [-.08, .98, .02], [-.28, 1.06, -.12], [-.38, .86, -.24]], .125, '#d4584a', { ...o, n2: 18 }); for (const x of [-.02, -.12, -.22]) b.tube([[x, 1.0, 0], [x - .02, 1.2, .0]], .038, '#d4584a', { ...o, n: 8 }); b.tube([[.08, .4, .16], [.14, .66, .2], [.26, .82, .08], [.5, .84, -.08]], .105, '#4a6da0', { ...o, n2: 16 }); b.tube([[-.42, .4, -.02], [-.45, .75, -.04], [-.44, 1.02, -.04]], .085, '#4a6da0', { ...o, n2: 14 });
-    b.tube([[.1, .3, .52], [.02, .1, .6], [.0, -.14, .56], [.08, -.38, .42], [.18, -.55, .26]], .02, '#e4b35a', { ...o, n2: 6 }); b.tube([[.0, .12, .6], [.18, -.02, .56], [.3, -.22, .42]], .014, '#e4b35a', { ...o, n2: 6 }); b.tube([[-.02, .05, .6], [-.2, -.08, .5], [-.26, -.24, .36]], .014, '#4a6da0', { ...o, n2: 6 }); b.tube([[-.4, .24, .32], [-.15, .2, .58], [.15, .24, .53], [.4, .22, .28]], .016, '#d4584a', { ...o, n2: 6 }); }));
-  g.scale.setScalar(k); return g;
-}
 const beat = (t, r = 1.15) => { const x = t * r % 1; return Math.exp(-((x - .12) ** 2) / .004) + .55 * Math.exp(-((x - .32) ** 2) / .006); };
-function ribbon(R, y, amp, col, n = 260) {
-  const g = new T.BufferGeometry(), pos = new Float32Array(n * 6), al = new Float32Array(n * 2), idx = []; for (let i = 0; i < n - 1; i++) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
-  g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('al', new T.BufferAttribute(al, 1)); g.setIndex(idx);
-  const m = new T.Mesh(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, side: 2, uniforms: { c: { value: new T.Color(col).multiplyScalar(1.25) } }, vertexShader: 'attribute float al; varying float a; void main(){a=al;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying float a; uniform vec3 c; void main(){if(a<.03)discard;gl_FragColor=vec4(c,a);}' })); m.frustumCulled = false; m.renderOrder = 7;
-  m.userData.u = (t, w = .013) => { const head = t * .32; let px, py; for (let i = 0; i < n; i++) { const f = i / (n - 1), a = (head - (1 - f) * .92) * PI * 2, yy = y + ecg(a / (PI * 2) * 4.2) * amp, x = cos(a) * R, z = -sin(a) * R; const s = i ? Math.min(3.2, 1 + Math.abs(yy - py) * 0) : 1; py = yy; pos.set([x, yy - w * s, z, x, yy + w * s, z], i * 6); al[i * 2] = al[i * 2 + 1] = Math.pow(f, 1.4); } g.attributes.position.needsUpdate = g.attributes.al.needsUpdate = true; }; return m;
-}
-function kardiq() { const g = new T.Group(), h = heartMesh(1.02); h.position.y = .84; h.rotation.z = -.12; g.add(h); const r = ribbon(1.02, .62, .42, '#e2502c'); g.add(r); return { g, u(t, p) { const b = beat(t, live.bpm ? live.bpm / 60 : 1.1); h.scale.setScalar(1.02 * (1 + b * (.045 + p * .05))); h.rotation.y = -.25 + sin(t * .4) * .25; r.userData.u(t, .013 + p * .008); } }; }
 /* ---- number drum ---- */
 function drum() {
   const g = new T.Group(), tex = canv(128, 1280, (c, w) => { c.fillStyle = '#fbf3e4'; c.fillRect(0, 0, w, 1280); for (let i = 0; i < 10; i++) { c.fillStyle = INK; c.font = `700 118px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(9 - i, 64, i * 128 + 70); c.fillStyle = '#e4d3b2'; c.fillRect(0, i * 128, w, 3); } });
@@ -240,4 +220,5 @@ import { TOOLS_B } from './tools2.js';
 import { TOOLS_C } from './tools3.js';
 import { XRAY, SPOT } from './gen.js';
 import { TOOLS_D } from './tools4.js';
-export const TOOLS3D = { ...TOOLS_B, ...TOOLS_D, 'PrepNucleus': robot, 'CliniX': steth, 'KardiQ X': kardiq, 'Calculators': drum, 'Antibiogram': plate, 'Dose calculator': syringe, 'Syndromes': microbe, 'SURGx': theatre, 'Dictate': mic, 'Tokós': mother, 'Documents': docs, 'Neonatal': incubator, 'Anaesthetica': machine, 'ICU and Ward': icu, 'Code Blue': defib, 'RadioAnatome': slices, 'Ophthalmós': eye, 'FundX AI': fundus, 'Drugs': bigCapsule, 'Otós': ear, 'ThoreX AI': chest, 'KardiQ X AI': ecgPrinter, 'OPD Queue': queue, 'FollowCare': follow, ...TOOLS_C };
+import { heart } from './heart.js';
+export const TOOLS3D = { ...TOOLS_B, ...TOOLS_D, 'PrepNucleus': robot, 'CliniX': steth, 'KardiQ X': heart, 'Calculators': drum, 'Antibiogram': plate, 'Dose calculator': syringe, 'Syndromes': microbe, 'SURGx': theatre, 'Dictate': mic, 'Tokós': mother, 'Documents': docs, 'Neonatal': incubator, 'Anaesthetica': machine, 'ICU and Ward': icu, 'Code Blue': defib, 'RadioAnatome': slices, 'Ophthalmós': eye, 'FundX AI': fundus, 'Drugs': bigCapsule, 'Otós': ear, 'ThoreX AI': chest, 'KardiQ X AI': ecgPrinter, 'OPD Queue': queue, 'FollowCare': follow, ...TOOLS_C };

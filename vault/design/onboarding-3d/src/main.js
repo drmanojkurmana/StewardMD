@@ -115,13 +115,21 @@ function tone() { const l = lum(sky[1]) * .85 + lum(sky[2]) * .15, d = 1.05 / (l
 
 /* ---------- labels that ride on the model ---------- */
 let pinList = [];
-function setPins(list) { pins.innerHTML = list.map((p, i) => p.act ? `<button class="pin ${p.cls || ''}" data-act="${p.act}" aria-label="${p.aria || p.text}">${p.text}</button>` : `<span class="pin ${p.cls || ''}">${p.text}</span>`).join(''); pinList = list.map((p, i) => ({ ...p, el: pins.children[i] })); }
+function setPins(list) { pins.innerHTML = list.map((p, i) => p.act ? `<button class="pin ${p.cls || ''}" data-act="${p.act}" aria-label="${p.aria || p.text}">${p.text}</button>` : `<span class="pin ${p.cls || ''}">${p.text}${p.cls === 'note' ? '<i></i>' : ''}</span>`).join(''); pinList = list.map((p, i) => ({ ...p, el: pins.children[i] })); }
 function pinsUpdate() {
   const wide = main.classList.contains('wide'), left = wide ? sheet.getBoundingClientRect().right : 0, top = wide ? 20 : head.offsetTop + head.offsetHeight + 24, floor = (wide ? VH : VH - sheetH) - 24, tags = [];
   const set = (p, x, y, on) => { if (on) p.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; p.el.classList.toggle('off', !on); };
+  if (pinList[0]?.cls === 'note') return notesUpdate(left, top - 18, floor + 12);
   for (const p of pinList) { const at = p.at(); if (!at) { set(p, 0, 0, false); continue; } v3.set(...at).project(cam); const w = p.el.offsetWidth / 2 + 6, x = clamp((v3.x + 1) / 2 * VW, w + left, VW - w), y = (1 - v3.y) / 2 * VH - (p.up ?? 0), on = v3.z < 1 && Math.abs(v3.x) < 1.02; if (p.cls === 'tag') tags.push({ p, x, y, w, on }); else set(p, x, Math.max(top, y), on && (wide || y < floor + 10)); }
   if (tags.length) { // side labels share one line; the middle one drops below them only when they would touch
     const [a, m, b] = tags, base = Math.min(a.y, b.y), hit = Math.abs(m.x - a.x) < m.w + a.w - 4 || Math.abs(m.x - b.x) < m.w + b.w - 4, y = Math.min(base, floor - (hit ? 40 : 0)); set(a.p, a.x, y, a.on); set(b.p, b.x, y, b.on); set(m.p, m.x, hit ? y + 40 : y, m.on); }
+}
+// anatomy labels: two even columns beside the object, each tied by a fine line to a point measured on the surface. No room, no labels.
+function notesUpdate(left, top, floor) {
+  const room = floor - top > 108 && VW - left > 350 && !S.tiny, cx = (left + VW) / 2, half = Math.min(VW - left, Math.max(390, (floor - top) * 1.9)) / 2 - 16, show = { [-1]: [], 1: [] };
+  for (const p of pinList) { const at = room && p.at(cam); p.el.classList.toggle('off', !at); if (!at) continue; at.project(cam); show[p.side].push({ el: p.el, x: (at.x + 1) / 2 * VW, y: (1 - at.y) / 2 * VH }); }
+  const gap = Math.min(Math.max(56, (floor - top) / 4), (floor - top - 26) / 2), mid = (top + floor) / 2;
+  for (const side of [-1, 1]) show[side].sort((a, b) => a.y - b.y).forEach((q, i, all) => { const w = q.el.offsetWidth, x = side < 0 ? cx - half : cx + half - w, y = mid + (i - (all.length - 1) / 2) * gap, x0 = side < 0 ? x + w : x, dx = q.x - x0, dy = q.y - y; q.el.style.transform = `translate(${x.toFixed(1)}px,${(y - 13).toFixed(1)}px)`; const l = q.el.lastElementChild; l.style.left = side < 0 ? '100%' : 0; l.style.width = Math.hypot(dx, dy).toFixed(1) + 'px'; l.style.transform = `rotate(${Math.atan2(dy, dx).toFixed(4)}rad)`; });
 }
 const trayTag = a => () => P.tray.v > .8 ? [sin(a) * 4.0, TY - .2, cos(a) * 4.2] : null;
 const toolTop = i => { const o = live3.find(l => l.i === i && !l.gone); if (!o || o.sc < .25) return null; const g = o.c.g; return [g.position.x, g.position.y + (o.c.top + .26) * o.sc, g.position.z]; };
@@ -166,7 +174,7 @@ function labels() {
   const n = S.step; if (n === 6) return setPins([{ text: PLACES[S.place].tools[S.pick][1], cls: 'one', up: -18, at: trayTag(0) }]); if (n === 1) setPins([{ text: role().place, at: () => Math.abs(P.ring.v - P.ring.t) < .3 && P.open.v > .8 ? [0, worlds[S.role].w.top + .45, 0] : null }]);
   else if (n === 2) setPins(top3().map((x, i) => ({ text: x, cls: 'tag', up: -16, act: 'peek' + order()[i], aria: 'Try ' + x, at: trayTag(TA[i]) })));
   else if (n === 3) { const K = tools(), m = K.length; setPins([0, 1, m - 1].map((d, i) => { const j = (S.tool + d) % m; return { text: String(j + 1), cls: 'num' + (i ? '' : ' on'), up: 22, act: 'pin' + j, aria: `${j + 1}, ${K[j]}`, at: () => toolTop(i) }; })); }
-  else if (n === 4) setPins(order().slice(0, 3).map((j, i) => ({ text: String(i + 1), cls: 'num' + (i ? '' : ' on'), up: 22, act: 'first' + j, aria: `Open ${tools()[j]} first`, at: () => toolTop(i) }))); else setPins([]);
+  else if (n === 4) setPins(order().slice(0, 3).map((j, i) => ({ text: String(i + 1), cls: 'num' + (i ? '' : ' on'), up: 22, act: 'first' + j, aria: `Open ${tools()[j]} first`, at: () => toolTop(i) }))); else setPins(n === 7 ? (tool3(S.name).t.notes || []).map(x => ({ ...x, cls: 'note' })) : []);
 }
 
 /* ---------- actions ---------- */
