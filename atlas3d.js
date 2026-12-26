@@ -156,7 +156,13 @@
     var mods = {};
     (bodySrc.modules || []).forEach(function (x) { mods[x] = 1; });
     out.sources = m.sources.filter(function (x) { return x.id !== "body"; });
-    out.chunks = (m.chunks || []).filter(function (c) { return c.src !== 2; });
+    var chunkMap = {};
+    out.chunks = [];
+    (m.chunks || []).forEach(function (c, oi) { if (c.src !== 2) { chunkMap[oi] = out.chunks.length; out.chunks.push(c); } });
+    // Keep part indices intact so canon/concept references stay valid while remapping chunk indices.
+    out.parts = (m.parts || []).map(function (a) {
+      var copy = a.slice(); copy[5] = chunkMap[a[5]] != null ? chunkMap[a[5]] : -1; return copy;
+    });
     out.planes = {};
     Object.keys(m.planes || {}).forEach(function (x) { if (!mods[x]) out.planes[x] = m.planes[x]; });
     out.canon = {};
@@ -2622,6 +2628,229 @@
   }
   if (G.addEventListener) G.addEventListener("resize", function () { if (isOpen()) { resizeCanvas(); if (st.imm) paintImmCt(); } });
 
+  /* ---------- organ score view (ICU timeline, item 008) ---------- */
+  var ORGAN_COL = ["#2f9e6e", "#b9b02f", "#e39a2d", "#dd6231", "#b3262e"], ORGAN_NONE = "#8b939d";
+  var ORGAN_BRAIN_IDS = ["ZA_White_matter_of_telencephalon_l", "ZA_White_matter_of_telencephalon_r"];
+  var OFS = [
+    "precision mediump float;",
+    "varying vec3 vN; varying vec3 vP; varying vec3 vState; varying float vFade;",
+    "uniform vec3 uEye;",
+    "void main(){",
+    " if (vFade > 0.5) discard;",
+    " vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;",
+    " vec3 L = normalize(vec3(-0.45, 0.8, 0.55)); vec3 V = normalize(uEye - vP);",
+    " float wrap = max((dot(n, L) + 0.35) / 1.35, 0.0); float hemi = 0.5 + 0.5 * n.y;",
+    " float fill = max(dot(n, normalize(vec3(0.6, 0.15, -0.45))), 0.0);",
+    " float rim = pow(1.0 - max(dot(n, V), 0.0), 3.0);",
+    " vec3 amb = mix(vec3(0.28, 0.28, 0.28), vec3(0.40, 0.41, 0.42), hemi);",
+    " vec3 c = vState * (amb + 0.62 * wrap + vec3(0.10, 0.12, 0.15) * fill) + rim * 0.08;",
+    " gl_FragColor = vec4(c, 1.0);",
+    "}"].join("\n");
+
+  // Maps SOFA-2 organ scores (0..4 or null) onto Atlas body (src 3) part indices and colours.
+  // Blood has no single organ mesh, so it is returned in unmapped and stays in the text list.
+  function organColorMap(d, scores, palette, noneHex) {
+    var pal = palette || ORGAN_COL, none = noneHex || ORGAN_NONE, sc = scores || {};
+    var c = (d && d.canon) || {}, parts = (d && d.parts) || [], chunks = (d && d.chunks) || [];
+    var byId = (d && d.byId) || {};
+    function onlyAtlas(list) { return (list || []).filter(function (i) { return parts[i] && parts[i].src === 3; }); }
+    var brain = ORGAN_BRAIN_IDS.map(function (id) { return byId[id]; }).filter(function (i) { return i != null && parts[i] && parts[i].src === 3; });
+    if (!brain.length) brain = onlyAtlas(c.BRAIN && c.BRAIN.atlas);
+    if (!brain.length) brain = onlyAtlas(c.BRAINSTEM && c.BRAINSTEM.atlas);
+    var liverAll = onlyAtlas(c.LIVER && c.LIVER.atlas);
+    var liver = liverAll.filter(function (i) { var ch = chunks[parts[i].chunk]; return ch && ch.id === "za-digestive-organ-18"; });
+    if (!liver.length) liver = liverAll;
+    var organs = {
+      brain: brain,
+      lungs: onlyAtlas(c.LUNG && c.LUNG.atlas),
+      heart: onlyAtlas(c.HEART && c.HEART.atlas),
+      liver: liver,
+      kidneys: onlyAtlas(c.KIDNEY && c.KIDNEY.atlas)
+    };
+    var map = {}, chSet = {}, chIds = [], allIdx = [];
+    ["brain", "lungs", "heart", "liver", "kidneys"].forEach(function (k) {
+      var raw = sc[k], s = raw != null && raw !== "" && isFinite(+raw) && +raw >= 0 && +raw <= 4 && Math.floor(+raw) === +raw ? +raw : null;
+      var col = s == null ? none : (pal[s] || none);
+      organs[k].forEach(function (i) {
+        map[i] = { organ: k, score: s, color: col };
+        allIdx.push(i);
+        var ch = chunks[parts[i].chunk];
+        if (ch && !chSet[ch.id]) { chSet[ch.id] = 1; chIds.push(ch.id); }
+      });
+    });
+    return { organs: organs, parts: map, all: allIdx, chunks: chIds, unmapped: ["blood"] };
+  }
+
+  // Embeds a small interactive organ view inside host, reusing this module's manifest, chunk cache,
+  // and WebGL helpers. Never touches the full-screen ATLAS3D overlay state.
+  function mountOrgans(host, initialScores, opts) {
+    opts = opts || {};
+    var dead = false, raf = 0, timer = 0, gl = null, cv = null, prog = null, stateTex = null, stateData = null;
+    var bufs = [], cam = { target: [0, 1.32, 0], yaw: 0.28, pitch: 0.06, dist: 1.5 };
+    var data = null, curScores = initialScores || {}, ready = false, ptrs = {}, last = null, dragging = false;
+    var bg = opts.bg || [0.027, 0.075, 0.094], palette = opts.palette || ORGAN_COL, noneHex = opts.none || ORGAN_NONE;
+    function fail(reason) {
+      if (dead) return;
+      dispose();
+      if (opts.onError) opts.onError(reason || "error");
+    }
+    function draw() {
+      if (dead || !gl || !cv) return;
+      var dpr = Math.min(G.devicePixelRatio || 1, 2);
+      var w = Math.max(1, Math.round(cv.clientWidth * dpr)), h = Math.max(1, Math.round(cv.clientHeight * dpr));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(bg[0], bg[1], bg[2], 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      if (!bufs.length) return;
+      var eye = eyeFrom(cam), near = Math.max(0.01, cam.dist * 0.05), far = cam.dist * 10 + 4;
+      var vp = mul(perspective(34, w / Math.max(1, h), near, far), lookAt(eye, cam.target, [0, 1, 0]));
+      gl.useProgram(prog.p);
+      gl.uniformMatrix4fv(prog.u.uVP, false, new Float32Array(vp));
+      gl.uniform3f(prog.u.uOffset, 0, 0, 0);
+      gl.uniform3fv(prog.u.uEye, new Float32Array(eye));
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, stateTex); gl.uniform1i(prog.u.uState, 0);
+      for (var k = 0; k < bufs.length; k++) {
+        var b = bufs[k];
+        gl.bindBuffer(gl.ARRAY_BUFFER, b.vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, b.nb); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.SHORT, true, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, b.pb); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.UNSIGNED_SHORT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b.ib);
+        gl.drawElements(gl.TRIANGLES, b.n, gl.UNSIGNED_INT, 0);
+      }
+    }
+    function scheduleDraw() {
+      if (dead || raf) return;
+      if (G.requestAnimationFrame) raf = G.requestAnimationFrame(function () { raf = 0; draw(); });
+      else draw();
+    }
+    function applyColors(sc) {
+      curScores = sc || {};
+      if (!gl || !data || !stateData) return;
+      for (var i = 0; i < stateData.length; i++) stateData[i] = 0;
+      var m = organColorMap(data, curScores, palette, noneHex);
+      Object.keys(m.parts).forEach(function (k) {
+        var o = (+k) * 4, rgb = hexRgb(m.parts[k].color);
+        if (o + 3 >= stateData.length) return;
+        stateData[o] = Math.round(rgb[0] * 255);
+        stateData[o + 1] = Math.round(rgb[1] * 255);
+        stateData[o + 2] = Math.round(rgb[2] * 255);
+        stateData[o + 3] = 255;
+      });
+      gl.bindTexture(gl.TEXTURE_2D, stateTex);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, stateData);
+      scheduleDraw();
+    }
+    function onLost(e) { e.preventDefault(); fail("lost"); }
+    function onDown(e) { ptrs[e.pointerId] = [e.clientX, e.clientY]; dragging = true; last = ptrs[e.pointerId]; try { cv.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }
+    function onMove(e) {
+      if (!dragging || !ptrs[e.pointerId] || !last) return;
+      var dx = e.clientX - last[0], dy = e.clientY - last[1];
+      last = [e.clientX, e.clientY]; ptrs[e.pointerId] = last;
+      cam.yaw -= dx * 0.01;
+      cam.pitch = Math.max(-1.2, Math.min(1.2, cam.pitch + dy * 0.008));
+      scheduleDraw();
+    }
+    function onUp(e) { delete ptrs[e.pointerId]; if (!Object.keys(ptrs).length) { dragging = false; last = null; } }
+    function onWheel(e) { e.preventDefault(); cam.dist = Math.max(0.45, Math.min(4, cam.dist * (e.deltaY > 0 ? 1.1 : 0.9))); scheduleDraw(); }
+    function onKey(e) {
+      if (e.key === "ArrowLeft") { cam.yaw += 0.22; scheduleDraw(); e.preventDefault(); }
+      else if (e.key === "ArrowRight") { cam.yaw -= 0.22; scheduleDraw(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { cam.pitch = Math.min(1.2, cam.pitch + 0.15); scheduleDraw(); e.preventDefault(); }
+      else if (e.key === "ArrowDown") { cam.pitch = Math.max(-1.2, cam.pitch - 0.15); scheduleDraw(); e.preventDefault(); }
+    }
+    function dispose() {
+      if (dead) return;
+      dead = true;
+      if (timer) { G.clearTimeout(timer); timer = 0; }
+      if (raf && G.cancelAnimationFrame) { G.cancelAnimationFrame(raf); raf = 0; }
+      if (cv) {
+        cv.removeEventListener("webglcontextlost", onLost);
+        cv.removeEventListener("pointerdown", onDown);
+        cv.removeEventListener("pointermove", onMove);
+        cv.removeEventListener("pointerup", onUp);
+        cv.removeEventListener("pointercancel", onUp);
+        cv.removeEventListener("wheel", onWheel);
+        cv.removeEventListener("keydown", onKey);
+      }
+      if (gl) {
+        bufs.forEach(function (b) { [b.vb, b.nb, b.pb, b.ib].forEach(function (x) { try { gl.deleteBuffer(x); } catch (e) {} }); });
+        try { if (stateTex) gl.deleteTexture(stateTex); if (prog) gl.deleteProgram(prog.p); } catch (e2) {}
+        try { var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); } catch (e3) {}
+      }
+      bufs = []; gl = null; prog = null; stateTex = null; stateData = null;
+      if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
+      cv = null;
+    }
+    try {
+      cv = G.document.createElement("canvas");
+      cv.className = "tm-3d-cv";
+      cv.tabIndex = 0;
+      cv.setAttribute("role", "img");
+      cv.setAttribute("aria-label", opts.label || "3D organ scores");
+      gl = cv.getContext("webgl", { antialias: true, alpha: false, depth: true, preserveDrawingBuffer: false });
+      if (!gl || !gl.getExtension("OES_element_index_uint") || gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 1) {
+        if (opts.onError) opts.onError("webgl");
+        return { update: function () {}, dispose: dispose };
+      }
+      prog = program(gl, VS, OFS);
+      stateData = new Uint8Array(STATE_W * STATE_W * 4);
+      stateTex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, stateTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, STATE_W, STATE_W, 0, gl.RGBA, gl.UNSIGNED_BYTE, stateData);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+      cv.addEventListener("webglcontextlost", onLost, false);
+      cv.addEventListener("pointerdown", onDown);
+      cv.addEventListener("pointermove", onMove);
+      cv.addEventListener("pointerup", onUp);
+      cv.addEventListener("pointercancel", onUp);
+      cv.addEventListener("wheel", onWheel, { passive: false });
+      cv.addEventListener("keydown", onKey);
+      host.appendChild(cv);
+    } catch (e) {
+      fail("webgl");
+      return { update: function () {}, dispose: dispose };
+    }
+    timer = G.setTimeout(function () { if (!ready) fail("timeout"); }, opts.timeout || 12000);
+    loadManifest().then(function (d) {
+      if (dead) return;
+      data = d;
+      var m = organColorMap(d, curScores, palette, noneHex);
+      if (!m.chunks.length) throw new Error("no organ meshes");
+      var lod = atlasLod(d) || [];
+      var byOf = {}; lod.forEach(function (c) { byOf[c.of] = c; });
+      var want = m.chunks.map(function (id) {
+        var full = d.chunks.filter(function (c) { return c.id === id; })[0];
+        return byOf[id] || full;
+      }).filter(Boolean);
+      if (want.length !== m.chunks.length) throw new Error("missing chunks");
+      return Promise.all(want.map(function (c) {
+        return fetchChunk(c).then(function (raw) { return inflate(raw, c.bytes); }).then(function (buf) {
+          if (dead || !gl) return;
+          var vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(buf, c.pos, c.v * 3), gl.STATIC_DRAW);
+          var nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Int16Array(buf, c.nrm, c.v * 3), gl.STATIC_DRAW);
+          var pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Uint16Array(buf, c.pid, c.v), gl.STATIC_DRAW);
+          var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(buf, c.idx, c.i), gl.STATIC_DRAW);
+          bufs.push({ vb: vb, nb: nb, pb: pb, ib: ib, n: c.i });
+        });
+      })).then(function () {
+        if (dead || !gl) return;
+        G.clearTimeout(timer); timer = 0; ready = true;
+        var b = unionBounds(d, m.all);
+        if (b) {
+          var aspect = cv.clientWidth / Math.max(1, cv.clientHeight || 1);
+          cam.target = center(b);
+          cam.dist = fitBox(b, { yaw: cam.yaw, pitch: cam.pitch }, 34, aspect || 0.6) * 1.06;
+        }
+        applyColors(curScores);
+        if (opts.onReady) opts.onReady(m);
+      });
+    }).catch(function () { fail("load"); });
+    return { update: applyColors, setBg: function (rgb) { bg = rgb; scheduleDraw(); }, dispose: dispose };
+  }
+
   /* ---------- exports ---------- */
   G.ATLAS3D = G.ATLAS3D || {};
   G.ATLAS3D.enabled = enabled;
@@ -2639,6 +2868,7 @@
   G.ATLAS3D.setSource = setSource;
   G.ATLAS3D.setPlane = setPlane;
   G.ATLAS3D.setLod = setLod;
+  G.ATLAS3D.mountOrgans = mountOrgans;
   G.ATLAS3D._state = st;
   G.ATLAS3D._select = select;
   G.ATLAS3D._sheetHtml = sheetHtml;
@@ -2657,7 +2887,8 @@
     mediaBase: mediaBase, mediaUrl: mediaUrl, imgUrl: imgUrl,
     ghostAlpha: ghostAlpha, freeClip: freeClip, layerSnap: layerSnap, pushHist: pushHist, progressLabel: progressLabel,
     serializeView: serializeView, restoreView: restoreView, quizPool: quizPool, fileSlug: fileSlug, creditLine: creditLine, wrapLines: wrapLines,
-    immRegionSlices: immRegionSlices, immShownX: immShownX, immNearestPin: immNearestPin, immNearestSlice: immNearestSlice, immPlaceLabels: immPlaceLabels, immWindowUrl: immWindowUrl
+    immRegionSlices: immRegionSlices, immShownX: immShownX, immNearestPin: immNearestPin, immNearestSlice: immNearestSlice, immPlaceLabels: immPlaceLabels, immWindowUrl: immWindowUrl,
+    organColorMap: organColorMap
   };
   G.ATLAS3D._version = "1.0";
 
