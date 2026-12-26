@@ -62,7 +62,7 @@
      tools: the persona's own modules first, in the order they should meet them. */
   var FAMILY = {
     student: { story: "p_student", demo: "student", name: "MBBS student",
-      tools: ["prep", "clinix", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "askai", "guidelines"],
+      tools: ["prep", "clinix", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "otos", "askai", "guidelines"],
       line: "Questions for your exams, clinical skills step by step, and the visual subjects learned by doing." },
     intern: { story: "p_intern", demo: "intern", name: "Intern",
       tools: ["prep", "calculators", "clinix", "drugmenu", "dosecalc", "kxlearn", "askai", "guidelines"],
@@ -106,9 +106,9 @@
     "Medical Oncology": ["oncohome", "staging", "oncotree"], "Radiation Oncology": ["oncohome", "staging"], "Surgical Oncology": ["surgx", "staging", "oncohome"],
     "Radiodiagnosis": ["atlas", "thorex"], "Respiratory Medicine": ["thorex", "narke"], "Nephrology": ["dosecalc", "electrolytes"],
     "Endocrinology": ["insulin"], "Infectious Diseases": ["antibiogram", "syndromes"], "Microbiology": ["antibiogram", "syndromes"],
-    "Pharmacology": ["interactions", "drugmenu"], "Psychiatry": ["drugmenu", "interactions"], "Anatomy": ["atlas"],
+    "Pharmacology": ["interactions", "drugmenu"], "Psychiatry": ["psyche", "drugmenu", "interactions"], "Anatomy": ["atlas"],
     "Neonatology": ["neo"], "Emergency Medicine": ["codeblue", "icu"], "Critical Care Medicine": ["icu", "narke"],
-    "Ophthalmology": ["ophthalmos", "retinalscan"], "Anaesthesiology": ["narke"], "Obstetrics & Gynaecology": ["tokos"]
+    "Ophthalmology": ["ophthalmos", "retinalscan"], "Anaesthesiology": ["narke"], "Otorhinolaryngology (ENT)": ["otos", "surgx"], "Obstetrics & Gynaecology": ["tokos"]
   };
   // What residents and consultants add: the thesis and logbook for residents, the patients after discharge for consultants.
   var ROLE_ADD = { resident: ["research", "pglog"], consultant: ["followcare", "maitri", "docs"], clinic: [], mo: [] };
@@ -235,7 +235,7 @@
   // Tool names and icons from Home itself (home.js SMD_HOME_TOOLS), so the toolkit always matches the app.
   var FALLBACK = { prep: ["PrepNucleus", "NEET-PG and exam questions", "quiz"], clinix: ["CliniX", "Exam skills, step by step", "school"],
     surgx: ["SURGx", "Surgery notes and checklists", "content_cut"], ophthalmos: ["Ophthalmós", "Learn eye scans and images", "eye"],
-    narke: ["Anaesthetica", "Learn anaesthesia", "masks"], tokos: ["Tokós", "Learn O&G and CTG", "monitor_heart"],
+    psyche: ["Psychē", "Psychiatry on call and clinic", "self_improvement"], neuron: ["Neûron", "Find the lesion", "psychology"], otos: ["Otós", "Learn ear, nose and throat", "hearing"], narke: ["Anaesthetica", "Learn anaesthesia", "masks"], tokos: ["Tokós", "Learn O&G and CTG", "monitor_heart"],
     neo: ["Neonatal", "Newborn and NICU care", "child_care"], queue: ["OPD Queue", "Manage your OPD patients", "groups"],
     followcare: ["FollowCare", "Follow up after discharge", "health_and_safety"], antibiogram: ["Antibiogram", "Your local resistance", "biotech"],
     askai: ["Ask MaiK", "Ask any clinical question", "auto_awesome"], dictate: ["Dictate", "Speak, get a written note", "mic"],

@@ -81,7 +81,7 @@
     var m = SMv(); if (!m || !popFrom.has(el)) return false;
     var o = popFrom.get(el); popFrom.delete(el);
     el.style.transition = "none";
-    if (o) m.popOut(el); else m.sinkToEdge(el);
+    if (o) m.popOut(el, o); else m.sinkToEdge(el);
     return true;
   }
   function animateIn(el) {

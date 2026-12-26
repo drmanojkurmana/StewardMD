@@ -22,9 +22,11 @@
 .a3d-hit:last-child { border-bottom: 0; }
 .a3d-hit small { color: #9aa; flex: 0 0 auto; }
 
-.a3d-chips { padding: 2px 12px; flex: 0 0 auto; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.a3d-chips::-webkit-scrollbar { display: none; }
-.a3d-chips .atlas-chip { margin: 4px 0; }
+/* Every region and tool is on screen: rows wrap, nothing hides past the edge. */
+.a3d-chips { padding: 6px 12px; flex: 0 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.a3d-chips .atlas-chip { min-height: 44px; padding: 2px 4px; border-radius: 10px; white-space: normal; line-height: 1.15; text-align: center; }
+@media (max-width: 359px) { .a3d-chips .atlas-chip { font-size: 12px; } }
+@media (min-width: 700px) { .a3d-chips { display: flex; } .a3d-chips .atlas-chip { flex: 1 1 0; white-space: nowrap; } }
 
 .a3d-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
 #a3dCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
@@ -60,8 +62,23 @@
   flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px;
   background: #141414; border-top: 1px solid #222;
 }
-.a3d-tools { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
-.a3d-tools::-webkit-scrollbar { display: none; }
+.a3d-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+/* --k: buttons per row (atlas3d.js), so the rows come out even: 4 + 3, 5 + 4. Wide screens keep one row. */
+.a3d-tools .a3d-btn { flex: 1 1 auto; min-width: calc(100% / (var(--k, 5) + 1) + 1px); padding: 0 6px; }
+@media (min-width: 700px) { .a3d-tools .a3d-btn { min-width: 44px; } }
+.a3d-explode span { white-space: nowrap; }
+/* A phone on its side: the body fills the right half at full height, search and regions sit beside it. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .a3d-overlay.on:not(.a3d-immersive) { display: grid; grid-template: "top stage" auto "search stage" auto "src stage" auto "chips stage" minmax(0, 1fr) "foot bar" auto / minmax(0, 43fr) minmax(0, 57fr); }
+  .a3d-overlay:not(.a3d-immersive) > .atlas-top { grid-area: top; }
+  .a3d-overlay:not(.a3d-immersive) > .a3d-search { grid-area: search; }
+  .a3d-overlay:not(.a3d-immersive) > .a3d-src { grid-area: src; }
+  .a3d-overlay:not(.a3d-immersive) > .a3d-chips { grid-area: chips; align-content: start; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .a3d-overlay:not(.a3d-immersive) > .a3d-chips .atlas-chip { white-space: normal; font-size: 11.5px; padding: 2px 0; }
+  .a3d-overlay:not(.a3d-immersive) > .a3d-stage { grid-area: stage; }
+  .a3d-overlay:not(.a3d-immersive) > .a3d-bar { grid-area: bar; border-left: 1px solid #222; }
+  .a3d-overlay:not(.a3d-immersive) > .atlas-foot { grid-area: foot; align-self: end; }
+}
 .a3d-sliders { display: flex; gap: 14px; }
 .a3d-btn {
   flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 10px;
@@ -79,7 +96,7 @@
 .a3d-explode input { flex: 1 1 auto; min-width: 60px; accent-color: #43d9c6; }
 
 .a3d-src { display: flex; gap: 6px; padding: 6px 12px 0; flex: 0 0 auto; }
-.a3d-srcbtn { flex: 1 1 0; min-height: 36px; border-radius: 10px; border: 1px solid #333; background: #1c1e21; color: #ddd; font-size: 14px; cursor: pointer; }
+.a3d-srcbtn { flex: 1 1 0; min-height: 44px; border-radius: 10px; border: 1px solid #333; background: #1c1e21; color: #ddd; font-size: 14px; cursor: pointer; }
 .a3d-srcbtn.on { background: #43d9c6; color: #062; border-color: #43d9c6; font-weight: 700; }
 .a3d-label {
   position: absolute; left: 0; top: 0; z-index: 3; transform: translate(-50%, -140%); pointer-events: none;
@@ -220,9 +237,9 @@
 /* ---------- Immersive CT: the living body and its axial CT on one screen ---------- */
 .atlas-3d-card.imm { margin-top: 4px; }
 .atlas-3d-card.imm i { background: #ffd27a; color: #2a1d00; font-size: 14px; }
-.a3d-imm-regions { flex-wrap: nowrap; }
+.a3d-imm-regions { display: flex; }   /* six short words: one row, each as wide as its word, none cut off */
+.a3d-imm-regions .atlas-chip { flex: 1 1 auto; white-space: nowrap; }
 .a3d-imm-regions[hidden] { display: none; }
-.a3d-imm-regions .atlas-chip { flex: 0 0 auto; }
 .a3d-imm { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .a3d-imm-cap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 12px 6px; }
 .a3d-imm-cap b { color: #eee; font-size: 13px; font-weight: 700; }

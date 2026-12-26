@@ -279,6 +279,12 @@
       "label": "Merck Manual Professional, Ischemic Stroke",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/neurologic-disorders/stroke/ischemic-stroke"
+    },
+    {
+      "id": "c4",
+      "label": "AHA/ASA 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke",
+      "kind": "web",
+      "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
     }
   ],
   "valueTables": [
@@ -635,10 +641,22 @@
               "text": "Withhold if any present"
             },
             {
-              "text": "BP above 185/110 despite treatment; platelets below 100,000; HCT below 25%; glucose below 50 or above 400 mg/dL; heparin within 48 h with long PTT or high INR; rapidly improving symptoms; stroke or head injury within 3 months; prior ICH; major surgery within 14 days; minor symptoms; GI bleed within 21 days; recent MI; coma or stupor"
+              "text": "Current intracranial haemorrhage; extensive clear hypodensity on CT; BP above 185/110 despite treatment; platelets below 100,000; INR above 1.7, aPTT above 40 s or PT above 15 s; moderate or severe head injury, or intracranial or spinal surgery, within 14 days; spinal cord injury within 3 months; intra-axial brain tumour; infective endocarditis; aortic arch dissection; amyloid antibody treatment; minor non-disabling symptoms"
             }
           ],
-          "cite": "c2"
+          "cite": "c4"
+        },
+        {
+          "parameter": "Thrombolysis: decide case by case",
+          "cells": [
+            {
+              "text": "Weigh benefit against bleeding risk"
+            },
+            {
+              "text": "Previous ICH; ischaemic stroke within 3 months; moderate or severe head injury, or intracranial or spinal surgery, 14 days to 3 months ago; major non-CNS surgery within 10 days; GI or GU bleed within 21 days; active cancer; DOAC within 48 h; STEMI within 3 months"
+            }
+          ],
+          "cite": "c4"
         },
         {
           "parameter": "Administration and post-lysis care",

@@ -60,7 +60,7 @@
 
   /* Tissue colours fitted to real frames (see the header), as display colours. */
   var TISSUE = {
-    pharynx: [0.97, 0.47, 0.40], oesophagus: [0.95, 0.645, 0.665], stomach: [0.96, 0.555, 0.505], duodenum: [0.97, 0.625, 0.505],
+    pharynx: [0.97, 0.47, 0.40], oesophagus: [0.94, 0.70, 0.735], stomach: [0.96, 0.555, 0.505], duodenum: [0.97, 0.625, 0.505],
     rectum: [0.97, 0.40, 0.285], colon: [0.97, 0.41, 0.285], flexSpleen: [0.93, 0.405, 0.32], flexLiver: [0.93, 0.40, 0.31], caecum: [0.97, 0.40, 0.25],
     antrum: [0.96, 0.53, 0.455], polyp: [0.95, 0.44, 0.33], adenoma: [0.93, 0.375, 0.285]
   };
@@ -115,6 +115,7 @@
   // Edge of a flat slit (half width a, half height b) at angle th from 12 o'clock.
   function slitR(th, a, b) { var c = Math.cos(th) / b, s = Math.sin(th) / a; return 1 / Math.sqrt(c * c + s * s); }
   var PLATE = 13.4;             // where the larynx and the closed hypopharynx face the scope
+  var THROAT = 1.5;             // how much wider the space in front of the larynx is than the pipe above it
   var bare = false;             // over a video frame the folds are the video's own: growths stand on a plain tube
   /* The colon's folds at s, th: [radius multiplier, crest]. They depend only on the patient and the air, so the mesh keeps the
      rings it has worked out (foldRing) and only what moves is worked out every frame. */
@@ -155,7 +156,7 @@
       d = s - 87.2 - 0.3 * (1 - Math.cos(th - clockRad(3))); k = gauss(d, d < 0 ? 0.3 : 0.17) * clockMask(th, 3, 3.6); m *= 1 - 0.24 * k; crest = Math.max(crest, k);
     }
     if (s > 88.4) {   // the three taeniae run together on the pole as low bands
-      k = Math.pow(0.5 + 0.5 * Math.cos(3 * th + 0.9 * Math.sin(th + 0.6) - 0.7), 5) * smooth((s - 88.4) / 1.2); m *= 1 - 0.24 * k; crest = Math.max(crest, 0.8 * k);
+      k = Math.pow(0.5 + 0.5 * Math.cos(3 * th + 1.3 * Math.sin(th + 0.6 + 0.5 * (s - 90)) + 0.8 * (s - 90) - 0.7), 2.4) * smooth((s - 88.6) / 1.4) * (0.65 + 0.35 * Math.sin(th + 2.2)); m *= 1 - 0.15 * k; crest = Math.max(crest, 0.45 * k);
     }
     FO[0] = m; FO[1] = crest; return FO;
   }
@@ -184,7 +185,9 @@
     if (rt.id === "ogd") {
       m *= 1 + 0.018 * Math.sin(5 * th + s * 0.7) + 0.012 * Math.sin(3 * th - s * 1.3);
       // The pharynx draws in towards the larynx, so the wall runs smoothly into the plate that faces the scope (buildLarynx).
-      if (s < PLATE) { k = Math.max(0, (s - PLATE + 2.4) / 1.923); m *= 1 - 0.22 * k * k; }
+      // It is a wide space, not a pipe: it opens below the tongue, so the larynx fills the view as it does in life.
+      if (s < PLATE && throatOn(st)) { k = smooth((s - 7.4) / (RIM - 7.5)); m = lerp(m * (1 + 0.6 * k), rimAt(th) / Math.max(0.01, M.ringRadius(st, Math.max(z, 0.05), s) * Math.max(z, 0.05)), k); }
+      else if (s < PLATE) { k = Math.max(0, (s - PLATE + 2.4) / 1.923); m *= (1 + THROAT * smooth((s - 8.4) / 3.6)) * (1 - 0.14 * k * k); }
       if (s > PLATE - 0.2 && s < 20.5) {
         // Hypopharynx into the upper sphincter: a flat slit from side to side that the tip and a little air part.
         k = smooth((s - PLATE + 0.2) / 0.4) * smooth((20.5 - s) / 2.0) * smooth((z - 0.35) / 1.1);
@@ -193,12 +196,15 @@
       if (s > 18.5 && s < 39.6) {
         // Air holds the oesophagus round; without it, it falls into lengthwise folds that meet in the middle.
         var soft = smooth((s - 18.5) / 2) * smooth((39.6 - s) / 0.8), shut = 1 - smooth((air - 0.12) / 0.42);
-        var turn = th + 0.18 * Math.sin(s * 0.53) + 0.04 * breath(t);
-        var wv = 0.5 + 0.5 * Math.cos(5 * turn + 0.85 * Math.sin(2 * th + 0.6 * s));
-        k = Math.pow(wv, 1.4) * (0.75 + 0.25 * Math.cos(th * 3 - s * 0.34));
-        var fold = soft * smooth((z - 0.16) / 0.8);
-        m *= 1 - fold * (shut * (0.46 * k + 0.30 * (0.5 + 0.5 * Math.cos(2 * turn))) + (1 - shut) * (0.045 * k + 0.05 * Math.sin(th - 0.67 * s)));
-        crest = Math.max(crest, fold * shut * k); valley = Math.max(valley, fold * shut * (1 - k) * 0.8);
+        // Three broad folds of unequal width and depth press together, so the lumen is a small uneven cleft, off the middle, with a
+        // narrow crease running out between each pair. Along the wall the folds wander and one gives way to the next.
+        var turn = th + 0.28 * Math.sin(s * 0.47) + 0.04 * breath(t), fa = 3 * turn + 1.25 * Math.sin(turn + 0.9) + 0.95 * Math.sin(2 * turn + 2.2 + 0.5 * s) + 0.35 * Math.sin(1.3 * s);
+        var wv = 0.5 + 0.5 * Math.cos(fa), cre = Math.pow(1 - wv, 4.5) * (0.55 + 0.45 * Math.sin(turn + 2.6 + 0.3 * s)), big = 0.80 + 0.20 * Math.sin(turn + 1.1 + 0.4 * s);
+        k = 1 - cre;
+        var fold = soft * smooth((z - 0.12) / 0.55), pinch = soft * smooth((z + 0.1) / 1.5);
+        m *= 1 - shut * (fold * 0.26 * big * k + pinch * 0.62 * big * (0.55 + 0.45 * k)) - (1 - shut) * fold * (0.045 * Math.pow(0.5 + 0.5 * Math.cos(5 * turn + 0.85 * Math.sin(2 * th + 0.6 * s)), 1.4) + 0.05 * Math.sin(th - 0.67 * s));
+        m *= 1 + shut * pinch * 0.16 * Math.cos(th - 2.2 - 0.3 * s);
+        crest = Math.max(crest, fold * shut * k * 0.5); valley = Math.max(valley, fold * shut * cre * 0.8);
         // Primary peristalsis: a ring of contraction runs down every 9 seconds.
         var ph = (t % 9) / 4;
         if (ph < 1) { k = gauss(s - (19 + ph * 20.5), 1.1) * (1 - 0.55 * air); m *= 1 - 0.30 * k * near; crest = Math.max(crest, 0.5 * k); }
@@ -223,13 +229,12 @@
         var cav = stomachOpen(s), ends = smooth((s - 41.2) / 1.6) * smooth((54.5 - s) / 2.0), full = clamp(1.5 - air, 0.45, 1);
         m *= 1 + cav * (0.45 + 0.75 * clockMask(th, 7, 4.5));
         // Thick rugae run along the greater curve, still there with air in; tortuous thinner ones lie between them.
-        k = Math.pow(0.5 + 0.5 * Math.cos(7 * th + 1.1 * Math.sin(s * 0.8 + th * 1.7) + 0.4 * Math.sin(s * 2.3)), 1.2);
-        mask = clockMask(th, 7, 4.4) * ends * full;
-        m *= 1 - 0.34 * k * mask; crest = Math.max(crest, k * mask);
-        valley = Math.max(valley, Math.pow(1 - k, 1.6) * mask * smooth((z - 0.6) / 1.4));
-        var rid = Math.pow(0.5 + 0.5 * Math.cos(9 * th + 1.4 * Math.sin(s * 0.85 + th) + 0.7 * Math.sin(s * 1.9 + 1.3)), 1.6) * (0.6 + 0.4 * Math.sin(s * 1.4 + 4 * th));
-        mask = clockMask(th, 6, 5.4) * smooth((s - 40.7) / 1.6) * smooth((54.8 - s) / 2.2) * smooth((z - 0.6) / 1.0);
-        m *= 1 - 0.17 * clamp(1.4 - air, 0.4, 1) * rid * mask; crest = Math.max(crest, 0.8 * rid * mask); valley = Math.max(valley, 0.75 * mask * (1 - rid) * clamp(1.4 - air, 0.4, 1));
+        // Their course is bent by slow waves that never repeat together, and here and there one fold runs out and its neighbours close up.
+        var wob = 0.15 * Math.sin(2 * th + 0.83 * s + 1.0) + 0.11 * Math.sin(3 * th - 1.31 * s + 2.3) + 0.07 * Math.sin(th + 2.17 * s + 0.4), die = 0.40 + 0.60 * smooth((0.62 + 0.30 * Math.sin(3 * th + 1.13 * s + 0.7) + 0.22 * Math.sin(5 * th - 1.9 * s)) / 0.45);
+        k = ruga(9 * th + 6.0 * wob + 0.9 * Math.sin(s * 1.25 + 2 * th));
+        mask = clockMask(th, 6.6, 5.7) * ends * full * die * near; mask = Math.min(1, mask * 1.25);
+        m *= 1 - 0.38 * (k - 0.35) * mask; crest = Math.max(crest, smooth((k - 0.45) / 0.5) * mask);
+        valley = Math.max(valley, Math.pow(1 - k, 1.4) * mask * smooth((z - 0.4) / 1.0));
         // Angulus: the arch of the lesser curve between body and antrum.
         k = gauss(s - 53, 0.55) * clockMask(th, 12, 3.6); m *= 1 - 0.4 * k; crest = Math.max(crest, k);
       }
@@ -238,9 +243,9 @@
         var ap = (t % 7) / 2.6;
         if (ap < 1) { k = gauss(s - (54.5 + ap * 6.6), 0.9); m *= 1 - 0.22 * k * near; crest = Math.max(crest, k * 0.5); }
         if (s > 57.6) {
-          var pr = 0.5 + 0.5 * Math.cos(4 * th + 0.9 * Math.sin(2 * th + s * 0.8) + 0.9);
+          var pr = 0.5 + 0.5 * Math.cos(5 * th + 1.7 * Math.sin(th + s * 0.9) + 0.9 * Math.sin(2 * th + s * 0.8) + 0.9);
           k = Math.pow(pr, 3) * (0.55 + 0.45 * Math.sin(3 * th + 1.7)) * smooth((s - 57.6) / 1.6) * smooth((61.3 - s) / 0.5) * near;
-          m *= 1 - 0.20 * k; crest = Math.max(crest, k); valley = Math.max(valley, Math.pow(1 - pr, 4) * 0.5 * smooth((s - 58.4) / 1.6) * smooth((61.5 - s) / 0.6) * near);
+          m *= 1 - 0.13 * k; crest = Math.max(crest, 0.6 * k); valley = Math.max(valley, Math.pow(1 - pr, 4) * 0.22 * smooth((s - 58.4) / 1.6) * smooth((61.5 - s) / 0.6) * near);
         }
       }
       if (s > 60.4 && s < 63.2) {
@@ -412,7 +417,7 @@
     return g;
   }
   /* Put shape g on the wall at s, th with radius R (scene units). fine: pattern repeats per cm. */
-  function growth(B, st, g, s, th, R, t, sway, fine) {
+  function growth(B, st, g, s, th, R, t, sway, fine, rot) {   // rot: [cos, sin] turns it in the plane of the wall
     var rt = M.ROUTES[st.routeId], z = s - st.s, rad = M.ringRadius(st, z, s) * z, tw = M.twist(st), base = B.nv;
     if (base + g.nr * g.nc > MAXV) return;
     var F = wallFrame(st, s, th, t, sway), n = F.n, tS = F.tS, q = wallScreen(st, s, th - 0.05, t, sway);
@@ -420,7 +425,8 @@
     bt = norm([bt[0] - n[0] * d - tS[0] * e, bt[1] - n[1] * d - tS[1] * e, bt[2] - n[2] * d - tS[2] * e]);
     var hc = cross(tS, bt), hand = hc[0] * n[0] + hc[1] * n[1] + hc[2] * n[2] > 0 ? 1 : -1, tint = tissueAt(rt, s).slice();
     for (var k = 0; k < g.nr * g.nc; k++) {
-      var x = g.p[k * 3] * R, y = g.p[k * 3 + 1] * R, h = g.p[k * 3 + 2] * R, sa = s + x, ta = th - y / Math.max(rad, 0.2);
+      var x = g.p[k * 3] * R, y = g.p[k * 3 + 1] * R, h = g.p[k * 3 + 2] * R; if (rot) { var x0 = x; x = x0 * rot[0] - y * rot[1]; y = x0 * rot[1] + y * rot[0]; }
+      var sa = s + x, ta = th - y / Math.max(rad, 0.2);
       var p = wallScreen(st, Math.max(sa, st.s + 0.1), ta, t, sway), a = ta + tw, f = smooth((g.p[k * 3 + 2] - 0.25) / 0.6), m = k * 6, w = g.s[m + 4];
       h -= 0.014 * (1 - smooth(Math.floor(k / g.nc) / 3));   // the very rim dips under the wall, so no edge can show
       var px = p.x * p.z - h * Math.sin(a), py = -p.y * p.z - h * Math.cos(a), pz = p.z;
@@ -508,25 +514,29 @@
   }
 
   /* Peptic ulcers, Forrest classes: a crater with an undermined, swollen edge, a fibrin floor and the stigma in its middle. */
-  var ULCER = [[1.9, 0], [1.6, 0.012], [1.35, 0.06], [1.17, 0.125], [1.04, 0.135], [0.96, 0.06], [0.92, -0.06], [0.84, -0.15], [0.62, -0.19], [0.36, -0.20], [0.16, -0.20], [0, -0.20]];
+/* The crater follows a front-on picture (lx-f-III-bulb-04.jpg; the other classes share its outline), which is also its skin:
+     edge distance every 7.5 degrees clockwise from 3 o'clock, 1 = the mean. UC: the crater's middle in the picture and its mean radius. */
+  var ULCER_EDGE = [1.09, 1.14, 1.11, 1.02, 0.91, 0.87, 0.88, 0.90, 0.97, 0.98, 0.97, 0.98, 1.05, 1.08, 1.15, 1.22, 1.25, 1.18, 1.02, 0.93, 0.92, 0.92, 0.94, 0.95, 0.96, 0.92, 0.87, 0.86, 0.84, 0.86, 0.91, 0.95, 0.98, 1.04, 1.05, 0.99, 1.00, 1.03, 1.06, 1.12, 1.22, 1.19, 1.09, 0.98, 0.95, 0.94, 0.85, 0.91];
+  var UC = [0.511, 0.508, 0.2387];
+  function ulcerEdge(a) { var x = ((a / TAU) % 1 + 1) % 1 * 48, i = Math.floor(x), k = smooth(x - i); return lerp(ULCER_EDGE[i % 48], ULCER_EDGE[(i + 1) % 48], k); }
+  var ULCER = [[1.98, 0], [1.75, 0.012], [1.52, 0.07], [1.30, 0.155], [1.12, 0.165], [1.02, 0.09], [0.97, -0.02], [0.88, -0.13], [0.64, -0.185], [0.36, -0.20], [0.16, -0.205], [0, -0.205]];
   function ulcerShape(cls, seed) {
     var sd = seed % 89;
     return shape("ulcer|" + cls + "|" + sd, {
       rows: 41, cols: 65, cut: 1.25,
       at: function (u, a) {
-        var c = curve(ULCER, u), wob = 1 + 0.09 * Math.sin(2 * a + sd) + 0.07 * Math.sin(3 * a + sd * 1.9) + 0.035 * Math.sin(6 * a + sd) + 0.02 * Math.sin(11 * a), r = c[0];
-        var x = r * lerp(1, wob, smooth((1.9 - r) / 0.5)) * 1.12 * Math.cos(a), y = r * lerp(1, wob, smooth((1.9 - r) / 0.5)) * Math.sin(a), h = c[1];
+        var c = curve(ULCER, u), r = c[0], wob = lerp(1, ulcerEdge(a), smooth((1.95 - r) / 0.7)), x = r * wob * Math.cos(a), y = r * wob * Math.sin(a), h = c[1];
         h += smooth((1.85 - r) / 0.3) * smooth((r - 1.0) / 0.2) * 0.05 * Math.cos(7 * a + sd + r);                 // folds running to the edge
         if (r < 0.9) h += 0.05 * (vn3(x * 5 + sd, y * 5, 1) - 0.5) + 0.03 * (vn3(x * 11, y * 11 + sd, 2) - 0.5);      // an uneven floor
-        var dc = Math.sqrt(Math.pow(x - 0.08, 2) + Math.pow(y + 0.05, 2));
-        if (cls === "IIa") h += 0.25 * smooth((0.20 - dc) / 0.14);                                                 // the visible vessel
-        if (cls === "IIb") { var e = Math.sqrt(Math.pow((x - 0.05) / 0.62, 2) + Math.pow((y + 0.04) / 0.5, 2)) + 0.22 * (vn3(x * 3.1 + sd, y * 3.1, 4) - 0.5); h += 0.34 * Math.sqrt(Math.max(0, 1 - e * e)) * (0.8 + 0.4 * vn3(x * 4 + sd, y * 4, 6)); }
+        var dc = Math.sqrt(Math.pow(x - 0.05, 2) + Math.pow(y - 0.03, 2));
+        if (cls === "IIa") h += 0.22 * Math.sqrt(Math.max(0, 1 - Math.pow(dc / 0.25, 2)));                                                 // the visible vessel
+        if (cls === "IIb") { var e = Math.sqrt(Math.pow(x / 0.93, 2) + Math.pow(y / 0.98, 2)) + 0.22 * (vn3(x * 3.1 + sd, y * 3.1, 4) - 0.5); h += 0.36 * Math.sqrt(Math.max(0, 1 - e * e)) * (0.7 + 0.6 * vn3(x * 4 + sd, y * 4, 6)); }
         return [x, y, h];
       },
       skin: function (u, a, x, y, h) {
-        var r = curve(ULCER, u)[0], w, col, pat, li = 1, k = vn3(x * 3 + sd, y * 3, 3), k2 = vn3(x * 8 + sd, y * 8, 8), dc = Math.sqrt(Math.pow(x - 0.08, 2) + Math.pow(y + 0.05, 2));
+        var r = curve(ULCER, u)[0], w, col, pat, li = 1, k = vn3(x * 3 + sd, y * 3, 3), k2 = vn3(x * 8 + sd, y * 8, 8), dc = Math.sqrt(Math.pow(x - 0.05, 2) + Math.pow(y - 0.03, 2));
         if (r > 0.95) {   // swollen red edge fading into the mucosa
-          w = 0.85 * smooth((1.75 - r - 0.25 * (k - 0.5)) / 0.55); col = [0.93, lerp(0.30, 0.42, clamp((r - 1) / 0.6 + 0.4 * (k - 0.5), 0, 1)), lerp(0.25, 0.37, clamp((r - 1) / 0.6, 0, 1))]; pat = 0;
+          w = smooth((1.86 - r - 0.18 * (k - 0.5)) / 0.42); col = [0.93, lerp(0.30, 0.42, clamp((r - 1) / 0.6 + 0.4 * (k - 0.5), 0, 1)), lerp(0.25, 0.37, clamp((r - 1) / 0.6, 0, 1))]; pat = 0;
         } else {
           w = 1; pat = -1; var f = smooth((0.93 - r) / 0.16);
           col = [lerp(0.80, lerp(0.84, 0.93, k2), f), lerp(0.24, lerp(0.64, 0.80, k), f), lerp(0.20, lerp(0.47, 0.67, k * 0.7 + k2 * 0.3), f)];
@@ -534,7 +544,7 @@
           li = 0.72 + 0.28 * smooth((0.86 - r) / 0.2);
         }
         if (cls === "IIa") { var v = smooth((0.21 - dc) / 0.05); col = [lerp(col[0], 0.62, v), lerp(col[1], 0.12, v), lerp(col[2], 0.16, v)]; pat = lerp(pat, 0, v); li = lerp(li * (1 - 0.35 * gauss(dc - 0.22, 0.05)), 1, v); }
-        if (cls === "IIb") { var e = Math.sqrt(Math.pow((x - 0.05) / 0.62, 2) + Math.pow((y + 0.04) / 0.5, 2)) + 0.22 * (vn3(x * 3.1 + sd, y * 3.1, 4) - 0.5), cl = smooth((1.02 - e) / 0.07); col = [lerp(col[0], 0.36 + 0.16 * k2, cl), lerp(col[1], 0.05 + 0.04 * k2, cl), lerp(col[2], 0.055, cl)]; pat = lerp(pat, 0, cl); li *= 1 - 0.4 * gauss(e - 1.06, 0.08); }
+        if (cls === "IIb") { var e = Math.sqrt(Math.pow(x / 0.93, 2) + Math.pow(y / 0.98, 2)) + 0.22 * (vn3(x * 3.1 + sd, y * 3.1, 4) - 0.5), cl = smooth((1.02 - e) / 0.07); col = [lerp(col[0], 0.36 + 0.16 * k2, cl), lerp(col[1], 0.05 + 0.04 * k2, cl), lerp(col[2], 0.055, cl)]; pat = lerp(pat, 0, cl); li *= 1 - 0.4 * gauss(e - 1.06, 0.08); }
         if (cls === "IIc" && r < 0.9) { var sp = smooth((0.27 - Math.sqrt(Math.pow(x + 0.1, 2) + Math.pow((y - 0.08) * 1.4, 2)) - 0.16 * (k2 - 0.5)) / 0.08) + 0.8 * smooth((0.12 - Math.sqrt(Math.pow(x - 0.38, 2) + Math.pow(y + 0.28, 2)) - 0.1 * (k - 0.5)) / 0.05); sp = clamp(sp, 0, 1); col = [lerp(col[0], 0.30, sp), lerp(col[1], 0.17, sp), lerp(col[2], 0.13, sp)]; }
         if (cls === "Ia" || cls === "Ib") { var bl = smooth(((cls === "Ia" ? 0.42 : 0.55) - dc - 0.35 * (k - 0.5)) / 0.18); col = [lerp(col[0], 0.62, bl), lerp(col[1], 0.05, bl), lerp(col[2], 0.05, bl)]; pat = lerp(pat, 0, bl); }
         return [col[0], col[1], col[2], pat, w, li];
@@ -611,8 +621,8 @@
       var outer = M.ringRadius(st, za, PLATE - 0.477) * za * wallAt(st, PLATE - 0.477, a, t).m * 1.004, fit = 1.25 / outer;
       var inn = Math.min(outer - 0.02, M.ringRadius(st, zi, PLATE + 0.6) * zi * wallAt(st, PLATE + 0.6, a, t).m), r = lerp(inn, outer, Math.pow(u, 1.1));
       var X = r * Math.sin(a), Y = r * Math.cos(a), x = X, y = Y;
-      larynxDepth(x * fit, y * fit, br, o);
-      var slit = 1 - smooth((r - inn) / Math.min(0.22, 0.6 * (outer - inn))), d = lerp(o[0], 0.6, slit * slit), li = o[4] * (1 - 0.45 * slit);
+      larynxDepth(x * fit, y * fit, br, o); o[0] *= Math.max(1, 0.75 / fit);   // relief grows with the picture
+      var slit = 1 - smooth((r - inn) / Math.min(0.22, 0.6 * (outer - inn))), d = lerp(o[0], 0.6, slit * slit), li = o[4] * (1 - 0.45 * slit) * (1 - 0.55 * gauss(angGap(a, 0), 0.50) * smooth((r / outer - 0.62) / 0.38));
       var rs = smooth((r - outer + 0.62) / 0.62); var tt = clamp((r - outer + 0.62) / 0.62, 0, 1); d = (slit > 0.99 ? 0.6 : d * (1 - rs)) - (slit > 0.99 ? 0 : 1) * 0.62 * (1 - Math.sqrt(1 - 0.947 * tt * tt));   // an arc that leaves the wall at the wall's own slope
       var z = Math.max(0.06, zp + d);
       var f = clamp((z - za) / 0.977, 0, 1.6), px = lerp(c0.x * za, c1.x * (zp + 0.5), f) + X * ca + Y * sa, py = -lerp(c0.y * za, c1.y * (zp + 0.5), f) + Y * ca - X * sa;   // turned with the view
@@ -622,6 +632,79 @@
     if (B.nv < base + RO * CO) return;
     B.gridNormals(base, RO, CO, TOLENS);
     B.grid(base, RO, CO);
+  }
+
+  /* The epiglottis: a leaf standing on the front wall (12 o'clock) just above the larynx, leaning back over it, its sides curled
+     towards the larynx. Seen from above as an arch at the top of the view; the scope passes behind it. */
+  function buildEpiglottis(st, t, B, sway) {
+    var foot = 12.5, zb = foot - st.s; if (st.routeId !== "ogd" || zb < 0.4 || zb > 7) return;
+    var NR = 27, NC = 49, base = B.nv, tw = M.twist(st), ca = Math.cos(tw), sa = Math.sin(tw), T = TISSUE.pharynx, i, j;
+    var rb = M.ringRadius(st, zb, foot) * zb * wallAt(st, foot, 0, t).m, nod = 0.02 * breath(t);
+    for (i = 0; i < NR; i++) for (j = 0; j < NC; j++) {
+      var u = i / (NR - 1), a = (j % (NC - 1)) / (NC - 1) * TAU, e = clamp((u - 0.62) / 0.38, 0, 1), ac = Math.cos(a), up = Math.sin(a); ac = (ac < 0 ? -1 : 1) * Math.pow(Math.abs(ac), 0.8); up = (up < 0 ? -1 : 1) * Math.pow(Math.abs(up), 0.7);
+      var w = rb * lerp(0.44, 0.40, smooth(u / 0.5)) * Math.sqrt(Math.max(0, 1 - e * e)), X = w * ac, q = clamp(X / (rb * 0.40), -1.5, 1.5), root = smooth(u / 0.3);
+      // The middle line rises off the wall and curls forward again at its free edge; the sides fold back.
+      var s = foot - 1.55 * u - 0.10 * Math.sin(u * 3) + 0.16 * q * q, Y = rb * (1.03 - 0.40 * Math.sin(u * 1.75) + 0.05 * u * u + nod * u - 0.17 * u * Math.pow(Math.abs(q), 1.7));
+      var th = 0.058 * rb * Math.sqrt(Math.max(0, 1 - Math.pow(u, 6))) * lerp(1.7, 1, smooth(u / 0.3)) + 0.012 * rb * Math.max(0, 1 - Math.abs(q) * 3) * (1 - u); Y = lerp(Math.sqrt(Math.max(0.1, rb * rb * 1.03 - X * X)), Y, root) + th * up * (0.35 + 0.65 * root);   // its foot spreads into the front wall
+      var z = s - st.s, c = M.ringCentre(st, z), ty = 0.35 + 0.9 * u, rr = Math.sqrt(X * X + ty * ty), edge = smooth((u - 0.72) / 0.28) + smooth((Math.abs(ac) - 0.8) / 0.2) * u, li = lerp(0.78, 1, root) * (1 - 0.10 * smooth(-up));
+      z = Math.max(z, 0.06);
+      B.vert(c.x * z + X * ca + Y * sa, -c.y * z + Y * ca - X * sa - sway * Math.min(1, z / 3) * z, z, 0, 0, 1, 11 + u, Math.atan2(X, ty), 1, 0, T[0], lerp(T[1], 0.56, 0.6 * clamp(edge, 0, 1)), lerp(T[2], 0.46, 0.6 * clamp(edge, 0, 1)), li * 0.72, 0, 0, 0, rr);
+    }
+    if (B.nv < base + NR * NC) return;
+    B.gridNormals(base, NR, NC, { wrap: true, sign: 1 });
+    B.grid(base, NR, NC);
+  }
+
+  /* ---------- the sculpted throat ----------
+     assets/endolab/throat.bin (tools/endolab-throat.py): tongue base, epiglottis, larynx and hypopharynx in one surface, cut from
+     the Otós larynx, with a hole where the slit of the upper sphincter leads into the gullet. While it is loaded it takes the
+     place of the wall from RIM to PLATE + 0.6 and of the plate and epiglottis below; without it (or with localStorage
+     smd_endolab_throat "0") those are drawn. SCALE: cm in the scene per cm of throat, so it fills the view as in real frames. */
+  var SC = null, SCALE = 0.80, CORDS = PLATE - 0.55, RIM = CORDS - 3.05;
+  function setThroat(buf) {
+    if (!buf) { SC = null; return false; }
+    var d = new DataView(buf), n, m, i, o = 8; if (d.byteLength < 520 || d.getUint32(0, false) !== 0x54485231) return false;   // "THR1"
+    n = d.getUint16(4, true); m = d.getUint16(6, true); if (d.byteLength !== 520 + n * 10 + m * 6) return false;
+    var q = { n: n, m: m, rim: [], x: new Float32Array(n), y: new Float32Array(n), s: new Float32Array(n), li: new Float32Array(n), hb: new Float32Array(n), cord: new Float32Array(n), col: new Float32Array(n * 3), top: new Float32Array(n), up: new Float32Array(n), t: new Uint16Array(m * 3) };
+    for (i = 0; i < 128; i++, o += 4) q.rim.push(d.getFloat32(o, true) / 10 * SCALE);
+    for (i = 0; i < n; i++, o += 6) { q.x[i] = d.getInt16(o, true) / 5000 * SCALE; q.y[i] = d.getInt16(o + 2, true) / 5000 * SCALE; q.s[i] = CORDS - d.getInt16(o + 4, true) / 5000;
+      // How far this place moves when the larynx is pushed forward: all that lies in front of the gap behind it, less towards the tongue, not at the slit.
+      var hi = clamp((PLATE + 0.35 - q.s[i]) / 1.4, 0, 1), gapY = -0.18 * Math.pow(hi, 1.4); q.up[i] = smooth((q.y[i] - gapY) / 0.05) * smooth((PLATE + 0.6 - q.s[i]) / 1.0) * Math.exp(-Math.pow(Math.max(0, q.y[i]) / 2.2, 2)); }
+    for (i = 0; i < n; i++, o += 4) {
+      var ao = d.getUint8(o) / 255, cv = d.getUint8(o + 1) / 127.5 - 1, cd = d.getUint8(o + 2) / 255, deep = smooth((q.s[i] - CORDS - 0.2) / 0.7) * smooth((q.y[i] - 0.45) / 0.15), T = TISSUE.pharynx, k = i * 3;
+      var up = smooth((cv - 0.05) / 0.5), dn = smooth((-cv - 0.05) / 0.5), c0 = T[0], c1 = lerp(lerp(T[1], 0.60, 0.65 * up), 0.33, 0.6 * dn), c2 = lerp(lerp(T[2], 0.51, 0.65 * up), 0.29, 0.6 * dn);
+      q.col[k] = lerp(c0, 1, cd); q.col[k + 1] = lerp(lerp(c1, 0.52, 0.5 * deep), 0.80, cd); q.col[k + 2] = lerp(lerp(c2, 0.42, 0.5 * deep), 0.67, cd);
+      q.li[i] = lerp(0.30, 1, ao) * (1 - 0.45 * deep) * (1 + 0.35 * cd); q.cord[i] = cd; q.hb[i] = d.getUint8(o + 3) / 255; q.top[i] = smooth((q.s[i] - RIM) / 0.7);
+    }
+    for (i = 0; i < m * 3; i++, o += 2) { q.t[i] = d.getUint16(o, true); if (q.t[i] >= n) return false; }
+    SC = q; return true;
+  }
+  // Contact with the wall reddens the view; so does the moment the tip slips through the closed slit behind the larynx, as it does in life.
+  function veil(st) { return Math.max(clamp(st.contact || 0, 0, 1), SC && st.routeId === "ogd" && !st.retro ? 0.8 * smooth((st.s - 12.80) / 0.14) * smooth((13.46 - st.s) / 0.16) : 0); }
+  function throatOn(st) { return !!SC && !st.retro && st.routeId === "ogd" && st.s < PLATE - 0.12 && st.s > PLATE - 7; }
+  function rimAt(th) { var x = ((th / TAU) % 1 + 1) % 1 * 128, i = Math.floor(x); return lerp(SC.rim[i % 128], SC.rim[(i + 1) % 128], x - i); }
+  function buildThroat(st, t, B, sway) {
+    var Q = SC, i, k, NA = 96, inn = [], so = PLATE + 0.6, zo = so - st.s, tw = M.twist(st), ca = Math.cos(tw), sa = Math.sin(tw), br = 0.5 + 0.5 * breath(t), base = B.nv, v = B.v, cx = [], cy = [], T = TISSUE.pharynx, lift = 0.08 + 0.58 * smooth((st.s - 9.3) / 2.4);     // the scope slides behind the larynx and pushes it forward
+    if (base + Q.n >= MAXV || B.ni + Q.m * 3 > MAXI) return;
+    var ro = M.ringRadius(st, zo, so) * zo; for (i = 0; i <= NA; i++) inn.push(ro * wallAt(st, so, i / NA * TAU, t).m);     // the slit is the wall's own ring, so the two meet at every air and depth
+    for (i = 0; i <= 64; i++) { var zz = i / 8, c = M.ringCentre(st, zz); cx.push(c.x * zz); cy.push(c.y * zz); }
+    for (i = 0; i < Q.n; i++) {
+      var X = Q.x[i], Y = Q.y[i] + lift * Q.up[i], a = Math.atan2(X, Y), r = Math.sqrt(X * X + Y * Y), s = Q.s[i], z = s - st.s, h = Q.hb[i], u = ((a / TAU) + 1) % 1 * NA, j = Math.floor(u), e = lerp(inn[j], inn[Math.min(NA, j + 1)], u - j);
+      // The tissue gives way: round the opening it is stretched as the opening widens, and beside the tip it is pushed off the lens.
+      var w = smooth((s - so + 1.5) / 1.3), p = 0.42 * Math.exp(-z * z / 0.5) * (1 - 0.5 * Q.up[i]), g = Math.max(e * 1.06 * w, p), rr = g > 0.01 ? Math.pow(r * r * r * r + g * g * g * g, 0.25) : r;
+      if (Q.cord[i] > 0.02) { X *= 1 + 0.22 * br * Q.cord[i]; rr = Math.sqrt(X * X + Y * Y); a = Math.atan2(X, Y); }          // the cords part on breathing in
+      rr = lerp(rr, e * 0.93, h * h); s = lerp(s, so - 0.02, h * h); z = s - st.s;
+      var f = clamp(z, 0, 7.99) * 8, fi = Math.floor(f), x = rr * Math.sin(a), y = rr * Math.cos(a), px = lerp(cx[fi], cx[fi + 1], f - fi) + x * ca + y * sa, py = -lerp(cy[fi], cy[fi + 1], f - fi) + y * ca - x * sa - sway * Math.min(1, z / 3) * z, o = B.nv * FLOATS;
+      k = i * 3; B.vert(px, py, z, 0, 0, 0, s, a, nomR(M.ROUTES.ogd, s), 0, T[0], T[1], T[2], lerp(1, Q.li[i], Math.min(Q.top[i], 1 - 0.8 * h)), 0, 0, 0, rr);
+      B.les(X * 1.6, Q.y[i] * 1.6, 40 + Q.s[i] * 1.6, Q.top[i] * (1 - h * h * h), Q.col[k], Q.col[k + 1], Q.col[k + 2], 0);      // 40: tells the shader that this is not the painted plate
+    }
+    // Normals from the moved surface itself.
+    for (i = 0; i < Q.m * 3; i += 3) {
+      var A = (base + Q.t[i]) * FLOATS, C = (base + Q.t[i + 1]) * FLOATS, D = (base + Q.t[i + 2]) * FLOATS, ux = v[C] - v[A], uy = v[C + 1] - v[A + 1], uz = v[C + 2] - v[A + 2], wx = v[D] - v[A], wy = v[D + 1] - v[A + 1], wz = v[D + 2] - v[A + 2];
+      var nx = uz * wy - uy * wz, ny = ux * wz - uz * wx, nz = uy * wx - ux * wy; for (k = 0; k < 3; k++) { var q = k === 0 ? A : (k === 1 ? C : D); v[q + 3] += nx; v[q + 4] += ny; v[q + 5] += nz; }
+      B.tri(base + Q.t[i], base + Q.t[i + 1], base + Q.t[i + 2]);
+    }
+    for (i = base; i < B.nv; i++) { var n0 = i * FLOATS, l = Math.sqrt(v[n0 + 3] * v[n0 + 3] + v[n0 + 4] * v[n0 + 4] + v[n0 + 5] * v[n0 + 5]) || 1; v[n0 + 3] /= l; v[n0 + 4] /= l; v[n0 + 5] /= l; }
   }
 
   function shown(st, f, force) {
@@ -876,7 +959,13 @@
     sweep(B, function (u) { var bd = 0.22 * u * (1 - u); return [lerp(tip[0], 0.31, u) + bd, lerp(tip[1], -0.46, u) - bd * 0.3, lerp(tip[2], 0.28, u)]; }, 14, 0.024, SHEATH, null, 16);
   }
 
+  // Which way blood runs from an ulcer, in its own plane: [along the route, against the clock].
+  function bloodDown(st, f, rw) {
+    var gap = angGap(Math.PI, clockRad(f.clock)), full = Math.abs(gap) * M.ringRadius(st, f.at - st.s, f.at) * (f.at - st.s), near6 = 1 - smooth((full / rw - 1.1) / 0.8);
+    var x = -near6, y = -(1 - near6) * (gap >= 0 ? 1 : -1), l = Math.sqrt(x * x + y * y) || 1; return [x / l, y / l];
+  }
   function buildTube(st, t, opts, B, dec) {
+    B.skin = null;
     var rt = M.ROUTES[st.routeId], end = M.routeEnd(rt), sway = 0.012 * breath(t), i, j;
     var grow = [], cuts = [], only = opts.only;   // only: a single finding, with no wall (drawn over a video frame)
     // What grows out of the wall: findings, then landmarks.
@@ -903,7 +992,9 @@
         var gp = put(polypShape(f.cls, f.sizeMm, Math.round(f.at * 7)), f.at, th0, rw * (f.cls === "Ip" ? 0.86 : 1), Math.max(2.2, 1.25 / rw)); if (gp) gp.polyp = true;
         var dim = M.obscured(st, f.at); if (dim > 0.05 && !only) dec.push({ s: f.at, th: th0, hl: rw * 1.7, hw: rw * 1.7, kind: 6, cls: 0, seed: f.at, x: dim });
       } else if (f.kind === "ulcer") {
-        put(ulcerShape(f.cls, Math.round(f.at * 7 + f.clock)), f.at, th0, rw * 0.92, 1.3);
+        // Its picture is turned so that blood runs to the dependent side; at 6 o'clock that is flat, and it runs towards the lens.
+        var uR = rw * 0.92, ug = put(ulcerShape(f.cls, Math.round(f.at * 7 + f.clock)), f.at, th0, uR, 1.3), dv = bloodDown(st, f, rw);
+        if (ug) { ug.rot = [dv[1], -dv[0]]; B.skin = { cls: f.cls, at: f.at, k: UC[2] / (uR * 1.3), film: st.bleedFilm == null ? 1 : st.bleedFilm }; }
         if (f.cls === "Ia" || f.cls === "Ib") late.push([f, rw]);
       }
     }
@@ -917,10 +1008,10 @@
     }
 
     calm = cuts.filter(function (e) { return e.polyp; });
-    var plate = rt.id === "ogd" && PLATE - st.s >= 0.62 && PLATE - st.s <= 7;
+    var throat = !only && throatOn(st), plate = throat || rt.id === "ogd" && PLATE - st.s >= 0.62 && PLATE - st.s <= 7, cut0 = throat ? RIM + 0.16 : PLATE - 0.477;
     if (!only) wallMesh();
-    for (i = 0; i < grow.length; i++) growth(B, st, grow[i].g, grow[i].s, grow[i].th, grow[i].R, t, sway, grow[i].fine);
-    if (rt.id === "ogd" && !only) buildLarynx(st, t, B, sway);
+    for (i = 0; i < grow.length; i++) growth(B, st, grow[i].g, grow[i].s, grow[i].th, grow[i].R, t, sway, grow[i].fine, grow[i].rot);
+    if (rt.id === "ogd" && !only) { if (throat) buildThroat(st, t, B, sway); else { buildLarynx(st, t, B, sway); buildEpiglottis(st, t, B, sway); } }
     late.forEach(function (e) { if (st.snare) snareScene(B, st, e[0], t, sway, e[1], dec); else bleed(st, e[0], e[1], t, sway, B, dec); });
     if (dec.length > NDEC) dec.length = NDEC;   // keep only what fits the shader
 
@@ -934,7 +1025,7 @@
       }
       if (rt.id === "colon" && s1 >= end - 1e-6) { while (rings.length && rings[rings.length - 1] > end - 0.3) rings.pop(); for (s = 7; s >= 1; s--) if (end - 0.3 * s * s / 49 > st.s + 0.14) rings.push(end - 0.3 * s * s / 49); }   // the pole closes in small steps
       rings.push(s1);
-      if (plate) { rings.push(PLATE - 0.4775, PLATE + 0.6); rings.sort(function (x, y) { return x - y; }); }
+      if (plate) { rings.push(cut0 - 0.0005, PLATE + 0.6); rings = rings.filter(function (x) { return x > st.s + 0.05; }); rings.sort(function (x, y) { return x - y; }); }
       if (plate) while (rings.length > 3 && rings[rings.length - 1] > PLATE + 1.6) rings.pop();   // nothing beyond the larynx shows
       if (rings.length < 2) return;
       var cols = NSEG + 1, base = B.nv, centres = [], tw = M.twist(st), low = [], lowZ = [], lowX = [], lowY = [], skip = new Uint8Array(rings.length * cols), any = false;
@@ -945,7 +1036,7 @@
         for (j = 0; j < cols; j++) {
           var th = j / NSEG * TAU, w = wallAt(st, sa, th, t, WO, pre, j), a = th + tw, rr = r * w.m, sn = Math.sin(a), cs = Math.cos(a);
           // The extra ring at the tip must reach past the octagon's corners (1.17) even in a narrow channel such as the pylorus.
-          if (ri === 0 && sa < s0 - 1e-6) rr = Math.max(rr, 1.3);
+          if (ri === 0 && sa < s0 - 1e-6) rr = Math.max(rr, 1.45); else if (z < 0.9 && rt.id === "ogd" && sa > 19 && sa < 37) rr = Math.max(rr, lerp(rr, lerp(1.45, rr, smooth((z + 0.10) / 1.0)), 1 - smooth((clamp(st.air, 0, 1) - 0.12) / 0.42)));   // with little air only: the wall runs in from the lens in one smooth cone
           /* Light and shade behind a fold: the lights sit beside the lens, so just past the edge of a nearer fold the wall is in
              its half shadow. How wide it is depends on how far behind the fold the wall lies. */
           var li = 1, sx = c.x + sn * rr, sy = cy - cs * rr;
@@ -956,7 +1047,9 @@
             if (z - lowZ[j] < 0.25) li = Math.max(li, 1 - (z - lowZ[j]) * 1.2);
             if (here < low[j]) { low[j] = rr; lowZ[j] = z; lowX[j] = c.x; lowY[j] = cy; }
           }
-          if (plate && sa > PLATE - 0.477 && sa < PLATE + 0.6 - 1e-6) { skip[ri * cols + j] = 1; any = true; }
+          if (rt.id === "ogd" && sa > 61.8 && st.s < 61.4) li *= 1 - 0.62 * smooth((sa - 61.8) / 0.5);   // little light gets through the pylorus
+          if (plate && !throat) li *= 1 - 0.62 * gauss(angGap(th, 0), 0.50) * gauss(sa - 12.0, 1.1);   // the epiglottis shades the wall it stands on
+          if (plate && sa > cut0 && sa < PLATE + 0.6 - 1e-6) { skip[ri * cols + j] = 1; any = true; }
           for (i = 0; i < cuts.length; i++) {
             var gr = cuts[i], dx = (sa - gr.s) / gr.R, dy = angGap(th, gr.th) * gr.rad / gr.R, e = Math.sqrt(dx * dx + dy * dy);
             if (e < gr.cut) { skip[ri * cols + j] = 1; any = true; }
@@ -987,12 +1080,9 @@
     B.grid(base, NL + 1, NA + 1);
   }
   function bleed(st, f, rw, t, sway, B, dec) {
-    var th0 = clockRad(f.clock), fr = wallFrame(st, f.at, th0, t, sway), film = st.bleedFilm == null ? 1 : st.bleedFilm, gap = angGap(Math.PI, th0), len = Math.max(0.35, Math.abs(gap)), col = [0.80, 0.075, 0.06], o = fr.o, n = fr.n, i;
+    var th0 = clockRad(f.clock), fr = wallFrame(st, f.at, th0, t, sway), film = st.bleedFilm == null ? 1 : st.bleedFilm, gap = angGap(Math.PI, th0), len = Math.max(0.35, Math.abs(gap)), col = [0.66, 0.045, 0.035], o = fr.o, n = fr.n, i;
     dec.push({ s: f.at, th: th0, hl: rw, hw: len * (gap >= 0 ? 1 : -1), kind: 7, cls: film * (f.cls === "Ia" ? 1 : 0.85), seed: f.at, x: 0 });
     if (f.cls !== "Ia") {
-      // Ib: blood wells up over the base as a low glossy bead that swells and settles.
-      var sw = 0.8 + 0.2 * Math.sin(t * 1.3);
-      ball(B, [o[0] - n[0] * rw * 0.13, o[1] - n[1] * rw * 0.13, o[2] - n[2] * rw * 0.13], rw * 0.34 * sw, col, 0.45, n);
       return;
     }
     var q = wallScreen(st, f.at, Math.PI, t, sway), dp = [q.x * q.z - o[0], -q.y * q.z - o[1], q.z - o[2]];
@@ -1001,7 +1091,7 @@
     var pu = pulseAt(t), L = rw * (2.3 + 2.0 * pu);
     // A thrown stream: it leaves the vessel fast, arches over, wavers and thins until it breaks.
     function P(u) { var a = L * (1.15 * u - 0.52 * u * u), b = L * 0.85 * u * u, k = rw * 0.05 * u * Math.sin(11 * u - 9 * t); return [o[0] + n[0] * (a - 0.18 * rw) + g[0] * b + fr.b[0] * k, o[1] + n[1] * (a - 0.18 * rw) + g[1] * b + fr.b[1] * k, o[2] + n[2] * (a - 0.18 * rw) + g[2] * b + fr.b[2] * k]; }
-    sweep(B, P, 26, function (u) { return rw * (0.075 - 0.045 * u) * (0.85 + 0.3 * pu) * (1 + 0.22 * Math.sin(17 * u - 12 * t)) * smooth((1.02 - u) / 0.1); }, 8, col, 12);
+    sweep(B, P, 26, function (u) { return rw * (0.050 - 0.030 * u) * (0.85 + 0.3 * pu) * (1 + 0.22 * Math.sin(17 * u - 12 * t)) * smooth((1.02 - u) / 0.1); }, 8, col, 12);
     for (i = 0; i < 6; i++) { var ud = 0.92 + ((t * 1.4 + i / 6) % 1) * 0.55, pd = P(ud), w = rw * 0.12 * Math.sin(i * 7.1); ball(B, [pd[0] + fr.b[0] * w, pd[1] + fr.b[1] * w, pd[2] + fr.b[2] * w], rw * (0.014 + 0.022 * hash(i + 2)), col); }
   }
 
@@ -1019,37 +1109,48 @@
     }
   }
 
+  // A ruga across its width: round on top, a sharp crease each side. p: phase, one fold per turn. 0 in the crease, 1 on top.
+  function ruga(p) { var c = Math.cos(p / 2); return Math.pow((c * c + 0.010) / 1.010, 0.36); }
+  /* The bowl seen in retroflexion, worked out once for each size of shaft and fill of air: [x, y, depth, crest, crease, light] on a
+     grid round the cardia. Folds are gathered at the cardia, run out from it, fork as they spread so that they keep their width,
+     and wander over the fundus, as in HyperKvasir's retroflex frames. */
+  var RETRO = null;
+  function retroField(size, rug, RO, CO, cx, cy) {
+    var key = Math.round(size * 200) + "/" + Math.round(rug * 14); if (RETRO && RETRO.key === key) return RETRO.h;
+    var h = new Float32Array(RO * CO * 6), i, j; size = Math.round(size * 200) / 200; rug = Math.round(rug * 14) / 14;
+    for (i = 0; i < RO; i++) for (j = 0; j < CO; j++) {
+      var v = i / (RO - 1), dc = 1.8 * Math.pow(v, 1.18), an = (j % (CO - 1)) / (CO - 1) * TAU, x = cx + Math.sin(an) * dc, y = cy - Math.cos(an) * dc, crest = 0, val = 0, li = 1;
+      // The lesser curve comes close on one side, the fundus falls away on the other.
+      var z = 2.40 + 1.05 * smooth((x + 0.75) / 1.5) * smooth((y + 0.7) / 1.1) - 0.80 * smooth((-x - 0.15) / 1.0) - 0.80 * smooth((dc - 0.85) / 0.8) + 0.30 * (vn3(x * 1.1 + 3, y * 1.1, 1) - 0.5);
+      // Two sets of folds, 7 and 14 round the cardia; the first forks into the second as they spread.
+      var far = smooth((dc - 0.15) / 0.6), wa = 9.0 * (vn3(x * 1.15 + 9, y * 1.15, 4) - 0.5) * far, wb = 5.0 * (vn3(x * 2.5 + 2, y * 2.5, 7) - 0.5) * far, lv = (dc - 0.52 + 0.55 * (vn3(x * 2.2 + 4, y * 2.2, 9) - 0.5)) / 0.16;
+      var ph = 7 * an + wa * 0.7 + wb * 0.35 + 1.0, r1 = ruga(ph), r2 = ruga(2 * ph + wb * 0.6 + Math.PI), f = lerp(r1, Math.min(r2, lerp(1, r1, 0.35)), smooth(lv + 0.5));
+      // Smooth lining towards the lesser curve, thick folds towards the greater curve and the fundus; here and there a fold dies out.
+      var reg = 0.45 + 0.55 * smooth((Math.cos(an - Math.PI * 0.72) + 0.55) / 0.9), die = 0.45 + 0.55 * smooth((vn3(x * 1.9 + 5, y * 1.9 + 1, 2) - 0.22) / 0.25), on = rug * smooth((dc - size * 0.72) / 0.10) * reg * die, wide = Math.min(1, 0.45 + dc * 0.75);
+      z -= 0.70 * (f - 0.55) * on * wide; crest = Math.max(crest, smooth((f - 0.55) / 0.45) * on * 0.7); val = Math.max(val, Math.pow(1 - f, 1.5) * on * 0.95);
+      // The valve: a lip that hugs the shaft, gathered into small pleats, with a groove outside it.
+      var pl = ruga(14 * an + 1.6 * Math.sin(3 * an)), lip = gauss(dc - size - 0.075, 0.075), gr = gauss(dc - size - 0.25, 0.07) * (0.5 + 0.5 * Math.cos(an - Math.PI * 0.9));
+      z -= 0.24 * lip * (0.65 + 0.35 * pl); z += 0.10 * gr; val = Math.max(val, lip * Math.pow(1 - pl, 2) * 0.7, gr * 0.5); li *= 1 - 0.60 * smooth((size + 0.05 - dc) / 0.06);
+      var k = (i * CO + j) * 6; h[k] = x; h[k + 1] = y; h[k + 2] = z; h[k + 3] = crest; h[k + 4] = val; h[k + 5] = li * (1 - 0.30 * val);
+    }
+    RETRO = { key: key, h: h }; return h;
+  }
+
   /* Retroflexion: looking back up at the cardia from the gastric body, with the scope's own shaft coming out of it. The
      fundus is a deep bowl to one side; the cardia hugs the shaft with small pleats, and two ridges run down from it. */
   function buildRetro(st, t, B) {
     var deep = clamp((st.s - 41) / 13, 0, 1), air = clamp(st.air, 0, 1), ca = M.twist(st), cs = Math.cos(ca), sn = Math.sin(ca), T = TISSUE.stomach;
-    var RO = 64, CO = 121, base = B.nv, rug = clamp(1.45 - air, 0.4, 1), size = 0.21 - 0.05 * deep, i, j;   // size: the shaft's half width on screen at the cardia
-    var cx = 0.02, cy = -0.34, br = breath(t);
-    for (i = 0; i < RO; i++) {
-      var v = i / (RO - 1), rho = 1.75 * Math.pow(v, 1.25);
-      for (j = 0; j < CO; j++) {
-        var th = (j % (CO - 1)) / (CO - 1) * TAU, x = cx + Math.sin(th) * rho, y = cy - Math.cos(th) * rho;     // the grid is centred on the cardia
-        var dc = rho, an = Math.atan2(x - cx, -(y - cy)), crest = 0, val = 0, li = 1;
-        // The bowl: the lesser curve comes close on one side, the fundus falls away on the other.
-        var z = 2.35 + 0.95 * smooth((x + 0.75) / 1.5) * smooth((y + 0.7) / 1.1) - 0.85 * smooth((-x - 0.15) / 1.0) - 0.75 * smooth((dc - 0.85) / 0.8) + 0.22 * (vn3(x * 1.3 + 3, y * 1.3, 1) - 0.5);
-        // Two ridges of the valve run down from the cardia; low folds sweep round the fundus.
-        var ra = angGap(an, Math.PI * 0.80 + 0.5 * dc), rb = angGap(an, -Math.PI * 0.72 - 0.35 * dc), k = Math.max(gauss(ra * dc, 0.12), 0.8 * gauss(rb * dc, 0.10)) * smooth((dc - 0.12) / 0.2) * (1 - smooth((dc - 0.75) / 0.5));
-        z -= 0.46 * k; crest = Math.max(crest, k);
-        var fo = Math.pow(0.5 + 0.5 * Math.cos(9 * an + 2.6 * Math.sin(2.1 * dc * 3 + an) + 5 * dc), 1.7), on = rug * smooth((dc - 0.42) / 0.3) * (0.35 + 0.65 * smooth((Math.cos(an - Math.PI * 0.75) + 0.3) / 1.0));
-        z -= 0.34 * fo * on; crest = Math.max(crest, fo * on * 0.8); val = Math.max(val, Math.pow(1 - fo, 1.6) * on);
-        // The collar round the shaft: gathered pleats, tight at the edge.
-        var pl = 0.5 + 0.5 * Math.cos(13 * an + 1.6 * Math.sin(3 * an)), col = smooth((size + 0.30 - dc) / 0.26);
-        z -= 0.30 * col * (0.75 + 0.25 * pl); val = Math.max(val, col * Math.pow(1 - pl, 2) * 0.75); li *= 1 - 0.55 * smooth((size + 0.07 - dc) / 0.08);
-        z = Math.max(0.55, z * (1 + 0.012 * br));
-        var X = x * cs - y * sn, Y = x * sn + y * cs;   // turned with the shaft
-        B.vert(X * z, -Y * z, z, 0, 0, 1, 43.5 + x * 2.3, 2 + y * 1.1, 2.1, 0, T[0], T[1], T[2], li, crest, val, 1, z * 0.5);
-      }
+    var RO = 88, CO = 241, base = B.nv, rug = clamp(1.40 - 0.75 * air, 0.45, 1), size = 0.21 - 0.05 * deep, i, j;   // size: the shaft's half width on screen at the cardia
+    var cx = 0.02, cy = -0.34, br = breath(t), H = retroField(size, rug, RO, CO, cx, cy);
+    for (i = 0; i < RO; i++) for (j = 0; j < CO; j++) {
+      var k = (i * CO + j) * 6, x = H[k], y = H[k + 1], z = Math.max(0.5, H[k + 2] * (1 + 0.012 * br)), X = x * cs - y * sn, Y = x * sn + y * cs;   // turned with the shaft
+      B.vert(X * z, -Y * z, z, 0, 0, 1, 43.5 + x * 2.3, 2 + y * 1.1, 2.1, 0, T[0], T[1], T[2], H[k + 5], H[k + 3], H[k + 4], 1, z * 0.5);
     }
     B.gridNormals(base, RO, CO, TOLENS);
     B.grid(base, RO, CO);
     // The shaft: out of the cardia and past the lens on the near side.
     var zc = 2.05, p0 = [cx * zc, -(cy + 0.02) * zc, zc], p1 = [0.05 * 0.5, 1.9 * 0.5, 0.5], sb = B.nv, r0 = size * zc;
-    sweep(B, function (u) { var x = lerp(p0[0], p1[0], u), y = lerp(p0[1], p1[1], u); x += 0.16 * zc * u * (1 - u); return [x * cs + y * sn, -x * sn + y * cs, lerp(p0[2], p1[2], u)]; }, 30, r0, 5, [0.16, 0.17, 0.18], 28);
+    sweep(B, function (u) { var x = lerp(p0[0], p1[0], u), y = lerp(p0[1], p1[1], u); x += 0.16 * zc * u * (1 - u); return [x * cs + y * sn, -x * sn + y * cs, lerp(p0[2], p1[2], u)]; }, 30, r0, 5, [0.085, 0.09, 0.10], 28);
     for (i = sb; i < B.nv; i++) { var q = i * FLOATS, L = B.v[q + 6] / 3; B.v[q + 6] = L * 5.2; B.v[q + 13] = 0.35 + 0.65 * smooth(L / 0.12); }
   }
 
@@ -1168,7 +1269,7 @@
     "#define PI 3.14159265\n#define TAU 6.2831853\n",
     "varying vec3 vPos; varying vec3 vNrm; varying vec4 vWall; varying vec4 vCol; varying vec4 vMat; varying vec4 vLes; varying vec4 vTint;",
     "uniform float uContact, uZline, uFar, uExp, uTime, uTex, uColon, uOver;",
-    "uniform vec3 uSq, uGa, uL0, uL1, uWb; uniform vec4 uPat;",
+    "uniform vec3 uSq, uGa, uL0, uL1, uWb; uniform vec4 uPat; uniform sampler2D uT4; uniform vec4 uSkin;",
     "uniform vec4 uDecA[NDEC]; uniform vec4 uDecB[NDEC];",
     "uniform vec4 uFoamA[4]; uniform vec4 uFoamB;",
     // uPA, uPB: the pattern tiles. uT0 to uT2: real tissue detail as 0.5 x a ratio round 1 (scripts/endolab-wall-tiles.py): colon in uT0, or
@@ -1217,26 +1318,34 @@
     "    float q=s-(uZline-0.35-jag); wGa=smoothstep(-0.02,0.03,q); wSq=1.0-wGa; zed=exp(-q*q/0.004);",
     "  }",
     // Every tile repeats a whole number of times round the wall, so no seam shows. All are read here, outside any branch, so the mip level is right.
-    "  float big=zone>0.5&&zone<1.5&&wGa>0.5?1.0:0.0; vec4 A1=texture2D(uPA,vec2(sT*0.44,th*((big>0.5?4.0:2.0)/TAU))), A2=texture2D(uPA,vec2(sT*1.1+0.37,th*((big>0.5?9.0:4.0)/TAU)+0.21)), A3=texture2D(uPA,vec2(sT*2.1,th*(13.0/TAU)));",
+    "  vec2 uF0=vMat.w*vec2(sin(th),cos(th)); float big=zone>0.5&&zone<1.5&&wGa>0.5?1.0:0.0; vec4 A1=texture2D(uPA,vec2(sT*0.44,th*((big>0.5?4.0:2.0)/TAU))), A2=texture2D(uPA,vec2(sT*1.1+0.37,th*((big>0.5?9.0:4.0)/TAU)+0.21)), A3=texture2D(uPA,vec2(sT*2.1,th*(13.0/TAU)));",
     "  vec4 C1=texture2D(uPB,vec2(th*(2.0/TAU),sT*0.19)), C2=texture2D(uPB,vec2(sT*0.11+0.4+0.05*sin(th*2.0+s),th*(2.0/TAU)+0.05*sin(s*0.9+th)));",      // creases round the tube; creases along it
     // Real tissue at two scales: whole vessels and mottling, and the same tile finer for what is close to the lens.
     "  vec2 wv=0.02*vec2(sin(th*2.0+s*1.3),cos(s*1.7+th)); vec2 uA=vec2(sT*0.31,th*(2.0/TAU))+wv, uB=vec2(th*(5.0/TAU)+0.37,sT*0.83)+wv;",
     "  vec3 q0=texture2D(uT0,uA).rgb, q1=texture2D(uT0,uB).rgb, tis=q0, tif=q1;",
     "  if(uColon<0.5){ vec2 uG=vec2(sT*0.33,th*(4.0/TAU))+wv, uH=vec2(th*(9.0/TAU)+0.21,sT*0.80); vec3 g0=texture2D(uT1,uG).rgb, g3=texture2D(uT1,uH).rgb, d0=texture2D(uT2,uA*1.0).rgb, d3=texture2D(uT2,uB).rgb;",
     "    tis=q0*wSq+g0*wGa+d0*wDu; tif=q1*wSq+g3*wGa+d3*wDu; }",
+    // Where the closed throat faces the lens, its detail is laid on from the front: run along the wall it would smear into rays.
+    "  vec2 uF=vMat.w*vec2(sin(th),cos(th)); vec3 f0=texture2D(uT0,uF*0.36+0.13).rgb, f3=texture2D(uT0,uF*0.95+0.41).rgb; float face=uColon>0.5?wCo*smoothstep(88.3,89.3,s)*smoothstep(0.30,0.65,abs(N.z)):wSq*(1.0-smoothstep(18.5,20.5,s))*smoothstep(0.45,0.80,abs(N.z)); tis=mix(tis,f0,face); tif=mix(tif,f3,face);",
+    "  float faceG=uColon>0.5?0.0:wGa*(1.0-step(98.0,uFar))*smoothstep(0.40,0.75,abs(N.z)); tis=mix(tis,texture2D(uT1,uF*0.42+0.13).rgb,faceG); tif=mix(tif,texture2D(uT1,uF*1.15+0.41).rgb,faceG);",
     "  tis=mix(vec3(1.0),tis*1.992,uTex); tif=mix(vec3(1.0),tif*1.992,uTex);",
     "  float pat=(A1.b-0.5)*6.0, pat2=(C1.a-0.5)*6.0;",                          // patches, about -2 to 2
     "  vec2 f1=(A1.rg-0.5)*6.0, f2=(A2.rg-0.5)*6.0;",        // slopes of the wet film
+    "  float fl=uColon>0.5?face:step(zone,1.5)*(1.0-step(98.0,uFar))*smoothstep(0.35,0.70,abs(N.z)); f1=mix(f1,(texture2D(uPA,uF0*0.47+0.2).rg-0.5)*6.0,fl); f2=mix(f2,(texture2D(uPA,uF0*1.21+0.6).rg-0.5)*6.0,fl);",
     "  float k1=max(0.0,(C1.b-0.5)*2.0), k2=max(0.0,(C2.b-0.5)*2.0); vec2 g1=(C1.gr-0.5)*6.0, g2=(C2.rg-0.5)*6.0;",
 
+    // The gullet's lining is even in colour: its detail is mostly light and dark.
+    "  float gu=wSq*smoothstep(18.0,21.0,s)*(uZline>0.0?1.0-smoothstep(uZline-2.5,uZline-0.8,s):1.0); tis=mix(tis,vec3(dot(tis,vec3(0.3333))),0.62*gu); tif=mix(tif,vec3(dot(tif,vec3(0.3333))),0.62*gu);",
     "  vec3 alb=vCol.rgb; if(uZline>0.0 && zone<1.5 && !obj && abs(s-uZline)<2.5) alb=mix(uSq,uGa,wGa);",
     "  alb.gb*=mix(vec2(1.0),1.0+(vec2(0.05,0.07)*pat+vec2(0.03,0.03)*pat2)*(wCo+0.35*wGa+0.35*wDu+0.4*wSq),uTex);",
     // The tissue itself. The tiles were read from the finished picture, so they are laid on a little stronger than 1.
-    "  float close=(1.0-smoothstep(0.003,0.012,lod)); vec3 det=pow(max(tis,vec3(0.05)),vec3(1.0,1.0,1.0)*(0.85*wCo+1.6*wSq+1.6*wGa+1.05*wDu))*mix(vec3(1.0),tif,0.75-0.40*wCo); det=mix(det,vec3(1.0),smoothstep(0.10,0.40,abs(vLes.z)));",   // the wall's own tile would streak up a stalk    // real lining is never one colour
-    "  float gloss=1.0, rough=1.0, fib=0.0, dry=0.0, h=0.0, ao=vCol.a; vec2 sl=vec2(0.0);",
+    "  float close=(1.0-smoothstep(0.003,0.012,lod)); vec3 det=pow(max(tis,vec3(0.05)),vec3(1.0,1.0,1.0)*(0.85*wCo+1.25*wSq+1.6*wGa+1.05*wDu))*mix(vec3(1.0),tif,0.75-0.40*wCo); det=mix(det,vec3(1.0),smoothstep(0.10,0.40,abs(vLes.z)));",   // the wall's own tile would streak up a stalk    // real lining is never one colour
+    "  float bld=0.0, gloss=1.0, rough=1.0, fib=0.0, dry=0.0, h=0.0, ao=vCol.a; vec2 sl=vec2(0.0);",
 
     // Squamous: pale, smooth, matt; faint vessels, palisades just above the Z-line, and the fine rings of a real gullet.
     "  if(wSq>0.0){ float gul=step(20.0,s), thr=1.0-smoothstep(16.0,20.0,s); alb*=1.0-0.030*k1*wSq*gul; sl+=wSq*g1*0.022*gul;",
+    // Fine rings round it, uneven and broken, as a real gullet shows close to.
+    "    float rp=TAU*(sT*3.1+0.16*pat+0.13*pat2+0.12*sin(th*2.0+s*0.8)), ra=gu*fadeF(lod,3.4)*(0.35+0.65*smoothstep(-0.7,0.9,pat2-0.5*pat)); sl.x+=ra*0.11*sin(rp); alb*=1.0-ra*0.065*(0.5+0.5*cos(rp));",
     "    gloss=mix(gloss,0.70*(1.0-0.9*(1.0-smoothstep(14.5,16.5,s))),wSq); }",
     // Gastric: fine areae, soft creases between the folds; the antrum is smooth.
     "  if(wGa>0.0){ float body=uZline>0.0?smoothstep(40.6,42.5,s)*(1.0-smoothstep(52.0,56.0,s)):0.75; alb*=1.0-wGa*0.05*k2*body; sl+=wGa*g2*0.09*body; sl+=wGa*0.012*f2; gloss=mix(gloss,1.3+0.6*body,wGa); }",
@@ -1245,6 +1354,7 @@
     // Colonic: branching vessels seen through a clear lining, blurred in places, lost on the fold tops; fine creases beside the folds.
     "  if(wCo>0.0){ float cr=(0.4+0.6*vMat.x)*(1.0-smoothstep(87.0,89.5,s)); alb*=1.0-0.15*k1*wCo*cr; sl+=wCo*g1*(0.05+0.07*vMat.x)*(1.0-smoothstep(87.0,89.5,s)); }",
     "  if(!obj) alb*=mix(vec3(1.0),det,1.0-0.45*vMat.x);",
+    "  if(uColon<0.5&&face>0.0&&uThroat>0.01){ vec3 tp=texture2D(uT3,vec2(clamp(1.0-abs(1.0-abs(0.5+uF.x*0.46)),0.004,0.996),clamp(1.0-abs(0.31-abs(uF.y)*0.46),0.69,0.996))).rgb; alb=mix(alb,clamp(vec3(0.97,0.47,0.40)*pow(max(tp/vec3(0.80,0.49,0.42),vec3(0.02)),vec3(1.05,0.95,0.9)),0.0,1.0),uThroat*face*(1.0-smoothstep(16.5,18.5,s))*(1.0-w)); }",
     "  alb=mix(alb,min(alb*vec3(1.0,1.13,1.16),vec3(1.0)),vMat.x*0.42);",             // fold tops: stretched, paler
     "  if(uColon<0.5 && !obj) { float vy=clamp(vMat.y,0.0,1.0); ao*=1.0-0.62*vy; alb.gb*=1.0-0.12*vy; }",   // creases between folds
     "  alb*=vec3(1.0)-vec3(0.0,0.12,0.10)*zed*0.6;",
@@ -1268,9 +1378,11 @@
     // Fibrin: stringy, cream, dull, with thin places.
     "    float str=vn(vec3(q.xy*vec2(9.0,26.0)+gm,1.0)), sp=vn(vec3(q.xy*31.0,5.0)); tc=mix(tc,tc*mix(vec3(0.90,0.78,0.66),vec3(1.05,1.08,1.10),smoothstep(0.25,0.75,0.6*str+0.4*sp)),fA);",
     "    vec3 ld0=q.xyz*0.115, lt; if(uColon>0.5) lt=texture2D(uT0,ld0.xy+0.1).rgb*bl.z+texture2D(uT0,ld0.yz+0.4).rgb*bl.x+texture2D(uT0,ld0.zx+0.7).rgb*bl.y; else lt=texture2D(uT1,ld0.xy*1.4+0.1).rgb*bl.z+texture2D(uT1,ld0.yz*1.4+0.4).rgb*bl.x+texture2D(uT1,ld0.zx*1.4+0.7).rgb*bl.y;",
-    "    tc*=mix(vec3(1.0),pow(max(lt*1.992,vec3(0.05)),vec3(uColon>0.5?0.75:1.5)),uTex);",
+    "    tc*=mix(vec3(1.0),pow(max(lt*1.992,vec3(0.05)),vec3(uColon>0.5?0.75:(vLes.z>20.0?0.7:1.5))),uTex);",
     "    alb=mix(alb,clamp(tc,0.0,1.0),w); sl*=1.0-w; h*=1.0-w; gloss=mix(gloss,mix(1.15,0.55,fA)*(uColon<0.5&&s<15.0?0.0:1.0),w); fib=max(fib,fA*w);",
-    "    if(uThroat>0.5&&uColon<0.5&&s<15.0){ vec2 tv=vLes.xy; vec3 tp=texture2D(uT3,clamp(1.0-abs(1.0-abs(tv)),0.004,0.996)).rgb; alb=mix(alb,clamp(vec3(0.97,0.47,0.40)*pow(max(tp/vec3(0.80,0.49,0.42),vec3(0.02)),vec3(1.05,0.80,0.72)),0.0,1.0),w); pitA=0.0; }",
+    "    if(uThroat>0.5&&uColon<0.5&&s<15.0&&vLes.z<20.0){ vec2 tv=vLes.xy; vec3 tp=texture2D(uT3,clamp(1.0-abs(1.0-abs(tv)),0.004,0.996)).rgb; alb=mix(alb,clamp(vec3(0.97,0.47,0.40)*pow(max(tp/vec3(0.80,0.49,0.42),vec3(0.02)),vec3(1.05,0.80,0.72)),0.0,1.0),w); pitA=0.0; }",
+    // An ulcer wears its picture (uSkin: where it is, picture units per surface unit, how much blood); uT4 is the same ulcer bleeding.
+    "    if(uSkin.x>0.0&&abs(s-uSkin.x)<4.0){ vec2 tu2=vec2("+UC[0]+","+UC[1]+")+vLes.xy*uSkin.y; vec3 tp=mix(texture2D(uT3,tu2).rgb,texture2D(uT4,tu2).rgb,uSkin.z); tp=max(tp/vec3(0.824,0.525,0.424),vec3(0.02)); tp=min(pow(tp,vec3(1.10,1.18,1.12)),pow(tp,vec3(1.10,1.05,0.72))); alb=mix(vCol.rgb*mix(det,vec3(1.0),0.7),clamp(vCol.rgb*tp,0.0,1.0),w); pitA=0.0; fib=0.0; gloss=mix(gloss,0.5,w); bld=(1.0-smoothstep(0.05,0.22,tp.g))*w; }",
     "    vec3 g3=w*(G*0.0019*pitA*pf*w*w+Fl*0.04); lesN=tilt(N,dot(g3,dqx),dot(g3,dqy),1.2); G*=pitA*pf; }",
     // Marks painted on the wall: erosions, the appendix opening, pools, blood, the cushion of a lift.
     "  if(!obj){ float rw=max(vMat.w,0.001);",
@@ -1297,11 +1409,12 @@
     "      } else if(B.x<6.5){ float d=length(vec2(u,v))+0.3*(nz-0.5), m2=(1.0-smoothstep(0.6,1.0,d))*B.w; alb=mix(alb,vec3(0.80,0.58,0.18),m2*0.6);",   // residue round a polyp's base
     "      } else if(B.x>6.5&&B.x<7.5){",   // blood from an ulcer: trickles over the edge and a pool below it, all in cm
     "        float du=s-A.x, amt=B.y, R=A.z, full=abs(A.w)*rw, dn=dth*rw*sign(A.w), n3=vn(c0*3.2+1.0), n4=vn(c0*9.0+3.0), near6=1.0-smoothstep(1.1*R,1.9*R,full);",
-    "        float x=du-0.25*R*sin(dn*4.0+B.z), wd=R*(0.22+0.16*n3)+0.05*dn, run=(1.0-smoothstep(wd*0.8,wd,abs(x)+0.08*R*(n4-0.5)))*smoothstep(-0.1*R,0.15*R,dn)*(1.0-smoothstep(full*amt,full*amt+0.12,dn))*(1.0-near6);",
-    "        float x2=dn-0.10*R-0.18*R*sin(du*5.0), run2=(1.0-smoothstep(R*0.20,R*0.30,abs(x2)+0.16*R*(n4-0.5)))*smoothstep(0.0,0.12*R,-du)*(1.0-smoothstep(1.3*R*amt,1.3*R*amt+0.1,-du))*near6;",
-    "        vec2 pc=mix(vec2(du,dn-max(full,1.35*R)),vec2(du+1.65*R,dn-0.15*R),near6); float pd=length(pc/vec2(R*(0.75+0.55*amt),R*(0.70+0.35*amt)))+0.75*(n3-0.5)+0.22*(n4-0.5), pool=(1.0-smoothstep(0.90,0.98,pd))*smoothstep(0.35,0.75,amt);",
-    "        float bl=max(max(run,run2),pool), thk=max(max(run,run2)*0.40,pool*clamp(1.35-pd,0.0,1.0));",
-    "        alb=mix(alb,mix(vec3(0.70,0.11,0.09),vec3(0.40,0.018,0.020),thk),bl); sl*=1.0-0.8*bl; h=mix(h,0.045*bl,bl); ao=mix(ao,1.0,bl*0.5); gloss=mix(gloss,1.15,bl); dry=max(dry,bl*0.45);",
+    // f: how far inside the blood's edge a point lies. Thin blood is a clear red film; thick blood is dark.
+    "        float x=du-0.22*R*sin(dn*3.1+B.z), wd=R*(0.26+0.22*n3)+0.05*dn, f1b=(1.0-abs(x)/wd-0.35*(n4-0.5))*(1.0-smoothstep(full*amt-0.05,full*amt+0.15,dn))*step(0.0,dn)*(1.0-near6);",
+    "        float x2=dn-0.16*R*sin(du*4.0+B.z), wd2=R*(0.24+0.24*n3), f2b=(1.0-abs(x2)/wd2-0.35*(n4-0.5))*(1.0-smoothstep(1.7*R*amt-0.05,1.7*R*amt+0.1,-du))*step(0.0,-du)*near6;",
+    "        vec2 pc=mix(vec2(du,dn-max(full,1.5*R)),vec2(du+1.95*R,dn-0.10*R),near6); float pd=length(pc/vec2(R*(0.95+0.65*amt),R*(0.80+0.45*amt)))+0.80*(n3-0.5)+0.25*(n4-0.5), f3b=(1.0-pd)*smoothstep(0.35,0.75,amt);",
+    "        float fb=max(max(f1b,f2b),f3b)*smoothstep(0.85*R,1.45*R,length(vec2(du,dth*rw))), bl=smoothstep(0.0,0.10,fb), thk=smoothstep(0.02,1.0,fb+0.10*(n4-0.5));",
+    "        alb=mix(alb,max(alb*exp(-vec3(0.26,1.55,1.65)-thk*vec3(0.95,3.2,3.0)),vec3(0.22,0.010,0.010)),bl); sl*=1.0-0.75*bl; h=mix(h,0.05*smoothstep(0.0,0.5,fb),bl); ao=mix(ao,1.0,bl*0.5); gloss=mix(gloss,1.3,bl); dry=max(dry,bl*0.35); bld=max(bld,bl);",
     "      } else if(B.x>7.5){",   // the raised cushion of a lift; dyed fluid shows blue through the lining
     "        float d=length(vec2(u,v))+0.10*pat+0.07*pat2, m2=(1.0-smoothstep(0.50,1.05,d))*B.w*(1.0-w);",
     "        alb=mix(alb,B.y>0.5?mix(vec3(0.24,0.53,0.66),vec3(0.46,0.62,0.68),0.5+0.25*pat):alb*vec3(1.0,1.14,1.18),m2*(B.y>0.5?0.42+0.50*smoothstep(-0.45,0.45,pat2):0.6));",
@@ -1334,15 +1447,18 @@
     // Two lights beside the lens. Light sinks into tissue and comes back red, so shade falls off softest in red.
     "  vec3 e=vec3(0.0); float hl=0.0, sheen=0.0; vec3 wr=vec3(0.26,0.13,0.10)*(1.0-0.8*wSh);",
     "  float patch1=smoothstep(-0.2-0.5*wGa,0.9-0.4*wGa,pat+0.6*pat2), lp=smoothstep(-0.9,0.7,gm); float mk=mix(0.05+0.95*patch1,0.4+0.6*lp,w), bead=mix(smoothstep(-0.35,0.35,(A2.a-0.5)*6.0),1.0,0.25*w);",
+    // Where the gullet hugs the lens, light bounces between its folds and fills the wall that runs along the beam.
+    "  float hug=gu*(1.0-smoothstep(0.35,0.80,vPos.z));",
     "  for(int k=0;k<2;k++){",
-    "    vec3 Lv=(k==0?uL0:uL1)-vPos; float d2=dot(Lv,Lv); vec3 L=Lv*inversesqrt(d2); float at=pow(d2+0.05,-1.3);",
-    "    vec3 df=clamp((dot(Nd,L)+wr)/(1.0+wr),0.0,1.0); e+=a*df*sqrt(df+0.02)*at*0.5;",
+    "    vec3 Lv=(k==0?uL0:uL1)*min(1.0,0.15+vPos.z*1.9)-vPos; float d2=dot(Lv,Lv); vec3 L=Lv*inversesqrt(d2); float at=pow(d2+0.05,-1.3);",
+    "    vec3 df=clamp((dot(Nd,L)+wr)/(1.0+wr),0.0,1.0); df=mix(df,max(df,vec3(0.62,0.60,0.60)),hug); e+=a*df*sqrt(df+0.02)*at*0.5;",
     "    vec3 H=normalize(L+V); float ng=max(dot(Ng,H),0.0), nh=max(dot(Nd,H),0.0), seen=smoothstep(0.02,0.25,dot(N,L));",
     // Glints: the film mirrors the light in small sharp-edged beads wherever it happens to face the lens.
     "    float g=pow(ng,230.0); hl+=smoothstep(0.16,0.42,g)*seen*mk*gloss*1.9*bead*mix(1.0,near,0.35+0.55*wGa)*(uOver>0.0?(uOver>0.99?0.7:0.4):1.0)*max(step(0.01,uOver),smoothstep(0.02,0.25,at*uExp*0.12)); sheen+=pow(nh,14.0)*seen*at*gloss;",
     "  }",
+    "  if(uColon<0.5&&uOver<0.01) hl*=mix(1.0,smoothstep(0.30,1.0,vPos.z),(wGa+wSq)*(1.0-w));",     // beside the lens the film would smear into bristles; a real chip shows an even glare there
     "  hl*=1.0-step(0.01,min(fract(zone),1.0-fract(zone)));",   // tiles change scale where two regions meet: no glint on that line
-    "  e+=a*vec3(1.0,0.70,0.62)*(0.016/(0.35+0.5*dist2)); e*=ao; e+=vec3(1.0,0.90,0.84)*sheen*0.0075*ao;",
+    "  e+=a*vec3(1.0,0.70,0.62)*(0.016/(0.35+0.5*dist2)); e*=ao; e+=vec3(1.0,0.90,0.84)*sheen*0.0075*ao*(1.0-0.85*bld);",
     "  e*=1.0+uContact*0.8; e*=uWb;",
     "  float fz=smoothstep(uFar-5.0,uFar-0.6,vPos.z); e*=1.0-fz*fz*0.97;",
     "  vec3 c=expose(e*uExp); c=mix(c,vec3(1.0,0.985,0.965),clamp(hl*(1.0-0.8*uContact)*(1.0-fz)*(1.0-0.55*fib)*smoothstep(0.25,0.6,ao),0.0,1.0));",
@@ -1478,7 +1594,7 @@
     } catch (e) { if (G.console) G.console.warn("endolab-gl", e && e.message); return null; }
     var loc = {}, names = ["aPos", "aNrm", "aWall", "aCol", "aMat", "aLes", "aTint"], sizes = [3, 3, 4, 4, 4, 4, 4], offs = [0, 3, 6, 10, 14, 18, 22];
     names.forEach(function (n) { loc[n] = gl.getAttribLocation(prog, n); });
-    ["uFrame", "uWide", "uContact", "uZline", "uFar", "uExp", "uTime", "uTex", "uColon", "uOver", "uSq", "uGa", "uL0", "uL1", "uWb", "uPat", "uPA", "uPB", "uT0", "uT1", "uT2", "uT3", "uThroat", "uFoamB"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uFrame", "uWide", "uContact", "uZline", "uFar", "uExp", "uTime", "uTex", "uColon", "uOver", "uSq", "uGa", "uL0", "uL1", "uWb", "uPat", "uPA", "uPB", "uT0", "uT1", "uT2", "uT3", "uT4", "uSkin", "uThroat", "uFoamB"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     // Arrays by their first element: some WebGL implementations only answer to the [0] form.
     loc.uDecA = gl.getUniformLocation(prog, "uDecA[0]"); loc.uDecB = gl.getUniformLocation(prog, "uDecB[0]"); loc.uFoamA = gl.getUniformLocation(prog, "uFoamA[0]");
     var foamA = new Float32Array(NFOAM * 4), foamB = new Float32Array(4), decA = new Float32Array(NDEC * 4), decB = new Float32Array(NDEC * 4);
@@ -1494,6 +1610,18 @@
     // A picture whose sides are not powers of two: no repeat and no smaller copies in WebGL 1.
     function plain() { [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); }); }
     var P = makeTiles(), pats = [P.a, P.b].map(function (d) { var x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, TILE, TILE, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); finish(); return x; });
+    // Ulcer pictures, fetched when an ulcer first comes into view. Resized to a power of two so they keep smaller copies for a distance.
+    var skins = {};
+    function skin(f) {
+      var k = skins[f]; if (k) return k.ready ? k.tex : null;
+      k = skins[f] = { tex: gl.createTexture(), ready: false }; if (!G.Image || !G.document) return null;
+      var img = new G.Image();
+      img.onload = function () {
+        if (dead) return; var c = G.document.createElement("canvas"); c.width = c.height = 512; c.getContext("2d").drawImage(img, 0, 0, 512, 512);
+        gl.bindTexture(gl.TEXTURE_2D, k.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); finish(); k.ready = true;
+      };
+      img.src = "/assets/endolab/" + f + "?v=" + TEXV; return null;
+    }
     TEXF.forEach(function (f, i) {
       var x = texs[i] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));   // plain until the tile loads
@@ -1502,6 +1630,7 @@
       img.onload = function () { if (dead) return; gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); if (img.width & (img.width - 1)) plain(); else finish(); texReady++; };
       img.src = "/assets/endolab/" + f + "?v=" + TEXV;
     });
+    try { if (!SC && G.fetch && !(G.localStorage && G.localStorage.getItem("smd_endolab_throat") === "0")) G.fetch("/assets/endolab/throat.bin?v=1").then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) { if (b) setThroat(b); }, function () {}); } catch (e) {}
     var post = null, fbo = null, fTex = null, fDepth = null, fW = 0, fH = 0, quad = null;
     try {
       post = gl.createProgram();
@@ -1545,7 +1674,7 @@
         gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, sizes[k], gl.FLOAT, false, FLOATS * 4, offs[k] * 4);
       }
       var colon = st.routeId === "colon", sq = TISSUE.oesophagus, ga = TISSUE.stomach;
-      gl.uniform1f(loc.uContact, clamp(st.contact || 0, 0, 1)); gl.uniform1f(loc.uTime, t % 97);
+      gl.uniform1f(loc.uContact, veil(st)); gl.uniform1f(loc.uTime, t % 97);
       gl.uniform1f(loc.uZline, st.routeId === "ogd" && !st.retro ? 39.15 : -1);
       var focus = st.snare && !st.camera && wallScreen(st, st.findings[0].at, Math.PI, t, 0.012 * breath(t));
       if (st.camera) gl.uniform3f(loc.uFrame, 0, 0, st.camera.zoom);
@@ -1556,8 +1685,11 @@
       gl.uniform1f(loc.uTex, texReady >= TEXF.length ? 1 : 0); gl.uniform1f(loc.uColon, colon ? 1 : 0);
       gl.uniform3f(loc.uSq, sq[0], sq[1], sq[2]); gl.uniform3f(loc.uGa, ga[0], ga[1], ga[2]);
       gl.uniform3f(loc.uL0, -0.16, -0.07, 0.0); gl.uniform3f(loc.uL1, 0.16, -0.07, 0.0);
-      gl.uniform1f(loc.uThroat, texReady >= TEXF.length ? 1 : 0);
-      [pats[0], pats[1], texs[colon ? 3 : 0], texs[1], texs[2], texs[4]].forEach(function (x, i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(loc[["uPA", "uPB", "uT0", "uT1", "uT2", "uT3"][i]], i); });
+      gl.uniform1f(loc.uThroat, texReady >= TEXF.length ? (SC && !colon ? smooth((st.s - 13.2) / 1.2) : 1) : 0);   // the painted lining only once the sculpted throat is behind the tip
+      var us = B.skin, red = us && (us.cls === "Ia" || us.cls === "Ib") ? 1 : 0, uk = us && skin("lx-f-" + (red ? "III" : us.cls) + "-bulb-04.jpg"), ur = red && skin("lx-f-" + us.cls + "-bulb-04.jpg");
+      if (red && !ur) uk = null;
+      gl.uniform4f(loc.uSkin, uk ? us.at : 0, uk ? us.k : 0, red ? us.film : 0, 0);
+      [pats[0], pats[1], texs[colon ? 3 : 0], texs[1], texs[2], uk || texs[4], ur || texs[4]].forEach(function (x, i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(loc[["uPA", "uPB", "uT0", "uT1", "uT2", "uT3", "uT4"][i]], i); });
       gl.activeTexture(gl.TEXTURE0);
       decA.fill(0); decB.fill(0);
       for (var d = 0; d < sc.decals.length && d < NDEC; d++) {
@@ -1606,7 +1738,7 @@
         gl.useProgram(post);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fTex);
         gl.uniform1i(loc.puS, 0); gl.uniform2f(loc.puPx, 1 / W, 1 / H); gl.uniform1f(loc.puT, (now / 1000) % 97);
-        gl.uniform1f(loc.puRed, clamp(st.contact || 0, 0, 1)); gl.uniform1f(loc.puNbi, st.light === "nbi" ? 1 : 0);
+        gl.uniform1f(loc.puRed, veil(st)); gl.uniform1f(loc.puNbi, st.light === "nbi" ? 1 : 0);
         var ln = st.lens || {}, water = !!(G.ENDOLAB_WATER && G.ENDOLAB_WATER.ready()), dp = water ? null : ln.drop;   // the water layer draws its own drops
         gl.uniform4f(loc.puLens, ln.fog || 0, ln.smear || 0, (ln.wet || 0) * (water ? 0.2 : 1), ln.smearSeed || 0);
         gl.uniform4f(loc.puDrop, dp ? 0.5 + 0.485 * dp.x : 0, dp ? 0.5 - 0.485 * dp.y : 0, dp ? 0.485 * dp.r : 1, dp ? dp.a : 0);
@@ -1640,17 +1772,17 @@
     function dispose() {
       if (dead) return; dead = true;
       try {
-        gl.deleteBuffer(vb); gl.deleteBuffer(ib); gl.deleteProgram(prog); texs.concat(pats).forEach(function (x) { gl.deleteTexture(x); });
+        gl.deleteBuffer(vb); gl.deleteBuffer(ib); gl.deleteProgram(prog); texs.concat(pats, Object.keys(skins).map(function (k) { return skins[k].tex; })).forEach(function (x) { gl.deleteTexture(x); });
         if (post) gl.deleteProgram(post); if (fbo) { gl.deleteFramebuffer(fbo); gl.deleteTexture(fTex); gl.deleteRenderbuffer(fDepth); } if (quad) gl.deleteBuffer(quad);
         var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
       } catch (e) {}
     }
     return { draw: draw, drawDrill: drawDrill, overlay: overlay, dispose: dispose, gl: gl, real: true, texReady: function () { return texReady; },
       // Whether the last frame went through the camera pass (which also does NBI); without it the page filters the canvas.
-      postOk: function () { return lastPass; } };
+      postOk: function () { return lastPass; }, skinsReady: function () { return Object.keys(skins).every(function (k) { return skins[k].ready; }); } };
   }
 
-  var API = { therapyCamera: therapyCamera, therapyPoint: therapyPoint, fieldClear: fieldClear, clearance: clearance, snarePoint: snarePoint, supported: supported, enabled: enabled, realOn: realOn, motionBlur: motionBlur, viewPose: viewPose,
+  var API = { setThroat: setThroat, therapyCamera: therapyCamera, therapyPoint: therapyPoint, fieldClear: fieldClear, clearance: clearance, snarePoint: snarePoint, supported: supported, enabled: enabled, realOn: realOn, motionBlur: motionBlur, viewPose: viewPose,
     TEXF: TEXF, PFS: PFS, create: create, buildScene: buildScene, wallAt: wallAt, wallScreen: wallScreen, polypShape: polypShape, matchLight: matchLight, makeTiles: makeTiles, NEAR: NEAR, FAR: FAR, STEP: STEP, NSEG: NSEG, FLOATS: FLOATS, NDEC: NDEC, VS: VS, FS: FS };
   G.ENDOLAB_GL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;

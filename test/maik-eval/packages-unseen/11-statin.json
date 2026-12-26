@@ -1,0 +1,157 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "diabetic_hypertensive_retinal_vascular",
+    "name": "Diabetic, Hypertensive and Vascular Retinal Disease",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "4-2-1 stages severe diabetic disease",
+      "source": {
+       "ref": "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Disc swelling with hypertension is malignant",
+      "source": {
+       "ref": "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Ischaemic vein disease grows iris vessels",
+      "source": {
+       "ref": "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Cherry spot means blocked artery: hurry",
+      "source": {
+       "ref": "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Proliferative versus maculopathy by vessels versus thickness",
+      "source": {
+       "ref": "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Ischaemic versus nonischaemic vein occlusion by vision and RAPD",
+      "source": {
+       "ref": "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Artery versus vein occlusion by pallor versus blood",
+      "source": {
+       "ref": "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Dilated fundus with OCT macula",
+      "source": {
+       "ref": "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Fluorescein angiography for ischaemia and leak",
+      "source": {
+       "ref": "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Carotid, cardiac and arteritis workup in arterial events",
+      "source": {
+       "ref": "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Parsons' Diseases of the Eye 23rd Edition (topic map; text rewritten, no verbatim copy)"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "statin diabetic intensity",
+   "grounded": "Diabetic, Hypertensive and Vascular Retinal Disease"
+  },
+  "question": "statin for a 55 year old diabetic, which intensity",
+  "protocol": {
+   "id": "dyslipidaemia-management-india",
+   "title": "Dyslipidaemia: risk categories, LDL-C goals and lipid-lowering therapy (India, CSI)",
+   "summary": "Use non-fasting lipids, place the patient in one of five CSI risk categories and treat to LDL-C and non-HDL-C goals (below 55 and 85 mg/dL in very high risk). Start with a statin, add ezetimibe early (at initiation after ACS), then bempedoic acid, a PCSK9 inhibitor or inclisiran if the goal is not met by 4 weeks.",
+   "lines": [
+    "Atorvastatin: High intensity 40 to 80 mg; moderate 10 to 20 mg; low 5 mg; orally once daily. Contraindicated in pregnancy, breastfeeding, decompensated cirrhosis.",
+    "Rosuvastatin: High intensity 20 to 40 mg; moderate 5 to 10 mg; orally once daily. Start lower in the elderly.",
+    "Pitavastatin: Moderate 2 to 4 mg; low 1 mg; orally once daily. Preferred with antiretroviral therapy.",
+    "Ezetimibe: 10 mg orally once daily. At initiation after ACS and in HeFH; lowers LDL-C about 15% alone. Not in moderate to severe hepatic insufficiency.",
+    "Bempedoic acid: 180 mg orally once daily. Add-on or statin intolerance; about 25% LDL-C fall alone. Raises uric acid. Not in pregnancy.",
+    "Evolocumab: 140 mg SC every 2 weeks, or 420 mg SC once a month. About 50 to 60% LDL-C reduction; very high risk not at goal.",
+    "Inclisiran: 284 mg SC on day 1 and day 90, then every 6 months. About 50% LDL-C reduction; adjunct to statin in ASCVD and HeFH.",
+    "Fenofibrate: 145 mg orally once daily. Fasting triglycerides above 500 mg/dL. Contraindicated in acute liver and severe renal disease.",
+    "Icosapent ethyl: 2 g orally twice daily. Persistent triglycerides on statin in diabetes or ASCVD.",
+    "Colesevelam: 625 mg tablets, 3 tablets twice daily. Add-on; bile acid sequestrants are the only lipid drugs considered safe in pregnancy and lactation.",
+    "Measure a non-fasting lipid profile (total, LDL, HDL and non-HDL cholesterol, triglycerides) for risk estimation and treatment; a fasting sample is not required. Check every adult by age 18. Measure Lp(a) at least once in a lifetime.",
+    "High risk: 2 or more risk factors without ASCVD, chronic kidney disease, diabetes for more than 10 years, or heterozygous FH.",
+    "Very high risk: clinical ASCVD (coronary, cerebrovascular or peripheral), diabetes for more than 20 years, HeFH with ASCVD, or coronary imaging showing more than 50% stenosis in 2 vessels.",
+    "LDL-C goals: low and moderate risk below 100 mg/dL; high risk below 70 mg/dL; very high risk below 55 mg/dL. Non-HDL-C (co-primary goal): below 130, 130, 100 and 85 mg/dL respectively. Triglycerides below 150 mg/dL and Lp(a) below 50 mg/dL are desirable at all levels.",
+    "Statins are first-line in every risk group. High intensity: atorvastatin 40 to 80 mg or rosuvastatin 20 to 40 mg daily. Moderate intensity: atorvastatin 10 to 20 mg, rosuvastatin 5 to 10 mg or pitavastatin 2 to 4 mg. Low intensity: atorvastatin 5 mg or pitavastatin 1 mg.",
+    "ACS: check a non-fasting lipid profile on arrival; aim for LDL-C below 55 mg/dL as early as possible (hit hard and early).",
+    "Start high-intensity statin plus ezetimibe 10 mg at initiation after ACS, because high-dose statin alone often fails to reach the goal.",
+    "If LDL-C is not below 55 mg/dL at 4 weeks, add bempedoic acid, a PCSK9 inhibitor or inclisiran.",
+    "Chronic coronary syndrome, stroke survivors and peripheral arterial disease are very high risk: LDL-C below 55 mg/dL and non-HDL-C below 85 mg/dL. Add ezetimibe and/or bempedoic acid if not at goal or statin-intolerant.",
+    "Triglycerides 150 to 499 mg/dL: no role for fibrates. In diabetes (age 40 or over) or ASCVD with persistent high triglycerides after lifestyle and glucose control, icosapent ethyl 2 g twice daily may be considered.",
+    "Fasting triglycerides above 500 mg/dL: fenofibrate 145 mg once daily, mainly to prevent acute pancreatitis.",
+    "Diabetes: LDL-C below 55 mg/dL with ASCVD, diabetes for more than 20 years or multiple risk factors; below 70 mg/dL with any risk factor; below 100 mg/dL for new-onset diabetes without risk factors.",
+    "CKD: statin with or without ezetimibe if eGFR is below 60 mL/min/1.73 m2, or albumin to creatinine ratio 3 mg/mmol or more for at least 3 months. Do not start statins in most haemodialysis patients without ASCVD, but continue if already taking them. No ezetimibe monotherapy.",
+    "Young adults: start a statin if LDL-C is 190 mg/dL or more on repeat testing; young adults with ASCVD need LDL-C below 55 mg/dL.",
+    "Suspect FH with very high LDL-C or premature CAD. Dutch Lipid Clinic Network score above 8 is definite and 6 to 8 probable FH; genetic testing confirms. Cascade-screen relatives.",
+    "Adult HeFH: high-intensity statin plus ezetimibe from the start; LDL-C goal below 70 mg/dL (primary prevention) or below 55 mg/dL (with ASCVD); add bempedoic acid, a PCSK9 inhibitor or inclisiran if needed.",
+    "Elevated Lp(a) (above 50 mg/dL or 125 nmol/L, about 1 in 4 South Asians) has no approved specific therapy: control all other risk factors aggressively and test first-degree relatives."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

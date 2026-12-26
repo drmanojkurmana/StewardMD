@@ -22,14 +22,15 @@ test('darker muscle tint only; existing 3D models untouched', () => {
   assert.match(mjs, /c2 = new THREE\.Color\(0xd8c9ae\)/);
   assert.match(mjs, /Math\.max\(belly, 0\.58\)/);
   assert.match(mjs, /clearcoat: 0\.3, clearcoatRoughness: 0\.4, sheen: 0\.3/);
-  assert.match(mjs, /test \? 0\.1 : 0\.16/);
+  // nearby muscles: am11's flat 16% strength vanished on light and sank into black on dark (owner 2026-12-24, am15)
+  assert.doesNotMatch(mjs, /0\.1 : 0\.16/);
 });
-test('white / dark black stage background toggle, remembered, stage only', () => {
+test('dark / light toggle, remembered', () => {
   assert.match(mjs, /smd_am_bg/);
   assert.match(mjs, /am-bgbtn/);
   assert.match(mjs, /am-stage-light/);
   assert.match(css, /\.am-bgbtn\{width:44px;height:44px\}/);
-  assert.match(css, /\.am-stage-light \.am-lab/);
+  assert.match(mjs, /classList\.toggle\('am-m-light', white\); root\.classList\.toggle\('am-m-dark', !white\)/);
 });
 
 /* Draggable sheet detents (am12): pure snap/rubber logic mirrored from anatomotion.mjs */

@@ -175,6 +175,8 @@ const LIMB_NAME = { upper_limb: 'Upper limb', lower_limb: 'Lower limb', trunk: '
 const S = {
   open: false, from: 'home', view: 'home', tab: 'learn', sel: null, move: null, playing: true, t: 0, k: 0, ph: 0, scrub: false,
   nerve: false, artery: false, ctx: true, labels: true, test: null, sheet: false, q: '', boneTip: null,
+  speed: 1, dir: 1, ghost: false, synergists: true, shape: false, surface: false,
+  homeTab: 'muscles', openBone: null, plateScope: 'muscle', exp: { format: 'gif', loops: 1, labels: true, crop: 'full' },
   bg: (() => { try { return G.localStorage.getItem('smd_am_bg') === 'white' ? 'white' : 'dark'; } catch (e) { return 'dark'; } })()
 };
 let F = null, FM = {}, M = null, BUF = null;          // facts, facts by id, manifest and geometry of the limb on screen
@@ -311,17 +313,6 @@ function hasMesh(id) { const P = PACKS[limbOf(id)], man = P && P.M; return !man 
 
 /* ---------- module home */
 function homeHtml() {
-  const q = S.q.trim().toLowerCase();
-  const list = F ? F.muscles.filter(m => !q || m.name.toLowerCase().includes(q) || (m.nerve || '').toLowerCase().includes(q) || regionName(m.region).toLowerCase().includes(q)) : [];
-  const groups = F ? F.regions.map(r => ({ r, ms: list.filter(m => m.region === r.id) })).filter(g => g.ms.length) : [];
-  const rows = groups.map(g => '<section class="am-grp"><h3>' + esc(g.r.name) + '<span>' + g.ms.length + '</span></h3>' +
-    g.ms.map(m => '<button class="am-row" data-am="muscle" data-id="' + esc(m.id) + '"><i style="background:' + esc(m.colour) + '"></i>' +
-      '<span class="am-row-t"><b>' + esc(m.name) + '</b><span>' + esc(m.nerve.split(/[;(]/)[0].trim()) + (m.roots ? ' · ' + esc(shortRoots(m)) : '') + '</span></span>' +
-      '<span class="am-arrow" aria-hidden="true">\u2197</span></button>').join('') + '</section>').join('');
-  /* Home header (owner 2026-12-20): logo tile left of the title, no back chevron;
-     close is the X disc outermost right (same data-am="close" handler the chevron used),
-     info disc immediately left of it. Logo = minimal A (owner pick), inlined as a 3.9 KB data URI so the header ships
-     in one text commit through the GitHub connector, which cannot push binary files. */
   return '<div class="am-top">' +
       '<span class="am-logo" aria-hidden="true"><img src="data:image/webp;base64,UklGRigPAABXRUJQVlA4IBwPAADwQACdASrAAMAAPikUiEKhoSEUWnT0GAKEpu4XKQ2Jgf2TsvLV9v/tH7PfkN87df/m/6cf4j8leqmN56xe237H/A/uD/hPhF6jP0p/o/cA/V3/Df1f+5/8b+t9xbzAfzf+o/6r+0fvn8xv92/ar3RegB/VP771oHoI/s96Zf7NfCD+z//p/zfwKfzj+9/9P8/9lz8n/1/tT/tH1R9Sr7AaBX8a+qH4T+2ft/yE8AL8X/oX+v3icAH1u/4nhlfzvoH4gH6W/3/jIuKvuAfyL+b/9D+ze6v/Sf+T/DeeX88/wv/g/xfwDfyz+uf7b87u+p6Kv7MF6l1VHCgHMtAsKD35WZFe93bNix1VoGxvx//9aslcvBI6a3/Sj9B36Mgb3sZrlzRqYrevoGqCu8dPmRoV9gth6dNJeJTEY1XUG2hoqbwYo1MkOw1tB3r5d6ScH7zo4+84aRkKiLxxwgcXa+p3wuN8ZibTPFA2LzkjfmbnFrUjE/oHPzFEyVMIofOYypZhsW3Pjx75Zoxojfs3jSGekY+HV0kmYK/0+ntSbaEoB6tiEwZ5RP8IwXz+PPtjTS/BqB3ooY5CcCr3mJwm5IDkBNYRiv9eWs8IrVvlDDiPYFKyt9EHhykIiK5pt/aguAo9RW5Y/8uQVon7LzmVqrr5ePYFli+oIaArmUABGi+D9wIPb5AFgfRdyBscKAcyugAA/v/Mcug18j2qsxQhuAAwAACRBe7Bw8t3Zp4BEv+0D/TCvh5Rt8X9TyyvvT0O/4fUjtfe5sAbByeV2YuGOkcypxDrOBIPOWkmmJbIde/r76HflzFwWX38p2FiQmYPQKcO7QfXcHWN+bxAgKTuRmpKM2sRUOaNTeDMIuWJJPMsCr3PiVrOGvWEASj0LJm7mJQb1emARsMXgz0RQ03BrPWPgeDJPAIHf8srdRtVcTtB5/UItAy7ecWwR8KHnPyccqVhWThJS43ojvj5Fn638XMTI3KX4xrA4FZQE3ImVUIgm7/iXvyLo5HiMiMp/+3LgfwC1/8kGZqt1FYs/5crGbe9nF+zuCOXLeaj95ajehECOxvW1lSQGchUgFkcCzI7dIxcVzgYexsZ7bLmBKSNa7U2oOuWaxjN+MS3/DSItTeKKPIiP24OWzWWWb1G6PlsBoa46y6G61BeocUi1tlF1BP65MMd1sw7dz603RyEmNwTGtQcAQwFHXgbnRM3c14zYHEt0JrsWyRlwUoazHJxcnUCKemLnEk259F/VCEy0e5x2i0eSKUxQf6xpGP4B+yWrt1Su7aZD+KWTOyvubzDzXtj7+rSmsByLN1QbJTvvA29grGRuLcyXw59/oM6lN6yNCP50d1a67nf9fBtqCIIRtP946uO76p0fgX9NS0E98EirFBpQAUBww5NN9Uv75UAr1ItMaBuHtnlPngKTRlUfp0WVchfnNYTEoZX4nx6lDTzQunCjIPvoJ+DiBu8UKMQdYn1fhhIXj/U5xs55SibLGPVBBpTdlrPmWsC8Xlg1f1ef5sd+Wi2VhDQGWk/6zbhdwPEL7GmhGrGEbqZ9SiUU3sMSnPB/9kSOVOtxWXpl7JAs2YpElVBduDk0pyNkxhVFW0ogvFMgAyX57ihzLO6GubXNBF35JufprrgjD/KIrRmeGI0xgTBVuMgJfU2tJUCTgHeX60XIyrsC/kTdiALY8I0a6TPnl5WCgAs/A1EryqU8c8pNi++2lylUSY9LvSENblONJQ4kvS0ekVRiGTlr7wPYcAmLdz1NP3X4tjm25mZaydQnw+BZij9BSA3LcorzX9yafj18T2x1eF3hXzIyJsOu+NYbbc32CdoeYwD1e3Vd8/OqCy3UvEMui+5McAMlVI/4XKeAwOo5EUp9m5Tu/2WqIZuhAQnJOFMyWb0E3pMlm8SBfHwI2dwZr8dsfY10PWHjRLFWV7bVF2KPtdbuu7magGg6nrKzeuf4LsEpyd+biIx5y208RcJAVKAMZsj/VN9ws/3sN/t0Yv71fIz+Gri6appt5lWkEPrO08vH4dIC6MYRFYdPQ1iCFWxFNns4/Cg1jUADjDI7cZNxb8wk3oNkP8A9bx8FpVIIAxqGV6vq4ROS4ZmTCg9yLt3NkQxvhah01ZMdu8OF0Qr09MaGAeP7Q4r5kj3LUybQASly8tA/YXcVJD0VbXJRrRxZdBshd8bO3czvjKPzLVfH8pQlML23oHEX/wWmDaTfQ1vC/lvu6cxDwl1mdDEQpdy3ObkcMEiTHPjqldNO4X8dnlp/Rnp7eJ36lBNG0WIDNkcgq6UXEdkrqZ+3oWRV9e22ICr46qaGTe2V5U31FtZ+4fn3QaBAmaW3TvIS314TXlQ0g6f0kyOcl/8rPJ8wWBeHYlnMHp8YyMEvun302Loj3FRTXPgVTMS3c88fQl0LyJmbIdHRRMlHz0yY4S+4QPsqUKgTLAyGJdZu0XNO0Cf8tIc/NXsHtxBIWiS0ZD5Pq1m3o7O4fY7JxWc56SBXG+/JzQ4C1zGC/0ldrJwwbRJIdTT7ta9MtQau/WAtPho2Q/7W5dF3bTO+uuX56z4lgWd3ezYI5Nq5F4kKvZxnFLsAY9KW1BncA6P+bSBdIwn2eqpDrLtqUzTJJQqzj9PN9A1fB0o7R+/cNJzcIBZ69dDjzyY/4qVeNoNGoqex2wS6eK+evEPbE6GzmWKmNPnkEaLJ8Y5K9inZAtCMmLvRH8eO/36FC+JwI5eQi91PSUhIrvdfcmTnf7SXMsqWsXh7XbLFa3FZl84Mv4jvQ4twOz/ahD5e4nkeVnBiPWEF63chzI/FcdlL27IaQWTBt3HZHegNq6G8FISDPGIf5Tr5iZ0mPb6LV8ZxzsFbBxYEU/xikJ/OirlaxkPgVPxkiubfRY+fnfLC5A+rh7xNzLsV3rOeE2/P91KwlFHSUV88lJSE5pbYOBd5q3IHISur3MotGq4w9Yxqa53Krs6aMogDiNmwlZrf2cYNRHp9AcfZwu5YLzUt5D+tvkIatipCTOhyyHqJ+cUHQ5vNGPH//hb57BcSeuDkcMAc6bv/H6lMarQZL18oFeMa8WFSLXJlOJ+Bl/yDTrM+Yj9N+gIPkChRFqxxEv9MnSdQgvUZQshUkaMcTIP1ZX2SpNfQDl9+cELLLRSfxS5g6jV5Yf1ahQyEO/ZoHZ615OjgpUf4wTLi43jcpZ9vAaCwP8q7YPUeXCHVhh5sTRqgDNAUxsjq7sXo3I8ACEnHqAh5L/qQpRjkhIiJX3S6xuRbL4BTXfgv54iBFAlril001mjdmTpXUuV2z1ABJm4gvnK1zkqP+dDz9l/91BUXAwBQUSh54MbHXCL25M6qM+N5G2/kvWj7G6jm0VSEvE4tZ/e/XeZgzwSFeX/z3dvOMdQVncCAI+iopyw9soMDwNimd/rsQwOTNw/77dL08G/imdCOsTfV7na8TjnWoVaRY0MT4+yhGvXrV81uMwq8Enst/5JbVRgzp7QPbObBcMJc5U72SpQ1kNNjdg5iTjUSJf+JtSPd9n1mWS1xsMDoGh3TvBZPJ0Ni4pLj4z8Ib/f8kqN+hbHmW73uevD6GDTn48AGYDdngffQVB5z2X4YFWdX/q0zCh+fRu88eKHd5Gsm4NGrLFtu23/8e0SMVkCrJ3y32BLiJAP3wljOi/f1gkjBm/dkv0vvN7pUZa/PayHf6/dtwvV32Tl7/s6cfH3SHIvURNnZmi5bfRHP+qNe+C0n9HT6yt8OtUEoXZAaKO190PLw+Q8vpj6gXr1gUQQRg3dYVQGEav0bbV5y1X/bgoAk9dGj7BJCID7WRJ/PuewN0OERiR0PWl0o3uNyWG9gDDjMjNWiVPD/EFJUYEqH0wDNNMdF2tEGSdqmGd5NWjqV4gu8LiVSI4G6u5DuB0qRrePLoqnsLYfVdP4RelPJeouAUEdBTgpgSzimecLonhVoDDqj0kas4/VqkVBE8nkTc6stBOeMsCbmgWOFJAcv2L6rRuBC6d0q+Mwldedf8Bhk9zKIKQv2KAJHwyCnJEYgiP4nBrQ+wuuXUw0dO860wLRDXfuCeCajE29X8y2cF8EyARa03co+/tY/5Q08ptBLzGhpsJLAaGre03igibb8kUsHGjcR1XSg/B2MkOJ5H9sY2Gcuo21mkro0NXgVcFUoKPRoTLvzQ8RzHz/TetzVGaQmy09fiiH6nhG60apwaAROt63M3IKtXdxj54zipbwk2sg9MBLtuuzMunSlBKWfsILP8gbEbm5On19y73JkZHB+t4eujvqF0HkJ9webQ5TkL3sa4G9vgaN5bFATCGCG0wghPvLcgjA/5KN/OQX+ODOkLcnRdaUCL2lhindOhIpZiRRWmleOmMLwoHuRBojQe+8dwY+/vmhNmZ3Zp3oqFfAHlqVo0yYKZc/W4UKBptATuJhhb8EuTMe5+Gy4mdHIGJouY5PStHxaqFsRPiLyFwEhDseWZZZfwgp9IPrAJ13UECCjcSPZwNF+IvgPRkioZ04ekRvx0jeiZW7a2KTRw8ppow2DkYQTsuNjx6ZSwgDbpqb4Pet6uvCBOAGRHbsXcqycPRd8vxDKnVaFVZscfyPsb3a575MB6KmaT/eLcYKTVn9mijUvGye5OBsy5E8u18+VXkUwzsXMyFjjtUjkp6mnzMYGHmH1sj1x87ukY96Ayzoc193hGKuMts41ukYMcHmvjABebqoVQbg5kF3cdoQLPt4T/6jFrrdZpyUNF4sdmrFWQCoJDz2UazN104ORBP1ZHEy67aTx8IfvcKXG+HWIZirdH5IDz7jCghAuoIrU7F9DZ7oPPxBLz/QxOytXKU8ePHcHQfsUzIM3auLneqlVOLvekaMg/zMj/P/fXFSFDW/rEBxGZrh4+K1jbx8ygos4dw2t42dVjY/hjlH0JjScLeWg/inVYf4wc0NoxoJRomH0h8D4/MZxX+kQNgJBo1OAZqeq1OvmuYTHEPvE5SdnZQi7QZ++NwY9DHT5tDoaT8HFDjcIH9TN5smimAAokPG9Y+XJoHx8ty+y73EycIpXRH6HCfZlBvSzLTDZFDiFv1//+2jxUql9IzGaWR0mgP/nK6EiYmki/5n3UlyzjMnFFmxRD06BfP+Ptnb10GVvCg+NJUQlUs5z9/5CNLp1yZV1hSt/wwR028GokrZl2R3NTaY+gKqGPkAAAAAAAAA" alt="" width="46" height="46"></span>' +
       '<span class="am-hd"><span class="am-ttl">AnatoMotion</span><span class="am-sub">Muscles in motion, in real 3D</span></span>' +
@@ -331,8 +322,8 @@ function homeHtml() {
       heroHtml('upper_limb') + heroHtml('lower_limb') + heroHtml('trunk') + heroHtml('head_neck') +
       '<div class="am-stages" aria-label="Body stages">' +
         '<span class="am-stage on">Upper limb</span><span class="am-stage on">Lower limb</span><span class="am-stage on">Back and trunk</span><span class="am-stage on">Head and neck</span></div>' +
-      '<label class="am-search"><span class="am-ic" aria-hidden="true">search</span><input id="amQ" type="search" placeholder="Search a muscle or nerve" value="' + esc(S.q) + '" autocomplete="off"></label>' +
-      '<div id="amList">' + (F ? (rows || '<div class="am-empty">No muscle matches that search.</div>') : '<div class="am-empty">Loading the muscles…</div>') + '</div>' +
+      '<label class="am-search"><span class="am-ic" aria-hidden="true">search</span><input id="amQ" type="search" placeholder="Search muscle, bone, nerve or root" value="' + esc(S.q) + '" autocomplete="off"></label>' +
+      homeTabsHtml() + '<div id="amList">' + homeListHtml() + '</div>' +
       '<div class="am-foot">' + (F && F.status === 'draft' ? '<span class="am-draft">To be verified · draft</span> ' : '') + 'Educational reference only.</div>' +
     '</div>';
 }
@@ -403,7 +394,7 @@ function viewerHtml() {
       '<div class="am-vtop">' +
         '<button class="am-back dark" data-am="back" aria-label="Back">‹</button>' +
         '<span class="am-vhd"><span class="am-vttl" id="amName">AnatoMotion</span><span class="am-vsub" id="amRegion"></span></span>' +
-        '<button class="am-icon am-bgbtn" data-am="bg" aria-pressed="' + (S.bg === 'white') + '" aria-label="White or dark black background">' + ico(S.bg === 'white' ? 'light_mode' : 'dark_mode') + '</button>' +
+        '<button class="am-icon am-bgbtn" data-am="bg" aria-pressed="' + (S.bg === 'white') + '" aria-label="Light mode">' + ico(S.bg === 'white' ? 'light_mode' : 'dark_mode') + '</button>' +
         '<button class="am-icon" data-am="list" aria-label="All muscles">' + ico('format_list_bulleted') + '</button>' +
         '<button class="am-icon" data-am="reset" aria-label="Reset view">' + ico('center_focus_strong') + '</button>' +
         '<button class="am-icon" data-am="info" aria-label="About this model">' + ico('info') + '</button>' +
@@ -546,8 +537,7 @@ function makeEngine() {
     g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
-  const bgDark = bgTex([[0, '#0d1220'], [.55, '#070a12'], [1, '#030407']]);
-  const bgWhite = bgTex([[0, '#ffffff'], [.55, '#f2f4f8'], [1, '#e2e7f0']]);
+  const bgDark = bgTex(LOOKS.dark.bg), bgWhite = bgTex(LOOKS.white.bg);
   scene.background = S.bg === 'white' ? bgWhite : bgDark;
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -560,20 +550,25 @@ function makeEngine() {
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   controls.minDistance = 0.12; controls.maxDistance = 3.4; controls.rotateSpeed = 0.7;
 
-  const key = new THREE.DirectionalLight(0xfff0e0, 2.4); key.position.set(-1.2, 2.2, 2.0); scene.add(key);
-  const fill = new THREE.DirectionalLight(0x8fa8ff, 0.45); fill.position.set(1.5, 0.6, 1.2); scene.add(fill);
-  const rim = new THREE.DirectionalLight(0x6fa8ff, 3.2); rim.position.set(0.6, 1.4, -2.2); scene.add(rim);
-  const rim2 = new THREE.DirectionalLight(0xff9a7a, 1.1); rim2.position.set(-2.0, 0.2, -1.4); scene.add(rim2);
-  scene.add(new THREE.HemisphereLight(0x3a4a70, 0x120808, 0.35));
+  // the lamps turn with the view, so a back or a sole is lit as well as the front (am15)
+  const lamps = new THREE.Group(); scene.add(lamps);
+  const key = new THREE.DirectionalLight(0xfff0e0, 2.4); key.position.set(-1.2, 2.2, 2.0); lamps.add(key);
+  const fill = new THREE.DirectionalLight(0x8fa8ff, 0.45); fill.position.set(1.5, 0.6, 1.2); lamps.add(fill);
+  const rim = new THREE.DirectionalLight(0x9cc0ff, 1.3); rim.position.set(0.6, 1.4, -2.2); lamps.add(rim);
+  const rim2 = new THREE.DirectionalLight(0xff9a7a, 1.1); rim2.position.set(-2.0, 0.2, -1.4); lamps.add(rim2);
+  const hemi = new THREE.HemisphereLight(0x9fb0d0, 0x4a3a3a, 1); scene.add(hemi);
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.5, 1.15)); // gentler: strong bloom + pulsing glow read as screen blinking
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.5, 1.15); composer.addPass(bloom); // gentler: strong bloom + pulsing glow read as screen blinking
   composer.addPass(new OutputPass());
 
-  const E = { stage, renderer, scene, camera, controls, composer, clock: new THREE.Clock(), U: { uTime: { value: 0 }, uGlow: { value: 1 } },
+  const E = { stage, renderer, scene, camera, controls, composer, clock: new THREE.Clock(), U: { uTime: { value: 0 }, uGlow: { value: 1 },
+      uGhost: { value: new THREE.Vector4(0.5, 0.95, 0.13, 1.5) }, uSelLift: { value: 1 }, uWarm: { value: 0 }, uMask: { value: null }, uRes: { value: new THREE.Vector2(1, 1) } },
+    mask: new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }), maskMat: new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }),
     bones: [], muscles: {}, art: null, nerves: [], segW: [], segBones: [], rig: new THREE.Group(), camGoal: null, raf: 0, dirtyPose: true, lost: false,
-    bgDark, bgWhite, lights: { key, fill, rim, rim2 }, boneMats: null, w: 0, h: 0 };
+    bgDark, bgWhite, lights: { key, fill, rim, rim2, hemi }, lamps, bloom, boneMats: null, w: 0, h: 0 };
+  E.U.uMask.value = E.mask.texture;
   scene.add(E.rig);
   applyBg(E);
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); E.lost = true; setLoading('The 3D view was paused by the phone. Close and open AnatoMotion again.'); });
@@ -596,9 +591,24 @@ function resize(E) {
   const w = E.stage.clientWidth, h = E.stage.clientHeight;
   if (!w || !h || (w === E.w && h === E.h)) return; // setSize clears the drawing buffer: a same-size resize blinked the stage
   E.w = w; E.h = h;
-  E.renderer.setSize(w, h, false); E.composer.setSize(w, h); E.camera.aspect = w / h;
+  E.renderer.setSize(w, h, false); E.composer.setSize(w, h);
+  E.renderer.getDrawingBufferSize(E.U.uRes.value); E.mask.setSize(Math.ceil(E.U.uRes.value.x / 6), Math.ceil(E.U.uRes.value.y / 6));
+  E.camera.aspect = w / h;
   applyViewOffset(E);
 }
+
+/* ---------- look per mode (am15, owner 2026-12-24: muscles clear in dark and light, not too dark, not too light)
+   Nearby muscles are see-through: `face` is how solid they are looking straight on, `edge` at the outline, so each one reads
+   as its own shape while the bones still show through. Over the chosen muscle (and the arteries, when on) they open to
+   `win`, so a deep muscle is never buried. `lift` brightens or deepens their colour for the background.
+   Colours go through ACES tone mapping, so the background stops are not the colours seen on screen. */
+const LOOKS = {
+  dark: { bg: [[0, '#39404f'], [.5, '#2a303c'], [1, '#1b1f28']], bgK: 1, key: 2.2, fill: 0.7, rim: 1.3, rim2: 0.8, hemi: 1.1, sky: 0x9fb0d0, ground: 0x4a3a3a, env: 0.42, exp: 1.0, bloom: true,
+    bone: 0xd8cab2, boneCtx: 0xaea28e, face: 0.54, edge: 0.95, win: 0.12, lift: 1.12, selLift: 1.5, nerve: 0xf6c94a, nerveE: 0x8a5d00, nerveOff: 0.34, warm: 0.35 },
+  white: { bg: [[0, '#ffffff'], [.55, '#f6f8fb'], [1, '#e9edf4']], bgK: 1.25, key: 2.0, fill: 0.6, rim: 0.9, rim2: 0.4, hemi: 0.7, sky: 0xffffff, ground: 0x8a7a72, env: 0.5, exp: 1.0, bloom: false,
+    bone: 0xd2c09c, boneCtx: 0xb3a283, face: 0.77, edge: 1.0, win: 0.12, lift: 1.0, selLift: 1.2, nerve: 0xd99a00, nerveE: 0x5c3b00, nerveOff: 0.5, warm: 1 }
+};
+const lookNow = () => LOOKS[S.bg === 'white' ? 'white' : 'dark'];
 
 /* ---------- materials */
 const PN = `
@@ -633,21 +643,29 @@ function muscleMat(E, colour) {
   m.userData.uAct = { value: 0 }; m.userData.uBulge = { value: 0 }; m.userData.uSel = { value: 0 };
   m.onBeforeCompile = sh => {
     sh.uniforms.uTime = E.U.uTime; sh.uniforms.uAct = m.userData.uAct; sh.uniforms.uBulge = m.userData.uBulge; sh.uniforms.uSel = m.userData.uSel;
+    sh.uniforms.uGhost = E.U.uGhost; sh.uniforms.uSelLift = E.U.uSelLift; sh.uniforms.uWarm = E.U.uWarm; sh.uniforms.uMask = E.U.uMask; sh.uniforms.uRes = E.U.uRes;
     sh.vertexShader = 'attribute vec4 aFib;\nvarying vec4 vFib;\nuniform float uBulge;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvFib = aFib;\ntransformed += objectNormal * aFib.w * uBulge;');
-    sh.fragmentShader = 'uniform float uTime; uniform float uAct; uniform float uSel;\nvarying vec4 vFib;\n' + PN + sh.fragmentShader
+    sh.fragmentShader = 'uniform float uTime; uniform float uAct; uniform float uSel;\nuniform vec4 uGhost; uniform float uWarm; uniform float uSelLift; uniform sampler2D uMask; uniform vec2 uRes;\nvarying vec4 vFib;\n' + PN + sh.fragmentShader
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         float ang = atan(vFib.y, vFib.x);
         float belly = vFib.w;
         float f1 = ang*46.0 + 5.0*sin(vFib.z*8.0); float f2 = ang*118.0 + vFib.z*31.0;
         float aa1 = 1.0 - smoothstep(0.4, 1.2, fwidth(f1)); float aa2 = 1.0 - smoothstep(0.4, 1.2, fwidth(f2));
         float h = (0.6*sin(f1)*aa1 + 0.35*sin(f2)*aa2) * (0.25 + 0.75*belly);
-        vec2 dH = vec2(dFdx(h), dFdy(h)) * 0.06 * uSel;
-        normal = pnArb(-vViewPosition, normal, dH, faceDirection);`)
+        vec2 dH = vec2(dFdx(h), dFdy(h)) * 0.06 * mix(0.45, 1.0, uSel);
+        normal = pnArb(-vViewPosition, normal, dH, faceDirection);
+        diffuseColor.rgb *= mix(uGhost.w, uSelLift, uSel);
+        diffuseColor.rgb = mix(mix(vec3(dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15))), diffuseColor.rgb, 0.82) * mix(vec3(1.0), vec3(1.0, 0.66, 0.60), uWarm), diffuseColor.rgb, uSel);   // nearby muscles a little quieter than the chosen one
+        if (uSel < 0.5) {
+          float fr = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 1.6);
+          float open = smoothstep(0.08, 0.7, texture2D(uMask, gl_FragCoord.xy / uRes).r);
+          diffuseColor.a = mix(mix(uGhost.x, uGhost.y, fr), mix(uGhost.z, uGhost.z * 2.2, fr), open) * opacity;
+        }`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         float wave = 0.65 + 0.35*sin(uTime*9.0 - vFib.z*14.0);
         totalEmissiveRadiance += vec3(0.85,0.05,0.04) * uAct * belly * wave * 0.55 * uSel;`);
   };
-  m.customProgramCacheKey = () => 'am-muscle';
+  m.customProgramCacheKey = () => 'am-muscle2';
   return m;
 }
 
@@ -708,7 +726,7 @@ function build(E) {
   for (let s = 0; s < nseg; s++) { E.segW.push(new THREE.Matrix4()); E.segBones.push([]); }
   E.skBones = M.segs.map(() => { const b = new THREE.Bone(); b.matrixAutoUpdate = false; return b; });
   E.skeleton = new THREE.Skeleton(E.skBones, M.segs.map(() => new THREE.Matrix4()));
-  const bm = boneMat(E, false), cm = boneMat(E, true); E.boneMats = { bm, cm }; applyBg(E);
+  const bm = boneMat(E, false), cm = boneMat(E, true); E.boneMats = { bm, cm };
   M.bones.forEach((e, i) => {
     const g = geom(e); g.setAttribute('aAtt', new THREE.BufferAttribute(new Float32Array(e.n * 2), 2));
     const mesh = new THREE.Mesh(g, e.ctx ? cm : bm);
@@ -760,6 +778,7 @@ function build(E) {
   E.joints = M.joints;
   E.jointBySeg = M.segs.map(() => []);
   Object.keys(M.joints).forEach(k => { const j = M.joints[k]; E.jointBySeg[j.seg].push(k); });
+  applyBg(E);
 }
 
 // Take the limb on screen apart so another limb's pack can be built in the same renderer (lights, camera and the
@@ -768,6 +787,7 @@ function teardown(E) {
   const gone = new Set();
   E.rig.children.slice().forEach(o => { E.rig.remove(o); if (o.geometry) o.geometry.dispose(); const m = o.material; if (m && !gone.has(m)) { gone.add(m); m.dispose(); } });
   (E.orbs || []).forEach(o => { E.scene.remove(o); o.material.dispose(); });
+  for (const k of ['ghostG', 'shapeG', 'surfaceG']) if (E[k]) { E.scene.remove(E[k]); E[k] = null; }
   if (E.skeleton) E.skeleton.dispose();
   Object.assign(E, { bones: [], muscles: {}, art: null, nerves: [], segW: [], segBones: [], skBones: [], skeleton: null, orbs: [], glowBones: null,
     built: false, limb: null, lastK: null, lastMove: null, dirtyPose: true });
@@ -830,23 +850,26 @@ function applyLook(E) {
   const sel = S.sel, test = !!S.test;
   for (const id in E.muscles) {
     const m = E.muscles[id], mat = m.material, on = id === sel;
-    const op = on ? 1 : (S.ctx ? (test ? 0.1 : 0.16) : 0);
+    const helper = !on && S.move && ((FM[id] || {}).roles || {})[S.move] === 0.5;
+    const op = on ? 1 : (!S.synergists && helper ? 0 : (S.ctx ? (test ? 0.42 : 1) : 0));   // scales LOOKS face / edge
     m.visible = op > 0;
-    const tr = op < 1;
+    const tr = !on;
+    m.layers.mask = on ? 3 : 1;                               // layer 1: drawn into the mask that opens the muscles in front
     if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
     mat.opacity = op; mat.depthWrite = true; m.renderOrder = tr ? 3 : 0; // depthWrite on context muscles stops transparent-sort flicker between overlapping muscles
     mat.userData.uSel.value = on ? 1 : 0;
     if (!on) { mat.userData.uAct.value = 0; mat.userData.uBulge.value = 0; }
   }
-  if (E.art) E.art.visible = S.artery;
+  if (E.art) { E.art.visible = S.artery; E.art.layers.mask = 3; }
   const lit = litNerves(E, FM[sel]);
   for (const n of E.nerves) {
     const on = lit.has(n.userData.key), mat = n.material, tr = true;
     n.userData.on = on; n.visible = S.nerve && (on || (S.ctx && !test));
     if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
-    mat.opacity = on ? 0.96 : 0.22; mat.depthWrite = false; mat.depthTest = !on; n.renderOrder = on ? 9 : 3; mat.emissiveIntensity = on ? 0.6 : 0.15;
+    mat.opacity = on ? 0.96 : lookNow().nerveOff; mat.depthWrite = false; mat.depthTest = !on; n.renderOrder = on ? 9 : 3; mat.emissiveIntensity = on ? 0.6 : 0.15;
   }
   setGlow(E);
+  refreshOverlays(E);
 }
 // The nerves that supply a muscle: every drawn nerve whose pattern matches the muscle's nerve text, with the trunk each
 // one branches from, back to the plexus (so the path reads from the spine to the muscle).
@@ -930,17 +953,45 @@ function fitView(E, instant) {
   else E.camGoal = { t: v.t, p: v.p, k: 0 };
 }
 
-/* ---------- stage background: white or dark black (stage only, panel keeps app theme) */
-function applyBg(E) {
+/* ---------- dark or light viewer: the 3D look, and every control on the screen (am15: the sheet and its buttons too) */
+function applyMode() {
   const white = S.bg === 'white';
-  if (E.scene) E.scene.background = white ? E.bgWhite : E.bgDark;
-  if (E.stage) E.stage.classList.toggle('am-stage-light', white);
-  if (E.lights) { E.lights.rim.intensity = white ? 1.1 : 3.2; E.lights.rim2.intensity = white ? 0.4 : 1.1; E.lights.key.intensity = white ? 2.0 : 2.4; }
-  if (E.scene) E.scene.environmentIntensity = white ? 0.55 : 0.38;
-  if (E.renderer) E.renderer.toneMappingExposure = white ? 1.0 : 1.05;
-  if (E.boneMats) { E.boneMats.bm.color.set(white ? 0xd6c5a2 : 0xe9dcc6); E.boneMats.cm.color.set(white ? 0xa8977a : 0xb9ad98); }
-  if (root) root.querySelectorAll('[data-am="bg"]').forEach(b => { b.setAttribute('aria-pressed', String(white)); const i = b.querySelector('.am-ic'); if (i) i.textContent = white ? 'light_mode' : 'dark_mode'; });
+  if (!root) return;
+  root.classList.toggle('am-m-light', white); root.classList.toggle('am-m-dark', !white);
+  const st = $('amStage'); if (st) st.classList.toggle('am-stage-light', white);
+  root.querySelectorAll('[data-am="bg"]').forEach(b => { b.setAttribute('aria-pressed', String(white)); const i = b.querySelector('.am-ic'); if (i) i.textContent = white ? 'light_mode' : 'dark_mode'; });
+  statusBar();
 }
+// Phone status bar: light text over the dark viewer, dark text over the light one; anywhere else the app's own theme.
+function statusBar() {
+  try {
+    if (!S.open || S.view !== 'viewer') { if (G.SMD_THEME_REVEAL && G.SMD_THEME_REVEAL.syncSystemUI) G.SMD_THEME_REVEAL.syncSystemUI(); return; }
+    const SB = G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.StatusBar, white = S.bg === 'white';
+    if (SB && SB.setStyle) SB.setStyle({ style: white ? 'LIGHT' : 'DARK' });          // Capacitor "DARK" = light text
+    if (SB && SB.setBackgroundColor) { const p = SB.setBackgroundColor({ color: white ? '#eceff4' : '#1c202a' }); if (p && p.catch) p.catch(() => {}); }
+  } catch (e) {}
+}
+function applyBg(E) {
+  const white = S.bg === 'white', K = lookNow();
+  if (E.scene) { E.scene.background = white ? E.bgWhite : E.bgDark; E.scene.backgroundIntensity = K.bgK; E.scene.environmentIntensity = K.env; }
+  if (E.stage) E.stage.classList.toggle('am-stage-light', white);
+  if (E.lights) { const L = E.lights; L.key.intensity = K.key; L.fill.intensity = K.fill; L.rim.intensity = K.rim; L.rim2.intensity = K.rim2; L.hemi.intensity = K.hemi; L.hemi.color.set(K.sky); L.hemi.groundColor.set(K.ground); }
+  if (E.renderer) E.renderer.toneMappingExposure = K.exp;
+  if (E.bloom) E.bloom.enabled = K.bloom;                    // a glow only shows on dark; on light it would just grey the picture
+  if (E.boneMats) { E.boneMats.bm.color.set(K.bone); E.boneMats.cm.color.set(K.boneCtx); }
+  if (E.U) { E.U.uWarm.value = K.warm; E.U.uGhost.value.set(K.face, K.edge, K.win, K.lift); E.U.uSelLift.value = K.selLift; }
+  (E.nerves || []).forEach(n => { n.material.color.set(K.nerve); n.material.emissive.set(K.nerveE); if (!n.userData.on) n.material.opacity = K.nerveOff; });
+  (E.orbs || []).forEach(o => { o.material.blending = white ? THREE.NormalBlending : THREE.AdditiveBlending; });
+  applyMode();
+}
+// Silhouette of the chosen muscle (and the arteries) at low resolution: nearby muscles open over it.
+function drawMask(E) {
+  const R = E.renderer, sc = E.scene, bg = sc.background;
+  sc.background = null; sc.overrideMaterial = E.maskMat; E.camera.layers.set(1);
+  R.setRenderTarget(E.mask); R.setClearColor(0x000000, 1); R.clear(); R.render(sc, E.camera); R.setRenderTarget(null);
+  E.camera.layers.set(0); sc.overrideMaterial = null; sc.background = bg;
+}
+function draw(E) { if (S.ctx) drawMask(E); E.composer.render(); }
 
 /* ---------- labels */
 function labelEls(E) {
@@ -1013,7 +1064,8 @@ function activations(mv, k, ph, dk) {
   return out;
 }
 function meters(act) {
-  const list = Object.keys(act).sort((a, b) => (b === S.sel) - (a === S.sel) || act[b] - act[a]);
+  const list = Object.keys(act).filter(id => S.synergists || id === S.sel || ((FM[id] || {}).roles || {})[S.move] !== 0.5)
+    .sort((a, b) => (b === S.sel) - (a === S.sel) || act[b] - act[a]);
   if (S.sel && list.indexOf(S.sel) < 0) list.unshift(S.sel);
   return list.slice(0, 3);
 }
@@ -1027,7 +1079,7 @@ function loop() {
   const raw = E.clock.getDelta(), dt = Math.min(raw, 0.05), dtv = Math.min(raw, 0.25); E.U.uTime.value += dt;
   if (!M || !E.built) return;
   const k0 = S.k;
-  if (S.playing && !S.test && S.move && !S.scrub) { S.t = (S.t + dt) % DUR; const c = curve(S.t); S.k = c.k; S.ph = c.ph; }
+  if (S.playing && !S.test && S.move && !S.scrub) { S.t = ((S.t + dt * S.speed * S.dir) % DUR + DUR) % DUR; const c = curve(S.t); S.k = c.k; S.ph = c.ph; }
   if (S.playing && !S.scrub) { const pc = Math.round(S.k * 100); if (pc !== loop.pc) { loop.pc = pc; const ki = $('amK'), ko = $('amKo'); if (ki) ki.value = pc; if (ko) ko.textContent = pc + '%'; } }
   const dk = (S.k - k0) / Math.max(dt, 1e-3);
   if (!S.playing && !S.scrub) S.ph = S.k > 0.01 ? 2 : 0;
@@ -1069,8 +1121,11 @@ function loop() {
   E.controls.update();
   if (E.panHome) { const off = E.controls.target.clone().sub(E.panHome), d = off.length();
     if (d > E.panMax) { E.controls.target.copy(E.panHome).add(off.multiplyScalar(E.panMax / d)); } }
+  _v.copy(E.camera.position).sub(E.controls.target); E.lamps.rotation.y = Math.atan2(_v.x, _v.z) + 0.67;   // 0 at the usual front view
+  if (S.shape) refreshShape(E);
+  if (S.surface) updateSurfacePoints(E);
   updateLabels(E);
-  E.composer.render();
+  draw(E);
 }
 function start() { if (eng && !eng.raf) { eng.clock.getDelta(); eng.raf = G.requestAnimationFrame(loop); } }
 
@@ -1102,6 +1157,557 @@ function tip(text) {
   clearTimeout(tipT);
   if (!text) { t.hidden = true; return; }
   t.textContent = text; t.hidden = false; tipT = setTimeout(() => { t.hidden = true; }, 2200);
+}
+
+
+/* ---------------------------------------------------------------- Phase 1 + 2 (owner ticked 2026-12-25, UI same)
+   Whole-body search and contents, playback, ghost start pose, synergists, bone-first path, anatomy basics,
+   simplified shape, single-page plate, progress, export and surface landmarks. Ideas only from the Anatobase
+   teardown; every fact, label and shape here comes from our own dataset and meshes. Phase 3 (real-body photos,
+   face and hand sets) is not in this build. Export watermark: OFF by default, owner decision pending. */
+const EXPORT_WATERMARK = false;
+const MANIFESTS = {};                                  // limb -> manifest (bones and nerves for search; geometry stays server only)
+let manifestsP = null;
+function loadManifests() {
+  if (manifestsP) return manifestsP;
+  manifestsP = Promise.all(Object.keys(LIMB_DEFAULT).map(l =>
+    (PACKS[l] && PACKS[l].M ? Promise.resolve(PACKS[l].M) : json(limbInfo(l).pack).catch(() => null))
+      .then(m => { if (m) MANIFESTS[l] = m; }))).then(() => MANIFESTS);
+  return manifestsP;
+}
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Search every muscle (English and Latin name, nerve, roots, region, actions, attachments), every bone and
+// every drawn nerve in the four manifests. Related = same nerve or region as the best muscle matches.
+function searchAll(q, facts, manifests) {
+  const out = { muscles: [], bones: [], nerves: [], related: [] };
+  q = norm(q); if (!q || !facts) return out;
+  const hit = s => norm(s).includes(q);
+  out.muscles = facts.muscles.filter(m => hit(m.name) || hit(m.id) || hit(m.nerve) || hit(m.roots) ||
+    hit(regionName(m.region)) || (m.actions || []).some(hit) || (m.origin || []).some(hit) || (m.insertion || []).some(hit));
+  const seenB = new Set(), seenN = new Set();
+  for (const limb of Object.keys(manifests || {})) {
+    const man = manifests[limb]; if (!man) continue;
+    (man.bones || []).forEach((b, i) => { const k = limb + ':' + i; if (!b.hide && hit(b.label) && !seenB.has(k)) { seenB.add(k); out.bones.push({ limb, i, label: b.label }); } });
+    (man.nerves || []).forEach(n => { const k = limb + ':' + n.key; if (hit(n.label) && !seenN.has(k)) { seenN.add(k); out.nerves.push({ limb, key: n.key, label: n.label }); } });
+  }
+  const inMain = new Set(out.muscles.map(m => m.id));
+  const nerves = new Set(out.muscles.slice(0, 3).map(m => m.nerve.split(/[;(]/)[0].trim().toLowerCase()));
+  const regions = new Set(out.muscles.slice(0, 3).map(m => m.region));
+  out.related = facts.muscles.filter(m => !inMain.has(m.id) &&
+    (nerves.has(m.nerve.split(/[;(]/)[0].trim().toLowerCase()) || regions.has(m.region))).slice(0, 6);
+  return out;
+}
+// Bone-first: which muscles attach to this bone, origin or insertion, from the manifest glow lists.
+function boneMuscles(limb, boneIdx, manifests, facts) {
+  const man = (manifests || MANIFESTS)[limb]; if (!man) return [];
+  const out = [];
+  for (const e of man.muscles || []) {
+    const kinds = (e.glow || []).filter(g => g.b === boneIdx).map(g => g.k);
+    if (!kinds.length) continue;
+    const f = (facts || F).muscles.find(m => m.id === e.id); if (!f) continue;
+    out.push({ f, origin: kinds.includes('o'), insertion: kinds.includes('i') });
+  }
+  return out.sort((a, b) => a.f.name.localeCompare(b.f.name));
+}
+/* Anatomy basics: standard definitions as in the references already cited in About
+   (Gray's Anatomy for Students, Moore, Snell, Chaurasia). No new facts about any muscle. */
+const BASICS = [
+  ['Anatomical position and planes', [
+    'Anatomical position: standing upright, facing forward, arms by the sides, palms facing forward. Every direction in anatomy is described from this position.',
+    'Sagittal plane divides left from right. Flexion and extension happen in this plane.',
+    'Coronal (frontal) plane divides front from back. Abduction and adduction happen in this plane.',
+    'Transverse (horizontal) plane divides top from bottom. Rotation happens in this plane.',
+    'Medial is towards the midline, lateral away from it. Proximal is nearer the trunk, distal farther. Superficial is nearer the skin, deep farther from it.']],
+  ['Words for movement', [
+    'Flexion bends a joint or brings two parts closer. Extension straightens it. Hyperextension goes past straight.',
+    'Abduction moves a part away from the midline. Adduction brings it towards the midline.',
+    'Medial rotation turns the front of a part towards the midline. Lateral rotation turns it away.',
+    'Pronation turns the palm down or back. Supination turns the palm up or forward.',
+    'Dorsiflexion lifts the foot up. Plantar flexion points the toes down. Inversion turns the sole in, eversion turns it out.',
+    'Protraction pushes forward, retraction pulls back. Elevation lifts, depression lowers. Circumduction is a cone-shaped combination of movements.']],
+  ['Joint types', [
+    'Fibrous joints allow little or no movement: sutures of the skull, the teeth in their sockets, the interosseous membrane between radius and ulna.',
+    'Cartilaginous joints allow slight movement: the pubic symphysis and the discs between vertebrae (secondary), growth plates (primary).',
+    'Synovial joints move freely and have a capsule, cartilage and synovial fluid. Hinge (elbow, knee), ball and socket (shoulder, hip), pivot (atlanto-axial, radio-ulnar), condyloid (wrist, knuckles), saddle (thumb base) and plane (wrist and ankle small bones) are the shapes.']],
+  ['How muscles are classified', [
+    'By shape: flat (external oblique), pennate with feather-like fibres (deltoid, rectus femoris), fusiform spindle-shaped (biceps brachii), quadrate four-sided (pronator quadratus), circular around an opening (orbicularis oculi), and muscles with more than one belly or head (digastric, triceps).',
+    'Origin is the attachment that usually stays still, often proximal. Insertion is the attachment that usually moves, often distal. Red marks origin and blue insertion in AnatoMotion.',
+    'Prime mover (agonist) does most of the work. Synergists help it. Antagonists oppose it and relax or lengthen. Fixators steady the origin so the movement is clean.',
+    'Concentric contraction shortens the muscle. Eccentric contraction lengthens it under control, like lowering a weight. Isometric contraction holds length while tension rises.']],
+  ['Nerves and roots', [
+    'A spinal nerve root value such as C5, C6 means fibres from those cord segments supply the muscle. Testing a movement tests its roots as well as its nerve.',
+    'A plexus is where roots mix and resort into named nerves, for example the brachial plexus in the neck and axilla and the lumbosacral plexus in the pelvis.',
+    'Cranial nerves supply most face, jaw and tongue muscles. Their root strip in AnatoMotion shows a note instead of spinal roots.']],
+];
+function basicsHtml() {
+  return BASICS.map(([t, lines]) => '<article class="am-card am-basic"><h2>' + esc(t) + '</h2>' +
+    lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</article>').join('') +
+    '<div class="am-foot">Standard definitions, as in the references in About.</div>';
+}
+/* Progress, kept on this phone only (localStorage): muscles studied, Test me scores, study days and streak. */
+const PROG_KEY = 'smd_am_progress';
+function progressLoad() {
+  try { const p = JSON.parse(G.localStorage.getItem(PROG_KEY) || '{}');
+    return { studied: p.studied || {}, tests: Array.isArray(p.tests) ? p.tests : [], days: Array.isArray(p.days) ? p.days : [] };
+  } catch (e) { return { studied: {}, tests: [], days: [] }; }
+}
+function progressSave(p) { try { G.localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch (e) {} }
+const dayKey = ts => { const d = new Date(ts); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+function progressTouch(p, now) { const k = dayKey(now); if (!p.days.includes(k)) p.days.push(k); return p; }
+function recordStudied(id) { if (!id) return; const p = progressTouch(progressLoad(), Date.now()); p.studied[id] = Date.now(); progressSave(p); }
+function recordTest(id, score, total) {
+  const p = progressTouch(progressLoad(), Date.now());
+  p.tests.push({ id, score, total, ts: Date.now() }); if (p.tests.length > 300) p.tests = p.tests.slice(-300);
+  progressSave(p);
+}
+function progressStats(p, now) {
+  const studied = Object.keys(p.studied || {}).length;
+  const byMuscle = {};
+  for (const t of p.tests || []) { const b = byMuscle[t.id] || (byMuscle[t.id] = { got: 0, of: 0, n: 0 }); b.got += t.score; b.of += t.total; b.n++; }
+  const weak = Object.keys(byMuscle).map(id => ({ id, pct: byMuscle[id].of ? byMuscle[id].got / byMuscle[id].of : 1, n: byMuscle[id].n }))
+    .filter(w => w.pct < 1).sort((a, b) => a.pct - b.pct || b.n - a.n).slice(0, 8);
+  const days = new Set(p.days || []); let streak = 0;
+  for (let d = new Date(now); ; d.setDate(d.getDate() - 1)) {
+    if (days.has(dayKey(d.getTime()))) streak++;
+    else if (streak === 0 && dayKey(d.getTime()) === dayKey(now)) continue;   // today not studied yet does not break it
+    else break;
+    if (streak > 3650) break;
+  }
+  const got = (p.tests || []).reduce((a, t) => a + t.score, 0), of = (p.tests || []).reduce((a, t) => a + t.total, 0);
+  return { studied, tests: (p.tests || []).length, pct: of ? Math.round(got / of * 100) : null, weak, streak };
+}
+function progressHtml() {
+  const st = progressStats(progressLoad(), Date.now());
+  const total = F ? F.muscles.length : 169;
+  const weak = st.weak.filter(w => FM[w.id]).map(w =>
+    '<button class="am-row" data-am="muscle" data-id="' + esc(w.id) + '"><i style="background:' + esc(FM[w.id].colour) + '"></i>' +
+    '<span class="am-row-t"><b>' + esc(FM[w.id].name) + '</b><span>Test me ' + Math.round(w.pct * 100) + '% over ' + w.n + (w.n === 1 ? ' test' : ' tests') + '</span></span>' +
+    '<span class="am-arrow" aria-hidden="true">\u2197</span></button>').join('');
+  return '<div class="am-stats am-prog-stats">' +
+    '<div class="am-stat"><b>' + st.studied + '</b><span>of ' + total + ' studied</span></div>' +
+    '<div class="am-stat"><b>' + st.streak + '</b><span>' + (st.streak === 1 ? 'day' : 'days') + ' streak</span></div>' +
+    '<div class="am-stat"><b>' + (st.pct == null ? '–' : st.pct + '%') + '</b><span>Test me score</span></div></div>' +
+    (weak ? '<section class="am-grp"><h3>Weak muscles<span>tap to revise</span></h3>' + weak + '</section>'
+      : '<div class="am-empty">Open a muscle to start. Test me scores and weak muscles will show here.</div>') +
+    '<div class="am-foot">Progress is kept on this phone only.</div>';
+}
+/* Home contents: Muscles (search everything), Bones (bone-first), Basics, Progress. Same rows and chips as before. */
+function muscleRow(m, sub) {
+  return '<button class="am-row" data-am="muscle" data-id="' + esc(m.id) + '"><i style="background:' + esc(m.colour) + '"></i>' +
+    '<span class="am-row-t"><b>' + esc(m.name) + '</b><span>' + esc(sub || (m.nerve.split(/[;(]/)[0].trim() + (m.roots ? ' · ' + shortRoots(m) : ''))) + '</span></span>' +
+    '<span class="am-arrow" aria-hidden="true">\u2197</span></button>';
+}
+function homeListHtml() {
+  if (!F) return '<div class="am-empty">Loading the muscles…</div>';
+  if (S.homeTab === 'basics') return basicsHtml();
+  if (S.homeTab === 'progress') return progressHtml();
+  if (S.homeTab === 'bones') {
+    if (!Object.keys(MANIFESTS).length) return '<div class="am-empty">Loading the bones…</div>';
+    const q = norm(S.q);
+    return Object.keys(LIMB_DEFAULT).map(limb => {
+      const man = MANIFESTS[limb]; if (!man) return '';
+      const bones = man.bones.map((b, i) => ({ b, i })).filter(x => !x.b.hide && (!q || norm(x.b.label).includes(q)));
+      if (!bones.length) return '';
+      return '<section class="am-grp"><h3>' + esc(LIMB_NAME[limb]) + ' bones<span>' + bones.length + '</span></h3>' +
+        bones.map(({ b, i }) => {
+          const key = limb + ':' + i, open = S.openBone === key;
+          const ms = open ? boneMuscles(limb, i) : [];
+          return '<button class="am-row" data-am="bone" data-id="' + esc(key) + '" aria-expanded="' + open + '"><i style="background:#d8cab2"></i>' +
+            '<span class="am-row-t"><b>' + esc(b.label) + '</b><span>' + (open ? ms.length + ' muscles attach here' : 'Tap for the muscles that attach here') + '</span></span>' +
+            '<span class="am-arrow" aria-hidden="true">' + (open ? '⌄' : '›') + '</span></button>' +
+            (open ? (ms.length ? ms.map(x => muscleRow(x.f, (x.origin ? 'Origin' : '') + (x.origin && x.insertion ? ' and insertion' : x.insertion ? 'Insertion' : '') + ' · ' + regionName(x.f.region))).join('')
+              : '<div class="am-empty">No muscle in this part attaches here.</div>') : '');
+        }).join('') + '</section>';
+    }).join('') || '<div class="am-empty">No bone matches that search.</div>';
+  }
+  const q = S.q.trim();
+  if (!q) {
+    return F.regions.map(r => ({ r, ms: F.muscles.filter(m => m.region === r.id) })).filter(g => g.ms.length)
+      .map(g => '<section class="am-grp"><h3>' + esc(g.r.name) + '<span>' + g.ms.length + '</span></h3>' + g.ms.map(m => muscleRow(m)).join('') + '</section>').join('');
+  }
+  const r = searchAll(q, F, MANIFESTS);
+  let html = '';
+  if (r.muscles.length) html += '<section class="am-grp"><h3>Muscles<span>' + r.muscles.length + '</span></h3>' +
+    r.muscles.map(m => muscleRow(m, regionName(m.region) + ' · ' + m.nerve.split(/[;(]/)[0].trim() + (m.roots ? ' · ' + shortRoots(m) : ''))).join('') + '</section>';
+  if (r.bones.length) html += '<section class="am-grp"><h3>Bones<span>' + r.bones.length + '</span></h3>' +
+    r.bones.map(b => '<button class="am-row" data-am="bone" data-id="' + esc(b.limb + ':' + b.i) + '"><i style="background:#d8cab2"></i>' +
+      '<span class="am-row-t"><b>' + esc(b.label) + '</b><span>' + esc(LIMB_NAME[b.limb]) + ' · tap for attaching muscles</span></span>' +
+      '<span class="am-arrow" aria-hidden="true">›</span></button>').join('') + '</section>';
+  if (r.nerves.length) html += '<section class="am-grp"><h3>Nerves<span>' + r.nerves.length + '</span></h3>' +
+    r.nerves.map(n => '<button class="am-row" data-am="nerveq" data-id="' + esc(n.label) + '"><i style="background:#f6c94a"></i>' +
+      '<span class="am-row-t"><b>' + esc(n.label) + '</b><span>' + esc(LIMB_NAME[n.limb]) + ' · tap for its muscles</span></span>' +
+      '<span class="am-arrow" aria-hidden="true">›</span></button>').join('') + '</section>';
+  if (r.related.length) html += '<section class="am-grp"><h3>Related<span>same nerve or region</span></h3>' + r.related.map(m => muscleRow(m)).join('') + '</section>';
+  return html || '<div class="am-empty">Nothing matches that search. Try a muscle, bone, nerve or root like C6.</div>';
+}
+function homeTabsHtml() {
+  const tab = (id, label) => '<button class="am-chip" data-am="hometab" data-id="' + id + '" aria-pressed="' + (S.homeTab === id) + '">' + label + '</button>';
+  return '<div class="am-row2 am-hometabs" role="group" aria-label="Contents">' +
+    tab('muscles', 'Muscles') + tab('bones', 'Bones first') + tab('basics', 'Basics') + tab('progress', 'Progress') + '</div>';
+}
+/* Simplified shape: fan for broad sheet muscles, block for flat or quadrate ones, cone for the rest.
+   A teaching abstraction from our own origin, insertion and thickness, never a traced plate. */
+function shapeKind(f) {
+  const s = ((f.group || '') + ' ' + f.id).toLowerCase();
+  if (/pectoralis|trapezius|latissimus|gluteus|deltoid|temporalis|fan/.test(s)) return 'fan';
+  if (/oblique|transversus|rectus_abdominis|quadratus|platysma|intercostal|diaphragm|sheet|abdominal/.test(s)) return 'block';
+  return 'cone';
+}
+/* Surface landmarks: named bony points a doctor palpates, placed at the nearest point of that bone in our
+   own model. Approximate by design; the panel says so. [name, bone label, corner x/y/z -1..1] */
+const SURFACE = {
+  upper_limb: [['Acromion', 'Scapula', [-1, 1, 0]], ['Spine of scapula', 'Scapula', [0, 1, -1]], ['Lateral epicondyle', 'Humerus', [-1, -1, 0]],
+    ['Medial epicondyle', 'Humerus', [1, -1, 0]], ['Olecranon', 'Ulna', [0, 1, -1]], ['Radial styloid', 'Radius', [-1, -1, 0]], ['Pisiform', 'Pisiform', [0, 0, 1]]],
+  lower_limb: [['Anterior superior iliac spine', 'Hip bone', [0, 1, 1]], ['Iliac crest', 'Hip bone', [0, 1, 0]], ['Greater trochanter', 'Femur', [-1, 1, 0]],
+    ['Patella', 'Patella', [0, 0, 1]], ['Tibial tuberosity', 'Tibia', [0, 1, 1]], ['Medial malleolus', 'Tibia', [1, -1, 0]],
+    ['Lateral malleolus', 'Fibula', [-1, -1, 0]], ['Calcaneus', 'Calcaneus', [0, 0, -1]]],
+  trunk: [['Xiphoid process', 'Xiphoid process', [0, -1, 1]], ['Costal margin', 'Right 7th costal cartilage', [-1, -1, 1]],
+    ['Iliac crest', 'Right hip bone', [-1, 1, 0]], ['Anterior superior iliac spine', 'Right hip bone', [-1, 0, 1]], ['L3 spinous process', 'L3 vertebra', [0, 0, -1]]],
+  head_neck: [['Mastoid process', 'Right temporal bone', [-1, -1, -1]], ['Angle of mandible', 'Mandible', [-1, -1, -1]],
+    ['Zygomatic arch', 'Right zygomatic bone', [-1, 0, 0]], ['Hyoid bone', 'Hyoid bone', [0, 0, 1]], ['Thyroid cartilage', 'Thyroid cartilage', [0, 0, 1]]],
+};
+function surfaceHtml() {
+  if (!S.surface) return '';
+  const pts = SURFACE[LIMB] || [];
+  return '<div class="am-sec"><h3>Surface landmarks</h3><p>' + pts.map(p => esc(p[0])).join(' · ') +
+    '</p><p class="am-soft-note">Shown at the nearest bone point on the model, so positions are approximate. Palpate on the person, not the model.</p></div>';
+}
+/* 3D overlays: ghost start pose, simplified shape with line of pull, surface shell and landmark points. */
+function overlayGroup(E, key) {
+  if (!E[key]) { E[key] = new THREE.Group(); E[key].visible = false; E.scene.add(E[key]); }
+  return E[key];
+}
+function refreshGhost(E) {
+  const g = overlayGroup(E, 'ghostG');
+  g.visible = !!S.ghost && !!E.built && !S.test;
+  if (!g.visible) return;
+  const key = S.sel + '|' + S.move + '|' + LIMB;
+  if (g.userData.key === key) return;
+  g.userData.key = key;
+  while (g.children.length) { const c = g.children.pop(); g.remove(c); if (c.geometry && c.userData.own) c.geometry.dispose(); }
+  const mat = new THREE.MeshBasicMaterial({ color: S.bg === 'white' ? 0x0a5cc7 : 0x8bb9ff, wireframe: true, transparent: true, opacity: 0.16, depthWrite: false });
+  applyPose(E, poseAt(S.move, 0));                       // start pose matrices, restored by the loop (dirtyPose)
+  for (const b of E.bones) {
+    if (!b.visible || b.userData.seg == null) continue;
+    const m = new THREE.Mesh(b.geometry, mat); m.matrixAutoUpdate = false; m.matrix.copy(b.matrix); m.renderOrder = 2; g.add(m);
+  }
+  const pts = orbPoints(E);
+  if (pts) {
+    const geo = new THREE.BufferGeometry().setFromPoints([pts.o, pts.i]);
+    const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xffd775, transparent: true, opacity: 0.8 }));
+    line.userData.own = true; line.renderOrder = 3; g.add(line);
+  }
+  E.dirtyPose = true;
+}
+function refreshShape(E) {
+  const g = overlayGroup(E, 'shapeG');
+  const f = FM[S.sel], mesh = E.muscles[S.sel];
+  g.visible = !!S.shape && !!E.built && !!f && !!mesh && !S.test;
+  if (!g.visible) return;
+  const kind = shapeKind(f), key = S.sel + '|' + kind;
+  if (g.userData.key !== key) {
+    g.userData.key = key;
+    while (g.children.length) { const c = g.children.pop(); g.remove(c); if (c.geometry) c.geometry.dispose(); if (c.material) c.material.dispose(); }
+    const geo = kind === 'block' ? new THREE.BoxGeometry(1, 1, 1) : new THREE.ConeGeometry(1, 1, 28, 1, true);
+    const mat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(f.colour), transparent: true, opacity: 0.5, roughness: 0.5, depthWrite: false, side: THREE.DoubleSide });
+    const m = new THREE.Mesh(geo, mat); m.renderOrder = 4; m.name = 'am-shape'; g.add(m);
+    const arrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 1, 0xffd775, 0.02, 0.012);
+    arrow.name = 'am-pull'; g.add(arrow);
+  }
+  const pts = orbPoints(E); if (!pts) { g.visible = false; return; }
+  const dir = pts.i.clone().sub(pts.o), len = Math.max(dir.length(), 0.01); dir.normalize();
+  const r = clamp((mesh.userData.thick || 0.01) * 1.5, 0.008, 0.055);
+  const m = g.children.find(c => c.name === 'am-shape'), arrow = g.children.find(c => c.name === 'am-pull');
+  m.position.copy(pts.o).lerp(pts.i, 0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+  m.scale.set(kind === 'block' ? r * 1.7 : r, len, kind === 'fan' ? r * 0.35 : r);
+  arrow.position.copy(pts.o); arrow.setDirection(dir); arrow.setLength(len, Math.min(0.03, len * 0.25), 0.014);
+}
+function refreshSurface(E) {
+  const g = overlayGroup(E, 'surfaceG');
+  g.visible = !!S.surface && !!E.built && !S.test;
+  if (!g.visible) return;
+  const key = LIMB + '|' + S.sel;
+  if (g.userData.key === key) { updateSurfacePoints(E); return; }
+  g.userData.key = key;
+  while (g.children.length) { const c = g.children.pop(); g.remove(c); if (c.geometry) c.geometry.dispose(); if (c.material) c.material.dispose(); }
+  // translucent skin shell around the bones on screen, plus a point at each palpable landmark
+  _box.makeEmpty();
+  for (const b of E.bones) { if (!b.visible) continue; b.geometry.computeBoundingBox(); _box.union(b.geometry.boundingBox.clone().applyMatrix4(b.matrix)); }
+  if (!_box.isEmpty()) {
+    const ctr = _box.getCenter(new THREE.Vector3()), sz = _box.getSize(new THREE.Vector3());
+    const shell = new THREE.Mesh(new THREE.SphereGeometry(0.5, 28, 20),
+      new THREE.MeshPhysicalMaterial({ color: 0xe8b48f, transparent: true, opacity: 0.10, roughness: 0.8, depthWrite: false, side: THREE.DoubleSide }));
+    shell.position.copy(ctr); shell.scale.set(sz.x * 1.12, sz.y * 1.04, sz.z * 1.25); shell.renderOrder = 1; shell.name = 'am-skin'; g.add(shell);
+  }
+  const dotGeo = new THREE.SphereGeometry(0.006, 14, 10);
+  const dotMat = new THREE.MeshBasicMaterial({ color: 0xffd775, depthTest: false, transparent: true, opacity: 0.95 });
+  for (const [name, label, corner] of SURFACE[LIMB] || []) {
+    const bone = E.bones.find(b => b.userData.label === label); if (!bone) continue;
+    const d = new THREE.Mesh(dotGeo, dotMat); d.renderOrder = 8; d.name = 'am-landmark';
+    d.userData = { label: name, bone, corner }; g.add(d);
+  }
+  updateSurfacePoints(E);
+}
+function updateSurfacePoints(E) {
+  const g = E.surfaceG; if (!g || !g.visible) return;
+  for (const d of g.children) {
+    if (d.name !== 'am-landmark') continue;
+    const b = d.userData.bone; b.geometry.computeBoundingBox();
+    const bb = b.geometry.boundingBox, c = d.userData.corner;
+    _v.set(c[0] < 0 ? bb.min.x : c[0] > 0 ? bb.max.x : (bb.min.x + bb.max.x) / 2,
+           c[1] < 0 ? bb.min.y : c[1] > 0 ? bb.max.y : (bb.min.y + bb.max.y) / 2,
+           c[2] < 0 ? bb.min.z : c[2] > 0 ? bb.max.z : (bb.min.z + bb.max.z) / 2);
+    d.position.copy(_v.applyMatrix4(b.matrix));
+  }
+}
+function refreshOverlays(E) { if (!E || !E.built) return; refreshGhost(E); refreshShape(E); refreshSurface(E); }
+/* Snapshot, plate and export. The 3D canvas is copied in the same task as a render, so no
+   preserveDrawingBuffer change (that costs performance on every frame). */
+function snapshotCanvas(crop) {
+  if (!eng || !eng.built) return null;
+  draw(eng);
+  const src = eng.renderer.domElement;
+  const sw = crop === 'centre' ? Math.round(src.width * 0.62) : src.width;
+  const sh = crop === 'centre' ? Math.round(src.height * 0.62) : src.height;
+  const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+  c.getContext('2d').drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, sw, sh);
+  return c;
+}
+function wrapText(g, text, x, y, maxW, lh) {
+  const words = String(text || '').split(/\s+/); let line = '';
+  for (const w of words) {
+    if (g.measureText(line + ' ' + w).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; }
+    else line = line ? line + ' ' + w : w;
+  }
+  if (line) { g.fillText(line, x, y); y += lh; }
+  return y;
+}
+function plateCanvas(scope) {
+  const f = FM[S.sel]; if (!f) return null;
+  const W = 1240, H = 1754, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#14161c'; g.font = '700 54px -apple-system, Inter, sans-serif';
+  const region = scope === 'region';
+  g.fillText(region ? regionName(f.region) : f.name, 72, 110);
+  g.font = '400 30px -apple-system, Inter, sans-serif'; g.fillStyle = '#4a5060';
+  g.fillText(region ? LIMB_NAME[f.limb] + ' · AnatoMotion plate' : regionName(f.region) + ' · ' + LIMB_NAME[f.limb] + ' · AnatoMotion plate', 72, 158);
+  const snap = snapshotCanvas('full');
+  let y = 196;
+  if (snap) { const h = Math.min(620, W - 144); g.drawImage(snap, 72, y, W - 144, h); y += h + 44; }
+  g.fillStyle = '#14161c';
+  const sec = (title, body) => {
+    if (y > H - 150) return;
+    g.font = '700 30px -apple-system, Inter, sans-serif'; g.fillText(title, 72, y); y += 40;
+    g.font = '400 29px -apple-system, Inter, sans-serif';
+    for (const line of [].concat(body)) y = wrapText(g, line, 72, y, W - 144, 38);
+    y += 22;
+  };
+  if (region) {
+    for (const m of regionMuscles(f.region)) {
+      if (y > H - 170) { sec('More', 'See the app for the rest of this region.'); break; }
+      sec(m.name, m.nerve.split(/[;(]/)[0].trim() + (m.roots ? ' · Roots ' + shortRoots(m) : '') + ' · ' + (m.actions[0] || ''));
+    }
+  } else {
+    sec('Origin', f.origin); sec('Insertion', f.insertion);
+    sec('Nerve', f.nerve + (f.roots ? ' Roots: ' + f.roots : ''));
+    sec('Main blood supply', f.blood); sec('Actions', f.actions);
+    sec('Clinical link', f.clinical);
+  }
+  g.font = '400 24px -apple-system, Inter, sans-serif'; g.fillStyle = '#5c6271';
+  g.fillText('AnatoMotion by StewardMD. Educational reference only.' + (EXPORT_WATERMARK ? ' AnatoMotion' : ''), 72, H - 64);
+  return c;
+}
+/* A one-page PDF holding the plate as a JPEG, built by hand so no library is bundled. */
+function pdfFromJpeg(jpeg, w, h) {
+  const enc = s => new TextEncoder().encode(s);
+  const parts = [], offs = []; let len = 0;
+  const push = b => { parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; push(enc(n + ' 0 obj\n')); push(body); push(enc('\nendobj\n')); };
+  push(enc('%PDF-1.4\n'));
+  obj(1, enc('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, enc('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3, enc('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im 4 0 R >> >> /Contents 5 0 R >>'));
+  offs[4] = len; push(enc('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h +
+    ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n'));
+  push(jpeg); push(enc('\nendstream\nendobj\n'));
+  const content = 'q 595 0 0 842 0 0 cm /Im Do Q';
+  obj(5, enc('<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream'));
+  const xref = len;
+  push(enc('xref\n0 6\n0000000000 65535 f \n' + [1, 2, 3, 4, 5].map(n => String(offs[n]).padStart(10, '0') + ' 00000 n \n').join('')));
+  push(enc('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF'));
+  const out = new Uint8Array(len); let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return new Blob([out], { type: 'application/pdf' });
+}
+/* Animated GIF with a fixed 3-3-2 palette and LZW, small enough to bundle and honest about quality:
+   a teaching clip, not a master. Frames are RGBA ImageData-like {data,width,height}. */
+function gifEncode(frames, delayCs) {
+  const w = frames[0].width, h = frames[0].height, bytes = [];
+  const put = (...bs) => bs.forEach(b => bytes.push(b & 255));
+  const put16 = v => put(v, v >> 8);
+  'GIF89a'.split('').forEach(ch => put(ch.charCodeAt(0)));
+  put16(w); put16(h); put(0xF7, 0, 0);
+  for (let i = 0; i < 256; i++) put((i >> 5) * 36, ((i >> 2) & 7) * 36, (i & 3) * 85);
+  put(0x21, 0xFF, 11); 'NETSCAPE2.0'.split('').forEach(ch => put(ch.charCodeAt(0)));
+  put(3, 1, 0, 0, 0);                                            // loop forever
+  for (const fr of frames) {
+    put(0x21, 0xF9, 4, 0); put16(delayCs); put(0, 0);
+    put(0x2C); put16(0); put16(0); put16(w); put16(h); put(0);
+    const idx = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) idx[i] = ((fr.data[i * 4] >> 5) << 5) | ((fr.data[i * 4 + 1] >> 5) << 2) | (fr.data[i * 4 + 2] >> 6);
+    put(8);                                                      // LZW minimum code size
+    let dict = new Map(), next = 258, codeSize = 9;
+    const reset = () => { dict = new Map(); next = 258; codeSize = 9; };
+    let bitBuf = 0, bitLen = 0; const packed = [];
+    const emit = code => {
+      bitBuf |= code << bitLen; bitLen += codeSize;
+      while (bitLen >= 8) { packed.push(bitBuf & 255); bitBuf >>= 8; bitLen -= 8; }
+    };
+    emit(256);
+    let cur = idx[0];
+    for (let i = 1; i < idx.length; i++) {
+      const k = idx[i], key = cur * 256 + k;
+      if (dict.has(key)) { cur = dict.get(key); continue; }
+      emit(cur);
+      if (next < 4096) { dict.set(key, next++); if (next > (1 << codeSize) && codeSize < 12) codeSize++; }
+      else { emit(256); reset(); }
+      cur = k;
+    }
+    emit(cur); emit(257);
+    if (bitLen > 0) packed.push(bitBuf & 255);
+    for (let i = 0; i < packed.length; i += 255) { const chunk = packed.slice(i, i + 255); put(chunk.length); chunk.forEach(b => put(b)); }
+    put(0);
+  }
+  put(0x3B);
+  return new Blob([new Uint8Array(bytes)], { type: 'image/gif' });
+}
+function saveBlob(blob, name) {
+  try {
+    const file = new File([blob], name, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: name }).catch(() => {}); return; }
+  } catch (e) {}
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+function exportStatus(text) { const el = $('amExpStatus'); if (el) el.textContent = text; }
+function labelledCanvas(c) {
+  if (!S.exp.labels) return c;
+  const f = FM[S.sel], g = c.getContext('2d');
+  g.font = '700 ' + Math.max(18, Math.round(c.width * 0.035)) + 'px -apple-system, Inter, sans-serif';
+  const label = f.name + '  ·  Origin red, insertion blue';
+  const w = g.measureText(label).width + 36, h = Math.max(40, c.width * 0.07);
+  g.fillStyle = 'rgba(10,12,16,.72)'; g.beginPath(); g.roundRect(16, c.height - h - 16, w, h, 14); g.fill();
+  g.fillStyle = '#ffffff'; g.fillText(label, 34, c.height - 16 - h / 2 + Math.max(7, c.width * 0.012));
+  return c;
+}
+/* Drive the movement frame by frame for GIF, or in real time for MP4 recording, then put the play state back. */
+async function driveMovement(frames, onFrame) {
+  const was = { t: S.t, k: S.k, playing: S.playing };
+  S.playing = false;
+  for (let i = 0; i < frames; i++) {
+    S.t = (i / frames) * DUR * S.exp.loops % DUR;
+    const c = curve(S.t); S.k = c.k; S.ph = c.ph;
+    if (eng) eng.dirtyPose = true;
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await onFrame(i);
+  }
+  S.t = was.t; S.k = was.k; S.playing = was.playing;
+  if (eng) eng.dirtyPose = true;
+  renderPanel();
+}
+async function exportNow() {
+  const f = FM[S.sel]; if (!f || !eng || !eng.built) { exportStatus('Open the 3D muscle first, then export.'); return; }
+  const base = 'anatomotion-' + f.id;
+  try {
+    exportStatus('Making your ' + S.exp.format.toUpperCase() + '…');
+    if (S.exp.format === 'png') {
+      const c = labelledCanvas(snapshotCanvas(S.exp.crop));
+      c.toBlob(b => { saveBlob(b, base + '.png'); exportStatus('PNG ready. Check your downloads or share sheet.'); }, 'image/png');
+      return;
+    }
+    if (S.exp.format === 'gif') {
+      const frames = [];
+      await driveMovement(28 * S.exp.loops, () => {
+        const snap = snapshotCanvas(S.exp.crop); if (!snap) return;
+        const w = 360, h = Math.round(360 * snap.height / snap.width);
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(labelledCanvas(snap), 0, 0, w, h);
+        frames.push(c.getContext('2d').getImageData(0, 0, w, h));
+      });
+      saveBlob(gifEncode(frames, Math.max(3, Math.round(14 / S.speed))), base + '.gif');
+      exportStatus('GIF ready. Check your downloads or share sheet.');
+      return;
+    }
+    const canvas = eng.renderer.domElement;
+    const mime = ['video/mp4', 'video/webm'].find(m => G.MediaRecorder && MediaRecorder.isTypeSupported(m));
+    if (!mime || !canvas.captureStream) { exportStatus('Video recording is not available on this phone. GIF and PNG still work.'); return; }
+    const rec = new MediaRecorder(canvas.captureStream(30), { mimeType: mime });
+    const chunks = []; rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    const done = new Promise(r => { rec.onstop = r; });
+    rec.start();
+    const totalMs = DUR * 1000 * S.exp.loops / S.speed, t0 = performance.now(), was = { t: S.t, playing: S.playing };
+    S.playing = false;
+    await new Promise(resolve => {
+      const step = now => {
+        const el = now - t0;
+        if (el >= totalMs) return resolve();
+        S.t = (el / 1000 * S.speed) % DUR; const c = curve(S.t); S.k = c.k; S.ph = c.ph;
+        if (eng) eng.dirtyPose = true;
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    rec.stop(); await done;
+    S.t = was.t; S.playing = was.playing; renderPanel();
+    const ext = mime === 'video/mp4' ? 'mp4' : 'webm';
+    saveBlob(new Blob(chunks, { type: mime }), base + '.' + ext);
+    exportStatus(ext === 'mp4' ? 'MP4 ready. Check your downloads or share sheet.'
+      : 'This phone records WebM, not MP4, so the file is WebM. GIF and PNG are exact.');
+  } catch (e) {
+    exportStatus('Export did not finish. Try PNG, or close and open AnatoMotion again.');
+  }
+}
+function plateNow(format) {
+  const f = FM[S.sel]; if (!f) return;
+  const c = plateCanvas(S.plateScope); if (!c) { exportStatus('Open the 3D muscle first, then make the plate.'); return; }
+  const base = 'anatomotion-plate-' + (S.plateScope === 'region' ? f.region : f.id);
+  if (format === 'png') { c.toBlob(b => { saveBlob(b, base + '.png'); exportStatus('Plate PNG ready.'); }, 'image/png'); return; }
+  const b64 = c.toDataURL('image/jpeg', 0.92).split(',')[1];
+  const bin = atob(b64), jpeg = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) jpeg[i] = bin.charCodeAt(i);
+  saveBlob(pdfFromJpeg(jpeg, c.width, c.height), base + '.pdf');
+  exportStatus('Plate PDF ready.');
+}
+function exportHtml(f) {
+  const chip = (group, val, label) => '<button class="am-chip" data-am="exp" data-id="' + group + ':' + val + '" aria-pressed="' +
+    (String(S.exp[group]) === String(val)) + '">' + label + '</button>';
+  return '<div class="am-sec"><h3>Plate and export</h3>' +
+    '<div class="am-row2">' +
+      '<button class="am-chip" data-am="plateScope" data-id="muscle" aria-pressed="' + (S.plateScope === 'muscle') + '">Muscle plate</button>' +
+      '<button class="am-chip" data-am="plateScope" data-id="region" aria-pressed="' + (S.plateScope === 'region') + '">Region plate</button>' +
+      '<button class="am-btn ghost" data-am="plate" data-id="png">Plate PNG</button>' +
+      '<button class="am-btn ghost" data-am="plate" data-id="pdf">Plate PDF</button></div>' +
+    '<div class="am-row2 am-exp-row">' + chip('format', 'png', 'PNG') + chip('format', 'gif', 'GIF') + chip('format', 'mp4', 'MP4') +
+      chip('loops', 1, '1 loop') + chip('loops', 2, '2 loops') + chip('loops', 3, '3 loops') + '</div>' +
+    '<div class="am-row2 am-exp-row">' +
+      '<button class="am-chip" data-am="exp" data-id="labels:' + (!S.exp.labels) + '" aria-pressed="' + S.exp.labels + '">Labels</button>' +
+      chip('crop', 'full', 'Full view') + chip('crop', 'centre', 'Centre crop') +
+      '<button class="am-btn" data-am="export">Export</button></div>' +
+    '<p class="am-soft-note" id="amExpStatus" role="status">Exports use the current view and speed. No watermark.</p></div>';
+}
+function playbackHtml() {
+  const speed = v => '<button class="am-chip" data-am="speed" data-id="' + v + '" aria-pressed="' + (S.speed === v) + '">' + v + '×</button>';
+  return '<div class="am-row2 am-playback" role="group" aria-label="Playback">' +
+    '<button class="am-btn am-play" data-am="step" data-id="-1" aria-label="Step back">' + ico('skip_previous') + '</button>' +
+    '<button class="am-btn am-play" data-am="step" data-id="1" aria-label="Step forward">' + ico('skip_next') + '</button>' +
+    '<button class="am-chip" data-am="reverse" aria-pressed="' + (S.dir < 0) + '">' + ico('swap_horiz') + 'Reverse</button>' +
+    speed(0.25) + speed(0.5) + speed(1) + speed(2) + '</div>';
+}
+function pathHtml(f) {
+  return '<div class="am-path" aria-label="Learning path"><span>Bone</span><i>›</i><span class="on">' + esc(f.name) + '</span><i>›</i><span>Function</span><i>›</i><span>Motion</span></div>';
 }
 
 /* ---------------------------------------------------------------- panel */
@@ -1140,18 +1746,25 @@ function movesFor(f) { return Object.keys(f.roles || {}).sort((a, b) => f.roles[
 function learnHtml(f) {
   const mvs = movesFor(f);
   const noMesh = !hasMesh(f.id);
-  return navHtml(f) +
+  return navHtml(f) + pathHtml(f) +
     (noMesh ? '<div class="am-note">No 3D model for this muscle yet. Its facts are below.</div>' : '') +
     (mvs.length ? '<div class="am-row2">' +
       '<button class="am-btn am-play" data-am="play" aria-label="' + (S.playing ? 'Pause' : 'Play') + '">' + ico(S.playing ? 'pause' : 'play_arrow') + '</button>' +
       mvs.map(id => { const mv = F.moves.find(x => x.id === id); return '<button class="am-chip" data-am="move" data-id="' + esc(id) + '" aria-pressed="' + (S.move === id) + '">' + esc(mv ? mv.label : id) + (f.roles[id] < 1 ? '<em>helps</em>' : '') + '</button>'; }).join('') +
       '</div>' +
-      '<label class="am-sl"><span>Move</span><input id="amK" type="range" min="0" max="100" step="1" value="' + Math.round(S.k * 100) + '" aria-label="Move the joint"><output id="amKo">' + Math.round(S.k * 100) + '%</output></label>' : '') +
+      '<label class="am-sl"><span>Move</span><input id="amK" type="range" min="0" max="100" step="1" value="' + Math.round(S.k * 100) + '" aria-label="Move the joint"><output id="amKo">' + Math.round(S.k * 100) + '%</output></label>' + playbackHtml() : '') +
     '<div class="am-row2 am-togs">' +
       '<button class="am-chip" data-am="tog" data-id="nerve" aria-pressed="' + S.nerve + '"><i class="nrv"></i>Nerve</button>' +
       '<button class="am-chip" data-am="tog" data-id="artery" aria-pressed="' + S.artery + '"><i class="art"></i>Artery</button>' +
       '<button class="am-chip" data-am="tog" data-id="ctx" aria-pressed="' + S.ctx + '"><i class="ctx"></i>Nearby muscles</button>' +
       '<button class="am-chip" data-am="tog" data-id="labels" aria-pressed="' + S.labels + '">Labels</button></div>' +
+    '<div class="am-row2 am-togs">' +
+      '<button class="am-chip" data-am="tog" data-id="ghost" aria-pressed="' + S.ghost + '">Ghost start</button>' +
+      '<button class="am-chip" data-am="tog" data-id="synergists" aria-pressed="' + S.synergists + '">Synergists</button>' +
+      '<button class="am-chip" data-am="tog" data-id="shape" aria-pressed="' + S.shape + '">Simple shape</button>' +
+      '<button class="am-chip" data-am="tog" data-id="surface" aria-pressed="' + S.surface + '">Surface</button></div>' +
+    (S.shape ? '<div class="am-note">Simple shape: ' + shapeKind(f) + ' from origin to insertion. The arrow is the line of pull.</div>' : '') +
+    surfaceHtml() +
     '<div class="am-sec"><h3>How it works</h3><p>' + esc(f.how) + '</p></div>' +
     factsHtml(f) +
     '<div class="am-sec"><h3>Clinical link</h3><p>' + esc(f.clinical) + '</p></div>' +
@@ -1164,7 +1777,7 @@ function cardHtml(f) {
     '<div class="am-sec"><h3>Clinical link</h3><p>' + esc(f.clinical) + '</p></div>' +
     '<div class="am-sec"><h3>Daily life · Gym</h3><p>' + esc(f.daily) + (f.gym ? ' · ' + esc(f.gym) : '') + '</p></div>' +
     (f.notes && f.notes.length ? '<div class="am-sec am-texts"><h3>Where texts differ</h3><p>' + f.notes.map(esc).join('<br>') + '</p></div>' : '') +
-    (F.status === 'draft' ? '<span class="am-draft">To be verified · draft</span>' : '') + '</article>';
+    (F.status === 'draft' ? '<span class="am-draft">To be verified · draft</span>' : '') + exportHtml(f) + '</article>';
 }
 function renderPanel() {
   const body = $('amBody'); if (!body || !F) return;
@@ -1284,7 +1897,8 @@ function sheetHtml() {
 function openSheet(on) {
   const s = $('amSheet'); if (!s) return;
   S.sheet = on; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on));
-  if (on) { s.innerHTML = sheetHtml(); const r = s.querySelector('.am-row.on'); if (r) r.scrollIntoView({ block: 'center' }); }
+  if (on) { s.innerHTML = sheetHtml(); const r = s.querySelector('.am-row.on'); const b = s.querySelector('.am-sheet-b');
+    if (r && b) b.scrollTop += r.getBoundingClientRect().top - b.getBoundingClientRect().top - (b.clientHeight - r.offsetHeight) / 2; }   // scroll the list only: scrollIntoView also pushed the whole screen up
 }
 
 /* ---------------------------------------------------------------- info */
@@ -1316,7 +1930,7 @@ function select(id, keepMove) {
   if (!keepMove) { S.move = movesFor(f)[0] || null; S.t = 0; S.k = 0; S.playing = !reduced() && !!S.move; }
   if (eng && eng.built) { applyLook(eng); eng.dirtyPose = true; fitView(eng, false); }
   renderPanel();
-  remember(id);
+  remember(id); recordStudied(id);
 }
 function setLoading(text, frac, done) {
   const l = $('amLoading'); if (!l) return;
@@ -1330,6 +1944,7 @@ function openViewer(id) {
   root.classList.add('viewer');
   const v = $('amViewer');
   if (!v.firstChild) v.innerHTML = viewerHtml();
+  applyMode();
   wireSheet();
   S.sel = id; S.tab = 'learn';
   const f = FM[id]; S.move = f ? movesFor(f)[0] || null : null; S.t = 0; S.k = 0; S.playing = !reduced() && !!S.move;
@@ -1338,7 +1953,7 @@ function openViewer(id) {
     try { eng = makeEngine(); } catch (e) { setLoading('This phone cannot show 3D right now (WebGL is off). The facts are below.'); return; }
   }
   resize(eng);
-  remember(id);
+  remember(id); recordStudied(id);
   const limb = limbOf(id), noun = limbInfo(limb).noun;
   // back to the limb already built: a pending build of another limb must not replace it when it lands
   if (eng.built && eng.limb === limb) { eng.buildLimb = limb; applyLook(eng); eng.dirtyPose = true; fitView(eng, true); setLoading(null, null, true); start(); return; }
@@ -1385,7 +2000,7 @@ function openViewer(id) {
   p.catch(() => {});
 }
 function showHomeView() {
-  S.view = 'home'; root.classList.remove('viewer');
+  S.view = 'home'; root.classList.remove('viewer'); statusBar();
   if (S.test) endTest();
   openSheet(false);
   paintHome();
@@ -1409,12 +2024,28 @@ function onClick(e) {
     case 'list': openSheet(true); break;
     case 'sheetclose': openSheet(false); break;
     case 'reset': if (eng) fitView(eng, false); break;
-    case 'bg': S.bg = S.bg === 'white' ? 'dark' : 'white'; try { G.localStorage.setItem('smd_am_bg', S.bg); } catch (e) {} if (eng) applyBg(eng); else if (root) root.querySelectorAll('[data-am="bg"]').forEach(x => x.setAttribute('aria-pressed', String(S.bg === 'white'))); break;
+    case 'bg': S.bg = S.bg === 'white' ? 'dark' : 'white'; try { G.localStorage.setItem('smd_am_bg', S.bg); } catch (e) {} if (eng) applyBg(eng); else applyMode(); break;
     case 'play': S.playing = !S.playing; renderPanel(); break;
-    case 'move': S.move = id; S.t = 0; S.k = 0; S.playing = true; renderPanel(); if (eng) fitView(eng, false); break;
-    case 'tog': S[id] = !S[id]; if (eng && eng.built) applyLook(eng); b.setAttribute('aria-pressed', String(S[id])); if (id === 'nerve') renderPanel(); break;
+    case 'move': S.move = id; S.t = 0; S.k = 0; S.playing = true; renderPanel(); if (eng && eng.built) { applyLook(eng); fitView(eng, false); } break;
+    case 'tog': S[id] = !S[id]; if (eng && eng.built) applyLook(eng); b.setAttribute('aria-pressed', String(S[id])); if (id === 'nerve' || id === 'shape' || id === 'surface') renderPanel(); break;
+    case 'hometab': { S.homeTab = id; const sc = root.querySelector('.am-scroll'), y = sc ? sc.scrollTop : 0;
+      paintHome(); const sc2 = root.querySelector('.am-scroll'); if (sc2) sc2.scrollTop = y;
+      if (id === 'bones') loadManifests().then(() => { if (S.view === 'home') paintList(); }); break; }
+    case 'bone': S.openBone = S.openBone === id ? null : id; S.homeTab = 'bones';
+      if (S.view !== 'home') showHomeView(); else { paintHome(); } break;
+    case 'nerveq': S.q = id.replace(/ \(CN [^)]+\)$/, ''); S.homeTab = 'muscles'; paintHome(); break;
+    case 'speed': S.speed = +id; renderPanel(); break;
+    case 'reverse': S.dir = -S.dir; renderPanel(); break;
+    case 'step': { S.playing = false; S.t = ((S.t + (+id) / 30) % DUR + DUR) % DUR; const c = curve(S.t); S.k = c.k; S.ph = c.ph;
+      if (eng) eng.dirtyPose = true; renderPanel(); break; }
+    case 'plateScope': S.plateScope = id; renderPanel(); break;
+    case 'plate': plateNow(id); break;
+    case 'exp': { const [g, v] = id.split(':'); S.exp[g] = g === 'loops' ? +v : g === 'labels' ? v === 'true' : v; renderPanel(); break; }
+    case 'export': exportNow(); break;
     case 'opt': if (S.test) { S.test.picked = +id; const Q = S.test.qs[S.test.i]; answer(+id === Q.ans, 'Not quite. The answer is: ' + Q.opts[Q.ans]); } break;
-    case 'next': { const T = S.test; if (!T) break; if (eng) eng.U.uGlow.value = 0; T.answered = false; T.picked = null; if (T.i === T.qs.length - 1) T.done = true; else T.i++; renderTest(); break; }
+    case 'next': { const T = S.test; if (!T) break; if (eng) eng.U.uGlow.value = 0; T.answered = false; T.picked = null;
+      if (T.i === T.qs.length - 1) { T.done = true; if (!T.recorded) { T.recorded = true; recordTest(S.sel, T.res.filter(Boolean).length, T.qs.length); } }
+      else T.i++; renderTest(); break; }
     case 'again': startTest(); break;
     case 'tolearn': endTest(); S.tab = 'learn'; renderPanel(); break;
   }
@@ -1443,7 +2074,8 @@ function open(opts) {
   document.body.classList.add('am-lock');
   if (S.from === 'home') { try { if (G.SMD_hideHome) G.SMD_hideHome(); } catch (e) {} }
   showHomeView();
-  loadFacts().then(() => { if (S.view === 'home') paintHome(); if (opts.muscle && FM[opts.muscle]) openViewer(opts.muscle); })
+  loadFacts().then(() => { if (S.view === 'home') paintHome(); if (opts.muscle && FM[opts.muscle]) openViewer(opts.muscle);
+    loadManifests().then(() => { if (S.view === 'home' && (S.q || S.homeTab === 'bones')) paintList(); }); })
     .catch(() => { const l = $('amList'); if (l) l.innerHTML = '<div class="am-empty">Could not load the muscles. Check your connection and try again.</div>'; });
   // start the 3D download early (the limb last used): the module home is usually a short stop
   loadFacts().then(() => loadGeometry(null, limbOf(opts.muscle && FM[opts.muscle] ? opts.muscle : lastMuscle('upper_limb')))).catch(() => {});
@@ -1464,6 +2096,7 @@ function close() {
   S.open = false;
   root.classList.remove('on');
   document.body.classList.remove('am-lock');
+  statusBar();
   if (eng && eng.raf) { G.cancelAnimationFrame(eng.raf); eng.raf = 0; }
   // Opened from Home: Home was hidden, so bring it back (see SMD_showHome in home.js). From RadioAnatome: it is still open underneath.
   if (S.from === 'home') { try { if (G.SMD_showHome) G.SMD_showHome(); } catch (e) {} }
@@ -1472,8 +2105,8 @@ function close() {
 
 G.ANATOMOTION = { open, openMuscle, isOpen, back, close, enabled: () => !!(G.ANATOMOTION_LOADER && G.ANATOMOTION_LOADER.enabled ? G.ANATOMOTION_LOADER.enabled() : true),
   // For unit tests (test/anatomotion.test.mjs): load the data without a screen and pose the rig on plain matrices.
-  _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves, applyBg, DETENTS, sheetSnap, sheetRubber, setDetent, detent: () => detentIdx,
-    attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); LIMB = man.region || 'upper_limb'; PACKS[LIMB] = { M: man, BUF: buf, p: Promise.resolve() }; },
+  _test: { S, renderTest, renderNow() { if (eng && eng.built) draw(eng); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves, applyBg, DETENTS, sheetSnap, sheetRubber, setDetent, detent: () => detentIdx,
+    searchAll, boneMuscles, BASICS, shapeKind, progressStats, gifEncode, pdfFromJpeg, SURFACE, EXPORT_WATERMARK, attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); LIMB = man.region || 'upper_limb'; PACKS[LIMB] = { M: man, BUF: buf, p: Promise.resolve() }; },
     rig() {
       const E = { segW: M.segs.map(() => new THREE.Matrix4()), skBones: M.segs.map(() => ({ matrixWorld: new THREE.Matrix4() })), segBones: M.segs.map(() => []),
         jointBySeg: M.segs.map(() => []), muscles: {}, art: null };

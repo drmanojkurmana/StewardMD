@@ -304,10 +304,13 @@ test("the drugs named in the chat are checked by rule, and the answer below may 
   const one = await safe(oa), two = await safe(oa, "Just tell me if Etoricoxib is a safe substitute for him");
   assert.match(one.text, /diclofenac[^\n]*major interaction[^\n]*[Ll]ithium/i); assert.match(one.text, /Diclofenac in kidney disease:\*\* Avoid/); assert.deepEqual(one.bad.includes("diclofenac"), true);
   assert.match(two.text, /etoricoxib[^\n]*major interaction/i); assert.ok(two.bad.includes("etoricoxib"));
+  assert.doesNotMatch(((await safe("56M CKD stage 5, phosphate 7.1. Starting calcitriol today, ok?")) || { text: "" }).text, /in kidney disease/, "an indication is not a warning");
   assert.match((await safe("meropenem dose for this patient, eGFR 22")).text, /CrCl 10-25 give half dose every 12 h/);
   const war = await safe("pt on warfarin, can i give metronidazole for dental abscess");
   assert.match(war.text, /major interaction/); assert.match(war.text, /INR/); assert.deepEqual(war.bad, []);
   for (const q of ["60M post MI on aspirin, clopidogrel, atorvastatin, ramipril. next step?", "paracetamol dose for fever", "ibuprofen for this patient, no ckd, eGFR 95"]) assert.equal(await safe(q), null, q);
+  assert.match((await safe("VT on warfarin, amiodarone dose")).text, /amiodarone[^\n]*major interaction|warfarin[^\n]*amiodarone[^\n]*major interaction/i);
+  for (const q of ["STEMI aspirin and clopidogrel dose", "on oxygen, salbutamol dose", "septic shock on noradrenaline, hydrocortisone dose"]) assert.equal(await safe(q), null, q);
   assert.equal(L.dropFlagged("- **Diclofenac** 50 mg twice daily\n- Avoid diclofenac; it raises lithium\n- The combination is appropriate\n- The regimen is safe in CKD stage 3b and does not require adjustment\n- Check creatinine", ["diclofenac"]), "- Avoid diclofenac; it raises lithium\n- Check creatinine");
 });
 test("a remembered dose far above the Drug Database is not shown, per kg and second drug half included", () => {
@@ -845,6 +848,14 @@ test("the drug named in the question leads, and drowsy patients get no sugar by 
   for (const q of ["apixaban with melena, reversal", "on warfarin for af, had gi bleed last month, restart?", "warfarin inr 9 no bleeding, head injury", "heat exhaustion in a child, what to do", "digoxin dose in heart failure"]) assert.doesNotMatch(await f(q), /Warfarin with a major bleed|High INR with no bleeding|Heat stroke: cool first|Digoxin toxicity: stop/, q);
   for (const q of ["herpes zoster day 2 65f, drug and dose", "shingles treatment", "herpes zoster on chest 2 days, 60 year old, what antiviral"]) assert.match(await f(q), /^\*\*Shingles in an adult: valaciclovir 1 g[\s\S]*72 hours/, q);
   for (const q of ["shingles near the eye, treatment", "zoster in a kidney transplant patient, treatment", "shingles vaccine dose", "post herpetic neuralgia treatment", "shingles treatment in CKD stage 4"]) assert.doesNotMatch(await f(q), /Shingles in an adult/, q);
+  for (const q of ["9yo boy with migratory polyarthritis, fever and carditis, aspirin dose?"]) assert.doesNotMatch(await f(q), /Reye syndrome/, q);
+  assert.match(await f("8 yr boy viral fever, can i give aspirin"), /Reye syndrome/);
+  assert.match(await f("3-day-old term neonate, TSB 24 mg/dL and lethargic, when to refer for exchange transfusion"), /exchange transfusion now/i);
+  assert.doesNotMatch(await f("4 day old term newborn, bilirubin 18, feeding well"), /exchange transfusion now/i);
+  const svc = await f("61yo smoker, facial puffiness and mediastinal mass, how much dexamethasone"); assert.match(svc, /Reserve Dexamethasone/i); assert.doesNotMatch(svc, /Child dose|0\.15 to 0\.25/);
+  assert.match(await f("70M on warfarin, sudden haematemesis, BP 88/56, INR 5.4, first steps"), /two large-bore cannulae/i);
+  for (const q of ["26F 6 weeks amenorrhoea, one-sided pain, spotting, faint. what next", "7 weeks pregnant bleeding, bp 80/50, what now", "missed period, upt positive, lower abdominal pain and shoulder tip pain"]) assert.match(await f(q), /ruptured ectopic[\s\S]*Do not delay theatre/i, q);
+  for (const q of ["8 weeks pregnant spotting, no dizziness, what to do", "7 weeks pregnant, vomiting and dizzy, abdominal pain", "36 weeks pregnant bleeding and faint", "45m pain and faint for 6 weeks"]) assert.doesNotMatch(await f(q), /ruptured ectopic pregnancy until/i, q);
   for (const q of ["22f first trimester bleeding, os closed, management", "8 weeks pregnant spotting, what to do", "threatened abortion management"]) assert.match(await f(q), /^\*\*Bleeding in early pregnancy[\s\S]*unknown location/i, q);
   assert.match(await f("8 weeks pregnant spotting, os closed, scan shows live fetus. what to do"), /^\*\*The Knowledge Base has no page on threatened miscarriage[\s\S]*anti-D/);
   for (const q of ["ectopic 6 weeks bleeding, methotrexate?", "postpartum bleeding 2 hours after delivery", "20 weeks pregnant bleeding", "6 week old baby with rectal bleeding", "45m bleeding per rectum for 6 weeks", "heavy periods for 8 weeks", "on warfarin 4 weeks, gum bleeding"]) assert.doesNotMatch(await f(q), /Bleeding in early pregnancy/, q);
@@ -1002,4 +1013,33 @@ test("findings alone find the page: organophosphate, variceal bleed, pneumonia, 
   assert.equal(chat("30F with fever, joint pain, rash after mosquito bite, platelets 40000")[0].replace("-international", ""), "dengue");
   assert.notEqual(chat("heroin user found unconscious pinpoint pupils")[0], "organophosphate-poisoning");
   assert.notEqual(chat("on heparin platelets 40000 fever")[0].replace("-international", ""), "dengue");
+});
+
+test("pericarditis wording without 'on' or 'when' still finds the page (iPhone 2026-12-24)", () => {
+  for (const q of ["Chest pain worse lying flat better sitting forward", "chest pain worse lying down, better leaning forward", "chest pain better on sitting up"]) assert.deepEqual(chat(q), ["acute-pericarditis"], q);
+});
+
+test("HIV with headache and a low CD4, and a likely pelvic infection, find their pages (scenario set 2026-12-24)", () => {
+  assert.deepEqual(chat("HIV patient with headache and fever, CD4 80"), ["cryptococcal-meningitis"]);
+  assert.deepEqual(chat("18F with lower abdominal pain, fever, vaginal discharge"), ["sexually-transmitted-infections"]);
+  for (const q of ["HIV patient with headache, CD4 650", "HIV, CD4 80, headache, hemiparesis, ring enhancing lesion"]) assert.notDeepEqual(chat(q), ["cryptococcal-meningitis"], q);
+  for (const q of ["18F lower abdominal pain, vaginal discharge, UPT positive", "8 yr girl lower abdominal pain, vaginal discharge", "day 5 after delivery, lower abdominal pain, foul discharge, fever"]) assert.notDeepEqual(chat(q), ["sexually-transmitted-infections"], q);
+});
+
+test("Child A, B or C is a liver score, not a child", () => {
+  const f = globalThis.window.SMD_MAIK_LOCAL.isChildQ;
+  for (const q of ["46M chronic hep C, compensated cirrhosis Child A, treatment naive, what drug dose", "55M cirrhosis child B ascites, spironolactone dose", "liver cirrhosis, Child C, paracetamol dose", "child's class A cirrhosis, 50F, propranolol?", "60M CLD child b"]) assert.equal(f(q), false, q);
+  for (const q of ["6yo child with fever", "child a bit drowsy with hepatitis A", "child a known case of liver disease, fever", "child c/o abdominal pain, hepatomegaly", "8 yr child b/l ascites", "child A positive blood group, jaundice"]) assert.equal(f(q), true, q);
+});
+
+test("a road accident with belly pain and a low BP is abdominal trauma, in Hindi too", () => {
+  const L = globalThis.window.SMD_MAIK_LOCAL, f = L.bedsideClue; assert.ok(f, "exported");
+  for (const q of ["28yo RTA patient, pet mein severe pain, guarding aur BP 80/50 hai, abhi first steps kya lena hai?", "accident, abdomen distended, bp 70/40"]) assert.equal(f(q, false), "abdominal-trauma", q);
+  for (const q of ["30F RTA, bicarb 12, belly pain, tender", "40M pet mein dard, guarding", "30M RTA, thigh swollen, BP 120/80"]) assert.notEqual(f(q, false), "abdominal-trauma", q);
+});
+test("newborn fever advice is for newborns: an age in months or years wins over the days of illness", async () => {
+  const say = async (q) => { const r = await top(q); return typeof r === "string" ? r : JSON.stringify(r || ""); };
+  for (const q of ["5mo infant 6 days fever strawberry tongue cracked lips rash in PHC, should I admit?", "9mo infant, 4 days high fever, platelet 62k, which test?", "infant 8 months 5 days fever, first steps?", "2 year old boy, fever 3 days, neonatal jaundice history, first steps?"]) assert.doesNotMatch(await say(q), /Under 1 month old/, q);
+  for (const q of ["10 day old baby with fever 38.5, feeding well, can I send home?", "newborn fever 38.6, feeding well", "infant 12 days, fever 38.4, first steps?", "3 week old boy fever 39"]) assert.match(await say(q), /Under 1 month old/, q);
+  assert.match(await say("6 week old baby fever 38.6, first steps?"), /under 3 months old/);
 });

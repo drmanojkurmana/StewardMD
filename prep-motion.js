@@ -157,7 +157,12 @@
     // old content out the other way); with no side to come from (a filter, the exam picker) it slides up into place.
     if (d === 0 && SM3) {
       body.forEach(function (el) { if (el.getAnimations) el.getAnimations().forEach(function (a) { if (a.id === "pn-nav") a.cancel(); }); });
-      if (pg) SM3.page(body, null, pg); else SM3.nudgeUp(body);
+      /* Owner approved tab fade 2026-12-26: peer tabs cross-fade content 200ms,
+         only the pill moves. Kill switch smd_tab_fade=0 restores the pager slide. */
+      var tabFade = false;
+      try { tabFade = !(G.localStorage && G.localStorage.getItem("smd_tab_fade") === "0"); } catch (e) { tabFade = true; }
+      if (pg && tabFade) body.forEach(function (el) { wa(el, [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "translateY(0px)" }], { duration: 200, easing: "cubic-bezier(.22, 1, .36, 1)" }); });
+      else if (pg) SM3.page(body, null, pg); else SM3.nudgeUp(body);
       return;
     }
     if (d === 0 || reduced()) {

@@ -146,6 +146,8 @@ test("submitVoiceResult: a completed call is a real check-in (advances lastDayDo
   const toAmbulance = smsCalls.filter(c => c.toE164 === "918888888888");
   assert.equal(toAmbulance.length, 1, "exactly one ambulance alert");
   assert.ok(toAmbulance[0].body.includes("AMBULANCE REQUESTED"));
+  assert.match(toAmbulance[0].body, /Case: ep2\n/);
+  assert.doesNotMatch(JSON.stringify(toAmbulance), /Ravi|9876543210|breathing/, "no patient details in the SMS");
   const toPatient = smsCalls.filter(c => c.toE164 !== "918888888888");
   assert.ok(toPatient.length <= 1, "at most one patient acknowledgement");
   assert.ok(!toPatient.some(c => c.body.includes("AMBULANCE REQUESTED")),

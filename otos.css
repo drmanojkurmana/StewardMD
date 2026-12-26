@@ -1,0 +1,27 @@
+/* Otós: the Ear, Nose and Throat module on the specialty engine (specialty.css draws every shared screen).
+   Scene: a dim ENT clinic with one lit instrument. Dark green surfaces and a single teal accent (the owner's palette),
+   warm light only inside the round scope view. Right-ear red and left-ear blue belong to the audiogram and the ear
+   labels and mean nothing else. The host resolves the theme into body.dark (body.v3-dark on v3 screens). */
+.ots-root {
+  --ot-bg: #071318; --ot-s1: #0d1d23; --ot-s2: #14282f; --ot-s3: #1e363e; --ot-line: #213a42;
+  --ot-text: #eaf3f2; --ot-mut: #9fb4b5; --ot-ok: #5fd39a; --ot-bad: #ff8f80; --ot-warn: #f0b860;
+  --ot-acc: #42cdb5; --ot-on-acc: #04201b; --ot-soft: rgba(66, 205, 181, .13);
+  --ot-r: #ff8078; --ot-l: #74b4ff; --ot-paper: #0a181d; --ot-grid: #1d343c; --ot-grid2: #3b5a63; --ot-plate: #03090b;
+  --ot-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --sp-bg: var(--ot-bg); --sp-s1: var(--ot-s1); --sp-s2: var(--ot-s2); --sp-s3: var(--ot-s3); --sp-line: var(--ot-line);
+  --sp-text: var(--ot-text); --sp-mut: var(--ot-mut); --sp-acc: var(--ot-acc); --sp-ok: var(--ot-ok); --sp-bad: var(--ot-bad); --sp-warn: var(--ot-warn);
+  --sp-link: #6adcc7; --sp-link-line: rgba(106, 220, 199, .45);
+  --sp-pri: var(--ot-acc); --sp-on-pri: var(--ot-on-acc); --sp-pri-hover: #5bd8c2; --sp-acc-soft: var(--ot-soft);
+  --sp-tile-bg: var(--ot-s2); --sp-tile-fg: var(--ot-acc); --sp-plate: var(--ot-plate); --sp-card: var(--ot-s3); --sp-on-ok: #04210d;
+  color-scheme: dark;
+}
+body:not(.dark):not(.v3-dark) .ots-root {
+  --ot-bg: #fbfcfc; --ot-s1: #f0f4f4; --ot-s2: #e4ebeb; --ot-s3: #d2dddd; --ot-line: #d3dddd;
+  --ot-text: #10211f; --ot-mut: #4d6463; --ot-ok: #14693f; --ot-bad: #b3261e; --ot-warn: #875300;
+  --ot-acc: #0b6b5e; --ot-on-acc: #fff; --ot-soft: rgba(11, 107, 94, .09);
+  --ot-r: #c22a22; --ot-l: #1a5fc0; --ot-paper: #fff; --ot-grid: #dde6e6; --ot-grid2: #9fb3b3;
+  --sp-link: #0b6b5e; --sp-link-line: rgba(11, 107, 94, .4); --sp-pri-hover: #09594e; --sp-card: #fff; --sp-on-ok: #fff;
+  --sp-tile-bg: #e4ebeb; --sp-tile-fg: #0b6b5e;
+  color-scheme: light;
+}
+.ots-root output { font-variant-numeric: tabular-nums; }

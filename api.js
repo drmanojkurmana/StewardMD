@@ -36,9 +36,7 @@
     var idP = Promise.resolve("");
     var acP = Promise.resolve("");
     try {
-      if (window.firebase && window.firebase.auth && window.firebase.auth().currentUser) {
-        idP = window.firebase.auth().currentUser.getIdToken().catch(function () { return ""; });
-      }
+      if (window.SMD_SSO) idP = window.SMD_SSO.savedToken().catch(function () { return ""; });
     } catch (e) {}
     try {
       if (window.firebase && window.firebase.appCheck) {

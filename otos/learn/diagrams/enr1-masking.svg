@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6" y="6" width="468" height="288" rx="14" fill="#0d1d23" stroke="#1f3b44" stroke-width="2"/>
+  <rect x="56" y="34" width="128" height="196" fill="#2b2113" opacity="0.55"/>
+  <rect x="184" y="34" width="116" height="196" fill="#103632" opacity="0.72"/>
+  <rect x="300" y="34" width="136" height="196" fill="#35191f" opacity="0.55"/>
+
+  <g stroke="#1f3b44" stroke-width="1">
+    <line x1="56" y1="74" x2="436" y2="74"/>
+    <line x1="56" y1="114" x2="436" y2="114"/>
+    <line x1="56" y1="154" x2="436" y2="154"/>
+    <line x1="56" y1="194" x2="436" y2="194"/>
+    <line x1="118" y1="34" x2="118" y2="230"/>
+    <line x1="242" y1="34" x2="242" y2="230"/>
+    <line x1="368" y1="34" x2="368" y2="230"/>
+  </g>
+
+  <line x1="184" y1="34" x2="184" y2="230" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="300" y1="34" x2="300" y2="230" stroke="#f87171" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="56" y1="34" x2="56" y2="230" stroke="#64838d" stroke-width="2"/>
+  <line x1="56" y1="230" x2="436" y2="230" stroke="#64838d" stroke-width="2"/>
+
+  <polyline points="80,62 114,88 148,114 184,142" stroke="#f59e0b" stroke-width="4"/>
+  <polyline points="184,142 204,142 242,142 280,142 300,142" stroke="#42cdb5" stroke-width="4.5"/>
+  <polyline points="300,142 336,166 372,190 408,214" stroke="#f87171" stroke-width="4"/>
+
+  <circle cx="80" cy="62" r="5" fill="#f59e0b"/>
+  <circle cx="114" cy="88" r="5" fill="#f59e0b"/>
+  <circle cx="148" cy="114" r="5" fill="#f59e0b"/>
+  <circle cx="204" cy="142" r="6" fill="#42cdb5"/>
+  <circle cx="242" cy="142" r="6" fill="#42cdb5"/>
+  <circle cx="280" cy="142" r="6" fill="#42cdb5"/>
+  <circle cx="336" cy="166" r="5" fill="#f87171"/>
+  <circle cx="372" cy="190" r="5" fill="#f87171"/>
+  <circle cx="408" cy="214" r="5" fill="#f87171"/>
+
+  <path d="M188 258 H364" stroke="#38bdf8" stroke-width="3.5"/>
+  <path d="M188 258 l8 -5 M188 258 l8 5 M364 258 l-8 -5 M364 258 l-8 5" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="300" y1="248" x2="300" y2="268" stroke="#f87171" stroke-width="2" stroke-dasharray="3 3"/>
+  <line x1="364" y1="248" x2="364" y2="268" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 3"/>
+  <path d="M72 258 H160" stroke="#f59e0b" stroke-width="3" opacity="0.8"/>
+  <path d="M160 258 l-7 -4 M160 258 l-7 4" stroke="#f59e0b" stroke-width="2.5" opacity="0.8"/>
+</svg>

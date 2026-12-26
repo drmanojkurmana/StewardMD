@@ -1,0 +1,256 @@
+{
+  "id": "en2-acute-otitis-media",
+  "unit": "en2",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "AAP 2013 AOM diagnostic criteria and age-based antibiotic vs observation thresholds",
+      "Amoxicillin 80 to 90 mg/kg/day (max 2 g/dose) and amoxicillin-clavulanate 90/6.4 mg/kg/day from kb/clinical-protocols/acute-otitis-media.json",
+      "Adult AOM amoxicillin and amoxicillin-clavulanate dosing from kb/clinical-protocols/acute-otitis-media-adult.json"
+    ]
+  },
+  "competencies": ["EN4.3"],
+  "title": {
+    "en": "Acute otitis media",
+    "hi": "एक्यूट ओटाइटिस मीडिया (मध्य कान का तीव्र संक्रमण)"
+  },
+  "idea": {
+    "en": "A bulging tympanic membrane is the key sign of acute otitis media (AOM), separating it from [[en2-effusion]] or simple crying redness. Always treat pain first, then decide between high-dose amoxicillin and observation with a safety net.",
+    "hi": "उभरा हुआ कान का पर्दा एक्यूट ओटाइटिस मीडिया (AOM) की सबसे पक्की पहचान है, जो इसे [[en2-effusion]] या रोने से आई लाली से अलग करता है। पहले हमेशा दर्द का इलाज करें, फिर हाई-डोज़ एमॉक्सिसिलिन या सुरक्षित निगरानी में से चुनें।"
+  },
+  "see": {
+    "img": "learn/media/en2-acute-otitis-media.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Ear cross-section showing pus in the middle ear and a blocked Eustachian tube, paired with an otoscopic view of a red bulging tympanic membrane.",
+      "hi": "कान का क्रॉस-सेक्शन जिसमें मध्य कान में मवाद और बंद यूस्टेशियन ट्यूब दिख रही है, साथ में लाल उभरे पर्दे का ओटोस्कोपिक दृश्य।"
+    },
+    "caption": {
+      "en": "Blocked Eustachian tube leads to middle-ear pus and a convex bulging tympanic membrane.",
+      "hi": "बंद यूस्टेशियन ट्यूब के कारण मध्य कान में मवाद भरता है और पर्दा बाहर की ओर उभर आता है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.73,
+        "y": 0.42,
+        "label": {
+          "en": "Bulging tympanic membrane",
+          "hi": "उभरा हुआ कान का पर्दा"
+        },
+        "note": {
+          "en": "Convex bulging with obscured malleus landmarks and reduced mobility is the most specific sign of AOM.",
+          "hi": "पर्दे का बाहर की ओर उभार, धुँधले मैलियस निशान और घटी गतिशीलता AOM का सबसे खास संकेत है।"
+        }
+      },
+      {
+        "x": 0.34,
+        "y": 0.52,
+        "label": {
+          "en": "Middle-ear pus",
+          "hi": "मध्य कान में मवाद"
+        },
+        "note": {
+          "en": "Acute bacterial infection fills the tympanic cavity behind the drum. Main organisms are Streptococcus pneumoniae, Haemophilus influenzae and Moraxella catarrhalis.",
+          "hi": "तीव्र जीवाणु संक्रमण से पर्दे के पीछे मवाद भर जाता है। मुख्य जीवाणु Streptococcus pneumoniae, Haemophilus influenzae और Moraxella catarrhalis हैं।"
+        }
+      },
+      {
+        "x": 0.31,
+        "y": 0.44,
+        "label": {
+          "en": "Auditory ossicles",
+          "hi": "श्रवण अस्थिकाएँ"
+        },
+        "note": {
+          "en": "Inflammation and trapped fluid damp ossicular vibration, causing temporary conductive hearing loss.",
+          "hi": "सूजन और द्रव अस्थिकाओं का कंपन कम कर देते हैं, जिससे अस्थायी चालकीय बहरापन होता है।"
+        }
+      },
+      {
+        "x": 0.49,
+        "y": 0.72,
+        "label": {
+          "en": "Blocked Eustachian tube",
+          "hi": "बंद यूस्टेशियन ट्यूब"
+        },
+        "note": {
+          "en": "Viral upper respiratory infection swells the tube lining, trapping secretions. Young children get AOM often because their tube is shorter and flatter.",
+          "hi": "वायरल जुकाम से ट्यूब सूज जाती है और स्राव फँस जाता है। छोटे बच्चों में ट्यूब छोटी और अधिक सीधी होने से AOM अधिक होता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Diagnose AOM in children aged 6 months to 12 years when you see moderate to severe bulging of the tympanic membrane, or new otorrhoea not from otitis externa. Mild bulging qualifies only with recent ear pain (under 48 hours) or intense erythema.",
+        "hi": "6 महीने से 12 वर्ष के बच्चों में AOM का निदान तभी करें जब पर्दे में मध्यम से तेज़ उभार हो, या बाहरी कान के संक्रमण के बिना नया मवाद बह रहा हो। हल्के उभार के साथ 48 घंटे से कम का नया दर्द या गहरी लाली होनी चाहिए।"
+      },
+      {
+        "en": "A red drum without bulging or fluid is not AOM. Crying, fever and nose blowing redden the drum transiently. Severe AOM means moderate to severe pain, pain for 48 hours or more, or temperature 39 C or higher.",
+        "hi": "बिना उभार या द्रव के केवल लाल पर्दा AOM नहीं है। रोने, बुखार या नाक साफ करने से पर्दा अस्थायी रूप से लाल हो सकता है। गंभीर AOM का अर्थ तेज़ दर्द, 48 घंटे या अधिक से दर्द या तापमान 39 C या ऊपर है।"
+      },
+      {
+        "en": "Treat pain in every patient, whether or not you give antibiotics. In children use paracetamol 15 mg/kg PO q4 to 6h (max 60 mg/kg/day, max 1 g/dose) or ibuprofen 10 mg/kg PO q6 to 8h (from 3 months; max 30 mg/kg/day, max 400 mg/dose). In adults use paracetamol 500 to 1,000 mg PO q6 to 8h or ibuprofen 400 mg PO q8h with food.",
+        "hi": "एंटीबायोटिक दें या न दें, हर मरीज़ के दर्द का इलाज करें। बच्चों में पैरासिटामोल 15 mg/kg PO हर 4 से 6 घंटे (अधिकतम 60 mg/kg/दिन) या इबुप्रोफेन 10 mg/kg PO हर 6 से 8 घंटे (3 महीने से ऊपर; अधिकतम 30 mg/kg/दिन)। वयस्कों में पैरासिटामोल 500 से 1,000 mg हर 6 से 8 घंटे या इबुप्रोफेन 400 mg भोजन के साथ हर 8 घंटे।"
+      },
+      {
+        "en": "In children, give antibiotics immediately for otorrhoea, severe symptoms, or bilateral AOM at 6 to 23 months. For unilateral non-severe AOM at 6 to 23 months, or any non-severe AOM at 2 years and older, offer antibiotics or observation with a 48 to 72 hour review plan.",
+        "hi": "बच्चों में मवाद आने, गंभीर लक्षणों या 6 से 23 महीने में दोनों कान के AOM पर तुरंत एंटीबायोटिक दें। 6 से 23 महीने में एकतरफ़ा सामान्य AOM या 2 वर्ष से ऊपर सामान्य AOM में अभिभावकों से चर्चा कर एंटीबायोटिक या 48 से 72 घंटे की निगरानी चुनें।"
+      },
+      {
+        "en": "First-line child antibiotic is high-dose amoxicillin 80 to 90 mg/kg/day PO in 2 divided doses (max 2 g/dose): 10 days under 2 years or severe, 7 days at 2 to 5 years, and 5 to 7 days at 6 years and older. Switch to amoxicillin-clavulanate (90 mg/kg/day amoxicillin + 6.4 mg/kg/day clavulanate) if amoxicillin was used in the last 30 days, with purulent conjunctivitis, or after first-line failure.",
+        "hi": "बच्चों में पहली पसंद हाई-डोज़ एमॉक्सिसिलिन 80 से 90 mg/kg/दिन PO दो खुराक में (अधिकतम 2 g/खुराक): 2 वर्ष से कम या गंभीर में 10 दिन, 2 से 5 वर्ष में 7 दिन और 6 वर्ष से ऊपर 5 से 7 दिन। पिछले 30 दिन में एमॉक्सिसिलिन ली हो, आँख से मवाद आए या पहली दवा विफल हो तो एमॉक्सिसिलिन-क्लावुलानेट (90/6.4 mg/kg/दिन) दें।"
+      },
+      {
+        "en": "In adults, antibiotic treatment is usually given: amoxicillin 500 to 1,000 mg PO TDS (or 875 to 1,000 mg BID) for 5 to 7 days (10 days if severe), or amoxicillin-clavulanate 875/125 mg BID (or 625 mg TDS) for 7 to 10 days for recent antibiotics or failure. In penicillin allergy use cefuroxime axetil or cefdinir (or doxycycline/levofloxacin in severe adult allergy). Check adults with unilateral effusion lasting over 6 to 8 weeks by nasopharyngoscopy to exclude nasopharyngeal carcinoma.",
+        "hi": "वयस्कों में सामान्यतः एंटीबायोटिक देते हैं: एमॉक्सिसिलिन 500 से 1,000 mg PO दिन में तीन बार (या 875 से 1,000 mg दिन में दो बार) 5 से 7 दिन (गंभीर में 10 दिन), या हाल में दवा लेने पर एमॉक्सिसिलिन-क्लावुलानेट 875/125 mg दिन में दो बार 7 से 10 दिन। यदि वयस्क में एकतरफ़ा द्रव 6 से 8 सप्ताह से अधिक रहे तो नेज़ोफ़ैरिंक्स की दूरबीन जाँच कराएँ ताकि कैंसर छूट न जाए।"
+      },
+      {
+        "en": "If the child worsens or fails to improve after 48 to 72 hours, re-examine and step up (observation to amoxicillin; amoxicillin to amoxicillin-clavulanate; amoxicillin-clavulanate to ceftriaxone 50 mg/kg IM or IV daily for 3 days, max 2 g/dose). Recurrent AOM (3 episodes in 6 months, or 4 in 12 months with 1 in the last 6 months) is referred for grommet consideration, not prophylactic antibiotics.",
+        "hi": "48 से 72 घंटे में सुधार न हो या हालत बिगड़े तो दोबारा जाँचकर इलाज बढ़ाएँ (निगरानी से एमॉक्सिसिलिन; एमॉक्सिसिलिन से एमॉक्सिसिलिन-क्लावुलानेट; विफल होने पर सेफ़्ट्रियाक्सोन 50 mg/kg IM/IV प्रतिदिन 3 दिन, अधिकतम 2 g)। बार-बार होने वाले AOM (6 महीने में 3 या 12 महीने में 4 बार) में बचाव वाली एंटीबायोटिक नहीं, बल्कि ENT को ग्रोमेट हेतु भेजें।"
+      }
+    ],
+    "analogy": {
+      "en": "A middle ear with a blocked Eustachian tube behaves like a sealed room filling with rainwater. Pressure pushes the window pane outward until it bulges.",
+      "hi": "बंद यूस्टेशियन ट्यूब वाला मध्य कान पानी से भरते बंद कमरे जैसा है। दबाव खिड़की के शीशे की तरह पर्दे को बाहर धकेल देता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Convex bulging of the pars tensa with a dull yellow-red colour and lost light reflex confirms AOM.",
+      "hi": "धुँधले पीले-लाल रंग, गायब लाइट रिफ़्लेक्स और पर्दे का बाहर की ओर उभार AOM की पुष्टि करता है।"
+    },
+    {
+      "en": "Mild redness around the malleus handle in a crying child with normal drum mobility is not bacterial AOM.",
+      "hi": "रोते बच्चे में सामान्य गतिशीलता के साथ मैलियस हैंडल के पास हल्की लाली बैक्टीरियल AOM नहीं है।"
+    },
+    {
+      "en": "Check behind the pinna on every visit: swelling, tenderness or a forward-pushed ear signals mastoiditis.",
+      "hi": "हर जाँच पर कान के पीछे देखें: सूजन, दर्द या पिन्ना का आगे झुकना मैस्टॉइडाइटिस का संकेत है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Pull the pinna down and back under age 3 years, up and back from age 3 years, and brace your hand on the child's cheek before viewing the drum.",
+      "hi": "3 वर्ष से कम में पिन्ना नीचे-पीछे और 3 वर्ष से ऊपर ऊपर-पीछे खींचें, और देखते समय हाथ बच्चे के गाल पर टिकाएँ।"
+    },
+    {
+      "en": "Ask parents about recent antibiotics (past 30 days) and eye discharge (conjunctivitis) before choosing amoxicillin versus amoxicillin-clavulanate.",
+      "hi": "एमॉक्सिसिलिन बनाम एमॉक्सिसिलिन-क्लावुलानेट चुनने से पहले पिछले 30 दिन की एंटीबायोटिक और आँख से मवाद के बारे में पूछें।"
+    },
+    {
+      "en": "Advise exclusive breastfeeding for 6 months, smoke-free homes, pneumococcal conjugate vaccine and annual influenza vaccine for prevention.",
+      "hi": "रोकथाम के लिए 6 महीने केवल स्तनपान, धुएँ से मुक्त घर, न्यूमोकोकल वैक्सीन और वार्षिक फ़्लू वैक्सीन की सलाह दें।"
+    }
+  ],
+  "remember": {
+    "en": "Bulging drum diagnoses AOM; treat pain in everyone. High-dose amoxicillin (80 to 90 mg/kg/day) is first-line when antibiotics are needed, and avoid routine macrolides.",
+    "hi": "उभरा पर्दा AOM बताता है; हर मरीज़ में दर्द का इलाज करें। ज़रूरत होने पर हाई-डोज़ एमॉक्सिसिलिन (80 से 90 mg/kg/दिन) पहली पसंद है, मैक्रोलाइड नहीं।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 3-year-old boy has mild left ear pain for 18 hours, temperature 37.8 C and a mildly bulging left drum. No otorrhoea. What is an acceptable initial plan?",
+        "hi": "3 वर्षीय बच्चे को 18 घंटे से बाएँ कान में हल्का दर्द, तापमान 37.8 C और बाएँ पर्दे में हल्का उभार है। मवाद नहीं है। कौन-सी प्रारंभिक योजना ठीक है?"
+      },
+      "o": [
+        {
+          "en": "Pain relief and review at 48 to 72 hours",
+          "hi": "दर्द निवारक और 48 से 72 घंटे में जाँच"
+        },
+        {
+          "en": "Oral azithromycin once daily for three days",
+          "hi": "तीन दिन तक मौखिक एज़िथ्रोमाइसिन"
+        },
+        {
+          "en": "Gentamicin ear drops four times a day",
+          "hi": "जेंटामाइसिन ईयर ड्रॉप्स दिन में चार बार"
+        },
+        {
+          "en": "Single dose intramuscular ceftriaxone today",
+          "hi": "आज सेफ़्ट्रियाक्सोन का एक इंजेक्शन"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "In a child aged 2 years or older with non-severe unilateral AOM and no otorrhoea, pain relief plus observation with a 48 to 72 hour follow-up plan (or shared decision for amoxicillin) is recommended. Azithromycin (the nearest wrong antibiotic option) has poor activity against resistant pneumococci.",
+        "hi": "2 वर्ष या अधिक उम्र के बच्चे में बिना मवाद वाले हल्के एकतरफ़ा AOM के लिए दर्द की दवा और 48 से 72 घंटे की निगरानी (या साझा निर्णय से एमॉक्सिसिलिन) उचित है। एज़िथ्रोमाइसिन (निकटतम गलत विकल्प) प्रतिरोधी न्यूमोकोकस के विरुद्ध कम असरदार है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 14-month-old girl has fever 39.2 C, right ear pain and purulent conjunctivitis. She has no drug allergy. Which oral antibiotic is first choice?",
+        "hi": "14 महीने की बच्ची को 39.2 C बुखार, दाएँ कान में दर्द और आँख से मवाद आ रहा है। कोई दवा एलर्जी नहीं है। पहली पसंद की मौखिक एंटीबायोटिक कौन-सी है?"
+      },
+      "o": [
+        {
+          "en": "Low-dose plain amoxicillin 40 mg/kg/day",
+          "hi": "कम खुराक एमॉक्सिसिलिन 40 mg/kg/दिन"
+        },
+        {
+          "en": "High-dose amoxicillin-clavulanate 90 mg/kg/day",
+          "hi": "हाई-डोज़ एमॉक्सिसिलिन-क्लावुलानेट 90 mg/kg/दिन"
+        },
+        {
+          "en": "Oral erythromycin in four divided doses",
+          "hi": "मौखिक एरिथ्रोमाइसिन चार खुराक में"
+        },
+        {
+          "en": "Oral ciprofloxacin twice daily for five days",
+          "hi": "पाँच दिन तक मौखिक सिप्रोफ़्लॉक्सासिन"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Concurrent purulent conjunctivitis suggests beta-lactamase-producing Haemophilus influenzae, so start high-dose amoxicillin-clavulanate (90 mg/kg/day amoxicillin with 6.4 mg/kg/day clavulanate). Plain amoxicillin (the nearest wrong option) misses beta-lactamase producers.",
+        "hi": "साथ में मवाद वाली कंजक्टिवाइटिस Haemophilus influenzae की संभावना बताती है, इसलिए हाई-डोज़ एमॉक्सिसिलिन-क्लावुलानेट (90/6.4 mg/kg/दिन) दें। सादी एमॉक्सिसिलिन (निकटतम गलत विकल्प) बीटा-लैक्टामेज़ बनाने वाले जीवाणुओं पर काम नहीं करती।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which otoscopic finding best confirms acute otitis media over otitis media with effusion?",
+        "hi": "ओटाइटिस मीडिया विद इफ़्यूज़न की तुलना में एक्यूट ओटाइटिस मीडिया की सबसे अच्छी पुष्टि कौन-सा संकेत करता है?"
+      },
+      "o": [
+        {
+          "en": "Retracted drum with air-fluid bubbles",
+          "hi": "अंदर खिंचा पर्दा और हवा के बुलबुले"
+        },
+        {
+          "en": "Mild dullness with reduced light reflex",
+          "hi": "हल्का फीकापन और कम लाइट रिफ़्लेक्स"
+        },
+        {
+          "en": "Moderate to severe bulging of the drum",
+          "hi": "कान के पर्दे का मध्यम से तेज़ उभार"
+        },
+        {
+          "en": "White chalky crescent plaque on pars tensa",
+          "hi": "पार्स टेन्सा पर सफेद चॉक जैसा धब्बा"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Moderate to severe bulging of the tympanic membrane is the most specific otoscopic sign of acute purulent infection. Retraction with bubbles (the nearest wrong option) marks otitis media with effusion, which does not need antibiotics.",
+        "hi": "पर्दे का मध्यम से तेज़ उभार तीव्र मवाद वाले संक्रमण का सबसे सटीक संकेत है। बुलबुलों के साथ अंदर खिंचा पर्दा (निकटतम गलत विकल्प) इफ़्यूज़न दर्शाता है, जिसमें एंटीबायोटिक नहीं लगती।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "middle-ear-infection"
+  },
+  "glossary": [
+    "en2-effusion"
+  ],
+  "sources": [
+    "AAP. The diagnosis and management of acute otitis media (2013). https://publications.aap.org/pediatrics/article/131/3/e964/30912/The-Diagnosis-and-Management-of-Acute-Otitis-Media",
+    "NICE NG91. Otitis media (acute): antimicrobial prescribing (2018/2022). https://www.nice.org.uk/guidance/ng91",
+    "StewardMD reviewed protocols kb/clinical-protocols/acute-otitis-media.json and kb/clinical-protocols/acute-otitis-media-adult.json.",
+    "StewardMD Otos rules docs/otos/rules-ear.md (rules E4, E16, E18)."
+  ]
+}

@@ -4,13 +4,14 @@ Exam question bank for NEET-PG / INI-CET, NEET-SS, USMLE and FMGE (FMGE = the MB
 SS Medicine groups, laid out as exam tabs, a subject grid, sections with numbered modules, practice with
 explanations, timed tests with a question grid, bookmarks, a custom module, subject search and offline downloads.
 FSRS-6 spaced review through `specialty-core.js`. Students can also turn their own PDF or notes into a deck
-(Layer C). Plan: [[plans/PrepNucleus]] (revision 8) and [[plans/PrepNucleus-LayerC]].
+(Layer C). Plan: [[plans/PrepNucleus]] (revision 8) and [[plans/PrepNucleus-LayerC]]. Competitor audit and 10x plan:
+[[plans/prep-competitor-audit-2026-12-12]].
 
 - **Entry points:** Home tile `prep` (flag-gated) · `PREP.open()` · `PREP.open({ subject })`
-- **Flag + default:** `smd_prep`, default **OFF**. `localStorage.smd_prep = "1"` or `?prep=1` turns it on; `"0"`
-  or `?prep=0` off. The same rule lives in `prep-loader.js` (`enabled`) and `home.js` (`eligible`).
-- **Arena flag:** `smd_prep_arena`, default **OFF** (needs `smd_prep` too). `localStorage.smd_prep_arena = "1"` or
-  `?arena=1` shows the Compete section; `"0"` or `?arena=0` hides it. Rule in `prep-arena.js` (`enabled`).
+- **Flag + default:** `smd_prep`, default **ON** (owner 2026-10-06; `prep-loader.js` `enabled`). `"0"` or `?prep=0`
+  turns it off; `?prep=1` on. The same rule lives in `prep-loader.js` (`enabled`) and `home.js` (`eligible`).
+- **Arena flag:** `smd_prep_arena`, default **ON** (needs `smd_prep` too; joining still needs consent,
+  `smd_prep_arena_in`). `?arena=1` shows the Compete section; `"0"` or `?arena=0` hides it. Rule in `prep-arena.js` (`enabled`).
 - **Study Studio flag:** `smd_study`, default **OFF** (needs `smd_prep`), `?study=1`; PDF library, viewer and pen. See [[Study Studio]].
 - **Status (2026-10-06):** bank v1 (147,310 questions, Gemini-mapped, key-screened: about 16.6k disputed keys flagged)
   uploaded to R2 `stewardmd-offline/prep-bank/`; Phase 0 passed (98% seeded-key catch, temperatures set; billing
@@ -2576,6 +2577,47 @@ MEDICAL ONCOLOGY SECTION" (a 433-page PDF export, 302 questions).
   `pyq-ssb` / `pyq-ss`); without prep-setup.js it runs straight away.
 - **Tests** `test/prep-pyqss.test.mjs` (parser, tidy, figures, sets on made-up text), `test/prep-server.test.mjs`
   (route), `test/run-prep-pyq-ui.mjs` bank section (fixture `test/fixtures/prep/api/v2/pyq-ssb/` + `v5/pyq-ssb/img/`).
+
+## 10x bets 1, 3, 4, 5 (2026-12-13, loader `prep265`, merged with main as `prep287` on 2026-12-25, branch `claude/kind-fermi-w8kw5m`)
+Owner approved Bets 1, 3, 4 (Daily 19:00 to 23:00 IST), 5 and 6 of [[plans/prep-competitor-audit-2026-12-12]]; Bet 2
+(Verified Core) was not approved. Owner, mid-build: "premium, motion, graphics, achievement, celebration". Recovery point:
+local tag `prep-pre-10x-2026-12-13` (main at c6ab6acd). Checklist: [[plans/prep-10x-owner-checklist-2026-12-13]].
+- **The Daily (Bet 4):** `functions/_prep-arena.js` `DAILY_V2_FROM = "20261214"`: a daily event from that IST day opens
+  19:00 and closes 23:00 IST; each entry keeps its own 20 min clock; older ids keep the 20:00-20:20 sprint. A signed-in
+  student takes it without Arena consent (`dailyOpen`, kill switch env `PREP_DAILY_OPEN = "0"`); boards still list only
+  Arena players (JOIN), everyone counts in rank and percentile, shown to each student about themselves. Submit stores
+  picks in `arena_entries.ans` (migration 0012; without the column the submit still counts). `GET events/<id>/result`
+  after the close: takers, mean, me { rank, pct }, the 3 most-missed with keys (`dailyResult`, cached 5 min per isolate).
+  Client `prep-arena.js`: home card `dailyCardHtml` (`#pnDaily`, states soon / live / done / result, `dailyState`),
+  lobby with no consent sheet for v2 ids (`openToAll`), `isDaily2` by the id's date, result stages `dyStage` (drawn ring,
+  count-up, badge `dailyBadge`, "you beat N of M" `beatOf`, Daily-streak chip `dailyRun`, stat tiles, square grid,
+  shimmer share, most-missed cards with bars), confetti + haptics once per Daily per session for a strong night, plain
+  final state under reduced motion. Styles `prep-daily.css`. Share text `dailyShare`: squares only, no answers.
+  Local grids `smd_prep_daily` (14 kept). Nudge `daily` at 19:00 IST for every signed-in student (`prep-nudges.js`
+  `arenaTimes(..., who)`), route `{ daily: 1 }` -> `PREP.open({ daily: 1 })`. Flag `smd_prep_daily` "0" = old consent flow.
+- **Usage counters (Bet 1):** `prep-metrics.js` (flag `smd_prep_metrics` default ON) sends the day's counts (answers,
+  right, plan done/total, Daily taken, streak, points, goal, surface opens from a fixed list) at most every 10 min and
+  on close/background; `/api/prep/metrics` (env `PREP_METRICS_ON = "1"` in wrangler.toml; 404 makes the phone stop for
+  the day), `functions/_prep-metrics.js` keeps the larger count per field (max-merge), tables on first use and in
+  migration 0013. Owner summary `GET /api/prep/metrics/summary?days=30` (ownerOK): days, D1/D7/D30 return, plan and
+  goal completion, Daily takers, surface reach over 7 days, 7+ streak share. Account deletion removes the rows.
+- **Points, goal, league (Bet 3):** `prep-goal.js` + `prep-goal.css` (flag `smd_prep_goal` default ON). Points in the
+  store `gp.<day>` (synced map): answer 1, right +1, card 1, lesson 10 (first finish), Daily 10, boss 20. Goal `gx`
+  (synced scalar): 20 / 50 / 100 / 200, first default from `pl.min`. Goal card `#pnGoal`: drawn ring, points to go,
+  goal-day streak, week total, Continue (`solvenext`), league line. Goal hit: `SMD_CELEBRATE.show` once a day. League
+  server `functions/_prep-league.js` + `/api/prep/league` (env `PREP_LEAGUE_ON = "0"` turns off; tables on first use,
+  migration 0014): IST weeks, groups of 30 per tier, top 7 up (with points) and bottom 5 down in groups of 10+, ten
+  tiers Intern..Legend, "Student 4f2a" until Show my name, Leave deletes rows (a bare left marker stays so a GET does
+  not re-place them). League screen: tier emblem, ladder, rank hero, zones, my row; a promotion is celebrated once.
+  The old "Season" card is off the lean Play strip (the league replaces it); Arena XP and lesson XP still exist.
+- **Lean home (Bet 5):** `prep.js leanOn()` (flag `smd_prep_lean` default ON, `?lean=0`): the Daily first, the goal card right under the Question of the day (owner 2026-12-13, prep266; goal card glow cut to 10%);
+  Practise shows My mistakes, Weak areas, Cards due, Custom and More practice (`more-p`, the rest in `.pn-xt`, still in
+  the DOM); Play (`PREP_PLAY.homeHtml(h, lean)`) shows Daily case, Boss, 1v1 battle, More games (`v-all`).
+- **Tests:** `test/prep-daily.test.mjs`, `prep-metrics.test.mjs`, `prep-league.test.mjs`, `prep-goal.test.mjs`, new
+  cases in `prep-arena-server.test.mjs`, `prep-nudges.test.mjs`, `account-purge-prep.test.mjs`; UI
+  `test/run-prep-daily-ui.mjs`, `test/run-prep-goal-ui.mjs`. `run-prep-arena-ui`, `run-prep-plan-ui`,
+  `run-prep-play-ui`, `run-prep-home-live-ui` fail the same checks as main before this work (compared in a worktree).
+- **Not seen on a phone yet.** Needs build-www, cap sync and a native build or OTA.
 
 ## Option shuffle (2026-12-12, `prep-shuffle.js`, loader `prep263`, brief p1shuffle phase 1)
 Owner-approved audit P1 fix: the bank keys option A in about 44% of items as stored, so position alone leaked the key.

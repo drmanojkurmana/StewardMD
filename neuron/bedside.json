@@ -1,0 +1,438 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "groups": [
+  {
+   "id": "scores",
+   "title": {
+    "en": "Bedside scores",
+    "hi": "बेडसाइड स्कोर"
+   },
+   "items": [
+    {
+     "id": "calc-nihss",
+     "title": {
+      "en": "NIHSS",
+      "hi": "NIHSS"
+     },
+     "line": {
+      "en": "Stroke severity out of 42.",
+      "hi": "42 में से स्ट्रोक की गंभीरता।"
+     },
+     "kind": "calc",
+     "ref": "nihss",
+     "steps": []
+    },
+    {
+     "id": "calc-gcs",
+     "title": {
+      "en": "GCS",
+      "hi": "GCS"
+     },
+     "line": {
+      "en": "Eye, verbal and motor response.",
+      "hi": "Eye, verbal और motor प्रतिक्रिया।"
+     },
+     "kind": "calc",
+     "ref": "gcs",
+     "steps": []
+    },
+    {
+     "id": "calc-ich",
+     "title": {
+      "en": "ICH score",
+      "hi": "ICH स्कोर"
+     },
+     "line": {
+      "en": "30-day risk in brain bleed.",
+      "hi": "ब्रेन ब्लीड में 30 दिन का जोखिम।"
+     },
+     "kind": "calc",
+     "ref": "ich",
+     "steps": []
+    },
+    {
+     "id": "calc-hunt-hess",
+     "title": {
+      "en": "Hunt and Hess",
+      "hi": "Hunt और Hess"
+     },
+     "line": {
+      "en": "Clinical grade in subarachnoid bleed.",
+      "hi": "Subarachnoid bleed का क्लिनिकल ग्रेड।"
+     },
+     "kind": "calc",
+     "ref": "hunt_hess",
+     "steps": []
+    },
+    {
+     "id": "calc-abcd2",
+     "title": {
+      "en": "ABCD2",
+      "hi": "ABCD2"
+     },
+     "line": {
+      "en": "Early stroke risk after TIA.",
+      "hi": "TIA के बाद शुरुआती स्ट्रोक जोखिम।"
+     },
+     "kind": "calc",
+     "ref": "abcd2",
+     "steps": []
+    },
+    {
+     "id": "calc-mrs",
+     "title": {
+      "en": "mRS",
+      "hi": "mRS"
+     },
+     "line": {
+      "en": "Pre-stroke and follow-up disability.",
+      "hi": "स्ट्रोक से पहले और बाद की अक्षमता।"
+     },
+     "kind": "calc",
+     "ref": "mrs",
+     "steps": []
+    },
+    {
+     "id": "calc-aspects",
+     "title": {
+      "en": "ASPECTS",
+      "hi": "ASPECTS"
+     },
+     "line": {
+      "en": "Early CT score in MCA stroke.",
+      "hi": "MCA स्ट्रोक में शुरुआती CT स्कोर।"
+     },
+     "kind": "calc",
+     "ref": "aspects_stroke",
+     "steps": []
+    }
+   ]
+  },
+  {
+   "id": "protocols",
+   "title": {
+    "en": "Emergency protocols",
+    "hi": "आपात प्रोटोकॉल"
+   },
+   "items": [
+    {
+     "id": "proto-stroke",
+     "title": {
+      "en": "Acute ischaemic stroke",
+      "hi": "Acute ischaemic stroke"
+     },
+     "line": {
+      "en": "Clot drug and thrombectomy pathway.",
+      "hi": "थक्का घुलाने की दवा और thrombectomy पथ।"
+     },
+     "kind": "protocol",
+     "ref": "acute-ischaemic-stroke",
+     "steps": []
+    },
+    {
+     "id": "proto-ich",
+     "title": {
+      "en": "Intracerebral haemorrhage",
+      "hi": "ब्रेन ब्लीड (ICH)"
+     },
+     "line": {
+      "en": "BP targets and reversal pathway.",
+      "hi": "BP लक्ष्य और reversal पथ।"
+     },
+     "kind": "protocol",
+     "ref": "intracerebral-haemorrhage",
+     "steps": []
+    },
+    {
+     "id": "proto-status",
+     "title": {
+      "en": "Status epilepticus",
+      "hi": "Status epilepticus"
+     },
+     "line": {
+      "en": "Timed seizure escalation steps.",
+      "hi": "समयबद्ध दौरे का इलाज।"
+     },
+     "kind": "protocol",
+     "ref": "status-epilepticus",
+     "steps": []
+    },
+    {
+     "id": "proto-meningitis",
+     "title": {
+      "en": "Bacterial meningitis",
+      "hi": "Bacterial meningitis"
+     },
+     "line": {
+      "en": "First-hour cultures, steroids and antibiotics.",
+      "hi": "पहला घंटा: culture, steroid और antibiotics।"
+     },
+     "kind": "protocol",
+     "ref": "acute-bacterial-meningitis",
+     "steps": []
+    },
+    {
+     "id": "proto-gbs",
+     "title": {
+      "en": "Guillain-Barré syndrome",
+      "hi": "Guillain-Barré syndrome"
+     },
+     "line": {
+      "en": "Breathing checks and immunotherapy.",
+      "hi": "साँस की जाँच और immunotherapy।"
+     },
+     "kind": "protocol",
+     "ref": "guillain-barre-syndrome",
+     "steps": []
+    },
+    {
+     "id": "proto-mg",
+     "title": {
+      "en": "Myasthenia gravis",
+      "hi": "Myasthenia gravis"
+     },
+     "line": {
+      "en": "Stable disease and crisis cues.",
+      "hi": "स्थिर बीमारी और crisis के संकेत।"
+     },
+     "kind": "protocol",
+     "ref": "myasthenia-gravis",
+     "steps": []
+    },
+    {
+     "id": "proto-mg-crisis",
+     "title": {
+      "en": "Myasthenic crisis",
+      "hi": "Myasthenic crisis"
+     },
+     "line": {
+      "en": "Airway, ICU monitoring and rescue.",
+      "hi": "Airway, ICU निगरानी और rescue।"
+     },
+     "kind": "protocol",
+     "ref": "myasthenic-crisis",
+     "steps": []
+    },
+    {
+     "id": "proto-sah",
+     "title": {
+      "en": "Subarachnoid haemorrhage",
+      "hi": "Subarachnoid haemorrhage"
+     },
+     "line": {
+      "en": "Thunderclap CT, LP and securing.",
+      "hi": "Thunderclap में CT, LP और सुरक्षा।"
+     },
+     "kind": "protocol",
+     "ref": "subarachnoid-haemorrhage",
+     "steps": []
+    }
+   ]
+  },
+  {
+   "id": "checks",
+   "title": {
+    "en": "Quick bedside checks",
+    "hi": "तेज़ बेडसाइड जाँच"
+   },
+   "items": [
+    {
+     "id": "check-coma",
+     "title": {
+      "en": "Coma look",
+      "hi": "बेहोशी (coma) की जाँच"
+     },
+     "line": {
+      "en": "Six rapid checks in an unresponsive patient.",
+      "hi": "बेहोश मरीज़ में छह तेज़ जाँचें।"
+     },
+     "kind": "check",
+     "ref": "",
+     "steps": [
+      {
+       "en": "Check airway, breathing, circulation, oxygen and protect the neck if trauma is possible.",
+       "hi": "Airway, breathing, circulation व oxygen देखें और चोट का शक हो तो गर्दन स्थिर रखें।"
+      },
+      {
+       "en": "Do a finger-stick blood glucose immediately.",
+       "hi": "तुरंत उँगली से blood glucose जाँचें।"
+      },
+      {
+       "en": "Record GCS separately as Eye, Verbal and Motor alongside the total.",
+       "hi": "कुल अंक के साथ GCS में Eye, Verbal और Motor अलग लिखें।"
+      },
+      {
+       "en": "Compare pupil size, symmetry and light reflex on both sides.",
+       "hi": "दोनों पुतलियों का आकार, सममिति और रोशनी पर प्रतिक्रिया देखें।"
+      },
+      {
+       "en": "Check spontaneous posture, gaze preference and motor symmetry to stimulus.",
+       "hi": "शरीर की मुद्रा, आँखों का झुकाव और दर्द पर दोनों ओर की प्रतिक्रिया मिलाएँ।"
+      },
+      {
+       "en": "Look for subtle eye twitching, neck stiffness, fever, rash or drug clues.",
+       "hi": "आँखों की हल्की फड़कन, गर्दन की अकड़न, बुखार, rash या दवा के संकेत देखें।"
+      }
+     ]
+    },
+    {
+     "id": "check-cord-level",
+     "title": {
+      "en": "Cord level",
+      "hi": "Cord का स्तर"
+     },
+     "line": {
+      "en": "Find the sensory and motor level safely.",
+      "hi": "सुरक्षित तरीके से संवेदना और motor स्तर खोजें।"
+     },
+     "kind": "check",
+     "ref": "",
+     "steps": [
+      {
+       "en": "Keep the spine neutral if trauma, tumour or instability is possible.",
+       "hi": "चोट, ट्यूमर या अस्थिरता की आशंका हो तो रीढ़ सीधी रखें।"
+      },
+      {
+       "en": "Test pinprick from numb lower areas upwards to mark the trunk sensory level on both sides.",
+       "hi": "सुई की चुभन से जाँचें: सुन्न निचले हिस्से से ऊपर जाते हुए दोनों ओर धड़ का sensory level चिह्नित करें।"
+      },
+      {
+       "en": "Check landmark clues: C5 shoulder, T4 nipple line, T10 umbilicus, L1 groin.",
+       "hi": "मुख्य निशान मिलाएँ: C5 कंधा, T4 निप्पल रेखा, T10 नाभि, L1 जाँघ का ऊपरी जोड़।"
+      },
+      {
+       "en": "Test key limb power, tone, knee and ankle jerks and plantar responses.",
+       "hi": "हाथ-पैर की ताकत, अकड़न, घुटने व टखने के jerk और plantar प्रतिक्रिया जाँचें।"
+      },
+      {
+       "en": "Check vibration and joint position at the toes to see if posterior columns are spared.",
+       "hi": "पिछले columns बचे हैं या नहीं, इसके लिए पैरों की उँगलियों पर कंपन और स्थिति-बोध देखें।"
+      },
+      {
+       "en": "Ask about urine and saddle feeling, and scan the bladder for retention. New level, weak legs or retention: urgent whole-spine MRI and senior review.",
+       "hi": "पेशाब व saddle संवेदना के बारे में पूछें और रुकाव के लिए मूत्राशय scan करें। नया level, कमज़ोर पैर या पेशाब रुकना: तुरंत पूरी रीढ़ का MRI और सीनियर की राय।"
+      }
+     ]
+    },
+    {
+     "id": "check-nihss-order",
+     "title": {
+      "en": "NIHSS order",
+      "hi": "NIHSS का क्रम"
+     },
+     "line": {
+      "en": "Score what you see, in order, without coaching.",
+      "hi": "सिखाए बिना, क्रम से जो दिखता है वही स्कोर करें।"
+     },
+     "kind": "check",
+     "ref": "",
+     "steps": [
+      {
+       "en": "1a to 1c: alertness, month and age questions, then open eyes and grip commands.",
+       "hi": "1a से 1c: होश, महीना व उम्र के सवाल, फिर आँख खोलने व मुट्ठी बंद करने का आदेश।"
+      },
+      {
+       "en": "2 to 4: horizontal gaze, visual fields and facial palsy.",
+       "hi": "2 से 4: दाएँ-बाएँ नज़र, दृष्टि क्षेत्र और चेहरे की कमज़ोरी।"
+      },
+      {
+       "en": "5a and 5b: arm drift for 10 seconds, left then right.",
+       "hi": "5a और 5b: 10 सेकंड हाथ उठाए रखना, पहले बायाँ फिर दायाँ।"
+      },
+      {
+       "en": "6a and 6b: leg drift for 5 seconds, left then right.",
+       "hi": "6a और 6b: 5 सेकंड पैर उठाए रखना, पहले बायाँ फिर दायाँ।"
+      },
+      {
+       "en": "7 and 8: limb ataxia (finger-nose, heel-shin) and sensory loss to pinprick.",
+       "hi": "7 और 8: हाथ-पैर का तालमेल (ataxia) और सुई चुभाने की संवेदना।"
+      },
+      {
+       "en": "9 to 11: language, dysarthria and extinction or neglect.",
+       "hi": "9 से 11: भाषा, उच्चारण (dysarthria) और एक ओर की अनदेखी (neglect)।"
+      }
+     ]
+    },
+    {
+     "id": "check-raised-icp",
+     "title": {
+      "en": "Raised pressure signs",
+      "hi": "बढ़े दिमागी दबाव के संकेत"
+     },
+     "line": {
+      "en": "Spot pressure and herniation early.",
+      "hi": "बढ़ा दबाव और herniation जल्दी पकड़ें।"
+     },
+     "kind": "check",
+     "ref": "",
+     "steps": [
+      {
+       "en": "Ask for headache worse on lying flat, waking from sleep, coughing or straining.",
+       "hi": "लेटने, नींद से जागने, खाँसने या ज़ोर लगाने पर बढ़ने वाला सिरदर्द पूछें।"
+      },
+      {
+       "en": "Look for repeated vomiting, falling GCS or new restlessness.",
+       "hi": "बार-बार उल्टी, गिरता GCS या नई बेचैनी देखें।"
+      },
+      {
+       "en": "Check the fundi for blurred disc margins (papilloedema) and ask about brief grey-outs of vision.",
+       "hi": "Fundus में papilloedema देखें और दृष्टि कुछ पल धुँधली होने के बारे में पूछें।"
+      },
+      {
+       "en": "Check for sixth nerve palsy (eye fails to turn out) or a new unequal, fixed pupil.",
+       "hi": "Sixth nerve palsy (आँख बाहर न घूमना) या नई असमान, रोशनी पर न सिकुड़ने वाली पुतली देखें।"
+      },
+      {
+       "en": "Watch vitals for Cushing response: rising BP, slow pulse and irregular breathing.",
+       "hi": "Cushing संकेत देखें: बढ़ता BP, धीमी नाड़ी और अनियमित साँस।"
+      },
+      {
+       "en": "If herniation is suspected, hold lumbar puncture and escalate urgently for CT and critical care.",
+       "hi": "Herniation का शक हो तो lumbar puncture रोकें और तुरंत CT व critical care बुलाएँ।"
+      }
+     ]
+    },
+    {
+     "id": "check-gbs-breathing",
+     "title": {
+      "en": "Breathing check in GBS",
+      "hi": "GBS में साँस की जाँच"
+     },
+     "line": {
+      "en": "Do not wait for low SpO2 to call ICU.",
+      "hi": "ICU बुलाने के लिए कम SpO2 का इंतज़ार न करें।"
+     },
+     "kind": "check",
+     "ref": "",
+     "steps": [
+      {
+       "en": "SpO2 and blood gases change late. Watch breathing rate, shallow effort and brow sweating.",
+       "hi": "SpO2 और blood gas में बदलाव देर से आता है। साँस की रफ़्तार, हल्की कोशिश और माथे पर पसीना देखें।"
+      },
+      {
+       "en": "Ask for a single-breath count aloud after a full breath. A falling count warns of weakness.",
+       "hi": "गहरी साँस लेकर एक साँस में ज़ोर से गिनती गिनवाएँ। घटती गिनती कमज़ोरी बताती है।"
+      },
+      {
+       "en": "Check weak cough, wet voice, choking on sips and inability to lift the head off the pillow.",
+       "hi": "कमज़ोर खाँसी, गीली आवाज़, पानी में खाँसी और तकिए से सिर न उठा पाना देखें।"
+      },
+      {
+       "en": "Watch for paradoxical abdominal movement (belly pulls in while breathing in).",
+       "hi": "उल्टी पेट की गति देखें (साँस अंदर लेते समय पेट अंदर खिंचना)।"
+      },
+      {
+       "en": "Apply the 20/30/40 rule with serial checks: vital capacity below 20 mL/kg, inspiratory pressure weaker than 30 cmH2O, or expiratory pressure below 40 cmH2O.",
+       "hi": "लगातार जाँच में 20/30/40 नियम देखें: vital capacity 20 mL/kg से कम, inspiratory pressure 30 cmH2O से कम या expiratory pressure 40 cmH2O से कम।"
+      },
+      {
+       "en": "Also track pulse and BP swings for autonomic instability.",
+       "hi": "Autonomic अस्थिरता के लिए नाड़ी और BP के अचानक उतार-चढ़ाव पर भी नज़र रखें।"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

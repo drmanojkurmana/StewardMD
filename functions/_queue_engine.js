@@ -12,7 +12,8 @@ import { brandingFor } from "./_clinic_branding.js";
 import { writeOrgAudit, appendOrgAudit } from "./_q_audit_chain.js";
 import { encPHI, decPHI, mintTicketToken, verifyTicketToken, ticketIdFromToken } from "./_queue.js";
 import { orderQueue, reorderSeq, isQueued, computeEtas, canTransition, isTerminal, updateStats, meanFor, mergeConfig, aggregate, recallRefusal, NO_SHOW_RECALL_MS, DEFAULT_CONSULT_MIN, priorityRule } from "./_queue_eta.js";
-import { runQueueNotifications, notifyTicket } from "./_queue_notify.js";
+import { runQueueNotifications, notifyTicket, resendEvent, resendConfigured } from "./_queue_notify.js";
+import { normalizePhone } from "./_region.js";
 import { isRole } from "./_queue_roles.js";
 import { resolveRoomDoctor, tokenScope, tokenConfig, formatToken, resolveTokenDepartment, department as M_department } from "./_opd_org.js";
 import { newRoomName, joinState } from "./_telehealth.js";
@@ -326,6 +327,58 @@ export async function revokeTicket(env, session, ticketId, actor) {
   await qAudit(env, { hospitalId: session.hospitalId, ticketId, actor, action: "revoke", meta: "erase" });
   return { ok: true };
 }
+/* Correct the mobile on a live ticket. The old number holds a signed live link, so tokenVer moves in
+ * the same guarded commit and nothing is ever sent to the old number. Audit holds only last 4 digits.
+ * No existing helper updates the patient master safely for a ticket (registerPatient mints a new
+ * record and a shared-number index can name another patient), so this changes the ticket only. */
+export async function updateTicketContact(env, session, ticketId, rawMobile, actor) {
+  const orgDoc = await fsGet(env, "q_orgs/" + sanitize(session.hospitalId)).catch(() => null);
+  const mobile = normalizePhone(rawMobile, orgDoc && orgDoc.fields && orgDoc.fields.region);
+  if (!mobile) throw Object.assign(new Error("invalid_mobile"), { status: 422, detail: "Enter a valid mobile number, as at registration." });
+  const d = await fsGet(env, "q_tickets/" + ticketId);
+  const t = d ? withId(ticketId, d.fields) : null;
+  if (!t || t.sessionId !== session.id) throw Object.assign(new Error("not_found"), { status: 404 });
+  if (isTerminal(t.status)) throw Object.assign(new Error("visit_finished"), { status: 409, detail: "This visit has finished, so its mobile number cannot be changed." });
+  const oldMobile = await decPHI(env, t.encMobile).catch(() => "");
+  if (oldMobile === mobile) { const back = await getTicket(env, ticketId); if (back) return back; }
+  const patch = { encMobile: await encPHI(env, mobile), tokenVer: (t.tokenVer || 1) + 1, updatedAt: now() };
+  const last4 = (x) => String(x || "").replace(/\D/g, "").slice(-4);
+  const ev = { ts: now(), hospitalId: session.hospitalId || "", ticketId, actor: String(actor || ""), action: "ticket_contact", meta: JSON.stringify({ oldLast4: last4(oldMobile), newLast4: last4(mobile) }) };
+  try { await appendOrgAudit(env, ev, [wUpdate(env, "q_tickets/" + ticketId, patch, { updateTime: d.updateTime })]); }
+  catch (e) { if (e && e.code === "precondition") throw Object.assign(new Error("ticket_changed"), { status: 409, detail: "This patient changed while you were saving. Reload and try again." }); throw e; }
+  await liveBump(env, session.hospitalId);
+  const back = await getTicket(env, ticketId);
+  const readMobile = back ? await decPHI(env, back.encMobile).catch(() => "") : "";
+  if (!back || readMobile !== mobile || back.tokenVer !== patch.tokenVer) throw Object.assign(new Error("not_saved"), { status: 502, detail: "The new number did not read back as saved. Check before relying on it." });
+  return back;
+}
+
+/* Resend the message fitting the ticket now, through notifyTicket (WhatsApp first, SMS fallback,
+ * meter and masked audit unchanged). The slot is claimed first with a guarded write: 1 per 60
+ * seconds, 3 per visit, so two desks cannot both send. A provider attempt counts as a slot. */
+export async function resendTicketMessage(env, session, ticketId, actor) {
+  const d = await fsGet(env, "q_tickets/" + ticketId);
+  const t = d ? withId(ticketId, d.fields) : null;
+  if (!t || t.sessionId !== session.id) throw Object.assign(new Error("not_found"), { status: 404 });
+  const event = resendEvent(t);
+  if (!event) throw Object.assign(new Error("no_resend_message"), { status: 409, detail: "There is no queue message to send again for this patient's current state." });
+  const count = Number(t.n_resendCount) || 0, last = Number(t.n_resendAt) || 0, at = now();
+  if (count >= 3) return { state: "limit_reached", reason: "resend_limit", event, resendCount: count, retryAfterSeconds: 0 };
+  if (last && at - last < 60000) return { state: "limit_reached", reason: "resend_limit", event, resendCount: count, retryAfterSeconds: Math.ceil((60000 - (at - last)) / 1000) };
+  const mobile = await decPHI(env, t.encMobile).catch(() => "");
+  if (!mobile) return { state: "failed", reason: "no_phone", event, resendCount: count };
+  if (!resendConfigured(env, session, t, event)) return { state: "not_configured", reason: "not_configured", event, resendCount: count };
+  const patch = { n_resendCount: count + 1, n_resendAt: at, updatedAt: at };
+  try { await fsCommit(env, [wUpdate(env, "q_tickets/" + ticketId, patch, { updateTime: d.updateTime })]); }
+  catch (e) { if (e && e.code === "precondition") return { state: "limit_reached", reason: "resend_limit", event, resendCount: count, retryAfterSeconds: 60 }; throw e; }
+  const updated = Object.assign({}, t, patch);
+  const res = await notifyTicket(env, session, updated, event, { force: true, ahead: Math.max(0, (t.position || 1) - 1) });
+  const back = await getTicket(env, ticketId).catch(() => updated);
+  if (res && res.ok) return { state: "sent", event, channel: res.channel || "", resendCount: count + 1, ticket: back || updated };
+  if (res && res.skipped && res.reason === "not_configured") return { state: "not_configured", reason: "not_configured", event, resendCount: count + 1, ticket: back || updated };
+  return { state: "failed", reason: (res && res.reason) || "send_failed", event, channel: (res && res.channel) || "", resendCount: count + 1, ticket: back || updated };
+}
+
 /* Plan item 12: every priority change carries a reason from the rule list, the reason sets the level, and
  * the change and its hash-chained audit row (who, when, from, to, why) are ONE commit guarded on the
  * ticket being unchanged since it was read. `opts` = { reason, note }. */
