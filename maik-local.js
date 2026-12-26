@@ -2928,13 +2928,15 @@
       q = String(q).replace(/\b(?:planning|plans?|trying|wants?|wishes|hoping|desires?)(?: for| a| to (?:get|be|become|conceive))? (?:pregnan\w*|a baby)\b|\bpre-?conception\w*/gi, " ");
       var all = q + " . " + before, own = String(d.title) + " " + String(d.population || ""), kid = kidneyBad(all) && !/kidney|renal|nephr|dialysis/i.test(own);
       var now = drugNames(shown).filter(function (n, i, a) { return a.findIndex(function (m) { return m.g === n.g; }) === i; }).slice(0, 24);
+      // Electrolytes and fluids named on a page are not prescriptions: at K 7.2 the note read "potassium chloride: initiate therapy at the low end", and IV calcium was held to 200 mg (blind review, 2026-12-26).
+      now = now.filter(function (n) { return !/^(?:potassium|calcium|sodium|electrolyte\w*|phosphate|glucose|dextrose|oxygen|water|insulin|iron|zinc)\b/i.test(n.g); });
       var lung = /\b(?:asthma\w*|bronchospasm)\b/i.test(all.replace(RULED_OUT, " ")) && !/asthma/i.test(own);
       // The patient's own medicines, from the question: "on warfarin, first severe headache" was offered ketorolac.
       var takes = drugNames(all.replace(/\b[a-z]+(?: acid)?[- ]resistan\w*/gi, " ").replace(/\b(?:despite|after|failed|not (?:responding|settling)|given|gave|received|post)\b[^.,;?]*/gi, " ")).filter(function (n) { return !now.some(function (m) { return m.g === n.g; }); }).slice(0, 6);
       var thin = /\b(?:warfarin|apixaban|dabigatran|rivaroxaban|edoxaban|acenocoumarol|heparin|enoxaparin|noacs?|doacs?|anticoagula\w*|dapt|clopidogrel|ticagrelor)\b/i.test(all), ulcer = /\b(?:peptic|gastric|duodenal)? ?ulcer (?:history|disease)\b|\b(?:peptic|gastric|duodenal) ulcer\b|\b(?:gi|upper gi) bleed\w*\b|\bmala?ena\b|\bhistory of ulcer|\bold ulcer\b/i.test(all.replace(RULED_OUT, " ")), ownKid = kidneyBad(all);
       var NSAID = /^(?:ibuprofen|diclofenac|naproxen|ketorolac|indomet(?:h)?acin|etoricoxib|celecoxib|aceclofenac|piroxicam|meloxicam|mefenamic acid|dexketoprofen|ketoprofen|nimesulide)\b/i;
       return Promise.all([kid ? doseFinder() : null, loadCautions(), takes.length && now.length ? loadInteractions() : null]).then(function (x) {
-        var IX = window.INTERACTIONS, out = [], bad = [], marks = []; now = alsoNamed(shown, now, x[1]);
+        var IX = window.INTERACTIONS, out = [], bad = [], marks = []; now = alsoNamed(shown, now, x[1]).filter(function (n) { return !/^(?:potassium|calcium|sodium|electrolyte\w*|phosphate|glucose|dextrose|oxygen|water|insulin|iron|zinc)\b/i.test(n.g); });
         if (/\bcarboprost\b/i.test(shown) && !now.some(function (n) { return /^carboprost/i.test(n.g); })) now.push({ g: "carboprost", n: "carboprost" });
         DRUG_GROUPS.forEach(function (g) { if (g[0].test(shown) && !now.some(function (n) { return n.g === g[1]; })) now.push({ g: g[1], n: g[2], group: 1 }); });
         var flag = function (list, why, hard) { list.forEach(function (w) {

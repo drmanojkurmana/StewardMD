@@ -83,6 +83,9 @@ test("the drugs a page shows are checked for this patient", async () => {
     assert.deepEqual(await bad("24F PCOS, planning pregnancy next year", "statin therapy", { title: "Polycystic ovary syndrome" }), []); assert.ok((await bad("24F PCOS, pregnant 8 weeks", "statin therapy", { title: "Polycystic ovary syndrome" })).length);
     assert.deepEqual(await bad("58F on warfarin, severe headache", "an NSAID, then metoclopramide", { title: "Acute migraine attack (adult)" }), ["ibuprofen"]);
     assert.deepEqual(await bad("58M gout flare, CKD stage 3", "an NSAID", { title: "Gout" }), ["ibuprofen"]); assert.deepEqual(await bad("58M gout flare", "an NSAID", { title: "Gout" }), []);
+    globalThis.SMD_DRUGLINK = { drugsIn: () => [{ generic: "potassium chloride", name: "Potassium Chloride" }, { generic: "calcium chloride", name: "Calcium Chloride" }, { generic: "electrolytes", name: "Electrolytes" }] };
+    assert.equal(await L.pageDrugs("66M dialysis, K 7.2, wide QRS", "", "Give IV calcium. Stop potassium. Check electrolytes.", { title: "Hyperkalaemia" }), null);
+    globalThis.SMD_DRUGLINK = { drugsIn: (t) => known.filter((g) => new RegExp(g, "i").test(t)).map((g) => ({ generic: g, name: g })) };
     assert.deepEqual(await bad("73F asthma, eye pain", "topical timolol 0.5%", { title: "Acute angle-closure crisis" }), ["timolol"]);
   } finally { globalThis.fetch = f0; globalThis.SMD_DRUGLINK = l0; }
 });
