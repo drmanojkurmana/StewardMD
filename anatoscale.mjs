@@ -6,7 +6,7 @@
 import * as THREE from "./vendor/three/three.module.min.js";
 import { OrbitControls } from "./vendor/three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "./vendor/three/addons/environments/RoomEnvironment.js";
-import { tissueMaterial } from "./organ-tissue.mjs";
+import { tissueMaterial, bothSides } from "./organ-tissue.mjs";
 
 const CREDIT_ANATOMY = "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan";
 const CREDIT_ORGANS = "Organ models adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0";
@@ -987,6 +987,7 @@ function createRuntime() {
   let resizeObs = null;
   let rafId = 0;
   let needsRender = true;
+  let lastDraw = 0;
   let seeLate = false; // the labels wait for the view to rest
   let glide = null;
   let activeMeshes = [];
@@ -1392,7 +1393,11 @@ function createRuntime() {
     // a part that stands alone (isolated, chosen, pulled apart) does not carry the shade of its neighbours
     for (const m of activeMeshes) {
       const ud = m.userData || {}, alone = ud.stdMat && ud.stdMat.userData.alone;
-      if (alone) alone(state.isolatedKey || (state.selected && state.selected.type === "part" && isSelectedPart(ud, state.selected)) ? 1 : Math.min(1, amt * 4));
+      if (!alone) continue;
+      const chosen = state.selected && state.selected.type === "part";
+      alone(state.isolatedKey || (chosen && isSelectedPart(ud, state.selected)) ? 1 : Math.min(1, amt * 4));
+      bothSides(ud.stdMat, amt > 0.001 || chosen || !!state.isolatedKey);
+      m.visible = ud.shown !== false && !(amt <= 0.001 && !chosen && !state.isolatedKey && isBuried(ud));
     }
 
     for (const m of activeMeshes) {
@@ -1474,6 +1479,7 @@ function createRuntime() {
       mat.needsUpdate = true;
     }
     seeDirty = true;
+    for (const m of activeMeshes) m.userData.shown = m.visible; // before what lies buried is left out
     applyExplode();
     needsRender = true;
   }
@@ -1536,6 +1542,7 @@ function createRuntime() {
       mat.needsUpdate = true;
     }
     seeDirty = true;
+    for (const m of activeMeshes) m.userData.shown = m.visible; // before what lies buried is left out
     applyExplode();
     needsRender = true;
   }
@@ -1671,6 +1678,13 @@ function createRuntime() {
     }
     rebuildExplodeCenter();
     rebuildLabelAnchors();
+  }
+
+  // Parts nobody can see while the organ is closed and whole: they are not drawn until something opens it. (The see-through skull does not bury the brain.)
+  const BURIED = { heart: /^(tricuspid|mitral|aorticValve|pulmonary|papillary)$/, whole: /^(brain|brainstem|cerebellum)$/ };
+  function isBuried(ud) {
+    if (state.mode === "organ") return state.organId === "heart" && state.laterality === "all" && BURIED.heart.test(ud.key);
+    return state.mode === "whole" && state.layers.skeleton && BURIED.whole.test(ud.key);
   }
 
   function rebuildExplodeCenter() {
@@ -3843,6 +3857,7 @@ function createRuntime() {
       needsRender = true;
     }
 
+    const asked = needsRender; // by a hand, a glide or a change; what follows is only the beat and the breath
     const animate = state.playing && !reducedMotion();
     if (animate) {
       simTime += dt;
@@ -3955,7 +3970,10 @@ function createRuntime() {
     makeRoom(now);
     controls.update();
     if (seeLate && now - seeAt > 420) needsRender = true;
+    // Left to itself the model moves at 30 frames a second: enough for a beat, half the work and warmth for a phone. A finger gets every frame.
+    if (needsRender && !asked && !glide && !state.umActive && now - lastDraw < 30) needsRender = false;
     if (needsRender) {
+      lastDraw = now;
       seeLate = false;
       renderer.render(scene, camera);
       updateLabels();

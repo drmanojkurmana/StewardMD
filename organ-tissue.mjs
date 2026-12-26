@@ -7,4 +7,7 @@ import { dress, recipe, material } from './tissue-core.mjs';
 export { recipe };
 let tile = null;
 const plainTile = () => { const t = detailTile(); t.anisotropy = 1; return t; }; // seen square on nearly everywhere: sharper sampling cost much and showed nothing
-export function tissueMaterial(key, opts = {}) { return dress(THREE, new THREE.MeshPhysicalMaterial({ color: 0xffffff, side: THREE.DoubleSide, ...material(key), ...(opts.far ? { clearcoat: 0 } : {}) }), key, tile || (tile = plainTile()), opts); }
+/* Seen from outside a closed part needs its front only. Pulled apart, alone or see-through, the inside of a piece shows too. */
+export function bothSides(m, on) { const s = on || THIN.test(m.userData.key || '') ? THREE.DoubleSide : THREE.FrontSide; if (m.side !== s) { m.side = s; m.needsUpdate = true; } }
+const THIN = /^(tricuspid|mitral|pulmonary|aorticValve|muscles|artbranch|veinbranch)$/;
+export function tissueMaterial(key, opts = {}) { const m = dress(THREE, new THREE.MeshPhysicalMaterial({ color: 0xffffff, side: THREE.FrontSide, ...material(key), ...(opts.far ? { clearcoat: 0 } : {}) }), key, tile || (tile = plainTile()), opts); m.userData.key = key; bothSides(m, false); return m; }

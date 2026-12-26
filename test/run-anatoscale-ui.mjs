@@ -466,6 +466,14 @@ try {
   await ev(`document.querySelector('[data-sheet-act="clearSel"]').click(); window.ANATOSCALE.openOrgan('heart'); return 1;`);
   await until(`var s = window.ANATOSCALE._state; return s.organId === 'heart' && !s.loadingMsg && s.meshCount > 0;`, 40000);
   await sleep(600);
+  const closed = await ev(`return window.ANATOSCALE._state.shownKeys;`);
+  await ev(`var ex = document.getElementById('asExplodeInput'); ex.value = '40'; ex.dispatchEvent(new Event('input', { bubbles: true })); return 1;`);
+  await sleep(300);
+  const apart = await ev(`return window.ANATOSCALE._state.shownKeys;`);
+  await ev(`var ex = document.getElementById('asExplodeInput'); ex.value = '0'; ex.dispatchEvent(new Event('input', { bubbles: true })); return 1;`);
+  await sleep(300);
+  const again = await ev(`return window.ANATOSCALE._state.shownKeys;`);
+  ok(!closed.includes("mitral") && apart.includes("mitral") && apart.includes("papillary") && !again.includes("mitral"), "Valves are drawn only when the heart is opened");
   const drift = await ev(`return window.ANATOSCALE._state.swellShift.map(Math.abs);`);
   ok(drift[0] < 0.01 && drift[1] < 0.01, "A beat swells the heart about its own middle, it does not lift it");
 
