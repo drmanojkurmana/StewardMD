@@ -146,7 +146,7 @@
     sess.seq += 1;
     var ev = {
       id: "ev-" + sess.seq,
-      elapsed: Math.max(0, Math.floor(elapsed || 0)),
+      elapsed: eventTime(kind, elapsed),
       kind: kind, label: label || defaultLabel(kind), edited: false, source: "phone"
     };
     sess.events.push(ev);
@@ -810,7 +810,7 @@
     sess.seq = snap.seq || sess.events.length;
     sess.undo = [];
     var elapsed = Math.max(0, Math.floor(snap.elapsedAtSave || 0));
-    if (snap.running !== false && !snap.paused) {
+    if (snap.running !== false) {
       elapsed += Math.max(0, Math.floor((wallNow - snap.savedAtWallClock) / 1000));
     }
     return { ok: "resume", session: sess, elapsed: elapsed };
@@ -1204,8 +1204,9 @@
 
   function nowElapsed() {
     if (!sess) return 0;
+    /* The code clock keeps running while CPR is paused. It used to stop, so every pause logged from the phone
+     * read 0 s and the code read shorter than it was. */
     if (view !== "running" && view !== "ended") return elapsedOffset;
-    if (paused) return elapsedOffset;
     if (view === "ended") return elapsedOffset;
     return elapsedOffset + (Date.now() - runStartWall) / 1000 * speed;
   }
@@ -2368,12 +2369,12 @@
     stopTick();
     lastSnapSave = Date.now();
     tickTimer = setInterval(function () {
-      if (view !== "running" || paused) return;
+      if (view !== "running") return;
       if (Date.now() - lastSnapSave >= 5000) {
         lastSnapSave = Date.now();
         persist();
       }
-      fireCues(nowElapsed());
+      if (!paused) fireCues(nowElapsed());
       paintClock();
     }, 250);
   }
@@ -2473,16 +2474,14 @@
     if (paused) {
       clearAutoResume();
       paused = false;
-      runStartWall = Date.now();
       logEvent(sess, "resume", null, elapsed);
       persist();
       render();
       scheduleNativeCues();
     } else {
-      elapsedOffset = elapsed;
       paused = true;
       pauseWall = Date.now();
-      logEvent(sess, "pauseStart", null, elapsedOffset);
+      logEvent(sess, "pauseStart", null, elapsed);
       persist();
       render();
       clearNativeCues();
@@ -2579,7 +2578,7 @@
     if (act === "idle-training") { idleTraining = !idleTraining; prefSet({ training: idleTraining }); render(); return; }
     if (act === "start") { doStart(); return; }
     if (act === "resume-yes" && pendingResume) {
-      var r = restoreSnapshot(pendingResume, Date.now());
+      var r = restoreSnapshot(pendingResume, Date.now()), wasPaused = pendingResume.paused === true;
       pendingResume = null;
       if (r.ok === "resume") {
         sess = r.session;
@@ -2588,7 +2587,7 @@
         speed = sess.training ? TRAINING_SPEED : 1;
         elapsedOffset = r.elapsed;
         runStartWall = Date.now();
-        paused = false;
+        paused = wasPaused; // still paused until someone taps, so the open pause is not lost
         fired = {};
         exportState = null;
         rtab = "timer";

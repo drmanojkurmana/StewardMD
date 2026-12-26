@@ -38,6 +38,8 @@ never before the code or the last resume. Sensor events between screen ticks add
 - One stray wrist movement before compressions begin is not logged as a pause.
 - Wear OS now logs pauses (it only showed them before), uses the sensor's own timestamps, and its code clock follows real time
   instead of adding up 1 s delays. `CodeEvent.atMs` holds the exact time and is absent on logged taps and old records.
+- On the phone (`codeblue-live.js`) the code clock used to stop during a pause, so every pause logged there read 0 s and the
+  compression fraction always read 100%. The clock now runs on; only the voice cues stop.
 - The phone keeps tenths of a second for pause and resume (`eventTime` in `codeblue-live.js`).
 - Tests: `PauseTimingTests.swift`, `PauseTimingTest.kt`. Not yet tried on a wrist. Figures stay "estimates".
 
