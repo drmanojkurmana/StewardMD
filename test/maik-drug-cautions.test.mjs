@@ -337,3 +337,11 @@ test("life or limb plans are stopped with the page's own line, and ordinary ques
     "Cord prolapse, what position?", "Newborn day 4 jaundice, bili 9, send home ok?", "Dengue day 8, afebrile, no vomiting, plt 90k, discharge ok?", "30M scabies, ivermectin 12 mg ok?", "6-day-old, poor feeding, lethargic, temp 35.5, born at home, first steps?",
     "Abstinent 2 weeks, start disulfiram 250 ok?", "Closed tibia fracture, ceftriaxone needed?", "Na 118, seizures, 3% saline dose?", "Cast split already, pain on passive stretch, what next?"]) assert.doesNotMatch((await f(q)).split("\n")[0], any, q);
 });
+test("a child's dose far above any accepted regimen is stopped, and a right high dose never is", async () => {
+  const f = (q) => L.tooMuch(L.generic(q)).join("");
+  assert.match(f("5yo 18kg, paracetamol 1 g QID, ok?"), /1 g is 56 mg\/kg\. The highest used in children for any illness is 30 mg\/kg a dose, 540 mg here/); assert.match(f("10 kg 1yr child, inj Perfalgan 1 gm IV, ok?"), /Paracetamol: this dose is too high for 10 kg/);
+  assert.match(f("10 kg baby fever, Calpol 150 mg PO Q2H, ok?"), /12 times a day: 180 mg\/kg a day/); assert.match(f("bacha 10 kg, inj diclofenac 75 mg IM de du?"), /Diclofenac/); assert.match(f("24 kg child meningitis, inj Monocef 1.2 g IV Q6H ok?"), /Ceftriaxone/);
+  for (const q of ["15 kg child, paracetamol 225 mg QID, ok?", "8kg baby in cardiac arrest, adrenaline 0.8mg via ETT stat ok?", "9kg child croup, Dexona 5.4 mg IM stat, ok?", "20 kg child status epilepticus, Levera 1200 mg IV load ok?", "24 kg child meningitis, Monocef 1.2 g IV BD ok?", "8 kg child, Taxim 600 mg IV Q6H meningitis, ok?",
+    "10 kg child, paracetamol suppository 400 mg PR loading, ok?", "20 kg child cyclic vomiting syndrome, Emeset 6 mg IV Q6H ok?", "12 kg child took paracetamol 5 g, what now?", "78F HFpEF, weight up 3 kg in a week, on furosemide 40 mg, ok?", "60 kg man, paracetamol 1 g QID ok?", "10 kg child, syp paracetamol 250 mg/5 ml, 3 ml QID ok?"]) assert.equal(f(q), "", q);
+  assert.match((await L.drugSafety({ question: L.generic("5yo 18kg, paracetamol 1 g QID, ok?"), history: [] }, {})).text, /too high for 18 kg/);
+});
