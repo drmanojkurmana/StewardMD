@@ -65,6 +65,13 @@
    "symptoms symptom complaint complaints duration since morning evening improving worsening").split(" ")
     .forEach(function (w) { STOP[w] = 1; });
 
+  /* CLASSES, DISEASES AND TESTS ARE NOT ONE DRUG.
+   * drugs.js lists these beside the brands so that searching for them works. Here an exact hit is replaced
+   * without any other check, so "PCV 38%" became a vaccine, "pancreatic enzyme" became Daraxonrasib, "beta
+   * blocker" became Metoprolol and "typhoid" became a vaccine. Multi-word names are written joined, as norm() does. */
+  ("laxative lmwh heparin betablocker ccb acei arb arni saba ics insulin gip td tdap dualantigen hepb flu pcv " +
+   "typhoid varicella hpv zoster bcg btk ras kras pancreatic").split(" ").forEach(function (w) { STOP[w] = 1; });
+
   /* A FUZZY HIT NEEDS MEDICINE CONTEXT.
    * An exact hit in the app's own drug table stands on its own. A near-miss does not: it is a guess,
    * and the STOP list above can only cover words somebody thought of. So an inexact correction is
