@@ -1037,3 +1037,9 @@ test("a road accident with belly pain and a low BP is abdominal trauma, in Hindi
   for (const q of ["28yo RTA patient, pet mein severe pain, guarding aur BP 80/50 hai, abhi first steps kya lena hai?", "accident, abdomen distended, bp 70/40"]) assert.equal(f(q, false), "abdominal-trauma", q);
   for (const q of ["30F RTA, bicarb 12, belly pain, tender", "40M pet mein dard, guarding", "30M RTA, thigh swollen, BP 120/80"]) assert.notEqual(f(q, false), "abdominal-trauma", q);
 });
+test("newborn fever advice is for newborns: an age in months or years wins over the days of illness", async () => {
+  const say = async (q) => { const r = await top(q); return typeof r === "string" ? r : JSON.stringify(r || ""); };
+  for (const q of ["5mo infant 6 days fever strawberry tongue cracked lips rash in PHC, should I admit?", "9mo infant, 4 days high fever, platelet 62k, which test?", "infant 8 months 5 days fever, first steps?", "2 year old boy, fever 3 days, neonatal jaundice history, first steps?"]) assert.doesNotMatch(await say(q), /Under 1 month old/, q);
+  for (const q of ["10 day old baby with fever 38.5, feeding well, can I send home?", "newborn fever 38.6, feeding well", "infant 12 days, fever 38.4, first steps?", "3 week old boy fever 39"]) assert.match(await say(q), /Under 1 month old/, q);
+  assert.match(await say("6 week old baby fever 38.6, first steps?"), /under 3 months old/);
+});

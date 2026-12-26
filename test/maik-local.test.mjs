@@ -190,6 +190,15 @@ const { L } = load();
   ok("package retrieved cleared", pkg2.retrieved.length === 0);
   ok("package sources cleared", pkg2.sources.length === 0);
   ok("package treatment removed", pkg2.treatment === undefined);
+  // A brand is read as its generic on a copy; what the answer clears must still be cleared for the screen (2026-12-26).
+  const pkg3 = { question: "Dolo 650 dose?", grounding: [{ name: "A", knowledge: [{ text: "t" }] }],
+                 retrieved: [{ text: "u" }], treatment: { default: { line: "l" } },
+                 sources: [{ n: 1, title: "Harrison 22e" }] };
+  await L2.answer(pkg3, null, null);
+  ok("brand question: package grounding cleared so the UI cannot cite it", pkg3.grounding.length === 0);
+  ok("brand question: package retrieved cleared", pkg3.retrieved.length === 0);
+  ok("brand question: package sources cleared", pkg3.sources.length === 0);
+  ok("brand question: package treatment removed", pkg3.treatment === undefined);
   ok("result names the MAiK tier, not the upstream model", r.model === "MAiK Lite");
 }
 

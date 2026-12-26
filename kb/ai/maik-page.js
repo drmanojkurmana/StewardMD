@@ -55,7 +55,7 @@
       else first();
     });
     if (!out.length) first();
-    return "**From the StewardMD page \"" + d.title + "\"**\n" + (others && others.length ? "**If it is not this illness, consider:** " + others.join(", ") + "\n" : "") + (d.summary ? "**In short:** " + d.summary + "\n" : "") + "\n" + out.join("\n\n") + "\n\nReference: StewardMD Knowledge Base.";
+    return "**From the StewardMD page \"" + d.title + "\"**\n" + (kid && /^adults$/i.test(d.population || "") ? "**This page is written for adults. Do not give its doses to a child: work out the child's dose by weight, or ask a paediatrician.**\n" : "") + (others && others.length ? "**If it is not this illness, consider:** " + others.join(", ") + "\n" : "") + (d.summary ? "**In short:** " + d.summary + "\n" : "") + "\n" + out.join("\n\n") + "\n\nReference: StewardMD Knowledge Base.";
   }
   /** The search alone is sure: a wide lead, or a smaller one that the keyword page shares (34 of 36 right on 100 questions). */
   function sure(L) { return L.length > 1 && (L[0].score - L[1].score >= 0.1 || L[0].sure && L[0].score - L[1].score >= 0.04); }

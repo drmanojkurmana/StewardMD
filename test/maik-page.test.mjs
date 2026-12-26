@@ -63,3 +63,8 @@ test("a line that says what to do is never listed under Avoid", () => {
   for (const l of ["Do not give aspirin", "Avoid NSAIDs", "No aspirin, NSAIDs, steroids or intramuscular injections", "Never stop steroids suddenly"]) assert.ok(G.forbids(l), l);
   const gca = ans("giant-cell-arteritis", "71yo new headache, jaw claudication and blurred vision, what to avoid"), a = gca.split("**Avoid**")[1] || ""; assert.doesNotMatch(a, /prednisolone 40 to 60 mg orally once daily/);
 });
+test("an adult page shown for a child says so first", () => {
+  const d = { title: "Paracetamol overdose", summary: "", population: "Adults", drugs: [], sections: [{ kind: "immediate", title: "First steps", items: ["Take a level at 4 hours."] }] };
+  assert.match(G.answer(d, [], "2-year-old, first steps?", true), /^[^\n]*\n\*\*This page is written for adults/); assert.doesNotMatch(G.answer(d, [], "40M, first steps?", false), /written for adults/);
+  assert.doesNotMatch(G.answer({ ...d, population: "Adults and children" }, [], "2-year-old, first steps?", true), /written for adults/);
+});

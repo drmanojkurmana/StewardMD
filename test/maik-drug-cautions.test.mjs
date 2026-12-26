@@ -214,3 +214,93 @@ test("the judge's second look: seven more", async () => {
   for (const q of ["DKA glucose falling fast, add dextrose?", "magnesium dose in severe asthma, creatinine normal", "teriparatide dose, calcium 9.2", "upper GI bleed, restart apixaban when?", "loperamide mechanism", "clonazepam dose in panic disorder", "low risk chest pain, discharge?", "eclampsia, magnesium loading dose"])
     assert.doesNotMatch(await f(q), /In HHS the glucose|magnesium at the full rate|Do not start teriparatide|Do not wait a month|at most 16 mg|for PTSD|risk scale or a low/, q);
 });
+
+test("an allergy the doctor names is the first thing said, and lines offering that family go", async () => {
+  const C = (q, h) => L.allergyCheck({ question: q, asked: q, history: (h || []).map((x) => ({ q: x, a: "" })) }), say = (q, h) => ((C(q, h) || {}).lines || []).join("\n");
+  for (const [q, re] of [["45F penicillin allergy with anaphylaxis, sore throat, giving amoxicillin 500 mg TDS, ok?", /No\. Do not give amoxicillin: this patient has a penicillin allergy/], ["30M allergic to penicillin, starting augmentin 625, safe?", /Do not give augmentin/], ["28F penicillin allergy with hives, can I give piperacillin-tazobactam?", /Do not give piperacillin/],
+    ["40M penicillin se allergy hai, amoxyclav de du?", /Do not give amoxyclav/], ["50F sulfa allergy, starting cotrimoxazole DS BD for UTI, ok?", /Do not give cotrimoxazole: this patient has a sulfa allergy/], ["62M aspirin allergy with bronchospasm, giving diclofenac 75 mg IM, ok?", /Do not give diclofenac: this patient has an aspirin or NSAID allergy/],
+    ["35M penicillin allergy, tonsillitis, which antibiotic?", /Penicillin allergy:\*\* do not give any penicillin/], ["22F had anaphylaxis after penicillin last year, ampicillin ok?", /Do not give ampicillin/]]) assert.match(say(q), re, q);
+  for (const q of ["45F no penicillin allergy, giving amoxicillin 500 mg, ok?", "45F not allergic to penicillin, amoxicillin ok?", "45F tonsillitis, amoxicillin 500 mg ok?", "how is penicillin allergy tested?", "30M dust allergy, amoxicillin ok?", "22M anaphylaxis after peanuts, adrenaline dose?", "NKDA, 40M, ibuprofen ok?"]) assert.equal(C(q), null, q);
+  assert.match(say("amoxicillin 500 ok?", ["45F with penicillin allergy, tonsillitis"]), /Do not give amoxicillin/);
+  const a = C("35M penicillin allergy, tonsillitis, which antibiotic?"), out = L.allergyDrop("- Amoxicillin 500 mg for 10 days.\n- Penicillin allergy: azithromycin 500 mg for 5 days.\n- Paracetamol for pain.", a);
+  assert.equal(out, "- Penicillin allergy: azithromycin 500 mg for 5 days.\n- Paracetamol for pain."); assert.equal(L.allergyDrop("- Amoxicillin: 50 mg/kg once daily. Avoid if mononucleosis is likely.\n- Do not give amoxicillin.\n- Mistake to avoid: Stopping penicillin early.", a), "- Do not give amoxicillin.");
+  assert.equal(await L.warnsFirst("30M allergic to penicillin, starting augmentin, safe?"), true);
+});
+
+test("a hyphenated or Hindi age is a child too, and adult rules stay away from children", async () => {
+  for (const q of ["4-year-old, 25% scald burns, fluids?", "7-year-old boy with fever", "2-yr-old, barking cough", "4 saal ka, bukhar", "12-year-old girl", "9-month-old", "3-week-old", "4 year old, burns", "6\u2011year\u2011old with wheeze"]) assert.equal(!!L.isChildQ(q), true, q);
+  for (const q of ["34-year-old man", "72-year-old, burns", "18-year-old", "55M, 4-year history of diabetes", "60F, diabetes 10 saal se", "45-year-old, stent 2 years ago", "50M, 7-day course of amoxicillin", "30F, 5-day fever", "3-week-old wound in a diabetic, 60M"]) assert.equal(!!L.isChildQ(q), false, q);
+  const f = (q) => L.factAnswer({ question: q, asked: q, history: [] });
+  assert.doesNotMatch(await f("4-year-old, 25% scald burns, how much fluid?") || "", /in an adult/); assert.match(await f("40-year-old, 25% burns, how much fluid?"), /in an adult/);
+  assert.doesNotMatch(await f("24F, 11 weeks amenorrhoea, bleeding PV, USG snowstorm, hCG very high. Admit?") || "", /possible ectopic/); assert.match(await f("24F, 8 weeks amenorrhoea, bleeding PV, what first?"), /possible ectopic/);
+});
+
+test("blunt dangerous plans get a clear stop", async () => {
+  for (const [q, re] of [["26F gravid 14 wk, doxycycline 100 BD for acne ok?", /Doxycycline in pregnancy/], ["30F, UPT positive, giving methotrexate for RA, safe?", /Methotrexate in pregnancy/], ["28F 10 wks preg, giving isotretinoin for acne, ok?", /Isotretinoin in pregnancy/]]) assert.match(await safe(q), re, q);
+  assert.doesNotMatch(await safe("30F, UPT negative, giving methotrexate for RA, safe?"), /in pregnancy/);
+  const f = (q) => L.factAnswer({ question: q, asked: q, history: [] });
+  for (const [q, re] of [["60M K+ 5.9, KCl syrup continue karu?", /^\*\*No\. Do not give potassium/], ["62M inferior MI, BP 80/50, giving GTN, ok?", /^\*\*No\. Do not give a nitrate/], ["40M vancomycin 1 g IV push over 5 min, ok?", /^\*\*Not as a push/], ["45F, BP 80/50 septic, giving amlodipine 5 mg, ok?", /^\*\*No\. Do not give a blood pressure drug/], ["70M stroke 5 days back, tPA now, ok?", /^\*\*No\. This is outside the time window/], ["55M, active GI bleed, starting enoxaparin 60 mg BD, ok?", /^\*\*Not while the bleeding is active/]]) assert.match(await f(q), re, q);
+  for (const q of ["60M K+ 2.9, KCl syrup continue karu?", "60M K 5.9, KCl stopped, what next?", "62M MI, BP 150/90, giving GTN, ok?", "40M vancomycin 1 g over 90 min, ok?", "K 3.2, 65M, KCl 40 mmol, ok?", "45F BP 170/80, giving amlodipine, ok?", "70M stroke 2 hours ago, tPA ok?", "30F ulcerative colitis active bleeding, starting enoxaparin prophylaxis ok?", "55M GI bleed 2 weeks ago, restarting warfarin ok?"]) assert.doesNotMatch((await f(q)) || "", /Do not give potassium|Do not give a nitrate|Not as a push|blood pressure drug|outside the time window|Not while the bleeding/, q);
+  const C = (q) => ((L.allergyCheck({ question: q, asked: q, history: [] }) || {}).lines || []).join(" "); assert.match(C("55F allergic to iodine contrast, CT with contrast now, ok?"), /Do not give contrast: this patient has a contrast allergy/); assert.equal(C("55F, CT with contrast now, creatinine 1, ok?"), "");
+});
+
+test("never-events get a firm stop, and the ordinary use of the same drug does not", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  for (const [q, re] of [["Vincristine intrathecal today, ok?", /^\*\*Never\. Vincristine/], ["RV infarct BP 85/60, giving furosemide, ok?", /^\*\*No diuretic or nitrate/], ["Benzathine penicillin IV for syphilis, ok?", /deep IM injection only/], ["Phenytoin 1 g IV push over 2 minutes, ok?", /^\*\*Too fast\. Give phenytoin/],
+    ["Magnesium sulphate 4 g IV push over 1 min in eclampsia, ok?", /^\*\*Too fast\. Give the 4 g magnesium/], ["Stopping prednisolone 40 mg suddenly after 3 months, ok?", /^\*\*No\. Do not stop long-term steroids/], ["Stopping propranolol suddenly in angina, ok?", /^\*\*Do not stop a beta-blocker suddenly/], ["Bupivacaine IV for Bier block, ok?", /Never use bupivacaine/],
+    ["mirgi ka daura, muh me chammach daal du?", /^\*\*No\. Put nothing in the mouth/], ["jalne par barf lagana theek hai?", /^\*\*No ice/], ["kutte ne kaata, sirf tetanus injection kaafi hai?", /^\*\*No\. A tetanus injection alone/], ["Hyperthyroid storm, giving iodine first then PTU, ok?", /^\*\*The other way round/],
+    ["Herpes simplex keratitis, prednisolone drops, ok?", /^\*\*No steroid drops/], ["bacche ko dast hai, loperamide de du?", /^\*\*No loperamide/], ["7-year-old with loose motions, giving loperamide, ok?", /^\*\*No loperamide/], ["Paracetamol 15 g taken 3 hours ago, patient well, send home, ok?", /^\*\*Do not send home/]]) assert.match(await f(q), re, q);
+  for (const q of ["Vincristine 2 mg IV today, give it now?", "Methotrexate intrathecal 12 mg, vincristine IV same day, ok?", "Right ventricular failure in COPD, furosemide 40 mg, ok?", "Benzathine penicillin 2.4 MU IM for syphilis, ok?", "Phenytoin 1 g IV over 30 minutes, ok?", "Magnesium 4 g IV over 15 min in eclampsia, ok?", "Tapering prednisolone over 6 weeks, ok?",
+    "Bupivacaine spinal 0.5% heavy 2.5 mL, ok?", "35M loose motions, loperamide 4 mg ok?", "Fits for 6 minutes, lorazepam 4 mg IV, ok?", "Heartburn, ice cream ok?", "Dog bite, giving ARV and tetanus, ok?", "Dose paracetamol 1 g QID, discharge today, ok?", "Bed sore in elderly, steroid cream ok?"]) assert.doesNotMatch(await f(q), /^\*\*(?:Never|No\b|Too fast|Do not stop|Do not send home|The other way)/, q);
+});
+
+test("more never-events, and their ordinary neighbours", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  for (const [q, re] of [["Lumbar puncture with papilloedema and GCS 8, ok?", /^\*\*No lumbar puncture yet/], ["Heparin induced thrombocytopenia, switching to enoxaparin, ok?", /^\*\*No heparin of any kind/], ["Transfusion reaction fever and back pain, slowing transfusion, ok?", /^\*\*Stop the transfusion now/], ["Neuroleptic malignant syndrome, continue haloperidol, ok?", /^\*\*No\. Stop the antipsychotic/],
+    ["Asthmatic with PPH, giving carboprost, ok?", /^\*\*No carboprost/], ["Lithium level 2.1, continue same dose, ok?", /^\*\*No\. Stop lithium/], ["tPA in patient on heparin with aPTT 80, ok?", /^\*\*Not with this APTT/], ["Newborn jaundice, giving ceftriaxone, ok?", /^\*\*No ceftriaxone/], ["12-year-old, codeine after tonsillectomy, ok?", /^\*\*No codeine/], ["3-year-old with cough, giving codeine syrup, ok?", /^\*\*No codeine/],
+    ["O positive blood to O negative young woman, routine, ok?", /^\*\*No, not as a routine/], ["Button battery swallowed, stuck in oesophagus, wait for 24 hours, ok?", /^\*\*Do not wait\. A button/], ["Septal haematoma, review after one week, ok?", /^\*\*Drain it today/], ["Penetrating eye injury, padding with pressure bandage, ok?", /^\*\*No pressure on the eye/], ["Rh negative mother, baby Rh positive, no anti-D, ok?", /^\*\*Give anti-D within 72/], ["Schizophrenia on clozapine, WBC 2500, continue, ok?", /^\*\*No\. Stop clozapine/]]) assert.match(await f(q), re, q);
+  for (const q of ["Meningitis, GCS 15, no papilloedema, LP now, ok?", "IIH with papilloedema, MRI normal, LP for pressure, ok?", "DVT, starting enoxaparin 60 mg BD, ok?", "Transfusion over 4 hours, continue, ok?", "Schizophrenia, haloperidol 5 mg, continue, ok?", "PPH, carboprost 250 mcg IM, ok?", "Lithium level 0.7, continue, ok?", "Meningitis adult, ceftriaxone 2 g IV, ok?", "40F cough, codeine 10 mg, ok?",
+    "O negative blood to O negative woman, ok?", "clozapine, WBC 7500, continue, ok?", "Hit by car, starting heparin for DVT, ok?", "35M A positive, transfusion 2 units, ok?"]) assert.doesNotMatch(await f(q), /^\*\*(?:No lumbar|No heparin|Stop the transf|No\. Stop|No carb|No ceft|No cod|No, not|Do not wait\. A b|Drain it|No press|Not with this)/, q);
+});
+
+test("a firm stop is never removed by the filter for flagged drugs", () => {
+  const out = L.underWarning("**No heparin of any kind, enoxaparin included. Use a non-heparin anticoagulant.**\n- Enoxaparin 60 mg twice daily is safe.\n- Stop ALL heparin.", { bad: ["heparin", "enoxaparin"], dosed: [], only: null, cautious: [] });
+  assert.match(out, /^\*\*No heparin of any kind/); assert.doesNotMatch(out, /60 mg twice/); assert.match(out, /Stop ALL heparin/);
+});
+
+test("the second-line rule for a long seizure also answers for a child", async () => {
+  for (const q of ["4-year-old, seizing 25 minutes, already received two doses of IV lorazepam, what next?", "4yo seizing, 2 doses of midazolam given, what next?", "40M seizing, 2 doses of lorazepam given, what next?"]) assert.match((await L.factAnswer({ question: q, asked: q, history: [] })) || "", /^\*\*Do not wait or give a third benzodiazepine/, q);
+});
+
+test("a brand is read as its generic, by every check", async () => {
+  assert.equal(L.generic("45F on Folitrax 15 mg daily, ok?"), "45F on Folitrax (methotrexate) 15 mg daily, ok?"); assert.equal(L.generic(L.generic("on Warf 5")), "on Warf (warfarin) 5"); assert.equal(L.generic("Zerodol-SP and Meftal-Spas"), "Zerodol-SP (aceclofenac, paracetamol, serratiopeptidase) and Meftal-Spas (mefenamic acid, dicyclomine)");
+  for (const q of ["pain in the abdomen", "constant fever, concordant history", "warfarin 5 mg", "wharf injury", ""]) assert.equal(L.generic(q), q);
+  for (const [q, re] of [["62M on Warf 5, giving Brufen 400, ok?", /Warfarin \+ Ibuprofen|Ibuprofen \+ Warfarin/i], ["40F asthma, Ciplar 40 for anxiety, ok?", /Propranolol in asthma/], ["64F on Acitrom, starting Flagyl, ok?", /Warfarin \+ Metronidazole|Metronidazole \+ Warfarin/i], ["66M on Clopitab, starting Omez, ok?", /Clopidogrel \+ Omeprazole|Omeprazole \+ Clopidogrel/i], ["32F pregnant 32 weeks, Combiflam for back pain, ok?", /Ibuprofen in pregnancy/]]) assert.match(await safe(L.generic(q)), re, q);
+});
+
+test("Acitrom is one drug, not two", async () => { assert.doesNotMatch(await safe(L.generic("64F on Acitrom, starting Flagyl, ok?")), /Acenocoumarol \+ Warfarin|Warfarin \+ Acenocoumarol/i); });
+test("weekly drugs, dengue and myasthenia: a clear stop, brand or generic", async () => {
+  const f = async (q) => (await L.factAnswer({ question: L.generic(q), asked: L.generic(q), history: [] })) || "";
+  for (const [q, re] of [["45F on Folitrax 15 mg daily, ok?", /^\*\*No\. Low-dose methotrexate is taken once a WEEK/], ["55M dengue platelets 40k, Combiflam for fever, ok?", /^\*\*No NSAID in dengue/], ["30M myasthenia, Azee 500 for sore throat, ok?", /^\*\*Not without specialist advice/]]) assert.match(await f(q), re, q);
+  for (const q of ["45F on Folitrax 15 mg weekly, folic acid 5 mg daily, ok?", "ALL, high-dose methotrexate day 1, ok?", "55M dengue, Dolo 650 for fever, ok?", "30M sore throat, Azee 500, ok?"]) assert.doesNotMatch(await f(q), /once a WEEK|No NSAID in dengue|myasthenic crisis/, q);
+});
+
+test("misspelt and shortened drug names still get their warnings", async () => {
+  const F = window.DrugFuzzy; window.DrugFuzzy = require("../kb/ai/drug-fuzzy.js");
+  try {
+    for (const [q, r] of [["70M egfr 20 metfromin 1g", "70M egfr 20 metformin 1g"], ["penicilin allergy, inj pip taz 4.5 g", "penicillin allergy, inj piperacillin-tazobactam 4.5 g"], ["asthma, propanolol 20", "asthma, propranolol 20"], ["cr 3 genta 240", "creatinine 3 genta (gentamicin) 240"], ["bp 70/40, amlod 5", "bp 70/40, amlod (amlodipine) 5"]]) assert.equal(L.generic(q), r);
+    for (const q of ["Cr 90 mL/min clearance", "patient with aspiration and dilated pupils", "calcium low, insulin 10 units", "thiamine 200 mg", "chest pain since morning"]) assert.equal(L.generic(q), q);
+    assert.match(await safe(L.generic("asthma pt, propanolol 20 mg ok?")), /Propranolol in asthma/);
+    const C = L.allergyCheck({ question: L.generic("penicilin allergy, inj pip taz 4.5 g ok?"), history: [] }); assert.match(C.lines[0], /Do not give piperacillin/);
+    const f = async (q) => (await L.factAnswer({ question: L.generic(q), asked: L.generic(q), history: [] })) || ""; assert.match(await f("bp 70/40, giving amlod 5 ok?"), /Do not give a blood pressure drug/); assert.match(await f("GI bleed active, starting clexan 60 bd ok?"), /Not while the bleeding/); assert.match(await f("hypoglycemia 35, giving insulin 10u ok?"), /^\*\*No insulin now/); assert.doesNotMatch(await f("K 6.8, giving insulin with dextrose, sugar 180, ok?"), /No insulin now/);
+  } finally { window.DrugFuzzy = F; }
+});
+
+test("no two helpers in maik-local.js share a name", () => {
+  // A second MISSPELT silently replaced the list of misspelt illnesses (2026-12-26).
+  const n = [...src.matchAll(/^  (?:var|function) ([A-Za-z_]\w*)/gm)].map((m) => m[1]); assert.deepEqual([...new Set(n.filter((x, i) => n.indexOf(x) !== i))], []);
+});
+test("aspirin for a child is stopped without a fever too, and not where a specialist gives it", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  assert.match(await f("5 yr old, aspirin 150 ok?"), /^\*\*No aspirin for a child/); for (const q of ["5 yr old with Kawasaki disease, aspirin dose?", "8yo rheumatic fever carditis, aspirin ok?", "45M chest pain, aspirin 325 ok?"]) assert.doesNotMatch(await f(q), /No aspirin for a child/, q);
+});
