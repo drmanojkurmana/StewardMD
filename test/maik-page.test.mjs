@@ -79,7 +79,7 @@ test("the drugs a page shows are checked for this patient", async () => {
     assert.deepEqual(await bad("61F migraine, uncontrolled hypertension", "SC sumatriptan or metoclopramide", { title: "Acute migraine attack (adult)" }), ["sumatriptan"]);
     assert.ok((await bad("31yo pregnant, diabetic retinopathy", "ACEi/ARB preferred, statin therapy", { title: "Diabetic retinopathy" })).length >= 2);
     const names = async (q, t, p) => (await bad(q, t, p)).map((x) => x.toLowerCase()).sort();
-    assert.deepEqual(await names("80M on apixaban, stroke 2 hours", "IV tenecteplase 0.25 mg/kg", { title: "Acute ischaemic stroke" }), ["tenecteplase"]); assert.deepEqual(await names("80M stroke 2 hours", "IV tenecteplase 0.25 mg/kg", { title: "Acute ischaemic stroke" }), []);
+    assert.match((await L.pageDrugs("80M on apixaban, stroke 2 hours", "", "IV tenecteplase 0.25 mg/kg", { title: "Acute ischaemic stroke" })).text, /Tenecteplase\*\*, this patient takes a direct blood thinner/); assert.deepEqual(await names("80M stroke 2 hours", "IV tenecteplase 0.25 mg/kg", { title: "Acute ischaemic stroke" }), []);
     assert.deepEqual(await bad("24F PCOS, planning pregnancy next year", "statin therapy", { title: "Polycystic ovary syndrome" }), []); assert.ok((await bad("24F PCOS, pregnant 8 weeks", "statin therapy", { title: "Polycystic ovary syndrome" })).length);
     assert.deepEqual(await bad("58F on warfarin, severe headache", "an NSAID, then metoclopramide", { title: "Acute migraine attack (adult)" }), ["ibuprofen"]);
     assert.deepEqual(await bad("58M gout flare, CKD stage 3", "an NSAID", { title: "Gout" }), ["ibuprofen"]); assert.deepEqual(await bad("58M gout flare", "an NSAID", { title: "Gout" }), []);

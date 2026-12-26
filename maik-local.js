@@ -2930,7 +2930,7 @@
       var now = drugNames(shown).filter(function (n, i, a) { return a.findIndex(function (m) { return m.g === n.g; }) === i; }).slice(0, 24);
       var lung = /\b(?:asthma\w*|bronchospasm)\b/i.test(all.replace(RULED_OUT, " ")) && !/asthma/i.test(own);
       // The patient's own medicines, from the question: "on warfarin, first severe headache" was offered ketorolac.
-      var takes = drugNames(all.replace(/\b(?:despite|after|failed|not (?:responding|settling)|given|gave|received|post)\b[^.,;?]*/gi, " ")).filter(function (n) { return !now.some(function (m) { return m.g === n.g; }); }).slice(0, 6);
+      var takes = drugNames(all.replace(/\b[a-z]+(?: acid)?[- ]resistan\w*/gi, " ").replace(/\b(?:despite|after|failed|not (?:responding|settling)|given|gave|received|post)\b[^.,;?]*/gi, " ")).filter(function (n) { return !now.some(function (m) { return m.g === n.g; }); }).slice(0, 6);
       var thin = /\b(?:warfarin|apixaban|dabigatran|rivaroxaban|edoxaban|acenocoumarol|heparin|enoxaparin|noacs?|doacs?|anticoagula\w*|dapt|clopidogrel|ticagrelor)\b/i.test(all), ulcer = /\b(?:peptic|gastric|duodenal)? ?ulcer (?:history|disease)\b|\b(?:peptic|gastric|duodenal) ulcer\b|\b(?:gi|upper gi) bleed\w*\b|\bmala?ena\b|\bhistory of ulcer|\bold ulcer\b/i.test(all.replace(RULED_OUT, " ")), ownKid = kidneyBad(all);
       var NSAID = /^(?:ibuprofen|diclofenac|naproxen|ketorolac|indomet(?:h)?acin|etoricoxib|celecoxib|aceclofenac|piroxicam|meloxicam|mefenamic acid|dexketoprofen|ketoprofen|nimesulide)\b/i;
       return Promise.all([kid ? doseFinder() : null, loadCautions(), takes.length && now.length ? loadInteractions() : null]).then(function (x) {
@@ -2943,7 +2943,7 @@
         }); }, done = {}, on = function (re) { return (shown.match(re) || []).filter(function (w, i, a) { return a.indexOf(w) === i; }); };
         // A named allergy is answered at the top of every reply (allergyCheck).
         // Our stroke page: no clot-buster within 48 hours of a direct blood thinner.
-        if (/\b(?:apixaban|rivaroxaban|edoxaban|dabigatran|doacs?|noacs?)\b/i.test(all)) flag(on(/\b(?:tenecteplase|alteplase|streptokinase|reteplase)\b/ig), "this patient takes a direct blood thinner: not within 48 hours of the last dose", true);
+        if (/\b(?:apixaban|rivaroxaban|edoxaban|dabigatran|doacs?|noacs?)\b/i.test(all)) flag(on(/\b(?:tenecteplase|alteplase|streptokinase|reteplase)\b/ig), "this patient takes a direct blood thinner: not within 48 hours of the last dose unless a stroke specialist agrees", false);
         if (/\bclopidogrel\b/i.test(all)) flag(on(/\b(?:omeprazole|esomeprazole)\b/ig), "it can weaken clopidogrel: prefer pantoprazole", false);
         now.forEach(function (n) {
           if (done[String(n.g).toLowerCase()] || done[String(n.n).toLowerCase()] || Object.keys(done).some(function (w) { return String(n.g).toLowerCase().indexOf(w) === 0; })) return;
@@ -2959,7 +2959,7 @@
           r = why ? [] : cautionLines(one, all, "", x[1]).filter(function (c) { return !(/pregnan/.test(c.where) && /pregnan|eclamp|obstet|labour|partum/i.test(own)) && !(/liver/.test(c.where) && /liver|hepat|cirrho|varic|ascit/i.test(own)); });
           if (r.length) { why = r[0].where + ": " + r[0].t.replace(/\.$/, ""); hard = !/\b(?:trimester|weeks?|wks|term|except|high[- ]dose|low[- ]dose|if infant|only if)\b/i.test(r[0].t); }
           // Low-dose aspirin is the treatment in a heart attack or stroke; the kidney note is about painkiller doses.
-          if (!why && x[0] && !(/^vancomycin\b/i.test(n.g) && /difficile/i.test(own)) && !(/^aspirin\b/i.test(n.g) && /myocardial|coronary|stemi|nste|angina|stroke|ischaemic attack|peripheral arterial/i.test(own))) {
+          if (!why && x[0] && !(/^vancomycin\b/i.test(n.g) && /difficile/i.test(own)) && !(/^aspirin\b/i.test(n.g) && /myocardial|coronary|stemi|nste|angina|stroke|ischaemic attack|peripheral arterial/i.test(own) || /^aspirin\b/i.test(n.g) && /\b(?:stent\w*|dapt|post[- ]?pci|cabg|clopidogrel|ticagrelor|prasugrel)\b/i.test(all) || /^(?:furosemide|torsemide|bumetanide)\b/i.test(n.g) && /heart failure|pulmonary oedema/i.test(own))) {
             var m = x[0](n.g), t = cleanPassage(m && m.ren && m.ren.text || "");
             if (!n.group && !/^(?:cholecalciferol|ergocalciferol|vitamin d)\b/i.test(n.g) && !/^no\b[^.;]{0,60}\b(?:adjust|reduc|change)/i.test(t) && FIRM_KIDNEY.test(t) && !/\b(?:specifically indicated|indicated specifically)\b/i.test(t) && !(NO_CHANGE.test(t) && !/\bcontraindicat\w*|\bbelow\b|<|\bsevere\b/i.test(t))) { if (t.length > 220) t = t.slice(0, 220).replace(/[^.;]*$/, "") || t.slice(0, 220); why = "kidney disease: " + t.replace(/\.$/, ""); }
           }
