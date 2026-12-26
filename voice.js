@@ -244,7 +244,9 @@
   // Wrap a transcript callback so a garbled chunk is swallowed (never forwarded downstream).
   function dropGarbled(fn) {
     if (typeof fn !== "function") return fn;
-    return function (t) { if (isQuietText(t)) { var q = [].slice.call(arguments); q[0] = ""; return fn.apply(this, q); } if (isGarbled(t)) { try { console.warn("[SV] dropped garbled chunk", garbledRatio(t)); } catch (e) {} return; } return fn.apply(this, arguments); };
+    return function (t) { if (isQuietText(t)) { var q = [].slice.call(arguments); q[0] = ""; return fn.apply(this, q); } if (isGarbled(t)) { try { console.warn("[SV] dropped garbled chunk", garbledRatio(t)); } catch (e) {} return; } 
+      var a = [].slice.call(arguments), M = window.SMD_VOICEMEDENGLISH; if (M && typeof t === "string") a[0] = M.fix(t);   // blood, not బ్లడ్
+      return fn.apply(this, a); };
   }
 
   var _active = null;   // { engine, mode:'stream'|'record', stop, onDevice? }
