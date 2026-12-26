@@ -6,6 +6,7 @@
   "use strict";
   var D = G.document, V = "acc1", tools = {}, order = [], root = null, cur = null, ctx = null, stack = [], loaded = {};
   /* Tool id -> flag, title, line under it and the files it needs, so the list can show before any tool file is loaded. */
+  var EYE = ["screen-scale.js", "eye-exam-core.js", "eye-exam.js"];
   var LIST = [
     ["rr", "smd_watch_shift", ["Respiratory rate", "श्वसन दर"], ["Tap once for each breath", "हर सांस पर एक टैप"], ["shift-core.js", "shift-tools.js"]],
     ["nhr", "smd_watch_shift", ["Newborn heart rate", "नवजात की हृदय गति"], ["Tap along to the stethoscope", "स्टेथोस्कोप के साथ टैप करें"], ["shift-core.js", "shift-tools.js"]],
@@ -14,7 +15,19 @@
     ["pulse", "smd_watch_shift", ["Guess the pulse", "नाड़ी पहचानें"], ["Feel it, answer, then see the strip", "महसूस करें, जवाब दें, फिर स्ट्रिप देखें"], ["codeblue-ecg.js", "shift-core.js", "shift-tools.js"]],
     ["hands", "smd_watch_shift", ["Hand hygiene coach", "हाथ की सफाई"], ["WHO steps with a timer", "WHO के चरण, टाइमर के साथ"], ["shift-core.js", "shift-tools.js"]],
     ["notes", "smd_watch_shift", ["Watch notes", "Watch नोट"], ["Notes you spoke on the Watch, waiting for review", "Watch पर बोले नोट, जांच के लिए"], ["shift-core.js", "shift-tools.js"]],
-    ["duty", "smd_duty_wrapped", ["Duty Wrapped", "ड्यूटी सार"], ["Your own steps and floors for one duty", "एक ड्यूटी के आपके कदम और मंज़िलें"], ["shift-core.js", "shift-tools.js"]]
+    ["duty", "smd_duty_wrapped", ["Duty Wrapped", "ड्यूटी सार"], ["Your own steps and floors for one duty", "एक ड्यूटी के आपके कदम और मंज़िलें"], ["shift-core.js", "shift-tools.js"]],
+    ["footvib", "smd_vibration_foot", ["Foot vibration (research)", "पैर में कंपन (शोध)"], ["Phone buzz, 128 Hz fork and 10 g monofilament", "फ़ोन का कंपन, 128 Hz फ़ोर्क और 10 g मोनोफ़िलामेंट"], ["foot-vibration.js"]],
+    ["acuity", "smd_eye_exam", ["Distance acuity", "दूर की दृष्टि"], ["6/6 letters at their true size", "सही आकार के 6/6 अक्षर"], EYE],
+    ["nearva", "smd_eye_exam", ["Near vision", "पास की दृष्टि"], ["At 33 or 40 cm", "33 या 40 cm पर"], EYE],
+    ["colourdots", "smd_eye_exam", ["Colour dots", "रंग बिंदु"], ["Screening aid, not validated", "स्क्रीनिंग सहायक, प्रमाणित नहीं"], EYE],
+    ["contrast", "smd_eye_exam", ["Letter contrast", "अक्षर कॉन्ट्रास्ट"], ["Falling grey at 1 m", "1 m पर घटता ग्रे"], EYE],
+    ["pupil", "smd_pupil", ["Pupil light response (research)", "पुतली की प्रतिक्रिया (शोध)"], ["Size as a part of the iris", "iris के हिस्से के रूप में आकार"], EYE],
+    ["burn", "smd_burn_paint", ["Burn chart", "बर्न चार्ट"], ["Paint the body, get the percent", "शरीर पर रंगें, प्रतिशत पाएं"], ["burn-core.js", "burn-paint.js"]],
+    ["calipers", "smd_ecg_calipers", ["ECG calipers", "ECG कैलिपर"], ["Measure a photo in ms and mV", "फ़ोटो को ms और mV में मापें"], ["ecg-calipers.js"]],
+    ["timemachine", "smd_time_machine", ["72-hour ICU timeline", "72 घंटे की ICU टाइमलाइन"], ["The patient open in ICU, hour by hour", "ICU में खुला मरीज, घंटे दर घंटे"], ["icu-timeline.js", "icu-timeline-ui.js"]],
+    ["wound", "smd_wound_lidar", ["Wound area (research)", "घाव का क्षेत्रफल (शोध)"], ["iPhone Pro depth sensor", "iPhone Pro का गहराई सेंसर"], ["wound-lidar.js"]],
+    ["alarm", "smd_alarm_listen", ["Alarm sounds (research)", "अलार्म की आवाज़ (शोध)"], ["Record and name equipment alarms", "उपकरण के अलार्म रिकॉर्ड करें और पहचानें"], ["alarm-listen.js"]],
+    ["glasses", "smd_glasses", ["Glasses photo (research)", "चश्मे की फ़ोटो (शोध)"], ["Monitor photo, checked, then spoken", "मॉनिटर की फ़ोटो, जांच, फिर आवाज़"], ["glasses-monitor.js"]]
   ];
   function flag(k) { return !!(G.SMD_ACC_FLAGS && G.SMD_ACC_FLAGS.on(k)); }
   function meta(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i][0] === id) return LIST[i]; return null; }
@@ -34,7 +47,7 @@
   function load(id) {
     if (tools[id]) return Promise.resolve(tools[id]);
     var m = meta(id); if (!m) return Promise.reject(new Error("unknown " + id));
-    return Promise.all(m[4].map(function (f) { return /codeblue-ecg/.test(f) && G.CodeBlueECG ? null : js(f); })).then(function () { if (!tools[id]) throw new Error("no tool " + id); return tools[id]; });
+    return Promise.all(m[4].map(function (f) { return (/codeblue-ecg/.test(f) && G.CodeBlueECG) || (f === "icu-timeline.js" && G.ICU_TIMELINE) ? null : js(f); })).then(function () { if (!tools[id]) throw new Error("no tool " + id); return tools[id]; });
   }
   function frame() {
     css();
@@ -115,5 +128,7 @@
       .then(function (d) { return fs.writeFile({ path: "acc-out/" + name, data: d, directory: "CACHE", recursive: true }); })
       .then(function (r) { return N.share({ title: name, files: [r.uri], dialogTitle: "Share" }); }).then(function () { return true; }, function () { return false; });
   }
-  G.SMD_ACC = { vault: vault, share: share, add: add, open: open, close: close, back: back, isOpen: function () { return !!root; }, current: function () { return cur ? cur.id : null; }, enabled: enabled, LIST: LIST, load: load, js: js, t: t, esc: esc, lang: lang, flag: flag, buzz: buzz, V: V, _ctx: function () { return ctx; } };
+  /* adds text to the open MaiK Scribe notes box, as if typed; false when none is open. Nothing is filed until the doctor saves there. */
+  function toScribe(text) { var b = D.getElementById("oeNotesEdit"); if (!b) return false; b.value = (b.value ? b.value.replace(/\s+$/, "") + "\n" : "") + text; b.dispatchEvent(new Event("input", { bubbles: true })); return true; }
+  G.SMD_ACC = { toScribe: toScribe, vault: vault, share: share, add: add, open: open, close: close, back: back, isOpen: function () { return !!root; }, current: function () { return cur ? cur.id : null; }, enabled: enabled, LIST: LIST, load: load, js: js, t: t, esc: esc, lang: lang, flag: flag, buzz: buzz, V: V, _ctx: function () { return ctx; } };
 })(window);
