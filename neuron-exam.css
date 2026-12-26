@@ -1,5 +1,5 @@
 /* Cranial nerve kit (neuron-exam.js). Colours come from specialty.css and neuron.css, so light and dark follow the module. */
-#smdNeuron .ne-n { border: 1px solid var(--sp-line, currentColor); border-radius: 16px; margin: 0 0 10px; padding: 0 14px; }
+#smdNeuron .ne-sec { border: 1px solid var(--sp-line, currentColor); border-radius: 16px; margin: 0 0 10px; padding: 0 14px; }
 #smdNeuron .ne-h { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; width: 100%; min-height: 56px; background: none; border: 0; color: inherit; text-align: left; font-size: 17px; }
 #smdNeuron .ne-h em { font-style: normal; font-size: 14px; color: var(--sp-mut); } #smdNeuron .ne-h em.ne-bad { color: var(--sp-bad); font-weight: 700; }
 #smdNeuron .ne-p { padding: 4px 0 14px; border-top: 1px solid var(--sp-line, currentColor); } #smdNeuron .ne-p h3 { font-size: 16.5px; margin: 12px 0 4px; } #smdNeuron .ne-p p { margin: 0 0 8px; font-size: 15px; line-height: 1.45; }
