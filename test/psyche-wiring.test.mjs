@@ -11,9 +11,9 @@ test("app boot loads only psyche-loader.js, at the loader's own token, and every
   assert.deepEqual(read("index.html").match(/\/psyche[-.\w]*\.(js|css|mjs)\?v=\w+/g), ["/psyche-loader.js?v=" + v]);
   for (const f of L.match(/"[\w-]+\.(js|css)"/g).map((x) => x.slice(1, -1))) assert.ok(existsSync(f), f);
 });
-test("hidden by default; the switch or the link shows it", () => {
+test("shown by default; the switch or the link hides it", () => {
   const run = (search, stored) => { const G = { location: { search }, localStorage: { getItem: () => stored }, SMD_isOwner: () => false }; new Function("window", read("psyche-loader.js"))(G); return G.PSYCHE_LOADER.enabled(); };
-  assert.equal(run("", null), false, "hidden until a psychiatrist has checked it"); assert.equal(run("", "1"), true); assert.equal(run("?psyche=1", null), true); assert.equal(run("", "0"), false); assert.equal(run("?psyche=0", "1"), false);
+  assert.equal(run("", null), true, "shown to every doctor"); assert.equal(run("", "1"), true); assert.equal(run("?psyche=1", null), true); assert.equal(run("", "0"), false); assert.equal(run("?psyche=0", "1"), false);
   const h = read("home.js"), i = h.indexOf('act: "psyche"'); assert.match(h.slice(i, i + 260), /PSYCHE_LOADER\.enabled\(\)/);
 });
 test("every list that names the specialty modules names Psychē", () => {

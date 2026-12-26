@@ -58,7 +58,7 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>StewardMD connects to video devices you choose on your hospital network, such as an endoscopy video stream, so pictures can be added to a report on this device.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>StewardMD uses the microphone for MaiK Scribe voice intake so you can dictate a patient’s vitals, labs, or clinical findings. Speech is transcribed on your device when it can be; if it cannot, the recording is sent securely for transcription and is not kept. You review the text before anything is applied.</string>
+	<string>StewardMD uses the microphone for MaiK Scribe voice intake so you can dictate a patient’s vitals, labs, or clinical findings. Speech is transcribed on your device when it can be; if it cannot, the recording is sent securely for transcription and is not kept. You review the text before anything is applied. PocketSteth in CliniX also uses the microphone to record heart sounds for learning; those recordings stay on your phone.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>StewardMD uses device motion so you can shake the phone to report a problem, and so FundX can guide you to level and rotate the phone while capturing a retinal image. Motion data stays on your device.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
