@@ -8,6 +8,27 @@ public enum CodeEventKind: String, Codable, Sendable {
     case cprStart, shock, drug, pauseStart, resume, switchCompressor, rosc, cprEnd, rhythm
     // v2 additions, additive and backward compatible (old JSON still decodes).
     case procedure, reArrest, note, modeSet
+    /// Arrest recognised, before compressions. Sent only to a phone that announced it (CodeKindSupport).
+    case recognised
+    /// A kind from a newer app. Decoding never fails on it, so one new event cannot hide a whole code.
+    case unknown
+
+    public init(from decoder: Decoder) throws {
+        let raw = try decoder.singleValueContainer().decode(String.self)
+        self = CodeEventKind(rawValue: raw) ?? .unknown
+    }
+}
+
+/// New event kinds the paired iPhone said it can read. Until it does, a new kind travels as a note.
+public enum CodeKindSupport: Sendable {
+    public static let newKinds: Set<CodeEventKind> = [.recognised]
+    public static func outgoing(_ events: [CodeEvent], phoneReads: Set<String>) -> [CodeEvent] {
+        events.map { e in
+            guard newKinds.contains(e.kind), !phoneReads.contains(e.kind.rawValue) else { return e }
+            return CodeEvent(id: e.id, elapsed: e.elapsed, kind: .note, label: CodeSummary.codeLabel(e),
+                             sourceDeviceId: e.sourceDeviceId, edited: e.edited)
+        }
+    }
 }
 
 public struct CodeEvent: Codable, Sendable, Equatable, Identifiable {

@@ -85,6 +85,15 @@ final class WatchConnectivityRelay: NSObject, WCSessionDelegate {
         }
     }
 
+    /// Phone to watch, now if it is awake, else queued.
+    func send(_ info: [String: Any]) {
+        guard WCSession.isSupported() else { return }
+        let s = WCSession.default
+        guard s.activationState == .activated, s.isPaired, s.isWatchAppInstalled else { return }
+        if s.isReachable { s.sendMessage(info, replyHandler: nil, errorHandler: { _ in s.transferUserInfo(info) }) }
+        else { s.transferUserInfo(info) }
+    }
+
     // MARK: WCSessionDelegate
     func session(_ session: WCSession,
                  activationDidCompleteWith activationState: WCSessionActivationState,
@@ -120,6 +129,8 @@ final class WatchConnectivityRelay: NSObject, WCSessionDelegate {
             NotificationCenter.default.post(name: WatchConnectivityRelay.codeBlueReset, object: nil)
         case "timerActivity":
             NotificationCenter.default.post(name: WatchConnectivityRelay.timerActivityReceived, object: nil, userInfo: message)
+        case "watchShift":
+            NotificationCenter.default.post(name: WatchConnectivityRelay.watchShiftReceived, object: nil, userInfo: message)
         default:
             NotificationCenter.default.post(name: WatchConnectivityRelay.tokenRequested, object: nil)   // token-request (legacy)
         }
@@ -198,6 +209,8 @@ final class WatchConnectivityRelay: NSObject, WCSessionDelegate {
             NotificationCenter.default.post(name: WatchConnectivityRelay.codeBlueReset, object: nil)
         case "timerActivity":
             NotificationCenter.default.post(name: WatchConnectivityRelay.timerActivityReceived, object: nil, userInfo: userInfo)
+        case "watchShift":
+            NotificationCenter.default.post(name: WatchConnectivityRelay.watchShiftReceived, object: nil, userInfo: userInfo)
         default:
             break
         }
@@ -221,11 +234,13 @@ final class WatchConnectivityRelay: NSObject, WCSessionDelegate {
     static let codeBlueReceived = Notification.Name("SMDCodeBlueReceived")
     static let codeBlueReset = Notification.Name("SMDCodeBlueReset")
     static let timerActivityReceived = Notification.Name("SMDTimerActivityReceived")
+    static let watchShiftReceived = Notification.Name("SMDWatchShiftReceived")
 }
 #else
 /// Non-iOS fallback so the package still compiles everywhere.
 final class WatchConnectivityRelay {
     func receiptStatus() -> [String: Any] { [:] }
     func updateContext(_ input: [String: Any]) -> Bool { false }
+    func send(_ info: [String: Any]) {}
 }
 #endif

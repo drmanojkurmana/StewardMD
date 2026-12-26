@@ -48,6 +48,7 @@ struct CodeBlueView: View {
             model.markSwitchCompressor()          // 2-min boundary → "Switch Compressor"
         }
         WatchConnectivityManager.shared.streamCodeBlue(model.snapshot(batteryLevel: WKDeviceId.battery))
+        model.fatigueCueOn = connectivity.codeTeam.active && connectivity.codeTeam.drill && connectivity.codeTeam.fatigue
         // Epinephrine haptics fire once per transition into due / overdue.
         fireEpiHapticIfNeeded()
         drainCues()
@@ -58,7 +59,10 @@ struct CodeBlueView: View {
     /// metronome toggle drives the metronome mute class; voice and breaths
     /// stay on so the due strip is never the only signal.
     private func drainCues() {
-        let cues = CueEngine.cuesDue(
+        // In a team, this watch speaks only its own role's cues: always in a drill, in a real code only when switched on.
+        let team = connectivity.codeTeam
+        let role = team.active && (team.drill || team.prompts) ? team.role : nil
+        let cues = CueEngine.forRole(role, CueEngine.cuesDue(
             mode: model.mode,
             from: lastCueElapsed,
             to: model.elapsed,
@@ -68,7 +72,7 @@ struct CodeBlueView: View {
             },
             paused: model.paused,
             rosc: model.rosc,
-            settings: CueSettings(voice: true, metronome: metronomeOn, breaths: true))
+            settings: CueSettings(voice: true, metronome: metronomeOn, breaths: true)))
         CueAnnouncer.announce(cues, speech: cueSpeech) { kind in
             switch kind {
             case .voice: HapticManager.play(.warning)
@@ -102,6 +106,11 @@ struct CodeBlueView: View {
                     Text("Cycle \(model.cycle), rhythm in \(model.rhythmCountdownLabel)")
                         .font(.caption2).foregroundStyle(SMDPalette.text2.color)
                         .accessibilityLabel("Cycle \(model.cycle), rhythm check in \(model.rhythmCountdownLabel)")
+                    if model.waitingForCompressions {
+                        Button("Compressions started") { model.markCompressionsStarted(); HapticManager.play(.success) }
+                            .buttonStyle(.borderedProminent).tint(SMDPalette.teal.color).foregroundStyle(.black)
+                    }
+                    if model.considerSwitching { switchHint }
                     epiChip
                     guideStrip
                     cprDashboard
@@ -119,6 +128,11 @@ struct CodeBlueView: View {
                 }
 
                 startEndButton
+                if !running, connectivity.phoneReads.contains("recognised") {
+                    Button("Arrest recognised") { running = true; beginCode(from: nil, recognisedOnly: true) }
+                        .buttonStyle(.bordered).font(.caption)
+                        .accessibilityHint("Starts the clock before compressions, so the time to the first compression is known")
+                }
                 if !running {
                     Text(codeBlueEntryDisclaimer)
                         .font(.caption2)
@@ -423,6 +437,18 @@ struct CodeBlueView: View {
         .accessibilityValue(metronomeOn ? "On" : "Off")
     }
 
+    /// Drills only. Earlier than the 2-minute cue and never in its place.
+    private var switchHint: some View {
+        VStack(spacing: 2) {
+            Text("Consider switching").font(.headline).foregroundStyle(SMDPalette.warning.color)
+            Text("Rate changed from your first 30 s. Drill only.").font(.caption2).foregroundStyle(SMDPalette.text2.color)
+        }
+        .frame(maxWidth: .infinity).padding(SMDSpacing.cardPadding)
+        .background(SMDPalette.surface.color, in: RoundedRectangle(cornerRadius: SMDSpacing.radiusCard))
+        .accessibilityElement(children: .combine)
+        .onAppear { HapticManager.play(.warning) }
+    }
+
     private var startEndButton: some View {
         Button(running ? "End" : "Start · \(selectedMode.displayName)") {
             running.toggle()
@@ -443,9 +469,10 @@ struct CodeBlueView: View {
     /// Start the code. `phoneStart` is set when joining a code the iPhone started: the clock is
     /// back-dated to that moment, the cue engine resumes from "now" (no burst of past cues), and
     /// the backend "Code Blue started" push is skipped because the phone already knows.
-    private func beginCode(from phoneStart: Date?) {
+    private func beginCode(from phoneStart: Date?, recognisedOnly: Bool = false) {
         startDate = phoneStart ?? Date().addingTimeInterval(-model.elapsed)
-        model.startCode(mode: selectedMode)
+        model.phoneReads = connectivity.phoneReads
+        model.startCode(mode: selectedMode, recognisedOnly: recognisedOnly)
         lastEpiStatus = .none
         if let s = phoneStart {
             let off = Date().timeIntervalSince(s)

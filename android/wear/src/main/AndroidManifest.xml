@@ -13,6 +13,10 @@
     <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Ward timers (shift/WardTimerAlarms.kt): ring on time with the wrist down, and again after a restart. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:allowBackup="false"
         android:label="StewardMD"
@@ -38,6 +42,14 @@
             android:name=".codeblue.CodeBlueService"
             android:exported="false"
             android:foregroundServiceType="health" />
+
+        <receiver
+            android:name=".shift.WardTimerReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Receives the GHIS ward token bridged from the phone over the Data Layer. -->
         <service

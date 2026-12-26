@@ -52,15 +52,15 @@
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>StewardMD uses Bluetooth to pair this device with a nearby phone or iPad for Kardia SyncProbe training.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>StewardMD uses the camera so you can capture a monitor, ventilator, or medication photo for AI-assisted reading of values. Photos are processed for the analysis you request and are not stored on our servers.</string>
+	<string>StewardMD uses the camera so you can capture a monitor, ventilator, or medication photo for AI-assisted reading of values. Photos are processed for the analysis you request and are not stored on our servers. It also uses the camera for bedside examination tools, such as face movement, eye movement and pupils; those pictures stay in memory on your phone.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>StewardMD uses Face ID to unlock the app on this device, if you choose that instead of a PIN. No biometric data leaves your device.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>StewardMD connects to video devices you choose on your hospital network, such as an endoscopy video stream, so pictures can be added to a report on this device.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>StewardMD uses the microphone for MaiK Scribe voice intake so you can dictate a patient’s vitals, labs, or clinical findings. Speech is transcribed on your device when it can be; if it cannot, the recording is sent securely for transcription and is not kept. You review the text before anything is applied. PocketSteth in CliniX also uses the microphone to record heart sounds for learning; those recordings stay on your phone.</string>
+	<string>StewardMD uses the microphone for MaiK Scribe voice intake so you can dictate a patient’s vitals, labs, or clinical findings. Speech is transcribed on your device when it can be; if it cannot, the recording is sent securely for transcription and is not kept. You review the text before anything is applied. PocketSteth in CliniX also uses the microphone to record heart sounds for learning; those recordings stay on your phone. Bedside tools can record a short voice sample or an equipment alarm; these stay on your phone unless you share them.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>StewardMD uses device motion so you can shake the phone to report a problem, and so FundX can guide you to level and rotate the phone while capturing a retinal image. Motion data stays on your device.</string>
+	<string>StewardMD uses device motion so you can shake the phone to report a problem, and so FundX can guide you to level and rotate the phone while capturing a retinal image. With AirPods, head movement can guide the vertigo coach and turn pages. Motion data stays on your device.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>StewardMD may save an image (e.g. a captured monitor photo or exported case) to your photo library when you choose to.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
