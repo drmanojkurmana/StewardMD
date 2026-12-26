@@ -31,7 +31,7 @@ export const R = {
   membrane: { a: 0xb06a86, b: 0xe3aebb, vein: [0xa03048, 0.22], rough: 0.22, coat: 1.0, bump: 0.1 },
   lung: { a: 0xb5686a, b: 0xe0a5a0, vein: [0x6a2c34, 0.25], cell: [1.25, 0.55], rough: 0.46, coat: 0.6, bump: 0.55 },
   airway: { a: 0xc79f8a, b: 0xe8d2bf, vein: [0xb04a40, 0.30], rough: 0.40, coat: 0.6, bump: 0.3 },
-  cartilage: { a: 0xb9b3a4, b: 0xe6e2d4, vein: [0xa86a5a, 0.12], rough: 0.42, coat: 0.5, bump: 0.25 },
+  cartilage: { a: 0xb9b3a4, b: 0xe6e2d4, vein: [0xa86a5a, 0.12], rough: 0.42, coat: 0.5, bump: 0.25, dry: 1 },
   liver: { a: 0x4d1710, b: 0x7d2c1c, vein: [0x2e0806, 0.18], cell: [7.0, 0.16], rough: 0.32, coat: 0.95, bump: 0.18 },
   bile: { a: 0x2c4224, b: 0x5c7a42, vein: [0x6a2a1c, 0.35], rough: 0.28, coat: 1.0, bump: 0.15 },
   spleen: { a: 0x3a1226, b: 0x6b2a42, vein: [0x240614, 0.2], rough: 0.36, coat: 0.85, bump: 0.25 },
@@ -45,11 +45,11 @@ export const R = {
   white: { a: 0xb99a80, b: 0xe6d2b8, vein: [0x9c3a34, 0.20], fib: 0.18, rough: 0.42, coat: 0.6, bump: 0.3 },
   nucleus: { a: 0x7a4438, b: 0xa9705c, vein: [0x5c0a10, 0.30], rough: 0.42, coat: 0.55, bump: 0.35 },
   nerve: { a: 0xb08a4a, b: 0xe6cc8e, vein: [0x9c3a34, 0.15], fib: 0.25, rough: 0.36, coat: 0.7, bump: 0.3 },
-  tendon: { a: 0x9c8a70, b: 0xdcd0ba, fib: 0.5, rough: 0.32, coat: 0.7, bump: 0.35 },
+  tendon: { a: 0xbfae93, b: 0xdcd0ba, fib: 0.5, rough: 0.32, coat: 0.7, bump: 0.35, dry: 1 },
   fat: { a: 0xc4924f, b: 0xe3bd7c, vein: [0x9c3a28, 0.20], cell: [7.0, 0.10], rough: 0.50, coat: 0.40, bump: 0.35 },
   csf: { a: 0x4c7f96, b: 0x9cc6d2, rough: 0.18, coat: 1.0, bump: 0.05 },
-  bone: { a: 0xae946c, b: 0xe0cfa8, vein: [0x8a4a34, 0.14], rough: 0.58, coat: 0.2, bump: 0.5 },
-  tooth: { a: 0xc2a878, b: 0xefe6d0, rough: 0.22, coat: 0.9, bump: 0.08 },
+  bone: { a: 0xcbb68e, b: 0xe0cfa8, vein: [0x8a4a34, 0.14], rough: 0.58, coat: 0.2, bump: 0.5, dry: 1 },
+  tooth: { a: 0xc2a878, b: 0xefe6d0, rough: 0.22, coat: 0.9, bump: 0.08, dry: 1 },
   eye: { a: 0xcfc4b8, b: 0xf2ece4, vein: [0xb04038, 0.22], cell: [-1, 0], rough: 0.12, coat: 1.0, bump: 0.02 },
   muscle: { a: 0x4a0d0b, b: 0x8c2c22, vein: [0x3c0507, 0.2], fib: 0.8, rough: 0.44, coat: 0.55, bump: 0.8 }
 };
@@ -92,7 +92,7 @@ export const SKIN = /* glsl */`
   gFat = uP.y < 0.0 || uQ.x <= 0.0 ? 0.0 : smoothstep(0.22, 0.86, vLitC.g * (0.55 + 0.75 * f.g) + 0.22 * (d.g - 0.5)) * uQ.x; vec3 fat = mix(vec3(0.52, 0.255, 0.075), vec3(0.80, 0.52, 0.205), smoothstep(0.28, 0.74, e.g * 0.5 + f.g * 0.5)); vec2 fk = vec2(0.0, 1.0); if (gFat > 0.01) fk = cell3(p * 7.0 + d); c = mix(c, fat * (0.90 + 0.14 * smoothstep(0.0, 0.35, fk.y)), gFat * 0.92); gH += gFat * (0.40 + 0.10 * smoothstep(0.0, 0.4, fk.y));
   if (uP.y < 0.0) { vec3 q = normalize(vRestN); float off = degrees(acos(clamp(q.z, -1.0, 1.0))), ir = 1.0 - smoothstep(27.0, 29.5, off), pu = 1.0 - smoothstep(10.5, 12.0, off), an = atan(q.y, q.x); c = mix(c, mix(vec3(0.10, 0.045, 0.018), vec3(0.26, 0.130, 0.055), 0.5 + 0.28 * sin(an * 60.0 + 9.0 * d.g) + 0.22 * sin(an * 23.0)) * mix(0.45, 1.0, smoothstep(29.0, 24.0, off)), ir); c = mix(c, vec3(0.006), pu); gFat = 0.0; ao = 1.0; cv = 0.0; }
   c = mix(c, c * 1.18 + 0.012, clamp(cv * 0.9, 0.0, 0.5)); if (uTeachK > 0.0) { float l = dot(c, vec3(0.30, 0.59, 0.11)); c = mix(c, uTeach * (0.42 + 1.55 * l / max(0.06, dot(mix(uA, uB, 0.5), vec3(0.30, 0.59, 0.11))) * 0.5), uTeachK); }
-  float s2 = mix(1.0, ao, 0.94); c *= mix(vec3(s2 * 0.52 + 0.48 * s2 * s2, s2 * s2, s2 * s2), vec3(1.0), smoothstep(0.55, 1.0, s2));
+  float s2 = mix(1.0, ao, 0.94); vec3 sh_ = uQ.x < -0.5 ? s2 * vec3(1.0, 0.94 + 0.06 * s2, 0.87 + 0.13 * s2) : vec3(s2 * 0.52 + 0.48 * s2 * s2, s2 * s2, s2 * s2); c *= mix(sh_, vec3(1.0), smoothstep(0.55, 1.0, s2)); /* wet flesh throws red light into its own creases; bone, tendon and cartilage (uQ.x -1) do not */
 #ifdef FIBRES
   if (uPick >= 0.0) { float on = step(abs(vFib.w - uPick), 0.4); c = mix(c * 0.42, mix(vec3(0.02, 0.30, 0.24), vec3(0.10, 0.72, 0.58), smoothstep(0.30, 0.70, g_)) * s2, on); }
 #endif
@@ -103,7 +103,7 @@ export const material = (key, kind) => { const r = R[kind || recipe(key)]; retur
 /* T: the three.js the material belongs to. key: the part. tile: a repeating texture of detailCanvas in that three.js.
    opts: {unit: cm per model unit, teach: colour of the part when the teaching colours are on, fibres: the mesh has fibre data, kind: a recipe by name}. */
 export function dress(T, m, key, tile, opts = {}) {
-  const r = R[opts.kind || recipe(key)], v = r.vein || [0x000000, 0], cl = r.cell || [1, 0], u = { uTile: { value: tile }, uA: { value: new T.Color(r.a) }, uB: { value: new T.Color(r.b) }, uVeinC: { value: new T.Color(v[0]) }, uP: { value: new T.Vector4(v[1], cl[0], cl[1], r.fib || 0) }, uQ: { value: new T.Vector4(r.fat || 0, r.rough, r.coat, r.bump) }, uUnit: { value: opts.unit || 1 }, uTeach: { value: new T.Color(opts.teach == null ? 0xffffff : opts.teach) }, uTeachK: { value: 0 }, uPick: { value: -1 }, uAlone: { value: 0 } };
+  const r = R[opts.kind || recipe(key)], v = r.vein || [0x000000, 0], cl = r.cell || [1, 0], u = { uTile: { value: tile }, uA: { value: new T.Color(r.a) }, uB: { value: new T.Color(r.b) }, uVeinC: { value: new T.Color(v[0]) }, uP: { value: new T.Vector4(v[1], cl[0], cl[1], r.fib || 0) }, uQ: { value: new T.Vector4(r.fat || (r.dry ? -1 : 0), r.rough, r.coat, r.bump) }, uUnit: { value: opts.unit || 1 }, uTeach: { value: new T.Color(opts.teach == null ? 0xffffff : opts.teach) }, uTeachK: { value: 0 }, uPick: { value: -1 }, uAlone: { value: 0 } };
   const before = opts.keep ? m.onBeforeCompile : null, was = opts.keep ? m.customProgramCacheKey() : '';
   m.onBeforeCompile = (s, r_) => { if (before) before.call(m, s, r_); Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 lit; varying vec3 vRest, vRestN; varying vec4 vLitC;\n#ifdef FIBRES\nattribute vec4 fib; varying vec4 vFib;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position; vRestN = normal; vLitC = lit;\n#ifdef FIBRES\nvFib = fib;\n#endif');
