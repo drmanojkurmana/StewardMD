@@ -1,12 +1,14 @@
 // SknX: living skin, curved like a forearm and cut at the front, with a contact dermoscope standing on the mole.
 import { T, B, mk, live, PI, sin, cos, clamp, rnd, srand, canv, GOLD, MOUNT } from './kit.js';
-import { dermoscopy, section, surface, edge, paint, FIELD, HAIRS } from './derm.js';
+import { dermoscopy, section, surface, edge, paint, busy, hurry, FIELD, HAIRS } from './derm.js';
 const G = { m: 'gloss' }, MT = { m: 'metal' }, V = (x, y, z = 0) => new T.Vector3(x, y, z);
+let maps = null; export const paintSkin = () => maps ||= (() => { dermoscopy(); // called while the welcome screen is up, so the detail is there before anybody can open it
+  const tx = (w, h, f, base) => { let x; const t = canv(w, h, c => { x = c; base.forEach(([a, col]) => { c.fillStyle = col; c.fillRect(0, a * h, w, h); }); }); t.anisotropy = 8; paint(f(x, w, h), () => { t.needsUpdate = true; }); return t; };
+  return { cutMap: tx(2500, 480, section, [[0, '#c98f6b'], [.16, '#dd9486'], [.66, '#ecc06c']]), topMap: tx(1280, 680, surface, [[0, '#bf937c']]) }; })();
 export function skin() {
   const g = new T.Group(), W = 2.5, D = .56, BACK = -2.1, top = (x, z) => 1.03 - .008 * x * x - .17 * Math.max(0, .1 - z) ** 2 - .2 * Math.max(0, z - .1) ** 2 + .008 * sin(x * 3 + z * 2); dermoscopy();
-  const tx = (w, h, f, base) => { let x; const t = canv(w, h, c => { x = c; base.forEach(([a, col]) => { c.fillStyle = col; c.fillRect(0, a * h, w, h); }); }); t.anisotropy = 8; paint(f(x, w, h), () => { t.needsUpdate = true; }); return t; };
   const buf = (P, U, I) => { const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); q.setIndex(I); q.computeVertexNormals(); return q; };
-  const cutMap = tx(2500, 480, section, [[0, '#c98f6b'], [.16, '#dd9486'], [.66, '#ecc06c']]), topMap = tx(1280, 680, surface, [[0, '#bf937c']]), phys = (map, r, c) => new T.MeshPhysicalMaterial({ map, roughness: r, clearcoat: c, clearcoatRoughness: .45 }), cutM = phys(cutMap, .5, .3), topM = phys(topMap, .62, .16);
+  const { cutMap, topMap } = paintSkin(); hurry(); const phys = (map, r, c) => new T.MeshPhysicalMaterial({ map, roughness: r, clearcoat: c, clearcoatRoughness: .45 }), cutM = phys(cutMap, .5, .3), topM = phys(topMap, .62, .16);
   // the wide piece fills the example screen edge to edge; a round sample stands on the pedestal everywhere else
   const wide = new T.Group(), small = new T.Group(); g.add(wide, small);
   { const n = 60, P = [], U = [], I = []; for (let i = 0; i <= n; i++) { const x = -W + 2 * W * i / n; P.push(x, -.7, D, x, top(x, D), D); U.push(i / n, -.86, i / n, 1); /* below the picture its last row carries on, out of sight behind the panel */ if (i < n) { const a = i * 2; I.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } } const m = new T.Mesh(buf(P, U, I), cutM); m.receiveShadow = true; wide.add(m); }
@@ -26,5 +28,5 @@ export function skin() {
     b.at(.33, .275, -.06, .42, 1, b => { const z = { ...G, rz: -PI / 2, n: 40 }; b.lat([[.075, -.03], [.07, .05], [.058, .09], [.058, .13]], IV, 0, 0, 0, z); b.lat([[.062, .12], [.078, .13], [.078, .165], [.066, .175]], GOLD, 0, 0, 0, { ...z, ...MT }); const P = [[.066, .17], [.08, .185]]; for (let i = 0; i < 9; i++) { const x = .21 + i * .042; P.push([.088, x], [.088, x + .024], [.08, x + .029], [.08, x + .037]); } P.push([.088, .6], [.088, .71], [.076, .745], [.05, .76], [0, .765]); b.lat(P, DK, 0, 0, 0, { ...z, m: 'matte' }); b.box(.075, .022, .05, '#e9b45c', .64, .078, 0, { ...G, r: .01 }); }, 0, .36); }));
   const lens = flat(.255, .478, new T.MeshBasicMaterial({ map: field, color: new T.Color(1.14, 1.14, 1.14) })); { const uv = lens.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, .53 + (uv.getX(i) - .5) * .8, .5 + (uv.getY(i) - .5) * .8); } S.add(lens); g.add(S, spot);
   let big = false; const hero = on => { big = on; wide.visible = on; small.visible = !on; }; hero(false);
-  return { g, hero, fit: 1, top: 1.86, view: { lo: .32, pit: .47, w: 1.92 }, u(t, p) { const x = big ? mx : 0, z = big ? mz : 0, y = big ? top(mx, mz) : 1 - .33, tl = big ? .17 * 2 * (.1 - mz) : 0; spot.position.set(x, y, z); spot.rotation.x = -tl; S.position.set(x, y + .001, z); S.rotation.set(-tl, p * .35, 0); light.material.opacity = .3 + .04 * sin(t * 1.6) + p * .4; /* it turns on the spot and brightens; the plate never leaves the mole */ } };
+  return { g, wait: busy, hero, fit: 1, top: 1.86, view: { lo: .32, pit: .47, w: 1.92 }, u(t, p) { const x = big ? mx : 0, z = big ? mz : 0, y = big ? top(mx, mz) : 1 - .33, tl = big ? .17 * 2 * (.1 - mz) : 0; spot.position.set(x, y, z); spot.rotation.x = -tl; S.position.set(x, y + .001, z); S.rotation.set(-tl, p * .35, 0); light.material.opacity = .3 + .04 * sin(t * 1.6) + p * .4; /* it turns on the spot and brightens; the plate never leaves the mole */ } };
 }

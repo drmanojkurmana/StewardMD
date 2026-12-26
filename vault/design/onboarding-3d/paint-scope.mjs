@@ -18,10 +18,10 @@ function height(x, y) {
   const e = ulcer(x, y); if (e < 2.1) { h += .03 * G(e - 1.22, .28) - .034 * st(1.1, .6, e) + .005 * (fbm(x * 16, y * 16, 33) - .5) * st(1, .7, e); const v = vessel(x, y); if (v < 3) h += .03 * exp(-v * v * 1.15); }
   return h;
 }
-export function paintScope(N) {
-  const out = Buffer.alloc(N * N * 3), q = 1.4 / N;
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    const x = (i / N - .5) * 2, y = (j / N - .5) * 2, r = hypot(x, y * 1.06), a = atan2(y, x), h = height(x, y), nx = (h - height(x + q, y)) / q, ny = (h - height(x, y + q)) / q, l = hypot(nx, ny, 1), nz = 1 / l;
+export function paintScope(N, M = N, cx = 0, cy = 0, span = 1) { // cx, cy, span: the window, as shares of the whole picture
+  const out = Buffer.alloc(N * M * 3), q = .0009;
+  for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) {
+    const x = (cx + (i / N - .5) * span) * 2, y = (cy + (j / M - .5) * span * M / N) * 2, r = hypot(x, y * 1.06), a = atan2(y, x), h = height(x, y), nx = (h - height(x + q, y)) / q, ny = (h - height(x, y + q)) / q, l = hypot(nx, ny, 1), nz = 1 / l;
     const lx = -.18 - x * .32, ly = -.34 - y * .3, ll = hypot(lx, ly, 1), dif = max(0, (nx * lx + ny * ly + 1) / (l * ll)), hx = lx / ll, hy = ly / ll, hz = 1 / ll + 1, hl = hypot(hx, hy, hz), sp = max(0, (nx * hx + ny * hy + hz) / (l * hl));
     const t = fbm(x * 4 + 3, y * 4, 21), ves = 1 - st(0, .05, abs(noise(x * 9 + 2.5 * noise(x * 3, y * 3, 25), y * 9, 23) - .5)), e = ulcer(x, y);
     let c = mix([214, 118, 98], [196, 88, 74], st(.3, .7, t)); c = mix(c, [232, 150, 126], st(.52, .75, fbm(x * 7, y * 7, 28)) * .4); c = mix(c, [168, 48, 46], ves * .07 * st(.3, .7, r)); // salmon mucosa, faint vessels

@@ -5,7 +5,7 @@ import { TOOLS3D, look } from './tools.js';
 import { KITS } from './gen.js';
 import { mount, hasTry } from './try.js';
 import { makePill } from './pill.js';
-import { pump, busy, dermoscopy } from './derm.js';
+import { pump, busy } from './derm.js'; import { paintSkin } from './skin.js';
 import { createStage, setHour, sky } from './stage.js';
 const $ = (s, r = document) => r.querySelector(s), main = $('main'), canvas = $('canvas'), head = $('#head'), sheet = $('#sheet'), body = $('#body'), pins = $('#pins'), live = $('#live');
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, KEY = 'smd-room-demo', clock = () => performance.now() / 1000;
@@ -52,7 +52,7 @@ function placeTool(o, dt, t) {
   if (n === 5) { s = 0; x = o.px.t; y = o.py.t; z = o.pz.t; }
   if (o.gone || !s) { s = 0; x = o.px.t; y = o.py.t + (o.gone ? 0 : 0); z = o.pz.t; }
   if (o.fresh) { o.fresh = false; o.px.set(x); o.py.set(y - .12); o.pz.set(z); }
-  o.px.to(x); o.py.to(y); o.pz.to(z); if (t - o.born > o.d) o.s.to(s);
+  o.px.to(x); o.py.to(y); o.pz.to(z); if (t - o.born > o.d && !(o.c.t.wait && t - o.born < .9 && o.c.t.wait())) o.s.to(s); // painted first, then shown
   const g = o.c.g, float = n === 2 || n === 5 || n === 6; g.position.set(o.px.u(dt), o.py.u(dt), o.pz.u(dt) - (float ? 1.7 * (1 - clamp(P.tray.v)) : 0)); const sc = Math.max(.0001, o.s.u(dt)); g.scale.setScalar(sc); g.visible = sc > .004; o.sc = sc;
   o.fl = (o.fl ?? 1) + ((float ? 1 : 0) - (o.fl ?? 1)) * Math.min(1, dt * 6); o.c.pl.scale.set(1 - o.fl * .25, Math.max(.001, 1 - o.fl), 1 - o.fl * .25); o.c.pl.visible = o.fl < .97 && !(n === 7 && o.c.t.hero);
   g.rotation.y = float ? sin(t * .5 + i) * .12 + x * .04 : ((n === 3 || n === 7) && i === 0 ? yaw * 1 : -x * .12);
@@ -217,7 +217,7 @@ canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeou
 
 /* ---------- start ---------- */
 new ResizeObserver(() => { G.resize(main.clientWidth, main.clientHeight); sheet.style.height = 'auto'; sheetH = 0; paint(1, true); }).observe(main);
-(async () => { try { await Promise.race([document.fonts.load('700 40px "Atkinson Hyperlegible Next"'), new Promise(r => setTimeout(r, 900))]); } catch (e) { /* system font */ } buildWorld(0); swapT = clock(); G.resize(main.clientWidth, main.clientHeight); paint(1); for (const k in C) C[k].v = C[k].t; ready = true; if (!manual) requestAnimationFrame(frame); $('#boot').remove(); main.classList.add('ready'); let i = 1; const idle = () => { if (i < 7) { buildWorld(i++); setTimeout(idle, 160); } else if (!manual) { warmShader(); setTimeout(dermoscopy, 500); } }; setTimeout(idle, 700); window.__ready = true; })();
+(async () => { try { await Promise.race([document.fonts.load('700 40px "Atkinson Hyperlegible Next"'), new Promise(r => setTimeout(r, 900))]); } catch (e) { /* system font */ } buildWorld(0); swapT = clock(); G.resize(main.clientWidth, main.clientHeight); paint(1); for (const k in C) C[k].v = C[k].t; ready = true; if (!manual) requestAnimationFrame(frame); $('#boot').remove(); main.classList.add('ready'); let i = 1; const idle = () => { if (i < 7) { buildWorld(i++); setTimeout(idle, 160); } else if (!manual) { warmShader(); setTimeout(paintSkin, 300); } }; setTimeout(idle, 700); window.__ready = true; })();
 let manual = /[?&#]manual/.test(location.href);
 window.SMD_OB3D = { painting: busy, state: S, roles: ROLES, show: n => setTools(n), go, tick, setRole: i => { setRole(i); P.ring.set(S.role); if (S.step === 1) paint(1); }, setSpec, openTry, focusTool, get run() { return run; }, makeFirst, setClock, stage: G, worlds, P, C, live3, tools3d: Object.keys(TOOLS3D), tap: () => worlds[S.role].w.tap(clock()),
   // test hook: settle all springs and draw one frame

@@ -7,9 +7,9 @@ const step = (a, b, x) => { x = min(1, max(0, (x - a) / (b - a))); return x * x 
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 // outline of the mole, radius by angle, shared by the lens, the picture and the 3D surface
 export const edge = a => 1 + .17 * sin(2 * a + .5) + .11 * sin(3 * a + 1.1) + .06 * sin(5 * a + 2) + .035 * sin(9 * a);
-// painting is cut into small slices, about 12 ms at a time, so opening the skin never freezes the phone
-const jobs = []; let timer = 0, since = 0; const loop = () => { timer = 0; const late = performance.now() - since; pump(late > 700 ? 110 : late > 280 ? 40 : 12); // a busy phone gets bigger slices, so the detail never keeps you waiting
-  if (jobs.length) timer = setTimeout(loop, 6); }; export const paint = (gen, done) => { if (!jobs.length) since = performance.now(); jobs.push([gen, done]); timer ||= setTimeout(loop, 6); }, busy = () => jobs.length; // busy: jobs left
+// painting is cut into small slices, about 5 ms at a time while you read the first screens. hurry() is for somebody who opens the skin before that is done
+const jobs = []; let timer = 0, since = 0; let urgent = false; export const hurry = () => { if (!urgent) { urgent = true; since = performance.now(); } }; const loop = () => { timer = 0; const late = performance.now() - since; pump(!urgent ? 5 : late > 500 ? 110 : late > 200 ? 50 : 16); // a busy phone gets bigger slices, so the detail never keeps you waiting
+  if (jobs.length) timer = setTimeout(loop, urgent ? 4 : 28); }; export const paint = (gen, done) => { if (!jobs.length) since = performance.now(); jobs.push([gen, done]); timer ||= setTimeout(loop, 6); }, busy = () => jobs.length; // busy: jobs left
 export function pump(ms) { if (!jobs.length) return; const t = performance.now(); do { const [g, done] = jobs[0]; if (g.next().done) { jobs.shift(); done && done(); } } while (jobs.length && performance.now() - t < ms); }
 // field of view 14 mm. FIELD is the mean radius as a share of the picture; WIDTH is the true side-to-side width in mm of the outline drawn
 export const FIELD = .25, MM = 14, SPAN = (() => { let a = 9, b = -9, c = -9; for (let i = 0; i < 720; i++) { const t = i / 360 * PI, q = FIELD * edge(t); a = min(a, q * cos(t)); b = max(b, q * cos(t)); c = max(c, q * sin(t)); } return { left: .5 + a, right: .5 + b, bottom: .5 + c, mm: Math.round((b - a) * MM) }; })();
