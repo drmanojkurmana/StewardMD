@@ -89,6 +89,9 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 
 - [ ] **AnatoMotion.** Brachialis does most of elbow flexion; triceps lengthens. The 3D arm is a simplified model. **UNCHECKED**
 - [ ] **KardiQ X.** Rate is 300 divided by large boxes. Sum. **UNCHECKED:** over 100 fast, under 60 slow.
+- [ ] **KardiQ X, 3D heart.** Reference anatomy (BodyParts3D, adult male), seen from the front, patient's left on the reader's right. Labels closed: aorta, right atrium, right ventricle, pulmonary trunk,
+  left auricle, left ventricle. Labels open (one frontal cut): aortic, tricuspid, pulmonary and mitral valve, right and left ventricle. The atria draw in first, the ventricles about 0.1 seconds later;
+  a faster heart shortens both. The leaflets stay still. **UNCHECKED:** do the twelve labels point to the right structures, and may the beat be taught this way?
 - [ ] **SknX 3D block.** Horny layer, epidermis with ridges, dermis with collagen, deep and upper vessels, curved hair follicle with the bulb in the deep dermis, oil gland opening into the canal, small muscle below it, coiled sweat gland with a duct to a pore, fat.
   Top layers are drawn thicker than life so they can be read. **UNCHECKED**
 - [ ] **ResearchMD.** Sample size for one proportion: 6% margin needs 267. Sum.

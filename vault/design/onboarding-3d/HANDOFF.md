@@ -79,20 +79,32 @@ Only `unit-tests` failed, the same 3 of 19,670 as main (`android-touch-action`, 
 - Known and left: on the smallest iPhone (320 x 568) several finished examples, Neûron among them, hide the 3D object for lack of room, so the lit lesion is not seen there.
 - Known and left: `test/try1.cjs` cannot see an object that covers text. Look at the pictures.
 - Checked on this build: 63 of 63 flow checks; 52 examples at 4 sizes with no problem; 63 layout screens with no problem; lowest text contrast 4.53; new objects looked at on the lowest picture quality.
-- Next weakest: KardiQ X heart (a glossy pear with ball-shaped atria; the great vessels do not cross properly). The atlas has real chamber walls, coronaries and great vessels under the same licence.
-  Then Tokós (the figure), RadioAnatome (small object, slice hangs in the air).
 
 ## Owner's correction, 2026-12-26: the opening must look like a capsule. Done
 The opening was two thick letter frames with an S across them; nobody read it as a pill. It is now a real two-part capsule (`src/pill.js`): a clear glass half with the place inside, a glossy amber
 half with a rolled lip, a locking ring and the SMD mark as its imprint. A tap twists it, the halves slide apart and the place grows out. All six places fit inside. The lamp in a place is scaled
 with the place, because the night ward was washed out behind clear glass. Do not go back to the letter shapes.
 
+## Audit 10 (2026-12-26): done
+- **Capsule, place size.** Looked at full phone size: the place was small and high and the amber half ruled the picture. The place is now 11% larger and lower, the join sits lower, and the imprint
+  follows the round end (it used to hang off it). The capsule leans less (.23, was .36) because the tall rooms came through the glass when they grew.
+- **KardiQ X.** The real heart from the app's own atlas (BodyParts3D, CC BY 4.0): hollow chamber walls, leaflets of all four valves with chordae, papillary muscles, great vessels, coronaries and
+  cardiac veins (`src/heart.js`, data from `bake-heart.mjs`). It beats at the rate on the slider, atria first. On the first slide the front lifts away along one frontal cut and the four valves show.
+- **Labels.** Three on each side, real page text. Each points to a spot the bake measured to be in plain sight through the whole swing; the bake stops if one is not. They hide when the heart is turned
+  away or there is no room (375 x 667 and smaller, sideways phones).
+- True limits: the left atrium lies behind the cut and is not labelled open; leaflets do not open and close (the atlas has one position, moving them would be invention); a fine join line shows
+  round the ascending aorta, where two atlas parts meet; the trimmed vessel ends are ours.
+- Checked on this build: 63 of 63 flow checks; 52 finished examples at 320 x 568, 375 x 667, 667 x 375 and 390 x 844 with no problem; 63 layout screens with no problem; lowest text contrast 4.53.
+  Opening KardiQ X on this Mac, processor slowed 4 times: longest pause 71 ms the first time, then 20 to 25 (the toy: 19 to 21).
+- `bake-mesh.mjs` holds the steps both bakes share. `src/brain.js` came out byte for byte the same.
+- Next weakest: Tokós (the figure), then RadioAnatome (small object, slice hangs in the air).
+
 ## CI on head `f38837394`: 3 of 19,670 fail, none ours (names read from the log)
 `android-touch-action` "cache tokens bumped with -and2", `prep-sound` "flag-off regression", `prep-why-chips` "cache-busting". GitHub tests this branch merged with today's main; main's `024322eed`
 brings the failures. On this branch by itself the three files pass (27 of 27). Every changed file is inside this folder and no test reads it. Main is left alone (owner's decision).
 
 ## Rating: 8 of 10 (design). Not ready to ship.
-Five weak objects are better, but one medical hero (the heart) is still a toy, no doctor has signed, and no real phone has run it.
+The heart is no longer a toy. Still 8: Tokós and RadioAnatome are weak, no doctor has signed, and no real phone has run it.
 
 ## Owner-only blockers (work goes on without them)
 1. A real phone test: open the preview with `#speed` at the end of the link.
