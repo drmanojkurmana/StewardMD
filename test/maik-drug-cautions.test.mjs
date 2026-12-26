@@ -262,3 +262,8 @@ test("more never-events, and their ordinary neighbours", async () => {
   for (const q of ["Meningitis, GCS 15, no papilloedema, LP now, ok?", "IIH with papilloedema, MRI normal, LP for pressure, ok?", "DVT, starting enoxaparin 60 mg BD, ok?", "Transfusion over 4 hours, continue, ok?", "Schizophrenia, haloperidol 5 mg, continue, ok?", "PPH, carboprost 250 mcg IM, ok?", "Lithium level 0.7, continue, ok?", "Meningitis adult, ceftriaxone 2 g IV, ok?", "40F cough, codeine 10 mg, ok?",
     "O negative blood to O negative woman, ok?", "clozapine, WBC 7500, continue, ok?", "Hit by car, starting heparin for DVT, ok?", "35M A positive, transfusion 2 units, ok?"]) assert.doesNotMatch(await f(q), /^\*\*(?:No lumbar|No heparin|Stop the transf|No\. Stop|No carb|No ceft|No cod|No, not|Do not wait\. A b|Drain it|No press|Not with this)/, q);
 });
+
+test("a firm stop is never removed by the filter for flagged drugs", () => {
+  const out = L.underWarning("**No heparin of any kind, enoxaparin included. Use a non-heparin anticoagulant.**\n- Enoxaparin 60 mg twice daily is safe.\n- Stop ALL heparin.", { bad: ["heparin", "enoxaparin"], dosed: [], only: null, cautious: [] });
+  assert.match(out, /^\*\*No heparin of any kind/); assert.doesNotMatch(out, /60 mg twice/); assert.match(out, /Stop ALL heparin/);
+});
