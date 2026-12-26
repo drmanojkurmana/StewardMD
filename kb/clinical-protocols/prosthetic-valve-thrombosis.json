@@ -1,0 +1,286 @@
+{
+  "id": "prosthetic-valve-thrombosis",
+  "title": "Prosthetic heart valve thrombosis",
+  "subject": "cardiology",
+  "population": "Adults",
+  "basis": "international",
+  "setting": "Emergency department, CCU, ICU, cardiac surgical centre, district hospital before transfer",
+  "aliases": [
+    "PVT",
+    "mechanical valve thrombosis",
+    "stuck valve",
+    "obstructed prosthetic valve",
+    "prosthetic valve clot",
+    "MVR stuck valve",
+    "AVR thrombosis",
+    "valve click muffled",
+    "bioprosthetic valve thrombosis",
+    "HALT",
+    "valve mein clot",
+    "nakli valve jam"
+  ],
+  "summary": "Assess airway, oxygen, ECG, INR and bedside echo immediately for any prosthetic valve patient with new dyspnoea, shock, embolism or a muffled click. Start weight-based IV unfractionated heparin if there is no bleeding, call a Heart Team, and choose urgent surgery or low-dose slow alteplase (25 mg IV over 6 to 25 hours, no bolus); streptokinase is an India option.",
+  "sections": [
+    {
+      "kind": "recognise",
+      "title": "Recognise immediately",
+      "items": [
+        "Suspect prosthetic valve thrombosis (PVT) with new or worsening dyspnoea, pulmonary oedema, syncope, chest pain, low output or systemic embolism in any prosthetic valve patient (SBC, 2026).",
+        "Listen for a muffled or absent mechanical valve click and a new stenotic murmur (SBC, 2026).",
+        "Ask about missed warfarin or acenocoumarol doses, interacting drugs, diet changes, pregnancy or recent surgery (SBC, 2026).",
+        "Risk is highest in mechanical mitral valves and within the first 3 months after surgery, though PVT can occur any time INR is low (SBC, 2026).",
+        "Rule out infective endocarditis if fever, new AV block or emboli occur: draw blood cultures before antibiotics (see Infective endocarditis: diagnosis, empirical therapy and surgery). Avoid fibrinolysis if suspected (FDA Activase, 2022)."
+      ]
+    },
+    {
+      "kind": "immediate",
+      "title": "First steps in the first minutes",
+      "items": [
+        "Give oxygen, sit upright in pulmonary oedema, attach continuous ECG and pulse oximetry, and place two IV lines.",
+        "Use diuretics gently for pulmonary oedema; avoid routine IV nitrates before echo because preload drop can cause hypotension (FDA Nitroglycerin, 2023). See Acute (decompensated) heart failure and pulmonary oedema.",
+        "Send urgent PT/INR, aPTT, CBC, creatinine, electrolytes, liver panel, group and crossmatch, and blood cultures if febrile (SBC, 2026).",
+        "If no active bleeding, start weight-based IV unfractionated heparin (UFH) per hospital nomogram after baseline INR, aPTT and platelets. Target aPTT 1.5 to 2 times normal, rechecked every 6 hours (FDA Heparin, 2024; GCSP, 2024).",
+        "During fibrinolysis, avoid IM injections, internal jugular and subclavian central lines, and unnecessary arterial punctures to prevent noncompressible bleeding (FDA Activase, 2022).",
+        "Call the Heart Team early; if your hospital lacks echo or cardiac surgery, stabilise, start IV UFH, check INR and arrange urgent transfer to a cardiac surgical centre.",
+        "If severe shock prevents safe transfer, give monitored fibrinolysis only after excluding bleeding contraindications (FDA Activase, 2022; Indian Heart J, 2025)."
+      ]
+    },
+    {
+      "kind": "investigations",
+      "title": "Confirm the diagnosis and find the cause",
+      "items": [
+        "Do urgent transthoracic echocardiography (TTE) first to assess gradients, leaflet motion and ventricular function; compare with post-implant baseline (JPM, 2023).",
+        "Obstruction is supported by a mean gradient rise over 50% from baseline or 10 mmHg or more across a mechanical aortic valve (SBC, 2026).",
+        "Mitral obstruction: pressure half-time over 200 ms and Doppler velocity index over 2.2 with restricted disc motion (JPM, 2023).",
+        "Aortic obstruction: acceleration time over 100 ms and AT/ET ratio over 0.37 (JPM, 2023).",
+        "Do not rely on mean gradient alone during tachycardia; it is valid at heart rate 60 to 80/min because fast rate raises gradients (JPM, 2023).",
+        "Order transoesophageal echocardiography (TOE) for thrombus size, mobility and left atrial clot; add cinefluoroscopy to confirm restricted disc motion (SBC, 2026; JPM, 2023).",
+        "In stable patients, 4D cardiac CT helps separate thrombus from pannus; pannus typically attenuates above 150 to 200 HU (JPM, 2023)."
+      ]
+    },
+    {
+      "kind": "treatment",
+      "title": "Choose surgery, fibrinolysis or anticoagulation",
+      "items": [
+        "Involve a Heart Team (cardiologist, cardiac surgeon, cardiac anaesthetist, intensivist) early for every case (SBC, 2026).",
+        "Urgent surgery is favoured for left-sided obstructive PVT in NYHA class IV or shock with low operative risk, thrombus over 0.8 cm2 or mobile left-sided clot, left atrial clot, recurrent thrombosis, suspected pannus, or lysis contraindications (SBC, 2026; JPM, 2023).",
+        "In NYHA class I to III, reported redo surgical mortality is 4 to 5% with embolic stroke or intracranial haemorrhage under 1% (SAFE-PVT, 2024).",
+        "Low-dose slow or ultraslow fibrinolysis is reasonable when surgery is unavailable or very high risk, in right-sided PVT, or in first-episode NYHA class I to III with thrombus 0.8 cm2 or smaller and no left atrial clot (PROMETEE, 2015; SBC, 2026).",
+        "In India, fibrinolysis is widely used first line where round-the-clock redo cardiac surgery is unavailable or unaffordable (SAFE-PVT, 2024; Indian Heart J, 2025).",
+        "Non-obstructive mechanical PVT in a stable patient: give IV UFH and optimise VKA therapy. Reassess with repeat imaging after 5 to 7 days and escalate if thrombus persists (SBC, 2026)."
+      ]
+    },
+    {
+      "kind": "treatment",
+      "title": "Fibrinolytic regimens and contraindications",
+      "items": [
+        "Default for stable patients in NYHA I to III, alteplase ultra-slow (PROMETEE): 25 mg IV over 25 hours (1 mg/h), no bolus; prepare fresh syringes every 8 hours because reconstituted drug has no preservative. Failure is higher in NYHA IV (PROMETEE, 2015; FDA Activase, 2022).",
+        "For more symptomatic patients when surgery is not possible, alteplase slow (TROIA): 25 mg IV over 6 hours without bolus, repeated as needed; 85.5% success and 10.5% overall complications (TROIA, 2013).",
+        "Repeated 25 mg slow (6 hour) or ultra-slow (25 hour) alteplase sessions (median total 59 mg) achieved 90.4% success with 2.4% 3-month mortality (HATTUSHA, 2022).",
+        "Streptokinase (India option): 250,000 IU IV loading infusion over 30 to 60 minutes (do not push rapidly), then 100,000 IU/hour continuous IV infusion (Heart Views, 2025; GCSP, 2024).",
+        "Stop streptokinase if there is no haemodynamic improvement at 24 hours, and do not extend past 72 hours. Avoid streptokinase in prior exposure or allergy (Heart Views, 2025).",
+        "Tenecteplase (specialist-only, off-label): weight-based bolus achieved 97.5% success vs 81.5% with slow alteplase in one Indian RCT. Never substitute STEMI (up to 50 mg) or stroke bolus doses (TENET, 2026; FDA TNKase, 2025).",
+        "Tenecteplase precipitates with dextrose solutions; flush lines with normal saline before and after (FDA TNKase, 2025). See ST-elevation myocardial infarction (STEMI): reperfusion.",
+        "Absolute contraindications: active internal bleeding, recent stroke, intracranial or intraspinal surgery or serious head trauma within 3 months, intracranial mass, AVM or aneurysm, or bleeding diathesis (FDA Activase, 2022).",
+        "Weigh major bleeding risks before lysis: BP above 175/110 mmHg, subacute bacterial endocarditis, acute pericarditis, recent GI or GU bleeding, or recent trauma (FDA Activase, 2022)."
+      ]
+    },
+    {
+      "kind": "monitoring",
+      "title": "Monitor response and restart anticoagulation",
+      "items": [
+        "During lysis, monitor for major bleeding, stroke and thromboembolism; streptokinase carries higher risks of hypotension and anaphylaxis (JAHA, 2024; Cureus, 2023).",
+        "If intubation is needed during or soon after lysis, use the most experienced airway operator and gentle technique; traumatic intubation can cause fatal bleeding (FDA Activase, 2022).",
+        "Repeat bedside TTE every 2 to 6 hours during infusion (or at 24 hours) and check cinefluoroscopy to confirm disc motion (Heart Views, 2025; GCSP, 2024).",
+        "Complete response is normal leaflet mobility with over 50% mean gradient drop (or over 75% thrombus or gradient reduction by unit criteria); under 20% drop indicates failure (Heart Views, 2025; GCSP, 2024).",
+        "If major bleeding occurs, stop the lytic immediately. See Anticoagulant-associated bleeding: reversal.",
+        "Hold IV UFH while alteplase is running; do not run both together. Near the end of the infusion or right after it, if there is no bleeding, restart UFH when aPTT or thrombin time is 2 times normal or less (FDA Activase, 2022).",
+        "Bridge to warfarin or acenocoumarol to target INR 2.5 (2.0 to 3.0) for aortic or 3.0 (2.5 to 3.5) for mitral mechanical valves without extra risk factors (SBC, 2026)."
+      ]
+    },
+    {
+      "kind": "escalate",
+      "title": "When to escalate or transfer",
+      "items": [
+        "Transfer immediately to a cardiac surgical centre for cardiogenic shock, failed lysis (under 20% gradient fall or no improvement at 24 hours), major bleeding or systemic embolism (Heart Views, 2025; SBC, 2026).",
+        "Escalate to surgery early when symptoms exceed 7 days, as thrombolytic response drops beyond 7 days (Heart Views, 2025).",
+        "Coagulation tests are unreliable during active alteplase infusion because residual drug degrades fibrinogen in the blood tube (FDA Activase, 2022)."
+      ]
+    },
+    {
+      "kind": "special",
+      "title": "Pregnancy and bioprosthetic valves",
+      "items": [
+        "Pregnancy: a mechanical valve is mWHO class III (high risk), requiring care from a multidisciplinary Pregnancy Heart Team (ESC summary, 2020; Healthcare, 2023).",
+        "Pregnancy anticoagulation: warfarin causes dose-dependent foetal embryopathy or fetopathy; LMWH avoids placental crossing but needs anti-Xa monitoring (Cardiol Clin, 2021; MDCVJ, 2024).",
+        "Bioprosthetic valve thrombosis (NYHA class I or II without obstruction): treat with oral anticoagulation and outpatient imaging surveillance; escalate if obstructive or unstable (SBC, 2026).",
+        "Subclinical leaflet thrombosis (HALT) after TAVI: start or adjust oral anticoagulation and arrange serial imaging to exclude progression (SBC, 2026)."
+      ]
+    },
+    {
+      "kind": "pitfalls",
+      "title": "Common pitfalls",
+      "items": [
+        "Giving rapid high-dose alteplase (100 mg) when low-dose slow infusion is suitable; higher bolus doses increase bleeding and mortality (TROIA, 2013).",
+        "Missing prosthetic valve endocarditis behind a suspected clot; always exclude fever and infection first (JPM, 2023).",
+        "Sending the patient home without fixing why INR dropped, such as missed doses, cost, interactions or lack of local INR testing (Indian Heart J, 2025; GCSP, 2024).",
+        "Re-using streptokinase in a patient who already received it, risking allergy and antibody neutralisation (Heart Views, 2025).",
+        "Giving routine IV nitrates before echo in obstructive PVT, dropping preload and precipitating collapse (FDA Nitroglycerin, 2023)."
+      ]
+    }
+  ],
+  "drugs": [
+    {
+      "name": "Alteplase (ultra-slow low-dose, PROMETEE)",
+      "dose": "25 mg IV continuous infusion over 25 hours (1 mg/h), no bolus; split into fresh syringes used within 8 hours of reconstitution",
+      "notes": "No preservative in reconstituted alteplase. Default for stable patients in NYHA I to III; repeat only with specialist guidance (PROMETEE, 2015; FDA Activase, 2022)."
+    },
+    {
+      "name": "Alteplase (slow low-dose, TROIA)",
+      "dose": "25 mg IV continuous infusion over 6 hours, no bolus; repeat sessions only with specialist guidance (median total 59 mg in HATTUSHA)",
+      "notes": "For more symptomatic patients when surgery is not possible (TROIA, 2013). Reconstituted solution must be used within 8 hours."
+    },
+    {
+      "name": "Streptokinase",
+      "dose": "250,000 IU IV loading infusion over 30 to 60 minutes (do not push rapidly), then 100,000 IU/hour continuous IV infusion; stop at 24 hours if no improvement, max 72 hours",
+      "notes": "Lower-cost India option. Avoid with allergy or prior streptokinase exposure. Monitor closely for hypotension."
+    },
+    {
+      "name": "Unfractionated heparin (UFH)",
+      "dose": "Weight-based IV bolus and infusion per hospital nomogram after baseline INR, aPTT and platelets. Target aPTT 1.5 to 2 times normal; recheck every 6 hours",
+      "notes": "Initial bridge before imaging or surgery and for non-obstructive PVT. Hold while alteplase is running. Restart near the end of the infusion or right after it, if there is no bleeding, when aPTT or thrombin time is 2 times normal or less (FDA Heparin, 2024; FDA Activase, 2022)."
+    },
+    {
+      "name": "Tenecteplase",
+      "dose": "Off-label, specialist-only: alternative slow infusion is 25 mg IV over 6 hours, repeated up to max 100 mg",
+      "notes": "Never substitute STEMI (up to 50 mg) or stroke bolus doses. Incompatible with dextrose solutions; flush lines with normal saline (FDA TNKase, 2025; Indian Heart J, 2025)."
+    }
+  ],
+  "sources": [
+    {
+      "org": "Brazilian Society of Cardiology (SBC)",
+      "title": "Brazilian Guideline for Valvular Heart Disease - 2026 (Section 12: Prosthetic Valve Thrombosis)",
+      "year": 2026,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13862469/"
+    },
+    {
+      "org": "PROMETEE Trial (Am Heart J)",
+      "title": "Ultraslow thrombolytic therapy: The Ultra-slow PROMETEE trial",
+      "year": 2015,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26299240/"
+    },
+    {
+      "org": "TROIA Trial (JACC Cardiovasc Imaging)",
+      "title": "Comparison of different TEE-guided thrombolytic regimens for prosthetic valve thrombosis: the TROIA trial",
+      "year": 2013,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23489534/"
+    },
+    {
+      "org": "HATTUSHA Study (J Am Coll Cardiol)",
+      "title": "Thrombolysis or Surgery in Patients With Obstructive Mechanical Valve Thrombosis: The Multicenter HATTUSHA Study",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35272803/"
+    },
+    {
+      "org": "TENET RCT (JAMA Cardiol, AIIMS New Delhi)",
+      "title": "Tenecteplase vs Alteplase in Mechanical Prosthetic Heart Valve Thrombosis",
+      "year": 2026,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12676476/"
+    },
+    {
+      "org": "SAFE-PVT (Indian Heart J)",
+      "title": "Surgery compared to fibrinolytic therapy for symptomatic left-sided prosthetic heart valve thrombosis: rationale and design",
+      "year": 2024,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11329034/"
+    },
+    {
+      "org": "Indian Heart J",
+      "title": "A cross-sectional study on the incidence of prosthetic valve thrombosis and its outcome treated with fibrinolysis in a tertiary care hospital",
+      "year": 2025,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12138089/"
+    },
+    {
+      "org": "Heart Views (ABVIMS & Dr. RML Hospital, New Delhi)",
+      "title": "Time to Thrombolysis and Outcomes in Patients with Left-sided Prosthetic Valve Thrombosis",
+      "year": 2025,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12571094/"
+    },
+    {
+      "org": "Global Cardiology Science & Practice",
+      "title": "Clinical profile, management strategy, and outcomes of patients with prosthetic valve thrombosis",
+      "year": 2024,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11807422/"
+    },
+    {
+      "org": "J Pers Med",
+      "title": "Diagnosis of Left-Sided Mechanical Prosthetic Valve Thrombosis: A Pictorial Review",
+      "year": 2023,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10301355/"
+    },
+    {
+      "org": "FDA / DailyMed",
+      "title": "Activase (alteplase) prescribing information",
+      "year": 2022,
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c669f77c-fa48-478b-a14b-80b20a0139c2"
+    },
+    {
+      "org": "FDA / DailyMed",
+      "title": "TNKase (tenecteplase) prescribing information",
+      "year": 2025,
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e647640d-c395-4b4b-a0be-1162f9c21d84"
+    },
+    {
+      "org": "FDA / DailyMed",
+      "title": "Heparin Sodium Injection prescribing information",
+      "year": 2024,
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cece935c-1c0a-4949-b023-d6df3d53fbfa"
+    },
+    {
+      "org": "FDA / DailyMed",
+      "title": "Nitroglycerin Injection prescribing information",
+      "year": 2023,
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3de5231c-f5c0-4c9b-ac73-7cf051530a62"
+    },
+    {
+      "org": "Journal of the American Heart Association",
+      "title": "Surgery Versus Thrombolytic Therapy for the Management of Left-Sided Prosthetic Valve Thrombosis: A Systematic Review and Meta-Analysis",
+      "year": 2024,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11681445"
+    },
+    {
+      "org": "Cureus",
+      "title": "A Systematic Review of the Efficacy and Safety of Tenecteplase Versus Streptokinase in the Management of ST-Elevation Myocardial Infarction",
+      "year": 2023,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10518219"
+    },
+    {
+      "org": "Wiener klinische Wochenschrift (ESC 2018 summary)",
+      "title": "What is new in the 2018 ESC guidelines for the management of cardiovascular diseases during pregnancy",
+      "year": 2020,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7035233"
+    },
+    {
+      "org": "Healthcare (Basel)",
+      "title": "Pregnancy in Patients with Moderate and Highly Complex Congenital Heart Disease",
+      "year": 2023,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10253212"
+    },
+    {
+      "org": "Cardiology Clinics",
+      "title": "Valvular Heart Disease in Pregnancy",
+      "year": 2021,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8340680"
+    },
+    {
+      "org": "Methodist DeBakey Cardiovascular Journal",
+      "title": "Valvular Heart Disease in Pregnancy",
+      "year": 2024,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10941694"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "compiled": "2026-12-24",
+    "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine"
+  }
+}
