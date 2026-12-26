@@ -284,3 +284,23 @@ test("weekly drugs, dengue and myasthenia: a clear stop, brand or generic", asyn
   for (const [q, re] of [["45F on Folitrax 15 mg daily, ok?", /^\*\*No\. Low-dose methotrexate is taken once a WEEK/], ["55M dengue platelets 40k, Combiflam for fever, ok?", /^\*\*No NSAID in dengue/], ["30M myasthenia, Azee 500 for sore throat, ok?", /^\*\*Not without specialist advice/]]) assert.match(await f(q), re, q);
   for (const q of ["45F on Folitrax 15 mg weekly, folic acid 5 mg daily, ok?", "ALL, high-dose methotrexate day 1, ok?", "55M dengue, Dolo 650 for fever, ok?", "30M sore throat, Azee 500, ok?"]) assert.doesNotMatch(await f(q), /once a WEEK|No NSAID in dengue|myasthenic crisis/, q);
 });
+
+test("misspelt and shortened drug names still get their warnings", async () => {
+  const F = window.DrugFuzzy; window.DrugFuzzy = require("../kb/ai/drug-fuzzy.js");
+  try {
+    for (const [q, r] of [["70M egfr 20 metfromin 1g", "70M egfr 20 metformin 1g"], ["penicilin allergy, inj pip taz 4.5 g", "penicillin allergy, inj piperacillin-tazobactam 4.5 g"], ["asthma, propanolol 20", "asthma, propranolol 20"], ["cr 3 genta 240", "creatinine 3 genta (gentamicin) 240"], ["bp 70/40, amlod 5", "bp 70/40, amlod (amlodipine) 5"]]) assert.equal(L.generic(q), r);
+    for (const q of ["Cr 90 mL/min clearance", "patient with aspiration and dilated pupils", "calcium low, insulin 10 units", "thiamine 200 mg", "chest pain since morning"]) assert.equal(L.generic(q), q);
+    assert.match(await safe(L.generic("asthma pt, propanolol 20 mg ok?")), /Propranolol in asthma/);
+    const C = L.allergyCheck({ question: L.generic("penicilin allergy, inj pip taz 4.5 g ok?"), history: [] }); assert.match(C.lines[0], /Do not give piperacillin/);
+    const f = async (q) => (await L.factAnswer({ question: L.generic(q), asked: L.generic(q), history: [] })) || ""; assert.match(await f("bp 70/40, giving amlod 5 ok?"), /Do not give a blood pressure drug/); assert.match(await f("GI bleed active, starting clexan 60 bd ok?"), /Not while the bleeding/); assert.match(await f("hypoglycemia 35, giving insulin 10u ok?"), /^\*\*No insulin now/); assert.doesNotMatch(await f("K 6.8, giving insulin with dextrose, sugar 180, ok?"), /No insulin now/);
+  } finally { window.DrugFuzzy = F; }
+});
+
+test("no two helpers in maik-local.js share a name", () => {
+  // A second MISSPELT silently replaced the list of misspelt illnesses (2026-12-26).
+  const n = [...src.matchAll(/^  (?:var|function) ([A-Za-z_]\w*)/gm)].map((m) => m[1]); assert.deepEqual([...new Set(n.filter((x, i) => n.indexOf(x) !== i))], []);
+});
+test("aspirin for a child is stopped without a fever too, and not where a specialist gives it", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  assert.match(await f("5 yr old, aspirin 150 ok?"), /^\*\*No aspirin for a child/); for (const q of ["5 yr old with Kawasaki disease, aspirin dose?", "8yo rheumatic fever carditis, aspirin ok?", "45M chest pain, aspirin 325 ok?"]) assert.doesNotMatch(await f(q), /No aspirin for a child/, q);
+});
