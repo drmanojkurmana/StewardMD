@@ -112,20 +112,47 @@
   // multilingual files. smd_voice_en_med = "0" goes back to the previous English models.
   var EN_MED = "small-med2-q8_0", EN_MED_BIG = "large-v3-turbo-med2-q5_0";
   function enMedOn() { try { return localStorage.getItem("smd_voice_en_med") !== "0"; } catch (e) { return true; } }
-  // One model for every language, always decoded with "en" (it was trained that way; the tag does not pick the language it writes).
-  // It takes Auto, Hindi, Telugu, Tamil and Kannada. English picked by hand keeps its own model, which is better at English.
-  // Used only once its file is on the phone; until then every language keeps its old route. smd_voice_one = "0" turns it off.
-  var ONE_MODEL = "one-small-q8_0", _oneReady = false;
+  /* Two voice models (owner 2026-12-26: "no confusion").
+   *   Mai-Voice Compact: every language and mixed talk, every phone. Always decoded with "en": it was trained that way, and the
+   *     tag does not pick the language it writes.
+   *   Mai-Voice Jumbo: English medical speech only, on iPhones and iPads with the memory for it (voiceTier()).
+   * The app picks; nobody is asked. RETIRED files are never downloaded again: one already on the phone keeps working until
+   * Compact has arrived, then retireOld() removes it. smd_voice_one = "0" goes back to the old models and their downloads. */
+  var ONE_MODEL = "one-small-q8_0", JUMBO = EN_MED_BIG, _have = {};
+  var RETIRED = ["small-q8_0", EN_MED, "telugu-small-q8_0", HI_MODEL, "large-v3-turbo-q5_0", "small.en-q5_1"];
   function oneModelOn() { try { return localStorage.getItem("smd_voice_one") !== "0"; } catch (e) { return true; } }
-  function checkOne() {
+  function oneReady() { return !!_have[ONE_MODEL] && oneModelOn(); }
+  // What is on this phone now. Kept in _have, so the synchronous pickModel() is right.
+  function checkHave() {
     var N = window.SMD_NATIVE;
-    if (!(oneModelOn() && N && N.whisperModelInstalled)) return Promise.resolve(_oneReady);
-    return N.whisperModelInstalled(ONE_MODEL).then(function (r) { return (_oneReady = !!(r && r.installed)); }, function () { return _oneReady; });
+    if (!(N && N.whisperModelInstalled)) return Promise.resolve(_have);
+    return Promise.all([ONE_MODEL, JUMBO].concat(RETIRED).map(function (k) {
+      return N.whisperModelInstalled(k).then(function (r) { _have[k] = !!(r && r.installed); }, function () {});
+    })).then(function () { return _have; });
   }
   // The model this phone should have for a language, on the phone yet or not.
-  function wantModel(lang) { return oneModelOn() && lang !== "en" ? ONE_MODEL : whisperModel(lang); }
+  function wantModel(lang) {
+    if (!oneModelOn()) return oldModel(lang);
+    return lang === "en" && !isAndroidNative() && voiceTier() === "ultimate" ? JUMBO : ONE_MODEL;
+  }
   function whisperModel(lang) {
-    if (_oneReady && oneModelOn() && lang !== "en") return ONE_MODEL;
+    if (!oneModelOn()) return oldModel(lang);
+    var want = wantModel(lang), old = oldModel(lang);
+    if (_have[want]) return want;
+    if (lang === "en" && _have[JUMBO] && !isAndroidNative()) return JUMBO;
+    if (_have[ONE_MODEL]) return ONE_MODEL;
+    return _have[old] ? old : _have[PROBE_MODEL] ? PROBE_MODEL : want;
+  }
+  // Remove the retired files, once Compact is here and nothing is recording.
+  function retireOld() {
+    var N = window.SMD_NATIVE;
+    if (!oneReady() || _active || !(N && N.deleteWhisperModel)) return Promise.resolve(0);
+    var old = RETIRED.filter(function (k) { return _have[k]; });
+    return old.reduce(function (p, k) {
+      return p.then(function () { return N.deleteWhisperModel(k).then(function () { _have[k] = false; }, function () {}); });
+    }, Promise.resolve()).then(function () { return old.length; });
+  }
+  function oldModel(lang) {
     // Hindi specialist (flag-gated, every tier): mirrors the Telugu route. Placed FIRST so it wins
     // over both the tiers-off and tiers-on en/hi branches below.
     if (lang === "hi" && hiModelOn()) return HI_MODEL;
