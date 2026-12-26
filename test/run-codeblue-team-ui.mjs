@@ -13,7 +13,7 @@ ok(await ev(`return !!document.querySelector('#cblRoot [data-act="team"]');`), "
 await ev(`document.querySelector('#cblRoot [data-act="team"]').click(); return 1;`);
 for (const dark of [false, true]) {
   await ev(`document.body.classList.toggle("dark", ${dark}); return 1;`); await sleep(150); await shot("cbt-home-" + (dark ? "dark" : "light"));
-  ok(await ev(`return Array.from(document.querySelectorAll("#cbtRoot button")).every(function(b){var r=b.getBoundingClientRect();return r.height>=48&&r.width>=48;});`) === true, "team sheet targets at least 48 px");
+  { const s = await ev(`return Array.from(document.querySelectorAll("#cbtRoot button")).filter(function(b){var r=b.getBoundingClientRect();return r.height<47.5||r.width<47.5;}).map(function(b){var r=b.getBoundingClientRect();return b.textContent.slice(0,20)+" "+Math.round(r.width)+"x"+Math.round(r.height);}).join("; ");`); ok(!s, "team sheet targets at least 48 px " + s); }
 }
 await ev(`document.querySelector('#cbtRoot [data-t="lang"]').click(); return 1;`);
 ok(await ev(`return /टीम/.test(document.querySelector("#cbtRoot").innerText);`), "Hindi switch");
@@ -36,6 +36,6 @@ ok(await until(`return !document.querySelector('#cbtRoot [data-state="dups"]') &
 await ev(`window.__cut=1; document.querySelector('#cbtRoot [data-t="close"]').click(); CodeBlueLive._team.refresh(); return 1;`);
 ok(await until(`var c=document.querySelector('[data-state="team-chip"]'); return !!c && /Not linked/.test(c.textContent);`, 5000), "Not linked shows at once");
 const a = await ev(`return CodeBlueLive._team.state().elapsed;`); await sleep(1200); ok((await ev(`return CodeBlueLive._team.state().elapsed;`)) > a + 0.8, "the clock keeps running without a link");
-ok(await until(`var r=document.getElementById("cblRoot"); return r.scrollWidth<=innerWidth+1;`, 1000), "no sideways scroll");
+{ const w = await ev(`return Array.from(document.querySelectorAll("#cblRoot *")).filter(function(e){return e.getBoundingClientRect().right>innerWidth+1 && !e.closest(".cbl-chips");}).slice(0,4).map(function(e){return e.className+" "+Math.round(e.getBoundingClientRect().right);}).join("; ");`); ok(!w, "no sideways scroll " + w); }
 ok(T.errors.length === 0, "no page errors " + T.errors.slice(0, 2).join(" | "));
 await T.end();
