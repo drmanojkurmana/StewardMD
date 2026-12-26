@@ -84,6 +84,10 @@
       desc: "Lung sounds course (owner 2026-12-16, his recorded lessons), the same engine as the heart course, with a breath " +
         "drawing and a chest map (clinix-sounds.js). Off (?clinixlung=0): the row is hidden."
     },
+    smd_pocketsteth: { // pocketsteth
+      type: "bool", def: true, query: "pocketsteth", // pocketsteth
+      desc: "PocketSteth phone-microphone learning tool (owner 2026-12-26: on for everyone). Off (?pocketsteth=0): the row is hidden." // pocketsteth
+    }, // pocketsteth
     smd_clinix_haptics: {
       type: "bool", def: true, query: "clinixhaptics",
       desc: "Haptic feedback on lesson turns and answer checks (iOS native only)."
