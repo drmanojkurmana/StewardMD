@@ -810,16 +810,6 @@ export function buildSearchIndex(manifest) {
     }
   }
 
-  for (const m of manifest.molecules || []) {
-    hits.push({
-      kind: m.variant === "mito" || m.variant === "nucleosome" ? "Organelle" : "Molecule",
-      title: m.title,
-      subtitle: m.target + " / " + m.drugClass,
-      search: (m.title + " " + m.id + " " + m.target + " " + m.drugClass + " " + m.category + " " + m.source).toLowerCase(),
-      action: { type: "molecule", molId: m.id }
-    });
-  }
-
   const muscles = manifest.muscleNames || [];
   for (let i = 0; i < muscles.length; i++) {
     const name = muscles[i];
@@ -914,6 +904,7 @@ function createRuntime() {
     colorByRegion: false,
     laterality: "all", // "all" | "L" | "R"
     isolatedKey: null,
+    hiddenParts: [], // [{scope,key,side,label}] removed structures, per view scope
     selected: null,
     sheetOpen: false,
     sheetFull: false,
@@ -1422,6 +1413,104 @@ function createRuntime() {
     needsRender = true;
   }
 
+  /* ---------- Removed (hidden) structures ----------
+     Remove hides every mesh of the selected key+side in the current view
+     scope. Hidden meshes are visible=false, so the raycaster picking below
+     (which filters on m.visible) passes straight through them to deeper
+     structures. Entries are scoped per view (whole / organ:<id> /
+     molecule:<id> for muM-Atlas steps) and survive mode switches until
+     restored from the Removed list, Show all, or Reset. */
+  function hiddenScope() {
+    if (state.mode === "organ") return "organ:" + state.organId;
+    if (state.mode === "molecule") return "molecule:" + state.molId;
+    return "whole";
+  }
+  function hiddenEntryId(e) { return e.scope + "|" + e.key + "|" + (e.side || ""); }
+  function isPartHidden(scope, key, side) {
+    return state.hiddenParts.some((e) => e.scope === scope && e.key === key &&
+      (!e.side || e.side === "M" || !side || side === "M" || e.side === side));
+  }
+  function meshHidden(ud) {
+    return !!ud && !!ud.key && isPartHidden(hiddenScope(), ud.key, ud.side || "");
+  }
+  function hiddenInScope() {
+    const scope = hiddenScope();
+    return state.hiddenParts.filter((e) => e.scope === scope);
+  }
+  function applyVisibility() {
+    if (state.mode === "whole") applyWholeBodyVisibility();
+    else if (state.mode === "organ") applyOrganStyles();
+    else {
+      for (const m of activeMeshes) {
+        if (meshHidden(m.userData)) m.visible = false;
+        else if (m.userData && m.userData.type === "nucleo") m.visible = !!state.nucleoVis[m.userData.key];
+        else m.visible = true;
+      }
+      needsRender = true;
+    }
+    rebuildLabelAnchors();
+    updateLabels();
+  }
+  function unhide(scope, key, side) {
+    const before = state.hiddenParts.length;
+    state.hiddenParts = state.hiddenParts.filter((e) =>
+      !(e.scope === scope && e.key === key && (!e.side || e.side === "M" || !side || side === "M" || e.side === side)));
+    return state.hiddenParts.length !== before;
+  }
+  function removeSelected() {
+    const sel = state.selected;
+    if (!sel || !sel.key || sel.type === "muscle" || sel.type === "organ" || sel.type === "molecule") return false;
+    const label = sel.title || sel.label || sel.key;
+    const entry = { scope: hiddenScope(), key: sel.key, side: sel.side || "", label };
+    if (!state.hiddenParts.some((e) => hiddenEntryId(e) === hiddenEntryId(entry))) {
+      state.hiddenParts.push(entry);
+    }
+    if (state.isolatedKey === sel.key) state.isolatedKey = null;
+    state.selected = null;
+    state.sheetOpen = true;
+    applyVisibility();
+    renderInspector();
+    renderRail();
+    announce(label + " removed. Tap a deeper structure, or restore it from the Removed list.");
+    return true;
+  }
+  function restoreHidden(id) {
+    const entry = state.hiddenParts.find((e) => hiddenEntryId(e) === id);
+    if (!entry) return;
+    state.hiddenParts = state.hiddenParts.filter((e) => e !== entry);
+    if (entry.scope === hiddenScope()) {
+      if (state.mode === "molecule") {
+        const m = activeMeshes.find((x) => x.userData && x.userData.key === entry.key);
+        state.selected = m ? { type: m.userData.type || "subunit", key: entry.key, label: entry.label, summary: m.userData.summary } : null;
+      } else {
+        state.selected = { type: "part", organId: state.organId, key: entry.key, side: entry.side, title: entry.label };
+      }
+      state.sheetOpen = true;
+    }
+    applyVisibility();
+    renderInspector();
+    renderRail();
+    announce(entry.label + " restored");
+  }
+  function showAllHidden() {
+    const scope = hiddenScope();
+    const had = state.hiddenParts.some((e) => e.scope === scope);
+    state.hiddenParts = state.hiddenParts.filter((e) => e.scope !== scope);
+    if (had) announce("All removed structures restored");
+    return had;
+  }
+  function removedHtml() {
+    const list = hiddenInScope();
+    if (!list.length) return "";
+    // One compact row so the sheet actions stay visible above the fold.
+    return '<div class="as-removed-list"><span class="as-removed-label">Removed</span>' +
+      list.map((e) =>
+        '<span class="as-removed-chip"><span>' + esc(e.label) + '</span>' +
+        '<button type="button" data-restore="' + esc(hiddenEntryId(e)) + '" aria-label="Restore ' + esc(e.label) + '">Restore</button></span>'
+      ).join("") +
+      '<button type="button" class="as-btn" data-sheet-act="showAll">Show all</button></div>';
+  }
+
   function applyWholeBodyVisibility() {
     if (state.mode !== "whole") return;
     const isIso = !!state.isolatedKey;
@@ -1447,6 +1536,7 @@ function createRuntime() {
       if (isIso && grp !== "muscles") {
         vis = ud.key === state.isolatedKey;
       }
+      if (meshHidden(ud)) vis = false;
       m.visible = vis;
 
       if (ud.key === "skin" && ud.fresnelMat) {
@@ -1503,7 +1593,7 @@ function createRuntime() {
       const ud = m.userData || {};
       const sideOk = state.laterality === "all" || !ud.side || ud.side === "M" || ud.side === state.laterality;
       const isoOk = state.isolatedKey ? standsAlone(ud) : !onlyOpened(ud);
-      m.visible = sideOk && isoOk;
+      m.visible = sideOk && isoOk && !meshHidden(ud);
       if (!m.visible) continue;
       const isMatch = isSel && isSelectedPart(ud, state.selected);
       const isShell = SHELL_KEYS.has(ud.key);
@@ -2128,6 +2218,7 @@ function createRuntime() {
       });
       if (tok !== loadToken) return;
       addParsedGlbToScene(parsed, organId);
+      if (opts && opts.selectPart) unhide("organ:" + organId, opts.selectPart.key, opts.selectPart.side || "");
       if (opts && opts.selectPart) {
         const sp = opts.selectPart;
         const found = parsed.nodes.find((n) => n.key === sp.key && (!sp.side || n.side === sp.side));
@@ -2447,6 +2538,7 @@ function createRuntime() {
     }
 
     dockAnim = state.molDocked ? 1 : 0;
+    for (const m of activeMeshes) if (meshHidden(m.userData)) m.visible = false;
     rebuildExplodeCenter();
     rebuildLabelAnchors();
     updateScaleBar();
@@ -3067,12 +3159,23 @@ function createRuntime() {
           '<span class="as-part-btn-main"><span class="as-part-dot" style="--dot:' + cssHex(colorHexForKey(p.key, 0x42cdb5)) + '"></span><span>' + esc(p.label) + "</span></span></button>";
       }).join("");
     } else {
-      railTitleEl.textContent = "Targets";
-      railSubEl.textContent = plural(manifest.molecules.length, "structure");
-      railBodyEl.innerHTML = manifest.molecules.map((m) =>
-        '<button type="button" class="as-part-btn' + (m.id === state.molId ? " is-active" : "") + '" title="' + esc(m.title) + '" data-jump-mol="' + esc(m.id) + '">' +
-        '<span class="as-part-btn-main"><span class="as-part-dot" style="--dot:' + (m.id === state.molId ? "#42cdb5" : "#5e7a99") + '"></span><span>' + esc(m.title) + "</span></span></button>"
-      ).join("");
+      // muM-Atlas molecular step: list this structure's parts (no Mol section).
+      const meta = manifest.molecules.find((m) => m.id === state.molId);
+      railTitleEl.textContent = meta ? meta.title : "Structure";
+      const seen = new Set(); const parts = [];
+      for (const m of activeMeshes) {
+        const ud = m.userData || {};
+        if (!ud.key || seen.has(ud.key)) continue;
+        seen.add(ud.key); parts.push(ud);
+      }
+      railSubEl.textContent = plural(parts.length, "part");
+      railBodyEl.innerHTML = parts.map((ud) => {
+        const gone = meshHidden(ud);
+        const act = state.selected && state.selected.key === ud.key;
+        return '<button type="button" class="as-part-btn' + (act ? " is-active" : "") + (gone ? " is-removed" : "") + '" data-mol-part="' + esc(ud.key) + '">' +
+          '<span class="as-part-btn-main"><span class="as-part-dot" style="--dot:' + esc(ud.dotColor || "#42cdb5") + '"></span><span>' + esc(ud.label || ud.key) + "</span></span>" +
+          (gone ? "<small>Removed</small>" : "") + "</button>";
+      }).join("") + removedHtml();
     }
   }
 
@@ -3102,17 +3205,9 @@ function createRuntime() {
         '<button type="button" class="as-pill' + (o.id === state.organId ? " is-active" : "") + '" data-organ="' + esc(o.id) + '" aria-pressed="' + (o.id === state.organId ? "true" : "false") + '"><span class="as-pill-dot" style="--dot:' + cssHex(colorHexForKey(o.id, 0x42cdb5)) + '"></span>' + esc(o.title) + "</button>"
       ).join("");
     } else {
-      const cats = ["All", "Brain", "Heart & Vessels", "Lungs", "Liver", "Systemic", "Organelles"];
-      const filtered = state.molCategory === "All"
-        ? manifest.molecules
-        : manifest.molecules.filter((m) => m.category === state.molCategory);
-      stripEl.innerHTML =
-        '<select class="as-filter-select" id="asMolCat" aria-label="Filter molecules by system">' +
-        cats.map((c) => '<option value="' + esc(c) + '"' + (c === state.molCategory ? " selected" : "") + ">" + esc(c) + "</option>").join("") +
-        '</select><span class="as-strip-sep" aria-hidden="true"></span>' +
-        filtered.map((m) =>
-          '<button type="button" class="as-pill' + (m.id === state.molId ? " is-active" : "") + '" data-mol="' + esc(m.id) + '" aria-pressed="' + (m.id === state.molId ? "true" : "false") + '">' + esc(m.title) + "</button>"
-        ).join("");
+      stripEl.innerHTML = UM_CHAINS.map((c) =>
+        '<button type="button" class="as-pill' + (c.id === state.umChainId ? " is-active" : "") + '" data-um-chain="' + esc(c.id) + '" aria-pressed="' + (c.id === state.umChainId ? "true" : "false") + '">' + esc(c.label) + "</button>"
+      ).join("");
     }
   }
 
@@ -3137,9 +3232,6 @@ function createRuntime() {
         parts.push('<label class="as-slider-ctl"><span>BPM</span><input type="range" id="asBpmInput" min="45" max="140" value="' + state.heartBpm + '" aria-label="Heart rate BPM" /></label>');
       }
       parts.push('<button type="button" class="as-tool-btn as-tool-sheet-only" data-tool="sheet" aria-pressed="' + (state.sheetOpen ? "true" : "false") + '">Parts</button>');
-      if (meta && meta.molecules && meta.molecules.length) {
-        parts.push('<button type="button" class="as-tool-btn is-primary" data-tool="openMol:' + esc(meta.molecules[0]) + '">Target</button>');
-      }
     } else {
       const meta = manifest.molecules.find((m) => m.id === state.molId);
       const data = state.loadedMols[state.molId];
@@ -3212,7 +3304,8 @@ function createRuntime() {
         body =
           '<p class="as-summary">Inspect this structure in context, isolate it from neighboring organs, or move directly to regional dissection.</p>' +
           '<div class="as-btn-row">' +
-          '<button type="button" class="as-btn' + (state.isolatedKey === sel.key ? " is-active" : "") + '" data-sheet-act="isolate">' + (state.isolatedKey === sel.key ? "Show all" : "Isolate") + "</button>" +
+          '<button type="button" class="as-btn' + (state.isolatedKey === sel.key ? " is-active" : "") + '" data-sheet-act="isolate">' + (state.isolatedKey === sel.key ? "Show others" : "Isolate") + "</button>" +
+          '<button type="button" class="as-btn" data-sheet-act="remove">Remove</button>' +
           '<button type="button" class="as-btn" data-sheet-act="focus">Focus</button>' +
           '<button type="button" class="as-btn" data-sheet-act="clearSel">Reset</button>' +
           "</div>";
@@ -3245,9 +3338,10 @@ function createRuntime() {
           const fmas = Array.from(new Set(sameKeyParts.map((p) => fmaShown(p.fma)).filter(Boolean)));
           body += '<div class="as-meta-row">' + fmas.slice(0, 4).map((f) => '<span class="as-code">' + esc(f) + "</span>").join("") + "</div>";
           body += '<div class="as-btn-row">' +
-            '<button type="button" class="as-btn' + (state.isolatedKey === sel.key ? " is-active" : "") + '" data-sheet-act="isolate">' + (state.isolatedKey === sel.key ? "Show all" : "Isolate") + "</button>" +
+            '<button type="button" class="as-btn' + (state.isolatedKey === sel.key ? " is-active" : "") + '" data-sheet-act="isolate">' + (state.isolatedKey === sel.key ? "Show others" : "Isolate") + "</button>" +
+            '<button type="button" class="as-btn" data-sheet-act="remove">Remove</button>' +
             '<button type="button" class="as-btn" data-sheet-act="focus">Focus</button>' +
-            '<button type="button" class="as-btn" data-sheet-act="clearSel">Show all</button>' +
+            '<button type="button" class="as-btn" data-sheet-act="clearSel">Reset</button>' +
             "</div>";
           if (hasL && hasR) {
             body += '<div class="as-btn-row">' +
@@ -3257,15 +3351,6 @@ function createRuntime() {
           }
         } else {
           body += '<p class="as-summary">' + esc(meta.subtitle) + ". Tap any part on the model or select from the list below.</p>";
-        }
-
-        if (meta.molecules && meta.molecules.length) {
-          body += '<div class="as-sec-label">Molecular drug targets</div><div class="as-jump-list">' +
-            meta.molecules.map((mid) => {
-              const mm = manifest.molecules.find((x) => x.id === mid);
-              if (!mm) return "";
-              return '<button type="button" class="as-jump" data-jump-mol="' + esc(mm.id) + '"><span>' + esc(mm.title) + "</span><small>" + esc(mm.target) + "</small></button>";
-            }).join("") + "</div>";
         }
 
         if (meta.ctLinks && meta.ctLinks.length) {
@@ -3287,7 +3372,8 @@ function createRuntime() {
         body += '<div class="as-sec-label">Parts (' + dedup.length + ')</div><ul class="as-part-list">' +
           dedup.map((p) => {
             const act = isPart && isSelectedPart(p, sel);
-            return '<li><button type="button" class="as-part-btn' + (act ? " is-active" : "") + '" data-part-name="' + esc(p.name || "") + '" data-part-key="' + esc(p.key) + '" data-part-side="' + esc(p.side) + '" data-part-fma="' + esc(p.fma) + '" data-part-label="' + esc(p.label) + '"><span>' + esc(p.label) + "</span><small>" + esc(fmaShown(p.fma)) + "</small></button></li>";
+            const gone = isPartHidden("organ:" + state.organId, p.key, p.side);
+            return '<li><button type="button" class="as-part-btn' + (act ? " is-active" : "") + (gone ? " is-removed" : "") + '" data-part-name="' + esc(p.name || "") + '" data-part-key="' + esc(p.key) + '" data-part-side="' + esc(p.side) + '" data-part-fma="' + esc(p.fma) + '" data-part-label="' + esc(p.label) + '"><span>' + esc(p.label) + "</span><small>" + (gone ? "Removed" : esc(fmaShown(p.fma))) + "</small></button></li>";
           }).join("") + "</ul>";
       }
     } else {
@@ -3299,6 +3385,11 @@ function createRuntime() {
         const summary = sel && sel.summary ? sel.summary : meta.summary;
         body += '<div class="as-meta-row"><span class="as-code">' + esc(meta.category) + "</span></div>";
         body += '<p class="as-summary">' + esc(summary) + "</p>";
+        if (sel && sel.key && (sel.type === "mitoComplex" || sel.type === "subunit" || sel.type === "nucleo" || sel.type === "protein")) {
+          body += '<div class="as-btn-row">' +
+            '<button type="button" class="as-btn" data-sheet-act="remove">Remove</button>' +
+            '<button type="button" class="as-btn" data-sheet-act="clearSel">Reset</button></div>';
+        }
         if (meta.ligands && meta.ligands.length) {
           body += '<div class="as-sec-label">Ligands and cofactors</div><div class="as-meta-row">' +
             meta.ligands.map((k) => '<span class="as-code">' + esc(LIGAND_LABELS[k] || k) + "</span>").join("") + "</div>";
@@ -3327,6 +3418,11 @@ function createRuntime() {
       }
     }
 
+    body = removedHtml() + body;
+    // A new selection starts at the top so Isolate/Remove/Focus are visible
+    // instead of wherever the parts list was scrolled to.
+    const selId = state.selected ? (state.selected.type + "|" + (state.selected.key || "") + "|" + (state.selected.side || "")) : "";
+    if (sheetBodyEl._selId !== selId) { sheetBodyEl._selId = selId; sheetBodyEl.scrollTop = 0; }
     sheetTitleEl.textContent = title;
     sheetSubEl.textContent = sub;
     sheetBodyEl.innerHTML = body;
@@ -3354,7 +3450,7 @@ function createRuntime() {
       : searchIndex.filter((h) => h.search.includes(q)).slice(0, 60);
     if (!list.length) {
       searchResultsEl.innerHTML =
-        '<div class="as-credit-block"><p>No matching structures, muscles, or molecules for "' + esc(query) + '". Try an organ name, drug name, muscle, or FMA ID.</p>' +
+        '<div class="as-credit-block"><p>No matching structures or muscles for "' + esc(query) + '". Try an organ name, muscle, or FMA ID.</p>' +
         '<button type="button" class="as-btn" data-clear-search="1">Clear search</button></div>';
       announce("0 search results");
       return;
@@ -3377,7 +3473,9 @@ function createRuntime() {
     } else if (a.type === "organPart") {
       loadOrganView(a.organId, { selectPart: { key: a.key, side: a.side, fma: a.fma } });
     } else if (a.type === "molecule") {
-      loadMoleculeView(a.molId);
+      state.mode = "whole";
+      renderTabs();
+      loadWholeBodyView();
     } else if (a.type === "muscle") {
       state.mode = "whole";
       state.layers.muscles = true;
@@ -3429,7 +3527,10 @@ function createRuntime() {
     );
     const raycaster = new THREE.Raycaster();
     raycaster.setFromCamera(ndc, camera);
-    const pickables = activeMeshes.filter((m) => m.visible && !(m.userData && m.userData.key === "skin"));
+    // Shell layers never block picking: skin/hair/brows are see-through
+    // context, and removed structures are visible=false, so taps reach
+    // the deeper structure the user is dissecting towards.
+    const pickables = activeMeshes.filter((m) => m.visible && !(m.userData && (m.userData.key === "skin" || m.userData.key === "hair" || m.userData.key === "brows")));
     const hits = raycaster.intersectObjects(pickables, false);
     if (!hits.length) return;
     const hit = hits[0];
@@ -3597,11 +3698,10 @@ function createRuntime() {
               '<div class="as-tabs" role="tablist" aria-label="Scale level">' +
                 '<button type="button" class="as-tab" role="tab" data-mode="whole" aria-selected="true"><span class="as-tab-long">Whole </span>Body</button>' +
                 '<button type="button" class="as-tab" role="tab" data-mode="organ" aria-selected="false" tabindex="-1">Organs</button>' +
-                '<button type="button" class="as-tab" role="tab" data-mode="molecule" aria-selected="false" tabindex="-1">Mol<span class="as-tab-mol-long">ecules</span></button>' +
                 '<button type="button" class="as-tab" role="tab" data-mode="um" aria-selected="false" tabindex="-1">μM·Atlas</button>' +
               "</div>" +
               '<button type="button" class="as-icon-btn as-header-theme" id="asThemeBtn" aria-label="' + (state.theme === "light" ? "Switch to dark mode" : "Switch to light mode") + '">' + (state.theme === "light" ? ICO.moon : ICO.sun) + "</button>" +
-              '<button type="button" class="as-icon-btn" id="asSearchBtn" aria-label="Search anatomy and molecules">' + ICO.search + "</button>" +
+              '<button type="button" class="as-icon-btn" id="asSearchBtn" aria-label="Search anatomy">' + ICO.search + "</button>" +
               '<button type="button" class="as-icon-btn" id="asInfoBtn" aria-label="About and credits">' + ICO.info + "</button>" +
             "</header>" +
             '<div class="as-strip" id="asStrip" role="region" aria-label="Specimen selector"></div>' +
@@ -3640,7 +3740,7 @@ function createRuntime() {
           '<button type="button" class="as-icon-btn" id="asSearchClose" aria-label="Close search">' + ICO.back + "</button>" +
           '<span class="as-sheet-title" style="padding-left:6px">Search</span>' +
         "</header>" +
-        '<div class="as-search-input-wrap"><input type="search" class="as-search-input" id="asSearchInput" placeholder="Search parts, FMA IDs, 201 muscles, or drugs" autocomplete="off" spellcheck="false" /></div>' +
+        '<div class="as-search-input-wrap"><input type="search" class="as-search-input" id="asSearchInput" placeholder="Search parts, FMA IDs, or 201 muscles" autocomplete="off" spellcheck="false" /></div>' +
         '<div class="as-modal-body" id="asSearchResults"></div>' +
       "</div>" +
       '<div class="as-modal" id="asInfo" hidden role="dialog" aria-label="About AnatoScale">' +
@@ -4036,6 +4136,20 @@ function createRuntime() {
     }
   }
 
+  function closeSheet() {
+    // Clear BOTH sheet states: leaving is-full behind kept the sheet at 78%
+    // height after X, so the close looked intermittent (only after the
+    // sheet had been expanded or dragged up).
+    state.sheetOpen = false;
+    state.sheetFull = false;
+    if (sheetEl) {
+      sheetEl.classList.remove("is-open", "is-full", "is-dragging");
+      sheetEl.style.height = "";
+    }
+    renderToolbar();
+    updateLabels();
+  }
+
   function wireEvents() {
     rootEl.querySelector("#asBackBtn").addEventListener("click", back);
     rootEl.querySelector("#asSearchBtn").addEventListener("click", openSearch);
@@ -4090,12 +4204,28 @@ function createRuntime() {
     }
     if (railBodyEl) {
       railBodyEl.addEventListener("click", (e) => {
+        const rs = e.target.closest("[data-restore]");
+        if (rs) { restoreHidden(rs.getAttribute("data-restore")); return; }
+        const sa = e.target.closest('[data-sheet-act="showAll"]');
+        if (sa) { showAllHidden(); applyVisibility(); renderInspector(); renderRail(); return; }
         const jo = e.target.closest("[data-jump-organ]");
         if (jo) { loadOrganView(jo.getAttribute("data-jump-organ")); return; }
-        const jm = e.target.closest("[data-jump-mol]");
-        if (jm) { loadMoleculeView(jm.getAttribute("data-jump-mol")); return; }
+        const mp = e.target.closest("[data-mol-part]");
+        if (mp) {
+          const key = mp.getAttribute("data-mol-part");
+          unhide(hiddenScope(), key, "");
+          const m = activeMeshes.find((x) => x.userData && x.userData.key === key);
+          if (m) state.selected = { type: m.userData.type || "subunit", key, label: m.userData.label, summary: m.userData.summary };
+          state.sheetOpen = true;
+          applyVisibility();
+          renderInspector();
+          renderRail();
+          return;
+        }
         const pb = e.target.closest("[data-part-key]");
         if (pb) {
+          unhide("organ:" + state.organId, pb.getAttribute("data-part-key"), pb.getAttribute("data-part-side") || "");
+          state.sheetOpen = true;
           state.selected = {
             type: "part",
             organId: state.organId,
@@ -4112,12 +4242,7 @@ function createRuntime() {
         }
       });
     }
-    rootEl.querySelector("#asSheetClose").addEventListener("click", () => {
-      state.sheetOpen = false;
-      sheetEl.classList.remove("is-open");
-      renderToolbar();
-      updateLabels();
-    });
+    rootEl.querySelector("#asSheetClose").addEventListener("click", closeSheet);
 
     // Keyboard roving tabs
     const tablist = rootEl.querySelector(".as-tabs");
@@ -4156,14 +4281,6 @@ function createRuntime() {
       if (lb) { toggleWholeLayer(lb.getAttribute("data-layer")); return; }
       const ob = e.target.closest("[data-organ]");
       if (ob) { loadOrganView(ob.getAttribute("data-organ")); return; }
-      const mb = e.target.closest("[data-mol]");
-      if (mb) { loadMoleculeView(mb.getAttribute("data-mol")); }
-    });
-    stripEl.addEventListener("change", (e) => {
-      if (e.target && e.target.id === "asMolCat") {
-        state.molCategory = e.target.value;
-        renderStrip();
-      }
     });
 
     // Toolbar roving tabindex + actions
@@ -4214,6 +4331,10 @@ function createRuntime() {
       } else if (act === "reset") {
         state.isolatedKey = null;
         state.explode = 0;
+        showAllHidden();
+        applyVisibility();
+        renderInspector();
+        renderRail();
         applyExplode();
         frameCameraToBox(visibleBox(), new THREE.Vector3(0.32, 0.14, 1), false);
         renderToolbar();
@@ -4237,8 +4358,6 @@ function createRuntime() {
         state.organFadeShell = !state.organFadeShell;
         applyOrganStyles();
         renderToolbar();
-      } else if (act.startsWith("openMol:")) {
-        loadMoleculeView(act.split(":")[1]);
       } else if (act === "toggleCut") {
         state.molCut = !state.molCut;
         renderCurrentMolecule(true);
@@ -4283,19 +4402,32 @@ function createRuntime() {
           if (state.mode === "whole") applyWholeBodyVisibility();
           else { applyOrganStyles(); frameCameraToBox(visibleBox(), camera.position.clone().sub(controls.target), false); }
           renderInspector();
+        } else if (a === "remove") {
+          removeSelected();
+        } else if (a === "showAll") {
+          showAllHidden();
+          applyVisibility();
+          renderInspector();
+          renderRail();
         } else if (a === "clearSel") {
           const wasAlone = !!state.isolatedKey;
           state.selected = null;
           state.isolatedKey = null;
+          showAllHidden();
           if (selectedMuscleMid >= 0) highlightMuscleMid(-1);
           if (state.mode === "whole") applyWholeBodyVisibility();
           else { applyOrganStyles(); if (wasAlone) frameCameraToBox(visibleBox(), camera.position.clone().sub(controls.target), false); }
+          applyVisibility();
           renderInspector();
+          renderRail();
         } else if (a === "focus") {
           focusSelected(false);
         }
         return;
       }
+
+      const rsBtn = e.target.closest("[data-restore]");
+      if (rsBtn) { restoreHidden(rsBtn.getAttribute("data-restore")); return; }
 
       const latBtn = e.target.closest("[data-lat]");
       if (latBtn) {
@@ -4307,6 +4439,8 @@ function createRuntime() {
 
       const partBtn = e.target.closest("[data-part-key]");
       if (partBtn) {
+        unhide("organ:" + state.organId, partBtn.getAttribute("data-part-key"), partBtn.getAttribute("data-part-side") || "");
+        state.sheetOpen = true;
         state.selected = {
           type: "part",
           organId: state.organId,
@@ -4324,9 +4458,6 @@ function createRuntime() {
 
       const jo = e.target.closest("[data-jump-organ]");
       if (jo) { loadOrganView(jo.getAttribute("data-jump-organ")); return; }
-
-      const jm = e.target.closest("[data-jump-mol]");
-      if (jm) { loadMoleculeView(jm.getAttribute("data-jump-mol")); return; }
 
       const ct = e.target.closest("[data-ct-mod]");
       if (ct && window.ATLAS && typeof window.ATLAS.openAt === "function") {
@@ -4437,6 +4568,7 @@ function createRuntime() {
   }
 
   function switchMode(nextMode) {
+    if (nextMode === "molecule") nextMode = "whole"; // Mol section removed; muM-Atlas held pending owner decision
     state.isolatedKey = null;
     state.selected = null;
     if (window.innerWidth < 768) state.sheetOpen = false;
@@ -4452,7 +4584,7 @@ function createRuntime() {
     renderTabs();
     if (nextMode === "whole") loadWholeBodyView();
     else if (nextMode === "organ") loadOrganView(state.organId || "heart");
-    else loadMoleculeView(state.molId || "statin");
+    else loadWholeBodyView();
   }
 
   async function open(opts) {
@@ -4475,9 +4607,8 @@ function createRuntime() {
 
     if (opts && opts.mode === "organ" && opts.organId) {
       await loadOrganView(opts.organId);
-    } else if (opts && opts.mode === "molecule" && opts.molId) {
-      await loadMoleculeView(opts.molId);
     } else {
+      if (opts && opts.mode === "molecule") announce("The Molecules section has been removed. Showing the whole body.");
       state.mode = "whole";
       renderTabs();
       await loadWholeBodyView();
@@ -4490,6 +4621,8 @@ function createRuntime() {
   }
 
   function openMolecule(id, opts) {
+    // Mol section removed (owner 2026-12-25): old calls open the whole body
+    // instead of crashing. Organelles live on inside muM-Atlas.
     return open(Object.assign({}, opts, { mode: "molecule", molId: id }));
   }
 
@@ -4508,6 +4641,8 @@ function createRuntime() {
   function close() {
     if (!state.open) return;
     state.open = false;
+    loadToken++; // a load finishing after close must not repaint the overlay
+    closeSheet();
     cancelGlide();
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     if (rootEl) rootEl.classList.remove("on");
@@ -4580,6 +4715,7 @@ function createRuntime() {
         octState: state.octState,
         layers: Object.assign({}, state.layers),
         selected: state.selected,
+        hidden: state.hiddenParts.map((e) => ({ scope: e.scope, key: e.key, side: e.side, label: e.label })),
         selectedMuscleMid,
         sheetOpen: state.sheetOpen,
         sheetFull: state.sheetFull,

@@ -170,11 +170,11 @@ test("molecule decoder handles all 16 JSON files including special variants", ()
   }
 });
 
-test("unified search index covers organs, parts, 201 muscles, and 16 molecules", () => {
+test("unified search index covers organs, parts, and 201 muscles (no Mol section)", () => {
   const idx = buildSearchIndex(manifest);
   assert.equal(idx.filter((x) => x.kind === "Organ").length, 6);
   assert.equal(idx.filter((x) => x.kind === "Muscle").length, 201);
-  assert.equal(idx.filter((x) => x.kind === "Molecule" || x.kind === "Organelle").length, 16);
+  assert.equal(idx.filter((x) => x.kind === "Molecule" || x.kind === "Organelle").length, 0);
   assert.ok(idx.some((x) => x.subtitle.includes("FMA")));
 });
 

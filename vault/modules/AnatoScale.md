@@ -1,6 +1,6 @@
 # AnatoScale
 
-Multi-scale 3D anatomy and molecular viewer inside [[RadioAnatome]]. Connects whole body layers (including 201 named skeletal muscles), 6 regional organ dissections with FMA identifiers and verified CT/MRI deep links, and 16 molecular drug-target and organelle structures.
+Multi-scale 3D anatomy viewer inside [[RadioAnatome]]. Tabs: Body / Organs / muM-Atlas (Mol section removed 2026-12-25; molecular steps live on inside muM-Atlas only, and old `openMolecule` calls open the whole body). Connects whole body layers (including 201 named skeletal muscles) and 6 regional organ dissections with FMA identifiers and verified CT/MRI deep links. Selected structures can be Removed (sheet button) so taps pass through to deeper structures; per-item Restore chips, Show all, and Reset bring them back.
 
 - **Entry points:** RadioAnatome catalog card `.atlas-as-card` (`data-atlas-act="anatoscale"`), `ANATOSCALE.open(opts?)`, `ANATOSCALE.openOrgan(id)`, `ANATOSCALE.openMolecule(id)`.
 - **Files:** `anatoscale-loader.js` (ES5 boot stub), `anatoscale.mjs` (Three.js runtime and pure helpers), `anatoscale.css` (dark imaging room styles), `atlas/anatoscale/manifest.json`, `atlas/anatoscale/*.bin.gz` (26 gzipped packs, about 19 MiB; the app fetches them once and keeps them).
