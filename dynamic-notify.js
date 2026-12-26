@@ -207,7 +207,7 @@
       var a = o.accent || ACCENT[o.symbol];
       lead = '<div style="width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;' +
         'background:' + a + '26;color:' + a + '"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-        'stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + ICON[o.symbol] + "</svg></div>";
+        'stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"' + (o.symbol === "success" ? ' data-smd-success-draw="1"' : '') + '>' + ICON[o.symbol] + "</svg></div>";
     }
     var t = o.title ? '<div style="font:600 15px/1.3 ' + FONT + ';letter-spacing:-0.01em;color:#fff;overflow:hidden;' +
       'display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2">' + esc(o.title) + "</div>" : "";
@@ -226,7 +226,7 @@
   }
   function hiddenStyle(node) {
     node.style.opacity = "0";
-    if (!still()) { node.style.filter = "blur(10px)"; node.style.transform = "translateY(-10px) scale(.94)"; }
+    if (!still()) { node.style.filter = "blur(2px)"; node.style.transform = "translateY(-10px) scale(.94)"; }
   }
 
   /* ---- lifecycle ---- */

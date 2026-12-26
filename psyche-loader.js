@@ -1,11 +1,11 @@
 /* Psychē loader: the only Psychē file the app loads at boot. NEURON_LOADER's twin (neuron-loader.js).
    A stand-in window.PSYCHE injects the files below in order on first open, then hands over to the real host.
    V is one cache token for the whole module: bump it here and in the loader's own script tag in index.html.
-   Off for everyone (PUBLIC below). To test it: localStorage smd_psyche = "1", or ?psyche=1 for this load. */
+   On for everyone (PUBLIC below). Kill switch: localStorage smd_psyche = "0", or ?psyche=0 for this load. */
 (function (G) {
   "use strict";
   var V = "psy3";
-  var PUBLIC = false; // hidden until a psychiatrist has checked the content (owner 2026-12-25); true shows it to everyone
+  var PUBLIC = true; // shown to every doctor (owner 2026-12-26: "Show and send"); content stays marked as a draft until a psychiatrist signs off
   var CSS = ["specialty.css", "specialty-real.css", "psyche.css"];
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
     "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "specialty-real.js", "psyche-core.js", "psyche.js", "psyche-ui.js", "psyche-duty.js", "psyche-clinic.js",

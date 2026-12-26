@@ -304,7 +304,7 @@ test('wiring: loader at boot, Home tile, RadioAnatome card, back gesture, tool g
   assert.ok(V && INDEX.includes('anatomotion-loader.js?v=' + V), 'loader token matches index.html');
   assert.ok(/\{ act: "anatomotion", ic: "sports_gymnastics", tt: "AnatoMotion"/.test(HOME));
   assert.ok(/anatomotion: function \(\) \{[\s\S]{0,200}homeToolEligible\(t\)[\s\S]{0,120}modHold\("ANATOMOTION"\)/.test(HOME));
-  assert.ok(/anatoMotionCard\(\) \+ chipRow\(\)/.test(ATLAS) && /a === "anatomotion"\) \{ if \(anatoMotion\(\)\) G\.ANATOMOTION\.open\(\{ from: "atlas" \}\)/.test(ATLAS));
+  assert.ok(/anatoMotionCard\(\) \+ anatoScaleCard\(\) \+ chipRow\(\)/.test(ATLAS) && /a === "anatomotion"\) \{ if \(anatoMotion\(\)\) G\.ANATOMOTION\.open\(\{ from: "atlas" \}\)/.test(ATLAS));
   // AnatoMotion opens above RadioAnatome, so back asks it first
   assert.ok(SWIPE.indexOf('ANATOMOTION.back()') > 0 && SWIPE.indexOf('ANATOMOTION.back()') < SWIPE.indexOf('ATLAS.back()'));
   assert.ok(/anatomotion: "/.test(TG) && /"atlas", "anatomotion"/.test(TG));

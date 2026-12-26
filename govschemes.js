@@ -70,7 +70,7 @@
 
   function api(path) {
     var headers = {};
-    var hp = (async function(){ try{ var u=window.firebase&&window.firebase.auth&&window.firebase.auth().currentUser; if(u) headers.Authorization='Bearer '+await u.getIdToken(); }catch(e){} try{ if(window.firebase&&window.firebase.appCheck){ var r=await window.firebase.appCheck().getToken(false); if(r&&r.token) headers['X-Firebase-AppCheck']=r.token; } }catch(e){} })();
+    var hp = (async function(){ try{ var tk=window.SMD_SSO&&await window.SMD_SSO.savedToken(); if(tk) headers.Authorization='Bearer '+tk; }catch(e){} try{ if(window.firebase&&window.firebase.appCheck){ var r=await window.firebase.appCheck().getToken(false); if(r&&r.token) headers['X-Firebase-AppCheck']=r.token; } }catch(e){} })();
     return hp.then(function(){ return fetch(path,{headers:headers}); }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
   var GSAPI = {

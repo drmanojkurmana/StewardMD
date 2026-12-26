@@ -156,7 +156,7 @@
       d = s - 87.2 - 0.3 * (1 - Math.cos(th - clockRad(3))); k = gauss(d, d < 0 ? 0.3 : 0.17) * clockMask(th, 3, 3.6); m *= 1 - 0.24 * k; crest = Math.max(crest, k);
     }
     if (s > 88.4) {   // the three taeniae run together on the pole as low bands
-      k = Math.pow(0.5 + 0.5 * Math.cos(3 * th + 0.9 * Math.sin(th + 0.6) - 0.7), 5) * smooth((s - 88.4) / 1.2); m *= 1 - 0.24 * k; crest = Math.max(crest, 0.8 * k);
+      k = Math.pow(0.5 + 0.5 * Math.cos(3 * th + 1.3 * Math.sin(th + 0.6 + 0.5 * (s - 90)) + 0.8 * (s - 90) - 0.7), 2.4) * smooth((s - 88.6) / 1.4) * (0.65 + 0.35 * Math.sin(th + 2.2)); m *= 1 - 0.15 * k; crest = Math.max(crest, 0.45 * k);
     }
     FO[0] = m; FO[1] = crest; return FO;
   }
@@ -186,7 +186,8 @@
       m *= 1 + 0.018 * Math.sin(5 * th + s * 0.7) + 0.012 * Math.sin(3 * th - s * 1.3);
       // The pharynx draws in towards the larynx, so the wall runs smoothly into the plate that faces the scope (buildLarynx).
       // It is a wide space, not a pipe: it opens below the tongue, so the larynx fills the view as it does in life.
-      if (s < PLATE) { k = Math.max(0, (s - PLATE + 2.4) / 1.923); m *= (1 + THROAT * smooth((s - 8.4) / 3.6)) * (1 - 0.14 * k * k); }
+      if (s < PLATE && throatOn(st)) { k = smooth((s - 7.4) / (RIM - 7.5)); m = lerp(m * (1 + 0.6 * k), rimAt(th) / Math.max(0.01, M.ringRadius(st, Math.max(z, 0.05), s) * Math.max(z, 0.05)), k); }
+      else if (s < PLATE) { k = Math.max(0, (s - PLATE + 2.4) / 1.923); m *= (1 + THROAT * smooth((s - 8.4) / 3.6)) * (1 - 0.14 * k * k); }
       if (s > PLATE - 0.2 && s < 20.5) {
         // Hypopharynx into the upper sphincter: a flat slit from side to side that the tip and a little air part.
         k = smooth((s - PLATE + 0.2) / 0.4) * smooth((20.5 - s) / 2.0) * smooth((z - 0.35) / 1.1);
@@ -228,13 +229,12 @@
         var cav = stomachOpen(s), ends = smooth((s - 41.2) / 1.6) * smooth((54.5 - s) / 2.0), full = clamp(1.5 - air, 0.45, 1);
         m *= 1 + cav * (0.45 + 0.75 * clockMask(th, 7, 4.5));
         // Thick rugae run along the greater curve, still there with air in; tortuous thinner ones lie between them.
-        k = Math.pow(0.5 + 0.5 * Math.cos(7 * th + 1.1 * Math.sin(s * 0.8 + th * 1.7) + 0.4 * Math.sin(s * 2.3)), 1.2);
-        mask = clockMask(th, 7, 4.4) * ends * full;
-        m *= 1 - 0.34 * k * mask; crest = Math.max(crest, k * mask);
-        valley = Math.max(valley, Math.pow(1 - k, 1.6) * mask * smooth((z - 0.6) / 1.4));
-        var rid = Math.pow(0.5 + 0.5 * Math.cos(9 * th + 1.4 * Math.sin(s * 0.85 + th) + 0.7 * Math.sin(s * 1.9 + 1.3)), 1.6) * (0.6 + 0.4 * Math.sin(s * 1.4 + 4 * th));
-        mask = clockMask(th, 6, 5.4) * smooth((s - 40.7) / 1.6) * smooth((54.8 - s) / 2.2) * smooth((z - 0.6) / 1.0);
-        m *= 1 - 0.17 * clamp(1.4 - air, 0.4, 1) * rid * mask; crest = Math.max(crest, 0.8 * rid * mask); valley = Math.max(valley, 0.75 * mask * (1 - rid) * clamp(1.4 - air, 0.4, 1));
+        // Their course is bent by slow waves that never repeat together, and here and there one fold runs out and its neighbours close up.
+        var wob = 0.15 * Math.sin(2 * th + 0.83 * s + 1.0) + 0.11 * Math.sin(3 * th - 1.31 * s + 2.3) + 0.07 * Math.sin(th + 2.17 * s + 0.4), die = 0.40 + 0.60 * smooth((0.62 + 0.30 * Math.sin(3 * th + 1.13 * s + 0.7) + 0.22 * Math.sin(5 * th - 1.9 * s)) / 0.45);
+        k = ruga(9 * th + 6.0 * wob + 0.9 * Math.sin(s * 1.25 + 2 * th));
+        mask = clockMask(th, 6.6, 5.7) * ends * full * die * near; mask = Math.min(1, mask * 1.25);
+        m *= 1 - 0.38 * (k - 0.35) * mask; crest = Math.max(crest, smooth((k - 0.45) / 0.5) * mask);
+        valley = Math.max(valley, Math.pow(1 - k, 1.4) * mask * smooth((z - 0.4) / 1.0));
         // Angulus: the arch of the lesser curve between body and antrum.
         k = gauss(s - 53, 0.55) * clockMask(th, 12, 3.6); m *= 1 - 0.4 * k; crest = Math.max(crest, k);
       }
@@ -243,9 +243,9 @@
         var ap = (t % 7) / 2.6;
         if (ap < 1) { k = gauss(s - (54.5 + ap * 6.6), 0.9); m *= 1 - 0.22 * k * near; crest = Math.max(crest, k * 0.5); }
         if (s > 57.6) {
-          var pr = 0.5 + 0.5 * Math.cos(4 * th + 0.9 * Math.sin(2 * th + s * 0.8) + 0.9);
+          var pr = 0.5 + 0.5 * Math.cos(5 * th + 1.7 * Math.sin(th + s * 0.9) + 0.9 * Math.sin(2 * th + s * 0.8) + 0.9);
           k = Math.pow(pr, 3) * (0.55 + 0.45 * Math.sin(3 * th + 1.7)) * smooth((s - 57.6) / 1.6) * smooth((61.3 - s) / 0.5) * near;
-          m *= 1 - 0.20 * k; crest = Math.max(crest, k); valley = Math.max(valley, Math.pow(1 - pr, 4) * 0.5 * smooth((s - 58.4) / 1.6) * smooth((61.5 - s) / 0.6) * near);
+          m *= 1 - 0.13 * k; crest = Math.max(crest, 0.6 * k); valley = Math.max(valley, Math.pow(1 - pr, 4) * 0.22 * smooth((s - 58.4) / 1.6) * smooth((61.5 - s) / 0.6) * near);
         }
       }
       if (s > 60.4 && s < 63.2) {
@@ -655,6 +655,58 @@
     B.grid(base, NR, NC);
   }
 
+  /* ---------- the sculpted throat ----------
+     assets/endolab/throat.bin (tools/endolab-throat.py): tongue base, epiglottis, larynx and hypopharynx in one surface, cut from
+     the Otós larynx, with a hole where the slit of the upper sphincter leads into the gullet. While it is loaded it takes the
+     place of the wall from RIM to PLATE + 0.6 and of the plate and epiglottis below; without it (or with localStorage
+     smd_endolab_throat "0") those are drawn. SCALE: cm in the scene per cm of throat, so it fills the view as in real frames. */
+  var SC = null, SCALE = 0.80, CORDS = PLATE - 0.55, RIM = CORDS - 3.05;
+  function setThroat(buf) {
+    if (!buf) { SC = null; return false; }
+    var d = new DataView(buf), n, m, i, o = 8; if (d.byteLength < 520 || d.getUint32(0, false) !== 0x54485231) return false;   // "THR1"
+    n = d.getUint16(4, true); m = d.getUint16(6, true); if (d.byteLength !== 520 + n * 10 + m * 6) return false;
+    var q = { n: n, m: m, rim: [], x: new Float32Array(n), y: new Float32Array(n), s: new Float32Array(n), li: new Float32Array(n), hb: new Float32Array(n), cord: new Float32Array(n), col: new Float32Array(n * 3), top: new Float32Array(n), up: new Float32Array(n), t: new Uint16Array(m * 3) };
+    for (i = 0; i < 128; i++, o += 4) q.rim.push(d.getFloat32(o, true) / 10 * SCALE);
+    for (i = 0; i < n; i++, o += 6) { q.x[i] = d.getInt16(o, true) / 5000 * SCALE; q.y[i] = d.getInt16(o + 2, true) / 5000 * SCALE; q.s[i] = CORDS - d.getInt16(o + 4, true) / 5000;
+      // How far this place moves when the larynx is pushed forward: all that lies in front of the gap behind it, less towards the tongue, not at the slit.
+      var hi = clamp((PLATE + 0.35 - q.s[i]) / 1.4, 0, 1), gapY = -0.18 * Math.pow(hi, 1.4); q.up[i] = smooth((q.y[i] - gapY) / 0.05) * smooth((PLATE + 0.6 - q.s[i]) / 1.0) * Math.exp(-Math.pow(Math.max(0, q.y[i]) / 2.2, 2)); }
+    for (i = 0; i < n; i++, o += 4) {
+      var ao = d.getUint8(o) / 255, cv = d.getUint8(o + 1) / 127.5 - 1, cd = d.getUint8(o + 2) / 255, deep = smooth((q.s[i] - CORDS - 0.2) / 0.7) * smooth((q.y[i] - 0.45) / 0.15), T = TISSUE.pharynx, k = i * 3;
+      var up = smooth((cv - 0.05) / 0.5), dn = smooth((-cv - 0.05) / 0.5), c0 = T[0], c1 = lerp(lerp(T[1], 0.60, 0.65 * up), 0.33, 0.6 * dn), c2 = lerp(lerp(T[2], 0.51, 0.65 * up), 0.29, 0.6 * dn);
+      q.col[k] = lerp(c0, 1, cd); q.col[k + 1] = lerp(lerp(c1, 0.52, 0.5 * deep), 0.80, cd); q.col[k + 2] = lerp(lerp(c2, 0.42, 0.5 * deep), 0.67, cd);
+      q.li[i] = lerp(0.30, 1, ao) * (1 - 0.45 * deep) * (1 + 0.35 * cd); q.cord[i] = cd; q.hb[i] = d.getUint8(o + 3) / 255; q.top[i] = smooth((q.s[i] - RIM) / 0.7);
+    }
+    for (i = 0; i < m * 3; i++, o += 2) { q.t[i] = d.getUint16(o, true); if (q.t[i] >= n) return false; }
+    SC = q; return true;
+  }
+  // Contact with the wall reddens the view; so does the moment the tip slips through the closed slit behind the larynx, as it does in life.
+  function veil(st) { return Math.max(clamp(st.contact || 0, 0, 1), SC && st.routeId === "ogd" && !st.retro ? 0.8 * smooth((st.s - 12.80) / 0.14) * smooth((13.46 - st.s) / 0.16) : 0); }
+  function throatOn(st) { return !!SC && !st.retro && st.routeId === "ogd" && st.s < PLATE - 0.12 && st.s > PLATE - 7; }
+  function rimAt(th) { var x = ((th / TAU) % 1 + 1) % 1 * 128, i = Math.floor(x); return lerp(SC.rim[i % 128], SC.rim[(i + 1) % 128], x - i); }
+  function buildThroat(st, t, B, sway) {
+    var Q = SC, i, k, NA = 96, inn = [], so = PLATE + 0.6, zo = so - st.s, tw = M.twist(st), ca = Math.cos(tw), sa = Math.sin(tw), br = 0.5 + 0.5 * breath(t), base = B.nv, v = B.v, cx = [], cy = [], T = TISSUE.pharynx, lift = 0.08 + 0.58 * smooth((st.s - 9.3) / 2.4);     // the scope slides behind the larynx and pushes it forward
+    if (base + Q.n >= MAXV || B.ni + Q.m * 3 > MAXI) return;
+    var ro = M.ringRadius(st, zo, so) * zo; for (i = 0; i <= NA; i++) inn.push(ro * wallAt(st, so, i / NA * TAU, t).m);     // the slit is the wall's own ring, so the two meet at every air and depth
+    for (i = 0; i <= 64; i++) { var zz = i / 8, c = M.ringCentre(st, zz); cx.push(c.x * zz); cy.push(c.y * zz); }
+    for (i = 0; i < Q.n; i++) {
+      var X = Q.x[i], Y = Q.y[i] + lift * Q.up[i], a = Math.atan2(X, Y), r = Math.sqrt(X * X + Y * Y), s = Q.s[i], z = s - st.s, h = Q.hb[i], u = ((a / TAU) + 1) % 1 * NA, j = Math.floor(u), e = lerp(inn[j], inn[Math.min(NA, j + 1)], u - j);
+      // The tissue gives way: round the opening it is stretched as the opening widens, and beside the tip it is pushed off the lens.
+      var w = smooth((s - so + 1.5) / 1.3), p = 0.42 * Math.exp(-z * z / 0.5) * (1 - 0.5 * Q.up[i]), g = Math.max(e * 1.06 * w, p), rr = g > 0.01 ? Math.pow(r * r * r * r + g * g * g * g, 0.25) : r;
+      if (Q.cord[i] > 0.02) { X *= 1 + 0.22 * br * Q.cord[i]; rr = Math.sqrt(X * X + Y * Y); a = Math.atan2(X, Y); }          // the cords part on breathing in
+      rr = lerp(rr, e * 0.93, h * h); s = lerp(s, so - 0.02, h * h); z = s - st.s;
+      var f = clamp(z, 0, 7.99) * 8, fi = Math.floor(f), x = rr * Math.sin(a), y = rr * Math.cos(a), px = lerp(cx[fi], cx[fi + 1], f - fi) + x * ca + y * sa, py = -lerp(cy[fi], cy[fi + 1], f - fi) + y * ca - x * sa - sway * Math.min(1, z / 3) * z, o = B.nv * FLOATS;
+      k = i * 3; B.vert(px, py, z, 0, 0, 0, s, a, nomR(M.ROUTES.ogd, s), 0, T[0], T[1], T[2], lerp(1, Q.li[i], Math.min(Q.top[i], 1 - 0.8 * h)), 0, 0, 0, rr);
+      B.les(X * 1.6, Q.y[i] * 1.6, 40 + Q.s[i] * 1.6, Q.top[i] * (1 - h * h * h), Q.col[k], Q.col[k + 1], Q.col[k + 2], 0);      // 40: tells the shader that this is not the painted plate
+    }
+    // Normals from the moved surface itself.
+    for (i = 0; i < Q.m * 3; i += 3) {
+      var A = (base + Q.t[i]) * FLOATS, C = (base + Q.t[i + 1]) * FLOATS, D = (base + Q.t[i + 2]) * FLOATS, ux = v[C] - v[A], uy = v[C + 1] - v[A + 1], uz = v[C + 2] - v[A + 2], wx = v[D] - v[A], wy = v[D + 1] - v[A + 1], wz = v[D + 2] - v[A + 2];
+      var nx = uz * wy - uy * wz, ny = ux * wz - uz * wx, nz = uy * wx - ux * wy; for (k = 0; k < 3; k++) { var q = k === 0 ? A : (k === 1 ? C : D); v[q + 3] += nx; v[q + 4] += ny; v[q + 5] += nz; }
+      B.tri(base + Q.t[i], base + Q.t[i + 1], base + Q.t[i + 2]);
+    }
+    for (i = base; i < B.nv; i++) { var n0 = i * FLOATS, l = Math.sqrt(v[n0 + 3] * v[n0 + 3] + v[n0 + 4] * v[n0 + 4] + v[n0 + 5] * v[n0 + 5]) || 1; v[n0 + 3] /= l; v[n0 + 4] /= l; v[n0 + 5] /= l; }
+  }
+
   function shown(st, f, force) {
     if (force) return true;
     if (M.findingVisible(st, f)) return true;
@@ -956,10 +1008,10 @@
     }
 
     calm = cuts.filter(function (e) { return e.polyp; });
-    var plate = rt.id === "ogd" && PLATE - st.s >= 0.62 && PLATE - st.s <= 7;
+    var throat = !only && throatOn(st), plate = throat || rt.id === "ogd" && PLATE - st.s >= 0.62 && PLATE - st.s <= 7, cut0 = throat ? RIM + 0.16 : PLATE - 0.477;
     if (!only) wallMesh();
     for (i = 0; i < grow.length; i++) growth(B, st, grow[i].g, grow[i].s, grow[i].th, grow[i].R, t, sway, grow[i].fine, grow[i].rot);
-    if (rt.id === "ogd" && !only) { buildLarynx(st, t, B, sway); buildEpiglottis(st, t, B, sway); }
+    if (rt.id === "ogd" && !only) { if (throat) buildThroat(st, t, B, sway); else { buildLarynx(st, t, B, sway); buildEpiglottis(st, t, B, sway); } }
     late.forEach(function (e) { if (st.snare) snareScene(B, st, e[0], t, sway, e[1], dec); else bleed(st, e[0], e[1], t, sway, B, dec); });
     if (dec.length > NDEC) dec.length = NDEC;   // keep only what fits the shader
 
@@ -973,7 +1025,7 @@
       }
       if (rt.id === "colon" && s1 >= end - 1e-6) { while (rings.length && rings[rings.length - 1] > end - 0.3) rings.pop(); for (s = 7; s >= 1; s--) if (end - 0.3 * s * s / 49 > st.s + 0.14) rings.push(end - 0.3 * s * s / 49); }   // the pole closes in small steps
       rings.push(s1);
-      if (plate) { rings.push(PLATE - 0.4775, PLATE + 0.6); rings.sort(function (x, y) { return x - y; }); }
+      if (plate) { rings.push(cut0 - 0.0005, PLATE + 0.6); rings = rings.filter(function (x) { return x > st.s + 0.05; }); rings.sort(function (x, y) { return x - y; }); }
       if (plate) while (rings.length > 3 && rings[rings.length - 1] > PLATE + 1.6) rings.pop();   // nothing beyond the larynx shows
       if (rings.length < 2) return;
       var cols = NSEG + 1, base = B.nv, centres = [], tw = M.twist(st), low = [], lowZ = [], lowX = [], lowY = [], skip = new Uint8Array(rings.length * cols), any = false;
@@ -995,8 +1047,9 @@
             if (z - lowZ[j] < 0.25) li = Math.max(li, 1 - (z - lowZ[j]) * 1.2);
             if (here < low[j]) { low[j] = rr; lowZ[j] = z; lowX[j] = c.x; lowY[j] = cy; }
           }
-          if (plate) li *= 1 - 0.62 * gauss(angGap(th, 0), 0.50) * gauss(sa - 12.0, 1.1);   // the epiglottis shades the wall it stands on
-          if (plate && sa > PLATE - 0.477 && sa < PLATE + 0.6 - 1e-6) { skip[ri * cols + j] = 1; any = true; }
+          if (rt.id === "ogd" && sa > 61.8 && st.s < 61.4) li *= 1 - 0.62 * smooth((sa - 61.8) / 0.5);   // little light gets through the pylorus
+          if (plate && !throat) li *= 1 - 0.62 * gauss(angGap(th, 0), 0.50) * gauss(sa - 12.0, 1.1);   // the epiglottis shades the wall it stands on
+          if (plate && sa > cut0 && sa < PLATE + 0.6 - 1e-6) { skip[ri * cols + j] = 1; any = true; }
           for (i = 0; i < cuts.length; i++) {
             var gr = cuts[i], dx = (sa - gr.s) / gr.R, dy = angGap(th, gr.th) * gr.rad / gr.R, e = Math.sqrt(dx * dx + dy * dy);
             if (e < gr.cut) { skip[ri * cols + j] = 1; any = true; }
@@ -1056,37 +1109,48 @@
     }
   }
 
+  // A ruga across its width: round on top, a sharp crease each side. p: phase, one fold per turn. 0 in the crease, 1 on top.
+  function ruga(p) { var c = Math.cos(p / 2); return Math.pow((c * c + 0.010) / 1.010, 0.36); }
+  /* The bowl seen in retroflexion, worked out once for each size of shaft and fill of air: [x, y, depth, crest, crease, light] on a
+     grid round the cardia. Folds are gathered at the cardia, run out from it, fork as they spread so that they keep their width,
+     and wander over the fundus, as in HyperKvasir's retroflex frames. */
+  var RETRO = null;
+  function retroField(size, rug, RO, CO, cx, cy) {
+    var key = Math.round(size * 200) + "/" + Math.round(rug * 14); if (RETRO && RETRO.key === key) return RETRO.h;
+    var h = new Float32Array(RO * CO * 6), i, j; size = Math.round(size * 200) / 200; rug = Math.round(rug * 14) / 14;
+    for (i = 0; i < RO; i++) for (j = 0; j < CO; j++) {
+      var v = i / (RO - 1), dc = 1.8 * Math.pow(v, 1.18), an = (j % (CO - 1)) / (CO - 1) * TAU, x = cx + Math.sin(an) * dc, y = cy - Math.cos(an) * dc, crest = 0, val = 0, li = 1;
+      // The lesser curve comes close on one side, the fundus falls away on the other.
+      var z = 2.40 + 1.05 * smooth((x + 0.75) / 1.5) * smooth((y + 0.7) / 1.1) - 0.80 * smooth((-x - 0.15) / 1.0) - 0.80 * smooth((dc - 0.85) / 0.8) + 0.30 * (vn3(x * 1.1 + 3, y * 1.1, 1) - 0.5);
+      // Two sets of folds, 7 and 14 round the cardia; the first forks into the second as they spread.
+      var far = smooth((dc - 0.15) / 0.6), wa = 9.0 * (vn3(x * 1.15 + 9, y * 1.15, 4) - 0.5) * far, wb = 5.0 * (vn3(x * 2.5 + 2, y * 2.5, 7) - 0.5) * far, lv = (dc - 0.52 + 0.55 * (vn3(x * 2.2 + 4, y * 2.2, 9) - 0.5)) / 0.16;
+      var ph = 7 * an + wa * 0.7 + wb * 0.35 + 1.0, r1 = ruga(ph), r2 = ruga(2 * ph + wb * 0.6 + Math.PI), f = lerp(r1, Math.min(r2, lerp(1, r1, 0.35)), smooth(lv + 0.5));
+      // Smooth lining towards the lesser curve, thick folds towards the greater curve and the fundus; here and there a fold dies out.
+      var reg = 0.45 + 0.55 * smooth((Math.cos(an - Math.PI * 0.72) + 0.55) / 0.9), die = 0.45 + 0.55 * smooth((vn3(x * 1.9 + 5, y * 1.9 + 1, 2) - 0.22) / 0.25), on = rug * smooth((dc - size * 0.72) / 0.10) * reg * die, wide = Math.min(1, 0.45 + dc * 0.75);
+      z -= 0.70 * (f - 0.55) * on * wide; crest = Math.max(crest, smooth((f - 0.55) / 0.45) * on * 0.7); val = Math.max(val, Math.pow(1 - f, 1.5) * on * 0.95);
+      // The valve: a lip that hugs the shaft, gathered into small pleats, with a groove outside it.
+      var pl = ruga(14 * an + 1.6 * Math.sin(3 * an)), lip = gauss(dc - size - 0.075, 0.075), gr = gauss(dc - size - 0.25, 0.07) * (0.5 + 0.5 * Math.cos(an - Math.PI * 0.9));
+      z -= 0.24 * lip * (0.65 + 0.35 * pl); z += 0.10 * gr; val = Math.max(val, lip * Math.pow(1 - pl, 2) * 0.7, gr * 0.5); li *= 1 - 0.60 * smooth((size + 0.05 - dc) / 0.06);
+      var k = (i * CO + j) * 6; h[k] = x; h[k + 1] = y; h[k + 2] = z; h[k + 3] = crest; h[k + 4] = val; h[k + 5] = li * (1 - 0.30 * val);
+    }
+    RETRO = { key: key, h: h }; return h;
+  }
+
   /* Retroflexion: looking back up at the cardia from the gastric body, with the scope's own shaft coming out of it. The
      fundus is a deep bowl to one side; the cardia hugs the shaft with small pleats, and two ridges run down from it. */
   function buildRetro(st, t, B) {
     var deep = clamp((st.s - 41) / 13, 0, 1), air = clamp(st.air, 0, 1), ca = M.twist(st), cs = Math.cos(ca), sn = Math.sin(ca), T = TISSUE.stomach;
-    var RO = 64, CO = 121, base = B.nv, rug = clamp(1.45 - air, 0.4, 1), size = 0.21 - 0.05 * deep, i, j;   // size: the shaft's half width on screen at the cardia
-    var cx = 0.02, cy = -0.34, br = breath(t);
-    for (i = 0; i < RO; i++) {
-      var v = i / (RO - 1), rho = 1.75 * Math.pow(v, 1.25);
-      for (j = 0; j < CO; j++) {
-        var th = (j % (CO - 1)) / (CO - 1) * TAU, x = cx + Math.sin(th) * rho, y = cy - Math.cos(th) * rho;     // the grid is centred on the cardia
-        var dc = rho, an = Math.atan2(x - cx, -(y - cy)), crest = 0, val = 0, li = 1;
-        // The bowl: the lesser curve comes close on one side, the fundus falls away on the other.
-        var z = 2.35 + 0.95 * smooth((x + 0.75) / 1.5) * smooth((y + 0.7) / 1.1) - 0.85 * smooth((-x - 0.15) / 1.0) - 0.75 * smooth((dc - 0.85) / 0.8) + 0.22 * (vn3(x * 1.3 + 3, y * 1.3, 1) - 0.5);
-        // Two ridges of the valve run down from the cardia; low folds sweep round the fundus.
-        var ra = angGap(an, Math.PI * 0.80 + 0.5 * dc), rb = angGap(an, -Math.PI * 0.72 - 0.35 * dc), k = Math.max(gauss(ra * dc, 0.12), 0.8 * gauss(rb * dc, 0.10)) * smooth((dc - 0.12) / 0.2) * (1 - smooth((dc - 0.75) / 0.5));
-        z -= 0.46 * k; crest = Math.max(crest, k);
-        var fo = Math.pow(0.5 + 0.5 * Math.cos(9 * an + 2.6 * Math.sin(2.1 * dc * 3 + an) + 5 * dc), 1.7), on = rug * smooth((dc - 0.42) / 0.3) * (0.35 + 0.65 * smooth((Math.cos(an - Math.PI * 0.75) + 0.3) / 1.0));
-        z -= 0.34 * fo * on; crest = Math.max(crest, fo * on * 0.8); val = Math.max(val, Math.pow(1 - fo, 1.6) * on);
-        // The collar round the shaft: gathered pleats, tight at the edge.
-        var pl = 0.5 + 0.5 * Math.cos(13 * an + 1.6 * Math.sin(3 * an)), col = smooth((size + 0.30 - dc) / 0.26);
-        z -= 0.30 * col * (0.75 + 0.25 * pl); val = Math.max(val, col * Math.pow(1 - pl, 2) * 0.75); li *= 1 - 0.55 * smooth((size + 0.07 - dc) / 0.08);
-        z = Math.max(0.55, z * (1 + 0.012 * br));
-        var X = x * cs - y * sn, Y = x * sn + y * cs;   // turned with the shaft
-        B.vert(X * z, -Y * z, z, 0, 0, 1, 43.5 + x * 2.3, 2 + y * 1.1, 2.1, 0, T[0], T[1], T[2], li, crest, val, 1, z * 0.5);
-      }
+    var RO = 88, CO = 241, base = B.nv, rug = clamp(1.40 - 0.75 * air, 0.45, 1), size = 0.21 - 0.05 * deep, i, j;   // size: the shaft's half width on screen at the cardia
+    var cx = 0.02, cy = -0.34, br = breath(t), H = retroField(size, rug, RO, CO, cx, cy);
+    for (i = 0; i < RO; i++) for (j = 0; j < CO; j++) {
+      var k = (i * CO + j) * 6, x = H[k], y = H[k + 1], z = Math.max(0.5, H[k + 2] * (1 + 0.012 * br)), X = x * cs - y * sn, Y = x * sn + y * cs;   // turned with the shaft
+      B.vert(X * z, -Y * z, z, 0, 0, 1, 43.5 + x * 2.3, 2 + y * 1.1, 2.1, 0, T[0], T[1], T[2], H[k + 5], H[k + 3], H[k + 4], 1, z * 0.5);
     }
     B.gridNormals(base, RO, CO, TOLENS);
     B.grid(base, RO, CO);
     // The shaft: out of the cardia and past the lens on the near side.
     var zc = 2.05, p0 = [cx * zc, -(cy + 0.02) * zc, zc], p1 = [0.05 * 0.5, 1.9 * 0.5, 0.5], sb = B.nv, r0 = size * zc;
-    sweep(B, function (u) { var x = lerp(p0[0], p1[0], u), y = lerp(p0[1], p1[1], u); x += 0.16 * zc * u * (1 - u); return [x * cs + y * sn, -x * sn + y * cs, lerp(p0[2], p1[2], u)]; }, 30, r0, 5, [0.16, 0.17, 0.18], 28);
+    sweep(B, function (u) { var x = lerp(p0[0], p1[0], u), y = lerp(p0[1], p1[1], u); x += 0.16 * zc * u * (1 - u); return [x * cs + y * sn, -x * sn + y * cs, lerp(p0[2], p1[2], u)]; }, 30, r0, 5, [0.085, 0.09, 0.10], 28);
     for (i = sb; i < B.nv; i++) { var q = i * FLOATS, L = B.v[q + 6] / 3; B.v[q + 6] = L * 5.2; B.v[q + 13] = 0.35 + 0.65 * smooth(L / 0.12); }
   }
 
@@ -1254,7 +1318,7 @@
     "    float q=s-(uZline-0.35-jag); wGa=smoothstep(-0.02,0.03,q); wSq=1.0-wGa; zed=exp(-q*q/0.004);",
     "  }",
     // Every tile repeats a whole number of times round the wall, so no seam shows. All are read here, outside any branch, so the mip level is right.
-    "  float big=zone>0.5&&zone<1.5&&wGa>0.5?1.0:0.0; vec4 A1=texture2D(uPA,vec2(sT*0.44,th*((big>0.5?4.0:2.0)/TAU))), A2=texture2D(uPA,vec2(sT*1.1+0.37,th*((big>0.5?9.0:4.0)/TAU)+0.21)), A3=texture2D(uPA,vec2(sT*2.1,th*(13.0/TAU)));",
+    "  vec2 uF0=vMat.w*vec2(sin(th),cos(th)); float big=zone>0.5&&zone<1.5&&wGa>0.5?1.0:0.0; vec4 A1=texture2D(uPA,vec2(sT*0.44,th*((big>0.5?4.0:2.0)/TAU))), A2=texture2D(uPA,vec2(sT*1.1+0.37,th*((big>0.5?9.0:4.0)/TAU)+0.21)), A3=texture2D(uPA,vec2(sT*2.1,th*(13.0/TAU)));",
     "  vec4 C1=texture2D(uPB,vec2(th*(2.0/TAU),sT*0.19)), C2=texture2D(uPB,vec2(sT*0.11+0.4+0.05*sin(th*2.0+s),th*(2.0/TAU)+0.05*sin(s*0.9+th)));",      // creases round the tube; creases along it
     // Real tissue at two scales: whole vessels and mottling, and the same tile finer for what is close to the lens.
     "  vec2 wv=0.02*vec2(sin(th*2.0+s*1.3),cos(s*1.7+th)); vec2 uA=vec2(sT*0.31,th*(2.0/TAU))+wv, uB=vec2(th*(5.0/TAU)+0.37,sT*0.83)+wv;",
@@ -1262,10 +1326,12 @@
     "  if(uColon<0.5){ vec2 uG=vec2(sT*0.33,th*(4.0/TAU))+wv, uH=vec2(th*(9.0/TAU)+0.21,sT*0.80); vec3 g0=texture2D(uT1,uG).rgb, g3=texture2D(uT1,uH).rgb, d0=texture2D(uT2,uA*1.0).rgb, d3=texture2D(uT2,uB).rgb;",
     "    tis=q0*wSq+g0*wGa+d0*wDu; tif=q1*wSq+g3*wGa+d3*wDu; }",
     // Where the closed throat faces the lens, its detail is laid on from the front: run along the wall it would smear into rays.
-    "  vec2 uF=vMat.w*vec2(sin(th),cos(th)); vec3 f0=texture2D(uT0,uF*0.36+0.13).rgb, f3=texture2D(uT0,uF*0.95+0.41).rgb; float face=uColon>0.5?0.0:wSq*(1.0-smoothstep(18.5,20.5,s))*smoothstep(0.45,0.80,abs(N.z)); tis=mix(tis,f0,face); tif=mix(tif,f3,face);",
+    "  vec2 uF=vMat.w*vec2(sin(th),cos(th)); vec3 f0=texture2D(uT0,uF*0.36+0.13).rgb, f3=texture2D(uT0,uF*0.95+0.41).rgb; float face=uColon>0.5?wCo*smoothstep(88.3,89.3,s)*smoothstep(0.30,0.65,abs(N.z)):wSq*(1.0-smoothstep(18.5,20.5,s))*smoothstep(0.45,0.80,abs(N.z)); tis=mix(tis,f0,face); tif=mix(tif,f3,face);",
+    "  float faceG=uColon>0.5?0.0:wGa*(1.0-step(98.0,uFar))*smoothstep(0.40,0.75,abs(N.z)); tis=mix(tis,texture2D(uT1,uF*0.42+0.13).rgb,faceG); tif=mix(tif,texture2D(uT1,uF*1.15+0.41).rgb,faceG);",
     "  tis=mix(vec3(1.0),tis*1.992,uTex); tif=mix(vec3(1.0),tif*1.992,uTex);",
     "  float pat=(A1.b-0.5)*6.0, pat2=(C1.a-0.5)*6.0;",                          // patches, about -2 to 2
     "  vec2 f1=(A1.rg-0.5)*6.0, f2=(A2.rg-0.5)*6.0;",        // slopes of the wet film
+    "  float fl=uColon>0.5?face:step(zone,1.5)*(1.0-step(98.0,uFar))*smoothstep(0.35,0.70,abs(N.z)); f1=mix(f1,(texture2D(uPA,uF0*0.47+0.2).rg-0.5)*6.0,fl); f2=mix(f2,(texture2D(uPA,uF0*1.21+0.6).rg-0.5)*6.0,fl);",
     "  float k1=max(0.0,(C1.b-0.5)*2.0), k2=max(0.0,(C2.b-0.5)*2.0); vec2 g1=(C1.gr-0.5)*6.0, g2=(C2.rg-0.5)*6.0;",
 
     // The gullet's lining is even in colour: its detail is mostly light and dark.
@@ -1288,7 +1354,7 @@
     // Colonic: branching vessels seen through a clear lining, blurred in places, lost on the fold tops; fine creases beside the folds.
     "  if(wCo>0.0){ float cr=(0.4+0.6*vMat.x)*(1.0-smoothstep(87.0,89.5,s)); alb*=1.0-0.15*k1*wCo*cr; sl+=wCo*g1*(0.05+0.07*vMat.x)*(1.0-smoothstep(87.0,89.5,s)); }",
     "  if(!obj) alb*=mix(vec3(1.0),det,1.0-0.45*vMat.x);",
-    "  if(face>0.0&&uThroat>0.5){ vec3 tp=texture2D(uT3,vec2(clamp(1.0-abs(1.0-abs(0.5+uF.x*0.46)),0.004,0.996),clamp(1.0-abs(0.31-abs(uF.y)*0.46),0.69,0.996))).rgb; alb=mix(alb,clamp(vec3(0.97,0.47,0.40)*pow(max(tp/vec3(0.80,0.49,0.42),vec3(0.02)),vec3(1.05,0.95,0.9)),0.0,1.0),face*(1.0-smoothstep(16.5,18.5,s))*(1.0-w)); }",
+    "  if(uColon<0.5&&face>0.0&&uThroat>0.01){ vec3 tp=texture2D(uT3,vec2(clamp(1.0-abs(1.0-abs(0.5+uF.x*0.46)),0.004,0.996),clamp(1.0-abs(0.31-abs(uF.y)*0.46),0.69,0.996))).rgb; alb=mix(alb,clamp(vec3(0.97,0.47,0.40)*pow(max(tp/vec3(0.80,0.49,0.42),vec3(0.02)),vec3(1.05,0.95,0.9)),0.0,1.0),uThroat*face*(1.0-smoothstep(16.5,18.5,s))*(1.0-w)); }",
     "  alb=mix(alb,min(alb*vec3(1.0,1.13,1.16),vec3(1.0)),vMat.x*0.42);",             // fold tops: stretched, paler
     "  if(uColon<0.5 && !obj) { float vy=clamp(vMat.y,0.0,1.0); ao*=1.0-0.62*vy; alb.gb*=1.0-0.12*vy; }",   // creases between folds
     "  alb*=vec3(1.0)-vec3(0.0,0.12,0.10)*zed*0.6;",
@@ -1312,9 +1378,9 @@
     // Fibrin: stringy, cream, dull, with thin places.
     "    float str=vn(vec3(q.xy*vec2(9.0,26.0)+gm,1.0)), sp=vn(vec3(q.xy*31.0,5.0)); tc=mix(tc,tc*mix(vec3(0.90,0.78,0.66),vec3(1.05,1.08,1.10),smoothstep(0.25,0.75,0.6*str+0.4*sp)),fA);",
     "    vec3 ld0=q.xyz*0.115, lt; if(uColon>0.5) lt=texture2D(uT0,ld0.xy+0.1).rgb*bl.z+texture2D(uT0,ld0.yz+0.4).rgb*bl.x+texture2D(uT0,ld0.zx+0.7).rgb*bl.y; else lt=texture2D(uT1,ld0.xy*1.4+0.1).rgb*bl.z+texture2D(uT1,ld0.yz*1.4+0.4).rgb*bl.x+texture2D(uT1,ld0.zx*1.4+0.7).rgb*bl.y;",
-    "    tc*=mix(vec3(1.0),pow(max(lt*1.992,vec3(0.05)),vec3(uColon>0.5?0.75:1.5)),uTex);",
+    "    tc*=mix(vec3(1.0),pow(max(lt*1.992,vec3(0.05)),vec3(uColon>0.5?0.75:(vLes.z>20.0?0.7:1.5))),uTex);",
     "    alb=mix(alb,clamp(tc,0.0,1.0),w); sl*=1.0-w; h*=1.0-w; gloss=mix(gloss,mix(1.15,0.55,fA)*(uColon<0.5&&s<15.0?0.0:1.0),w); fib=max(fib,fA*w);",
-    "    if(uThroat>0.5&&uColon<0.5&&s<15.0){ vec2 tv=vLes.xy; vec3 tp=texture2D(uT3,clamp(1.0-abs(1.0-abs(tv)),0.004,0.996)).rgb; alb=mix(alb,clamp(vec3(0.97,0.47,0.40)*pow(max(tp/vec3(0.80,0.49,0.42),vec3(0.02)),vec3(1.05,0.80,0.72)),0.0,1.0),w); pitA=0.0; }",
+    "    if(uThroat>0.5&&uColon<0.5&&s<15.0&&vLes.z<20.0){ vec2 tv=vLes.xy; vec3 tp=texture2D(uT3,clamp(1.0-abs(1.0-abs(tv)),0.004,0.996)).rgb; alb=mix(alb,clamp(vec3(0.97,0.47,0.40)*pow(max(tp/vec3(0.80,0.49,0.42),vec3(0.02)),vec3(1.05,0.80,0.72)),0.0,1.0),w); pitA=0.0; }",
     // An ulcer wears its picture (uSkin: where it is, picture units per surface unit, how much blood); uT4 is the same ulcer bleeding.
     "    if(uSkin.x>0.0&&abs(s-uSkin.x)<4.0){ vec2 tu2=vec2("+UC[0]+","+UC[1]+")+vLes.xy*uSkin.y; vec3 tp=mix(texture2D(uT3,tu2).rgb,texture2D(uT4,tu2).rgb,uSkin.z); tp=max(tp/vec3(0.824,0.525,0.424),vec3(0.02)); tp=min(pow(tp,vec3(1.10,1.18,1.12)),pow(tp,vec3(1.10,1.05,0.72))); alb=mix(vCol.rgb*mix(det,vec3(1.0),0.7),clamp(vCol.rgb*tp,0.0,1.0),w); pitA=0.0; fib=0.0; gloss=mix(gloss,0.5,w); bld=(1.0-smoothstep(0.05,0.22,tp.g))*w; }",
     "    vec3 g3=w*(G*0.0019*pitA*pf*w*w+Fl*0.04); lesN=tilt(N,dot(g3,dqx),dot(g3,dqy),1.2); G*=pitA*pf; }",
@@ -1390,6 +1456,7 @@
     // Glints: the film mirrors the light in small sharp-edged beads wherever it happens to face the lens.
     "    float g=pow(ng,230.0); hl+=smoothstep(0.16,0.42,g)*seen*mk*gloss*1.9*bead*mix(1.0,near,0.35+0.55*wGa)*(uOver>0.0?(uOver>0.99?0.7:0.4):1.0)*max(step(0.01,uOver),smoothstep(0.02,0.25,at*uExp*0.12)); sheen+=pow(nh,14.0)*seen*at*gloss;",
     "  }",
+    "  if(uColon<0.5&&uOver<0.01) hl*=mix(1.0,smoothstep(0.30,1.0,vPos.z),(wGa+wSq)*(1.0-w));",     // beside the lens the film would smear into bristles; a real chip shows an even glare there
     "  hl*=1.0-step(0.01,min(fract(zone),1.0-fract(zone)));",   // tiles change scale where two regions meet: no glint on that line
     "  e+=a*vec3(1.0,0.70,0.62)*(0.016/(0.35+0.5*dist2)); e*=ao; e+=vec3(1.0,0.90,0.84)*sheen*0.0075*ao*(1.0-0.85*bld);",
     "  e*=1.0+uContact*0.8; e*=uWb;",
@@ -1563,6 +1630,7 @@
       img.onload = function () { if (dead) return; gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); if (img.width & (img.width - 1)) plain(); else finish(); texReady++; };
       img.src = "/assets/endolab/" + f + "?v=" + TEXV;
     });
+    try { if (!SC && G.fetch && !(G.localStorage && G.localStorage.getItem("smd_endolab_throat") === "0")) G.fetch("/assets/endolab/throat.bin?v=1").then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) { if (b) setThroat(b); }, function () {}); } catch (e) {}
     var post = null, fbo = null, fTex = null, fDepth = null, fW = 0, fH = 0, quad = null;
     try {
       post = gl.createProgram();
@@ -1606,7 +1674,7 @@
         gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, sizes[k], gl.FLOAT, false, FLOATS * 4, offs[k] * 4);
       }
       var colon = st.routeId === "colon", sq = TISSUE.oesophagus, ga = TISSUE.stomach;
-      gl.uniform1f(loc.uContact, clamp(st.contact || 0, 0, 1)); gl.uniform1f(loc.uTime, t % 97);
+      gl.uniform1f(loc.uContact, veil(st)); gl.uniform1f(loc.uTime, t % 97);
       gl.uniform1f(loc.uZline, st.routeId === "ogd" && !st.retro ? 39.15 : -1);
       var focus = st.snare && !st.camera && wallScreen(st, st.findings[0].at, Math.PI, t, 0.012 * breath(t));
       if (st.camera) gl.uniform3f(loc.uFrame, 0, 0, st.camera.zoom);
@@ -1617,7 +1685,7 @@
       gl.uniform1f(loc.uTex, texReady >= TEXF.length ? 1 : 0); gl.uniform1f(loc.uColon, colon ? 1 : 0);
       gl.uniform3f(loc.uSq, sq[0], sq[1], sq[2]); gl.uniform3f(loc.uGa, ga[0], ga[1], ga[2]);
       gl.uniform3f(loc.uL0, -0.16, -0.07, 0.0); gl.uniform3f(loc.uL1, 0.16, -0.07, 0.0);
-      gl.uniform1f(loc.uThroat, texReady >= TEXF.length ? 1 : 0);
+      gl.uniform1f(loc.uThroat, texReady >= TEXF.length ? (SC && !colon ? smooth((st.s - 13.2) / 1.2) : 1) : 0);   // the painted lining only once the sculpted throat is behind the tip
       var us = B.skin, red = us && (us.cls === "Ia" || us.cls === "Ib") ? 1 : 0, uk = us && skin("lx-f-" + (red ? "III" : us.cls) + "-bulb-04.jpg"), ur = red && skin("lx-f-" + us.cls + "-bulb-04.jpg");
       if (red && !ur) uk = null;
       gl.uniform4f(loc.uSkin, uk ? us.at : 0, uk ? us.k : 0, red ? us.film : 0, 0);
@@ -1670,7 +1738,7 @@
         gl.useProgram(post);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fTex);
         gl.uniform1i(loc.puS, 0); gl.uniform2f(loc.puPx, 1 / W, 1 / H); gl.uniform1f(loc.puT, (now / 1000) % 97);
-        gl.uniform1f(loc.puRed, clamp(st.contact || 0, 0, 1)); gl.uniform1f(loc.puNbi, st.light === "nbi" ? 1 : 0);
+        gl.uniform1f(loc.puRed, veil(st)); gl.uniform1f(loc.puNbi, st.light === "nbi" ? 1 : 0);
         var ln = st.lens || {}, water = !!(G.ENDOLAB_WATER && G.ENDOLAB_WATER.ready()), dp = water ? null : ln.drop;   // the water layer draws its own drops
         gl.uniform4f(loc.puLens, ln.fog || 0, ln.smear || 0, (ln.wet || 0) * (water ? 0.2 : 1), ln.smearSeed || 0);
         gl.uniform4f(loc.puDrop, dp ? 0.5 + 0.485 * dp.x : 0, dp ? 0.5 - 0.485 * dp.y : 0, dp ? 0.485 * dp.r : 1, dp ? dp.a : 0);
@@ -1714,7 +1782,7 @@
       postOk: function () { return lastPass; }, skinsReady: function () { return Object.keys(skins).every(function (k) { return skins[k].ready; }); } };
   }
 
-  var API = { therapyCamera: therapyCamera, therapyPoint: therapyPoint, fieldClear: fieldClear, clearance: clearance, snarePoint: snarePoint, supported: supported, enabled: enabled, realOn: realOn, motionBlur: motionBlur, viewPose: viewPose,
+  var API = { setThroat: setThroat, therapyCamera: therapyCamera, therapyPoint: therapyPoint, fieldClear: fieldClear, clearance: clearance, snarePoint: snarePoint, supported: supported, enabled: enabled, realOn: realOn, motionBlur: motionBlur, viewPose: viewPose,
     TEXF: TEXF, PFS: PFS, create: create, buildScene: buildScene, wallAt: wallAt, wallScreen: wallScreen, polypShape: polypShape, matchLight: matchLight, makeTiles: makeTiles, NEAR: NEAR, FAR: FAR, STEP: STEP, NSEG: NSEG, FLOATS: FLOATS, NDEC: NDEC, VS: VS, FS: FS };
   G.ENDOLAB_GL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
