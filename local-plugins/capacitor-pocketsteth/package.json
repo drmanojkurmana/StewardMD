@@ -1,0 +1,20 @@
+{
+  "name": "@stewardmd/capacitor-pocketsteth",
+  "version": "1.0.0",
+  "description": "PocketSteth native audio plugin with shared C++17 DSP core for raw capture, fixed filtering, gain, limiting, and headphone-only live listening.",
+  "capacitor": {
+    "ios": { "src": "ios" },
+    "android": { "src": "android" }
+  },
+  "files": [
+    "cpp",
+    "ios/Sources",
+    "Package.swift",
+    "android/src/main",
+    "android/build.gradle",
+    "package.json",
+    "README.md"
+  ],
+  "author": "StewardMD",
+  "license": "MIT"
+}
