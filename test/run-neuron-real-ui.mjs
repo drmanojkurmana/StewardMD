@@ -34,7 +34,7 @@ await h.size(390, 844); await h.app("?neuron=1"); await inject(); await h.theme(
 
 /* ---------- Lesion Lab ---------- */
 await lab("lesion"); await tap('[data-act=nlcase][data-t="l-01"]'); ok((await btn()) === null, "no button on a part with no picture"); await tap("[data-act=nltab][data-v=face]");
-ok((await btn()) === "Real picture" && (await q(".sr-btn", `e.getAttribute("aria-pressed")`)) === "false", "the button says Real picture, not pressed"); ok(!(await ev(`return !!document.querySelector("${S}.sr img");`)), "no picture is loaded before it is asked for"); await shot("face-drawn");
+ok((await btn()) === "Real picture" && (await q(".sr-btn", `e.getAttribute("aria-pressed")`)) === "false", "the button says Real picture, not pressed"); ok(!(await ev(`return !!document.querySelector("${S}.sr img:not(.np-still)");`)), "no picture is loaded before it is asked for"); await shot("face-drawn");
 let a = await box(); ok(await view(), "the picture loads"); let b = await box(); ok(near(a, b), `the button, the figure height and the scroll do not move: ${a} to ${b}`); await sleep(250); await shot("face-real");
 ok((await btn()) === "3D view" && (await q(".sr-btn", `e.getAttribute("aria-pressed")+"|"+e.getAttribute("aria-label")`)) === "true|Real picture, change to: 3D view", "then it says 3D view, pressed, with a name that holds both"); ok(/Now showing: Real picture/.test(await q(".sr-say", "e.textContent")), "the change is announced");
 ok((await leaks()) === "", "nothing about the picture is in the page before the answer: " + (await leaks())); ok((await q(".sr-m", "e.alt")) === "Real photograph of the face, for you to read" && /Credit after you answer/.test(await text()), "neutral text, credit later");

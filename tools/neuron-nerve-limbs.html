@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>Neuron Nerve Lab limbs</title><style>body{margin:0;background:#fbf8f0}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+/* Pictures of a real arm and leg for the Nerve Lab (neuron-nerve.js), taken of the shared patient. Serve the repo, open this page with
+   ?who=man2&view=armP (armD, legL, legM), wait for the title "done". window.png() gives the picture, window.marks the joints in the
+   units of the drawing (x along the limb, 1 unit = U cm; the elbow or knee sits at X0, the axis of the limb at Y0). */
+import * as M from '/specialty-patient.mjs'; import { RoomEnvironment } from '/vendor/three/addons/environments/RoomEnvironment.js'; const T = M.THREE, q = new URLSearchParams(location.search), view = q.get('view') || 'armP', who = q.get('who') || 'man2', PX = +(q.get('px') || 3), V = (x, y, z) => new T.Vector3(x, y, z);
+const P = await M.createPatient({ who: 'man-exam' }), G = M.studio(), sc = G.scene, R = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true }); R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.04; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.localClippingEnabled = true;
+const pm = new T.PMREMGenerator(R); sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; sc.environmentIntensity = 0.85;
+if (who !== 'man') { const O = await M.createPatient({ who }); let skin = null; const isSkin = (m) => /body/.test(m.name) && m.map; O.root.traverse((n) => { if (n.isMesh && isSkin(n.material)) skin = n.material.map; }); P.root.traverse((n) => { if (n.isMesh && isSkin(n.material) && skin) { n.material.map = skin; n.material.needsUpdate = true; } }); }   // the same body in another skin
+P.root.traverse((n) => { if (n.isMesh && /body/.test(n.material.name)) n.material.color.setRGB(0.86, 0.77, 0.70); });
+sc.add(P.root); P.set({ pose: 'standing', head: { yaw: 0, pitch: 0 }, face: { act: 'rest' } }, true); await new Promise((r) => setTimeout(r, 300));
+const B = {}; P.root.traverse((n) => { if (n.isBone) B[n.name.replace(/[.]/g, '')] = n; }); const wp = (n) => { const v = V(); B[n].updateWorldMatrix(true, false); return v.setFromMatrixPosition(B[n].matrixWorld); };
+function turn(bone, qw) { const b = B[bone], p = new T.Quaternion(); b.parent.updateWorldMatrix(true, false); b.parent.getWorldQuaternion(p); const w = new T.Quaternion(); b.getWorldQuaternion(w); b.quaternion.copy(p.invert().multiply(qw.clone().multiply(w))); b.updateMatrixWorld(true); }
+function aim(bone, a, b, dir) { const d = wp(b).sub(wp(a)).normalize(); turn(bone, new T.Quaternion().setFromUnitVectors(d, dir)); }
+function roll(bone, axis, ang) { turn(bone, new T.Quaternion().setFromAxisAngle(axis, ang)); }
+const ang = (v, axis, to) => { const a = v.clone().addScaledVector(axis, -v.dot(axis)).normalize(), b = to.clone().addScaledVector(axis, -to.dot(axis)).normalize(); return Math.atan2(new T.Vector3().crossVectors(a, b).dot(axis), a.dot(b)); };
+const arm = /^arm/.test(view), X = V(1, 0, 0), Z = V(0, 0, 1); let L, U, X0, Y0, x0, W, H, y0, hide;
+if (arm) {
+  const s = 'R', ua = 'upperarm01' + s, el = 'lowerarm01' + s, wr = 'wrist' + s, mid = 'finger3-1' + s, idx = 'finger2-1' + s, lit = 'finger5-1' + s;
+  window.names = Object.keys(B).filter((k) => /arm|wrist|finger|metac|shoulder|clav/.test(k) && /R$/.test(k));
+  const crease = () => { const u = wp(el).sub(wp(ua)).normalize(), f = wp(wr).sub(wp(el)).normalize(); return f.addScaledVector(u, -f.dot(u)); }; const c0 = crease().normalize();
+  const bend = 0.03, up0 = wp(el).sub(wp(ua)).normalize(), k0 = new T.Quaternion().setFromUnitVectors(up0, X), c1 = c0.clone().applyQuaternion(k0); aim(ua, ua, el, X); roll(ua, X, ang(c1, X, Z)); aim(el, el, wr, V(Math.cos(bend), 0, Math.sin(bend)));
+  const palm = () => { const a = wp(idx).sub(wp(lit)), l = wp(mid).sub(wp(wr)); return new T.Vector3().crossVectors(a, l).normalize(); }; let n = palm(); const fa = wp(wr).sub(wp(el)).normalize(), tw = ang(n, fa, Z);
+  roll(el, fa, tw * 0.04); if (B['lowerarm02' + s]) roll('lowerarm02' + s, fa, tw * 0.56); roll(wr, fa, ang(palm(), fa, Z)); aim(wr, wr, mid, V(0.998, 0.02, -0.06).normalize());
+  for (const f of [2, 3, 4, 5]) for (const j of [1, 2, 3]) { const b = `finger${f}-${j}${s}`, nx = `finger${f}-${j + 1}${s}`; if (B[b] && B[nx]) { const d = wp(nx).sub(wp(b)).normalize(), t = V(1, (3.4 - f) * 0.055, 0.05 * j).normalize(); turn(b, new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(d, t), 0.78)); } }
+  L = { shoulder: wp(ua), elbow: wp(el), wrist: wp(wr) }; for (const f of [1, 2, 3, 4, 5]) for (const j of [1, 2, 3, 4]) if (B[`finger${f}-${j}${s}`]) L[`f${f}${j}`] = wp(`finger${f}-${j}${s}`);
+  U = 0.172; X0 = 92; Y0 = 66; x0 = -76; W = 436; y0 = -4; H = 146;
+} else {
+  const s = 'R', th = 'upperleg01' + s, kn = 'lowerleg01' + s, an = 'foot' + s, toe = Object.keys(B).find((k) => /toe1-1/.test(k) && /R$/.test(k)) || Object.keys(B).find((k) => /toe/.test(k) && /R$/.test(k)); window.names = Object.keys(B).filter((k) => /leg|foot|toe/.test(k) && /R$/.test(k));
+  P.root.rotation.z = Math.PI / 2; P.root.updateMatrixWorld(true); const down = X; aim(th, th, kn, down); aim(kn, kn, an, down);                                    // lying along x, the foot to the right
+  L = { hip: wp(th), knee: wp(kn), ankle: wp(an), toe: wp(toe) }; { const t = wp(toe).sub(wp(an)).normalize(), ax = new T.Vector3().crossVectors(t, X).normalize(); turn(an, new T.Quaternion().setFromAxisAngle(ax, 0.62)); }                    // the foot a little down
+  L.toe = wp(toe); U = 0.194; X0 = 36; Y0 = 82; x0 = -14; W = 374; y0 = -16; H = 164;
+}
+// the limb alone: only the skin that hangs on its own bones
+const own = arm ? /^(upperarm|lowerarm|wrist|finger|metacarpal).*R$/ : /^(upperleg|lowerleg|foot|toe).*R$/; P.root.traverse((n) => { if (!n.isSkinnedMesh) return; if (!/body/.test(n.material.name)) { n.visible = false; return; }
+  const g = n.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, ok = n.skeleton.bones.map((b) => own.test(b.name.replace(/[.]/g, ''))), w = new Float32Array(si.count), I = g.index, out = []; for (let k = 0; k < si.count; k++) for (let c = 0; c < 4; c++) if (ok[si.getComponent(k, c)]) w[k] += sw.getComponent(k, c);
+  for (let k = 0; k < I.count; k += 3) { const t = [I.getX(k), I.getX(k + 1), I.getX(k + 2)]; if (Math.min(...t.map((q) => w[q])) > 0.55) out.push(...t); } n.geometry = g.clone(); n.geometry.setIndex(out); });
+const J = arm ? L.elbow : L.knee, front = arm ? Z : V(0, 0, 0), inner = view === 'legM' || view === 'armD'; let from, up;
+if (arm) { from = V(0, 0, view === 'armP' ? 1 : -1); up = V(0, 1, 0); }
+else { const t = L.toe.clone().sub(L.ankle); t.x = 0; t.normalize(); up = t; const side = new T.Vector3().crossVectors(X, t).normalize(), hipOther = (() => { const v = wp('upperleg01L').sub(wp('upperleg01R')); return v.addScaledVector(X, -v.x).normalize(); })(); from = hipOther.clone().multiplyScalar(view === 'legL' ? -1 : 1); const cut = new T.Plane(hipOther.clone().negate(), hipOther.dot(L.knee) + 0.105); P.root.traverse((n) => { if (n.isMesh) (Array.isArray(n.material) ? n.material : [n.material]).forEach((m) => { m.clippingPlanes = [cut]; m.clipShadows = true; }); }); }
+// picture units to the room: x along the limb, y down in the picture
+const mir = inner ? -1 : 1, right = new T.Vector3().crossVectors(up, from).normalize(), u2 = U / 100, cx = (x0 + W / 2 - X0) * u2, cy = -(y0 + H / 2 - Y0) * u2, at = J.clone().addScaledVector(X, cx).addScaledVector(up, cy), cam = new T.OrthographicCamera(-W / 2 * u2, W / 2 * u2, H / 2 * u2, -H / 2 * u2, 0.1, 20);
+cam.position.copy(at).addScaledVector(from, 5); cam.up.copy(up); cam.lookAt(at); cam.updateMatrixWorld();
+sc.traverse((n) => { if (n.isDirectionalLight) n.visible = false; }); const key = new T.DirectionalLight(0xfffaf4, 1.75), fil = new T.DirectionalLight(0xdfeaf2, 0.75); key.position.copy(at).addScaledVector(from, 2.4).addScaledVector(up, 2.2).addScaledVector(X, -1.1); fil.position.copy(at).addScaledVector(from, 2).addScaledVector(up, -1.6).addScaledVector(X, 1.4); key.target.position.copy(at); fil.target.position.copy(at); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); const k = key.shadow.camera; k.left = k.bottom = -0.5; k.right = k.top = 0.5; k.near = 0.5; k.far = 9; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.004; key.shadow.radius = 6; sc.add(key, key.target, fil, fil.target);
+R.setPixelRatio(1); R.setSize(W * PX, H * PX); R.render(sc, cam); R.render(sc, cam);
+window.marks = Object.fromEntries(Object.entries(L).map(([n, v]) => [n, [Math.round((v.clone().sub(J).dot(X) / u2 + X0) * 10) / 10, Math.round((-v.clone().sub(J).dot(up) / u2 + Y0) * 10) / 10]])); window.box = [x0, y0, W, H];
+// in the drawing the fingers and the foot always point right: views from the other side are turned over
+window.png = () => { const c = document.createElement('canvas'), s = document.getElementById('c'); c.width = s.width; c.height = s.height; const g = c.getContext('2d'); if (mir < 0) { g.translate(c.width, 0); g.scale(-1, 1); } g.drawImage(s, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-in'; const f = g.createLinearGradient(0, 0, 26 * PX, 0); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, '#000'); g.fillStyle = f; g.fillRect(0, 0, c.width, c.height); return c.toDataURL('image/png'); };
+document.title = 'done';
+</script>

@@ -6,8 +6,10 @@
 import * as THREE from "./vendor/three/three.module.min.js";
 import { OrbitControls } from "./vendor/three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "./vendor/three/addons/environments/RoomEnvironment.js";
+import { tissueMaterial, bothSides } from "./organ-tissue.mjs";
 
 const CREDIT_ANATOMY = "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan";
+const CREDIT_ORGANS = "Organ models adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0";
 const CREDIT_MOLECULES = "Molecular coordinate sets built from wwPDB entries (CC0), cited per structure.";
 const ATLAS_MEDIA_DEFAULT = "https://media.stewardmd.in/atlas";
 const CACHE_NAME = "anatoscale-v1";
@@ -44,8 +46,6 @@ const PART_LABELS = {
   veinbranch: "Systemic veins",
   pulmart: "Pulmonary arteries",
   pulmvein: "Pulmonary veins",
-  hair: "Scalp hair",
-  brows: "Eyebrows",
   muscles: "Named skeletal muscles",
   parietal: "Parietal lobe",
   frontal: "Frontal lobe",
@@ -95,19 +95,32 @@ const PART_LABELS = {
   lul: "Left upper lobe",
   lll: "Left lower lobe",
   trachea: "Trachea",
-  bronchi: "Main bronchi",
+  cut: "Cut end of vessel",
+  blood: "Blood in the cut vessels",
+  mucosa: "Rugae of the stomach",
+  opened: "Stomach, opened",
+  bronchi: "Bronchial tree",
   sternum: "Sternum",
   ribs: "Ribs",
   gutVeins: "Portal venous system",
   hepaticArtery: "Hepatic artery",
-  rightLobe: "Right lobe of liver",
-  leftLobe: "Left lobe of liver",
+  rightLobe: "Right liver, segments V to VIII",
+  leftLobe: "Left liver, segments II to IV",
   veins: "Portal and mesenteric veins",
   appendix: "Appendix",
   rectum: "Rectum",
   esophagus: "Esophagus",
   jejunum: "Jejunum",
-  ileum: "Ileum"
+  ileum: "Ileum",
+  aorticValve: "Aortic valve",
+  costalCartilage: "Costal cartilage",
+  caudateLobe: "Caudate lobe, segment I",
+  bileDuct: "Bile duct",
+  arteries: "Coeliac and mesenteric arteries",
+  taeniae: "Taeniae coli",
+  renalVessels: "Renal vessels",
+  discs: "Intervertebral discs",
+  brainstem: "Brainstem"
 };
 
 const WHOLE_TO_ORGAN = {
@@ -125,7 +138,12 @@ const WHOLE_TO_ORGAN = {
   kidneys: "organ",
   aorta: "heart",
   ivc: "heart",
-  portal: "liver"
+  portal: "liver",
+  coronaryArteries: "heart",
+  trachea: "lungs",
+  larynx: "lungs",
+  esophagus: "gut",
+  brainstem: "brain"
 };
 
 const SUBUNIT_INFO = [
@@ -177,6 +195,8 @@ const ANATOMY_COLORS = {
   liver: 0x9C4332,
   gallbladder: 0x45A86E,
   stomach: 0xD97D5E,
+  opened: 0xD97D5E,
+  mucosa: 0xC75A50,
   pancreas: 0xE0B05C,
   duodenum: 0xCE8968,
   smallint: 0xC98472,
@@ -258,7 +278,16 @@ const ANATOMY_COLORS = {
   leftLobe: 0xB8523E,
   hepaticArtery: 0xEE4252,
   gutVeins: 0x5C78CF,
-  veins: 0x4C80D4
+  veins: 0x4C80D4,
+  aorticValve: 0xF2D9A6,
+  costalCartilage: 0xCFE3EA,
+  caudateLobe: 0xC77B4E,
+  bileDuct: 0x7FBF4D,
+  arteries: 0xE05555,
+  taeniae: 0xF0DFC0,
+  renalVessels: 0x7A6FD0,
+  discs: 0xBFD8E2,
+  brainstem: 0xD9C08A
 };
 
 const SCALE_LABELS = {
@@ -373,7 +402,8 @@ function createFresnelMaterial(rimColorHex, baseAlpha, edgeAlpha, power) {
       "  vec4 wp = modelMatrix * vec4(position, 1.0);",
       "  vNormalW = normalize(mat3(modelMatrix) * normal);",
       "  vViewDir = normalize(cameraPosition - wp.xyz);",
-      "  gl_Position = projectionMatrix * viewMatrix * wp;",
+      "  vec4 mv = modelViewMatrix * vec4(position, 1.0);", // the same sums as the depth laid before it
+      "  gl_Position = projectionMatrix * mv;",
       "}"
     ].join("\n"),
     fragmentShader: [
@@ -491,6 +521,11 @@ const LIGAND_LABELS = {
   vitk: "Vitamin K1 adduct"
 };
 
+// what stands around an organ: it turns to glass with the Shell button (eyes, teeth and nose vanish with the skull)
+const SHELL_KEYS = new Set(["skull", "teeth", "eyes", "nasalcart", "ribs", "sternum", "costalCartilage"]);
+
+const glassDepth = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true, transparent: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
+
 const TYPE_COMP_COUNT = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT2: 4, MAT3: 9, MAT4: 16 };
 const COMP_BYTE_SIZE = { 5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4 };
 
@@ -502,7 +537,8 @@ export function parseNodeName(name) {
   const key = parts[0] || raw;
   const side = parts.length >= 2 && (parts[1] === "L" || parts[1] === "R" || parts[1] === "M") ? parts[1] : "";
   const fma = parts.length >= 3 ? parts[2] : "";
-  const baseLabel = PART_LABELS[key] || String(key || "Structure")
+  if (parts[3]) return { name: raw, key, side, fma, label: parts[3] }; // the atlas's own name of this very part
+  const baseLabel = (side === "L" || side === "R") && key === "eyes" ? "Eye" : PART_LABELS[key] || String(key || "Structure")
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[-_]+/g, " ")
     .replace(/^./, (c) => c.toUpperCase());
@@ -514,7 +550,18 @@ export function parseNodeName(name) {
   return { name: raw, key, side, fma, label };
 }
 
+// The organ packs of anatoscale_organs.py store whole numbers marked "normalized": they stand for 0..1 (or -1..1).
 function readAccessor(gltf, binView, accessorIdx) {
+  const raw = readAccessorRaw(gltf, binView, accessorIdx);
+  const acc = gltf.accessors[accessorIdx];
+  const top = acc.normalized ? { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 }[acc.componentType] : 0;
+  if (!top) return raw;
+  const out = new Float32Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = Math.max(-1, raw[i] / top);
+  return out;
+}
+
+function readAccessorRaw(gltf, binView, accessorIdx) {
   const acc = gltf.accessors[accessorIdx];
   if (!acc) throw new Error("Missing GLB accessor " + accessorIdx);
   const bv = gltf.bufferViews[acc.bufferView];
@@ -631,7 +678,10 @@ export function parseGlb(input) {
         if (attrs.POSITION === undefined) continue;
         const positions = readAccessor(gltf, binSlice, attrs.POSITION);
         const colors = attrs.COLOR_0 !== undefined ? readAccessor(gltf, binSlice, attrs.COLOR_0) : null;
-        const mid = attrs._MID !== undefined ? readAccessor(gltf, binSlice, attrs._MID) : null;
+        const nrm = attrs._NRM !== undefined ? readAccessor(gltf, binSlice, attrs._NRM) : null; // the way each corner faces, where a tree is split into named pieces: the light runs on across the split
+        const fib = attrs._FIB !== undefined ? new Float32Array(readAccessor(gltf, binSlice, attrs._FIB)) : null; // where a corner lies across and along its muscle (80 cm = 65535), and the muscle's number
+        let mid = attrs._MID !== undefined ? readAccessor(gltf, binSlice, attrs._MID) : null;
+        if (fib) { mid = new Float32Array(fib.length / 4); for (let i = 0; i < mid.length; i++) { mid[i] = fib[i * 4 + 3]; for (let k = 0; k < 3; k++) fib[i * 4 + k] *= 80 / 65535; fib[i * 4] -= 40; fib[i * 4 + 1] -= 40; } }
         const indices = prim.indices !== undefined ? readAccessor(gltf, binSlice, prim.indices) : null;
         const colorComp = attrs.COLOR_0 !== undefined && gltf.accessors[attrs.COLOR_0].type === "VEC4" ? 4 : 3;
         outNodes.push({
@@ -643,6 +693,9 @@ export function parseGlb(input) {
           positions,
           colors,
           colorComp,
+          fib,
+          nrm,
+          lit: !!(gltf.asset && gltf.asset.extras && gltf.asset.extras.lit),
           mid,
           indices,
           matrix: world.toArray()
@@ -750,8 +803,8 @@ export function buildSearchIndex(manifest) {
       hits.push({
         kind: "Part",
         title: p.label,
-        subtitle: o.title + (p.fma ? " / " + p.fma : ""),
-        search: (p.label + " " + p.key + " " + (p.fma || "") + " " + o.title).toLowerCase(),
+        subtitle: o.title + (/^FMA\d+$/.test(p.fma || "") ? " / " + p.fma : ""),
+        search: (p.label + " " + p.key + " " + (p.fma || "") + " " + (p.also || []).join(" ") + " " + o.title).toLowerCase(),
         action: { type: "organPart", organId: o.id, key: p.key, side: p.side, fma: p.fma }
       });
     }
@@ -795,8 +848,8 @@ export function validateManifest(manifest) {
   if (!Array.isArray(manifest.muscleNames) || manifest.muscleNames.length !== 201) {
     errs.push("muscleNames must contain 201 entries");
   }
-  if (!Array.isArray(manifest.wholeBody) || manifest.wholeBody.length !== 5) {
-    errs.push("wholeBody must contain 5 entries");
+  if (!Array.isArray(manifest.wholeBody) || manifest.wholeBody.length !== 4) {
+    errs.push("wholeBody must contain 4 entries");
   }
   if (!Array.isArray(manifest.organs) || manifest.organs.length !== 6) {
     errs.push("organs must contain 6 entries");
@@ -858,7 +911,7 @@ function createRuntime() {
       skin: true
     },
     organFadeShell: true,
-    colorByRegion: true,
+    colorByRegion: false,
     laterality: "all", // "all" | "L" | "R"
     isolatedKey: null,
     selected: null,
@@ -933,6 +986,8 @@ function createRuntime() {
   let resizeObs = null;
   let rafId = 0;
   let needsRender = true;
+  let lastDraw = 0;
+  let seeLate = false; // the labels wait for the view to rest
   let glide = null;
   let activeMeshes = [];
   let primaryLigandGroups = [];
@@ -1025,10 +1080,10 @@ function createRuntime() {
   }
 
   async function fetchJsonWithFallback(relUrl) {
-    const urls = [];
+    // The app's own list first: it names the exact packs this code needs; the hosted copy may be older.
+    const urls = [relUrl];
     const mUrl = mediaUrl(relUrl);
     if (mUrl && mUrl !== relUrl) urls.push(mUrl);
-    urls.push(relUrl);
     let lastErr = null;
     for (const u of urls) {
       try {
@@ -1129,7 +1184,10 @@ function createRuntime() {
     if (node.indices) {
       geom.setIndex(new THREE.BufferAttribute(node.indices.slice(), 1));
     }
-    if (node.colors) {
+    if (node.lit) {
+      if (node.fib) geom.setAttribute("fib", new THREE.BufferAttribute(node.fib, 4));
+      geom.setAttribute("lit", new THREE.BufferAttribute(new Float32Array(node.colors), 4));
+    } else if (node.colors) {
       const nVerts = posCopy.length / 3;
       const rgb = new Float32Array(nVerts * 3);
       const stride = node.colorComp || 4;
@@ -1149,7 +1207,11 @@ function createRuntime() {
       geom.setAttribute("_mid", new THREE.BufferAttribute(new Float32Array(node.mid), 1));
     }
     geom.applyMatrix4(new THREE.Matrix4().fromArray(node.matrix));
-    geom.computeVertexNormals();
+    if (node.nrm) {
+      const n = new Float32Array(posCopy.length);
+      for (let i = 0, j = 0; i < n.length; i += 3, j += 4) { n[i] = node.nrm[j]; n[i + 1] = node.nrm[j + 1]; n[i + 2] = node.nrm[j + 2]; }
+      geom.setAttribute("normal", new THREE.BufferAttribute(n, 3));
+    } else geom.computeVertexNormals();
     geom.computeBoundingBox();
     geom.computeBoundingSphere();
     return geom;
@@ -1159,7 +1221,40 @@ function createRuntime() {
     glide = null;
   }
 
+  // Phones: when the sheet opens or closes, the model moves into the room that is left, unless the view was zoomed by hand.
+  let framed = null, roomAt = 0, roomWas = 0;
+  function makeRoom(now) {
+    if (!framed || !framed.part || state.mode === "molecule" || state.umActive || state.sheetFull || window.innerWidth >= 768 || glide || now - roomAt < 200) return;
+    const f = freeSpace(), still = f && Math.abs(f.part - roomWas) < 0.002;
+    roomAt = now;
+    roomWas = f ? f.part : 0;
+    if (!still || Math.abs(f.part - framed.part) < 0.01) return; // the sheet still slides, or nothing has changed
+    const dir = camera.position.clone().sub(controls.target);
+    if (Math.abs(dir.length() / framed.dist - 1) > 0.04) { framed.part = f.part; return; }
+    frameCameraToBox(framed.box, dir, false);
+  }
+
+  function freeSpace() {
+    const s = stageEl.getBoundingClientRect(), a = stripEl && stripEl.getBoundingClientRect(), b = toolbarEl && toolbarEl.getBoundingClientRect(), c = state.sheetOpen && sheetEl ? sheetEl.getBoundingClientRect() : null;
+    if (!a || !b || !b.height || s.height < 200) return null;
+    const top = a.bottom - s.top + (state.mode === "organ" && state.organId === "heart" ? 58 : 10), bot = Math.min(b.top, c ? c.top : Infinity) - s.top - 10;
+    return bot - top < 120 ? null : { part: (bot - top) / s.height, off: ((top + bot) / 2) / s.height - 0.5 };
+  }
+
+  // Where the chips end and the control bar begins, for what is placed next to them.
+  // The page is zoomed on small phones and by the display setting: a measured rectangle is in zoomed dots, a style is not.
+  const unzoom = () => { const r = stageEl.getBoundingClientRect().width; return r ? stageEl.clientWidth / r : 1; };
+  function measureBars() {
+    if (!rootEl || !stageEl || !stripEl || !toolbarEl) return;
+    const z = unzoom(), s = rootEl.getBoundingClientRect(), a = stripEl.getBoundingClientRect(), b = toolbarEl.getBoundingClientRect();
+    if (a.height) rootEl.style.setProperty("--as-strip-end", Math.round((a.bottom - s.top) * z) + "px");
+    if (b.height) rootEl.style.setProperty("--as-bar-top", Math.round((s.bottom - b.top) * z) + "px");
+  }
+
+  const hasRail = () => window.innerWidth >= 1100; // narrower tablets have the parts in the side panel only
+
   function frameCameraToBox(box, dirVec, instant) {
+    measureBars();
     if (!box || box.isEmpty()) return;
     const center = new THREE.Vector3();
     const size = new THREE.Vector3();
@@ -1170,16 +1265,20 @@ function createRuntime() {
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
     const phoneSheetOpen = window.innerWidth < 768 && state.sheetOpen;
     const isMobile = window.innerWidth < 768;
-    const desktopRail = window.innerWidth >= 768;
+    const desktopRail = hasRail();
     const usableHFrac = phoneSheetOpen ? 0.50 : (state.mode === "whole" && isMobile ? 0.66 : 0.78);
-    const usableWFrac = desktopRail ? 0.62 : 0.80;
-    const distV = (Math.max(size.y, 0.5) / (2 * Math.tan(vFov / 2))) / usableHFrac;
+    const usableWFrac = isMobile ? 0.80 : 0.62;
+    // phones: the model stands in the free space between the chips and the control bar (or the sheet)
+    const free = isMobile && state.mode !== "molecule" ? freeSpace() : null;
+    const distV = (Math.max(size.y, 0.5) / (2 * Math.tan(vFov / 2))) / (free ? free.part * 0.94 : usableHFrac);
     const distH = (Math.max(size.x, 0.5) / (2 * Math.tan(hFov / 2))) / usableWFrac;
     const distZ = Math.max(size.z, 0.5) * 0.9;
-    const dist = Math.max(distV, distH, distZ) * (state.mode === "whole" && isMobile ? 1.14 : 1.08);
+    const dist = Math.max(distV, distH, distZ) * (state.mode === "whole" && isMobile && !free ? 1.14 : 1.08);
     const dir = (dirVec || new THREE.Vector3(0.32, 0.16, 1)).clone().normalize();
     const toTarget = center.clone();
-    if (phoneSheetOpen) {
+    if (free) {
+      toTarget.y += free.off * dist * 2 * Math.tan(vFov / 2);
+    } else if (phoneSheetOpen) {
       toTarget.y -= size.y * 0.24;
     } else if (state.mode === "whole" && isMobile) {
       // Lift whole body slightly so ankles/feet stay clear of the floating bottom dock.
@@ -1193,53 +1292,15 @@ function createRuntime() {
     const toPos = toTarget.clone().addScaledVector(dir, dist);
 
     camera.near = Math.max(0.05, dist / 200);
-    camera.far = Math.max(500, dist * 20);
+    camera.far = Math.max(2400, dist * 20); // the backdrop stands at 900
+    framed = { box: box.clone(), dist, part: free ? free.part : 0 };
     camera.updateProjectionMatrix();
 
     if (instant || reducedMotion()) {
       cancelGlide();
       camera.position.copy(toPos);
       controls.target.copy(toTarget);
-      // Continuous single-human Powers-of-Ten zoom & living physiology inside μM·Atlas
-    if (state.umActive && umScene) {
-      if (state.playing && !reducedMotion()) {
-        simTime += dt;
-        if (umScene.chainId === "cardiac") {
-          const bps = Math.max(0.5, state.heartBpm / 60);
-          const phase = (simTime * bps) % 1;
-          const beat = Math.exp(-Math.pow((phase - 0.34) / 0.075, 2));
-          const sc = 1 + 0.032 * beat;
-          if (umScene.organGroup) {
-            for (const m of umScene.organMeshes) {
-              if (m.userData && (m.userData.key === "lv" || m.userData.key === "rv" || m.userData.key === "la" || m.userData.key === "ra")) {
-                m.scale.set(sc, sc * (1 - 0.008 * beat), sc);
-              }
-            }
-          }
-          if (!ecgWrapEl.hidden) drawEcgFrame(phase);
-          needsRender = true;
-        } else if (umScene.chainId === "airway") {
-          const breath = 0.5 - 0.5 * Math.cos(simTime * (2 * Math.PI / 4.2));
-          const sc = 1 + 0.022 * breath;
-          for (const m of umScene.organMeshes) {
-            if (m.userData && /lobe|rul|rml|rll|lul|lll/.test(m.userData.key || "")) {
-              m.scale.set(sc, 1 + 0.014 * breath, sc);
-            }
-          }
-          needsRender = true;
-        }
-      }
-
-      if (state.umPlaying && !state.loadingMsg) {
-        const durSec = 14 / Math.max(0.5, state.umSpeed); // smooth 14s dive at 1x
-        let nextT = state.umT + state.umDir * (dt / durSec);
-        if (nextT >= 1) { nextT = 1; state.umDir = -1; renderUmHud(); }
-        else if (nextT <= 0) { nextT = 0; state.umDir = 1; renderUmHud(); }
-        applyUmFrame(nextT, true);
-      }
-    }
-
-    controls.update();
+      controls.update();
       needsRender = true;
       return;
     }
@@ -1293,7 +1354,7 @@ function createRuntime() {
         return;
       }
     }
-    if (!state.selected || !state.selected.key) {
+    if (!state.selected || !state.selected.key || (state.mode === "organ" && state.isolatedKey)) { // an organ alone: all of it in view
       frameCameraToBox(visibleBox(), new THREE.Vector3(0.28, 0.14, 1), instant);
       return;
     }
@@ -1308,6 +1369,7 @@ function createRuntime() {
 
   function applyColorModeToMesh(mesh) {
     const ud = mesh.userData || {};
+    if (ud.stdMat && ud.stdMat.userData.teach) { ud.stdMat.userData.teach(state.colorByRegion); return; }
     if (!ud.origColors || !ud.regionColors) return;
     const colAttr = mesh.geometry && mesh.geometry.getAttribute("color");
     if (!colAttr) return;
@@ -1330,6 +1392,15 @@ function createRuntime() {
     const sz = new THREE.Vector3(10, 10, 10);
     if (has) b.getSize(sz);
     const radiusScale = Math.max(sz.x, sz.y, sz.z, 1) * 0.48 * amt;
+    // a part that stands alone (isolated, chosen, pulled apart) does not carry the shade of its neighbours
+    for (const m of activeMeshes) {
+      const ud = m.userData || {}, alone = ud.stdMat && ud.stdMat.userData.alone;
+      if (!alone) continue;
+      const chosen = state.selected && state.selected.type === "part";
+      alone(state.isolatedKey || (chosen && isSelectedPart(ud, state.selected)) ? 1 : Math.min(1, amt * 4));
+      bothSides(ud.stdMat, amt > 0.001 || chosen || !!state.isolatedKey);
+      m.visible = ud.shown !== false && !(amt <= 0.001 && !chosen && !state.isolatedKey && isBuried(ud));
+    }
 
     for (const m of activeMeshes) {
       const ud = m.userData || {};
@@ -1347,6 +1418,7 @@ function createRuntime() {
       dir.normalize();
       m.position.copy(ud.restPos).addScaledVector(dir, radiusScale * (0.45 + 0.55 * Math.min(1.3, len / Math.max(sz.length() * 0.25, 1))));
     }
+    for (const m of activeMeshes) if (m.userData) m.userData.home = m.position.clone();
     needsRender = true;
   }
 
@@ -1361,7 +1433,7 @@ function createRuntime() {
         if (ud.key === "skin") vis = state.layers.skin;
         else if (ud.key === "fat") vis = false;
         else if (ud.key === "muscle") vis = false;
-        else if (ud.key === "skeleton") vis = state.layers.skeleton;
+        else if (ud.key === "skeleton" || ud.key === "costalCartilage") vis = state.layers.skeleton;
         else vis = state.layers.organs;
       } else if (grp === "body_extra") {
         vis = state.layers.extra;
@@ -1382,13 +1454,15 @@ function createRuntime() {
         continue;
       }
       if (ud.stdMat && m.material !== ud.stdMat) m.material = ud.stdMat;
+      m.renderOrder = 0;
       applyColorModeToMesh(m);
       const mat = m.material;
       if (!mat) continue;
       if (state.selected && state.selected.type === "part" && ud.key === state.selected.key) {
         mat.emissive.setHex(0x134C43);
-        mat.emissiveIntensity = 0.85;
-        mat.transparent = false;
+        mat.emissiveIntensity = 0.28;
+        mat.transparent = true;
+        m.renderOrder = 4; // after the see-through parts, before the glass
         mat.opacity = 1;
         mat.depthWrite = true;
       } else if (state.selected && state.selected.type === "part" && ud.key !== "skeleton" && ud.key !== "muscles") {
@@ -1406,42 +1480,59 @@ function createRuntime() {
       }
       mat.needsUpdate = true;
     }
+    seeDirty = true;
+    for (const m of activeMeshes) m.userData.shown = m.visible; // before what lies buried is left out
     applyExplode();
     needsRender = true;
+  }
+
+  // What is shown when one organ is isolated: all its named pieces. The stomach alone is shown opened, with its lining, its cut wall and the vessels
+  // along its curvatures, where the pack has that model; among the other organs it is whole.
+  const OPENED = /^(opened|mucosa)$/, hasOpened = () => activeMeshes.some((m) => m.userData.key === "opened");
+  const onlyOpened = (ud) => OPENED.test(ud.key) || ud.label === "Cut wall of stomach";
+  function standsAlone(ud) {
+    if (state.isolatedKey !== "stomach") return ud.key === state.isolatedKey && !onlyOpened(ud);
+    if (/gastr/i.test(ud.label || "") && !OPENED.test(ud.key)) return true;
+    return hasOpened() ? onlyOpened(ud) : ud.key === "stomach" || ud.label === "Cut end of stomach";
   }
 
   function applyOrganStyles() {
     if (state.mode !== "organ") return;
     const isSel = state.selected && state.selected.type === "part";
-    const shellKeys = new Set(["skull", "ribs", "sternum", "diaphragm"]);
     for (const m of activeMeshes) {
       const ud = m.userData || {};
       const sideOk = state.laterality === "all" || !ud.side || ud.side === "M" || ud.side === state.laterality;
-      const isoOk = !state.isolatedKey || ud.key === state.isolatedKey;
+      const isoOk = state.isolatedKey ? standsAlone(ud) : !onlyOpened(ud);
       m.visible = sideOk && isoOk;
       if (!m.visible) continue;
-      const isMatch = isSel && ud.key === state.selected.key && (!state.selected.side || !ud.side || ud.side === state.selected.side);
-      const isShell = shellKeys.has(ud.key);
+      const isMatch = isSel && isSelectedPart(ud, state.selected);
+      const isShell = SHELL_KEYS.has(ud.key);
 
-      if (state.organFadeShell && isShell && !isMatch && !isSel && ud.fresnelMat) {
+      if (state.organFadeShell && !isMatch && /^(eyes|teeth|nasalcart)$/.test(ud.key)) { m.visible = false; continue; } // a glass skull without a stare or a grin
+      if (state.organFadeShell && isShell && !isMatch && ud.fresnelMat) {
         m.material = ud.fresnelMat;
+        m.renderOrder = 6;
+        if (ud.pre) ud.pre.visible = true;
         continue;
       }
+      m.renderOrder = 0;
+      if (ud.pre) ud.pre.visible = false;
       if (ud.stdMat && m.material !== ud.stdMat) m.material = ud.stdMat;
       applyColorModeToMesh(m);
       const mat = m.material;
       if (!mat) continue;
       if (isMatch) {
         mat.emissive.setHex(0x165E52);
-        mat.emissiveIntensity = 0.9;
-        mat.transparent = false;
+        mat.emissiveIntensity = 0.28;
+        mat.transparent = true; // solid, but drawn last: the see-through rest does not wash over it
+        m.renderOrder = 4; // after the see-through parts, before the glass
         mat.opacity = 1;
         mat.depthWrite = true;
-      } else if (isSel) {
+      } else if (isSel && !(state.isolatedKey && standsAlone(ud))) { // of an organ shown alone every named piece stays solid
         mat.emissive.setHex(0x000000);
         mat.emissiveIntensity = 0;
         mat.transparent = true;
-        mat.opacity = 0.22;
+        mat.opacity = 0.16;
         mat.depthWrite = false;
       } else {
         mat.emissive.setHex(0x000000);
@@ -1452,12 +1543,15 @@ function createRuntime() {
       }
       mat.needsUpdate = true;
     }
+    seeDirty = true;
+    for (const m of activeMeshes) m.userData.shown = m.visible; // before what lies buried is left out
     applyExplode();
     needsRender = true;
   }
 
   function highlightMuscleMid(mid) {
     selectedMuscleMid = mid;
+    if (muscleMesh && muscleMesh.userData.stdMat.userData.pick) { muscleMesh.userData.stdMat.userData.pick(mid); needsRender = true; return; }
     if (!muscleMesh || !muscleBaseColors) return;
     const geom = muscleMesh.geometry;
     const colAttr = geom.getAttribute("color");
@@ -1513,19 +1607,20 @@ function createRuntime() {
   }
 
   function addParsedGlbToScene(parsed, packId) {
-    const shellKeys = new Set(["skin", "skull", "ribs", "sternum", "diaphragm"]);
+    const shellKeys = new Set(["skin"].concat(Array.from(SHELL_KEYS)));
     for (const node of parsed.nodes) {
       const geom = makeGeometryFromGlbNode(node);
       const isSkin = node.key === "skin";
       const isShell = shellKeys.has(node.key);
       const colAttr = geom.getAttribute("color");
-      const origColors = colAttr ? new Float32Array(colAttr.array) : null;
+      const living = !!node.lit;
+      const origColors = colAttr && !living ? new Float32Array(colAttr.array) : null;
       const dotHex = colorHexForKey(node.key, 0x8AA8C0);
       const regionColors = origColors && ANATOMY_COLORS[node.key] !== undefined && packId !== "muscles"
         ? buildRegionColors(origColors, dotHex)
         : null;
 
-      const stdMat = new THREE.MeshStandardMaterial({
+      const stdMat = living ? tissueMaterial(node.key, { teach: dotHex, fibres: !!node.fib, far: state.mode === "whole" }) : new THREE.MeshStandardMaterial({
         vertexColors: true,
         roughness: node.key === "skeleton" || node.key === "skull" || node.key === "teeth" ? 0.58 : (node.key === "heart" || node.key === "aorta" || node.key === "coronaryArteries" ? 0.38 : 0.48),
         metalness: 0.06,
@@ -1561,9 +1656,18 @@ function createRuntime() {
         restBox,
         restCenter
       };
+      if (living) stdMat.userData.teach(state.colorByRegion);
       if (regionColors && state.colorByRegion && colAttr) {
         colAttr.array.set(regionColors);
         colAttr.needsUpdate = true;
+      }
+      if (fresnelMat && !isSkin) { // clean glass: its depth is laid first, so only the nearest layer shows
+        const pre = new THREE.Mesh(geom, glassDepth);
+        pre.renderOrder = 5;
+        pre.raycast = () => {};
+        pre.visible = false;
+        mesh.add(pre);
+        mesh.userData.pre = pre;
       }
       contentGroup.add(mesh);
       activeMeshes.push(mesh);
@@ -1571,11 +1675,18 @@ function createRuntime() {
       if (fresnelMat) activeDisposables.push(fresnelMat);
       if (packId === "muscles" && node.mid) {
         muscleMesh = mesh;
-        muscleBaseColors = new Float32Array(geom.getAttribute("color").array);
+        muscleBaseColors = living ? null : new Float32Array(geom.getAttribute("color").array);
       }
     }
     rebuildExplodeCenter();
     rebuildLabelAnchors();
+  }
+
+  // Parts nobody can see while the organ is closed and whole: they are not drawn until something opens it. (The see-through skull does not bury the brain.)
+  const BURIED = { heart: /^(tricuspid|mitral|aorticValve|pulmonary|papillary)$/, whole: /^(brain|brainstem|cerebellum)$/ };
+  function isBuried(ud) {
+    if (state.mode === "organ") return state.organId === "heart" && state.laterality === "all" && BURIED.heart.test(ud.key);
+    return state.mode === "whole" && state.layers.skeleton && BURIED.whole.test(ud.key);
   }
 
   function rebuildExplodeCenter() {
@@ -1591,51 +1702,243 @@ function createRuntime() {
     else explodeCenter.set(0, 0, 0);
   }
 
-  function rebuildLabelAnchors() {
-    if (!labelsEl) return;
-    labelsEl.innerHTML = "";
-    labelAnchors = [];
-    const seen = new Set();
-    const skipKeys = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "diaphragm", "nasalcart", "artbranch", "veinbranch"]);
-    const maxLabels = window.innerWidth < 768 ? 7 : 12;
+  /* Labels point at what can be seen. The view is drawn once more, unseen, with one flat colour per part; a label is given only to a part that
+     shows in it, and is tied to a corner of that very part. Glass parts are left out, parts hidden behind others get no label. */
+  const LABEL_SKIP = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "costalCartilage", "taeniae", "nasalcart", "artbranch", "veinbranch", "cut", "blood"]);
+  const SEE_STEP = 1; // css pixels to one dot of that picture: a fine artery must not slip between two dots
+  let seeRT = null, seeCost = 0, seeAt = 0, seeView = "", seeDirty = true, seeMats = [], viewWas = "", movedAt = 0;
+  const REST_MS = 160; // labels are placed when the view has stood still this long: it costs a second drawing, which a turning finger must not pay
 
-    const candidates = [];
-    for (const m of activeMeshes) {
+  function viewKey() {
+    const e = camera.matrixWorldInverse.elements;
+    return Array.from(e, (v) => v.toFixed(2)).join() + "|" + stageEl.clientWidth + "x" + stageEl.clientHeight;
+  }
+
+  function seeParts() {
+    const w = Math.max(8, Math.ceil(stageEl.clientWidth / SEE_STEP)), h = Math.max(8, Math.ceil(stageEl.clientHeight / SEE_STEP));
+    if (!seeRT) seeRT = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+    if (seeRT.width !== w || seeRT.height !== h) seeRT.setSize(w, h);
+    const keep = activeMeshes.map((m) => [m, m.material, m.visible, m.renderOrder]);
+    const bg = scene.background, sel = state.selected && state.selected.type === "part" ? state.selected : null;
+    activeMeshes.forEach((m, i) => {
       const ud = m.userData || {};
-      if (!m.visible || !ud.label || !ud.key) continue;
-      if (state.mode !== "molecule" && skipKeys.has(ud.key)) continue;
-      const dedup = ud.key + "|" + (ud.side || "");
-      if (seen.has(dedup)) continue;
-      seen.add(dedup);
-      const b = ud.restBox && !ud.restBox.isEmpty() ? ud.restBox : new THREE.Box3().setFromObject(m);
-      if (b.isEmpty()) continue;
-      const sz = new THREE.Vector3();
-      const ctr = new THREE.Vector3();
-      b.getSize(sz);
-      b.getCenter(ctr);
-      const vol = sz.x * sz.y * sz.z;
-      candidates.push({ mesh: m, key: ud.key, side: ud.side || "", label: ud.label, dotColor: ud.dotColor || "#42cdb5", pos: ctr, vol });
-    }
+      if (!m.visible || !ud.stdMat || m.material !== ud.stdMat) { m.visible = false; return; }
+      const mat = seeMats[i] || (seeMats[i] = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false, fog: false }));
+      mat.color.setRGB(((i + 1) & 255) / 255, ((i + 1) >> 8) / 255, 1);
+      const on = !!sel && !state.isolatedKey && isSelectedPart(ud, sel); // the chosen part shines through the rest, which is see-through then
+      mat.depthTest = !on; m.renderOrder = on ? 9 : 0; m.material = mat;
+    });
+    const px = new Uint8Array(w * h * 4), was = renderer.getRenderTarget(), clear = renderer.getClearColor(new THREE.Color()), alpha = renderer.getClearAlpha();
+    scene.background = null;
+    renderer.setRenderTarget(seeRT);
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear();
+    renderer.render(scene, camera);
+    renderer.readRenderTargetPixels(seeRT, 0, 0, w, h, px);
+    renderer.setRenderTarget(was);
+    renderer.setClearColor(clear, alpha);
+    scene.background = bg;
+    for (const [m, mat, vis, ord] of keep) { m.material = mat; m.visible = vis; m.renderOrder = ord; }
+    const id = new Int16Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = ((h - 1 - y) * w + x) * 4; id[y * w + x] = px[o + 2] > 250 ? px[o] + px[o + 1] * 256 : 0; }
+    return { id, w, h };
+  }
 
-    candidates.sort((a, b) => b.vol - a.vol);
-    const chosen = candidates.slice(0, maxLabels);
-    for (const c of chosen) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "as-lab";
-      btn.title = c.label;
-      btn.setAttribute("data-lab-key", c.key);
-      btn.setAttribute("data-lab-side", c.side);
-      btn.innerHTML = '<span class="as-lab-dot" style="--dot:' + esc(c.dotColor) + '"></span><span>' + esc(c.label) + "</span>";
-      labelsEl.appendChild(btn);
-      labelAnchors.push({ mesh: c.mesh, key: c.key, side: c.side, label: c.label, dotColor: c.dotColor, el: btn });
+  function isSelectedPart(ud, sel) {
+    if (sel.name) return ud.name === sel.name || (ud.key === "opened" && sel.key === "stomach" && sel.title === ud.label);
+    return ud.key === sel.key && (!sel.side || !ud.side || ud.side === sel.side);
+  }
+
+  const fmaShown = (f) => (/^FMA\d+$/.test(f || "") ? f : ""); // some parts carry a key of our own there
+  const labelIdOf = (ud) => ud.key + "|" + (ud.side || "") + "|" + (ud.label || "");
+
+  // The corner of the part that lies nearest to the middle of what shows of it, and shows itself.
+  function cornerInView(meshes, see, group, tx, ty) {
+    const v = new THREE.Vector3(), n = new THREE.Vector3(), c = new THREE.Vector3(), nm = new THREE.Matrix3();
+    let best = null, bd = Infinity;
+    for (const m of meshes) {
+      const P = m.geometry.getAttribute("position"), N = m.geometry.getAttribute("normal");
+      if (!P) continue;
+      m.updateWorldMatrix(true, false);
+      nm.getNormalMatrix(m.matrixWorld);
+      const step = Math.max(1, Math.floor(P.count / 3000));
+      for (let i = 0; i < P.count; i += step) {
+        v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld);
+        if (N) { n.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); c.subVectors(camera.position, v).normalize(); if (n.dot(c) < 0.2) continue; }
+        v.project(camera);
+        if (v.z < -1 || v.z > 1) continue;
+        const x = Math.floor((v.x * 0.5 + 0.5) * see.w), y = Math.floor((-v.y * 0.5 + 0.5) * see.h);
+        if (x < 0 || y < 0 || x >= see.w || y >= see.h || !group.has(see.id[y * see.w + x])) continue;
+        const q = y * see.w + x;
+        if (x < 4 || y < 4 || x > see.w - 5 || y > see.h - 5) continue;
+        let edge = 0; // how much of what lies round it belongs to something else: near dots weigh more
+        for (let b = -4; b <= 4; b += 2) for (let a = -4; a <= 4; a += 2) if (!group.has(see.id[q + b * see.w + a])) edge += Math.abs(a) <= 2 && Math.abs(b) <= 2 ? 1e5 : 1e4;
+        for (let a = -1; a <= 1; a += 2) { if (!group.has(see.id[q + a])) edge += 1e6; if (!group.has(see.id[q + a * see.w])) edge += 1e6; }
+        const d = (x - tx) * (x - tx) + (y - ty) * (y - ty) + edge;
+        if (d < bd) { bd = d; best = { mesh: m, i }; }
+      }
     }
-    labelsEl.hidden = !state.showLabels;
-    if (labSvgEl) labSvgEl.hidden = !state.showLabels;
+    return bd < 1e6 ? best : null; // only a sliver shows: no label
+  }
+
+  // The middle of the face at that corner which looks at us most: a line through a bare corner can slip between two faces.
+  function faceAt(mesh, i) {
+    const g = mesh.geometry, P = g.getAttribute("position"), I = g.index, out = new THREE.Vector3().fromBufferAttribute(P, i), eye = mesh.worldToLocal(camera.position.clone());
+    if (!I) return out;
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), t = new THREE.Triangle(a, b, c), n = new THREE.Vector3(), mid = new THREE.Vector3();
+    let best = 0;
+    for (let k = 0; k < I.count; k += 3) {
+      const x = I.getX(k), y = I.getX(k + 1), z = I.getX(k + 2);
+      if (x !== i && y !== i && z !== i) continue;
+      a.fromBufferAttribute(P, x); b.fromBufferAttribute(P, y); c.fromBufferAttribute(P, z);
+      t.getMidpoint(mid);
+      const q = t.getNormal(n).dot(eye.clone().sub(mid).normalize());
+      if (q > best) { best = q; out.copy(mid); out.n = n.clone(); }
+    }
+    // seen between two others the middle may be hidden though the corner is not: then only a little way in from the corner
+    mesh.localToWorld(mid.copy(out)).project(camera);
+    const own = activeMeshes.indexOf(mesh) + 1, q = Math.floor((-mid.y * 0.5 + 0.5) * seeNow.h) * seeNow.w + Math.floor((mid.x * 0.5 + 0.5) * seeNow.w);
+    return seeNow.id[q] === own ? out : out.lerp(a.fromBufferAttribute(P, i), 0.85);
+  }
+
+  function rebuildLabelAnchors() { seeDirty = true; needsRender = true; }
+
+  function placeLabels() {
+    if (!labelsEl || !camera || !stageEl || stageEl.clientWidth < 10) return;
+    seeDirty = false; seeAt = performance.now(); seeView = viewKey();
+    const see = seeNow = seeParts(), groups = new Map(), W = see.w, H = see.h;
+    activeMeshes.forEach((m, i) => {
+      const ud = m.userData || {};
+      if (!m.visible || !ud.label || !ud.key || LABEL_SKIP.has(ud.key)) return;
+      const g = labelIdOf(ud);
+      if (!groups.has(g)) groups.set(g, { g, ud, meshes: [], ids: new Set(), n: 0, x: 0, y: 0 });
+      const o = groups.get(g); o.meshes.push(m); o.ids.add(i + 1);
+    });
+    const list = Array.from(groups.values()), of = new Int16Array(activeMeshes.length + 2).fill(-1);
+    list.forEach((o, k) => { for (const q of o.ids) of[q] = k; });
+    const top = Math.ceil(64 / SEE_STEP), bot = H - Math.ceil(64 / SEE_STEP), id = see.id;
+    for (let y = top; y < bot; y++) for (let x = 0, q = y * W; x < W; x++, q++) { const k = id[q] ? of[id[q]] : -1; if (k >= 0) { const o = list[k]; o.n++; o.x += x; o.y += y; } }
+    const had = new Set(labelAnchors.map((a) => a.g)), max = window.innerWidth < 768 ? (state.isolatedKey ? 9 : 7) : 12;
+    const weight = (o) => o.n * (had.has(o.g) ? 1.6 : 1) * (/incisura|Rugae/.test(o.ud.label) ? 40 : 1); // what the opened stomach is opened for
+    const seen = list.filter((o) => o.n >= (/incisura/.test(o.ud.label) ? 40 : 110)).sort((p, q) => weight(q) - weight(p));
+    const cand = seen.slice(0, max + 3), narrow = window.innerWidth < 768, best = new Array(list.length).fill(null);
+    for (const o of cand) {
+      const pill = Math.min(150, 34 + o.ud.label.length * 7) + 16; // clear of the label itself
+      best[list.indexOf(o)] = { cx: o.x / o.n, cy: o.y / o.n, x0: (hasRail() ? 218 + pill : pill) / SEE_STEP, x1: W - pill / SEE_STEP, d: Infinity, x: 0, y: 0 };
+    }
+    // where the part shows widest: how far each dot lies from the part's rim (two passes), less a little for lying off the middle
+    const kOf = (q) => (id[q] ? of[id[q]] : -1), room = new Uint16Array(W * H);
+    for (let y = 1; y < H - 1; y++) for (let x = 1, q = y * W + 1; x < W - 1; x++, q++) { const k = kOf(q); if (k >= 0 && kOf(q - 1) === k && kOf(q - W) === k) room[q] = 1 + Math.min(room[q - 1], room[q - W], room[q - W - 1]); }
+    for (let y = H - 2; y > 0; y--) for (let x = W - 2, q = y * W + W - 2; x > 0; x--, q--) { const k = kOf(q); room[q] = k >= 0 && kOf(q + 1) === k && kOf(q + W) === k ? Math.min(room[q], 1 + Math.min(room[q + 1], room[q + W], room[q + W + 1])) : 0; }
+    for (let y = top; y < bot; y++) for (let x = 5, q = y * W + 5; x < W - 5; x++, q++) {
+      const k = kOf(q), b = k >= 0 ? best[k] : null;
+      if (!b) continue;
+      let d = 0.22 * Math.hypot(x - b.cx, y - b.cy) - room[q];
+      if (x < b.x0) d += (b.x0 - x) * 0.5; else if (x > b.x1) d += (x - b.x1) * 0.5;
+      if (d < b.d) { b.d = d; b.x = x; b.y = y; }
+    }
+    const picked = [];
+    for (const o of cand) {
+      if (picked.length >= max) break;
+      const b = best[list.indexOf(o)];
+      if (!Number.isFinite(b.d)) continue;
+      const tx = b.x, ty = b.y;
+      const at = cornerInView(o.meshes, see, o.ids, tx, ty);
+      if (at) picked.push({ o, at });
+    }
+    const old = new Map(labelAnchors.map((a) => [a.g, a]));
+    labelAnchors = picked.map(({ o, at }) => {
+      const ud = at.mesh.userData, was = old.get(o.g), pin = faceAt(at.mesh, at.i);
+      let el = was && was.el;
+      old.delete(o.g);
+      if (!el) {
+        el = document.createElement("button");
+        el.type = "button";
+        el.className = "as-lab";
+        el.title = o.ud.label;
+        el.setAttribute("data-lab-id", o.g);
+        el.innerHTML = '<span class="as-lab-dot" style="--dot:' + esc(ud.dotColor || "#42cdb5") + '"></span><span>' + esc(o.ud.label) + "</span>";
+        labelsEl.appendChild(el);
+      }
+      return { g: o.g, mesh: at.mesh, key: ud.key, side: ud.side || "", label: o.ud.label, seen: o.n, at: pin, n: pin.n, el, w: 0, h: 0 };
+    });
+    for (const a of old.values()) a.el.remove();
+    slotsDirty = true;
+    seeCost = Math.round(performance.now() - seeAt);
+  }
+
+  // Asked by the tests: under the end of each label's line, which part does a ray from the eye meet first?
+  function labelProof() {
+    const w = stageEl.clientWidth, h = stageEl.clientHeight, ray = new THREE.Raycaster(), solid = activeMeshes.filter((m) => m.visible && m.userData.stdMat && m.material === m.userData.stdMat
+      && !(state.mode === "whole" && /^(art|vein)branch$/.test(m.userData.key))); // seen from two metres most of these are thinner than a dot of the screen; the wider ones count as cover when the labels are placed
+    const chosen = state.selected && state.selected.type === "part" && !state.isolatedKey ? solid.filter((m) => isSelectedPart(m.userData, state.selected)) : [];
+    return labelAnchors.map((a) => {
+      const p = a.mesh.localToWorld(a.at.clone()).project(camera), out = { label: a.label, x: Math.round((p.x * 0.5 + 0.5) * w), y: Math.round((-p.y * 0.5 + 0.5) * h), seen: a.seen };
+      ray.setFromCamera(new THREE.Vector2(p.x, p.y), camera);
+      const hit = ray.intersectObjects(chosen, false)[0] || ray.intersectObjects(solid, false)[0]; // a chosen part shines through the rest
+      out.hit = hit ? hit.object.userData.label : null;
+      return out;
+    });
+  }
+
+  // Every label looks for the free place at either edge that hides least of the model, keeps clear of the others, of their dots and of the ECG card,
+  // and lies near its own dot. seeNow is the unseen picture of placeLabels(): what is not zero there is model.
+  let slotsDirty = true, seeNow = null;
+  function findSlots(items, b) {
+    slotsDirty = false;
+    const W = seeNow ? seeNow.w : 0, H = seeNow ? seeNow.h : 0, sum = new Int32Array((W + 1) * (H + 1));
+    for (let y = 0; y < H; y++) for (let x = 0, row = 0; x < W; x++) { row += seeNow.id[y * W + x] ? 1 : 0; sum[(y + 1) * (W + 1) + x + 1] = sum[y * (W + 1) + x + 1] + row; }
+    const cl = (v, m) => Math.max(0, Math.min(m, Math.round(v))), under = (x0, y0, x1, y1) => { x0 = cl(x0, W); x1 = cl(x1, W); y0 = cl(y0, H); y1 = cl(y1, H); return sum[y1 * (W + 1) + x1] - sum[y0 * (W + 1) + x1] - sum[y1 * (W + 1) + x0] + sum[y0 * (W + 1) + x0]; };
+    const order = items.slice().sort((p, q) => p.ay - q.ay), slot = new Map();
+    const side = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    const meet = (s, r) => { // the slanting part of two lines
+      const a = [s.ex, s.y, s.ax, s.ay], c = [r.ex, r.y, r.ax, r.ay];
+      return side(...a, c[0], c[1]) * side(...a, c[2], c[3]) < 0 && side(...c, a[0], a[1]) * side(...c, a[2], a[3]) < 0;
+    };
+    const through = (s, r) => { // a line that runs under another label
+      for (let i = 1; i < 12; i++) { const x = s.ex + (s.ax - s.ex) * i / 12, y = s.y + (s.ay - s.y) * i / 12; if (x > r.x0 && x < r.x1 && y > r.t && y < r.u) return 1; }
+      return 0;
+    };
+    // First each label by itself, then twice more with all the others in place.
+    for (let turn = 0; turn < 3; turn++) for (const it of order) {
+      const w = it.a.w, h = it.a.h, others = order.filter((o) => o !== it && slot.has(o)).map((o) => slot.get(o));
+      let best = null;
+      for (const isLeft of [true, false]) for (let y = b.top; y <= b.bottom; y += 6) {
+        const x0 = isLeft ? b.left + 4 : b.right - 4 - w, x1 = x0 + w, t = y - h / 2, u = y + h / 2;
+        if ((b.ecg && x1 > b.ecg.x0 && t < b.ecg.y1) || (b.scale && x0 < b.scale.x1 && u > b.scale.y0)) continue;
+        if (others.some((q) => x0 < q.x1 + 6 && q.x0 < x1 + 6 && t < q.u + 6 && q.t < u + 6)) continue;
+        const s = { x: (x0 + x1) / 2, y, isLeft, x0, x1, t, u, ax: it.ax, ay: it.ay, ex: isLeft ? x1 + 10 : x0 - 10 };
+        let c = 90 * under(x0, t, x1, u) / (w * h) + 0.58 * Math.abs(y - it.ay) + 0.34 * Math.abs((isLeft ? x1 : x0) - it.ax);
+        if (it.ax > x0 - 4 && it.ax < x1 + 4 && it.ay > t - 4 && it.ay < u + 4) c += 70;
+        for (const o of items) if (o !== it && o.ax > x0 - 3 && o.ax < x1 + 3 && o.ay > t - 3 && o.ay < u + 3) c += 60;
+        for (const q of others) c += (meet(s, q) ? 90 : 0) + 60 * (through(s, q) + through(q, s));
+        if (!best || c < best.c) best = Object.assign(s, { c });
+      }
+      if (!best) best = slot.get(it) || { x: b.left + 4 + w / 2, y: b.bottom, isLeft: true, x0: b.left, x1: b.left + w, t: b.bottom - h / 2, u: b.bottom + h / 2, ax: it.ax, ay: it.ay, ex: b.left + w + 10 };
+      slot.set(it, best);
+      it.a.slot = best;
+    }
+  }
+
+  // A name on two lines: the pill is as wide as its longer line.
+  function hugText(el) {
+    el.style.width = "";
+    const t = el.lastElementChild;
+    if (!t || t.offsetHeight < 26) return;
+    const r = document.createRange();
+    r.selectNodeContents(t);
+    const w = Math.max(0, ...Array.from(r.getClientRects(), (q) => q.width));
+    if (w) el.style.width = Math.ceil(w + el.offsetWidth - t.offsetWidth + 1) + "px";
   }
 
   function updateLabels() {
     if (!labelsEl || !camera || !stageEl) return;
+    const key = viewKey(), moving = seeView !== key;
+    if (key !== viewWas) { viewWas = key; movedAt = performance.now(); }
+    if (state.showLabels && activeMeshes.length && !state.umActive && (seeDirty || moving)) {
+      if (seeDirty || (!hand && performance.now() - movedAt > REST_MS)) placeLabels();
+      else seeLate = true; // the view still moves: look again when it rests
+    }
     const hide = !state.showLabels || !labelAnchors.length;
     labelsEl.hidden = hide;
     if (labSvgEl) labSvgEl.hidden = hide;
@@ -1646,14 +1949,18 @@ function createRuntime() {
     const w = stageEl.clientWidth;
     const h = stageEl.clientHeight;
     if (w < 10 || h < 10) return;
+    for (const a of labelAnchors) if (!a.w) { a.el.style.display = "inline-flex"; hugText(a.el); a.w = a.el.offsetWidth; a.h = a.el.offsetHeight; }
 
     const isNarrow = window.innerWidth < 768;
-    const topPad = (state.mode === "organ" && state.organId === "heart") ? 172 : 118;
-    const botPad = isNarrow ? (state.sheetOpen ? h - 270 : h - 162) : h - 102;
-    const areaLeft = isNarrow ? 8 : 218;
+    const z = unzoom(), s0 = stageEl.getBoundingClientRect(), y0 = 0; // everything below in the stage's own dots
+    const box = (el) => { if (!el || el.hidden || !el.offsetParent) return null; const r = el.getBoundingClientRect(); return { left: (r.left - s0.left) * z, right: (r.right - s0.left) * z, top: (r.top - s0.top) * z, bottom: (r.bottom - s0.top) * z }; };
+    const tb = box(stripEl), eb = box(ecgWrapEl), lb = box(scalebarEl), bb = box(toolbarEl), sb = state.sheetOpen ? box(sheetEl) : null;
+    const topLeft = tb ? tb.bottom - y0 + 26 : 118, topPad = eb ? Math.max(topLeft, eb.bottom - y0 + 24) : topLeft;
+    const botPad = Math.min(bb ? bb.top - y0 - 46 : h - 102, sb && isNarrow ? sb.top - y0 - 24 : h);
+    const areaLeft = hasRail() ? 218 : 8;
     const areaRight = w - 8;
     const midX = (areaLeft + areaRight) * 0.5;
-    const proj = new THREE.Vector3();
+    const proj = new THREE.Vector3(), facing = new THREE.Vector3(), toEye = new THREE.Vector3();
 
     const visibleItems = [];
     for (const a of labelAnchors) {
@@ -1661,11 +1968,11 @@ function createRuntime() {
         a.el.style.display = "none";
         continue;
       }
-      const ud = a.mesh.userData || {};
-      const base = ud.restCenter ? ud.restCenter.clone() : new THREE.Vector3();
-      if (ud.restPos) base.add(a.mesh.position).sub(ud.restPos);
-      proj.copy(base).project(camera);
-      if (proj.z < -1 || proj.z > 1) {
+      proj.copy(a.at);
+      a.mesh.localToWorld(proj);
+      const away = moving && a.n && facing.copy(a.n).transformDirection(a.mesh.matrixWorld).dot(toEye.subVectors(camera.position, proj)) < 0; // turned to the far side
+      proj.project(camera);
+      if (away || proj.z < -1 || proj.z > 1) {
         a.el.style.display = "none";
         continue;
       }
@@ -1687,9 +1994,9 @@ function createRuntime() {
     if (state.mode === "molecule" && visibleItems.length <= 2) {
       let svgHtml = "";
       visibleItems.forEach((it, idx) => {
-        const halfW = Math.min(73, Math.max(38, (it.a.el.offsetWidth || 110) * 0.5));
+        const halfW = Math.max(20, (it.a.w || 110) * 0.5);
         const sx = Math.max(areaLeft + halfW, Math.min(areaRight - halfW, midX));
-        const sy = Math.max(114, Math.min(botPad, idx === 0 ? 124 : botPad - 10));
+        const sy = Math.max(topLeft, Math.min(botPad, idx === 0 ? topLeft + 8 : botPad - 10));
         it.a.el.style.display = "inline-flex";
         it.a.el.style.left = Math.round(sx) + "px";
         it.a.el.style.top = Math.round(sy) + "px";
@@ -1702,54 +2009,19 @@ function createRuntime() {
       return;
     }
 
-    // Split labels into neat left/right flanking columns sorted top-to-bottom.
-    const leftCol = [];
-    const rightCol = [];
-    visibleItems.sort((p, q) => p.ay - q.ay);
-    for (const it of visibleItems) {
-      if (it.ax < midX) leftCol.push(it);
-      else rightCol.push(it);
-    }
-    // Rebalance if one side gets crowded.
-    while (leftCol.length > rightCol.length + 2) rightCol.push(leftCol.pop());
-    while (rightCol.length > leftCol.length + 2) leftCol.push(rightCol.pop());
-    leftCol.sort((p, q) => p.ay - q.ay);
-    rightCol.sort((p, q) => p.ay - q.ay);
-
-    const minGap = 32;
+    if (slotsDirty || visibleItems.some((it) => !it.a.slot)) findSlots(visibleItems, { left: areaLeft, right: areaRight, top: topLeft, bottom: botPad, ecg: eb && { x0: eb.left - 8, y1: eb.bottom - y0 + 6 }, scale: lb && { x1: lb.right + 6, y0: lb.top - y0 - 6 } });
     let svgHtml = "";
-
-    function layoutColumn(col, isLeft) {
-      if (!col.length) return;
-      const startY = Math.max(isLeft ? 118 : topPad, Math.min(botPad - minGap * col.length, col[0].ay));
-      let prevY = startY - minGap;
-      for (let i = 0; i < col.length; i++) {
-        const it = col[i];
-        const halfW = Math.min(73, Math.max(38, (it.a.el.offsetWidth || 108) * 0.5));
-        const targetY = Math.max(prevY + minGap, Math.min(botPad - (col.length - 1 - i) * minGap, it.ay));
-        const sy = Math.max(isLeft ? 118 : topPad, Math.min(botPad, targetY));
-        prevY = sy;
-
-        const sx = isLeft
-          ? Math.max(areaLeft + halfW, Math.min(midX - halfW - 14, areaLeft + halfW + 4))
-          : Math.min(areaRight - halfW, Math.max(midX + halfW + 14, areaRight - halfW - 4));
-
-        it.a.el.style.display = "inline-flex";
-        it.a.el.style.left = Math.round(sx) + "px";
-        it.a.el.style.top = Math.round(sy) + "px";
-        const isAct = !!(state.selected && state.selected.key === it.a.key && (!state.selected.side || state.selected.side === it.a.side));
-        it.a.el.classList.toggle("is-active", isAct);
-
-        const lx1 = isLeft ? sx + halfW : sx - halfW;
-        const elbowX = isLeft ? lx1 + 10 : lx1 - 10;
-        const cls = "as-lab-line" + (isAct ? " is-active" : "");
-        svgHtml += '<polyline class="' + cls + '" points="' + Math.round(lx1) + "," + Math.round(sy) + " " + Math.round(elbowX) + "," + Math.round(sy) + " " + Math.round(it.ax) + "," + Math.round(it.ay) + '"/>';
-        svgHtml += '<circle class="as-lab-anchor" cx="' + Math.round(it.ax) + '" cy="' + Math.round(it.ay) + '" r="2.2"/>';
-      }
+    for (const it of visibleItems) {
+      const { x: sx, y: sy, isLeft } = it.a.slot, halfW = it.a.w * 0.5;
+      it.a.el.style.display = "inline-flex";
+      it.a.el.style.left = Math.round(sx) + "px";
+      it.a.el.style.top = Math.round(sy) + "px";
+      const isAct = !!(state.selected && state.selected.type === "part" && isSelectedPart(it.a.mesh.userData, state.selected));
+      it.a.el.classList.toggle("is-active", isAct);
+      const lx1 = isLeft ? sx + halfW : sx - halfW, elbowX = isLeft ? lx1 + 10 : lx1 - 10;
+      svgHtml += '<polyline class="as-lab-line' + (isAct ? " is-active" : "") + '" points="' + Math.round(lx1) + "," + Math.round(sy) + " " + Math.round(elbowX) + "," + Math.round(sy) + " " + Math.round(it.ax) + "," + Math.round(it.ay) + '"/>';
+      svgHtml += '<circle class="as-lab-anchor" cx="' + Math.round(it.ax) + '" cy="' + Math.round(it.ay) + '" r="2.2"/>';
     }
-
-    layoutColumn(leftCol, true);
-    layoutColumn(rightCol, false);
     if (labSvgEl) labSvgEl.innerHTML = svgHtml;
   }
 
@@ -1765,7 +2037,6 @@ function createRuntime() {
       const needed = ["body", "body_extra"];
       if (state.layers.vessels) needed.push("vessels");
       if (state.layers.muscles) needed.push("muscles");
-      if (state.layers.skin) needed.push("hair");
 
       for (let i = 0; i < needed.length; i++) {
         const id = needed[i];
@@ -1774,6 +2045,10 @@ function createRuntime() {
         });
         if (tok !== loadToken) return;
         addParsedGlbToScene(parsed, id);
+        if (i === 0) { // show the body at once, the rest joins it
+          applyWholeBodyVisibility();
+          if (!opts || !opts.keepCamera) frameCameraToBox(visibleBox(), new THREE.Vector3(0.24, 0.06, 1), true);
+        }
       }
       applyWholeBodyVisibility();
       if (selectedMuscleMid >= 0) highlightMuscleMid(selectedMuscleMid);
@@ -1789,14 +2064,14 @@ function createRuntime() {
     } catch (err) {
       if (tok !== loadToken) return;
       state.errorCount++;
-      setStatus("Could not load anatomy: " + err.message, { error: true, onRetry: () => loadWholeBodyView(opts) });
+      setStatus("The body could not be loaded. Check the connection and try again.", { error: true, onRetry: () => loadWholeBodyView(opts) });
     }
   }
 
   async function toggleWholeLayer(layerKey) {
     state.layers[layerKey] = !state.layers[layerKey];
-    if (state.layers[layerKey] && (layerKey === "vessels" || layerKey === "muscles" || layerKey === "skin")) {
-      const packId = layerKey === "skin" ? "hair" : layerKey;
+    if (state.layers[layerKey] && (layerKey === "vessels" || layerKey === "muscles")) {
+      const packId = layerKey;
       const alreadyInScene = activeMeshes.some((m) => m.userData.packId === packId);
       if (!alreadyInScene) {
         const tok = loadToken;
@@ -1810,7 +2085,7 @@ function createRuntime() {
           setStatus("");
         } catch (err) {
           state.errorCount++;
-          setStatus("Could not load " + layerKey + ": " + err.message, { error: true });
+          setStatus("This layer could not be loaded. Check the connection and turn it on again.", { error: true });
           return;
         }
       }
@@ -1882,7 +2157,7 @@ function createRuntime() {
     } catch (err) {
       if (tok !== loadToken) return;
       state.errorCount++;
-      setStatus("Could not load organ: " + err.message, { error: true, onRetry: () => loadOrganView(organId, opts) });
+      setStatus("This organ could not be loaded. Check the connection and try again.", { error: true, onRetry: () => loadOrganView(organId, opts) });
     }
   }
 
@@ -2217,7 +2492,7 @@ function createRuntime() {
     } catch (err) {
       if (tok !== loadToken) return;
       state.errorCount++;
-      setStatus("Could not load molecule: " + err.message, { error: true, onRetry: () => loadMoleculeView(molId) });
+      setStatus("This molecule could not be loaded. Check the connection and try again.", { error: true, onRetry: () => loadMoleculeView(molId) });
     }
   }
 
@@ -2254,7 +2529,7 @@ function createRuntime() {
   }
 
   function makeUmGlbMeshes(parsed, packId, targetGroup, isShellFade) {
-    const shellKeys = new Set(["skin", "skull", "ribs", "sternum", "diaphragm"]);
+    const shellKeys = new Set(["skin"].concat(Array.from(SHELL_KEYS)));
     const meshes = [];
     for (const node of parsed.nodes) {
       if (node.key === "fat" || node.key === "muscle") continue;
@@ -2262,7 +2537,7 @@ function createRuntime() {
       const isSkin = node.key === "skin";
       const isShell = shellKeys.has(node.key);
       const colAttr = geom.getAttribute("color");
-      if (colAttr && ANATOMY_COLORS[node.key] !== undefined && packId !== "muscles") {
+      if (colAttr && !node.lit && ANATOMY_COLORS[node.key] !== undefined && packId !== "muscles") {
         const stained = buildRegionColors(colAttr.array, colorHexForKey(node.key, 0x8AA8C0));
         colAttr.array.set(stained);
         colAttr.needsUpdate = true;
@@ -2281,6 +2556,8 @@ function createRuntime() {
         );
         baseOpacity = isLight ? (isSkin ? 0.24 : 0.36) : (isSkin ? 0.26 : 0.40);
         isFresnel = true;
+      } else if (node.lit) {
+        mat = tissueMaterial(node.key, { fibres: !!node.fib });
       } else {
         mat = new THREE.MeshStandardMaterial({
           vertexColors: true,
@@ -2537,7 +2814,7 @@ function createRuntime() {
 
     try {
       // 1. Preload whole human layers
-      const wholeIds = ["body", "body_extra", "vessels", "hair"];
+      const wholeIds = ["body", "body_extra", "vessels"];
       const parsedWhole = {};
       for (let i = 0; i < wholeIds.length; i++) {
         const parsed = await ensureGlbParsed("whole", wholeIds[i], (p) => {
@@ -2673,7 +2950,7 @@ function createRuntime() {
     } catch (err) {
       if (tok !== loadToken) return;
       state.errorCount++;
-      setStatus("Could not prepare zoom: " + err.message, { error: true, onRetry: () => loadUmJourney(chainId) });
+      setStatus("The zoom could not be prepared. Check the connection and try again.", { error: true, onRetry: () => loadUmJourney(chainId) });
     }
   }
 
@@ -2708,11 +2985,23 @@ function createRuntime() {
     umProgressFillEl = umHudEl.querySelector("#asUmProgressFill");
   }
 
+  // Body and organs are in centimetres: the bar is a true length at the depth of the model's middle, and follows the zoom.
+  let scaleWas = "";
+  function trueScale() {
+    if (!scalebarEl || !camera || !stageEl || state.mode === "molecule" || state.umActive) return;
+    const cm = stageEl.clientHeight / (2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)); // css pixels to a centimetre
+    if (!(cm > 0)) return;
+    const L = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].find((v) => v * cm >= 34) || 100, w = Math.round(L * cm);
+    const text = L < 1 ? L * 10 + " mm" : L + " cm";
+    if (scaleWas === text + w) return;
+    scaleWas = text + w;
+    scalebarEl.innerHTML = '<div class="as-scalebar-line" style="width:' + w + 'px"></div><span>' + text + "</span>";
+  }
+
   function updateScaleBar() {
     if (!scalebarEl) return;
-    let spec = SCALE_LABELS.whole;
-    if (state.mode === "organ") spec = SCALE_LABELS[state.organId] || SCALE_LABELS.organ;
-    else if (state.mode === "molecule") spec = SCALE_LABELS[state.molId] || SCALE_LABELS.defaultMol;
+    if (state.mode !== "molecule") { scaleWas = ""; trueScale(); return; }
+    const spec = SCALE_LABELS[state.molId] || SCALE_LABELS.defaultMol;
     scalebarEl.innerHTML = '<div class="as-scalebar-line" style="width:' + spec.width + 'px"></div><span>' + esc(spec.label) + "</span>";
   }
 
@@ -2764,7 +3053,8 @@ function createRuntime() {
       const dedup = [];
       const seen = new Set();
       for (const p of meta.parts) {
-        const dk = p.key + "|" + p.side;
+        if (p.key === "opened") continue; // the same names, on the opened model
+        const dk = p.key + "|" + p.side + "|" + p.label;
         if (seen.has(dk)) continue;
         seen.add(dk);
         dedup.push(p);
@@ -2772,8 +3062,8 @@ function createRuntime() {
       railSubEl.textContent = plural(dedup.length, "structure");
       const isPart = state.selected && state.selected.type === "part";
       railBodyEl.innerHTML = dedup.map((p) => {
-        const act = isPart && state.selected.key === p.key && state.selected.side === p.side;
-        return '<button type="button" class="as-part-btn' + (act ? " is-active" : "") + '" title="' + esc(p.label) + '" data-part-key="' + esc(p.key) + '" data-part-side="' + esc(p.side) + '" data-part-fma="' + esc(p.fma) + '" data-part-label="' + esc(p.label) + '">' +
+        const act = isPart && isSelectedPart(p, state.selected);
+        return '<button type="button" class="as-part-btn' + (act ? " is-active" : "") + '" title="' + esc(p.label) + '" data-part-name="' + esc(p.name || "") + '" data-part-key="' + esc(p.key) + '" data-part-side="' + esc(p.side) + '" data-part-fma="' + esc(p.fma) + '" data-part-label="' + esc(p.label) + '">' +
           '<span class="as-part-btn-main"><span class="as-part-dot" style="--dot:' + cssHex(colorHexForKey(p.key, 0x42cdb5)) + '"></span><span>' + esc(p.label) + "</span></span></button>";
       }).join("");
     } else {
@@ -2788,6 +3078,7 @@ function createRuntime() {
 
   function renderStrip() {
     if (!stripEl || !manifest) return;
+    stripEl.classList.toggle("is-wrap", !state.umActive && state.mode !== "molecule");
     if (state.umActive) {
       stripEl.innerHTML = UM_CHAINS.map((c) =>
         '<button type="button" class="as-pill' + (c.id === state.umChainId ? " is-active" : "") + '" data-um-chain="' + esc(c.id) + '" aria-pressed="' + (c.id === state.umChainId ? "true" : "false") + '">' + esc(c.label) + "</button>"
@@ -2840,7 +3131,7 @@ function createRuntime() {
     } else if (state.mode === "organ") {
       const meta = manifest.organs.find((o) => o.id === state.organId);
       parts.push('<button type="button" class="as-tool-btn" data-tool="colorRegion" aria-pressed="' + (state.colorByRegion ? "true" : "false") + '">Color</button>');
-      parts.push('<button type="button" class="as-tool-btn" data-tool="fadeShell" aria-pressed="' + (state.organFadeShell ? "true" : "false") + '">Shell</button>');
+      if (["brain", "lungs"].includes(state.organId)) parts.push('<button type="button" class="as-tool-btn" data-tool="fadeShell" aria-pressed="' + (state.organFadeShell ? "true" : "false") + '">Shell</button>');
       parts.push('<label class="as-slider-ctl"><span>Explode</span><input type="range" id="asExplodeInput" min="0" max="100" value="' + Math.round(state.explode * 100) + '" aria-label="Explode organ parts" /></label>');
       if (state.organId === "heart") {
         parts.push('<label class="as-slider-ctl"><span>BPM</span><input type="range" id="asBpmInput" min="45" max="140" value="' + state.heartBpm + '" aria-label="Heart rate BPM" /></label>');
@@ -2909,7 +3200,6 @@ function createRuntime() {
         title = sel.name;
         sub = "Skeletal muscle #" + (sel.mid + 1) + " of 201";
         body =
-          '<div class="as-meta-row"><span class="as-code">MID ' + sel.mid + '</span></div>' +
           '<p class="as-summary">Selected from the BodyParts3D skeletal muscle atlas. Tap another muscle or clear the selection to inspect all layers.</p>' +
           '<div class="as-btn-row">' +
           '<button type="button" class="as-btn" data-sheet-act="clearSel">Show all</button>' +
@@ -2937,7 +3227,7 @@ function createRuntime() {
           '<p class="as-summary">Switch layers in the top strip, tap any organ to inspect it, or jump straight into a regional dissection below.</p>' +
           '<div class="as-sec-label">Dissections</div><div class="as-jump-list">' +
           manifest.organs.map((o) =>
-            '<button type="button" class="as-jump" data-jump-organ="' + esc(o.id) + '"><span>' + esc(o.title) + '</span><small>' + o.triCount.toLocaleString("en-US") + " tris</small></button>"
+            '<button type="button" class="as-jump" data-jump-organ="' + esc(o.id) + '"><span>' + esc(o.title) + '</span><small>' + new Set(o.parts.map((q) => q.label)).size + " named parts</small></button>"
           ).join("") + "</div>";
       }
     } else if (state.mode === "organ") {
@@ -2946,13 +3236,13 @@ function createRuntime() {
         const sel = state.selected;
         const isPart = sel && sel.type === "part";
         title = isPart ? sel.title : meta.title;
-        sub = isPart ? meta.title + (sel.fma ? " / " + sel.fma : "") : meta.subtitle;
+        sub = isPart ? meta.title + (fmaShown(sel.fma) ? " / " + sel.fma : "") : meta.subtitle;
 
         if (isPart) {
           const sameKeyParts = meta.parts.filter((p) => p.key === sel.key);
           const hasL = sameKeyParts.some((p) => p.side === "L");
           const hasR = sameKeyParts.some((p) => p.side === "R");
-          const fmas = Array.from(new Set(sameKeyParts.map((p) => p.fma).filter(Boolean)));
+          const fmas = Array.from(new Set(sameKeyParts.map((p) => fmaShown(p.fma)).filter(Boolean)));
           body += '<div class="as-meta-row">' + fmas.slice(0, 4).map((f) => '<span class="as-code">' + esc(f) + "</span>").join("") + "</div>";
           body += '<div class="as-btn-row">' +
             '<button type="button" class="as-btn' + (state.isolatedKey === sel.key ? " is-active" : "") + '" data-sheet-act="isolate">' + (state.isolatedKey === sel.key ? "Show all" : "Isolate") + "</button>" +
@@ -2988,15 +3278,16 @@ function createRuntime() {
         const dedup = [];
         const seen = new Set();
         for (const p of meta.parts) {
-          const dk = p.key + "|" + p.side;
+        if (p.key === "opened") continue; // the same names, on the opened model
+          const dk = p.key + "|" + p.side + "|" + p.label;
           if (seen.has(dk)) continue;
           seen.add(dk);
           dedup.push(p);
         }
         body += '<div class="as-sec-label">Parts (' + dedup.length + ')</div><ul class="as-part-list">' +
           dedup.map((p) => {
-            const act = isPart && sel.key === p.key && sel.side === p.side;
-            return '<li><button type="button" class="as-part-btn' + (act ? " is-active" : "") + '" data-part-key="' + esc(p.key) + '" data-part-side="' + esc(p.side) + '" data-part-fma="' + esc(p.fma) + '" data-part-label="' + esc(p.label) + '"><span>' + esc(p.label) + "</span><small>" + esc(p.fma) + "</small></button></li>";
+            const act = isPart && isSelectedPart(p, sel);
+            return '<li><button type="button" class="as-part-btn' + (act ? " is-active" : "") + '" data-part-name="' + esc(p.name || "") + '" data-part-key="' + esc(p.key) + '" data-part-side="' + esc(p.side) + '" data-part-fma="' + esc(p.fma) + '" data-part-label="' + esc(p.label) + '"><span>' + esc(p.label) + "</span><small>" + esc(fmaShown(p.fma)) + "</small></button></li>";
           }).join("") + "</ul>";
       }
     } else {
@@ -3045,7 +3336,7 @@ function createRuntime() {
     if (!infoBodyEl || !manifest) return;
     const activeMol = state.mode === "molecule" ? manifest.molecules.find((m) => m.id === state.molId) : null;
     let html = '<div class="as-credit-block"><p>Educational reference only. Not for clinical diagnosis or patient care decisions.</p></div>';
-    html += '<div class="as-sec-label">Anatomy attribution</div><div class="as-credit-block"><p>' + esc(CREDIT_ANATOMY) + '</p><p>' + esc(CREDIT_MOLECULES) + "</p></div>";
+    html += '<div class="as-sec-label">Anatomy attribution</div><div class="as-credit-block"><p>' + esc(CREDIT_ANATOMY) + '</p><p>' + esc(CREDIT_ORGANS) + '</p><p>' + esc(CREDIT_MOLECULES) + "</p></div>";
     if (activeMol) {
       html += '<div class="as-sec-label">Active structure source</div><div class="as-credit-block"><p><b>' + esc(activeMol.title) + ':</b> ' + esc(activeMol.source) + "</p></div>";
     }
@@ -3155,7 +3446,7 @@ function createRuntime() {
     }
 
     if (state.mode === "whole") {
-      state.selected = { type: "part", key: ud.key, side: ud.side, fma: ud.fma, title: ud.label || ud.key };
+      state.selected = { type: "part", name: state.mode === "whole" ? "" : ud.name, key: ud.key, side: ud.side, fma: ud.fma, title: ud.label || ud.key };
       state.sheetOpen = true;
       applyWholeBodyVisibility();
       renderInspector();
@@ -3164,6 +3455,7 @@ function createRuntime() {
       state.selected = {
         type: "part",
         organId: state.organId,
+        name: ud.name,
         key: ud.key,
         side: ud.side,
         fma: ud.fma,
@@ -3473,7 +3765,7 @@ function createRuntime() {
       powerPreference: "high-performance",
       preserveDrawingBuffer: true
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(sharp());
     renderer.setClearColor(0x0E0F12, 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -3509,8 +3801,9 @@ function createRuntime() {
     controls = new OrbitControls(camera, canvasEl);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
-    controls.addEventListener("start", cancelGlide);
-    controls.addEventListener("change", () => { needsRender = true; });
+    controls.addEventListener("start", () => { cancelGlide(); hand = true; handMs = 0; });
+    controls.addEventListener("end", () => { hand = false; movedAt = performance.now(); needsRender = true; });
+    controls.addEventListener("change", () => { needsRender = turned = true; });
 
     resizeCanvas();
     if (typeof ResizeObserver !== "undefined") {
@@ -3530,14 +3823,44 @@ function createRuntime() {
     needsRender = true;
   }
 
+  // A beat or a breath swells the organ about its own middle. The body's zero lies at the soles: scaled from there, every beat lifted the heart by centimetres.
+  function swell(x, y, z) {
+    const c = explodeCenter;
+    contentGroup.scale.set(x, y, z);
+    contentGroup.position.set(c.x * (1 - x), c.y * (1 - y), c.z * (1 - z));
+  }
+
+  // The same for one part among others: about its own middle, wherever Explode has put it.
+  function swellPart(m, x, y, z) {
+    const ud = m.userData, c = ud.restCenter;
+    m.scale.set(x, y, z);
+    if (!c) return;
+    if (!ud.home) ud.home = m.position.clone();
+    m.position.set(ud.home.x + c.x * (1 - x), ud.home.y + c.y * (1 - y), ud.home.z + c.z * (1 - z));
+  }
+
+  let ecgStill = "";
   function drawEcgFrame(beatPhase) {
     if (!ecgCanvasEl || !ecgWrapEl || ecgWrapEl.hidden) return;
     const ctx = ecgCanvasEl.getContext("2d");
     if (!ctx) return;
     const w = ecgCanvasEl.width;
     const h = ecgCanvasEl.height;
-    ecgHistory[ecgCursor] = ecgSample(beatPhase);
-    ecgCursor = (ecgCursor + 1) % ecgHistory.length;
+    if (beatPhase === null) { // paused: a still strip of beats at the set rate, never a flat line
+      const key = state.heartBpm + state.theme + w;
+      if (ecgStill === key) return;
+      ecgStill = key;
+      const bps = Math.max(0.5, state.heartBpm / 60);
+      for (let i = 0; i < ecgHistory.length; i++) { // the tallest value between two dots, so no R wave falls between them and looks short
+        let v = 0;
+        for (let k = 0; k < 8; k++) { const s = ecgSample(((i + k / 8) / 60 * bps + 0.05) % 1); if (Math.abs(s) > Math.abs(v)) v = s; }
+        ecgHistory[(ecgCursor + i) % ecgHistory.length] = v;
+      }
+    } else {
+      ecgStill = "";
+      ecgHistory[ecgCursor] = ecgSample(beatPhase);
+      ecgCursor = (ecgCursor + 1) % ecgHistory.length;
+    }
 
     const isLight = state.theme === "light";
     ctx.clearRect(0, 0, w, h);
@@ -3562,6 +3885,10 @@ function createRuntime() {
     ctx.stroke();
   }
 
+  let turned = false; // the controls turn the view while a frame is made, after a hand has let go too
+  let hand = false, handMs = 0, soft = false, lastFrameWas = 0;
+  const sharp = () => Math.min(window.devicePixelRatio || 1, 2);
+
   function tick() {
     if (!state.open) { rafId = 0; return; }
     rafId = requestAnimationFrame(tick);
@@ -3578,6 +3905,13 @@ function createRuntime() {
       needsRender = true;
     }
 
+    // A slow phone draws the model softer while a finger turns it, and sharp again as soon as it rests.
+    if (hand && lastDraw === lastFrameWas) handMs = handMs ? handMs * 0.75 + (now - lastDraw) * 0.25 : now - lastDraw;
+    if (hand && handMs > 34 && !soft) { soft = true; renderer.setPixelRatio(1); needsRender = true; }
+    else if (soft && !hand && !glide && now - movedAt > REST_MS) { soft = false; renderer.setPixelRatio(sharp()); needsRender = true; }
+    lastFrameWas = now;
+
+    const asked = needsRender; // by a hand, a glide or a change; what follows is only the beat and the breath
     const animate = state.playing && !reducedMotion();
     if (animate) {
       simTime += dt;
@@ -3586,20 +3920,20 @@ function createRuntime() {
         const phase = (simTime * bps) % 1;
         const beat = Math.exp(-Math.pow((phase - 0.34) / 0.075, 2));
         const sc = 1 + 0.032 * beat;
-        contentGroup.scale.set(sc, sc * (1 - 0.008 * beat), sc);
+        swell(sc, sc * (1 - 0.008 * beat), sc);
         drawEcgFrame(phase);
         needsRender = true;
       } else if (state.mode === "organ" && state.organId === "lungs") {
         const breath = 0.5 - 0.5 * Math.cos(simTime * (2 * Math.PI / 4.2));
         const sc = 1 + 0.022 * breath;
-        contentGroup.scale.set(sc, 1 + 0.014 * breath, sc);
+        swell(sc, 1 + 0.014 * breath, sc);
         needsRender = true;
       } else if (state.mode === "whole") {
         const pulse = Math.exp(-Math.pow(((simTime * 1.15) % 1 - 0.34) / 0.08, 2));
         for (const m of activeMeshes) {
-          if (m.userData && (m.userData.key === "heart" || m.userData.key === "aorta")) {
+          if (m.userData && (m.userData.key === "heart" || m.userData.key === "coronaryArteries" || m.userData.key === "aorta")) {
             const s = 1 + 0.025 * pulse;
-            m.scale.set(s, s, s);
+            swellPart(m, s, s, s);
           }
         }
         needsRender = true;
@@ -3624,12 +3958,12 @@ function createRuntime() {
         contentGroup.scale.set(s, s, s);
         needsRender = true;
       } else {
-        contentGroup.scale.set(1, 1, 1);
+        swell(1, 1, 1);
       }
     } else if (state.mode === "organ" && state.organId === "heart") {
-      drawEcgFrame(0.305);
+      drawEcgFrame(null);
     } else {
-      contentGroup.scale.set(1, 1, 1);
+      swell(1, 1, 1);
     }
 
     // Smooth drug dock/undock interpolation
@@ -3660,7 +3994,7 @@ function createRuntime() {
           if (umScene.organGroup) {
             for (const m of umScene.organMeshes) {
               if (m.userData && (m.userData.key === "lv" || m.userData.key === "rv" || m.userData.key === "la" || m.userData.key === "ra")) {
-                m.scale.set(sc, sc * (1 - 0.008 * beat), sc);
+                swellPart(m, sc, sc * (1 - 0.008 * beat), sc);
               }
             }
           }
@@ -3671,7 +4005,7 @@ function createRuntime() {
           const sc = 1 + 0.022 * breath;
           for (const m of umScene.organMeshes) {
             if (m.userData && /lobe|rul|rml|rll|lul|lll/.test(m.userData.key || "")) {
-              m.scale.set(sc, 1 + 0.014 * breath, sc);
+              swellPart(m, sc, 1 + 0.014 * breath, sc);
             }
           }
           needsRender = true;
@@ -3687,11 +4021,18 @@ function createRuntime() {
       }
     }
 
+    makeRoom(now);
     controls.update();
+    if (seeLate && !hand && now - movedAt > REST_MS) needsRender = true;
+    // Left to itself the model moves at 30 frames a second: enough for a beat, half the work and warmth for a phone. A finger gets every frame.
+    if (needsRender && !asked && !turned && !glide && !state.umActive && now - lastDraw < 30) needsRender = false;
     if (needsRender) {
+      lastDraw = now;
+      seeLate = false;
       renderer.render(scene, camera);
+      trueScale(); // reads the page, so before the labels write to it
       updateLabels();
-      needsRender = false;
+      needsRender = turned = false;
     }
   }
 
@@ -3727,17 +4068,15 @@ function createRuntime() {
       labelsEl.addEventListener("click", (e) => {
         const lb = e.target.closest(".as-lab");
         if (!lb) return;
-        const key = lb.getAttribute("data-lab-key");
-        const side = lb.getAttribute("data-lab-side") || "";
-        const found = activeMeshes.find((m) => m.userData && m.userData.key === key && (!side || m.userData.side === side));
+        const own = labelAnchors.find((a) => a.el === lb), found = own && own.mesh;
         if (!found) return;
         const ud = found.userData;
         if (state.mode === "whole") {
-          state.selected = { type: "part", key: ud.key, side: ud.side, fma: ud.fma, title: ud.label || ud.key };
+          state.selected = { type: "part", name: state.mode === "whole" ? "" : ud.name, key: ud.key, side: ud.side, fma: ud.fma, title: ud.label || ud.key };
           state.sheetOpen = true;
           applyWholeBodyVisibility();
         } else if (state.mode === "organ") {
-          state.selected = { type: "part", organId: state.organId, key: ud.key, side: ud.side, fma: ud.fma, title: ud.label || ud.key };
+          state.selected = { type: "part", organId: state.organId, name: ud.name, key: ud.key, side: ud.side, fma: ud.fma, title: ud.label || ud.key };
           state.sheetOpen = true;
           applyOrganStyles();
         } else {
@@ -3760,6 +4099,7 @@ function createRuntime() {
           state.selected = {
             type: "part",
             organId: state.organId,
+            name: pb.getAttribute("data-part-name") || "",
             key: pb.getAttribute("data-part-key"),
             side: pb.getAttribute("data-part-side"),
             fma: pb.getAttribute("data-part-fma"),
@@ -3878,7 +4218,7 @@ function createRuntime() {
         frameCameraToBox(visibleBox(), new THREE.Vector3(0.32, 0.14, 1), false);
         renderToolbar();
       } else if (act === "colorRegion") {
-        state.colorByRegion = !state.colorByRegion;
+        state.colorByRegion = !state.colorByRegion; // living colours, or the teaching colours over them
         if (state.mode === "whole") applyWholeBodyVisibility();
         else applyOrganStyles();
         renderToolbar();
@@ -3941,14 +4281,15 @@ function createRuntime() {
         if (a === "isolate" && state.selected && state.selected.key) {
           state.isolatedKey = state.isolatedKey === state.selected.key ? null : state.selected.key;
           if (state.mode === "whole") applyWholeBodyVisibility();
-          else applyOrganStyles();
+          else { applyOrganStyles(); frameCameraToBox(visibleBox(), camera.position.clone().sub(controls.target), false); }
           renderInspector();
         } else if (a === "clearSel") {
+          const wasAlone = !!state.isolatedKey;
           state.selected = null;
           state.isolatedKey = null;
           if (selectedMuscleMid >= 0) highlightMuscleMid(-1);
           if (state.mode === "whole") applyWholeBodyVisibility();
-          else applyOrganStyles();
+          else { applyOrganStyles(); if (wasAlone) frameCameraToBox(visibleBox(), camera.position.clone().sub(controls.target), false); }
           renderInspector();
         } else if (a === "focus") {
           focusSelected(false);
@@ -3969,6 +4310,7 @@ function createRuntime() {
         state.selected = {
           type: "part",
           organId: state.organId,
+          name: partBtn.getAttribute("data-part-name") || "",
           key: partBtn.getAttribute("data-part-key"),
           side: partBtn.getAttribute("data-part-side"),
           fma: partBtn.getAttribute("data-part-fma"),
@@ -4127,7 +4469,7 @@ function createRuntime() {
       await ensureManifest();
     } catch (err) {
       state.errorCount++;
-      setStatus("Could not load AnatoScale manifest: " + err.message, { error: true });
+      setStatus("AnatoScale could not be loaded. Close it, check the connection and open it again.", { error: true });
       return false;
     }
 
@@ -4254,9 +4596,17 @@ function createRuntime() {
         umSpeed: state.umSpeed,
         umReady: !!umScene,
         labelCount: labelAnchors.length,
+        labelProof,
+        swellShift: [contentGroup.position.x + explodeCenter.x * (contentGroup.scale.x - 1), contentGroup.position.y + explodeCenter.y * (contentGroup.scale.y - 1)],
+        pxPerCm: camera && stageEl ? stageEl.clientHeight / (2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)) : 0,
+        labelMs: seeCost,
+        labelsSettled: !!labelAnchors.length && !seeDirty && !!camera && seeView === viewKey(),
+        framedFor: framed ? framed.part : 0,
+        freeSpace: stageEl ? freeSpace() : null,
         loadingMsg: state.loadingMsg,
         errorCount: state.errorCount,
         meshCount: activeMeshes.length,
+        shownKeys: Array.from(new Set(activeMeshes.filter((m) => m.visible).map((m) => m.userData.key))),
         manifestLoaded: !!manifest,
         searchCount: searchIndex.length,
         infoVisible: !!(infoModalEl && !infoModalEl.hidden),
