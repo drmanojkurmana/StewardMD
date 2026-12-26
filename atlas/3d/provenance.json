@@ -741,5 +741,576 @@
   "unmapped": 7,
   "gz_bytes": 39545269,
   "raw_bytes": 76760588
+ },
+ "atlas_corrections": {
+  "systems": [
+   {
+    "id": "ZA_Inferior_tarsus_r",
+    "name": "Inferior tarsus (right)",
+    "from": "muscular",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Superior_tarsus_r",
+    "name": "Superior tarsus (right)",
+    "from": "muscular",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Inferior_tarsus_l",
+    "name": "Inferior tarsus (left)",
+    "from": "muscular",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Superior_tarsus_l",
+    "name": "Superior tarsus (left)",
+    "from": "muscular",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Ejaculatory_duct_l",
+    "name": "Ejaculatory duct (left)",
+    "from": "digestive",
+    "to": "reproductive"
+   },
+   {
+    "id": "ZA_Ejaculatory_duct_r",
+    "name": "Ejaculatory duct (right)",
+    "from": "digestive",
+    "to": "reproductive"
+   },
+   {
+    "id": "ZA_Suprarenal_gland_l",
+    "name": "Suprarenal gland (left)",
+    "from": "urinary",
+    "to": "endocrine"
+   },
+   {
+    "id": "ZA_Suprarenal_gland_r",
+    "name": "Suprarenal gland (right)",
+    "from": "urinary",
+    "to": "endocrine"
+   },
+   {
+    "id": "ZA_Pineal_gland",
+    "name": "Pineal gland",
+    "from": "digestive",
+    "to": "endocrine"
+   },
+   {
+    "id": "ZA_Adenohypophysis",
+    "name": "Adenohypophysis",
+    "from": "digestive",
+    "to": "endocrine"
+   },
+   {
+    "id": "ZA_Neurohypophysis",
+    "name": "Neurohypophysis",
+    "from": "digestive",
+    "to": "endocrine"
+   },
+   {
+    "id": "ZA_Gallbladder",
+    "name": "Gallbladder",
+    "from": "urinary",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Duodenum",
+    "name": "Duodenum",
+    "from": "reproductive",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Jejunum",
+    "name": "Jejunum",
+    "from": "reproductive",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Vermiform_appendix",
+    "name": "Vermiform appendix",
+    "from": "reproductive",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Sigmoid_colon",
+    "name": "Sigmoid colon",
+    "from": "reproductive",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Ascending_colon",
+    "name": "Ascending colon",
+    "from": "reproductive",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Descending_colon",
+    "name": "Descending colon",
+    "from": "reproductive",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Transverse_colon",
+    "name": "Transverse colon",
+    "from": "reproductive",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Free_taenia",
+    "name": "Free taenia",
+    "from": "reproductive",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Mesocolic_taenia",
+    "name": "Mesocolic taenia",
+    "from": "reproductive",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Omental_taenia",
+    "name": "Omental taenia",
+    "from": "reproductive",
+    "to": "digestive"
+   },
+   {
+    "id": "ZA_Suspensory_ligament_of_eyeball_r",
+    "name": "Suspensory ligament of eyeball (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Suspensory_ligament_of_eyeball_l",
+    "name": "Suspensory ligament of eyeball (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Lacrimal_gland_r",
+    "name": "Lacrimal gland (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Lacrimal_gland_l",
+    "name": "Lacrimal gland (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Ampulla_of_lacrimal_canaliculus_r",
+    "name": "Ampulla of lacrimal canaliculus (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Lacrimal_canaliculus_r",
+    "name": "Lacrimal canaliculus (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Ampulla_of_lacrimal_canaliculus_l",
+    "name": "Ampulla of lacrimal canaliculus (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Lacrimal_canaliculus_l",
+    "name": "Lacrimal canaliculus (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Lacrimal_sac_r",
+    "name": "Lacrimal sac (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Lacrimal_sac_l",
+    "name": "Lacrimal sac (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Nasolacrimal_duct_r",
+    "name": "Nasolacrimal duct (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Nasolacrimal_duct_l",
+    "name": "Nasolacrimal duct (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Retina_r",
+    "name": "Retina (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Retina_l",
+    "name": "Retina (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Sclera_r",
+    "name": "Sclera (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Sclera_l",
+    "name": "Sclera (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Posterior_segment_of_eyeball_r",
+    "name": "Posterior segment of eyeball (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Posterior_segment_of_eyeball_l",
+    "name": "Posterior segment of eyeball (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Lens_r",
+    "name": "Lens (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Lens_l",
+    "name": "Lens (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Iris_r",
+    "name": "Iris (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Iris_l",
+    "name": "Iris (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Cornea_r",
+    "name": "Cornea (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Cornea_l",
+    "name": "Cornea (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Zonular_fibres_r",
+    "name": "Zonular fibres (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Anterior_chamber_of_eyeball_r",
+    "name": "Anterior chamber of eyeball (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Anterior_segment_of_eyeball_r",
+    "name": "Anterior segment of eyeball (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Zonular_fibres_l",
+    "name": "Zonular fibres (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Anterior_chamber_of_eyeball_l",
+    "name": "Anterior chamber of eyeball (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Anterior_segment_of_eyeball_l",
+    "name": "Anterior segment of eyeball (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Auditory_tube_r",
+    "name": "Auditory tube (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Auditory_tube_l",
+    "name": "Auditory tube (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Tympanic_membrane_r",
+    "name": "Tympanic membrane (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Tympanic_membrane_l",
+    "name": "Tympanic membrane (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Vestibule_r",
+    "name": "Vestibule (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Vestibule_l",
+    "name": "Vestibule (left)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Cochlea_r",
+    "name": "Cochlea (right)",
+    "from": "nervous",
+    "to": "sensory"
+   },
+   {
+    "id": "ZA_Cochlea_l",
+    "name": "Cochlea (left)",
+    "from": "nervous",
+    "to": "sensory"
+   }
+  ],
+  "names": [
+   {
+    "id": "ZA_Anterior_occipital_sulcus_l",
+    "from": "Anterior occipital sulcus* (left)",
+    "to": "Anterior occipital sulcus (left)"
+   },
+   {
+    "id": "ZA_Posterior_transverse_collateral_sulcus_l",
+    "from": " Posterior transverse collateral sulcus (left)",
+    "to": "Posterior transverse collateral sulcus (left)"
+   },
+   {
+    "id": "ZA_Anterior_occipital_sulcus_r",
+    "from": "Anterior occipital sulcus* (right)",
+    "to": "Anterior occipital sulcus (right)"
+   },
+   {
+    "id": "ZA_Posterior_transverse_collateral_sulcus_r",
+    "from": " Posterior transverse collateral sulcus (right)",
+    "to": "Posterior transverse collateral sulcus (right)"
+   },
+   {
+    "id": "ZA_Orbital_part_of_inferior_frontal_gyrus_l",
+    "from": "Orbital part of  inferior frontal gyrus (left)",
+    "to": "Orbital part of inferior frontal gyrus (left)"
+   },
+   {
+    "id": "ZA_Orbital_gyri_Frontomarginal_gyrus_and_sulcus_l",
+    "from": "Orbital gyri (Frontomarginal gyrus and sulcus*) (left)",
+    "to": "Orbital gyri (Frontomarginal gyrus and sulcus) (left)"
+   },
+   {
+    "id": "ZA_Paracentral_gyrus_and_sulcus_l",
+    "from": "Paracentral gyrus and sulcus* (left)",
+    "to": "Paracentral gyrus and sulcus (left)"
+   },
+   {
+    "id": "ZA_Transverse_frontopolar_gyrus_and_sulcus_l",
+    "from": "Transverse frontopolar gyrus and sulcus* (left)",
+    "to": "Transverse frontopolar gyrus and sulcus (left)"
+   },
+   {
+    "id": "ZA_Orbital_sulci_H_shaped_orbital_sulci_l",
+    "from": "Orbital sulci (H-shaped orbital sulci*) (left)",
+    "to": "Orbital sulci (H-shaped orbital sulci) (left)"
+   },
+   {
+    "id": "ZA_Orbital_sulci_Lateral_Orbital_sulcus_l",
+    "from": "Orbital sulci (Lateral Orbital sulcus*) (left)",
+    "to": "Orbital sulci (Lateral Orbital sulcus) (left)"
+   },
+   {
+    "id": "ZA_Precentral_sulcus_inferior_part_l",
+    "from": "Precentral sulcus (inferior part)* (left)",
+    "to": "Precentral sulcus (inferior part) (left)"
+   },
+   {
+    "id": "ZA_Precentral_sulcus_Superior_part_l",
+    "from": "Precentral sulcus (Superior part)* (left)",
+    "to": "Precentral sulcus (Superior part) (left)"
+   },
+   {
+    "id": "ZA_Orbital_gyri_Frontomarginal_gyrus_and_sulcus_r",
+    "from": "Orbital gyri (Frontomarginal gyrus and sulcus*) (right)",
+    "to": "Orbital gyri (Frontomarginal gyrus and sulcus) (right)"
+   },
+   {
+    "id": "ZA_Paracentral_gyrus_and_sulcus_r",
+    "from": "Paracentral gyrus and sulcus* (right)",
+    "to": "Paracentral gyrus and sulcus (right)"
+   },
+   {
+    "id": "ZA_Transverse_frontopolar_gyrus_and_sulcus_r",
+    "from": "Transverse frontopolar gyrus and sulcus* (right)",
+    "to": "Transverse frontopolar gyrus and sulcus (right)"
+   },
+   {
+    "id": "ZA_Orbital_part_of_inferior_frontal_gyrus_r",
+    "from": "Orbital part of  inferior frontal gyrus (right)",
+    "to": "Orbital part of inferior frontal gyrus (right)"
+   },
+   {
+    "id": "ZA_Orbital_sulci_H_shaped_orbital_sulci_r",
+    "from": "Orbital sulci (H-shaped orbital sulci*) (right)",
+    "to": "Orbital sulci (H-shaped orbital sulci) (right)"
+   },
+   {
+    "id": "ZA_Orbital_sulci_Lateral_Orbital_sulcus_r",
+    "from": "Orbital sulci (Lateral Orbital sulcus*) (right)",
+    "to": "Orbital sulci (Lateral Orbital sulcus) (right)"
+   },
+   {
+    "id": "ZA_Precentral_sulcus_inferior_part_r",
+    "from": "Precentral sulcus (inferior part)* (right)",
+    "to": "Precentral sulcus (inferior part) (right)"
+   },
+   {
+    "id": "ZA_Precentral_sulcus_Superior_part_r",
+    "from": "Precentral sulcus (Superior part)* (right)",
+    "to": "Precentral sulcus (Superior part) (right)"
+   },
+   {
+    "id": "ZA_Inferior_occipital_gyrus_and_sulcus_l",
+    "from": "Inferior occipital gyrus and sulcus* (left)",
+    "to": "Inferior occipital gyrus and sulcus (left)"
+   },
+   {
+    "id": "ZA_Lateral_occipital_gyrus_Middle_occipital_gyrus_l",
+    "from": "Lateral occipital gyrus (Middle occipital gyrus*) (left)",
+    "to": "Lateral occipital gyrus (Middle occipital gyrus) (left)"
+   },
+   {
+    "id": "ZA_Inferior_occipital_gyrus_and_sulcus_r",
+    "from": "Inferior occipital gyrus and sulcus* (right)",
+    "to": "Inferior occipital gyrus and sulcus (right)"
+   },
+   {
+    "id": "ZA_Lateral_occipital_gyrus_Middle_occipital_gyrus_r",
+    "from": "Lateral occipital gyrus (Middle occipital gyrus*) (right)",
+    "to": "Lateral occipital gyrus (Middle occipital gyrus) (right)"
+   },
+   {
+    "id": "ZA_Medial_occipitotemporal_gyrus_Parahippocampal_l",
+    "from": "Medial occipitotemporal gyrus (Parahippocampal*) (left)",
+    "to": "Medial occipitotemporal gyrus (Parahippocampal) (left)"
+   },
+   {
+    "id": "ZA_Occipitotemporal_sulcus_Lateral_part_l",
+    "from": "Occipitotemporal sulcus (Lateral part*) (left)",
+    "to": "Occipitotemporal sulcus (Lateral part) (left)"
+   },
+   {
+    "id": "ZA_Medial_occipitotemporal_gyrus_Parahippocampal_r",
+    "from": "Medial occipitotemporal gyrus (Parahippocampal*) (right)",
+    "to": "Medial occipitotemporal gyrus (Parahippocampal) (right)"
+   },
+   {
+    "id": "ZA_Occipitotemporal_sulcus_Lateral_part_r",
+    "from": "Occipitotemporal sulcus (Lateral part*) (right)",
+    "to": "Occipitotemporal sulcus (Lateral part) (right)"
+   },
+   {
+    "id": "ZA_Insula_Subcentral_gyrus_and_ant_and_post_sulci_l",
+    "from": "Insula (Subcentral gyrus and ant. and post. sulci*) (left)",
+    "to": "Insula (Subcentral gyrus and ant. and post. sulci) (left)"
+   },
+   {
+    "id": "ZA_Insula_Subcentral_gyrus_and_ant_and_post_sulci_r",
+    "from": "Insula (Subcentral gyrus and ant. and post. sulci*) (right)",
+    "to": "Insula (Subcentral gyrus and ant. and post. sulci) (right)"
+   },
+   {
+    "id": "ZA_Cingulate_sulcus_Marginal_part_l",
+    "from": "Cingulate sulcus (Marginal part*) (left)",
+    "to": "Cingulate sulcus (Marginal part) (left)"
+   },
+   {
+    "id": "ZA_Cingulate_gyrus_Posteroventral_part_l",
+    "from": "Cingulate gyrus (Posteroventral part*) (left)",
+    "to": "Cingulate gyrus (Posteroventral part) (left)"
+   },
+   {
+    "id": "ZA_Cingulate_sulcus_Marginal_part_r",
+    "from": "Cingulate sulcus (Marginal part*) (right)",
+    "to": "Cingulate sulcus (Marginal part) (right)"
+   },
+   {
+    "id": "ZA_Cingulate_gyrus_Posteroventral_part_r",
+    "from": "Cingulate gyrus (Posteroventral part*) (right)",
+    "to": "Cingulate gyrus (Posteroventral part) (right)"
+   },
+   {
+    "id": "ZA_Central_canal",
+    "from": "Central canal'",
+    "to": "Central canal"
+   },
+   {
+    "id": "ZA_x_r",
+    "from": "?x (right)",
+    "to": "Artery beside the nasal septum, not named in the source (right)"
+   },
+   {
+    "id": "ZA_Posterior_lateral_nasal_branches_of_sphenopalatine_artery_r",
+    "from": "Posterior lateral nasal branches of sphenopalatine artery. (right)",
+    "to": "Posterior lateral nasal branches of sphenopalatine artery (right)"
+   },
+   {
+    "id": "ZA_x_l",
+    "from": "?x (left)",
+    "to": "Artery beside the nasal septum, not named in the source (left)"
+   },
+   {
+    "id": "ZA_Posterior_lateral_nasal_branches_of_sphenopalatine_artery_l",
+    "from": "Posterior lateral nasal branches of sphenopalatine artery. (left)",
+    "to": "Posterior lateral nasal branches of sphenopalatine artery (left)"
+   },
+   {
+    "id": "ZA_",
+    "from": "????????",
+    "to": "Cardiac vein over the right ventricle, not named in the source"
+   },
+   {
+    "id": "ZA_Inferior_vein_of_left_ventricle_Posterior",
+    "from": "Inferior vein of left ventricle (//Posterior '')",
+    "to": "Inferior vein of left ventricle (posterior)"
+   }
+  ]
  }
 }

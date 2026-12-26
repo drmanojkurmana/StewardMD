@@ -22,6 +22,13 @@ for (const i of own("FMA7088")[2]) if (!P[i][10] && SYS[P[i][3]] === "muscular")
 for (const i of own("FMA5018")[2]) if (!P[i][10]) refile(i, "skeletal");                                                 // the inferior nasal conchae are bones
 for (const id of ["FJ1423", "FJ1423M"]) refile(at.get(id), "connective");
 for (const id of ["FJ1252", "FJ1253"]) refile(at.get(id), "digestive");
+// The atlas body (Z-Anatomy) has its own: bowel under reproductive, gallbladder under urinary, pituitary under digestive, the eye and inner ear under nervous.
+const ATLAS = [[/^(ascending|descending|transverse|sigmoid) colon|^duodenum|^jejunum|^ileum|^vermiform appendix|taenia$|^gallbladder/i, "digestive"], [/^(suprarenal gland|adenohypophysis|neurohypophysis|pineal gland)/i, "endocrine"], [/^ejaculatory duct/i, "reproductive"],
+  [/eyeball|^(cornea|lens|sclera|iris|retina|zonular fibres|lacrimal gland|lacrimal sac|lacrimal canaliculus|ampulla of lacrimal|nasolacrimal duct|cochlea|vestibule|tympanic membrane|auditory tube|superior tarsus|inferior tarsus)\b/i, "sensory"]];
+P.forEach((p, i) => { if (p[10] === 3) for (const [rx, sys] of ATLAS) if (rx.test(p[1])) { refile(i, sys); break; } });
+// Marks of the source's own editing, and three parts whose names it lost: those are described by where they lie, not named.
+const LOST = { ZA_x_r: "Artery beside the nasal septum, not named in the source (right)", ZA_x_l: "Artery beside the nasal septum, not named in the source (left)", ZA_: "Cardiac vein over the right ventricle, not named in the source" };
+for (const p of P) if (p[10] === 3) { const was = p[1]; p[1] = LOST[p[0]] || was.replace("(//Posterior '')", "(posterior)").replace(/\*/g, "").replace(/'$/, "").replace(/\.( \((left|right)\))$/, "$1").replace(/\s+/g, " ").trim(); if (p[1] !== was) { n++; console.log("renamed", JSON.stringify(was), "->", p[1]); } }
 { // the skeleton of the lower limb is bones only
   const L = man.canon.LOWER_LIMB, bones = (l) => l.filter((i) => SYS[P[i][3]] === "skeletal"); for (const o of [L, L.left, L.right]) if (o && o.parts && bones(o.parts).length < o.parts.length) { o.parts = bones(o.parts); n++; }
 }

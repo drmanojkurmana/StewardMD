@@ -184,10 +184,12 @@
     });
     parts.forEach(function (p) { byId[p.id] = p.i; });
     // A few parts lie in the file of another system (tibialis anterior in a skeleton file): file id -> the systems it also serves.
-    var guests = {};
+    var guests = {}, guestsBySystem = {};
     parts.forEach(function (p) {
       var c = (m.chunks || [])[p.chunk], s = (m.systems || [])[p.sys];
-      if (c && s && c.system !== s.id) (guests[c.id] = guests[c.id] || {})[s.id] = 1;
+      if (!c || !s || c.system === s.id) return;
+      (guests[c.id] = guests[c.id] || {})[s.id] = 1;
+      if (!p.src) (guestsBySystem[c.system] = guestsBySystem[c.system] || {})[s.id] = 1;
     });
     var canon = m.canon || {};
     Object.keys(canon).forEach(function (cid) {
@@ -199,7 +201,7 @@
     return {
       raw: m, parts: parts, concepts: concepts, conceptsOfPart: ofPart, conceptById: conceptById,
       systems: m.systems || [], regions: m.regions || [], canon: canon, fmaToCanon: fmaToCanon,
-      links: m.links || {}, explain: m.explain || {}, chunks: m.chunks || [], guests: guests, byId: byId,
+      links: m.links || {}, explain: m.explain || {}, chunks: m.chunks || [], guests: guests, guestsBySystem: guestsBySystem, byId: byId,
       source: m.source || {}, sources: m.sources || [{ id: "bp3d", name: "Reference body", short: "Reference" }],
       planes: m.planes || {}, lod: m.lod || null, live: m.live || null, body: m.body || null,
       atlas: m.atlas || null, tints: m.tints || {}, noBody: !!m.noBody
@@ -650,7 +652,7 @@
     st.sel.forEach(function (i) { sysNeeded[d.systems[d.parts[i].sys].id] = 1; });
     var want = srcIndex();
     if (want >= 1 && st.shell) sysNeeded.integumentary = 1;
-    var wanted = function (c) { return sysNeeded[c.system] || Object.keys(d.guests[c.id] || {}).some(function (s) { return sysNeeded[s]; }); };
+    var wanted = function (c) { return sysNeeded[c.system] || Object.keys(guestsOf(d, c)).some(function (s) { return sysNeeded[s]; }); };
     // failed chunks wait for the Retry button instead of being re-fetched on every tap
     chunkSet().forEach(function (c) { if ((c.src || 0) === want && wanted(c) && !st.chunks[c.id] && !st.failed[c.id]) need.push(c); });
     return need;
@@ -765,11 +767,16 @@
     for (var i = 0; i < NAME_KIND.length; i++) if (NAME_KIND[i][0].test(n)) return NAME_KIND[i][1];
     return SYS_KIND[system] || "white";
   }
+  // The atlas body goes by its tints; these parts share a tint with another tissue (spleen and bladder with the liver, a nerve with bone).
+  var ATLAS_KIND = [[/^hypoglossal nerve/i, "nerve"], [/^spleen/i, "spleen"], [/^kidney/i, "kidney"], [/^(urinary bladder|ureter|urethra|renal pelvis|stomach|ductus deferens|ejaculatory duct)/i, "stomach"], [/^(gallbladder|bile duct)/i, "bile"],
+    [/^(upper|lower) .*(molar|canine|incisor)/i, "tooth"], [/^testis/i, "testis"], [/^thyroid gland/i, "thyroid"], [/^\(?(accessory pancreatic|pancrea)/i, "pancreas"], [/^\(?(epididymis|prostate|seminal gland|accessory parotid|parotid|sublingual gland|submandibular|lacrimal gland|adenohypophysis|neurohypophysis|pineal gland|left lobe of thymus|right lobe of thymus)/i, "acinar"],
+    [/^(caudate nucleus|putamen|globus pallidus|lentiform nucleus|amygdaloid|habenula|red nucleus|septal nuclei|hippocampus)/i, "nucleus"], [/^(optic tract|optic chiasm|pyramid of medulla|olive|(superior|inferior) colliculus|(lateral|medial) geniculate|mamillary|stria)/i, "white"]];
+  function atlasKind(name) { for (var i = 0; i < ATLAS_KIND.length; i++) if (ATLAS_KIND[i][0].test(name || "")) return ATLAS_KIND[i][1]; return null; }
   function partColours(d, core) {
     var out = new Uint8Array(STATE_W * STATE_W * 4);
     d.parts.forEach(function (p, i) {
-      if (p.src === 3) return;                                          // the atlas body has its tints
-      var r = core.R[kindOfPart(p.name, d.systems[p.sys].id)] || core.R.white; for (var k = 0; k < 3; k++) { var s = 16 - 8 * k; out[i * 4 + k] = Math.round((((r.a >> s) & 255) + ((r.b >> s) & 255)) / 2); } out[i * 4 + 3] = 255;
+      var kind = p.src === 3 ? atlasKind(p.name) : kindOfPart(p.name, d.systems[p.sys].id); if (!kind) return;
+      var r = core.R[kind] || core.R.white; for (var k = 0; k < 3; k++) { var s = 16 - 8 * k; out[i * 4 + k] = Math.round((((r.a >> s) & 255) + ((r.b >> s) & 255)) / 2); } out[i * 4 + 3] = 255;
     });
     return out;
   }
@@ -1048,6 +1055,8 @@
     ensureChunks().then(function () { paintProgress(); settleFrames(); });
     paintProgress(); settleFrames();
   }
+  // The other systems a file serves. A light file of the atlas body names its full file; those of the reference body are cut differently, so there any file of the system may.
+  function guestsOf(d, c) { return (c.of ? d.guests[c.of] : c.lod && !c.src ? d.guestsBySystem[c.system] : d.guests[c.id]) || {}; }
   // The triangles of a file, sorted by the system their part belongs to. The corners stay shared.
   function splitGuests(idx, pid, d, own) {
     var sys = d.systems.map(function (s) { return s.id; }), out = { own: [], guests: {} };
@@ -1063,20 +1072,21 @@
     var vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(raw, c.pos, c.v * 3), gl.STATIC_DRAW);
     var nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Int16Array(raw, c.nrm, c.v * 3), gl.STATIC_DRAW);
     var pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Uint16Array(raw, c.pid, c.v), gl.STATIC_DRAW);
-    var put = function (key, sys, tri, tint, guest) {
+    var put = function (sys, tri) {
       var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, tri, gl.STATIC_DRAW);
-      st.chunks[key] = { vb: vb, nb: nb, pb: pb, ib: ib, n: tri.length, system: sys, src: c.src || 0, lod: !!c.lod, tint: tint, guest: guest };
+      return { vb: vb, nb: nb, pb: pb, ib: ib, n: tri.length, system: sys, src: c.src || 0, lod: !!c.lod, tint: c.tint || null, guests: [] };
     };
-    var idx = new Uint32Array(raw, c.idx, c.i), split = st.data.guests[c.id] ? splitGuests(idx, new Uint16Array(raw, c.pid, c.v), st.data, c.system) : null;
+    var idx = new Uint32Array(raw, c.idx, c.i), split = hasKeys(guestsOf(st.data, c)) ? splitGuests(idx, new Uint16Array(raw, c.pid, c.v), st.data, c.system) : null;
     axisOf(raw, c);
-    put(c.id, c.system, split ? split.own : idx, c.tint || null, false);
-    if (split) Object.keys(split.guests).forEach(function (s) { axisOf(raw, { system: s, pos: c.pos, pid: c.pid, v: c.v }, s); put(c.id + "/" + s, s, split.guests[s], null, true); });
+    var ch = st.chunks[c.id] = put(c.system, split ? split.own : idx);      // one entry a file; what it holds for other systems hangs on it
+    if (split) Object.keys(split.guests).forEach(function (s) { axisOf(raw, { system: s, tint: c.tint, pos: c.pos, pid: c.pid, v: c.v }, s); ch.guests.push(put(s, split.guests[s])); });
   }
+  function freeChunk(gl, c) { [c.vb, c.nb, c.pb, c.ib].concat(c.guests.map(function (g) { return g.ib; })).forEach(function (b) { gl.deleteBuffer(b); }); }
   function disposeGL() {
     var R = st.gl; if (!R) return;
     session++;
     var gl = R.gl;
-    Object.keys(st.chunks).forEach(function (k) { var c = st.chunks[k]; gl.deleteBuffer(c.vb); gl.deleteBuffer(c.nb); gl.deleteBuffer(c.pb); gl.deleteBuffer(c.ib); });
+    Object.keys(st.chunks).forEach(function (k) { var c = st.chunks[k]; freeChunk(gl, c); });
     st.chunks = {}; st.loaded = 0; st.loading = {};
     try { if (R.quadTex) gl.deleteTexture(R.quadTex); gl.deleteBuffer(R.quadVb); gl.deleteProgram(R.quad.p); } catch (e0) {}
     try { gl.deleteTexture(R.stateTex); gl.deleteTexture(R.fboTex); gl.deleteRenderbuffer(R.fboDepth); gl.deleteFramebuffer(R.fbo); gl.deleteProgram(R.main.p); gl.deleteProgram(R.pick.p); } catch (e) {}
@@ -1089,8 +1099,8 @@
     var gl = R.gl;
     Object.keys(st.chunks).forEach(function (k) {
       var c = st.chunks[k]; if (!pred(c)) return;
-      gl.deleteBuffer(c.vb); gl.deleteBuffer(c.nb); gl.deleteBuffer(c.pb); gl.deleteBuffer(c.ib);
-      delete st.chunks[k]; if (!c.guest) st.loaded = Math.max(0, st.loaded - 1);
+      freeChunk(gl, c);
+      delete st.chunks[k]; st.loaded = Math.max(0, st.loaded - 1);
     });
   }
 
@@ -1167,8 +1177,8 @@
     var want = srcIndex();
     // Pass 1 with the rest see-through, and pass 3, draw the selection alone: skip the systems it is not in (their every corner was worked out and thrown away).
     var only = null; if (!pick && (pass === 3 || (pass === 1 && !st._othersOpaque))) { only = {}; st.sel.forEach(function (i) { only[d.systems[d.parts[i].sys].id] = 1; }); }
-    Object.keys(st.chunks).forEach(function (k) {
-      var c = st.chunks[k], si = sysIdx[c.system];
+    Object.keys(st.chunks).reduce(function (l, k) { return l.concat(st.chunks[k], st.chunks[k].guests); }, []).forEach(function (c) {
+      var si = sysIdx[c.system];
       if (c.src !== want || (only && !only[c.system])) return;
       if (set >= 0 && set < 2 && (tissueOf(c) === "muscle" || tissueOf(c) === "tendon" ? 1 : 0) !== set) return;
       var off = sysOffset(si, st.explode);
@@ -1937,7 +1947,7 @@
     // a part counts when its state says visible, it is not faded, and every chunk of its
     // system in the active set has arrived (LOD chunks do not map 1:1 to part rows)
     var d = st.data, R = st.gl, want = srcIndex(), sysLoaded = {};
-    chunkSet().forEach(function (c) { if ((c.src || 0) !== want) return; if (sysLoaded[c.system] == null) sysLoaded[c.system] = true; if (!st.chunks[c.id]) { sysLoaded[c.system] = false; Object.keys(d.guests[c.id] || {}).forEach(function (s) { sysLoaded[s] = false; }); } });
+    chunkSet().forEach(function (c) { if ((c.src || 0) !== want) return; if (sysLoaded[c.system] == null) sysLoaded[c.system] = true; if (!st.chunks[c.id]) { sysLoaded[c.system] = false; Object.keys(guestsOf(d, c)).forEach(function (s) { sysLoaded[s] = false; }); } });
     return function (i) {
       var p = d.parts[i];
       return !!p && !!R && R.stateData[i * 4] === 255 && !st.faded[i] && sysLoaded[d.systems[p.sys].id] === true;
@@ -2634,7 +2644,7 @@
     canonicalOf: canonicalOf, parseManifest: parseManifest, withoutBody: withoutBody, atlasLod: atlasLod, search: search, unionBounds: unionBounds,
     fitDistance: fitDistance, encodePick: encodePick, decodePick: decodePick, canonOfPart: canonOfPart,
     linksFor: linksFor, regionParts: regionParts, perspective: perspective, lookAt: lookAt, mul: mul, eyeFrom: eyeFrom,
-    realShaders: realShaders, tissueOf: tissueOf, kindOfPart: kindOfPart, splitGuests: splitGuests, longAxis: longAxis,
+    realShaders: realShaders, tissueOf: tissueOf, kindOfPart: kindOfPart, atlasKind: atlasKind, splitGuests: splitGuests, guestsOf: guestsOf, longAxis: longAxis,
     looksLikeChunk: looksLikeChunk, dataBases: dataBases, dataUrl: dataUrl,
     mediaBase: mediaBase, mediaUrl: mediaUrl, imgUrl: imgUrl,
     ghostAlpha: ghostAlpha, freeClip: freeClip, layerSnap: layerSnap, pushHist: pushHist, progressLabel: progressLabel,

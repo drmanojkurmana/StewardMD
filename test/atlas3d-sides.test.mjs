@@ -2,7 +2,7 @@
 // Run: node --test test/atlas3d-sides.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createRequire } from "node:module";
 const man = JSON.parse(readFileSync(new URL("../atlas/3d/manifest.json", import.meta.url), "utf8")), P = man.parts, mid = (p, a) => (p[8][a] + p[8][a + 3]) / 2;
@@ -39,12 +39,30 @@ test("a vessel is coloured as a vessel, whatever organ it is named after", () =>
   assert.deepEqual(ref.filter((p) => S[p[3]] === "venous" && k(p[1], "venous") !== "vein").map((p) => p[1]), []);
   assert.deepEqual([k("Pulmonary trunk", "arterial"), k("Left superior pulmonary vein", "venous"), k("Hepatovenous segment VII", "digestive"), k("Pons", "nervous"), k("Left testis", "reproductive"), k("Left adrenal gland", "endocrine"), k("Thyroid gland", "endocrine"), k("Thyroid cartilage", "skeletal")], ["vein", "artery", "liver", "white", "testis", "gland", "thyroid", "cartilage"]);
 });
-test("a file's triangles go to the layer of the part they belong to, and none is lost", () => {
+test("in every model file, full and light, each triangle goes to the layer of its part", () => {
   const A = createRequire(import.meta.url)("../atlas3d.js"), D = A.parseManifest(man), S = man.systems.map((s) => s.id);
-  assert.deepEqual(Object.keys(D.guests).sort(), [...new Set(P.filter((p) => S[p[3]] !== man.chunks[p[5]].system).map((p) => man.chunks[p[5]].id))].sort());
-  for (const set of [man.chunks, man.lod.chunks]) for (const c of set.filter((c) => D.guests[c.id])) {
-    const raw = gunzipSync(readFileSync(new URL(".." + c.url, import.meta.url))), b = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength), idx = new Uint32Array(b, c.idx, c.i), pid = new Uint16Array(b, c.pid, c.v), s = A.splitGuests(idx, pid, D, c.system);
-    assert.deepEqual(Object.keys(s.guests).sort(), Object.keys(D.guests[c.id]).sort(), c.id); assert.equal(s.own.length + Object.values(s.guests).reduce((n, g) => n + g.length, 0), c.i);
-    for (const g in s.guests) assert.ok(s.guests[g].every((v) => S[P[pid[v]][3]] === g));
+  const sets = { full: man.chunks, "light reference": man.lod.chunks.map((c) => ({ ...c, lod: true })), "light atlas": man.atlas.lod.chunks.map((c) => ({ ...c, src: 3, lod: true })) };
+  const moved = new Set(P.map((p, i) => i).filter((i) => S[P[i][3]] !== man.chunks[P[i][5]].system)); assert.ok(moved.size > 100);
+  for (const name in sets) {
+    const seen = new Set();
+    for (const c of sets[name]) {
+      const f = new URL(".." + c.url, import.meta.url); if (!existsSync(f)) continue;                     // on the media host only
+      const raw = gunzipSync(readFileSync(f)), b = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength), idx = new Uint32Array(b, c.idx, c.i), pid = new Uint16Array(b, c.pid, c.v);
+      const strangers = new Set(); for (let t = 0; t < idx.length; t += 3) { const i = pid[idx[t]], s = S[P[i][3]]; if (s !== c.system) { strangers.add(s); seen.add(i); } }
+      const known = A.guestsOf(D, c); for (const s of strangers) assert.ok(known[s], `${name} ${c.id} holds ${s}`);
+      if (!strangers.size) continue;
+      const cut = A.splitGuests(idx, pid, D, c.system); assert.deepEqual(Object.keys(cut.guests).sort(), [...strangers].sort());
+      assert.equal(cut.own.length + Object.values(cut.guests).reduce((n, g) => n + g.length, 0), c.i, "no triangle lost"); assert.ok(cut.own.every((v) => S[P[pid[v]][3]] === c.system));
+      for (const g in cut.guests) assert.ok(cut.guests[g].every((v) => S[P[pid[v]][3]] === g));
+    }
+    const want = [...moved].filter((i) => (name === "full" ? true : name === "light atlas" ? P[i][10] === 3 : !P[i][10]));
+    assert.deepEqual(want.filter((i) => !seen.has(i)).map((i) => P[i][1]), [], name);                      // every refiled part was met, so nothing was checked for nothing
   }
+});
+test("the atlas body: bowel is digestive, glands are glands, no editing marks in the names", () => {
+  const A = createRequire(import.meta.url)("../atlas3d.js"), S = man.systems.map((s) => s.id), Z = P.filter((p) => p[10] === 3), of = (rx) => [...new Set(Z.filter((p) => rx.test(p[1])).map((p) => S[p[3]]))].join();
+  assert.equal(of(/colon$|^duodenum|^jejunum|^vermiform|^gallbladder|^stomach/i), "digestive"); assert.equal(of(/^suprarenal gland|hypophysis|^pineal/i), "endocrine"); assert.equal(of(/^cornea|^lens|^sclera|^cochlea\b|^lacrimal gland/i), "sensory");
+  assert.equal(of(/^testis|^prostate|^ejaculatory/i), "reproductive"); assert.equal(of(/^kidney|^ureter|^urinary/i), "urinary");
+  assert.deepEqual(Z.filter((p) => /[*?]|'$|\/\/|^\s|\s$/.test(p[1]) || !p[1]).map((p) => p[1]), []);
+  assert.deepEqual(["Spleen", "Hypoglossal nerve (XII) (left)", "Urinary bladder", "Testis (left)", "Lower first molar tooth (left)", "Femur (left)"].map(A.atlasKind), ["spleen", "nerve", "stomach", "testis", "tooth", null]);
 });

@@ -130,6 +130,12 @@ Applied by `atlas-pipeline/bp3d_import.py` on top of the Human Atlas packaging:
 5. **Dropped nothing else.** All 3,432 FMA concepts and their element lists are preserved
    (`manifest.concepts`), and every mesh keeps its BodyParts3D `FJ` id and FMA concept id.
 
+**The Atlas body (Z-Anatomy, CC BY-SA 4.0)** is modified in the same way by
+`atlas-pipeline/atlas3d_sides.mjs`: 60 parts change system (bowel and gallbladder to digestive,
+suprarenal, pituitary and pineal glands to endocrine, eye and inner ear to sensory organs) and 41
+names lose editing marks of the source ("*", "?"); three parts without a name are described by where
+they lie. Shapes are unchanged. The full list is in `atlas/3d/provenance.json` (`atlas_corrections`).
+
 Nothing from the upstream credits was modified or removed; this file adds to them.
 
 ## 4. Generated derivative assets
