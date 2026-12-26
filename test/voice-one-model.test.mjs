@@ -84,3 +84,10 @@ test("short pieces do not make the note redraft more often", async () => {
   await delay(230); calls[0].opts.onFlush("later piece"); calls[0].opts.onFlush("one more");
   assert.equal(seen.refines.length, 1); ctl.stop();
 });
+
+test("English on Android uses the one model once it is on the phone, and the phone's own dictation until then", () => {
+  const E = voice({ smd_voice_one: "1" }).SMD_VOICE.scribeEngine;
+  assert.equal(E({ whisper: true, android: true, lang: "en", one: true, ready: true }), "clinical");
+  assert.equal(E({ whisper: true, android: true, lang: "en", one: true, ready: false }), "fast");
+  assert.equal(E({ whisper: true, android: true, lang: "en", one: false, ready: true }), "fast", "flag off: as today");
+});

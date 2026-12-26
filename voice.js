@@ -455,7 +455,7 @@
     if (s.force) return s.force;
     if (!s.whisper) return "fast";
     if (s.lang && s.lang !== "en") return "clinical";
-    if (s.android) return "fast";
+    if (s.android && !s.one) return "fast";   // the one model takes English on Android too, once it is on the phone
     return s.ready ? "clinical" : "fast";
   }
   // Pure: how long to wait for a transcript after the doctor stops, in ms, from the seconds of audio
@@ -563,7 +563,7 @@
       for (var i = 0; i < keys.length; i++) if (inst[keys[i]]) return true;
       return false;
     }
-    function engineFor() { return scribeEngine({ force: force, whisper: hasW, lang: dictLang, android: android, ready: readyFor("en") }); }
+    function engineFor() { return scribeEngine({ force: force, whisper: hasW, lang: dictLang, android: android, one: oneModelOn(), ready: oneModelOn() ? !!inst[ONE_MODEL] : readyFor("en") }); }
     function diagText() {
       var e = engineFor();
       if (e === "clinical") return "StewardVoice · " + voiceTier() + " · " + (MODEL_CODE[whisperModel(dictLang)] || whisperModel(dictLang)) + " · " + dictLang;
