@@ -2,7 +2,7 @@
 
 - Specialty-engine host like Neûron: `psyche.js` (host), `psyche-loader.js` (only file at boot), `psyche-ui.js` (shared parts, `host._p`), `psyche-core.js` (all rules, no DOM), `psyche.css`. Data in `psyche/`. There is no models folder.
 - Tabs, by the engine's saved ids: `bedside` = Duty, `clinic` = Clinic, `tests` = Tests, then Learn and Quiz. The order comes from `tabOrder` in the host config, which `specialty-learn.js` reads. The first open lands on Duty.
-- Hidden for everyone since 2026-12-25 (owner): `PUBLIC = false` in `psyche-loader.js` until a psychiatrist has checked the content. To test: `smd_psyche="1"` or `?psyche=1`. Both levels are free.
+- Shown to every doctor since 2026-12-26 (owner: "Show and send"), after a day hidden: `PUBLIC = true` in `psyche-loader.js`. To hide it on one phone: `smd_psyche="0"` or `?psyche=0`. The content is still `ai_drafted` and says so on every card until a psychiatrist signs off. Both levels are free.
 - Duty (`psyche-duty.js`, `psyche/duty.json`): agitated patient, observation clocks, Mental Healthcare Act 2017 deadlines, 12 ward calls, safety plan, lorazepam challenge.
 - Clinic (`psyche-clinic.js`, `psyche/clinic.json`): a short patient list with blood test and depot dates, clozapine by region, lithium, switch planner, phone note, follow-up scores. The list is encrypted on the phone, per account, and is never sent. Labels never go in a notification.
 - Clozapine: India's schedule is the Indian Psychiatric Society guideline (2025 update). It gives no neutrophil cut-offs, so India uses the European ones and says so. EU, UK and US schedules are separate. The older clozapine protocol in `kb/clinical-protocols` was not changed.
