@@ -5,6 +5,13 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-27 · 3D onboarding: computed pictures instead of live models
+- **Decision.** Places, tools and the capsule are rendered offline (Blender Cycles) and shown as pictures with depth. The page has no three.js. Owner: "I should feel they are real not animated".
+- **Why.** Sunlight, bounce light, glass and leaves at the level of the owner's reference reel cannot be computed live on a phone.
+- **Cost.** A bigger app (size in `vault/design/onboarding-3d/HANDOFF.md`) and no free turning of an object.
+- **Kept.** The swarm stories, haptics, working examples, the saved-setup key and the bridge to onboard-v2.js.
+- **Also.** Ask MaiK is in every toolkit; Ostéon comes first for Orthopaedics; every specialty has a room; the page opens on phones without WebGL.
+
 ## 2026-12-26 · Ostéon: drawn films, limits kept as data
 - **Decision.** X-ray pictures are drawn from the app's own 3D bones (BodyParts3D) with the break cut in, and each says so.
   No patient film and no picture from a book or website is used.

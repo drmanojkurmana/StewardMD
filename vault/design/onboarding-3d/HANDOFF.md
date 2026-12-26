@@ -1,5 +1,23 @@
 # State of the 3D onboarding (read this first)
 
+**2026-12-27, owner: "I should feel they are real not animated", "200% real", "fix all".** The live models are gone. Every place and tool is a full 3D model lit by a path tracer on a computer,
+and the app shows the finished picture with its depth, so it moves a little as you tilt. README.md says how to compute, pack and build. Branch `claude/onboard-3d-real`; **not merged, not on phones: both need the owner's word.**
+
+What changed against his seven points
+1. Real look: 21 places and 54 tools computed; the capsule opens in 20 computed frames.
+2. The swarm stories and haptics stay. Their dots now take the colours and places of the tool's own picture.
+3. All 54 tools have their own model. Ostéon was missing; Bedside tools arrived in the app on 2026-12-26.
+4. Plain words come first and large on every tool, its brand name small beside them.
+5. 18 different rooms by branch (list in README.md, for the owner to check).
+6. "What StewardMD can do": seven jobs, 54 cards, one tap from the first screen.
+7. The role never changes by itself; Ask MaiK is in all 168 toolkits; "Another specialty" is a search box; the light slider is gone; the loader shows real progress.
+
+Calls made for him to review: no people in the pictures; no live turning, a tilt instead; Ostéon first for Orthopaedics; Ask MaiK takes the eighth place where it was missing; the page now also opens on phones with no WebGL.
+
+Older notes follow. Where they speak of three.js, `tools*.js`, `worlds.js`, `stage.js` or `pill.js`, they describe the version in `old3d/`.
+
+---
+
 **2026-12-26, owner: "merge ship it, all linked, stronger haptics".** It is in the app now: `onboard-3d.html` and `onboard-3d.js` at the root, hooked into step 10 of `onboard-v2.js`, flag `smd_ob3d`. `build.mjs` writes both copies;
 after a change bump `?v=` in `onboard-3d.js` and `index.html`. Haptics go through the app's own engine one step stronger (`src/touch.js`). See `vault/decisions/Decisions.md`.
 

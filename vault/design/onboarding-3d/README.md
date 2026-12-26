@@ -1,84 +1,63 @@
-# StewardMD 3D onboarding (prototype)
+# StewardMD 3D onboarding
 
-Status: preview for the owner, 2026-12-25. NOT wired into the app, not merged, not shipped. The live onboarding is still
-`onboard-v2.js`; sign-up, "Continue with free" and the paywall-last order live there and are untouched. ResearchMD is untouched.
+The first screens a new doctor sees: who are you, your branch, your eight tools, and everything the app can do. In the app as
+`onboard-3d.html` (never edit it by hand), `onboard-3d.js` (the app's side) and the pictures in `onboard-3d/`.
 
-`StewardMD-3D.html` is one offline file (three.js, font and logo inside, no network). It replaces the first version, which
-was one round tower with a floor per role. Owner rule: no single big building.
+## How the pictures are made
+Until 2026-12-27 the phone drew simple models live. Now every place and tool is a full 3D model lit by a path tracer (Blender's Cycles,
+from Python, on a computer), the way a camera would see it, and the app shows the finished picture. Each picture has a depth
+picture beside it. `src/plates.js` uses it to shift near things more than far things as the phone tilts or a finger moves, to ripple
+water and to stir leaves. With no graphics chip the same pictures are drawn flat. No three.js in the page any more.
 
-Flow: a capsule with a small place inside (clear half, amber half printed with the StewardMD mark; a tap opens it), role, specialty, toolkit, order, save and restore,
-plus "See where every tool lives".
+- `render/` the models and scenes. `k.py` materials, shapes, light; `tex.py` printed pictures and signs; `med.py` hospital equipment; `o.py` furniture,
+  trees, room parts; `s_duty.py`, `s_phc.py`, `s_a.py` to `s_e.py` the places; `s_t.py` the tools; `cxr.py` the chest film; `angio.py` the coronary films; `skyart.py` the CT room ceiling.
+- `python3 s_t.py 1000 36 [tool ids]` computes tools, `./run.sh a icu final 2200 32` a place, `python3 s_e.py cap 860 26` the capsule opening. Four processor cores: about 1 minute a tool, 4 to 8 a place.
+- `NODE_DIR=<folder with sharp> node pack.mjs <folder with the PNGs> 80` writes `onboard-3d/*.webp` and `src/pics.js`.
+- `NODE_DIR=<folder with esbuild> node build.mjs` writes the page here and at the root. `node check.mjs` checks every tool of `home.js` has one place, plain words, a picture and a working example.
+- `node gen-kits.mjs` refreshes the toolkits from `onboard-persona.js`; `gen.mjs` also redoes the example pictures. A new accented letter needs a new font cut.
+- After a change bump `?v=` in `onboard-3d.js` and `index.html`.
+- `old3d/` keeps the live models that the pictures replaced.
 
-## Every tool has a working example
-`src/tries.js` holds 52 one-screen examples and `src/try.js` runs them: a situation, something to do, a real result, its source, a
-"Show me" button that plays it, and the 3D object reacting. Built after walking the live onboarding as all six roles:
-- The toolkit per role and specialty is the live one (`onboard-persona.js`, 39 kits of 8 tools), pulled by `gen.mjs`.
-- 18 examples reuse the figures and wording of `onboard-demos.js` and `onboard-case.js` (marked `// app`).
-- Antibiogram shows the app's real pooled numbers; RadioAnatome shows the app's own CT slices, flipped as the app flips them.
-- The rest is new, AI drafted and waiting for a doctor: see `REVIEW.md`.
-- Tools locked for a role (`role-features.js`) say "Example only".
+## The steps
+0 welcome (the capsule opens on Get started, or straight to all tools), 1 who are you, 2 specialty (12 common ones, search for all 55; only for PG residents, consultants and own clinic),
+3 toolkit, 4 what opens first and slide to save, 5 ready. "What StewardMD can do" is one tap from the welcome, toolkit and ready screens. Try plays the tool's swarm story first,
+with haptics, then its working example. The dots of the swarm take their colours and places from the tool's own picture.
 
-## Every app tool has one home and one 3D object
-52 tools in `home.js` HOME_TOOLS, 52 here, none left out. `node check.mjs` fails if one is missing or listed twice.
-OncoTree and Cancer Staging say "Opens inside ONCQIS", because the app hides their own tiles when ONCQIS is on.
+## Which room each branch gets
+Twelve branches have a room of their own. The rest take the closest one. **The owner has not checked this list.**
 
-| Place | Tools | Which |
+| Room | Its own branch | Also used for |
 |---|---|---|
-| Medical college | 11 | CliniX (`clinix`), PrepNucleus (`prep`), RadioAnatome (`atlas`), AnatoMotion (`anatomotion`), Tokós (`tokos`), Ophthalmós (`ophthalmos`), Otós (`otos`), Neûron (`neuron`), Psychē (`psyche`), Anaesthetica (`narke`), EndoVision (`endolab`) |
-| Night ward | 9 | ICU and Ward (`icu`), Ward Sync (`ward`), Code Blue (`codeblue`), Neonatal (`neo`), Dose calculator (`dosecalc`), Bedside dosing (`dosing`), Insulin (`insulin`), Electrolytes (`electrolytes`), Calculators (`calculators`) |
-| Duty room | 10 | Ask MaiK (`askai`), Start Case (`startcase`), Dx Patient (`reasoning`), Dictate (`dictate`), Guides (`guidelines`), NMC eLOGBook (`pglog`), ResearchMD (`research`), CME Credits (`cme`), Colleagues (`kxinbox`), Review content (`review`) |
-| Superspeciality hospital | 9 | KardiQ X (`kxlearn`), KardiQ X AI (`kardiox`), ThoreX AI (`thorex`), SknX AI (`sknx`), FundX AI (`retinalscan`), SURGx (`surgx`), Specialty Kits (`speckit`), Hospital (`hospital`), AgentConnect (`agentconnect`) |
-| Primary health centre | 6 | Drugs (`drugmenu`), Scan Meds (`interactions`), Antibiogram (`antibiogram`), Syndromes (`syndromes`), Search ICD (`icdsearch`), Scheme Search (`govschemes`) |
-| Your clinic | 4 | OPD Queue (`queue`), FollowCare (`followcare`), MAiTRI (`maitri`), Documents (`docs`) |
-| Cancer centre | 3 | ONCQIS (`oncohome`), OncoTree (`oncotree`), Cancer Staging (`staging`) |
+| Bedside room | Internal Medicine | every medical branch not named below (Nephrology, Neurology, Gastroenterology, Endocrinology and so on) |
+| Operating theatre | General Surgery | Cardiothoracic and Vascular, Neurosurgery, Urology, Surgical Oncology, Plastic, Surgical Gastroenterology, Vascular, Endocrine Surgery |
+| Labour room | Obstetrics and Gynaecology | |
+| Children's room | Paediatrics | Neonatology, Paediatric Cardiology, Paediatric Surgery |
+| Anaesthesia room | Anaesthesiology | |
+| Fracture clinic | Orthopaedics | Anatomy, Physical Medicine, Sports Medicine |
+| Eye clinic | Ophthalmology | |
+| ENT clinic | Otorhinolaryngology | Dentistry and OMFS |
+| Emergency bay | Emergency Medicine | Trauma Surgery |
+| Intensive care | Critical Care Medicine | Respiratory Medicine |
+| CT room | Radiodiagnosis | Nuclear Medicine |
+| Cath lab | Cardiology | |
+| Laboratory | | Pathology, Microbiology, Pharmacology, Physiology, Biochemistry, Transfusion Medicine, Clinical Immunology, Forensic Medicine |
+| Talking room | | Psychiatry |
+| Cancer day care | | Medical Oncology, Radiation Oncology, Clinical Haematology, Palliative Medicine |
+| Evening clinic | | Family Medicine, Dermatology |
+| Health centre | | Community Medicine |
+| Big hospital | | Hospital Administration |
 
-The first three tools per role and specialty are unchanged from the first version.
+Before a branch is chosen: student, medical college; intern, night ward; PG resident, duty room; consultant, big hospital; medical officer, health centre; own clinic, evening clinic.
 
-## Files
-- `src/data.js` roles, specialties, first tools, the 52-tool map, which tools carry the Sample label
-- `src/worlds.js` seven places; `src/tools.js`, `src/tools2.js`, `src/tools3.js`, `src/tools4.js` 52 tool objects; `src/skin.js` the skin and dermoscope, `src/ward.js` the ward, `src/hospital.js` the cutaway hospital, `src/story.js` and `story-in.mjs` the app's swarm stories, `src/ctg.js` the CTG monitor, `src/heart.js` the heart (data `src/heart-mesh.js`), `src/neuron.js` the brain (`src/brain.js` is its data, made by `bake-brain.mjs`; `src/mesh.js` unpacks it); `paint-film.mjs`, `paint-scope.mjs`, `paint-skin.js` (through `bake-skin.cjs`) paint the pictures for `gen.mjs`; `src/pill.js` the opening; `src/kit.js` materials, trees, figures
-- `src/stage.js` sky by the clock, light, focus blur, automatic picture-quality steps; `src/main.js` steps, touch, panels, saving
+## Rules in force
+No single big building. Monitors show shapes, never numbers. Made-up films, traces and screens say Sample or Example. Crosses are green or white, because the red cross is protected. No person is shown.
+No network. No em-dash in app text. ResearchMD untouched. Saved setups from the older version still load (`smd-room-demo`), and the page still fires `smd:onboard3d`.
 
-Kept: localStorage key `smd-room-demo`, same shape, so old saves load. On save the page also fires `smd:onboard3d` on
-`window` with `{role, specialty, first, tools, hour}`; role ids match `onboard-v2.js` ROLES.
-
-Safety: monitors show shapes, never numbers, and say Sample. Token boards, films and traces say Sample. Tokós says its
-emergencies are practice drills. Crosses are green or white, because the red cross is a protected emblem.
-
-## Build and size
-`npm i esbuild` in any folder, then `NODE_DIR=<that folder> node build.mjs`. It uses the app's own `vendor/three` (r170).
-1096 KB, 449 KB zipped. Inside the app three.js (473 KB of it) is
-already there. `node gen.mjs` refreshes the data (needs ffmpeg, `cwebp` and Playwright), `NODE_DIR=<folder with meshoptimizer> node bake-brain.mjs` the brain, the same with `bake-heart.mjs` the heart, `node check.mjs` checks the map, the kits and the examples.
-
-## Build
-`NODE_DIR=<folder with esbuild and rollup> node build.mjs`. `font-subset.woff2` is the app's Atkinson Hyperlegible Next cut to ASCII plus the four accented
-letters used here; a new accented letter in the text needs a new cut (`pyftsubset`).
-
-## Where the kilobytes go (1096 KB, 449 KB zipped)
-three.js 473 KB, our code and texts 248 KB, pictures 153 KB, page and styles 28 KB, font 26 KB, brain 26 KB, heart 45 KB.
-Pictures: three CT slices 44, skin cut 32, endoscope view 24 and its close-up 15, chest film 16, retina photo 10, mole 7, skin surface 6.
-From 906 KB: heart +45 and its code +3 (the toy heart's 4 KB came out), brain +26, capsule +2, CTG monitor +2, swarm stories +87 (the app already ships these files) and their bridge +10, endoscope pictures +8 (finer lining, sharper ulcer), hospital, review page and brain code +8. Tried and dropped: taking the VR headset part out of three.js
-saves 7.5 KB and means patching a library. The brain keeps one half (mirrored), no surface that can never be seen, 4 bytes a point and about 1 byte a triangle. The heart's
-coronaries are stored as centre lines (3 KB, where their meshes are 33,000 triangles), and the rest keeps 9,700 of about 45,000 triangles.
-Inside the app three.js is already there.
+## Tests
+`NODE_DIR=<folder with playwright-core and @sparticuz/chromium> node test/flow.mjs` (real taps, swipes and keys; every example; all 168 toolkits), `node test/run-onboard-3d-ui.mjs` (inside the real app page) and `node --test test/onboard-3d.test.mjs` at the root.
 
 ## Credits
-Brain: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (reduced, repacked, coloured). This line must stay in the built file; `build.mjs` writes it.
-If the intro goes into the app, the credit must also be on a screen the user can open (the 3D Anatomy About screen already carries it). The Z-Anatomy models are share-alike and are not used here.
-
-## Speed
-Emulated phone, 4x slowed desktop Chrome with software graphics; a real Pixel 9 holds 60 frames a second at the best picture level (add `#speed` to the link to see it).
-- Processor work a frame: 2 to 7 ms, slowest single frame 10.1 ms (budget 16.7 ms). First screen about 1.4 s.
-- First opening, 4 s after launch (`test/open.cjs`), longest pause: skin 0.23 to 0.32 s, chest film 0.22, ward 0.20, endoscope 0.21.
-- The skin has no fill-in any more: its pictures are decoded and handed to the graphics chip during the welcome screen, and the object appears complete.
-  Seen again on 2026-12-26 in a real-time recording (Mac graphics chip, processor slowed 4 times): complete in the first frame it appears in, about 0.8 s after the tap.
-- Same recording, old build and new build taking turns: longest pause on opening Neûron 56 to 59 ms (was 55 to 63), Hospital 52 to 69 ms (was 20 to 46), EndoVision 30 ms (same). The very first opening on a cold
-  graphics cache is longer: Neûron 230 ms.
-
-## Fits one screen
-All 52 finished examples fit without scrolling at 320 x 568, 375 x 667, 667 x 375 and 844 x 390 (`test/try1.cjs <part> <of> <height> <width>`). The step list,
-the subtitle or the 3D object step back when room runs out. `test/sizes.cjs` also checks that no panel covers a button or title.
-
-## The mark
-It is the imprint on the capsule, the header logo and the badge on each place.
-`src/logo.js` is traced from `mark-white.png` in the repo root; `test/logo.cjs` compares the two (97.7% overlap).
+- Anatomy (heart, brain, bones, muscles, eye, coronary arteries, chest film): BodyParts3D, © The Database Center for Life Science, CC Attribution 4.0 International. Reduced, coloured, rendered. This line must stay in the built file, and on a screen the user can open (the 3D Anatomy About screen has it).
+- Inner ear: StewardMD's own model (`patient/labyrinth-1.glb`). Desk plant: Eric Chadwick, © DGG, CC BY 4.0, with a plant by Rico Cilliers, CC0. Vase, chair and skull: Khronos glTF Sample Assets, CC0.
+- Trees grown with ez-tree (MIT, Daniel Greenheck). Sky light: Poly Haven, CC0. Blender itself puts no condition on pictures made with it.
+- Font: Atkinson Hyperlegible Next, SIL Open Font License 1.1.

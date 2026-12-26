@@ -25,7 +25,7 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 - **Search** means a search extract of the source agreed. The full pages were blocked from the build machine, so nobody has read them in full.
 - **App** means it matches the app's own files. **Sum** means the arithmetic was recalculated.
 
-**Nothing below has been signed.** 34 of the 52 examples have new wording. Lines from the live onboarding are marked "live".
+**Nothing below has been signed.** 36 of the 54 examples have new wording. Lines from the live onboarding are marked "live".
 
 ## 1. Doses and emergencies
 
@@ -61,8 +61,7 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
   [table of Forrest classes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10027415/table/goad011-T4) (IIa is a non-bleeding visible vessel; IIc is a flat pigmented spot).
   **UNCHECKED:** the word "raised", and the painted picture, repainted 2026-12-26 (stomach, opening, ulcer with a pale fibrin base, a red rim, and one raised dark red vessel that throws a shadow, no blood). Would an endoscopist grade this picture IIa?
 - [ ] **Neûron.** Right face with forehead spared, right arm, word-finding trouble: left cortex, middle cerebral territory. **UNCHECKED**
-  The 3D brain is a real reference anatomy (BodyParts3D, adult male), left half mirrored for the right. After the answer, a patch lights up on the left: back of the inferior frontal gyrus,
-  lower and middle precentral gyrus, a little of the postcentral gyrus; it stops at the Sylvian fissure. **UNCHECKED:** is that the right patch for these signs?
+  The brain is a real reference anatomy (BodyParts3D, adult male), seen from the left. After the answer (since 2026-12-27) the whole left inferior frontal gyrus and the whole left precentral gyrus light up. **UNCHECKED:** is that the right patch for these signs?
 - [ ] **Start Case.** Prompts and first tests for chest pain, breathlessness and fever, including ECG within 10 minutes. **UNCHECKED**
 - [ ] **Dx Patient.** Which findings count for lupus (malar rash, low platelets, blood in urine), endocarditis (new murmur, blood in urine), rheumatic fever (new murmur, sore throat), reactive arthritis (none of these). **UNCHECKED**
 - [ ] **Calculators, CURB-65 (live).** 3 of 5 is severe: admit, assess for ICU. **UNCHECKED** in this review.
@@ -75,6 +74,12 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
   newest at the slot; contractions read 8 at rest and 70 at the peak. **UNCHECKED:** is the machine drawn the way it is used?
 - [ ] **Otós.** Weber to the right, bone louder than air on the right: right conductive loss. **UNCHECKED**
 - [ ] **Colleagues.** New murmur with fever for 6 days: endocarditis? **UNCHECKED**
+
+- [ ] **Ostéon, limb in danger (new 2026-12-27).** Taken from the app's own duty card "Pain out of proportion" (`osteon/duty.json`); wording shortened. App. **UNCHECKED** by an orthopaedic surgeon.
+- [ ] **Bedside tools, breathing rate (new 2026-12-27).** Five taps, rate worked out from the four gaps, as the app's own counter does; "For a real patient, count a full minute." App: `shift-core.js`, a full count is 60 seconds.
+- [ ] **Pictures that a specialist will look at closely (new 2026-12-27).** Coronary films in the cath lab (left and right, from BodyParts3D arteries, some branches end early because the atlas ends there), chest film, knee, pelvis and hand films, ear drum, inner ear, stomach ulcer,
+  fetal heart paper, ventilator and monitor shapes, oxygen cylinder black with a white shoulder, nitrous oxide cylinder blue. **UNCHECKED**
+- [ ] **Plain words for each tool (new 2026-12-27).** `PLAIN` in `src/data.js`, for example "KardiQ X: Learn ECG and echo". Does any promise more than the tool does? **UNCHECKED**
 
 ## 3. Example AI output (drawn pictures, no model was run)
 
