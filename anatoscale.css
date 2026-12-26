@@ -223,25 +223,24 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 146px;
-  padding: 4px 9px;
+  width: max-content;
+  max-width: 158px;
+  padding: 6px 11px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--as-lab-bg);
   box-shadow: var(--as-shadow-sm);
   color: var(--as-text);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.005em;
-  white-space: nowrap;
-  overflow: hidden;
+  text-align: left;
   transition: background-color 140ms var(--as-ease), color 140ms var(--as-ease), transform 140ms var(--as-ease);
 }
 
 .as-lab > span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .as-lab.is-active {
@@ -1518,5 +1517,76 @@
     --as-line: rgba(17, 19, 22, 0.28);
     --as-line-strong: rgba(17, 19, 22, 0.48);
     --as-text-3: #3e4450;
+  }
+}
+
+/* Phones: nothing runs off the edge. Organ and layer chips and the control bar wrap onto a second row. */
+@media (max-width: 767px) {
+  .as-strip.is-wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 4px;
+    padding: 0;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .as-strip.is-wrap .as-pill {
+    min-height: 38px;
+    padding: 0 11px;
+    font-size: 14px;
+  }
+
+  .as-toolbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 2px;
+    padding: 4px 6px;
+    border-radius: 26px;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .as-tool-btn {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+
+  .as-tool-btn.is-primary {
+    padding: 0 12px;
+  }
+
+  .as-slider-ctl {
+    order: 2;
+    font-size: 14px;
+    padding: 0 8px;
+  }
+
+  .as-slider-ctl input[type="range"] {
+    width: 72px;
+  }
+
+  .as-overlay:not(.is-um) .as-scalebar {
+    bottom: calc(var(--as-bar-top, 118px) + 12px);
+  }
+
+  .as-scalebar {
+    font-size: 12px;
+  }
+
+  .as-telemetry {
+    display: none;
+  }
+
+  .as-ecg-wrap {
+    top: calc(var(--as-strip-end, 150px) + 10px);
+  }
+
+  .as-tab {
+    flex: 1 1 auto;
+    font-size: 13px;
+    padding: 0 6px;
   }
 }

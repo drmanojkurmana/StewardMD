@@ -225,3 +225,59 @@ test("living tissue: every part has a recipe of its own kind, and a lit material
   assert.deepEqual(plain, []);
   assert.equal(typeof tissueMaterial, "function");
 });
+
+// Middle of a part's own corners, in cm: +x is the patient's left, +y up, +z front.
+function middles(id) {
+  const e = manifest.organs.find((o) => o.id === id), out = {};
+  for (const n of parseGlb(gunzipSync(readFileSync(join(ROOT, e.url.slice(1))))).nodes) {
+    const c = [0, 0, 0], k = n.positions.length / 3;
+    for (let i = 0; i < n.positions.length; i += 3) for (let a = 0; a < 3; a++) c[a] += (n.positions[i + a] * n.matrix[a * 5] + n.matrix[12 + a]) / k;
+    out[n.label] = { c, n };
+  }
+  return out;
+}
+
+test("anatomy: every sided part lies on its own side", () => {
+  for (const o of manifest.organs) {
+    const M = middles(o.id);
+    for (const [label, { c, n }] of Object.entries(M)) {
+      if (o.id === "heart" || /papillary/i.test(label)) continue; // the heart lies turned: its right chambers are in front
+      if (n.side === "L" && /^Left /.test(label)) assert.ok(c[0] > 0, `${o.id}: ${label} at x ${c[0].toFixed(1)}`);
+      if (n.side === "R" && /^Right /.test(label)) assert.ok(c[0] < 0, `${o.id}: ${label} at x ${c[0].toFixed(1)}`);
+    }
+  }
+});
+
+test("anatomy: brain regions stand in their true order", () => {
+  const M = middles("brain"), at = (l) => M[l].c;
+  for (const s of ["Left", "Right"]) {
+    const f = at(s + " frontal lobe"), m = at(s + " motor cortex"), t = at(s + " somatosensory cortex"), p = at(s + " parietal lobe"), o = at(s + " occipital lobe"), te = at(s + " temporal lobe"), ins = at(s + " insula");
+    assert.ok(f[2] > m[2] && m[2] > t[2] && t[2] > p[2] && p[2] > o[2], s + ": frontal, motor, sensory, parietal, occipital from front to back");
+    assert.ok(te[1] < f[1] && te[1] < p[1], s + ": temporal lobe below");
+    assert.ok(Math.abs(ins[0]) < Math.abs(te[0]), s + ": the insula is buried");
+    // no patch of motor cortex in the prefrontal region
+    const q = M[s + " motor cortex"].n; let front = -99;
+    for (let i = 2; i < q.positions.length; i += 3) front = Math.max(front, q.positions[i] * q.matrix[10] + q.matrix[14]);
+    assert.ok(front < 3.6, `${s} motor cortex reaches z ${front.toFixed(1)}`);
+  }
+  assert.ok(at("Cerebellum")[1] < at("Left occipital lobe")[1] && at("Cerebellum")[2] < at("Pons")[2]);
+  assert.ok(at("Midbrain")[1] > at("Pons")[1] && at("Pons")[1] > at("Medulla oblongata")[1] && at("Medulla oblongata")[1] > at("Spinal cord")[1]);
+});
+
+test("names: singular where one is meant, segments for the two livers, each vessel by its own name", () => {
+  const all = manifest.organs.flatMap((o) => o.parts.map((q) => q.label));
+  assert.ok(!all.some((l) => /main bronchi|(Left|Right) eyes|lobe of liver/.test(l)));
+  for (const l of ["Left bronchial tree", "Right bronchial tree", "Left eye", "Right liver, segments V to VIII", "Left liver, segments II to IV", "Arch of aorta", "Left anterior descending artery", "Right coronary artery", "Left superior pulmonary vein"]) assert.ok(all.includes(l), l);
+  for (const o of manifest.organs) for (const q of o.parts) assert.equal(parseNodeName(q.name).label, q.label, q.name);
+});
+
+test("a part shown alone has a light of its own, without its neighbours' shade", () => {
+  const n = middles("gut")["Stomach"].n; let near = 1, own = 1;
+  for (let i = 0; i < n.colors.length; i += 4) { near = Math.min(near, n.colors[i]); own = Math.min(own, n.colors[i + 3]); }
+  assert.ok(near < 0.35, "the liver shades the stomach"); assert.ok(own > near + 0.15, `alone it is lighter: ${own.toFixed(2)} against ${near.toFixed(2)}`);
+});
+
+test("the app ships only the packs the manifest names", () => {
+  const sh = readFileSync(join(ROOT, "scripts", "build-www.sh"), "utf8");
+  assert.match(sh, /grep -q "\$\(basename "\$f"\)" atlas\/anatoscale\/manifest\.json/);
+});

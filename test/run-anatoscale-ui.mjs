@@ -403,6 +403,49 @@ try {
   ok(ov390 && ov390.ok && !ov390.trunc, "390x844 has zero horizontal overflow and untruncated tabs");
   await shot("09-phone-390.png");
 
+  // Every organ and the whole body, both themes: nothing off the edge, no label on another, every line ends on the part it names
+  for (const w of [390, 360]) {
+    await setViewport(w, w === 390 ? 844 : 780, true);
+    for (const organ of ["brain", "heart", "lungs", "liver", "gut", "organ", "body"]) {
+      const theme = w === 390 ? "light" : "dark";
+      await ev(`window.ANATOSCALE.setTheme('${theme}'); ${organ === "body" ? "window.ANATOSCALE.open()" : `window.ANATOSCALE.openOrgan('${organ}')`}; return 1;`);
+      await until(`var s=window.ANATOSCALE._state; return !s.loadingMsg && s.meshCount > 0 && ${organ === "body" ? "s.mode === 'whole'" : `s.organId === '${organ}'`} && s.labelProof().length > 2;`, 40000);
+      await sleep(900);
+      const r = await ev(`
+        var ov = document.getElementById('smdAnatoScale'), W = innerWidth, seen = function(e){ var b=e.getBoundingClientRect(), c=getComputedStyle(e); return b.width > 0 && c.display !== 'none' && c.visibility !== 'hidden'; };
+        var ctl = Array.from(ov.querySelectorAll('.as-header button, .as-strip button, .as-toolbar button, .as-toolbar label, .as-lab')).filter(seen);
+        var clip = ctl.filter(function(e){ var b=e.getBoundingClientRect(); return b.left < -0.5 || b.right > W + 0.5 || e.scrollWidth > e.clientWidth + 1; }).map(function(e){ return e.textContent; });
+        var L = Array.from(ov.querySelectorAll('.as-lab')).filter(seen).map(function(e){ return e.getBoundingClientRect(); }), lap = 0;
+        L.forEach(function(a,i){ L.slice(0,i).forEach(function(b){ if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) lap++; }); });
+        var small = Math.min.apply(null, ctl.map(function(e){ return e.textContent.trim() ? parseFloat(getComputedStyle(e).fontSize) : 99; }));
+        var P = window.ANATOSCALE._state.labelProof();
+        return { clip: clip, lap: lap, small: small, n: P.length, wrong: P.filter(function(q){ return q.hit !== q.label; }).map(function(q){ return q.label + ' > ' + q.hit; }) };
+      `);
+      ok(r && r.clip.length === 0 && r.lap === 0 && r.small >= 13, `${organ} ${w} ${theme}: nothing clipped, no label over another, text 13 px or more` + (r ? ` (${JSON.stringify(r.clip)}, ${r.lap}, ${r.small})` : ""));
+      ok(r && r.n > 2 && r.wrong.length === 0, `${organ} ${w} ${theme}: ${r && r.n} labels, each on the part it names` + (r && r.wrong.length ? " WRONG " + r.wrong.join("; ") : ""));
+    }
+  }
+  await setViewport(390, 844, true);
+  await ev(`window.ANATOSCALE.setTheme('light'); window.ANATOSCALE.openOrgan('heart'); return 1;`);
+  await until(`return window.ANATOSCALE._state.organId === 'heart' && !window.ANATOSCALE._state.loadingMsg;`, 30000);
+  if (await ev(`return window.ANATOSCALE._state.playing;`)) await ev(`document.querySelector('[data-tool="play"]').click(); return 1;`);
+  await sleep(600);
+  const strip = await ev(`
+    var c = document.querySelector('.as-ecg-canvas'), x = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, lo = 1e9, hi = -1;
+    for (var i = 3; i < x.length; i += 4) if (x[i] > 200) { var y = Math.floor(i / 4 / c.width); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+    return (hi - lo) / c.height;`);
+  ok(strip > 0.3, `Paused, the ECG still shows beats, not a flat line (height ${strip && strip.toFixed(2)})`);
+
+  // The sheet opens over the lower part: the model moves up into the room that is left
+  const whereArch = `var q = window.ANATOSCALE._state.labelProof().find(function(x){ return x.label === 'Arch of aorta'; }); return q ? q.y : -1;`;
+  const archBefore = await ev(whereArch);
+  await ev(`Array.from(document.querySelectorAll('.as-lab')).find(function(e){ return e.title === 'Left ventricle'; }).click(); return 1;`);
+  const moved = await until(`var s = window.ANATOSCALE._state; return s.sheetOpen && s.freeSpace && Math.abs(s.framedFor - s.freeSpace.part) < 0.01;`, 15000);
+  await sleep(900);
+  const archAfter = await ev(whereArch);
+  ok(moved && archAfter > 0 && archAfter < archBefore - 15, `The model makes room for the sheet (arch of aorta from ${archBefore} to ${archAfter})`);
+  await shot("09b-selected-part-390.png");
+
   // 320x640 narrow stress test
   await setViewport(320, 640, true);
   await sleep(180);

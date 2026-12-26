@@ -212,10 +212,10 @@
     {
       "id": "body",
       "title": "Body Core",
-      "url": "/atlas/anatoscale/glb-body.e7dafc36.bin.gz",
+      "url": "/atlas/anatoscale/glb-body.e0c11160.bin.gz",
       "rawBytes": 6436020,
-      "gzBytes": 4221058,
-      "sha256": "e7dafc36ec897d266b95049e696f9109675afa50c91201027dd554cad72dd108",
+      "gzBytes": 4313875,
+      "sha256": "e0c11160fada4430d110f839749210d5a1ebf483dc13573f325638fb18700d27",
       "nodeCount": 26,
       "triCount": 468702,
       "defaultVisible": true
@@ -223,10 +223,10 @@
     {
       "id": "body_extra",
       "title": "Supplementary Structures",
-      "url": "/atlas/anatoscale/glb-body_extra.99956e9b.bin.gz",
+      "url": "/atlas/anatoscale/glb-body_extra.34b14ddc.bin.gz",
       "rawBytes": 946976,
-      "gzBytes": 680452,
-      "sha256": "99956e9b7d9ac4146332c423085acee8c36f7754f1c6b1fbb969213c032587b7",
+      "gzBytes": 703518,
+      "sha256": "34b14ddc822fab406acc6709539f373609a4b755feaf4272c3be37b75f7b6f9d",
       "nodeCount": 7,
       "triCount": 78349,
       "defaultVisible": true
@@ -234,10 +234,10 @@
     {
       "id": "vessels",
       "title": "Vessels",
-      "url": "/atlas/anatoscale/glb-vessels.0c8aa99b.bin.gz",
-      "rawBytes": 2003920,
-      "gzBytes": 1422743,
-      "sha256": "0c8aa99b58cb0bdf81351ec5429c015f46b155d0825b20e95908d9106750543e",
+      "url": "/atlas/anatoscale/glb-vessels.3910e130.bin.gz",
+      "rawBytes": 2003924,
+      "gzBytes": 1465509,
+      "sha256": "3910e130b0ee0895d0a3d72e958bf8617912004379b7147deec683a81bb15b4e",
       "nodeCount": 4,
       "triCount": 161078,
       "defaultVisible": false
@@ -259,10 +259,10 @@
       "id": "brain",
       "title": "Brain",
       "subtitle": "Lobes, deep nuclei, ventricles, and brainstem",
-      "url": "/atlas/anatoscale/glb-brain.7971ff08.bin.gz",
-      "rawBytes": 3216308,
-      "gzBytes": 2452462,
-      "sha256": "7971ff08f6b2fcfd4954529673577609b731b530a207e456bc918e55d89c765a",
+      "url": "/atlas/anatoscale/glb-brain.2419d7d1.bin.gz",
+      "rawBytes": 3206884,
+      "gzBytes": 2504035,
+      "sha256": "2419d7d1eb96628816cbaa7aeadea371fd500a67e61e11e02bf6ccc39be1b369",
       "center": [
         -0.008,
         160.097,
@@ -276,14 +276,21 @@
           "key": "frontal",
           "label": "Left frontal lobe",
           "side": "L",
-          "fma": "FMA72656"
+          "fma": "FMA72656",
+          "also": [
+            "BP51",
+            "FMA72654"
+          ]
         },
         {
           "name": "frontal|R|FMA72655",
           "key": "frontal",
           "label": "Right frontal lobe",
           "side": "R",
-          "fma": "FMA72655"
+          "fma": "FMA72655",
+          "also": [
+            "FMA72653"
+          ]
         },
         {
           "name": "motor|L|FMA72662",
@@ -318,28 +325,50 @@
           "key": "parietal",
           "label": "Left parietal lobe",
           "side": "L",
-          "fma": "FMA72668"
+          "fma": "FMA72668",
+          "also": [
+            "BP49",
+            "FMA72670"
+          ]
         },
         {
           "name": "parietal|R|FMA72667",
           "key": "parietal",
           "label": "Right parietal lobe",
           "side": "R",
-          "fma": "FMA72667"
+          "fma": "FMA72667",
+          "also": [
+            "BP50",
+            "FMA72669"
+          ]
         },
         {
           "name": "temporal|L|FMA72686",
           "key": "temporal",
           "label": "Left temporal lobe",
           "side": "L",
-          "fma": "FMA72686"
+          "fma": "FMA72686",
+          "also": [
+            "FMA72688",
+            "FMA72690",
+            "FMA72706",
+            "FMA72801",
+            "FMA72805"
+          ]
         },
         {
           "name": "temporal|R|FMA72685",
           "key": "temporal",
           "label": "Right temporal lobe",
           "side": "R",
-          "fma": "FMA72685"
+          "fma": "FMA72685",
+          "also": [
+            "FMA72687",
+            "FMA72689",
+            "FMA72705",
+            "FMA72800",
+            "FMA72804"
+          ]
         },
         {
           "name": "occipital|L|FMA72976",
@@ -374,14 +403,20 @@
           "key": "insula",
           "label": "Left insula",
           "side": "L",
-          "fma": "FMA72978"
+          "fma": "FMA72978",
+          "also": [
+            "FMA72702"
+          ]
         },
         {
           "name": "insula|R|FMA72977",
           "key": "insula",
           "label": "Right insula",
           "side": "R",
-          "fma": "FMA72977"
+          "fma": "FMA72977",
+          "also": [
+            "FMA72701"
+          ]
         },
         {
           "name": "cerebellum|M|FMA67944",
@@ -395,7 +430,18 @@
           "key": "midbrain",
           "label": "Midbrain",
           "side": "M",
-          "fma": "FMA62394"
+          "fma": "FMA62394",
+          "also": [
+            "FMA61993nsn",
+            "FMA73422",
+            "FMA73423",
+            "FMA73434",
+            "FMA73435",
+            "FMA73461",
+            "FMA73462",
+            "FMA73463",
+            "FMA73464"
+          ]
         },
         {
           "name": "pons|M|FMA67943",
@@ -419,149 +465,164 @@
           "fma": "FMA78497"
         },
         {
-          "name": "basal|L|FMA72829",
+          "name": "basal|L|FMA72829|Left putamen",
           "key": "basal",
-          "label": "Left basal ganglia",
+          "label": "Left putamen",
           "side": "L",
           "fma": "FMA72829"
         },
         {
-          "name": "basal|R|FMA72828",
+          "name": "basal|R|FMA72828|Right putamen",
           "key": "basal",
-          "label": "Right basal ganglia",
+          "label": "Right putamen",
           "side": "R",
           "fma": "FMA72828"
         },
         {
-          "name": "basal|R|FMA72826",
+          "name": "basal|R|FMA72826|Right caudate nucleus",
           "key": "basal",
-          "label": "Right basal ganglia",
+          "label": "Right caudate nucleus",
           "side": "R",
           "fma": "FMA72826"
         },
         {
-          "name": "basal|L|FMA72827",
+          "name": "basal|L|FMA72827|Left caudate nucleus",
           "key": "basal",
-          "label": "Left basal ganglia",
+          "label": "Left caudate nucleus",
           "side": "L",
           "fma": "FMA72827"
         },
         {
-          "name": "basal|L|FMA72831",
+          "name": "basal|L|FMA72831|Left globus pallidus",
           "key": "basal",
-          "label": "Left basal ganglia",
+          "label": "Left globus pallidus",
           "side": "L",
           "fma": "FMA72831"
         },
         {
-          "name": "basal|R|FMA72830",
+          "name": "basal|R|FMA72830|Right globus pallidus",
           "key": "basal",
-          "label": "Right basal ganglia",
+          "label": "Right globus pallidus",
           "side": "R",
           "fma": "FMA72830"
         },
         {
-          "name": "thalamus|L|FMA258716",
+          "name": "thalamus|L|FMA258716|Left thalamus",
           "key": "thalamus",
           "label": "Left thalamus",
           "side": "L",
-          "fma": "FMA258716"
+          "fma": "FMA258716",
+          "also": [
+            "FMA62032",
+            "FMA73304",
+            "FMA73310"
+          ]
         },
         {
-          "name": "thalamus|R|FMA258714",
+          "name": "thalamus|R|FMA258714|Right thalamus",
           "key": "thalamus",
           "label": "Right thalamus",
           "side": "R",
-          "fma": "FMA258714"
+          "fma": "FMA258714",
+          "also": [
+            "FMA73303",
+            "FMA73309"
+          ]
         },
         {
-          "name": "hippocampus|L|FMA72714",
+          "name": "hippocampus|L|FMA72714|Left hippocampus",
           "key": "hippocampus",
           "label": "Left hippocampus",
           "side": "L",
           "fma": "FMA72714"
         },
         {
-          "name": "hippocampus|R|FMA72713",
+          "name": "hippocampus|R|FMA72713|Right hippocampus",
           "key": "hippocampus",
           "label": "Right hippocampus",
           "side": "R",
           "fma": "FMA72713"
         },
         {
-          "name": "amygdala|L|FMA72833",
+          "name": "amygdala|L|FMA72833|Left amygdaloid body",
           "key": "amygdala",
-          "label": "Left amygdala",
+          "label": "Left amygdaloid body",
           "side": "L",
           "fma": "FMA72833"
         },
         {
-          "name": "amygdala|R|FMA72832",
+          "name": "amygdala|R|FMA72832|Right amygdaloid body",
           "key": "amygdala",
-          "label": "Right amygdala",
+          "label": "Right amygdaloid body",
           "side": "R",
           "fma": "FMA72832"
         },
         {
-          "name": "choroid|R|FMA274027",
+          "name": "choroid|R|FMA274027|Right choroid plexus",
           "key": "choroid",
           "label": "Right choroid plexus",
           "side": "R",
           "fma": "FMA274027"
         },
         {
-          "name": "choroid|L|FMA274029",
+          "name": "choroid|L|FMA274029|Left choroid plexus",
           "key": "choroid",
           "label": "Left choroid plexus",
           "side": "L",
           "fma": "FMA274029"
         },
         {
-          "name": "fornix|R|FMA72924",
+          "name": "fornix|R|FMA72924|Right fornix",
           "key": "fornix",
           "label": "Right fornix",
           "side": "R",
-          "fma": "FMA72924"
+          "fma": "FMA72924",
+          "also": [
+            "FMA61970"
+          ]
         },
         {
-          "name": "fornix|L|FMA72925",
+          "name": "fornix|L|FMA72925|Left fornix",
           "key": "fornix",
           "label": "Left fornix",
           "side": "L",
           "fma": "FMA72925"
         },
         {
-          "name": "ventricles|L|FMA78450",
+          "name": "ventricles|L|FMA78450|Left lateral ventricle",
           "key": "ventricles",
-          "label": "Left ventricular system",
+          "label": "Left lateral ventricle",
           "side": "L",
           "fma": "FMA78450"
         },
         {
-          "name": "ventricles|R|FMA78449",
+          "name": "ventricles|R|FMA78449|Right lateral ventricle",
           "key": "ventricles",
-          "label": "Right ventricular system",
+          "label": "Right lateral ventricle",
           "side": "R",
           "fma": "FMA78449"
         },
         {
-          "name": "ventricles|M|FMA78454",
+          "name": "ventricles|M|FMA78454|Third ventricle",
           "key": "ventricles",
-          "label": "Ventricular system",
+          "label": "Third ventricle",
           "side": "M",
-          "fma": "FMA78454"
+          "fma": "FMA78454",
+          "also": [
+            "FMA61844"
+          ]
         },
         {
-          "name": "ventricles|M|FMA78467",
+          "name": "ventricles|M|FMA78467|Aqueduct of midbrain",
           "key": "ventricles",
-          "label": "Ventricular system",
+          "label": "Aqueduct of midbrain",
           "side": "M",
           "fma": "FMA78467"
         },
         {
-          "name": "ventricles|M|FMA78469",
+          "name": "ventricles|M|FMA78469|Fourth ventricle",
           "key": "ventricles",
-          "label": "Ventricular system",
+          "label": "Fourth ventricle",
           "side": "M",
           "fma": "FMA78469"
         },
@@ -570,21 +631,35 @@
           "key": "callosum",
           "label": "Corpus callosum",
           "side": "M",
-          "fma": "FMA86464"
+          "fma": "FMA86464",
+          "also": [
+            "FMA61961",
+            "FMA62072"
+          ]
         },
         {
           "name": "hypothalamus|M|FMA62008nsn",
           "key": "hypothalamus",
           "label": "Hypothalamus",
           "side": "M",
-          "fma": "FMA62008nsn"
+          "fma": "FMA62008nsn",
+          "also": [
+            "FMA62327",
+            "FMA74877"
+          ]
         },
         {
           "name": "vision|M|FMA62045",
           "key": "vision",
           "label": "Visual pathway",
           "side": "M",
-          "fma": "FMA62045"
+          "fma": "FMA62045",
+          "also": [
+            "FMA50875",
+            "FMA50878",
+            "FMA62382",
+            "FMA67936"
+          ]
         },
         {
           "name": "pituitary|M|FMA13889",
@@ -617,14 +692,14 @@
         {
           "name": "eyes|L|FMA12513-L",
           "key": "eyes",
-          "label": "Left eyes",
+          "label": "Left eye",
           "side": "L",
           "fma": "FMA12513-L"
         },
         {
           "name": "eyes|R|FMA12513-R",
           "key": "eyes",
-          "label": "Right eyes",
+          "label": "Right eye",
           "side": "R",
           "fma": "FMA12513-R"
         }
@@ -671,17 +746,17 @@
       "id": "heart",
       "title": "Heart",
       "subtitle": "Chambers, valves, great vessels, and coronary tree",
-      "url": "/atlas/anatoscale/glb-heart.380ac594.bin.gz",
-      "rawBytes": 1459904,
-      "gzBytes": 1153211,
-      "sha256": "380ac594deb6372ed729dfbd6c4ca271d50aa47b2411c8326d375e6e154fdec9",
+      "url": "/atlas/anatoscale/glb-heart.9f5fcf97.bin.gz",
+      "rawBytes": 1490628,
+      "gzBytes": 1207682,
+      "sha256": "9f5fcf978137414ee36a495298170b24608ec585bdb0e420df7780257a0d3e56",
       "center": [
-        2.256,
-        129.666,
+        2.277,
+        132.787,
         1.625
       ],
-      "nodeCount": 35,
-      "triCount": 117661,
+      "nodeCount": 38,
+      "triCount": 119785,
       "parts": [
         {
           "name": "rv|R|FMA7274-rv",
@@ -712,81 +787,105 @@
           "fma": "FMA7274-la"
         },
         {
-          "name": "aorta|M|FMA3736",
+          "name": "aorta|M|FMA3736|Ascending aorta",
           "key": "aorta",
-          "label": "Aorta",
+          "label": "Ascending aorta",
           "side": "M",
           "fma": "FMA3736"
         },
         {
-          "name": "aorta|M|FMA3768",
+          "name": "aorta|M|FMA3768|Arch of aorta",
           "key": "aorta",
-          "label": "Aorta",
+          "label": "Arch of aorta",
           "side": "M",
           "fma": "FMA3768"
         },
         {
-          "name": "aorta|M|FMA3784",
+          "name": "aorta|M|FMA3784|Descending thoracic aorta",
           "key": "aorta",
-          "label": "Aorta",
+          "label": "Descending thoracic aorta",
           "side": "M",
           "fma": "FMA3784"
         },
         {
-          "name": "aorta|M|FMA3932",
+          "name": "aorta|M|FMA3932|Brachiocephalic trunk",
           "key": "aorta",
-          "label": "Aorta",
+          "label": "Brachiocephalic trunk",
           "side": "M",
           "fma": "FMA3932"
         },
         {
-          "name": "aorta|M|FMA4058",
+          "name": "aorta|M|FMA4058|Left common carotid artery",
           "key": "aorta",
-          "label": "Aorta",
+          "label": "Left common carotid artery",
           "side": "M",
           "fma": "FMA4058"
         },
         {
-          "name": "aorta|M|FMA4694",
+          "name": "aorta|M|FMA4694|Left subclavian artery",
           "key": "aorta",
-          "label": "Aorta",
+          "label": "Left subclavian artery",
           "side": "M",
           "fma": "FMA4694"
         },
         {
-          "name": "pulmonaryArtery|M|FMA66326",
+          "name": "pulmonaryArtery|M|FMA66326|Pulmonary trunk",
           "key": "pulmonaryArtery",
-          "label": "Pulmonary artery",
+          "label": "Pulmonary trunk",
           "side": "M",
           "fma": "FMA66326"
         },
         {
-          "name": "pulmonaryArtery|M|",
+          "name": "pulmonaryArtery|M||Right pulmonary artery",
           "key": "pulmonaryArtery",
-          "label": "Pulmonary artery",
+          "label": "Right pulmonary artery",
           "side": "M",
           "fma": ""
         },
         {
-          "name": "pulmonaryArtery|M|",
+          "name": "pulmonaryArtery|M||Left pulmonary artery",
           "key": "pulmonaryArtery",
-          "label": "Pulmonary artery",
+          "label": "Left pulmonary artery",
           "side": "M",
           "fma": ""
         },
         {
-          "name": "pulmonaryArtery|M|",
+          "name": "pulmonaryArtery|M||Bifurcation of pulmonary trunk",
           "key": "pulmonaryArtery",
-          "label": "Pulmonary artery",
+          "label": "Bifurcation of pulmonary trunk",
           "side": "M",
           "fma": ""
         },
         {
-          "name": "pulmonaryVeins|M|FMA66643",
+          "name": "pulmonaryVeins|L||Left superior pulmonary vein",
           "key": "pulmonaryVeins",
-          "label": "Pulmonary veins",
-          "side": "M",
-          "fma": "FMA66643"
+          "label": "Left superior pulmonary vein",
+          "side": "L",
+          "fma": "",
+          "also": [
+            "FMA66643"
+          ]
+        },
+        {
+          "name": "pulmonaryVeins|L||Left inferior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Left inferior pulmonary vein",
+          "side": "L",
+          "fma": ""
+        },
+        {
+          "name": "pulmonaryVeins|R||Right superior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Right superior pulmonary vein",
+          "side": "R",
+          "fma": ""
+        },
+        {
+          "name": "pulmonaryVeins|R||Right inferior pulmonary vein",
+          "key": "pulmonaryVeins",
+          "label": "Right inferior pulmonary vein",
+          "side": "R",
+          "fma": ""
         },
         {
           "name": "svc|M|FMA4720",
@@ -803,72 +902,85 @@
           "fma": "FMA10951"
         },
         {
-          "name": "coronaryArteries|M|FMA3802",
+          "name": "coronaryArteries|M|FMA3802|Right coronary artery",
           "key": "coronaryArteries",
-          "label": "Coronary arteries",
+          "label": "Right coronary artery",
           "side": "M",
-          "fma": "FMA3802"
+          "fma": "FMA3802",
+          "also": [
+            "FMA3818",
+            "FMA3840nsn",
+            "FMA3862nsn",
+            "FMA4685",
+            "FMA71669",
+            "FMA71670",
+            "FMA76994"
+          ]
         },
         {
-          "name": "coronaryArteries|M|",
+          "name": "coronaryArteries|M||Posterolateral branch of right coronary artery",
           "key": "coronaryArteries",
-          "label": "Coronary arteries",
+          "label": "Posterolateral branch of right coronary artery",
           "side": "M",
           "fma": ""
         },
         {
-          "name": "coronaryArteries|M|FMA50040",
+          "name": "coronaryArteries|M|FMA50040|Left coronary artery",
           "key": "coronaryArteries",
-          "label": "Coronary arteries",
+          "label": "Left coronary artery",
           "side": "M",
           "fma": "FMA50040"
         },
         {
-          "name": "coronaryArteries|M|FMA3862",
+          "name": "coronaryArteries|M|FMA3862|Left anterior descending artery",
           "key": "coronaryArteries",
-          "label": "Coronary arteries",
+          "label": "Left anterior descending artery",
           "side": "M",
           "fma": "FMA3862"
         },
         {
-          "name": "coronaryArteries|M|FMA3895",
+          "name": "coronaryArteries|M|FMA3895|Left circumflex artery",
           "key": "coronaryArteries",
-          "label": "Coronary arteries",
+          "label": "Left circumflex artery",
           "side": "M",
           "fma": "FMA3895"
         },
         {
-          "name": "coronaryArteries|M|",
+          "name": "coronaryArteries|M||Septal perforators",
           "key": "coronaryArteries",
-          "label": "Coronary arteries",
+          "label": "Septal perforators",
           "side": "M",
           "fma": ""
         },
         {
-          "name": "cardiacVeins|M|FMA4706",
+          "name": "cardiacVeins|M|FMA4706|Coronary sinus",
           "key": "cardiacVeins",
-          "label": "Cardiac veins",
+          "label": "Coronary sinus",
           "side": "M",
-          "fma": "FMA4706"
+          "fma": "FMA4706",
+          "also": [
+            "FMA71567",
+            "FMA76751"
+          ]
         },
         {
-          "name": "cardiacVeins|M|FMA4707",
+          "name": "cardiacVeins|M|FMA4707|Great cardiac vein",
           "key": "cardiacVeins",
-          "label": "Cardiac veins",
+          "label": "Great cardiac vein",
           "side": "M",
           "fma": "FMA4707"
         },
         {
-          "name": "cardiacVeins|M|FMA4713",
+          "name": "cardiacVeins|M|FMA4713|Middle cardiac vein",
           "key": "cardiacVeins",
-          "label": "Cardiac veins",
+          "label": "Middle cardiac vein",
           "side": "M",
           "fma": "FMA4713"
         },
         {
-          "name": "cardiacVeins|M|",
+          "name": "cardiacVeins|M||Inferior vein of left ventricle",
           "key": "cardiacVeins",
-          "label": "Cardiac veins",
+          "label": "Inferior vein of left ventricle",
           "side": "M",
           "fma": ""
         },
@@ -901,32 +1013,36 @@
           "fma": "FMA7236"
         },
         {
-          "name": "papillary|R|FMA7260",
+          "name": "papillary|R|FMA7260|Anterior papillary muscle of right ventricle",
           "key": "papillary",
-          "label": "Right papillary muscles",
+          "label": "Anterior papillary muscle of right ventricle",
           "side": "R",
           "fma": "FMA7260"
         },
         {
-          "name": "papillary|R|FMA7261",
+          "name": "papillary|R|FMA7261|Inferior papillary muscle of right ventricle",
           "key": "papillary",
-          "label": "Right papillary muscles",
+          "label": "Inferior papillary muscle of right ventricle",
           "side": "R",
           "fma": "FMA7261"
         },
         {
-          "name": "papillary|R|FMA7262",
+          "name": "papillary|R|FMA7262|Septal papillary muscle of right ventricle",
           "key": "papillary",
-          "label": "Right papillary muscles",
+          "label": "Septal papillary muscle of right ventricle",
           "side": "R",
           "fma": "FMA7262"
         },
         {
-          "name": "papillary|L|",
+          "name": "papillary|L||Inferior papillary muscle of left ventricle",
           "key": "papillary",
-          "label": "Left papillary muscles",
+          "label": "Inferior papillary muscle of left ventricle",
           "side": "L",
-          "fma": ""
+          "fma": "",
+          "also": [
+            "FMA7266",
+            "FMA9352nsn"
+          ]
         }
       ],
       "molecules": [
@@ -967,17 +1083,17 @@
       "id": "lungs",
       "title": "Lungs",
       "subtitle": "Lobes, airways, diaphragm, and thoracic cage",
-      "url": "/atlas/anatoscale/glb-lungs.3f66001a.bin.gz",
-      "rawBytes": 2144252,
-      "gzBytes": 1603938,
-      "sha256": "3f66001a7ea1dc490c1515c8c2c85f56dd651deb48a419e62dec15cd391e0a88",
+      "url": "/atlas/anatoscale/glb-lungs.0a9f0d88.bin.gz",
+      "rawBytes": 2373660,
+      "gzBytes": 1797716,
+      "sha256": "0a9f0d889d069be834224e1ff25d2b4fd5d334138ec05681c1816caee9383150",
       "center": [
         0,
         127.058,
         0.773
       ],
-      "nodeCount": 42,
-      "triCount": 174399,
+      "nodeCount": 49,
+      "triCount": 188074,
       "parts": [
         {
           "name": "rul|R|FMA7333",
@@ -1022,16 +1138,16 @@
           "fma": "FMA7394"
         },
         {
-          "name": "bronchi|R|FMA7409-R",
+          "name": "bronchi|R|FMA7409-R|Right bronchial tree",
           "key": "bronchi",
-          "label": "Right main bronchi",
+          "label": "Right bronchial tree",
           "side": "R",
           "fma": "FMA7409-R"
         },
         {
-          "name": "bronchi|L|FMA7409-L",
+          "name": "bronchi|L|FMA7409-L|Left bronchial tree",
           "key": "bronchi",
-          "label": "Left main bronchi",
+          "label": "Left bronchial tree",
           "side": "L",
           "fma": "FMA7409-L"
         },
@@ -1071,191 +1187,258 @@
           "fma": "FMA66643"
         },
         {
-          "name": "ribs|L|FMA8148",
-          "key": "ribs",
-          "label": "Left ribs",
-          "side": "L",
-          "fma": "FMA8148"
+          "name": "aorta|M|FMA3734|Aorta",
+          "key": "aorta",
+          "label": "Aorta",
+          "side": "M",
+          "fma": "FMA3734"
         },
         {
-          "name": "ribs|L|FMA7987",
+          "name": "aorta|M|FMA3734|Aorta",
+          "key": "aorta",
+          "label": "Aorta",
+          "side": "M",
+          "fma": "FMA3734"
+        },
+        {
+          "name": "aorta|M|FMA3734|Aorta",
+          "key": "aorta",
+          "label": "Aorta",
+          "side": "M",
+          "fma": "FMA3734"
+        },
+        {
+          "name": "aorta|M|FMA3932|Brachiocephalic trunk",
+          "key": "aorta",
+          "label": "Brachiocephalic trunk",
+          "side": "M",
+          "fma": "FMA3932"
+        },
+        {
+          "name": "aorta|M|FMA4058|Left common carotid artery",
+          "key": "aorta",
+          "label": "Left common carotid artery",
+          "side": "M",
+          "fma": "FMA4058"
+        },
+        {
+          "name": "aorta|M|FMA4694|Left subclavian artery",
+          "key": "aorta",
+          "label": "Left subclavian artery",
+          "side": "M",
+          "fma": "FMA4694"
+        },
+        {
+          "name": "svc|M|FMA4720",
+          "key": "svc",
+          "label": "Superior vena cava",
+          "side": "M",
+          "fma": "FMA4720"
+        },
+        {
+          "name": "ribs|L|FMA8148|Left 4th rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 4th rib",
+          "side": "L",
+          "fma": "FMA8148",
+          "also": [
+            "FMA8005",
+            "FMA8031",
+            "FMA8058",
+            "FMA8112",
+            "FMA8167",
+            "FMA8221",
+            "FMA8275"
+          ]
+        },
+        {
+          "name": "ribs|L|FMA7987|Left 1st rib",
+          "key": "ribs",
+          "label": "Left 1st rib",
           "side": "L",
           "fma": "FMA7987"
         },
         {
-          "name": "ribs|L|FMA8093",
+          "name": "ribs|L|FMA8093|Left 5th rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 5th rib",
           "side": "L",
           "fma": "FMA8093"
         },
         {
-          "name": "ribs|R|FMA8066",
+          "name": "ribs|R|FMA8066|Right 5th rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 5th rib",
           "side": "R",
-          "fma": "FMA8066"
+          "fma": "FMA8066",
+          "also": [
+            "FMA7875",
+            "FMA7886",
+            "FMA7913",
+            "FMA7976",
+            "FMA8070",
+            "FMA8194",
+            "FMA8248"
+          ]
         },
         {
-          "name": "ribs|R|FMA7857",
+          "name": "ribs|R|FMA7857|Right 1st rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 1st rib",
           "side": "R",
           "fma": "FMA7857"
         },
         {
-          "name": "ribs|L|FMA8039",
+          "name": "ribs|L|FMA8039|Left 3rd rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 3rd rib",
           "side": "L",
           "fma": "FMA8039"
         },
         {
-          "name": "ribs|R|FMA7909",
+          "name": "ribs|R|FMA7909|Right 3rd rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 3rd rib",
           "side": "R",
           "fma": "FMA7909"
         },
         {
-          "name": "ribs|R|FMA8229",
+          "name": "ribs|R|FMA8229|Right 7th rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 7th rib",
           "side": "R",
           "fma": "FMA8229"
         },
         {
-          "name": "ribs|R|FMA7957",
+          "name": "ribs|R|FMA7957|Right 4th rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 4th rib",
           "side": "R",
           "fma": "FMA7957"
         },
         {
-          "name": "ribs|L|FMA8256",
+          "name": "ribs|L|FMA8256|Left 7th rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 7th rib",
           "side": "L",
           "fma": "FMA8256"
         },
         {
-          "name": "ribs|L|FMA8012",
+          "name": "ribs|L|FMA8012|Left 2nd rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 2nd rib",
           "side": "L",
           "fma": "FMA8012"
         },
         {
-          "name": "ribs|L|FMA8202",
+          "name": "ribs|L|FMA8202|Left 6th rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 6th rib",
           "side": "L",
           "fma": "FMA8202"
         },
         {
-          "name": "ribs|R|FMA7882",
+          "name": "ribs|R|FMA7882|Right 2nd rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 2nd rib",
           "side": "R",
           "fma": "FMA7882"
         },
         {
-          "name": "ribs|R|FMA8175",
+          "name": "ribs|R|FMA8175|Right 6th rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 6th rib",
           "side": "R",
           "fma": "FMA8175"
         },
         {
-          "name": "ribs|L|FMA8310",
+          "name": "ribs|L|FMA8310|Left 8th rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 8th rib",
           "side": "L",
           "fma": "FMA8310"
         },
         {
-          "name": "ribs|R|FMA8445",
+          "name": "ribs|R|FMA8445|Right 10th rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 10th rib",
           "side": "R",
           "fma": "FMA8445"
         },
         {
-          "name": "ribs|L|FMA8391",
+          "name": "ribs|L|FMA8391|Left 9th rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 9th rib",
           "side": "L",
           "fma": "FMA8391"
         },
         {
-          "name": "ribs|R|FMA8364",
+          "name": "ribs|R|FMA8364|Right 9th rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 9th rib",
           "side": "R",
           "fma": "FMA8364"
         },
         {
-          "name": "ribs|R|FMA8283",
+          "name": "ribs|R|FMA8283|Right 8th rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 8th rib",
           "side": "R",
           "fma": "FMA8283"
         },
         {
-          "name": "ribs|L|FMA8534",
+          "name": "ribs|L|FMA8534|Left 12th rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 12th rib",
           "side": "L",
           "fma": "FMA8534"
         },
         {
-          "name": "ribs|R|FMA8533",
+          "name": "ribs|R|FMA8533|Right 12th rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 12th rib",
           "side": "R",
           "fma": "FMA8533"
         },
         {
-          "name": "ribs|L|FMA8532",
+          "name": "ribs|L|FMA8532|Left 11th rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 11th rib",
           "side": "L",
           "fma": "FMA8532"
         },
         {
-          "name": "ribs|R|FMA8531",
+          "name": "ribs|R|FMA8531|Right 11th rib",
           "key": "ribs",
-          "label": "Right ribs",
+          "label": "Right 11th rib",
           "side": "R",
           "fma": "FMA8531"
         },
         {
-          "name": "ribs|L|FMA8472",
+          "name": "ribs|L|FMA8472|Left 10th rib",
           "key": "ribs",
-          "label": "Left ribs",
+          "label": "Left 10th rib",
           "side": "L",
           "fma": "FMA8472"
         },
         {
-          "name": "sternum|M|FMA7486",
+          "name": "sternum|M|FMA7486|Manubrium of sternum",
           "key": "sternum",
-          "label": "Sternum",
+          "label": "Manubrium of sternum",
           "side": "M",
           "fma": "FMA7486"
         },
         {
-          "name": "sternum|M|FMA7487",
+          "name": "sternum|M|FMA7487|Body of sternum",
           "key": "sternum",
-          "label": "Sternum",
+          "label": "Body of sternum",
           "side": "M",
           "fma": "FMA7487"
         },
         {
-          "name": "sternum|M|FMA7488",
+          "name": "sternum|M|FMA7488|Xiphoid process",
           "key": "sternum",
-          "label": "Sternum",
+          "label": "Xiphoid process",
           "side": "M",
           "fma": "FMA7488"
         },
@@ -1309,36 +1492,36 @@
       "id": "liver",
       "title": "Liver",
       "subtitle": "Hepatic lobes, biliary tree, and portal inflow",
-      "url": "/atlas/anatoscale/glb-liver.6ceb3dd1.bin.gz",
-      "rawBytes": 784848,
-      "gzBytes": 591227,
-      "sha256": "6ceb3dd105f93a4c22d4d32da47014ce2b241f712e0aef4f478f86b7270b2b46",
+      "url": "/atlas/anatoscale/glb-liver.ebcaba54.bin.gz",
+      "rawBytes": 780368,
+      "gzBytes": 595228,
+      "sha256": "ebcaba5477d81b8400489a77984a5bcf28b7bb259a0793b61b31ab999e360616",
       "center": [
         -0.044,
-        113.165,
+        114.697,
         2.29
       ],
       "nodeCount": 12,
-      "triCount": 64125,
+      "triCount": 63758,
       "parts": [
         {
           "name": "rightLobe|M|FMA7197-rightLobe",
           "key": "rightLobe",
-          "label": "Right lobe of liver",
+          "label": "Right liver, segments V to VIII",
           "side": "M",
           "fma": "FMA7197-rightLobe"
         },
         {
           "name": "leftLobe|M|FMA7197-leftLobe",
           "key": "leftLobe",
-          "label": "Left lobe of liver",
+          "label": "Left liver, segments II to IV",
           "side": "M",
           "fma": "FMA7197-leftLobe"
         },
         {
           "name": "caudateLobe|M|",
           "key": "caudateLobe",
-          "label": "Caudate lobe of liver",
+          "label": "Caudate lobe, segment I",
           "side": "M",
           "fma": ""
         },
@@ -1389,7 +1572,10 @@
           "key": "gutVeins",
           "label": "Portal venous system",
           "side": "M",
-          "fma": "FMA14331"
+          "fma": "FMA14331",
+          "also": [
+            "FMA14332"
+          ]
         },
         {
           "name": "hepaticArtery|M|FMA14771",
@@ -1443,10 +1629,10 @@
       "id": "gut",
       "title": "GI Tract",
       "subtitle": "Esophagus, stomach, bowel segments, and accessory organs",
-      "url": "/atlas/anatoscale/glb-gut.3ce9bfe0.bin.gz",
+      "url": "/atlas/anatoscale/glb-gut.72a5462b.bin.gz",
       "rawBytes": 1532864,
-      "gzBytes": 1196170,
-      "sha256": "3ce9bfe0d65d8ab37f6c456628926e770456699e8608fc38b26ce136af3a7a63",
+      "gzBytes": 1226552,
+      "sha256": "72a5462b0931d00a8f3db6935676df47bb8dc4eed9bebf04091975c191503a94",
       "center": [
         -0.021,
         113.481,
@@ -1551,7 +1737,10 @@
           "key": "veins",
           "label": "Portal and mesenteric veins",
           "side": "M",
-          "fma": "FMA14331"
+          "fma": "FMA14331",
+          "also": [
+            "FMA14332"
+          ]
         },
         {
           "name": "arteries|M|",
@@ -1597,17 +1786,17 @@
       "id": "organ",
       "title": "Viscera Block",
       "subtitle": "Centered upper abdominal organs and major vessels",
-      "url": "/atlas/anatoscale/glb-organ.bafa1687.bin.gz",
-      "rawBytes": 888756,
-      "gzBytes": 675891,
-      "sha256": "bafa1687ecabc4f4933e9c0a5be9c7d9cf8e7d275b94bea713e13b10e6cf7525",
+      "url": "/atlas/anatoscale/glb-organ.6817b65d.bin.gz",
+      "rawBytes": 854004,
+      "gzBytes": 655819,
+      "sha256": "6817b65d9d2a90a167aaaabe9d2ba1cae18d06a48c27dd1260bb9747e547f970",
       "center": [
         -0.63,
         105.97,
         13.3
       ],
       "nodeCount": 13,
-      "triCount": 73011,
+      "triCount": 70115,
       "parts": [
         {
           "name": "liver",

@@ -14,23 +14,23 @@ Asset inventory, SHA-256 digests, and verbatim credits for the AnatoScale multi-
 - Output directory: `atlas/anatoscale/`
 - Total packs: 26 (4 whole body GLBs, 6 regional organ GLBs, 16 molecular JSON files)
 - Named muscles: 201
-- Total raw bytes: 31,535,750 (30.07 MiB)
-- Total gzip bytes: 20,268,078 (19.33 MiB)
+- Total raw bytes: 31,747,230 (30.28 MiB)
+- Total gzip bytes: 20,740,860 (19.78 MiB)
 
 ## Asset Table
 
 | Group | ID | Packed file | Raw bytes | Gz bytes | SHA-256 (gz) | Geometry | Credit / Source |
 |---|---|---|---:|---:|---|---|---|
-| Whole body GLB | `body` | `glb-body.e7dafc36.bin.gz` | 6436020 | 4221058 | `e7dafc36ec897d266b95049e696f9109675afa50c91201027dd554cad72dd108` | 26 parts, 468702 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
-| Whole body GLB | `body_extra` | `glb-body_extra.99956e9b.bin.gz` | 946976 | 680452 | `99956e9b7d9ac4146332c423085acee8c36f7754f1c6b1fbb969213c032587b7` | 7 parts, 78349 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
-| Whole body GLB | `vessels` | `glb-vessels.0c8aa99b.bin.gz` | 2003920 | 1422743 | `0c8aa99b58cb0bdf81351ec5429c015f46b155d0825b20e95908d9106750543e` | 4 parts, 161078 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
+| Whole body GLB | `body` | `glb-body.e0c11160.bin.gz` | 6436020 | 4313875 | `e0c11160fada4430d110f839749210d5a1ebf483dc13573f325638fb18700d27` | 26 parts, 468702 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
+| Whole body GLB | `body_extra` | `glb-body_extra.34b14ddc.bin.gz` | 946976 | 703518 | `34b14ddc822fab406acc6709539f373609a4b755feaf4272c3be37b75f7b6f9d` | 7 parts, 78349 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
+| Whole body GLB | `vessels` | `glb-vessels.3910e130.bin.gz` | 2003924 | 1465509 | `3910e130b0ee0895d0a3d72e958bf8617912004379b7147deec683a81bb15b4e` | 4 parts, 161078 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
 | Whole body GLB | `muscles` | `glb-muscles.860bcf20.bin.gz` | 5136020 | 2708428 | `860bcf2095094ce413994a5050baa04886c11a9694f4121bda0d765eaa737d53` | 1 parts, 232416 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
-| Organ GLB | `brain` | `glb-brain.7971ff08.bin.gz` | 3216308 | 2452462 | `7971ff08f6b2fcfd4954529673577609b731b530a207e456bc918e55d89c765a` | 51 parts, 261493 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
-| Organ GLB | `heart` | `glb-heart.380ac594.bin.gz` | 1459904 | 1153211 | `380ac594deb6372ed729dfbd6c4ca271d50aa47b2411c8326d375e6e154fdec9` | 35 parts, 117661 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
-| Organ GLB | `lungs` | `glb-lungs.3f66001a.bin.gz` | 2144252 | 1603938 | `3f66001a7ea1dc490c1515c8c2c85f56dd651deb48a419e62dec15cd391e0a88` | 42 parts, 174399 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
-| Organ GLB | `liver` | `glb-liver.6ceb3dd1.bin.gz` | 784848 | 591227 | `6ceb3dd105f93a4c22d4d32da47014ce2b241f712e0aef4f478f86b7270b2b46` | 12 parts, 64125 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
-| Organ GLB | `gut` | `glb-gut.3ce9bfe0.bin.gz` | 1532864 | 1196170 | `3ce9bfe0d65d8ab37f6c456628926e770456699e8608fc38b26ce136af3a7a63` | 15 parts, 126300 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
-| Organ GLB | `organ` | `glb-organ.bafa1687.bin.gz` | 888756 | 675891 | `bafa1687ecabc4f4933e9c0a5be9c7d9cf8e7d275b94bea713e13b10e6cf7525` | 13 parts, 73011 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
+| Organ GLB | `brain` | `glb-brain.2419d7d1.bin.gz` | 3206884 | 2504035 | `2419d7d1eb96628816cbaa7aeadea371fd500a67e61e11e02bf6ccc39be1b369` | 51 parts, 261493 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
+| Organ GLB | `heart` | `glb-heart.9f5fcf97.bin.gz` | 1490628 | 1207682 | `9f5fcf978137414ee36a495298170b24608ec585bdb0e420df7780257a0d3e56` | 38 parts, 119785 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
+| Organ GLB | `lungs` | `glb-lungs.0a9f0d88.bin.gz` | 2373660 | 1797716 | `0a9f0d889d069be834224e1ff25d2b4fd5d334138ec05681c1816caee9383150` | 49 parts, 188074 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
+| Organ GLB | `liver` | `glb-liver.ebcaba54.bin.gz` | 780368 | 595228 | `ebcaba5477d81b8400489a77984a5bcf28b7bb259a0793b61b31ab999e360616` | 12 parts, 63758 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
+| Organ GLB | `gut` | `glb-gut.72a5462b.bin.gz` | 1532864 | 1226552 | `72a5462b0931d00a8f3db6935676df47bb8dc4eed9bebf04091975c191503a94` | 15 parts, 126300 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
+| Organ GLB | `organ` | `glb-organ.6817b65d.bin.gz` | 854004 | 655819 | `6817b65d9d2a90a167aaaabe9d2ba1cae18d06a48c27dd1260bb9747e547f970` | 13 parts, 70115 triangles | Adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0 |
 | Molecule JSON | `albuterol` | `mol-albuterol.b515aec9.bin.gz` | 344022 | 168890 | `b515aec96b5589d5ecb3b8dfe30f1fdbdd9364d7caa63fb87d094edeb259313a` | 6,852 tris (cut/primary) | PDB 7DHI (human beta-2 adrenergic receptor with salbutamol and the Gs protein). Nanobody left out. |
 | Molecule JSON | `amlodipine` | `mol-amlodipine.f0ad2967.bin.gz` | 459405 | 228694 | `f0ad296747164b31e8609890d7fb7f4ab69ddbf31465cdf755f434b294289f2f` | 14,080 tris (cut/primary) | PDB 7JPX: rabbit Cav1.1 alpha-1S with amlodipine (6UB), cryo-EM 2.9 A. Chain A only. |
 | Molecule JSON | `apixaban` | `mol-apixaban.917c3091.bin.gz` | 165580 | 82212 | `917c3091eecdd7c4968655fbf81885e887cc46a44a9981bb81d95f631e05419d` | 5,932 tris (cut/primary) | PDB 2P16 (human factor Xa with apixaban). Heavy chain A and light chain L. |

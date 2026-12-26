@@ -6,7 +6,8 @@ Writes <out>/<organ>.glb and <organ>.json (parts). Node names stay key|side|fma,
 Corner colour: r light that reaches it, g how near a vessel or groove with fat it is, b edge or hollow, a 1."""
 import sys, json, re, struct
 import numpy as np, trimesh, fast_simplification
-from scipy.sparse import coo_matrix
+from scipy.sparse import coo_matrix, csr_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from trimesh.ray.ray_pyembree import RayMeshIntersector
 W, OUT, WHICH = sys.argv[1], sys.argv[2], sys.argv[3:]; SRC = {}; OLDDIR = __import__('os').environ.get('OLD', 'atlas/anatoscale')      # OLD: the packs being replaced
@@ -51,7 +52,7 @@ class Organ:
         if wall: V, F = rim(V, F, wall, deep)
         if len(F) > tris * 1.05: V, F = fast_simplification.simplify(V.astype('f4'), F.astype('i4'), target_reduction=1 - tris / len(F), agg=3); V = V.astype(float)
         s.P.append(dict(name=name, V=V, F=F, cover=cover)); return s.P[-1]
-    def bake(s, near=None, far=2.0, reach=0.7, rays=64, shell=None, inner=None, skin=None):
+    def bake(s, near=None, far=2.0, reach=0.7, fat=None, alone=None, rays=64, shell=None, inner=None, skin=None):
         """shell: parts that throw no shade on the others (they are often shown as glass). inner: parts inside a hollow, shaded only by each other."""
         def caster(ok):
             P, F, o = [], [], 0
@@ -60,11 +61,16 @@ class Organ:
             return RayMeshIntersector(trimesh.Trimesh(np.vstack(P), np.vstack(F), process=False)) if P else None
         isS = lambda n: bool(shell and re.match(shell, n)); isI = lambda n: bool(inner and re.match(inner, n)); RO, RI, RS = caster(lambda n: not isS(n)), caster(isI), caster(isS); g = (1 + 5 ** 0.5) / 2; i = np.arange(rays) + 0.5; ct = np.sqrt(1 - i / rays); st = np.sqrt(i / rays); th = 2 * np.pi * i * g; tree = cKDTree(np.vstack([q['V'] for q in s.P if near and re.match(near, q['name'])])) if near else None
         for q in s.P:
-            R = RS if isS(q['name']) else RI if isI(q['name']) else RO; V, Fq = q['V'], q['F']; N = np.array(trimesh.Trimesh(V, Fq, process=False).vertex_normals); a = np.where(np.abs(N[:, :1]) > 0.8, [[0, 1.0, 0]], [[1.0, 0, 0]]); X = np.cross(N, a); X /= np.linalg.norm(X, axis=1)[:, None] + 1e-9; Y = np.cross(N, X); s_ = np.zeros(len(V))
-            for k in range(rays):
-                D = X * np.cos(th[k]) * st[k] + Y * np.sin(th[k]) * st[k] + N * ct[k]; O = V + N * 0.02 + D * 0.01; loc, ri, _ = R.intersects_location(O, D, multiple_hits=False); h = np.zeros(len(V)); h[ri] = np.exp(-np.linalg.norm(loc - O[ri], axis=1) / far * 2.2); s_ += h
-            ao = smooth((1 - s_ / rays)[:, None], Fq, 1)[:, 0]; e, _ = edges(Fq); L = np.zeros_like(V); d = np.bincount(e.ravel(), minlength=len(V)).astype(float); np.add.at(L, e[:, 0], V[e[:, 1]] - V[e[:, 0]]); np.add.at(L, e[:, 1], V[e[:, 0]] - V[e[:, 1]]); L /= np.maximum(d, 1)[:, None]; size = np.linalg.norm(V[e[:, 0]] - V[e[:, 1]], axis=1).mean(); cv = np.clip(0.5 - (L * N).sum(1) / size * 1.2, 0, 1)
-            nr = np.exp(-(tree.query(V)[0] / reach) ** 2) if tree is not None and not re.match(near, q['name']) else np.zeros(len(V)); q['C'] = np.c_[ao, nr, cv, np.ones(len(V))]; q['N'] = N
+            R = RayMeshIntersector(trimesh.Trimesh(q['V'], q['F'], process=False)) if alone and re.match(alone, q['name']) else RS if isS(q['name']) else RI if isI(q['name']) else RO; V, Fq = q['V'], q['F']; N = np.array(trimesh.Trimesh(V, Fq, process=False).vertex_normals); a = np.where(np.abs(N[:, :1]) > 0.8, [[0, 1.0, 0]], [[1.0, 0, 0]]); X = np.cross(N, a); X /= np.linalg.norm(X, axis=1)[:, None] + 1e-9; Y = np.cross(N, X); s_ = np.zeros(len(V))
+            def shade(R):
+                s_ = np.zeros(len(V))
+                for k in range(rays):
+                    D = X * np.cos(th[k]) * st[k] + Y * np.sin(th[k]) * st[k] + N * ct[k]; O = V + N * 0.02 + D * 0.01; loc, ri, _ = R.intersects_location(O, D, multiple_hits=False); h = np.zeros(len(V)); h[ri] = np.exp(-np.linalg.norm(loc - O[ri], axis=1) / far * 2.2); s_ += h
+                return smooth((1 - s_ / rays)[:, None], Fq, 1)[:, 0]
+            ao = shade(R); own = q['name'].split('|')[0]; lone = caster(lambda n: n.split('|')[0] == own); self_ = shade(lone) if lone is not None else np.ones(len(V))                       # in its place among the others, and all alone
+            e, _ = edges(Fq); L = np.zeros_like(V); d = np.bincount(e.ravel(), minlength=len(V)).astype(float); np.add.at(L, e[:, 0], V[e[:, 1]] - V[e[:, 0]]); np.add.at(L, e[:, 1], V[e[:, 0]] - V[e[:, 1]]); L /= np.maximum(d, 1)[:, None]; size = np.linalg.norm(V[e[:, 0]] - V[e[:, 1]], axis=1).mean(); cv = np.clip(0.5 - (L * N).sum(1) / size * 1.2, 0, 1)
+            nr = np.exp(-(tree.query(V)[0] / reach) ** 2) if tree is not None and not re.match(near, q['name']) else np.zeros(len(V)); q['C'] = np.c_[ao, nr, cv, self_]; q['N'] = N
+            if fat: q['C'][:, 1] = tidy(fat(q['name'], V, N), Fq)
             if q['name'].startswith('eyes'): m = V - (V.min(0) + V.max(0)) / 2; m /= np.linalg.norm(m, axis=1)[:, None]; a_ = np.degrees(np.arccos(np.clip(m[:, 2], -1, 1))); q['C'] = np.c_[np.ones(len(V)), (a_ < 28.5) * 1.0, (a_ < 11) * 1.0, np.ones(len(V))]
     def write(s):
         J = {'asset': {'version': '2.0', 'extras': {'lit': 1}, 'generator': 'anatoscale_organs.py'}, 'scene': 0, 'scenes': [{'nodes': []}], 'nodes': [], 'meshes': [], 'accessors': [], 'bufferViews': [], 'buffers': []}; B = bytearray(); parts = []
@@ -108,7 +114,7 @@ def vessel(o, items, wall, tris, h=0.07, blend=0.40, src_='ves', least=3000, roo
     from skimage.measure import marching_cubes
     P, ends = [], []
     for i, (n, rx, cl) in enumerate(items):
-        V, F = mesh(src_, rx)
+        V, F = mesh(src_, rx) if isinstance(rx, str) else rx
         for f in trimesh.graph.connected_components(np.vstack([F[:, :2], F[:, 1:]]), min_len=4):
             a, b = sub(V, F, np.isin(F[:, 0], f)); a, b = finer(a, outward(a, b), least)
             if cl and cl[1] == 'low': c0 = a.mean(0); d = np.linalg.svd(a - c0, full_matrices=False)[2][0]; d = d if d[1] > 0 else -d; q = a[np.argsort(a[:, 1])[:30]].mean(0); a, b = plane(a, b, q + d * cl[2], -d)     # the first so many cm of a branch, cut square to it
@@ -140,17 +146,32 @@ def vessel(o, items, wall, tris, h=0.07, blend=0.40, src_='ves', least=3000, roo
     print('  ', items[0][0], 'pieces', len(P), 'open ends', len(ends), 'triangles', len(F))
     for i, (n, _, _) in enumerate(items):
         if (who == i).any(): o.add(n, *sub(V, F, who == i), 10 ** 6, relax=0, turn=False)
+def tube(a, b, r0, r1, bend=(0, 0, 0), k=24, n=20, cuff=None):
+    """An open tube from a to b, bowed a little. cuff: where along it (0 to 1) it flares into the wall it comes from."""
+    a, b, t = np.asarray(a, float), np.asarray(b, float), np.linspace(0, 1, n)[:, None]; C = a + (b - a) * t + np.asarray(bend, float) * (4 * t * (1 - t)); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; u = np.cross(T, [0, 0, 1.0] if abs(T[0, 2]) < 0.8 else [0, 1.0, 0]); u /= np.linalg.norm(u, axis=1)[:, None]; w = np.cross(T, u); h = np.arange(k) * 2 * np.pi / k
+    r = (r0 + (r1 - r0) * t + (0.20 * np.exp(-((t - cuff) / 0.14) ** 2) if cuff else 0))[:, None]; V = (C[:, None] + r * (u[:, None] * np.cos(h)[None, :, None] + w[:, None] * np.sin(h)[None, :, None])).reshape(-1, 3); i, j = np.meshgrid(np.arange(n - 1), np.arange(k), indexing='ij'); p, q = (i * k + j).ravel(), (i * k + (j + 1) % k).ravel(); return V, np.vstack([np.c_[p, q, p + k], np.c_[q, q + k, p + k]])
 def heart():
     o = Organ('heart'); v = lambda rx: mesh('ves', rx)
     for n, rx, t in (('rv|R|FMA7274-rv', 'Right_ventricle', 15000), ('lv|L|FMA7274-lv', 'Left_ventricle', 15000), ('ra|R|FMA7274-ra', 'Right_atrium', 12000), ('la|L|FMA7274-la', 'Left_atrium', 8000)): o.add(n, *v(rx), t, relax=3, turn=False)
-    vessel(o, [('aorta|M|FMA3736', 'Ascending_aorta', None), ('aorta|M|FMA3768', 'Aortic_arch', None), ('aorta|M|FMA3784', 'Thoracic_aorta', (1, 112.0, True)), ('aorta|M|FMA3932', 'Brachiocephalic_trunk', (1, 'low', 2.4)), ('aorta|M|FMA4058', 'Left_common_carotid_artery', (1, 'low', 2.2)), ('aorta|M|FMA4694', 'Left_subclavian_artery', (1, 'low', 2.0))], 0.16, 2200, root=lambda c: c[1] < 132.5 and c[2] > 0)
-    vessel(o, [('pulmonaryArtery|M|FMA66326', 'Pulmonary_trunk', None), ('pulmonaryArtery|M|', 'Right_pulmonary_artery', None), ('pulmonaryArtery|M|', 'Left_pulmonary_artery', None), ('pulmonaryArtery|M|', 'Bifurcation_of_pulmonary_trunk', None)], 0.12, 2000, root=lambda c: c[1] < 133.5 and c[2] > 3); la = cKDTree(v('Left_atrium')[0]); vessel(o, [('pulmonaryVeins|M|FMA66643', '(Left|Right)_(superior|inferior)_pulmonary_vein', None)], 0.08, 6000, h=0.045, root=lambda c: la.query(c)[0] < 0.6)
-    vessel(o, [('svc|M|FMA4720', 'Superior_vena_cava', None)], 0.10, 2600, root=lambda c: c[1] < 135); vessel(o, [('ivc|M|FMA10951', r'Inferior_vena_cava_\(thoracic_part\)', None)], 0.10, 2600, root=lambda c: c[1] > 124)
-    for n, rx in (('FMA3802', 'Right_coronary_artery'), ('', 'Right_inferolateral_branch_of_right_coronary_artery'), ('FMA50040', 'Left_coronary_artery'), ('FMA3862', 'Anterior_interventricular_artery'), ('FMA3895', 'Circumflex_artery_of_heart'), ('', 'Septal_branches_of_anterior_interventricular_artery')): o.add('coronaryArteries|M|' + n, *v(rx), 5200, relax=1)
-    for n, rx in (('FMA4706', 'Coronary_sinus'), ('FMA4707', 'Great_cardiac_vein'), ('FMA4713', 'Middle_cardiac_vein'), ('', 'Inferior_vein_of_left_ventricle.*')): o.add('cardiacVeins|M|' + n, *v(rx), 4600, relax=1)
+    vessel(o, [('aorta|M|FMA3736|Ascending aorta', 'Ascending_aorta', None), ('aorta|M|FMA3768|Arch of aorta', 'Aortic_arch', None), ('aorta|M|FMA3784|Descending thoracic aorta', 'Thoracic_aorta', (1, 128.5, True)), ('aorta|M|FMA3932|Brachiocephalic trunk', 'Brachiocephalic_trunk', (1, 'low', 2.4)), ('aorta|M|FMA4058|Left common carotid artery', 'Left_common_carotid_artery', (1, 'low', 2.2)), ('aorta|M|FMA4694|Left subclavian artery', 'Left_subclavian_artery', (1, 'low', 2.0))], 0.16, 2200, root=lambda c: c[1] < 132.5 and c[2] > 0)
+    vessel(o, [('pulmonaryArtery|M|FMA66326|Pulmonary trunk', 'Pulmonary_trunk', None), ('pulmonaryArtery|M||Right pulmonary artery', 'Right_pulmonary_artery', None), ('pulmonaryArtery|M||Left pulmonary artery', 'Left_pulmonary_artery', (1, 131.6, True)), ('pulmonaryArtery|M||Bifurcation of pulmonary trunk', 'Bifurcation_of_pulmonary_trunk', None)], 0.12, 2000, root=lambda c: c[1] < 133.5 and c[2] > 3); la = cKDTree(v('Left_atrium')[0]); vessel(o, [(f'pulmonaryVeins|{s}||{t} pulmonary vein', tube(a, b, 0.56, 0.52, m, cuff=q), None) for s, t, a, b, m, q in (                                     # the atlas has two overlapping stumps for each: one trunk instead, from its opening along its course
+        ('L', 'Left superior', (3.8, 131.6, -1.2), (6.0, 132.2, -0.9), (0, 0.10, -0.15), 0.42), ('L', 'Left inferior', (3.5, 129.5, -2.2), (5.7, 128.9, -2.4), (0, 0.05, -0.15), 0.42), ('R', 'Right superior', (-0.5, 130.8, -0.9), (-3.5, 132.0, -1.1), (0, 0.05, -0.15), 0.46), ('R', 'Right inferior', (0.7, 129.8, -1.3), (-2.9, 129.35, -3.0), (0, 0.05, -0.10), 0.54))], 0.08, 1700, h=0.05, root=lambda c: la.query(c)[0] < 0.35)
+    vessel(o, [('svc|M|FMA4720', 'Superior_vena_cava', None)], 0.10, 2600, root=lambda c: c[1] < 135); vessel(o, [('ivc|M|FMA10951', r'Inferior_vena_cava_\(thoracic_part\)', (1, 123.3, True))], 0.10, 2600, root=lambda c: c[1] > 124)
+    for n, rx in (('FMA3802', 'Right_coronary_artery'), ('', 'Right_inferolateral_branch_of_right_coronary_artery'), ('FMA50040', 'Left_coronary_artery'), ('FMA3862', 'Anterior_interventricular_artery'), ('FMA3895', 'Circumflex_artery_of_heart'), ('', 'Septal_branches_of_anterior_interventricular_artery')): o.add('coronaryArteries|M|' + n + '|' + title(rx).replace('Anterior interventricular artery', 'Left anterior descending artery').replace('Circumflex artery of heart', 'Left circumflex artery').replace('Right inferolateral branch of right coronary artery', 'Posterolateral branch of right coronary artery').replace('Septal branches of anterior interventricular artery', 'Septal perforators'), *v(rx), 5200, relax=1)
+    for n, rx in (('FMA4706', 'Coronary_sinus'), ('FMA4707', 'Great_cardiac_vein'), ('FMA4713', 'Middle_cardiac_vein'), ('', 'Inferior_vein_of_left_ventricle.*')): o.add('cardiacVeins|M|' + n + '|' + title(rx.rstrip('.*')), *v(rx), 4600, relax=1)
     o.add('tricuspid|M|FMA7234', *v('(Inferior|Septal|Anterior|Superior)_leaflet_of_right_atrioventricular_valve'), 4500, relax=1); o.add('mitral|M|FMA7235', *v('(Posterior|Anterior)_leaflet_of_left_atrioventricular_valve'), 3200, relax=1); o.add('pulmonary|M|FMA7246', *v('.*_leaflet_of_pulmonary_valve'), 2600, relax=1); o.add('aorticValve|M|FMA7236', *v('(Left|Right|Non-)_?coronary_leaflet'), 1800, relax=1, fine=1800)
-    for n, rx in (('R|FMA7260', 'Anterior_papillary_muscle_of_right_ventricle'), ('R|FMA7261', 'Inferior_papillary_muscle_of_right_ventricle'), ('R|FMA7262', 'Septal_papillary_muscle_of_right_ventricle'), ('L|', 'Inferior_papillary_muscle_of_left_ventricle')): o.add('papillary|' + n, *v(rx), 900, relax=2)
-    o.bake(near=r'coronaryArteries|cardiacVeins', far=2.2, reach=0.40, inner='tricuspid|mitral|pulmonary\\||aorticValve|papillary'); o.write()
+    for n, rx in (('R|FMA7260', 'Anterior_papillary_muscle_of_right_ventricle'), ('R|FMA7261', 'Inferior_papillary_muscle_of_right_ventricle'), ('R|FMA7262', 'Septal_papillary_muscle_of_right_ventricle'), ('L|', 'Inferior_papillary_muscle_of_left_ventricle')): o.add('papillary|' + n + '|' + title(rx), *v(rx), 900, relax=2)
+    ch = {k: cKDTree(next(q['V'] for q in o.P if q['name'].startswith(k + '|'))) for k in ('rv', 'lv', 'ra', 'la')}; cv = [q for q in o.P if re.match('coronaryArteries|cardiacVeins', q['name'])]; Q, B = [], []
+    for q in cv:                                                                                    # how thick the vessel is at each corner: across to the far wall
+        N = np.array(trimesh.Trimesh(q['V'], q['F'], process=False).vertex_normals); R = RayMeshIntersector(trimesh.Trimesh(q['V'], q['F'], process=False)); loc, ri, _ = R.intersects_location(q['V'] - N * 0.004, -N, multiple_hits=False); t = np.zeros(len(N)); t[ri] = np.linalg.norm(loc - q['V'][ri], axis=1) / 2; Q.append(q['V']); B.append(np.clip((smooth(t[:, None], q['F'], 8, 0.5)[:, 0] - 0.075) / 0.07, 0, 1))
+    TV, BV = cKDTree(np.vstack(Q)), np.concatenate(B); print('   main coronary vessels carry fat:', round(float(BV.mean()), 2))
+    def fat(name, V, N):
+        k = name.split('|')[0]
+        if k in ch:
+            d, j = TV.query(V, k=4); a = (np.exp(-(d / 0.62) ** 2) * BV[j]).max(1); up = k in ('ra', 'la'); g = np.min([ch[x].query(V)[0] for x in (('rv', 'lv') if up else ('ra', 'la'))], 0); return np.clip(np.maximum(a, 0.95 * np.exp(-(g / (0.45 if up else 0.85)) ** 2)), 0, 1)
+        if k in ('aorta', 'pulmonaryArtery', 'svc', 'ivc'): d = np.min([ch[x].query(V)[0] for x in ch], 0); return 0.75 * np.exp(-(d / 0.9) ** 2)
+        return np.zeros(len(V))
+    o.bake(fat=fat, far=2.2, reach=0.40, inner='tricuspid|mitral|pulmonary\\||aorticValve|papillary'); o.write()
 # What the packs called their parts before: the same key and side nearest by keeps its FMA number, and a few shapes the atlas does not have are taken from there.
 OLD = {}
 def old(organ):
@@ -185,14 +206,46 @@ def whole(V, F, rounds=60):
     if new: hold[np.concatenate(new)] = False; V2 = smooth(V2, F2, rounds * 5, 0.9, None, hold); V2 = smooth(V2, F2, 6, 0.5, -0.52)
     return V2, F2
 def side_of(n): return 'L' if n[-1] == 'l' or n.startswith('Left') else 'R' if n[-1] == 'r' or n.startswith('Right') else 'M'
+ORD = dict(First='1st', Second='2nd', Third='3rd', Fourth='4th', Fifth='5th', Sixth='6th', Seventh='7th', Eighth='8th', Ninth='9th', Tenth='10th', Eleventh='11th', Twelfth='12th')
+def title(n):
+    """The atlas's own name of a mesh, as a label: First_ribl -> Left 1st rib."""
+    t = re.sub(r'\(.*?\)', '', n).replace('_', ' '); sd = 'Left ' if t[-1:] == 'l' and re.search(r'(rib|nucleus|Putamen|pallidus|body|plexus|ventricle|Fornix|Thalamus|Hippocampus)l$', t) else 'Right ' if t[-1:] == 'r' and re.search(r'(rib|nucleus|Putamen|pallidus|body|plexus|ventricle|Fornix|Thalamus|Hippocampus)r$', t) else ''
+    if sd: t = t[:-1]
+    for a, b in ORD.items(): t = re.sub(r'^%s rib' % a, b + ' rib', t)
+    t = t.strip(); return sd + (t[0].lower() + t[1:] if sd else t)
 def each(o, k, rx, key, tris, side=None, organ=None, **kw):
     """Every mesh of the source that matches becomes a part of its own under one key."""
     for x in src(k)[0]:
-        if x['n'] > 60 and re.fullmatch(rx, x['name']): V, F = mesh(k, re.escape(x['name'])); sd = side or side_of(x['name']); o.add(f"{key}|{sd}|{number(organ or o.name, key, sd, V)}", V, F, tris, **kw)
+        if x['n'] > 60 and re.fullmatch(rx, x['name']): V, F = mesh(k, re.escape(x['name'])); sd = side or side_of(x['name']); o.add(f"{key}|{sd}|{number(organ or o.name, key, sd, V)}|{title(x['name'])}", V, F, tris, **kw)
 def split(V, F, seeds):
     """One surface shared out: every triangle goes to the seed it is nearest to, so neighbours meet without a gap."""
     ce = V[F].mean(1); return np.argmin([cKDTree(q).query(ce)[0] for q in seeds], 0)
 def sub(V, F, f): u, i = np.unique(F[f], return_inverse=True); return V[u], i.reshape(-1, 3)
+def regions(V, F, seeds, soft=0.22, turns=90):
+    """Shares the cortex out over the gyri of the atlas with borders that run in the sulci: neighbours agree, except across the bottom of a fold; islands go."""
+    ce = V[F].mean(1); D = np.array([cKDTree(q).query(ce)[0] for q in seeds]).T; U = np.exp(-(D - D.min(1)[:, None]) / soft); m = trimesh.Trimesh(V, F, process=False); a, b = m.face_adjacency.T; fold = np.where(m.face_adjacency_convex, 0.0, m.face_adjacency_angles); w = np.exp(-(fold / 0.35) ** 2) + 0.02  # a fold's bottom hardly joins its two sides
+    G = csr_matrix((np.r_[w, w], (np.r_[a, b], np.r_[b, a])), shape=(len(F), len(F))); deg = np.asarray(G.sum(1)) + 1e-9; P = U / U.sum(1)[:, None]
+    for _ in range(turns): P = U * np.exp(4.0 * np.asarray(G @ P) / deg); P /= P.sum(1)[:, None]
+    who = P.argmax(1); side = ce[:, 0] > 0; ar = m.area_faces
+    for _ in range(6):                                                                                      # an island takes the colour around it
+        ok = who[a] == who[b]; n, lab = connected_components(csr_matrix((np.ones(ok.sum()), (a[ok], b[ok])), shape=(len(F), len(F))), directed=False); size = np.bincount(lab, ar, n); most = np.zeros(len(seeds)); np.maximum.at(most, who, size[lab]); small = size[lab] < 0.12 * most[who]
+        if not small.any(): break
+        vote = np.zeros((n, len(seeds))); e = ~ok; np.add.at(vote, (lab[a[e]], who[b[e]]), 1); np.add.at(vote, (lab[b[e]], who[a[e]]), 1); new = vote.argmax(1); who = np.where(small & (vote[lab].sum(1) > 0), new[lab], who)
+    print('   islands left:', int(small.sum())); return who
+def tendon_faces(x):
+    """Middle of each face of a muscle of the atlas, and whether the atlas paints it as tendon."""
+    A = src('mus')[1]; at = x['off']; P, B = [], []
+    for g in x['g']: n = g[1]; P.append(A[at + g[0]:at + g[0] + n].reshape(-1, 3, 3).mean(1)); B.append(np.full(n // 3, g[2] == 'Tendon'))
+    return np.vstack(P).astype(float), np.concatenate(B)
+def tidy(a, F):
+    """Fat lies in the grooves: a patch of its own, away from them, goes."""
+    on = a > 0.12
+    if on.sum() < 30: return a
+    f = F[on[F].all(1)]; n, lab = connected_components(csr_matrix((np.ones(3 * len(f)), (f.ravel(), np.roll(f, 1, 1).ravel())), shape=(len(a), len(a))), directed=False); c = np.bincount(lab[on], minlength=n); return np.where(on & (c[lab] < 0.12 * on.sum()), 0.0, a)
+def diaphragm(o):
+    """The atlas marks which faces are tendon; the fibres run from that tendon outward and down."""
+    V, F = mesh('mus', 'Diaphragm'); o.add('diaphragm|M|FMA13295', V, F, 14000, relax=2); q = o.P[-1]; x = [x for x in src('mus')[0] if x['name'] == 'Diaphragm'][0]; T, B = tendon_faces(x)
+    d, k = cKDTree(T).query(q['V'], k=5); w = smooth(B[k].mean(1)[:, None].astype(float), q['F'], 6, 0.5)[:, 0]; c = T[B].mean(0); r = q['V'] - c; a = np.arctan2(r[:, 0], r[:, 2]); q['fib'] = np.c_[(a + np.pi) * 9.0, np.zeros(len(a)), np.linalg.norm(r, axis=1)]; q['mid'] = np.zeros(len(a)); q['tendon'] = np.clip((w - 0.25) / 0.5, 0, 1); print('   diaphragm tendon', round(float(q['tendon'].mean()), 2), 'around', np.round(c, 1))
 def big_vessel(o, name, rx, tris, wall=0.12, cl=None, h=0.07): vessel(o, [(name, rx, cl)], wall, tris, h=h)
 
 
@@ -202,17 +255,22 @@ def thorax(o):
 def lungs():
     o = Organ('lungs'); v = lambda rx: mesh('vis', rx)
     for n, rx in (('rul|R|FMA7333', 'Superior_lobe_of_right_lung'), ('rml|R|FMA7383', 'Middle_lobe_of_right_lung'), ('rll|R|FMA7337', 'Inferior_lobe_of_right_lung'), ('lul|L|FMA7370', 'Superior_lobe_of_left_lung'), ('lll|L|FMA7371', 'Inferior_lobe_of_left_lung')): o.add(n, *v(rx), 8000, relax=3)
-    o.add('trachea|M|FMA7394', *v('Trachea'), 4500, relax=1); o.add('bronchi|R|FMA7409-R', *v(r'(Right_main_bronchus|Intermediate_bronchusr|Right_.*lobar_bronchus|Middle_lobar_bronchusr|.*_bronchus_of_right_lung_.*)'), 13000, relax=1); o.add('bronchi|L|FMA7409-L', *v(r'(Left_main_bronchus|Left_.*lobar_bronchus|.*_bronchus_of_left_lung.*)'), 11000, relax=1)
-    o.add('larynx|M|FMA55099', *mesh('bon', 'Thyroid_cartilage|Cricoid_cartilage|Arytenoid_cartilage[lr]'), 5000, relax=2); o.add('diaphragm|M|FMA13295', *mesh('mus', 'Diaphragm'), 11000, relax=2); o.add('heart|M|FMA7274', *mesh('ves', '(Right|Left)_(ventricle|atrium)'), 9000, relax=2)
+    o.add('trachea|M|FMA7394', *v('Trachea'), 4500, relax=1); o.add('bronchi|R|FMA7409-R|Right bronchial tree', *v(r'(Right_main_bronchus|Intermediate_bronchusr|Right_.*lobar_bronchus|Middle_lobar_bronchusr|.*_bronchus_of_right_lung_.*)'), 13000, relax=1); o.add('bronchi|L|FMA7409-L|Left bronchial tree', *v(r'(Left_main_bronchus|Left_.*lobar_bronchus|.*_bronchus_of_left_lung.*)'), 11000, relax=1)
+    o.add('larynx|M|FMA55099', *mesh('bon', 'Thyroid_cartilage|Cricoid_cartilage|Arytenoid_cartilage[lr]'), 5000, relax=2); diaphragm(o); o.add('heart|M|FMA7274', *mesh('ves', '(Right|Left)_(ventricle|atrium)'), 9000, relax=2)
     big_vessel(o, 'pulmonaryArteries|M|FMA66326', 'Pulmonary_trunk|Bifurcation_of_pulmonary_trunk|(Right|Left)_pulmonary_artery', 4000); big_vessel(o, 'pulmonaryVeins|M|FMA66643', '(Left|Right)_(superior|inferior)_pulmonary_vein', 3000)
-    thorax(o); o.bake(far=3.0, shell='ribs|sternum|costal|diaphragm', inner='heart|bronchi|trachea|larynx|pulmonary'); o.write()
+    vessel(o, [('aorta|M|FMA3734|Aorta', 'Ascending_aorta', None), ('aorta|M|FMA3734|Aorta', 'Aortic_arch', None), ('aorta|M|FMA3734|Aorta', 'Thoracic_aorta', (1, 118.0, True)), ('aorta|M|FMA3932|Brachiocephalic trunk', 'Brachiocephalic_trunk', None), ('aorta|M|FMA4058|Left common carotid artery', 'Left_common_carotid_artery', (1, 141.6, False)), ('aorta|M|FMA4694|Left subclavian artery', 'Left_subclavian_artery', (1, 142.1, False))], 0.13, 1300); big_vessel(o, 'svc|M|FMA4720', 'Superior_vena_cava', 1600)
+    groove = cKDTree(np.vstack([mesh('ves', x)[0] for x in ('Right_coronary_artery', 'Anterior_interventricular_artery', 'Circumflex_artery_of_heart')])); thorax(o)
+    o.bake(far=3.0, shell='ribs|sternum|costal', alone='diaphragm', inner='heart|bronchi|trachea|larynx|pulmonary|aorta|svc', fat=lambda n, V, N: 0.8 * np.exp(-(groove.query(V)[0] / 0.32) ** 2) if n.startswith('heart') else np.zeros(len(V)))
+    for q in o.P:
+        if 'tendon' in q: q['C'][:, 1] = q['tendon']; q['C'][:, 0] = 0.35 + 0.65 * q['C'][:, 0]; q['C'][:, 3] = 0.5
+    o.write()
 
 def liver_parts(o, tris):
     V, F = mesh('vis', 'Liver'); F = outward(V, F); V, F = finer(V, F, 24000); V = smooth(V, F, 4, 0.5, -0.52); V, F = fast_simplification.simplify(V.astype('f4'), F.astype('i4'), target_reduction=max(0.01, 1 - 2 * tris / len(F)), agg=3); V = V.astype(float); seg = lambda n: mesh('vis', f'.*_segment_of_liver_\\({n}\\)')[0]; who = split(V, F, [np.vstack([seg(k) for k in ('V', 'VI', 'VII', 'VIII')]), np.vstack([seg(k) for k in ('II', 'III', 'IV')]), seg('I')])
     for i, n in enumerate(('rightLobe|M|FMA7197-rightLobe', 'leftLobe|M|FMA7197-leftLobe', 'caudateLobe|M|')): o.add(n, *sub(V, F, who == i), 10 ** 6, relax=0, turn=False)
 def liver():
     o = Organ('liver'); liver_parts(o, 12000); o.add('gallbladder|M|FMA7202', *mesh('vis', 'Gallbladder'), 2600, fine=2800, relax=3); o.add('bileDuct|M|', *mesh('vis', 'Bile_duct'), 2000, relax=1); o.add('pancreas|M|FMA7198nsn', *mesh('vis', 'Pancreas'), 5000, relax=1); o.add('duodenum|M|FMA7206', *mesh('vis', 'Duodenum'), 5000, fine=6000, relax=3); o.add('stomach|M|FMA7148', *whole(*mesh('vis', 'Stomach')), 9000, relax=2)
-    big_vessel(o, 'ivc|M|FMA10951', r'Inferior_vena_cava_\(.*', 2600, cl=(1, 98.5, True)); big_vessel(o, 'gutVeins|M|FMA14331', 'Hepatic_portal_vein|Splenic_vein|Superior_mesenteric_vein', 5000, wall=0.08, cl=(1, 100.0, True)); o.add('hepaticArtery|M|FMA14771', *mesh('ves', 'Coeliac_trunk|Common_hepatic_artery|Proper_hepatic_artery|Left_gastric_artery'), 2800, relax=2); o.add('spleen|M|FMA7196', *mesh('lym', 'Spleen'), 2600, fine=5000, relax=3)
+    big_vessel(o, 'ivc|M|FMA10951', r'Inferior_vena_cava_\(.*', 2600, cl=(1, 98.5, True)); big_vessel(o, 'gutVeins|M|FMA14331', 'Hepatic_portal_vein|Splenic_vein|Superior_mesenteric_vein', 5000, wall=0.08, cl=(1, 105.8, True)); o.add('hepaticArtery|M|FMA14771', *mesh('ves', 'Coeliac_trunk|Common_hepatic_artery|Proper_hepatic_artery|Left_gastric_artery'), 2800, relax=2); o.add('spleen|M|FMA7196', *mesh('lym', 'Spleen'), 2600, fine=5000, relax=3)
     o.bake(near='gutVeins', far=3.0, reach=0.3); o.write()
 def gut():
     o = Organ('gut'); v = lambda rx: mesh('vis', rx); o.add('liver|M|FMA7197', *v('Liver'), 10000, fine=24000, relax=4, turn=True); o.add('gallbladder|M|FMA7202', *v('Gallbladder'), 1800, fine=2800, relax=3); o.add('stomach|M|FMA7148', *whole(*mesh('vis', 'Stomach')), 8000, relax=2); o.add('esophagus|M|FMA7131', *v('Oesophagus'), 4000, relax=3); o.add('duodenum|M|FMA7206', *v('Duodenum'), 3600, fine=6000, relax=3)
@@ -222,7 +280,7 @@ def gut():
     o.bake(near='veins|arteries', far=3.0, reach=0.35); o.write()
 def block():
     o = Organ('organ'); v = lambda rx: mesh('vis', rx); o.add('liver', *v('Liver'), 12000, fine=24000, relax=4); o.add('gallbladder', *v('Gallbladder'), 2000, fine=2800, relax=3); o.add('stomach', *whole(*mesh('vis', 'Stomach')), 9000, relax=2); o.add('duodenum', *v('Duodenum'), 4600, fine=6000, relax=3); o.add('pancreas', *v('Pancreas'), 5200, relax=1); o.add('spleen', *mesh('lym', 'Spleen'), 4000, fine=5000, relax=3); o.add('kidneys', *v('Kidney[lr]'), 9000, fine=20000, relax=4); o.add('adrenals', *v('Suprarenal_gland[lr]'), 3000, relax=1); o.add('ureters', *v('Ureter[lr]|Renal_pelvis[lr]'), 3000, relax=1)
-    big_vessel(o, 'aorta', 'Abdominal_aorta', 3000, wall=0.12); big_vessel(o, 'ivc', r'Inferior_vena_cava_\(.*', 2600, cl=(1, 92.0, True)); big_vessel(o, 'portal', 'Hepatic_portal_vein|Splenic_vein|Superior_mesenteric_vein|Inferior_mesenteric_vein', 5000, wall=0.07); o.add('renalVessels', *mesh('ves', '(Right|Left)_renal_(artery|vein)'), 2600, fine=2600, relax=2)
+    big_vessel(o, 'aorta', 'Abdominal_aorta', 3000, wall=0.12); big_vessel(o, 'ivc', r'Inferior_vena_cava_\(.*', 2600, cl=(1, 92.0, True)); big_vessel(o, 'portal', 'Hepatic_portal_vein|Splenic_vein|Superior_mesenteric_vein|Inferior_mesenteric_vein', 5000, wall=0.07, cl=(1, 105.8, True)); o.add('renalVessels', *mesh('ves', '(Right|Left)_renal_(artery|vein)'), 2600, fine=2600, relax=2)
     c = np.array([0, 0, 0.0]); al = np.vstack([q['V'] for q in o.P]); lo, hi = al.min(0), al.max(0); c = (lo + hi) / 2
     o.bake(near='portal', far=3.0, reach=0.3)
     for q in o.P: q['V'] = q['V'] - c + np.array([0.5, 7.0, -1.4])
@@ -230,13 +288,13 @@ def block():
 def brain():
     o = Organ('brain'); n = lambda rx: mesh('ner', rx); C = np.array([0, 161.2, -0.8]); g = {}
     for x in trimesh.load(f'{W}/raw.glb', process=False).geometry.items(): g[x[0]] = weld(np.asarray(x[1].vertices) / 10 + C, np.asarray(x[1].faces))
-    LOBE = {'frontal': r'.*(frontal_gyrus|Orbital_gyri|Gyrus_rectus|Straight_gyrus|Frontomarginal|Transverse_frontopolar|Subcallosal|frontal_sulcus|Suborbital|Orbital_sulc|Olfactory_sulcus|Superior_part_of_precentral|Inferior_part_of_precentral).*l', 'motor': r'(Precentral_gyrus|.*Paracentral.*).*l', 'sensory': r'Postcentral_gyrus.*l', 'parietal': r'.*(parietal|Supramarginal|Angular_gyrus|Precuneus|Postcentral_sulcus|Intraparietal|Subparietal|Sulcus_intermedius).*l', 'temporal': r'.*(emporal).*l', 'occipital': r'.*(ccipital|Cuneus|Calcarine|Lingual).*l', 'cingulate': r'.*(ingul).*l', 'insula': r'.*(nsula).*l'}
+    LOBE = {'frontal': r'.*(frontal_gyrus|Orbital_gyri|Gyrus_rectus|Straight_gyrus|Frontomarginal|Transverse_frontopolar|Subcallosal|frontal_sulcus|Suborbital|Orbital_sulc|Olfactory_sulcus|Precentral_sulcus|Paracentral_sulcus).*l', 'motor': r'Precentral_gyrus.*l', 'sensory': r'Postcentral_gyrus.*l', 'parietal': r'.*(Subcentral_gyrus|Sulcus_interm|parietal|Supramarginal|Angular_gyrus|Precuneus|Postcentral_sulcus|Intraparietal|Subparietal|Sulcus_intermedius).*l', 'temporal': r'.*(emporal|Collateral_sulcus).*l', 'occipital': r'.*(ccipital|Cuneus|Calcarine|Lingual|Lunate|transverse_collateral).*l', 'cingulate': r'.*(ingul).*l', 'insula': r'Circular_sulcus_of_insula.*l'}
     L = [x['name'] for x in src('ner')[0] if x['n'] > 60]; pts = {}
     for k, rx in LOBE.items():
-        m = [q for q in L if re.fullmatch(rx, q) and not re.search('nerve|artery|lobe|pole_', q)]; pts[k] = np.vstack([mesh('ner', re.escape(q))[0] for q in m]); print('  ', k, len(m))
-    pts['parietal'] = pts['parietal']; keys = list(LOBE); V, F = g['cortex']; F = outward(V, F); V, F = fast_simplification.simplify(V.astype('f4'), F.astype('i4'), target_reduction=1 - 44000 / len(F), agg=7); V = V.astype(float); print('  cortex', len(F)); who = split(V, F, [pts[k] for k in keys]); e, _ = edges(F)
-    ce = V[F].mean(1); nb = cKDTree(ce).query(ce, k=13)[1]                                                  # an even border between the lobes: the majority nearby decides
-    for _ in range(3): who = np.array([np.bincount(who[r], minlength=len(keys)).argmax() for r in nb])
+        m = [q for q in L if re.fullmatch(rx, q) and not re.search('nerve|artery|lobe|pole_|Superior_temporal_sulcus|Parieto-occipital', q)]; pts[k] = np.vstack([mesh('ner', re.escape(q))[0] for q in m]); print('  ', k, len(m))
+    # What the atlas calls Paracentral_sulcus lies in the middle frontal gyrus, its Insula_(Subcentral_gyrus...) on the outer surface: both go where they lie.
+    para = mesh('ner', r'Paracentral_gyrus_and_sulcus.*l')[0]; cs = mesh('ner', 'Central_sulcusl')[0]; back = cs[cs[:, 0] < cs[:, 0].min() + 0.5][:, 2].mean(); print('   central sulcus reaches the midline at z', round(float(back), 2)); pts['motor'] = np.vstack([pts['motor'], para[para[:, 2] > back]]); pts['sensory'] = np.vstack([pts['sensory'], para[para[:, 2] <= back]]); keys = list(LOBE); V, F = g['cortex']; F = outward(V, F); V, F = fast_simplification.simplify(V.astype('f4'), F.astype('i4'), target_reduction=1 - 44000 / len(F), agg=7); V = V.astype(float); print('  cortex', len(F));
+    who = regions(V, F, [pts[k] for k in keys])
     for i, k in enumerate(keys):
         W_, X = sub(V, F, who == i)
         for sd, m in (('L', 1), ('R', -1)): U = W_ * [m, 1, 1]; o.add(f"{k}|{sd}|{number('brain', k, sd, U)}", U, X if m > 0 else X[:, ::-1], 99999, relax=0, turn=False)

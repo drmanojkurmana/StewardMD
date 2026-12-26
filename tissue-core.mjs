@@ -63,7 +63,13 @@ uniform sampler2D uTile; uniform float uPick;
 #ifdef FIBRES
 varying vec4 vFib;
 #endif
- uniform vec3 uA, uB, uVeinC, uTeach; uniform vec4 uP, uQ; uniform float uUnit, uTeachK; varying vec3 vRest, vRestN; varying vec4 vLitC; float gH, gFat;
+ uniform vec3 uA, uB, uVeinC, uTeach; uniform vec4 uP, uQ; uniform float uUnit, uTeachK, uAlone; varying vec3 vRest, vRestN; varying vec4 vLitC; float gH, gFat;
+#ifdef FIBRES
+#define SHADE vLitC.r
+#else
+#define SHADE mix(vLitC.r, vLitC.a, uAlone)
+#endif
+
 ${TRI}
 // fine grain from one side only, broad mottling without a picture: a third of the picture reads, which were most of a frame
 vec3 tri1(vec3 p, vec3 n, float k) { vec3 a = abs(n); vec2 u = a.x > a.y && a.x > a.z ? p.yz : a.y > a.z ? p.xz + 0.37 : p.xy + 0.71; return texture2D(uTile, u * k).rgb; }
@@ -71,7 +77,7 @@ vec3 mot(vec3 q) { float a = sin(q.x * 0.83 + 1.7 * sin(q.y * 0.57)) * sin(q.y *
 vec2 cell3(vec3 p) { vec3 i = floor(p), f = fract(p); float a = 9.0, b = 9.0; for (int x = -1; x < 2; x++) for (int y = -1; y < 2; y++) for (int z = -1; z < 2; z++) { vec3 g = vec3(float(x), float(y), float(z)), q = i + g; vec3 o = fract(sin(vec3(dot(q, vec3(127.1, 311.7, 74.7)), dot(q, vec3(269.5, 183.3, 246.1)), dot(q, vec3(113.5, 271.9, 124.6)))) * 43758.5453); float d = length(g + 0.15 + 0.7 * o - f); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return vec2(a, b - a); }`;
 // uP: vessels, lobule size, lobule strength, streaks. uQ: fat, roughness, coat, relief.
 export const SKIN = /* glsl */`
-{ vec3 p = vRest * uUnit, n = normalize(vRestN), d = mot(p), f = tri(p, n, 0.37), e = tri1(p, n, 1.10); float ao = vLitC.r, cv = vLitC.b * 2.0 - 1.0, m = smoothstep(0.26, 0.74, d.g * 0.55 + f.g * 0.45); vec3 c = mix(uA, uB, m); gH = f.b * 0.30 + e.b * 0.12;
+{ vec3 p = vRest * uUnit, n = normalize(vRestN), d = mot(p), f = tri(p, n, 0.37), e = tri1(p, n, 1.10); float ao = SHADE, cv = vLitC.b * 2.0 - 1.0, m = smoothstep(0.26, 0.74, d.g * 0.55 + f.g * 0.45); vec3 c = mix(uA, uB, m); gH = f.b * 0.30 + e.b * 0.12;
 #ifdef FIBRES
   vec2 fq = vec2(vFib.x + 0.7 * vFib.y, vFib.y - 0.6 * vFib.x); vec3 s1 = texture2D(uTile, vec2(fq.x * 0.30, vFib.z * 0.0165)).rgb * 0.55 + texture2D(uTile, vec2(fq.y * 0.30 + 0.37, vFib.z * 0.0144)).rgb * 0.45, s2_ = texture2D(uTile, vec2(fq.x * 0.85, vFib.z * 0.0468)).rgb * 0.55 + texture2D(uTile, vec2(fq.y * 0.85 + 0.37, vFib.z * 0.0408)).rgb * 0.45; float g_ = s1.b * 0.55 + s2_.b * 0.45, tn = smoothstep(0.34, 0.66, vLitC.g + (g_ - 0.5) * 0.62);
   vec3 red = mix(vec3(0.075, 0.005, 0.006), vec3(0.215, 0.026, 0.021), smoothstep(0.34, 0.66, s1.g * 0.45 + s2_.g * 0.55)) * (0.84 + 0.32 * vLitC.a); red = mix(red, vec3(0.34, 0.085, 0.062), 0.50 * smoothstep(0.50, 0.72, g_)); red = mix(red, vec3(0.46, 0.24, 0.19), 0.14 * smoothstep(0.55, 0.80, f.g)); c = mix(red, mix(vec3(0.40, 0.30, 0.205), vec3(0.69, 0.605, 0.48), smoothstep(0.32, 0.66, g_)), tn); gH = (s1.b * 0.35 + s2_.b * 0.26) * (1.0 - 0.35 * tn);
@@ -94,13 +100,13 @@ export const material = (key, kind) => { const r = R[kind || recipe(key)]; retur
 /* T: the three.js the material belongs to. key: the part. tile: a repeating texture of detailCanvas in that three.js.
    opts: {unit: cm per model unit, teach: colour of the part when the teaching colours are on, fibres: the mesh has fibre data, kind: a recipe by name}. */
 export function dress(T, m, key, tile, opts = {}) {
-  const r = R[opts.kind || recipe(key)], v = r.vein || [0x000000, 0], cl = r.cell || [1, 0], u = { uTile: { value: tile }, uA: { value: new T.Color(r.a) }, uB: { value: new T.Color(r.b) }, uVeinC: { value: new T.Color(v[0]) }, uP: { value: new T.Vector4(v[1], cl[0], cl[1], r.fib || 0) }, uQ: { value: new T.Vector4(r.fat || 0, r.rough, r.coat, r.bump) }, uUnit: { value: opts.unit || 1 }, uTeach: { value: new T.Color(opts.teach == null ? 0xffffff : opts.teach) }, uTeachK: { value: 0 }, uPick: { value: -1 } };
+  const r = R[opts.kind || recipe(key)], v = r.vein || [0x000000, 0], cl = r.cell || [1, 0], u = { uTile: { value: tile }, uA: { value: new T.Color(r.a) }, uB: { value: new T.Color(r.b) }, uVeinC: { value: new T.Color(v[0]) }, uP: { value: new T.Vector4(v[1], cl[0], cl[1], r.fib || 0) }, uQ: { value: new T.Vector4(r.fat || 0, r.rough, r.coat, r.bump) }, uUnit: { value: opts.unit || 1 }, uTeach: { value: new T.Color(opts.teach == null ? 0xffffff : opts.teach) }, uTeachK: { value: 0 }, uPick: { value: -1 }, uAlone: { value: 0 } };
   const before = opts.keep ? m.onBeforeCompile : null, was = opts.keep ? m.customProgramCacheKey() : '';
   m.onBeforeCompile = (s, r_) => { if (before) before.call(m, s, r_); Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 lit; varying vec3 vRest, vRestN; varying vec4 vLitC;\n#ifdef FIBRES\nattribute vec4 fib; varying vec4 vFib;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position; vRestN = normal; vLitC = lit;\n#ifdef FIBRES\nvFib = fib;\n#endif');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <color_fragment>', SKIN).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(uQ.y + 0.10 * gFat, 0.05, 1.0);').replace('#include <normal_fragment_maps>', BUMP).replace('#include <clearcoat_normal_fragment_maps>', '#ifdef USE_CLEARCOAT\nclearcoatNormal = normalize(mix(normal, nonPerturbedNormal, 0.5));\n#endif').replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat *= 0.35 + 0.65 * vLitC.r;\n#endif'); };
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <color_fragment>', SKIN).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(uQ.y + 0.10 * gFat, 0.05, 1.0);').replace('#include <normal_fragment_maps>', BUMP).replace('#include <clearcoat_normal_fragment_maps>', '#ifdef USE_CLEARCOAT\nclearcoatNormal = normalize(mix(normal, nonPerturbedNormal, 0.5));\n#endif').replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat *= 0.35 + 0.65 * SHADE;\n#endif'); };
   if (opts.fibres) m.defines.FIBRES = 1;
-  m.customProgramCacheKey = () => 'organ-tissue' + (opts.fibres ? '-f' : '') + was; m.userData.pick = opts.fibres ? (k) => { u.uPick.value = k; } : null; m.userData.teach = (on) => { u.uTeachK.value = on ? 0.74 : 0; }; return m;
+  m.customProgramCacheKey = () => 'organ-tissue' + (opts.fibres ? '-f' : '') + was; m.userData.pick = opts.fibres ? (k) => { u.uPick.value = k; } : null; m.userData.alone = (k) => { u.uAlone.value = k; }; /* 1: shown without its neighbours, so without their shade */ m.userData.teach = (on) => { u.uTeachK.value = on ? 0.74 : 0; }; return m;
 }
 /* Light worked out beforehand for a scene that is not ours (tools/kardia-tissue.py): a length, a JSON list, then bytes. */
 export async function readLight(url) {
