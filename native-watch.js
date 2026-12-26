@@ -560,7 +560,9 @@
         expiresAt: Math.floor(new Date(res.expirationTime).getTime() / 1000),
         favorites: favorites(),
         recents: recents(),
-        notifPrefs: notifPrefs()
+        notifPrefs: notifPrefs(),
+        accessoryFlags: window.SMD_ACC_FLAGS ? window.SMD_ACC_FLAGS.all() : {},
+        codeKinds: ["recognised"] // new Code Blue event kinds this phone can read
       };
       var version = sourceVersion;
       var privateMode = localStorage.getItem("smd_watch_private") === "1";
@@ -726,6 +728,12 @@
     if (p && p.addListener) {
       p.addListener("taskStatus", function (a) { return replay("task", a); });
       p.addListener("labAck", function (a) { return replay("timeline", a); });
+      // Notes spoken on the Watch and one duty's own numbers (accessory-shell.js, shift-tools.js). Both stay on this phone.
+      p.addListener("watchShift", function (m) {
+        var A = window.SMD_ACC; if (!A || !m) return;
+        if (m.what === "note" && A.flag("smd_watch_shift")) A.load("notes").then(function () { return window.SHIFT_TOOLS.noteIn(m); }).then(function (kept) { if (kept && p.watchShiftKept) p.watchShiftKept({ id: m.id }); }, function () {});
+        if (m.what === "duty" && A.flag("smd_duty_wrapped")) { try { localStorage.setItem("smd_duty_last", JSON.stringify({ start: m.start, end: m.end, steps: m.steps, floors: m.floors, maxHr: m.maxHr })); if (p.watchShiftKept) p.watchShiftKept({ id: m.id }); } catch (e) {} }
+      });
     }
 
     // Code Blue alert banner — appears center-screen when a code is started on the

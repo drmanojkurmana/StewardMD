@@ -1,0 +1,37 @@
+name: Accessories UI
+on:
+  push:
+    branches: ['check/accessories'] # one run for the whole stack before its pull requests
+  pull_request:
+    branches: [main]
+    paths: ['accessory-*', 'shift-*', 'test/run-accessory-*', '.github/workflows/accessories-ui.yml']
+permissions:
+  contents: read
+concurrency:
+  group: accessories-ui-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --disable-dev-shm-usage
+      SHOTS: test-output/accessories
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Every accessory screen in the real app
+        run: |
+          fail=0
+          for f in test/run-accessory-*.mjs; do echo "== $f"; node "$f" || fail=1; done
+          exit $fail
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accessories-screens
+          path: test-output/accessories/*.png
+          if-no-files-found: ignore
+          retention-days: 3
