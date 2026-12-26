@@ -59,8 +59,10 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 - [ ] **MAiTRI.** Pus and fever on day 3 after surgery: come in now and tell the doctor. **UNCHECKED**
 - [ ] **EndoVision.** Forrest IIa: raised vessel, no bleeding, high risk, usually treated by scope. Search: [ESGE 2021](https://thieme-connect.de/products/ejournals/html/10.1055/a-1369-5274),
   [table of Forrest classes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10027415/table/goad011-T4) (IIa is a non-bleeding visible vessel; IIc is a flat pigmented spot).
-  **UNCHECKED:** the word "raised", and the painted picture (stomach, opening, ulcer with a pale base and a dark red vessel). Would an endoscopist grade this picture IIa?
+  **UNCHECKED:** the word "raised", and the painted picture, repainted 2026-12-26 (stomach, opening, ulcer with a pale fibrin base, a red rim, and one raised dark red vessel that throws a shadow, no blood). Would an endoscopist grade this picture IIa?
 - [ ] **Neûron.** Right face with forehead spared, right arm, word-finding trouble: left cortex, middle cerebral territory. **UNCHECKED**
+  The 3D brain is a real reference anatomy (BodyParts3D, adult male), left half mirrored for the right. After the answer, a patch lights up on the left: back of the inferior frontal gyrus,
+  lower and middle precentral gyrus, a little of the postcentral gyrus; it stops at the Sylvian fissure. **UNCHECKED:** is that the right patch for these signs?
 - [ ] **Start Case.** Prompts and first tests for chest pain, breathlessness and fever, including ECG within 10 minutes. **UNCHECKED**
 - [ ] **Dx Patient.** Which findings count for lupus (malar rash, low platelets, blood in urine), endocarditis (new murmur, blood in urine), rheumatic fever (new murmur, sore throat), reactive arthritis (none of these). **UNCHECKED**
 - [ ] **Calculators, CURB-65 (live).** 3 of 5 is severe: admit, assess for ICU. **UNCHECKED** in this review.
@@ -81,7 +83,7 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 - [ ] **SknX AI.** All five ABCDE signs: asymmetry, border, colour, diameter over 6 mm, evolving. The mole is drawn 8 mm wide and marked so; "This one is 8 mm wide, so it is over 6 mm. A smaller mole, or fewer signs, can still be melanoma."
   Search: [American Academy of Dermatology](https://www.aad.org/public/diseases/skin-cancer/abcdes-melanoma) (usually over 6 mm, can be smaller),
   [American Family Physician 2008](https://www.aafp.org/pubs/afp/issues/2008/1115/p1205.html) (one sign alone can be malignant).
-  **UNCHECKED:** the mole is drawn by code, not a patient photo. Do its uneven network, dots, frayed edge and dark area look believable to a dermatologist?
+  **UNCHECKED:** the mole is drawn by code, not a patient photo. Do its uneven network (redrawn 2026-12-26 as brown mesh round pale holes), dots, frayed edge and dark area look believable to a dermatologist?
 
 ## 4. Teaching facts
 

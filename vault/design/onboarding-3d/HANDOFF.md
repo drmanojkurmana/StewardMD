@@ -63,12 +63,31 @@ Fixing them means changing main's files or tests, outside this folder, so nothin
   The finding is a hazy patch low in the right lung with a few air-filled branches.
 - **Ward Sync.** A ward of eight numbered beds that follows the example: amber for new, green once seen. The list now really holds eight patients (it held five).
 - **EndoVision.** The close-up is painted at its own size instead of being enlarged. **SknX.** Opens complete, no fill-in; the mole is clearer under the glass.
-- Next weakest: Hospital (plain box building), then Review content (blank sheet).
 
 ## CI on head `d657caa43`: NOT green, nothing of ours
 Only `unit-tests` failed, the same 3 of 19,670 as main (`android-touch-action`, `prep-sound`, `prep-why-chips`, broken there since `024322eed`). All others passed.
 
+## Audit 9 (new desktop session, 2026-12-26): done
+- **Order changed.** Seen at full size, the weakest hero was Neûron, not Hospital: its brain was a noise pattern with an eye-like swirl and no real gyrus, on a screen that asks where the lesion is.
+- **Neûron.** Real cortex, cerebellum and brainstem from the app's own atlas (BodyParts3D, CC BY 4.0). The lesion lights the lower motor strip and the back of the inferior frontal gyrus, stays above
+  the Sylvian fissure, and stays dark until the answer. Position measured from the named gyri, not guessed.
+- **Documents.** The stamp used to cover the word "consent" in the subtitle; the tests cannot see 3D objects, so they passed. Fixed, and the seal is a teal tick (it was a white cross on red).
+- **Hospital.** A cutaway of three floors that follows the example: 12 chairs and token 25, 3 ICU beds with bed 3 flagged, 8 ward beds with 3 new. The tapped floor lights up.
+- **Review content.** The example's own draft line on a sloped desk; approving signs and seals it, sending it back adds a comment flag.
+- **EndoVision and SknX, zoomed.** Two things noted as fixed were not: the ulcer base had square blocks (a grid in the painter's noise, not compression) and the mole's network looked like cracked
+  earth. Both repainted. The skin's fill-in really is gone.
+- Known and left: on the smallest iPhone (320 x 568) several finished examples, Neûron among them, hide the 3D object for lack of room, so the lit lesion is not seen there.
+- Known and left: `test/try1.cjs` cannot see an object that covers text. Look at the pictures.
+- Checked on this build: 63 of 63 flow checks; 52 examples at 4 sizes with no problem; 63 layout screens with no problem; lowest text contrast 4.53; new objects looked at on the lowest picture quality.
+- Next weakest: KardiQ X heart (a glossy pear with ball-shaped atria; the great vessels do not cross properly). The atlas has real chamber walls, coronaries and great vessels under the same licence.
+  Then Tokós (the figure), RadioAnatome (small object, slice hangs in the air).
+
+## CI on head `f38837394`: 3 of 19,670 fail, none ours (names read from the log)
+`android-touch-action` "cache tokens bumped with -and2", `prep-sound` "flag-off regression", `prep-why-chips` "cache-busting". GitHub tests this branch merged with today's main; main's `024322eed`
+brings the failures. On this branch by itself the three files pass (27 of 27). Every changed file is inside this folder and no test reads it. Main is left alone (owner's decision).
+
 ## Rating: 8 of 10 (design). Not ready to ship.
+Five weak objects are better, but one medical hero (the heart) is still a toy, no doctor has signed, and no real phone has run it.
 
 ## Owner-only blockers (work goes on without them)
 1. A real phone test: open the preview with `#speed` at the end of the link.
