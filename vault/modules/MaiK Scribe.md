@@ -122,6 +122,7 @@ Whisper only; consultation audio never leaves the phone.
   Telugu often looks so to it: 51-86 s for a 8-12 s block on a Pixel 9. `whisper_jni.cpp` sets `entropy_thold` 1.8 and one retry
   (`temperature_inc` 0.6). Do not remove the last retry: on noise the model then writes long made-up text. Needs a native build.
   Test: `test/whisper-android-retry.test.mjs`.
+- **Drug-name fixer, words that are not one drug (2026-12-23):** classes/diseases/tests are in `scribe-drugfix.js` STOP list so "PCV 38%"/"beta blocker" are not replaced by one drug. Test: `test/scribe-drugfix-not-drugs.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
   `cutRepeats` keeps a phrase the model repeats over and over once (2 to 8 words 4+ times, or one word 6+ times);
@@ -432,6 +433,11 @@ floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhaust
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
 
 - **No general word hint for the small medical English model (2026-12-25):** `noHint` in `WHISPER_MODELS`. It learned those words, and sending them cost about 10% of the time of every block. Exam without the hint: Android words 6.8% (6.7%), medicines clearly wrong 17.5% (17.7%); iPhone 6.3% (6.6%) and 16.5% (16.3%). Stand-in models still get the hint, and so does any screen that passes its own.
+- **Brand names for misheard medicines (2026-12-24):** `scribe-drugsuggest.js`, shown as "Check these drug names" after Stop. A word is
+  looked at only when it is not ordinary English (`data/scribe/ordinary-words.json`, words from the app's own text), not a known
+  medicine, and the text around it is prescribing. Names come from the drug database already downloaded to the phone
+  (`SMD_OFFLINEDB.query`); without that download nothing is shown. Suggest only: a pick changes the text sent for drafting, never the
+  recording. Off with `smd_scribe_clinical` = "off". Tests: `test/scribe-drugsuggest.test.mjs`, `test/opd-emr-scribe-clinical.test.mjs`.
 - **English medical words in English letters (owner 2026-12-24):** `voice-med-english.js` turns "బ్లడ్" into "blood" and "ஹார்ட்டுக்கு"
   into "heartக்கு" in finished on-device Telugu and Tamil speech (`dropGarbled` in `voice.js`). A list of medical words written by
   hand, so everyday words stay. Training a model to do this made it less accurate; converting afterwards costs nothing. Off switch:

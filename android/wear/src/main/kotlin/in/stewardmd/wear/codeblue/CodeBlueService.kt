@@ -13,6 +13,7 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Build
 import android.os.IBinder
+import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import `in`.stewardmd.wear.data.WatchApi
@@ -139,10 +140,20 @@ class CodeBlueService : Service(), SensorEventListener {
             sensors.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
         }
         scope.launch { runCatching { WatchApi(ApiClient(tokenProvider = FirebaseTokenProvider())).codeblueStart() } }
+        val clockBase = SystemClock.elapsedRealtime()
+        CodeBlueController.clockTick(clockBase)
         scope.launch {
+            var ticked = 0
             while (isActive) {
                 delay(1000)
-                CodeBlueController.model.tick(1)
+                // Follow the real clock: a loop of 1 s delays runs slow over a long code.
+                val now = SystemClock.elapsedRealtime()
+                val due = ((now - clockBase) / 1000).toInt()
+                if (due > ticked) {
+                    CodeBlueController.model.tick(due - ticked)
+                    ticked = due
+                    CodeBlueController.clockTick(clockBase + due * 1000L)
+                }
                 publish()
                 saveSnapshotThrottled(force = false)
             }
@@ -159,7 +170,11 @@ class CodeBlueService : Service(), SensorEventListener {
     }
 
     override fun onSensorChanged(event: SensorEvent) {
-        CodeBlueController.analyzer.add(event.values[2].toDouble())   // z-axis proxy; tuned on device
+        CodeBlueController.onSample(
+            event.values[2].toDouble(),   // z-axis proxy; tuned on device
+            event.timestamp / 1e9,
+            SystemClock.elapsedRealtime(),
+        )
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
