@@ -26,6 +26,10 @@ test("what the source calls a muscle is filed, layered and coloured as one; gums
   const S = man.systems.map((s) => s.id), muscle = man.concepts.find((c) => c[0] === "FMA5022")[2].filter((i) => !P[i][10]);
   assert.ok(muscle.length > 300); assert.deepEqual(muscle.filter((i) => S[P[i][3]] !== "muscular").map((i) => P[i][1]), []);
   assert.deepEqual(P.filter((p) => !p[10] && S[p[3]] === "skeletal" && /tract|gingiva|tibialis|fibularis|scapularis|levator/i.test(p[1])).map((p) => p[1]), []);
+  assert.deepEqual(P.filter((p) => !p[10] && /^hepatovenous segment/i.test(p[1])).map((p) => S[p[3]]), Array(9).fill("digestive")); // pieces of liver
+  assert.deepEqual(P.filter((p) => !p[10] && /papillary muscle/i.test(p[1]) && S[p[3]] !== "cardiac").map((p) => p[1]), []);
+  const vessel = /\b(vein|veins|venous|vena|sinus|artery|arteries|arteria|aorta|trunk|arch|arterial)\b/i;
+  assert.deepEqual(P.filter((p) => !p[10] && /arterial|venous/.test(S[p[3]]) && !vessel.test(p[1])).map((p) => p[1]), []); // nothing but vessels in the vessel layers
   assert.ok(man.canon.LOWER_LIMB.parts.every((i) => S[P[i][3]] === "skeletal"));
 });
 test("a vessel is coloured as a vessel, whatever organ it is named after", () => {
@@ -33,7 +37,7 @@ test("a vessel is coloured as a vessel, whatever organ it is named after", () =>
   const ref = P.filter((p) => p[10] !== 3 && !/pulmonary (trunk|arter|vein)/i.test(p[1]));
   assert.deepEqual(ref.filter((p) => S[p[3]] === "arterial" && k(p[1], "arterial") !== "artery").map((p) => p[1]), []);
   assert.deepEqual(ref.filter((p) => S[p[3]] === "venous" && k(p[1], "venous") !== "vein").map((p) => p[1]), []);
-  assert.deepEqual([k("Pulmonary trunk", "arterial"), k("Left superior pulmonary vein", "venous"), k("Left testis", "reproductive"), k("Left adrenal gland", "endocrine"), k("Thyroid gland", "endocrine"), k("Thyroid cartilage", "skeletal")], ["vein", "artery", "testis", "gland", "thyroid", "cartilage"]);
+  assert.deepEqual([k("Pulmonary trunk", "arterial"), k("Left superior pulmonary vein", "venous"), k("Hepatovenous segment VII", "digestive"), k("Pons", "nervous"), k("Left testis", "reproductive"), k("Left adrenal gland", "endocrine"), k("Thyroid gland", "endocrine"), k("Thyroid cartilage", "skeletal")], ["vein", "artery", "liver", "white", "testis", "gland", "thyroid", "cartilage"]);
 });
 test("a file's triangles go to the layer of the part they belong to, and none is lost", () => {
   const A = createRequire(import.meta.url)("../atlas3d.js"), D = A.parseManifest(man), S = man.systems.map((s) => s.id);

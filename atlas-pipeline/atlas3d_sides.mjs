@@ -14,9 +14,12 @@ for (const [x, y] of PAIRS) {
   move(i, fa, fb); move(j, fb, fa); n++; console.log("exchanged", x, y, "->", a[1], "/", b[1]);
 }
 for (const [x, like] of ALONE) { const i = at.get(x), a = P[i], b = P[at.get(like)]; if (side(a) === lies(a)) continue; move(i, a[2], b[2]); console.log("renamed", x, a[1], "->", b[1]); a[1] = b[1]; a[2] = b[2]; n++; }
-// Muscles, gums and a band of fascia that the source's display table files as skeleton, airway or ligament. The source's own FMA concept says which are muscles.
+// Parts that the source's display table files under the wrong system: muscles, gums and fascia as skeleton or airway, liver as veins. The source's own FMA concept says which are muscles.
 const SYS = man.systems.map((s) => s.id), refile = (i, sys) => { const k = SYS.indexOf(sys); if (P[i][3] === k) return; console.log("refiled", P[i][1], SYS[P[i][3]], "->", sys); P[i][3] = k; n++; };
 for (const i of own("FMA5022")[2]) if (!P[i][10]) refile(i, "muscular");
+P.forEach((p, i) => { if (!p[10] && /^hepatovenous segment/i.test(p[1])) refile(i, "digestive"); });                       // liver tissue, not veins
+for (const i of own("FMA7088")[2]) if (!P[i][10] && SYS[P[i][3]] === "muscular") refile(i, "cardiac");                     // papillary muscles
+for (const i of own("FMA5018")[2]) if (!P[i][10]) refile(i, "skeletal");                                                 // the inferior nasal conchae are bones
 for (const id of ["FJ1423", "FJ1423M"]) refile(at.get(id), "connective");
 for (const id of ["FJ1252", "FJ1253"]) refile(at.get(id), "digestive");
 { // the skeleton of the lower limb is bones only
