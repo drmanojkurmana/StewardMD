@@ -6,7 +6,7 @@ test("only the off switch keeps it away: every phone can show pictures", () => {
 });
 test("every picture the page can ask for is in the bundle, and the bundle is copied", () => {
   const html = rd("onboard-3d.html"), has = new Set(readdirSync(new URL("../onboard-3d/", import.meta.url)));
-  const acts = [...rd("vault/design/onboarding-3d/src/data.js").matchAll(/\['([a-z0-9]+)', '[^']+'\]/g)].map((m) => m[1]); assert.equal(acts.length, 53);
+  const acts = [...rd("vault/design/onboarding-3d/src/data.js").matchAll(/\['([a-z0-9]+)', '[^']+'\]/g)].map((m) => m[1]); const h = rd("home.js"), a0 = h.indexOf("var HOME_TOOLS = ["), app = [...h.slice(a0, h.indexOf("\n  ];", a0)).matchAll(/^\s*\{ act: "(\w+)"/gm)].map((m) => m[1]); assert.deepEqual([...acts].sort(), [...app].sort(), "every tool in the app has its picture here");
   for (const a of acts) for (const f of [`t-${a}.webp`, `t-${a}-d.webp`, `s-${a}.webp`]) assert.ok(has.has(f), f);
   const rooms = new Set([...rd("vault/design/onboarding-3d/src/data.js").match(/ROOM = \{[\s\S]*?\};|PLACE_ROOM = \[.*?\]/g).join(" ").matchAll(/: '([a-z]+)'|'([a-z]{3,8})'[,\]]/g)].map((m) => m[1] || m[2])); assert.ok(rooms.size >= 19);
   for (const r of rooms) for (const f of [`${r}.webp`, `${r}-d.webp`]) assert.ok(has.has(f), f);

@@ -114,12 +114,16 @@ def t_anatomotion():
 def t_tokos(): scaled(lambda: ctg((0, 0, 0)), .92, (0, 0, 0), .15)
 @small('college', at=(0, 0, .13), cam=(.35, -1.08, .32))
 def t_ophthalmos(): eyemodel((0, 0, 0), .55)
+def irisf(q, b):   # hazel iris: fibres run out from the pupil, a dark ring at its rim
+    x, y, z = [q('ShaderNodeSeparateXYZ', {0: q.obj()}).outputs[i] for i in range(3)]; dx, dz = q.math('SUBTRACT', x, .0295), q.math('SUBTRACT', z, 1.596)
+    r = q.math('SQRT', q.math('ADD', q.math('MULTIPLY', dx, dx), q.math('MULTIPLY', dz, dz))); a = q.math('ARCTAN2', dz, dx); f = q.noise(1, 4, .75, q('ShaderNodeCombineXYZ', {0: q.math('MULTIPLY', a, 22), 1: q.math('MULTIPLY', r, 420), 2: 0}).outputs[0])
+    c = q.mix(q.ramp(f, (.32, 0), (.68, 1)), '#8a5526', '#ecb468'); c = q.mix(q.ramp(q.math("MULTIPLY", r, 100), (.49, 0), (.60, 1)), c, '#3a2112'); c = q.mix(q.ramp(q.math("MULTIPLY", r, 100), (.21, 1), (.32, 0)), c, '#5a3418'); q.set(b, 'Base Color', c); q.set(b, 'Normal', q.bump(f, .0003, 1))
 def eyemodel(loc, rot=0, H=.24):   # the atlas eye, opened to the side, enlarged as a teaching model
     with since() as g:
         def m(n):
             if 'sclera' in n: return mat('sclera', lambda q, b: (q.set(b, 'Base Color', q.mix(q.ramp(q.noise(260, 5, .7, q.obj()), (.60, 0), (.70, .55)), '#f1ebe0', '#b5483c')), q.set(b, 'Coat Weight', .8)), rough=.3, Subsurface_Weight=.2)
-            if 'cornea' in n: return glass('#ffffff', .0, 'corneag', 1.12)
-            if 'iris' in n: return mat('iris', lambda q, b: (lambda o: q.set(b, 'Base Color', q.mix(q.noise(700, 5, .8, o), '#5a3318', '#b98443')))(q.obj()), rough=.4)
+            if 'cornea' in n: return glass('#f8fcff', .0, 'corneag', thin=True)
+            if 'iris' in n: return mat('iris', irisf, rough=.4)
             if 'lens' in n and 'ligament' not in n: return glass('#fff6da', .02, 'lensn', 1.2)
             if 'retina' in n: return mat('retinam', lambda q, b: q.set(b, 'Base Color', q.mix(q.noise(220, 5, .7, q.obj()), '#c7502f', '#e08a55')), rough=.45)
             return mat('ciliary', col='#d9b48e', rough=.5)
@@ -127,7 +131,7 @@ def eyemodel(loc, rot=0, H=.24):   # the atlas eye, opened to the side, enlarged
         for o in ob:
             if re.search('sclera|retina', o['part']): ob2 += cutmesh([o], c+Vector((.0035, 0, .002)), (.80, -.10, .60))
             else: ob2.append(o)
-        ob2 += [o for o in atlas('eyemus', musclemat(), skip='nerve')]+[o for o in atlas('eyemus', mat('nervem', col='#e8d9a8', rough=.45, Subsurface_Weight=.2), only='nerve')]; ob2 = cutmesh(ob2, (0, -.012, 1.596), (0, 1, 0)); s = H/.030*.62; [setattr(o, 'location', -c) for o in ob2]; e = group(ob2, (0, 0, .145), (0, 0, 0), s); tube([(0, .03, .0), (0, .03, .06)], .006, brass(), fine=0); lathe([(0, 0), (.055, 0), (.057, .004), (.054, .014), (0, .016)], (0, .03, 0), wood('#74451f', '#432411', '#9a632f', 'deskwood', 0, .32, 1, .3))
+        ob2 += [o for o in atlas('eyemus', musclemat(), skip='nerve')]+[o for o in atlas('eyemus', mat('nervem', col='#e8d9a8', rough=.45, Subsurface_Weight=.2), only='nerve')]; ob2 = cutmesh(ob2, (0, -.012, 1.596), (0, 1, 0)); s = H/.030*.62; [setattr(o, 'location', -c) for o in ob2]; e = group(ob2, (0, 0, .145), (0, 0, 0), s); q_ = (Vector((.0297, -.0621, 1.5958))-c)*s; lathe([(0, 0), (.0029*s, 0)], tuple(q_+Vector((0, 0, .145))), mat('pupilk', col='#050404', rough=.6), rot=(pi/2, 0, 0)); tube([(0, .03, .0), (0, .03, .06)], .006, brass(), fine=0); lathe([(0, 0), (.055, 0), (.057, .004), (.054, .014), (0, .016)], (0, .03, 0), wood('#74451f', '#432411', '#9a632f', 'deskwood', 0, .32, 1, .3))
     return group(g.objs, loc, (0, 0, rot))
 @small('college', at=(0, 0, .12))
 def t_otos():   # the inner ear, cast in resin, and an otoscope
@@ -141,7 +145,7 @@ def t_neuronlit(): brainmodel(1)
 def brainmodel(lit=0):
     def bm_(name, c1='#c98d7f', c2='#e2b3a2', les=False):
         def f(n, b):
-            o = n.obj(); pt = n('ShaderNodeNewGeometry').outputs['Pointiness']; c = n.mix(n.noise(60, 4, .6, o), c1, c2); c = n.mix(n.ramp(pt, (.44, .85), (.51, 0)), c, '#6d2d2a'); v = n.ramp(n('ShaderNodeTexVoronoi', {'Vector': o, 'Scale': 95}, feature='DISTANCE_TO_EDGE').outputs[0], (0, .5), (.035, 0)); c = n.mix(v, c, '#9b2f2b'); n.set(b, 'Base Color', c); n.set(b, 'Subsurface Weight', .22); n.set(b, 'Subsurface Radius', (.006, .002, .001)); n.set(b, 'Coat Weight', .5); n.set(b, 'Coat Roughness', .15)
+            o = n.obj(); pt = n('ShaderNodeNewGeometry').outputs['Pointiness']; c = n.mix(n.noise(60, 4, .6, o), c1, c2); c = n.mix(n.ramp(pt, (.44, .85), (.51, 0)), c, '#6d2d2a'); w = n('ShaderNodeVectorMath', {0: o, 1: n('ShaderNodeVectorMath', {0: n('ShaderNodeTexNoise', {'Vector': o, 'Scale': 55, 'Detail': 4}).outputs['Color'], 1: (.030, .030, .030)}, operation='MULTIPLY').outputs[0]}, operation='ADD').outputs[0]; v = n.ramp(n('ShaderNodeTexVoronoi', {'Vector': w, 'Scale': 34}, feature='DISTANCE_TO_EDGE').outputs[0], (0, .42), (.030, 0)); v = n.math('MULTIPLY', v, n.ramp(n.noise(28, 3, .6, o), (.42, 0), (.62, 1))); c = n.mix(v, c, '#8f2d2a'); n.set(b, 'Base Color', c); n.set(b, 'Subsurface Weight', .22); n.set(b, 'Subsurface Radius', (.006, .002, .001)); n.set(b, 'Coat Weight', .5); n.set(b, 'Coat Roughness', .15)
             if les: n.set(b, 'Emission Color', '#ffb03a'); n.set(b, 'Emission Strength', .85)
         return mat(name, f, rough=.4)
     a = bm_('cortex'); ce = bm_('cereb', '#b97f72', '#d6a496'); st = mat('stem', col='#e6cdb4', rough=.4, Subsurface_Weight=.2, Coat_Weight=.4); L = bm_('lesion', '#d98a5a', '#f0b27a', True); ob = atlas('brain', lambda n: L if lit and re.search('Left (inferior frontal|precentral)', n) else ce if 'cerebell' in n.lower() else st if re.search('(?i)pons|medulla|midbrain|callos', n) else a); s = .215/.176; [setattr(o, 'location', (0, -.018, -1.543)) for o in ob]; group(ob, (0, 0, .03), (0, 0, -1.0), s); lathe([(0, 0), (.055, 0), (.057, .004), (.054, .014), (0, .016)], m=wood('#74451f', '#432411', '#9a632f', 'deskwood', 0, .32, 1, .3)); cyl(.004, .06, (0, .0, .01), brass())
@@ -151,7 +155,7 @@ def t_psyche():   # a quiet talk: an armchair, tissues, a warm lamp
     with since() as g: lathe([(0, 0), (.026, 0), (.027, .002), (.004, .006), (.004, .075), (.030, .078), (.031, .081), (0, .082)], m=wood('#74451f', '#432411', '#9a632f', 'deskwood', 0, .32, 1, .3)); box(.018, .012, .007, (.008, 0, .082), plastic('#dfe6e2', .6), r=.001); solid(grid(.012, .010, 8, 8, lambda x, y: .004+.8*abs(x)*.6+.002*sin(y*900), mat('tissue', col='#ffffff', rough=.9)), .0002).location = (.008, 0, .088)
     group(g.objs, (.0, -.075, 0)); lathe([(0, 0), (.02, 0), (.021, .002), (.003, .004), (.0025, .23), (0, .23)], (.0, .11, 0), brass()); lathe([(.026, .205), (.036, .206), (.026, .25), (.0258, .25), (.0355, .206)], (.0, .11, 0), mat('shade', col='#f3dfbd', rough=.8, Emission_Color='#ffca85', Emission_Strength=1.2)); point((0, .11, .225), .5, '#ffc98a', .01)
 @small('college', at=(0, 0, .03), cam=(.30, -.86, .62), fov=27)
-def t_narke(): airway((0, 0, 0), .15) and None; e = S_().objects[-1]
+def t_narke(): airway((0, 0, 0), .15, .56) and None; e = S_().objects[-1]
 @small('college', at=(0, 0, .15), cam=(.36, -1.12, .42))
 def t_endolab():   # the control head of a flexible scope, its tube coiled beside it, a screen behind
     b = plastic('#1d2023', .38); c = chrome(); 
@@ -166,7 +170,7 @@ def scopeview():
     if m: import io; t = Image.open(io.BytesIO(base64.b64decode(m.group(1)))).convert('RGB'); q = min(t.size); t = t.crop(((t.width-q)//2, (t.height-q)//2, (t.width+q)//2, (t.height+q)//2)).resize((590, 590)); mk = Image.new('L', (590, 590), 0); ImageDraw.Draw(mk).ellipse((4, 4, 586, 586), fill=255); im.paste(t, (205, 20), mk)
     return tex.save(im, 'scopeview.png')
 @small('college', at=(0, 0, .13), cam=(.40, -1.08, .38))
-def t_osteon(): kneemodel((-.045, .02, 0), -.35, .80); box(.17, .012, .20, (.115, .075, .012), blackmetal(), r=.004, rot=(-.14, 0, -.28)); quad(.156, .186, (.1135, .0665, .1135), picture(kneefilm(), .3, 1.9), (pi/2-.14, 0, -.28)); goni((.05, -.115, 0))
+def t_osteon(): kneemodel((-.045, .02, 0), -.35, .80); box(.19, .050, .013, (.115, .077, 0), steel(), r=.003, rot=(0, 0, -.28)); box(.17, .012, .20, (.115, .075, .012), blackmetal(), r=.004, rot=(-.14, 0, -.28)); quad(.156, .186, (.1135, .0665, .1135), picture(kneefilm(), .3, 1.9), (pi/2-.14, 0, -.28)); goni((.05, -.115, 0))
 def goni(loc):   # a steel goniometer
     with since() as g: c = steel(); lathe([(.010, 0), (.036, 0), (.036, .0012), (.010, .0012), (.010, 0)], m=c); [group([extrude(rrect(.016, .13, .008, 6, 0, .055), .0012, (0, 0, .0014*(i+1)), c, r=.0003)], (0, 0, 0), (0, 0, a)) for i, a in enumerate((1.35, -.95))]; cyl(.006, .006, (0, 0, 0), brass()); ik = blackmetal(); [box(.0005, .004, .0003, (.032*cos(a), .032*sin(a), .0013), ik, r=0, rot=(0, 0, a+pi/2)) for a in [i*pi/36 for i in range(72)]]
     return group(g.objs, loc)
@@ -359,7 +363,7 @@ del T3['none']
 def t_drugmenu(): bottle((-.075, .045, 0), .125, .032, '#8a4b1c', '#f1efe8', tex.label('dl1', 'TABLETS', '100', '#f7f3e6', '#7b2a1f', 700, 420, '#c96a3a'), .2); bottle((.0, .075, 0), .15, .028, '#8a4b1c', '#2b2f33', tex.label('dl2', 'SYRUP', '100 mL', '#eef4f2', '#17413d', 700, 480, '#4c9a91'), -.1); bottle((.07, .045, 0), .085, .028, '#e9ebe8', '#3b7fb0', tex.label('dl3', 'CAPSULES', '30', '#fbfaf6', '#1c3a4c', 700, 360, '#e2b04d'), -.25, False); strip((-.05, -.055, .0), .5, '#d9574a'); strip((.055, -.06, 0), -.35, '#f2efe6'); [tube([(x, y, .0045), (x+.010*cos(a), y+.010*sin(a), .0045)], .0042, plastic(c, .15, None, .7), fine=0, seg=20) for x, y, a, c in ((.0, -.095, .4, '#c93a2b'), (.012, -.112, 2, '#e8c25a'), (-.012, -.118, 1.2, '#3b7fb0'))]
 def scan(im, d): d.rectangle((0, 0, 720, 1480), fill='#15191c'); d.text((360, 150), 'Scan medicines', font=fnt(46), fill='#fff', anchor='mm'); [d.line(p, fill='#ffd27a', width=12, joint='curve') for p in ([(90, 420), (90, 330), (180, 330)], [(540, 330), (630, 330), (630, 420)], [(90, 900), (90, 990), (180, 990)], [(540, 990), (630, 990), (630, 900)])]; d.rounded_rectangle((200, 440, 520, 880), 24, fill='#cfd4d6'); [d.ellipse((240+(i % 2)*140, 470+(i//2)*82, 300+(i % 2)*140, 530+(i//2)*82), fill='#d9574a') for i in range(10)]; d.rounded_rectangle((60, 1080, 660, 1290), 34, fill='#fff7e6'); d.ellipse((96, 1130, 206, 1240), fill='#c9402e'); d.text((151, 1185), '!', font=fnt(80), fill='#fff', anchor='mm'); d.text((240, 1155), 'These two clash', font=fnt(44), fill='#3a1c14', anchor='lm'); para(d, 240, 1200, 370, 2, '#b39b86', 14, 32)
 @small('phc', at=(0, 0, .085), cam=(.26, -1.02, .40))
-def t_interactions(): phone((.0, .03, .001), (-.22, 0, -.08), ui('scan', scan), 1.12); stand((.0, .05, 0), .95); strip((-.105, -.05, 0), .3, '#d9574a'); strip((.105, -.055, 0), -.3, '#3b7fb0', cap='#f2efe6'); strip((.0, -.118, 0), 1.5, '#e8c25a')
+def t_interactions(): phone((.0, .03, .001), (-.22, 0, -.08), ui('scan', scan), 1.12); stand((.0, .05, 0), .95); strip((-.118, -.040, 0), .42, '#d9574a'); strip((.118, -.045, 0), -.36, '#3b7fb0', cap='#f2efe6'); strip((.004, -.122, 0), 1.5, '#e8c25a')
 @small('phc', at=(0, 0, .035), cam=(.26, -.86, .58))
 def t_antibiogram():   # a real culture plate: lawn of growth, discs, clear rings
     P = [(.0, 0, 9, 'NIT'), (.042, .010, 17, 'MEM'), (.012, .044, 12, 'PTZ'), (-.034, .030, 0, 'CTR'), (-.040, -.018, 14, 'AMK'), (-.006, -.044, 6, 'CIP'), (.034, -.032, 15, 'GEN')]
@@ -439,6 +443,26 @@ def t_staging():   # stages: four steps in pale stone, T N M blocks on them
     st = [('#efe3d2', 'I'), ('#e8cbb4', 'II'), ('#d9a48c', 'III'), ('#b86f60', 'IV')]
     for i, (c, t) in enumerate(st): x = -.099+i*.066; h = .028+i*.030; box(.064, .10, h, (x, .02, 0), stone(c, c, 'stg'+t, .5, 6, .0006), r=.002); text(t, .022, (x, -.0302, h-.0155), brass(), depth=.0008, font=tex.SER)
     w = wood('#c9a47a', '#a9845b', '#dcbc93', 'tnmw', 0, .5, 3); [(box(.030, .030, .030, (-.099+i*.066, .015, .028+i*.030), w, r=.0025, rot=(0, 0, .12*(1-i))), text('TNM'[i], .022, (-.099+i*.066+.0156*sin(.12*(1-i)), .015-.0156*cos(.12*(1-i)), .0432+i*.030), plastic('#5a2d2a', .5), (pi/2, 0, .12*(1-i)), .0003, font=tex.F % 700)) for i in range(3)]
+# ---------------- bedside tools ----------------
+def tapui(im, d):
+    d.rectangle((0, 0, 720, 1480), fill='#0f2f3d'); d.text((360, 170), 'Breathing rate', font=fnt(54), fill='#eef6f6', anchor='mm'); [d.ellipse((360-r, 760-r, 360+r, 760+r), fill=c) for r, c in ((262, '#17465a'), (226, '#1d5a72'), (188, '#2f86a4'))]; d.text((360, 760), 'Tap', font=fnt(84), fill='#ffffff', anchor='mm'); d.text((360, 1140), 'Once for each breath', font=fnt(40, 0), fill='#bcd6dc', anchor='mm')
+    for i, x in enumerate((180, 300, 420, 540)): d.rounded_rectangle((x-46, 1260, x+46, 1352), 26, fill='#17465a'); d.ellipse((x-14, 1292, x+14, 1320), outline='#8fc3d2', width=5)
+def stopwatch(loc, rot=0, r=.027):
+    with since() as g:
+        c = chrome(); lathe([(0, 0), (r*.92, 0), (r, .003), (r*1.02, .008), (r*.97, .0115), (r*.90, .012), (r*.88, .0102), (0, .0102)], m=c, seg=120); cyl(r*.885, .0004, (0, 0, .0102), mat('dialw', col='#f6f2e8', rough=.45), bev=0, seg=96); ik = blackmetal(); re_ = plastic('#b3261e', .3)
+        [box(.0005 if i % 5 else .0010, r*(.07 if i % 5 else .14), .0002, (r*.79*sin(a), r*.79*cos(a), .01062), ik, r=0, rot=(0, 0, -a)) for i, a in enumerate([j*pi/30 for j in range(60)])]; [text(str(v), .0042, (r*.60*sin(v*pi/30), r*.60*cos(v*pi/30)-.0015, .0107), ik, (0, 0, 0), .0001, font=tex.F % 700) for v in range(5, 61, 5)]
+        group([box(.0008, r*.92, .0003, (0, r*.27, 0), re_, r=0)], (0, 0, .0112), (0, 0, -.9)); cyl(.0016, .0012, (0, 0, .0107), c); lathe([(0, r*.0+.0126), (r*.55, .0124), (r*.90, .0116)], m=glass(name='clockglass', thin=True), seg=96)
+        tube([(0, r*1.0, .006), (0, r*1.22, .006)], .0032, c, fine=0); lathe([(0, 0), (.0062, 0), (.0066, .0012), (.0066, .0058), (.0056, .007), (0, .0072)], (0, r*1.22, .006), c, rot=(-pi/2, 0, 0)); [box(.0009, .0056, .0009, (.0066*cos(a), r*1.22+.0036, .006+.0066*sin(a)), c, r=0, base=False) for a in [i*pi/10 for i in range(20)]]
+        tube([(r*.72, r*.72, .006), (r*.86, r*.86, .006)], .0026, c, fine=0); tube([(r*.84, r*.84, .006), (r*.92, r*.92, .006)], .0040, c, fine=0); P = [(.0105*cos(a), r*1.36+.0085*sin(a), .006) for a in [i*2*pi/28 for i in range(28)]]; tube(P, .0012, c, closed=True, fine=0)
+    return group(g.objs, loc, (0, 0, rot))
+def tally(loc, rot=0, sc=1):   # a steel hand counter: four number wheels, a thumb lever, a turning knob
+    with since() as g:
+        c = metal('#c9ccce', .22, 'tallym'); k_ = blackmetal(); lathe([(0, 0), (.0205, 0), (.0225, .002), (.0225, .017), (.0205, .019), (0, .019)], (0, .010, .0225), c, rot=(pi/2, 0, 0), seg=96); box(.034, .019, .010, (0, .0005, 0), c, r=.003); box(.0275, .0012, .0092, (0, -.0094, .0225), k_, r=.0004, base=False)
+        [(box(.0058, .0008, .0078, (-.0102+i*.0068, -.0100, .0225), plastic('#f4f1ea', .4), r=.0002, base=False), text(t, .0064, (-.0102+i*.0068, -.0105, .0204), k_, depth=.0001, font=tex.F % 700)) for i, t in enumerate('0012')]
+        lathe([(0, 0), (.0062, 0), (.0066, .001), (.0066, .0075), (.0056, .0085), (0, .0085)], (.0225, .0005, .0225), c, rot=(0, pi/2, 0)); extrude([(-.006, 0), (.006, 0), (.0075, .013), (.005, .016), (-.005, .016), (-.0075, .013)], .0022, (-.004, .004, .0465), c, r=.0009, rot=(.55, 0, .0)); box(.007, .006, .006, (-.004, .004, .0425), c, r=.001); P = [(0, .021+.013*(1-cos(a)), .0225+.013*sin(a)) for a in [i*2*pi/28 for i in range(28)]]; tube(P, .0013, c, closed=True, fine=0)
+    return group(g.objs, loc, (0, 0, rot), sc)
+@small('ward', at=(0, 0, .06), cam=(.30, -.95, .40))
+def t_acctools(): phone((-.045, .035, .001), (-.20, 0, .10), ui('tapui', tapui), 1.02); stand((-.045, .055, 0), .92); stopwatch((.008, -.062, 0), .45, .031); tally((.088, .004, 0), -.32, 1.22)
 def frame(n, fill=.80):   # set the stone to the size of the thing on it, then aim and zoom so it fills the picture
     import numpy as np; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); P = []; big = None
     for i in dg.object_instances:

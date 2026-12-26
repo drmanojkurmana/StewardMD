@@ -38,7 +38,7 @@ def lab():   # a hospital laboratory in the morning: microscope, blood tubes, cu
     k.reset(); W, Y1, H = 2.5, 2.2, 2.9; wl = paint('#dfe6e1', .6); room(W, -4, Y1, H, wl, VINYL('#b3bbb4', '#98a19b'), back=False); wallhole(-1.0, 1.0, 1.25, 2.45, W, H, Y1, wl); wd = metal('#e2e5e2', .4, 'labal'); window((0, Y1+.1, 1.25), 2.0, 1.2, wd, 3, 1)
     top = stone('#2f3a3b', '#212a2b', 'labtop', .3, 8, .0004); cab = enamel('#e8ebe6'); hd = steel(); box(2*W, .68, .04, (0, Y1-.34, .87), top, r=.006); [(box(.60, .03, .72, (x, Y1-.66, .12), cab, r=.008), tube([(x+.20, Y1-.69, .74), (x+.20, Y1-.69, .60)], .006, hd)) for x in [-2.18+i*.622 for i in range(8)]]; box(2*W, .60, .12, (0, Y1-.32, 0), blackmetal(), r=0)
     microscope((-.36, Y1-.42, .91), .35, 1.35); rack((.12, Y1-.52, .91), .15, 1.5); centrifuge((.92, Y1-.36, .91), -.1); mt = M_petri = None
-    for i, (x, y, z) in enumerate(((.46, .46, 0), (.46, .46, .02), (.46, .46, .04), (.58, .60, 0))): lathe([(0, 0), (.045, 0), (.045, .016), (0, .016)], (x, Y1-y, .911+z), glass('#f3f7f8', .02, 'syrb', thin=True)); cyl(.0425, .007, (x, Y1-y, .913+z), mat('agar%d' % (i % 2), col=['#c9973f', '#9b2a22'][i % 2], rough=.25, Subsurface_Weight=.3), bev=0)
+    for i, (x, y, z) in enumerate(((.46, .46, 0), (.46, .46, .02), (.40, .66, 0), (.58, .60, 0))): lathe([(0, 0), (.045, 0), (.045, .016), (0, .016)], (x, Y1-y, .911+z), glass('#f3f7f8', .02, 'syrb', thin=True)); cyl(.0425, .007, (x, Y1-y, .913+z), mat('agar%d' % i, col=['#d9b56a', '#8e2a24', '#e0c98f', '#8e2a24'][i], rough=.25, Subsurface_Weight=.3), bev=0)
     for z in (1.42, 1.80): [box(.80, .24, .025, (x_, Y1-.12, z), wood('#c9a47a', '#a9845b', '#dcbc93', 'labsh', 0, .5), r=.003) for x_ in (-1.62, 1.62)]
     r = random.Random(3)
     for x_ in (-1.62, 1.62):

@@ -99,7 +99,7 @@ def eyechair(loc, rot=0, col='#7c2f2a'):
     return group(g.objs, loc, (0, 0, rot))
 def ent():   # ear, nose and throat: treatment unit, scope tower with a live view of the ear drum
     k.reset(); W, Y1, H = 2.4, 2.3, 2.9; wl = paint('#d8d3c5', .6); room(W, -4, Y1, H, wl, VINYL('#bcb4a4', '#a49b8a')); wp = wood('#a98055', '#86613c', '#c39d70', 'wpanel', 2, .4, .8); [box(.24, .03, H, (-2.28+i*.248, Y1-.015, 0), wp, r=.004) for i in range(8)]
-    eyechair((-.05, .95, 0), .55, '#1f5a5e'); entunit((1.35, 1.75, 0), -.35); scope((-1.35, 1.35, 0), .45); headmirror((.98, 1.55, .905)); stool((.70, .02, 0), .5); im = tex.poster('earp', 'THE EAR', '', '#efe7d4', '#23414a', w=1000, h=700, art=earart); box(.92, .025, .66, (.45, Y1-.012, 1.48), blackmetal(), r=.006); quad(.87, .61, (.45, Y1-.0262, 1.81), picture(im, .5)); lamparm((.55, 1.75, 1.75), (-.02, .8, 1.25))
+    eyechair((-.05, .95, 0), .55, '#1f5a5e'); entunit((1.35, 1.75, 0), -.35); scope((-1.35, 1.35, 0), .45); headmirror((.98, 1.55, .905)); stool((.70, .02, 0), .5); im = tex.D+'earposter.png'; box(.92, .025, .66, (.45, Y1-.012, 1.48), blackmetal(), r=.006); quad(.87, .61, (.45, Y1-.0262, 1.81), picture(im, .5)); lamparm((-.62, 1.75, 1.95), (-.05, .9, 1.25))
     ceilinglights((-1.3, 1.3), (-.8,), H, (.6, .6), 18, '#fff1dc'); area((.4, -3.4, 2.6), (0, .9, 1), (2.4, 1.2), 44, '#ffefdb'); area((-1.2, 1.9, 2.8), (-1.2, 2.2, 1), (1.8, .1), 14, '#ffd3a0'); world((.5, .5, .5), .12); camera((.0, -2.3, 1.45), (0, .9, 1.16), 58, fstop=5, focus=(0, .7, 1.0))
 ent.near, ent.far, ent.exp = 1.7, 7, .45
 def earart(im, d):
@@ -128,18 +128,16 @@ def headmirror(loc):   # the old ENT sign: a round mirror with a hole, on its ba
         lathe([(.008, .0), (.03, .004), (.046, .012), (.048, .012), (.031, .001), (.008, -.003), (.008, 0)], (0, -.09, .055), chrome(), rot=(1.25, 0, 0)); tube([(.085*cos(a), .02+.10*sin(a), .02) for a in [i*pi/20 for i in range(40)]], .007, plastic('#24282b', .5), closed=True, fine=0); ball(.008, (0, -.080, .04), blackmetal())
     return group(g.objs, loc, (0, 0, .4), 1.3)
 def lamparm(p, aim):
-    p = Vector(p); e = enamel('#e2e4e0'); tube([(p.x+.2, 2.28, p.z-.1), (p.x+.25, 2.0, p.z+.1), p], .014, e); 
+    p = Vector(p); e = enamel('#e2e4e0'); tube([(p.x+.2, 2.28, p.z-.1), (p.x+.25, 2.0, p.z+.1), p], .014, e); cyl(.045, .02, (p.x+.2, 2.27, p.z-.1), e, rot=(pi/2, 0, 0), base=False); 
     with since() as g: lathe([(0, .06), (.03, .058), (.075, .02), (.08, 0), (.076, 0)], m=e); lathe([(0, .004), (.075, .002)], m=glow('#fff3dc', 14, 'examlamp'))
     group(g.objs, p, (p-Vector(aim)).to_track_quat('Z', 'Y').to_euler()); spot(p, aim, 22, '#fff0d8', 50, .8, .05)
 def radio():   # radiology: the CT scanner under a sky ceiling
     k.reset(); W, Y1, H = 2.9, 3.2, 3.0; wl = paint('#d5dbdc', .55); room(W, -4, Y1, H, wl, wood('#c5a279', '#a5835b', '#d8b88f', 'ctfloor', 1, .35, 1, .15, (.18, 1.5))); w2 = wood('#b08a60', '#8c6a45', '#c9a478', 'ctwall', 2, .42); [box(.09, .04, H, (-2.85+i*.13, Y1-.02, 0), w2, r=.006) for i in range(45)]
     ct((0, 1.75, 0)); box(1.05, .05, .9, (-W+.03, .6, 1.05), blackmetal(), r=.01, rot=(0, 0, pi/2)); quad(.98, .82, (-W+.058, .6, 1.5), glass('#9fc0c4', .02, 'ctwin'), (pi/2, 0, pi/2)); trolley((2.25, .55, 0), -.4, .7, .45); tray((2.25, .55, .875)); injector((1.85, 1.35, 0), -.5)
-    im = skyart(); [(box(.98, .98, .02, (x, y, H-.02), enamel('#f3f2ee'), r=.002), quad(.93, .93, (x, y, H-.0215), picture(im, .5, 3.0, 'skyceil%d%d' % (x > 0, y > 1)), (pi, 0, pi/2*(x > 0)))) for x in (-.5, .5) for y in (.2, 1.2)]; area((0, .7, H-.05), (0, .7, 0), (2, 2), 74, '#e3efff'); ceilinglights((-2.1, 2.1), (-1.0, 1.2), H, (.2, 1.6), 14, '#ffe9cf'); area((0, -3.7, 2.4), (0, 1, 1), (3, 1.4), 34, '#fff1e0'); world((.5, .55, .6), .12); camera((-.05, -2.9, 1.5), (0, 1.0, 1.2), 60, fstop=6.3, focus=(0, .8, 1))
+    im = skyart(); [(box(.98, .98, .02, (x, y, H-.02), enamel('#f3f2ee'), r=.002), quad(.93, .93, (x, y, H-.0215), picture(im[int(x > 0)][int(y < 1)], .5, 2.1, 'skyceil%d%d' % (x > 0, y > 1)), (pi, 0, 0))) for x in (-.5, .5) for y in (.2, 1.2)]; area((0, .7, H-.05), (0, .7, 0), (2, 2), 74, '#e3efff'); ceilinglights((-2.1, 2.1), (-1.0, 1.2), H, (.2, 1.6), 14, '#ffe9cf'); area((0, -3.7, 2.4), (0, 1, 1), (3, 1.4), 34, '#fff1e0'); world((.5, .55, .6), .12); camera((-.05, -2.9, 1.5), (0, 1.0, 1.2), 60, fstop=6.3, focus=(0, .8, 1))
 radio.near, radio.far, radio.exp = 2, 8, .3
 def skyart():
-    import numpy as np; from PIL import Image; p = tex.D+'skyart.png'
-    if os.path.exists(p): return p
-    N_ = 512; a = np.zeros((N_, N_)); [a.__setitem__((j, i), fbm(i/110, j/110, 3, 6)) for j in range(N_) for i in range(N_)]; c = np.clip((a-.02)*2.6, 0, 1)[..., None]; top = np.array([.36, .60, .86]); im = top*(1-c)+np.array([1, .99, .97])*c; return tex.save(Image.fromarray((np.clip(im, 0, 1)*255).astype('uint8')).resize((1024, 1024), 3), 'skyart.png')
+    import skyart as sk; return sk.make()
 def ct(loc, rot=0):
     with since() as g:
         e = plastic('#edeeeb', .22, 'ctshell', .5, .0001); tr = plastic('#c9d6da', .25, 'cttrim', .4, .0001); dk = plastic('#22272b', .3); N_ = 128
@@ -159,22 +157,15 @@ def injector(loc, rot=0):
 def cath():   # cardiology: the cath lab, coronary arteries on the screens
     k.reset(); W, Y1, H = 2.9, 3.0, 3.1; wl = paint('#a9b6bd', .5); room(W, -4, Y1, H, wl, VINYL('#5f6c74', '#4d5960'), paint('#c6ced2', .7)); [box(.96, .03, 2.4, (-2.4+i*.98, Y1-.015, .1), plastic('#8fa1aa' if i % 2 else '#9cadb5', .4, None, .1), r=.004) for i in range(6)]
     carm((-.25, 1.35, 0)); cathtable((0, .75, 0)); an = angio(); 
-    for i, (x, z, w, h, p) in enumerate(((.72, 1.86, .74, .50, an[0]), (1.42, 1.86, .60, .50, an[1]), (.72, 1.38, .74, .36, monpic('icu', ('ecg', 'art', 'spo2', 'resp', 'co2'))), (1.42, 1.38, .60, .36, monpic('mon1', ('ecg', 'spo2', 'resp'))))): extrude(rrect(w, h, .012), .05, (x, 1.75, z+.0), plastic('#1d2124', .4), r=.006, rot=(pi/2, 0, 0)); screen(w-.03, h-.03, (x, 1.6985, z), p, emit=1.7)
-    [tube([(x, 1.8, 2.12), (x, 1.8, H)], .025, enamel(), fine=0) for x in (.72, 1.42)]; box(1.5, .05, .05, (1.05, 1.8, 2.10), enamel(), r=.01); otlight((-1.15, .75, 2.3), (-.1, .6, 1.0), .24, 5, 24, (-1.5, 1.2, H)); trolley((-1.75, .2, 0), .35, .85, .5, .9); instruments((-1.75, .2, .905), .35, '#2c5f8a', 4); apron((-2.6, 2.86, 1.75)); ivpole((-.95, 1.95, 0), 0, 1.95, 2, 1); shield((.62, .95, 0))
+    for i, (x, z, w, h, p) in enumerate(((.72, 1.86, .74, .50, an[0]), (1.42, 1.86, .60, .50, an[1]), (.72, 1.38, .74, .36, monpic('icu', ('ecg', 'art', 'spo2', 'resp', 'co2'))), (1.42, 1.38, .60, .36, monpic('mon1', ('ecg', 'spo2', 'resp'))))): extrude(rrect(w, h, .012), .05, (x, 1.75, z+.0), plastic('#1d2124', .4), r=.006, rot=(pi/2, 0, 0)); screen(w-.03, h-.03, (x, 1.6985, z), p, emit=1.15 if z > 1.6 else 1.7)
+    [tube([(x, 1.8, 2.12), (x, 1.8, H)], .025, enamel(), fine=0) for x in (.72, 1.42)]; box(1.5, .05, .05, (1.05, 1.8, 2.10), enamel(), r=.01); otlight((-1.15, .75, 2.3), (-.1, .6, 1.0), .24, 5, 24, (-1.5, 1.2, H)); trolley((-1.75, .2, 0), .35, .85, .5, .9); instruments((-1.75, .2, .905), .35, '#2c5f8a', 4); apron((-2.6, 2.86, 1.75)); ivpole((-.95, 1.95, 0), 0, 1.95, 2, 1)
     ceilinglights((-1.7, 1.7), (-1.2, .9), H, (.3, 1.2), 9, '#dfeaff'); area((-.4, -3.7, 2.6), (0, .8, 1), (3, 1.2), 24, '#e6efff'); area((-2.4, 1, 2.8), (-.4, .8, 1), (.6, .6), 16, '#ffd9b0'); world((.4, .5, .6), .08); camera((.12, -2.75, 1.52), (.12, 1.0, 1.32), 60, fstop=5.6, focus=(.1, .8, 1.2))
 cath.near, cath.far, cath.exp = 1.8, 8, .45
-def angio():   # contrast in the coronary arteries: the true vessels of the atlas, seen through
-    P = tex.D+'angio0.png'
-    if os.path.exists(P): return [P, tex.D+'angio1.png']
-    import numpy as np, re; from PIL import Image, ImageFilter; L = [q for q in json.load(open(A+'bp/heart.json')) if re.search('coronary artery', q['n'])]
-    for vi, (az, side) in enumerate(((.5, 'left'), (-.7, 'right'))):
-        W_, H_ = 960, 640; a = np.zeros((H_, W_)); pts = [np.array(q['p']).reshape(-1, 3) for q in L if side in q['n'].lower()]; allp = np.concatenate(pts); c = allp.mean(0); s = 520/(np.ptp(allp[:, 2])+.02)
-        for p in pts:
-            q = p-c; x = (q[:, 0]*cos(az)-q[:, 1]*sin(az))*s+W_/2; z = H_/2-q[:, 2]*s
-            for u, v in zip(x.astype(int), z.astype(int)):
-                if 0 <= u < W_ and 0 <= v < H_: a[v, u] += 1
-        im = Image.fromarray((np.clip(a, 0, 6)/6*255).astype('uint8')).filter(ImageFilter.GaussianBlur(4)); m = np.clip(np.asarray(im).astype(float)/38, 0, 1); y, x = np.mgrid[0:H_, 0:W_]; bg = 150+38*np.sin(x/310+.4)*np.cos(y/260)-26*np.exp(-((x-W_*.8)/90)**2)+8*np.sin((x*.6+y)/60); [bg.__iadd__(9*np.exp(-(((y+x*.25-140*i) % 700-60)/14)**2)) for i in range(4)]; out = np.clip(bg*(1-.72*m**.8)+np.random.default_rng(vi).normal(0, 5, bg.shape), 0, 255); im = Image.fromarray(out.astype('uint8')).filter(ImageFilter.GaussianBlur(1.1)); tex.save(im.convert('RGB'), f'angio{vi}.png')
-    return [P, tex.D+'angio1.png']
+def angio():   # contrast in the coronary arteries, by thickness along each ray (angio.py)
+    import angio as an; L, R = tex.D+'ang_3.png', tex.D+'angr_1.png'
+    if not os.path.exists(L): an.film('left', -.9, -.3, 'ang_3.png')
+    if not os.path.exists(R): an.film('right', -.7, 0, 'angr_1.png')
+    return [L, R]
 def carm(loc, rot=0):
     with since() as g:
         e = plastic('#eceeec', .22, 'ctshell', .5, .0001); dk = plastic('#2b3034', .35); R = .92; c = Vector((0, 0, 1.12)); pt = lambda a, r=R: Vector((r*cos(a), 0, 1.12+r*sin(a)))

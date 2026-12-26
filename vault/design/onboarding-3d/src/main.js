@@ -151,6 +151,6 @@ if (HOST) { // inside StewardMD
   document.body.classList.add('app'); if (HOST.pre) document.body.classList.add('pre'); const inset = () => { const i = HOST.insets(); document.documentElement.style.setProperty('--sat', i.top + 'px'); document.documentElement.style.setProperty('--sab', i.bottom + 'px'); }; inset(); addEventListener('resize', inset);
   window.SMD_OB3D_BACK = () => { if (S.tale) window.SMD_STORY.abort(); else if (S.step || S.list) back(); else return false; return true; }; // Android back
 }
-window.SMD_OB3D = { state: S, roles: ROLES, go, setRole, setSpec, openTry, focusTool, makeFirst, tools, plates: V, rooms: PLACE_ROOM, roomOf, get run() { return run; }, pictureOf,
+window.SMD_OB3D = { state: S, roles: ROLES, specs: SPECS, go, setRole, setSpec, openTry, focusTool, makeFirst, tools, plates: V, rooms: PLACE_ROOM, roomOf, get run() { return run; }, pictureOf,
   // test hook: waits for the picture this screen asks for, then draws one still frame
   async settle(tx = 0, ty = 0, t = 40) { const id = pictureOf(); if (id) await V.show(id, { quick: true }); V.tilt.tx = tx; V.tilt.ty = ty; V.snap(); for (let i = 0; i < 3; i++) V.draw(t + i, .5); V.tilt.tx = V.tilt.ty = 0; } };

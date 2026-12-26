@@ -141,9 +141,9 @@ def stool(loc, rot=0):
     for o in list(c.objects):
         if o.name.startswith('hammer'): c.objects.unlink(o)
     return put(c, loc, rot, 1)
-def cylinder_o2(loc, h=1.25, r=.10, col='#1d1f22'):
+def cylinder_o2(loc, h=1.25, r=.10, col='#1d1f22', top='#f2f1ec'):   # Indian colours: oxygen black with a white shoulder; nitrous oxide blue all over
     with since() as g:
-        m = plastic(col, .4, None, .2); lathe([(0, 0), (r*.95, 0), (r, .02), (r, h*.82), (r*.8, h*.92), (r*.32, h*.965), (r*.32, h*.98), (0, h*.98)], m=m); lathe([(r*1.002, h*.76), (r*1.003, h*.82), (r*.805, h*.921), (r*.33, h*.966)], m=enamel('#f2f1ec')); b = brass(); cyl(.016, .08, (0, 0, h*.97), b); cyl(.012, .09, (0, 0, h+.02), b, rot=(pi/2, 0, 0)); lathe([(0, 0), (.032, 0), (.034, .01), (.03, .02), (0, .02)], (0, -.09, h+.045), chrome(), rot=(pi/2, 0, 0)); cyl(.027, .001, (0, -.111, h+.045), enamel(), rot=(pi/2, 0, 0), bev=0)
+        m = plastic(col, .4, None, .2); lathe([(0, 0), (r*.95, 0), (r, .02), (r, h*.82), (r*.8, h*.92), (r*.32, h*.965), (r*.32, h*.98), (0, h*.98)], m=m); lathe([(r*1.002, h*.76), (r*1.003, h*.82), (r*.805, h*.921), (r*.33, h*.966)], m=enamel(top)); b = brass(); cyl(.016, .08, (0, 0, h*.97), b); cyl(.012, .09, (0, 0, h+.02), b, rot=(pi/2, 0, 0)); lathe([(0, 0), (.032, 0), (.034, .01), (.03, .02), (0, .02)], (0, -.09, h+.045), chrome(), rot=(pi/2, 0, 0)); cyl(.027, .001, (0, -.111, h+.045), enamel(), rot=(pi/2, 0, 0), bev=0)
     return group(g.objs, loc, (0, 0, .4))
 def dispenser(loc, rot=0):
     with since() as g: box(.12, .10, .24, (0, -.05, 0), enamel('#f1f1ec'), r=.02, base=False); box(.08, .004, .05, (0, -.101, .05), plastic('#4c9a91', .2), r=.004, base=False); box(.05, .05, .02, (0, -.055, -.125), plastic('#4a4f53', .4), r=.006, base=False)
