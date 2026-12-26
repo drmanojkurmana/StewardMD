@@ -24,8 +24,10 @@ html.psy-lift .mc-overlay { z-index: 1300; }
 html.psy-lift body .sbref-overlay, html.psy-lift body.ui-v2 .sbref-overlay { z-index: 1300 !important; }
 
 /* five hub tabs on a phone: words only */
-.psy-root .ln-tabs5 button { padding: 0 2px; gap: 5px; min-width: 0; min-height: 46px; flex: 1 1 auto; }
+.psy-root .ln-tabs5 button { padding: 0 2px; gap: 5px; min-width: 0; min-height: 50px; flex: 1 1 auto; }
 @media (max-width: 520px) { .psy-root .ln-tabs5 button { font-size: 14px; } .psy-root .ln-tabs5 .smd-ico { display: none; } }
+/* Auto fit zooms the page to 0.9 under 340 px (home.js autoFitD), so 44 px needs 50 px here */
+@media (max-width: 339px) { .psy-root .sp-scroll button:not(.ln-hot):not(.smd-search-clear) { min-height: 50px; } }
 
 /* ---- text ---- */
 .psy-root .psy { font-size: 16px; line-height: 1.5; padding-bottom: 28px; }
