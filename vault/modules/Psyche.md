@@ -12,3 +12,5 @@
 - Learn: 10 lessons. After a change run `node tools/tokos-learn-index.mjs psyche/learn`, then `git checkout docs/tokos/competency-coverage.md`, which that tool also rewrites.
 - `psyche/reviews.json` holds the owner's check of the two lesson units and four content files. A psychiatrist's sign-off, if one is made, goes through Review Desk. After a content change, set that file back to `ai_drafted`.
 - Tests: `test/psyche-*.test.mjs` and `test/run-psyche-ui.mjs` (GitHub Actions: Psyche UI).
+
+See also [[Accessories]] (added 2026-12-27) for the Watch, AirPods, Pencil, camera and timeline tools that open from this module.

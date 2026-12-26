@@ -197,3 +197,6 @@
   .ots-root .ol-plate { width: min(100%, 520px, 66vh); }
 }
 @media (min-width: 760px) and (max-height: 560px) { .ots-root .ol-plate { width: min(100%, 78vh); } }
+
+/* Live vertigo coach (otos-live.js) */
+#smdOtos .ovl-num { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; } #smdOtos .ovl-num div { border: 1px solid currentColor; border-radius: 14px; padding: 12px; text-align: center; } #smdOtos .ovl-num b { display: block; font-size: 40px; font-variant-numeric: tabular-nums; } #smdOtos .ovl-num span { font-size: 14.5px; }

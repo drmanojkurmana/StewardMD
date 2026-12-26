@@ -146,6 +146,14 @@ test("watch merge by id: no duplicates, out-of-order sorted", () => {
   assert.deepEqual(E.computeCounts(s.events), { epi: 1, shocks: 1 });
 });
 
+test("a detected pause keeps tenths, so ten seconds reads ten", () => {
+  const sess = E.newSession("adult", { wallNow: 0 });
+  E.mergeWatchEvents(sess, [{ id: "p", elapsed: 59.96, kind: "pauseStart" }, { id: "r", elapsed: 69.94, kind: "resume" }]);
+  const d = E.debriefStats(sess.events, 120);
+  assert.equal(d.pauseSeconds, 10);
+  assert.equal(d.longestPauseSeconds, 10);
+});
+
 test("watch elapsed uses receivedAtMs", () => {
   assert.equal(E.watchElapsed({ elapsed: 252, receivedAtMs: 10000 }, 15000), 257);
   assert.equal(E.watchElapsed({ elapsed: 10, receivedAtMs: 20000 }, 15000), 10);

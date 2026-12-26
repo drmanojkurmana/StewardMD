@@ -41,7 +41,7 @@ fun codeSheetJson(model: CodeBlueModel, metrics: SheetMetrics = SheetMetrics()):
             JsonObject(
                 mapOf(
                     "id" to JsonPrimitive(e.id),
-                    "elapsed" to JsonPrimitive(e.elapsedSeconds),
+                    "elapsed" to (if (e.atMs == null) JsonPrimitive(e.elapsedSeconds) else JsonPrimitive(e.exactSeconds)),
                     "kind" to JsonPrimitive(kindSerial(e.kind)),
                     "label" to JsonPrimitive(e.text),
                     "edited" to JsonPrimitive(e.edited),

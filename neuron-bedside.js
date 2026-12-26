@@ -26,13 +26,13 @@
     st.view = "hub"; st.onBack = null;
     if (!data && !failed) load();
     var body = data ? data.groups.map(function (g) {
-      return '<h2 class="sp-h2">' + h(g.title) + '</h2><ul class="sp-rows">' + g.items.map(function (x) {
+      return '<h2 class="sp-h2">' + h(g.title) + "</h2>" + '<ul class="sp-rows">' + g.items.map(function (x) {
         return I.row("nbopen", ' data-t="' + esc(x.id) + '"', I.tile(ICON[x.kind]), h(x.title), h(x.line), "");
       }).join("") + "</ul>";
     }).join("") + '<p class="sp-note">' + h(STR.unit) + "</p>"
       : failed ? '<div class="ol-empty" role="alert"><p>' + h(STR.err) + '</p><button type="button" class="sp-btn sec" data-act="nbretry">' + L.h("retry") + "</button></div>"
       : '<p class="ol-empty" role="status">' + L.h("loading") + "</p>";
-    I.paint(I.markTop(L.h("sub")) + '<div class="sp-scroll sp-pad"><div class="sp-col">' + host._learn.tabs("bedside") + body + "</div></div>", focusSel);
+    I.paint(I.markTop(L.h("sub")) + '<div class="sp-scroll sp-pad"><div class="sp-col">' + host._learn.tabs("bedside") + (host._exam ? host._exam.row() : "") + body + "</div></div>", focusSel);
   }
   function find(id) { var r = null; data.groups.forEach(function (g) { g.items.forEach(function (x) { if (x.id === id) r = x; }); }); return r; }
 

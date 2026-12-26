@@ -13581,3 +13581,16 @@ the boxes behind the labels melt away; the words stay readable.
 
 **Why.** Owner, with two phone pictures: muscles not clearly visible, buttons not right for dark or light, "not too dark or
 not too light keeping same premiumness".
+
+## 2026-12-27 · Accessory features: 47 items from one plan, built in the cloud, finished on the Mac
+
+**Decision.** Built the web side of all packages behind `accessory-flags.js`, in one shared frame (`accessory-shell.js`). Native code
+(Apple Watch, Wear OS, AirPods and research sensor plugins) is one pull request, so the app is installed once. See [[Accessories]].
+
+**Why.** The owner asked for everything that can be done without the Mac, then one prompt for the rest. Native code cannot be built or tried
+on a device in the cloud, so it stays open until the Mac has done so.
+
+**Rules.** No score, band or cut-off without a named reference. No pass or fail where none was found (Epley positions, foot vibration,
+drawing tests, pupils). Research tools stay off until a device test and the owner's word.
+
+**Corrected.** Code Blue pauses were logged about 3 s short and the compression fraction read high. Pauses now start at the last compression.

@@ -119,6 +119,7 @@
     return {
       v: 1, mode: normMode(mode), training: opts.training === true,
       events: [], rosc: false, hadRosc: false, checks: {},
+      drill: opts.drill === true, firstCompressionAt: null,
       cycleStart: 0, seq: 0, undo: [], createdWall: wall,
       link: null, ventCue: true, scene: normScene(opts.scene)
     };
@@ -138,6 +139,7 @@
       case "procedure": return "Procedure";
       case "reArrest": return "Re-arrest";
       case "modeSet": return "Mode set";
+      case "recognised": return "Arrest recognised";
       default: return "Note";
     }
   }
@@ -146,7 +148,7 @@
     sess.seq += 1;
     var ev = {
       id: "ev-" + sess.seq,
-      elapsed: Math.max(0, Math.floor(elapsed || 0)),
+      elapsed: eventTime(kind, elapsed),
       kind: kind, label: label || defaultLabel(kind), edited: false, source: "phone"
     };
     sess.events.push(ev);
@@ -751,8 +753,11 @@
       startedAtWallClock: sess.createdWall,
       elapsedAtSave: Math.max(0, Math.floor(elapsed || 0)),
       events: sess.events.map(function (e) {
-        return { id: e.id, elapsed: e.elapsed, kind: e.kind, label: e.label, edited: !!e.edited };
+        var o = { id: e.id, elapsed: e.elapsed, kind: e.kind, label: e.label, edited: !!e.edited };
+        if (e.role) o.role = e.role;
+        return o;
       }),
+      drill: sess.drill === true, firstCompressionAt: sess.firstCompressionAt,
       adrenalineCount: counts.epi, shockCount: counts.shocks,
       rosc: sess.rosc, hadRosc: sess.hadRosc, checklistTicks: sess.checks,
       cycleStart: sess.cycleStart, seq: sess.seq,
@@ -792,11 +797,13 @@
     if ((wallNow - snap.savedAtWallClock) > STALENESS_MS) {
       return { ok: "discard", reason: "stale" };
     }
-    var sess = newSession(snap.mode, { training: snap.training === true, wallNow: snap.startedAtWallClock });
+    var sess = newSession(snap.mode, { training: snap.training === true, drill: snap.drill === true, wallNow: snap.startedAtWallClock });
+    sess.firstCompressionAt = typeof snap.firstCompressionAt === "number" ? snap.firstCompressionAt : null;
     sess.events = (snap.events || []).map(function (e, i) {
       return {
+        role: e.role || undefined,
         id: e.id || ("ev-" + (i + 1)),
-        elapsed: Math.max(0, Math.floor(e.elapsed || 0)),
+        elapsed: eventTime(e.kind, e.elapsed),
         kind: e.kind || "note", label: e.label || "Note", edited: e.edited === true
       };
     });
@@ -810,7 +817,7 @@
     sess.seq = snap.seq || sess.events.length;
     sess.undo = [];
     var elapsed = Math.max(0, Math.floor(snap.elapsedAtSave || 0));
-    if (snap.running !== false && !snap.paused) {
+    if (snap.running !== false) {
       elapsed += Math.max(0, Math.floor((wallNow - snap.savedAtWallClock) / 1000));
     }
     return { ok: "resume", session: sess, elapsed: elapsed };
@@ -829,14 +836,17 @@
       durationSeconds: elapsed,
       cycles: Math.floor(elapsed / interval),
       events: sess.events.map(function (e) {
-        return { id: e.id, elapsed: e.elapsed, kind: e.kind, label: e.label, edited: !!e.edited };
+        var o = { id: e.id, elapsed: e.elapsed, kind: e.kind, label: e.label, edited: !!e.edited };
+        if (e.role) o.role = e.role;
+        return o;
       }),
+      firstCompressionAt: sess.firstCompressionAt == null ? undefined : sess.firstCompressionAt,
       summary: {
         compressions: 0, averageRateCPM: 0, compressionFractionPct: null,
         targetRatePct: 0, shockCount: counts.shocks,
         adrenalineCount: counts.epi, rosc: sess.rosc === true
       },
-      training: sess.training === true,
+      training: sess.training === true || sess.drill === true,
       scene: normScene(sess.scene),
       disclaimer: MOTION_NOTE
     };
@@ -905,19 +915,26 @@
     cues.sort(function (a, b) { return a.atMs - b.atMs; });
     return cues.slice(0, 64);
   }
-  var WATCH_KINDS = ["cprStart", "shock", "drug", "pauseStart", "resume", "switchCompressor", "rosc", "cprEnd", "rhythm", "procedure", "reArrest", "note", "modeSet"];
+  var WATCH_KINDS = ["cprStart", "shock", "drug", "pauseStart", "resume", "switchCompressor", "rosc", "cprEnd", "rhythm", "procedure", "reArrest", "note", "modeSet", "recognised"];
+  /* A detected pause keeps tenths of a second: rounding both ends to whole seconds could make it a second long or short. */
+  function eventTime(kind, sec) {
+    var t = Math.max(0, Number(sec) || 0);
+    return kind === "pauseStart" || kind === "resume" ? Math.round(t * 10) / 10 : Math.floor(t);
+  }
   function mapWatchEvent(e) {
     if (!e || e.id == null || e.id === "") return null;
     if (WATCH_KINDS.indexOf(e.kind) < 0) return null;
     var id = String(e.id); if (id.indexOf("w-") !== 0) id = "w-" + id;
-    return { id: id, elapsed: Math.max(0, Math.floor(Number(e.elapsed) || 0)), kind: e.kind, label: String(e.label || defaultLabel(e.kind)).slice(0, 280), source: "watch", edited: false };
+    return { id: id, elapsed: eventTime(e.kind, e.elapsed), kind: e.kind, label: String(e.label || defaultLabel(e.kind)).slice(0, 280), source: "watch", edited: false };
   }
-  function mergeWatchEvents(sess, events) {
+  function mergeWatchEvents(sess, events, shift) {
     if (!sess || !Array.isArray(events)) return [];
     var seen = {}; sess.events.forEach(function (e) { seen[e.id] = 1; });
     var added = [];
     events.map(mapWatchEvent).filter(Boolean).sort(function (a, b) { return a.elapsed - b.elapsed; }).forEach(function (ev) {
-      if (seen[ev.id]) return; seen[ev.id] = 1; sess.events.push(ev); added.push(ev);
+      if (seen[ev.id]) return; seen[ev.id] = 1;
+      if (shift) ev.elapsed = eventTime(ev.kind, ev.elapsed + shift); // a team phone keeps the lead's clock, not its watch's
+      sess.events.push(ev); added.push(ev);
       if (ev.kind === "rosc") { sess.rosc = true; sess.hadRosc = true; }
     });
     if (added.length) { sess.events.sort(function (a, b) { return a.elapsed - b.elapsed; }); syncCycleStart(sess); }
@@ -938,6 +955,7 @@
     mergeWatchEvents(sess2, (state && state.events) || []);
     sess2.seq = sess2.events.length;
     if (state && state.rosc) { sess2.rosc = true; sess2.hadRosc = true; }
+    if (state && typeof state.firstCompressionAt === "number") sess2.firstCompressionAt = state.firstCompressionAt;
     return { session: sess2, elapsed: elapsed };
   }
 
@@ -968,7 +986,7 @@
     takeSnapshot: takeSnapshot, saveSnapshot: saveSnapshot,
     loadSnapshot: loadSnapshot, clearSnapshot: clearSnapshot,
     restoreSnapshot: restoreSnapshot, buildPayload: buildPayload,
-    nativeCueSchedule: nativeCueSchedule, mapWatchEvent: mapWatchEvent,
+    nativeCueSchedule: nativeCueSchedule, mapWatchEvent: mapWatchEvent, eventTime: eventTime,
     mergeWatchEvents: mergeWatchEvents, watchElapsed: watchElapsed, buildWatchSession: buildWatchSession,
     allCopySamples: allCopySamples
   };
@@ -1007,6 +1025,11 @@
       return (C.Plugins && C.Plugins.WatchBridge) || null;
     } catch (e) { return null; }
   }
+  /* The team module (codeblue-team.js), or null when it is off or not loaded. */
+  function Team() { try { var T = typeof window !== "undefined" && window.CodeBlueTeam; return T && T.on() ? T : null; } catch (e) { return null; } }
+  function Report() { try { return (typeof window !== "undefined" && window.CodeBlueReport) || null; } catch (e) { return null; } }
+  function say(A, key) { var T = Team(); if (!T || T.hears(key)) A.speak(key); }
+  function roleTicks() { var T = Team(); return !T || T.ticks(); }
   function nativeAudioActive() { var A = Audio(); try { return !!(A && A.nativeActive && A.nativeActive()); } catch (e) { return false; } }
   function scheduleNativeCues() {
     var A = Audio();
@@ -1015,7 +1038,9 @@
       if (!A.nativeActive || !A.nativeActive()) return false;
       if (view !== "running" || paused || sess.rosc) { A.setCues([]); return true; }
       var o = engOpts();
-      return A.setCues(nativeCueSchedule(sess, nowElapsed(), { nowMs: Date.now(), intervalSec: o.intervalSec, headsUpSec: o.headsUpSec, epiIntervalMin: o.epiIntervalMin, paused: paused }));
+      var cues = nativeCueSchedule(sess, nowElapsed(), { nowMs: Date.now(), intervalSec: o.intervalSec, headsUpSec: o.headsUpSec, epiIntervalMin: o.epiIntervalMin, paused: paused }), T = Team();
+      if (T) cues = cues.filter(function (c) { for (var k in NATIVE_PHRASES) if (NATIVE_PHRASES[k] === c.speak) return T.hears(k); return true; });
+      return A.setCues(cues);
     } catch (e) { return false; }
   }
   function clearNativeCues() { var A = Audio(); try { if (A && A.setCues && A.nativeActive && A.nativeActive()) A.setCues([]); } catch (e) {} }
@@ -1030,10 +1055,11 @@
     if (watchJoined && sess && view === "running") {
       if (st.running) {
         watchEndedPrompt = false;
-        var added = mergeWatchEvents(sess, st.events || []);
-        var target = watchElapsed(st, Date.now());
-        var drift = target - nowElapsed();
-        if (Math.abs(drift) > 2) { elapsedOffset += drift; }
+        var target = watchElapsed(st, Date.now()), T = Team(), led = !!(T && T.member());
+        var drift = target - nowElapsed(), shift = led && Math.abs(drift) > 1 ? -drift : 0;
+        var added = mergeWatchEvents(sess, st.events || [], shift);
+        if (!led && Math.abs(drift) > 2) { elapsedOffset += drift; }
+        if (typeof st.firstCompressionAt === "number") sess.firstCompressionAt = Math.max(0, st.firstCompressionAt + shift);
         if (added.length) { persist(); scheduleNativeCues(); }
         render();
       } else {
@@ -1156,7 +1182,7 @@
    * export machinery fails. */
   function exportToPatient() {
     try {
-      if (!sess || sess.training) return { ok: false, reason: "training" };
+      if (!sess || sess.training || sess.drill) return { ok: false, reason: "training" };
       if (!sess.link || !sess.link.gid || !sess.link.pid) return { ok: false, reason: "unlinked" };
       var payload = buildPayload(sess, {
         elapsed: Math.max(0, Math.floor(elapsedOffset)),
@@ -1199,8 +1225,9 @@
 
   function nowElapsed() {
     if (!sess) return 0;
+    /* The code clock keeps running while CPR is paused. It used to stop, so every pause logged from the phone
+     * read 0 s and the code read shorter than it was. */
     if (view !== "running" && view !== "ended") return elapsedOffset;
-    if (paused) return elapsedOffset;
     if (view === "ended") return elapsedOffset;
     return elapsedOffset + (Date.now() - runStartWall) / 1000 * speed;
   }
@@ -1287,7 +1314,8 @@
       : '<span class="cbl-mode" aria-label="Mode">Code Blue</span>';
     var badge = (sess && sess.training) || (!sess && idleTraining)
       ? '<span class="cbl-badge">TRAINING</span>' : "";
-    var watchChip = watchJoined ? '<span class="cbl-watchchip" data-state="watch-chip">Watch</span>' : "";
+    var T = Team(); if (T && sess && sess.drill) badge += '<span class="cbl-badge" data-state="drill">DRILL</span>';
+    var watchChip = (T && (!sess || !sess.training) ? T.chip() : "") + (watchJoined ? '<span class="cbl-watchchip" data-state="watch-chip">Watch</span>' : "");
     return '<div class="cbl-status">' + modeChip + badge + watchChip +
       '<button type="button" class="cbl-iconbtn" data-act="audio" aria-label="Sound settings">' +
       ICONS.sound + '<span>Sound</span></button>' +
@@ -1347,8 +1375,10 @@
       '<button type="button" class="cbl-practice' + (idleTraining ? " on" : "") +
       '" data-act="idle-training" aria-pressed="' + idleTraining + '">' +
       "<b>Practice run</b><span>Sped up clock, badged TRAINING. Nothing writes to a patient record.</span></button>" +
+      (idleMode === "neonatal" && window.SMD_ACC && window.SMD_ACC.flag("smd_watch_shift") ? '<button type="button" class="cbl-btn cbl-full" data-act="newborn-hr">Count the newborn heart rate</button>' : "") +
       linkRowView("idle") +
       '<button type="button" class="cbl-btn cbl-primary cbl-start" data-act="start" data-cbfx-specular="1">Start</button>' +
+      '<button type="button" class="cbl-btn cbl-full" data-act="recognise">Arrest recognised, CPR not started yet</button>' +
       audioNotice() +
       "</div></div>";
   }
@@ -1436,7 +1466,7 @@
     shock: "SHOCK", drug: "DRUG", rhythm: "RHYTHM", rosc: "ROSC",
     pauseStart: "PAUSED", resume: "RESUMED", procedure: "TASK",
     reArrest: "RE-ARREST", note: "NOTE", cprStart: "START", cprEnd: "END",
-    modeSet: "MODE", switchCompressor: "SWITCH"
+    modeSet: "MODE", switchCompressor: "SWITCH", recognised: "SEEN"
   };
 
   function tlItems(limit) {
@@ -1445,7 +1475,8 @@
     return rows.map(function (e) {
       var k = e.kind;
       var word = TL_WORD[k] || "LOG";
-      var src = e.source === "watch" ? '<span class="cbl-tlsrc">Watch</span>' : "";
+      var src = e.source === "watch" ? '<span class="cbl-tlsrc">Watch</span>' : "", TR = e.role && Team();
+      if (TR) src += '<span class="cbl-tlsrc">' + esc(TR.roleName(e.role)) + "</span>";
       return '<li class="cbl-tlitem" data-k="' + esc(k) + '">' +
         '<span class="cbl-tltime">' + esc(fmtMMSS(e.elapsed)) + "</span>" +
         '<span class="cbl-tllabel">' + esc(e.label) + "</span>" + src +
@@ -1649,7 +1680,9 @@
 
   function timerTabView(elapsed) {
     var showChecks = sess.rosc || sess.hadRosc;
+    var waiting = !sess.events.some(function (e) { return e.kind === "cprStart"; }) && sess.events.some(function (e) { return e.kind === "recognised"; });
     return '<div class="cbl-runpad cbl-timer" data-tabpanel="timer" role="tabpanel" aria-label="Timer">' +
+      (waiting ? '<button type="button" class="cbl-btn cbl-primary cbl-full" data-act="cpr-started" data-state="cpr-wait">Compressions started</button>' : "") +
       clockView(elapsed) + dueView(elapsed) + errorView() +
       actionsView(elapsed) +
       (showChecks
@@ -1808,7 +1841,8 @@
       A.setMuted("voice", prefVal("voice", true) === false);
       A.setMuted("breaths", prefVal("breathCue", true) === false);
       A.setMuted("metronome", prefVal("metronome", true) === false);
-      if (prefVal("metronome", true) === false) A.stopMetronome();
+      var TA = Team(); if (TA && !TA.breaths()) { A.setMuted("breaths", true); if (A.stopBreathTicks) A.stopBreathTicks(); }
+      if (prefVal("metronome", true) === false || !roleTicks()) A.stopMetronome();
       else if (view === "running" && !paused && sess && !sess.training) A.startMetronome();
     } catch (e) {}
     scheduleNativeCues();
@@ -1930,6 +1964,7 @@
     return '<div class="cbl-tabpad" data-tabpanel="notes" role="tabpanel" aria-label="Notes">' +
       "<h2 class='cbl-h'>Notes</h2>" +
       '<div class="cbl-segs cbl-notessegs" role="tablist" aria-label="Algorithm">' + algoTabs + "</div>" +
+      (sess.mode === "neonatal" && window.SMD_ACC && window.SMD_ACC.flag("smd_watch_shift") ? '<button type="button" class="cbl-btn cbl-full" data-act="newborn-hr">Count the newborn heart rate</button>' : "") +
       flowchartView() +
       favRow +
       '<div class="cbl-refgrid" data-state="reference-grid">' + REF_CARDS.map(tileHtml).join("") + "</div>" +
@@ -2080,6 +2115,7 @@
     var watchPrompt = watchEndedPrompt
       ? '<div class="cbl-watchprompt" data-state="watch-ended" role="group" aria-label="Watch ended the code"><p>Watch ended the code. End here too?</p><div class="cbl-row"><button type="button" class="cbl-btn cbl-primary" data-act="watch-end-yes">End</button><button type="button" class="cbl-btn" data-act="watch-end-no">Keep going</button></div></div>'
       : "";
+    var TB = Team(); if (TB) watchPrompt += TB.banner();
     return statusRow(true) + stripView(elapsed) + watchPrompt +
       '<div class="cbl-runbody"><div class="cbl-maincol">' + panel + "</div>" +
       '<div class="cbl-tlscrim' + (timelineOpen ? " open" : "") + '" data-act="timeline-toggle"></div>' +
@@ -2094,7 +2130,7 @@
     var d = debriefStats(sess.events, elapsed);
     var canSheet = !sess.training;
     var exportLine;
-    if (sess.training) {
+    if (sess.training || sess.drill) {
       exportLine = '<p class="cbl-disc">Practice only. Nothing was written to a patient record.</p>';
     } else if (exportState && exportState.written) {
       exportLine = '<p class="cbl-disc">Written to the linked patient timeline.</p>';
@@ -2105,6 +2141,13 @@
     }
     var dash = "Not logged";
     var pauseVal = d.pauseCount ? d.pauseCount + ", longest " + fmtShort(d.longestPauseSeconds) : "-";
+    var RP = Report(), rep = RP ? RP.build(sess.events, elapsed, { firstCompressionAt: sess.firstCompressionAt }) : null, repHtml = "";
+    if (rep) {
+      pauseVal = rep.pauseCount ? rep.pauseCount + ", longest " + RP.secs(rep.longestSeconds) : "None logged"; d.cprFractionPct = rep.fractionPct;
+      repHtml = '<h3 class="cbl-h" data-state="interruptions">Interruptions</h3><p class="cbl-footnote">Recognised to first compression: ' + esc(RP.toFirstText(rep)) + "</p>" +
+        (rep.pauseCount ? '<ol class="cbl-pauses">' + rep.pauses.map(function (p, i) { return "<li>" + esc(RP.pauseLine(p, i)) + "</li>"; }).join("") + "</ol>" : "") +
+        '<p class="cbl-footnote">Reference for the fraction: at least ' + rep.fractionGoalPct + "%, " + esc(rep.reference) + ".</p>";
+    }
     var rows = [
       ["Time to first shock", d.timeToFirstShock === null ? dash : fmtMMSS(d.timeToFirstShock)],
       ["Time to first epinephrine", d.timeToFirstEpi === null ? dash : fmtMMSS(d.timeToFirstEpi)],
@@ -2121,7 +2164,7 @@
       "<h2 class='cbl-h'>Debrief</h2>" +
       '<div class="cbl-hero"><span class="cbl-heronum">' + esc(fmtMMSS(d.durationSeconds)) + '</span><span class="cbl-herolabel">Duration</span></div>' +
       '<dl class="cbl-sum">' + sum + "</dl>" +
-      '<p class="cbl-footnote">Estimated from logged pauses.</p>' +
+      '<p class="cbl-footnote">Estimated from logged pauses.</p>' + repHtml +
       exportLine +
       (sess.training ? "" : '<p class="cbl-footnote">' + esc(DISCLAIMER) + "</p>") +
       (canSheet
@@ -2326,11 +2369,11 @@
     var headsUp = Number(prefVal("headsUpSec", 30));
     if (headsUp > 0 && !fired[cycKey + "-soon"] && !cyc.due && cyc.remaining <= headsUp && cyc.remaining > 0) {
       fired[cycKey + "-soon"] = 1;
-      try { A.speak("rhythmSoon"); } catch (e) {}
+      try { say(A, "rhythmSoon"); } catch (e) {}
     }
     if (!fired[cycKey + "-due"] && cyc.due) {
       fired[cycKey + "-due"] = 1;
-      try { A.speak("rhythmDue"); } catch (e) {}
+      try { say(A, "rhythmDue"); } catch (e) {}
     }
     var epi = epiStatus(sess, elapsed, engOpts());
     var le = lastEpi(sess);
@@ -2338,11 +2381,11 @@
       var ek = "e" + le.id;
       if (!fired[ek + "-due"] && (epi.state === "due" || epi.state === "overdue")) {
         fired[ek + "-due"] = 1;
-        try { A.speak("epiDue"); } catch (e) {}
+        try { say(A, "epiDue"); } catch (e) {}
       }
       if (!fired[ek + "-od"] && epi.state === "overdue") {
         fired[ek + "-od"] = 1;
-        try { if (prefVal("lowAlert", true) !== false) A.overdueTone(); A.speak("epiOverdue"); } catch (e2) {}
+        try { var TT = Team(); if (prefVal("lowAlert", true) !== false && (!TT || TT.hears("epiOverdue"))) A.overdueTone(); say(A, "epiOverdue"); } catch (e2) {}
       }
     }
   }
@@ -2350,6 +2393,7 @@
   /* ---------------- clock and persistence ---------------- */
 
   function persist() {
+    var T = Team(); if (T && sess && !sess.training) { try { T.push(sess); } catch (eT) {} }
     if (!sess || sess.training) return true;
     var snap = takeSnapshot(sess, nowElapsed(), Date.now());
     snap.running = view === "running";
@@ -2363,12 +2407,13 @@
     stopTick();
     lastSnapSave = Date.now();
     tickTimer = setInterval(function () {
-      if (view !== "running" || paused) return;
+      if (view !== "running") return;
       if (Date.now() - lastSnapSave >= 5000) {
         lastSnapSave = Date.now();
         persist();
       }
-      fireCues(nowElapsed());
+      if (!paused) fireCues(nowElapsed());
+      if (teamDirty) quietRender();
       paintClock();
     }, 250);
   }
@@ -2414,20 +2459,26 @@
 
   /* ---------------- actions ---------------- */
 
-  function doStart() {
+  /* opts (all optional): recognised = start the clock at recognition, before CPR; drill, mode, elapsed, team = from a team. */
+  function doStart(opts) {
+    opts = opts || {};
     var A = Audio();
     var unlockRes = null;
     if (A) { try { unlockRes = A.unlock(); A.ensureWakeLock(); } catch (e) {} }
     watchJoined = false; watchEndedPrompt = false;
-    sess = newSession(idleMode, { training: idleTraining });
+    var TS = Team();
+    if (opts.mode) idleMode = normMode(opts.mode);
+    if (TS && TS.active()) idleTraining = false; // a team runs in real time; the practice clock runs 20 times faster
+    sess = newSession(idleMode, { training: idleTraining, drill: opts.drill === true || !!(TS && TS.drill()) });
+    if (opts.elapsed) sess.createdWall = Math.round(Date.now() - opts.elapsed * 1000);
     sess.ventCue = prefVal("breathCue", true) !== false;
     applyAudioPrefs();
     /* Team members persist for back-to-back codes on this device. */
     sess.scene.team = loadTeam(defaultStorage());
     /* LIVE captures the linked patient at Start; practice never links. */
-    sess.link = sess.training ? null : (pendingLink || readOpenPatient());
+    sess.link = sess.training || sess.drill ? null : (pendingLink || readOpenPatient());
     speed = sess.training ? TRAINING_SPEED : 1;
-    elapsedOffset = 0;
+    elapsedOffset = opts.elapsed || 0;
     runStartWall = Date.now();
     paused = false;
     fired = {};
@@ -2436,14 +2487,16 @@
     rtab = "timer";
     timelineOpen = false;
     view = "running";
-    logEvent(sess, "modeSet", "Mode: " + MODE_LABEL[sess.mode], 0);
-    logEvent(sess, "cprStart", null, 0);
+    if (!opts.team) {
+      logEvent(sess, "modeSet", "Mode: " + MODE_LABEL[sess.mode], 0);
+      logEvent(sess, opts.recognised ? "recognised" : "cprStart", null, 0);
+    } else if (TS) TS.pull(sess);
     persist();
     render();
     if (A && !sess.training) {
       try {
         var m = A.mutes();
-        if (!m.metronome && prefVal("metronome", true) !== false) A.startMetronome();
+        if (!m.metronome && prefVal("metronome", true) !== false && roleTicks()) A.startMetronome();
         if (!m.breaths && prefVal("breathCue", true) !== false && sess.mode !== "neonatal") A.startBreathTicks();
       } catch (e2) {}
     }
@@ -2456,7 +2509,7 @@
         try {
           applyAudioPrefs();
           var A2 = Audio();
-          if (A2) { var m2 = A2.mutes(); if (!m2.metronome && prefVal("metronome", true) !== false) A2.startMetronome(); }
+          if (A2) { var m2 = A2.mutes(); if (!m2.metronome && prefVal("metronome", true) !== false && roleTicks()) A2.startMetronome(); }
         } catch (e3) {}
         scheduleNativeCues();
       }, function () {});
@@ -2468,16 +2521,14 @@
     if (paused) {
       clearAutoResume();
       paused = false;
-      runStartWall = Date.now();
       logEvent(sess, "resume", null, elapsed);
       persist();
       render();
       scheduleNativeCues();
     } else {
-      elapsedOffset = elapsed;
       paused = true;
       pauseWall = Date.now();
-      logEvent(sess, "pauseStart", null, elapsedOffset);
+      logEvent(sess, "pauseStart", null, elapsed);
       persist();
       render();
       clearNativeCues();
@@ -2537,7 +2588,37 @@
     }
     render();
     notifyWatch(false);
+    var T = Team(); if (T) { try { T.push(sess); T.codeEnded(); } catch (eT) {} }
   }
+
+  /* ---------------- team bridge (codeblue-team.js) ---------------- */
+  /* A repaint would wipe a half-typed note or an open sheet; then the next clock second repaints instead. */
+  var teamDirty = false;
+  function quietRender() {
+    var a = hasDOM() && document.activeElement;
+    if (sheetOpen() || (a && rootEl && rootEl.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { teamDirty = true; return; }
+    teamDirty = false; if (isOpen()) render();
+  }
+  function settleFromLog() {
+    sess.events.sort(function (a, b) { return a.elapsed - b.elapsed; }); syncCycleStart(sess);
+    var r = false, p = false; sess.events.forEach(function (e) {
+      if (e.kind === "rosc") { r = true; p = false; sess.hadRosc = true; } else if (e.kind === "reArrest") r = false;
+      if (e.kind === "pauseStart") p = true; else if (e.kind === "resume" || e.kind === "cprStart") p = false;
+    });
+    sess.rosc = r; paused = p && !r;
+  }
+  var _team = {
+    running: function () { return view === "running"; },
+    state: function () { return { elapsed: view === "running" ? nowElapsed() : elapsedOffset, running: view === "running", paused: paused, mode: sess ? sess.mode : idleMode, drill: !!(sess && sess.drill) }; },
+    start: function (o) { if (!isOpen()) open({}); doStart(o); },
+    push: function () { var T = Team(); if (T && sess) T.push(sess); },
+    pull: function () {
+      var T = Team(); if (!T || !sess || view === "idle" || sess.training) return;
+      if (T.pull(sess)) { settleFromLog(); persist(); scheduleNativeCues(); quietRender(); }
+    },
+    setClock: function (sec) { if (view === "running" && Math.abs(sec - nowElapsed()) > 0.3) { elapsedOffset += sec - nowElapsed(); scheduleNativeCues(); } },
+    refresh: quietRender, cues: function () { applyAudioPrefs(); }
+  };
 
   function openCodeSheet() {
     var payload = buildPayload(sess, {
@@ -2573,8 +2654,12 @@
     if (act === "idle-mode") { idleMode = normMode(el.getAttribute("data-mode")); render(); return; }
     if (act === "idle-training") { idleTraining = !idleTraining; prefSet({ training: idleTraining }); render(); return; }
     if (act === "start") { doStart(); return; }
+    if (act === "newborn-hr") { window.SMD_ACC.open("nhr"); return; }
+    if (act === "recognise") { doStart({ recognised: true }); return; }
+    if (act === "team") { var TO = Team(); if (TO) TO.open(); return; }
+    if (act === "team-end") { doEnd(false); return; }
     if (act === "resume-yes" && pendingResume) {
-      var r = restoreSnapshot(pendingResume, Date.now());
+      var r = restoreSnapshot(pendingResume, Date.now()), wasPaused = pendingResume.paused === true;
       pendingResume = null;
       if (r.ok === "resume") {
         sess = r.session;
@@ -2583,7 +2668,7 @@
         speed = sess.training ? TRAINING_SPEED : 1;
         elapsedOffset = r.elapsed;
         runStartWall = Date.now();
-        paused = false;
+        paused = wasPaused; // still paused until someone taps, so the open pause is not lost
         fired = {};
         exportState = null;
         rtab = "timer";
@@ -2644,6 +2729,7 @@
       render();
       return;
     }
+    if (act === "cpr-started") { afterEvent(logEvent(sess, "cprStart", null, nowElapsed()), null); return; }
     if (act === "timeline-toggle") { timelineOpen = !timelineOpen; render(); return; }
     if (act === "vent-cue") {
       sess.ventCue = sess.ventCue === false; prefSet({ breathCue: sess.ventCue }); applyAudioPrefs();
@@ -3078,7 +3164,7 @@
     render();
   }
 
-  return { open: open, close: close, isOpen: isOpen, _engine: _engine, _rt: _rt, _refresh: refresh };
+  return { open: open, close: close, isOpen: isOpen, _engine: _engine, _rt: _rt, _refresh: refresh, _team: _team };
 });
 
 

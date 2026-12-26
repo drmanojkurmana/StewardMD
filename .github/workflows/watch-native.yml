@@ -1,0 +1,48 @@
+name: Watch and phone native checks
+
+# Compiles and tests the code that Node cannot: the shared Swift package, the Apple Watch app (simulator build,
+# unsigned) and the Wear OS unit tests. It installs nothing and publishes nothing. A green run here is a compile and
+# logic check, never a device test.
+on:
+  pull_request:
+    branches: [main]
+    paths: ['Packages/**', 'ios/StewardMDWatch/**', 'ios/App/App.xcodeproj/**', 'android/wear/**', 'local-plugins/capacitor-watch-bridge/**', 'local-plugins/capacitor-head-motion/**', '.github/workflows/watch-native.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: watch-native-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  swift:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shared Swift package tests
+        run: swift test --package-path Packages/StewardMDWatchCore
+      - name: Apple Watch app compiles
+        if: always()
+        run: bash scripts/watch-check.sh
+      - name: iPhone Code Blue screens compile
+        if: always()
+        run: bash scripts/codeblue-ios-check.sh
+
+  wear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Wear OS app compiles and its unit tests pass
+        working-directory: android
+        run: |
+          # Only the Wear module: the phone app's Gradle settings point into node_modules, which this check does not install.
+          printf "include ':wear'\n" > settings.gradle
+          ./gradlew --no-daemon :wear:testDebugUnitTest

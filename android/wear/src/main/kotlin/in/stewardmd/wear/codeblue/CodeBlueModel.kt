@@ -2,6 +2,7 @@ package `in`.stewardmd.wear.codeblue
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlin.math.roundToInt
 
 /**
  * Event kinds. Wire names are camelCase per the shared v2 spec; old payloads (cprStart, shock,
@@ -36,7 +37,16 @@ data class CodeEvent(
     val text: String,
     val id: String = "e$seq",
     val edited: Boolean = false,
-)
+    /** Exact time for detected pauses, in ms from the start of the code. Null for logged taps. */
+    val atMs: Long? = null,
+) {
+    val exactSeconds: Double get() = atMs?.let { it / 1000.0 } ?: elapsedSeconds.toDouble()
+}
+
+/** One hands-off spell, in seconds from the start of the code. */
+data class PauseSpan(val start: Double, val end: Double) {
+    val seconds: Double get() = end - start
+}
 
 data class CodeSummary(
     val durationSeconds: Int,
@@ -140,6 +150,52 @@ class CodeBlueModel(
     fun recordPause() = append(EventKind.PauseStart, "Compressions paused")
 
     fun recordResume() = append(EventKind.Resume, "Compressions resumed")
+
+    /**
+     * A pause found by the sensor. [atMs] is the time of the last compression, so the pause does
+     * not read short by the time it took to notice it. It never starts before the code or before
+     * compressions last restarted. The log stays in time order.
+     */
+    fun recordPauseAt(atMs: Long) {
+        val floor = events.lastOrNull { it.kind == EventKind.Resume || it.kind == EventKind.Start }
+            ?.exactSeconds?.times(1000)?.toLong() ?: 0L
+        insertAt(EventKind.PauseStart, "Compressions paused", maxOf(atMs, floor, 0L))
+    }
+
+    fun recordResumeAt(atMs: Long) =
+        insertAt(EventKind.Resume, "Compressions resumed", maxOf(atMs, 0L))
+
+    private fun insertAt(kind: EventKind, text: String, atMs: Long) {
+        val ev = CodeEvent(++seq, (atMs / 1000).toInt(), kind, text, atMs = atMs)
+        val i = events.indexOfLast { it.exactSeconds <= ev.exactSeconds } + 1
+        events.add(i, ev)
+    }
+
+    /** Pauses from the log. One that never resumed runs to ROSC, the end of the code or now. */
+    fun pauses(): List<PauseSpan> {
+        val out = mutableListOf<PauseSpan>()
+        var open: Double? = null
+        for (e in events.sortedBy { it.exactSeconds }) {
+            val start = open
+            when (e.kind) {
+                EventKind.PauseStart -> if (start == null) open = e.exactSeconds
+                EventKind.Resume, EventKind.Rosc, EventKind.End -> if (start != null) {
+                    if (e.exactSeconds > start) out += PauseSpan(start, e.exactSeconds)
+                    open = null
+                }
+                else -> {}
+            }
+        }
+        open?.let { if (elapsedSeconds > it) out += PauseSpan(it, elapsedSeconds.toDouble()) }
+        return out
+    }
+
+    /** Estimated share of the code with compressions running, 0 to 100. */
+    fun compressionFractionPct(): Int {
+        if (elapsedSeconds <= 0) return 0
+        val off = pauses().sumOf { it.seconds }
+        return (((elapsedSeconds - off) / elapsedSeconds).coerceIn(0.0, 1.0) * 100).roundToInt()
+    }
 
     fun recordSwitchCompressor() = append(EventKind.SwitchCompressor, "Compressor switched")
 
