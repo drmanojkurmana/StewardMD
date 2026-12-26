@@ -188,6 +188,7 @@
   // True when there is somewhere to go back to (drives the universal edge back-handle's visibility).
   function canGoBack() {
     if (homeIsForeground()) return false;
+    try { if (window.SMD_ACC && window.SMD_ACC.isOpen()) return true; } catch (e) {} // Bedside tools open above any module
     // AnatoMotion sits above RadioAnatome (z 890 over 880), so it is asked first.
     try { if (window.ANATOMOTION && window.ANATOMOTION.isOpen && window.ANATOMOTION.isOpen()) return true; } catch (e) {}
     try { if (window.ATLAS && window.ATLAS.isOpen && window.ATLAS.isOpen()) return true; } catch (e) {}
@@ -219,6 +220,7 @@
     // 0) FundX / Atlas AI full-screen overlay owns back while open, unless the MaiK sheet sits above it
     // (Ophthalmós "Ask MaiK" opens MaiK over the overlay): then step 1 below closes MaiK first.
     var maikOver = false; try { maikOver = document.body.classList.contains("maik-open"); } catch (e) {}
+    try { if (!maikOver && window.SMD_ACC && window.SMD_ACC.isOpen()) { _last = now; return window.SMD_ACC.back() !== false; } } catch (e) {}
     // AnatoMotion (anatomotion.mjs) can open over RadioAnatome, so it steps back first: info, list, 3D view, module home.
     try { if (window.ANATOMOTION && window.ANATOMOTION.isOpen && window.ANATOMOTION.isOpen()) { _last = now; return window.ANATOMOTION.back() !== false; } } catch (e) {}
     if (!maikOver) try { if (window.ATLAS && window.ATLAS.isOpen && window.ATLAS.isOpen()) { _last = now; return window.ATLAS.back() !== false; }

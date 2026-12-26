@@ -4,12 +4,12 @@
    On for everyone (PUBLIC below). Kill switch: localStorage smd_psyche = "0", or ?psyche=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "psy4";
+  var V = "psy5";
   var PUBLIC = true; // shown to every doctor (owner 2026-12-26: "Show and send")
   var CSS = ["specialty.css", "specialty-real.css", "psyche.css"];
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
     "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "specialty-real.js", "psyche-core.js", "psyche.js", "psyche-ui.js", "psyche-duty.js", "psyche-clinic.js",
-    "psyche-tests.js", "psyche-tasks.js", "psyche-move.js", "psyche-mse.js", "psyche-bank.js"];
+    "psyche-tests.js", "psyche-tasks.js", "psyche-move.js", "screen-scale.js", "ink-core.js", "ink-capture.js", "psyche-draw.js", "psyche-mse.js", "psyche-bank.js"];
   var loading = null, done = {};
   function enabled() {
     try {
