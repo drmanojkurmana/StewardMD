@@ -12,7 +12,6 @@ const CREDIT_ANATOMY = "BodyParts3D, (c) The Database Center for Life Science, C
 const CREDIT_ORGANS = "Organ models adapted from Z-Anatomy (based on BodyParts3D), CC BY-SA 4.0";
 const CREDIT_MOLECULES = "Molecular coordinate sets built from wwPDB entries (CC0), cited per structure.";
 const ATLAS_MEDIA_DEFAULT = "https://media.stewardmd.in/atlas";
-const ATLAS_LIVE = "https://stewardmd.in"; // a pack that is not on the media host yet
 const CACHE_NAME = "anatoscale-v1";
 const MANIFEST_URL = "/atlas/anatoscale/manifest.json";
 
@@ -1081,10 +1080,10 @@ function createRuntime() {
   }
 
   async function fetchJsonWithFallback(relUrl) {
-    const urls = [];
+    // The app's own list first: it names the exact packs this code needs; the hosted copy may be older.
+    const urls = [relUrl];
     const mUrl = mediaUrl(relUrl);
     if (mUrl && mUrl !== relUrl) urls.push(mUrl);
-    urls.push(relUrl);
     let lastErr = null;
     for (const u of urls) {
       try {
@@ -1117,7 +1116,6 @@ function createRuntime() {
     const mUrl = mediaUrl(entry.url);
     if (mUrl && mUrl !== entry.url) urls.push(mUrl);
     urls.push(entry.url);
-    if (mUrl !== entry.url && window.SMD_IS_NATIVE) urls.push(ATLAS_LIVE + entry.url);
 
     const cacheHelper = window.SMD_THOREX_MODEL_CACHE;
     let lastErr = null;

@@ -493,13 +493,13 @@
 
   /* ---------- data ---------- */
   var _manifestP = null, _indexP = null;
-  // Atlas JSON from the media host first (Pages no longer ships it), then the old relative
-  // path, which is also where the native bundle keeps manifest/index.
+  // The app's own manifest/index first: it belongs to this code and names the exact files it needs. The copy on
+  // the media host may be months old (it was, until 2026-12-26) and serves only where the app has none.
   function fetchAtlasJson(url) {
     function ok(r) { return r && r.ok ? r.json() : Promise.reject(new Error("http " + (r && r.status))); }
     var alt = mediaUrl(url);
     if (alt === url) return G.fetch(url).then(ok);
-    return G.fetch(alt).then(ok).catch(function () { return G.fetch(url).then(ok); });
+    return G.fetch(url).then(ok).catch(function () { return G.fetch(alt).then(ok); });
   }
   function loadIndex() {
     if (st.index) return Promise.resolve(st.index);
@@ -577,10 +577,12 @@
     return G.fetch(url).then(function (r) { if (!r || !r.ok) throw new Error("http " + (r && r.status)); return r.arrayBuffer(); });
   }
   function fetchChunk(c) {
-    var bases = st.base != null ? [st.base] : dataBases(), i = 0;
+    var i = 0, bases = dataBases();
+    // The host that answered last goes first, never alone: no single host holds every body.
+    if (st.base != null) bases = [st.base].concat(bases.filter(function (b) { return b !== st.base; }));
     function attempt() {
       if (i >= bases.length) return Promise.reject(new Error("The 3D geometry is not published on this server yet."));
-      var base = bases[i++], url = dataUrl(c.url, base), cacheable = base === R2_BASE;
+      var base = bases[i++], url = dataUrl(c.url, base), cacheable = base === R2_BASE || base === media3dBase();
       return fetchBytes(url, cacheable).then(function (buf) {
         if (!looksLikeChunk(buf, c.bytes)) {
           if (cacheable && G.SMD_THOREX_MODEL_CACHE && G.SMD_THOREX_MODEL_CACHE.clearModels) { try { G.SMD_THOREX_MODEL_CACHE.clearModels({ cacheName: CACHE_NAME }); } catch (e) {} }
@@ -2648,7 +2650,7 @@
   G.ATLAS3D._quizTap = quizTap;
   G.ATLAS3D._pure = {
     canonicalOf: canonicalOf, parseManifest: parseManifest, withoutBody: withoutBody, atlasLod: atlasLod, search: search, unionBounds: unionBounds,
-    fitDistance: fitDistance, fitBox: fitBox, encodePick: encodePick, decodePick: decodePick, canonOfPart: canonOfPart,
+    fitDistance: fitDistance, fitBox: fitBox, fetchChunk: fetchChunk, encodePick: encodePick, decodePick: decodePick, canonOfPart: canonOfPart,
     linksFor: linksFor, regionParts: regionParts, perspective: perspective, lookAt: lookAt, mul: mul, eyeFrom: eyeFrom,
     realShaders: realShaders, tissueOf: tissueOf, kindOfPart: kindOfPart, atlasKind: atlasKind, splitGuests: splitGuests, guestsOf: guestsOf, longAxis: longAxis,
     looksLikeChunk: looksLikeChunk, dataBases: dataBases, dataUrl: dataUrl,
