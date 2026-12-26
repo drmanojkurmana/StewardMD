@@ -26,11 +26,7 @@ jobs:
         run: swift test --package-path Packages/StewardMDWatchCore
       - name: Apple Watch app compiles
         if: always()
-        run: |
-          set -o pipefail
-          xcodebuild -version
-          xcodebuild build -quiet -project ios/App/App.xcodeproj -target StewardMDWatch -sdk watchsimulator \
-            -configuration Debug CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO SYMROOT="$RUNNER_TEMP/sym" OBJROOT="$RUNNER_TEMP/obj" 2>&1 | tail -80
+        run: bash scripts/watch-check.sh
       - name: iPhone Code Blue screens compile
         if: always()
         run: bash scripts/codeblue-ios-check.sh
@@ -40,15 +36,13 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - name: Packages (the Gradle settings point into node_modules)
-        run: npm ci --no-audit --no-fund
-      - name: Wear OS unit tests
+      - name: Wear OS app compiles and its unit tests pass
         working-directory: android
-        run: ./gradlew --no-daemon :wear:testDebugUnitTest
+        run: |
+          # Only the Wear module: the phone app's Gradle settings point into node_modules, which this check does not install.
+          printf "include ':wear'\n" > settings.gradle
+          ./gradlew --no-daemon :wear:testDebugUnitTest
