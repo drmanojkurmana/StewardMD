@@ -15,7 +15,7 @@ await h.size(390, 844); await h.app("?lazyboot=1"); await h.theme(true); await s
 ok(await ev(`return !!document.querySelector('[data-act="psyche"], [data-h-act="psyche"], [data-action="psyche"]') || /Psychē/.test(document.body.innerHTML);`) === true, "Home knows Psychē");
 await ev(`localStorage.removeItem("smd_psyche_prefs"); PSYCHE.open(); return 1;`);
 if (!ok(await has("[data-act=pagit]", 40000), "the first open lands on Duty")) { console.log(String(await text()).slice(0, 600)); await h.end(); }
-ok(/draft/i.test(await text()), "the page says it is a draft"); await shot("01-duty");
+ok(/own unit/.test(await text()) && !/draft/i.test(await text()), "no draft label; the unit's own protocol comes first"); await shot("01-duty");
 
 // agitated patient, then a clock
 await tap("[data-act=pagit]"); await has(".psy-inj"); ok(/mg/.test(await text()), "choices with doses"); await shot("02-agitated");
