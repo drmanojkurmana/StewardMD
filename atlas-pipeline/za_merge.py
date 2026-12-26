@@ -139,7 +139,9 @@ def merge(base, write):
     m["tints"] = TINTS
     # membranes and fasciae (pleura, omenta, fascia lata, brachial fascia, bursae...) wrap the organs and
     # muscles like a coat, so they start hidden in the viewer (Layers > Membranes; selection still shows them)
-    hide = [p["id"] for p in za["parts"] if p.get("tints") == ["fascia"]]
+    # The cornea, aqueous, lens and vitreous are clear in life; drawn solid they make a white ball with a cataract.
+    clear = tuple("ZA_%s_" % x for x in ("Cornea", "Anterior_chamber_of_eyeball", "Anterior_segment_of_eyeball", "Lens", "Zonular_fibres", "Vitreous_body"))
+    hide = [p["id"] for p in za["parts"] if p.get("tints") == ["fascia"] or p["id"].startswith(clear)]
     m["atlas"] = {"source": za["source"], "stats": za["stats"], "credit": CREDIT, "hide": hide}
     lod = plan_lod(m)
     if lod:

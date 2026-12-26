@@ -1,0 +1,125 @@
+{
+ "id": "os1-child",
+ "unit": "os1",
+ "level": "mbbs",
+ "minutes": 4,
+ "review": "ai_drafted",
+ "title": {
+  "en": "Children's bones forgive tilt, never twist",
+  "hi": "बच्चों की हड्डी झुकाव माफ़ करती है, घुमाव नहीं"
+ },
+ "idea": {
+  "en": "A growing end straightens a bend over a year or two. It cannot undo a turn.",
+  "hi": "बढ़ता सिरा एक-दो साल में झुकाव सीधा कर देता है। घुमाव नहीं सुधार सकता।"
+ },
+ "see": {
+  "img": "films/wristnormal.webp",
+  "alt": {
+   "en": "Normal wrist films, front and side",
+   "hi": "सामान्य कलाई, सामने और बगल से"
+  },
+  "caption": {
+   "en": "The end of the radius: the growth plate lies just above it",
+   "hi": "Radius का सिरा: growth plate ठीक ऊपर होती है"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.24,
+    "y": 0.53,
+    "label": {
+     "en": "End of the radius",
+     "hi": "Radius का सिरा"
+    },
+    "note": {
+     "en": "Most forearm growth happens here.",
+     "hi": "अग्रबाहु की ज़्यादातर बढ़त यहीं होती है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Bone near a busy growth plate straightens best.",
+    "hi": "तेज़ बढ़ती growth plate के पास की हड्डी सबसे अच्छी सीधी होती है।"
+   },
+   {
+    "en": "The younger the child, the more tilt you can leave.",
+    "hi": "बच्चा जितना छोटा, उतना झुकाव छोड़ सकते हैं।"
+   },
+   {
+    "en": "At the lower radius: under 20° up to 5 years, 15° up to 10, 10° up to 15.",
+    "hi": "Radius के निचले सिरे पर: 5 साल तक 20° से कम, 10 तक 15°, 15 तक 10°।"
+   },
+   {
+    "en": "A buckle needs a splint for 3 weeks and no clinic.",
+    "hi": "Buckle को 3 हफ़्ते splint, क्लिनिक की ज़रूरत नहीं।"
+   },
+   {
+    "en": "Growth plate injuries: one gentle try, and not after 5 days.",
+    "hi": "Growth plate की चोट: एक हल्की कोशिश, और 5 दिन बाद नहीं।"
+   }
+  ],
+  "analogy": {
+   "en": "A young tree grows straight again. A twisted trunk stays twisted.",
+   "hi": "छोटा पेड़ फिर सीधा हो जाता है। मुड़ा तना मुड़ा रहता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Tender over the plate with a clean film is a plate injury.",
+   "hi": "साफ़ फ़िल्म पर plate दुखे तो plate की चोट है।"
+  },
+  {
+   "en": "Any break in a baby who cannot walk needs a paediatrician.",
+   "hi": "न चलने वाले बच्चे में हर फ्रैक्चर पर बाल रोग विशेषज्ञ बुलाएँ।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open the child distal radius card and try three ages in the check.",
+   "hi": "बच्चे का distal radius कार्ड खोलें और तीन उम्र डालकर देखें।"
+  }
+ ],
+ "remember": {
+  "en": "Tilt may stay. Twist may not.",
+  "hi": "झुकाव चल सकता है। घुमाव नहीं।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A 4-year-old, lower radius tilted 15°, no nerve signs. What do you do?",
+    "hi": "4 साल का बच्चा, radius का निचला सिरा 15° झुका, नस ठीक। क्या करें?"
+   },
+   "o": [
+    {
+     "en": "Accept it and cast",
+     "hi": "मान लें और प्लास्टर करें"
+    },
+    {
+     "en": "Plate it",
+     "hi": "Plate लगाएँ"
+    },
+    {
+     "en": "Reduce it twice",
+     "hi": "दो बार बिठाएँ"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Under 20° is accepted up to 5 years. It will straighten.",
+    "hi": "5 साल तक 20° से कम चलता है। यह सीधा हो जाएगा।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-forearm-wrist-injuries"
+ },
+ "glossary": [],
+ "sources": [
+  "Royal Children's Hospital Melbourne: Distal radius metaphysis, https://www.rch.org.au/clinicalguide/guideline_index/fractures/Distal_radius_and_or_ulna_metaphyseal_fractures_Emergency_Department_setting/",
+  "Royal Children's Hospital Melbourne: Distal radial physis, https://www.rch.org.au/clinicalguide/guideline_index/fractures/Distal_radial_physeal_fractures_Emergency_Department_setting/",
+  "NICE NG38: Fractures (non-complex), assessment and management, https://www.nice.org.uk/guidance/ng38"
+ ]
+}

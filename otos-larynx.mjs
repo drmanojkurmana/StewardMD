@@ -5,6 +5,8 @@
    Frame: r to the patient's right, a to the front of the neck, z up towards the scope; mm; the cords' upper surface is z = 0.
    In the file both cords stand open REST mm from the midline at the vocal process (a = -3). */
 import * as THREE from './vendor/three/three.module.min.js';
+import { detailCanvas, TRI } from './tissue-core.mjs';
+export { TRI };
 import { GLTFLoader } from './vendor/three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/three/addons/libs/meshopt_decoder.module.js';
 
@@ -37,19 +39,7 @@ function reach(g, edge) { let q = 0; for (let i = 0; i < g.pos.length; i += 3) {
 function growth(g, left) { if (!left) return g; const pos = g.pos.slice(), nor = g.nor.slice(), index = g.index.slice(); for (let i = 0; i < pos.length; i += 3) { pos[i] = -pos[i]; nor[i] = -nor[i]; } for (let i = 0; i < index.length; i += 3) { const t = index[i + 1]; index[i + 1] = index[i + 2]; index[i + 2] = t; } return { pos, nor, index, bake: g.bake }; }
 
 /* ---------- one tile of detail: red = vessels, green = mottling, blue = tiny relief ---------- */
-export function detailTile() {
-  const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'); let sd = 77; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  g.fillStyle = 'rgb(0,128,128)'; g.fillRect(0, 0, N, N); g.globalCompositeOperation = 'lighter';
-  const wrap = (x, y, r, f) => { for (const i of [-N, 0, N]) for (const j of [-N, 0, N]) if (x + i > -r && x + i < N + r && y + j > -r && y + j < N + r) f(x + i, y + j); };
-  const spot = (x, y, r, col, a) => wrap(x, y, r, (X, Y) => { const q = g.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, `rgba(${col},${a})`); q.addColorStop(1, `rgba(${col},0)`); g.fillStyle = q; g.fillRect(X - r, Y - r, 2 * r, 2 * r); });
-  for (let i = 0; i < 260; i++) spot(R() * N, R() * N, 14 + R() * 60, '0,90,0', 0.16); for (let i = 0; i < 2600; i++) spot(R() * N, R() * N, 3 + R() * 7, '0,0,120', 0.22);
-  g.globalCompositeOperation = 'difference'; for (let i = 0; i < 160; i++) spot(R() * N, R() * N, 14 + R() * 50, '0,60,0', 0.2); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-  const grow = (x, y, a, len, w) => { if (len < 7 || w < 0.4) return; const p = [[x, y]]; for (let i = 0; i < 7; i++) { a += (R() - 0.5) * 0.6; x += Math.cos(a) * len / 7; y += Math.sin(a) * len / 7; p.push([x, y]); }
-    for (const i of [-N, 0, N]) for (const j of [-N, 0, N]) { g.beginPath(); p.forEach((q, k) => (k ? g.lineTo(q[0] + i, q[1] + j) : g.moveTo(q[0] + i, q[1] + j))); g.lineWidth = w * 2.6; g.strokeStyle = 'rgba(60,0,0,.35)'; g.stroke(); g.lineWidth = w; g.strokeStyle = `rgba(${Math.round(120 + 50 * w)},0,0,.8)`; g.stroke(); }
-    grow(x, y, a + 0.35 + R() * 0.5, len * 0.74, w * 0.7); if (R() < 0.8) grow(x, y, a - 0.35 - R() * 0.5, len * 0.66, w * 0.62); };
-  for (let i = 0; i < 20; i++) grow(R() * N, R() * N, R() * 6.28, 42 + R() * 46, 1.3 + R() * 1.5);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
-}
+export function detailTile() { const t = new THREE.CanvasTexture(detailCanvas()); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; }
 
 /* ---------- how the surface moves (vertex shader) ---------- */
 const MOVE = /* glsl */`
@@ -82,8 +72,6 @@ vec3 dA = move(position + tA * 0.12, normal, bake, lwt) - move(position - tA * 0
 vec3 objectNormal = dot(nm, nm) > 1e-12 ? normalize(nm) : normal; vRest = position; vRestN = normal; vBake = bake; vLes = lw0;`;
 
 /* ---------- how it is coloured (fragment shader) ---------- */
-export const TRI = /* glsl */`
-vec3 tri(vec3 p, vec3 n, float k) { vec3 w = pow(abs(n), vec3(4.0)); w /= w.x + w.y + w.z; return texture2D(uTile, p.yz * k).rgb * w.x + texture2D(uTile, p.xz * k + 0.37).rgb * w.y + texture2D(uTile, p.xy * k + 0.71).rgb * w.z; }`;
 const PAINT_HEAD = /* glsl */`
 uniform sampler2D uTile; uniform float uRed, uOedF, uKind, uT; uniform vec3 uLA, uLB; uniform vec2 uCordRed;
 varying vec3 vRest, vRestN; varying vec4 vBake; varying vec2 vLes; float gRough, gRelief, gBlood;

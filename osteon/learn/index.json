@@ -1,0 +1,226 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "units": [
+  {
+   "id": "os1",
+   "title": {
+    "en": "Starting on call",
+    "hi": "ऑन कॉल की शुरुआत"
+   },
+   "level": "mbbs",
+   "lessons": [
+    "os1-describe",
+    "os1-nerves",
+    "os1-compartment",
+    "os1-open",
+    "os1-hip",
+    "os1-child"
+   ]
+  },
+  {
+   "id": "os2",
+   "title": {
+    "en": "Deciding",
+    "hi": "फ़ैसला लेना"
+   },
+   "level": "resident",
+   "lessons": [
+    "os2-lines",
+    "os2-ankle",
+    "os2-hipfix",
+    "os2-spine",
+    "os2-foot"
+   ]
+  }
+ ],
+ "lessons": {
+  "os1-describe": {
+   "title": {
+    "en": "Say what you see on an X-ray",
+    "hi": "एक्स-रे पर जो दिखे उसे कहना"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "Every fracture can be told over the phone in one sentence.",
+    "hi": "हर फ्रैक्चर को फ़ोन पर एक वाक्य में बताया जा सकता है।"
+   },
+   "see": {
+    "img": "films/colles.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-fracture-principles"
+   }
+  },
+  "os1-nerves": {
+   "title": {
+    "en": "Test the nerve before you touch the limb",
+    "hi": "हाथ लगाने से पहले नस जाँचें"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "A nerve lost after a reduction is yours. A nerve lost before it is the injury's.",
+    "hi": "बिठाने के बाद गई नस आपके नाम। पहले गई नस चोट के नाम।"
+   },
+   "see": {
+    "img": "films/humerusshaft.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-nerve-injuries"
+   }
+  },
+  "os1-compartment": {
+   "title": {
+    "en": "Compartment syndrome: pain comes first",
+    "hi": "Compartment syndrome: सबसे पहले दर्द"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Muscle in a tight sleeve swells, and its own pressure shuts its blood off.",
+    "hi": "कसे खोल में मांसपेशी सूजती है और उसका दबाव खून बंद कर देता है।"
+   },
+   "see": {
+    "img": "films/tibiashaft.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-fracture-complications"
+   }
+  },
+  "os1-open": {
+   "title": {
+    "en": "An open fracture in the first hour",
+    "hi": "खुला फ्रैक्चर: पहला घंटा"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "The antibiotic matters more than the wash.",
+    "hi": "धुलाई से ज़्यादा ज़रूरी antibiotic है।"
+   },
+   "see": {
+    "img": "films/femurshaft.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-fracture-complications"
+   }
+  },
+  "os1-hip": {
+   "title": {
+    "en": "Why hip fractures are two diseases",
+    "hi": "कूल्हे का फ्रैक्चर दो बीमारियाँ क्यों है"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Inside the capsule the head can die. Outside it, the bone only needs holding.",
+    "hi": "Capsule के अंदर सिर मर सकता है। बाहर, हड्डी को बस थामना है।"
+   },
+   "see": {
+    "img": "films/neckfemur.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-hip-injuries"
+   }
+  },
+  "os1-child": {
+   "title": {
+    "en": "Children's bones forgive tilt, never twist",
+    "hi": "बच्चों की हड्डी झुकाव माफ़ करती है, घुमाव नहीं"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "A growing end straightens a bend over a year or two. It cannot undo a turn.",
+    "hi": "बढ़ता सिरा एक-दो साल में झुकाव सीधा कर देता है। घुमाव नहीं सुधार सकता।"
+   },
+   "see": {
+    "img": "films/wristnormal.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-forearm-wrist-injuries"
+   }
+  },
+  "os2-lines": {
+   "title": {
+    "en": "One line saves a radial head",
+    "hi": "एक रेखा radial head बचाती है"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "Draw it on every elbow and forearm film: up the radius, through the capitellum.",
+    "hi": "हर कोहनी और अग्रबाहु की फ़िल्म पर खींचें: radius से होकर capitellum के बीच।"
+   },
+   "see": {
+    "img": "films/monteggia.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-elbow-injuries"
+   }
+  },
+  "os2-ankle": {
+   "title": {
+    "en": "Is this ankle stable?",
+    "hi": "क्या यह टखना स्थिर है?"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "The talus sits in a box. If the box widens, the ankle fails.",
+    "hi": "Talus एक डिब्बे में बैठता है। डिब्बा चौड़ा हो तो टखना बिगड़ता है।"
+   },
+   "see": {
+    "img": "films/anklenormal.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-leg-ankle-foot-injuries"
+   }
+  },
+  "os2-hipfix": {
+   "title": {
+    "en": "Screw or nail for an intertrochanteric",
+    "hi": "Intertrochanteric: screw या nail"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "A hip screw needs an outer wall to lean on. If there is none, use a nail.",
+    "hi": "Hip screw को टिकने के लिए बाहरी दीवार चाहिए। न हो तो nail।"
+   },
+   "see": {
+    "img": "films/intertroch.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-hip-injuries"
+   }
+  },
+  "os2-spine": {
+   "title": {
+    "en": "A squashed vertebra: when to worry",
+    "hi": "दबी हुई vertebra: कब चिंता करें"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "The front holds weight. The back holds on. Lose the back and it is unstable.",
+    "hi": "आगे का हिस्सा वज़न उठाता है। पीछे का थामता है। पीछे गया तो अस्थिर।"
+   },
+   "see": {
+    "img": "films/spine.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-spinal-injuries"
+   }
+  },
+  "os2-foot": {
+   "title": {
+    "en": "Two foot injuries that get missed",
+    "hi": "पैर की दो चोटें जो छूट जाती हैं"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "The heel is judged by an angle. The midfoot is judged by a gap.",
+    "hi": "एड़ी को कोण से परखते हैं। Midfoot को जगह से।"
+   },
+   "see": {
+    "img": "films/calcaneus.webp"
+   },
+   "test": {
+    "mcqTopic": "ort-leg-ankle-foot-injuries"
+   }
+  }
+ }
+}

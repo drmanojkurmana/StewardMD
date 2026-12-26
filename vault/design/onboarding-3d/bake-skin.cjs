@@ -1,0 +1,6 @@
+// node bake-skin.cjs <out folder>: runs paint-skin.js in a headless browser and saves three PNG files for gen.mjs
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), out = process.argv[2] || '.';
+(async () => { const s = http.createServer((q, r) => { const f = path.join(__dirname, q.url.split('?')[0]); if (q.url === '/') { r.setHeader('content-type', 'text/html'); return r.end('<!doctype html>'); } fs.readFile(f, (e, d) => { r.statusCode = e ? 404 : 200; r.setHeader('content-type', 'text/javascript'); r.end(e ? '' : d); }); }).listen(0);
+  const b = await chromium.launch(), p = await b.newPage(); await p.goto('http://127.0.0.1:' + s.address().port + '/');
+  const r = await p.evaluate(async () => { const m = await import('/paint-skin.js'), go = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); for (const _ of f(x, w, h)); return c.toDataURL('image/png').split(',')[1]; }; return { mole: go(460, 460, m.mole), cut: go(1400, 538, m.section), top: go(760, 760, m.surface) }; });
+  for (const k in r) fs.writeFileSync(path.join(out, `skin-${k}.png`), Buffer.from(r[k], 'base64')); await b.close(); s.close(); })();

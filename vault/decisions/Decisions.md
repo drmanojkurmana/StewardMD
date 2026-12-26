@@ -5,6 +5,27 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-26 · Ostéon: drawn films, limits kept as data
+- **Decision.** X-ray pictures are drawn from the app's own 3D bones (BodyParts3D) with the break cut in, and each says so.
+  No patient film and no picture from a book or website is used.
+- **Decision.** Every angle, gap and date limit is data in `osteon/*.json` beside its reference. The code only compares.
+- **Decision.** Operations, scores, protocols and disease pages are opened where they already are (SURGX, calculators,
+  library), not copied.
+- **Why.** Patient films need consent and licences. A surgeon in Review Desk must see and correct a number without reading code.
+- **Trade-off.** Drawn films show the pattern, not soft tissue or bone texture. The ruler on a phone photo is a guide only.
+- **Status.** Built on branch `osteon-module`. Content is ai_drafted. Merging and the phone update wait for the owner. See [[Osteon]].
+
+## 2026-12-26 · The 3D onboarding goes into the app, in place of who, story and toolkit
+- **Decision.** Owner: "merge ship it". `onboard-3d.html` (one offline file built from `vault/design/onboarding-3d`) opens in its own
+  frame through `onboard-3d.js`, at step 10 of `onboard-v2.js`. It hands back role, specialty and the tool that opens first; the Pro step,
+  sign-in, the setup questions and Home pins go on as before. Flag `smd_ob3d`, default ON, `"0"` turns it off.
+- **Why a frame.** Neither side's styles or scripts can reach the other, and closing it gives the graphics memory back at once.
+- **Never stuck.** No WebGL 2, under 3 GB of memory, reduced motion, not ready in 12 seconds, an early error or a lost graphics context
+  all lead to the steps it replaced. "Another specialty" opens the live picker with all 56.
+- **Trade-off.** 1.1 MB more in the bundle (three.js and the swarm stories are in it a second time).
+- **Status.** Shipped on the owner's word before a doctor signed `vault/design/onboarding-3d/REVIEW.md`; that sign-off is still open.
+  Recovery point: tag `before-ob3d-20261226`.
+
 ## 2026-12-25 · Psychē: tests we may ship, and where patient details stay
 - **Decision.** Psychē ships only tests that are public domain or built by us: the IPIP Big Five statements, and tasks made
   from published methods with our own layouts, words and shapes. Licensed tests are named in a guide with who gives them,
@@ -15,7 +36,7 @@ Dated architectural calls + why. Newest first. Keep each short: **decision · wh
   Indian norms, so a cut-off would mislead.
 - **Trade-off.** A new phone starts with an empty list. Hindi speakers get the personality statements in English, because no
   tested Hindi version was found.
-- **Status.** Merged 2026-12-25, hidden the same day, shown to every doctor from 2026-12-26 on the owner's word. Content is ai_drafted until a psychiatrist signs off. See [[Psyche]].
+- **Status.** Merged 2026-12-25, hidden the same day, shown to every doctor from 2026-12-26 on the owner's word. The owner checked the content on 2026-12-26 and had the draft labels removed; no psychiatrist has signed it off. See [[Psyche]].
 
 ## 2026-12-22 · ResearchMD: one readiness list, one submission package
 - **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal

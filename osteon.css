@@ -1,0 +1,244 @@
+/* Ostéon: the Orthopaedics module on the specialty engine (specialty.css draws every shared screen).
+   Scene: an X-ray on a viewing box in a dark casualty room. Graphite surfaces, film blue as the one accent; red is only for
+   danger, amber for care, green for done. Films stay dark in the light theme too, as they do on a lightbox.
+   Used one-handed, standing, in a hurry: large type, targets of 48px or more, and nothing moves that need not. */
+.ost-root {
+  --sp-bg: #0e1216; --sp-s1: #171d22; --sp-s2: #212a31; --sp-s3: #2f3a43; --sp-line: #323e47;
+  --sp-text: #eff4f7; --sp-mut: #a9b7c0; --sp-acc: #8fd0e6; --sp-ok: #7ad6a5; --sp-bad: #ff958a; --sp-warn: #f0bd70;
+  --sp-link: #9fd9ec; --sp-link-line: rgba(159, 217, 236, .45);
+  --sp-pri: #8fd0e6; --sp-on-pri: #06232d; --sp-pri-hover: #a8dcee; --sp-acc-soft: rgba(143, 208, 230, .12);
+  --sp-tile-bg: #212a31; --sp-tile-fg: #8fd0e6; --sp-plate: #080c10; --sp-card: #2f3a43; --sp-on-ok: #06230f;
+  --ost-badbg: #3a1d1e; --ost-warnbg: #33291a; --ost-okbg: #15301f; --ost-film: #060a10;
+  color-scheme: dark;
+}
+body:not(.dark):not(.v3-dark) .ost-root {
+  --sp-bg: #fbfcfd; --sp-s1: #eff3f6; --sp-s2: #e2e9ed; --sp-s3: #ccd8df; --sp-line: #cfdae0;
+  --sp-text: #12191e; --sp-mut: #4d5d67; --sp-acc: #11627d; --sp-ok: #156b41; --sp-bad: #b3261e; --sp-warn: #835000;
+  --sp-link: #0f5870; --sp-link-line: rgba(15, 88, 112, .4);
+  --sp-pri: #11627d; --sp-on-pri: #fff; --sp-pri-hover: #0d5269; --sp-acc-soft: rgba(17, 98, 125, .09);
+  --sp-tile-bg: #e2e9ed; --sp-tile-fg: #11627d; --sp-card: #fff; --sp-on-ok: #fff;
+  --ost-badbg: #fdeceb; --ost-warnbg: #fcf2e0; --ost-okbg: #e5f5ec; --ost-film: #060a10;
+  color-scheme: light;
+}
+/* calculators (870) and protocol pages (140) sit under Ostéon (880), so they are lifted while opened from here */
+html.ost-lift .mc-overlay { z-index: 1300; }
+html.ost-lift body .sbref-overlay, html.ost-lift body.ui-v2 .sbref-overlay { z-index: 1300 !important; }
+
+/* five hub tabs on a phone: words only */
+.ost-root .ln-tabs5 button { padding: 0 2px; gap: 5px; min-width: 0; min-height: 50px; flex: 1 1 auto; }
+@media (max-width: 520px) { .ost-root .ln-tabs5 button { font-size: 14px; } .ost-root .ln-tabs5 .smd-ico { display: none; } }
+/* Auto fit zooms the page to 0.9 under 340 px (home.js autoFitD), so 44 px needs 50 px here */
+@media (max-width: 339px) { .ost-root .sp-scroll button:not(.ln-hot):not(.smd-search-clear) { min-height: 50px; } }
+
+/* ---- text ---- */
+.ost-root .ost { font-size: 16px; line-height: 1.5; padding-bottom: 28px; }
+.ost-root .ost p { max-width: 62ch; }
+.ost-root .ost .sp-h2 { font-size: 17px; color: var(--sp-text); margin: 28px 0 10px; }
+.ost-root .ost > .sp-h2:first-child { margin-top: 8px; }
+.ost-root .ost-lede { margin: 0 0 4px; color: var(--sp-mut); }
+.ost-root .ost-en { margin: 0 0 12px; }
+.ost-root .ost-q { font-size: 15px; font-weight: 600; margin: 20px 0 8px; }
+.ost-root .ost-say { background: var(--sp-s1); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+.ost-root .ost-tell { font-size: 20px; line-height: 1.45; margin: 6px 0 16px; }
+.ost-root .ost-ref { font-size: 13px; color: var(--sp-mut); white-space: nowrap; }
+.ost-root .ost-tag { font-size: 13px; font-weight: 600; color: var(--sp-mut); }
+.ost-root .ost-empty, .ost-root .ost-none { color: var(--sp-mut); padding: 16px 0; }
+.ost-root .ost-steps, .ost-root .ost-dots { margin: 0 0 8px; padding: 0 0 0 24px; }
+.ost-root .ost-steps li, .ost-root .ost-dots li { margin: 0 0 9px; padding-left: 4px; }
+.ost-root .ost-steps li::marker { color: var(--sp-acc); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ost-root .ost-dots li::marker { color: var(--sp-acc); }
+.ost-root .ost-dots.no li::marker { color: var(--sp-bad); }
+.ost-root .ost-src { margin: 22px 0 0; border-top: 1px solid var(--sp-line); }
+.ost-root .ost-src summary, .ost-root .ost-more summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.ost-root .ost-src ul { margin: 0; padding: 0 0 8px 20px; font-size: 14px; }
+.ost-root .ost-src li { margin: 0 0 10px; }
+.ost-root .ost-src a { color: var(--sp-link); text-underline-offset: 3px; }
+.ost-root .ost-more { border-top: 1px solid var(--sp-line); margin-top: 14px; }
+
+/* ---- controls ---- */
+.ost-root .ost .sp-btn { margin: 6px 0; }
+.ost-root .ost-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ost-root .ost-two > :only-child { grid-column: 1 / -1; }
+.ost-root .ost-two .sp-btn { padding: 0 10px; }
+.ost-root .ost-top { margin-top: 14px; }
+.ost-root .ost-chips, .ost-root .ost-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.ost-root .ost-gap { margin-top: 14px; }
+.ost-root .ost-chip, .ost-root .ost-link { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 6px 14px; border-radius: 12px; border: 1px solid var(--sp-line); background: transparent; color: var(--sp-text); font-size: 15px; font-weight: 550; text-align: left; line-height: 1.25; }
+.ost-root .ost-chip[aria-pressed="true"] { background: var(--sp-acc-soft); border-color: var(--sp-acc); color: var(--sp-acc); }
+.ost-root .ost-link { color: var(--sp-link); }
+.ost-root .ost-chip .smd-ico, .ost-root .ost-link .smd-ico { width: 18px; height: 18px; flex: none; }
+.ost-root .ost-seg { display: flex; margin: 0 0 14px; }
+.ost-root .ost-seg button { flex: 1 1 0; padding: 0 6px; }
+.ost-root .ost-f { margin: 0 0 14px; }
+.ost-root .ost-f label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+.ost-root .ost-f input, .ost-root .ost-f select, .ost-root .ost-f textarea, .ost-root .ost-find input { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 12px; border: 1px solid var(--sp-line); background: var(--sp-s1); color: var(--sp-text); font: inherit; font-size: 16px; padding: 10px 14px; }
+.ost-root .ost-f textarea { resize: vertical; }
+.ost-root .ost-f.bad input { border-color: var(--sp-bad); }
+.ost-root .ost-find { margin: 0 0 10px; }
+.ost-root .ost :is(button, input, select, textarea, a, summary):focus-visible, .ost-root .ost-svg g:focus-visible, .ost-root .ost-svg rect:focus-visible { outline: 3px solid var(--sp-acc); outline-offset: 2px; }
+.ost-root .ost-tick { display: flex; gap: 12px; align-items: flex-start; min-height: 48px; padding: 11px 0; border-bottom: 1px solid var(--sp-s2); }
+.ost-root .ost-tick input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--sp-acc); }
+
+/* ---- On duty ---- */
+.ost-root .ost-sos { display: flex; width: 100%; align-items: center; gap: 14px; min-height: 84px; padding: 14px 18px; margin: 0 0 14px; border: 0; border-radius: 20px; background: var(--sp-bad); color: #2b0906; text-align: left; font-size: 20px; font-weight: 700; line-height: 1.2; }
+body:not(.dark):not(.v3-dark) .ost-root .ost-sos { color: #fff; }
+.ost-root .ost-sos .smd-ico { width: 30px; height: 30px; flex: none; }
+.ost-root .ost-sos span span, .ost-root .ost-sos small { display: block; font-size: 14.5px; font-weight: 500; margin-top: 3px; }
+.ost-root .ost-warn { background: var(--ost-badbg); color: var(--sp-text); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+.ost-root .ost-warn p { margin: 0; }
+.ost-root .ost-warn p + p { margin-top: 8px; }
+.ost-root .ost-warn b { color: var(--sp-bad); }
+.ost-root .ost-grid, .ost-root .ost-clks, .ost-root .ost-inj, .ost-root .ost-log { list-style: none; margin: 0; padding: 0; }
+.ost-root .ost-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 640px) { .ost-root .ost-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ost-root .ost-call { width: 100%; height: 100%; min-height: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 13px 14px; border: 0; border-radius: 16px; background: var(--sp-s1); color: var(--sp-text); text-align: left; }
+.ost-root .ost-call .smd-ico { width: 22px; height: 22px; color: var(--sp-acc); margin-bottom: 3px; }
+.ost-root .ost-call b { font-size: 16px; line-height: 1.25; }
+.ost-root .ost-call span { font-size: 14px; color: var(--sp-mut); line-height: 1.35; }
+.ost-root .ost-clk { width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; margin: 0 0 8px; border: 0; border-radius: 14px; background: var(--sp-acc-soft); color: var(--sp-text); text-align: left; }
+.ost-root .ost-clk.late { background: var(--ost-badbg); }
+.ost-root .ost-clk-b { display: flex; flex-direction: column; min-width: 0; }
+.ost-root .ost-clk-b span { font-size: 14px; color: var(--sp-mut); }
+.ost-root .ost-clk-t { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--sp-acc); text-align: right; flex: none; max-width: 45%; }
+.ost-root .ost-clk.late .ost-clk-t { color: var(--sp-bad); }
+.ost-root .ost-inj li { background: var(--sp-s1); border-radius: 16px; padding: 13px 15px; margin: 0 0 10px; }
+.ost-root .ost-inj li.is-first { background: var(--sp-acc-soft); }
+.ost-root .ost-inj li.care, .ost-root .ost-inj li.is-care { background: var(--ost-warnbg); }
+.ost-root .ost-inj li.no, .ost-root .ost-inj li.is-no { background: var(--ost-badbg); }
+.ost-root .ost-inj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ost-root .ost-inj-h b { font-size: 17px; }
+.ost-root .ost-inj-h .ost-tag { text-align: right; flex: none; max-width: 48%; }
+.ost-root .ost-dose { font-size: 19px; font-weight: 650; line-height: 1.35; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.ost-root .ost-big { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--sp-acc-soft); border-radius: 20px; padding: 16px 18px; margin: 0 0 14px; }
+.ost-root .ost-big b { display: block; font-size: 40px; line-height: 1.05; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.ost-root .ost-big.late { background: var(--ost-badbg); }
+.ost-root .ost-big.late b { color: var(--sp-bad); }
+.ost-root .ost-obs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.ost-root .ost-log li { padding: 11px 0; border-bottom: 1px solid var(--sp-s2); }
+.ost-root .ost-log li.past { color: var(--sp-mut); }
+.ost-root .ost-log li.now b { color: var(--sp-warn); }
+.ost-root .ost-log b { font-variant-numeric: tabular-nums; }
+
+/* ---- Clinic ---- */
+.ost-root .ost-card { background: var(--sp-s1); border-radius: 18px; padding: 15px 16px; margin: 0 0 12px; }
+.ost-root .ost-card .ost-f input, .ost-root .ost-card .ost-f select { background: var(--sp-bg); }
+.ost-root .ost-card.is-main { background: var(--sp-acc-soft); }
+.ost-root .ost-facts { margin: 14px 0; }
+.ost-root .ost-facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--sp-s2); }
+.ost-root .ost-facts dt { color: var(--sp-mut); }
+.ost-root .ost-facts dd { margin: 0; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.ost-root .ost-ans { border-radius: 16px; padding: 14px 16px; margin: 12px 0; background: var(--sp-s1); }
+.ost-root .ost-ans > b { font-size: 18px; }
+.ost-root .ost-ans p { margin: 6px 0 0; }
+.ost-root .ost-ans.is-ok { background: var(--ost-okbg); } .ost-root .ost-ans.is-ok > b { color: var(--sp-ok); }
+.ost-root .ost-ans.is-care { background: var(--ost-warnbg); } .ost-root .ost-ans.is-care > b { color: var(--sp-warn); }
+.ost-root .ost-ans.is-stop { background: var(--ost-badbg); } .ost-root .ost-ans.is-stop > b { color: var(--sp-bad); }
+.ost-root .ost-score { margin: 14px 0; }
+.ost-root .ost-score span { font-size: 14px; color: var(--sp-mut); font-variant-numeric: tabular-nums; }
+.ost-root .ost-trend { width: 100%; max-width: 420px; height: auto; display: block; margin: 4px 0; }
+.ost-root .ost-trend polyline { fill: none; stroke: var(--sp-acc); stroke-width: 2.5; stroke-linejoin: round; }
+.ost-root .ost-trend circle { fill: var(--sp-acc); }
+
+.ost-root .ost-num { font-size: 34px; font-variant-numeric: tabular-nums; }
+.ost-root .ost-find { position: relative; margin: 0 0 12px; }
+.ost-root .ost-find .smd-ico { position: absolute; z-index: 1; left: 15px; top: 15px; width: 20px; height: 20px; color: var(--sp-mut); pointer-events: none; }
+.ost-root .ost-find input { padding-left: 46px; }
+.ost-root .ost-now { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 14px 7px 11px; border-radius: 12px; background: var(--ost-badbg); color: var(--sp-bad); font-weight: 700; }
+.ost-root .ost-now .smd-ico { width: 19px; height: 19px; }
+.ost-root .ost-call.red .smd-ico { color: var(--sp-bad); }
+.ost-root [hidden] { display: none !important; }
+
+/* ---- limb in danger ---- */
+.ost-root .ost-flags { display: grid; gap: 9px; margin: 0 0 16px; }
+.ost-root .ost-flags .ost-chip { min-height: 54px; width: 100%; padding: 10px 16px; font-size: 16.5px; background: var(--sp-s1); border-color: transparent; }
+.ost-root .ost-flags .ost-chip[aria-pressed="true"] { background: var(--sp-acc-soft); border-color: var(--sp-acc); }
+.ost-root .ost-plan { margin: 0 0 14px; padding: 16px 16px 10px; border-radius: 18px; background: var(--ost-badbg); }
+.ost-root .ost-plan h2 { display: flex; align-items: center; gap: 11px; margin: 0 0 12px; font-size: 19px; line-height: 1.25; }
+.ost-root .ost-plan h2 i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--sp-bad); color: #2b0906; font-style: normal; font-size: 16px; font-weight: 750; }
+body:not(.dark):not(.v3-dark) .ost-root .ost-plan h2 i { color: #fff; }
+
+/* ---- deadlines and dates: name on the left, one button on the right ---- */
+.ost-root .ost-marks { list-style: none; margin: 0 0 12px; padding: 0; }
+.ost-root .ost-marks li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; margin: 0 0 8px; border-radius: 14px; background: var(--sp-s1); }
+.ost-root .ost-marks li.late { background: var(--ost-badbg); } .ost-root .ost-marks li.ok { background: var(--ost-okbg); }
+.ost-root .ost-marks li b { display: block; font-size: 17px; } .ost-root .ost-marks li span { font-size: 14.5px; color: var(--sp-mut); }
+.ost-root .ost-marks li.late b { color: var(--sp-bad); }
+.ost-root .ost-marks .sp-btn { flex: none; margin: 0; min-width: 96px; }
+
+/* ---- Fractures: a film on a lightbox, labels at its edges ---- */
+.ost-root .ost-seg { margin-bottom: 12px; }
+.ost-root .ost-hint { margin: 0 0 8px; color: var(--sp-mut); }
+.ost-root .ost-skel { position: relative; width: 48%; max-width: 250px; margin: 0 auto 8px; border-radius: 16px; }
+.ost-root #obMap { background: var(--ost-film); border-radius: 22px; padding: 14px 10px 12px; margin: 0 0 8px; }
+.ost-root #obMap .ost-hint { color: #a9b7c0; text-align: center; }
+.ost-root .ost-skel img { display: block; width: 100%; height: auto; }
+.ost-root .ost-skel svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ost-root .ost-skel path { fill: none; stroke: #8fd0e6; stroke-width: 1.2; vector-effect: non-scaling-stroke; opacity: .6; }
+.ost-root .ost-dot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #8fd0e6; box-shadow: 0 0 0 4px rgba(143, 208, 230, .25); pointer-events: none; }
+.ost-root .ost-reg { position: absolute; transform: translateY(-50%); min-height: 46px; width: 51%; padding: 0 3px; border: 0; border-radius: 12px; background: rgba(143, 208, 230, .13); color: #eff4f7; font-size: 15px; font-weight: 650; line-height: 1.15; }
+.ost-root .ost-reg.l { right: 102%; } .ost-root .ost-reg.r { left: 102%; }
+.ost-root .ost-reg:disabled { opacity: .35; }
+.ost-root .ost-reg:active { background: rgba(143, 208, 230, .3); }
+.ost-root .ost-fxs { list-style: none; margin: 0; padding: 0; }
+.ost-root .ost-fx { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 72px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--sp-s2); background: transparent; color: var(--sp-text); text-align: left; }
+.ost-root .ost-fx > img, .ost-root .ost-fx-i { flex: none; width: 56px; height: 56px; border-radius: 12px; background: var(--ost-film); object-fit: cover; }
+.ost-root .ost-fx-i { display: grid; place-items: center; color: #8fd0e6; }
+.ost-root .ost-fx > span:not(.ost-fx-i) { flex: 1 1 auto; min-width: 0; }
+.ost-root .ost-fx b { display: block; font-size: 16.5px; line-height: 1.25; } .ost-root .ost-fx span span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.35; color: var(--sp-mut); }
+.ost-root .ost-fx > .smd-ico { flex: none; width: 18px; height: 18px; color: var(--sp-mut); }
+.ost-root .ost-film { margin: 14px 0 4px; }
+.ost-root .ost-film > img { display: block; width: 100%; max-height: 46vh; object-fit: contain; border-radius: 16px; background: var(--ost-film); }
+.ost-root .ost-film figcaption { margin: 7px 2px 0; font-size: 13px; color: var(--sp-mut); }
+.ost-root .ost-types { list-style: none; margin: 0 0 6px; padding: 0; }
+.ost-root .ost-types li { display: grid; grid-template-columns: minmax(76px, 26%) 1fr; gap: 2px 14px; padding: 11px 0; border-bottom: 1px solid var(--sp-s2); }
+.ost-root .ost-types li > span:not(:nth-child(2)) { grid-column: 2; }
+.ost-root .ost-types .do, .ost-root .ost-tests .do { color: var(--sp-acc); font-weight: 600; }
+.ost-root .ost-lim { margin: 22px 0 8px; padding: 16px; border-radius: 20px; background: var(--sp-acc-soft); }
+.ost-root .ost-lim h2 { margin: 0 0 8px; font-size: 18px; } .ost-root .ost-lim .ost-f input { background: var(--sp-bg); }
+.ost-root .ost-lim .ost-chip { background: var(--sp-bg); }
+.ost-root .ost-obs { align-items: end; }
+.ost-root .ost-u { position: relative; } .ost-root .ost-u span { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--sp-mut); font-size: 14px; pointer-events: none; }
+.ost-root .ost-f small { display: block; min-height: 1.4em; margin-top: 4px; font-size: 13.5px; color: var(--sp-mut); } .ost-root .ost-f.bad small { color: var(--sp-bad); font-weight: 600; }
+
+/* ---- lists of tests, nerves, approaches ---- */
+.ost-root .ost-tests { list-style: none; margin: 0 0 12px; padding: 0; }
+.ost-root .ost-tests li { padding: 13px 0; border-bottom: 1px solid var(--sp-s2); }
+.ost-root .ost-tests b { display: block; font-size: 17px; } .ost-root .ost-tests span { display: block; margin-top: 3px; } .ost-root .ost-tests .risk { color: var(--sp-warn); }
+.ost-root .ost-rps { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.ost-root .ost-rps li { padding: 13px 14px; border-radius: 14px; background: var(--sp-s1); } .ost-root .ost-rps b { display: block; font-size: 19px; } .ost-root .ost-rps span { color: var(--sp-mut); font-size: 14.5px; }
+.ost-root .ost-pairs { list-style: none; margin: 0 0 10px; padding: 0; }
+.ost-root .ost-pairs li { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--sp-s2); } .ost-root .ost-pairs b { flex: none; width: 34px; color: var(--sp-acc); font-size: 17px; } .ost-root .ost-pairs small { color: var(--sp-mut); font-size: 14px; }
+.ost-root .ost-tab { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 0 12px; }
+.ost-root .ost-tab th { text-align: left; font-size: 14px; color: var(--sp-mut); font-weight: 600; padding: 6px 8px 8px 0; } .ost-root .ost-tab td { padding: 10px 8px 10px 0; border-top: 1px solid var(--sp-s2); }
+.ost-root .ost-tab input { width: 72px; min-height: 46px; box-sizing: border-box; border-radius: 11px; border: 1px solid var(--sp-line); background: var(--sp-s1); color: var(--sp-text); font: inherit; padding: 6px 10px; } .ost-root .ost-tab small { margin-left: 8px; color: var(--sp-mut); }
+.ost-root .ost-facts dt b { color: var(--sp-text); }
+.ost-root .ost-stepsf { list-style: none; margin: 0 0 6px; padding: 0; }
+.ost-root .ost-stepsf li { display: flex; align-items: center; gap: 9px; margin: 0 0 9px; } .ost-root .ost-sf-b { flex: 1 1 auto; min-width: 0; } .ost-root .ost-stepsf small { display: block; margin: 3px 2px 0; font-size: 13.5px; color: var(--sp-mut); }
+.ost-root .ost-stepsf select, .ost-root .ost-stepsf input { min-height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--sp-line); background: var(--sp-s1); color: var(--sp-text); font: inherit; font-size: 16px; padding: 8px 10px; } .ost-root .ost-stepsf select { width: 100%; } .ost-root .ost-stepsf input { width: 66px; } .ost-root .ost-stepsf label { flex: none; font-size: 14px; color: var(--sp-mut); }
+
+/* ---- Tools ---- */
+.ost-root .ost-five { display: grid; gap: 9px; margin: 0 0 14px; }
+.ost-root .ost-opt { min-height: 54px; padding: 10px 16px; border-radius: 14px; border: 1px solid var(--sp-line); background: var(--sp-s1); color: var(--sp-text); font-size: 16.5px; text-align: left; } .ost-root .ost-opt b { font-weight: 600; }
+.ost-root .ost-opt.row { display: flex; align-items: center; gap: 12px; } .ost-root .ost-opt i { flex: none; width: 26px; font-style: normal; font-weight: 750; color: var(--sp-acc); font-variant-numeric: tabular-nums; }
+.ost-root .ost-opt[aria-pressed="true"] { border-color: var(--sp-acc); background: var(--sp-acc-soft); }
+.ost-root .ost-opt.ok { border-color: var(--sp-ok); background: var(--ost-okbg); } .ost-root .ost-opt.no { border-color: var(--sp-bad); background: var(--ost-badbg); }
+.ost-root .ost-tq { text-align: center; padding: 20px 14px 18px; margin: 4px 0 12px; border-radius: 22px; background: var(--ost-okbg); } .ost-root .ost-tq.idle { background: var(--sp-s1); } .ost-root .ost-tq.care { background: var(--ost-warnbg); } .ost-root .ost-tq.late { background: var(--ost-badbg); }
+.ost-root .ost-tq b { display: block; font-size: 64px; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.01em; } .ost-root .ost-tq.late b { color: var(--sp-bad); } .ost-root .ost-tq span, .ost-root .ost-tq small { font-size: 15px; color: var(--sp-mut); }
+.ost-root .ost-bigbtn { width: 100%; min-height: 96px; margin: 0 0 14px; border: 0; border-radius: 24px; background: var(--sp-pri); color: var(--sp-on-pri); font-size: 24px; font-weight: 700; touch-action: manipulation; }
+.ost-root .ost-file { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; } .ost-root .ost-file input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; }
+.ost-root .ost-file:focus-within { outline: 3px solid var(--sp-acc); outline-offset: 2px; }
+.ost-root .ost-tapnext { margin: 0 0 10px; font-size: 17px; font-weight: 600; min-height: 1.5em; }
+.ost-root .ruler { position: relative; margin: 0 0 12px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden; border-radius: 16px; cursor: crosshair; }
+.ost-root .ruler > img { max-height: none; pointer-events: none; }
+.ost-root .ruler svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ost-root .ruler line { stroke: #ffd24a; stroke-width: 2.5; vector-effect: non-scaling-stroke; } .ost-root .ruler line.far { stroke-width: 1.2; stroke-dasharray: 5 5; opacity: .7; }
+.ost-root .ruler circle { fill: rgba(255, 210, 74, .25); stroke: #ffd24a; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ost-root .ost-loupe { position: absolute; left: 10px; top: 10px; width: 120px; height: 120px; border-radius: 50%; border: 3px solid #ffd24a; background-color: #060a10; background-repeat: no-repeat; pointer-events: none; box-sizing: content-box; } .ost-root .ost-loupe.right { left: auto; right: 10px; }
+.ost-root .ost-loupe i { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; background: linear-gradient(#ffd24a, #ffd24a) center / 22px 1.5px no-repeat, linear-gradient(#ffd24a, #ffd24a) center / 1.5px 22px no-repeat; }
+.ost-root .ost-dial { position: relative; width: min(250px, 66vw); aspect-ratio: 1; margin: 10px auto 16px; } .ost-root .ost-dial b { position: absolute; inset: 0 0 34% 0; display: grid; place-items: center; font-size: 52px; font-variant-numeric: tabular-nums; }
+.ost-root .ost-dial svg { width: 100%; height: 100%; } .ost-root .ost-dial circle { fill: var(--sp-s1); } .ost-root .ost-dial line { stroke: var(--sp-acc); stroke-width: 3; stroke-linecap: round; }
+@media (hover: hover) and (pointer: fine) { .ost-root .ost-opt:hover, .ost-root .ost-fx:hover { background: var(--sp-acc-soft); } }
+@media (min-width: 700px) { .ost-root .ost-skel { max-width: 300px; } .ost-root .ost-reg { font-size: 16px; } }
+.ost-root .ost-clk-t b, .ost-root .ost-clk-t span { display: block; } .ost-root .ost-clk-t span { font-size: 14px; font-weight: 500; color: var(--sp-mut); } .ost-root .ost-clk-t.words b { font-size: 16.5px; line-height: 1.25; }
+@media (max-width: 360px) { .ost-root #obMap { padding: 14px 4px 12px; } .ost-root .ost-skel { width: 54%; } .ost-root .ost-reg { width: 40%; font-size: 14px; } }
+.ost-root .ost .sp-btn + ul, .ost-root .ost .sp-btn + ol { margin-top: 14px; }
