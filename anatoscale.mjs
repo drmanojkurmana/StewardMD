@@ -1233,7 +1233,7 @@ function createRuntime() {
   function freeSpace() {
     const s = stageEl.getBoundingClientRect(), a = stripEl && stripEl.getBoundingClientRect(), b = toolbarEl && toolbarEl.getBoundingClientRect(), c = state.sheetOpen && sheetEl ? sheetEl.getBoundingClientRect() : null;
     if (!a || !b || !b.height || s.height < 200) return null;
-    const top = a.bottom - s.top + 10, bot = Math.min(b.top, c ? c.top : Infinity) - s.top - 10;
+    const top = a.bottom - s.top + (state.mode === "organ" && state.organId === "heart" ? 58 : 10), bot = Math.min(b.top, c ? c.top : Infinity) - s.top - 10;
     return bot - top < 120 ? null : { part: (bot - top) / s.height, off: ((top + bot) / 2) / s.height - 0.5 };
   }
 
