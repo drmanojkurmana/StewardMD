@@ -2956,7 +2956,7 @@
     var clash = /\b(?:not contraindicated|no (?:known )?contraindications?|(?:considered |generally |is )?compatible with (?:breast ?-?feeding|lactation|pregnancy))\b/i, against = /\b(?:avoid\w*|stop|contraindicat\w*|do not|never|hold|withhold)\b/i;
     // "Dose: 15-60 mg as needed" stood under "codeine: not recommended in breastfeeding" (2026-12-24): a dose row without a drug name is that drug's.
     var bare = /^\W*(?:dos(?:e|es|age)|max\w*|usual|adults?|cough|pain|loading|maintenance|frequency)\b[^:]{0,25}:/i;
-    return String(text).split("\n").filter(function (ln) { return !clash.test(ln) && !(bare.test(ln) && !drugNames(ln).length && (DOSE_IN_TEXT.test(ln) || /:\W*$/.test(ln))) && !(name.test(ln.replace(/-/g, "")) && DOSE_IN_TEXT.test(ln) && !against.test(ln)) && !fine.test(ln) && (no.test(ln) || !(name.test(ln) || ok.test(ln))); }).join("\n")
+    return String(text).split("\n").filter(function (ln) { return /^\*\*(?:No|Never|Not|Do not|Stop|Too fast|Avoid)\b/.test(ln) || !clash.test(ln) && !(bare.test(ln) && !drugNames(ln).length && (DOSE_IN_TEXT.test(ln) || /:\W*$/.test(ln))) && !(name.test(ln.replace(/-/g, "")) && DOSE_IN_TEXT.test(ln) && !against.test(ln)) && !fine.test(ln) && (no.test(ln) || !(name.test(ln) || ok.test(ln))); }).join("\n")
       .replace(/^(?:#+ .*|\*\*[^*\n]+\*\*:?)\s*\n+(?=#+ |$)/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   }
   /* -> Promise<passage[]>, never rejects. */
