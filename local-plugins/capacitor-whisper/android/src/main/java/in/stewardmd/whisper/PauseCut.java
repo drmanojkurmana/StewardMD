@@ -8,15 +8,18 @@ import java.util.Arrays;
  */
 final class PauseCut {
     static final int FRAME = 480;                        // 30 ms at 16 kHz
-    static final int LO = 167, HI = 500, QUIET_FROM = 266;   // frames: 5 s before the first cut, 15 s at most
+    static final int LO = 167, HI = 500;                 // frames: 5 s before the first cut, 15 s at most
     static final int MIN_PAUSE = 10, LONG_PAUSE = 24;    // frames: .3 s, .72 s
 
     private PauseCut() {}
 
     /** {cut, from, to} in samples: drop everything before cut, write down from..to (from == to: no speech). null: wait. */
-    static int[] find(float[] a) {
+    static int[] find(float[] a) { return find(a, LO, HI, LONG_PAUSE); }
+
+    /** The same rule with its own limits, in frames: live dictation cuts sooner so the words appear while the doctor talks. */
+    static int[] find(float[] a, int lo, int hi, int longPause) {
         int n = a.length > FRAME ? (a.length - 1) / FRAME : 0;
-        if (n < LO) return null;
+        if (n < lo) return null;
         float[] e = new float[n];
         for (int f = 0; f < n; f++) {
             float s = 0f;
@@ -34,13 +37,13 @@ final class PauseCut {
             if (e[i] > th) { i++; continue; }
             int j = i;
             while (j < n && e[j] <= th) j++;
-            if (i + j >= 2 * LO && j - i > best) { best = j - i; cut = (i + j) / 2; }   // the longest pause wins
+            if (i + j >= 2 * lo && j - i > best) { best = j - i; cut = (i + j) / 2; }   // the longest pause wins
             i = j;
         }
-        if (n < HI && best < LONG_PAUSE) return null;                 // only a short pause so far: a longer one may come
+        if (n < hi && best < longPause) return null;                 // only a short pause so far: a longer one may come
         if (cut < 0) {
             float low = Float.MAX_VALUE;
-            for (int f = QUIET_FROM; f < n - 2; f++) {                // no pause for 15 s: the quietest moment
+            for (int f = hi * 8 / 15; f < n - 2; f++) {                // no pause for 15 s: the quietest moment
                 float m = e[f - 2] + e[f - 1] + e[f] + e[f + 1] + e[f + 2];
                 if (m < low) { low = m; cut = f; }
             }

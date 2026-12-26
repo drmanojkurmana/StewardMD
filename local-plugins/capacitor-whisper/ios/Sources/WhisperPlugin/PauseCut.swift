@@ -4,11 +4,12 @@ import Foundation
 /// The same rule as PauseCut.java; test/whisper-pause-cut.test.mjs checks that the two agree.
 enum PauseCut {
     static let frame = 480                                // 30 ms at 16 kHz
-    static let lo = 167, hi = 500, quietFrom = 266        // frames: 5 s before the first cut, 15 s at most
+    static let lo = 167, hi = 500                         // frames: 5 s before the first cut, 15 s at most
     static let minPause = 10, longPause = 24              // frames: .3 s, .72 s
 
     /// Drop everything before `cut`, write down `from..<to` (empty: no speech). nil: wait.
-    static func find(_ a: [Float]) -> (cut: Int, from: Int, to: Int)? {
+    /// The limits are in frames; live dictation passes lower ones so the words appear while the doctor talks.
+    static func find(_ a: [Float], lo: Int = lo, hi: Int = hi, longPause: Int = longPause) -> (cut: Int, from: Int, to: Int)? {
         let n = a.count > frame ? (a.count - 1) / frame : 0
         guard n >= lo else { return nil }
         var e = [Float](repeating: 0, count: n)
@@ -35,7 +36,7 @@ enum PauseCut {
         if n < hi && best < longPause { return nil }      // only a short pause so far: a longer one may come
         if cut < 0 {
             var low = Float.greatestFiniteMagnitude
-            for f in quietFrom..<(n - 2) {                // no pause for 15 s: the quietest moment
+            for f in (hi * 8 / 15)..<(n - 2) {                // no pause for 15 s: the quietest moment
                 let m = e[f - 2] + e[f - 1] + e[f] + e[f + 1] + e[f + 2]
                 if m < low { low = m; cut = f }
             }

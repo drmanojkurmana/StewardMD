@@ -36,13 +36,13 @@ const files = Object.values(CASES).map(sound);
 function java() {
   const src = join(dir, "in/stewardmd/whisper"); mkdirSync(src, { recursive: true }); copyFileSync(JAVA + "PauseCut.java", join(src, "PauseCut.java"));
   writeFileSync(join(src, "Run.java"), `package in.stewardmd.whisper; import java.nio.*; import java.nio.file.*;
-    public class Run { public static void main(String[] v) throws Exception { for (String f : v) { FloatBuffer b = ByteBuffer.wrap(Files.readAllBytes(Paths.get(f))).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer(); float[] a = new float[b.remaining()]; b.get(a); int[] c = PauseCut.find(a); System.out.println(c == null ? "wait" : c[0] + " " + c[1] + " " + c[2]); } } }`);
+    public class Run { public static void main(String[] v) throws Exception { for (String f : v) { FloatBuffer b = ByteBuffer.wrap(Files.readAllBytes(Paths.get(f))).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer(); float[] a = new float[b.remaining()]; b.get(a); for (int[] c : new int[][] { PauseCut.find(a), PauseCut.find(a, 67, 266, 15) }) System.out.println(c == null ? "wait" : c[0] + " " + c[1] + " " + c[2]); } } }`);
   execFileSync(jbin + "javac", ["-d", dir, join(src, "PauseCut.java"), join(src, "Run.java")]);
   return execFileSync(jbin + "java", ["-cp", dir, "in.stewardmd.whisper.Run", ...files], { encoding: "utf8" }).trim().split("\n");
 }
 
 test("cuts at long pauses, waits at small ones, never past 15 s, skips silence", { skip: jbin === null && "no Java here" }, () => {
-  const got = Object.fromEntries(Object.keys(CASES).map((k, i) => [k, i]).map(([k, i], _, all) => [k, (java.out ||= java())[i]]));
+  const got = Object.fromEntries(Object.keys(CASES).map((k, i) => [k, i]).map(([k, i], _, all) => [k, (java.out ||= java())[2 * i]]));
   const sec = (k) => got[k].split(" ").map((v) => v / 16000), near = (a, b, d = 0.06) => assert.ok(Math.abs(a - b) <= d, a + " is not near " + b);
   assert.equal(got.short, "wait"); assert.equal(got.smallPause, "wait");
   near(sec("turnChange")[0], 6.45); near(sec("turnChange")[2], 6.15);
@@ -52,10 +52,15 @@ test("cuts at long pauses, waits at small ones, never past 15 s, skips silence",
   assert.equal(got.silence.split(" ").slice(1).join(" "), "0 0"); assert.ok(sec("silence")[0] >= 5);
 });
 
+test("live dictation cuts sooner: after 2 s at a short pause, never past 8 s", { skip: jbin === null && "no Java here" }, () => {
+  const got = Object.keys(CASES).map((k, i) => (java.out ||= java())[2 * i + 1]), cut = (k) => got[Object.keys(CASES).indexOf(k)].split(" ")[0] / 16000;
+  assert.ok(Math.abs(cut("short") - 4.5) < 0.06); assert.ok(Math.abs(cut("turnChange") - 6.45) < 0.06); assert.ok(cut("steady") >= 4 && cut("steady") <= 16);
+});
+
 test("iPhone and Android cut at the same samples", { skip: (jbin === null || process.platform !== "darwin" || !works("xcrun", ["-f", "swiftc"])) && "needs Java and Swift" }, () => {
   copyFileSync(IOS + "PauseCut.swift", join(dir, "PauseCut.swift"));
   writeFileSync(join(dir, "main.swift"), `import Foundation
-for f in CommandLine.arguments.dropFirst() { let a = FileManager.default.contents(atPath: f)!.withUnsafeBytes { Array($0.bindMemory(to: Float.self)) }; if let c = PauseCut.find(a) { print(c.cut, c.from, c.to) } else { print("wait") } }`);
+for f in CommandLine.arguments.dropFirst() { let a = FileManager.default.contents(atPath: f)!.withUnsafeBytes { Array($0.bindMemory(to: Float.self)) }; for r in [PauseCut.find(a), PauseCut.find(a, lo: 67, hi: 266, longPause: 15)] { if let c = r { print(c.cut, c.from, c.to) } else { print("wait") } } }`);
   execFileSync("xcrun", ["swiftc", "-O", join(dir, "PauseCut.swift"), join(dir, "main.swift"), "-o", join(dir, "sw")]);
   assert.deepEqual(execFileSync(join(dir, "sw"), files, { encoding: "utf8" }).trim().split("\n"), java.out ||= java());
 });

@@ -337,7 +337,13 @@
           // Only exposed when THIS build's plugin actually has flushTranscribe, so callers can just
           // test `session.flush` — on every older binary there is nothing to call and they chunk as before.
           try { if (window.SMD_NATIVE.whisperCanFlush && window.SMD_NATIVE.whisperCanFlush()) _active.flush = function () { window.SMD_NATIVE.flushWhisper(); }; } catch (e) {}
-          try { if (wModel === ONE_MODEL && window.SMD_NATIVE.whisperCanFlushAtPause && window.SMD_NATIVE.whisperCanFlushAtPause()) _active.flushAtPause = function () { window.SMD_NATIVE.flushWhisperAtPause(); }; } catch (e) {}
+          try {
+            if (window.SMD_NATIVE.whisperCanFlushAtPause && window.SMD_NATIVE.whisperCanFlushAtPause()) {
+              if (wModel === ONE_MODEL) _active.flushAtPause = function () { window.SMD_NATIVE.flushWhisperAtPause(); };
+              // Live dictation: a sentence is written as soon as the doctor pauses, or after 8 s without a pause.
+              _active.flushLive = function () { window.SMD_NATIVE.flushWhisperAtPause({ minMs: 2000, maxMs: 8000, pauseMs: 450 }); };
+            }
+          } catch (e) {}
           if (opts.onState) opts.onState("preparing", _active.engine);
           return _active;
         } catch (e) { /* plugin threw (unavailable) — do NOT auto-cloud */ }
@@ -497,6 +503,8 @@
   // Continuous capture inside the sheet: transcribe every 20 s while the mic stays open, so stopping only
   // decodes the last few seconds. Needs a native build with flushTranscribe and is unproven on a device,
   // so it is OFF until the owner turns it on ("1").
+  // The Scribe sheet writes while the doctor talks, on builds that can cut at a pause. smd_dictation_live = "0" = write after Stop, as before.
+  function dictationLiveOn() { try { return localStorage.getItem("smd_dictation_live") !== "0"; } catch (e) { return true; } }
   function scribeFlushOn() { try { return localStorage.getItem("smd_scribe_flush") === "1"; } catch (e) { return false; } }
   var SV_ICON = {
     mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
@@ -701,7 +709,7 @@
     // live timer, (b) cap the duration, (c) say "Writing it down" after the tap instead of snapping to
     // idle, (d) say when nothing was heard, and (e) wait in proportion to the clip, not a fixed 45 s. ──
     var activeMode = null, elapsed = 0, sinceFlush = 0, timerId = null, autoStopId = null, fallbackId = null, txGuardId = null, txSoftId = null, flushId = null, lastState = "";
-    var flushing = false;
+    var flushing = false, live = false;   // live: each sentence appears after a pause, while the doctor keeps talking
     function maxRecMs() { return flushing ? 180000 : 90000; }
     function clearTimers() {
       if (timerId) clearInterval(timerId); if (autoStopId) clearTimeout(autoStopId);
@@ -722,7 +730,7 @@
       if (state === "recording") {
         micLook("live", "Stop and write it down");
         engEl.textContent = "Recording " + fmt(elapsed);
-        setHint("Tap when you are done.");
+        setHint(live ? "Your words appear after each pause. Tap when you are done." : "Tap when you are done.");
       } else if (state === "listening") {   // stream engines: the words appear live as you speak
         micLook("live", "Stop dictation");
         engEl.textContent = "Listening";
@@ -809,7 +817,7 @@
       if (lastState === "transcribing" || lastState === "preparing" || lastState === "downloading") return;
       setLangMenu(false);
       base = ta.value ? ta.value.trim() : "";
-      recording = true; activeMode = null; elapsed = 0; sinceFlush = 0; flushing = false; clearTimers();
+      recording = true; activeMode = null; elapsed = 0; sinceFlush = 0; flushing = live = false; clearTimers();
       var eng = engineFor();
       var wantModel = eng === "clinical" ? whisperModel(dictLang) : null;
       // A model this sheet is still downloading: wait for it rather than starting a second transfer.
@@ -825,7 +833,7 @@
         engine: eng,                           // "fast" (stream) | "clinical" (on-device model, record→transcribe)
         language: dictLang,                    // en | auto | hi | te
         onPartial: function (t) { ta.value = (base ? base + " " : "") + t; refreshExtract(); },
-        onFlush: function (t) { append(t); },  // a segment written down while the mic stays open
+        onFlush: function (t) { sinceFlush = 0; if (append(t)) ta.scrollTop = ta.scrollHeight; },  // written down while the mic stays open
         onFinal: function (t) {
           clearTimers(); recording = false;
           if (append(t)) paint("idle", null, "");
@@ -853,7 +861,10 @@
         fallbackId = setTimeout(function () {
           if (recording && !timerId && lastState !== "downloading" && lastState !== "transcribing") startRecTimer();
         }, 2000);
-        if (typeof handle.flush === "function" && scribeFlushOn()) {
+        if (typeof handle.flushLive === "function" && dictationLiveOn()) {
+          flushing = live = true;
+          flushId = setInterval(function () { if (recording && timerId) { try { handle.flushLive(); } catch (e) {} } }, 500);
+        } else if (typeof handle.flush === "function" && scribeFlushOn()) {
           flushing = true;
           flushId = setInterval(function () { if (recording && timerId) { sinceFlush = 0; try { handle.flush(); } catch (e) {} } }, 20000);
         }

@@ -116,3 +116,10 @@ test("short pieces do not make the note redraft more often", async () => {
 });
 
 test("the recordings behind the model are credited in the app", () => { assert.match(read("voice.js"), /Voice training credits:[^<]*IndicVoices[^<]*AI4Bharat[^<]*Spoken Tutorial health lessons, IIT Bombay/); });
+
+test("live dictation: every on-device model gets it on a build that can cut at a pause, with its own short limits", async () => {
+  const sent = [], can = { whisperCanFlushAtPause: () => true, flushWhisperAtPause: (l) => sent.push(l) };
+  for (const language of ["te", "auto", "en"]) { const s = (await ready({}, can)).SMD_VOICE.listen({ engine: "clinical", language }); assert.equal(typeof s.flushLive, "function"); s.flushLive(); }
+  assert.deepEqual(sent, Array(3).fill({ minMs: 2000, maxMs: 8000, pauseMs: 450 }));
+  assert.equal((await ready({})).SMD_VOICE.listen({ engine: "clinical", language: "te" }).flushLive, undefined, "older builds write after Stop, as before");
+});

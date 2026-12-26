@@ -839,7 +839,7 @@
     // stopWhisper(). Present only in plugin builds that ship flushTranscribe — see whisperCanFlush().
     flushWhisper: function () { var P = plugins(); var W = P && P.Whisper; try { if (W && W.flushTranscribe) W.flushTranscribe(); } catch (e) {} },
     // Same event, but the phone decides: it hands over the sound up to the last good pause, or nothing yet. Safe to call every second.
-    flushWhisperAtPause: function () { var P = plugins(); var W = P && P.Whisper; try { if (W && W.flushAtPause) W.flushAtPause(); } catch (e) {} },
+    flushWhisperAtPause: function (limits) { var P = plugins(); var W = P && P.Whisper; try { if (W && W.flushAtPause) W.flushAtPause(limits || {}); } catch (e) {} },
     whisperCanFlushAtPause: function () { var P = plugins(); var W = P && P.Whisper; return !!(W && typeof W.flushAtPause === "function"); },
     // Does THIS build's native plugin support flush-without-stopping? False on every older binary,
     // which is why the continuous-capture path stays inert until the app is rebuilt.
