@@ -121,7 +121,7 @@ try{var _sq=location.search||"";var _sv=!/[?&]splashv2=0\b/.test(_sq)&&(/[?&]spl
 <link rel="stylesheet" href="/ref-ui.css?v=r2a-off1-nosel1-srchfix1">
 <!-- App-wide Liquid Glass appearance (Display & Accessibility → App appearance). Sets
      html[data-appearance] before paint so glass surfaces don't flash. ICU/GHIS never touched. -->
-<link rel="stylesheet" href="/appearance.css?v=appx6-flatsquare-kbglass1-rd1-km1-notile1-brands2-read1-uia2-solidsheet1-glassb1">
+<link rel="stylesheet" href="/appearance.css?v=appx6-flatsquare-kbglass1-rd1-km1-notile1-brands2-read1-uia2-solidsheet1-glassb1-maikside1">
 <link rel="stylesheet" href="/graphite-dark.css?v=black5-revert1">
 <!-- BEST SMDUI measurement layer: spacing/radius/type/touch tokens + Home/nav batch 1. See BEST-SMDUI.md. -->
 <link rel="stylesheet" href="/best-smdui.css?v=bestsmdui5-surgxgreen25">
@@ -2747,7 +2747,7 @@ window.openExternal = function (u) {
 <!-- Guided tour (SMD_TOUR): first-run interactive onboarding + one-time contextual tips.
      Additive/flag-gated (smd_onboarding_tour, default ON; ?tour=0 disables). Loads after
      home.js + account.js so it can read the home DOM and the signed-in account. Returning users defer it until replay. -->
-<script>/* smd_lazy_boot: Onboarding scripts (returning users only) */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("onboard",["/onboarding.js?v=logo1003-guides1-demo1-energy1-bugs1-help1-font1-dd2-sb1-ob2v1-pre1-dsh1-wh1","/onboard-tales.js?v=tales2prob1-paywallcut2-oto1-psy1","/onboard-story.js?v=story2-ob2-pre1-persona5-prob2-flow2-tap1-teal3-swarm3","/welcome-hero.js?v=wh4","/onboard-v2.js?v=ob2v3-pre2-persona4-flow2-glass1-teal1-cover1-tryit1-white1-ref1-notester1-paywallcut1-wh2","/onboard-case.js?v=case1-pre1-persona3-flow1-chev2-white1-lt1-nosel1","/onboard-persona.js?v=persona4-wow1-white1-cb1-paywallcut2-oto1-psy1","/onboard-demos.js?v=demos6-flow1-chev1-tools1-white1-cbw1-nosel1"]);</script>
+<script>/* smd_lazy_boot: Onboarding scripts (returning users only) */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("onboard",["/onboarding.js?v=logo1003-guides1-demo1-energy1-bugs1-help1-font1-dd2-sb1-ob2v1-pre1-dsh1-wh1","/onboard-tales.js?v=tales2prob1-paywallcut2-oto1-psy1","/onboard-story.js?v=story2-ob2-pre1-persona5-prob2-flow2-tap1-teal3-swarm3","/welcome-hero.js?v=wh4","/onboard-3d.js?v=ob3d1","/onboard-v2.js?v=ob3d1-ob2v3-pre2-persona4-flow2-glass1-teal1-cover1-tryit1-white1-ref1-notester1-paywallcut1-wh2","/onboard-case.js?v=case1-pre1-persona3-flow1-chev2-white1-lt1-nosel1","/onboard-persona.js?v=persona4-wow1-white1-cb1-paywallcut2-oto1-psy1","/onboard-demos.js?v=demos6-flow1-chev1-tools1-white1-cbw1-nosel1"]);</script>
 <!-- Global haptics (SMD_HAPTICS): tactile feedback on every interactive tap. Additive; uses
      @capacitor/haptics on iOS, SmdDevice system haptics on Android, no-op on web. Pref smd_haptics
      (default ON; ?haptics=0 disables). Loads after native-bridge so Capacitor.Plugins exists. -->
@@ -2762,7 +2762,7 @@ window.openExternal = function (u) {
 <script src="/search.js?v=us4-nodash1-kbproto2-kits1-alltools1-neo1-pf1-adultref1-mkai1-mkw1-krd1-problem1-seg1-grouped1-fu2-kbw1-paywallcut2-usearchkb1-lb2-opennames1-oto1-psy1" defer></script>
 <script src="/asp-region.js?v=gold363-abg7-r4-fu1" defer></script>
 <script src="/module-front.js?v=front2" defer></script>
-<script src="/swipe-back.js?v=gold482-edgeback-gestnav1-wsqp1-energy1-pip1-tokos2-pf14-prep1-nrk1-krd1-gest2-swg1-home2-hvp1-held1-hit1-nofab1-fu1-hap1-edl1-cxb1-erp1-uia1-am1-oto1-psy1" defer></script>
+<script src="/swipe-back.js?v=gold482-edgeback-gestnav1-wsqp1-energy1-pip1-tokos2-pf14-prep1-nrk1-krd1-gest2-swg1-home2-hvp1-held1-hit1-nofab1-fu1-hap1-edl1-cxb1-erp1-uia1-am1-oto1-psy1-ob3d1" defer></script>
 <!-- Premium motion layer (iOS-like). Each is generic, additive and has its own kill switch
      (localStorage smd_sheet_drag / smd_sheet_depth / smd_view_tx / smd_large_title / smd_pull_refresh /
      smd_picker_haptics / smd_skeletons / smd_peek / smd_live_activity = "0"). smd-spring.js first (shared
@@ -3374,9 +3374,9 @@ window.openExternal = function (u) {
 <!-- Tokós: only the loader at boot; the engine and Tokós files load on first open (tokos-loader.js) -->
 <script src="/tokos-loader.js?v=tok37-emergopenui1" defer></script>
 <!-- AnatoMotion: only the loader at boot; three.js, the module and its 3D data load on first open (anatomotion-loader.js) -->
-<script src="/anatomotion-loader.js?v=am15" defer></script>
+<script src="/anatomotion-loader.js?v=am16" defer></script>
 <!-- AnatoScale: only the loader at boot; three.js, runtime and packs load on first open (anatoscale-loader.js) -->
-<script src="/anatoscale-loader.js?v=as10" defer></script>
+<script src="/anatoscale-loader.js?v=as11" defer></script>
 <!-- Endoscopy Lab: only the loader at boot; the model, renderer and screens load on first open (endolab-loader.js) -->
 <script src="/endolab-loader.js?v=edl76-and2" defer></script>
 <script src="/endoreport-flags.js?v=erp2" defer></script>
@@ -3390,7 +3390,7 @@ window.openExternal = function (u) {
 <!-- Otós (Ear, Nose and Throat): only the loader at boot; the engine and its files load on first open (otos-loader.js) -->
 <script src="/otos-loader.js?v=oto12" defer></script>
 <!-- Psychē (Psychiatry): only the loader at boot, as Otós -->
-<script src="/psyche-loader.js?v=psy4" defer></script>
+<script src="/psyche-loader.js?v=psy3" defer></script>
 <!-- Neûron (Neurology): only the loader at boot, as Otós -->
 <script src="/neuron-loader.js?v=nrn14" defer></script>
 <!-- Anaesthetica (Anaesthesia, code id narke): only the loader at boot; the engine and its files load on first open (narke-loader.js) -->

@@ -296,6 +296,24 @@ try {
         await shot(`${tag}-module-home-list`);
       }
 
+      /* Phase 1 and 2 home: search everything, bone-first, basics, progress (owner ticked 2026-12-25) */
+      await ev(`(() => { const q = document.getElementById('amQ'); q.scrollIntoView({ block: 'center' }); q.value = 'humerus'; q.dispatchEvent(new Event('input', { bubbles: true })); return 1; })()`);
+      ok(await until(`document.querySelector('.am-root.on #amList').innerText.includes('Bones') && document.querySelector('.am-root.on #amList').innerText.includes('Humerus')`, 15000), `${tag}: search finds the humerus bone`);
+      await shot(`${tag}-search-humerus`);
+      await click('.am-root.on [data-am="hometab"][data-id="bones"]');
+      ok(await until(`document.querySelector('.am-root.on #amList').innerText.includes('Upper limb bones')`, 15000), `${tag}: bone-first contents list bones`);
+      await ev(`(() => { const b = [...document.querySelectorAll('.am-root.on [data-am="bone"]')].find((n) => n.innerText.startsWith('Humerus')); if (b) { b.scrollIntoView({ block: 'center' }); b.click(); } return !!b; })()`);
+      ok(await until(`document.querySelector('.am-root.on #amList').innerText.includes('muscles attach here') && !!document.querySelector('.am-root.on .am-row[data-id="deltoid"]')`, 15000), `${tag}: humerus opens its attaching muscles`);
+      await shot(`${tag}-bones-first`);
+      await click('.am-root.on [data-am="hometab"][data-id="basics"]'); await sleep(400);
+      ok(await ev(`document.querySelector('.am-root.on #amList').innerText.includes('Anatomical position and planes')`), `${tag}: anatomy basics chapter`);
+      await shot(`${tag}-basics`);
+      await click('.am-root.on [data-am="hometab"][data-id="progress"]'); await sleep(400);
+      ok(await ev(`document.querySelector('.am-root.on #amList').innerText.includes('studied')`), `${tag}: progress tab`);
+      await shot(`${tag}-progress`);
+      await click('.am-root.on [data-am="hometab"][data-id="muscles"]');
+      await ev(`(() => { const q = document.getElementById('amQ'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('.am-root.on .am-scroll').scrollTop = 0; return 1; })()`); await sleep(400);
+
       /* Viewer: biceps */
       await click('.am-root.on .am-row[data-id="biceps_brachii"]');
       const built = await until(`${T}.engine && ${T}.engine.built && document.getElementById('amLoading').hidden`, 90000);
@@ -314,6 +332,25 @@ try {
       ok(wide.length === 0, `${tag}: the viewer fits the screen (${wide.join(',')})`);
       if (size.width >= 900 && size.width >= size.height) { const pt = await ev(`document.getElementById('amPanel').getBoundingClientRect().top`); ok(Math.abs(pt) < 1, `${tag}: the side panel starts at the top of the screen (${pt})`); }
       await shot(`${tag}-biceps-learn`);
+      /* Phase 1 and 2 viewer: playback, ghost, synergists, simple shape, surface */
+      ok(await ev(`!!document.querySelector('.am-root.on .am-playback') && document.querySelector('.am-root.on .am-panel').innerText.includes('Ghost start')`), `${tag}: playback and new toggles are in Learn`);
+      await click('.am-root.on [data-am="speed"][data-id="0.5"]');
+      ok(await ev(`${T}.S.speed === 0.5`), `${tag}: playback speed 0.5x`);
+      await click('.am-root.on [data-am="reverse"]');
+      ok(await ev(`${T}.S.dir === -1`), `${tag}: playback reverse`);
+      await click('.am-root.on [data-am="reverse"]'); await click('.am-root.on [data-am="speed"][data-id="1"]');
+      await click('.am-root.on [data-am="step"][data-id="1"]');
+      ok(await ev(`!${T}.S.playing && ${T}.S.t > 0`), `${tag}: frame step pauses and advances`);
+      for (const id of ['ghost', 'shape', 'surface']) {
+        await click(`.am-root.on [data-am="tog"][data-id="${id}"]`); await sleep(900);
+        ok(await ev(`${T}.S.${id} === true`), `${tag}: ${id} toggle on`);
+        await shot(`${tag}-biceps-${id}`);
+      }
+      await click('.am-root.on [data-am="tog"][data-id="synergists"]'); await sleep(600);
+      ok(await ev(`${T}.S.synergists === false`), `${tag}: synergists off hides helpers`);
+      await shot(`${tag}-biceps-no-synergists`);
+      for (const id of ['ghost', 'shape', 'surface', 'synergists']) await click(`.am-root.on [data-am="tog"][data-id="${id}"]`);
+      await sleep(400);
       // hold the top of the movement for a still picture
       await ev(`(() => { const k = document.getElementById('amK'); k.value = 100; k.dispatchEvent(new Event('input', { bubbles: true })); return 1; })()`); await sleep(3000);
       await shot(`${tag}-biceps-contracted`);
@@ -346,6 +383,9 @@ try {
       bad = await ev(CONTRAST('.am-root.on .am-panel'));
       ok(bad.length === 0, `${tag}: Card text readable (${bad.slice(0, 5).join(' | ')})`);
       await shot(`${tag}-biceps-card`);
+      ok(await ev(`document.querySelector('.am-root.on .am-panel').innerText.includes('Plate and export') && !!document.querySelector('.am-root.on [data-am="export"]')`), `${tag}: plate and export controls are in Card`);
+      await ev(`(() => { const b = document.querySelector('.am-root.on [data-am="export"]'); if (b) b.scrollIntoView({ block: 'center' }); return !!b; })()`); await sleep(400);
+      await shot(`${tag}-biceps-export`);
 
       /* Test me */
       // The model shows above the sheet (am12 sheet moves by transform): visible room = viewer height minus the sheet's visible height.
