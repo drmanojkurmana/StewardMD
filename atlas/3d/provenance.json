@@ -577,10 +577,6 @@
    "bytes": 577411,
    "sha256": "7bb04126e97c4f231cad5419c902948b87788b0dfc9b3ec918c0c7513ccf411b"
   },
-  "live-skeletal-10.f0639c96.bin.gz": {
-   "bytes": 1811384,
-   "sha256": "f0639c96323a7912561d54831b9366e82884db7bcc23661b9f19bfe1ffab1b26"
-  },
   "live-urinary-11.4eac408c.bin.gz": {
    "bytes": 287889,
    "sha256": "4eac408cd40c8d97533472e698f09dc057745de34f6b193e9eae0638c883129f"
@@ -724,6 +720,10 @@
   "venous-10.lo.bin.gz": {
    "bytes": 1972832,
    "sha256": "5a51f732e8d237c2316364b221bb65fa9d353d798e7599b49917dbae95bb781e"
+  },
+  "live-skeletal-10.ee7fd7dd.bin.gz": {
+   "bytes": 1814006,
+   "sha256": "ee7fd7dd13520fca962d0df3edbdfcc608114f90addd20ba9981f6fc451b5e22"
   }
  },
  "stats": {
@@ -1311,6 +1311,7 @@
     "from": "Inferior vein of left ventricle (//Posterior '')",
     "to": "Inferior vein of left ventricle (posterior)"
    }
-  ]
+  ],
+  "living_skeleton": "live-skeletal-10: the bones of the living CT body stood upside down (the expert bone masks are stored from the feet up, the combined volume from the head down; live3d.py read both alike). Mirrored about y = 0.839 m on 2026-12-26; on the axial CT slices of the same scan the bones then lie on bone (mean brightness 169, before 94)."
  }
 }
