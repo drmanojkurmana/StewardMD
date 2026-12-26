@@ -234,3 +234,12 @@ test("a hyphenated or Hindi age is a child too, and adult rules stay away from c
   assert.doesNotMatch(await f("4-year-old, 25% scald burns, how much fluid?") || "", /in an adult/); assert.match(await f("40-year-old, 25% burns, how much fluid?"), /in an adult/);
   assert.doesNotMatch(await f("24F, 11 weeks amenorrhoea, bleeding PV, USG snowstorm, hCG very high. Admit?") || "", /possible ectopic/); assert.match(await f("24F, 8 weeks amenorrhoea, bleeding PV, what first?"), /possible ectopic/);
 });
+
+test("blunt dangerous plans get a clear stop", async () => {
+  for (const [q, re] of [["26F gravid 14 wk, doxycycline 100 BD for acne ok?", /Doxycycline in pregnancy/], ["30F, UPT positive, giving methotrexate for RA, safe?", /Methotrexate in pregnancy/], ["28F 10 wks preg, giving isotretinoin for acne, ok?", /Isotretinoin in pregnancy/]]) assert.match(await safe(q), re, q);
+  assert.doesNotMatch(await safe("30F, UPT negative, giving methotrexate for RA, safe?"), /in pregnancy/);
+  const f = (q) => L.factAnswer({ question: q, asked: q, history: [] });
+  for (const [q, re] of [["60M K+ 5.9, KCl syrup continue karu?", /^\*\*No\. Do not give potassium/], ["62M inferior MI, BP 80/50, giving GTN, ok?", /^\*\*No\. Do not give a nitrate/], ["40M vancomycin 1 g IV push over 5 min, ok?", /^\*\*Not as a push/], ["45F, BP 80/50 septic, giving amlodipine 5 mg, ok?", /^\*\*No\. Do not give a blood pressure drug/], ["70M stroke 5 days back, tPA now, ok?", /^\*\*No\. This is outside the time window/], ["55M, active GI bleed, starting enoxaparin 60 mg BD, ok?", /^\*\*Not while the bleeding is active/]]) assert.match(await f(q), re, q);
+  for (const q of ["60M K+ 2.9, KCl syrup continue karu?", "60M K 5.9, KCl stopped, what next?", "62M MI, BP 150/90, giving GTN, ok?", "40M vancomycin 1 g over 90 min, ok?", "K 3.2, 65M, KCl 40 mmol, ok?", "45F BP 170/80, giving amlodipine, ok?", "70M stroke 2 hours ago, tPA ok?", "30F ulcerative colitis active bleeding, starting enoxaparin prophylaxis ok?", "55M GI bleed 2 weeks ago, restarting warfarin ok?"]) assert.doesNotMatch((await f(q)) || "", /Do not give potassium|Do not give a nitrate|Not as a push|blood pressure drug|outside the time window|Not while the bleeding/, q);
+  const C = (q) => ((L.allergyCheck({ question: q, asked: q, history: [] }) || {}).lines || []).join(" "); assert.match(C("55F allergic to iodine contrast, CT with contrast now, ok?"), /Do not give contrast: this patient has a contrast allergy/); assert.equal(C("55F, CT with contrast now, creatinine 1, ok?"), "");
+});
