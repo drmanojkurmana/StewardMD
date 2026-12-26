@@ -44,13 +44,18 @@
     try { still = G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
     return allowed(f, { webgl2: webgl2(), memory: G.navigator && G.navigator.deviceMemory, still: still });
   }
+  // The Display setting shrinks or grows the whole page (home.js: documentElement.style.zoom). Safari does not pass that on
+  // into a frame, which then comes out too large for its box, so it is cancelled on ours (as fig-viewer.js does).
+  function unzoom() { var z = parseFloat(D.documentElement.style.zoom) || 1; return z === 1 ? "" : String(1 / z); }
+  var watch = null;
+  function fit() { if (box) box.style.zoom = unzoom(); }
   // A frame gets no safe areas of its own, so they are measured here.
   function insets() {
-    var p = D.createElement("div"); p.style.cssText = "position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
+    var p = D.createElement("div"); p.style.cssText = "zoom:" + (unzoom() || 1) + ";position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
     D.body.appendChild(p); var c = G.getComputedStyle(p), r = { top: parseFloat(c.paddingTop) || 0, bottom: parseFloat(c.paddingBottom) || 0 }; p.remove(); return r;
   }
   function close() {
-    G.clearTimeout(timer);
+    G.clearTimeout(timer); if (watch) { watch.disconnect(); watch = null; }
     if (box) {
       var b = box, f = frame; box = frame = null; try { delete G.SMD_OB3D_HOST; } catch (e) { G.SMD_OB3D_HOST = null; }
       b.style.pointerEvents = "none"; b.style.opacity = "0";
@@ -77,7 +82,8 @@
       frame.onload = function () { try { frame.contentWindow.addEventListener("error", function () { if (!up) end(null); }); } catch (e) { end(null); } };
       frame.onerror = function () { end(null); };
       timer = G.setTimeout(function () { if (!up) end(null); }, READY_MS);
-      frame.src = SRC; box.appendChild(frame); D.body.appendChild(box);
+      frame.src = SRC; box.appendChild(frame); D.body.appendChild(box); fit();
+      if (G.MutationObserver) { watch = new G.MutationObserver(fit); watch.observe(D.documentElement, { attributes: true, attributeFilter: ["style"] }); }
     });
   }
   // Android back: one step back inside; false when there is nothing to go back to.

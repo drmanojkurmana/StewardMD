@@ -3,6 +3,9 @@
 **2026-12-26, owner: "merge ship it, all linked, stronger haptics".** It is in the app now: `onboard-3d.html` and `onboard-3d.js` at the root, hooked into step 10 of `onboard-v2.js`, flag `smd_ob3d`. `build.mjs` writes both copies;
 after a change bump `?v=` in `onboard-3d.js` and `index.html`. Haptics go through the app's own engine one step stronger (`src/touch.js`). See `vault/decisions/Decisions.md`.
 
+Two things only the iPhone engine shows, so look there after a change (serve `index.html` without `upgrade-insecure-requests`, or Safari loads nothing from localhost): Safari adds noise to
+2D canvas pictures, which stacked see-through clouds turned into speckle (they are computed now); and it does not pass the app's page zoom (Display size, 0.95 on phones) into a frame (`onboard-3d.js` cancels it).
+
 Older decision, now superseded (audit 3, 2026-12-25): CHANGE THE DESIGN FIRST. Not in the app, not merged, not shipped. Owner has not tried it on a phone.
 One branch: `claude/keen-dijkstra-8i544v`. Private preview: claude.ai artifact 33c51375-89af-47c0-8658-031cbe1ba41c.
 
