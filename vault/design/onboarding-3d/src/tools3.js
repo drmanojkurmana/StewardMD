@@ -1,4 +1,5 @@
 // Rebuilt to one standard: solid sculpted forms, one dark mount with a gold line, no flat icons, no sticks.
+import { brain } from './neuron.js';
 import { SCOPE, CLOSE, ULCER } from './gen.js';
 import { T, B, mk, live, PI, sin, cos, clamp, mix, ease, rnd, srand, canv, FONT, GOLD, IVORY, INK, WHITE, TEAL, MOUNT } from './kit.js';
 const G = { m: 'gloss' }, GJ = { m: 'gloss', j: 0 }, MT = { m: 'metal' }, STEEL = '#cfd6d3';
@@ -13,18 +14,6 @@ function oncqis() {
   geo.setAttribute('color', new T.BufferAttribute(c, 3)); geo.computeVertexNormals(); const m = new T.Mesh(geo, phys('#fff', { vertexColors: true })); m.castShadow = true; O.add(m);
   const R = [.78, .9].map((r, i) => { const q = mk(b => { b.tor(r, .026, i ? GOLD : IVORY, 0, 0, 0, { ...(i ? MT : G), n: 100, n2: 14 }); for (let k = 0; k < 4; k++) { const a = k * PI / 2; b.cyl(.045, .2, i ? GOLD : IVORY, cos(a) * r, 0, sin(a) * r, { ...(i ? MT : G), rz: PI / 2 * (k % 2 ? 0 : 1), rx: k % 2 ? PI / 2 : 0, n: 20 }); } }); O.add(q); return q; });
   return { g, u(t, q) { m.rotation.set(t * .16, t * .22, 0); m.scale.setScalar(1 - q * .34 + sin(t * 1.6) * .012); R[0].rotation.set(1.25 + sin(t * .5) * .16, 0, t * .3 + q * 2); R[1].rotation.set(1.45, t * -.25 - q * 2, .5); } };
-}
-/* Neûron: brain resting in a gold cradle, one lit lesion */
-function brain() {
-  const g = new T.Group(), Q = new T.Group(); Q.position.y = 1.12; g.add(Q);
-  g.add(mk(b => { mount(b); b.tor(.42, .03, GOLD, 0, .66, 0, { ...MT, n: 70 }); for (let k = 0; k < 4; k++) { const a = k * PI / 2 + PI / 4; b.tube([[cos(a) * .5, .1, sin(a) * .5], [cos(a) * .34, .3, sin(a) * .34], [cos(a) * .42, .66, sin(a) * .42]], .026, GOLD, { ...MT, n: 20 }); } }));
-  const geo = new T.IcosahedronGeometry(1, 30), p = geo.attributes.position, c = new Float32Array(p.count * 3), A = new T.Color('#e6aca2'), D = new T.Color('#9a4d4c'), C = new T.Color();
-  const w = (x, y, z) => { const a = sin(x * 3.1 + 1.3 * sin(z * 2.3 + y * 1.7)) + sin(z * 2.9 + 1.4 * sin(y * 2.6 - x * 1.9)) + sin(y * 3.3 + 1.2 * sin(x * 2.8 + z * 1.1)); return Math.abs(sin(a * 2.35)); };
-  for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const s = Math.abs(x) + .32, f = Math.pow(w(s * 1.5 * Math.sign(x || 1), y * 1.45, z * 1.45), .55), gap = Math.exp(-((x / .055) ** 2)) * clamp(y * 1.6 + .75), lat = Math.exp(-(((y + .12 + z * .28) / .07) ** 2)) * clamp(Math.abs(x) * 2 - .8) * clamp(z * 2 + 1), r = .62 * (.9 + .1 * f) * (1 - gap * .2) * (1 - lat * .1); const k = clamp(f * 1.15 - gap * .7 - lat * .6); p.setXYZ(i, x * r * .92, y * r * (y < 0 ? .66 : .9), z * r * 1.16); C.copy(D).lerp(A, k); c.set([C.r, C.g, C.b], i * 3); }
-  geo.setAttribute('color', new T.BufferAttribute(c, 3)); geo.computeVertexNormals(); const m = new T.Mesh(geo, phys('#fff', { vertexColors: true, roughness: .42 })); m.castShadow = true; Q.add(m);
-  Q.add(mk(b => { b.sph(.24, '#c98a82', 0, -.36, -.4, { ...GJ, s: [1.4, .7, 1], n: 40 }); for (let i = 0; i < 7; i++) b.tor(.325 - Math.abs(i - 3) * .02, .009, '#9a4d4c', 0, -.44 + i * .028, -.4, { s: [1.02, .74, 1], n: 50, n2: 6 }); b.lat([[.08, -.3], [.1, -.16], [.14, 0], [.1, .1]], '#e2b9a8', 0, -.4, -.14, { ...GJ, n: 26 }); }));
-  const h = new T.Mesh(new T.SphereGeometry(.075, 20, 16), new T.MeshBasicMaterial({ color: new T.Color(3, 1.3, .35) })); h.position.set(.4, .2, .5); Q.add(h);
-  return { g, u(t, q) { Q.rotation.y = -.6 + sin(t * .5) * .32; h.scale.setScalar(.85 + .2 * sin(t * 4) + q * .9); } };
 }
 /* MAiTRI: two cupped forms holding a warm light */
 function cupped() {

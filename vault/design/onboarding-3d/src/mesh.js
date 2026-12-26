@@ -1,0 +1,14 @@
+// Unpacks a mesh baked by bake-brain.mjs. Triangles are in meshoptimizer's index format 1 (MIT, Arseny Kapoulkine).
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+export function triangles(s, count) {
+  const src = bytes(s), out = new Uint32Array(count * 3), E = new Uint32Array(32), V = new Uint32Array(16), aux = src.length - 16; let d = 1 + count, e = 0, w = 0, next = 0, last = 0, o = 0;
+  const leb = () => { let n = 0; for (let i = 0; ; i += 7) { const b = src[d++]; n |= (b & 127) << i; if (b < 128) return n; } }, far = () => { const v = leb(); return last += v & 1 ? ~(v >>> 1) : v >>> 1; };
+  const pv = x => { V[w] = x; w = w + 1 & 15; return x; }, rv = k => V[w - 1 - k & 15], pe = (a, b) => { E[e] = a; E[e + 1] = b; e = e + 2 & 31; };
+  for (let i = 0; i < count; i++) { const code = src[1 + i], h = code >> 4, l = code & 15; let a, b, c;
+    if (h < 15) { a = E[e - 1 - (h * 2) & 31]; b = E[e - 2 - (h * 2) & 31]; c = !l ? pv(next++) : l < 13 ? rv(l) : pv(l === 13 ? --last : l === 14 ? ++last : far()); pe(b, c); pe(c, a); }
+    else { const x = l < 14 ? src[aux + l] : src[d++], y = x >> 4, z = x & 15; if (l > 13 && !x) next = 0; a = l < 15 ? next++ : far(); b = !y ? next++ : l > 13 && y === 15 ? far() : rv(y - 1); c = !z ? next++ : l > 13 && z === 15 ? far() : rv(z - 1); pv(a); if (!y || l > 13 && y === 15) pv(b); if (!z || l > 13 && z === 15) pv(c); pe(a, b); pe(b, c); pe(c, a); }
+    out[o++] = a; out[o++] = b; out[o++] = c; }
+  return out;
+}
+// positions in millimetres from the middle of the brain (x to the patient's left, y up, z to the front) and the light at each point, 0 to 1
+export function points(s, grid) { const u = new Uint32Array(bytes(s).buffer), n = u.length, p = new Float32Array(n * 3), l = new Float32Array(n); for (let i = 0; i < n; i++) { const v = u[i]; p[i * 3] = (v >>> 23) * grid; p[i * 3 + 1] = ((v >>> 13 & 1023) - 511.5) * grid; p[i * 3 + 2] = ((v >>> 3 & 1023) - 511.5) * grid; l[i] = ((v & 7) / 7) ** 2; } return { p, l }; }
