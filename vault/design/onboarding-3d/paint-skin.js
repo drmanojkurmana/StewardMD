@@ -7,7 +7,7 @@ const step = (a, b, x) => { x = min(1, max(0, (x - a) / (b - a))); return x * x 
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 import { edge, FIELD, HAIRS } from './src/derm.js';
 // two nets of different mesh, bent and thinned by slow noise, so spacing, thickness and strength all vary
-const web = (x, y, cell, s) => { const px = x / cell, py = y / cell, ci = floor(px), cj = floor(py); let F1 = 9, F2 = 9; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const q = hypot(ci + i + .5 + (hash(ci + i, cj + j, s) - .5) * .98 - px, cj + j + .5 + (hash(ci + i, cj + j, s + 1) - .5) * .98 - py); if (q < F1) { F2 = F1; F1 = q; } else if (q < F2) F2 = q; } return [F1, F2 - F1, hash(ci, cj, s + 2)]; };
+const web = (x, y, cell, s) => { const px = x / cell, py = y / cell, ci = floor(px), cj = floor(py); let F1 = 9, F2 = 9, id = 0; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const q = hypot(ci + i + .5 + (hash(ci + i, cj + j, s) - .5) * .98 - px, cj + j + .5 + (hash(ci + i, cj + j, s + 1) - .5) * .98 - py); if (q < F1) { F2 = F1; F1 = q; id = hash(ci + i, cj + j, s + 2); } else if (q < F2) F2 = q; } return [F1, F2 - F1, id]; };
 export function* mole(c, W) {
   const im = c.createImageData(W, W), D = im.data, u = W / 420, R = W * FIELD;
   for (let y = 0; y < W; y++) { if (y % 4 === 3) yield; for (let x = 0; x < W; x++) {
@@ -16,10 +16,10 @@ export function* mole(c, W) {
     let bd = R * edge(a); if (r < bd + 22 * u) {
       const sec = step(1.1, .5, abs(a + 2.55)), spike = noise(a * 9 + 40, 1, 51); bd += ((noise(X / 15, Y / 15, 5) - .5) * 13 + (noise(X / 5, Y / 5, 6) - .5) * 5 + sec * (spike - .42) * 24) * u; // one side frays into short streaks
       const d = (bd - r) / u, inn = step(-3, 9, d); if (inn > 0) {
-        const wx = X + (noise(X / 52, Y / 52, 40) - .5) * 38, wy = Y + (noise(X / 52, Y / 52, 43) - .5) * 38, big = step(.4, .62, noise(X / 60, Y / 60, 44)), A = big > .02 ? web(wx, wy, 16.5, 21) : null, B = big < .98 ? web(wx, wy, 9.5, 27) : null;
-        const w = .05 + .34 * noise(X / 30, Y / 30, 41) ** 1.6, ln = n => n ? 1 - step(w * .25, w, n[1]) : 0, on = step(.26, .62, fbm(X / 62, Y / 62, 46) + .12), net = (ln(A) * big + ln(B) * (1 - big) * .8) * on;
+        const wx = X + (noise(X / 52, Y / 52, 40) - .5) * 38, wy = Y + (noise(X / 52, Y / 52, 43) - .5) * 38, big = step(.4, .62, noise(X / 60, Y / 60, 44)), A = big > .02 ? web(wx, wy, 13.5, 21) : null, B = big < .98 ? web(wx, wy, 9, 27) : null;
+        const hole = .3 + .24 * noise(X / 26, Y / 26, 41), ln = n => n ? step(hole, hole + .3, n[0] + .07 * (noise(X / 3.4, Y / 3.4, 45) - .5)) : 0, on = step(.22, .66, fbm(X / 62, Y / 62, 46) + .14) * step(1, 15, d), net = (ln(A) * big + ln(B) * (1 - big)) * on; // a pigment network: brown mesh round pale holes of uneven size, fading out in places and at the rim
         const zone = fbm(X / 74, Y / 74, 47), deep = step(0, 34, d); let m = lerp([190, 134, 98], [139, 88, 60], step(.3, .68, zone) * .8 + deep * .2); m = lerp(m, [176, 104, 84], step(.56, .74, noise(X / 66, Y / 66, 49)) * .55); // light brown, brown, a warm pink-brown area
-        m = lerp(m, [72, 40, 27], net * (.38 + .5 * noise(X / 24, Y / 24, 48))); const q = hypot(dx / u - 24, (dy / u + 13) * 1.2) / 47 + (fbm(X / 20, Y / 20, 50) - .5) * 1.05; m = lerp(m, [38, 21, 17], step(.98, .42, q) * .92); // the darkest area, off centre
+        m = lerp(m, [74, 41, 27], net * (.42 + .45 * noise(X / 24, Y / 24, 48))); const q = hypot(dx / u - 24, (dy / u + 13) * 1.2) / 47 + (fbm(X / 20, Y / 20, 50) - .5) * 1.05; m = lerp(m, [38, 21, 17], step(.98, .42, q) * .92); // the darkest area, off centre
         const G = web(X, Y, 12.5, 61), ring = step(34, 6, d) * step(.2, .7, noise(a * 1.7 + 9, 2, 62)); if (G[2] < .2 + ring * .5) m = lerp(m, [52, 28, 21], (1 - step(.1 + G[2] * .28, .17 + G[2] * .42, G[0])) * (.25 + .7 * ring)); // dots and clods, uneven in size and place
         m = lerp(m, [201, 146, 117], (g - .5) * .14 + .05); col = lerp(col, m, inn * (.72 + .28 * step(2, 22, d)));
       }
