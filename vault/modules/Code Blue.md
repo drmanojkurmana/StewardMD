@@ -29,7 +29,24 @@ the logging dock explicitly states that event times use the last received watch 
 `SMD_RUST_PDF_FROM_DOC` (native-bridge.js) first, so the whole timeline runs over pages with page numbers. jsPDF
 (`buildPdfBytes`, one page, "+ N further events") only when Rust cannot or `smd_rust_pdf_make = "0"`.
 
+## Pause timing (2026-12-26)
+A detected pause starts at the last compression, not when the detector notices it. The Apple Watch waits 3 s and Wear OS 2 s
+before calling a pause, and the log used to stamp that later moment, so each pause read about 3 s short and the compression
+fraction read high. `AnalyzerTick.lastCompressionAt` carries the time and `CodeBlueModel` inserts the event there, in time order,
+never before the code or the last resume. Sensor events between screen ticks add the wall time since the last tick.
+- A pause that never resumed now runs to ROSC or the end of CPR. It used to be dropped.
+- One stray wrist movement before compressions begin is not logged as a pause.
+- Wear OS now logs pauses (it only showed them before), uses the sensor's own timestamps, and its code clock follows real time
+  instead of adding up 1 s delays. `CodeEvent.atMs` holds the exact time and is absent on logged taps and old records.
+- On the phone (`codeblue-live.js`) the code clock used to stop during a pause, so every pause logged there read 0 s and the
+  compression fraction always read 100%. The clock now runs on; only the voice cues stop.
+- The phone keeps tenths of a second for pause and resume (`eventTime` in `codeblue-live.js`).
+- Tests: `PauseTimingTests.swift`, `PauseTimingTest.kt`. Not yet tried on a wrist. Figures stay "estimates".
+
 ## Validation
+
+- `.github/workflows/watch-native.yml` runs the Swift package tests, an unsigned Apple Watch simulator build, the iPhone
+  Code Blue typecheck and the Wear OS unit tests on every pull request that touches them.
 
 - `swift test --package-path Packages/StewardMDWatchCore`
 - `bash scripts/codeblue-ios-check.sh`: real views/model/sync compiled against the iOS SDK;

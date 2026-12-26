@@ -1,0 +1,27 @@
+name: Code Blue UI
+on:
+  pull_request:
+    branches: [main]
+    paths: ['codeblue*', 'test/run-codeblue*', '.github/workflows/codeblue-ui.yml']
+permissions:
+  contents: read
+concurrency:
+  group: codeblue-ui-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Live code screen
+        run: node test/run-codeblue-live-ui.mjs
+      - name: Code sheet
+        if: always()
+        run: node test/run-codeblue-sheet-ui.mjs

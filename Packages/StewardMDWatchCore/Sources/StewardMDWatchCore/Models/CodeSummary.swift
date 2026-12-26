@@ -24,8 +24,8 @@ public struct CodeSummary: Codable, Sendable, Equatable {
 
     /// Chest-Compression Fraction — the % of the code spent actively compressing
     /// (not paused). A measurable *process* metric (guideline-endorsed) — NOT a depth
-    /// or CPR-quality judgement. Estimate: pauses shorter than the detector's pause
-    /// threshold count as active, so this reads slightly high for very brief hands-off.
+    /// or CPR-quality judgement. Estimate: hands-off spells shorter than the detector's
+    /// pause threshold are not logged, so this reads slightly high when there are many of them.
     public var compressionFractionPct: Int {
         guard durationSeconds > 0 else { return 0 }
         let active = max(0, durationSeconds - totalPauseSeconds)
@@ -41,15 +41,21 @@ public struct CodeSummary: Codable, Sendable, Equatable {
         let adren = drugs.filter { $0.label.lowercased().contains("epinephrine")
             || $0.label.lowercased().contains("adrenaline") }.count
 
-        // Pair each pauseStart with the next resume to measure pause durations.
+        // Pair each pauseStart with the next resume to measure pause durations. A pause that
+        // never resumed runs to ROSC or the end of CPR; dropping it made the compression
+        // fraction read high.
         var pauses: [TimeInterval] = []
         var pendingPause: TimeInterval?
         for e in events.sorted(by: { $0.elapsed < $1.elapsed }) {
             if e.kind == .pauseStart { pendingPause = e.elapsed }
             else if e.kind == .resume, let start = pendingPause {
                 pauses.append(max(0, e.elapsed - start)); pendingPause = nil
+            } else if e.kind == .rosc || e.kind == .cprEnd, let start = pendingPause {
+                if e.elapsed > start { pauses.append(e.elapsed - start) }
+                pendingPause = nil
             }
         }
+        if let start = pendingPause, durationSeconds > start { pauses.append(durationSeconds - start) }
         return CodeSummary(
             durationLabel: TimeFormat.mmss(durationSeconds),
             durationSeconds: durationSeconds, cycles: cycles,

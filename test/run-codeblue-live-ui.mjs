@@ -417,7 +417,9 @@ try {
   await click(`${CBL} [data-act="tile-pause"]`);
   ok(await until(`return document.querySelector('${CBL} .cbl-due').getAttribute("data-level") === "paused";`, 5000), "paused: strip shows Paused with word");
   await shot("paused", true);
+  await sleep(1600);
   await click(`${CBL} [data-act="tile-pause"]`);
+  ok(await ev(`var e=CodeBlueLive._rt.session().events, a=e.filter(function(x){return x.kind==="pauseStart"}).pop(), b=e.filter(function(x){return x.kind==="resume"}).pop(); var d=b.elapsed-a.elapsed; return d>=1.4&&d<=3.5;`) === true, "a phone pause has its real length");
   ok(await until(`return document.querySelector('${CBL} .cbl-due').getAttribute("data-level") === "running";`, 5000), "resume from pause");
 
   await ev(`CodeBlueLive._rt.setElapsed(120); return 1;`);
