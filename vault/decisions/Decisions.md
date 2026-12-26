@@ -15,7 +15,7 @@ Dated architectural calls + why. Newest first. Keep each short: **decision · wh
   Indian norms, so a cut-off would mislead.
 - **Trade-off.** A new phone starts with an empty list. Hindi speakers get the personality statements in English, because no
   tested Hindi version was found.
-- **Status.** Merged 2026-12-25, hidden the same day, shown to every doctor from 2026-12-26 on the owner's word. Content is ai_drafted until a psychiatrist signs off. See [[Psyche]].
+- **Status.** Merged 2026-12-25, hidden the same day, shown to every doctor from 2026-12-26 on the owner's word. The owner checked the content on 2026-12-26 and had the draft labels removed; no psychiatrist has signed it off. See [[Psyche]].
 
 ## 2026-12-22 · ResearchMD: one readiness list, one submission package
 - **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal
