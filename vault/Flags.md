@@ -501,3 +501,30 @@ regulatory claim, `NMC_PG_LOGBOOK_REQUIREMENTS.md`.
 | Flag | Def | Why |
 |---|---|---|
 | `smd_lazy_boot` | OFF | Defers 39 module script blocks (241 scripts) in `index.html` until first open (`?lazyboot=1` / `?smd_lazy_boot=1`). Default OFF while owner tests on phone; per-module kill switch `smd_lazy_boot_<name>="0"` (`?lazyboot_<name>=0`) restores eager load for any single module. See [[Lazy Boot]]. |
+
+## Accessory features, added 2026-12-27
+
+Registry: `accessory-flags.js`. See [[Accessories]]. `"0"` in localStorage turns any of them off.
+
+| Flag | State | What it does |
+|---|---|---|
+| `smd_code_team` | **ON** | Code Blue team: one lead phone, others join with a code and a role, one merged log |
+| `smd_code_prompts` | OFF | Role prompts in a real code (drills always have them) |
+| `smd_code_fatigue` | OFF | Drills only: "consider switching" when the rate falls or turns uneven |
+| `smd_watch_shift` | **ON** | Watch and phone counters, timers, voice notes, pulse practice, hand hygiene |
+| `smd_duty_wrapped` | **ON** | The doctor's own steps, floors and highest heart rate for a duty |
+| `smd_head_motion` | OFF | AirPods nods and shakes in SURGX and EndoScribe |
+| `smd_otos_live` | OFF | Live vertigo coach and crystal model from one AirPod |
+| `smd_pencil_tests` | **ON** | Drawing tests in Psychē |
+| `smd_neuron_exam` | **ON** | Cranial nerve kit in Neûron |
+| `smd_vibration_foot` | OFF | Research: foot vibration from the phone |
+| `smd_eye_exam` | **ON** | Acuity, near, colour dots and letter contrast on a measured screen |
+| `smd_pupil` | OFF | Research: pupil light response |
+| `smd_burn_paint` | **ON** | Painted burn chart |
+| `smd_wound_lidar` | OFF | Research: wound area on iPhone Pro |
+| `smd_ecg_calipers` | **ON** | ECG calipers on a photo or PDF |
+| `smd_time_machine` | **ON** | 72-hour ICU timeline |
+| `smd_alarm_listen` | OFF | Research: alarm sounds, testers only |
+| `smd_glasses` | OFF | Research: photo from glasses, testers only |
+
+The OFF ones wait for a device test, a specialist or a CDSCO answer. Turning one on for doctors needs the owner's word.

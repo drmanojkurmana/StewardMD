@@ -249,3 +249,5 @@ module repo, then drop the overrides.
 ## Image Library (2026-11-04)
 
 The Learn home carries an "Image Library" row (`ophthalmos-learn.js` `imglibRow`, act `lnimglib`) opening the shared central image bank ([[Image Library]], flag `smd_imglib` default ON) filtered to Eye, including the Learn media library (`ophthalmos/learn/media/credits.json`) and the Eye atlas. StewardMD-side edit: the hash in `test/ophthalmos-sync.json` was regenerated; port the same change to the module repo before the next sync.
+
+See also [[Accessories]] (added 2026-12-27) for the Watch, AirPods, Pencil, camera and timeline tools that open from this module.
