@@ -42,3 +42,18 @@ The rainbow organs and the chalk-and-wig body are gone. Every organ and the whol
 - **Blood** (`blood`): a dark face just inside every cut vessel; the descending aorta ends behind the heart and carries four pairs of intercostal arteries.
 - **The heart's base:** low cuffs of fat (`fat|M||...`) round the roots of the pulmonary trunk and aorta close the gap to the ventricles, vessel roots are not darkened (long triangles there turned the baked shade into sawteeth), and thin fat runs along every coronary branch.
 - **What is not drawn:** backs of closed parts (`bothSides`: both sides only when pulled apart, alone or see-through), valves and papillary muscles of the closed heart, the brain inside the solid skull (`isBuried`). Left to itself the model is redrawn 30 times a second, under a finger at full rate.
+
+## Joins, solids and labels (2026-12-26)
+
+- **Rebuild first, then edit.** Building an organ unchanged gives the same parts and triangle counts as the pack in the app (corners within 1 mm), so a difference after an edit is the edit. Four organs build side by side in 40 s. The sources (Z-Anatomy FBX files) are on the owner's SSD in `zanat-dl`; `raw.glb` comes from `tools/neuron-brain.py <work> raw.glb cortex,cerebellum,stem`.
+- **Duodenum** (`duodenum()`): the atlas's opens to the front, where its own stomach stood, so ours ended blunt beside it. A cap now runs from the pylorus back and up to the neck of the gallbladder, then down into the atlas's descending part.
+- **Bile duct** (`bile_duct()`): ours. The atlas's runs in front of the pancreatic head and ends on the outer wall of the duodenum; the true one passes behind the cap and the head to the papilla on the inner wall.
+- **Heart** (`grooves()`): the atlas's chambers do not touch everywhere, and a slit beside the anterior descending artery showed right through. What lies between two chambers within 4 mm is filled with fat whose rim dives under the muscle. The right coronary artery starts inside the aortic wall. The last centimetre of the atlas's right atrium is a caval sleeve and is named so; the auricles are named pieces.
+- **Liver halves** are cut by one plane laid through the atlas's segments (Cantlie's line) and are solid. The caudate lobe lies on them as a lid.
+- **Borders** between named pieces of one surface: `shared()` cuts along a smooth line. Do not go back to one name per triangle: a chosen part then has a torn edge.
+- **Pins** (`placeLabels`, `faceAt`): the widest place that shows, on the middle of a face. A pin on a bare corner failed the proof in one theme and passed in the other, because a line through a corner can slip between two faces.
+- **Label places** (`findSlots`): three rounds, each label with all the others in place; crossing lines and lines under another label cost.
+- **Zoomed pages:** `home.js` zooms the document on small phones and by the display setting. `getBoundingClientRect` is in zoomed dots, styles are not: `unzoom()`.
+- **Bars:** chips stand three by three, sliders and Target share the second row. Upright tablets (768 to 1099) have no parts rail: it covered half the model, and the side panel lists the parts.
+- **Never on screen:** exception text, our own part keys (`FMA7197-rightLobe`), triangle counts.
+- A screen suite run next to other browsers fails on time alone ("makes room for the sheet"). Run it alone.

@@ -304,3 +304,27 @@ test("the lone stomach is opened: folds inside, a wall of true thickness, the no
   assert.ok(far > 0.25 && far < 1.4, `wall with its folds ${far.toFixed(2)} cm thick`);
   const n = M["Angular notch (incisura angularis)"].c; assert.ok(n[0] < M["Body of stomach"].c[0] && n[1] > M["Pyloric antrum"].c[1] && n[1] < M["Body of stomach"].c[1], "between body and antrum, on the right-hand edge");
 });
+
+test("anatomy: the stomach empties into the duodenum, the bile duct reaches its inner wall from behind, the right coronary artery rises from the aorta", () => {
+  const pts = (M, l) => { assert.ok(M[l], l); const n = M[l].n, out = []; for (let i = 0; i < n.positions.length; i += 3) out.push([0, 1, 2].map((a) => n.positions[i + a] * n.matrix[a * 5] + n.matrix[12 + a])); return out; };
+  const gap = (a, b) => { let d = 99; for (const p of a) for (const q of b) d = Math.min(d, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])); return d; };
+  const mean = (a, k) => a.reduce((s, p) => s + p[k], 0) / a.length;
+  for (const id of ["gut", "liver", "organ"]) { const M = middles(id); assert.ok(gap(pts(M, "Pylorus"), pts(M, "Duodenum")) < 0.15, id + ": no gap after the pylorus"); }
+  const L = middles("liver"), duct = pts(L, "Bile duct"), duo = pts(L, "Duodenum"), pan = pts(L, "Pancreas"), low = duct.slice().sort((p, q) => p[1] - q[1]).slice(0, 12), near = duo.filter((p) => Math.abs(p[1] - low[0][1]) < 0.6 && p[0] < -3);
+  assert.ok(mean(low, 0) > mean(near, 0) + 0.3, "it ends on the side of the pancreas");
+  const at = (a) => a.filter((p) => Math.abs(p[1] - 111.5) < 0.5 && p[0] < -2 && p[0] > -4);
+  assert.ok(mean(at(duct), 2) < mean(at(pan), 2), "and passes behind the head of the pancreas");
+  const H = middles("heart"), rca = Object.values(parseGlb(gunzipSync(readFileSync(join(ROOT, manifest.organs.find((o) => o.id === "heart").url.slice(1))))).nodes).filter((n) => n.label === "Right coronary artery").flatMap((n) => { const out = []; for (let i = 0; i < n.positions.length; i += 3) out.push([0, 1, 2].map((a) => n.positions[i + a] * n.matrix[a * 5] + n.matrix[12 + a])); return out; });
+  assert.ok(gap(rca.filter((p) => p[1] > 132.6), pts(H, "Ascending aorta")) < 0.1, "the right coronary artery touches the aorta");
+  assert.ok(H["Fat in the grooves of the heart"] && H["Right auricle"] && H["Left auricle"]);
+});
+
+test("the two halves of the liver are solid: no open edge", () => {
+  const M = middles("liver");
+  for (const l of ["Right liver, segments V to VIII", "Left liver, segments II to IV"]) {
+    const n = M[l].n, key = (i) => [0, 1, 2].map((a) => (n.positions[i * 3 + a] * n.matrix[a * 5]).toFixed(3)).join(), seen = new Map(); let open = 0;
+    for (let i = 0; i < n.indices.length; i += 3) { const t = [0, 1, 2].map((k) => key(n.indices[i + k])); if (new Set(t).size < 3) continue; for (let k = 0; k < 3; k++) { const e = [t[k], t[(k + 1) % 3]].sort().join("|"); seen.set(e, (seen.get(e) || 0) + 1); } }
+    for (const c of seen.values()) if (c === 1) open++;
+    assert.ok(open < seen.size * 0.002, `${l}: ${open} open of ${seen.size}`);
+  }
+});

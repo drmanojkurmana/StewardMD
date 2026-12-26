@@ -1782,6 +1782,26 @@ function createRuntime() {
     return bd < 1e6 ? best : null; // only a sliver shows: no label
   }
 
+  // The middle of the face at that corner which looks at us most: a line through a bare corner can slip between two faces.
+  function faceAt(mesh, i) {
+    const g = mesh.geometry, P = g.getAttribute("position"), I = g.index, out = new THREE.Vector3().fromBufferAttribute(P, i), eye = mesh.worldToLocal(camera.position.clone());
+    if (!I) return out;
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), t = new THREE.Triangle(a, b, c), n = new THREE.Vector3(), mid = new THREE.Vector3();
+    let best = 0;
+    for (let k = 0; k < I.count; k += 3) {
+      const x = I.getX(k), y = I.getX(k + 1), z = I.getX(k + 2);
+      if (x !== i && y !== i && z !== i) continue;
+      a.fromBufferAttribute(P, x); b.fromBufferAttribute(P, y); c.fromBufferAttribute(P, z);
+      t.getMidpoint(mid);
+      const q = t.getNormal(n).dot(eye.clone().sub(mid).normalize());
+      if (q > best) { best = q; out.copy(mid); }
+    }
+    // seen between two others the middle may be hidden though the corner is not: then only a little way in from the corner
+    mesh.localToWorld(mid.copy(out)).project(camera);
+    const own = activeMeshes.indexOf(mesh) + 1, q = Math.floor((-mid.y * 0.5 + 0.5) * seeNow.h) * seeNow.w + Math.floor((mid.x * 0.5 + 0.5) * seeNow.w);
+    return seeNow.id[q] === own ? out : out.lerp(a.fromBufferAttribute(P, i), 0.85);
+  }
+
   function rebuildLabelAnchors() { seeDirty = true; needsRender = true; }
 
   function placeLabels() {
@@ -1841,8 +1861,7 @@ function createRuntime() {
         el.innerHTML = '<span class="as-lab-dot" style="--dot:' + esc(ud.dotColor || "#42cdb5") + '"></span><span>' + esc(o.ud.label) + "</span>";
         labelsEl.appendChild(el);
       }
-      const P = at.mesh.geometry.getAttribute("position");
-      return { g: o.g, mesh: at.mesh, key: ud.key, side: ud.side || "", label: o.ud.label, seen: o.n, at: new THREE.Vector3().fromBufferAttribute(P, at.i), el, w: 0, h: 0 };
+      return { g: o.g, mesh: at.mesh, key: ud.key, side: ud.side || "", label: o.ud.label, seen: o.n, at: faceAt(at.mesh, at.i), el, w: 0, h: 0 };
     });
     for (const a of old.values()) a.el.remove();
     slotsDirty = true;
