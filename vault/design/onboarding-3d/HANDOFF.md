@@ -31,8 +31,21 @@ Every file in the pull request is inside this folder, and none of the failing te
 | unit: `clinic-app` "two devices converge through the REAL Drive adapter" | chance | it fails if random encrypted text contains "Bob"; 8 of 750 runs of main's own code did; it passed on this branch's previous head |
 | `endoreport-ui` "webSocketDebuggerUrl" | runner | Chrome did not start within 12 s; same error on another pull request (run 51851636100); passes in full locally on 30b3d6f7d |
 
+**Next head `9d3650fd2` (run by GitHub on 2026-12-26): still NOT green.** `clinic-app` and `endoreport-ui` passed, as predicted. The three main failures remain.
+`settings-v2-ui` passed its own test, then hit the 20 minute limit while checking out an older commit for its "before" pictures; no assertion failed.
+Owner's decision (audit 6): leave main alone, do not fix these three.
+
 The first three began with main commit `024322eed`: the version marker became `prep288-premtrans1`, and those tests accept only `prep` plus digits.
 Fixing them means changing main's files or tests, outside this folder, so nothing was touched. `atlas-ui` finished green.
+
+## Audit 6: done
+- Smallest iPhone (320 x 568): the 3D skin now shows before and after answering; the five signs sit in two columns.
+- The mole carries its measured width (8 mm, computed from its own outline) instead of a loose 5 mm ruler, which could be read as the mole's size. The result line
+  says 8 mm is over 6 mm, and that a smaller mole can still be melanoma.
+- First opening of the skin made about 3 times quicker. An earlier note said 0.5 s; that counted the script only. The full pause was about 0.9 to 1.2 s.
+- A crash was found and fixed before it was ever pushed: opening the skin after the mole had already been painted.
+- "Person with a laptop" beside the skin block: the old and new screenshots were searched at raised contrast, and the live screen was listed element by element
+  (one picture, the mole; one canvas; one 3D object; no background images). It is not in the product screen, so there was nothing to remove.
 
 ## Open
 1. URGENT, live app: vancomycin infusion time, `onboard-demos.js` lines 821 and 824. Top of `REVIEW.md`. Do not change it without the owner's word.

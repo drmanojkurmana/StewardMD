@@ -5,6 +5,7 @@ import { TOOLS3D, look } from './tools.js';
 import { KITS } from './gen.js';
 import { mount, hasTry } from './try.js';
 import { makePill } from './pill.js';
+import { pump, busy, dermoscopy } from './derm.js';
 import { createStage, setHour, sky } from './stage.js';
 const $ = (s, r = document) => r.querySelector(s), main = $('main'), canvas = $('canvas'), head = $('#head'), sheet = $('#sheet'), body = $('#body'), pins = $('#pins'), live = $('#live');
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, KEY = 'smd-room-demo', clock = () => performance.now() / 1000;
@@ -83,7 +84,7 @@ function frame() {
 }
 const spd = /speed/.test(location.hash) ? document.createElement('div') : null; if (spd) { spd.id = 'spd'; main.appendChild(spd); G.R.info.autoReset = false; } const ft = [];
 function speed(ms) { ft.push(ms); if (ft.length < 60) return; const a = ft.reduce((x, y) => x + y) / 60, w = [...ft].sort((x, y) => y - x)[2]; ft.length = 0; spd.textContent = `${Math.round(1000 / a)} frames a second, slowest ${Math.round(w)} ms, picture level ${G.tier + 1} of 4, ${G.R.info.render.calls} draws`; }
-function tick(t, dt) {
+function tick(t, dt) { if (manual) pump(1e9);
   if (spd) { G.R.info.reset(); }
   uni.time.value = t; tickScreen(t); for (const k in P) P[k].u(dt); for (const k in C) C[k].u(dt);
   if (!ptr.size) { yaw += yawV * dt; yawV *= Math.exp(-dt * 2.2); if (S.step === 0) yaw = turnOf(yaw) * Math.exp(-dt * 1.1); else if (S.step === 2) { const lim = clamp(yaw, -1.1, 1.1); yaw = lim + (yaw - lim) * Math.exp(-dt * 7); } else yaw *= Math.exp(-dt * 2.5); if (S.step === 3 || S.step === 4 || S.step === 7) yaw *= Math.exp(-dt * 1.5); tiltY *= Math.exp(-dt * 2); } lean += ((S.step === 3 || S.step === 7 ? yaw * .1 : 0) - lean) * Math.min(1, dt * 6);
@@ -176,7 +177,8 @@ function go(n) {
   paint(n > o ? 1 : -1); live.textContent = $('h1', head).textContent;
 }
 function showTools() { const n = S.step; setTools(n === 7 ? [S.name] : n === 6 ? [PLACES[S.place].tools[S.pick][1]] : n === 3 ? window3() : top3()); }
-let warmT = 0; function warm(list) { clearTimeout(warmT); const q = list.filter(n => !cache[n]); const f = () => { const n = q.shift(); if (!n) return; tool3(n); warmT = setTimeout(f, 220); }; warmT = setTimeout(f, 700); } // builds the next tools while you read
+let warmT = 0; function warmShader() { const x = document.createElement('canvas'); x.width = x.height = 4; const m = new T.Mesh(new T.PlaneGeometry(.1, .1), new T.MeshPhysicalMaterial({ map: new T.CanvasTexture(x), roughness: .5, clearcoat: .3 })); m.material.map.colorSpace = T.SRGBColorSpace; m.castShadow = m.receiveShadow = true; m.position.y = -50; m.frustumCulled = false; scene.add(m); setTimeout(() => scene.remove(m), 1200); } // the glossy, textured material of the arm and the skin: made ready during the welcome screen
+function warm(list) { clearTimeout(warmT); const q = list.filter(n => !cache[n]); const f = () => { const n = q.shift(); if (!n) return; const o = tool3(n); if (!o.g.parent) G.prep(o.g); warmT = setTimeout(f, 220); }; warmT = setTimeout(f, 700); } // builds the next tools while you read
 function openTry(n) { S.name = n; go(7); }
 function tryNext() { const n = nextTry(); if (!n) return go(S.from); S.name = n; if (S.from === 6) S.pick++; else S.tool = tools().indexOf(n); showTools(); paint(1); }
 function setRole(i, keepHour) { const d = near(i, P.ring.t); S.role = ((i % 6) + 6) % 6; S.spec = Object.keys(role().choices)[0]; S.tool = S.first = 0; buildWorld(S.role); P.ring.to(P.ring.t + d); if (!keepHour) { S.hour = role().hour; P.hour.to(S.hour); } return d; }
@@ -215,8 +217,8 @@ canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeou
 
 /* ---------- start ---------- */
 new ResizeObserver(() => { G.resize(main.clientWidth, main.clientHeight); sheet.style.height = 'auto'; sheetH = 0; paint(1, true); }).observe(main);
-(async () => { try { await Promise.race([document.fonts.load('700 40px "Atkinson Hyperlegible Next"'), new Promise(r => setTimeout(r, 900))]); } catch (e) { /* system font */ } buildWorld(0); swapT = clock(); G.resize(main.clientWidth, main.clientHeight); paint(1); for (const k in C) C[k].v = C[k].t; ready = true; if (!manual) requestAnimationFrame(frame); $('#boot').remove(); main.classList.add('ready'); let i = 1; const idle = () => { if (i < 7) { buildWorld(i++); setTimeout(idle, 160); } }; setTimeout(idle, 700); window.__ready = true; })();
+(async () => { try { await Promise.race([document.fonts.load('700 40px "Atkinson Hyperlegible Next"'), new Promise(r => setTimeout(r, 900))]); } catch (e) { /* system font */ } buildWorld(0); swapT = clock(); G.resize(main.clientWidth, main.clientHeight); paint(1); for (const k in C) C[k].v = C[k].t; ready = true; if (!manual) requestAnimationFrame(frame); $('#boot').remove(); main.classList.add('ready'); let i = 1; const idle = () => { if (i < 7) { buildWorld(i++); setTimeout(idle, 160); } else if (!manual) { warmShader(); setTimeout(dermoscopy, 500); } }; setTimeout(idle, 700); window.__ready = true; })();
 let manual = /[?&#]manual/.test(location.href);
-window.SMD_OB3D = { state: S, roles: ROLES, show: n => setTools(n), go, tick, setRole: i => { setRole(i); P.ring.set(S.role); if (S.step === 1) paint(1); }, setSpec, openTry, focusTool, get run() { return run; }, makeFirst, setClock, stage: G, worlds, P, C, live3, tools3d: Object.keys(TOOLS3D), tap: () => worlds[S.role].w.tap(clock()),
+window.SMD_OB3D = { painting: busy, state: S, roles: ROLES, show: n => setTools(n), go, tick, setRole: i => { setRole(i); P.ring.set(S.role); if (S.step === 1) paint(1); }, setSpec, openTry, focusTool, get run() { return run; }, makeFirst, setClock, stage: G, worlds, P, C, live3, tools3d: Object.keys(TOOLS3D), tap: () => worlds[S.role].w.tap(clock()),
   // test hook: settle all springs and draw one frame
   settle(n = 60, dt = .03) { let t = clock(); const sh = G.render; G.render = () => {}; for (let i = 0; i < n; i++) tick(t += dt, dt); G.render = sh; tick(t + dt, dt); } };

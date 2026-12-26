@@ -75,7 +75,7 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 - [ ] **FundX AI.** Exudates and a haemorrhage fit moderate retinopathy; close to the macula, check for oedema. **UNCHECKED**
 - [ ] **ThoreX AI.** Possible consolidation, right lower zone. **UNCHECKED**
 - [ ] **KardiQ X AI.** Irregular, no clear P waves: pattern fits atrial fibrillation. **UNCHECKED**
-- [ ] **SknX AI.** All five ABCDE signs: asymmetry, border, colour, diameter over 6 mm, evolving. "Fewer signs, or under 6 mm, does not make a mole safe."
+- [ ] **SknX AI.** All five ABCDE signs: asymmetry, border, colour, diameter over 6 mm, evolving. The mole is drawn 8 mm wide and marked so; "This one is 8 mm wide, so it is over 6 mm. A smaller mole, or fewer signs, can still be melanoma."
   Search: [American Academy of Dermatology](https://www.aad.org/public/diseases/skin-cancer/abcdes-melanoma) (usually over 6 mm, can be smaller),
   [American Family Physician 2008](https://www.aafp.org/pubs/afp/issues/2008/1115/p1205.html) (one sign alone can be malignant).
   **UNCHECKED:** the mole is drawn by code, not a patient photo. Does its network, dark area and blue-grey patch look believable to a dermatologist?

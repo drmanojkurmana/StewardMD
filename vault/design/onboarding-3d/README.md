@@ -47,16 +47,20 @@ emergencies are practice drills. Crosses are green or white, because the red cro
 
 ## Build and size
 `npm i esbuild` in any folder, then `NODE_DIR=<that folder> node build.mjs`. It uses the app's own `vendor/three` (r170).
-847 KB, 298 KB zipped (was 1048 and 366: unused parts of three.js, unused shaders, a trimmed font and a drawn logo; nothing visible changed). Our own code and data is 290 KB (64 KB of it CT slices and the retina photo); inside the app three.js is
+849 KB, 299 KB zipped (was 1048 and 366: unused parts of three.js, unused shaders, a trimmed font and a drawn logo; nothing visible changed). Our own code and data is 290 KB (64 KB of it CT slices and the retina photo); inside the app three.js is
 already there. `node gen.mjs` refreshes the data (needs ffmpeg), `node check.mjs` checks the map, the kits and the examples.
 
 ## Build
 `NODE_DIR=<folder with esbuild and rollup> node build.mjs`. `font-subset.woff2` is the app's Atkinson Hyperlegible Next cut to ASCII plus the four accented
 letters used here; a new accented letter in the text needs a new cut (`pyftsubset`).
 
-## Speed
-4x slowed desktop Chrome with software graphics, 390 x 844: processor work 2 to 9 ms a frame (slowest single frame 19.7 ms, budget 16.7 ms), 63 to 192 draws,
-167k to 493k triangles, first screen about 2 s. An emulated phone, not a real one, and without graphics chip time. Add `#speed` to the link on a phone.
+## Speed (measured again after the skin rebuild)
+All on an emulated phone, 4x slowed desktop Chrome with software graphics. No real phone has been measured: add `#speed` to the link on one.
+- Processor work a frame: 4 to 10 ms (slowest single frame 18.0 ms, budget 16.7 ms); the skin example 4.1 ms (slowest 14.1). 63 to 191 draws, 167k to 493k triangles.
+- First screen: 1.4 to 2.0 s.
+- First opening of the skin, 4 s after launch (`test/open.cjs`): longest pause about 0.27 s, was about 0.92 s. Any other tool pauses about as long here (Dictate 0.29 s).
+  Painted detail is complete after 1.0 to 1.4 s; plain layer colours show until then. Painting is cut into slices, the graphics code is prepared on the welcome screen.
+- Slowest first opening of a tool, script only: Ask MaiK 0.35 s, middle 0.05 s.
 
 ## Fits one screen
 All 52 finished examples fit without scrolling at 320 x 568, 375 x 667, 667 x 375 and 844 x 390 (`test/try1.cjs <part> <of> <height> <width>`). The step list,

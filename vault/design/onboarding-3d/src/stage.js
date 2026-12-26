@@ -10,7 +10,7 @@ export const sky = HOURS[1].map(v => v.isColor ? v.clone() : v);
 export function setHour(h) { let i = 0; while (i < HOURS.length - 2 && HOURS[i + 1][0] < h) i++; const a = HOURS[i], b = HOURS[i + 1], k = clamp((h - a[0]) / (b[0] - a[0])); for (let j = 1; j < a.length; j++) a[j].isColor ? sky[j].copy(a[j]).lerp(b[j], k) : sky[j] = mix(a[j], b[j], k); sky[0] = h; uni.night.value = ease((h - 17) / 2.4) + (1 - ease((h - 5.5) / 1.5)); }
 
 export function createStage(canvas) {
-  const R = new T.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+  const R = new T.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); R.debug.checkShaderErrors = /[?&#]manual/.test(location.href); // the check makes the phone wait for every new material; tests keep it on
   R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = T.NoToneMapping; R.outputColorSpace = T.LinearSRGBColorSpace; R.autoClear = true;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 2, 120);
   // soft-box environment: warm window, cool window, floor bounce
@@ -48,6 +48,7 @@ export function createStage(canvas) {
   const pass = (mat, rt) => { quad.material = mat; R.setRenderTarget(rt); R.render(q0, qc); };
   let W = 1, H = 1, dpr = 1, post = true, frames = 0, acc = 0, tier = 0; const size = () => { R.setPixelRatio(1); const w = Math.round(W * dpr), h = Math.round(H * dpr); R.setSize(w, h, false); rtA.setSize(w, h); b1.setSize(w >> 2, h >> 2); b2.setSize(w >> 2, h >> 2); rtF.setSize(Math.round(w * .6), Math.round(h * .6)); f1.setSize(w >> 2, h >> 2); f2.setSize(w >> 2, h >> 2); g1.setSize(w >> 3, h >> 3); g2.setSize(w >> 3, h >> 3); cam.aspect = W / H; skyU.ar.value = W / H; };
   const api = {
+    prep(o) { if (!R.compileAsync) return; scene.add(o); R.setRenderTarget(rtA); try { R.compileAsync(o, cam, scene).catch(() => {}); } catch (e) { /* it compiles on first draw instead */ } R.setRenderTarget(null); scene.remove(o); }, // same target as the real draw, or the prepared code is not reused
     R, scene, cam, sun, hemi, lamps, dustS, burst, clouds, comp, sway: 0, get tier() { return tier; }, set tier(v) { tier = v; dpr = Math.min(devicePixelRatio || 1, [2, 1.5, 1.2, 1][v]); post = v < 3; if (v > 1 && sun.shadow.mapSize.x > 1024) { sun.shadow.mapSize.set(1024, 1024); sun.shadow.map?.dispose(); sun.shadow.map = null; } size(); },
     resize(w, h) { W = w; H = h; dpr = Math.min(devicePixelRatio || 1, [2, 1.5, 1.2, 1][tier]); size(); },
     // step the picture quality down when a phone cannot hold the frame rate
