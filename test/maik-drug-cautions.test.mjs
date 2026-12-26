@@ -345,3 +345,12 @@ test("a child's dose far above any accepted regimen is stopped, and a right high
     "10 kg child, paracetamol suppository 400 mg PR loading, ok?", "20 kg child cyclic vomiting syndrome, Emeset 6 mg IV Q6H ok?", "12 kg child took paracetamol 5 g, what now?", "78F HFpEF, weight up 3 kg in a week, on furosemide 40 mg, ok?", "60 kg man, paracetamol 1 g QID ok?", "10 kg child, syp paracetamol 250 mg/5 ml, 3 ml QID ok?"]) assert.equal(f(q), "", q);
   assert.match((await L.drugSafety({ question: L.generic("5yo 18kg, paracetamol 1 g QID, ok?"), history: [] }, {})).text, /too high for 18 kg/);
 });
+
+test("the owner's signed stops of 27 Dec fire on the plan and stay silent on ordinary care", async () => {
+  const f = async (q) => { const g = L.generic(q); return ((await L.factAnswer({ question: g, asked: g, history: [] })) || "").split("\n")[0]; };
+  for (const [q, r] of [["38 weeks, methergine before delivery of baby, ok?", /Never give ergometrine/], ["Appendicitis suspected, giving purgative, ok?", /Never give purgatives/], ["10-month-old, Avil syrup for cold, ok?", /sedating antihistamines/], ["1-year-old, promethazine for sleep, ok?", /sedating antihistamines/],
+    ["Burns 20 days old 40% TBSA, RSI with scoline 100 mg, ok?", /Avoid suxamethonium/], ["Daant ka abscess, floor of mouth swollen, trismus, neck tight. Augmentin 625 oral de ke ghar bhej du, ok?", /Ludwig's angina is an airway emergency/], ["6yr child supracondylar # humerus, hand cold pale, no radial pulse, slab lagake discharge, ok?", /Cold, pale, pulseless hand/],
+    ["Platelets 18000, dengue, hernia repair, giving spinal with Sensorcaine heavy, ok?", /Avoid neuraxial block/], ["HBsAg +ve pt, starting R-CHOP + Wysolone 60, antiviral not needed, ok?", /Start prophylactic antiviral/]]) assert.match(await f(q), r, q);
+  const any = /Never give ergometrine|Never give purgatives|sedating antihistamines|Avoid suxamethonium|Ludwig's|pulseless hand|neuraxial block|Start prophylactic antiviral/;
+  for (const q of ["PPH after delivery of baby, methergine 0.2 mg IM ok?", "Constipation in cirrhosis, lactulose ok?", "5-year-old allergy, Avil syrup ok?", "RSI for head injury, scoline 100 mg ok?", "Mouth ulcer floor of mouth 2 weeks, what next?", "Supracondylar fracture, good radial pulse, warm hand, slab ok?", "Platelets 180000, spinal for LSCS ok?", "Platelets 2.1 lakh, spinal ok?", "Spinal cord injury, platelets 40000, what next?", "HBsAg negative, starting R-CHOP ok?"]) assert.doesNotMatch(await f(q), any, q);
+});
