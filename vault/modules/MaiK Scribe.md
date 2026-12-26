@@ -105,6 +105,8 @@ Whisper only; consultation audio never leaves the phone.
   Test: `test/voice-hindi-route.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
+  `cutRepeats` keeps a phrase the model repeats over and over once (2 to 8 words 4+ times, or one word 6+ times);
+  phrases with a digit are never cut, because "1 1 1 1" can be a dose.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
   from EMR fields, keeps `out.en` intact for the VoiceNote).
 - `local-plugins/capacitor-whisper/ios/.../WhisperEngine.swift` — stop-to-transcribe, one
