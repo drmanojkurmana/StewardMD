@@ -107,6 +107,7 @@ Whisper only; consultation audio never leaves the phone.
   Telugu often looks so to it: 51-86 s for a 8-12 s block on a Pixel 9. `whisper_jni.cpp` sets `entropy_thold` 1.8 and one retry
   (`temperature_inc` 0.6). Do not remove the last retry: on noise the model then writes long made-up text. Needs a native build.
   Test: `test/whisper-android-retry.test.mjs`.
+- **Drug-name fixer, words that are not one drug (2026-12-23):** classes/diseases/tests are in `scribe-drugfix.js` STOP list so "PCV 38%"/"beta blocker" are not replaced by one drug. Test: `test/scribe-drugfix-not-drugs.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
