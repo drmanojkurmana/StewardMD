@@ -25,3 +25,12 @@ body:not(.dark):not(.v3-dark) .ots-root {
   color-scheme: light;
 }
 .ots-root output { font-variant-numeric: tabular-nums; }
+
+/* Owner's Otós triquetra mark beside the module name on its hub header. The mark is deep
+   green; on the dark scene it is forced white like the home-tile badge, in light it stays green. */
+.ots-root .sp-hubtitle .sp-mark::before {
+  content: ""; display: inline-block; width: 27px; height: 26px; margin-right: 8px;
+  vertical-align: -6px; background: url(/otos-logo.svg) center / contain no-repeat;
+  filter: brightness(0) invert(1);
+}
+body:not(.dark):not(.v3-dark) .ots-root .sp-hubtitle .sp-mark::before { filter: none; }
