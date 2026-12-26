@@ -55,7 +55,8 @@ Whisper only; consultation audio never leaves the phone.
 - `smd_voice_one` — DEFAULT ON (2026-12-26), "0" = off. One model, `one-small-q8_0` (`ggml-one-small-1-q8_0.bin`, 264.5 MB), for Auto,
   Hindi, Telugu, Tamil and Kannada, always decoded with `en`. English picked by hand keeps `small-med2` / `turbo-med2`, which hear
   English better. A phone uses it only once the file is there (`oneModelReady`); until then every language keeps its old route.
-  Download: by the Scribe sheet, or 15 s after a consultation ends (`prepareOneModel`), never on mobile data.
+  Download: by the Scribe sheet, or 15 s after a consultation ends (`prepareOneModel`), only when the phone says it is on Wi-Fi. iPhones and
+  iPads never say, so there the sheet points to Settings, Voice models instead (a native Wi-Fi check needs a new build).
   - Measured on practice recordings as INSTALLED apps run it (30 s window, 15 s pieces), words wrong, against the live models:
     Telugu 26.4 (35.9), Hindi 18.1 (17.2), Tamil 45.6 (95), Kannada 44.9 (115), English 16.1 (11.3, so English keeps its own).
     The sealed exam (19.7%) was run on an earlier blend, not on this file.

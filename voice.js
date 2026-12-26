@@ -506,6 +506,8 @@
     try { var c = navigator.connection; if (c && (c.saveData || c.type === "cellular")) return false; } catch (e) {}
     return true;
   }
+  // iPhones and iPads do not tell the page whether they are on Wi-Fi, so there a big download needs the doctor's tap.
+  function onWifiForSure() { try { var c = navigator.connection; return !!(c && c.type && c.type !== "cellular" && c.type !== "unknown") && autoDownloadOK(); } catch (e) { return false; } }
   // Pure: which engine a dictation uses. Exposed for tests.
   //   - no on-device model plugin (or flag off): the phone's own speech ("fast").
   //   - Hindi, Telugu or Auto: only the on-device model decodes these ("clinical").
@@ -659,6 +661,11 @@
       if (!hasW || !autoDownloadOK()) return;
       wantKeys().forEach(function (key) {
         if (inst[key] || !WHISPER_MB(key)) return;
+        if (key === ONE_MODEL && readyFor(dictLang) && !onWifiForSure()) {   // dictation works already: never spend mobile data on the better voice
+          dlNote = "A faster voice is ready: Settings, Voice models. " + WHISPER_MB(key) + " MB, best on Wi-Fi.";
+          if (root && quietLine() !== null) setHint(dlNote);
+          return;
+        }
         // English on Android dictates with the phone's own speech, so it never needs a download.
         if (android && key === whisperModel("en") && dictLang === "en") return;
         var label = "Getting the voice model for this " + noun + " ready";
@@ -1321,9 +1328,9 @@
 
   window.SMD_VOICE = { listen: listen, stop: stop, openDialog: openDialog, modelSettingsHTML: modelSettingsHTML, wireModelSettings: wireModelSettings,
     oneModelReady: function () { return _oneReady && oneModelOn(); },                // the model for every language is on the phone
-    // Fetch it in the background, off mobile data. The recorder calls this after a consultation, never during one.
+    // Fetch it in the background, only when this is Wi-Fi for sure. The recorder calls this after a consultation, never during one.
     prepareOneModel: function () {
-      if (!whisperAvailable() || !oneModelOn() || !autoDownloadOK()) return Promise.resolve(false);
+      if (!whisperAvailable() || !oneModelOn() || !onWifiForSure()) return Promise.resolve(false);
       return checkOne().then(function (have) { return have || ensureModel(ONE_MODEL).then(function () { return _oneReady; }); }).catch(function () { return false; });
     },
     pickModel: function (lang) { return whisperModel(lang); },                      // which on-device model a language routes to (tier-aware)

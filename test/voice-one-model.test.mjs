@@ -8,11 +8,11 @@ const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 const ONE = "one-small-q8_0";
 
-function voice(store, native) {
+function voice(store, native, net) {
   const w = { SMD_NATIVE: Object.assign({ transcribeWhisper(o) { w.asked = o; return () => {}; } }, native), Capacitor: { getPlatform: () => "ios", isNativePlatform: () => true, Plugins: { Whisper: { startTranscribe() {} } } } };
   const ls = { getItem: (k) => (k in store ? store[k] : null), setItem(k, v) { store[k] = v; }, removeItem(k) { delete store[k]; } };
   const doc = { getElementById: () => null, createElement: () => ({ style: {}, appendChild() {}, setAttribute() {} }), head: { appendChild() {} }, addEventListener() {}, documentElement: { appendChild() {} } };
-  Object.assign(w, { localStorage: ls, document: doc, addEventListener() {}, navigator: { language: "en-IN", userAgent: "" }, SMD_IS_NATIVE: true });
+  Object.assign(w, { localStorage: ls, document: doc, addEventListener() {}, navigator: { language: "en-IN", userAgent: "", connection: net }, SMD_IS_NATIVE: true });
   new Function("window", "document", "localStorage", "navigator", read("voice.js"))(w, doc, ls, w.navigator);
   return w;
 }
@@ -39,12 +39,17 @@ test("once it is there: Auto, Hindi and Telugu use it, English picked by hand ke
 
 test("switched off, the file is ignored", async () => { assert.notEqual((await ready({ smd_voice_one: "0" })).SMD_VOICE.pickModel("te"), ONE); });
 
-test("the background download: only when missing, never twice, never on mobile data", async () => {
-  let n = 0, have = false; const N = { whisperModelInstalled: async (k) => ({ installed: k === ONE && have }), downloadWhisperModel: async (k) => { n++; assert.equal(k, ONE); have = true; return {}; } };
-  const V = voice({}, N).SMD_VOICE;
+test("the background download: only when missing, never twice, and only when this is Wi-Fi for sure", async () => {
+  let n = 0, have = false; const N = { whisperModelInstalled: async (k) => ({ installed: k === ONE && have }), downloadWhisperModel: async (k) => { n++; assert.equal(k, ONE); have = true; return {}; } }, wifi = { type: "wifi" };
+  const V = voice({}, N, wifi).SMD_VOICE;
   assert.equal(await V.prepareOneModel(), true); assert.equal(n, 1); assert.equal(V.pickModel("te"), ONE);
   await V.prepareOneModel(); assert.equal(n, 1);
-  n = 0; have = false; assert.equal(await voice({ smd_voice_autodl: "0" }, N).SMD_VOICE.prepareOneModel(), false); assert.equal(n, 0);
+  n = 0; have = false;
+  assert.equal(await voice({ smd_voice_autodl: "0" }, N, wifi).SMD_VOICE.prepareOneModel(), false, "switched off by the doctor");
+  assert.equal(await voice({}, N, { type: "cellular" }).SMD_VOICE.prepareOneModel(), false, "mobile data");
+  assert.equal(await voice({}, N, { type: "wifi", saveData: true }).SMD_VOICE.prepareOneModel(), false, "data saver");
+  assert.equal(await voice({}, N, undefined).SMD_VOICE.prepareOneModel(), false, "an iPhone does not say, so it is never assumed");
+  assert.equal(n, 0);
 });
 
 test("a lone full stop from a silent room never reaches the note", async () => {
