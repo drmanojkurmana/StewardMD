@@ -212,12 +212,12 @@
     {
       "id": "body",
       "title": "Body Core",
-      "url": "/atlas/anatoscale/glb-body.4d36f794.bin.gz",
-      "rawBytes": 4463808,
-      "gzBytes": 3464363,
-      "sha256": "4d36f7949630ac0a66f805bb359df788fd46c24b93adf5fb3b1d190b73996fb4",
+      "url": "/atlas/anatoscale/glb-body.7a7473e2.bin.gz",
+      "rawBytes": 4505536,
+      "gzBytes": 3233179,
+      "sha256": "7a7473e22041c1db097b20bf2897bc802434fe5090c60f1bcbec6411eeb819c2",
       "nodeCount": 26,
-      "triCount": 366959,
+      "triCount": 370202,
       "defaultVisible": true
     },
     {
@@ -746,17 +746,17 @@
       "id": "heart",
       "title": "Heart",
       "subtitle": "Pale rings mark where vessels are cut",
-      "url": "/atlas/anatoscale/glb-heart.a15a7186.bin.gz",
-      "rawBytes": 1849072,
-      "gzBytes": 1462766,
-      "sha256": "a15a7186f8543d5aebeebad077ce7e68131894c04c5622165e4e80e206758b34",
+      "url": "/atlas/anatoscale/glb-heart.7370055e.bin.gz",
+      "rawBytes": 2170276,
+      "gzBytes": 1616966,
+      "sha256": "7370055e810778882becca458a60ccb80145617e0f46dc428b65388a1856a21b",
       "center": [
         1.354,
         133.007,
         1.625
       ],
-      "nodeCount": 73,
-      "triCount": 137141,
+      "nodeCount": 78,
+      "triCount": 155890,
       "parts": [
         {
           "name": "rv|R|FMA7274-rv",
@@ -773,18 +773,46 @@
           "fma": "FMA7274-lv"
         },
         {
-          "name": "ra|R|FMA7274-ra",
+          "name": "ra|R|FMA7274-ra|Right atrium",
           "key": "ra",
           "label": "Right atrium",
           "side": "R",
           "fma": "FMA7274-ra"
         },
         {
-          "name": "la|L|FMA7274-la",
+          "name": "ra|R||Right auricle",
+          "key": "ra",
+          "label": "Right auricle",
+          "side": "R",
+          "fma": ""
+        },
+        {
+          "name": "svc|M|FMA4720|Superior vena cava",
+          "key": "svc",
+          "label": "Superior vena cava",
+          "side": "M",
+          "fma": "FMA4720"
+        },
+        {
+          "name": "la|L|FMA7274-la|Left atrium",
           "key": "la",
           "label": "Left atrium",
           "side": "L",
           "fma": "FMA7274-la"
+        },
+        {
+          "name": "la|L||Left auricle",
+          "key": "la",
+          "label": "Left auricle",
+          "side": "L",
+          "fma": ""
+        },
+        {
+          "name": "fat|M||Fat in the grooves of the heart",
+          "key": "fat",
+          "label": "Fat in the grooves of the heart",
+          "side": "M",
+          "fma": ""
         },
         {
           "name": "blood|M||Blood in the cut vessels",
@@ -1189,6 +1217,13 @@
           "label": "Septal perforators",
           "side": "M",
           "fma": ""
+        },
+        {
+          "name": "coronaryArteries|M|FMA3802|Right coronary artery",
+          "key": "coronaryArteries",
+          "label": "Right coronary artery",
+          "side": "M",
+          "fma": "FMA3802"
         },
         {
           "name": "cardiacVeins|M|FMA4706|Coronary sinus",
@@ -1737,17 +1772,17 @@
       "id": "liver",
       "title": "Liver",
       "subtitle": "Hepatic lobes, biliary tree, and portal inflow",
-      "url": "/atlas/anatoscale/glb-liver.abe285b0.bin.gz",
-      "rawBytes": 1117744,
-      "gzBytes": 869363,
-      "sha256": "abe285b07a731e2969175a8b40752db58d16dba297074da4c721bb86668d69eb",
+      "url": "/atlas/anatoscale/glb-liver.fa0eca79.bin.gz",
+      "rawBytes": 1281616,
+      "gzBytes": 913122,
+      "sha256": "fa0eca7957bb12b09602d091545fc650941f64b38b3aa238fc03da7e51b350e9",
       "center": [
-        -0.044,
+        -0.045,
         114.697,
-        2.29
+        2.289
       ],
       "nodeCount": 21,
-      "triCount": 85680,
+      "triCount": 93646,
       "parts": [
         {
           "name": "rightLobe|M|FMA7197-rightLobe",
@@ -1937,17 +1972,17 @@
       "id": "gut",
       "title": "GI Tract",
       "subtitle": "Esophagus, stomach, bowel segments, and accessory organs",
-      "url": "/atlas/anatoscale/glb-gut.f6a6060c.bin.gz",
-      "rawBytes": 2478232,
-      "gzBytes": 1992944,
-      "sha256": "f6a6060c93ff9ad7985ef58d0ebf2c01f22ba15e44e815ab801d1a99a9505166",
+      "url": "/atlas/anatoscale/glb-gut.9fd23ce6.bin.gz",
+      "rawBytes": 2507868,
+      "gzBytes": 1834758,
+      "sha256": "9fd23ce69779d8a09bd4abc5ae79eeaa45f58f4307a461ff388ac15329468768",
       "center": [
         -0.021,
         113.481,
         1.206
       ],
       "nodeCount": 34,
-      "triCount": 195258,
+      "triCount": 197743,
       "parts": [
         {
           "name": "liver|M|FMA7197",
@@ -2227,17 +2262,17 @@
       "id": "organ",
       "title": "Viscera Block",
       "subtitle": "Centered upper abdominal organs and major vessels",
-      "url": "/atlas/anatoscale/glb-organ.6126a633.bin.gz",
-      "rawBytes": 1200916,
-      "gzBytes": 938573,
-      "sha256": "6126a633ca714433dc3d2fa0c83e71152f5c07dd7f69d0321da3a5392c84e310",
+      "url": "/atlas/anatoscale/glb-organ.5ba9129c.bin.gz",
+      "rawBytes": 1218536,
+      "gzBytes": 865989,
+      "sha256": "5ba9129caf556e6c1758241d370c6aac4d76964b54ab6ef1933aa27541d041e9",
       "center": [
         -0.63,
         105.97,
         13.3
       ],
       "nodeCount": 22,
-      "triCount": 92037,
+      "triCount": 93522,
       "parts": [
         {
           "name": "liver",
