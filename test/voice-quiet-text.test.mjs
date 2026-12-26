@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 const V = readFileSync(new URL("../voice.js", import.meta.url), "utf8");
 const src = V.slice(V.indexOf("  var QUIET = "), V.indexOf("  // Wrap a transcript callback"));
 const quiet = new Function(src + "return isQuietText;")();
-const drop = new Function("isGarbled", src + V.slice(V.indexOf("  function dropGarbled(fn) {"), V.indexOf("  var _active = null;")) + "return dropGarbled;")(() => false);
+const drop = new Function("isGarbled", "window", src + V.slice(V.indexOf("  function dropGarbled(fn) {"), V.indexOf("  var _active = null;")) + "return dropGarbled;")(() => false, {});
 
 test("made-up text on silence is recognised", () => {
   for (const t of ["you", " You.", "(soft music)", "(no audio)", "प्राप्त", "प्रादेशिक समाचारों के लिए आपका विशेष रूप से अधिक जानकारी"]) assert.equal(quiet(t), true, t);
