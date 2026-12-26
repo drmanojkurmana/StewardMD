@@ -33,8 +33,9 @@
     function result(r) {
       var key = task.id + (task.mode || ""), was = last[key], txt = r.rows.map(function (x) { return x[0] + ": " + x[1]; }).join("; "), name = I.STR && task.title.en + (r.name ? ", " + r.name : "");
       (function draw() {
-        P.screen({ view: "psy-res", fresh: true, noNote: true, title: S("res"), sub: I.t(task.title), again: draw, back: back, html: '<div class="psy-main"><b>' + esc(r.main) + "</b><span>" + en(r.unit) + "</span></div>" + (was != null ? '<p class="sp-small">' + H("prev", { x: was + " " + r.unit }) + "</p>" : "") + '<dl class="psy-facts">' + r.rows.map(function (x) { return "<div><dt>" + en(x[0]) + "</dt><dd>" + en(x[1]) + "</dd></div>"; }).join("") + '</dl><div id="psyKeep"></div><div class="psy-two">' + P.btn("kcopy", STR.copy, { icon: "copy", kind: "pri" }) + P.btn("kre", STR.again) + '</div><p class="sp-small">' + H("note") + "</p>" });
+        P.screen({ view: "psy-res", fresh: true, noNote: true, title: S("res"), sub: I.t(task.title), again: draw, back: back, html: '<div class="psy-main"><b>' + esc(r.main) + "</b><span>" + en(r.unit) + "</span></div>" + (was != null ? '<p class="sp-small">' + H("prev", { x: was + " " + r.unit }) + "</p>" : "") + '<dl class="psy-facts">' + r.rows.map(function (x) { return "<div><dt>" + en(x[0]) + "</dt><dd>" + en(x[1]) + "</dd></div>"; }).join("") + '</dl><div id="psyShow"></div><div id="psyKeep"></div><div class="psy-two">' + P.btn("kcopy", STR.copy, { icon: "copy", kind: "pri" }) + P.btn("kre", STR.again) + '</div><p class="sp-small">' + H("note") + "</p>" });
         if (host._clinic) host._clinic.list().then(function (l) { var e = D.getElementById("psyKeep"); if (e && l.length) e.innerHTML = '<h2 class="sp-h2">' + H("keep") + '</h2><div class="psy-chips">' + l.map(function (p) { return P.chip("kkeep", p.id, esc(p.label), false); }).join("") + "</div>"; });
+        if (r.show) r.show(D.getElementById("psyShow"));
         A.kcopy = function () { P.copy(name + ", " + P.dmy(Date.now()) + "\n" + r.rows.map(function (x) { return x[0] + ": " + x[1]; }).join("\n") + "\nRaw result on a phone, for comparison in the same person. Not a diagnosis."); };
         A.kre = function () { last[key] = r.main; start(); };
         A.kkeep = function (b) { host._clinic.addTest(b.getAttribute("data-v"), { id: task.id, name: name, d: P.todayStr(), main: r.main, unit: r.unit, text: txt }).then(function (ok) { if (!ok) return; I.haptic("success"); I.toast(S("kept")); var e = D.getElementById("psyKeep"); if (e) e.innerHTML = ""; }); };
@@ -50,10 +51,11 @@
   /* ---------- 1. trail ---------- */
   var trail = { id: "trail", icon: "route", mode: "a", title: T("Join the numbers", "संख्याएँ जोड़ें"), line: T("Trail making, 2 to 5 minutes", "ट्रेल मेकिंग, 2 से 5 मिनट"), tests: "Speed, visual search, and in part B switching between two rules.", tip: "Do part A, then part B. The gap between them says more than either time alone.",
     tell: T("Touch the circles in order, as fast as you can. Part A: 1, 2, 3. Part B: 1, A, 2, B, 3, C.", "गोलों को क्रम से, जितनी जल्दी हो सके छुएँ। भाग A: 1, 2, 3। भाग B: 1, A, 2, B, 3, C।"),
-    pick: function () { return modes(this.mode, [["a", T("Part A: numbers", "भाग A: संख्याएँ")], ["b", T("Part B: numbers and letters", "भाग B: संख्याएँ और अक्षर")]]); },
+    pick: function () { return modes(this.mode, [["a", T("Part A: numbers", "भाग A: संख्याएँ")], ["b", T("Part B: numbers and letters", "भाग B: संख्याएँ और अक्षर")]].concat(G.SMD_INK && host._draw ? [["ap", T("Part A, draw the line", "भाग A, रेखा खींचें")], ["bp", T("Part B, draw the line", "भाग B, रेखा खींचें")]] : [])); },
     run: function (box, done) {
-      var n = this.mode === "b" ? 24 : 25, lab = C.trailLabels(n, this.mode === "b"), pt = C.trail(n, seed(), 340, 460, 52), i = 0, err = 0, t0 = 0, me = this;
+      var partB = this.mode.charAt(0) === "b", pen = this.mode.charAt(1) === "p", n = partB ? 24 : 25, lab = C.trailLabels(n, partB), pt = C.trail(n, seed(), 340, 460, 52), i = 0, err = 0, t0 = 0, me = this;
       box.innerHTML = '<svg class="psy-svg" viewBox="0 0 340 460" id="psySvg"><path id="psyPath" class="tr" d=""/>' + pt.map(function (p, k) { return '<g class="dot" data-i="' + k + '" tabindex="0" role="button" aria-label="' + lab[k] + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="18"/><text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '">' + lab[k] + "</text></g>"; }).join("") + "</svg>";
+      if (pen) return trailInk(box, done, pt, lab, partB);
       press(box, ".dot", function (g) {
         var k = +g.getAttribute("data-i"); if (k < i) return; if (k !== i) { if (t0) err++; g.classList.add("bad"); G.setTimeout(function () { g.classList.remove("bad"); }, 300); I.haptic("warning"); return; }
         if (!t0) t0 = Date.now(); g.classList.add("hit"); i++; D.getElementById("psyPath").setAttribute("d", "M" + pt.slice(0, i).map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L"));
@@ -61,6 +63,18 @@
       });
     } };
   add(trail);
+  /* the same circles, joined by drawing: a circle counts when the line reaches it; lifts and wrong circles are logged */
+  function trailInk(box, done, pt, lab, partB) {
+    var W = 680, HH = 920, i = 0, bad = {}, err = 0, was = -1, t0 = 0, n = pt.length;
+    box.innerHTML = '<canvas id="psyCv" class="psy-cv" width="' + W + '" height="' + HH + '" role="img" aria-label="' + esc(I.t(trail.title)) + '"></canvas>';
+    function back(x) { x.fillStyle = "#fbfaf6"; x.fillRect(0, 0, W, HH); x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 30px system-ui, sans-serif"; pt.forEach(function (p, k) { x.beginPath(); x.arc(p[0] * 2, p[1] * 2, 36, 0, 7); x.fillStyle = k < i ? "#0a7a6c" : "#fff"; x.fill(); x.lineWidth = bad[k] ? 7 : 3; x.strokeStyle = bad[k] ? "#c2321f" : "#5b5f6c"; x.stroke(); x.fillStyle = k < i ? "#fff" : "#1a1c24"; x.fillText(lab[k], p[0] * 2, p[1] * 2 + 2); }); }
+    var ink = G.SMD_INK.attach(D.getElementById("psyCv"), { width: 5, background: back, up: function () { was = -1; }, point: function (p) {
+      var k = -1, j; for (j = 0; j < n; j++) if (Math.hypot(p[0] - pt[j][0] * 2, p[1] - pt[j][1] * 2) < 34) { k = j; break; } if (k === was) return; was = k; if (k < 0 || k < i || i >= n) return;
+      if (k !== i) { if (i) { err++; bad[k] = 1; I.haptic("warning"); } return; } if (!i) t0 = p[2]; i++; I.haptic("light"); if (i < n) return;
+      var L = ink.strokes().map(function (l) { return l.slice(); }), f = G.INK_CORE.facts(L), ms = p[2] - t0, name = "part " + (partB ? "B" : "A") + ", drawn, " + (ink.pen() ? "Pencil" : "finger"); ink.stop();
+      done({ main: secs(ms), unit: "seconds, " + name, name: name, rows: [["Time", secs(ms) + " seconds"], ["Wrong circles entered", err], ["Pen lifts", f.lifts], ["Pauses over 1 second", f.pauses.length], ["Longest pause", f.longest ? secs(f.longest) + " seconds" : "none"]], show: host._draw.show(L, HH, back) });
+    } });
+  }
 
   /* ---------- 2. colour and word ---------- */
   var COL = [["red", "#d0342c", "RED", "लाल"], ["blue", "#2563c9", "BLUE", "नीला"], ["green", "#1d8a46", "GREEN", "हरा"], ["yellow", "#c79200", "YELLOW", "पीला"]];
@@ -201,7 +215,8 @@
     tell: T("Draw a clock face with your finger. Put in all the numbers. Then set the hands to ten past eleven.", "उँगली से घड़ी बनाएँ। सारी संख्याएँ लिखें। फिर सुइयाँ ग्यारह बजकर दस मिनट पर लगाएँ।"),
     run: function (box, done) {
       box.innerHTML = '<canvas id="psyCv" class="psy-cv" width="680" height="680" aria-label="' + esc(I.t(this.title)) + '"></canvas><div class="psy-two"><button type="button" class="sp-btn sec sp-wide" data-u="u">' + H("undo") + '</button><button type="button" class="sp-btn sec sp-wide" data-u="c">' + H("clear") + '</button></div><button type="button" class="sp-btn pri sp-wide" data-u="d">' + H("done") + "</button>";
-      var cv = D.getElementById("psyCv"), x = cv.getContext("2d"), L = [], cur = null, t0 = 0, got = {};
+      var got = {}; if (G.SMD_INK && host._draw) return clockInk(box, done, got);
+      var cv = D.getElementById("psyCv"), x = cv.getContext("2d"), L = [], cur = null, t0 = 0;
       function paint() { x.fillStyle = "#fbfaf6"; x.fillRect(0, 0, 680, 680); x.strokeStyle = "#1a1c24"; x.lineWidth = 7; x.lineCap = x.lineJoin = "round"; L.forEach(function (l) { x.beginPath(); l.forEach(function (p, i) { if (i) x.lineTo(p[0], p[1]); else { x.moveTo(p[0], p[1]); x.lineTo(p[0] + 0.1, p[1]); } }); x.stroke(); }); }
       function pt(e) { var b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * 680 / b.width, (e.clientY - b.top) * 680 / b.height]; }
       cv.addEventListener("pointerdown", function (e) { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (z) {} if (!t0) t0 = Date.now(); cur = [pt(e)]; L.push(cur); paint(); }); cv.addEventListener("pointermove", function (e) { if (cur) { cur.push(pt(e)); paint(); } }); ["pointerup", "pointercancel"].forEach(function (n) { cv.addEventListener(n, function () { cur = null; }); }); paint();
@@ -210,5 +225,15 @@
         box.addEventListener("change", function (e) { got[e.target.getAttribute("data-k")] = e.target.checked; });
         press(box, "[data-fin]", function () { done({ main: CK.filter(function (c, i) { return got[i]; }).length + " of 5", unit: "parts right", rows: CK.map(function (c, i) { return [c, got[i] ? "Yes" : "No"]; }).concat([["Time", secs(ms) + " seconds"]]) }); }); });
     } });
+  /* the clock with its strokes kept: replay, order and pauses (psyche-draw.js draws them) */
+  function clockInk(box, done, got) {
+    var N = G.INK_CORE, ink = G.SMD_INK.attach(D.getElementById("psyCv"), { width: 7 });
+    press(box, "[data-u]", function (b) {
+      var a = b.getAttribute("data-u"); if (a === "u") return ink.undo(); if (a === "c") return ink.clear(); var L = ink.strokes(); if (!L.length) return; ink.stop(); var f = N.facts(L), see = host._draw.show(L, 680);
+      box.innerHTML = '<div id="psyClk"></div><div class="psy-ticks">' + CK.map(function (c, i) { return '<label class="psy-tick"><input type="checkbox" data-k="' + i + '"><span>' + en(c) + "</span></label>"; }).join("") + '</div><button type="button" class="sp-btn pri sp-wide" data-fin="1">' + H("done") + "</button>"; see(D.getElementById("psyClk"));
+      box.addEventListener("change", function (e) { got[e.target.getAttribute("data-k")] = e.target.checked; });
+      press(box, "[data-fin]", function () { done({ main: CK.filter(function (c, i) { return got[i]; }).length + " of 5", unit: "parts right", rows: CK.map(function (c, i) { return [c, got[i] ? "Yes" : "No"]; }).concat([["Time", secs(f.ms) + " seconds"], ["Lines drawn", f.strokes], ["Pauses over 1 second", f.pauses.length], ["Longest pause", f.longest ? secs(f.longest) + " seconds" : "none"], ["Drawn with", ink.pen() ? "Pencil" : "finger"]]), show: see }); });
+    });
+  }
   host._tasks = { open: open, Run: Run, press: press, seed: seed, modes: modes };
 })(typeof window !== "undefined" ? window : this);

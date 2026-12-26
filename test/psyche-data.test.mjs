@@ -41,7 +41,7 @@ test("ten lessons, valid, each with its own picture and Hindi, and no doses", ()
 });
 test("the question list matches the PrepNucleus bank and holds no question text", () => { assert.deepEqual(J("psyche/decks/mcq/index.json"), build(source(), bankVer())); assert.ok(J("psyche/decks/mcq/index.json").topics.every((t) => HI.test(t.title.hi) || /^[A-Z]/.test(t.title.hi))); });
 test("no dashes, pages say Reference, files are ES5 and the module stays small", () => {
-  const js = readdirSync(".").filter((f) => /^psyche.*\.js$/.test(f)); assert.ok(js.length === 11);
+  const js = readdirSync(".").filter((f) => /^psyche.*\.js$/.test(f)); assert.ok(js.length === 12);
   for (const f of js) { const s = read(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'])\/\/.*$/gm, "$1"); assert.ok(!/(^|[^.\w"'])(let|const) ([\w$]+ ?[=;,]|[\w$]+ (of|in) |[{[])|=>|`/.test(s), f + " is ES5"); assert.ok(!/[\u2013\u2014]/.test(read(f)), f + " dash"); assert.ok(!/"Source"/.test(s), f); }
   let b = 0, n = 0; (function go(d) { for (const x of readdirSync(d)) { const p = d + "/" + x; if (statSync(p).isDirectory()) go(p); else { n++; b += statSync(p).size; assert.ok(!/[\u2013\u2014]/.test(read(p)) || p.includes("decks/mcq"), p + " dash"); } } })("psyche"); assert.ok(b < 1e6, b + " bytes"); assert.ok(n < 60);
 });
