@@ -167,3 +167,5 @@ Deps: [[Scan-Meds and Drug Index]] · [[Medical Knowledge Base]] · [[FollowCare
 their own JPEG to the engine chooser / OCR, anything else is drawn by pdf.js. `pdfjsImport` is the old whole-PDF
 path and the fallback (Rust off: `smd_rust_pdf=0`, missing or failed). Text-only PDFs get their review thumbnail
 drawn after the sheet opens (`addPdfThumbLater`). See Decisions 2026-12-20.
+
+See also [[Accessories]] (added 2026-12-27) for the Watch, AirPods, Pencil, camera and timeline tools that open from this module.

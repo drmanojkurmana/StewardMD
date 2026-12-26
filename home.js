@@ -1204,6 +1204,10 @@
     osteon: function () {
       if (window.OSTEON && OSTEON.open) OSTEON.open(); else toast("Ostéon loading…");
     },
+    // Bedside tools (accessory-shell.js): counters, timers, pulse practice, hand hygiene, calipers and charts.
+    acctools: function () {
+      if (window.SMD_ACC) SMD_ACC.open(); else toast("Bedside tools loading…");
+    },
     // Neûron (Neurology), the same rule.
     neuron: function () {
       if (window.NEURON && NEURON.open) NEURON.open(); else toast("Neûron loading…");
@@ -2390,13 +2394,16 @@
     // cards, the follow-up list and theatre tools. The rule and the kill switch are in OSTEON_LOADER.enabled().
     { act: "osteon", ic: "orthopedics", tt: "Ostéon", sub: "Fractures, on call and clinic",
       eligible: function () { return !!(window.OSTEON_LOADER && OSTEON_LOADER.enabled()); } },
+    // Bedside tools (accessory-shell.js, flags in accessory-flags.js). Shown while at least one of its tools is on.
+    { act: "acctools", ic: "touch_app", tt: "Bedside tools", sub: "Counters, timers and coaches",
+      eligible: function () { return !!(window.SMD_ACC && SMD_ACC.enabled()); } },
     // Neûron (neuron.js on the specialty engine, loaded on first open by neuron-loader.js): Neurology, stage 1 the Lesion
     // Lab. ON for all (owner 2026-12-24); the rule and the kill switch are in NEURON_LOADER.enabled().
     { act: "neuron", ic: "psychology", tt: "Neûron", sub: "Find the lesion",
       eligible: function () { return !!(window.NEURON_LOADER && NEURON_LOADER.enabled()); } },
     // Otós (otos.js on the specialty engine, loaded on first open by otos-loader.js): Ear, Nose and Throat. ON for all
     // (owner 2026-12-24); kill switch smd_otos="0" or ?otos=0.
-    { act: "otos", ic: "hearing", tt: "Otós", sub: "Ear, nose and throat labs",
+    { act: "otos", ic: "hearing", anim: "otos", tt: "Otós", sub: "Ear, nose and throat labs",
       eligible: function () { try { var q = (location.search.match(/[?&]otos=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_otos") !== "0"; } catch (e) { return true; } } },
     { act: "narke", ic: "masks", tt: "Anaesthetica", sub: "Learn anaesthesia",
       eligible: function () { try { var q = (location.search.match(/[?&]narke=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_narke") !== "0"; } catch (e) { return true; } } },
@@ -2662,7 +2669,11 @@
     prep: '<img class="ai-brandmark ai-prep-img" src="/prepnucleus-logo.png" alt="PrepNucleus">',
     // ONCQIS: a tile-size cut of the owner's mark (assets/oncqis-glyph.svg): hexagon network, antibodies and the
     // targeted core, with the fine inner lattice dropped because it fused into a blob at 38px. Already white.
-    oncqis: '<img class="ai-brandmark ai-oncqis-img" src="/assets/oncqis-glyph.svg" alt="">'
+    oncqis: '<img class="ai-brandmark ai-oncqis-img" src="/assets/oncqis-glyph.svg" alt="">',
+
+    // Otós: the owner's triquetra mark (ear spiral, nose, throat; otos-logo.svg wraps the
+    // trimmed transparent PNG, exact mark). Same alpha-mask pattern: forced white on the badge.
+    otos: '<img class="ai-brandmark ai-otos-img" src="/otos-logo.svg" alt="">'
   };
   /* Role box (owner, 2026-09-26): tools outside the user's role stay on Home but locked, after the
    * open ones, and explain themselves on tap. role-features.js owns the map; this is presentation

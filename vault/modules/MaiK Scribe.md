@@ -52,6 +52,20 @@ Whisper only; consultation audio never leaves the phone.
   multilingual weights that is a download, not a swap. `localStorage.setItem("smd_voice_lang_probe","1")`.
 - `smd_voice_continuous` — DEFAULT OFF, needs a device. Native `flushTranscribe` transcribes without
   stopping the mic, so no audio is lost at a chunk seam. Inert on any binary built before it.
+- `smd_voice_one` — DEFAULT ON (2026-12-26), "0" = off. One model, `one-small-q8_0` (`ggml-one-small-1-q8_0.bin`, 264.5 MB), for Auto,
+  Hindi, Telugu, Tamil and Kannada, always decoded with `en`. English picked by hand keeps `small-med2` / `turbo-med2`, which hear
+  English better. A phone uses it only once the file is there (`oneModelReady`); until then every language keeps its old route.
+  Download: by the Scribe sheet, or 15 s after a consultation ends (`prepareOneModel`), only when the phone says it is on Wi-Fi. iPhones and
+  iPads never say, so there the sheet points to Settings, Voice models instead (a native Wi-Fi check needs a new build).
+  - Measured on practice recordings as INSTALLED apps run it (30 s window, 15 s pieces), words wrong, against the live models:
+    Telugu 26.4 (35.9), Hindi 18.1 (17.2), Tamil 45.6 (95), Kannada 44.9 (115), English 16.1 (11.3, so English keeps its own).
+    The sealed exam (19.7%) was run on an earlier blend, not on this file.
+  - That earlier blend wrote Tamil and Kannada in Telugu letters: test every language (`docs/takn_test.py` on the SSD) after any blend.
+  - Cutting at pauses (new builds only): `PauseCut.java` and `PauseCut.swift` must stay the same rule. A cut comes at once at a pause
+    of .72 s after 5 s of sound, else at 15 s at the longest pause, else at the quietest moment. `voice-ambient.js` asks once a
+    second (`flushAtPause`). Older builds keep the 15 s windows.
+  - Trap: the loudness limit must stay below the speech. With steady noise or talk without gaps an earlier version put it
+    above the speech and dropped the whole piece (`steady` case in `test/whisper-pause-cut.test.mjs`).
 - `smd_voice_hi_model` — DEFAULT OFF. Hindi specialist route. FAILS CLOSED: the weights are not
   published, so `native-bridge.js` carries an empty sha256 placeholder. Publish the file, record the
   real sha256 and byte size, rebuild natively, and only then turn this on.
@@ -103,12 +117,16 @@ Whisper only; consultation audio never leaves the phone.
   words. Every tier; English words come out in English letters. Off switch: `smd_voice_hi_model` = "0". Mac, Android settings, 320 real
   clinic clips scored by sound: wrong words 75.2% to 22.6%, numbers found 49 to 297 of 369. It wrote English that was not said in 3 of 320.
   Test: `test/voice-hindi-route.test.mjs`.
+  No model uses it yet. Test: `test/whisper-short-window.test.mjs`.
 - **Android retries (2026-12-23):** whisper.cpp decodes a block again (up to 5 times) when the text looks repetitive, and normal
   Telugu often looks so to it: 51-86 s for a 8-12 s block on a Pixel 9. `whisper_jni.cpp` sets `entropy_thold` 1.8 and one retry
   (`temperature_inc` 0.6). Do not remove the last retry: on noise the model then writes long made-up text. Needs a native build.
   Test: `test/whisper-android-retry.test.mjs`.
+- **Drug-name fixer, words that are not one drug (2026-12-23):** classes/diseases/tests are in `scribe-drugfix.js` STOP list so "PCV 38%"/"beta blocker" are not replaced by one drug. Test: `test/scribe-drugfix-not-drugs.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
+  `cutRepeats` keeps a phrase the model repeats over and over once (2 to 8 words 4+ times, or one word 6+ times);
+  phrases with a digit are never cut, because "1 1 1 1" can be a dose.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
   from EMR fields, keeps `out.en` intact for the VoiceNote).
 - `local-plugins/capacitor-whisper/ios/.../WhisperEngine.swift` — stop-to-transcribe, one
@@ -415,6 +433,11 @@ floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhaust
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
 
 - **No general word hint for the small medical English model (2026-12-25):** `noHint` in `WHISPER_MODELS`. It learned those words, and sending them cost about 10% of the time of every block. Exam without the hint: Android words 6.8% (6.7%), medicines clearly wrong 17.5% (17.7%); iPhone 6.3% (6.6%) and 16.5% (16.3%). Stand-in models still get the hint, and so does any screen that passes its own.
+- **Brand names for misheard medicines (2026-12-24):** `scribe-drugsuggest.js`, shown as "Check these drug names" after Stop. A word is
+  looked at only when it is not ordinary English (`data/scribe/ordinary-words.json`, words from the app's own text), not a known
+  medicine, and the text around it is prescribing. Names come from the drug database already downloaded to the phone
+  (`SMD_OFFLINEDB.query`); without that download nothing is shown. Suggest only: a pick changes the text sent for drafting, never the
+  recording. Off with `smd_scribe_clinical` = "off". Tests: `test/scribe-drugsuggest.test.mjs`, `test/opd-emr-scribe-clinical.test.mjs`.
 - **English medical words in English letters (owner 2026-12-24):** `voice-med-english.js` turns "బ్లడ్" into "blood" and "ஹார்ட்டுக்கு"
   into "heartக்கு" in finished on-device Telugu and Tamil speech (`dropGarbled` in `voice.js`). A list of medical words written by
   hand, so everyday words stay. Training a model to do this made it less accurate; converting afterwards costs nothing. Off switch:
