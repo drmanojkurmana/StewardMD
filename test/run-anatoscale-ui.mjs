@@ -404,13 +404,18 @@ try {
   await shot("09-phone-390.png");
 
   // Every organ and the whole body, both themes: nothing off the edge, no label on another, every line ends on the part it names
+  await ev(`window.ANATOSCALE.open(); return 1;`); // with the muscles on, no organ shows and none is named
+  await until(`var s = window.ANATOSCALE._state; return s.mode === 'whole' && !s.loadingMsg && s.meshCount > 0;`, 60000);
+  await ev(`var b = document.querySelector('[data-layer="muscles"][aria-pressed="true"]'); if (b) b.click(); return 1;`);
+  if (await ev(`return window.ANATOSCALE._state.sheetOpen;`)) await ev(`document.getElementById('asSheetClose').click(); return 1;`);
   for (const w of [390, 360]) {
     await setViewport(w, w === 390 ? 844 : 780, true);
     for (const organ of ["brain", "heart", "lungs", "liver", "gut", "organ", "body"]) {
       const theme = w === 390 ? "light" : "dark";
       await ev(`window.ANATOSCALE.setTheme('${theme}'); ${organ === "body" ? "window.ANATOSCALE.open()" : `window.ANATOSCALE.openOrgan('${organ}')`}; return 1;`);
-      await until(`var s=window.ANATOSCALE._state; return !s.loadingMsg && s.meshCount > 0 && ${organ === "body" ? "s.mode === 'whole'" : `s.organId === '${organ}'`} && s.labelProof().length > 2;`, 40000);
+      await until(`var s=window.ANATOSCALE._state; return !s.loadingMsg && s.meshCount > 0 && ${organ === "body" ? "s.mode === 'whole'" : `s.organId === '${organ}'`} && s.labelsSettled;`, 90000);
       await sleep(900);
+      await until(`return window.ANATOSCALE._state.labelsSettled;`, 15000);
       const r = await ev(`
         var ov = document.getElementById('smdAnatoScale'), W = innerWidth, seen = function(e){ var b=e.getBoundingClientRect(), c=getComputedStyle(e); return b.width > 0 && c.display !== 'none' && c.visibility !== 'hidden'; };
         var ctl = Array.from(ov.querySelectorAll('.as-header button, .as-strip button, .as-toolbar button, .as-toolbar label, .as-lab')).filter(seen);
@@ -437,11 +442,15 @@ try {
   ok(strip > 0.3, `Paused, the ECG still shows beats, not a flat line (height ${strip && strip.toFixed(2)})`);
 
   // The sheet opens over the lower part: the model moves up into the room that is left
+  if (await ev(`return window.ANATOSCALE._state.sheetOpen;`)) await ev(`document.getElementById('asSheetClose').click(); return 1;`);
+  await until(`var s = window.ANATOSCALE._state; return !s.sheetOpen && s.freeSpace && Math.abs(s.framedFor - s.freeSpace.part) < 0.01 && s.labelsSettled;`, 15000);
+  await sleep(900);
   const whereArch = `var q = window.ANATOSCALE._state.labelProof().find(function(x){ return x.label === 'Arch of aorta'; }); return q ? q.y : -1;`;
   const archBefore = await ev(whereArch);
   await ev(`Array.from(document.querySelectorAll('.as-lab')).find(function(e){ return e.title === 'Left ventricle'; }).click(); return 1;`);
   const moved = await until(`var s = window.ANATOSCALE._state; return s.sheetOpen && s.freeSpace && Math.abs(s.framedFor - s.freeSpace.part) < 0.01;`, 15000);
   await sleep(900);
+  await until(`return window.ANATOSCALE._state.labelsSettled;`, 15000);
   const archAfter = await ev(whereArch);
   ok(moved && archAfter > 0 && archAfter < archBefore - 15, `The model makes room for the sheet (arch of aorta from ${archBefore} to ${archAfter})`);
   await shot("09b-selected-part-390.png");

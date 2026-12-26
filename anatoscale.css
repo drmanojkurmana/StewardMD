@@ -1590,3 +1590,48 @@
     padding: 0 6px;
   }
 }
+
+@media (max-width: 380px) {
+  .as-header {
+    gap: 4px;
+  }
+
+  .as-tabs {
+    gap: 0;
+    padding: 3px 2px;
+  }
+
+  .as-tab {
+    padding: 0 3px;
+  }
+
+  .as-slider-ctl input[type="range"] {
+    width: 58px;
+  }
+}
+
+/* The narrowest phones: the four tabs take a row of their own. */
+@media (max-width: 350px) {
+  .as-header {
+    flex-wrap: wrap;
+  }
+
+  .as-header .as-tabs {
+    order: 5;
+    flex: 1 0 100%;
+  }
+
+  .as-header .as-icon-btn[id="asBackBtn"] {
+    margin-right: auto;
+  }
+}
+
+/* The search button shares a class with the app's own search button: here it is round like its neighbours. */
+.as-overlay .as-icon-btn.as-icon-btn,
+body.ui-v2 .as-overlay .as-icon-btn {
+  border-radius: 999px !important;
+}
+
+.as-overlay .as-icon-btn::before {
+  inset: 0;
+}

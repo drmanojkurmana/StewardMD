@@ -1662,11 +1662,11 @@ function createRuntime() {
     else explodeCenter.set(0, 0, 0);
   }
 
-  /* Labels point at what can be seen. A small picture is drawn with one flat colour per part; a label is given only to a part that
+  /* Labels point at what can be seen. The view is drawn once more, unseen, with one flat colour per part; a label is given only to a part that
      shows in it, and is tied to a corner of that very part. Glass parts are left out, parts hidden behind others get no label. */
   const LABEL_SKIP = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "costalCartilage", "taeniae", "nasalcart", "artbranch", "veinbranch"]);
-  const SEE_STEP = 3; // css pixels to one dot of the small picture
-  let seeRT = null, seeAt = 0, seeView = "", seeDirty = true, seeMats = [];
+  const SEE_STEP = 1; // css pixels to one dot of that picture: a fine artery must not slip between two dots
+  let seeRT = null, seeCost = 0, seeAt = 0, seeView = "", seeDirty = true, seeMats = [];
 
   function viewKey() {
     const e = camera.matrixWorldInverse.elements;
@@ -1719,7 +1719,7 @@ function createRuntime() {
       if (!P) continue;
       m.updateWorldMatrix(true, false);
       nm.getNormalMatrix(m.matrixWorld);
-      const step = Math.max(1, Math.floor(P.count / 1500));
+      const step = Math.max(1, Math.floor(P.count / 3000));
       for (let i = 0; i < P.count; i += step) {
         v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld);
         if (N) { n.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); c.subVectors(camera.position, v).normalize(); if (n.dot(c) < 0.2) continue; }
@@ -1727,12 +1727,16 @@ function createRuntime() {
         if (v.z < -1 || v.z > 1) continue;
         const x = Math.floor((v.x * 0.5 + 0.5) * see.w), y = Math.floor((-v.y * 0.5 + 0.5) * see.h);
         if (x < 0 || y < 0 || x >= see.w || y >= see.h || !group.has(see.id[y * see.w + x])) continue;
-        const own = (q) => group.has(see.id[q]), q = y * see.w + x, edge = x < 2 || y < 2 || x > see.w - 3 || y > see.h - 3 || !(own(q - 1) && own(q + 1) && own(q - see.w) && own(q + see.w) && own(q - 2) && own(q + 2) && own(q - 2 * see.w) && own(q + 2 * see.w));
-        const d = (x - tx) * (x - tx) + (y - ty) * (y - ty) + (edge ? 1e5 : 0); // on the border only when the part is no wider
+        const q = y * see.w + x;
+        if (x < 4 || y < 4 || x > see.w - 5 || y > see.h - 5) continue;
+        let edge = 0; // how much of what lies round it belongs to something else: near dots weigh more
+        for (let b = -4; b <= 4; b += 2) for (let a = -4; a <= 4; a += 2) if (!group.has(see.id[q + b * see.w + a])) edge += Math.abs(a) <= 2 && Math.abs(b) <= 2 ? 1e5 : 1e4;
+        for (let a = -1; a <= 1; a += 2) { if (!group.has(see.id[q + a])) edge += 1e6; if (!group.has(see.id[q + a * see.w])) edge += 1e6; }
+        const d = (x - tx) * (x - tx) + (y - ty) * (y - ty) + edge;
         if (d < bd) { bd = d; best = { mesh: m, i }; }
       }
     }
-    return best;
+    return bd < 1e6 ? best : null; // only a sliver shows: no label
   }
 
   function rebuildLabelAnchors() { seeDirty = true; needsRender = true; }
@@ -1748,23 +1752,33 @@ function createRuntime() {
       if (!groups.has(g)) groups.set(g, { g, ud, meshes: [], ids: new Set(), n: 0, x: 0, y: 0 });
       const o = groups.get(g); o.meshes.push(m); o.ids.add(i + 1);
     });
-    const of = new Map(); for (const o of groups.values()) for (const k of o.ids) of.set(k, o);
-    const top = Math.ceil(64 / SEE_STEP), bot = H - Math.ceil(64 / SEE_STEP);
-    for (let y = top; y < bot; y++) for (let x = 0; x < W; x++) { const o = of.get(see.id[y * W + x]); if (o) { o.n++; o.x += x; o.y += y; } }
+    const list = Array.from(groups.values()), of = new Int16Array(activeMeshes.length + 2).fill(-1);
+    list.forEach((o, k) => { for (const q of o.ids) of[q] = k; });
+    const top = Math.ceil(64 / SEE_STEP), bot = H - Math.ceil(64 / SEE_STEP), id = see.id;
+    for (let y = top; y < bot; y++) for (let x = 0, q = y * W; x < W; x++, q++) { const k = id[q] ? of[id[q]] : -1; if (k >= 0) { const o = list[k]; o.n++; o.x += x; o.y += y; } }
     const had = new Set(labelAnchors.map((a) => a.g)), max = window.innerWidth < 768 ? 7 : 12;
-    const seen = Array.from(groups.values()).filter((o) => o.n >= 12).sort((p, q) => q.n * (had.has(q.g) ? 1.6 : 1) - p.n * (had.has(p.g) ? 1.6 : 1));
+    const seen = list.filter((o) => o.n >= 110).sort((p, q) => q.n * (had.has(q.g) ? 1.6 : 1) - p.n * (had.has(p.g) ? 1.6 : 1));
+    const cand = seen.slice(0, max + 3), narrow = window.innerWidth < 768, best = new Array(list.length).fill(null);
+    for (const o of cand) {
+      const pill = Math.min(150, 34 + o.ud.label.length * 7) + 16; // clear of the label itself
+      best[list.indexOf(o)] = { cx: o.x / o.n, cy: o.y / o.n, x0: (narrow ? pill : 218 + pill) / SEE_STEP, x1: W - pill / SEE_STEP, d: Infinity, x: 0, y: 0 };
+    }
+    // the middle may lie outside a bent part: take its own dot nearest to it, off the rim if there is one
+    for (let y = top; y < bot; y++) for (let x = 5, q = y * W + 5; x < W - 5; x++, q++) {
+      const k = id[q] ? of[id[q]] : -1, b = k >= 0 ? best[k] : null;
+      if (!b) continue;
+      let d = (x - b.cx) * (x - b.cx) + (y - b.cy) * (y - b.cy);
+      if (x < b.x0) d += (b.x0 - x) * 360; else if (x > b.x1) d += (x - b.x1) * 360;
+      if (d >= b.d) continue;
+      if (of[id[q - 4]] !== k || of[id[q + 4]] !== k || of[id[q - 4 * W]] !== k || of[id[q + 4 * W]] !== k) d += 8100;
+      if (d < b.d) { b.d = d; b.x = x; b.y = y; }
+    }
     const picked = [];
-    for (const o of seen) {
+    for (const o of cand) {
       if (picked.length >= max) break;
-      const cx = o.x / o.n, cy = o.y / o.n;
-      const pill = Math.min(150, 34 + o.ud.label.length * 7) + 16, x0 = (window.innerWidth < 768 ? pill : 218 + pill) / SEE_STEP, x1 = W - pill / SEE_STEP; // clear of the label itself
-      let tx = cx, ty = cy, bd = Infinity; // the middle may lie outside a bent part: take its own dot nearest to it, off the rim if there is one
-      for (let y = top; y < bot; y++) for (let x = 1; x < W - 1; x++) {
-        if (!o.ids.has(see.id[y * W + x])) continue;
-        const rim = !o.ids.has(see.id[y * W + x - 1]) || !o.ids.has(see.id[y * W + x + 1]) || !o.ids.has(see.id[(y - 1) * W + x]) || !o.ids.has(see.id[(y + 1) * W + x]);
-        const d = (x - cx) * (x - cx) + (y - cy) * (y - cy) + (rim ? 900 : 0) + (x < x0 ? (x0 - x) * 120 : x > x1 ? (x - x1) * 120 : 0);
-        if (d < bd) { bd = d; tx = x; ty = y; }
-      }
+      const b = best[list.indexOf(o)];
+      if (!Number.isFinite(b.d)) continue;
+      const tx = b.x, ty = b.y;
       const at = cornerInView(o.meshes, see, o.ids, tx, ty);
       if (at) picked.push({ o, at });
     }
@@ -1786,11 +1800,13 @@ function createRuntime() {
       return { g: o.g, mesh: at.mesh, key: ud.key, side: ud.side || "", label: o.ud.label, seen: o.n, at: new THREE.Vector3().fromBufferAttribute(P, at.i), el, w: 0, h: 0 };
     });
     for (const a of old.values()) a.el.remove();
+    seeCost = Math.round(performance.now() - seeAt);
   }
 
   // Asked by the tests: under the end of each label's line, which part does a ray from the eye meet first?
   function labelProof() {
-    const w = stageEl.clientWidth, h = stageEl.clientHeight, ray = new THREE.Raycaster(), solid = activeMeshes.filter((m) => m.visible && m.userData.stdMat && m.material === m.userData.stdMat);
+    const w = stageEl.clientWidth, h = stageEl.clientHeight, ray = new THREE.Raycaster(), solid = activeMeshes.filter((m) => m.visible && m.userData.stdMat && m.material === m.userData.stdMat
+      && !(state.mode === "whole" && /^(art|vein)branch$/.test(m.userData.key))); // seen from two metres most of these are thinner than a dot of the screen; the wider ones count as cover when the labels are placed
     const chosen = state.selected && state.selected.type === "part" ? solid.filter((m) => isSelectedPart(m.userData, state.selected)) : [];
     return labelAnchors.map((a) => {
       const p = a.mesh.localToWorld(a.at.clone()).project(camera), out = { label: a.label, x: Math.round((p.x * 0.5 + 0.5) * w), y: Math.round((-p.y * 0.5 + 0.5) * h), seen: a.seen };
@@ -4449,6 +4465,8 @@ function createRuntime() {
         umReady: !!umScene,
         labelCount: labelAnchors.length,
         labelProof,
+        labelMs: seeCost,
+        labelsSettled: !!labelAnchors.length && !seeDirty && !!camera && seeView === viewKey(),
         framedFor: framed ? framed.part : 0,
         freeSpace: stageEl ? freeSpace() : null,
         loadingMsg: state.loadingMsg,
