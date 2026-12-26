@@ -161,25 +161,26 @@
     { id: "reason", title: "Reasoning v2", sub: "Live differential in the workflow", def: true, key: "smd_reason_v2" },
     { id: "safety", title: "Organ-safety overlay", sub: "Renal / hepatic / QT flags on advice", def: true, key: "smd_safety_overlay" },
     { id: "ai", title: "Ask Maik - Medical AI", sub: "Grounded knowledge assistant", def: true, key: "smd_ai" },
+    { id: "cloudai", title: "Cloud AI", sub: "Sends your questions, chosen photos and some voice recordings to Runware (OpenAI, Google Gemini and DeepSeek models), Google Cloud and Groq", def: false, key: "smd_ai_cloud_ok1" },
     { id: "ghis", title: "GHIS Ward Sync", sub: "Live inpatient labs & radiology", def: true, key: "smd_ghis_ward" },
     { id: "clinic", title: "My Clinic (on-device EMR)", sub: "Personal clinic: local patients + consults, back up to Drive", def: true, key: "smd_personal_clinic" }
   ];
 
   var EXP_TOGGLES = [
-    { id: "fundx", title: "FundX AI · Retinal (Beta)", sub: "AI-guided fundus imaging · reload to apply", def: false, key: "smd_fundx" },
-    { id: "kardiox", title: "KardiQ X AI · ECG (Beta)", sub: "On-device 12-lead ECG interpretation · reload to apply", def: false, key: "smd_kardiox" },
-    { id: "thorex", title: "ThoreX AI · Chest X-ray (Beta)", sub: "On-device chest X-ray interpretation · reload to apply", def: false, key: "smd_thorex" },
-    { id: "sknx", title: "SknX AI · Dermatology (Beta)", sub: "Skin lesion / rash analysis · reload to apply", def: false, key: "smd_sknx" },
+    { id: "fundx", title: "FundX AI · Retinal", sub: "AI-guided fundus imaging · reload to apply", def: false, key: "smd_fundx" },
+    { id: "kardiox", title: "KardiQ X AI · ECG", sub: "On-device 12-lead ECG interpretation · reload to apply", def: false, key: "smd_kardiox" },
+    { id: "thorex", title: "ThoreX AI · Chest X-ray", sub: "On-device chest X-ray interpretation · reload to apply", def: false, key: "smd_thorex" },
+    { id: "sknx", title: "SknX AI · Dermatology", sub: "Skin lesion / rash analysis · reload to apply", def: false, key: "smd_sknx" },
     // def matches clinix-flags.js (both TRUE, owner decisions 2026-08-23/26); a false here only
     // made this switch DISPLAY off while the module was actually on.
     { id: "clinix", title: "CliniX · Clinical learning", sub: "Bedside skills for students · reload to apply", def: true, key: "smd_clinix" },
     { id: "clinixtutor", title: "MaiK Examiner", sub: "AI review inside CliniX Viva, only when the free keyword grade can't judge it", def: true, key: "smd_clinix_tutor" },
     { id: "surgx", title: "SURGˣ · Surgical Intelligence", sub: "Notes, protocols, procedures, evidence, cases · reload to apply", def: true, key: "smd_surgx" },
     { id: "surgxdraft", title: "SURGˣ draft content", sub: "Show surgical content that is not yet clinician-approved. Turn OFF before any non-tester release", def: true, key: "smd_surgx_draft" },
-    { id: "whisper", title: "Clinical Dictation (Beta)", sub: "On-device Whisper voice→text · native app only", def: false, key: "smd_whisper_clinical_dictation" },
-    { id: "oncoprotolib", title: "Oncology Protocol Library (Beta)", sub: "Draft standard protocol library in oncology workbench", def: true, key: "smd_onco_protolib" },
+    { id: "whisper", title: "Clinical Dictation", sub: "On-device Whisper voice→text · native app only", def: false, key: "smd_whisper_clinical_dictation" },
+    { id: "oncoprotolib", title: "Oncology Protocol Library", sub: "Draft standard protocol library in oncology workbench", def: true, key: "smd_onco_protolib" },
     { id: "maikperf", title: "Show AI response time", sub: "Diagnostics under each MaiK answer", def: false, key: "smd_maik_perf" },
-    { id: "neo", title: "Neonatal layer (Beta)", sub: "NICU tools, AI-drafted, awaiting neonatologist review · reload to apply", def: true, key: "smd_neo" },
+    { id: "neo", title: "Neonatal layer", sub: "NICU tools, AI-drafted, awaiting neonatologist review · reload to apply", def: true, key: "smd_neo" },
     { id: "drugdrafts", title: "Draft drug monographs", sub: "Molecules with no regulatory label. AI-drafted from references, awaiting clinician review", def: false, key: "smd_drug_drafts" }
   ];
 
@@ -951,12 +952,12 @@
 
     return '<div class="sbr-callout">' +
         '<div class="sbr-callout-ic">' + svg("flask") + '</div>' +
-        '<div class="sbr-callout-text"><b>Beta &amp; Research Features</b><br>' +
-        'These modules are experimental and under active clinical evaluation. All decisions require independent clinician verification.</div>' +
+        '<div class="sbr-callout-text"><b>Research features</b><br>' +
+        'These modules are experimental and not yet clinically validated. All decisions require independent clinician verification.</div>' +
       '</div>' +
 
-      '<div class="sbr-sec">Private Beta Access Codes</div>' +
-      '<div class="sbr-exp-desc">Enter access codes from the StewardMD team to unlock private beta modules on this device.</div>' +
+      '<div class="sbr-sec">Access codes</div>' +
+      '<div class="sbr-exp-desc">Enter access codes from the StewardMD team to open these modules on this device.</div>' +
       '<div class="sbr-card sbr-xa-card">' +
         xaRowHTML("fundx", "🔬", "FundX AI", "AI-guided retinal screening &amp; fundus imaging") +
         xaRowHTML("kardiox", "🫀", "KardiQ X AI", "On-device 12-lead ECG rhythm &amp; ischemia interpretation") +
@@ -966,10 +967,10 @@
 
       '<div class="sbr-sec">AI Diagnostic Modules</div>' +
       '<div class="sbr-card">' +
-        toggle({ id: "fundx", title: "FundX AI · Retinal (Beta)", sub: "AI-guided fundus imaging · reload to apply", def: false, key: "smd_fundx" }) +
-        toggle({ id: "kardiox", title: "KardiQ X AI · ECG (Beta)", sub: "On-device 12-lead ECG interpretation · reload to apply", def: false, key: "smd_kardiox" }) +
-        toggle({ id: "thorex", title: "ThoreX AI · Chest X-ray (Beta)", sub: "On-device chest X-ray interpretation · reload to apply", def: false, key: "smd_thorex" }) +
-        toggle({ id: "sknx", title: "SknX AI · Dermatology (Beta)", sub: "Skin lesion / rash analysis · reload to apply", def: false, key: "smd_sknx" }) +
+        toggle({ id: "fundx", title: "FundX AI · Retinal", sub: "AI-guided fundus imaging · reload to apply", def: false, key: "smd_fundx" }) +
+        toggle({ id: "kardiox", title: "KardiQ X AI · ECG", sub: "On-device 12-lead ECG interpretation · reload to apply", def: false, key: "smd_kardiox" }) +
+        toggle({ id: "thorex", title: "ThoreX AI · Chest X-ray", sub: "On-device chest X-ray interpretation · reload to apply", def: false, key: "smd_thorex" }) +
+        toggle({ id: "sknx", title: "SknX AI · Dermatology", sub: "Skin lesion / rash analysis · reload to apply", def: false, key: "smd_sknx" }) +
       '</div>' +
 
       '<div class="sbr-sec">Clinical Intelligence &amp; Skills</div>' +
@@ -981,20 +982,20 @@
         toggle({ id: "drugdrafts", title: "Draft drug monographs", sub: "Molecules with no regulatory label. AI-drafted from references, awaiting clinician review", def: false, key: "smd_drug_drafts" }) +
       '</div>' +
 
-      (neoHeld() ? "" : '<div class="sbr-sec">Neonatal (Beta)</div>' +
+      (neoHeld() ? "" : '<div class="sbr-sec">Neonatal</div>' +
       '<div class="sbr-card">' +
-        toggle({ id: "neo", title: "Neonatal layer (Beta)", sub: "NICU dosing, infusions, fluids, growth, bilirubin, scores. AI-drafted from cited references, awaiting neonatologist review · reload to apply", def: true, key: "smd_neo" }) +
+        toggle({ id: "neo", title: "Neonatal layer", sub: "NICU dosing, infusions, fluids, growth, bilirubin, scores. AI-drafted from cited references, awaiting neonatologist review · reload to apply", def: true, key: "smd_neo" }) +
       '</div>') +
 
       '<div class="sbr-sec">Voice &amp; Protocols</div>' +
       '<div class="sbr-card">' +
-        toggle({ id: "whisper", title: "Clinical Dictation (Beta)", sub: "On-device Whisper voice→text · native app only", def: false, key: "smd_whisper_clinical_dictation" }) +
-        toggle({ id: "oncoprotolib", title: "Oncology Protocol Library (Beta)", sub: "Draft standard protocol library in oncology workbench", def: true, key: "smd_onco_protolib" }) +
+        toggle({ id: "whisper", title: "Clinical Dictation", sub: "On-device Whisper voice→text · native app only", def: false, key: "smd_whisper_clinical_dictation" }) +
+        toggle({ id: "oncoprotolib", title: "Oncology Protocol Library", sub: "Draft standard protocol library in oncology workbench", def: true, key: "smd_onco_protolib" }) +
       '</div>' +
 
       '<div class="sbr-sec">Performance</div>' +
       '<div class="sbr-card">' +
-        toggle({ id: "fastupcss", title: "Lighter styles (Beta)", sub: "Faster screen changes: styles of closed modules are set aside until opened. A screen may look unstyled for a moment the first time it opens · reload to apply", def: false, key: "smd_fastup_css" }) +
+        toggle({ id: "fastupcss", title: "Lighter styles", sub: "Faster screen changes: styles of closed modules are set aside until opened. A screen may look unstyled for a moment the first time it opens · reload to apply", def: false, key: "smd_fastup_css" }) +
       '</div>' +
 
       '<div class="sbr-sec">Diagnostics</div>' +
@@ -1087,13 +1088,12 @@
   function expSectionHTML() {
     return '<button class="sbr-row" data-sbr-act="experimental">' + svg("flask") +
       '<span class="sbr-lbl">Experimental Features</span>' +
-      '<span class="sbr-badge sbr-badge-beta">BETA</span>' +
       '<span class="sbr-chev">▸</span></button>' +
       '<div class="sbr-card">' +
         toggle({ id: "clinix", title: "CliniX · Clinical learning", sub: "Bedside skills for students · reload to apply", def: true, key: "smd_clinix" }) +
         toggle({ id: "surgx", title: "SURGˣ · Surgical Intelligence", sub: "Notes, protocols, procedures, evidence · reload to apply", def: true, key: "smd_surgx" }) +
-        toggle({ id: "fundx", title: "FundX AI · Retinal (Beta)", sub: "AI-guided fundus imaging · reload to apply", def: false, key: "smd_fundx" }) +
-        toggle({ id: "kardiox", title: "KardiQ X AI · ECG (Beta)", sub: "On-device 12-lead ECG interpretation · reload to apply", def: false, key: "smd_kardiox" }) +
+        toggle({ id: "fundx", title: "FundX AI · Retinal", sub: "AI-guided fundus imaging · reload to apply", def: false, key: "smd_fundx" }) +
+        toggle({ id: "kardiox", title: "KardiQ X AI · ECG", sub: "On-device 12-lead ECG interpretation · reload to apply", def: false, key: "smd_kardiox" }) +
       '</div>' +
       '<div class="sbr-note">Private beta access codes &amp; all research modules in Experimental Features above.</div>';
   }
@@ -1639,7 +1639,7 @@
     var sv = v2safetyVal();
     var clinical =
       v2row({ go: "safety", icon: "shield", color: V2T.risk, title: "Safety and clinical", valKey: "safety", val: sv.t, valCls: sv.warn ? "warn" : "" }) +
-      v2row({ act: "experimental", icon: "flask", color: V2T.purple, title: "Experimental features", badge: "Beta", badgeCls: "beta" });
+      v2row({ act: "experimental", icon: "flask", color: V2T.purple, title: "Experimental features" });
     var ai = "";
     try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.settingsHTML) ai += v2row({ go: "maik", icon: "spark", color: V2T.indigo, title: "MaiK answers" }); } catch (e) {}
     try { if (window.SMD_IMAGE_ENGINE && SMD_IMAGE_ENGINE.settingsHTML) ai += v2row({ go: "image", icon: "atlas", color: V2T.teal, title: "Image engine" }); } catch (e) {}
@@ -1688,7 +1688,7 @@
     },
     safety: function () {
       var risk = ["safety", "ghis", "clinic"].map(function (id) { return v2toggle(advT(id), V2T.risk); }).join("");
-      var tools = v2toggle(advT("reason"), V2T.purple) + v2toggle(advT("ai"), V2T.indigo);
+      var tools = v2toggle(advT("reason"), V2T.purple) + v2toggle(advT("ai"), V2T.indigo) + v2toggle(advT("cloudai"), V2T.indigo);
       try { if (window.SMD_OFFLINEDB && SMD_OFFLINEDB.open) tools += v2row({ act: "offlinedb", icon: "pills", color: V2T.blue, title: "Offline drug database", badge: "Pro" }); } catch (e) {}
       return { title: "Safety and clinical", html:
         v2group("Clinical safety", risk, "These change the warnings and patient data you see. Turning one off asks you first.", "sv2-risk") +

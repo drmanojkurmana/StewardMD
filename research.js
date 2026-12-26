@@ -58,7 +58,7 @@
    * PHI_OVERRIDE_TITLE, per the approved wording, and must not be "fixed". */
   var PHI_OVERRIDE_TITLE = "Before you send: patient information check";
   var PHI_OVERRIDE_BODY = "This text was flagged because it may contain patient identifiers. If you have checked it and it does not identify any patient, you can continue. Otherwise remove the identifiers first.";
-  var PHI_OVERRIDE_CONFIRM = "By continuing, you confirm that the flagged text does not identify any patient. The text will be sent to our AI providers: Runware, which passes it to an OpenAI GPT model, and Google Vertex AI (Gemini), whose servers may be outside India. StewardMD logs this override (your user ID, the time, the type of identifier flagged and these terms version) but never the text itself.";
+  var PHI_OVERRIDE_CONFIRM = "By continuing, you confirm that the flagged text does not identify any patient. The text will be sent to our AI providers: Runware, which runs OpenAI, Google Gemini and DeepSeek models, and Google Vertex AI (Gemini), whose servers may be outside India. StewardMD logs this override (your user ID, the time, the type of identifier flagged and these terms version) but never the text itself.";
   var PHI_OVERRIDE_BUTTON = "False detection, ignore and go ahead";
   var PHI_OVERRIDE_NEVER_NOTE = "Names, ID numbers and phone numbers can never be sent. Remove them before drafting.";
 

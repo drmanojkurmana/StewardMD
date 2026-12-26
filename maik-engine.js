@@ -975,7 +975,7 @@
           edgeOn() ? RAG_SUB_EDGE : "StewardMD's own references, with citations. No AI, works offline.", true, false) +
       opt("cloud", "MaiK Cloud", pill("Pro", "#fef3c7", "#92400e") + " " + gradePill("DM"),
           "Our super specialist. The strongest MaiK, reads the Knowledge Base before every answer. Uses AI tokens.", false, false) +
-      opt("local", "MaiK on this phone", pill("Free", "#dcfce7", "#166534") + " " + pill("Beta", "#e0e7ff", "#3730a3"),
+      opt("local", "MaiK on this phone", pill("Free", "#dcfce7", "#166534"),
           localDesc, false, localDisabled) +
       '</div>' +
       (rt ? capsHTML() + modelRowHTML() : "") +

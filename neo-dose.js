@@ -323,7 +323,7 @@
       var d = A.neo(), E = entries(), e = S.id ? entryFor(S.id) : null;
       if (S.id && !e) { S.q = S.id; S.id = null; }   // named from elsewhere but not in the app: say so for that name
       if (e) {
-        el.innerHTML = '<section class="nh-card" aria-live="polite"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Newborn dose</h3><button type="button" class="nh-btn" data-neo-change="1">Another drug</button></div>' + resultHtml(A, e, d) + A.actionsHtml("dose") + '<div class="nh-foot">Beta. Check against the source before you prescribe.</div></section>';
+        el.innerHTML = '<section class="nh-card" aria-live="polite"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Newborn dose</h3><button type="button" class="nh-btn" data-neo-change="1">Another drug</button></div>' + resultHtml(A, e, d) + A.actionsHtml("dose") + '<div class="nh-foot">AI-drafted. Check against the source before you prescribe.</div></section>';
         if (e.band) wireGuards(el, e.band, d);
         return;
       }

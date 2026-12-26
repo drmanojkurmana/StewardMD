@@ -58,7 +58,7 @@ test("no forbidden clinical/UI words or em dashes in pocketsteth.js strings", ()
   // strings live in pocketsteth-murmur.js; pocketsteth.js may only name the module
   // file and its two actions. Every other forbidden word still applies.
   const joined = literals.join("\n").replace(cleanWarn, "").replace(cleanChip, "")
-    .replaceAll("/pocketsteth-murmur.js?v=psm1", "")
+    .replaceAll("/pocketsteth-murmur.js?v=psm2", "")
     .replaceAll("ps-murmur-one", "").replaceAll("ps-murmur-all", "")
     .replaceAll("load pocketsteth-murmur.js", "").replaceAll("ps-card ps-murmur", "ps-card");
   const forbidden = [

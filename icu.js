@@ -1886,7 +1886,7 @@
     var missing = (sum.missingInformation || []).slice(0, 4);
     if (!changed.length && !missing.length) return "";
     var label = window.SMD_MEDCORE && SMD_MEDCORE.labelFor ? SMD_MEDCORE.labelFor : function (x) { return x; };
-    var out = '<div class="icu-card"><div class="icu-sec-lbl">' + ico("refresh", "\u21bb") + ' Medical Core <span class="icu-mc-beta">Beta \u00b7 deterministic, no model</span></div>';
+    var out = '<div class="icu-card"><div class="icu-sec-lbl">' + ico("refresh", "\u21bb") + ' Medical Core <span class="icu-mc-beta">Deterministic, no model</span></div>';
     if (changed.length) {
       out += '<div class="icu-mc-sub">What changed</div>';
       out += changed.map(function (c) {
@@ -4048,7 +4048,7 @@
       var body = enabled
         ? '<p class="icu-doc-sub" style="margin:0">AI-guided fundus capture with a 20D lens: beginner alignment coaching, automatic capture, quality scoring. Scans file under this patient. Detection preview only, never a diagnosis.</p>' +
           '<button class="icu-btn" data-icu-act="launch:fundx" style="margin-top:10px">' + ico("camera", "👁") + ' Open FundX AI · Retinal imaging</button>'
-        : '<p class="icu-doc-sub" style="margin:0">FundX AI is turned off. Enable “FundX AI · Retinal (Beta)” in Settings to capture retinal images for this patient.</p>';
+        : '<p class="icu-doc-sub" style="margin:0">FundX AI is turned off. Enable “FundX AI · Retinal” in Settings to capture retinal images for this patient.</p>';
       return '<div class="icu-card"><div class="icu-sec-lbl">' + ico("camera", "👁") + ' FundX AI · Retinal imaging</div>' + body + '</div>';
     },
     // Monitoring -> Vitals sub-tab (redesign parity): the Live Patient Status grid as a first-class

@@ -853,7 +853,7 @@
     // Model Lab (beta): experimental candidate-19 shown ALONGSIDE production for allowed users only.
     var cmp = a.compare19;
     var compareHtml = (cmp && cmp.prod && cmp.candidate) ?
-      section("science", "Model Lab · experimental (beta)") +
+      section("science", "Model Lab · experimental") +
       '<div class="kx-mlab">' +
         '<div class="kx-mlab-row"><span class="kx-mlab-k">Production</span><b>' + esc(cmp.prod.top) + '</b><span class="kx-mlab-c kx-data">' + Math.round((cmp.prod.conf || 0) * 100) + '%</span></div>' +
         '<div class="kx-mlab-row"><span class="kx-mlab-k">Candidate</span><b>' + esc(cmp.candidate.top) + '</b><span class="kx-mlab-c kx-data">' + Math.round((cmp.candidate.conf || 0) * 100) + '%</span></div>' +
@@ -897,7 +897,7 @@
           '<button class="kx-btn kx-btn-primary" type="button" data-act="kxnav:export">' + ic("picture_as_pdf") + 'Export</button>' +
           '<button class="kx-btn kx-btn-secondary" type="button" data-act="kxnav:compare">' + ic("compare_arrows") + 'Compare</button>' +
         '</div>' +
-        '<div class="kx-disc">' + ic("info") + 'Beta, in active development. It may not perform to the mark, so check every result yourself. AI-generated, advisory only. Not a diagnosis; confirm clinically. Not liable for any clinical decision or outcome.</div>' +
+        '<div class="kx-disc">' + ic("info") + 'Not yet clinically validated. It may not perform to the mark, so check every result yourself. AI-generated, advisory only. Not a diagnosis; confirm clinically. Not liable for any clinical decision or outcome.</div>' +
       '</div>';
   
     host.innerHTML = head + body;
@@ -1500,7 +1500,7 @@
       + '</button>'
       + '<button type="button" class="kx-settings-row" data-act="kx-toggle-learned" role="switch" aria-checked="' + (onLearned ? 'true' : 'false') + '">'
         + '<span class="kx-sr-ic">' + ic('biotech') + '</span>'
-        + '<span class="kx-sr-body"><b class="kx-sr-title">Learned digitiser (beta)</b><span class="kx-sr-sub">On-device nnU-Net (Core ML). Validation stage: reports lead segmentation.</span></span>'
+        + '<span class="kx-sr-body"><b class="kx-sr-title">Learned digitiser</b><span class="kx-sr-sub">On-device nnU-Net (Core ML). Validation stage: reports lead segmentation.</span></span>'
         + '<span class="kx-sr-toggle' + (onLearned ? ' kx-on' : '') + '" aria-hidden="true"><span class="kx-sr-knob"></span></span>'
       + '</button>'
       + '<button type="button" class="kx-settings-row" data-act="kx-toggle-odimage" role="switch" aria-checked="' + (onOdImg ? 'true' : 'false') + '">'
@@ -3032,7 +3032,7 @@
       var F = window.SMD_KARDIOX_FLAGS; if (!F) return;
       var on = !F.bool("smd_kardiox_learned"); F.set("smd_kardiox_learned", on);
       try { var PR = window.SMD_KARDIOX_PROVIDERS; if (PR && PR.checkModels) PR.checkModels(); } catch (e) {}
-      toast(on ? "Learned digitiser ON (beta): analyse an ECG to test segmentation." : "Learned digitiser off.");
+      toast(on ? "Learned digitiser ON: analyse an ECG to test segmentation." : "Learned digitiser off.");
       show("settings");
     } catch (e) {}
   }

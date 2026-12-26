@@ -319,7 +319,7 @@ describe("F-20 sources screen renders every source and processor", () => {
     }
     assert.ok(text.indexOf("sub-processors (companies that handle data for us under contract)") >= 0, "sub-processor wording");
     assert.ok(text.indexOf("United States, the European Union and Singapore") >= 0, "Cloudflare cache countries");
-    assert.ok(text.indexOf("passes the text to an OpenAI GPT model") >= 0, "Runware passes to OpenAI");
+    assert.ok(text.indexOf("runs OpenAI, Google Gemini and DeepSeek models on the text") >= 0, "Runware passes to OpenAI");
     assert.ok(html.indexOf("https://stewardmd.in/privacy.html") >= 0, "privacy policy outbound link");
   });
 

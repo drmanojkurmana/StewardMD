@@ -116,7 +116,7 @@
     {
       name: "Runware",
       data: "The text you ask to draft or summarise, after its patient-identifier check",
-      purpose: "AI drafting; passes the text to an OpenAI GPT model",
+      purpose: "AI drafting; runs OpenAI, Google Gemini and DeepSeek models on the text",
       countries: "Servers may be outside India"
     },
     {
