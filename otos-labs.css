@@ -166,8 +166,8 @@
 .ots-root .ov-r { left: 8px; } .ots-root .ov-l { right: 8px; } .ots-root .ov-clock { left: 50%; bottom: auto; top: 8px; transform: translateX(-50%); } .ots-root .ov-clock:empty { display: none; }
 .ots-root .ov-say { min-height: 76px; display: flex; flex-direction: column; justify-content: center; } .ots-root .ov-say p { margin: 0; font-size: 16px; line-height: 1.5; } .ots-root .ov-say .ol-warn { margin-top: 8px; font-size: 14px; } .ots-root .ov-say .sp-btn { align-self: start; }
 .ots-root .ov-ctl .sp-h2 { margin: 12px 0 8px; }
-.ots-root .ov-row { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scroll-snap-type: x proximity; scroll-padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .ots-root .ov-row::-webkit-scrollbar { display: none; }
-.ots-root .ov-row button { flex: 0 0 auto; min-height: 48px; padding: 4px 16px; border: 1px solid var(--sp-line); border-radius: 12px; background: transparent; font-size: 15px; font-weight: 550; white-space: nowrap; scroll-snap-align: start; transition: background-color 160ms ease, border-color 160ms ease; }
+.ots-root .ov-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 6px; }
+.ots-root .ov-row button { flex: 1 1 auto; min-height: 48px; padding: 4px 12px; border: 1px solid var(--sp-line); border-radius: 12px; background: transparent; font-size: 15px; font-weight: 550; transition: background-color 160ms ease, border-color 160ms ease; }
 .ots-root .ov-row button.seen { color: var(--sp-mut); } .ots-root .ov-row button[aria-pressed="true"] { border-color: var(--sp-acc); background: var(--sp-acc-soft); color: var(--sp-text); }
 .ots-root .ov-see canvas { opacity: 0; transition: opacity 260ms ease; } .ots-root .ov-see.ready canvas { opacity: 1; }
 .ots-root .ov-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

@@ -114,16 +114,21 @@ def _name_side(item):
     return item if isinstance(item, tuple) else (item, "auto")
 
 
+def _plain(name):
+    """atlas3d_sides.mjs drops the source's editing marks from the names: match with or without them."""
+    return " ".join(name.replace("*", "").split())
+
+
 def apply(m):
     """Rewrite the src-3 links and the canon atlas lists in manifest m (in place). Idempotent."""
     canon, parts = m["canon"], m["parts"]
     by_name = {}
     for i, p in enumerate(parts):
         if (p[10] if len(p) > 10 else 0) == 3:
-            by_name.setdefault(p[1], []).append(i)
+            by_name.setdefault(_plain(p[1]), []).append(i)
 
     def one(name):
-        ix = by_name.get(name)
+        ix = by_name.get(_plain(name))
         if not ix:
             raise SystemExit("za_links: no Z-Anatomy mesh named %r" % name)
         if len(ix) > 1:

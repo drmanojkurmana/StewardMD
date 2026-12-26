@@ -256,6 +256,15 @@ try {
   const brainFrame = await ev(`return window.ANATOSCALE._readFrame();`);
   ok(brainFrame && brainFrame.lit > 10, `Brain renders lit pixels (${brainFrame && brainFrame.lit})`);
   await shot("04-organ-brain-430.png");
+  const shown = `return window.ANATOSCALE._state.shownKeys;`;
+  const glass = await ev(shown);
+  ok(glass.includes("skull") && !glass.includes("eyes") && !glass.includes("teeth"), "Glass skull: no eyes and no teeth");
+  await ev(`document.querySelector('[data-tool="fadeShell"]').click(); return 1;`);
+  await sleep(300);
+  const solid = await ev(shown);
+  ok(solid.includes("eyes") && solid.includes("teeth"), "Solid skull: eyes and teeth are back");
+  await ev(`document.querySelector('[data-tool="fadeShell"]').click(); return 1;`);
+  await sleep(300);
 
   // Test Explode slider on Heart / Brain
   await ev(`var ex = document.getElementById('asExplodeInput'); if (ex) { ex.value = '55'; ex.dispatchEvent(new Event('input', { bubbles: true })); } return 1;`);
@@ -402,6 +411,91 @@ try {
   `);
   ok(ov390 && ov390.ok && !ov390.trunc, "390x844 has zero horizontal overflow and untruncated tabs");
   await shot("09-phone-390.png");
+
+  // Every organ and the whole body, both themes: nothing off the edge, no label on another, every line ends on the part it names
+  await ev(`window.ANATOSCALE.open(); return 1;`); // with the muscles on, no organ shows and none is named
+  await until(`var s = window.ANATOSCALE._state; return s.mode === 'whole' && !s.loadingMsg && s.meshCount > 0;`, 60000);
+  await ev(`var b = document.querySelector('[data-layer="muscles"][aria-pressed="true"]'); if (b) b.click(); return 1;`);
+  if (await ev(`return window.ANATOSCALE._state.sheetOpen;`)) await ev(`document.getElementById('asSheetClose').click(); return 1;`);
+  for (const w of [390, 360]) {
+    await setViewport(w, w === 390 ? 844 : 780, true);
+    for (const organ of ["brain", "heart", "lungs", "liver", "gut", "organ", "body"]) {
+      const theme = w === 390 ? "light" : "dark";
+      await ev(`window.ANATOSCALE.setTheme('${theme}'); ${organ === "body" ? "window.ANATOSCALE.open()" : `window.ANATOSCALE.openOrgan('${organ}')`}; return 1;`);
+      await until(`var s=window.ANATOSCALE._state; return !s.loadingMsg && s.meshCount > 0 && ${organ === "body" ? "s.mode === 'whole'" : `s.organId === '${organ}'`} && s.labelsSettled;`, 90000);
+      await sleep(900);
+      await until(`return window.ANATOSCALE._state.labelsSettled;`, 15000);
+      const r = await ev(`
+        var ov = document.getElementById('smdAnatoScale'), W = innerWidth, seen = function(e){ var b=e.getBoundingClientRect(), c=getComputedStyle(e); return b.width > 0 && c.display !== 'none' && c.visibility !== 'hidden'; };
+        var ctl = Array.from(ov.querySelectorAll('.as-header button, .as-strip button, .as-toolbar button, .as-toolbar label, .as-lab')).filter(seen);
+        var clip = ctl.filter(function(e){ var b=e.getBoundingClientRect(); return b.left < -0.5 || b.right > W + 0.5 || e.scrollWidth > e.clientWidth + 1; }).map(function(e){ return e.textContent; });
+        var L = Array.from(ov.querySelectorAll('.as-lab')).filter(seen).map(function(e){ return e.getBoundingClientRect(); }), lap = 0;
+        var sb = ov.querySelector('.as-scalebar').getBoundingClientRect(); if (sb.width) L.forEach(function(a){ if (a.left < sb.right && sb.left < a.right && a.top < sb.bottom && sb.top < a.bottom) lap++; });
+        L.forEach(function(a,i){ L.slice(0,i).forEach(function(b){ if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) lap++; }); });
+        var small = Math.min.apply(null, ctl.map(function(e){ return e.textContent.trim() ? parseFloat(getComputedStyle(e).fontSize) : 99; }));
+        var P = window.ANATOSCALE._state.labelProof();
+        return { clip: clip, lap: lap, small: small, n: P.length, wrong: P.filter(function(q){ return q.hit !== q.label; }).map(function(q){ return q.label + ' > ' + q.hit; }) };
+      `);
+      ok(r && r.clip.length === 0 && r.lap === 0 && r.small >= 13, `${organ} ${w} ${theme}: nothing clipped, no label over another, text 13 px or more` + (r ? ` (${JSON.stringify(r.clip)}, ${r.lap}, ${r.small})` : ""));
+      ok(r && r.n > 2 && r.wrong.length === 0, `${organ} ${w} ${theme}: ${r && r.n} labels, each on the part it names` + (r && r.wrong.length ? " WRONG " + r.wrong.join("; ") : ""));
+    }
+  }
+  await setViewport(390, 844, true);
+  await ev(`window.ANATOSCALE.setTheme('light'); window.ANATOSCALE.openOrgan('heart'); return 1;`);
+  await until(`return window.ANATOSCALE._state.organId === 'heart' && !window.ANATOSCALE._state.loadingMsg;`, 30000);
+  if (await ev(`return window.ANATOSCALE._state.playing;`)) await ev(`document.querySelector('[data-tool="play"]').click(); return 1;`);
+  await sleep(600);
+  const strip = await ev(`
+    var c = document.querySelector('.as-ecg-canvas'), x = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, lo = 1e9, hi = -1;
+    for (var i = 3; i < x.length; i += 4) if (x[i] > 200) { var y = Math.floor(i / 4 / c.width); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+    return (hi - lo) / c.height;`);
+  ok(strip > 0.3, `Paused, the ECG still shows beats, not a flat line (height ${strip && strip.toFixed(2)})`);
+
+  await ev(`window.ANATOSCALE.openOrgan('gut'); return 1;`);
+  await until(`var s = window.ANATOSCALE._state; return s.organId === 'gut' && !s.loadingMsg && s.meshCount > 0;`, 40000);
+  const shut = await ev(`return window.ANATOSCALE._state.shownKeys;`);
+  await ev(`Array.from(document.querySelectorAll('#asSheetBody [data-part-key="stomach"]')).find(function(e){ return e.getAttribute('data-part-label') === 'Body of stomach'; }).click(); return 1;`);
+  await sleep(500);
+  await ev(`document.querySelector('[data-sheet-act="isolate"]').click(); return 1;`);
+  await sleep(1200);
+  await until(`return window.ANATOSCALE._state.labelsSettled;`, 20000);
+  const lone = await ev(`var s = window.ANATOSCALE._state; return { keys: s.shownKeys, proof: s.labelProof() };`);
+  ok(!shut.includes("mucosa") && !shut.includes("opened"), "Among the other organs the stomach is whole");
+  ok(lone.keys.includes("mucosa") && lone.keys.includes("opened") && !lone.keys.includes("stomach"), "Alone it is opened and shows its lining");
+  ok(lone.proof.some((q) => q.label === "Rugae of the stomach") && lone.proof.every((q) => q.label === q.hit), "The folds are named, every label on its part: " + lone.proof.map((q) => q.label).join(", "));
+  await shot("09c-stomach-opened.png");
+  await ev(`document.querySelector('[data-sheet-act="clearSel"]').click(); window.ANATOSCALE.openOrgan('heart'); return 1;`);
+  await until(`var s = window.ANATOSCALE._state; return s.organId === 'heart' && !s.loadingMsg && s.meshCount > 0;`, 40000);
+  await sleep(600);
+  const closed = await ev(`return window.ANATOSCALE._state.shownKeys;`);
+  await ev(`var ex = document.getElementById('asExplodeInput'); ex.value = '40'; ex.dispatchEvent(new Event('input', { bubbles: true })); return 1;`);
+  await sleep(300);
+  const apart = await ev(`return window.ANATOSCALE._state.shownKeys;`);
+  await ev(`var ex = document.getElementById('asExplodeInput'); ex.value = '0'; ex.dispatchEvent(new Event('input', { bubbles: true })); return 1;`);
+  await sleep(300);
+  const again = await ev(`return window.ANATOSCALE._state.shownKeys;`);
+  ok(!closed.includes("mitral") && apart.includes("mitral") && apart.includes("papillary") && !again.includes("mitral"), "Valves are drawn only when the heart is opened");
+  const drift = await ev(`return window.ANATOSCALE._state.swellShift.map(Math.abs);`);
+  ok(drift[0] < 0.01 && drift[1] < 0.01, "A beat swells the heart about its own middle, it does not lift it");
+
+  const bar = await ev(`
+    var s = window.ANATOSCALE._state, t = document.querySelector('.as-scalebar span').textContent, w = document.querySelector('.as-scalebar-line').offsetWidth, n = parseFloat(t) * (/mm/.test(t) ? 0.1 : 1);
+    return { text: t, w: w, says: w / n, is: s.pxPerCm };`);
+  ok(Math.abs(bar.says / bar.is - 1) < 0.05, `The scale bar is a true length (${bar.text} over ${bar.w} px, ${bar.is.toFixed(1)} px to a cm)`);
+
+  // The sheet opens over the lower part: the model moves up into the room that is left
+  if (await ev(`return window.ANATOSCALE._state.sheetOpen;`)) await ev(`document.getElementById('asSheetClose').click(); return 1;`);
+  await until(`var s = window.ANATOSCALE._state; return !s.sheetOpen && s.freeSpace && Math.abs(s.framedFor - s.freeSpace.part) < 0.01 && s.labelsSettled;`, 15000);
+  await sleep(900);
+  const whereArch = `var q = window.ANATOSCALE._state.labelProof().find(function(x){ return x.label === 'Arch of aorta'; }); return q ? q.y : -1;`;
+  const archBefore = await ev(whereArch);
+  await ev(`Array.from(document.querySelectorAll('.as-lab')).find(function(e){ return e.title === 'Left ventricle'; }).click(); return 1;`);
+  const moved = await until(`var s = window.ANATOSCALE._state; return s.sheetOpen && s.freeSpace && Math.abs(s.framedFor - s.freeSpace.part) < 0.01 && (function(){ ${whereArch} })() < ${archBefore - 15};`, 20000); // right after the tap the sheet has not slid yet and the first two are true at once
+  await sleep(900);
+  await until(`return window.ANATOSCALE._state.labelsSettled;`, 15000);
+  const archAfter = await ev(whereArch);
+  ok(moved && archAfter > 0 && archAfter < archBefore - 15, `The model makes room for the sheet (arch of aorta from ${archBefore} to ${archAfter})`);
+  await shot("09b-selected-part-390.png");
 
   // 320x640 narrow stress test
   await setViewport(320, 640, true);
