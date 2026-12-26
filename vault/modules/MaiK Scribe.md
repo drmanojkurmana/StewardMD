@@ -116,6 +116,11 @@ Whisper only; consultation audio never leaves the phone.
   words. Every tier; English words come out in English letters. Off switch: `smd_voice_hi_model` = "0". Mac, Android settings, 320 real
   clinic clips scored by sound: wrong words 75.2% to 22.6%, numbers found 49 to 297 of 369. It wrote English that was not said in 3 of 320.
   Test: `test/voice-hindi-route.test.mjs`.
+  No model uses it yet. Test: `test/whisper-short-window.test.mjs`.
+- **Android retries (2026-12-23):** whisper.cpp decodes a block again (up to 5 times) when the text looks repetitive, and normal
+  Telugu often looks so to it: 51-86 s for a 8-12 s block on a Pixel 9. `whisper_jni.cpp` sets `entropy_thold` 1.8 and one retry
+  (`temperature_inc` 0.6). Do not remove the last retry: on noise the model then writes long made-up text. Needs a native build.
+  Test: `test/whisper-android-retry.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
   `cutRepeats` keeps a phrase the model repeats over and over once (2 to 8 words 4+ times, or one word 6+ times);

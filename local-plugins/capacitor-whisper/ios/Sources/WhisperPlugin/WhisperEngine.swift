@@ -466,8 +466,10 @@ final class WhisperEngine {
         params.no_timestamps = !wantTiming
         params.translate = false
         params.no_context = true                 // one-shot dictation, don't carry prior context
-        params.suppress_blank = true
+        params.suppress_blank = windowPad <= 0  // a model trained for the short window may answer with nothing; others only do worse
         params.audio_ctx = WhisperEngine.shortWindow(samples: audio.count, pad: windowPad)
+        // Normal Telugu, Tamil and Kannada look repetitive to whisper.cpp, which then decodes the block up to 5 more times.
+        if ["te", "ta", "kn"].contains(language) { params.entropy_thold = 1.8; params.temperature_inc = 0.6 }  // defaults 2.4, 0.2
         params.n_threads = Int32(max(1, min(6, ProcessInfo.processInfo.activeProcessorCount - 1)))
 
         // `language` / `initial_prompt` are `const char *` that must stay valid across whisper_full.
