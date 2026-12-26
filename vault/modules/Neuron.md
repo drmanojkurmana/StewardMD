@@ -29,3 +29,5 @@ The drawn arm and leg are gone. `neuron/nerve/{armP,armD,legL,legM}.webp` are pi
 
 - The atlas source joins the plexus wrongly. `mend()` in `tools/neuron-spine.py` corrects it: axillary from the posterior cord, median from a lateral and a medial root, a posterior division from the lower trunk too. A test in `test/neuron-brain.test.mjs` walks from each nerve back to its roots.
 - Root names sit at each root's own end, not beside the cord. The flat drawing (`neuron-lesion-art.js`, for a phone without 3D) follows the same connections.
+
+See also [[Accessories]] (added 2026-12-27) for the Watch, AirPods, Pencil, camera and timeline tools that open from this module.
