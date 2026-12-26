@@ -1,6 +1,9 @@
 # State of the 3D onboarding (read this first)
 
-Decision (audit 3, 2026-12-25): CHANGE THE DESIGN FIRST. Not in the app, not merged, not shipped. Owner has not tried it on a phone.
+**2026-12-26, owner: "merge ship it, all linked, stronger haptics".** It is in the app now: `onboard-3d.html` and `onboard-3d.js` at the root, hooked into step 10 of `onboard-v2.js`, flag `smd_ob3d`. `build.mjs` writes both copies;
+after a change bump `?v=` in `onboard-3d.js` and `index.html`. Haptics go through the app's own engine one step stronger (`src/touch.js`). See `vault/decisions/Decisions.md`.
+
+Older decision, now superseded (audit 3, 2026-12-25): CHANGE THE DESIGN FIRST. Not in the app, not merged, not shipped. Owner has not tried it on a phone.
 One branch: `claude/keen-dijkstra-8i544v`. Private preview: claude.ai artifact 33c51375-89af-47c0-8658-031cbe1ba41c.
 
 Rules in force: no single big building; each role its own place and sky; tools never float; abstract faceless figures; no invented figure,

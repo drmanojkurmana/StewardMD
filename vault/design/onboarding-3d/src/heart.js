@@ -1,5 +1,5 @@
 // KardiQ X: a real heart (BodyParts3D, see bake-heart.mjs). It beats at the rate of the open example, atria first, then ventricles. Once you have set a rate the front lifts away along one flat cut and the four valves show.
-import { T, mk, live, sin, clamp, ease, PI, GOLD } from './kit.js'; import { mount } from './tools3.js';
+import { T, mk, live, sin, clamp, ease, PI, GOLD } from './kit.js'; import { mount } from './tools3.js'; import { hap } from './touch.js';
 import { HEART, HGRID, LEFT, MIDY, MIDZ, CUT, RUNS, LINE, MARKS } from './heart-mesh.js'; import { triangles, points, normals } from './mesh.js';
 const MM = .0104, UP = .17 + 66 * MM, MT = { m: 'metal' }, FRONT = 62; // FRONT: the cut plane when the heart is closed, just ahead of the ventricles
 // in the fold, in the light: ventricles, left atrium, right atrium, aorta, pulmonary artery, caval veins, pulmonary veins, valve leaflets x2, papillary muscles, red lumen, blue lumen, coronary arteries, cardiac veins
@@ -32,11 +32,13 @@ export function heart() {
   const o = new T.Mesh(geometry(), m); o.castShadow = true; o.customDepthMaterial = d; Q.add(o);
   // the stand: one rod into the inferior vena cava, one pad under the ventricles
   W.add(mk(b => { mount(b); const x = -34 * MM, y = UP - 58 * MM; b.tube([[-.05, .1, 0], [x * .7, .115, 0], [x, .15, -.02], [x, y - .02, -.02]], .022, GOLD, { ...MT, n: 24 }); b.tube([[.05, .1, 0], [.2, .12, .02], [.27, .17, .06], [.27, UP - 56 * MM, .08]], .022, GOLD, { ...MT, n: 24 }); b.sph(.075, GOLD, .27, UP - 55 * MM, .08, { ...MT, s: [1, .3, 1], n: 24 }); }));
-  let on = 0, ph = 0, was = 0; const v3 = new T.Vector3(), f3 = new T.Vector3(), c3 = new T.Vector3();
+  let on = 0, ph = 0, was = 0, rate = 0, felt = 0, up = 0; const v3 = new T.Vector3(), f3 = new T.Vector3(), c3 = new T.Vector3();
   return { g, view: { lo: .07, pit: .1, w: 2.5, up: .02 }, u(t, p) {
     const dt = clamp(t - was, 0, .1); was = t; on += ((live.open ? 1 : 0) - on) * (1 - Math.exp(-dt * 4.2)); if (Math.abs(on - (live.open ? 1 : 0)) < .002) on = live.open ? 1 : 0;
     const cut = Math.max(ease(clamp(on)), p); U.uCut.value = cut ? FRONT + (CUT - FRONT) * cut : 1e3;
     const T1 = 60 / (live.bpm || 72), k = Math.min(1, Math.sqrt(T1)); ph = (ph + dt / T1) % 1; const s = ph * T1 / k; U.uA.value = Math.exp(-(((s - .07) / .04) ** 2)); U.uV.value = sin(clamp((s - .16) / .34) * PI); // seconds after the P wave begins; a fast heart shortens both
+    // you feel the first beats at every rate you set: the ventricles, then the soft second sound
+    if (live.bpm !== rate) { rate = live.bpm; felt = live.open ? 6 : 0; } if (U.uV.value > .1 && !up) { up = 1; if (felt > 0) { felt--; hap('heavy'); setTimeout(() => hap('selection'), 190 * k); } } else if (U.uV.value < .02) up = 0;
     W.rotation.y = sin(t * .45) * (.2 - .08 * cut);
   }, notes: Object.entries(MARKS).flatMap(([state, list]) => list.map(([text, side, ...q]) => ({ text, side, at(cam) { if ((state === 'open') !== (on > .85) || state === 'shut' && on > .15 || live.bpm == null) return null; Q.localToWorld(v3.set(...q)); f3.set(0, 0, 1).transformDirection(Q.matrixWorld); Q.getWorldPosition(c3); return f3.dot(c3.subVectors(cam.position, c3).normalize()) > .94 ? v3 : null; } }))) };
 }
