@@ -40,7 +40,45 @@ public struct CueSettings: Equatable, Sendable {
     }
 }
 
+/// A place in a Code Blue team. Each person hears only the existing cues for that place; no words are added.
+/// Same table as CUES in codeblue-team-core.js.
+public enum CodeTeamRole: String, CaseIterable, Sendable {
+    case comp1, comp2, airway, drugs, defib, recorder
+
+    public var title: String {
+        switch self {
+        case .comp1: return "Compressor 1"
+        case .comp2: return "Compressor 2"
+        case .airway: return "Airway"
+        case .drugs: return "Drugs"
+        case .defib: return "Defibrillator"
+        case .recorder: return "Recorder"
+        }
+    }
+
+    public func hears(_ cue: Cue) -> Bool {
+        switch cue.kind {
+        case .metronome: return self == .comp1 || self == .comp2
+        case .breath: return self == .airway
+        case .voice:
+            let rhythm = cue.text == CueEngine.rhythmWarningText || cue.text == CueEngine.rhythmCheckText
+            switch self {
+            case .comp1, .comp2, .defib: return rhythm
+            case .drugs: return !rhythm
+            case .airway: return false
+            case .recorder: return true
+            }
+        }
+    }
+}
+
 public enum CueEngine: Sendable {
+    /// Cues for one team role; every cue when there is no role.
+    public static func forRole(_ role: CodeTeamRole?, _ cues: [Cue]) -> [Cue] {
+        guard let role else { return cues }
+        return cues.filter(role.hears)
+    }
+
     /// Spoken ten second warning before each rhythm check.
     public static let rhythmWarningText = "Rhythm check in ten seconds"
     /// Spoken at each rhythm check boundary.

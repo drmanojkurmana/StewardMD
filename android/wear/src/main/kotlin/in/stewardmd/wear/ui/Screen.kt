@@ -8,5 +8,6 @@ enum class Screen(val title: String) {
     Handover("Handover"),
     Drugs("Drugs"),
     Calc("Calculators"),
+    Shift("On shift"),
     CodeBlue("Code Blue"),
 }

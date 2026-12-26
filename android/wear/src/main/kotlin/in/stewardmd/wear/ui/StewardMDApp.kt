@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Medication
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +46,7 @@ import androidx.wear.compose.material.VignettePosition
 import `in`.stewardmd.wear.ui.codeblue.CodeBlueScreen
 import `in`.stewardmd.wear.ui.handover.HandoverScreen
 import `in`.stewardmd.wear.ui.labs.LabsScreen
+import `in`.stewardmd.wear.ui.shift.ShiftScreen
 import `in`.stewardmd.wear.ui.tasks.TasksScreen
 import `in`.stewardmd.wear.ui.watchlist.WatchlistScreen
 
@@ -58,6 +60,7 @@ private val TOOLS = listOf(
     Tool(Screen.Handover, "Shift handover", Icons.Filled.SwapHoriz),
     Tool(Screen.Drugs, "Drug lookup", Icons.Filled.Medication),
     Tool(Screen.Calc, "Calculators", Icons.Filled.Calculate),
+    Tool(Screen.Shift, "On shift", Icons.Filled.TouchApp),
     Tool(Screen.CodeBlue, "Code Blue", Icons.Filled.Bolt, emergency = true),
 )
 
@@ -72,6 +75,7 @@ fun StewardMDApp() {
             Screen.Labs -> AuthGate(back) { LabsScreen(back) }
             Screen.Tasks -> AuthGate(back) { TasksScreen(back) }
             Screen.Handover -> AuthGate(back) { HandoverScreen(back) }
+            Screen.Shift -> ShiftScreen(back)
             Screen.CodeBlue -> CodeBlueScreen(back)
             Screen.Drugs, Screen.Calc -> ComingSoon(TOOLS.first { it.screen == screen }.label, back)
         }

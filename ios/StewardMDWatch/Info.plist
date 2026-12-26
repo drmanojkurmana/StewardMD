@@ -21,7 +21,7 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>StewardMD uses a brief workout session during a Code Blue only to keep compression tracking active. No health data is read or stored.</string>
+	<string>Code Blue uses a brief workout session to keep compression tracking active. If you use Duty, StewardMD reads your own steps, floors and heart rate between Start duty and End duty to make a card on your iPhone. They stay on your devices.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>StewardMD starts a short workout session during a Code Blue only to keep compression tracking active on your wrist.</string>
 	<key>UIBackgroundModes</key>

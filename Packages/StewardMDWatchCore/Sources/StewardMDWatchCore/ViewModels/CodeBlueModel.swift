@@ -30,6 +30,15 @@ public final class CodeBlueModel: ObservableObject {
     @Published public private(set) var coachZone: RateZone = .idle
     @Published public private(set) var events: [CodeEvent] = []
     @Published public private(set) var isRunning = false
+    /// Code time of the first compression felt, an estimate. Never set from anything else.
+    @Published public private(set) var firstCompressionAt: TimeInterval?
+    /// Drills only (CodeFatigueWatch): true from the cue until the compressor changes.
+    @Published public private(set) var considerSwitching = false
+    /// Set by the view: a team drill with the fatigue cue on.
+    public var fatigueCueOn = false
+    private var fatigue = CodeFatigueWatch()
+    /// New event kinds the paired phone can read.
+    public var phoneReads: Set<String> = []
 
     // MARK: v2 (Code Blue v2 spec)
     @Published public private(set) var mode: CodeMode = .adult
@@ -178,6 +187,13 @@ public final class CodeBlueModel: ObservableObject {
         paused = state.paused
         pauseSeconds = state.pauseSeconds
         coachZone = RateCoach.zone(forRateCPM: state.instantaneousRateCPM, active: !state.paused)
+        if isRunning, state.count > 0, firstCompressionAt == nil {
+            firstCompressionAt = liveElapsed
+            // The code was started at recognition: compressions felt now are the CPR start.
+            if !events.contains(where: { $0.kind == .cprStart }) { insert(.cprStart, at: liveElapsed) }
+        }
+        if fatigueCueOn, isRunning, !state.paused,
+           fatigue.add(rate: Double(state.instantaneousRateCPM), at: liveElapsed) { considerSwitching = true }
         if tick.pauseStarted { insert(.pauseStart, at: pauseStart(noticedAfter: tick.pauseLag)) }
         if tick.resumed { insert(.resume, at: liveElapsed) }
     }
@@ -195,6 +211,9 @@ public final class CodeBlueModel: ObservableObject {
         adrenalineCount = 0
         shockCount = 0
         rosc = false
+        firstCompressionAt = nil
+        considerSwitching = false
+        fatigue = CodeFatigueWatch()
         compressionCount = 0
         instantaneousRateCPM = 0
         averageRateCPM = 0
@@ -231,7 +250,9 @@ public final class CodeBlueModel: ObservableObject {
     /// Begin a code: reset to a clean slate first (each code stands alone), then
     /// start sensors + keep-alive and log the mode + start events.
     /// `mode` defaults to adult so existing call sites are unchanged.
-    public func startCode(mode: CodeMode = .adult) {
+    /// `recognisedOnly`: the clock starts when the arrest is recognised; CPR start is logged later, by a tap or
+    /// by the first compression felt.
+    public func startCode(mode: CodeMode = .adult, recognisedOnly: Bool = false) {
         reset()
         self.mode = mode
         timer.cycleLength = mode.rhythmCheckInterval
@@ -241,8 +262,14 @@ public final class CodeBlueModel: ObservableObject {
         workout?.begin()
         detector?.start()
         append(.modeSet, "Mode — \(mode.displayName)")
-        append(.cprStart)
+        append(recognisedOnly ? .recognised : .cprStart)
     }
+
+    /// True after "Arrest recognised" until CPR start is logged.
+    public var waitingForCompressions: Bool {
+        isRunning && !events.contains { $0.kind == .cprStart } && events.contains { $0.kind == .recognised }
+    }
+    public func markCompressionsStarted() { if waitingForCompressions { append(.cprStart) } }
 
     /// End a code: stop sensors + keep-alive (battery), log the end event, build summary.
     public func endCode() -> CodeSummary {
@@ -262,7 +289,11 @@ public final class CodeBlueModel: ObservableObject {
         append(.drug, name)
     }
 
-    public func markSwitchCompressor() { append(.switchCompressor, "Switch compressor") }
+    public func markSwitchCompressor() {
+        append(.switchCompressor, "Switch compressor")
+        considerSwitching = false
+        fatigue.newCompressor(at: elapsed)
+    }
 
     /// Build the live snapshot streamed to the phone (design §5).
     public func snapshot(batteryLevel: Double) -> CodeBlueState {
@@ -271,8 +302,9 @@ public final class CodeBlueModel: ObservableObject {
                       averageRateCPM: averageRateCPM, coachZone: coachZone, paused: paused,
                       pauseSeconds: pauseSeconds, adrenalineCount: adrenalineCount,
                       shockCount: shockCount, rosc: rosc, batteryLevel: batteryLevel,
-                      targetRatePct: targetRatePct, events: events, updatedElapsed: elapsed,
-                      mode: mode)
+                      targetRatePct: targetRatePct,
+                      events: CodeKindSupport.outgoing(events, phoneReads: phoneReads), updatedElapsed: elapsed,
+                      mode: mode, firstCompressionAt: firstCompressionAt)
     }
 
     // MARK: v2 — procedures, notes, re-arrest

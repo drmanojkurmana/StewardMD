@@ -4,6 +4,9 @@ import StewardMDWatchCore
 /// Emergency sub-destinations (pushed from Emergency or directly by an intent).
 enum EmergencyRoute: Hashable { case codeBlue, sepsis, abg, procedure }
 
+/// The On shift tools (ShiftViews.swift).
+enum ShiftRoute: String, Hashable, CaseIterable { case hub, respiratory, newborn, drip, timers, note, pulse, hands, duty }
+
 /// A calculator detail push, keyed by catalog id.
 struct CalcRoute: Hashable { let id: String }
 
@@ -47,6 +50,9 @@ final class AppRouter: ObservableObject {
         case "sepsis": path.append(EmergencyRoute.sepsis)
         case "abg": path.append(EmergencyRoute.abg)
         case "procedure": path.append(EmergencyRoute.procedure)
+        case "shift": path.append(ShiftRoute.hub)
+        case "timers": path.append(ShiftRoute.timers)
+        case "note": path.append(ShiftRoute.note)
         case "home": break   // root
         default: break
         }

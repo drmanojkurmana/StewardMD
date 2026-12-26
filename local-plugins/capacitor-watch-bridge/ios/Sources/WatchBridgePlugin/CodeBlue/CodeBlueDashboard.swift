@@ -400,6 +400,8 @@ struct CodeBlueDashboard: View {
         case .reArrest: return "arrow.counterclockwise"
         case .note: return "text.bubble.fill"
         case .modeSet: return "person.fill"
+        case .recognised: return "exclamationmark.triangle.fill"
+        case .unknown: return "questionmark.circle"
         }
     }
     private func eventTitle(_ kind: CodeEventKind) -> String {
@@ -417,6 +419,8 @@ struct CodeBlueDashboard: View {
         case .reArrest: return "Re-arrest"
         case .note: return "Note"
         case .modeSet: return "Mode set"
+        case .recognised: return "Arrest recognised"
+        case .unknown: return "Event"
         }
     }
 }
