@@ -15,9 +15,9 @@ import { normalizePhone } from "./_phone_otp.js";
 
 const READ_TIMEOUT_MS = 2500;
 
-// Same test as anchor-email.js PROXY_RE: exactly appleid.com or *.appleid.com.
+// Same test as anchor-email.js PROXY_RE: appleid.com, *.appleid.com or private.icloud.com.
 export function isAppleRelay(email) {
-  return /@(?:[^@]*\.)?appleid\.com$/i.test(String(email || "").trim());
+  return /@(?:(?:[^@]*\.)?appleid\.com|private\.icloud\.com)$/i.test(String(email || "").trim());
 }
 
 const str = (v) => (v == null ? "" : String(v).trim());

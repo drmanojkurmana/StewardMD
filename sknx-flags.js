@@ -14,6 +14,8 @@
   function readQuery(opts) { if (opts && typeof opts.query === "string") return opts.query; try { return location.search || ""; } catch (e) { return ""; } }
   function bool(key, opts) {
     var d = DEFS[key]; if (!d) return false;
+    // The AI reader is not in the iOS app until it is clinically validated (owner 2026-12-26).
+    try { if (key === "smd_sknx" && window.Capacitor.getPlatform() === "ios") return false; } catch (e) {}
     var q = readQuery(opts), alias = d.query;
     if (alias) { if (new RegExp("[?&]" + alias + "=0\\b").test(q)) return false; if (new RegExp("[?&]" + alias + "=1\\b").test(q)) return true; }
     var s = readStore(opts), v = null; try { v = s.getItem ? s.getItem(key) : s[key]; } catch (e) {}

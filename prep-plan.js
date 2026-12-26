@@ -691,7 +691,7 @@
   function spotifyIsOn() { try { return G.localStorage.getItem("smd_prep_sound_spotify") === "1"; } catch (e) { return false; } }
   function spotifySwitchHtml() {
     var on = spotifyIsOn();
-    return '<section class="pl-grp pl-g-spotify"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 3v11.6a3.4 3.4 0 1 1-2-3.1V7.3l-8 1.6v7.7a3.4 3.4 0 1 1-2-3.1V5.4L20 3z"/></svg></span>Sound <span class="pn-sound-beta">Beta</span></h3><p class="pl-sp-l"><b>Spotify player</b></p>' +
+    return '<section class="pl-grp pl-g-spotify"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 3v11.6a3.4 3.4 0 1 1-2-3.1V7.3l-8 1.6v7.7a3.4 3.4 0 1 1-2-3.1V5.4L20 3z"/></svg></span>Sound</h3><p class="pl-sp-l"><b>Spotify player</b></p>' +
       '<div class="pn-wrap">' + '<button type="button" class="pn-chip' + (on ? " on" : "") + '" data-act="p-spotify" data-v="1" aria-pressed="' + on + '">On</button>' +
       '<button type="button" class="pn-chip' + (on ? "" : " on") + '" data-act="p-spotify" data-v="0" aria-pressed="' + !on + '">Off</button></div>' +
       '<p class="pn-mut pn-small">' + (on ? "A small player shows while a song plays. Swipe it down to tuck it away." : "Off: no player appears in PrepNucleus.") + "</p>" +

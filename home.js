@@ -297,7 +297,7 @@
           (window.SMD_IS_NATIVE ? swRow("autofetch", "Auto-fetch reports", "Keep a linked patient's labs/imaging fresh on launch & resume · GHIS login stored on THIS device only (Keychain/Keystore), per-patient consent · turn on/off per patient from the Ward Sync bar", flag("smd_autofetch", false)) : "") +
           '<button class="smd-nav-btn" data-open-ghis="1">' + svg("hospital", "smd-ico") + ' Open Ward Sync</button>' +
           '<div class="smd-nav-note">Opens the WardSynQ ward when this workplace keeps a WardSynQ record; otherwise the GHIS inpatient list above.</div>';
-        var toolsBody = swRow("whisper", "Clinical Dictation (Beta)", "On-device Whisper voice→text in MaiK Scribe · native app only (model downloads on first use)", flag("smd_whisper_clinical_dictation", false)) +
+        var toolsBody = swRow("whisper", "Clinical Dictation", "On-device Whisper voice→text in MaiK Scribe · native app only (model downloads on first use)", flag("smd_whisper_clinical_dictation", false)) +
           ((window.SMD_IMAGE_ENGINE && SMD_IMAGE_ENGINE.settingsHTML)
             ? '<div class="smd-nav-row" style="display:block"><div class="smd-nav-lbl" style="margin-bottom:6px">Image Engine</div>' + SMD_IMAGE_ENGINE.settingsHTML() + '</div>'
             : "");
@@ -2259,6 +2259,7 @@
    * tester who deliberately turned a module off keeps it off. */
   function earlyAccessTier() { try { return !!(window.SMD_PRO && window.SMD_PRO.hasEarlyAccess) && !!window.SMD_PRO.hasEarlyAccess(); } catch (e) { return false; } }
   function expTileOn(lsKey, param, modName) {
+    try { if (/^(fundx|kardiox|thorex|sknx)$/.test(param) && window.Capacitor.getPlatform() === "ios") return false; } catch (e) {}
     try {
       var mod = modName && window[modName];
       if (mod && mod.isOn && mod.isOn()) return true;
@@ -2724,7 +2725,7 @@
     return '<button class="rnav-tile' + (t.feat && !locked ? ' feat' : '') + (locked ? ' role-locked' : '') + '" data-act="' + t.act + '" aria-label="' + t.tt + (t.beta ? ', beta' : '') + (fresh && !locked ? ', new to you' : '') + (locked ? ', locked for your role' : '') + '"' + (locked ? ' style="opacity:.5;filter:grayscale(1)"' : '') + '>' +
       '<span class="rnav-badge">' + icon + '</span>' +
       (fresh && !locked ? '<span class="rnav-tile-new" aria-hidden="true">New</span>' : '') +
-      (t.beta ? '<span class="rnav-tile-beta">BETA</span>' : '') +
+      (t.beta ? '<span class="rnav-tile-beta">Not validated</span>' : '') +
       (locked ? '<span class="rnav-tile-lock" aria-hidden="true" style="position:absolute;top:6px;right:6px;display:inline-flex">' + ric("lock") + '</span>' : '') +
       '<span class="rnav-tile-tt">' + (t.act === "askai" && window.SMD_MAIK_MARK ? window.SMD_MAIK_MARK.label(t.tt) : t.tt) + '</span><span class="rnav-tile-sub">' + t.sub + '</span></button>';
   }

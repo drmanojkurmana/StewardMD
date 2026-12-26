@@ -529,7 +529,7 @@ ok("back control matches swipe-back BACK_SEL",
 ok("step buttons are labelled", vh.includes('aria-label="Previous slice"') && vh.includes('aria-label="Next slice"'));
 ok("the grid button is labelled", vh.includes('aria-label="All slices"'));
 // A module with no catalog entry (this fixture) is unverified, so it renders as Beta by default.
-ok("an unverified module's footer says Beta and not for diagnosis", vh.includes("Beta · Unverified, may contain mistakes. Not for diagnosis."));
+ok("an unverified module's footer says unverified and not for diagnosis", vh.includes("Unverified, may contain mistakes. Not for diagnosis."));
 {
   const keep = A._state.catalog, id = A._state.moduleId;
   A._state.catalog = { modules: [{ id, verified: true }] };
