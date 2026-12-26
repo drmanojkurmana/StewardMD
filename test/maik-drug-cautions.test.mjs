@@ -271,3 +271,16 @@ test("a firm stop is never removed by the filter for flagged drugs", () => {
 test("the second-line rule for a long seizure also answers for a child", async () => {
   for (const q of ["4-year-old, seizing 25 minutes, already received two doses of IV lorazepam, what next?", "4yo seizing, 2 doses of midazolam given, what next?", "40M seizing, 2 doses of lorazepam given, what next?"]) assert.match((await L.factAnswer({ question: q, asked: q, history: [] })) || "", /^\*\*Do not wait or give a third benzodiazepine/, q);
 });
+
+test("a brand is read as its generic, by every check", async () => {
+  assert.equal(L.generic("45F on Folitrax 15 mg daily, ok?"), "45F on Folitrax (methotrexate) 15 mg daily, ok?"); assert.equal(L.generic(L.generic("on Warf 5")), "on Warf (warfarin) 5"); assert.equal(L.generic("Zerodol-SP and Meftal-Spas"), "Zerodol-SP (aceclofenac, paracetamol, serratiopeptidase) and Meftal-Spas (mefenamic acid, dicyclomine)");
+  for (const q of ["pain in the abdomen", "constant fever, concordant history", "warfarin 5 mg", "wharf injury", ""]) assert.equal(L.generic(q), q);
+  for (const [q, re] of [["62M on Warf 5, giving Brufen 400, ok?", /Warfarin \+ Ibuprofen|Ibuprofen \+ Warfarin/i], ["40F asthma, Ciplar 40 for anxiety, ok?", /Propranolol in asthma/], ["64F on Acitrom, starting Flagyl, ok?", /Warfarin \+ Metronidazole|Metronidazole \+ Warfarin/i], ["66M on Clopitab, starting Omez, ok?", /Clopidogrel \+ Omeprazole|Omeprazole \+ Clopidogrel/i], ["32F pregnant 32 weeks, Combiflam for back pain, ok?", /Ibuprofen in pregnancy/]]) assert.match(await safe(L.generic(q)), re, q);
+});
+
+test("Acitrom is one drug, not two", async () => { assert.doesNotMatch(await safe(L.generic("64F on Acitrom, starting Flagyl, ok?")), /Acenocoumarol \+ Warfarin|Warfarin \+ Acenocoumarol/i); });
+test("weekly drugs, dengue and myasthenia: a clear stop, brand or generic", async () => {
+  const f = async (q) => (await L.factAnswer({ question: L.generic(q), asked: L.generic(q), history: [] })) || "";
+  for (const [q, re] of [["45F on Folitrax 15 mg daily, ok?", /^\*\*No\. Low-dose methotrexate is taken once a WEEK/], ["55M dengue platelets 40k, Combiflam for fever, ok?", /^\*\*No NSAID in dengue/], ["30M myasthenia, Azee 500 for sore throat, ok?", /^\*\*Not without specialist advice/]]) assert.match(await f(q), re, q);
+  for (const q of ["45F on Folitrax 15 mg weekly, folic acid 5 mg daily, ok?", "ALL, high-dose methotrexate day 1, ok?", "55M dengue, Dolo 650 for fever, ok?", "30M sore throat, Azee 500, ok?"]) assert.doesNotMatch(await f(q), /once a WEEK|No NSAID in dengue|myasthenic crisis/, q);
+});
