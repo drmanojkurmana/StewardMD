@@ -179,7 +179,7 @@
         '@media(min-width:520px){#smdAiAsk{align-items:center}#smdAiAsk section{border-radius:16px}}' +
         '#smdAiAsk h2{margin:0 0 8px;font:600 20px/1.3 var(--sans,system-ui);outline:none}#smdAiAsk p{margin:0 0 12px}#smdAiAsk b{font-weight:600}' +
         '#smdAiAsk a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal,#0e6e63)}#smdAiAsk div{display:flex;gap:12px;margin-top:8px}' +
-        '#smdAiAsk button{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--teal,#0e6e63);font:600 16px var(--sans,system-ui);cursor:pointer;background:transparent;color:var(--teal,#0e6e63)}#smdAiAsk button[data-ok="1"]{background:var(--teal,#0e6e63);color:#fff}</style>' +
+        '#smdAiAsk button{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--teal,#0e6e63);font:600 16px var(--sans,system-ui);cursor:pointer;background:transparent;color:var(--teal,#0e6e63)}#smdAiAsk button[data-ok="1"]{background:#0e6e63;border-color:#0e6e63;color:#fff}</style>' +
         '<section role="dialog" aria-modal="true" aria-labelledby="smdAiAskT"><h2 id="smdAiAskT" tabindex="-1">Allow cloud AI?</h2>' +
         '<p>This feature sends what you enter to outside AI companies so they can prepare the answer.</p>' +
         '<p><b>What is sent:</b> your questions and case details, photos and documents you choose, and voice recordings that this device cannot turn into text.</p>' +
