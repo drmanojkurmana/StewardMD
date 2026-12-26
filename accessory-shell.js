@@ -6,6 +6,7 @@
   "use strict";
   var D = G.document, V = "acc1", tools = {}, order = [], root = null, cur = null, ctx = null, stack = [], loaded = {};
   /* Tool id -> flag, title, line under it and the files it needs, so the list can show before any tool file is loaded. */
+  var EYE = ["screen-scale.js", "eye-exam-core.js", "eye-exam.js"];
   var LIST = [
     ["rr", "smd_watch_shift", ["Respiratory rate", "श्वसन दर"], ["Tap once for each breath", "हर सांस पर एक टैप"], ["shift-core.js", "shift-tools.js"]],
     ["nhr", "smd_watch_shift", ["Newborn heart rate", "नवजात की हृदय गति"], ["Tap along to the stethoscope", "स्टेथोस्कोप के साथ टैप करें"], ["shift-core.js", "shift-tools.js"]],
@@ -15,7 +16,12 @@
     ["hands", "smd_watch_shift", ["Hand hygiene coach", "हाथ की सफाई"], ["WHO steps with a timer", "WHO के चरण, टाइमर के साथ"], ["shift-core.js", "shift-tools.js"]],
     ["notes", "smd_watch_shift", ["Watch notes", "Watch नोट"], ["Notes you spoke on the Watch, waiting for review", "Watch पर बोले नोट, जांच के लिए"], ["shift-core.js", "shift-tools.js"]],
     ["duty", "smd_duty_wrapped", ["Duty Wrapped", "ड्यूटी सार"], ["Your own steps and floors for one duty", "एक ड्यूटी के आपके कदम और मंज़िलें"], ["shift-core.js", "shift-tools.js"]],
-    ["footvib", "smd_vibration_foot", ["Foot vibration (research)", "पैर में कंपन (शोध)"], ["Phone buzz, 128 Hz fork and 10 g monofilament", "फ़ोन का कंपन, 128 Hz फ़ोर्क और 10 g मोनोफ़िलामेंट"], ["foot-vibration.js"]]
+    ["footvib", "smd_vibration_foot", ["Foot vibration (research)", "पैर में कंपन (शोध)"], ["Phone buzz, 128 Hz fork and 10 g monofilament", "फ़ोन का कंपन, 128 Hz फ़ोर्क और 10 g मोनोफ़िलामेंट"], ["foot-vibration.js"]],
+    ["acuity", "smd_eye_exam", ["Distance acuity", "दूर की दृष्टि"], ["6/6 letters at their true size", "सही आकार के 6/6 अक्षर"], EYE],
+    ["nearva", "smd_eye_exam", ["Near vision", "पास की दृष्टि"], ["At 33 or 40 cm", "33 या 40 cm पर"], EYE],
+    ["colourdots", "smd_eye_exam", ["Colour dots", "रंग बिंदु"], ["Screening aid, not validated", "स्क्रीनिंग सहायक, प्रमाणित नहीं"], EYE],
+    ["contrast", "smd_eye_exam", ["Letter contrast", "अक्षर कॉन्ट्रास्ट"], ["Falling grey at 1 m", "1 m पर घटता ग्रे"], EYE],
+    ["pupil", "smd_pupil", ["Pupil light response (research)", "पुतली की प्रतिक्रिया (शोध)"], ["Size as a part of the iris", "iris के हिस्से के रूप में आकार"], EYE]
   ];
   function flag(k) { return !!(G.SMD_ACC_FLAGS && G.SMD_ACC_FLAGS.on(k)); }
   function meta(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i][0] === id) return LIST[i]; return null; }
