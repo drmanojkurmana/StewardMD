@@ -495,6 +495,7 @@
     installed: function () { return _installed; },
     info: function () { return { installed: _installed, version: _version, rowCount: _rows }; },
     open: open, fetchVersion: fetchVersion, isPro: isPro,
+    query: query,   // read-only
     search: { brands: searchBrands, compositions: searchCompositions, composition: composition, drug: drug }
   };
 

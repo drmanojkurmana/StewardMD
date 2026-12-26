@@ -411,3 +411,8 @@ floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhaust
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
 
 - **No general word hint for the small medical English model (2026-12-25):** `noHint` in `WHISPER_MODELS`. It learned those words, and sending them cost about 10% of the time of every block. Exam without the hint: Android words 6.8% (6.7%), medicines clearly wrong 17.5% (17.7%); iPhone 6.3% (6.6%) and 16.5% (16.3%). Stand-in models still get the hint, and so does any screen that passes its own.
+- **Brand names for misheard medicines (2026-12-24):** `scribe-drugsuggest.js`, shown as "Check these drug names" after Stop. A word is
+  looked at only when it is not ordinary English (`data/scribe/ordinary-words.json`, words from the app's own text), not a known
+  medicine, and the text around it is prescribing. Names come from the drug database already downloaded to the phone
+  (`SMD_OFFLINEDB.query`); without that download nothing is shown. Suggest only: a pick changes the text sent for drafting, never the
+  recording. Off with `smd_scribe_clinical` = "off". Tests: `test/scribe-drugsuggest.test.mjs`, `test/opd-emr-scribe-clinical.test.mjs`.
