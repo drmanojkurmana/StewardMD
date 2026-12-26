@@ -25,9 +25,10 @@ jobs:
           node-version: '24'
       - name: Every accessory screen in the real app
         run: |
-          fail=0
-          for f in test/run-accessory-*.mjs; do echo "== $f"; node "$f" || fail=1; done
-          exit $fail
+          mkdir -p /tmp/out
+          ls test/run-accessory-*.mjs | xargs -P 3 -I{} sh -c 'node "{}" > /tmp/out/$(basename "{}").log 2>&1 || echo "{}" >> /tmp/out/failed'
+          for f in /tmp/out/*.log; do echo "== $f"; cat "$f"; done
+          if [ -s /tmp/out/failed ]; then echo "Failed:"; cat /tmp/out/failed; exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
