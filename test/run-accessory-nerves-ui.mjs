@@ -3,9 +3,10 @@ import { start } from "./otos-harness.mjs";
 process.env.CHROME_FLAGS = (process.env.CHROME_FLAGS || "") + " --use-fake-device-for-media-stream --use-fake-ui-for-media-stream";
 const T = await start("accnrv", [9487, 9488], { id: "smdNeuron", G: "NEURON", key: "smd_neuron_prefs", files: /\/neuron|specialty-/ });
 const { ev, until, ok, tap, text, shot, sleep, size, theme } = T, R = "#smdNeuron";
-const kit = async (lang = "en") => { await ev(`var st=NEURON._st; if(NEURON.isOpen()) NEURON.close(); localStorage.setItem("smd_neuron_prefs", JSON.stringify({v:1,lang:"${lang}",level:"resident",tab:"bedside"})); if(st&&st.prefs){st.prefs.lang="${lang}";st.prefs.tab="bedside";} NEURON.open(); return 1;`); await until(`return !!document.querySelector("${R} [data-act=nekit]");`, 40000); await tap("[data-act=nekit]"); await until(`return !!document.querySelector("${R} .ne-n");`, 15000); };
+const kit = async (lang = "en") => { await ev(`var st=NEURON._st; if(NEURON.isOpen()) NEURON.close(); localStorage.setItem("smd_neuron_prefs", JSON.stringify({v:1,lang:"${lang}",level:"resident",tab:"bedside"})); if(st&&st.prefs){st.prefs.lang="${lang}";st.prefs.tab="bedside";} NEURON.open(); return 1;`); await until(`return !!document.querySelector("${R} [data-act=nekit]");`, 40000); await tap("[data-act=nekit]"); await until(`return !!document.querySelector("${R} .ne-sec");`, 15000); };
 await size(390, 844); await T.app("?neuron=1&lazyboot=1"); await kit();
-ok(await ev(`return document.querySelectorAll("${R} .ne-n").length;`) === 9, "nerves I to XII in nine rows"); await shot("nerve-kit");
+ok(await ev(`return !!NEURON._exam;`) === true, "the kit is loaded");
+ok(await ev(`return document.querySelectorAll("${R} .ne-sec").length;`) === 9, "nerves I to XII in nine rows"); await shot("nerve-kit");
 await ev(`var N=NEURON._exam.state().ex; return 1;`);
 // every part of every nerve but I, VIII, IX and X, XII
 for (const id of ["II", "III-IV-VI", "V", "VII", "XI"]) { await ev(`var b=document.querySelector('${R} [data-act=neopen][data-v="${id}"]'); if(b.getAttribute("aria-expanded")!=="true") b.click(); return 1;`); await ev(`var n=0,b; while((b=[].filter.call(document.querySelectorAll('${R} .ne-ch'),function(g){return !g.querySelector('[aria-pressed="true"]');})[0]) && n++<40) b.querySelector('[data-v="n"]').click(); return n;`); }

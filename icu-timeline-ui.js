@@ -7,7 +7,7 @@
   var COL = ["#2f9e6e", "#b9b02f", "#e39a2d", "#dd6231", "#b3262e"], NONE = "#8b939d";
   var WHY = { none: ["No value charted within the limit", "सीमा के अंदर कोई मान दर्ज नहीं"], fio2: ["FiO2 not charted, so no score", "FiO2 दर्ज नहीं, इसलिए स्कोर नहीं"], support: ["Breathing support not known then, so no score", "उस समय श्वसन सहायता पता नहीं, इसलिए स्कोर नहीं"], unit: ["Drug dose not in mcg/kg/min, so no score", "दवा की मात्रा mcg/kg/min में नहीं, इसलिए स्कोर नहीं"], start: ["Drug history had not started yet", "दवा का रिकॉर्ड तब शुरू नहीं हुआ था"] };
   function raw() { try { var s = G.ICU && G.ICU.state && G.ICU.state(); return s && s.patient && (s.patient.name || s.patient.diagnosis || s.patient.bed || (s.vitals || []).length) ? JSON.parse(JSON.stringify(s)) : null; } catch (e) { return null; } }
-  function run(id, v) { return G.MEDCALC.run(id, v); }
+  function run(id, v) { var r = G.MEDCALC.run(id, v); return r && r.raw; } // MEDCALC wraps the calculator's own answer
   function when(ts, day) { var d = new Date(ts); return (day === false ? "" : d.toLocaleDateString(A.lang() === "hi" ? "hi-IN" : "en-GB", { day: "numeric", month: "short" }) + " ") + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
   function ago(a, b) { var m = Math.round((b - a) / 60000); return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + m % 60 + " min" : ""); }
   function body(o) {

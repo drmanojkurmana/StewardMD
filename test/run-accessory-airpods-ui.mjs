@@ -8,7 +8,7 @@ await size(390, 844); await T.app();
 await ev(`localStorage.setItem("smd_otos_live","0"); return 1;`); ok(await T.labs(), "Otós Labs opens"); ok(await ev(`return !document.querySelector('.ol-lab[data-t="vertigo-live"]');`), "the live coach is hidden while its flag is off");
 await ev(`localStorage.setItem("smd_otos_live","1"); localStorage.setItem("smd_head_motion","1"); return 1;`); await T.app(); await ev(FAKE + `return 1;`);
 ok(await T.labs(), "Labs opens with the flag on"); ok(await tap('.ol-lab[data-t="vertigo-live"]') === true, "the live coach is listed");
-ok(await until(`return /spondylosis/.test(document.getElementById("smdOtos").innerText) && !!document.querySelector('[data-act="ovlok"]');`), "cautions come first");
+ok(await until(`return /neck extension/.test(document.getElementById("smdOtos").innerText) && !!document.querySelector('[data-act="ovlok"]');`), "cautions come first");
 ok(/does not see the patient's ear/.test(await T.text()), "it says it is a model"); await shot("air-care");
 await tap('[data-act="ovlok"]'); await until(`return __air.on===1;`, 3000);
 await ev(`__send([0,0,-1],[0,0,0]); return 1;`); await tap('[data-act="ovlset"]'); await ev(`__send([0,0.1,-0.995],[0,0,0]); return 1;`); await tap('[data-act="ovlset"]');
