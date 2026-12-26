@@ -107,6 +107,10 @@ Whisper only; consultation audio never leaves the phone.
   search finds them. `scribe-drugfix.js` replaces an exact hit without any other check, so "PCV 38%" became a vaccine and "beta
   blocker" became Metoprolol. Such words are now in its STOP list. Adding one to `drugs.js`? Add it there too.
   Test: `test/scribe-drugfix-not-drugs.test.mjs`.
+- **Android retries (2026-12-23):** whisper.cpp decodes a block again (up to 5 times) when the text looks repetitive, and normal
+  Telugu often looks so to it: 51-86 s for a 8-12 s block on a Pixel 9. `whisper_jni.cpp` sets `entropy_thold` 1.8 and one retry
+  (`temperature_inc` 0.6). Do not remove the last retry: on noise the model then writes long made-up text. Needs a native build.
+  Test: `test/whisper-android-retry.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
@@ -415,3 +419,7 @@ floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhaust
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
 
 - **No general word hint for the small medical English model (2026-12-25):** `noHint` in `WHISPER_MODELS`. It learned those words, and sending them cost about 10% of the time of every block. Exam without the hint: Android words 6.8% (6.7%), medicines clearly wrong 17.5% (17.7%); iPhone 6.3% (6.6%) and 16.5% (16.3%). Stand-in models still get the hint, and so does any screen that passes its own.
+- **English medical words in English letters (owner 2026-12-24):** `voice-med-english.js` turns "బ్లడ్" into "blood" and "ஹார்ட்டுக்கு"
+  into "heartக்கு" in finished on-device Telugu and Tamil speech (`dropGarbled` in `voice.js`). A list of medical words written by
+  hand, so everyday words stay. Training a model to do this made it less accurate; converting afterwards costs nothing. Off switch:
+  `smd_voice_med_english` = "0". Test: `test/voice-med-english.test.mjs`.
