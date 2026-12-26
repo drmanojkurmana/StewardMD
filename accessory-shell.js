@@ -21,7 +21,13 @@
     ["nearva", "smd_eye_exam", ["Near vision", "पास की दृष्टि"], ["At 33 or 40 cm", "33 या 40 cm पर"], EYE],
     ["colourdots", "smd_eye_exam", ["Colour dots", "रंग बिंदु"], ["Screening aid, not validated", "स्क्रीनिंग सहायक, प्रमाणित नहीं"], EYE],
     ["contrast", "smd_eye_exam", ["Letter contrast", "अक्षर कॉन्ट्रास्ट"], ["Falling grey at 1 m", "1 m पर घटता ग्रे"], EYE],
-    ["pupil", "smd_pupil", ["Pupil light response (research)", "पुतली की प्रतिक्रिया (शोध)"], ["Size as a part of the iris", "iris के हिस्से के रूप में आकार"], EYE]
+    ["pupil", "smd_pupil", ["Pupil light response (research)", "पुतली की प्रतिक्रिया (शोध)"], ["Size as a part of the iris", "iris के हिस्से के रूप में आकार"], EYE],
+    ["burn", "smd_burn_paint", ["Burn chart", "बर्न चार्ट"], ["Paint the body, get the percent", "शरीर पर रंगें, प्रतिशत पाएं"], ["burn-core.js", "burn-paint.js"]],
+    ["calipers", "smd_ecg_calipers", ["ECG calipers", "ECG कैलिपर"], ["Measure a photo in ms and mV", "फ़ोटो को ms और mV में मापें"], ["ecg-calipers.js"]],
+    ["timemachine", "smd_time_machine", ["72-hour ICU timeline", "72 घंटे की ICU टाइमलाइन"], ["The patient open in ICU, hour by hour", "ICU में खुला मरीज, घंटे दर घंटे"], ["icu-timeline.js", "icu-timeline-ui.js"]],
+    ["wound", "smd_wound_lidar", ["Wound area (research)", "घाव का क्षेत्रफल (शोध)"], ["iPhone Pro depth sensor", "iPhone Pro का गहराई सेंसर"], ["wound-lidar.js"]],
+    ["alarm", "smd_alarm_listen", ["Alarm sounds (research)", "अलार्म की आवाज़ (शोध)"], ["Record and name equipment alarms", "उपकरण के अलार्म रिकॉर्ड करें और पहचानें"], ["alarm-listen.js"]],
+    ["glasses", "smd_glasses", ["Glasses photo (research)", "चश्मे की फ़ोटो (शोध)"], ["Monitor photo, checked, then spoken", "मॉनिटर की फ़ोटो, जांच, फिर आवाज़"], ["glasses-monitor.js"]]
   ];
   function flag(k) { return !!(G.SMD_ACC_FLAGS && G.SMD_ACC_FLAGS.on(k)); }
   function meta(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i][0] === id) return LIST[i]; return null; }
@@ -41,7 +47,7 @@
   function load(id) {
     if (tools[id]) return Promise.resolve(tools[id]);
     var m = meta(id); if (!m) return Promise.reject(new Error("unknown " + id));
-    return Promise.all(m[4].map(function (f) { return /codeblue-ecg/.test(f) && G.CodeBlueECG ? null : js(f); })).then(function () { if (!tools[id]) throw new Error("no tool " + id); return tools[id]; });
+    return Promise.all(m[4].map(function (f) { return (/codeblue-ecg/.test(f) && G.CodeBlueECG) || (f === "icu-timeline.js" && G.ICU_TIMELINE) ? null : js(f); })).then(function () { if (!tools[id]) throw new Error("no tool " + id); return tools[id]; });
   }
   function frame() {
     css();

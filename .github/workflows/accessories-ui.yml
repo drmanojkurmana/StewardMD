@@ -4,7 +4,7 @@ on:
     branches: ['check/accessories'] # one run for the whole stack before its pull requests
   pull_request:
     branches: [main]
-    paths: ['accessory-*', 'shift-*', 'head-*', 'otos-live.js', 'ink-*', 'screen-scale.js', 'psyche-draw.js', 'neuron-exam*', 'neuron/exam.json', 'foot-vibration.js', 'eye-exam*', 'test/run-accessory-*', '.github/workflows/accessories-ui.yml']
+    paths: ['accessory-*', 'shift-*', 'head-*', 'otos-live.js', 'ink-*', 'screen-scale.js', 'psyche-draw.js', 'neuron-exam*', 'neuron/exam.json', 'foot-vibration.js', 'eye-exam*', 'burn-*', 'ecg-calipers.js', 'icu-timeline*', 'wound-lidar.js', 'alarm-listen.js', 'glasses-monitor.js', 'test/run-accessory-*', '.github/workflows/accessories-ui.yml']
 permissions:
   contents: read
 concurrency:

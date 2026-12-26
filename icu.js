@@ -58,6 +58,7 @@
     imaging: [],                // [{ id, ts, modality, category, studyName, bodyRegion, indication, findingsRaw, impressionRaw, reportRaw, keyPos[], keyNeg[], critical[], parsed, comment, source, reportId, reportDateTime, radiologist, reviewed, inSummary, hidden, importedAt }] — Ward Sync radiology + manual imaging notes (sibling of labs/vitals; NOT scored by any engine)
     findings: [],               // [{ canonicalFindingId(engine id | note:*), displayLabel, polarity:present|absent|possible, temporality:current|historical|resolved, source, clinicianConfirmed, inReasoning, at }] — structured clinician-picked findings (documentation; NOT fed to scoring)
     goals: [],                  // [string]
+    history: { since: null, abg: [], vent: [], inf: [], cut: {} },   // append-only changes of abg, ventilator and infusions (icu-timeline.js); saved and synced with the patient
     rounds: {},                 // checklist state (Phase 3)
     alerts: [],                 // DERIVED — written by recompute()
     scores: [],                 // DERIVED — auto-computed clinical scores (icu-autoscores.js), written by recompute()
@@ -132,6 +133,7 @@
     _scheduled = false; _busy = true;
     try {
       recompute(_raw);                       // writes _raw.alerts on the RAW object (no re-trigger)
+      try { if (window.ICU_TIMELINE) window.ICU_TIMELINE.track(_raw, nowTs()); } catch (e) {}   // keeps what is about to be overwritten
       _raw.meta.updated = nowTs();
       try { localStorage.setItem(bufKey(), JSON.stringify(_raw)); } catch (e) { if (!_persistWarned) { _persistWarned = true; try { (window.toast || function () {})("Couldn't save ICU data on this device (storage full / private mode): kept for this session only."); } catch (x) {} } }
       for (var i = 0; i < _subs.length; i++) { try { _subs[i](_raw); } catch (e) {} }
@@ -2669,6 +2671,7 @@
     if (!flags.length) return "";
     return '<div class="icu-tr-flags"><div class="icu-tr-flags-h">' + ico("warn", "⚠️") + ' Significant changes <span>· trend flags: review clinically</span></div>' + flags.map(function (f) { return '<span class="icu-tr-flag">' + esc(f) + '</span>'; }).join("") + '</div>';
   }
+  function timelineOn() { return !!(window.SMD_ACC && window.ICU_TIMELINE && window.SMD_ACC_FLAGS && window.SMD_ACC_FLAGS.on("smd_time_machine")); }
   function hasTrendPatient() { var p = _raw.patient; return !!(p && (p.name || p.diagnosis)) || (_raw.labs.trends || []).length > 0 || (_raw.vitals || []).length > 0; }
   function trendsEmpty() {
     return '<div class="icu-empty-state"><div class="icu-empty-ic">' + ico("trend", "📈") + '</div>' +
@@ -3704,7 +3707,7 @@
       var ovv = hasData() ? icuOvVariant() : "";
       if (!ovv) return sStatus + sProblems + sInstr + sTx + sAlerts + sScores + sLW + sTrends + sGoals;
       // Trends and Lab Watch are destinations, not tasks: plain rows, so "Add / update data" stays the one filled button.
-      var navRows = ovActionRows([{ act: "tab:trends", t: "Vitals and labs trends" }].concat(labWatchOn() ? [{ act: "labwatch", t: "Lab Watch", v: lwOn ? "On" : "Off" }] : []));
+      var navRows = ovActionRows([{ act: "tab:trends", t: "Vitals and labs trends" }].concat(timelineOn() ? [{ act: "timemachine", t: "72-hour timeline" }] : [], labWatchOn() ? [{ act: "labwatch", t: "Lab Watch", v: lwOn ? "On" : "Off" }] : []));
       if (ovv === "c") return sStatus + sProblems + sInstr + sTx + navRows + sGoals;   // scores sit in the left pane
       return sStatus + sProblems + sInstr + sTx + sScores + navRows + sGoals;
 
@@ -9385,6 +9388,7 @@
       case "followcare": openFollowCareEnroll(); break;   // enroll this patient into FollowCare (pre-filled)
       // Lab Watch
       case "labwatch": _lwDraft = null; openLabWatch(); break;
+      case "timemachine": window.SMD_ACC.open("timemachine"); break;
       case "lwtog": { var _lk = arg; _lwDraft.analytes = _lwDraft.analytes || []; var _li = _lwDraft.analytes.indexOf(_lk); if (_li >= 0) _lwDraft.analytes.splice(_li, 1); else _lwDraft.analytes.push(_lk); openLabWatch(); break; }
       case "lwgrp": { var _grp = null; for (var _gi = 0; _gi < TREND_GROUPS.length; _gi++) if (TREND_GROUPS[_gi].id === arg) _grp = TREND_GROUPS[_gi]; if (_grp) { _lwDraft.analytes = _lwDraft.analytes || []; var _ks = _grp.keys.filter(function (k) { return TREND_INTERP[k]; }); var _all = _ks.every(function (k) { return _lwDraft.analytes.indexOf(k) >= 0; }); if (_all) _lwDraft.analytes = _lwDraft.analytes.filter(function (k) { return _ks.indexOf(k) < 0; }); else _ks.forEach(function (k) { if (_lwDraft.analytes.indexOf(k) < 0) _lwDraft.analytes.push(k); }); openLabWatch(); } break; }
       case "lwmode": _lwDraft.mode = arg; openLabWatch(); break;
