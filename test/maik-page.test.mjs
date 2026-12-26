@@ -133,3 +133,11 @@ test("an adult page shown for a child says so first", () => {
   assert.match(G.answer(d, [], "2-year-old, first steps?", true), /^[^\n]*\n\*\*This page is written for adults/); assert.doesNotMatch(G.answer(d, [], "40M, first steps?", false), /written for adults/);
   assert.doesNotMatch(G.answer({ ...d, population: "Adults and children" }, [], "2-year-old, first steps?", true), /written for adults/);
 });
+test("the page rules for children: no newborn page for a schoolchild, no febrile seizure page without a fever", () => {
+  const src = readFileSync(new URL("../maik-local.js", import.meta.url), "utf8"), re = (name) => new Function("return " + new RegExp("\\b" + name + " = (/.*?/i)\\.test\\(q\\)").exec(src)[1])();
+  const years = re("years"), hot = re("hot"), tiny = re("tiny");
+  for (const q of ["5-year-old with blood sugar 38", "6yo fits", "4 saal ka"]) assert.ok(years.test(q) && !tiny.test(q), q);
+  for (const q of ["3-day-old baby", "preterm 1.2 kg", "2 weeks old"]) assert.ok(tiny.test(q), q);
+  for (const q of ["2yo fever and fits", "fits, temp 102", "bukhar ke saath jhatke", "103F, seizing"]) assert.ok(hot.test(q), q);
+  for (const q of ["6-year-old, fits for 10 minutes, what drug and dose?", "8yo epilepsy, seizing"]) assert.ok(!hot.test(q), q);
+});

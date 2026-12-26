@@ -4614,11 +4614,13 @@
       // 247 of 458 pages are for adults only. Hiding them all from a child opened another illness (paracetamol overdose: the aspirin page), so an adult page stays
       // when the illness has no page for children, and the answer says that it is written for adults (2026-12-26).
       var tiny = /\b(?:neonat\w*|newborn|preterm)\b|\b\d{1,3} ?-?(?:hrs?|hours?|days?|weeks?|wks?)[- ]?old\b/i.test(q);
+      // A 5-year-old with a sugar of 38 got the newborn page, and a fit with no fever the febrile seizure page (2026-12-26).
+      var years = /\b\d{1,2} ?-?(?:yo?|y\/o|yrs?|years?|saal|sal)\b/i.test(q) && !tiny, hot = /\bfever\w*|\bfebrile|\bbukhar|\btemp\w*|\b(?:3[89]|4[01])(?:\.\d)? ?(?:°|c\b)|\b10[0-6](?:\.\d)? ?(?:°|f\b)/i.test(q);
       var kidPage = function (id) {
         if (CHILD_PAGE[id]) return true; var n = G.short(info[id].title).toLowerCase().replace(/^(?:acute|adult|severe) /, "");
-        return Object.keys(info).some(function (o) { return o !== id && !/^(?:Adults|Pregnancy)$/.test(info[o].population || "") && G.short(info[o].title).toLowerCase().indexOf(n) >= 0; });
+        return Object.keys(info).some(function (o) { return o !== id && !/^(?:Adults|Pregnancy|Neonates)$/.test(info[o].population || "") && G.short(info[o].title).toLowerCase().indexOf(n) >= 0; });
       };
-      var fits = function (id) { if (shocked && /hypertensi(?:on|ve)/.test(id) && !/pulmonary|portal|intracranial/.test(id)) return false; var pop = info[id] && info[id].population || ""; return teen ? pop !== "Neonates" && pop !== "Pregnancy" : kid ? pop !== "Pregnancy" && (pop !== "Adults" || !tiny && !kidPage(id)) : !(adult && /^(?:Children|Neonates)$/.test(pop)); };
+      var fits = function (id) { if (shocked && /hypertensi(?:on|ve)/.test(id) && !/pulmonary|portal|intracranial/.test(id)) return false; if (!hot && /^febrile-seizure/.test(id) || years && (info[id] || {}).population === "Neonates") return false; var pop = info[id] && info[id].population || ""; return teen ? pop !== "Neonates" && pop !== "Pregnancy" : kid ? pop !== "Pregnancy" && (pop !== "Adults" || !tiny && !kidPage(id)) : !(adult && /^(?:Children|Neonates)$/.test(pop)); };
       // Any other adult page must be clearly ahead: a neonate with a pneumothorax was sent to the adult one (189 children's questions, 2026-12-26).
       if (kid && !teen) Object.keys(sims).forEach(function (id) { if (info[id] && info[id].population === "Adults" && !/poison|overdose/.test(id)) sims[id] -= 0.15; });
       var all = mix(T.lineSims(x[3], x[0]), x[5] && T.lineSims(x[3], x[5])), L = T.pickPages(all, sims, fits, (chatProtocol(pkg, x[2]) || {}).id, G.CHOICES); if (!L.length) return null;
