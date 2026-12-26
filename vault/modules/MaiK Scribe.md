@@ -103,6 +103,10 @@ Whisper only; consultation audio never leaves the phone.
   words. Every tier; English words come out in English letters. Off switch: `smd_voice_hi_model` = "0". Mac, Android settings, 320 real
   clinic clips scored by sound: wrong words 75.2% to 22.6%, numbers found 49 to 297 of 369. It wrote English that was not said in 3 of 320.
   Test: `test/voice-hindi-route.test.mjs`.
+- **Drug-name fixer, words that are not one drug (2026-12-23):** `drugs.js` lists classes, diseases and tests beside the brands so
+  search finds them. `scribe-drugfix.js` replaces an exact hit without any other check, so "PCV 38%" became a vaccine and "beta
+  blocker" became Metoprolol. Such words are now in its STOP list. Adding one to `drugs.js`? Add it there too.
+  Test: `test/scribe-drugfix-not-drugs.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
