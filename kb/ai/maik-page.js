@@ -139,7 +139,7 @@
     return left >= 3 ? t : String(q);   // nothing but the old illness: it is the question
   }
   // Exact words, beside the meaning search. The right page came first for 681 of 759 questions with both, 614 with meaning alone (2026-12-26).
-  var COMMON = " the and for with what which when how should this that from has have was are not now his her she him who kya aur hai mein kaun kaunsa admit refer discharge test tests confirm dose first steps next watch avoid give days day hours hrs old year man woman boy girl male female patient rural night duty phc chc clinic hospital history incomplete known after before still than but can does into over under all any their there them then ";
+  var COMMON = " page the and for with what which when how should this that from has have was are not now his her she him who kya aur hai mein kaun kaunsa admit refer discharge test tests confirm dose first steps next watch avoid give days day hours hrs old year man woman boy girl male female patient rural night duty phc chc clinic hospital history incomplete known after before still than but can does into over under all any their there them then ";
   function terms(t) {
     return (String(t).toLowerCase().replace(/haem/g, "hem").replace(/oed/g, "ed").replace(/ae|oe/g, "e").match(/[a-z][a-z0-9]{2,}/g) || []).filter(function (x) { return COMMON.indexOf(" " + x + " ") < 0; })
       .map(function (x) { return x.replace(/(?:ing|ed|es|s|ness)$/, ""); }).filter(function (x) { return x.length > 2; });
