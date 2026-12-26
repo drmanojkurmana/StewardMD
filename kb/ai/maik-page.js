@@ -90,12 +90,12 @@
     // Treatment lines only when treatment was asked for: a referral question was given naltrexone-bupropion for a patient on carbamazepine.
     var treats = want.some(function (w) { return w === "drugs" || w === "first" || w === "next"; });
     if (!brief && size < ALSO) { var rest = every(/./).filter(function (i) { return !used[i.t] && !others2(i.t) && (i.k !== "treatment" || treats); }).sort(function (a, b) { return b.s - a.s; }).slice(0, 5).sort(function (a, b) { return a.n - b.n; }); add("Also on this page", rest, 5); }
-    if (kid && !brief && !/^(?:Children|Neonates)$/.test(String(d.population || ""))) {
+    if (kid && !brief && !/^(?:Adults|Children|Neonates)$/i.test(String(d.population || ""))) {
       var plain = out.join("\n").split("\n").some(function (l) { return /\b\d+(?:\.\d+)? ?(?:mg|g|mcg|units?)\b(?! ?\/ ?(?:kg|m2|dL|L|mL))/i.test(l) && !/\/ ?kg|child|paed|infant|neonat/i.test(l); });
       if (plain) out.unshift("**This is a child:** a dose below that is not per kg is an adult dose. Work out the child's dose by weight before you give it.");
     }
     if (brief) return "**If it is " + short(d.title) + ":** " + (d.summary || "") + (out.length ? "\n\n" + out.join("\n\n") : "");
-    return "**From the StewardMD page \"" + d.title + "\"**\n" + (others && others.length ? "**If it is not this illness, consider:** " + others.join(", ") + "\n" : "") + (d.summary ? "**In short:** " + d.summary + "\n" : "") + "\n" + out.join("\n\n") + "\n\nReference: StewardMD Knowledge Base.";
+    return "**From the StewardMD page \"" + d.title + "\"**\n" + (kid && /^adults$/i.test(d.population || "") ? "**This page is written for adults. Do not give its doses to a child: work out the child's dose by weight, or ask a paediatrician.**\n" : "") + (others && others.length ? "**If it is not this illness, consider:** " + others.join(", ") + "\n" : "") + (d.summary ? "**In short:** " + d.summary + "\n" : "") + "\n" + out.join("\n\n") + "\n\nReference: StewardMD Knowledge Base.";
   }
   /** The search alone is sure: a wide lead, or a smaller one that the keyword page shares (34 of 36 right on 100 questions). */
   function sure(L) { return L.length > 1 && (L[0].score - L[1].score >= 0.1 || L[0].sure && L[0].score - L[1].score >= 0.04); }

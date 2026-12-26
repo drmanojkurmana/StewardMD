@@ -46,7 +46,11 @@
   var GLIDE_ALLOW = [
     ".tok-root .ln-tabs", /* Tokos Learn / Test / Clinic (circled) */
     ".tok-seg",           /* Tokos internal segmented controls */
-    ".sbref-tabs"         /* Syndromes module tabs */
+    ".sbref-tabs",        /* Syndromes module tabs */
+    ".abg-tabs",          /* Antibiogram tabs (premium-transitions preview) */
+    ".cx-tabs",           /* CliniX tabs */
+    ".sgx-secnav",        /* SurgX section nav */
+    ".pn-tabs"            /* PrepNucleus tabs */
   ];
   /* Never touch Clinical Tools, the main menu/tab bar or sidebar, whatever else matches. */
   var GLIDE_DENY = ".rnav-htabs,.rnav-tabbar,.v3-tabbar,.hrf-tabbar,.vl-tabbar,[class*=bottomnav],[class*=bottom-nav],[class*=menubar],[class*=menu-bar],#sbDrawer,.sb-drawer,[data-no-glide]";

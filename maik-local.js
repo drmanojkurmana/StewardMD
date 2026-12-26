@@ -1901,7 +1901,11 @@
   var WT_CHANGE = /\b(?:gain\w*|los[st]\w*|down|dropp?\w*|put on|reduc\w*)\s*(?:of\s*)?(?:about\s*|around\s*|~\s*)?\d{1,3}(?:\.\d)? ?kgs?\b|\b\d{1,3}(?:\.\d)? ?kgs? ?(?:of )?(?:weight )?(?:loss|gain|lost|gained|down|up|less|more|in (?:the last )?\d+ ?(?:days?|weeks?|wks?|months?|mo|yrs?|years?))\b/gi;
   // "46M, cirrhosis Child A": the liver score as doctors type it. He could only see children's pages and got no adult dose (2026-12-25).
   var LIVER_SCORE = /\bchild\s*[-']?s?\s*(?:class\s*|grade\s*|score\s*)?[abc]\b(?!\s*\/)(?=\s*(?:[,;.?):+]|$|\d|class\b|cirrho\w*|liver\b|ascites\b|with\b|and\b|on\b|varic\w*|meld\b|hcc\b|[a-z]+ dose\b))/ig;
+  // "4-year-old" was not read as a child, only "4 year old": a 4-year-old with burns got the adult fluid formula (blind review, 2026-12-26).
+  function ageText(q) { return String(q || "").replace(/\b(\d{1,3})[-\u2010-\u2013](?=(?:yrs?|years?|yo|y\/o|months?|mo|weeks?|wks?|days?)\b)/gi, "$1 ").replace(/\b(\d{1,2}) ?-?(?:saal|sal|varsh)\b(?! (?:se|pehle|pahle))/gi, "$1 year old"); }
   function isChildQ(q) {
+    q = ageText(q);
+    if (/^\W*\d{1,2} (?:days?|weeks?|wks?)[- ]old\b(?! (?:wound|fracture|injur|scar|ulcer|burn|graft|stent|infarct|stroke|surg|incision|lesion|swelling|history))/i.test(q)) return true;
     if (/\b(?:cirrho\w*|liver|hepat\w*|hep [bc]|hcv|hbv|hcc|ascit\w*|varic\w*|meld|cld|dcld)\b/i.test(q)) q = String(q).replace(LIVER_SCORE, " ");
     if (CHILD_W.test(q)) return true;
     var y = /\b(\d{1,3}) ?(?:(?:yrs?|years?)[- ]?old|y\/?o|(?:yrs?|years?|y) ?\/? ?(?:boy|girl|male|female|m|f))\b/i.exec(q), kg = /\b(\d{1,3}(?:\.\d)?) ?kg\b/i.exec(q.replace(WT_CHANGE, " "));   // "3yr boy", "8y/m"
@@ -3983,7 +3987,7 @@
       from: [["acute-appendicitis", /^abscess:/i], ["acute-appendicitis", /^complicated appendicitis/i], ["acute-appendicitis", /^ct features/i]] }
   ];
   function factAnswer(pkg) {
-    var q = String(pkg && (pkg.asked || pkg.question) || ""), all = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" ") + " " + q;
+    var q = ageText(pkg && (pkg.asked || pkg.question)), all = ageText(((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" ")) + " " + q;
     // "POD-3 ... No fever, no vomiting. Make a SOAP note" was called an abscess: what is ruled out does not count, and a writing task is not a clinical question.
     var has = q.replace(/\b(?:no|not|nil|without|denies|never|afebrile)\b[^.,;?]*/gi, " ");
     var child = isChildQ(all), sick = (caseText(pkg) + " . " + q).replace(/\b(?:no|not|nil|without|denies|never)\b[^.,;?]*/gi, " ");
@@ -4607,7 +4611,16 @@
       var teen = /\b1[2-7] ?-?(?:yo?|y\/o|yrs?|years?|m|f)\b/i.test(q);   // "16yo girl with autoimmune hepatitis" could only see children's pages
       // "Accident, BP 80/50" was offered the hypertensive emergency page, which lowers the pressure (blind review, 2026-12-25).
       var bp = /\b(?:bp|sbp|systolic)\D{0,8}(\d{2,3})\b/i.exec(q), shocked = bp && +bp[1] < 100;
-      var fits = function (id) { if (shocked && /hypertensi(?:on|ve)/.test(id) && !/pulmonary|portal|intracranial/.test(id)) return false; var pop = info[id] && info[id].population || ""; return teen ? pop !== "Neonates" && pop !== "Pregnancy" : kid ? pop !== "Adults" && pop !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop)); };
+      // 247 of 458 pages are for adults only. Hiding them all from a child opened another illness (paracetamol overdose: the aspirin page), so an adult page stays
+      // when the illness has no page for children, and the answer says that it is written for adults (2026-12-26).
+      var tiny = /\b(?:neonat\w*|newborn|preterm)\b|\b\d{1,3} ?-?(?:hrs?|hours?|days?|weeks?|wks?)[- ]?old\b/i.test(q);
+      var kidPage = function (id) {
+        if (CHILD_PAGE[id]) return true; var n = G.short(info[id].title).toLowerCase().replace(/^(?:acute|adult|severe) /, "");
+        return Object.keys(info).some(function (o) { return o !== id && !/^(?:Adults|Pregnancy)$/.test(info[o].population || "") && G.short(info[o].title).toLowerCase().indexOf(n) >= 0; });
+      };
+      var fits = function (id) { if (shocked && /hypertensi(?:on|ve)/.test(id) && !/pulmonary|portal|intracranial/.test(id)) return false; var pop = info[id] && info[id].population || ""; return teen ? pop !== "Neonates" && pop !== "Pregnancy" : kid ? pop !== "Pregnancy" && (pop !== "Adults" || !tiny && !kidPage(id)) : !(adult && /^(?:Children|Neonates)$/.test(pop)); };
+      // Any other adult page must be clearly ahead: a neonate with a pneumothorax was sent to the adult one (189 children's questions, 2026-12-26).
+      if (kid && !teen) Object.keys(sims).forEach(function (id) { if (info[id] && info[id].population === "Adults" && !/poison|overdose/.test(id)) sims[id] -= 0.15; });
       var all = mix(T.lineSims(x[3], x[0]), x[5] && T.lineSims(x[3], x[5])), L = T.pickPages(all, sims, fits, (chatProtocol(pkg, x[2]) || {}).id, G.CHOICES); if (!L.length) return null;
       // An injury clue decides: the search read "accident, belly pain, BP 80/50" as aortic dissection.
       var hurt = /-trauma$|^trauma-/.test(bedsideClue(q, kid)) && fits(bedsideClue(q, kid)) ? bedsideClue(q, kid) : "", at = hurt ? all.filter(function (p) { return p.id === hurt; }) : []; if (at.length) L = [{ f: hurt, ids: at, score: 9, sure: true, s: [] }].concat(L.filter(function (f) { return !f.ids.some(function (p) { return p.id === hurt; }); })).slice(0, G.CHOICES);

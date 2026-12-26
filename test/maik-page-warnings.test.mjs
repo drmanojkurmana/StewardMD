@@ -21,7 +21,9 @@ const doc1 = (id) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + id +
 
 test("the page's warning about the drug asked is the answer", async () => {
   for (const [q, re] of [["ibuprofen in dengue fever ok?", /NSAIDs/], ["levofloxacin in myasthenia gravis", /fluoroquinolone/], 
-    ["6-year-old with acute pharyngitis and fever. Aspirin de sakte hain?", /Avoid aspirin in children/], ["Pregnant patient with chikungunya, NSAID de dun?", /no NSAIDs/]]) { const t = await ask(q); assert.match(t, /warns about this/, q); assert.match(t, re, q); }
+    ["Pregnant patient with chikungunya, NSAID de dun?", /no NSAIDs/]]) { const t = await ask(q); assert.match(t, /warns about this/, q); assert.match(t, re, q); }
+  // "6-year-old" is read as a child since 2026-12-26, so the direct rule answers.
+  assert.match(await ask("6-year-old with acute pharyngitis and fever. Aspirin de sakte hain?"), /^\*\*No aspirin for a child with a fever: it can cause Reye syndrome/);
   assert.match(warn("essential-tremor", "Can I give propranolol? he has asthma")[0], /Do not give propranolol in asthma/);
   assert.deepEqual(warn("essential-tremor", "Can I give propranolol for essential tremor?"), []);
   assert.match(await ask("ibuprofen de dun?", [{ q: "24m dengue day 4, body ache", a: "" }]), /NSAIDs/);

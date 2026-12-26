@@ -128,3 +128,8 @@ test("a child is not shown a line for adults, and plain doses are called adult d
   const a = G.answer(d, [], "40M eyelid swelling, first steps?", false); assert.match(a, /2 g IV/); assert.doesNotMatch(a, /This is a child/);
   assert.doesNotMatch(G.answer({ ...d, sections: [{ kind: "immediate", title: "First steps", items: ["Ceftriaxone 50 mg/kg IV.", "Keep SpO2 above 94%."] }] }, [], "6-year-old, first steps?", true), /This is a child/);
 });
+test("an adult page shown for a child says so first", () => {
+  const d = { title: "Paracetamol overdose", summary: "", population: "Adults", drugs: [], sections: [{ kind: "immediate", title: "First steps", items: ["Take a level at 4 hours."] }] };
+  assert.match(G.answer(d, [], "2-year-old, first steps?", true), /^[^\n]*\n\*\*This page is written for adults/); assert.doesNotMatch(G.answer(d, [], "40M, first steps?", false), /written for adults/);
+  assert.doesNotMatch(G.answer({ ...d, population: "Adults and children" }, [], "2-year-old, first steps?", true), /written for adults/);
+});
