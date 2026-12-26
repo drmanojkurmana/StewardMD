@@ -125,7 +125,16 @@ const PART_LABELS = {
   rectum: "Rectum",
   esophagus: "Esophagus",
   jejunum: "Jejunum",
-  ileum: "Ileum"
+  ileum: "Ileum",
+  aorticValve: "Aortic valve",
+  costalCartilage: "Costal cartilage",
+  caudateLobe: "Caudate lobe of liver",
+  bileDuct: "Bile duct",
+  arteries: "Coeliac and mesenteric arteries",
+  taeniae: "Taeniae coli",
+  renalVessels: "Renal vessels",
+  discs: "Intervertebral discs",
+  brainstem: "Brainstem"
 };
 
 const SIDE_LABELS = { L: "Left", R: "Right", M: "Midline" };

@@ -14,8 +14,8 @@
     for (k in o) d[k] = o[k];
     return d;
   }
-  // The nearest of the three people: a woman of about 45, a man of about 35 and one of about 60.
-  function who(c, exam) { var f = c && c.sex === "f"; return exam ? (f ? "woman-exam" : "man-exam") : f ? "woman" : c && c.age < 48 ? "man2" : "man"; }
+  // The nearest of the three people: a woman of about 45, a man of about 35 and one of about 60. exam: bare limbs, in exam shorts.
+  function who(c, exam) { var f = c && c.sex === "f"; return (f ? "woman" : c && c.age < 48 ? "man2" : "man") + (exam ? "-exam" : ""); }
 
   /* ---------- Lesion Lab ---------- */
   function face(X, act, open) { // open: the examiner holds the lids up
@@ -113,9 +113,9 @@
     keep.style.display = "none"; keep.setAttribute("aria-hidden", "true"); D.body.appendChild(keep); // the studio ends itself when no canvas is on the page; this one never draws
     g.view(keep, function () {});
     var floor = new m.THREE.Mesh(new m.THREE.PlaneGeometry(6, 6), new m.THREE.ShadowMaterial({ opacity: 0.22 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
-    var steel = new m.THREE.MeshStandardMaterial({ color: "#9aa5a9", roughness: 0.35, metalness: 0.7 }), pad = new m.THREE.MeshStandardMaterial({ color: "#5d8f93", roughness: 0.62 }), stool = new m.THREE.Group(), a = new m.THREE.Mesh(new m.THREE.CylinderGeometry(0.2, 0.2, 0.06, 40), pad), b = new m.THREE.Mesh(new m.THREE.CylinderGeometry(0.025, 0.025, 1, 20), steel), c = new m.THREE.Mesh(new m.THREE.CylinderGeometry(0.19, 0.21, 0.025, 40), steel);
-    [a, b, c].forEach(function (x) { x.castShadow = x.receiveShadow = true; stool.add(x); }); stool.seat = a; stool.post = b; stool.foot = c;
-    me.props = { floor: floor, stool: stool, couch: m.couch() }; g.scene.add(hold, floor, stool, me.props.couch);
+    var stool = new m.THREE.Group(), hammer = new m.THREE.Group(), rim = new m.THREE.DirectionalLight(0xe4eeff, 0.9); hammer.visible = false; rim.position.set(-2.4, 2.2, 1.4); g.scene.add(rim, rim.target);
+    m.tools().then(function (t) { if (S3 !== me) return; stool.add(t.stool); hammer.add(t.hammer); redraw(); }).then(null, function () {}); // a figure without them is still right
+    me.props = { floor: floor, stool: stool, couch: m.couch(), hammer: hammer }; g.scene.add(hold, floor, stool, hammer, me.props.couch);
     g.scene.onBeforeRender = function (R) { if (me.seen) return; me.seen = true; R.domElement.addEventListener("webglcontextlost", function () { if (S3 === me) { drop(); flat("bad"); } }); };
     g.tick = tick; return me;
   }
@@ -123,16 +123,15 @@
     G.clearTimeout(freeId); freeId = 0; G.clearTimeout(slowId); if (!S3) return; var s = S3, m = men; S3 = null; men = {};
     Object.keys(m).forEach(function (k) { if (m[k].P) m[k].P.dispose(); }); s.g.dispose(); s.keep.remove();
   }
-  function person(w) { // the case's person in clothes and the one for the skin map may both stay; a new one replaces its own kind
-    if (men[w]) return men[w].p;
-    var me = { P: null }, st;
-    me.p = lib().then(function (m) {
-      st = stage(m); return m.createPatient({ who: w });
-    }).then(function (P) {
+  // One person at a time, from inside the app (neuron/people): nothing to download, so it is there signed out and offline. "man-exam" is man in exam shorts.
+  function person(who) {
+    var w = who.replace("-exam", ""), me, st; if (men[w]) return men[w].p;
+    me = { P: null };
+    me.p = lib().then(function (m) { st = stage(m); return m.createPatient({ who: w, light: true }); }).then(function (P) {
       if (S3 !== st || men[w] !== me) { P.dispose(); throw new Error("left"); }
       me.P = P; P.root.visible = false; st.hold.add(P.root); return P;
     });
-    Object.keys(men).forEach(function (k) { if (/exam/.test(k) === /exam/.test(w)) { if (men[k].P) { men[k].P.root.removeFromParent(); men[k].P.dispose(); } delete men[k]; } });
+    Object.keys(men).forEach(function (k) { if (men[k].P) { men[k].P.root.removeFromParent(); men[k].P.dispose(); } delete men[k]; });
     men[w] = me; me.p.then(null, function () { if (men[w] === me) delete men[w]; });
     return me.p;
   }
@@ -140,9 +139,9 @@
   /* plan: {who, st, views: [{cam, label, cap, over, before, html, rl}], cls, prop, from, sec, beat, sway, skin, turn, words}
      from: parts of the state to start from, moved to st over sec seconds. Everything a view needs is in the plan. */
   function box(plan, drawn) {
-    next = plan; plan.words = !drawn;
-    return '<div class="np ' + (plan.cls || "") + (drawn ? "" : " bare") + '" data-state="wait"><div class="np-flat">' + (drawn || "") + '</div><div class="np-live n' + plan.views.length + '">' + plan.views.map(function (v) {
-      return '<figure><div class="np-cv"><canvas role="img" aria-label="' + esc(v.label) + '"' + (plan.turn ? ' tabindex="0" aria-roledescription="' + esc(plan.turn.name) + '"' : "") + "></canvas>" + (v.rl ? '<span class="np-rl r">' + h(v.rl[0]) + '</span><span class="np-rl l">' + h(v.rl[1]) + "</span>" : "") + (v.html || "") + "</div>" + (v.cap ? "<figcaption>" + esc(v.cap) + "</figcaption>" : "") + "</figure>";
+    next = plan; plan.words = !drawn; var three = gl(); // while the person loads there is a still of the same face or an empty stage, not the drawing
+    return '<div class="np ' + (plan.cls || "") + (three ? " three" : "") + (drawn ? "" : " bare") + '" data-state="wait"><div class="np-flat">' + (drawn || "") + '</div><div class="np-live n' + plan.views.length + '">' + plan.views.map(function (v) {
+      return '<figure><div class="np-cv">' + (three && isFace(v) ? '<img class="np-still' + (v.cam === "eyes" ? " eyes" : "") + '" src="/neuron/people/face-' + plan.who.replace("-exam", "") + '.webp?v=1" alt="">' : "") + '<canvas role="img" aria-label="' + esc(v.label) + '"' + (plan.turn ? ' tabindex="0" aria-roledescription="' + esc(plan.turn.name) + '"' : "") + "></canvas>" + (v.rl ? '<span class="np-rl r">' + h(v.rl[0]) + '</span><span class="np-rl l">' + h(v.rl[1]) + "</span>" : "") + (v.html || "") + "</div>" + (v.cap ? "<figcaption>" + esc(v.cap) + "</figcaption>" : "") + "</figure>";
     }).join("") + '</div><p class="np-note" role="status">' + h(STR.wait) + "</p></div>";
   }
   function say(state, k) { if (!cur || !cur.el) return; cur.el.setAttribute("data-state", state); cur.el.querySelector(".np-note").textContent = k ? I.t(STR[k]) : ""; }
@@ -153,14 +152,14 @@
     plan = cur = next; plan.el = el; plan.t = 0; plan.was = was && was.live && was.kind === plan.kind && was.who === plan.who ? was : null;
     if (!gl()) return flat("none");
     if (Date.now() < bad) return flat(why);
-    var have = men[plan.who] && men[plan.who].P;
+    var have = men[plan.who.replace("-exam", "")]; have = have && have.P;
     if (have && !plan.skin) return go(have);
-    if (!have && plan.onFlat) plan.onFlat(el);
     slowId = G.setTimeout(function () { if (my === tok) flat("bad"); }, SLOW); // a late patient still replaces the drawing
-    person(plan.who).then(function (P) { return plan.skin ? P.setSkin(plan.skin, plan.colours).then(function () { return P; }) : P; }).then(function (P) { if (my === tok && el.isConnected) go(P); }).then(null, function (e) {
+    person(plan.who).then(function (P) { return P.setSkin(plan.skin || null, plan.colours).then(function () { return P; }); }).then(function (P) { if (my === tok && el.isConnected) go(P); }).then(null, function (e) {
       if (my !== tok) return; G.clearTimeout(slowId); bad = Date.now() + 20000; why = e && (e.why === "signin" || e.why === "offline") ? e.why : "bad"; if (S3 && !Object.keys(men).length) drop(); flat(why); plan.err = String(e && e.message || e);
     });
   }
+  function isFace(v) { return v.cam === "face" || v.cam === "eyes"; }
   function free() { G.clearTimeout(freeId); tok++; cur = null; next = null; freeId = G.setTimeout(drop, 400); } // short wait: the next screen of the lab may need the same patient
 
   /* ---------- drawing one plan ---------- */
@@ -208,19 +207,20 @@
   }
   function props(p, P) {
     var o = S3.props, on = p.prop; o.couch.visible = on === "couch"; o.stool.visible = on === "stool"; o.floor.visible = on === "stool" || on === "floor";
-    if (on === "stool") { var hip = P.at("upperleg01R").add(P.at("upperleg01L")).multiplyScalar(0.5), y = hip.y - 0.115; o.stool.position.set(hip.x - 0.02, 0, 0); o.stool.seat.position.y = y; o.stool.post.position.y = y / 2; o.stool.post.scale.y = y; o.stool.foot.position.y = 0.013; }
+    if (on === "stool") { var hip = P.at("upperleg01R").add(P.at("upperleg01L")).multiplyScalar(0.5); o.stool.position.set(hip.x - 0.02, 0, 0); o.stool.scale.set(1, (hip.y - 0.088) / 0.5, 1); o.stool.rotation.y = 0.3; } // the gas lift: its seat goes to where he sits
   }
   function go(P) {
     G.clearTimeout(slowId); var p = cur, still = L.reduced(), old = p.was ? infl(P) : null; if (!p || !S3) return;
     p.P = P; Object.keys(men).forEach(function (k) { if (men[k].P) men[k].P.root.visible = men[k].P === P; });
+    P.dress(/-exam$/.test(p.who) ? "exam" : "dressed"); if (!p.skin) P.setSkin(null);
     S3.hold.rotation.set(0, 0, 0); put(P, p.st, true); props(p, P);
     p.aims = p.views.map(function (v) { return camOf(v, P); }); put(P, p.st, true);
     p.face0 = old && !still ? old.map(function (x) { return { m: x[0], a: x[1], b: x[0].slice() }; }) : null;
-    p.start = still ? null : p.from || (p.was && p.was.now ? { eyes: p.was.now } : null); p.t = 0; p.live = true; p.now = p.st.eyes;
+    p.start = still ? null : p.from || (p.was && p.was.now ? { eyes: p.was.now } : null); p.t = 0; p.live = true; p.now = p.st.eyes; S3.props.hammer.visible = false;
     var cv = p.el.querySelectorAll("canvas"); cv = [].slice.call(cv).filter(function (c) { return c.closest(".np-cv"); });
     S3.g.views = S3.g.views.filter(function (v) { if (v.canvas === S3.keep) return true; if (v.ro) v.ro.disconnect(); return false; });
     p.views.forEach(function (v, i) {
-      S3.g.view(cv[i], function (a) { return p.turn ? p.turn.aim(p.aims[i](a), M.THREE) : p.aims[i](a); }, { before: function () { if (v.before) v.before(P); if (v.bare) props({}, P); }, hide: v.bare ? function (on) { if (!on) props(p, P); } : null, over: v.over ? function (g, w, hh, cam) { v.over(g, w, hh, function (q) { q = q.clone().project(cam); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * hh]; }, P, cv[i]); } : null });
+      S3.g.view(cv[i], function (a) { return p.turn ? p.turn.aim(p.aims[i](a), M.THREE) : nearer(p, p.aims[i](a)); }, { before: function () { if (v.before) v.before(P); if (v.bare) props({}, P); }, hide: v.bare ? function (on) { if (!on) props(p, P); } : null, over: v.over ? function (g, w, hh, cam) { v.over(g, w, hh, function (q) { q = q.clone().project(cam); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * hh]; }, P, cv[i]); } : null });
     });
     if (p.sway && still) lean(p, 99); if (p.turn) p.turn.wire(cv[0], redraw);
     say("live"); if (!first && G.performance) first = G.performance.now(); redraw();
@@ -245,18 +245,35 @@
     if (p.kick) { more = kick(p, P) || more; }
     return more;
   }
-  /* One jerk: quick up, slower back. */
-  function kick(p, P) {
-    var q = p.kick, t = p.t - q.t, k = t < 0.09 ? t / 0.09 : Math.max(0, 1 - (t - 0.09) / 0.42);
-    if (q.hold && t > 0.09) k = 1; // the toe stays where it goes
-    put(P, {}); k = k * k * (3 - 2 * k);
-    (q.also || []).concat([{ bone: q.bone, deg: q.deg }]).forEach(function (o) { bend(P, o.bone, o.deg * k); });
-    if (q.hold && t > 0.2 || !q.hold && t >= 0.51) { p.kick = null; return false; } return true;
+  /* The hammer comes in, strikes at time 0 and springs back. at: the tendon, n: away from the skin, h: from the head along the handle.
+     For the sole the pointed end of the handle is drawn from the heel to the little toe instead: at, to. */
+  var LEAD = 0.62, BACK = 1.15;
+  function nearer(p, c) { // while a jerk is tested the camera goes up to the joint, and then back
+    var q = p.kick, t, k, a; if (!q || !q.tool || q.tool.to) return c; t = p.t - q.t; k = Math.min(lim((t + LEAD) / 0.42), lim((BACK + 0.45 - t) / 0.45)); k = k * k * (3 - 2 * k); if (!k) return c;
+    a = V(q.tool.at); a.y += 0.02; c = { from: c.from.clone(), at: c.at.clone(), up: c.up, fov: c.fov, key: c.key, fill: c.fill }; var d = c.from.clone().sub(c.at); if (q.tool.turn) d.applyAxisAngle(V([0, 1, 0]), q.tool.turn * k * Math.PI / 180); c.at.lerp(a, k * 0.94); c.from.copy(c.at).addScaledVector(d, 1 - 0.58 * k); return c;
   }
-  function play(j) { if (cur && cur.live && j) { j.t = cur.t; if (L.reduced()) { j.hold = true; j.t = cur.t - 1; } cur.kick = j; redraw(); } }
+  function swing(q, t, P) {
+    var o = S3.props.hammer, X = M.THREE, a = q.tool, h, n, y, m, k, w; if (!a || t > (a.to ? 0.42 : BACK)) { o.visible = false; return; }
+    h = V(a.h).normalize(); n = V(a.n); n.addScaledVector(h, -n.dot(h)).normalize(); y = new X.Vector3().crossVectors(h, n);
+    m = new X.Matrix4().makeBasis(n.clone().negate(), y, h.clone().negate()); o.quaternion.setFromRotationMatrix(m); o.visible = true;
+    if (a.to) { k = lim((t + LEAD) / (LEAD + 0.12)); w = V(a.at).lerp(V(a.to), k); o.position.copy(w).addScaledVector(h, -0.3); return; }
+    k = t < 0 ? 1 - Math.pow(lim((t + 0.36) / 0.36), 2.2) : 0.34 * (1 - Math.pow(1 - lim(t / 0.3), 2)); w = k * 0.95; // turned about the grip
+    var grip = V(a.at).addScaledVector(n, 0.029).addScaledVector(h, 0.25), axis = new X.Vector3().crossVectors(h, n).normalize(), turn = new X.Quaternion().setFromAxisAngle(axis, -w);
+    o.quaternion.premultiply(turn); o.position.copy(grip).add(h.clone().multiplyScalar(-0.25).applyQuaternion(turn));
+  }
+  /* One jerk: the hammer, then quick up, slower back. */
+  function kick(p, P) {
+    var q = p.kick, t = p.t - q.t, k = t < 0 ? 0 : t < 0.09 ? t / 0.09 : Math.max(0, 1 - (t - 0.09) / 0.42);
+    if (q.hold && t > 0.09) k = 1; // the toe stays where it goes
+    put(P, {}); k = k * k * (3 - 2 * k); swing(q, t, P);
+    (q.also || []).concat([{ bone: q.bone, deg: q.deg }]).forEach(function (o) { bend(P, o.bone, o.deg * k); });
+    if (q.hold ? t > 0.45 : t >= (q.tool ? BACK + 0.45 : 0.51)) { p.kick = null; S3.props.hammer.visible = false; return false; } return true;
+  }
+  // j.tool: where to strike, worked out by the lab on the patient as he sits: function (P) returning {at, n, h, to}.
+  function play(j) { if (cur && cur.live && j) { put(cur.P, {}); cur.P.root.updateMatrixWorld(true); j.tool = j.aim && !L.reduced() ? j.aim(cur.P) : null; j.t = cur.t + (j.tool ? LEAD : 0); if (L.reduced()) { j.hold = true; j.t = cur.t - 1; } cur.kick = cur.last = j; redraw(); } }
   function move(part) { if (cur && cur.live) { put(cur.P, part); if (!cur.el.closest(".sr.on")) redraw(); } }
   D.addEventListener("click", function (e) { if (S3 && e.target.closest && e.target.closest("[data-act=srview]")) G.setTimeout(redraw, 0); });
 
-  G.NEURON_PATIENT = { state: STATE, box: box, mount: mount, free: free, play: play, move: move, mids: mids, redraw: redraw, STR: STR,
+  G.NEURON_PATIENT = { state: STATE, gl: gl, box: box, mount: mount, free: free, play: play, move: move, mids: mids, redraw: redraw, STR: STR,
     test: { cur: function () { return cur; }, read: function () { return cur && cur.P && cur.P.read(); }, patient: function () { return cur && cur.P; }, live: function () { return !!S3; }, people: function () { return Object.keys(men); }, first: function () { return first; }, three: function () { return M && M.THREE; }, slow: function (ms) { SLOW = ms; }, put: put } };
 })(typeof window !== "undefined" ? window : this);

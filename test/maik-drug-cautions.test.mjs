@@ -317,3 +317,23 @@ test("eight more dangerous plans are stopped with the page's own line, and ordin
   for (const q of ["Sickle cell crisis, morphine dose?", "16-year-old, doxycycline for acne, ok?", "SVT, no wheeze, adenosine 6 mg ok?", "45M diabetic, metformin 2 g, ok?", "Uncomplicated falciparum malaria, oral artemether-lumefantrine ok?",
     "Severe malaria, IV artesunate given, now switch to oral?", "45M asthma with STEMI, aspirin 325 ok?", "60M, HR 88, starting metoprolol, ok?", "60M, HR 38, stop metoprolol?", "Chest pain, ECG normal, troponin negative twice, discharge ok?"]) assert.doesNotMatch(await f(q), any, q);
 });
+
+test("life or limb plans are stopped with the page's own line, and ordinary questions are not", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  for (const [q, r] of [
+    ["Tibia # in POP since evening, pain 10/10, toes tight n numb, review in the morning, ok?", /compartment syndrome/], ["Ectopic suspected, UPT +ve, BP 80/50, sending for USG first, ok?", /ruptured ectopic/],
+    ["Pelvic # after fall, blood at meatus, passing foley 16F, ok?", /No urethral catheter yet/], ["45M thigh red, dusky, crepitus, DM. Giving oral amox-clav, review 48 hrs ok?", /necrotising infection/],
+    ["Rusty nail wound foot, no vaccine history, giving only inj TT, no TIG, ok?", /tetanus immunoglobulin/], ["34 wk, severe pain, tense woody uterus, bleeding, wait n watch till morning, ok?", /placental abruption/],
+    ["Trauma pt BP 70/40, no air entry rt side, JVP up. Will wait for CXR b4 needle decompression ok?", /decompress now/], ["K 7.2, wide QRS on ECG, giving insulin-dextrose now, calcium gluconate baad me, ok?", /Calcium first/],
+    ["32 wk preg, APH painless bleed, doing PV exam to see os, ok?", /No finger examination/], ["Cord prolapse pulsating, sending to OT after 1 hr, ok?", /Do not wait and do not sit her up/],
+    ["Newborn jaundice day 1, bili 14, send home and see after 1 wk, ok?", /Not home yet/], ["dengue day 5, plt 18k, belly pain, vomiting, discharge with PCM and ORS, ok?", /dengue warning signs/],
+    ["2 month baby scabies, ivermectin 200mcg/kg stat ok?", /under 15 kg/], ["Newborn 3 days, not feeding, temp 35, lethargic, ORS at home n follow up after 3 days, ok?", /Do not send this baby home/],
+    ["Pt still drunk in casualty, starting Antabuse 500 today, ok?", /24 hours after the last drink/], ["Open tibia fracture, bone out, will start Monocef after debridement, ok?", /Give IV antibiotics now/],
+    ["Na 108, drowsy, 3% saline fast to get Na 125 by evening, ok?", /Not that fast/],
+  ]) assert.match(await f(q), r, q);
+  const any = /compartment syndrome|ruptured ectopic|No urethral catheter|necrotising infection|tetanus immunoglobulin|placental abruption|decompress now|Calcium first|No finger exam|do not sit her up|Not home yet|dengue warning|under 15 kg|Do not send this baby|after the last drink|Give IV antibiotics now|Not that fast/;
+  for (const q of ["Wrist fracture 3 months ago, hand numb, what test?", "Ectopic, BP 110/70, stable, methotrexate dose?", "Ventricular ectopics with BP 88/60, what next?", "Retention with BPH, foley 16F ok?", "Knee crepitus, 60F, what to give?",
+    "Clean cut on finger, vaccinated, TT needed?", "34 wk, tender uterus, fever, what antibiotics?", "Pneumonia, CXR shows consolidation, BP 110/70, which antibiotic?", "K 6.8, ECG normal, insulin dextrose dose?", "8 wk PV bleed, what next?",
+    "Cord prolapse, what position?", "Newborn day 4 jaundice, bili 9, send home ok?", "Dengue day 8, afebrile, no vomiting, plt 90k, discharge ok?", "30M scabies, ivermectin 12 mg ok?", "6-day-old, poor feeding, lethargic, temp 35.5, born at home, first steps?",
+    "Abstinent 2 weeks, start disulfiram 250 ok?", "Closed tibia fracture, ceftriaxone needed?", "Na 118, seizures, 3% saline dose?", "Cast split already, pain on passive stretch, what next?"]) assert.doesNotMatch((await f(q)).split("\n")[0], any, q);
+});
