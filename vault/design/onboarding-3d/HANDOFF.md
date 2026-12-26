@@ -102,19 +102,29 @@ with the place, because the night ward was washed out behind clear glass. Do not
   the red lag lines appear on the screen after the answer. The atlas is an adult male and the app has no licensed fetus or pregnant uterus, so none was drawn.
 - Next weakest: RadioAnatome (small object, slice hangs in the air).
 
+## Owner's correction, 2026-12-26 (evening): bring back the swarm stories. Done
+The owner: everything cool in the live onboarding had gone and "everything looks like a mcq". That was right: the Try screens had replaced the app's own swarm stories with quizzes. **Do not flatten them again.**
+- **Try now plays the tool's own story first**, from `onboard-story.js` and `onboard-tales.js` (`story-in.mjs` reads them at build time and never edits them; it stops if they change). PrepNucleus plays its
+  full ten-scene intro with haptics. 49 of 52 tools have a story; AnatoMotion, EndoVision and CME Credits have none and open their example at once. Skip and Escape lead to the example.
+- **Mixed in** (`src/story.js`): the 3D object comes apart into the dots, the page's sky turns to night behind them, and at the end the dots gather into the next object.
+- **Fits any screen:** the shape takes the space the text leaves; sideways it stands beside the text.
+- **Haptics:** the app's own `SMD_HAPTICS` when present. In a browser, vibration on Android; on an iPhone only a switch tick, not confirmed by anyone yet.
+- **Real phone, for the first time** (Pixel 9, Chrome, larger display size, 329 x 641): 60 frames a second at the best picture level on every screen measured, longest pause 142 ms (opening the toolkit).
+  It showed a bug the emulator missed: after an answer the 3D object vanished on compact screens, because the space was not measured again when the sheet kept its height. Fixed. The story itself was not timed on the phone.
+
 ## CI on head `f38837394`: 3 of 19,670 fail, none ours (names read from the log)
 `android-touch-action` "cache tokens bumped with -and2", `prep-sound` "flag-off regression", `prep-why-chips` "cache-busting". GitHub tests this branch merged with today's main; main's `024322eed`
 brings the failures. On this branch by itself the three files pass (27 of 27). Every changed file is inside this folder and no test reads it. Main is left alone (owner's decision).
 
 ## Rating: 8 of 10 (design). Not ready to ship.
-The heart is no longer a toy. Tokós is a real machine. Still 8: RadioAnatome is weak, no doctor has signed, and no real phone has run it.
+The heart is no longer a toy. Tokós is a real machine and the stories are back. Still 8: RadioAnatome is weak, no doctor has signed, and only one real phone has been measured.
 
 ## Owner-only blockers (work goes on without them)
-1. A real phone test: open the preview with `#speed` at the end of the link.
+1. The owner tries it on their own phones (`#speed` at the end of the link shows live frames).
 2. A doctor's signature on `REVIEW.md`, and the owner's decision on the live vancomycin infusion time at its top.
 
 ## Open
 1. URGENT, live app: vancomycin infusion time, `onboard-demos.js` lines 821 and 824. Top of `REVIEW.md`. Do not change it without the owner's word.
 2. A doctor signs `REVIEW.md`. Nobody has. Owner-only blocker.
-3. Speed on a real phone (`#speed`). Owner-only blocker.
+3. Speed on an older or cheaper phone. The Pixel 9 holds 60.
 4. Owner decides whether it goes into the app, behind an off switch. Nothing is merged or shipped.

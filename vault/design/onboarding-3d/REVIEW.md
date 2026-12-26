@@ -99,6 +99,9 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 - [ ] **ResearchMD.** Sample size for one proportion: 6% margin needs 267. Sum.
 - [ ] **SURGx, Ophthalmós, PrepNucleus, CliniX, Drugs, Search ICD, Dictate, OPD Queue, FollowCare (live).** Wording reused from the live onboarding. **UNCHECKED** in this review.
 
+- [ ] **Swarm stories (live wording, 49 tools).** Reused word for word from `onboard-tales.js` and `onboard-story.js`, each with one sourced figure (for example 47% of maternal deaths from haemorrhage; medical students read ECGs right 42% of the time;
+  imipenem still works on 45% of Klebsiella, 2020). **UNCHECKED here:** are the figures and sources still right?
+
 ## 5. No clinical advice
 
 - [ ] **RadioAnatome.** Labels come from the app's atlas; left and right follow the app. App.
