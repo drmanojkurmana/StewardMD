@@ -55,6 +55,13 @@ ok("unionBounds spans both kidneys", near(b[0], -0.1) && near(b[3], 0.1) && near
 ok("unionBounds of nothing is null", P.unionBounds(d, []) === null);
 const dist = P.fitDistance(b, 34, 1);
 ok("fitDistance is positive and grows with the box", dist > 0 && P.fitDistance([-1, -1, -1, 1, 1, 1], 34, 1) > dist);
+{ // fitBox: every corner of a standing body lands inside a phone-shaped screen, and the body is not a small figure in it
+  const body = [-0.335, 0, -0.131, 0.335, 1.708, 0.137], c = [0, 0.854, 0.003], T = Math.tan(17 * Math.PI / 180);
+  const reach = (v, asp) => { const D = P.fitBox(body, v, 34, asp), f = [Math.sin(v.yaw) * Math.cos(v.pitch), Math.sin(v.pitch), Math.cos(v.yaw) * Math.cos(v.pitch)], x = [Math.cos(v.yaw), 0, -Math.sin(v.yaw)], y = [f[1] * x[2] - f[2] * x[1], f[2] * x[0] - f[0] * x[2], f[0] * x[1] - f[1] * x[0]]; let m = 0;
+    for (let k = 0; k < 8; k++) { const q = [0, 1, 2].map((a) => body[(k >> a) & 1 ? a + 3 : a] - c[a]), d = (u) => q[0] * u[0] + q[1] * u[1] + q[2] * u[2], z = D - d(f); m = Math.max(m, Math.abs(d(y)) / z / T, Math.abs(d(x)) / z / T / asp); } return m; };
+  const all = [[0.45, 0.12], [0, 0.02], [Math.PI / 2, 0.02], [Math.PI, 0.02]].flatMap(([yaw, pitch]) => [0.55, 0.9, 1.8].map((a) => reach({ yaw, pitch }, a)));
+  ok("fitBox keeps head and feet on screen from every side view and still fills it", all.every((m) => m <= 1 && m > 0.75));
+}
 ok("fitDistance is larger for a portrait aspect (narrower horizontal fov)", P.fitDistance(b, 34, 0.5) > P.fitDistance(b, 34, 1.5));
 
 // --- pick encoding round trip ---

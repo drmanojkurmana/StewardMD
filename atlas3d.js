@@ -262,6 +262,14 @@
     return r / Math.sin(Math.min(vf, hf) / 2) * 1.15;
   }
 
+  // Camera distance that shows the whole box as seen from a view: a standing body fills a tall screen, feet included.
+  // fitDistance (one ball round the box) is for single structures seen from any side.
+  function fitBox(b, view, fovDeg, aspect) {
+    var dx = b[3] - b[0], dy = b[4] - b[1], dz = b[5] - b[2], cy = Math.abs(Math.cos(view.yaw)), sy = Math.abs(Math.sin(view.yaw)), cp = Math.abs(Math.cos(view.pitch)), sp = Math.abs(Math.sin(view.pitch));
+    var w = dx * cy + dz * sy, deep = dx * sy + dz * cy, h = dy * cp + deep * sp, t = Math.tan(fovDeg * Math.PI / 360);
+    return Math.max(h, w / (aspect || 1)) / 2 / t * 1.04 + (deep * cp + dy * sp) / 2;
+  }
+
   function encodePick(i) { var v = i + 1; return [0, (v >> 8) & 255, v & 255]; }
   function decodePick(r, g, b) { var v = (g << 8) | b; return v > 0 && r === 0 ? v - 1 : -1; }
 
@@ -768,7 +776,7 @@
     return SYS_KIND[system] || "white";
   }
   // The atlas body goes by its tints; these parts share a tint with another tissue (spleen and bladder with the liver, a nerve with bone).
-  var ATLAS_KIND = [[/^hypoglossal nerve/i, "nerve"], [/^spleen/i, "spleen"], [/^kidney/i, "kidney"], [/^(urinary bladder|ureter|urethra|renal pelvis|stomach|ductus deferens|ejaculatory duct)/i, "stomach"], [/^(gallbladder|bile duct)/i, "bile"],
+  var ATLAS_KIND = [[/^iris/i, "hair"], [/^hypoglossal nerve/i, "nerve"], [/^spleen/i, "spleen"], [/^kidney/i, "kidney"], [/^(urinary bladder|ureter|urethra|renal pelvis|stomach|ductus deferens|ejaculatory duct)/i, "stomach"], [/^(gallbladder|bile duct)/i, "bile"],
     [/^(upper|lower) .*(molar|canine|incisor)/i, "tooth"], [/^testis/i, "testis"], [/^thyroid gland/i, "thyroid"], [/^\(?(accessory pancreatic|pancrea)/i, "pancreas"], [/^\(?(epididymis|prostate|seminal gland|accessory parotid|parotid|sublingual gland|submandibular|lacrimal gland|adenohypophysis|neurohypophysis|pineal gland|left lobe of thymus|right lobe of thymus)/i, "acinar"],
     [/^(caudate nucleus|putamen|globus pallidus|lentiform nucleus|amygdaloid|habenula|red nucleus|septal nuclei|hippocampus)/i, "nucleus"], [/^(optic tract|optic chiasm|pyramid of medulla|olive|(superior|inferior) colliculus|(lateral|medial) geniculate|mamillary|stria)/i, "white"]];
   function atlasKind(name) { for (var i = 0; i < ATLAS_KIND.length; i++) if (ATLAS_KIND[i][0].test(name || "")) return ATLAS_KIND[i][1]; return null; }
@@ -1432,11 +1440,10 @@
   function focusSource() {
     var want = srcIndex(), idxs = st.data.parts.filter(function (p) { return p.src === want; }).map(function (p) { return p.i; });
     var b = unionBounds(st.data, idxs); if (!b) return;
+    resizeCanvas();   // the rows above and below have just been painted: measure the stage they left
     var aspect = st.canvas ? st.canvas.width / Math.max(1, st.canvas.height) : 1;
     var v = VIEWS[st.view] || VIEWS[0];
-    // The living torso is nearly square; on a tall phone canvas the width-fit leaves it small,
-    // so it may fill the width (the bottom bar never covers the body's centre).
-    st.camTo = { target: center(b), yaw: v.yaw, pitch: v.pitch, dist: fitDistance(b, 34, aspect) * (living() ? 0.86 : 1.02) };
+    st.camTo = { target: center(b), yaw: v.yaw, pitch: v.pitch, dist: fitBox(b, v, 34, aspect) };
     schedule();
   }
   function setLod(on) {
@@ -1523,10 +1530,7 @@
     st.camTo = { target: c, yaw: st.cam.yaw, pitch: st.cam.pitch, dist: dist };
     schedule();
   }
-  function resetCamera() {
-    st.camTo = { target: [0, 0.92, 0], yaw: 0.45, pitch: 0.12, dist: 2.7 };
-    schedule();
-  }
+  function resetCamera() { st.view = 0; focusSource(); }
   function bindInput(cv) {
     var ptrs = {}, n = 0, last = null, t0 = 0, moved = 0, pinch0 = 0, dist0 = 0, mid0 = null;
     // In the canvas's own CSS pixels. The app's Display setting zooms the whole document
@@ -1735,8 +1739,7 @@
       '<button class="a3d-btn sm" data-a3d-act="ct" data-m="' + esc(pl.m) + '" data-s="" data-i="' + pl.i + '">Open CT</button>' +
       '<button class="a3d-btn sm" data-a3d-act="planeoff" aria-label="Hide slice">×</button></div>' : "";
     var xr = Math.round((1 - ghostAlpha(st.sel.length > 0 && !st.isolate, st.xray)) * 100);
-    el.innerHTML = sliceRow + clipRowHtml() +
-      '<div class="a3d-tools">' +
+    var tools =
         (living() && defaultPlaneModule() ? '<button class="a3d-btn' + on(pl) + '" data-a3d-act="ctslice"' + pr(!!pl) + ' aria-label="Show a CT slice through the body">CT slice</button>' : "") +
         (living() && immEnabled() && st.data.planes[IMM_MODULES[st.src]] ? '<button class="a3d-btn" data-a3d-act="immopen" data-m="' + IMM_MODULES[st.src] + '" aria-label="Immersive CT: the body and its CT on one screen">Immersive</button>' : "") +
         (st.hist.length ? '<button class="a3d-btn accent" data-a3d-act="undo" aria-label="Undo the last hide, fade or isolate">Undo</button>' : "") +
@@ -1747,8 +1750,10 @@
         '<button class="a3d-btn' + on(st.clip) + '" data-a3d-act="clip"' + pr(!!st.clip) + ' aria-label="Cut plane">Cut</button>' +
         '<button class="a3d-btn' + on(st.quiz) + '" data-a3d-act="quiz"' + pr(!!st.quiz) + ' aria-label="Find it quiz">' + ico("target") + "Quiz</button>" +
         '<button class="a3d-btn icon" data-a3d-act="snap" aria-label="Save or share an image of this view">' + (ico("camera") || "Image") + "</button>" +
-        '<button class="a3d-btn" data-a3d-act="reset">Reset</button>' +
-      "</div>" +
+        '<button class="a3d-btn" data-a3d-act="reset">Reset</button>';
+    var n = tools.split("<button").length - 1;
+    el.innerHTML = sliceRow + clipRowHtml() +
+      '<div class="a3d-tools" style="--k:' + Math.ceil(n / Math.ceil(n / 5)) + '">' + tools + "</div>" +
       '<div class="a3d-sliders">' +
         '<label class="a3d-explode"><span>Explode</span><input type="range" min="0" max="100" value="' + Math.round(st.explodeTarget * 100) + '" data-a3d-act="explode" aria-label="Explode systems"></label>' +
         '<label class="a3d-explode"><span>X-ray</span><input type="range" min="0" max="96" value="' + xr + '" data-a3d-act="xray" aria-label="X-ray: see through everything that is not selected" aria-valuetext="' + xr + ' percent"></label>' +
@@ -1823,7 +1828,7 @@
         ? '<li><label><input type="checkbox" data-a3d-act="shell" ' + (st.shell ? "checked" : "") + '><i style="background:#c9a58a"></i><span>Body outline</span><small>skin from the CT</small></label></li>' +
           '<li><label><input type="checkbox" data-a3d-act="bowel" ' + (st.bowel ? "checked" : "") + '><i style="background:#d9a066"></i><span>Bowel</span><small>small bowel, colon, duodenum</small></label></li>'
         : want === 3 && st.data.atlas && (st.data.atlas.hide || []).length
-          ? (atlasLod(d) ? lodLi : "") + '<li><label><input type="checkbox" data-a3d-act="bowel" ' + (st.bowel ? "checked" : "") + '><i style="background:#d8cabd"></i><span>Membranes</span><small>fasciae, pleura, omenta, bursae</small></label></li>'
+          ? (atlasLod(d) ? lodLi : "") + '<li><label><input type="checkbox" data-a3d-act="bowel" ' + (st.bowel ? "checked" : "") + '><i style="background:#d8cabd"></i><span>Membranes</span><small>fasciae, pleura, omenta, bursae, clear parts of the eye</small></label></li>'
           : "");
     if (want === 1) delete counts.integumentary;   // the skin is the outline row, not a layer
     return '<div class="a3d-panel" id="a3dSystems"><div class="atlas-top">' +
@@ -2195,7 +2200,7 @@
     if (act === "reset") {
       quizEnd();
       st.region = ""; st.isolate = false; st.hidden = {}; st.faded = {}; st.xray = null; st.clip = null; st.hist = []; st.explodeTarget = 0;
-      liveDefaults(); select([], null); applyState(); paintChips(); paintBar(); if (living()) focusSource(); else resetCamera(); return;
+      liveDefaults(); select([], null); applyState(); paintChips(); paintBar(); resetCamera(); return;
     }
     if (act === "tab") { st._tab = t.getAttribute("data-tab"); openSheet(); return; }
     if (act === "view") { cycleView(); return; }
@@ -2577,7 +2582,7 @@
       if (opts.canon && d.canon[opts.canon]) selectCanon(opts.canon, { noFocus: !!fromLive, prefer: fromLive ? planeSrc(opts.from.m) : opts.src });
       else if (opts.region) setRegion(opts.region);
       if (fromLive) setPlane(opts.from.m, opts.from.i);
-      else if (!opts.canon && living()) focusSource();
+      else if (!opts.canon && !opts.region) { focusSource(); if (st.camTo) { st.cam = st.camTo; st.camTo = null; } }
       if (opts.partId != null && d.byId[opts.partId] != null) select([d.byId[opts.partId]], { kind: "part", i: d.byId[opts.partId] });
       ensureChunks().then(function () { paintProgress(); if (st.sel.length && !st.plane) focusOn(st.sel, { pad: 1.25 }); invalidate(); });
       invalidate();
@@ -2643,7 +2648,7 @@
   G.ATLAS3D._quizTap = quizTap;
   G.ATLAS3D._pure = {
     canonicalOf: canonicalOf, parseManifest: parseManifest, withoutBody: withoutBody, atlasLod: atlasLod, search: search, unionBounds: unionBounds,
-    fitDistance: fitDistance, encodePick: encodePick, decodePick: decodePick, canonOfPart: canonOfPart,
+    fitDistance: fitDistance, fitBox: fitBox, encodePick: encodePick, decodePick: decodePick, canonOfPart: canonOfPart,
     linksFor: linksFor, regionParts: regionParts, perspective: perspective, lookAt: lookAt, mul: mul, eyeFrom: eyeFrom,
     realShaders: realShaders, tissueOf: tissueOf, kindOfPart: kindOfPart, atlasKind: atlasKind, splitGuests: splitGuests, guestsOf: guestsOf, longAxis: longAxis,
     looksLikeChunk: looksLikeChunk, dataBases: dataBases, dataUrl: dataUrl,
