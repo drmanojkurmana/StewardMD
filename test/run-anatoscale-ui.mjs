@@ -450,6 +450,9 @@ try {
     return (hi - lo) / c.height;`);
   ok(strip > 0.3, `Paused, the ECG still shows beats, not a flat line (height ${strip && strip.toFixed(2)})`);
 
+  const drift = await ev(`return window.ANATOSCALE._state.swellShift.map(Math.abs);`);
+  ok(drift[0] < 0.01 && drift[1] < 0.01, "A beat swells the heart about its own middle, it does not lift it");
+
   // The sheet opens over the lower part: the model moves up into the room that is left
   if (await ev(`return window.ANATOSCALE._state.sheetOpen;`)) await ev(`document.getElementById('asSheetClose').click(); return 1;`);
   await until(`var s = window.ANATOSCALE._state; return !s.sheetOpen && s.freeSpace && Math.abs(s.framedFor - s.freeSpace.part) < 0.01 && s.labelsSettled;`, 15000);

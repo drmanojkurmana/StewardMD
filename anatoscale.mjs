@@ -3728,6 +3728,13 @@ function createRuntime() {
     needsRender = true;
   }
 
+  // A beat or a breath swells the organ about its own middle. The body's zero lies at the soles: scaled from there, every beat lifted the heart by centimetres.
+  function swell(x, y, z) {
+    const c = explodeCenter;
+    contentGroup.scale.set(x, y, z);
+    contentGroup.position.set(c.x * (1 - x), c.y * (1 - y), c.z * (1 - z));
+  }
+
   let ecgStill = "";
   function drawEcgFrame(beatPhase) {
     if (!ecgCanvasEl || !ecgWrapEl || ecgWrapEl.hidden) return;
@@ -3794,13 +3801,13 @@ function createRuntime() {
         const phase = (simTime * bps) % 1;
         const beat = Math.exp(-Math.pow((phase - 0.34) / 0.075, 2));
         const sc = 1 + 0.032 * beat;
-        contentGroup.scale.set(sc, sc * (1 - 0.008 * beat), sc);
+        swell(sc, sc * (1 - 0.008 * beat), sc);
         drawEcgFrame(phase);
         needsRender = true;
       } else if (state.mode === "organ" && state.organId === "lungs") {
         const breath = 0.5 - 0.5 * Math.cos(simTime * (2 * Math.PI / 4.2));
         const sc = 1 + 0.022 * breath;
-        contentGroup.scale.set(sc, 1 + 0.014 * breath, sc);
+        swell(sc, 1 + 0.014 * breath, sc);
         needsRender = true;
       } else if (state.mode === "whole") {
         const pulse = Math.exp(-Math.pow(((simTime * 1.15) % 1 - 0.34) / 0.08, 2));
@@ -3832,12 +3839,12 @@ function createRuntime() {
         contentGroup.scale.set(s, s, s);
         needsRender = true;
       } else {
-        contentGroup.scale.set(1, 1, 1);
+        swell(1, 1, 1);
       }
     } else if (state.mode === "organ" && state.organId === "heart") {
       drawEcgFrame(null);
     } else {
-      contentGroup.scale.set(1, 1, 1);
+      swell(1, 1, 1);
     }
 
     // Smooth drug dock/undock interpolation
@@ -4466,6 +4473,7 @@ function createRuntime() {
         umReady: !!umScene,
         labelCount: labelAnchors.length,
         labelProof,
+        swellShift: [contentGroup.position.x + explodeCenter.x * (contentGroup.scale.x - 1), contentGroup.position.y + explodeCenter.y * (contentGroup.scale.y - 1)],
         labelMs: seeCost,
         labelsSettled: !!labelAnchors.length && !seeDirty && !!camera && seeView === viewKey(),
         framedFor: framed ? framed.part : 0,
