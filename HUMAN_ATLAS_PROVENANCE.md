@@ -115,15 +115,26 @@ Applied by `atlas-pipeline/bp3d_import.py` on top of the Human Atlas packaging:
    FJ2013 (dup of FJ1846, celiac artery), FJ2386 (dup of FJ1916), FJ2394 (dup of FJ1924),
    FJ2553 (dup of FJ1465, tendinous arch of levator ani), FJ2769 (dup of FJ2440, cricoid
    cartilage), FJ3201 (dup of FJ2772, hyoid bone). 2,227 of 2,234 meshes ship.
-3. **Corrected 11 display-system labels** in Human Atlas's curated system table that filed
+3. **Corrected 59 display-system labels** in Human Atlas's curated system table that filed
    nervous-system parts under "cardiac" or "sensory" (third, fourth and both lateral
    ventricles, the interventricular foramen, choroid plexus, both flexor retinacula of the
-   wrist, both lacrimal bones). The full list is in `atlas/3d/provenance.json`
+   wrist, both lacrimal bones), 28 muscles under "skeletal", "respiratory" or "connective"
+   (tibialis anterior and posterior, the three fibulares, subscapularis, levator scapulae,
+   tensor fasciae latae, the pharyngeal constrictors and the other pharyngeal muscles; the FMA
+   concept "muscle organ" lists them all), the iliotibial tracts, both gums, nine
+   liver segments under "venous", five papillary muscles under "muscular" and both inferior
+   nasal conchae. The full list is in `atlas/3d/provenance.json`
    (`system_corrections`).
 4. **Added** a body-region label per mesh (from FMA container-concept membership, falling back
    to height bands) and the mapping to RadioAnatome canonical ids (`atlas-pipeline/bp3d-map.json`).
 5. **Dropped nothing else.** All 3,432 FMA concepts and their element lists are preserved
    (`manifest.concepts`), and every mesh keeps its BodyParts3D `FJ` id and FMA concept id.
+
+**The Atlas body (Z-Anatomy, CC BY-SA 4.0)** is modified in the same way by
+`atlas-pipeline/atlas3d_sides.mjs`: 60 parts change system (bowel and gallbladder to digestive,
+suprarenal, pituitary and pineal glands to endocrine, eye and inner ear to sensory organs) and 41
+names lose editing marks of the source ("*", "?"); three parts without a name are described by where
+they lie. Shapes are unchanged. The full list is in `atlas/3d/provenance.json` (`atlas_corrections`).
 
 Nothing from the upstream credits was modified or removed; this file adds to them.
 

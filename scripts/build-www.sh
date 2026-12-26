@@ -291,7 +291,8 @@ if [ -d atlas ]; then
     mkdir -p "$WWW/atlas/anatoscale"
     cp atlas/anatoscale/manifest.json "$WWW/atlas/anatoscale/" 2>/dev/null || true
     if [ "${SMD_REMOTE_MEDIA:-}" != "1" ]; then
-      for f in atlas/anatoscale/*.bin.gz; do [ -f "$f" ] && cp "$f" "$WWW/atlas/anatoscale/"; done
+      # only the packs the manifest names: replaced ones stay in the repository but not in the app
+      for f in atlas/anatoscale/*.bin.gz; do [ -f "$f" ] && grep -q "$(basename "$f")" atlas/anatoscale/manifest.json && cp "$f" "$WWW/atlas/anatoscale/"; done
     fi
   fi
 fi

@@ -28,25 +28,23 @@
     realP: T("a nerve study", "nerve study"), realNote: T("To use the calipers, go back to the drawn view.", "Calipers के लिए बने हुए चित्र पर लौटें।"),
     whyH: T("Why", "क्यों"), trapH: T("Do not mix it up with", "इससे न मिलाएँ"), p1: T("Normal values differ between laboratories.", "Normal values हर laboratory में अलग होते हैं।")
   };
-  /* Where the shocks and the recording sit, in the drawing's own units: the RIGHT palm with the fingers to the right, or the
-     RIGHT leg from its outer side with the knee to the left. d = shock 1, p = shock 2 (motor only), r = recording. */
+  /* The limb is a photograph-like picture of the shared patient (neuron/nerve/*.webp, made by tools/neuron-nerve-limbs.html). Where the
+     shocks and the recording sit, in the picture's own units (0.172 cm on the arm, 0.194 cm on the leg): the RIGHT palm with the fingers to
+     the right, or the RIGHT leg from its outer side with the knee to the left. Read off the joints of that patient: elbow 92,66 wrist 235,66;
+     knee 36,82 ankle 264,82. d = shock 1, p = shock 2 (motor only), r = recording. */
   var AT = {
-    "median-motor": { view: "armP", d: [210, 65, "wrist"], p: [100, 57, "elbow"], r: [256, 90, "apb"], path: "M-10 50C40 50 70 54 100 57S180 64 210 65S238 72 256 90" },
-    "ulnar-motor": { view: "armP", d: [208, 52, "wrist"], p: [122, 45, "belowE"], far: [60, 46, "aboveE"], r: [254, 44, "adm"], path: "M-10 48C30 47 50 46 60 46C76 44 90 44 100 44C112 44 160 48 208 52S240 48 254 44" },
-    "radial-motor": { view: "armD", box: -112, d: [8, 86, "belowG"], p: [-72, 52, "aboveG"], r: [186, 66, "eip"], path: "M-118 46C-100 46 -86 48 -72 52C-46 60 -24 82 8 86C50 90 80 88 104 82S150 70 186 66" },
-    "median-sensory": { view: "armP", d: [210, 65, "wrist"], r: [312, 86, "index"], path: "M-10 50C40 50 70 54 100 57S180 64 210 65S270 80 312 86" },
-    "ulnar-sensory": { view: "armP", d: [208, 52, "wrist"], r: [302, 38, "little"], path: "M-10 48C30 47 50 46 60 46C76 44 90 44 100 44C112 44 160 48 208 52S270 46 302 38" },
-    "radial-sensory": { view: "armD", d: [178, 88, "fore"], r: [244, 90, "web"], path: "M-10 90C40 94 90 92 130 90S210 86 244 90" },
-    "peroneal-motor": { view: "legL", d: [262, 74, "ankleF"], p: [70, 82, "fibB"], far: [20, 100, "fibA"], r: [300, 56, "edb"], path: "M-10 106C0 104 10 102 20 100C36 96 52 92 60 86C70 78 90 74 120 73S230 74 262 74S290 66 300 56" },
-    "tibial-motor": { view: "legM", d: [276, 100, "ankleM"], p: [26, 106, "knee"], r: [316, 74, "ah"], path: "M-10 100C6 102 16 104 26 106C90 108 200 96 246 98C262 99 270 100 276 100C298 100 306 90 316 74" },
-    "sural-sensory": { view: "legL", d: [194, 106, "calf"], r: [288, 104, "lat"], path: "M-10 100C40 114 120 116 194 106C230 100 260 98 288 104C300 106 312 98 318 84" }
+    "median-motor": { view: "armP", d: [226, 67, "wrist"], p: [92, 61, "elbow"], r: [257, 80, "apb"], path: "M-10 56C30 56 62 58 92 61S180 66 226 67S248 72 257 80" },
+    "ulnar-motor": { view: "armP", d: [226, 57, "wrist"], p: [116, 59, "belowE"], far: [56, 53, "aboveE"], r: [266, 50, "adm"], path: "M-10 52C20 52 40 51 56 53C74 55 84 58 92 59C102 60 108 59 116 59C150 62 190 60 226 58S252 54 266 50" },
+    "radial-motor": { view: "armD", box: -60, d: [40, 80, "belowG"], p: [-28, 58, "aboveG"], r: [200, 60, "eip"], path: "M-56 51C-48 52 -40 54 -28 58C-6 66 18 76 40 80C64 84 84 83 100 80S160 66 200 60" },
+    "median-sensory": { view: "armP", d: [226, 67, "wrist"], r: [306, 80, "index"], path: "M-10 56C30 56 62 58 92 61S180 66 226 67S280 78 306 80" },
+    "ulnar-sensory": { view: "armP", d: [226, 57, "wrist"], r: [295, 42, "little"], path: "M-10 52C20 52 40 51 56 53C74 55 84 58 92 59C102 60 108 59 116 59C150 62 190 60 226 58S268 46 295 42" },
+    "radial-sensory": { view: "armD", d: [199, 73, "fore"], r: [270, 81, "web"], path: "M-10 80C40 83 100 81 140 78S216 69 240 73S262 79 270 81" },
+    "peroneal-motor": { view: "legL", d: [246, 68, "ankleF"], p: [66, 93, "fibB"], far: [18, 100, "fibA"], r: [287, 66, "edb"], path: "M-10 103C0 102 8 101 18 100C34 97 44 95 52 95C58 95 62 94 66 93C86 84 110 76 140 72S220 69 246 68S274 66 287 66" },
+    "tibial-motor": { view: "legM", d: [262, 91, "ankleM"], p: [22, 99, "knee"], r: [291, 74, "ah"], path: "M-10 97C2 97 12 98 22 99C70 108 160 104 220 96C240 93 252 91 262 91C274 91 284 84 291 74" },
+    "sural-sensory": { view: "legL", d: [200, 99, "calf"], r: [272, 93, "lat"], path: "M-10 92C50 100 130 104 200 99C230 97 250 94 272 93C284 91 292 82 298 70" }
   };
-  // Outlines are drawn twice, wide and dark then narrow and skin-coloured, so separate parts join into one limb.
-  var ARM = { body: "M-130 30C-90 26 -40 28 0 32C36 34 66 36 92 39C118 26 150 28 180 36C200 41 214 45 230 45C246 38 264 34 282 38C292 50 292 80 284 90C268 99 246 98 228 85C208 86 190 90 168 96C140 103 112 100 92 92C60 98 30 102 0 103C-40 104 -90 106 -130 104Z", fingers: [["M274 82L333 90", 14], ["M278 69L344 71", 14.5], ["M276 56L336 52", 14], ["M270 45L317 35", 12], ["M238 88Q262 106 290 118", 16]] };
-  var LEG = "M-12 42C6 34 30 36 42 50C56 60 92 57 130 58C190 62 240 67 268 66C284 64 290 50 296 38C300 28 328 24 331 36C329 52 327 66 330 86C333 106 330 124 314 125C298 126 291 112 280 107C250 105 220 108 190 116C160 126 120 135 84 131C56 126 30 116 -12 118Z";
-
-  // Toes seen from the outer side, far to near, so the little toe is in front. From the inner side the big toe hides the rest.
-  var TOES = { legL: [["M320 40L324 8", 14], ["M316 40L319 11", 11], ["M312 40L314 15", 10.5], ["M308 41L309 20", 10], ["M303 43L303 27", 10]] };
+  // Where each picture lies in those units: left, top, width, height.
+  var PIC = { armP: [-10, 14, 372, 104], armD: [-60, 14, 422, 104], legL: [-12, -4, 374, 142], legM: [-12, -4, 374, 142] };
   var D = null, NORMS = {}, c = null, U = null, run = 0;
   function study() { return c.studies[U.si]; }
   function known(x) { return typeof x === "number" && isFinite(x); }
@@ -65,16 +63,13 @@
 
   /* ---------- the limb ---------- */
   function limb(st) {
-    var w = place(st), leg = /^leg/.test(w.a.view), flip = (st.side === "L") !== (w.a.view === "armD" || w.a.view === "legM"), x0 = w.a.box || 0, W = 360, H = leg ? 142 : 134, k, y = leg ? -4 : 8;
+    var w = place(st), v = w.a.view, leg = /^leg/.test(v), flip = (st.side === "L") !== (v === "armD" || v === "legM"), x0 = w.a.box || 0, W = 360, b = PIC[v], y = b[1], H = b[3], k;
     function mx(x) { return flip ? 2 * x0 + (W - x0) - x : x; }
-    function skin(cls, more) { return leg ? '<path class="' + cls + '" d="' + (w.a.view === "legM" ? LEG.replace("38C300 28 328 24 331 36", "32C300 14 306 3 316 3C328 3 333 16 331 34") : LEG) + '" stroke-width="' + more + '"/>' : '<path class="' + cls + '" d="' + ARM.body + '" stroke-width="' + more + '"/>' + ARM.fingers.map(function (f) { return '<path class="' + cls + ' ln" d="' + f[0] + '" stroke-width="' + (f[1] + more) + '"/>'; }).join(""); }
-    var line = function (d) { return '<path class="cr" d="' + d + '"/>'; }, back = w.a.view === "armD";
-    var marks = leg ? line("M14 48Q28 52 32 66Q26 78 12 78") + '<circle class="cr" cx="' + (w.a.view === "legM" ? 279 : 281) + '" cy="86" r="7"/>' + (w.a.view === "legL" ? '<circle class="cr" cx="46" cy="88" r="7"/>' + "" : line("M305 15Q311 14 311 7M330 24Q322 27 327 34")) + line("M296 110Q312 104 326 96")
-      : back ? line("M88 52Q96 66 88 80") + line("M228 50Q231 65 228 80") + ["M328 85L337 90L327 95", "M338 66L347 71L338 76", "M330 48L339 52L331 57", "M311 32L319 35L313 40", "M283 111L294 118L286 122"].map(line).join("") + line("M278 80Q283 83 279 87M281 66Q286 70 281 74M279 53Q284 56 280 60")
-      : line("M94 46Q101 65 94 86") + line("M228 49Q232 65 228 82") + line("M240 86Q264 84 262 60") + line("M272 78Q282 66 276 50");
+    var fade = '<defs><linearGradient id="nnFade" gradientUnits="userSpaceOnUse" x1="' + x0 + '" x2="' + (x0 + 26) + '" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="nnEdge" maskUnits="userSpaceOnUse" x="' + x0 + '" y="' + y + '" width="' + (W - x0) + '" height="' + H + '"><rect x="' + x0 + '" y="' + y + '" width="' + (W - x0) + '" height="' + H + '" fill="url(#nnFade)"/></mask></defs>'; // the limb and its nerve fade out together where the picture ends
+    var nerve = function (c) { return '<path class="' + c + '" d="' + w.a.path + '"/>'; };
     function pt(p, n) { var x = mx(p[0]); return '<g class="nn-tap" data-act="nnshock" data-site="' + (n === 2 ? "prox" : "dist") + '"><circle class="nn-hit" cx="' + x + '" cy="' + p[1] + '" r="30"/><circle class="nn-pt' + (U.fired[U.si + (n === 2 ? "prox" : "dist")] ? " on" : "") + '" cx="' + x + '" cy="' + p[1] + '" r="11"/><text x="' + x + '" y="' + (p[1] + 4.5) + '">' + n + "</text></g>"; }
     k = s(S[w.a.view], { s: s(st.side === "L" ? S.Lf : S.R) });
-    return '<figure class="nn-limb"><svg viewBox="' + x0 + " " + y + " " + (W - x0) + " " + H + '" role="img" aria-label="' + esc(k) + '"><g' + (flip ? ' transform="translate(' + (W + x0) + ' 0) scale(-1 1)"' : "") + ">" + skin("ol", 3) + skin("sk", 0) + (TOES[w.a.view] ? TOES[w.a.view].map(function (f) { return '<path class="ol ln" d="' + f[0] + '" stroke-width="' + (f[1] + 3) + '"/><path class="sk ln" d="' + f[0] + '" stroke-width="' + f[1] + '"/>'; }).join("") + '<path class="sk ln" d="M306 55L318 53" stroke-width="16"/>' : "") + marks + '<path class="nn-course" d="' + w.a.path + '"/></g>' +
+    return '<figure class="nn-limb"><svg viewBox="' + x0 + " " + y + " " + (W - x0) + " " + H + '" role="img" aria-label="' + esc(k) + '">' + fade + '<g' + (flip ? ' transform="translate(' + (W + x0) + ' 0) scale(-1 1)"' : "") + ' mask="url(#nnEdge)">' + '<image href="' + (G.SMD_NEURON_BASE || "/neuron/") + "nerve/" + v + '.webp?v=2" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '"/>' + nerve("nn-glow") + nerve("nn-course") + '</g>' +
       '<rect class="nn-rec" x="' + (mx(w.r[0]) - 8) + '" y="' + (w.r[1] - 8) + '" width="16" height="16" rx="3"/>' + (w.p ? pt(w.p, 2) : "") + pt(w.d, 1) + "</svg><figcaption>" + esc(k) + "</figcaption></figure>";
   }
 
