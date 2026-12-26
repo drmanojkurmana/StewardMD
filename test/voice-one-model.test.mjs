@@ -17,30 +17,60 @@ function voice(store, native) {
   return w;
 }
 
-test("off by default: every language keeps its own model", () => {
-  const V = voice({}).SMD_VOICE;
-  for (const l of ["en", "hi", "te", "auto", undefined]) assert.notEqual(V.pickModel(l), ONE);
+const on = { whisperModelInstalled: async (k) => ({ installed: k === ONE }) };
+const ready = async (store, native) => { const w = voice(store, Object.assign({}, on, native)); await delay(5); return w; };
+
+test("until the file is on the phone every language keeps the route it has today", async () => {
+  const off = voice({ smd_voice_one: "0" }, on).SMD_VOICE, missing = voice({}, { whisperModelInstalled: async () => ({ installed: false }) }).SMD_VOICE; await delay(5);
+  for (const l of ["en", "hi", "te", "auto", undefined]) { assert.notEqual(missing.pickModel(l), ONE); assert.equal(missing.pickModel(l), off.pickModel(l)); }
+  assert.equal(missing.oneModelReady(), false);
 });
 
-test("on: every language goes to the one model, decoded with en, and the fallback keeps the real language", () => {
-  const w = voice({ smd_voice_one: "1" });
-  for (const l of ["en", "hi", "te", "auto", undefined]) assert.equal(w.SMD_VOICE.pickModel(l), ONE);
-  w.SMD_VOICE.listen({ engine: "clinical", language: "auto" });
-  assert.ok(w.asked, "the clinical engine was asked");
-  assert.equal(w.asked.model, ONE);
-  assert.equal(w.asked.language, "en");
-  assert.equal(w.asked.fallbackLanguage, "auto", "if the file is missing, the multilingual model must not be told it is English");
+test("once it is there: Auto, Hindi and Telugu use it, English picked by hand keeps the English model", async () => {
+  const w = await ready({}), V = w.SMD_VOICE;
+  assert.equal(V.oneModelReady(), true);
+  for (const l of ["hi", "te", "auto", undefined]) assert.equal(V.pickModel(l), ONE);
+  assert.match(V.pickModel("en"), /med2/);
+  V.listen({ engine: "clinical", language: "te" });
+  assert.equal(w.asked.model, ONE); assert.equal(w.asked.language, "en"); assert.equal(w.asked.fallbackLanguage, "te", "if the file vanished, the multilingual model gets the real language");
+  V.listen({ engine: "clinical", language: "en" });
+  assert.notEqual(w.asked.model, ONE);
 });
 
-test("pause cutting is offered only with the one model on a build that has it", () => {
+test("switched off, the file is ignored", async () => { assert.notEqual((await ready({ smd_voice_one: "0" })).SMD_VOICE.pickModel("te"), ONE); });
+
+test("the background download: only when missing, never twice, never on mobile data", async () => {
+  let n = 0, have = false; const N = { whisperModelInstalled: async (k) => ({ installed: k === ONE && have }), downloadWhisperModel: async (k) => { n++; assert.equal(k, ONE); have = true; return {}; } };
+  const V = voice({}, N).SMD_VOICE;
+  assert.equal(await V.prepareOneModel(), true); assert.equal(n, 1); assert.equal(V.pickModel("te"), ONE);
+  await V.prepareOneModel(); assert.equal(n, 1);
+  n = 0; have = false; assert.equal(await voice({ smd_voice_autodl: "0" }, N).SMD_VOICE.prepareOneModel(), false); assert.equal(n, 0);
+});
+
+test("a lone full stop from a silent room never reaches the note", async () => {
+  const w = await ready({}), got = []; w.SMD_VOICE.listen({ engine: "clinical", language: "auto", onFinal: (t) => got.push(t) });
+  for (const t of [".", " . ", "you", "ఓకే.", "ஆமாம்."]) w.asked.onFinal(t);
+  assert.deepEqual(got, ["", "", "", "ఓకే.", "ஆமாம்."]);
+});
+
+test("pause cutting is offered only with the one model on a build that has it", async () => {
   const can = { whisperCanFlushAtPause: () => true, flushWhisperAtPause() {} };
-  assert.equal(typeof voice({ smd_voice_one: "1" }, can).SMD_VOICE.listen({ engine: "clinical" }).flushAtPause, "function");
-  assert.equal(voice({ smd_voice_one: "1" }, { whisperCanFlushAtPause: () => false }).SMD_VOICE.listen({ engine: "clinical" }).flushAtPause, undefined);
-  assert.equal(voice({}, can).SMD_VOICE.listen({ engine: "clinical" }).flushAtPause, undefined);
+  assert.equal(typeof (await ready({}, can)).SMD_VOICE.listen({ engine: "clinical", language: "auto" }).flushAtPause, "function");
+  assert.equal((await ready({}, can)).SMD_VOICE.listen({ engine: "clinical", language: "en" }).flushAtPause, undefined);
+  assert.equal((await ready({})).SMD_VOICE.listen({ engine: "clinical", language: "auto" }).flushAtPause, undefined);
 });
 
-test("the model is not published: no checksum, so nothing can download", () => {
-  assert.match(read("native-bridge.js"), /"one-small-q8_0": \{[^}]*sha256: ""[^}]*windowPad: 48, noHint: true/);
+test("the file is pinned by its checksum and size", () => {
+  assert.match(read("native-bridge.js"), /"one-small-q8_0": \{[^}]*sha256: "b543f3d0155908e05a14775a271578db543b12bca4a67ab0ff633c755d1602ca", bytes: 264522468, windowPad: 48, noHint: true/);
+});
+
+test("Auto stays on the one model after an English sentence", async () => {
+  const root = { setTimeout, clearTimeout, console, localStorage: { getItem: () => null } }, asked = [];
+  root.SMD_VOICE = { oneModelReady: () => true, pickModel: (l) => (l === "en" ? "english" : ONE), modelCode: (k) => k, listen(o) { asked.push(o); return { stop() { o.onFinal("the patient has fever"); } }; } };
+  new Function("window", "self", "globalThis", read("voice-ambient.js"))(root, root, root);
+  const c = root.SMD_AMBIENT.start({ speaker: "doctor", language: "auto", chunkMs: 10, getState: () => ({}), llmExtract: null, onUpdate() {}, onTranscript() {}, onState() {}, onError() {} });
+  asked[0].onState("listening"); await delay(40); c.stop();
+  assert.ok(asked.length > 1); assert.ok(asked.every((o) => o.model === ONE), asked.map((o) => o.model).join());
 });
 
 function ambient({ atPause, every = 2, chunkMs = 60 }) {
@@ -85,9 +115,3 @@ test("short pieces do not make the note redraft more often", async () => {
   assert.equal(seen.refines.length, 1); ctl.stop();
 });
 
-test("English on Android uses the one model once it is on the phone, and the phone's own dictation until then", () => {
-  const E = voice({ smd_voice_one: "1" }).SMD_VOICE.scribeEngine;
-  assert.equal(E({ whisper: true, android: true, lang: "en", one: true, ready: true }), "clinical");
-  assert.equal(E({ whisper: true, android: true, lang: "en", one: true, ready: false }), "fast");
-  assert.equal(E({ whisper: true, android: true, lang: "en", one: false, ready: true }), "fast", "flag off: as today");
-});

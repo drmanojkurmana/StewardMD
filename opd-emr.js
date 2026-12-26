@@ -5825,7 +5825,7 @@
       onFinal: function (t) {
         var s = String(t || "");
         // GHIS + MaiK must be English — if the dictation is Telugu/Hindi, translate the final before filling.
-        if (/[ऀ-ॿఀ-౿]/.test(s) && G.SMD_AI && G.SMD_AI.translate) {
+        if (/[ऀ-ॿఀ-౿஀-௿ಀ-೿]/.test(s) && G.SMD_AI && G.SMD_AI.translate) {
           setVoiceStatus("Translating…");
           G.SMD_AI.translate(s).then(function (r) {
             put((r && r.text && !r.error) ? r.text : s, true); setVoiceStatus("");

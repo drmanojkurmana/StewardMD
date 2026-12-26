@@ -291,7 +291,9 @@
       chunkStarted = false; sawDownload = false;   // reset per-window recording gate
       // In Auto, once we've seen a chunk's language, route the next chunk to that language's model.
       var reqLang = opts.language || "auto";
-      var effLang = (reqLang === "auto" && detectedLang) ? detectedLang : reqLang;
+      // One model that hears every language (voice.js): Auto stays on it, whatever the last window was spoken in.
+      var one = !!(root.SMD_VOICE.oneModelReady && root.SMD_VOICE.oneModelReady());
+      var effLang = (reqLang === "auto" && detectedLang && !one) ? detectedLang : reqLang;
       // MODEL = best weights for the (detected) language — Telugu routes to the Telugu specialist.
       // DECODE language = "auto" in Auto mode so ONE person speaking a mixed Telugu+English+Hindi
       // utterance is transcribed in whichever language actually dominates that window (Whisper
@@ -307,7 +309,7 @@
       // Decoding "auto" is safe there and only there; the specialist stays pinned to "te" as measured.
       // Skipped when the caller pinned a model, off Clinical (the fast fallback has no model routing),
       // and after it has run once per session.
-      probing = !!(probeEnabled && !probeDone && !opts.model && engine === "clinical" &&
+      probing = !!(probeEnabled && !probeDone && !one && !opts.model && engine === "clinical" &&
                    reqLang === "auto" && detectedLang === null && root.SMD_VOICE.probeModel);
       if (probing) { routedModel = root.SMD_VOICE.probeModel(); decodeLang = "auto"; }
       // Tell the caller which on-device model this chunk will use (for the "which model" chip).
@@ -492,6 +494,7 @@
     function teardown() {
       if (!running) return false;
       stopping = true;
+      if ((opts.language || "auto") !== "en") setTimeout(function () { try { if (root && root.SMD_VOICE && root.SMD_VOICE.prepareOneModel) root.SMD_VOICE.prepareOneModel(); } catch (e) {} }, 15000);
       if (tmr) { clearTimeout(tmr); tmr = null; }
       if (chunkTimer) { clearTimeout(chunkTimer); chunkTimer = null; }
       if (fbTimer) { clearTimeout(fbTimer); fbTimer = null; }
