@@ -8,7 +8,7 @@ assert.match(js, /\.db-liv2 \.db-az\{height:auto/);
 assert.match(js, /body\.db-lock #smdAzStrip\{display:none!important\}/);
 // counts never flash 0
 assert.doesNotMatch(js, /data-count="412224">0</);
-assert.match(js, /data-count="412224">4,12,224</);
+assert.match(js, /data-count="0"/);
 assert.doesNotMatch(js, /requestAnimationFrame\(step\)/);
 // search field: short placeholder, icon above input, X only with text
 assert.match(js, /placeholder="Search drug or brand"/);
@@ -22,6 +22,6 @@ assert.match(js, /\.db-liv2\.db-searching \.db-hero\{position:sticky/);
 assert.match(js, /function hl\(text, q\)/); assert.match(js, /hl\(bd\.brand, q2\)/);
 // symmetric X when icon overlays the wrap
 assert.match(tg, /field = ir\.left >= wr\.left - 2 \? wrap : host/);
-assert.match(idx, /api\.js\?v=[^"]*-drgaz1/); assert.match(idx, /smd-tab-glide\.js\?v=tg9/);
+assert.match(idx, /api\.js\?v=[^"]*-drgaz1/); assert.match(idx, /smd-tab-glide\.js\?v=tg\d+/);
 assert.match(sw, /-drgaz1-/);
 console.log("drugs-az-search assertions pass");

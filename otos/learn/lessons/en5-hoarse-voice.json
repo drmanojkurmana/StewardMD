@@ -1,0 +1,251 @@
+{
+  "id": "en5-hoarse-voice",
+  "unit": "en5",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "AAO-HNSF 2018: laryngoscopy within 4 weeks (or immediately for serious cause/red flags); avoid routine antibiotics, oral steroids or empirical PPIs",
+      "NICE NG12: urgent 2-week suspected cancer referral for unexplained persistent hoarseness aged 45 and over",
+      "Vocal nodules at junction of anterior 1/3 and posterior 2/3 causing hourglass closure; first-line treatment is voice therapy"
+    ]
+  },
+  "competencies": ["EN4.40", "EN4.41"],
+  "title": {
+    "en": "Hoarse voice and benign vocal fold lesions",
+    "hi": "बैठी आवाज़ (hoarseness) और सौम्य स्वर रज्जु घाव"
+  },
+  "idea": {
+    "en": "Most short-lived hoarseness is viral laryngitis. Visualise the vocal folds if hoarseness persists beyond 4 weeks (or sooner with red flags), and avoid routine antibiotics, steroids or reflux tablets before looking.",
+    "hi": "अधिकतर थोड़े समय की बैठी आवाज़ वायरल लैरिंजाइटिस होती है। अगर यह 4 सप्ताह से ज़्यादा चले (या चेतावनी लक्षण हों तो जल्दी) तो स्वर रज्जुओं को देखें, और बिना देखे नियमित एंटीबायोटिक, स्टेरॉइड या एसिड की दवाएँ न दें।"
+  },
+  "see": {
+    "img": "learn/media/en5-hoarse-voice.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Two laryngoscopy views comparing abduction and phonatory adduction of vocal cord nodules: symmetric pale bumps sit at the junction of the anterior one-third and posterior two-thirds of both vocal folds, producing an hourglass closure gap on phonation.",
+      "hi": "दो लैरिंजोस्कोपी दृश्य जो वोकल कॉर्ड नोड्यूल्स के खुलने (abduction) और मिलने (adduction) की तुलना दिखा रहे हैं: दोनों स्वर रज्जुओं के आगे के एक-तिहाई और पीछे के दो-तिहाई जोड़ पर एक जैसी हल्की गाँठें हैं, जिनसे बोलते समय आवरग्लास जैसा अंतराल बनता है।"
+    },
+    "caption": {
+      "en": "Symmetric bilateral vocal fold nodules at the striking zone, open on breathing and creating an hourglass gap during phonation.",
+      "hi": "दोनों ओर एक जैसी वोकल फ़ोल्ड नोड्यूल्स (striking zone पर): साँस लेते समय खुली हुई और बोलते समय आवरग्लास जैसा अंतराल बनाती हुई।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.225,
+        "y": 0.45,
+        "label": {
+          "en": "Bilateral nodule",
+          "hi": "दोनों ओर की नोड्यूल (bilateral nodule)"
+        },
+        "note": {
+          "en": "Paired callous swellings at the junction of the anterior third and posterior two-thirds, caused by repeated voice strain.",
+          "hi": "आवाज़ के बार-बार दबाव से आगे के एक-तिहाई और पीछे के दो-तिहाई के जोड़ पर बनने वाली जोड़ीदार सख़्त गाँठें।"
+        }
+      },
+      {
+        "x": 0.255,
+        "y": 0.5,
+        "label": {
+          "en": "Open glottis",
+          "hi": "खुला ग्लॉटिस (open glottis)"
+        },
+        "note": {
+          "en": "During breathing both folds abduct cleanly, leaving a wide airway behind the nodules.",
+          "hi": "साँस लेते समय दोनों रज्जु ठीक से खुल जाती हैं और गाँठों के पीछे वायुमार्ग चौड़ा रहता है।"
+        }
+      },
+      {
+        "x": 0.76,
+        "y": 0.4,
+        "label": {
+          "en": "Anterior gap",
+          "hi": "आगे का अंतराल (anterior gap)"
+        },
+        "note": {
+          "en": "Part of the hourglass closure pattern: air leaks in front of and behind the touching nodules, making the voice raspy and breathy.",
+          "hi": "आवरग्लास पैटर्न का हिस्सा: सटी हुई गाँठों के आगे और पीछे से हवा निकलती है, जिससे आवाज़ भारी और साँस भरी लगती है।"
+        }
+      },
+      {
+        "x": 0.76,
+        "y": 0.54,
+        "label": {
+          "en": "Posterior gap",
+          "hi": "पीछे का अंतराल (posterior gap)"
+        },
+        "note": {
+          "en": "Voice therapy and vocal hygiene are first-line; microsurgery is reserved for persistent fibrotic lesions after therapy.",
+          "hi": "वॉइस थेरेपी और आवाज़ की देखभाल पहला इलाज है; माइक्रोसर्जरी केवल थेरेपी के बाद न ठीक होने वाली सख़्त गाँठों के लिए है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Vocal fold vibration needs a supple superficial lamina propria (Reinke's space). Swelling, mass, stiffness or poor nerve movement breaks the ripple and produces dysphonia (hoarseness).",
+        "hi": "स्वर रज्जुओं के कंपन के लिए लचीली सुपरफ़िशियल लैमिना प्रोप्रिया (Reinke's space) ज़रूरी है। सूजन, गाँठ, कड़ापन या तंत्रिका की कमज़ोरी कंपन बिगाड़कर आवाज़ बैठा देती है।"
+      },
+      {
+        "en": "Acute viral laryngitis gives diffuse red, mildly swollen folds and usually clears within 1 to 2 weeks with voice rest, fluids and humidification. Avoid whispering and throat clearing.",
+        "hi": "एक्यूट वायरल लैरिंजाइटिस में दोनों रज्जु लाल और हल्की सूजी होती हैं; यह प्रायः 1 से 2 सप्ताह में आराम, पानी और भाप से ठीक हो जाता है। फुसफुसाने और बार-बार गला साफ़ करने से बचें।"
+      },
+      {
+        "en": "Do not prescribe routine antibiotics, oral corticosteroids or anti-reflux drugs for hoarseness before visualising the larynx, unless there is a clear confirmed indication.",
+        "hi": "बिना लैरिंक्स देखे और स्पष्ट कारण की पुष्टि के बिना बैठी आवाज़ में नियमित एंटीबायोटिक, ओरल स्टेरॉइड या एसिड की दवाएँ न लिखें।"
+      },
+      {
+        "en": "Visualise the larynx (flexible nasendoscopy or rigid laryngoscopy) if dysphonia fails to improve within 4 weeks, or sooner with red flags: smoker or heavy drinker, dysphagia, odynophagia, haemoptysis, [[stridor]], neck lump, recent neck or chest surgery, or professional voice user.",
+        "hi": "यदि बैठी आवाज़ 4 सप्ताह में न सुधरे, या चेतावनी लक्षण (धूम्रपान/शराब, निगलने में कठिनाई या दर्द, खून की खाँसी, [[stridor]], गर्दन की गाँठ, हाल की गर्दन/छाती सर्जरी, या पेशेवर गायक/शिक्षक) हों तो जल्दी लैरिंजोस्कोपी करें।"
+      },
+      {
+        "en": "Compare the classic benign lesions at the junction of the anterior one-third and posterior two-thirds (maximum impact zone): vocal nodules are bilateral and symmetric (hourglass gap), whereas a vocal polyp is usually unilateral and translucent or haemorrhagic.",
+        "hi": "आगे के एक-तिहाई और पीछे के दो-तिहाई जोड़ (सर्वाधिक टकराव क्षेत्र) के सामान्य सौम्य घाव: वोकल नोड्यूल्स दोनों ओर एक जैसी होती हैं (आवरग्लास अंतराल), जबकि वोकल पॉलिप आमतौर पर एक ओर और पारदर्शी या खून भरा होता है।"
+      },
+      {
+        "en": "Reinke's oedema is diffuse, bilateral, boggy fluid swelling of the folds, strongly linked to smoking and voice strain; stopping smoking and voice therapy are central before any surgery. A contact granuloma sits posteriorly over the vocal process of the arytenoid.",
+        "hi": "राइंके एडिमा (Reinke's oedema) दोनों रज्जुओं की ढीली, पनीली सूजन है, जो धूम्रपान और आवाज़ के तनाव से जुड़ी होती है; किसी सर्जरी से पहले धूम्रपान छोड़ना और वॉइस थेरेपी ज़रूरी है। कॉन्टैक्ट ग्रैनुलोमा पीछे एरीटेनॉइड के वोकल प्रोसेस पर बनता है।"
+      },
+      {
+        "en": "Always arrange an urgent suspected cancer pathway (within 2 weeks) for unexplained persistent hoarseness in anyone aged 45 years or older.",
+        "hi": "45 वर्ष या उससे अधिक उम्र के व्यक्ति में अज्ञात कारण से लगातार बैठी आवाज़ के लिए तुरंत कैंसर जाँच मार्ग (2 सप्ताह के भीतर) भेजें।"
+      }
+    ],
+    "analogy": {
+      "en": "Vocal folds work like guitar strings. A swollen viral string sounds dull briefly; calluses (nodules) keep the strings from touching evenly until you retrain how hard you pluck them.",
+      "hi": "स्वर रज्जु गिटार के तार जैसे काम करते हैं। वायरल सूजन से तार कुछ समय के लिए धीमे बजते हैं; गाँठें (नोड्यूल्स) उन्हें बराबर मिलने से रोकती हैं जब तक आवाज़ इस्तेमाल करने का तरीका न सुधारा जाए।"
+    }
+  },
+  "spot": [
+    {
+      "en": "A smoker over 45 with hoarseness for 3 weeks or more needs laryngoscopy, not another course of antibiotics or cough syrup.",
+      "hi": "45 से अधिक उम्र के धूम्रपान करने वाले में 3 सप्ताह से बैठी आवाज़ को एंटीबायोटिक या खाँसी के सिरप की नहीं, लैरिंजोस्कोपी की ज़रूरत है।"
+    },
+    {
+      "en": "Symmetric nodules in a teacher or singer improve dramatically with structured voice therapy; rushing to excise them risks vocal fold scarring.",
+      "hi": "शिक्षक या गायक की दोनों ओर की नोड्यूल्स वॉइस थेरेपी से काफ़ी सुधर जाती हैं; जल्दबाज़ी में ऑपरेशन से रज्जु पर दाग़ (scarring) पड़ सकता है।"
+    },
+    {
+      "en": "A rough white patch (leukoplakia) or reduced mucosal wave on stroboscopy warns of possible dysplasia or early carcinoma requiring biopsy.",
+      "hi": "खुरदुरा सफ़ेद धब्बा (leukoplakia) या स्ट्रोबोस्कोपी पर कमज़ोर म्यूकोसल वेव डिस्प्लेसिया या शुरुआती कैंसर की चेतावनी है और बायोप्सी माँगता है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Ask every hoarse patient four questions: duration, smoking or alcohol, swallowing pain or weight loss, and neck lumps.",
+      "hi": "बैठी आवाज़ वाले हर मरीज़ से चार सवाल पूछें: अवधि, धूम्रपान या शराब, निगलने में दर्द या वज़न घटना, और गर्दन की गाँठ।"
+    },
+    {
+      "en": "Give simple vocal hygiene advice: hydrate well, stop shouting and whispering, avoid frequent throat clearing and stop smoking.",
+      "hi": "सरल वॉइस हाइजीन सलाह दें: पानी पीते रहें, चिल्लाना और फुसफुसाना बंद करें, बार-बार गला साफ़ न करें और धूम्रपान छोड़ें।"
+    }
+  ],
+  "remember": {
+    "en": "Visualise the folds for hoarseness lasting over 4 weeks (or earlier with red flags, and urgent 2-week referral if aged 45 or over); nodules respond first to voice therapy.",
+    "hi": "4 सप्ताह से अधिक बैठी आवाज़ में स्वर रज्जु देखें (चेतावनी लक्षण हों तो पहले, और 45 वर्ष से अधिक में 2 सप्ताह के भीतर रेफ़रल); नोड्यूल्स का पहला इलाज वॉइस थेरेपी है।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "What is the recommended first-line management for a primary school teacher with bilateral vocal fold nodules?",
+        "hi": "दोनों ओर वोकल फ़ोल्ड नोड्यूल्स वाली प्राथमिक शिक्षिका का पहला अनुशंसित इलाज क्या है?"
+      },
+      "o": [
+        {
+          "en": "Immediate laser excision",
+          "hi": "तुरंत लेज़र सर्जरी"
+        },
+        {
+          "en": "Ten days of oral steroid",
+          "hi": "10 दिन ओरल स्टेरॉइड"
+        },
+        {
+          "en": "Structured voice therapy",
+          "hi": "नियमित वॉइस थेरेपी"
+        },
+        {
+          "en": "Empirical proton pump drug",
+          "hi": "बिना जाँच एसिड की दवा"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Voice therapy with vocal hygiene treats the underlying phonotrauma and resolves most nodules without scarring. Immediate excision risks permanent mucosal stiffness and voice loss.",
+        "hi": "वॉइस थेरेपी और आवाज़ की देखभाल मूल दबाव को दूर कर अधिकतर नोड्यूल्स को बिना दाग़ के ठीक कर देती है। तुरंत सर्जरी से स्थायी कड़ापन और आवाज़ ख़राब होने का जोखिम रहता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which diffuse bilateral swelling of the vocal folds is strongly associated with heavy smoking?",
+        "hi": "स्वर रज्जुओं की कौन-सी फैली हुई दोनों ओर की सूजन भारी धूम्रपान से गहराई से जुड़ी है?"
+      },
+      "o": [
+        {
+          "en": "Intracordal mucus cyst",
+          "hi": "इंट्राकॉर्डल म्यूकस सिस्ट"
+        },
+        {
+          "en": "Posterior contact granuloma",
+          "hi": "पोस्टीरियर कॉन्टैक्ट ग्रैनुलोमा"
+        },
+        {
+          "en": "Reinke's oedema",
+          "hi": "राइंके एडिमा"
+        },
+        {
+          "en": "Haemorrhagic vocal polyp",
+          "hi": "रक्तस्रावी वोकल पॉलिप"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Reinke's oedema fills the superficial lamina propria of both folds with gelatinous fluid and is strongly linked to smoking. A contact granuloma sits posteriorly over the arytenoid vocal process and relates to reflux or intubation.",
+        "hi": "राइंके एडिमा दोनों रज्जुओं की सुपरफ़िशियल लैमिना प्रोप्रिया में गाढ़े तरल से बनता है और धूम्रपान से जुड़ा है। कॉन्टैक्ट ग्रैनुलोमा पीछे एरीटेनॉइड पर बनता है और रिफ़्लक्स या इंट्यूबेशन से जुड़ा होता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "According to hoarseness guidelines, what should you avoid doing routinely before laryngoscopy?",
+        "hi": "बैठी आवाज़ के दिशानिर्देशों के अनुसार, लैरिंजोस्कोपी से पहले नियमित रूप से क्या नहीं देना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Taking a smoking history",
+          "hi": "धूम्रपान का इतिहास लेना"
+        },
+        {
+          "en": "Prescribing routine antibiotics",
+          "hi": "नियमित एंटीबायोटिक लिखना"
+        },
+        {
+          "en": "Advising adequate hydration",
+          "hi": "पर्याप्त पानी की सलाह देना"
+        },
+        {
+          "en": "Palpating the neck nodes",
+          "hi": "गर्दन के लिम्फ़ नोड टटोलना"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Routine antibiotics (as well as oral steroids or anti-reflux drugs) delay diagnosis and add harm without benefit before seeing the vocal folds. Taking a smoking history and palpating neck nodes are essential parts of assessment.",
+        "hi": "स्वर रज्जु देखे बिना नियमित एंटीबायोटिक (या स्टेरॉइड व रिफ़्लक्स दवाएँ) निदान में देरी करते हैं और अनावश्यक नुकसान पहुँचाते हैं। धूम्रपान इतिहास और गर्दन की जाँच ज़रूरी कदम हैं।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "larynx-voice"
+  },
+  "glossary": [
+    "stridor"
+  ],
+  "sources": [
+    "Stachler RJ, Francis DO, Schwartz SR, et al. AAO-HNSF Clinical Practice Guideline: Hoarseness (Dysphonia) (Update). Otolaryngol Head Neck Surg 2018;158(1_suppl):S1-S42 (https://pubmed.ncbi.nlm.nih.gov/29494321/).",
+    "NICE NG12: Suspected cancer: recognition and referral (https://www.nice.org.uk/guidance/ng12).",
+    "StewardMD endoscopy rules docs/otos/rules-scope.md (S14 to S16, S23)."
+  ]
+}

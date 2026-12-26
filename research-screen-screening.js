@@ -375,10 +375,11 @@
         if (votes[i].reviewer === "peer") peerSeen = true;
       }
       if (!selfSeen) h.push('<div class="rmd-vote-line"><span class="rmd-vote-who">You</span><span class="rmd-muted">No vote yet</span></div>');
-      if (!peerSeen) h.push('<div class="rmd-vote-line"><span class="rmd-vote-who">Reviewer 2</span><span class="rmd-peer-hidden">Hidden until both reviewers decide</span></div>');
+      /* One-person reviews decide alone; there is no second reviewer to wait for. */
+      if (!peerSeen && !st.votes.solo) h.push('<div class="rmd-vote-line"><span class="rmd-vote-who">Reviewer 2</span><span class="rmd-peer-hidden">Hidden until both reviewers decide</span></div>');
       h.push('</div>');
       if (st.votes.outcome) {
-        h.push('<p class="rmd-muted">Outcome: <strong>' + esc(st.votes.outcome) + '</strong>' + (st.votes.outcome === "pending" ? " (waiting for both reviewers)" : "") + '</p>');
+        h.push('<p class="rmd-muted">Outcome: <strong>' + esc(st.votes.outcome) + '</strong>' + (st.votes.outcome === "pending" ? (st.votes.solo ? " (your vote decides)" : " (waiting for both reviewers)") : "") + '</p>');
       }
     }
     h.push('</div>');
@@ -430,7 +431,7 @@
     } else if (notRetrieved) {
       h.push('<div class="rmd-banner rmd-banner-warn">Full text was not retrieved. This report counts under PRISMA "reports not retrieved" and cannot be assessed until retrieval.</div>');
     } else {
-      h.push('<p class="rmd-muted">Full-text stage: assess eligibility against the locked protocol. The full text viewer arrives in Phase 3; record your vote from the retrieved document.</p>');
+      h.push('<p class="rmd-muted">Full-text stage: assess eligibility against the locked protocol. Read the full paper, then record your vote here.</p>');
     }
 
     h.push(renderVotesBox());
@@ -463,7 +464,7 @@
         h.push('<button type="button" class="rmd-vote-btn rmd-vote-uncertain" data-rmd-vote="uncertain"' + (st.busy ? " disabled" : "") + '>Uncertain</button>');
         h.push('<button type="button" class="rmd-vote-btn rmd-vote-exclude" data-rmd-vote="exclude"' + (st.busy ? " disabled" : "") + '>Exclude</button>');
         h.push('</div>');
-        h.push('<p class="rmd-muted">Your vote is independent. The other reviewer cannot see it until you both decide.</p>');
+        if (!(st.votes && st.votes.solo)) h.push('<p class="rmd-muted">Your vote is independent. The other reviewer cannot see it until you both decide.</p>');
       }
     } else if (!canVote) {
       h.push('<p class="rmd-muted">Viewers see outcomes only, not votes.</p>');
@@ -740,6 +741,13 @@
         st.voteError = null;
         st.suggestion = null;
         st.announce = "";
+        /* Reports are created by title and abstract votes, so fetch them now. */
+        if (stage === "full_text") {
+          saveScreenResume();
+          load(container);
+          render(container);
+          return;
+        }
         var items = queueItems();
         st.currentId = items.length ? items[0].id : null;
         st.votesLoading = !!st.currentId;

@@ -120,7 +120,7 @@ describe("Submit (ready) screen single source of truth (BUG-09)", () => {
     assert.ok(html.indexOf("Draft</span>") >= 0, "pill says Draft, not Ready to Submit");
     assert.ok(html.indexOf("Ready to Submit</span>") < 0, "pill must not say Ready to Submit while an item is Missing");
     assert.ok(/data-rmd="submit-paper"[^>]* disabled/.test(html), "Confirm & Submit Paper stays disabled");
-    assert.ok(html.indexOf("Complete approval and checklist items above to unlock submit.") >= 0, "disabled reason is shown");
+    assert.ok(html.indexOf("Unlocks when every line in the list above says Done.") >= 0, "disabled reason is shown");
   });
 
   test("approved checklist via snapshot checklistManual counts as done even when fill counts lag", async () => {
@@ -136,9 +136,11 @@ describe("Submit (ready) screen single source of truth (BUG-09)", () => {
 
     assert.ok(html.indexOf("The reporting checklist is complete.") >= 0, "checklist item reads Done from the approval record");
     assert.ok(html.indexOf("Some reporting checklist items are still missing.") < 0, "no contradictory Missing line");
-    assert.ok(html.indexOf("Ready to Submit</span>") >= 0, "pill agrees: Ready to Submit");
-    assert.ok(/data-rmd="submit-paper"[^>]*>/.test(html) && !/data-rmd="submit-paper"[^>]* disabled/.test(html), "submit is enabled");
-    assert.ok(html.indexOf("Open the submission pack") >= 0, "primary action opens the pack");
+    assert.ok(html.indexOf("The paper still needs:") >= 0 || html.indexOf("The paper check could not finish") >= 0, "an empty approved paper is not called ready");
+    assert.ok(html.indexOf("Still to fill in below: authors") >= 0, "blank author details are named");
+    assert.ok(html.indexOf("Ready to Submit</span>") < 0, "pill agrees: not ready");
+    assert.ok(/data-rmd="submit-paper"[^>]* disabled/.test(html), "submit stays locked until every line is Done");
+    assert.ok(html.indexOf('data-rmd="sp-zip"') < 0, "no final package before every line is Done");
     assert.ok(sb.calls.some((c) => c.url.indexOf("/format-check") >= 0), "format-check runs when a manuscript exists");
   });
 
@@ -238,7 +240,7 @@ describe("Submit (ready) screen single source of truth (BUG-09)", () => {
     const container = createContainer();
     await renderReadyAsync(sb, container);
     const html = container.innerHTML;
-    assert.ok(html.indexOf("Not ready yet - 1 thing missing") >= 0, "cohort ethics mismatch must block ready heading");
+    assert.ok(/Not ready yet - \d+ things missing/.test(html), "cohort ethics mismatch must block ready heading");
     assert.ok(html.indexOf("Ethics status is &quot;Not submitted&quot; while an approval reference is filled") >= 0 || html.indexOf("Not submitted") >= 0, "mismatch guidance must appear in Missing list");
     assert.ok(html.indexOf("Record ethics approval") >= 0, "CTA points directly to ethics screen");
     assert.ok(/data-rmd="submit-paper"[^>]* disabled/.test(html), "Confirm & Submit Paper stays disabled");

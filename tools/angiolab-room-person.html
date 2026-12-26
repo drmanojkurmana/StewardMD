@@ -1,0 +1,6 @@
+<!doctype html><title>x</title><script type=module>
+/* The shared patient lying down, for tools/angiolab-room.py: serve the repo, open this page, save JSON.stringify(window.R). */
+import * as M from '/specialty-patient.mjs';const T=M.THREE;const P=await M.createPatient({who:'man2',light:true});if(P.dress)P.dress('exam');P.set({pose:'supine',head:{yaw:0,pitch:0},face:{act:'closed'},eyes:{closed:true}},true);await new Promise(r=>setTimeout(r,500));P.root.updateMatrixWorld(true);
+const out=[];P.root.traverse(n=>{if(!n.isMesh||!n.visible)return;const g=n.geometry,c=g.attributes.position.count,a=new Float32Array(c*3),v=new T.Vector3();for(let i=0;i<c;i++){n.getVertexPosition(i,v);v.applyMatrix4(n.matrixWorld);a[i*3]=-v.z*1000;a[i*3+1]=-v.x*1000;a[i*3+2]=v.y*1000}const idx=g.index?Array.from(g.index.array):[...Array(c).keys()];const uv=g.attributes.uv?Array.from({length:c*2},(_,i)=>i%2?g.attributes.uv.getY(i>>1):g.attributes.uv.getX(i>>1)):null;out.push({name:n.name+':'+n.material.name,p:Array.from(a),i:idx,uv})});
+const at={};for(const k of['head','neck01','spine01','upperarm01R','upperarm01L','wristR','upperleg01R','footR'])try{const v=P.at(k);at[k]=[-v.z*1000,-v.x*1000,v.y*1000]}catch(e){}
+window.R={at,out};document.title='done'</script>

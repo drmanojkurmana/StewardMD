@@ -5,6 +5,39 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-26 · The 3D onboarding goes into the app, in place of who, story and toolkit
+- **Decision.** Owner: "merge ship it". `onboard-3d.html` (one offline file built from `vault/design/onboarding-3d`) opens in its own
+  frame through `onboard-3d.js`, at step 10 of `onboard-v2.js`. It hands back role, specialty and the tool that opens first; the Pro step,
+  sign-in, the setup questions and Home pins go on as before. Flag `smd_ob3d`, default ON, `"0"` turns it off.
+- **Why a frame.** Neither side's styles or scripts can reach the other, and closing it gives the graphics memory back at once.
+- **Never stuck.** No WebGL 2, under 3 GB of memory, reduced motion, not ready in 12 seconds, an early error or a lost graphics context
+  all lead to the steps it replaced. "Another specialty" opens the live picker with all 56.
+- **Trade-off.** 1.1 MB more in the bundle (three.js and the swarm stories are in it a second time).
+- **Status.** Shipped on the owner's word before a doctor signed `vault/design/onboarding-3d/REVIEW.md`; that sign-off is still open.
+  Recovery point: tag `before-ob3d-20261226`.
+
+## 2026-12-25 · Psychē: tests we may ship, and where patient details stay
+- **Decision.** Psychē ships only tests that are public domain or built by us: the IPIP Big Five statements, and tasks made
+  from published methods with our own layouts, words and shapes. Licensed tests are named in a guide with who gives them,
+  and none of their items, cards or norms are included. Results are raw numbers with no cut-off.
+- **Decision.** The clinic list stays on the phone, encrypted per account. Nothing is sent, and a notification never holds a
+  patient label.
+- **Why.** The owner asked for every test that needs no licence. Test publishers restrict their items, and a phone task has no
+  Indian norms, so a cut-off would mislead.
+- **Trade-off.** A new phone starts with an empty list. Hindi speakers get the personality statements in English, because no
+  tested Hindi version was found.
+- **Status.** Merged 2026-12-25, hidden the same day, shown to every doctor from 2026-12-26 on the owner's word. The owner checked the content on 2026-12-26 and had the draft labels removed; no psychiatrist has signed it off. See [[Psyche]].
+
+## 2026-12-22 · ResearchMD: one readiness list, one submission package
+- **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal
+  package (one ZIP). The old JSON package button opens Submit. The answers on Submit replace older declarations inside the
+  packaged paper. Real projects never get a made-up manuscript number, DOI or statement; tutorials get no package.
+- **Why.** Two readiness systems disagreed, so a beginner could never reach a package (Sim B). Case reports, reviews and
+  theses had gates they could not pass.
+- **Also.** A repeat reference is stored and flagged as a duplicate, not skipped, so PRISMA counts are true.
+- **Trade-off.** Payments, pilots (0 of 3) and the clinical and statistician sign-off are still open.
+- **Status.** PR #3207. Proof: `test/run-research-atoz-ui.mjs <kind>` for 11 study types. See [[ResearchMD]].
+
 ## 2026-12-22 · EndoVision 3D: shapes stay in code, one surface per lesion, measured colour
 - **Decision.** The 3D engine (`endolab-gl.js`) was rewritten: each lesion is one surface grown out of the wall, tissue colours are
   fitted to real frames, and the same 3D polyp is drawn over the real video. No Blender, Sculta or FLiTo files ship.
@@ -13096,6 +13129,20 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
 - Left as is by owner: AI-drafted content labels, the 47 PUBLIC-RELEASE-GATE waivers, Play Billing (later),
   non-commercial image licences (after 11 Dec 2026).
 
+## 2026-12-13 - PrepNucleus 10x: The Daily for everyone, usage counters, one points system and leagues, lean home
+Owner approved Bets 1, 3, 4, 5, 6 of vault/plans/prep-competitor-audit-2026-12-12.md (not Bet 2, the doctor-checked
+core bank). Daily window chosen by the owner: 19:00 to 23:00 IST. Choices made in the build:
+- The Daily needs a sign-in, not Arena consent; the public board stays consent-first (non-players count in rank and
+  percentile, see only their own). Old sprint ids keep consent, so stored boards do not change meaning.
+- Usage counters are counts by hashed id with a fixed surface list, never question ids or text; max-merge so a resend
+  cannot inflate. Cost: at most one small D1 upsert per student per 10 min of use.
+- Leagues are default ON but anonymous ("Student 4f2a") until the student shows a short name; Leave deletes the rows.
+  Points are the phone's own count, capped and only raised within a week (the cohort board's trust model).
+- Points reward effort as well as accuracy (1 an answer, 1 more when right) so hard questions are not avoided.
+- The lean home hides rows, never removes them; the counters decide what comes back after 60 days.
+- Owner, mid-build: the result screens must feel premium (motion, achievement, celebration): dark stage, drawn ring,
+  count-up, badge, confetti once per Daily for a strong night; reduced motion shows the final state.
+
 ## 2026-12-13 - Android book search in Rust; Cox stats in Rust (owner: "1.,3 complete both and OTA")
 - Android uses the same `rust/maik-book` core as iOS through a JNI plugin; the .so files are committed (built on a GitHub runner) so an Android app build needs no Rust, like the iOS xcframework. Only Android builds with the plugin use it; on any Rust open failure Android falls back to the old WebView book. Needs a new Android app build; the JS side ships by OTA and stays inert until then.
 - Statistics: only the Cox fit moved to Rust (`research-stats-rust.js`), as a line-for-line port of the JS Newton loop so results stay identical; the rest of `research-stats.js` stays JS (KM/log-rank measured as fast or faster in JS). Not the `run_json` models of `rust/research-stats` (different convergence rules would change published numbers). Flag `smd_research_stats_rust` default ON, "0" = JS.
@@ -13498,3 +13545,29 @@ their own proof (`queueSelfProved`). Deck backups get a second key when `PREP_DE
 `ownerOK` also accepts an `owner` custom claim (`scripts/set-owner-claims.mjs`).
 
 **Why.** WardSynQ browsers, patients and gateways cannot attest; anonymous and credential-less calls stay refused.
+
+## 2026-12-24 · Otós (Ear, Nose and Throat) ships ON for all and free
+
+**Decision.** Otós is the fourth host on the specialty engine: Learn, Test and four labs (Hearing, Vertigo, Ear, Scope).
+ON for everyone and free at both levels while the app is in testing (owner). Content is ai_drafted with the draft mark on.
+
+**Why.** ENT had questions and lessons but nothing to practise on. The labs compute their findings from rules, so tests
+agree with each other, and need no patient photographs (no eardrum image set has a confirmed licence).
+
+**Rule.** A camera cannot mirror. The larynx is drawn front-down for the flexible scope, front-up for the mirror view.
+See [[Otós]].
+
+## 2026-12-23 · AnatoScale multi-scale 3D viewer inside RadioAnatome
+
+**Decision.** Added AnatoScale (`anatoscale-loader.js`, `anatoscale.mjs`, `anatoscale.css`, `atlas-pipeline/anatoscale_pack.mjs`, `atlas/anatoscale/`) behind `smd_anatoscale` (default ON; `?anatoscale=0` disables). Uses a separate `.atlas-as-card` catalog card, dedicated `anatoscale-v1` cache, and renders credits only on `#asInfo`. Does not alter `atlas/modules.json` or `atlas/3d/`.
+
+**Why.** Bridges whole-body anatomy (including 201 named muscles via `_MID`), regional dissections linked to RadioAnatome CT/MRI slices, and 16 molecular drug targets and organelles in a single lazy-loaded viewer without increasing boot payload or touching existing 3D assets.
+
+## 2026-12-24 · AnatoMotion viewer: one dark or light mode for the whole screen
+
+**Decision.** The viewer's sun / moon button now drives the sheet, buttons and labels as well as the 3D stage (before, the
+sheet kept the app's theme). Nearby muscles are drawn much more solid and open over the chosen muscle. After 2 s idle only
+the boxes behind the labels melt away; the words stay readable.
+
+**Why.** Owner, with two phone pictures: muscles not clearly visible, buttons not right for dark or light, "not too dark or
+not too light keeping same premiumness".

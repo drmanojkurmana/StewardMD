@@ -55,7 +55,7 @@
         resolve(val);
       }
       var opts = ctrl ? { signal: ctrl.signal, headers: {} } : { headers: {} };
-      var _hp = (async function(){ try{ var u=window.firebase&&window.firebase.auth&&window.firebase.auth().currentUser; if(u) opts.headers.Authorization='Bearer '+await u.getIdToken(); }catch(e){} try{ if(window.firebase&&window.firebase.appCheck){ var r=await window.firebase.appCheck().getToken(false); if(r&&r.token) opts.headers['X-Firebase-AppCheck']=r.token; } }catch(e){} })();
+      var _hp = (async function(){ try{ var tk=window.SMD_SSO&&await window.SMD_SSO.savedToken(); if(tk) opts.headers.Authorization='Bearer '+tk; }catch(e){} try{ if(window.firebase&&window.firebase.appCheck){ var r=await window.firebase.appCheck().getToken(false); if(r&&r.token) opts.headers['X-Firebase-AppCheck']=r.token; } }catch(e){} })();
       var p;
       p = _hp.then(function(){ return f(path, opts); });
       Promise.resolve(p)

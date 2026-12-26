@@ -130,8 +130,18 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   (`rc-flow.json`), 46 cuts. Source frames 20905-21085 are kept out: they show a possible real polyp the case does not list.
   Polyps are raised out of the wall in the `endolab-live.js` shader (`lesion()`, one at a time, the nearest);
   `st.wallId` names it so `drawFindings` does not draw it again. Without WebGL the drawn polyps come back.
-- **Real view is on for every new case (`edl60`):** the button hides it for the current case only and saves nothing. The
-  kill switch is now `smd_endolab_video` = `"off"`; a `"0"` saved by the older button is ignored on purpose.
+- **Cases open in the 3D models (`edl73`, 2026-12-23):** the owner could not find the new models, because Real view was on
+  for every case (`edl60`) and hid them behind a button labelled "Frames". The button now says "Real view" and is remembered
+  (`smd_endolab_view` = `"real"`). Without WebGL, and in the quiz and Earlier look, the real frames show. The kill switch
+  for frames is still `smd_endolab_video` = `"off"`.
+- **Throat, gullet and ulcers redone (`edl74`, 2026-12-23):** the space before the larynx is wide (`THROAT`), so the larynx
+  fills the view. Ulcers wear the AI-made `lx-f-<class>-bulb-04.jpg` pictures, fetched when one comes into view (`uSkin`,
+  `uT4`); the crater follows their outline (`ULCER_EDGE`), Ia and Ib fade between the clean and the bleeding picture with
+  `st.bleedFilm`, and the picture is turned so blood runs to the dependent side. Until a picture loads the drawn base shows.
+  Helium blind score, realism: old 3.7, new 4.8, photos 9.4. Weakest: gullet with little air (3), no epiglottis.
+- **Epiglottis and low-air oesophagus (`edl75`, 2026-12-24):** `buildEpiglottis` is a closed leaf on the front wall at 12.5 cm,
+  seen as an arch until the tip passes it; the model has no contact with it. With little air the oesophagus closes in unequal
+  folds with creases (`cre` in `wallAt`), and `hug` in the shader fills the light where the wall lies against the lens.
 - **Real-video OGD and real lesions (`edl17`):** the diagnostic OGD case draws the oesophagus, Z-line and gastric body
   from 239 HyperKvasir labelled-video frames (`og-NNN.jpg`, `og.json`, frames top-down; `scripts/endolab-realogd.py`;
   dark frames marked unclear). D2 (og-239..272, `scripts/endolab-realogd-d2.py`) is real too. The pharynx and UOS
@@ -281,3 +291,18 @@ The simulated vessel feeds 16 linked flow cells. Blood travels toward a pool who
 Clip tips sample the bed height. A tip near the segment occupied by a prior clip stops above it and blocks deployment. This check covers tip contact only. The shaft and tissue do not have a full collision solver. During division the tissue bridge narrows unevenly around the loop. The final underside follows the same mesh into release.
 
 The four lumen outlines use 16 radial brightness samples per image. The first uses a cropped frame from a locally authorized endoscopy clip. The others use the credited REAL-Colon frames rc-147, rc-189 and rc-154 from video 001-011. Each ray ends at a mean RGB intensity above 105 or the sampling limit. The renderer normalizes, bounds and smooths radial variation before blending it into a fold. Assignments to simulated sites are illustrative. The images provide no metric depth, confirmed segment correspondence or patient-specific 3D reconstruction. No personal source images ship in the app.
+
+## Throat, retroflexion and stomach against real frames (`edl76`, 2026-12-25)
+
+Compared side by side with the HyperKvasir frames already in the atlas (retroflex stomach, pylorus, Z-line, caecum).
+
+- **Sculpted throat:** `assets/endolab/throat.bin` (190 KB, made by `tools/endolab-throat.py` from the Otós larynx) replaces the painted
+  plate and the epiglottis from about 9.8 to 14 cm. The larynx is pushed forward as the tip slides behind it, the slit is the wall's own
+  ring at `PLATE + 0.6`, and slipping through it gives a short red-out (`veil`). A throat frame costs about a fifth of the plate's.
+  Off: localStorage `smd_endolab_throat` = `"0"`. Until the file has loaded, or if it fails, the plate is drawn.
+- **Retroflexion (`retroField`):** folds gathered at the cardia that run out, fork and wander, a lip round the shaft, a black shaft.
+  Worked out once per shaft size and air, then only placed each frame.
+- **Gastric body:** nine rugae with sharp creases (`ruga`), bent by slow waves; the lesser curve stays smooth.
+- **Antrum, pylorus, caecum:** detail and wet film are laid on from the front where the wall faces the lens, so they no longer streak
+  into rays; the bulb beyond the pylorus is dark; the taeniae on the caecal pole are low, curved bands.
+- **Not done:** a real phone, a gastroenterologist's review. The draft mark stays.

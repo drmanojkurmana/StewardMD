@@ -1,0 +1,646 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "terms": {
+  "en1-abg": {
+   "term": {
+    "en": "air-bone gap (ABG)",
+    "hi": "एयर-बोन गैप (air-bone gap, ABG)"
+   },
+   "def": {
+    "en": "Air-conduction threshold minus bone-conduction threshold at the same frequency, in dB. A gap of 15 dB or more at one frequency, or 10 dB or more across three frequencies, points to conductive disease in the outer or middle ear.",
+    "hi": "एक ही आवृत्ति पर एयर कंडक्शन (air conduction) थ्रेशोल्ड घटा बोन कंडक्शन (bone conduction) थ्रेशोल्ड, dB में। एक आवृत्ति पर 15 dB या ज़्यादा, या तीन आवृत्तियों पर 10 dB या ज़्यादा का अंतर बाहरी या मध्य कान की कंडक्टिव (conductive) बीमारी दिखाता है।"
+   }
+  },
+  "en1-pta": {
+   "term": {
+    "en": "pure-tone average (PTA)",
+    "hi": "प्योर-टोन एवरेज (pure-tone average, PTA)"
+   },
+   "def": {
+    "en": "The arithmetic mean of air-conduction thresholds in one ear. WHO 2021 grades hearing loss on PTA4 (500, 1000, 2000 and 4000 Hz) in the better ear; PTA3 uses 500, 1000 and 2000 Hz.",
+    "hi": "एक कान के एयर कंडक्शन थ्रेशोल्ड का औसत। WHO 2021 बेहतर कान के PTA4 (500, 1000, 2000 और 4000 Hz) से सुनवाई की कमी तय करता है; PTA3 में 500, 1000 और 2000 Hz लेते हैं।"
+   }
+  },
+  "en1-endolymph": {
+   "term": {
+    "en": "endolymph",
+    "hi": "एंडोलिम्फ (endolymph)"
+   },
+   "def": {
+    "en": "Potassium-rich fluid filling the membranous labyrinth (scala media, semicircular canals, utricle and saccule). The stria vascularis maintains it at about +80 mV so hair cells depolarise when stereocilia bend.",
+    "hi": "पोटैशियम से भरपूर द्रव जो झिल्लीदार लेबरिंथ (scala media, अर्धवृत्ताकार नलिकाएँ, utricle और saccule) को भरता है। Stria vascularis इसे लगभग +80 mV पर रखती है जिससे stereocilia मुड़ने पर हेयर सेल सक्रिय होते हैं।"
+   }
+  },
+  "en1-compliance": {
+   "term": {
+    "en": "static admittance (compliance)",
+    "hi": "स्टैटिक एडमिटेंस (static admittance / compliance)"
+   },
+   "def": {
+    "en": "How easily acoustic energy flows across the eardrum and middle ear at peak pressure, measured in mL (mmho) with a 226 Hz probe tone. Adult normal range is roughly 0.3 to 1.6 mL.",
+    "hi": "पीक दबाव पर कान के पर्दे और मध्य कान से ध्वनि ऊर्जा कितनी आसानी से गुज़रती है, इसे 226 Hz प्रोब टोन से mL (mmho) में नापते हैं। वयस्क सामान्य सीमा लगभग 0.3 से 1.6 mL है।"
+   }
+  },
+  "en1-transformer": {
+   "term": {
+    "en": "middle-ear transformer",
+    "hi": "मध्य कान ट्रांसफॉर्मर (middle-ear transformer)"
+   },
+   "def": {
+    "en": "The combined area ratio (large eardrum to small stapes footplate) and ossicular lever ratio that overcomes the air-to-fluid impedance mismatch, recovering about 25 to 27 dB of acoustic energy.",
+    "hi": "बड़े कान के पर्दे और छोटे stapes footplate का क्षेत्रफल अनुपात तथा अस्थिकाओं का लीवर अनुपात मिलकर हवा से द्रव की प्रतिरोध बाधा (impedance mismatch) पार करते हैं और लगभग 25 से 27 dB ऊर्जा बचाते हैं।"
+   }
+  },
+  "en1-laryngeal-crepitus": {
+   "term": {
+    "en": "laryngeal crepitus",
+    "hi": "लैरिंजियल क्रेपिटस (laryngeal crepitus)"
+   },
+   "def": {
+    "en": "Soft grating felt when the larynx is moved gently side to side with thumb and finger during neck palpation. Free glide is normal; a fixed larynx suggests tumour invasion or deep inflammation and needs urgent ENT assessment.",
+    "hi": "गर्दन टटोलते समय अंगूठे और उंगली से लैरिंक्स को धीरे इधर-उधर हिलाने पर महसूस होने वाली हल्की घिसरहट। मुक्त खिसकना सामान्य है; जकड़ा लैरिंक्स ट्यूमर आक्रमण या गहरी सूजन बताता है और तत्काल ENT मूल्यांकन चाहिए।"
+   }
+  },
+  "en1-fnac": {
+   "term": {
+    "en": "fine needle aspiration cytology (FNAC)",
+    "hi": "फाइन नीडल एस्पिरेशन साइटोलॉजी (FNAC)"
+   },
+   "def": {
+    "en": "Cytology from a fine needle passed into a lump, ideally under ultrasound guidance, giving a rapid tissue-type result without an open biopsy scar. First tissue test for most persistent neck lumps and salivary swellings.",
+    "hi": "गाँठ में डाली गई पतली सुई (आदर्शतः अल्ट्रासाउंड मार्गदर्शन में) से कोशिका निदान, जो खुली बायोप्सी के निशान के बिना तेज़ी से ऊतक-प्रकार बताता है। अधिकतर स्थायी गर्दन गाँठों व लार ग्रंथि सूजन की पहली ऊतक जाँच।"
+   }
+  },
+  "en1-nasal-endoscopy": {
+   "term": {
+    "en": "nasal endoscopy",
+    "hi": "नेज़ल एंडोस्कोपी (nasal endoscopy)"
+   },
+   "def": {
+    "en": "Rigid or flexible scope passed through the nostril to inspect the nasal cavity, ostiomeatal complex and nasopharynx under magnification. Preparation uses a topical decongestant and local anaesthetic spray.",
+    "hi": "आवर्धन में नाक गुहा, ओस्टियोमिएटल कॉम्प्लेक्स और नासोफैरिंक्स देखने के लिए नथुने से डाला कठोर या लचीला स्कोप। तैयारी में स्थानीय डिकन्जेस्टेंट और लोकल एनेस्थेटिक स्प्रे लगता है।"
+   }
+  },
+  "en2-cerumen": {
+   "term": {
+    "en": "cerumen (ear wax)",
+    "hi": "सेरुमेन (कान का मैल)"
+   },
+   "def": {
+    "en": "Normal protective secretion of ceruminous and sebaceous glands in the outer cartilaginous ear canal. Needs removal only when symptomatic or blocking view of the drum.",
+    "hi": "बाहरी उपास्थि नली (cartilaginous canal) की ग्रंथियों का सामान्य सुरक्षात्मक स्राव। इसे केवल लक्षण होने या पर्दा न दिखने पर ही निकालें।"
+   }
+  },
+  "en2-noe": {
+   "term": {
+    "en": "necrotising otitis externa",
+    "hi": "नेक्रोटाइज़िंग ओटाइटिस एक्सटर्ना"
+   },
+   "def": {
+    "en": "Invasive skull-base infection, usually by Pseudomonas aeruginosa, in elderly, diabetic or immunocompromised patients. Classic signs are severe deep pain, canal-floor granulation and cranial nerve palsy.",
+    "hi": "बुज़ुर्ग, मधुमेह या कम प्रतिरोधकता वाले मरीज़ों में खोपड़ी के आधार (skull base) का गंभीर संक्रमण, जो प्रायः Pseudomonas aeruginosa से होता है। इसमें तेज़ गहरा दर्द, नली के फर्श पर दानेदार ऊतक (granulation) और कपाल तंत्रिका पक्षाघात (cranial nerve palsy) मिलता है।"
+   }
+  },
+  "en2-effusion": {
+   "term": {
+    "en": "middle-ear effusion",
+    "hi": "मिडिल-ईयर इफ़्यूज़न (मध्य कान में द्रव)"
+   },
+   "def": {
+    "en": "Fluid trapped in the middle ear behind an intact tympanic membrane, reducing drum mobility on pneumatic otoscopy and producing a flat type B tympanogram.",
+    "hi": "साबुत कान के पर्दे के पीछे मध्य कान में जमा द्रव, जिससे न्यूमैटिक ओटोस्कोपी (pneumatic otoscopy) पर पर्दे की गति घटती है और सपाट टाइप B टिम्पैनोग्राम (tympanogram) मिलता है।"
+   }
+  },
+  "en2-csom": {
+   "term": {
+    "en": "CSOM",
+    "hi": "CSOM (क्रॉनिक सपुराटिव ओटाइटिस मीडिया)"
+   },
+   "def": {
+    "en": "Chronic suppurative otitis media: persistent or recurrent ear discharge through a perforated tympanic membrane lasting at least 2 weeks (WHO) to 3 months.",
+    "hi": "क्रॉनिक सपुराटिव ओटाइटिस मीडिया: छिद्रित पर्दे से कम से कम 2 सप्ताह (WHO) से 3 महीने तक लगातार या बार-बार मवाद बहना।"
+   }
+  },
+  "en2-cholesteatoma": {
+   "term": {
+    "en": "cholesteatoma",
+    "hi": "कोलेस्टियाटोमा"
+   },
+   "def": {
+    "en": "A destructive sac of keratinising squamous epithelium inside the middle ear or mastoid. It erodes bone and ossicles and needs surgical eradication.",
+    "hi": "मध्य कान या मैस्टॉइड (mastoid) में केराटिन जमा करने वाली त्वचा-कोशिकाओं (squamous epithelium) की थैली। यह हड्डी और अस्थिकाओं को गलाती है और इसका इलाज केवल सर्जरी है।"
+   }
+  },
+  "en2-otosclerosis": {
+   "term": {
+    "en": "otosclerosis",
+    "hi": "ओटोस्क्लेरोसिस"
+   },
+   "def": {
+    "en": "Abnormal bone remodelling of the otic capsule, commonly at the fissula ante fenestram, that fixes the stapes footplate and causes progressive conductive or mixed hearing loss.",
+    "hi": "ओटिक कैप्सूल (otic capsule) की हड्डी का असामान्य पुनर्निर्माण, अक्सर fissula ante fenestram पर, जो स्टेपीज़ (stapes) की फुटप्लेट को जाम कर देता है और बढ़ती चालकीय (conductive) या मिश्रित बहरापन पैदा करता है।"
+   }
+  },
+  "en2-referred-otalgia": {
+   "term": {
+    "en": "referred otalgia",
+    "hi": "रेफ़र्ड ओटैल्जिया (referred otalgia)"
+   },
+   "def": {
+    "en": "Ear pain felt in a normal-looking ear because another site shares its sensory nerve supply: trigeminal V3, facial VII, glossopharyngeal IX, vagus X (auricular branch) and cervical plexus C2 to C3. Teeth, jaw joint, throat, larynx and neck must be examined.",
+    "hi": "सामान्य दिखने वाले कान में महसूस होने वाला दर्द क्योंकि अन्य अंग इसकी संवेदी तंत्रिकाएँ साझा करते हैं: ट्राइजेमिनल V3, फ़ेशियल VII, ग्लोसोफ़ैरिंजियल IX, वेगस X (ऑरिकुलर शाखा) और सर्वाइकल प्लेक्सस C2 से C3। इसलिए दाँत, जबड़े का जोड़, गला, लैरिंक्स व गर्दन जाँचना आवश्यक है।"
+   }
+  },
+  "en2-eustachian-dysfunction": {
+   "term": {
+    "en": "Eustachian tube dysfunction",
+    "hi": "यूस्टेशियन ट्यूब विकार (Eustachian tube dysfunction)"
+   },
+   "def": {
+    "en": "Failure of the tube to open and ventilate the middle ear, usually from mucosal swelling, allergy or adenoid tissue. Negative pressure retracts the drum and draws in an effusion.",
+    "hi": "ट्यूब का खुलकर मध्य कान को हवादार करने में विफल होना, प्रायः श्लेष्मा सूजन, एलर्जी या एडिनॉइड ऊतक से। ऋणात्मक दबाव पर्दा खींचकर द्रव अंदर लाता है।"
+   }
+  },
+  "en2-barotrauma": {
+   "term": {
+    "en": "barotrauma",
+    "hi": "बैरोट्रॉमा (barotrauma)"
+   },
+   "def": {
+    "en": "Ear injury when ambient pressure changes faster than the Eustachian tube can equalise, as in flying, diving or a severe cold. Pain, retraction, muffled hearing or blood behind the drum follow.",
+    "hi": "कान चोट जब आसपास का दबाव यूस्टेशियन ट्यूब के बराबर करने से तेज़ बदलता है, जैसे उड़ान, गोताखोरी या तेज़ सर्दी में। दर्द, खिंचाव, धीमी सुनवाई या पर्दे पीछे खून होता है।"
+   }
+  },
+  "en3-abg": {
+   "term": {
+    "en": "air-bone gap (ABG)",
+    "hi": "एयर-बोन गैप (ABG)"
+   },
+   "def": {
+    "en": "The difference between air conduction and bone conduction thresholds (AC minus BC) at the same frequency. A gap of 15 dB or more marks a conductive component.",
+    "hi": "एक ही आवृत्ति पर एयर कंडक्शन और बोन कंडक्शन (AC घटा BC) का अंतर। 15 dB या अधिक का अंतर चालकीय (conductive) घटक दर्शाता है।"
+   }
+  },
+  "en3-ssnhl": {
+   "term": {
+    "en": "SSNHL",
+    "hi": "SSNHL (अचानक संवेदी-तंत्रिकीय बहरापन)"
+   },
+   "def": {
+    "en": "Sudden sensorineural hearing loss: a drop of 30 dB or more across at least 3 consecutive frequencies developing within 72 hours. It is an ENT emergency.",
+    "hi": "अचानक संवेदी-तंत्रिकीय बहरापन (sudden sensorineural hearing loss): 72 घंटे के भीतर लगातार कम से कम 3 आवृत्तियों पर 30 dB या अधिक की गिरावट। यह एक ENT आपातकाल है।"
+   }
+  },
+  "en3-bppv": {
+   "term": {
+    "en": "BPPV",
+    "hi": "BPPV (बेनाइन पैरॉक्सिस्मल पोज़िशनल वर्टिगो)"
+   },
+   "def": {
+    "en": "Benign paroxysmal positional vertigo: brief spinning spells lasting under 1 minute, triggered by head position changes due to displaced otoconia in a semicircular canal.",
+    "hi": "बेनाइन पैरॉक्सिस्मल पोज़िशनल वर्टिगो: अर्धवृत्ताकार नलिका (semicircular canal) में खिसके हुए ओटोकोनिया (otoconia) के कारण सिर की स्थिति बदलने पर 1 मिनट से कम समय तक चलने वाले चक्कर।"
+   }
+  },
+  "en3-avs": {
+   "term": {
+    "en": "acute vestibular syndrome (AVS)",
+    "hi": "एक्यूट वेस्टिबुलर सिंड्रोम (AVS)"
+   },
+   "def": {
+    "en": "Sudden-onset continuous vertigo lasting hours to days, still present at examination, with spontaneous nystagmus, nausea and unsteadiness. Causes include vestibular neuritis and posterior circulation stroke.",
+    "hi": "अचानक शुरू होकर घंटों से दिनों तक लगातार रहने वाले चक्कर, जो जाँच के समय मौजूद रहते हैं, साथ में स्वतः निस्टैगमस (spontaneous nystagmus), मतली और अस्थिरता। इसके मुख्य कारण वेस्टिबुलर न्यूराइटिस और पोस्टीरियर सर्कुलेशन स्ट्रोक हैं।"
+   }
+  },
+  "en3-hints": {
+   "term": {
+    "en": "HINTS exam",
+    "hi": "HINTS जाँच"
+   },
+   "def": {
+    "en": "A bedside 3-step test (Head Impulse, Nystagmus, Test of Skew) used only in acute vestibular syndrome with spontaneous nystagmus to separate stroke from peripheral neuritis. HINTS plus adds a hearing check.",
+    "hi": "केवल स्वतः निस्टैगमस वाले एक्यूट वेस्टिबुलर सिंड्रोम में स्ट्रोक और पेरिफ़ेरल न्यूराइटिस को अलग करने की 3 चरण की बेडसाइड जाँच: हेड इम्पल्स, निस्टैगमस और टेस्ट ऑफ़ स्क्यू। HINTS प्लस में सुनने की जाँच भी जुड़ती है।"
+   }
+  },
+  "en3-hb": {
+   "term": {
+    "en": "House-Brackmann scale",
+    "hi": "हाउस-ब्रैकमैन स्केल"
+   },
+   "def": {
+    "en": "Standard grading system for peripheral facial nerve weakness from grade I (normal) to grade VI (total paralysis with no movement).",
+    "hi": "पेरिफ़ेरल फ़ेशियल नर्व कमज़ोरी को मापने का मानक पैमाना: ग्रेड I (सामान्य) से ग्रेड VI (पूर्ण पक्षाघात, कोई गति नहीं) तक।"
+   }
+  },
+  "en3-tinnitus": {
+   "term": {
+    "en": "tinnitus",
+    "hi": "टिनिटस (tinnitus)"
+   },
+   "def": {
+    "en": "Perception of ringing, buzzing or whooshing with no external sound source. Persistent one-sided, pulsatile or neurology-linked tinnitus needs imaging. Ordinary bothersome tinnitus is managed by treating the cause, hearing aids for hearing loss, counselling and sound enrichment.",
+    "hi": "बिना बाहरी ध्वनि स्रोत के घंटी, भनभनाहट या सनसनाहट सुनना। लगातार एकतरफ़ा, धड़कन वाली या तंत्रिका लक्षणों वाली टिनिटस में इमेजिंग चाहिए। साधारण परेशान करने वाली टिनिटस का प्रबंधन कारण का इलाज, बहरेपन में हियरिंग एड, काउंसलिंग और साउंड एनरिचमेंट से होता है।"
+   }
+  },
+  "en3-ehdi": {
+   "term": {
+    "en": "1-3-6 EHDI rule",
+    "hi": "1-3-6 EHDI नियम (1-3-6 rule)"
+   },
+   "def": {
+    "en": "Early Hearing Detection and Intervention benchmarks (JCIH 2019): screen every newborn by 1 month, complete diagnostic audiology by 3 months for babies who fail, and start intervention by 6 months. Programmes meeting 1-3-6 aim for 1-2-3.",
+    "hi": "अर्ली हियरिंग डिटेक्शन और इंटरवेंशन (Early Hearing Detection and Intervention) लक्ष्य (JCIH 2019): हर नवजात की 1 महीने तक स्क्रीनिंग, फेल बच्चों में 3 महीने तक निदानात्मक ऑडियोलॉजी पूरी, और 6 महीने तक हस्तक्षेप शुरू। 1-3-6 पूरा करने वाले कार्यक्रम 1-2-3 लक्ष्य रखते हैं।"
+   }
+  },
+  "en3-schwannoma": {
+   "term": {
+    "en": "vestibular schwannoma",
+    "hi": "वेस्टिबुलर श्वानोमा (vestibular schwannoma)"
+   },
+   "def": {
+    "en": "Benign Schwann cell tumour of the vestibular nerve in the internal auditory canal, often forming an ice-cream-cone shape into the cerebellopontine angle. Presents with unilateral tinnitus and asymmetric sensorineural loss. Confirmed by gadolinium MRI.",
+    "hi": "इंटरनल ऑडिटरी कैनाल में वेस्टिबुलर तंत्रिका का सौम्य श्वान कोशिका ट्यूमर, जो अक्सर cerebellopontine angle में आइसक्रीम-कोन आकार बनाता है। एकतरफ़ा टिनिटस और असमान संवेदी-तंत्रिकीय कमी से दिखता है। गैडोलिनियम MRI से पुष्टि होती है।"
+   }
+  },
+  "en4-omc": {
+   "term": {
+    "en": "ostiomeatal complex (OMC)",
+    "hi": "ऑस्टियोमीटल कॉम्प्लेक्स (ostiomeatal complex)"
+   },
+   "def": {
+    "en": "The shared drainage channel in the middle meatus where the frontal, anterior ethmoid and maxillary sinuses drain. Blockage here drives most bacterial and chronic sinusitis.",
+    "hi": "मिडिल मीएटस (middle meatus) में साझा निकासी मार्ग जहाँ फ्रंटल, एंटीरियर एथमॉइड और मैक्सिलरी साइनस खुलते हैं। यहाँ रुकावट ज़्यादातर बैक्टीरियल और क्रोनिक साइनोसाइटिस पैदा करती है।"
+   }
+  },
+  "en4-little-area": {
+   "term": {
+    "en": "Little's area (Kiesselbach's plexus)",
+    "hi": "लिटिल एरिया (Little's area / Kiesselbach's plexus)"
+   },
+   "def": {
+    "en": "The vascular network on the anteroinferior cartilaginous nasal septum where four arterial branches meet. It causes most anterior nosebleeds.",
+    "hi": "आगे और नीचे के कार्टिलेज वाले नाक के परदे (nasal septum) पर रक्त वाहिकाओं का जाल जहाँ चार धमनी शाखाएँ मिलती हैं। ज़्यादातर आगे के नकसीर यहीं से होते हैं।"
+   }
+  },
+  "en4-woodruff": {
+   "term": {
+    "en": "Woodruff's plexus",
+    "hi": "वुडरफ़ प्लेक्सस (Woodruff's plexus)"
+   },
+   "def": {
+    "en": "A vascular plexus on the posterolateral nasal wall just below the back end of the inferior turbinate, linked with posterior epistaxis in older or anticoagulated patients.",
+    "hi": "इंफीरियर टर्बिनेट (inferior turbinate) के पिछले सिरे के ठीक नीचे नाक की पिछली-बग़ल दीवार पर रक्त वाहिकाओं का जाल, जो बुज़ुर्ग या एंटीकोएगुलेंट लेने वाले मरीज़ों में पीछे के नकसीर से जुड़ा है।"
+   }
+  },
+  "en4-double-worsening": {
+   "term": {
+    "en": "double worsening",
+    "hi": "डबल वर्सनिंग (double worsening)"
+   },
+   "def": {
+    "en": "New fever, headache or worse nasal discharge within 10 days of a viral cold after a brief phase of getting better. It points to acute bacterial rhinosinusitis.",
+    "hi": "वायरल जुकाम के 10 दिन के भीतर थोड़ा बेहतर होने के बाद फिर से नया बुख़ार, सिरदर्द या बढ़ता नाक का स्राव आना। यह एक्यूट बैक्टीरियल राइनोसाइनोसाइटिस का संकेत है।"
+   }
+  },
+  "en4-septal-haematoma": {
+   "term": {
+    "en": "septal haematoma",
+    "hi": "सेप्टल हीमेटोमा (septal haematoma)"
+   },
+   "def": {
+    "en": "Blood trapped between the septal cartilage and its perichondrium after nasal injury. It cuts off cartilage blood supply and risks abscess and saddle nose unless drained promptly.",
+    "hi": "नाक की चोट के बाद सेप्टम के कार्टिलेज और पेरीकॉन्ड्रियम (perichondrium) के बीच जमा ख़ून। समय पर न निकाला जाए तो कार्टिलेज गलने, पस और सैडल नोज़ का ख़तरा रहता है।"
+   }
+  },
+  "en4-chandler": {
+   "term": {
+    "en": "Chandler classification",
+    "hi": "चैंडलर वर्गीकरण (Chandler classification)"
+   },
+   "def": {
+    "en": "Five stages of orbital spread from sinusitis: preseptal cellulitis, orbital cellulitis, subperiosteal abscess, orbital abscess and cavernous sinus thrombosis.",
+    "hi": "साइनोसाइटिस के आँख में फैलाव के 5 चरण: प्रीसेप्टल सेल्युलाइटिस, ऑर्बिटल सेल्युलाइटिस, सबपेरीऑस्टियल एब्सेस, ऑर्बिटल एब्सेस और कैवर्नस साइनस थ्रॉम्बोसिस।"
+   }
+  },
+  "en4-choanal-atresia": {
+   "term": {
+    "en": "choanal atresia",
+    "hi": "कोएनल अट्रेसिया (choanal atresia)"
+   },
+   "def": {
+    "en": "Congenital bony or membranous sealing of the posterior choana between nose and nasopharynx. Bilateral disease is a newborn airway emergency with cyclical cyanosis relieved by crying. Confirm by failed catheter passage and CT, repair endoscopically.",
+    "hi": "नाक और नासाग्रसनी के बीच पीछे कोएना का जन्मजात हड्डी या झिल्ली से बंद होना। दोनों तरफ़ रोग नवजात वायु मार्ग आपात है, रोने से घटती चक्रीय सायनोसिस के साथ। असफल कैथेटर और CT से पुष्टि करें, एंडोस्कोपिक मरम्मत करें।"
+   }
+  },
+  "en4-inverted-papilloma": {
+   "term": {
+    "en": "inverted papilloma",
+    "hi": "इनवर्टेड पैपिलोमा (inverted papilloma)"
+   },
+   "def": {
+    "en": "Commonest benign sinonasal tumour, usually on the lateral nasal wall in middle-aged men. Grows inward with a convoluted cerebriform MRI pattern and focal hyperostosis at its attachment. Needs complete excision at the base and long endoscopic follow-up for recurrence and malignant change.",
+    "hi": "सबसे आम सौम्य साइनोनेज़ल ट्यूमर, आमतौर पर मध्यम आयु पुरुषों में बग़ल की नाक दीवार पर। अंदर की ओर बढ़ता है, MRI पर उलझा सेरिब्रिफ़ॉर्म पैटर्न और लगाव पर केंद्रित हाइपरऑस्टोसिस के साथ। आधार पर पूर्ण निष्कासन और पुनरावृत्ति व घातक बदलाव हेतु लंबा एंडोस्कोपिक फ़ॉलोअप चाहिए।"
+   }
+  },
+  "en4-rhinosporidiosis": {
+   "term": {
+    "en": "rhinosporidiosis",
+    "hi": "राइनोस्पोरिडियोसिस (rhinosporidiosis)"
+   },
+   "def": {
+    "en": "Chronic granulomatous polypoidal nose disease from Rhinosporidium seeberi, an aquatic protist (Mesomycetozoea) historically miscalled a fungus but not a true fungus. Red friable strawberry polyp studded with white sporangial dots. Treat by complete excision with base cautery.",
+    "hi": "Rhinosporidium seeberi जनित पुराना ग्रैनुलोमैटस पॉलिप जैसा नाक रोग; यह एक जलीय प्रोटिस्ट (Mesomycetozoea) है जिसे पहले कवक कहा जाता था पर यह असली कवक नहीं है। सफ़ेद स्पोरांजिया बिंदुओं से जड़ी लाल भुरभुरी स्ट्रॉबेरी पॉलिप। आधार कॉटरी के साथ पूर्ण निष्कासन से इलाज करें।"
+   }
+  },
+  "waldeyer-ring": {
+   "term": {
+    "en": "Waldeyer's ring",
+    "hi": "वाल्डेयर रिंग (Waldeyer's ring)"
+   },
+   "def": {
+    "en": "A ring of lymphoid tissue around the upper pharynx made up of the pharyngeal (adenoid), tubal, palatine and lingual tonsils.",
+    "hi": "ऊपरी ग्रसनी के चारों ओर लिम्फ़ॉइड ऊतक का घेरा जिसमें ग्रसनी (एडिनॉइड), ट्यूबल, पैलेटाइन और लिंगुअल टॉन्सिल शामिल हैं।"
+   }
+  },
+  "quinsy": {
+   "term": {
+    "en": "quinsy (peritonsillar abscess)",
+    "hi": "क्विंसी (peritonsillar abscess)"
+   },
+   "def": {
+    "en": "A collection of pus between the palatine tonsil capsule and the superior constrictor muscle, pushing the soft palate forward and the uvula to the opposite side.",
+    "hi": "पैलेटाइन टॉन्सिल के कैप्सूल और सुपीरियर कॉन्स्ट्रिक्टर मांसपेशी के बीच मवाद का जमाव, जो कोमल तालु को आगे और युवला को विपरीत ओर धकेलता है।"
+   }
+  },
+  "adenoid-facies": {
+   "term": {
+    "en": "adenoid facies",
+    "hi": "एडिनॉइड फेसीज़ (adenoid facies)"
+   },
+   "def": {
+    "en": "Facial features seen in chronic childhood mouth breathing from enlarged adenoids: open mouth, pinched nose, short upper lip, high arched palate and crowded upper teeth.",
+    "hi": "बड़े एडिनॉइड के कारण बचपन में लगातार मुँह से साँस लेने से बनने वाले चेहरे के लक्षण: खुला मुँह, पतली नाक, छोटा ऊपरी होंठ, ऊँचा मेहराबदार तालु और भीड़ भरे ऊपरी दाँत।"
+   }
+  },
+  "stridor": {
+   "term": {
+    "en": "stridor",
+    "hi": "स्ट्राइडर (stridor)"
+   },
+   "def": {
+    "en": "A high-pitched noisy breath sound caused by turbulent airflow through a narrowed larynx, trachea or large bronchus.",
+    "hi": "सँकरे लैरिंक्स, ट्रेकिया या बड़ी ब्रोंकस से हवा के अशांत गुज़रने से आने वाली तेज़ सीटी जैसी साँस की आवाज़।"
+   }
+  },
+  "cricothyroid-membrane": {
+   "term": {
+    "en": "cricothyroid membrane",
+    "hi": "क्रिकोथायरॉइड झिल्ली (cricothyroid membrane)"
+   },
+   "def": {
+    "en": "The thin fibrous ligament between the lower border of the thyroid cartilage and the upper border of the cricoid cartilage, used for emergency front-of-neck airway access.",
+    "hi": "थायरॉइड कार्टिलेज के निचले किनारे और क्रिकॉइड कार्टिलेज के ऊपरी किनारे के बीच की पतली रेशेदार झिल्ली, जिसका उपयोग आपातकालीन फ्रंट-ऑफ़-नेक एयरवे के लिए होता है।"
+   }
+  },
+  "en5-aspiration": {
+   "term": {
+    "en": "aspiration",
+    "hi": "एस्पिरेशन (aspiration)"
+   },
+   "def": {
+    "en": "Entry of food, drink or saliva into the airway below the vocal folds during swallowing; it may cause coughing, a wet voice and recurrent chest infection, or happen silently without cough.",
+    "hi": "निगलने के दौरान खाना, पानी या लार का स्वर रज्जुओं के नीचे श्वासनली में जाना; इससे खाँसी, गीली आवाज़ और बार-बार निमोनिया हो सकता है, या यह बिना खाँसी के भी (साइलेंट) हो सकता है।"
+   }
+  },
+  "en5-zenker-pouch": {
+   "term": {
+    "en": "pharyngeal pouch (Zenker diverticulum)",
+    "hi": "फ़ैरिंजियल पाउच (pharyngeal pouch, Zenker diverticulum)"
+   },
+   "def": {
+    "en": "A false pulsion pouch herniating through Killian dehiscence between thyropharyngeus and cricopharyngeus, collecting undigested food that regurgitates later.",
+    "hi": "थायरॉफ़ैरिंजियस और क्रिकोफ़ैरिंजियस के बीच किलियन डीहिसेंस से पीछे की ओर निकली झूठी पल्शन थैली, जिसमें बिना पचा खाना जमा होकर बाद में वापस उलटता है।"
+   }
+  },
+  "en5-vocal-fold-palsy": {
+   "term": {
+    "en": "vocal fold palsy",
+    "hi": "स्वर रज्जु पक्षाघात (vocal fold palsy)"
+   },
+   "def": {
+    "en": "Immobility of a vocal fold from recurrent laryngeal or vagus nerve injury: one side gives a breathy voice, both sides narrow the airway with stridor.",
+    "hi": "रिकरेंट लैरिंजियल या वेगस तंत्रिका चोट से स्वर रज्जु का न हिलना: एक ओर पक्षाघात से साँस भरी आवाज़ आती है, और दोनों ओर से वायुमार्ग सँकरा होकर स्ट्राइडर होता है।"
+   }
+  },
+  "danger-space": {
+   "term": {
+    "en": "danger space",
+    "hi": "डेंजर स्पेस (danger space)"
+   },
+   "def": {
+    "en": "The potential fascial plane between the alar fascia and prevertebral fascia, running from the skull base straight into the posterior mediastinum to the level of the diaphragm.",
+    "hi": "एलार फ़ैशिया और प्रीवर्टेब्रल फ़ैशिया के बीच का संभावित स्थान, जो खोपड़ी के आधार से सीधे पोस्टीरियर मीडियास्टिनम में डायाफ़्राम के स्तर तक जाता है।"
+   }
+  },
+  "neck-levels": {
+   "term": {
+    "en": "cervical lymph node levels (I to VII)",
+    "hi": "सर्वाइकल लिम्फ़ नोड स्तर (cervical lymph node levels I to VII)"
+   },
+   "def": {
+    "en": "Standard anatomical regions grouping neck lymph nodes: I submental and submandibular, II to IV upper, middle and lower jugular, V posterior triangle, VI central compartment and VII superior mediastinal.",
+    "hi": "गर्दन के लिम्फ़ नोड्स को बाँटने वाले मानक क्षेत्र: I सबमेंटल और सबमैंडिबुलर, II से IV ऊपरी, मध्य और निचली जुगुलर, V पोस्टीरियर ट्रायंगल, VI सेंट्रल कम्पार्टमेंट और VII सुपीरियर मीडियास्टिनल।"
+   }
+  },
+  "doi": {
+   "term": {
+    "en": "depth of invasion (DOI)",
+    "hi": "आक्रमण की गहराई (depth of invasion, DOI)"
+   },
+   "def": {
+    "en": "The perpendicular distance from the reconstructed basement membrane of the nearest intact mucosa to the deepest point of tumour invasion, used in oral cavity T staging.",
+    "hi": "निकटतम सामान्य म्यूकोसा की बेसमेंट मेम्ब्रेन से ट्यूमर के सबसे गहरे बिंदु तक की लंबवत दूरी, जिसका उपयोग ओरल कैविटी की T स्टेजिंग में किया जाता है।"
+   }
+  },
+  "erythroplakia": {
+   "term": {
+    "en": "erythroplakia",
+    "hi": "एरिथ्रोप्लाकिया (erythroplakia)"
+   },
+   "def": {
+    "en": "A fiery red patch on the oral mucosa that cannot be rubbed off or linked to another disease, carrying a much higher risk of severe dysplasia or cancer than white patches.",
+    "hi": "मुँह की झिल्ली पर गहरा लाल धब्बा जो रगड़ने से नहीं हटता और किसी अन्य रोग से नहीं जुड़ता; इसमें सफ़ेद धब्बों की तुलना में गंभीर डिस्प्लेसिया या कैंसर का ख़तरा बहुत अधिक होता है।"
+   }
+  },
+  "trotter-triad": {
+   "term": {
+    "en": "Trotter's triad",
+    "hi": "ट्रॉटर त्रय (Trotter's triad)"
+   },
+   "def": {
+    "en": "The classic triad of lateral nasopharyngeal carcinoma: ipsilateral conductive hearing loss, trigeminal neuralgia or pain in the mandibular division, and ipsilateral soft palate immobility.",
+    "hi": "लेटरल नैसोफ़ैरिंजियल कार्सिनोमा का क्लासिक त्रय: एकतरफ़ा कंडक्टिव बहरापन, ट्राइजेमिनल न्यूराल्जिया या जबड़े के हिस्से में दर्द, और उसी ओर कोमल तालु की गतिहीनता।"
+   }
+  },
+  "fossa-rosenmuller": {
+   "term": {
+    "en": "fossa of Rosenmuller",
+    "hi": "फ़ॉसा ऑफ़ रोज़नमुलर (fossa of Rosenmuller)"
+   },
+   "def": {
+    "en": "The lateral pharyngeal recess behind and above the Eustachian tube cushion (torus tubarius); the commonest site of origin of nasopharyngeal carcinoma.",
+    "hi": "यूस्टेशियन ट्यूब के उभार (टोरस ट्यूबेरियस) के पीछे और ऊपर स्थित पार्श्व ग्रसनी अवकाश; यह नैसोफ़ैरिंजियल कार्सिनोमा के उत्पन्न होने का सबसे आम स्थान है।"
+   }
+  },
+  "en6-le-fort": {
+   "term": {
+    "en": "Le Fort fractures",
+    "hi": "ले फ़ोर्ट फ्रैक्चर (Le Fort fractures)"
+   },
+   "def": {
+    "en": "Midface fracture patterns that all involve the pterygoid plates: Le Fort I horizontal above the upper tooth roots, Le Fort II pyramidal through the nasal bridge and infraorbital rims, and Le Fort III craniofacial disjunction separating the face from the skull base.",
+    "hi": "मध्य चेहरे के फ्रैक्चर पैटर्न जिनमें टेरिगॉइड प्लेट ज़रूर टूटती है: Le Fort I ऊपरी दाँतों के ऊपर क्षैतिज, Le Fort II नाक पुल व ऑर्बिट किनारे से पिरामिड आकार, और Le Fort III पूरे चेहरे को खोपड़ी के आधार से अलग करता है।"
+   }
+  },
+  "en6-csf-leak": {
+   "term": {
+    "en": "cerebrospinal fluid leak",
+    "hi": "मेरुद्रव रिसाव (CSF leak)"
+   },
+   "def": {
+    "en": "Clear watery fluid leaking from the ear or nose through a dural tear after skull base or temporal bone injury, confirmed by beta-2 transferrin and carrying meningitis risk.",
+    "hi": "खोपड़ी के आधार या टेम्पोरल अस्थि की चोट के बाद ड्यूरा फटने से कान या नाक से साफ़ पानी जैसा रिसाव; इसकी पुष्टि बीटा-2 ट्रांसफ़रिन से होती है और इसमें मेनिन्जाइटिस का ख़तरा रहता है।"
+   }
+  },
+  "en6-oral-hairy-leukoplakia": {
+   "term": {
+    "en": "oral hairy leukoplakia",
+    "hi": "ओरल हेयरी ल्यूकोप्लाकिया (oral hairy leukoplakia)"
+   },
+   "def": {
+    "en": "Corrugated white patch on the lateral border of the tongue caused by Epstein-Barr virus reactivation in immunosuppression; it does not wipe off and is not premalignant.",
+    "hi": "कम प्रतिरक्षा में एपस्टीन-बार वायरस (EBV) के सक्रिय होने से जीभ के किनारे पर बना लहरदार सफ़ेद धब्बा; यह पोंछने से नहीं हटता और कैंसर-पूर्व नहीं है।"
+   }
+  },
+  "pleomorphic-adenoma": {
+   "term": {
+    "en": "pleomorphic adenoma",
+    "hi": "प्लीओमॉर्फिक एडेनोमा (pleomorphic adenoma)"
+   },
+   "def": {
+    "en": "The commonest benign salivary gland tumour, made of epithelial, myoepithelial and chondromyxoid stromal elements, with small surface pseudopods that make simple enucleation prone to recurrence.",
+    "hi": "लार ग्रंथि का सबसे आम सौम्य ट्यूमर, जिसमें एपिथीलियल, मायोएपिथीलियल और कॉन्ड्रोमिक्सॉइड स्ट्रोमल तत्व होते हैं; इसकी सतह पर छोटे उभार (स्यूडोपोड) होने के कारण साधारण इन्यूक्लिएशन से दोबारा होने का जोखिम रहता है।"
+   }
+  },
+  "enr1-ia": {
+   "term": {
+    "en": "interaural attenuation (IA)",
+    "hi": "इंटरऑरल एटेनुएशन (interaural attenuation, IA)"
+   },
+   "def": {
+    "en": "Sound energy lost as a signal crosses the skull from the test ear to the opposite cochlea. Conservative minimum values are 40 dB for supra-aural headphones, 55 dB for insert earphones and 0 dB for bone conduction.",
+    "hi": "टेस्ट कान से दूसरी ओर की कॉक्लिया तक खोपड़ी पार करते समय ध्वनि ऊर्जा की कमी। सुरक्षित न्यूनतम मान: supra-aural हेडफ़ोन के लिए 40 dB, insert ईयरफ़ोन के लिए 55 dB और बोन कंडक्शन के लिए 0 dB।"
+   }
+  },
+  "enr1-plateau": {
+   "term": {
+    "en": "masking plateau",
+    "hi": "मास्किंग प्लैटो (masking plateau)"
+   },
+   "def": {
+    "en": "The flat region of the Hood masking curve where the test-ear threshold stays unchanged across three consecutive masking levels (a 20 to 30 dB window), giving the true threshold free from undermasking or overmasking.",
+    "hi": "Hood मास्किंग वक्र का वह सपाट भाग जहाँ लगातार तीन मास्किंग स्तरों (20 से 30 dB की सीमा) पर टेस्ट कान का थ्रेशोल्ड नहीं बदलता। यही undermasking और overmasking से मुक्त सही थ्रेशोल्ड है।"
+   }
+  },
+  "enr1-oae": {
+   "term": {
+    "en": "otoacoustic emissions (OAEs)",
+    "hi": "ऑटोअकॉस्टिक एमिशन (otoacoustic emissions, OAEs)"
+   },
+   "def": {
+    "en": "Faint sounds generated by motile outer hair cells inside a healthy cochlea and recorded in the ear canal. They are absent in conductive or outer hair cell loss above roughly 30 to 40 dB HL, yet stay present in auditory neuropathy.",
+    "hi": "स्वस्थ कॉक्लिया की सक्रिय बाहरी हेयर सेल (outer hair cells) से निकलने वाली हल्की ध्वनियाँ जो कान की नली में रिकॉर्ड की जाती हैं। लगभग 30 से 40 dB HL से ज़्यादा कंडक्टिव या हेयर सेल हानि में ये अनुपस्थित होती हैं, पर auditory neuropathy में मौजूद रहती हैं।"
+   }
+  },
+  "enr1-cupulolithiasis": {
+   "term": {
+    "en": "cupulolithiasis",
+    "hi": "क्युपुलोलिथियासिस (cupulolithiasis)"
+   },
+   "def": {
+    "en": "BPPV mechanism in which calcium carbonate otoconia stick to the cupula rather than floating freely in the canal lumen. It causes immediate, persistent positional nystagmus lasting longer than 1 minute with minimal fatigue.",
+    "hi": "BPPV की वह क्रियाविधि जिसमें कैल्शियम कार्बोनेट otoconia नलिका में तैरने के बजाय cupula से चिपक जाते हैं। इससे बिना देरी के तुरंत और 1 मिनट से ज़्यादा समय तक लगातार positional nystagmus आता है और थकान बहुत कम होती है।"
+   }
+  },
+  "enr1-facial-recess": {
+   "term": {
+    "en": "facial recess (posterior tympanotomy)",
+    "hi": "फ़ेशियल रिसेस (facial recess / posterior tympanotomy)"
+   },
+   "def": {
+    "en": "Triangular opening from the mastoid into the middle ear used in cochlear implantation and intact-canal-wall surgery. Bounded superiorly by the fossa incudis, medially by the mastoid segment of the facial nerve and laterally by the chorda tympani.",
+    "hi": "मैस्टॉइड से मध्य कान में जाने वाला त्रिकोणीय रास्ता जो कॉक्लियर इम्प्लांट और intact-canal-wall सर्जरी में खुलता है। ऊपर fossa incudis, अंदर की ओर फ़ेशियल नर्व (facial nerve) का मैस्टॉइड भाग और बाहर की ओर chorda tympani इसे घेरते हैं।"
+   }
+  },
+  "enr2-keros": {
+   "term": {
+    "en": "Keros classification",
+    "hi": "केरोस वर्गीकरण (Keros classification)"
+   },
+   "def": {
+    "en": "Grading of olfactory fossa depth on coronal CT (height of the lateral lamella): type I 1 to 3 mm, type II 4 to 7 mm, type III 8 to 16 mm (highest CSF leak risk).",
+    "hi": "कोरोनल CT पर ऑलफ़ैक्टरी फ़ॉसा (olfactory fossa) की गहराई: टाइप I 1 से 3 mm, टाइप II 4 से 7 mm, टाइप III 8 से 16 mm (CSF रिसाव का सबसे बड़ा ख़तरा)।"
+   }
+  },
+  "enr2-onodi": {
+   "term": {
+    "en": "Onodi cell (sphenoethmoidal cell)",
+    "hi": "ओनोडी सेल (Onodi cell / sphenoethmoidal cell)"
+   },
+   "def": {
+    "en": "A posterior ethmoid air cell that pneumatises above or lateral to the sphenoid sinus. The optic nerve and internal carotid artery may bulge directly into it.",
+    "hi": "एक पोस्टीरियर एथमॉइड वायु कोशिका जो स्फीनॉइड साइनस के ऊपर या बग़ल में फैलती है। ऑप्टिक नर्व और इंटरनल कैरोटिड धमनी सीधे इसकी दीवार में हो सकती हैं।"
+   }
+  },
+  "enr2-holman-miller": {
+   "term": {
+    "en": "Holman-Miller sign",
+    "hi": "होलमैन-मिलर साइन (Holman-Miller sign)"
+   },
+   "def": {
+    "en": "Anterior bowing of the posterior wall of the maxillary sinus on lateral imaging or axial CT, caused by a slow-growing mass in the pterygopalatine fossa such as angiofibroma.",
+    "hi": "एक्सियल CT या पार्श्व चित्र पर मैक्सिलरी साइनस की पिछली दीवार का आगे की ओर मुड़ना, जो टेरीगोपैलेटाइन फ़ॉसा में धीरे बढ़ते ट्यूमर (जैसे एंजियोफ़ाइब्रोमा) से होता है।"
+   }
+  },
+  "enr2-afrs": {
+   "term": {
+    "en": "allergic fungal rhinosinusitis (AFRS)",
+    "hi": "एलर्जिक फ़ंगल राइनोसाइनोसाइटिस (AFRS)"
+   },
+   "def": {
+    "en": "A non-invasive IgE-driven chronic rhinosinusitis with nasal polyps, thick eosinophilic mucin containing fungal hyphae without tissue invasion, and hyperdense sinus opacification on CT.",
+    "hi": "बिना ऊतक आक्रमण वाला IgE-आधारित क्रोनिक राइनोसाइनोसाइटिस जिसमें पॉलिप्स, बिना आक्रमण के फ़ंगल हाइफ़े वाला गाढ़ा इओसिनोफ़िलिक म्यूसिन और CT पर हाइपरडेंस भराव होता है।"
+   }
+  },
+  "enr2-paramedian": {
+   "term": {
+    "en": "paramedian position",
+    "hi": "पैरामीडियन स्थिति (paramedian position)"
+   },
+   "def": {
+    "en": "A vocal fold resting about 1 to 1.5 mm from the midline, typical of isolated recurrent laryngeal nerve palsy with preserved cricothyroid tone.",
+    "hi": "स्वर रज्जु का मध्य रेखा से लगभग 1 से 1.5 mm दूर टिके रहना, जो क्रिकोथायरॉइड मांसपेशी के बचे रहने पर अलग से RLN पक्षाघात में आम है।"
+   }
+  },
+  "enr2-ahi": {
+   "term": {
+    "en": "apnoea-hypopnoea index (AHI)",
+    "hi": "एप्निया-हाइपोप्निया इंडेक्स (AHI)"
+   },
+   "def": {
+    "en": "Number of apnoeas plus hypopnoeas per hour of sleep on a sleep study. Adult severity: mild 5 to under 15, moderate 15 to under 30, severe 30 or more.",
+    "hi": "नींद की जाँच में प्रति घंटे एप्निया और हाइपोप्निया की संख्या। वयस्कों में: हल्का 5 से 15 से कम, मध्यम 15 से 30 से कम, गंभीर 30 या अधिक।"
+   }
+  }
+ }
+}

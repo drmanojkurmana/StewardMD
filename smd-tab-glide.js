@@ -46,7 +46,11 @@
   var GLIDE_ALLOW = [
     ".tok-root .ln-tabs", /* Tokos Learn / Test / Clinic (circled) */
     ".tok-seg",           /* Tokos internal segmented controls */
-    ".sbref-tabs"         /* Syndromes module tabs */
+    ".sbref-tabs",        /* Syndromes module tabs */
+    ".abg-tabs",          /* Antibiogram tabs (premium-transitions preview) */
+    ".cx-tabs",           /* CliniX tabs */
+    ".sgx-secnav",        /* SurgX section nav */
+    ".pn-tabs"            /* PrepNucleus tabs */
   ];
   /* Never touch Clinical Tools, the main menu/tab bar or sidebar, whatever else matches. */
   var GLIDE_DENY = ".rnav-htabs,.rnav-tabbar,.v3-tabbar,.hrf-tabbar,.vl-tabbar,[class*=bottomnav],[class*=bottom-nav],[class*=menubar],[class*=menu-bar],#sbDrawer,.sb-drawer,[data-no-glide]";
@@ -269,6 +273,18 @@
     if (host0 && host0.querySelector && host0.querySelector('button[class*="clear" i],button[aria-label^="Clear" i]')) {
       input._smdSearch = true; input.classList.add("smd-search-field"); return;
     }
+    /* Wrapping moves the input, and moving a focused input drops its focus, which closes the phone keyboard
+       after one letter. Someone is typing here: add the X when they leave the field. */
+    if (document.activeElement === input) {
+      if (!input._smdSearchWait) {
+        input._smdSearchWait = true;
+        input.addEventListener("blur", function () {
+          input._smdSearchWait = false;
+          setTimeout(function () { if (input.parentNode) enhanceSearch(input); }, 0);
+        }, { once: true });
+      }
+      return;
+    }
     input._smdSearch = true;
     input.classList.add("smd-search-field");
     var wrap = document.createElement("span");
@@ -381,7 +397,7 @@
       document.querySelectorAll(".smd-glide").forEach(function (b) { place(b, false); });
     });
   }
-  G.SMD_TAB_GLIDE = { scan: scan, scanSearch: scanSearch, isSearchLabel: isSearchLabel, place: place, qualifies: qualifies, isActive: isActive, allow: GLIDE_ALLOW, version: "tg9" };
+  G.SMD_TAB_GLIDE = { scan: scan, scanSearch: scanSearch, isSearchLabel: isSearchLabel, place: place, qualifies: qualifies, isActive: isActive, allow: GLIDE_ALLOW, version: "tg10" };
   if (typeof module !== "undefined" && module.exports) module.exports = G.SMD_TAB_GLIDE;
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

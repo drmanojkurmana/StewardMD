@@ -1424,7 +1424,10 @@
 
     renderContent(container, proj, pid, stepNo, stepCount, nextLabel, null, altPid, null);
 
-    var storePromise = (G.RMDStore && G.RMDStore.get) ? G.RMDStore.get(pid, "pubconsent", "consent") : Promise.resolve(null);
+    var confirmP = (!confirmedFor[pid] && G.RMDStore && G.RMDStore.get)
+      ? G.RMDStore.get(pid, "pubconsent", "confirmed").then(function (c) { if (c && c.date) confirmedFor[pid] = c.date; }).catch(function () {})
+      : Promise.resolve();
+    var storePromise = confirmP.then(function () { return (G.RMDStore && G.RMDStore.get) ? G.RMDStore.get(pid, "pubconsent", "consent") : null; });
     storePromise.then(function (saved) {
       if (!saved && altPid && G.RMDStore && G.RMDStore.get) {
         return G.RMDStore.get(altPid, "pubconsent", "consent");
@@ -1439,7 +1442,7 @@
 
   function isNetworkErr(err) {
     if (!err) return false;
-    return err.code === "network" || err.status === 0 || /network|failed to fetch|offline|econnrefused|timeout/i.test(String(err.message || ""));
+    return err.code === "network" || err.status === 0 || /^Type/.test(String(err.name || "")) || /network|offline|timeout/i.test(String(err.message || ""));
   }
 
   function friendlyConsentError(err, fallback) {
@@ -1653,6 +1656,8 @@
         btn.disabled = false;
         if (res && res.ok === false) return say(friendlyConsentError({ status: res.status, code: (res.data && res.data.error && res.data.error.code) || "", message: (res.data && res.data.error && res.data.error.message) || "" }, "Could not confirm consent. Try again."));
         confirmedFor[pid] = date;
+        /* Remembered on the phone so Manuscript and Submit know after a restart. */
+        if (G.RMDStore && G.RMDStore.put) G.RMDStore.put(pid, "pubconsent", "confirmed", { date: date }).catch(function () {});
         rerender();
       }, function (err) {
         btn.disabled = false;

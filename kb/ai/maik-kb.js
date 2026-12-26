@@ -84,9 +84,12 @@
     hfref: "heart failure with reduced ejection fraction", hfpef: "heart failure with preserved ejection fraction", hfmref: "heart failure",
     adhf: "acute decompensated heart failure", ckd5: "chronic kidney disease", asthma: "asthma"
   };
+  var WORDLIKE = /^(?:all|he|ms)$/;
   function expandAbbrev(q) {
     return String(q || "").replace(/[A-Za-z][A-Za-z0-9]{1,6}/g, function (w) {
       var lw = w.toLowerCase();
+      // "Stop all medicines" was searched as acute lymphoblastic leukaemia (iPhone 2026-12-23): short forms that are also English words expand only in capitals.
+      if (WORDLIKE.test(lw) && w !== w.toUpperCase()) return w;
       return (ABBREV[lw] && /^[a-z0-9]+$/.test(lw)) ? ABBREV[lw] : w;
     });
   }
@@ -109,6 +112,7 @@
     { intent: "severity", re: /\b(severity|how severe|grading|classification|staging|stages? of|classify)/ },
     { intent: "definition", re: /\b(what is|what'?s|whats|define|definition of|overview of|tell me about|explain|^about )/ }
   ];
+  var FLUID_Q = /\b(fluids?|bolus|crystalloids?|ringer|normal saline|resuscitat)/;
   function classifyIntent(q) {
     var n = norm(q);
     for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i].re.test(n)) return INTENTS[i].intent;
@@ -464,6 +468,8 @@
       var resolveQ = opts.concept || question;                      // prefer the semantic router's CANONICAL concept for resolution
       if (!resolveQ) return null;
       if (!opts.intent && isComplex(question)) return null;         // reasoning → Gemini (router-supplied intent bypasses this)
+      // The cards hold no fluid rates: "dengue warning signs fluid plan" got the red-flags card (iPhone 2026-12-24). The protocol page answers it.
+      if (FLUID_Q.test(norm(question || ""))) return null;
       // A BARE presentation ("fever", "chest pain") -> the symptom first-approach BEFORE the disease KB,
       // else "fever" resolves to a narrow entity (PUO) instead of the general approach a doctor wants.
       // Specific queries ("pyrexia of unknown origin", "dengue fever") are not exact aliases -> fall to KB.

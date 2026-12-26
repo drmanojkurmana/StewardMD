@@ -22,7 +22,7 @@ test("v110 blocker 2: Ethics screen updates Not submitted + junk reference misma
   assert.match(src, /data-rmd-iec-mismatch="1"/);
   assert.match(src, /data-rmd-iec-junk="1"/);
   assert.match(src, /id="rmdIecLiveAlerts"/);
-  assert.match(src, /alertsEl\.innerHTML = ethicsAlertsHtml\(st\.rec\);/);
+  assert.match(src, /alertsEl\.innerHTML = singleBannerHtml\(\);/);
   // XYZ-123 matches JUNK_IEC_RE
   const m = src.match(/var JUNK_IEC_RE = (\/.*\/i);/);
   assert.ok(m, "JUNK_IEC_RE must exist");

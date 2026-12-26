@@ -1,0 +1,94 @@
+{
+  "id": "hypoglycaemia-child",
+  "title": "Hypoglycaemia in children",
+  "subject": "paediatrics",
+  "population": "Children",
+  "basis": "international",
+  "setting": "Emergency department, ward",
+  "aliases": [
+    "hypoglycaemia in children",
+    "low blood sugar child",
+    "paediatric hypoglycaemia",
+    "dextrose for hypoglycaemia child",
+    "hypoglycemia pediatric",
+    "glucagon child dose"
+  ],
+  "summary": "Treat glucose below 70 mg/dL (3.9 mmol/L) in diabetes, or below 54 mg/dL (3.0 mmol/L) in any child. Awake: 0.3 g/kg glucose by mouth. Drowsy, fitting or vomiting: 10% dextrose 2 mL/kg IV, or IM glucagon if no vein. Recheck in 15 minutes. Without diabetes, take a critical blood sample first if it does not delay treatment.",
+  "sections": [
+    {
+      "kind": "recognise",
+      "title": "Recognise",
+      "items": [
+        "Glucose below 70 mg/dL (3.9 mmol/L) in diabetes; below 54 mg/dL (3.0 mmol/L) is clinically important at any age.",
+        "Signs: sweating, pallor, irritability, drowsiness, poor feeding, seizure, coma.",
+        "Check glucose in every sick child who is drowsy, fitting or not feeding."
+      ]
+    },
+    {
+      "kind": "immediate",
+      "title": "Immediate treatment",
+      "items": [
+        "Awake and swallowing: 0.3 g/kg fast-acting glucose by mouth (maximum 15 to 20 g); recheck in 15 minutes.",
+        "Drowsy, fitting or unable to swallow: 10% dextrose 2 mL/kg IV over a few minutes. Do not use 50% dextrose in children.",
+        "No IV access: glucagon IM (0.5 mg under 25 kg, 1 mg at 25 kg or more). Give nothing by mouth, gel included, to a child who is drowsy or fitting. If there is no vein, use intraosseous access for the dextrose. Glucagon may not work after starvation, in malnutrition or in liver disease.",
+        "Recheck glucose 15 minutes after each dose; repeat if still low."
+      ]
+    },
+    {
+      "kind": "treatment",
+      "title": "After the glucose rises",
+      "items": [
+        "Give a carbohydrate snack or meal once awake.",
+        "If unable to eat or hypoglycaemia recurs: isotonic maintenance fluid containing dextrose (not plain dextrose in water). Check glucose every 15 minutes until stable, then hourly.",
+        "Look for the cause: missed meal, insulin error, sepsis, toxin ingestion (alcohol, sulfonylurea, beta blocker), adrenal insufficiency, severe malaria, severe malnutrition, inborn errors of metabolism."
+      ]
+    },
+    {
+      "kind": "investigations",
+      "title": "Child without diabetes",
+      "items": [
+        "Take a critical sample at the time of hypoglycaemia if it does not delay treatment: glucose, ketones, insulin, C-peptide, cortisol, growth hormone, lactate, ammonia; keep the first urine.",
+        "Low ketones with hypoglycaemia suggests hyperinsulinism or a fatty acid oxidation defect: refer urgently."
+      ]
+    },
+    {
+      "kind": "pitfalls",
+      "title": "Pitfalls",
+      "items": [
+        "50% dextrose damages veins in children; use 10%.",
+        "Sulfonylurea ingestion can cause hours of recurrent hypoglycaemia: admit and observe for at least 24 hours. Ask a toxicologist about octreotide if it keeps returning.",
+        "This page is not for newborn babies: they have their own glucose limits."
+      ]
+    }
+  ],
+  "drugs": [
+    {
+      "name": "Dextrose 10% IV",
+      "dose": "2 mL/kg (0.2 g/kg) IV bolus",
+      "notes": "Repeat after 15 minutes if still low; then dextrose infusion."
+    },
+    {
+      "name": "Oral glucose",
+      "dose": "0.3 g/kg by mouth (maximum 15 to 20 g)",
+      "notes": "Only if awake and able to swallow."
+    },
+    {
+      "name": "Glucagon",
+      "dose": "0.5 mg IM if under 25 kg; 1 mg IM if 25 kg or more",
+      "notes": "When there is no IV access. Less effective in starvation or liver disease."
+    }
+  ],
+  "sources": [
+    {
+      "org": "ISPAD",
+      "title": "ISPAD Clinical Practice Consensus Guidelines 2022: Assessment and management of hypoglycemia in children and adolescents with diabetes",
+      "year": 2022,
+      "url": "https://doi.org/10.1111/pedi.13443"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "compiled": "2026-12-23",
+    "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine"
+  }
+}

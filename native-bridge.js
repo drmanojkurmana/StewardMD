@@ -53,19 +53,22 @@
     "small-q8_0": { label: "Whisper Small", file: "ggml-small-q8_0.bin", sha256: "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f", bytes: 264464607 },
     // ULTIMATE(non-Telugu): Large-v3-Turbo Q5_0 (~547 MB) — best on-device English/Hindi (measured en 6.2% WER).
     "large-v3-turbo-q5_0": { label: "Whisper Large V3 Turbo", file: "ggml-large-v3-turbo-q5_0.bin", sha256: "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2", bytes: 574041195 },
+    // English only, trained on Indian medical speech (vault/modules/MaiK Scribe.md). windowPad: trained for the short window.
+    // standIn: used while this file is not on the phone yet. noHint: learned the words of the general medical hint, which
+    // then only costs time on every block (measured: same accuracy, about 10% faster without it).
+    "small-med2-q8_0": { label: "Whisper Small · Medical English", onlyLanguage: "en", file: "ggml-small-med2-q8_0.bin", sha256: "acd2651f370be395d275c8f1d45679fb9b132761b0b858e9bfad4f6df8d041a2", bytes: 264464624, windowPad: 160, noHint: true },
+    "large-v3-turbo-med2-q5_0": { label: "Whisper Turbo · Medical English", onlyLanguage: "en", file: "ggml-large-v3-turbo-med2-q5_0.bin", sha256: "7428b139d5d3437da4acd8851f9ceffb9292ca6fcf4a7d8337ca3eab446b18a5", bytes: 574041195, windowPad: 160, standIn: "large-v3-turbo-q5_0" },
     // PRO + ULTIMATE Telugu route: vasista22 Telugu-small → ggml → INT8 (q8_0). Benchmark-best Telugu
     // (te WER 14.7%). NOT an off-the-shelf HF file — built by scripts/convert-telugu-whisper-ggml.sh;
     // sha256/bytes stay PENDING (feature flag-gated OFF) until that conversion + upload is done.
-    "telugu-small-q8_0": { label: "Whisper Small · Telugu", onlyLanguage: "te", file: "ggml-telugu-small-q8_0.bin", sha256: "355cef20a0d433ca6ffae35d414c817e0aeecfce21b934d68203efee1e72dcba", bytes: 264464607 },
-    // Hindi specialist route (voice.js flag smd_voice_hi_model, DEFAULT OFF). Mirrors the Telugu
-    // route: a Hindi fine-tuned Whisper small, converted to ggml + INT8 (q8_0).
-    // TODO(unpublished): the file is NOT hosted yet and its sha256/bytes are UNKNOWN. They are left
-    // empty ON PURPOSE - an empty sha256 is rejected by BOTH native plugins (iOS `!sha.isEmpty`,
-    // Android `sha.isEmpty()`) and by downloadWhisperModel() below, so this entry FAILS CLOSED:
-    // nothing can download or install it. Publish the file, then fill in the real sha256 + bytes
-    // (see scripts/host-whisper-models.sh) before the flag is flipped on.
-    "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-q8_0.bin", sha256: "", bytes: 0, unpublished: true }
+    "telugu-small-q8_0": { label: "Whisper Small · Telugu", onlyLanguage: "te", file: "ggml-telugu-small-long-q8_0.bin", sha256: "92a6c8c77f30d3a56a3fa7fcd106d5a73863e151b0d3000ebef060fd06c2b55f", bytes: 265840880,
+      // Trained further, with the text limit raised (scripts/raise-whisper-text-limit.py): the first file stopped
+      // writing after 220 pieces, about 8 s of Telugu. A phone still holding that file is offered an update.
+      oldBytes: 264464607 },
+    // Hindi with English medical words, trained on both (vault/modules/MaiK Scribe.md). voice.js flag smd_voice_hi_model.
+    "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-mix1-q8_0.bin", sha256: "90aed9ac03560bfe3d7b24efb76f46ecd2b291499f88b114709055de2eb639df", bytes: 265840880, windowPad: 160, standIn: "large-v3-turbo-q5_0" }
   };
+  function whisperOutdated(key, r) { var m = WHISPER_MODELS[key]; return !!(m && m.oldBytes && r && r.installed && r.bytes === m.oldBytes); }
 
   // ---- Native helpers (native-only; stay UNDEFINED on web because this file
   // early-returns above). Callers gate on window.SMD_IS_NATIVE / window.SMD_NATIVE
@@ -162,7 +165,7 @@
     try { if (localStorage.getItem("smd_rust_pdf_make") === "0") return null; } catch (e) {}
     if (typeof WebAssembly === "undefined") return null;
     var p1 = window.SMD_PDFMAKE ? Promise.resolve() : loadScript("/smd-pdf.js?v=sp2");
-    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph3");
+    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph4");
     return Promise.all([p1, p2]);
   }
   function rustPdfFromHtml(html, title) {
@@ -205,7 +208,8 @@
       host.innerHTML = style + '<div class="smd-pdf-container" style="padding:16px 20px;box-sizing:border-box;width:794px;background:#fff">' + bodyInner + "</div>";
       document.body.appendChild(host);
 
-      var pdf = new JS({ unit: "pt", format: "a4" });
+      var pdfFmt = (window.SMD_PDF_HTML && window.SMD_PDF_HTML._pageFormat) ? window.SMD_PDF_HTML._pageFormat(s) : "a4";
+      var pdf = new JS({ unit: "pt", format: pdfFmt });
       var pw = pdf.internal.pageSize.getWidth();
       var ph = pdf.internal.pageSize.getHeight();
       var pageCount = 0;
@@ -769,13 +773,15 @@
       function begin() {
         if (!current()) return;
         try { console.info("[SV-native] startTranscribe model=" + modelKey + " lang=" + lang); } catch (e) {}
-        var sargs = { model: modelKey, language: lang, initialPrompt: opts.initialPrompt || "",
+        var sargs = { model: modelKey, language: lang, initialPrompt: m.noHint && opts.generalHint ? "" : opts.initialPrompt || "",
             silenceEndpointMs: Number(opts.silenceEndpointMs) || 0 };
         // Opt-in extras (Endoscopy Clinical Reporting). Sent only when asked for, so every other
         // caller's startTranscribe call is byte-for-byte what it was. Older binaries ignore them.
         if (opts.timing) sargs.timing = true;
         if (opts.allowBluetooth) sargs.allowBluetooth = true;
         if (opts.inputUID) sargs.inputUID = String(opts.inputUID);
+        // Only a model TRAINED for it (WHISPER_MODELS[..].windowPad): listen just past the speech, not a full 30 s.
+        if (m.windowPad > 0) sargs.windowPad = m.windowPad;
         W.startTranscribe(sargs)
           .catch(function (e) { try { console.info("[SV-native] startTranscribe FAIL " + ((e && e.code) || e)); } catch (e2) {} fail((e && e.code) || "recording-failure"); });
       }
@@ -802,7 +808,10 @@
         // accurate, not required). Only download when no usable model is installed at all.
         var FB = "small-q8_0";
         if (!opts.requireModel && modelKey !== FB && WHISPER_MODELS[FB]) {
-          W.isModelInstalled({ model: FB }).then(function (fr) {
+          (m.standIn ? W.isModelInstalled({ model: m.standIn }) : Promise.resolve(null)).then(function (sr) {
+            if (sr && sr.installed) { FB = m.standIn; return sr; }
+            return W.isModelInstalled({ model: FB });
+          }).then(function (fr) {
             if (!current()) return;
             if (fr && fr.installed) {
               try { console.info("[SV-native] " + modelKey + " missing -> using installed " + FB); } catch (e) {}
@@ -853,7 +862,7 @@
       if (!(W && W.isModelInstalled)) return Promise.resolve({ installed: false, bytes: 0 });
       var keys = model ? [model] : Object.keys(WHISPER_MODELS);
       return Promise.all(keys.map(function (k) { return W.isModelInstalled({ model: k }).catch(function () { return { installed: false, bytes: 0 }; }); }))
-        .then(function (rs) { var any = false, bytes = 0; rs.forEach(function (r) { if (r && r.installed) { any = true; bytes += (r.bytes || 0); } }); return { installed: any, bytes: bytes }; });
+        .then(function (rs) { var any = false, bytes = 0, update = false; rs.forEach(function (r, i) { if (r && r.installed) { any = true; bytes += (r.bytes || 0); if (whisperOutdated(keys[i], r)) update = true; } }); return { installed: any, bytes: bytes, update: update }; });
     },
     // Delete the given Clinical model, or ALL known models (no arg) to fully free the storage.
     // Re-downloads automatically on next Clinical use.
@@ -877,8 +886,12 @@
       if (opts.onProgress) { try { sub = W.addListener("whisperDownloadProgress", function (d) { opts.onProgress(Number(d && d.progress) || 0); }); } catch (e) {} }
       function cleanup() { try { if (sub) { if (sub.remove) sub.remove(); else if (sub.then) sub.then(function (h) { try { h && h.remove && h.remove(); } catch (e) {} }); } } catch (e) {} }
       return W.isModelInstalled({ model: model }).then(function (r) {
-        if (r && r.installed) { cleanup(); return { installed: true, bytes: r.bytes || 0 }; }
-        return W.downloadModel({ model: model, url: WHISPER_MODEL_HOST + "/" + m.file, sha256: m.sha256 })
+        var old = whisperOutdated(model, r);
+        if (r && r.installed && !old) { cleanup(); return { installed: true, bytes: r.bytes || 0 }; }
+        // The plugin keeps any file it already has, so an outdated one must go first. Never while offline.
+        if (old && navigator.onLine === false) throw { code: "model-download-failed" };
+        return (old ? W.deleteModel({ model: model }) : Promise.resolve())
+          .then(function () { return W.downloadModel({ model: model, url: WHISPER_MODEL_HOST + "/" + m.file, sha256: m.sha256 }); })
           .then(function () { cleanup(); return { installed: true }; });
       }).catch(function (e) { cleanup(); throw new Error((e && e.code) || "model-download-failed"); });
     },
@@ -1047,6 +1060,17 @@
   function capHttp() {
     return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp) || window.CapacitorHttp || null;
   }
+  /* CapacitorHttp returns a binary body (responseType arraybuffer|blob) as base64. */
+  function base64ToBytes(b64) {
+    var bin = atob(String(b64 || "")), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToBase64(u8) {
+    var s = "";
+    for (var i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
+    return btoa(s);
+  }
   function headersToObj(h) {
     var o = {};
     try {
@@ -1086,6 +1110,10 @@
     var data = init.body;
     // CapacitorHttp wants string or JSON object on iOS; hand JSON bodies as objects so it encodes them.
     if (typeof data === "string" && /json/i.test(ct)) { try { data = JSON.parse(data); } catch (e) {} }
+    /* Binary responses (a PDF, an image): ask CapacitorHttp for arraybuffer/blob so the bytes come
+     * back base64. The default "text" would UTF-8 decode a PDF and corrupt it. */
+    var rtype = String(init.responseType || "");
+    var binary = (rtype === "arraybuffer" || rtype === "blob");
     var reqOpts = {
       url: url, method: (init.method || "GET").toUpperCase(),
       headers: headers, data: data, connectTimeout: 30000,
@@ -1094,6 +1122,7 @@
         return rt > 0 ? Math.min(rt, 180000) : 30000;
       }())
     };
+    if (binary) reqOpts.responseType = rtype;
     /* NETWORK RECOVERY AFTER SLEEP.
      *
      * Measured on a Pixel 9, 2026-08-26: after the phone slept, EVERY CapacitorHttp request failed
@@ -1118,20 +1147,28 @@
           // Shape the web response like a CapacitorHttp one so the mapper below is untouched.
           return web(url, { method: reqOpts.method, headers: headers, body: init.body })
             .then(function (wr) {
-              return wr.text().then(function (t) {
-                var wh = {}; try { wr.headers.forEach(function (v, k) { wh[k] = v; }); } catch (e) {}
-                return { status: wr.status, data: t, headers: wh };
-              });
+              var wh = {}; try { wr.headers.forEach(function (v, k) { wh[k] = v; }); } catch (e) {}
+              if (binary) {
+                return wr.arrayBuffer().then(function (ab) {
+                  return { status: wr.status, data: bytesToBase64(new Uint8Array(ab)), headers: wh };
+                });
+              }
+              return wr.text().then(function (t) { return { status: wr.status, data: t, headers: wh }; });
             })
             .catch(function () { throw netLostError(); });
         });
       });
     }).then(function (res) {
       var body = res && res.data;
-      if (body != null && typeof body !== "string") { try { body = JSON.stringify(body); } catch (e) { body = String(body); } }
-      var rh = headersToObj(res && res.headers), hasCT = false;
-      for (var kk in rh) if (kk.toLowerCase() === "content-type") hasCT = true;
+      var rh = headersToObj(res && res.headers), hasCT = false, ctVal = "";
+      for (var kk in rh) if (kk.toLowerCase() === "content-type") { hasCT = true; ctVal = String(rh[kk] || "").toLowerCase(); }
       if (!hasCT) rh["Content-Type"] = (res && typeof res.data === "object") ? "application/json" : "text/plain";
+      /* base64 -> bytes, so the caller's res.arrayBuffer()/res.blob() is the file itself. A text-ish
+       * body (an HTML/plain error page, which is not base64 and would decode to junk) stays text. */
+      if (binary && typeof body === "string" && !/json|text\/|html|xml/.test(ctVal)) {
+        try { return new Response(base64ToBytes(body), { status: (res && res.status) || 0, headers: rh }); } catch (e) {}
+      }
+      if (body != null && typeof body !== "string") { try { body = JSON.stringify(body); } catch (e) { body = String(body); } }
       return new Response(body == null ? "" : body, { status: (res && res.status) || 0, headers: rh });
     });
   }

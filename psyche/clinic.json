@@ -1,0 +1,777 @@
+{
+ "v": 1,
+ "review": "reviewed",
+ "checked": "2026-12-25",
+ "refs": {
+  "ips25": {
+   "label": "Indian Psychiatric Society: clinical practice guidelines for schizophrenia, 2025 update (Indian J Psychiatry 2026)",
+   "short": "IPS 2025",
+   "url": "https://doi.org/10.4103/indianjpsychiatry_1341_25"
+  },
+  "ipsbp": {
+   "label": "Indian Psychiatric Society: clinical practice guidelines for bipolar disorder, 2025 update (Indian J Psychiatry 2026)",
+   "short": "IPS bipolar 2025",
+   "url": "https://doi.org/10.4103/indianjpsychiatry_1186_25"
+  },
+  "emaclz": {
+   "label": "Clozapine manufacturers with the European Medicines Agency (September 2025): letter on blood count monitoring",
+   "short": "EMA letter 2025",
+   "url": "https://www.hpra.ie/safety-information/safety-notices/article/clozapine---revised-recommendations-for-routine-blood-count-monitoring-for-the-risk-of-agranulocytosis"
+  },
+  "usclz": {
+   "label": "Clozapine: US product label (2026)",
+   "short": "US label 2026",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019758Orig1s107lbl.pdf"
+  },
+  "ukclz": {
+   "label": "Clozapine: UK product information (February 2026)",
+   "short": "UK SmPC 2026",
+   "url": "https://www.medicines.org.uk/emc/product/15497/smpc"
+  },
+  "lilabel": {
+   "label": "Lithium carbonate tablets: US product label",
+   "short": "Lithium label",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d20ed2aa-aa56-4709-9e7a-9243c71465c9"
+  },
+  "extrip": {
+   "label": "EXTRIP workgroup (2015): dialysis for lithium poisoning",
+   "short": "EXTRIP 2015",
+   "url": "https://doi.org/10.2215/CJN.10021014"
+  },
+  "cg192": {
+   "label": "NICE CG192: antenatal and postnatal mental health",
+   "short": "NICE CG192",
+   "url": "https://www.nice.org.uk/guidance/cg192"
+  },
+  "keksad": {
+   "label": "Keks, Hope and Keogh (2016): switching and stopping antidepressants. Australian Prescriber",
+   "short": "Keks 2016",
+   "url": "https://doi.org/10.18773/austprescr.2016.039"
+  },
+  "keksap": {
+   "label": "Keks, Schwartz and Hope (2019): stopping and switching antipsychotic drugs. Australian Prescriber",
+   "short": "Keks 2019",
+   "url": "https://doi.org/10.18773/austprescr.2019.052"
+  },
+  "pali": {
+   "label": "Paliperidone palmitate monthly injection: US product label (2024)",
+   "short": "US label 2024",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022264s037lbl.pdf"
+  },
+  "halo": {
+   "label": "Haloperidol decanoate: US product label",
+   "short": "US label",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ffac6fb-1702-40d6-b085-152d24673cbd"
+  },
+  "flu": {
+   "label": "Fluphenazine decanoate: US product label",
+   "short": "US label",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d7ba627-cf3f-4b94-aee8-8b44cc9400be"
+  },
+  "olzp": {
+   "label": "Olanzapine pamoate: US product label (2026)",
+   "short": "US label 2026",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/022173s043lbl022173s040lbl.pdf"
+  },
+  "ris": {
+   "label": "Risperidone long-acting injection: US product label (2024)",
+   "short": "US label 2024",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/021346s052Lbl.pdf"
+  },
+  "ari": {
+   "label": "Aripiprazole monthly injection: US product label (2025)",
+   "short": "US label 2025",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/202971s019lbl.pdf"
+  }
+ },
+ "clz": {
+  "regions": {
+   "india": {
+    "t": "India",
+    "refs": [
+     "ips25"
+    ],
+    "rows": [
+     [
+      "First 18 weeks",
+      "Every week"
+     ],
+     [
+      "Next 2 years",
+      "Every month"
+     ],
+     [
+      "After that",
+      "Every year"
+     ]
+    ],
+    "note": "The Indian Psychiatric Society gives the timing but no cut-offs, so the bands below are the European ones. It also asks for CRP every week for the first 4 weeks."
+   },
+   "eu": {
+    "t": "Europe",
+    "refs": [
+     "emaclz"
+    ],
+    "rows": [
+     [
+      "First 18 weeks",
+      "Every week"
+     ],
+     [
+      "Weeks 19 to 52",
+      "Every month"
+     ],
+     [
+      "Second year, if no neutropenia",
+      "Every 12 weeks"
+     ],
+     [
+      "After 2 years, if no neutropenia",
+      "Every year"
+     ]
+    ],
+    "note": "Neutrophils only. A total white count is no longer needed."
+   },
+   "uk": {
+    "t": "UK",
+    "refs": [
+     "ukclz"
+    ],
+    "rows": [
+     [
+      "First 18 weeks",
+      "Every week"
+     ],
+     [
+      "Weeks 18 to 52",
+      "Every 2 weeks"
+     ],
+     [
+      "After 1 year, if stable",
+      "Every 4 weeks"
+     ]
+    ],
+    "note": "White cells and neutrophils. Stop as well if white cells fall below 3,000."
+   },
+   "us": {
+    "t": "USA",
+    "refs": [
+     "usclz"
+    ],
+    "rows": [
+     [
+      "First 6 months",
+      "Every week"
+     ],
+     [
+      "Months 7 to 12",
+      "Every 2 weeks"
+     ],
+     [
+      "After 1 year",
+      "Every month"
+     ]
+    ],
+    "note": "The national programme ended in 2025. The label still advises these counts."
+   }
+  },
+  "bands": {
+   "ok": [
+    "ok",
+    "In range",
+    "Carry on, and keep to the schedule."
+   ],
+   "euMild": [
+    "care",
+    "Mild neutropenia",
+    "Keep going if it is stable, with a count at least every month for as long as treatment lasts. Look for infection and other medicines."
+   ],
+   "euStop": [
+    "stop",
+    "Stop clozapine now",
+    "Do not start it again. Count every week for 4 weeks after stopping. Fever or infection: treat as an emergency and call haematology."
+   ],
+   "ukAmber": [
+    "care",
+    "Amber",
+    "Count twice a week until it is stable or rising."
+   ],
+   "ukStop": [
+    "stop",
+    "Stop clozapine now",
+    "Do not start it again. Fever or infection: treat as an emergency and call haematology."
+   ],
+   "usMild": [
+    "care",
+    "Mild neutropenia",
+    "Continue. Count three times a week until it is 1,500 or more."
+   ],
+   "usModerate": [
+    "stop",
+    "Interrupt clozapine",
+    "Haematology opinion. Count every day until 1,000 or more, then three times a week until 1,500 or more."
+   ],
+   "usStop": [
+    "stop",
+    "Stop clozapine now",
+    "Haematology opinion. Count every day until 1,000 or more, then three times a week. Start again only if the benefit is greater than the risk."
+   ],
+   "usBenLow": [
+    "care",
+    "Low for benign ethnic neutropenia",
+    "Haematology opinion. Continue. Count three times a week until 1,000 or more or back at baseline."
+   ]
+  },
+  "missed": {
+   "resume": [
+    "ok",
+    "Carry on with the usual dose",
+    "Missed for 48 hours or less."
+   ],
+   "restart": [
+    "stop",
+    "Do not give the old dose",
+    "Start again at 12.5 mg once or twice on the first day. If that is well tolerated, it can go up faster than the first time."
+   ],
+   "us1": [
+    "care",
+    "About 40 to 50% of the old dose",
+    "One day missed (US label)."
+   ],
+   "us2": [
+    "care",
+    "About 25% of the old dose",
+    "Two days missed (US label)."
+   ]
+  },
+  "gap": "A gap in tablets also resets the blood counts. In the UK, 3 days to 4 weeks missed after week 18 means weekly counts for 6 weeks; 4 weeks or more means weekly counts for 18 weeks. In Europe, 4 weeks or more means weekly counts again.",
+  "ben": "Benign ethnic neutropenia recorded",
+  "watch": [
+   "Bowels, at every visit",
+   "Pulse, BP and temperature in the first weeks",
+   "Weight, waist, glucose and lipids",
+   "Smoking: stopping it can raise the level",
+   "Level: 350 to 600 ng/ml is the usual target"
+  ],
+  "watchRefs": [
+   "ukclz",
+   "ips25"
+  ]
+ },
+ "li": {
+  "bands": {
+   "low": [
+    "care",
+    "Below the usual target",
+    "Was it taken 12 hours before the test, and every day?"
+   ],
+   "in": [
+    "ok",
+    "In the usual target",
+    "Carry on."
+   ],
+   "above": [
+    "care",
+    "Above the older adult target",
+    "0.4 to 0.8 is often enough in older people. Consider a lower dose."
+   ],
+   "high": [
+    "stop",
+    "Above target",
+    "Hold or lower the dose, repeat the level, check creatinine and sodium, and look for a new medicine or dehydration."
+   ],
+   "toxic": [
+    "stop",
+    "Toxic range",
+    "Stop lithium. Examine now. Creatinine, sodium, ECG, and repeat the level."
+   ]
+  },
+  "facts": [
+   [
+    "Target, acute",
+    "0.6 to 1.2 mEq/L"
+   ],
+   [
+    "Older adults",
+    "0.4 to 0.8 may be enough"
+   ],
+   [
+    "When to take blood",
+    "12 hours after the last dose"
+   ],
+   [
+    "First level",
+    "5 days after starting or a dose change"
+   ],
+   [
+    "Then",
+    "Every 3 months in year 1, then every 6 months"
+   ],
+   [
+    "Kidney and thyroid",
+    "Every 6 months"
+   ],
+   [
+    "In pregnancy",
+    "Every month to 36 weeks, every week to delivery, twice a week for 2 weeks after"
+   ]
+  ],
+  "refs": [
+   "ipsbp",
+   "lilabel"
+  ]
+ },
+ "vpa": {
+  "facts": [
+   [
+    "Never in",
+    "Pregnancy, or a woman who could become pregnant without specialist advice"
+   ],
+   [
+    "Before starting",
+    "Blood count, liver tests, weight, pregnancy test"
+   ],
+   [
+    "Then",
+    "Every 6 to 12 months: blood count, liver tests, weight, glucose, lipids"
+   ],
+   [
+    "Level, if needed",
+    "50 to 125 mcg/ml"
+   ]
+  ],
+  "refs": [
+   "ipsbp",
+   "cg192"
+  ]
+ },
+ "depot": {
+  "drugs": {
+   "fluphenazine": [
+    "Fluphenazine decanoate",
+    "2 to 4 weeks",
+    [
+     "ips25",
+     "flu"
+    ]
+   ],
+   "haloperidol": [
+    "Haloperidol decanoate",
+    "3 to 4 weeks",
+    [
+     "ips25",
+     "halo"
+    ]
+   ],
+   "flupenthixol": [
+    "Flupenthixol decanoate",
+    "2 to 3 weeks",
+    [
+     "ips25"
+    ]
+   ],
+   "zuclopenthixol": [
+    "Zuclopenthixol decanoate",
+    "1 to 4 weeks",
+    [
+     "ips25"
+    ]
+   ],
+   "risperidone": [
+    "Risperidone long-acting",
+    "2 weeks, with tablets for the first 3 weeks",
+    [
+     "ips25",
+     "ris"
+    ]
+   ],
+   "paliperidone": [
+    "Paliperidone palmitate",
+    "Every month",
+    [
+     "ips25",
+     "pali"
+    ]
+   ],
+   "olanzapine": [
+    "Olanzapine pamoate",
+    "2 to 4 weeks. Watch for at least 3 hours after each injection",
+    [
+     "olzp",
+     "ips25"
+    ]
+   ],
+   "aripiprazole": [
+    "Aripiprazole monthly",
+    "Every month, at least 26 days apart, with tablets for the first 14 days. Not yet sold in India (IPS 2025)",
+    [
+     "ari",
+     "ips25"
+    ]
+   ]
+  },
+  "pali": {
+   "onTime": [
+    "ok",
+    "Up to 6 weeks since the last one",
+    "Give the usual dose now, then every month."
+   ],
+   "twoDoses": [
+    "care",
+    "More than 6 weeks, up to 6 months",
+    "Usual dose in the deltoid now and again after a week, then every month. If the usual dose is 150 mg, give 100 mg for both of these."
+   ],
+   "restart": [
+    "stop",
+    "More than 6 months",
+    "Start again: 150 mg in the deltoid, then 100 mg after a week, then every month."
+   ]
+  },
+  "paliNote": "Strengths are written as paliperidone, as sold in India: 150 mg is 234 mg of the salt on the US label, and 100 mg is 156 mg.",
+  "ari": [
+   [
+    "2nd or 3rd injection, more than 5 weeks since the last",
+    "Inject, and give tablets for 14 days again"
+   ],
+   [
+    "4th or later, more than 6 weeks since the last",
+    "Inject, and give tablets for 14 days again"
+   ]
+  ]
+ },
+ "metab": {
+  "facts": [
+   [
+    "Weight, waist, BP",
+    "Before starting, in the first 3 months, at 6 months, then every year"
+   ],
+   [
+    "Glucose or HbA1c, lipids",
+    "Before starting, at 6 months, then every year"
+   ],
+   [
+    "Prolactin, ECG",
+    "Before starting and at 6 months"
+   ],
+   [
+    "Movements (AIMS)",
+    "At every one of these visits"
+   ]
+  ],
+  "refs": [
+   "ips25"
+  ]
+ },
+ "sw": {
+  "ad": {
+   "classes": [
+    [
+     "ssri",
+     "SSRI, not fluoxetine"
+    ],
+    [
+     "flx",
+     "Fluoxetine"
+    ],
+    [
+     "snri",
+     "SNRI: venlafaxine, duloxetine"
+    ],
+    [
+     "mirt",
+     "Mirtazapine"
+    ],
+    [
+     "vor",
+     "Vortioxetine"
+    ],
+    [
+     "ago",
+     "Agomelatine"
+    ],
+    [
+     "bup",
+     "Bupropion"
+    ],
+    [
+     "tca",
+     "Tricyclic, not clomipramine"
+    ],
+    [
+     "clo",
+     "Clomipramine"
+    ],
+    [
+     "moc",
+     "Moclobemide"
+    ],
+    [
+     "maoi",
+     "MAOI: tranylcypromine, phenelzine"
+    ]
+   ],
+   "out": {
+    "same": [
+     "ok",
+     "Nothing to switch",
+     "These are the same group."
+    ],
+    "direct": [
+     "ok",
+     "Direct switch or a short taper",
+     "Between short-acting SSRIs, stopping one and starting the other the next day is possible in selected patients. Otherwise taper, leave 2 to 4 days, then start low."
+    ],
+    "taper": [
+     "ok",
+     "Taper, short gap, start low",
+     "Bring the first one down, usually over about 4 weeks. Stop, leave 2 to 4 days, then start the new one at a low dose. A cross-taper is for high relapse risk, with close watching."
+    ],
+    "flxOut": [
+     "care",
+     "Stop fluoxetine, then wait 1 to 2 weeks",
+     "It stays active for 5 weeks or more. Start the new one low, 7 to 14 days later, and watch for serotonin syndrome for the weeks after."
+    ],
+    "flxTca": [
+     "care",
+     "Stop fluoxetine, then a very low tricyclic dose",
+     "Fluoxetine keeps tricyclic levels high for several weeks. Wait 1 to 2 weeks, start low, stay low. Drowsiness, fast pulse or a drop in BP mean the level is too high. Never overlap with clomipramine."
+    ],
+    "tca": [
+     "care",
+     "Taper, then start low",
+     "SSRIs can raise tricyclic levels. Go slowly, take an ECG, and do not run both at a full dose."
+    ],
+    "toClo": [
+     "stop",
+     "Never overlap",
+     "Taper and stop the first one, leave a gap, then start clomipramine low. Together they can cause serotonin syndrome."
+    ],
+    "fromClo": [
+     "stop",
+     "Never overlap",
+     "Taper and stop clomipramine, leave a gap, then start low. For moclobemide or an MAOI, up to 3 weeks."
+    ],
+    "toMoc": [
+     "stop",
+     "Stop, then a full gap",
+     "At least five half-lives of the first one, and up to 3 weeks after some tricyclics. Check the product label for this pair."
+    ],
+    "mocOut": [
+     "care",
+     "Wait 24 hours",
+     "Moclobemide clears in a day. Then start the new one."
+    ],
+    "toMaoi": [
+     "stop",
+     "Stop, then at least 2 weeks",
+     "Up to 3 weeks after some tricyclics and clomipramine. Specialist only."
+    ],
+    "flxMaoi": [
+     "stop",
+     "Stop fluoxetine, then 5 to 6 weeks",
+     "Longer after high doses. Starting sooner can be fatal."
+    ],
+    "fromMaoi": [
+     "stop",
+     "Stop the MAOI, then 2 to 3 weeks",
+     "Its effect lasts 14 to 21 days. Keep to the diet and medicine limits all that time."
+    ]
+   },
+   "always": [
+    "Taper paroxetine and venlafaxine the slowest: they give the worst withdrawal.",
+    "Warn about dizziness, electric shock feelings, vivid dreams and irritability.",
+    "Review early, and ask about suicidal thoughts.",
+    "Check the pair in the app's interaction checker."
+   ],
+   "refs": [
+    "keksad"
+   ]
+  },
+  "ap": {
+   "classes": [
+    [
+     "std",
+     "Risperidone, paliperidone, amisulpride, haloperidol, lurasidone"
+    ],
+    [
+     "sed",
+     "Olanzapine, quetiapine, chlorpromazine"
+    ],
+    [
+     "partial",
+     "Aripiprazole, brexpiprazole, cariprazine"
+    ],
+    [
+     "clz",
+     "Clozapine"
+    ],
+    [
+     "depot",
+     "A depot injection"
+    ]
+   ],
+   "out": {
+    "same": [
+     "ok",
+     "Within the same group: cross-taper",
+     "Bring one down while the other goes up, keeping the total dose about the same."
+    ],
+    "cross": [
+     "ok",
+     "Cross-taper",
+     "Bring one down while the other goes up, keeping the total dose about the same. No drug-free gap."
+    ],
+    "chol": [
+     "care",
+     "Slow cross-taper",
+     "The first one blocks acetylcholine and calms sleep, so stopping it fast gives nausea, sweating, restlessness and poor sleep. Go over weeks. A short course of a sleep medicine can help."
+    ],
+    "partial": [
+     "care",
+     "Overlap first, then taper",
+     "Get the new one to a steady dose before you bring the old one down. Watch for restlessness."
+    ],
+    "toClz": [
+     "care",
+     "Cross-taper around clozapine",
+     "Baseline neutrophils, CRP and ECG. Start at 12.5 mg. Keep the old one going until clozapine is working, then taper it. Stop a depot early, because it can not be taken back."
+    ],
+    "fromClz": [
+     "stop",
+     "Come off clozapine very slowly",
+     "Rebound psychosis and withdrawal can be severe. Taper over weeks to months, unless neutrophils or the heart force a sudden stop: then admit and watch closely."
+    ],
+    "fromDepot": [
+     "ok",
+     "Start the tablet on the day the next injection was due",
+     "The depot fades by itself. For clozapine, keep the depot until clozapine is working, if the blood count allows."
+    ],
+    "toDepot": [
+     "care",
+     "Tablets first, then the injection",
+     "Show that they tolerate the tablet form. Then follow the label for the loading doses and how long tablets continue."
+    ]
+   },
+   "always": [
+    "No drug-free gap: the risk is relapse.",
+    "Movements, pulse and BP, and mental state at each step.",
+    "Moving off a prolactin-raising one can bring periods and fertility back: talk about contraception.",
+    "Keep reviewing: a relapse can come many months after a change."
+   ],
+   "refs": [
+    "ips25",
+    "keksap"
+   ]
+  }
+ },
+ "scales": [
+  [
+   "phq9",
+   "PHQ-9",
+   27
+  ],
+  [
+   "gad7",
+   "GAD-7",
+   21
+  ],
+  [
+   "hamd",
+   "HAM-D",
+   52
+  ],
+  [
+   "ymrs",
+   "YMRS",
+   60
+  ],
+  [
+   "ybocs",
+   "Y-BOCS",
+   40
+  ],
+  [
+   "pcl5",
+   "PCL-5",
+   80
+  ],
+  [
+   "auditc",
+   "AUDIT-C",
+   12
+  ],
+  [
+   "isi",
+   "ISI",
+   28
+  ],
+  [
+   "epds",
+   "EPDS",
+   30
+  ],
+  [
+   "aims",
+   "AIMS",
+   28
+  ]
+ ],
+ "sfx": [
+  "Sleepiness",
+  "Weight gain",
+  "Restless legs or pacing",
+  "Shaking or stiffness",
+  "Unwanted movements",
+  "Dry mouth or constipation",
+  "Dizziness on standing",
+  "Sexual problems",
+  "Periods or breast changes",
+  "Nausea",
+  "Poor sleep"
+ ],
+ "phone": {
+  "fields": [
+   [
+    "who",
+    "Who called, and from where"
+   ],
+   [
+    "pt",
+    "Patient: bed or initials, age, never a name"
+   ],
+   [
+    "q",
+    "The question"
+   ],
+   [
+    "story",
+    "What has happened"
+   ],
+   [
+    "obs",
+    "Pulse, BP, temperature, SpO2, glucose, awake?"
+   ],
+   [
+    "risk",
+    "Risk to self, to others, from others. Means. Who is with them?"
+   ],
+   [
+    "meds",
+    "Medicines, allergies, alcohol or drugs"
+   ],
+   [
+    "adv",
+    "My advice"
+   ],
+   [
+    "back",
+    "Call me back if"
+   ],
+   [
+    "next",
+    "Who sees them next, and when"
+   ]
+  ],
+  "foot": "Advice given by telephone. The patient was not examined by me."
+ }
+}

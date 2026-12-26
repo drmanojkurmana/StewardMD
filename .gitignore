@@ -230,3 +230,6 @@ test-artifacts/
 # AnatoMotion 3D geometry packs: server only (R2 via /api/prep/bank/app/anatomotion/), never in git.
 # tools/fetch-anatomotion-pack.mjs puts them here for tests.
 anatomotion/*.bin.gz
+
+# MaiK separate Knowledge Base sources build output
+build/maik-kb-sources/

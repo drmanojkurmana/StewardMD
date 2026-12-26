@@ -60,6 +60,51 @@ try {
   await ev(`["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); localStorage.setItem("smd_device_id","kbprev"); localStorage.removeItem("smd_maik_kb_preview"); return 1;`);
   await ev(`SMD_askMaik(""); return 1;`); await sleep(1300);
 
+  // Owner 2026-12-22: the card is never shown unasked. First Show card / Write answer, nothing else.
+  {
+    const OFFER = `${lastAI} var o = h && h.querySelector(".maik-kboffer");`;
+    let got = false;
+    for (const q of ["diabetic ketoacidosis", "acute pancreatitis", "community acquired pneumonia"]) {
+      await newChat(); await ev(HOLD); await ask(q);
+      for (let i = 0; i < 40 && !got; i++) { await sleep(150); got = await ev(`${OFFER} return !!o;`) === true; }
+      if (got) break;
+    }
+    ok(got, "an exact match first asks: Show card or Write answer");
+    if (got) {
+      const o1 = JSON.parse(await ev(`${OFFER} return JSON.stringify({ calls: window.__calls.length, card: /Still want MaiK/.test(h.textContent), show: !!o.querySelector("[data-kb-show]"), write: !!o.querySelector("[data-maik-write]"), box: !!o.querySelector("[data-kb-remember]") });`));
+      ok(o1.calls === 0 && !o1.card && o1.show && o1.write && o1.box, `no card and no model before a choice (${JSON.stringify(o1)})`);
+      await sleep(1500); await shot("offer");
+      await ev(`${OFFER} o.querySelector("[data-kb-remember]").click(); o.querySelector("[data-kb-show]").click(); return 1;`); await sleep(600);
+      const o2 = JSON.parse(await ev(`${lastAI} return JSON.stringify({ offer: !!h.querySelector(".maik-kboffer"), still: /Still want MaiK to write an answer\?/.test(h.textContent), len: h.textContent.length, pick: localStorage.getItem("smd_maik_kb_pick"), calls: window.__calls.length });`));
+      ok(!o2.offer && o2.still && o2.len > 80 && o2.pick === "card" && o2.calls === 0, `Show card shows it, no model runs, and "Don't ask next time" remembers (${JSON.stringify(o2)})`);
+      await shot("card-after-ask");
+    }
+  }
+  // Write answer from the offer runs the model; ticked, it remembers "write" and the next exact match skips the offer.
+  {
+    const OFFER = `${lastAI} var o = h && h.querySelector(".maik-kboffer");`;
+    await ev(`localStorage.removeItem("smd_maik_kb_pick"); return 1;`);
+    await newChat(); await ev(HOLD); await ask("acute pancreatitis");
+    let got = false; for (let i = 0; i < 40 && !got; i++) { await sleep(150); got = await ev(`${OFFER} return !!o;`) === true; }
+    ok(got, "the offer shows again once nothing is remembered");
+    if (got) {
+      await ev(`${OFFER} o.querySelector("[data-kb-remember]").click(); o.querySelector("[data-maik-write]").click(); return 1;`);
+      ok(await waitCalls(1), "Write answer from the offer starts MaiK");
+      ok(await ev(`return localStorage.getItem("smd_maik_kb_pick")`) === "write", "ticked Write answer remembers write");
+      await ev(`window.__settle({ text: "Answer one.", mode: "grounded" }); return 1;`); await sleep(800);
+      await newChat(); await ev(HOLD); await ask("acute pancreatitis");
+      ok(await waitCalls(1), "with write remembered, the next exact match goes straight to MaiK");
+      ok(await ev(`${OFFER} return !o && !(h && h.querySelector("[data-kb-show]"));`) === true, "and no offer or card is shown first");
+      await ev(`window.__settle({ text: "Answer two.", mode: "grounded" }); return 1;`); await sleep(800);
+    }
+    // Unticked: a choice is not remembered.
+    await ev(`localStorage.removeItem("smd_maik_kb_pick"); return 1;`);
+    await newChat(); await ev(HOLD); await ask("acute pancreatitis"); await sleep(1500);
+    await ev(`${OFFER} if (o) o.querySelector("[data-kb-show]").click(); return 1;`); await sleep(500);
+    ok(await ev(`return localStorage.getItem("smd_maik_kb_pick")`) === null, "an unticked choice is not remembered");
+  }
+  await ev(`localStorage.setItem("smd_maik_kb_pick", "card"); return 1;`);   // the checks below cover the remembered-card flow
+
   // Find a question the strict gate accepts (exact, unambiguous disease name).
   const CANDIDATES = ["acute pancreatitis", "community acquired pneumonia", "diabetic ketoacidosis", "hypertension", "asthma"];
   let Q = "";

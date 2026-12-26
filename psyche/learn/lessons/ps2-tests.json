@@ -1,0 +1,120 @@
+{
+ "id": "ps2-tests",
+ "unit": "ps2",
+ "level": "resident",
+ "minutes": 4,
+ "review": { "status": "reviewed", "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine, 2026-12-26" },
+ "title": {
+  "en": "What a personality test can tell you",
+  "hi": "पर्सनैलिटी टेस्ट क्या बता सकता है"
+ },
+ "idea": {
+  "en": "A test adds to an interview. It never replaces one.",
+  "hi": "टेस्ट इंटरव्यू में जोड़ता है। उसकी जगह नहीं लेता।"
+ },
+ "see": {
+  "diagram": "diagrams/ps2-tests.svg",
+  "w": 340,
+  "h": 280,
+  "alt": {
+   "en": "Four bars of falling length: interview, long inventory, trait questionnaire, inkblots and sentences",
+   "hi": "घटती लंबाई की चार पट्टियाँ: इंटरव्यू, लंबी inventory, trait सवाल, धब्बे और वाक्य"
+  },
+  "caption": {
+   "en": "An illustration of weight, not a measured scale",
+   "hi": "वज़न का अंदाज़ा, नापा हुआ पैमाना नहीं"
+  },
+  "credit": "Original, MAIKNOWLEDGE LLP",
+  "hotspots": [
+   {
+    "x": 0.279,
+    "y": 0.839,
+    "label": {
+     "en": "Inkblots and pictures",
+     "hi": "धब्बे और चित्र"
+    },
+    "note": {
+     "en": "Some scored signs of disordered thinking hold up. Many other scores do not.",
+     "hi": "बिखरी सोच के कुछ स्कोर टिकते हैं। कई दूसरे नहीं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "First decide the question. A test without a question gives an answer nobody needed.",
+    "hi": "पहले सवाल तय करें। बिना सवाल का टेस्ट ऐसा जवाब देता है जो किसी को नहीं चाहिए था।"
+   },
+   {
+    "en": "Wait until depression, mania or intoxication has settled. They change the answers.",
+    "hi": "Depression, mania या नशा उतरने दें। ये जवाब बदल देते हैं।"
+   },
+   {
+    "en": "Ask which people the norms came from. Many Indian norms are old.",
+    "hi": "पूछें कि मानक किन लोगों से बने। कई भारतीय मानक पुराने हैं।"
+   },
+   {
+    "en": "Intelligence and disability certificates need the listed test and a qualified psychologist.",
+    "hi": "बुद्धि और विकलांगता प्रमाणपत्र के लिए तय टेस्ट और योग्य psychologist चाहिए।"
+   }
+  ],
+  "analogy": {
+   "en": "A map drawn from questions. The interview is the walk.",
+   "hi": "सवालों से बना नक़्शा। इंटरव्यू वह पैदल यात्रा है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Very quick or all-the-same answers mean the test is not telling you much.",
+   "hi": "बहुत तेज़ या एक जैसे जवाब हों तो टेस्ट कम बताता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Do the Big Five yourself in the Tests tab before you give it to anyone.",
+   "hi": "किसी को देने से पहले Tests टैब में Big Five खुद करें।"
+  }
+ ],
+ "remember": {
+  "en": "Traits describe. Interviews diagnose.",
+  "hi": "Trait बताते हैं। निदान इंटरव्यू से होता है।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A severely depressed man scores very high on worry. What does it mean?",
+    "hi": "गंभीर depression वाले व्यक्ति में worry बहुत ज़्यादा आया। इसका मतलब?"
+   },
+   "o": [
+    {
+     "en": "A personality disorder",
+     "hi": "Personality disorder"
+    },
+    {
+     "en": "It may be the depression. Repeat when well",
+     "hi": "यह depression हो सकता है। ठीक होने पर दोहराएँ"
+    },
+    {
+     "en": "Nothing at all",
+     "hi": "कुछ भी नहीं"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Mood colours the answers. Traits are read when the illness has settled.",
+    "hi": "मूड जवाबों को रंग देता है। Trait बीमारी शांत होने पर पढ़ें।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "psy-psychological-tests"
+ },
+ "glossary": [],
+ "sources": [
+  "Mihura and others (2013): validity of individual Rorschach variables. Psychological Bulletin, https://doi.org/10.1037/a0029406",
+  "Lilienfeld, Wood and Garb (2000): the scientific status of projective techniques, https://doi.org/10.1111/1529-1006.002",
+  "Psychological assessment in India: many norms are out of date, https://pmc.ncbi.nlm.nih.gov/articles/PMC3146211/",
+  "India's disability assessment guidelines of March 2024: a commentary, https://pmc.ncbi.nlm.nih.gov/articles/PMC13623257/"
+ ]
+}

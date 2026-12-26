@@ -154,7 +154,7 @@ describe("CONSORT + CTRI theme tokens and honest banner (BUG-07, BUG-10)", () =>
     assert.ok(html.indexOf("var(--rmd-fill)") >= 0, "inputs use --rmd-fill");
     assert.ok(html.indexOf("var(--rmd-ink)") >= 0, "input text uses --rmd-ink");
     assert.ok(html.indexOf("var(--rmd-mut)") >= 0, "hint uses --rmd-mut");
-    assert.ok(html.indexOf("var(--rmd-acc-soft)") >= 0, "notice uses --rmd-acc-soft");
+    assert.ok(/class="rmd-banner rmd-banner-(?:warn|info)/.test(html), "notice uses the shared themed banner");
   });
 
   test("CTRI stays a real journey step (Step 4 of 9, Next: Randomise)", () => {

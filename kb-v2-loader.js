@@ -31,7 +31,7 @@
   function load(id) {
     var b = bucketOf(id);
     if (!cache[b]) {
-      var url = "/kb/dist/v2/b" + pad2(b) + ".json?v=kbv25-dose1";
+      var url = "/kb/dist/v2/b" + pad2(b) + ".json?v=kbv25-dose1-asth1-stroke26";
       cache[b] = ((window.SMD_CONTENT && SMD_CONTENT.fetchJSON)
         ? SMD_CONTENT.fetchJSON(url, { optional: true }).then(function (j) { return j || {}; })
         : fetch(url).then(function (r) { return r.ok ? r.json() : {}; }))

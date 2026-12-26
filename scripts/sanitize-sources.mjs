@@ -36,7 +36,7 @@ const PAGE_KEY = /^(page|pages|pageNo|pageNum|pageStart|pageEnd|printedPage|pdfP
 // A value in a source field that names a book at all (short forms included) becomes the subject line.
 const SOURCE_KEY = /^(source|sources|primaryRef|reference|references|refs?|editions|citation|citations|textbook|book)$/i;
 const BOOKISH = /Textbook|Principles|Handbook|Manual|Synopsis|Practice of|\bGuide\b|Mandell|Harrison|Nelson|Sleisenger|Braunwald|Fitzpatrick|Sherlock|Sabiston|Bailey|Campbell|Kaplan|Robbins|Guyton|Davidson|Williams|Tintinalli|Rosen|Adams|Murray|Brenner|Rockwood|Novak|Berek|Kanski|Scott-Brown|Cummings|Kelley|Firestein|DeVita|Abeloff|Hoffman|Goldfrank|Katzung|Goodman|Oxford|Yamada|Rook|Andrews|Emery|Thompson|Hurst|Greenspan|Rudolph|Dewhurst|Apley|Parsons|Dhingra|Shafer|Burket|Peterson|reference texts?|\b\d{1,2}(?:st|nd|rd|th)?\s*(?:e|ed\.?|edition)\b/;
-const SKIP = /(^|\/)(vendor|node_modules|wardsynq\/site)\/|(^|\/)vendor-[^/]*\.js$|(^|\/)emoji-icons\.js$|\.min\.js$|(^|\/)sw\.js$/;
+const SKIP = /(^|\/)(vendor|node_modules|wardsynq\/site)\/|(^|\/)vendor-[^/]*\.js$|(^|\/)emoji-icons\.js$|\.min\.js$|(^|\/)sw\.js$|(^|\/)kb\/ai\/[\w-]*vec\.json$/;   // search indexes: "pages" is a count there, and base64 can look like a page reference (dead on every phone until 2026-12-25)
 const DATA_DIR = /^(kb|clinix|data)\//;
 
 // ── structural walk ────────────────────────────────────────────────────────────────────────────────
@@ -87,6 +87,9 @@ function cleanComment(txt, ref) {
   if (txt.startsWith("//") && (!out.startsWith("//") || /\n/.test(out))) return txt;
   return out;
 }
+// PDF objects ("/Type /Catalog /Pages 2 0 R") and CSS selectors read like page numbers and book names. Cutting
+// them broke three PDF exports on phones (2026-12-22), so strings of code are left alone.
+const CODE_STRING = /\/Type\s*\/(Catalog|Pages?)\b|\]\s*\.[\w-]+\s*\{/;
 // ── JS string-literal lexer ────────────────────────────────────────────────────────────────────────
 function rewriteJsStrings(src, ref) {
   let out = "", i = 0, n = src.length, lastSig = "", changed = 0;
@@ -107,7 +110,7 @@ function rewriteJsStrings(src, ref) {
       while (j < n && src[j] !== c && src[j] !== "\n") { if (src[j] === "\\") j++; j++; }
       const raw = src.slice(i + 1, j);
       let body = raw;
-      if (E.hasBooks(raw.replace(/\\'/g, "'"))) {
+      if (!CODE_STRING.test(raw) && E.hasBooks(raw.replace(/\\'/g, "'"))) {
         const plain = raw.replace(/\\'/g, "'");
         const cleaned = cleanString(plain, ref);
         if (cleaned !== plain) { body = c === "'" ? cleaned.replace(/(^|[^\\])'/g, "$1\\'") : cleaned.replace(/(^|[^\\])"/g, '$1\\"'); changed++; }

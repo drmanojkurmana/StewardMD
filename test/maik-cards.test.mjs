@@ -47,7 +47,7 @@ test("real data: a clinical protocol always wins over a card, in order and with 
   globalThis.fetch = async (p) => ({ ok: fs.existsSync(new URL("." + p, root)), json: async () => read(p) });
   const map = read("/kb/cards/protocols.json");
   for (const id of Object.keys(map).filter((k) => k !== "_book")) for (const n of map[id]) for (const q of [n, "treatment of " + n]) {
-    const r = await R.answer(q, [], null); assert.equal(r && r.id, id, q); assert.ok(r.text.length > 300 && !/undefined|null|by AI|Sources:/.test(r.text) && r.refs.length, q);
+    const r = await R.answer(q, [], null); assert.equal(r && r.id, id, q); assert.ok(r.text.length > 300 && !/\bundefined\b|\bnull\b|by AI|Sources:/.test(r.text) && r.refs.length, q);
   }
   const t = async (q, h) => (await R.answer(q, h || [], null) || {}).text || "";
   const k = await t("hyperkalemia management"); assert.match(k, /calcium gluconate/i); assert.match(k, /insulin/); assert.match(k, /\| Drug \| Dose \| Notes \|/);

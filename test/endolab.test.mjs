@@ -451,7 +451,10 @@ test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for 
   const runs = (sc) => sc.decals.filter((d) => d.kind === 7);
   const ia = GL.buildScene(mk('Ia'), 1.1), ib = GL.buildScene(mk('Ib'), 1.1), iia = GL.buildScene(mk('IIa'), 1.1);
   assert.ok(blood(ia) > 150 && runs(ia).length === 1, 'Ia: a jet and a run of blood');
-  assert.ok(blood(ib) > 0 && blood(ib) < blood(ia) && runs(ib).length === 1, 'Ib: a welling bead and a run, no jet');
+  assert.ok(blood(ib) === 0 && runs(ib).length === 1, 'Ib: a run of blood, no jet');
+  assert.ok(ia.buf.skin.cls === 'Ia' && ia.buf.skin.at === 58.5 && ia.buf.skin.film === 1, 'the ulcer wears its picture, bleeding');
+  for (const c of ['Ia', 'Ib', 'IIa', 'IIb', 'IIc', 'III']) assert.ok(existsSync(new URL('../assets/endolab/lx-f-' + c + '-bulb-04.jpg', import.meta.url)), c + ' picture ships');
+  assert.equal(GL.buildScene(M.newState('colon-polyps', 1), 1).buf.skin, null, 'no ulcer picture without an ulcer');
   assert.ok(blood(iia) === 0 && runs(iia).length === 0, 'IIa has no active bleeding');
   // The jet pulses with the heart: longer at the beat than between beats.
   const reach = (t) => { const sc = GL.buildScene(mk('Ia'), t); let m = 0; const o = sc.buf.v; for (let k = 0; k < sc.buf.nv; k++) if (o[k * GL.FLOATS + 16] === 8) m = Math.max(m, Math.hypot(o[k * GL.FLOATS], o[k * GL.FLOATS + 1], o[k * GL.FLOATS + 2])); return m; };
@@ -467,6 +470,52 @@ test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for 
   // The 2D layer over the 3D view no longer draws the flat jet; the 2D fallback still does.
   const r = read('endolab-render.js'), ov = r.slice(r.indexOf('function drawOverlay('), r.indexOf('function drawMarks('));
   assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
+});
+
+test('throat in 3D: the space before the larynx is wide, so the larynx fills the view, and it narrows to the slit beyond', () => {
+  const st = M.newState('ogd-photo', 1); st.s = 11.5; st.air = 0.6; centreTip(st);
+  const half = (s) => { const w = GL.wallScreen(st, s, 0, 1, 0); return Math.abs(w.y - w.cy); };
+  assert.ok(half(12.9) > 0.9, 'the plate reaches the edge of the view: ' + half(12.9));
+  assert.ok(half(14.4) < 0.12, 'the sphincter beyond is a closed slit: ' + half(14.4));
+});
+
+test('epiglottis in 3D: an arch above the larynx on the way in, clear of the opening, behind the scope once it is past', () => {
+  const pts = (s) => {
+    const st = M.newState('ogd-photo', 1); st.s = s; st.air = 0.6; centreTip(st);
+    const b = GL.buildScene(st, 1).buf, F = GL.FLOATS, out = [];
+    for (let k = b.nv - 27 * 49; k < b.nv; k++) out.push([b.v[k * F] / b.v[k * F + 2], b.v[k * F + 1] / b.v[k * F + 2]]);
+    return out;
+  };
+  const near = pts(9); assert.ok(near.some(([x, y]) => Math.abs(x) < 0.5 && y < 0.95 && y > 0.4), 'in view above the larynx');
+  assert.ok(near.every(([, y]) => y > 0.25), 'never over the opening');
+  assert.ok(pts(11.3).every(([, y]) => y > 1), 'out of view once the tip has passed');
+});
+
+test('sculpted throat: the file is sound, replaces the plate, meets the wall, clears the tip all the way in, and is optional', () => {
+  const f = readFileSync(new URL('../assets/endolab/throat.bin', import.meta.url)), buf = f.buffer.slice(f.byteOffset, f.byteOffset + f.length), F = GL.FLOATS;
+  const at = (s) => { const st = M.newState('ogd-photo', 1); st.s = s; st.air = 0.6; centreTip(st); return st; };
+  const plain = GL.buildScene(at(9), 1).buf.nv;
+  assert.equal(GL.setThroat(buf.slice(0, 900)), false, 'a cut-off file is refused');
+  try {
+    assert.equal(GL.setThroat(buf), true);
+    for (let s = 8; s < 14.5; s += 0.1) {
+      const b = GL.buildScene(at(s), 1).buf; assert.ok(b.nv > 0 && b.nv < 30000 && b.ni < 180000 && b.ni % 3 === 0, 'fits the buffers at ' + s);
+      for (let i = 0; i < b.ni; i++) assert.ok(b.i[i] < b.nv);
+      let near = 9; for (let k = 0; k < b.nv; k++) { const o = k * F; for (let j = 0; j < 10; j++) if (!Number.isFinite(b.v[o + j])) assert.fail('a number is missing at ' + s); if (b.v[o + 2] > 0.02 && b.v[o + 2] < 0.12) near = Math.min(near, Math.hypot(b.v[o], b.v[o + 1])); }
+      assert.ok(near > 0.10, 'the lens never enters the tissue: ' + near.toFixed(3) + ' cm at ' + s.toFixed(1));
+    }
+    assert.notEqual(GL.buildScene(at(9), 1).buf.nv, plain, 'it takes the place of the plate');
+  } finally { GL.setThroat(null); }
+  assert.equal(GL.buildScene(at(9), 1).buf.nv, plain, 'and without it the plate is back');
+});
+
+test('oesophagus in 3D with little air: uneven folds close it to a cleft, and air opens it', () => {
+  const ring = (air) => { const st = M.newState('ogd-photo', 1); st.s = 27; st.air = air; centreTip(st); return Array.from({ length: 96 }, (_, i) => { const w = GL.wallScreen(st, 29, i / 96 * Math.PI * 2, 3, 0); return w.r * w.m; }); };
+  const shut = ring(0.05), open = ring(0.7), mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  assert.ok(mean(shut) < 0.45 * mean(open), 'closed ' + mean(shut) + ' open ' + mean(open));
+  const peaks = shut.map((v, i) => [i, v]).filter(([i, v]) => v > shut[(i + 95) % 96] && v >= shut[(i + 1) % 96] && v > mean(shut));
+  assert.ok(peaks.length >= 2 && peaks.length <= 5, 'creases: ' + peaks.length);
+  assert.ok(Math.min(...shut) > 0, 'the wall never crosses itself');
 });
 
 test('throat: the oesophageal opening is marked in every frame, widens into the oesophagus, and the larynx stays upright', () => {
@@ -490,11 +539,13 @@ test('throat: the coach asks for both pyriform fossae first, then the opening; p
   const b = M.newState('ogd-photo', 1); b.hand = null; b.s = 10; assert.doesNotMatch(M.coach(b), /fossa/);
 });
 
-test('Real view is on for every case; the button hides it for that case only', () => {
+test('cases open in the 3D models; Real view is remembered; no 3D means real frames', () => {
   const w = { ENDOLAB_MODEL: M, localStorage: { getItem: () => '0' } }; vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
-  const V = w.ENDOLAB_VIDEO; assert.equal(V.on(), true, 'an old saved "off" from the button no longer counts');
-  V.show(false); assert.equal(V.on(), false); V.show(true); assert.equal(V.on(), true);
-  assert.ok(/ENDOLAB_VIDEO\.show\(true\);\s+st\.run = /.test(read('endolab.js')), 'a new case turns it on');
+  const V = w.ENDOLAB_VIDEO; V.show(false); assert.equal(V.on(), false); V.show(true); assert.equal(V.on(), true);
+  const src = read('endolab.js');
+  assert.match(src, /startGL\(\);\s+if \(G\.ENDOLAB_VIDEO\) G\.ENDOLAB_VIDEO\.show\(!st\.gl \|\| realFirst\(\)\);/);
+  assert.match(src, /setItem\("smd_endolab_view", real \? "real" : "3d"\)/);
+  assert.match(src, /function dropGL\(\) \{\s+if \(!st\.gl\) return;\s+if \(G\.ENDOLAB_VIDEO\) G\.ENDOLAB_VIDEO\.show\(true\)/);
 });
 
 test('colon frames: every segment travels, with measured motion and frames on disk', () => {
@@ -576,7 +627,7 @@ test('retroflexion, pylorus, duodenum: the shaft enters the cardia from the near
   // No seam: where the wall grid closes on itself the first and last points are the same, in place and in texture.
   let cols = 1; while (Math.hypot(B.v[cols * F] - B.v[0], B.v[cols * F + 1] - B.v[1], B.v[cols * F + 2] - B.v[2]) < 1e-6 || Math.abs(B.v[(cols + 40 * 0) * F + 6] - B.v[6]) < 1e-6 && cols < 200) cols++;
   assert.ok(cols >= 120, 'one row of the retroflexed wall is ' + cols);
-  for (const r of [10, 30, 50]) for (let k = 0; k < 10; k++) assert.ok(Math.abs(B.v[r * 121 * F + k] - B.v[(r * 121 + 120) * F + k]) < 1e-5, 'row ' + r + ' closes');
+  for (const r of [10, 30, 50, 80]) for (let k = 0; k < 10; k++) assert.ok(Math.abs(B.v[r * 241 * F + k] - B.v[(r * 241 + 240) * F + k]) < 1e-5, 'row ' + r + ' closes');
   // Circular folds of D2 stand out but stay off the nearest rings (no blown-out wall at the rim).
   const d = M.newState('ogd-photo', 1); d.s = 69.5;
   const at = (s) => { let lo = 9; for (let j = 0; j < 64; j++) lo = Math.min(lo, GL.wallAt(d, s, j / 64 * Math.PI * 2, 0).m); return lo; };
@@ -1419,6 +1470,7 @@ test('3D models: the wall has no hidden steps, lesions join it, and every shape 
   }
   // GLSL leaves smoothstep undefined when its edges run backwards; some phones then draw nothing.
   for (const m of GL.FS.matchAll(/smoothstep\((-?[\d.]+),(-?[\d.]+),/g)) assert.ok(+m[1] < +m[2], 'edges in order: ' + m[0]);
+  for (const m of GL.FS.matchAll(/smoothstep\(([\w.*]+)([+-][\d.]+),\1([+-][\d.]+),/g)) assert.ok(+m[2] < +m[3], 'edges in order: ' + m[0]);
 });
 
 test('3D models over video: only the polyp is built, on a plain tube, lit like the frame', () => {

@@ -565,3 +565,23 @@ test("findModule on the real list: spelling, short forms and a shared general wo
   assert.equal(title("medical oncology", all), "subject ss-medical-oncology");
   assert.equal(title("acute disease"), null, "general words alone pick nothing");
 });
+
+test("findModule on the real list: common chat topics land on their own module (iPhone 2026-12-23)", () => {
+  const tax = JSON.parse(read("prep/taxonomy.json"));
+  const mbbs = tax.branches[0].subjects;
+  const title = (q) => { const h = P.findModule(mbbs, q); if (!h) return null; if (!h.module) return "subject " + h.subject;
+    const sb = mbbs.find((x) => x.id === h.subject); return sb.id + ": " + sb.sections.flatMap((c) => c.modules).find((m) => m.id === h.module).name.en; };
+  assert.match(String(title("hypertension")), /^medicine: Systemic hypertension/, "not cirrhosis and portal hypertension");
+  assert.match(String(title("rheumatic fever")), /^medicine: Valvular and rheumatic/, "not rheumatoid arthritis");
+  assert.match(String(title("appendicitis")), /^surgery: Appendix/);
+  assert.match(String(title("preeclampsia")), /^obstetrics-gynaecology: Hypertensive disorders/);
+  assert.equal(title("cardiology"), "subject medicine", "a section named outright opens its subject");
+  assert.match(String(title("heart failure")), /^medicine: Heart failure/);
+});
+
+test("findModule: generic words (examination, findings, spectrum) never pick the module alone (iPhone 2026-12-23)", () => {
+  const subs = [{ id: "medicine", name: { en: "Medicine" }, sections: [{ id: "s1", name: { en: "Neurology" }, modules: [{ id: "neuro-exam", name: { en: "Neurological examination" } }] },
+    { id: "s2", name: { en: "Electrolytes" }, modules: [{ id: "k", name: { en: "Potassium disorders and hyperkalaemia" } }] }] }];
+  assert.deepEqual(P.findModule(subs, "ecg findings in hyperkalaemia"), { subject: "medicine", module: "k" });
+  assert.equal(P.findModule(subs, "abdominal examination"), null);
+});

@@ -21,7 +21,7 @@ assert.match(js, /\.db-lively-h\{[^}]*font-style:italic;font-weight:500;font-siz
 assert.match(js, /--db-acc:#4338ca/); assert.match(js, /db-liv2--emerald\{--db-acc:#065f46/);
 assert.match(js, /--db-amber:#b45309/); assert.match(js, /linear-gradient\(180deg,var\(--db-wash1\)/);
 assert.match(js, /db-hero-search/); assert.match(js, /livelyCounts/);
-assert.match(js, /data-count="412224"/); assert.match(js, /Ward molecules/); assert.match(js, /Drug groups/);
+assert.match(js, /data-count="0"/); assert.match(js, /Ward shortlist/); assert.match(js, /Drug groups/);
 assert.match(js, /MEDDRUGS\._list/); assert.match(js, /Object\.keys\(groups\)\.length/);
 assert.match(js, /dataset\.live/);
 // stagger only while browsing; search removes it (doses/strengths never stagger)
@@ -36,5 +36,5 @@ assert.match(js, /\.db-liv2 \.db-btab\.on\{background:var\(--db-acc\)/);
 const lively = js.slice(js.indexOf('".db-liv2{'), js.indexOf('].join("");'));
 assert.doesNotMatch(lively, /\.db-(gen|mono|msec|drawer|dw)/);
 assert.match(lively, /prefers-reduced-motion:reduce\)\{\.db-hero,\.db-stats div,\.db-results\.db-browsing \.db-comp\{animation:none\}\}/);
-assert.match(idx, /api\.js\?v=[^"]*-drgliv6/); assert.match(sw, /-drgaz1";/);
+assert.match(idx, /api\.js\?v=[^"]*-drgliv\d+(?:-[^"]*)?"/); assert.match(sw, /-drgaz1(?:-[^"]*)?"/);
 console.log("lively-drugs v6 assertions pass");

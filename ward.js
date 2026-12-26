@@ -178,12 +178,14 @@
   function tooManyOpenText() { return wT("ward.too-many-open-stays", "Too many open stays to show safely. Close visits that are finished (discharge or end them), or contact support."); }
   function censusAnswer(j) { if (j && j.error === "too_many_open") j.message = j.detail = tooManyOpenText(); return j; }
   function apiGet(path) { return authHeaders().then(function (h) { return fetchRetry(API + path, { headers: h, credentials: "include" }); }).then(function (r) { return r.json(); }).then(censusAnswer); }
-  /* The ICD reference API is public, read-only, non-PHI and lives on its own path. It is fetched
+  /* The ICD reference API is read-only, non-PHI and lives on its own path. It answers signed-in callers only, so
+   * the caller's own sign-in goes along and nothing else. It is fetched
    * separately rather than through apiGet so no patient identifier can ever be sent to it: a
    * terminology lookup that carried the patient it was for would leak a diagnosis to a service that
    * has no business knowing one. */
   function icdSearch(q) {
-    return fetchRetry("/api/icd/search?limit=8&q=" + encodeURIComponent(q), { credentials: "omit" })
+    return authHeaders()
+      .then(function (h) { return fetchRetry("/api/icd/search?limit=8&q=" + encodeURIComponent(q), { headers: h, credentials: "omit" }); })
       .then(function (r) { return r.json(); })
       // The API answers a refused or unbound lookup with 200, an empty list AND error:"unavailable".
       // Read as a list, that is "no matching code" when nobody searched at all.
@@ -4937,7 +4939,68 @@
       ? '<button type="button" class="w-btn go" data-w-act="dicomview:' + esc(sd.id) + '">' + ms("radiology") + wTH("ward.dv-view-images", "View images") + "</button>" +
         '<p class="w-hint">' + ms("info") + wTH("ward.dv-not-stored", "Images are read from the hospital's archive for this view and are not stored by WardSynQ.") + "</p>"
       : "";
-    return studyLine + inApp + link;
+    return studyLine + inApp + aiStudyHtml(entry) + link;
+  }
+  /* PACS-AI model results (imaging-ai.js): read live, shown as an AI draft a doctor confirms.
+   * The button only exists when a study is matched; a failed check says so, never "no AI". */
+  function aiStudyHtml(entry) {
+    var sd = entry && entry.study;
+    if (!sd || !sd.id) return "";
+    var btn = '<button type="button" class="w-btn ghost" data-w-act="aistudy:' + esc(sd.id) + '">' + ms("smart_toy") + wTH("ward.ai-results", "AI results") + "</button>";
+    var a = st.aiStudy;
+    if (!a || a.studyId !== sd.id) return btn;
+    if (a.loading) return btn + "<p class=\"w-empty\">" + wTH("ward.ai-checking", "Checking PACS-AI for model results&hellip;") + "</p>";
+    if (a.failed) return btn + '<p class="w-hint warn">' + ms("warning") + esc(a.failed) + "</p>";
+    var rows = (a.results || []).map(function (r) {
+      var head = "<b>" + esc(r.modelName) + (r.modelVersion ? " " + esc(r.modelVersion) : "") + "</b>" +
+        (r.completedAt ? " <small>" + esc(r.completedAt) + "</small>" : "");
+      var body = r.resultError ? '<p class="w-hint warn">' + esc(r.resultError) + "</p>"
+        : (r.lines && r.lines.length)
+          ? '<ul class="w-mini">' + r.lines.map(function (l) { return "<li><b>" + esc(l.label) + "</b><span>" + esc(l.value) + "</span></li>"; }).join("") + "</ul>"
+          : "<p class=\"w-empty\">" + wTH("ward.ai-no-readable", "No readable predictions stored for this study.") + "</p>";
+      return "<li>" + head + body + "</li>";
+    }).join("");
+    var done = (a.results || []).some(function (r) { return r.status === "completed"; });
+    var fileBtn = done && entry.serviceRequestId
+      ? '<button type="button" class="w-btn ghost" data-w-act="aifile:' + esc(sd.id) + ":" + esc(entry.serviceRequestId) + '"' + (a.filing ? " disabled" : "") + ">" +
+        ms("draft") + wTH("ward.ai-file", "File as preliminary AI draft") + "</button>" +
+        '<p class="w-hint">' + ms("info") + wTH("ward.ai-file-hint", "Saves the AI words as a preliminary report with no impression. The radiologist's final report replaces it. It never overwrites a human report.") + "</p>"
+      : "";
+    var filedNote = a.filed ? '<p class="w-hint">' + ms("check_circle") + esc(a.filed) + "</p>" : "";
+    return btn + '<p class="w-hint warn">' + ms("warning") + esc(a.disclaimer || "") + "</p>" +
+      (rows ? '<ul class="w-mini">' + rows + "</ul>" : "<p class=\"w-empty\">" + wTH("ward.ai-none", "PACS-AI has no AI result for this study yet.") + "</p>") + fileBtn + filedNote;
+  }
+  function aiStudyFile(arg) {
+    var parts = String(arg || "").split(":"), studyId = parts[0], serviceRequestId = parts.slice(1).join(":");
+    if (!studyId || !serviceRequestId || !st.aiStudy || st.aiStudy.studyId !== studyId) return;
+    st.aiStudy.filing = true; paint();
+    apiPost("/ward/imaging-ai-report", { orgId: st.orgId, studyId: studyId, serviceRequestId: serviceRequestId })
+      .then(function (r) {
+        if (!st.aiStudy || st.aiStudy.studyId !== studyId) return;
+        st.aiStudy.filing = false;
+        st.aiStudy.filed = (r && r.ok)
+          ? (r.unchanged ? wT("ward.ai-already-filed", "These exact AI results are already filed as the preliminary draft.") : wT("ward.ai-filed", "Filed as a preliminary AI draft. The radiologist's final report will replace it."))
+          : ((r && r.detail) || wT("ward.ai-file-failed", "The AI draft could not be filed."));
+        paint();
+      })
+      .catch(function () {
+        if (st.aiStudy && st.aiStudy.studyId === studyId) { st.aiStudy.filing = false; st.aiStudy.filed = wT("ward.ai-file-failed", "The AI draft could not be filed."); paint(); }
+      });
+  }
+  function aiStudyLoad(studyId) {
+    if (!studyId) return;
+    st.aiStudy = { studyId: studyId, loading: true }; paint();
+    apiGet("/ward/imaging-ai-results?orgId=" + encodeURIComponent(st.orgId) + "&studyId=" + encodeURIComponent(studyId))
+      .then(function (r) {
+        if (!st.aiStudy || st.aiStudy.studyId !== studyId) return;
+        st.aiStudy = (r && r.ok)
+          ? { studyId: studyId, results: r.results || [], disclaimer: r.disclaimer || "" }
+          : { studyId: studyId, failed: (r && r.detail) || wT("ward.ai-failed", "Could not check PACS-AI. That is not the same as there being no AI result.") };
+        paint();
+      })
+      .catch(function () {
+        if (st.aiStudy && st.aiStudy.studyId === studyId) { st.aiStudy = { studyId: studyId, failed: wT("ward.ai-failed", "Could not check PACS-AI. That is not the same as there being no AI result.") }; paint(); }
+      });
   }
 
   /* ---- IN-APP DICOM VIEWER ----------------------------------------------------------------------------------------
@@ -16953,6 +17016,8 @@
     if (cmd === "radiologyload") { loadInvestigations().then(loadRadiology); return; }
     if (cmd === "radpick") { radiologyPick(arg); return; }
     if (cmd === "dicomview") { dvOpen(arg); return; }
+    if (cmd === "aistudy") { aiStudyLoad(arg); return; }
+    if (cmd === "aifile") { aiStudyFile(arg); return; }
     if (cmd === "radprotocolsave") { radiologyProtocolSave(); return; }
     if (cmd === "radreportsave") { radiologyReportSave(); return; }
     if (cmd === "pharmacyopen") { pharmacyOpen(); return; }

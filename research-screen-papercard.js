@@ -646,6 +646,12 @@
     h.push('      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>');
     h.push('      <span>Open paper</span>');
     h.push('    </button>');
+    if (card.doi) {
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="card-get-pdf">');
+      h.push('      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>');
+      h.push('      <span>Get PDF</span>');
+      h.push('    </button>');
+    }
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="card-copy-summary">');
     h.push('      <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>');
     h.push('      <span>Copy summary</span>');
@@ -702,6 +708,50 @@
       openBtn.onclick = function () {
         var openUrl = card.url || (card.doi ? "https://doi.org/" + encodeURIComponent(card.doi) : (card.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(card.pmid) + "/" : ""));
         if (openUrl) G.open(openUrl, "_blank", "noopener,noreferrer");
+      };
+    }
+
+    // Get PDF button - run the DOI -> PDF ladder, then download/open the bytes.
+    var pdfBtn = cardEl.querySelector('[data-rmd="card-get-pdf"]');
+    if (pdfBtn) {
+      pdfBtn.onclick = function () {
+        if (!card.doi || pdfBtn.getAttribute("data-busy") === "1") return;
+        var label = pdfBtn.querySelector("span");
+        var prevHtml = pdfBtn.innerHTML;
+        pdfBtn.setAttribute("data-busy", "1");
+        pdfBtn.disabled = true;
+        pdfBtn.innerHTML = '<svg class="rmd-calm-spinner" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> <span>Finding PDF...</span>';
+        var note = cardEl.querySelector('[data-rmd="card-pdf-note"]');
+        if (note) note.remove();
+
+        fetchPdfBinary(pid, card.doi, card.title).then(function (res) {
+          saveBlob(res.blob, res.filename || slugFilename(card.title, card.doi), card.title);
+          pdfBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>' + (res.source === "cache" ? "Opened from cache" : "PDF ready") + '</span>';
+          var n = cardEl.querySelector('[data-rmd="card-pdf-note"]');
+          if (!n) {
+            n = D.createElement("div");
+            n.setAttribute("data-rmd", "card-pdf-note");
+            n.className = "rmd-paste-hint";
+            var actionsRow = pdfBtn.parentNode;
+            (actionsRow && actionsRow.appendChild) ? actionsRow.appendChild(n) : null;
+          }
+          if (n) {
+            var srcLabel = ({ cache: "cached copy", unpaywall: "open access (Unpaywall)", epmc: "Europe PMC full text", scibot: "via SCI-Bot", scihub: "Sci-Hub" })[res.source] || res.source;
+            n.textContent = srcLabel ? ("Source: " + srcLabel) : "";
+          }
+          setTimeout(function () { pdfBtn.innerHTML = prevHtml; pdfBtn.disabled = false; pdfBtn.removeAttribute("data-busy"); }, 2500);
+        }).catch(function (err) {
+          pdfBtn.innerHTML = prevHtml; pdfBtn.disabled = false; pdfBtn.removeAttribute("data-busy");
+          var msg = err && err.code === "no_pdf" ? "No PDF found for this DOI yet. It may be too new or behind a mirror that is down." : ((err && err.message) || "Could not fetch the PDF.");
+          var n2 = cardEl.querySelector('[data-rmd="card-pdf-note"]');
+          if (!n2) {
+            n2 = D.createElement("div");
+            n2.setAttribute("data-rmd", "card-pdf-note");
+            n2.className = "rmd-banner rmd-banner-warn";
+            pdfBtn.parentNode && pdfBtn.parentNode.appendChild(n2);
+          }
+          if (n2) n2.innerHTML = '<span>' + esc(msg) + '</span>';
+        });
       };
     }
 
@@ -1200,6 +1250,77 @@
 
   SMD.screens = SMD.screens || {};
   SMD.screens["read-study"] = { render: renderReadStudyScreen };
+
+  function slugFilename(name, doi) {
+    var base = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70);
+    if (!base && doi) base = String(doi).replace(/[/]/g, "_");
+    return (base || "paper") + ".pdf";
+  }
+
+  /* POST /papers/fetch-pdf and read the raw PDF bytes + headers. apiRequest only parses JSON,
+   * so we build an authenticated fetch here that mirrors it but keeps the blob. */
+  function fetchPdfBinary(pid, doi, title) {
+    return Promise.resolve(G.SMD_SSO ? G.SMD_SSO.token() : null).then(function (token) {
+      /* Content-Type is load-bearing on the phone: CapacitorHttp's iOS bridge only sets an HTTP body
+       * when the request carries a Content-Type, so without it the server sees an empty body and
+       * answers 400 invalid_body ("Invalid PDF payload"). */
+      var headers = { "Accept": "application/pdf", "Content-Type": "application/json" };
+      if (token) headers["Authorization"] = "Bearer " + token;
+      return G.fetch("/api/research/v1/projects/" + encodeURIComponent(pid) + "/papers/fetch-pdf", {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify({ doi: String(doi || "").trim(), title: String(title || "").slice(0, 300) }),
+        responseType: "arraybuffer",
+        readTimeout: 120000
+      });
+    }).then(function (res) {
+      var ct = res.headers.get("content-type") || "";
+      if (!res.ok) {
+        return res.text().then(function (txt) {
+          var env = {}; try { env = JSON.parse(txt).error || {}; } catch (e) {}
+          var err = new Error(env.message || ("No PDF returned (HTTP " + res.status + ")."));
+          err.status = res.status; err.code = env.code || ("http_" + res.status);
+          throw err;
+        });
+      }
+      return res.arrayBuffer().then(function (buf) {
+        var bytes = new Uint8Array(buf);
+        if (bytes.byteLength < 5120 || String(bytes[0]) !== "%" || String(bytes[3]) !== "F") {
+          throw Object.assign(new Error("The PDF came back unreadable. Try again."), { code: "bad_pdf" });
+        }
+        var fn = res.headers.get("x-rmd-filename") || "";
+        try { fn = decodeURIComponent(fn); } catch (e) {}
+        return { blob: new Blob([bytes], { type: "application/pdf" }), filename: fn, source: res.headers.get("x-rmd-source") || "" };
+      });
+    }).catch(function (e) {
+      if (e && e.code) throw e;
+      var net = new Error("Cannot reach the research service. Check your connection and retry.");
+      net.code = "network"; throw net;
+    });
+  }
+
+  function saveBlob(blob, filename, title) {
+    /* Native: SMD.p2.saveFile writes to the app cache and opens the share sheet (an anchor download
+     * is a no-op inside the Capacitor WebView). Web: SMD.p2.saveFile does the anchor itself. */
+    if (SMD.p2 && typeof SMD.p2.saveFile === "function") {
+      return SMD.p2.saveFile(filename || "paper.pdf", blob, title || filename || "paper");
+    }
+    try {
+      if (G.URL && G.URL.createObjectURL) {
+        var url = G.URL.createObjectURL(blob);
+        var a = D.createElement("a");
+        a.href = url; a.download = filename || "paper.pdf";
+        D.body.appendChild(a); a.click();
+        setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 1500);
+        return true;
+      }
+    } catch (e) {}
+    /* Fallback: open inline (iOS Safari / webview). */
+    var fr = new G.FileReader();
+    fr.onloadend = function () { try { G.open(fr.result, "_blank"); } catch (e) {} };
+    fr.readAsDataURL(blob);
+    return true;
+  }
 
   SMD.paperCard = {
     render: renderCard,

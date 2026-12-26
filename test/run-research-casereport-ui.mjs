@@ -7,6 +7,7 @@
  * Synthetic data only. Nothing is uploaded.
  * Run: node test/run-research-casereport-ui.mjs
  */
+import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
@@ -102,12 +103,15 @@ async function tick() { await new Promise(function (r) { setTimeout(r, 450); });
 async function shot(name) { var r = await call("Page.captureScreenshot", { format: "png" }); fs.writeFileSync(path.join(OUT, "casereport-" + name + ".png"), Buffer.from(r.data, "base64")); }
 async function viewport(w, h, mobile) { await call("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: !!mobile }); await tick(); }
 
+globalThis.SMD_RESEARCH = { screens: {} };
+const EXAMPLE = createRequire(import.meta.url)("../research-screen-casefile.js").exampleCasefile();
+
 try {
   await call("Page.enable"); await call("Runtime.enable");
   await viewport(390, 844, true);
   await ev("(function(){try{['smd_research_state_v1','smd_rmd_help','smd_rmd_seen','smd_rmd_masterchart_v1','smd_rmd_manuscript_local_v1'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})()");
   await call("Page.navigate", { url: "http://localhost:" + PORT + "/?research=1" });
-  ok("case report modules load", await until("!!(window.SMD_RESEARCH && SMD_RESEARCH.screens && SMD_RESEARCH.screens.casefile && SMD_RESEARCH.screens.novelty && SMD_RESEARCH.screens.iec && SMD_RESEARCH.screens.images)", 20000));
+  ok("case report modules load", await until("!!(window.SMD_RESEARCH && SMD_RESEARCH.screens && SMD_RESEARCH.screens.casefile)", 20000));
   await ev("(function(){if(SMD_RESEARCH.store&&SMD_RESEARCH.store.init)SMD_RESEARCH.store.init();})()");
 
   /* create a single case report project */
@@ -122,6 +126,8 @@ try {
 
   /* load the synthetic zinc phosphide MI example */
   ok("example button present", await click('[data-rmd-cf="example"]'));
+  ok("example opens as a preview and never fills the doctor's own case", await until("!!document.querySelector('[data-rmd-cf=\"close-example\"]') && !(document.querySelector('#rmdCfAge')||{}).value"));
+  await ev("(function(){var ex=" + JSON.stringify(EXAMPLE) + ";return RMDStore.put('" + PID + "','casefile','case',ex).then(function(){SMD_RESEARCH.navigate('protocol',{projectId:'" + PID + "'});SMD_RESEARCH.navigate('casefile',{projectId:'" + PID + "'});return true;});})()");
   ok("example fills age", await until("(document.querySelector('#rmdCfAge')||{}).value==='34'"));
   ok("example fills diagnosis", await until("/zinc phosphide/i.test((document.querySelector('#rmdCfDiagnosis')||{}).value||'')"));
   ok("no patient name field", !(await ev("!!document.querySelector('[data-rmd-cf-field=\"name\"]')")));
@@ -170,11 +176,13 @@ try {
   /* IEC case report variant: never blocks */
   await ev("SMD_RESEARCH.navigate('iec',{projectId:'" + PID + "'})");
   ok("IEC opens", await until("!!document.querySelector('#rmdIecStatus')", 10000));
-  ok("case report permission line", /Ask your ethics committee or HOD whether they need to review it/.test(await text(".rmd-iec-screen")));
+  ok("case report permission line", /Case report: confirm with your ethics committee or HOD/.test(await text(".rmd-iec-screen")));
   ok("no ICMR study line for a case report", !/ICMR 2017/.test(await text(".rmd-iec-screen")));
   ok("case report never blocks (no warn banner)", !(await ev("!!document.querySelector('.rmd-iec-screen .rmd-banner-warn')")));
   ok("Next line on IEC", /Next:/.test((await text("#rmdStepBanner")) + " " + (await text(".rmd-iec-screen"))));
   await setSelect("#rmdIecStatus", "approved");
+  await setVal("#rmdIecRef", "GMC/IEC/2026/114");
+  await setVal("#rmdIecDate", "2026-02-10");
   await tick();
   ok("RMDIec.status reads approved", await ev("window.RMDIec.status('" + PID + "').then(function(s){return s==='approved';})"));
   await shot("03-iec-report");

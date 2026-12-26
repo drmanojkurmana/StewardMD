@@ -21,6 +21,14 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
 - **Status:** facts reviewed and signed off by Dr Manoj Kumar Kurmana 2026-12-19 (v3, 169 entries, 145 corrections; root values follow Chaurasia, alternates in Notes; buccinator and longissimus cervicis facts only, no 3D model yet; About shows numbered References).
 
 ## Gotchas
+- **Dark and light viewer (am15, owner 2026-12-24).** The sun / moon button (`smd_am_bg`, default dark) sets the whole
+  viewer: 3D stage, its buttons and labels, the sheet, muscle list, info sheet and the phone status bar (`applyMode`,
+  root class `am-m-dark` / `am-m-light`, tokens `--st-*` and `--am-*`). The module home follows the app's theme. 3D look per mode is one table,
+  `LOOKS`: nearby muscles have a `face` and `edge` strength (more on light, which washes see-through colour out) and open to
+  `win` over the chosen muscle through a small mask (`drawMask`). The lamps turn with the camera.
+- **No `backdrop-filter` in `anatomotion.css`.** `fastup-blur.js` (Android, low memory, iOS Reduce Transparency) replaces
+  it with a solid colour set `!important` from the base rule, so a plain `.light .x { background }` override lost: white
+  buttons with white icons on dark, black labels with black text on light. The UI test repeats its checks with that pass on.
 - **Sign-in is the app's one sign-in (2026-12-19, [[One Sign-In]]).** The 3D load waits for the restored session,
   renews a refused one once, and a real sign-out raises the app sheet (then reloads the 3D). Pack bytes come through
   `CapacitorWebFetch`, never the CapacitorHttp bridge (it returns text and corrupts binary).
@@ -103,3 +111,24 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
   of the Z-Anatomy palmar aponeurosis across the proximal 45% of the hypothenar eminence to the ulnar border, in the hand's
   own frame (proximal, palmar, ulnar from the metacarpals). Core: `GEN:<name>` in a muscle's mesh list. The info sheet says
   it is modelled. Upper limb pack is now `upper-limb.c8707bba.bin.gz`.
+
+## Phase 1 + 2 gap build (2026-12-25, owner ticked, UI same)
+- Home contents chips: Muscles / Bones first / Basics / Progress. Search covers all 169 muscles (name, nerve,
+  roots, region, actions, attachments) plus every bone and drawn nerve from the four manifests (loaded lazily;
+  geometry packs stay server only), with Related (same nerve or region). Bone rows expand to attaching muscles
+  (origin/insertion from manifest glow lists) and deep-link into the viewer. Learn shows Bone > Muscle >
+  Function > Motion.
+- Playback: Move scrub (existing) plus frame-step, Reverse and 0.25/0.5/1/2x speed (`S.speed`, `S.dir` in the loop).
+- Toggles in the existing chip style: Ghost start (wireframe bones + origin-insertion line at the start pose),
+  Synergists (off hides role 0.5 helpers and their effort bars), Simple shape (fan/block/cone from origin,
+  insertion and thickness, arrow = line of pull), Surface (translucent shell + palpable landmark points at the
+  nearest bone point, panel says approximate). Overlays live in `ghostG`/`shapeG`/`surfaceG`, removed on teardown.
+- Anatomy basics chapter: planes, movement words, joint types, muscle classification, nerves and roots.
+  Standard definitions from the references already in About; no muscle facts changed.
+- Progress on this phone only (`smd_am_progress`): studied count, Test me scores, weak muscles, day streak.
+- Card: single-page plate per muscle or region (Card facts + 3D snapshot) as PNG or hand-built one-page PDF;
+  export PNG/GIF/MP4 with loops, labels on/off and full/centre crop at the current speed. GIF is a bundled
+  3-3-2 palette encoder; MP4 uses MediaRecorder where the phone supports it, WebM fallback is named plainly,
+  otherwise a plain message. **Export watermark OFF by default (`EXPORT_WATERMARK`), owner decision pending.**
+- Loader token am16 (index.html matches). Phase 3 (real-body photos, face/hand sets) NOT built.
+

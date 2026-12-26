@@ -15,6 +15,7 @@ mock.module("../functions/_fbfirestore.js", {
     fsCommit: async (_e, writes) => { for (const w of writes) docs.set(w.path, { ...(docs.get(w.path) || {}), ...w.fields }); return { ok: true }; },
     wCreate: (_e, path, fields) => ({ path, fields }),
     wUpdate: (_e, path, fields) => ({ path, fields }),
+    wDelete: (_e, path) => ({ path, fields: {} }),
   },
 });
 mock.module("../functions/_opd_auth.js", { namedExports: { genSalt: () => "salt", hashSecret: async () => "hash", passwordProblem: () => null, pinProblem: () => null } });

@@ -422,10 +422,11 @@
      Forensic Medicine and "acute leukemia" opened Acute inflammation (owner 2026-12-19). A clinical subject wins a near
      tie over a basic one unless the subject is named. Naming a whole subject gives { subject, module: null }. */
   var FM_SHORT = { mi: "acute coronary syndromes", "myocardial infarction": "acute coronary syndromes", "heart attack": "acute coronary syndromes", "renal failure": "kidney injury disease", "kidney failure": "kidney injury disease", anemia: "anemia microcytic", tb: "tuberculosis", dka: "diabetic ketoacidosis dka", ckd: "chronic kidney disease", aki: "acute kidney injury", copd: "chronic obstructive pulmonary disease", acs: "acute coronary syndromes",
-    sle: "lupus", uti: "urinary tract infection", dvt: "venous thromboembolism", pe: "pulmonary embolism", dm: "diabetes", htn: "hypertension", pph: "postpartum haemorrhage", aml: "acute myeloid leukaemia", cll: "chronic lymphocytic leukaemia",
+    sle: "lupus", uti: "urinary tract infection", dvt: "venous thromboembolism", pe: "pulmonary embolism", dm: "diabetes", htn: "systemic hypertension", pph: "postpartum haemorrhage", aml: "acute myeloid leukaemia", cll: "chronic lymphocytic leukaemia",
     cml: "chronic myeloid leukaemia", ra: "rheumatoid arthritis", ca: "cancer", obg: "obstetrics gynaecology", ent: "ent", ortho: "orthopaedics", pharma: "pharmacology", gynae: "gynaecology", peds: "paediatrics",
+    hypertension: "systemic hypertension", "rheumatic fever": "valvular rheumatic heart", "rheumatic heart disease": "valvular rheumatic heart", appendicitis: "appendix", preeclampsia: "hypertensive pregnancy", "pre eclampsia": "hypertensive pregnancy", eclampsia: "hypertensive pregnancy",
     hypokalemia: "potassium", hyperkalemia: "potassium", hyponatremia: "sodium", hypernatremia: "sodium", hypocalcemia: "calcium", hypercalcemia: "calcium" };
-  var FM_WEAK = /^(?:acut|chroni|diseas|disorder|syndrom|manageme|treatmen|medic|clinic|drug|approac|patien|diagnos|basic|advance|disease|general|and|the|with|for|from)/;
+  var FM_WEAK = /^(?:acut|chroni|diseas|disorder|syndrom|manageme|treatmen|medic|clinic|drug|approac|patien|diagnos|basic|advance|disease|general|and|the|with|for|from|examinat|spectru|finding|question|feature|sign|overview|review|types?)/
   var FM_BASIC = /^(?:anatomy|physiology|biochemistry|pathology|pharmacology|microbiology|community-medicine|forensic-medicine)$/;
   function fmNorm(t) { return String(t || "").toLowerCase().replace(/ae|\u00e6/g, "e").replace(/oe|\u0153/g, "e").replace(/tumour/g, "tumor").replace(/[^a-z0-9]+/g, " ").trim(); }
   function fmWords(q) {
@@ -444,6 +445,8 @@
       if (!whole && (sn === qn || sn === qn + " ss" || sn === fmNorm(FM_SHORT[qn]))) whole = { subject: sb.id, module: null };
       sb.sections.forEach(function (sec) { sec.modules.forEach(function (m) { rows.push({ s: sb.id, m: m.id, t: " " + fmNorm(m.name.en), c: " " + fmNorm(sec.name.en) + " " + sn, sn: " " + sn }); }); });
     });
+    // A section named outright ("cardiology"): its subject, before a superspeciality of the same name in another branch.
+    if (!whole) subjects.some(function (sb) { return sb.sections.some(function (sec) { if (fmNorm(sec.name.en) === qn) { whole = { subject: sb.id, module: null, sec: true }; return true; } return false; }); });
     if (whole) return whole;
     if (!strong.length) return null;
     strong.forEach(function (w) { df[w] = rows.filter(function (r) { return r.t.indexOf(" " + w) >= 0; }).length; });
@@ -460,7 +463,7 @@
       if (r.t.indexOf(" " + q[0]) === 0) sc += 1;               // the title opens with the topic
       sc += 1 / r.t.split(" ").length;                           // and says little else
       if (FM_BASIC.test(r.s) && !named) sc -= 1.5;
-      if (sc > bestS) { bestS = sc; best = { subject: r.s, module: r.m }; }
+      if (sc > bestS) { bestS = sc; best = Object.defineProperties({ subject: r.s, module: r.m }, { hits: { value: hit }, missing: { value: strong.length - known.length } }); }
     });
     return best;
   }
@@ -1396,7 +1399,7 @@
     grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
     deck: '<rect x="4" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
     tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01"/>',
-    stats: '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>', cal: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    stats: '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>', share: '<path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>', cal: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
     versus: '<path d="M4 4l8 8M4 4v4M4 4h4M20 4l-8 8M20 4v4M20 4h-4M7 17l-3 3M17 17l3 3M9 15l-2 2M15 15l2 2"/>', trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6M10 17h4"/>',
     off: '<path d="M3 3l18 18M8.5 8.6A9 9 0 0 0 5 11M2 8a14 14 0 0 1 4-2.4M16 11.5a9 9 0 0 1 3 1.5M10.7 5.1A14 14 0 0 1 22 8M8.5 15a5 5 0 0 1 6.5-.5M12 19h.01"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"/>',
@@ -1597,7 +1600,10 @@
       var gx = live.d > 0 ? -18 : 18, ga = null, SMM = G.SMD_MOTION && G.SMD_MOTION.on() ? G.SMD_MOTION : null;
       // Motion 3 (smd-motion.js): the leaving screen drifts a third of the way and fades under a push; on a pop it
       // slides off to the right over the screen coming back, with a soft edge shadow (iOS).
-      if (SMM) { ghost.style.background = "var(--pn-bg)"; ga = pg ? SMM.page(null, ghost, pg)[0] : SMM.push(null, ghost, live.d)[0]; }
+      var tabFade = false;
+      try { tabFade = pg && !(G.localStorage && G.localStorage.getItem("smd_tab_fade") === "0"); } catch (e) { tabFade = !!pg; }
+      if (tabFade) { ghost.style.background = "var(--pn-bg)"; try { ga = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" }); } catch (e) {} }
+      else if (SMM) { ghost.style.background = "var(--pn-bg)"; ga = pg ? SMM.page(null, ghost, pg)[0] : SMM.push(null, ghost, live.d)[0]; }
       else try { ga = ghost.animate([{ opacity: 1, transform: "translateX(0px)" }, { opacity: 0, transform: "translateX(" + (reducedMo() ? 0 : gx) + "px)" }], { duration: reducedMo() ? 140 : 200, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "forwards" }); } catch (e) {}
       var drop = function () { if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost); ghost = null; };
       if (ga) ga.onfinish = drop;
@@ -1705,6 +1711,7 @@
     if (G.PREP_SETUP && G.PREP_SETUP.back()) return true;   // the practice setup sheet (prep-setup.js)
     // Arena: a sheet closes first; a live battle asks before it is left.
     if (G.PREP_ARENA && G.PREP_ARENA.back && G.PREP_ARENA.back()) return true;
+    if (G.PREP_GOAL && G.PREP_GOAL.back && G.PREP_GOAL.back()) return true;
     if (G.PREP_COHORT && G.PREP_COHORT.back && G.PREP_COHORT.back()) return true;
     if (G.STUDY && G.STUDY.back()) return true;
     if (G.PREP_FLASH && G.PREP_FLASH.back()) return true;
@@ -1735,11 +1742,19 @@
     // Still loading (the taxonomy): kept for the first screen, which opens it.
     if (st.open) { if (opts && opts.id && G.PREP_IDS) { if (st.tax && st.stack.length) G.PREP_IDS.open(String(opts.id), HOST); else st.pendId = String(opts.id); }
       // A quiz asked for from the chat on top of it ("10 questions on lymphoma"): straight to that module, unless a set is running.
+      else if (opts && opts.pyq && !opts.query && st.tax && st.stack.length && G.PREP_PYQ) G.PREP_PYQ.act("y-home", { getAttribute: function () { return null; } }, HOST);
       else if (opts && opts.query && st.tax && st.stack.length) { if (st.run && !st.run.done) toast("Finish or leave this set first, then ask again."); else openQuery(opts); }
+      // "My mistakes" or a lesson, asked from the chat on top of it: these did nothing while PrepNucleus was open (owner 2026-12-25).
+      else if (opts && (opts.mode === "mistakes" || (opts.lesson && opts.lesson.s && G.PREP_LESSONS && G.PREP_LESSONS.openAt)) && st.tax && st.stack.length) {
+        if (st.run && !st.run.done) toast("Finish or leave this set first, then ask again.");
+        else if (opts.mode === "mistakes") { st.stack = [renderHome]; mf.tag = "all"; push(renderMistakes); }
+        else openLessonAt(opts.lesson);
+      }
       return true; }
     var play = false;
     try { play = !!(G.PREP_STARTUP && G.PREP_STARTUP.willPlay && G.PREP_STARTUP.willPlay(opts) && !G.PREP_STARTUP._active()); } catch (e) {}
     try { if (G.PREP_STARTUP && G.PREP_STARTUP.noteOpen) G.PREP_STARTUP.noteOpen(); } catch (e) {}
+    try { if (G.PREP_METRICS) G.PREP_METRICS.opened(HOST); } catch (e) {}
     try { if (play) G.PREP_STARTUP.play({ opts: opts }); } catch (e) {}
     load();
     st.prevFocus = D.activeElement; st.prevOverflow = D.body.style.overflow;
@@ -1789,17 +1804,17 @@
       else if (opts && opts.subject && subjectById(opts.subject)) { st.stack = [renderHome]; push(function () { renderSubject(opts.subject); }); if (opts.module) push(function () { renderModule(opts.subject, opts.module); }); }
       // A lesson at one step (the Image Library's "Open the lesson"): home, its subject, then the lesson. Back walks out.
       else if (opts && opts.lesson && opts.lesson.s && G.PREP_LESSONS && G.PREP_LESSONS.openAt) {
-        var lz = opts.lesson; st.stack = [renderHome];
-        if (subjectById(lz.s)) push(function () { renderSubject(lz.s); });
-        G.PREP_LESSONS.openAt(lz.s, lz.m, HOST, lz.key, lz.step);
+        openLessonAt(opts.lesson);
       }
       else if (opts && opts.mode === "mistakes") { st.stack = [renderHome]; mf.tag = "all"; push(renderMistakes); }
       else if (opts && opts.mode === "plan") { st.stack = [renderHome]; renderHome(); startPlan(); }
+      else if (opts && opts.pyq && !opts.query && G.PREP_PYQ) { st.stack = [renderHome]; G.PREP_PYQ.act("y-home", { getAttribute: function () { return null; } }, HOST); }
       else if (opts && opts.query) openQuery(opts);
       // A friends or boards nudge (server push, prep-nudges.js): home, then that tab.
       else if (opts && opts.social && G.PrepSocial) { push(renderHome); G.PrepSocial.open(String(opts.social)); }
       // Play (prep-play.js): a widget, watch or notification link straight into quick fire, the spot or the feed.
       else if (opts && opts.play && G.PREP_PLAY) { push(renderHome); G.PREP_PLAY.open(String(opts.play), HOST); }
+      else if (opts && opts.daily && G.PREP_ARENA && G.PREP_ARENA.openDaily) { push(renderHome); G.PREP_ARENA.openDaily(HOST); }
       // First plain open: onboarding (prep-plan.js), skippable. SMD_PREP_ONBOARD = false (UI tests) skips it.
       else if (G.PREP_PLAN && G.SMD_PREP_ONBOARD !== false && G.PREP_PLAN.needsOnboard(load())) {
         push(function () { G.PREP_PLAN.onboard(HOST); });
@@ -1811,19 +1826,33 @@
     }, function () { paint(bar("PrepNucleus", "", "close") + '<div class="pn-body"><p class="pn-err" role="alert">PrepNucleus did not load. Check the connection and try again.</p><button type="button" class="pn-btn" data-act="retry">Try again</button></div>'); });
     return true;
   }
+  function openLessonAt(lz) {
+    st.stack = [renderHome];
+    if (subjectById(lz.s)) push(function () { renderSubject(lz.s); });
+    G.PREP_LESSONS.openAt(lz.s, lz.m, HOST, lz.key, lz.step);
+  }
   // Edge "start_mcq" (e.g. "10 questions on lymphoma"): the best-matching module of the current exam's subjects,
   // else of any subject; practice (or a timed test with mode "exam") of n questions, at most 50.
   function openQuery(opts) {
     var s = load(), hit = findModule(subjectsOf(s.exam), opts.query), all = [];
     // Outside the exam's own subjects when nothing there matches, or when a whole subject is named ("medical oncology").
-    if (!hit || hit.module) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); var any = findModule(all, opts.query); if (!hit || (any && !any.module)) hit = any; }
+    if (!hit || hit.module) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); var any = findModule(all, opts.query); if (!hit || (any && !any.module && !any.sec)) hit = any;
+      // A weak match in the exam's own courses loses to a fuller one elsewhere: on NEET-SS "biostatistics sensitivity" opened
+      // Gynaecological Oncology and "abdominal examination" a neurology module (iPhone 2026-12-23).
+      else if (any && any.module && hit.module && (any.hits > hit.hits || (any.hits === hit.hits && hit.missing > any.missing))) hit = any; }
     st.stack = [renderHome];
     if (!hit) { push(renderHome); return toast("No module matches \u201c" + String(opts.query).slice(0, 60) + "\u201d. Pick one from the list."); }
-    if (!hit.module) return push(function () { renderSubject(hit.subject); });   // a whole subject: its module list
+    if (!hit.module) {   // a whole subject: its module list, and the practice sheet when a count or a test was asked for
+      push(function () { renderSubject(hit.subject); });
+      if (setupOn() && (opts.n || opts.mode === "exam")) setupSubject(hit.subject, { n: Number(opts.n) || 0, mode: opts.mode === "exam" ? "exam" : "study" });
+      return;
+    }
     loadIndex(hit.subject).then(function () {
       var n = Math.max(1, Math.min(50, Number(opts.n) || SESSION)), md = opts.mode === "exam" ? "exam" : "study";
       push(function () { renderSubject(hit.subject); });
       // With the mode sheet the deep link opens the module and the sheet, set to the asked count and mode.
+      // "PYQs on diabetes": the module with its PYQ panel showing, not a fresh practice set.
+      if (opts.pyq && G.PREP_PYQ && G.PREP_PYQ._st) { G.PREP_PYQ._st.mf[hit.module] = "pyq"; return push(function () { renderModule(hit.subject, hit.module); }); }
       if (setupOn()) return openModule(hit.subject, hit.module, { n: n, mode: md });
       push(function () { renderModule(hit.subject, hit.module); });
       startModule(hit.subject, hit.module, md, n);
@@ -1841,6 +1870,8 @@
     try { if (G.PREP_MEDIGRAM) G.PREP_MEDIGRAM.leave(); } catch (e) {}
     try { if (G.PREP_ARENA && G.PREP_ARENA.leave) G.PREP_ARENA.leave(); } catch (e) {}
     try { if (G.PREP_COHORT && G.PREP_COHORT.leave) G.PREP_COHORT.leave(); } catch (e) {}
+    try { if (G.PREP_METRICS) G.PREP_METRICS.closed(); } catch (e) {}
+    try { if (G.PREP_GOAL) G.PREP_GOAL.leave(); } catch (e) {}
     try { if (G.PREP_LESSONS) G.PREP_LESSONS.leave(); } catch (e) {}
     try { if (G.PREP_PYQ) G.PREP_PYQ.leave(); } catch (e) {}
     try { if (G.PREP_RAD) G.PREP_RAD.leave(); } catch (e) {}
@@ -2223,7 +2254,13 @@
       if (grid) grid.innerHTML = subs.map(function (sb) { return tile(sb, st.ix[sb.id]); }).join("");
     });
   }
+  /* Lean home (owner 2026-12-13, Bet 5 of vault/plans/prep-competitor-audit-2026-12-12.md): the goal card and The Daily
+     lead; Practise shows 4 tiles (My mistakes, Weak areas, Cards due, Custom) and More practice opens the rest in place;
+     Play shows 3 games and More games. Every row stays in the page. Flag smd_prep_lean default ON; "0" or ?lean=0 is the
+     previous home. The usage counters (prep-metrics.js) decide what comes back. */
+  function leanOn() { try { var q = (G.location.search.match(/[?&]lean=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on"; return G.localStorage.getItem("smd_prep_lean") !== "0"; } catch (e) { return true; } }
   function renderHome() {
+    var lean = leanOn();
     var s = load(), ex = examOf(s.exam), scope = ssScope(), subs = scope ? planSubjects() : subjectsOf(s.exam), arena = arenaOn();
     // The exam is asked once (onboarding, prep-plan.js) and kept in the synced store; it changes only in Settings (the
     // plan sheet's Exam row), so home shows no exam switcher. Without prep-plan.js the old exam tabs stay.
@@ -2252,35 +2289,43 @@
       // (prep-plan.js); the older Today card without it. IQoach sits after Practise.
       // Question of the day (prep50): one bank question a day, the same for the whole day; drawn once the subject indexes
       // are read (below). Hidden offline when its module is not on this phone.
-      (G.PREP_PLAN ? G.PREP_PLAN.homeHtml(HOST, qotdSec) : qotdSec + '<h2 class="pn-h">Today</h2>' + planCard(s)) +
+      // Points, daily goal and weekly league (prep-goal.js) and The Daily (prep-arena.js, 19:00 to 23:00 IST), owner
+      // 2026-12-13: first on the lean home, under Today's plan otherwise.
+      // Lean home: the Daily first, the goal card right under the Question of the day (owner 2026-12-13)
+      (lean ? dailyCard(arena) : "") +
+      (G.PREP_PLAN ? G.PREP_PLAN.homeHtml(HOST, qotdSec + (lean ? goalCard() : "")) : qotdSec + (lean ? goalCard() : "") + '<h2 class="pn-h">Today</h2>' + planCard(s)) +
+      (lean ? "" : goalDaily(arena)) +
       '<h2 class="pn-h">Practise</h2>' +
       '<button type="button" class="pn-next" data-act="solvenext" id="pnNext"' + (nx0 ? ' data-s="' + esc(nx0.subject) + '" data-m="' + esc(nx0.module) + '"' : " hidden") + '><span class="pn-ri" aria-hidden="true">' + ico("target") + '</span><span class="pn-rb"><small>Solve next</small><b id="pnNextT">' + (nx0 ? esc(nextLabel(nx0)) : "") + "</b></span>" + ico("chev") + "</button>" +
       // PrepReels (prep-medigram.js): the one swipe feed (Play's Swipe feed opens it too).
       (G.PREP_MEDIGRAM ? G.PREP_MEDIGRAM.homeHtml(HOST) : "") +
       // With the tab bar the Practise rows are a grid of icon tiles (prep.css .pn-grid4), the same rows and actions.
-      '<div class="pn-group' + (tabbed ? " pn-grid4" : "") + '">' +
+      '<div class="pn-group' + (tabbed ? " pn-grid4" : "") + (lean ? " pn-lean" + (st.moreP ? " pn-xopen" : "") : "") + '">' +
+      (lean ? row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") + (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "") +
+        (G.PREP_FLASH ? G.PREP_FLASH.homeRow(HOST) : "") + row("custom", ico("plus"), "Custom module", "Your own mix and count") +
+        row("more-p", ico(st.moreP ? "close" : "dots"), st.moreP ? "Fewer" : "More practice", "Nucleus360, ReWise, bookmarks, papers, decks") + '<div class="pn-xt">' : "") +
       // Nucleus360 (prep-nucleus360.js): learn a topic A to Z. Was only a button inside a module; it leads the Practise group now.
       (G.PREP_NUCLEUS360 && G.PREP_NUCLEUS360.on() ? row("n360-hub", ico("grid"), "Nucleus360", "Learn a topic A to Z through MCQs") : "") +
       (G.PREP_TT ? G.PREP_TT.homeRow(HOST) : "") +
-      row("custom", ico("plus"), "Custom module", "Your own mix and count") +
+      (lean ? "" : row("custom", ico("plus"), "Custom module", "Your own mix and count") +
       row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") +
-      (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "") +
+      (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "")) +
       row("bookmarks", ico("bm"), "Bookmarks", fmt(nb) + " saved") +
       // Previous year papers (prep-pyq.js): NEET-PG recall papers only, so the row shows on that tab.
       (G.PREP_PYQ && s.exam === "neet-pg" ? G.PREP_PYQ.homeRow(HOST) : "") +
       (tabbed ? "" : (G.PREP_TOOLS ? G.PREP_TOOLS.notebookRow(HOST) : "") + row("mocks", ico("clock"), "Mock exam", "Full pattern, marked")) +
       // Cards due (prep-flash.js): shows once the student has studied any module card.
-      (G.PREP_FLASH ? G.PREP_FLASH.homeRow(HOST) : "") +
+      (G.PREP_FLASH && !lean ? G.PREP_FLASH.homeRow(HOST) : "") +
       (G.PREP_C ? row("c-home", ico("deck"), "Your decks", "Questions and cards from your PDF or notes") : "") +
       // Focus (prep-focus.js): its own tile, amber so it is seen (owner 2026-11-28); Play's Focus row stays too.
       (G.PREP_FOCUS ? G.PREP_FOCUS.homeRow(HOST) : "") +
       (G.STUDY ? G.STUDY.homeRow(HOST) : "") +
       // CliniX (clinix-bridge.js): today's CliniX topic, one tap into the clinical side.
       (G.SMD_CX_BRIDGE ? G.SMD_CX_BRIDGE.prepHomeRow(row) : "") +
-      "</div>" +
+      (lean ? "</div>" : "") + "</div>" +
       // IQoach (My coaching): due today, groups, pairs and Ask MaiK. Nothing without the coach file.
       coachHomeHtml() +
-      (G.PREP_PLAY ? G.PREP_PLAY.homeHtml(HOST) : "") +
+      (G.PREP_PLAY ? G.PREP_PLAY.homeHtml(HOST, lean) : "") +
       psHomeHtml(s) +
       (scope ? ssHomeSubjects(scope, subs, known) :
       // The first 6 subjects, then "Show all" opens the rest in place (prep.css .pn-cut); every subject is also in Tests, QBank.
@@ -2298,6 +2343,7 @@
     if (G.PREP_LQH && G.PREP_LQH.on()) G.PREP_LQH.mounted(root);
     if (G.PREP_COHORT && G.PREP_COHORT.enabled()) G.PREP_COHORT.homeMounted(HOST);
     if (arena) G.PREP_ARENA.homeMounted(HOST);
+    if (G.PREP_GOAL && G.PREP_GOAL.enabled()) G.PREP_GOAL.homeMounted(HOST);
     if (G.PrepPro) G.PrepPro.homeMounted(HOST);
     if (G.PREP_PLAY && G.PREP_PLAY.homeMounted) G.PREP_PLAY.homeMounted(HOST);
     Promise.all(subs.map(function (sb) { return loadIndex(sb.id); })).then(function () {
@@ -2309,6 +2355,12 @@
       if (nx && el) { el.hidden = false; el.setAttribute("data-s", nx.subject); el.setAttribute("data-m", nx.module); root.querySelector("#pnNextT").textContent = nextLabel(nx); }
       qotdMount(subs, s);
     }, function () { var q = root && root.querySelector("#pnQotd.pn-qotd-wait"); if (q) q.hidden = true; });
+  }
+  // The goal card and The Daily card, in that order (each empty when its module is off or missing).
+  function goalCard() { return G.PREP_GOAL && G.PREP_GOAL.enabled() ? G.PREP_GOAL.cardHtml(HOST) : ""; }
+  function dailyCard(arena) { return arena && G.PREP_ARENA.dailyCardHtml ? G.PREP_ARENA.dailyCardHtml(HOST) : ""; }
+  function goalDaily(arena) {
+    return goalCard() + dailyCard(arena);
   }
   /* ---------- question of the day (prep50) ----------
      One real bank question a day: the day picks a module of the exam's subjects already on this phone, the day
@@ -3676,6 +3728,10 @@
     if (G.PREP_FOCUS && chosen >= 0) G.PREP_FOCUS.noteAnswer(it, ok);
     // College cohort (prep-cohort.js, opt-in): per-day answered/correct counts for weekly batch board.
     if (G.PREP_COHORT && chosen >= 0 && G.PREP_COHORT.noteAnswer) G.PREP_COHORT.noteAnswer(s, ok);
+    // Usage counters (prep-metrics.js): today's answer count only, never the question.
+    if (G.PREP_METRICS && chosen >= 0) G.PREP_METRICS.answer(ok);
+    // Nucleus points (prep-goal.js): 1 an answer, 1 more when right.
+    if (G.PREP_GOAL && chosen >= 0) G.PREP_GOAL.add("answer", ok);
     // Mistakes (bank questions only; a deck's questions live in Layer C storage): kept until answered right.
     // PYQ items live in their paper, not a module file, so My mistakes (which reloads modules) leaves them out.
     if (it._s !== "deck" && !it._py) { if (ok) delete s.mt[it.id]; else s.mt[it.id] = [it._s, it._m || it.t, (s.mt[it.id] || [])[2] || null, Date.now(), String(it.q || "").slice(0, 140)]; }
@@ -5347,9 +5403,10 @@
   }
   // A subject: every module when it is downloaded; otherwise the modules opened before plus others, 16 files at most.
   var SUBJECT_FILES = 16;
-  function scopeSubject(sid) {
+  function scopeSubject(sid, o) {
     var s = load(), sb = subjectById(sid), title = sb ? tx(sb.name) : "Practice";
-    return { kind: "subject", id: sid, title: title, sub: "Whole subject", hue: subjHue(sid),
+    o = o || {};
+    return { kind: "subject", id: sid, title: title, sub: "Whole subject", hue: subjHue(sid), mode: o.mode || null, n: o.n || 0,
       load: function () {
         return loadIndex(sid).then(function (ix) {
           var prog = progressByModule(s, today()), mods = ix.topics.filter(function (t) { return countFor(t, s.exam); });
@@ -5402,7 +5459,7 @@
     return null;
   }
   function setupModule(sid, mid, kind, o) { return G.PREP_SETUP.open(scopeModule(sid, mid, kind, o), HOST); }
-  function setupSubject(sid) { return G.PREP_SETUP.open(scopeSubject(sid), HOST); }
+  function setupSubject(sid, o) { return G.PREP_SETUP.open(scopeSubject(sid, o), HOST); }
   function setupCustom() { if (Object.keys(cm.subs).length) return G.PREP_SETUP.open(scopeCustom(), HOST); }
   function setupMistakes() { return G.PREP_SETUP.open(scopeMistakes(), HOST); }
   function setupBookmarks() { return G.PREP_SETUP.open(scopeBookmarks(), HOST); }
@@ -5494,6 +5551,8 @@
     var a = b.getAttribute("data-act"), v = b.getAttribute("data-v"), s = load();
     // Starting an item of today's plan may start the Live Activity (prep-native.js).
     if (G.PREP_NATIVE && b.classList.contains("pl-item")) G.PREP_NATIVE.planStarted();
+    // Usage counters (prep-metrics.js): which surface was opened, from a fixed list.
+    if (G.PREP_METRICS) G.PREP_METRICS.act(a, b);
     if (a === "why-opt") return onWhyOpt(b);
     if (a === "why-ask") return onWhyAsk(b);
     if (a === "close") return close();
@@ -5509,7 +5568,9 @@
     // Sound (prep-sound.js) owns every data-act starting "s-" except "sp-" (the Spotify mini-player owns that; its check runs later).
     if (a.indexOf("s-") === 0 && a.indexOf("sp-") !== 0 && G.PREP_SOUND) return G.PREP_SOUND.act(a, b, HOST);
     if (a.indexOf("n360-") === 0 && G.PREP_NUCLEUS360) return G.PREP_NUCLEUS360.act(a, b, HOST);
+    if (a.indexOf("gl-") === 0 && G.PREP_GOAL) return G.PREP_GOAL.act(a, b, HOST);
     if (a === "back") return back();
+    if (a === "more-p") { st.moreP = !st.moreP; return rerender(); }
     if (a === "retry") { close(); return open(); }
     if (a === "exam") { s.exam = v; save(); nav(0); return rerender(); }
     if (a === "subject") { st.filter = "all"; var sid = b.getAttribute("data-s"); return push(function () { renderSubject(sid); }); }

@@ -1,0 +1,438 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "CELLULITIS",
+    "name": "Cellulitis",
+    "class": "infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Non-purulent cellulitis (no associated abscess, focal purulence, or drainage) is a rapidly spreading, diffuse process typically due to S. pyogenes, often accompanied by lymphangitis and fever; purulent cellulitis arising from a focal lesion (furuncle, carbuncle, abscess, surgical wound) is more likely staphylococcal (Harrison 22e p.1095).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1095, 1007, 428, 436, 93"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Even with needle aspiration of the advancing edge or punch biopsy of involved tissue, cultures are positive in only about 20% of cases, suggesting low bacterial numbers and that much of the spreading erythema is driven by extracellular toxins and host inflammatory mediators (Harrison 22e p.1095).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1095, 1007, 428, 436, 93"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "When a draining wound or visible portal of entry is present, Gram stain and culture of that material can give a definitive microbiologic diagnosis, unlike cultures of intact cellulitic skin (Harrison 22e p.1095).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1095, 1007, 428, 436, 93"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "A careful exposure/epidemiologic history is diagnostically valuable because many less common causative organisms occupy characteristic ecological niches (e.g., cat/dog bite, freshwater laceration, fish/swine handling, aquarium water) (Harrison 22e p.1095).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1095, 1007, 428, 436, 93"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Bilateral, symmetric lower-leg involvement favors a mimic such as stasis dermatitis, whereas true cellulitis is usually unilateral (Harrison 22e p.428).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1095, 1007, 428, 436, 93"
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Erysipelas (S. pyogenes superficial dermal/lymphatic infection with sharply demarcated, raised, indurated borders and abrupt fiery-red swelling) (Harrison 22e p.1095)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1095, 1007, 428, 436, 93"
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Necrotizing fasciitis / deeper necrotizing soft-tissue infection (Harrison 22e p.1095)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1095, 1007, 428, 436, 93"
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Purulent cellulitis associated with a focal staphylococcal lesion such as a furuncle, carbuncle, or abscess (Harrison 22e p.1095)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1095, 1007, 428, 436, 93"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Gram stain and culture of drainage, open wound, or identifiable portal of entry when present, for definitive etiology (Harrison 22e p.1095)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1095, 1007, 428, 436, 93"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Needle aspiration of the leading edge or punch biopsy of involved skin in selected cases, recognizing low (~20%) culture yield (Harrison 22e p.1095)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1095, 1007, 428, 436, 93"
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (empiric) for Cellulitis: cefazolin or cephalexin: Cefazolin 1-2 g IV q8h or Cephalexin 500 mg PO q6h IV or Oral depending on severity as above for 5-7 days (extend if slow response) — First-generation cephalosporins reliably cover streptococci and methicillin-susceptible S. aureus, the dominant pathogens in non-purulent cellulitis.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Cellulitis: clindamycin: 300-450 mg Oral every 8 hours for 5-7 days",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Cellulitis: trimethoprim-sulfamethoxazole or doxycycline: TMP-SMX 160/800 mg PO q12h or Doxycycline 100 mg PO q12h Oral as above for 5-7 days",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "Stewardship principles for Cellulitis: MRSA coverage should not be added by default for non-purulent cellulitis: reserve for purulent disease, abscess, or specific MRSA risk factors. Crepitus, bullae, severe pain out of proportion to exam findings, or rapid progression should prompt urgent surgical consultation to rule out necrotizing fasciitis rather than antibiotic escalation alone. Mark the border of erythema at presentation to objectively track response and avoid premature escalation for expected initial spread.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "De-escalation for Cellulitis: If culture (from purulent component) identifies MSSA, narrow from broader MRSA-active agents to a cephalosporin. If no purulence and clinical improvement is seen, no escalation is needed regardless of culture status.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD Drug Index / protocol",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "CELLULITIS#management.stewardship#1",
+    "diseaseId": "CELLULITIS",
+    "section": "management.stewardship",
+    "text": "Stewardship principles for Cellulitis: MRSA coverage should not be added by default for non-purulent cellulitis: reserve for purulent disease, abscess, or specific MRSA risk factors. Crepitus, bullae, severe pain out of proportion to exam findings, or rapid progression should prompt urgent surgical consultation to rule out necrotizing fasciitis rather than antibiotic escalation alone. Mark the border of erythema at presentation to objectively track response and avoid premature escalation for expected initial spread.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 19.004
+   },
+   {
+    "chunkId": "CELLULITIS#management.treatment#1",
+    "diseaseId": "CELLULITIS",
+    "section": "management.treatment",
+    "text": "Treatment (empiric) for Cellulitis: cefazolin or cephalexin: Cefazolin 1-2 g IV q8h or Cephalexin 500 mg PO q6h IV or Oral depending on severity as above for 5-7 days (extend if slow response) — First-generation cephalosporins reliably cover streptococci and methicillin-susceptible S. aureus, the dominant pathogens in non-purulent cellulitis.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 18.234
+   },
+   {
+    "chunkId": "CELLULITIS#harrison.nonInfectiousMimic#1",
+    "diseaseId": "CELLULITIS",
+    "section": "harrison.nonInfectiousMimic",
+    "text": "Stasis dermatitis, which when acutely inflamed with crusting and exudate is easily confused with cellulitis; symmetric bilateral leg involvement favors stasis dermatitis (Harrison 22e p.428, p.436)",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "1095, 1007, 428, 436, 93"
+    },
+    "score": 16.653
+   },
+   {
+    "chunkId": "CELLULITIS#harrison.pearl#5",
+    "diseaseId": "CELLULITIS",
+    "section": "harrison.pearl",
+    "text": "Bilateral, symmetric lower-leg involvement favors a mimic such as stasis dermatitis, whereas true cellulitis is usually unilateral (Harrison 22e p.428).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "1095, 1007, 428, 436, 93"
+    },
+    "score": 16.653
+   },
+   {
+    "chunkId": "CELLULITIS#management.treatment#2",
+    "diseaseId": "CELLULITIS",
+    "section": "management.treatment",
+    "text": "Treatment (alternative) for Cellulitis: clindamycin: 300-450 mg Oral every 8 hours for 5-7 days",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 15.763
+   },
+   {
+    "chunkId": "CELLULITIS#management.treatment#3",
+    "diseaseId": "CELLULITIS",
+    "section": "management.treatment",
+    "text": "Treatment (alternative) for Cellulitis: trimethoprim-sulfamethoxazole or doxycycline: TMP-SMX 160/800 mg PO q12h or Doxycycline 100 mg PO q12h Oral as above for 5-7 days",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 15.763
+   }
+  ],
+  "treatment": {
+   "diseaseId": "CELLULITIS",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "empiric",
+    "source": null,
+    "regimenLabel": null,
+    "steps": null,
+    "drugRefs": [
+     "cefazolin or cephalexin"
+    ],
+    "dosing": [
+     {
+      "drug": "cefazolin or cephalexin",
+      "label": "Cefazolin (IV) or Cephalexin (oral, mild)",
+      "dose": "Cefazolin 1-2 g IV q8h or Cephalexin 500 mg PO q6h",
+      "route": "IV or Oral depending on severity",
+      "freq": "as above",
+      "duration": "5-7 days (extend if slow response)",
+      "coverage": null,
+      "why": "First-generation cephalosporins reliably cover streptococci and methicillin-susceptible S. aureus, the dominant pathogens in non-purulent cellulitis."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "clindamycin"
+     ],
+     "dosing": [
+      {
+       "drug": "clindamycin",
+       "label": "Clindamycin",
+       "dose": "300-450 mg",
+       "route": "Oral",
+       "freq": "every 8 hours",
+       "duration": "5-7 days",
+       "coverage": "Useful alternative in penicillin allergy, also covers MRSA in many regions: confirm local resistance.",
+       "why": null
+      }
+     ]
+    },
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "trimethoprim-sulfamethoxazole or doxycycline"
+     ],
+     "dosing": [
+      {
+       "drug": "trimethoprim-sulfamethoxazole or doxycycline",
+       "label": "Trimethoprim-sulfamethoxazole or Doxycycline (if MRSA risk/purulent)",
+       "dose": "TMP-SMX 160/800 mg PO q12h or Doxycycline 100 mg PO q12h",
+       "route": "Oral",
+       "freq": "as above",
+       "duration": "5-7 days",
+       "coverage": "Added or substituted when purulence or MRSA risk factors are present, since cephalosporins do not reliably cover MRSA.",
+       "why": null
+      }
+     ]
+    }
+   ],
+   "overlay": {
+    "hospitalId": "GIMSR",
+    "recommendation": {
+     "preferred": [
+      "Cefazolin",
+      "Cephalexin",
+      "Amoxicillin–clavulanate"
+     ],
+     "alternatives": [
+      "± Clindamycin",
+      "Add MRSA cover per risk factors"
+     ],
+     "duration": "5–7 days (longer if clinically indicated)",
+     "comments": "Obtain blood/pus cultures before antibiotics. Consider polymicrobial pathogens in diabetics. Weigh MRSA risk and TSS before clindamycin.",
+     "table": "Table 2.12",
+     "page": 34
+    }
+   },
+   "overlayApplied": true,
+   "conflicts": [
+    {
+     "type": "hospital_overlay",
+     "note": "Hospital overlay present — clinician-selected, does not replace national/guideline default by default."
+    }
+   ]
+  },
+  "refs": {
+   "drug": [
+    "cefazolin or cephalexin",
+    "clindamycin",
+    "trimethoprim-sulfamethoxazole or doxycycline"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": [
+    {
+     "coverageMatrix": {
+      "organisms": [
+       "Group A Streptococcus",
+       "MSSA",
+       "MRSA"
+      ],
+      "drugs": [
+       "Cefazolin/Cephalexin",
+       "TMP-SMX/Doxycycline",
+       "Combination"
+      ],
+      "grid": [
+       [
+        "✔",
+        "✘",
+        "✔"
+       ],
+       [
+        "✔",
+        "Partial",
+        "✔"
+       ],
+       [
+        "✘",
+        "✔",
+        "✔"
+       ]
+      ],
+      "completeness": "Cephalosporin alone covers ~80% of non-purulent cellulitis; add MRSA-active agent if purulent or risk factors present.",
+      "gaps": [
+       "MRSA not covered by cephalosporins alone: add only with purulence or specific risk factors, not routinely."
+      ]
+     },
+     "deescalation": "If culture (from purulent component) identifies MSSA, narrow from broader MRSA-active agents to a cephalosporin. If no purulence and clinical improvement is seen, no escalation is needed regardless of culture status.",
+     "regimens": [
+      {
+       "label": "First-line",
+       "drugs": [
+        {
+         "drug": "Cefazolin (IV) or Cephalexin (oral, mild)",
+         "dose": "Cefazolin 1-2 g IV q8h or Cephalexin 500 mg PO q6h",
+         "route": "IV or Oral depending on severity",
+         "frequency": "as above",
+         "duration": "5-7 days (extend if slow response)",
+         "why": "First-generation cephalosporins reliably cover streptococci and methicillin-susceptible S. aureus, the dominant pathogens in non-purulent cellulitis."
+        }
+       ]
+      },
+      {
+       "label": "Alternative",
+       "drugs": [
+        {
+         "drug": "Clindamycin",
+         "dose": "300-450 mg",
+         "route": "Oral",
+         "frequency": "every 8 hours",
+         "duration": "5-7 days",
+         "coverage": "Useful alternative in penicillin allergy, also covers MRSA in many regions: confirm local resistance."
+        },
+        {
+         "drug": "Trimethoprim-sulfamethoxazole or Doxycycline (if MRSA risk/purulent)",
+         "dose": "TMP-SMX 160/800 mg PO q12h or Doxycycline 100 mg PO q12h",
+         "route": "Oral",
+         "frequency": "as above",
+         "duration": "5-7 days",
+         "coverage": "Added or substituted when purulence or MRSA risk factors are present, since cephalosporins do not reliably cover MRSA."
+        }
+       ]
+      }
+     ],
+     "toxicityFactors": [
+      "fever",
+      "tachycardia",
+      "hypotension",
+      "crepitusOrBullae"
+     ],
+     "framework": [
+      "MRSA coverage should not be added by default for non-purulent cellulitis: reserve for purulent disease, abscess, or specific MRSA risk factors.",
+      "Crepitus, bullae, severe pain out of proportion to exam findings, or rapid progression should prompt urgent surgical consultation to rule out necrotizing fasciitis rather than antibiotic escalation alone.",
+      "Mark the border of erythema at presentation to objectively track response and avoid premature escalation for expected initial spread."
+     ]
+    }
+   ]
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "cellulitis leg outpatient antibiotic days",
+   "grounded": "Cellulitis"
+  },
+  "question": "cellulitis leg, outpatient antibiotic and days",
+  "protocol": {
+   "id": "cellulitis-skin-soft-tissue",
+   "title": "Cellulitis, erysipelas and skin abscess (adult)",
+   "summary": "Separate non-purulent cellulitis (streptococcal: beta-lactam, 5 days, extend only if not improving) from abscess (incision and drainage; MRSA-active antibiotic only with systemic signs or risk factors), and exclude necrotising infection early.",
+   "lines": [
+    "Cephalexin: 500 mg orally every 6 hours. Mild non-purulent cellulitis; MSSA.",
+    "Amoxicillin-clavulanate: 625 mg (500/125 mg) orally every 8 hours. ICMR 2022 option; facial cellulitis, bites.",
+    "Cefazolin: 1 g IV every 8 hours. Moderate cellulitis; MSSA.",
+    "Clindamycin: 300 to 450 mg orally every 6 to 8 hours; 600 mg IV every 8 hours (600 to 900 mg in necrotising infection). Penicillin allergy; toxin suppression. C. difficile risk; check local streptococcal and staphylococcal resistance.",
+    "Co-trimoxazole: 1 to 2 double-strength (160/800 mg) tablets orally twice daily. MRSA; purulent infection. Weak streptococcal cover.",
+    "Doxycycline: 100 mg orally twice daily. MRSA. Avoid in pregnancy.",
+    "Vancomycin: 15 to 20 mg/kg IV every 8 to 12 hours (IDSA 2014: 30 mg/kg/day in 2 divided doses), adjusted to renal function and levels. Severe infection or MRSA.",
+    "Linezolid: 600 mg IV or orally every 12 hours. MRSA. Monitor platelets beyond 2 weeks; serotonergic drug interactions.",
+    "Piperacillin-tazobactam: 4.5 g IV every 6 to 8 hours. Severe or necrotising infection, with vancomycin or linezolid.",
+    "Severity (IDSA 2014): mild, no systemic signs; moderate, systemic signs (temperature above 38°C or below 36°C, heart rate above 90, respiratory rate above 24, WBC above 12,000 or below 4,000 cells/mm3); severe, failed oral therapy, hypotension, organ dysfunction, bullae or skin sloughing, or immunocompromise.",
+    "Mild (oral): cephalexin 500 mg every 6 hours, or amoxicillin-clavulanate 625 mg (500/125) every 8 hours (ICMR 2022). Penicillin allergy: clindamycin 300 to 450 mg every 6 to 8 hours.",
+    "Moderate (IV): cefazolin 1 g IV every 8 hours, or ceftriaxone 1 g IV once daily, or clindamycin 600 mg IV every 8 hours; switch to oral once improving.",
+    "Severe or rapidly progressive (immunocompromise, hypotension, suspected deeper infection): vancomycin plus piperacillin-tazobactam 4.5 g IV every 6 to 8 hours, with urgent surgical review.",
+    "Oral MRSA-active options for 5 to 10 days: co-trimoxazole 1 to 2 double-strength (160/800 mg) tablets twice daily, doxycycline 100 mg twice daily, or clindamycin 300 to 450 mg every 6 to 8 hours. Use cephalexin if MSSA is confirmed.",
+    "Severe or toxic: drain plus IV vancomycin, or linezolid 600 mg IV or orally every 12 hours.",
+    "Suspected necrotising fasciitis: immediate surgical debridement plus piperacillin-tazobactam (or a carbapenem), clindamycin 600 to 900 mg IV every 8 hours for toxin suppression, and vancomycin or linezolid.",
+    "Recurrent cellulitis (3 to 4 episodes a year despite treating predisposing factors): phenoxymethylpenicillin (penicillin V) 250 mg or erythromycin 250 mg orally twice daily, or benzathine penicillin 1.2 million units IM every 2 to 4 weeks (IDSA 2014)."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

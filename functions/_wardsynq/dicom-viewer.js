@@ -27,6 +27,7 @@ import { AuthError, PermissionError } from "../_connect/permission.js";
 import { GovernanceError } from "../../wardsynq/wardsynq-actors.js";
 import { checkDestination } from "./webhooks.js";
 import { authHeaders } from "./dicomweb.js";
+import { dicomwebBaseOf, pacsAiFetch } from "./pacs-ai.js";
 import { activeConnectors, openConnectorSecrets } from "./connectors.js";
 
 const str = (v) => (v == null ? "" : String(v).trim());
@@ -111,12 +112,25 @@ async function openStudy(request, env, ctx) {
   let conn;
   try { conn = (await activeConnectors(svc.repository, svc.tenantId, "dicom"))[0] || null; }
   catch { return { error: { ok: false, status: 502, error: "record_read_failed" } }; }
-  if (!conn || !str(conn.settings && conn.settings.qidoUrl)) return { error: { ok: false, status: 409, error: "no_archive", detail: "No DICOMweb archive is configured for this hospital (Admin > Integrations > Imaging)." } };
+  const configured = conn && (conn.provider === "pacsai" ? str(conn.settings && conn.settings.pacsAiUrl) : str(conn.settings && conn.settings.qidoUrl));
+  if (!configured) return { error: { ok: false, status: 409, error: "no_archive", detail: "No DICOMweb archive is configured for this hospital (Admin > Integrations > Imaging)." } };
   return { svc, study, conn, secrets: await openConnectorSecrets(env, conn) };
 }
 
 /** One DICOMweb GET. Returns { res } or { error } in this file's answer shape. */
 async function archiveGet(o, base, path, accept, timeoutMs, deps) {
+  /* PACS-AI: the session is the credential, and it dies quietly. pacsAiFetch signs in, caches,
+   * and signs in again once on a 401 (pacs-ai.js). The answer shape is this file's own. */
+  if (o.conn.provider === "pacsai") {
+    const r = await pacsAiFetch({ settings: o.conn.settings || {}, secrets: o.secrets, fetchImpl: deps.fetchImpl, resolveHost: deps.resolveHost },
+      `${dicomwebBaseOf(o.conn.settings)}${path}`, { headers: { Accept: accept }, timeoutMs });
+    if (!r.ok) return { error: { ok: false, status: 502, error: r.reason === "timeout" ? "archive_timeout" : r.reason === "unreachable" ? "archive_unreachable" : "archive_auth_refused", detail: r.detail } };
+    const code = Number(r.res.status) || 0;
+    if (code === 404) return { error: { ok: false, status: 404, error: "not_in_archive", detail: "The archive does not have this study or image." } };
+    if (code === 204) return { res: null };
+    if (code < 200 || code >= 300) return { error: { ok: false, status: 502, error: "archive_error", detail: `The archive answered ${code}.` } };
+    return { res: r.res };
+  }
   const dest = await checkDestination(`${base.replace(/\/+$/, "")}${path}`, deps);
   if (!dest.ok) return { error: { ok: false, status: 502, error: "archive_refused", detail: `The archive address is not allowed: ${dest.detail}.` } };
   const controller = new AbortController();

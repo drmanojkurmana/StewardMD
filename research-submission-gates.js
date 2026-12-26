@@ -2359,14 +2359,15 @@
           message: "Thesis cites only " + Number(refCount) + " references (minimum 30 peer-reviewed citations required for dissertation Review of Literature and Discussion)."
         });
       }
-    } else if (sectionsInput && totalWords > 0 && totalWords < 1600) {
+    } else if (sectionsInput && totalWords > 0 && totalWords < (/case[ -](?:report|series)/.test(dt) ? 500 : 1600)) {
+      /* Letters and brief reports run 950 to 1,400 words: warn, do not block. */
       issues.push({
-        severity: "P0",
+        severity: totalWords < (/case[ -](?:report|series)/.test(dt) ? 500 : 800) ? "P0" : "P1",
         code: "manuscript_depth_insufficient",
         docType: dt,
         totalWords: totalWords,
         requiredWords: 1600,
-        message: "Manuscript body depth (" + totalWords + " words) is below the 1,600-word journal submission floor."
+        message: "Manuscript body depth (" + totalWords + " words) is short for a full " + (/case[ -](?:report|series)/.test(dt) ? "case report (500 words or more)." : "article (1,600 words or more). Check that your journal takes brief reports.")
       });
     }
     return issues;

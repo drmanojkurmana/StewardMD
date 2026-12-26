@@ -1,0 +1,260 @@
+{
+  "id": "en1-microscope-endoscope",
+  "unit": "en1",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Topical nasal decongestant and lidocaine 4% maximum safe dose 4.5 mg/kg per docs/otos/rules-scope.md rule S1",
+      "Hoarseness laryngoscopy timeline (4 weeks, or sooner with red flags) aligned with AAO-HNSF 2018 and en5-hoarse-voice.json",
+      "Acute epiglottitis contraindication to outpatient clinic laryngoscopy per docs/otos/rules-scope.md rule S19"
+    ]
+  },
+  "competencies": [
+    "EN3.1",
+    "EN3.2",
+    "EN3.3"
+  ],
+  "title": {
+    "en": "Ear microscopy, nasal endoscopy and laryngoscopy: when and how",
+    "hi": "कान माइक्रोस्कोपी, नेज़ल एंडोस्कोपी और लैरिंजोस्कोपी: कब और कैसे"
+  },
+  "idea": {
+    "en": "Use the operating microscope for binocular two-handed ear care, rigid [[en1-nasal-endoscopy]] for the nose and nasopharynx, and flexible nasolaryngoscopy for the dynamic larynx. Follow fixed passes, respect contraindications and open the Scope Lab to practise landmark views and orientation.",
+    "hi": "दोनों हाथों से कान की सटीक जाँच व सफ़ाई के लिए माइक्रोस्कोप, नाक व नेज़ोफ़ैरिंक्स हेतु कठोर [[en1-nasal-endoscopy]] और गतिशील लैरिंक्स हेतु लचीली नेज़ोलैरिंजोस्कोपी चुनें। तय क्रम से जाएँ, निषेधों का सम्मान करें और दृश्य दिशा व अभ्यास के लिए Scope Lab खोलें।"
+  },
+  "see": {
+    "img": "learn/media/en1-microscope-endoscope.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Endoscopic view of the glottis showing the anterior commissure, both true vocal folds and a smooth red polyp seated on one vocal fold edge.",
+      "hi": "ग्लॉटिस का एंडोस्कोपिक दृश्य जिसमें एंटीरियर कमिसर (anterior commissure), दोनों ट्रू वोकल फ़ोल्ड और एक स्वर रज्जु किनारे पर चिकना लाल पॉलीप दिख रहा है।"
+    },
+    "caption": {
+      "en": "Endoscopic glottic view highlighting the anterior commissure, a unilateral vocal fold polyp and the healthy contralateral fold. Use the Scope Lab for mirror, camera and theatre orientation.",
+      "hi": "एंडोस्कोपिक ग्लॉटिक दृश्य जिसमें एंटीरियर कमिसर, एकतरफ़ा वोकल फ़ोल्ड पॉलीप और दूसरी सामान्य स्वर रज्जु दिख रही है। मिरर, कैमरा और थिएटर दिशा अभ्यास के लिए Scope Lab उपयोग करें।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.5,
+        "y": 0.295,
+        "label": {
+          "en": "Anterior commissure",
+          "hi": "एंटीरियर कमिसर"
+        },
+        "note": {
+          "en": "Meeting point of both true vocal folds anteriorly. Subtle webs or early dysplasia here affect voice early.",
+          "hi": "दोनों ट्रू वोकल फ़ोल्ड का आगे मिलने वाला स्थान। यहाँ हल्का जाला या प्रारंभिक विकार भी आवाज़ जल्दी बदलता है।"
+        }
+      },
+      {
+        "x": 0.425,
+        "y": 0.455,
+        "label": {
+          "en": "Vocal fold polyp",
+          "hi": "वोकल फ़ोल्ड पॉलीप"
+        },
+        "note": {
+          "en": "Smooth haemorrhagic swelling on the vibrating edge, distinct from bilateral symmetric nodules. Confirm benign behaviour by checking fold mobility.",
+          "hi": "कंपित किनारे पर चिकनी लाल सूजन, जो दोनों ओर एक जैसे नोड्यूल से अलग होती है। स्वर रज्जु की गति अवश्य जाँचें।"
+        }
+      },
+      {
+        "x": 0.425,
+        "y": 0.58,
+        "label": {
+          "en": "Affected vocal fold",
+          "hi": "प्रभावित स्वर रज्जु"
+        },
+        "note": {
+          "en": "Assess mucosal edge, colour and abduction/adduction during breathing and sustained phonation.",
+          "hi": "साँस लेने और लगातार ध्वनि निकालने के दौरान किनारे, रंग और खुलने-बंद होने की गति देखें।"
+        }
+      },
+      {
+        "x": 0.585,
+        "y": 0.56,
+        "label": {
+          "en": "Contralateral vocal fold",
+          "hi": "विपरीत स्वर रज्जु"
+        },
+        "note": {
+          "en": "Compare symmetry, surface smoothness and closure against the opposite fold across sniffing and phonation.",
+          "hi": "सूँघने और बोलने के दौरान दूसरी स्वर रज्जु से समरूपता, चिकनाहट और बंद होने की तुलना करें।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Ear microscopy (oto-microscopy) provides bright coaxial light, magnification and depth perception while freeing both hands. Indications include impacted wax or foreign bodies, otitis externa microsuction, inspecting attic retraction pockets or cholesteatoma and assessing perforations before surgery. Stabilise the patient's head, pick the largest comfortable aural speculum and work only under clear vision.",
+        "hi": "कान माइक्रोस्कोपी (oto-microscopy) तेज़ सीधी रोशनी, आवर्धन और गहराई की समझ देते हुए दोनों हाथ मुक्त करती है। इसके मुख्य संकेत हैं: जमा मैल या बाहरी वस्तु, ओटाइटिस एक्सटर्ना में माइक्रोसक्शन, एटिक पॉकेट या कोलेस्टियाटोमा की जाँच और सर्जरी से पहले छिद्र का आकलन। सिर स्थिर रखें, आरामदायक सबसे बड़ा ऑरल स्पेकुलम लें और साफ़ दृश्य में ही काम करें।"
+      },
+      {
+        "en": "Before rigid [[en1-nasal-endoscopy]] (0-degree or 30-degree scope), explain the test and ask about bleeding tendency, anticoagulants, local anaesthetic allergy and recent nasal surgery. Spray topical vasoconstrictor (xylometazoline 0.1% or oxymetazoline 0.05%) with topical lidocaine 4% (respecting maximum safe dose 4.5 mg/kg, max 300 mg total) 5 to 10 minutes ahead.",
+        "hi": "कठोर [[en1-nasal-endoscopy]] (0 या 30 डिग्री स्कोप) से पहले प्रक्रिया समझाएँ और खून बहने की प्रवृत्ति, एंटीकोऐगुलेंट, लोकल एनेस्थेटिक एलर्जी व हाल की नाक सर्जरी पूछें। 5 से 10 मिनट पहले डीकॉन्जेस्टेंट (xylometazoline 0.1% या oxymetazoline 0.05%) और लिडोकेन 4% स्प्रे (अधिकतम सुरक्षित खुराक 4.5 mg/kg, कुल अधिकतम 300 mg) दें।"
+      },
+      {
+        "en": "Perform diagnostic nasal endoscopy in three systematic passes: Pass 1 along the nasal floor and inferior meatus straight to the choana and nasopharynx; Pass 2 medial to the middle turbinate to inspect the superior meatus and sphenoethmoidal recess; Pass 3 into the middle meatus to view the uncinate process, hiatus semilunaris, ethmoid bulla and ostiomeatal drainage. Never force the scope past a tight spur.",
+        "hi": "डायग्नोस्टिक नेज़ल एंडोस्कोपी तीन क्रमबद्ध पास में करें: पास 1 नाक के फर्श और इंफीरियर मिएटस से सीधे कोएना (choana) और नेज़ोफ़ैरिंक्स तक; पास 2 मिडिल टर्बिनेट के भीतर से सुपीरियर मिएटस और स्फेनोएथमॉइडल रिसेस देखने हेतु; पास 3 मिडिल मिएटस में अनसिनेट प्रोसेस, हायटस सेमिलुनारिस, एथमॉइड बुल्ला और ओस्टियोमिएटल निकास देखने हेतु। संकरे स्पर से स्कोप ज़ोर लगाकर न धकेलें।"
+      },
+      {
+        "en": "Always inspect both fossae of Rosenmuller, both Eustachian tube cushions (torus tubarius), the nasopharyngeal roof and posterior soft palate. An adult with persistent unilateral middle-ear effusion requires nasopharyngeal endoscopy to exclude nasopharyngeal carcinoma. Never biopsy a suspected juvenile nasopharyngeal angiofibroma in clinic.",
+        "hi": "हमेशा दोनों फ़ॉसा ऑफ़ रोसेनमुलर (fossa of Rosenmuller), दोनों टोरस ट्यूबेरियस (torus tubarius), नेज़ोफ़ैरिंक्स की छत और पिछला कोमल तालु देखें। वयस्क में लगातार एकतरफ़ा मध्य कान द्रव होने पर कैंसर खारिज करने हेतु नेज़ोफ़ैरिंक्स जाँच अनिवार्य है। क्लिनिक में संदिग्ध जुवेनाइल एंजियोफाइब्रोमा की बायोप्सी कभी न करें।"
+      },
+      {
+        "en": "Flexible transnasal laryngoscopy (nasolaryngoscopy) evaluates hoarseness persisting beyond 4 weeks (or immediately if red flags exist: smoking, alcohol, dysphagia, haemoptysis, stridor, neck mass or recent neck/chest surgery), chronic cough, globus or vocal fold palsy. Rigid 70-degree transoral laryngoscopy gives sharper stills of the folds when tolerated.",
+        "hi": "लचीली ट्रांसनेज़ल लैरिंजोस्कोपी (flexible laryngoscopy) 4 सप्ताह से अधिक रहने वाली बैठी आवाज़ (या चेतावनी लक्षण हों तो तुरंत: धूम्रपान, शराब, निगलने में कठिनाई, खून की खाँसी, स्ट्राइडर, गर्दन गाँठ या हालिया गर्दन/छाती सर्जरी), पुरानी खाँसी या स्वर रज्जु पक्षाघात के मूल्यांकन हेतु होती है। सहन करने योग्य मरीज़ में कठोर 70-डिग्री ट्रांसओरल स्कोप अधिक स्पष्ट स्थिर चित्र देता है।"
+      },
+      {
+        "en": "During flexible laryngoscopy, pass along the widest nasal floor with the patient breathing gently through the nose (lowering the soft palate) and park the tip just above the epiglottis, never touching the vocal folds. Observe quiet breathing, deep sniff (abduction) and sustained 'ee' phonation (adduction and closure), plus lesions by site. Open the Scope Lab to practise landmark views and screen orientation.",
+        "hi": "लचीली लैरिंजोस्कोपी में मरीज़ को नाक से धीरे साँस लेते रहने कहें (इससे कोमल तालु नीचे आता है), सबसे चौड़े फर्श से आगे बढ़ें और टिप एपिग्लॉटिस के ठीक ऊपर रखें; स्वर रज्जु को न छुएँ। शांत साँस, गहरा सूँघना (खुलना) और 'ई' ध्वनि (बंद होना) पर गति व घाव देखें। स्क्रीन दिशा और चिह्न अभ्यास के लिए Scope Lab खोलें।"
+      },
+      {
+        "en": "Absolute high-risk warning: do NOT perform outpatient clinic laryngoscopy (or tongue-depressor inspection) in a child with suspected acute epiglottitis, or an adult with drooling, muffled voice, tripod posture or progressive stridor. Agitation can trigger instant complete airway obstruction; transfer immediately to theatre or resuscitation with senior ENT and anaesthesia ready.",
+        "hi": "गंभीर निषेध: संदिग्ध एक्यूट एपिग्लॉटाइटिस (acute epiglottitis) वाले बच्चे, या लार टपकाने, दबी आवाज़, आगे झुककर साँस लेने व बढ़ते स्ट्राइडर वाले वयस्क में बाह्य क्लिनिक लैरिंजोस्कोपी या टंग डिप्रेसर जाँच न करें। घबराहट से श्वासनली तुरंत पूरी बंद हो सकती है; वरिष्ठ ENT व एनेस्थीसिया टीम के साथ तुरंत ऑपरेशन थिएटर या रिससिटेशन क्षेत्र में भेजें।"
+      }
+    ],
+    "analogy": {
+      "en": "Each scope matches its terrain: a microscope frees both hands for the ear, a rigid rod navigates straight nasal corridors, and a flexible fibre bends around the palate to watch the moving larynx.",
+      "hi": "हर उपकरण अपने क्षेत्र के अनुसार चुना जाता है: माइक्रोस्कोप कान में दोनों हाथ मुक्त रखता है, कठोर स्कोप सीधी नाक नलियों में चलता है और लचीला स्कोप तालु मुड़कर हिलते लैरिंक्स को देखता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Pause and withdraw slightly if the endoscopic view turns white or pink against mucosa; never advance blind.",
+      "hi": "यदि म्यूकोसा छूने से दृश्य सफेद या धुँधला हो जाए तो रुकें और थोड़ा पीछे आएँ; अंधेरे में आगे कभी न बढ़ें।"
+    },
+    {
+      "en": "Hoarseness lasting more than 4 weeks (or any red flag) warrants direct laryngeal visualisation, not empirical antibiotics.",
+      "hi": "4 सप्ताह से अधिक बैठी आवाज़ (या कोई चेतावनी लक्षण) होने पर एंटीबायोटिक नहीं, बल्कि लैरिंक्स का सीधा दृश्य आवश्यक है।"
+    },
+    {
+      "en": "Suspected acute epiglottitis with drooling or stridor is never scoped in a routine outpatient clinic.",
+      "hi": "लार टपकाने या स्ट्राइडर के साथ संदिग्ध एक्यूट एपिग्लॉटाइटिस में सामान्य क्लिनिक में स्कोपी कभी न करें।"
+    },
+    {
+      "en": "Reprocess rigid and flexible endoscopes strictly under high-level disinfection protocol between every patient.",
+      "hi": "हर मरीज़ के बाद कठोर और लचीले एंडोस्कोप को उच्च-स्तरीय कीटाणुशोधन (high-level disinfection) प्रोटोकॉल से साफ़ करें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Complete one full nasal pass sequence and one flexible larynx view in the Scope Lab, naming every landmark aloud before observing a real clinic list.",
+      "hi": "क्लिनिक में देखने से पहले Scope Lab में पूरा नेज़ल पास क्रम और लचीली लैरिंक्स जाँच पूरी कर हर चिह्न बोलकर पहचानें।"
+    },
+    {
+      "en": "Prepare a pre-endoscopy checklist covering allergy, anticoagulants, decongestant/anaesthetic timing and airway red flags.",
+      "hi": "एंडोस्कोपी से पहले की जाँच सूची बनाएँ जिसमें एलर्जी, एंटीकोऐगुलेंट, डीकॉन्जेस्टेंट/लिडोकेन समय और वायुमार्ग चेतावनी संकेत हों।"
+    }
+  ],
+  "remember": {
+    "en": "Microscope for two-handed ear care, rigid three-pass nasal endoscopy to the nasopharynx, flexible scope above the epiglottis for the dynamic larynx; practise orientation in the Scope Lab and never scope acute epiglottitis in clinic.",
+    "hi": "कान हेतु माइक्रोस्कोप, नेज़ोफ़ैरिंक्स तक तीन-पास कठोर नेज़ल एंडोस्कोपी, गतिशील लैरिंक्स हेतु एपिग्लॉटिस के ऊपर लचीला स्कोप; दिशा अभ्यास Scope Lab में करें और क्लिनिक में एक्यूट एपिग्लॉटाइटिस की स्कोपी कभी न करें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 6-year-old arrives with fever, muffled voice, drooling and inspiratory stridor sitting leaning forward. What is the safest action regarding airway inspection?",
+        "hi": "6 वर्षीय बच्चा बुखार, दबी आवाज़, लार टपकने और आगे झुककर स्ट्राइडर के साथ आया है। वायुमार्ग जाँच के संबंध में सबसे सुरक्षित कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Inspect throat with tongue depressor",
+          "hi": "टंग डिप्रेसर से तुरंत गला देखें"
+        },
+        {
+          "en": "Perform gentle clinic nasolaryngoscopy",
+          "hi": "क्लिनिक में हल्की नेज़ोलैरिंजोस्कोपी करें"
+        },
+        {
+          "en": "Avoid clinic scope; secure in theatre",
+          "hi": "क्लिनिक स्कोप टालें; थिएटर में सँभालें"
+        },
+        {
+          "en": "Spray local lidocaine and retry view",
+          "hi": "लिडोकेन स्प्रे कर फिर से देखें"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "This child has suspected acute epiglottitis, where upsetting the child or touching the supraglottis can cause sudden complete airway obstruction. Transfer immediately for controlled airway management in theatre with senior ENT and anaesthesia. Gentle clinic nasolaryngoscopy (the nearest wrong option) is unsafe outside a resuscitation-ready theatre.",
+        "hi": "इसमें एक्यूट एपिग्लॉटाइटिस की प्रबल आशंका है, जहाँ घबराहट या ऊतक छूने से श्वासनली तुरंत बंद हो सकती है। वरिष्ठ ENT व एनेस्थीसिया के साथ थिएटर में सँभालना सबसे सुरक्षित है। हल्की क्लिनिक स्कोपी (निकटतम गलत विकल्प) भी असुरक्षित है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which advantage separates ear microscopy (oto-microscopy) from a handheld otoscope during ear canal care?",
+        "hi": "कान की नली की देखभाल के दौरान कान माइक्रोस्कोपी को हाथ वाले ओटोस्कोप से कौन-सा लाभ अलग करता है?"
+      },
+      "o": [
+        {
+          "en": "Binocular depth with both hands free",
+          "hi": "दोनों हाथ मुक्त और गहराई की समझ"
+        },
+        {
+          "en": "No need to straighten the ear canal",
+          "hi": "कान की नली सीधी करने की ज़रूरत नहीं"
+        },
+        {
+          "en": "Allows safe blind deep wax removal",
+          "hi": "बिना देखे गहरा मैल निकालने की सुविधा"
+        },
+        {
+          "en": "Direct view of the nasopharyngeal roof",
+          "hi": "नेज़ोफ़ैरिंक्स की छत का सीधा दृश्य"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "An operating microscope gives coaxial illumination, magnification and stereoscopic depth while leaving both hands free for microsuction or foreign-body removal. Viewing the nasopharynx (the nearest wrong scope benefit) requires nasal endoscopy, not ear microscopy.",
+        "hi": "माइक्रोस्कोप तेज़ सीधी रोशनी, आवर्धन और त्रि-आयामी गहराई देते हुए माइक्रोसक्शन या बाहरी वस्तु निकालने के लिए दोनों हाथ मुक्त रखता है। नेज़ोफ़ैरिंक्स देखने (निकटतम गलत विकल्प) हेतु नेज़ल एंडोस्कोपी लगती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "During rigid diagnostic nasal endoscopy, what makes the second step safer when the patient feels discomfort at a tight septal spur?",
+        "hi": "कठोर डायग्नोस्टिक नेज़ल एंडोस्कोपी में संकरे सेप्टल स्पर पर मरीज़ को तकलीफ़ होने पर सबसे सुरक्षित कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Advance briskly past the spur edge",
+          "hi": "स्पर के किनारे से तेज़ी से आगे बढ़ें"
+        },
+        {
+          "en": "Withdraw and take an alternate path",
+          "hi": "पीछे हटें और वैकल्पिक रास्ता लें"
+        },
+        {
+          "en": "Suction forcefully before pushing on",
+          "hi": "आगे धकेलने से पहले ज़ोर से सक्शन करें"
+        },
+        {
+          "en": "Rotate the scope tip into the septum",
+          "hi": "स्कोप का सिरा सेप्टम की ओर घुमाएँ"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Never force a rigid endoscope past resistance or a lost view; withdraw to a known landmark, use the wider floor or opposite nostril and advance only under vision. Briskly advancing past the spur (the nearest wrong manoeuvre) tears mucosa and triggers bleeding.",
+        "hi": "कठोर एंडोस्कोप को कभी अवरोध के पार ज़ोर से न धकेलें; ज्ञात चिह्न तक पीछे लौटें और केवल स्पष्ट दृश्य में चौड़े मार्ग से आगे बढ़ें। तेज़ी से आगे बढ़ना (निकटतम गलत विकल्प) म्यूकोसा फाड़कर खून बहाता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "larynx-voice"
+  },
+  "glossary": [
+    "en1-nasal-endoscopy"
+  ],
+  "sources": [
+    "StatPearls: Flexible Nasopharyngoscopy (2023). https://www.ncbi.nlm.nih.gov/books/NBK539740/",
+    "StatPearls: Direct Laryngoscopy (2023). https://www.ncbi.nlm.nih.gov/books/NBK513224/",
+    "Stachler RJ et al. Clinical Practice Guideline: Hoarseness (Dysphonia) (Update). Otolaryngol Head Neck Surg (2018). https://pubmed.ncbi.nlm.nih.gov/29494321/",
+    "StatPearls: Lidocaine (2026). https://www.ncbi.nlm.nih.gov/books/NBK539881/"
+  ]
+}

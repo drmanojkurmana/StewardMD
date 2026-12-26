@@ -241,6 +241,12 @@
       "label": "Merck Manual Professional, Treatment of Acute Asthma Exacerbations",
       "url": "https://www.merckmanuals.com/professional/pulmonary-disorders/asthma-and-related-disorders/treatment-of-acute-asthma-exacerbations",
       "kind": "web"
+    },
+    {
+      "id": "sign158",
+      "label": "SIGN 158 / BTS, British guideline on the management of asthma, 2024 revision, section 9.3.12",
+      "url": "https://www.sign.ac.uk/media/2269/sign-158-2024-update-final.pdf",
+      "kind": "web"
     }
   ],
   "valueTables": [
@@ -370,18 +376,15 @@
         },
         {
           "parameter": "Intubation criteria",
-          "unit": "mm Hg",
           "cells": [
             {
-              "text": "PaCO2 >60 or falling consciousness",
-              "op": ">",
-              "value": 60
+              "text": "Exhaustion, falling consciousness, worsening hypoxia, or a rising PaCO2 despite full treatment (do not wait for a cut-off) (SIGN 158, 2024)"
             },
             {
               "text": "Or no improvement after 1 h of NIPPV"
             }
           ],
-          "cite": "c2"
+          "cite": "sign158"
         },
         {
           "parameter": "Spirometry pitfall",
@@ -583,13 +586,13 @@
           "parameter": "Intubation and ventilation",
           "cells": [
             {
-              "text": "PaCO2 >60 mm Hg, falling consciousness, NIV failure"
+              "text": "Exhaustion, falling consciousness, worsening hypoxia, or a rising PaCO2 despite full treatment (do not wait for a cut-off), NIV failure (SIGN 158, 2024)"
             },
             {
               "text": "Tidal volume 6 to 8 mL/kg, low rate, permissive hypercapnia"
             }
           ],
-          "cite": "c2"
+          "cite": "sign158"
         },
         {
           "parameter": "Antibiotics",

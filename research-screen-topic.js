@@ -543,7 +543,7 @@
       "#researchMD .rmd-topic-refine { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-topic-refine-label { margin: 0 0 6px; font-size: 12.5px; color: var(--rmd-mut); }",
       "#researchMD .rmd-topic-refine-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }",
-      "#researchMD .rmd-topic-refine-row .rmd-btn { min-height: 36px; padding: 0 10px; font-size: 12.5px; }",
+      "#researchMD .rmd-topic-refine-row .rmd-btn { min-height: 44px; padding: 0 10px; font-size: 12.5px; }",
       "#researchMD .rmd-topic-cmp { display: grid; grid-template-columns: 78px minmax(0, 1fr) minmax(0, 1fr); gap: 5px 8px; margin: 10px 0 2px; font-size: 12px; line-height: 1.35; }",
       "#researchMD .rmd-topic-cmp .rmd-topic-cmp-h { font-weight: 700; color: var(--rmd-ink); overflow-wrap: anywhere; }",
       "#researchMD .rmd-topic-cmp .rmd-topic-cmp-l { color: var(--rmd-mut); }",
