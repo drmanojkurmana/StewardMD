@@ -4048,7 +4048,7 @@
       var body = enabled
         ? '<p class="icu-doc-sub" style="margin:0">AI-guided fundus capture with a 20D lens: beginner alignment coaching, automatic capture, quality scoring. Scans file under this patient. Detection preview only, never a diagnosis.</p>' +
           '<button class="icu-btn" data-icu-act="launch:fundx" style="margin-top:10px">' + ico("camera", "👁") + ' Open FundX AI · Retinal imaging</button>'
-        : '<p class="icu-doc-sub" style="margin:0">FundX AI is turned off. Enable “FundX AI · Retinal” in Settings to capture retinal images for this patient.</p>';
+        : '<p class="icu-doc-sub" style="margin:0">' + (window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === "ios" ? "FundX AI is not available on iPhone and iPad." : "FundX AI is turned off. Enable “FundX AI · Retinal” in Settings to capture retinal images for this patient.") + '</p>';
       return '<div class="icu-card"><div class="icu-sec-lbl">' + ico("camera", "👁") + ' FundX AI · Retinal imaging</div>' + body + '</div>';
     },
     // Monitoring -> Vitals sub-tab (redesign parity): the Live Patient Status grid as a first-class

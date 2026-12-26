@@ -185,7 +185,9 @@
   ];
 
   function neoHeld() { try { return window.SMD_NEO_FLAGS.held(); } catch (e) { return false; } }
-  if (neoHeld()) EXP_TOGGLES = EXP_TOGGLES.filter(function (t) { return t.id !== "neo"; });
+  function iosApp() { try { return window.Capacitor.getPlatform() === "ios"; } catch (e) { return false; } }
+  var AI_READERS = { fundx: 1, kardiox: 1, thorex: 1, sknx: 1 };   // not in the iOS app until validated (owner 2026-12-26)
+  EXP_TOGGLES = EXP_TOGGLES.filter(function (t) { return !(neoHeld() && t.id === "neo") && !(iosApp() && AI_READERS[t.id]); });
 
   var TOGGLES = ADV_TOGGLES.concat(EXP_TOGGLES);
 
@@ -956,7 +958,7 @@
         'These modules are experimental and not yet clinically validated. All decisions require independent clinician verification.</div>' +
       '</div>' +
 
-      '<div class="sbr-sec">Access codes</div>' +
+      (iosApp() ? "" : '<div class="sbr-sec">Access codes</div>' +
       '<div class="sbr-exp-desc">Enter access codes from the StewardMD team to open these modules on this device.</div>' +
       '<div class="sbr-card sbr-xa-card">' +
         xaRowHTML("fundx", "🔬", "FundX AI", "AI-guided retinal screening &amp; fundus imaging") +
@@ -971,7 +973,7 @@
         toggle({ id: "kardiox", title: "KardiQ X AI · ECG", sub: "On-device 12-lead ECG interpretation · reload to apply", def: false, key: "smd_kardiox" }) +
         toggle({ id: "thorex", title: "ThoreX AI · Chest X-ray", sub: "On-device chest X-ray interpretation · reload to apply", def: false, key: "smd_thorex" }) +
         toggle({ id: "sknx", title: "SknX AI · Dermatology", sub: "Skin lesion / rash analysis · reload to apply", def: false, key: "smd_sknx" }) +
-      '</div>' +
+      '</div>') +
 
       '<div class="sbr-sec">Clinical Intelligence &amp; Skills</div>' +
       '<div class="sbr-card">' +
@@ -1092,10 +1094,10 @@
       '<div class="sbr-card">' +
         toggle({ id: "clinix", title: "CliniX · Clinical learning", sub: "Bedside skills for students · reload to apply", def: true, key: "smd_clinix" }) +
         toggle({ id: "surgx", title: "SURGˣ · Surgical Intelligence", sub: "Notes, protocols, procedures, evidence · reload to apply", def: true, key: "smd_surgx" }) +
-        toggle({ id: "fundx", title: "FundX AI · Retinal", sub: "AI-guided fundus imaging · reload to apply", def: false, key: "smd_fundx" }) +
-        toggle({ id: "kardiox", title: "KardiQ X AI · ECG", sub: "On-device 12-lead ECG interpretation · reload to apply", def: false, key: "smd_kardiox" }) +
+        (iosApp() ? "" : toggle({ id: "fundx", title: "FundX AI · Retinal", sub: "AI-guided fundus imaging · reload to apply", def: false, key: "smd_fundx" })) +
+        (iosApp() ? "" : toggle({ id: "kardiox", title: "KardiQ X AI · ECG", sub: "On-device 12-lead ECG interpretation · reload to apply", def: false, key: "smd_kardiox" })) +
       '</div>' +
-      '<div class="sbr-note">Private beta access codes &amp; all research modules in Experimental Features above.</div>';
+      '<div class="sbr-note">More research modules are in Experimental Features above.</div>';
   }
 
   /* Admin (owner 2026-11-11: "Mail, Hospital requests only for admin"): the owner tools have their own group at

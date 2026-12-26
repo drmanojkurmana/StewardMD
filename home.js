@@ -2259,6 +2259,7 @@
    * tester who deliberately turned a module off keeps it off. */
   function earlyAccessTier() { try { return !!(window.SMD_PRO && window.SMD_PRO.hasEarlyAccess) && !!window.SMD_PRO.hasEarlyAccess(); } catch (e) { return false; } }
   function expTileOn(lsKey, param, modName) {
+    try { if (/^(fundx|kardiox|thorex|sknx)$/.test(param) && window.Capacitor.getPlatform() === "ios") return false; } catch (e) {}
     try {
       var mod = modName && window[modName];
       if (mod && mod.isOn && mod.isOn()) return true;

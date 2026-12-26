@@ -501,3 +501,11 @@ regulatory claim, `NMC_PG_LOGBOOK_REQUIREMENTS.md`.
 | Flag | Def | Why |
 |---|---|---|
 | `smd_lazy_boot` | OFF | Defers 39 module script blocks (241 scripts) in `index.html` until first open (`?lazyboot=1` / `?smd_lazy_boot=1`). Default OFF while owner tests on phone; per-module kill switch `smd_lazy_boot_<name>="0"` (`?lazyboot_<name>=0`) restores eager load for any single module. See [[Lazy Boot]]. |
+
+## App Store 2.1 decisions (owner, 2026-12-26)
+- iOS only: `smd_fundx`, `smd_kardiox`, `smd_thorex`, `smd_sknx` are always off (AI readers, not clinically validated). ECG lessons (`smd_kardiox_learn`) stay. No access codes on iOS.
+- iOS only: `smd_neo` is held back until the newborn dose review PDF is signed.
+- Approved to stay on: OPD queue, OPD write-back, oncology treatment planner, FollowCare AI summary.
+- PocketSteth stays in CliniX as a learning tool. The word "Beta" is not used in the app; unvalidated tools say "Not yet clinically validated".
+- `smd_ai_cloud_ok1`: cloud AI permission ("1" allowed, "0" declined, unset asks).
+- Prices, and PrepNucleus Pro on its own or inside the Trainee plan: to be decided separately.
