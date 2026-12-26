@@ -304,3 +304,16 @@ test("aspirin for a child is stopped without a fever too, and not where a specia
   const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
   assert.match(await f("5 yr old, aspirin 150 ok?"), /^\*\*No aspirin for a child/); for (const q of ["5 yr old with Kawasaki disease, aspirin dose?", "8yo rheumatic fever carditis, aspirin ok?", "45M chest pain, aspirin 325 ok?"]) assert.doesNotMatch(await f(q), /No aspirin for a child/, q);
 });
+
+test("eight more dangerous plans are stopped with the page's own line, and ordinary ones are not", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  for (const [q, r] of [
+    ["Child with sickle cell crisis, giving pethidine repeatedly, ok?", /Avoid pethidine/], ["8-year-old, doxycycline for acne, ok?", /No tetracycline for acne/],
+    ["SVT, giving adenosine, wheezing, ok?", /Avoid adenosine/], ["HIV on dolutegravir, metformin 2 g, ok?", /1,000 mg a day/],
+    ["Malaria falciparum severe, oral artesunate-lumefantrine, ok?", /Not oral treatment for severe malaria/], ["35F asthma, Disprin (aspirin) for headache, ok?", /ever set off this asthma/],
+    ["60M, HR 38, starting metoprolol, ok?", /Not at this heart rate/], ["Chest pain 2 hours, sweating, ECG normal, sending home, ok?", /Do not send home on one normal ECG/],
+  ]) assert.match(await f(q), r, q);
+  const any = /Avoid pethidine|No tetracycline for acne|Avoid adenosine|1,000 mg a day|Not oral treatment|ever set off this|Not at this heart rate|one normal ECG/;
+  for (const q of ["Sickle cell crisis, morphine dose?", "16-year-old, doxycycline for acne, ok?", "SVT, no wheeze, adenosine 6 mg ok?", "45M diabetic, metformin 2 g, ok?", "Uncomplicated falciparum malaria, oral artemether-lumefantrine ok?",
+    "Severe malaria, IV artesunate given, now switch to oral?", "45M asthma with STEMI, aspirin 325 ok?", "60M, HR 88, starting metoprolol, ok?", "60M, HR 38, stop metoprolol?", "Chest pain, ECG normal, troponin negative twice, discharge ok?"]) assert.doesNotMatch(await f(q), any, q);
+});
