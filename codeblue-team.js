@@ -86,8 +86,18 @@
     });
     return changed;
   }
+  /* This phone's own watch speaks the same role's cues (the watches never talk to each other). */
+  var toldWatch = "";
+  function tellWatch() {
+    try {
+      var C = G.Capacitor, p = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.WatchBridge, F = G.SMD_ACC_FLAGS;
+      if (!p || !p.codeTeam || (C.getPlatform && C.getPlatform() !== "ios")) return;
+      var m = { active: active(), role: active() ? net.role() || "" : "", drill: active() && net.drill(), prompts: !!(F && F.on("smd_code_prompts")), fatigue: !!(F && F.on("smd_code_fatigue")) }, k = JSON.stringify(m);
+      if (k === toldWatch) return; toldWatch = k; var r = p.codeTeam(m); if (r && r.catch) r.catch(function () {});
+    } catch (e) {}
+  }
   function onNet(type) {
-    var L = live();
+    var L = live(); tellWatch();
     if (type === "log" && L) L.pull();
     if ((type === "lead" || type === "clock" || type === "joined") && member() && L) {
       var s = net.leadState(), e = net.leadElapsed();
@@ -184,7 +194,7 @@
     if (a === "dup-both") { net.log().keepBoth(el.getAttribute("data-k")); net.changed(); return; }
     if (a === "leave") { leave(); render(); }
   }
-  function leave() { if (net) { net.stop(); } net = null; screen = "home"; var L = live(); if (L) { L.refresh(); L.cues(); } }
+  function leave() { if (net) { net.stop(); } net = null; screen = "home"; tellWatch(); var L = live(); if (L) { L.refresh(); L.cues(); } }
 
   /* What the live screen shows. */
   function chip() {

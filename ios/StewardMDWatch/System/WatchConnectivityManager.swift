@@ -50,10 +50,26 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
         case "phoneCodeEnd":
             phoneCode = nil
             ResusAlerts.cancel(["phone-code"])
+        case "codeTeam":
+            // This doctor's place in a Code Blue team, set on their own iPhone. Watches never talk to each other.
+            let on = info["active"] as? Bool ?? false
+            codeTeam = CodeTeam(active: on, role: on ? CodeTeamRole(rawValue: info["role"] as? String ?? "") : nil,
+                                drill: info["drill"] as? Bool ?? false, prompts: info["prompts"] as? Bool ?? false,
+                                fatigue: info["fatigue"] as? Bool ?? false)
+        case "watchShiftKept":
+            if let id = info["id"] as? String { ShiftOutbox.shared.delivered(id) }
         default:
             break
         }
     }
+
+    struct CodeTeam: Equatable { var active = false; var role: CodeTeamRole?; var drill = false; var prompts = false; var fatigue = false }
+    @Published private(set) var codeTeam = CodeTeam()
+    /// New Code Blue event kinds the paired phone said it can read.
+    var phoneReads: Set<String> { Set(UserDefaults.standard.stringArray(forKey: "smd.codeKinds") ?? []) }
+    /// The phone's accessory flags (accessory-flags.js). On until the phone says otherwise, as there.
+    func flag(_ key: String, default on: Bool) -> Bool { (UserDefaults.standard.dictionary(forKey: "smd.accFlags")?[key] as? Bool) ?? on }
+    func sendShift(_ message: [String: Any]) { relaySend(message) }
 
     /// The watch joined (or dismissed) the phone's code; stop prompting for it.
     func clearPhoneCode() { phoneCode = nil; ResusAlerts.cancel(["phone-code"]) }
@@ -339,6 +355,11 @@ final class WatchConnectivityManager: NSObject, ObservableObject {
             store.saveCalcs(c)          // persist favorited calculators for offline use
             WatchServices.calcs.set(c)
         }
+        if let d = context["accessoryFlags"] as? Data, let f = try? JSONDecoder().decode([String: Bool].self, from: d) {
+            defaults.set(f, forKey: "smd.accFlags")
+        }
+        if let k = context["codeKinds"] as? [String] { defaults.set(k, forKey: "smd.codeKinds") }
+        ShiftOutbox.shared.resend()
         if let d = context["notifPrefs"] as? Data, let p = try? JSONDecoder().decode([String: Bool].self, from: d) {
             store.saveNotifPrefs(p)
         }

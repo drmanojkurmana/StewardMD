@@ -116,6 +116,8 @@ public struct CodeSummary: Codable, Sendable, Equatable {
         case .reArrest: return "Re-arrest"
         case .note: return e.label.isEmpty ? "Note" : "Note — \(e.label)"
         case .modeSet: return e.label.isEmpty ? "Mode set" : e.label
+        case .recognised: return "Arrest recognised"
+        case .unknown: return e.label.isEmpty ? "Event" : e.label
         }
     }
 }

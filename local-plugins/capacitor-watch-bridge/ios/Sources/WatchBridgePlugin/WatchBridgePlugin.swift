@@ -50,7 +50,9 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "audioSetCues", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "codeBlueGetState", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "codeBlueLog", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "codeBlueNotifyWatch", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "codeBlueNotifyWatch", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "codeTeam", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "watchShiftKept", returnType: CAPPluginReturnPromise)
     ]
 
     private let suiteName = "group.in.stewardmd.app"
@@ -115,6 +117,12 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
             forName: WatchConnectivityRelay.tokenRequested, object: nil, queue: .main
         ) { [weak self] _ in
             self?.notifyListeners("tokenRequested", data: [:])
+        }
+        // Watch → phone: a spoken note or one duty's own numbers (shift-tools.js keeps them, then answers watchShiftKept).
+        NotificationCenter.default.addObserver(
+            forName: WatchConnectivityRelay.watchShiftReceived, object: nil, queue: .main
+        ) { [weak self] note in
+            self?.notifyListeners("watchShift", data: (note.userInfo as? [String: Any]) ?? [:], retainUntilConsumed: true)
         }
         // Watch → phone task-status write-back → JS (SMD_ICU_GROUPS.setTaskStatus).
         NotificationCenter.default.addObserver(
@@ -215,6 +223,8 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         if let t = tasksData { context["tasks"] = t }
         if let r = role { context["role"] = r }
         if let c = calcDefsData { context["calcDefs"] = c }
+        if let f = call.getObject("accessoryFlags"), let d = try? JSONSerialization.data(withJSONObject: f) { context["accessoryFlags"] = d }
+        if let k = call.getArray("codeKinds") as? [String] { context["codeKinds"] = k }
 
         context["snapshotReady"] = call.getBool("snapshotReady") ?? false
         context["privateMode"] = call.getBool("privateMode") ?? false
@@ -280,6 +290,11 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
     /// JSON-safe snapshot of the merged Code Blue state for the web screen. `elapsed` is the
     /// watch clock at `receivedAtMs` (epoch ms on this phone), so JS can add the time since.
     static func codeBlueDict(_ s: CodeBlueState, receivedAt: Date?) -> [String: Any] {
+        var out = baseCodeBlueDict(s, receivedAt: receivedAt)
+        if let first = s.firstCompressionAt { out["firstCompressionAt"] = first }
+        return out
+    }
+    private static func baseCodeBlueDict(_ s: CodeBlueState, receivedAt: Date?) -> [String: Any] {
         [
             "running": s.running, "paused": s.paused, "rosc": s.rosc,
             "elapsed": s.elapsed,
@@ -316,6 +331,21 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
             }
             call.resolve()
         }
+    }
+
+    /// This phone's place in a Code Blue team, for its own watch: which cues to speak, and if it is a drill.
+    @objc func codeTeam(_ call: CAPPluginCall) {
+        relay.send(["kind": "codeTeam", "role": call.getString("role") ?? "", "drill": call.getBool("drill") ?? false,
+                    "active": call.getBool("active") ?? false, "prompts": call.getBool("prompts") ?? false,
+                    "fatigue": call.getBool("fatigue") ?? false])
+        call.resolve()
+    }
+
+    /// The web layer has kept a watch note or a duty: the watch may delete its copy.
+    @objc func watchShiftKept(_ call: CAPPluginCall) {
+        guard let id = call.getString("id"), !id.isEmpty else { call.reject("id required"); return }
+        relay.send(["kind": "watchShiftKept", "id": id])
+        call.resolve()
     }
 
     /// A code started (or ended) on the phone: tell the paired watch so it can offer to join. The

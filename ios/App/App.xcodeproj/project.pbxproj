@@ -57,6 +57,7 @@
 		B897D6CA0F7E5F2145DA5A8B /* CriticalLabsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE1E6ED6AABEFA8C6A35EAE /* CriticalLabsView.swift */; };
 		BFED5C9DD942983182D201EC /* StewardMDWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 02DAB70050CD079FDE101F07 /* StewardMDWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C1EAA8852472A836C0BAC1FB /* ProcedureTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC540592C55863D8F5369554 /* ProcedureTimerView.swift */; };
+		C1EAA8852472A836C0BA5F01 /* ShiftViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC540592C55863D8F5365F01 /* ShiftViews.swift */; };
 		C29675E1861308BE857E7A93 /* CalculatorDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A6233B253891C783A271B7 /* CalculatorDetailView.swift */; };
 		D2F6359DE60F7B0232C5B0D6 /* SepsisTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A04EEB9E8BCA566C29D7BF1 /* SepsisTimerView.swift */; };
 		D56EFCBA122688F6BA3B8AA0 /* CaptureLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB9014FB256AF3B9A99AA9A2 /* CaptureLog.swift */; };
@@ -253,6 +254,7 @@
 		DB4A15566CE257AB5016233F /* HandoverView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HandoverView.swift; sourceTree = "<group>"; };
 		DB9014FB256AF3B9A99AA9A2 /* CaptureLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaptureLog.swift; sourceTree = "<group>"; };
 		DC540592C55863D8F5369554 /* ProcedureTimerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProcedureTimerView.swift; sourceTree = "<group>"; };
+		DC540592C55863D8F5365F01 /* ShiftViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShiftViews.swift; sourceTree = "<group>"; };
 		E3C540FAEE1A804CEC2CF562 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		F334351C301344FE00E16F27 /* StewardMDExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StewardMDExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3D5616F3012A83F00536EA8 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
@@ -483,6 +485,7 @@
 				08533240716DDA15F33A4C8A /* Notifications */,
 				616FFD3939304E49A9A92C08 /* PatientGlanceView.swift */,
 				DC540592C55863D8F5369554 /* ProcedureTimerView.swift */,
+				DC540592C55863D8F5365F01 /* ShiftViews.swift */,
 				89E7623FFBFC46A500B679F6 /* RootListView.swift */,
 				0A04EEB9E8BCA566C29D7BF1 /* SepsisTimerView.swift */,
 				0D03DD04D5510DB4B85DC603 /* StewardMDWatch.entitlements */,
@@ -913,6 +916,7 @@
 				44D0BC81136655E59666D9FE /* NotificationController.swift in Sources */,
 				2F48CBA54F557E0D99C125B9 /* PatientGlanceView.swift in Sources */,
 				C1EAA8852472A836C0BAC1FB /* ProcedureTimerView.swift in Sources */,
+				C1EAA8852472A836C0BA5F01 /* ShiftViews.swift in Sources */,
 				D75636B6588071D3EB2ED39F /* RootListView.swift in Sources */,
 				D2F6359DE60F7B0232C5B0D6 /* SepsisTimerView.swift in Sources */,
 				EC82DE89E633CE88838D4CBA /* StewardMDWatchApp.swift in Sources */,

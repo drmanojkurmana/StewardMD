@@ -41,6 +41,7 @@ struct RootListView: View {
 
     private var tools: [RootDestination] {
         var items = RootDestination.allCases.filter { $0 != .criticalLabs && $0 != .tasks }
+        if !bridge.flag("smd_watch_shift", default: true), !bridge.flag("smd_duty_wrapped", default: true) { items.removeAll { $0 == .shift } }
         if let preferredDestination {
             items.removeAll { $0 == preferredDestination }
             items.insert(preferredDestination, at: 0)
@@ -146,6 +147,7 @@ struct RootListView: View {
             case .wardSync: WardSyncView()
             case .drugs: DrugLookupView()
             case .calculators: CalculatorsView()
+            case .shift: ShiftHubView()
             case .emergency: EmergencyView()
             }
         }
@@ -158,6 +160,7 @@ struct RootListView: View {
             case .procedure: ProcedureTimerView()
             }
         }
+        .navigationDestination(for: ShiftRoute.self) { ShiftRouteView(route: $0) }
         .navigationDestination(for: CalcRoute.self) { CalculatorDetailView(id: $0.id) }
         .navigationDestination(for: WatchlistEntry.self) { PatientGlanceView(entry: $0) }
         .onAppear {
@@ -289,7 +292,7 @@ struct ConnectivityBanner: View {
 
 /// The root modules, in priority order (Critical labs first).
 enum RootDestination: String, CaseIterable, Identifiable, Hashable {
-    case criticalLabs, patients, tasks, wardSync, drugs, calculators, emergency
+    case criticalLabs, patients, tasks, wardSync, drugs, calculators, shift, emergency
     var id: String { rawValue }
 
     var title: String {
@@ -300,6 +303,7 @@ enum RootDestination: String, CaseIterable, Identifiable, Hashable {
         case .wardSync: return "Ward Sync"
         case .drugs: return "Drugs & doses"
         case .calculators: return "Calculators"
+        case .shift: return "On shift"
         case .emergency: return "Emergency"
         }
     }
@@ -312,6 +316,7 @@ enum RootDestination: String, CaseIterable, Identifiable, Hashable {
         case .wardSync: return "arrow.triangle.2.circlepath"
         case .drugs: return "pills.fill"
         case .calculators: return "function"
+        case .shift: return "hand.tap.fill"
         case .emergency: return "cross.circle.fill"
         }
     }
@@ -324,7 +329,7 @@ enum RootDestination: String, CaseIterable, Identifiable, Hashable {
         case .wardSync: return .wardSync
         case .drugs: return .drugLookup
         case .calculators: return .calculators
-        case .patients, .tasks, .emergency: return nil
+        case .patients, .tasks, .shift, .emergency: return nil
         }
     }
 }
