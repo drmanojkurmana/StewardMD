@@ -77,9 +77,9 @@ try {
   ok(await ev(`return !!window.SPECIALTY_CORE;`) === true && reqs.some((u) => new RegExp("specialty-shell\\.js\\?v=" + TOK).test(u)) && reqs.some((u) => new RegExp("tokos-ctg\\.js\\?v=" + TOK).test(u)), "the engine and Tokós loaded on open, at the loader's token");
   await ev(`document.querySelector('#smdTokos [data-act=pick][data-t=test]').click(); return 1;`);
   ok(await until(`return !!document.querySelector('#smdTokos [data-act=clinic][data-t=ctg]');`, 20000), "hub shows the CTG clinic");
-  // Tokós 2.0 wiring: every model in tokos/models.json is listed with its own screen (13 tools, 6 drills + the labour room
+  // Tokós 2.0 wiring: every model in tokos/models.json is listed with its own screen (13 tools, the newborn counter, 6 drills + the labour room
   // + the OSCE link, 7 explorers) and the four clinics are registered.
-  ok(await until(`var T=TOKOS; return T._tools.length === 13 && T._sims.length === ${drillCount + 2} && T._explore.length === 7;`, 20000), "all 13 calculators, 6 drills + labour + OSCE and 7 explorers are listed: " + await ev(`var T=TOKOS; return [T._tools.length, T._sims.map(function(x){return x.id;}).join(","), T._explore.map(function(x){return x.id;}).join(",")].join(" | ");`));
+  ok(await until(`var T=TOKOS; return T._tools.length === 14 && T._sims.length === ${drillCount + 2} && T._explore.length === 7;`, 20000), "all 13 calculators, the newborn heart rate counter, 6 drills + labour + OSCE and 7 explorers are listed: " + await ev(`var T=TOKOS; return [T._tools.length, T._sims.map(function(x){return x.id;}).join(","), T._explore.map(function(x){return x.id;}).join(",")].join(" | ");`));
   ok(await ev(`return !TOKOS._sims.some(function(x){return x.pending;});`) === true, "the labour room has its own screen (no placeholder)");
   ok(await ev(`return TOKOS._clinics.map(function(x){return x.id;}).join(",");`) === "ctg,fetal-planes,hc-biometry,instruments", "clinics: CTG, fetal planes, HC biometry, instruments");
   ok(await ev(`return !!document.querySelector('#smdTokos [data-act=sim][data-s=osce]');`) === true, "Test hub lists the OSCE link");
