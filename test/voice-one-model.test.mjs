@@ -115,3 +115,4 @@ test("short pieces do not make the note redraft more often", async () => {
   assert.equal(seen.refines.length, 1); ctl.stop();
 });
 
+test("the recordings behind the model are credited in the app", () => { assert.match(read("voice.js"), /Voice training credits:[^<]*IndicVoices[^<]*AI4Bharat[^<]*Spoken Tutorial health lessons, IIT Bombay/); });

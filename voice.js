@@ -1202,7 +1202,7 @@
       }).join("");
 
       footEl.innerHTML = '<span class="smdv-ms-hint">Downloads once over Wi-Fi.</span><button class="smdv-ms-off" data-smdv-ms-off>Turn off</button>' +
-        '<div class="smdv-ms-note">Voice training credits: Whisper by OpenAI; Telugu model by vasista22; recordings from Eka Care, Mozilla Common Voice, Fareez OSCE, and PriMock57, AI4Bharat NPTEL the IndicVoices, Kathbath, Rasa and Rural Women sets by AI4Bharat, ReSpin by IISc, and Hinglish by agarwalayushi (CC BY 4.0).</div>';
+        '<div class="smdv-ms-note">Voice training credits: Whisper by OpenAI; Telugu model by vasista22; recordings from Eka Care, Mozilla Common Voice, Fareez OSCE, and PriMock57, AI4Bharat NPTEL the IndicVoices, Kathbath, Rasa and Rural Women sets by AI4Bharat, ReSpin by IISc, and Hinglish by agarwalayushi (CC BY 4.0); Spoken Tutorial health lessons, IIT Bombay (CC BY-SA 4.0).</div>';
       // Status is fetched for EVERY listed model, not just the active tier's, so a collapsed group
       // already shows "Installed" when the clinician opens it.
       blocks.forEach(function (b) { b.keys.forEach(refreshStatus); });
