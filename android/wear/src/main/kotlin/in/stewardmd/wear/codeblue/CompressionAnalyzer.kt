@@ -35,9 +35,10 @@ class CompressionAnalyzer(
     private val threshold get() = baseThresholdG * calibration
 
     /** Feed one acceleration sample (gravity-removed, e.g. Android TYPE_LINEAR_ACCELERATION magnitude
-     *  along the compression axis). */
-    fun add(sample: Double) {
-        t += 1.0 / sampleRateHz
+     *  along the compression axis). [atSeconds] is the sensor's own time when known: the delivered
+     *  sample rate varies, so counting samples alone drifts from real time. */
+    fun add(sample: Double, atSeconds: Double? = null) {
+        t = if (atSeconds != null && atSeconds > t) atSeconds else t + 1.0 / sampleRateHz
         lpf += smoothing * (sample - lpf)
         val slope = lpf - prevLpf
         val isPeak = slope < 0 && rising && lpf > threshold && (t - lastPeakT) >= minInterval
@@ -65,4 +66,13 @@ class CompressionAnalyzer(
     /** True when compressions have stopped (no peak within [pauseSeconds]). */
     val paused: Boolean
         get() = lastPeakT.isFinite() && (t - lastPeakT) > pauseSeconds
+
+    /** True once a run of compressions has been seen, so one stray wrist movement is not a pause. */
+    val started: Boolean
+        get() = intervals.size >= 2
+
+    /** Seconds since the last counted compression, or null before the first one. A pause began
+     *  this long ago, not at the moment it was noticed. */
+    val secondsSinceLastCompression: Double?
+        get() = if (lastPeakT.isFinite()) t - lastPeakT else null
 }

@@ -796,7 +796,7 @@
     sess.events = (snap.events || []).map(function (e, i) {
       return {
         id: e.id || ("ev-" + (i + 1)),
-        elapsed: Math.max(0, Math.floor(e.elapsed || 0)),
+        elapsed: eventTime(e.kind, e.elapsed),
         kind: e.kind || "note", label: e.label || "Note", edited: e.edited === true
       };
     });
@@ -906,11 +906,16 @@
     return cues.slice(0, 64);
   }
   var WATCH_KINDS = ["cprStart", "shock", "drug", "pauseStart", "resume", "switchCompressor", "rosc", "cprEnd", "rhythm", "procedure", "reArrest", "note", "modeSet"];
+  /* A detected pause keeps tenths of a second: rounding both ends to whole seconds could make it a second long or short. */
+  function eventTime(kind, sec) {
+    var t = Math.max(0, Number(sec) || 0);
+    return kind === "pauseStart" || kind === "resume" ? Math.round(t * 10) / 10 : Math.floor(t);
+  }
   function mapWatchEvent(e) {
     if (!e || e.id == null || e.id === "") return null;
     if (WATCH_KINDS.indexOf(e.kind) < 0) return null;
     var id = String(e.id); if (id.indexOf("w-") !== 0) id = "w-" + id;
-    return { id: id, elapsed: Math.max(0, Math.floor(Number(e.elapsed) || 0)), kind: e.kind, label: String(e.label || defaultLabel(e.kind)).slice(0, 280), source: "watch", edited: false };
+    return { id: id, elapsed: eventTime(e.kind, e.elapsed), kind: e.kind, label: String(e.label || defaultLabel(e.kind)).slice(0, 280), source: "watch", edited: false };
   }
   function mergeWatchEvents(sess, events) {
     if (!sess || !Array.isArray(events)) return [];
@@ -968,7 +973,7 @@
     takeSnapshot: takeSnapshot, saveSnapshot: saveSnapshot,
     loadSnapshot: loadSnapshot, clearSnapshot: clearSnapshot,
     restoreSnapshot: restoreSnapshot, buildPayload: buildPayload,
-    nativeCueSchedule: nativeCueSchedule, mapWatchEvent: mapWatchEvent,
+    nativeCueSchedule: nativeCueSchedule, mapWatchEvent: mapWatchEvent, eventTime: eventTime,
     mergeWatchEvents: mergeWatchEvents, watchElapsed: watchElapsed, buildWatchSession: buildWatchSession,
     allCopySamples: allCopySamples
   };
