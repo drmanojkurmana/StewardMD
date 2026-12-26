@@ -516,7 +516,7 @@ const LIGAND_LABELS = {
   vitk: "Vitamin K1 adduct"
 };
 
-// what stands around an organ: it turns to glass with the Shell button (eyes, teeth and nose with the skull)
+// what stands around an organ: it turns to glass with the Shell button (eyes, teeth and nose vanish with the skull)
 const SHELL_KEYS = new Set(["skull", "teeth", "eyes", "nasalcart", "ribs", "sternum", "costalCartilage"]);
 
 const glassDepth = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true, transparent: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
@@ -1477,6 +1477,7 @@ function createRuntime() {
       const isMatch = isSel && isSelectedPart(ud, state.selected);
       const isShell = SHELL_KEYS.has(ud.key);
 
+      if (state.organFadeShell && !isMatch && /^(eyes|teeth|nasalcart)$/.test(ud.key)) { m.visible = false; continue; } // a glass skull without a stare or a grin
       if (state.organFadeShell && isShell && !isMatch && ud.fresnelMat) {
         m.material = ud.fresnelMat;
         m.renderOrder = 6;
@@ -4472,6 +4473,7 @@ function createRuntime() {
         loadingMsg: state.loadingMsg,
         errorCount: state.errorCount,
         meshCount: activeMeshes.length,
+        shownKeys: Array.from(new Set(activeMeshes.filter((m) => m.visible).map((m) => m.userData.key))),
         manifestLoaded: !!manifest,
         searchCount: searchIndex.length,
         infoVisible: !!(infoModalEl && !infoModalEl.hidden),

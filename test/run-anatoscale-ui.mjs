@@ -256,6 +256,15 @@ try {
   const brainFrame = await ev(`return window.ANATOSCALE._readFrame();`);
   ok(brainFrame && brainFrame.lit > 10, `Brain renders lit pixels (${brainFrame && brainFrame.lit})`);
   await shot("04-organ-brain-430.png");
+  const shown = `return window.ANATOSCALE._state.shownKeys;`;
+  const glass = await ev(shown);
+  ok(glass.includes("skull") && !glass.includes("eyes") && !glass.includes("teeth"), "Glass skull: no eyes and no teeth");
+  await ev(`document.querySelector('[data-tool="fadeShell"]').click(); return 1;`);
+  await sleep(300);
+  const solid = await ev(shown);
+  ok(solid.includes("eyes") && solid.includes("teeth"), "Solid skull: eyes and teeth are back");
+  await ev(`document.querySelector('[data-tool="fadeShell"]').click(); return 1;`);
+  await sleep(300);
 
   // Test Explode slider on Heart / Brain
   await ev(`var ex = document.getElementById('asExplodeInput'); if (ex) { ex.value = '55'; ex.dispatchEvent(new Event('input', { bubbles: true })); } return 1;`);
