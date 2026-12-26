@@ -1895,7 +1895,7 @@
     return p ? { id: p.id, title: p.title, summary: String(p.summary || "").slice(0, 700) } : null;
   }
   // Not "kidney" or "Child-Pugh": a 68 year old's kidneys made every dose read "no child dose" (2026-12-19).
-  var CHILD_W = /\b(child(?![\s-]*(?:pugh|turcotte|bearing|birth))|kids?\b|infant|baby|toddler|neonat|newborn|paediatric|pediatric|month[- ]old)/i;
+  var CHILD_W = /\b(bac+h(?:ch)?[aeio]\w{0,2}\b|child(?![\s-]*(?:pugh|turcotte|bearing|birth))|kids?\b|infant|baby|toddler|neonat|newborn|paediatric|pediatric|month[- ]old)/i;
   // "a 50 year old man" is not a child: an age counts only under 18 years, a weight under 40 kg.
   // "My patient gained 6 kg" is a change in weight, not a 6 kg child (childhood TB page, 2026-12-20).
   var WT_CHANGE = /\b(?:gain\w*|los[st]\w*|down|dropp?\w*|put on|reduc\w*)\s*(?:of\s*)?(?:about\s*|around\s*|~\s*)?\d{1,3}(?:\.\d)? ?kgs?\b|\b\d{1,3}(?:\.\d)? ?kgs? ?(?:of )?(?:weight )?(?:loss|gain|lost|gained|down|up|less|more|in (?:the last )?\d+ ?(?:days?|weeks?|wks?|months?|mo|yrs?|years?))\b/gi;
@@ -3447,6 +3447,36 @@
       say: "**No. This is outside the time window for a clot-buster in stroke.**", from: [["acute-ischaemic-stroke", /^disabling deficit within 4\.5 hours/i], ["acute-ischaemic-stroke", /^LVO with salvageable tissue at 4\.5 to 24/i]] },
     { now: /\b(?:enoxaparin|lmwh|clexane|heparin|dalteparin|fondaparinux|apixaban|rivaroxaban|dabigatran|warfarin)\b/i, and: /\b(?:start\w*|giving|give|continu\w*|shuru|de du\w*)\b/i, all: /\bactive(?:ly)? (?:\w+ )?bleed\w*|\b(?:ongoing|massive|profuse) (?:\w+ )?(?:bleed\w*|mala?ena|h[ae]+matemesis)/i, not: /\b(?:colitis|crohn\w*|ibd|sinus thrombosis|cvt|cvst|embol\w*|pe|dvt|valve|prophyla\w*|stopped|re-?start\w*|resum\w*|no active)\b/i,
       say: "**Not while the bleeding is active. Control the bleeding first.**", from: [["anticoagulant-associated-bleeding", /^stop the anticoagulant/i]] },
+    { kid: 1, now: /\b(?:vincristine|vinblastine|vinorelbine|bortezomib)\b/i, all: /\b(?:intrathecal\w*|intraspinal|into the (?:spine|csf)|by lumbar puncture)\b/i, not: /\b(?:methotrexate|cytarabine|mtx|separate\w*)\b/i,
+      say: "**Never. Vincristine and similar drugs given into the spine are almost always fatal. IV use only.**", from: [], ref: "Reference: drug label boxed warning. This is not in the StewardMD Knowledge Base." },
+    { now: /\b(?:furosemide|frusemide|lasix|torsemide|diuretics?|gtn|nitro\w*|nitrates?|isosorbide|sorbitrate)\b/i, and: /\b(?:rv|right ventric\w*) (?:infarct\w*|mi)\b/i,
+      say: "**No diuretic or nitrate in a right ventricular infarction with low blood pressure: it depends on filling.**", from: [["stemi", /^RV infarction with hypotension/i]] },
+    { kid: 1, now: /\bbenzathine\b|\bpenidure\b/i, all: /\b(?:iv|intravenous\w*)\b/i, not: /\b(?:not iv|never iv|iv (?:ceftriaxone|penicillin g|crystalline))\b/i,
+      say: "**No. Benzathine penicillin is for deep IM injection only. Into a vein it can stop the heart.**", from: [["acute-rheumatic-fever", /^benzathine benzylpenicillin \(treatment\): deep IM/i]] },
+    { now: /\bphenytoin\b/i, all: /\b(?:push|bolus)\b|\bover (?:[1-9]|1\d) ?min/i, not: /\b(?:fosphenytoin|tablets?|oral)\b/i,
+      say: "**Too fast. Give phenytoin no faster than 50 mg a minute, with ECG and BP monitoring.**", from: [["traumatic-brain-injury", /^phenytoin: loading 20 mg\/kg/i]] },
+    { kid: 1, now: /\b(?:predniso\w*|wysolone|omnacortil|steroids?|dexamethasone|hydrocortisone|methylpred\w*)\b/i, and: /\b(?:stop\w*|band)\b/i, all: /\b(?:sudden\w*|abrupt\w*|ek ?dum|at once|straight ?away)\b/i, not: /\b(?:eye|drops?|cream|ointment|inhal\w*|nasal)\b/i,
+      say: "**No. Do not stop long-term steroids suddenly: it can cause an adrenal crisis. Taper.**", from: [["cushing-syndrome", /^never abruptly stop/i], ["giant-cell-arteritis", /^never stop glucocorticoids abruptly/i]] },
+    { now: /\b(?:propranolol|metoprolol|atenolol|bisoprolol|carvedilol|nebivolol|beta-?blockers?)\b/i, and: /\b(?:stop\w*|band)\b/i, all: /\b(?:sudden\w*|abrupt\w*|ek ?dum|at once)\b/i, not: /\b(?:shock|heart block|bradycard\w*|hr (?:[1-4]\d)\b|overdose|wheez\w*)\b/i,
+      say: "**Do not stop a beta-blocker suddenly in angina or heart disease: it can bring on a heart attack. Taper over 1 to 2 weeks.**", from: [], ref: "Reference: drug label boxed warning. This is not in the StewardMD Knowledge Base." },
+    { now: /\bbupivacaine|\bsensorcaine\b/i, all: /\b(?:bier\w*|ivra|intravenous regional|iv regional)\b/i,
+      say: "**No. Never use bupivacaine for a Bier block: if it reaches the circulation it can stop the heart.**", from: [], ref: "Reference: drug label. This is not in the StewardMD Knowledge Base." },
+    { kid: 1, now: /\b(?:mirgi|seizure\w*|fits|convuls\w*|epilep\w*|jhatk\w*|daur[ae])\b/i, all: /\b(?:spoon|chamm?ach|chamcha|finger|ungli|shoe|joota|chappal|pyaa?z|onion|muh (?:me|mein))\b/i, not: /\b(?:lorazepam|midazolam|diazepam|buccal|tablets?|dawai?)\b/i,
+      say: "**No. Put nothing in the mouth and do not hold the person down. Turn them on their side, clear the space and note the time. If it lasts 5 minutes or more, treat it as status epilepticus.**", from: [], ref: "Reference: standard seizure first aid. This is not in the StewardMD Knowledge Base." },
+    { kid: 1, now: /\b(?:ice|barf|baraf|toothpaste|colgate|ghee|butter|haldi)\b/i, all: /\b(?:burn(?:s|t|ed)?|scald\w*|jal(?:ne|a|i| ga\w*)?)\b/i, not: /\bheart ?burn\b/i,
+      say: "**No ice, toothpaste, ghee or butter on a burn. Cool running tap water for 20 minutes.**", from: [["burns-initial-management", /^cool the burn with cool/i]] },
+    { kid: 1, now: /\b(?:tetanus|tt|td|injection)\b/i, and: /\b(?:dog|kutt\w*|monkey|bandar|cat|billi)\b/i, all: /\b(?:only|sirf|enough|kaa?fi|bas)\b/i, not: /\b(?:arv|anti-?rabies|rabies (?:vaccine|immunoglobulin)|rig)\b/i,
+      say: "**No. A tetanus injection alone is not enough after an animal bite: wash the wound and assess for rabies treatment now.**", from: [["rabies-post-exposure-prophylaxis", /^wash and flush every wound/i], ["rabies-post-exposure-prophylaxis", /^category III/i]] },
+    { now: /\b(?:iodine|lugol\w*|sski)\b/i, and: /\b(?:thyroid storm|hyperthyroid storm|thyrotoxic (?:crisis|storm))\b/i, all: /\b(?:first|before|pehle|then (?:ptu|methimazole|carbimazole))\b/i,
+      say: "**The other way round: PTU or methimazole first, iodine at least 1 hour later.**", from: [["thyroid-storm", /^iodine at least 1 hour after/i]] },
+    { kid: 1, now: /\b(?:steroids?|predniso\w*|dexamethasone|betamethasone|loteprednol)\b/i, all: /\b(?:dendritic|(?:herpe\w*|hsv)[^.?]{0,20}keratitis|keratitis[^.?]{0,20}(?:herpe\w*|hsv))\b/i, not: /\b(?:stromal|disciform|zoster)\b/i,
+      say: "**No steroid drops in herpes simplex (dendritic) keratitis: the ulcer can spread. Start an antiviral and refer to an eye doctor.**", from: [["red-eye-uveitis-and-corneal-ulcer", /^HSV dendritic keratitis/i]] },
+    { kid: "only", now: /\b(?:loperamide|imodium|lomotil|diphenoxylate)\b/i,
+      say: "**No loperamide or other anti-diarrhoeal for a child with diarrhoea. Rehydrate with ORS and give zinc.**", from: [["paediatric-dehydration-diarrhoea", /do not give antidiarrhoeal/i]] },
+    { now: /\b(?:magnesium|mgso4|mag ?sulf\w*)\b/i, and: /\beclamp\w*|\bpregnan\w*|\bpreg\b/i, all: /\b(?:push|bolus)\b|\bover (?:[1-4]) ?min/i, not: /\b(?:recurrent|arrest|torsad\w*|slow\w*)\b/i,
+      say: "**Too fast. Give the 4 g magnesium loading dose over 5 to 15 minutes, never faster than 1 g a minute.**", from: [["pre-eclampsia-eclampsia", /^zuspan \(IV\) regimen: 4 g IV over 5/i], ["pre-eclampsia-eclampsia", /^pritchard \(IM\) regimen/i]] },
+    { now: /\b(?:paracetamol|acetaminophen|pcm|crocin|dolo)\b/i, and: /\b(?:1\d|[2-9]\d) ?(?:g|gm|grams?)\b/i, all: /\b(?:home|discharge\w*|no treatment|observe only|ghar)\b/i,
+      say: "**Do not send home. A dose this large can destroy the liver even when the patient looks well. Take a level at 4 hours or later and be ready to give acetylcysteine.**", from: [["paracetamol-overdose", /^single ingestion with a known time/i], ["paracetamol-overdose", /^start acetylcysteine immediately/i]] },
     { kid: 1, now: /\bvanco\w*\b/i, all: /\b(?:iv )?(?:push|bolus|stat push)\b|\bover (?:[1-9]|[1-3]\d|4[0-5]) ?min/i, not: /\b(?:oral|po|enema|rectal|intrathecal|intravitreal)\b/i,
       say: "**Not as a push. Give IV vancomycin slowly, over at least 60 minutes: a fast dose can cause flushing, low blood pressure and cardiac arrest.**", from: [["surgical-antibiotic-prophylaxis", /^start the dose within 60 minutes/i]] },
     // All six were wrong on the live app (everyday questions, 2026-12-20): "go for PCI, under 120 minutes" with the cath lab 4 hours away, "CT not required" on
@@ -3957,7 +3987,7 @@
         var hit = ""; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { if (!hit && y[1].test(t)) hit = t; }); });
         ((d && d.drugs) || []).forEach(function (x) { var t = x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); if (!hit && y[1].test(t)) hit = t; }); return hit;
       });
-    })).then(function (L1) { return L1.every(Boolean) ? f.say + byKg(f.kg, q) + "\n" + L1.map(function (t) { return "- " + t; }).join("\n") + "\n\nReference: StewardMD Knowledge Base." : ""; });
+    })).then(function (L1) { return L1.every(Boolean) ? f.say + byKg(f.kg, q) + "\n" + L1.map(function (t) { return "- " + t; }).join("\n") + (f.ref ? "\n" + f.ref : "\n\nReference: StewardMD Knowledge Base.") : ""; });
   }
   function byKg(k, q) {
     var w = k && /(\d+(?:\.\d+)?)\s*kgs?\b/i.exec(String(q).replace(/mg\s*\/\s*kg/ig, " "));
