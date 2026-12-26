@@ -49,13 +49,54 @@
   function unzoom() { var z = parseFloat(D.documentElement.style.zoom) || 1; return z === 1 ? "" : String(1 / z); }
   var watch = null;
   function fit() { if (box) box.style.zoom = unzoom(); }
+  // Loader (owner, 2026-12-27): the 3D page builds its models on its own thread, which can freeze
+  // anything drawn inside the frame. This overlay lives in the app page instead and animates with
+  // transform/opacity only, so the compositor keeps it moving while the frame is busy. It is shown
+  // before the frame starts loading and removed when the page reports its first real frame (ready).
+  // After a few seconds it offers "Continue without 3D", which runs the steps this replaces; the
+  // READY_MS timeout below does the same on its own, so nobody is ever stuck on a frozen model.
+  var loader = null, slowTimer = 0;
+  function showLoader() {
+    if (!D.getElementById("smdOb3dLoaderCss")) {
+      var st = D.createElement("style"); st.id = "smdOb3dLoaderCss";
+      st.textContent = "@keyframes smdOb3dSpin{to{transform:rotate(360deg)}}" +
+        "@keyframes smdOb3dBar{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}" +
+        "@keyframes smdOb3dPulse{0%,100%{opacity:.55}50%{opacity:1}}" +
+        "#smdOb3dLoader .ring{width:54px;height:54px;border-radius:50%;border:5px solid rgba(255,250,240,.22);border-top-color:#fffaf0;animation:smdOb3dSpin .9s linear infinite;will-change:transform}" +
+        "#smdOb3dLoader .bar{width:168px;height:5px;border-radius:99px;background:rgba(255,250,240,.18);overflow:hidden}" +
+        "#smdOb3dLoader .bar i{display:block;width:38%;height:100%;border-radius:99px;background:#fffaf0;animation:smdOb3dBar 1.25s ease-in-out infinite;will-change:transform}" +
+        "#smdOb3dLoader .sub{animation:smdOb3dPulse 1.6s ease-in-out infinite;will-change:opacity}" +
+        "@media (prefers-reduced-motion:reduce){#smdOb3dLoader .ring,#smdOb3dLoader .bar i,#smdOb3dLoader .sub{animation:none}}";
+      D.head.appendChild(st);
+    }
+    loader = D.createElement("div"); loader.id = "smdOb3dLoader";
+    loader.setAttribute("role", "status"); loader.setAttribute("aria-live", "polite"); loader.setAttribute("aria-label", "Loading the 3D tour");
+    loader.style.cssText = "position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b3b3a;color:#fffaf0;text-align:center;padding:32px;font-family:inherit;transition:opacity .3s ease";
+    loader.innerHTML = "<div style=\"font-size:21px;font-weight:700;letter-spacing:.2px\">StewardMD</div>" +
+      "<div class=\"ring\" aria-hidden=\"true\"></div>" +
+      "<div style=\"font-size:16px;font-weight:600\">Preparing your 3D tour</div>" +
+      "<div class=\"bar\" aria-hidden=\"true\"><i></i></div>" +
+      "<div class=\"sub\" data-slow style=\"font-size:13.5px;opacity:.75;max-width:280px;line-height:1.45\">Building the capsule and your tools. This takes a few seconds on slower phones.</div>" +
+      "<button type=\"button\" data-skip style=\"display:none;margin-top:6px;padding:11px 20px;border-radius:99px;border:1px solid rgba(255,250,240,.45);background:transparent;color:#fffaf0;font-size:14.5px;font-weight:600\">Continue without 3D</button>";
+    loader.querySelector("[data-skip]").addEventListener("click", function () { end(null); });
+    box.appendChild(loader);
+    slowTimer = G.setTimeout(function () {
+      if (!loader) return;
+      var s = loader.querySelector("[data-slow]"); if (s) s.textContent = "Still loading. You can keep waiting, or continue without the 3D tour.";
+      var b = loader.querySelector("[data-skip]"); if (b) b.style.display = "block";
+    }, 4500);
+  }
+  function hideLoader() {
+    G.clearTimeout(slowTimer);
+    if (loader) { var l = loader; loader = null; l.style.opacity = "0"; l.style.pointerEvents = "none"; G.setTimeout(function () { l.remove(); }, 320); }
+  }
   // A frame gets no safe areas of its own, so they are measured here.
   function insets() {
     var p = D.createElement("div"); p.style.cssText = "zoom:" + (unzoom() || 1) + ";position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
     D.body.appendChild(p); var c = G.getComputedStyle(p), r = { top: parseFloat(c.paddingTop) || 0, bottom: parseFloat(c.paddingBottom) || 0 }; p.remove(); return r;
   }
   function close() {
-    G.clearTimeout(timer); if (watch) { watch.disconnect(); watch = null; }
+    G.clearTimeout(timer); G.clearTimeout(slowTimer); loader = null; if (watch) { watch.disconnect(); watch = null; }
     if (box) {
       var b = box, f = frame; box = frame = null; try { delete G.SMD_OB3D_HOST; } catch (e) { G.SMD_OB3D_HOST = null; }
       b.style.pointerEvents = "none"; b.style.opacity = "0";
@@ -74,7 +115,7 @@
       G.SMD_OB3D_HOST = {
         pre: !!(o && o.pre), insets: insets,
         haptics: function () { return G.SMD_HAPTICS || null; },
-        ready: function () { up = true; G.clearTimeout(timer); try { frame.contentWindow.focus(); } catch (e) {} },
+        ready: function () { up = true; G.clearTimeout(timer); hideLoader(); try { frame.contentWindow.focus(); } catch (e) {} },
         done: function (d) { end(clean(d)); },
         fail: function () { end(null); }
       };
@@ -82,7 +123,7 @@
       frame.onload = function () { try { frame.contentWindow.addEventListener("error", function () { if (!up) end(null); }); } catch (e) { end(null); } };
       frame.onerror = function () { end(null); };
       timer = G.setTimeout(function () { if (!up) end(null); }, READY_MS);
-      frame.src = SRC; box.appendChild(frame); D.body.appendChild(box); fit();
+      box.appendChild(frame); D.body.appendChild(box); fit(); showLoader(); frame.src = SRC;
       if (G.MutationObserver) { watch = new G.MutationObserver(fit); watch.observe(D.documentElement, { attributes: true, attributeFilter: ["style"] }); }
     });
   }
