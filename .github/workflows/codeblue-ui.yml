@@ -2,7 +2,7 @@ name: Code Blue UI
 on:
   pull_request:
     branches: [main]
-    paths: ['codeblue*', 'test/run-codeblue*', '.github/workflows/codeblue-ui.yml']
+    paths: ['codeblue*', 'accessory-flags.js', 'test/run-codeblue*', '.github/workflows/codeblue-ui.yml']
 permissions:
   contents: read
 concurrency:
@@ -25,3 +25,6 @@ jobs:
       - name: Code sheet
         if: always()
         run: node test/run-codeblue-sheet-ui.mjs
+      - name: Team, recognised tap and report
+        if: always()
+        run: node test/run-codeblue-team-ui.mjs
