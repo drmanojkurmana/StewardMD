@@ -5,6 +5,16 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-26 · Ostéon: drawn films, limits kept as data
+- **Decision.** X-ray pictures are drawn from the app's own 3D bones (BodyParts3D) with the break cut in, and each says so.
+  No patient film and no picture from a book or website is used.
+- **Decision.** Every angle, gap and date limit is data in `osteon/*.json` beside its reference. The code only compares.
+- **Decision.** Operations, scores, protocols and disease pages are opened where they already are (SURGX, calculators,
+  library), not copied.
+- **Why.** Patient films need consent and licences. A surgeon in Review Desk must see and correct a number without reading code.
+- **Trade-off.** Drawn films show the pattern, not soft tissue or bone texture. The ruler on a phone photo is a guide only.
+- **Status.** Built on branch `osteon-module`. Content is ai_drafted. Merging and the phone update wait for the owner. See [[Osteon]].
+
 ## 2026-12-25 · Psychē: tests we may ship, and where patient details stay
 - **Decision.** Psychē ships only tests that are public domain or built by us: the IPIP Big Five statements, and tasks made
   from published methods with our own layouts, words and shapes. Licensed tests are named in a guide with who gives them,

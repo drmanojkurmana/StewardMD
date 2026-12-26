@@ -1,0 +1,131 @@
+{
+ "id": "os2-lines",
+ "unit": "os2",
+ "level": "resident",
+ "minutes": 4,
+ "review": "ai_drafted",
+ "title": {
+  "en": "One line saves a radial head",
+  "hi": "एक रेखा radial head बचाती है"
+ },
+ "idea": {
+  "en": "Draw it on every elbow and forearm film: up the radius, through the capitellum.",
+  "hi": "हर कोहनी और अग्रबाहु की फ़िल्म पर खींचें: radius से होकर capitellum के बीच।"
+ },
+ "see": {
+  "img": "films/monteggia.webp",
+  "alt": {
+   "en": "Forearm films: the ulna is broken and the radial head points past the elbow",
+   "hi": "अग्रबाहु: ulna टूटी है और radial head कोहनी से हट गया है"
+  },
+  "caption": {
+   "en": "Monteggia: ulna broken, radial head out",
+   "hi": "Monteggia: ulna टूटी, radial head बाहर"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.29,
+    "y": 0.31,
+    "label": {
+     "en": "Radial head",
+     "hi": "Radial head"
+    },
+    "note": {
+     "en": "A line up the radius misses the capitellum.",
+     "hi": "Radius की रेखा capitellum से चूक जाती है।"
+    }
+   },
+   {
+    "x": 0.25,
+    "y": 0.57,
+    "label": {
+     "en": "Ulna",
+     "hi": "Ulna"
+    },
+    "note": {
+     "en": "Shortening here pushes the head out.",
+     "hi": "यहाँ छोटी होने से सिर बाहर धकेला जाता है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Two bones and two joints make a ring. If one bone shortens, something else gives.",
+    "hi": "दो हड्डी और दो जोड़ एक घेरा हैं। एक छोटी हो तो कुछ और टूटता है।"
+   },
+   {
+    "en": "Ulna broken alone: look up at the radial head.",
+    "hi": "केवल ulna टूटी: ऊपर radial head देखें।"
+   },
+   {
+    "en": "Radius broken alone low down: look at the wrist joint.",
+    "hi": "केवल radius नीचे टूटी: कलाई का जोड़ देखें।"
+   },
+   {
+    "en": "In a child the ulna may only be bent.",
+    "hi": "बच्चे में ulna सिर्फ़ मुड़ी हो सकती है।"
+   },
+   {
+    "en": "Get the ulna to length and the head usually goes back.",
+    "hi": "Ulna की लंबाई लौटे तो सिर आम तौर पर लौट आता है।"
+   }
+  ],
+  "analogy": {
+   "en": "Break one side of a picture frame and a corner opens.",
+   "hi": "फ़ोटो फ्रेम की एक भुजा टूटे तो कोना खुलता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Cannot straighten the thumb and fingers: posterior interosseous nerve.",
+   "hi": "अँगूठा और उँगलियाँ सीधी न हों: posterior interosseous नस।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Draw the line on the next five elbow films you see.",
+   "hi": "अगली पाँच कोहनी की फ़िल्मों पर यह रेखा खींचें।"
+  }
+ ],
+ "remember": {
+  "en": "One bone broken: X-ray both joints.",
+  "hi": "एक हड्डी टूटी: दोनों जोड़ का एक्स-रे।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Child, bent ulna, no fracture line, sore elbow. What do you check?",
+    "hi": "बच्चा, मुड़ी ulna, फ्रैक्चर रेखा नहीं, कोहनी में दर्द। क्या देखें?"
+   },
+   "o": [
+    {
+     "en": "The scaphoid",
+     "hi": "Scaphoid"
+    },
+    {
+     "en": "That the radius points at the capitellum on every view",
+     "hi": "हर व्यू में radius capitellum की ओर है या नहीं"
+    },
+    {
+     "en": "Nothing more",
+     "hi": "और कुछ नहीं"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "A bent ulna is enough to push the radial head out. Missed ones are hard to fix late.",
+    "hi": "मुड़ी ulna भी radial head निकाल देती है। छूट जाए तो देर से सुधारना कठिन है।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-elbow-injuries"
+ },
+ "glossary": [],
+ "sources": [
+  "Royal Children's Hospital Melbourne: Monteggia, https://www.rch.org.au/clinicalguide/guideline_index/fractures/Monteggia_fracturedislocations_Emergency_Department_setting/"
+ ]
+}
