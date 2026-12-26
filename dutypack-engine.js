@@ -16,6 +16,14 @@
   var PREP_STORE_KEY = "smd_prep_v1";
   var PREP_IDB_NAME = "prep-bank";
   var PREP_IDB_STORE = "files";
+  var PREP_PURGED_KEY = "smd_dutypack_prep_purged_v1";
+
+  /* True for PrepNucleus asset URLs (/prep/... or /api/prep/...), relative or absolute. */
+  function isPrepUrl(u) {
+    if (typeof u !== "string") return false;
+    var path = u.replace(/^[a-z][a-z0-9+.-]*:\/\/[^\/]+/i, "");
+    return /^\/(api\/)?prep\//.test(path);
+  }
   var DEFAULT_CONCURRENCY = 3;
   var SMDE1_MAGIC = [0x53, 0x4d, 0x44, 0x45, 0x31];
 
@@ -280,13 +288,49 @@
       if (!d || typeof d !== "object") {
         return { lastVerifiedAt: 0, lastRunAt: 0, paused: false, itemErrors: {}, manifestErrors: {} };
       }
+      var itemErrors = (d.itemErrors && typeof d.itemErrors === "object") ? d.itemErrors : {};
+      var manifestErrors = (d.manifestErrors && typeof d.manifestErrors === "object") ? d.manifestErrors : {};
+      // PrepNucleus left the pack (owner 2026-12-23): drop its old failed items so they never come back.
+      for (var k in itemErrors) {
+        if (Object.prototype.hasOwnProperty.call(itemErrors, k) && isPrepUrl(k)) delete itemErrors[k];
+      }
+      if (manifestErrors.prep) delete manifestErrors.prep;
       return {
         lastVerifiedAt: Number(d.lastVerifiedAt) || 0,
         lastRunAt: Number(d.lastRunAt) || 0,
         paused: !!d.paused,
-        itemErrors: (d.itemErrors && typeof d.itemErrors === "object") ? d.itemErrors : {},
-        manifestErrors: (d.manifestErrors && typeof d.manifestErrors === "object") ? d.manifestErrors : {}
+        itemErrors: itemErrors,
+        manifestErrors: manifestErrors
       };
+    }
+
+    // One-time clean-up: PrepNucleus files that older builds stored in the Duty Pack cache.
+    // Only the Duty Pack's own cache is touched; PrepNucleus's own stores (IndexedDB "prep-bank",
+    // sw.js caches) are left alone so PrepNucleus works exactly as before.
+    var _prepPurgeP = null;
+    function purgeLegacyPrep() {
+      if (_prepPurgeP) return _prepPurgeP;
+      var s = getStorage();
+      try { if (s && s.getItem(PREP_PURGED_KEY) === "1") return (_prepPurgeP = Promise.resolve(0)); } catch (e) {}
+      var cImpl = getCaches();
+      if (!cImpl || typeof cImpl.open !== "function") return (_prepPurgeP = Promise.resolve(0));
+      _prepPurgeP = Promise.resolve(cImpl.open(cacheName)).then(function (cache) {
+        if (!cache || typeof cache.keys !== "function") return 0;
+        return Promise.resolve(cache.keys()).then(function (reqs) {
+          var dels = [];
+          for (var i = 0; i < (reqs || []).length; i++) {
+            var u = reqs[i] && (reqs[i].url || reqs[i]);
+            if (typeof u === "string" && isPrepUrl(u)) {
+              dels.push(Promise.resolve(cache["delete"](reqs[i])).catch(function () { return false; }));
+            }
+          }
+          return Promise.all(dels).then(function () { return dels.length; });
+        });
+      }).then(function (n) {
+        try { if (s) s.setItem(PREP_PURGED_KEY, "1"); } catch (e) {}
+        return n;
+      }).catch(function () { return 0; });
+      return _prepPurgeP;
     }
 
     function savePersisted(persisted) {
@@ -697,9 +741,6 @@
       var opts = CORE ? CORE.DEFAULTS : {};
       var kbEnrichUrl = "/kb/dist/enrich/manifest.json?v=" + (opts.kbEnrichManifestVer || "gold411-dsh1-s1");
       var protoIndexUrl = "/kb/clinical-protocols/index.json?v=" + encodeURIComponent(opts.protocolsVer || "bd81955dcc91");
-      var prepTaxUrl = "/prep/taxonomy.json";
-
-      var prepStore = readJsonLS(PREP_STORE_KEY);
       var kbEnc = getKbEncrypted();
       var manifestErrors = {};
 
@@ -739,10 +780,9 @@
         ? Promise.resolve({ ok: false, data: null })
         : loadOrFetchJson(kbEnrichUrl, true);
       var protoP = loadOrFetchJson(protoIndexUrl, false);
-      var taxP = loadOrFetchJson(prepTaxUrl, false);
 
-      return Promise.all([enrichP, protoP, taxP, readMaikModelStatus(true)]).then(function (res) {
-        var enr = res[0], proto = res[1], tax = res[2], maikModel = res[3];
+      return Promise.all([enrichP, protoP, readMaikModelStatus(true), purgeLegacyPrep()]).then(function (res) {
+        var enr = res[0], proto = res[1], maikModel = res[2];
         if (!proto.ok && proto.error) {
           manifestErrors.protocols = proto.error;
         } else if (!proto.ok && !fetchMissing && persisted && persisted.manifestErrors && persisted.manifestErrors.protocols) {
@@ -752,8 +792,6 @@
           kbEncrypted: kbEnc,
           kbEnrichManifest: (enr.ok && enr.data && Array.isArray(enr.data.files)) ? enr.data : null,
           protocolIndex: (proto.ok && proto.data && Array.isArray(proto.data.protocols)) ? proto.data : null,
-          prepStore: prepStore,
-          prepTaxonomy: (tax.ok && tax.data && Array.isArray(tax.data.branches)) ? tax.data : null,
           maikModel: maikModel
         });
         return {
@@ -1037,6 +1075,7 @@
       isSmde1: isSmde1,
       extractBankPath: extractBankPath,
       prepIdbKeysForItem: prepIdbKeysForItem,
+      isPrepUrl: isPrepUrl,
       cacheKey: cacheKey
     }
   };
