@@ -4714,11 +4714,12 @@
       var all = function () { return T.evidence(x[0], sims, fits, known, q); }, L = G && x[6] ? T.pickPages(T.lineSims(x[6], x[0]), sims, fits, known, 3) : []; if (L.length < 2) return all();
       // The right page was among the first 3 for 87 of 91 unseen plans, and first for 76. The model's choice among them, when it scored within 0.1 of the first, made it 82; 73 before (2026-12-26).
       var info = {}; (x[2] || []).forEach(function (p) { info[p.id] = p; });
+      return all().then(function (every) { if (T.warned(every)) return every;
       return (G.sure(L) ? Promise.resolve(0) : releaseSearch().then(function () {
         return answerOnce({ question: G.choose(q, L.map(function (f) { return G.short((info[f.ids[0].id] || {}).title || f.f); })) }, { pack: (opts && opts.pack) || undefined, systemOverride: G.SYSTEM, _grounding: null, _noCard: true, nPredict: 70, enough: function (t) { return /Page:?\**\s*\d+\D/i.test(t); } });
       }).then(function (r) { return G.near(L, r && r.text); }, function () { return 0; })).then(function (n) {
-        var ids = L[n].ids.map(function (p) { return p.id; }); return T.evidence(x[0], sims, function (id) { return ids.indexOf(id) >= 0; }, known, q).then(function (rows) { return rows.length ? rows : all(); });
-      });
+        var ids = L[n].ids.map(function (p) { return p.id; }); return T.evidence(x[0], sims, function (id) { return ids.indexOf(id) >= 0; }, known, q).then(function (rows) { return rows.length ? rows : every; });
+      }); });
     }).then(function (rows) {
       if (!rows.length) return null;
       var line = T.clear(rows), now = line && T.show(line, rows, q);
