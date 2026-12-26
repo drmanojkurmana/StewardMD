@@ -907,7 +907,7 @@
     var gl = R.gl; gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, R.real.axis); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, st._axisRgb); gl.activeTexture(gl.TEXTURE0);
   }
   // Soft contact shadows need the depth of the frame first. They follow the finger on a phone that is quick enough;
-  // where a turning body drops below about 40 frames a second they wait until it stands still.
+  // where a turning body misses frames (under about 50 a second) they wait until it stands still.
   function depthPass() {
     var R = st.gl, gl = R.gl, a = R.real.ao;
     var c = st.cam, key = [c.yaw, c.pitch, c.dist, c.target.join()].join(), now = Date.now(), move = st._aoKey !== undefined && st._aoKey !== key, gap = now - (st._aoAt || 0);
@@ -917,7 +917,7 @@
       setTimeout(function () { st._took = Date.now() - now; }, 0);
       // A long gap is a resting finger, unless the last frame itself kept the page busy that long: then the phone is slower still.
       var took = gap < 400 ? gap : (st._took || 0);
-      if (gap < 400 || took > 120) { st._ms = (st._ms || 16) * 0.8 + Math.min(took, 400) * 0.2; if (st._ms > (st._slow ? 32 : 25) && (st._slow || 0) < 2) { st._slow = (st._slow || 0) + 1; st._ms = 16; } }
+      if (gap < 400 || took > 120) { st._ms = (st._ms || 16) * 0.8 + Math.min(took, 400) * 0.2; if (st._ms > (st._slow ? 28 : 20) && (st._slow || 0) < 2) { st._slow = (st._slow || 0) + 1; st._ms = 16; } }
       if (st._slow) { st._low = st._slow > 1 ? 1 : 0; clearTimeout(st._aoTimer); st._aoTimer = setTimeout(function () { if (st.gl) invalidate(); }, 140); return 0; }
     }
     st._low = hasKeys(st.loading) ? 1 : 0;                               // each chunk that lands redraws the body
@@ -1110,7 +1110,7 @@
     var d = st.data, R = st.gl; if (!d || !R) return;
     var buf = R.stateData, selSet = {}, hasSel = st.sel.length > 0;
     st.sel.forEach(function (i) { selSet[i] = 1; });
-    var ri = st.region ? d.regions.indexOf(st.region) : -1, want = srcIndex();
+    var ri = st.region ? d.regions.indexOf(st.region) : -1, want = srcIndex(), seen = {};
     for (var i = 0; i < d.parts.length; i++) {
       var p = d.parts[i], o = i * 4;
       var sysId = d.systems[p.sys].id, shell = (p.src === 1 || p.src === 2) && sysId === "integumentary";
@@ -1122,13 +1122,13 @@
       // it is what makes the organs read as a patient. Shown whenever the source is live
       // and the outline switch is on, regardless of region or isolate.
       if (shell) vis = p.src === want && st.shell && !st.hidden[i];
-      buf[o] = vis ? 255 : 0;
+      buf[o] = vis ? 255 : 0; if (vis) seen[sysId] = 1;
       buf[o + 1] = selSet[i] && !shell ? 255 : 0;
       buf[o + 2] = shell ? 128 : (hasSel && !selSet[i] && !st.isolate ? 255 : 0);
       buf[o + 3] = st.faded[i] && !shell ? 0 : 255;          // alpha 0 = faded by the user
     }
     var gl = R.gl;
-    st._stateV = (st._stateV || 0) + 1;
+    st._stateV = (st._stateV || 0) + 1; st._seen = seen;                 // systems with something to draw
     gl.bindTexture(gl.TEXTURE_2D, R.stateTex);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, buf);
     invalidate();
@@ -1180,7 +1180,7 @@
     var only = null; if (!pick && (pass === 3 || (pass === 1 && !st._othersOpaque))) { only = {}; st.sel.forEach(function (i) { only[d.systems[d.parts[i].sys].id] = 1; }); }
     Object.keys(st.chunks).reduce(function (l, k) { return l.concat(st.chunks[k], st.chunks[k].guests); }, []).forEach(function (c) {
       var si = sysIdx[c.system];
-      if (c.src !== want || (only && !only[c.system])) return;
+      if (c.src !== want || (only && !only[c.system]) || (st._seen && !st._seen[c.system])) return;
       if (set >= 0 && set < 2 && (tissueOf(c) === "muscle" || tissueOf(c) === "tendon" ? 1 : 0) !== set) return;
       var off = sysOffset(si, st.explode);
       gl.uniform3f(prog.u.uOffset, off[0], off[1], off[2]);

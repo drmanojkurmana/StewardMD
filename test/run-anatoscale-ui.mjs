@@ -490,7 +490,7 @@ try {
   const whereArch = `var q = window.ANATOSCALE._state.labelProof().find(function(x){ return x.label === 'Arch of aorta'; }); return q ? q.y : -1;`;
   const archBefore = await ev(whereArch);
   await ev(`Array.from(document.querySelectorAll('.as-lab')).find(function(e){ return e.title === 'Left ventricle'; }).click(); return 1;`);
-  const moved = await until(`var s = window.ANATOSCALE._state; return s.sheetOpen && s.freeSpace && Math.abs(s.framedFor - s.freeSpace.part) < 0.01;`, 15000);
+  const moved = await until(`var s = window.ANATOSCALE._state; return s.sheetOpen && s.freeSpace && Math.abs(s.framedFor - s.freeSpace.part) < 0.01 && (function(){ ${whereArch} })() < ${archBefore - 15};`, 20000); // right after the tap the sheet has not slid yet and the first two are true at once
   await sleep(900);
   await until(`return window.ANATOSCALE._state.labelsSettled;`, 15000);
   const archAfter = await ev(whereArch);

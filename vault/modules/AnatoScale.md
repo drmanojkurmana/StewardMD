@@ -56,4 +56,4 @@ The rainbow organs and the chalk-and-wig body are gone. Every organ and the whol
 - **Zoomed pages:** `home.js` zooms the document on small phones and by the display setting. `getBoundingClientRect` is in zoomed dots, styles are not: `unzoom()`.
 - **Bars:** chips stand three by three, sliders and Target share the second row. Upright tablets (768 to 1099) have no parts rail: it covered half the model, and the side panel lists the parts.
 - **Never on screen:** exception text, our own part keys (`FMA7197-rightLobe`), triangle counts.
-- A screen suite run next to other browsers fails on time alone ("makes room for the sheet"). Run it alone.
+- Right after a tap the sheet has not slid yet: a test that waits for "framed for the free space" is satisfied at once. Wait for the movement itself.

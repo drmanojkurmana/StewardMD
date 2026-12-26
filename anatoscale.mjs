@@ -1708,7 +1708,8 @@ function createRuntime() {
      shows in it, and is tied to a corner of that very part. Glass parts are left out, parts hidden behind others get no label. */
   const LABEL_SKIP = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "costalCartilage", "taeniae", "nasalcart", "artbranch", "veinbranch", "cut", "blood"]);
   const SEE_STEP = 1; // css pixels to one dot of that picture: a fine artery must not slip between two dots
-  let seeRT = null, seeCost = 0, seeAt = 0, seeView = "", seeDirty = true, seeMats = [];
+  let seeRT = null, seeCost = 0, seeAt = 0, seeView = "", seeDirty = true, seeMats = [], viewWas = "", movedAt = 0;
+  const REST_MS = 160; // labels are placed when the view has stood still this long: it costs a second drawing, which a turning finger must not pay
 
   function viewKey() {
     const e = camera.matrixWorldInverse.elements;
@@ -1794,7 +1795,7 @@ function createRuntime() {
       a.fromBufferAttribute(P, x); b.fromBufferAttribute(P, y); c.fromBufferAttribute(P, z);
       t.getMidpoint(mid);
       const q = t.getNormal(n).dot(eye.clone().sub(mid).normalize());
-      if (q > best) { best = q; out.copy(mid); }
+      if (q > best) { best = q; out.copy(mid); out.n = n.clone(); }
     }
     // seen between two others the middle may be hidden though the corner is not: then only a little way in from the corner
     mesh.localToWorld(mid.copy(out)).project(camera);
@@ -1849,7 +1850,7 @@ function createRuntime() {
     }
     const old = new Map(labelAnchors.map((a) => [a.g, a]));
     labelAnchors = picked.map(({ o, at }) => {
-      const ud = at.mesh.userData, was = old.get(o.g);
+      const ud = at.mesh.userData, was = old.get(o.g), pin = faceAt(at.mesh, at.i);
       let el = was && was.el;
       old.delete(o.g);
       if (!el) {
@@ -1861,7 +1862,7 @@ function createRuntime() {
         el.innerHTML = '<span class="as-lab-dot" style="--dot:' + esc(ud.dotColor || "#42cdb5") + '"></span><span>' + esc(o.ud.label) + "</span>";
         labelsEl.appendChild(el);
       }
-      return { g: o.g, mesh: at.mesh, key: ud.key, side: ud.side || "", label: o.ud.label, seen: o.n, at: faceAt(at.mesh, at.i), el, w: 0, h: 0 };
+      return { g: o.g, mesh: at.mesh, key: ud.key, side: ud.side || "", label: o.ud.label, seen: o.n, at: pin, n: pin.n, el, w: 0, h: 0 };
     });
     for (const a of old.values()) a.el.remove();
     slotsDirty = true;
@@ -1934,8 +1935,10 @@ function createRuntime() {
 
   function updateLabels() {
     if (!labelsEl || !camera || !stageEl) return;
-    if (state.showLabels && activeMeshes.length && !state.umActive && (seeDirty || seeView !== viewKey())) {
-      if (seeDirty || performance.now() - seeAt > 420) placeLabels();
+    const key = viewKey(), moving = seeView !== key;
+    if (key !== viewWas) { viewWas = key; movedAt = performance.now(); }
+    if (state.showLabels && activeMeshes.length && !state.umActive && (seeDirty || moving)) {
+      if (seeDirty || (!hand && performance.now() - movedAt > REST_MS)) placeLabels();
       else seeLate = true; // the view still moves: look again when it rests
     }
     const hide = !state.showLabels || !labelAnchors.length;
@@ -1959,7 +1962,7 @@ function createRuntime() {
     const areaLeft = hasRail() ? 218 : 8;
     const areaRight = w - 8;
     const midX = (areaLeft + areaRight) * 0.5;
-    const proj = new THREE.Vector3();
+    const proj = new THREE.Vector3(), facing = new THREE.Vector3(), toEye = new THREE.Vector3();
 
     const visibleItems = [];
     for (const a of labelAnchors) {
@@ -1968,8 +1971,10 @@ function createRuntime() {
         continue;
       }
       proj.copy(a.at);
-      a.mesh.localToWorld(proj).project(camera);
-      if (proj.z < -1 || proj.z > 1) {
+      a.mesh.localToWorld(proj);
+      const away = moving && a.n && facing.copy(a.n).transformDirection(a.mesh.matrixWorld).dot(toEye.subVectors(camera.position, proj)) < 0; // turned to the far side
+      proj.project(camera);
+      if (away || proj.z < -1 || proj.z > 1) {
         a.el.style.display = "none";
         continue;
       }
@@ -3762,7 +3767,7 @@ function createRuntime() {
       powerPreference: "high-performance",
       preserveDrawingBuffer: true
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(sharp());
     renderer.setClearColor(0x0E0F12, 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -3798,8 +3803,9 @@ function createRuntime() {
     controls = new OrbitControls(camera, canvasEl);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
-    controls.addEventListener("start", cancelGlide);
-    controls.addEventListener("change", () => { needsRender = true; });
+    controls.addEventListener("start", () => { cancelGlide(); hand = true; handMs = 0; });
+    controls.addEventListener("end", () => { hand = false; movedAt = performance.now(); needsRender = true; });
+    controls.addEventListener("change", () => { needsRender = turned = true; });
 
     resizeCanvas();
     if (typeof ResizeObserver !== "undefined") {
@@ -3881,6 +3887,10 @@ function createRuntime() {
     ctx.stroke();
   }
 
+  let turned = false; // the controls turn the view while a frame is made, after a hand has let go too
+  let hand = false, handMs = 0, soft = false, lastFrameWas = 0;
+  const sharp = () => Math.min(window.devicePixelRatio || 1, 2);
+
   function tick() {
     if (!state.open) { rafId = 0; return; }
     rafId = requestAnimationFrame(tick);
@@ -3896,6 +3906,12 @@ function createRuntime() {
       if (t >= 1) glide = null;
       needsRender = true;
     }
+
+    // A slow phone draws the model softer while a finger turns it, and sharp again as soon as it rests.
+    if (hand && lastDraw === lastFrameWas) handMs = handMs ? handMs * 0.75 + (now - lastDraw) * 0.25 : now - lastDraw;
+    if (hand && handMs > 34 && !soft) { soft = true; renderer.setPixelRatio(1); needsRender = true; }
+    else if (soft && !hand && !glide && now - movedAt > REST_MS) { soft = false; renderer.setPixelRatio(sharp()); needsRender = true; }
+    lastFrameWas = now;
 
     const asked = needsRender; // by a hand, a glide or a change; what follows is only the beat and the breath
     const animate = state.playing && !reducedMotion();
@@ -4009,16 +4025,16 @@ function createRuntime() {
 
     makeRoom(now);
     controls.update();
-    if (seeLate && now - seeAt > 420) needsRender = true;
+    if (seeLate && !hand && now - movedAt > REST_MS) needsRender = true;
     // Left to itself the model moves at 30 frames a second: enough for a beat, half the work and warmth for a phone. A finger gets every frame.
-    if (needsRender && !asked && !glide && !state.umActive && now - lastDraw < 30) needsRender = false;
+    if (needsRender && !asked && !turned && !glide && !state.umActive && now - lastDraw < 30) needsRender = false;
     if (needsRender) {
       lastDraw = now;
       seeLate = false;
       renderer.render(scene, camera);
+      trueScale(); // reads the page, so before the labels write to it
       updateLabels();
-      trueScale();
-      needsRender = false;
+      needsRender = turned = false;
     }
   }
 

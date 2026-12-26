@@ -309,7 +309,9 @@ test("anatomy: the stomach empties into the duodenum, the bile duct reaches its 
   const pts = (M, l) => { assert.ok(M[l], l); const n = M[l].n, out = []; for (let i = 0; i < n.positions.length; i += 3) out.push([0, 1, 2].map((a) => n.positions[i + a] * n.matrix[a * 5] + n.matrix[12 + a])); return out; };
   const gap = (a, b) => { let d = 99; for (const p of a) for (const q of b) d = Math.min(d, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])); return d; };
   const mean = (a, k) => a.reduce((s, p) => s + p[k], 0) / a.length;
-  for (const id of ["gut", "liver", "organ"]) { const M = middles(id); assert.ok(gap(pts(M, "Pylorus"), pts(M, "Duodenum")) < 0.15, id + ": no gap after the pylorus"); }
+  for (const id of ["gut", "liver", "organ"]) { // the whole rim of the outlet, not its nearest point: that touched before too
+    const M = middles(id), y = pts(M, "Pylorus").sort((p, q) => p[0] - q[0]), far = Math.max(...y.slice(0, Math.ceil(y.length * 0.12)).map((p) => gap([p], pts(M, "Duodenum")))); assert.ok(far < 0.4, `${id}: the outlet lies ${far.toFixed(2)} cm off the duodenum`);
+  }
   const L = middles("liver"), duct = pts(L, "Bile duct"), duo = pts(L, "Duodenum"), pan = pts(L, "Pancreas"), low = duct.slice().sort((p, q) => p[1] - q[1]).slice(0, 12), near = duo.filter((p) => Math.abs(p[1] - low[0][1]) < 0.6 && p[0] < -3);
   assert.ok(mean(low, 0) > mean(near, 0) + 0.3, "it ends on the side of the pancreas");
   const at = (a) => a.filter((p) => Math.abs(p[1] - 111.5) < 0.5 && p[0] < -2 && p[0] > -4);
