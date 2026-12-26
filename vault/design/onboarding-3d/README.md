@@ -36,7 +36,7 @@ The first three tools per role and specialty are unchanged from the first versio
 
 ## Files
 - `src/data.js` roles, specialties, first tools, the 52-tool map, which tools carry the Sample label
-- `src/worlds.js` seven places; `src/tools.js`, `src/tools2.js`, `src/tools3.js`, `src/tools4.js` 52 tool objects; `src/pill.js` the opening; `src/kit.js` materials, trees, figures
+- `src/worlds.js` seven places; `src/tools.js`, `src/tools2.js`, `src/tools3.js`, `src/tools4.js` 52 tool objects; `src/derm.js` painted skin; `src/pill.js` the opening; `src/kit.js` materials, trees, figures
 - `src/stage.js` sky by the clock, light, focus blur, automatic picture-quality steps; `src/main.js` steps, touch, panels, saving
 
 Kept: localStorage key `smd-room-demo`, same shape, so old saves load. On save the page also fires `smd:onboard3d` on
@@ -47,7 +47,7 @@ emergencies are practice drills. Crosses are green or white, because the red cro
 
 ## Build and size
 `npm i esbuild` in any folder, then `NODE_DIR=<that folder> node build.mjs`. It uses the app's own `vendor/three` (r170).
-839 KB, 295 KB zipped (was 1048 and 366: unused parts of three.js, unused shaders, a trimmed font and a drawn logo; nothing visible changed). Our own code and data is 290 KB (64 KB of it CT slices and the retina photo); inside the app three.js is
+847 KB, 298 KB zipped (was 1048 and 366: unused parts of three.js, unused shaders, a trimmed font and a drawn logo; nothing visible changed). Our own code and data is 290 KB (64 KB of it CT slices and the retina photo); inside the app three.js is
 already there. `node gen.mjs` refreshes the data (needs ffmpeg), `node check.mjs` checks the map, the kits and the examples.
 
 ## Build

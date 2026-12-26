@@ -16,6 +16,24 @@ Build: `NODE_DIR=<folder with esbuild> node build.mjs`. Tests in `test/` (Playwr
 Ready screen is one cream sheet with the place filling the space above it (no card, no leather, no medal, Replay is a quiet link). Arm and skin block rebuilt in
 `src/tools4.js`. Sideways phones have their own two-column layout. File cut from 1048 to 839 KB. `REVIEW.md` is a sign-off checklist by clinical risk.
 
+## Audit 5: done
+Skin screen rebuilt (`src/derm.js` paints the mole, the cut face and the surface; `skin()` in `src/tools4.js`): a contact dermoscope stands on the skin and moves
+onto the mole at the first tap, five ABCDE signs, a 5 mm scale. `test/try1.cjs` now also fails when a panel covers the title.
+
+## CI on the draft pull request (checked 2026-12-26, head 30b3d6f7d, run 51871479166): NOT green
+Every file in the pull request is inside this folder, and none of the failing tests reads this folder.
+
+| Failure | Cause | Evidence |
+|---|---|---|
+| unit: `android-touch-action` "cache tokens bumped with -and2" | main | same failure on main `f4b46d7b0` (run 51863974803) and `024322eed` (run 51852671883), and on two other pull requests |
+| unit: `prep-sound` "flag-off regression" | main | same |
+| unit: `prep-why-chips` "cache-busting" | main | same |
+| unit: `clinic-app` "two devices converge through the REAL Drive adapter" | chance | it fails if random encrypted text contains "Bob"; 8 of 750 runs of main's own code did; it passed on this branch's previous head |
+| `endoreport-ui` "webSocketDebuggerUrl" | runner | Chrome did not start within 12 s; same error on another pull request (run 51851636100); passes in full locally on 30b3d6f7d |
+
+The first three began with main commit `024322eed`: the version marker became `prep288-premtrans1`, and those tests accept only `prep` plus digits.
+Fixing them means changing main's files or tests, outside this folder, so nothing was touched. `atlas-ui` finished green.
+
 ## Open
 1. URGENT, live app: vancomycin infusion time, `onboard-demos.js` lines 821 and 824. Top of `REVIEW.md`. Do not change it without the owner's word.
 2. A doctor signs `REVIEW.md`. Nobody has.

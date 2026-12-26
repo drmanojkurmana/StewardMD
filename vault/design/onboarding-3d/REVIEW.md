@@ -75,13 +75,17 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 - [ ] **FundX AI.** Exudates and a haemorrhage fit moderate retinopathy; close to the macula, check for oedema. **UNCHECKED**
 - [ ] **ThoreX AI.** Possible consolidation, right lower zone. **UNCHECKED**
 - [ ] **KardiQ X AI.** Irregular, no clear P waves: pattern fits atrial fibrillation. **UNCHECKED**
-- [ ] **SknX AI.** Uneven shape, ragged border, more than one colour, change: needs a closer look. **UNCHECKED**
+- [ ] **SknX AI.** All five ABCDE signs: asymmetry, border, colour, diameter over 6 mm, evolving. "Fewer signs, or under 6 mm, does not make a mole safe."
+  Search: [American Academy of Dermatology](https://www.aad.org/public/diseases/skin-cancer/abcdes-melanoma) (usually over 6 mm, can be smaller),
+  [American Family Physician 2008](https://www.aafp.org/pubs/afp/issues/2008/1115/p1205.html) (one sign alone can be malignant).
+  **UNCHECKED:** the mole is drawn by code, not a patient photo. Does its network, dark area and blue-grey patch look believable to a dermatologist?
 
 ## 4. Teaching facts
 
 - [ ] **AnatoMotion.** Brachialis does most of elbow flexion; triceps lengthens. The 3D arm is a simplified model. **UNCHECKED**
 - [ ] **KardiQ X.** Rate is 300 divided by large boxes. Sum. **UNCHECKED:** over 100 fast, under 60 slow.
-- [ ] **SknX 3D block.** Fat, dermis with vessel loops, epidermis, hair and sweat gland. Simplified model. **UNCHECKED**
+- [ ] **SknX 3D block.** Horny layer, epidermis with ridges, dermis with collagen, deep and upper vessels, hair with oil gland and small muscle, sweat gland, fat.
+  Top layers are drawn thicker than life so they can be read. **UNCHECKED**
 - [ ] **ResearchMD.** Sample size for one proportion: 6% margin needs 267. Sum.
 - [ ] **SURGx, Ophthalmós, PrepNucleus, CliniX, Drugs, Search ICD, Dictate, OPD Queue, FollowCare (live).** Wording reused from the live onboarding. **UNCHECKED** in this review.
 
