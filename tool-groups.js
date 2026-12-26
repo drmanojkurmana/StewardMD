@@ -172,7 +172,7 @@
     { id: "learn", tt: "Learn", sub: "Study, practise and prepare for exams",
       acts: ["prep", "kxlearn", "clinix", "atlas", "anatomotion", "ophthalmos", "tokos", "narke", "otos", "neuron", "psyche", "osteon", "endolab", "guidelines", "research"] },
     { id: "bedside", tt: "Bedside", sub: "For the patient in front of you",
-      acts: ["dosecalc", "icu", "neo", "codeblue", "insulin", "electrolytes", "interactions", "speckit", "surgx", "oncohome", "oncotree",
+      acts: ["dosecalc", "icu", "neo", "codeblue", "acctools", "insulin", "electrolytes", "interactions", "speckit", "surgx", "oncohome", "oncotree",
         "staging", "kardiox", "thorex", "sknx", "retinalscan", "docs", "dictate", "icdsearch"] },
     { id: "practice", tt: "Practice", sub: "Your patients, clinic and records",
       acts: ["queue", "followcare", "maitri", "ward", "kxinbox", "pglog", "cme", "govschemes", "agentconnect", "review"] }
