@@ -41,6 +41,9 @@ public final class CodeBlueModel: ObservableObject {
     public var clock: () -> Date = { Date() }
 
     private var startedAtWallClock: Date?
+    /// Wall clock when `elapsed` was last set. The screen clock ticks once a second (less
+    /// often with the wrist down), so a sensor event adds the time since, not up to 1 s late.
+    private var elapsedSetAt: Date?
     private var lastTickSaveAt: Date?
     private var deletedStack: [(event: CodeEvent, index: Int)] = []
 
@@ -90,6 +93,7 @@ public final class CodeBlueModel: ObservableObject {
     public func tick(_ dt: TimeInterval) -> Bool {
         let crossed = timer.tick(dt)
         elapsed = timer.elapsed
+        elapsedSetAt = clock()
         accountRate(to: elapsed)
         maybeSaveOnTick()
         return crossed
@@ -102,6 +106,7 @@ public final class CodeBlueModel: ObservableObject {
     public func sync(to seconds: TimeInterval) -> Bool {
         let crossed = timer.set(seconds)
         elapsed = timer.elapsed
+        elapsedSetAt = clock()
         accountRate(to: elapsed)
         maybeSaveOnTick()
         return crossed
@@ -142,6 +147,29 @@ public final class CodeBlueModel: ObservableObject {
         saveSession()
     }
 
+    /// Code time right now, for events that come from the sensor between screen ticks.
+    private var liveElapsed: TimeInterval {
+        guard isRunning, let setAt = elapsedSetAt else { return elapsed }
+        return elapsed + max(0, clock().timeIntervalSince(setAt))
+    }
+
+    /// Log a detected event at the moment it happened, keeping the log in time order (a
+    /// pause is noticed seconds after it began, so later events may already be logged).
+    private func insert(_ kind: CodeEventKind, at when: TimeInterval) {
+        let ev = CodeEvent(id: nextId(kind), elapsed: when, kind: kind,
+                           label: "", sourceDeviceId: deviceId)
+        let i = events.lastIndex(where: { $0.elapsed <= when }).map { $0 + 1 } ?? 0
+        events.insert(ev, at: i)
+        saveSession()
+    }
+
+    /// A pause begins at the last compression, never before the code or before the event
+    /// that restarted compressions.
+    private func pauseStart(noticedAfter lag: TimeInterval) -> TimeInterval {
+        let floor = events.last(where: { $0.kind == .resume || $0.kind == .cprStart })?.elapsed ?? 0
+        return max(floor, 0, liveElapsed - lag)
+    }
+
     /// Apply a detector batch: update measured stats + emit pause/resume events.
     private func apply(_ state: CompressionState, _ tick: AnalyzerTick) {
         compressionCount = state.count
@@ -150,8 +178,8 @@ public final class CodeBlueModel: ObservableObject {
         paused = state.paused
         pauseSeconds = state.pauseSeconds
         coachZone = RateCoach.zone(forRateCPM: state.instantaneousRateCPM, active: !state.paused)
-        if tick.pauseStarted { append(.pauseStart) }
-        if tick.resumed { append(.resume) }
+        if tick.pauseStarted { insert(.pauseStart, at: pauseStart(noticedAfter: tick.pauseLag)) }
+        if tick.resumed { insert(.resume, at: liveElapsed) }
     }
 
     /// Test-only hook so pause/resume mapping is verifiable without CoreMotion.
@@ -184,6 +212,7 @@ public final class CodeBlueModel: ObservableObject {
         deletedStack = []
         canUndoDelete = false
         startedAtWallClock = nil
+        elapsedSetAt = nil
         lastTickSaveAt = nil
         sessionStore.clear()
     }
@@ -208,6 +237,7 @@ public final class CodeBlueModel: ObservableObject {
         timer.cycleLength = mode.rhythmCheckInterval
         isRunning = true
         startedAtWallClock = clock()
+        elapsedSetAt = startedAtWallClock
         workout?.begin()
         detector?.start()
         append(.modeSet, "Mode — \(mode.displayName)")
@@ -394,6 +424,7 @@ public final class CodeBlueModel: ObservableObject {
         timer.cycleLength = mode.rhythmCheckInterval
         timer.set(restored.resumedElapsed)
         elapsed = timer.elapsed
+        elapsedSetAt = at
         lastRateElapsed = elapsed
         events = snap.events
         eventSeq = snap.events.count
@@ -439,6 +470,7 @@ public final class CodeBlueModel: ObservableObject {
         deletedStack = []
         canUndoDelete = false
         startedAtWallClock = nil
+        elapsedSetAt = nil
         lastTickSaveAt = nil
     }
 

@@ -25,7 +25,19 @@ public struct AnalyzerTick: Sendable, Equatable {
     public var compressionCounted = false
     public var pauseStarted = false
     public var resumed = false
+    /// Sample time this tick was produced at, on the sensor clock.
+    public var at: TimeInterval?
+    /// Time of the last counted compression before a pause, on the sensor clock. Set
+    /// only with `pauseStarted`. The pause began here, not `pauseTimeout` later when it
+    /// was noticed.
+    public var lastCompressionAt: TimeInterval?
     public init() {}
+
+    /// How long hands had already been off the chest when the pause was noticed.
+    public var pauseLag: TimeInterval {
+        guard pauseStarted, let at, let last = lastCompressionAt else { return 0 }
+        return max(0, at - last)
+    }
 }
 
 /// Counts chest compressions + estimated rate from a 1-D acceleration signal
@@ -44,6 +56,7 @@ public struct AnalyzerTick: Sendable, Equatable {
 ///  • **Repetition gate** withholds counting until several rhythmic compressions are
 ///    seen (rejects a single accidental movement).
 ///  • **Pause detection** — no compression for `pauseTimeout` → paused; auto-resume.
+///    The tick carries the time of the last compression, so the logged pause starts there.
 public struct CompressionAnalyzer: Sendable {
     public var refractory: TimeInterval
     public var pauseTimeout: TimeInterval
@@ -73,6 +86,7 @@ public struct CompressionAnalyzer: Sendable {
 
     public mutating func ingest(_ s: CompressionSample) -> AnalyzerTick {
         var tick = AnalyzerTick()
+        tick.at = s.t
 
         // Low-pass smooth, then track a slow baseline + running amplitude.
         let x = smoothed.map { $0 + smoothing * (s.value - $0) } ?? s.value
@@ -83,11 +97,13 @@ public struct CompressionAnalyzer: Sendable {
         let high = baseline + hysteresis * amp
         let low = baseline - hysteresis * amp
 
-        // Pause: no counted compression within the timeout.
-        if let lp = lastPeakT {
+        // Pause: no counted compression within the timeout. Only once a run of compressions
+        // has been seen, so one stray movement at the start is not logged as a pause.
+        if counting, let lp = lastPeakT {
             let gap = s.t - lp
             if !state.paused, gap >= pauseTimeout {
                 state.paused = true; tick.pauseStarted = true; state.instantaneousRateCPM = 0
+                tick.lastCompressionAt = lp
             }
             if state.paused { state.pauseSeconds = gap }
         }
