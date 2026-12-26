@@ -4,9 +4,11 @@ name: Watch and phone native checks
 # unsigned) and the Wear OS unit tests. It installs nothing and publishes nothing. A green run here is a compile and
 # logic check, never a device test.
 on:
+  push:
+    branches: ['check/native']
   pull_request:
     branches: [main]
-    paths: ['Packages/**', 'ios/StewardMDWatch/**', 'ios/App/App.xcodeproj/**', 'android/wear/**', 'local-plugins/capacitor-watch-bridge/**', 'local-plugins/capacitor-head-motion/**', '.github/workflows/watch-native.yml']
+    paths: ['Packages/**', 'ios/StewardMDWatch/**', 'ios/App/App.xcodeproj/**', 'android/wear/**', 'local-plugins/capacitor-watch-bridge/**', 'local-plugins/capacitor-head-motion/**', 'local-plugins/capacitor-bedside-sensors/**', 'scripts/*-check.sh', '.github/workflows/watch-native.yml']
   workflow_dispatch:
 
 concurrency:
@@ -30,6 +32,9 @@ jobs:
       - name: iPhone Code Blue screens compile
         if: always()
         run: bash scripts/codeblue-ios-check.sh
+      - name: Accessory plugins compile, depth area adds up
+        if: always()
+        run: bash scripts/plugins-check.sh
 
   wear:
     runs-on: ubuntu-latest
