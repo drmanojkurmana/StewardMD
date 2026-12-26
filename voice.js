@@ -256,9 +256,30 @@
   // chunk must be one of these; a phrase inside real speech is never touched.
   var QUIET = /^(you|\([^()]*\)|प्राप्त|प्रादेशिक समाचार.*|प्राप्त अनुभाग ने इसे.*|इसके साथ हमारे पास प्रधानमंत्री ने इसे बदलने जा रहे हैं|इसके बाद उन्हें अपने प्रत्यक्ष और अपने विशेष अनुभागों को देखते हैं)[.।!?]*$/i;
   function isQuietText(t) { t = String(t || "").trim(); return QUIET.test(t) || /^[.,!?।…\s-]+$/.test(t); }   // or only punctuation
+  // REPEAT GUARD. Whisper can get stuck and write one phrase over and over ("a lot of them, a lot of them, ...").
+  // A phrase of 2 to 8 words said 4+ times in a row, or one word 6+ times, is kept once. Anything with a digit is
+  // left alone: "1 1 1 1" can be a dose.
+  function cutRepeats(t) {
+    var w = String(t || "").split(/\s+/).filter(Boolean), out = [], cut = false, i = 0;
+    var k = w.map(function (x) { return x.toLowerCase().replace(/[.,;:!?\u0964]+$/, ""); });
+    function run(at, n) {
+      var r = 1, j;
+      for (;; r++) { for (j = 0; j < n; j++) if (at + r * n + j >= k.length || k[at + r * n + j] !== k[at + j]) return r; }
+    }
+    while (i < w.length) {
+      var n, r = 0;
+      for (n = 1; n <= 8; n++) { r = run(i, n); if (r >= (n === 1 ? 6 : 4) && !/[0-9\u0966-\u096f\u0be6-\u0bef\u0c66-\u0c6f\u0ce6-\u0cef]/.test(k.slice(i, i + n).join(""))) break; }
+      if (n > 8) { out.push(w[i++]); continue; }
+      out = out.concat(w.slice(i, i + n)); cut = true; i += r * n;
+      for (var m = 0; i + m < k.length && m < n - 1 && k[i + m] === k[i - n + m]; m++) {}
+      if (i + m === k.length) i += m;   // the loop stopped in the middle of the phrase
+    }
+    return cut ? out.join(" ") : t;
+  }
   // Wrap a transcript callback so a garbled chunk is swallowed (never forwarded downstream).
   function dropGarbled(fn) {
     if (typeof fn !== "function") return fn;
+    var out = fn; fn = function (t) { var z = [].slice.call(arguments); if (typeof t === "string") z[0] = cutRepeats(t); return out.apply(this, z); };
     return function (t) { if (isQuietText(t)) { var q = [].slice.call(arguments); q[0] = ""; return fn.apply(this, q); } if (isGarbled(t)) { try { console.warn("[SV] dropped garbled chunk", garbledRatio(t)); } catch (e) {} return; } return fn.apply(this, arguments); };
   }
 
@@ -1272,7 +1293,7 @@
     probeModel: function () { return PROBE_MODEL; },                                 // multilingual weights: the only ones safe to decode with "auto"
     tierModels: function (t) { return tierModels(t || voiceTier()); },               // model keys a tier needs, minus anything not published yet
     initialPrompt: function (lang) { return buildInitialPrompt(lang); },             // decoder priming per language (exposed for tests)
-    isGarbled: isGarbled, isQuietText: isQuietText,                                                            // corrupt-decoder guard (exposed for tests)
+    isGarbled: isGarbled, isQuietText: isQuietText, cutRepeats: cutRepeats,   // corrupt-decoder guard (exposed for tests)
     tierForDevice: tierForDevice,                                                    // pure: which tier a device runs (exposed for tests)
     refreshDeviceTier: refreshDeviceTier,                                            // re-read device memory; resolves { tier, platform, totalMemory }
     voiceTier: voiceTier,                                                            // the tier in use now (automatic unless chosen in Settings)
