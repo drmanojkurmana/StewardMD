@@ -477,6 +477,8 @@
 
   /* Murmur check module (pocketsteth-murmur.js, lazy-loaded on first tap) */ // pocketsteth
 
+  // Hidden until checked on adult phone recordings: it learned from children's digital-stethoscope recordings. // pocketsteth
+  var MURMUR_ON = false; // pocketsteth
   function getMurmur() { try { return G.SMD_POCKETSTETH_MURMUR || null; } catch (e) { return null; } } // pocketsteth
   var murmurLoading = null; // pocketsteth
   function loadMurmur() { // pocketsteth
@@ -2199,7 +2201,7 @@
     h += "</div>";
     if (S.reviewFilter === "clean") h += '<p class="ps-limit-warn" role="status" style="margin:0 0 12px">' + esc(CLEAN_WARN) + "</p>";
 
-    h += murmurCardHtml(r); // pocketsteth
+    if (MURMUR_ON) h += murmurCardHtml(r); // pocketsteth
     h += '<div class="ps-sec" style="margin:0 0 10px">' +
       '<button type="button" class="ps-btn ps-btn--primary" data-act="ps-again">' + ic("replay") + "<span>Record again</span></button></div>" +
       '<div class="ps-btn-row">' +
