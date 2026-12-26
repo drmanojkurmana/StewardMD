@@ -1,4 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict"; import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 const rq = createRequire(import.meta.url), T = rq("../icu-timeline.js"), EXT = rq("../calculators-ext.js"), s2 = EXT.find((c) => c.id === "sofa2"), run = (id, v) => { assert.equal(id, "sofa2"); return s2.compute(v); };
 const H = 3600000, t0 = 1.76e12, h = (n) => t0 + n * H;
 const pt = () => ({ vitals: [], labs: { recent: {}, trends: [] }, abg: {}, ventilator: {}, infusions: [], history: { since: null, abg: [], vent: [], inf: [] } });
@@ -18,3 +19,8 @@ test("a vasopressor in mL/h only is shown but not scored; FiO2 is never assumed"
 test("adrenaline and noradrenaline are told apart and added", () => { const p = pt(); p.vitals = [{ ts: h(1), map: 70 }]; p.infusions = [{ drug: "Noradrenaline", dose: 0.15, unit: "mcg/kg/min" }, { drug: "Adrenaline", dose: 0.1, unit: "mcg/kg/min" }]; T.track(p, h(1)); assert.equal(T.at(p, h(1), run).heart.score, 3); });
 test("old records without a history open, and an empty patient starts none", () => { const p = { vitals: [{ ts: h(1), hr: 80 }], labs: { trends: [] } }; assert.equal(T.track(p, h(2)), true); assert.equal(p.history.since, h(2)); assert.equal(T.track({ history: null }, h(1)), false); assert.ok(T.at({}, h(1), run).brain.score === null); });
 test("the history is capped, a running drug is never lost", () => { const p = pt(); p.infusions = [{ drug: "Vasopressin", dose: 0.03, unit: "units/min" }, { drug: "Noradrenaline", dose: 0.1, unit: "mcg/kg/min" }]; T.track(p, h(0)); for (let i = 1; i < 900; i++) { p.infusions[1].dose = 0.1 + (i % 9) / 100; T.track(p, h(0) + i * 60000); } assert.ok(p.history.inf.length <= T.CAP + 1); assert.ok(T.drugsAt(p, h(20)).some((r) => r.drug === "Vasopressin")); assert.equal(T.known(p, "inf", h(1)), false); });
+test("starting a history never counts as a change to a shared patient", () => {
+  const src = readFileSync(new URL("../icu.js", import.meta.url), "utf8"), cut = (n) => { const a = src.indexOf("function " + n + "("); let d = 0, i = src.indexOf("{", a); for (; i < src.length; i++) { if (src[i] === "{") d++; else if (src[i] === "}" && !--d) break; } return src.slice(a, i + 1); };
+  const hash = new Function(["grpMirrorPayload", "stableStringify", "grpStateHash"].map(cut).join("\n") + "; return grpStateHash;")();
+  const p = pt(); p.vitals = [{ ts: h(1), hr: 80 }]; const was = hash(p); T.track(p, h(2)); assert.equal(p.history.since, h(2)); assert.equal(hash(p), was); p.abg = { ph: 7.3 }; assert.notEqual(hash(p), was);
+});
