@@ -213,7 +213,7 @@
     // nothing. See the pause() handler below.
     var running = true, paused = false, pausing = false, sentChars = 0, tmr = null, lastTranscript = "";
     var THROTTLE = opts.throttleMs || 1200;
-    var chunkMs = opts.chunkMs || 15000;
+    var chunkMs = opts.chunkMs || 15000, PAUSE_POLL_MS = opts.pausePollMs || 1000, refinedAt = Date.now();
     var refineEveryChunks = opts.refineEveryChunks;
     var onRefine = opts.onRefine;
     // rolling-capture state (Task 5) — see armChunk() below
@@ -291,7 +291,9 @@
       chunkStarted = false; sawDownload = false;   // reset per-window recording gate
       // In Auto, once we've seen a chunk's language, route the next chunk to that language's model.
       var reqLang = opts.language || "auto";
-      var effLang = (reqLang === "auto" && detectedLang) ? detectedLang : reqLang;
+      // One model that hears every language (voice.js): Auto stays on it, whatever the last window was spoken in.
+      var one = !!(root.SMD_VOICE.oneModelReady && root.SMD_VOICE.oneModelReady());
+      var effLang = (reqLang === "auto" && detectedLang && !one) ? detectedLang : reqLang;
       // MODEL = best weights for the (detected) language — Telugu routes to the Telugu specialist.
       // DECODE language = "auto" in Auto mode so ONE person speaking a mixed Telugu+English+Hindi
       // utterance is transcribed in whichever language actually dominates that window (Whisper
@@ -307,7 +309,7 @@
       // Decoding "auto" is safe there and only there; the specialist stays pinned to "te" as measured.
       // Skipped when the caller pinned a model, off Clinical (the fast fallback has no model routing),
       // and after it has run once per session.
-      probing = !!(probeEnabled && !probeDone && !opts.model && engine === "clinical" &&
+      probing = !!(probeEnabled && !probeDone && !one && !opts.model && engine === "clinical" &&
                    reqLang === "auto" && detectedLang === null && root.SMD_VOICE.probeModel);
       if (probing) { routedModel = root.SMD_VOICE.probeModel(); decodeLang = "auto"; }
       // Tell the caller which on-device model this chunk will use (for the "which model" chip).
@@ -354,7 +356,15 @@
       chunkStarted = true;
       if (fbTimer) { clearTimeout(fbTimer); fbTimer = null; }
       if (chunkTimer) clearTimeout(chunkTimer);
+      // One-model sessions: ask once a second; the phone hands over a piece when it finds a good pause (flushAtPause).
+      if (!probing && curSession && typeof curSession.flushAtPause === "function") { chunkTimer = setTimeout(pollPause, PAUSE_POLL_MS); return; }
       chunkTimer = setTimeout(closeChunk, probing ? probeMs : chunkMs);
+    }
+    function pollPause() {
+      chunkTimer = null;
+      if (!running || paused || pausing || stopping || !curSession || !curSession.flushAtPause) return;
+      try { curSession.flushAtPause(); } catch (e) {}
+      chunkTimer = setTimeout(pollPause, PAUSE_POLL_MS);
     }
     function closeChunk() {
       chunkTimer = null; if (fbTimer) { clearTimeout(fbTimer); fbTimer = null; }
@@ -466,7 +476,11 @@
       if (chunkTimer) { clearTimeout(chunkTimer); chunkTimer = null; }
       foldChunk(chunkText);
       tick(fullTranscript, false);
-      if (onRefine && needsRefine({ chunkN: chunkN, refineEveryChunks: refineEveryChunks, final: false })) {
+      // Pieces cut at a pause are shorter than a window: redraft the note as often in time as before, not once per so many pieces.
+      var byTime = curSession && typeof curSession.flushAtPause === "function", t = Date.now();
+      var due = byTime ? refineEveryChunks > 0 && t - refinedAt >= refineEveryChunks * chunkMs : needsRefine({ chunkN: chunkN, refineEveryChunks: refineEveryChunks, final: false });
+      if (onRefine && due) {
+        refinedAt = t;
         try { onRefine(fullTranscript); } catch (e) {}
       }
       chunkStarted = false; startChunkTimer();           // next window on the SAME open mic
@@ -480,6 +494,7 @@
     function teardown() {
       if (!running) return false;
       stopping = true;
+      if ((opts.language || "auto") !== "en") setTimeout(function () { try { if (root && root.SMD_VOICE && root.SMD_VOICE.prepareOneModel) root.SMD_VOICE.prepareOneModel(); } catch (e) {} }, 15000);
       if (tmr) { clearTimeout(tmr); tmr = null; }
       if (chunkTimer) { clearTimeout(chunkTimer); chunkTimer = null; }
       if (fbTimer) { clearTimeout(fbTimer); fbTimer = null; }
