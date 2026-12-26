@@ -1,0 +1,1609 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "kinds": {
+  "xray": "X-ray again",
+  "ct": "CT to check union",
+  "cast": "Cast off or change",
+  "splint": "Splint off",
+  "sling": "Sling off",
+  "brace": "Change to a brace",
+  "wires": "Wires out",
+  "stitch": "Stitches or clips out",
+  "vte": "Clot prevention stops",
+  "weight": "Start weight",
+  "review": "Clinic review"
+ },
+ "plans": {
+  "clavicle-c": [
+   [
+    "sling",
+    21,
+    "2 to 3 weeks"
+   ]
+  ],
+  "shoulder-dis": [
+   [
+    "review",
+    14,
+    "Cuff check if over 40"
+   ]
+  ],
+  "prox-humerus": [
+   [
+    "xray",
+    10,
+    "1 to 2 weeks"
+   ]
+  ],
+  "humeral-shaft": [
+   [
+    "brace",
+    8,
+    "7 to 10 days"
+   ],
+   [
+    "xray",
+    14,
+    ""
+   ]
+  ],
+  "humeral-shaft-c": [
+   [
+    "xray",
+    7,
+    ""
+   ]
+  ],
+  "radial-head": [
+   [
+    "splint",
+    6,
+    "5 to 7 days"
+   ]
+  ],
+  "elbow-dis": [
+   [
+    "splint",
+    10,
+    "7 to 14 days"
+   ]
+  ],
+  "supracondylar": [
+   [
+    "wires",
+    24,
+    "3 to 4 weeks"
+   ]
+  ],
+  "lateral-condyle": [
+   [
+    "xray",
+    7,
+    ""
+   ]
+  ],
+  "medial-epicondyle": [
+   [
+    "splint",
+    21,
+    "Up to 3 weeks"
+   ]
+  ],
+  "radial-neck": [
+   [
+    "cast",
+    21,
+    ""
+   ]
+  ],
+  "forearm": [
+   [
+    "cast",
+    42,
+    "4 to 8 weeks, ulna alone"
+   ]
+  ],
+  "forearm-c": [
+   [
+    "xray",
+    7,
+    ""
+   ],
+   [
+    "cast",
+    42,
+    ""
+   ]
+  ],
+  "distal-radius": [
+   [
+    "xray",
+    7,
+    ""
+   ],
+   [
+    "xray",
+    14,
+    ""
+   ],
+   [
+    "cast",
+    28,
+    "Consider at 4 weeks"
+   ]
+  ],
+  "distal-radius-c": [
+   [
+    "xray",
+    7,
+    ""
+   ],
+   [
+    "cast",
+    42,
+    "Complete breaks"
+   ]
+  ],
+  "distal-radius-physis": [
+   [
+    "xray",
+    5,
+    ""
+   ]
+  ],
+  "scaphoid": [
+   [
+    "ct",
+    42,
+    "6 to 8 weeks"
+   ]
+  ],
+  "metacarpal": [
+   [
+    "splint",
+    18,
+    "2 to 3 weeks"
+   ]
+  ],
+  "bennett": [
+   [
+    "wires",
+    28,
+    "About 4 weeks"
+   ]
+  ],
+  "phalanx": [
+   [
+    "splint",
+    42,
+    "Mallet: 4 to 6 weeks"
+   ]
+  ],
+  "neck-femur": [
+   [
+    "vte",
+    30,
+    "One month"
+   ],
+   [
+    "stitch",
+    14,
+    ""
+   ]
+  ],
+  "intertroch": [
+   [
+    "vte",
+    30,
+    "One month"
+   ],
+   [
+    "stitch",
+    14,
+    ""
+   ]
+  ],
+  "femur": [
+   [
+    "stitch",
+    14,
+    ""
+   ],
+   [
+    "xray",
+    42,
+    ""
+   ]
+  ],
+  "patella-dis": [
+   [
+    "review",
+    14,
+    "Then physiotherapy"
+   ]
+  ],
+  "plateau": [
+   [
+    "xray",
+    14,
+    ""
+   ],
+   [
+    "weight",
+    56,
+    "8 to 12 weeks"
+   ]
+  ],
+  "tibia": [
+   [
+    "xray",
+    7,
+    ""
+   ],
+   [
+    "xray",
+    14,
+    ""
+   ]
+  ],
+  "tibia-c": [
+   [
+    "xray",
+    7,
+    ""
+   ],
+   [
+    "cast",
+    35,
+    "4 to 6 weeks"
+   ]
+  ],
+  "ankle": [
+   [
+    "xray",
+    7,
+    ""
+   ],
+   [
+    "cast",
+    42,
+    ""
+   ]
+  ],
+  "ankle-c": [
+   [
+    "xray",
+    7,
+    ""
+   ]
+  ],
+  "calcaneus": [
+   [
+    "weight",
+    42,
+    ""
+   ]
+  ],
+  "lisfranc": [
+   [
+    "weight",
+    42,
+    ""
+   ]
+  ],
+  "fifth-mt": [
+   [
+    "review",
+    10,
+    "Jones: 7 to 14 days"
+   ],
+   [
+    "splint",
+    18,
+    "Tip: 2 to 3 weeks"
+   ]
+  ]
+ },
+ "other": [
+  [
+   "thr",
+   "Hip replacement",
+   [
+    [
+     "stitch",
+     14,
+     ""
+    ],
+    [
+     "vte",
+     38,
+     "10 days of injections, then 28 of aspirin"
+    ],
+    [
+     "review",
+     42,
+     ""
+    ]
+   ]
+  ],
+  [
+   "tkr",
+   "Knee replacement",
+   [
+    [
+     "stitch",
+     14,
+     ""
+    ],
+    [
+     "vte",
+     14,
+     "Aspirin or injections, 14 days"
+    ],
+    [
+     "review",
+     42,
+     ""
+    ]
+   ]
+  ],
+  [
+   "club",
+   "Clubfoot casts",
+   [
+    [
+     "cast",
+     6,
+     "New cast every 5 to 7 days"
+    ]
+   ]
+  ],
+  [
+   "scol",
+   "Scoliosis",
+   [
+    [
+     "xray",
+     182,
+     "Every 6 months while growing"
+    ]
+   ]
+  ],
+  [
+   "other",
+   "Something else",
+   [
+    [
+     "review",
+     14,
+     ""
+    ]
+   ]
+  ]
+ ],
+ "vte": [
+  [
+   "thr",
+   "Hip replacement, planned",
+   [
+    {
+     "t": "LMWH for 10 days, then aspirin 75 or 150 mg for 28 days.",
+     "refs": [
+      "ng89"
+     ]
+    },
+    {
+     "t": "Or LMWH for 28 days with stockings.",
+     "refs": [
+      "ng89"
+     ]
+    },
+    {
+     "t": "Or rivaroxaban.",
+     "refs": [
+      "ng89"
+     ]
+    }
+   ]
+  ],
+  [
+   "tkr",
+   "Knee replacement, planned",
+   [
+    {
+     "t": "Aspirin 75 or 150 mg for 14 days.",
+     "refs": [
+      "ng89"
+     ]
+    },
+    {
+     "t": "Or LMWH for 14 days with stockings.",
+     "refs": [
+      "ng89"
+     ]
+    },
+    {
+     "t": "Or rivaroxaban.",
+     "refs": [
+      "ng89"
+     ]
+    }
+   ]
+  ],
+  [
+   "hip",
+   "Broken hip, pelvis or upper femur",
+   [
+    {
+     "t": "LMWH from 6 to 12 hours after surgery, or fondaparinux from 6 hours after if bleeding is low.",
+     "refs": [
+      "ng89"
+     ]
+    },
+    {
+     "t": "For one month.",
+     "refs": [
+      "ng89"
+     ]
+    },
+    {
+     "t": "Surgery delayed past the next day: start before, last LMWH 12 hours before theatre, fondaparinux 24.",
+     "refs": [
+      "ng89"
+     ]
+    }
+   ]
+  ],
+  [
+   "cast",
+   "Leg in a cast or brace",
+   [
+    {
+     "t": "Weigh the risk: over 60, obese, cancer, past clot, pill or HRT, pregnancy, cannot stand."
+    },
+    {
+     "t": "Risk outweighs bleeding: LMWH or fondaparinux.",
+     "refs": [
+      "ng89"
+     ]
+    },
+    {
+     "t": "Think about stopping past 42 days.",
+     "refs": [
+      "ng89"
+     ]
+    }
+   ]
+  ],
+  [
+   "arm",
+   "Arm surgery",
+   [
+    {
+     "t": "Not usually needed."
+    },
+    {
+     "t": "Consider it if the anaesthetic is long or walking afterwards will be hard."
+    }
+   ]
+  ]
+ ],
+ "fluid": {
+  "refs": [
+   "fluid"
+  ],
+  "bands": {
+   "normal": [
+    "ok",
+    "Normal",
+    "Under 200 cells, under 25 percent neutrophils."
+   ],
+   "non": [
+    "ok",
+    "Not inflamed",
+    "200 to 2,000 cells, under 25 percent neutrophils. Think of osteoarthritis or an old injury."
+   ],
+   "infl": [
+    "care",
+    "Inflamed",
+    "2,000 to 75,000 cells, over 50 percent neutrophils. Gout, pseudogout, rheumatoid. Infection is still possible."
+   ],
+   "sept": [
+    "stop",
+    "Treat as septic",
+    "Often over 100,000 cells and over 75 percent neutrophils. Lower counts can be septic too: go by the patient and the Gram stain."
+   ]
+  },
+  "notes": [
+   "Crystals do not rule out infection.",
+   "A clean Gram stain does not rule out infection.",
+   "Low counts happen in people with weak immunity, and after antibiotics.",
+   "These bands are for a natural joint, never for a replaced one."
+  ]
+ },
+ "pji": {
+  "cells": {
+   "un": [
+    "ok",
+    "Infection unlikely",
+    "1,500 or fewer cells, and 65 percent or fewer neutrophils."
+   ],
+   "li": [
+    "care",
+    "Infection likely",
+    "Over 1,500 cells or over 65 percent neutrophils."
+   ],
+   "co": [
+    "stop",
+    "Infection confirmed",
+    "Over 3,000 cells or over 80 percent neutrophils."
+   ]
+  },
+  "signs": [
+   "Sinus reaching the joint, or the implant showing: confirmed on its own.",
+   "Two or more samples growing the same germ: confirmed.",
+   "CRP over 10 mg/L with no other cause: adds suspicion."
+  ],
+  "notes": [
+   "Set for hips and knees. Other joints may differ.",
+   "Numbers mislead in the first weeks after surgery, with gout, active rheumatoid arthritis, or a fracture around the implant.",
+   "A normal CRP does not rule out infection."
+  ],
+  "refs": [
+   "pji"
+  ],
+  "plan": [
+   {
+    "t": "Septic: operate within 6 hours.",
+    "refs": [
+     "pjibo"
+    ]
+   },
+   {
+    "t": "Well: no antibiotics before samples. Consultant within 48 hours.",
+    "refs": [
+     "pjibo"
+    ]
+   },
+   {
+    "t": "Five samples for culture, each with a clean instrument.",
+    "refs": [
+     "pjibo"
+    ]
+   }
+  ]
+ },
+ "inject": {
+  "rows": [
+   [
+    "Large joint",
+    "Knee, hip, ankle, shoulder",
+    "20 to 80 mg"
+   ],
+   [
+    "Medium joint",
+    "Elbow, wrist",
+    "10 to 40 mg"
+   ],
+   [
+    "Small joint",
+    "Fingers, toes, collarbone ends",
+    "4 to 10 mg"
+   ],
+   [
+    "Tendon sheath, bursa, ganglion",
+    "Trigger finger, de Quervain, tennis elbow",
+    "4 to 30 mg"
+   ]
+  ],
+  "drug": "Methylprednisolone acetate, from its label",
+  "refs": [
+   "depo"
+  ],
+  "stop": [
+   "Skin or joint might be infected.",
+   "Artificial joint, without its surgeon.",
+   "Broken bone next to it.",
+   "Into the Achilles or patellar tendon itself."
+  ],
+  "tell": [
+   "Sugar goes up for some days in diabetes.",
+   "Pain may flare for a day or two.",
+   "Skin can turn pale or thin over shallow spots.",
+   "Come back at once with fever, or a hot joint that gets worse."
+  ],
+  "links": [
+   [
+    "calc",
+    "lidocaine",
+    "Lidocaine dose limit"
+   ],
+   [
+    "proto",
+    "local-anaesthetic-systemic-toxicity",
+    "Local anaesthetic toxicity"
+   ]
+  ]
+ },
+ "scol": {
+  "bands": {
+   "no": [
+    "ok",
+    "Not scoliosis by angle",
+    "Under 10°. Recheck if still growing."
+   ],
+   "obs": [
+    "ok",
+    "Watch",
+    "Every 6 months while Risser is 0 to 3, every 12 months at Risser 4."
+   ],
+   "brace": [
+    "care",
+    "Brace clinic",
+    "20 to 39° and still growing. From 30° refer now; from 20° if Risser is 0 or 1, or it is getting worse."
+   ],
+   "surg": [
+    "stop",
+    "Surgeon to see",
+    "40° or more."
+   ]
+  },
+  "notes": [
+   "Reading error is about 5°: a change of 5° or less may be nothing.",
+   "Back looks: one shoulder up, ribs up on bending forwards, waist uneven.",
+   "Red flags: pain at night, a left chest curve, weak legs, abnormal tummy reflexes. MRI."
+  ],
+  "refs": [
+   "sosort",
+   "scolio20"
+  ],
+  "links": [
+   [
+    "tool",
+    "ruler",
+    "Measure a Cobb angle"
+   ],
+   [
+    "tool",
+    "scoliometer",
+    "Scoliometer"
+   ],
+   [
+    "kb",
+    "adolescent_idiopathic_scoliosis",
+    "Scoliosis page"
+   ]
+  ]
+ },
+ "graf": {
+  "types": {
+   "I": [
+    "ok",
+    "Type I: mature hip",
+    "Nothing more needed."
+   ],
+   "IIa": [
+    "care",
+    "Type IIa: immature, under 3 months",
+    "Scan again. Most grow out of it."
+   ],
+   "IIb": [
+    "care",
+    "Type IIb: late, over 3 months",
+    "Refer. Usually a harness."
+   ],
+   "IIc": [
+    "care",
+    "Type IIc: critical",
+    "Refer now."
+   ],
+   "D": [
+    "stop",
+    "Type D: about to come out",
+    "Refer now."
+   ],
+   "III": [
+    "stop",
+    "Type III or IV: out of the socket",
+    "Refer now. The scan picture tells them apart, not the angle."
+   ]
+  },
+  "refs": [
+   "graf"
+  ],
+  "who": [
+   "Breech in the last weeks.",
+   "Parent, brother or sister with it.",
+   "Clunk or click, uneven creases, one thigh short.",
+   "Limited opening of the hip after 3 months."
+  ],
+  "links": [
+   [
+    "kb",
+    "developmental_dysplasia_of_hip",
+    "Hip dysplasia page"
+   ]
+  ]
+ },
+ "pir": {
+  "items": [
+   [
+    "mc",
+    "Midfoot",
+    "Curve of the outer border",
+    [
+     "Straight",
+     "A little curved",
+     "Very curved"
+    ]
+   ],
+   [
+    "mr",
+    "Midfoot",
+    "Inner crease",
+    [
+     "Many fine lines",
+     "One or two deep",
+     "One deep, changes the arch"
+    ]
+   ],
+   [
+    "mt",
+    "Midfoot",
+    "Talar head, with the foot turned out",
+    [
+     "Covered",
+     "Half covered",
+     "Not covered"
+    ]
+   ],
+   [
+    "hr",
+    "Hindfoot",
+    "Crease behind the heel",
+    [
+     "Many fine lines",
+     "One or two deep",
+     "One deep, changes the arch"
+    ]
+   ],
+   [
+    "he",
+    "Hindfoot",
+    "Feel the heel",
+    [
+     "Bone easy to feel",
+     "Bone felt deep",
+     "Empty, no bone felt"
+    ]
+   ],
+   [
+    "hd",
+    "Hindfoot",
+    "Foot up, knee straight",
+    [
+     "Goes up well past level",
+     "Just reaches level",
+     "Does not reach level"
+    ]
+   ]
+  ],
+  "plan": [
+   {
+    "t": "New long-leg cast every 5 to 7 days, 5 to 9 casts in all.",
+    "refs": [
+     "ponseti"
+    ]
+   },
+   {
+    "t": "Turn the foot out under the talus. Never push on the heel bone. Reach about 60°.",
+    "refs": [
+     "ponseti"
+    ]
+   },
+   {
+    "t": "Foot will not come up 10°: cut the heel cord, then cast for 3 weeks.",
+    "refs": [
+     "ponseti"
+    ]
+   },
+   {
+    "t": "Brace 24 hours a day for 3 months, then nights and naps to about 4 years. 70° on the club side.",
+    "refs": [
+     "ponseti"
+    ]
+   }
+  ],
+  "notes": [
+   "A foot that comes back is nearly always a brace that came off.",
+   "Check the hips and the spine too."
+  ],
+  "links": [
+   [
+    "kb",
+    "clubfoot",
+    "Clubfoot page"
+   ]
+  ]
+ },
+ "exam": [
+  {
+   "id": "shoulder",
+   "t": "Shoulder",
+   "tests": [
+    [
+     "Empty can (Jobe)",
+     "Arm out in front and to the side, thumb down. Push down.",
+     "Weak or sore: supraspinatus"
+    ],
+    [
+     "External rotation lag",
+     "Turn the arm fully out, let go.",
+     "Drifts back: big cuff tear"
+    ],
+    [
+     "Belly press",
+     "Press the belly, elbow forward.",
+     "Elbow drops back: subscapularis"
+    ],
+    [
+     "Hawkins",
+     "Arm forward 90°, turn it in.",
+     "Pain: impingement"
+    ],
+    [
+     "Apprehension",
+     "Lying, arm out and turned back.",
+     "Fear, not only pain: front instability"
+    ],
+    [
+     "Cross-body",
+     "Pull the arm across the chest.",
+     "Pain on top: AC joint"
+    ]
+   ]
+  },
+  {
+   "id": "elbow",
+   "t": "Elbow",
+   "tests": [
+    [
+     "Cozen",
+     "Fist, wrist up against your hand.",
+     "Outer pain: tennis elbow"
+    ],
+    [
+     "Hook test",
+     "Hook the biceps tendon from the outer side, elbow bent, palm up.",
+     "Nothing to hook: biceps torn off"
+    ],
+    [
+     "Valgus stress",
+     "Bend 20 to 30°, push the forearm out.",
+     "Gaps or sore: inner ligament"
+    ],
+    [
+     "Tinel at the elbow",
+     "Tap behind the inner side.",
+     "Tingling in the little finger: ulnar nerve"
+    ]
+   ]
+  },
+  {
+   "id": "wrist",
+   "t": "Wrist and hand",
+   "tests": [
+    [
+     "Phalen",
+     "Wrists fully bent for 60 seconds.",
+     "Tingling: carpal tunnel"
+    ],
+    [
+     "Durkan",
+     "Press on the carpal tunnel for 30 seconds.",
+     "Tingling: carpal tunnel"
+    ],
+    [
+     "Finkelstein",
+     "Thumb in the fist, tilt to the little finger side.",
+     "Pain at the radial styloid: de Quervain"
+    ],
+    [
+     "Watson",
+     "Thumb on the scaphoid, tilt the wrist to the thumb side.",
+     "Clunk: scapholunate tear"
+    ],
+    [
+     "Fingertip tests",
+     "Hold the middle joint, bend the tip. Then hold the other fingers straight, bend the middle joint.",
+     "Cannot: deep, then superficial tendon"
+    ],
+    [
+     "Froment",
+     "Pull paper from between thumb and finger.",
+     "Thumb tip bends: ulnar nerve"
+    ]
+   ]
+  },
+  {
+   "id": "hip",
+   "t": "Hip",
+   "tests": [
+    [
+     "Thomas",
+     "Pull the other knee to the chest.",
+     "Thigh lifts: hip cannot straighten"
+    ],
+    [
+     "Trendelenburg",
+     "Stand on one leg for 30 seconds.",
+     "Other side drops: weak abductors or bad hip"
+    ],
+    [
+     "FADIR",
+     "Bend, bring in, turn in.",
+     "Groin pain: labrum or impingement"
+    ],
+    [
+     "FABER",
+     "Ankle on the other knee, press down.",
+     "Groin: hip. Back: sacroiliac joint"
+    ],
+    [
+     "Log roll",
+     "Roll the straight leg.",
+     "Pain: joint itself, fracture or pus"
+    ],
+    [
+     "Leg length",
+     "Hip bone (ASIS) to inner ankle.",
+     "Compare sides"
+    ]
+   ]
+  },
+  {
+   "id": "knee",
+   "t": "Knee",
+   "tests": [
+    [
+     "Lachman",
+     "Bend 20 to 30°, pull the tibia forward.",
+     "Soft end: ACL"
+    ],
+    [
+     "Pivot shift",
+     "Turn in, push out, bend from straight.",
+     "Clunk: ACL"
+    ],
+    [
+     "Posterior drawer",
+     "Bend 90°, push back. Look for sag first.",
+     "Drops back: PCL"
+    ],
+    [
+     "Valgus and varus",
+     "At 0° and at 30°.",
+     "Loose at 0°: cruciate too"
+    ],
+    [
+     "McMurray",
+     "Bend fully, turn, straighten.",
+     "Click with pain: meniscus"
+    ],
+    [
+     "Thessaly",
+     "Stand on one leg, bend 20°, twist.",
+     "Pain on the joint line: meniscus"
+    ],
+    [
+     "Straight leg raise",
+     "Lift the straight leg off the bed.",
+     "Cannot: quadriceps, patella or its tendon"
+    ]
+   ]
+  },
+  {
+   "id": "ankle",
+   "t": "Ankle and foot",
+   "tests": [
+    [
+     "Anterior drawer",
+     "Hold the shin, pull the heel forward.",
+     "Loose: front outer ligament"
+    ],
+    [
+     "Talar tilt",
+     "Tilt the heel inwards.",
+     "Loose: outer ligament"
+    ],
+    [
+     "Squeeze",
+     "Squeeze the calf in the middle.",
+     "Pain at the ankle: high sprain"
+    ],
+    [
+     "Thompson",
+     "Face down, squeeze the calf.",
+     "Foot stays still: Achilles torn"
+    ],
+    [
+     "Single heel raise",
+     "Up on one leg.",
+     "Heel stays out or cannot: tibialis posterior"
+    ],
+    [
+     "Coleman block",
+     "Outer foot on a block.",
+     "Heel corrects: the front foot drives the high arch"
+    ]
+   ]
+  },
+  {
+   "id": "back",
+   "t": "Back and neck",
+   "tests": [
+    [
+     "Straight leg raise",
+     "Lift the straight leg, 30 to 70°.",
+     "Pain below the knee: L5 or S1 root"
+    ],
+    [
+     "Crossed raise",
+     "Lift the good leg.",
+     "Pain in the bad leg: disc, very telling"
+    ],
+    [
+     "Femoral stretch",
+     "Face down, bend the knee, lift the thigh.",
+     "Front thigh pain: L2 to L4"
+    ],
+    [
+     "Spurling",
+     "Tilt to the sore side, press down.",
+     "Pain down the arm: neck root"
+    ],
+    [
+     "Hoffmann",
+     "Flick the middle finger tip.",
+     "Thumb bends: cord"
+    ],
+    [
+     "Schober",
+     "10 cm above and 5 cm below the dimples, bend.",
+     "Less than 5 cm more: stiff spine"
+    ]
+   ]
+  },
+  {
+   "id": "child",
+   "t": "Child",
+   "tests": [
+    [
+     "Barlow",
+     "Bend, bring in, push back.",
+     "Slips out: unstable hip"
+    ],
+    [
+     "Ortolani",
+     "Bend, open, lift.",
+     "Clunks in: hip was out"
+    ],
+    [
+     "Galeazzi sign",
+     "Knees bent, feet together.",
+     "One knee lower: hip out or short leg"
+    ],
+    [
+     "Gowers",
+     "Get up from the floor.",
+     "Climbs up the legs: weak hips, think Duchenne"
+    ],
+    [
+     "Adam bend",
+     "Bend forwards, look along the back.",
+     "Rib hump: scoliosis"
+    ]
+   ]
+  }
+ ],
+ "nerves": [
+  [
+   "Axillary",
+   "Lift the arm out",
+   "Outer shoulder",
+   "Shoulder dislocation, neck of humerus"
+  ],
+  [
+   "Radial",
+   "Lift the wrist and fingers",
+   "First web, back of hand",
+   "Humeral shaft, sleeping on the arm"
+  ],
+  [
+   "Posterior interosseous",
+   "Straighten the thumb and fingers",
+   "None",
+   "Monteggia, radial neck"
+  ],
+  [
+   "Median",
+   "Thumb up off the palm",
+   "Tip of index finger",
+   "Supracondylar, wrist, lunate"
+  ],
+  [
+   "Anterior interosseous",
+   "OK sign, tip to tip",
+   "None",
+   "Supracondylar"
+  ],
+  [
+   "Ulnar",
+   "Spread and cross the fingers",
+   "Tip of little finger",
+   "Medial epicondyle, elbow, wires"
+  ],
+  [
+   "Femoral",
+   "Straighten the knee",
+   "Front of thigh, inner shin",
+   "Hip surgery, blood clot, groin"
+  ],
+  [
+   "Sciatic",
+   "Bend the knee, all foot movement",
+   "Below the knee, not the inner side",
+   "Back hip dislocation, hip surgery, injections"
+  ],
+  [
+   "Common peroneal",
+   "Lift the foot, lift the big toe",
+   "Top of foot, first web",
+   "Knee dislocation, fibula neck, tight cast"
+  ],
+  [
+   "Tibial",
+   "Push the foot down, curl toes",
+   "Sole",
+   "Knee dislocation, tibia"
+  ]
+ ],
+ "quick": [
+  [
+   "Rock",
+   "Median"
+  ],
+  [
+   "Paper",
+   "Radial"
+  ],
+  [
+   "Scissors",
+   "Ulnar"
+  ],
+  [
+   "OK",
+   "Anterior interosseous"
+  ]
+ ],
+ "rom": {
+  "refs": [
+   "rom"
+  ],
+  "moves": [
+   [
+    "hipext",
+    "Hip, back"
+   ],
+   [
+    "hipflex",
+    "Hip, bend"
+   ],
+   [
+    "kneeflex",
+    "Knee, bend"
+   ],
+   [
+    "kneeext",
+    "Knee, past straight"
+   ],
+   [
+    "df",
+    "Ankle, up"
+   ],
+   [
+    "pf",
+    "Ankle, down"
+   ],
+   [
+    "shflex",
+    "Shoulder, forward"
+   ],
+   [
+    "elflex",
+    "Elbow, bend"
+   ],
+   [
+    "elext",
+    "Elbow, past straight"
+   ],
+   [
+    "pron",
+    "Forearm, palm down"
+   ],
+   [
+    "sup",
+    "Forearm, palm up"
+   ]
+  ],
+  "ages": [
+   [
+    "2-8",
+    "2 to 8",
+    [
+     [
+      26.2,
+      28.3
+     ],
+     [
+      140.8,
+      131.1
+     ],
+     [
+      152.6,
+      147.8
+     ],
+     [
+      5.4,
+      1.6
+     ],
+     [
+      24.8,
+      22.8
+     ],
+     [
+      67.1,
+      55.8
+     ],
+     [
+      178.6,
+      177.8
+     ],
+     [
+      152.9,
+      151.4
+     ],
+     [
+      6.8,
+      2.2
+     ],
+     [
+      84.6,
+      79.6
+     ],
+     [
+      93.7,
+      86.4
+     ]
+    ]
+   ],
+   [
+    "9-19",
+    "9 to 19",
+    [
+     [
+      20.5,
+      18.2
+     ],
+     [
+      134.9,
+      135.2
+     ],
+     [
+      142.3,
+      142.2
+     ],
+     [
+      2.4,
+      1.8
+     ],
+     [
+      17.3,
+      16.3
+     ],
+     [
+      57.3,
+      52.8
+     ],
+     [
+      171.8,
+      170.9
+     ],
+     [
+      149.7,
+      148.3
+     ],
+     [
+      6.4,
+      5.3
+     ],
+     [
+      81.2,
+      79.8
+     ],
+     [
+      90.0,
+      87.8
+     ]
+    ]
+   ],
+   [
+    "20-44",
+    "20 to 44",
+    [
+     [
+      18.1,
+      17.4
+     ],
+     [
+      133.8,
+      130.4
+     ],
+     [
+      141.9,
+      137.7
+     ],
+     [
+      1.6,
+      1.0
+     ],
+     [
+      13.8,
+      12.7
+     ],
+     [
+      62.1,
+      54.6
+     ],
+     [
+      172.0,
+      168.8
+     ],
+     [
+      150.0,
+      144.6
+     ],
+     [
+      4.7,
+      0.8
+     ],
+     [
+      82.0,
+      76.9
+     ],
+     [
+      90.6,
+      85.0
+     ]
+    ]
+   ],
+   [
+    "45-69",
+    "45 to 69",
+    [
+     [
+      16.7,
+      13.5
+     ],
+     [
+      130.8,
+      127.2
+     ],
+     [
+      137.8,
+      132.9
+     ],
+     [
+      1.2,
+      0.5
+     ],
+     [
+      11.6,
+      11.9
+     ],
+     [
+      56.5,
+      49.4
+     ],
+     [
+      168.1,
+      164.0
+     ],
+     [
+      148.3,
+      143.5
+     ],
+     [
+      3.6,
+      -0.7
+     ],
+     [
+      80.8,
+      77.7
+     ],
+     [
+      87.2,
+      82.4
+     ]
+    ]
+   ]
+  ]
+ },
+ "scores": [
+  [
+   "oxford_knee",
+   "Oxford knee",
+   48
+  ],
+  [
+   "oxford_hip",
+   "Oxford hip",
+   48
+  ],
+  [
+   "womac",
+   "WOMAC",
+   96
+  ],
+  [
+   "quickdash",
+   "QuickDASH",
+   100
+  ],
+  [
+   "odi",
+   "Oswestry (ODI)",
+   100
+  ],
+  [
+   "ndi",
+   "Neck disability",
+   100
+  ],
+  [
+   "constant_shoulder",
+   "Constant shoulder",
+   100
+  ],
+  [
+   "harris_hip",
+   "Harris hip",
+   100
+  ],
+  [
+   "lysholm",
+   "Lysholm knee",
+   100
+  ],
+  [
+   "tampa",
+   "Tampa fear of movement",
+   68
+  ],
+  [
+   "cts6_score",
+   "CTS-6",
+   26
+  ]
+ ],
+ "protos": [
+  [
+   "osteoarthritis",
+   "Osteoarthritis"
+  ],
+  [
+   "low-back-pain-sciatica",
+   "Back pain and sciatica"
+  ],
+  [
+   "neck-pain-and-cervical-spondylosis",
+   "Neck pain"
+  ],
+  [
+   "carpal-tunnel-syndrome",
+   "Carpal tunnel"
+  ],
+  [
+   "frozen-shoulder",
+   "Frozen shoulder"
+  ],
+  [
+   "acute-gout",
+   "Gout"
+  ],
+  [
+   "osteoporosis",
+   "Osteoporosis"
+  ],
+  [
+   "rheumatoid-arthritis",
+   "Rheumatoid arthritis"
+  ],
+  [
+   "perioperative-vte-prophylaxis",
+   "Clot prevention"
+  ]
+ ],
+ "more": {
+  "refs": [
+   "umem",
+   "scolio",
+   "scolio20",
+   "pjibo",
+   "ng89"
+  ]
+ },
+ "refs": {
+  "pjibo": {
+   "label": "BOA Standard: Acute management of periprosthetic joint infection (updated April 2024)",
+   "short": "BOA 2024",
+   "url": "https://www.boa.ac.uk/asset/1D7D2F54%2D34B7%2D4C96%2D8A0EB80BAE3E3A07/"
+  },
+  "ng89": {
+   "label": "NICE NG89: Venous thromboembolism in over 16s",
+   "short": "NICE NG89",
+   "url": "https://www.nice.org.uk/guidance/ng89"
+  },
+  "pji": {
+   "label": "EBJIS definition of periprosthetic joint infection (Bone Joint J 2021)",
+   "short": "EBJIS 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7954183"
+  },
+  "rom": {
+   "label": "CDC Normal joint range of motion study",
+   "short": "CDC",
+   "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"
+  },
+  "depo": {
+   "label": "Methylprednisolone acetate product label (DailyMed)",
+   "short": "US label",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=823b0010-2b57-4e76-b5ac-4a8c2963438f"
+  },
+  "ponseti": {
+   "label": "StatPearls: Clubfoot",
+   "short": "StatPearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK551574/"
+  },
+  "sosort": {
+   "label": "SOSORT guidelines: Idiopathic scoliosis during growth (2016)",
+   "short": "SOSORT 2016",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5795289"
+  },
+  "scolio": {
+   "label": "Am Fam Physician: Referrals from scoliosis screenings (2001)",
+   "short": "AAFP 2001",
+   "url": "https://www.aafp.org/pubs/afp/issues/2001/0701/p32.html"
+  },
+  "scolio20": {
+   "label": "Am Fam Physician: Adolescent idiopathic scoliosis, questions and answers (2020)",
+   "short": "AAFP 2020",
+   "url": "https://www.aafp.org/pubs/afp/issues/2020/0101/p19.html"
+  },
+  "fluid": {
+   "label": "McMaster Textbook of Internal Medicine: Synovial fluid analysis",
+   "short": "McMaster",
+   "url": "https://empendium.com/mcmtextbook/table/031_3297"
+  },
+  "graf": {
+   "label": "Radiopaedia: Graf classification",
+   "short": "Radiopaedia",
+   "url": "https://radiopaedia.org/articles/ultrasound-classification-of-developmental-dysplasia-of-the-hip-1"
+  },
+  "umem": {
+   "label": "UMEM pearl: Quick nerve tests for the injured hand",
+   "short": "UMEM",
+   "url": "https://umem.org/educational_pearls/3606"
+  }
+ }
+}
