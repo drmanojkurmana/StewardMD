@@ -2,7 +2,7 @@ name: Accessories UI
 on:
   pull_request:
     branches: [main]
-    paths: ['accessory-*', 'shift-*', 'head-*', 'otos-live.js', 'ink-*', 'screen-scale.js', 'psyche-draw.js', 'test/run-accessory-*', '.github/workflows/accessories-ui.yml']
+    paths: ['accessory-*', 'shift-*', 'head-*', 'otos-live.js', 'ink-*', 'screen-scale.js', 'psyche-draw.js', 'neuron-exam*', 'neuron/exam.json', 'foot-vibration.js', 'test/run-accessory-*', '.github/workflows/accessories-ui.yml']
 permissions:
   contents: read
 concurrency:

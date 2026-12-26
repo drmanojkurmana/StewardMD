@@ -1,0 +1,13 @@
+/* Cranial nerve kit (neuron-exam.js). Colours come from specialty.css and neuron.css, so light and dark follow the module. */
+#smdNeuron .ne-n { border: 1px solid var(--sp-line, currentColor); border-radius: 16px; margin: 0 0 10px; padding: 0 14px; }
+#smdNeuron .ne-h { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; width: 100%; min-height: 56px; background: none; border: 0; color: inherit; text-align: left; font-size: 17px; }
+#smdNeuron .ne-h em { font-style: normal; font-size: 14px; color: var(--sp-mut); } #smdNeuron .ne-h em.ne-bad { color: var(--sp-bad); font-weight: 700; }
+#smdNeuron .ne-p { padding: 4px 0 14px; border-top: 1px solid var(--sp-line, currentColor); } #smdNeuron .ne-p h3 { font-size: 16.5px; margin: 12px 0 4px; } #smdNeuron .ne-p p { margin: 0 0 8px; font-size: 15px; line-height: 1.45; }
+#smdNeuron .ne-ch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0; } #smdNeuron .ne-ch .ne-side { grid-column: 1 / -1; font-weight: 700; font-size: 14.5px; }
+#smdNeuron .ne-ch button { min-height: 50px; border-radius: 12px; border: 1px solid var(--sp-mut); background: var(--sp-s1); color: var(--sp-text); font-size: 15px; padding: 4px; }
+#smdNeuron .ne-ch button[aria-pressed="true"] { background: var(--sp-acc); color: var(--sp-on-pri); border-color: var(--sp-acc); font-weight: 700; } #smdNeuron .ne-ch .ne-a[aria-pressed="true"] { background: var(--sp-s1); color: var(--sp-bad); border: 3px solid var(--sp-bad); }
+#smdNeuron .ne-in, #smdNeuron .ne-note { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 12px; border: 1px solid var(--sp-mut); background: var(--sp-s1); color: var(--sp-text); font: 16px/1.45 inherit; font-size: 16px; font-family: inherit; padding: 12px; margin: 6px 0; }
+#smdNeuron .ne-v pre, #smdNeuron #neWas pre { white-space: pre-wrap; font: inherit; font-size: 15px; } #smdNeuron .ne-v summary { min-height: 48px; display: flex; align-items: center; }
+#smdNeuron .ne-full { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 50; touch-action: none; } #smdNeuron .ne-vid, #smdNeuron .ne-aud { width: 100%; border-radius: 14px; margin: 8px 0; }
+#smdNeuron .ne-cam { position: relative; aspect-ratio: 3 / 4; max-width: 420px; margin: 8px auto; border-radius: 18px; overflow: hidden; background: #000; } #smdNeuron .ne-cam video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); } #smdNeuron .ne-cam i { position: absolute; inset: 9% 16%; border: 3px solid rgba(255,255,255,.85); border-radius: 50%; }
+#smdNeuron .ne-res { list-style: none; padding: 0; margin: 10px 0; } #smdNeuron .ne-res li { padding: 10px 0; border-bottom: 1px solid var(--sp-line, currentColor); }
