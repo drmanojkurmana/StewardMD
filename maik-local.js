@@ -4707,9 +4707,18 @@
     // "28M dengue day 5, platelets 18000", then "giving platelets, ok?": the plan is for the patient being discussed; a new patient starts afresh.
     var past = planCase(pkg, q).slice(0, 700), plan = q; if (past) q = past + " . " + plan;
     var kid = isChildQ(q) || BABY.test(q), infant = /\b(?:[1-9]|1[01])[- ]?months?[- ]?old\b/i.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|y)\b/i.test(q);
-    return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols()]).then(function (x) {
+    var G = window.SMD_MAIK_PAGE, q2 = G ? G.today(q) : q;   // plans used the meaning of the whole question alone, and 16 of 60 opened the wrong page (2026-12-26)
+    return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols(), G && T.load("maik-page-vec"), q2 === q ? null : BV.queryVec(q2.slice(0, 1500), { force: true }), G && pageWords(), T.load()]).then(function (x) {
       var pop = {}; if (!x[0] || !x[1]) return []; (x[2] || []).forEach(function (p) { pop[p.id] = p.population || ""; });
-      return T.evidence(x[0], pageSims(x[1], x[0]), function (id) { return infant && /asthma/.test(id) || !kid && /(?:^|-)(?:children|child|childhood|paediatric|pediatric|neonatal|newborn|infants?|under-5s)(?:-|$)/.test(id) && !/baby|child|kid|infant|neonat|newborn|toddler/i.test(q) ? false : kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); }, (chatProtocol(pkg, x[2]) || {}).id, q);
+      var known = (chatProtocol(pkg, x[2]) || {}).id, sims = G ? pageScores(q, q2, x[1], x[0], x[4], x[3], x[5]) : pageSims(x[1], x[0]), fits = function (id) { return infant && /asthma/.test(id) || !kid && /(?:^|-)(?:children|child|childhood|paediatric|pediatric|neonatal|newborn|infants?|under-5s)(?:-|$)/.test(id) && !/baby|child|kid|infant|neonat|newborn|toddler/i.test(q) ? false : kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); };
+      var all = function () { return T.evidence(x[0], sims, fits, known, q); }, L = G && x[6] ? T.pickPages(T.lineSims(x[6], x[0]), sims, fits, known, 3) : []; if (L.length < 2) return all();
+      // The right page was among the first 3 for 87 of 91 unseen plans, and first for 76. The model's choice among them, when it scored within 0.1 of the first, made it 82; 73 before (2026-12-26).
+      var info = {}; (x[2] || []).forEach(function (p) { info[p.id] = p; });
+      return (G.sure(L) ? Promise.resolve(0) : releaseSearch().then(function () {
+        return answerOnce({ question: G.choose(q, L.map(function (f) { return G.short((info[f.ids[0].id] || {}).title || f.f); })) }, { pack: (opts && opts.pack) || undefined, systemOverride: G.SYSTEM, _grounding: null, _noCard: true, nPredict: 70, enough: function (t) { return /Page:?\**\s*\d+\D/i.test(t); } });
+      }).then(function (r) { return G.near(L, r && r.text); }, function () { return 0; })).then(function (n) {
+        var ids = L[n].ids.map(function (p) { return p.id; }); return T.evidence(x[0], sims, function (id) { return ids.indexOf(id) >= 0; }, known, q).then(function (rows) { return rows.length ? rows : all(); });
+      });
     }).then(function (rows) {
       if (!rows.length) return null;
       var line = T.clear(rows), now = line && T.show(line, rows, q);
@@ -4729,6 +4738,14 @@
   var CANT_MISS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|adrenal-crisis|cauda-equina-syndrome|nste-acs|stemi|acute-ischaemic-stroke|acute-bacterial-meningitis|ectopic-pregnancy|testicular-torsion|necrotising-soft-tissue-infection|acute-aortic-syndrome|pulmonary-embolism)$/;
   var WORD_WEIGHT = 0.3, _pageWords = null;
   function pageWords() { return _pageWords || (_pageWords = fetch("/kb/ai/maik-page-words.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (r) { if (!r) _pageWords = null; return r; })); }
+  /** Every page's score: its meaning, its example questions (V) and its exact words (W), read on the whole question (v) and on today's problem (v2), 3 parts to 7. */
+  function pageScores(q, q2, N, v, v2, V, W) {
+    var T = window.SMD_MAIK_STEP, G = window.SMD_MAIK_PAGE;
+    var close = function (v) { var o = {}; T.lineSims(V, v).forEach(function (p) { var s = p.s.sort(function (a, b) { return b - a; }); s = s.slice(0, 3); o[p.id] = s.reduce(function (a, b) { return a + b; }, 0) / (s.length || 1); }); return o; };
+    var pages = function (v) { return pageSims(N, v, V ? close(v) : null); }, sims = pages(v), sims2 = v2 ? pages(v2) : null; if (sims2) Object.keys(sims).forEach(function (id) { sims[id] = 0.3 * sims[id] + 0.7 * sims2[id]; });
+    if (W) { var w0 = G.words(q, W), w1 = q2 === q ? w0 : G.words(q2, W); Object.keys(sims).forEach(function (id) { sims[id] += WORD_WEIGHT * (0.3 * (w0[id] || 0) + 0.7 * (w1[id] || 0)); }); }
+    return sims;
+  }
   function sectionAnswer(pkg, opts, onDelta) {
     var T = window.SMD_MAIK_STEP, G = window.SMD_MAIK_PAGE, BV = window.SMD_MAIK_BOOK_VEC, q = String(pkg && (pkg.asked || pkg.question) || ""), off = false;
     try { off = localStorage.getItem("smd_maik_page") === "0"; } catch (e) {}
@@ -4740,9 +4757,7 @@
       if (!x[0] || !x[1] || !x[3]) return null;
       // Two readings of the question, the whole and today's problem, 3 parts to 7.
       var mix = function (a, b) { return b ? a.map(function (p, i) { return { id: p.id, s: p.s.map(function (v, j) { return 0.3 * v + 0.7 * b[i].s[j]; }) }; }) : a; };
-      var close = function (v) { var o = {}; T.lineSims(x[4], v).forEach(function (p) { var s = p.s.sort(function (a, b) { return b - a; }); s = s.slice(0, 3); o[p.id] = s.reduce(function (a, b) { return a + b; }, 0) / (s.length || 1); }); return o; };
-      var pages = function (v) { return pageSims(x[1], v, x[4] ? close(v) : null); }, sims = pages(x[0]), sims2 = x[5] ? pages(x[5]) : null; if (sims2) Object.keys(sims).forEach(function (id) { sims[id] = 0.3 * sims[id] + 0.7 * sims2[id]; });
-      if (x[6]) { var w0 = G.words(q, x[6]), w1 = q2 === q ? w0 : G.words(q2, x[6]); Object.keys(sims).forEach(function (id) { sims[id] += WORD_WEIGHT * (0.3 * (w0[id] || 0) + 0.7 * (w1[id] || 0)); }); }
+      var sims = pageScores(q, q2, x[1], x[0], x[5], x[4], x[6]);
       var info = {}; (x[2] || []).forEach(function (p) { info[p.id] = p; });
       var teen = /\b1[2-7] ?-?(?:yo?|y\/o|yrs?|years?|m|f)\b/i.test(q);   // "16yo girl with autoimmune hepatitis" could only see children's pages
       // "Accident, BP 80/50" was offered the hypertensive emergency page, which lowers the pressure (blind review, 2026-12-25).

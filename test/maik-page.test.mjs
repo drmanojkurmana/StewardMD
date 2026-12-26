@@ -144,3 +144,8 @@ test("the page rules for children: no newborn page for a schoolchild, no febrile
   for (const q of ["2yo fever and fits", "fits, temp 102", "bukhar ke saath jhatke", "103F, seizing"]) assert.ok(hot.test(q), q);
   for (const q of ["6-year-old, fits for 10 minutes, what drug and dose?", "8yo epilepsy, seizing"]) assert.ok(!hot.test(q), q);
 });
+
+test("for a plan, the model's page is taken only when the search scored it close to the first", () => {
+  const L = [{ score: 1.9 }, { score: 1.85 }, { score: 1.7 }], say = (n) => "Diagnosis: acute severe asthma\nPage: " + n;
+  assert.equal(G.near(L, say(2)), 1); assert.equal(G.near(L, say(3)), 0); assert.equal(G.near(L, say(1)), 0); assert.equal(G.near(L, say(0)), 0); assert.equal(G.near(L, say(9)), 0); assert.equal(G.near(L, ""), 0); assert.equal(G.near(L, null), 0);
+});

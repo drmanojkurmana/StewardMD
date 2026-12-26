@@ -104,6 +104,8 @@
     return "Patient:\n" + q + "\n\nPages in the hospital guide:\n" + titles.map(function (t, i) { return (i + 1) + ". " + t; }).join("\n") + "\n0. None of these fits this patient\n\nFirst write the most likely diagnosis in a few words, then the number of the page for this patient.\nDiagnosis: ...\nPage: ...";
   }
   function chosen(text, n) { var m = /Page:?\**\s*(\d+)/i.exec(text || ""), k = m ? +m[1] : 0; return k > 0 && k <= n ? k - 1 : -1; }
+  /** For a plan: the page the model chose, when the search scored it within 0.1 of its own first page; else the first. */
+  function near(L, text) { var n = chosen(text, L.length); return n > 0 && L[0].score - L[n].score < 0.1 ? n : 0; }
   function stems(t) { return (String(t).toLowerCase().replace(/ae|oe/g, "e").match(/[a-z0-9]{3,}/g) || []).filter(function (x) { return !/^(?:the|and|for|with|from|due|likely|suspected|adults?|child\w*)$/.test(x); }).map(function (x) { return x.slice(0, 7); }); }
   var LOOSE = /^(?:acute|chronic|severe|disease|syndrom|infecti|poisoni|pain|loss|sudden)$/;
   /** The illness the model wrote, when the page it then chose is about something else: it wrote "Diphtheria", diphtheria was not on the list, and it took enteric fever. */
@@ -149,6 +151,6 @@
     var sum = {}, top = 0, seen = {}, out = {}; terms(q).forEach(function (x) { if (seen["_" + x]) return; seen["_" + x] = 1; var l = Object.prototype.hasOwnProperty.call(W.words, x) ? W.words[x] : []; for (var i = 0; i < l.length; i += 2) { sum[l[i]] = (sum[l[i]] || 0) + l[i + 1]; if (sum[l[i]] > top) top = sum[l[i]]; } });
     for (var k in sum) out[W.ids[k]] = sum[k] / top; return out;
   }
-  root.SMD_MAIK_PAGE = { terms: terms, words: words, today: today, forbids: forbids, short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
+  root.SMD_MAIK_PAGE = { terms: terms, words: words, today: today, forbids: forbids, short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, near: near, otherName: otherName, byName: byName, CHOICES: CHOICES };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_PAGE;
 })(typeof window !== "undefined" ? window : this);
