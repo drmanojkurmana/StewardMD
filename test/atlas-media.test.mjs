@@ -41,5 +41,16 @@ ok("dataUrl maps a chunk onto the media host", T.dataUrl("/atlas/3d/skeletal-0.b
 const Tn = load("atlas3d.js", { SMD_IS_NATIVE: true, localStorage: { getItem() { return null; } } });
 ok("native chunk bases: models first, media last", Tn.dataBases().join() === "https://models.stewardmd.in/atlas3d,https://media.stewardmd.in/atlas/3d");
 
+// The hosted model list was a year-cached November copy: the app must read its own, and must reach files on either host.
+{ const asked = [], buf = new Uint8Array(8).buffer, W = { SMD_IS_NATIVE: true, localStorage: { getItem() { return null; } },
+    fetch: (u) => { asked.push(u); const hit = u === "/atlas/3d/index.json" || /models\..*live-a/.test(u) || /media\..*za-b/.test(u); return Promise.resolve({ ok: hit, status: hit ? 200 : 404, json: () => Promise.resolve({}), arrayBuffer: () => Promise.resolve(buf) }); } };
+  const mod = { exports: {} }; W.addEventListener = () => {}; new Function("window", "document", "module", readFileSync(join(ROOT, "atlas3d.js"), "utf8"))(W, undefined, mod);
+  const P = mod.exports; await W.ATLAS3D.prime();
+  ok("the app's own model list is read first; the hosted copy is not asked when it is there", asked.join() === "/atlas/3d/index.json");
+  await P.fetchChunk({ url: "/atlas/3d/live-a.bin.gz", bytes: 8 });
+  ok("after a file from one host, a file that only the other host has still loads", await P.fetchChunk({ url: "/atlas/3d/za-b.bin.gz", bytes: 8 }).then((b) => b.byteLength === 8, () => false));
+  ok("AnatoScale reads its own list first too", /const urls = \[relUrl\];/.test(readFileSync(join(ROOT, "anatoscale.mjs"), "utf8")));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

@@ -1,0 +1,16 @@
+import { createRequire } from 'module';
+import assert from 'assert';
+const require = createRequire(import.meta.url);
+const S = require('./premium-motion.js');
+let n=0; const t=(name,fn)=>{fn();n++;console.log('ok',name)};
+t('tick segments total 470, circle first',()=>{const s=S.tickSegments(470);assert.equal(s.total,470);assert.equal(s.circle+s.tick,470);assert.equal(s.tickDelay,s.circle);assert.ok(s.circle>s.tick)});
+t('press scale scenes',()=>{assert.equal(S.pressScale(120,44,false),0.95);assert.equal(S.pressScale(360,60,false),0.97);assert.equal(S.pressScale(120,44,true),0.98)});
+t('press eligible bounds',()=>{assert.ok(S.pressEligible(200,48));assert.ok(!S.pressEligible(40,48));assert.ok(!S.pressEligible(200,300))});
+t('reorder index',()=>{assert.equal(S.reorderIndex([50,110,170],20),0);assert.equal(S.reorderIndex([50,110,170],130),2);assert.equal(S.reorderIndex([50,110,170],999),3)});
+t('number kind safety',()=>{assert.equal(S.numKindFor(true,false,false),'clinical');assert.equal(S.numKindFor(false,true,false),'counter');assert.equal(S.numKindFor(true,true,true),null);assert.equal(S.numKindFor(false,false,false),null)});
+t('shake gating',()=>{assert.ok(S.shakeAllowed(true,false,false));assert.ok(!S.shakeAllowed(true,true,false));assert.ok(!S.shakeAllowed(false,false,false));assert.ok(!S.shakeAllowed(true,false,true))});
+t('never list covers NEWS2/timer/clock',()=>{for(const s of ['.w-news2','.tcl-timer','.cbl-clock'])assert.ok(S.NUM_NEVER.includes(s),s)});
+t('tab fade 200ms peer bars only',()=>{assert.equal(S.TAB_FADE_MS,200);for(const b of ['.abg-tabs','.cx-tabs','.sgx-secnav','.sbref-tabs','.pn-tabs'])assert.ok(S.TAB_FADE_BARS.includes(b),b)});
+t('tab fade gating: keep-slide/emergency/current excluded',()=>{assert.ok(S.tabFadeAllowed(true,false,false,false));assert.ok(!S.tabFadeAllowed(true,true,false,false));assert.ok(!S.tabFadeAllowed(true,false,true,false));assert.ok(!S.tabFadeAllowed(true,false,false,true));assert.ok(!S.tabFadeAllowed(false,false,false,false))});
+t('tab fade keyframes opacity+4px rise only',()=>{const k=S.tabFadeKeyframes();assert.equal(k[0].opacity,0);assert.equal(k[1].opacity,1);assert.ok(k[0].transform.includes('4px'))});
+console.log(n+' tests passed');

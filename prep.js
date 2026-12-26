@@ -1600,7 +1600,10 @@
       var gx = live.d > 0 ? -18 : 18, ga = null, SMM = G.SMD_MOTION && G.SMD_MOTION.on() ? G.SMD_MOTION : null;
       // Motion 3 (smd-motion.js): the leaving screen drifts a third of the way and fades under a push; on a pop it
       // slides off to the right over the screen coming back, with a soft edge shadow (iOS).
-      if (SMM) { ghost.style.background = "var(--pn-bg)"; ga = pg ? SMM.page(null, ghost, pg)[0] : SMM.push(null, ghost, live.d)[0]; }
+      var tabFade = false;
+      try { tabFade = pg && !(G.localStorage && G.localStorage.getItem("smd_tab_fade") === "0"); } catch (e) { tabFade = !!pg; }
+      if (tabFade) { ghost.style.background = "var(--pn-bg)"; try { ga = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" }); } catch (e) {} }
+      else if (SMM) { ghost.style.background = "var(--pn-bg)"; ga = pg ? SMM.page(null, ghost, pg)[0] : SMM.push(null, ghost, live.d)[0]; }
       else try { ga = ghost.animate([{ opacity: 1, transform: "translateX(0px)" }, { opacity: 0, transform: "translateX(" + (reducedMo() ? 0 : gx) + "px)" }], { duration: reducedMo() ? 140 : 200, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "forwards" }); } catch (e) {}
       var drop = function () { if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost); ghost = null; };
       if (ga) ga.onfinish = drop;

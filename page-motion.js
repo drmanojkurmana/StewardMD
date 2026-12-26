@@ -193,6 +193,9 @@
     return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName || "")));
   }
   function innerSwap(m, all) {
+    /* Owner-approved tab fade (premium-motion): peer tab switch cross-fades content
+       200ms, indicator pill only moves — never the pager push below. */
+    if (window.SMD_PREMIUM && window.SMD_PREMIUM.tabFadeActive && window.SMD_PREMIUM.tabFadeActive()) return;
     if (Date.now() - T0 < 2500 || reduced() || typing() || (SM() && SM().vtBusy())) return;
     var now = Date.now(); if (now - swapAt > 400) swapBudget = 0; swapAt = now;
     var gone = [], goneCls = [], j, n;
