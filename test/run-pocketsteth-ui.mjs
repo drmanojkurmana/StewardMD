@@ -242,6 +242,7 @@ try {
   const topBefore = await ev(cleanTop);
   await click('[data-act="ps-rfilter"][data-id="clean"]');
   ok(await until("document.body.innerText.includes('This can hide a continuous murmur')"), "Clean view always shows its warning");
+  ok(await ev("!document.querySelector('#clinixRoot .ps-murmur')"), "murmur check stays hidden");
   const topAfter = await ev(cleanTop);
   ok(Math.abs(topAfter - topBefore) <= 2, "Clean button stays under the finger (" + topBefore + " to " + topAfter + ")");
   ok(await ev("(function(){var r=document.querySelector('#clinixRoot .ps-limit-warn').getBoundingClientRect();return r.top>0&&r.bottom<=innerHeight;})()"), "Clean warning is on screen right after the tap");
