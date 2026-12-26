@@ -47,8 +47,28 @@ Fixing them means changing main's files or tests, outside this folder, so nothin
 - "Person with a laptop" beside the skin block: the old and new screenshots were searched at raised contrast, and the live screen was listed element by element
   (one picture, the mole; one canvas; one 3D object; no background images). It is not in the product screen, so there was nothing to remove.
 
+## Audit 7: done
+- **SknX.** The skin now fills the width and curves like a forearm (no block, no cake); a round sample stands on the pedestal elsewhere. Contact dermoscope: clear cone and
+  millimetre ring resting on the mole, white body, focus ring, black eyecup, ribbed handle; it never leaves the mole. Follicles curve, narrow and end in the deep dermis;
+  the oil gland opens into the canal through a duct; the small muscle joins below it; sweat glands are coiled with a duct to a pore.
+  Mole: two nets of different mesh, uneven thickness and gaps. The blue-grey patch was removed rather than labelled.
+- **EndoVision** (picked as the next weakest: its ulcer looked like an eye on a dartboard). Painted stomach view with folds, wet light and an ulcer with a raised vessel;
+  drag to bring the opening into the ring, then the scope moves in, then the parts are labelled. The 3D monitor shows the same live picture.
+- `test/try1.cjs`: the picture inside the scope window is exempt from the off-screen check, because it is larger than its window on purpose. The window is still checked.
+- Next weakest: ThoreX AI (the drawn chest film is crude), then Ward Sync (small object).
+
+## CI on head `0b1db5d3b` (2026-12-26): NOT green, nothing of ours
+Only `unit-tests` failed, 3 of 19,670: `android-touch-action`, `prep-sound`, `prep-why-chips`, the same three as main `f4b46d7b0`. Every other check passed,
+`settings-v2-ui` included.
+
+## Rating: 7.5 of 10 (design). Not ready to ship.
+
+## Owner-only blockers (work goes on without them)
+1. A real phone test: open the preview with `#speed` at the end of the link.
+2. A doctor's signature on `REVIEW.md`, and the owner's decision on the live vancomycin infusion time at its top.
+
 ## Open
 1. URGENT, live app: vancomycin infusion time, `onboard-demos.js` lines 821 and 824. Top of `REVIEW.md`. Do not change it without the owner's word.
-2. A doctor signs `REVIEW.md`. Nobody has.
-3. Speed on a real phone (`#speed`).
+2. A doctor signs `REVIEW.md`. Nobody has. Owner-only blocker.
+3. Speed on a real phone (`#speed`). Owner-only blocker.
 4. Owner decides whether it goes into the app, behind an off switch. Nothing is merged or shipped.

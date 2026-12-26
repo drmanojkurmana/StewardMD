@@ -36,7 +36,7 @@ The first three tools per role and specialty are unchanged from the first versio
 
 ## Files
 - `src/data.js` roles, specialties, first tools, the 52-tool map, which tools carry the Sample label
-- `src/worlds.js` seven places; `src/tools.js`, `src/tools2.js`, `src/tools3.js`, `src/tools4.js` 52 tool objects; `src/derm.js` painted skin; `src/pill.js` the opening; `src/kit.js` materials, trees, figures
+- `src/worlds.js` seven places; `src/tools.js`, `src/tools2.js`, `src/tools3.js`, `src/tools4.js` 52 tool objects; `src/derm.js` painted skin; `src/skin.js` the skin and dermoscope; `paint-scope.mjs` paints the endoscope view; `src/pill.js` the opening; `src/kit.js` materials, trees, figures
 - `src/stage.js` sky by the clock, light, focus blur, automatic picture-quality steps; `src/main.js` steps, touch, panels, saving
 
 Kept: localStorage key `smd-room-demo`, same shape, so old saves load. On save the page also fires `smd:onboard3d` on
@@ -47,7 +47,7 @@ emergencies are practice drills. Crosses are green or white, because the red cro
 
 ## Build and size
 `npm i esbuild` in any folder, then `NODE_DIR=<that folder> node build.mjs`. It uses the app's own `vendor/three` (r170).
-849 KB, 299 KB zipped (was 1048 and 366: unused parts of three.js, unused shaders, a trimmed font and a drawn logo; nothing visible changed). Our own code and data is 290 KB (64 KB of it CT slices and the retina photo); inside the app three.js is
+884 KB, 324 KB zipped (was 1048 and 366: unused parts of three.js, unused shaders, a trimmed font and a drawn logo; nothing visible changed). Our own code and data is 290 KB (64 KB of it CT slices and the retina photo); inside the app three.js is
 already there. `node gen.mjs` refreshes the data (needs ffmpeg), `node check.mjs` checks the map, the kits and the examples.
 
 ## Build
@@ -56,10 +56,10 @@ letters used here; a new accented letter in the text needs a new cut (`pyftsubse
 
 ## Speed (measured again after the skin rebuild)
 All on an emulated phone, 4x slowed desktop Chrome with software graphics. No real phone has been measured: add `#speed` to the link on one.
-- Processor work a frame: 4 to 10 ms (slowest single frame 18.0 ms, budget 16.7 ms); the skin example 4.1 ms (slowest 14.1). 63 to 191 draws, 167k to 493k triangles.
-- First screen: 1.4 to 2.0 s.
-- First opening of the skin, 4 s after launch (`test/open.cjs`): longest pause about 0.27 s, was about 0.92 s. Any other tool pauses about as long here (Dictate 0.29 s).
-  Painted detail is complete after 1.0 to 1.4 s; plain layer colours show until then. Painting is cut into slices, the graphics code is prepared on the welcome screen.
+- Processor work a frame: 3 to 8 ms (slowest single frame 11.8 ms, budget 16.7 ms); the skin example 4.7 ms (slowest 14.8). 63 to 191 draws, 167k to 493k triangles.
+- First screen: about 1.4 s.
+- First opening of the skin, 4 s after launch (`test/open.cjs`): longest pause 0.26 to 0.35 s, was about 0.92 s before audit 6. EndoVision 0.29 s, Dictate 0.29 s.
+  Painted detail is complete after 1.2 to 1.4 s; plain layer colours show until then. Painting is cut into slices, the graphics code is prepared on the welcome screen.
 - Slowest first opening of a tool, script only: Ask MaiK 0.35 s, middle 0.05 s.
 
 ## Fits one screen

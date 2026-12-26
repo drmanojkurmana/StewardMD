@@ -38,7 +38,7 @@ let yaw = 0, yawV = 0, ringDrag = 0, stir = 0, swapT = -9, swapFrom = null;
 const cache = {}, live3 = []; // live3: tools now on stage
 const plinth = mk(b => { b.cyl(.98, .1, IVORY, 0, -.1, 0, { m: 'gloss', n: 64 }); b.tor(.98, .026, GOLD, 0, -.02, 0, { m: 'metal', n: 72 }); b.lat([[.0, -.9], [.7, -.86], [.62, -.7], [.78, -.24], [.92, -.1]], '#f0e3c8', 0, 0, 0, { m: 'gloss', n: 56 }); });
 function tool3(name) { return cache[name] ||= (() => { const g = new T.Group(), t = TOOLS3D[name](), pl = plinth.clone(); t.u(1, 0); g.add(t.g, pl); const bx = new T.Box3(), b1 = new T.Box3(); for (const [a, b] of [[2.4, .9], [4, 0], [1, 0]]) { t.u(a, b); t.g.updateMatrixWorld(true); t.g.traverse(m => { if (m.isMesh && !m.isInstancedMesh && m.visible && !m.material.transparent) bx.union(b1.setFromObject(m)); }); } // measured moving as well as at rest, so nothing rises into the title
-  const sz = bx.getSize(new T.Vector3()), fit = clamp(Math.min(2.0 / sz.y, 1.95 / Math.max(sz.x, sz.z * .9)), .82, 1.42); t.g.scale.setScalar(fit); const box = { max: { y: bx.max.y * fit } }; return { name, g, t, pl, tap: -9, top: Math.min(2.8, box.max.y) }; })(); }
+  const sz = bx.getSize(new T.Vector3()), fit = clamp(Math.min(2.0 / sz.y, 1.95 / Math.max(sz.x, sz.z * .9)), .82, 1.42); if (t.fit) return { name, g, t, pl, tap: -9, top: t.top }; t.g.scale.setScalar(fit); const box = { max: { y: bx.max.y * fit } }; return { name, g, t, pl, tap: -9, top: Math.min(2.8, box.max.y) }; })(); }
 function setTools(names) { // swap only what changed; leaving ones shrink, new ones pop in
   live3.forEach(o => { if (!names.includes(o.name)) o.gone = true; });
   names.forEach((n, i) => { let o = live3.find(l => l.name === n); if (!o) { const c = tool3(n); o = { ...c, name: n, c, px: new Sp(0, 7), py: new Sp(2, 7), pz: new Sp(0, 7), s: new Sp(0, 9), fresh: true, d: i * .09, born: clock() }; scene.add(c.g); live3.push(o); } o.gone = false; o.i = i; });
@@ -47,14 +47,14 @@ function placeTool(o, dt, t) {
   const n = S.step, i = o.i; let x = 0, y = 0, z = 0, s = 0;
   const tp = here().w ? here().w.top : 3; const on = a => [sin(a) * TR, TY, cos(a) * TR]; if (n === 6) { [x, y, z] = on(0); s = 1.16; } if (n === 2) { [x, y, z] = on(TA[i]); s = i === 1 ? .64 : .6; }
   if (n === 3) { const a = [0, 2.05, -2.05][i]; x = sin(a) * 1.62; z = 8.2 + cos(a) * 1.5; y = -1.35; s = i ? .74 : 1; }
-  if (n === 7) { x = 0; z = 9.7; y = -1.35; s = S.tiny ? 0 : 1; }
+  if (n === 7) { x = 0; z = 9.7; y = -1.35; s = S.tiny ? 0 : 1; } if (o.c.t.hero) o.c.t.hero(n === 7);
   if (n === 4) { const k = i; x = [0, -1.72, 1.72][k]; y = [-.35, -1.05, -1.3][k]; z = 8.2 + (k ? -.25 : .25); s = [.98, .74, .74][k]; }
   if (n === 5) { s = 0; x = o.px.t; y = o.py.t; z = o.pz.t; }
   if (o.gone || !s) { s = 0; x = o.px.t; y = o.py.t + (o.gone ? 0 : 0); z = o.pz.t; }
   if (o.fresh) { o.fresh = false; o.px.set(x); o.py.set(y - .12); o.pz.set(z); }
   o.px.to(x); o.py.to(y); o.pz.to(z); if (t - o.born > o.d) o.s.to(s);
   const g = o.c.g, float = n === 2 || n === 5 || n === 6; g.position.set(o.px.u(dt), o.py.u(dt), o.pz.u(dt) - (float ? 1.7 * (1 - clamp(P.tray.v)) : 0)); const sc = Math.max(.0001, o.s.u(dt)); g.scale.setScalar(sc); g.visible = sc > .004; o.sc = sc;
-  o.fl = (o.fl ?? 1) + ((float ? 1 : 0) - (o.fl ?? 1)) * Math.min(1, dt * 6); o.c.pl.scale.set(1 - o.fl * .25, Math.max(.001, 1 - o.fl), 1 - o.fl * .25); o.c.pl.visible = o.fl < .97;
+  o.fl = (o.fl ?? 1) + ((float ? 1 : 0) - (o.fl ?? 1)) * Math.min(1, dt * 6); o.c.pl.scale.set(1 - o.fl * .25, Math.max(.001, 1 - o.fl), 1 - o.fl * .25); o.c.pl.visible = o.fl < .97 && !(n === 7 && o.c.t.hero);
   g.rotation.y = float ? sin(t * .5 + i) * .12 + x * .04 : ((n === 3 || n === 7) && i === 0 ? yaw * 1 : -x * .12);
   const k = t - o.c.tap, p = k < 1.5 ? (k < .28 ? ease(k / .28) : 1 - ease((k - .5) / 1)) : 0; if (g.visible) o.c.t.u(t, RM ? 0 : p);
   if (o.gone && sc < .005) { scene.remove(g); live3.splice(live3.indexOf(o), 1); }
