@@ -1,0 +1,33 @@
+/* Head gestures in SURGX and EndoScribe and the live vertigo coach, with a stand-in for the AirPods plugin. USAGE: node test/run-accessory-airpods-ui.mjs */
+import { start } from "./otos-harness.mjs";
+const T = await start("accair", [9483, 9484]);
+const { ev, until, ok, size, shot, sleep, tap } = T;
+const FAKE = `window.__air = { L:{}, sent:0, status:function(){return Promise.resolve({supported:true});}, addListener:function(n,f){ __air.L[n]=f; return Promise.resolve({remove:function(){delete __air.L[n];}}); }, start:function(){__air.on=1;return Promise.resolve();}, stop:function(){__air.on=0;return Promise.resolve();} }; SMD_HEAD._fake = __air;
+  window.__send = function(g,w){ __air.sent += 0.02; if(__air.L.motion) __air.L.motion({t:__air.sent,g:{x:g[0],y:g[1],z:g[2]},r:{x:w[0],y:w[1],z:w[2]}}); };`;
+await size(390, 844); await T.app();
+await ev(`localStorage.setItem("smd_otos_live","0"); return 1;`); ok(await T.labs(), "Otós Labs opens"); ok(await ev(`return !document.querySelector('.ol-lab[data-t="vertigo-live"]');`), "the live coach is hidden while its flag is off");
+await ev(`localStorage.setItem("smd_otos_live","1"); localStorage.setItem("smd_head_motion","1"); return 1;`); await T.app(); await ev(FAKE + `return 1;`);
+ok(await T.labs(), "Labs opens with the flag on"); ok(await tap('.ol-lab[data-t="vertigo-live"]') === true, "the live coach is listed");
+ok(await until(`return /neck extension/.test(document.getElementById("smdOtos").innerText) && !!document.querySelector('[data-act="ovlok"]');`), "cautions come first");
+ok(/does not see the patient's ear/.test(await T.text()), "it says it is a model"); await shot("air-care");
+await tap('[data-act="ovlok"]'); await until(`return __air.on===1;`, 3000);
+await ev(`__send([0,0,-1],[0,0,0]); return 1;`); await tap('[data-act="ovlset"]'); await ev(`__send([0,0.1,-0.995],[0,0,0]); return 1;`); await tap('[data-act="ovlset"]');
+ok(/chin needs to go further/.test(await T.text()), "a short chin movement is refused"); await ev(`__send([0,0.574,-0.819],[0,0,0]); return 1;`); await tap('[data-act="ovlset"]');
+await ev(`__send([0,0,-1],[0,0,0]); return 1;`); await tap('[data-act="ovlset"]');
+ok(await until(`return !!document.getElementById("ovlOff");`), "the coach starts"); await tap('[data-act="ovlnext"]');
+await ev(`for (var i=0;i<150;i++) __send([0.67,-0.62,0.41],[0,0,0]); return 1;`); await sleep(500);
+const off = parseInt(await ev(`return document.getElementById("ovlOff").textContent;`), 10); ok(off <= 8, "in the second Epley position the angle is close to the target: " + off); ok(!/\bpass\b(?! or)|correct/i.test(await T.text()), "no pass or fail"); await shot("air-run"); await T.theme(true); await sleep(200); await shot("air-run-dark"); await T.theme(false);
+await ev(`__air.L.connection({connected:false,reason:"disconnected"}); return 1;`); ok(await until(`return /Calibrate again/.test(document.getElementById("smdOtos").innerText);`), "a dropped AirPod stops it and asks to calibrate again");
+await ev(`OTOS.close(); return 1;`);
+/* Gestures act on whatever screen is armed. The steps and the shutter are stand-ins with the real screens' classes. */
+await ev(`var d=document.createElement("div"); d.id="surgxScroll"; d.style.cssText="position:fixed;inset:0;overflow:auto;z-index:9000;background:#fff"; d.innerHTML="<div class='sgx-step' style='height:600px'>1</div><div class='sgx-step' style='height:600px'>2 <button id='tick'>tick</button></div><div class='sgx-step' style='height:600px'>3</div>"; document.body.appendChild(d); window.__tick=0; document.getElementById("tick").onclick=function(){__tick++;}; SMD_HEADNAV.boot(); return 1;`);
+ok(await until(`return !!document.getElementById("smdHeadNav");`, 5000), "a head control button appears on operative steps");
+await ev(`document.getElementById("smdHeadNav").click(); return 1;`); await sleep(200);
+const NOD = `var D=Math.PI/180; function w(t){var r=0;[0.6,1.1].forEach(function(t0){ if(t>=t0&&t<t0+0.5) r+=22*Math.PI/0.5*Math.sin(2*Math.PI*(t-t0)/0.5);}); return r;} var a=0; for(var i=0;i<130;i++){var t=i/50, r=w(t); a+=r/50; __send([0,Math.sin(a*D),-Math.cos(a*D)],[-r*D,0,0]);}`;
+await ev(NOD + `return 1;`); await sleep(300);
+ok(await ev(`return Array.from(document.querySelectorAll(".sgx-step")).findIndex(function(x){return x.classList.contains("head-here");});`) >= 0, "two nods move to a step"); ok(await ev(`return __tick;`) === 0, "nothing is ticked");
+await ev(`document.getElementById("surgxScroll").remove(); var b=document.createElement("button"); b.className="erp-shutter"; b.setAttribute("data-act","capture"); window.__shots=0; b.onclick=function(){__shots++;}; document.body.appendChild(b); return 1;`); await sleep(900);
+await ev(`document.getElementById("smdHeadNav").click(); return 1;`); await sleep(200); await ev(`__air.sent+=5;` + NOD + `return 1;`); ok(await until(`return __shots===1;`, 2000), "two nods press the EndoScribe shutter once");
+await ev(`localStorage.removeItem("smd_head_motion"); localStorage.removeItem("smd_otos_live"); return 1;`);
+ok(T.errors.length === 0, "no page errors " + T.errors.slice(0, 2).join(" | "));
+await T.end();
