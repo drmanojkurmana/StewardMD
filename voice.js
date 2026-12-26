@@ -105,6 +105,9 @@
   // Hindi with English medical words, on every tier. smd_voice_hi_model = "0" goes back to the multilingual model.
   var HI_MODEL = "hindi-small-q8_0";
   function hiModelOn() { try { return localStorage.getItem("smd_voice_hi_model") !== "0"; } catch (e) { return true; } }
+  // Kannada and Tamil. OFF until their files are published: smd_voice_kn_ta = "1" turns both on.
+  var SOUTH = { kn: "kannada-small-q8_0", ta: "tamil-small-q8_0" };
+  function southOn() { try { return localStorage.getItem("smd_voice_kn_ta") === "1"; } catch (e) { return false; } }
   // The multilingual weights — the only model safe to decode with language "auto" (the single-language
   // specialists misdetect and emit invalid UTF-8). Used by the Auto first-chunk language probe.
   var PROBE_MODEL = "small-q8_0";
@@ -116,6 +119,7 @@
     // Hindi specialist (flag-gated, every tier): mirrors the Telugu route. Placed FIRST so it wins
     // over both the tiers-off and tiers-on en/hi branches below.
     if (lang === "hi" && hiModelOn()) return HI_MODEL;
+    if (SOUTH.hasOwnProperty(lang) && southOn()) return SOUTH[lang];
     if (!tiersFlagOn()) {
       // Telugu / Auto → the Telugu SPECIALIST even without the tiers flag. MEASURED: the multilingual
       // small hallucinates repeated-syllable garbage on Telugu, while the specialist transcribes Telugu
@@ -154,7 +158,8 @@
     ultimate: [EN_MED_BIG, "large-v3-turbo-q5_0", "telugu-small-q8_0", HI_MODEL]
   };
   function tierModels(tier) {
-    return (TIER_MODELS[tier] || []).filter(modelShown);
+    var l = TIER_MODELS[tier]; if (!l) return [];
+    return (southOn() ? l.concat(SOUTH.kn, SOUTH.ta) : l).filter(modelShown);
   }
   function modelShown(k) { return (k !== HI_MODEL || hiModelOn()) && ((k !== EN_MED && k !== EN_MED_BIG) || enMedOn()); }
   // User-facing branding ONLY — never expose the underlying engine/quant names.
@@ -167,12 +172,14 @@
     // Size is the same q8_0 small geometry as the Telugu specialist; confirm against the published
     // file when it lands (see the TODO in native-bridge.js WHISPER_MODELS).
     "hindi-small-q8_0":    { label: "StewardVoice · Hindi", tag: "हिंदी specialist", mb: 252 },
+    "kannada-small-q8_0":  { label: "StewardVoice · Kannada", tag: "ಕನ್ನಡ specialist", mb: 254 },
+    "tamil-small-q8_0":    { label: "StewardVoice · Tamil", tag: "தமிழ் specialist", mb: 254 },
     // The hands-free quiz listener (option A to D, next, repeat, stop). Owner 2026-12-16: no module names on voice models.
     "tiny-q5_1":           { label: "Hands-free quiz listener", tag: "Quiz commands", mb: 31 },
     "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
-  var MODEL_CODE = { "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
+  var MODEL_CODE = { "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi", "kannada-small-q8_0": "SV-Kannada", "tamil-small-q8_0": "SV-Tamil" };
 
   // Whisper `initial_prompt` — primes the decoder for Indian-English CLINICAL dictation so accented
   // English + drug/organism/lab terms are recognised. Built by REUSE: a high-yield medical seed
@@ -406,8 +413,9 @@
    * device debugging, on the sheet's data-sv attribute and the console, never on screen. */
   var SCRIBE_LANG_KEY = "smd_scribe_lang";
   var LANGS = [["en", "English"], ["auto", "Auto"], ["hi", "हिंदी"], ["te", "తెలుగు"]];
-  function langName(l) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === l) return LANGS[i][1]; return "English"; }
-  function savedLang() { try { var l = localStorage.getItem(SCRIBE_LANG_KEY); return (l === "auto" || l === "hi" || l === "te") ? l : "en"; } catch (e) { return "en"; } }
+  function langs() { return southOn() ? LANGS.concat([["kn", "ಕನ್ನಡ"], ["ta", "தமிழ்"]]) : LANGS; }
+  function langName(l) { for (var L = langs(), i = 0; i < L.length; i++) if (L[i][0] === l) return L[i][1]; return "English"; }
+  function savedLang() { try { var l = localStorage.getItem(SCRIBE_LANG_KEY); return langs().some(function (x) { return x[0] === l; }) ? l : "en"; } catch (e) { return "en"; } }
   function deviceNoun() {
     var ua = navigator.userAgent || "";
     if (/iPad/i.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1)) return "iPad";
@@ -488,7 +496,7 @@
       : "";
     var langMenu = hasW
       ? '<div class="smdv-langs" id="smdvLangs" role="radiogroup" aria-label="Dictation language" hidden>' +
-          LANGS.map(function (l) { return '<button type="button" class="smdv-lang' + (l[0] === dictLang ? " on" : "") + '" role="radio" aria-checked="' + (l[0] === dictLang) + '" data-lang="' + l[0] + '">' + esc(l[1]) + '</button>'; }).join("") +
+          langs().map(function (l) { return '<button type="button" class="smdv-lang' + (l[0] === dictLang ? " on" : "") + '" role="radio" aria-checked="' + (l[0] === dictLang) + '" data-lang="' + l[0] + '">' + esc(l[1]) + '</button>'; }).join("") +
         '</div>'
       : "";
     // Voice model, opposite the language (owner 2026-12-16: "Give model selection option too on other side

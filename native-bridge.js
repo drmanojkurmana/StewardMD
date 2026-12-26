@@ -66,7 +66,10 @@
       // writing after 220 pieces, about 8 s of Telugu. A phone still holding that file is offered an update.
       oldBytes: 264464607 },
     // Hindi with English medical words, trained on both (vault/modules/MaiK Scribe.md). voice.js flag smd_voice_hi_model.
-    "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-mix1-q8_0.bin", sha256: "90aed9ac03560bfe3d7b24efb76f46ecd2b291499f88b114709055de2eb639df", bytes: 265840880, windowPad: 160, standIn: "large-v3-turbo-q5_0" }
+    "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-mix1-q8_0.bin", sha256: "90aed9ac03560bfe3d7b24efb76f46ecd2b291499f88b114709055de2eb639df", bytes: 265840880, windowPad: 160, standIn: "large-v3-turbo-q5_0" },
+    // Kannada and Tamil, health speech (vault/modules/MaiK Scribe.md). voice.js flag smd_voice_kn_ta, off until the files are published.
+    "kannada-small-q8_0": { label: "Whisper Small · Kannada", onlyLanguage: "kn", file: "ggml-kannada-small-med1-q8_0.bin", sha256: "c31724ca901b951a167ff19e8082eb4c6c03b8e8274ea321086c6ae760e937b9", bytes: 265840880, windowPad: 160 },
+    "tamil-small-q8_0": { label: "Whisper Small · Tamil", onlyLanguage: "ta", file: "ggml-tamil-small-med1-q8_0.bin", sha256: "e226faf3913cdf76e02f1502f66d31e2c3a3f4dc53b865375a7b74a5fd1f92ad", bytes: 265840880, windowPad: 160 }
   };
   function whisperOutdated(key, r) { var m = WHISPER_MODELS[key]; return !!(m && m.oldBytes && r && r.installed && r.bytes === m.oldBytes); }
 
