@@ -46,7 +46,8 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "liveHush", returnType: CAPPluginReturnPromise),
         // APPENDED for Endoscopy Clinical Reporting (positional: keep new methods last).
         CAPPluginMethod(name: "clockNow", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "audioInputs", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "audioInputs", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "flushAtPause", returnType: CAPPluginReturnPromise)
     ]
 
     private let engine = WhisperEngine()
@@ -173,6 +174,12 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
     /// Same language/prompt as the running session, so a flushed segment decodes like a stopped one.
     @objc func flushTranscribe(_ call: CAPPluginCall) {
         engine.flushAndTranscribe(language: lastLanguage, initialPrompt: lastPrompt)
+        call.resolve(["ok": true])
+    }
+
+    /// Like flushTranscribe, but only up to a pause, and only when there is one. Safe to call every second.
+    @objc func flushAtPause(_ call: CAPPluginCall) {
+        engine.flushAtPause(language: lastLanguage, initialPrompt: lastPrompt)
         call.resolve(["ok": true])
     }
 

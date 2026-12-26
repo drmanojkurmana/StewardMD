@@ -52,6 +52,16 @@ Whisper only; consultation audio never leaves the phone.
   multilingual weights that is a download, not a swap. `localStorage.setItem("smd_voice_lang_probe","1")`.
 - `smd_voice_continuous` — DEFAULT OFF, needs a device. Native `flushTranscribe` transcribes without
   stopping the mic, so no audio is lost at a chunk seam. Inert on any binary built before it.
+- `smd_voice_one` — DEFAULT OFF (2026-12-26). One model (`one-small-q8_0`) for English, Hindi, Telugu and mixed talk, always
+  decoded with `en`. FAILS CLOSED: the file is not published (empty sha256). Sealed exam, 69 minutes of made-up mixed
+  consultations: 19.7% of words wrong against 28.9% for picking a model per language; English 7.7% against 6.1%. That run cut
+  the sound with the whole recording in view; the phone's live rule was a little weaker in practice.
+  - Cutting: `PauseCut.java` and `PauseCut.swift` must stay the same rule. A cut comes at once at a pause of .72 s after 5 s of
+    sound, else at 15 s at the longest pause, else at the quietest moment. `voice-ambient.js` asks once a second
+    (`flushAtPause`). On a build without it, the 15 s windows stay.
+  - Trap: the loudness limit must stay below the speech. With steady noise or talk without gaps an earlier version put it
+    above the speech and dropped the whole piece (`steady` case in `test/whisper-pause-cut.test.mjs`).
+  - Before turning it on: Pixel and iPhone speed, heat and memory, a native build, then publish the file and pin its sha256.
 - `smd_voice_hi_model` — DEFAULT OFF. Hindi specialist route. FAILS CLOSED: the weights are not
   published, so `native-bridge.js` carries an empty sha256 placeholder. Publish the file, record the
   real sha256 and byte size, rebuild natively, and only then turn this on.

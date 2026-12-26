@@ -331,6 +331,23 @@ final class WhisperEngine {
         }
     }
 
+    /// CONTINUOUS CAPTURE, cut at a pause: hands over the sound up to the last good pause and keeps the rest, or does
+    /// nothing yet (see PauseCut). The cut is made here, not on the worker, so asking every second never piles up.
+    func flushAtPause(language: String, initialPrompt: String) {
+        guard recording, !cancelled else { return }
+        sampleLock.lock()
+        guard let c = PauseCut.find(samples) else { sampleLock.unlock(); return }
+        let piece = Array(samples[c.from..<c.to])
+        let mark = ChunkMark(origin: sampleOrigin, first: consumedSamples + c.from, serial: captureSerial)
+        samples.removeFirst(c.cut)
+        consumedSamples += c.cut
+        sampleLock.unlock()
+        guard !piece.isEmpty else { return }              // nobody spoke
+        work.async { [weak self] in
+            self?.transcribe(audio: piece, language: language, initialPrompt: initialPrompt, flush: true, mark: mark)
+        }
+    }
+
     /// Abort: stop capture, restore session, drop the buffer. No transcription, no final event.
     func cancel() {
         cancelled = true

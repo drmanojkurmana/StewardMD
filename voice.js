@@ -112,7 +112,12 @@
   // multilingual files. smd_voice_en_med = "0" goes back to the previous English models.
   var EN_MED = "small-med2-q8_0", EN_MED_BIG = "large-v3-turbo-med2-q5_0";
   function enMedOn() { try { return localStorage.getItem("smd_voice_en_med") !== "0"; } catch (e) { return true; } }
+  // One model for every language, always decoded with "en" (it was trained that way; the tag does not pick the language it writes).
+  // smd_voice_one = "1" turns it on. OFF: the file is not published and needs a build with flushAtPause.
+  var ONE_MODEL = "one-small-q8_0";
+  function oneModelOn() { try { return localStorage.getItem("smd_voice_one") === "1"; } catch (e) { return false; } }
   function whisperModel(lang) {
+    if (oneModelOn()) return ONE_MODEL;
     // Hindi specialist (flag-gated, every tier): mirrors the Telugu route. Placed FIRST so it wins
     // over both the tiers-off and tiers-on en/hi branches below.
     if (lang === "hi" && hiModelOn()) return HI_MODEL;
@@ -154,11 +159,13 @@
     ultimate: [EN_MED_BIG, "large-v3-turbo-q5_0", "telugu-small-q8_0", HI_MODEL]
   };
   function tierModels(tier) {
+    if (oneModelOn()) return [ONE_MODEL];
     return (TIER_MODELS[tier] || []).filter(modelShown);
   }
-  function modelShown(k) { return (k !== HI_MODEL || hiModelOn()) && ((k !== EN_MED && k !== EN_MED_BIG) || enMedOn()); }
+  function modelShown(k) { return (k !== ONE_MODEL || oneModelOn()) && (k !== HI_MODEL || hiModelOn()) && ((k !== EN_MED && k !== EN_MED_BIG) || enMedOn()); }
   // User-facing branding ONLY — never expose the underlying engine/quant names.
   var MODEL_META = {
+    "one-small-q8_0":      { label: "StewardVoice · All languages", tag: "EN · HI · TE, mixed talk", mb: 252 },
     "small-med2-q8_0":     { label: "StewardVoice · Medical English", tag: "EN, Indian medical speech", mb: 252 },
     "large-v3-turbo-med2-q5_0": { label: "StewardVoice · Medical English Ultra", tag: "EN, Indian medical speech", mb: 547 },
     "small-q8_0":          { label: "StewardVoice · Multilingual", tag: "EN · HI · TE", mb: 252 },
@@ -172,7 +179,7 @@
     "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
-  var MODEL_CODE = { "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
+  var MODEL_CODE = { "one-small-q8_0": "SV-One", "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
 
   // Whisper `initial_prompt` — primes the decoder for Indian-English CLINICAL dictation so accented
   // English + drug/organism/lab terms are recognised. Built by REUSE: a high-yield medical seed
@@ -281,7 +288,7 @@
           // it can land on the wrong language token and the decoder then emits invalid-UTF-8 byte-BPE
           // garbage (U+FFFD wall) instead of Telugu. Auto routes to that specialist (whisperModel()),
           // so pin the decode language to the language the weights were actually fine-tuned for.
-          var decodeLang = (wModel === "telugu-small-q8_0" && (!opts.language || opts.language === "auto")) ? "te" : reqLang;
+          var decodeLang = wModel === ONE_MODEL ? "en" : (wModel === "telugu-small-q8_0" && (!opts.language || opts.language === "auto")) ? "te" : reqLang;
           var wstop = window.SMD_NATIVE.transcribeWhisper({
             language: decodeLang, model: wModel, initialPrompt: opts.initialPrompt || buildInitialPrompt(reqLang), generalHint: !opts.initialPrompt,
             // "te" above is pinned only because of the Telugu specialist. If that file is missing and the
@@ -301,6 +308,7 @@
           // Only exposed when THIS build's plugin actually has flushTranscribe, so callers can just
           // test `session.flush` — on every older binary there is nothing to call and they chunk as before.
           try { if (window.SMD_NATIVE.whisperCanFlush && window.SMD_NATIVE.whisperCanFlush()) _active.flush = function () { window.SMD_NATIVE.flushWhisper(); }; } catch (e) {}
+          try { if (wModel === ONE_MODEL && window.SMD_NATIVE.whisperCanFlushAtPause && window.SMD_NATIVE.whisperCanFlushAtPause()) _active.flushAtPause = function () { window.SMD_NATIVE.flushWhisperAtPause(); }; } catch (e) {}
           if (opts.onState) opts.onState("preparing", _active.engine);
           return _active;
         } catch (e) { /* plugin threw (unavailable) — do NOT auto-cloud */ }
@@ -1134,7 +1142,7 @@
     var VOICE_GROUPS = [
       { key: "everyday", title: "Everyday dictation",
         note: "The default for ward rounds and clinic notes.",
-        keys: [EN_MED, "small-q8_0"] },
+        keys: [ONE_MODEL, EN_MED, "small-q8_0"] },
       { key: "accuracy", title: "Highest accuracy",
         note: "Bigger download, best on difficult audio and accents.",
         keys: [EN_MED_BIG, "large-v3-turbo-q5_0"] },

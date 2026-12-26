@@ -195,4 +195,11 @@ public class WhisperPlugin extends Plugin {
         engine.flushAndTranscribe(lastLanguage, lastPrompt);
         call.resolve(new JSObject().put("ok", true));
     }
+
+    /** Like flushTranscribe, but only up to a pause, and only when there is one. Safe to call every second. */
+    @PluginMethod
+    public void flushAtPause(PluginCall call) {
+        engine.flushAtPause(lastLanguage, lastPrompt);
+        call.resolve(new JSObject().put("ok", true));
+    }
 }

@@ -213,7 +213,7 @@
     // nothing. See the pause() handler below.
     var running = true, paused = false, pausing = false, sentChars = 0, tmr = null, lastTranscript = "";
     var THROTTLE = opts.throttleMs || 1200;
-    var chunkMs = opts.chunkMs || 15000;
+    var chunkMs = opts.chunkMs || 15000, PAUSE_POLL_MS = opts.pausePollMs || 1000, refinedAt = Date.now();
     var refineEveryChunks = opts.refineEveryChunks;
     var onRefine = opts.onRefine;
     // rolling-capture state (Task 5) — see armChunk() below
@@ -354,7 +354,15 @@
       chunkStarted = true;
       if (fbTimer) { clearTimeout(fbTimer); fbTimer = null; }
       if (chunkTimer) clearTimeout(chunkTimer);
+      // One-model sessions: ask once a second; the phone hands over a piece when it finds a good pause (flushAtPause).
+      if (!probing && curSession && typeof curSession.flushAtPause === "function") { chunkTimer = setTimeout(pollPause, PAUSE_POLL_MS); return; }
       chunkTimer = setTimeout(closeChunk, probing ? probeMs : chunkMs);
+    }
+    function pollPause() {
+      chunkTimer = null;
+      if (!running || paused || pausing || stopping || !curSession || !curSession.flushAtPause) return;
+      try { curSession.flushAtPause(); } catch (e) {}
+      chunkTimer = setTimeout(pollPause, PAUSE_POLL_MS);
     }
     function closeChunk() {
       chunkTimer = null; if (fbTimer) { clearTimeout(fbTimer); fbTimer = null; }
@@ -466,7 +474,11 @@
       if (chunkTimer) { clearTimeout(chunkTimer); chunkTimer = null; }
       foldChunk(chunkText);
       tick(fullTranscript, false);
-      if (onRefine && needsRefine({ chunkN: chunkN, refineEveryChunks: refineEveryChunks, final: false })) {
+      // Pieces cut at a pause are shorter than a window: redraft the note as often in time as before, not once per so many pieces.
+      var byTime = curSession && typeof curSession.flushAtPause === "function", t = Date.now();
+      var due = byTime ? refineEveryChunks > 0 && t - refinedAt >= refineEveryChunks * chunkMs : needsRefine({ chunkN: chunkN, refineEveryChunks: refineEveryChunks, final: false });
+      if (onRefine && due) {
+        refinedAt = t;
         try { onRefine(fullTranscript); } catch (e) {}
       }
       chunkStarted = false; startChunkTimer();           // next window on the SAME open mic
