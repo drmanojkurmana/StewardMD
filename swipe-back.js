@@ -485,6 +485,7 @@
   }
   // false → nothing left to do at this level, so the caller exits the app.
   function hardwareBack() {
+    try { if (window.SMD_OB3D && window.SMD_OB3D.back()) return true; } catch (e) {}   // the 3D onboarding steps back inside itself
     var wasOpen = drawerIsOpen();
     if (goBack()) { if (wasOpen) _menuClosedAt = Date.now(); return true; }   // incl. closing the menu via .sb-x
     if (moduleOpen()) return true;                                            // inside a module back never exits the app
