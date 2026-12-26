@@ -52,6 +52,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[Osteon]]: Orthopaedics on duty, fracture cards with limits, follow-up dates, theatre tools, lessons; flag `smd_osteon` default ON, free; content ai_drafted pending orthopaedic review
 - [[Otós]]: Ear, Nose and Throat with Hearing, Vertigo, Ear and Scope labs; flag `smd_otos` default ON, free; content ai_drafted pending ENT review
 - [[Tokós]]: OBGYN CTG reading trainer (12 real CTU-UHB traces, FIGO checklist, calipers); flag `smd_tokos` default OFF; content ai_drafted pending obstetrician review
+- [[Accessories]]: Bedside tools with the Watch, AirPods, Pencil, camera and screen (47 items, 18 flags); native parts wait for the Mac
 - [[Endoscopy Lab]]: drawn OGD and colonoscopy simulator (steer, photo set, Forrest, LA, Paris, Boston); flag `smd_endolab` default ON; content ai_drafted
 - [[PrepNucleus]]: exam question bank (NEET-PG / INI-CET, NEET-SS, USMLE), about 1,750 modules, FSRS; flag `smd_prep` default OFF
 - [[Study Studio]] (shown as **NoteBook** since 2026-11-27): PDF library, notebooks, viewer and pen inside PrepNucleus; flag `smd_study` default ON, needs `smd_prep`

@@ -57,3 +57,5 @@ never before the code or the last resume. Sensor events between screen ticks add
   runtime, so device pairing and full iPhone interaction testing remain separate checks.
 
 Existing design and transport detail: `docs/CODE_BLUE_CPR_ASSIST.md`.
+
+See also [[Accessories]] (added 2026-12-27) for the Watch, AirPods, Pencil, camera and timeline tools that open from this module.
