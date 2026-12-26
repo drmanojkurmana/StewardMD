@@ -56,39 +56,58 @@
   // After a few seconds it offers "Continue without 3D", which runs the steps this replaces; the
   // READY_MS timeout below does the same on its own, so nobody is ever stuck on a frozen model.
   var loader = null, slowTimer = 0;
+  // Exact StewardMD mark (traced outlines, same source as vault src/logo.js), filled bottom-up.
+  var MARK_PATH = "M-0.308,-2.585L-0.444,-2.622L-0.591,-2.646L-0.664,-2.650L-0.849,-2.647L-1.024,-2.619L-1.124,-2.591L-1.238,-2.553L-1.371,-2.490L-1.459,-2.438L-1.550,-2.377L-1.667,-2.284L-1.727,-2.225L-1.823,-2.114L-1.924,-1.967L-2.005,-1.814L-2.057,-1.688L-2.105,-1.517L-2.126,-1.397L-2.127,-1.121L-2.109,-0.990L-2.087,-0.899L-2.045,-0.764L-1.990,-0.638L-1.901,-0.488L-1.805,-0.369L-1.636,-0.214L-1.240,0.182L-1.225,0.188L-1.193,0.173L-1.155,0.135L-1.137,0.126L-0.981,-0.009L-0.940,-0.035L-0.925,-0.056L-0.925,-0.071L-0.975,-0.129L-1.504,-0.655L-1.532,-0.690L-1.591,-0.781L-1.648,-0.905L-1.689,-1.022L-1.710,-1.134L-1.710,-1.363L-1.688,-1.470L-1.639,-1.611L-1.606,-1.688L-1.537,-1.805L-1.463,-1.893L-1.362,-1.993L-1.271,-2.062L-1.191,-2.111L-1.124,-2.143L-1.033,-2.177L-0.942,-2.202L-0.827,-2.221L-0.632,-2.220L-0.520,-2.200L-0.397,-2.162L-0.282,-2.111L-0.170,-2.042L-0.082,-1.967L0.423,-1.457L0.444,-1.445L0.473,-1.445L0.494,-1.454L0.523,-1.484L0.737,-1.639L0.767,-1.666L0.773,-1.678L0.764,-1.704L0.275,-2.193L0.181,-2.299L0.085,-2.378L0.000,-2.438L-0.182,-2.534Z M2.327,-0.849L2.292,-0.890L2.200,-0.977L2.099,-1.058L2.024,-1.108L1.874,-1.183L1.757,-1.227L1.680,-1.247L1.445,-1.284L1.344,-1.284L1.125,-1.249L0.933,-1.191L0.851,-1.153L0.757,-1.100L0.648,-1.021L0.355,-0.770L0.048,-0.516L-0.053,-0.423L-0.187,-0.317L-0.422,-0.112L-0.915,0.292L-1.357,0.665L-1.443,0.715L-1.513,0.740L-1.570,0.755L-1.653,0.762L-1.736,0.762L-1.829,0.749L-1.924,0.711L-1.983,0.673L-2.015,0.670L-2.120,0.743L-2.245,0.849L-2.321,0.902L-2.333,0.920L-2.333,0.931L-2.306,0.961L-2.250,1.002L-2.096,1.087L-2.002,1.124L-1.849,1.158L-1.711,1.171L-1.601,1.166L-1.451,1.140L-1.301,1.093L-1.160,1.021L-1.037,0.931L-0.930,0.836L-0.607,0.568L-0.436,0.416L-0.217,0.238L0.043,0.015L0.150,-0.069L0.295,-0.197L0.517,-0.378L0.595,-0.450L0.711,-0.539L0.883,-0.690L0.994,-0.768L1.062,-0.802L1.202,-0.851L1.309,-0.873L1.478,-0.873L1.636,-0.837L1.736,-0.799L1.830,-0.749L1.968,-0.640L2.004,-0.605L2.027,-0.602L2.327,-0.834Z M1.140,-0.341L1.125,-0.341L1.099,-0.323L0.975,-0.209L0.846,-0.103L0.834,-0.088L0.834,-0.068L0.881,-0.015L1.099,0.198L1.215,0.303L1.733,0.821L1.801,0.918L1.832,0.977L1.871,1.080L1.907,1.219L1.917,1.285L1.916,1.418L1.891,1.563L1.851,1.692L1.810,1.777L1.761,1.854L1.689,1.943L1.601,2.030L1.478,2.118L1.401,2.158L1.254,2.208L1.149,2.227L0.997,2.227L0.851,2.202L0.739,2.165L0.654,2.124L0.495,2.010L-0.194,1.322L-0.200,1.301L-0.197,1.284L-0.167,1.254L-0.141,1.240L-0.095,1.193L-0.009,1.122L0.056,1.059L0.541,0.640L0.541,0.620L0.502,0.567L0.320,0.382L0.300,0.370L0.285,0.370L0.264,0.379L0.148,0.470L0.068,0.549L-0.275,0.836L-0.536,1.066L-0.617,1.144L-0.787,1.290L-0.784,1.313L-0.701,1.401L0.239,2.339L0.322,2.402L0.422,2.466L0.595,2.552L0.689,2.588L0.821,2.624L0.925,2.640L1.043,2.649L1.227,2.640L1.334,2.619L1.484,2.577L1.611,2.521L1.716,2.463L1.857,2.362L1.926,2.303L2.026,2.193L2.096,2.102L2.145,2.027L2.223,1.883L2.277,1.736L2.311,1.601L2.331,1.485L2.331,1.230L2.306,1.088L2.268,0.947L2.243,0.877L2.142,0.677L2.048,0.552L1.663,0.166L1.491,0.007L1.341,-0.150Z";
   function showLoader() {
     if (!D.getElementById("smdOb3dLoaderCss")) {
       var st = D.createElement("style"); st.id = "smdOb3dLoaderCss";
-      st.textContent = "@keyframes smdOb3dSpin{to{transform:rotate(360deg)}}" +
-        "@keyframes smdOb3dBar{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}" +
-        "@keyframes smdOb3dPulse{0%,100%{opacity:.55}50%{opacity:1}}" +
-        "#smdOb3dLoader .ring{width:54px;height:54px;border-radius:50%;border:5px solid rgba(255,250,240,.22);border-top-color:#fffaf0;animation:smdOb3dSpin .9s linear infinite;will-change:transform}" +
-        "#smdOb3dLoader .bar{width:168px;height:5px;border-radius:99px;background:rgba(255,250,240,.18);overflow:hidden}" +
-        "#smdOb3dLoader .bar i{display:block;width:38%;height:100%;border-radius:99px;background:#fffaf0;animation:smdOb3dBar 1.25s ease-in-out infinite;will-change:transform}" +
-        "#smdOb3dLoader .sub{animation:smdOb3dPulse 1.6s ease-in-out infinite;will-change:opacity}" +
-        "@media (prefers-reduced-motion:reduce){#smdOb3dLoader .ring,#smdOb3dLoader .bar i,#smdOb3dLoader .sub{animation:none}}";
+      st.textContent =
+        "@property --smdPct{syntax:'<integer>';initial-value:0;inherits:false}" +
+        "@keyframes smdOb3dFill{0%{transform:translateY(100%)}55%{transform:translateY(38%)}100%{transform:translateY(10%)}}" +
+        "@keyframes smdOb3dCount{0%{--smdPct:0}55%{--smdPct:62}100%{--smdPct:90}}" +
+        "@keyframes smdOb3dShine{0%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}" +
+        "@keyframes smdOb3dFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}" +
+        "#smdOb3dLoader .card{animation:smdOb3dFloat 3.2s ease-in-out infinite;will-change:transform}" +
+        "#smdOb3dLoader .fill{animation:smdOb3dFill 6s cubic-bezier(.22,.61,.21,1) forwards;will-change:transform}" +
+        "#smdOb3dLoader .pct{counter-reset:smdPct var(--smdPct);animation:smdOb3dCount 6s cubic-bezier(.22,.61,.21,1) forwards}" +
+        "#smdOb3dLoader .pct::after{content:counter(smdPct) '%'}" +
+        "#smdOb3dLoader .shine{animation:smdOb3dShine 2.6s ease-in-out infinite;will-change:transform}" +
+        "#smdOb3dLoader.done .fill{animation:none;transform:translateY(0);transition:transform .38s cubic-bezier(.22,.61,.21,1)}" +
+        "#smdOb3dLoader.done .pct{animation:none;--smdPct:100}" +
+        "@media (prefers-reduced-motion:reduce){#smdOb3dLoader .card,#smdOb3dLoader .shine{animation:none}}";
       D.head.appendChild(st);
     }
     loader = D.createElement("div"); loader.id = "smdOb3dLoader";
     loader.setAttribute("role", "status"); loader.setAttribute("aria-live", "polite"); loader.setAttribute("aria-label", "Loading the 3D tour");
-    loader.style.cssText = "position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b3b3a;color:#fffaf0;text-align:center;padding:32px;font-family:inherit;transition:opacity .3s ease";
-    loader.innerHTML = "<div style=\"font-size:21px;font-weight:700;letter-spacing:.2px\">StewardMD</div>" +
-      "<div class=\"ring\" aria-hidden=\"true\"></div>" +
-      "<div style=\"font-size:16px;font-weight:600\">Preparing your 3D tour</div>" +
-      "<div class=\"bar\" aria-hidden=\"true\"><i></i></div>" +
-      "<div class=\"sub\" data-slow style=\"font-size:13.5px;opacity:.75;max-width:280px;line-height:1.45\">Building the capsule and your tools. This takes a few seconds on slower phones.</div>" +
-      "<button type=\"button\" data-skip style=\"display:none;margin-top:6px;padding:11px 20px;border-radius:99px;border:1px solid rgba(255,250,240,.45);background:transparent;color:#fffaf0;font-size:14.5px;font-weight:600\">Continue without 3D</button>";
+    loader.style.cssText = "position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#fffaf0;text-align:center;padding:32px;font-family:inherit;transition:opacity .35s ease;background:linear-gradient(180deg,#06302c 0%,#0b4f49 34%,#177a6e 58%,#a9c8c0 82%,#f3ead8 100%)";
+    var svg = "<svg width='118' height='134' viewBox='-2.55 -2.85 5.1 5.7' aria-hidden='true' style='display:block;filter:drop-shadow(0 14px 22px rgba(3,32,29,.35))'>" +
+      "<defs><clipPath id='smdMarkClip'><path d='" + MARK_PATH + "'/></clipPath>" +
+      "<linearGradient id='smdFillGrad' x1='0' y1='1' x2='0' y2='0'><stop offset='0' stop-color='#d97706'/><stop offset='.55' stop-color='#f59e0b'/><stop offset='1' stop-color='#fde68a'/></linearGradient></defs>" +
+      "<path d='" + MARK_PATH + "' fill='rgba(255,250,240,.16)' stroke='rgba(255,250,240,.55)' stroke-width='.045'/>" +
+      "<g clip-path='url(#smdMarkClip)'><g class='fill'><rect x='-2.55' y='-2.85' width='5.1' height='5.7' fill='url(#smdFillGrad)'/>" +
+      "<rect x='-2.55' y='-2.88' width='5.1' height='.09' fill='rgba(255,255,255,.85)'/></g></g>" +
+      "<path d='" + MARK_PATH + "' fill='none' stroke='rgba(255,250,240,.75)' stroke-width='.035'/></svg>";
+    loader.innerHTML =
+      "<div class='card' style='display:flex;flex-direction:column;align-items:center;padding:34px 44px 28px;border-radius:32px;background:rgba(6,48,44,.34);border:1px solid rgba(255,250,240,.22);box-shadow:0 24px 60px rgba(3,32,29,.35),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;position:relative'>" +
+      "<div class='shine' style='position:absolute;top:0;bottom:0;width:46%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);pointer-events:none'></div>" +
+      svg +
+      "<div class='pct' style='margin-top:20px;font-size:34px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.5px'></div>" +
+      "<div style='margin-top:10px;font-size:15.5px;font-weight:600'>Preparing your 3D tour</div>" +
+      "<div data-slow style='margin-top:6px;font-size:13px;opacity:.78;max-width:250px;line-height:1.45'>StewardMD is building your capsule and tools.</div>" +
+      "<button type='button' data-skip style='display:none;margin-top:16px;padding:11px 20px;border-radius:99px;border:1px solid rgba(255,250,240,.5);background:rgba(255,250,240,.08);color:#fffaf0;font-size:14.5px;font-weight:600'>Continue without 3D</button></div>";
     loader.querySelector("[data-skip]").addEventListener("click", function () { end(null); });
     box.appendChild(loader);
     slowTimer = G.setTimeout(function () {
       if (!loader) return;
       var s = loader.querySelector("[data-slow]"); if (s) s.textContent = "Still loading. You can keep waiting, or continue without the 3D tour.";
       var b = loader.querySelector("[data-skip]"); if (b) b.style.display = "block";
-    }, 4500);
+    }, 6500);
   }
   function hideLoader() {
     G.clearTimeout(slowTimer);
-    if (loader) { var l = loader; loader = null; l.style.opacity = "0"; l.style.pointerEvents = "none"; G.setTimeout(function () { l.remove(); }, 320); }
+    if (loader) { var l = loader; loader = null; l.classList.add("done"); l.style.pointerEvents = "none";
+      G.setTimeout(function () { l.style.opacity = "0"; }, 400);
+      G.setTimeout(function () { l.remove(); }, 760); }
   }
   // A frame gets no safe areas of its own, so they are measured here.
   function insets() {
