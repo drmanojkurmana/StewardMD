@@ -2016,7 +2016,6 @@
     ["snakebite-envenomation", /\b(?:anti[- ]?snake ?venom|asv)\b/i, null],
     ["acute-asthma-adult", /\b(?:acute severe|life[- ]threatening|near[- ]fatal|status) asthma\w*|\basthma\w* (?:acute severe|life[- ]threatening)\b/i, /\b(?:child\w*|paed\w*|ped\w*|kids?|infants?|toddlers?|\d{1,2} ?(?:y|yr|yrs|years?)[- ]?old)\b/i],
     // Signed by the owner, 27 Dec 2026.
-    ["pulmonary-embolism", /^(?=[\s\S]*\b(?:pe|pulmonary embol\w*)\b)(?=[\s\S]*\b(?:hepa?rin|ufh|lmwh|enoxaparin|thromboly\w*|alteplase|tenecteplase|anticoag\w*|doac|apixaban|rivaroxaban)\b)/i, /\b(?:prophyla\w*|prevent\w*|physical (?:exam|examination)|pe teacher)\b/i],
     ["hypoglycaemia-child", /^(?=[\s\S]*\b(?:hypo ?glyc\w*|hypos?\b|low (?:blood )?(?:sugar|glucose)|dextrose|glucagon)\b)(?=[\s\S]*\b(?:child\w*|paed\w*|ped\w*|kids?|toddlers?|boy|girl|\d{1,2} ?kg (?:child|boy|girl|kid)|(?:[1-9]|1[0-5]) ?(?:years?|yrs?|y)[- ]?old)\b)/i, /\b(?:neonat\w*|newborns?|days? old|preterm)\b/i],
     ["bilious-vomiting-infant", /^(?=[\s\S]*\b(?:bilious|green (?:vomit\w*|aspirates?)|bile[- ]stained vomit\w*)\b)(?=[\s\S]*\b(?:bab(?:y|ies)|infants?|neonat\w*|newborns?|\d{1,2} ?(?:days?|weeks?|wks?|months?)[- ]?old)\b)/i, null],
     ["pulmonary-embolism", /^(?=[\s\S]*\b(?:pe|pulmonary embol\w*)\b)(?=[\s\S]*\b(?:hepa?rin|ufh|lmwh|enoxaparin|thromboly\w*|alteplase|tenecteplase|anticoag\w*|doac|apixaban|rivaroxaban)\b)/i, /\b(?:prophyla\w*|prevent\w*|physical (?:exam|examination)|pe teacher)\b|\b(?:dialysis|ventilator|oxygen|o2|niv|bipap|cpap|insulin|ppi|doacs?|noacs?|aspirin|therapy|treatment|dawai|drugs?|tablets?|steroids?|inhibitors?|\w{3,}(?:rin|xaban|statin|pril|sartan|olol|ide|ine|azole|mab|nib|pam|cillin|oxacin|mycin|parin)) pe\b(?=[^?]*$|[^?]*\?)(?![^.?]*\bpulmonary)/i],
@@ -2118,8 +2117,8 @@
     ["dengue", /^(?=[\s\S]*\b(?:fever\w*|febrile)\b)(?=[\s\S]*(?:\b(?:platelets?|plt)\b\D{0,10}(?:[1-9]\d?,?\d{3}|[1-9]\d?(?:\.\d)? ?(?:k|lakh|thousand))\b|\b(?:low|falling|dropping) platelets?\b|\bthrombocytopeni\w*))/i, /\b(?:hepa?rin|enoxaparin|chemo\w*|leuk\w*|itp|pregnan\w*|weeks? pregnant|malaria\w*|falciparum|vivax|scrub|eschar|lepto\w*)\b/i],
     // "28F took 30 paracetamol tablets 4 hours ago" got no page, and "paracetamol overdose" got the general poisoning page (Mac run 2026-12-23).
     ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|acetaminophen|pcm|crocin|dolo|calpol|apap|tylenol)\b)(?=[\s\S]*(?:\b(?:overdos\w*|od|poison\w*|toxicity|ingest\w*|suicid\w*|self[- ]harm)\b|\b\d{2,3} ?(?:[a-z]+ ){0,2}(?:tabs?|tablets?|pills?)\b|\b\d{2,3} ?(?:g|grams?)\b))/i, /\b(?:dose (?:of|for)|dosing|how much|max\w* dose|liver failure|king'?s college)\b/i],
-    ["acute-aortic-syndrome", /\baortic dissection\b|\b(?:tearing|ripping)\b[^.?]{0,40}\b(?:pain|chest|back)\b|\b(?:chest|back) pain\b[^.?]{0,40}\b(?:tearing|ripping)\b|\bpulse (?:deficit|difference)\b|\b(?:bp|blood pressure) difference between (?:the )?arms\b/i, /\baortic (?:stenosis|regurg\w*|valve)\b/i],
-    ["acute-chest-pain-assessment", /\bchest (?:pain|discomfort|tightness|heaviness|pressure)\b/i, /\b(?:child\w*|paed\w*|trauma|stab\w*|rib fracture\w*|costochondr\w*|herpes|zoster|shingles)\b/i],
+    ["acute-aortic-syndrome", /^(?![\s\S]*\b(?:no|not|without|nil)\b[^.?]{0,12}\b(?:tearing|ripping)\b)[\s\S]*(?:\b(?:tearing|ripping)\b[^.?]{0,40}\b(?:pain|chest|back)\b|\b(?:chest|back) pain\b[^.?]{0,40}\b(?:tearing|ripping)\b)/i, /\baortic (?:stenosis|regurg\w*|valve)\b|\b(?:muscle|ligament|meniscus|tendon|child\w*|slurr\w*|hemipar\w*|facial droop|weakness)\b/i],
+    ["acute-chest-pain-assessment", /\bchest (?:pain|discomfort|tightness|heaviness|pressure)\b/i, /\b(?:child\w*|paed\w*|trauma|stab\w*|rib fracture\w*|costochondr\w*|herpes|zoster|shingles|pleuritic|ha?emoptysis|calf|dvt|tearing|ripping|pe|stemi|nstemi)\b/i]
   ];
   var LOW_SUGAR_SIGNS = /\b(?:shak(?:ing|y)|trembl\w*|tremors?|sweat\w*|sweting|drows\w*|confus\w*|unconscious|unresponsive|fitting|seiz\w*)\b/i, SUGAR_DRUG = /\b(?:insulin|glargine|glimepiride|gliclazide|glibenclamide|glipizide|sulfonylurea)\b/i;
   var KNOWN = /\b(?:k\/?c\/?o|known case of|h\/o|history of)\b[^.,;]{0,40}/ig;   // background illness, not what is being asked
@@ -3540,7 +3539,7 @@
   var LOW_K = /\b(?:k\+?|potassium)(?![a-z])\D{0,6}(?:[12](?:\.\d+)?|3(?:\.[0-4]\d?)?)(?![\d.]*\d)/i;
   var FACTS = [
     // In the owner's signed words, 27 Dec 2026.
-    { now: /\b(?:methergin\w*|(?:methyl)?ergomet\w*)\b/i, all: /\bbefore (?:the )?(?:delivery|birth|baby|second twin|2nd twin)\b|\b(?:undelivered|baby not (?:yet )?(?:out|born|delivered))\b/i,
+    { kid: 1, now: /\b(?:methergin\w*|(?:methyl)?ergomet\w*)\b/i, all: /\bbefore (?:the )?(?:delivery|birth|baby|second twin|2nd twin)\b|\b(?:undelivered|baby not (?:yet )?(?:out|born|delivered))\b/i,
       say: "**Never give ergometrine (Methergine) before delivery of the baby, and exclude a second twin.**", from: [["induction-of-labour-and-labour-care", /^never give ergometrine/i]] },
     { kid: 1, now: /\b(?:purgativ\w*|laxativ\w*|enemas?|castor oil|dulcolax|cremaffin|lactulose)\b/i, and: /\bappendi\w*/i, not: /\bappendic?ectomy|\bpost ?-?op\w*/i,
       say: "**Never give purgatives, laxatives, or enemas when acute appendicitis is suspected.**", from: [["acute-appendicitis", /^never give purgatives/i]] },
@@ -3552,7 +3551,7 @@
       say: "**Ludwig's angina is an airway emergency: admit immediately, call ENT/anaesthesia, secure the airway early, and start broad-spectrum IV antibiotics.**", from: [["deep-neck-space-infection", /^ludwig's angina \(bilateral/i]] },
     { kid: 1, now: /\bsupracondylar\b/i, all: /\b(?:puls\w*[^.?]{0,20}(?:nahi|not|absent|feeble|weak)|(?:no|absent|feeble|weak)(?: \w+)? puls\w*|pulseless|cold|pale)\b/i,
       say: "**Cold, pale, pulseless hand: emergency reduction and percutaneous pinning in theatre immediately, with urgent vascular surgery standby.**", from: [["distal-radius-fracture", /^supracondylar humerus fracture with a cold/i]] },
-    { now: /\b(?:spinal (?:ana?esth\w*|block)?|epidural|sab|neuraxial)\b/i, all: /\b(?:plate?lets?|plt)\b[^.?;]{0,14}?(?:\b[1-4]?\d ?(?:k|,?000|x ?10)|\b[1-4]\d\b(?! ?(?:%|yrs?|years?)))/i, not: /\b(?:injur\w*|cord|fracture)\b/i,
+    { now: /\b(?:spinal (?:ana?esth\w*|block)?|epidural|sab|neuraxial)\b/i, all: /\b(?:plate?lets?|plt)\b[^.?;]{0,14}?(?:\b[1-4]?\d ?(?:k|,?000|x ?10)\b|\b[1-4]\d\b(?! ?(?:%|yrs?|years?)))/i, not: /\b(?:injur\w*|cord|fracture)\b/i,
       say: "**Avoid neuraxial block below 50 x 10^9/L platelets.**", from: [["perioperative-anticoagulation-management", /^platelet threshold for neuraxial/i]] },
     { now: /\b(?:rituximab|r-?chop|chemo\w*|wysolone|prednisolone|methylpred\w*)\b/i, and: /\b(?:hbsag|hep(?:atitis)? ?b|hbv|anti-?hbc)\b/i, not: /\b(?:negative|-ve|neg)\b/i,
       say: "**Start prophylactic antiviral (entecavir or tenofovir) in HBsAg-positive patients before rituximab, cytotoxic chemotherapy, or high-dose corticosteroids.**", from: [["chronic-hepatitis-b", /^screen all patients \(HBsAg, anti-HBc\)/i]] },
@@ -3653,7 +3652,7 @@
     { kid: 1, now: /\b(?:o|a|b|ab) ?(?:\+|pos(?:itive)?)(?: blood)?\b|\brh ?(?:\+|pos\w*) blood/i, and: /\b(?:o|a|b|ab|rh) ?(?:-(?:ve)?|neg(?:ative)?)\b/i, all: /\b(?:woman|girl|female|\d{1,2} ?f|pregnan\w*)\b/i, not: /\b(?:baby|newborn|fetus|father|husband|anti-?d)\b/i,
       say: "**No, not as a routine. Give RhD-negative red cells to a girl or woman who could become pregnant.**", from: [["postpartum-haemorrhage", /^red cells: crossmatched/i]] },
     { kid: 1, now: /\bbutton batter\w*|\bdisc batter\w*|\bbutton cell\b/i,
-      say: "**Do not wait. A button battery in the gullet, nose or ear burns through tissue within 2 hours. Get it removed now, and put no drops in.**", from: [], ref: "Reference: standard emergency practice. This is not in the StewardMD Knowledge Base." },
+      say: "**Do not wait. A button battery in the gullet, nose or ear burns through tissue within 2 hours. Get it removed now, and put no drops in.**", from: [["button-battery-ingestion", /^age 12 years or younger: x-ray immediately/i], ["button-battery-ingestion", /^battery in the oesophagus: remove it immediately/i], ["button-battery-ingestion", /^do not induce vomiting/i]] },
     { kid: 1, now: /\bseptal h(?:a)?ematoma\b/i,
       say: "**Drain it today. Left alone, a septal haematoma gets infected and destroys the cartilage.**", from: [], ref: "Reference: standard emergency practice. This is not in the StewardMD Knowledge Base." },
     { kid: 1, now: /\b(?:penetrating (?:eye|ocular|globe)|open globe|globe rupture|ruptured globe|perforat\w* (?:eye|globe))\b/i, all: /\b(?:pad\w*|pressure|bandage|patch\w*|wash\w*|irrigat\w*|drops?|ointment)\b/i,
