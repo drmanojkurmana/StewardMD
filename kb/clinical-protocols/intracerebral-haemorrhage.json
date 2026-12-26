@@ -51,7 +51,7 @@
         "Dabigatran: idarucizumab 5 g IV (two 2.5 g doses). If unavailable, give PCC and consider haemodialysis.",
         "Factor Xa inhibitors (apixaban, rivaroxaban, edoxaban): 4-factor PCC 50 units/kg IV. Andexanet alfa was withdrawn from the US market in December 2025 (excess thrombosis in ANNEXA-I) and is not routinely available in India.",
         "Activated charcoal 50 g orally if a DOAC was taken within the previous 2 hours and the airway is protected.",
-        "Unfractionated heparin: protamine 1 mg per 100 units given in the previous 2 to 3 hours (max 50 mg). Enoxaparin within 8 hours: protamine 1 mg per 1 mg enoxaparin (max 50 mg); 8 to 12 hours: 0.5 mg per 1 mg.",
+        "Unfractionated heparin: protamine 1 mg per 100 units given in the previous 2 to 3 hours (max 50 mg). Enoxaparin within 8 hours: protamine 1 mg per 1 mg enoxaparin (max 50 mg); 8 to 12 hours: 0.5 mg per 1 mg. Give protamine slowly, no more than 50 mg in 10 minutes: faster can cause low blood pressure and bronchospasm (AHA/ASA, 2026).",
         "Antiplatelet-associated ICH: do not transfuse platelets unless emergency surgery is planned (worse outcomes in PATCH)."
       ]
     },
@@ -59,7 +59,7 @@
       "kind": "treatment",
       "title": "Neurosurgery and raised ICP",
       "items": [
-        "Refer immediately for evacuation (with or without EVD): cerebellar ICH of 15 mL or more, brainstem compression, hydrocephalus from ventricular obstruction, or neurological deterioration.",
+        "Refer immediately for evacuation (with or without EVD): cerebellar ICH of 15 mL or more, brainstem compression, hydrocephalus from ventricular obstruction, or neurological deterioration. In cerebellar ICH surgery lowers deaths; better recovery is not proven (AHA/ASA, 2026).",
         "IVH or hydrocephalus with reduced consciousness: external ventricular drain.",
         "Supratentorial lobar haematoma 30 to 80 mL with moderate to severe deficit, GCS 5 to 14, age below 80 and pre-stroke mRS 0 to 1: minimally invasive evacuation within 24 to 48 hours of onset is recommended (AHA/ASA, 2026). ENRICH 2024 showed no benefit for basal ganglia haematomas (cohort stopped for futility). Craniotomy may be life-saving in a deteriorating patient. (Critical Care review, 2025; The Bottom Line, 2024; NICE NG128, 2019.)",
         "Raised ICP: head up 30 degrees, analgesia and sedation, normothermia, osmotherapy bolus (mannitol or hypertonic saline) as a bridge to definitive treatment. Do not give corticosteroids."
@@ -71,7 +71,7 @@
       "items": [
         "Hourly GCS and pupils for the first 24 hours; repeat CT within 24 hours and immediately with any deterioration (haematoma expansion is early).",
         "Swallow screen before oral intake; ECG and troponin; cardiac monitoring.",
-        "VTE: intermittent pneumatic compression from the day of admission; low-dose UFH or LMWH (for example enoxaparin 40 mg SC daily) from 24 to 48 hours once the haematoma is stable. Graduated compression stockings do not help.",
+        "VTE: intermittent pneumatic compression from the day of admission; low-dose UFH or LMWH (for example enoxaparin 40 mg SC daily) from 24 to 48 hours, only after a repeat CT shows a stable haematoma (AHA/ASA, 2026). Graduated compression stockings do not help.",
         "Treat clinical or EEG-confirmed seizures. Do not give prophylactic antiseizure drugs routinely; they may be considered if the EEG shows high-risk patterns (rhythmic or periodic) (AHA/ASA, 2026). Arrange EEG if consciousness is worse than the haematoma explains."
       ]
     },
@@ -109,7 +109,7 @@
   "drugs": [
     {
       "name": "Labetalol",
-      "dose": "10 to 20 mg IV over 1 to 2 minutes, may repeat; then infusion 2 to 8 mg/min",
+      "dose": "10 to 20 mg IV over 1 to 2 minutes, may repeat; then infusion 0.5 to 2 mg/min; maximum 300 mg in total",
       "notes": "Target systolic 130 to 140 mmHg. Avoid in asthma, heart block, bradycardia."
     },
     {
@@ -135,7 +135,7 @@
     {
       "name": "Protamine sulfate",
       "dose": "1 mg per 100 units UFH given in the previous 2 to 3 hours (max 50 mg); 1 mg per 1 mg enoxaparin within 8 hours (max 50 mg)",
-      "notes": "0.5 mg per 1 mg enoxaparin at 8 to 12 hours. Risk of hypotension and anaphylaxis."
+      "notes": "0.5 mg per 1 mg enoxaparin at 8 to 12 hours. Give slowly, no more than 50 mg in 10 minutes. Risk of hypotension and anaphylaxis."
     },
     {
       "name": "Fresh frozen plasma",
@@ -178,6 +178,12 @@
       "title": "Andexanet alfa pulled from US market due to thromboembolic risk",
       "year": 2025,
       "url": "https://www.healio.com/news/cardiology/20251223/andexanet-alfa-pulled-from-us-market-due-to-thromboembolic-risk"
+    },
+    {
+      "org": "Nebraska Stroke Advisory",
+      "title": "Acute Intracerebral Hemorrhage Protocol Guidelines (labetalol dose)",
+      "year": 2021,
+      "url": "https://heart.org/-/media/Files/Affiliates/MWA/Nebraska-ML-Stroke/Hospital-Toolkit/Acute-Intracerebral-Hemorrhage-Protocol-Guidelines.pdf"
     }
   ],
   "review": {
@@ -207,7 +213,7 @@
         {
           "step": "Definitive Medical Management",
           "branch": "Targeted Therapy",
-          "action": "Refer immediately for evacuation (with or without EVD): cerebellar ICH of 15 mL or more, brainstem compression, hydrocephalus from ventricular obstruction, or neurological deterioration."
+          "action": "Refer immediately for evacuation (with or without EVD): cerebellar ICH of 15 mL or more, brainstem compression, hydrocephalus from ventricular obstruction, or neurological deterioration. In cerebellar ICH surgery lowers deaths; better recovery is not proven (AHA/ASA, 2026)."
         },
         {
           "step": "Monitoring & Escalation Thresholds",
@@ -244,7 +250,7 @@
         ],
         [
           "Pharmacotherapy",
-          "Labetalol: 10 to 20 mg IV over 1 to 2 minutes, may repeat; then infusion 2 to 8 mg/min",
+          "Labetalol: 10 to 20 mg IV over 1 to 2 minutes, may repeat; then infusion 0.5 to 2 mg/min; maximum 300 mg in total",
           "-"
         ],
         [
