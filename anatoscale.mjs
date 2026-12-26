@@ -810,6 +810,11 @@ export function buildSearchIndex(manifest) {
     }
   }
 
+  hits.push(
+    { kind: "Cell", title: "Endoplasmic reticulum", subtitle: "Cell organelle (ER)", search: "endoplasmic reticulum er rough smooth ribosomes cell organelle", action: { type: "cell", cellId: "er" } },
+    { kind: "Cell", title: "Mitochondria", subtitle: "Cell organelle, respiratory complexes I to V", search: "mitochondria mitochondrion mito oxphos respiratory complexes cell organelle", action: { type: "cell", cellId: "mito" } }
+  );
+
   const muscles = manifest.muscleNames || [];
   for (let i = 0; i < muscles.length; i++) {
     const name = muscles[i];
@@ -2550,6 +2555,101 @@ function createRuntime() {
     needsRender = true;
   }
 
+  /* ---------- Cell tab: mitochondria + endoplasmic reticulum only ---------- */
+  function renderEndoplasmicReticulum() {
+    clearSceneGroup();
+    const parts = [
+      { key: "rough_er", label: "Rough endoplasmic reticulum", color: 0x4fa3a5, summary: "Flattened membrane sheets studded with ribosomes. Secretory and membrane proteins are made, folded and checked in the lumen." },
+      { key: "smooth_er", label: "Smooth endoplasmic reticulum", color: 0xe0a458, summary: "Tubular membrane without ribosomes. Makes lipids and steroids, detoxifies drugs and stores calcium." },
+      { key: "ribosomes", label: "Ribosomes", color: 0x8a5a44, summary: "Ribosomes on the rough ER translate mRNA into protein that enters the ER lumen." }
+    ];
+    const byKey = {};
+    for (const p of parts) byKey[p.key] = p;
+    function addTube(points, radius, part, flat) {
+      const curve = new THREE.CatmullRomCurve3(points.map((q) => new THREE.Vector3(q[0], q[1], q[2])));
+      const geom = new THREE.TubeGeometry(curve, 64, radius, 12, false);
+      const mat = new THREE.MeshStandardMaterial({ color: part.color, roughness: 0.42, metalness: 0.05 });
+      const mesh = new THREE.Mesh(geom, mat);
+      if (flat) mesh.scale.y = 0.55;
+      mesh.userData = { type: "cellPart", key: part.key, label: part.label, summary: part.summary, dotColor: cssHex(part.color), restPos: mesh.position.clone() };
+      contentGroup.add(mesh);
+      activeMeshes.push(mesh);
+      activeDisposables.push(geom, mat);
+      return mesh;
+    }
+    // Rough ER: stacked wavy sheets around a clear centre.
+    for (let layer = 0; layer < 5; layer++) {
+      const y = -2.6 + layer * 1.3;
+      const r = 4.6 - Math.abs(layer - 2) * 0.55;
+      const pts = [];
+      for (let i = 0; i <= 10; i++) {
+        const a = (i / 10) * Math.PI * 1.55 - Math.PI * 0.78;
+        pts.push([Math.sin(a) * r, y + Math.sin(i * 1.7 + layer) * 0.28, Math.cos(a) * r * 0.62 - 0.6]);
+      }
+      addTube(pts, 0.42, byKey.rough_er, true);
+    }
+    // Smooth ER: branching tubules on the right.
+    const tubules = [
+      [[2.2, -2.4, 0.6], [4.4, -1.8, 1.2], [5.6, -0.4, 0.4], [5.2, 1.2, -0.6]],
+      [[2.6, 0.2, 0.8], [4.8, 0.8, 1.6], [6.0, 2.2, 0.8], [5.4, 3.4, -0.2]],
+      [[1.8, 2.4, 0.2], [3.8, 3.0, 1.0], [5.2, 3.8, 0.2]]
+    ];
+    for (const t of tubules) addTube(t, 0.34, byKey.smooth_er, false);
+    // Ribosomes: small spheres dotted over the rough sheets.
+    const ribGeom = new THREE.SphereGeometry(0.17, 10, 8);
+    const ribMat = new THREE.MeshStandardMaterial({ color: byKey.ribosomes.color, roughness: 0.6, metalness: 0.02 });
+    const ribCount = 130;
+    const ribs = new THREE.InstancedMesh(ribGeom, ribMat, ribCount);
+    const dummy = new THREE.Object3D();
+    let seed = 7;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (let i = 0; i < ribCount; i++) {
+      const layer = Math.floor(rand() * 5);
+      const y = -2.6 + layer * 1.3 + (rand() - 0.5) * 0.5;
+      const r = 4.6 - Math.abs(layer - 2) * 0.55;
+      const a = (rand() * 1.55 - 0.78) * Math.PI;
+      dummy.position.set(Math.sin(a) * r, y + 0.32, Math.cos(a) * r * 0.62 - 0.6 + (rand() - 0.5) * 0.5);
+      dummy.scale.setScalar(0.8 + rand() * 0.5);
+      dummy.updateMatrix();
+      ribs.setMatrixAt(i, dummy.matrix);
+    }
+    ribs.instanceMatrix.needsUpdate = true;
+    ribs.userData = { type: "cellPart", key: "ribosomes", label: byKey.ribosomes.label, summary: byKey.ribosomes.summary, dotColor: cssHex(byKey.ribosomes.color), restPos: ribs.position.clone() };
+    contentGroup.add(ribs);
+    activeMeshes.push(ribs);
+    activeDisposables.push(ribGeom, ribMat);
+    for (const m of activeMeshes) if (meshHidden(m.userData)) m.visible = false;
+    rebuildExplodeCenter();
+    rebuildLabelAnchors();
+    updateScaleBar();
+    updateTelemetry();
+    const b = new THREE.Box3().setFromObject(contentGroup);
+    frameCameraToBox(b, new THREE.Vector3(0.32, 0.16, 1), true);
+    needsRender = true;
+  }
+
+  async function loadCellView(cellId) {
+    state.cellId = cellId === "er" ? "er" : "mito";
+    state.umActive = false;
+    if (state.cellId === "mito") {
+      await loadMoleculeView("mito");
+      return;
+    }
+    const tok = ++loadToken;
+    state.mode = "molecule";
+    state.molId = "er";
+    state.selected = { type: "molecule", molId: "er", title: "Endoplasmic reticulum", subtitle: "Rough and smooth ER" };
+    renderTabs();
+    renderStrip();
+    renderToolbar();
+    renderEndoplasmicReticulum();
+    if (tok !== loadToken) return;
+    setStatus("");
+    renderInspector();
+    renderRail();
+    announce("Endoplasmic reticulum ready");
+  }
+
   async function loadMoleculeView(molId) {
     const tok = ++loadToken;
     state.mode = "molecule";
@@ -2599,15 +2699,13 @@ function createRuntime() {
   function renderTabs() {
     if (!rootEl) return;
     const btns = rootEl.querySelectorAll(".as-tab");
-    const activeTab = state.umActive ? "um" : state.mode;
+    const activeTab = state.mode === "molecule" ? "cell" : state.mode;
     btns.forEach((btn) => {
       const m = btn.getAttribute("data-mode");
       const active = m === activeTab;
       btn.setAttribute("aria-selected", active ? "true" : "false");
       btn.tabIndex = active ? 0 : -1;
     });
-    rootEl.classList.toggle("is-um", state.umActive);
-    if (umHudEl) umHudEl.hidden = !state.umActive;
   }
 
   function currentUmChain() {
@@ -3181,10 +3279,10 @@ function createRuntime() {
 
   function renderStrip() {
     if (!stripEl || !manifest) return;
-    stripEl.classList.toggle("is-wrap", !state.umActive && state.mode !== "molecule");
-    if (state.umActive) {
-      stripEl.innerHTML = UM_CHAINS.map((c) =>
-        '<button type="button" class="as-pill' + (c.id === state.umChainId ? " is-active" : "") + '" data-um-chain="' + esc(c.id) + '" aria-pressed="' + (c.id === state.umChainId ? "true" : "false") + '">' + esc(c.label) + "</button>"
+    stripEl.classList.toggle("is-wrap", true);
+    if (state.mode === "molecule") {
+      stripEl.innerHTML = [["mito", "Mitochondria", "#e0a458"], ["er", "Endoplasmic reticulum", "#4fa3a5"]].map(([id, label, dot]) =>
+        '<button type="button" class="as-pill' + (state.cellId === id ? " is-active" : "") + '" data-cell="' + id + '" aria-pressed="' + (state.cellId === id ? "true" : "false") + '"><span class="as-pill-dot" style="--dot:' + dot + '"></span>' + esc(label) + "</button>"
       ).join("");
       return;
     }
@@ -3203,10 +3301,6 @@ function createRuntime() {
     } else if (state.mode === "organ") {
       stripEl.innerHTML = manifest.organs.map((o) =>
         '<button type="button" class="as-pill' + (o.id === state.organId ? " is-active" : "") + '" data-organ="' + esc(o.id) + '" aria-pressed="' + (o.id === state.organId ? "true" : "false") + '"><span class="as-pill-dot" style="--dot:' + cssHex(colorHexForKey(o.id, 0x42cdb5)) + '"></span>' + esc(o.title) + "</button>"
-      ).join("");
-    } else {
-      stripEl.innerHTML = UM_CHAINS.map((c) =>
-        '<button type="button" class="as-pill' + (c.id === state.umChainId ? " is-active" : "") + '" data-um-chain="' + esc(c.id) + '" aria-pressed="' + (c.id === state.umChainId ? "true" : "false") + '">' + esc(c.label) + "</button>"
       ).join("");
     }
   }
@@ -3232,30 +3326,6 @@ function createRuntime() {
         parts.push('<label class="as-slider-ctl"><span>BPM</span><input type="range" id="asBpmInput" min="45" max="140" value="' + state.heartBpm + '" aria-label="Heart rate BPM" /></label>');
       }
       parts.push('<button type="button" class="as-tool-btn as-tool-sheet-only" data-tool="sheet" aria-pressed="' + (state.sheetOpen ? "true" : "false") + '">Parts</button>');
-    } else {
-      const meta = manifest.molecules.find((m) => m.id === state.molId);
-      const data = state.loadedMols[state.molId];
-      if (meta && meta.hasCut) {
-        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleCut" aria-pressed="' + (state.molCut ? "true" : "false") + '">' + (state.molCut ? "Cutaway" : "Whole") + "</button>");
-      }
-      if (primaryLigandGroups.length) {
-        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleDock" aria-pressed="' + (state.molDocked ? "true" : "false") + '">' + (state.molDocked ? "Drug on" : "Drug off") + "</button>");
-      }
-      if (meta && meta.variant !== "mito" && meta.variant !== "nucleosome") {
-        parts.push('<button type="button" class="as-tool-btn is-primary" data-tool="focusSite">Pocket</button>');
-      }
-      if (meta && meta.hasMembrane) {
-        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleMem" aria-pressed="' + (state.molMembrane ? "true" : "false") + '">Membrane</button>');
-      }
-      if (meta && meta.variant === "dualstate") {
-        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleOct" aria-pressed="' + (state.octState === "inward" ? "true" : "false") + '">' + (state.octState === "outward" ? "Blood-open" : "Cell-open") + "</button>");
-      }
-      if (data && data.gprot) {
-        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleGprot" aria-pressed="' + (state.molGprot ? "true" : "false") + '">Gs protein</button>');
-      }
-      if (hasCompareLigands()) {
-        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleCompare" aria-pressed="' + (state.molCompare ? "true" : "false") + '">Compare</button>');
-      }
     }
 
     toolbarEl.innerHTML = parts.join("");
@@ -3269,22 +3339,6 @@ function createRuntime() {
     let title = "AnatoScale";
     let sub = "";
     let body = "";
-
-    if (state.umActive) {
-      const chain = currentUmChain();
-      const molMeta = manifest.molecules.find((m) => m.id === chain.molId);
-      const organMeta = manifest.organs.find((o) => o.id === chain.organId);
-      sheetTitleEl.textContent = "\u03bcM\u00b7Atlas \u00b7 " + chain.label;
-      sheetSubEl.textContent = "Continuous zoom: 1.7 m to 12 nm";
-      sheetBodyEl.innerHTML =
-        '<p class="as-summary">Drag the timeline scrubber to zoom continuously inside a single human body from macro anatomy down into the molecular drug pocket. Drag on the 3D scene at any depth to pause and orbit freely.</p>' +
-        '<div class="as-sec-label">Pathway stops</div><div class="as-jump-list">' +
-          '<button type="button" class="as-jump" data-um-jump="0"><span>Full human body</span><small>1.7 m</small></button>' +
-          '<button type="button" class="as-jump" data-um-jump="0.48"><span>' + esc(organMeta ? organMeta.title : chain.organId) + '</span><small>' + esc(formatUmScale(0.48, chain.id)) + '</small></button>' +
-          '<button type="button" class="as-jump" data-um-jump="1"><span>' + esc(molMeta ? molMeta.title : chain.molId) + '</span><small>12 nm</small></button>' +
-        "</div>";
-      return;
-    }
 
     if (state.mode === "whole") {
       const sel = state.selected;
@@ -3377,11 +3431,13 @@ function createRuntime() {
           }).join("") + "</ul>";
       }
     } else {
-      const meta = manifest.molecules.find((m) => m.id === state.molId);
+      const meta = state.molId === "er"
+        ? { id: "er", title: "Endoplasmic reticulum", target: "Rough and smooth ER", drugClass: "Cell organelle", category: "Cell", summary: "Schematic endoplasmic reticulum: rough ER sheets studded with ribosomes make and fold secretory and membrane proteins; smooth ER tubules make lipids and detoxify. Tap a part, or Remove it to see deeper parts.", ligands: [], organs: [], source: "Schematic teaching model, not to scale." }
+        : manifest.molecules.find((m) => m.id === state.molId);
       if (meta) {
         const sel = state.selected;
-        title = sel && (sel.type === "mitoComplex" || sel.type === "subunit" || sel.type === "nucleo") ? sel.label : meta.title;
-        sub = sel && sel.summary ? meta.title : meta.drugClass;
+        title = sel && (sel.type === "mitoComplex" || sel.type === "subunit" || sel.type === "nucleo" || sel.type === "cellPart") ? sel.label : (meta.id === "mito" ? "Mitochondria" : meta.title);
+        sub = sel && sel.summary ? (meta.id === "mito" ? "Mitochondria" : meta.title) : meta.drugClass;
         const summary = sel && sel.summary ? sel.summary : meta.summary;
         body += '<div class="as-meta-row"><span class="as-code">' + esc(meta.category) + "</span></div>";
         body += '<p class="as-summary">' + esc(summary) + "</p>";
@@ -3432,13 +3488,10 @@ function createRuntime() {
     if (!infoBodyEl || !manifest) return;
     const activeMol = state.mode === "molecule" ? manifest.molecules.find((m) => m.id === state.molId) : null;
     let html = '<div class="as-credit-block"><p>Educational reference only. Not for clinical diagnosis or patient care decisions.</p></div>';
-    html += '<div class="as-sec-label">Anatomy attribution</div><div class="as-credit-block"><p>' + esc(CREDIT_ANATOMY) + '</p><p>' + esc(CREDIT_ORGANS) + '</p><p>' + esc(CREDIT_MOLECULES) + "</p></div>";
+    html += '<div class="as-sec-label">Anatomy attribution</div><div class="as-credit-block"><p>' + esc(CREDIT_ANATOMY) + '</p><p>' + esc(CREDIT_ORGANS) + "</p></div>";
     if (activeMol) {
       html += '<div class="as-sec-label">Active structure source</div><div class="as-credit-block"><p><b>' + esc(activeMol.title) + ':</b> ' + esc(activeMol.source) + "</p></div>";
     }
-    html += '<div class="as-sec-label">All molecular coordinate sources (wwPDB, CC0)</div><ul class="as-source-list">' +
-      manifest.molecules.map((m) => "<li><b>" + esc(m.title) + ":</b> " + esc(m.source) + "</li>").join("") +
-      "</ul>";
     infoBodyEl.innerHTML = html;
   }
 
@@ -3472,6 +3525,8 @@ function createRuntime() {
       loadOrganView(a.organId);
     } else if (a.type === "organPart") {
       loadOrganView(a.organId, { selectPart: { key: a.key, side: a.side, fma: a.fma } });
+    } else if (a.type === "cell") {
+      loadCellView(a.cellId);
     } else if (a.type === "molecule") {
       state.mode = "whole";
       renderTabs();
@@ -3698,7 +3753,7 @@ function createRuntime() {
               '<div class="as-tabs" role="tablist" aria-label="Scale level">' +
                 '<button type="button" class="as-tab" role="tab" data-mode="whole" aria-selected="true"><span class="as-tab-long">Whole </span>Body</button>' +
                 '<button type="button" class="as-tab" role="tab" data-mode="organ" aria-selected="false" tabindex="-1">Organs</button>' +
-                '<button type="button" class="as-tab" role="tab" data-mode="um" aria-selected="false" tabindex="-1">μM·Atlas</button>' +
+                '<button type="button" class="as-tab" role="tab" data-mode="cell" aria-selected="false" tabindex="-1">Cell</button>' +
               "</div>" +
               '<button type="button" class="as-icon-btn as-header-theme" id="asThemeBtn" aria-label="' + (state.theme === "light" ? "Switch to dark mode" : "Switch to light mode") + '">' + (state.theme === "light" ? ICO.moon : ICO.sun) + "</button>" +
               '<button type="button" class="as-icon-btn" id="asSearchBtn" aria-label="Search anatomy">' + ICO.search + "</button>" +
@@ -3720,7 +3775,6 @@ function createRuntime() {
           '<div class="as-scalebar" id="asScalebar"></div>' +
           '<div class="as-telemetry" id="asTelemetry" hidden></div>' +
           '<div class="as-toolbar" id="asToolbar" role="toolbar" aria-label="View controls"></div>' +
-          '<div class="as-um-hud" id="asUmHud" hidden role="region" aria-label="μM·Atlas micro to macro player"></div>' +
           '<div class="as-status" id="asStatus" hidden></div>' +
         "</div>" +
         '<aside class="as-sheet" id="asSheet" aria-label="Inspector">' +
@@ -4250,7 +4304,7 @@ function createRuntime() {
       const btn = e.target.closest(".as-tab");
       if (!btn) return;
       const nextMode = btn.getAttribute("data-mode");
-      const currentTab = state.umActive ? "um" : state.mode;
+      const currentTab = state.mode === "molecule" ? "cell" : state.mode;
       if (nextMode === currentTab) return;
       switchMode(nextMode);
     });
@@ -4272,9 +4326,9 @@ function createRuntime() {
 
     // Specimen strip
     stripEl.addEventListener("click", (e) => {
-      const umc = e.target.closest("[data-um-chain]");
-      if (umc) {
-        loadUmJourney(umc.getAttribute("data-um-chain"));
+      const cellBtn = e.target.closest("[data-cell]");
+      if (cellBtn) {
+        loadCellView(cellBtn.getAttribute("data-cell"));
         return;
       }
       const lb = e.target.closest("[data-layer]");
@@ -4568,12 +4622,12 @@ function createRuntime() {
   }
 
   function switchMode(nextMode) {
-    if (nextMode === "molecule") nextMode = "whole"; // Mol section removed; muM-Atlas held pending owner decision
+    if (nextMode === "molecule" || nextMode === "um") nextMode = "whole"; // Mol and muM-Atlas removed; Cell keeps ER + mitochondria
     state.isolatedKey = null;
     state.selected = null;
     if (window.innerWidth < 768) state.sheetOpen = false;
-    if (nextMode === "um") {
-      loadUmJourney(state.umChainId || "cardiac");
+    if (nextMode === "cell") {
+      loadCellView(state.cellId || "mito");
       return;
     }
     state.umActive = false;
@@ -4584,7 +4638,7 @@ function createRuntime() {
     renderTabs();
     if (nextMode === "whole") loadWholeBodyView();
     else if (nextMode === "organ") loadOrganView(state.organId || "heart");
-    else loadWholeBodyView();
+    else loadMoleculeView(state.molId || "statin");
   }
 
   async function open(opts) {
@@ -4605,10 +4659,12 @@ function createRuntime() {
       return false;
     }
 
-    if (opts && opts.mode === "organ" && opts.organId) {
+    if (opts && opts.mode === "cell") {
+      await loadCellView(opts.cellId || "mito");
+    } else if (opts && opts.mode === "organ" && opts.organId) {
       await loadOrganView(opts.organId);
     } else {
-      if (opts && opts.mode === "molecule") announce("The Molecules section has been removed. Showing the whole body.");
+      if (opts && (opts.mode === "molecule" || opts.mode === "um")) announce("That section has been removed. Showing the whole body.");
       state.mode = "whole";
       renderTabs();
       await loadWholeBodyView();
@@ -4621,8 +4677,8 @@ function createRuntime() {
   }
 
   function openMolecule(id, opts) {
-    // Mol section removed (owner 2026-12-25): old calls open the whole body
-    // instead of crashing. Organelles live on inside muM-Atlas.
+    // Mol and muM-Atlas removed (owner 2026-12-27): old calls open the whole
+    // body instead of crashing. ER + mitochondria live in the Cell tab.
     return open(Object.assign({}, opts, { mode: "molecule", molId: id }));
   }
 

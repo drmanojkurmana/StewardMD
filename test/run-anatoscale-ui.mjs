@@ -191,8 +191,8 @@ try {
   ok(wbFrame && wbFrame.lit > 10, `Whole Body renders lit pixels (${wbFrame && wbFrame.lit})`);
   await shot("02-wholebody-430.png");
   const tabLabels = await ev(`return Array.from(document.querySelectorAll('.as-tab')).map(function(x){return x.textContent.trim();});`);
-  ok(tabLabels.length === 3 && !tabLabels.some(function(x){return /Mol/.test(x);}),
-    "Mol section removed: tabs are Body / Organs / muM-Atlas only (" + tabLabels.join(" | ") + ")");
+  ok(tabLabels.length === 3 && tabLabels[2] === "Cell" && !tabLabels.some(function(x){return /Mol|Atlas/.test(x);}),
+    "Mol and muM-Atlas removed: tabs are Body / Organs / Cell only (" + tabLabels.join(" | ") + ")");
 
   // Verify credit is NOT permanently overlaid on the main viewport
   const creditOnStage = await ev(`
@@ -376,31 +376,21 @@ try {
   await until(`var s=window.ANATOSCALE._state; return s.open && s.mode === 'whole' && !s.loadingMsg && s.meshCount > 0;`, 30000);
   ok((await ev(`return window.ANATOSCALE._state.mode;`)) === "whole", "openMolecule lands on Body (Mol section removed)");
 
-  // 3b. μM·Atlas continuous single-human zoom (1.7 m <-> 12 nm in one 3D scene)
-  await ev(`document.querySelector('.as-tab[data-mode="um"]').click(); return 1;`);
-  await until(`var s=window.ANATOSCALE && window.ANATOSCALE._state; return !!(s && s.umActive && s.umReady && !s.loadingMsg);`, 45000);
-  const umShown = await ev(`return document.getElementById('asUmHud').hidden === false && document.querySelectorAll('[data-um-chain]').length === 4;`);
-  ok(umShown === true, "μM·Atlas continuous zoom HUD and 4 pathways render");
-  await ev(`window.ANATOSCALE.setTheme('light'); return 1;`);
-  await sleep(160);
-  const umSet = async (val) => {
-    await ev(`var sc=document.getElementById('asUmScrubber'); sc.value='${val}'; sc.dispatchEvent(new Event('input', { bubbles: true })); return 1;`);
-    await sleep(220);
-    return await ev(`return window.ANATOSCALE._readFrame();`);
-  };
-  const umF0 = await umSet(0);
-  await shot("11-um-zoom-000-human.png");
-  const umF28 = await umSet(280);
-  await shot("11-um-zoom-028-chest.png");
-  const umF48 = await umSet(480);
-  await shot("11-um-zoom-048-heart.png");
-  const umF90 = await umSet(900);
-  await shot("11-um-zoom-090-molecule.png");
-  ok(umF0 && umF28 && umF48 && umF90 && umF0.lit > 10 && umF48.lit > 10 && umF90.lit > 10 && umF0.hash !== umF28.hash && umF28.hash !== umF48.hash && umF48.hash !== umF90.hash, "μM·Atlas zooms continuously from human -> chest -> heart -> molecule in one scene");
-  const scrubberOk = await ev(`return Math.abs(window.ANATOSCALE._state.umT - 0.9) < 0.02 && window.ANATOSCALE._state.umPlaying === false;`);
-  ok(scrubberOk === true, "μM·Atlas scrubber seeks directly to 90% and pauses auto-play");
+  // 3b. Cell tab: mitochondria + endoplasmic reticulum only (Mol/muM removed)
+  await ev(`document.querySelector('.as-tab[data-mode="cell"]').click(); return 1;`);
+  await until(`var s=window.ANATOSCALE && window.ANATOSCALE._state; return !!(s && s.mode === 'molecule' && s.molId === 'mito' && !s.loadingMsg && s.meshCount > 0);`, 45000);
+  await shot("11-cell-mitochondria.png");
+  const cellPills = await ev(`return Array.from(document.querySelectorAll('[data-cell]')).map(function(x){return x.textContent.trim();});`);
+  ok(cellPills.length === 2 && /Mitochondria/.test(cellPills[0]) && /Endoplasmic reticulum/.test(cellPills[1]),
+    "Cell strip is Mitochondria / Endoplasmic reticulum only (" + cellPills.join(" | ") + ")");
+  await ev(`document.querySelector('[data-cell="er"]').click(); return 1;`);
+  await until(`var s=window.ANATOSCALE._state; return s.molId === 'er' && s.meshCount > 0 && !s.loadingMsg;`, 30000);
+  await sleep(300);
+  await shot("11-cell-endoplasmic-reticulum.png");
+  const erTitle = await ev(`return document.getElementById('asSheetTitle').textContent;`);
+  ok(/Endoplasmic reticulum/.test(erTitle), "ER sheet title shows (" + erTitle + ")");
   await ev(`document.querySelector('.as-tab[data-mode="organ"]').click(); return 1;`);
-  await until(`return !window.ANATOSCALE._state.umActive && !window.ANATOSCALE._state.loadingMsg;`, 30000);
+  await until(`return window.ANATOSCALE._state.mode === 'organ' && !window.ANATOSCALE._state.loadingMsg;`, 30000);
 
   // 4. Unified search + empty state + Escape close
   await ev(`document.getElementById('asSearchBtn').click(); return 1;`);

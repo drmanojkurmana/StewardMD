@@ -175,6 +175,8 @@ test("unified search index covers organs, parts, and 201 muscles (no Mol section
   assert.equal(idx.filter((x) => x.kind === "Organ").length, 6);
   assert.equal(idx.filter((x) => x.kind === "Muscle").length, 201);
   assert.equal(idx.filter((x) => x.kind === "Molecule" || x.kind === "Organelle").length, 0);
+  assert.ok(idx.some((x) => x.kind === "Cell" && /Endoplasmic reticulum/.test(x.title) && x.search.includes(" er ")), "search finds ER");
+  assert.ok(idx.some((x) => x.kind === "Cell" && x.title === "Mitochondria"), "search finds mitochondria");
   assert.ok(idx.some((x) => x.subtitle.includes("FMA")));
 });
 
