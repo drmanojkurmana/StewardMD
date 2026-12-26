@@ -115,10 +115,13 @@ Applied by `atlas-pipeline/bp3d_import.py` on top of the Human Atlas packaging:
    FJ2013 (dup of FJ1846, celiac artery), FJ2386 (dup of FJ1916), FJ2394 (dup of FJ1924),
    FJ2553 (dup of FJ1465, tendinous arch of levator ani), FJ2769 (dup of FJ2440, cricoid
    cartilage), FJ3201 (dup of FJ2772, hyoid bone). 2,227 of 2,234 meshes ship.
-3. **Corrected 11 display-system labels** in Human Atlas's curated system table that filed
+3. **Corrected 43 display-system labels** in Human Atlas's curated system table that filed
    nervous-system parts under "cardiac" or "sensory" (third, fourth and both lateral
    ventricles, the interventricular foramen, choroid plexus, both flexor retinacula of the
-   wrist, both lacrimal bones). The full list is in `atlas/3d/provenance.json`
+   wrist, both lacrimal bones), 28 muscles under "skeletal", "respiratory" or "connective"
+   (tibialis anterior and posterior, the three fibulares, subscapularis, levator scapulae,
+   tensor fasciae latae, the pharyngeal constrictors and the other pharyngeal muscles; the FMA
+   concept "muscle organ" lists them all), the iliotibial tracts and both gums. The full list is in `atlas/3d/provenance.json`
    (`system_corrections`).
 4. **Added** a body-region label per mesh (from FMA container-concept membership, falling back
    to height bands) and the mapping to RadioAnatome canonical ids (`atlas-pipeline/bp3d-map.json`).

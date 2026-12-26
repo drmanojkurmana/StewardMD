@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Puts right the parts that the source datasets name for the wrong side (left is +x). Run after every rebuild of atlas/3d/manifest.json:
+/* Puts right the parts that the source datasets name for the wrong side (left is +x) or file under the wrong system. Run after every rebuild of atlas/3d/manifest.json:
    node atlas-pipeline/atlas3d_sides.mjs   It looks at where each part lies, so a second run changes nothing. test/atlas3d-sides.test.mjs watches over it. */
 import { readFileSync, writeFileSync } from "node:fs";
 const FILE = "atlas/3d/manifest.json", raw = readFileSync(FILE, "utf8"), man = JSON.parse(raw), P = man.parts, at = new Map(P.map((p, i) => [p[0], i]));
@@ -14,4 +14,12 @@ for (const [x, y] of PAIRS) {
   move(i, fa, fb); move(j, fb, fa); n++; console.log("exchanged", x, y, "->", a[1], "/", b[1]);
 }
 for (const [x, like] of ALONE) { const i = at.get(x), a = P[i], b = P[at.get(like)]; if (side(a) === lies(a)) continue; move(i, a[2], b[2]); console.log("renamed", x, a[1], "->", b[1]); a[1] = b[1]; a[2] = b[2]; n++; }
+// Muscles, gums and a band of fascia that the source's display table files as skeleton, airway or ligament. The source's own FMA concept says which are muscles.
+const SYS = man.systems.map((s) => s.id), refile = (i, sys) => { const k = SYS.indexOf(sys); if (P[i][3] === k) return; console.log("refiled", P[i][1], SYS[P[i][3]], "->", sys); P[i][3] = k; n++; };
+for (const i of own("FMA5022")[2]) if (!P[i][10]) refile(i, "muscular");
+for (const id of ["FJ1423", "FJ1423M"]) refile(at.get(id), "connective");
+for (const id of ["FJ1252", "FJ1253"]) refile(at.get(id), "digestive");
+{ // the skeleton of the lower limb is bones only
+  const L = man.canon.LOWER_LIMB, bones = (l) => l.filter((i) => SYS[P[i][3]] === "skeletal"); for (const o of [L, L.left, L.right]) if (o && o.parts && bones(o.parts).length < o.parts.length) { o.parts = bones(o.parts); n++; }
+}
 if (n) writeFileSync(FILE, JSON.stringify(man) + (raw.endsWith("\n") ? "\n" : "")); console.log(n, "corrections");

@@ -183,6 +183,12 @@
       c.parts.forEach(function (p) { (ofPart[p] = ofPart[p] || []).push(c); });
     });
     parts.forEach(function (p) { byId[p.id] = p.i; });
+    // A few parts lie in the file of another system (tibialis anterior in a skeleton file): file id -> the systems it also serves.
+    var guests = {};
+    parts.forEach(function (p) {
+      var c = (m.chunks || [])[p.chunk], s = (m.systems || [])[p.sys];
+      if (c && s && c.system !== s.id) (guests[c.id] = guests[c.id] || {})[s.id] = 1;
+    });
     var canon = m.canon || {};
     Object.keys(canon).forEach(function (cid) {
       var e = canon[cid];
@@ -193,7 +199,7 @@
     return {
       raw: m, parts: parts, concepts: concepts, conceptsOfPart: ofPart, conceptById: conceptById,
       systems: m.systems || [], regions: m.regions || [], canon: canon, fmaToCanon: fmaToCanon,
-      links: m.links || {}, explain: m.explain || {}, chunks: m.chunks || [], byId: byId,
+      links: m.links || {}, explain: m.explain || {}, chunks: m.chunks || [], guests: guests, byId: byId,
       source: m.source || {}, sources: m.sources || [{ id: "bp3d", name: "Reference body", short: "Reference" }],
       planes: m.planes || {}, lod: m.lod || null, live: m.live || null, body: m.body || null,
       atlas: m.atlas || null, tints: m.tints || {}, noBody: !!m.noBody
@@ -644,8 +650,9 @@
     st.sel.forEach(function (i) { sysNeeded[d.systems[d.parts[i].sys].id] = 1; });
     var want = srcIndex();
     if (want >= 1 && st.shell) sysNeeded.integumentary = 1;
+    var wanted = function (c) { return sysNeeded[c.system] || Object.keys(d.guests[c.id] || {}).some(function (s) { return sysNeeded[s]; }); };
     // failed chunks wait for the Retry button instead of being re-fetched on every tap
-    chunkSet().forEach(function (c) { if ((c.src || 0) === want && sysNeeded[c.system] && !st.chunks[c.id] && !st.failed[c.id]) need.push(c); });
+    chunkSet().forEach(function (c) { if ((c.src || 0) === want && wanted(c) && !st.chunks[c.id] && !st.failed[c.id]) need.push(c); });
     return need;
   }
   function ensureChunks() {
@@ -742,8 +749,22 @@
   var SYS_KIND = { skeletal: "bone", muscular: "muscle", arterial: "coronary", venous: "vein", cardiac: "heart", nervous: "cortex", digestive: "bowel", respiratory: "lung", urinary: "kidney", endocrine: "gland", lymphatic: "spleen", connective: "tendon", sensory: "white", reproductive: "stomach", integumentary: "stomach" };
   function tissueOf(c) { return (c.tint && TINT_KIND[c.tint]) || SYS_KIND[c.system] || "white"; }
   // The reference and CT bodies come without tissue tints, one chunk per system: there each part's name says what it is.
-  var NAME_KIND = [[/\bliver|hepat(?!ic (arter|vein))/i, "liver"], [/gall ?bladder|bile|cystic duct/i, "bile"], [/spleen/i, "spleen"], [/pancrea/i, "pancreas"], [/stomach|esophag|oesophag|bladder|pharyn|tongue|uter(us|ine)|ureter/i, "stomach"], [/kidney|renal (cortex|medulla)/i, "kidney"], [/adrenal|suprarenal|thyroid gland|gland|testis|prostate|thymus/i, "gland"], [/colon|rect(um|al)|caecum|cecum|appendix/i, "colon"], [/bowel|jejun|ileum|duoden|intestin/i, "bowel"], [/lung/i, "lung"], [/trachea|bronch|larynx|cartilage/i, "cartilage"], [/ventricle of heart|myocard|\bheart|atrium/i, "heart"], [/\bnerve|ganglion|plexus|spinal cord/i, "nerve"], [/tendon|ligament|fascia|aponeuros/i, "tendon"], [/tooth|incisor|canine|molar/i, "tooth"], [/arter|aorta/i, "artery"], [/vein|vena/i, "vein"]];
-  function kindOfPart(name, system) { for (var i = 0; i < NAME_KIND.length; i++) if (NAME_KIND[i][0].test(name || "")) return NAME_KIND[i][1]; return SYS_KIND[system] || "white"; }
+  var NAME_KIND = [[/hepatic duct|biliary tree|pancreatic duct|duct of caudate/i, "bile"], [/taenia|gingiva|\blip\b|urethra|concha/i, "stomach"], [/meso|mesenter/i, "fat"], [/hair|eyebrow/i, "hair"], [/skin|external ear/i, "skin"], [/epiglottis$/i, "cartilage"], [/leaflet|cusp of/i, "leaflet"], [/(third|fourth|lateral) ventricle$|interventricular foramen|aqueduct/i, "csf"], [/white matter|corpus callosum|commissure|fornix|brachium|peduncle|internal capsule/i, "white"], [/thalamus|caudate nucleus|putamen|pallid|amygdal|substantia|red nucleus|subthalamic|accumbens|claustrum|habenul/i, "nucleus"], [/cornea|\blens$|vitreous|chamber of|lacrimal lake/i, "csf"], [/\bchoroid$|\biris$|corona ciliaris/i, "nucleus"], [/sclera/i, "eye"], [/\bliver|hepat(?!ic (arter|vein))/i, "liver"], [/gall ?bladder|bile|cystic duct/i, "bile"], [/spleen/i, "spleen"], [/pancrea/i, "pancreas"], [/stomach|esophag|oesophag|bladder|pharyn|tongue|uter(us|ine)|ureter/i, "stomach"], [/kidney|renal (cortex|medulla)/i, "kidney"], [/testis/i, "testis"], [/(^|[^a-z])thyroid gland/i, "thyroid"], [/saliva|parotid|sublingual|submandibular|lacrimal gland|seminal|prostat|thymus|pituitary|pineal/i, "acinar"], [/adrenal|suprarenal|gland/i, "gland"], [/colon|rect(um|al)|caecum|cecum|appendix/i, "colon"], [/bowel|jejun|ileum|duoden|intestin/i, "bowel"], [/lung/i, "lung"], [/trachea|bronch|larynx|cartilage/i, "cartilage"], [/ventricle of heart|myocard|\bheart|atrium/i, "heart"], [/\bnerve|ganglion|plexus|spinal cord/i, "nerve"], [/tendon|ligament|fascia|aponeuros/i, "tendon"], [/tooth|incisor|canine|molar/i, "tooth"], [/arter|aorta/i, "artery"], [/vein|vena/i, "vein"]];
+  // A vessel, nerve or node is named after the organ it serves (rectal artery, hepatic portal vein): what it is comes before that.
+  function kindOfPart(name, system) {
+    var n = name || "";
+    if (/pulmonary (trunk|arter)/i.test(n)) return "vein";                // coloured by the blood they carry, as in the atlas body
+    if (/pulmonary vein/i.test(n)) return "artery";
+    if (system === "connective") return "tendon";
+    if (system === "arterial" || /\barter(y|ies)\b/i.test(n)) return "artery";
+    if (system === "venous" || /\bveins?\b/i.test(n)) return "vein";
+    if (system === "muscular") return "muscle";
+    if (/choroid plexus/i.test(n)) return "mucosa";
+    if (/\b(nerves?|ganglion|plexus)\b/i.test(n)) return "nerve";
+    if (/\b(lymph|nodes?)\b/i.test(n)) return "acinar";
+    for (var i = 0; i < NAME_KIND.length; i++) if (NAME_KIND[i][0].test(n)) return NAME_KIND[i][1];
+    return SYS_KIND[system] || "white";
+  }
   function partColours(d, core) {
     var out = new Uint8Array(STATE_W * STATE_W * 4);
     d.parts.forEach(function (p, i) {
@@ -857,10 +878,11 @@
     } catch (e) { tissueLoading = false; }
   }
   // The long axis of every muscle and tendon, from its own corners. A part can come in several chunks, so sums are kept.
-  function axisOf(raw, c) {
+  function axisOf(raw, c, only) {
     if (tissueOf(c) !== "muscle" && tissueOf(c) !== "tendon") return;
     var P = new Float32Array(raw, c.pos, c.v * 3), I = new Uint16Array(raw, c.pid, c.v), M = st._axis || (st._axis = {}), seen = {}, i, s, k;
     for (i = 0; i < c.v; i += 2) {
+      if (only && st.data.systems[st.data.parts[I[i]].sys].id !== only) continue;
       s = M[I[i]] || (M[I[i]] = new Float64Array(10)); seen[I[i]] = 1; var x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
       s[0]++; s[1] += x; s[2] += y; s[3] += z; s[4] += x * x; s[5] += y * y; s[6] += z * z; s[7] += x * y; s[8] += x * z; s[9] += y * z;
     }
@@ -1026,14 +1048,29 @@
     ensureChunks().then(function () { paintProgress(); settleFrames(); });
     paintProgress(); settleFrames();
   }
+  // The triangles of a file, sorted by the system their part belongs to. The corners stay shared.
+  function splitGuests(idx, pid, d, own) {
+    var sys = d.systems.map(function (s) { return s.id; }), out = { own: [], guests: {} };
+    for (var t = 0; t < idx.length; t += 3) {
+      var s = sys[d.parts[pid[idx[t]]].sys], to = s === own ? out.own : (out.guests[s] = out.guests[s] || []);
+      to.push(idx[t], idx[t + 1], idx[t + 2]);
+    }
+    out.own = new Uint32Array(out.own); Object.keys(out.guests).forEach(function (s) { out.guests[s] = new Uint32Array(out.guests[s]); });
+    return out;
+  }
   function uploadChunk(c, raw) {
     var gl = st.gl.gl;
     var vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(raw, c.pos, c.v * 3), gl.STATIC_DRAW);
     var nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Int16Array(raw, c.nrm, c.v * 3), gl.STATIC_DRAW);
     var pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Uint16Array(raw, c.pid, c.v), gl.STATIC_DRAW);
-    var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(raw, c.idx, c.i), gl.STATIC_DRAW);
+    var put = function (key, sys, tri, tint, guest) {
+      var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, tri, gl.STATIC_DRAW);
+      st.chunks[key] = { vb: vb, nb: nb, pb: pb, ib: ib, n: tri.length, system: sys, src: c.src || 0, lod: !!c.lod, tint: tint, guest: guest };
+    };
+    var idx = new Uint32Array(raw, c.idx, c.i), split = st.data.guests[c.id] ? splitGuests(idx, new Uint16Array(raw, c.pid, c.v), st.data, c.system) : null;
     axisOf(raw, c);
-    st.chunks[c.id] = { vb: vb, nb: nb, pb: pb, ib: ib, n: c.i, system: c.system, src: c.src || 0, lod: !!c.lod, tint: c.tint || null };
+    put(c.id, c.system, split ? split.own : idx, c.tint || null, false);
+    if (split) Object.keys(split.guests).forEach(function (s) { axisOf(raw, { system: s, pos: c.pos, pid: c.pid, v: c.v }, s); put(c.id + "/" + s, s, split.guests[s], null, true); });
   }
   function disposeGL() {
     var R = st.gl; if (!R) return;
@@ -1053,7 +1090,7 @@
     Object.keys(st.chunks).forEach(function (k) {
       var c = st.chunks[k]; if (!pred(c)) return;
       gl.deleteBuffer(c.vb); gl.deleteBuffer(c.nb); gl.deleteBuffer(c.pb); gl.deleteBuffer(c.ib);
-      delete st.chunks[k]; st.loaded = Math.max(0, st.loaded - 1);
+      delete st.chunks[k]; if (!c.guest) st.loaded = Math.max(0, st.loaded - 1);
     });
   }
 
@@ -1900,7 +1937,7 @@
     // a part counts when its state says visible, it is not faded, and every chunk of its
     // system in the active set has arrived (LOD chunks do not map 1:1 to part rows)
     var d = st.data, R = st.gl, want = srcIndex(), sysLoaded = {};
-    chunkSet().forEach(function (c) { if ((c.src || 0) !== want) return; if (sysLoaded[c.system] == null) sysLoaded[c.system] = true; if (!st.chunks[c.id]) sysLoaded[c.system] = false; });
+    chunkSet().forEach(function (c) { if ((c.src || 0) !== want) return; if (sysLoaded[c.system] == null) sysLoaded[c.system] = true; if (!st.chunks[c.id]) { sysLoaded[c.system] = false; Object.keys(d.guests[c.id] || {}).forEach(function (s) { sysLoaded[s] = false; }); } });
     return function (i) {
       var p = d.parts[i];
       return !!p && !!R && R.stateData[i * 4] === 255 && !st.faded[i] && sysLoaded[d.systems[p.sys].id] === true;
@@ -2597,7 +2634,7 @@
     canonicalOf: canonicalOf, parseManifest: parseManifest, withoutBody: withoutBody, atlasLod: atlasLod, search: search, unionBounds: unionBounds,
     fitDistance: fitDistance, encodePick: encodePick, decodePick: decodePick, canonOfPart: canonOfPart,
     linksFor: linksFor, regionParts: regionParts, perspective: perspective, lookAt: lookAt, mul: mul, eyeFrom: eyeFrom,
-    realShaders: realShaders, tissueOf: tissueOf, kindOfPart: kindOfPart, longAxis: longAxis,
+    realShaders: realShaders, tissueOf: tissueOf, kindOfPart: kindOfPart, splitGuests: splitGuests, longAxis: longAxis,
     looksLikeChunk: looksLikeChunk, dataBases: dataBases, dataUrl: dataUrl,
     mediaBase: mediaBase, mediaUrl: mediaUrl, imgUrl: imgUrl,
     ghostAlpha: ghostAlpha, freeClip: freeClip, layerSnap: layerSnap, pushHist: pushHist, progressLabel: progressLabel,
