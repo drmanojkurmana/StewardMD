@@ -503,6 +503,26 @@
     if (need) b += '<div class="ob2-q" id="ob2qspec">Your specialty</div>' + P.specsHtml(S.speciality);
     frame({ back: false, skip: !S.pre, body: b, foot: '<button class="ob2-btn" data-a="who"' + (ready ? "" : " disabled") + '>Continue</button>' });
   }
+  /* The 3D onboarding (onboard-3d.js, owner 2026-12-26) in place of who, story and toolkit. It hands back the role, the
+     specialty and the tool that opens first. Another specialty than its twelve, Skip, or a phone that cannot run it:
+     the steps below, as before. Once per run. */
+  function open3d() {
+    var O = G.SMD_OB3D; if (!O || S.saw3d || S.storyRunning || !O.can()) return false;
+    S.storyRunning = true; S.saw3d = 1; leave(); track("ob2_story_view", {});
+    var after = function (d) {
+      if (!S || S.finished) return;
+      S.storyRunning = false; _root.style.display = "";
+      if (d && JOBS_BY_ROLE[d.role]) {
+        if (S.role !== d.role) { S.role = d.role; S.job = null; S.pain = null; S.exam = null; }
+        S.speciality = G.SMD_PERSONA.needsSpecialty(d.role) ? d.specialty : null; S.first = d.first || null;
+        track("ob2_who_role", { role: d.role });
+        if (!d.other) { track("ob2_story_done", {}); track("ob2_toolkit_view", { family: persona().family }); S.step = S.pre ? 12 : 1; }
+      }
+      saveLocal(); render();
+    };
+    O.open({ pre: !!S.pre }).then(after, function () { after(null); });
+    return true;
+  }
   function playPersona() {
     if (S.storyRunning) return;
     var p = persona();
@@ -1014,6 +1034,7 @@
     if (n !== 9) whOff();
     if (n === 9) { return step9(); }
     if (n === 0) { return step0(); }
+    if (n === 10 && open3d()) return;
     if (n === 10) { step10(); if (!S.viewed10) { S.viewed10 = 1; track("ob2_who_view", {}); } }
     else if (n === 11) { step11(); }
     else if (n === 12) { step12(); }
@@ -1055,6 +1076,7 @@
         var ok = false; try { ok = act ? G.SMD_HOME_PIN(act) : false; } catch (e) { ok = false; }
         if (ok) track("ob2_home_pin", { job: S.job });
         var pn = 0; if (per) { try { pn = G.SMD_PERSONA.pinTools(per, 4); } catch (e) { pn = 0; } if (pn) track("ob2_persona_pin", { family: per.family }); }
+        if (S && S.first) { try { G.SMD_HOME_PIN(S.first); } catch (e) {} }   // the tool they chose to open first (3D onboarding), in front of the rest
         if (ok || pn) { try { G.localStorage.setItem(k, (per && per.tools[0]) || act); } catch (e) {} }
       } else if (n > 40) clearInterval(iv);
     }, 250);
@@ -1132,7 +1154,7 @@
   }
   function savePre() {
     if (!S) return;
-    try { G.localStorage.setItem(PRE_KEY, JSON.stringify({ role: S.role || null, job: S.job || null, pain: S.pain || null, speciality: S.speciality || null, story: S.step > 0, wantPro: !!S.wantPro, at: Date.now() })); } catch (e) {}
+    try { G.localStorage.setItem(PRE_KEY, JSON.stringify({ role: S.role || null, job: S.job || null, pain: S.pain || null, speciality: S.speciality || null, first: S.first || null, story: S.step > 0, wantPro: !!S.wantPro, at: Date.now() })); } catch (e) {}
   }
   function seedFromPre() {
     var pa = preAnswers(); if (!pa || !S) return;
@@ -1141,6 +1163,7 @@
     if (S.job && pa.pain && (PAINS_BY_JOB[S.job] || []).indexOf(pa.pain) > -1) S.pain = pa.pain;
     if (pa.speciality) S.speciality = pa.speciality;
     if (pa.wantPro) S.wantPro = true;
+    if (pa.first) S.first = pa.first;
     S.step = (S.role && S.job && S.pain) ? 2 : 1;   // the story was seen before sign-in
     track("ob2_pre_seed", { complete: S.step === 2 ? "1" : "0" });
   }
@@ -1196,6 +1219,7 @@
   function finishPre(how) {
     if (!preActive()) return;
     var s = S; s.finished = true; savePre();
+    try { if (G.SMD_OB3D) G.SMD_OB3D.close(); } catch (e) {}
     try { if (G.SMD_STORY && G.SMD_STORY.abort) G.SMD_STORY.abort(); } catch (e) {}
     try { if (G.SMD_CASE && G.SMD_CASE.abort) G.SMD_CASE.abort(); } catch (e) {}
     try { if (G.SMD_DEMOS && G.SMD_DEMOS.abort) G.SMD_DEMOS.abort(); } catch (e) {}

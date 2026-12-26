@@ -1,0 +1,132 @@
+{
+ "id": "os2-foot",
+ "unit": "os2",
+ "level": "resident",
+ "minutes": 4,
+ "review": "ai_drafted",
+ "title": {
+  "en": "Two foot injuries that get missed",
+  "hi": "पैर की दो चोटें जो छूट जाती हैं"
+ },
+ "idea": {
+  "en": "The heel is judged by an angle. The midfoot is judged by a gap.",
+  "hi": "एड़ी को कोण से परखते हैं। Midfoot को जगह से।"
+ },
+ "see": {
+  "img": "films/calcaneus.webp",
+  "alt": {
+   "en": "Side view of the heel bone with a crushed joint surface",
+   "hi": "एड़ी की हड्डी का बगल का व्यू, दबी हुई जोड़ की सतह"
+  },
+  "caption": {
+   "en": "A crushed heel: Böhler's angle is lost",
+   "hi": "दबी एड़ी: Böhler का कोण ख़त्म"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.18,
+    "y": 0.5,
+    "label": {
+     "en": "Back of the heel",
+     "hi": "एड़ी का पिछला हिस्सा"
+    },
+    "note": {
+     "en": "First point of Böhler's angle.",
+     "hi": "Böhler कोण का पहला बिंदु।"
+    }
+   },
+   {
+    "x": 0.33,
+    "y": 0.55,
+    "label": {
+     "en": "Joint surface",
+     "hi": "जोड़ की सतह"
+    },
+    "note": {
+     "en": "This should be the highest point. Here it has dropped.",
+     "hi": "यह सबसे ऊँचा बिंदु होना चाहिए। यहाँ नीचे बैठ गया है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "A fall on the heel drives the talus into it like a wedge.",
+    "hi": "एड़ी पर गिरने से talus उसमें कील की तरह घुसता है।"
+   },
+   {
+    "en": "Böhler's angle is 20 to 40° when normal. Flat means crushed.",
+    "hi": "Böhler कोण सामान्य 20 से 40° है। सपाट यानी दबी।"
+   },
+   {
+    "en": "Then look at the spine and the other heel.",
+    "hi": "फिर रीढ़ और दूसरी एड़ी देखें।"
+   },
+   {
+    "en": "Lisfranc: the second metatarsal must line up with the middle cuneiform.",
+    "hi": "Lisfranc: दूसरा metatarsal बीच के cuneiform की सीध में हो।"
+   },
+   {
+    "en": "A gap over 2 mm on a standing film needs a surgeon.",
+    "hi": "खड़े होकर ली फ़िल्म में 2 mm से ज़्यादा जगह हो तो सर्जन चाहिए।"
+   }
+  ],
+  "analogy": {
+   "en": "A keystone arch: pull out one stone and it sags.",
+   "hi": "मेहराब का बीच का पत्थर निकले तो वह बैठ जाती है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Bruise on the sole: think Lisfranc.",
+   "hi": "तलवे पर नील: Lisfranc सोचें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Measure Böhler's angle on the sample film in the X-ray ruler.",
+   "hi": "एक्स-रे रूलर की नमूना फ़िल्म पर Böhler कोण नापें।"
+  }
+ ],
+ "remember": {
+  "en": "Heel: angle. Midfoot: gap.",
+  "hi": "एड़ी: कोण। Midfoot: जगह।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Twisted foot, bruise on the sole, films look normal lying down. Next?",
+    "hi": "मुड़ा पैर, तलवे पर नील, लेटकर फ़िल्म सामान्य। आगे?"
+   },
+   "o": [
+    {
+     "en": "Home as a sprain",
+     "hi": "मोच मानकर घर"
+    },
+    {
+     "en": "Standing films of both feet",
+     "hi": "दोनों पैरों की खड़े होकर फ़िल्म"
+    },
+    {
+     "en": "Below-knee cast for 2 weeks",
+     "hi": "2 हफ़्ते प्लास्टर"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Weight opens a gap that lying films hide.",
+    "hi": "वज़न वह जगह खोल देता है जो लेटने पर छिपती है।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-leg-ankle-foot-injuries"
+ },
+ "glossary": [],
+ "sources": [
+  "AO Surgery Reference: Calcaneus, nonoperative treatment, https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/calcaneous/simple-undisplaced-body-fractures/nonoperative-treatment",
+  "Lisfranc injuries, review (2019), https://pmc.ncbi.nlm.nih.gov/articles/PMC6667981"
+ ]
+}

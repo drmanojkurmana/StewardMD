@@ -66,17 +66,25 @@ const ymdOf = (t) => new Date(t + IST).toISOString().slice(0, 10).replace(/-/g, 
 const istAt = (ymd, h, m) => Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8), h, m) - IST;
 export const EVENT_ID_RE = /^(daily|weekly)-(neet-pg|neet-ss|usmle|fmge)-(\d{8})$/;
 
-/* The event with this id, or null. Daily 20:00-20:20 IST, 20 Q, 20 min; weekly Sunday 11:00-14:00 IST (longer window for FMGE),
+/* The Daily (owner 2026-12-13): from DAILY_V2_FROM the daily is open to every signed-in student from 19:00 to 23:00
+ * IST; each entry still has its own 20 min clock. Earlier ids keep the old 20:00-20:20 sprint, so stored rows and their
+ * boards do not move. */
+export const DAILY_V2_FROM = "20261214";
+export const DAILY_OPEN_H = 19, DAILY_CLOSE_H = 23;
+export const dailyV2 = (ymd) => String(ymd) >= DAILY_V2_FROM;
+
+/* The event with this id, or null. Daily 20:00-20:20 IST (19:00-23:00 from DAILY_V2_FROM), 20 Q, 20 min; weekly Sunday 11:00-14:00 IST (longer window for FMGE),
  * matching exam format: NEET-SS 150 Q / 150 min in 3 locked sections (50 Q / 50 min), FMGE 300 Q / 300 min in 2 parts
  * x 3 sections (50 Q / 50 min), NEET-PG 100 Q / 120 min, USMLE 100 Q / 120 min. Deterministic: the same id always gives the same row. */
 export function eventFromId(id) {
   const m = EVENT_ID_RE.exec(String(id || ""));
   if (!m) return null;
-  const [, kind, exam, ymd] = m, start = kind === "daily" ? istAt(ymd, 20, 0) : istAt(ymd, 11, 0);
+  const [, kind, exam, ymd] = m, start = kind === "daily" ? istAt(ymd, dailyV2(ymd) ? DAILY_OPEN_H : 20, 0) : istAt(ymd, 11, 0);
   if (!Number.isFinite(start) || ymdOf(start) !== ymd) return null;               // 20261332 and friends
   if (kind === "weekly" && new Date(start + IST).getUTCDay() !== 0) return null;   // Sundays only
   if (kind === "daily") {
-    return { id, kind, exam, starts_at: start, ends_at: start + 20 * 60e3, n: 20, secs: 1200, seed: "v1:" + id };
+    const end = dailyV2(ymd) ? istAt(ymd, DAILY_CLOSE_H, 0) : start + 20 * 60e3;
+    return { id, kind, exam, starts_at: start, ends_at: end, n: 20, secs: 1200, seed: "v1:" + id };
   }
   if (exam === "neet-ss") {
     const sections = [
@@ -111,6 +119,34 @@ export function scheduleFor(exam, now) {
     out.push({ role: "current", ...cur }, { role: "next", ...eventFromId(`${kind}-${exam}-${ymdOf(d + step * DAY)}`) });
   }
   return out;
+}
+/* The Daily's answers as stored: one pick per drawn item in draw order, -1 for blank. ans is { itemId: optionIndex }. */
+export function picksOf(items, ans) {
+  return items.map((it) => { const k = ans && Object.prototype.hasOwnProperty.call(ans, it.id) ? ans[it.id] : -1; return Number.isInteger(k) && k >= 0 && k < it.o.length ? k : -1; });
+}
+/* After the close: rows = [{ score, ms, picks: [..] | null }] of every submitted entry; mine = the caller's { score, ms }
+ * or null. -> { takers, mean, me: { rank, pct } | null, missed: [{ i, right, of }] } where pct = the share of the other
+ * takers the caller beat (ties to the faster entry), and missed = the 3 items fewest got right (blank counts as wrong). */
+export function dailyResult(rows, items, mine) {
+  const takers = rows.length;
+  const mean = takers ? Math.round(rows.reduce((a, r) => a + (Number(r.score) || 0), 0) / takers * 10) / 10 : 0;
+  let me = null;
+  if (mine) {
+    let better = 0, worse = 0;
+    for (const r of rows) {
+      if (r.score > mine.score || (r.score === mine.score && r.ms < mine.ms)) better++;
+      else if (r.score < mine.score || (r.score === mine.score && r.ms > mine.ms)) worse++;
+    }
+    me = { rank: better + 1, pct: takers > 1 ? Math.round(100 * worse / (takers - 1)) : 100 };
+  }
+  const right = items.map(() => 0); let counted = 0;
+  for (const r of rows) {
+    if (!Array.isArray(r.picks) || r.picks.length !== items.length) continue;
+    counted++;
+    r.picks.forEach((k, i) => { if (k === items[i].a) right[i]++; });
+  }
+  const missed = counted ? items.map((it, i) => ({ i, right: right[i], of: counted })).sort((a, b) => a.right - b.right || a.i - b.i).slice(0, 3) : [];
+  return { takers, mean, me, missed };
 }
 // The last moment a submit counts: the entry's own clock or the window, whichever ends first, plus 60 s grace.
 export function submitDeadline(ev, startedAt) { return Math.min(startedAt + ev.secs * 1000, ev.ends_at) + EVENT_GRACE_MS; }

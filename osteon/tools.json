@@ -1,0 +1,1219 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "scoliometer": {
+  "refs": [
+   "scolio",
+   "scolio20"
+  ]
+ },
+ "critoe": {
+  "refs": [
+   "critoe"
+  ],
+  "rows": [
+   [
+    "C",
+    "Capitellum",
+    "Before 2 years"
+   ],
+   [
+    "R",
+    "Radial head",
+    "3 to 6 years"
+   ],
+   [
+    "I",
+    "Inner (medial) epicondyle",
+    "4 to 7 years"
+   ],
+   [
+    "T",
+    "Trochlea",
+    "8 to 10 years"
+   ],
+   [
+    "O",
+    "Olecranon",
+    "8 to 10 years"
+   ],
+   [
+    "E",
+    "External (lateral) epicondyle",
+    "10 to 13 years"
+   ]
+  ],
+  "notes": [
+   "The order matters more than the ages.",
+   "Trochlea showing but no medial epicondyle: look for it in the joint.",
+   "Front line of the humerus should pass through the middle third of the capitellum. Under 4 years it may touch the front third.",
+   "A line up the radius should hit the capitellum on every view.",
+   "Unsure: X-ray the other elbow."
+  ]
+ },
+ "isncsci": {
+  "refs": [
+   "asia"
+  ],
+  "muscles": [
+   [
+    "C5",
+    "Bend the elbow"
+   ],
+   [
+    "C6",
+    "Lift the wrist"
+   ],
+   [
+    "C7",
+    "Straighten the elbow"
+   ],
+   [
+    "C8",
+    "Bend the middle fingertip"
+   ],
+   [
+    "T1",
+    "Spread the little finger"
+   ],
+   [
+    "L2",
+    "Bend the hip"
+   ],
+   [
+    "L3",
+    "Straighten the knee"
+   ],
+   [
+    "L4",
+    "Lift the foot"
+   ],
+   [
+    "L5",
+    "Lift the big toe"
+   ],
+   [
+    "S1",
+    "Push the foot down"
+   ]
+  ],
+  "grades": [
+   [
+    "A",
+    "Complete: nothing at S4 to S5"
+   ],
+   [
+    "B",
+    "Feeling only, including S4 to S5"
+   ],
+   [
+    "C",
+    "Some power below, under half the muscles grade 3 or more"
+   ],
+   [
+    "D",
+    "At least half the muscles grade 3 or more"
+   ],
+   [
+    "E",
+    "Normal, after an injury"
+   ]
+  ],
+  "points": [
+   [
+    "C5",
+    "Outer elbow"
+   ],
+   [
+    "C6",
+    "Thumb"
+   ],
+   [
+    "C7",
+    "Middle finger"
+   ],
+   [
+    "C8",
+    "Little finger"
+   ],
+   [
+    "T1",
+    "Inner elbow"
+   ],
+   [
+    "T4",
+    "Nipple line"
+   ],
+   [
+    "T10",
+    "Navel"
+   ],
+   [
+    "L1",
+    "Upper front thigh"
+   ],
+   [
+    "L3",
+    "Inner knee"
+   ],
+   [
+    "L4",
+    "Inner ankle"
+   ],
+   [
+    "L5",
+    "Top of the foot"
+   ],
+   [
+    "S1",
+    "Outer heel"
+   ],
+   [
+    "S4",
+    "Around the anus"
+   ]
+  ],
+  "always": [
+   "Always test light touch, pinprick and squeeze at the anus. That decides complete or not."
+  ]
+ },
+ "gustilo": {
+  "refs": [
+   "icopen"
+  ],
+  "q": [
+   [
+    "art",
+    "Artery needs repair"
+   ],
+   [
+    "flap",
+    "Bone cannot be covered without a flap"
+   ],
+   [
+    "mess",
+    "Over 10 cm, crushed, in pieces, farm or very dirty"
+   ],
+   [
+    "mid",
+    "1 to 10 cm, little crush"
+   ],
+   [
+    "small",
+    "Under 1 cm, clean"
+   ]
+  ],
+  "out": {
+   "art": [
+    "stop",
+    "Type IIIC",
+    "Vascular and orthopaedics together, now."
+   ],
+   "flap": [
+    "stop",
+    "Type IIIB",
+    "Plastic surgeon at the first washout."
+   ],
+   "mess": [
+    "stop",
+    "Type IIIA",
+    "Enough soft tissue to cover the bone."
+   ],
+   "mid": [
+    "care",
+    "Type II",
+    ""
+   ],
+   "small": [
+    "ok",
+    "Type I",
+    ""
+   ]
+  },
+  "wash": {
+   "small": "3 litres",
+   "mid": "6 litres",
+   "mess": "9 litres",
+   "flap": "9 litres",
+   "art": "9 litres"
+  },
+  "note": "The true type is given in theatre, after washout. High energy or farm wounds are type III whatever the size."
+ },
+ "ghois": {
+  "refs": [
+   "ghois"
+  ],
+  "groups": [
+   [
+    "skin",
+    "Skin over the bone",
+    [
+     [
+      1,
+      "No skin loss, not over the bone"
+     ],
+     [
+      2,
+      "No skin loss, wound over the bone"
+     ],
+     [
+      3,
+      "Skin loss, not over the bone"
+     ],
+     [
+      4,
+      "Skin loss over the bone"
+     ],
+     [
+      5,
+      "Loss all the way round"
+     ]
+    ]
+   ],
+   [
+    "bone",
+    "Bone and joint",
+    [
+     [
+      1,
+      "Simple break, or a butterfly under half round"
+     ],
+     [
+      2,
+      "Butterfly over half round"
+     ],
+     [
+      3,
+      "In pieces or in segments, no bone lost"
+     ],
+     [
+      4,
+      "Bone loss under 4 cm"
+     ],
+     [
+      5,
+      "Bone loss over 4 cm"
+     ]
+    ]
+   ],
+   [
+    "func",
+    "Muscle, tendon, nerve",
+    [
+     [
+      1,
+      "Partly injured"
+     ],
+     [
+      2,
+      "Torn, can be repaired"
+     ],
+     [
+      3,
+      "Crushed or lost, or a posterior tibial nerve injury"
+     ],
+     [
+      4,
+      "One whole compartment lost"
+     ],
+     [
+      5,
+      "Two or more compartments, or part of the limb gone"
+     ]
+    ]
+   ]
+  ],
+  "sys": [
+   "Wound to first washout over 12 hours",
+   "Sewage, soil or farmyard",
+   "Age over 65",
+   "Diabetes on treatment, cancer, heart or lung disease",
+   "Many injuries: ISS over 25, or fat embolism",
+   "Systolic under 90 at any time",
+   "Another major injury to the same limb, or compartment syndrome"
+  ],
+  "bands": {
+   "sal": [
+    "ok",
+    "Salvage is likely to work",
+    "14 or less"
+   ],
+   "grey": [
+    "care",
+    "Grey zone",
+    "15 or 16. Two seniors decide together."
+   ],
+   "amp": [
+    "stop",
+    "Think about amputation",
+    "17 or more. Never on the number alone."
+   ]
+  },
+  "note": "Tested on open tibia fractures (type IIIA and IIIB). If the artery is gone, this score does not apply."
+ },
+ "gurd": {
+  "refs": [
+   "fes"
+  ],
+  "major": [
+   "Small red spots in the armpits, neck or eyes",
+   "Low oxygen with changes on the chest X-ray",
+   "Confused or drowsy, not from a head injury or drugs"
+  ],
+  "minor": [
+   "Pulse over 110",
+   "Fever over 38.5",
+   "Fat in the retina",
+   "Fat in the urine",
+   "Fat in the sputum",
+   "Sudden drop in haemoglobin",
+   "Sudden drop in platelets",
+   "High ESR"
+  ],
+  "yes": "One major and four minor: fits fat embolism.",
+  "note": "A help to memory, not a test. Rule out clot, sepsis and lung injury."
+ },
+ "screws": {
+  "refs": [
+   "ao"
+  ],
+  "std": [
+   [
+    "1.5 mm",
+    "1.1",
+    "1.5"
+   ],
+   [
+    "2.0 mm",
+    "1.5",
+    "2.0"
+   ],
+   [
+    "2.4 mm",
+    "1.8",
+    "2.4"
+   ],
+   [
+    "2.7 mm",
+    "2.0",
+    "2.7"
+   ],
+   [
+    "3.5 mm cortex",
+    "2.5",
+    "3.5"
+   ],
+   [
+    "4.0 mm cancellous",
+    "2.5",
+    ""
+   ],
+   [
+    "4.5 mm cortex",
+    "3.2",
+    "4.5"
+   ],
+   [
+    "6.5 mm cancellous",
+    "3.2",
+    ""
+   ]
+  ],
+  "lock": [
+   [
+    "2.4 mm",
+    "1.8"
+   ],
+   [
+    "2.7 mm",
+    "2.0"
+   ],
+   [
+    "3.5 mm",
+    "2.8"
+   ],
+   [
+    "4.0 mm",
+    "3.2"
+   ],
+   [
+    "5.0 mm",
+    "4.3"
+   ]
+  ],
+  "can": [
+   [
+    "3.0 mm",
+    "1.1",
+    "2.0"
+   ],
+   [
+    "3.5 mm",
+    "1.25",
+    "2.7"
+   ],
+   [
+    "4.0 mm",
+    "1.25",
+    "2.7"
+   ],
+   [
+    "4.5 mm",
+    "1.6",
+    "3.2"
+   ],
+   [
+    "7.0 mm",
+    "2.0",
+    "4.5"
+   ],
+   [
+    "7.3 mm",
+    "2.8",
+    "5.0"
+   ]
+  ],
+  "note": "Usual AO and Synthes sizes. Indian and other sets differ, so read the box before you drill."
+ },
+ "approaches": {
+  "refs": [
+   "ao",
+   "dda"
+  ],
+  "rows": [
+   [
+    "Shoulder, deltopectoral",
+    "Deltoid (axillary) and pectoralis major (pectoral)",
+    "Musculocutaneous nerve under the coracoid muscles, axillary nerve below",
+    "Cephalic vein marks the gap"
+   ],
+   [
+    "Humerus, front and outer (Henry)",
+    "Brachialis split. Below: brachialis and brachioradialis",
+    "Radial nerve in the groove and at the outer elbow",
+    "Find the nerve before the lower plate holes"
+   ],
+   [
+    "Humerus, back",
+    "Triceps, long and outer heads",
+    "Radial nerve crosses the back of the shaft",
+    "Nerve must be seen"
+   ],
+   [
+    "Forearm, front (Henry)",
+    "Brachioradialis (radial) and flexor carpi radialis (median)",
+    "Posterior interosseous nerve at the top, radial artery",
+    "Palm up to move the nerve away"
+   ],
+   [
+    "Forearm, back (Thompson)",
+    "Extensor carpi radialis brevis and extensor digitorum",
+    "Posterior interosseous nerve in the supinator",
+    "Find it before you strip"
+   ],
+   [
+    "Wrist, front",
+    "Through the flexor carpi radialis sheath",
+    "Median palmar branch, radial artery",
+    "Stay on the thumb side of the tendon"
+   ],
+   [
+    "Hip, back (Kocher-Langenbeck)",
+    "Gluteus maximus split",
+    "Sciatic nerve",
+    "Hip straight, knee bent"
+   ],
+   [
+    "Hip, outer (Hardinge)",
+    "Gluteus medius split",
+    "Superior gluteal nerve, 3 to 5 cm above the trochanter",
+    "Do not split higher"
+   ],
+   [
+    "Hip, front and outer (Watson-Jones)",
+    "Gluteus medius and tensor fasciae latae",
+    "Superior gluteal nerve, femoral nerve from hard retraction",
+    ""
+   ],
+   [
+    "Hip, direct front",
+    "Sartorius (femoral) and tensor fasciae latae (superior gluteal)",
+    "Lateral cutaneous nerve of the thigh, ascending branch of the lateral circumflex artery",
+    "Tie the artery"
+   ],
+   [
+    "Femur, outer",
+    "Vastus lateralis lifted",
+    "Perforating arteries",
+    "Catch each one before cutting"
+   ],
+   [
+    "Knee, front",
+    "Inner side of the patella",
+    "Infrapatellar branch of the saphenous nerve",
+    "Numb patch: warn the patient"
+   ]
+  ]
+ },
+ "traction": {
+  "refs": [
+   "tract"
+  ],
+  "max": "Skin traction: never more than 4.5 kg.",
+  "pins": [
+   [
+    "Lower femur",
+    "From inner to outer",
+    "2 cm above the patella",
+    "Femoral artery on the inner side"
+   ],
+   [
+    "Upper tibia",
+    "From outer to inner",
+    "1 to 2 cm below and 2 to 3 cm outside the bump",
+    "Common peroneal nerve. Not under 10 years: growth plate"
+   ],
+   [
+    "Heel bone",
+    "From inner to outer",
+    "Behind and below the inner ankle",
+    "Tibial nerve and artery"
+   ],
+   [
+    "Elbow (olecranon)",
+    "From inner to outer",
+    "Below the tip",
+    "Ulnar nerve"
+   ]
+  ],
+  "care": [
+   "Check pulse, foot lift and pin sites every day.",
+   "Skin traction: take it down and look at the skin daily.",
+   "Knee ligament injury: do not pull through the tibia."
+  ],
+  "links": [
+   [
+    "fx",
+    "femur",
+    "Femoral shaft"
+   ]
+  ]
+ },
+ "walk": {
+  "tug": {
+   "refs": [
+    "tug"
+   ],
+   "how": "Chair, stand up, walk 3 metres, turn, walk back, sit. Usual shoes and walking aid.",
+   "at": 12,
+   "out": [
+    "care",
+    "At risk of falling",
+    "12 seconds or more."
+   ],
+   "ok": [
+    "ok",
+    "Below the risk mark",
+    "Under 12 seconds."
+   ]
+  },
+  "chair": {
+   "refs": [
+    "steadi"
+   ],
+   "how": "Chair without arms, 43 cm high. Arms crossed on the chest. Count full stands in 30 seconds. If they need their arms, the score is 0.",
+   "ages": [
+    [
+     60,
+     "60 to 64",
+     14,
+     12
+    ],
+    [
+     65,
+     "65 to 69",
+     12,
+     11
+    ],
+    [
+     70,
+     "70 to 74",
+     12,
+     10
+    ],
+    [
+     75,
+     "75 to 79",
+     11,
+     10
+    ],
+    [
+     80,
+     "80 to 84",
+     10,
+     9
+    ],
+    [
+     85,
+     "85 to 89",
+     8,
+     8
+    ],
+    [
+     90,
+     "90 to 94",
+     7,
+     4
+    ]
+   ]
+  },
+  "bal": {
+   "refs": [
+    "four"
+   ],
+   "how": "Stand beside them. Hold each one for 10 seconds, eyes open, no stick.",
+   "stages": [
+    "Feet side by side",
+    "Inner foot against the other big toe",
+    "One foot in front of the other, heel to toe",
+    "On one foot"
+   ],
+   "need": 3
+  }
+ },
+ "angles": [
+  [
+   "Wrist",
+   [
+    [
+     "Forward (volar) tilt",
+     "11 to 12°"
+    ],
+    [
+     "Radial inclination",
+     "22 to 23°"
+    ],
+    [
+     "Radial height",
+     "11 to 12 mm"
+    ],
+    [
+     "Ulnar variance",
+     "About level"
+    ]
+   ],
+   [
+    "wristrad"
+   ]
+  ],
+  [
+   "Hip",
+   [
+    [
+     "Neck to shaft",
+     "120 to 130°"
+    ],
+    [
+     "Centre edge angle (from 9 years)",
+     "Over 25°"
+    ],
+    [
+     "Tönnis angle",
+     "0 to 10°"
+    ],
+    [
+     "Slip angle, mild",
+     "Under 30°"
+    ]
+   ],
+   [
+    "align"
+   ]
+  ],
+  [
+   "Knee and leg",
+   [
+    [
+     "Lower femur, outer (mLDFA)",
+     "88° (86 to 90)"
+    ],
+    [
+     "Upper tibia, inner (MPTA)",
+     "87° (85 to 90)"
+    ],
+    [
+     "Patella height, Insall Salvati",
+     "0.8 to 1.2"
+    ]
+   ],
+   [
+    "align"
+   ]
+  ],
+  [
+   "Ankle",
+   [
+    [
+     "Inner clear space",
+     "Under 5 mm"
+    ],
+    [
+     "Tibia to fibula clear space",
+     "Under 6 mm"
+    ],
+    [
+     "Overlap, front view",
+     "6 mm or more"
+    ],
+    [
+     "Overlap, mortise view",
+     "1 mm or more"
+    ]
+   ],
+   [
+    "align"
+   ]
+  ],
+  [
+   "Foot",
+   [
+    [
+     "Böhler angle",
+     "20 to 40°"
+    ],
+    [
+     "Calcaneal pitch",
+     "20 to 30°"
+    ],
+    [
+     "Talus to first metatarsal",
+     "Within 4° of straight"
+    ],
+    [
+     "Bunion angle (HVA)",
+     "15° or less"
+    ]
+   ],
+   [
+    "align"
+   ]
+  ]
+ ],
+ "tq": {
+  "refs": [
+   "tq",
+   "lop"
+  ],
+  "alarm": 120,
+  "then": 10,
+  "max": 150,
+  "lines": [
+   {
+    "t": "Aim for under 120 minutes. After that, an alarm every 10 minutes.",
+    "refs": [
+     "tq"
+    ]
+   },
+   {
+    "t": "Over 150 minutes is rarely right.",
+    "refs": [
+     "tq"
+    ]
+   },
+   {
+    "t": "Antibiotic at least 5 minutes before it goes up.",
+    "refs": [
+     "lop"
+    ]
+   },
+   {
+    "t": "Cuff wider than half the limb is thick.",
+    "refs": [
+     "tq"
+    ]
+   },
+   {
+    "t": "Pad under it, and keep skin prep from running in.",
+    "refs": [
+     "tq"
+    ]
+   }
+  ],
+  "bands": [
+   [
+    130,
+    40
+   ],
+   [
+    190,
+    60
+   ],
+   [
+    999,
+    80
+   ]
+  ],
+  "child": 50
+ },
+ "abi": {
+  "refs": [
+   "kneedis"
+  ],
+  "how": "Cuff above the ankle, Doppler on the foot. Highest ankle pressure of the injured leg, divided by the highest arm pressure.",
+  "cut": 0.9,
+  "low": [
+   "stop",
+   "CT angiogram now",
+   "Under 0.9."
+  ],
+  "ok": [
+   "ok",
+   "Artery injury that matters is unlikely",
+   "0.9 or more with normal pulses. Admit and repeat the check."
+  ]
+ },
+ "deltap": {
+  "refs": [
+   "comp"
+  ],
+  "out": {
+   "bad": [
+    "stop",
+    "Worrying",
+    "Difference under 30, or pressure over 40. Senior now, with the patient in front of them."
+   ],
+   "ok": [
+    "ok",
+    "Not low by the number",
+    "Go by the patient. Measure again if the pain goes on."
+   ]
+  },
+  "how": "Diastolic pressure minus the compartment pressure. Measure within 5 cm of the fracture, each compartment."
+ },
+ "cast": {
+  "en": {
+   "t": "Looking after your plaster",
+   "l": [
+    "Keep the limb raised on pillows for the first 2 to 3 days.",
+    "Move your fingers or toes every hour.",
+    "Keep it dry. Cover it with a bag to wash.",
+    "Do not push anything inside to scratch.",
+    "Do not cut it, heat it or walk on it unless you were told to."
+   ],
+   "w": "Come back at once, day or night, if:",
+   "d": [
+    "Pain gets worse, or tablets do not help",
+    "Fingers or toes turn blue, white, cold or numb",
+    "You cannot move them",
+    "The plaster feels very tight, or cracks, or goes soft",
+    "There is a bad smell, a wet patch or a burning spot"
+   ]
+  },
+  "hi": {
+   "t": "अपने प्लास्टर की देखभाल",
+   "l": [
+    "पहले 2 से 3 दिन हाथ या पैर को तकिये पर ऊँचा रखें।",
+    "हर घंटे उँगलियाँ हिलाएँ।",
+    "प्लास्टर को सूखा रखें। नहाते समय थैली से ढकें।",
+    "खुजली के लिए अंदर कुछ न डालें।",
+    "इसे काटें नहीं, गरम न करें, और बिना कहे इस पर न चलें।"
+   ],
+   "w": "दिन हो या रात, तुरंत वापस आएँ अगर:",
+   "d": [
+    "दर्द बढ़ता जाए, या दवा से आराम न मिले",
+    "उँगलियाँ नीली, सफ़ेद, ठंडी या सुन्न हो जाएँ",
+    "आप उँगलियाँ हिला न सकें",
+    "प्लास्टर बहुत कसा लगे, टूटे या नरम हो जाए",
+    "बदबू आए, गीला धब्बा दिखे या एक जगह जलन हो"
+   ]
+  }
+ },
+ "ops": [
+  [
+   "Trauma",
+   [
+    [
+     "dynamic-hip-screw",
+     "Dynamic hip screw"
+    ],
+    [
+     "hip-hemiarthroplasty",
+     "Hip hemiarthroplasty"
+    ],
+    [
+     "tibial-im-nail",
+     "Tibial nail"
+    ],
+    [
+     "ankle-orif",
+     "Ankle fixation"
+    ],
+    [
+     "distal-radius-fixation",
+     "Volar plate, wrist"
+    ],
+    [
+     "open-fracture-debridement",
+     "Open fracture washout"
+    ],
+    [
+     "leg-fasciotomy",
+     "Leg fasciotomy"
+    ]
+   ]
+  ],
+  [
+   "Joints",
+   [
+    [
+     "total-hip-replacement",
+     "Total hip"
+    ],
+    [
+     "total-knee-replacement",
+     "Total knee"
+    ],
+    [
+     "acl-reconstruction",
+     "ACL reconstruction"
+    ]
+   ]
+  ],
+  [
+   "Spine",
+   [
+    [
+     "lumbar-discectomy-ces",
+     "Lumbar disc and cauda equina"
+    ],
+    [
+     "lumbar-laminectomy-stenosis",
+     "Laminectomy"
+    ],
+    [
+     "posterior-lumbar-fusion-tlif",
+     "Lumbar fusion"
+    ],
+    [
+     "acdf",
+     "Neck fusion from the front"
+    ]
+   ]
+  ],
+  [
+   "Hand and other",
+   [
+    [
+     "carpal-tunnel-release",
+     "Carpal tunnel release"
+    ],
+    [
+     "trigger-finger-release",
+     "Trigger finger"
+    ],
+    [
+     "flexor-tendon-repair",
+     "Flexor tendon repair"
+    ],
+    [
+     "below-knee-amputation",
+     "Below-knee amputation"
+    ],
+    [
+     "above-knee-amputation",
+     "Above-knee amputation"
+    ],
+    [
+     "split-skin-graft",
+     "Split skin graft"
+    ]
+   ]
+  ]
+ ],
+ "calcs": [
+  [
+   "Trauma",
+   [
+    [
+     "iss",
+     "Injury severity (ISS)"
+    ],
+    [
+     "shock_index",
+     "Shock index"
+    ],
+    [
+     "mess_score",
+     "MESS"
+    ],
+    [
+     "caprini",
+     "Clot risk (Caprini)"
+    ]
+   ]
+  ],
+  [
+   "Rules for X-rays",
+   [
+    [
+     "ottawa_ankle",
+     "Ottawa ankle"
+    ],
+    [
+     "ottawa_knee",
+     "Ottawa knee"
+    ],
+    [
+     "pittsburgh_knee",
+     "Pittsburgh knee"
+    ],
+    [
+     "canadian_cspine",
+     "Canadian C-spine"
+    ],
+    [
+     "nexus_cspine",
+     "NEXUS"
+    ]
+   ]
+  ],
+  [
+   "Bone and spine",
+   [
+    [
+     "garden_femur",
+     "Garden"
+    ],
+    [
+     "salter_harris",
+     "Salter Harris"
+    ],
+    [
+     "nhfs_score",
+     "Nottingham hip"
+    ],
+    [
+     "mirels",
+     "Mirels"
+    ],
+    [
+     "sins",
+     "SINS"
+    ],
+    [
+     "tlics",
+     "TLICS"
+    ],
+    [
+     "asia_impairment",
+     "ASIA grade"
+    ],
+    [
+     "kocher",
+     "Kocher"
+    ],
+    [
+     "orai_score",
+     "Osteoporosis risk (ORAI)"
+    ]
+   ]
+  ]
+ ],
+ "refs": {
+  "comp": {
+   "label": "BOA Standard: Compartment syndrome of the extremities (updated July 2025)",
+   "short": "BOA 2025",
+   "url": "https://www.boa.ac.uk/asset/D0432D40%2D5D99%2D4B64%2D9952F6EB1B60C166/"
+  },
+  "tq": {
+   "label": "BOA Standard: Safe use of intraoperative tourniquets (October 2021)",
+   "short": "BOA 2021",
+   "url": "https://www.boa.ac.uk/asset/9E51C69D%2DF53A%2D4D1C%2D9212726226AA9A5C/"
+  },
+  "icopen": {
+   "label": "ICMR Standard Treatment Workflow: Open fracture",
+   "short": "ICMR",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645314_9_open_fracture.pdf"
+  },
+  "fes": {
+   "label": "Fat embolism syndrome, review (2021)",
+   "short": "Review 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377378"
+  },
+  "kneedis": {
+   "label": "Vascular assessment after knee dislocation (Clin Orthop Relat Res 2017)",
+   "short": "CORR 2017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5340947"
+  },
+  "ao": {
+   "label": "AO Surgery Reference",
+   "short": "AO",
+   "url": "https://surgeryreference.aofoundation.org/"
+  },
+  "tract": {
+   "label": "Traction for femoral fractures, technique review (2020)",
+   "short": "Review 2020",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7515792"
+  },
+  "steadi": {
+   "label": "CDC STEADI: 30-second chair stand",
+   "short": "CDC STEADI",
+   "url": "https://www.nj.gov/humanservices/doas/forms/STEADI-Assessment-30Sec-508.pdf"
+  },
+  "tug": {
+   "label": "CDC STEADI: Timed Up and Go",
+   "short": "CDC STEADI",
+   "url": "https://www.cdc.gov/steadi/pdf/steadi-assessment-tug-508.pdf"
+  },
+  "four": {
+   "label": "CDC STEADI: 4-stage balance test",
+   "short": "CDC STEADI",
+   "url": "https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-4Stage-508.pdf"
+  },
+  "ghois": {
+   "label": "Ganga Hospital Open Injury Severity Score (2008)",
+   "short": "Ganga 2008",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2740356"
+  },
+  "lop": {
+   "label": "Tourniquet use and limb occlusion pressure, review",
+   "short": "Review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3092892"
+  },
+  "scolio": {
+   "label": "Am Fam Physician: Referrals from scoliosis screenings (2001)",
+   "short": "AAFP 2001",
+   "url": "https://www.aafp.org/pubs/afp/issues/2001/0701/p32.html"
+  },
+  "scolio20": {
+   "label": "Am Fam Physician: Adolescent idiopathic scoliosis, questions and answers (2020)",
+   "short": "AAFP 2020",
+   "url": "https://www.aafp.org/pubs/afp/issues/2020/0101/p19.html"
+  },
+  "critoe": {
+   "label": "Radiopaedia: Elbow ossification",
+   "short": "Radiopaedia",
+   "url": "https://radiopaedia.org/articles/elbow-ossification-centres"
+  },
+  "wristrad": {
+   "label": "Distal radius anatomy and radiographic measurements, review",
+   "short": "Review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8931728"
+  },
+  "align": {
+   "label": "Lower limb alignment and foot angles, review (2021)",
+   "short": "Review 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8294812"
+  },
+  "asia": {
+   "label": "ISNCSCI worksheet, American Spinal Injury Association",
+   "short": "ASIA",
+   "url": "https://asia-spinalinjury.org/wp-content/uploads/2026/07/ISNCSCI-Worksheet_Both-Sides_4_2026.pdf"
+  },
+  "dda": {
+   "label": "Direct anterior approach to the hip, review (2020)",
+   "short": "Review 2020",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7535096"
+  }
+ }
+}

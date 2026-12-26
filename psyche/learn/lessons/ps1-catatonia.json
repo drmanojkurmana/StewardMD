@@ -1,0 +1,133 @@
+{
+ "id": "ps1-catatonia",
+ "unit": "ps1",
+ "level": "mbbs",
+ "minutes": 4,
+ "review": { "status": "reviewed", "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine, 2026-12-26" },
+ "title": {
+  "en": "Do not miss catatonia",
+  "hi": "Catatonia न छूटे"
+ },
+ "idea": {
+  "en": "A silent, still patient may be treatable within the hour.",
+  "hi": "चुप और स्थिर मरीज़ का इलाज एक घंटे में असर दिखा सकता है।"
+ },
+ "see": {
+  "diagram": "diagrams/ps1-catatonia.svg",
+  "w": 340,
+  "h": 300,
+  "alt": {
+   "en": "Flow from a still, silent patient to examination, a lorazepam challenge, and two outcomes",
+   "hi": "स्थिर, चुप मरीज़ से जाँच, lorazepam challenge और दो नतीजों तक"
+  },
+  "caption": {
+   "en": "From first look to first treatment",
+   "hi": "पहली नज़र से पहले इलाज तक"
+  },
+  "credit": "Original, MAIKNOWLEDGE LLP",
+  "hotspots": [
+   {
+    "x": 0.5,
+    "y": 0.61,
+    "label": {
+     "en": "Lorazepam challenge",
+     "hi": "Lorazepam challenge"
+    },
+    "note": {
+     "en": "The On duty tab times the looks for you.",
+     "hi": "On duty टैब समय का ध्यान रखता है।"
+    }
+   },
+   {
+    "x": 0.75,
+    "y": 0.87,
+    "label": {
+     "en": "Danger",
+     "hi": "ख़तरा"
+    },
+    "note": {
+     "en": "Fever and unstable pulse or pressure mean malignant catatonia or neuroleptic malignant syndrome.",
+     "hi": "बुख़ार और अस्थिर नाड़ी या BP यानी malignant catatonia या neuroleptic malignant syndrome।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "It happens in mood illness, psychosis and medical or brain disease. It is not only schizophrenia.",
+    "hi": "यह mood की बीमारी, psychosis और शरीर या दिमाग की बीमारी में होता है। केवल schizophrenia में नहीं।"
+   },
+   {
+    "en": "Signs need to be looked for: waxy limbs, held postures, echoing, doing the opposite.",
+    "hi": "संकेत खोजने पड़ते हैं: मोम जैसे अंग, थामी मुद्रा, दोहराना, उल्टा करना।"
+   },
+   {
+    "en": "Some patients are restless, not still.",
+    "hi": "कुछ मरीज़ स्थिर नहीं, बेचैन होते हैं।"
+   },
+   {
+    "en": "Antipsychotics can make it worse. Take care before you give one.",
+    "hi": "Antipsychotic इसे बिगाड़ सकती है। देने से पहले सावधान रहें।"
+   }
+  ],
+  "analogy": {
+   "en": "The engine is running, but the gears will not engage.",
+   "hi": "इंजन चल रहा है, पर गियर नहीं लगता।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Not eating or drinking makes this a medical problem as well.",
+   "hi": "खाना-पीना बंद हो तो यह शारीरिक समस्या भी है।"
+  },
+  {
+   "en": "Think of clots, sores and dehydration in anyone lying still.",
+   "hi": "जो स्थिर पड़े हैं उनमें clot, घाव और पानी की कमी सोचें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "On your next round, lift the arm of a mute patient and see if it stays.",
+   "hi": "अगले राउंड पर चुप मरीज़ का हाथ उठाकर देखें कि क्या वहीं रुकता है।"
+  }
+ ],
+ "remember": {
+  "en": "Still and silent? Examine, then lorazepam.",
+  "hi": "स्थिर और चुप? जाँचें, फिर lorazepam।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A mute woman holds any posture you put her in. What helps most right now?",
+    "hi": "एक चुप महिला जिस मुद्रा में रखें उसी में रहती हैं। अभी सबसे ज़्यादा क्या मदद करेगा?"
+   },
+   "o": [
+    {
+     "en": "Haloperidol",
+     "hi": "Haloperidol"
+    },
+    {
+     "en": "A lorazepam challenge",
+     "hi": "Lorazepam challenge"
+    },
+    {
+     "en": "Wait a week",
+     "hi": "एक हफ़्ता इंतज़ार"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Lorazepam both tests and treats catatonia.",
+    "hi": "Lorazepam जाँच भी है और इलाज भी।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "psy-schizophrenia"
+ },
+ "glossary": [],
+ "sources": [
+  "British Association for Psychopharmacology (2023): management of catatonia, https://doi.org/10.1177/02698811231158232"
+ ]
+}

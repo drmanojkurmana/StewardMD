@@ -180,6 +180,9 @@
     if (el.disabled || attr(el, "aria-disabled") === "true" || attr(el, "data-no-motion") !== "") return null;
     injectCss();
     var kind = explicitKind || classifyButton(el);
+    /* Premium-transitions audit: emergency/CodeBlue/ICU-crit actions get crisp tap only,
+       never buoyant send/verify/ai overshoot or sheen. */
+    if (!explicitKind && el.closest && el.closest("#cblRoot,.tcl-em,.tcl-sos,.tcl-card,.icu-alert.crit,#wsq-alert")) kind = "tap";
     clearFx(el);
     try { void el.offsetWidth; } catch (e) {}
     el.classList.add("smd-fx-active");

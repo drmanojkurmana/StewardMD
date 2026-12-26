@@ -49,7 +49,7 @@
           var slide = gi === 0;                                   // first group slides up; later groups (chips) scale in
           var kf = slide ? { opacity: [0, 1], transform: ["translateY(14px)", "translateY(0)"] }
                          : { opacity: [0, 1], transform: ["scale(0.96)", "scale(1)"] };
-          try { M.animate(n, kf, { type: "spring", stiffness: slide ? 240 : 320, damping: slide ? 26 : 24, delay: Math.min(i, 12) * 0.05 }); } catch (e) {}
+          try { M.animate(n, kf, { type: "spring", stiffness: slide ? 240 : 320, damping: slide ? 26 : 24, delay: Math.min(i, 12) * 0.04 }); } catch (e) {}
           i++;
         });
       });

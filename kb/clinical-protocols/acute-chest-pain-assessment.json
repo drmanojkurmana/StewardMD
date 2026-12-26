@@ -1,0 +1,83 @@
+{
+  "id": "acute-chest-pain-assessment",
+  "title": "Acute chest pain: first assessment",
+  "subject": "cardiology",
+  "population": "Adults",
+  "basis": "international",
+  "setting": "Emergency department",
+  "aliases": [
+    "approach to acute chest pain",
+    "acute chest pain",
+    "chest pain assessment",
+    "suspected acute coronary syndrome",
+    "undifferentiated chest pain",
+    "chest pain diabetic"
+  ],
+  "summary": "Any adult with chest pain that could be cardiac gets a 12-lead ECG within 10 minutes and serial troponin. ST elevation: STEMI pathway. Suspected acute coronary syndrome: aspirin 300 mg unless allergic, bleeding or dissection is possible. Look for aortic dissection, pulmonary embolism and tension pneumothorax. Diabetes, older age and women often present atypically or without pain.",
+  "sections": [
+    {
+      "kind": "immediate",
+      "title": "First 10 minutes",
+      "items": [
+        "ABCDE, oxygen only if SpO2 is below 94% (target 94 to 98%), or below 88% with COPD or other risk of CO2 retention (target 88 to 92%), IV access, cardiac monitor.",
+        "12-lead ECG within 10 minutes; repeat if pain continues or changes.",
+        "ST elevation, or LBBB or RBBB with ongoing ischaemic symptoms: STEMI pathway (reperfusion).",
+        "Aspirin 300 mg chewed if ACS is suspected and there is no allergy, active bleeding or suspicion of dissection.",
+        "ST depression in V1 to V3: record V7 to V9 for a posterior MI. Inferior MI: record V3R and V4R for right ventricular infarction."
+      ]
+    },
+    {
+      "kind": "recognise",
+      "title": "Do not miss",
+      "items": [
+        "Aortic dissection: tearing pain to the back, pulse or BP difference between arms, new murmur. Do not give antiplatelets or anticoagulants.",
+        "Pulmonary embolism: breathlessness, tachycardia, risk factors.",
+        "Tension pneumothorax, pericarditis with tamponade, oesophageal rupture after vomiting."
+      ]
+    },
+    {
+      "kind": "investigations",
+      "title": "Investigations",
+      "items": [
+        "High-sensitivity troponin at arrival and again at 1 to 3 hours per the local assay pathway. Repeat later if the pain started less than 3 hours ago or continues. An older, conventional troponin needs a repeat at 6 to 12 hours.",
+        "Chest X-ray, electrolytes, glucose, renal function.",
+        "Risk score (for example HEART) to help with discharge only after ECG and serial troponin. A low score does not overrule ongoing pain or suspected unstable angina."
+      ]
+    },
+    {
+      "kind": "pitfalls",
+      "title": "Pitfalls",
+      "items": [
+        "A normal first ECG or troponin does not exclude ACS.",
+        "Diabetes: chest pain may be mild or absent; breathlessness, sweating or low BP can be the only signs.",
+        "Never discharge possible cardiac chest pain without an ECG and troponin."
+      ]
+    }
+  ],
+  "drugs": [
+    {
+      "name": "Aspirin",
+      "dose": "300 mg chewed once",
+      "notes": "If ACS suspected; not if allergic, actively bleeding or dissection suspected."
+    }
+  ],
+  "sources": [
+    {
+      "org": "NICE",
+      "title": "CG95 Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis",
+      "year": 2016,
+      "url": "https://www.nice.org.uk/guidance/cg95"
+    },
+    {
+      "org": "ESC",
+      "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+      "year": 2023,
+      "url": "https://doi.org/10.1093/eurheartj/ehad191"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "compiled": "2026-12-23",
+    "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine"
+  }
+}

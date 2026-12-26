@@ -14,7 +14,7 @@ rm -rf "$WWW"
 mkdir -p "$WWW" "$WWW/kb/dist" "$WWW/kb/ai" "$WWW/kb/treatments" "$WWW/kb/protocols"
 
 # ── 1. Shipping HTML (exclude demos + site-verification pages) ────────────────
-for f in index.html privacy.html terms.html disclaimer.html support.html copyright.html; do
+for f in index.html onboard-3d.html privacy.html terms.html disclaimer.html support.html copyright.html; do
   [ -f "$f" ] && cp "$f" "$WWW/"
 done
 
@@ -22,6 +22,7 @@ done
 for f in *.js; do
   case "$f" in
     capacitor.config.js|capacitor.config.ts) : ;;   # native config, not a web asset
+    pocketsteth-mock.js) : ;;   # test-only mock, never bundled (pocketsteth)
     *) cp "$f" "$WWW/" ;;
   esac
 done
@@ -112,6 +113,7 @@ mkdir -p "$WWW/assets" && cp assets/maik-logo-*.webp "$WWW/assets/" 2>/dev/null 
 # "You are the boss" clips + stills (boss-cele.js): boss-male/female .mp4 and their start/end .webp, about 3 MB.
 # Code Blue example film (onboard-demos.js t_codeblue): the Apple Watch compression assist, about 1.5 MB.
 if [ -d assets/codeblue ]; then mkdir -p "$WWW/assets/codeblue"; cp assets/codeblue/* "$WWW/assets/codeblue/" 2>/dev/null || true; fi
+if [ -d assets/pocketsteth ]; then mkdir -p "$WWW/assets/pocketsteth"; cp assets/pocketsteth/*.webp "$WWW/assets/pocketsteth/"; fi  # PocketSteth body pictures (pocketsteth)
 if [ -d assets/celebrate ]; then mkdir -p "$WWW/assets/celebrate"; cp assets/celebrate/* "$WWW/assets/celebrate/" 2>/dev/null || true; fi
 [ -f assets/maik-mark-white.webp ] && cp assets/maik-mark-white.webp "$WWW/assets/"
 # Knowledge Base real clinical images (authentic X-rays, CTs, ECGs, photographs under assets/kb-real-images/)
@@ -289,7 +291,8 @@ if [ -d atlas ]; then
     mkdir -p "$WWW/atlas/anatoscale"
     cp atlas/anatoscale/manifest.json "$WWW/atlas/anatoscale/" 2>/dev/null || true
     if [ "${SMD_REMOTE_MEDIA:-}" != "1" ]; then
-      for f in atlas/anatoscale/*.bin.gz; do [ -f "$f" ] && cp "$f" "$WWW/atlas/anatoscale/"; done
+      # only the packs the manifest names: replaced ones stay in the repository but not in the app
+      for f in atlas/anatoscale/*.bin.gz; do [ -f "$f" ] && grep -q "$(basename "$f")" atlas/anatoscale/manifest.json && cp "$f" "$WWW/atlas/anatoscale/"; done
     fi
   fi
 fi
@@ -351,6 +354,10 @@ rm -rf "$WWW/otos/learn/units" "$WWW/otos/learn/media"/credits-*.json "$WWW/otos
 # The shared 3D patient (specialty-patient.mjs). Dropped again below when the media comes from R2.
 [ -d patient ] && mkdir -p "$WWW/patient" && cp patient/*.glb patient/*.webp "$WWW/patient/"
 [ -d otos-models ] && mkdir -p "$WWW/otos-models" && cp -R otos-models/. "$WWW/otos-models/"
+# Psychē (psyche.js on the specialty engine, Psychiatry): content only, no models folder.
+[ -d psyche ] && mkdir -p "$WWW/psyche" && cp -R psyche/. "$WWW/psyche/" && rm -rf "$WWW/psyche/learn/units"
+# Ostéon (osteon.js on the specialty engine, Orthopaedics): content and drawn films, no models folder.
+[ -d osteon ] && mkdir -p "$WWW/osteon" && cp -R osteon/. "$WWW/osteon/" && rm -rf "$WWW/osteon/learn/units"
 # Neûron (neuron.js on the specialty engine, Neurology): the same layout. The check table is for tests only.
 [ -d neuron ] && mkdir -p "$WWW/neuron" && cp -R neuron/. "$WWW/neuron/" && rm -rf "$WWW/neuron/lesion/truth.json" "$WWW/neuron/learn/units"
 [ -d neuron-models ] && mkdir -p "$WWW/neuron-models" && cp -R neuron-models/. "$WWW/neuron-models/"

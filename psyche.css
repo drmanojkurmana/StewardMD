@@ -1,0 +1,202 @@
+/* Psychē: the Psychiatry module on the specialty engine (specialty.css draws every shared screen).
+   Scene: a ward at night. Ink blue surfaces and one periwinkle accent; red is only for danger, amber for care, green for done.
+   Used one-handed, tired and in a hurry, so type is large, targets are 48px or more, and nothing moves that need not. */
+.psy-root {
+  --sp-bg: #0d111d; --sp-s1: #161c2d; --sp-s2: #20283c; --sp-s3: #2d374f; --sp-line: #2f3a54;
+  --sp-text: #eef1fa; --sp-mut: #a9b3cd; --sp-acc: #aebbff; --sp-ok: #74d5a2; --sp-bad: #ff958a; --sp-warn: #f0bd70;
+  --sp-link: #b9c4ff; --sp-link-line: rgba(185, 196, 255, .45);
+  --sp-pri: #aebbff; --sp-on-pri: #10173a; --sp-pri-hover: #c0caff; --sp-acc-soft: rgba(174, 187, 255, .13);
+  --sp-tile-bg: #20283c; --sp-tile-fg: #aebbff; --sp-plate: #0c1020; --sp-card: #2d374f; --sp-on-ok: #06230f;
+  --psy-badbg: #3a1c20; --psy-warnbg: #33291a; --psy-okbg: #15301f; --psy-half: rgba(174, 187, 255, .38);
+  color-scheme: dark;
+}
+body:not(.dark):not(.v3-dark) .psy-root {
+  --sp-bg: #fcfcff; --sp-s1: #f2f3fb; --sp-s2: #e7e9f5; --sp-s3: #d5d9ec; --sp-line: #d5d9ea;
+  --sp-text: #151a2e; --sp-mut: #535c7a; --sp-acc: #3d4da6; --sp-ok: #156b41; --sp-bad: #b3261e; --sp-warn: #835000;
+  --sp-link: #3444a0; --sp-link-line: rgba(52, 68, 160, .4);
+  --sp-pri: #3d4da6; --sp-on-pri: #fff; --sp-pri-hover: #33428f; --sp-acc-soft: rgba(61, 77, 166, .09);
+  --sp-tile-bg: #e7e9f5; --sp-tile-fg: #3d4da6; --sp-card: #fff; --sp-on-ok: #fff;
+  --psy-badbg: #fdeceb; --psy-warnbg: #fcf2e0; --psy-okbg: #e5f5ec; --psy-half: rgba(61, 77, 166, .3);
+  color-scheme: light;
+}
+/* calculators (870) and protocol pages (140) sit under Psychē (880), so they are lifted while opened from here */
+html.psy-lift .mc-overlay { z-index: 1300; }
+html.psy-lift body .sbref-overlay, html.psy-lift body.ui-v2 .sbref-overlay { z-index: 1300 !important; }
+
+/* five hub tabs on a phone: words only */
+.psy-root .ln-tabs5 button { padding: 0 2px; gap: 5px; min-width: 0; min-height: 50px; flex: 1 1 auto; }
+@media (max-width: 520px) { .psy-root .ln-tabs5 button { font-size: 14px; } .psy-root .ln-tabs5 .smd-ico { display: none; } }
+/* Auto fit zooms the page to 0.9 under 340 px (home.js autoFitD), so 44 px needs 50 px here */
+@media (max-width: 339px) { .psy-root .sp-scroll button:not(.ln-hot):not(.smd-search-clear) { min-height: 50px; } }
+
+/* ---- text ---- */
+.psy-root .psy { font-size: 16px; line-height: 1.5; padding-bottom: 28px; }
+.psy-root .psy p { max-width: 62ch; }
+.psy-root .psy .sp-h2 { font-size: 17px; color: var(--sp-text); margin: 28px 0 10px; }
+.psy-root .psy > .sp-h2:first-child { margin-top: 8px; }
+.psy-root .psy-lede { margin: 0 0 4px; color: var(--sp-mut); }
+.psy-root .psy-en { margin: 0 0 12px; }
+.psy-root .psy-q { font-size: 15px; font-weight: 600; margin: 20px 0 8px; }
+.psy-root .psy-say { background: var(--sp-s1); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+.psy-root .psy-tell { font-size: 20px; line-height: 1.45; margin: 6px 0 16px; }
+.psy-root .psy-ref { font-size: 13px; color: var(--sp-mut); white-space: nowrap; }
+.psy-root .psy-tag { font-size: 13px; font-weight: 600; color: var(--sp-mut); }
+.psy-root .psy-empty, .psy-root .psy-none { color: var(--sp-mut); padding: 16px 0; }
+.psy-root .psy-steps, .psy-root .psy-dots { margin: 0 0 8px; padding: 0 0 0 24px; }
+.psy-root .psy-steps li, .psy-root .psy-dots li { margin: 0 0 9px; padding-left: 4px; }
+.psy-root .psy-steps li::marker { color: var(--sp-acc); font-weight: 700; font-variant-numeric: tabular-nums; }
+.psy-root .psy-dots li::marker { color: var(--sp-acc); }
+.psy-root .psy-dots.no li::marker { color: var(--sp-bad); }
+.psy-root .psy-src { margin: 22px 0 0; border-top: 1px solid var(--sp-line); }
+.psy-root .psy-src summary, .psy-root .psy-more summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.psy-root .psy-src ul { margin: 0; padding: 0 0 8px 20px; font-size: 14px; }
+.psy-root .psy-src li { margin: 0 0 10px; }
+.psy-root .psy-src a { color: var(--sp-link); text-underline-offset: 3px; }
+.psy-root .psy-more { border-top: 1px solid var(--sp-line); margin-top: 14px; }
+
+/* ---- controls ---- */
+.psy-root .psy .sp-btn { margin: 6px 0; }
+.psy-root .psy-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.psy-root .psy-two > :only-child { grid-column: 1 / -1; }
+.psy-root .psy-two .sp-btn { padding: 0 10px; }
+.psy-root .psy-top { margin-top: 14px; }
+.psy-root .psy-chips, .psy-root .psy-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.psy-root .psy-gap { margin-top: 14px; }
+.psy-root .psy-chip, .psy-root .psy-link { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 6px 14px; border-radius: 12px; border: 1px solid var(--sp-line); background: transparent; color: var(--sp-text); font-size: 15px; font-weight: 550; text-align: left; line-height: 1.25; }
+.psy-root .psy-chip[aria-pressed="true"] { background: var(--sp-acc-soft); border-color: var(--sp-acc); color: var(--sp-acc); }
+.psy-root .psy-link { color: var(--sp-link); }
+.psy-root .psy-chip .smd-ico, .psy-root .psy-link .smd-ico { width: 18px; height: 18px; flex: none; }
+.psy-root .psy-seg { display: flex; margin: 0 0 14px; }
+.psy-root .psy-seg button { flex: 1 1 0; padding: 0 6px; }
+.psy-root .psy-f { margin: 0 0 14px; }
+.psy-root .psy-f label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+.psy-root .psy-f input, .psy-root .psy-f select, .psy-root .psy-f textarea, .psy-root .psy-find input { width: 100%; box-sizing: border-box; min-height: 50px; border-radius: 12px; border: 1px solid var(--sp-line); background: var(--sp-s1); color: var(--sp-text); font: inherit; font-size: 16px; padding: 10px 14px; }
+.psy-root .psy-f textarea { resize: vertical; }
+.psy-root .psy-f.bad input { border-color: var(--sp-bad); }
+.psy-root .psy-find { margin: 0 0 10px; }
+.psy-root .psy :is(button, input, select, textarea, a, summary):focus-visible, .psy-root .psy-svg g:focus-visible, .psy-root .psy-svg rect:focus-visible { outline: 3px solid var(--sp-acc); outline-offset: 2px; }
+.psy-root .psy-tick { display: flex; gap: 12px; align-items: flex-start; min-height: 48px; padding: 11px 0; border-bottom: 1px solid var(--sp-s2); }
+.psy-root .psy-tick input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--sp-acc); }
+
+/* ---- On duty ---- */
+.psy-root .psy-sos { display: flex; width: 100%; align-items: center; gap: 14px; min-height: 84px; padding: 14px 18px; margin: 0 0 14px; border: 0; border-radius: 20px; background: var(--sp-bad); color: #2b0906; text-align: left; font-size: 20px; font-weight: 700; line-height: 1.2; }
+body:not(.dark):not(.v3-dark) .psy-root .psy-sos { color: #fff; }
+.psy-root .psy-sos .smd-ico { width: 30px; height: 30px; flex: none; }
+.psy-root .psy-sos span span, .psy-root .psy-sos small { display: block; font-size: 14.5px; font-weight: 500; margin-top: 3px; }
+.psy-root .psy-warn { background: var(--psy-badbg); color: var(--sp-text); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+.psy-root .psy-warn p { margin: 0; }
+.psy-root .psy-warn p + p { margin-top: 8px; }
+.psy-root .psy-warn b { color: var(--sp-bad); }
+.psy-root .psy-grid, .psy-root .psy-clks, .psy-root .psy-inj, .psy-root .psy-log { list-style: none; margin: 0; padding: 0; }
+.psy-root .psy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 640px) { .psy-root .psy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.psy-root .psy-call { width: 100%; height: 100%; min-height: 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 13px 14px; border: 0; border-radius: 16px; background: var(--sp-s1); color: var(--sp-text); text-align: left; }
+.psy-root .psy-call .smd-ico { width: 22px; height: 22px; color: var(--sp-acc); margin-bottom: 3px; }
+.psy-root .psy-call b { font-size: 16px; line-height: 1.25; }
+.psy-root .psy-call span { font-size: 14px; color: var(--sp-mut); line-height: 1.35; }
+.psy-root .psy-clk { width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; margin: 0 0 8px; border: 0; border-radius: 14px; background: var(--sp-acc-soft); color: var(--sp-text); text-align: left; }
+.psy-root .psy-clk.late { background: var(--psy-badbg); }
+.psy-root .psy-clk-b { display: flex; flex-direction: column; min-width: 0; }
+.psy-root .psy-clk-b span { font-size: 14px; color: var(--sp-mut); }
+.psy-root .psy-clk-t { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--sp-acc); text-align: right; flex: none; max-width: 45%; }
+.psy-root .psy-clk.late .psy-clk-t { color: var(--sp-bad); }
+.psy-root .psy-inj li { background: var(--sp-s1); border-radius: 16px; padding: 13px 15px; margin: 0 0 10px; }
+.psy-root .psy-inj li.is-first { background: var(--sp-acc-soft); }
+.psy-root .psy-inj li.care, .psy-root .psy-inj li.is-care { background: var(--psy-warnbg); }
+.psy-root .psy-inj li.no, .psy-root .psy-inj li.is-no { background: var(--psy-badbg); }
+.psy-root .psy-inj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.psy-root .psy-inj-h b { font-size: 17px; }
+.psy-root .psy-inj-h .psy-tag { text-align: right; flex: none; max-width: 48%; }
+.psy-root .psy-dose { font-size: 19px; font-weight: 650; line-height: 1.35; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.psy-root .psy-big { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--sp-acc-soft); border-radius: 20px; padding: 16px 18px; margin: 0 0 14px; }
+.psy-root .psy-big b { display: block; font-size: 40px; line-height: 1.05; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.psy-root .psy-big.late { background: var(--psy-badbg); }
+.psy-root .psy-big.late b { color: var(--sp-bad); }
+.psy-root .psy-obs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.psy-root .psy-log li { padding: 11px 0; border-bottom: 1px solid var(--sp-s2); }
+.psy-root .psy-log li.past { color: var(--sp-mut); }
+.psy-root .psy-log li.now b { color: var(--sp-warn); }
+.psy-root .psy-log b { font-variant-numeric: tabular-nums; }
+
+/* ---- Clinic ---- */
+.psy-root .psy-card { background: var(--sp-s1); border-radius: 18px; padding: 15px 16px; margin: 0 0 12px; }
+.psy-root .psy-card .psy-f input, .psy-root .psy-card .psy-f select { background: var(--sp-bg); }
+.psy-root .psy-card.is-main { background: var(--sp-acc-soft); }
+.psy-root .psy-facts { margin: 14px 0; }
+.psy-root .psy-facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--sp-s2); }
+.psy-root .psy-facts dt { color: var(--sp-mut); }
+.psy-root .psy-facts dd { margin: 0; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.psy-root .psy-ans { border-radius: 16px; padding: 14px 16px; margin: 12px 0; background: var(--sp-s1); }
+.psy-root .psy-ans > b { font-size: 18px; }
+.psy-root .psy-ans p { margin: 6px 0 0; }
+.psy-root .psy-ans.is-ok { background: var(--psy-okbg); } .psy-root .psy-ans.is-ok > b { color: var(--sp-ok); }
+.psy-root .psy-ans.is-care { background: var(--psy-warnbg); } .psy-root .psy-ans.is-care > b { color: var(--sp-warn); }
+.psy-root .psy-ans.is-stop { background: var(--psy-badbg); } .psy-root .psy-ans.is-stop > b { color: var(--sp-bad); }
+.psy-root .psy-score { margin: 14px 0; }
+.psy-root .psy-score span { font-size: 14px; color: var(--sp-mut); font-variant-numeric: tabular-nums; }
+.psy-root .psy-trend { width: 100%; max-width: 420px; height: auto; display: block; margin: 4px 0; }
+.psy-root .psy-trend polyline { fill: none; stroke: var(--sp-acc); stroke-width: 2.5; stroke-linejoin: round; }
+.psy-root .psy-trend circle { fill: var(--sp-acc); }
+
+/* ---- Tests: chosen by a patient, so larger still ---- */
+.psy-root .psy-bar { height: 8px; border-radius: 4px; background: var(--sp-s2); overflow: hidden; margin: 4px 0 18px; }
+.psy-root .psy-bar i { display: block; height: 100%; border-radius: 4px; background: var(--sp-acc); }
+.psy-root .psy-item { font-size: 25px; font-weight: 650; line-height: 1.3; min-height: 2.6em; margin: 8px 0 18px; text-wrap: balance; }
+.psy-root .psy-five { display: grid; gap: 9px; margin: 0 0 14px; }
+.psy-root .psy-opt { min-height: 56px; padding: 10px 16px; border-radius: 14px; border: 1px solid var(--sp-line); background: var(--sp-s1); color: var(--sp-text); font-size: 17px; text-align: left; }
+.psy-root .psy-opt b { font-weight: 600; } .psy-root .psy-opt span { display: block; font-size: 14px; color: var(--sp-mut); margin-top: 2px; }
+.psy-root .psy-opt[aria-pressed="true"] { border-color: var(--sp-acc); background: var(--sp-acc-soft); }
+.psy-root .psy-opt.ok { border-color: var(--sp-ok); background: var(--psy-okbg); } .psy-root .psy-opt.no { border-color: var(--sp-bad); background: var(--psy-badbg); }
+.psy-root .psy-traits > div { margin: 0 0 18px; }
+.psy-root .psy-traits p { margin: 0; display: flex; justify-content: space-between; gap: 12px; }
+.psy-root .psy-traits .psy-bar { margin: 7px 0 5px; height: 12px; border-radius: 6px; }
+.psy-root .psy-traits .psy-ends { font-size: 13.5px; color: var(--sp-mut); }
+.psy-root .psy-ink { width: 100%; height: auto; border-radius: 16px; display: block; margin: 4px 0 16px; }
+.psy-root .psy-lic { padding: 14px 0; border-bottom: 1px solid var(--sp-s2); }
+.psy-root .psy-lic p { margin: 5px 0 0; }
+.psy-root .psy-lic .psy-inj-h .psy-tag { color: var(--sp-warn); }
+.psy-root .psy-quote { margin: 4px 0 14px; padding: 18px 18px 20px; border-radius: 18px; background: var(--sp-acc-soft); font-size: 20px; line-height: 1.45; }
+.psy-root .psy-main { background: var(--sp-acc-soft); border-radius: 20px; padding: 18px; margin: 4px 0 12px; }
+.psy-root .psy-main b { display: block; font-size: 42px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.psy-root .psy-main span { color: var(--sp-mut); }
+
+/* running a task: nothing on the screen but the task */
+.psy-root .psy-run { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.psy-root .psy-hint { text-align: center; font-size: 17px; font-weight: 600; color: var(--sp-mut); min-height: 1.5em; margin: 8px auto; }
+.psy-root .psy-hint.ok { color: var(--sp-ok); } .psy-root .psy-hint.no { color: var(--sp-bad); }
+.psy-root .psy-svg { width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; touch-action: manipulation; }
+.psy-root .psy-svg .dot circle { fill: var(--sp-s1); stroke: var(--sp-mut); stroke-width: 2; }
+.psy-root .psy-svg text { fill: var(--sp-text); font-size: 15px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.psy-root .psy-svg .dot.hit circle { fill: var(--sp-acc); stroke: var(--sp-acc); } .psy-root .psy-svg .dot.hit text { fill: var(--sp-on-pri); }
+.psy-root .psy-svg .dot.bad circle { stroke: var(--sp-bad); stroke-width: 4; }
+.psy-root .psy-svg .tr { fill: none; stroke: var(--sp-acc); stroke-width: 2.5; opacity: .6; }
+.psy-root .psy-svg .blk { fill: var(--sp-s3); } .psy-root .psy-svg .blk.on { fill: var(--sp-acc); }
+.psy-root .psy-stage { min-height: 150px; display: grid; place-items: center; font-size: 44px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.psy-root .psy-stage.big { min-height: 250px; font-size: 96px; }
+.psy-root .psy-ent { letter-spacing: .04em; font-size: 34px; }
+.psy-root .psy-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.psy-root .psy-cols button, .psy-root .psy-pad button { min-height: 64px; border: 0; border-radius: 16px; background: var(--sp-s2); color: var(--sp-text); font-size: 20px; font-weight: 650; display: flex; align-items: center; justify-content: center; gap: 12px; touch-action: manipulation; }
+.psy-root .psy-cols i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--sp-text); }
+.psy-root .psy-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 420px; margin: 0 auto; }
+.psy-root .psy-pad .wide { grid-column: 1 / -1; min-height: 52px; font-size: 17px; }
+.psy-root .psy-gl { width: 110px; height: 110px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linejoin: round; }
+.psy-root .psy-key { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; margin: 0 0 12px; text-align: center; }
+.psy-root .psy-key span { background: var(--sp-s1); border-radius: 8px; padding: 5px 0; }
+.psy-root .psy-key .psy-gl { width: 80%; height: auto; stroke-width: 8; } .psy-root .psy-key b { display: block; font-size: 15px; }
+.psy-root .psy-tap { width: 100%; min-height: 52vh; border: 0; border-radius: 24px; background: var(--sp-s1); display: grid; place-items: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.psy-root .psy-tap svg { width: 200px; } .psy-root .psy-tap .go { fill: var(--sp-ok); } .psy-root .psy-tap .nogo { fill: var(--sp-bad); }
+.psy-root .psy-tap.round { width: min(280px, 76vw); min-height: 0; aspect-ratio: 1; border-radius: 50%; margin: 30px auto; background: var(--sp-acc); color: var(--sp-on-pri); }
+.psy-root .psy-tap.round b { font-size: 60px; font-variant-numeric: tabular-nums; }
+.psy-root .psy-piles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.psy-root .psy-piles button, .psy-root .psy-cardbig svg { border: 0; border-radius: 12px; background: #fbfaf6; padding: 0; }
+.psy-root .psy-piles svg { display: block; width: 100%; } .psy-root .psy-cardbig { display: grid; place-items: center; } .psy-root .psy-cardbig svg { width: 150px; }
+.psy-root .psy-piles button, .psy-root .psy-cardbig svg { box-shadow: 0 0 0 1px var(--sp-line); }
+.psy-root .psy-mat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; max-width: 330px; margin: 0 auto 20px; }
+.psy-root .psy-mat span { aspect-ratio: 1; border-radius: 12px; background: var(--sp-s1); display: grid; place-items: center; }
+.psy-root .psy-mat svg, .psy-root .psy-popt svg { width: 86%; } .psy-root .psy-mat .q { font-size: 40px; font-weight: 700; color: var(--sp-acc); background: var(--sp-acc-soft); }
+.psy-root .psy-popt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 420px; margin: 0 auto; }
+.psy-root .psy-popt button { border: 1px solid var(--sp-line); border-radius: 14px; background: transparent; color: var(--sp-text); display: grid; place-items: center; padding: 4px; min-height: 92px; }
+.psy-root .psy-goal { background: var(--sp-s1); border-radius: 16px; padding: 10px; margin: 0 0 16px; } .psy-root .psy-goal .psy-svg { max-width: 240px; }
+.psy-root .tw .pole { fill: var(--sp-mut); } .psy-root .tw .hit { fill: transparent; } .psy-root .tw text { fill: #fff; font-size: 12px; } .psy-root .tw .peg { cursor: pointer; } .psy-root .tw .peg.up .hit { fill: var(--sp-acc-soft); }
+.psy-root .psy-cv { width: 100%; max-width: 480px; aspect-ratio: 1; display: block; margin: 0 auto 12px; border-radius: 16px; background: #fbfaf6; touch-action: none; }
+@media (hover: hover) and (pointer: fine) { .psy-root .psy-chip:hover, .psy-root .psy-link:hover, .psy-root .psy-call:hover, .psy-root .psy-opt:hover { border-color: var(--sp-acc); background: var(--sp-acc-soft); } }

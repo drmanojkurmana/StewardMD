@@ -870,7 +870,7 @@ html.cx-lock .ghis-ward-fab { display: none !important; }
 #clinixRoot .cx-media--dia { padding: 8px 8px 0; }
 #clinixRoot .cx-media--dual { padding: 8px 8px 0; display: flex; flex-direction: column; }
 #clinixRoot .cx-dia-dual-nav { display: flex; gap: 6px; margin-bottom: 8px; background: var(--cx-subtle); padding: 3px; border-radius: var(--cx-r-ctl); border: 1px solid var(--cx-line); }
-#clinixRoot .cx-dia-dual-btn { flex: 1; padding: 6px 10px; border: none; background: transparent; color: var(--cx-muted); font-family: var(--cx-sans); font-size: 11px; font-weight: 600; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 5px; }
+#clinixRoot .cx-dia-dual-btn { flex: 1; padding: 6px 10px; border: none; background: transparent; color: var(--cx-muted); font-family: var(--cx-sans); font-size: 11px; font-weight: 600; border-radius: 6px; cursor: pointer; transition:transform 0.2s ease,opacity 0.2s ease,background-color 0.2s ease,color 0.2s ease,border-color 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 5px; }
 #clinixRoot .cx-dia-dual-btn--on { background: var(--cx-surface); color: var(--cx-primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-weight: 700; }
 #clinixRoot .cx-dia-dual-viewport { width: 100%; overflow: hidden; border-radius: var(--cx-r-card); border: 1px solid var(--cx-line); background: var(--cx-surface); }
 #clinixRoot .cx-dia-dual-track { display: flex; width: 200%; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -886,7 +886,7 @@ html.cx-lock .ghis-ward-fab { display: none !important; }
 #clinixRoot .cx-dia-svg-content { position: relative; width: 100%; }
 #clinixRoot .cx-dia-dual-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; padding: 0 4px; }
 #clinixRoot .cx-dia-dual-dots { display: flex; gap: 4px; }
-#clinixRoot .cx-dia-dual-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cx-line); border: none; padding: 0; cursor: pointer; transition: all 0.2s ease; }
+#clinixRoot .cx-dia-dual-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cx-line); border: none; padding: 0; cursor: pointer; transition:transform 0.2s ease,opacity 0.2s ease,background-color 0.2s ease,color 0.2s ease,border-color 0.2s ease; }
 #clinixRoot .cx-dia-dual-dot--on { background: var(--cx-primary); width: 18px; border-radius: 4px; }
 #clinixRoot .cx-dia-dual-hint { font-size: 9px; color: var(--cx-faint); font-weight: 500; text-align: right; }
 #clinixRoot .cx-dia { display: block; width: 100%; height: auto; }
@@ -1007,7 +1007,7 @@ html.cx-lock .ghis-ward-fab { display: none !important; }
   display: inline-flex; align-items: center; gap: 7px;
   font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 8px;
   background: var(--cx-surface-2); color: var(--cx-ink); border: 1px solid var(--cx-line);
-  cursor: pointer; font-family: inherit; transition: all .15s ease;
+  cursor: pointer; font-family: inherit; transition:transform .15s ease,opacity .15s ease,background-color .15s ease,color .15s ease,border-color .15s ease;
 }
 #clinixRoot .cx-snd-real-btn:active { background: var(--cx-surface-3); transform: scale(.98); }
 #clinixRoot .cx-snd-real-btn .material-symbols-rounded { color: #e50914; font-size: 19px; }
@@ -1241,7 +1241,7 @@ html.cx-lock .mc-overlay { z-index: 1300; }
 #clinixRoot .cx-maneuver-btn {
   flex: 0 0 auto; padding: 5px 11px; font-size: 11.5px; font-weight: 600;
   border-radius: 14px; border: 1px solid var(--cx-line); background: var(--cx-surface-2);
-  color: var(--cx-muted); cursor: pointer; transition: all .15s ease;
+  color: var(--cx-muted); cursor: pointer; transition:transform .15s ease,opacity .15s ease,background-color .15s ease,color .15s ease,border-color .15s ease;
 }
 #clinixRoot .cx-maneuver-btn--on {
   background: var(--cx-primary); color: #fff; border-color: transparent;

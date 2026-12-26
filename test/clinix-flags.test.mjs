@@ -72,7 +72,8 @@ test("every flag declares a description and a query alias, so it is discoverable
     const d = F.DEFS[k];
     assert.ok(d.desc && d.desc.length > 10, `${k} has no usable description`);
     assert.ok(d.query, `${k} has no ?query alias, so it cannot be toggled on a device`);
-    assert.ok(k.indexOf("smd_clinix") === 0, `${k} is not namespaced to the module`);
+    // PocketSteth lives inside CliniX behind its own removable flag name.
+    assert.ok(k.indexOf("smd_clinix") === 0 || k === "smd_pocketsteth", `${k} is not namespaced to the module`);
   }
 });
 
