@@ -1,5 +1,7 @@
 name: Accessories UI
 on:
+  push:
+    branches: ['check/accessories'] # one run for the whole stack before its pull requests
   pull_request:
     branches: [main]
     paths: ['accessory-*', 'shift-*', 'head-*', 'otos-live.js', 'test/run-accessory-*', '.github/workflows/accessories-ui.yml']
