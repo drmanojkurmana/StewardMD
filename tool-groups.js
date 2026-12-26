@@ -58,7 +58,7 @@
     otos: "Ear, nose and throat: hearing, vertigo, ear and scope labs.",
     neuron: "Neurology: make a lesion, see the signs, find the lesion.",
     psyche: "Psychiatry: urgent calls, the Act, clinic and tests.",
-    osteon: "Orthopaedics: limb emergencies, fracture cards, clinic dates and theatre tools.",
+    osteon: "Orthopaedics: limb emergencies, fractures, clinic and theatre.",
     electrolytes: "Correct sodium, potassium and other electrolytes.",
     hospital: "Your hospital's OPD, ICU and ward in one place.",
     govschemes: "Government scheme package codes and rates.",
