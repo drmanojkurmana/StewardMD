@@ -237,4 +237,5 @@ function follow() {
 }
 import { TOOLS_B } from './tools2.js';
 import { TOOLS_C } from './tools3.js';
-export const TOOLS3D = { ...TOOLS_B, 'PrepNucleus': robot, 'CliniX': steth, 'KardiQ X': kardiq, 'Calculators': drum, 'Antibiogram': plate, 'Dose calculator': syringe, 'Syndromes': microbe, 'SURGx': theatre, 'Dictate': mic, 'Tokós': mother, 'Documents': docs, 'Neonatal': incubator, 'Anaesthetica': machine, 'ICU and Ward': icu, 'Code Blue': defib, 'RadioAnatome': slices, 'Ophthalmós': eye, 'FundX AI': fundus, 'Drugs': bigCapsule, 'Otós': ear, 'ThoreX AI': chest, 'KardiQ X AI': ecgPrinter, 'OPD Queue': queue, 'FollowCare': follow, ...TOOLS_C };
+import { TOOLS_D } from './tools4.js';
+export const TOOLS3D = { ...TOOLS_B, ...TOOLS_D, 'PrepNucleus': robot, 'CliniX': steth, 'KardiQ X': kardiq, 'Calculators': drum, 'Antibiogram': plate, 'Dose calculator': syringe, 'Syndromes': microbe, 'SURGx': theatre, 'Dictate': mic, 'Tokós': mother, 'Documents': docs, 'Neonatal': incubator, 'Anaesthetica': machine, 'ICU and Ward': icu, 'Code Blue': defib, 'RadioAnatome': slices, 'Ophthalmós': eye, 'FundX AI': fundus, 'Drugs': bigCapsule, 'Otós': ear, 'ThoreX AI': chest, 'KardiQ X AI': ecgPrinter, 'OPD Queue': queue, 'FollowCare': follow, ...TOOLS_C };

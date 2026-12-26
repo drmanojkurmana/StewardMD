@@ -12,13 +12,12 @@ Map: `src/data.js` (places, 52-tool map), `src/tries.js` + `src/try.js` (example
 Build: `NODE_DIR=<folder with esbuild> node build.mjs`. Tests in `test/` (Playwright): `flow.cjs A|B|C|D|E` (63 checks),
 `try1.cjs <part> <of> <height>` (every example, fit), `sizes.cjs`, `con2.cjs` (contrast), `pa.cjs` and `pb.cjs` (speed), `shots2.cjs` (screenshots).
 
-## Audit 3: done
-Ready card whole; dose calculator re-posed, labelled, rounding shown as a sum; cancer centre tray holds one labelled tool; opening traced from the real mark and
-kept face-on; every example fits the smallest iPhones; 52 re-audited (Specialty Kits, ThoreX, SknX, Cancer Staging, eLOGBook, Scan Meds, Insulin, AnatoMotion fixed).
+## Audits 3 and 4: done
+Ready screen is one cream sheet with the place filling the space above it (no card, no leather, no medal, Replay is a quiet link). Arm and skin block rebuilt in
+`src/tools4.js`. Sideways phones have their own two-column layout. File cut from 1048 to 839 KB. `REVIEW.md` is a sign-off checklist by clinical risk.
 
 ## Open
-1. A doctor signs `REVIEW.md` (34 new wordings; nobody has).
-2. Live app question: vancomycin infusion time in `onboard-demos.js` line 821 (see the end of `REVIEW.md`). Not changed.
+1. URGENT, live app: vancomycin infusion time, `onboard-demos.js` lines 821 and 824. Top of `REVIEW.md`. Do not change it without the owner's word.
+2. A doctor signs `REVIEW.md`. Nobody has.
 3. Speed on a real phone (`#speed`).
-4. Phone held sideways: the example panel scrolls.
-5. Owner decides whether it goes into the app, behind an off switch. Nothing is merged or shipped.
+4. Owner decides whether it goes into the app, behind an off switch. Nothing is merged or shipped.

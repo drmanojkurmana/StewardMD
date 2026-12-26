@@ -36,7 +36,7 @@ The first three tools per role and specialty are unchanged from the first versio
 
 ## Files
 - `src/data.js` roles, specialties, first tools, the 52-tool map, which tools carry the Sample label
-- `src/worlds.js` seven places; `src/tools.js`, `src/tools2.js`, `src/tools3.js` 52 tool objects; `src/pill.js` the opening; `src/kit.js` materials, trees, figures
+- `src/worlds.js` seven places; `src/tools.js`, `src/tools2.js`, `src/tools3.js`, `src/tools4.js` 52 tool objects; `src/pill.js` the opening; `src/kit.js` materials, trees, figures
 - `src/stage.js` sky by the clock, light, focus blur, automatic picture-quality steps; `src/main.js` steps, touch, panels, saving
 
 Kept: localStorage key `smd-room-demo`, same shape, so old saves load. On save the page also fires `smd:onboard3d` on
@@ -47,18 +47,20 @@ emergencies are practice drills. Crosses are green or white, because the red cro
 
 ## Build and size
 `npm i esbuild` in any folder, then `NODE_DIR=<that folder> node build.mjs`. It uses the app's own `vendor/three` (r170).
-1048 KB, 366 KB zipped. Our own code and data is 283 KB (64 KB of it CT slices and the retina photo); inside the app three.js is
+839 KB, 295 KB zipped (was 1048 and 366: unused parts of three.js, unused shaders, a trimmed font and a drawn logo; nothing visible changed). Our own code and data is 290 KB (64 KB of it CT slices and the retina photo); inside the app three.js is
 already there. `node gen.mjs` refreshes the data (needs ffmpeg), `node check.mjs` checks the map, the kits and the examples.
 
+## Build
+`NODE_DIR=<folder with esbuild and rollup> node build.mjs`. `font-subset.woff2` is the app's Atkinson Hyperlegible Next cut to ASCII plus the four accented
+letters used here; a new accented letter in the text needs a new cut (`pyftsubset`).
+
 ## Speed
-4x slowed desktop Chrome with software graphics, 390 x 844: processor work 3 to 8 ms a frame (slowest single frame 14.2 ms, budget 16.7 ms), 63 to 191 draws,
-167k to 493k triangles, first screen 1.5 to 1.7 s, slowest first opening of a tool 0.4 s. These numbers come from an emulated phone, not a real one, and leave
-out graphics chip time. On a phone, add `#speed` to the end of the link to see live frames a second.
+4x slowed desktop Chrome with software graphics, 390 x 844: processor work 2 to 9 ms a frame (slowest single frame 19.7 ms, budget 16.7 ms), 63 to 192 draws,
+167k to 493k triangles, first screen about 2 s. An emulated phone, not a real one, and without graphics chip time. Add `#speed` to the link on a phone.
 
 ## Fits one screen
-All 52 finished examples fit without scrolling at 320 x 568 and 375 x 667 (`test/try1.cjs`). To make room the step list, the subtitle or, when under 74 px is
-left, the 3D object step back. Exception: a phone held sideways (844 x 390), where the example panel scrolls.
+All 52 finished examples fit without scrolling at 320 x 568, 375 x 667, 667 x 375 and 844 x 390 (`test/try1.cjs <part> <of> <height> <width>`). The step list,
+the subtitle or the 3D object step back when room runs out. `test/sizes.cjs` also checks that no panel covers a button or title.
 
 ## The mark
-`src/logo.js` is traced from `mark-white.png` in the repo root. `test/logo.cjs` compares the two (97.7% overlap at 600 px; 99.2% at 4096 px).
-The pill only leans a little; the place inside turns.
+`src/logo.js` is traced from `mark-white.png` in the repo root; `test/logo.cjs` compares the two (97.7% overlap).

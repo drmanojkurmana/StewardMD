@@ -1,0 +1,54 @@
+// Two sculpted anatomy pieces: a working arm and a cut block of skin.
+import { T, B, mk, live, PI, sin, cos, clamp, mix, rnd, srand, canv, GOLD, IVORY, MOUNT } from './kit.js';
+const G = { m: 'gloss' }, MT = { m: 'metal' }, V = (x, y, z = 0) => new T.Vector3(x, y, z), UP = V(0, 1);
+
+/* ---- AnatoMotion: every muscle is tied to two points, so it shortens and swells as the elbow bends ---- */
+function arm() {
+  srand(77);
+  const tex = canv(512, 256, (c, w, h) => { // fibres run end to end and fade into pale tendon
+    const g = c.createLinearGradient(0, 0, 0, h); [[0, '#f1e2c8'], [.07, '#eed3b8'], [.2, '#c4463c'], [.5, '#b5352f'], [.8, '#c4463c'], [.93, '#eed3b8'], [1, '#f1e2c8']].forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 150; i++) { const x = rnd(0, w), d = i % 3; c.strokeStyle = d ? `rgba(92,18,20,${rnd(.1, .34)})` : `rgba(255,196,170,${rnd(.08, .24)})`; c.lineWidth = rnd(.8, 2.6); c.beginPath(); const a = rnd(8, 60), b = h - rnd(8, 60), k = rnd(-7, 7); c.moveTo(x, a); c.quadraticCurveTo(x + k, h / 2, x, b); c.stroke(); }
+  });
+  const mat = new T.MeshPhysicalMaterial({ map: tex, roughness: .42, clearcoat: .55, clearcoatRoughness: .35 });
+  const belly = (r, peak = .5, flat = 1, tip = .022) => { const n = 34, k = Math.log(.5) / Math.log(peak), P = []; for (let i = 0; i <= n; i++) { const v = i / n; P.push(new T.Vector2(tip + (r - tip) * Math.pow(sin(PI * Math.pow(v, k)), 1.35), v - .5)); } const m = new T.Mesh(new T.LatheGeometry(P, 44), mat); m.castShadow = m.receiveShadow = true; m.userData.f = flat; return m; };
+  const d = V(0, 0), tie = (m, a, b, L0) => { d.subVectors(b, a); const L = d.length(), s = Math.pow(L0 / L, .8); m.position.addVectors(a, b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(UP, d.normalize()); m.scale.set(s, L, s * m.userData.f); };
+  const g = new T.Group(), Q = new T.Group(), F = new T.Group(); Q.position.set(.1, .74, 0); Q.rotation.z = .1; g.add(Q); Q.add(F); g.rotation.y = -.3;
+  g.add(mk(b => { b.box(2.0, .09, .86, MOUNT, 0, 0, 0, { ...G, r: .04, seg: 3 }); b.box(1.86, .012, .02, GOLD, 0, .085, .41, { ...MT, r: 0 }); for (const [x, h] of [[-.98, .5], [-.38, .4]]) { b.lat([[.09, .09], [.05, .13], [.032, .2], [.032, h + .09]], GOLD, x, 0, 0, MT); } b.tor(.21, .034, GOLD, -.38, .7, 0, { rx: 0, ry: PI / 2, arc: PI, rz: PI, ...MT }); }));
+  Q.add(mk(b => { b.lat([[0, -.07], [.2, -.07], [.24, -.04], [.24, .04], [.2, .07], [0, .07]], GOLD, -1.1, -.02, 0, { ...MT, rz: PI / 2, n: 56 }); b.bar([-1.02, 0, 0], [-.04, 0, 0], .06, IVORY, G); b.sph(.105, IVORY, 0, 0, 0, { ...G, s: [1, .95, 1.15] }); }));
+  const fixed = [[belly(.2, .42, 1.1), V(-1.1, .06), V(-.42, .05, .02)], [belly(.13, .45, .9), V(-1.08, .0, .13), V(-.5, .02, .1)]]; fixed.forEach(([m, a, b]) => { tie(m, a, b, a.distanceTo(b)); Q.add(m); });
+  // [mesh, start, end, end moves with the forearm, resting length]
+  const M = [[belly(.165, .55, 1.0), V(-.98, .13, .05), V(.17, .07, .02), 1, 1.12], [belly(.135, .52, .9), V(-.98, .12, -.08), V(.17, .06, -.02), 1, 1.12], [belly(.11, .5, 1.35), V(-.6, .0, .03), V(.13, .03, .0), 1, .74], [belly(.17, .42, 1.05), V(-1.02, -.09, -.02), V(-.11, -.03, 0), 1, .86], [belly(.115, .45, .9), V(-.8, -.06, .13), V(-.1, -.02, .04), 1, .68]]; M.forEach(x => Q.add(x[0]));
+  [[belly(.12, .27, 1.0), V(-.06, -.05, .04), V(.98, -.02, .02)], [belly(.105, .26, .9), V(-.12, .06, .07), V(1.0, .03, .05)], [belly(.1, .28, 1), V(-.05, .0, -.08), V(.98, .02, -.05)], [belly(.085, .3, .8), V(.02, .02, .11), V(.96, .0, .06)]].forEach(([m, a, b]) => { tie(m, a, b, a.distanceTo(b)); F.add(m); });
+  F.add(mk(b => { // open hand, palm up
+    b.lat([[.05, 0], [.066, .06], [.07, .14], [.085, .2]], IVORY, .84, .0, 0, { ...G, rz: -PI / 2, s: [.8, 1, 1.15], n: 32 }); b.sph(.13, IVORY, 1.12, .0, 0, { ...G, s: [1.0, .42, 1.08], n: 36 }); b.sph(.06, IVORY, 1.06, .02, .1, { ...G, s: [1.3, .8, .9] });
+    const L = [.2, .235, .22, .165]; for (let i = 0; i < 4; i++) { const z = .098 - i * .064, x = 1.215 - Math.abs(i - 1.3) * .012, a = .1 + i * .05, l = L[i], x1 = x + l * .52, y1 = .01 + l * .1, x2 = x1 + l * .42 * cos(a + .45), y2 = y1 + l * .42 * sin(a + .45); b.bar([x - .05, .0, z * .92], [x1, y1, z * 1.08], .03, IVORY, G); b.bar([x1, y1, z * 1.08], [x2, y2, z * 1.1], .026, IVORY, G); }
+    b.bar([1.05, .02, .12], [1.15, .05, .2], .034, IVORY, G); b.bar([1.15, .05, .2], [1.24, .085, .215], .028, IVORY, G); }));
+  const e = V(0, 0), zz = V(0, 0, 1); let k = .3;
+  return { g, u(t, p) { k += ((live.v != null ? live.v : .18 + .5 * (.5 - .5 * cos(t * 1.3)) + p * .3) - k) * .16; const a = k * 140 / 180 * PI; F.rotation.z = a; M.forEach(([m, s, q, , L0]) => { e.copy(q).applyAxisAngle(zz, a); tie(m, s, e, L0); }); } };
+}
+
+/* ---- SknX: one clean cut through skin, the mole on top, the lens over it ---- */
+function skin() {
+  srand(14); const g = new T.Group(), W = .78, D = .5, fat = x => .4 + .025 * sin(x * 7 + 1), rete = x => .83 + .034 * sin(x * 24) + .012 * sin(x * 53 + 1), top = x => .985 + .018 * sin(x * 3.4 + .6);
+  const slab = (lo, hi) => { const s = new T.Shape(), n = 90; for (let i = 0; i <= n; i++) { const x = -W + 2 * W * i / n; i ? s.lineTo(x, hi(x)) : s.moveTo(x, hi(x)); } for (let i = n; i >= 0; i--) { const x = -W + 2 * W * i / n; s.lineTo(x, lo(x)); } return s; };
+  g.add(mk(b => {
+    b.box(1.86, .1, 1.24, MOUNT, 0, 0, 0, { ...G, r: .045, seg: 3 }); b.box(1.7, .012, .02, GOLD, 0, .095, .6, { ...MT, r: 0 });
+    b.ext(slab(() => .1, fat), D * 2 - .04, '#e9b661', 0, 0, -D + .02, { ...G, bv: 0 }); b.ext(slab(fat, rete), D * 2, '#dd8a80', 0, 0, -D, { ...G, bv: 0 }); b.ext(slab(rete, top), D * 2, '#c98e63', 0, 0, -D, { ...G, bv: .008, bs: 2 });
+    const lob = (x, y, z, r, sx, sz) => b.sph(r, ['#f6d38a', '#f3c976', '#f9dc9d'][Math.floor(rnd(0, 3))], x, y, z, { ...G, s: [sx, .92, sz], n: 20 });
+    for (let r = 0; r < 3; r++) { for (let i = 0; i < 13; i++) { const x = -.72 + i * .12 + (r % 2) * .055; if (x < .76) lob(x + rnd(-.01, .01), .155 + r * .09, D - .02, rnd(.056, .068), 1, .55); } for (let i = 0; i < 8; i++) for (const s of [-1, 1]) lob(s * (W - .02), .155 + r * .09, -.42 + i * .12 + (r % 2) * .05, rnd(.056, .066), .5, 1); }
+    for (const [c, y, r] of [['#b8322f', .52, .021], ['#3c5fa6', .465, .025]]) { const P = []; for (let i = 0; i <= 14; i++) { const x = -.74 + i * .1057; P.push([x, y + .02 * sin(x * 9 + y * 30), D + .004]); } b.tube(P, r, c, { ...G, n: 90, n2: 10 }); }
+    for (let i = 0; i < 11; i++) { const x = -.654 + i * .1309, y = rete(x) - .045, c = i % 2; b.tube([[x - .03, .53, D + .004], [x - .026, .68, D + .006], [x - .012, y, D + .006], [x, y + .018, D + .006]], .0085, '#c23b36', { n: 16, n2: 6 }); b.tube([[x, y + .018, D + .006], [x + .012, y, D + .006], [x + .026, .68, D + .006], [x + .03, .47, D + .004]], .0085, '#4668ab', { n: 16, n2: 6 }); }
+    for (const x of [-.52, .5]) { const e = top(x + .1); b.sph(.05, '#6d3b2c', x, .37, D + .002, { ...G, s: [1, 1.25, .6] }); b.tube([[x, .37, D + .004], [x + .03, .62, D + .01], [x + .1, e, D - .01]], .026, '#9a5a45', { ...G, n: 24, n2: 10 }); b.tube([[x, .38, D + .02], [x + .035, .64, D + .028], [x + .1, e, D + .004], [x + .2, e + .15, D + .01], [x + .34, e + .23, D + .03]], .0095, '#2a1a14', { n: 30, n2: 7 }); }
+    { const P = [], x0 = -.12; for (let i = 0; i <= 60; i++) { const a = i * .62; P.push([x0 + cos(a) * .05 * (1 + .25 * sin(i)), .33 + (i % 12 - 6) * .009, D + .014 + sin(a) * .024]); } b.tube(P, .013, '#c9785a', { ...G, n: 220, n2: 7 }); const Q = []; for (let i = 0; i <= 16; i++) Q.push([x0 + .012 * sin(i * 1.5), .37 + i * .0385, D + .008]); b.tube(Q, .009, '#c9785a', { ...G, n: 70, n2: 7 }); }
+    b.lat([[.1, .1], [.055, .13], [.03, .2]], GOLD, .7, 0, -.44, MT); b.tube([[.7, .15, -.56], [.72, .9, -.57], [.72, 1.12, -.48], [.58, 1.32, -.1], [.36, 1.32, .22]], .028, GOLD, { ...MT, n: 60, n2: 14 });
+  }));
+  { const R = a => .2 * (1 + .13 * sin(2 * a + .6) + .09 * sin(3 * a + 1) + .05 * sin(5 * a)), nr = 14, na = 64, P = [], C = [], I = [], a1 = new T.Color('#7a4630'), a2 = new T.Color('#2b150f'), c = new T.Color(); for (let i = 0; i <= nr; i++) for (let j = 0; j <= na; j++) { const f = i / nr, a = j / na * PI * 2, r = R(a) * f, x = cos(a) * r, z = sin(a) * r; P.push(x, .062 * Math.pow(1 - f * f, .6) - .004, z); c.copy(a1).lerp(a2, clamp(1.15 - Math.hypot(x - .05, z + .03) * 7.5)); C.push(c.r, c.g, c.b); } for (let i = 0; i < nr; i++) for (let j = 0; j < na; j++) { const a = i * (na + 1) + j, b = a + na + 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
+    const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(P, 3)); q.setAttribute('color', new T.Float32BufferAttribute(C, 3)); q.setIndex(I); q.computeVertexNormals(); const m = new T.Mesh(q, new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .5, clearcoat: .3 })); m.position.set(.02, top(.02) + .006, .16); m.castShadow = true; g.add(m); }
+  const view = canv(384, 384, (c, w) => { // what the lens shows: the same mole, drawn larger
+    c.fillStyle = '#d9a37a'; c.fillRect(0, 0, w, w); const blob = (r, col, ox, oy, s) => { c.beginPath(); for (let i = 0; i <= 90; i++) { const a = i / 90 * PI * 2, q = r * (1 + .13 * sin(2 * a + s) + .09 * sin(3 * a + 1) + .05 * sin(7 * a + s)); c.lineTo(w / 2 + ox + cos(a) * q, w / 2 + oy + sin(a) * q); } c.fillStyle = col; c.fill(); };
+    c.filter = 'blur(5px)'; blob(122, '#9a6040', 0, 0, .6); blob(106, '#744129', 4, 3, .7); c.filter = 'none'; c.save(); c.beginPath(); c.arc(w / 2, w / 2, 112, 0, 7); c.clip(); c.strokeStyle = 'rgba(52,24,16,.55)'; c.lineWidth = 3; for (let y = 60; y < 330; y += 17) for (let x = 60 + (y % 34 ? 9 : 0); x < 330; x += 18) { c.beginPath(); c.arc(x + rnd(-2, 2), y + rnd(-2, 2), 7.5, 0, 7); c.stroke(); } c.restore(); c.filter = 'blur(6px)'; blob(52, '#2a130d', 26, -18, 1.8); c.filter = 'none';
+  });
+  const L = new T.Group(); L.position.set(.02, 1.3, .3); L.scale.setScalar(.86); L.rotation.x = -.28; L.add(mk(b => { b.tor(.4, .05, GOLD, 0, 0, 0, { rx: 0, ...MT, n: 72, n2: 18 }); b.tor(.355, .014, MOUNT, 0, 0, .03, { rx: 0, ...G, n: 72 }); })); const vm = new T.Mesh(new T.CircleGeometry(.365, 60), new T.MeshPhysicalMaterial({ map: view, roughness: .3, clearcoat: 1, clearcoatRoughness: .05, emissive: '#ffffff', emissiveMap: view, emissiveIntensity: .22 })); vm.position.z = .008; L.add(vm); const back = new T.Mesh(new T.CircleGeometry(.4, 48), new T.MeshStandardMaterial({ color: '#9a6b32' })); back.rotation.y = PI; back.position.z = -.02; L.add(back); g.add(L);
+  return { g, u(t, p) { L.rotation.y = sin(t * .8) * .16; L.rotation.x = -.28 - p * .12; const s = 1 + .06 * sin(t * .9) + p * .14; view.repeat.set(1 / s, 1 / s); view.offset.set((1 - 1 / s) / 2, (1 - 1 / s) / 2); } };
+}
+export const TOOLS_D = { 'AnatoMotion': arm, 'SknX AI': skin };

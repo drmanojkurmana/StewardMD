@@ -1,51 +1,94 @@
-# For a doctor to check
+# Doctor sign-off checklist
 
-52 examples. 18 reuse the live onboarding (marked `// app` in `src/tries.js`); 34 have new, AI-drafted wording. **No doctor has signed any of the 34.**
-Do not ship before sign-off.
+## URGENT: live app, not this prototype
 
-How each was checked on 2026-12-25. **Search** = the point was confirmed in web search extracts of the source; the full guideline pages were blocked from
-the build machine, so nobody has read them in full. **App data** = compared with the app's own files. **Arithmetic** = recalculated. **Unchecked** = standard
-teaching, no source opened.
+**[ ] Vancomycin loading dose, infusion time.** `onboard-demos.js`, line 821 (calculation) and line 824 (shown on screen). Not changed in this branch.
 
-## New wording with clinical content (24)
+- Line 821: `hrs = Math.max(1, Math.ceil(d / 1000 * 2) / 2)`, that is 1 hour per gram.
+- Line 824 shows: "First dose 2500 mg IV, as a loading dose" and "Over at least 2.5 hours" (for 95 kg).
+- Line 826 gives the source as: "ASHP, IDSA, PIDS and SIDP vancomycin consensus (2020): loading 20 to 35 mg/kg, maximum 3 g".
+- **Problem:** that is about 17 mg a minute. Search found the consensus supports the dose, but did not find this rate in it.
+  The FDA label links 10 mg a minute or less with fewer infusion reactions. For 2,500 mg that is over 4 hours (250 minutes).
+- **Sources:** [FDA label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/050671s032lbl.pdf),
+  [2020 consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC7358040). Both were seen as search extracts only; please open them.
+- The new intro shows no infusion time and must not until a doctor signs one here.
 
-| Tool | What it says | Checked how |
-|---|---|---|
-| AnatoMotion | Brachialis does most of elbow flexion; triceps lengthens | Unchecked |
-| Antibiogram | E. coli, urine: ceftriaxone 31% (1,27,657), pip-tazo 68% (2,12,732), meropenem 84% (1,85,634), nitrofurantoin 85% (3,01,254); 40 to 53 sources, 2011 to 2025 | App data, recomputed, exact match |
-| Antibiogram | "Nitrofurantoin is for the bladder only, never for sepsis" | App data (`dxmgmt.js`: inadequate for pyelonephritis, poor tissue levels) |
-| Ask MaiK | CrCl 25 with urosepsis: nitrofurantoin does not reach useful blood levels | App data (`dxmgmt.js`: avoid if CrCl under 30 to 45) |
-| Bedside dosing | 0.4 units/kg/day, half basal, rest over three meals | App data for the range (`insulin-engine.js`, 0.3 to 0.5); the half split is unchecked |
-| Cancer Staging | Colon main groups: T1-2 N0 I, T3-4 N0 II, N1-2 III, M1 IV (AJCC 8) | Search, part (T4 N0 is II, nodes III, M1 IV); T3 N0 not shown. AJCC version 9 exists: decide which to teach |
-| Colleagues | New murmur with fever for 6 days: endocarditis? | Unchecked |
-| Dx Patient | Which of 5 findings count for lupus, endocarditis, rheumatic fever, reactive arthritis | Unchecked |
-| EndoVision | Forrest IIa: visible vessel, not bleeding, high risk, usually treated through the scope | Search (ESGE 2021, recommendation 6) |
-| FundX AI | Exudates and a haemorrhage "fit moderate retinopathy" | Unchecked; example output, not a model result |
-| Guides | Adult anaphylaxis: call for help and lie flat; adrenaline 0.5 mg IM; high flow oxygen; at 5 minutes adrenaline again with IV fluids | Search (Resuscitation Council UK 2021 algorithm). "Remove the trigger" not seen in the extracts |
-| ICU and Ward | Noradrenaline 4 mg in 50 mL, 60 kg: 0.28 mcg/kg/min is 12.6 mL/hour | Arithmetic |
-| KardiQ X | Rate is 300 divided by large boxes; over 100 fast, under 60 slow | Arithmetic; cut-offs unchecked |
-| KardiQ X AI | Irregular with no clear P waves fits atrial fibrillation | Unchecked; drawn strip |
-| MAiTRI | Pus and fever on day 3: come in now | Unchecked |
-| Neonatal | 100 mL/kg/day of 10% dextrose is 6.9 mg/kg/min | Arithmetic. The target range was removed: no source |
-| Neûron | Right face with forehead spared, right arm, word-finding trouble: left cortex, middle cerebral territory | Unchecked |
-| ONCQIS, OncoTree | Colon cancer path by stage; order of the workup | Unchecked |
-| Otós | Weber right, Rinne negative right: right conductive loss | Unchecked |
-| Psychē | One person speaks, talk first | Search (NICE NG10). Glucose, oxygen and drug checks are unchecked and labelled "usual practice" |
-| SknX AI, ThoreX AI | Example output wording; ABCDE signs | Unchecked; drawn pictures |
-| Start Case | Prompts for chest pain, breathlessness, fever | Unchecked |
-| Syndromes | Cystitis, pyelonephritis, prostatitis lines | App data (`dxmgmt.js`), shortened |
+Correct time or rate: ____________________  Name: ____________________  Reg. no.: ____________  Date: __________
 
-## New wording without clinical advice (10)
+---
 
-AgentConnect, CME Credits, Documents, Hospital, Ward Sync, RadioAnatome (labels from the app's atlas), ResearchMD (Cochran formula,
-arithmetic checked), Review content, Scheme Search (SG017A Rs 25,000, SG039A Rs 38,900, SE020: exact match with `central_pmjay_hbp2022.sql`), Specialty Kits.
-Example patients and numbers only.
+## How to use this list
 
-## Reused from the live onboarding, but look again
+Highest clinical risk first. Tick a line only if you would teach it to a junior. Write the correction beside it if not.
 
-- **Vancomycin infusion time (live app, please check).** The live onboarding says a loading dose runs "over at least" 1 hour per gram (2,500 mg in 2.5 hours, about
-  17 mg/min) and shows the 2020 consensus as the source. Search found that consensus for the dose (20 to 35 mg/kg, maximum 3 g, critically ill) but not for this rate.
-  The FDA label links 10 mg/min or less with fewer reactions, which is over 4 hours for 2,500 mg. The prototype now gives no time. The live app was NOT changed.
-- **Sodium.** 10 in 24 hours, 8 if high risk: confirmed by search (US panel 2013; UK Society for Endocrinology 2022). The European 2014 text itself was not seen.
-- **Insulin in DKA.** 0.1 units/kg/hour, 50 units in 50 mL: confirmed by search (JBDS March 2023; 2024 consensus).
-- **Tokós.** Lowest point after the contraction peak: confirmed by search (FIGO 2015). "Recurrent" changed to FIGO's word "repetitive" here only.
+- **UNCHECKED** means nobody has compared it with a source. It is AI-drafted teaching.
+- **Search** means a search extract of the source agreed. The full pages were blocked from the build machine, so nobody has read them in full.
+- **App** means it matches the app's own files. **Sum** means the arithmetic was recalculated.
+
+**Nothing below has been signed.** 34 of the 52 examples have new wording. Lines from the live onboarding are marked "live".
+
+## 1. Doses and emergencies
+
+- [ ] **Guides, anaphylaxis in an adult.** Order: remove the trigger, call for help, lie flat; adrenaline 0.5 mg IM, outer thigh; high flow oxygen, monitoring;
+  no better at 5 minutes, adrenaline again and IV fluids. Search: [Resuscitation Council UK 2021](https://www.resus.org.uk/sites/default/files/2021-04/Anaphylaxis%20algorithm%202021.pdf).
+  **UNCHECKED:** "remove the trigger" was not in the extract.
+- [ ] **Dose calculator, vancomycin (live, wording changed).** MRSA in the blood, critically ill: 25 mg/kg, nearest 250 mg, ceiling 3,000 mg; "give it slowly, at your hospital's rate".
+  Search: [2020 consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC7358040) (20 to 35 mg/kg, maximum 3,000 mg). Sum.
+- [ ] **ICU and Ward, noradrenaline.** 4 mg in 50 mL, 60 kg: 0.28 mcg/kg/min is 12.6 mL/hour. Sum. **UNCHECKED:** the slider range, 0.02 to 0.5 mcg/kg/min.
+- [ ] **Insulin, DKA (live).** 0.1 units/kg/hour, 50 units in 50 mL saline. Search: [JBDS, March 2023](https://abcd.care/sites/abcd.care/files/site_uploads/JBDS_Guidelines_Current/JBDS_02_Single_page_pathway_March_2023.pdf).
+- [ ] **Bedside dosing, starting ward insulin.** 0.4 units/kg/day, half basal, the rest over three meals; less in kidney disease, the elderly, poor intake.
+  App: 0.3 to 0.5 units/kg/day and the split formula (`insulin-engine.js`, lines 341 and 373). **UNCHECKED** against a guideline.
+- [ ] **Electrolytes, sodium (live).** From 118: up to 8 within limit, 10 the upper limit in 24 hours; keep to 8 if alcohol, malnutrition, low potassium or liver disease.
+  Search: [US panel 2013](https://www.amjmed.com/article/S0002-9343(13)00605-0/fulltext), [Society for Endocrinology 2022](https://www.endocrinology.org/media/xhrhxhxm/emergency-management-of-severe-and-moderately-severely-symptomatic-hyponatraemia-in-adult-patients-2022.pdf).
+  **UNCHECKED:** the European 2014 guideline named on screen, and "recheck sodium every 4 to 6 hours".
+- [ ] **Neonatal, sugar rate.** 100 mL/kg/day of 10% dextrose is 6.9 mg/kg/min. Sum. No target is shown, because no source was found.
+- [ ] **Syndromes, urine infections.** Cystitis: nitrofurantoin 5 days, or fosfomycin one 3 g dose; avoid ciprofloxacin where local resistance is over 10%.
+  Pyelonephritis if admitted: IV ceftriaxone or an aminoglycoside, 7 to 14 days; carbapenem if ESBL risk; relieve obstruction. Prostatitis: fluoroquinolone or co-trimoxazole, acute 2 to 4 weeks.
+  App: `dxmgmt.js`, line 466. **UNCHECKED:** the app applies the 10% rule to empiric treatment in general, not to cystitis by name.
+- [ ] **Antibiogram.** E. coli in urine: ceftriaxone 31%, piperacillin-tazobactam 68%, meropenem 84%, nitrofurantoin 85%; 40 to 53 sources, 2011 to 2025. App: recomputed, exact match.
+  "Nitrofurantoin is for the bladder only, never for sepsis." App: `dxmgmt.js`, line 466.
+- [ ] **Ask MaiK.** CrCl 25 with urosepsis: nitrofurantoin does not reach useful blood levels. App: `dxmgmt.js`, line 466.
+- [ ] **Code Blue (live).** Adrenaline 1 mg every 3 to 5 minutes, rhythm check every 2 minutes. **UNCHECKED** in this review.
+- [ ] **Anaesthetica (live, wording shortened).** Plateau 30 or less, driving pressure 15 or less, 8 mL/kg or less. **UNCHECKED** in this review.
+- [ ] **Psychē, agitated patient.** Make space, one calm voice, talk first. Search: [NICE NG10](https://www.nice.org.uk/guidance/ng10/chapter/recommendations).
+  **UNCHECKED:** "check glucose, oxygen and drugs" and "medicines only if talking fails".
+- [ ] **Scan Meds (live).** Warfarin with metronidazole is major; avoid, or cut warfarin and check INR in 3 to 5 days. **UNCHECKED** in this review.
+
+## 2. Diagnosis, triage and treatment choice
+
+- [ ] **MAiTRI.** Pus and fever on day 3 after surgery: come in now and tell the doctor. **UNCHECKED**
+- [ ] **EndoVision.** Forrest IIa: visible vessel, not bleeding, high risk, usually treated through the scope. Search: [ESGE 2021](https://thieme-connect.de/products/ejournals/html/10.1055/a-1369-5274).
+- [ ] **Neûron.** Right face with forehead spared, right arm, word-finding trouble: left cortex, middle cerebral territory. **UNCHECKED**
+- [ ] **Start Case.** Prompts and first tests for chest pain, breathlessness and fever, including ECG within 10 minutes. **UNCHECKED**
+- [ ] **Dx Patient.** Which findings count for lupus (malar rash, low platelets, blood in urine), endocarditis (new murmur, blood in urine), rheumatic fever (new murmur, sore throat), reactive arthritis (none of these). **UNCHECKED**
+- [ ] **Calculators, CURB-65 (live).** 3 of 5 is severe: admit, assess for ICU. **UNCHECKED** in this review.
+- [ ] **ONCQIS, colon cancer.** I: surgery, follow-up. II: surgery, discuss chemotherapy if high risk, MMR. III: surgery, adjuvant chemotherapy, MMR. IV: systemic treatment first for most, RAS, BRAF, MMR. **UNCHECKED**
+- [ ] **OncoTree.** Order: colonoscopy and biopsy; CT chest, abdomen and pelvis; CEA and MMR; tumour board. **UNCHECKED**
+- [ ] **Cancer Staging, colon.** T1 or T2 N0 is I; T3 or T4 N0 is II; N1 or N2 is III; M1 is IV. Search, in part: [AJCC 8](https://www.facs.org/media/vf4n5vzd/colorectal-8th-ed.pdf).
+  **UNCHECKED:** T3 N0 as stage II. AJCC version 9 has been announced: please decide which edition to teach.
+- [ ] **Tokós, CTG (live, one word changed).** Late: lowest after the contraction peak; "repetitive" is FIGO's word. Search: [FIGO 2015](https://pubmed.ncbi.nlm.nih.gov/26433401/).
+- [ ] **Otós.** Weber to the right, bone louder than air on the right: right conductive loss. **UNCHECKED**
+- [ ] **Colleagues.** New murmur with fever for 6 days: endocarditis? **UNCHECKED**
+
+## 3. Example AI output (drawn pictures, no model was run)
+
+- [ ] **FundX AI.** Exudates and a haemorrhage fit moderate retinopathy; close to the macula, check for oedema. **UNCHECKED**
+- [ ] **ThoreX AI.** Possible consolidation, right lower zone. **UNCHECKED**
+- [ ] **KardiQ X AI.** Irregular, no clear P waves: pattern fits atrial fibrillation. **UNCHECKED**
+- [ ] **SknX AI.** Uneven shape, ragged border, more than one colour, change: needs a closer look. **UNCHECKED**
+
+## 4. Teaching facts
+
+- [ ] **AnatoMotion.** Brachialis does most of elbow flexion; triceps lengthens. The 3D arm is a simplified model. **UNCHECKED**
+- [ ] **KardiQ X.** Rate is 300 divided by large boxes. Sum. **UNCHECKED:** over 100 fast, under 60 slow.
+- [ ] **SknX 3D block.** Fat, dermis with vessel loops, epidermis, hair and sweat gland. Simplified model. **UNCHECKED**
+- [ ] **ResearchMD.** Sample size for one proportion: 6% margin needs 267. Sum.
+- [ ] **SURGx, Ophthalmós, PrepNucleus, CliniX, Drugs, Search ICD, Dictate, OPD Queue, FollowCare (live).** Wording reused from the live onboarding. **UNCHECKED** in this review.
+
+## 5. No clinical advice
+
+- [ ] **RadioAnatome.** Labels come from the app's atlas; left and right follow the app. App.
+- [ ] **Scheme Search.** SG017A Rs 25,000, SG039A Rs 38,900, SE020. App: exact match with `central_pmjay_hbp2022.sql`.
+- [ ] **AgentConnect, CME Credits, Documents, Hospital, NMC eLOGBook (live), Review content, Specialty Kits, Ward Sync.** Example names and numbers only.
+
+Signed off by: ____________________  Reg. no.: ____________  Date: __________
