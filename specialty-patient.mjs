@@ -14,6 +14,13 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), ease = (k) => k * k * (3
 // new number in its name (VER), because a kept copy is never asked for again.
 const VER = '1', files = {};
 export const fileUrl = (name, ext) => { const p = '/patient/' + name + '-' + VER + '.' + ext, R = window.SMD_REMOTE_MEDIA; return Promise.resolve(R && R.resolve ? R.resolve(p) : p); };
+// light: the same people with fewer corners (tools/patient/light.mjs). They ship inside the app, so there is a patient signed out and offline. man2 is man in another skin.
+const LIGHT = '/neuron/people/', LV = '?v=2';
+async function light(who) {
+  const r = await fetch(LIGHT + (who === 'man2' ? 'man' : who) + '.glb' + LV); if (!r.ok) throw new Error('light ' + who + ' ' + r.status);
+  const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await r.arrayBuffer(), ''); if (who !== 'man2') return g;
+  const t = await new THREE.TextureLoader().loadAsync(LIGHT + 'man2-skin.webp' + LV); g.scene.traverse((n) => { if (n.isMesh && /body_m/.test(n.material.name)) { const o = n.material.map; t.flipY = false; t.colorSpace = o.colorSpace; t.wrapS = o.wrapS; t.wrapT = o.wrapT; o.dispose(); n.material.map = t; } }); return g;
+}
 function load(who) {
   if (!files[who]) files[who] = fileUrl(who, 'glb').then((u) => fetch(u)).then((r) => { if (!r.ok) throw new Error(who + ' ' + r.status); return r.arrayBuffer(); });
   files[who].catch(() => { delete files[who]; });
@@ -28,7 +35,7 @@ const POSES = {
   supine: { ua: [-0.24, -0.96, -0.12], fa: [-0.1, -0.99, 0.05], ha: [0.02, -0.99, -0.08], tw: 25, th: [-0.06, -1, 0.02], sh: [-0.02, -1, -0.02], ft: 14 },
   extension: { ua: [-0.18, -0.98, 0.0], fa: [-0.1, -0.99, 0.0], ha: [-0.08, -0.99, 0.0], tw: -105, uaTw: 40, wrBend: 62, th: [-0.06, -1, 0.0], sh: [-0.02, -1, 0.0], ft: 44, headPitch: 14 },
   sitting: { mid: { spine05: [-5, 0, 0], spine03: [9, 0, 0], spine02: [7, 0, 0] }, ua: [-0.2, -0.93, 0.3], fa: [0.1, -0.6, 0.79], ha: [0.06, -0.3, 0.95], tw: 70, th: [-0.1, 0.02, 1], sh: [-0.04, -0.08, 1], ft: 8 },
-  chair: { ua: [-0.18, -0.95, 0.25], fa: [0.08, -0.42, 0.9], ha: [0.05, -0.25, 0.97], tw: 70, th: [-0.12, -0.02, 1], sh: [0, -1, 0.05] },
+  chair: { ua: [-0.20, -0.97, 0.18], fa: [0.33, -0.33, 0.88], ha: [-0.02, -0.24, 0.97], tw: -48, th: [-0.12, -0.02, 1], sh: [0, -1, 0.05] }, // the hands rest on the thighs, palms down
   prone: { ua: [-0.34, -0.9, 0.2], fa: [-0.1, -0.97, 0.12], ha: [0, -1, 0.02], tw: 10, th: [-0.06, -1, 0], sh: [-0.02, -1, -0.03], ft: 46 },
   down: { ua: [0.05, -0.2, 0.98], fa: [0.12, 0.72, 0.68], ha: [0.05, 0.85, 0.5], tw: 20, th: [0.02, -0.8, 0.6], sh: [0.02, -0.72, -0.69], ft: 20 },
   up: { ua: [0.2, -0.72, 0.66], fa: [0.62, -0.1, 0.78], ha: [0.55, 0.1, 0.83], tw: 40, th: [0.2, -0.62, 0.76], sh: [0.12, -0.72, -0.68], ft: 20 }
@@ -50,7 +57,7 @@ function loadDerm() {
       tx.wrapS = tx.wrapT = THREE.ClampToEdgeWrapping; tx.needsUpdate = true; dermTex = tx; ok(tx);
     };
     img.onerror = () => { dermLoad = null; no(new Error('derm.webp failed')); };
-    fileUrl('derm', 'webp').then((u) => { img.src = u; }, no);
+    img.src = LIGHT + 'derm.webp' + LV;
   });
   return dermLoad;
 }
@@ -64,8 +71,42 @@ function soften(mat, w) {
       reflectedLight.directDiffuse += soft * directLight.color * BRDF_Lambert( material.diffuseColor );`));
   };
 }
+/* A tile of fine relief, made once: r pores, g uneven tone, b the small creases between them. */
+let grainTex = null;
+function grain() {
+  if (grainTex) return grainTex; const n = 256, d = new Uint8Array(n * n * 4), pts = []; let q = 7; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647, G = 26; for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) pts.push([(x + 0.15 + 0.7 * rnd()) * n / G, (y + 0.15 + 0.7 * rnd()) * n / G, 0.5 + 0.5 * rnd()]);
+  const wave = [], tone = (x, y) => { let v = 0; for (const [a, b, c, k] of wave) v += k * Math.sin((a * x + b * y) * 2 * Math.PI / n + c); return v; }; for (let i = 0; i < 26; i++) wave.push([Math.round((rnd() - 0.5) * 14), Math.round((rnd() - 0.5) * 14), rnd() * 6.28, 0.1 + 0.1 * rnd()]);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const cx = Math.floor(x * G / n), cy = Math.floor(y * G / n); let a = 1e9, b = 1e9, w = 1; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const o = pts[((cy + j + G) % G) * G + (cx + i + G) % G]; let dx = Math.abs(o[0] - x), dy = Math.abs(o[1] - y); dx = Math.min(dx, n - dx); dy = Math.min(dy, n - dy); const e = Math.hypot(dx, dy); if (e < a) { b = a; a = e; w = o[2]; } else if (e < b) b = e; }
+    const k = (y * n + x) * 4; d[k] = 255 * clamp(a / 3.2, 0, 1) * w + 255 * (1 - w); d[k + 1] = 255 * clamp(0.5 + tone(x, y) * 0.45, 0, 1); d[k + 2] = 255 * clamp((b - a) / 3.5, 0, 1); d[k + 3] = 255; }
+  grainTex = new THREE.DataTexture(d, n, n); grainTex.wrapS = grainTex.wrapT = THREE.RepeatWrapping; grainTex.minFilter = THREE.LinearMipmapLinearFilter; grainTex.magFilter = THREE.LinearFilter; grainTex.generateMipmaps = true; grainTex.anisotropy = 4; grainTex.needsUpdate = true; return grainTex;
+}
+/* Light that does not reach the folds (baked by tools/patient/light.mjs, r of the corner colour), pores, creases and uneven tone. */
+function living(k, baked) {
+  if (baked) k.userData.under = { value: 0 };
+  const first = k.onBeforeCompile; k.onBeforeCompile = (sh, R) => { first.call(k, sh, R); sh.uniforms.uGrain = { value: grain() };
+    if (baked) { sh.uniforms.uUnder = k.userData.under; sh.vertexShader = 'attribute vec4 color; varying vec2 vLit; uniform float uUnder;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nvLit = color.rg;').replace('#include <begin_vertex>', `#include <begin_vertex>
+      { float b = floor(color.b * 7.97 + 0.5), u = uUnder; if (mod(b, 2.0) * mod(u, 2.0) + mod(floor(b / 2.0), 2.0) * mod(floor(u / 2.0), 2.0) + mod(floor(b / 4.0), 2.0) * mod(floor(u / 4.0), 2.0) > 0.5) transformed *= 0.0 / 0.0; } // skin inside a garment that is worn is not drawn`); }
+    sh.fragmentShader = 'uniform sampler2D uGrain; ' + (baked ? 'varying vec2 vLit;' : 'const vec2 vLit = vec2(1.0, 0.5);') + '\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      vec3 gA = texture2D(uGrain, vMapUv * 9.0).rgb, gB = texture2D(uGrain, vMapUv * 31.0).rgb, gC = texture2D(uGrain, vMapUv * 2.3 + 0.3).rgb, gP = texture2D(uGrain, vMapUv * 67.0).rgb; { vec3 c = diffuseColor.rgb; float l = dot(c, vec3(0.30, 0.59, 0.11)); c = mix(vec3(l), c, 0.80); float m = gC.g - 0.5, f = gA.g - 0.5;
+        c *= 1.0 + 0.10 * f + 0.16 * m; c = mix(c, c * vec3(1.07, 0.93, 0.90), clamp(0.5 + 1.6 * m, 0.0, 1.0) * 0.5); c *= 1.0 - 0.09 * (1.0 - gP.r) * (0.4 + gA.g); float ao = vLit.x, cv = vLit.y * 2.0 - 1.0; c *= mix(vec3(0.72 * ao + 0.28, 0.84 * ao + 0.16, 0.88 * ao + 0.12), vec3(1.0), ao); c = mix(c, c * vec3(1.05, 0.88, 0.82), clamp(cv * 1.4, 0.0, 0.5)); diffuseColor.rgb = c; }`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness * (0.86 + 0.26 * gA.g + 0.10 * (1.0 - gP.r));')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { float w = 1.0 - smoothstep(0.0010, 0.0040, fwidth(vMapUv.x) + fwidth(vMapUv.y)), h = (gP.r * 0.65 + gP.b * 0.35) * 0.000075 * w + gB.g * 0.00005; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1) * faceDirection; vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2); normal = normalize(abs(det) * normal - g); }`)
+      .replace('#include <aomap_fragment>', `{ float ao = vLit.x; reflectedLight.indirectDiffuse *= ao; reflectedLight.indirectSpecular *= ao * ao; reflectedLight.directSpecular *= mix(0.35, 1.0, ao); }`); };
+  k.customProgramCacheKey = () => 'smd-living' + (baked ? 1 : 0); return k;
+}
 const looks = { // by part: MeshPhysicalMaterial settings
-  skin: (m) => { const k = new THREE.MeshPhysicalMaterial({ map: m.map, color: new THREE.Color(0.93, 0.99, 1.09), roughness: 0.52, specularIntensity: 0.55, sheen: 0.2, sheenRoughness: 0.5, sheenColor: new THREE.Color('#f5cdbd'), bumpMap: m.map, bumpScale: 0.9 }); soften(k, [0.34, 0.12, 0.07]); return k; },
+  skin: (m, baked) => { const k = new THREE.MeshPhysicalMaterial({ map: m.map, color: new THREE.Color(0.95, 1.03, 1.10), roughness: 0.50, specularIntensity: 0.62, sheen: 0.16, sheenRoughness: 0.55, sheenColor: new THREE.Color('#f0cbb8'), bumpMap: m.map, bumpScale: 1.1 }); soften(k, [0.40, 0.15, 0.09]); return living(k, baked); },
+  // Cotton cut on the body (tools/patient/light-clothes.py): uneven dye, a fine twill, turned hems with a line of stitches.
+  wear: (m) => { const dye = { shorts_m: 0x2d3f55, legs_m: 0x34434f, top_m: 0x7d9c9f }[m.name], k = new THREE.MeshPhysicalMaterial({ color: dye, roughness: 0.92, specularIntensity: 0.22, sheen: 0.5, sheenRoughness: 0.6, sheenColor: new THREE.Color(dye).lerp(new THREE.Color(0xffffff), 0.45), side: THREE.DoubleSide }); k.defines = { USE_UV: '' }; soften(k, [0.10, 0.10, 0.10]); const first = k.onBeforeCompile;
+    k.onBeforeCompile = (sh, R) => { first.call(k, sh, R); sh.uniforms.uGrain = { value: grain() }; sh.vertexShader = 'attribute vec4 color; attribute vec2 uv1; varying vec3 vLit;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nvLit = vec3(color.rg, uv1.x * 0.1);');
+      sh.fragmentShader = 'uniform sampler2D uGrain; varying vec3 vLit;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
+        vec3 gA = texture2D(uGrain, vUv * 7.0).rgb, gB = texture2D(uGrain, vUv * 44.0).rgb, gC = texture2D(uGrain, vUv * 2.1).rgb; float ao = vLit.x, cv = vLit.y * 2.0 - 1.0, hd = vLit.z, st = 1.0 - smoothstep(0.0005, 0.0013, abs(hd - 0.0165)), tw = fwidth(hd), seam = st * (1.0 - smoothstep(0.0008, 0.0030, tw)), edge = 1.0 - smoothstep(0.0155, 0.0175, hd);
+        diffuseColor.rgb *= 0.90 + 0.14 * gA.g + 0.16 * (gC.g - 0.5) + 0.12 * (gB.r - 0.5); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.22 + 0.010, clamp(cv * 1.2, 0.0, 0.6)); diffuseColor.rgb *= 1.0 - 0.38 * seam; diffuseColor.rgb *= 1.0 + 0.05 * edge; diffuseColor.rgb *= 0.30 + 0.70 * ao;`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        { float w = 1.0 - smoothstep(0.002, 0.012, fwidth(vUv.x) + fwidth(vUv.y)), h = (gB.r + gB.b) * 0.00022 * w + gA.g * 0.0010 + edge * 0.0007 - seam * 0.0006; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1) * faceDirection; vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2); normal = normalize(abs(det) * normal - g); }`)
+        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= vLit.x; reflectedLight.indirectSpecular *= vLit.x * vLit.x;'); };
+    k.customProgramCacheKey = () => 'smd-wear'; return k; },
   cloth: (m) => { const k = new THREE.MeshPhysicalMaterial({ map: m.map, color: m.map ? 0xffffff : m.color, roughness: 0.94, specularIntensity: 0.25, sheen: 0.55, sheenRoughness: 0.65, sheenColor: new THREE.Color('#dfeaec'), side: THREE.DoubleSide }); if (m.map) { k.bumpMap = m.map; k.bumpScale = 1.2; } soften(k, [0.12, 0.12, 0.12]); return k; }
 };
 function patchDerm(mat, useUv1, uni) {
@@ -112,12 +153,12 @@ function patchDerm(mat, useUv1, uni) {
         }`
       );
   };
-  mat.customProgramCacheKey = () => 'smd-derm-' + (useUv1 ? 'uv1' : 'uv0');
+  const key = mat.customProgramCacheKey(); mat.customProgramCacheKey = () => 'smd-derm-' + (useUv1 ? 'uv1' : 'uv0') + (key.length < 40 ? key : '');
   mat.needsUpdate = true;
 }
 
-export async function createPatient(o = {}) { // o: {who}
-  const gltf = await load(o.who || 'man'), root = new THREE.Group(), body = gltf.scene, bones = {}, rest = {}, restW = {}, meshes = []; root.add(body);
+export async function createPatient(o = {}) { // o: {who, light}. A light person has dress('exam' or 'dressed')
+  const gltf = await (o.light ? light : load)(o.who || 'man'), root = new THREE.Group(), body = gltf.scene, bones = {}, rest = {}, restW = {}, meshes = []; root.add(body);
   const pupilUni = { uPupilR: { value: 3.5 }, uPupilL: { value: 3.5 } };
   const dermUni = {
     uDermTex: { value: null }, uDermOn: { value: 0 },
@@ -141,9 +182,9 @@ export async function createPatient(o = {}) { // o: {who}
           sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vCrop; varying vec2 vRoot;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvCrop = vec2(uv1.x, 1.0 - uv1.y); vRoot = uv;');
           sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
             varying vec2 vCrop; varying vec2 vRoot; float rnd(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`).replace('#include <map_fragment>', `
-            vec2 g = vRoot * 1050.0, c = floor(g); float len = rnd(c) * 0.75 + 0.25, off = length(fract(g) - 0.5 - (vec2(rnd(c + 7.0), rnd(c + 3.0)) - 0.5) * 0.4);
-            if (rnd(c + 11.0) > vCrop.y * vCrop.y || vCrop.x > len * vCrop.y || off > 0.5 * (1.0 - 0.7 * vCrop.x / len)) discard;
-            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.20, 0.195, 0.19), step(${o.who === 'man2' ? '0.985' : '0.55'}, rnd(c + 5.0))) * (0.45 + 0.75 * vCrop.x);`);
+            float px = (fwidth(vRoot.x) + fwidth(vRoot.y)) * 700.0, far = smoothstep(0.7, 1.7, px), tq = 1050.0 / max(1.0, ceil(px * 1.5)), tuft = rnd(floor(vRoot * tq) + 5.0), tuft2 = rnd(floor(vRoot * tq * vec2(1.0, 0.45)) + 2.0); vec2 g = vRoot * 1050.0, c = floor(g); float len = rnd(c) * 0.75 + 0.25, off = length(fract(g) - 0.5 - (vec2(rnd(c + 7.0), rnd(c + 3.0)) - 0.5) * 0.4);
+            if (far < 0.5 ? (rnd(c + 11.0) > vCrop.y * vCrop.y || vCrop.x > len * vCrop.y || off > 0.5 * (1.0 - 0.7 * vCrop.x / len)) : (vCrop.x > vCrop.y * (0.30 + 0.60 * tuft) || tuft > vCrop.y * vCrop.y * 2.4)) discard; float str = tuft2;
+            diffuseColor.rgb = far < 0.5 ? mix(diffuseColor.rgb, vec3(0.20, 0.195, 0.19), step(${o.who === 'man2' ? '0.985' : '0.55'}, rnd(c + 5.0))) * (0.45 + 0.75 * vCrop.x) : mix(diffuseColor.rgb, vec3(0.115, 0.110, 0.106), ${o.who === 'man2' ? '0.05' : '0.30 + 0.55 * str'}) * (0.42 + 0.45 * vCrop.x + 0.42 * str);`);
         };
         h.customProgramCacheKey = () => 'smd-crop-' + o.who; return;
       }
@@ -181,12 +222,17 @@ export async function createPatient(o = {}) { // o: {who}
         em.customProgramCacheKey = () => 'smd-eye-pupil-v1';
         n.material = em; n.castShadow = false;
       } else if (/^base$/i.test(n.name) || /body_m/i.test(m.name)) {
-        n.material = looks.skin(m); n.material.name = m.name; patchDerm(n.material, false, dermUni);
+        n.material = looks.skin(m, !!n.geometry.attributes.color); n.material.name = m.name; patchDerm(n.material, false, dermUni);
+      } else if (/^wear/.test(n.name)) {
+        n.material = looks.wear(m); n.material.name = m.name; n.castShadow = true; patchDerm(n.material, false, dermUni);
       } else if (/pants|shirt|legs|top/i.test(n.name + m.name)) {
         n.material = looks.cloth(m); n.material.name = m.name; if (n.geometry.attributes.uv1) patchDerm(n.material, true, dermUni);
       }
     }
   });
+  // One outfit is shown, and the skin inside it is left out: 1 shorts, 2 T-shirt, 4 trousers.
+  const dress = (k) => { const on = k === 'exam' ? (/woman/.test(o.who) ? 3 : 1) : 6; meshes.forEach((n) => { const w = /^wear-?_?(shorts|tee|trousers)/.exec(n.name); if (w) n.visible = !!(on & { shorts: 1, tee: 2, trousers: 4 }[w[1]]); if (n.material.userData.under) n.material.userData.under.value = on; }); };
+  if (o.light) dress('dressed');
   // For each joint: its turn at rest, and its parent's turn in the room at rest, so a turn can be given in the patient's own axes.
   Object.keys(bones).forEach((k) => { const b = bones[k]; rest[k] = { q: b.quaternion.clone(), p: b.parent.getWorldQuaternion(Q()) }; restW[k] = b.getWorldQuaternion(Q()); });
   const put = (k, turn) => { const b = bones[k], r = rest[k]; if (b) b.quaternion.copy(r.p).invert().multiply(turn).multiply(r.p).multiply(r.q); };
@@ -259,9 +305,9 @@ export async function createPatient(o = {}) { // o: {who}
         if (Math.abs(u - cutDist) < bandTol) bandPts.push(p.clone().sub(K).addScaledVector(axis, -u));
         if (u > cutDist) verts.push({ i, p, u });
       }
-      if (!verts.length || !bandPts.length) return;
-      const C = V(); bandPts.forEach((b) => C.add(b)); C.multiplyScalar(1 / bandPts.length);
-      let R = 0; bandPts.forEach((b) => { R += b.distanceTo(C); }); R /= bandPts.length;
+      if (!verts.length) return;                        // no skin at the cut (it is left out under the light trousers): what is below it goes to a point inside them
+      const C = V(); bandPts.forEach((b) => C.add(b)); C.multiplyScalar(1 / Math.max(1, bandPts.length));
+      let R = 0; bandPts.forEach((b) => { R += b.distanceTo(C); }); R = Math.max(footDist * 0.002, R / Math.max(1, bandPts.length));
       info[s] = { K, axis, C, R, cutDist, footDist, domeLen: R * 0.85, verts };
     });
     if (info.R || info.L) ampMeshes.push({ m, origP, origN, info, promoted: false });
@@ -454,6 +500,7 @@ export async function createPatient(o = {}) { // o: {who}
       }
       face(S.face); applyExtras();
     },
+    dress,
     setSkin(map, colours) {
       if (!map) { dermUni.uDermOn.value = 0; dermUni.uDermVal.value.fill(0); dermUni.uPatchVal.value.fill(0); return Promise.resolve(P); }
       const dv = dermUni.uDermVal.value, pv = dermUni.uPatchVal.value; dv.fill(0); pv.fill(0);
@@ -601,5 +648,12 @@ export function couch(head = 0.56) {
   [[0.16, 1], [len - 0.16, 1], [0.16, -1], [len - 0.16, -1]].forEach(([a, k]) => { box(0.036, 0.62, 0.036, 0.012, steel, x0 + a, -0.43, k * 0.23); });
   [1, -1].forEach((k) => box(len - 0.32, 0.026, 0.026, 0.009, steel, x0 + len / 2, -0.56, k * 0.23));
   return g;
+}
+/* The exam stool and the reflex hammer, designed in 3D Builds: {stool, hammer}, metres. The stool's seat is at 0.5; the hammer has its head at the
+   origin, the handle along -z and the rubber that strikes towards +x. */
+export async function tools() {
+  const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(LIGHT + 'props.glb' + LV), out = { stool: new THREE.Group(), hammer: new THREE.Group() };
+  g.scene.updateMatrixWorld(true); [...g.scene.children].forEach((n) => n.traverse((m) => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = true; const k = /^hammer/.test(n.name || m.name) ? 'hammer' : 'stool'; m.material = new THREE.MeshPhysicalMaterial({ color: m.material.color, roughness: m.material.roughness, metalness: m.material.metalness, clearcoat: /vinyl/.test(m.material.name) ? 0.25 : 0, clearcoatRoughness: 0.4, envMapIntensity: m.material.metalness ? 1.9 : 1 }); out[k].add(n); }));
+  return out;
 }
 export { THREE };

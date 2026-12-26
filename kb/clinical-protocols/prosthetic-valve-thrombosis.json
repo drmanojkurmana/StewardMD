@@ -94,7 +94,7 @@
         "Repeat bedside TTE every 2 to 6 hours during infusion (or at 24 hours) and check cinefluoroscopy to confirm disc motion (Heart Views, 2025; GCSP, 2024).",
         "Complete response is normal leaflet mobility with over 50% mean gradient drop (or over 75% thrombus or gradient reduction by unit criteria); under 20% drop indicates failure (Heart Views, 2025; GCSP, 2024).",
         "If major bleeding occurs, stop the lytic immediately. See Anticoagulant-associated bleeding: reversal.",
-        "After lysis finishes without bleeding, restart IV UFH when aPTT or thrombin time is 2 times normal or less (FDA Activase, 2022).",
+        "Hold IV UFH while alteplase is running; do not run both together. Near the end of the infusion or right after it, if there is no bleeding, restart UFH when aPTT or thrombin time is 2 times normal or less (FDA Activase, 2022).",
         "Bridge to warfarin or acenocoumarol to target INR 2.5 (2.0 to 3.0) for aortic or 3.0 (2.5 to 3.5) for mitral mechanical valves without extra risk factors (SBC, 2026)."
       ]
     },
@@ -148,7 +148,7 @@
     {
       "name": "Unfractionated heparin (UFH)",
       "dose": "Weight-based IV bolus and infusion per hospital nomogram after baseline INR, aPTT and platelets. Target aPTT 1.5 to 2 times normal; recheck every 6 hours",
-      "notes": "Initial bridge before imaging or surgery and for non-obstructive PVT. Restart after lysis finishes without bleeding when aPTT or thrombin time is 2 times normal or less (FDA Heparin, 2024; FDA Activase, 2022)."
+      "notes": "Initial bridge before imaging or surgery and for non-obstructive PVT. Hold while alteplase is running. Restart near the end of the infusion or right after it, if there is no bleeding, when aPTT or thrombin time is 2 times normal or less (FDA Heparin, 2024; FDA Activase, 2022)."
     },
     {
       "name": "Tenecteplase",
@@ -279,7 +279,8 @@
     }
   ],
   "review": {
-    "status": "ai_drafted",
-    "compiled": "2026-12-24"
+    "status": "reviewed",
+    "compiled": "2026-12-24",
+    "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine"
   }
 }

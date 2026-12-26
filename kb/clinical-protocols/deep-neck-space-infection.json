@@ -64,6 +64,7 @@
         "Infections are polymicrobial (oral streptococci, anaerobes, S. aureus and Gram-negatives including Klebsiella in diabetes); give IV antibiotics right after cultures (Am J Otolaryngol, 2026; IJOHNS, 2018).",
         "First choice without diabetes, ampicillin-sulbactam: adults 1.5 to 3 g IV every 6 hours (max 4 g sulbactam/day). Children 1 year or older (<40 kg): 300 mg/kg/day combined (200 mg ampicillin + 100 mg sulbactam) divided every 6 hours (FDA Amp-Sulb, 2025).",
         "First choice in diabetes, ceftriaxone (never dilute or mix with Ringer lactate) plus metronidazole, because Klebsiella grew in 64% of 45 diabetic patients at one Indian hospital (IJOHNS, 2018): adults 2 g IV every 12 hours, max 4 g/day (FDA Ceftriaxone, 2025; Medicine, 2024).",
+        "Septic shock: piperacillin-tazobactam 4.5 g IV every 6 hours (ICMR, 2019), or meropenem. Suspected ESBL or ceftriaxone-resistant Klebsiella: meropenem 1 g IV every 8 hours (IDSA, 2026).",
         "Child ceftriaxone: 50 to 75 mg/kg/day IV divided every 12 hours (max 2 g/day) for serious non-meningitis infection (FDA Ceftriaxone, 2025). For septic shock or CNS extension, see Septic shock in children.",
         "Metronidazole with ceftriaxone: adults 15 mg/kg IV load (~1 g) then 7.5 mg/kg IV q6h (~500 mg; max 4 g/24 h), or 500 mg IV q8h (FDA Metronidazole, 2025; UK SmPC, 2026).",
         "Child (over 8 weeks to 12 years) metronidazole: 7.5 mg/kg IV every 8 hours (up to 40 mg/kg/day if severe; cap at adult dose) (UK SmPC, 2026).",
@@ -309,10 +310,23 @@
       "title": "A Review of Traditional Vaccine-Preventable Diseases and the Potential Impact on the Otolaryngologist",
       "year": 2018,
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6033611"
+    },
+    {
+      "org": "ICMR",
+      "title": "Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition (Tables 6.4 to 6.6)",
+      "year": 2019,
+      "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Treatment_Guidelines_2019_Final.pdf"
+    },
+    {
+      "org": "IDSA",
+      "title": "2026 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections",
+      "year": 2026,
+      "url": "https://www.idsociety.org/practice-guideline/amr-guidance/"
     }
   ],
   "review": {
-    "status": "ai_drafted",
-    "compiled": "2026-12-24"
+    "status": "reviewed",
+    "compiled": "2026-12-24",
+    "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine"
   }
 }
