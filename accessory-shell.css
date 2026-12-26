@@ -16,3 +16,7 @@ body:not(.dark) #smdAcc { --a-bg: #f4f7fa; --a-card: #fff; --a-ink: #101317; --a
 #smdAcc table { width: 100%; border-collapse: collapse; } #smdAcc td, #smdAcc th { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--a-line); vertical-align: top; }
 #smdAcc canvas, #smdAcc svg { max-width: 100%; } #smdAcc .strip { background: #fff; border-radius: 10px; overflow-x: auto; }
 @media (prefers-reduced-motion: reduce) { #smdAcc * { animation: none !important; transition: none !important; } }
+/* Eye tests (eye-exam.js): the chart is always white, in light and dark mode */
+#smdAcc .ee-chart { background: #fff; border-radius: 12px; min-height: 44vh; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0 0 12px; } #smdAcc .ee-line { display: flex; align-items: center; justify-content: center; }
+#smdAcc .ee-plate { width: 100%; max-width: 420px; display: block; margin: 0 auto 12px; border-radius: 12px; }
+#smdAcc .ee-cam { position: relative; aspect-ratio: 1; max-width: 360px; margin: 12px auto; border-radius: 16px; overflow: hidden; background: #000; } #smdAcc .ee-cam video { width: 100%; height: 100%; object-fit: cover; } #smdAcc .ee-cam i { position: absolute; inset: 27%; border: 3px solid #fff; border-radius: 50%; }
