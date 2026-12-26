@@ -1204,6 +1204,10 @@
     osteon: function () {
       if (window.OSTEON && OSTEON.open) OSTEON.open(); else toast("Ostéon loading…");
     },
+    // Bedside tools (accessory-shell.js): counters, timers, pulse practice, hand hygiene, calipers and charts.
+    acctools: function () {
+      if (window.SMD_ACC) SMD_ACC.open(); else toast("Bedside tools loading…");
+    },
     // Neûron (Neurology), the same rule.
     neuron: function () {
       if (window.NEURON && NEURON.open) NEURON.open(); else toast("Neûron loading…");
@@ -2390,6 +2394,9 @@
     // cards, the follow-up list and theatre tools. The rule and the kill switch are in OSTEON_LOADER.enabled().
     { act: "osteon", ic: "orthopedics", tt: "Ostéon", sub: "Fractures, on call and clinic",
       eligible: function () { return !!(window.OSTEON_LOADER && OSTEON_LOADER.enabled()); } },
+    // Bedside tools (accessory-shell.js, flags in accessory-flags.js). Shown while at least one of its tools is on.
+    { act: "acctools", ic: "touch_app", tt: "Bedside tools", sub: "Counters, timers and coaches",
+      eligible: function () { return !!(window.SMD_ACC && SMD_ACC.enabled()); } },
     // Neûron (neuron.js on the specialty engine, loaded on first open by neuron-loader.js): Neurology, stage 1 the Lesion
     // Lab. ON for all (owner 2026-12-24); the rule and the kill switch are in NEURON_LOADER.enabled().
     { act: "neuron", ic: "psychology", tt: "Neûron", sub: "Find the lesion",

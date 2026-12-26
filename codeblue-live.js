@@ -1375,6 +1375,7 @@
       '<button type="button" class="cbl-practice' + (idleTraining ? " on" : "") +
       '" data-act="idle-training" aria-pressed="' + idleTraining + '">' +
       "<b>Practice run</b><span>Sped up clock, badged TRAINING. Nothing writes to a patient record.</span></button>" +
+      (idleMode === "neonatal" && window.SMD_ACC && window.SMD_ACC.flag("smd_watch_shift") ? '<button type="button" class="cbl-btn cbl-full" data-act="newborn-hr">Count the newborn heart rate</button>' : "") +
       linkRowView("idle") +
       '<button type="button" class="cbl-btn cbl-primary cbl-start" data-act="start" data-cbfx-specular="1">Start</button>' +
       '<button type="button" class="cbl-btn cbl-full" data-act="recognise">Arrest recognised, CPR not started yet</button>' +
@@ -1963,6 +1964,7 @@
     return '<div class="cbl-tabpad" data-tabpanel="notes" role="tabpanel" aria-label="Notes">' +
       "<h2 class='cbl-h'>Notes</h2>" +
       '<div class="cbl-segs cbl-notessegs" role="tablist" aria-label="Algorithm">' + algoTabs + "</div>" +
+      (sess.mode === "neonatal" && window.SMD_ACC && window.SMD_ACC.flag("smd_watch_shift") ? '<button type="button" class="cbl-btn cbl-full" data-act="newborn-hr">Count the newborn heart rate</button>' : "") +
       flowchartView() +
       favRow +
       '<div class="cbl-refgrid" data-state="reference-grid">' + REF_CARDS.map(tileHtml).join("") + "</div>" +
@@ -2652,6 +2654,7 @@
     if (act === "idle-mode") { idleMode = normMode(el.getAttribute("data-mode")); render(); return; }
     if (act === "idle-training") { idleTraining = !idleTraining; prefSet({ training: idleTraining }); render(); return; }
     if (act === "start") { doStart(); return; }
+    if (act === "newborn-hr") { window.SMD_ACC.open("nhr"); return; }
     if (act === "recognise") { doStart({ recognised: true }); return; }
     if (act === "team") { var TO = Team(); if (TO) TO.open(); return; }
     if (act === "team-end") { doEnd(false); return; }
