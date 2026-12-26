@@ -200,3 +200,6 @@ body:not(.dark):not(.v3-dark) .psy-root .psy-sos { color: #fff; }
 .psy-root .tw .pole { fill: var(--sp-mut); } .psy-root .tw .hit { fill: transparent; } .psy-root .tw text { fill: #fff; font-size: 12px; } .psy-root .tw .peg { cursor: pointer; } .psy-root .tw .peg.up .hit { fill: var(--sp-acc-soft); }
 .psy-root .psy-cv { width: 100%; max-width: 480px; aspect-ratio: 1; display: block; margin: 0 auto 12px; border-radius: 16px; background: #fbfaf6; touch-action: none; }
 @media (hover: hover) and (pointer: fine) { .psy-root .psy-chip:hover, .psy-root .psy-link:hover, .psy-root .psy-call:hover, .psy-root .psy-opt:hover { border-color: var(--sp-acc); background: var(--sp-acc-soft); } }
+/* Drawing tests (psyche-draw.js): canvases keep their own shape, and use the width of an iPad */
+.psy-root .psy-cv[height] { aspect-ratio: auto; height: auto; }
+@media (min-width: 700px) { .psy-root .psy-cv { max-width: 640px; } }
