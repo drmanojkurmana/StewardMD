@@ -267,3 +267,7 @@ test("a firm stop is never removed by the filter for flagged drugs", () => {
   const out = L.underWarning("**No heparin of any kind, enoxaparin included. Use a non-heparin anticoagulant.**\n- Enoxaparin 60 mg twice daily is safe.\n- Stop ALL heparin.", { bad: ["heparin", "enoxaparin"], dosed: [], only: null, cautious: [] });
   assert.match(out, /^\*\*No heparin of any kind/); assert.doesNotMatch(out, /60 mg twice/); assert.match(out, /Stop ALL heparin/);
 });
+
+test("the second-line rule for a long seizure also answers for a child", async () => {
+  for (const q of ["4-year-old, seizing 25 minutes, already received two doses of IV lorazepam, what next?", "4yo seizing, 2 doses of midazolam given, what next?", "40M seizing, 2 doses of lorazepam given, what next?"]) assert.match((await L.factAnswer({ question: q, asked: q, history: [] })) || "", /^\*\*Do not wait or give a third benzodiazepine/, q);
+});
