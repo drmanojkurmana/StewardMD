@@ -281,7 +281,7 @@
     if (typeof fn !== "function") return fn;
     var out = fn; fn = function (t) { var z = [].slice.call(arguments); if (typeof t === "string") z[0] = cutRepeats(t); return out.apply(this, z); };
     return function (t) { if (isQuietText(t)) { var q = [].slice.call(arguments); q[0] = ""; return fn.apply(this, q); } if (isGarbled(t)) { try { console.warn("[SV] dropped garbled chunk", garbledRatio(t)); } catch (e) {} return; } 
-      var a = [].slice.call(arguments), M = typeof window !== "undefined" && window.SMD_VOICEMEDENGLISH; if (M && typeof t === "string") a[0] = M.fix(t);   // blood, not బ్లడ్
+      var a = [].slice.call(arguments), M = window.SMD_VOICEMEDENGLISH; if (M && typeof t === "string") a[0] = M.fix(t);   // blood, not బ్లడ్
       return fn.apply(this, a); };
   }
 

@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 const V = readFileSync(new URL("../voice.js", import.meta.url), "utf8");
 const src = V.slice(V.indexOf("  function cutRepeats(t) {"), V.indexOf("  // Wrap a transcript callback"));
 const cut = new Function(src + "return cutRepeats;")();
-const drop = new Function("isGarbled", "isQuietText", src + V.slice(V.indexOf("  function dropGarbled(fn) {"), V.indexOf("  var _active = null;")) + "return dropGarbled;")(() => false, () => false);
+const drop = new Function("isGarbled", "isQuietText", "window", src + V.slice(V.indexOf("  function dropGarbled(fn) {"), V.indexOf("  var _active = null;")) + "return dropGarbled;")(() => false, () => false, {});   // no English-letters module loaded
 
 test("a stuck phrase is kept once and the speech around it stays", () => {
   assert.equal(cut("and lots of them, a lot of them, a lot of them, a lot of them, a lot of them, a lot"), "and lots of them, a lot");
