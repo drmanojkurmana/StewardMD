@@ -75,7 +75,8 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 ## 3. Example AI output (drawn pictures, no model was run)
 
 - [ ] **FundX AI.** Exudates and a haemorrhage fit moderate retinopathy; close to the macula, check for oedema. **UNCHECKED**
-- [ ] **ThoreX AI.** Possible consolidation, right lower zone. **UNCHECKED**
+- [ ] **ThoreX AI.** Hazy shadow, possible consolidation, right lower zone. **UNCHECKED:** the film is painted by code, not a patient film. A radiologist should judge the anatomy
+  (frontal view, right side on the reader's left, right dome higher, heart under half the chest width) and whether the patch reads as consolidation.
 - [ ] **KardiQ X AI.** Irregular, no clear P waves: pattern fits atrial fibrillation. **UNCHECKED**
 - [ ] **SknX AI.** All five ABCDE signs: asymmetry, border, colour, diameter over 6 mm, evolving. The mole is drawn 8 mm wide and marked so; "This one is 8 mm wide, so it is over 6 mm. A smaller mole, or fewer signs, can still be melanoma."
   Search: [American Academy of Dermatology](https://www.aad.org/public/diseases/skin-cancer/abcdes-melanoma) (usually over 6 mm, can be smaller),
@@ -95,6 +96,6 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 
 - [ ] **RadioAnatome.** Labels come from the app's atlas; left and right follow the app. App.
 - [ ] **Scheme Search.** SG017A Rs 25,000, SG039A Rs 38,900, SE020. App: exact match with `central_pmjay_hbp2022.sql`.
-- [ ] **AgentConnect, CME Credits, Documents, Hospital, NMC eLOGBook (live), Review content, Specialty Kits, Ward Sync.** Example names and numbers only.
+- [ ] **AgentConnect, CME Credits, Documents, Hospital, NMC eLOGBook (live), Review content, Specialty Kits, Ward Sync.** Example names and numbers only. Ward Sync lists eight made-up patients by bed and diagnosis.
 
 Signed off by: ____________________  Reg. no.: ____________  Date: __________

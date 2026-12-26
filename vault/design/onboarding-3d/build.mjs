@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib'; import { readFileSync, writeFileSync } fro
 const here = dirname(fileURLToPath(import.meta.url)), nd = process.env.NODE_DIR || here, req = createRequire(join(nd, 'x.js')), es = req('esbuild');
 const V = join(here, '../../../vendor/three');
 // Rollup drops the parts of three.js this page never uses; esbuild then minifies.
-const { rollup } = req('rollup'), { MARK } = await import('./src/logo.js');
+const { rollup } = req('rollup');
 const bundle = await rollup({ input: join(here, 'src/main.js'), onwarn() {}, treeshake: { moduleSideEffects: false, propertyReadSideEffects: false, unknownGlobalSideEffects: false }, plugins: [{ name: 'app-three', resolveId: i => i === 'three' ? join(V, 'three.module.min.js') : i.startsWith('three/examples/jsm') ? join(V, 'addons') + i.slice(18) : null }] });
 const chunk = (await bundle.generate({ format: 'iife' })).output[0], own = Object.entries(chunk.modules).filter(([k]) => !k.includes('vendor/three')).reduce((a, [, m]) => a + m.renderedLength, 0);
 // shaders for materials that are never created here
@@ -15,8 +15,6 @@ let code = chunk.code; for (const n of unused) code = code.replace(new RegExp(n 
 let cut = 0; code = code.replace(/\b([a-z]\w*):\s*(?:"((?:[^"\\]|\\.)*)"|`((?:[^`\\]|\\.)*)`)/g, (all, name, q, t) => { const src = (t ?? q).replace(/\\n/g, '\n').replace(/\\t/g, '').trim(); if (!never.test(src) || !src.endsWith('#endif')) return all; let d = 0; const L = src.split('\n').map(x => x.trim()); for (let i = 0; i < L.length; i++) { if (/^#(if|ifdef|ifndef)\b/.test(L[i])) d++; if (/^#endif/.test(L[i])) d--; if (d === 1 && /^#(else|elif)/.test(L[i])) return all; if (!d && i < L.length - 1) return all; } cut += all.length; return `${name}:""`; }).replace(/\n[ \t]+/g, '\n').replace(/\\n(?:\\t)+/g, '\\n');
 console.log('unused shader text removed', (cut / 1024).toFixed(1) + ' KB');
 const r = { outputFiles: [{ text: (await es.transform(code, { minify: true, target: 'es2021', legalComments: 'none' })).code }] };
-const all = [...MARK.M, ...MARK.S, ...MARK.D], X = all.map(p => p[0]), Y = all.map(p => p[1]), k = 236 / (Math.max(...Y) - Math.min(...Y)), cx = (Math.max(...X) + Math.min(...X)) / 2, cy = (Math.max(...Y) + Math.min(...Y)) / 2;
-const logo = 'data:image/svg+xml;base64,' + Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><path fill="#fff" d="${['M', 'S', 'D'].map(n => 'M' + MARK[n].map(p => ((p[0] - cx) * k + 128).toFixed(1) + ' ' + ((cy - p[1]) * k + 128).toFixed(1)).join('L') + 'Z').join('')}"/></svg>`).toString('base64');
 const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script'), b64 = f => readFileSync(join(here, f)).toString('base64');
-const out = readFileSync(join(here, 'index.html'), 'utf8').replace('__FONT__', b64('font-subset.woff2')).replace('__LOGO__', () => logo).replace('__JS__', () => js) + '\n<!-- 3D: three.js, MIT License, Copyright 2010-2024 three.js authors. Font: Atkinson Hyperlegible Next, SIL Open Font License 1.1. -->\n';
+const out = readFileSync(join(here, 'index.html'), 'utf8').replace('__FONT__', b64('font-subset.woff2')).replace('__JS__', () => js) + '\n<!-- 3D: three.js, MIT License, Copyright 2010-2024 three.js authors. Font: Atkinson Hyperlegible Next, SIL Open Font License 1.1. -->\n';
 writeFileSync(join(here, 'StewardMD-3D.html'), out); console.log('StewardMD-3D.html', (out.length / 1024).toFixed(0) + ' KB,', (gzipSync(out).length / 1024).toFixed(0) + ' KB zipped; our own code', (own / 1024).toFixed(0) + ' KB');

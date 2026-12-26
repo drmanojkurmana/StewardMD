@@ -57,11 +57,18 @@ Fixing them means changing main's files or tests, outside this folder, so nothin
 - `test/try1.cjs`: the picture inside the scope window is exempt from the off-screen check, because it is larger than its window on purpose. The window is still checked.
 - Next weakest: ThoreX AI (the drawn chest film is crude), then Ward Sync (small object).
 
-## CI on head `0b1db5d3b` (2026-12-26): NOT green, nothing of ours
-Only `unit-tests` failed, 3 of 19,670: `android-touch-action`, `prep-sound`, `prep-why-chips`, the same three as main `f4b46d7b0`. Every other check passed,
-`settings-v2-ui` included.
+## Audit 8: done
+- **ThoreX.** The chest film is computed like a real one: for each point it adds up soft tissue, air, bone and blood, then develops it. Right side on the reader's left (marked R),
+  right dome higher, aortic knob, pulmonary trunk, left ventricle, hila (left higher), ribs front and back, level collar bones, carina, stomach gas. Heart 13.4 of 29 cm.
+  The finding is a hazy patch low in the right lung with a few air-filled branches.
+- **Ward Sync.** A ward of eight numbered beds that follows the example: amber for new, green once seen. The list now really holds eight patients (it held five).
+- **EndoVision.** The close-up is painted at its own size instead of being enlarged. **SknX.** Opens complete, no fill-in; the mole is clearer under the glass.
+- Next weakest: Hospital (plain box building), then Review content (blank sheet).
 
-## Rating: 7.5 of 10 (design). Not ready to ship.
+## CI on head `d657caa43`: NOT green, nothing of ours
+Only `unit-tests` failed, the same 3 of 19,670 as main (`android-touch-action`, `prep-sound`, `prep-why-chips`, broken there since `024322eed`). All others passed.
+
+## Rating: 8 of 10 (design). Not ready to ship.
 
 ## Owner-only blockers (work goes on without them)
 1. A real phone test: open the preview with `#speed` at the end of the link.

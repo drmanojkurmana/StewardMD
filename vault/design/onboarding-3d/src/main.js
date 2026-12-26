@@ -4,8 +4,8 @@ import { WORLDS, SHELL, shell } from './worlds.js';
 import { TOOLS3D, look } from './tools.js';
 import { KITS } from './gen.js';
 import { mount, hasTry } from './try.js';
-import { makePill } from './pill.js';
-import { pump, busy } from './derm.js'; import { paintSkin } from './skin.js';
+import { makePill } from './pill.js'; import { LOGO } from './logo.js';
+import { loadSkin } from './skin.js';
 import { createStage, setHour, sky } from './stage.js';
 const $ = (s, r = document) => r.querySelector(s), main = $('main'), canvas = $('canvas'), head = $('#head'), sheet = $('#sheet'), body = $('#body'), pins = $('#pins'), live = $('#live');
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, KEY = 'smd-room-demo', clock = () => performance.now() / 1000;
@@ -15,7 +15,7 @@ const role = () => ROLES[S.role], tools = () => KITS[role().id + '|' + (S.spec =
 
 /* ---------- stage ---------- */
 let G; try { G = createStage(canvas); } catch (e) { $('#boot').innerHTML = '<p>This phone cannot draw 3D right now. Close other apps and open StewardMD again.</p>'; throw e; }
-const { scene, cam } = G, logo = new T.TextureLoader().load(window.__LOGO); logo.colorSpace = T.SRGBColorSpace; logo.anisotropy = 4;
+const { scene, cam } = G, logo = new T.TextureLoader().load(LOGO); logo.colorSpace = T.SRGBColorSpace; logo.anisotropy = 4;
 const worlds = [...ROLES.map(r => r.id), 'cancer'].map((id, i) => ({ i, id }));
 let ringN = 6; // six places to choose from; the seventh joins when you look around
 const near = (i, v) => { const n = ringN; return ((i - v) % n + n * 1.5) % n - n / 2; }, wrap = i => ((i % ringN) + ringN) % ringN, here = () => worlds[S.step === 6 ? S.place : S.role];
@@ -52,7 +52,7 @@ function placeTool(o, dt, t) {
   if (n === 5) { s = 0; x = o.px.t; y = o.py.t; z = o.pz.t; }
   if (o.gone || !s) { s = 0; x = o.px.t; y = o.py.t + (o.gone ? 0 : 0); z = o.pz.t; }
   if (o.fresh) { o.fresh = false; o.px.set(x); o.py.set(y - .12); o.pz.set(z); }
-  o.px.to(x); o.py.to(y); o.pz.to(z); if (t - o.born > o.d && !(o.c.t.wait && t - o.born < .9 && o.c.t.wait())) o.s.to(s); // painted first, then shown
+  o.px.to(x); o.py.to(y); o.pz.to(z); if (t - o.born > o.d && !(o.c.t.wait && t - o.born < .9 && o.c.t.wait())) o.s.to(s); // decoded first, then shown
   const g = o.c.g, float = n === 2 || n === 5 || n === 6; g.position.set(o.px.u(dt), o.py.u(dt), o.pz.u(dt) - (float ? 1.7 * (1 - clamp(P.tray.v)) : 0)); const sc = Math.max(.0001, o.s.u(dt)); g.scale.setScalar(sc); g.visible = sc > .004; o.sc = sc;
   o.fl = (o.fl ?? 1) + ((float ? 1 : 0) - (o.fl ?? 1)) * Math.min(1, dt * 6); o.c.pl.scale.set(1 - o.fl * .25, Math.max(.001, 1 - o.fl), 1 - o.fl * .25); o.c.pl.visible = o.fl < .97 && !(n === 7 && o.c.t.hero);
   g.rotation.y = float ? sin(t * .5 + i) * .12 + x * .04 : ((n === 3 || n === 7) && i === 0 ? yaw * 1 : -x * .12);
@@ -68,7 +68,7 @@ function measure() { VW = main.clientWidth; VH = main.clientHeight; const short 
 function frameStep() {
   const n = S.step, q = (x, y, z, w, h, p, d) => { C.x.to(x); C.y.to(y); C.z.to(z); C.w.to(w); C.h.to(h); C.pit.to(p); C.dof.to(d); };
   if (n === 0) q(0, .55, 0, 6.5, 6.6, .06, 6); const tp = here().w ? here().w.top : 3, span = (a, b) => [(a + b) / 2, b - a]; if (n === 1) { const [y, h] = span(-2.5, tp + 1.25); q(0, y, 0, 6.75, h, .36, 4.2); } if (n === 6 || n === 2) { const [y, h] = span(-3.75, tp + .45); q(0, y, 0, 7.7, h, .34, 5); }
-  if (n === 3) S.zoom ? q(0, -.35, 9.7, 2.7, 2.6, .2, 1.4) : q(0, -.2, 8.4, 4.7, 3.7, .24, 2.2); if (n === 7) { const o = live3.find(l => !l.gone && l.i === 0), tpp = o ? o.c.top : 2, vw = o && o.c.t.view; if (vw) { const lo = vw.lo * o.c.t.g.scale.x; q(0, -1.35 + (lo + tpp) / 2, 9.7, vw.w, tpp - lo + .1, vw.pit, 1.6); } else q(0, -1.42 + tpp / 2, 9.7, 2.35, tpp + .34, .16, 1.6); } if (n === 4) q(0, -.3, 8.3, 5.3, 3.9, .16, 2.6); if (n === 5) { const [y, h] = span(-.62, tp + .2); q(0, y, 0, 5.5, h, .17, 6); } // close: the place rises from behind the sheet
+  if (n === 3) S.zoom ? q(0, -.35, 9.7, 2.7, 2.6, .2, 1.4) : q(0, -.2, 8.4, 4.7, 3.7, .24, 2.2); if (n === 7) { const o = live3.find(l => !l.gone && l.i === 0), tpp = o ? o.c.top : 2, vw = o && o.c.t.view; if (vw) { const lo = vw.lo * o.c.t.g.scale.x; const up = vw.up || 0; q(0, -1.35 + (lo + tpp + up) / 2, 9.7, vw.w, tpp - lo + .1 + up, vw.pit, 1.6); } else q(0, -1.42 + tpp / 2, 9.7, 2.35, tpp + .34, .16, 1.6); } if (n === 4) q(0, -.3, 8.3, 5.3, 3.9, .16, 2.6); if (n === 5) { const [y, h] = span(-.62, tp + .2); q(0, y, 0, 5.5, h, .17, 6); } // close: the place rises from behind the sheet
 }
 function applyCam() {
   const T2 = Math.tan(cam.fov * PI / 360), asp = VW / VH, z = P.zoom.v, dist = Math.max(C.h.v / 2 / T2 / C.fh.v, C.w.v / 2 / (T2 * asp) / C.fw.v) * z, pit = clamp(C.pit.v + tiltY, -.02, .95), y = S.step === 3 || S.step === 4 || S.step === 7 ? lean : 0;
@@ -84,7 +84,7 @@ function frame() {
 }
 const spd = /speed/.test(location.hash) ? document.createElement('div') : null; if (spd) { spd.id = 'spd'; main.appendChild(spd); G.R.info.autoReset = false; } const ft = [];
 function speed(ms) { ft.push(ms); if (ft.length < 60) return; const a = ft.reduce((x, y) => x + y) / 60, w = [...ft].sort((x, y) => y - x)[2]; ft.length = 0; spd.textContent = `${Math.round(1000 / a)} frames a second, slowest ${Math.round(w)} ms, picture level ${G.tier + 1} of 4, ${G.R.info.render.calls} draws`; }
-function tick(t, dt) { if (manual) pump(1e9);
+function tick(t, dt) { 
   if (spd) { G.R.info.reset(); }
   uni.time.value = t; tickScreen(t); for (const k in P) P[k].u(dt); for (const k in C) C[k].u(dt);
   if (!ptr.size) { yaw += yawV * dt; yawV *= Math.exp(-dt * 2.2); if (S.step === 0) yaw = turnOf(yaw) * Math.exp(-dt * 1.1); else if (S.step === 2) { const lim = clamp(yaw, -1.1, 1.1); yaw = lim + (yaw - lim) * Math.exp(-dt * 7); } else yaw *= Math.exp(-dt * 2.5); if (S.step === 3 || S.step === 4 || S.step === 7) yaw *= Math.exp(-dt * 1.5); tiltY *= Math.exp(-dt * 2); } lean += ((S.step === 3 || S.step === 7 ? yaw * .1 : 0) - lean) * Math.min(1, dt * 6);
@@ -148,7 +148,7 @@ const grid = (K, cur, act, label) => `<div class="grid" role="radiogroup" aria-l
 const stepper = (t, ct, sub, a, b, what, more) => `<div class="who"><button class="rnd" data-act="${a}" aria-label="Previous ${what}">${ic('back')}</button><div class="wt" aria-live="polite"><span class="ct">${ct}</span><h2>${t.replace('Otorhinolaryngology', 'Otorhino\u00adlaryngology')}</h2>${sub ? `<p>${sub}</p>` : ''}${more}</div><button class="rnd" data-act="${b}" aria-label="Next ${what}">${ic('next')}</button></div>`;
 const LOCK = { student: ['NMC eLOGBook', 'Dictate', 'Documents', 'Review content', 'Colleagues', 'Hospital', 'ICU and Ward', 'Ward Sync', 'AgentConnect', 'Bedside dosing', 'Insulin', 'FollowCare', 'MAiTRI', 'OPD Queue'], intern: ['NMC eLOGBook', 'Review content', 'Colleagues', 'Ward Sync', 'AgentConnect', 'Hospital', 'FollowCare', 'MAiTRI', 'OPD Queue'] }, lockNote = n => (LOCK[role().id] || []).includes(n) ? `Example only. Opens for you after ${role().id === 'student' ? 'graduation' : 'registration'}.` : ''; // same list as role-features.js
 const smp = n => SAMPLE.includes(n) ? '<em class="smp">Sample</em>' : '';
-function nav() { const n = S.step; return `<div class="nav">${n > 5 ? `<button class="rnd" data-act="back" aria-label="Back">${ic('back')}</button>` : n && n < 5 ? `<button class="rnd" data-act="back" aria-label="Back">${ic('back')}</button><div class="dots" role="img" aria-label="Step ${n} of 4">${[1, 2, 3, 4].map(i => `<i class="${n > i ? 'on' : n === i ? 'on cur' : ''}"></i>`).join('')}</div>` : `<div class="logo"><img src="${window.__LOGO}" alt=""><span>Steward<b>MD</b></span></div>`}${n === 5 ? '<span></span>' : n === 0 ? (saved ? '<button class="pill" data-act="restore">My setup</button>' : '<span></span>') : '<button class="pill" data-act="reset">Restart</button>'}</div>`; }
+function nav() { const n = S.step; return `<div class="nav">${n > 5 ? `<button class="rnd" data-act="back" aria-label="Back">${ic('back')}</button>` : n && n < 5 ? `<button class="rnd" data-act="back" aria-label="Back">${ic('back')}</button><div class="dots" role="img" aria-label="Step ${n} of 4">${[1, 2, 3, 4].map(i => `<i class="${n > i ? 'on' : n === i ? 'on cur' : ''}"></i>`).join('')}</div>` : `<div class="logo"><img src="${LOGO}" alt=""><span>Steward<b>MD</b></span></div>`}${n === 5 ? '<span></span>' : n === 0 ? (saved ? '<button class="pill" data-act="restore">My setup</button>' : '<span></span>') : '<button class="pill" data-act="reset">Restart</button>'}</div>`; }
 let run = null; const nextTry = () => { const L = S.from === 6 ? PLACES[S.place].tools.map(x => x[1]) : tools(), i = L.indexOf(S.name); return L[i + 1] || null; };
 function fit() {
   if (S.step !== 7) return; const cs = main.classList, sh = cs.contains('short'), src = $('.src', body), ft = body.lastElementChild, max = () => parseFloat(getComputedStyle(body).maxHeight), over = () => sh ? Math.max(...['.wid', '.two:last-child', '.sit'].map(q => { const e = $(q, body); return e.offsetTop + e.offsetHeight; }), $('.out', body).offsetTop + $('.out', body).offsetHeight + src.offsetHeight + ft.offsetHeight + 14) - body.offsetTop + 8 > max() : /* layout sizes, not scrollHeight: the entry animation moves the children */ src.offsetTop + src.offsetHeight - body.offsetTop + ft.offsetHeight + 6 > max();
@@ -217,8 +217,8 @@ canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeou
 
 /* ---------- start ---------- */
 new ResizeObserver(() => { G.resize(main.clientWidth, main.clientHeight); sheet.style.height = 'auto'; sheetH = 0; paint(1, true); }).observe(main);
-(async () => { try { await Promise.race([document.fonts.load('700 40px "Atkinson Hyperlegible Next"'), new Promise(r => setTimeout(r, 900))]); } catch (e) { /* system font */ } buildWorld(0); swapT = clock(); G.resize(main.clientWidth, main.clientHeight); paint(1); for (const k in C) C[k].v = C[k].t; ready = true; if (!manual) requestAnimationFrame(frame); $('#boot').remove(); main.classList.add('ready'); let i = 1; const idle = () => { if (i < 7) { buildWorld(i++); setTimeout(idle, 160); } else if (!manual) { warmShader(); setTimeout(paintSkin, 300); } }; setTimeout(idle, 700); window.__ready = true; })();
+(async () => { try { await Promise.race([document.fonts.load('700 40px "Atkinson Hyperlegible Next"'), new Promise(r => setTimeout(r, 900))]); } catch (e) { /* system font */ } buildWorld(0); swapT = clock(); G.resize(main.clientWidth, main.clientHeight); paint(1); for (const k in C) C[k].v = C[k].t; ready = true; if (!manual) requestAnimationFrame(frame); $('#boot').remove(); main.classList.add('ready'); let i = 1; const idle = () => { if (i < 7) { buildWorld(i++); setTimeout(idle, 160); } else if (!manual) { warmShader(); loadSkin(t => G.R.initTexture(t)); } }; setTimeout(idle, 700); window.__ready = true; })();
 let manual = /[?&#]manual/.test(location.href);
-window.SMD_OB3D = { painting: busy, state: S, roles: ROLES, show: n => setTools(n), go, tick, setRole: i => { setRole(i); P.ring.set(S.role); if (S.step === 1) paint(1); }, setSpec, openTry, focusTool, get run() { return run; }, makeFirst, setClock, stage: G, worlds, P, C, live3, tools3d: Object.keys(TOOLS3D), tap: () => worlds[S.role].w.tap(clock()),
+window.SMD_OB3D = { loadSkin, state: S, roles: ROLES, show: n => setTools(n), go, tick, setRole: i => { setRole(i); P.ring.set(S.role); if (S.step === 1) paint(1); }, setSpec, openTry, focusTool, get run() { return run; }, makeFirst, setClock, stage: G, worlds, P, C, live3, tools3d: Object.keys(TOOLS3D), tap: () => worlds[S.role].w.tap(clock()),
   // test hook: settle all springs and draw one frame
   settle(n = 60, dt = .03) { let t = clock(); const sh = G.render; G.render = () => {}; for (let i = 0; i < n; i++) tick(t += dt, dt); G.render = sh; tick(t + dt, dt); } };

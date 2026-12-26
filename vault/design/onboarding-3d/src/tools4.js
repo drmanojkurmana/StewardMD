@@ -1,5 +1,6 @@
 // Two sculpted anatomy pieces: a working arm (here) and living skin (skin.js).
 import { skin } from './skin.js';
+import { ward } from './ward.js';
 import { T, B, mk, live, PI, sin, cos, clamp, mix, rnd, srand, canv, GOLD, IVORY, MOUNT } from './kit.js';
 const G = { m: 'gloss' }, MT = { m: 'metal' }, V = (x, y, z = 0) => new T.Vector3(x, y, z), UP = V(0, 1);
 
@@ -28,4 +29,4 @@ function arm() {
   return { g, u(t, p) { k += ((live.v != null ? live.v : .18 + .5 * (.5 - .5 * cos(t * 1.3)) + p * .3) - k) * .16; const a = k * 140 / 180 * PI; F.rotation.z = a; M.forEach(([m, s, q, , L0]) => { e.copy(q).applyAxisAngle(zz, a); tie(m, s, e, L0); }); } };
 }
 
-export const TOOLS_D = { 'AnatoMotion': arm, 'SknX AI': skin };
+export const TOOLS_D = { 'AnatoMotion': arm, 'SknX AI': skin, 'Ward Sync': ward };
