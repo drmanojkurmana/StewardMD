@@ -222,7 +222,7 @@ test('the iOS Whisper change is opt-in and keeps the old event shape', () => {
   const start = plug.indexOf('= [', plug.indexOf('pluginMethods'));
   const list = plug.slice(start, plug.indexOf('\n    ]', start));
   const order = [...list.matchAll(/name: "(\w+)"/g)].map((m) => m[1]);
-  assert.deepEqual(order.slice(-3).join(','), 'liveHush,clockNow,audioInputs');
+  assert.deepEqual(order.slice(-4).join(','), 'liveHush,clockNow,audioInputs,flushAtPause');
   assert.ok(/@objc func clockNow\(/.test(plug) && /@objc func audioInputs\(/.test(plug));
 });
 

@@ -46,7 +46,8 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "liveHush", returnType: CAPPluginReturnPromise),
         // APPENDED for Endoscopy Clinical Reporting (positional: keep new methods last).
         CAPPluginMethod(name: "clockNow", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "audioInputs", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "audioInputs", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "flushAtPause", returnType: CAPPluginReturnPromise)
     ]
 
     private let engine = WhisperEngine()
@@ -173,6 +174,16 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
     /// Same language/prompt as the running session, so a flushed segment decodes like a stopped one.
     @objc func flushTranscribe(_ call: CAPPluginCall) {
         engine.flushAndTranscribe(language: lastLanguage, initialPrompt: lastPrompt)
+        call.resolve(["ok": true])
+    }
+
+    /// Like flushTranscribe, but only up to a pause, and only when there is one. Safe to call every second.
+    @objc func flushAtPause(_ call: CAPPluginCall) {
+        // Milliseconds in, 30 ms frames out. Kept sane whatever is sent: 1 s or more, and the longest piece above the shortest.
+        let lo = min(PauseCut.hi - 33, max(33, ((call.getInt("minMs") ?? PauseCut.lo * 30) + 29) / 30))
+        let hi = min(PauseCut.hi, max(lo + 33, (call.getInt("maxMs") ?? PauseCut.hi * 30) / 30))
+        let pause = max(PauseCut.minPause, (call.getInt("pauseMs") ?? PauseCut.longPause * 30) / 30)
+        engine.flushAtPause(language: lastLanguage, initialPrompt: lastPrompt, lo: lo, hi: hi, longPause: pause)
         call.resolve(["ok": true])
     }
 

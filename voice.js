@@ -112,7 +112,20 @@
   // multilingual files. smd_voice_en_med = "0" goes back to the previous English models.
   var EN_MED = "small-med2-q8_0", EN_MED_BIG = "large-v3-turbo-med2-q5_0";
   function enMedOn() { try { return localStorage.getItem("smd_voice_en_med") !== "0"; } catch (e) { return true; } }
+  // One model for every language, always decoded with "en" (it was trained that way; the tag does not pick the language it writes).
+  // It takes Auto, Hindi, Telugu, Tamil and Kannada. English picked by hand keeps its own model, which is better at English.
+  // Used only once its file is on the phone; until then every language keeps its old route. smd_voice_one = "0" turns it off.
+  var ONE_MODEL = "one-small-q8_0", _oneReady = false;
+  function oneModelOn() { try { return localStorage.getItem("smd_voice_one") !== "0"; } catch (e) { return true; } }
+  function checkOne() {
+    var N = window.SMD_NATIVE;
+    if (!(oneModelOn() && N && N.whisperModelInstalled)) return Promise.resolve(_oneReady);
+    return N.whisperModelInstalled(ONE_MODEL).then(function (r) { return (_oneReady = !!(r && r.installed)); }, function () { return _oneReady; });
+  }
+  // The model this phone should have for a language, on the phone yet or not.
+  function wantModel(lang) { return oneModelOn() && lang !== "en" ? ONE_MODEL : whisperModel(lang); }
   function whisperModel(lang) {
+    if (_oneReady && oneModelOn() && lang !== "en") return ONE_MODEL;
     // Hindi specialist (flag-gated, every tier): mirrors the Telugu route. Placed FIRST so it wins
     // over both the tiers-off and tiers-on en/hi branches below.
     if (lang === "hi" && hiModelOn()) return HI_MODEL;
@@ -154,11 +167,13 @@
     ultimate: [EN_MED_BIG, "large-v3-turbo-q5_0", "telugu-small-q8_0", HI_MODEL]
   };
   function tierModels(tier) {
-    return (TIER_MODELS[tier] || []).filter(modelShown);
+    if (_oneReady && oneModelOn()) return [tier === "ultimate" ? EN_MED_BIG : EN_MED, ONE_MODEL].filter(modelShown);
+    return (TIER_MODELS[tier] || []).concat(ONE_MODEL).filter(modelShown);   // until it is on the phone, the others are still in use
   }
-  function modelShown(k) { return (k !== HI_MODEL || hiModelOn()) && ((k !== EN_MED && k !== EN_MED_BIG) || enMedOn()); }
+  function modelShown(k) { return (k !== ONE_MODEL || oneModelOn()) && (k !== HI_MODEL || hiModelOn()) && ((k !== EN_MED && k !== EN_MED_BIG) || enMedOn()); }
   // User-facing branding ONLY — never expose the underlying engine/quant names.
   var MODEL_META = {
+    "one-small-q8_0":      { label: "StewardVoice · All languages", tag: "HI · TE · TA · KN · EN, mixed talk", mb: 252 },
     "small-med2-q8_0":     { label: "StewardVoice · Medical English", tag: "EN, Indian medical speech", mb: 252 },
     "large-v3-turbo-med2-q5_0": { label: "StewardVoice · Medical English Ultra", tag: "EN, Indian medical speech", mb: 547 },
     "small-q8_0":          { label: "StewardVoice · Multilingual", tag: "EN · HI · TE", mb: 252 },
@@ -172,7 +187,7 @@
     "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
-  var MODEL_CODE = { "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
+  var MODEL_CODE = { "one-small-q8_0": "SV-One", "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
 
   // Whisper `initial_prompt` — primes the decoder for Indian-English CLINICAL dictation so accented
   // English + drug/organism/lab terms are recognised. Built by REUSE: a high-yield medical seed
@@ -240,10 +255,31 @@
   // What the models write when nobody speaks, on app versions whose native build cannot answer with nothing. The whole
   // chunk must be one of these; a phrase inside real speech is never touched.
   var QUIET = /^(you|\([^()]*\)|प्राप्त|प्रादेशिक समाचार.*|प्राप्त अनुभाग ने इसे.*|इसके साथ हमारे पास प्रधानमंत्री ने इसे बदलने जा रहे हैं|इसके बाद उन्हें अपने प्रत्यक्ष और अपने विशेष अनुभागों को देखते हैं)[.।!?]*$/i;
-  function isQuietText(t) { return QUIET.test(String(t || "").trim()); }
+  function isQuietText(t) { t = String(t || "").trim(); return QUIET.test(t) || /^[.,!?।…\s-]+$/.test(t); }   // or only punctuation
+  // REPEAT GUARD. Whisper can get stuck and write one phrase over and over ("a lot of them, a lot of them, ...").
+  // A phrase of 2 to 8 words said 4+ times in a row, or one word 6+ times, is kept once. Anything with a digit is
+  // left alone: "1 1 1 1" can be a dose.
+  function cutRepeats(t) {
+    var w = String(t || "").split(/\s+/).filter(Boolean), out = [], cut = false, i = 0;
+    var k = w.map(function (x) { return x.toLowerCase().replace(/[.,;:!?\u0964]+$/, ""); });
+    function run(at, n) {
+      var r = 1, j;
+      for (;; r++) { for (j = 0; j < n; j++) if (at + r * n + j >= k.length || k[at + r * n + j] !== k[at + j]) return r; }
+    }
+    while (i < w.length) {
+      var n, r = 0;
+      for (n = 1; n <= 8; n++) { r = run(i, n); if (r >= (n === 1 ? 6 : 4) && !/[0-9\u0966-\u096f\u0be6-\u0bef\u0c66-\u0c6f\u0ce6-\u0cef]/.test(k.slice(i, i + n).join(""))) break; }
+      if (n > 8) { out.push(w[i++]); continue; }
+      out = out.concat(w.slice(i, i + n)); cut = true; i += r * n;
+      for (var m = 0; i + m < k.length && m < n - 1 && k[i + m] === k[i - n + m]; m++) {}
+      if (i + m === k.length) i += m;   // the loop stopped in the middle of the phrase
+    }
+    return cut ? out.join(" ") : t;
+  }
   // Wrap a transcript callback so a garbled chunk is swallowed (never forwarded downstream).
   function dropGarbled(fn) {
     if (typeof fn !== "function") return fn;
+    var out = fn; fn = function (t) { var z = [].slice.call(arguments); if (typeof t === "string") z[0] = cutRepeats(t); return out.apply(this, z); };
     return function (t) { if (isQuietText(t)) { var q = [].slice.call(arguments); q[0] = ""; return fn.apply(this, q); } if (isGarbled(t)) { try { console.warn("[SV] dropped garbled chunk", garbledRatio(t)); } catch (e) {} return; } 
       var a = [].slice.call(arguments), M = window.SMD_VOICEMEDENGLISH; if (M && typeof t === "string") a[0] = M.fix(t);   // blood, not బ్లడ్
       return fn.apply(this, a); };
@@ -283,7 +319,7 @@
           // it can land on the wrong language token and the decoder then emits invalid-UTF-8 byte-BPE
           // garbage (U+FFFD wall) instead of Telugu. Auto routes to that specialist (whisperModel()),
           // so pin the decode language to the language the weights were actually fine-tuned for.
-          var decodeLang = (wModel === "telugu-small-q8_0" && (!opts.language || opts.language === "auto")) ? "te" : reqLang;
+          var decodeLang = wModel === ONE_MODEL ? "en" : (wModel === "telugu-small-q8_0" && (!opts.language || opts.language === "auto")) ? "te" : reqLang;
           var wstop = window.SMD_NATIVE.transcribeWhisper({
             language: decodeLang, model: wModel, initialPrompt: opts.initialPrompt || buildInitialPrompt(reqLang), generalHint: !opts.initialPrompt,
             // "te" above is pinned only because of the Telugu specialist. If that file is missing and the
@@ -303,6 +339,13 @@
           // Only exposed when THIS build's plugin actually has flushTranscribe, so callers can just
           // test `session.flush` — on every older binary there is nothing to call and they chunk as before.
           try { if (window.SMD_NATIVE.whisperCanFlush && window.SMD_NATIVE.whisperCanFlush()) _active.flush = function () { window.SMD_NATIVE.flushWhisper(); }; } catch (e) {}
+          try {
+            if (window.SMD_NATIVE.whisperCanFlushAtPause && window.SMD_NATIVE.whisperCanFlushAtPause()) {
+              if (wModel === ONE_MODEL) _active.flushAtPause = function () { window.SMD_NATIVE.flushWhisperAtPause(); };
+              // Live dictation: a sentence is written as soon as the doctor pauses, or after 8 s without a pause.
+              _active.flushLive = function () { window.SMD_NATIVE.flushWhisperAtPause({ minMs: 2000, maxMs: 8000, pauseMs: 450 }); };
+            }
+          } catch (e) {}
           if (opts.onState) opts.onState("preparing", _active.engine);
           return _active;
         } catch (e) { /* plugin threw (unavailable) — do NOT auto-cloud */ }
@@ -425,7 +468,7 @@
     _dlInFlight[key] = true; _dlPct[key] = 0;
     var subs = onProgress ? [onProgress] : [];
     var p = N.downloadWhisperModel(key, { onProgress: function (v) { _dlPct[key] = v || 0; subs.forEach(function (f) { try { f(v || 0); } catch (e) {} }); } })
-      .then(function (r) { _dlInFlight[key] = false; delete _dlProm[key]; return r; },
+      .then(function (r) { _dlInFlight[key] = false; delete _dlProm[key]; return key === ONE_MODEL ? checkOne().then(function () { return r; }) : r; },
             function (e) { _dlInFlight[key] = false; delete _dlProm[key]; throw e; });
     p._subs = subs;
     _dlProm[key] = p;
@@ -438,6 +481,8 @@
     try { var c = navigator.connection; if (c && (c.saveData || c.type === "cellular")) return false; } catch (e) {}
     return true;
   }
+  // iPhones and iPads do not tell the page whether they are on Wi-Fi, so there a big download needs the doctor's tap.
+  function onWifiForSure() { try { var c = navigator.connection; return !!(c && c.type && c.type !== "cellular" && c.type !== "unknown") && autoDownloadOK(); } catch (e) { return false; } }
   // Pure: which engine a dictation uses. Exposed for tests.
   //   - no on-device model plugin (or flag off): the phone's own speech ("fast").
   //   - Hindi, Telugu or Auto: only the on-device model decodes these ("clinical").
@@ -462,6 +507,8 @@
   // Continuous capture inside the sheet: transcribe every 20 s while the mic stays open, so stopping only
   // decodes the last few seconds. Needs a native build with flushTranscribe and is unproven on a device,
   // so it is OFF until the owner turns it on ("1").
+  // The Scribe sheet writes while the doctor talks, on builds that can cut at a pause. smd_dictation_live = "0" = write after Stop, as before.
+  function dictationLiveOn() { try { return localStorage.getItem("smd_dictation_live") !== "0"; } catch (e) { return true; } }
   function scribeFlushOn() { try { return localStorage.getItem("smd_scribe_flush") === "1"; } catch (e) { return false; } }
   var SV_ICON = {
     mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
@@ -576,19 +623,24 @@
 
     // What is already on the device, then the background download of the model this device should run.
     // Only the model for the language in use: one download at a time, never two big ones at once.
-    function wantKeys() { var k = whisperModel(dictLang); return k ? [k] : []; }
+    function wantKeys() { var k = wantModel(dictLang); return k ? [k] : []; }
     function checkInstalled() {
       var N = window.SMD_NATIVE;
       if (!(hasW && N && N.whisperModelInstalled)) return Promise.resolve();
-      var keys = enModelKeys().concat([whisperModel(dictLang)]).filter(function (x, i, a) { return a.indexOf(x) === i; });
+      var keys = enModelKeys().concat([whisperModel(dictLang), wantModel(dictLang)]).filter(function (x, i, a) { return a.indexOf(x) === i; });
       return Promise.all(keys.map(function (k) {
         return N.whisperModelInstalled(k).then(function (r) { inst[k] = !!(r && r.installed); }, function () {});
-      })).then(function () { updateDiag(); paintDisc(); });
+      })).then(checkOne).then(function () { updateDiag(); paintDisc(); });
     }
     function autoDownload() {
       if (!hasW || !autoDownloadOK()) return;
       wantKeys().forEach(function (key) {
         if (inst[key] || !WHISPER_MB(key)) return;
+        if (key === ONE_MODEL && readyFor(dictLang) && !onWifiForSure()) {   // dictation works already: never spend mobile data on the better voice
+          dlNote = "A faster voice is ready: Settings, Voice models. " + WHISPER_MB(key) + " MB, best on Wi-Fi.";
+          if (root && quietLine() !== null) setHint(dlNote);
+          return;
+        }
         // English on Android dictates with the phone's own speech, so it never needs a download.
         if (android && key === whisperModel("en") && dictLang === "en") return;
         var label = "Getting the voice model for this " + noun + " ready";
@@ -666,7 +718,7 @@
     // live timer, (b) cap the duration, (c) say "Writing it down" after the tap instead of snapping to
     // idle, (d) say when nothing was heard, and (e) wait in proportion to the clip, not a fixed 45 s. ──
     var activeMode = null, elapsed = 0, sinceFlush = 0, timerId = null, autoStopId = null, fallbackId = null, txGuardId = null, txSoftId = null, flushId = null, lastState = "";
-    var flushing = false;
+    var flushing = false, live = false;   // live: each sentence appears after a pause, while the doctor keeps talking
     function maxRecMs() { return flushing ? 180000 : 90000; }
     function clearTimers() {
       if (timerId) clearInterval(timerId); if (autoStopId) clearTimeout(autoStopId);
@@ -687,7 +739,7 @@
       if (state === "recording") {
         micLook("live", "Stop and write it down");
         engEl.textContent = "Recording " + fmt(elapsed);
-        setHint("Tap when you are done.");
+        setHint(live ? "Your words appear after each pause. Tap when you are done." : "Tap when you are done.");
       } else if (state === "listening") {   // stream engines: the words appear live as you speak
         micLook("live", "Stop dictation");
         engEl.textContent = "Listening";
@@ -774,7 +826,7 @@
       if (lastState === "transcribing" || lastState === "preparing" || lastState === "downloading") return;
       setLangMenu(false);
       base = ta.value ? ta.value.trim() : "";
-      recording = true; activeMode = null; elapsed = 0; sinceFlush = 0; flushing = false; clearTimers();
+      recording = true; activeMode = null; elapsed = 0; sinceFlush = 0; flushing = live = false; clearTimers();
       var eng = engineFor();
       var wantModel = eng === "clinical" ? whisperModel(dictLang) : null;
       // A model this sheet is still downloading: wait for it rather than starting a second transfer.
@@ -790,7 +842,7 @@
         engine: eng,                           // "fast" (stream) | "clinical" (on-device model, record→transcribe)
         language: dictLang,                    // en | auto | hi | te
         onPartial: function (t) { ta.value = (base ? base + " " : "") + t; refreshExtract(); },
-        onFlush: function (t) { append(t); },  // a segment written down while the mic stays open
+        onFlush: function (t) { sinceFlush = 0; if (append(t)) ta.scrollTop = ta.scrollHeight; },  // written down while the mic stays open
         onFinal: function (t) {
           clearTimers(); recording = false;
           if (append(t)) paint("idle", null, "");
@@ -818,7 +870,10 @@
         fallbackId = setTimeout(function () {
           if (recording && !timerId && lastState !== "downloading" && lastState !== "transcribing") startRecTimer();
         }, 2000);
-        if (typeof handle.flush === "function" && scribeFlushOn()) {
+        if (typeof handle.flushLive === "function" && dictationLiveOn()) {
+          flushing = live = true;
+          flushId = setInterval(function () { if (recording && timerId) { try { handle.flushLive(); } catch (e) {} } }, 500);
+        } else if (typeof handle.flush === "function" && scribeFlushOn()) {
           flushing = true;
           flushId = setInterval(function () { if (recording && timerId) { sinceFlush = 0; try { handle.flush(); } catch (e) {} } }, 20000);
         }
@@ -1136,7 +1191,7 @@
     var VOICE_GROUPS = [
       { key: "everyday", title: "Everyday dictation",
         note: "The default for ward rounds and clinic notes.",
-        keys: [EN_MED, "small-q8_0"] },
+        keys: [ONE_MODEL, EN_MED, "small-q8_0"] },
       { key: "accuracy", title: "Highest accuracy",
         note: "Bigger download, best on difficult audio and accents.",
         keys: [EN_MED_BIG, "large-v3-turbo-q5_0"] },
@@ -1188,7 +1243,7 @@
       }).join("");
 
       footEl.innerHTML = '<span class="smdv-ms-hint">Downloads once over Wi-Fi.</span><button class="smdv-ms-off" data-smdv-ms-off>Turn off</button>' +
-        '<div class="smdv-ms-note">Voice training credits: Whisper by OpenAI; Telugu model by vasista22; recordings from Eka Care, Mozilla Common Voice, Fareez OSCE, and PriMock57, AI4Bharat NPTEL the IndicVoices, Kathbath, Rasa and Rural Women sets by AI4Bharat, ReSpin by IISc, and Hinglish by agarwalayushi (CC BY 4.0).</div>';
+        '<div class="smdv-ms-note">Voice training credits: Whisper by OpenAI; Telugu model by vasista22; recordings from Eka Care, Mozilla Common Voice, Fareez OSCE, and PriMock57, AI4Bharat NPTEL the IndicVoices, Kathbath, Rasa and Rural Women sets by AI4Bharat, ReSpin by IISc, and Hinglish by agarwalayushi (CC BY 4.0); Spoken Tutorial health lessons, IIT Bombay (CC BY-SA 4.0).</div>';
       // Status is fetched for EVERY listed model, not just the active tier's, so a collapsed group
       // already shows "Installed" when the clinician opens it.
       blocks.forEach(function (b) { b.keys.forEach(refreshStatus); });
@@ -1247,12 +1302,18 @@
   }
 
   window.SMD_VOICE = { listen: listen, stop: stop, openDialog: openDialog, modelSettingsHTML: modelSettingsHTML, wireModelSettings: wireModelSettings,
+    oneModelReady: function () { return _oneReady && oneModelOn(); },                // the model for every language is on the phone
+    // Fetch it in the background, only when this is Wi-Fi for sure. The recorder calls this after a consultation, never during one.
+    prepareOneModel: function () {
+      if (!whisperAvailable() || !oneModelOn() || !onWifiForSure()) return Promise.resolve(false);
+      return checkOne().then(function (have) { return have || ensureModel(ONE_MODEL).then(function () { return _oneReady; }); }).catch(function () { return false; });
+    },
     pickModel: function (lang) { return whisperModel(lang); },                      // which on-device model a language routes to (tier-aware)
     modelCode: function (k) { return MODEL_CODE[k] || k; },                          // branded short code (SV-Telugu / SV-Ultra / …)
     probeModel: function () { return PROBE_MODEL; },                                 // multilingual weights: the only ones safe to decode with "auto"
     tierModels: function (t) { return tierModels(t || voiceTier()); },               // model keys a tier needs, minus anything not published yet
     initialPrompt: function (lang) { return buildInitialPrompt(lang); },             // decoder priming per language (exposed for tests)
-    isGarbled: isGarbled, isQuietText: isQuietText,                                                            // corrupt-decoder guard (exposed for tests)
+    isGarbled: isGarbled, isQuietText: isQuietText, cutRepeats: cutRepeats,   // corrupt-decoder guard (exposed for tests)
     tierForDevice: tierForDevice,                                                    // pure: which tier a device runs (exposed for tests)
     refreshDeviceTier: refreshDeviceTier,                                            // re-read device memory; resolves { tier, platform, totalMemory }
     voiceTier: voiceTier,                                                            // the tier in use now (automatic unless chosen in Settings)
@@ -1264,6 +1325,7 @@
   // offers) matches the device from the first dictation on. Plugins register after this file loads on
   // some builds, so try again shortly if the first read found nothing.
   try {
+    checkOne();
     refreshDeviceTier().then(function (r) {
       if (r && !r.totalMemory && r.platform !== "web") setTimeout(function () { try { refreshDeviceTier(); } catch (e) {} }, 4000);
     }, function () {});

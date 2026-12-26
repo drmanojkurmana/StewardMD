@@ -278,6 +278,25 @@ public class WhisperEngine {
         });
     }
 
+    /**
+     * CONTINUOUS CAPTURE, cut at a pause: hands over the sound up to the last good pause and keeps the rest, or does
+     * nothing yet (see {@link PauseCut}). The cut is made here, not on the worker, so asking every second never piles up.
+     */
+    public void flushAtPause(String language, String initialPrompt, int lo, int hi, int longPause) {
+        if (!recording.get() || cancelled.get()) return;
+        final float[] piece;
+        synchronized (samplesLock) {
+            float[] all = new float[samples.size()];
+            for (int i = 0; i < all.length; i++) all[i] = samples.get(i);
+            int[] c = PauseCut.find(all, lo, hi, longPause);
+            if (c == null) return;
+            samples.subList(0, c[0]).clear();
+            if (c[1] == c[2]) return;                    // nobody spoke
+            piece = java.util.Arrays.copyOfRange(all, c[1], c[2]);
+        }
+        work.execute(() -> transcribe(piece, language, initialPrompt, true));
+    }
+
     /** Abort: stop capture, drop the buffer. No transcription, no final event. */
     public void cancel() {
         cancelled.set(true);

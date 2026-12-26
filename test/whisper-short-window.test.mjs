@@ -42,9 +42,18 @@ test("a model trained for it sends its window", async () => {
   assert.equal((await sent("small-q8_0", src)).windowPad, 64);
 });
 
-test("both phones use the same window sum and default to the full window", () => {
+test("a short clip gets the same rounded window on both phones, and no setting means the full window", () => {
   assert.match(read("ios/Sources/WhisperPlugin/WhisperEngine.swift"), /pad > 0 \? Int32\(min\(1500, \(samples \/ 320 \+ pad \+ 255\) \/ 256 \* 256\)\) : 0/);
-  assert.match(read("android/src/main/cpp/whisper_jni.cpp"), /if \(windowPad > 0\) p\.audio_ctx = std::min\(1500, \(\(int\) n \/ 320 \+ \(int\) windowPad \+ 255\) \/ 256 \* 256\)/);
+  assert.match(read("android/src/main/cpp/whisper_jni.cpp"), /if \(windowPad > 0\) p\.audio_ctx = std::min\(1500, n >= 8 \* 16000 \? \(int\) n \/ 320 \+ 48\s*: \(\(int\) n \/ 320 \+ \(int\) windowPad \+ 255\) \/ 256 \* 256\)/);
   assert.match(read("ios/Sources/WhisperPlugin/WhisperPlugin.swift"), /call\.getInt\("windowPad"\) \?\? 0/);
   assert.match(read("android/src/main/java/in/stewardmd/whisper/WhisperPlugin.java"), /call\.getInt\("windowPad", 0\)/);
+});
+
+test("Android's exact window ships only with the engine correction it needs", () => {
+  // Without it whisper.cpp also hears leftovers of an earlier clip: drug names clearly wrong went from 57% to 62%.
+  const cmake = read("android/src/main/cpp/CMakeLists.txt");
+  assert.match(cmake, /"n_state_head, n_ctx_pad, n_head," "n_state_head, n_ctx, n_head,"/);
+  assert.match(cmake, /"n_state_head, n_audio_ctx_pad, n_head," "n_state_head, n_audio_ctx, n_head,"/);
+  assert.match(cmake, /FATAL_ERROR/);
+  assert.match(cmake, /set_property\(TARGET whisper PROPERTY SOURCES [^)]*whisper-exact\/whisper\.cpp"\)/);
 });

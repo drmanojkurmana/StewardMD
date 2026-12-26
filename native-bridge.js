@@ -66,7 +66,9 @@
       // writing after 220 pieces, about 8 s of Telugu. A phone still holding that file is offered an update.
       oldBytes: 264464607 },
     // Hindi with English medical words, trained on both (vault/modules/MaiK Scribe.md). voice.js flag smd_voice_hi_model.
-    "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-mix1-q8_0.bin", sha256: "90aed9ac03560bfe3d7b24efb76f46ecd2b291499f88b114709055de2eb639df", bytes: 265840880, windowPad: 160, standIn: "large-v3-turbo-q5_0" }
+    "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-mix1-q8_0.bin", sha256: "90aed9ac03560bfe3d7b24efb76f46ecd2b291499f88b114709055de2eb639df", bytes: 265840880, windowPad: 160, standIn: "large-v3-turbo-q5_0" },
+    // One model for English, Hindi, Telugu and mixed talk (vault/modules/MaiK Scribe.md). voice.js flag smd_voice_one.
+    "one-small-q8_0": { label: "Whisper Small · All languages", file: "ggml-one-small-1-q8_0.bin", sha256: "b543f3d0155908e05a14775a271578db543b12bca4a67ab0ff633c755d1602ca", bytes: 264522468, windowPad: 48, noHint: true }
   };
   function whisperOutdated(key, r) { var m = WHISPER_MODELS[key]; return !!(m && m.oldBytes && r && r.installed && r.bytes === m.oldBytes); }
 
@@ -836,6 +838,9 @@
     // The segment arrives via the whisperFlush event → onFlush; whisperFinal still fires once, on
     // stopWhisper(). Present only in plugin builds that ship flushTranscribe — see whisperCanFlush().
     flushWhisper: function () { var P = plugins(); var W = P && P.Whisper; try { if (W && W.flushTranscribe) W.flushTranscribe(); } catch (e) {} },
+    // Same event, but the phone decides: it hands over the sound up to the last good pause, or nothing yet. Safe to call every second.
+    flushWhisperAtPause: function (limits) { var P = plugins(); var W = P && P.Whisper; try { if (W && W.flushAtPause) W.flushAtPause(limits || {}); } catch (e) {} },
+    whisperCanFlushAtPause: function () { var P = plugins(); var W = P && P.Whisper; return !!(W && typeof W.flushAtPause === "function"); },
     // Does THIS build's native plugin support flush-without-stopping? False on every older binary,
     // which is why the continuous-capture path stays inert until the app is rebuilt.
     // The uptime clock that timed whisperFinal / whisperFlush events use (ms). Rejects on binaries

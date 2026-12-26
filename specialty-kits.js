@@ -716,7 +716,7 @@
     toast("Listening. Tap the mic again when you finish.");
     var done = function (t) {
       var s = String(t || "").trim(); micStop(); if (!s) { toast("Nothing was heard. Try again, closer to the mic."); return; }
-      if (/[\u0900-\u097F\u0C00-\u0C7F]/.test(s) && G.SMD_AI && G.SMD_AI.translate) {     // the record is in English
+      if (/[\u0900-\u097F\u0C00-\u0C7F\u0B80-\u0BFF\u0C80-\u0CFF]/.test(s) && G.SMD_AI && G.SMD_AI.translate) {     // the record is in English
         G.SMD_AI.translate(s).then(function (r) { micPut(root, name, (r && r.text && !r.error) ? r.text : s); }, function () { micPut(root, name, s); });
       } else micPut(root, name, s);
     };

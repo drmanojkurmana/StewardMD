@@ -154,7 +154,9 @@ const STUB = `(() => {
     transcribe(o) { window.__fast = o; return () => {}; },
     whisperModelInstalled: (k) => Promise.resolve({ installed: k === 'small-q8_0' }),
     downloadWhisperModel(k, o) { window.__dlP = o; o && o.onProgress && o.onProgress(0.37); return new Promise(() => {}); },
-    transcribeWhisper(o) { window.__tw = o; return () => {}; }
+    transcribeWhisper(o) { window.__tw = o; return () => {}; },
+    whisperCanFlushAtPause: () => true,
+    flushWhisperAtPause(l) { window.__asks = (window.__asks || 0) + 1; window.__limits = l; }
   });
   return 1;
 })()`;
@@ -283,6 +285,13 @@ try {
           await sleep(1200);
           const rec = await ev(`document.querySelector('#smdvEng').textContent`);
           ok(/^Recording 0:0\d$/.test(rec), `${t}: recording shows a timer (${rec})`);
+          // Live dictation: the phone hands over a sentence at a pause and it lands in the box while the mic stays open.
+          await ev(`(window.__tw.onFlush('fever since three days'), window.__tw.onFlush('జ్వరం తగ్గలేదు'), 1)`);
+          await sleep(1200);
+          const live = JSON.parse(await ev(`JSON.stringify({ text: document.querySelector('#smdvSheet textarea').value, state: document.querySelector('#smdvSheet .smdv-sheet').getAttribute('data-state'), hint: document.querySelector('#smdvSheet').innerText, asks: window.__asks || 0 })`));
+          ok(live.text === 'fever since three days జ్వరం తగ్గలేదు' && live.state === 'recording', `${t}: words appear while still recording (${live.state}: ${live.text})`);
+          ok(live.asks >= 2 && /appear after each pause/.test(live.hint), `${t}: the phone is asked for each sentence (${live.asks}) and the hint says so`);
+          const liveLay = await ev(LAYOUT); ok(liveLay.length === 0, `${t}: layout while live ${liveLay.length ? JSON.stringify(liveLay) : 'clean'}`);
           await shot(`${tag}-3-recording`);
           await ev(`(document.querySelector('#smdvRec').click(), 1)`);
           await sleep(150);
