@@ -7,15 +7,15 @@ const req = createRequire(process.env.NODE_PATH ? process.env.NODE_PATH + "/" : 
 try { pw = req("playwright"); } catch (e) { pw = req("playwright-core"); const c = req("@sparticuz/chromium").default || req("@sparticuz/chromium"); launch = { executablePath: await c.executablePath(), headless: true, args: [...c.args.filter((a) => !/gl|gpu|swift/i.test(a)), ...launch.args] }; }
 const BASE = process.env.BASE || "http://127.0.0.1:8962/index.html", SHOT = process.env.SHOT, only = process.argv[2]?.split(","); let fails = 0; const ok = (c, m, x = "") => { console.log((c ? "PASS " : "FAIL ") + m, c ? "" : x); if (!c) fails++; };
 const b = await pw.chromium.launch(launch), LONG = { timeout: 45000 };
-async function open(path = "", seed = {}, init = "", route) {
-  const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: "block" }); await c.addInitScript((s) => { for (const k in s) localStorage.setItem(k, s[k]); }, seed); if (init) await c.addInitScript(init); if (route) await c.route(...route);
+async function open(path = "", seed = {}, init = "", route, size = { width: 390, height: 844 }) {
+  const c = await b.newContext({ viewport: size, deviceScaleFactor: 1, serviceWorkers: "block" }); await c.addInitScript((s) => { for (const k in s) localStorage.setItem(k, s[k]); }, seed); if (init) await c.addInitScript(init); if (route) await c.route(...route);
   const p = await c.newPage(); p._errs = []; p.on("pageerror", (e) => p._errs.push(String(e).slice(0, 200))); await p.goto(BASE + path, { waitUntil: "domcontentloaded" }); await p.waitForTimeout(1500); await p.evaluate(() => { const s = document.getElementById("introPosterSkip"); if (s) s.click(); }); return p;
 }
 const frame = async (p) => { await p.waitForSelector("#smdOb3d iframe", LONG); const f = await (await p.$("#smdOb3d iframe")).contentFrame(); await f.waitForFunction("window.__ready", null, LONG); return f; };
 const shot = (p, n) => SHOT ? p.screenshot({ path: `${SHOT}/${n}.png` }) : 0, click = (f, s) => f.locator(s).first().dispatchEvent("click"), gone = (p) => p.waitForFunction("!document.querySelector('#smdOb3d')", null, LONG);
 const T = {
   async 1() {
-    const p = await open("", {}, "window.__h = []; const t = setInterval(() => { if (window.SMD_HAPTICS && !window.SMD_HAPTICS.__w) { for (const k of ['light','medium','heavy','success','warning','selection']) window.SMD_HAPTICS[k] = () => window.__h.push(k); window.SMD_HAPTICS.__w = 1; clearInterval(t); } }, 20);");
+    const p = await open("", {}, "window.__h = []; const t = setInterval(() => { if (window.SMD_HAPTICS && !window.SMD_HAPTICS.__w) { for (const k of ['light','medium','heavy','success','warning','selection']) window.SMD_HAPTICS[k] = () => window.__h.push(k); window.SMD_HAPTICS.__w = 1; clearInterval(t); } }, 20);", undefined, { width: 320, height: 568 });
     const f = await frame(p); await p.waitForFunction("!document.querySelector('#smdOb3dLoader')", null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(600); ok(!(await p.$("#smdOb3dLoader")), "opens after the brand intro, the loader is gone"); await shot(p, "a1");
     ok(await p.locator("#smdOb2Pre button").isVisible(), "Sign in stays on top"); await click(f, ".solo, .bgo, .cta"); await f.waitForFunction("SMD_OB3D.state.step === 1", null, LONG); await p.waitForTimeout(900); await shot(p, "a2");
     ok((await p.evaluate("__h")).filter((x) => x === "heavy").length >= 2, "opening the capsule is felt through the app's haptics", await p.evaluate("__h.join()"));
