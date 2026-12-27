@@ -5,6 +5,19 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-27 · MaiK references name the real book, guideline or paper
+
+**Decision.** Owner, on seeing "StewardMD Knowledge Base" as the only reference: "it should show textbook or pubmed
+or whatever online article names right". MaiK's references now show the source recorded for each page. This changes the
+2026-09-24 rule for MaiK references only: names are shown, editions, chapters and page numbers still never are.
+
+**How.** The app bundle stays free of book names (`scripts/sanitize-sources.mjs`). The server looks the name up by page
+id (`functions/_maik_source_names.js`, map built by `scripts/build-maik-source-names.mjs`) and sends it with the answer.
+The bundle's "Standard textbooks: ..." line is a reading list for the subject and is never shown as a line's source.
+
+**Status.** 4,564 of 5,362 pages have a named source. The rest recorded only "references" of some kind; they show
+"StewardMD page: <name> (no outside source recorded)". Not covered: instant and on-phone answers, which have no server.
+The names are what our records say; the wording is StewardMD's own and was not compared with the books.
 ## 2026-12-27 · Institution seats: 20% off at 25 seats, GST invoice, join code
 - **Decision.** Owner decision 6. A college or hospital buys N seats of one plan (Trainee, Pro, Physician, Physician Pro);
   25 or more seats get 20% off each seat (rounded once per seat, so seats x price = total). Prices come from `plans(env).tiers`.
