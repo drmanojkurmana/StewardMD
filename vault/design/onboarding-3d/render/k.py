@@ -118,7 +118,9 @@ def glass(col='#ffffff', rough=0, name=None, ior=1.45, thin=False):
     def f(n, b):
         n.set(b, 'Transmission Weight', 1); n.set(b, 'IOR', ior)
         if thin:   # a window pane: light goes straight through, reflections stay
-            out = next(x for x in n.n if x.type == 'OUTPUT_MATERIAL'); tr = n('ShaderNodeBsdfTransparent', {'Color': col}); gl = n('ShaderNodeBsdfGlossy', {'Roughness': max(rough, .01)}); fr = n('ShaderNodeFresnel', {'IOR': 1.5}); lp = n('ShaderNodeLightPath'); fac = n.math('MULTIPLY', fr, n.math('SUBTRACT', 1, lp.outputs['Is Shadow Ray'])); mx = n('ShaderNodeMixShader', {0: fac}); n.l.new(tr.outputs[0], mx.inputs[1]); n.l.new(gl.outputs[0], mx.inputs[2]); n.l.new(mx.outputs[0], out.inputs[0])
+            out = next(x for x in n.n if x.type == 'OUTPUT_MATERIAL'); tr = n('ShaderNodeBsdfTransparent', {'Color': col}); gl = n('ShaderNodeBsdfGlossy', {'Roughness': max(rough, .01)}); fr = n('ShaderNodeFresnel', {'IOR': 1.5}); lp = n('ShaderNodeLightPath'); fac = n.math('MULTIPLY', n.math('MINIMUM', fr, .26), n.math('SUBTRACT', 1, lp.outputs['Is Shadow Ray'])); mx = n('ShaderNodeMixShader', {0: fac}); n.l.new(tr.outputs[0], mx.inputs[1]); n.l.new(gl.outputs[0], mx.inputs[2]); n.l.new(mx.outputs[0], out.inputs[0])
+        else:   # solid glass bends what you see through it, but lets light through to what is inside and beneath, instead of a black shadow
+            out = next(x for x in n.n if x.type == 'OUTPUT_MATERIAL'); tr = n('ShaderNodeBsdfTransparent', {'Color': col}); lp = n('ShaderNodeLightPath'); fac = n.math('MAXIMUM', lp.outputs['Is Shadow Ray'], n.math('MULTIPLY', lp.outputs['Is Diffuse Ray'], 1)); mx = n('ShaderNodeMixShader', {0: fac}); n.l.new(b.outputs[0], mx.inputs[1]); n.l.new(tr.outputs[0], mx.inputs[2]); n.l.new(mx.outputs[0], out.inputs[0])
     return mat(name or f'glass{col}{rough}{thin}', f, col=col, rough=rough)
 def glow(col, power, name=None):
     def f(n, b): n.set(b, 'Emission Color', col); n.set(b, 'Emission Strength', power)

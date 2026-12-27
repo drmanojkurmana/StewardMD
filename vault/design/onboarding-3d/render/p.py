@@ -75,11 +75,11 @@ def mug(loc, h=.095, r=.04, col='#ede4d3', drink='#2b150a', rot=0, handle=True, 
     return put(asset(name or 'mug'+col, fn), loc, rot)
 def chai(loc, rot=0):   # the cutting-chai glass: ribbed, thick foot
     def fn():
-        g = glass('#fbfffb', 0, 'chaiglass'); n = 12; ring = lambda r0, z, dep: [(r0*(1+dep*cos(n*2*pi*i/96))*cos(2*pi*i/96), r0*(1+dep*cos(n*2*pi*i/96))*sin(2*pi*i/96), z) for i in range(96)]; prof = [(.0, 0, 0), (.022, 0, 0), (.0235, .002, .02), (.026, .03, .025), (.0285, .06, .02), (.031, .074, 0), (.0325, .088, 0), (.031, .0885, 0), (.029, .074, 0), (.0245, .03, 0), (.021, .012, 0), (0, .011, 0)]; V, F = [], []
+        g = glass('#f3faf6', .01, 'chaiglass', thin=True); n = 12; ring = lambda r0, z, dep: [(r0*(1+dep*cos(n*2*pi*i/96))*cos(2*pi*i/96), r0*(1+dep*cos(n*2*pi*i/96))*sin(2*pi*i/96), z) for i in range(96)]; prof = [(.0, 0, 0), (.022, 0, 0), (.0235, .002, .02), (.026, .03, .025), (.0285, .06, .02), (.031, .074, 0), (.0325, .088, 0), (.031, .0885, 0), (.029, .074, 0), (.0245, .03, 0), (.021, .012, 0), (0, .011, 0)]; V, F = [], []
         for r0, z, dp in prof: V += ring(max(r0, 1e-4), z, dp)
         for a in range(len(prof)-1):
             for i in range(96): F.append((a*96+i, a*96+(i+1) % 96, a*96+96+(i+1) % 96, a*96+96+i))
-        o = mesh('chai', V, F, g, None, True); tea = mat('tea', col='#a8622c', rough=.08, Subsurface_Weight=.5, Subsurface_Scale=.01); lathe([(0, .0115), (.0208, .0125), (.0243, .03), (.0283, .068), (0, .068)], m=tea, seg=48); lathe([(.024, .0682), (.0282, .0686), (.0283, .0675)], m=mat('foam', col='#d9a876', rough=.6), seg=48)
+        o = mesh('chai', V, F, g, None, True); tea = mat('tea', col='#a9764a', rough=.08, Subsurface_Weight=.5, Subsurface_Scale=.01); lathe([(0, .0115), (.0208, .0125), (.0243, .03), (.0283, .068), (0, .068)], m=tea, seg=48); lathe([(.024, .0682), (.0282, .0686), (.0283, .0675)], m=mat('foam', col='#cfa67c', rough=.6), seg=48)
     return put(asset('chai', fn), loc, rot)
 def desklamp(loc, rot=0, power=26, col='#1d4a42', aim=(.0, -.12)):   # a balanced-arm lamp with springs, joints and a real shade
     with since() as g:

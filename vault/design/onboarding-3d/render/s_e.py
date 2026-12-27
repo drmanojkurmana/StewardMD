@@ -15,7 +15,7 @@ def capsule(o=0.0):   # the StewardMD capsule: a clear half with a small hospita
     point((0, -.10, SEAM+.50), 1.2, '#ffd9a0', .05)
     with since() as g2:
         gl = capglass(); D = [(R*cos(a), TOP-R+R*sin(a)) for a in [i*pi/2/30 for i in range(31)]]; lathe([(R, SEAM-.05), (R, SEAM+.2)]+D, m=gl, seg=240); lathe([(R+.002, SEAM+.002), (R+.0035, SEAM+.004), (R+.002, SEAM+.007)], m=metal('#e9f3f1', .1, 'capring'), seg=240)
-    e = group(g2.objs, (0, 0, 0)); e.location = (part*.42, part*.10, part*1.05); e.rotation_euler = (part*.12, part*.55, turn*.4)
+    e = group(g2.objs, (0, 0, 0)); e.location = (part**2.2*.52, part*.10, part**.85*1.05); e.rotation_euler = (part*.12, part*.55, turn*.4)
     c = S_().camera; a, b = Vector((0, -3.55, 1.02)), Vector((.02, -1.05, .86)); t0, t1 = Vector((0, 0, .60)), Vector((0, 0, SEAM+.17)); loc, to = a.lerp(b, near_), t0.lerp(t1, near_); c.location = loc; c.rotation_euler = (to-loc).to_track_quat('-Z', 'Y').to_euler(); c.data.dof.focus_distance = (to-loc).length-.12; c.data.angle = radians(28.5+near_*5.5)
 def capglass():   # clear hard gelatin: see-through, a pale edge where it curves away, soft window reflections
     def f(n, b):
