@@ -1,0 +1,16 @@
+# The two halls seen through open doors: rendered once as small pictures (pic_hall.png, pic_lobby.png).
+from s_c import *
+def hall():   # a college corridor: tiled floor, doors both sides, a bright window at the end
+    k.reset(); w = paint('#e4d6ba', .8); box(6, .1, 5, (0, 22, 0), w, r=0); [box(.1, 30, 4.2, (s*1.7, 9, 0), w, r=0) for s in (-1, 1)]; [box(.104, 30, 1.1, (s*1.7, 9, 0), paint('#54705f', .5, 'dadog'), r=0) for s in (-1, 1)]; box(3.4, 30, .1, (0, 9, 4.2), paint('#efe8d8', .8), r=0); box(3.4, 30, .1, (0, 9, -.1), tiles('#c9b795', (.45, .45), '#7d6a50', 'halltile', .25), r=0)
+    [put(cdoor(1.1, 2.7), (s*1.64, y, 0), s*pi/2) for s in (-1, 1) for y in (2, 6.5, 11, 15.5)]; quad(1.7, 2.6, (0, 21.94, 1.9), glow('#fff3d8', 5, 'endwin')); [box(.05, .05, 2.6, (x, 21.9, .6), plastic('#efe4cd', .5, 'cframe')) for x in (-.45, .45)]; [box(1.7, .05, .05, (0, 21.9, z), plastic('#efe4cd', .5, 'cframe')) for z in (1.4, 2.3)]
+    [(lathe([(0, 0), (.12, 0), (.16, .08), (.05, .16), (0, .16)], (0, y, 3.3), mat('opal', col='#f6efdf', rough=.3, Subsurface_Weight=.5)), tube([(0, y, 3.46), (0, y, 4.2)], .01, blackmetal()), point((0, y, 3.2), 26, '#ffd9a6', .1)) for y in (3, 9, 15)]; box(.42, 1.6, .06, (-1.4, 4.2, .42), wood()); [box(.36, .05, .42, (-1.4, y, 0), wood()) for y in (3.6, 4.8)]
+    camera((0, -7, 1.6), (0, 8, 1.75), 24, fstop=16, focus=(0, 6, 1.5)); area((0, -5, 3.4), (0, 4, 1), (3, 2), 90, '#fff0dc')
+def lob():   # a hospital reception: a long desk, seats, plants, soft ceiling lights
+    k.reset(); w = paint('#e9dfcd', .7); box(16, .1, 4, (0, 9, 0), w, r=0); [box(.1, 14, 4, (s*7, 3, 0), w, r=0) for s in (-1, 1)]; box(14, 14, .1, (0, 3, 3.7), paint('#f2ece0', .8), r=0); box(14, 14, .1, (0, 3, -.1), tiles('#d8cbb4', (.9, .9), '#a8977c', 'lobtile', .12), r=0); [box(.14, .05, 3.7, (-6.8+i*.24, 8.92, 0), wood('#9b6c42', '#6d4726', '#bd8d5d', 'slat', 2, .45), r=.004) for i in range(20)]
+    extrude(rrect(4.4, 1.0, .3, 10), 1.05, (1.4, 6.6, 0), wood('#8a5f3c', '#5f3f25', '#a87a4e', 'deskf', 0, .4), r=.02); extrude(rrect(4.6, 1.2, .35, 10), .06, (1.4, 6.6, 1.05), stone('#efe9dd', '#cfc6b4', 'desktop', .25), r=.01); box(.5, .04, .34, (.8, 6.6, 1.13), plastic('#1c2022', .2)); quad(2.8, .5, (1.4, 8.9, 2.5), picture(tex.label('recp', 'RECEPTION', '', '#1f5a55', '#f4efe2', 1120, 200), .4))
+    for x in (-5, -3.6, -2.2): box(1.1, .75, .22, (x, 4.6, .28), fabric('#4d7f78', 'lobs'), r=.07); box(1.1, .18, .5, (x, 4.95, .42), fabric('#4d7f78', 'lobs'), r=.07); [box(.04, .6, .28, (x+s*.45, 4.6, 0), blackmetal()) for s in (-1, 1)]
+    L = leafmat('#3d6a24', '#7da53a', 'potleaf'); [(lathe([(0, 0), (.22, 0), (.28, .5), (.25, .5), (0, .46)], (x, y, 0), stone('#d9d2c4')), points(f'lp{x}', [(x+R_.gauss(0, .16), y+R_.gauss(0, .16), .6+R_.uniform(0, .7)) for _ in range(40)], twig('pottw2', 14, .5, (.16, .07), L, 5), (.7, 1.2), .9, 3)) for x, y in ((-6.2, 7.6), (4.6, 7.7), (5.9, 4))]
+    [quad(1.4, .3, (x, y, 3.69), glow('#fff0d6', 14, 'lobl'), (pi, 0, 0)) for x in (-4.5, -1.5, 1.5, 4.5) for y in (1, 4, 7)]
+    camera((-.6, -9, 1.7), (0, 6, 1.75), 24, fstop=16, focus=(0, 5, 1.2))
+if __name__ == '__main__':
+    for n, f, px in (('hall', hall, (520, 900)), ('lobby', lob, (1240, 680))): f(); k.render(f'/home/user/r/pic_{n}.png', px, 40, exposure=.2)
