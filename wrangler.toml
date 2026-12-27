@@ -226,8 +226,9 @@ RESEARCH_CONTACT_EMAIL = "support@stewardmd.in"
 compatibility_date = "2026-06-28"
 
 [env.production.vars]
-# App Check enforced (2026-12-28): client token bridge shipped long ago (OTA 1190 live); emergency-off removed.
-OTA_ENFORCE = "1"   # OTA check needs App Check or ID token; file needs signed URL (OTA_URL_SECRET set, verified live sig)
+# TEMPORARY, owner's decision 2026-12-28: phones still send no App Check token (a real iPhone got 403), so the gate rejected
+# the app. Sign-in, anonymous rejection and rate limits stay. Remove, and set OTA_ENFORCE again, only after a real phone passes.
+APPCHECK_EMERGENCY_OFF = "1"
 # PrepNucleus MaiK modules (functions/_prep-qgen.js) set NO vars here on purpose: production is at Cloudflare's limit
 # of 128 text bindings (vars + secrets; 133 failed the 640190c deploy). The secret ANTHROPIC_API_KEY switches it on;
 # code defaults: 3 modules a day, 30 questions a module, $5 a day for all students, Author = drmanojkurmana@gmail.com.
