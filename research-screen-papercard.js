@@ -1285,7 +1285,9 @@
       }
       return res.arrayBuffer().then(function (buf) {
         var bytes = new Uint8Array(buf);
-        if (bytes.byteLength < 5120 || String(bytes[0]) !== "%" || String(bytes[3]) !== "F") {
+        /* Bytes, not strings: String(bytes[0]) is "37", never "%", so this
+         * check used to reject every PDF the server sent. */
+        if (bytes.byteLength < 5120 || bytes[0] !== 0x25 || bytes[1] !== 0x50 || bytes[2] !== 0x44 || bytes[3] !== 0x46) {
           throw Object.assign(new Error("The PDF came back unreadable. Try again."), { code: "bad_pdf" });
         }
         var fn = res.headers.get("x-rmd-filename") || "";

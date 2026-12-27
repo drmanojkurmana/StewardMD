@@ -39,7 +39,8 @@ import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolve
 import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, imageLimitMessage } from "../../_maik_images.js";
 import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
-import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from "../../_maik_proof.js";
+import { buildSentenceProof, collectSources, stripFollowups, sourceTitle, sourceNamesFor } from "../../_maik_proof.js";
+import { nameSources, cleanSourceName } from "../../_maik_source_names.js";
 import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear, loadProtocolPapersIndex, protocolPaperEntries, fetchPapersByPmids, cleanPhrase } from "../../_maik_evidence.js";
 import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, textHasDose } from "../../_maik_cite.js";
 import { buildJudge, readJudge, judgeRowsOf, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
@@ -1476,8 +1477,9 @@ function extractCiteKbSources(pkg, opts) {
       const _ptext = (opts && opts.mistakeLabels) ? labelMistakeText(p.text, p.section) : p.text;
       if (p.section === "protocol" && pkg.protocol && pkg.protocol.title) pushBlock(String(pkg.protocol.title).slice(0, 140), _ptext, "protocol", p.ref);
       else {
-        let _t = cleanCiteTitle(src.title, p.ref);
-        if (/harrison/i.test(p.ref || "") || /harrison/i.test(_t)) _t = "Standard internal-medicine reference";
+        let _t = p.name || cleanCiteTitle(src.title, p.ref);
+        if (p.name) { /* the recorded source, as is */ }
+        else if (/harrison/i.test(p.ref || "") || /harrison/i.test(_t)) _t = "Standard internal-medicine reference";
         else if (/drug\s*index/i.test(_t)) _t = "StewardMD Drug Index";
         pushBlock(_t, _ptext, "kb", p.ref);
       }
@@ -1531,7 +1533,7 @@ function extractCiteKbSources(pkg, opts) {
     const addDosing = (reg) => {
       if (!reg || !Array.isArray(reg.dosing) || !reg.dosing.length) return;
       const lines = reg.dosing.slice(0, 8).map(doseLine).filter(Boolean);
-      if (lines.length) pushBlock(sourceTitle(reg.source || "StewardMD Drug Index / protocol", "management.treatment"), lines.join("; "), "kb");
+      if (lines.length) pushBlock(trt.sourceName || cleanSourceName(reg.source) || sourceTitle(reg.source || "StewardMD Drug Index / protocol", "management.treatment"), lines.join("; "), "kb");
     };
     addDosing(trt.default);
     (trt.alternatives || []).slice(0, 4).forEach(addDosing);
@@ -2091,12 +2093,14 @@ async function runCiteJudgePruned(env, sources, sentTexts, opts) {
     if (!out || !out.ok) return null;
     return out.verdicts.map((v) => mapVerdict(v, sel.map));
   }));
-  if (outs.some((o) => !o)) return { ok: false };
+  // One group that failed twice must not throw away the others' citations: its statements stay
+  // uncited (amber), and the second check looks at every uncited statement again.
+  if (outs.every((o) => !o)) return { ok: false };
   const verdicts = new Array(sents.length);
   let at = 0;
-  outs.forEach((chunkVerdicts) => {
-    chunkVerdicts.forEach((v, k) => { verdicts[sorted.order[at + k]] = v; });
-    at += chunkVerdicts.length;
+  outs.forEach((chunkVerdicts, c) => {
+    chunks[c].forEach((_s, k) => { verdicts[sorted.order[at + k]] = (chunkVerdicts && chunkVerdicts[k]) || { status: "uncited", source: 0, quote: "", sources: [] }; });
+    at += chunks[c].length;
   });
   return { ok: true, verdicts };
 }
@@ -2712,7 +2716,7 @@ async function runCite2JobN(env, a) {
   let cacheKey = null;
   if (store && !hasDx && !hasPt && cacheEligibleCtx(a.cpkg)) {
     try {
-      cacheKey = "maik:cite:v2jobn:" + (await sha256hex(a.answer.trim() + "|" + fp + "|" + paperSources.map((s) => s.pmid || s.title).join(",") + (_safetyOn ? "|safetyW1" : "") + "|aa1"));
+      cacheKey = "maik:cite:v3names:" + (await sha256hex(a.answer.trim() + "|" + fp + "|" + paperSources.map((s) => s.pmid || s.title).join(",") + (_safetyOn ? "|safetyW1" : "") + "|aa1"));
       const hit = await store.get(cacheKey, "json");
       if (hit && hit.ok === true && Array.isArray(hit.sentences)) {
         tm.firstCheckMs = 0; tm.secondCheckMs = 0; tm.judgeMs = 0; tm.totalMs = Date.now() - t0;
@@ -3380,7 +3384,7 @@ export async function onRequest(context) {
       // Preferred: grounded RAG package (KB primary). The client assembles it from
       // the deterministic engine output + retrieved StewardMD knowledge; we forward
       // it to Gemini with the KB-primary system prompt. The whole KB never transits.
-      const pkg = body.package || (body.grounding || body.reasoning ? body : null);
+      const pkg = nameSources(body.package || (body.grounding || body.reasoning ? body : null));
       if (pkg && (pkg.grounding || pkg.reasoning)) {
         // Image questions (owner 2026-12-18): up to 3 images, always HIGH, on their own daily counter.
         const _imgs = parseQuestionImages(body && body.images);
@@ -3534,6 +3538,8 @@ export async function onRequest(context) {
           const unsupported = (fc && fc.checked) ? fc.unsupported : [];
           const pr = (proofOn && ansText) ? buildSentenceProof(ansText, pkg) : null;
           const proofFields = pr ? Object.assign({ sentences: pr.sentences, proofSources: pr.sources }, (wantFollowups && pr.followups && pr.followups.length) ? { followups: pr.followups } : {}) : {};
+          const _names = sourceNamesFor(pkg);
+          if (_names.length) proofFields.sourceNames = _names;
           const sseExtra = Object.assign({}, unsupported.length ? { unsupported } : {}, proofFields, _pickedIds.length ? { pickedProtocols: _pickedIds.slice() } : {}, _pickedConditions.length ? { pickedConditions: _pickedConditions.slice() } : {});
           const jsonExtra = Object.assign({ unsupported }, proofFields, _pickedIds.length ? { pickedProtocols: _pickedIds.slice() } : {}, _pickedConditions.length ? { pickedConditions: _pickedConditions.slice() } : {});
           return { sseExtra, jsonExtra };
@@ -3994,7 +4000,7 @@ export async function onRequest(context) {
         const rawQ = String(body.question || "").slice(0, 500);
         const rawTopic = String(body.topic || "").slice(0, 200);
         if (firewallBlock(rawQ) || firewallBlock(rawTopic)) return json({ ok: false });
-        const cpkg = (body.package && typeof body.package === "object") ? body.package : {};
+        const cpkg = (body.package && typeof body.package === "object") ? nameSources(body.package) : {};
         const cite2On = body.cite2 === 1 && String(env.MAIK_CITE2 || "") !== "0";
         const _citeT0 = Date.now();
         let _papersMs = 0, _judgeT0 = 0;
@@ -4092,7 +4098,7 @@ export async function onRequest(context) {
         if (store && canCache) {
           try {
             const stableIds = judgeSources.map((s) => s.pmid ? ("pmid:" + s.pmid) : (s.url ? ("url:" + s.url) : ("kb:" + s.title + ":" + s.text.slice(0, 60)))).sort().join(",") + (body.cite2 === 1 ? "|doseSrc1|mono1" : "");
-            cacheKey = "maik:cite:v1:" + (await sha256hex(answer.trim() + "|" + stableIds));
+            cacheKey = "maik:cite:v2names:" + (await sha256hex(answer.trim() + "|" + stableIds));
             const hit = await store.get(cacheKey, "json");
             if (hit && hit.ok === true && Array.isArray(hit.sentences)) {
               const hitPayload = { ok: true, sentences: hit.sentences, proofSources: hit.proofSources || [], strength: hit.strength || null };

@@ -368,20 +368,20 @@
     if (tut && tut.EXAMPLES && tut.EXAMPLES.length) {
       h.push('  <div class="rmd-tut-hub" data-rmd="tut-hub">');
       h.push('    <div class="rmd-tut-hub-head">');
-      h.push('      <div>');
-      h.push('        <h3 style="margin:0;font:700 18px/1.3 var(--rmd-f);color:var(--rmd-ink);">Learn by example</h3>');
-      h.push('        <p class="rmd-muted" style="margin:4px 0 0;font-size:14px;line-height:1.45;">Walk through a real example step by step, or tap <strong>Do this step for me</strong>.</p>');
+      h.push('      <div class="rmd-tut-hub-copy">');
+      h.push('        <div class="rmd-tut-hub-title-row"><h3 class="rmd-tut-hub-title">Learn by example</h3><span class="rmd-badge rmd-badge-pill">' + tut.EXAMPLES.length + ' examples</span></div>');
+      h.push('        <p class="rmd-muted rmd-tut-hub-sub">Walk through a real example step by step, or tap <strong>Do this step for me</strong>.</p>');
       h.push('      </div>');
       var globalDef = tut.isTutorialDefault ? tut.isTutorialDefault("") : true;
-      h.push('      <label class="rmd-tut-def"><input type="checkbox" data-rmd-tut-global-def="1"' + (globalDef ? ' checked' : '') + '> Recommend tutorials by default</label>');
+      h.push('      <div class="rmd-tut-hub-meta"><label class="rmd-tut-def"><input type="checkbox" data-rmd-tut-global-def="1"' + (globalDef ? ' checked' : '') + '> Recommend tutorials by default</label><span class="rmd-tut-swipe" aria-hidden="true">Swipe<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"></path><path d="m14 6 6 6-6 6"></path></svg></span></div>');
       h.push('    </div>');
-      h.push('    <div class="rmd-tut-grid">');
+      h.push('    <div class="rmd-tut-grid" role="region" aria-label="Example tutorials. Swipe sideways to see all ' + tut.EXAMPLES.length + ' examples." tabindex="0">');
       for (var ti = 0; ti < tut.EXAMPLES.length; ti++) {
         var ex = tut.EXAMPLES[ti];
         var done = tut.isCompleted && tut.isCompleted(ex.key);
         h.push('      <div class="rmd-tut-card">');
         h.push('        <div>');
-        h.push('          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">');
+        h.push('          <div class="rmd-tut-card-badges">');
         h.push('            <span class="rmd-badge rmd-badge-soft">' + esc(ex.checklistLabel) + '</span>');
         if (done) h.push('            <span class="rmd-badge rmd-badge-pill" style="background:var(--rmd-acc);color:#fff;">Published</span>');
         else if (tut.isTutorialDefault && tut.isTutorialDefault(ex.key)) h.push('            <span class="rmd-badge rmd-badge-pill">Default tutorial</span>');
@@ -389,7 +389,7 @@
         h.push('          <h4 class="rmd-tut-card-title">' + esc(ex.label) + '</h4>');
         h.push('          <p class="rmd-tut-card-eg">' + esc(ex.exampleBlurb) + '</p>');
         h.push('        </div>');
-        h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-tut-launch="' + esc(ex.key) + '">' + (done ? 'Replay example' : 'Try example tutorial') + '</button>');
+        h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm rmd-tut-launch" data-rmd-tut-launch="' + esc(ex.key) + '">' + (done ? 'Replay example' : 'Try example tutorial') + '</button>');
         h.push('      </div>');
       }
       h.push('    </div>');

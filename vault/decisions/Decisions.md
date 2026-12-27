@@ -5,6 +5,20 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-27 · MaiK references name the real book, guideline or paper
+
+**Decision.** Owner, on seeing "StewardMD Knowledge Base" as the only reference: "it should show textbook or pubmed
+or whatever online article names right". MaiK's references now show the source recorded for each page. This changes the
+2026-09-24 rule for MaiK references only: names are shown, editions, chapters and page numbers still never are.
+
+**How.** The app bundle stays free of book names (`scripts/sanitize-sources.mjs`). The server looks the name up by page
+id (`functions/_maik_source_names.js`, map built by `scripts/build-maik-source-names.mjs`) and sends it with the answer.
+The bundle's "Standard textbooks: ..." line is a reading list for the subject and is never shown as a line's source.
+
+**Status.** 4,564 of 5,362 pages have a named source. The rest recorded only "references" of some kind; they show
+"StewardMD page: <name> (no outside source recorded)". Not covered: instant and on-phone answers, which have no server.
+The names are what our records say; the wording is StewardMD's own and was not compared with the books.
+
 ## 2026-12-26 · Ostéon: drawn films, limits kept as data
 - **Decision.** X-ray pictures are drawn from the app's own 3D bones (BodyParts3D) with the break cut in, and each says so.
   No patient film and no picture from a book or website is used.
