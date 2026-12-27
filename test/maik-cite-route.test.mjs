@@ -360,9 +360,9 @@ test("POST /api/ai/cite splits >8 sentences into 2 parallel judge calls", async 
   assert.ok(data.sentences.every((s) => s.status === "cited"), JSON.stringify(data.sentences.map((s) => s.status)));
 });
 
-test("client helpers: flag off default, late reply guard, warn/conflict helpers, KB title, Best evidence", () => {
-  assert.equal(ProofFlags.defs().smd_maik_cite2.def, false);
-  assert.equal(ProofFlags.cite2On(), false);
+test("client helpers: flag on by default (owner, 2026-12-27), late reply guard, warn/conflict helpers, KB title, Best evidence", () => {
+  assert.equal(ProofFlags.defs().smd_maik_cite2.def, true);
+  assert.equal(ProofFlags.cite2On(), true);
   assert.equal(MaiKProof.shouldRunCite2({ text: "Answer", engine: "cloud" }, { cite2On: () => false }), false);
   assert.equal(MaiKProof.shouldRunCite2({ text: "Answer", engine: "local" }, { cite2On: () => true }), false);
   assert.equal(MaiKProof.shouldRunCite2({ text: "Answer", mode: "kb", kb: true }, { cite2On: () => true }), false);

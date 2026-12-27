@@ -28,15 +28,15 @@
     },
     smd_maik_evproof: {
       type: "bool",
-      def: false,
+      def: true,
       query: "maikev",
-      desc: "Evidence Review abstract grounding, source sheet citations, and PubMed links. Default OFF."
+      desc: "Evidence Review abstract grounding, source sheet citations, and PubMed links. Default ON (owner, 2026-12-27)."
     },
     smd_maik_cite2: {
       type: "bool",
-      def: false,
+      def: true,
       query: "maikcite",
-      desc: "Second-pass AI citation check, amber Check source / Source disagrees markers, and Best evidence label on MaiK Cloud answers. Default OFF."
+      desc: "Second-pass AI citation check, amber Check source / Source disagrees markers, and Best evidence label on MaiK Cloud answers. Default ON (owner, 2026-12-27)."
     }
   };
 
