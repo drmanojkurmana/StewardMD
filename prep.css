@@ -175,17 +175,20 @@ body.dark .pn-root .pn-bar-logo.pn-lg-d { display: inline-block; }
 /* Exactly two rows (owner 2026-12-20: "I need only two rows, I don't want this type of UI mistakes"): the Practise
    tiles flow down two equal rows and sideways with snap, four full tiles across, the rest one swipe away. Every tile
    is the same size; labels wrap to two lines and never clip. */
-/* Owner 2026-12-28: all Practise tiles visible, wrap in a symmetric 4-column grid, no sideways scroll. */
-/* Owner 2026-12-28: symmetry, no free spaces. Flex wrap: 4 equal tiles per row, last row tiles grow equally to fill edge to edge, equal 8px gaps, equal 96px heights, no orphan gap whatever the tile count. */
-.pn-root .pn-home > .pn-group.pn-grid4 { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; border: 0; border-radius: 0; background: none; overflow: visible; box-shadow: none; padding: 2px; margin: -2px; }
-.pn-root .pn-home > .pn-grid4 > .pn-row { flex: 1 1 calc((100% - 24px) / 4); min-width: 0; box-sizing: border-box; }
+/* Owner 2026-12-28: all Practise tiles visible, symmetric 4 columns, NO sideways scroll, no free spaces.
+   Hardened after the simulator screenshot (old 2-row column-flow grid still cached there, tiles cut at the
+   right edge): the container can never exceed the phone width, tiles can never exceed their quarter, and
+   .pn-row's base width:100% is explicitly cancelled so no tile can force overflow at 390-430px. Flex wrap
+   keeps the last row growing equally edge to edge whatever the tile count (11, 12 or 13). */
+.pn-root .pn-home > .pn-group.pn-grid4 { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 0; border-radius: 0; background: none; overflow: hidden; box-shadow: none; padding: 2px; margin: -2px; }
+.pn-root .pn-home > .pn-grid4 > .pn-row { flex: 1 1 calc((100% - 24px) / 4); width: auto; max-width: 100%; min-width: 0; box-sizing: border-box; }
 .pn-root .pn-home > .pn-group.pn-grid4::-webkit-scrollbar { display: none; }
 .pn-root .pn-home > .pn-grid4 > .pn-row { flex-direction: column; justify-content: flex-start; align-items: center; gap: 7px; height: 96px; min-height: 96px; padding: 12px 4px 8px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); text-align: center; scroll-snap-align: start; overflow: hidden; }
 .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row::before, .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row > svg:last-child, .pn-root .pn-home > .pn-grid4 .pn-rb small { display: none; }
 .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row { border-color: var(--pn-card-edge); box-shadow: var(--pn-elev); }
 .pn-root .pn-home > .pn-grid4 .pn-rb { flex: 0 0 auto; align-items: center; }
 .pn-root .pn-home > .pn-grid4 .pn-rb { min-width: 0; width: 100%; }
-.pn-root .pn-home > .pn-grid4 .pn-rb b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: anywhere; font-size: 12px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.pn-root .pn-home > .pn-grid4 .pn-rb b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; font-size: 11.5px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
 .pn-root .pn-home > .pn-group.pn-strip { flex-direction: row; gap: 8px; overflow-x: auto; overflow-y: hidden; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 2px 0 8px; margin-bottom: -8px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .pn-root .pn-home > .pn-strip::-webkit-scrollbar { display: none; }
 .pn-root .pn-home > .pn-strip > .pn-row { flex: 0 0 148px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; min-height: 124px; padding: 12px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); scroll-snap-align: start; }
