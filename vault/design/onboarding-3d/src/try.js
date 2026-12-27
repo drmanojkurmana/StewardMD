@@ -1,5 +1,5 @@
 // Runs one working example at a time inside the sheet. mount() returns { stop, show } and calls hooks.touch / hooks.done.
-import { TRY } from './tries.js'; import { live } from './base.js';
+import { TRY } from './tries.js'; import { live } from './kit.js';
 export const hasTry = n => !!TRY[n];
 export const line = n => TRY[n].w;
 export function mount(root, name, foot, hooks) {

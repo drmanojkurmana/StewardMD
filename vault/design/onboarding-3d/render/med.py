@@ -29,11 +29,15 @@ def ivpole(loc, rot=0, h=1.95, bags=2, pump=0, drip=True):
     return group(g.objs, loc, (0, 0, rot))
 def ivbag(loc, sc=1, col='#eef6f6', label='0.9% SALINE'):
     def fn():
-        m = mat('ivfilm', col='#f2f8f8', rough=.12, Transmission_Weight=.96, IOR=1.33, Coat_Weight=.4); V, F = [], []; n, q = 40, 30
+        m = glass('#eef6f7', .10, 'ivfilm', thin=True); V, F = [], []; n, q = 40, 30
         def pt(u, v, s): e = max(0, 1-abs(u)**3)*max(0, 1-abs(v)**5); return Vector((u*.062*(1-.06*(v > .6)), s*(.021*e**.5*(1-.35*v)), -.155+v*.115))
         for s in (1, -1):
             b = len(V); V += [pt(i/n*2-1, j/q*2-1, s) for j in range(q+1) for i in range(n+1)]; F += [((b+j*(n+1)+i, b+j*(n+1)+i+1, b+j*(n+1)+i+n+2, b+j*(n+1)+i+n+1) if s < 0 else (b+j*(n+1)+i, b+j*(n+1)+i+n+1, b+j*(n+1)+i+n+2, b+j*(n+1)+i+1)) for j in range(q) for i in range(n)]
-        o = mesh('bag', V, F, m, None, True); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); bm.to_mesh(o.data); bm.free(); box(.03, .002, .03, (0, 0, -.042), m, r=.001); cyl(.006, .03, (.012, 0, -.297), plastic('#dfe5e5', .3)); cyl(.006, .02, (-.015, 0, -.288), plastic('#3b7fb0', .3)); cyl(.0075, .055, (.012, 0, -.352), glass('#ffffff', .02, 'dripglass'))
+        o = mesh('bag', V, F, m, None, True); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); bm.to_mesh(o.data); bm.free(); box(.03, .002, .03, (0, 0, -.042), m, r=.001); cyl(.006, .03, (.012, 0, -.297), plastic('#dfe5e5', .3)); cyl(.006, .02, (-.015, 0, -.288), plastic('#3b7fb0', .3)); cyl(.0075, .055, (.012, 0, -.352), glass('#ffffff', .02, 'dripglass', thin=True)); cyl(.0068, .020, (.012, 0, -.351), glass('#d3e8ee', .0, 'ivfluid', 1.33), bev=0)
+        W_ = glass('#d3e8ee', .0, 'ivfluid', 1.33); V, F = [], []; top = .60   # fluid up to a flat level
+        for s in (1, -1):
+            b = len(V); V += [pt(i/n*2-1, -1+(top+1)*j/q, s)*.985+Vector((0, 0, -.0022)) for j in range(q+1) for i in range(n+1)]; F += [((b+j*(n+1)+i, b+j*(n+1)+i+1, b+j*(n+1)+i+n+2, b+j*(n+1)+i+n+1) if s < 0 else (b+j*(n+1)+i, b+j*(n+1)+i+n+1, b+j*(n+1)+i+n+2, b+j*(n+1)+i+1)) for j in range(q) for i in range(n)]
+        t0 = q*(n+1); t1 = (q+1)*(n+1)+q*(n+1); F += [(t1+i, t1+i+1, t0+i+1, t0+i) for i in range(n)]; o = mesh('fluid', V, F, W_, None, True); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
         l = grid(1, 1, 16, 16, lambda u, v: pt(u*1.5, v*1.2, -1)+Vector((0, -.0008, 0)), mat('ivink', lambda nn, b: (nn.set(b, 'Alpha', nn('ShaderNodeSeparateColor', {0: nn('ShaderNodeInvert', {'Color': nn('ShaderNodeTexImage', {'Vector': nn.map(nn.uv(), loc=(.5, .5, 0))}, image=img(ivl())).outputs[0]}).outputs[0]}).outputs[0]), nn.set(b, 'Base Color', '#123f66')), rough=.5))
     return put(asset('ivbag', fn), loc, 0, sc)
 def ivl():
@@ -163,7 +167,7 @@ def room(W, Y0, Y1, H, wall, floor, ceil=None, back=True, skirt=None):   # x fro
     if back: box(2*W, .1, H, (0, Y1+.05, 0), wall, r=0); skirt and box(2*W, .014, .1, (0, Y1-.007, 0), skirt, r=.004)
 def door(loc, w=.95, h=2.1, rot=0, m=None, glassy=True):
     with since() as g:
-        m = m or wood('#9c7a55', '#7b5b3b', '#b8946a', 'doorw', 2, .45); fr = steel(); box(w, .045, h, (0, 0, 0), m, r=.003); [box(.05, .1, h+.05, (s*(w/2+.025), 0, 0), fr, r=.004) for s in (-1, 1)]; box(w+.1, .1, .05, (0, 0, h), fr, r=.004); box(w-.04, .05, .22, (0, 0, .02), steel(), r=.002); tube([(w/2-.1, -.025, .9), (w/2-.1, -.07, .92), (w/2-.1, -.07, 1.18), (w/2-.1, -.025, 1.2)], .011, chrome())
+        m = m or wood('#9c7a55', '#7b5b3b', '#b8946a', 'doorw', 2, .45); fr = steel(); box(w, .045, h, (0, 0, 0), m, r=.003); [box(.05, .1, h+.05, (s*(w/2+.025), 0, 0), fr, r=.004) for s in (-1, 1)]; box(w+.002, .096, .05, (0, 0, h), fr, r=.004); box(w-.04, .05, .22, (0, 0, .02), steel(), r=.002); tube([(w/2-.1, -.025, .9), (w/2-.1, -.07, .92), (w/2-.1, -.07, 1.18), (w/2-.1, -.025, 1.2)], .011, chrome())
         if glassy: extrude(rrect(.2, .7, .03), .05, (0, .025, 1.45), blackmetal(), r=.002, rot=(pi/2, 0, 0)); quad(.17, .67, (0, -.027, 1.45), glass('#dfeaea', .05, 'doorglass')); 
     return group(g.objs, loc, (0, 0, rot))
 def window(loc, w, h, frame, nx=3, nz=2, depth=.12, rot=0, glassm=None):   # framed opening set in a wall that has a hole there; loc is the middle of the sill

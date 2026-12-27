@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0, '/home/user/r')
-from med import *; import k, tex
+from med import *; import k, tex, math
 from s_duty import block, clock
 def outside(z=-7, warm=False, col='#e9e3cf', trees=6, near=16, a=1, hs=1):   # greenery and haze behind a window
     grid(500, 500, 1, 1, lambda x, y: z, mat('ground', col='#4d5628', rough=1), (0, 260, 0)); lm = leafmat('#3c5c20', '#7c9a34', 'nleaf'); t = [tree('tA', 'Oak Large', 11, 11, lm, (.15, .05), 14, .7, dens=2), tree('tB', 'Ash Large', 4, 12, lm, (.14, .045), 14, .7, 'oak', 2)]
@@ -85,24 +85,50 @@ er.near, er.far = 1.8, 16
 def bvm(loc):   # bag and mask
     with since() as g: b = plastic('#3b7fa8', .3, 'bvm'); lathe([(.012, 0), (.035, .015), (.058, .06), (.062, .10), (.058, .14), (.035, .185), (.014, .2)], (0, 0, .06), b, rot=(0, pi/2, .3)); cyl(.02, .06, (.2, .06, .06), glass('#ffffff', .03, 'dripglass'), rot=(0, pi/2, .3)); lathe([(.016, .05), (.03, .035), (.05, .01), (.055, .0), (.05, -.008), (.043, 0), (.026, .032)], (.29, .09, .06), glass('#e9f6fa', .03, 'maskg'), rot=(0, -pi/2, .3))
     return group(g.objs, loc)
-def ambulance(loc, rot=0):   # a white van seen from behind, doors open (nose faces -Y before turning)
+VAN = [(-2.47, .80), (-2.40, .98), (-2.10, 1.15), (-1.93, 1.24), (-1.45, 1.96), (-1.18, 2.18), (-.7, 2.25), (2.30, 2.25), (2.43, 2.19)]
+def vroof(y):
+    y = min(max(y, VAN[0][0]), VAN[-1][0])
+    for (a, p), (b, q) in zip(VAN, VAN[1:]):
+        if y <= b: t = (y-a)/(b-a); return p+(q-p)*t
+def vside(y, z): return .95*(1-.17*max(0, (-y-1.85)/.62)**2)*(1-.085*max(0, (z-1.15)/1.1)**1.5)
+def vpatch(s, y0, y1, z0, z1, m, off=.003, r=.06, name='vpatch', n=16):   # a panel that lies on the curved side of the van, corners rounded
+    a, b = (y1-y0)/2, (z1-z0)/2; cy, cz = (y0+y1)/2, (z0+z1)/2; r = min(r, a, b); V, U, F = [], [], []
+    for j in range(n+1):
+        for i in range(n+1):
+            u, v = i/n*2-1, j/n*2-1; x, z = u*a, v*b; dx, dz = max(abs(x)-(a-r), 0), max(abs(z)-(b-r), 0); L = math.hypot(dx, dz)
+            if L > r: x = math.copysign(a-r+dx*r/L, x); z = math.copysign(b-r+dz*r/L, z)
+            V.append((s*(vside(cy+x, cz+z)+off), cy+x, cz+z)); U.append(((s*u+1)/2, (v+1)/2))
+    for j in range(n):
+        for i in range(n): q = j*(n+1)+i; f = (q, q+1, q+n+2, q+n+1); F.append(f if s > 0 else f[::-1])
+    return mesh(name, V, F, m, U, True)
+def ambulance(loc, rot=0):   # a working van: drawn-in roof, wrapped lamps, real door gaps, steel wheels (nose faces -Y before turning)
     with since() as g:
-        w = plastic('#efeee9', .22, 'vanwhite', .6, .0001); red = plastic('#c22a20', .25, None, .5); dk = plastic('#1a1c1e', .5); gl = plastic('#0f1417', .06, 'vanglass', .8); L, Wd, Hh = 4.9, 1.9, 2.3
-        P = [(-2.45, .45), (-2.45, .95), (-2.15, 1.18), (-1.55, 1.95), (-1.2, 2.2), (2.35, 2.25), (2.45, 2.15), (2.45, .45)]; o = extrude([(a, b) for a, b in P][::-1], Wd, (-Wd/2, 0, 0), w, r=.07, rot=(pi/2, 0, pi/2), seg=6); box(Wd-.1, 4.7, .3, (0, 0, .28), dk, r=.03)
+        w = plastic('#efeee9', .2, 'vanwhite', .7, .0001); red = plastic('#c22a20', .25, None, .5); teal = plastic('#1f7f78', .25, None, .5); dk = plastic('#1a1c1e', .5); gl = plastic('#10181b', .05, 'vanglass', .9); cut = plastic('#1d2022', .7, 'seam_'); lens = plastic('#eef1ef', .06, 'headl', .9); Wd = 1.9
+        V, F = [], []; ys = [-2.47+.02*k_ for k_ in range(61)]+[-1.25+.12*k_ for k_ in range(1, 30)]+[2.30, 2.36, 2.40, 2.43]; ys = sorted(set(round(y, 3) for y in ys)); M = 0
+        for y in ys:
+            H = vroof(y); rc = min(.19, (H-.42)*.4); ring = [(vside(y, .42+(H-rc-.42)*k_/14), .42+(H-rc-.42)*k_/14) for k_ in range(15)]; x1 = ring[-1][0]; ring += [(x1-rc+rc*cos(a), H-rc+rc*sin(a)) for a in [k_*pi/2/8 for k_ in range(1, 9)]]; top = [(x*(1-k_/6), H+.025*(1-(1-k_/6)**2)) for k_ in range(1, 6) for x in [x1-rc]]; half = ring+top; full = [(x, z) for x, z in half]+[(0, H+.025)]+[(-x, z) for x, z in half[::-1]]; M = len(full); V += [(x, y, z) for x, z in full]
+        for a in range(len(ys)-1):
+            for b in range(M-1): q = a*M+b; F.append((q, q+1, q+M+1, q+M))
+        F += [tuple(range(M)), tuple(range((len(ys)-1)*M+M-1, (len(ys)-1)*M-1, -1))]; o = mesh('van', V, F, w, None, True); box(Wd-.12, 4.7, .3, (0, 0, .26), dk, r=.03)
         for y in (-1.6, 1.45):
-            for x in (-1, 1): lathe([(0, 0), (.2, .0), (.21, .02), (.31, .03), (.335, .07), (.335, .16), (.31, .2), (0, .2)], (x*(Wd/2-.18), y, .335), rubber(), rot=(0, x*pi/2, 0)); lathe([(0, .205), (.12, .19), (.19, .205)], (x*(Wd/2-.18), y, .335), metal(), rot=(0, x*pi/2, 0))
-        y = 2.46
-        for s in (-1, 1):
-            box(.80, .012, 1.55, (s*.42, y, .58), w, r=.03); box(.66, .014, .58, (s*.42, y+.002, 1.45), gl, r=.05); box(.80, .013, .12, (s*.42, y+.001, 1.16), red, r=.001); box(.09, .03, .36, (s*.885, y-.01, .95), plastic('#b01a12', .12, 'taillamp', .6), r=.015); box(.09, .03, .1, (s*.885, y-.01, 1.34), plastic('#e07a12', .15, 'amberlens', .6), r=.015); tube([(s*.06, y+.01, .9), (s*.06, y+.04, .93), (s*.06, y+.04, 1.05), (s*.06, y+.01, 1.08)], .012, dk)
-        box(1.8, .1, .16, (0, y+.02, .40), dk, r=.03); box(1.3, .30, .13, (0, 1.9, 2.24), plastic('#dfe4e6', .2), r=.03); [box(.36, .22, .11, (s*.45, 1.9, 2.26), glow('#5a8bff' if s < 0 else '#ff4a35', 26, 'beacon%d' % s), r=.03) for s in (-1, 1)]; quad(1.1, .17, (0, y+.0075, 2.10), picture(tex.label('amb', 'AMBULANCE', '', '#efeee9', '#c22a20', 1200, 185), .3), (pi/2, 0, pi))
-        cut = plastic('#2a2d2f', .6, 'seam_'); teal = plastic('#1f7f78', .25, None, .5)
-        for s in (-1, 1):   # the sides: cab door, sliding door, windows, stripes, name, lamps, mirror
-            x = s*(Wd/2+.001); R_y = (pi/2, 0, s*pi/2)
-            extrude([(-1.72, 1.24), (-1.35, 1.86), (-.72, 1.90), (-.72, 1.24)], .006, (x-(0 if s > 0 else .006), 0, 0), gl, r=.002, rot=(pi/2, 0, pi/2)); box(.006, .98, .50, (x, .02, 1.34), gl, r=.03); box(.006, 1.2, .34, (x, 1.45, 1.46), plastic('#dfe7e8', .25, 'frost', .5), r=.03)
-            box(.005, 4.55, .10, (x, .05, 1.10), teal, r=.001); box(.005, 4.62, .035, (x, .04, 1.03), red, r=.001); [box(.006, .008, z1-z0, (x, y, z0), cut, r=0) for y, z0, z1 in ((-1.80, .5, 1.3), (-.62, .5, 2.05), (.62, .5, 2.08), (-.60, .5, 2.05))]; [box(.02, .13, .03, (x, y, .97), dk, r=.008) for y in (-.78, .46)]
-            quad(1.55, .24, (x+s*.004, 1.40, 1.95), picture(tex.label('ambs', 'AMBULANCE', '', '#efeee9', '#c22a20', 1240, 192), .3), R_y); box(.012, .16, .10, (x, -2.16, .82), plastic('#f4f4ee', .1, 'headl', .8), r=.02); box(.10, .16, .22, (s*(Wd/2+.12), -1.80, 1.30), dk, r=.03); tube([(s*Wd/2, -1.74, 1.34), (s*(Wd/2+.12), -1.78, 1.36)], .012, dk, fine=0)
-            for y in (-1.6, 1.45): lathe([(.36, -.006), (.40, -.004), (.40, .004), (.36, .006)], (s*(Wd/2+.002), y, .335), dk, rot=(0, pi/2, 0), arc=2*pi)
-        quad(1.62, .94, (0, -1.868, 1.575), gl, (atan2(.77, .60), 0, 0)); [box(.34, .03, .13, (s*.68, -2.44, .74), plastic('#f4f4ee', .1, 'headl', .8), r=.03) for s in (-1, 1)]; box(1.86, .10, .22, (0, -2.44, .42), dk, r=.04); box(.9, .02, .16, (0, -2.452, .74), dk, r=.02); quad(.46, .10, (0, -2.499, .53), plastic('#f3f3ee', .4, 'platew')); box(1.3, .30, .13, (0, -1.0, 2.20), plastic('#dfe4e6', .2), r=.03)
+            for s in (-1, 1):
+                X = s*.952; lathe([(0, -.004), (.405, -.004), (.405, .004), (.385, .006), (0, .006)], (X, y, .335), plastic('#0c0d0e', .8, 'arch'), rot=(0, s*pi/2, 0)); c = (X+s*.022, y, .335); R_ = (0, s*pi/2, 0)
+                lathe([(.215, -.02), (.222, .004), (.26, .012), (.305, .004), (.328, -.016), (.336, -.05), (.336, -.19), (.30, -.21), (0, -.21)], c, rubber(), 96, R_); lathe([(0, -.004), (.035, -.004), (.045, -.012), (.052, -.034), (.10, -.050), (.155, -.046), (.182, -.026), (.205, .002), (.217, .004), (.220, -.012)], c, metal('#c3c8ca', .3, 'steelrim'), 96, R_)
+                for a in [k_*pi/4 for k_ in range(8)]: cyl(.021, .010, (c[0]-s*.055 if s > 0 else c[0]+.055-.010*0, y+.128*cos(a), .335+.128*sin(a)), plastic('#08090a', .9, 'hole'), rot=(0, pi/2, 0), bev=0, seg=20); cyl(.007, .012, (c[0]-s*.030-.006, y+.072*cos(a+.3), .335+.072*sin(a+.3)), chrome(), rot=(0, pi/2, 0), bev=0, seg=6)
+        for s in (-1, 1):   # sides
+            for y0, y1, z0, z1 in ((-1.58, -.70, 1.24, 1.93), (-.48, .46, 1.24, 1.90)): vpatch(s, y0-.022, y1+.022, z0-.022, z1+.022, plastic('#16181a', .6, 'gasket'), .002, .09); vpatch(s, y0, y1, z0, z1, gl, .005, .075)
+            vpatch(s, .78, 2.18, 1.42, 1.86, plastic('#dbe5e7', .3, 'frost', .4), .003, .07); vpatch(s, .60, 2.40, 1.90, 2.03, picture(tex.label('ambs', 'AMBULANCE', '', '#efeee9', '#c22a20', 1240, 90), .3), .004, .001)
+            vpatch(s, -2.10, 2.41, 1.09, 1.18, teal, .003, .002, n=40); vpatch(s, -2.10, 2.41, 1.03, 1.062, red, .003, .002, n=40)
+            for y, z1 in ((-.60, 2.03), (.58, 2.03)): vpatch(s, y-.004, y+.004, .52, z1, cut, .0045, .001)
+            vpatch(s, -1.93, -1.922, .72, 1.22, cut, .0045, .001); vpatch(s, -.60, .58, .515, .523, cut, .0045, .001, n=24); vpatch(s, -1.90, -.60, .72, .728, cut, .0045, .001, n=24); vpatch(s, -.60, 2.40, 2.03, 2.037, cut, .0045, .001, n=40)
+            [(vpatch(s, y-.075, y+.075, .93, .985, plastic('#c9cccb', .4, 'cup'), .004, .02), box(.022, .125, .022, (s*(.95+.018), y, .955), dk, r=.008)) for y in (-.78, .42)]; vpatch(s, -2.33, -2.08, .80, .97, lens, .006, .05); vpatch(s, -2.06, -2.00, .82, .93, plastic('#e07a12', .15, 'amberlens', .6), .006, .02); vpatch(s, 1.86, 1.94, .74, .79, plastic('#e07a12', .15, 'amberlens', .6), .006, .015); vpatch(s, 2.30, 2.40, .95, 1.30, plastic('#b01a12', .12, 'taillamp', .6), .008, .03)
+            box(.10, .15, .24, (s*(Wd/2+.15), -1.66, 1.30), dk, r=.035); quad(.082, .20, (s*(Wd/2+.15), -1.584, 1.42), chrome(), (pi/2, 0, pi)); tube([(s*.93, -1.60, 1.34), (s*1.02, -1.64, 1.33), (s*(Wd/2+.12), -1.655, 1.37)], .014, dk, fine=4)
+        ws = lambda x0, x1, y0, y1, m, off: grid(1, 1, 20, 14, lambda u, v: Vector(((x0+(x1-x0)*(u+.5))*(1-.10*(v+.5)), y0+(y1-y0)*(v+.5)-off*.8-.05*(1-(2*u)**2)*.0, vroof(y0+(y1-y0)*(v+.5))+.025*(1-(2*u)**2)+off*.6)), m, name='screen')
+        ws(-.80, .80, -1.915, -1.44, plastic('#16181a', .6, 'gasket'), .003); ws(-.765, .765, -1.89, -1.465, gl, .008); [tube([(x, -1.93, 1.265), (x+.30, -1.80, 1.47), (x+.42, -1.74, 1.56)], .008, dk, fine=4) for x in (-.55, .05)]
+        [quad(.36, .15, (s*.55, -2.482, .87), lens, (pi/2+.1, 0, s*.16)) for s in (-1, 1)]; box(1.74, .12, .24, (0, -2.44, .42), dk, r=.05); box(.86, .02, .13, (0, -2.478, .70), dk, r=.02); quad(.46, .10, (0, -2.502, .53), plastic('#f3f3ee', .4, 'platew')); [box(1.40, .26, .035, (0, y, 2.255), dk, r=.012) or 0 for y in (-.95,)]; box(.30, .22, .055, (0, -.95, 2.285), plastic('#dfe4e6', .3), r=.015); [box(.50, .22, .085, (s*.42, -.95, 2.285), glass('#7fa4e8' if s < 0 else '#e8796c', .08, 'bar%d' % s), r=.03) for s in (-1, 1)]
+        y = 2.445
+        for s in (-1, 1): box(.74, .012, 1.50, (s*.385, y, .58), w, r=.03); box(.58, .014, .56, (s*.385, y+.002, 1.42), gl, r=.05); box(.74, .013, .10, (s*.385, y+.001, 1.09), red, r=.001); box(.09, .03, .36, (s*.835, y-.01, .95), plastic('#b01a12', .12, 'taillamp', .6), r=.015); box(.09, .03, .1, (s*.835, y-.01, 1.34), plastic('#e07a12', .15, 'amberlens', .6), r=.015); tube([(s*.06, y+.01, .9), (s*.06, y+.04, .93), (s*.06, y+.04, 1.05), (s*.06, y+.01, 1.08)], .012, dk)
+        box(1.75, .1, .16, (0, y+.02, .40), dk, r=.03); box(1.3, .24, .10, (0, 2.10, 2.255), plastic('#dfe4e6', .2), r=.03); [box(.36, .20, .09, (s*.45, 2.10, 2.27), glow('#5a8bff' if s < 0 else '#ff4a35', 26 if rot == pi else 1.2, 'beacon%d%d' % (s, rot == pi)), r=.03) for s in (-1, 1)]; quad(1.1, .13, (0, y+.0085, 2.09), picture(tex.label('amb', 'AMBULANCE', '', '#efeee9', '#c22a20', 1200, 140), .3), (pi/2, 0, pi))
     return group(g.objs, loc, (0, 0, rot))
 ALL = dict(ward=ward, med=med, surg=surg, icu=icu, er=er)
 def go(ALL):

@@ -12,7 +12,7 @@ def build(q=1):
     x0, z0, z1, T = 1.42, .86, 2.62, .28
     box(2*W, T, z0, (0, Y1+T/2, 0), wall, r=0); box(2*W, T, H-z1, (0, Y1+T/2, z1), wall, r=0)
     for s in (-1, 1): box(W-x0, T, z1-z0, (s*(W+x0)/2, Y1+T/2, z0), wall, r=0)
-    box(2*x0+.16, .4, .045, (0, Y1+.1, z0-.03), stone('#cbbfa9', '#a89b84', rough=.4), r=.01); box(2*W, .02, .12, (0, Y1-.01, 0), wood(axis=0, name='skirt0', **wd), r=.004)
+    box(2*x0+.02, .4, .045, (0, Y1+.1, z0-.03), stone('#cbbfa9', '#a89b84', rough=.4), r=.01); box(2*W, .02, .12, (0, Y1-.01, 0), wood(axis=0, name='skirt0', **wd), r=.004)
     fr = wood(axis=2, name='framev', **wd); fh = wood(axis=0, name='frameh', **wd); yw = Y1+.12
     for x in (-x0+.035, -x0/3, x0/3, x0-.035): box(.07, .09, z1-z0, (x, yw, z0), fr, r=.006)
     for z in (z0+.0, z1-.07, 2.08): box(2*x0, .085, .065, (0, yw, z), fh, r=.006)
@@ -43,7 +43,7 @@ def build(q=1):
     lathe([(0, 0), (.036, 0), (.038, .004), (.038, .1), (.035, .1), (.035, .006), (0, .006)], (.36, dy+.2, dz), leather('#5b3018')); [tube([(.36+.012*cos(i*2.1), dy+.2+.012*sin(i*2.1), dz+.01), (.36+.032*cos(i*2.1), dy+.2+.032*sin(i*2.1), dz+.16+.012*(i % 3))], .0037, plastic(['#16324a', '#8a2a22', '#20201f', '#d8a53a', '#2f5c4c'][i], .3, None, .3), fine=0) for i in range(5)]
     put(gltf(khr('DiffuseTransmissionPlant'), 'plant', .34), (.78, dy+.22, dz), .7)
     # chair, pushed back a little, waiting
-    ch = asset('chair', lambda: chair()); put(ch, (.50, .44, 0), -.50+pi*0); overchair((.50, .44, 0), -.50)
+    ch = asset('chair', lambda: chair()); put(ch, (.50, .44, 0), -.50+pi*0)
     # shelves on the left, floor to picture rail
     sx = -W+.17; sw = wood('#643a1d', '#3a1f0f', '#85532b', 'shelfw', 1, .42); sv = wood('#643a1d', '#3a1f0f', '#85532b', 'shelfv', 2, .42); y0, y1 = -.9, 1.55
     for y in (y0, (y0+y1)/2, y1): box(.32, .03, 2.45, (sx, y, 0), sv, r=.004)
@@ -62,9 +62,6 @@ def build(q=1):
     clock((W-.02, .45, 2.2), -pi/2); fan((0, .72, H), .30, .62)
     # rug under the chair
     rug = rugmat(); r_ = grid(2.1, 1.5, 160, 120, lambda x, y: .012+.004*fbm(x*3, y*3, 1)+.006*max(0, fbm(x*1.2, y*1.2, 4)), rug, (0, .15, 0)); solid(r_, .01, -1)
-    for a_, b_ in ((.96, .1), (.86, .03)): 
-        for sx in (-1, 1): box(b_*.5, 1.5*a_, .002, (sx*1.05*a_, .15, .0135), fabric('#d9bf8b', 'rugline', 90, 1), r=0)
-        for sy in (-1, 1): box(2.1*a_-b_*.5, b_*.5, .002, (0, .15+sy*.75*a_, .0135), fabric('#d9bf8b', 'rugline', 90, 1), r=0)
     # outside: lawn, trees in evening haze, the old college dome far away
     grid(500, 500, 1, 1, lambda x, y: -7, mat('ground', col='#55562d', rough=1), (0, 260, 0))
     lm = leafmat('#3c5c20', '#7c9a34', 'nleaf'); tA = tree('tA', 'Oak Large', 11, 11, lm, (.15, .05), 14, .7, dens=2); tB = tree('tB', 'Ash Large', 4, 12, lm, (.14, .045), 14, .7, 'oak', 2); from o import palm; tC = tree('tC', 'Oak Medium', 31, 10, lm, (.16, .06), 14, .7, 'oak', 5); tD = tree('tD', 'Ash Medium', 17, 13, lm, (.13, .05), 14, .7, 'oak', 5)
@@ -77,7 +74,7 @@ def build(q=1):
     camera((.12, -2.25, 1.38), (.02, 1.4, 1.30), 66, fstop=6.3, focus=(0, 1.1, .9))
 def rugmat():   # a hand-knotted dhurrie: worn field, small repeating motif, faded unevenly
     def f(n, b):
-        o = n.obj(); s = n('ShaderNodeSeparateXYZ', {0: o}); w1 = n.math('MULTIPLY', n.math('SUBTRACT', n.noise(3.2, 3, .55, o), .5), .035); w2 = n.math('MULTIPLY', n.math('SUBTRACT', n.noise(3.2, 3, .55, n.map(o, loc=(5, 9, 0))), .5), .035); X = n.math('MULTIPLY', n.math('ADD', s.outputs[0], w1), 1/.21); Y = n.math('MULTIPLY', n.math('ADD', s.outputs[1], w2), 1/.21); fx = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', X), .5)); fy = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', Y), .5)); d = n.math('ADD', fx, fy); c = n.ramp(d, (0, '#d6b981'), (.09, '#7c2f25'), (.14, '#23333d'), (.24, '#8a392b'), (.40, '#c9a468'), (.43, '#7d3025'), (.7, '#6f2a21'), mode='CONSTANT')
+        o = n.obj(); s = n('ShaderNodeSeparateXYZ', {0: o}); w1 = n.math('MULTIPLY', n.math('SUBTRACT', n.noise(3.2, 3, .55, o), .5), .035); w2 = n.math('MULTIPLY', n.math('SUBTRACT', n.noise(3.2, 3, .55, n.map(o, loc=(5, 9, 0))), .5), .035); X = n.math('MULTIPLY', n.math('ADD', s.outputs[0], w1), 1/.21); Y = n.math('MULTIPLY', n.math('ADD', s.outputs[1], w2), 1/.21); fx = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', X), .5)); fy = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', Y), .5)); d = n.math('ADD', fx, fy); c = n.ramp(d, (0, '#d6b981'), (.09, '#7c2f25'), (.14, '#23333d'), (.24, '#8a392b'), (.40, '#c9a468'), (.43, '#7d3025'), (.7, '#6f2a21'), mode='CONSTANT'); ax = n.math('SUBTRACT', 1.05, n.math('ABSOLUTE', n.math('ADD', s.outputs[0], n.math('MULTIPLY', w1, .25)))); ay = n.math('SUBTRACT', .75, n.math('ABSOLUTE', n.math('ADD', s.outputs[1], n.math('MULTIPLY', w2, .25)))); e = n.math('MINIMUM', ax, ay); c = n.mix(n.ramp(e, (0, 1), (.105, 1), (.108, 0)), c, n.ramp(e, (0, '#5d231b'), (.012, '#c9ac74'), (.052, '#5d231b'), (.066, '#23333d'), (.090, '#c9ac74'), (.102, '#5d231b'), mode='CONSTANT'))
         wear = n.ramp(n.noise(1.5, 7, .7, o), (.38, .1), (.72, .85)); c = n.mix(n.math('MULTIPLY', wear, .75), c, '#9c8468'); c = n.mix(n.ramp(n.noise(9, 4, .7, n.map(o, (1, 7, 1))), (.4, 0), (.7, .3)), c, '#4b2a20'); kn = n('ShaderNodeTexVoronoi', {'Vector': n.map(o, (1, .7, 1)), 'Scale': 330}).outputs['Distance']; n.set(b, 'Base Color', n.mix(n.math('MULTIPLY', kn, .6), c, '#241410', 'MULTIPLY')); n.set(b, 'Sheen Weight', .4); n.set(b, 'Normal', n.bump(n.math('SUBTRACT', n.noise(70, 3, .6, o), kn), .004, 1))
     return mat('rugmat', f, rough=.95)
 def plaster():

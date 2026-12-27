@@ -1,0 +1,28 @@
+// Tools with a real baked model: file, width, height, depth, middle (metres). Written by render/mkreal.py.
+export const REAL = {
+  'CliniX': ['clinix', 0.391, 0.032, 0.395, -0.017, -0.081],
+  'PrepNucleus': ['prep', 0.291, 0.184, 0.243, -0.022, 0.041],
+  'RadioAnatome': ['atlas', 0.360, 0.226, 0.270, 0.000, 0.010],
+  'Tokós': ['tokos', 0.558, 1.034, 0.481, 0.000, 0.015],
+  'Ophthalmós': ['ophthalmos', 0.304, 0.243, 0.280, -0.063, -0.038],
+  'Otós': ['otos', 0.374, 0.055, 0.099, 0.088, -0.036],
+  'Anaesthetica': ['narke', 0.622, 0.080, 0.538, 0.000, -0.000],
+  'Ostéon': ['osteon', 0.282, 0.211, 0.282, 0.072, 0.010],
+  'ICU and Ward': ['icu', 0.764, 1.329, 0.466, -0.099, -0.000],
+  'Code Blue': ['codeblue', 0.408, 0.249, 0.272, 0.004, -0.018],
+  'Neonatal': ['neo', 0.995, 1.400, 0.615, 0.012, -0.009],
+  'Dose calculator': ['dosecalc', 0.277, 0.071, 0.163, 0.004, -0.002],
+  'Calculators': ['calculators', 0.244, 0.017, 0.215, -0.027, -0.014],
+  'Bedside tools': ['acctools', 0.216, 0.162, 0.225, 0.019, -0.009],
+  'Dictate': ['dictate', 0.250, 0.243, 0.195, -0.065, 0.026],
+  'KardiQ X': ['kxlearn', 0.212, 0.265, 0.206, 0.001, 0.003],
+  'KardiQ X AI': ['kardiox', 0.459, 0.059, 0.269, 0.046, 0.004],
+  'ThoreX AI': ['thorex', 0.250, 0.297, 0.101, 0.000, -0.030],
+  'SURGx': ['surgx', 0.374, 0.031, 0.248, 0.000, -0.000],
+  'Drugs': ['drugmenu', 0.217, 0.153, 0.224, -0.005, 0.006],
+  'Antibiogram': ['antibiogram', 0.330, 0.133, 0.306, 0.025, -0.025],
+  'OPD Queue': ['queue', 0.178, 0.225, 0.178, 0.000, -0.010],
+  'FollowCare': ['followcare', 0.208, 0.160, 0.223, -0.015, 0.010],
+  'ONCQIS': ['oncohome', 0.119, 0.220, 0.028, -0.001, -0.004],
+  'Cancer Staging': ['staging', 0.262, 0.118, 0.101, 0.000, -0.020]
+};

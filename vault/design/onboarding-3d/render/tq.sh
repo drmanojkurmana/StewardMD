@@ -1,0 +1,3 @@
+#!/bin/bash
+# bakes every tool in queue.txt, one after another; skips finished ones
+cd /home/user/r; while read n; do [ -f /home/user/live/models/t-$n''2.bin ] && [ -f /home/user/live/models/t-${n}_sh.webp ] && continue; while [ -f /tmp/hold ]; do sleep 2; done; t=$SECONDS; timeout 600 python3 bake.py tb $n t-$n 1024 28 > /tmp/tq_$n.log 2>&1; timeout 100 python3 compose.py t-$n 1.55 >> /tmp/tq_$n.log 2>&1; python3 slim.py t-$n >> /tmp/tq_$n.log 2>&1; timeout 200 python3 tshadow.py $n >> /tmp/tq_$n.log 2>&1; echo "$n $((SECONDS-t))s $(ls -la /home/user/live/models/t-$n''2.bin 2>/dev/null | awk '{print $5}')"; done < queue.txt; echo ALLDONE

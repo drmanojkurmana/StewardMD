@@ -18,8 +18,9 @@ for f in index.html onboard-3d.html privacy.html terms.html disclaimer.html supp
   [ -f "$f" ] && cp "$f" "$WWW/"
 done
 
-# The pictures onboard-3d.html shows (made by vault/design/onboarding-3d/pack.mjs); without them the page steps aside.
-mkdir -p "$WWW/onboard-3d" && cp onboard-3d/*.webp "$WWW/onboard-3d/"
+# The buildings, rooms and tools of onboard-3d.html (made by vault/design/onboarding-3d/ship-app.mjs). All of them ship with the app,
+# so the tour also works with no internet on first open.
+mkdir -p "$WWW/onboard-3d" && cp -R onboard-3d/. "$WWW/onboard-3d/"
 
 # ── 2. All root app JS (buildless app), minus the Capacitor config itself ─────
 for f in *.js; do

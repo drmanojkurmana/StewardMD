@@ -5,17 +5,16 @@
    onboard-v2.js. It hands back { role, specialty, first, tools } (tools are home.js acts) and leaves.
    Before sign-in the "Sign in" pill of onboard-v2.js stays on top of it, as on every other screen.
 
-   Since 2026-12-27 it shows pictures computed offline (onboard-3d/*.webp, bundled with the app), not models built on the phone.
-   Falls back to the steps it replaces, so nobody is ever stuck: switched off, not ready within READY_MS, a missing picture,
-   or an error before it is ready.
+   Since 2026-12-27 it is a live 3D place with real light: true shapes, coloured by light worked out beforehand (onboard-3d/, bundled
+   with the app; each place loads only when its role is picked). Falls back to the steps it replaces, so nobody is ever stuck:
+   switched off, no 3D graphics, not ready within READY_MS, or an error before it is ready.
    Flag smd_ob3d, default ON: localStorage "0" or ?ob3d=0 turns it off, "1" or ?ob3d=1 forces it on. */
 (function (G) {
   "use strict";
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
-  var READY_MS = 15000, SRC = "/onboard-3d.html?v=ob3d3-real1", ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
+  var READY_MS = 15000, SRC = "/onboard-3d.html?v=ob3d5-live1", ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
 
-  // on: the flag ("1", "0" or null). The page is pictures now, not live 3D: it draws them with WebGL where there is one and
-  // with a plain canvas where there is not, and stands still for people who asked for less motion. So only the switch decides.
+  // on: the flag ("1", "0" or null). A phone that cannot draw 3D says so by itself (the page throws before it is ready) and gets the older steps.
   function allowed(on) { return on !== "0"; }
   // Nothing from the frame is trusted as it comes: a known role, a short text, plain act ids.
   function clean(d) {
@@ -86,7 +85,7 @@
       "<div style='position:relative;overflow:hidden;border-radius:28px;padding:6px 10px'><div class='sweep' style='position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.20),transparent);pointer-events:none;z-index:1'></div>" + svg + "</div>" +
       "<div class='pct' style='margin-top:26px;font-size:40px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.4px;text-shadow:0 2px 14px rgba(2,26,24,.35)'></div>" +
       "<div style='margin-top:12px;font-size:15.5px;font-weight:600;letter-spacing:.2px'>Preparing your tour</div>" +
-      "<div data-slow style='margin-top:6px;font-size:13px;opacity:.8;max-width:260px;line-height:1.45'>Loading the pictures.</div>" +
+      "<div data-slow style='margin-top:6px;font-size:13px;opacity:.8;max-width:260px;line-height:1.45'>Getting the places ready.</div>" +
       "<button type='button' data-skip style='display:none;margin-top:18px;padding:11px 20px;border-radius:99px;border:1px solid rgba(255,250,240,.55);background:rgba(255,250,240,.10);color:#fffaf0;font-size:14.5px;font-weight:600'>Continue without it</button></div>";
     loader.querySelector("[data-skip]").addEventListener("click", function () { end(null); });
     box.appendChild(loader); progress(0.05);

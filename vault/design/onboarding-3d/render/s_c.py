@@ -4,7 +4,7 @@ def archP(w, h, cx=0, z=0, n=20, point=.0): r = w/2; return [(cx-r, z), (cx+r, z
 def arcade(x0, x1, n, z, h, y, wall, trim, t=.5, aw=.62, ah=.78, inner=2.6, rail=True):   # a run of arches with white mouldings, a gallery behind
     w = (x1-x0)/n; H = [archP(w*aw, h*ah, w*(i+.5)-(x1-x0)/2, .35 if rail else .02) for i in range(n)]; L = x1-x0; P = [(-L/2, 0), (L/2, 0), (L/2, h), (-L/2, h)]; c = (x0+x1)/2; extrude(P, t, (c, y+t, z), wall, r=.004, rot=(pi/2, 0, 0), holes=[q[::-1] for q in H], seg=1)
     for i in range(n):
-        q = archP(w*aw+.10, h*ah+.05, c+w*(i+.5)-L/2, .35 if rail else .02); tube([(a, y-.02, z+b) for a, b in q[1:]+q[:1]], .055, trim, fine=0, seg=8); X = c+w*(i+.5)-L/2; extrude([(-.07, 0), (.07, 0), (.11, .3), (-.11, .3)], .12, (X, y+.02, z+h*ah+.27), trim, r=.01, rot=(pi/2, 0, 0)); box(.16, .1, .12, (X-w*aw/2-.03, y-.0, z+h*ah-w*aw/2+.0), trim, r=.01); box(.16, .1, .12, (X+w*aw/2+.03, y-.0, z+h*ah-w*aw/2+.0), trim, r=.01)
+        q = archP(w*aw+.10, h*ah+.05, c+w*(i+.5)-L/2, .35 if rail else .02); tube([(a, y-.02, z+b) for a, b in q[1:]+q[:1]], .055, trim, fine=0, seg=8); X = c+w*(i+.5)-L/2; extrude([(-.07, 0), (.07, 0), (.11, .3), (-.11, .3)], .12, (X, y+.02, z+h*ah+(.27 if rail else -.06)), trim, r=.01, rot=(pi/2, 0, 0)); box(.16, .1, .12, (X-w*aw/2-.03, y-.0, z+h*ah-w*aw/2+(.25 if rail else -.06)), trim, r=.01); box(.16, .1, .12, (X+w*aw/2+.03, y-.0, z+h*ah-w*aw/2+(.25 if rail else -.06)), trim, r=.01)
         if rail: [lathe([(.03, 0), (.045, .02), (.028, .06), (.05, .16), (.028, .26), (.045, .29)], (X-w*aw/2+.12+j*.17, y+.22, z+.36), trim, seg=12) for j in range(int((w*aw-.1)/.17))]; box(w*aw, .16, .07, (X, y+.22, z+.65), trim, r=.01)
     box(L+.1, .16, .16, (c, y+.0, z+h-.12), trim, r=.02); box(L, .1, .1, (c, y+.0, z+h-.5), trim, r=.015)
     box(L, .2, h, (c, y+inner, z), weather('#e6d7bb', 'inwall'), r=0); box(L, inner, .12, (c, y+inner/2, z+h-.05), trim, r=0); box(L, inner, .1, (c, y+inner/2, z-.05), stone('#bfae95'), r=0)
@@ -16,21 +16,22 @@ def panelled(w, h, m, k_):   # one door leaf with raised panels and a brass pull
 def cdoor(w, h, open_=False):   # tall teak-green double doors in a cream frame, a barred light above; the middle one stands open on a lit hall
     def fn():
         m = plastic('#35584a', .42, 'collegedoor', .25); f = plastic('#efe4cd', .5, 'cframe'); fl = h*.20; H = h-fl; [box(.10, .13, h+.05, (s*(w/2+.05), 0, 0), f, r=.008) for s in (-1, 1)]; box(w+.36, .17, .11, (0, 0, h+.02), f, r=.012); box(w, .11, .07, (0, 0, H-.03), f, r=.006)
-        quad(w, fl-.05, (0, .03, H+.02+fl/2), glow('#ffd9a0', .9, 'fanlight')); [box(.022, .03, fl-.02, (x, 0, H+.02), f, r=.003) for x in [w*(q/6-.5) for q in range(1, 6)]]
+        quad(w, fl-.05, (0, .03, H+.02+fl/2), plastic('#2a2823', .05, 'fanglass', .9)); [box(.022, .03, fl-.02, (x, 0, H+.02), f, r=.003) for x in [w*(q/6-.5) for q in range(1, 6)]]
         if open_:
-            quad(w, H, (0, .06, H/2), glow_pic(lobby(), .5)); [group_(lambda s=s: panelled(w/2, H-.03, m, 0), (s*w/2, -.02, 0), s) for s in (-1, 1)]
+            quad(w, H, (0, .06, H/2), glow_pic('/home/user/r/pic_hall.png', .55)); [group_(lambda s=s: panelled(w/2, H-.03, m, 0), (s*w/2, -.02, 0), s) for s in (-1, 1)]
         else:
             with since() as g: panelled(w/2-.004, H-.03, m, 1)
             group(g.objs, (-w/2, 0, 0)); 
             with since() as g: panelled(w/2-.004, H-.03, m, 0)
             group(g.objs, (.004, 0, 0))
-    return asset(f'cdoor{w:.2f}{h:.2f}{open_}', fn)
+    return asset(f'cdoor{w:.2f}{h:.2f}{open_}'+str(ANG[0]), fn)
+ANG = [1.25]
 def group_(fn, loc, s):   # a leaf swung in to the side, hinge at loc
     with since() as g: fn()
-    return group(g.objs, loc, (0, 0, (-1.25 if s < 0 else pi+1.25)))
+    return group(g.objs, loc, (0, 0, (-ANG[0] if s < 0 else pi+ANG[0])))
 def cwindow(w, h):   # a tall window: small panes, warm room behind, louvred shutters folded back
     def fn():
-        f = plastic('#efe4cd', .5, 'cframe'); m = plastic('#35584a', .42, 'collegedoor', .25); quad(w, h, (0, .03, h/2), glow('#b98d58', .22, 'winwarm')); quad(w, h, (0, .012, h/2), glass('#e8f0ee', .02, 'pane', thin=True)); [box(.07, .10, h+.08, (s*(w/2+.03), 0, -.04), f, r=.006) for s in (-1, 1)]; [box(w+.26, .14, .08, (0, -.01, z), f, r=.008) for z in (-.08, h)]; [box(.024, .035, h, (x, 0, 0), f, r=.003) for x in (-w/6, w/6)]; [box(w, .035, .024, (0, 0, h*q/4), f, r=.003) for q in (1, 2, 3)]
+        f = plastic('#efe4cd', .5, 'cframe'); m = plastic('#35584a', .42, 'collegedoor', .25); quad(w, h, (0, .03, h/2), plastic('#332d25', .06, 'winglass', .9)); quad(w, h, (0, .012, h/2), glass('#e8f0ee', .02, 'pane', thin=True)); [box(.07, .10, h+.08, (s*(w/2+.03), 0, -.04), f, r=.006) for s in (-1, 1)]; [box(w+.26, .14, .08, (0, -.01, z), f, r=.008) for z in (-.08, h)]; [box(.024, .035, h, (x, 0, 0), f, r=.003) for x in (-w/6, w/6)]; [box(w, .035, .024, (0, 0, h*q/4), f, r=.003) for q in (1, 2, 3)]
         for s in (-1, 1): c = s*(w*.75+.08); [box(.05, .035, h, (c+q*(w/4-.025), -.03, 0), m, r=.004) for q in (-1, 1)]; [box(w/2-.08, .032, .06, (c, -.03, z), m, r=.004) for z in (0, h/2-.03, h-.06)]; [box(w/2-.09, .03, .006, (c, -.03, .08+q*.04), m, r=.001, rot=(.7, 0, 0), base=False) for q in range(int((h-.14)/.04)) if abs(.08+q*.04-h/2) > .05]
     return asset(f'cwin{w:.2f}{h:.2f}', fn)
 def dome(loc, r, m, trim, h=1.15, ribs=16):
@@ -65,10 +66,10 @@ def college():   # the medical college at nine in the morning, its dome in the l
     for y, h, sd, c in ((420, 70, 3, '#75897b'),): grid(1400, 1, 200, 1, lambda x, z: Vector((x, 0, (z+.5)*(h*(.5+.6*fbm(x*.005+sd, sd, 0, 5))))), mat('hillc', col=c, rough=1), (0, y, 0))
     k.sky(20, 118, .16, 1.0, 1.7, 1); sun(27, 128, 6.6, '#ffdcaa', .6); camera((0, -34, 1.75), (0, 0, 7.2), 46, fstop=11, focus=(0, -10, 1))
 college.near, college.far, college.exp = 6, 120, .05
-def clock_big(loc, r):
+def clock_big(loc, r, hands=True):
     with since() as g:
         lathe([(0, 0), (r, 0), (r*1.12, .02), (r*1.1, .09), (r, .1), (r*.98, .05), (0, .045)], m=weather('#eee3cc', 'cream')); cyl(r*.97, .002, (0, 0, .046), mat('dial', col='#efe6d2', rough=.5), bev=0); ik = blackmetal()
-        [box(r*.05, r*.17, .008, (r*.8*sin(a), r*.8*cos(a), .048), ik, r=.001, rot=(0, 0, -a)) for a in [i*pi/6 for i in range(12)]]; [group([extrude([(-r*.035, -r*.1), (r*.035, -r*.1), (0, L)], .008, (0, 0, 0), ik, r=.001)], (0, 0, .058), (0, 0, -a)) for a, L in ((-pi/2, r*.5), (0, r*.75))]
+        [box(r*.05, r*.17, .008, (r*.8*sin(a), r*.8*cos(a), .048), ik, r=.001, rot=(0, 0, -a)) for a in [i*pi/6 for i in range(12)]]; [group([extrude([(-r*.035, -r*.1), (r*.035, -r*.1), (0, L)], .008, (0, 0, 0), ik, r=.001)], (0, 0, .058), (0, 0, -a)) for a, L in (((-pi/2, r*.5), (0, r*.75)) if hands else ())]
     return group(g.objs, loc, (pi/2, 0, 0))
 def lampost(loc):
     def fn(): b = blackmetal(); lathe([(0, 0), (.12, 0), (.12, .05), (.07, .1), (.05, .5), (.035, .55), (.03, 2.3), (.05, 2.35), (.03, 2.4), (.03, 2.5), (.08, 2.55), (0, 2.56)], m=b, seg=24); lathe([(.07, 2.56), (.12, 2.72), (.10, 2.86), (.0, 2.95)], m=mat('opal', col='#f6efdf', rough=.3, Subsurface_Weight=.5), seg=32); lathe([(.105, 2.86), (.12, 2.87), (.03, 2.97), (0, 3.04)], m=b, seg=24)
@@ -94,7 +95,7 @@ def hospital():   # the big specialist hospital at four in the afternoon: stone,
     box(60, 20, 5.0, (0, 16.5, 0), ston, r=.02); box(46, .3, 4.0, (0, 6.42, .3), g_, r=.01); [box(.22, .5, 4.7, (-22+i*2.2, 6.2, 0), al, r=.02) for i in range(21)]; box(62, 22, .5, (0, 16, 4.9), con, r=.06)
     P = [(-9, 0), (9, 0), (9, 7), (-9, 7)]; extrude(rrect(20, 8.4, 2.6, 16), .5, (0, 2.6, 4.2), con, r=.1); extrude(rrect(19.4, 7.8, 2.4, 16), .04, (0, 2.6, 4.15), wd, r=.005); [cyl(.28, 4.2, (x, y, 0), con, seg=48) for x in (-7.2, 7.2) for y in (.2, 4.4)]; [quad(.16, .16, (x, y, 4.143), glow('#ffd9a0', 22, 'dl'), (pi, 0, 0)) for x in range(-8, 9, 2) for y in (0, 2.6, 5.2)]; [point((x, 2.6, 4.0), 60, '#ffd3a0', .1) for x in (-6, -2, 2, 6)]
     text('MULTISPECIALITY HOSPITAL', .78, (0, -1.68, 4.96), al, depth=.05); 
-    ambulance((5.4, 1.6, .0), pi/2+.12); quad(6.2, 3.4, (0, 6.24, 1.8), glow_pic(lobby(), 1.15)); [box(.07, .12, 3.4, (x, 6.16, .1), al, r=.01) for x in (-3.1, -1.55, 0, 1.55, 3.1)]; box(6.27, .14, .09, (0, 6.15, 3.46), al, r=.01); box(6.27, .14, .07, (0, 6.15, 2.45), al, r=.01); quad(6.1, 3.3, (0, 6.10, 1.75), glass('#eef4f2', .0, 'doorgl', thin=True)); [box(.03, .05, .9, (x, 6.05, .75), al, r=.01) for x in (-.12, .12)]
+    ambulance((5.4, 1.6, .0), pi/2+.12); quad(6.2, 3.4, (0, 6.24, 1.8), glow_pic('/home/user/r/pic_lobby.png', .8)); [box(.07, .12, 3.4, (x, 6.16, .1), al, r=.01) for x in (-3.1, -1.55, 0, 1.55, 3.1)]; box(6.27, .14, .09, (0, 6.15, 3.46), al, r=.01); box(6.27, .14, .07, (0, 6.15, 2.45), al, r=.01); quad(6.1, 3.3, (0, 6.10, 1.75), glass('#eef4f2', .0, 'doorgl', thin=True)); [box(.03, .05, .9, (x, 6.05, .75), al, r=.01) for x in (-.12, .12)]
     # basin, paving, planting
     water(16, 9.2, (0, -11.2, -.1), wave=.003, scale=2.6); gr = stone('#3d3f3f', '#2a2c2d', 'basalt', .4); [box(.35, 9.8, .3, (s*8.15, -11.2, -.22), gr, r=.02) for s in (-1, 1)]; [box(16.6, .35, .3, (0, y, -.22), gr, r=.02) for y in (-6.4, -16)]; pv = tiles('#cfc7b8', (1.2, .6), '#a49b8a', 'pav2', .55, .2, 'XY', .5, .002); box(90, 60, .06, (0, -8, -.28), pv, r=0) if 0 else None
     [box(40, 44, .06, (s*28.35, -10, -.05), pv, r=0) for s in (-1, 1)]; box(16.7, 12.4, .06, (0, -.05, -.05), pv, r=0); box(16.7, 20, .06, (0, -26.2, -.05), pv, r=0); grid(900, 900, 1, 1, lambda x, y: -.3, lawnmat(), (0, 440, 0))
@@ -102,7 +103,7 @@ def hospital():   # the big specialist hospital at four in the afternoon: stone,
     for s in (-1, 1): hedge(s*11.6-1.5, s*11.6+1.5, -15.5, -6.8, .55, 5+s); box(3.5, 9.3, .42, (s*11.6, -11.15, -.02), gr, r=.02)
     lm = leafmat('#3e6122', '#8aa840', 'hospleaf'); T1 = tree('hA', 'Ash Medium', 5, 7.5, lm, (.09, .034), 18, .5, 'oak', 5); T2 = tree('hB', 'Oak Medium', 8, 8, lm, (.10, .04), 16, .5, 'oak', 5)
     for x, y, s, r, t in ((-11.6, -9.5, .95, 0, T1), (11.8, -9.8, 1, 2, T2), (-16, -2.5, 1, 1, T2), (17, -2, 1.05, 3, T1), (-24, 0, 1.1, 2, T1), (25, 1, 1.1, 4, T2)): put(t, (x, y, .1), r, s)
-    [put(palm(i % 3+1, 9), (x, y, 0), i) for i, (x, y) in enumerate(((-9.3, -4.4), (9.6, -4.2), (-20, -6), (21, -7)))]; [(lathe([(.5, .012), (.5, .05), (.62, .05), (.62, .012)], (x, y, 0), gr, seg=48), cyl(.5, .03, (x, y, .012), earth('#5b4530', '#3d2d1f', 'bed'), bev=0), turf((x-.42, y-.42, x+.42, y+.42), 60, .11, i, keep=lambda a, b, x=x, y=y: .2 < math.hypot(a-x, b-y) < .45)) for i, (x, y) in enumerate(((-9.3, -4.4), (9.6, -4.2)))]; [lampost((x, -5.4, 0)) for x in (-6, 6)]
+    [put(palm(i % 3+1, 9), (x, y, 0), i) for i, (x, y) in enumerate(((-9.3, -4.4), (9.6, -4.2), (-20, -6), (21, -7)))]; [(lathe([(.5, .012), (.5, .05), (.62, .05), (.62, .012)], (x, y, 0), gr, seg=48), cyl(.5, .03, (x, y, .012), earth('#5b4530', '#3d2d1f', 'bed'), bev=0), turf((x-.42, y-.42, x+.42, y+.42), 60, .11, i, keep=lambda a, b, x=x, y=y: .2 < math.hypot(a-x, b-y) < .45)) for i, (x, y) in enumerate(((-9.3, -4.4), (9.6, -4.2)))]; [lampost((x, -5.4, 0)) for x in (-4.3, 4.3)]
     for y, a_ in ((5, .02), (40, .1), (120, .3)): haze(y, '#f5e2c4', a_, 50, 0, 900)
     k.sky(17, -115, .17, 1, 2.0, 1); sun(24, -128, 6.8, '#ffd29a', .6); camera((-1.2, -40, 1.75), (0, 0, 9.4), 50, fstop=11, focus=(0, -12, 1))
 hospital.near, hospital.far, hospital.exp = 5, 100, .05
