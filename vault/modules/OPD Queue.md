@@ -75,7 +75,7 @@ not known yet, false = not set up) and `paintStorageCard()` swaps only `#qStorag
 repaint of Settings wipes numbers the doctor has typed. The card now says "Not backed up", or the last
 backup time from `lastBackupAt()`.
 
-## The 2026-11 queue screen (flag `smd_opd_q2`, default OFF until the owner approves it on a phone)
+## The 2026-11 queue screen (flag `smd_opd_q2`, ON for everyone since 2026-12-27, owner)
 Plan and evidence: `design-plans/opd-queue-10-of-10.md`. Switch: OPD Queue > Settings > Queue screen, or
 `?q2=1`, or `localStorage.smd_opd_q2`. Off renders the earlier screen exactly.
 - Built around one decision: who is next, and am I running behind. A status sentence replaces the four stat
@@ -149,7 +149,7 @@ console's wizard already uses, `POST /api/queue/onboard/clinic` (native org plus
 in it). It used to `window.open("https://stewardmd.in/opd")`. The staff helper text now tells staff to sign
 in through "I'm front-desk staff" in the app. Still a browser link: `addhosp` (Connect EMR wizard).
 
-## Prescription Stage 2 (flag `smd_opd_rx2`, default OFF)
+## Prescription Stage 2 (flag `smd_opd_rx2`, ON for everyone since 2026-12-27, owner)
 With the flag on, `rxSheetHtml` in opd-emr.js prints the clinic letterhead from `SMD_RX.getClinic`
 (name, address, phone), the doctor name and qualification, the verified registration number
 (`SMD_RX._regNoSync`, from `verifiedInfo`; unverified prints the blank "Reg. No. ______" line, as in
@@ -174,7 +174,7 @@ At a WardSynQ hospital the desk Billing button and per-patient Bill action open 
 On opd.html only, the floating Report Bug pill is off (`WSQ_BUG_REPORTER_NO_FAB`); "Report a problem" in the sidebar (classic and dashboard layouts) opens the same reporter. Other pages keep the pill.
 
 ## Flags
-`smd_opd_q2` (the 2026-11 screen, default off), `smd_opd_rx2` (Stage 2 prescription, default off), `smd_opd_patient_key` (default on), `smd_opd_queue`, `smd_opd_emr` (EMR overlay), `smd_opd_emr_write` (+ server `QUEUE_EMR_WRITE=1`),
+`smd_opd_q2` (the 2026-11 screen, default on), `smd_opd_rx2` (Stage 2 prescription, default on), `smd_opd_patient_key` (default on), `smd_opd_queue`, `smd_opd_emr` (EMR overlay), `smd_opd_emr_write` (+ server `QUEUE_EMR_WRITE=1`),
 `smd_opd_maik` (localStorage-only kill switch, not in queue-flags DEFS), `smd_opd_wp` ("0" restores
 token-first routing), `smd_opd_storage_mode` (device | shared).
 

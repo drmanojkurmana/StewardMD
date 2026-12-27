@@ -188,6 +188,7 @@
   // True when there is somewhere to go back to (drives the universal edge back-handle's visibility).
   function canGoBack() {
     if (homeIsForeground()) return false;
+    try { if (window.SMD_ACC && window.SMD_ACC.isOpen()) return true; } catch (e) {} // Bedside tools open above any module
     // AnatoMotion sits above RadioAnatome (z 890 over 880), so it is asked first.
     try { if (window.ANATOMOTION && window.ANATOMOTION.isOpen && window.ANATOMOTION.isOpen()) return true; } catch (e) {}
     try { if (window.ATLAS && window.ATLAS.isOpen && window.ATLAS.isOpen()) return true; } catch (e) {}
@@ -197,6 +198,7 @@
     try { if (window.NARKE && window.NARKE.isOpen && window.NARKE.isOpen()) return true; } catch (e) {}
     try { if (window.NEURON && window.NEURON.isOpen && window.NEURON.isOpen()) return true; } catch (e) {}
     try { if (window.PSYCHE && window.PSYCHE.isOpen && window.PSYCHE.isOpen()) return true; } catch (e) {}
+    try { if (window.OSTEON && window.OSTEON.isOpen && window.OSTEON.isOpen()) return true; } catch (e) {}
     try { if (window.OTOS && window.OTOS.isOpen && window.OTOS.isOpen()) return true; } catch (e) {}
     try { if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen()) return true; } catch (e) {}
     try { if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) return true; } catch (e) {}
@@ -218,6 +220,7 @@
     // 0) FundX / Atlas AI full-screen overlay owns back while open, unless the MaiK sheet sits above it
     // (Ophthalmós "Ask MaiK" opens MaiK over the overlay): then step 1 below closes MaiK first.
     var maikOver = false; try { maikOver = document.body.classList.contains("maik-open"); } catch (e) {}
+    try { if (!maikOver && window.SMD_ACC && window.SMD_ACC.isOpen()) { _last = now; return window.SMD_ACC.back() !== false; } } catch (e) {}
     // AnatoMotion (anatomotion.mjs) can open over RadioAnatome, so it steps back first: info, list, 3D view, module home.
     try { if (window.ANATOMOTION && window.ANATOMOTION.isOpen && window.ANATOMOTION.isOpen()) { _last = now; return window.ANATOMOTION.back() !== false; } } catch (e) {}
     if (!maikOver) try { if (window.ATLAS && window.ATLAS.isOpen && window.ATLAS.isOpen()) { _last = now; return window.ATLAS.back() !== false; }
@@ -228,6 +231,7 @@
     if (window.PREP && window.PREP.isOpen && window.PREP.isOpen() && !(window.CLINIX && window.CLINIX.isOnTop && window.CLINIX.isOnTop())) { _last = now; return window.PREP.back() !== false; }
     if (window.NEURON && window.NEURON.isOpen && window.NEURON.isOpen()) { _last = now; return window.NEURON.back() !== false; }
     if (window.PSYCHE && window.PSYCHE.isOpen && window.PSYCHE.isOpen()) { _last = now; return window.PSYCHE.back() !== false; }
+    if (window.OSTEON && window.OSTEON.isOpen && window.OSTEON.isOpen()) { _last = now; return window.OSTEON.back() !== false; }
     if (window.OTOS && window.OTOS.isOpen && window.OTOS.isOpen()) { _last = now; return window.OTOS.back() !== false; }
     if (window.NARKE && window.NARKE.isOpen && window.NARKE.isOpen() && !(window.CLINIX && window.CLINIX.isOpen && window.CLINIX.isOpen())) { _last = now; return window.NARKE.back() !== false; }
     try { var kxRoot = document.getElementById("kardioxRoot"); var kxOpen = !!(kxRoot && kxRoot.classList && kxRoot.classList.contains("kx-open")); if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen() && !kxOpen) { _last = now; return window.KARDIA.back() !== false; } } catch (e) {}
@@ -268,7 +272,7 @@
      home is NOT the screen, whatever the layer test says. Owner 2026-11-19: the menu opened BEHIND PrepNucleus and
      its scroll lock froze PrepNucleus. Belt and braces with homeIsForeground(). */
   function moduleOpen() {
-    var W = window, mods = ["PREP", "ATLAS", "OPHTHALMOS", "TOKOS", "NARKE", "OTOS", "NEURON", "PSYCHE", "KARDIA", "FUNDX", "CLINIX", "SURGX"];
+    var W = window, mods = ["PREP", "ATLAS", "OPHTHALMOS", "TOKOS", "NARKE", "OTOS", "NEURON", "PSYCHE", "OSTEON", "KARDIA", "FUNDX", "CLINIX", "SURGX"];
     for (var i = 0; i < mods.length; i++) { try { var m = W[mods[i]]; if (m && m.isOpen && m.isOpen()) return true; } catch (e) {} }
     try {
       var de = document.documentElement, b = document.body;
@@ -485,6 +489,7 @@
   }
   // false → nothing left to do at this level, so the caller exits the app.
   function hardwareBack() {
+    try { if (window.SMD_OB3D && window.SMD_OB3D.back()) return true; } catch (e) {}   // the 3D onboarding steps back inside itself
     var wasOpen = drawerIsOpen();
     if (goBack()) { if (wasOpen) _menuClosedAt = Date.now(); return true; }   // incl. closing the menu via .sb-x
     if (moduleOpen()) return true;                                            // inside a module back never exits the app

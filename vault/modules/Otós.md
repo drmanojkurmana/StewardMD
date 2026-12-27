@@ -92,3 +92,5 @@ Ramsay Hunt, inferior turbinate, Little's area, septal haematoma, septal perfora
 - **Off switches:** localStorage `smd_otos_nose` = `"0"`, `smd_otos_ear` = `"0"`, `smd_otos_larynx` = `"0"` bring the older drawings back. A
   model that fails to load does the same by itself (`sculpted()` in `otos-3d.mjs`).
 - Compared by eye with the real photos in `otos/real`. **Not done:** a real phone, an ENT surgeon's review. Still a draft.
+
+See also [[Accessories]] (added 2026-12-27) for the Watch, AirPods, Pencil, camera and timeline tools that open from this module.

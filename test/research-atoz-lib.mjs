@@ -116,6 +116,9 @@ export async function startRig(name, { outside } = {}) {
   await cdp("Runtime.enable"); await cdp("Page.enable"); await cdp("DOM.enable");
   await cdp("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: dl }, null);
   await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  // The test doctor has already tapped Allow on the cloud AI permission sheet (privacy.js, Apple 5.1.2(i)); without this
+  // the sheet waits for a tap that never comes and every AI step (paper card, drafting) stalls.
+  await cdp("Page.addScriptToEvaluateOnNewDocument", { source: "try{localStorage.setItem('smd_ai_cloud_ok1','1')}catch(e){}" });
   await cdp("Page.addScriptToEvaluateOnNewDocument", { source: "(function(){var u={uid:'u-doctor',phoneNumber:'+910000000000',email:'doctor@example.com',getIdToken:function(){return Promise.resolve('tok-doctor')},getIdTokenResult:function(){return Promise.resolve({claims:{verified:true,phoneVerified:true}})}};var v={currentUser:u,onAuthStateChanged:function(cb){setTimeout(function(){cb(u)},0);return function(){}}};Object.defineProperty(window,'SMD_AUTH',{configurable:true,get:function(){return v},set:function(x){if(x){v=x;try{Object.defineProperty(x,'currentUser',{configurable:true,get:function(){return u},set:function(){}})}catch(e){}}}});})();" });
 
   const ev = async (expression) => {

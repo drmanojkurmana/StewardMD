@@ -74,5 +74,5 @@ test("app files are ES5 and dash-free, and the module stays inside its file budg
     assert.ok(!/(^|[^.\w"'])(let|const) ([\w$]+ ?[=;,]|[\w$]+ (of|in) |[{[])|=>|`/.test(s), f + " is ES5"); assert.ok(!/[\u2013\u2014]/.test(read(f)), f + " dash");
   }
   let n = 0, b = 0; const walk = (d) => readdirSync(d).forEach((x) => { const p = d + "/" + x, t = statSync(p); if (t.isDirectory()) walk(p); else { n++; b += t.size; } }); walk("neuron"); walk("neuron-models");
-  assert.ok(n <= 450, n + " files"); assert.ok(b < 4e6, b + " bytes");
+  assert.ok(n <= 450, n + " files"); assert.ok(b < 9e6, b + " bytes"); // 25 December 2026: 4e6 until the 3D brain, spine and dissected body (3 MB) and the 3D people with their stool and hammer (3.3 MB) came into the app
 });

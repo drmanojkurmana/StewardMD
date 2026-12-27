@@ -44,7 +44,9 @@ function makeMockCaches(opts = {}) {
           }
           const ab = await resp.arrayBuffer();
           m.set(String(url), new Response(ab, { status: 200, headers: resp.headers }));
-        }
+        },
+        keys: async () => Array.from(m.keys()),
+        delete: async (url) => m.delete(String(url))
       };
     },
     match: async (url) => {
@@ -252,11 +254,11 @@ test("start + verifyAll: downloads all packs, reads back from CacheStorage + IDB
   assert.ok(snap.bytesCached > 0);
   assert.ok(progressEvents.length > 0);
 
-  // Prep due MCQ stored in prep-bank IDB under modulePath key & flashcard fallback stored under cards/v1/
-  assert.ok(bankCalls.some((u) => u.includes("/api/prep/bank/v5/anatomy/mcq/ana-upper-limb.json")));
-  const prepStore = indexedDB._dbs.get("prep-bank")._stores.get("files");
-  assert.ok(prepStore.has("v5/anatomy/mcq/ana-upper-limb.json"));
-  assert.ok(prepStore.has("cards/v1/sur-breast-cancer.json"));
+  // PrepNucleus is not in the pack (owner 2026-12-23): due cards in smd_prep_v1 fetch nothing
+  assert.equal(bankCalls.length, 0, "no PrepNucleus bank calls");
+  assert.ok(!fetchFn.calls.some((u) => /^\/(api\/)?prep\//.test(u)), "no PrepNucleus file fetched");
+  assert.equal(indexedDB._dbs.has("prep-bank"), false, "PrepNucleus IndexedDB never opened by the pack");
+  assert.equal(snap.readiness.packs.some((p) => p.id === "prep"), false);
 
   // Second run (resume/start) must skip all already-verified items (zero redundant fetches)
   const beforeCalls = fetchFn.calls.length;
@@ -268,7 +270,7 @@ test("start + verifyAll: downloads all packs, reads back from CacheStorage + IDB
   const snap3 = await engine.resume();
   assert.equal(snap3.readiness.overall, "ready");
   assert.equal(fetchFn.calls.length, beforeCalls, "resume skips already-verified CacheStorage assets");
-  assert.equal(bankCalls.length, bankBefore, "resume skips already-verified Prep IDB modules");
+  assert.equal(bankCalls.length, bankBefore, "resume makes no PrepNucleus calls");
 
   // Evicting one file from CacheStorage drops readiness on verifyAll()
   caches._stores.get(ENGINE.CACHE_NAME).delete("/icd/icd10.min.json");
@@ -276,6 +278,63 @@ test("start + verifyAll: downloads all packs, reads back from CacheStorage + IDB
   assert.equal(snapEvicted.readiness.overall, "partial");
   assert.equal(snapEvicted.readiness.pillLabel, "Partly ready");
   assert.equal(snapEvicted.readiness.packs.find((p) => p.id === "icd").state, "not_ready");
+});
+
+test("old PrepNucleus leftovers: failed items and Duty Pack cache copies are cleared once, PrepNucleus stores untouched", async () => {
+  const routes = makeHappyFixtures();
+  const fetchFn = makeMockFetch(routes);
+  const caches = makeMockCaches();
+  const indexedDB = makeMockIndexedDB();
+  // What an older build left on the phone: PrepNucleus files in the Duty Pack cache + 2 failed PrepNucleus items.
+  const dp = await caches.open(ENGINE.CACHE_NAME);
+  await dp.put("/prep/taxonomy.json", new Response("{}", { status: 200 }));
+  await dp.put("https://localhost/prep/bank/v5/manifest.json", new Response("{}", { status: 200 }));
+  await dp.put("/icd/icd10.min.json", new Response(JSON.stringify([["A00", "Cholera"]]), { status: 200 }));
+  // PrepNucleus's own cache (not the Duty Pack's) must stay.
+  const own = await caches.open("smd-app-shell");
+  await own.put("/prep/taxonomy.json", new Response("{}", { status: 200 }));
+  const ls = makeMemoryStorage({
+    smd_dutypack_state_v1: JSON.stringify({
+      lastVerifiedAt: 1, lastRunAt: 1, paused: false,
+      itemErrors: {
+        "/prep/taxonomy/crosslist.json": "Load failed",
+        "/api/prep/bank/v5/oncology/mcq/son-aml.json": "Cross-origin requests from foreign origins are not allowed",
+        "/icd/icd10.min.json": "HTTP 500"
+      },
+      manifestErrors: { prep: "x" }
+    })
+  });
+  const engine = ENGINE.createEngine({ core: CORE, caches, fetch: fetchFn, indexedDB, localStorage: ls });
+
+  const snap = await engine.verifyAll();
+  assert.equal(snap.readiness.packs.some((p) => p.id === "prep"), false);
+  assert.ok(!snap.failureReport.items.some((it) => /PrepNucleus|prep/i.test(JSON.stringify(it))), "no PrepNucleus failure listed");
+  const saved = JSON.parse(ls.getItem("smd_dutypack_state_v1"));
+  assert.deepEqual(Object.keys(saved.itemErrors).filter((k) => /prep/.test(k)), [], "old PrepNucleus errors dropped");
+  assert.equal(saved.manifestErrors.prep, undefined);
+  const dpKeys = Array.from(caches._stores.get(ENGINE.CACHE_NAME).keys());
+  assert.deepEqual(dpKeys, ["/icd/icd10.min.json"], "only PrepNucleus copies removed from the Duty Pack cache");
+  assert.ok(caches._stores.get("smd-app-shell").has("/prep/taxonomy.json"), "PrepNucleus's own cache untouched");
+  assert.equal(indexedDB._dbs.has("prep-bank"), false, "PrepNucleus IndexedDB not opened");
+  assert.equal(ls.getItem("smd_dutypack_prep_purged_v1"), "1");
+  assert.ok(!fetchFn.calls.some((u) => /^\/(api\/)?prep\//.test(u)));
+
+  // Runs once: a later PrepNucleus copy in the Duty Pack cache is not hunted again on every verify.
+  const engine2 = ENGINE.createEngine({ core: CORE, caches, fetch: fetchFn, indexedDB, localStorage: ls });
+  await dp.put("/prep/x.json", new Response("{}", { status: 200 }));
+  await engine2.verifyAll();
+  assert.ok(caches._stores.get(ENGINE.CACHE_NAME).has("/prep/x.json"));
+});
+
+test("isPrepUrl matches PrepNucleus files only", () => {
+  const f = ENGINE._internals.isPrepUrl;
+  assert.equal(f("/prep/taxonomy.json"), true);
+  assert.equal(f("/api/prep/bank/v5/a/mcq/b.json"), true);
+  assert.equal(f("https://localhost/prep/cards/v1/index.json"), true);
+  assert.equal(f("capacitor://localhost/api/prep/x"), true);
+  assert.equal(f("/icd/icd10.min.json"), false);
+  assert.equal(f("/kb/prep/x.json"), false);
+  assert.equal(f("/prep-bank-client.js"), false);
 });
 
 test("strict readback: catches 0-byte put corruption, HTML script fallback, and corrupt gzip", async () => {

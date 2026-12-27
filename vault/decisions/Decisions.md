@@ -5,6 +5,41 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-27 · MaiK references name the real book, guideline or paper
+
+**Decision.** Owner, on seeing "StewardMD Knowledge Base" as the only reference: "it should show textbook or pubmed
+or whatever online article names right". MaiK's references now show the source recorded for each page. This changes the
+2026-09-24 rule for MaiK references only: names are shown, editions, chapters and page numbers still never are.
+
+**How.** The app bundle stays free of book names (`scripts/sanitize-sources.mjs`). The server looks the name up by page
+id (`functions/_maik_source_names.js`, map built by `scripts/build-maik-source-names.mjs`) and sends it with the answer.
+The bundle's "Standard textbooks: ..." line is a reading list for the subject and is never shown as a line's source.
+
+**Status.** 4,564 of 5,362 pages have a named source. The rest recorded only "references" of some kind; they show
+"StewardMD page: <name> (no outside source recorded)". Not covered: instant and on-phone answers, which have no server.
+The names are what our records say; the wording is StewardMD's own and was not compared with the books.
+
+## 2026-12-26 · Ostéon: drawn films, limits kept as data
+- **Decision.** X-ray pictures are drawn from the app's own 3D bones (BodyParts3D) with the break cut in, and each says so.
+  No patient film and no picture from a book or website is used.
+- **Decision.** Every angle, gap and date limit is data in `osteon/*.json` beside its reference. The code only compares.
+- **Decision.** Operations, scores, protocols and disease pages are opened where they already are (SURGX, calculators,
+  library), not copied.
+- **Why.** Patient films need consent and licences. A surgeon in Review Desk must see and correct a number without reading code.
+- **Trade-off.** Drawn films show the pattern, not soft tissue or bone texture. The ruler on a phone photo is a guide only.
+- **Status.** Built on branch `osteon-module`. Content is ai_drafted. Merging and the phone update wait for the owner. See [[Osteon]].
+
+## 2026-12-26 · The 3D onboarding goes into the app, in place of who, story and toolkit
+- **Decision.** Owner: "merge ship it". `onboard-3d.html` (one offline file built from `vault/design/onboarding-3d`) opens in its own
+  frame through `onboard-3d.js`, at step 10 of `onboard-v2.js`. It hands back role, specialty and the tool that opens first; the Pro step,
+  sign-in, the setup questions and Home pins go on as before. Flag `smd_ob3d`, default ON, `"0"` turns it off.
+- **Why a frame.** Neither side's styles or scripts can reach the other, and closing it gives the graphics memory back at once.
+- **Never stuck.** No WebGL 2, under 3 GB of memory, reduced motion, not ready in 12 seconds, an early error or a lost graphics context
+  all lead to the steps it replaced. "Another specialty" opens the live picker with all 56.
+- **Trade-off.** 1.1 MB more in the bundle (three.js and the swarm stories are in it a second time).
+- **Status.** Shipped on the owner's word before a doctor signed `vault/design/onboarding-3d/REVIEW.md`; that sign-off is still open.
+  Recovery point: tag `before-ob3d-20261226`.
+
 ## 2026-12-25 · Psychē: tests we may ship, and where patient details stay
 - **Decision.** Psychē ships only tests that are public domain or built by us: the IPIP Big Five statements, and tasks made
   from published methods with our own layouts, words and shapes. Licensed tests are named in a guide with who gives them,
@@ -15,7 +50,7 @@ Dated architectural calls + why. Newest first. Keep each short: **decision · wh
   Indian norms, so a cut-off would mislead.
 - **Trade-off.** A new phone starts with an empty list. Hindi speakers get the personality statements in English, because no
   tested Hindi version was found.
-- **Status.** Merged 2026-12-25, hidden the same day, shown to every doctor from 2026-12-26 on the owner's word. Content is ai_drafted until a psychiatrist signs off. See [[Psyche]].
+- **Status.** Merged 2026-12-25, hidden the same day, shown to every doctor from 2026-12-26 on the owner's word. The owner checked the content on 2026-12-26 and had the draft labels removed; no psychiatrist has signed it off. See [[Psyche]].
 
 ## 2026-12-22 · ResearchMD: one readiness list, one submission package
 - **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal
@@ -13560,3 +13595,16 @@ the boxes behind the labels melt away; the words stay readable.
 
 **Why.** Owner, with two phone pictures: muscles not clearly visible, buttons not right for dark or light, "not too dark or
 not too light keeping same premiumness".
+
+## 2026-12-27 · Accessory features: 47 items from one plan, built in the cloud, finished on the Mac
+
+**Decision.** Built the web side of all packages behind `accessory-flags.js`, in one shared frame (`accessory-shell.js`). Native code
+(Apple Watch, Wear OS, AirPods and research sensor plugins) is one pull request, so the app is installed once. See [[Accessories]].
+
+**Why.** The owner asked for everything that can be done without the Mac, then one prompt for the rest. Native code cannot be built or tried
+on a device in the cloud, so it stays open until the Mac has done so.
+
+**Rules.** No score, band or cut-off without a named reference. No pass or fail where none was found (Epley positions, foot vibration,
+drawing tests, pupils). Research tools stay off until a device test and the owner's word.
+
+**Corrected.** Code Blue pauses were logged about 3 s short and the compression fraction read high. Pauses now start at the last compression.

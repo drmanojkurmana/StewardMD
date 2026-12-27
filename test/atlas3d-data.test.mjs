@@ -42,6 +42,12 @@ ok("2,227 BodyParts3D meshes shipped (2,234 upstream minus 7 exact duplicates)",
 ok("66 living-CT surfaces appended after them (source flag 1): 38 organs/vessels/muscles, 27 bones, 1 body surface", live.length === 66 && live.every((p, k) => parts[2227 + k] === p));
 ok("every living-CT part has a torso region and a side only where sided; all but the body surface and costal cartilages name a canonical structure", live.every((p) => ["CHEST", "ABDOMEN", "PELVIS", "SPINE", "BODY"].includes(manifest.regions[p[4]]) && (p[11] === null || p[11] === "left" || p[11] === "right")) && live.filter((p) => !p[9]).map((p) => p[1]).sort().join("|") === "Body surface (skin)|Costal cartilages" && live.filter((p) => p[9]).every((p) => onto[p[9]]));
 ok("living skeleton: T10-L5 + S1 vertebrae, sacrum, lower ribs, hip bones, femurs on the bone canonicals", (() => { const sk = live.filter((p) => manifest.systems[p[3]].id === "skeletal"); const c = {}; sk.forEach((p) => { c[fam(p[9]) || "none"] = (c[fam(p[9]) || "none"] || 0) + 1; }); return sk.length === 27 && c.THORACIC_VERTEBRA === 3 && c.LUMBAR_VERTEBRA === 5 && c.SACRUM === 2 && c.RIB === 12 && c.HIP_BONE === 2 && c.FEMUR === 2 && c.none === 1; })());
+// The living skeleton once stood upside down among upright organs: every CT body has its bones and organs in one order.
+ok("CT bodies stand head up: lower thoracic spine above lumbar above sacrum above femurs, liver above the femurs", [live, body].every((set) => {
+  const mid = (re) => { const y = set.filter((p) => re.test(p[1])).map((p) => (p[8][1] + p[8][4]) / 2); return y.length ? y.reduce((a, b) => a + b, 0) / y.length : NaN; };
+  const t = mid(/(vertebra.*T11|T11.*vertebra)/i), l1 = mid(/(vertebra.*L1|L1.*vertebra)/i), l5 = mid(/(vertebra.*L5|L5.*vertebra)/i), s = mid(/^sacrum/i), f = mid(/femur/i), liver = mid(/^liver/i);
+  return t > l1 && l1 > l5 && l5 > s && s > f && liver > l5;
+}));
 ok("the body surface is one integumentary part spanning the whole scan", (() => { const s = live.filter((p) => manifest.systems[p[3]].id === "integumentary"); return s.length === 1 && manifest.regions[s[0][4]] === "BODY" && (s[0][8][4] - s[0][8][1]) > 0.4; })());
 const srcById = Object.fromEntries(manifest.sources.map((x) => [x.id, x]));
 ok("sources: atlas body first (the default), then reference body + living torso CT + living whole-body CT", manifest.sources.map((x) => x.id).join() === "atlas,bp3d,live,body" && srcById.live.modules.length === 3 &&
@@ -80,7 +86,9 @@ ok("brain ventricles are filed under the nervous system (upstream had them under
 ok("systems: 15, with colours and descriptions", manifest.systems.length === 15 && manifest.systems.every((s) => /^#[0-9a-f]{6}$/i.test(s.color) && s.desc.length > 40));
 
 // --- chunks: files, checksums, index ranges ---
-const files = readdirSync(D3).filter((f) => f.endsWith(".bin.gz"));
+// Replaced file kept on purpose: phones on an older version still ask for it. Its removal is the owner's call.
+const KEPT = ["live-skeletal-10.f0639c96.bin.gz"];
+const files = readdirSync(D3).filter((f) => f.endsWith(".bin.gz") && !KEPT.includes(f));
 const atlasLod = manifest.atlas && manifest.atlas.lod;
 const allChunks = manifest.chunks.concat(manifest.lod ? manifest.lod.chunks : [], atlasLod ? atlasLod.chunks : []);
 ok("every chunk file (full + LOD) is referenced and vice versa", files.length === allChunks.length && allChunks.every((c) => files.includes(c.url.split("/").pop())));

@@ -12,7 +12,7 @@
     ref: T("Reference", "संदर्भ"), copy: T("Copy", "कॉपी करें"), copied: T("Copied", "कॉपी हो गया"), share: T("Share", "साझा करें"), retry: T("Try again", "फिर कोशिश करें"), loading: T("Loading", "लोड हो रहा है"),
     err: T("This page did not load. Check your connection and try again.", "यह पेज लोड नहीं हुआ। अपना कनेक्शन जाँचें और फिर कोशिश करें।"),
     off: T("This did not open. Close Psychē and open it from Home.", "यह नहीं खुला। Psychē बंद करके इसे होम से खोलें।"),
-    unit: T("A draft that no psychiatrist has reviewed yet. Follow your own unit's protocol.", "यह ड्राफ़्ट है, अभी किसी मनोचिकित्सक ने इसकी समीक्षा नहीं की। अपनी यूनिट के प्रोटोकॉल का पालन करें।"),
+    unit: T("Follow your own unit's protocol.", "अपनी यूनिट के प्रोटोकॉल का पालन करें।"),
     enNote: T("", "क्लिनिकल पाठ अंग्रेज़ी में है ताकि खुराक ठीक वैसी ही पढ़ी जाए जैसी गाइडलाइन में है।"), practice: T("Usual practice, no guideline line", "सामान्य अभ्यास, कोई गाइडलाइन पंक्ति नहीं"),
     noSave: T("This phone cannot save safely, so nothing was kept.", "यह फ़ोन सुरक्षित रूप से सहेज नहीं सकता, इसलिए कुछ नहीं रखा गया।")
   };

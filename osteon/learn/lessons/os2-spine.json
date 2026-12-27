@@ -1,0 +1,136 @@
+{
+ "id": "os2-spine",
+ "unit": "os2",
+ "level": "resident",
+ "minutes": 5,
+ "review": "ai_drafted",
+ "title": {
+  "en": "A squashed vertebra: when to worry",
+  "hi": "दबी हुई vertebra: कब चिंता करें"
+ },
+ "idea": {
+  "en": "The front holds weight. The back holds on. Lose the back and it is unstable.",
+  "hi": "आगे का हिस्सा वज़न उठाता है। पीछे का थामता है। पीछे गया तो अस्थिर।"
+ },
+ "see": {
+  "img": "films/spine.webp",
+  "alt": {
+   "en": "Side view of the spine: the front of one vertebra is squashed",
+   "hi": "रीढ़ का बगल का व्यू: एक vertebra आगे से दबी है"
+  },
+  "caption": {
+   "en": "A wedge fracture",
+   "hi": "Wedge फ्रैक्चर"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.72,
+    "y": 0.48,
+    "label": {
+     "en": "Wedge",
+     "hi": "Wedge"
+    },
+    "note": {
+     "en": "The front is short, the back wall stands.",
+     "hi": "आगे छोटी, पीछे की दीवार खड़ी।"
+    }
+   },
+   {
+    "x": 0.44,
+    "y": 0.5,
+    "label": {
+     "en": "Back parts",
+     "hi": "पीछे के हिस्से"
+    },
+    "note": {
+     "en": "A gap between the spines here means torn ligaments.",
+     "hi": "यहाँ काँटों के बीच जगह हो तो ligament फटे हैं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Front only: a wedge. Usually stable, so walk.",
+    "hi": "केवल आगे: wedge। आम तौर पर स्थिर, चलाएँ।"
+   },
+   {
+    "en": "Back wall too: a burst. Bone may sit in the canal.",
+    "hi": "पिछली दीवार भी: burst। हड्डी canal में हो सकती है।"
+   },
+   {
+    "en": "Back ligaments torn: unstable whatever the front looks like.",
+    "hi": "पीछे के ligament फटे: आगे कैसा भी हो, अस्थिर।"
+   },
+   {
+    "en": "TLICS adds shape, nerves and ligaments. 5 or more usually means surgery.",
+    "hi": "TLICS आकार, नस और ligament जोड़ता है। 5 या ज़्यादा यानी अक्सर ऑपरेशन।"
+   },
+   {
+    "en": "Bladder and saddle feeling, every time.",
+    "hi": "हर बार bladder और saddle का एहसास जाँचें।"
+   }
+  ],
+  "analogy": {
+   "en": "A tent: the front pole bends, the back ropes keep it up.",
+   "hi": "तंबू: आगे का डंडा मुड़े, पर पीछे की रस्सी थामे रखती है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Older person, small fall, wedge: treat the osteoporosis.",
+   "hi": "बुज़ुर्ग, हल्की गिरावट, wedge: osteoporosis का इलाज करें।"
+  },
+  {
+   "en": "Over 200 ml left after passing urine makes cauda equina much more likely.",
+   "hi": "पेशाब के बाद 200 ml से ज़्यादा बचे तो cauda equina की आशंका बहुत बढ़ती है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Score one thoracolumbar fracture with TLICS.",
+   "hi": "एक thoracolumbar फ्रैक्चर का TLICS निकालें।"
+  }
+ ],
+ "remember": {
+  "en": "Look behind the wedge.",
+  "hi": "Wedge के पीछे देखें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Wedge fracture, no nerve signs, no gap at the back. Plan?",
+    "hi": "Wedge फ्रैक्चर, नस ठीक, पीछे जगह नहीं। योजना?"
+   },
+   "o": [
+    {
+     "en": "Fix it",
+     "hi": "ऑपरेशन"
+    },
+    {
+     "en": "Pain relief and walking",
+     "hi": "दर्द की दवा और चलना"
+    },
+    {
+     "en": "Six weeks flat",
+     "hi": "छह हफ़्ते लेटे रहना"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Front only is stable. Bed rest does harm.",
+    "hi": "केवल आगे का हिस्सा: स्थिर। लेटे रहना नुकसान करता है।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-spinal-injuries"
+ },
+ "glossary": [],
+ "sources": [
+  "BOA Standard: Assessment of the spine in the trauma patient (April 2025), https://www.boa.ac.uk/asset/192A479C%2D1608%2D42F6%2D8D2A1802646ABC71/",
+  "GIRFT National suspected cauda equina syndrome pathway (February 2023), https://spinal.co.uk/wp-content/uploads/2023/08/National-Suspected-Cauda-Equina-Pathway-February-2023-FINAL-V1-1.pdf"
+ ]
+}

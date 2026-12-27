@@ -331,6 +331,23 @@ final class WhisperEngine {
         }
     }
 
+    /// CONTINUOUS CAPTURE, cut at a pause: hands over the sound up to the last good pause and keeps the rest, or does
+    /// nothing yet (see PauseCut). The cut is made here, not on the worker, so asking every second never piles up.
+    func flushAtPause(language: String, initialPrompt: String, lo: Int, hi: Int, longPause: Int) {
+        guard recording, !cancelled else { return }
+        sampleLock.lock()
+        guard let c = PauseCut.find(samples, lo: lo, hi: hi, longPause: longPause) else { sampleLock.unlock(); return }
+        let piece = Array(samples[c.from..<c.to])
+        let mark = ChunkMark(origin: sampleOrigin, first: consumedSamples + c.from, serial: captureSerial)
+        samples.removeFirst(c.cut)
+        consumedSamples += c.cut
+        sampleLock.unlock()
+        guard !piece.isEmpty else { return }              // nobody spoke
+        work.async { [weak self] in
+            self?.transcribe(audio: piece, language: language, initialPrompt: initialPrompt, flush: true, mark: mark)
+        }
+    }
+
     /// Abort: stop capture, restore session, drop the buffer. No transcription, no final event.
     func cancel() {
         cancelled = true
@@ -449,8 +466,10 @@ final class WhisperEngine {
         params.no_timestamps = !wantTiming
         params.translate = false
         params.no_context = true                 // one-shot dictation, don't carry prior context
-        params.suppress_blank = true
+        params.suppress_blank = windowPad <= 0  // a model trained for the short window may answer with nothing; others only do worse
         params.audio_ctx = WhisperEngine.shortWindow(samples: audio.count, pad: windowPad)
+        // Normal Telugu, Tamil and Kannada look repetitive to whisper.cpp, which then decodes the block up to 5 more times.
+        if ["te", "ta", "kn"].contains(language) { params.entropy_thold = 1.8; params.temperature_inc = 0.6 }  // defaults 2.4, 0.2
         params.n_threads = Int32(max(1, min(6, ProcessInfo.processInfo.activeProcessorCount - 1)))
 
         // `language` / `initial_prompt` are `const char *` that must stay valid across whisper_full.

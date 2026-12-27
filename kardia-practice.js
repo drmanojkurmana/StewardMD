@@ -233,6 +233,7 @@
     groups.forEach(function (g) {
       var list = (data && data[g[0]]) || [];
       if (!list.length) return;
+      if (g[0] === "figuresAndAnatomy") list = list.concat([{ title: "Coronary branches on the 3D heart", creator: "Z-Anatomy, based on BodyParts3D", license: "CC BY-SA 4.0" }]);
       out += '<h3 class="sp-h3">' + e(g[1]) + '</h3><ul class="krdc-credits">' + list.map(function (c) {
         return "<li>" + e(c.title || "") + '<span class="krdc-meta">' + e(c.creator || "") + (c.license ? " · " + e(c.license) : "") + "</span></li>";
       }).join("") + "</ul>";

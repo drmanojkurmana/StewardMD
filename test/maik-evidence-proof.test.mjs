@@ -313,6 +313,6 @@ test("client buildPayload keeps https url and drops javascript: url", () => {
   assert.equal(payload.sources[0].strength, "Guideline");
   assert.equal(payload.sources[1].url, undefined, "javascript: url must be dropped");
   assert.equal(ProofFlags.on(), true, "existing on() meaning preserved");
-  assert.equal(ProofFlags.evOn(), false, "existing evproof flag defaults OFF");
-  assert.equal(ProofFlags.cite2On(), false, "new cite2 flag defaults OFF");
+  assert.equal(ProofFlags.evOn(), true, "evproof is on by default (owner, 2026-12-27)");
+  assert.equal(ProofFlags.cite2On(), true, "cite2 is on by default (owner, 2026-12-27)");
 });

@@ -1,0 +1,390 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "nerves": [
+  {
+   "id": "I",
+   "no": "I",
+   "name": {
+    "en": "Olfactory",
+    "hi": "ऑलफैक्टरी"
+   },
+   "parts": [
+    {
+     "id": "smell",
+     "title": {
+      "en": "Smell",
+      "hi": "गंध"
+     },
+     "how": {
+      "en": "Eyes closed, one nostril shut. Offer coffee, soap or cloves to the other. Do not use alcohol or ammonia: they irritate the fifth nerve.",
+      "hi": "आंखें बंद, एक नथुना बंद। दूसरे में कॉफ़ी, साबुन या लौंग सुंघाएं। अल्कोहल या अमोनिया न लें: वे पांचवीं नर्व को छेड़ते हैं।"
+     },
+     "sides": true
+    }
+   ]
+  },
+  {
+   "id": "II",
+   "no": "II",
+   "name": {
+    "en": "Optic",
+    "hi": "ऑप्टिक"
+   },
+   "parts": [
+    {
+     "id": "acuity",
+     "title": {
+      "en": "Visual acuity",
+      "hi": "दृष्टि तीक्ष्णता"
+     },
+     "how": {
+      "en": "One eye at a time, with their glasses, then with a pinhole if it is reduced.",
+      "hi": "एक-एक आंख, चश्मे के साथ, कम हो तो पिनहोल से भी।"
+     },
+     "sides": true
+    },
+    {
+     "id": "fields",
+     "title": {
+      "en": "Visual fields",
+      "hi": "दृष्टि क्षेत्र"
+     },
+     "how": {
+      "en": "Face to face, one eye covered. Test all four quadrants against your own field.",
+      "hi": "आमने-सामने, एक आंख ढकी। चारों हिस्से अपने क्षेत्र से मिलाएं।"
+     },
+     "sides": true
+    },
+    {
+     "id": "pupil",
+     "title": {
+      "en": "Pupil light response",
+      "hi": "पुतली की प्रतिक्रिया"
+     },
+     "how": {
+      "en": "Dim room. Light into each eye: look at that pupil, then at the other one.",
+      "hi": "कम रोशनी। हर आंख में रोशनी डालें: वही पुतली देखें, फिर दूसरी।"
+     },
+     "sides": true
+    },
+    {
+     "id": "fundus",
+     "title": {
+      "en": "Fundus",
+      "hi": "फंडस"
+     },
+     "how": {
+      "en": "Look at the disc of each eye.",
+      "hi": "हर आंख की डिस्क देखें।"
+     },
+     "sides": true
+    }
+   ]
+  },
+  {
+   "id": "III-IV-VI",
+   "no": "III, IV, VI",
+   "name": {
+    "en": "Eye movement nerves",
+    "hi": "आंख चलाने वाली नर्व"
+   },
+   "parts": [
+    {
+     "id": "lids",
+     "title": {
+      "en": "Lids and eye position",
+      "hi": "पलकें और आंख की स्थिति"
+     },
+     "how": {
+      "en": "Look for ptosis, unequal pupils and an eye that sits out of line.",
+      "hi": "ptosis, असमान पुतली और लाइन से हटी आंख देखें।"
+     },
+     "sides": true
+    },
+    {
+     "id": "moves",
+     "title": {
+      "en": "Eye movements",
+      "hi": "आंखों की गति"
+     },
+     "how": {
+      "en": "Head still. Follow the target through an H, then towards the nose. Ask about double vision.",
+      "hi": "सिर स्थिर। लक्ष्य को H में, फिर नाक की ओर देखें। दो दिखने के बारे में पूछें।"
+     },
+     "sides": true
+    },
+    {
+     "id": "nystagmus",
+     "title": {
+      "en": "Nystagmus",
+      "hi": "निस्टैग्मस"
+     },
+     "how": {
+      "en": "Hold gaze a little to each side, up and down. Name it by the quick phase.",
+      "hi": "नज़र को थोड़ा दोनों ओर, ऊपर, नीचे रोकें। नाम तेज़ हिस्से से दें।"
+     },
+     "sides": false
+    }
+   ]
+  },
+  {
+   "id": "V",
+   "no": "V",
+   "name": {
+    "en": "Trigeminal",
+    "hi": "ट्राइजेमिनल"
+   },
+   "parts": [
+    {
+     "id": "v1",
+     "title": {
+      "en": "Feeling, forehead (V1)",
+      "hi": "संवेदना, माथा (V1)"
+     },
+     "how": {
+      "en": "Light touch, then a clean disposable sharp point. Compare the two sides.",
+      "hi": "हल्का स्पर्श, फिर साफ़ डिस्पोज़ेबल नोक। दोनों ओर मिलाएं।"
+     },
+     "sides": true
+    },
+    {
+     "id": "v2",
+     "title": {
+      "en": "Feeling, cheek (V2)",
+      "hi": "संवेदना, गाल (V2)"
+     },
+     "how": {
+      "en": "The same on the cheek.",
+      "hi": "गाल पर वही।"
+     },
+     "sides": true
+    },
+    {
+     "id": "v3",
+     "title": {
+      "en": "Feeling, jaw (V3)",
+      "hi": "संवेदना, जबड़ा (V3)"
+     },
+     "how": {
+      "en": "The same on the chin. The angle of the jaw is C2, not V3.",
+      "hi": "ठुड्डी पर वही। जबड़े का कोना C2 है, V3 नहीं।"
+     },
+     "sides": true
+    },
+    {
+     "id": "jaw",
+     "title": {
+      "en": "Jaw muscles",
+      "hi": "जबड़े की मांसपेशियां"
+     },
+     "how": {
+      "en": "Clench and feel both masseters. Open against resistance: the jaw goes to the weak side.",
+      "hi": "दांत भींचें, दोनों masseter छुएं। दबाव के ख़िलाफ़ मुंह खोलें: जबड़ा कमज़ोर ओर जाता है।"
+     },
+     "sides": true
+    },
+    {
+     "id": "corneal",
+     "title": {
+      "en": "Corneal reflex",
+      "hi": "कॉर्नियल रिफ़्लेक्स"
+     },
+     "how": {
+      "en": "Cotton wisp on the cornea from the side. Remove contact lenses first.",
+      "hi": "बगल से कॉर्निया पर रुई का रेशा। पहले कॉन्टैक्ट लेंस हटाएं।"
+     },
+     "sides": true
+    }
+   ]
+  },
+  {
+   "id": "VII",
+   "no": "VII",
+   "name": {
+    "en": "Facial",
+    "hi": "फेशियल"
+   },
+   "parts": [
+    {
+     "id": "face",
+     "title": {
+      "en": "Face movement",
+      "hi": "चेहरे की गति"
+     },
+     "how": {
+      "en": "Rest, raise the brows, close the eyes tight, smile, puff the cheeks. A forehead that still moves points to a central cause.",
+      "hi": "आराम, भौंहें उठाएं, आंखें कसकर बंद, मुस्कुराएं, गाल फुलाएं। माथा चलता रहे तो कारण केंद्रीय हो सकता है।"
+     },
+     "sides": true
+    },
+    {
+     "id": "taste",
+     "title": {
+      "en": "Taste, front of tongue",
+      "hi": "स्वाद, जीभ का आगे का हिस्सा"
+     },
+     "how": {
+      "en": "Tongue out. Sweet or salty on one side at a time.",
+      "hi": "जीभ बाहर। एक-एक ओर मीठा या नमकीन।"
+     },
+     "sides": true
+    }
+   ]
+  },
+  {
+   "id": "VIII",
+   "no": "VIII",
+   "name": {
+    "en": "Vestibulocochlear",
+    "hi": "वेस्टिबुलोकॉक्लियर"
+   },
+   "parts": [
+    {
+     "id": "hearing",
+     "title": {
+      "en": "Hearing",
+      "hi": "सुनना"
+     },
+     "how": {
+      "en": "Whisper into each ear with the other covered.",
+      "hi": "दूसरा कान ढककर हर कान में फुसफुसाएं।"
+     },
+     "sides": true
+    },
+    {
+     "id": "balance",
+     "title": {
+      "en": "Head thrust",
+      "hi": "हेड थ्रस्ट"
+     },
+     "how": {
+      "en": "Only in ongoing vertigo, and not with neck injury or disease. Look for a catch-up movement of the eyes.",
+      "hi": "केवल चल रहे चक्कर में, और गर्दन की चोट या बीमारी में नहीं। आंखों की सुधार वाली झटके जैसी गति देखें।"
+     },
+     "sides": true
+    }
+   ]
+  },
+  {
+   "id": "IX-X",
+   "no": "IX, X",
+   "name": {
+    "en": "Glossopharyngeal and vagus",
+    "hi": "ग्लॉसोफैरिंजियल और वेगस"
+   },
+   "parts": [
+    {
+     "id": "palate",
+     "title": {
+      "en": "Palate on saying ah",
+      "hi": "आ बोलने पर तालू"
+     },
+     "how": {
+      "en": "The uvula is pulled away from the weak side.",
+      "hi": "uvula कमज़ोर ओर से दूर खिंचता है।"
+     },
+     "sides": true
+    },
+    {
+     "id": "gag",
+     "title": {
+      "en": "Gag reflex",
+      "hi": "गैग रिफ़्लेक्स"
+     },
+     "how": {
+      "en": "Each side of the back of the throat. It can be absent on both sides in healthy older people.",
+      "hi": "गले के पीछे दोनों ओर। स्वस्थ बुज़ुर्गों में दोनों ओर न भी मिले।"
+     },
+     "sides": true
+    },
+    {
+     "id": "voice",
+     "title": {
+      "en": "Voice and cough",
+      "hi": "आवाज़ और खांसी"
+     },
+     "how": {
+      "en": "Listen for a hoarse, nasal or wet voice and a weak cough.",
+      "hi": "भारी, नाक वाली या गीली आवाज़ और कमज़ोर खांसी सुनें।"
+     },
+     "sides": false
+    }
+   ]
+  },
+  {
+   "id": "XI",
+   "no": "XI",
+   "name": {
+    "en": "Accessory",
+    "hi": "एक्सेसरी"
+   },
+   "parts": [
+    {
+     "id": "trap",
+     "title": {
+      "en": "Shoulder shrug",
+      "hi": "कंधे उठाना"
+     },
+     "how": {
+      "en": "Lift the shoulders against your hands. Compare the sides.",
+      "hi": "आपके हाथों के ख़िलाफ़ कंधे उठाएं। दोनों ओर मिलाएं।"
+     },
+     "sides": true
+    },
+    {
+     "id": "scm",
+     "title": {
+      "en": "Head turn",
+      "hi": "सिर घुमाना"
+     },
+     "how": {
+      "en": "Turn the head against your hand and feel the muscle on the opposite side: turning left tests the right muscle.",
+      "hi": "हाथ के ख़िलाफ़ सिर घुमाएं, उल्टी ओर की मांसपेशी छुएं: बाएं घुमाना दाईं मांसपेशी जांचता है।"
+     },
+     "sides": true
+    }
+   ]
+  },
+  {
+   "id": "XII",
+   "no": "XII",
+   "name": {
+    "en": "Hypoglossal",
+    "hi": "हाइपोग्लॉसल"
+   },
+   "parts": [
+    {
+     "id": "rest",
+     "title": {
+      "en": "Tongue at rest",
+      "hi": "आराम में जीभ"
+     },
+     "how": {
+      "en": "Look inside the mouth for wasting and fine twitching.",
+      "hi": "मुंह के अंदर जीभ का पतलापन और फड़कन देखें।"
+     },
+     "sides": true
+    },
+    {
+     "id": "out",
+     "title": {
+      "en": "Tongue out and side to side",
+      "hi": "जीभ बाहर और दाएं-बाएं"
+     },
+     "how": {
+      "en": "It turns towards the weak side. Push the tongue into each cheek against your finger.",
+      "hi": "जीभ कमज़ोर ओर मुड़ती है। जीभ को हर गाल में उंगली के ख़िलाफ़ दबाएं।"
+     },
+     "sides": true
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "title": "How To Assess the Cranial Nerves, G Newman. MSD Manual Professional Edition, reviewed August 2025",
+   "url": "https://www.msdmanuals.com/professional/neurologic-disorders/neurologic-examination/how-to-assess-the-cranial-nerves"
+  }
+ ]
+}
