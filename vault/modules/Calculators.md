@@ -36,7 +36,7 @@ Clinical calculators list and bedside calculator screen. 883 calculators (873 co
 
 ## PRANA gap batch (2026-12-27, branch prana-gaps)
 
-Added `pim3`, `basal_titration`, `peep_decremental`, `volatile_cost` to calculators-ext.js, built from the cited papers (not from PRANA, which is GPL). Not built: MPM0-III (mortality coefficients not openly published; need the Higgins 2007 paper), TRACHY (point table not reachable), PvPI ADR form (needs a free-text input type the calculator screen lacks). Headless check: `node test/run-prana-ui.mjs`.
+Added `pim3`, `basal_titration`, `peep_decremental`, `volatile_cost` to calculators-ext.js, built from the cited papers (not from PRANA, which is GPL). `mpm0_3` (MPM0-III) added 2026-12-28 from the owner's copy of Higgins 2007 Table 3; matches the paper's worked example (10.3 percent). Not built: TRACHY (point table not reachable), PvPI ADR form (needs a free-text input type the calculator screen lacks). Headless check: `node test/run-prana-ui.mjs`.
 
 ## Status
 
