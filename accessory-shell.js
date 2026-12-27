@@ -4,7 +4,7 @@
  * the language switch, the draft mark and the list of tools. Files of a tool load on its first open (FILES). Flags: accessory-flags.js. */
 (function (G) {
   "use strict";
-  var D = G.document, V = "acc1", tools = {}, order = [], root = null, cur = null, ctx = null, stack = [], loaded = {};
+  var D = G.document, V = "acc2-3d1", tools = {}, order = [], root = null, cur = null, ctx = null, stack = [], loaded = {};
   /* Tool id -> flag, title, line under it and the files it needs, so the list can show before any tool file is loaded. */
   var EYE = ["screen-scale.js", "eye-exam-core.js", "eye-exam.js"];
   var LIST = [
