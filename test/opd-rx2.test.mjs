@@ -1,4 +1,4 @@
-// test/opd-rx2.test.mjs - Stage 2 prescription (flag smd_opd_rx2, default OFF).
+// test/opd-rx2.test.mjs - Stage 2 prescription (flag smd_opd_rx2, default ON).
 // Letterhead, A4/A5 paper, second print language from reviewed catalogue strings only,
 // repeat-last-visit and favourites/templates as an unticked draft.
 import { test } from "node:test";
@@ -67,8 +67,8 @@ function i18nStub() {
   return { _catalogs: cats, t: (k, v, lang) => (cats[lang] && cats[lang][k]) || en[k] || k, languages: () => [{ code: "en", name: "English" }, { code: "te", name: "Telugu" }], offered: (c) => !!cats[c] };
 }
 
-test("flag is declared default OFF in queue-flags DEFS", () => {
-  assert.match(FLAGS, /smd_opd_rx2:\s*\{\s*type: "bool", def: false/);
+test("flag is declared default ON in queue-flags DEFS (owner, 2026-12-27)", () => {
+  assert.match(FLAGS, /smd_opd_rx2:\s*\{\s*type: "bool", def: true/);
 });
 
 test("flag off: prescription HTML is identical and Medications has no rx2 panel", () => {

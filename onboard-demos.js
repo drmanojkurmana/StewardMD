@@ -64,7 +64,7 @@
   var SBAR = [["S", "Bed 14, 68-year-old woman: BP 92/58, RR 24, qSOFA 2."], ["B", "Day 2, admitted for uncontrolled diabetes. Urine had pus cells."],
     ["A", "I think this is urosepsis, and she is getting worse."], ["R", "Please see her now. Cultures sent, line in, fluids running."]];
   var SBAR_SHOW = [2, 0, 3, 1];
-  var PURE = { IDS: IDS, INT_TASKS: INT_TASKS, INT_RIGHT: INT_RIGHT, SBAR: SBAR, pbw: pbw, VENT: VENT, vent: vent, paraDose: paraDose, syrupMl: syrupMl, dayMax: dayMax, CTG: CTG, ctgAt: ctgAt,
+  var PURE = { IDS: IDS, INT_TASKS: INT_TASKS, INT_RIGHT: INT_RIGHT, SBAR: SBAR, pbw: pbw, VENT: VENT, vent: vent, paraDose: paraDose, syrupMl: syrupMl, dayMax: dayMax, vancLoad: vancLoad, vancHours: vancHours, CTG: CTG, ctgAt: ctgAt,
     grade: grade, inOrder: inOrder, followDate: followDate };
   if (NODE) { module.exports = PURE; return; }
 
@@ -814,16 +814,18 @@
 
   /* ---- Dose calculator: vancomycin loading dose ---- */
   function vancLoad(w) { return Math.min(3000, Math.round(w * 25 / 250) * 250); }
+  // FDA label: 10 mg/min or less (600 mg/hour) and at least 60 minutes. Rounded up to the half hour, so never faster.
+  function vancHours(mg) { return Math.max(1, Math.ceil(mg / 600 * 2) / 2); }
   DEF.t_dosecalc = {
     clock: ["ICU, 1:30 PM"], chaps: ["The dose"],
     beats: [
       function () {
-        var w = S.d.vw || 70, d = vancLoad(w), hrs = Math.max(1, Math.ceil(d / 1000 * 2) / 2);
+        var w = S.d.vw || 70, d = vancLoad(w), hrs = vancHours(d);
         return { ex: "Example patient, not a real person", h: "MRSA bacteraemia. Vancomycin, first dose.",
           body: '<p class="k-p">Set the actual body weight.</p>' + slider("dVw", "Weight", w, 40, 140, 1, "kg") +
             res('<p class="k-say">First dose ' + red(d + " mg") + ' IV, as a loading dose</p><p class="k-say" style="margin-top:6px">Over at least ' + red(hrs + (hrs === 1 ? " hour" : " hours")) + '</p>',
               "25 mg/kg actual body weight, rounded to 250 mg, no more than 3 g. Maintenance follows levels and kidney function.") +
-            '<span class="d-src">ASHP, IDSA, PIDS and SIDP vancomycin consensus (2020): loading 20 to 35 mg/kg, maximum 3 g</span>',
+            '<span class="d-src">ASHP, IDSA, PIDS and SIDP vancomycin consensus (2020): loading 20 to 35 mg/kg, maximum 3 g. Infusion time: FDA label, 10 mg/min or less, at least 60 minutes</span>',
           foot: nextBtn("Finish", !!S.d.vmoved) };
       }
     ],

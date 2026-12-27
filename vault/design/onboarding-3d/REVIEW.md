@@ -2,15 +2,14 @@
 
 ## URGENT: live app, not this prototype
 
-**[ ] Vancomycin loading dose, infusion time.** `onboard-demos.js`, line 821 (calculation) and line 824 (shown on screen). Not changed in this branch.
+**[ ] Vancomycin loading dose, infusion time.** `onboard-demos.js`, `vancHours()` and the `t_dosecalc` screen. Code changed 2026-12-27 on the owner's word ("A", 10 mg a minute or less). Live only after merge and a phone update. Still needs a doctor's signature below.
 
-- Line 821: `hrs = Math.max(1, Math.ceil(d / 1000 * 2) / 2)`, that is 1 hour per gram.
-- Line 824 shows: "First dose 2500 mg IV, as a loading dose" and "Over at least 2.5 hours" (for 95 kg).
-- Line 826 gives the source as: "ASHP, IDSA, PIDS and SIDP vancomycin consensus (2020): loading 20 to 35 mg/kg, maximum 3 g".
-- **Problem:** that is about 17 mg a minute. Search found the consensus supports the dose, but did not find this rate in it.
-  The FDA label links 10 mg a minute or less with fewer infusion reactions. For 2,500 mg that is over 4 hours (250 minutes).
-- **Sources:** [FDA label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/050671s032lbl.pdf),
-  [2020 consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC7358040). Both were seen as search extracts only; please open them.
+- **Before:** 1 hour per gram, about 17 mg a minute. For 95 kg the screen said 2500 mg "Over at least 2.5 hours".
+- **Now:** dose divided by 600 mg an hour (10 mg a minute), rounded up to the half hour, never under 1 hour. For 95 kg it says "Over at least 4.5 hours". For the 3 g maximum, 5 hours.
+- **Check:** `test/onboard-demos.test.mjs` runs every weight on the slider, 40 to 140 kg. None is faster than 10 mg a minute.
+- **On screen, source line:** now adds "Infusion time: FDA label, 10 mg/min or less, at least 60 minutes".
+- **Sources:** [vancomycin injection label, DailyMed, section 2.1](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=99e523d8-9bde-43cb-8434-497015e5dcbd): "over 60 minutes or greater"; "10 mg/min or less is associated with fewer infusion-related adverse reactions".
+  [2020 consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC7358040) supports the dose; no infusion time was found in it. Both were read by machine from stored copies; please open them.
 - The new intro shows no infusion time and must not until a doctor signs one here.
 
 Correct time or rate: ____________________  Name: ____________________  Reg. no.: ____________  Date: __________

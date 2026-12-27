@@ -2378,7 +2378,7 @@
     // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): an OGD and colonoscopy simulator with
     // drawn views (steer, photo set, mark and grade lesions: Forrest, Los Angeles, Paris, Boston). Default ON;
     // kill switch smd_endolab="0" or ?endolab=0. Content is ai_drafted: the overlay carries the draft mark.
-    { act: "endolab", ic: "gastroenterology", tt: "EndoVision", sub: "EndoSim scope trainer",
+    { act: "endolab", ic: "gastroenterology", anim: "endovision", tt: "EndoVision", sub: "EndoSim scope trainer",
       eligible: function () { try { var q = (location.search.match(/[?&]endolab=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_endolab") !== "0"; } catch (e) { return true; } } },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): the NEET-PG, INI-CET, NEET-SS and USMLE question
     // bank (vault/plans/PrepNucleus.md). ON for all (owner 2026-10-06); smd_prep="0" or ?prep=0 hides it.
@@ -2673,7 +2673,11 @@
 
     // Otós: the owner's triquetra mark (ear spiral, nose, throat; otos-logo.svg wraps the
     // trimmed transparent PNG, exact mark). Same alpha-mask pattern: forced white on the badge.
-    otos: '<img class="ai-brandmark ai-otos-img" src="/otos-logo.svg" alt="">'
+    otos: '<img class="ai-brandmark ai-otos-img" src="/otos-logo.svg" alt="">',
+
+    // EndoVision: the owner's EV knot mark (endovision-logo.svg wraps the trimmed transparent
+    // PNG, exact mark, approved as-is 2026-12-27). Same alpha-mask pattern: forced white on the badge.
+    endovision: '<img class="ai-brandmark ai-endovision-img" src="/endovision-logo.svg" alt="">'
   };
   /* Role box (owner, 2026-09-26): tools outside the user's role stay on Home but locked, after the
    * open ones, and explain themselves on tap. role-features.js owns the map; this is presentation
