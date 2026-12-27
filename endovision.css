@@ -268,3 +268,12 @@ body.dark .ev-classic:is(.edl-overlay,.erp-overlay) { color-scheme: dark; }
 body.dark .ev-classic .ev-home .ev-scope { box-shadow: inset 0 0 0 1px var(--line); }
 /* The picked tile already has a blue edge; the focus ring sits on that edge, not as a second ring outside it. */
 .ev-classic.edl-overlay .ev-home .ev-routes button:focus-visible { outline: 2px solid var(--brand); outline-offset: 0; }
+
+/* Owner's EndoVision EV-knot mark beside the module name on its hub header (approved as-is
+   2026-12-27). The mark is deep green; in light it stays green, on the dark scene it is
+   forced white like the home-tile badge. */
+.ev-classic .ev-home h1::before {
+  content: ""; display: inline-block; width: 30px; height: 32px; margin-right: 9px;
+  vertical-align: -5px; background: url(/endovision-logo.svg) center / contain no-repeat;
+}
+body.dark .ev-classic .ev-home h1::before { filter: brightness(0) invert(1); }
