@@ -46,6 +46,7 @@ test("the AI wording is in the Privacy Policy only; the login text stays as it w
   const read = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8"), html = read("index.html"), t = html.slice(html.indexOf('id="splashAckCheckbox"')), label = t.slice(0, t.indexOf("</label>"));
   assert.match(label, /<b>Privacy Notice<\/b>, and understand this is an educational aid/);
   for (const f of ["index.html", "privacy.html"]) assert.match(read(f), /By accepting the Privacy Notice you agree that what you enter in AI features is sent to these outside AI services/, f);
+  for (const f of ["index.html", "terms.html"]) assert.match(read(f), /What you enter in AI features is sent to outside AI services to prepare the answer, as described in the Privacy Policy/, f);
   assert.doesNotMatch(SRC, /DeepSeek|Runware runs/);
 });
 test("only requests that reach an outside AI are held", () => {
