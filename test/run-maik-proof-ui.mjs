@@ -194,7 +194,7 @@ try {
   await call("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
   await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  await call("Page.navigate", { url: `http://localhost:${PORT}/` });
+  await call("Page.navigate", { url: `http://localhost:${PORT}/?maikcite=0` });   // the first-pass citations; run-maik-cite2-ui.mjs covers the default
 
   ok(await until(`!!(window.SMD_askMaik && window.SMD_AI && window.SMD_MAIK_PROOF && window.SMD_MAIK_PROOF_FLAGS)`, 30000), "app, MaiK, and MaiK Proof loaded");
   ok(await ev(`SMD_MAIK_PROOF_FLAGS.on()`) === true, "smd_maik_proof defaults ON");
