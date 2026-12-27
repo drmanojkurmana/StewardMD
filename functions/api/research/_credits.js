@@ -36,6 +36,7 @@ import { TIER_CEILINGS } from "./_caps.js";
 import { refundCloudFallbackForJob } from "./_cloud_fallback.js";
 import { RUNWARE_DEEPSEEK_MODEL } from "../../_runware.js";
 import DRAFT_OPTIONS from "../../../research-draft-options.js";
+import { ensurePlanGrant } from "../../_research_plans.js";
 
 export { MT_PER_INR, inrToMt, mtToInr };
 
@@ -405,6 +406,9 @@ export async function pickInstitution(db, uid) {
 export async function availableCredits(db, env, uid, email) {
   const rate = usdInrRate(env);
   const store = walletStore(env);
+  /* ResearchMD plans (RMD_PLANS_ON): top the wallet up with this plan period's fixed AI allowance first.
+   * Every spend path calls this before reserving, so the allowance covers them all. Never throws. */
+  await ensurePlanGrant(env, uid, walletKeyFor(uid, email));
   const walletInr = store ? await getCredits(store, walletKeyFor(uid, email)) : 0;
   const walletMicroUsd = inrToMicroUsd(walletInr, rate);
   const institution = await pickInstitution(db, uid);

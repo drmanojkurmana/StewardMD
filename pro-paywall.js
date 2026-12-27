@@ -184,6 +184,7 @@
     if (body.pack) return "in.stewardmd.tokens." + body.pack;
     if (body.quotaPack) return "in.stewardmd." + body.quotaPack;   // care.25 / scribe.50 / msg.100 …
     if (body.msgTier) return "in.stewardmd.msg." + body.msgTier + ".monthly";   // Clinic Messaging
+    if (body.rmdPlan) return "in.stewardmd.rmd." + body.rmdPlan;   // ResearchMD plans
     return null;
   }
 

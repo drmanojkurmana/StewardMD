@@ -151,11 +151,14 @@ export async function runUserAi(ctx, projectId, purpose, system, prompt, refId, 
   const capBreach = await checkAiCaps(db, projectId, uid, quote, now);
   if (capBreach) return { error: err(429, capBreach.code, capBreach.message, requestId) };
   /* 3. Credits: available -> reserve. The reserve is the full tier ceiling. */
-  const credits = await availableCredits(db, env, uid, email);
-  if (credits.availableMicroUsd < quote)
+  /* The one free ResearchMD preview (RMD_PLANS_ON, _research_plans.js paperGate) is paid by us: no
+   * wallet check, no reserve, no charge. Caps above still apply; usage is still logged. */
+  const freePreview = ctx.rmdFreePreview === true;
+  const credits = freePreview ? null : await availableCredits(db, env, uid, email);
+  if (!freePreview && credits.availableMicroUsd < quote)
     return { error: err(402, "insufficient_credits",
       opts.insufficientMessage || "Not enough research credits for this AI suggestion.", requestId) };
-  const reservation = await reserveCredits(db, env, uuid, { uid, email, jobId: refId, quote });
+  const reservation = freePreview ? null : await reserveCredits(db, env, uuid, { uid, email, jobId: refId, quote });
   /* 4. One provider call through the existing facade. No tools. */
   const meta = {};
   let text;
@@ -165,7 +168,7 @@ export async function runUserAi(ctx, projectId, purpose, system, prompt, refId, 
     if (opts && Number.isFinite(opts.deadlineMs) && opts.deadlineMs > 0) callOpts.deadlineMs = opts.deadlineMs;
     text = await callGemini(env, [{ text: prompt }], maxOut, callOpts);
   } catch (e) {
-    await releaseCredits(db, uuid, reservation);
+    if (reservation) await releaseCredits(db, uuid, reservation);
     return { error: err(502, "ai_provider_error", "The AI service could not complete this request. Try again.", requestId) };
   }
   /* 5. Log actual usage (metadata only) and settle; release the rest. */
@@ -176,7 +179,7 @@ export async function runUserAi(ctx, projectId, purpose, system, prompt, refId, 
   const actual = aiActualMicroUsd(env, usedModel, inTok, outTok);
   await db.prepare("INSERT INTO research_ai_usage (id,project_id,user_id,job_id,step,tier,model,tokens_in,tokens_out,cost_micro_usd,ts) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
     .bind(uuid("aiu_"), projectId, uid, refId, purpose, tier, usedModel, inTok, outTok, actual, Date.now()).run();
-  await settleCredits(db, env, uuid, reservation, actual);
+  if (reservation) await settleCredits(db, env, uuid, reservation, actual);
   await audit(db, projectId, uid, "ai_call", refId, { tier, model: usedModel, purpose, tokensIn: inTok, tokensOut: outTok, costMicroUsd: actual });
   const rate = usdInrRate(env);
   return {

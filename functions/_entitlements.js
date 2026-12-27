@@ -10,6 +10,7 @@ import { usageKv } from "./_usage.js";
 // bindings are only dereferenced inside function bodies below, never at module-eval time.
 import { featureKeys, featureAllowed, FEATURE_REGISTRY } from "./_features.js";
 import { cfgFlag } from "./_billingcfg.js";
+import { rmdPurchasePatch } from "./_research_plans.js";
 
 // Pricing/billing roles. intern & resident & student = trainees (educational V2 Beta content on);
 // physician / physician_pro = attending (clinical V1); co_resident = the ₹299 two-account plan whose
@@ -102,6 +103,8 @@ export function purchasePatch(record, planKey, opts, now) {
   opts = opts || {};
   const days = opts.days != null ? +opts.days : (+opts.months || 1) * 30;
   const ms = Math.max(1, Math.round(days)) * DAY_MS;
+  const rmd = rmdPurchasePatch(record, planKey, opts, now);
+  if (rmd) return rmd;   // a ResearchMD plan: never a tier
   if (String(planKey || "").trim().toLowerCase() === "addon:onco") {
     return { oncoAddonExp: Math.max(+(record && record.oncoAddonExp) || 0, now) + ms };
   }

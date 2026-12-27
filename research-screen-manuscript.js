@@ -858,6 +858,7 @@
     if (code && PO_ERROR_MESSAGES[code]) {
       return PO_ERROR_MESSAGES[code];
     }
+    if (code === "paper_credit_needed" || code === "paper_preview") return err.message || "Writing papers needs a ResearchMD plan.";
     if (err.status === 402) {
       return PO_ERROR_MESSAGES.insufficient_credits;
     }
@@ -2931,7 +2932,7 @@
         });
       }
       draftPromise.then(function (resp) {
-        if (resp.status >= 200 && resp.status < 300 && resp.data && resp.data.draft && resp.data.draft.sections) {
+        if (resp.status >= 200 && resp.status < 300 && resp.data && !resp.data.preview && resp.data.draft && resp.data.draft.sections) {
           var secMap = resp.data.draft.sections;
           var fullDraftText = "";
           var draftedHeadings = [];

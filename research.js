@@ -502,6 +502,7 @@
             try { data = JSON.parse(data); } catch (ex) {}
           }
           var statusCode = (res && res.status) || 200;
+          var rpe = rmdPaywallErr(statusCode, data); if (rpe) throw rpe;
           if (statusCode >= 400 || statusCode === 0) {
             var env = (data && data.error) || {};
             var err = new Error(stripRawErrorText(env.message) || friendlyStatusMsg(statusCode));
@@ -520,6 +521,7 @@
         return res.text().then(function (txt) {
           var data = null;
           try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+          var rpe = rmdPaywallErr(res.status, data); if (rpe) throw rpe;
           if (!res.ok) {
             var env = (data && data.error) || {};
             var err = new Error(stripRawErrorText(env.message) || friendlyStatusMsg(res.status));
@@ -646,6 +648,20 @@
     });
   }
 
+  /* ResearchMD plans (2026-12-28): a paper draft refused for a plan, or the one free preview, opens the plans
+   * sheet. The preview comes back as an error so no screen saves the cut draft as the manuscript. */
+  function rmdPaywallErr(status, data) {
+    if (!data || data.paywall !== "research") return null;
+    var P = G.SMD_RMD_PAYWALL;
+    if (data.preview === true) {
+      try { if (P) P.onPreview(data); } catch (e) {}
+      var pe = new Error("Your free preview is ready. Pick a plan to write the full paper.");
+      pe.status = 402; pe.code = "paper_preview"; pe.body = data;
+      return pe;
+    }
+    if (status === 402) { try { if (P) P.onBlock(data); } catch (e) {} }
+    return null;
+  }
   SMD.api = { request: apiRequest, upload: apiUpload };
   /* A tutorial reopened after the app was closed needs its practice server too,
    * not only one launched in this session. research-tutorial.js loads first. */
@@ -729,6 +745,9 @@
     if (code === "search_failed") {
       return { message: "The database search could not finish. Narrow your query or try another database.", action: "retry", actionLabel: "Try again" };
     }
+    if (code === "paper_credit_needed" || code === "paper_preview") {
+      return { message: e.message || "Writing papers needs a ResearchMD plan.", action: "rmdplans", actionLabel: "See plans" };
+    }
     if (code === "insufficient_credits" || status === 402) {
       return { message: "You need more MaiK tokens for this step.", action: "credits", actionLabel: "Add tokens" };
     }
@@ -802,6 +821,8 @@
       // Client-side validation error: guide the user to fix fields; never show a useless Try again button.
     } else if (f.action === "signin") {
       h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="signin">' + esc(f.actionLabel) + '</button>';
+    } else if (f.action === "rmdplans") {
+      h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="rmdplans">' + esc(f.actionLabel) + '</button>';
     } else if (f.action === "credits") {
       h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="credits">' + esc(f.actionLabel) + '</button>';
     } else if (f.action === "save-or-back") {
@@ -4594,6 +4615,8 @@
     if (act === "signin") {
       if (G.SMD_EMAIL_AUTH && G.SMD_EMAIL_AUTH.openEmail) G.SMD_EMAIL_AUTH.openEmail();
       else if (G.SMD_openProfile) G.SMD_openProfile();
+    } else if (act === "rmdplans") {
+      if (G.SMD_RMD_PAYWALL) G.SMD_RMD_PAYWALL.open({});
     } else if (act === "credits") {
       navigate("credits", {});
     } else if (act === "projects") {
