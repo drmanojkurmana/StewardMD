@@ -19,6 +19,9 @@ def clear(x0, x1, y0, y1, z0, z1, big=1.2):   # takes away what stands in this b
         if x0 < c.x < x1 and y0 < c.y < y1 and z0 < c.z < z1 and max(hi-lo) < big: bpy.data.objects.remove(o); n += 1
     print('cleared', n, flush=True)
 def keep_lamp(fn, *a): return fn(*a)
+def softfill():   # the lamps that fill a room never show as pale squares in its window glass
+    for o in bpy.context.scene.objects:
+        if o.type == 'LIGHT' and o.data.type == 'AREA': o.visible_glossy = False; o.visible_transmission = False
 def sweep(x0, x1, y0, y1, z):   # takes grouped things (stethoscope, tea) off a table so the tools have it to themselves
     D(); dg = bpy.context.evaluated_depsgraph_get(); L = set()
     for i in dg.object_instances:
@@ -27,13 +30,13 @@ def sweep(x0, x1, y0, y1, z):   # takes grouped things (stethoscope, tea) off a 
         if x0 < c.x < x1 and y0 < c.y < y1 and z-.02 < c.z < z+.2: L.add(i.parent.original.name)
     [bpy.data.objects.remove(bpy.data.objects[n]) for n in L]; print('SWEPT', len(L))
 def ward():
-    s_a.ward(); clear(-.30, .84, 4.18, 4.85, .781, 1.6); clear(-.45, .5, 4.25, 4.5, .781, .9); sweep(-.3, .6, 4.18, 4.8, .782); area((0, 3.2, 2.9), (0, 4.6, .8), (1.2, .6), 14, '#ffd9ab')
+    s_a.ward(); clear(-.30, .84, 4.18, 4.85, .781, 1.6); clear(-.45, .5, 4.25, 4.5, .781, .9); sweep(-.3, .6, 4.18, 4.8, .782); area((0, 3.2, 2.9), (0, 4.6, .8), (1.2, .6), 14, '#ffd9ab'); softfill()
 def duty():
     s_duty.build(); clear(-.52, .86, .9, 1.72, .762, 1.5); clear(-.35, 1.3, -.5, .93, .02, 1.4, 1.6)
 def er():
     s_a.er(); world((.50, .66, .92), 1.5); sun(38, 205, 5.0, '#ffe6c2', .6); st = metal('#c9cdcf', .25, 'ertable'); box(1.55, .62, .03, (.1, -.80, .90), st, r=.006); box(1.5, .56, .02, (.1, -.80, .28), st, r=.004); [cyl(.016, .90, (.1+a*.72, -.80+b*.27, 0), st) for a in (-1, 1) for b in (-1, 1)]; area((.1, -1.6, 2.8), (.1, -.8, .9), (1, .6), 10, '#fff4e6')
 def clinic():
-    s_d.clinic(); clear(-.52, .74, .55, 1.27, .772, 1.5); sweep(-.4, .6, .55, 1.27, .772); clear(-.9, 1.0, -.45, .5, .02, 1.3, 1.4); ch = asset('chair', s_duty.chair); [put(ch, (x, y, 0), pi+a) for x, y, a in ((-1.32, -.15, 1.0), (1.42, -.1, -1.0))]
+    s_d.clinic(); clear(-.95, .74, .55, 1.27, .772, 1.6); sweep(-.4, .6, .55, 1.27, .772); clear(-.9, 1.0, -.45, .5, .02, 1.3, 1.4); ch = asset('chair', s_duty.chair); [put(ch, (x, y, 0), pi+a) for x, y, a in ((-1.32, -.15, 1.0), (1.42, -.1, -1.0))]; softfill()
 def consult():
     s_e.talk(); clear(-2.3, 2.3, .2, 1.5, .03, 1.45, 1.5); w = wood('#5d3820', '#341d0f', '#7d5030', 'execdesk', 0, .28, 1, .35); v = wood('#54321c', '#2f1a0d', '#70472a', 'execdesk2', 2, .34); lt = fabric('#4a3a2e', 'execleather', 200, .5)
     box(2.0, .92, .045, (0, .95, .725), w, r=.01, seg=3); [box(.46, .84, .70, (s*.74, .95, .025), v, r=.006) for s in (-1, 1)]; box(1.05, .03, .55, (0, 1.2, .17), v, r=.004); ch = asset('chair', s_duty.chair); put(ch, (.1, 1.72, 0), .1); [put(ch, (x, y, 0), pi+a) for x, y, a in ((-1.45, -.05, .9), (1.45, -.05, -.9))]
@@ -222,6 +225,9 @@ def noglare():
 OUT = (0, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.2); GHP = [((5.4, -48, 7.6), (.3, 0, 7.4)), ((4.6, -34, 4.4), (.2, 0, 6.4)), ((4.1, -23, 2.4), (.2, 0, 5.4)), ((3.75, -14.2, 1.9), (.1, 0, 4.5)), ((3.55, -9.0, 1.85), (0, 0, 3.7)), ((1.7, -5.9, 2.15), (0, 1.5, 3.0)), ((.3, -3.2, 2.62), (0, 6, 2.8)), ((0, .6, 2.62), (0, 14, 2.6)), ((0, 4.4, 2.6), (.1, 17, 2.5))]
 GHC = [((1.2, -24, 3.6), (0, 0, 4.2)), ((.9, -17, 3.0), (0, 0, 3.6)), ((.6, -11, 2.75), (0, 2, 3.2)), ((.3, -6.5, 2.65), (0, 6, 2.75)), ((.1, -3, 2.62), (0, 10, 2.62)), ((0, .6, 2.62), (0, 14, 2.6)), ((0, 4.4, 2.6), (0, 17, 2.5))]; CEN = (0, 1, 2, 3, 4, 4.9)   # straight up the middle, level
 RP = [((1.7, -3.75, 1.66), (-.7, 1.2, 1.15)), ((1.15, -3.4, 1.63), (-.35, 1.1, 1.12)), ((.5, -2.95, 1.6), (0, .9, 1.08)), ((.1, -2.5, 1.55), (.1, .8, 1.03))]; R3 = (0, .75, 1.5, 2.25, 3); SX = lambda e: (RP, R3, (1, 3), e)
+def paedday():   # the children's ward: a child's bed at the window; the big incubator stands by the wall, so the small one on the table has no twin behind it
+    src = inspect.getsource(s_b.paed); a = "incubator((-.28, .72, 0), .12);"; assert a in src
+    src = src.replace(a, "incubator((-1.85, -.75, 0), 1.45); hbed((-.05, 1.12, 0), 0, '#e3b04b', .5, seed=5);"); s_b.__dict__.setdefault('hbed', __import__('s_a').hbed); exec(src, s_b.__dict__); s_b.paed()
 def erday():   # casualty by day: the same room, its ambulance doors closed and frosted, bright with daylight behind them (one plain surface, so nothing thin can break up)
     s_a.er(); al = metal('#c2c6c8', .35, 'eralu'); Y = 3.4
     for o in [o for o in bpy.data.objects if o.name.startswith('pane')]: bpy.data.objects.remove(o)
@@ -232,7 +238,7 @@ def erday():   # casualty by day: the same room, its ambulance doors closed and 
     area((0, Y-.25, 1.3), (0, -1, .9), (2.3, 2.0), 45, '#eaf2ff'); world((.35, .42, .5), .5); st = metal('#c9cdcf', .25, 'ertable'); box(1.55, .62, .03, (.1, -.80, .90), st, r=.006); box(1.5, .56, .02, (.1, -.80, .28), st, r=.004); [cyl(.016, .90, (.1+a*.72, -.80+b*.27, 0), st) for a in (-1, 1) for b in (-1, 1)]; area((.1, -1.6, 2.8), (.1, -.8, .9), (1, .6), 10, '#fff4e6')
 
 R4 = (0, .5, 1, 1.5, 2, 2.5, 3)
-SC = {   'med': (dep(medward, 'wood', (-1.6, 1.25, -1.35, .45)), *SX(.55)), 'surg': (dep(s_a.surg), *SX(.3)), 'anaes': (dep(s_b.anaesroom), *SX(.3)), 'ob': (dep(s_b.ob, 'wood'), *SX(.3)), 'paed': (dep(s_b.paed, 'wood'), *SX(.3)), 'icu': (dep(s_a.icu), *SX(.3)), 'ortho': (dep(s_d.ortho), *SX(.45)), 'ent': (dep(s_d.ent, 'wood'), *SX(.45)), 'eye': (dep(s_d.eye, 'wood'), *SX(.75)), 'ct': (dep(s_d.radio), *SX(.3)), 'phcroom': (phcroom, [((1.7, -3.75, 1.64), (-.7, 1.2, 1.1)), ((1.15, -3.4, 1.6), (-.35, 1.1, 1.05)), ((.5, -2.95, 1.54), (0, .9, .98)), ((.1, -2.55, 1.47), (.1, .8, 1.0))], R3, (1, 3), .35), 'cath': (dep(s_d.cath), *SX(.45)),
+SC = {   'med': (dep(medward, 'wood', (-1.6, 1.25, -1.35, .45)), *SX(.55)), 'surg': (dep(s_a.surg), *SX(.3)), 'anaes': (dep(s_b.anaesroom), *SX(.3)), 'ob': (dep(s_b.ob, 'wood'), *SX(.3)), 'paed': (dep(paedday, 'wood'), *SX(.3)), 'icu': (dep(s_a.icu), *SX(.3)), 'ortho': (dep(s_d.ortho), *SX(.45)), 'ent': (dep(s_d.ent, 'wood'), *SX(.45)), 'eye': (dep(s_d.eye, 'wood'), *SX(.75)), 'ct': (dep(s_d.radio), *SX(.3)), 'phcroom': (phcroom, [((1.7, -3.75, 1.64), (-.7, 1.2, 1.1)), ((1.15, -3.4, 1.6), (-.35, 1.1, 1.05)), ((.5, -2.95, 1.54), (0, .9, .98)), ((.1, -2.55, 1.47), (.1, .8, 1.0))], R3, (1, 3), .35), 'cath': (dep(s_d.cath), *SX(.45)),
  # scene, road, stops on the road, stops with a look to both sides, exposure
  'college': (c2.college2, None, None, None, None),
  'gh-gold': (gh_gold, GHC, CEN, (.8, 3), .25), 'gh-night': (gh_night, GHC, CEN, (.8, 3), .35),
