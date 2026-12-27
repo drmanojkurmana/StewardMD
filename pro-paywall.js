@@ -99,13 +99,26 @@
   /* The per-day hero line. The WORDS are fixed here; the NUMBER is always recomputed from the
    * server price for the selected cycle, so a KV price override moves the figure and leaves the
    * comparison alone. A tier with no entry shows the bare "\u20b9N a day" and invents nothing. */
-  var TIER_DAY_NOTE = {
-    student: "Less than a cup of chai.",
-    coresident: "Split with your co-resident.",
-    pro: "Less than a samosa.",
-    physician: "Less than a samosa, and it runs your clinic.",
-    physicianpro: "One consultation fee covers your month.",
-  };
+  /* Everyday spends a doctor in India makes without thinking (owner 2026-12-27: "compare our daily price to daily
+   * activities"). Rupees are ordinary city prices, kept on the low side so "less than" stays true almost everywhere.
+   * The comparison is PICKED FROM THE PRICE: only an item that costs more than the per-day figure can be named, so a
+   * KV price edit can never make the line false (the old fixed "Less than a samosa" was false at Rs 50 a day).
+   * It rotates once a day among the items up to about three times the daily price. Never used on a decline button:
+   * shaming the "no" choice is "confirmshaming" under the CCPA dark-patterns guidelines (2023). */
+  var EVERYDAY = [
+    [10, "a cutting chai"], [15, "a samosa"], [20, "a vada pav"], [20, "a bottle of water"],
+    [30, "a plate of pani puri"], [40, "a cold drink"], [60, "a masala dosa"], [80, "an auto ride across town"],
+    [95, "a litre of petrol"], [120, "a thali"], [150, "a coffee at a café"], [200, "a movie ticket"], [250, "a pizza"]
+  ];
+  function everydayFor(perDayInr, day) {
+    var d = Math.max(0, +perDayInr || 0), pool = [], i;
+    for (i = 0; i < EVERYDAY.length; i++) if (EVERYDAY[i][0] > d && (EVERYDAY[i][0] <= d * 3 || !pool.length)) pool.push(EVERYDAY[i][1]);
+    if (!pool.length) return "";
+    var n = day == null ? Math.floor(Date.now() / 86400000) : +day;   // same line all day, a new one tomorrow
+    return pool[((n % pool.length) + pool.length) % pool.length];
+  }
+  var TIER_DAY_SUFFIX = { physician: ", and it runs your clinic", physicianpro: ", and we host your clinic" };
+  function dayNote(id, t) { var it = everydayFor(perDay(t)); return it ? "Less than " + it + (TIER_DAY_SUFFIX[id] || "") + "." : ""; }
   var TIER_BLURB = {
     student: "Full MaiK AI · voice dictation · every CliniX system",
     coresident: "2 accounts · shared AI pool",
@@ -282,7 +295,7 @@
     var d = perDay(t), each = seatsOf(t) > 1 ? " each" : "";
     return d >= 1 ? ("₹" + d.toLocaleString("en-IN") + " a day" + each) : ("Under ₹1 a day" + each);
   }
-  function perDayLine(id, t) { var n = TIER_DAY_NOTE[id]; return perDayTxt(t) + "." + (n ? " " + n : ""); }
+  function perDayLine(id, t) { var n = dayNote(id, t); return perDayTxt(t) + "." + (n ? " " + n : ""); }
   function spendLine(id, t) { var m = TIER_SPEND[effCycle(t)] || TIER_SPEND.monthly; return (m && m[id]) || ""; }
   function autopayFlagOn() {
     try {
@@ -911,7 +924,7 @@
   // Force a token refresh so isPro() picks up a just-granted `pro` claim, then re-check status.
   function refresh() { return token(true).then(function () { return api("/api/billing/status").then(function (x) { _status = x.d || {}; if (_root) paint(); return _status; }); }); }
 
-  function attach() { if (!window.SMD_PRO) return setTimeout(attach, 300); window.SMD_PRO.openPaywall = openPaywall; window.SMD_PRO.openAiLimit = openAiLimit; window.SMD_PRO.openTopUp = openTopUp; window.SMD_PRO.refresh = refresh; window.SMD_PRO.buy = doBuy; window.SMD_PRO.buySubscription = doBuySub; }
+  function attach() { if (!window.SMD_PRO) return setTimeout(attach, 300); window.SMD_PRO.openPaywall = openPaywall; window.SMD_PRO.openAiLimit = openAiLimit; window.SMD_PRO.openTopUp = openTopUp; window.SMD_PRO.refresh = refresh; window.SMD_PRO.buy = doBuy; window.SMD_PRO.buySubscription = doBuySub; window.SMD_PRO.everydayFor = everydayFor; }
   attach();
 
   // One central interceptor for the "AI limit hit" sheet: watch AI responses and, on a 429

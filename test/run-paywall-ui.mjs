@@ -107,7 +107,7 @@ try {
   ok(/₹7,490/.test(phyA), "Physician annual price ₹7,490 from the payload: " + JSON.stringify(phyA.split("\n").slice(0, 4)));
   ok(/₹17,988/.test(phyA), "true anchor ₹17,988 struck through (regular 1499 x 12)");
   ok(/SAVE 58%/.test(phyA), "SAVE 58% computed from regular");
-  ok(/₹21 a day\. Less than a samosa, and it runs your clinic\./.test(phyA), "per-day hero line, annual");
+  ok(/₹21 a day\. Less than (a|an) [a-z ]+, and it runs your clinic\./.test(phyA), "per-day hero line, annual, names an everyday spend");
   ok(/Runs your clinic: queue, billing, recovery calls, and notes that think with you\./.test(phyA), "benefit line");
   // SMD-09: every piece of text on the plans sheet uses the Apple system font (no serif prices or title),
   // and the sheet is capped below the status bar / Dynamic Island (safe-area aware).
@@ -136,7 +136,7 @@ try {
   ok(await selected() === "physicianpro", "Physician Pro selected");
   ok(/Subscribe to Physician Pro · ₹899\/month/.test(String(await ctaText())), "CTA follows the card: " + JSON.stringify(await ctaText()));
   const ppro = String(await cardText("physicianpro"));
-  ok(/₹30 a day\. One consultation fee covers your month\./.test(ppro), "Physician Pro per-day line");
+  ok(/₹30 a day\. Less than (a|an) [a-zé ]+, and we host your clinic\./.test(ppro), "Physician Pro per-day line names an everyday spend");
 
   // ── reveal the trainee tiers ──────────────────────────────────────────────
   await tap('[data-pp="showall"]');
@@ -150,8 +150,8 @@ try {
   ok(await selected() === "student", "the student button selects Trainee");
   ok(await cardCount() === 5, "the link reveals Trainee and Co-Resident (" + await cardCount() + " cards)");
   const stu = String(await cardText("student")), co = String(await cardText("coresident"));
-  ok(/₹7 a day\. Less than a cup of chai\./.test(stu), "Trainee per-day line: " + JSON.stringify(stu.split("\n").slice(0, 4)));
-  ok(/₹5 a day each\. Split with your co-resident\./.test(co), "Co-Resident per-day line, per seat");
+  ok(/₹7 a day\. Less than (a cutting chai|a samosa|a vada pav|a bottle of water)\./.test(stu), "Trainee per-day line: " + JSON.stringify(stu.split("\n").slice(0, 4)));
+  ok(/₹5 a day each\. Less than (a cutting chai|a samosa)\./.test(co), "Co-Resident per-day line, per seat, names an everyday spend");
   await tap('[data-pp="tier"][data-tier="student"]');
   await sleep(150);
   ok(/Subscribe to Trainee · ₹199\/month/.test(String(await ctaText())), "every tier stays buyable: " + JSON.stringify(await ctaText()));
