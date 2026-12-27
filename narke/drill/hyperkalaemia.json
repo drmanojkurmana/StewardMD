@@ -1,0 +1,111 @@
+{
+  "id": "hyperkalaemia", "kind": "drill", "level": "resident", "review": "ai_drafted", "timeLimitSec": 540,
+  "title": { "en": "Hyperkalaemia under anaesthesia drill", "hi": "एनेस्थीसिया में हाइपरकलेमिया ड्रिल" },
+  "scenario": {
+    "en": "A 35-year-old man, 70 kg, has 40% burns from 12 days ago. He is back for debridement and grafting. A rapid sequence induction used propofol and suxamethonium. Two minutes later the ECG changes. Teaching scenario, not a real patient.",
+    "hi": "35 वर्षीय पुरुष, 70 kg, 12 दिन पहले 40% जल गया था। वह डीब्राइडमेंट और ग्राफ़्टिंग के लिए फिर आया है। रैपिड सीक्वेंस इंडक्शन प्रोपोफोल और सक्सामेथोनियम से हुआ। 2 मिनट बाद ECG बदल जाता है। यह शिक्षण परिदृश्य है, असली मरीज़ नहीं।"
+  },
+  "sources": [
+    { "label": "StewardMD Clinical Protocols: Hyperkalaemia", "path": "kb/clinical-protocols/hyperkalaemia.json" },
+    { "label": "StewardMD Clinical Protocols: Adult cardiac arrest (ALS/ACLS)", "path": "kb/clinical-protocols/adult-cardiac-arrest.json" },
+    { "label": "StewardMD Clinical Protocols: Rapid sequence intubation", "path": "kb/clinical-protocols/rapid-sequence-intubation.json" },
+    { "label": "Resuscitation Council UK. 2025 Special circumstances guidelines (hyperkalaemia)", "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines" }
+  ],
+  "stages": [
+    { "id": "recognise", "src": 2, "timeSec": 45,
+      "vitals": { "hr": 52, "bp": "84/46", "spo2": 99 },
+      "prompt": { "en": "The T waves are tall and peaked and the QRS is widening. HR 52/min, BP 84/46 mmHg. What is going on and what do you do first?", "hi": "T तरंगें ऊँची और नुकीली हैं और QRS चौड़ा हो रहा है। HR 52/min, BP 84/46 mmHg। क्या हो रहा है और पहले क्या करेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "calcium",
+          "text": { "en": "Suxamethonium hyperkalaemia. Declare an emergency, call for help, stop surgery, give 100% O2 and send a blood gas for potassium now.", "hi": "सक्सामेथोनियम से हाइपरकलेमिया। इमरजेंसी घोषित करें, मदद बुलाएँ, सर्जरी रोकें, 100% O2 दें और अभी पोटैशियम के लिए ब्लड गैस भेजें।" },
+          "feedback": { "en": "Suxamethonium is contraindicated in burns or crush injury after 24 to 48 hours. Treat the ECG, do not wait for the lab.", "hi": "जलने या क्रश इंजरी के 24 से 48 घंटे बाद सक्सामेथोनियम वर्जित है। ECG का इलाज करें, लैब का इंतज़ार न करें।" } },
+        { "id": "b", "correct": false, "next": "sinewave",
+          "text": { "en": "It is propofol hypotension. Give a vasopressor and let surgery start.", "hi": "यह प्रोपोफोल से BP गिरना है। वैसोप्रेसर दें और सर्जरी शुरू होने दें।" },
+          "feedback": { "en": "Propofol does not peak the T waves or widen the QRS. In a burns patient after suxamethonium, think potassium.", "hi": "प्रोपोफोल T तरंगें नुकीली या QRS चौड़ा नहीं करता। सक्सामेथोनियम के बाद जले मरीज़ में पोटैशियम सोचें।" } },
+        { "id": "c", "correct": false, "next": "sinewave",
+          "text": { "en": "Give atropine for the slow rate and watch.", "hi": "धीमी गति के लिए एट्रोपिन दें और देखें।" },
+          "feedback": { "en": "The slow rate comes from the potassium. Atropine does not protect the heart; calcium does.", "hi": "धीमी गति पोटैशियम से है। एट्रोपिन हृदय की रक्षा नहीं करता; कैल्शियम करता है।" } }
+      ] },
+    { "id": "sinewave", "src": 0, "timeSec": 30,
+      "vitals": { "hr": 38, "bp": "62/30" },
+      "prompt": { "en": "One minute later the QRS merges into a sine wave. BP 62/30 mmHg. What now?", "hi": "1 मिनट बाद QRS साइन वेव जैसा हो गया। BP 62/30 mmHg। अब क्या?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "shift",
+          "text": { "en": "Call for help and give calcium chloride 10% 10 mL IV over 5 minutes at once. Get the defibrillator ready.", "hi": "मदद बुलाएँ और तुरंत कैल्शियम क्लोराइड 10% 10 mL IV, 5 मिनट में दें। डिफ़िब्रिलेटर तैयार रखें।" },
+          "feedback": { "en": "Late but right. A sine wave is peri-arrest. Calcium buys time while you lower the potassium.", "hi": "देर से, पर सही। साइन वेव अरेस्ट से ठीक पहले की हालत है। पोटैशियम घटाने तक कैल्शियम समय देता है।" } },
+        { "id": "b", "correct": false, "next": "arrest",
+          "text": { "en": "Wait for the laboratory potassium to confirm.", "hi": "लैब के पोटैशियम की पुष्टि का इंतज़ार करें।" },
+          "feedback": { "en": "Never delay treatment when the ECG shows changes. Waiting here ends in arrest.", "hi": "ECG में बदलाव हों तो इलाज में कभी देरी न करें। यहाँ इंतज़ार का अंत अरेस्ट है।" } }
+      ] },
+    { "id": "calcium", "src": 0, "timeSec": 45,
+      "prompt": { "en": "Help is coming. The blood gas shows K+ 7.8 mmol/L. How do you protect the heart?", "hi": "मदद आ रही है। ब्लड गैस में K+ 7.8 mmol/L है। हृदय की रक्षा कैसे करेंगे?" },
+      "vitals": { "hr": 48, "bp": "80/44", "k": { "label": { "en": "K+ (mmol/L)", "hi": "K+ (mmol/L)" }, "value": 7.8 } },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "shift",
+          "text": { "en": "Calcium chloride 10% 10 mL IV over 5 minutes through a good vein. Repeat if the ECG does not improve.", "hi": "अच्छी नस से कैल्शियम क्लोराइड 10% 10 mL IV, 5 मिनट में। ECG न सुधरे तो दोहराएँ।" },
+          "feedback": { "en": "This is peri-arrest, so calcium chloride. Outside peri-arrest the protocol uses calcium gluconate 10% 30 mL IV over 10 minutes. Calcium does not lower potassium.", "hi": "यह अरेस्ट से ठीक पहले की हालत है, इसलिए कैल्शियम क्लोराइड। इसके बाहर प्रोटोकॉल कैल्शियम ग्लूकोनेट 10% 30 mL IV, 10 मिनट में देता है। कैल्शियम पोटैशियम कम नहीं करता।" } },
+        { "id": "b", "correct": false, "next": "shift",
+          "text": { "en": "One 10 mL ampoule of calcium gluconate 10%.", "hi": "कैल्शियम ग्लूकोनेट 10% की एक 10 mL एम्प्यूल।" },
+          "feedback": { "en": "Underdosing is a known pitfall. One 10 mL ampoule of 10% gluconate holds only 2.2 mmol calcium. The gluconate dose is 30 mL.", "hi": "कम खुराक एक जानी-मानी गलती है। 10% ग्लूकोनेट की एक 10 mL एम्प्यूल में केवल 2.2 mmol कैल्शियम है। ग्लूकोनेट की खुराक 30 mL है।" } },
+        { "id": "c", "correct": false, "next": "shift",
+          "text": { "en": "Sodium bicarbonate first, then decide on calcium.", "hi": "पहले सोडियम बाइकार्बोनेट, फिर कैल्शियम के बारे में सोचें।" },
+          "feedback": { "en": "Bicarbonate is not routine and does not protect the myocardium. Calcium comes first.", "hi": "बाइकार्बोनेट नियमित नहीं है और हृदय की मांसपेशी को नहीं बचाता। पहले कैल्शियम।" } }
+      ] },
+    { "id": "shift", "src": 0, "timeSec": 60,
+      "prompt": { "en": "The QRS narrows a little. How do you move potassium into the cells?", "hi": "QRS थोड़ा संकरा हुआ। पोटैशियम को कोशिकाओं में कैसे ले जाएँगे?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "ventilate",
+          "text": { "en": "10 units soluble (regular) insulin with 25 g glucose IV (50 mL of 50% glucose) into a large vein. Check glucose first and keep checking it.", "hi": "बड़ी नस में 10 units सॉल्यूबल (रेगुलर) इंसुलिन के साथ 25 g ग्लूकोज़ IV (50% ग्लूकोज़ का 50 mL)। पहले ग्लूकोज़ जाँचें और जाँचते रहें।" },
+          "feedback": { "en": "Insulin with glucose is the main shift therapy. Watch blood glucose for 6 hours, because hypoglycaemia is common.", "hi": "ग्लूकोज़ के साथ इंसुलिन मुख्य शिफ़्ट इलाज है। 6 घंटे ब्लड ग्लूकोज़ देखें, क्योंकि हाइपोग्लाइसीमिया आम है।" } },
+        { "id": "b", "correct": false, "next": "ventilate",
+          "text": { "en": "Salbutamol alone through the circuit.", "hi": "सर्किट से केवल सालब्यूटामोल।" },
+          "feedback": { "en": "Salbutamol is an adjunct only, never the sole therapy. Give insulin with glucose.", "hi": "सालब्यूटामोल केवल सहायक है, अकेला इलाज कभी नहीं। ग्लूकोज़ के साथ इंसुलिन दें।" } },
+        { "id": "c", "correct": false, "next": "ventilate",
+          "text": { "en": "Insulin 10 units IV with no glucose, to save time.", "hi": "समय बचाने के लिए बिना ग्लूकोज़ के इंसुलिन 10 units IV।" },
+          "feedback": { "en": "Insulin without glucose causes severe hypoglycaemia under anaesthesia, where you cannot see the signs. Always give the glucose.", "hi": "बिना ग्लूकोज़ के इंसुलिन से एनेस्थीसिया में गंभीर हाइपोग्लाइसीमिया होता है, जिसके लक्षण दिखते नहीं। ग्लूकोज़ हमेशा दें।" } }
+      ] },
+    { "id": "ventilate", "src": 0, "timeSec": 45,
+      "vitals": { "etco2": { "label": { "en": "EtCO2 (mmHg)", "hi": "EtCO2 (mmHg)" }, "value": 52 } },
+      "prompt": { "en": "EtCO2 is 52 mmHg and the gas shows a mixed acidosis. Fluids are running. What else do you change?", "hi": "EtCO2 52 mmHg है और गैस में मिश्रित एसिडोसिस है। फ़्लूइड चल रहे हैं। और क्या बदलेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "arrest",
+          "text": { "en": "Increase minute ventilation to correct the respiratory acidosis. Stop any potassium-containing infusion. Ask for the renal or critical care team.", "hi": "रेस्पिरेटरी एसिडोसिस ठीक करने के लिए मिनट वेंटिलेशन बढ़ाएँ। पोटैशियम वाला कोई भी इन्फ़्यूज़न रोकें। रीनल या क्रिटिकल केयर टीम बुलाएँ।" },
+          "feedback": { "en": "Acidosis pushes potassium out of cells. Removal (binders, dialysis) comes later and needs the specialist team.", "hi": "एसिडोसिस पोटैशियम को कोशिकाओं से बाहर निकालता है। पोटैशियम हटाना (बाइंडर, डायलिसिस) बाद में आता है और इसके लिए विशेषज्ञ टीम चाहिए।" } },
+        { "id": "b", "correct": false, "next": "arrest",
+          "text": { "en": "Reduce ventilation so the EtCO2 rises and supports the BP.", "hi": "वेंटिलेशन कम करें ताकि EtCO2 बढ़े और BP सँभले।" },
+          "feedback": { "en": "More CO2 means more acidosis and a higher potassium. Ventilate more, not less.", "hi": "ज़्यादा CO2 का मतलब ज़्यादा एसिडोसिस और ज़्यादा पोटैशियम। वेंटिलेशन बढ़ाएँ, घटाएँ नहीं।" } }
+      ] },
+    { "id": "arrest", "src": 1, "timeSec": 60,
+      "vitals": { "rhythm": { "label": { "en": "Monitor", "hi": "मॉनिटर" }, "value": "VF" } },
+      "prompt": { "en": "The monitor shows broad complex VF and there is no pulse. What do you do?", "hi": "मॉनिटर पर चौड़ा कॉम्प्लेक्स VF है और नाड़ी नहीं है। आप क्या करेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "rosc",
+          "text": { "en": "Start CPR and shock. Give calcium chloride 10% 10 mL IV by rapid bolus (again if already given), and insulin with glucose if not yet given. Consider sodium bicarbonate 8.4% 50 mmol for severe acidosis.", "hi": "CPR शुरू करें और शॉक दें। कैल्शियम क्लोराइड 10% 10 mL IV तेज़ बोलस में दें (पहले दिया हो तो फिर से), और ग्लूकोज़ के साथ इंसुलिन, अगर अभी तक नहीं दिया। गंभीर एसिडोसिस में सोडियम बाइकार्बोनेट 8.4% 50 mmol पर विचार करें।" },
+          "feedback": { "en": "This is the ERC hyperkalaemic arrest pathway inside standard ALS. Give calcium and bicarbonate through separate lines or flush between. Consider dialysis or ECPR if CPR fails.", "hi": "यह मानक ALS के भीतर ERC का हाइपरकलेमिक अरेस्ट पथ है। कैल्शियम और बाइकार्बोनेट अलग लाइन से दें या बीच में फ़्लश करें। CPR विफल हो तो डायलिसिस या ECPR पर विचार करें।" } },
+        { "id": "b", "correct": false, "next": "rosc",
+          "text": { "en": "Shock only, and save the drugs until after ROSC.", "hi": "केवल शॉक दें, और दवाएँ ROSC के बाद के लिए रखें।" },
+          "feedback": { "en": "The cause is potassium. Shocks rarely hold until it is treated. Give calcium and insulin with glucose during CPR.", "hi": "कारण पोटैशियम है। उसका इलाज होने तक शॉक शायद ही टिकते हैं। CPR के दौरान कैल्शियम और ग्लूकोज़ के साथ इंसुलिन दें।" } }
+      ] },
+    { "id": "rosc", "src": 0, "timeSec": 45,
+      "vitals": { "hr": 96, "bp": "102/60", "k": { "label": { "en": "K+ (mmol/L)", "hi": "K+ (mmol/L)" }, "value": 6.1 } },
+      "prompt": { "en": "ROSC after 6 minutes. K+ is 6.1 mmol/L. What is the plan now?", "hi": "6 मिनट बाद ROSC। K+ 6.1 mmol/L है। अब योजना क्या है?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "after",
+          "text": { "en": "Abandon surgery. ICU with cardiac monitoring, potassium at 1, 2, 4, 6 and 24 hours and glucose for 6 hours. Expect rebound.", "hi": "सर्जरी छोड़ दें। कार्डियक मॉनिटरिंग के साथ ICU, पोटैशियम 1, 2, 4, 6 और 24 घंटे पर, और ग्लूकोज़ 6 घंटे तक। रीबाउंड की उम्मीद रखें।" },
+          "feedback": { "en": "Shift therapies wear off. Potassium can climb again within hours.", "hi": "शिफ़्ट इलाज का असर खत्म होता है। पोटैशियम घंटों में फिर बढ़ सकता है।" } },
+        { "id": "b", "correct": false, "next": "after",
+          "text": { "en": "He is stable now. Carry on with the grafting.", "hi": "वह अब स्थिर है। ग्राफ़्टिंग जारी रखें।" },
+          "feedback": { "en": "After an arrest, a planned graft can wait. The potassium can rebound.", "hi": "अरेस्ट के बाद योजनाबद्ध ग्राफ़्ट इंतज़ार कर सकता है। पोटैशियम फिर बढ़ सकता है।" } }
+      ] },
+    { "id": "after", "src": 2, "timeSec": 45,
+      "prompt": { "en": "He will need more grafting next week. What should the next induction use?", "hi": "अगले हफ़्ते उसे और ग्राफ़्टिंग चाहिए। अगले इंडक्शन में क्या लें?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "end",
+          "text": { "en": "No suxamethonium. Use rocuronium 1.2 mg/kg if a rapid sequence is needed, with sugammadex available. Write it clearly in the notes.", "hi": "सक्सामेथोनियम नहीं। रैपिड सीक्वेंस चाहिए तो रोकुरोनियम 1.2 mg/kg लें, सुगामेडेक्स उपलब्ध रखें। नोट्स में साफ़ लिखें।" },
+          "feedback": { "en": "Burns, crush injury after 24 to 48 hours, denervation and neuromuscular disease all upregulate receptors and make suxamethonium dangerous.", "hi": "जलना, 24 से 48 घंटे बाद की क्रश इंजरी, डिनर्वेशन और न्यूरोमस्कुलर रोग, सभी में रिसेप्टर बढ़ जाते हैं और सक्सामेथोनियम खतरनाक हो जाता है।" } },
+        { "id": "b", "correct": false, "next": "end",
+          "text": { "en": "Suxamethonium again, at a smaller dose.", "hi": "फिर सक्सामेथोनियम, कम खुराक में।" },
+          "feedback": { "en": "A smaller dose still releases potassium. Avoid suxamethonium for as long as the burn is healing.", "hi": "कम खुराक भी पोटैशियम छोड़ती है। जब तक जलन भर रही है, सक्सामेथोनियम से बचें।" } }
+      ] }
+  ]
+}

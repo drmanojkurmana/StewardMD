@@ -1,0 +1,79 @@
+{
+  "id": "turp", "kind": "drill", "level": "resident", "review": "ai_drafted", "timeLimitSec": 480,
+  "title": { "en": "TURP syndrome drill", "hi": "TURP सिंड्रोम ड्रिल" },
+  "scenario": {
+    "en": "A 72-year-old man, 75 kg, is having a monopolar transurethral resection of the prostate under spinal anaesthesia. The bladder is irrigated with 1.5% glycine. Seventy minutes in, he becomes restless. Teaching scenario, not a real patient.",
+    "hi": "72 वर्षीय पुरुष, 75 kg, का स्पाइनल एनेस्थीसिया में मोनोपोलर ट्रांसयूरेथ्रल रिसेक्शन ऑफ़ प्रोस्टेट हो रहा है। ब्लैडर 1.5% ग्लाइसीन से धोया जा रहा है। 70 मिनट बाद वह बेचैन हो जाता है। यह शिक्षण परिदृश्य है, असली मरीज़ नहीं।"
+  },
+  "sources": [
+    { "label": "StewardMD Clinical Protocols: Hyponatraemia", "path": "kb/clinical-protocols/hyponatraemia.json" },
+    { "label": "Spasovski G, et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia (ESE, ESICM, ERA-EDTA). Eur J Endocrinol 2014;170:G1-47", "url": "https://academic.oup.com/ejendo/article/170/3/G1/6668028" },
+    { "label": "Hahn RG. Fluid absorption in endoscopic surgery. Br J Anaesth 2006;96:8-20", "document": true }
+  ],
+  "stages": [
+    { "id": "recognise", "src": 2, "timeSec": 45,
+      "vitals": { "hr": 52, "bp": "172/96", "spo2": 95 },
+      "prompt": { "en": "He is restless and nauseated and says his vision is blurred. BP 172/96 mmHg, HR 52/min. What is happening and what do you do?", "hi": "वह बेचैन है, जी मिचला रहा है और कहता है कि उसे धुँधला दिख रहा है। BP 172/96 mmHg, HR 52/min। क्या हो रहा है और आप क्या करेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "sodium",
+          "text": { "en": "Suspect TURP syndrome. Tell the surgeon to stop, secure bleeding and finish quickly. Stop the irrigation, give oxygen and send sodium, glucose and a blood gas now.", "hi": "TURP सिंड्रोम का संदेह करें। सर्जन से रुकने, रक्तस्राव रोकने और जल्दी खत्म करने को कहें। इरिगेशन बंद करें, ऑक्सीजन दें और अभी सोडियम, ग्लूकोज़ और ब्लड गैस भेजें।" },
+          "feedback": { "en": "Absorbed irrigation fluid causes volume overload, then dilutional hyponatraemia. Glycine itself can blur vision. An awake patient under spinal shows these signs early.", "hi": "सोखा गया इरिगेशन फ़्लूइड पहले वॉल्यूम ओवरलोड, फिर पतला होने से हाइपोनेट्रेमिया करता है। ग्लाइसीन खुद नज़र धुँधली कर सकता है। स्पाइनल में जागा मरीज़ ये संकेत जल्दी दिखाता है।" } },
+        { "id": "b", "correct": false, "next": "seizure",
+          "text": { "en": "He is anxious. Give midazolam and let the surgeon carry on.", "hi": "वह घबराया हुआ है। मिडाज़ोलम दें और सर्जन को जारी रखने दें।" },
+          "feedback": { "en": "Sedation hides the early signs while absorption continues. Restlessness with blurred vision and a slow pulse needs a sodium check.", "hi": "सेडेशन शुरुआती संकेत छिपा देता है जबकि सोखना जारी रहता है। धुँधली नज़र और धीमी नाड़ी के साथ बेचैनी में सोडियम जाँचें।" } }
+      ] },
+    { "id": "sodium", "src": 0, "timeSec": 45,
+      "vitals": { "hr": 56, "bp": "150/90", "na": { "label": { "en": "Na+ (mmol/L)", "hi": "Na+ (mmol/L)" }, "value": 119 } },
+      "prompt": { "en": "Sodium is 119 mmol/L. He is drowsy but answers questions. A colleague hangs a bag of 5% glucose. What do you say?", "hi": "सोडियम 119 mmol/L है। वह उनींदा है पर सवालों के जवाब देता है। एक साथी 5% ग्लूकोज़ की बोतल लगाता है। आप क्या कहेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "seizure",
+          "text": { "en": "Stop it. No hypotonic fluid. Use only isotonic fluid if any is needed, and give furosemide only if there are signs of fluid overload such as pulmonary oedema.", "hi": "इसे रोकें। कोई हाइपोटोनिक फ़्लूइड नहीं। ज़रूरत हो तो केवल आइसोटोनिक फ़्लूइड दें, और फ़्यूरोसेमाइड तभी दें जब फ़्लूइड ओवरलोड के संकेत हों, जैसे फेफड़ों में पानी।" },
+          "feedback": { "en": "5% glucose is free water and lowers sodium further. A diuretic removes water but also sodium, so keep it for overload.", "hi": "5% ग्लूकोज़ खाली पानी है और सोडियम और घटाता है। डाइयूरेटिक पानी के साथ सोडियम भी निकालता है, इसलिए इसे ओवरलोड के लिए रखें।" } },
+        { "id": "b", "correct": false, "next": "seizure",
+          "text": { "en": "Fine. It will keep his glucose up.", "hi": "ठीक है। इससे उसका ग्लूकोज़ बना रहेगा।" },
+          "feedback": { "en": "Free water worsens dilutional hyponatraemia. Stop the 5% glucose.", "hi": "खाली पानी पतला होने वाले हाइपोनेट्रेमिया को बिगाड़ता है। 5% ग्लूकोज़ रोकें।" } }
+      ] },
+    { "id": "seizure", "src": 0, "timeSec": 60,
+      "vitals": { "hr": 60, "bp": "160/94", "spo2": 88, "na": { "label": { "en": "Na+ (mmol/L)", "hi": "Na+ (mmol/L)" }, "value": 117 } },
+      "prompt": { "en": "He has a generalised seizure. Repeat sodium is 117 mmol/L. What is your treatment?", "hi": "उसे पूरे शरीर का दौरा पड़ता है। दोबारा सोडियम 117 mmol/L है। आपका इलाज क्या है?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "limits",
+          "text": { "en": "Protect the airway, give oxygen and stop the seizure with a benzodiazepine. Give 150 mL 3% sodium chloride IV over 20 minutes, check sodium at 20 minutes, and repeat up to two times until sodium has risen by 5 mmol/L.", "hi": "एयरवे बचाएँ, ऑक्सीजन दें और बेंज़ोडायज़ेपीन से दौरा रोकें। 150 mL 3% सोडियम क्लोराइड IV, 20 मिनट में दें, 20 मिनट पर सोडियम जाँचें, और सोडियम 5 mmol/L बढ़ने तक दो बार तक दोहराएँ।" },
+          "feedback": { "en": "Seizures mean severe symptoms. Hypertonic saline treats the brain swelling. The first 5 mmol/L rise matters most.", "hi": "दौरे का मतलब गंभीर लक्षण। हाइपरटोनिक सलाइन दिमाग की सूजन का इलाज करता है। पहला 5 mmol/L का उछाल सबसे अहम है।" } },
+        { "id": "b", "correct": false, "next": "limits",
+          "text": { "en": "Give 0.9% saline 1 L fast and furosemide.", "hi": "0.9% सलाइन 1 L तेज़ी से और फ़्यूरोसेमाइड दें।" },
+          "feedback": { "en": "Normal saline raises sodium too slowly for a seizure and adds volume to an overloaded patient. Use 3% saline.", "hi": "नॉर्मल सलाइन दौरे के लिए सोडियम बहुत धीरे बढ़ाता है और ओवरलोड मरीज़ में वॉल्यूम जोड़ता है। 3% सलाइन लें।" } }
+      ] },
+    { "id": "limits", "src": 1, "timeSec": 45,
+      "vitals": { "na": { "label": { "en": "Na+ (mmol/L)", "hi": "Na+ (mmol/L)" }, "value": 122 } },
+      "prompt": { "en": "After two boluses sodium is 122 mmol/L and the seizures have stopped. What now?", "hi": "दो बोलस के बाद सोडियम 122 mmol/L है और दौरे रुक गए हैं। अब क्या?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "vision",
+          "text": { "en": "Stop the hypertonic saline. Limit the rise to 10 mmol/L in the first 24 hours, and check sodium at 6 and 12 hours, then daily.", "hi": "हाइपरटोनिक सलाइन रोकें। पहले 24 घंटों में उछाल 10 mmol/L तक सीमित रखें, और सोडियम 6 और 12 घंटे पर जाँचें, फिर रोज़।" },
+          "feedback": { "en": "This hyponatraemia is acute, so the risk of osmotic demyelination is lower than in chronic cases, and some experts accept faster correction. This drill follows the ESE limits.", "hi": "यह हाइपोनेट्रेमिया अचानक का है, इसलिए ऑस्मोटिक डीमाइलिनेशन का खतरा पुराने मामलों से कम है, और कुछ विशेषज्ञ तेज़ सुधार स्वीकार करते हैं। यह ड्रिल ESE की सीमाएँ अपनाती है।" } },
+        { "id": "b", "correct": false, "next": "vision",
+          "text": { "en": "Keep the 3% saline running until sodium is 140 mmol/L.", "hi": "सोडियम 140 mmol/L होने तक 3% सलाइन चलाते रहें।" },
+          "feedback": { "en": "Chasing a normal sodium overshoots the safe daily limit. Stop once symptoms settle and the 5 mmol/L target is met.", "hi": "सामान्य सोडियम के पीछे भागने से सुरक्षित दैनिक सीमा पार हो जाती है। लक्षण थमने और 5 mmol/L का लक्ष्य मिलने पर रोकें।" } }
+      ] },
+    { "id": "vision", "src": 2, "timeSec": 45,
+      "prompt": { "en": "He is awake but says he can hardly see. His pupils react to light. What do you tell the team?", "hi": "वह जागा है पर कहता है कि उसे मुश्किल से दिख रहा है। उसकी पुतलियाँ रोशनी पर प्रतिक्रिया देती हैं। टीम को क्या बताएँगे?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "after",
+          "text": { "en": "This is likely glycine toxicity of the retina. It usually recovers as glycine is cleared. Reassure him, monitor, and examine again later.", "hi": "यह संभवतः रेटिना पर ग्लाइसीन का विषैला असर है। ग्लाइसीन साफ़ होने पर यह आमतौर पर ठीक हो जाता है। उसे भरोसा दिलाएँ, निगरानी करें, और बाद में फिर जाँचें।" },
+          "feedback": { "en": "Transient blindness with reactive pupils is a known glycine effect. A new focal sign would need brain imaging.", "hi": "प्रतिक्रिया देती पुतलियों के साथ अस्थायी अंधापन ग्लाइसीन का जाना-माना असर है। नया फ़ोकल संकेत हो तो दिमाग की इमेजिंग चाहिए।" } },
+        { "id": "b", "correct": false, "next": "after",
+          "text": { "en": "Give more 3% saline to fix the vision.", "hi": "नज़र ठीक करने के लिए और 3% सलाइन दें।" },
+          "feedback": { "en": "The vision change comes from glycine, not the sodium. More hypertonic saline risks overcorrection.", "hi": "नज़र का बदलाव ग्लाइसीन से है, सोडियम से नहीं। और हाइपरटोनिक सलाइन से ज़रूरत से ज़्यादा सुधार का खतरा है।" } }
+      ] },
+    { "id": "after", "src": 0, "timeSec": 45,
+      "prompt": { "en": "Where does he go, and what would make the next case safer?", "hi": "वह कहाँ जाएगा, और अगला केस सुरक्षित कैसे होगा?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "end",
+          "text": { "en": "HDU with hourly urine output, fluid balance and sodium checks. Next time, prefer bipolar resection with saline irrigation, keep irrigation pressure low and limit resection time.", "hi": "HDU, जहाँ हर घंटे मूत्र, फ़्लूइड बैलेंस और सोडियम जाँच हो। अगली बार सलाइन इरिगेशन के साथ बाइपोलर रिसेक्शन लें, इरिगेशन प्रेशर कम रखें और रिसेक्शन का समय सीमित रखें।" },
+          "feedback": { "en": "Saline irrigation avoids dilutional hyponatraemia, but large absorption can still cause fluid overload.", "hi": "सलाइन इरिगेशन पतला होने वाले हाइपोनेट्रेमिया से बचाता है, पर ज़्यादा सोखने से फ़्लूइड ओवरलोड फिर भी हो सकता है।" } },
+        { "id": "b", "correct": false, "next": "end",
+          "text": { "en": "The ward, with sodium checked tomorrow.", "hi": "वार्ड, और कल सोडियम की जाँच।" },
+          "feedback": { "en": "After seizures and hypertonic saline he needs close monitoring for both under- and overcorrection.", "hi": "दौरे और हाइपरटोनिक सलाइन के बाद उसे कम और ज़्यादा दोनों तरह के सुधार के लिए कड़ी निगरानी चाहिए।" } }
+      ] }
+  ]
+}
