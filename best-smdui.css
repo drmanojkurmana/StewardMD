@@ -2272,12 +2272,15 @@ html #researchMD#researchMD .rmd-projects-screen [data-rmd="phase1-route-wizard"
   margin-bottom:0 !important; /* inline style="margin-bottom:14px" in research-screen-projects.js */
 }
 html #researchMD#researchMD .rmd-tut-hub{
-  margin:0; padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+  margin:0; padding:var(--smd-card-pad) 0 var(--smd-card-pad) var(--smd-card-pad);
+  border-radius:var(--smd-radius-card);
 }
-html #researchMD#researchMD .rmd-tut-hub-head{ gap:var(--smd-space-8); margin-bottom:var(--smd-space-12); }
-html #researchMD#researchMD .rmd-tut-grid{ gap:var(--smd-grid-gutter); }
+html #researchMD#researchMD .rmd-tut-hub-head{ padding-right:var(--smd-card-pad); margin-bottom:var(--smd-space-4); }
+html #researchMD#researchMD .rmd-tut-grid{
+  gap:var(--smd-grid-gutter); padding:2px var(--smd-card-pad) 6px 0;
+}
 html #researchMD#researchMD .rmd-tut-card{
-  padding:var(--smd-card-pad-compact); gap:var(--smd-space-8); border-radius:var(--smd-radius-inner);
+  flex:0 0 min(84%,320px); padding:14px; gap:10px; border-radius:var(--smd-radius-inner);
 }
 html #researchMD#researchMD .rmd-tut-def{ min-height:var(--smd-touch); padding:0; gap:var(--smd-space-8); }
 html #researchMD#researchMD .rmd-project-grid{ gap:var(--smd-card-gap); }
