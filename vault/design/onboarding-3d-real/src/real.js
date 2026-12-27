@@ -34,10 +34,16 @@ export async function island(name, scale, around) {
 }
 
 // A tool as a real object: it stands on a table in the room, or large on its plinth. wide: how many metres across it is
-const shade = tex => new T.ShaderMaterial({ uniforms: { m: { value: tex } }, transparent: true, depthWrite: false, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; uniform sampler2D m; void main(){ vec2 e = min(u, 1. - u); float d = (1. - texture2D(m, u).r) * smoothstep(0., .22, min(e.x, e.y)); gl_FragColor = vec4(vec3(.035, .018, .01), min(.9, 1. - pow(1. - min(d, .999), 1.25))); }' }); // the true shadow the object drops on the table, worked out beforehand
+const shade = tex => new T.ShaderMaterial({ uniforms: { m: { value: tex }, c: { value: null }, hc: { value: 0 } }, transparent: true, depthWrite: false, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; uniform sampler2D m, c; uniform float hc; void main(){ vec2 e = min(u, 1. - u); float d = (1. - texture2D(m, u).r) * smoothstep(0., .22, min(e.x, e.y)); if (hc > .5) d = max(d, .62 * (1. - texture2D(c, u).r)); gl_FragColor = vec4(vec3(.035, .018, .01), min(.9, 1. - pow(1. - min(d, .999), 1.25))); }' }); // the true shadow the object drops on the table, worked out beforehand
+// Clear glass lets the light through, so its own shadow is faint and a vial seems to float: a soft dark touch is added right where the glass meets the table
+const touchDown = (o, K) => {
+  const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const q = c.getContext('2d'); q.fillStyle = '#fff'; q.fillRect(0, 0, S, S); const b = document.createElement('canvas'); b.width = b.height = 26; const r = b.getContext('2d'), a = r.createRadialGradient(13, 13, 0, 13, 13, 13); a.addColorStop(0, '#000a'); a.addColorStop(.5, '#0005'); a.addColorStop(1, '#0000'); r.fillStyle = a; r.fillRect(0, 0, 26, 26);
+  o.updateMatrixWorld(true); const v = new T.Vector3(), done = new Set(); let n = 0; o.traverse(m => { if (!m.isMesh || !m.material.transparent) return; const P = m.geometry.attributes.position; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); if (v.y > .012 * K) continue; const x = Math.round((v.x / K + .5) * S), y = Math.round((v.z / K + .5) * S), k = (x >> 2) * 1000 + (y >> 2); if (done.has(k)) continue; done.add(k); q.drawImage(b, x - 13, y - 13); n++; } });
+  return n ? new T.CanvasTexture(c) : null;
+};
 export const realTool = (file, wide, tall, deep, cx = 0, cz = 0) => () => {
   const big = Math.max(wide, tall, deep), K = 1.95 / Math.max(wide, tall * .95, deep * .9), g = new T.Group(), sh = new T.Mesh(new T.PlaneGeometry(K, K), shade(null)); sh.visible = false; sh.rotation.x = -PI / 2; sh.position.set(-cx * K, -.006, -cz * K); pic('t-' + file + '_sh.webp', false).then(t => { sh.material.uniforms.m.value = t; }).catch(() => { sh.scale.setScalar(0); }); sh.userData.k = 'glow'; sh.renderOrder = 1; g.add(sh); let O = null;
-  island('t-' + file, K, 'room_env.webp').then(o => { o.position.set(-cx * K, 0, -cz * K); g.add(o); O = o; }).catch(() => missing.push(file));
+  island('t-' + file, K, 'room_env.webp').then(o => { const c = touchDown(o, K); if (c) { sh.material.uniforms.c.value = c; sh.material.uniforms.hc.value = 1; } o.position.set(-cx * K, 0, -cz * K); g.add(o); O = o; }).catch(() => missing.push(file));
   return { g, real: 1, K, rs: Math.min(1, .42 / big) * Math.max(1, .23 / big), seat(v) { sh.visible = v; }, top: tall * K, fit: 1, wait: () => !O, u() { if (O) O.userData.face(); } };
 };
 
