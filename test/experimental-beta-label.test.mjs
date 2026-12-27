@@ -23,7 +23,7 @@ const MODULES = [
 test("every module's RESULT disclaimer says beta and in active development", () => {
   MODULES.forEach((m) => {
     const src = read(m.file);
-    assert.match(src, /Beta, in active development\./i, m.name + " result label missing");
+    assert.match(src, /Not yet clinically validated\./i, m.name + " result label missing");
     assert.match(src, /may not perform to the mark/i, m.name + " performance caveat missing");
   });
 });
@@ -33,7 +33,7 @@ test("the result label is not wrapped in an entitlement / access-code condition"
   MODULES.forEach((m) => {
     const src = read(m.file);
     src.split("\n").forEach((line, i) => {
-      if (!/Beta, in active development/i.test(line)) return;
+      if (!/Not yet clinically validated/i.test(line)) return;
       assert.ok(!/SMD_XACCESS|xaToken|isActiveCached|tierFor\(|v2beta|physicianpro/.test(line),
         m.name + ":" + (i + 1) + " beta label is gated by entitlement: " + line.trim());
     });

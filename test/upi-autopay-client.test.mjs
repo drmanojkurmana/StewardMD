@@ -122,12 +122,13 @@ function runPaywall({ platform = "web", plans, status, search = "", storage = {}
     fetch: fetchImpl,
     localStorage: ls,
     Razorpay: RazorpayCtor,
+    SMD_IAP: platform === "ios" ? { purchase: () => Promise.resolve(), restore: () => Promise.resolve(), getProducts: async (ids) => ids.map((id) => ({ id, price: "\u20b9749.00", priceAmount: 749 })) } : undefined,
     SMD_AUTH: { currentUser: { getIdToken: () => Promise.resolve("tok") } },
     Capacitor: platform === "ios" || platform === "android" ? { getPlatform: () => platform } : undefined,
   };
   const doc = { createElement: () => node(), body: { style: {}, appendChild() {} }, head: { appendChild() {} }, addEventListener() {} };
-  const fn = new Function("window", "document", "location", "localStorage", "setTimeout", "clearInterval", "setInterval", "history", "navigator", "ICONS", "fetch", "SMD_AUTH", "Razorpay", "SMD_UPI_AUTOPAY_FLAGS", PAYWALL_SRC);
-  fn(win, doc, { search, hash: "", pathname: "/" }, ls, (f) => (typeof f === "function" ? f() : 0), () => {}, () => 0, { replaceState() {} }, {}, win.ICONS, fetchImpl, win.SMD_AUTH, RazorpayCtor, flagMod.api);
+  const fn = new Function("window", "document", "location", "localStorage", "setTimeout", "clearInterval", "setInterval", "history", "navigator", "ICONS", "fetch", "SMD_AUTH", "Razorpay", "SMD_UPI_AUTOPAY_FLAGS", "SMD_IAP", PAYWALL_SRC);
+  fn(win, doc, { search, hash: "", pathname: "/" }, ls, (f) => (typeof f === "function" ? f() : 0), () => {}, () => 0, { replaceState() {} }, {}, win.ICONS, fetchImpl, win.SMD_AUTH, RazorpayCtor, flagMod.api, win.SMD_IAP);
 
   return {
     win,

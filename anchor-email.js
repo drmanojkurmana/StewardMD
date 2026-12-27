@@ -3,7 +3,7 @@
  * so those accounts must add a real, verified email. Pure + testable. */
 (function () {
   "use strict";
-  var PROXY_RE = /@(?:[^@]*\.)?appleid\.com$/i;   // exactly appleid.com or *.appleid.com (incl. privaterelay); NOT other domains that merely end in "appleid.com"
+  var PROXY_RE = /@(?:(?:[^@]*\.)?appleid\.com|private\.icloud\.com)$/i;   // appleid.com, *.appleid.com (incl. privaterelay) or private.icloud.com (Hide My Email since 2026); NOT other domains that merely end in "appleid.com"
   function sourceOf(providerId) {
     var p = String(providerId || "").toLowerCase();
     if (p.indexOf("google") >= 0) return "google";

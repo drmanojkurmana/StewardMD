@@ -789,7 +789,7 @@
   // A module is Beta until a radiologist marks it verified on /validation; only then does
   // modules.json carry `verified: true`. New modules are Beta by default.
   function isBeta(m) { return !!m && !m.verified; }
-  var BETA_PILL = '<span class="atlas-beta">Beta<span class="atlas-sr">, unverified, may contain mistakes.</span></span>';
+  var BETA_PILL = '<span class="atlas-beta">Unverified<span class="atlas-sr">, may contain mistakes.</span></span>';
 
   function moduleRow(m) {
     if (!m) return "";
@@ -854,7 +854,7 @@
         "diagnostic tool and must not be used to interpret a patient's imaging." +
       "</p>" +
       (st.view === "viewer" && isBeta(mod)
-        ? '<p class="atlas-prose atlas-notice">Beta: this module has not yet been verified by a radiologist ' +
+        ? '<p class="atlas-prose atlas-notice">This module has not yet been verified by a radiologist ' +
           "and may contain mistakes in its images or labels.</p>"
         : "") +
       (notice
@@ -1061,7 +1061,7 @@
       "</div>" +
       scrubHtml() +
       (isBeta(m)
-        ? '<div class="atlas-foot is-beta">Beta · Unverified, may contain mistakes. Not for diagnosis.</div>'
+        ? '<div class="atlas-foot is-beta">Unverified, may contain mistakes. Not for diagnosis.</div>'
         : '<div class="atlas-foot">Educational reference only, not for diagnosis.</div>') +
       '<div class="atlas-sr" id="atlasLive" aria-live="polite" aria-atomic="true"></div>';
   }

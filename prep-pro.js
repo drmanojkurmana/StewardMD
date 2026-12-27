@@ -118,10 +118,11 @@
 
   /* ================= browser ================= */
   var D = G.document, KEY_DAY = "smd_prep_pro_day", KEY_ENT = "smd_prep_pro", FLAG = "smd_prep_pro_enforce";
-  var P = { quote: null, offer: null, ent: null, sheet: null, prevFocus: null, msg: "" };
+  var P = { quote: null, offer: null, store: null, ent: null, sheet: null, prevFocus: null, msg: "" };
 
   function ls(k, v) { try { if (v === undefined) return G.localStorage.getItem(k); G.localStorage.setItem(k, v); } catch (e) {} return null; }
   function enforce() {
+    if (storePath() && !P.store) return false;   // no daily limit on iOS while Apple has no PrepNucleus Pro to sell
     try { var q = (G.location.search.match(/[?&]prepenforce=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; } catch (e) {}
     return ls(FLAG) !== "0";
   }
@@ -165,6 +166,11 @@
   function loadQuotes() {
     return api("GET", "/prep-quote?plan=year").then(function (x) { P.quote = x.s === 200 && x.d.firstYearPaise != null ? x.d : null; }, function () {});
   }
+  // iOS: the App Store's own product and price. Null until StoreKit returns it, and then nothing is offered.
+  function loadStore() {
+    if (!storePath() || !G.SMD_IAP.getProducts) return Promise.resolve(null);
+    return Promise.resolve(G.SMD_IAP.getProducts([PLAN.id])).then(function (l) { P.store = (l || []).filter(function (p) { return p && p.id === PLAN.id && p.price; })[0] || null; return P.store; }, function () { return P.store; });
+  }
   function loadOffer() {
     // Never on the store path: the first GET starts the one-time 48 h window, and the card is not shown there.
     if (!signedIn() || storePath()) return Promise.resolve(null);
@@ -177,6 +183,7 @@
   function star() { return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + STAR + "</svg>"; }
   // Home: the pricing row (always) and the win-back card when the server offers one (filled after the fetch).
   function homeHtml(H) {
+    if (storePath() && !P.store && !isPro()) return "";
     var sub = isPro() ? "Active" + (ent().until ? " until " + fmtDate(ent().until) : "") : "Plans, free tier and refunds";
     return '<div id="ppOfferSlot"></div><div class="pn-group">' + H.row("pro-open", star(), "PrepNucleus Pro", esc(sub)) + "</div>";
   }
@@ -190,11 +197,14 @@
       '<div class="pn-navrow"><button type="button" class="pn-btn" data-act="pro-odismiss">Dismiss</button><button type="button" class="pn-btn pri" data-act="pro-obuy">Get this price</button></div></section>';
   }
   function planHtml() {
-    var store = storePath(), v = quoteView(P.quote, store), c = buyCancelView(store);
+    var store = storePath(), v = store ? { price: P.store && P.store.price, per: "a year" } : quoteView(P.quote, store), c = buyCancelView(store);
+    if (store && !P.store) return '<section class="pn-panel pp-plan"><p>PrepNucleus is free to use on this device, with no daily limit.</p></section>';
     return '<section class="pn-panel pp-plan" aria-labelledby="ppPlanT"><h2 class="pp-price" id="ppPlanT"><b>' + v.price + "</b> <span>" + v.per + "</span>" + (v.strike ? ' <s class="pp-strike" aria-label="List price ' + v.strike + '">' + v.strike + "</s>" : "") + "</h2>" +
       (v.reason ? '<p class="pp-why">' + esc(v.reason) + "</p>" : "") + (v.off ? '<p class="pp-save">' + esc(v.off) + "</p>" : "") +
       '<button type="button" class="pn-btn pri" data-act="pro-buy">Get PrepNucleus Pro</button>' +
-      (c.url ? '<a class="pn-link pp-start pp-cancel" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.text) + "</a>" : '<p class="pn-mut pn-small pp-cancel">' + esc(c.text) + "</p>") + "</section>";
+      (c.url ? '<a class="pn-link pp-start pp-cancel" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.text) + "</a>" : '<p class="pn-mut pn-small pp-cancel">' + esc(c.text) + "</p>") +
+      (store ? '<p class="pn-mut pn-small">Payment is charged to your Apple ID when you confirm. The subscription renews automatically at the same price and period unless you cancel at least 24 hours before it ends. Manage or cancel in Settings, Apple ID, Subscriptions.</p>' +
+        '<p><a class="pn-link pp-start" href="https://stewardmd.in/terms" target="_blank" rel="noopener">Terms of Use</a> <a class="pn-link pp-start" href="https://stewardmd.in/privacy" target="_blank" rel="noopener">Privacy Policy</a></p>' : "") + "</section>";
   }
   function manageHtml() {
     var e = ent(), c = cancelView(e);
@@ -221,8 +231,9 @@
       (pro || storePath() ? "" : '<h2 class="pn-sec">Have a code?</h2><label class="pn-sl" for="ppCode"><span class="pn-mut pn-small">A PrepNucleus code from your college or the StewardMD team</span>' +
         '<span class="pp-refrow"><input id="ppCode" name="coupon" class="pn-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" maxlength="20">' +
         '<button type="button" class="pn-btn sm" data-act="pro-code">Redeem</button></span></label><p class="pn-mut pn-small" id="ppCodeMsg" aria-live="polite">' + esc(P.codeMsg || "") + "</p>") +
-      '<section class="pn-panel pp-refund"><p><b>7-day full refund.</b> Not for you? Ask within 7 days of paying and you get all of it back.</p>' +
-      '<button type="button" class="pn-link pp-start" data-act="pro-refund">Request refund</button>' +
+      '<section class="pn-panel pp-refund">' + (storePath() ? '<p>Apple handles refunds for App Store purchases. <a class="pn-link pp-start" href="https://reportaproblem.apple.com" target="_blank" rel="noopener">Ask Apple for a refund</a></p>' :
+      '<p><b>7-day full refund.</b> Not for you? Ask within 7 days of paying and you get all of it back.</p>' +
+      '<button type="button" class="pn-link pp-start" data-act="pro-refund">Request refund</button>') +
       (ios ? '<button type="button" class="pn-link pp-start" data-act="pro-restore">Restore purchases</button>' : "") + "</section>" +
       (pro ? "" : '<p class="pn-mut pn-small">Your free questions, lesson and cards reset every night at midnight. The daily sprint is always free.</p>') + "</div>");
   }
@@ -230,7 +241,7 @@
     var H = host(); if (!H) return false;
     closeSheet(true);
     H.push(function () { renderPricing(H); });
-    Promise.all([refreshEnt(), loadQuotes(), loadOffer()]).then(function () { if (H.stackTop && H.root() && H.root().querySelector("#ppPricing")) renderPricing(H); });
+    Promise.all([refreshEnt(), loadQuotes(), loadOffer(), loadStore()]).then(function () { if (H.stackTop && H.root() && H.root().querySelector("#ppPricing")) renderPricing(H); });
     return true;
   }
 
@@ -344,5 +355,6 @@
   function renderMsg() { var el = D.querySelector("#ppRefMsg"); if (el) el.textContent = P.msg; }
 
   if (signedIn()) G.setTimeout(refreshEnt, 0);
+  loadStore();
   G.PrepPro = { can: can, use: use, status: status, openPricing: openPricing, openLimit: openLimit, back: back, act: act, homeHtml: homeHtml, homeMounted: homeMounted, _pure: PURE, _p: P };
 })(typeof window !== "undefined" ? window : this);
