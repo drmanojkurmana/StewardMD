@@ -8,11 +8,13 @@
 
   var STORAGE_KEY = 'smd_maik_atmo_cfg';
 
+  /* Light default (owner, 2026-12-28): peach, lavender and cream — no green in Ask MaiK,
+   * matching the CSS mesh; green stays only in SurgX. Dark keeps its original palette. */
   var DEFAULT_CONFIG = {
     light: {
-      color1: '#b4510a',
-      color2: '#035524',
-      color3: '#060351',
+      color1: '#f0a878',
+      color2: '#9aa0e0',
+      color3: '#f7e8d0',
       blend: 0.51,
       speed: 1.6
     },
@@ -26,7 +28,7 @@
   };
 
   var PRESETS = [
-    { id: 'tiranga', name: 'Tiranga Fusion', color1: '#b4510a', color2: '#035524', color3: '#060351', blend: 0.51, speed: 1.6 },
+    { id: 'tiranga', name: 'Tiranga Fusion', color1: '#f0a878', color2: '#9aa0e0', color3: '#f7e8d0', blend: 0.51, speed: 1.6 },
     { id: 'borealis', name: 'Borealis Emerald', color1: '#046a38', color2: '#0ea5e9', color3: '#ed670a', blend: 0.52, speed: 1.5 },
     { id: 'cosmic', name: 'Cosmic Indigo', color1: '#4f46e5', color2: '#06b6d4', color3: '#f43f5e', blend: 0.54, speed: 1.6 },
     { id: 'sunset', name: 'Warm Sunset', color1: '#b4510a', color2: '#dc2626', color3: '#4338ca', blend: 0.50, speed: 1.8 },
@@ -59,6 +61,10 @@
         if (o) {
           var lt = o.light || o;
           var dk = o.dark || DEFAULT_CONFIG.dark;
+          /* Saved copy of the old light default (saffron/green/navy) follows the new
+           * no-green default; any other saved palette is the user's own choice, kept. */
+          if (cleanHex(lt.color1, '') === '#b4510a' && cleanHex(lt.color2, '') === '#035524' &&
+              cleanHex(lt.color3, '') === '#060351') lt = DEFAULT_CONFIG.light;
           return {
             light: {
               color1: cleanHex(lt.color1, DEFAULT_CONFIG.light.color1),
@@ -142,7 +148,8 @@
   function backgrounds(theme) {
     var list = PRESETS.map(function (p) {
       var c = bgPalette(theme, p.id);
-      return { id: p.id, name: p.id === 'tiranga' ? p.name + ' (default)' : p.name, blurb: BG_BLURB[p.id] || '',
+      return { id: p.id, name: p.id === 'tiranga' ? (themeOf(theme) === 'dark' ? p.name : 'Peach Lavender') + ' (default)' : p.name,
+        blurb: p.id === 'tiranga' && themeOf(theme) !== 'dark' ? 'Peach, lavender and cream aurora. The default.' : (BG_BLURB[p.id] || ''),
         preview: 'linear-gradient(160deg,' + hexToRgba(c.color1, 0.85) + ' 0%,' + hexToRgba(c.color3, 0.75) + ' 55%,' + hexToRgba(c.color2, 0.8) + ' 100%),var(--mk-bg)' };
     });
     list.push({ id: 'plain', name: 'Plain', blurb: BG_BLURB.plain, preview: 'var(--mk-bg)' });

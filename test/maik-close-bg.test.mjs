@@ -89,6 +89,24 @@ test("default dark background is exactly the stylesheet's original one", () => {
   assert.ok(same(M.getConfig().dark, M.DEFAULT_CONFIG.dark) && !M.getConfig().dark.plain);
 });
 
+test("light default aurora has no green stop (owner, 2026-12-28: green only in SurgX)", () => {
+  const { M } = loadAtmo();
+  assert.deepEqual([M.DEFAULT_CONFIG.light.color1, M.DEFAULT_CONFIG.light.color2, M.DEFAULT_CONFIG.light.color3],
+    ["#f0a878", "#9aa0e0", "#f7e8d0"], "peach, lavender, cream");
+  for (const hex of [M.DEFAULT_CONFIG.light.color1, M.DEFAULT_CONFIG.light.color2, M.DEFAULT_CONFIG.light.color3]) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    assert.ok(!(g > r && g > b), hex + " is not green-dominant");
+  }
+  assert.equal(M.choice("light"), "tiranga");
+  assert.match(M.backgrounds("light")[0].name, /^Peach Lavender \(default\)$/);
+  // A saved copy of the old saffron/green/navy light default follows the new default;
+  // other presets (borealis, glacier) keep their green as user options.
+  const old = JSON.stringify({ light: { color1: "#b4510a", color2: "#035524", color3: "#060351", blend: 0.51, speed: 1.6 }, dark: M.DEFAULT_CONFIG.dark });
+  const { M: M2 } = loadAtmo(old);
+  assert.ok(same(M2.getConfig().light, M2.DEFAULT_CONFIG.light), "saved old default migrates");
+  assert.ok(M.PRESETS.some((p) => p.id === "borealis") && M.PRESETS.some((p) => p.id === "glacier"), "green presets stay as options");
+});
+
 test("Plain hides the layer and runs no animation loop", () => {
   assert.match(C, /#maikSheet \.mk-atmo\.mk-atmo-plain \{ display:none; \}/);
   assert.match(A, /layer\.classList\.toggle\('mk-atmo-plain', !!cfg\.plain\);/);
