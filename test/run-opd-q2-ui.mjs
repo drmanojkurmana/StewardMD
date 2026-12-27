@@ -55,7 +55,7 @@ try {
   b = await launch({ port: Number(process.env.CDP_PORT || 9517), mobile: true });
   await b.nav(BASE + "/test/opd-q2-harness.html");
   ok(await b.until("return window.__ready", 10000), "queue.js loaded");
-  await b.ev("localStorage.clear(); document.fonts && await document.fonts.ready; window.QUEUE.open(); return 1;");
+  await b.ev("localStorage.clear(); localStorage.setItem('smd_opd_q2', '0'); document.fonts && await document.fonts.ready; window.QUEUE.open(); return 1;");
 
   // ---- 1. a doctor with no clinic creates one in the app ----
   ok(/Where are you working now/.test(await txt("#smdQueue")), "first open asks where the doctor is working");
