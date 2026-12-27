@@ -131,6 +131,9 @@ try {
   ok(/acanthosis nigricans/i.test(t.split(/Showing results for/i)[1] || ""), "MaiK goes on to answer about acanthosis nigricans");
   await shot("misspelling");
 
+  // The first cloud answer waits for the doctor's yes to "Allow cloud AI?" (privacy.js, 2026-12-26).
+  ok(await until(`[...document.querySelectorAll('button')].some(b => b.textContent.trim() === 'Allow' && b.offsetParent)`, 15000), "MaiK asks before the first cloud answer");
+  await ev(`[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Allow' && b.offsetParent).click(); 1`);
   // Send is Stop while an answer is still coming: let the first one finish.
   ok(await until(`document.querySelectorAll('#maikBody details.maik-src').length === 1`, 40000), "the corrected question is answered");
   await sleep(500);

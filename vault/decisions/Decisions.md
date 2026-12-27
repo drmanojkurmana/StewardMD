@@ -5,6 +5,14 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-27 · 3D onboarding: real places, live 3D, light worked out beforehand
+- **Decision.** Every building, room and tool is a true 3D shape in the page. Its light and surface come from pictures rendered offline (Blender Cycles) from many standpoints and laid onto the shapes, so the camera moves through one place without a cut. Owner: "not as a pictures but 3D model world", "keep shot continuous rather than adding a fade blur inbetween".
+- **Why.** Sunlight, bounce light and glass at the level of the owner's reference reel cannot be computed live on a phone, and still pictures were rejected.
+- **Flow.** Capsule, building, front door, corridor, the department's own room, tools on its table. Rooms are shared by the general and the superspeciality hospital; oncology departments go to ONCQIS.
+- **Cost.** About 60 MB of files in `onboard-3d/`. Each place loads only when its role is picked.
+- **Kept.** The swarm stories, haptics, working examples, the saved-setup key and the bridge to onboard-v2.js.
+- **State.** Merged switched off on the owner's word ("Merge it till here"), in `vault/design/onboarding-3d-real/`. The app keeps the earlier intro. Switching on and sending to phones each wait for his yes.
+
 ## 2026-12-27 · Pricing: allowance by plan, owner's plan names, 6-month Resident Pro, crossed prices stay (owner)
 **Decision.** From the pricing doc (https://claude.ai/artifact/R2PLp6Ncw3D5iM93f9hv32) the owner approved 2-7 and
 said "keep crossed prices". Prices unchanged. (2) AI allowance follows the purchased tier (`TIER_ALLOWANCE`, sized

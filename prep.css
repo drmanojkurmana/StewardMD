@@ -112,7 +112,7 @@ body.dark .pn-root .pn-bar-logo.pn-lg-d { display: inline-block; }
 .pn-root .pn-chip { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: var(--pn-r-pill); border: 1px solid var(--pn-edge); background: var(--pn-card); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color var(--pn-d-press) ease, color var(--pn-d-press) ease, border-color var(--pn-d-press) ease, transform var(--pn-d-press) var(--pn-ease); }
 .pn-root .pn-chip:active { transform: scale(.96); }
 .pn-root .pn-chip.on { background: var(--pn-pri-soft); border-color: color-mix(in srgb, var(--pn-pri) 45%, transparent); color: var(--pn-pri-ink); }
-.pn-root .pn-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.pn-root .pn-wrap { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
 
 /* ---- body ---- */
 .pn-root .pn-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
@@ -175,14 +175,20 @@ body.dark .pn-root .pn-bar-logo.pn-lg-d { display: inline-block; }
 /* Exactly two rows (owner 2026-12-20: "I need only two rows, I don't want this type of UI mistakes"): the Practise
    tiles flow down two equal rows and sideways with snap, four full tiles across, the rest one swipe away. Every tile
    is the same size; labels wrap to two lines and never clip. */
-.pn-root .pn-home > .pn-group.pn-grid4 { display: grid; grid-template-rows: repeat(2, 96px); grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 4); gap: 8px; border: 0; border-radius: 0; background: none; overflow-x: auto; overflow-y: hidden; box-shadow: none; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px; margin: -2px; }
+/* Owner 2026-12-28: all Practise tiles visible, symmetric 4 columns, NO sideways scroll, no free spaces.
+   Hardened after the simulator screenshot (old 2-row column-flow grid still cached there, tiles cut at the
+   right edge): the container can never exceed the phone width, tiles can never exceed their quarter, and
+   .pn-row's base width:100% is explicitly cancelled so no tile can force overflow at 390-430px. Flex wrap
+   keeps the last row growing equally edge to edge whatever the tile count (11, 12 or 13). */
+.pn-root .pn-home > .pn-group.pn-grid4 { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 0; border-radius: 0; background: none; overflow: hidden; box-shadow: none; padding: 2px; margin: -2px; }
+.pn-root .pn-home > .pn-grid4 > .pn-row { flex: 1 1 calc((100% - 24px) / 4); width: auto; max-width: 100%; min-width: 0; box-sizing: border-box; }
 .pn-root .pn-home > .pn-group.pn-grid4::-webkit-scrollbar { display: none; }
 .pn-root .pn-home > .pn-grid4 > .pn-row { flex-direction: column; justify-content: flex-start; align-items: center; gap: 7px; height: 96px; min-height: 96px; padding: 12px 4px 8px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); text-align: center; scroll-snap-align: start; overflow: hidden; }
 .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row::before, .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row > svg:last-child, .pn-root .pn-home > .pn-grid4 .pn-rb small { display: none; }
 .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row { border-color: var(--pn-card-edge); box-shadow: var(--pn-elev); }
 .pn-root .pn-home > .pn-grid4 .pn-rb { flex: 0 0 auto; align-items: center; }
 .pn-root .pn-home > .pn-grid4 .pn-rb { min-width: 0; width: 100%; }
-.pn-root .pn-home > .pn-grid4 .pn-rb b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: anywhere; font-size: 12px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.pn-root .pn-home > .pn-grid4 .pn-rb b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; font-size: 11.5px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
 .pn-root .pn-home > .pn-group.pn-strip { flex-direction: row; gap: 8px; overflow-x: auto; overflow-y: hidden; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 2px 0 8px; margin-bottom: -8px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .pn-root .pn-home > .pn-strip::-webkit-scrollbar { display: none; }
 .pn-root .pn-home > .pn-strip > .pn-row { flex: 0 0 148px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; min-height: 124px; padding: 12px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); scroll-snap-align: start; }
@@ -574,7 +580,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pn-yq-subs li { display: flex; align-items: center; padding: 8px 14px; font-size: 15px; }
 .pn-root .pn-yq-subs li + li { border-top: 1px solid var(--pn-line); }
 .pn-root .pn-yq-chips { padding-bottom: 2px; }
-.pn-root .pn-yq-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pn-root .pn-yq-tags { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
 .pn-root .pn-yq-tag { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 28px; padding: 3px 10px 3px 8px; border-radius: var(--pn-r-pill); background: var(--pn-pri-soft); color: var(--pn-pri-ink); font-size: 12px; font-weight: 650; line-height: 1.3; }
 .pn-root .pn-yq-tag > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pn-root .pn-yq-fig .pn-vimg { max-height: 60vh; display: flex; align-items: center; justify-content: center; }
@@ -836,7 +842,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pn-subbar .d, .pn-root .pn-subkey .d { background: var(--pn-pri); }
 .pn-root .pn-subbar .p, .pn-root .pn-subkey .p { background: color-mix(in srgb, var(--pn-pri) 40%, var(--pn-s2)); }
 .pn-root .pn-subbar .n, .pn-root .pn-subkey .n { background: var(--pn-s2); }
-.pn-root .pn-subkey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; font-weight: 600; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
+.pn-root .pn-subkey { display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; font-weight: 600; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
 .pn-root .pn-subkey > span { display: inline-flex; align-items: center; gap: 6px; }
 .pn-root .pn-subkey i { flex: none; width: 8px; height: 8px; min-width: 0; }
 
@@ -898,7 +904,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 /* Question grid: cells and a key drawn with the same marks. */
 .pn-root .pn-qgrid { grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 8px; }
 .pn-root .pn-qn { height: 50px; border-radius: var(--pn-r-md); border-width: 1px; border-color: var(--pn-edge); font-family: var(--pn-num); font-size: 16px; font-weight: 650; }
-.pn-root .pn-qkey { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.pn-root .pn-qkey { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }
 .pn-root .pn-qkey span { display: inline-flex; align-items: center; gap: 6px; }
 .pn-root .pn-qkey i { width: 14px; height: 14px; border-radius: var(--pn-r-xs); background: var(--pn-card); box-shadow: inset 0 0 0 1px var(--pn-edge); }
 .pn-root .pn-qkey i.ans { background: var(--pn-fill); box-shadow: none; }
@@ -942,7 +948,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pt-chat { gap: 14px; }
 .pn-root .pt-ctx { position: sticky; top: -2px; z-index: 2; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: var(--pn-r-lg); background: var(--pn-card); border: 1px solid var(--pn-edge); }
 .pn-root .pt-q { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.45; }
-.pn-root .pt-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pn-root .pt-pills { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
 .pn-root .pt-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 11px; border-radius: var(--pn-r-pill); background: var(--pn-s1); font-size: 13px; font-weight: 650; color: var(--pn-text); }
 .pn-root .pt-pill.ok { background: var(--pn-ok-bg); color: var(--pn-ok); }
 .pn-root .pt-pill.bad { background: var(--pn-bad-bg); color: var(--pn-bad); }
@@ -974,7 +980,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pt-msg.ai { animation: pt-in var(--pn-d-base) var(--pn-ease) both; }
 .pn-root .pt-msg.me { animation: pt-in var(--pn-d-base) var(--pn-ease) both; }
 @keyframes pt-in { from { opacity: 0; transform: translateY(6px); } }
-.pn-root .pt-chips { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 2px 0 8px 42px; }
+.pn-root .pt-chips { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 2px 0 8px 42px; }
 .pn-root .pt-chip { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--pn-edge); }
 .pn-root .pt-more[open] { flex-basis: 100%; }
 .pn-root .pt-more > summary { display: inline-flex; align-items: center; list-style: none; cursor: pointer; }
@@ -1717,7 +1723,7 @@ body.dark .pn-root .pn-seg .pn-chip.on { color: var(--pn-c-amber); }
 .pn-root .pn-split-bar { display: flex; gap: 3px; height: 10px; }
 .pn-root .pn-split-bar i { border-radius: 5px; min-width: 6px; transform-origin: 0 50%; }
 .pn-root .pn-split i.ok { background: var(--pn-ok); } .pn-root .pn-split i.no { background: var(--pn-bad); } .pn-root .pn-split i.sk { background: var(--pn-s2); }
-.pn-root .pn-split-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
+.pn-root .pn-split-key { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
 .pn-root .pn-split-key span { display: inline-flex; align-items: center; gap: 6px; }
 .pn-root .pn-split-key i { width: 9px; height: 9px; border-radius: 50%; }
 .pn-root .pn-self { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; border-radius: var(--pn-r-lg); background: var(--pn-card); box-shadow: var(--pn-elev), inset 0 0 0 1px var(--pn-card-edge); }
@@ -1991,7 +1997,7 @@ body.dark .pn-root :is(.pn-next, .pn-qotd, .pn-subs > .pn-tile, .pl-upnext) { ba
 .pn-root .pn-fb .pn-verdict.pn-vtu { color: var(--pn-warn); }
 .pn-root .pn-fb .pn-verdict.pn-vtu .pn-vb { background: var(--pn-warn); }
 /* Result: time a question took, on the score card */
-.pn-root .pn-tstat { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 2px; font-size: 13.5px; color: var(--pn-mut); }
+.pn-root .pn-tstat { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 2px; font-size: 13.5px; color: var(--pn-mut); }
 .pn-root .pn-tstat b { font-family: var(--pn-num); font-variant-numeric: tabular-nums; font-weight: 700; color: var(--pn-text); }
 .pn-root .pn-score .pn-tstat { color: var(--pn-hero-mut, var(--pn-mut)); }
 .pn-root .pn-score .pn-tstat b { color: var(--pn-hero-ink, var(--pn-text)); }
@@ -2117,7 +2123,7 @@ html body .pn-root .pn-lm .pn-lm-list .pn-km-fb::after { background: var(--pn-mu
 .pn-root .pn-credits-body { padding: 16px; }
 .pn-root .pn-cred-item { border: 1px solid var(--pn-edge); border-radius: var(--pn-r-md); padding: 12px; margin-bottom: 10px; background: var(--pn-card); }
 /* Image learning atlases (prep-imglearn.js): ECG atlas cards reuse pn- tokens. */
-.pn-root .pn-il-cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.pn-root .pn-il-cats { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .pn-root .pn-il-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
 @media (min-width: 640px) { .pn-root .pn-il-grid { grid-template-columns: 1fr 1fr; } }
 .pn-root .pn-il-card { border: 1px solid var(--pn-edge); border-radius: var(--pn-r-md); overflow: hidden; background: var(--pn-s0); }
@@ -2451,7 +2457,7 @@ body.dark .pn-root .pn-rfig .pn-vzi {
 
 /* ---- Why option chips (free stored explanation) ---- */
 .pn-root .pn-why-wrap { margin: 10px 0 6px; display: flex; flex-direction: column; gap: 8px; }
-.pn-root .pn-why-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pn-root .pn-why-row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; align-items: center; }
 .pn-root .pn-why-chip {
   flex: 0 0 auto;
   white-space: nowrap;
