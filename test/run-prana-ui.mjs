@@ -57,6 +57,8 @@ try {
   ok(/12/.test(r.num || ""), `PEEP trial form picks PEEP 12 (${JSON.stringify(r)})`);
   r = await fill("pim3", { sbp: 120, rec: "0", dx: "0" });
   ok(/1\.1/.test(r.num || ""), `PIM3 with no blood gas still scores (1.1) (${JSON.stringify((r.num||"").slice(0,60))})`);
+  r = await fill("mpm0_3", { age: 60, gib: 1, med: 1, fullcode: 1, sbp: 1 });
+  ok(/10\.3/.test(r.num || ""), `MPM0-III form matches the paper's worked example, 10.3 (${JSON.stringify((r.num||"").slice(0,60))})`);
   r = await fill("volatile_cost", { agent: "sevo", pct: 2, fgf: 2, min: 60, price: 5000, bottle: 250 });
   ok(/262/.test(r.num || ""), `volatile cost form gives Rs 262 (${JSON.stringify(r)})`);
   const icu = await J(`var s=document.createElement("script"); return JSON.stringify({ links: !!window.CALC_LINKS, ards: window.CALC_LINKS ? CALC_LINKS.forText("ARDS on ventilator") : [] });`);
@@ -66,11 +68,12 @@ try {
   for (let i = 0; i < 50; i++) { if (await ev(`return !!(window.ICU && ICU.open && ICU.ingestPatient)`) === true) break; await sleep(300); }
   await ev(`try{ if(window.MEDCALC&&MEDCALC.close) MEDCALC.close(); }catch(e){} ["introPoster","splash","accountGate","introOverlay"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); try{localStorage.setItem("smd_icu_groups","0");}catch(e){} return 1;`);
   await ev(`ICU.reset(); ICU.ingestPatient({name:"KIDPT",age:6,sex:"F",bed:"3",diagnosis:"Severe pneumonia"}); ICU.open('overview'); return 1;`); await sleep(1000);
-  const kid = await J(`return JSON.stringify({ pim3: !!document.querySelector('[data-icu-act="calc:pim3"]'), peep: !!document.querySelector('[data-icu-act="calc:peep_decremental"]') });`);
+  const kid = await J(`return JSON.stringify({ mpm: !!document.querySelector('[data-icu-act="calc:mpm0_3"]'), pim3: !!document.querySelector('[data-icu-act="calc:pim3"]'), peep: !!document.querySelector('[data-icu-act="calc:peep_decremental"]') });`);
   ok(kid.pim3 && !kid.peep, `ICU: a 6-year-old gets the PIM3 suggestion and no PEEP chip while not ventilated (${JSON.stringify(kid)})`);
   await ev(`ICU.reset(); ICU.ingestPatient({name:"VENTPT",age:58,sex:"M",bed:"4",diagnosis:"Type 2 diabetes mellitus, pneumonia"}); ICU.ingestVentilator({mode:"VC",peep:10,fio2:60}); ICU.open('overview'); return 1;`); await sleep(1000);
-  const ad = await J(`var st=ICU.state&&ICU.state(); return JSON.stringify({ vent: st&&st.ventilator, peep: !!document.querySelector('[data-icu-act="calc:peep_decremental"]'), pim3: !!document.querySelector('[data-icu-act="calc:pim3"]'), basal: !!document.querySelector('[data-icu-act="calc:basal_titration"]') });`);
+  const ad = await J(`var st=ICU.state&&ICU.state(); return JSON.stringify({ vent: st&&st.ventilator, peep: !!document.querySelector('[data-icu-act="calc:peep_decremental"]'), mpm: !!document.querySelector('[data-icu-act="calc:mpm0_3"]'), pim3: !!document.querySelector('[data-icu-act="calc:pim3"]'), basal: !!document.querySelector('[data-icu-act="calc:basal_titration"]') });`);
   ok(ad.vent && +ad.vent.peep === 10 && ad.peep && !ad.pim3, `ICU: a ventilated adult on PEEP 10 gets the PEEP trial and no PIM3 (${JSON.stringify(ad)})`);
+  ok(ad.mpm && !kid.mpm, "ICU: an adult gets the MPM0-III suggestion, a child does not");
   ok(!ad.basal, "ICU: the ward glargine titration is not suggested in ICU even with diabetes in the diagnosis");
 
   console.log(fails === 0 ? "\nALL GREEN: PRANA gap calculators work in the app" : `\n${fails} FAILED`);
