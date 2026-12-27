@@ -102,11 +102,27 @@ test("Physician is preselected and Annual is preselected", async () => {
   assert.match(h, /data-cycle="monthly"[^>]*aria-pressed="false"/);
 });
 
-test("badges: MOST POPULAR / BEST VALUE / BEST FOR CLINICS", async () => {
+test("badges say who a plan is for, never an unbacked popularity or value claim (decision 7)", async () => {
   const r = await open("web");
-  assert.match(see(r, "pro"), /MOST POPULAR/);
-  assert.match(see(r, "physician"), /BEST VALUE/);
+  assert.match(see(r, "pro"), /FOR PG RESIDENTS/);
+  assert.match(see(r, "physician"), /FOR YOUR PRACTICE/);
   assert.match(see(r, "physicianpro"), /BEST FOR CLINICS/);
+  assert.doesNotMatch(r.html, /MOST POPULAR|BEST VALUE/, "even with popular:true in the payload");
+});
+
+test("6-month card only for a tier the server sells it for; price, per-day, GST line", async () => {
+  const T = Object.assign({}, TIERS, { pro: Object.assign({}, TIERS.pro, { half: 299900 }) });
+  const r = await open("web", plansWith(T));
+  r.tap("tier", "data-tier", "pro");
+  assert.match(r.html, /data-cycle="halfyearly"/, "Resident Pro shows a 6-month card");
+  r.tap("cycle", "data-cycle", "halfyearly");
+  assert.match(r.html, /data-cycle="halfyearly"[^>]*aria-pressed="true"/);
+  assert.match(r.html, /6 months/);
+  assert.match(r.html, /₹2,999\/6 months incl\. GST/, "CTA line names the 6-month price, GST included");
+  assert.match(r.html, /Save 17%/, "2,999 vs 6 x 599");
+  r.tap("tier", "data-tier", "physician");
+  assert.doesNotMatch(r.html, /data-cycle="halfyearly"/, "no 6-month Clinician");
+  assert.match(r.html, /data-cycle="monthly"[^>]*aria-pressed="true"|data-cycle="annual"[^>]*aria-pressed="true"/, "falls back to a sold cycle");
 });
 
 test("the quiet link reveals Trainee and Co-Resident, and every tier stays buyable", async () => {
@@ -121,26 +137,51 @@ test("the quiet link reveals Trainee and Co-Resident, and every tier stays buyab
   assert.ok(card(r.html, "student"), "and the revealed cards do not re-hide on repaint");
 });
 
-test("per-day hero line, both cycles, computed from the server price", async () => {
+// The everyday item a line names, and its rupee price as pro-paywall.js lists it (EVERYDAY).
+const ITEM_PRICE = { "a cutting chai": 10, "a samosa": 15, "a vada pav": 20, "a bottle of water": 20, "a plate of pani puri": 30,
+  "a cold drink": 40, "a masala dosa": 60, "an auto ride across town": 80, "a litre of petrol": 95, "a thali": 120,
+  "a coffee at a café": 150, "a movie ticket": 200, "a pizza": 250 };
+function dayLine(text, perDay, suffix) {
+  const m = new RegExp("₹" + perDay + " a day(?: each)?\\. Less than (.+?)" + (suffix || "") + "\\.").exec(text);
+  assert.ok(m, "per-day line for ₹" + perDay + " in: " + text.slice(0, 300));
+  assert.ok(ITEM_PRICE[m[1]] > perDay, m[1] + " must cost more than ₹" + perDay + " a day");
+  return m[1];
+}
+
+test("per-day line names an everyday spend that really costs more, both cycles", async () => {
   const r = await open("web");
   // annual (the default): 749000 paise / 365 = ₹21 ; 599000 / 365 = ₹16
-  assert.match(see(r, "physician"), /₹21 a day\. Less than a samosa, and it runs your clinic\./);
-  assert.match(see(r, "pro"), /₹16 a day\. Less than a samosa\./);
+  dayLine(see(r, "physician"), 21, ", and it runs your clinic");
+  dayLine(see(r, "pro"), 16);
   r.tap("cycle", "data-cycle", "monthly");
   // monthly: 74900/100/30 = ₹25 ; 59900/100/30 = ₹20
-  assert.match(see(r, "physician"), /₹25 a day\. Less than a samosa, and it runs your clinic\./);
-  assert.match(see(r, "pro"), /₹20 a day\. Less than a samosa\./);
+  dayLine(see(r, "physician"), 25, ", and it runs your clinic");
+  dayLine(see(r, "pro"), 20);
+  dayLine(see(r, "physicianpro"), 30, ", and we host your clinic");
   r.tap("showall");
-  assert.match(see(r, "student"), /₹7 a day\. Less than a cup of chai\./);
-  assert.match(see(r, "coresident"), /₹5 a day each\. Split with your co-resident\./, "2 seats: the figure is per doctor");
+  dayLine(see(r, "student"), 7);
+  assert.match(see(r, "coresident"), /₹5 a day each\./, "2 seats: the figure is per doctor");
+  dayLine(see(r, "coresident"), 5);
 });
 
-test("a KV price override moves the number and leaves the comparison word alone", async () => {
+test("a KV price override moves the number and the comparison follows it", async () => {
   const bumped = JSON.parse(JSON.stringify(TIERS));
-  bumped.physician.amount = 119900;            // owner raises the monthly price in KV
+  bumped.physician.amount = 149900;            // Rs 1,499 a month = Rs 50 a day: a samosa would now be false
   const r = await open("web", plansWith(bumped));
   r.tap("cycle", "data-cycle", "monthly");
-  assert.match(see(r, "physician"), /₹40 a day\. Less than a samosa, and it runs your clinic\./);
+  const item = dayLine(see(r, "physician"), 50, ", and it runs your clinic");
+  assert.notEqual(item, "a samosa");
+});
+
+test("everydayFor: always dearer than the daily price, rotates by day, nothing above the list", async () => {
+  const r = await open("web");
+  const f = r.win.SMD_PRO.everydayFor;
+  for (const d of [1, 5, 7, 14, 16, 20, 25, 41, 50, 68, 83, 140, 249]) {
+    for (let day = 0; day < 20; day++) assert.ok(ITEM_PRICE[f(d, day)] > d, d + " / day " + day + " -> " + f(d, day));
+  }
+  assert.notEqual(f(50, 0), f(50, 1), "a different item tomorrow when there is a choice");
+  assert.equal(f(250, 0), "", "no item dearer than the price: say nothing rather than something false");
+  assert.equal(f(7, 3), f(7, 3), "stable within a day");
 });
 
 test("SAVE% and the strike-through come from the server's `regular` only", async () => {

@@ -174,5 +174,5 @@ test("the Pro monthly default is 300,000 and an old cached cap is not reused", a
   const { roleAllowance } = await import("../functions/_aibudget.js");
   assert.equal(roleAllowance({}, true, null, true), 300000); assert.equal(roleAllowance({}, true, "physician", true), 300000);
   const src = (await import("node:fs")).readFileSync(new URL("../functions/_aibudget.js", import.meta.url), "utf8");
-  assert.match(src, /"maik:budget:v2:" \+ uid/, "caps cached at 1M/3M live under the old key and are ignored");
+  assert.match(src, /"maik:budget:v3:" \+ uid/, "caps cached at 1M/3M live under the old key and are ignored");
 });

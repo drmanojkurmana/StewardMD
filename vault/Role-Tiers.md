@@ -1,8 +1,17 @@
 ---
 tags: [plan, billing, entitlements, cross-cutting]
-status: owner decisions D1 D2 D3 D6 taken 2026-09-26; prices PROPOSED; nothing enforced
-flags: ROLE_GATES_ON (unset), FEATURES_ON (unset), ENTITLEMENTS_ON (unset), DEVICE_LOCK_ON ("0")
+status: superseded in part by the 2026-12-27 pricing doc (see the top section); role gates in shadow mode
+flags: ROLE_GATES_ON (unset), ROLE_GATES_SHADOW (default on), FEATURES_ON (unset), ENTITLEMENTS_ON (unset), DEVICE_LOCK_ON ("0")
 ---
+
+> **2026-12-27 update (read first).** Owner approved the pricing doc decisions 2-7 and kept the crossed-out
+> prices: https://claude.ai/artifact/R2PLp6Ncw3D5iM93f9hv32 . The doc is the current plan; sections 10-12
+> below use an OLD token unit (2,000 MT per rupee; it is 6,000 since 2026-10-20) and old Gemini costs, so
+> their MT numbers and margins are about 3x off. Current: allowance by tier in `functions/_aibudget.js`
+> `TIER_ALLOWANCE` (Trainee 120k, Co-Resident 160k shared, Resident Pro 300k, Clinician 450k, Clinician Pro
+> 600k); labels Resident Pro / Clinician / Clinician Pro and "Onco add-on" (keys and product IDs unchanged);
+> 6-month Resident Pro Rs 2,999 (`in.stewardmd.pro.halfyearly`); no "Most popular" badge; "incl. GST" on the
+> price line; `ROLE_GATES_SHADOW` logs would-deny decisions (tag `role_gate_shadow`) until `ROLE_GATES_ON=1`.
 # Role-based plans: audit and plan
 
 Owner brief (2026-09-26): plans for **UG Student, Intern, Co-Resident (one login, two devices),

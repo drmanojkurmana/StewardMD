@@ -70,11 +70,7 @@ const db = {
   accessLog: [
     { id: 'log_1', projectId: PID, datasetId: '', userId: 'u_self', action: 'read', result: 'ok', ipHash: '4f2e91b8', ts: T0 - 1800000 }
   ],
-  purchasePacks: [
-    { pack: 'tokens_50k', inr: 48, tokens: 50000, label: '50,000 tokens (approx $0.50)' },
-    { pack: 'tokens_200k', inr: 192, tokens: 200000, label: '200,000 tokens (approx $2.00)' },
-    { pack: 'tokens_500k', inr: 480, tokens: 500000, label: '500,000 tokens (approx $5.00)' }
-  ],
+  purchasePacks: { boost: { mt: 50000, amount: 4900, label: 'Boost' }, plus: { mt: 200000, amount: 19900, label: 'Plus', popular: true }, power: { mt: 500000, amount: 49900, label: 'Power' } },
   orders: [],
   costReport: {
     scope: 'project',
@@ -326,7 +322,7 @@ async function handleApi(req, res, path) {
   }
   if (path === '/v1/purchase/order' && req.method === 'POST') {
     const b = await readBody(req);
-    const ord = { orderId: `ord_${Date.now()}`, pack: b.pack, amount: 4800, currency: 'INR' };
+    const ord = { orderId: `ord_${Date.now()}`, pack: b.pack, amount: 4900, currency: 'INR' };
     db.orders.push(ord);
     return send(200, ord);
   }
@@ -565,7 +561,7 @@ try {
   // Buy credits triggers purchase route
   await click('[data-rmd="buy-credits"]');
   ok(await until(`/Purchase order created/.test(document.querySelector('#rmdScreenBody').textContent)`, 6000), 'buy credits calls the purchase order route');
-  ok(db.orders.length > 0 && db.orders[0].pack === 'tokens_50k', 'purchase order record captured on backend');
+  ok(db.orders.length > 0 && db.orders[0].pack === 'boost', 'purchase order record captured on backend');
 
   // Export CSV triggers
   await click('[data-rmd="export-cost-csv"]');

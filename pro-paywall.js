@@ -49,7 +49,9 @@
   var TIER_ORDER = ["student", "coresident", "pro", "physician", "physicianpro"];
   var TIER_MAIN = ["pro", "physician", "physicianpro"];
   var TIER_QUIET = ["student", "coresident"];
-  var TIER_BADGE = { pro: "MOST POPULAR", physician: "BEST VALUE", physicianpro: "BEST FOR CLINICS" };
+  /* No "Most popular" until sales data backs it, and no "Best value" on a tier that is not the cheapest per day
+   * (ASCI substantiation; pricing doc decision 7, 2026-12-27). */
+  var TIER_BADGE = { pro: "FOR PG RESIDENTS", physician: "FOR YOUR PRACTICE", physicianpro: "BEST FOR CLINICS" };
   /* What the doctor GETS, one short sentence per card. Benefit statements only: no clinical
    * outcome claim (readmissions, recovery, complications, mortality), no statistic, no testimonial.
    * Unproven medical claims fail App Store review and cost a clinician's trust, which is worth more
@@ -97,13 +99,26 @@
   /* The per-day hero line. The WORDS are fixed here; the NUMBER is always recomputed from the
    * server price for the selected cycle, so a KV price override moves the figure and leaves the
    * comparison alone. A tier with no entry shows the bare "\u20b9N a day" and invents nothing. */
-  var TIER_DAY_NOTE = {
-    student: "Less than a cup of chai.",
-    coresident: "Split with your co-resident.",
-    pro: "Less than a samosa.",
-    physician: "Less than a samosa, and it runs your clinic.",
-    physicianpro: "One consultation fee covers your month.",
-  };
+  /* Everyday spends a doctor in India makes without thinking (owner 2026-12-27: "compare our daily price to daily
+   * activities"). Rupees are ordinary city prices, kept on the low side so "less than" stays true almost everywhere.
+   * The comparison is PICKED FROM THE PRICE: only an item that costs more than the per-day figure can be named, so a
+   * KV price edit can never make the line false (the old fixed "Less than a samosa" was false at Rs 50 a day).
+   * It rotates once a day among the items up to about three times the daily price. Never used on a decline button:
+   * shaming the "no" choice is "confirmshaming" under the CCPA dark-patterns guidelines (2023). */
+  var EVERYDAY = [
+    [10, "a cutting chai"], [15, "a samosa"], [20, "a vada pav"], [20, "a bottle of water"],
+    [30, "a plate of pani puri"], [40, "a cold drink"], [60, "a masala dosa"], [80, "an auto ride across town"],
+    [95, "a litre of petrol"], [120, "a thali"], [150, "a coffee at a café"], [200, "a movie ticket"], [250, "a pizza"]
+  ];
+  function everydayFor(perDayInr, day) {
+    var d = Math.max(0, +perDayInr || 0), pool = [], i;
+    for (i = 0; i < EVERYDAY.length; i++) if (EVERYDAY[i][0] > d && (EVERYDAY[i][0] <= d * 3 || !pool.length)) pool.push(EVERYDAY[i][1]);
+    if (!pool.length) return "";
+    var n = day == null ? Math.floor(Date.now() / 86400000) : +day;   // same line all day, a new one tomorrow
+    return pool[((n % pool.length) + pool.length) % pool.length];
+  }
+  var TIER_DAY_SUFFIX = { physician: ", and it runs your clinic", physicianpro: ", and we host your clinic" };
+  function dayNote(id, t) { var it = everydayFor(perDay(t)); return it ? "Less than " + it + (TIER_DAY_SUFFIX[id] || "") + "." : ""; }
   var TIER_BLURB = {
     student: "Full MaiK AI · voice dictation · every CliniX system",
     coresident: "2 accounts · shared AI pool",
@@ -131,17 +146,18 @@
   }
   function planIds(plans) {
     var ids = [productIdFor({ addon: "onco" })], pr = plans.addons && plans.addons.prep;
-    Object.keys(plans.tiers || {}).forEach(function (k) { ids.push(productIdFor({ tier: k, cycle: "monthly" }), productIdFor({ tier: k, cycle: "annual" })); });
+    Object.keys(plans.tiers || {}).forEach(function (k) { ids.push(productIdFor({ tier: k, cycle: "monthly" }), productIdFor({ tier: k, cycle: "annual" })); if (plans.tiers[k].half) ids.push(productIdFor({ tier: k, cycle: "halfyearly" })); });
     Object.keys(plans.tokens || {}).forEach(function (k) { ids.push(productIdFor({ pack: k })); });
     if (pr) ids.push(pr.productId, pr.monthProductId);
     return ids.filter(Boolean);
   }
-  function priced(o, amount) { var n = {}; Object.keys(o).forEach(function (k) { if (!/^(regular|annualRegular|annual|webAmount|compare|launchUntil|perUnit)$/.test(k)) n[k] = o[k]; }); n.amount = amount; return n; }
+  function priced(o, amount) { var n = {}; Object.keys(o).forEach(function (k) { if (!/^(regular|annualRegular|annual|half|webAmount|compare|launchUntil|perUnit)$/.test(k)) n[k] = o[k]; }); n.amount = amount; return n; }
   function applePlans(plans, S) {
     var out = { tiers: {}, tokens: {}, addons: {} }, ad = plans.addons || {}, onco = S[productIdFor({ addon: "onco" })], pr = ad.prep;
     Object.keys(plans.tiers || {}).forEach(function (k) {
       var m = S[productIdFor({ tier: k, cycle: "monthly" })], y = S[productIdFor({ tier: k, cycle: "annual" })];
-      if (m) { out.tiers[k] = priced(plans.tiers[k], m); if (y) out.tiers[k].annual = y; }
+      var h = S[productIdFor({ tier: k, cycle: "halfyearly" })];   // shown only once Apple sells the 6-month product
+      if (m) { out.tiers[k] = priced(plans.tiers[k], m); if (y) out.tiers[k].annual = y; if (h && plans.tiers[k].half) out.tiers[k].half = h; }
     });
     Object.keys(plans.tokens || {}).forEach(function (k) { var a = S[productIdFor({ pack: k })]; if (a) out.tokens[k] = priced(plans.tokens[k], a); });
     if (onco && ad.onco) out.addons.onco = priced(ad.onco, onco);
@@ -163,7 +179,7 @@
   }
   function productIdFor(body) {
     if (body.productId) return body.productId;   // PrepNucleus Pro: the server quote names the product
-    if (body.tier) return "in.stewardmd." + (TIER_IAP[body.tier] || body.tier) + "." + (body.cycle === "annual" ? "annual" : "monthly");
+    if (body.tier) return "in.stewardmd." + (TIER_IAP[body.tier] || body.tier) + "." + (body.cycle === "annual" ? "annual" : body.cycle === "halfyearly" ? "halfyearly" : "monthly");
     if (body.addon === "onco") return "in.stewardmd.onco.monthly";
     if (body.pack) return "in.stewardmd.tokens." + body.pack;
     if (body.quotaPack) return "in.stewardmd." + body.quotaPack;   // care.25 / scribe.50 / msg.100 …
@@ -261,23 +277,26 @@
    *               and no SAVE pill. Indian MRP law and App Store review both turn on exactly this.
    */
   function isAnnual(t) { return _cycle === "annual" && !!(t && t.annual); }   // per CARD: a tier with no annual price stays monthly
-  function tierPrice(t) { return isAnnual(t) ? t.annual : t.amount; }
-  function tierPer(t) { return isAnnual(t) ? "/year" : "/month"; }
+  // 6 months (owner 2026-12-27: PG postings rotate every 6 months). Only a tier whose payload carries `half`.
+  function isHalf(t) { return _cycle === "halfyearly" && !isAnnual(t) && !!(t && t.half); }
+  function effCycle(t) { return isAnnual(t) ? "annual" : isHalf(t) ? "halfyearly" : "monthly"; }
+  function tierPrice(t) { return isAnnual(t) ? t.annual : isHalf(t) ? t.half : t.amount; }
+  function tierPer(t) { return isAnnual(t) ? "/year" : isHalf(t) ? "/6 months" : "/month"; }
   // The true anchor: regular (x12 when the card is showing a year). 0 = show nothing.
   function tierStrike(t) {
     if (!t || !t.regular || !(t.regular > t.amount)) return 0;
-    var a = isAnnual(t) ? t.regular * 12 : t.regular;
+    var a = isAnnual(t) ? t.regular * 12 : isHalf(t) ? t.regular * 6 : t.regular;
     return a > tierPrice(t) ? a : 0;
   }
   function savePct(t) { var a = tierStrike(t); return a ? Math.round((1 - tierPrice(t) / a) * 100) : 0; }
   function seatsOf(t) { return Math.max(1, +((t && t.seats) || 1)); }   // Co-Resident is 2 accounts: the per-day figure is per doctor
-  function perDay(t) { var days = isAnnual(t) ? 365 : 30; return Math.round((tierPrice(t) / 100) / seatsOf(t) / days); }
+  function perDay(t) { var days = isAnnual(t) ? 365 : isHalf(t) ? 182 : 30; return Math.round((tierPrice(t) / 100) / seatsOf(t) / days); }
   function perDayTxt(t) {
     var d = perDay(t), each = seatsOf(t) > 1 ? " each" : "";
     return d >= 1 ? ("₹" + d.toLocaleString("en-IN") + " a day" + each) : ("Under ₹1 a day" + each);
   }
-  function perDayLine(id, t) { var n = TIER_DAY_NOTE[id]; return perDayTxt(t) + "." + (n ? " " + n : ""); }
-  function spendLine(id, t) { var m = TIER_SPEND[isAnnual(t) ? "annual" : _cycle] || TIER_SPEND.monthly; return (m && m[id]) || ""; }
+  function perDayLine(id, t) { var n = dayNote(id, t); return perDayTxt(t) + "." + (n ? " " + n : ""); }
+  function spendLine(id, t) { var m = TIER_SPEND[effCycle(t)] || TIER_SPEND.monthly; return (m && m[id]) || ""; }
   function autopayFlagOn() {
     try {
       if (window.SMD_UPI_AUTOPAY_FLAGS && typeof SMD_UPI_AUTOPAY_FLAGS.on === "function") return !!SMD_UPI_AUTOPAY_FLAGS.on();
@@ -297,7 +316,7 @@
     return true;
   }
   function autopayOfferOn(t) {
-    return plat() !== "ios" && autopayFlagOn() && !!t && !isAnnual(t) && tierMonthlySubConfigured(_tier);
+    return plat() !== "ios" && autopayFlagOn() && !!t && effCycle(t) === "monthly" && tierMonthlySubConfigured(_tier);
   }
   function activeMandate() {
     if (!autopayFlagOn() || !serverSubsOn()) return null;
@@ -331,7 +350,7 @@
    * list, per-day figure and everyday comparison); only the selected tier's lines are shown. */
   function tierDetail() {
     var id = _tier, t = tierOf(id); if (!t) return "";
-    var badge = TIER_BADGE[id] || (t.popular ? "MOST POPULAR" : "");
+    var badge = TIER_BADGE[id] || "";
     var spend = spendLine(id, t), note = TIER_NOTE[id] || "";
     return '<div id="ppTier" data-detail="' + id + '" style="margin:20px 20px 0;padding:16px 2px 0;border-top:1px solid var(--line,#dfe3dc)">' +
       (badge ? '<div style="font:700 10.5px var(--pp-f);letter-spacing:.07em;color:var(--slate-soft,#5a7184)">' + esc(badge) + (t.requiresVerify ? ' · VERIFIED TRAINEE' : '') + '</div>' : (t.requiresVerify ? '<div style="font:700 10.5px var(--pp-f);letter-spacing:.07em;color:var(--slate-soft,#5a7184)">VERIFIED TRAINEE</div>' : '')) +
@@ -348,23 +367,26 @@
    * server sends one, is shown struck through under the price, exactly as before. */
   function cycleCards() {
     var t = tierOf(_tier); if (!t) return "";
+    // Three cards (Yearly, 6 months, Monthly) share a 360 px phone: the card's own label already names the period,
+    // so the price drops its "/yr" suffix and everything shrinks a step. Two cards keep the original sizes.
+    var three = !!(t.annual && t.half), TK = three ? 18 : 22;
     function card(cyc) {
-      var on = _cycle === cyc || (cyc === "monthly" && !t.annual);
-      var annual = cyc === "annual";
-      var price = annual ? t.annual : t.amount;
-      var save = annual && t.amount ? Math.round((1 - t.annual / (t.amount * 12)) * 100) : 0;
+      var on = effCycle(t) === cyc;
+      var annual = cyc === "annual", half = cyc === "halfyearly", n = annual ? 12 : half ? 6 : 1;
+      var price = annual ? t.annual : half ? t.half : t.amount;
+      var save = n > 1 && t.amount ? Math.round((1 - price / (t.amount * n)) * 100) : 0;
       var tick = on
-        ? '<span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal,#0e6e63);color:#fff;display:flex;align-items:center;justify-content:center">' + ppIcoPx("check", 13) + '</span>'
-        : '<span aria-hidden="true" style="flex:none;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--line,#c9d0c7)"></span>';
-      return '<button data-pp="cycle" data-cycle="' + cyc + '" aria-pressed="' + (on ? "true" : "false") + '" style="position:relative;flex:1;min-width:0;text-align:left;min-height:96px;box-sizing:border-box;padding:16px 14px 14px;border-radius:16px;border:' + (on ? "1.5px solid var(--teal,#0e6e63)" : "1px solid var(--line,#dfe3dc)") + ';background:var(--panel,#fff);color:var(--ink,#14202b);cursor:pointer">' +
-        (save > 0 ? '<span style="position:absolute;top:-10px;left:12px;font:700 11px var(--pp-f);color:var(--teal,#0e6e63);background:var(--teal-soft,#e3f1ee);border:1px solid var(--paper,#f6f7f5);border-radius:7px;padding:3px 8px">Save ' + save + '%</span>' : '') +
-        '<div style="display:flex;align-items:center;gap:8px"><span style="flex:1;font:600 14px var(--pp-f)">' + (annual ? "Yearly" : "Monthly") + '</span>' + tick + '</div>' +
-        '<div style="font:700 21px var(--smd-dsp,var(--pp-f));letter-spacing:-.01em;margin-top:6px;white-space:nowrap;font-variant-numeric:tabular-nums"><span data-roll="' + cyc + '" data-to="' + price + '">' + inr(price) + '</span><span style="font:600 13px var(--pp-f)">' + (annual ? "/yr" : "/mo") + '</span></div>' +
+        ? '<span aria-hidden="true" style="flex:none;width:' + TK + 'px;height:' + TK + 'px;border-radius:50%;background:var(--teal,#0e6e63);color:#fff;display:flex;align-items:center;justify-content:center">' + ppIcoPx("check", three ? 11 : 13) + '</span>'
+        : '<span aria-hidden="true" style="flex:none;width:' + TK + 'px;height:' + TK + 'px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--line,#c9d0c7)"></span>';
+      return '<button data-pp="cycle" data-cycle="' + cyc + '" aria-pressed="' + (on ? "true" : "false") + '" style="position:relative;flex:1;min-width:0;text-align:left;min-height:96px;box-sizing:border-box;padding:' + (three ? "16px 10px 12px" : "16px 14px 14px") + ';border-radius:16px;border:' + (on ? "1.5px solid var(--teal,#0e6e63)" : "1px solid var(--line,#dfe3dc)") + ';background:var(--panel,#fff);color:var(--ink,#14202b);cursor:pointer">' +
+        (save > 0 ? '<span style="position:absolute;top:-10px;left:' + (three ? 8 : 12) + 'px;white-space:nowrap;font:700 11px var(--pp-f);color:var(--teal,#0e6e63);background:var(--teal-soft,#e3f1ee);border:1px solid var(--paper,#f6f7f5);border-radius:7px;padding:3px 8px">Save ' + save + '%</span>' : '') +
+        '<div style="display:flex;align-items:center;gap:' + (three ? 4 : 8) + 'px"><span style="flex:1;min-width:0;white-space:nowrap;font:600 ' + (three ? 13 : 14) + 'px var(--pp-f)">' + (annual ? "Yearly" : half ? "6 months" : "Monthly") + '</span>' + tick + '</div>' +
+        '<div style="font:700 ' + (three ? 18 : 21) + 'px var(--smd-dsp,var(--pp-f));letter-spacing:-.01em;margin-top:6px;white-space:nowrap;font-variant-numeric:tabular-nums"><span data-roll="' + cyc + '" data-to="' + price + '">' + inr(price) + '</span>' + (three ? "" : '<span style="font:600 13px var(--pp-f)">' + (annual ? "/yr" : "/mo") + '</span>') + '</div>' +
         '<div style="font:500 12px var(--pp-f);color:var(--slate-soft,#5a7184);margin-top:3px">' +
-          (annual ? inr(Math.round(price / 12)) + "/mo" : "Billed monthly") + '</div>' +
+          (n > 1 ? inr(Math.round(price / n)) + "/mo" : three ? "Per month" : "Billed monthly") + '</div>' +
       '</button>';
     }
-    return '<div role="group" aria-label="Billing period" style="display:flex;gap:10px;margin:24px 20px 0">' + (t.annual ? card("annual") : "") + card("monthly") + '</div>';
+    return '<div role="group" aria-label="Billing period" style="display:flex;gap:' + (t.half ? 8 : 10) + 'px;margin:24px 20px 0">' + (t.annual ? card("annual") : "") + (t.half ? card("halfyearly") : "") + card("monthly") + '</div>';
   }
   // Quiet self-selection link. Nothing is hidden from someone who needs it; the default view just
   // does not open on the two cheapest tiers.
@@ -451,7 +473,7 @@
     var t = tierOf(_tier), after = t ? promoAfterLine(t) : "";
     var store = plat() === "ios" ? "the App Store" : plat() === "android" ? "Razorpay" : "";   // Android pays through Razorpay, not Google Play (audit 2026-12-09)
     // One honest line under the button: what is charged and when, then how. Never a trial.
-    var line = t ? (after ? "Free until the launch ends, " + after.replace(/\.$/, "") : inr(tierPrice(t)) + tierPer(t) + (plat() === "ios" ? "" : " \u00b7 " + perDayTxt(t))) + ". Cancel anytime." : "Cancel anytime.";
+    var line = t ? (after ? "Free until the launch ends, " + after.replace(/\.$/, "") : inr(tierPrice(t)) + tierPer(t) + " incl. GST" + (plat() === "ios" ? "" : " \u00b7 " + perDayTxt(t))) + ". Cancel anytime." : "Cancel anytime.";
     var sub = activeMandate();
     var hasActiveSub = !!(sub && (sub.status === "active" || sub.status === "authenticated") && !sub.cancelAtPeriodEnd);
     var autopayBtn = "";
@@ -588,7 +610,7 @@
         }
         if (k === "showall") { rememberPrices(); _showAll = true; if (tierOf("student")) _tier = "student"; paint(); return rollPrices(); }
         if (k === "signin") { try { if (window.SMD_signInWithGoogle) SMD_signInWithGoogle(); } catch (e) {} return; }
-        if (k === "buy") { obTrack("ob2_s6_buy_tap", { tier: _tier, cycle: _cycle }); return doBuy({ tier: _tier, cycle: _cycle }, b); }
+        if (k === "buy") { obTrack("ob2_s6_buy_tap", { tier: _tier, cycle: _cycle }); return doBuy({ tier: _tier, cycle: effCycle(tierOf(_tier)) }, b); }
         if (k === "buy-sub") { obTrack("ob2_s6_buy_sub_tap", { tier: _tier, cycle: "monthly" }); return doBuySub({ tier: _tier, cycle: "monthly" }, b); }
         if (k === "manage-sub") { close(); try { if (window.SMD_openSettings) window.SMD_openSettings(); } catch (e) {} return; }
         if (k === "buy-addon") return doBuy({ addon: b.getAttribute("data-addon") }, b);
@@ -902,7 +924,7 @@
   // Force a token refresh so isPro() picks up a just-granted `pro` claim, then re-check status.
   function refresh() { return token(true).then(function () { return api("/api/billing/status").then(function (x) { _status = x.d || {}; if (_root) paint(); return _status; }); }); }
 
-  function attach() { if (!window.SMD_PRO) return setTimeout(attach, 300); window.SMD_PRO.openPaywall = openPaywall; window.SMD_PRO.openAiLimit = openAiLimit; window.SMD_PRO.openTopUp = openTopUp; window.SMD_PRO.refresh = refresh; window.SMD_PRO.buy = doBuy; window.SMD_PRO.buySubscription = doBuySub; }
+  function attach() { if (!window.SMD_PRO) return setTimeout(attach, 300); window.SMD_PRO.openPaywall = openPaywall; window.SMD_PRO.openAiLimit = openAiLimit; window.SMD_PRO.openTopUp = openTopUp; window.SMD_PRO.refresh = refresh; window.SMD_PRO.buy = doBuy; window.SMD_PRO.buySubscription = doBuySub; window.SMD_PRO.everydayFor = everydayFor; }
   attach();
 
   // One central interceptor for the "AI limit hit" sheet: watch AI responses and, on a 429
