@@ -858,6 +858,7 @@
     if (code && PO_ERROR_MESSAGES[code]) {
       return PO_ERROR_MESSAGES[code];
     }
+    if (code === "paper_credit_needed" || code === "paper_preview") return err.message || "Writing papers needs a ResearchMD plan.";
     if (err.status === 402) {
       return PO_ERROR_MESSAGES.insufficient_credits;
     }
