@@ -1,0 +1,290 @@
+{
+ "v": 1,
+ "module": "hnonc-systemic-immunotherapy",
+ "subject": "ss-head-neck-oncology",
+ "title": "Systemic Therapy and Immunotherapy in Head and Neck Cancer",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "Systemic therapy serves distinct settings: concurrent with radiotherapy as radiosensitiser, induction before definitive treatment in selected sites, and palliative treatment for recurrent or metastatic disease. **Cisplatin** dominates the first, taxane-platinum-fluorouracil the second in larynx and hypopharynx preservation, and immunotherapy now leads the third for most patients.",
+   "say": "Systemic therapy serves distinct settings: concurrent with radiotherapy as radiosensitiser, induction before definitive treatment in selected sites, and palliative treatment for recurrent or metastatic disease. Cisplatin dominates the first, taxane-platinum-fluorouracil the second in larynx and hypopharynx preservation, and immunotherapy now leads the third for most patients.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Concurrent",
+      "Cisplatin radiosensitiser"
+     ],
+     [
+      "Induction",
+      "Selected preservation"
+     ],
+     [
+      "Recurrent metastatic",
+      "Immunotherapy leads"
+     ],
+     [
+      "Setting decides",
+      "Drug choice"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "For recurrent or metastatic squamous cancer, **pembrolizumab** alone suits tumours with higher PD-L1 combined positive score, while pembrolizumab with platinum and fluorouracil suits patients needing rapid response or with low PD-L1 expression. PD-L1 testing therefore precedes first-line choice. Cetuximab-platinum-fluorouracil remains an option where immunotherapy is contraindicated.",
+   "say": "For recurrent or metastatic squamous cancer, pembrolizumab alone suits tumours with higher PD-L1 combined positive score, while pembrolizumab with platinum and fluorouracil suits patients needing rapid response or with low PD-L1 expression. PD-L1 testing therefore precedes first-line choice. Cetuximab-platinum-fluorouracil remains an option where immunotherapy is contraindicated.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Pembrolizumab alone",
+     "points": [
+      "Higher PD-L1 score",
+      "Pembrolizumab plus chemo: Rapid response need"
+     ]
+    },
+    "right": {
+     "title": "PD-L1 test",
+     "points": [
+      "Before first line",
+      "Cetuximab regimen: Immunotherapy contraindicated"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "After platinum failure, **nivolumab** improves survival over investigator-choice chemotherapy and is standard second-line immunotherapy where not already given. Responses to checkpoint inhibitors are less frequent than chemotherapy but far more durable, including occasional long-term survivors. Pseudoprogression, apparent growth before shrinkage, is uncommon but real, so clinical status guides continuation.",
+   "say": "After platinum failure, nivolumab improves survival over investigator-choice chemotherapy and is standard second-line immunotherapy where not already given. Responses to checkpoint inhibitors are less frequent than chemotherapy but far more durable, including occasional long-term survivors. Pseudoprogression, apparent growth before shrinkage, is uncommon but real, so clinical status guides continuation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Nivolumab"
+     },
+     {
+      "id": "b",
+      "label": "Durable responses"
+     },
+     {
+      "id": "c",
+      "label": "Pseudoprogression"
+     },
+     {
+      "id": "d",
+      "label": "Clinical status"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Immune-related toxicity can affect thyroid, pituitary, lung, colon, liver, skin and kidney, sometimes months after treatment ends. Hypothyroidism is common and managed with levothyroxine without stopping therapy, while pneumonitis, colitis and hepatitis need steroids and treatment interruption. Patients carry alert information because emergency teams may miss the connection.",
+   "say": "Immune-related toxicity can affect thyroid, pituitary, lung, colon, liver, skin and kidney, sometimes months after treatment ends. Hypothyroidism is common and managed with levothyroxine without stopping therapy, while pneumonitis, colitis and hepatitis need steroids and treatment interruption. Patients carry alert information because emergency teams may miss the connection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Thyroid toxicity",
+      "Replace, continue"
+     ],
+     [
+      "Pneumonitis colitis",
+      "Steroids, interrupt"
+     ],
+     [
+      "Late onset",
+      "Months later possible"
+     ],
+     [
+      "Alert card",
+      "Emergency recognition"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Cetuximab, an EGFR antibody, causes acneiform rash and hypomagnesaemia, and rash severity loosely correlates with response. It has roles with radiotherapy in cisplatin-unfit patients and in platinum combinations for metastatic disease, but it is not a cisplatin substitute in fit patients. Infusion reactions need monitoring, particularly with first exposure.",
+   "say": "Cetuximab, an EGFR antibody, causes acneiform rash and hypomagnesaemia, and rash severity loosely correlates with response. It has roles with radiotherapy in cisplatin-unfit patients and in platinum combinations for metastatic disease, but it is not a cisplatin substitute in fit patients. Infusion reactions need monitoring, particularly with first exposure.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "EGFR antibody",
+     "points": [
+      "Cetuximab",
+      "Acneiform rash: Characteristic toxicity"
+     ]
+    },
+    "right": {
+     "title": "Hypomagnesaemia",
+     "points": [
+      "Monitor electrolytes",
+      "Not cisplatin substitute: Fit patients"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Targeted therapy is histology-specific outside squamous cancer: HER2 and androgen pathways in salivary duct carcinoma, NTRK fusion inhibitors in secretory carcinoma, RET and BRAF-directed therapy in thyroid cancers, hedgehog inhibitors in basal cell carcinoma. Molecular profiling of rare tumours therefore changes management and should be sent early in advanced disease.",
+   "say": "Targeted therapy is histology-specific outside squamous cancer: HER2 and androgen pathways in salivary duct carcinoma, NTRK fusion inhibitors in secretory carcinoma, RET and BRAF-directed therapy in thyroid cancers, hedgehog inhibitors in basal cell carcinoma. Molecular profiling of rare tumours therefore changes management and should be sent early in advanced disease.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Salivary duct"
+     },
+     {
+      "id": "b",
+      "label": "Secretory"
+     },
+     {
+      "id": "c",
+      "label": "Thyroid"
+     },
+     {
+      "id": "d",
+      "label": "Profile early"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Trials now test immunotherapy before surgery, with chemoradiation, and after it, but outside trials concurrent cisplatin chemoradiation remains standard for locally advanced squamous cancer. Adding immunotherapy to chemoradiation has not yet displaced that standard. Honest counselling distinguishes proven benefit from promising investigation, especially when patients request immunotherapy instead of curative treatment.",
+   "say": "Trials now test immunotherapy before surgery, with chemoradiation, and after it, but outside trials concurrent cisplatin chemoradiation remains standard for locally advanced squamous cancer. Adding immunotherapy to chemoradiation has not yet displaced that standard. Honest counselling distinguishes proven benefit from promising investigation, especially when patients request immunotherapy instead of curative treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Neoadjuvant IO",
+      "Trial setting"
+     ],
+     [
+      "Chemoradiation plus IO",
+      "Not yet standard"
+     ],
+     [
+      "Cisplatin backbone",
+      "Still proven"
+     ],
+     [
+      "Counselling",
+      "Proven versus promising"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Systemic choice is sequenced, not stacked: PD-L1 score and symptom burden set first-line therapy, prior platinum timing defines refractoriness, and molecular results in rare histologies redirect treatment entirely. Toxicity education is given before the first cycle, with alert cards and clear routes to urgent care, because immune adverse events reward early steroids and punish delayed recognition. Response assessment combines imaging with clinical status, because immunotherapy benefit can lag behind scan changes.",
+   "say": "Systemic choice is sequenced, not stacked: PD-L1 score and symptom burden set first-line therapy, prior platinum timing defines refractoriness, and molecular results in rare histologies redirect treatment entirely. Toxicity education is given before the first cycle, with alert cards and clear routes to urgent care, because immune adverse events reward early steroids and punish delayed recognition. Response assessment combines imaging with clinical status, because immunotherapy benefit can lag behind scan changes.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Sequenced choice",
+     "points": [
+      "Not stacked",
+      "Platinum timing: Refractoriness"
+     ]
+    },
+    "right": {
+     "title": "Molecular redirect",
+     "points": [
+      "Rare histologies",
+      "Alert cards: Early steroids"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: PD-L1 score guides first-line pembrolizumab alone versus with chemotherapy in recurrent metastatic disease, nivolumab follows platinum failure, immune toxicity needs steroids except hypothyroidism, cetuximab never replaces cisplatin in fit patients, and molecular targets matter most in salivary, thyroid and skin histologies.",
+   "say": "High-yield for the exam: PD-L1 score guides first-line pembrolizumab alone versus with chemotherapy in recurrent metastatic disease, nivolumab follows platinum failure, immune toxicity needs steroids except hypothyroidism, cetuximab never replaces cisplatin in fit patients, and molecular targets matter most in salivary, thyroid and skin histologies.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "PD-L1 score"
+     },
+     {
+      "id": "b",
+      "label": "Nivolumab"
+     },
+     {
+      "id": "c",
+      "label": "Immune toxicity"
+     },
+     {
+      "id": "d",
+      "label": "Targets"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Clinical Practice Guidelines: Head and Neck Cancers (systemic therapy)",
+  "ASCO guideline on systemic therapy for recurrent or metastatic head and neck cancer",
+  "ESMO Clinical Practice Guideline: Squamous cell carcinoma of the head and neck"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

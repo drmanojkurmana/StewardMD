@@ -1,0 +1,293 @@
+{
+ "v": 1,
+ "module": "pho-hodgkin-lymphoma",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Hodgkin Lymphoma in Children and Adolescents",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Hodgkin lymphoma** peaks in adolescence and usually presents with painless, rubbery **cervical or supraclavicular lymphadenopathy**, sometimes with mediastinal mass causing cough or breathlessness. **B symptoms** are fever, drenching night sweats and significant weight loss. A large mediastinal mass can obstruct the airway, so anaesthesia for biopsy needs careful airway assessment beforehand.",
+   "say": "Hodgkin lymphoma peaks in adolescence and usually presents with painless, rubbery cervical or supraclavicular lymphadenopathy, sometimes with mediastinal mass causing cough or breathlessness. B symptoms are fever, drenching night sweats and significant weight loss. A large mediastinal mass can obstruct the airway, so anaesthesia for biopsy needs careful airway assessment beforehand.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Presentation",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Nodes",
+      "Painless, rubbery, cervical"
+     ],
+     [
+      "Mediastinum",
+      "Cough, SVC obstruction"
+     ],
+     [
+      "B symptoms",
+      "Fever, sweats, weight los"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Diagnosis requires excisional or core node biopsy showing **Reed-Sternberg cells** in a reactive background. Classical Hodgkin lymphoma cells typically express **CD30 and CD15** and lack strong CD20. Subtypes include nodular sclerosis, commonest in adolescents, and mixed cellularity, more associated with **Epstein-Barr virus** and younger children in many regions of the world.",
+   "say": "Diagnosis requires excisional or core node biopsy showing Reed-Sternberg cells in a reactive background. Classical Hodgkin lymphoma cells typically express CD30 and CD15 and lack strong CD20. Subtypes include nodular sclerosis, commonest in adolescents, and mixed cellularity, more associated with Epstein-Barr virus and younger children in many regions of the world.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Nodular sclerosis",
+     "points": [
+      "Adolescents",
+      "Mediastinal disease",
+      "Lacunar cells"
+     ]
+    },
+    "right": {
+     "title": "Mixed cellularity",
+     "points": [
+      "Younger children",
+      "EBV association",
+      "More B symptoms"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Staging uses contrast CT and **FDG-PET**, bone marrow assessment in selected advanced cases, and the Ann Arbor system with bulk and B symptoms modifying risk group. **PET response** after early chemotherapy cycles is now central: rapid metabolic response may allow radiotherapy omission, while poor response triggers intensification in response-adapted protocols used by COG and European groups.",
+   "say": "Staging uses contrast CT and FDG-PET, bone marrow assessment in selected advanced cases, and the Ann Arbor system with bulk and B symptoms modifying risk group. PET response after early chemotherapy cycles is now central: rapid metabolic response may allow radiotherapy omission, while poor response triggers intensification in response-adapted protocols used by COG and European groups.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Biopsy proven"
+     },
+     {
+      "id": "b",
+      "label": "PET-CT staging"
+     },
+     {
+      "id": "c",
+      "label": "Risk group"
+     },
+     {
+      "id": "d",
+      "label": "Early PET response"
+     },
+     {
+      "id": "e",
+      "label": "Adapt therapy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Chemotherapy backbones include **ABVD** and paediatric regimens such as **OEPA** followed by **COPDAC**, designed to reduce late toxicity. **Brentuximab vedotin**, an anti-CD30 antibody conjugate, is incorporated in some high-risk frontline and relapsed settings. Cumulative anthracycline, bleomycin and alkylator exposure is tracked because cure rates are high and late effects dominate survivorship planning.",
+   "say": "Chemotherapy backbones include ABVD and paediatric regimens such as OEPA followed by COPDAC, designed to reduce late toxicity. Brentuximab vedotin, an anti-CD30 antibody conjugate, is incorporated in some high-risk frontline and relapsed settings. Cumulative anthracycline, bleomycin and alkylator exposure is tracked because cure rates are high and late effects dominate survivorship planning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Late concern"
+    ],
+    "rows": [
+     [
+      "Doxorubicin",
+      "Cardiomyopathy"
+     ],
+     [
+      "Bleomycin",
+      "Lung fibrosis"
+     ],
+     [
+      "Alkylators",
+      "Infertility, second cancer"
+     ],
+     [
+      "Brentuximab",
+      "Neuropath"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Radiotherapy** is highly effective but causes hypothyroidism, breast and other second cancers, cardiac and lung injury, so modern paediatric protocols restrict it to selected bulky, residual or PET-positive disease using involved-field techniques. The decision is always a balance between relapse risk now and late harm over a lifetime, discussed explicitly with families.",
+   "say": "Radiotherapy is highly effective but causes hypothyroidism, breast and other second cancers, cardiac and lung injury, so modern paediatric protocols restrict it to selected bulky, residual or PET-positive disease using involved-field techniques. The decision is always a balance between relapse risk now and late harm over a lifetime, discussed explicitly with families.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Favour RT",
+     "points": [
+      "Bulky residual mass",
+      "PET-positive residue",
+      "High relapse risk"
+     ]
+    },
+    "right": {
+     "title": "Avoid RT",
+     "points": [
+      "Complete metabolic response",
+      "Young child",
+      "Breast tissue in field"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Relapsed Hodgkin lymphoma is treated with salvage chemotherapy, often including brentuximab vedotin or checkpoint inhibitors such as **nivolumab**, followed by **autologous HSCT** in eligible patients. **PD-1 blockade** works well because Hodgkin Reed-Sternberg cells frequently amplify the PD-L1 locus. Late relapse after limited therapy may still be salvaged with conventional approaches in selected cases.",
+   "say": "Relapsed Hodgkin lymphoma is treated with salvage chemotherapy, often including brentuximab vedotin or checkpoint inhibitors such as nivolumab, followed by autologous HSCT in eligible patients. PD-1 blockade works well because Hodgkin Reed-Sternberg cells frequently amplify the PD-L1 locus. Late relapse after limited therapy may still be salvaged with conventional approaches in selected cases.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Confirm relapse by biopsy"
+     },
+     {
+      "id": "b",
+      "label": "Salvage therapy"
+     },
+     {
+      "id": "c",
+      "label": "Response assessment"
+     },
+     {
+      "id": "d",
+      "label": "Autologous HSCT"
+     },
+     {
+      "id": "e",
+      "label": "Surveillance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Supportive issues include tumour lysis being uncommon, but infection, mucositis and **bleomycin lung toxicity** need vigilance; new cough or breathlessness on bleomycin mandates stopping and assessing. Fertility preservation discussion is essential before alkylator-heavy therapy in adolescents. Baseline echocardiogram, pulmonary function and thyroid function anchor later survivorship screening for cardiac, lung and endocrine late effects.",
+   "say": "Supportive issues include tumour lysis being uncommon, but infection, mucositis and bleomycin lung toxicity need vigilance; new cough or breathlessness on bleomycin mandates stopping and assessing. Fertility preservation discussion is essential before alkylator-heavy therapy in adolescents. Baseline echocardiogram, pulmonary function and thyroid function anchor later survivorship screening for cardiac, lung and endocrine late effects.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Baseline test",
+     "Protects"
+    ],
+    "rows": [
+     [
+      "Echocardiogram",
+      "Anthracycline heart"
+     ],
+     [
+      "Lung function",
+      "Bleomycin lung"
+     ],
+     [
+      "Thyroid function",
+      "Neck irradiation"
+     ],
+     [
+      "Fertility talk",
+      "Alkylator exposur"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Prognosis in childhood Hodgkin lymphoma is excellent overall, so the examination focus is risk-adapted therapy and late effects rather than escalating treatment for everyone. **Nodular lymphocyte-predominant Hodgkin lymphoma** is biologically distinct, CD20 positive, often localised, and may be managed with surgery or limited therapy in selected early-stage children under specialist protocol guidance.",
+   "say": "Prognosis in childhood Hodgkin lymphoma is excellent overall, so the examination focus is risk-adapted therapy and late effects rather than escalating treatment for everyone. Nodular lymphocyte-predominant Hodgkin lymphoma is biologically distinct, CD20 positive, often localised, and may be managed with surgery or limited therapy in selected early-stage children under specialist protocol guidance.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Classical HL",
+     "points": [
+      "CD30 and CD15 positive",
+      "Reed-Sternberg cells",
+      "ABVD or OEPA based"
+     ]
+    },
+    "right": {
+     "title": "NLPHL",
+     "points": [
+      "CD20 positive",
+      "Often localised",
+      "Limited therapy options"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Examination synthesis: painless cervical nodes with B symptoms and a mediastinal mass need biopsy, PET staging and airway assessment before anaesthesia. Early **PET response** decides radiotherapy omission, and brentuximab or PD-1 blockade belongs to high-risk or relapsed pathways. Because cure is expected, every answer should weigh late cardiac, lung, thyroid, fertility and second cancer risks.",
+   "say": "Examination synthesis: painless cervical nodes with B symptoms and a mediastinal mass need biopsy, PET staging and airway assessment before anaesthesia. Early PET response decides radiotherapy omission, and brentuximab or PD-1 blockade belongs to high-risk or relapsed pathways. Because cure is expected, every answer should weigh late cardiac, lung, thyroid, fertility and second cancer risks.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Decision",
+     "Driver"
+    ],
+    "rows": [
+     [
+      "Omit radiotherapy",
+      "Complete PET response"
+     ],
+     [
+      "Intensify therapy",
+      "Poor PET response"
+     ],
+     [
+      "Salvage relapse",
+      "Brentuximab, PD-1, ASCT"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Children's Oncology Group (COG) Hodgkin protocols",
+  "SIOP (International Society of Paediatric Oncology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

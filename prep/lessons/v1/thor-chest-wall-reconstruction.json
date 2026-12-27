@@ -1,0 +1,318 @@
+{
+ "v": 1,
+ "module": "thor-chest-wall-reconstruction",
+ "subject": "ss-thoracic-surgery",
+ "title": "Chest Wall Tumours and Reconstruction",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "Chest wall tumours are **primary** from rib, cartilage or soft tissue, or **secondary** from lung cancer invasion, breast cancer recurrence or metastases. A painful enlarging rib mass in an adult is malignant until proven otherwise. **Chondrosarcoma** is the commonest primary malignant chest wall tumour, while benign lesions include osteochondroma, fibrous dysplasia and eosinophilic granuloma in children.",
+   "say": "Chest wall tumours are primary from rib, cartilage or soft tissue, or secondary from lung cancer invasion, breast cancer recurrence or metastases. A painful enlarging rib mass in an adult is malignant until proven otherwise. Chondrosarcoma is the commonest primary malignant chest wall tumour, while benign lesions include osteochondroma, fibrous dysplasia and eosinophilic granuloma in children.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Typical patient"
+    ],
+    "rows": [
+     [
+      "Chondrosarcoma",
+      "Adult, slow painful rib mass"
+     ],
+     [
+      "Osteosarcoma",
+      "Young, aggressive, needs chemotherapy"
+     ],
+     [
+      "Ewing sarcoma",
+      "Child or teenager, chest wall mass"
+     ],
+     [
+      "Fibrous dysplasia",
+      "Benign, ground-glass rib lesion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Workup needs **CT for bone detail, MRI for soft tissue extent** and biopsy planned so the tract can be excised with the specimen. A poorly placed biopsy contaminates tissue planes and can cost the patient a curative resection. Staging for sarcoma includes chest imaging for lung metastases, and cases are discussed in a **sarcoma multidisciplinary team** before surgery.",
+   "say": "Workup needs CT for bone detail, MRI for soft tissue extent and biopsy planned so the tract can be excised with the specimen. A poorly placed biopsy contaminates tissue planes and can cost the patient a curative resection. Staging for sarcoma includes chest imaging for lung metastases, and cases are discussed in a sarcoma multidisciplinary team before surgery.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "CT and MRI of mass"
+     },
+     {
+      "id": "b",
+      "label": "Planned core biopsy"
+     },
+     {
+      "id": "c",
+      "label": "Sarcoma team discussion"
+     },
+     {
+      "id": "d",
+      "label": "Stage for metastases"
+     },
+     {
+      "id": "e",
+      "label": "Wide resection plan"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The operation is **wide en bloc resection** with clear margins, typically a rib above and below and several centimetres of normal tissue around the tumour. **Chondrosarcoma** is resistant to chemotherapy and radiotherapy, so margin quality is the treatment. Osteosarcoma and Ewing sarcoma receive chemotherapy around surgery, and involved lung, diaphragm or pericardium is taken with the specimen.",
+   "say": "The operation is wide en bloc resection with clear margins, typically a rib above and below and several centimetres of normal tissue around the tumour. Chondrosarcoma is resistant to chemotherapy and radiotherapy, so margin quality is the treatment. Osteosarcoma and Ewing sarcoma receive chemotherapy around surgery, and involved lung, diaphragm or pericardium is taken with the specimen.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Chondrosarcoma",
+     "points": [
+      "Chemo and radio resistant",
+      "Wide margin is the cure",
+      "Slow growing, late recurrence"
+     ]
+    },
+    "right": {
+     "title": "Osteosarcoma and Ewing",
+     "points": [
+      "Chemotherapy responsive",
+      "Neoadjuvant then surgery",
+      "Young patients"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Reconstruction restores **protection and mechanics**: small posterior defects under the scapula may need no rigid repair, while large anterior or lateral defects need a **prosthetic mesh**, sometimes with rigid bars or plates, covered by muscle flap. Without rigidity the segment flails, ventilation suffers and the heart and lung lie exposed under skin alone.",
+   "say": "Reconstruction restores protection and mechanics: small posterior defects under the scapula may need no rigid repair, while large anterior or lateral defects need a prosthetic mesh, sometimes with rigid bars or plates, covered by muscle flap. Without rigidity the segment flails, ventilation suffers and the heart and lung lie exposed under skin alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Defect",
+     "Reconstruction"
+    ],
+    "rows": [
+     [
+      "Small, posterior, under scapula",
+      "Soft tissue cover may suffice"
+     ],
+     [
+      "Large anterior or lateral",
+      "Mesh plus rigid support"
+     ],
+     [
+      "Sternal defect",
+      "Rigid fixation plus flap"
+     ],
+     [
+      "Infected field",
+      "Muscle flap, avoid permanent mesh"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Muscle flaps** such as latissimus dorsi, pectoralis major and rectus abdominis bring blood supply to cover prosthetic material and fill dead space. **Omentum** reaches the chest for infected or irradiated wounds. Irradiated tissue heals badly, so flap cover is planned from the start in salvage surgery for recurrent breast cancer or radiation necrosis of the chest wall.",
+   "say": "Muscle flaps such as latissimus dorsi, pectoralis major and rectus abdominis bring blood supply to cover prosthetic material and fill dead space. Omentum reaches the chest for infected or irradiated wounds. Irradiated tissue heals badly, so flap cover is planned from the start in salvage surgery for recurrent breast cancer or radiation necrosis of the chest wall.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Flap",
+     "Use"
+    ],
+    "rows": [
+     [
+      "Latissimus dorsi",
+      "Large lateral and posterior cover"
+     ],
+     [
+      "Pectoralis major",
+      "Anterior and sternal cover"
+     ],
+     [
+      "Rectus abdominis",
+      "Lower anterior chest"
+     ],
+     [
+      "Omentum",
+      "Infected or irradiated wound"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sternal tumours and infection** need partial or total sternectomy with rigid reconstruction using plates, bars or mesh plus flap cover. Deep sternal wound infection after cardiac surgery is managed by debridement, negative pressure therapy and muscle flap closure. Leaving an unstable sternum causes pain, paradoxical movement and risk to the heart beneath.",
+   "say": "Sternal tumours and infection need partial or total sternectomy with rigid reconstruction using plates, bars or mesh plus flap cover. Deep sternal wound infection after cardiac surgery is managed by debridement, negative pressure therapy and muscle flap closure. Leaving an unstable sternum causes pain, paradoxical movement and risk to the heart beneath.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Debride infected sternum"
+     },
+     {
+      "id": "b",
+      "label": "Negative pressure therapy"
+     },
+     {
+      "id": "c",
+      "label": "Rigid reconstruction"
+     },
+     {
+      "id": "d",
+      "label": "Muscle flap cover"
+     },
+     {
+      "id": "e",
+      "label": "Antibiotics and follow-up"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lung cancer invading chest wall** is resected en bloc with ribs when nodes are negative and margins achievable, giving worthwhile survival in selected stage III disease. Rib involvement found unexpectedly at surgery should not lead to peeling tumour off bone; the involved ribs come with the specimen. Superior sulcus tumours add vertebral and vascular considerations in specialist hands.",
+   "say": "Lung cancer invading chest wall is resected en bloc with ribs when nodes are negative and margins achievable, giving worthwhile survival in selected stage III disease. Rib involvement found unexpectedly at surgery should not lead to peeling tumour off bone; the involved ribs come with the specimen. Superior sulcus tumours add vertebral and vascular considerations in specialist hands.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Scenario",
+     "Plan"
+    ],
+    "rows": [
+     [
+      "Chest wall invasion, nodes clear",
+      "En bloc lung and ribs"
+     ],
+     [
+      "Nodes positive mediastinum",
+      "Chemoradiation usually"
+     ],
+     [
+      "Tumour stuck to rib",
+      "Never peel off, resect rib"
+     ],
+     [
+      "Large defect after resection",
+      "Mesh and flap reconstruction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Complications include **flail segment, mesh infection, flap necrosis and chronic pain** from intercostal nerve injury. Mesh infection may need removal and flap salvage. Long-term, rigid reconstructions can fracture or loosen, and growing children need materials that allow chest growth. Follow-up imaging watches for local recurrence, especially in chondrosarcoma where relapse can be very late.",
+   "say": "Complications include flail segment, mesh infection, flap necrosis and chronic pain from intercostal nerve injury. Mesh infection may need removal and flap salvage. Long-term, rigid reconstructions can fracture or loosen, and growing children need materials that allow chest growth. Follow-up imaging watches for local recurrence, especially in chondrosarcoma where relapse can be very late.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Response"
+    ],
+    "rows": [
+     [
+      "Mesh infection",
+      "Antibiotics, may remove mesh"
+     ],
+     [
+      "Flap necrosis",
+      "Debride, alternative flap"
+     ],
+     [
+      "Flail segment",
+      "Ventilation support, revise rigidity"
+     ],
+     [
+      "Late recurrence",
+      "Re-resect if feasible"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: chondrosarcoma is the commonest primary malignant chest wall tumour and only wide margins cure it, biopsy tracts must be excisable, and reconstruction needs rigidity for large anterior defects with muscle flap cover. Small posterior defects under the scapula may need no rigid repair, and lung cancer invading ribs is taken en bloc, never peeled.",
+   "say": "High-yield for the exam: chondrosarcoma is the commonest primary malignant chest wall tumour and only wide margins cure it, biopsy tracts must be excisable, and reconstruction needs rigidity for large anterior defects with muscle flap cover. Small posterior defects under the scapula may need no rigid repair, and lung cancer invading ribs is taken en bloc, never peeled.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Commonest primary malignancy",
+      "Chondrosarcoma"
+     ],
+     [
+      "Margin principle",
+      "Wide en bloc, rib above and below"
+     ],
+     [
+      "Large anterior defect",
+      "Rigid mesh plus flap"
+     ],
+     [
+      "Small posterior defect",
+      "Soft tissue may suffice"
+     ],
+     [
+      "Biopsy tract",
+      "Must be excisable"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESTS guidance on chest wall tumours and reconstruction",
+  "NCCN Clinical Practice Guidelines: Bone Cancer and Soft Tissue Sarcoma",
+  "STS guidance on chest wall resection"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

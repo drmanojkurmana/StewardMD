@@ -1,0 +1,241 @@
+{
+ "v": 1,
+ "module": "mgen-cancer-genetics",
+ "subject": "ss-medical-genetics",
+ "title": "Cancer Genetics and Hereditary Cancer Syndromes",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "Most cancers are sporadic, but hereditary syndromes show early onset, multiple primary cancers, bilateral disease, rare tumour types, and clustering in relatives. A 3-generation pedigree with cancer types and ages at diagnosis is the first test. **Germline testing** is offered when results change screening, prevention, treatment, or family cascade testing, ideally starting with an affected relative.",
+   "say": "Most cancers are sporadic, but hereditary syndromes show early onset, multiple primary cancers, bilateral disease, rare tumour types, and clustering in relatives. A 3-generation pedigree with cancer types and ages at diagnosis is the first test. Germline testing is offered when results change screening, prevention, treatment, or family cascade testing, ideally starting with an affected relative.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Take 3-generation cancer pedigree"
+     },
+     {
+      "id": "b",
+      "label": "Identify syndrome pattern"
+     },
+     {
+      "id": "c",
+      "label": "Test affected relative first"
+     },
+     {
+      "id": "d",
+      "label": "Cascade test at-risk relatives"
+     },
+     {
+      "id": "e",
+      "label": "Tailor screening and prevention"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**BRCA1 and BRCA2** pathogenic variants cause hereditary breast and ovarian cancer syndrome, with raised risks of female and male breast cancer, ovarian, prostate, and pancreatic cancers. Risk-reducing mastectomy and salpingo-oophorectomy, enhanced breast surveillance, and PARP inhibitor sensitivity in tumours shape management. Testing an unaffected person first risks an uninformative negative if the family variant is unknown.",
+   "say": "BRCA1 and BRCA2 pathogenic variants cause hereditary breast and ovarian cancer syndrome, with raised risks of female and male breast cancer, ovarian, prostate, and pancreatic cancers. Risk-reducing mastectomy and salpingo-oophorectomy, enhanced breast surveillance, and PARP inhibitor sensitivity in tumours shape management. Testing an unaffected person first risks an uninformative negative if the family variant is unknown.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Gene",
+     "Main cancer risks"
+    ],
+    "rows": [
+     [
+      "BRCA1",
+      "Breast, ovarian, prostate, pancreatic"
+     ],
+     [
+      "BRCA2",
+      "Breast incl. male, ovarian, prostate, pancreatic"
+     ],
+     [
+      "PALB2",
+      "Breast, pancreatic, ovarian risk raised"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lynch syndrome**, from mismatch repair genes MLH1, MSH2, MSH6, PMS2, and EPCAM deletions, causes colorectal and endometrial cancers plus ovarian, gastric, urothelial, and other tumours. Tumours show microsatellite instability and loss of mismatch repair protein staining. Regular colonoscopy prevents colorectal cancer deaths, and aspirin chemoprevention is discussed in specialist care. Immunotherapy works well in mismatch-repair-deficient tumours.",
+   "say": "Lynch syndrome, from mismatch repair genes MLH1, MSH2, MSH6, PMS2, and EPCAM deletions, causes colorectal and endometrial cancers plus ovarian, gastric, urothelial, and other tumours. Tumours show microsatellite instability and loss of mismatch repair protein staining. Regular colonoscopy prevents colorectal cancer deaths, and aspirin chemoprevention is discussed in specialist care. Immunotherapy works well in mismatch-repair-deficient tumours.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lynch gene",
+     "Notes"
+    ],
+    "rows": [
+     [
+      "MLH1, MSH2",
+      "Higher colorectal and endometrial risk"
+     ],
+     [
+      "MSH6, PMS2",
+      "Later onset, lower penetrance often"
+     ],
+     [
+      "EPCAM deletion",
+      "Silences MSH2 in epithelial tissues"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Familial adenomatous polyposis** from APC variants causes hundreds of colorectal adenomas and near-certain colorectal cancer without colectomy, plus duodenal polyps, desmoid tumours, and congenital hypertrophy of retinal pigment epithelium. Attenuated forms have fewer polyps. Biallelic MUTYH variants cause a recessive polyposis, so siblings rather than children are at highest risk, changing cascade strategy.",
+   "say": "Familial adenomatous polyposis from APC variants causes hundreds of colorectal adenomas and near-certain colorectal cancer without colectomy, plus duodenal polyps, desmoid tumours, and congenital hypertrophy of retinal pigment epithelium. Attenuated forms have fewer polyps. Biallelic MUTYH variants cause a recessive polyposis, so siblings rather than children are at highest risk, changing cascade strategy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "APC polyposis, dominant",
+     "points": [
+      "Hundreds of adenomas",
+      "Children at 50 percent risk",
+      "Colectomy prevents cancer"
+     ]
+    },
+    "right": {
+     "title": "MUTYH polyposis, recessive",
+     "points": [
+      "Fewer adenomas usually",
+      "Siblings at 25 percent risk",
+      "Parents usually carriers"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Li-Fraumeni syndrome** from TP53 variants causes early sarcomas, premenopausal breast cancer, brain tumours, adrenocortical carcinoma, and leukaemia. Radiation exposure is minimised where possible because of second cancer risk. Whole-body MRI surveillance protocols are used in specialist programmes. Testing children is offered because childhood cancers occur and surveillance changes outcomes, unlike adult-onset-only syndromes.",
+   "say": "Li-Fraumeni syndrome from TP53 variants causes early sarcomas, premenopausal breast cancer, brain tumours, adrenocortical carcinoma, and leukaemia. Radiation exposure is minimised where possible because of second cancer risk. Whole-body MRI surveillance protocols are used in specialist programmes. Testing children is offered because childhood cancers occur and surveillance changes outcomes, unlike adult-onset-only syndromes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Li-Fraumeni tumour",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Adrenocortical carcinoma",
+      "Childhood presentation suggests TP53"
+     ],
+     [
+      "Early sarcoma",
+      "Plus family early cancers"
+     ],
+     [
+      "Premenopausal breast cancer",
+      "Especially with other syndrome tumours"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Other syndromes have signature patterns: **MEN1** parathyroid, pituitary, and pancreatic neuroendocrine tumours; **MEN2** medullary thyroid cancer and phaeochromocytoma from RET, where prophylactic thyroidectomy timing follows variant risk; **von Hippel-Lindau** haemangioblastomas, clear cell renal cancer, and phaeochromocytoma; **neurofibromatosis type 1** cafe-au-lait spots, neurofibromas, and optic gliomas. Pattern recognition directs single-gene or panel testing.",
+   "say": "Other syndromes have signature patterns: MEN1 parathyroid, pituitary, and pancreatic neuroendocrine tumours; MEN2 medullary thyroid cancer and phaeochromocytoma from RET, where prophylactic thyroidectomy timing follows variant risk; von Hippel-Lindau haemangioblastomas, clear cell renal cancer, and phaeochromocytoma; neurofibromatosis type 1 cafe-au-lait spots, neurofibromas, and optic gliomas. Pattern recognition directs single-gene or panel testing.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Signature tumours"
+    ],
+    "rows": [
+     [
+      "MEN1",
+      "Parathyroid, pituitary, pancreatic NET"
+     ],
+     [
+      "MEN2, RET",
+      "Medullary thyroid cancer, phaeochromocytoma"
+     ],
+     [
+      "Von Hippel-Lindau",
+      "Haemangioblastoma, clear cell renal cancer"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Tumour testing and germline testing answer different questions. Tumour sequencing guides therapy and may suggest germline variants, but variants found in tumour need germline confirmation in blood or saliva before family cascade testing. Clonal haematopoiesis can contaminate blood results in older patients. A negative germline panel in a strong family does not erase familial risk; screening follows family history.",
+   "say": "Tumour testing and germline testing answer different questions. Tumour sequencing guides therapy and may suggest germline variants, but variants found in tumour need germline confirmation in blood or saliva before family cascade testing. Clonal haematopoiesis can contaminate blood results in older patients. A negative germline panel in a strong family does not erase familial risk; screening follows family history.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Tumour testing",
+     "points": [
+      "Guides cancer therapy",
+      "May hint at germline variant",
+      "Needs germline confirmation"
+     ]
+    },
+    "right": {
+     "title": "Germline testing",
+     "points": [
+      "Defines inherited risk",
+      "Enables cascade family testing",
+      "Guides prevention and screening"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Prevention is the point of diagnosis: enhanced surveillance, risk-reducing surgery, chemoprevention, and lifestyle measures matched to syndrome and age. Predictive testing of children is generally deferred for adult-onset syndromes without childhood action, but offered when surveillance or prevention starts in childhood, as in FAP, MEN2, and Li-Fraumeni. Document family communication and offer cascade letters. Cancer genetics clinics coordinate surveillance across specialties, because a single syndrome may need breast, bowel, endocrine, skin, and imaging follow-up at different ages, and relatives entering cascade testing need clear written plans for each organ system.",
+   "say": "Prevention is the point of diagnosis: enhanced surveillance, risk-reducing surgery, chemoprevention, and lifestyle measures matched to syndrome and age. Predictive testing of children is generally deferred for adult-onset syndromes without childhood action, but offered when surveillance or prevention starts in childhood, as in FAP, MEN2, and Li-Fraumeni. Document family communication and offer cascade letters. Cancer genetics clinics coordinate surveillance across specialties, because a single syndrome may need breast, bowel, endocrine, skin, and imaging follow-up at different ages, and relatives entering cascade testing need clear written plans for each organ system.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Childhood testing stance"
+    ],
+    "rows": [
+     [
+      "FAP, MEN2, Li-Fraumeni",
+      "Offer, childhood action exists"
+     ],
+     [
+      "BRCA1, Lynch syndrome",
+      "Usually defer to adulthood"
+     ],
+     [
+      "Adult-onset, no childhood action",
+      "Defer, preserve autonomy"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Clinical Practice Guidelines: Genetic/Familial High-Risk Assessment",
+  "ACMG practice resources on hereditary cancer",
+  "NSGC practice guidelines for cancer risk assessment"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

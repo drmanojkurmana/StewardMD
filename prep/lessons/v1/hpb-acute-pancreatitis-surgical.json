@@ -1,0 +1,292 @@
+{
+ "v": 1,
+ "module": "hpb-acute-pancreatitis-surgical",
+ "subject": "ss-hpb-surgery",
+ "title": "Acute Pancreatitis: Surgical Aspects",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "Acute pancreatitis is pancreatic inflammation usually from **gallstones or alcohol**. Most attacks are mild and settle with supportive care. Severity is judged by organ failure and local complications: mild has neither, moderately severe has transient organ failure or local complications, and severe has persistent organ failure beyond 48 hours.",
+   "say": "Acute pancreatitis is pancreatic inflammation usually from gallstones or alcohol. Most attacks are mild and settle with supportive care. Severity is judged by organ failure and local complications: mild has neither, moderately severe has transient organ failure or local complications, and severe has persistent organ failure beyond 48 hours.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Severity",
+     "Definition"
+    ],
+    "rows": [
+     [
+      "Mild",
+      "No organ failure, no local complication"
+     ],
+     [
+      "Moderately severe",
+      "Transient failure or local complication"
+     ],
+     [
+      "Severe",
+      "Persistent organ failur"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Early care is resuscitation with balanced fluids, analgesia, antiemetics and **early oral feeding** as tolerated, with enteral nutrition preferred over parenteral if feeding is needed. Routine prophylactic antibiotics do not help sterile necrosis. ERCP is urgent only with cholangitis or progressive biliary obstruction, not for gallstone pancreatitis alone.",
+   "say": "Early care is resuscitation with balanced fluids, analgesia, antiemetics and early oral feeding as tolerated, with enteral nutrition preferred over parenteral if feeding is needed. Routine prophylactic antibiotics do not help sterile necrosis. ERCP is urgent only with cholangitis or progressive biliary obstruction, not for gallstone pancreatitis alone.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Resuscitate, analgesia"
+     },
+     {
+      "id": "b",
+      "label": "Feed early, enteral route"
+     },
+     {
+      "id": "c",
+      "label": "No prophylactic antibiotics"
+     },
+     {
+      "id": "d",
+      "label": "ERCP only if cholangitis"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Local complications evolve over weeks. Acute fluid collections and acute necrotic collections appear early; after about 4 weeks they organise into **pseudocysts** or walled-off necrosis with a defined wall. The wall matters because intervention before it forms is dangerous and often futile.",
+   "say": "Local complications evolve over weeks. Acute fluid collections and acute necrotic collections appear early; after about 4 weeks they organise into pseudocysts or walled-off necrosis with a defined wall. The wall matters because intervention before it forms is dangerous and often futile.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Collection",
+     "Timing and content"
+    ],
+    "rows": [
+     [
+      "Acute fluid collection",
+      "Early, no wall, fluid"
+     ],
+     [
+      "Acute necrotic collection",
+      "Early, debris, no wall"
+     ],
+     [
+      "Pseudocyst",
+      "After 4 weeks, fluid, wall"
+     ],
+     [
+      "Walled-off necrosis",
+      "After 4 weeks, debris, wal"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infected necrosis** is suspected with fever, rising inflammatory markers and clinical deterioration, and gas in the collection on CT is strong evidence. Sterile necrosis is managed conservatively however large. Intervention for infected necrosis is delayed as long as possible, ideally beyond 4 weeks, to let necrosis wall off and liquefy.",
+   "say": "Infected necrosis is suspected with fever, rising inflammatory markers and clinical deterioration, and gas in the collection on CT is strong evidence. Sterile necrosis is managed conservatively however large. Intervention for infected necrosis is delayed as long as possible, ideally beyond 4 weeks, to let necrosis wall off and liquefy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Sterile necrosis",
+     "points": [
+      "Conservative care",
+      "No routine antibiotics",
+      "Observe and support"
+     ]
+    },
+    "right": {
+     "title": "Infected necrosis",
+     "points": [
+      "Fever, deterioration, gas",
+      "Antibiotics, drain",
+      "Step-up intervention"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "The **step-up approach** starts with percutaneous or endoscopic drainage, escalates to minimally invasive necrosectomy through the drain tract or stomach wall, and reserves open necrosectomy for failure of lesser steps. This sequence lowers mortality and complications compared with early open surgery. Each step is followed by reassessment before escalating.",
+   "say": "The step-up approach starts with percutaneous or endoscopic drainage, escalates to minimally invasive necrosectomy through the drain tract or stomach wall, and reserves open necrosectomy for failure of lesser steps. This sequence lowers mortality and complications compared with early open surgery. Each step is followed by reassessment before escalating.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Drain the collection"
+     },
+     {
+      "id": "b",
+      "label": "Reassess response"
+     },
+     {
+      "id": "c",
+      "label": "Minimally invasive necrosectomy"
+     },
+     {
+      "id": "d",
+      "label": "Open surgery last"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Gallstone pancreatitis needs the gallbladder out to prevent recurrence. In **mild gallstone pancreatitis**, cholecystectomy during the same admission is safe and prevents readmission. In severe necrotising disease, cholecystectomy is delayed until collections resolve and the patient recovers, with duct clearance by ERCP if stones remain.",
+   "say": "Gallstone pancreatitis needs the gallbladder out to prevent recurrence. In mild gallstone pancreatitis, cholecystectomy during the same admission is safe and prevents readmission. In severe necrotising disease, cholecystectomy is delayed until collections resolve and the patient recovers, with duct clearance by ERCP if stones remain.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Situation",
+     "Gallbladder timing"
+    ],
+    "rows": [
+     [
+      "Mild gallstone attack",
+      "Same admission"
+     ],
+     [
+      "Severe necrosis",
+      "Delay until recovered"
+     ],
+     [
+      "Duct stones remain",
+      "ERCP clearance"
+     ],
+     [
+      "Unfit for surgery",
+      "Sphincterotomy alternativ"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Vascular complications include **pseudoaneurysm** of splenic or gastroduodenal arteries, which can bleed catastrophically into a collection or gut. CT angiography finds it and coil embolisation treats it. Splenic vein thrombosis causes left-sided portal hypertension with gastric varices, which matters if bleeding occurs.",
+   "say": "Vascular complications include pseudoaneurysm of splenic or gastroduodenal arteries, which can bleed catastrophically into a collection or gut. CT angiography finds it and coil embolisation treats it. Splenic vein thrombosis causes left-sided portal hypertension with gastric varices, which matters if bleeding occurs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Pseudoaneurysm bleed",
+      "Coil embolisation"
+     ],
+     [
+      "Splenic vein thrombosis",
+      "Watch gastric varices"
+     ],
+     [
+      "Colonic fistula",
+      "Drain, divert if needed"
+     ],
+     [
+      "Abdominal compartment",
+      "Decompress if refractor"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Nutrition is treatment, not an afterthought. **Enteral feeding** maintains gut barrier and reduces infection compared with parenteral nutrition, and oral diet is restarted as pain and nausea allow, without waiting for enzymes to normalise. Nasojejunal feeding is used when gastric feeding fails. Persistent inability to eat after weeks signals a collection, obstruction or disconnected duct. Dietitians, critical care and interventional endoscopy or radiology input are part of routine care in severe disease, not rescue measures after complications.",
+   "say": "Nutrition is treatment, not an afterthought. Enteral feeding maintains gut barrier and reduces infection compared with parenteral nutrition, and oral diet is restarted as pain and nausea allow, without waiting for enzymes to normalise. Nasojejunal feeding is used when gastric feeding fails. Persistent inability to eat after weeks signals a collection, obstruction or disconnected duct. Dietitians, critical care and interventional endoscopy or radiology input are part of routine care in severe disease, not rescue measures after complications.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Enteral feeding",
+     "points": [
+      "Protects gut barrier",
+      "Fewer infections",
+      "Start early"
+     ]
+    },
+    "right": {
+     "title": "Parenteral feeding",
+     "points": [
+      "Line infection risk",
+      "Gut disuse",
+      "Reserve for gut failure"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Severe pancreatitis means persistent organ failure beyond 48 hours. Feed early by gut, avoid prophylactic antibiotics, and reserve ERCP for cholangitis. Collections wall off after about 4 weeks. Infected necrosis gets delayed step-up drainage before necrosectomy. Mild gallstone pancreatitis gets same-admission cholecystectomy. Pseudoaneurysm bleeding is coiled.",
+   "say": "High-yield for the exam: Severe pancreatitis means persistent organ failure beyond 48 hours. Feed early by gut, avoid prophylactic antibiotics, and reserve ERCP for cholangitis. Collections wall off after about 4 weeks. Infected necrosis gets delayed step-up drainage before necrosectomy. Mild gallstone pancreatitis gets same-admission cholecystectomy. Pseudoaneurysm bleeding is coiled.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Severe disease",
+      "Persistent organ failure"
+     ],
+     [
+      "Feeding",
+      "Early, enteral"
+     ],
+     [
+      "Walled-off",
+      "After about 4 weeks"
+     ],
+     [
+      "Infected necrosis",
+      "Step-up, delayed"
+     ],
+     [
+      "Mild gallstone",
+      "Same-admission cholecystectomy"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "IAP/APA evidence-based guidelines on acute pancreatitis",
+  "WSES guidelines on acute pancreatitis",
+  "ACG guideline on acute pancreatitis"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

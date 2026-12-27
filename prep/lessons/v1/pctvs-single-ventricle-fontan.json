@@ -1,0 +1,308 @@
+{
+ "v": 1,
+ "module": "pctvs-single-ventricle-fontan",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Single ventricle pathway: Glenn, Fontan and failing Fontan",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "Some hearts have only one usable ventricle, as in tricuspid atresia, hypoplastic left heart or unbalanced atrioventricular septal defect. The strategy is staged **Fontan palliation**: first secure balanced pulmonary blood flow, then connect systemic veins directly to pulmonary arteries so the single ventricle pumps only to the body and venous pressure drives lung flow passively.",
+   "say": "Some hearts have only one usable ventricle, as in tricuspid atresia, hypoplastic left heart or unbalanced atrioventricular septal defect. The strategy is staged Fontan palliation: first secure balanced pulmonary blood flow, then connect systemic veins directly to pulmonary arteries so the single ventricle pumps only to the body and venous pressure drives lung flow passively.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stage",
+     "Goal"
+    ],
+    "rows": [
+     [
+      "Neonatal",
+      "Balanced pulmonary flow"
+     ],
+     [
+      "Glenn",
+      "Upper body vein to lungs"
+     ],
+     [
+      "Fontan",
+      "All systemic veins to lungs"
+     ],
+     [
+      "Single ventricle",
+      "Pumps to body only"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Neonatal palliation depends on anatomy: a **systemic-to-pulmonary shunt** if pulmonary flow is too little, a **pulmonary artery band** if too much, or a Norwood type reconstruction if the systemic outflow is obstructed. The aim is a protected pulmonary vascular bed with low resistance, because the whole Fontan strategy fails if pulmonary pressures are high.",
+   "say": "Neonatal palliation depends on anatomy: a systemic-to-pulmonary shunt if pulmonary flow is too little, a pulmonary artery band if too much, or a Norwood type reconstruction if the systemic outflow is obstructed. The aim is a protected pulmonary vascular bed with low resistance, because the whole Fontan strategy fails if pulmonary pressures are high.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Too little lung flow",
+     "points": [
+      "Duct dependent cyanosis",
+      "Shunt or duct stent",
+      "Grow pulmonary arteries"
+     ]
+    },
+    "right": {
+     "title": "Too much lung flow",
+     "points": [
+      "Heart failure, flooding",
+      "Pulmonary artery band",
+      "Protect vascular bed"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "The **bidirectional Glenn** connects the superior vena cava to the pulmonary arteries in mid-infancy, once pulmonary resistance has fallen. Upper body venous blood flows passively to both lungs, unloading the single ventricle of volume work. Cyanosis persists because inferior vena cava blood still mixes, but ventricular volume load and heart failure improve after Glenn.",
+   "say": "The bidirectional Glenn connects the superior vena cava to the pulmonary arteries in mid-infancy, once pulmonary resistance has fallen. Upper body venous blood flows passively to both lungs, unloading the single ventricle of volume work. Cyanosis persists because inferior vena cava blood still mixes, but ventricular volume load and heart failure improve after Glenn.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pulmonary resistance falls"
+     },
+     {
+      "id": "b",
+      "label": "SVC to pulmonary arteries"
+     },
+     {
+      "id": "c",
+      "label": "Passive upper body lung flow"
+     },
+     {
+      "id": "d",
+      "label": "Ventricle unloaded"
+     },
+     {
+      "id": "e",
+      "label": "Cyanosis persists from IVC"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Fontan completion** in early childhood routes inferior vena cava blood to the pulmonary arteries through an extracardiac conduit or lateral tunnel, separating circulations so cyanosis largely resolves. A small **fenestration** may be left to decompress the circuit at the cost of mild cyanosis, improving early output in higher-risk patients after Fontan surgery.",
+   "say": "Fontan completion in early childhood routes inferior vena cava blood to the pulmonary arteries through an extracardiac conduit or lateral tunnel, separating circulations so cyanosis largely resolves. A small fenestration may be left to decompress the circuit at the cost of mild cyanosis, improving early output in higher-risk patients after Fontan surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Fontan element",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Extracardiac conduit",
+      "IVC to pulmonary artery"
+     ],
+     [
+      "Fenestration",
+      "Decompress, mild cyanosis"
+     ],
+     [
+      "Separated circulations",
+      "Cyanosis resolves"
+     ],
+     [
+      "Driving force",
+      "Systemic venous pressure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Fontan physiology is fragile: there is no subpulmonary ventricle, so anything raising pulmonary resistance or intrathoracic pressure reduces cardiac output. Early after Fontan, pleural effusions, low output and high venous pressures are managed with early extubation, low airway pressures, diuresis and maintaining sinus rhythm, because atrial kick matters greatly in this circulation.",
+   "say": "Fontan physiology is fragile: there is no subpulmonary ventricle, so anything raising pulmonary resistance or intrathoracic pressure reduces cardiac output. Early after Fontan, pleural effusions, low output and high venous pressures are managed with early extubation, low airway pressures, diuresis and maintaining sinus rhythm, because atrial kick matters greatly in this circulation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Threat",
+     "Why it hurts"
+    ],
+    "rows": [
+     [
+      "High airway pressure",
+      "Blocks passive lung flow"
+     ],
+     [
+      "Loss of sinus rhythm",
+      "Loses atrial kick"
+     ],
+     [
+      "High pulmonary resistance",
+      "Venous congestion, low output"
+     ],
+     [
+      "Pleural effusions",
+      "Protein and volume loss"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Suitability assessment before Fontan checks pulmonary artery size and pressure, ventricular function, atrioventricular valve regurgitation and rhythm. Severe valve regurgitation or ventricular dysfunction must be addressed, because a failing single ventricle cannot tolerate Fontan pressures. Catheterisation measures pressures and resistance and can coil collaterals that volume-load the ventricle before completion.",
+   "say": "Suitability assessment before Fontan checks pulmonary artery size and pressure, ventricular function, atrioventricular valve regurgitation and rhythm. Severe valve regurgitation or ventricular dysfunction must be addressed, because a failing single ventricle cannot tolerate Fontan pressures. Catheterisation measures pressures and resistance and can coil collaterals that volume-load the ventricle before completion.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Echo ventricle and valve"
+     },
+     {
+      "id": "b",
+      "label": "Catheter pressures"
+     },
+     {
+      "id": "c",
+      "label": "Coil significant collaterals"
+     },
+     {
+      "id": "d",
+      "label": "Repair valve if needed"
+     },
+     {
+      "id": "e",
+      "label": "Proceed if pressures low"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Late Fontan failure is a multisystem disease: **protein-losing enteropathy**, plastic bronchitis, liver fibrosis from chronic venous congestion, arrhythmia, thromboembolism and exercise intolerance. The liver and gut suffer because systemic venous pressure is chronically high. Surveillance includes rhythm, liver imaging and function, saturation, exercise capacity and Fontan pathway obstruction checks.",
+   "say": "Late Fontan failure is a multisystem disease: protein-losing enteropathy, plastic bronchitis, liver fibrosis from chronic venous congestion, arrhythmia, thromboembolism and exercise intolerance. The liver and gut suffer because systemic venous pressure is chronically high. Surveillance includes rhythm, liver imaging and function, saturation, exercise capacity and Fontan pathway obstruction checks.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late failure",
+     "Mechanism"
+    ],
+    "rows": [
+     [
+      "Protein-losing enteropathy",
+      "Gut lymph congestion"
+     ],
+     [
+      "Plastic bronchitis",
+      "Airway casts"
+     ],
+     [
+      "Liver fibrosis",
+      "Venous congestion"
+     ],
+     [
+      "Arrhythmia, thrombus",
+      "Atrial dilatation, slow flow"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Management of failing Fontan ranges from rhythm control, pathway stenting, fenestration creation and pulmonary vasodilators to, in end-stage disease, **heart transplantation** assessment, sometimes with liver consideration. Exam point: Fontan circulation has high systemic venous pressure by design, so oedema, effusions and liver congestion are physiology declaring itself, not simple fluid overload alone.",
+   "say": "Management of failing Fontan ranges from rhythm control, pathway stenting, fenestration creation and pulmonary vasodilators to, in end-stage disease, heart transplantation assessment, sometimes with liver consideration. Exam point: Fontan circulation has high systemic venous pressure by design, so oedema, effusions and liver congestion are physiology declaring itself, not simple fluid overload alone.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Reversible causes",
+     "points": [
+      "Pathway obstruction",
+      "Arrhythmia",
+      "Collaterals, valve leak"
+     ]
+    },
+    "right": {
+     "title": "End-stage",
+     "points": [
+      "Ventricular failure",
+      "Protein-losing enteropathy",
+      "Transplant assessment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Exercise and lifestyle advice after Fontan encourages regular aerobic activity, weight control, dental hygiene, endocarditis awareness where indicated, and avoidance of smoking, because muscle pump and low pulmonary resistance support the passive circulation. Sedentary deconditioning worsens venous congestion and exercise intolerance, so activity is therapy in Fontan physiology, not merely general health advice.",
+   "say": "Exercise and lifestyle advice after Fontan encourages regular aerobic activity, weight control, dental hygiene, endocarditis awareness where indicated, and avoidance of smoking, because muscle pump and low pulmonary resistance support the passive circulation. Sedentary deconditioning worsens venous congestion and exercise intolerance, so activity is therapy in Fontan physiology, not merely general health advice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Advice",
+     "Fontan reason"
+    ],
+    "rows": [
+     [
+      "Regular aerobic exercise",
+      "Muscle pump aids venous return"
+     ],
+     [
+      "Weight control",
+      "Lowers cardiac workload"
+     ],
+     [
+      "No smoking",
+      "Protects pulmonary resistance"
+     ],
+     [
+      "Dental hygiene",
+      "Endocarditis prevention"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AHA/ACC Guideline for the Management of Adults With Congenital Heart Disease (principles applied to surgical follow-up)",
+  "STS Congenital Heart Surgery Database congenital nomenclature and outcomes framework",
+  "EACTS congenital heart surgery guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

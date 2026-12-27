@@ -1,0 +1,269 @@
+{
+ "v": 1,
+ "module": "pho-wilms-abdominal-tumours",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Wilms Tumour and Abdominal Tumours",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Wilms tumour (nephroblastoma)** is the commonest renal tumour of childhood, typically presenting between two and five years as a smooth, firm flank mass noticed by parents, sometimes with haematuria, hypertension or fever. The mass usually does not cross the midline. Rupture after minor trauma can present acutely, so the abdomen should be examined gently and repeatedly palpation avoided.",
+   "say": "Wilms tumour (nephroblastoma) is the commonest renal tumour of childhood, typically presenting between two and five years as a smooth, firm flank mass noticed by parents, sometimes with haematuria, hypertension or fever. The mass usually does not cross the midline. Rupture after minor trauma can present acutely, so the abdomen should be examined gently and repeatedly palpation avoided.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Wilms pattern"
+    ],
+    "rows": [
+     [
+      "Age",
+      "Toddler to five years"
+     ],
+     [
+      "Mass",
+      "Smooth flank mass"
+     ],
+     [
+      "Urine",
+      "Haematuria sometimes"
+     ],
+     [
+      "Blood pressure",
+      "May be raise"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Associations include **WAGR syndrome** (Wilms, aniridia, genitourinary anomalies, intellectual disability) from 11p13 deletion involving **WT1**, **Denys-Drash syndrome** with nephropathy and gonadal dysgenesis, and **Beckwith-Wiedemann syndrome** with hemihypertrophy and macroglossia from 11p15 imprinting defects. Children with these syndromes need renal ultrasound surveillance through early childhood to detect tumours while small.",
+   "say": "Associations include WAGR syndrome (Wilms, aniridia, genitourinary anomalies, intellectual disability) from 11p13 deletion involving WT1, Denys-Drash syndrome with nephropathy and gonadal dysgenesis, and Beckwith-Wiedemann syndrome with hemihypertrophy and macroglossia from 11p15 imprinting defects. Children with these syndromes need renal ultrasound surveillance through early childhood to detect tumours while small.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Gene or region"
+    ],
+    "rows": [
+     [
+      "WAGR",
+      "WT1, 11p13"
+     ],
+     [
+      "Denys-Drash",
+      "WT1 mutation"
+     ],
+     [
+      "Beckwith-Wiedemann",
+      "11p15 imprintin"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Ultrasound is the first test, followed by contrast CT or MRI of abdomen and chest imaging for lung metastases, the commonest metastatic site. Key questions are tumour origin, contralateral kidney, **tumour thrombus** in renal vein or inferior vena cava, and resectability. **Bilateral Wilms tumour** needs nephron-sparing strategy to preserve renal function while achieving cancer control.",
+   "say": "Ultrasound is the first test, followed by contrast CT or MRI of abdomen and chest imaging for lung metastases, the commonest metastatic site. Key questions are tumour origin, contralateral kidney, tumour thrombus in renal vein or inferior vena cava, and resectability. Bilateral Wilms tumour needs nephron-sparing strategy to preserve renal function while achieving cancer control.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Flank mass"
+     },
+     {
+      "id": "b",
+      "label": "Ultrasound"
+     },
+     {
+      "id": "c",
+      "label": "CT or MRI abdomen and chest"
+     },
+     {
+      "id": "d",
+      "label": "Assess vein thrombus"
+     },
+     {
+      "id": "e",
+      "label": "Protocol pathway"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Two philosophies exist: **SIOP** gives preoperative chemotherapy then nephrectomy, shrinking tumour and reducing rupture, with histology assessed after chemotherapy; **COG** traditionally performs upfront nephrectomy for accurate staging and histology before chemotherapy. Both achieve excellent outcomes in favourable disease. Biopsy before treatment is selective because spillage upstages the tumour and mandates more therapy.",
+   "say": "Two philosophies exist: SIOP gives preoperative chemotherapy then nephrectomy, shrinking tumour and reducing rupture, with histology assessed after chemotherapy; COG traditionally performs upfront nephrectomy for accurate staging and histology before chemotherapy. Both achieve excellent outcomes in favourable disease. Biopsy before treatment is selective because spillage upstages the tumour and mandates more therapy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "SIOP approach",
+     "points": [
+      "Preoperative chemotherapy",
+      "Then nephrectomy",
+      "Histology after chemo"
+     ]
+    },
+    "right": {
+     "title": "COG approach",
+     "points": [
+      "Upfront nephrectomy",
+      "True stage and histology",
+      "Then chemotherapy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Histology divides **favourable histology** from **anaplasia**, which is linked to **TP53** mutation and chemoresistance; diffuse anaplasia needs intensified therapy. Loss of heterozygosity at **1p and 16q** identifies higher relapse risk in favourable-histology disease. Blastemal-predominant tumours after preoperative chemotherapy are high risk in SIOP stratification and receive intensified postoperative regimens.",
+   "say": "Histology divides favourable histology from anaplasia, which is linked to TP53 mutation and chemoresistance; diffuse anaplasia needs intensified therapy. Loss of heterozygosity at 1p and 16q identifies higher relapse risk in favourable-histology disease. Blastemal-predominant tumours after preoperative chemotherapy are high risk in SIOP stratification and receive intensified postoperative regimens.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Marker",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Diffuse anaplasia",
+      "TP53, resistant"
+     ],
+     [
+      "LOH 1p and 16q",
+      "Higher relapse risk"
+     ],
+     [
+      "Blastemal predominant",
+      "High risk after chem"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Chemotherapy uses **vincristine and actinomycin D** for lower-risk disease, adding **doxorubicin** for higher stage or risk, with radiotherapy for selected stage III or anaplastic disease. **Actinomycin D** can cause hepatotoxicity including sinusoidal obstruction, especially in infants. Surgical spill, positive margins or nodal involvement upstage local therapy decisions, so operative documentation is crucial.",
+   "say": "Chemotherapy uses vincristine and actinomycin D for lower-risk disease, adding doxorubicin for higher stage or risk, with radiotherapy for selected stage III or anaplastic disease. Actinomycin D can cause hepatotoxicity including sinusoidal obstruction, especially in infants. Surgical spill, positive margins or nodal involvement upstage local therapy decisions, so operative documentation is crucial.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Toxicity"
+    ],
+    "rows": [
+     [
+      "Vincristine",
+      "Neuropathy, constipation"
+     ],
+     [
+      "Actinomycin D",
+      "Liver, sinusoidal obstruction"
+     ],
+     [
+      "Doxorubicin",
+      "Cardiomyopath"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Other renal tumours must not be missed: **clear cell sarcoma of kidney** metastasises to bone and brain and needs different therapy; **rhabdoid tumour** carries **SMARCB1** loss, presents in infants, and associates with atypical teratoid rhabdoid tumour in the brain; congenital mesoblastic nephroma occurs in neonates. Age under six months or over ten years should prompt reconsideration of Wilms.",
+   "say": "Other renal tumours must not be missed: clear cell sarcoma of kidney metastasises to bone and brain and needs different therapy; rhabdoid tumour carries SMARCB1 loss, presents in infants, and associates with atypical teratoid rhabdoid tumour in the brain; congenital mesoblastic nephroma occurs in neonates. Age under six months or over ten years should prompt reconsideration of Wilms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Clear cell sarcoma",
+     "points": [
+      "Bone metastases",
+      "Brain metastases",
+      "Intensified therapy"
+     ]
+    },
+    "right": {
+     "title": "Rhabdoid tumour",
+     "points": [
+      "Infants",
+      "SMARCB1 loss",
+      "Brain tumour link"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Prognosis for favourable-histology Wilms tumour is excellent, so minimising late effects matters: anthracycline and radiotherapy are restricted by risk, and the remaining kidney is protected from nephrotoxic insults. Long-term follow-up checks renal function, blood pressure, cardiac function after doxorubicin, and second malignancy after irradiation, with syndrome-specific surveillance continuing for predisposed children and siblings.",
+   "say": "Prognosis for favourable-histology Wilms tumour is excellent, so minimising late effects matters: anthracycline and radiotherapy are restricted by risk, and the remaining kidney is protected from nephrotoxic insults. Long-term follow-up checks renal function, blood pressure, cardiac function after doxorubicin, and second malignancy after irradiation, with syndrome-specific surveillance continuing for predisposed children and siblings.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Follow-up",
+     "Check"
+    ],
+    "rows": [
+     [
+      "Remaining kidney",
+      "Function, blood pressure"
+     ],
+     [
+      "Heart",
+      "After doxorubicin"
+     ],
+     [
+      "Second cancer",
+      "After radiotherap"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Examination synthesis: a smooth flank mass in a three-year-old with haematuria is Wilms tumour until proven otherwise; image the other kidney, renal vein and lungs, and handle the abdomen gently. **Aniridia** points to WAGR and WT1, hemihypertrophy to Beckwith-Wiedemann. Diffuse anaplasia and TP53 mean resistant disease, while clear cell sarcoma spreads to bone.",
+   "say": "Examination synthesis: a smooth flank mass in a three-year-old with haematuria is Wilms tumour until proven otherwise; image the other kidney, renal vein and lungs, and handle the abdomen gently. Aniridia points to WAGR and WT1, hemihypertrophy to Beckwith-Wiedemann. Diffuse anaplasia and TP53 mean resistant disease, while clear cell sarcoma spreads to bone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Association"
+    ],
+    "rows": [
+     [
+      "Aniridia",
+      "WAGR, WT1"
+     ],
+     [
+      "Hemihypertrophy",
+      "Beckwith-Wiedemann"
+     ],
+     [
+      "Bone metastases",
+      "Clear cell sarcoma"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "SIOP (International Society of Paediatric Oncology)",
+  "Children's Oncology Group (COG) renal tumour protocols"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

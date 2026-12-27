@@ -1,0 +1,265 @@
+{
+ "v": 1,
+ "module": "mgen-cardiogenetics",
+ "subject": "ss-medical-genetics",
+ "title": "Cardiogenetics",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "Inherited cardiac disease includes cardiomyopathies, channelopathies, aortopathies, and familial hypercholesterolaemia. Red flags are sudden death in young relatives, syncope, exertional symptoms, and characteristic ECG or imaging patterns. **Cascade screening** of relatives with clinical assessment plus targeted genetic testing prevents sudden deaths. A 3-generation pedigree recording ages and causes of death is essential.",
+   "say": "Inherited cardiac disease includes cardiomyopathies, channelopathies, aortopathies, and familial hypercholesterolaemia. Red flags are sudden death in young relatives, syncope, exertional symptoms, and characteristic ECG or imaging patterns. Cascade screening of relatives with clinical assessment plus targeted genetic testing prevents sudden deaths. A 3-generation pedigree recording ages and causes of death is essential.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Young sudden death or cardiomyopathy"
+     },
+     {
+      "id": "b",
+      "label": "3-generation cardiac pedigree"
+     },
+     {
+      "id": "c",
+      "label": "Clinical and genetic assessment"
+     },
+     {
+      "id": "d",
+      "label": "Cascade screen relatives"
+     },
+     {
+      "id": "e",
+      "label": "Risk stratify and treat"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypertrophic cardiomyopathy** is usually autosomal dominant from sarcomere genes such as MYBPC3 and MYH7, causing left ventricular hypertrophy, dynamic outflow obstruction, arrhythmia, and sudden death in young athletes. Genotype-positive, phenotype-negative relatives need periodic surveillance because hypertrophy can develop later. Risk stratification uses family sudden death, wall thickness, syncope, arrhythmia, and imaging markers for defibrillator decisions.",
+   "say": "Hypertrophic cardiomyopathy is usually autosomal dominant from sarcomere genes such as MYBPC3 and MYH7, causing left ventricular hypertrophy, dynamic outflow obstruction, arrhythmia, and sudden death in young athletes. Genotype-positive, phenotype-negative relatives need periodic surveillance because hypertrophy can develop later. Risk stratification uses family sudden death, wall thickness, syncope, arrhythmia, and imaging markers for defibrillator decisions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "HCM point",
+     "Implication"
+    ],
+    "rows": [
+     [
+      "Sarcomere gene variants",
+      "Dominant inheritance, cascade testing"
+     ],
+     [
+      "Phenotype-negative carrier",
+      "Periodic echo and ECG surveillance"
+     ],
+     [
+      "Exertional syncope",
+      "Urgent risk stratification needed"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Dilated cardiomyopathy** has genetic causes in many familial cases, including TTN truncating variants and LMNA variants, the latter with conduction disease and high arrhythmia risk needing early device consideration. **Arrhythmogenic cardiomyopathy** from desmosomal genes causes fibrofatty replacement, ventricular arrhythmias, and sudden death, worsened by endurance exercise. Phenotype guides gene panel interpretation in all cardiomyopathies.",
+   "say": "Dilated cardiomyopathy has genetic causes in many familial cases, including TTN truncating variants and LMNA variants, the latter with conduction disease and high arrhythmia risk needing early device consideration. Arrhythmogenic cardiomyopathy from desmosomal genes causes fibrofatty replacement, ventricular arrhythmias, and sudden death, worsened by endurance exercise. Phenotype guides gene panel interpretation in all cardiomyopathies.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Cardiomyopathy",
+     "Genetic clue"
+    ],
+    "rows": [
+     [
+      "Dilated, LMNA",
+      "Conduction disease, arrhythmia risk high"
+     ],
+     [
+      "Arrhythmogenic, desmosomal",
+      "Exercise worsens, right ventricle often"
+     ],
+     [
+      "Hypertrophic, sarcomere",
+      "Asymmetric hypertrophy, obstruction possible"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Long QT syndrome** from potassium and sodium channel genes causes QT prolongation, torsades de pointes, and syncope triggered by exercise, emotion, or auditory stimuli depending on subtype. Beta blockers, trigger avoidance, QT-prolonging drug avoidance, and defibrillators in high-risk patients prevent death. Acquired QT prolongation from drugs and electrolytes must be excluded, and relatives need ECG screening.",
+   "say": "Long QT syndrome from potassium and sodium channel genes causes QT prolongation, torsades de pointes, and syncope triggered by exercise, emotion, or auditory stimuli depending on subtype. Beta blockers, trigger avoidance, QT-prolonging drug avoidance, and defibrillators in high-risk patients prevent death. Acquired QT prolongation from drugs and electrolytes must be excluded, and relatives need ECG screening.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Long QT subtype",
+     "Typical trigger"
+    ],
+    "rows": [
+     [
+      "LQT1, KCNQ1",
+      "Exercise, especially swimming"
+     ],
+     [
+      "LQT2, KCNH2",
+      "Auditory stimuli, emotion"
+     ],
+     [
+      "LQT3, SCN5A",
+      "Rest or sleep events"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Brugada syndrome** shows coved ST elevation in right precordial leads, sodium channel gene SCN5A variants in some families, and sudden death often during sleep or fever. Fever must be treated promptly and sodium-blocking drugs avoided. **Catecholaminergic polymorphic ventricular tachycardia** from RYR2 variants causes exertional syncope with normal resting ECG; exercise testing reveals bidirectional tachycardia, and beta blockers plus exercise restriction are central.",
+   "say": "Brugada syndrome shows coved ST elevation in right precordial leads, sodium channel gene SCN5A variants in some families, and sudden death often during sleep or fever. Fever must be treated promptly and sodium-blocking drugs avoided. Catecholaminergic polymorphic ventricular tachycardia from RYR2 variants causes exertional syncope with normal resting ECG; exercise testing reveals bidirectional tachycardia, and beta blockers plus exercise restriction are central.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Brugada syndrome",
+     "points": [
+      "Coved ST elevation V1-V2",
+      "Events in sleep or fever",
+      "Avoid sodium blockers, treat fever"
+     ]
+    },
+    "right": {
+     "title": "CPVT",
+     "points": [
+      "Normal resting ECG",
+      "Exertional syncope in youth",
+      "Bidirectional VT on exercise test"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Marfan syndrome** from FBN1 variants causes tall stature, arachnodactyly, lens dislocation, and aortic root dilatation with dissection risk. Beta blockers or losartan, imaging surveillance, activity advice, and timely aortic surgery save lives. Related aortopathies include Loeys-Dietz syndrome with aggressive arterial disease and vascular Ehlers-Danlos syndrome from COL3A1 with arterial rupture at smaller diameters, needing gene-specific thresholds.",
+   "say": "Marfan syndrome from FBN1 variants causes tall stature, arachnodactyly, lens dislocation, and aortic root dilatation with dissection risk. Beta blockers or losartan, imaging surveillance, activity advice, and timely aortic surgery save lives. Related aortopathies include Loeys-Dietz syndrome with aggressive arterial disease and vascular Ehlers-Danlos syndrome from COL3A1 with arterial rupture at smaller diameters, needing gene-specific thresholds.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Aortopathy",
+     "Hallmark"
+    ],
+    "rows": [
+     [
+      "Marfan, FBN1",
+      "Lens dislocation, aortic root dilatation"
+     ],
+     [
+      "Loeys-Dietz",
+      "Hypertelorism, bifid uvula, aggressive arteries"
+     ],
+     [
+      "Vascular EDS, COL3A1",
+      "Thin skin, arterial rupture risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Familial hypercholesterolaemia** from LDLR, APOB, or PCSK9 variants causes very high LDL cholesterol from birth, tendon xanthomas, corneal arcus, and premature coronary disease. Cascade testing finds affected relatives early, when statins and newer lipid therapies prevent events. Homozygous disease is severe in childhood. Genetic diagnosis distinguishes it from polygenic hypercholesterolaemia and strengthens treatment adherence.",
+   "say": "Familial hypercholesterolaemia from LDLR, APOB, or PCSK9 variants causes very high LDL cholesterol from birth, tendon xanthomas, corneal arcus, and premature coronary disease. Cascade testing finds affected relatives early, when statins and newer lipid therapies prevent events. Homozygous disease is severe in childhood. Genetic diagnosis distinguishes it from polygenic hypercholesterolaemia and strengthens treatment adherence.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "FH point",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Very high LDL, xanthomas",
+      "Genetic testing, cascade screening"
+     ],
+     [
+      "Child of affected parent",
+      "50 percent risk, test early"
+     ],
+     [
+      "Homozygous FH",
+      "Severe childhood disease, specialist care"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Genetic results in cardiology need phenotype correlation: a variant of uncertain significance must not label relatives as affected or clear them from screening. Clinical cascade screening continues when genetic testing is negative in a definite case. Exercise advice is individualised; blanket bans harm quality of life, while high-risk channelopathies and arrhythmogenic cardiomyopathy need firm restriction discussions. Inherited cardiac clinics combine cardiology, genetics, imaging, and psychology support, because sudden death risk, exercise restrictions, device decisions, and cascade screening affect whole families and need coordinated, documented plans reviewed as children grow into adults.",
+   "say": "Genetic results in cardiology need phenotype correlation: a variant of uncertain significance must not label relatives as affected or clear them from screening. Clinical cascade screening continues when genetic testing is negative in a definite case. Exercise advice is individualised; blanket bans harm quality of life, while high-risk channelopathies and arrhythmogenic cardiomyopathy need firm restriction discussions. Inherited cardiac clinics combine cardiology, genetics, imaging, and psychology support, because sudden death risk, exercise restrictions, device decisions, and cascade screening affect whole families and need coordinated, documented plans reviewed as children grow into adults.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Definite cardiac phenotype"
+     },
+     {
+      "id": "b",
+      "label": "Genetic panel testing"
+     },
+     {
+      "id": "c",
+      "label": "Pathogenic variant: cascade genetics"
+     },
+     {
+      "id": "d",
+      "label": "Negative or uncertain: clinical screening"
+     },
+     {
+      "id": "e",
+      "label": "Individualised exercise advice"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC Guidelines on ventricular arrhythmias and sudden cardiac death",
+  "AHA/ACC/HFSA heart failure and cardiomyopathy guidance",
+  "ACMG practice resources on inherited cardiovascular disease"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

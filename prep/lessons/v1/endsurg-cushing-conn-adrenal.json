@@ -1,0 +1,247 @@
+{
+ "v": 1,
+ "module": "endsurg-cushing-conn-adrenal",
+ "subject": "ss-endocrine-surgery",
+ "title": "Cushing Syndrome and Conn Syndrome: Adrenal Causes",
+ "minutes": 6,
+ "steps": [
+  {
+   "tx": "**Cushing syndrome** is chronic cortisol excess: central weight gain, proximal myopathy, wide purple striae, easy bruising, hypertension, diabetes, osteoporosis and infection risk. First exclude exogenous glucocorticoids, then confirm endogenous hypercortisolism with late-night salivary cortisol, 24-hour urinary free cortisol or 1 mg dexamethasone suppression. At least two abnormal tests are usually required.",
+   "say": "Cushing syndrome is chronic cortisol excess: central weight gain, proximal myopathy, wide purple striae, easy bruising, hypertension, diabetes, osteoporosis and infection risk. First exclude exogenous glucocorticoids, then confirm endogenous hypercortisolism with late-night salivary cortisol, 24-hour urinary free cortisol or 1 mg dexamethasone suppression. At least two abnormal tests are usually required.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Exclude first",
+      "Exogenous steroids"
+     ],
+     [
+      "Confirm",
+      "Two abnormal tests"
+     ],
+     [
+      "Tests",
+      "Salivary, UFC, DST"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ACTH** separates causes. Suppressed ACTH means an adrenal source: cortisol-secreting adenoma, carcinoma or bilateral hyperplasia. Normal or raised ACTH means pituitary Cushing disease or ectopic ACTH secretion. Adrenal CT follows suppressed ACTH, but beware incidentalomas: biochemistry must prove the adrenal is the source before any adrenalectomy is planned.",
+   "say": "ACTH separates causes. Suppressed ACTH means an adrenal source: cortisol-secreting adenoma, carcinoma or bilateral hyperplasia. Normal or raised ACTH means pituitary Cushing disease or ectopic ACTH secretion. Adrenal CT follows suppressed ACTH, but beware incidentalomas: biochemistry must prove the adrenal is the source before any adrenalectomy is planned.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "ACTH suppressed",
+      "Adrenal source"
+     ],
+     [
+      "ACTH raised",
+      "Pituitary or ectopic"
+     ],
+     [
+      "Before surgery",
+      "Prove the source"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Unilateral adrenalectomy** cures a cortisol-secreting adenoma, usually laparoscopically. The opposite gland is suppressed, so perioperative stress-dose glucocorticoid and postoperative replacement are needed until the hypothalamic-pituitary-adrenal axis recovers, which can take many months. Taper with morning cortisol or ACTH stimulation testing, and give sick-day rules and a steroid emergency card.",
+   "say": "Unilateral adrenalectomy cures a cortisol-secreting adenoma, usually laparoscopically. The opposite gland is suppressed, so perioperative stress-dose glucocorticoid and postoperative replacement are needed until the hypothalamic-pituitary-adrenal axis recovers, which can take many months. Taper with morning cortisol or ACTH stimulation testing, and give sick-day rules and a steroid emergency card.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Adenoma cure",
+      "Adrenalectomy"
+     ],
+     [
+      "Opposite gland",
+      "Suppressed"
+     ],
+     [
+      "Aftercare",
+      "Steroid taper, sick rules"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Bilateral adrenal disease causing Cushing includes **primary bilateral macronodular hyperplasia** and primary pigmented nodular disease in Carney complex. Options range from unilateral removal of the larger gland to bilateral adrenalectomy, which cures hypercortisolism but causes permanent adrenal insufficiency and Nelson syndrome risk only applies after pituitary disease. Steroidogenesis inhibitors bridge severe cases.",
+   "say": "Bilateral adrenal disease causing Cushing includes primary bilateral macronodular hyperplasia and primary pigmented nodular disease in Carney complex. Options range from unilateral removal of the larger gland to bilateral adrenalectomy, which cures hypercortisolism but causes permanent adrenal insufficiency and Nelson syndrome risk only applies after pituitary disease. Steroidogenesis inhibitors bridge severe cases.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Bilateral causes",
+      "PBMAH, PPNAD"
+     ],
+     [
+      "Bilateral removal",
+      "Cures, lifelong steroids"
+     ],
+     [
+      "Bridge drugs",
+      "Steroidogenesis inhibitors"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Primary aldosteronism (Conn syndrome)** is autonomous aldosterone excess causing hypertension, often with hypokalaemia, metabolic alkalosis and suppressed renin. It is commoner than once thought and carries cardiovascular risk beyond blood pressure alone. Screen resistant hypertension, hypertension with hypokalaemia, adrenal incidentaloma with hypertension, or early-onset hypertension with the aldosterone-renin ratio.",
+   "say": "Primary aldosteronism (Conn syndrome) is autonomous aldosterone excess causing hypertension, often with hypokalaemia, metabolic alkalosis and suppressed renin. It is commoner than once thought and carries cardiovascular risk beyond blood pressure alone. Screen resistant hypertension, hypertension with hypokalaemia, adrenal incidentaloma with hypertension, or early-onset hypertension with the aldosterone-renin ratio.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Pattern",
+      "High aldo, low renin"
+     ],
+     [
+      "Clues",
+      "HTN, low potassium"
+     ],
+     [
+      "Screen test",
+      "Aldosterone-renin ratio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Confirm primary aldosteronism with a **suppression test** such as saline infusion, captopril challenge or fludrocortisone suppression, after correcting potassium and reviewing interfering medicines. Then subtype: CT shows anatomy, but **adrenal vein sampling** is the reference test for lateralisation when surgery is contemplated, because incidentalomas and bilateral hyperplasia commonly mislead imaging.",
+   "say": "Confirm primary aldosteronism with a suppression test such as saline infusion, captopril challenge or fludrocortisone suppression, after correcting potassium and reviewing interfering medicines. Then subtype: CT shows anatomy, but adrenal vein sampling is the reference test for lateralisation when surgery is contemplated, because incidentalomas and bilateral hyperplasia commonly mislead imaging.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Confirm",
+      "Suppression test"
+     ],
+     [
+      "Subtype",
+      "Adrenal vein sampling"
+     ],
+     [
+      "CT trap",
+      "Incidentaloma misleads"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Unilateral aldosterone-producing adenoma** is cured or greatly improved by laparoscopic adrenalectomy, with potassium normalising and blood pressure improving in most, though long-standing hypertension may persist. **Bilateral hyperplasia** is treated with mineralocorticoid receptor antagonists such as spironolactone or eplerenone. Prepare with potassium correction and blood pressure control before surgery.",
+   "say": "Unilateral aldosterone-producing adenoma is cured or greatly improved by laparoscopic adrenalectomy, with potassium normalising and blood pressure improving in most, though long-standing hypertension may persist. Bilateral hyperplasia is treated with mineralocorticoid receptor antagonists such as spironolactone or eplerenone. Prepare with potassium correction and blood pressure control before surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Unilateral adenoma",
+      "Adrenalectomy"
+     ],
+     [
+      "Bilateral disease",
+      "Spironolactone"
+     ],
+     [
+      "Before surgery",
+      "Correct potassium"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "After adrenalectomy for Conn syndrome, monitor potassium, creatinine and blood pressure, and check aldosterone and renin to confirm biochemical cure. Transient hypoaldosteronism can cause hyperkalaemia, especially with renal impairment. For Cushing patients, track weight, glucose, blood pressure, bone health and mood during recovery, as features reverse slowly and cardiovascular risk needs active management.",
+   "say": "After adrenalectomy for Conn syndrome, monitor potassium, creatinine and blood pressure, and check aldosterone and renin to confirm biochemical cure. Transient hypoaldosteronism can cause hyperkalaemia, especially with renal impairment. For Cushing patients, track weight, glucose, blood pressure, bone health and mood during recovery, as features reverse slowly and cardiovascular risk needs active management.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Conn follow-up",
+      "K, BP, aldo-renin"
+     ],
+     [
+      "Watch",
+      "Hyperkalaemia"
+     ],
+     [
+      "Cushing recovery",
+      "Slow, multisystem"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In summary, confirm cortisol excess and use **ACTH to localise** before removing an adrenal gland, remembering the suppressed opposite gland needs steroid replacement after unilateral adrenalectomy. For primary aldosteronism, screen with aldosterone-renin ratio, confirm with suppression testing, lateralise with adrenal vein sampling, remove unilateral adenomas and treat bilateral hyperplasia with mineralocorticoid receptor antagonists.",
+   "say": "In summary, confirm cortisol excess and use ACTH to localise before removing an adrenal gland, remembering the suppressed opposite gland needs steroid replacement after unilateral adrenalectomy. For primary aldosteronism, screen with aldosterone-renin ratio, confirm with suppression testing, lateralise with adrenal vein sampling, remove unilateral adenomas and treat bilateral hyperplasia with mineralocorticoid receptor antagonists.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Cushing",
+      "Confirm, ACTH localises"
+     ],
+     [
+      "Conn screen",
+      "Aldosterone-renin ratio"
+     ],
+     [
+      "Conn subtype",
+      "Vein sampling"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Endocrine Society 2008 Cushing Syndrome Guideline",
+  "Endocrine Society 2016 Primary Aldosteronism Guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

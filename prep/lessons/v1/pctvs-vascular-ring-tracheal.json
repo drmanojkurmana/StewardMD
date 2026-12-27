@@ -1,0 +1,308 @@
+{
+ "v": 1,
+ "module": "pctvs-vascular-ring-tracheal",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Vascular rings, slings and tracheal compression",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "A **vascular ring** encircles trachea and oesophagus, causing stridor, barking cough, recurrent chest infections and feeding difficulty with dysphagia. The commonest complete rings are **double aortic arch** and right aortic arch with aberrant left subclavian and left ductal ligament. Symptoms are airway and swallowing, not cardiac, which delays diagnosis in many infants.",
+   "say": "A vascular ring encircles trachea and oesophagus, causing stridor, barking cough, recurrent chest infections and feeding difficulty with dysphagia. The commonest complete rings are double aortic arch and right aortic arch with aberrant left subclavian and left ductal ligament. Symptoms are airway and swallowing, not cardiac, which delays diagnosis in many infants.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Ring type",
+     "Anatomy"
+    ],
+    "rows": [
+     [
+      "Double aortic arch",
+      "Both arches encircle airway"
+     ],
+     [
+      "Right arch, aberrant subclavian",
+      "Ductal ligament completes ring"
+     ],
+     [
+      "Symptoms",
+      "Stridor, dysphagia, infections"
+     ],
+     [
+      "Heart",
+      "Often structurally normal"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pulmonary artery sling** is not a true ring: the left pulmonary artery arises from the right and passes between trachea and oesophagus, compressing the distal trachea and right main bronchus. It associates with complete tracheal rings and long-segment tracheal stenosis, so airway assessment is as important as the vessel anatomy before surgery.",
+   "say": "Pulmonary artery sling is not a true ring: the left pulmonary artery arises from the right and passes between trachea and oesophagus, compressing the distal trachea and right main bronchus. It associates with complete tracheal rings and long-segment tracheal stenosis, so airway assessment is as important as the vessel anatomy before surgery.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Vascular ring",
+     "points": [
+      "Encircles trachea and oesophagus",
+      "Stridor plus dysphagia",
+      "Divide smaller arch or ligament"
+     ]
+    },
+    "right": {
+     "title": "Pulmonary sling",
+     "points": [
+      "LPA from right PA",
+      "Compresses distal trachea",
+      "Complete tracheal rings"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Diagnosis combines cross-sectional imaging with **bronchoscopy**: CT or MRI defines arch anatomy, branching and compression, while bronchoscopy shows pulsatile compression, tracheomalacia and complete rings, and excludes other airway lesions. Barium swallow showing oesophageal indentation is historical; modern planning needs vessel and airway maps together before choosing the operation.",
+   "say": "Diagnosis combines cross-sectional imaging with bronchoscopy: CT or MRI defines arch anatomy, branching and compression, while bronchoscopy shows pulsatile compression, tracheomalacia and complete rings, and excludes other airway lesions. Barium swallow showing oesophageal indentation is historical; modern planning needs vessel and airway maps together before choosing the operation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stridor, dysphagia infant"
+     },
+     {
+      "id": "b",
+      "label": "CT or MRI arch anatomy"
+     },
+     {
+      "id": "c",
+      "label": "Bronchoscopy airway"
+     },
+     {
+      "id": "d",
+      "label": "Plan division or reimplantation"
+     },
+     {
+      "id": "e",
+      "label": "Post-op airway reassessment"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Double aortic arch is treated by dividing the smaller, usually left, arch and the ductal ligament through thoracotomy, freeing trachea and oesophagus. Right arch with aberrant left subclavian needs ligament division, and sometimes subclavian reimplantation or aortic uncrossing in complex cases. The goal is a completely released airway, confirmed by bronchoscopy.",
+   "say": "Double aortic arch is treated by dividing the smaller, usually left, arch and the ductal ligament through thoracotomy, freeing trachea and oesophagus. Right arch with aberrant left subclavian needs ligament division, and sometimes subclavian reimplantation or aortic uncrossing in complex cases. The goal is a completely released airway, confirmed by bronchoscopy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Operation"
+    ],
+    "rows": [
+     [
+      "Double arch",
+      "Divide smaller arch, ligament"
+     ],
+     [
+      "Right arch ring",
+      "Divide ligament"
+     ],
+     [
+      "Aberrant subclavian symptoms",
+      "Reimplantation considered"
+     ],
+     [
+      "Complex arch",
+      "Aortic uncrossing, specialist"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Pulmonary sling repair reimplants the left pulmonary artery into the main pulmonary artery, usually on bypass, moving it anterior to the trachea. If long-segment tracheal stenosis with complete rings coexists, **slide tracheoplasty** widens the trachea at the same operation, because fixing the vessel alone leaves a fixed narrow airway that still obstructs.",
+   "say": "Pulmonary sling repair reimplants the left pulmonary artery into the main pulmonary artery, usually on bypass, moving it anterior to the trachea. If long-segment tracheal stenosis with complete rings coexists, slide tracheoplasty widens the trachea at the same operation, because fixing the vessel alone leaves a fixed narrow airway that still obstructs.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Sling confirmed"
+     },
+     {
+      "id": "b",
+      "label": "Assess tracheal rings"
+     },
+     {
+      "id": "c",
+      "label": "Bypass, reimplant LPA anterior"
+     },
+     {
+      "id": "d",
+      "label": "Slide tracheoplasty if stenosed"
+     },
+     {
+      "id": "e",
+      "label": "Bronchoscopy check"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tracheomalacia** persists after ring division because cartilage was compressed during development, so stridor and barking cough improve slowly over months rather than overnight. Parents must be warned, feeding and reflux managed, and severe malacia occasionally needs aortopexy or tracheostomy support. Persistent severe symptoms demand repeat bronchoscopy for residual compression or stenosis.",
+   "say": "Tracheomalacia persists after ring division because cartilage was compressed during development, so stridor and barking cough improve slowly over months rather than overnight. Parents must be warned, feeding and reflux managed, and severe malacia occasionally needs aortopexy or tracheostomy support. Persistent severe symptoms demand repeat bronchoscopy for residual compression or stenosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "After division",
+     "Expectation"
+    ],
+    "rows": [
+     [
+      "Stridor persists weeks",
+      "Tracheomalacia recovering"
+     ],
+     [
+      "Barking cough",
+      "Slow improvement"
+     ],
+     [
+      "Severe malacia",
+      "Aortopexy considered"
+     ],
+     [
+      "No improvement",
+      "Bronchoscopy residual lesion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Innominate artery compression and aberrant right subclavian artery are incomplete rings that may cause symptoms only in some children; surgery is reserved for proven significant compression with symptoms after excluding reflux, laryngomalacia and asthma. Operating on an imaging finding without matching airway evidence exposes the child to risk without relieving the real cause.",
+   "say": "Innominate artery compression and aberrant right subclavian artery are incomplete rings that may cause symptoms only in some children; surgery is reserved for proven significant compression with symptoms after excluding reflux, laryngomalacia and asthma. Operating on an imaging finding without matching airway evidence exposes the child to risk without relieving the real cause.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Operate",
+     "points": [
+      "Proven compression, symptoms",
+      "Bronchoscopy correlation",
+      "Failed conservative care"
+     ]
+    },
+    "right": {
+     "title": "Observe",
+     "points": [
+      "Incidental imaging finding",
+      "Symptoms explained otherwise",
+      "Mild, improving course"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Exam synthesis: stridor plus dysphagia in an infant is a vascular ring until proven otherwise; double arch is commonest, sling associates with complete tracheal rings, and planning needs CT plus bronchoscopy. Divide the ring or reimplant the sling, add slide tracheoplasty for long stenosis, and warn that malacia symptoms fade slowly.",
+   "say": "Exam synthesis: stridor plus dysphagia in an infant is a vascular ring until proven otherwise; double arch is commonest, sling associates with complete tracheal rings, and planning needs CT plus bronchoscopy. Divide the ring or reimplant the sling, add slide tracheoplasty for long stenosis, and warn that malacia symptoms fade slowly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Answer"
+    ],
+    "rows": [
+     [
+      "Stridor, dysphagia",
+      "Vascular ring"
+     ],
+     [
+      "Commonest ring",
+      "Double aortic arch"
+     ],
+     [
+      "Sling association",
+      "Complete tracheal rings"
+     ],
+     [
+      "Persistent stridor post-op",
+      "Tracheomalacia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Feeding assessment matters alongside airway repair: swallow study where aspiration is suspected, reflux treatment, growth tracking and speech and language input after prolonged stridor or tracheostomy. A technically perfect ring division still leaves a child who must relearn safe swallowing and whose airway calibre grows over years, so multidisciplinary follow-up completes the operation.",
+   "say": "Feeding assessment matters alongside airway repair: swallow study where aspiration is suspected, reflux treatment, growth tracking and speech and language input after prolonged stridor or tracheostomy. A technically perfect ring division still leaves a child who must relearn safe swallowing and whose airway calibre grows over years, so multidisciplinary follow-up completes the operation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Follow-up",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Swallow assessment",
+      "Aspiration risk"
+     ],
+     [
+      "Reflux treatment",
+      "Airway protection"
+     ],
+     [
+      "Growth tracking",
+      "Feeding adequacy"
+     ],
+     [
+      "Airway review",
+      "Malacia, stenosis check"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AHA/ACC Guideline for the Management of Adults With Congenital Heart Disease (principles applied to surgical follow-up)",
+  "STS Congenital Heart Surgery Database congenital nomenclature and outcomes framework",
+  "EACTS congenital heart surgery guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

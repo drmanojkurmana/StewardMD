@@ -1,0 +1,298 @@
+{
+ "id": "ss-hpb-surgery",
+ "v": 1,
+ "source": "stewardmd",
+ "licence": "StewardMD",
+ "citation": "StewardMD PrepNucleus",
+ "modifications": "AI-generated, auto-checked (Layer B); questions in overlay set maikss450",
+ "subject": null,
+ "branch": "ss-surgery",
+ "title": {
+  "en": "Hepato-Pancreato Biliary Surgery"
+ },
+ "ex": [
+  "neet-ss",
+  "ini-ss"
+ ],
+ "counts": {
+  "total": 0,
+  "all": 0,
+  "d1": 0,
+  "d2": 0,
+  "d3": 0,
+  "flagged": 0
+ },
+ "usmle": 0,
+ "flagLegend": {
+  "exp-letter": {
+   "en": "The explanation names a different option letter than the key",
+   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+  },
+  "exp-text": {
+   "en": "The explanation restates a different option than the key",
+   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+  },
+  "dup-key": {
+   "en": "The source holds this question twice with different keys",
+   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+  },
+  "dup-stem": {
+   "en": "The same question stem appears elsewhere with a different key",
+   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+  },
+  "disputed": {
+   "en": "An independent blind solve chose a different answer than the key",
+   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+  }
+ },
+ "groups": [
+  {
+   "id": "ss-hpb-surgery-g",
+   "title": {
+    "en": "Hepato-Pancreato Biliary Surgery"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "hpb-liver-anatomy-segments",
+   "title": {
+    "en": "Liver Anatomy and Couinaud Segments"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-liver-anatomy-segments.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-liver-resection-techniques",
+   "title": {
+    "en": "Liver Resection Techniques"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-liver-resection-techniques.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-hcc-surgery",
+   "title": {
+    "en": "Hepatocellular Carcinoma Surgery"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-hcc-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-colorectal-liver-metastases",
+   "title": {
+    "en": "Colorectal Liver Metastases"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-colorectal-liver-metastases.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-benign-liver-lesions",
+   "title": {
+    "en": "Benign Liver Lesions"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-benign-liver-lesions.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-liver-trauma-abscess-hydatid",
+   "title": {
+    "en": "Liver Trauma, Abscess and Hydatid Disease"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-liver-trauma-abscess-hydatid.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-portal-hypertension-surgery",
+   "title": {
+    "en": "Portal Hypertension Surgery"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-portal-hypertension-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-liver-transplant",
+   "title": {
+    "en": "Liver Transplantation"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-liver-transplant.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-gallbladder-cancer",
+   "title": {
+    "en": "Gallbladder Cancer"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-gallbladder-cancer.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-cholangiocarcinoma",
+   "title": {
+    "en": "Cholangiocarcinoma"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-cholangiocarcinoma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-bile-duct-injury-strictures",
+   "title": {
+    "en": "Bile Duct Injury and Strictures"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-bile-duct-injury-strictures.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-choledochal-cyst-biliary",
+   "title": {
+    "en": "Choledochal Cyst and Biliary Disease"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-choledochal-cyst-biliary.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-acute-pancreatitis-surgical",
+   "title": {
+    "en": "Acute Pancreatitis: Surgical Aspects"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-acute-pancreatitis-surgical.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-chronic-pancreatitis-surgery",
+   "title": {
+    "en": "Chronic Pancreatitis Surgery"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-chronic-pancreatitis-surgery.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-pancreatic-cancer-whipple",
+   "title": {
+    "en": "Pancreatic Cancer and the Whipple Operation"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-pancreatic-cancer-whipple.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hpb-pancreatic-cystic-net",
+   "title": {
+    "en": "Pancreatic Cystic Lesions and Neuroendocrine Tumours"
+   },
+   "group": "ss-hpb-surgery-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hpb-pancreatic-cystic-net.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  }
+ ]
+}

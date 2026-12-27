@@ -1,0 +1,314 @@
+{
+ "v": 1,
+ "module": "pctvs-cath-hybrid-interventions",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Catheter and hybrid interventions in congenital heart disease",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "Catheter intervention now treats many congenital lesions without bypass: device closure of ASD, VSD in selected anatomy and duct, balloon dilation of pulmonary and aortic stenosis, coarctation stenting, and transcatheter pulmonary valve implantation. Choice depends on anatomy, size, associated lesions and whether surgery is needed anyway for another part of the disease.",
+   "say": "Catheter intervention now treats many congenital lesions without bypass: device closure of ASD, VSD in selected anatomy and duct, balloon dilation of pulmonary and aortic stenosis, coarctation stenting, and transcatheter pulmonary valve implantation. Choice depends on anatomy, size, associated lesions and whether surgery is needed anyway for another part of the disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Catheter option"
+    ],
+    "rows": [
+     [
+      "Secundum ASD",
+      "Device closure"
+     ],
+     [
+      "Patent duct",
+      "Device or coil"
+     ],
+     [
+      "Pulmonary stenosis",
+      "Balloon valvuloplasty"
+     ],
+     [
+      "Coarctation older child",
+      "Stent implantation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Balloon aortic valvuloplasty** in the critically ill neonate with critical aortic stenosis relieves obstruction and allows left ventricular recovery, accepting aortic regurgitation risk. Surgical valvotomy is the alternative; neither is curative, and both commit to lifelong valve surveillance and eventual replacement planning. Borderline left ventricle size decides biventricular versus single-ventricle path.",
+   "say": "Balloon aortic valvuloplasty in the critically ill neonate with critical aortic stenosis relieves obstruction and allows left ventricular recovery, accepting aortic regurgitation risk. Surgical valvotomy is the alternative; neither is curative, and both commit to lifelong valve surveillance and eventual replacement planning. Borderline left ventricle size decides biventricular versus single-ventricle path.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Balloon valvuloplasty",
+     "points": [
+      "No bypass, fast relief",
+      "Regurgitation risk",
+      "Bridge to growth"
+     ]
+    },
+    "right": {
+     "title": "Surgical valvotomy",
+     "points": [
+      "Direct valve inspection",
+      "Bypass in sick neonate",
+      "Also palliative"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Device closure demands suitable anatomy: secundum ASD needs rims, duct device needs size and shape match without obstructing aorta or left pulmonary artery, and perimembranous VSD devices risk heart block because conduction tissue hugs the defect. Muscular VSDs suit devices better. Embolised devices are retrieved by catheter or surgery, so surgical backup matters.",
+   "say": "Device closure demands suitable anatomy: secundum ASD needs rims, duct device needs size and shape match without obstructing aorta or left pulmonary artery, and perimembranous VSD devices risk heart block because conduction tissue hugs the defect. Muscular VSDs suit devices better. Embolised devices are retrieved by catheter or surgery, so surgical backup matters.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Device",
+     "Key risk"
+    ],
+    "rows": [
+     [
+      "ASD device",
+      "Rim deficiency, embolisation"
+     ],
+     [
+      "Duct device",
+      "Aortic or LPA obstruction"
+     ],
+     [
+      "Perimembranous VSD device",
+      "Heart block"
+     ],
+     [
+      "Muscular VSD device",
+      "Better suited anatomy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Transcatheter pulmonary valve** implantation treats severe pulmonary regurgitation or conduit stenosis after Fallot or truncus repair when landing zone size and coronary course allow. Coronary compression testing with balloon inflation before deployment is mandatory, because expanding a stent beside a coronary can occlude it and cause infarction in the catheter laboratory.",
+   "say": "Transcatheter pulmonary valve implantation treats severe pulmonary regurgitation or conduit stenosis after Fallot or truncus repair when landing zone size and coronary course allow. Coronary compression testing with balloon inflation before deployment is mandatory, because expanding a stent beside a coronary can occlude it and cause infarction in the catheter laboratory.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Severe PR or conduit stenosis"
+     },
+     {
+      "id": "b",
+      "label": "CT, cath landing zone"
+     },
+     {
+      "id": "c",
+      "label": "Coronary compression test"
+     },
+     {
+      "id": "d",
+      "label": "Deploy valve if safe"
+     },
+     {
+      "id": "e",
+      "label": "Echo gradient, regurgitation"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Hybrid procedures combine surgery and catheter in one setting: **hybrid Norwood** with ductal stent and pulmonary bands, perventricular muscular VSD device closure through the right ventricular free wall in tiny infants, and intraoperative stenting of branch pulmonary arteries during surgical repair. The hybrid theatre lets teams choose the least invasive complete solution.",
+   "say": "Hybrid procedures combine surgery and catheter in one setting: hybrid Norwood with ductal stent and pulmonary bands, perventricular muscular VSD device closure through the right ventricular free wall in tiny infants, and intraoperative stenting of branch pulmonary arteries during surgical repair. The hybrid theatre lets teams choose the least invasive complete solution.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Hybrid example",
+     "Advantage"
+    ],
+    "rows": [
+     [
+      "Duct stent plus bands",
+      "Defers arch reconstruction"
+     ],
+     [
+      "Perventricular VSD device",
+      "Avoids bypass in tiny infant"
+     ],
+     [
+      "Intraoperative PA stent",
+      "Direct access, precise placement"
+     ],
+     [
+      "Combined repair",
+      "One anaesthetic, complete fix"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Catheterisation also answers questions echo cannot: pulmonary vascular resistance and vasoreactivity before shunt closure or Fontan, collateral anatomy in pulmonary atresia, coronary course, and residual lesions after surgery. Pressures must be interpreted with saturations and flows, and a number without physiology misleads; the team integrates anatomy, pressures and clinical state together.",
+   "say": "Catheterisation also answers questions echo cannot: pulmonary vascular resistance and vasoreactivity before shunt closure or Fontan, collateral anatomy in pulmonary atresia, coronary course, and residual lesions after surgery. Pressures must be interpreted with saturations and flows, and a number without physiology misleads; the team integrates anatomy, pressures and clinical state together.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Question echo cannot answer"
+     },
+     {
+      "id": "b",
+      "label": "Pressures, saturations, angiography"
+     },
+     {
+      "id": "c",
+      "label": "Vasoreactivity if borderline"
+     },
+     {
+      "id": "d",
+      "label": "Team decision"
+     },
+     {
+      "id": "e",
+      "label": "Intervene or operate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Complications include vascular injury in small infants, arrhythmia, perforation with tamponade, device embolisation, stroke and radiation exposure. Femoral vessel thrombosis can affect leg growth, so access size, heparin and ultrasound guidance matter. Consent must cover surgical bailout, because some catheter failures become emergency operations in the same session.",
+   "say": "Complications include vascular injury in small infants, arrhythmia, perforation with tamponade, device embolisation, stroke and radiation exposure. Femoral vessel thrombosis can affect leg growth, so access size, heparin and ultrasound guidance matter. Consent must cover surgical bailout, because some catheter failures become emergency operations in the same session.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Prevention"
+    ],
+    "rows": [
+     [
+      "Vessel thrombosis",
+      "Small sheaths, heparin, ultrasound"
+     ],
+     [
+      "Tamponade",
+      "Careful wire technique, echo"
+     ],
+     [
+      "Device embolisation",
+      "Sizing, surgical backup"
+     ],
+     [
+      "Radiation",
+      "Dose discipline, collimation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Exam synthesis: match lesion to route by anatomy and size, device for suitable secundum ASD and duct, balloon for valvar stenosis, stent for coarctation in bigger children, transcatheter valve after coronary testing, hybrid when combined access wins. Always ask what surgery would still be needed, because catheter success that leaves the main lesion is failure.",
+   "say": "Exam synthesis: match lesion to route by anatomy and size, device for suitable secundum ASD and duct, balloon for valvar stenosis, stent for coarctation in bigger children, transcatheter valve after coronary testing, hybrid when combined access wins. Always ask what surgery would still be needed, because catheter success that leaves the main lesion is failure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Decision",
+     "Decider"
+    ],
+    "rows": [
+     [
+      "Device versus surgery",
+      "Anatomy, rims, associated lesions"
+     ],
+     [
+      "Balloon versus operation",
+      "Age, valve morphology"
+     ],
+     [
+      "Stent timing",
+      "Child size, growth remaining"
+     ],
+     [
+      "Hybrid",
+      "Combined access advantage"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Radiation stewardship in children means justifying every run, collimating tightly, using echo and MRI fusion where available, and recording dose, because congenital patients accumulate lifetime imaging. The best catheter programme treats the lesion completely with the least contrast, radiation and vascular injury, and knows when surgery is the lower total-risk route overall.",
+   "say": "Radiation stewardship in children means justifying every run, collimating tightly, using echo and MRI fusion where available, and recording dose, because congenital patients accumulate lifetime imaging. The best catheter programme treats the lesion completely with the least contrast, radiation and vascular injury, and knows when surgery is the lower total-risk route overall.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stewardship",
+     "Practice"
+    ],
+    "rows": [
+     [
+      "Justify runs",
+      "Fewer angiograms"
+     ],
+     [
+      "Collimation",
+      "Lower dose"
+     ],
+     [
+      "Echo, MRI guidance",
+      "Less radiation"
+     ],
+     [
+      "Record dose",
+      "Lifetime tracking"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AHA/ACC Guideline for the Management of Adults With Congenital Heart Disease (principles applied to surgical follow-up)",
+  "STS Congenital Heart Surgery Database congenital nomenclature and outcomes framework",
+  "EACTS congenital heart surgery guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "v": 1,
+ "module": "thor-thoracic-trauma",
+ "subject": "ss-thoracic-surgery",
+ "title": "Thoracic Trauma",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "Thoracic trauma kills through **airway obstruction, tension pneumothorax, open pneumothorax, massive haemothorax, flail chest and cardiac tamponade**, found and treated in the primary survey. Most chest injuries need only a drain and analgesia; few need thoracotomy. The skill lies in recognising the minority who are bleeding or obstructed and acting before imaging delays treatment.",
+   "say": "Thoracic trauma kills through airway obstruction, tension pneumothorax, open pneumothorax, massive haemothorax, flail chest and cardiac tamponade, found and treated in the primary survey. Most chest injuries need only a drain and analgesia; few need thoracotomy. The skill lies in recognising the minority who are bleeding or obstructed and acting before imaging delays treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Life threat",
+     "Immediate action"
+    ],
+    "rows": [
+     [
+      "Tension pneumothorax",
+      "Needle decompression, then drain"
+     ],
+     [
+      "Massive haemothorax",
+      "Drain, blood, theatre if ongoing"
+     ],
+     [
+      "Cardiac tamponade",
+      "Pericardial decompression"
+     ],
+     [
+      "Open pneumothorax",
+      "Seal wound, drain elsewhere"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Chest drain output** guides surgery: immediate drainage of about **1500 mL of blood** or continuing loss around **200 mL per hour** suggests thoracotomy. Numbers support, not replace, physiology; a shocked patient with ongoing bleeding goes to theatre. Retained clotted haemothorax later needs VATS evacuation before it organises into fibrothorax or becomes infected empyema.",
+   "say": "Chest drain output guides surgery: immediate drainage of about 1500 mL of blood or continuing loss around 200 mL per hour suggests thoracotomy. Numbers support, not replace, physiology; a shocked patient with ongoing bleeding goes to theatre. Retained clotted haemothorax later needs VATS evacuation before it organises into fibrothorax or becomes infected empyema.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Drain inserted, measure output"
+     },
+     {
+      "id": "b",
+      "label": "Large immediate volume"
+     },
+     {
+      "id": "c",
+      "label": "Ongoing hourly loss"
+     },
+     {
+      "id": "d",
+      "label": "Thoracotomy for control"
+     },
+     {
+      "id": "e",
+      "label": "VATS later for retained clot"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Flail chest** from multiple rib fractures moves paradoxically and signals underlying lung contusion, the real cause of hypoxia. Treatment is oxygen, excellent analgesia with regional blocks, physiotherapy and ventilation when needed. **Surgical rib fixation** helps selected patients with flail, displaced fractures or ventilator dependence, shortening ventilation and reducing pneumonia in trials and practice.",
+   "say": "Flail chest from multiple rib fractures moves paradoxically and signals underlying lung contusion, the real cause of hypoxia. Treatment is oxygen, excellent analgesia with regional blocks, physiotherapy and ventilation when needed. Surgical rib fixation helps selected patients with flail, displaced fractures or ventilator dependence, shortening ventilation and reducing pneumonia in trials and practice.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Flail chest care",
+     "points": [
+      "Analgesia and regional block",
+      "Treat lung contusion",
+      "Ventilate if hypoxic"
+     ]
+    },
+    "right": {
+     "title": "Rib fixation",
+     "points": [
+      "Flail or displaced fractures",
+      "Ventilator dependent patients",
+      "Less pneumonia, shorter stay"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Cardiac tamponade** after penetrating injury presents with hypotension, distended neck veins and muffled heart sounds, though signs are often incomplete. Ultrasound in the trauma bay finds pericardial fluid; unstable patients need **pericardial window or thoracotomy** to release blood and repair the heart. Needle pericardiocentesis is a temporising bridge, not definitive treatment in trauma.",
+   "say": "Cardiac tamponade after penetrating injury presents with hypotension, distended neck veins and muffled heart sounds, though signs are often incomplete. Ultrasound in the trauma bay finds pericardial fluid; unstable patients need pericardial window or thoracotomy to release blood and repair the heart. Needle pericardiocentesis is a temporising bridge, not definitive treatment in trauma.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Penetrating chest wound, shocked"
+     },
+     {
+      "id": "b",
+      "label": "Ultrasound pericardial fluid"
+     },
+     {
+      "id": "c",
+      "label": "Theatre or resuscitative thoracotomy"
+     },
+     {
+      "id": "d",
+      "label": "Release tamponade, repair heart"
+     },
+     {
+      "id": "e",
+      "label": "Massive transfusion support"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Blunt aortic injury** at the isthmus follows rapid deceleration and is suggested by widened mediastinum, but CT angiography makes the diagnosis. Most contained injuries are treated with **thoracic endovascular aortic repair** after blood pressure and heart rate control, while free rupture needs immediate intervention. Associated injuries are treated in sequence by threat to life.",
+   "say": "Blunt aortic injury at the isthmus follows rapid deceleration and is suggested by widened mediastinum, but CT angiography makes the diagnosis. Most contained injuries are treated with thoracic endovascular aortic repair after blood pressure and heart rate control, while free rupture needs immediate intervention. Associated injuries are treated in sequence by threat to life.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Deceleration crash, widened mediastinum",
+      "CT angiography urgently"
+     ],
+     [
+      "Contained isthmus tear",
+      "Endovascular stent graft"
+     ],
+     [
+      "Free rupture, shocked",
+      "Immediate theatre or hybrid suite"
+     ],
+     [
+      "Before repair",
+      "Control pressure and heart rate"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tracheobronchial injury** causes large air leak, pneumothorax that will not expand, surgical emphysema and haemoptysis after blunt or penetrating trauma. Bronchoscopy localises the tear; small injuries may heal with drainage, while large or carinal tears need surgical repair with absorbable sutures and tissue cover. A drain bubbling massively with a collapsed lung is the classic warning.",
+   "say": "Tracheobronchial injury causes large air leak, pneumothorax that will not expand, surgical emphysema and haemoptysis after blunt or penetrating trauma. Bronchoscopy localises the tear; small injuries may heal with drainage, while large or carinal tears need surgical repair with absorbable sutures and tissue cover. A drain bubbling massively with a collapsed lung is the classic warning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Massive continuous air leak",
+      "Major airway injury possible"
+     ],
+     [
+      "Lung will not expand",
+      "Bronchial disruption"
+     ],
+     [
+      "Surgical emphysema spreading",
+      "Air escaping airway"
+     ],
+     [
+      "Bronchoscopy",
+      "Localises tear for repair"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Oesophageal injury** in trauma is rare but lethal when missed, with mediastinal air, pleural effusion and sepsis. CT with contrast and endoscopy diagnose; early repair with drainage and distal feeding gives best results. Penetrating neck and chest wounds crossing the mediastinum mandate exclusion of oesophageal, airway and vascular injury before discharge.",
+   "say": "Oesophageal injury in trauma is rare but lethal when missed, with mediastinal air, pleural effusion and sepsis. CT with contrast and endoscopy diagnose; early repair with drainage and distal feeding gives best results. Penetrating neck and chest wounds crossing the mediastinum mandate exclusion of oesophageal, airway and vascular injury before discharge.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Transmediastinal wound"
+     },
+     {
+      "id": "b",
+      "label": "CT angiography and contrast study"
+     },
+     {
+      "id": "c",
+      "label": "Endoscopy and bronchoscopy"
+     },
+     {
+      "id": "d",
+      "label": "Repair and drain if injured"
+     },
+     {
+      "id": "e",
+      "label": "Observe if fully excluded"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Resuscitative thoracotomy** in the emergency department is for penetrating trauma with recent signs of life, allowing cardiac repair, aortic cross-clamping and open massage. It is futile in blunt trauma without signs of life. Damage control principles apply: stop bleeding and contamination, pack, close temporarily, resuscitate in intensive care and return for definitive repair.",
+   "say": "Resuscitative thoracotomy in the emergency department is for penetrating trauma with recent signs of life, allowing cardiac repair, aortic cross-clamping and open massage. It is futile in blunt trauma without signs of life. Damage control principles apply: stop bleeding and contamination, pack, close temporarily, resuscitate in intensive care and return for definitive repair.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Resuscitative thoracotomy",
+     "points": [
+      "Penetrating injury, recent signs",
+      "Cardiac repair, cross-clamp aorta",
+      "Open cardiac massage"
+     ]
+    },
+    "right": {
+     "title": "Damage control",
+     "points": [
+      "Stop bleeding and contamination",
+      "Pack and temporary closure",
+      "ICU resuscitation, relook later"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: primary survey finds tension pneumothorax, massive haemothorax and tamponade; about 1500 mL immediate drain blood or 200 mL per hour ongoing loss points to thoracotomy. Flail chest hypoxia comes from lung contusion, blunt aortic injury sits at the isthmus and is stented endovascularly, and massive air leak with unexpanded lung means bronchial injury.",
+   "say": "High-yield for the exam: primary survey finds tension pneumothorax, massive haemothorax and tamponade; about 1500 mL immediate drain blood or 200 mL per hour ongoing loss points to thoracotomy. Flail chest hypoxia comes from lung contusion, blunt aortic injury sits at the isthmus and is stented endovascularly, and massive air leak with unexpanded lung means bronchial injury.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Thoracotomy trigger",
+      "1500 mL at once or 200 mL hourly"
+     ],
+     [
+      "Flail hypoxia cause",
+      "Lung contusion"
+     ],
+     [
+      "Aortic injury site",
+      "Isthmus, endovascular repair"
+     ],
+     [
+      "Massive air leak",
+      "Tracheobronchial injury"
+     ],
+     [
+      "Tamponade in trauma",
+      "Surgical release, not needle alone"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ATLS Advanced Trauma Life Support guidance",
+  "ESTS guidance on thoracic trauma",
+  "STS guidance on chest trauma surgery"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

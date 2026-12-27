@@ -1,0 +1,308 @@
+{
+ "v": 1,
+ "module": "pctvs-tga-arterial-switch",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Transposition of the great arteries and the arterial switch",
+ "minutes": 5,
+ "steps": [
+  {
+   "tx": "In **transposition of the great arteries**, the aorta arises from the right ventricle and the pulmonary artery from the left, so systemic and pulmonary circulations run in **parallel** instead of series. Survival depends entirely on mixing through a duct, atrial septal defect or ventricular septal defect. Without mixing the newborn is profoundly cyanosed despite a structurally normal heart otherwise.",
+   "say": "In transposition of the great arteries, the aorta arises from the right ventricle and the pulmonary artery from the left, so systemic and pulmonary circulations run in parallel instead of series. Survival depends entirely on mixing through a duct, atrial septal defect or ventricular septal defect. Without mixing the newborn is profoundly cyanosed despite a structurally normal heart otherwise.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Normal",
+     "Transposition"
+    ],
+    "rows": [
+     [
+      "Series circulation",
+      "Parallel circulations"
+     ],
+     [
+      "Aorta from LV",
+      "Aorta from RV"
+     ],
+     [
+      "Oxygenated to body",
+      "Deoxygenated to body"
+     ],
+     [
+      "Survival",
+      "Depends on mixing"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The newborn presents with cyanosis unresponsive to oxygen, often with a quiet precordium if the septum is intact. **Prostaglandin** keeps the duct open to improve mixing, but if the atrial septum is restrictive, prostaglandin alone is insufficient and the baby remains acidotic. That baby needs urgent **balloon atrial septostomy** to create mixing at atrial level before surgery.",
+   "say": "The newborn presents with cyanosis unresponsive to oxygen, often with a quiet precordium if the septum is intact. Prostaglandin keeps the duct open to improve mixing, but if the atrial septum is restrictive, prostaglandin alone is insufficient and the baby remains acidotic. That baby needs urgent balloon atrial septostomy to create mixing at atrial level before surgery.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cyanosed newborn"
+     },
+     {
+      "id": "b",
+      "label": "Start prostaglandin"
+     },
+     {
+      "id": "c",
+      "label": "Echo: mixing sites"
+     },
+     {
+      "id": "d",
+      "label": "Restrictive septum: septostomy"
+     },
+     {
+      "id": "e",
+      "label": "Arterial switch in first weeks"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Balloon atrial septostomy**, the Rashkind procedure, tears the atrial septum with a balloon catheter pulled from left to right atrium, creating a large atrial communication. It is a bridge, not a repair: it stabilises oxygenation and acidosis so the arterial switch can be done electively in the first days to weeks rather than as a crash operation.",
+   "say": "Balloon atrial septostomy, the Rashkind procedure, tears the atrial septum with a balloon catheter pulled from left to right atrium, creating a large atrial communication. It is a bridge, not a repair: it stabilises oxygenation and acidosis so the arterial switch can be done electively in the first days to weeks rather than as a crash operation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Septostomy",
+     "points": [
+      "Bridge to surgery",
+      "Improves atrial mixing",
+      "Catheter procedure"
+     ]
+    },
+    "right": {
+     "title": "Arterial switch",
+     "points": [
+      "Definitive repair",
+      "Restores series circulation",
+      "Open surgery on bypass"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "The **arterial switch operation** transects both great arteries, swaps them so the aorta connects to the left ventricle, and transfers the **coronary arteries** as buttons into the new aorta. The pulmonary bifurcation is brought anterior to the aorta by the Lecompte manoeuvre. Coronary transfer is the critical step; kinking or tension causes myocardial ischaemia and failure to wean.",
+   "say": "The arterial switch operation transects both great arteries, swaps them so the aorta connects to the left ventricle, and transfers the coronary arteries as buttons into the new aorta. The pulmonary bifurcation is brought anterior to the aorta by the Lecompte manoeuvre. Coronary transfer is the critical step; kinking or tension causes myocardial ischaemia and failure to wean.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Switch step",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Transect great arteries",
+      "Swap outlets"
+     ],
+     [
+      "Coronary buttons",
+      "Perfuse from new aorta"
+     ],
+     [
+      "Lecompte manoeuvre",
+      "Pulmonary artery anterior"
+     ],
+     [
+      "Critical risk",
+      "Coronary kinking"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Timing matters because the left ventricle, ejecting into the low-pressure pulmonary circuit, loses mass after birth as pulmonary resistance falls. Switch is therefore done in the **first weeks of life** while the left ventricle can still support systemic pressure. Late presenters may need left ventricular retraining with a pulmonary artery band before a delayed switch is possible.",
+   "say": "Timing matters because the left ventricle, ejecting into the low-pressure pulmonary circuit, loses mass after birth as pulmonary resistance falls. Switch is therefore done in the first weeks of life while the left ventricle can still support systemic pressure. Late presenters may need left ventricular retraining with a pulmonary artery band before a delayed switch is possible.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Birth: LV still conditioned"
+     },
+     {
+      "id": "b",
+      "label": "Pulmonary resistance falls"
+     },
+     {
+      "id": "c",
+      "label": "LV mass regresses"
+     },
+     {
+      "id": "d",
+      "label": "Switch in first weeks"
+     },
+     {
+      "id": "e",
+      "label": "Late: band to retrain LV"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "With a large **ventricular septal defect**, mixing is better and cyanosis less, but pulmonary overcirculation and heart failure develop, and pulmonary vascular disease comes early. Switch plus VSD closure is still done in early infancy. Transposition with VSD and left ventricular outflow obstruction may instead need a **Rastelli** type repair with an intraventricular tunnel and conduit.",
+   "say": "With a large ventricular septal defect, mixing is better and cyanosis less, but pulmonary overcirculation and heart failure develop, and pulmonary vascular disease comes early. Switch plus VSD closure is still done in early infancy. Transposition with VSD and left ventricular outflow obstruction may instead need a Rastelli type repair with an intraventricular tunnel and conduit.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "TGA, intact septum",
+     "points": [
+      "Profound cyanosis",
+      "Mixing dependent",
+      "Early switch"
+     ]
+    },
+    "right": {
+     "title": "TGA with VSD",
+     "points": [
+      "Better mixing, heart failure",
+      "Early pulmonary vascular disease",
+      "Switch plus VSD closure"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Early complications centre on the coronaries and the new pulmonary outflow: myocardial ischaemia, low cardiac output, and supravalvar pulmonary stenosis from the reconstructed pulmonary artery. The new aorta is the old pulmonary root, so long-term **neo-aortic root dilatation** and regurgitation need surveillance, along with coronary patency and branch pulmonary artery growth into adult life.",
+   "say": "Early complications centre on the coronaries and the new pulmonary outflow: myocardial ischaemia, low cardiac output, and supravalvar pulmonary stenosis from the reconstructed pulmonary artery. The new aorta is the old pulmonary root, so long-term neo-aortic root dilatation and regurgitation need surveillance, along with coronary patency and branch pulmonary artery growth into adult life.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Myocardial ischaemia",
+      "Coronary transfer"
+     ],
+     [
+      "Pulmonary stenosis",
+      "Reconstructed outflow"
+     ],
+     [
+      "Neo-aortic dilatation",
+      "Old pulmonary root"
+     ],
+     [
+      "Branch PA narrowing",
+      "Lecompte geometry"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Older atrial switch operations, Mustard and Senning, baffled venous return inside the atria, leaving the right ventricle as systemic ventricle; their late failure, arrhythmia and baffle obstruction are why arterial switch replaced them. Exam point: a cyanosed newborn with parallel circulations needs prostaglandin, septostomy if mixing is poor, then arterial switch, in that order.",
+   "say": "Older atrial switch operations, Mustard and Senning, baffled venous return inside the atria, leaving the right ventricle as systemic ventricle; their late failure, arrhythmia and baffle obstruction are why arterial switch replaced them. Exam point: a cyanosed newborn with parallel circulations needs prostaglandin, septostomy if mixing is poor, then arterial switch, in that order.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Era",
+     "Operation"
+    ],
+    "rows": [
+     [
+      "Historical",
+      "Mustard, Senning atrial baffle"
+     ],
+     [
+      "Problem",
+      "Systemic right ventricle fails"
+     ],
+     [
+      "Modern",
+      "Arterial switch"
+     ],
+     [
+      "Sequence",
+      "Prostaglandin, septostomy, switch"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Prenatal diagnosis is lifesaving in transposition because delivery can be planned where prostaglandin, septostomy and arterial switch are immediately available. A baby born unexpectedly with profound cyanosis and poor mixing loses time in transfer, so antenatal detection, delivery planning and a rehearsed neonatal pathway are part of the operation's success, not administrative extras.",
+   "say": "Prenatal diagnosis is lifesaving in transposition because delivery can be planned where prostaglandin, septostomy and arterial switch are immediately available. A baby born unexpectedly with profound cyanosis and poor mixing loses time in transfer, so antenatal detection, delivery planning and a rehearsed neonatal pathway are part of the operation's success, not administrative extras.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Planning step",
+     "Benefit"
+    ],
+    "rows": [
+     [
+      "Antenatal detection",
+      "Planned delivery site"
+     ],
+     [
+      "Prostaglandin ready",
+      "Mixing preserved"
+     ],
+     [
+      "Septostomy available",
+      "Stabilise before switch"
+     ],
+     [
+      "Switch team",
+      "Timely definitive repair"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AHA/ACC Guideline for the Management of Adults With Congenital Heart Disease (principles applied to surgical follow-up)",
+  "STS Congenital Heart Surgery Database congenital nomenclature and outcomes framework",
+  "EACTS congenital heart surgery guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

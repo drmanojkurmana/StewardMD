@@ -1,0 +1,273 @@
+{
+ "v": 1,
+ "module": "mgen-sequencing-variant-interpretation",
+ "subject": "ss-medical-genetics",
+ "title": "Sequencing and Variant Interpretation",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Gene panels** sequence selected genes for a phenotype, **exome sequencing** covers protein-coding regions of most genes, and **genome sequencing** covers coding and non-coding DNA plus structural variants. Broader tests raise diagnostic yield in undiagnosed developmental and multisystem disease but generate more uncertain and incidental findings. Phenotype quality drives interpretation: detailed clinical terms improve variant prioritisation.",
+   "say": "Gene panels sequence selected genes for a phenotype, exome sequencing covers protein-coding regions of most genes, and genome sequencing covers coding and non-coding DNA plus structural variants. Broader tests raise diagnostic yield in undiagnosed developmental and multisystem disease but generate more uncertain and incidental findings. Phenotype quality drives interpretation: detailed clinical terms improve variant prioritisation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Test",
+     "Scope",
+     "Trade-off"
+    ],
+    "rows": [
+     [
+      "Gene panel",
+      "Selected genes only",
+      "Fewer uncertain findings"
+     ],
+     [
+      "Exome",
+      "Protein-coding regions",
+      "Misses many non-coding variants"
+     ],
+     [
+      "Genome",
+      "Coding plus non-coding",
+      "Most data, more interpretation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Variants are classified under **ACMG/AMP criteria** as pathogenic, likely pathogenic, uncertain significance, likely benign, or benign, combining population frequency, computational prediction, functional data, segregation, de novo occurrence, and allelic data. A **variant of uncertain significance** is not a diagnosis and must not guide predictive testing of healthy relatives or irreversible treatment decisions.",
+   "say": "Variants are classified under ACMG/AMP criteria as pathogenic, likely pathogenic, uncertain significance, likely benign, or benign, combining population frequency, computational prediction, functional data, segregation, de novo occurrence, and allelic data. A variant of uncertain significance is not a diagnosis and must not guide predictive testing of healthy relatives or irreversible treatment decisions.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Variant identified by sequencing"
+     },
+     {
+      "id": "b",
+      "label": "Check population frequency"
+     },
+     {
+      "id": "c",
+      "label": "Assess functional and segregation data"
+     },
+     {
+      "id": "d",
+      "label": "Apply ACMG criteria"
+     },
+     {
+      "id": "e",
+      "label": "Classify and report with limits"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Trio exome sequencing**, testing child and both parents, rapidly identifies de novo variants and confirms recessive inheritance in trans. It shortens interpretation and clarifies recurrence. Duo or singleton testing may be needed when a parent is unavailable, but interpretation is harder. Consent must cover possible non-paternity, parental incidental findings, and reanalysis policies before samples are taken.",
+   "say": "Trio exome sequencing, testing child and both parents, rapidly identifies de novo variants and confirms recessive inheritance in trans. It shortens interpretation and clarifies recurrence. Duo or singleton testing may be needed when a parent is unavailable, but interpretation is harder. Consent must cover possible non-paternity, parental incidental findings, and reanalysis policies before samples are taken.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Trio testing advantages",
+     "points": [
+      "De novo variants obvious",
+      "Phasing of recessive variants",
+      "Faster, cleaner interpretation"
+     ]
+    },
+    "right": {
+     "title": "Singleton limitations",
+     "points": [
+      "Inheritance unknown initially",
+      "More uncertain variants remain",
+      "Parental follow-up often needed"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Variant type predicts mechanism. **Loss-of-function** variants such as nonsense, frameshift, and canonical splice changes suit haploinsufficiency disorders. **Missense** variants may cause loss, gain, or dominant-negative effects, so prediction needs gene-specific knowledge. Synonymous variants can still disrupt splicing. Always check transcript relevance, since a variant may affect only some transcripts of a gene.",
+   "say": "Variant type predicts mechanism. Loss-of-function variants such as nonsense, frameshift, and canonical splice changes suit haploinsufficiency disorders. Missense variants may cause loss, gain, or dominant-negative effects, so prediction needs gene-specific knowledge. Synonymous variants can still disrupt splicing. Always check transcript relevance, since a variant may affect only some transcripts of a gene.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Variant type",
+     "Typical mechanism"
+    ],
+    "rows": [
+     [
+      "Nonsense, frameshift",
+      "Loss of function"
+     ],
+     [
+      "Missense",
+      "Loss, gain, or dominant negative"
+     ],
+     [
+      "Canonical splice site",
+      "Abnormal splicing, loss of function"
+     ],
+     [
+      "Synonymous",
+      "Usually benign, may affect splicing"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Population databases such as gnomAD are powerful benign evidence: a variant too common in healthy adults cannot cause a rare fully penetrant childhood disorder. Conversely, absence from databases is weak supporting evidence only. Ancestry matters, because under-represented populations have more apparently novel benign variants. Founder variants can be relatively common in one ancestry yet genuinely pathogenic.",
+   "say": "Population databases such as gnomAD are powerful benign evidence: a variant too common in healthy adults cannot cause a rare fully penetrant childhood disorder. Conversely, absence from databases is weak supporting evidence only. Ancestry matters, because under-represented populations have more apparently novel benign variants. Founder variants can be relatively common in one ancestry yet genuinely pathogenic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Population finding",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "Common in healthy adults",
+      "Strong benign evidence"
+     ],
+     [
+      "Absent from databases",
+      "Weak supporting evidence only"
+     ],
+     [
+      "Common in one ancestry",
+      "Consider founder pathogenic variant"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Secondary findings** are pathogenic variants in medically actionable genes unrelated to the testing reason, reported only with consent under ACMG recommendations. Examples include hereditary cancer and cardiomyopathy genes. Pre-test counselling must offer opt-out, explain implications for relatives and insurance where relevant, and distinguish secondary findings from uncertain variants, which are not reported as secondary findings.",
+   "say": "Secondary findings are pathogenic variants in medically actionable genes unrelated to the testing reason, reported only with consent under ACMG recommendations. Examples include hereditary cancer and cardiomyopathy genes. Pre-test counselling must offer opt-out, explain implications for relatives and insurance where relevant, and distinguish secondary findings from uncertain variants, which are not reported as secondary findings.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Finding type",
+     "Reporting approach"
+    ],
+    "rows": [
+     [
+      "Pathogenic, actionable gene",
+      "Report if consented"
+     ],
+     [
+      "Uncertain variant, unrelated gene",
+      "Not a secondary finding"
+     ],
+     [
+      "Pathogenic, non-actionable",
+      "Per consent and local policy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Negative exome does not exclude genetic disease. Causes include non-coding variants, repeat expansions, methylation defects, mitochondrial variants, mosaicism, and genes not yet discovered. **Reanalysis** after time, new phenotype features, or new gene discoveries converts some negative or uncertain results to diagnoses. Store data and consent for recontact so families benefit from reinterpretation without resampling.",
+   "say": "Negative exome does not exclude genetic disease. Causes include non-coding variants, repeat expansions, methylation defects, mitochondrial variants, mosaicism, and genes not yet discovered. Reanalysis after time, new phenotype features, or new gene discoveries converts some negative or uncertain results to diagnoses. Store data and consent for recontact so families benefit from reinterpretation without resampling.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Negative exome result"
+     },
+     {
+      "id": "b",
+      "label": "Review phenotype and test limits"
+     },
+     {
+      "id": "c",
+      "label": "Consider genome or RNA studies"
+     },
+     {
+      "id": "d",
+      "label": "Schedule periodic reanalysis"
+     },
+     {
+      "id": "e",
+      "label": "Recontact family if reclassified"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Confirm and communicate carefully. Diagnostic variants may need orthogonal confirmation per laboratory policy, and predictive testing in relatives uses targeted testing for the family variant. Reports should state classification, evidence, inheritance, recommendations, and limitations in plain language. Share results with relatives through family letters while respecting confidentiality; the proband usually mediates cascade communication. Variant interpretation is a dated opinion based on current evidence, so reports should record classification criteria used and families should know that reanalysis may upgrade or downgrade findings as population and functional data accumulate.",
+   "say": "Confirm and communicate carefully. Diagnostic variants may need orthogonal confirmation per laboratory policy, and predictive testing in relatives uses targeted testing for the family variant. Reports should state classification, evidence, inheritance, recommendations, and limitations in plain language. Share results with relatives through family letters while respecting confidentiality; the proband usually mediates cascade communication. Variant interpretation is a dated opinion based on current evidence, so reports should record classification criteria used and families should know that reanalysis may upgrade or downgrade findings as population and functional data accumulate.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Step",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Targeted family testing",
+      "Cheap, definitive cascade screening"
+     ],
+     [
+      "Family letter",
+      "Relatives informed via proband"
+     ],
+     [
+      "Plain-language summary",
+      "Decisions understood by family"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ACMG/AMP standards for interpretation of sequence variants",
+  "ACMG recommendations for reporting secondary findings",
+  "ClinGen variant curation guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

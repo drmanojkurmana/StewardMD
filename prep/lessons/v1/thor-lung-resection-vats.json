@@ -1,0 +1,306 @@
+{
+ "v": 1,
+ "module": "thor-lung-resection-vats",
+ "subject": "ss-thoracic-surgery",
+ "title": "Lung Resection and VATS",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "**Lobectomy** with systematic nodal dissection has long been the standard operation for early lung cancer. For small peripheral tumours up to 2 cm, trials show **anatomical segmentectomy** gives similar survival with more lung preserved, provided margins are clear and nodes are sampled. **Wedge resection** suits very small, ground-glass or high-risk lesions but carries higher local recurrence.",
+   "say": "Lobectomy with systematic nodal dissection has long been the standard operation for early lung cancer. For small peripheral tumours up to 2 cm, trials show anatomical segmentectomy gives similar survival with more lung preserved, provided margins are clear and nodes are sampled. Wedge resection suits very small, ground-glass or high-risk lesions but carries higher local recurrence.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Segmentectomy",
+     "points": [
+      "Peripheral tumour up to 2 cm",
+      "Anatomical segment removed",
+      "Preserves lung function"
+     ]
+    },
+    "right": {
+     "title": "Wedge resection",
+     "points": [
+      "Non-anatomical stapled piece",
+      "For ground-glass or frail patients",
+      "Higher local recurrence"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**VATS lobectomy** through small ports, without rib spreading, gives less pain, fewer complications and faster recovery than open thoracotomy, with similar cancer outcomes in experienced hands. **Robotic resection** offers wristed instruments and a stable camera view. Conversion to open surgery for bleeding or dense adhesions is good judgement, not failure, and must never be delayed.",
+   "say": "VATS lobectomy through small ports, without rib spreading, gives less pain, fewer complications and faster recovery than open thoracotomy, with similar cancer outcomes in experienced hands. Robotic resection offers wristed instruments and a stable camera view. Conversion to open surgery for bleeding or dense adhesions is good judgement, not failure, and must never be delayed.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Approach",
+     "Advantage"
+    ],
+    "rows": [
+     [
+      "VATS ports",
+      "Less pain, faster recovery"
+     ],
+     [
+      "Robotic platform",
+      "Wristed instruments, 3D view"
+     ],
+     [
+      "Open thoracotomy",
+      "Best exposure for complex cases"
+     ],
+     [
+      "Early conversion",
+      "Safety over pride"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Safe resection follows a fixed order: the **pulmonary vein** is usually divided before the artery to reduce tumour cell spread, bronchus and vessels are stapled or ligated securely, and the specimen leaves in a **bag** to avoid wound seeding. A complete **lymph node dissection** or systematic sampling is part of the cancer operation, not an optional extra.",
+   "say": "Safe resection follows a fixed order: the pulmonary vein is usually divided before the artery to reduce tumour cell spread, bronchus and vessels are stapled or ligated securely, and the specimen leaves in a bag to avoid wound seeding. A complete lymph node dissection or systematic sampling is part of the cancer operation, not an optional extra.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Divide pulmonary vein"
+     },
+     {
+      "id": "b",
+      "label": "Divide artery branches"
+     },
+     {
+      "id": "c",
+      "label": "Staple bronchus"
+     },
+     {
+      "id": "d",
+      "label": "Specimen in bag"
+     },
+     {
+      "id": "e",
+      "label": "Nodal dissection"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sleeve lobectomy** removes a lobe with a ring of main bronchus and rejoins the airway, sparing the remaining lung when tumour sits at the lobe origin. It is preferred over **pneumonectomy** whenever margins allow, because removing a whole lung carries higher death rates, worse breathlessness and a real risk of later heart strain, especially on the right side.",
+   "say": "Sleeve lobectomy removes a lobe with a ring of main bronchus and rejoins the airway, sparing the remaining lung when tumour sits at the lobe origin. It is preferred over pneumonectomy whenever margins allow, because removing a whole lung carries higher death rates, worse breathlessness and a real risk of later heart strain, especially on the right side.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Sleeve lobectomy",
+     "points": [
+      "Spares functioning lung",
+      "Bronchial anastomosis",
+      "Preferred when feasible"
+     ]
+    },
+    "right": {
+     "title": "Pneumonectomy",
+     "points": [
+      "Whole lung removed",
+      "Higher mortality",
+      "Right side riskier than left"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Central tumours invading the **carina, atrium, great vessels or vertebral body** need specialised resections in high-volume centres, sometimes with cardiopulmonary bypass. **Chest wall invasion** is removed en bloc with ribs and reconstructed if the defect is large. A positive margin is a failure of planning; frozen section of the bronchial margin is checked when tumour is close.",
+   "say": "Central tumours invading the carina, atrium, great vessels or vertebral body need specialised resections in high-volume centres, sometimes with cardiopulmonary bypass. Chest wall invasion is removed en bloc with ribs and reconstructed if the defect is large. A positive margin is a failure of planning; frozen section of the bronchial margin is checked when tumour is close.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Invasion",
+     "Plan"
+    ],
+    "rows": [
+     [
+      "Chest wall",
+      "En bloc rib resection"
+     ],
+     [
+      "Carina",
+      "Sleeve or carinal resection"
+     ],
+     [
+      "Atrium or great vessels",
+      "Bypass standby, specialist centre"
+     ],
+     [
+      "Close bronchial margin",
+      "Frozen section check"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Enhanced recovery** after lung resection means early mobilisation, good pain control with regional blocks, early drain removal and no routine prolonged fasting. A single chest drain on a **digital drainage system** measures air leak objectively and shortens stay. Discharge needs a dry or near-dry drain, controlled pain on tablets and safe oxygen levels on walking.",
+   "say": "Enhanced recovery after lung resection means early mobilisation, good pain control with regional blocks, early drain removal and no routine prolonged fasting. A single chest drain on a digital drainage system measures air leak objectively and shortens stay. Discharge needs a dry or near-dry drain, controlled pain on tablets and safe oxygen levels on walking.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Regional pain block"
+     },
+     {
+      "id": "b",
+      "label": "Mobilise day of surgery"
+     },
+     {
+      "id": "c",
+      "label": "Digital drain monitoring"
+     },
+     {
+      "id": "d",
+      "label": "Remove drain when leak stops"
+     },
+     {
+      "id": "e",
+      "label": "Discharge on oral analgesia"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Complications follow patterns: **prolonged air leak** beyond five days is the commonest, **atrial fibrillation** peaks on day two or three, and **bronchopleural fistula** after pneumonectomy presents with fever, falling fluid level and coughing up pleural fluid. Retained secretions cause collapse and pneumonia, prevented by physiotherapy, mobilisation and, when needed, bronchoscopic suction.",
+   "say": "Complications follow patterns: prolonged air leak beyond five days is the commonest, atrial fibrillation peaks on day two or three, and bronchopleural fistula after pneumonectomy presents with fever, falling fluid level and coughing up pleural fluid. Retained secretions cause collapse and pneumonia, prevented by physiotherapy, mobilisation and, when needed, bronchoscopic suction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Prolonged air leak",
+      "Bubbling beyond five days"
+     ],
+     [
+      "Atrial fibrillation",
+      "Fast irregular pulse, day 2 to 3"
+     ],
+     [
+      "Bronchopleural fistula",
+      "Fever, fluid level falls"
+     ],
+     [
+      "Lobar collapse",
+      "Hypoxia, absent breath sounds"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Patients unfit for surgery with stage I disease are offered **stereotactic body radiotherapy**, a focused high-dose treatment with good local control. **Radiofrequency or microwave ablation** suits small peripheral tumours in patients unfit for both surgery and radiotherapy. These options treat the primary tumour only, so nodal staging before treatment still matters greatly for prognosis and follow-up.",
+   "say": "Patients unfit for surgery with stage I disease are offered stereotactic body radiotherapy, a focused high-dose treatment with good local control. Radiofrequency or microwave ablation suits small peripheral tumours in patients unfit for both surgery and radiotherapy. These options treat the primary tumour only, so nodal staging before treatment still matters greatly for prognosis and follow-up.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "SBRT",
+     "points": [
+      "Medically inoperable stage I",
+      "Focused high-dose radiation",
+      "Good local control"
+     ]
+    },
+    "right": {
+     "title": "Ablation",
+     "points": [
+      "Small peripheral tumour",
+      "Needle heat destruction",
+      "When surgery and SBRT unsuitable"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: segmentectomy is acceptable for peripheral tumours up to 2 cm with clear margins and nodal sampling, while wedge resection is the compromise for frail patients. VATS reduces pain without compromising cancer outcomes, sleeve lobectomy beats pneumonectomy when feasible, and prolonged air leak plus atrial fibrillation are the complications to recognise early after resection.",
+   "say": "High-yield for the exam: segmentectomy is acceptable for peripheral tumours up to 2 cm with clear margins and nodal sampling, while wedge resection is the compromise for frail patients. VATS reduces pain without compromising cancer outcomes, sleeve lobectomy beats pneumonectomy when feasible, and prolonged air leak plus atrial fibrillation are the complications to recognise early after resection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Segmentectomy limit",
+      "Peripheral, up to 2 cm"
+     ],
+     [
+      "Vein first",
+      "Reduce tumour spread"
+     ],
+     [
+      "Sleeve over pneumonectomy",
+      "Preserve lung, lower risk"
+     ],
+     [
+      "Commonest complication",
+      "Prolonged air leak"
+     ],
+     [
+      "Inoperable stage I",
+      "SBRT"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Clinical Practice Guidelines: Non-Small Cell Lung Cancer",
+  "ESTS guidelines on lung resection and minimally invasive thoracic surgery",
+  "STS General Thoracic Surgery Database guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

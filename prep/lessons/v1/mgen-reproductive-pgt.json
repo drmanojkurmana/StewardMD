@@ -1,0 +1,269 @@
+{
+ "v": 1,
+ "module": "mgen-reproductive-pgt",
+ "subject": "ss-medical-genetics",
+ "title": "Reproductive Genetics and Preimplantation Genetic Testing",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "Couples at risk of transmitting serious genetic disease may choose natural conception with prenatal diagnosis, **preimplantation genetic testing** with IVF, donor gametes, adoption, or conceiving without testing. Non-directive counselling explores values, burden, success chances, and legal context. No option guarantees a healthy child, since new variants and unrelated conditions remain possible in every pathway.",
+   "say": "Couples at risk of transmitting serious genetic disease may choose natural conception with prenatal diagnosis, preimplantation genetic testing with IVF, donor gametes, adoption, or conceiving without testing. Non-directive counselling explores values, burden, success chances, and legal context. No option guarantees a healthy child, since new variants and unrelated conditions remain possible in every pathway.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Option",
+     "Nature"
+    ],
+    "rows": [
+     [
+      "Prenatal diagnosis",
+      "Test pregnancy, decide with results"
+     ],
+     [
+      "PGT with IVF",
+      "Test embryos, transfer selected embryo"
+     ],
+     [
+      "Donor gametes",
+      "Avoid transmitting family variant"
+     ],
+     [
+      "No testing",
+      "Accept chance, prepare for outcome"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**PGT-M** tests embryos for a specific monogenic family variant, **PGT-SR** for structural rearrangements such as translocations, and **PGT-A** screens embryo chromosome copy number for aneuploidy. Indications and evidence differ: PGT-M and PGT-SR target known family risks, while PGT-A in routine IVF remains debated. Workup requires confirmed family variant and test design before IVF starts.",
+   "say": "PGT-M tests embryos for a specific monogenic family variant, PGT-SR for structural rearrangements such as translocations, and PGT-A screens embryo chromosome copy number for aneuploidy. Indications and evidence differ: PGT-M and PGT-SR target known family risks, while PGT-A in routine IVF remains debated. Workup requires confirmed family variant and test design before IVF starts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "PGT type",
+     "Target"
+    ],
+    "rows": [
+     [
+      "PGT-M",
+      "Specific monogenic family variant"
+     ],
+     [
+      "PGT-SR",
+      "Translocation or structural rearrangement"
+     ],
+     [
+      "PGT-A",
+      "Embryo aneuploidy screening, debated benefit"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Embryo biopsy usually samples **trophectoderm** cells at blastocyst stage, which form placenta, not the inner cell mass forming the baby. Results can misrepresent the embryo through mosaicism, where biopsied cells differ from the rest. Mosaic embryo transfer decisions need specialist counselling balancing miscarriage, affected pregnancy, and discarding potentially healthy embryos.",
+   "say": "Embryo biopsy usually samples trophectoderm cells at blastocyst stage, which form placenta, not the inner cell mass forming the baby. Results can misrepresent the embryo through mosaicism, where biopsied cells differ from the rest. Mosaic embryo transfer decisions need specialist counselling balancing miscarriage, affected pregnancy, and discarding potentially healthy embryos.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Trophectoderm biopsy",
+     "points": [
+      "Blastocyst stage sampling",
+      "Placental precursor cells",
+      "More cells, better DNA yield"
+     ]
+    },
+    "right": {
+     "title": "Mosaicism problem",
+     "points": [
+      "Biopsy may not match embryo",
+      "False positive and negative possible",
+      "Transfer decisions need counselling"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "PGT reduces but does not eliminate risk: misdiagnosis from allele dropout, mosaicism, or test limits means prenatal diagnostic confirmation is still offered in PGT pregnancies. Couples must understand IVF burden, cost, possible cycle with no transferable embryos, and that PGT tests only targeted conditions. Carrier screening of both partners before PGT workup prevents surprises about additional recessive risks.",
+   "say": "PGT reduces but does not eliminate risk: misdiagnosis from allele dropout, mosaicism, or test limits means prenatal diagnostic confirmation is still offered in PGT pregnancies. Couples must understand IVF burden, cost, possible cycle with no transferable embryos, and that PGT tests only targeted conditions. Carrier screening of both partners before PGT workup prevents surprises about additional recessive risks.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Confirm family variant first"
+     },
+     {
+      "id": "b",
+      "label": "Design embryo test, counsel limits"
+     },
+     {
+      "id": "c",
+      "label": "IVF and blastocyst biopsy"
+     },
+     {
+      "id": "d",
+      "label": "Transfer selected embryo"
+     },
+     {
+      "id": "e",
+      "label": "Offer prenatal confirmation"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Balanced translocation carriers use **PGT-SR** to select embryos without unbalanced rearrangements, reducing miscarriage and affected offspring risk. Alternatives include natural conception with prenatal diagnosis, since many carriers have healthy children without IVF. Choice depends on rearrangement, miscarriage history, age, fertility, and values. PGT-SR cannot always distinguish balanced carrier embryos from chromosomally normal embryos.",
+   "say": "Balanced translocation carriers use PGT-SR to select embryos without unbalanced rearrangements, reducing miscarriage and affected offspring risk. Alternatives include natural conception with prenatal diagnosis, since many carriers have healthy children without IVF. Choice depends on rearrangement, miscarriage history, age, fertility, and values. PGT-SR cannot always distinguish balanced carrier embryos from chromosomally normal embryos.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Translocation option",
+     "Consideration"
+    ],
+    "rows": [
+     [
+      "PGT-SR",
+      "Fewer unbalanced embryos transferred"
+     ],
+     [
+      "Natural conception plus prenatal test",
+      "Avoids IVF, decisions in pregnancy"
+     ],
+     [
+      "No testing",
+      "Accept miscarriage and offspring risks"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Ethical and legal boundaries vary: sex selection for non-medical reasons is prohibited in many jurisdictions, while testing for serious childhood or adult-onset conditions follows regulated criteria. HLA typing of embryos to help a sick sibling raises additional ethical review. Clinics must follow local law on embryo testing, storage, and disposition, with consent covering all outcomes.",
+   "say": "Ethical and legal boundaries vary: sex selection for non-medical reasons is prohibited in many jurisdictions, while testing for serious childhood or adult-onset conditions follows regulated criteria. HLA typing of embryos to help a sick sibling raises additional ethical review. Clinics must follow local law on embryo testing, storage, and disposition, with consent covering all outcomes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "PGT request",
+     "Typical stance"
+    ],
+    "rows": [
+     [
+      "Serious family monogenic disease",
+      "Permitted with counselling, regulation"
+     ],
+     [
+      "Non-medical sex selection",
+      "Prohibited in many jurisdictions"
+     ],
+     [
+      "HLA matching for sibling",
+      "Special ethical and legal review"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Male factor genetics matters: **Y chromosome microdeletions** and Klinefelter syndrome cause spermatogenesis failure, and CFTR variants cause congenital bilateral absence of vas deferens. ICSI can transmit Y deletions to sons and CFTR variants to children, so genetic counselling and partner carrier screening precede assisted reproduction. Karyotyping men with severe oligospermia finds translocations affecting offspring risk.",
+   "say": "Male factor genetics matters: Y chromosome microdeletions and Klinefelter syndrome cause spermatogenesis failure, and CFTR variants cause congenital bilateral absence of vas deferens. ICSI can transmit Y deletions to sons and CFTR variants to children, so genetic counselling and partner carrier screening precede assisted reproduction. Karyotyping men with severe oligospermia finds translocations affecting offspring risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Male infertility cause",
+     "Offspring implication"
+    ],
+    "rows": [
+     [
+      "Y microdeletion",
+      "Sons inherit deletion, infertility risk"
+     ],
+     [
+      "CFTR-related CBAVD",
+      "Partner carrier screening essential"
+     ],
+     [
+      "Balanced translocation",
+      "Unbalanced offspring, miscarriage risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Recurrent miscarriage evaluation includes parental karyotypes for balanced rearrangements, uterine, endocrine, autoimmune, and thrombophilia assessment per guidelines, and products of conception testing where available. Most sporadic losses are embryonic aneuploidy with good prognosis for next pregnancy. PGT-A for recurrent miscarriage is debated and should not be sold as guaranteed prevention; supportive care and evidence-based options matter. Reproductive genetics consultations should revisit decisions after each outcome, including miscarriage, failed IVF cycles, and healthy births, because risk tolerance, finances, age, and family circumstances change, and earlier choices should never lock couples into one pathway.",
+   "say": "Recurrent miscarriage evaluation includes parental karyotypes for balanced rearrangements, uterine, endocrine, autoimmune, and thrombophilia assessment per guidelines, and products of conception testing where available. Most sporadic losses are embryonic aneuploidy with good prognosis for next pregnancy. PGT-A for recurrent miscarriage is debated and should not be sold as guaranteed prevention; supportive care and evidence-based options matter. Reproductive genetics consultations should revisit decisions after each outcome, including miscarriage, failed IVF cycles, and healthy births, because risk tolerance, finances, age, and family circumstances change, and earlier choices should never lock couples into one pathway.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Recurrent miscarriage history"
+     },
+     {
+      "id": "b",
+      "label": "Parental karyotypes offered"
+     },
+     {
+      "id": "c",
+      "label": "Assess uterine and medical causes"
+     },
+     {
+      "id": "d",
+      "label": "Counsel embryonic aneuploidy prognosis"
+     },
+     {
+      "id": "e",
+      "label": "Discuss PGT limits honestly"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESHRE guidelines on preimplantation genetic testing",
+  "ACOG guidance on carrier screening and reproductive options",
+  "ASRM practice guidance on PGT"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

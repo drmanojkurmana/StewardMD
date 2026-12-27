@@ -1,0 +1,302 @@
+{
+ "v": 1,
+ "module": "hpb-liver-transplant",
+ "subject": "ss-hpb-surgery",
+ "title": "Liver Transplantation",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "**Liver transplantation** replaces a failing liver and is the definitive treatment for decompensated cirrhosis, acute liver failure and selected liver tumours. Candidates are assessed for severity of liver disease, comorbidity, infection, malignancy and psychosocial support, because a scarce graft must go where benefit is greatest and durable.",
+   "say": "Liver transplantation replaces a failing liver and is the definitive treatment for decompensated cirrhosis, acute liver failure and selected liver tumours. Candidates are assessed for severity of liver disease, comorbidity, infection, malignancy and psychosocial support, because a scarce graft must go where benefit is greatest and durable.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "End-stage liver disease"
+     },
+     {
+      "id": "b",
+      "label": "Assess severity and fitness"
+     },
+     {
+      "id": "c",
+      "label": "List by priority"
+     },
+     {
+      "id": "d",
+      "label": "Transplant and follow up"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Priority on the waiting list is driven by **MELD score**, built from bilirubin, INR, creatinine and sodium, which predicts short-term mortality without transplant. Acute liver failure with encephalopathy and coagulopathy gets super-urgent status. Hepatocellular carcinoma within Milan criteria receives exception points because tumour progression, not liver failure, is the threat.",
+   "say": "Priority on the waiting list is driven by MELD score, built from bilirubin, INR, creatinine and sodium, which predicts short-term mortality without transplant. Acute liver failure with encephalopathy and coagulopathy gets super-urgent status. Hepatocellular carcinoma within Milan criteria receives exception points because tumour progression, not liver failure, is the threat.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Tool",
+     "What it predicts"
+    ],
+    "rows": [
+     [
+      "MELD score",
+      "Waitlist mortality"
+     ],
+     [
+      "Sodium in MELD",
+      "Refines prognosis"
+     ],
+     [
+      "Super-urgent listing",
+      "Acute liver failure"
+     ],
+     [
+      "Exception points",
+      "HCC within criteri"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Indications include decompensated cirrhosis with ascites, encephalopathy or variceal bleeding, **acute liver failure** from paracetamol, viral or autoimmune causes, metabolic diseases, and unresectable tumours within criteria. Contraindications include uncontrolled infection, extrahepatic malignancy, severe cardiopulmonary disease and ongoing harmful alcohol use without support and abstinence.",
+   "say": "Indications include decompensated cirrhosis with ascites, encephalopathy or variceal bleeding, acute liver failure from paracetamol, viral or autoimmune causes, metabolic diseases, and unresectable tumours within criteria. Contraindications include uncontrolled infection, extrahepatic malignancy, severe cardiopulmonary disease and ongoing harmful alcohol use without support and abstinence.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Indications",
+     "points": [
+      "Decompensated cirrhosis",
+      "Acute liver failure",
+      "HCC within Milan"
+     ]
+    },
+    "right": {
+     "title": "Contraindications",
+     "points": [
+      "Uncontrolled infection",
+      "Extrahepatic cancer",
+      "Severe heart-lung disease"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Grafts come from deceased donors after brain death or circulatory death, or from **living donors** giving the right lobe, left lobe or left lateral segment. Living donation helps children and regions with few deceased donors, but donor safety is paramount and remnant volume and anatomy are mapped meticulously before surgery.",
+   "say": "Grafts come from deceased donors after brain death or circulatory death, or from living donors giving the right lobe, left lobe or left lateral segment. Living donation helps children and regions with few deceased donors, but donor safety is paramount and remnant volume and anatomy are mapped meticulously before surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Donor type",
+     "Point"
+    ],
+    "rows": [
+     [
+      "Brain-death donor",
+      "Standard whole graft"
+     ],
+     [
+      "Circulatory-death donor",
+      "More biliary strictures"
+     ],
+     [
+      "Living right lobe",
+      "Adult recipient"
+     ],
+     [
+      "Living left lateral",
+      "Child recipien"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The operation removes the diseased liver and implants the graft with anastomoses of vena cava, portal vein, hepatic artery and bile duct. **Hepatic artery thrombosis** early after transplant threatens the graft and bile duct, which depends on arterial blood, and needs urgent revascularisation or retransplant. Portal vein thrombosis and outflow obstruction are other vascular complications.",
+   "say": "The operation removes the diseased liver and implants the graft with anastomoses of vena cava, portal vein, hepatic artery and bile duct. Hepatic artery thrombosis early after transplant threatens the graft and bile duct, which depends on arterial blood, and needs urgent revascularisation or retransplant. Portal vein thrombosis and outflow obstruction are other vascular complications.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Artery thrombosis",
+      "Graft and duct ischaemia"
+     ],
+     [
+      "Portal thrombosis",
+      "Ascites, graft dysfunction"
+     ],
+     [
+      "Outflow obstruction",
+      "Congested graft, ascites"
+     ],
+     [
+      "Bile leak",
+      "Bilious drain, collectio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Immunosuppression** usually combines a calcineurin inhibitor such as tacrolimus with steroids tapered over time, with or without mycophenolate. Too little causes rejection, too much causes infection, kidney injury, diabetes and malignancy. Acute cellular rejection presents with rising liver enzymes and is confirmed on biopsy before pulse steroids.",
+   "say": "Immunosuppression usually combines a calcineurin inhibitor such as tacrolimus with steroids tapered over time, with or without mycophenolate. Too little causes rejection, too much causes infection, kidney injury, diabetes and malignancy. Acute cellular rejection presents with rising liver enzymes and is confirmed on biopsy before pulse steroids.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Tacrolimus-based regimen"
+     },
+     {
+      "id": "b",
+      "label": "Monitor levels and kidney"
+     },
+     {
+      "id": "c",
+      "label": "Enzymes rise, biopsy"
+     },
+     {
+      "id": "d",
+      "label": "Treat rejection, taper steroids"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Biliary complications, leaks and strictures, are the commonest technical problem, especially with circulatory-death and living-donor grafts. Anastomotic strictures are dilated or stented endoscopically; ischaemic cholangiopathy with multiple intrahepatic strictures often needs retransplant. **Recurrence** of original disease, such as hepatitis C in the pre-antiviral era or autoimmune disease, also threatens the graft.",
+   "say": "Biliary complications, leaks and strictures, are the commonest technical problem, especially with circulatory-death and living-donor grafts. Anastomotic strictures are dilated or stented endoscopically; ischaemic cholangiopathy with multiple intrahepatic strictures often needs retransplant. Recurrence of original disease, such as hepatitis C in the pre-antiviral era or autoimmune disease, also threatens the graft.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Problem",
+     "Management"
+    ],
+    "rows": [
+     [
+      "Anastomotic stricture",
+      "Dilate or stent"
+     ],
+     [
+      "Ischaemic cholangiopathy",
+      "Often retransplant"
+     ],
+     [
+      "Acute rejection",
+      "Biopsy, pulse steroids"
+     ],
+     [
+      "Disease recurrence",
+      "Treat original caus"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "After transplant, lifelong follow-up guards the graft and the patient. **Metabolic syndrome**, kidney injury, bone disease and malignancy become leading late risks as immunosuppression continues. Vaccination, cancer screening, cardiovascular risk control and adherence support are as important as liver enzymes. Non-adherence is a preventable cause of late graft loss, especially in adolescents. Transplant teams therefore follow recipients for life, not only while the graft is new.",
+   "say": "After transplant, lifelong follow-up guards the graft and the patient. Metabolic syndrome, kidney injury, bone disease and malignancy become leading late risks as immunosuppression continues. Vaccination, cancer screening, cardiovascular risk control and adherence support are as important as liver enzymes. Non-adherence is a preventable cause of late graft loss, especially in adolescents. Transplant teams therefore follow recipients for life, not only while the graft is new.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late risk",
+     "Prevention"
+    ],
+    "rows": [
+     [
+      "Kidney injury",
+      "Monitor, minimise toxicity"
+     ],
+     [
+      "Metabolic syndrome",
+      "Weight, lipids, glucose"
+     ],
+     [
+      "Malignancy",
+      "Screening, sun protection"
+     ],
+     [
+      "Non-adherence",
+      "Education and support"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: MELD from bilirubin, INR, creatinine and sodium prioritises the waiting list. Acute liver failure is super-urgent. HCC within Milan gets exception points. The bile duct depends on hepatic artery blood, so artery thrombosis is an emergency. Tacrolimus is the backbone of immunosuppression. Biliary strictures are the commonest technical complication.",
+   "say": "High-yield for the exam: MELD from bilirubin, INR, creatinine and sodium prioritises the waiting list. Acute liver failure is super-urgent. HCC within Milan gets exception points. The bile duct depends on hepatic artery blood, so artery thrombosis is an emergency. Tacrolimus is the backbone of immunosuppression. Biliary strictures are the commonest technical complication.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "MELD parts",
+      "Bilirubin, INR, creatinine, sodium"
+     ],
+     [
+      "Super-urgent",
+      "Acute liver failure"
+     ],
+     [
+      "Artery thrombosis",
+      "Duct ischaemia, emergency"
+     ],
+     [
+      "Backbone drug",
+      "Tacrolimus"
+     ],
+     [
+      "Commonest technical issue",
+      "Biliary stricture"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "EASL Clinical Practice Guidelines on liver transplantation",
+  "AASLD guidance on liver transplantation",
+  "ILTS consensus documents"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

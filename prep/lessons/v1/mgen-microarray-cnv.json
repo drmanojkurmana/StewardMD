@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "mgen-microarray-cnv",
+ "subject": "ss-medical-genetics",
+ "title": "Chromosomal Microarray and Copy Number Variants",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Chromosomal microarray** compares patient DNA with reference DNA across the genome to find **copy number variants**: deletions and duplications too small for karyotyping. It is first-tier testing for developmental delay, intellectual disability, autism with dysmorphic features, and multiple congenital anomalies. It does not detect balanced rearrangements, single nucleotide variants, or most repeat expansions.",
+   "say": "Chromosomal microarray compares patient DNA with reference DNA across the genome to find copy number variants: deletions and duplications too small for karyotyping. It is first-tier testing for developmental delay, intellectual disability, autism with dysmorphic features, and multiple congenital anomalies. It does not detect balanced rearrangements, single nucleotide variants, or most repeat expansions.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Microarray detects",
+     "points": [
+      "Submicroscopic deletions",
+      "Submicroscopic duplications",
+      "Regions of homozygosity on SNP arrays"
+     ]
+    },
+    "right": {
+     "title": "Microarray misses",
+     "points": [
+      "Balanced translocations",
+      "Single gene point variants",
+      "Repeat expansions, e.g. fragile X"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**SNP-based microarrays** also detect **absence of heterozygosity**, long stretches where both copies look identical. This can reveal uniparental disomy, identity by descent from consanguinity, or a deletion masked in interpretation. A single large region on one chromosome suggests uniparental disomy and prompts imprinting or recessive gene review on that chromosome; genome-wide regions suggest parental relatedness.",
+   "say": "SNP-based microarrays also detect absence of heterozygosity, long stretches where both copies look identical. This can reveal uniparental disomy, identity by descent from consanguinity, or a deletion masked in interpretation. A single large region on one chromosome suggests uniparental disomy and prompts imprinting or recessive gene review on that chromosome; genome-wide regions suggest parental relatedness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "One chromosome, long homozygosity",
+      "Possible uniparental disomy"
+     ],
+     [
+      "Many chromosomes, homozygosity",
+      "Parental consanguinity likely"
+     ],
+     [
+      "Homozygosity plus recessive phenotype",
+      "Search gene in region"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Copy number variants are classified as pathogenic, likely pathogenic, uncertain significance, likely benign, or benign using size, gene content, dosage sensitivity, population frequency, and inheritance. A **variant of uncertain significance** must not drive irreversible decisions. Parental testing helps: de novo occurrence supports pathogenicity, while inheritance from a healthy parent lowers but does not eliminate concern, given incomplete penetrance.",
+   "say": "Copy number variants are classified as pathogenic, likely pathogenic, uncertain significance, likely benign, or benign using size, gene content, dosage sensitivity, population frequency, and inheritance. A variant of uncertain significance must not drive irreversible decisions. Parental testing helps: de novo occurrence supports pathogenicity, while inheritance from a healthy parent lowers but does not eliminate concern, given incomplete penetrance.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "CNV found on microarray"
+     },
+     {
+      "id": "b",
+      "label": "Check size and gene content"
+     },
+     {
+      "id": "c",
+      "label": "Compare population databases"
+     },
+     {
+      "id": "d",
+      "label": "Test both parents"
+     },
+     {
+      "id": "e",
+      "label": "Classify and counsel with phenotype"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Recurrent microdeletion syndromes arise between **low copy repeats** that misalign in meiosis. Examples include 22q11.2 deletion with conotruncal heart defects and hypocalcaemia, Williams syndrome 7q11.23 deletion with supravalvular aortic stenosis and friendly affect, and Smith-Magenis 17p11.2 deletion with self-hugging and sleep disturbance. The reciprocal duplications often give milder or different phenotypes.",
+   "say": "Recurrent microdeletion syndromes arise between low copy repeats that misalign in meiosis. Examples include 22q11.2 deletion with conotruncal heart defects and hypocalcaemia, Williams syndrome 7q11.23 deletion with supravalvular aortic stenosis and friendly affect, and Smith-Magenis 17p11.2 deletion with self-hugging and sleep disturbance. The reciprocal duplications often give milder or different phenotypes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Deletion",
+     "Hallmark features"
+    ],
+    "rows": [
+     [
+      "22q11.2",
+      "Conotruncal heart defect, hypocalcaemia"
+     ],
+     [
+      "7q11.23 Williams",
+      "Supravalvular aortic stenosis, friendly"
+     ],
+     [
+      "17p11.2 Smith-Magenis",
+      "Self-hug, inverted sleep rhythm"
+     ],
+     [
+      "15q11-13 paternal",
+      "Prader-Willi syndrome features"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Duplications are often harder to interpret than deletions of the same region, and phenotype depends on which genes are dosage sensitive. **Potocki-Lupski syndrome**, duplication of 17p11.2, causes intellectual disability and autism, reciprocal to Smith-Magenis deletion. Triplications and complex rearrangements need specialist review. Always correlate the exact breakpoints and gene content with the child's phenotype before attributing causation.",
+   "say": "Duplications are often harder to interpret than deletions of the same region, and phenotype depends on which genes are dosage sensitive. Potocki-Lupski syndrome, duplication of 17p11.2, causes intellectual disability and autism, reciprocal to Smith-Magenis deletion. Triplications and complex rearrangements need specialist review. Always correlate the exact breakpoints and gene content with the child's phenotype before attributing causation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Deletion of a region",
+     "points": [
+      "Often clearer phenotype",
+      "Haploinsufficiency of genes",
+      "Recurrent syndromes well defined"
+     ]
+    },
+    "right": {
+     "title": "Duplication of same region",
+     "points": [
+      "Often milder, variable",
+      "Triplosensitivity less predictable",
+      "Needs careful gene review"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Microarray in **prenatal** diagnosis finds pathogenic copy changes in fetuses with structural anomalies even when karyotype is normal, but also generates uncertain findings that complicate decisions in pregnancy. Pre-test counselling must cover uncertain variants, adult-onset findings, and possible parental follow-up. Testing is recommended when ultrasound shows structural anomalies, rather than as a routine screen in every pregnancy.",
+   "say": "Microarray in prenatal diagnosis finds pathogenic copy changes in fetuses with structural anomalies even when karyotype is normal, but also generates uncertain findings that complicate decisions in pregnancy. Pre-test counselling must cover uncertain variants, adult-onset findings, and possible parental follow-up. Testing is recommended when ultrasound shows structural anomalies, rather than as a routine screen in every pregnancy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Prenatal situation",
+     "Microarray role"
+    ],
+    "rows": [
+     [
+      "Structural anomaly on scan",
+      "Recommended diagnostic test"
+     ],
+     [
+      "Normal scan, low risk",
+      "Not routine screening"
+     ],
+     [
+      "Uncertain CNV found",
+      "Counsel, test parents, avoid haste"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A normal microarray does not exclude genetic disease. Single gene disorders, repeat expansions such as fragile X, methylation defects, mitochondrial variants, and balanced rearrangements remain possible. The next step depends on phenotype: targeted gene panel, exome sequencing, fragile X testing, or methylation studies. Document residual risk so families do not hear a normal result as a guarantee of no genetic cause.",
+   "say": "A normal microarray does not exclude genetic disease. Single gene disorders, repeat expansions such as fragile X, methylation defects, mitochondrial variants, and balanced rearrangements remain possible. The next step depends on phenotype: targeted gene panel, exome sequencing, fragile X testing, or methylation studies. Document residual risk so families do not hear a normal result as a guarantee of no genetic cause.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Normal microarray result"
+     },
+     {
+      "id": "b",
+      "label": "Review phenotype again"
+     },
+     {
+      "id": "c",
+      "label": "Consider fragile X testing"
+     },
+     {
+      "id": "d",
+      "label": "Consider exome sequencing"
+     },
+     {
+      "id": "e",
+      "label": "Explain residual genetic risk"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Reporting must be clinically usable: genome build, coordinates, size, copy state, classification, genes involved, inheritance if known, and recommended follow-up such as parental testing or surveillance for known syndrome features. Incidental findings unrelated to the referral reason need pre-agreed policy and consent. Reanalysis over time can reclassify uncertain variants as population and case data accumulate. When a copy number variant is found, check whether the deleted or duplicated segment contains genes with established dosage sensitivity and whether the phenotype matches reported cases, before attributing the child's whole presentation to that single finding.",
+   "say": "Reporting must be clinically usable: genome build, coordinates, size, copy state, classification, genes involved, inheritance if known, and recommended follow-up such as parental testing or surveillance for known syndrome features. Incidental findings unrelated to the referral reason need pre-agreed policy and consent. Reanalysis over time can reclassify uncertain variants as population and case data accumulate. When a copy number variant is found, check whether the deleted or duplicated segment contains genes with established dosage sensitivity and whether the phenotype matches reported cases, before attributing the child's whole presentation to that single finding.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Report element",
+     "Why it matters"
+    ],
+    "rows": [
+     [
+      "Coordinates and size",
+      "Defines exact segment involved"
+     ],
+     [
+      "Gene content",
+      "Links to phenotype and surveillance"
+     ],
+     [
+      "Classification",
+      "Guides decisions and family testing"
+     ],
+     [
+      "Inheritance",
+      "Refines recurrence risk counselling"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ACMG practice guideline: chromosomal microarray analysis",
+  "ACMG/ClinGen technical standards for copy number variant interpretation",
+  "ClinGen dosage sensitivity curation"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

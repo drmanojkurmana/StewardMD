@@ -1,0 +1,298 @@
+{
+ "id": "ss-paediatric-ctvs",
+ "v": 1,
+ "source": "stewardmd",
+ "licence": "StewardMD",
+ "citation": "StewardMD PrepNucleus",
+ "modifications": "AI-generated, auto-checked (Layer B); questions in overlay set maikss450",
+ "subject": null,
+ "branch": "ss-surgery",
+ "title": {
+  "en": "Paediatric Cardiothoracic Vascular Surgery"
+ },
+ "ex": [
+  "neet-ss",
+  "ini-ss"
+ ],
+ "counts": {
+  "total": 0,
+  "all": 0,
+  "d1": 0,
+  "d2": 0,
+  "d3": 0,
+  "flagged": 0
+ },
+ "usmle": 0,
+ "flagLegend": {
+  "exp-letter": {
+   "en": "The explanation names a different option letter than the key",
+   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+  },
+  "exp-text": {
+   "en": "The explanation restates a different option than the key",
+   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+  },
+  "dup-key": {
+   "en": "The source holds this question twice with different keys",
+   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+  },
+  "dup-stem": {
+   "en": "The same question stem appears elsewhere with a different key",
+   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+  },
+  "disputed": {
+   "en": "An independent blind solve chose a different answer than the key",
+   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+  }
+ },
+ "groups": [
+  {
+   "id": "ss-paediatric-ctvs-g",
+   "title": {
+    "en": "Paediatric Cardiothoracic Vascular Surgery"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "pctvs-asd-vsd-pda",
+   "title": {
+    "en": "Left-to-right shunts: ASD, VSD and PDA closure"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-asd-vsd-pda.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-avsd",
+   "title": {
+    "en": "Atrioventricular septal defect: complete and partial repair"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-avsd.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-tetralogy-fallot",
+   "title": {
+    "en": "Tetralogy of Fallot: spells, repair and late pulmonary regurgitation"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-tetralogy-fallot.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-tga-arterial-switch",
+   "title": {
+    "en": "Transposition of the great arteries and the arterial switch"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-tga-arterial-switch.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-tapvc",
+   "title": {
+    "en": "Total anomalous pulmonary venous connection: obstructed emergency"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-tapvc.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-single-ventricle-fontan",
+   "title": {
+    "en": "Single ventricle pathway: Glenn, Fontan and failing Fontan"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-single-ventricle-fontan.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-coarctation-arch",
+   "title": {
+    "en": "Coarctation and aortic arch obstruction in the newborn"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-coarctation-arch.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-hlhs-norwood",
+   "title": {
+    "en": "Hypoplastic left heart syndrome and the Norwood pathway"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-hlhs-norwood.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-truncus-pa-vsd",
+   "title": {
+    "en": "Truncus arteriosus and pulmonary atresia with VSD"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-truncus-pa-vsd.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-ebstein-tricuspid",
+   "title": {
+    "en": "Ebstein anomaly and tricuspid valve surgery"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-ebstein-tricuspid.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-alcapa-coronary",
+   "title": {
+    "en": "ALCAPA and congenital coronary anomalies"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-alcapa-coronary.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-vascular-ring-tracheal",
+   "title": {
+    "en": "Vascular rings, slings and tracheal compression"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-vascular-ring-tracheal.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-ecmo-cardiac",
+   "title": {
+    "en": "Cardiac ECMO in children: indications, cannulation and weaning"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-ecmo-cardiac.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-perioperative-icu",
+   "title": {
+    "en": "Perioperative cardiac ICU: low output, crises and rhythm"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-perioperative-icu.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-cath-hybrid-interventions",
+   "title": {
+    "en": "Catheter and hybrid interventions in congenital heart disease"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-cath-hybrid-interventions.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pctvs-shunts-banding-palliation",
+   "title": {
+    "en": "Shunts, banding and staged palliation principles"
+   },
+   "group": "ss-paediatric-ctvs-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pctvs-shunts-banding-palliation.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  }
+ ]
+}

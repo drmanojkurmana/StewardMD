@@ -1,0 +1,336 @@
+{
+ "v": 1,
+ "module": "thor-perioperative-air-leak",
+ "subject": "ss-thoracic-surgery",
+ "title": "Perioperative Care and Air Leak",
+ "minutes": 13,
+ "steps": [
+  {
+   "tx": "**Preoperative assessment** combines lung function, gas transfer, exercise capacity, cardiac risk, nutrition, frailty and smoking status. **Smoking cessation** even weeks before surgery cuts pulmonary complications, and prehabilitation with exercise and breathing training improves recovery. Anaemia, diabetes and dental sepsis are corrected where time allows without delaying cancer surgery unduly.",
+   "say": "Preoperative assessment combines lung function, gas transfer, exercise capacity, cardiac risk, nutrition, frailty and smoking status. Smoking cessation even weeks before surgery cuts pulmonary complications, and prehabilitation with exercise and breathing training improves recovery. Anaemia, diabetes and dental sepsis are corrected where time allows without delaying cancer surgery unduly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Lung and cardiac assessment"
+     },
+     {
+      "id": "b",
+      "label": "Stop smoking, prehabilitation"
+     },
+     {
+      "id": "c",
+      "label": "Correct anaemia and nutrition"
+     },
+     {
+      "id": "d",
+      "label": "Consent with realistic risks"
+     },
+     {
+      "id": "e",
+      "label": "Enhanced recovery pathway"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**One-lung ventilation** with a double-lumen tube or bronchial blocker lets the operated lung collapse for surgical access. Hypoxia during one-lung ventilation is managed by confirming tube position bronchoscopically, applying **CPAP to the collapsed lung** or PEEP to the ventilated lung, and intermittent reinflation. Protective ventilation with modest tidal volumes guards the remaining lung.",
+   "say": "One-lung ventilation with a double-lumen tube or bronchial blocker lets the operated lung collapse for surgical access. Hypoxia during one-lung ventilation is managed by confirming tube position bronchoscopically, applying CPAP to the collapsed lung or PEEP to the ventilated lung, and intermittent reinflation. Protective ventilation with modest tidal volumes guards the remaining lung.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Problem",
+     "Response"
+    ],
+    "rows": [
+     [
+      "Hypoxia on one lung",
+      "Check tube position first"
+     ],
+     [
+      "Persistent hypoxia",
+      "CPAP to collapsed lung"
+     ],
+     [
+      "High airway pressures",
+      "Protective volumes, check blocker"
+     ],
+     [
+      "Surgical access poor",
+      "Confirm lung fully collapsed"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pain control** after thoracic surgery uses paravertebral or erector spinae blocks, epidural in selected open cases, and regular paracetamol with opioid sparing. Good analgesia lets patients cough, mobilise and clear secretions, preventing collapse and pneumonia. Chronic post-thoracotomy pain follows intercostal nerve injury and is reduced by nerve-sparing technique and early neuropathic treatment.",
+   "say": "Pain control after thoracic surgery uses paravertebral or erector spinae blocks, epidural in selected open cases, and regular paracetamol with opioid sparing. Good analgesia lets patients cough, mobilise and clear secretions, preventing collapse and pneumonia. Chronic post-thoracotomy pain follows intercostal nerve injury and is reduced by nerve-sparing technique and early neuropathic treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Method",
+     "Role"
+    ],
+    "rows": [
+     [
+      "Paravertebral block",
+      "Mainstay after VATS and open"
+     ],
+     [
+      "Erector spinae block",
+      "Simpler, good coverage"
+     ],
+     [
+      "Epidural",
+      "Selected open thoracotomy"
+     ],
+     [
+      "Multimodal tablets",
+      "Opioid sparing, early mobilisation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Air leak** after lung resection comes from raw parenchyma or staple lines and usually seals in days. **Prolonged air leak** beyond five days is the commonest complication, prolonging drain stay and infection risk. Digital drains quantify leak, suction is balanced against perpetuating flow, and discharge home with a flutter valve suits well patients with persistent leak.",
+   "say": "Air leak after lung resection comes from raw parenchyma or staple lines and usually seals in days. Prolonged air leak beyond five days is the commonest complication, prolonging drain stay and infection risk. Digital drains quantify leak, suction is balanced against perpetuating flow, and discharge home with a flutter valve suits well patients with persistent leak.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Digital drain measures leak"
+     },
+     {
+      "id": "b",
+      "label": "Suction reviewed daily"
+     },
+     {
+      "id": "c",
+      "label": "Leak beyond five days is prolonged"
+     },
+     {
+      "id": "d",
+      "label": "Flutter valve for home if well"
+     },
+     {
+      "id": "e",
+      "label": "Remove drain when sealed"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Prevention of air leak starts in theatre: **staple line reinforcement, sealants, pleural tent** after upper lobectomy and careful fissure handling in emphysematous lung. Intraoperative leak testing under saline finds major leaks for suture repair. Emphysema, steroids, diabetes and incomplete fissures predict prolonged leak and are flagged in consent and planning.",
+   "say": "Prevention of air leak starts in theatre: staple line reinforcement, sealants, pleural tent after upper lobectomy and careful fissure handling in emphysematous lung. Intraoperative leak testing under saline finds major leaks for suture repair. Emphysema, steroids, diabetes and incomplete fissures predict prolonged leak and are flagged in consent and planning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Measure",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Staple line reinforcement",
+      "Buttress fragile emphysematous lung"
+     ],
+     [
+      "Pleural tent",
+      "Apical space obliteration"
+     ],
+     [
+      "Sealants",
+      "Cover raw parenchymal surfaces"
+     ],
+     [
+      "Leak test under saline",
+      "Find and repair major leaks"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Persistent leak with a residual pleural space risks **empyema**; fever, rising inflammatory markers and cloudy drain fluid demand imaging and cultures. Treatment ranges from antibiotics and drainage to **endobronchial valves** blocking the leaking segment, blood patch through the drain, or reoperation. **Bronchopleural fistula** from stump breakdown is separate, larger and more dangerous than parenchymal leak.",
+   "say": "Persistent leak with a residual pleural space risks empyema; fever, rising inflammatory markers and cloudy drain fluid demand imaging and cultures. Treatment ranges from antibiotics and drainage to endobronchial valves blocking the leaking segment, blood patch through the drain, or reoperation. Bronchopleural fistula from stump breakdown is separate, larger and more dangerous than parenchymal leak.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Parenchymal air leak",
+     "points": [
+      "Raw lung surface source",
+      "Usually seals with drainage",
+      "Valves or blood patch if persistent"
+     ]
+    },
+    "right": {
+     "title": "Bronchopleural fistula",
+     "points": [
+      "Stump breakdown source",
+      "Sepsis and large leak",
+      "Often needs reoperation"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Atrial fibrillation** after lung resection peaks on day two or three, driven by inflammation, hypoxia and electrolyte shifts. Correct potassium and magnesium, treat infection and hypoxia, rate-control with beta blockade where safe, and anticoagulate by stroke risk and duration. Most episodes revert; persistent arrhythmia needs cardiology input and anticoagulation planning around bleeding risk.",
+   "say": "Atrial fibrillation after lung resection peaks on day two or three, driven by inflammation, hypoxia and electrolyte shifts. Correct potassium and magnesium, treat infection and hypoxia, rate-control with beta blockade where safe, and anticoagulate by stroke risk and duration. Most episodes revert; persistent arrhythmia needs cardiology input and anticoagulation planning around bleeding risk.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "New fast irregular pulse"
+     },
+     {
+      "id": "b",
+      "label": "Correct potassium, magnesium, oxygen"
+     },
+     {
+      "id": "c",
+      "label": "Rate control if stable"
+     },
+     {
+      "id": "d",
+      "label": "Anticoagulate by risk and duration"
+     },
+     {
+      "id": "e",
+      "label": "Cardiology if persistent"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Enhanced recovery** pathways standardise early feeding, mobilisation, drain removal criteria and discharge planning, shortening stay without raising readmissions. Venous thromboembolism prophylaxis, antibiotic stewardship and delirium prevention in older patients are built in. Follow-up includes histology discussion, adjuvant therapy referral, smoking abstinence support and surveillance imaging after cancer resection.",
+   "say": "Enhanced recovery pathways standardise early feeding, mobilisation, drain removal criteria and discharge planning, shortening stay without raising readmissions. Venous thromboembolism prophylaxis, antibiotic stewardship and delirium prevention in older patients are built in. Follow-up includes histology discussion, adjuvant therapy referral, smoking abstinence support and surveillance imaging after cancer resection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Element",
+     "Benefit"
+    ],
+    "rows": [
+     [
+      "Early mobilisation and feeding",
+      "Less pneumonia and ileus"
+     ],
+     [
+      "Criteria-led drain removal",
+      "Shorter stay, safe discharge"
+     ],
+     [
+      "VTE prophylaxis",
+      "Fewer clots after major surgery"
+     ],
+     [
+      "Histology and adjuvant referral",
+      "Complete cancer pathway"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: prolonged air leak means beyond five days and is the commonest complication, digital drains quantify it and flutter valves allow home discharge. Hypoxia on one-lung ventilation means check tube position first, atrial fibrillation peaks on day two or three, and bronchopleural fistula is stump breakdown, far more dangerous than parenchymal leak.",
+   "say": "High-yield for the exam: prolonged air leak means beyond five days and is the commonest complication, digital drains quantify it and flutter valves allow home discharge. Hypoxia on one-lung ventilation means check tube position first, atrial fibrillation peaks on day two or three, and bronchopleural fistula is stump breakdown, far more dangerous than parenchymal leak.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Prolonged leak definition",
+      "Beyond five days"
+     ],
+     [
+      "One-lung hypoxia first step",
+      "Bronchoscope tube position"
+     ],
+     [
+      "Atrial fibrillation peak",
+      "Day two to three"
+     ],
+     [
+      "Home with leak",
+      "Flutter valve if well"
+     ],
+     [
+      "Fistula versus leak",
+      "Stump breakdown versus raw surface"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESTS guidance on perioperative care in thoracic surgery",
+  "STS guidance on prolonged air leak management",
+  "BTS Guideline for Pleural Disease"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

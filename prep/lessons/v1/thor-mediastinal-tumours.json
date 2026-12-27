@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "thor-mediastinal-tumours",
+ "subject": "ss-thoracic-surgery",
+ "title": "Mediastinal Tumours",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "The mediastinum is divided into **anterior, middle and posterior** compartments, and the compartment predicts the diagnosis. Anterior masses are the **four Ts**: thymoma, teratoma, thyroid and terrible lymphoma. Middle masses are usually cysts or lymph node disease, and posterior masses are mostly **neurogenic tumours** arising from nerve roots or the sympathetic chain beside the spine.",
+   "say": "The mediastinum is divided into anterior, middle and posterior compartments, and the compartment predicts the diagnosis. Anterior masses are the four Ts: thymoma, teratoma, thyroid and terrible lymphoma. Middle masses are usually cysts or lymph node disease, and posterior masses are mostly neurogenic tumours arising from nerve roots or the sympathetic chain beside the spine.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Compartment",
+     "Usual lesions"
+    ],
+    "rows": [
+     [
+      "Anterior",
+      "Thymoma, teratoma, thyroid, lymphoma"
+     ],
+     [
+      "Middle",
+      "Cysts, lymphadenopathy"
+     ],
+     [
+      "Posterior",
+      "Neurogenic tumours"
+     ],
+     [
+      "Any",
+      "Metastatic nodes possible"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Contrast CT** defines size, invasion and calcification, while **MRI** helps when vessels, heart or spine involvement is in question. **PET-CT** separates aggressive lymphoma and thymic carcinoma from indolent lesions but also lights up in infection. Blood tests matter in the anterior mediastinum: **alpha-fetoprotein and beta-hCG** point to germ cell tumours in a young man.",
+   "say": "Contrast CT defines size, invasion and calcification, while MRI helps when vessels, heart or spine involvement is in question. PET-CT separates aggressive lymphoma and thymic carcinoma from indolent lesions but also lights up in infection. Blood tests matter in the anterior mediastinum: alpha-fetoprotein and beta-hCG point to germ cell tumours in a young man.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Contrast CT chest"
+     },
+     {
+      "id": "b",
+      "label": "AFP and beta-hCG if young"
+     },
+     {
+      "id": "c",
+      "label": "MRI for invasion questions"
+     },
+     {
+      "id": "d",
+      "label": "PET-CT for aggression"
+     },
+     {
+      "id": "e",
+      "label": "Biopsy plan by diagnosis"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A classic **thymoma** in an older adult with a smooth anterior mass can go straight to complete resection without biopsy, because needling risks seeding the pleura. In contrast, suspected **lymphoma** or germ cell tumour needs core biopsy first, since treatment is chemotherapy, not surgery. The decision to biopsy is itself a key examination and management point.",
+   "say": "A classic thymoma in an older adult with a smooth anterior mass can go straight to complete resection without biopsy, because needling risks seeding the pleura. In contrast, suspected lymphoma or germ cell tumour needs core biopsy first, since treatment is chemotherapy, not surgery. The decision to biopsy is itself a key examination and management point.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Straight to resection",
+     "points": [
+      "Classic resectable thymoma",
+      "Avoid pleural seeding",
+      "Complete excision diagnostic"
+     ]
+    },
+    "right": {
+     "title": "Biopsy first",
+     "points": [
+      "Suspected lymphoma",
+      "Germ cell tumour markers raised",
+      "Unresectable or invasive mass"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Lymphoma** in the mediastinum, often Hodgkin disease in a young patient with bulky nodes, is treated with chemotherapy and sometimes radiotherapy. Surgery has no role beyond obtaining tissue, and a **core needle biopsy** with enough material for immunophenotyping is essential. Anaesthesia is dangerous when the mass compresses the airway, so biopsy under local anaesthesia is preferred.",
+   "say": "Lymphoma in the mediastinum, often Hodgkin disease in a young patient with bulky nodes, is treated with chemotherapy and sometimes radiotherapy. Surgery has no role beyond obtaining tissue, and a core needle biopsy with enough material for immunophenotyping is essential. Anaesthesia is dangerous when the mass compresses the airway, so biopsy under local anaesthesia is preferred.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lymphoma clue",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Young, bulky anterior mass",
+      "Core biopsy first"
+     ],
+     [
+      "Airway compression",
+      "Avoid general anaesthesia"
+     ],
+     [
+      "Diagnosis confirmed",
+      "Chemotherapy, not resection"
+     ],
+     [
+      "Residual mass after treatment",
+      "PET to judge activity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Germ cell tumours** split into seminoma and non-seminomatous types. Raised **alpha-fetoprotein** excludes pure seminoma, while beta-hCG can rise in both. Non-seminomatous tumours get platinum chemotherapy first, then resection of residual masses, because teratoma elements do not respond to drugs and can grow or transform. Marker levels are followed to judge response and relapse.",
+   "say": "Germ cell tumours split into seminoma and non-seminomatous types. Raised alpha-fetoprotein excludes pure seminoma, while beta-hCG can rise in both. Non-seminomatous tumours get platinum chemotherapy first, then resection of residual masses, because teratoma elements do not respond to drugs and can grow or transform. Marker levels are followed to judge response and relapse.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Marker pattern",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "AFP raised",
+      "Non-seminomatous tumour"
+     ],
+     [
+      "Beta-hCG raised",
+      "Either type possible"
+     ],
+     [
+      "Markers normalise, mass remains",
+      "Resect residual teratoma"
+     ],
+     [
+      "Markers rise again",
+      "Relapse until proven otherwise"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Posterior mediastinal neurogenic tumours** in adults are usually benign schwannomas, but in children neuroblastoma and ganglioneuroma dominate and may secrete catecholamines. A tumour extending through the intervertebral foramen forms a **dumbbell shape** with a spinal component, needing combined thoracic and neurosurgical planning with MRI of the whole spine before any resection is attempted.",
+   "say": "Posterior mediastinal neurogenic tumours in adults are usually benign schwannomas, but in children neuroblastoma and ganglioneuroma dominate and may secrete catecholamines. A tumour extending through the intervertebral foramen forms a dumbbell shape with a spinal component, needing combined thoracic and neurosurgical planning with MRI of the whole spine before any resection is attempted.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "MRI spine and chest"
+     },
+     {
+      "id": "b",
+      "label": "Check catecholamines in children"
+     },
+     {
+      "id": "c",
+      "label": "Plan combined approach if dumbbell"
+     },
+     {
+      "id": "d",
+      "label": "Resect with nerve root control"
+     },
+     {
+      "id": "e",
+      "label": "Histology guides follow-up"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Mediastinal cysts** include bronchogenic cysts near the carina, pericardial cysts at the cardiophrenic angle and oesophageal duplication cysts. Most are benign, but infection, rupture or compression can occur, and imaging cannot always exclude a cystic tumour. Complete excision by **VATS** is both diagnostic and curative for symptomatic or enlarging cysts in fit patients.",
+   "say": "Mediastinal cysts include bronchogenic cysts near the carina, pericardial cysts at the cardiophrenic angle and oesophageal duplication cysts. Most are benign, but infection, rupture or compression can occur, and imaging cannot always exclude a cystic tumour. Complete excision by VATS is both diagnostic and curative for symptomatic or enlarging cysts in fit patients.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Cyst",
+     "Typical site"
+    ],
+    "rows": [
+     [
+      "Bronchogenic",
+      "Near carina, subcarinal"
+     ],
+     [
+      "Pericardial",
+      "Cardiophrenic angle"
+     ],
+     [
+      "Oesophageal duplication",
+      "Beside oesophagus"
+     ],
+     [
+      "Thymic cyst",
+      "Anterior mediastinum"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A **retrosternal goitre** descends from the neck into the anterior mediastinum and usually comes out through a neck incision, with sternotomy reserved for huge or malignant glands. **Ectopic parathyroid adenomas** hide in the thymus or aortopulmonary window and are found with sestamibi and CT before targeted removal. Both remind us that mediastinal masses are not always primary chest tumours.",
+   "say": "A retrosternal goitre descends from the neck into the anterior mediastinum and usually comes out through a neck incision, with sternotomy reserved for huge or malignant glands. Ectopic parathyroid adenomas hide in the thymus or aortopulmonary window and are found with sestamibi and CT before targeted removal. Both remind us that mediastinal masses are not always primary chest tumours.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Retrosternal goitre",
+     "points": [
+      "Continuous with neck gland",
+      "Usually cervical approach",
+      "Sternotomy if huge"
+     ]
+    },
+    "right": {
+     "title": "Ectopic parathyroid",
+     "points": [
+      "Thymus or AP window",
+      "Sestamibi plus CT localisation",
+      "Targeted excision"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: compartment predicts pathology, with four Ts anteriorly and neurogenic tumours posteriorly. Resectable thymoma goes straight to surgery, lymphoma and germ cell tumours are biopsied first, AFP excludes pure seminoma, and a dumbbell posterior tumour needs spinal MRI and combined planning. Airway compression makes general anaesthesia for biopsy genuinely dangerous.",
+   "say": "High-yield for the exam: compartment predicts pathology, with four Ts anteriorly and neurogenic tumours posteriorly. Resectable thymoma goes straight to surgery, lymphoma and germ cell tumours are biopsied first, AFP excludes pure seminoma, and a dumbbell posterior tumour needs spinal MRI and combined planning. Airway compression makes general anaesthesia for biopsy genuinely dangerous.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Anterior four Ts",
+      "Thymoma, teratoma, thyroid, lymphoma"
+     ],
+     [
+      "AFP raised",
+      "Not pure seminoma"
+     ],
+     [
+      "Dumbbell tumour",
+      "Spinal MRI, combined surgery"
+     ],
+     [
+      "Lymphoma",
+      "Biopsy, chemotherapy, no resection"
+     ],
+     [
+      "Thymoma classic",
+      "Resect without biopsy"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESTS guidelines on mediastinal tumours",
+  "NCCN Clinical Practice Guidelines: Thymomas and Thymic Carcinomas",
+  "International Thymic Malignancy Interest Group guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

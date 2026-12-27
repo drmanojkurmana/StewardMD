@@ -1,0 +1,302 @@
+{
+ "v": 1,
+ "module": "hpb-pancreatic-cancer-whipple",
+ "subject": "ss-hpb-surgery",
+ "title": "Pancreatic Cancer and the Whipple Operation",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "Pancreatic ductal adenocarcinoma is among the deadliest cancers, presenting late with **painless jaundice** for head tumours, weight loss, new diabetes and back pain. Smoking, chronic pancreatitis and family history raise risk. Most patients have metastatic or locally advanced disease at diagnosis, so staging decides everything.",
+   "say": "Pancreatic ductal adenocarcinoma is among the deadliest cancers, presenting late with painless jaundice for head tumours, weight loss, new diabetes and back pain. Smoking, chronic pancreatitis and family history raise risk. Most patients have metastatic or locally advanced disease at diagnosis, so staging decides everything.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Point"
+    ],
+    "rows": [
+     [
+      "Head tumour",
+      "Painless jaundice"
+     ],
+     [
+      "Body or tail",
+      "Pain, weight loss, late"
+     ],
+     [
+      "New diabetes",
+      "Warning sign"
+     ],
+     [
+      "Back pain",
+      "Retroperitoneal invasio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Diagnosis and staging use pancreatic-protocol **CT** for arterial and venous involvement, MRI for liver deposits, and endoscopic ultrasound for tissue and small tumours. CA 19-9 supports prognosis but rises with jaundice and is absent in non-secretors. Staging laparoscopy finds occult peritoneal disease in selected high-risk patients.",
+   "say": "Diagnosis and staging use pancreatic-protocol CT for arterial and venous involvement, MRI for liver deposits, and endoscopic ultrasound for tissue and small tumours. CA 19-9 supports prognosis but rises with jaundice and is absent in non-secretors. Staging laparoscopy finds occult peritoneal disease in selected high-risk patients.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pancreatic-protocol CT"
+     },
+     {
+      "id": "b",
+      "label": "MRI liver, EUS tissue"
+     },
+     {
+      "id": "c",
+      "label": "Assess vessels"
+     },
+     {
+      "id": "d",
+      "label": "Resectable, borderline or advanced"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Resectability hinges on vessels. **Resectable** tumours have no arterial contact and clear or reconstructible veins. Borderline resectable tumours touch arteries to a limited degree or involve veins needing reconstruction. Locally advanced tumours encase arteries and are not resected upfront. Portal or superior mesenteric vein resection is acceptable when it achieves clearance.",
+   "say": "Resectability hinges on vessels. Resectable tumours have no arterial contact and clear or reconstructible veins. Borderline resectable tumours touch arteries to a limited degree or involve veins needing reconstruction. Locally advanced tumours encase arteries and are not resected upfront. Portal or superior mesenteric vein resection is acceptable when it achieves clearance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Category",
+     "Vessel picture"
+    ],
+    "rows": [
+     [
+      "Resectable",
+      "No arterial contact"
+     ],
+     [
+      "Borderline",
+      "Limited arterial touch"
+     ],
+     [
+      "Locally advanced",
+      "Arterial encasement"
+     ],
+     [
+      "Metastatic",
+      "Distant sprea"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The **Whipple operation**, pancreaticoduodenectomy, removes pancreatic head, duodenum, distal bile duct, gallbladder and gastric antrum in the classic form, or preserves the pylorus in the modified form. Reconstruction joins pancreas, bile duct and stomach or duodenum to jejunum. The pancreatic anastomosis is the weak point and its leak drives morbidity.",
+   "say": "The Whipple operation, pancreaticoduodenectomy, removes pancreatic head, duodenum, distal bile duct, gallbladder and gastric antrum in the classic form, or preserves the pylorus in the modified form. Reconstruction joins pancreas, bile duct and stomach or duodenum to jejunum. The pancreatic anastomosis is the weak point and its leak drives morbidity.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Remove head and duodenum"
+     },
+     {
+      "id": "b",
+      "label": "Clear nodes"
+     },
+     {
+      "id": "c",
+      "label": "Reconstruct three joins"
+     },
+     {
+      "id": "d",
+      "label": "Watch pancreatic leak"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Body and tail tumours are treated by **distal pancreatectomy** with splenectomy and nodal clearance. Minimally invasive approaches suit selected distal resections; Whipple surgery is done open or robotically at high-volume centres. Volume matters: outcomes are better where many pancreatic resections are performed.",
+   "say": "Body and tail tumours are treated by distal pancreatectomy with splenectomy and nodal clearance. Minimally invasive approaches suit selected distal resections; Whipple surgery is done open or robotically at high-volume centres. Volume matters: outcomes are better where many pancreatic resections are performed.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Head tumour",
+     "points": [
+      "Whipple operation",
+      "Three anastomoses",
+      "Leak is main risk"
+     ]
+    },
+    "right": {
+     "title": "Body or tail",
+     "points": [
+      "Distal pancreatectomy",
+      "Splenectomy included",
+      "No anastomosis to pancreas"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Neoadjuvant therapy** is standard for borderline resectable disease and increasingly used in resectable disease with high-risk features, shrinking tumour, treating micrometastases and selecting biology. Preoperative biliary drainage is avoided unless cholangitis, severe symptoms or delayed surgery demand it, because stents raise infection complications. Adjuvant chemotherapy follows recovery in fit patients.",
+   "say": "Neoadjuvant therapy is standard for borderline resectable disease and increasingly used in resectable disease with high-risk features, shrinking tumour, treating micrometastases and selecting biology. Preoperative biliary drainage is avoided unless cholangitis, severe symptoms or delayed surgery demand it, because stents raise infection complications. Adjuvant chemotherapy follows recovery in fit patients.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Setting",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Borderline resectable",
+      "Neoadjuvant therapy"
+     ],
+     [
+      "Resected, fit",
+      "Adjuvant chemotherapy"
+     ],
+     [
+      "Cholangitis pre-op",
+      "Drain the duct"
+     ],
+     [
+      "No cholangitis",
+      "Avoid routine sten"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Complications include **pancreatic fistula**, delayed gastric emptying, haemorrhage from pseudoaneurysm and bile leak. Clinically relevant fistula needs drainage, antibiotics and sometimes intervention; sentinel bleeding warns of arterial pseudoaneurysm needing urgent CT angiography and embolisation. Long-term, enzyme replacement and diabetes management follow pancreatic resection.",
+   "say": "Complications include pancreatic fistula, delayed gastric emptying, haemorrhage from pseudoaneurysm and bile leak. Clinically relevant fistula needs drainage, antibiotics and sometimes intervention; sentinel bleeding warns of arterial pseudoaneurysm needing urgent CT angiography and embolisation. Long-term, enzyme replacement and diabetes management follow pancreatic resection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Response"
+    ],
+    "rows": [
+     [
+      "Pancreatic fistula",
+      "Drain, antibiotics, support"
+     ],
+     [
+      "Sentinel bleed",
+      "CT angiography, embolise"
+     ],
+     [
+      "Delayed gastric emptying",
+      "Supportive, nutrition"
+     ],
+     [
+      "Exocrine failure",
+      "Enzyme replacemen"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Palliation matters for the majority who cannot be resected. **Biliary stenting** relieves jaundice and itching, duodenal stenting or gastrojejunostomy relieves gastric outlet obstruction, and coeliac plexus block helps back pain. Chemotherapy with modern combinations prolongs life in fit patients, and early palliative care improves quality of life alongside cancer treatment. Honest discussion of prognosis, treatment burden and patient priorities guides decisions when cure is unlikely, alongside active symptom control and nutritional support from the time of diagnosis onwards.",
+   "say": "Palliation matters for the majority who cannot be resected. Biliary stenting relieves jaundice and itching, duodenal stenting or gastrojejunostomy relieves gastric outlet obstruction, and coeliac plexus block helps back pain. Chemotherapy with modern combinations prolongs life in fit patients, and early palliative care improves quality of life alongside cancer treatment. Honest discussion of prognosis, treatment burden and patient priorities guides decisions when cure is unlikely, alongside active symptom control and nutritional support from the time of diagnosis onwards.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Symptom",
+     "Palliation"
+    ],
+    "rows": [
+     [
+      "Jaundice, itching",
+      "Biliary stent"
+     ],
+     [
+      "Vomiting, obstruction",
+      "Duodenal stent or bypass"
+     ],
+     [
+      "Back pain",
+      "Coeliac plexus block"
+     ],
+     [
+      "Fit, advanced",
+      "Combination chemotherapy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Head tumours cause painless jaundice with a distended gallbladder. Resectability is decided by arterial contact on pancreatic-protocol CT. Whipple removes head, duodenum and distal bile duct; pancreatic leak is the key complication. Borderline disease gets neoadjuvant therapy. Routine preoperative stenting is avoided. Adjuvant chemotherapy follows resection.",
+   "say": "High-yield for the exam: Head tumours cause painless jaundice with a distended gallbladder. Resectability is decided by arterial contact on pancreatic-protocol CT. Whipple removes head, duodenum and distal bile duct; pancreatic leak is the key complication. Borderline disease gets neoadjuvant therapy. Routine preoperative stenting is avoided. Adjuvant chemotherapy follows resection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Head tumour",
+      "Painless jaundice"
+     ],
+     [
+      "Resectability",
+      "Arterial contact"
+     ],
+     [
+      "Whipple weak point",
+      "Pancreatic anastomosis"
+     ],
+     [
+      "Borderline",
+      "Neoadjuvant therapy"
+     ],
+     [
+      "Pre-op stent",
+      "Only if cholangitis"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Pancreatic Adenocarcinoma",
+  "ESMO pancreatic cancer guidelines",
+  "IAP/APA and IHPBA pancreatic surgery consensus"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

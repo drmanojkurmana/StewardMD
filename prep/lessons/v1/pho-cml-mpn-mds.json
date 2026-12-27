@@ -1,0 +1,293 @@
+{
+ "v": 1,
+ "module": "pho-cml-mpn-mds",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "CML, Myeloproliferative Neoplasms and MDS in Children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Chronic myeloid leukaemia** is uncommon in children and driven by the **BCR-ABL1** fusion from **t(9;22)**, the Philadelphia chromosome. Children often present with marked leukocytosis, splenomegaly, fatigue and sometimes priapism or visual symptoms from hyperleukocytosis. The blood film shows a full spectrum of maturing myeloid cells with **basophilia**, unlike acute leukaemia blasts.",
+   "say": "Chronic myeloid leukaemia is uncommon in children and driven by the BCR-ABL1 fusion from t(9;22), the Philadelphia chromosome. Children often present with marked leukocytosis, splenomegaly, fatigue and sometimes priapism or visual symptoms from hyperleukocytosis. The blood film shows a full spectrum of maturing myeloid cells with basophilia, unlike acute leukaemia blasts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "CML pattern"
+    ],
+    "rows": [
+     [
+      "Fusion",
+      "BCR-ABL1, t(9;22)"
+     ],
+     [
+      "Film",
+      "Maturing myeloid cells"
+     ],
+     [
+      "Clue",
+      "Basophilia, big splee"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "CML phases are **chronic**, accelerated and blast crisis, defined by blast percentage, basophils, platelet trends and additional cytogenetic abnormalities. Most children present in chronic phase. **Tyrosine kinase inhibitors** such as imatinib are first-line therapy, with dasatinib or nilotinib options by protocol and resistance pattern. Hydroxyurea may cytoreduce very high counts while diagnosis is confirmed.",
+   "say": "CML phases are chronic, accelerated and blast crisis, defined by blast percentage, basophils, platelet trends and additional cytogenetic abnormalities. Most children present in chronic phase. Tyrosine kinase inhibitors such as imatinib are first-line therapy, with dasatinib or nilotinib options by protocol and resistance pattern. Hydroxyurea may cytoreduce very high counts while diagnosis is confirmed.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Confirm BCR-ABL1"
+     },
+     {
+      "id": "b",
+      "label": "Phase the disease"
+     },
+     {
+      "id": "c",
+      "label": "Start TKI"
+     },
+     {
+      "id": "d",
+      "label": "Monitor transcripts"
+     },
+     {
+      "id": "e",
+      "label": "Assess response milestones"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Monitoring uses quantitative **BCR-ABL1 transcript** measurement on the international scale at set milestones. Failure to meet milestones prompts adherence checks, mutation testing for resistance such as **T315I**, and switching inhibitor. **Allogeneic HSCT** is now reserved for advanced phase, resistance or intolerance, because long-term TKI therapy controls most chronic-phase disease effectively in children.",
+   "say": "Monitoring uses quantitative BCR-ABL1 transcript measurement on the international scale at set milestones. Failure to meet milestones prompts adherence checks, mutation testing for resistance such as T315I, and switching inhibitor. Allogeneic HSCT is now reserved for advanced phase, resistance or intolerance, because long-term TKI therapy controls most chronic-phase disease effectively in children.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Good response",
+     "points": [
+      "Falling transcripts",
+      "Milestones met",
+      "Continue TKI"
+     ]
+    },
+    "right": {
+     "title": "Warning signs",
+     "points": [
+      "Rising transcripts",
+      "Resistance mutation",
+      "Accelerated phase",
+      "Consider HSCT"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Long-term TKI therapy in growing children raises concerns about **growth deceleration**, bone health, fertility and very late effects, so height, puberty and bone health are monitored. Treatment-free remission after sustained deep molecular response is studied in adults but remains cautious and protocol-based in children. Families need adherence support because missed doses drive resistance and relapse risk.",
+   "say": "Long-term TKI therapy in growing children raises concerns about growth deceleration, bone health, fertility and very late effects, so height, puberty and bone health are monitored. Treatment-free remission after sustained deep molecular response is studied in adults but remains cautious and protocol-based in children. Families need adherence support because missed doses drive resistance and relapse risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Monitor",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Growth and puberty",
+      "TKI effect on growth plate"
+     ],
+     [
+      "Bone health",
+      "Mineral and density"
+     ],
+     [
+      "Adherence",
+      "Resistance preventio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Juvenile myelomonocytic leukaemia** is a rare RAS-pathway disorder of early childhood with monocytosis, splenomegaly, rash, lymphadenopathy and raised fetal haemoglobin. Mutations involve **PTPN11, NRAS, KRAS, NF1 or CBL**. It is not BCR-ABL1 driven, responds poorly to chemotherapy alone, and **allogeneic HSCT** remains the only established curative treatment for most children.",
+   "say": "Juvenile myelomonocytic leukaemia is a rare RAS-pathway disorder of early childhood with monocytosis, splenomegaly, rash, lymphadenopathy and raised fetal haemoglobin. Mutations involve PTPN11, NRAS, KRAS, NF1 or CBL. It is not BCR-ABL1 driven, responds poorly to chemotherapy alone, and allogeneic HSCT remains the only established curative treatment for most children.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "JMML clue",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Age",
+      "Infants and toddlers"
+     ],
+     [
+      "Blood",
+      "Persistent monocytosis"
+     ],
+     [
+      "Genes",
+      "RAS pathway"
+     ],
+     [
+      "Cure",
+      "Allogeneic HSC"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Paediatric **myelodysplastic syndromes** present with cytopenias, dysplasia and variable blast excess; primary MDS is rare and often linked to germline predisposition. **Monosomy 7** is the commonest cytogenetic abnormality and carries adverse significance. **GATA2 deficiency**, **SAMD9/SAMD9L** disorders and Fanconi anaemia must be considered, because germline findings change donor choice and family screening.",
+   "say": "Paediatric myelodysplastic syndromes present with cytopenias, dysplasia and variable blast excess; primary MDS is rare and often linked to germline predisposition. Monosomy 7 is the commonest cytogenetic abnormality and carries adverse significance. GATA2 deficiency, SAMD9/SAMD9L disorders and Fanconi anaemia must be considered, because germline findings change donor choice and family screening.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Acquired clues",
+     "points": [
+      "Monosomy 7",
+      "Complex karyotype",
+      "Rising blasts"
+     ]
+    },
+    "right": {
+     "title": "Germline clues",
+     "points": [
+      "GATA2 deficiency",
+      "SAMD9 or SAMD9L",
+      "Fanconi anaemia",
+      "Family cytopenias"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Refractory cytopenia of childhood is the commonest paediatric MDS pattern, often hypocellular and mimicking aplastic anaemia. Distinguishing MDS from **aplastic anaemia** needs marrow cellularity, dysplasia, cytogenetics and germline testing. Immunosuppression may help selected hypocellular cases, but advanced MDS with excess blasts or monosomy 7 generally needs chemotherapy bridging to **allogeneic HSCT** for cure.",
+   "say": "Refractory cytopenia of childhood is the commonest paediatric MDS pattern, often hypocellular and mimicking aplastic anaemia. Distinguishing MDS from aplastic anaemia needs marrow cellularity, dysplasia, cytogenetics and germline testing. Immunosuppression may help selected hypocellular cases, but advanced MDS with excess blasts or monosomy 7 generally needs chemotherapy bridging to allogeneic HSCT for cure.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cytopenia"
+     },
+     {
+      "id": "b",
+      "label": "Marrow and cytogenetics"
+     },
+     {
+      "id": "c",
+      "label": "Germline panel"
+     },
+     {
+      "id": "d",
+      "label": "Classify MDS vs aplasia"
+     },
+     {
+      "id": "e",
+      "label": "HSCT planning"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Other myeloproliferative neoplasms such as polycythaemia vera and essential thrombocythaemia are rare in children and may involve **JAK2** mutations. Before labelling a child, exclude secondary causes of raised counts: hypoxia, iron deficiency, inflammation, splenectomy and congenital erythrocytosis. Management is specialist-led, balancing thrombosis risk against the harms of cytoreduction or aspirin in a growing child.",
+   "say": "Other myeloproliferative neoplasms such as polycythaemia vera and essential thrombocythaemia are rare in children and may involve JAK2 mutations. Before labelling a child, exclude secondary causes of raised counts: hypoxia, iron deficiency, inflammation, splenectomy and congenital erythrocytosis. Management is specialist-led, balancing thrombosis risk against the harms of cytoreduction or aspirin in a growing child.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Raised count",
+     "Exclude first"
+    ],
+    "rows": [
+     [
+      "Haemoglobin",
+      "Hypoxia, congenital causes"
+     ],
+     [
+      "Platelets",
+      "Iron deficiency, inflammation"
+     ],
+     [
+      "White cells",
+      "Infection, steroids, stres"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Examination synthesis: massive spleen with maturing myeloid cells and basophilia means test **BCR-ABL1** and start a tyrosine kinase inhibitor, not intensive acute leukaemia chemotherapy. A toddler with monocytosis, rash and splenomegaly suggests JMML and transplant referral. Cytopenia with monosomy 7 or a germline predisposition gene changes donor selection, so test before choosing a sibling donor.",
+   "say": "Examination synthesis: massive spleen with maturing myeloid cells and basophilia means test BCR-ABL1 and start a tyrosine kinase inhibitor, not intensive acute leukaemia chemotherapy. A toddler with monocytosis, rash and splenomegaly suggests JMML and transplant referral. Cytopenia with monosomy 7 or a germline predisposition gene changes donor selection, so test before choosing a sibling donor.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Test or action"
+    ],
+    "rows": [
+     [
+      "Basophilia, big spleen",
+      "BCR-ABL1"
+     ],
+     [
+      "Toddler monocytosis",
+      "JMML workup"
+     ],
+     [
+      "MDS in child",
+      "Germline panel"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ASH (American Society of Hematology)",
+  "Children's Oncology Group (COG)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

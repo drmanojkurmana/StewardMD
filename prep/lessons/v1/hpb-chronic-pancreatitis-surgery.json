@@ -1,0 +1,318 @@
+{
+ "v": 1,
+ "module": "hpb-chronic-pancreatitis-surgery",
+ "subject": "ss-hpb-surgery",
+ "title": "Chronic Pancreatitis Surgery",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "Chronic pancreatitis is progressive fibrosis destroying exocrine and endocrine function, usually from **alcohol**, and in India also tropical calcific pancreatitis in the young. Pain dominates early; steatorrhoea, diabetes and weight loss follow as the gland fails. Duct stones, strictures and head masses drive surgical decisions.",
+   "say": "Chronic pancreatitis is progressive fibrosis destroying exocrine and endocrine function, usually from alcohol, and in India also tropical calcific pancreatitis in the young. Pain dominates early; steatorrhoea, diabetes and weight loss follow as the gland fails. Duct stones, strictures and head masses drive surgical decisions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stage",
+     "Dominant problem"
+    ],
+    "rows": [
+     [
+      "Early",
+      "Pain"
+     ],
+     [
+      "Middle",
+      "Pain, duct changes"
+     ],
+     [
+      "Late",
+      "Steatorrhoea, diabetes"
+     ],
+     [
+      "Any stage",
+      "Pseudocyst, biliary bloc"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "First treatment is stopping alcohol and smoking, enzyme replacement with meals, diabetes control, fat-soluble vitamins and stepwise analgesia. **Pancreatic enzyme replacement** treats maldigestion and may ease pain. Endoscopic therapy with stenting and stone extraction helps selected patients with a dominant duct stricture or stones, but relief is often temporary.",
+   "say": "First treatment is stopping alcohol and smoking, enzyme replacement with meals, diabetes control, fat-soluble vitamins and stepwise analgesia. Pancreatic enzyme replacement treats maldigestion and may ease pain. Endoscopic therapy with stenting and stone extraction helps selected patients with a dominant duct stricture or stones, but relief is often temporary.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stop alcohol, smoking"
+     },
+     {
+      "id": "b",
+      "label": "Enzymes and diabetes care"
+     },
+     {
+      "id": "c",
+      "label": "Analgesia ladder"
+     },
+     {
+      "id": "d",
+      "label": "Endoscopy if duct suitable"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surgery is for intractable pain, complications, or suspicion of cancer. The duct diameter guides drainage: a **dilated main duct** suits longitudinal pancreaticojejunostomy, the Puestow procedure, which opens the duct along its length and drains it into a Roux limb. Drainage relieves pain when duct hypertension is the mechanism.",
+   "say": "Surgery is for intractable pain, complications, or suspicion of cancer. The duct diameter guides drainage: a dilated main duct suits longitudinal pancreaticojejunostomy, the Puestow procedure, which opens the duct along its length and drains it into a Roux limb. Drainage relieves pain when duct hypertension is the mechanism.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Dilated duct",
+     "points": [
+      "Puestow drainage",
+      "Longitudinal opening",
+      "Roux limb drainage"
+     ]
+    },
+    "right": {
+     "title": "Head-dominant disease",
+     "points": [
+      "Frey or Beger",
+      "Core out head",
+      "Plus duct drainage"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "When disease is centred on an enlarged inflammatory head, drainage alone fails. The **Frey procedure** cores out the pancreatic head and drains the duct, preserving duodenum and bile duct. The Beger procedure resects the head with duodenal preservation. Both relieve pain better than drainage alone in head-dominant disease with less metabolic cost than Whipple.",
+   "say": "When disease is centred on an enlarged inflammatory head, drainage alone fails. The Frey procedure cores out the pancreatic head and drains the duct, preserving duodenum and bile duct. The Beger procedure resects the head with duodenal preservation. Both relieve pain better than drainage alone in head-dominant disease with less metabolic cost than Whipple.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Procedure",
+     "What it does"
+    ],
+    "rows": [
+     [
+      "Puestow",
+      "Drain dilated duct"
+     ],
+     [
+      "Frey",
+      "Core head plus drainage"
+     ],
+     [
+      "Beger",
+      "Resect head, keep duodenum"
+     ],
+     [
+      "Whipple",
+      "Head, duodenum, duct remove"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pancreaticoduodenectomy** is reserved for suspicion of malignancy, duodenal or biliary obstruction not manageable otherwise, or failed lesser surgery. It relieves pain but at the highest metabolic cost. Total pancreatectomy with islet autotransplant is an option in selected refractory or hereditary disease at specialist centres.",
+   "say": "Pancreaticoduodenectomy is reserved for suspicion of malignancy, duodenal or biliary obstruction not manageable otherwise, or failed lesser surgery. It relieves pain but at the highest metabolic cost. Total pancreatectomy with islet autotransplant is an option in selected refractory or hereditary disease at specialist centres.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cancer suspected"
+     },
+     {
+      "id": "b",
+      "label": "Resect, do not drain"
+     },
+     {
+      "id": "c",
+      "label": "Obstruction present"
+     },
+     {
+      "id": "d",
+      "label": "Bypass or resect"
+     },
+     {
+      "id": "e",
+      "label": "Refractory pain"
+     },
+     {
+      "id": "f",
+      "label": "Specialist options"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ],
+     [
+      "e",
+      "f"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Complications needing surgery include **pseudocyst** causing pain, obstruction or infection, biliary stricture with jaundice or cholangitis, duodenal obstruction, and splenic vein thrombosis with bleeding gastric varices. Pseudocysts are drained into stomach or jejunum when mature and symptomatic; biliary obstruction is bypassed with hepaticojejunostomy.",
+   "say": "Complications needing surgery include pseudocyst causing pain, obstruction or infection, biliary stricture with jaundice or cholangitis, duodenal obstruction, and splenic vein thrombosis with bleeding gastric varices. Pseudocysts are drained into stomach or jejunum when mature and symptomatic; biliary obstruction is bypassed with hepaticojejunostomy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Operation"
+    ],
+    "rows": [
+     [
+      "Mature pseudocyst",
+      "Cystogastrostomy or jejunostomy"
+     ],
+     [
+      "Biliary stricture",
+      "Hepaticojejunostomy"
+     ],
+     [
+      "Duodenal obstruction",
+      "Gastrojejunostomy or resection"
+     ],
+     [
+      "Bleeding gastric varices",
+      "Splenectom"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Timing matters: operating earlier, before opioid dependence and central pain sensitisation, gives better pain relief than years of failed medical and endoscopic therapy. **Early surgery** in suitable patients beats an endoscopy-first strategy for pain in trials of chronic pancreatitis with a dilated duct. Cancer must always be excluded in a head mass.",
+   "say": "Timing matters: operating earlier, before opioid dependence and central pain sensitisation, gives better pain relief than years of failed medical and endoscopic therapy. Early surgery in suitable patients beats an endoscopy-first strategy for pain in trials of chronic pancreatitis with a dilated duct. Cancer must always be excluded in a head mass.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Factor",
+     "Effect on outcome"
+    ],
+    "rows": [
+     [
+      "Early surgery",
+      "Better pain relief"
+     ],
+     [
+      "Opioid dependence",
+      "Worse pain outcome"
+     ],
+     [
+      "Continued alcohol",
+      "Recurrence, progression"
+     ],
+     [
+      "Head mass",
+      "Exclude cancer firs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Pain in chronic pancreatitis is multifactorial: duct hypertension, inflammation, nerve involvement and central sensitisation. That is why decompressing the duct helps most when a **dilated duct or head mass** is present, and why pain may persist despite a perfect operation if alcohol continues or opioid dependence is established. Multidisciplinary pain care accompanies surgery. Alcohol and smoking cessation support, diabetes education and enzyme titration continue after surgery, because the operation treats mechanics, not the underlying disease tendency.",
+   "say": "Pain in chronic pancreatitis is multifactorial: duct hypertension, inflammation, nerve involvement and central sensitisation. That is why decompressing the duct helps most when a dilated duct or head mass is present, and why pain may persist despite a perfect operation if alcohol continues or opioid dependence is established. Multidisciplinary pain care accompanies surgery. Alcohol and smoking cessation support, diabetes education and enzyme titration continue after surgery, because the operation treats mechanics, not the underlying disease tendency.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pain driver",
+     "Implication"
+    ],
+    "rows": [
+     [
+      "Duct hypertension",
+      "Drainage helps"
+     ],
+     [
+      "Head inflammation",
+      "Frey or Beger helps"
+     ],
+     [
+      "Central sensitisation",
+      "Pain may persist"
+     ],
+     [
+      "Continued alcohol",
+      "Relapse likely"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Dilated duct suits Puestow drainage; head-dominant disease suits Frey or Beger. Whipple is for cancer suspicion or obstruction. Stop alcohol and smoking, replace enzymes, control diabetes. Pseudocyst drainage waits for a mature wall. Splenic vein thrombosis causes gastric varices treated by splenectomy when bleeding. Early surgery relieves pain better.",
+   "say": "High-yield for the exam: Dilated duct suits Puestow drainage; head-dominant disease suits Frey or Beger. Whipple is for cancer suspicion or obstruction. Stop alcohol and smoking, replace enzymes, control diabetes. Pseudocyst drainage waits for a mature wall. Splenic vein thrombosis causes gastric varices treated by splenectomy when bleeding. Early surgery relieves pain better.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Dilated duct",
+      "Puestow drainage"
+     ],
+     [
+      "Head mass, benign",
+      "Frey or Beger"
+     ],
+     [
+      "Cancer suspected",
+      "Whipple operation"
+     ],
+     [
+      "Gastric varices",
+      "Splenectomy if bleeding"
+     ],
+     [
+      "Enzymes",
+      "With meals, lifelong"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "IAP/APA guidelines on chronic pancreatitis",
+  "EPC/HaPanEU consensus on chronic pancreatitis",
+  "IHPBA consensus on chronic pancreatitis surgery"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "v": 1,
+ "module": "pho-germ-cell-tumours",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Germ Cell Tumours in Children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Germ cell tumours** arise from primordial germ cells and occur in gonadal and extragonadal sites: sacrococcygeal in neonates, ovary and testis, mediastinum, retroperitoneum and pineal or suprasellar brain. Histologies include **germinoma**, yolk sac tumour, embryonal carcinoma, choriocarcinoma and teratoma, often mixed. Age and site strongly shape presentation, markers and surgical strategy.",
+   "say": "Germ cell tumours arise from primordial germ cells and occur in gonadal and extragonadal sites: sacrococcygeal in neonates, ovary and testis, mediastinum, retroperitoneum and pineal or suprasellar brain. Histologies include germinoma, yolk sac tumour, embryonal carcinoma, choriocarcinoma and teratoma, often mixed. Age and site strongly shape presentation, markers and surgical strategy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Site",
+     "Typical age"
+    ],
+    "rows": [
+     [
+      "Sacrococcygeal",
+      "Newborn"
+     ],
+     [
+      "Ovary or testis",
+      "Child or adolescent"
+     ],
+     [
+      "Mediastinum",
+      "Adolescent boy"
+     ],
+     [
+      "Pineal",
+      "Adolescen"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Tumour markers are diagnostic pillars: **alpha-fetoprotein** rises in yolk sac tumour and some embryonal carcinoma, while **beta-hCG** rises in choriocarcinoma and some germinomas. **AFP is physiologically high in infancy** and falls over the first year, so values must be interpreted against age. Marker half-life after surgery helps judge completeness of resection and residual disease.",
+   "say": "Tumour markers are diagnostic pillars: alpha-fetoprotein rises in yolk sac tumour and some embryonal carcinoma, while beta-hCG rises in choriocarcinoma and some germinomas. AFP is physiologically high in infancy and falls over the first year, so values must be interpreted against age. Marker half-life after surgery helps judge completeness of resection and residual disease.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "AFP raised",
+     "points": [
+      "Yolk sac tumour",
+      "Embryonal carcinoma",
+      "Infant physiology"
+     ]
+    },
+    "right": {
+     "title": "Beta-hCG raised",
+     "points": [
+      "Choriocarcinoma",
+      "Some germinomas",
+      "Pregnancy to exclude"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Sacrococcygeal teratoma** is the commonest neonatal tumour, usually benign but with malignant risk rising if resection is delayed. Complete excision including the **coccyx** is essential because leaving coccyx increases recurrence. Prenatal diagnosis matters because large vascular tumours can cause high-output cardiac failure and hydrops, needing delivery planning at a specialist centre.",
+   "say": "Sacrococcygeal teratoma is the commonest neonatal tumour, usually benign but with malignant risk rising if resection is delayed. Complete excision including the coccyx is essential because leaving coccyx increases recurrence. Prenatal diagnosis matters because large vascular tumours can cause high-output cardiac failure and hydrops, needing delivery planning at a specialist centre.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Prenatal or newborn mass"
+     },
+     {
+      "id": "b",
+      "label": "Markers and imaging"
+     },
+     {
+      "id": "c",
+      "label": "Excise with coccyx"
+     },
+     {
+      "id": "d",
+      "label": "Histology"
+     },
+     {
+      "id": "e",
+      "label": "Marker surveillance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Ovarian germ cell tumours present with abdominal pain, mass, precocious puberty or menstrual disturbance, and may torse, mimicking appendicitis. **Fertility-sparing surgery** with unilateral salpingo-oophorectomy and staging is preferred over radical surgery in girls. Testicular tumours present as painless swelling; prepubertal yolk sac tumour differs from postpubertal tumours, which behave like adult germ cell cancers.",
+   "say": "Ovarian germ cell tumours present with abdominal pain, mass, precocious puberty or menstrual disturbance, and may torse, mimicking appendicitis. Fertility-sparing surgery with unilateral salpingo-oophorectomy and staging is preferred over radical surgery in girls. Testicular tumours present as painless swelling; prepubertal yolk sac tumour differs from postpubertal tumours, which behave like adult germ cell cancers.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Ovary",
+     "points": [
+      "Fertility sparing",
+      "Stage carefully",
+      "Torsion mimics appendicitis"
+     ]
+    },
+    "right": {
+     "title": "Testis",
+     "points": [
+      "Painless swelling",
+      "Inguinal approach",
+      "Markers before surgery"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Staging combines imaging, markers, surgical findings and histology. Pure **mature teratoma** is cured by complete surgery without chemotherapy, while immature teratoma management depends on grade, completeness and marker behaviour. Malignant germ cell tumours are highly **cisplatin sensitive**, and marker-positive residual masses after chemotherapy need careful interpretation because mature teratoma may remain.",
+   "say": "Staging combines imaging, markers, surgical findings and histology. Pure mature teratoma is cured by complete surgery without chemotherapy, while immature teratoma management depends on grade, completeness and marker behaviour. Malignant germ cell tumours are highly cisplatin sensitive, and marker-positive residual masses after chemotherapy need careful interpretation because mature teratoma may remain.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Histology",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Mature teratoma",
+      "Surgery alone"
+     ],
+     [
+      "Yolk sac tumour",
+      "Cisplatin chemotherapy"
+     ],
+     [
+      "Germinoma",
+      "Chemo and or RT"
+     ],
+     [
+      "Choriocarcinoma",
+      "Intensive chemotherap"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Chemotherapy regimens are platinum based, such as **BEP** (bleomycin, etoposide, cisplatin) or paediatric **JEB** (carboplatin substituted) to reduce ototoxicity and nephrotoxicity. Cumulative cisplatin causes hearing loss and renal injury, bleomycin lung fibrosis, and etoposide secondary leukaemia, so baseline audiology, renal and lung assessment precede therapy and follow-up continues long term.",
+   "say": "Chemotherapy regimens are platinum based, such as BEP (bleomycin, etoposide, cisplatin) or paediatric JEB (carboplatin substituted) to reduce ototoxicity and nephrotoxicity. Cumulative cisplatin causes hearing loss and renal injury, bleomycin lung fibrosis, and etoposide secondary leukaemia, so baseline audiology, renal and lung assessment precede therapy and follow-up continues long term.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Late effect"
+    ],
+    "rows": [
+     [
+      "Cisplatin",
+      "Hearing, kidney"
+     ],
+     [
+      "Bleomycin",
+      "Lung fibrosis"
+     ],
+     [
+      "Etoposide",
+      "Secondary leukaemia"
+     ],
+     [
+      "Carboplatin",
+      "Less ear and kidney har"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Intracranial germ cell tumours favour pineal and suprasellar sites; suprasellar disease causes **diabetes insipidus**, visual field loss and hypopituitarism, while pineal tumours cause hydrocephalus and Parinaud syndrome. **Bifocal** pineal plus suprasellar disease is characteristic of germinoma. Marker-positive cerebrospinal fluid or serum can sometimes secure diagnosis without biopsy in protocol settings.",
+   "say": "Intracranial germ cell tumours favour pineal and suprasellar sites; suprasellar disease causes diabetes insipidus, visual field loss and hypopituitarism, while pineal tumours cause hydrocephalus and Parinaud syndrome. Bifocal pineal plus suprasellar disease is characteristic of germinoma. Marker-positive cerebrospinal fluid or serum can sometimes secure diagnosis without biopsy in protocol settings.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Site",
+     "Signs"
+    ],
+    "rows": [
+     [
+      "Suprasellar",
+      "Diabetes insipidus, vision"
+     ],
+     [
+      "Pineal",
+      "Hydrocephalus, upgaze palsy"
+     ],
+     [
+      "Bifocal",
+      "Germinoma clu"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Relapse is usually marker-heralded, so serial **AFP and beta-hCG** surveillance is central after treatment. Salvage may include high-dose chemotherapy with stem cell rescue and surgery for residual teratoma, which can grow despite marker normalisation (**growing teratoma syndrome**). Klinefelter syndrome predisposes to mediastinal germ cell tumours in adolescent boys, an association worth remembering.",
+   "say": "Relapse is usually marker-heralded, so serial AFP and beta-hCG surveillance is central after treatment. Salvage may include high-dose chemotherapy with stem cell rescue and surgery for residual teratoma, which can grow despite marker normalisation (growing teratoma syndrome). Klinefelter syndrome predisposes to mediastinal germ cell tumours in adolescent boys, an association worth remembering.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Marker rise"
+     },
+     {
+      "id": "b",
+      "label": "Restage imaging"
+     },
+     {
+      "id": "c",
+      "label": "Salvage chemotherapy"
+     },
+     {
+      "id": "d",
+      "label": "Resect residual mass"
+     },
+     {
+      "id": "e",
+      "label": "Continue surveillance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Examination synthesis: always pair site with markers, remembering infant AFP is physiologically high. Sacrococcygeal teratoma excision must include the **coccyx**, ovarian surgery should spare fertility, and diabetes insipidus with a suprasellar mass suggests germinoma. Rising AFP or beta-hCG after treatment means relapse until proven otherwise, while a growing marker-negative mass may be mature teratoma.",
+   "say": "Examination synthesis: always pair site with markers, remembering infant AFP is physiologically high. Sacrococcygeal teratoma excision must include the coccyx, ovarian surgery should spare fertility, and diabetes insipidus with a suprasellar mass suggests germinoma. Rising AFP or beta-hCG after treatment means relapse until proven otherwise, while a growing marker-negative mass may be mature teratoma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Marker",
+     "Tumour"
+    ],
+    "rows": [
+     [
+      "AFP",
+      "Yolk sac"
+     ],
+     [
+      "Beta-hCG",
+      "Choriocarcinoma, germinoma"
+     ],
+     [
+      "Neither, mature teratoma",
+      "Surgery alone"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Children's Oncology Group (COG) germ cell protocols",
+  "SIOP (International Society of Paediatric Oncology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

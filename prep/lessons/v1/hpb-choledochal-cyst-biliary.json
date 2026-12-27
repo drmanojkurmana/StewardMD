@@ -1,0 +1,306 @@
+{
+ "v": 1,
+ "module": "hpb-choledochal-cyst-biliary",
+ "subject": "ss-hpb-surgery",
+ "title": "Choledochal Cyst and Biliary Disease",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "A **choledochal cyst** is a congenital dilatation of the bile duct, commoner in Asian populations and in women. It is linked to anomalous pancreaticobiliary junction, where pancreatic juice refluxes into the bile duct, causing inflammation, dilatation and, over years, malignant change. Presentation ranges from jaundice and pain to cholangitis and pancreatitis.",
+   "say": "A choledochal cyst is a congenital dilatation of the bile duct, commoner in Asian populations and in women. It is linked to anomalous pancreaticobiliary junction, where pancreatic juice refluxes into the bile duct, causing inflammation, dilatation and, over years, malignant change. Presentation ranges from jaundice and pain to cholangitis and pancreatitis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Point"
+    ],
+    "rows": [
+     [
+      "Anomalous junction",
+      "Pancreatic reflux into duct"
+     ],
+     [
+      "Women, Asian",
+      "Higher incidence"
+     ],
+     [
+      "Pain, jaundice, mass",
+      "Classic triad, often incomplete"
+     ],
+     [
+      "Cancer risk",
+      "Rises with ag"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Todani classification** groups cysts by site. Type I is fusiform dilatation of the extrahepatic duct and is commonest. Type II is a diverticulum, type III a choledochocele inside the duodenum, type IV involves intrahepatic and extrahepatic ducts, and type V is Caroli disease with intrahepatic dilatation and fibrosis.",
+   "say": "Todani classification groups cysts by site. Type I is fusiform dilatation of the extrahepatic duct and is commonest. Type II is a diverticulum, type III a choledochocele inside the duodenum, type IV involves intrahepatic and extrahepatic ducts, and type V is Caroli disease with intrahepatic dilatation and fibrosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Todani type",
+     "Site"
+    ],
+    "rows": [
+     [
+      "I",
+      "Extrahepatic fusiform"
+     ],
+     [
+      "II",
+      "Diverticulum"
+     ],
+     [
+      "III",
+      "Choledochocele"
+     ],
+     [
+      "IV",
+      "Intra plus extrahepatic"
+     ],
+     [
+      "V",
+      "Caroli, intrahepati"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Treatment of type I and IV cysts is **complete excision** of the extrahepatic cyst with Roux-en-Y hepaticojejunostomy. Drainage operations such as cystoduodenostomy are abandoned because the retained cyst wall keeps its cancer risk and causes recurrent cholangitis and stones. Excision removes the at-risk epithelium and separates bile from pancreatic reflux.",
+   "say": "Treatment of type I and IV cysts is complete excision of the extrahepatic cyst with Roux-en-Y hepaticojejunostomy. Drainage operations such as cystoduodenostomy are abandoned because the retained cyst wall keeps its cancer risk and causes recurrent cholangitis and stones. Excision removes the at-risk epithelium and separates bile from pancreatic reflux.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Excise the cyst"
+     },
+     {
+      "id": "b",
+      "label": "Roux-en-Y hepaticojejunostomy"
+     },
+     {
+      "id": "c",
+      "label": "No retained cyst wall"
+     },
+     {
+      "id": "d",
+      "label": "Cancer risk removed"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Caroli disease**, type V, causes recurrent cholangitis from intrahepatic duct dilatation and stones. Localised disease is treated by hepatectomy; diffuse disease with fibrosis and portal hypertension may need transplant. Associated congenital hepatic fibrosis links it to polycystic kidney disease, so kidneys are assessed too.",
+   "say": "Caroli disease, type V, causes recurrent cholangitis from intrahepatic duct dilatation and stones. Localised disease is treated by hepatectomy; diffuse disease with fibrosis and portal hypertension may need transplant. Associated congenital hepatic fibrosis links it to polycystic kidney disease, so kidneys are assessed too.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Localised Caroli",
+     "points": [
+      "One lobe involved",
+      "Hepatectomy curative",
+      "Stops cholangitis"
+     ]
+    },
+    "right": {
+     "title": "Diffuse Caroli",
+     "points": [
+      "Both lobes, fibrosis",
+      "Portal hypertension",
+      "Transplant considered"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Choledocholithiasis**, stones in the bile duct, presents with pain, jaundice and cholangitis. Ultrasound shows duct dilatation, MRCP maps stones without instrumentation, and ERCP with sphincterotomy extracts them. Cholecystectomy follows to prevent recurrence. Large or impacted stones may need lithotripsy, stenting or surgical duct exploration.",
+   "say": "Choledocholithiasis, stones in the bile duct, presents with pain, jaundice and cholangitis. Ultrasound shows duct dilatation, MRCP maps stones without instrumentation, and ERCP with sphincterotomy extracts them. Cholecystectomy follows to prevent recurrence. Large or impacted stones may need lithotripsy, stenting or surgical duct exploration.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Step",
+     "Tool"
+    ],
+    "rows": [
+     [
+      "Detect dilatation",
+      "Ultrasound"
+     ],
+     [
+      "Map stones",
+      "MRCP"
+     ],
+     [
+      "Extract stones",
+      "ERCP sphincterotomy"
+     ],
+     [
+      "Prevent recurrence",
+      "Cholecystectom"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Acute cholangitis** is infection behind an obstructed duct, classically fever, jaundice and pain, Charcot triad, with hypotension and confusion added in Reynolds pentad. Treatment is resuscitation, antibiotics and urgent biliary decompression by ERCP, because antibiotics alone cannot sterilise an obstructed system. Delay raises mortality sharply.",
+   "say": "Acute cholangitis is infection behind an obstructed duct, classically fever, jaundice and pain, Charcot triad, with hypotension and confusion added in Reynolds pentad. Treatment is resuscitation, antibiotics and urgent biliary decompression by ERCP, because antibiotics alone cannot sterilise an obstructed system. Delay raises mortality sharply.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Fever, jaundice, pain"
+     },
+     {
+      "id": "b",
+      "label": "Resuscitate, antibiotics"
+     },
+     {
+      "id": "c",
+      "label": "Urgent ERCP drainage"
+     },
+     {
+      "id": "d",
+      "label": "Then definitive treatment"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Mirizzi syndrome** is obstruction of the common hepatic duct by a stone impacted in the cystic duct or gallbladder neck, with inflammation and sometimes fistula into the duct. Surgery is hazardous because anatomy is distorted; subtotal cholecystectomy and careful duct repair or hepaticojejunostomy may be needed, and malignancy must be excluded.",
+   "say": "Mirizzi syndrome is obstruction of the common hepatic duct by a stone impacted in the cystic duct or gallbladder neck, with inflammation and sometimes fistula into the duct. Surgery is hazardous because anatomy is distorted; subtotal cholecystectomy and careful duct repair or hepaticojejunostomy may be needed, and malignancy must be excluded.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Mechanism"
+    ],
+    "rows": [
+     [
+      "Mirizzi",
+      "Cystic duct stone compresses duct"
+     ],
+     [
+      "Bouveret",
+      "Gallstone blocks duodenum"
+     ],
+     [
+      "Gallstone ileus",
+      "Stone impacts ileum"
+     ],
+     [
+      "Courvoisier gallbladder",
+      "Painless jaundice, distended"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "After cyst excision, follow-up continues because intrahepatic ducts may still harbour stones, strictures or, rarely, cancer, especially in type IV disease. **Cholangitis after hepaticojejunostomy** suggests an anastomotic stricture or intrahepatic stones and needs imaging. Lifelong awareness matters, but excision greatly reduces the cancer risk that drainage left behind. Patients are counselled that follow-up imaging is symptom driven, with prompt review for fever, pain or jaundice at any time after surgery.",
+   "say": "After cyst excision, follow-up continues because intrahepatic ducts may still harbour stones, strictures or, rarely, cancer, especially in type IV disease. Cholangitis after hepaticojejunostomy suggests an anastomotic stricture or intrahepatic stones and needs imaging. Lifelong awareness matters, but excision greatly reduces the cancer risk that drainage left behind. Patients are counselled that follow-up imaging is symptom driven, with prompt review for fever, pain or jaundice at any time after surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late problem",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Anastomotic stricture",
+      "Recurrent cholangitis"
+     ],
+     [
+      "Intrahepatic stones",
+      "Pain, fever, jaundice"
+     ],
+     [
+      "Residual cancer risk",
+      "Low after excision"
+     ],
+     [
+      "Follow-up",
+      "Imaging if symptoms"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Choledochal cysts link to anomalous pancreaticobiliary junction and carry cancer risk, so type I cysts are excised with Roux-en-Y hepaticojejunostomy, never just drained. Todani type V is Caroli disease. Charcot triad means cholangitis needing urgent ERCP drainage. Mirizzi syndrome is cystic duct stone compressing the hepatic duct.",
+   "say": "High-yield for the exam: Choledochal cysts link to anomalous pancreaticobiliary junction and carry cancer risk, so type I cysts are excised with Roux-en-Y hepaticojejunostomy, never just drained. Todani type V is Caroli disease. Charcot triad means cholangitis needing urgent ERCP drainage. Mirizzi syndrome is cystic duct stone compressing the hepatic duct.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Cause",
+      "Anomalous junction"
+     ],
+     [
+      "Type I treatment",
+      "Excise, Roux-en-Y"
+     ],
+     [
+      "Caroli",
+      "Todani type V"
+     ],
+     [
+      "Cholangitis",
+      "Urgent ERCP drainage"
+     ],
+     [
+      "Mirizzi",
+      "Stone compresses hepatic duct"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "IHPBA consensus on choledochal cyst",
+  "Tokyo Guidelines for acute cholangitis",
+  "ESGE biliary stone guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "v": 1,
+ "module": "endsurg-primary-hyperparathyroidism",
+ "subject": "ss-endocrine-surgery",
+ "title": "Primary Hyperparathyroidism",
+ "minutes": 6,
+ "steps": [
+  {
+   "tx": "**Primary hyperparathyroidism** is autonomous PTH secretion, usually from a single adenoma, causing hypercalcaemia with an inappropriately normal or raised PTH. Stones, bones, groans and moans summarise nephrolithiasis, bone loss, abdominal symptoms and neuropsychiatric features, though many patients are asymptomatic and found on routine calcium testing. Check phosphate, magnesium, creatinine, vitamin D and urinary calcium.",
+   "say": "Primary hyperparathyroidism is autonomous PTH secretion, usually from a single adenoma, causing hypercalcaemia with an inappropriately normal or raised PTH. Stones, bones, groans and moans summarise nephrolithiasis, bone loss, abdominal symptoms and neuropsychiatric features, though many patients are asymptomatic and found on routine calcium testing. Check phosphate, magnesium, creatinine, vitamin D and urinary calcium.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Usual cause",
+      "Single adenoma"
+     ],
+     [
+      "Biochemistry",
+      "High Ca, high PTH"
+     ],
+     [
+      "Classic clues",
+      "Stones, bones, groans"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Exclude **familial hypocalciuric hypercalcaemia** before surgery, especially in young patients or family history. FHH shows low urinary calcium excretion and a calcium-creatinine clearance ratio below 0.01, and parathyroidectomy does not cure it. Thiazides and lithium can raise calcium and PTH, and vitamin D deficiency can mask hypercalcaemia while worsening bone disease.",
+   "say": "Exclude familial hypocalciuric hypercalcaemia before surgery, especially in young patients or family history. FHH shows low urinary calcium excretion and a calcium-creatinine clearance ratio below 0.01, and parathyroidectomy does not cure it. Thiazides and lithium can raise calcium and PTH, and vitamin D deficiency can mask hypercalcaemia while worsening bone disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "FHH clue",
+      "Low urine calcium"
+     ],
+     [
+      "CCCR below 0.01",
+      "FHH likely"
+     ],
+     [
+      "FHH surgery",
+      "Does not cure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surgery is the only cure and is advised with **symptomatic disease** or end-organ involvement. Asymptomatic patients meet criteria with calcium more than 1 mg per dL above the upper limit, age under 50 years, osteoporosis or fragility fracture, eGFR below 60, nephrolithiasis or nephrocalcinosis, or marked hypercalciuria. Patient preference after counselling also matters.",
+   "say": "Surgery is the only cure and is advised with symptomatic disease or end-organ involvement. Asymptomatic patients meet criteria with calcium more than 1 mg per dL above the upper limit, age under 50 years, osteoporosis or fragility fracture, eGFR below 60, nephrolithiasis or nephrocalcinosis, or marked hypercalciuria. Patient preference after counselling also matters.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Calcium criterion",
+      "Over 1 above limit"
+     ],
+     [
+      "Age criterion",
+      "Under 50 years"
+     ],
+     [
+      "Kidney criterion",
+      "eGFR below 60"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Imaging localises, it does not diagnose.** Ultrasound and sestamibi are first-line; four-dimensional CT or choline PET help when they are negative or discordant, or in reoperative cases. Concordant imaging of a single adenoma allows focused minimally invasive parathyroidectomy with intraoperative PTH monitoring, while negative imaging or multigland disease needs bilateral neck exploration by an experienced surgeon.",
+   "say": "Imaging localises, it does not diagnose. Ultrasound and sestamibi are first-line; four-dimensional CT or choline PET help when they are negative or discordant, or in reoperative cases. Concordant imaging of a single adenoma allows focused minimally invasive parathyroidectomy with intraoperative PTH monitoring, while negative imaging or multigland disease needs bilateral neck exploration by an experienced surgeon.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Imaging role",
+      "Localise only"
+     ],
+     [
+      "Concordant single",
+      "Focused operation"
+     ],
+     [
+      "Negative imaging",
+      "Bilateral exploration"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Intraoperative PTH** exploits the short half-life of PTH. A fall of more than 50 percent from the highest baseline, typically 10 minutes after excision, predicts cure in single adenoma disease. Failure to fall prompts further exploration for a second adenoma or hyperplasia. The criterion is less reliable in renal failure, multigland disease and MEN.",
+   "say": "Intraoperative PTH exploits the short half-life of PTH. A fall of more than 50 percent from the highest baseline, typically 10 minutes after excision, predicts cure in single adenoma disease. Failure to fall prompts further exploration for a second adenoma or hyperplasia. The criterion is less reliable in renal failure, multigland disease and MEN.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "PTH half-life",
+      "Minutes"
+     ],
+     [
+      "Cure predictor",
+      "Over 50 percent fall"
+     ],
+     [
+      "No fall",
+      "Explore further"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Multigland disease occurs in **MEN 1, MEN 2A, lithium therapy and familial hyperparathyroidism**. In MEN 1, subtotal parathyroidectomy or total with autotransplantation balances recurrence against permanent hypoparathyroidism, with transcervical thymectomy often added. A very high calcium, palpable mass and markedly raised PTH raise concern for parathyroid carcinoma, where en bloc resection without capsular rupture is essential.",
+   "say": "Multigland disease occurs in MEN 1, MEN 2A, lithium therapy and familial hyperparathyroidism. In MEN 1, subtotal parathyroidectomy or total with autotransplantation balances recurrence against permanent hypoparathyroidism, with transcervical thymectomy often added. A very high calcium, palpable mass and markedly raised PTH raise concern for parathyroid carcinoma, where en bloc resection without capsular rupture is essential.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "MEN 1",
+      "Multigland disease"
+     ],
+     [
+      "Carcinoma clues",
+      "Mass, very high Ca"
+     ],
+     [
+      "Carcinoma surgery",
+      "En bloc, no rupture"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "After successful surgery calcium normalises quickly; watch for **hungry bone syndrome** in severe bone disease, where rapid remineralisation drops calcium, phosphate and magnesium. Persistent hyperparathyroidism means hypercalcaemia within six months, usually a missed adenoma; recurrent disease returns after six months of normocalcaemia. Reoperation needs repeat localisation and vocal cord assessment.",
+   "say": "After successful surgery calcium normalises quickly; watch for hungry bone syndrome in severe bone disease, where rapid remineralisation drops calcium, phosphate and magnesium. Persistent hyperparathyroidism means hypercalcaemia within six months, usually a missed adenoma; recurrent disease returns after six months of normocalcaemia. Reoperation needs repeat localisation and vocal cord assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Hungry bone",
+      "Ca, PO4, Mg fall"
+     ],
+     [
+      "Persistent",
+      "Within 6 months"
+     ],
+     [
+      "Recurrent",
+      "After 6 months"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Patients not having surgery need **monitoring** of calcium, renal function, bone density and stone risk, adequate hydration, and avoidance of immobilisation and thiazides where possible. Bisphosphonates or denosumab protect bone, and cinacalcet lowers calcium when surgery is impossible or declined, but neither cures the adenoma nor reliably prevents stones. Reassess surgical criteria periodically.",
+   "say": "Patients not having surgery need monitoring of calcium, renal function, bone density and stone risk, adequate hydration, and avoidance of immobilisation and thiazides where possible. Bisphosphonates or denosumab protect bone, and cinacalcet lowers calcium when surgery is impossible or declined, but neither cures the adenoma nor reliably prevents stones. Reassess surgical criteria periodically.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "No surgery",
+      "Monitor Ca, bone, kidney"
+     ],
+     [
+      "Cinacalcet",
+      "Lowers calcium only"
+     ],
+     [
+      "Bone drugs",
+      "Protect density"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In summary, primary hyperparathyroidism is a **biochemical diagnosis** of hypercalcaemia with inappropriately raised PTH, after excluding familial hypocalciuric hypercalcaemia, thiazides and lithium. Surgery cures and is indicated by symptoms or end-organ criteria including age, calcium level, bone, kidney and stone disease. Imaging localises for focused surgery with intraoperative PTH, while multigland and carcinoma patterns change the operation.",
+   "say": "In summary, primary hyperparathyroidism is a biochemical diagnosis of hypercalcaemia with inappropriately raised PTH, after excluding familial hypocalciuric hypercalcaemia, thiazides and lithium. Surgery cures and is indicated by symptoms or end-organ criteria including age, calcium level, bone, kidney and stone disease. Imaging localises for focused surgery with intraoperative PTH, while multigland and carcinoma patterns change the operation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Diagnose",
+      "Biochemistry, exclude FHH"
+     ],
+     [
+      "Operate",
+      "Symptoms or criteria"
+     ],
+     [
+      "Localise",
+      "Imaging plus IOPTH"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Fifth International Workshop on Primary Hyperparathyroidism 2022",
+  "AAES 2016 Primary Hyperparathyroidism Guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

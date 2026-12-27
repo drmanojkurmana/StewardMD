@@ -1,0 +1,247 @@
+{
+ "v": 1,
+ "module": "endsurg-intraop-pth-nerve-monitoring",
+ "subject": "ss-endocrine-surgery",
+ "title": "Intraoperative PTH and Nerve Monitoring",
+ "minutes": 6,
+ "steps": [
+  {
+   "tx": "**Intraoperative PTH monitoring** uses the short half-life of parathyroid hormone, about three to five minutes, to confirm cure during parathyroidectomy. Samples are taken before incision, before excision and at intervals after excision, commonly 5 and 10 minutes. A fall of more than 50 percent from the highest baseline predicts successful removal of hyperfunctioning tissue.",
+   "say": "Intraoperative PTH monitoring uses the short half-life of parathyroid hormone, about three to five minutes, to confirm cure during parathyroidectomy. Samples are taken before incision, before excision and at intervals after excision, commonly 5 and 10 minutes. A fall of more than 50 percent from the highest baseline predicts successful removal of hyperfunctioning tissue.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "PTH half-life",
+      "3-5 minutes"
+     ],
+     [
+      "Samples",
+      "Baseline, excision, 5, 10"
+     ],
+     [
+      "Cure sign",
+      "Over 50 percent fall"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The **Miami criterion** requires a fall greater than 50 percent from the highest pre-incision or pre-excision level within 10 minutes of gland removal. Stricter criteria add return into the normal range, useful in multigland disease but risking unnecessary exploration. Manipulation can spike PTH, so the pre-excision sample matters when glands are handled before removal.",
+   "say": "The Miami criterion requires a fall greater than 50 percent from the highest pre-incision or pre-excision level within 10 minutes of gland removal. Stricter criteria add return into the normal range, useful in multigland disease but risking unnecessary exploration. Manipulation can spike PTH, so the pre-excision sample matters when glands are handled before removal.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Miami criterion",
+      "50 percent by 10 min"
+     ],
+     [
+      "Stricter rule",
+      "Into normal range"
+     ],
+     [
+      "Manipulation",
+      "Can spike PTH"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Failure of PTH to fall means **keep exploring**: a second adenoma, hyperplasia, supernumerary or ectopic gland remains. Check that the excised tissue is parathyroid on frozen section or touch preparation when uncertain, review imaging for ectopic sites, and explore the thymus and retro-oesophageal plane. In renal failure PTH clearance is slower and criteria are less reliable.",
+   "say": "Failure of PTH to fall means keep exploring: a second adenoma, hyperplasia, supernumerary or ectopic gland remains. Check that the excised tissue is parathyroid on frozen section or touch preparation when uncertain, review imaging for ectopic sites, and explore the thymus and retro-oesophageal plane. In renal failure PTH clearance is slower and criteria are less reliable.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "No fall",
+      "Explore further"
+     ],
+     [
+      "Check tissue",
+      "Frozen section"
+     ],
+     [
+      "Renal failure",
+      "Slower clearance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "IOPTH enables **focused minimally invasive parathyroidectomy** when imaging concords on a single adenoma, with same-day discharge in selected patients. It does not replace surgical judgement in MEN, lithium disease, secondary hyperparathyroidism or negative imaging, where multigland disease is expected and bilateral exploration or subtotal resection is planned regardless of an early fall.",
+   "say": "IOPTH enables focused minimally invasive parathyroidectomy when imaging concords on a single adenoma, with same-day discharge in selected patients. It does not replace surgical judgement in MEN, lithium disease, secondary hyperparathyroidism or negative imaging, where multigland disease is expected and bilateral exploration or subtotal resection is planned regardless of an early fall.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Enables",
+      "Focused operation"
+     ],
+     [
+      "Not decisive",
+      "MEN, multigland"
+     ],
+     [
+      "Negative imaging",
+      "Bilateral exploration"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Intraoperative nerve monitoring** records vocal cord muscle activity through electrodes on the endotracheal tube stimulating the vagus or recurrent laryngeal nerve. Correct tube position, avoidance of long-acting muscle relaxants and a functioning system check are prerequisites. It maps the nerve in scarred or cancer fields and tests integrity after dissection.",
+   "say": "Intraoperative nerve monitoring records vocal cord muscle activity through electrodes on the endotracheal tube stimulating the vagus or recurrent laryngeal nerve. Correct tube position, avoidance of long-acting muscle relaxants and a functioning system check are prerequisites. It maps the nerve in scarred or cancer fields and tests integrity after dissection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Electrodes",
+      "On endotracheal tube"
+     ],
+     [
+      "Avoid",
+      "Long-acting relaxants"
+     ],
+     [
+      "Uses",
+      "Mapping, integrity test"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A standard sequence stimulates the **vagus before dissection, recurrent nerve on identification, recurrent nerve after dissection and vagus at the end**. Loss of signal prompts troubleshooting: check tube position, connections, relaxant effect and stimulation of the opposite vagus, then inspect the nerve for traction, thermal or clamp injury and release any constricting tissue.",
+   "say": "A standard sequence stimulates the vagus before dissection, recurrent nerve on identification, recurrent nerve after dissection and vagus at the end. Loss of signal prompts troubleshooting: check tube position, connections, relaxant effect and stimulation of the opposite vagus, then inspect the nerve for traction, thermal or clamp injury and release any constricting tissue.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Sequence",
+      "Vagus, nerve, nerve, vagus"
+     ],
+     [
+      "Loss of signal",
+      "Troubleshoot first"
+     ],
+     [
+      "Inspect nerve",
+      "Traction, heat, clamp"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The key decision is **staging total thyroidectomy**: if signal is lost on the first side and the cord is likely paretic, postponing the second side avoids bilateral vocal cord palsy and tracheostomy, at the cost of a second anaesthetic later. This matters most in benign disease and low-risk cancer; invasive cancer may still require completion.",
+   "say": "The key decision is staging total thyroidectomy: if signal is lost on the first side and the cord is likely paretic, postponing the second side avoids bilateral vocal cord palsy and tracheostomy, at the cost of a second anaesthetic later. This matters most in benign disease and low-risk cancer; invasive cancer may still require completion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Signal lost side one",
+      "Consider staging"
+     ],
+     [
+      "Avoids",
+      "Bilateral cord palsy"
+     ],
+     [
+      "Exception",
+      "Invasive cancer"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Monitoring is an **adjunct, never a substitute** for visual nerve identification and capsular dissection. False reassurance and false alarms both occur, and evidence for reducing permanent palsy in routine cases is mixed, with clearer value in reoperative, cancer and bilateral surgery. Document signal status, cord function and the staging decision in the operation note.",
+   "say": "Monitoring is an adjunct, never a substitute for visual nerve identification and capsular dissection. False reassurance and false alarms both occur, and evidence for reducing permanent palsy in routine cases is mixed, with clearer value in reoperative, cancer and bilateral surgery. Document signal status, cord function and the staging decision in the operation note.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Adjunct only",
+      "Vision remains standard"
+     ],
+     [
+      "Best value",
+      "Reoperation, cancer"
+     ],
+     [
+      "Document",
+      "Signal and decision"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In summary, intraoperative PTH exploits a **half-life of minutes**, with a fall over 50 percent by ten minutes predicting cure and failure to fall mandating further exploration, while remembering renal failure and multigland disease weaken criteria. Nerve monitoring maps and tests the recurrent nerve as an adjunct to visual identification, with troubleshooting before declaring injury and staging considered after signal loss.",
+   "say": "In summary, intraoperative PTH exploits a half-life of minutes, with a fall over 50 percent by ten minutes predicting cure and failure to fall mandating further exploration, while remembering renal failure and multigland disease weaken criteria. Nerve monitoring maps and tests the recurrent nerve as an adjunct to visual identification, with troubleshooting before declaring injury and staging considered after signal loss.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "IOPTH",
+      "50 percent by 10 minutes"
+     ],
+     [
+      "No fall",
+      "Explore further"
+     ],
+     [
+      "Monitoring",
+      "Adjunct, troubleshoot, stage"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AAES 2016 Primary Hyperparathyroidism Guideline",
+  "International Neural Monitoring Study Group Guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

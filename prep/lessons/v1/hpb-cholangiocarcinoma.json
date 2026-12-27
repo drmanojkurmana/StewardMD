@@ -1,0 +1,302 @@
+{
+ "v": 1,
+ "module": "hpb-cholangiocarcinoma",
+ "subject": "ss-hpb-surgery",
+ "title": "Cholangiocarcinoma",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "Cholangiocarcinoma is cancer of the bile duct epithelium, classified by site as **intrahepatic**, perihilar or distal. Site decides presentation and operation: intrahepatic tumours present as a liver mass, perihilar tumours with painless jaundice and a collapsed gallbladder, and distal tumours with jaundice and a distended gallbladder.",
+   "say": "Cholangiocarcinoma is cancer of the bile duct epithelium, classified by site as intrahepatic, perihilar or distal. Site decides presentation and operation: intrahepatic tumours present as a liver mass, perihilar tumours with painless jaundice and a collapsed gallbladder, and distal tumours with jaundice and a distended gallbladder.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Site",
+     "Presentation"
+    ],
+    "rows": [
+     [
+      "Intrahepatic",
+      "Liver mass"
+     ],
+     [
+      "Perihilar",
+      "Jaundice, collapsed gallbladder"
+     ],
+     [
+      "Distal",
+      "Jaundice, distended gallbladder"
+     ],
+     [
+      "All sites",
+      "Weight loss, itchin"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Risk factors include **primary sclerosing cholangitis**, choledochal cysts, hepatolithiasis, liver flukes in endemic regions and chronic biliary inflammation. In primary sclerosing cholangitis, a dominant stricture with rising CA 19-9 raises suspicion, but the marker also rises with cholangitis and obstruction, so it never proves cancer alone.",
+   "say": "Risk factors include primary sclerosing cholangitis, choledochal cysts, hepatolithiasis, liver flukes in endemic regions and chronic biliary inflammation. In primary sclerosing cholangitis, a dominant stricture with rising CA 19-9 raises suspicion, but the marker also rises with cholangitis and obstruction, so it never proves cancer alone.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "At-risk biliary disease"
+     },
+     {
+      "id": "b",
+      "label": "New stricture or mass"
+     },
+     {
+      "id": "c",
+      "label": "Image, brush, marker"
+     },
+     {
+      "id": "d",
+      "label": "Multidisciplinary decision"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Perihilar cholangiocarcinoma**, the Klatskin tumour, is classified by Bismuth-Corlette type according to how far up the ducts it extends. Type I is below the confluence, type II reaches the confluence, types IIIa and IIIb extend into right or left secondary ducts, and type IV involves both sides. The type guides which side of liver must be removed.",
+   "say": "Perihilar cholangiocarcinoma, the Klatskin tumour, is classified by Bismuth-Corlette type according to how far up the ducts it extends. Type I is below the confluence, type II reaches the confluence, types IIIa and IIIb extend into right or left secondary ducts, and type IV involves both sides. The type guides which side of liver must be removed.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Bismuth type",
+     "Extent"
+    ],
+    "rows": [
+     [
+      "I",
+      "Below confluence"
+     ],
+     [
+      "II",
+      "At confluence"
+     ],
+     [
+      "IIIa / IIIb",
+      "Right / left secondary ducts"
+     ],
+     [
+      "IV",
+      "Both side"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Curative surgery for perihilar tumours usually means **major hepatectomy** with caudate lobe resection and bile duct excision, because the caudate ducts drain near the confluence and are often involved. Portal vein resection and reconstruction is added when the vein is involved. The future remnant must be adequate, so preoperative biliary drainage of the remnant and portal vein embolisation are often needed.",
+   "say": "Curative surgery for perihilar tumours usually means major hepatectomy with caudate lobe resection and bile duct excision, because the caudate ducts drain near the confluence and are often involved. Portal vein resection and reconstruction is added when the vein is involved. The future remnant must be adequate, so preoperative biliary drainage of the remnant and portal vein embolisation are often needed.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Map duct extent"
+     },
+     {
+      "id": "b",
+      "label": "Drain future remnant"
+     },
+     {
+      "id": "c",
+      "label": "Embolise to grow remnant"
+     },
+     {
+      "id": "d",
+      "label": "Hepatectomy plus caudate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Preoperative biliary drainage** is selective, not routine. Drain the future liver remnant when jaundice is deep, cholangitis is present, or resection will be delayed, because operating on a deeply jaundiced liver raises failure risk. Draining the side to be removed, or both sides without need, adds infection risk without benefit.",
+   "say": "Preoperative biliary drainage is selective, not routine. Drain the future liver remnant when jaundice is deep, cholangitis is present, or resection will be delayed, because operating on a deeply jaundiced liver raises failure risk. Draining the side to be removed, or both sides without need, adds infection risk without benefit.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Drain when",
+     "points": [
+      "Deep jaundice",
+      "Cholangitis",
+      "Delayed surgery"
+     ]
+    },
+    "right": {
+     "title": "Avoid when",
+     "points": [
+      "Mild jaundice, prompt surgery",
+      "Draining resected side",
+      "No clear indication"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Intrahepatic cholangiocarcinoma is resected like a liver tumour with nodal clearance, because nodes decide prognosis. **Distal cholangiocarcinoma** is treated by pancreaticoduodenectomy. Positive margins and node involvement worsen outcome, and adjuvant capecitabine is offered after resection of biliary tract cancer in fit patients.",
+   "say": "Intrahepatic cholangiocarcinoma is resected like a liver tumour with nodal clearance, because nodes decide prognosis. Distal cholangiocarcinoma is treated by pancreaticoduodenectomy. Positive margins and node involvement worsen outcome, and adjuvant capecitabine is offered after resection of biliary tract cancer in fit patients.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Site",
+     "Operation"
+    ],
+    "rows": [
+     [
+      "Intrahepatic",
+      "Hepatectomy plus nodes"
+     ],
+     [
+      "Perihilar",
+      "Hepatectomy, caudate, duct"
+     ],
+     [
+      "Distal",
+      "Pancreaticoduodenectomy"
+     ],
+     [
+      "After resection",
+      "Adjuvant capecitabin"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Unresectable disease needs biliary decompression for jaundice and itching, by endoscopic or percutaneous stent, choosing the route that drains enough liver volume. **Gemcitabine with cisplatin** is the chemotherapy backbone, with immunotherapy added in current practice, and targeted drugs for mutations such as FGFR2 fusions and IDH1 in intrahepatic tumours.",
+   "say": "Unresectable disease needs biliary decompression for jaundice and itching, by endoscopic or percutaneous stent, choosing the route that drains enough liver volume. Gemcitabine with cisplatin is the chemotherapy backbone, with immunotherapy added in current practice, and targeted drugs for mutations such as FGFR2 fusions and IDH1 in intrahepatic tumours.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Problem",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Obstructive jaundice",
+      "Stent adequate liver"
+     ],
+     [
+      "Systemic therapy",
+      "Gemcitabine plus cisplatin"
+     ],
+     [
+      "FGFR2 fusion",
+      "Targeted inhibitor"
+     ],
+     [
+      "IDH1 mutation",
+      "Targeted inhibito"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Tissue diagnosis can be hard because these tumours are desmoplastic and brush cytology is often negative. **Cholangioscopy** with targeted biopsy, endoscopic ultrasound sampling of nodes and molecular profiling improve yield. A negative biopsy does not exclude cancer when imaging and clinical picture fit, and resectable patients may proceed to surgery without preoperative proof after multidisciplinary agreement.",
+   "say": "Tissue diagnosis can be hard because these tumours are desmoplastic and brush cytology is often negative. Cholangioscopy with targeted biopsy, endoscopic ultrasound sampling of nodes and molecular profiling improve yield. A negative biopsy does not exclude cancer when imaging and clinical picture fit, and resectable patients may proceed to surgery without preoperative proof after multidisciplinary agreement.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Test",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Brush cytology",
+      "Often negative"
+     ],
+     [
+      "Cholangioscopy biopsy",
+      "Targeted sampling"
+     ],
+     [
+      "EUS node sampling",
+      "Stages disease"
+     ],
+     [
+      "Molecular profile",
+      "Finds drug targets"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Site decides the operation in cholangiocarcinoma. Bismuth type IV involves both secondary ducts. Perihilar resection includes the caudate lobe. Drain only the future remnant when drainage is needed. Distal tumours need pancreaticoduodenectomy. CA 19-9 rises with obstruction and does not prove cancer. Adjuvant capecitabine follows resection.",
+   "say": "High-yield for the exam: Site decides the operation in cholangiocarcinoma. Bismuth type IV involves both secondary ducts. Perihilar resection includes the caudate lobe. Drain only the future remnant when drainage is needed. Distal tumours need pancreaticoduodenectomy. CA 19-9 rises with obstruction and does not prove cancer. Adjuvant capecitabine follows resection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Klatskin tumour",
+      "Perihilar site"
+     ],
+     [
+      "Bismuth IV",
+      "Both secondary ducts"
+     ],
+     [
+      "Caudate",
+      "Removed in perihilar surgery"
+     ],
+     [
+      "Distal tumour",
+      "Whipple operation"
+     ],
+     [
+      "Marker trap",
+      "CA 19-9 rises in obstruction"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Hepatobiliary Cancers",
+  "ESMO biliary tract cancer guidelines",
+  "IHPBA consensus on cholangiocarcinoma"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "hpb-hcc-surgery",
+ "subject": "ss-hpb-surgery",
+ "title": "Hepatocellular Carcinoma Surgery",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "Hepatocellular carcinoma usually arises in a **cirrhotic liver**, so treatment must weigh tumour extent, liver function and patient fitness together. The Barcelona Clinic Liver Cancer system does exactly this and links each stage to treatment. Very early and early stage disease can be cured by resection, ablation or transplant, while advanced disease is treated with systemic therapy.",
+   "say": "Hepatocellular carcinoma usually arises in a cirrhotic liver, so treatment must weigh tumour extent, liver function and patient fitness together. The Barcelona Clinic Liver Cancer system does exactly this and links each stage to treatment. Very early and early stage disease can be cured by resection, ablation or transplant, while advanced disease is treated with systemic therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "BCLC stage",
+     "Usual treatment"
+    ],
+    "rows": [
+     [
+      "0 and A",
+      "Resection, ablation, transplant"
+     ],
+     [
+      "B",
+      "Chemoembolisation or systemic"
+     ],
+     [
+      "C",
+      "Systemic therapy"
+     ],
+     [
+      "D",
+      "Supportive car"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Diagnosis in cirrhosis is often made on imaging alone. A nodule showing **arterial phase hyperenhancement** with washout in portal venous or delayed phases on multiphasic CT or MRI is diagnostic without biopsy in the right setting. Alpha-fetoprotein supports but does not prove the diagnosis, and biopsy is kept for indeterminate lesions because of bleeding and seeding risk.",
+   "say": "Diagnosis in cirrhosis is often made on imaging alone. A nodule showing arterial phase hyperenhancement with washout in portal venous or delayed phases on multiphasic CT or MRI is diagnostic without biopsy in the right setting. Alpha-fetoprotein supports but does not prove the diagnosis, and biopsy is kept for indeterminate lesions because of bleeding and seeding risk.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cirrhotic nodule found"
+     },
+     {
+      "id": "b",
+      "label": "Multiphasic CT or MRI"
+     },
+     {
+      "id": "c",
+      "label": "Arterial blush, venous washout"
+     },
+     {
+      "id": "d",
+      "label": "HCC diagnosed, no biopsy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Resection** suits patients with preserved liver function, no clinically significant portal hypertension, and a tumour that can be cleared leaving an adequate remnant. Anatomical resection is preferred where feasible. Portal hypertension, shown by varices, splenomegaly with low platelets or a high pressure gradient, predicts decompensation after resection and pushes towards transplant or ablation instead.",
+   "say": "Resection suits patients with preserved liver function, no clinically significant portal hypertension, and a tumour that can be cleared leaving an adequate remnant. Anatomical resection is preferred where feasible. Portal hypertension, shown by varices, splenomegaly with low platelets or a high pressure gradient, predicts decompensation after resection and pushes towards transplant or ablation instead.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Resection needs",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Preserved function",
+      "Avoid post-op failure"
+     ],
+     [
+      "No portal hypertension",
+      "Less decompensation"
+     ],
+     [
+      "Adequate remnant",
+      "Safe regeneration"
+     ],
+     [
+      "Clear margin",
+      "Lower recurrenc"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Transplant** treats tumour and cirrhosis together but organs are scarce, so selection is strict. Milan criteria allow one tumour up to 5 cm, or up to 3 tumours each up to 3 cm, without macrovascular invasion or extrahepatic spread. Expanded criteria exist, but Milan remains the benchmark against which others are judged.",
+   "say": "Transplant treats tumour and cirrhosis together but organs are scarce, so selection is strict. Milan criteria allow one tumour up to 5 cm, or up to 3 tumours each up to 3 cm, without macrovascular invasion or extrahepatic spread. Expanded criteria exist, but Milan remains the benchmark against which others are judged.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Milan rule",
+     "Limit"
+    ],
+    "rows": [
+     [
+      "Single tumour",
+      "Up to 5 cm"
+     ],
+     [
+      "Multiple tumours",
+      "Up to 3, each up to 3 cm"
+     ],
+     [
+      "Vascular invasion",
+      "Not allowed"
+     ],
+     [
+      "Extrahepatic spread",
+      "Not allowe"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ablation** by radiofrequency or microwave destroys small tumours through a needle and is curative intent for lesions up to about 3 cm in suitable positions. Microwave is less affected by heat sink near vessels. Ablation is favoured when resection risk is high, and it can also bridge or downstage patients waiting for transplant.",
+   "say": "Ablation by radiofrequency or microwave destroys small tumours through a needle and is curative intent for lesions up to about 3 cm in suitable positions. Microwave is less affected by heat sink near vessels. Ablation is favoured when resection risk is high, and it can also bridge or downstage patients waiting for transplant.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Radiofrequency",
+     "points": [
+      "Best up to about 3 cm",
+      "Heat sink near vessels",
+      "Needle-based, repeatable"
+     ]
+    },
+    "right": {
+     "title": "Microwave",
+     "points": [
+      "Less heat-sink effect",
+      "Faster, larger zones",
+      "Useful near vessels"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Intermediate multinodular disease without vascular invasion is treated with **transarterial chemoembolisation**, delivering chemotherapy and embolic material into the tumour-feeding artery. It is repeated on demand while the liver tolerates it. Portal vein tumour thrombosis or extrahepatic spread moves the patient to systemic therapy, currently immunotherapy-based combinations after variceal screening.",
+   "say": "Intermediate multinodular disease without vascular invasion is treated with transarterial chemoembolisation, delivering chemotherapy and embolic material into the tumour-feeding artery. It is repeated on demand while the liver tolerates it. Portal vein tumour thrombosis or extrahepatic spread moves the patient to systemic therapy, currently immunotherapy-based combinations after variceal screening.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Multinodular, veins clear"
+     },
+     {
+      "id": "b",
+      "label": "Chemoembolisation"
+     },
+     {
+      "id": "c",
+      "label": "Assess response and liver"
+     },
+     {
+      "id": "d",
+      "label": "Repeat or switch to systemic"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A **ruptured HCC** presents with pain, shock and blood in the abdomen. Resuscitation and transarterial embolisation control bleeding first; emergency hepatectomy in a shocked cirrhotic patient carries high mortality. Definitive resection, if still feasible, is staged after recovery and restaging. Fibrolamellar HCC in young non-cirrhotic patients is treated by aggressive resection with nodal clearance.",
+   "say": "A ruptured HCC presents with pain, shock and blood in the abdomen. Resuscitation and transarterial embolisation control bleeding first; emergency hepatectomy in a shocked cirrhotic patient carries high mortality. Definitive resection, if still feasible, is staged after recovery and restaging. Fibrolamellar HCC in young non-cirrhotic patients is treated by aggressive resection with nodal clearance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Situation",
+     "Plan"
+    ],
+    "rows": [
+     [
+      "Rupture with shock",
+      "Resuscitate, embolise first"
+     ],
+     [
+      "Stabilised after rupture",
+      "Restage, staged resection"
+     ],
+     [
+      "Fibrolamellar type",
+      "Resect with nodal clearance"
+     ],
+     [
+      "Main portal thrombus",
+      "Systemic therap"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surveillance finds HCC early when cure is possible. Patients with cirrhosis or chronic hepatitis B at risk undergo **ultrasound every 6 months**, with or without alpha-fetoprotein. A new nodule over 1 cm triggers multiphasic CT or MRI. After curative treatment, imaging surveillance continues because recurrence in the remaining diseased liver is common and may again be treatable.",
+   "say": "Surveillance finds HCC early when cure is possible. Patients with cirrhosis or chronic hepatitis B at risk undergo ultrasound every 6 months, with or without alpha-fetoprotein. A new nodule over 1 cm triggers multiphasic CT or MRI. After curative treatment, imaging surveillance continues because recurrence in the remaining diseased liver is common and may again be treatable.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "At-risk liver"
+     },
+     {
+      "id": "b",
+      "label": "Ultrasound every 6 months"
+     },
+     {
+      "id": "c",
+      "label": "New nodule over 1 cm"
+     },
+     {
+      "id": "d",
+      "label": "Multiphasic CT or MRI"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: BCLC staging combines tumour, liver function and fitness. Arterial enhancement with washout in cirrhosis diagnoses HCC without biopsy. Milan limits are one tumour up to 5 cm or 3 tumours up to 3 cm. Portal hypertension argues against resection. Rupture is embolised first and resected later. Ablation is curative intent up to about 3 cm.",
+   "say": "High-yield for the exam: BCLC staging combines tumour, liver function and fitness. Arterial enhancement with washout in cirrhosis diagnoses HCC without biopsy. Milan limits are one tumour up to 5 cm or 3 tumours up to 3 cm. Portal hypertension argues against resection. Rupture is embolised first and resected later. Ablation is curative intent up to about 3 cm.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "BCLC basis",
+      "Tumour, liver, fitness"
+     ],
+     [
+      "Imaging diagnosis",
+      "Blush plus washout"
+     ],
+     [
+      "Milan single",
+      "Up to 5 cm"
+     ],
+     [
+      "Milan multiple",
+      "3 up to 3 cm"
+     ],
+     [
+      "Rupture",
+      "Embolise, then resect"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "EASL Clinical Practice Guidelines: management of hepatocellular carcinoma",
+  "AASLD guidance on HCC",
+  "NCCN Hepatobiliary Cancers"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

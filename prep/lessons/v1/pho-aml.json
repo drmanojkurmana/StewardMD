@@ -1,0 +1,296 @@
+{
+ "v": 1,
+ "module": "pho-aml",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Acute Myeloid Leukaemia in Children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Acute myeloid leukaemia** is less common than ALL in children but more intensive to treat, with shorter, heavier chemotherapy blocks and greater infection risk. It arises from myeloid blasts showing markers such as **CD13, CD33 and myeloperoxidase**. **Acute promyelocytic leukaemia** is a distinct subtype that must never be managed as ordinary AML.",
+   "say": "Acute myeloid leukaemia is less common than ALL in children but more intensive to treat, with shorter, heavier chemotherapy blocks and greater infection risk. It arises from myeloid blasts showing markers such as CD13, CD33 and myeloperoxidase. Acute promyelocytic leukaemia is a distinct subtype that must never be managed as ordinary AML.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "ALL",
+     "points": [
+      "Lymphoblasts",
+      "Long maintenance phase",
+      "Intrathecal prophylaxis"
+     ]
+    },
+    "right": {
+     "title": "AML",
+     "points": [
+      "Myeloblasts, Auer rods",
+      "Intensive short blocks",
+      "No long maintenance"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Children present with marrow failure, fever, bruising and sometimes **gingival hypertrophy**, skin nodules (leukaemia cutis), or chloroma, an extramedullary myeloid tumour. **Hyperleukocytosis** with very high white cell counts can cause leukostasis with breathlessness, visual change or altered consciousness, needing urgent cytoreduction and careful transfusion decisions with specialist guidance before definitive therapy starts.",
+   "say": "Children present with marrow failure, fever, bruising and sometimes gingival hypertrophy, skin nodules (leukaemia cutis), or chloroma, an extramedullary myeloid tumour. Hyperleukocytosis with very high white cell counts can cause leukostasis with breathlessness, visual change or altered consciousness, needing urgent cytoreduction and careful transfusion decisions with specialist guidance before definitive therapy starts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Gum hypertrophy",
+      "Monocytic infiltration"
+     ],
+     [
+      "Chloroma",
+      "Extramedullary myeloid tumour"
+     ],
+     [
+      "Leukostasis",
+      "Lung or brain sludgin"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Diagnosis rests on marrow morphology, flow cytometry, cytogenetics and molecular testing. **Auer rods** support myeloid lineage. **t(8;21)** and **inv(16)** core-binding-factor leukaemias are relatively favourable, whereas **FLT3 internal tandem duplication**, monosomy 7 and complex karyotypes are adverse. **NPM1** and **CEBPA** mutations refine risk in cytogenetically normal cases in current protocols.",
+   "say": "Diagnosis rests on marrow morphology, flow cytometry, cytogenetics and molecular testing. Auer rods support myeloid lineage. t(8;21) and inv(16) core-binding-factor leukaemias are relatively favourable, whereas FLT3 internal tandem duplication, monosomy 7 and complex karyotypes are adverse. NPM1 and CEBPA mutations refine risk in cytogenetically normal cases in current protocols.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Genetics",
+     "Risk"
+    ],
+    "rows": [
+     [
+      "t(8;21), inv(16)",
+      "Relatively favourable"
+     ],
+     [
+      "FLT3-ITD",
+      "Adverse"
+     ],
+     [
+      "Monosomy 7",
+      "Adverse"
+     ],
+     [
+      "PML-RARA",
+      "APL: separate pathwa"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Acute promyelocytic leukaemia** carries **t(15;17)** producing **PML-RARA**, with a dangerous bleeding tendency from disseminated intravascular coagulation and fibrinolysis. Suspected APL is an emergency: start **all-trans retinoic acid** immediately on clinical suspicion without waiting for genetic confirmation, support platelets and fibrinogen aggressively, and avoid invasive procedures until coagulopathy improves.",
+   "say": "Acute promyelocytic leukaemia carries t(15;17) producing PML-RARA, with a dangerous bleeding tendency from disseminated intravascular coagulation and fibrinolysis. Suspected APL is an emergency: start all-trans retinoic acid immediately on clinical suspicion without waiting for genetic confirmation, support platelets and fibrinogen aggressively, and avoid invasive procedures until coagulopathy improves.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Suspect APL"
+     },
+     {
+      "id": "b",
+      "label": "Start ATRA at once"
+     },
+     {
+      "id": "c",
+      "label": "Correct platelets and fibrinogen"
+     },
+     {
+      "id": "d",
+      "label": "Confirm PML-RARA"
+     },
+     {
+      "id": "e",
+      "label": "Add arsenic-based therapy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Modern APL therapy combines **ATRA** with **arsenic trioxide**, achieving high cure rates with little or no conventional chemotherapy in many protocols. Watch for **differentiation syndrome** with fever, breathlessness, fluid retention and hypotension, treated promptly with steroids and temporary drug interruption. Arsenic needs electrocardiogram and electrolyte monitoring because it can prolong the QT interval.",
+   "say": "Modern APL therapy combines ATRA with arsenic trioxide, achieving high cure rates with little or no conventional chemotherapy in many protocols. Watch for differentiation syndrome with fever, breathlessness, fluid retention and hypotension, treated promptly with steroids and temporary drug interruption. Arsenic needs electrocardiogram and electrolyte monitoring because it can prolong the QT interval.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Therapy",
+     "Watch for"
+    ],
+    "rows": [
+     [
+      "ATRA",
+      "Differentiation syndrome"
+     ],
+     [
+      "Arsenic trioxide",
+      "QT prolongation"
+     ],
+     [
+      "Both",
+      "Liver enzymes, electrolyte"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Non-APL AML treatment uses intensive **cytarabine and anthracycline** based induction, then consolidation guided by genetics and **minimal residual disease**. Unlike ALL there is no prolonged maintenance. **Allogeneic HSCT** in first remission is reserved for high-risk genetics or poor MRD response, because transplant mortality must be balanced against relapse risk in favourable groups.",
+   "say": "Non-APL AML treatment uses intensive cytarabine and anthracycline based induction, then consolidation guided by genetics and minimal residual disease. Unlike ALL there is no prolonged maintenance. Allogeneic HSCT in first remission is reserved for high-risk genetics or poor MRD response, because transplant mortality must be balanced against relapse risk in favourable groups.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Induction"
+     },
+     {
+      "id": "b",
+      "label": "Response and MRD"
+     },
+     {
+      "id": "c",
+      "label": "Consolidation"
+     },
+     {
+      "id": "d",
+      "label": "HSCT if high risk"
+     },
+     {
+      "id": "e",
+      "label": "Surveillance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Children with **Down syndrome** have a distinctive myeloid leukaemia linked to **GATA1** mutations, often preceded by transient abnormal myelopoiesis in newborns. Their leukaemia is highly chemotherapy sensitive, so reduced-intensity regimens are used, but they also suffer more treatment toxicity, especially infection and mucositis. Cardiac status must be assessed before anthracyclines are given.",
+   "say": "Children with Down syndrome have a distinctive myeloid leukaemia linked to GATA1 mutations, often preceded by transient abnormal myelopoiesis in newborns. Their leukaemia is highly chemotherapy sensitive, so reduced-intensity regimens are used, but they also suffer more treatment toxicity, especially infection and mucositis. Cardiac status must be assessed before anthracyclines are given.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Down syndrome AML",
+     "points": [
+      "GATA1 mutation",
+      "Often preceded by TAM",
+      "Very chemosensitive",
+      "Reduce intensity"
+     ]
+    },
+    "right": {
+     "title": "Sporadic AML",
+     "points": [
+      "Standard intensive blocks",
+      "HSCT by risk and MRD",
+      "Anthracycline backbone"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Supportive care dominates AML outcomes: prolonged neutropenia, bacterial and fungal sepsis, bleeding and mucositis are expected. **Antifungal prophylaxis**, irradiated and leucodepleted blood products, and rapid febrile neutropenia pathways are standard. **Gemtuzumab ozogamicin**, an anti-CD33 antibody conjugate, helps selected groups but raises concern for sinusoidal obstruction syndrome, especially around transplant conditioning.",
+   "say": "Supportive care dominates AML outcomes: prolonged neutropenia, bacterial and fungal sepsis, bleeding and mucositis are expected. Antifungal prophylaxis, irradiated and leucodepleted blood products, and rapid febrile neutropenia pathways are standard. Gemtuzumab ozogamicin, an anti-CD33 antibody conjugate, helps selected groups but raises concern for sinusoidal obstruction syndrome, especially around transplant conditioning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Support",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Febrile neutropenia",
+      "Immediate antibiotics"
+     ],
+     [
+      "Blood products",
+      "Irradiated, leucodepleted"
+     ],
+     [
+      "Fungal risk",
+      "Prophylaxis by protocol"
+     ],
+     [
+      "CD33 therapy",
+      "Watch liver and SO"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Examination synthesis: bleeding with blasts and Auer rods should trigger the **APL** question first, because ATRA cannot wait for genetics. Core-binding-factor AML with good MRD response avoids transplant in first remission, whereas FLT3-ITD, monosomy 7 or persistent MRD pushes toward HSCT. In Down syndrome, remember GATA1, transient abnormal myelopoiesis and reduced-intensity therapy.",
+   "say": "Examination synthesis: bleeding with blasts and Auer rods should trigger the APL question first, because ATRA cannot wait for genetics. Core-binding-factor AML with good MRD response avoids transplant in first remission, whereas FLT3-ITD, monosomy 7 or persistent MRD pushes toward HSCT. In Down syndrome, remember GATA1, transient abnormal myelopoiesis and reduced-intensity therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Scenario",
+     "Decision"
+    ],
+    "rows": [
+     [
+      "Bleeding blasts",
+      "ATRA immediately"
+     ],
+     [
+      "Favourable AML, MRD negative",
+      "Chemotherapy alone"
+     ],
+     [
+      "Adverse AML, MRD positive",
+      "HSCT evaluation"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Children's Oncology Group (COG) AML protocols",
+  "ASH (American Society of Hematology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

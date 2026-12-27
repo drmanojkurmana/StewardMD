@@ -1,0 +1,299 @@
+{
+ "v": 1,
+ "module": "pho-bleeding-clotting-disorders",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Bleeding and Clotting Disorders in Children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "A bleeding history separates **platelet-type bleeding** (mucocutaneous: epistaxis, gum bleeding, petechiae, menorrhagia) from **coagulation factor bleeding** (deep muscle haematomas, haemarthroses, delayed bleeding after surgery). Family history, drug exposure, liver disease and systemic illness complete the picture. Screening tests are platelet count, prothrombin time and activated partial thromboplastin time, interpreted with age-appropriate ranges.",
+   "say": "A bleeding history separates platelet-type bleeding (mucocutaneous: epistaxis, gum bleeding, petechiae, menorrhagia) from coagulation factor bleeding (deep muscle haematomas, haemarthroses, delayed bleeding after surgery). Family history, drug exposure, liver disease and systemic illness complete the picture. Screening tests are platelet count, prothrombin time and activated partial thromboplastin time, interpreted with age-appropriate ranges.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Platelet type",
+     "points": [
+      "Petechiae, purpura",
+      "Gum and nose bleeds",
+      "Immediate oozing"
+     ]
+    },
+    "right": {
+     "title": "Factor type",
+     "points": [
+      "Joint and muscle bleeds",
+      "Delayed bleeding",
+      "Large haematomas"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Haemophilia A** is factor VIII deficiency and **haemophilia B** factor IX deficiency, both X-linked recessive, presenting with haemarthroses, muscle bleeds and prolonged bleeding after circumcision or dental extraction. The **APTT is prolonged** with normal PT and platelet count. Severity follows factor level: severe disease bleeds spontaneously into joints, causing haemophilic arthropathy without prophylaxis.",
+   "say": "Haemophilia A is factor VIII deficiency and haemophilia B factor IX deficiency, both X-linked recessive, presenting with haemarthroses, muscle bleeds and prolonged bleeding after circumcision or dental extraction. The APTT is prolonged with normal PT and platelet count. Severity follows factor level: severe disease bleeds spontaneously into joints, causing haemophilic arthropathy without prophylaxis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Test",
+     "Haemophilia"
+    ],
+    "rows": [
+     [
+      "Platelets",
+      "Normal"
+     ],
+     [
+      "PT",
+      "Normal"
+     ],
+     [
+      "APTT",
+      "Prolonged"
+     ],
+     [
+      "Factor VIII or IX",
+      "Lo"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Modern haemophilia care is **prophylaxis** to prevent joint bleeds, using factor concentrates or, in haemophilia A, **emicizumab**, a bispecific antibody mimicking factor VIII cofactor function given subcutaneously. The major complication of factor therapy is **inhibitor** development, neutralising antibodies needing bypassing agents or immune tolerance induction. Desmopressin helps mild haemophilia A and some von Willebrand disease.",
+   "say": "Modern haemophilia care is prophylaxis to prevent joint bleeds, using factor concentrates or, in haemophilia A, emicizumab, a bispecific antibody mimicking factor VIII cofactor function given subcutaneously. The major complication of factor therapy is inhibitor development, neutralising antibodies needing bypassing agents or immune tolerance induction. Desmopressin helps mild haemophilia A and some von Willebrand disease.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Confirm factor level"
+     },
+     {
+      "id": "b",
+      "label": "Start prophylaxis"
+     },
+     {
+      "id": "c",
+      "label": "Monitor joints"
+     },
+     {
+      "id": "d",
+      "label": "Check inhibitors"
+     },
+     {
+      "id": "e",
+      "label": "Treat bleeds early"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Von Willebrand disease** is the commonest inherited bleeding disorder, usually autosomal dominant, with mucocutaneous bleeding and menorrhagia. Von Willebrand factor mediates platelet adhesion and carries factor VIII. **Type 1** is partial quantitative deficiency, **type 2** qualitative defects, **type 3** near-complete absence with severe bleeding. Desmopressin suits many type 1 patients; concentrates cover surgery and severe disease.",
+   "say": "Von Willebrand disease is the commonest inherited bleeding disorder, usually autosomal dominant, with mucocutaneous bleeding and menorrhagia. Von Willebrand factor mediates platelet adhesion and carries factor VIII. Type 1 is partial quantitative deficiency, type 2 qualitative defects, type 3 near-complete absence with severe bleeding. Desmopressin suits many type 1 patients; concentrates cover surgery and severe disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Type",
+     "Defect"
+    ],
+    "rows": [
+     [
+      "Type 1",
+      "Low amount"
+     ],
+     [
+      "Type 2",
+      "Abnormal function"
+     ],
+     [
+      "Type 3",
+      "Almost absen"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Platelet function disorders include **Bernard-Soulier syndrome** with giant platelets and defective GPIb adhesion, and **Glanzmann thrombasthenia** with defective GPIIb-IIIa aggregation and normal platelet count and size. **Immune thrombocytopenia** gives isolated thrombocytopenia with mucocutaneous bleeding in a well child; most cases remit, and treatment is reserved for significant bleeding rather than the count alone.",
+   "say": "Platelet function disorders include Bernard-Soulier syndrome with giant platelets and defective GPIb adhesion, and Glanzmann thrombasthenia with defective GPIIb-IIIa aggregation and normal platelet count and size. Immune thrombocytopenia gives isolated thrombocytopenia with mucocutaneous bleeding in a well child; most cases remit, and treatment is reserved for significant bleeding rather than the count alone.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Bernard-Soulier",
+     "points": [
+      "Giant platelets",
+      "Low platelet count",
+      "Adhesion defect"
+     ]
+    },
+    "right": {
+     "title": "Glanzmann",
+     "points": [
+      "Normal count and size",
+      "Aggregation defect",
+      "Severe mucosal bleeding"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Acquired bleeding includes **vitamin K deficiency bleeding** in newborns, prevented by vitamin K at birth, liver disease, **disseminated intravascular coagulation** in sepsis or leukaemia with consumption of platelets and factors, and drug effects. DIC shows prolonged PT and APTT, low fibrinogen, raised D-dimer and thrombocytopenia; treating the underlying cause is the cornerstone alongside component support.",
+   "say": "Acquired bleeding includes vitamin K deficiency bleeding in newborns, prevented by vitamin K at birth, liver disease, disseminated intravascular coagulation in sepsis or leukaemia with consumption of platelets and factors, and drug effects. DIC shows prolonged PT and APTT, low fibrinogen, raised D-dimer and thrombocytopenia; treating the underlying cause is the cornerstone alongside component support.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "DIC test",
+     "Direction"
+    ],
+    "rows": [
+     [
+      "Platelets",
+      "Low"
+     ],
+     [
+      "Fibrinogen",
+      "Low"
+     ],
+     [
+      "D-dimer",
+      "High"
+     ],
+     [
+      "PT and APTT",
+      "Prolonge"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Childhood thrombosis is usually provoked by **central venous catheters**, infection, dehydration or congenital heart disease. Inherited thrombophilia such as factor V Leiden rarely explains a first event alone. **Neonatal purpura fulminans** suggests homozygous protein C or S deficiency, an emergency needing replacement and anticoagulation. **Heparin-induced thrombocytopenia** is rare in children but considered with falling platelets on heparin.",
+   "say": "Childhood thrombosis is usually provoked by central venous catheters, infection, dehydration or congenital heart disease. Inherited thrombophilia such as factor V Leiden rarely explains a first event alone. Neonatal purpura fulminans suggests homozygous protein C or S deficiency, an emergency needing replacement and anticoagulation. Heparin-induced thrombocytopenia is rare in children but considered with falling platelets on heparin.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Suspect thrombosis"
+     },
+     {
+      "id": "b",
+      "label": "Image the vessel"
+     },
+     {
+      "id": "c",
+      "label": "Anticoagulate"
+     },
+     {
+      "id": "d",
+      "label": "Remove provoking line if possible"
+     },
+     {
+      "id": "e",
+      "label": "Haematology review"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Anticoagulation in children uses unfractionated or low molecular weight heparin, warfarin in selected cardiac indications, and increasingly direct oral anticoagulants in protocol settings. Perioperative planning for children with bleeding disorders needs factor cover calculations, tranexamic acid for mucosal surgery, and avoidance of intramuscular injections and non-steroidal anti-inflammatory drugs in severe disease. Medical alert information should travel with the child.",
+   "say": "Anticoagulation in children uses unfractionated or low molecular weight heparin, warfarin in selected cardiac indications, and increasingly direct oral anticoagulants in protocol settings. Perioperative planning for children with bleeding disorders needs factor cover calculations, tranexamic acid for mucosal surgery, and avoidance of intramuscular injections and non-steroidal anti-inflammatory drugs in severe disease. Medical alert information should travel with the child.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Agent",
+     "Note"
+    ],
+    "rows": [
+     [
+      "LMWH",
+      "Weight-based, anti-Xa"
+     ],
+     [
+      "Warfarin",
+      "INR monitoring"
+     ],
+     [
+      "Tranexamic acid",
+      "Mucosal bleeding"
+     ],
+     [
+      "Avoid NSAIDs",
+      "Platelet inhibitio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Examination synthesis: joint bleeds with prolonged APTT mean haemophilia, mucocutaneous bleeding with menorrhagia means von Willebrand disease, giant platelets mean Bernard-Soulier, and normal count with failed aggregation means Glanzmann. **Emicizumab** and inhibitors are modern haemophilia answers, while DIC always needs treatment of the underlying cause alongside component support and haematology guidance.",
+   "say": "Examination synthesis: joint bleeds with prolonged APTT mean haemophilia, mucocutaneous bleeding with menorrhagia means von Willebrand disease, giant platelets mean Bernard-Soulier, and normal count with failed aggregation means Glanzmann. Emicizumab and inhibitors are modern haemophilia answers, while DIC always needs treatment of the underlying cause alongside component support and haematology guidance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Diagnosis"
+    ],
+    "rows": [
+     [
+      "Haemarthrosis, long APTT",
+      "Haemophilia"
+     ],
+     [
+      "Menorrhagia, mucosal bleed",
+      "von Willebrand disease"
+     ],
+     [
+      "Giant platelets",
+      "Bernard-Soulier"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ASH (American Society of Hematology)",
+  "World Federation of Hemophilia (WFH)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

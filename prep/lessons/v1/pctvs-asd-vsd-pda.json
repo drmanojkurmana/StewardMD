@@ -1,0 +1,326 @@
+{
+ "v": 1,
+ "module": "pctvs-asd-vsd-pda",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Left-to-right shunts: ASD, VSD and PDA closure",
+ "minutes": 5,
+ "steps": [
+  {
+   "tx": "**Atrial septal defect** shunts left to right because the right ventricle is more compliant than the left, so oxygenated blood recirculates to the lungs. Children are often asymptomatic, but chronic right heart volume overload causes right atrial and ventricular dilatation, exercise intolerance, atrial arrhythmia and, late, pulmonary vascular disease if the defect is large and left unclosed for years.",
+   "say": "Atrial septal defect shunts left to right because the right ventricle is more compliant than the left, so oxygenated blood recirculates to the lungs. Children are often asymptomatic, but chronic right heart volume overload causes right atrial and ventricular dilatation, exercise intolerance, atrial arrhythmia and, late, pulmonary vascular disease if the defect is large and left unclosed for years.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Shunt direction",
+      "Left to right"
+     ],
+     [
+      "Overloaded chambers",
+      "Right atrium, right ventricle"
+     ],
+     [
+      "Classic sign",
+      "Fixed split second sound"
+     ],
+     [
+      "Late risk",
+      "Pulmonary vascular disease"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Secundum ASD** sits in the fossa ovalis and is the commonest type; **primum ASD** is part of the atrioventricular septal spectrum with a cleft mitral valve, and **sinus venosus ASD** associates with partial anomalous pulmonary venous return. Anatomy decides the route: only suitable secundum defects with adequate rims can be closed with a device, while others need surgical patch closure.",
+   "say": "Secundum ASD sits in the fossa ovalis and is the commonest type; primum ASD is part of the atrioventricular septal spectrum with a cleft mitral valve, and sinus venosus ASD associates with partial anomalous pulmonary venous return. Anatomy decides the route: only suitable secundum defects with adequate rims can be closed with a device, while others need surgical patch closure.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Device closure suits",
+     "points": [
+      "Secundum defect",
+      "Adequate rims all round",
+      "No anomalous veins"
+     ]
+    },
+    "right": {
+     "title": "Surgery needed",
+     "points": [
+      "Primum or sinus venosus type",
+      "Deficient rims",
+      "Anomalous pulmonary veins"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Ventricular septal defect** is the commonest congenital heart lesion. Large non-restrictive defects equalise ventricular pressures, flood the lungs and cause heart failure, poor growth and recurrent chest infections in infancy as pulmonary resistance falls after birth. Small restrictive defects may close spontaneously and mainly need endocarditis advice and surveillance rather than early operation in most children.",
+   "say": "Ventricular septal defect is the commonest congenital heart lesion. Large non-restrictive defects equalise ventricular pressures, flood the lungs and cause heart failure, poor growth and recurrent chest infections in infancy as pulmonary resistance falls after birth. Small restrictive defects may close spontaneously and mainly need endocarditis advice and surveillance rather than early operation in most children.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "VSD size",
+     "Course"
+    ],
+    "rows": [
+     [
+      "Small restrictive",
+      "Often closes, observe"
+     ],
+     [
+      "Large non-restrictive",
+      "Heart failure in infancy"
+     ],
+     [
+      "Pressure equalised",
+      "Pulmonary overcirculation"
+     ],
+     [
+      "Unrepaired large",
+      "Eisenmenger risk late"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Timing of **VSD closure** balances heart failure against pulmonary vascular disease. Infants with large defects, failure to thrive despite medical therapy, or rising pulmonary pressures are repaired early in infancy. **Perimembranous** defects lie near the conduction tissue and aortic valve, so the surgeon must avoid heart block and aortic cusp prolapse, which itself is an indication to close.",
+   "say": "Timing of VSD closure balances heart failure against pulmonary vascular disease. Infants with large defects, failure to thrive despite medical therapy, or rising pulmonary pressures are repaired early in infancy. Perimembranous defects lie near the conduction tissue and aortic valve, so the surgeon must avoid heart block and aortic cusp prolapse, which itself is an indication to close.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Confirm defect anatomy"
+     },
+     {
+      "id": "b",
+      "label": "Treat heart failure"
+     },
+     {
+      "id": "c",
+      "label": "Assess growth and pressures"
+     },
+     {
+      "id": "d",
+      "label": "Patch closure on bypass"
+     },
+     {
+      "id": "e",
+      "label": "Check rhythm and residual shunt"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Patent ductus arteriosus** keeps fetal flow from aorta to pulmonary artery after birth, causing a continuous murmur, bounding pulses and pulmonary overcirculation in larger ducts. In preterm infants it worsens respiratory distress and systemic steal. Closure is by transcatheter device in most children beyond early infancy, or surgical ligation or division through thoracotomy or sternotomy when anatomy or size demands.",
+   "say": "Patent ductus arteriosus keeps fetal flow from aorta to pulmonary artery after birth, causing a continuous murmur, bounding pulses and pulmonary overcirculation in larger ducts. In preterm infants it worsens respiratory distress and systemic steal. Closure is by transcatheter device in most children beyond early infancy, or surgical ligation or division through thoracotomy or sternotomy when anatomy or size demands.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Duct feature",
+     "Effect"
+    ],
+    "rows": [
+     [
+      "Continuous murmur",
+      "Aorta to pulmonary flow"
+     ],
+     [
+      "Bounding pulses",
+      "Wide pulse pressure"
+     ],
+     [
+      "Preterm infant",
+      "Respiratory worsening"
+     ],
+     [
+      "Closure routes",
+      "Device or surgical ligation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Before closing any left-to-right shunt, assess **pulmonary vascular resistance**. If resistance is fixed and suprasystemic with right-to-left shunting, that is **Eisenmenger syndrome**, and closing the defect removes the right ventricle pressure relief and can kill the patient. Catheterisation with vasoreactivity testing helps borderline cases, and such patients need pulmonary hypertension therapy and transplant referral pathways instead.",
+   "say": "Before closing any left-to-right shunt, assess pulmonary vascular resistance. If resistance is fixed and suprasystemic with right-to-left shunting, that is Eisenmenger syndrome, and closing the defect removes the right ventricle pressure relief and can kill the patient. Catheterisation with vasoreactivity testing helps borderline cases, and such patients need pulmonary hypertension therapy and transplant referral pathways instead.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Safe to close",
+     "points": [
+      "Left-to-right shunt dominant",
+      "Resistance low or reactive",
+      "Right heart volume overload"
+     ]
+    },
+    "right": {
+     "title": "Do not close",
+     "points": [
+      "Right-to-left shunt, cyanosis",
+      "Fixed high resistance",
+      "Eisenmenger physiology"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Operative closure uses cardiopulmonary bypass for ASD and VSD, usually with a patch of pericardium or synthetic material, avoiding conduction tissue at the posteroinferior rim of perimembranous VSD and the coronary sinus in ASD. Duct surgery is usually off bypass. Residual shunt, heart block, valve regurgitation and pericardial effusion are the early complications to seek on echo.",
+   "say": "Operative closure uses cardiopulmonary bypass for ASD and VSD, usually with a patch of pericardium or synthetic material, avoiding conduction tissue at the posteroinferior rim of perimembranous VSD and the coronary sinus in ASD. Duct surgery is usually off bypass. Residual shunt, heart block, valve regurgitation and pericardial effusion are the early complications to seek on echo.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Bypass and arrest"
+     },
+     {
+      "id": "b",
+      "label": "Open atrium"
+     },
+     {
+      "id": "c",
+      "label": "Patch the defect"
+     },
+     {
+      "id": "d",
+      "label": "De-air carefully"
+     },
+     {
+      "id": "e",
+      "label": "Echo: residual shunt, rhythm"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Long term, repaired simple shunts do very well, but follow-up still matters: atrial arrhythmia after ASD closure, residual VSD or aortic regurgitation, and pulmonary pressure after late repair. Exam trap: a large VSD with a quiet murmur and cyanosis in an older child is not improvement, it is rising pulmonary resistance with shunt reversal, and closure is then dangerous.",
+   "say": "Long term, repaired simple shunts do very well, but follow-up still matters: atrial arrhythmia after ASD closure, residual VSD or aortic regurgitation, and pulmonary pressure after late repair. Exam trap: a large VSD with a quiet murmur and cyanosis in an older child is not improvement, it is rising pulmonary resistance with shunt reversal, and closure is then dangerous.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late issue",
+     "Why follow up"
+    ],
+    "rows": [
+     [
+      "Atrial arrhythmia",
+      "After ASD closure"
+     ],
+     [
+      "Aortic regurgitation",
+      "Cusp prolapse in VSD"
+     ],
+     [
+      "Pulmonary hypertension",
+      "Late repair"
+     ],
+     [
+      "Quiet murmur, cyanosis",
+      "Eisenmenger, do not close"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Decision order in clinic is anatomy first, then shunt significance, then pulmonary resistance, then route and timing. A defect that is anatomically closable but physiologically dangerous because resistance is fixed must not be closed, while a large shunt with low resistance and chamber dilatation should not be watched indefinitely simply because the child feels well today.",
+   "say": "Decision order in clinic is anatomy first, then shunt significance, then pulmonary resistance, then route and timing. A defect that is anatomically closable but physiologically dangerous because resistance is fixed must not be closed, while a large shunt with low resistance and chamber dilatation should not be watched indefinitely simply because the child feels well today.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Define anatomy"
+     },
+     {
+      "id": "b",
+      "label": "Quantify shunt, chambers"
+     },
+     {
+      "id": "c",
+      "label": "Check pulmonary resistance"
+     },
+     {
+      "id": "d",
+      "label": "Choose device or surgery"
+     },
+     {
+      "id": "e",
+      "label": "Time before vascular disease"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AHA/ACC Guideline for the Management of Adults With Congenital Heart Disease (principles applied to surgical follow-up)",
+  "STS Congenital Heart Surgery Database congenital nomenclature and outcomes framework",
+  "EACTS congenital heart surgery guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

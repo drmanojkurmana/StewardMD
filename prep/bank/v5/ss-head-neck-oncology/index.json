@@ -1,0 +1,298 @@
+{
+ "id": "ss-head-neck-oncology",
+ "v": 1,
+ "source": "stewardmd",
+ "licence": "StewardMD",
+ "citation": "StewardMD PrepNucleus",
+ "modifications": "AI-generated, auto-checked (Layer B); questions in overlay set maikss450",
+ "subject": null,
+ "branch": "ss-ent",
+ "title": {
+  "en": "Head and Neck Oncology"
+ },
+ "ex": [
+  "neet-ss",
+  "ini-ss"
+ ],
+ "counts": {
+  "total": 0,
+  "all": 0,
+  "d1": 0,
+  "d2": 0,
+  "d3": 0,
+  "flagged": 0
+ },
+ "usmle": 0,
+ "flagLegend": {
+  "exp-letter": {
+   "en": "The explanation names a different option letter than the key",
+   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+  },
+  "exp-text": {
+   "en": "The explanation restates a different option than the key",
+   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+  },
+  "dup-key": {
+   "en": "The source holds this question twice with different keys",
+   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+  },
+  "dup-stem": {
+   "en": "The same question stem appears elsewhere with a different key",
+   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+  },
+  "disputed": {
+   "en": "An independent blind solve chose a different answer than the key",
+   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+  }
+ },
+ "groups": [
+  {
+   "id": "ss-head-neck-oncology-g",
+   "title": {
+    "en": "Head and Neck Oncology"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "hnonc-oral-cavity",
+   "title": {
+    "en": "Oral Cavity Cancer"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-oral-cavity.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-oropharynx-hpv",
+   "title": {
+    "en": "HPV-Positive Oropharynx Cancer"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-oropharynx-hpv.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-nasopharynx",
+   "title": {
+    "en": "Nasopharyngeal Carcinoma"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-nasopharynx.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-larynx",
+   "title": {
+    "en": "Larynx Cancer"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-larynx.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-hypopharynx",
+   "title": {
+    "en": "Hypopharynx Cancer"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-hypopharynx.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-sinonasal-skullbase",
+   "title": {
+    "en": "Sinonasal and Skull Base Tumours"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-sinonasal-skullbase.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-salivary-glands",
+   "title": {
+    "en": "Salivary Gland Cancer"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-salivary-glands.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-thyroid-cancer",
+   "title": {
+    "en": "Thyroid Cancer"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-thyroid-cancer.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-neck-nodes-unknown-primary",
+   "title": {
+    "en": "Neck Nodes and Unknown Primary"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-neck-nodes-unknown-primary.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-skin-melanoma",
+   "title": {
+    "en": "Cutaneous Cancer and Melanoma of Head and Neck"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-skin-melanoma.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-reconstruction-flaps",
+   "title": {
+    "en": "Reconstruction and Flaps After Head and Neck Ablation"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-reconstruction-flaps.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-radiotherapy-chemoradiation",
+   "title": {
+    "en": "Radiotherapy and Chemoradiation"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-radiotherapy-chemoradiation.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-systemic-immunotherapy",
+   "title": {
+    "en": "Systemic Therapy and Immunotherapy in Head and Neck Cancer"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-systemic-immunotherapy.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-staging-imaging-biomarkers",
+   "title": {
+    "en": "Staging, Imaging and Biomarkers"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-staging-imaging-biomarkers.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-margins-pathology",
+   "title": {
+    "en": "Margins and Pathology"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-margins-pathology.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "hnonc-salvage-survivorship",
+   "title": {
+    "en": "Salvage, Survivorship and Palliative Care"
+   },
+   "group": "ss-head-neck-oncology-g",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/hnonc-salvage-survivorship.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  }
+ ]
+}

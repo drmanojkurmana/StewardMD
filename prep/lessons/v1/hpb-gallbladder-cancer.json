@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "hpb-gallbladder-cancer",
+ "subject": "ss-hpb-surgery",
+ "title": "Gallbladder Cancer",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "Gallbladder cancer is an aggressive adenocarcinoma strongly linked to **gallstones** and chronic inflammation, and it is notably common in northern India and in women. It spreads early by direct invasion into the liver bed, along lymphatics to porta nodes, and by peritoneal seeding, so many patients present beyond cure.",
+   "say": "Gallbladder cancer is an aggressive adenocarcinoma strongly linked to gallstones and chronic inflammation, and it is notably common in northern India and in women. It spreads early by direct invasion into the liver bed, along lymphatics to porta nodes, and by peritoneal seeding, so many patients present beyond cure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Point"
+    ],
+    "rows": [
+     [
+      "Gallstones",
+      "Main risk factor"
+     ],
+     [
+      "Women, north India",
+      "Higher incidence"
+     ],
+     [
+      "Liver bed invasion",
+      "Direct spread"
+     ],
+     [
+      "Porta nodes",
+      "Lymphatic sprea"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Early cancer confined to the mucosa or muscle layer may be found by chance after cholecystectomy for stones. **Incidental gallbladder cancer** in a specimen demands expert pathology review of depth of invasion and cystic duct margin, because depth decides whether simple cholecystectomy was enough or radical re-resection is needed.",
+   "say": "Early cancer confined to the mucosa or muscle layer may be found by chance after cholecystectomy for stones. Incidental gallbladder cancer in a specimen demands expert pathology review of depth of invasion and cystic duct margin, because depth decides whether simple cholecystectomy was enough or radical re-resection is needed.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cancer in specimen"
+     },
+     {
+      "id": "b",
+      "label": "Review depth and margin"
+     },
+     {
+      "id": "c",
+      "label": "Stage with imaging"
+     },
+     {
+      "id": "d",
+      "label": "Decide re-resection"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Tumours limited to the lamina propria, called T1a, are cured by cholecystectomy alone if margins are clear. **T1b and deeper** tumours need radical surgery: en-bloc resection of the gallbladder bed in segments 4b and 5 with regional lymphadenectomy, because residual disease in liver bed and nodes is common. A positive cystic duct margin needs bile duct excision.",
+   "say": "Tumours limited to the lamina propria, called T1a, are cured by cholecystectomy alone if margins are clear. T1b and deeper tumours need radical surgery: en-bloc resection of the gallbladder bed in segments 4b and 5 with regional lymphadenectomy, because residual disease in liver bed and nodes is common. A positive cystic duct margin needs bile duct excision.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Depth",
+     "Operation"
+    ],
+    "rows": [
+     [
+      "T1a, lamina propria",
+      "Cholecystectomy enough"
+     ],
+     [
+      "T1b or deeper",
+      "Radical re-resection"
+     ],
+     [
+      "Liver bed",
+      "Segments 4b and 5"
+     ],
+     [
+      "Positive duct margin",
+      "Excise bile duc"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Before radical surgery, staging must exclude distant spread. Contrast CT of chest and abdomen, MRI liver where needed, and **staging laparoscopy** in locally advanced disease detect peritoneal and liver deposits that imaging misses, sparing futile laparotomy. Jaundice in gallbladder cancer usually means advanced disease with duct involvement and a poor prognosis.",
+   "say": "Before radical surgery, staging must exclude distant spread. Contrast CT of chest and abdomen, MRI liver where needed, and staging laparoscopy in locally advanced disease detect peritoneal and liver deposits that imaging misses, sparing futile laparotomy. Jaundice in gallbladder cancer usually means advanced disease with duct involvement and a poor prognosis.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stage with CT"
+     },
+     {
+      "id": "b",
+      "label": "MRI for liver detail"
+     },
+     {
+      "id": "c",
+      "label": "Laparoscopy if advanced"
+     },
+     {
+      "id": "d",
+      "label": "Proceed only if curable"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Extended cholecystectomy** removes the gallbladder with a wedge or anatomical segments 4b and 5 and clears nodes along the hepatoduodenal ligament, hepatic artery and behind the pancreatic head. Bile duct excision is added only for a positive cystic duct margin or direct involvement, not routinely, because it adds morbidity without proven benefit otherwise.",
+   "say": "Extended cholecystectomy removes the gallbladder with a wedge or anatomical segments 4b and 5 and clears nodes along the hepatoduodenal ligament, hepatic artery and behind the pancreatic head. Bile duct excision is added only for a positive cystic duct margin or direct involvement, not routinely, because it adds morbidity without proven benefit otherwise.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Always included",
+     "points": [
+      "Gallbladder en bloc",
+      "Segments 4b and 5",
+      "Regional nodes"
+     ]
+    },
+    "right": {
+     "title": "Only if indicated",
+     "points": [
+      "Bile duct excision",
+      "Major hepatectomy",
+      "Pancreaticoduodenectomy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Prevention matters where surgery cannot cure. A **porcelain gallbladder**, gallbladder polyp over 1 cm, polyp with stones or symptoms, and anomalous pancreaticobiliary junction all raise cancer risk and favour prophylactic cholecystectomy. Polyps under 1 cm without risk features are usually followed by ultrasound.",
+   "say": "Prevention matters where surgery cannot cure. A porcelain gallbladder, gallbladder polyp over 1 cm, polyp with stones or symptoms, and anomalous pancreaticobiliary junction all raise cancer risk and favour prophylactic cholecystectomy. Polyps under 1 cm without risk features are usually followed by ultrasound.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Risk feature",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Polyp over 1 cm",
+      "Cholecystectomy"
+     ],
+     [
+      "Polyp with stones",
+      "Cholecystectomy"
+     ],
+     [
+      "Porcelain gallbladder",
+      "Cholecystectomy"
+     ],
+     [
+      "Small polyp, no risk",
+      "Ultrasound follow-u"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Unresectable disease is treated with **gemcitabine-based chemotherapy**, with immunotherapy combinations now entering practice for biliary tract cancers. Biliary obstruction is palliated by endoscopic or percutaneous stenting, and duodenal obstruction by stent or bypass. Adjuvant capecitabine after resection improves survival and is offered to fit patients with resected biliary cancer.",
+   "say": "Unresectable disease is treated with gemcitabine-based chemotherapy, with immunotherapy combinations now entering practice for biliary tract cancers. Biliary obstruction is palliated by endoscopic or percutaneous stenting, and duodenal obstruction by stent or bypass. Adjuvant capecitabine after resection improves survival and is offered to fit patients with resected biliary cancer.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Setting",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Resected, fit",
+      "Adjuvant capecitabine"
+     ],
+     [
+      "Unresectable",
+      "Gemcitabine-based therapy"
+     ],
+     [
+      "Jaundice",
+      "Stent the bile duct"
+     ],
+     [
+      "Duodenal block",
+      "Stent or bypas"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surgical technique at the first cholecystectomy affects later options. **Bile spillage** and gallbladder perforation during removal of an unsuspected cancer worsen prognosis by seeding tumour, so a suspicious gallbladder with a mass or thickened wall should prompt frozen section and referral rather than piecemeal removal. Port sites are not routinely excised in modern practice.",
+   "say": "Surgical technique at the first cholecystectomy affects later options. Bile spillage and gallbladder perforation during removal of an unsuspected cancer worsen prognosis by seeding tumour, so a suspicious gallbladder with a mass or thickened wall should prompt frozen section and referral rather than piecemeal removal. Port sites are not routinely excised in modern practice.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Suspicious gallbladder"
+     },
+     {
+      "id": "b",
+      "label": "Avoid spillage"
+     },
+     {
+      "id": "c",
+      "label": "Frozen section"
+     },
+     {
+      "id": "d",
+      "label": "Refer for radical surgery"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Gallstones are the main risk factor and northern Indian women are a classic group. T1a incidental cancer needs no more surgery; T1b and deeper need segments 4b and 5 resection with nodes. Positive cystic duct margin means bile duct excision. Polyps over 1 cm warrant cholecystectomy. Adjuvant capecitabine follows resection in fit patients.",
+   "say": "High-yield for the exam: Gallstones are the main risk factor and northern Indian women are a classic group. T1a incidental cancer needs no more surgery; T1b and deeper need segments 4b and 5 resection with nodes. Positive cystic duct margin means bile duct excision. Polyps over 1 cm warrant cholecystectomy. Adjuvant capecitabine follows resection in fit patients.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Risk factor",
+      "Gallstones"
+     ],
+     [
+      "T1a",
+      "Cholecystectomy enough"
+     ],
+     [
+      "T1b plus",
+      "Radical re-resection"
+     ],
+     [
+      "Segments taken",
+      "4b and 5"
+     ],
+     [
+      "Adjuvant drug",
+      "Capecitabine"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Hepatobiliary Cancers",
+  "ESMO biliary tract cancer guidelines",
+  "IHPBA consensus on gallbladder cancer"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

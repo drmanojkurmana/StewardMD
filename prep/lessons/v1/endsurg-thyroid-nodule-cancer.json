@@ -1,0 +1,247 @@
+{
+ "v": 1,
+ "module": "endsurg-thyroid-nodule-cancer",
+ "subject": "ss-endocrine-surgery",
+ "title": "Thyroid Nodule and Thyroid Cancer",
+ "minutes": 6,
+ "steps": [
+  {
+   "tx": "Start with **history, examination and TSH**. Ask about growth, voice change, dysphagia, childhood neck irradiation and family history of medullary cancer or MEN. A suppressed TSH suggests a hyperfunctioning nodule, which is rarely malignant and is assessed with a radionuclide scan rather than routine aspiration. A normal or raised TSH proceeds to ultrasound risk stratification.",
+   "say": "Start with history, examination and TSH. Ask about growth, voice change, dysphagia, childhood neck irradiation and family history of medullary cancer or MEN. A suppressed TSH suggests a hyperfunctioning nodule, which is rarely malignant and is assessed with a radionuclide scan rather than routine aspiration. A normal or raised TSH proceeds to ultrasound risk stratification.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Suppressed TSH",
+      "Scan for hot nodule"
+     ],
+     [
+      "Normal TSH",
+      "Ultrasound stratification"
+     ],
+     [
+      "Red flags",
+      "Voice, growth, nodes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ultrasound pattern, not size alone, drives aspiration.** Suspicious features include marked hypoechogenicity, irregular margins, microcalcifications, taller-than-wide shape and extrathyroidal extension. ATA high-suspicion nodules are aspirated at 1 cm or more, intermediate at 1 cm, low suspicion at 1.5 cm and very low suspicion at 2 cm, with surveillance an option for smaller lesions.",
+   "say": "Ultrasound pattern, not size alone, drives aspiration. Suspicious features include marked hypoechogenicity, irregular margins, microcalcifications, taller-than-wide shape and extrathyroidal extension. ATA high-suspicion nodules are aspirated at 1 cm or more, intermediate at 1 cm, low suspicion at 1.5 cm and very low suspicion at 2 cm, with surveillance an option for smaller lesions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "High suspicion",
+      "FNA at 1 cm"
+     ],
+     [
+      "Low suspicion",
+      "FNA at 1.5 cm"
+     ],
+     [
+      "Very low",
+      "FNA at 2 cm"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bethesda cytology** converts aspiration into a management category. Benign nodules are followed, nondiagnostic samples are repeated with ultrasound guidance, and atypia of undetermined significance may need repeat aspiration or molecular testing. Follicular neoplasm cannot exclude follicular carcinoma because capsular or vascular invasion is a histological diagnosis, so diagnostic lobectomy is commonly advised.",
+   "say": "Bethesda cytology converts aspiration into a management category. Benign nodules are followed, nondiagnostic samples are repeated with ultrasound guidance, and atypia of undetermined significance may need repeat aspiration or molecular testing. Follicular neoplasm cannot exclude follicular carcinoma because capsular or vascular invasion is a histological diagnosis, so diagnostic lobectomy is commonly advised.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Bethesda II",
+      "Benign, follow"
+     ],
+     [
+      "Bethesda III",
+      "Repeat or molecular"
+     ],
+     [
+      "Bethesda IV",
+      "Diagnostic lobectomy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Papillary carcinoma** spreads mainly to cervical lymph nodes and usually has an excellent prognosis. Lobectomy suits many low-risk intrathyroidal tumours between 1 and 4 cm without extrathyroidal extension or nodal disease. Total thyroidectomy is favoured for larger tumours, gross extension, nodal or distant metastases, bilateral disease, or when radioactive iodine and thyroglobulin surveillance are planned.",
+   "say": "Papillary carcinoma spreads mainly to cervical lymph nodes and usually has an excellent prognosis. Lobectomy suits many low-risk intrathyroidal tumours between 1 and 4 cm without extrathyroidal extension or nodal disease. Total thyroidectomy is favoured for larger tumours, gross extension, nodal or distant metastases, bilateral disease, or when radioactive iodine and thyroglobulin surveillance are planned.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Low risk 1-4 cm",
+      "Lobectomy option"
+     ],
+     [
+      "Nodes or extension",
+      "Total thyroidectomy"
+     ],
+     [
+      "Distant spread",
+      "Total plus RAI plan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Central neck dissection** is therapeutic when nodes are clinically involved, but prophylactic dissection in a clinically node-negative neck remains selective. It may be considered for advanced primary tumours or bulky lateral disease, balanced against hypoparathyroidism and nerve injury. Lateral neck dissection is compartment-oriented for proven lateral nodal metastases, not berry-picking of individual nodes.",
+   "say": "Central neck dissection is therapeutic when nodes are clinically involved, but prophylactic dissection in a clinically node-negative neck remains selective. It may be considered for advanced primary tumours or bulky lateral disease, balanced against hypoparathyroidism and nerve injury. Lateral neck dissection is compartment-oriented for proven lateral nodal metastases, not berry-picking of individual nodes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Proven central nodes",
+      "Therapeutic dissection"
+     ],
+     [
+      "cN0 neck",
+      "Selective prophylaxis"
+     ],
+     [
+      "Lateral disease",
+      "Compartment dissection"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Follicular carcinoma** spreads haematogenously to lung and bone more than to nodes, and minimally invasive tumours behave far better than widely invasive ones. **Hurthle cell carcinoma** is often less iodine-avid. **Medullary carcinoma** arises from C cells, secretes calcitonin and CEA, needs RET testing, and is treated by total thyroidectomy with central dissection because it does not take up iodine.",
+   "say": "Follicular carcinoma spreads haematogenously to lung and bone more than to nodes, and minimally invasive tumours behave far better than widely invasive ones. Hurthle cell carcinoma is often less iodine-avid. Medullary carcinoma arises from C cells, secretes calcitonin and CEA, needs RET testing, and is treated by total thyroidectomy with central dissection because it does not take up iodine.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Follicular",
+      "Blood-borne spread"
+     ],
+     [
+      "Medullary",
+      "Calcitonin, RET test"
+     ],
+     [
+      "Medullary surgery",
+      "Total plus central"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anaplastic carcinoma** presents as a rapidly enlarging, hard, often fixed neck mass in an older patient, with airway or swallowing compromise. Secure the airway assessment first, obtain tissue, and stage urgently. Complete resection is possible only in selected localised disease; otherwise multimodality therapy and molecular testing, including BRAF, guide systemic options and palliation.",
+   "say": "Anaplastic carcinoma presents as a rapidly enlarging, hard, often fixed neck mass in an older patient, with airway or swallowing compromise. Secure the airway assessment first, obtain tissue, and stage urgently. Complete resection is possible only in selected localised disease; otherwise multimodality therapy and molecular testing, including BRAF, guide systemic options and palliation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Rapid fixed mass",
+      "Suspect anaplastic"
+     ],
+     [
+      "First priority",
+      "Airway assessment"
+     ],
+     [
+      "Testing",
+      "Tissue plus BRAF"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "After surgery, **risk stratification** decides radioactive iodine, TSH suppression and surveillance intensity. Thyroglobulin is a tumour marker only after total thyroidectomy, and rising values prompt neck ultrasound and cross-sectional imaging. Levothyroxine suppression is strongest for high-risk disease and relaxed over time in excellent responders to limit atrial fibrillation and bone loss.",
+   "say": "After surgery, risk stratification decides radioactive iodine, TSH suppression and surveillance intensity. Thyroglobulin is a tumour marker only after total thyroidectomy, and rising values prompt neck ultrasound and cross-sectional imaging. Levothyroxine suppression is strongest for high-risk disease and relaxed over time in excellent responders to limit atrial fibrillation and bone loss.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Thyroglobulin",
+      "Marker after total"
+     ],
+     [
+      "High risk",
+      "RAI, suppression"
+     ],
+     [
+      "Excellent response",
+      "Relax suppression"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In summary, manage the thyroid nodule by **TSH, ultrasound pattern and Bethesda cytology**, then match the operation to tumour risk: lobectomy for selected low-risk papillary cancer, total thyroidectomy with compartment neck dissection for advanced or nodal disease. Remember medullary cancer needs RET testing and phaeochromocytoma exclusion, anaplastic cancer needs urgent airway assessment, and thyroglobulin surveillance only works after total thyroidectomy.",
+   "say": "In summary, manage the thyroid nodule by TSH, ultrasound pattern and Bethesda cytology, then match the operation to tumour risk: lobectomy for selected low-risk papillary cancer, total thyroidectomy with compartment neck dissection for advanced or nodal disease. Remember medullary cancer needs RET testing and phaeochromocytoma exclusion, anaplastic cancer needs urgent airway assessment, and thyroglobulin surveillance only works after total thyroidectomy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Nodule triage",
+      "TSH, ultrasound, Bethesda"
+     ],
+     [
+      "Operation",
+      "Matched to risk"
+     ],
+     [
+      "Special types",
+      "Medullary, anaplastic pathways"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ATA 2015 Adult Thyroid Nodules and Differentiated Thyroid Cancer Guideline",
+  "AAES 2020 Surgical Management of Thyroid Disease Guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

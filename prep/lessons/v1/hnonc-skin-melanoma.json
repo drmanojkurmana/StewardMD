@@ -1,0 +1,290 @@
+{
+ "v": 1,
+ "module": "hnonc-skin-melanoma",
+ "subject": "ss-head-neck-oncology",
+ "title": "Cutaneous Cancer and Melanoma of Head and Neck",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "Head and neck skin cancers include basal cell carcinoma, cutaneous squamous carcinoma, melanoma and Merkel cell carcinoma, all driven largely by ultraviolet exposure. The face and scalp are high-risk sites because of rich lymphatics, proximity to eye and ear, and cosmetic stakes. Immunosuppression, especially organ transplantation, multiplies squamous cancer risk and aggressiveness.",
+   "say": "Head and neck skin cancers include basal cell carcinoma, cutaneous squamous carcinoma, melanoma and Merkel cell carcinoma, all driven largely by ultraviolet exposure. The face and scalp are high-risk sites because of rich lymphatics, proximity to eye and ear, and cosmetic stakes. Immunosuppression, especially organ transplantation, multiplies squamous cancer risk and aggressiveness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Ultraviolet exposure",
+      "Main driver"
+     ],
+     [
+      "Face and scalp",
+      "High-risk sites"
+     ],
+     [
+      "Transplant patients",
+      "Aggressive SCC"
+     ],
+     [
+      "Merkel cell",
+      "Neuroendocrine, aggressive"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Basal cell carcinoma rarely metastasises but destroys locally, so complete excision with margin control, often **Mohs surgery** near eye, nose and ear, is the goal. High-risk features include infiltrative subtype, perineural invasion and recurrence. Radiotherapy serves patients unfit for surgery, and hedgehog inhibitors such as vismodegib treat locally advanced unresectable disease.",
+   "say": "Basal cell carcinoma rarely metastasises but destroys locally, so complete excision with margin control, often Mohs surgery near eye, nose and ear, is the goal. High-risk features include infiltrative subtype, perineural invasion and recurrence. Radiotherapy serves patients unfit for surgery, and hedgehog inhibitors such as vismodegib treat locally advanced unresectable disease.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Basal cell",
+     "points": [
+      "Locally destructive",
+      "Mohs surgery: Margin control, tissue spare"
+     ]
+    },
+    "right": {
+     "title": "Radiotherapy",
+     "points": [
+      "Unfit for surgery",
+      "Vismodegib: Advanced unresectable"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Cutaneous squamous carcinoma metastasises to parotid and neck nodes, so parotidectomy with neck dissection treats nodal spread from scalp, temple and ear primaries. High-risk primaries show deep invasion, perineural spread, poor differentiation or immunosuppression. Adjuvant radiotherapy follows nodal disease with extranodal extension or positive margins, and **cemiplimab** treats advanced disease.",
+   "say": "Cutaneous squamous carcinoma metastasises to parotid and neck nodes, so parotidectomy with neck dissection treats nodal spread from scalp, temple and ear primaries. High-risk primaries show deep invasion, perineural spread, poor differentiation or immunosuppression. Adjuvant radiotherapy follows nodal disease with extranodal extension or positive margins, and cemiplimab treats advanced disease.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Parotid nodes"
+     },
+     {
+      "id": "b",
+      "label": "Perineural spread"
+     },
+     {
+      "id": "c",
+      "label": "Adjuvant RT"
+     },
+     {
+      "id": "d",
+      "label": "Cemiplimab"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Melanoma prognosis is set by **Breslow thickness**, ulceration and sentinel node status. Wide local excision margins scale with thickness, and sentinel lymph node biopsy stages clinically node-negative patients whose thickness justifies it. Head and neck drainage is unpredictable, so lymphoscintigraphy mapping is essential before sentinel biopsy here.",
+   "say": "Melanoma prognosis is set by Breslow thickness, ulceration and sentinel node status. Wide local excision margins scale with thickness, and sentinel lymph node biopsy stages clinically node-negative patients whose thickness justifies it. Head and neck drainage is unpredictable, so lymphoscintigraphy mapping is essential before sentinel biopsy here.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Breslow thickness",
+      "Main prognostic factor"
+     ],
+     [
+      "Ulceration",
+      "Upstages prognosis"
+     ],
+     [
+      "Sentinel node",
+      "Staging biopsy"
+     ],
+     [
+      "Lymphoscintigraphy",
+      "Maps drainage"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Completion neck dissection after a positive sentinel node is no longer automatic; observation with ultrasound surveillance is acceptable for many, because trials showed no survival gain from immediate completion. Adjuvant **anti-PD-1 therapy** or BRAF-MEK targeted therapy for BRAF-mutated disease reduces recurrence in resected stage III melanoma. Choice balances toxicity profiles and mutation status.",
+   "say": "Completion neck dissection after a positive sentinel node is no longer automatic; observation with ultrasound surveillance is acceptable for many, because trials showed no survival gain from immediate completion. Adjuvant anti-PD-1 therapy or BRAF-MEK targeted therapy for BRAF-mutated disease reduces recurrence in resected stage III melanoma. Choice balances toxicity profiles and mutation status.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Positive sentinel",
+     "points": [
+      "Observe often acceptable",
+      "Completion dissection: No survival gain"
+     ]
+    },
+    "right": {
+     "title": "Adjuvant anti-PD-1",
+     "points": [
+      "Stage III option",
+      "BRAF-MEK: Mutated disease option"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Metastatic melanoma is treated with immunotherapy combinations such as nivolumab with ipilimumab or relatlimab, and BRAF-MEK inhibitors where BRAF V600 mutation exists and rapid response is needed. Brain metastases are common and screened by MRI. Merkel cell carcinoma, linked to a polyomavirus, responds to PD-1 or PD-L1 blockade in advanced disease.",
+   "say": "Metastatic melanoma is treated with immunotherapy combinations such as nivolumab with ipilimumab or relatlimab, and BRAF-MEK inhibitors where BRAF V600 mutation exists and rapid response is needed. Brain metastases are common and screened by MRI. Merkel cell carcinoma, linked to a polyomavirus, responds to PD-1 or PD-L1 blockade in advanced disease.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Nivolumab ipilimumab"
+     },
+     {
+      "id": "b",
+      "label": "BRAF-MEK"
+     },
+     {
+      "id": "c",
+      "label": "Brain MRI"
+     },
+     {
+      "id": "d",
+      "label": "Merkel cell"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Desmoplastic melanoma and lentigo maligna on sun-damaged face have ill-defined margins and high local recurrence, needing wide or staged margin-controlled excision and sometimes adjuvant radiotherapy. Follow-up includes full skin examination because second primaries are common, plus node basin ultrasound where sentinel biopsy was positive or omitted.",
+   "say": "Desmoplastic melanoma and lentigo maligna on sun-damaged face have ill-defined margins and high local recurrence, needing wide or staged margin-controlled excision and sometimes adjuvant radiotherapy. Follow-up includes full skin examination because second primaries are common, plus node basin ultrasound where sentinel biopsy was positive or omitted.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Desmoplastic type",
+      "Ill-defined margins"
+     ],
+     [
+      "Lentigo maligna",
+      "Staged excision"
+     ],
+     [
+      "Second primaries",
+      "Examine whole skin"
+     ],
+     [
+      "Node ultrasound",
+      "Surveillance tool"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Head and neck skin cancer planning weighs margin against eye, ear, nose and facial nerve function, which is why Mohs surgery, staged excision and adjuvant radiotherapy have larger roles here than on trunk or limbs. Immunosuppressed patients need field treatment and closer surveillance because new primaries arrive quickly. Sun protection and full skin examination are prescribed with the same seriousness as adjuvant therapy.",
+   "say": "Head and neck skin cancer planning weighs margin against eye, ear, nose and facial nerve function, which is why Mohs surgery, staged excision and adjuvant radiotherapy have larger roles here than on trunk or limbs. Immunosuppressed patients need field treatment and closer surveillance because new primaries arrive quickly. Sun protection and full skin examination are prescribed with the same seriousness as adjuvant therapy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Margin versus function",
+     "points": [
+      "Face stakes",
+      "Mohs and staged: Tissue sparing"
+     ]
+    },
+    "right": {
+     "title": "Immunosuppressed",
+     "points": [
+      "Closer surveillance",
+      "Sun protection: Prescribed"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: basal cell destroys locally and needs Mohs margin control near the eye, cutaneous squamous spreads to parotid and neck and responds to cemiplimab when advanced, melanoma staging rests on Breslow thickness, ulceration and sentinel node, and adjuvant anti-PD-1 or BRAF-MEK therapy follows resected stage III disease.",
+   "say": "High-yield for the exam: basal cell destroys locally and needs Mohs margin control near the eye, cutaneous squamous spreads to parotid and neck and responds to cemiplimab when advanced, melanoma staging rests on Breslow thickness, ulceration and sentinel node, and adjuvant anti-PD-1 or BRAF-MEK therapy follows resected stage III disease.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Basal cell"
+     },
+     {
+      "id": "b",
+      "label": "Squamous skin"
+     },
+     {
+      "id": "c",
+      "label": "Melanoma"
+     },
+     {
+      "id": "d",
+      "label": "Stage III adjuvant"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NCCN Clinical Practice Guidelines: Melanoma, Cutaneous",
+  "NCCN Clinical Practice Guidelines: Squamous Cell Skin Cancer",
+  "AJCC Cancer Staging Manual, 8th edition (melanoma and cutaneous squamous carcinoma)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

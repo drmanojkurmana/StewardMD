@@ -1,0 +1,301 @@
+{
+ "v": 1,
+ "module": "hpb-benign-liver-lesions",
+ "subject": "ss-hpb-surgery",
+ "title": "Benign Liver Lesions",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "Most benign liver lesions are found by chance on imaging done for another reason. The common ones are **haemangioma**, focal nodular hyperplasia, hepatocellular adenoma and simple cysts. The task is to identify the lesion confidently, because most need no treatment, while a few, especially adenoma, carry risks that change management.",
+   "say": "Most benign liver lesions are found by chance on imaging done for another reason. The common ones are haemangioma, focal nodular hyperplasia, hepatocellular adenoma and simple cysts. The task is to identify the lesion confidently, because most need no treatment, while a few, especially adenoma, carry risks that change management.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Typical clue"
+    ],
+    "rows": [
+     [
+      "Haemangioma",
+      "Peripheral nodular enhancement"
+     ],
+     [
+      "Focal nodular hyperplasia",
+      "Central scar, spoke-wheel"
+     ],
+     [
+      "Adenoma",
+      "Oral contraceptive link"
+     ],
+     [
+      "Simple cyst",
+      "Water density, no enhancemen"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Haemangioma** is the commonest benign liver tumour. On contrast imaging it shows peripheral nodular enhancement that fills in towards the centre over time. It almost never ruptures or turns malignant, biopsy is avoided, and surgery is reserved for rare giant symptomatic lesions or genuine diagnostic doubt after expert imaging review.",
+   "say": "Haemangioma is the commonest benign liver tumour. On contrast imaging it shows peripheral nodular enhancement that fills in towards the centre over time. It almost never ruptures or turns malignant, biopsy is avoided, and surgery is reserved for rare giant symptomatic lesions or genuine diagnostic doubt after expert imaging review.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Incidental lesion"
+     },
+     {
+      "id": "b",
+      "label": "Peripheral nodular blush"
+     },
+     {
+      "id": "c",
+      "label": "Fills in centrally"
+     },
+     {
+      "id": "d",
+      "label": "Haemangioma, reassure"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Focal nodular hyperplasia** is a hyperplastic response to a vascular malformation, not a true neoplasm. It has a central scar with radiating septa and enhances brightly in the arterial phase. It has no malignant potential, does not bleed meaningfully, and needs neither resection nor follow-up once the diagnosis is secure on MRI.",
+   "say": "Focal nodular hyperplasia is a hyperplastic response to a vascular malformation, not a true neoplasm. It has a central scar with radiating septa and enhances brightly in the arterial phase. It has no malignant potential, does not bleed meaningfully, and needs neither resection nor follow-up once the diagnosis is secure on MRI.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Focal nodular hyperplasia",
+     "points": [
+      "Central scar",
+      "No malignant risk",
+      "Observe only"
+     ]
+    },
+    "right": {
+     "title": "Hepatocellular adenoma",
+     "points": [
+      "Bleed and cancer risk",
+      "Stop oestrogens",
+      "Often resect"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Hepatocellular adenoma** is linked to oestrogen-containing contraceptives and anabolic steroids. It can bleed, rupture and, in a minority, transform to carcinoma, with risk higher in men, in large lesions and in certain subtypes. Stopping oestrogens may shrink it; resection is advised for large, growing, symptomatic lesions and generally in men.",
+   "say": "Hepatocellular adenoma is linked to oestrogen-containing contraceptives and anabolic steroids. It can bleed, rupture and, in a minority, transform to carcinoma, with risk higher in men, in large lesions and in certain subtypes. Stopping oestrogens may shrink it; resection is advised for large, growing, symptomatic lesions and generally in men.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Adenoma feature",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Oestrogen link",
+      "Stop contraceptive"
+     ],
+     [
+      "Large or growing",
+      "Resect"
+     ],
+     [
+      "In a man",
+      "Resect, higher risk"
+     ],
+     [
+      "Bleed or rupture",
+      "Embolise, then pla"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Simple cysts** are thin-walled, water-filled and do not enhance. They need treatment only when huge and symptomatic, by laparoscopic deroofing rather than aspiration, which recurs. Multiple cysts raise polycystic liver disease. Cysts with septa, mural nodules or thick walls are not simple and raise biliary cystadenoma, which needs complete excision because of malignant potential.",
+   "say": "Simple cysts are thin-walled, water-filled and do not enhance. They need treatment only when huge and symptomatic, by laparoscopic deroofing rather than aspiration, which recurs. Multiple cysts raise polycystic liver disease. Cysts with septa, mural nodules or thick walls are not simple and raise biliary cystadenoma, which needs complete excision because of malignant potential.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Cyst type",
+     "Plan"
+    ],
+    "rows": [
+     [
+      "Simple, asymptomatic",
+      "No treatment"
+     ],
+     [
+      "Giant symptomatic",
+      "Laparoscopic deroofing"
+     ],
+     [
+      "Aspiration alone",
+      "Recurs, avoid"
+     ],
+     [
+      "Septated with nodules",
+      "Excise completel"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Infection and parasites mimic tumours. **Pyogenic abscess** shows rim enhancement with a fluid centre and needs antibiotics plus drainage. Amoebic abscess usually sits in the right lobe after dysentery and responds to metronidazole, with aspiration only for large or left-lobe lesions threatening rupture. Hydatid cysts show daughter vesicles and need careful surgery without spillage.",
+   "say": "Infection and parasites mimic tumours. Pyogenic abscess shows rim enhancement with a fluid centre and needs antibiotics plus drainage. Amoebic abscess usually sits in the right lobe after dysentery and responds to metronidazole, with aspiration only for large or left-lobe lesions threatening rupture. Hydatid cysts show daughter vesicles and need careful surgery without spillage.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Pyogenic abscess",
+      "Antibiotics plus drainage"
+     ],
+     [
+      "Amoebic abscess",
+      "Metronidazole first"
+     ],
+     [
+      "Hydatid cyst",
+      "No-spillage surgery"
+     ],
+     [
+      "Cystadenoma",
+      "Complete excisio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "When imaging is classic, **biopsy is unnecessary** and can mislead or bleed, especially in haemangioma and adenoma. MRI with hepatobiliary contrast separates focal nodular hyperplasia from adenoma in most cases. Surgery for benign disease is for symptoms, complications, malignant risk or unresolved diagnostic doubt, not for the mere presence of a lesion.",
+   "say": "When imaging is classic, biopsy is unnecessary and can mislead or bleed, especially in haemangioma and adenoma. MRI with hepatobiliary contrast separates focal nodular hyperplasia from adenoma in most cases. Surgery for benign disease is for symptoms, complications, malignant risk or unresolved diagnostic doubt, not for the mere presence of a lesion.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Classic imaging"
+     },
+     {
+      "id": "b",
+      "label": "No biopsy needed"
+     },
+     {
+      "id": "c",
+      "label": "MRI if uncertain"
+     },
+     {
+      "id": "d",
+      "label": "Operate only for cause"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Pregnancy and hormones change the calculus for some lesions. **Adenomas** can grow and bleed in pregnancy, so large adenomas are often resected before planned pregnancy and oral contraceptives are stopped. Haemangiomas and focal nodular hyperplasia usually need no change in pregnancy care. Any benign lesion causing pain needs the pain source proven, because most incidental lesions are innocent bystanders.",
+   "say": "Pregnancy and hormones change the calculus for some lesions. Adenomas can grow and bleed in pregnancy, so large adenomas are often resected before planned pregnancy and oral contraceptives are stopped. Haemangiomas and focal nodular hyperplasia usually need no change in pregnancy care. Any benign lesion causing pain needs the pain source proven, because most incidental lesions are innocent bystanders.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Pregnancy point"
+    ],
+    "rows": [
+     [
+      "Large adenoma",
+      "Resect before pregnancy"
+     ],
+     [
+      "Haemangioma",
+      "Usually no change"
+     ],
+     [
+      "FNH",
+      "Usually no change"
+     ],
+     [
+      "Pain present",
+      "Prove the source"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Haemangioma fills in from the periphery and is left alone. Focal nodular hyperplasia has a central scar and no malignant potential. Adenoma is oestrogen-linked, can bleed or transform, and is often resected. Simple cysts are deroofed only when symptomatic. Septated cysts with nodules need complete excision. Classic imaging avoids biopsy.",
+   "say": "High-yield for the exam: Haemangioma fills in from the periphery and is left alone. Focal nodular hyperplasia has a central scar and no malignant potential. Adenoma is oestrogen-linked, can bleed or transform, and is often resected. Simple cysts are deroofed only when symptomatic. Septated cysts with nodules need complete excision. Classic imaging avoids biopsy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Haemangioma",
+      "Peripheral fill-in"
+     ],
+     [
+      "FNH",
+      "Central scar, observe"
+     ],
+     [
+      "Adenoma",
+      "Bleed, cancer, resect"
+     ],
+     [
+      "Simple cyst",
+      "Deroof if symptomatic"
+     ],
+     [
+      "Biopsy",
+      "Avoid if classic"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "EASL Clinical Practice Guidelines on benign liver tumours",
+  "IHPBA consensus on benign liver lesions"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

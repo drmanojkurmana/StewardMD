@@ -1,0 +1,300 @@
+{
+ "v": 1,
+ "module": "hpb-portal-hypertension-surgery",
+ "subject": "ss-hpb-surgery",
+ "title": "Portal Hypertension Surgery",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "**Portal hypertension** is raised pressure in the portal venous system, most often from cirrhosis. Blood finds collateral routes, producing oesophageal varices, splenomegaly, ascites and caput medusae. Variceal bleeding is the lethal complication, and management combines resuscitation, vasoactive drugs, antibiotics, endoscopic banding and, when needed, portal decompression.",
+   "say": "Portal hypertension is raised pressure in the portal venous system, most often from cirrhosis. Blood finds collateral routes, producing oesophageal varices, splenomegaly, ascites and caput medusae. Variceal bleeding is the lethal complication, and management combines resuscitation, vasoactive drugs, antibiotics, endoscopic banding and, when needed, portal decompression.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Portal pressure rises"
+     },
+     {
+      "id": "b",
+      "label": "Collaterals form"
+     },
+     {
+      "id": "c",
+      "label": "Varices bleed"
+     },
+     {
+      "id": "d",
+      "label": "Band, drugs, decompress"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Acute **variceal bleeding** is treated with restrictive transfusion, terlipressin or octreotide, prophylactic antibiotics and urgent endoscopy with band ligation. Balloon tamponade is only a bridge. Failure to control bleeding, or high-risk patients, should receive early **TIPS**, a transjugular intrahepatic portosystemic shunt, rather than repeated failing endoscopy.",
+   "say": "Acute variceal bleeding is treated with restrictive transfusion, terlipressin or octreotide, prophylactic antibiotics and urgent endoscopy with band ligation. Balloon tamponade is only a bridge. Failure to control bleeding, or high-risk patients, should receive early TIPS, a transjugular intrahepatic portosystemic shunt, rather than repeated failing endoscopy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Step",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Restrictive transfusion",
+      "Avoid raising pressure"
+     ],
+     [
+      "Terlipressin",
+      "Reduce portal inflow"
+     ],
+     [
+      "Antibiotics",
+      "Prevent infection, rebleed"
+     ],
+     [
+      "Band ligation",
+      "Stop the varix"
+     ],
+     [
+      "Early TIPS",
+      "Decompress if high ris"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**TIPS** creates a stent channel between portal and hepatic veins, decompressing the portal system. It controls refractory variceal bleeding and refractory ascites, but shunting blood past the liver can worsen encephalopathy and it can precipitate liver failure in advanced disease. Cardiac function must be checked, because increased venous return can unmask heart failure.",
+   "say": "TIPS creates a stent channel between portal and hepatic veins, decompressing the portal system. It controls refractory variceal bleeding and refractory ascites, but shunting blood past the liver can worsen encephalopathy and it can precipitate liver failure in advanced disease. Cardiac function must be checked, because increased venous return can unmask heart failure.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "TIPS benefits",
+     "points": [
+      "Stops refractory bleeding",
+      "Helps refractory ascites",
+      "No laparotomy"
+     ]
+    },
+    "right": {
+     "title": "TIPS risks",
+     "points": [
+      "Encephalopathy",
+      "Liver failure",
+      "Cardiac overload"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Surgical shunts still have a place where TIPS is unavailable or unsuitable and liver function is preserved. **Selective shunts**, such as distal splenorenal Warren shunt, decompress varices while preserving portal flow to the liver. Non-selective portocaval shunts decompress everything but divert all portal blood, with more encephalopathy. Choice depends on anatomy, liver reserve and transplant plans.",
+   "say": "Surgical shunts still have a place where TIPS is unavailable or unsuitable and liver function is preserved. Selective shunts, such as distal splenorenal Warren shunt, decompress varices while preserving portal flow to the liver. Non-selective portocaval shunts decompress everything but divert all portal blood, with more encephalopathy. Choice depends on anatomy, liver reserve and transplant plans.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Shunt",
+     "Effect"
+    ],
+    "rows": [
+     [
+      "Distal splenorenal",
+      "Selective, preserves flow"
+     ],
+     [
+      "Portocaval",
+      "Total diversion"
+     ],
+     [
+      "Mesocaval",
+      "Interposition graft"
+     ],
+     [
+      "Sugiura procedure",
+      "Devacularisation, no shun"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Extrahepatic portal vein obstruction** causes portal hypertension with a normal liver, often in children after umbilical sepsis or in adults with thrombophilia. Because liver function is preserved, patients tolerate bleeding better but suffer hypersplenism and growth issues. The Rex shunt, mesenteric to left portal vein bypass, restores physiological flow in children with suitable anatomy.",
+   "say": "Extrahepatic portal vein obstruction causes portal hypertension with a normal liver, often in children after umbilical sepsis or in adults with thrombophilia. Because liver function is preserved, patients tolerate bleeding better but suffer hypersplenism and growth issues. The Rex shunt, mesenteric to left portal vein bypass, restores physiological flow in children with suitable anatomy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Point"
+    ],
+    "rows": [
+     [
+      "Liver normal",
+      "Function preserved"
+     ],
+     [
+      "Children affected",
+      "After umbilical sepsis"
+     ],
+     [
+      "Hypersplenism",
+      "Low counts, big spleen"
+     ],
+     [
+      "Rex shunt",
+      "Restores portal flo"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Budd-Chiari syndrome** is hepatic venous outflow obstruction, often with a prothrombotic disorder. The caudate hypertrophies because its drainage is separate. Treatment steps from anticoagulation to angioplasty or stenting of short stenoses, then TIPS, and transplant for liver failure. The underlying clotting disorder must be identified and treated lifelong.",
+   "say": "Budd-Chiari syndrome is hepatic venous outflow obstruction, often with a prothrombotic disorder. The caudate hypertrophies because its drainage is separate. Treatment steps from anticoagulation to angioplasty or stenting of short stenoses, then TIPS, and transplant for liver failure. The underlying clotting disorder must be identified and treated lifelong.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Hepatic veins blocked"
+     },
+     {
+      "id": "b",
+      "label": "Anticoagulate"
+     },
+     {
+      "id": "c",
+      "label": "Stent short stenosis"
+     },
+     {
+      "id": "d",
+      "label": "TIPS or transplant"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Splenectomy alone does not treat portal hypertension and can worsen portal vein thrombosis, so it is not done for varices. It has a limited role for severe hypersplenism in selected patients, usually as part of another procedure. **Transplant** is the definitive treatment when portal hypertension comes with decompensated cirrhosis.",
+   "say": "Splenectomy alone does not treat portal hypertension and can worsen portal vein thrombosis, so it is not done for varices. It has a limited role for severe hypersplenism in selected patients, usually as part of another procedure. Transplant is the definitive treatment when portal hypertension comes with decompensated cirrhosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Operation",
+     "Role"
+    ],
+    "rows": [
+     [
+      "Splenectomy alone",
+      "Not for varices"
+     ],
+     [
+      "Devacularisation",
+      "When shunt impossible"
+     ],
+     [
+      "TIPS",
+      "Refractory bleed or ascites"
+     ],
+     [
+      "Transplant",
+      "Decompensated cirrhosi"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Prevention of first and recurrent bleeding combines **non-selective beta-blockers** such as carvedilol with band ligation for high-risk varices. Carvedilol lowers portal pressure more than older agents and is preferred where tolerated. After a bleed, secondary prophylaxis pairs banding until varices are eradicated with beta-blockade, and TIPS is used when this combination fails. Underlying liver disease treatment, including alcohol abstinence and viral therapy, runs alongside every portal hypertension intervention.",
+   "say": "Prevention of first and recurrent bleeding combines non-selective beta-blockers such as carvedilol with band ligation for high-risk varices. Carvedilol lowers portal pressure more than older agents and is preferred where tolerated. After a bleed, secondary prophylaxis pairs banding until varices are eradicated with beta-blockade, and TIPS is used when this combination fails. Underlying liver disease treatment, including alcohol abstinence and viral therapy, runs alongside every portal hypertension intervention.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Primary prophylaxis",
+     "points": [
+      "Carvedilol preferred",
+      "Band high-risk varices",
+      "Treat underlying cause"
+     ]
+    },
+    "right": {
+     "title": "Secondary prophylaxis",
+     "points": [
+      "Banding plus beta-blocker",
+      "Eradicate varices",
+      "TIPS if it fails"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Variceal bleeding needs vasoactive drugs, antibiotics, restrictive transfusion and banding. Early TIPS suits high-risk or uncontrolled bleeding. TIPS risks encephalopathy and liver failure. Warren shunt is selective and preserves portal flow. Extrahepatic obstruction spares liver function and Rex shunt restores flow in children. Budd-Chiari enlarges the caudate.",
+   "say": "High-yield for the exam: Variceal bleeding needs vasoactive drugs, antibiotics, restrictive transfusion and banding. Early TIPS suits high-risk or uncontrolled bleeding. TIPS risks encephalopathy and liver failure. Warren shunt is selective and preserves portal flow. Extrahepatic obstruction spares liver function and Rex shunt restores flow in children. Budd-Chiari enlarges the caudate.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Variceal bleed",
+      "Drugs, antibiotics, band"
+     ],
+     [
+      "Uncontrolled bleed",
+      "Early TIPS"
+     ],
+     [
+      "Selective shunt",
+      "Distal splenorenal"
+     ],
+     [
+      "Rex shunt",
+      "Children, normal liver"
+     ],
+     [
+      "Budd-Chiari",
+      "Caudate hypertrophy"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Baveno VII consensus on portal hypertension",
+  "EASL Clinical Practice Guidelines on decompensated cirrhosis",
+  "AASLD guidance on portal hypertension"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "v": 1,
+ "module": "endsurg-adrenal-incidentaloma",
+ "subject": "ss-endocrine-surgery",
+ "title": "Adrenal Incidentaloma",
+ "minutes": 6,
+ "steps": [
+  {
+   "tx": "An **adrenal incidentaloma** is an adrenal mass found on imaging done for another reason. Two questions decide management: is it malignant, and is it hormonally active? Most are benign non-functioning adenomas, but size, imaging phenotype, growth and hormone excess identify the minority needing surgery. Ask about hypertension, diabetes, weight change, spells and steroid use.",
+   "say": "An adrenal incidentaloma is an adrenal mass found on imaging done for another reason. Two questions decide management: is it malignant, and is it hormonally active? Most are benign non-functioning adenomas, but size, imaging phenotype, growth and hormone excess identify the minority needing surgery. Ask about hypertension, diabetes, weight change, spells and steroid use.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Two questions",
+      "Cancer? Hormones?"
+     ],
+     [
+      "Most lesions",
+      "Benign adenomas"
+     ],
+     [
+      "History",
+      "BP, spells, steroids"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Imaging phenotype** separates lipid-rich adenoma from suspicious lesions. Unenhanced CT attenuation of 10 Hounsfield units or less indicates a lipid-rich adenoma. Higher attenuation needs washout CT, chemical-shift MRI or further characterisation; absolute washout above 60 percent or relative washout above 40 percent supports adenoma. Irregular margins, heterogeneity, necrosis and invasion suggest malignancy.",
+   "say": "Imaging phenotype separates lipid-rich adenoma from suspicious lesions. Unenhanced CT attenuation of 10 Hounsfield units or less indicates a lipid-rich adenoma. Higher attenuation needs washout CT, chemical-shift MRI or further characterisation; absolute washout above 60 percent or relative washout above 40 percent supports adenoma. Irregular margins, heterogeneity, necrosis and invasion suggest malignancy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "HU 10 or less",
+      "Lipid-rich adenoma"
+     ],
+     [
+      "Absolute washout",
+      "Over 60 percent"
+     ],
+     [
+      "Necrosis, invasion",
+      "Suspicious"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Every incidentaloma needs **hormonal screening** even without symptoms: a 1 mg overnight dexamethasone suppression test for cortisol excess, plasma or urinary metanephrines for phaeochromocytoma, and aldosterone-renin ratio when hypertensive or hypokalaemic. Sex hormones and DHEAS are added when virilisation or suspected adrenocortical carcinoma is present. Exogenous steroids must be excluded first.",
+   "say": "Every incidentaloma needs hormonal screening even without symptoms: a 1 mg overnight dexamethasone suppression test for cortisol excess, plasma or urinary metanephrines for phaeochromocytoma, and aldosterone-renin ratio when hypertensive or hypokalaemic. Sex hormones and DHEAS are added when virilisation or suspected adrenocortical carcinoma is present. Exogenous steroids must be excluded first.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Cortisol",
+      "1 mg DST"
+     ],
+     [
+      "Phaeo",
+      "Metanephrines"
+     ],
+     [
+      "Aldosterone",
+      "ARR if hypertensive"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Size** stratifies malignancy risk: lesions under 4 cm are usually benign, 4 to 6 cm need individualised assessment, and over 6 cm carry higher adrenocortical carcinoma risk and usually warrant resection if fit. Growth of more than 20 percent and at least 5 mm on follow-up also prompts surgery. Functioning tumours are generally removed regardless of size.",
+   "say": "Size stratifies malignancy risk: lesions under 4 cm are usually benign, 4 to 6 cm need individualised assessment, and over 6 cm carry higher adrenocortical carcinoma risk and usually warrant resection if fit. Growth of more than 20 percent and at least 5 mm on follow-up also prompts surgery. Functioning tumours are generally removed regardless of size.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Under 4 cm",
+      "Usually benign"
+     ],
+     [
+      "Over 6 cm",
+      "Resect if fit"
+     ],
+     [
+      "Growth trigger",
+      "20 percent, 5 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Mild autonomous cortisol secretion** means failure to suppress on dexamethasone testing without overt Cushing features, and it links to hypertension, diabetes, osteoporosis and cardiovascular risk. Surgery is considered when cortisol excess is confirmed and comorbidities are plausibly related, especially in younger patients. Otherwise treat comorbidities and monitor for progression to overt hypercortisolism.",
+   "say": "Mild autonomous cortisol secretion means failure to suppress on dexamethasone testing without overt Cushing features, and it links to hypertension, diabetes, osteoporosis and cardiovascular risk. Surgery is considered when cortisol excess is confirmed and comorbidities are plausibly related, especially in younger patients. Otherwise treat comorbidities and monitor for progression to overt hypercortisolism.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "MACS",
+      "Non-suppression, no stigmata"
+     ],
+     [
+      "Risks",
+      "HTN, DM, bone loss"
+     ],
+     [
+      "Surgery",
+      "If comorbidity linked"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adrenal biopsy** has a narrow role: suspected metastasis, infection or lymphoma when the result changes management, and only after phaeochromocytoma is biochemically excluded. Biopsy cannot reliably distinguish adenoma from adrenocortical carcinoma and risks seeding, bleeding and hypertensive crisis. A unilateral incidentaloma in a patient with known cancer is often still a benign adenoma.",
+   "say": "Adrenal biopsy has a narrow role: suspected metastasis, infection or lymphoma when the result changes management, and only after phaeochromocytoma is biochemically excluded. Biopsy cannot reliably distinguish adenoma from adrenocortical carcinoma and risks seeding, bleeding and hypertensive crisis. A unilateral incidentaloma in a patient with known cancer is often still a benign adenoma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Biopsy role",
+      "Metastasis, infection"
+     ],
+     [
+      "Before biopsy",
+      "Exclude phaeo"
+     ],
+     [
+      "Cannot separate",
+      "Adenoma vs ACC"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Laparoscopic adrenalectomy** is standard for most benign and functioning tumours, by transperitoneal or retroperitoneal approach. Open resection is favoured for large tumours, suspected adrenocortical carcinoma or invasion, to achieve en bloc removal without capsular breach. Bilateral incidentalomas need assessment for bilateral hyperplasia, metastases, haemorrhage, infection and primary adrenal insufficiency.",
+   "say": "Laparoscopic adrenalectomy is standard for most benign and functioning tumours, by transperitoneal or retroperitoneal approach. Open resection is favoured for large tumours, suspected adrenocortical carcinoma or invasion, to achieve en bloc removal without capsular breach. Bilateral incidentalomas need assessment for bilateral hyperplasia, metastases, haemorrhage, infection and primary adrenal insufficiency.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Standard",
+      "Laparoscopic"
+     ],
+     [
+      "Suspected ACC",
+      "Open en bloc"
+     ],
+     [
+      "Bilateral",
+      "Think insufficiency"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Follow-up is tailored: small, lipid-rich, non-functioning adenomas may need **no further imaging**, while indeterminate or larger lesions get interval imaging and repeat hormonal testing. Counsel that new hypertension, diabetes, weight gain or spells should trigger reassessment. Document size, phenotype and hormone results clearly so future scans are compared with the baseline.",
+   "say": "Follow-up is tailored: small, lipid-rich, non-functioning adenomas may need no further imaging, while indeterminate or larger lesions get interval imaging and repeat hormonal testing. Counsel that new hypertension, diabetes, weight gain or spells should trigger reassessment. Document size, phenotype and hormone results clearly so future scans are compared with the baseline.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Small lipid-rich",
+      "Often discharge"
+     ],
+     [
+      "Indeterminate",
+      "Interval imaging"
+     ],
+     [
+      "New symptoms",
+      "Reassess hormones"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In summary, every adrenal incidentaloma needs two answers: **is it malignant, and is it functioning?** Lipid-rich phenotype, small size and normal hormones allow discharge, while large, growing, heterogeneous or hormone-secreting lesions need surgery. Screen cortisol and metanephrines in all, aldosterone when hypertensive, reserve biopsy for metastasis questions after excluding phaeochromocytoma, and use open en bloc resection for suspected carcinoma.",
+   "say": "In summary, every adrenal incidentaloma needs two answers: is it malignant, and is it functioning? Lipid-rich phenotype, small size and normal hormones allow discharge, while large, growing, heterogeneous or hormone-secreting lesions need surgery. Screen cortisol and metanephrines in all, aldosterone when hypertensive, reserve biopsy for metastasis questions after excluding phaeochromocytoma, and use open en bloc resection for suspected carcinoma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Question one",
+      "Malignant?"
+     ],
+     [
+      "Question two",
+      "Functioning?"
+     ],
+     [
+      "Biopsy",
+      "Narrow role only"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESE/ENSAT 2023 Adrenal Incidentaloma Guideline",
+  "AAES/AACE Adrenal Incidentaloma Guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

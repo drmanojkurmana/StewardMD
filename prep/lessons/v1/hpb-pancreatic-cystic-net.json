@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "hpb-pancreatic-cystic-net",
+ "subject": "ss-hpb-surgery",
+ "title": "Pancreatic Cystic Lesions and Neuroendocrine Tumours",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "Pancreatic cysts are increasingly found by chance on scans. The main types are **serous cystadenoma**, mucinous cystic neoplasm, intraductal papillary mucinous neoplasm and pseudocyst after pancreatitis. Separating harmless serous lesions from premalignant mucinous ones decides surveillance versus resection.",
+   "say": "Pancreatic cysts are increasingly found by chance on scans. The main types are serous cystadenoma, mucinous cystic neoplasm, intraductal papillary mucinous neoplasm and pseudocyst after pancreatitis. Separating harmless serous lesions from premalignant mucinous ones decides surveillance versus resection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Cyst type",
+     "Behaviour"
+    ],
+    "rows": [
+     [
+      "Serous cystadenoma",
+      "Benign, observe"
+     ],
+     [
+      "Mucinous cystic neoplasm",
+      "Premalignant, resect"
+     ],
+     [
+      "IPMN",
+      "Premalignant, risk-stratify"
+     ],
+     [
+      "Pseudocyst",
+      "After pancreatitis, drain if neede"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Serous cystadenoma** shows a honeycomb of tiny cysts with a central scar that may calcify, usually in older women. It has essentially no malignant potential, so asymptomatic lesions are observed and surgery is only for symptoms or diagnostic doubt. Cyst fluid, if sampled, is thin with low CEA.",
+   "say": "Serous cystadenoma shows a honeycomb of tiny cysts with a central scar that may calcify, usually in older women. It has essentially no malignant potential, so asymptomatic lesions are observed and surgery is only for symptoms or diagnostic doubt. Cyst fluid, if sampled, is thin with low CEA.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Honeycomb microcysts"
+     },
+     {
+      "id": "b",
+      "label": "Central scar"
+     },
+     {
+      "id": "c",
+      "label": "Low cyst CEA"
+     },
+     {
+      "id": "d",
+      "label": "Observe, no resection"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Mucinous cystic neoplasm** occurs almost only in women, in body or tail, as a thick-walled cyst with ovarian-type stroma and no duct communication. It is premalignant, so fit patients undergo resection, usually distal pancreatectomy. Cyst fluid CEA is high. Size and mural nodules raise concern for invasive cancer within it.",
+   "say": "Mucinous cystic neoplasm occurs almost only in women, in body or tail, as a thick-walled cyst with ovarian-type stroma and no duct communication. It is premalignant, so fit patients undergo resection, usually distal pancreatectomy. Cyst fluid CEA is high. Size and mural nodules raise concern for invasive cancer within it.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Point"
+    ],
+    "rows": [
+     [
+      "Women, body or tail",
+      "Classic group"
+     ],
+     [
+      "No duct communication",
+      "Separates from IPMN"
+     ],
+     [
+      "High cyst CEA",
+      "Mucinous lesion"
+     ],
+     [
+      "Treatment",
+      "Resect if fi"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**IPMN** grows within the duct system and communicates with the duct. Main-duct IPMN, with a dilated main duct, carries high cancer risk and is resected in fit patients. Branch-duct IPMN is risk-stratified: mural nodule, large size, duct dilatation, jaundice or high-risk stigmata push to resection, while small low-risk lesions are surveyed with MRI.",
+   "say": "IPMN grows within the duct system and communicates with the duct. Main-duct IPMN, with a dilated main duct, carries high cancer risk and is resected in fit patients. Branch-duct IPMN is risk-stratified: mural nodule, large size, duct dilatation, jaundice or high-risk stigmata push to resection, while small low-risk lesions are surveyed with MRI.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Main-duct IPMN",
+     "points": [
+      "Dilated main duct",
+      "High cancer risk",
+      "Resect if fit"
+     ]
+    },
+    "right": {
+     "title": "Branch-duct IPMN",
+     "points": [
+      "Risk-stratify features",
+      "Survey if low risk",
+      "Resect if high-risk signs"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Endoscopic ultrasound with cyst fluid analysis helps classify cysts. **High CEA** marks mucinous lesions, low glucose also supports mucinous type, and amylase is high in pseudocyst and IPMN. Cytology and molecular tests add value but a negative result never excludes malignancy, so decisions rest on the whole picture.",
+   "say": "Endoscopic ultrasound with cyst fluid analysis helps classify cysts. High CEA marks mucinous lesions, low glucose also supports mucinous type, and amylase is high in pseudocyst and IPMN. Cytology and molecular tests add value but a negative result never excludes malignancy, so decisions rest on the whole picture.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Fluid test",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "High CEA",
+      "Mucinous cyst"
+     ],
+     [
+      "Low glucose",
+      "Mucinous cyst"
+     ],
+     [
+      "High amylase",
+      "Pseudocyst or IPMN"
+     ],
+     [
+      "Positive cytology",
+      "Malignancy likel"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pancreatic neuroendocrine tumours** may be functioning, secreting insulin, gastrin, glucagon or VIP, or non-functioning and found by mass effect. Insulinoma causes Whipple triad of hypoglycaemia symptoms, low glucose and relief with glucose, and is usually benign and enucleated. Gastrinoma causes refractory ulcers and diarrhoea in Zollinger-Ellison syndrome.",
+   "say": "Pancreatic neuroendocrine tumours may be functioning, secreting insulin, gastrin, glucagon or VIP, or non-functioning and found by mass effect. Insulinoma causes Whipple triad of hypoglycaemia symptoms, low glucose and relief with glucose, and is usually benign and enucleated. Gastrinoma causes refractory ulcers and diarrhoea in Zollinger-Ellison syndrome.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Tumour",
+     "Syndrome"
+    ],
+    "rows": [
+     [
+      "Insulinoma",
+      "Hypoglycaemia, Whipple triad"
+     ],
+     [
+      "Gastrinoma",
+      "Refractory ulcers, diarrhoea"
+     ],
+     [
+      "Glucagonoma",
+      "Diabetes, necrolytic rash"
+     ],
+     [
+      "VIPoma",
+      "Watery diarrhoea, low potassiu"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Non-functioning tumours are resected by size, grade and spread; small low-grade incidental tumours may be observed in selected patients. **Somatostatin receptor imaging** with DOTATATE PET stages these tumours and selects patients for somatostatin analogues and peptide receptor radionuclide therapy. MEN1 association is checked, especially with gastrinoma and multiple tumours.",
+   "say": "Non-functioning tumours are resected by size, grade and spread; small low-grade incidental tumours may be observed in selected patients. Somatostatin receptor imaging with DOTATATE PET stages these tumours and selects patients for somatostatin analogues and peptide receptor radionuclide therapy. MEN1 association is checked, especially with gastrinoma and multiple tumours.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "DOTATATE PET staging"
+     },
+     {
+      "id": "b",
+      "label": "Grade by biopsy"
+     },
+     {
+      "id": "c",
+      "label": "Resect or observe by risk"
+     },
+     {
+      "id": "d",
+      "label": "Analogues or PRRT if advanced"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surveillance of low-risk cysts uses **MRI** at intervals based on size and features, looking for growth, mural nodule or duct dilatation that would trigger resection. Surveillance can stop in elderly or unfit patients where finding change would not alter management. Patients should know the plan and the triggers, because anxiety alone is not an indication for pancreatic resection. Multidisciplinary review of imaging, fluid results and patient fitness prevents both missed cancers and unnecessary pancreatic resections for harmless cysts.",
+   "say": "Surveillance of low-risk cysts uses MRI at intervals based on size and features, looking for growth, mural nodule or duct dilatation that would trigger resection. Surveillance can stop in elderly or unfit patients where finding change would not alter management. Patients should know the plan and the triggers, because anxiety alone is not an indication for pancreatic resection. Multidisciplinary review of imaging, fluid results and patient fitness prevents both missed cancers and unnecessary pancreatic resections for harmless cysts.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Low-risk cyst"
+     },
+     {
+      "id": "b",
+      "label": "MRI surveillance"
+     },
+     {
+      "id": "c",
+      "label": "Watch size and nodule"
+     },
+     {
+      "id": "d",
+      "label": "Resect only if triggers"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Serous cystadenoma is benign with honeycomb cysts and a central scar. Mucinous cystic neoplasm in women is resected. Main-duct IPMN is resected; branch-duct IPMN is risk-stratified. High cyst CEA means mucinous. Insulinoma gives Whipple triad and is enucleated. DOTATATE PET stages neuroendocrine tumours.",
+   "say": "High-yield for the exam: Serous cystadenoma is benign with honeycomb cysts and a central scar. Mucinous cystic neoplasm in women is resected. Main-duct IPMN is resected; branch-duct IPMN is risk-stratified. High cyst CEA means mucinous. Insulinoma gives Whipple triad and is enucleated. DOTATATE PET stages neuroendocrine tumours.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Serous cyst",
+      "Benign, observe"
+     ],
+     [
+      "Mucinous cyst",
+      "Resect"
+     ],
+     [
+      "Main-duct IPMN",
+      "Resect if fit"
+     ],
+     [
+      "High cyst CEA",
+      "Mucinous lesion"
+     ],
+     [
+      "Insulinoma",
+      "Whipple triad, enucleate"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "IAP/APA guidelines on pancreatic cystic neoplasms",
+  "ENETS guidelines on pancreatic neuroendocrine tumours",
+  "NCCN Neuroendocrine and Adrenal Tumors"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

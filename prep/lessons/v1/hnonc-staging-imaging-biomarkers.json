@@ -1,0 +1,290 @@
+{
+ "v": 1,
+ "module": "hnonc-staging-imaging-biomarkers",
+ "subject": "ss-head-neck-oncology",
+ "title": "Staging, Imaging and Biomarkers: AJCC 8 in Practice",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "AJCC 8 changed head and neck staging in several examinable ways: **depth of invasion** enters oral cavity T category, **extranodal extension** enters nodal category for most sites, and p16-positive oropharynx gets its own system. Nasopharynx and HPV-positive disease are exceptions where extranodal extension does not drive clinical nodal stage.",
+   "say": "AJCC 8 changed head and neck staging in several examinable ways: depth of invasion enters oral cavity T category, extranodal extension enters nodal category for most sites, and p16-positive oropharynx gets its own system. Nasopharynx and HPV-positive disease are exceptions where extranodal extension does not drive clinical nodal stage.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Depth of invasion",
+      "Oral T category"
+     ],
+     [
+      "Extranodal extension",
+      "Nodal category"
+     ],
+     [
+      "p16-positive",
+      "Own system"
+     ],
+     [
+      "Nasopharynx exception",
+      "No ENE staging"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Clinical and pathological staging differ: imaging and examination assign clinical stage before treatment, while surgical pathology, including margin, depth, perineural invasion and extranodal extension, assigns pathological stage and adjuvant decisions. Prefixes matter, because a clinically node-negative neck with microscopic extranodal spread is managed differently after dissection.",
+   "say": "Clinical and pathological staging differ: imaging and examination assign clinical stage before treatment, while surgical pathology, including margin, depth, perineural invasion and extranodal extension, assigns pathological stage and adjuvant decisions. Prefixes matter, because a clinically node-negative neck with microscopic extranodal spread is managed differently after dissection.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Clinical stage",
+     "points": [
+      "Before treatment",
+      "Pathological stage: After surgery"
+     ]
+    },
+    "right": {
+     "title": "Microscopic ENE",
+     "points": [
+      "Changes adjuvant",
+      "Prefixes: c and p matter"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Imaging is chosen by question: CT for bone and quick neck assessment, **MRI** for tongue, skull base, perineural spread and nasopharynx, ultrasound with needle sampling for nodes and thyroid, PET-CT for advanced disease, unknown primary and post-chemoradiation response. PET-CT too early after radiotherapy gives false positives from inflammation.",
+   "say": "Imaging is chosen by question: CT for bone and quick neck assessment, MRI for tongue, skull base, perineural spread and nasopharynx, ultrasound with needle sampling for nodes and thyroid, PET-CT for advanced disease, unknown primary and post-chemoradiation response. PET-CT too early after radiotherapy gives false positives from inflammation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "CT"
+     },
+     {
+      "id": "b",
+      "label": "MRI"
+     },
+     {
+      "id": "c",
+      "label": "Ultrasound needle"
+     },
+     {
+      "id": "d",
+      "label": "PET-CT timing"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Biomarkers that change management include **p16** for oropharynx, plasma **EBV DNA** for nasopharynx, PD-L1 combined positive score for recurrent metastatic squamous cancer, calcitonin and RET for medullary thyroid cancer, and thyroglobulin after differentiated thyroid cancer treatment. Each test is ordered because a decision hangs on it, not as a panel reflex.",
+   "say": "Biomarkers that change management include p16 for oropharynx, plasma EBV DNA for nasopharynx, PD-L1 combined positive score for recurrent metastatic squamous cancer, calcitonin and RET for medullary thyroid cancer, and thyroglobulin after differentiated thyroid cancer treatment. Each test is ordered because a decision hangs on it, not as a panel reflex.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "p16",
+      "Oropharynx staging"
+     ],
+     [
+      "EBV DNA",
+      "Nasopharynx monitoring"
+     ],
+     [
+      "PD-L1 score",
+      "Immunotherapy choice"
+     ],
+     [
+      "Calcitonin RET",
+      "Medullary thyroid"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Nodal assessment combines size, shape, necrosis, hilum loss and extranodal signs, but imaging cannot exclude microscopic metastasis, which is why elective neck treatment exists for high-risk primaries. Sentinel node biopsy and elective dissection are staging procedures as much as therapy. A negative scan never overrides a high-risk primary site policy.",
+   "say": "Nodal assessment combines size, shape, necrosis, hilum loss and extranodal signs, but imaging cannot exclude microscopic metastasis, which is why elective neck treatment exists for high-risk primaries. Sentinel node biopsy and elective dissection are staging procedures as much as therapy. A negative scan never overrides a high-risk primary site policy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Node morphology",
+     "points": [
+      "Beyond size alone",
+      "Microscopic disease: Scan cannot exclude"
+     ]
+    },
+    "right": {
+     "title": "Elective neck",
+     "points": [
+      "Staging and therapy",
+      "High-risk primary: Treat neck anyway"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Distant metastasis screening is selective: PET-CT or chest imaging for advanced stage, node-heavy disease, hypopharynx and nasopharynx primaries, and where symptoms suggest spread. Routine scanning of early glottic or early oral cancer wastes resources and generates false positives. Bone and brain imaging follow symptoms or specific histologies such as melanoma.",
+   "say": "Distant metastasis screening is selective: PET-CT or chest imaging for advanced stage, node-heavy disease, hypopharynx and nasopharynx primaries, and where symptoms suggest spread. Routine scanning of early glottic or early oral cancer wastes resources and generates false positives. Bone and brain imaging follow symptoms or specific histologies such as melanoma.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Advanced disease"
+     },
+     {
+      "id": "b",
+      "label": "Early glottic"
+     },
+     {
+      "id": "c",
+      "label": "Nasopharynx hypopharynx"
+     },
+     {
+      "id": "d",
+      "label": "Melanoma"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Staging errors have consequences: missing cartilage invasion sends a larynx to failed preservation, missing depth understages oral cancer and leaves the neck untreated, missing extranodal extension omits cisplatin. Multidisciplinary review of imaging with radiologist, surgeon, oncologist and pathologist is therefore a safety step, and restaging after induction or chemoradiation guides salvage decisions.",
+   "say": "Staging errors have consequences: missing cartilage invasion sends a larynx to failed preservation, missing depth understages oral cancer and leaves the neck untreated, missing extranodal extension omits cisplatin. Multidisciplinary review of imaging with radiologist, surgeon, oncologist and pathologist is therefore a safety step, and restaging after induction or chemoradiation guides salvage decisions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Missed cartilage",
+      "Failed preservation"
+     ],
+     [
+      "Missed depth",
+      "Neck undertreated"
+     ],
+     [
+      "Missed ENE",
+      "Cisplatin omitted"
+     ],
+     [
+      "MDT review",
+      "Safety step"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Staging is a decision tool, not a label: each scan and biomarker should answer a question that changes surgery, radiotherapy volume, systemic choice or intent. Multidisciplinary review catches the errors that matter, namely missed cartilage invasion, understaged depth, overlooked extranodal spread and wrong HPV system. Restaging after induction or chemoradiation is planned at diagnosis so response assessment is timely.",
+   "say": "Staging is a decision tool, not a label: each scan and biomarker should answer a question that changes surgery, radiotherapy volume, systemic choice or intent. Multidisciplinary review catches the errors that matter, namely missed cartilage invasion, understaged depth, overlooked extranodal spread and wrong HPV system. Restaging after induction or chemoradiation is planned at diagnosis so response assessment is timely.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Decision tool",
+     "points": [
+      "Question driven",
+      "MDT catches errors: Cartilage depth ENE"
+     ]
+    },
+    "right": {
+     "title": "HPV system",
+     "points": [
+      "Correct assignment",
+      "Restaging planned: At diagnosis"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: AJCC 8 means depth of invasion for oral T, extranodal extension for nodes except nasopharynx and p16-positive oropharynx, and separate HPV staging. MRI answers soft tissue questions, PET-CT advanced and unknown primary questions, and p16, EBV DNA and PD-L1 are the biomarkers that change decisions.",
+   "say": "High-yield for the exam: AJCC 8 means depth of invasion for oral T, extranodal extension for nodes except nasopharynx and p16-positive oropharynx, and separate HPV staging. MRI answers soft tissue questions, PET-CT advanced and unknown primary questions, and p16, EBV DNA and PD-L1 are the biomarkers that change decisions.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Depth"
+     },
+     {
+      "id": "b",
+      "label": "ENE"
+     },
+     {
+      "id": "c",
+      "label": "MRI vs PET"
+     },
+     {
+      "id": "d",
+      "label": "Biomarkers"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AJCC Cancer Staging Manual, 8th edition (head and neck)",
+  "NCCN Clinical Practice Guidelines: Head and Neck Cancers (workup)",
+  "ASCO guideline on human papillomavirus testing in head and neck cancer"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

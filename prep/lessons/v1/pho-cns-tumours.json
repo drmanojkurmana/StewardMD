@@ -1,0 +1,281 @@
+{
+ "v": 1,
+ "module": "pho-cns-tumours",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Central Nervous System Tumours in Children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "Brain tumours are the commonest solid tumours of childhood and a leading cause of childhood cancer death. Presentation depends on site: raised intracranial pressure with morning headache and vomiting, visual change, ataxia, seizures, endocrine disturbance or developmental regression. **Posterior fossa** tumours are common in children, so persistent vomiting with ataxia or head tilt needs imaging.",
+   "say": "Brain tumours are the commonest solid tumours of childhood and a leading cause of childhood cancer death. Presentation depends on site: raised intracranial pressure with morning headache and vomiting, visual change, ataxia, seizures, endocrine disturbance or developmental regression. Posterior fossa tumours are common in children, so persistent vomiting with ataxia or head tilt needs imaging.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Think"
+    ],
+    "rows": [
+     [
+      "Morning vomiting",
+      "Raised pressure"
+     ],
+     [
+      "Ataxia, head tilt",
+      "Posterior fossa"
+     ],
+     [
+      "Seizures",
+      "Cortical tumour"
+     ],
+     [
+      "Diabetes insipidus",
+      "Suprasellar lesio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pilocytic astrocytoma** is the commonest childhood brain tumour, often cerebellar with a cyst and enhancing mural nodule, linked to **BRAF** alterations including KIAA1549-BRAF fusion. Complete resection may be curative; unresectable low-grade gliomas use chemotherapy or targeted **MEK or BRAF inhibitors**, avoiding radiotherapy in young children where possible to protect cognition and endocrine function.",
+   "say": "Pilocytic astrocytoma is the commonest childhood brain tumour, often cerebellar with a cyst and enhancing mural nodule, linked to BRAF alterations including KIAA1549-BRAF fusion. Complete resection may be curative; unresectable low-grade gliomas use chemotherapy or targeted MEK or BRAF inhibitors, avoiding radiotherapy in young children where possible to protect cognition and endocrine function.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Pilocytic astrocytoma",
+     "points": [
+      "Cyst with mural nodule",
+      "BRAF alteration",
+      "Surgery may cure"
+     ]
+    },
+    "right": {
+     "title": "High-grade glioma",
+     "points": [
+      "Infiltrative",
+      "Poor outlook",
+      "Chemo and RT considered"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Medulloblastoma** is the commonest malignant brain tumour of childhood, arising in the cerebellum with risk of cerebrospinal fluid spread down the spine. Molecular groups are **WNT, SHH, Group 3 and Group 4**: WNT has the best outlook, Group 3 with MYC amplification the worst. Staging needs spinal MRI and cerebrospinal fluid cytology after surgery.",
+   "say": "Medulloblastoma is the commonest malignant brain tumour of childhood, arising in the cerebellum with risk of cerebrospinal fluid spread down the spine. Molecular groups are WNT, SHH, Group 3 and Group 4: WNT has the best outlook, Group 3 with MYC amplification the worst. Staging needs spinal MRI and cerebrospinal fluid cytology after surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Group",
+     "Outlook"
+    ],
+    "rows": [
+     [
+      "WNT",
+      "Most favourable"
+     ],
+     [
+      "SHH",
+      "Intermediate, TP53 matters"
+     ],
+     [
+      "Group 3",
+      "MYC, least favourable"
+     ],
+     [
+      "Group 4",
+      "Intermediat"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Medulloblastoma therapy is maximal safe resection, then **craniospinal irradiation** with chemotherapy in older children, dose reduced by risk group. In children under three years, radiotherapy is delayed or avoided with intensive chemotherapy because of devastating neurocognitive effects. **Posterior fossa syndrome** with mutism, emotional lability and ataxia can follow cerebellar surgery and needs rehabilitation.",
+   "say": "Medulloblastoma therapy is maximal safe resection, then craniospinal irradiation with chemotherapy in older children, dose reduced by risk group. In children under three years, radiotherapy is delayed or avoided with intensive chemotherapy because of devastating neurocognitive effects. Posterior fossa syndrome with mutism, emotional lability and ataxia can follow cerebellar surgery and needs rehabilitation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Resection"
+     },
+     {
+      "id": "b",
+      "label": "Spinal MRI and CSF"
+     },
+     {
+      "id": "c",
+      "label": "Risk group"
+     },
+     {
+      "id": "d",
+      "label": "Craniospinal RT if older"
+     },
+     {
+      "id": "e",
+      "label": "Chemotherapy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diffuse intrinsic pontine glioma**, now grouped with diffuse midline glioma **H3 K27-altered**, presents with cranial nerve palsies, long tract signs and ataxia over weeks. Biopsy is increasingly performed for molecular diagnosis and trials, but resection is impossible. Radiotherapy gives temporary benefit; prognosis remains very poor and honest family counselling with trial referral is essential.",
+   "say": "Diffuse intrinsic pontine glioma, now grouped with diffuse midline glioma H3 K27-altered, presents with cranial nerve palsies, long tract signs and ataxia over weeks. Biopsy is increasingly performed for molecular diagnosis and trials, but resection is impossible. Radiotherapy gives temporary benefit; prognosis remains very poor and honest family counselling with trial referral is essential.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "DIPG feature",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Site",
+      "Pons, diffuse"
+     ],
+     [
+      "Mutation",
+      "H3 K27 altered"
+     ],
+     [
+      "Surgery",
+      "Not resectable"
+     ],
+     [
+      "Radiotherapy",
+      "Temporary benefi"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ependymoma** arises near ventricles, often posterior fossa, and outcome depends heavily on complete resection; molecular groups differ by site and RELA or YAP1 fusion in supratentorial disease. **Atypical teratoid rhabdoid tumour** affects infants with **SMARCB1** loss and needs intensive multimodal therapy. **Craniopharyngioma** is histologically benign but morbid, causing visual and endocrine failure from its suprasellar site.",
+   "say": "Ependymoma arises near ventricles, often posterior fossa, and outcome depends heavily on complete resection; molecular groups differ by site and RELA or YAP1 fusion in supratentorial disease. Atypical teratoid rhabdoid tumour affects infants with SMARCB1 loss and needs intensive multimodal therapy. Craniopharyngioma is histologically benign but morbid, causing visual and endocrine failure from its suprasellar site.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Ependymoma",
+     "points": [
+      "Periventricular",
+      "Resection extent key",
+      "Focal RT often"
+     ]
+    },
+    "right": {
+     "title": "AT/RT",
+     "points": [
+      "Infants",
+      "SMARCB1 loss",
+      "Intensive therapy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Optic pathway gliomas associate with **neurofibromatosis type 1** and threaten vision; chemotherapy is preferred over radiotherapy, which risks second malignancy and vasculopathy in NF1. Endocrine tumours of the suprasellar region need hormone replacement, especially stress-dose steroids for adrenal insufficiency. Hydrocephalus may need endoscopic third ventriculostomy or shunt before or after tumour surgery.",
+   "say": "Optic pathway gliomas associate with neurofibromatosis type 1 and threaten vision; chemotherapy is preferred over radiotherapy, which risks second malignancy and vasculopathy in NF1. Endocrine tumours of the suprasellar region need hormone replacement, especially stress-dose steroids for adrenal insufficiency. Hydrocephalus may need endoscopic third ventriculostomy or shunt before or after tumour surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Issue",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Hydrocephalus",
+      "EVD, ETV or shunt"
+     ],
+     [
+      "Adrenal insufficiency",
+      "Stress-dose steroids"
+     ],
+     [
+      "NF1 glioma",
+      "Avoid RT if possibl"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Late effects dominate survivorship: neurocognitive impairment, endocrinopathy, hearing loss from platinum agents, vasculopathy and second malignancy after irradiation. **Proton therapy** reduces integral dose to normal brain in selected children. Rehabilitation, educational support, endocrine surveillance and hearing monitoring are planned from diagnosis, and molecular classification now guides trial entry for most malignant tumours.",
+   "say": "Late effects dominate survivorship: neurocognitive impairment, endocrinopathy, hearing loss from platinum agents, vasculopathy and second malignancy after irradiation. Proton therapy reduces integral dose to normal brain in selected children. Rehabilitation, educational support, endocrine surveillance and hearing monitoring are planned from diagnosis, and molecular classification now guides trial entry for most malignant tumours.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late effect",
+     "Monitor"
+    ],
+    "rows": [
+     [
+      "Cognition",
+      "School performance"
+     ],
+     [
+      "Endocrine",
+      "Growth, thyroid, puberty"
+     ],
+     [
+      "Hearing",
+      "After cisplatin"
+     ],
+     [
+      "Second tumour",
+      "After irradiatio"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Examination synthesis: morning vomiting, ataxia and head tilt in a child mean posterior fossa imaging. Cyst with mural nodule suggests pilocytic astrocytoma and BRAF; cerebellar tumour with spinal spread suggests medulloblastoma, where **WNT** is favourable and Group 3 MYC adverse. Pontine cranial nerve palsies suggest diffuse midline glioma, and SMARCB1 in an infant suggests AT/RT.",
+   "say": "Examination synthesis: morning vomiting, ataxia and head tilt in a child mean posterior fossa imaging. Cyst with mural nodule suggests pilocytic astrocytoma and BRAF; cerebellar tumour with spinal spread suggests medulloblastoma, where WNT is favourable and Group 3 MYC adverse. Pontine cranial nerve palsies suggest diffuse midline glioma, and SMARCB1 in an infant suggests AT/RT.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Tumour"
+    ],
+    "rows": [
+     [
+      "Cyst, mural nodule",
+      "Pilocytic astrocytoma"
+     ],
+     [
+      "Spinal drop metastases",
+      "Medulloblastoma"
+     ],
+     [
+      "Pontine signs",
+      "Diffuse midline glioma"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Children's Oncology Group (COG) CNS tumour protocols",
+  "SIOP (International Society of Paediatric Oncology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

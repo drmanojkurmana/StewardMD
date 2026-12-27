@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "module": "thor-pectus-deformity",
+ "subject": "ss-thoracic-surgery",
+ "title": "Pectus and Chest Wall Deformity",
+ "minutes": 14,
+ "steps": [
+  {
+   "tx": "**Pectus excavatum**, a sunken sternum, is the commonest congenital chest wall deformity, often worsening during the adolescent growth spurt. **Pectus carinatum** protrudes outward, and mixed or asymmetric forms occur. Most patients seek help for appearance and self-confidence, but severe excavatum compresses the heart, limits exercise and causes breathlessness and palpitations.",
+   "say": "Pectus excavatum, a sunken sternum, is the commonest congenital chest wall deformity, often worsening during the adolescent growth spurt. Pectus carinatum protrudes outward, and mixed or asymmetric forms occur. Most patients seek help for appearance and self-confidence, but severe excavatum compresses the heart, limits exercise and causes breathlessness and palpitations.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Pectus excavatum",
+     "points": [
+      "Sunken sternum",
+      "Commonest deformity",
+      "May compress heart"
+     ]
+    },
+    "right": {
+     "title": "Pectus carinatum",
+     "points": [
+      "Protruding sternum",
+      "Bracing often works",
+      "Surgery if rigid or severe"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Severity is measured on CT by the **Haller index**, the ratio of transverse chest width to sternum-to-spine distance; values above about **3.25** mark severe deformity. Echocardiography looks for right heart compression and mitral valve prolapse, and exercise testing documents limitation. Connective tissue disorders such as **Marfan syndrome** are screened for when features suggest them.",
+   "say": "Severity is measured on CT by the Haller index, the ratio of transverse chest width to sternum-to-spine distance; values above about 3.25 mark severe deformity. Echocardiography looks for right heart compression and mitral valve prolapse, and exercise testing documents limitation. Connective tissue disorders such as Marfan syndrome are screened for when features suggest them.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Assessment",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Haller index over 3.25",
+      "Severe excavatum"
+     ],
+     [
+      "Echocardiogram",
+      "Heart compression, valve prolapse"
+     ],
+     [
+      "Exercise testing",
+      "Objective limitation"
+     ],
+     [
+      "Marfan screen",
+      "Aorta and connective tissue"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The **Nuss procedure** passes a curved metal bar under the sternum through small side incisions and flips it to lift the sternum, leaving the bar for about **two to three years** while the chest remodels. It suits flexible adolescent chests best. Bar displacement, pain and, rarely, cardiac injury during passage are the feared complications, reduced by thoracoscopic guidance.",
+   "say": "The Nuss procedure passes a curved metal bar under the sternum through small side incisions and flips it to lift the sternum, leaving the bar for about two to three years while the chest remodels. It suits flexible adolescent chests best. Bar displacement, pain and, rarely, cardiac injury during passage are the feared complications, reduced by thoracoscopic guidance.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Thoracoscopic guidance"
+     },
+     {
+      "id": "b",
+      "label": "Bar passed under sternum"
+     },
+     {
+      "id": "c",
+      "label": "Flip to lift sternum"
+     },
+     {
+      "id": "d",
+      "label": "Bar stays two to three years"
+     },
+     {
+      "id": "e",
+      "label": "Removal as day case usually"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The **Ravitch procedure** resects deformed costal cartilages and osteotomises the sternum, fixing it in corrected position; it suits rigid adult chests, asymmetric deformity and failed Nuss repair. Modified techniques preserve growth centres in children to avoid acquired chest restriction. Choice between Nuss and Ravitch depends on age, rigidity, symmetry and surgeon experience.",
+   "say": "The Ravitch procedure resects deformed costal cartilages and osteotomises the sternum, fixing it in corrected position; it suits rigid adult chests, asymmetric deformity and failed Nuss repair. Modified techniques preserve growth centres in children to avoid acquired chest restriction. Choice between Nuss and Ravitch depends on age, rigidity, symmetry and surgeon experience.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Nuss",
+     "points": [
+      "Minimally invasive bar",
+      "Flexible adolescent chest",
+      "Bar removed after years"
+     ]
+    },
+    "right": {
+     "title": "Ravitch",
+     "points": [
+      "Cartilage resection, osteotomy",
+      "Rigid adult or asymmetric chest",
+      "No long-term bar"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Pectus carinatum** in a growing adolescent often responds to **external bracing** worn many hours daily, because the protruding cartilage is still pliable. Bracing fails in rigid adult deformity, where modified Ravitch repair is used. Compliance decides bracing success, so honest discussion with the teenager, not only parents, is essential before committing to months of wear.",
+   "say": "Pectus carinatum in a growing adolescent often responds to external bracing worn many hours daily, because the protruding cartilage is still pliable. Bracing fails in rigid adult deformity, where modified Ravitch repair is used. Compliance decides bracing success, so honest discussion with the teenager, not only parents, is essential before committing to months of wear.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Carinatum situation",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Adolescent, pliable",
+      "External brace, many hours daily"
+     ],
+     [
+      "Rigid adult",
+      "Surgical correction"
+     ],
+     [
+      "Poor brace compliance",
+      "Reconsider surgery timing"
+     ],
+     [
+      "Mixed deformity",
+      "Individualised surgical plan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Poland syndrome** combines absent pectoralis major with chest wall and hand anomalies on one side, treated by custom implant, muscle transfer or rib reconstruction for protection and appearance. **Sternal cleft** and ectopia cordis are rare newborn defects needing early specialist repair to cover the heart. Acquired deformity after childhood chest surgery or radiation is reconstructed individually.",
+   "say": "Poland syndrome combines absent pectoralis major with chest wall and hand anomalies on one side, treated by custom implant, muscle transfer or rib reconstruction for protection and appearance. Sternal cleft and ectopia cordis are rare newborn defects needing early specialist repair to cover the heart. Acquired deformity after childhood chest surgery or radiation is reconstructed individually.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Condition",
+     "Feature"
+    ],
+    "rows": [
+     [
+      "Poland syndrome",
+      "Absent pectoralis, hand anomaly"
+     ],
+     [
+      "Sternal cleft",
+      "Midline sternal gap, newborn"
+     ],
+     [
+      "Ectopia cordis",
+      "Heart outside chest, emergency"
+     ],
+     [
+      "Post-radiation deformity",
+      "Rigid, poor healing tissue"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Pain after Nuss repair is significant and managed with **regional blocks, cryoablation of intercostal nerves** in some centres, and multimodal analgesia. Early mobilisation and posture physiotherapy protect the correction. Metal allergy to bar components is screened by history; titanium bars suit nickel-sensitive patients. Contact sports are restricted while the bar is in place.",
+   "say": "Pain after Nuss repair is significant and managed with regional blocks, cryoablation of intercostal nerves in some centres, and multimodal analgesia. Early mobilisation and posture physiotherapy protect the correction. Metal allergy to bar components is screened by history; titanium bars suit nickel-sensitive patients. Contact sports are restricted while the bar is in place.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Regional block or cryoablation"
+     },
+     {
+      "id": "b",
+      "label": "Multimodal analgesia"
+     },
+     {
+      "id": "c",
+      "label": "Mobilise and posture training"
+     },
+     {
+      "id": "d",
+      "label": "No contact sports with bar"
+     },
+     {
+      "id": "e",
+      "label": "Bar removal at two to three years"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surgery timing balances growth and rigidity: repair is usually offered in **early to mid adolescence**, when the chest is still flexible but most growth is done, reducing recurrence. Operating too young risks recurrence with growth and acquired restriction; waiting into rigid adulthood makes correction harder and recovery slower. Psychological benefit is a legitimate outcome and is measured, not dismissed.",
+   "say": "Surgery timing balances growth and rigidity: repair is usually offered in early to mid adolescence, when the chest is still flexible but most growth is done, reducing recurrence. Operating too young risks recurrence with growth and acquired restriction; waiting into rigid adulthood makes correction harder and recovery slower. Psychological benefit is a legitimate outcome and is measured, not dismissed.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Timing",
+     "Trade-off"
+    ],
+    "rows": [
+     [
+      "Too young",
+      "Recurrence with growth"
+     ],
+     [
+      "Early-mid adolescence",
+      "Flexible chest, durable result"
+     ],
+     [
+      "Rigid adult",
+      "Harder correction, slower recovery"
+     ],
+     [
+      "Appearance concern",
+      "Valid indication, assess honestly"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Haller index above about 3.25 marks severe excavatum, Nuss bar repair suits flexible adolescents and stays two to three years, and Ravitch suits rigid or asymmetric chests. Carinatum braces well while pliable, Poland syndrome lacks pectoralis major, and Marfan screening, echo and exercise testing complete assessment before deformity surgery.",
+   "say": "High-yield for the exam: Haller index above about 3.25 marks severe excavatum, Nuss bar repair suits flexible adolescents and stays two to three years, and Ravitch suits rigid or asymmetric chests. Carinatum braces well while pliable, Poland syndrome lacks pectoralis major, and Marfan screening, echo and exercise testing complete assessment before deformity surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Haller threshold",
+      "Over about 3.25 severe"
+     ],
+     [
+      "Nuss bar duration",
+      "Two to three years"
+     ],
+     [
+      "Ravitch indication",
+      "Rigid adult, asymmetric"
+     ],
+     [
+      "Carinatum first line",
+      "Bracing in adolescents"
+     ],
+     [
+      "Poland syndrome",
+      "Absent pectoralis major"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESTS guidance on pectus deformity repair",
+  "STS guidance on chest wall deformity surgery",
+  "BTS guidance on restrictive chest wall disease assessment"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

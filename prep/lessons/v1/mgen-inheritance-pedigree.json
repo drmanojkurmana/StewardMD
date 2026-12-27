@@ -1,0 +1,263 @@
+{
+ "v": 1,
+ "module": "mgen-inheritance-pedigree",
+ "subject": "ss-medical-genetics",
+ "title": "Inheritance Patterns and Pedigree Analysis",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "A **pedigree** is drawn for at least 3 generations, with squares for males, circles for females, filled symbols for affected individuals, and an arrow marking the **proband**. Record ages, causes of death, miscarriages, consanguinity, and ancestry. The pedigree is a diagnostic test in itself: pattern, sex distribution, and severity across generations often narrow the inheritance mechanism before any laboratory test is ordered.",
+   "say": "A pedigree is drawn for at least 3 generations, with squares for males, circles for females, filled symbols for affected individuals, and an arrow marking the proband. Record ages, causes of death, miscarriages, consanguinity, and ancestry. The pedigree is a diagnostic test in itself: pattern, sex distribution, and severity across generations often narrow the inheritance mechanism before any laboratory test is ordered.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Symbol",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Square / circle",
+      "Male / female"
+     ],
+     [
+      "Filled symbol",
+      "Affected individual"
+     ],
+     [
+      "Arrow",
+      "Proband, first seen"
+     ],
+     [
+      "Double line",
+      "Consanguineous union"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In **autosomal dominant** inheritance, one altered copy causes disease, affected individuals appear in every generation, and males and females are equally affected. Each child of an affected heterozygote has a 50 percent chance of inheriting the variant. Male-to-male transmission confirms autosomal rather than X-linked inheritance. Examples include Huntington disease, Marfan syndrome, and neurofibromatosis type 1.",
+   "say": "In autosomal dominant inheritance, one altered copy causes disease, affected individuals appear in every generation, and males and females are equally affected. Each child of an affected heterozygote has a 50 percent chance of inheriting the variant. Male-to-male transmission confirms autosomal rather than X-linked inheritance. Examples include Huntington disease, Marfan syndrome, and neurofibromatosis type 1.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Autosomal dominant"
+    ],
+    "rows": [
+     [
+      "Generations",
+      "Every generation affected"
+     ],
+     [
+      "Sexes",
+      "Males and females equally"
+     ],
+     [
+      "Child risk",
+      "50 percent each pregnancy"
+     ],
+     [
+      "Clue",
+      "Male-to-male transmission"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In **autosomal recessive** inheritance, disease needs altered copies from both parents, who are usually healthy carriers. Each pregnancy carries a 25 percent chance of an affected child, 50 percent carrier, and 25 percent non-carrier. Affected siblings with unaffected parents, parental consanguinity, and founder populations point this way. Cystic fibrosis, beta thalassaemia, and spinal muscular atrophy follow this pattern.",
+   "say": "In autosomal recessive inheritance, disease needs altered copies from both parents, who are usually healthy carriers. Each pregnancy carries a 25 percent chance of an affected child, 50 percent carrier, and 25 percent non-carrier. Affected siblings with unaffected parents, parental consanguinity, and founder populations point this way. Cystic fibrosis, beta thalassaemia, and spinal muscular atrophy follow this pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Outcome per pregnancy",
+     "Chance"
+    ],
+    "rows": [
+     [
+      "Affected child",
+      "25 percent"
+     ],
+     [
+      "Carrier child",
+      "50 percent"
+     ],
+     [
+      "Non-carrier child",
+      "25 percent"
+     ],
+     [
+      "Parents",
+      "Usually healthy carriers"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In **X-linked recessive** inheritance, males are mainly affected because they have one X chromosome, while carrier females pass the variant to half their sons. There is no male-to-male transmission, since fathers give sons a Y chromosome. Duchenne muscular dystrophy and haemophilia A are classic examples. Carrier females can occasionally manifest disease through skewed X inactivation.",
+   "say": "In X-linked recessive inheritance, males are mainly affected because they have one X chromosome, while carrier females pass the variant to half their sons. There is no male-to-male transmission, since fathers give sons a Y chromosome. Duchenne muscular dystrophy and haemophilia A are classic examples. Carrier females can occasionally manifest disease through skewed X inactivation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Person",
+     "Risk pattern"
+    ],
+    "rows": [
+     [
+      "Son of carrier mother",
+      "50 percent affected"
+     ],
+     [
+      "Daughter of carrier",
+      "50 percent carrier"
+     ],
+     [
+      "Daughter of affected male",
+      "Obligate carrier"
+     ],
+     [
+      "Son of affected male",
+      "Not affected via father"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**X-linked dominant** disorders affect females more often, because females have 2 X chromosomes, but males may be more severely affected or non-viable, as in Rett syndrome and incontinentia pigmenti. An affected mother passes the variant to half her children of either sex. An affected father passes it to all daughters and no sons, a pattern that strongly suggests this mechanism.",
+   "say": "X-linked dominant disorders affect females more often, because females have 2 X chromosomes, but males may be more severely affected or non-viable, as in Rett syndrome and incontinentia pigmenti. An affected mother passes the variant to half her children of either sex. An affected father passes it to all daughters and no sons, a pattern that strongly suggests this mechanism.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "X-linked dominant",
+     "points": [
+      "Females more often affected",
+      "Affected mother: half children",
+      "Affected father: all daughters"
+     ]
+    },
+    "right": {
+     "title": "X-linked recessive",
+     "points": [
+      "Males mainly affected",
+      "Carrier mother: half sons",
+      "No male-to-male spread"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Several mechanisms distort simple patterns. **Incomplete penetrance** means a variant carrier stays healthy, as in some BRCA1 carriers. **Variable expressivity** means the same variant causes mild disease in one relative and severe disease in another. **Anticipation**, worsening severity or earlier onset in later generations, occurs in repeat expansion disorders such as myotonic dystrophy and Huntington disease.",
+   "say": "Several mechanisms distort simple patterns. Incomplete penetrance means a variant carrier stays healthy, as in some BRCA1 carriers. Variable expressivity means the same variant causes mild disease in one relative and severe disease in another. Anticipation, worsening severity or earlier onset in later generations, occurs in repeat expansion disorders such as myotonic dystrophy and Huntington disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Mechanism",
+     "Meaning",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Incomplete penetrance",
+      "Carrier stays healthy",
+      "BRCA1-related cancer"
+     ],
+     [
+      "Variable expressivity",
+      "Severity differs in family",
+      "Neurofibromatosis type 1"
+     ],
+     [
+      "Anticipation",
+      "Earlier, worse each generation",
+      "Myotonic dystrophy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A **de novo variant** arises new in the child, so parents test negative yet recurrence risk is not zero because of possible **gonadal mosaicism**, where a parent carries the variant only in some germ cells. Always confirm parentage assumptions sensitively before quoting low recurrence. Testing parents distinguishes inherited from de novo findings and directly changes risks for siblings and extended relatives.",
+   "say": "A de novo variant arises new in the child, so parents test negative yet recurrence risk is not zero because of possible gonadal mosaicism, where a parent carries the variant only in some germ cells. Always confirm parentage assumptions sensitively before quoting low recurrence. Testing parents distinguishes inherited from de novo findings and directly changes risks for siblings and extended relatives.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Child has pathogenic variant"
+     },
+     {
+      "id": "b",
+      "label": "Test both parents"
+     },
+     {
+      "id": "c",
+      "label": "Inherited: cascade test family"
+     },
+     {
+      "id": "d",
+      "label": "De novo: low but nonzero recurrence"
+     },
+     {
+      "id": "e",
+      "label": "Discuss gonadal mosaicism"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Risk figures must match the question asked. For an unaffected sibling of a child with recessive disease, carrier risk is 2 in 3 once affected status is excluded, not 1 in 2. Bayesian reasoning combines prior risk with test results, age, and family structure. Document the pedigree, the risks quoted, and the assumptions made, and offer cascade testing to at-risk relatives. In clinic, always redraw the pedigree at follow-up visits, because new births, deaths, and diagnoses in relatives can change the inheritance pattern, revise recurrence risks, and identify relatives who newly qualify for cascade testing and surveillance.",
+   "say": "Risk figures must match the question asked. For an unaffected sibling of a child with recessive disease, carrier risk is 2 in 3 once affected status is excluded, not 1 in 2. Bayesian reasoning combines prior risk with test results, age, and family structure. Document the pedigree, the risks quoted, and the assumptions made, and offer cascade testing to at-risk relatives. In clinic, always redraw the pedigree at follow-up visits, because new births, deaths, and diagnoses in relatives can change the inheritance pattern, revise recurrence risks, and identify relatives who newly qualify for cascade testing and surveillance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Question",
+     "Correct risk"
+    ],
+    "rows": [
+     [
+      "Both parents carriers, child affected",
+      "25 percent per pregnancy"
+     ],
+     [
+      "Unaffected sibling is a carrier",
+      "2 in 3"
+     ],
+     [
+      "Child of affected dominant parent",
+      "50 percent inherits variant"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ACMG practice resources on pedigree nomenclature",
+  "NSGC practice guidelines for genetic counselling",
+  "GeneReviews inheritance pattern reviews"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

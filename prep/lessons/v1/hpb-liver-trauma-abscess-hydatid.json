@@ -1,0 +1,301 @@
+{
+ "v": 1,
+ "module": "hpb-liver-trauma-abscess-hydatid",
+ "subject": "ss-hpb-surgery",
+ "title": "Liver Trauma, Abscess and Hydatid Disease",
+ "minutes": 12,
+ "steps": [
+  {
+   "tx": "The liver is the most commonly injured solid organ in abdominal trauma. **Haemodynamic stability**, not injury grade alone, decides management. Stable patients, even with high-grade injuries, are usually managed without surgery in a monitored setting with serial examination, haemoglobin checks and ready access to angiography and theatre.",
+   "say": "The liver is the most commonly injured solid organ in abdominal trauma. Haemodynamic stability, not injury grade alone, decides management. Stable patients, even with high-grade injuries, are usually managed without surgery in a monitored setting with serial examination, haemoglobin checks and ready access to angiography and theatre.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Liver injury"
+     },
+     {
+      "id": "b",
+      "label": "Stable or unstable"
+     },
+     {
+      "id": "c",
+      "label": "CT if stable"
+     },
+     {
+      "id": "d",
+      "label": "Observe, embolise or operate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Non-operative management** succeeds in most blunt liver injuries. Contrast blush or pseudoaneurysm on CT prompts angioembolisation. Failure signs are ongoing transfusion need, peritonism or rising lactate, and these mandate operation. Penetrating injuries with instability or peritonitis go straight to theatre; selected stable stab wounds can be observed or explored laparoscopically.",
+   "say": "Non-operative management succeeds in most blunt liver injuries. Contrast blush or pseudoaneurysm on CT prompts angioembolisation. Failure signs are ongoing transfusion need, peritonism or rising lactate, and these mandate operation. Penetrating injuries with instability or peritonitis go straight to theatre; selected stable stab wounds can be observed or explored laparoscopically.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Finding",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Stable, no blush",
+      "Observe, serial checks"
+     ],
+     [
+      "Contrast blush",
+      "Angioembolisation"
+     ],
+     [
+      "Peritonism",
+      "Operate"
+     ],
+     [
+      "Ongoing transfusion",
+      "Operat"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "At operation for bleeding, the priorities are packing, inflow occlusion and repair. **Perihepatic packing** with damage control, correction of coagulopathy, hypothermia and acidosis, and planned relook save lives in exsanguinating injury. Deep suturing and formal hepatectomy in a shocked patient usually worsen outcome; resection is for devitalised tissue once bleeding is controlled.",
+   "say": "At operation for bleeding, the priorities are packing, inflow occlusion and repair. Perihepatic packing with damage control, correction of coagulopathy, hypothermia and acidosis, and planned relook save lives in exsanguinating injury. Deep suturing and formal hepatectomy in a shocked patient usually worsen outcome; resection is for devitalised tissue once bleeding is controlled.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Damage control",
+     "points": [
+      "Pack and resuscitate",
+      "Correct lethal triad",
+      "Planned relook"
+     ]
+    },
+    "right": {
+     "title": "Definitive repair",
+     "points": [
+      "Only if stable",
+      "Debride dead tissue",
+      "Avoid major resection in shock"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Bile leak** after trauma or resection presents with bilious drain output, collection or peritonitis. Small leaks settle with drainage; persistent leaks need ERCP with sphincterotomy or stent to lower biliary pressure, and major duct injuries need surgical repair. Biloma is drained percutaneously and watched for infection.",
+   "say": "Bile leak after trauma or resection presents with bilious drain output, collection or peritonitis. Small leaks settle with drainage; persistent leaks need ERCP with sphincterotomy or stent to lower biliary pressure, and major duct injuries need surgical repair. Biloma is drained percutaneously and watched for infection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Leak type",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Small, drained",
+      "Observe"
+     ],
+     [
+      "Persistent leak",
+      "ERCP stent"
+     ],
+     [
+      "Biloma",
+      "Percutaneous drain"
+     ],
+     [
+      "Major duct injury",
+      "Surgical repai"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pyogenic liver abscess** arises from biliary obstruction, portal seeding from gut infection, or arterial spread. Patients present with fever, right upper quadrant pain and raised inflammatory markers. Treatment is broad-spectrum antibiotics plus percutaneous drainage for larger abscesses, and the source, such as gallstones or colonic pathology, must be sought and treated.",
+   "say": "Pyogenic liver abscess arises from biliary obstruction, portal seeding from gut infection, or arterial spread. Patients present with fever, right upper quadrant pain and raised inflammatory markers. Treatment is broad-spectrum antibiotics plus percutaneous drainage for larger abscesses, and the source, such as gallstones or colonic pathology, must be sought and treated.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Fever, right-sided pain"
+     },
+     {
+      "id": "b",
+      "label": "Image and culture"
+     },
+     {
+      "id": "c",
+      "label": "Antibiotics plus drainage"
+     },
+     {
+      "id": "d",
+      "label": "Find and treat source"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Amoebic liver abscess** follows Entamoeba histolytica dysentery, usually affects the right lobe, and contains anchovy-paste-like material. Metronidazole is the mainstay and most patients improve quickly. Aspiration is reserved for large abscesses, left-lobe lesions at risk of rupturing into the pericardium, diagnostic doubt or failure to improve.",
+   "say": "Amoebic liver abscess follows Entamoeba histolytica dysentery, usually affects the right lobe, and contains anchovy-paste-like material. Metronidazole is the mainstay and most patients improve quickly. Aspiration is reserved for large abscesses, left-lobe lesions at risk of rupturing into the pericardium, diagnostic doubt or failure to improve.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Point"
+    ],
+    "rows": [
+     [
+      "Right lobe usual",
+      "After dysentery"
+     ],
+     [
+      "Anchovy paste",
+      "Sterile necrotic material"
+     ],
+     [
+      "Metronidazole",
+      "Main treatment"
+     ],
+     [
+      "Left lobe, large",
+      "Aspirate, rupture ris"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hydatid disease** from Echinococcus granulosus forms cysts with daughter vesicles and a laminated membrane. Spillage can cause anaphylaxis and peritoneal seeding, so surgery uses scolicidal protection, avoids spillage, and removes the cyst contents and germinal layer, or resects the cyst entirely. Albendazole covers the perioperative period. PAIR, puncture-aspirate-inject-reaspirate, suits selected uncomplicated cysts.",
+   "say": "Hydatid disease from Echinococcus granulosus forms cysts with daughter vesicles and a laminated membrane. Spillage can cause anaphylaxis and peritoneal seeding, so surgery uses scolicidal protection, avoids spillage, and removes the cyst contents and germinal layer, or resects the cyst entirely. Albendazole covers the perioperative period. PAIR, puncture-aspirate-inject-reaspirate, suits selected uncomplicated cysts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Step",
+     "Reason"
+    ],
+    "rows": [
+     [
+      "Albendazole cover",
+      "Kill protoscolices"
+     ],
+     [
+      "Protect the field",
+      "Prevent seeding"
+     ],
+     [
+      "Scolicidal agent",
+      "Sterilise contents"
+     ],
+     [
+      "No spillage",
+      "Avoid anaphylaxi"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "After non-operative management, watch for **delayed complications**: biloma, abscess in devitalised tissue, pseudoaneurysm bleeding and haemobilia with pain, jaundice and gut bleeding. Repeat imaging is driven by fever, pain, falling haemoglobin or rising bilirubin. Most settle with drainage or embolisation; surgery is reserved for uncontrolled sepsis, bleeding or major duct disruption. Early recognition and timely drainage or embolisation prevent most of these late problems from becoming life threatening.",
+   "say": "After non-operative management, watch for delayed complications: biloma, abscess in devitalised tissue, pseudoaneurysm bleeding and haemobilia with pain, jaundice and gut bleeding. Repeat imaging is driven by fever, pain, falling haemoglobin or rising bilirubin. Most settle with drainage or embolisation; surgery is reserved for uncontrolled sepsis, bleeding or major duct disruption. Early recognition and timely drainage or embolisation prevent most of these late problems from becoming life threatening.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Delayed problem",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Biloma",
+      "Drain percutaneously"
+     ],
+     [
+      "Abscess",
+      "Drain plus antibiotics"
+     ],
+     [
+      "Pseudoaneurysm",
+      "Embolise"
+     ],
+     [
+      "Haemobilia",
+      "Angiography and coil"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Stability decides liver trauma management, and most blunt injuries are managed without surgery. Contrast blush means angioembolisation. Damage control packing beats formal resection in shock. Pyogenic abscess needs antibiotics, drainage and a source hunt. Amoebic abscess responds to metronidazole. Hydatid surgery must avoid spillage, with albendazole cover.",
+   "say": "High-yield for the exam: Stability decides liver trauma management, and most blunt injuries are managed without surgery. Contrast blush means angioembolisation. Damage control packing beats formal resection in shock. Pyogenic abscess needs antibiotics, drainage and a source hunt. Amoebic abscess responds to metronidazole. Hydatid surgery must avoid spillage, with albendazole cover.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Stable blunt injury",
+      "Non-operative care"
+     ],
+     [
+      "Contrast blush",
+      "Embolise"
+     ],
+     [
+      "Exsanguinating",
+      "Pack, damage control"
+     ],
+     [
+      "Pyogenic abscess",
+      "Drain plus antibiotics"
+     ],
+     [
+      "Hydatid",
+      "No spillage, albendazole"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "WSES guidelines on liver trauma",
+  "EASL Clinical Practice Guidelines on liver abscess and cystic lesions"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

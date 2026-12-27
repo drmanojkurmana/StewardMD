@@ -1,0 +1,295 @@
+{
+ "v": 1,
+ "module": "pho-non-hodgkin-lymphoma",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Non-Hodgkin Lymphoma in Children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "Childhood **non-Hodgkin lymphoma** is usually high grade and fast growing, unlike the indolent lymphomas of adults. Main types are **Burkitt lymphoma**, diffuse large B-cell lymphoma, lymphoblastic lymphoma and anaplastic large cell lymphoma. Rapid growth means diagnosis and staging must be swift, and **tumour lysis syndrome** prophylaxis starts as soon as the disease is suspected.",
+   "say": "Childhood non-Hodgkin lymphoma is usually high grade and fast growing, unlike the indolent lymphomas of adults. Main types are Burkitt lymphoma, diffuse large B-cell lymphoma, lymphoblastic lymphoma and anaplastic large cell lymphoma. Rapid growth means diagnosis and staging must be swift, and tumour lysis syndrome prophylaxis starts as soon as the disease is suspected.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Type",
+     "Hallmark"
+    ],
+    "rows": [
+     [
+      "Burkitt",
+      "MYC, starry sky"
+     ],
+     [
+      "Lymphoblastic",
+      "Mediastinal mass"
+     ],
+     [
+      "ALCL",
+      "ALK, CD30"
+     ],
+     [
+      "DLBCL",
+      "Mature B-cel"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Burkitt lymphoma** often presents as an abdominal mass, especially ileocaecal, or jaw tumour in endemic African disease linked to **Epstein-Barr virus** and malaria. Histology shows a **starry sky** pattern of macrophages among rapidly dividing B cells expressing CD20 and surface immunoglobulin. The defining translocation **t(8;14)** places **MYC** beside the immunoglobulin heavy-chain locus.",
+   "say": "Burkitt lymphoma often presents as an abdominal mass, especially ileocaecal, or jaw tumour in endemic African disease linked to Epstein-Barr virus and malaria. Histology shows a starry sky pattern of macrophages among rapidly dividing B cells expressing CD20 and surface immunoglobulin. The defining translocation t(8;14) places MYC beside the immunoglobulin heavy-chain locus.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Abdominal mass"
+     },
+     {
+      "id": "b",
+      "label": "Biopsy and flow"
+     },
+     {
+      "id": "c",
+      "label": "MYC rearrangement"
+     },
+     {
+      "id": "d",
+      "label": "Stage and CNS check"
+     },
+     {
+      "id": "e",
+      "label": "Start TLS prophylaxis"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**T-lymphoblastic lymphoma** commonly presents with a mediastinal mass, pleural effusion and superior vena cava obstruction, biologically overlapping T-ALL; the distinction rests on marrow blast percentage. Airway compression makes general anaesthesia hazardous, so the least invasive diagnostic sample, such as pleural fluid or node biopsy under local anaesthesia, is preferred when obstruction is significant.",
+   "say": "T-lymphoblastic lymphoma commonly presents with a mediastinal mass, pleural effusion and superior vena cava obstruction, biologically overlapping T-ALL; the distinction rests on marrow blast percentage. Airway compression makes general anaesthesia hazardous, so the least invasive diagnostic sample, such as pleural fluid or node biopsy under local anaesthesia, is preferred when obstruction is significant.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Danger",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Airway compression",
+      "Avoid GA if possible"
+     ],
+     [
+      "SVC obstruction",
+      "Sit up, urgent imaging"
+     ],
+     [
+      "Pleural effusion",
+      "Fluid for diagnosi"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anaplastic large cell lymphoma** expresses **CD30** strongly and usually carries an **ALK** rearrangement such as **NPM-ALK** from t(2;5). Children present with nodes, skin lesions, fever and sometimes bone or lung involvement. ALK-positive disease in children generally behaves better than ALK-negative disease in adults, and **brentuximab vedotin** or ALK inhibitors feature in relapsed settings.",
+   "say": "Anaplastic large cell lymphoma expresses CD30 strongly and usually carries an ALK rearrangement such as NPM-ALK from t(2;5). Children present with nodes, skin lesions, fever and sometimes bone or lung involvement. ALK-positive disease in children generally behaves better than ALK-negative disease in adults, and brentuximab vedotin or ALK inhibitors feature in relapsed settings.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "ALCL",
+     "points": [
+      "CD30 strong",
+      "ALK rearranged",
+      "Skin and nodes"
+     ]
+    },
+    "right": {
+     "title": "Hodgkin",
+     "points": [
+      "CD30 and CD15",
+      "Reed-Sternberg cells",
+      "Mediastinum common"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Staging includes imaging of chest, abdomen and pelvis, **bone marrow** and **cerebrospinal fluid** examination, lactate dehydrogenase as a burden marker, and assessment for tumour lysis. The **St Jude (Murphy) staging** system is used for childhood NHL. Central nervous system involvement and marrow disease upstage the child and intensify therapy, including intrathecal treatment.",
+   "say": "Staging includes imaging of chest, abdomen and pelvis, bone marrow and cerebrospinal fluid examination, lactate dehydrogenase as a burden marker, and assessment for tumour lysis. The St Jude (Murphy) staging system is used for childhood NHL. Central nervous system involvement and marrow disease upstage the child and intensify therapy, including intrathecal treatment.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Imaging"
+     },
+     {
+      "id": "b",
+      "label": "Marrow sample"
+     },
+     {
+      "id": "c",
+      "label": "CSF cytology"
+     },
+     {
+      "id": "d",
+      "label": "LDH and TLS labs"
+     },
+     {
+      "id": "e",
+      "label": "Murphy stage"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Mature B-cell NHL therapy is short, intensive, multi-agent chemotherapy with **rituximab** added in high-risk disease, plus intrathecal prophylaxis. Lymphoblastic lymphoma is treated on ALL-like prolonged regimens. Surgery is mainly diagnostic; extensive resection of Burkitt tumour delays chemotherapy and worsens outcome, except for emergencies such as perforation, obstruction or uncontrolled bleeding.",
+   "say": "Mature B-cell NHL therapy is short, intensive, multi-agent chemotherapy with rituximab added in high-risk disease, plus intrathecal prophylaxis. Lymphoblastic lymphoma is treated on ALL-like prolonged regimens. Surgery is mainly diagnostic; extensive resection of Burkitt tumour delays chemotherapy and worsens outcome, except for emergencies such as perforation, obstruction or uncontrolled bleeding.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Mature B-NHL",
+     "points": [
+      "Short intensive blocks",
+      "Rituximab if high risk",
+      "Intrathecal therapy"
+     ]
+    },
+    "right": {
+     "title": "Lymphoblastic",
+     "points": [
+      "ALL-like therapy",
+      "Long maintenance",
+      "CNS prophylaxis"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Tumour lysis syndrome** causes hyperkalaemia, hyperphosphataemia, hypocalcaemia, hyperuricaemia and acute kidney injury, classically in bulky Burkitt lymphoma. Prevention is vigorous hydration, allopurinol, and **rasburicase** for high-risk or established hyperuricaemia, with frequent electrolytes and strict fluid balance. Rasburicase is avoided or used cautiously in **G6PD deficiency** because of haemolysis and methaemoglobinaemia risk.",
+   "say": "Tumour lysis syndrome causes hyperkalaemia, hyperphosphataemia, hypocalcaemia, hyperuricaemia and acute kidney injury, classically in bulky Burkitt lymphoma. Prevention is vigorous hydration, allopurinol, and rasburicase for high-risk or established hyperuricaemia, with frequent electrolytes and strict fluid balance. Rasburicase is avoided or used cautiously in G6PD deficiency because of haemolysis and methaemoglobinaemia risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Electrolyte",
+     "Direction"
+    ],
+    "rows": [
+     [
+      "Potassium",
+      "High: cardiac risk"
+     ],
+     [
+      "Phosphate",
+      "High: calcium falls"
+     ],
+     [
+      "Uric acid",
+      "High: kidney injury"
+     ],
+     [
+      "Calcium",
+      "Low: tetany, seizure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Relapsed childhood NHL has a guarded outlook and needs biopsy confirmation, salvage chemotherapy and often **HSCT** or cellular therapy trials. Immune deficiency, including HIV and primary immunodeficiencies, predisposes to NHL and changes management. Survivorship focuses on anthracycline cardiac effects, alkylator infertility, renal injury from tumour lysis or methotrexate, and second malignancy screening.",
+   "say": "Relapsed childhood NHL has a guarded outlook and needs biopsy confirmation, salvage chemotherapy and often HSCT or cellular therapy trials. Immune deficiency, including HIV and primary immunodeficiencies, predisposes to NHL and changes management. Survivorship focuses on anthracycline cardiac effects, alkylator infertility, renal injury from tumour lysis or methotrexate, and second malignancy screening.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Relapse step",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Re-biopsy",
+      "Confirm type"
+     ],
+     [
+      "Salvage therapy",
+      "Regain remission"
+     ],
+     [
+      "HSCT or trial",
+      "Consolidate respons"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Examination synthesis: a rapidly enlarging abdominal mass with very high LDH is Burkitt lymphoma until proven otherwise, so start tumour lysis prophylaxis while arranging biopsy. A mediastinal mass with airway compression needs the least invasive diagnostic sample. Remember **MYC** for Burkitt, **ALK and CD30** for anaplastic large cell lymphoma, and ALL-like therapy for lymphoblastic lymphoma.",
+   "say": "Examination synthesis: a rapidly enlarging abdominal mass with very high LDH is Burkitt lymphoma until proven otherwise, so start tumour lysis prophylaxis while arranging biopsy. A mediastinal mass with airway compression needs the least invasive diagnostic sample. Remember MYC for Burkitt, ALK and CD30 for anaplastic large cell lymphoma, and ALL-like therapy for lymphoblastic lymphoma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Diagnosis"
+    ],
+    "rows": [
+     [
+      "Starry sky, MYC",
+      "Burkitt"
+     ],
+     [
+      "ALK, CD30",
+      "ALCL"
+     ],
+     [
+      "Mediastinum, T cells",
+      "Lymphoblastic"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Children's Oncology Group (COG) NHL protocols",
+  "SIOP (International Society of Paediatric Oncology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

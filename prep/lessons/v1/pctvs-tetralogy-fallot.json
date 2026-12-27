@@ -1,0 +1,332 @@
+{
+ "v": 1,
+ "module": "pctvs-tetralogy-fallot",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Tetralogy of Fallot: spells, repair and late pulmonary regurgitation",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "**Tetralogy of Fallot** combines a large malaligned ventricular septal defect, an overriding aorta, right ventricular outflow tract obstruction and right ventricular hypertrophy. The degree of outflow obstruction decides cyanosis: severe obstruction shunts right to left across the VSD, while mild obstruction gives a pink Fallot with left-to-right shunt and little or no cyanosis at presentation.",
+   "say": "Tetralogy of Fallot combines a large malaligned ventricular septal defect, an overriding aorta, right ventricular outflow tract obstruction and right ventricular hypertrophy. The degree of outflow obstruction decides cyanosis: severe obstruction shunts right to left across the VSD, while mild obstruction gives a pink Fallot with left-to-right shunt and little or no cyanosis at presentation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Component",
+     "Role"
+    ],
+    "rows": [
+     [
+      "Malaligned VSD",
+      "Non-restrictive shunt"
+     ],
+     [
+      "Overriding aorta",
+      "Receives both ventricles"
+     ],
+     [
+      "RV outflow obstruction",
+      "Decides cyanosis"
+     ],
+     [
+      "RV hypertrophy",
+      "Pressure-loaded ventricle"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A **hypercyanotic spell** is dynamic infundibular spasm plus falling systemic resistance, suddenly increasing right-to-left shunt. The infant becomes deeply cyanosed, irritable then limp, with a softer murmur because less blood crosses the outflow tract. Spells are a surgical urgency: repeated spells mean expedited complete repair or palliation, not reassurance and routine outpatient follow-up.",
+   "say": "A hypercyanotic spell is dynamic infundibular spasm plus falling systemic resistance, suddenly increasing right-to-left shunt. The infant becomes deeply cyanosed, irritable then limp, with a softer murmur because less blood crosses the outflow tract. Spells are a surgical urgency: repeated spells mean expedited complete repair or palliation, not reassurance and routine outpatient follow-up.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Trigger: crying, feeding"
+     },
+     {
+      "id": "b",
+      "label": "Infundibular spasm"
+     },
+     {
+      "id": "c",
+      "label": "Right-to-left shunt rises"
+     },
+     {
+      "id": "d",
+      "label": "Deep cyanosis, soft murmur"
+     },
+     {
+      "id": "e",
+      "label": "Expedite repair"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Spell treatment reverses the physiology: **knee-chest position** raises systemic resistance, oxygen and calming reduce demand, fluids support preload, **morphine** settles the infant, and a vasoconstrictor such as phenylephrine raises systemic pressure to force blood through the lungs. Beta blockade can reduce infundibular spasm. Avoid vasodilators and inotropes that worsen dynamic obstruction during a spell.",
+   "say": "Spell treatment reverses the physiology: knee-chest position raises systemic resistance, oxygen and calming reduce demand, fluids support preload, morphine settles the infant, and a vasoconstrictor such as phenylephrine raises systemic pressure to force blood through the lungs. Beta blockade can reduce infundibular spasm. Avoid vasodilators and inotropes that worsen dynamic obstruction during a spell.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Spell step",
+     "Physiology"
+    ],
+    "rows": [
+     [
+      "Knee-chest",
+      "Raises systemic resistance"
+     ],
+     [
+      "Oxygen, calm",
+      "Lowers demand"
+     ],
+     [
+      "Fluids",
+      "Supports preload"
+     ],
+     [
+      "Phenylephrine",
+      "Forces pulmonary flow"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Complete repair closes the VSD with a patch so the aorta receives only left ventricular blood, and relieves outflow obstruction by resecting infundibular muscle and often a **transannular patch** across a small pulmonary annulus. The price of a transannular patch is free pulmonary regurgitation, accepted in infancy to guarantee unobstructed outflow and abolish cyanosis after repair.",
+   "say": "Complete repair closes the VSD with a patch so the aorta receives only left ventricular blood, and relieves outflow obstruction by resecting infundibular muscle and often a transannular patch across a small pulmonary annulus. The price of a transannular patch is free pulmonary regurgitation, accepted in infancy to guarantee unobstructed outflow and abolish cyanosis after repair.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Valve-sparing repair",
+     "points": [
+      "Adequate annulus",
+      "Less pulmonary regurgitation",
+      "Risk residual obstruction"
+     ]
+    },
+    "right": {
+     "title": "Transannular patch",
+     "points": [
+      "Small annulus",
+      "Free pulmonary regurgitation",
+      "Unobstructed outflow"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Coronary anatomy can change the operation: an anomalous **left anterior descending artery from the right coronary** crossing the outflow tract forbids a standard transannular incision through it. Preoperative echo and, where needed, cross-sectional imaging or catheterisation must define coronary course, pulmonary artery size and any major aortopulmonary collaterals before committing to the repair strategy.",
+   "say": "Coronary anatomy can change the operation: an anomalous left anterior descending artery from the right coronary crossing the outflow tract forbids a standard transannular incision through it. Preoperative echo and, where needed, cross-sectional imaging or catheterisation must define coronary course, pulmonary artery size and any major aortopulmonary collaterals before committing to the repair strategy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Anatomy check",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Anomalous LAD crossing",
+      "Changes incision"
+     ],
+     [
+      "Pulmonary artery size",
+      "Patch or conduit plan"
+     ],
+     [
+      "Collaterals",
+      "Unifocalisation question"
+     ],
+     [
+      "Aortic arch side",
+      "Surgical approach"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Fallot with pulmonary atresia** is the extreme form with no antegrade pulmonary flow; survival depends on a duct or major aortopulmonary collateral arteries. Management is staged: secure pulmonary blood flow, unifocalise collaterals into a central pulmonary circulation, then close the VSD when the pulmonary vascular bed can accept full cardiac output at safe pressures after repair.",
+   "say": "Fallot with pulmonary atresia is the extreme form with no antegrade pulmonary flow; survival depends on a duct or major aortopulmonary collateral arteries. Management is staged: secure pulmonary blood flow, unifocalise collaterals into a central pulmonary circulation, then close the VSD when the pulmonary vascular bed can accept full cardiac output at safe pressures after repair.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "No antegrade flow"
+     },
+     {
+      "id": "b",
+      "label": "Duct or collaterals supply lungs"
+     },
+     {
+      "id": "c",
+      "label": "Unifocalise collaterals"
+     },
+     {
+      "id": "d",
+      "label": "Grow pulmonary bed"
+     },
+     {
+      "id": "e",
+      "label": "Close VSD when pressures allow"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Early after repair, a stiff hypertrophied right ventricle gives **restrictive physiology** with low cardiac output, pleural effusions and junctional ectopic tachycardia. Management supports preload, controls rhythm and temperature, and accepts a period of inotropic support while the ventricle remodels. Residual outflow obstruction or residual VSD must be excluded by echo if recovery stalls.",
+   "say": "Early after repair, a stiff hypertrophied right ventricle gives restrictive physiology with low cardiac output, pleural effusions and junctional ectopic tachycardia. Management supports preload, controls rhythm and temperature, and accepts a period of inotropic support while the ventricle remodels. Residual outflow obstruction or residual VSD must be excluded by echo if recovery stalls.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Post-repair issue",
+     "Response"
+    ],
+    "rows": [
+     [
+      "Restrictive RV",
+      "Preload, time, inotropes"
+     ],
+     [
+      "Junctional tachycardia",
+      "Cool, electrolytes, pacing"
+     ],
+     [
+      "Pleural effusions",
+      "Drain, diurese"
+     ],
+     [
+      "Stalled recovery",
+      "Echo for residual lesion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Late after transannular patch, chronic **pulmonary regurgitation** dilates the right ventricle, causing exercise intolerance, arrhythmia and sudden death risk. **Pulmonary valve replacement**, surgical or transcatheter, is timed by symptoms, ventricular size and function on magnetic resonance imaging, rather than waiting for irreversible dilatation. Lifelong follow-up also watches aortic root dilatation and residual shunts.",
+   "say": "Late after transannular patch, chronic pulmonary regurgitation dilates the right ventricle, causing exercise intolerance, arrhythmia and sudden death risk. Pulmonary valve replacement, surgical or transcatheter, is timed by symptoms, ventricular size and function on magnetic resonance imaging, rather than waiting for irreversible dilatation. Lifelong follow-up also watches aortic root dilatation and residual shunts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late problem",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Pulmonary regurgitation",
+      "MRI size and function"
+     ],
+     [
+      "RV dilatation",
+      "Valve replacement timing"
+     ],
+     [
+      "Arrhythmia",
+      "Rhythm surveillance"
+     ],
+     [
+      "Aortic root dilatation",
+      "Serial imaging"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Prenatal diagnosis changes planning: delivery at a cardiac centre, prostaglandin available if outflow obstruction is severe, and early echo to define coronary course and pulmonary arteries. Most babies still go home and return for elective repair in infancy, but duct-dependent or spell-prone babies stay inpatient and move to earlier repair or palliation.",
+   "say": "Prenatal diagnosis changes planning: delivery at a cardiac centre, prostaglandin available if outflow obstruction is severe, and early echo to define coronary course and pulmonary arteries. Most babies still go home and return for elective repair in infancy, but duct-dependent or spell-prone babies stay inpatient and move to earlier repair or palliation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Prenatal diagnosis"
+     },
+     {
+      "id": "b",
+      "label": "Deliver at cardiac centre"
+     },
+     {
+      "id": "c",
+      "label": "Echo coronaries, pulmonary arteries"
+     },
+     {
+      "id": "d",
+      "label": "Home if stable"
+     },
+     {
+      "id": "e",
+      "label": "Elective infancy repair"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AHA/ACC Guideline for the Management of Adults With Congenital Heart Disease (principles applied to surgical follow-up)",
+  "STS Congenital Heart Surgery Database congenital nomenclature and outcomes framework",
+  "EACTS congenital heart surgery guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,308 @@
+{
+ "v": 1,
+ "module": "pctvs-ebstein-tricuspid",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Ebstein anomaly and tricuspid valve surgery",
+ "minutes": 4,
+ "steps": [
+  {
+   "tx": "**Ebstein anomaly** is apical displacement of the septal and posterior tricuspid leaflets into the right ventricle, atrialising part of the ventricle and causing tricuspid regurgitation. The anterior leaflet is large and sail-like. Severity ranges from an incidental echo finding to a cyanosed, failing newborn with a huge right atrium and tiny functional ventricle.",
+   "say": "Ebstein anomaly is apical displacement of the septal and posterior tricuspid leaflets into the right ventricle, atrialising part of the ventricle and causing tricuspid regurgitation. The anterior leaflet is large and sail-like. Severity ranges from an incidental echo finding to a cyanosed, failing newborn with a huge right atrium and tiny functional ventricle.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Effect"
+    ],
+    "rows": [
+     [
+      "Leaflets displaced apically",
+      "Atrialised right ventricle"
+     ],
+     [
+      "Tricuspid regurgitation",
+      "Right heart volume overload"
+     ],
+     [
+      "Huge right atrium",
+      "Arrhythmia substrate"
+     ],
+     [
+      "Often ASD",
+      "Right-to-left cyanosis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Newborn presentation depends on regurgitation severity and pulmonary flow: severe forms have functional pulmonary atresia because the weak right ventricle cannot open the pulmonary valve against high neonatal resistance. Prostaglandin maintains ductal pulmonary flow while resistance falls, and many improve as pulmonary pressure drops over the first days to weeks of life.",
+   "say": "Newborn presentation depends on regurgitation severity and pulmonary flow: severe forms have functional pulmonary atresia because the weak right ventricle cannot open the pulmonary valve against high neonatal resistance. Prostaglandin maintains ductal pulmonary flow while resistance falls, and many improve as pulmonary pressure drops over the first days to weeks of life.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cyanosed newborn"
+     },
+     {
+      "id": "b",
+      "label": "Prostaglandin for duct flow"
+     },
+     {
+      "id": "c",
+      "label": "Pulmonary resistance falls"
+     },
+     {
+      "id": "d",
+      "label": "RV may open pulmonary valve"
+     },
+     {
+      "id": "e",
+      "label": "Reassess for surgery"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Associated problems drive management: atrial septal defect with cyanosis, **Wolff-Parkinson-White** accessory pathways causing supraventricular tachycardia, and right heart failure with hepatomegaly and exercise intolerance in older children. Maternal lithium exposure is a classic association in textbooks. Echo grading of displacement, regurgitation and ventricular size guides timing of intervention.",
+   "say": "Associated problems drive management: atrial septal defect with cyanosis, Wolff-Parkinson-White accessory pathways causing supraventricular tachycardia, and right heart failure with hepatomegaly and exercise intolerance in older children. Maternal lithium exposure is a classic association in textbooks. Echo grading of displacement, regurgitation and ventricular size guides timing of intervention.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Association",
+     "Action"
+    ],
+    "rows": [
+     [
+      "ASD with cyanosis",
+      "Close at repair"
+     ],
+     [
+      "WPW pathway",
+      "Ablation planning"
+     ],
+     [
+      "Right heart failure",
+      "Valve surgery timing"
+     ],
+     [
+      "Lithium exposure",
+      "Classic association"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Surgery is indicated for symptomatic cyanosis, heart failure, deteriorating exercise capacity, progressive right heart dilatation or arrhythmia. The modern **cone reconstruction** detaches and rotates leaflet tissue to create a competent valve at the true annulus, plicates atrialised ventricle and closes the ASD. Good leaflet tissue, especially anterior leaflet mobility, predicts success.",
+   "say": "Surgery is indicated for symptomatic cyanosis, heart failure, deteriorating exercise capacity, progressive right heart dilatation or arrhythmia. The modern cone reconstruction detaches and rotates leaflet tissue to create a competent valve at the true annulus, plicates atrialised ventricle and closes the ASD. Good leaflet tissue, especially anterior leaflet mobility, predicts success.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Symptoms or dilatation"
+     },
+     {
+      "id": "b",
+      "label": "Assess leaflet tissue"
+     },
+     {
+      "id": "c",
+      "label": "Cone reconstruction"
+     },
+     {
+      "id": "d",
+      "label": "Plicate atrialised RV"
+     },
+     {
+      "id": "e",
+      "label": "Close ASD, address rhythm"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "When the right ventricle is too small or weak for a full biventricular repair, a **one-and-a-half ventricle repair** adds a bidirectional Glenn to unload the right heart while keeping pulsatile pulmonary flow. In the sickest newborns with no effective forward flow, single-ventricle palliation with right heart exclusion is a salvage pathway in specialist centres.",
+   "say": "When the right ventricle is too small or weak for a full biventricular repair, a one-and-a-half ventricle repair adds a bidirectional Glenn to unload the right heart while keeping pulsatile pulmonary flow. In the sickest newborns with no effective forward flow, single-ventricle palliation with right heart exclusion is a salvage pathway in specialist centres.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Cone repair",
+     "points": [
+      "Adequate RV and leaflets",
+      "Biventricular circulation",
+      "Competent tricuspid valve"
+     ]
+    },
+    "right": {
+     "title": "One-and-a-half repair",
+     "points": [
+      "Small or weak RV",
+      "Glenn unloads right heart",
+      "Keeps some pulsatile flow"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Arrhythmia management is inseparable from valve surgery: accessory pathways should be mapped and ablated, ideally before or during surgery, because atrial dilatation plus pathways cause dangerous tachycardia and sudden death risk. Postoperative atrial arrhythmia remains common, and anticoagulation is considered with atrial dilatation, sluggish flow or documented thrombus in the right heart.",
+   "say": "Arrhythmia management is inseparable from valve surgery: accessory pathways should be mapped and ablated, ideally before or during surgery, because atrial dilatation plus pathways cause dangerous tachycardia and sudden death risk. Postoperative atrial arrhythmia remains common, and anticoagulation is considered with atrial dilatation, sluggish flow or documented thrombus in the right heart.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Rhythm issue",
+     "Plan"
+    ],
+    "rows": [
+     [
+      "Accessory pathway",
+      "Map and ablate"
+     ],
+     [
+      "Atrial dilatation",
+      "Arrhythmia surveillance"
+     ],
+     [
+      "Sluggish right heart",
+      "Consider anticoagulation"
+     ],
+     [
+      "Sudden death risk",
+      "Electrophysiology input"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Tricuspid valve replacement is a last resort in children because prostheses do not grow, bioprostheses degenerate, and mechanical valves in low-pressure right circulation thrombose and demand anticoagulation. Repair preserving native tissue is therefore strongly preferred, accepting mild residual regurgitation over a prosthesis in a growing child whenever haemodynamics allow that compromise.",
+   "say": "Tricuspid valve replacement is a last resort in children because prostheses do not grow, bioprostheses degenerate, and mechanical valves in low-pressure right circulation thrombose and demand anticoagulation. Repair preserving native tissue is therefore strongly preferred, accepting mild residual regurgitation over a prosthesis in a growing child whenever haemodynamics allow that compromise.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Repair preferred",
+     "points": [
+      "Native tissue grows",
+      "No anticoagulation",
+      "Accept mild regurgitation"
+     ]
+    },
+    "right": {
+     "title": "Replacement last resort",
+     "points": [
+      "Fixed size prosthesis",
+      "Degeneration or thrombosis",
+      "Anticoagulation burden"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Exam synthesis: displaced tricuspid leaflets, atrialised ventricle, huge right atrium, cyanosis through an ASD and WPW tachycardia spell Ebstein anomaly. Stabilise the newborn with prostaglandin, repair with cone reconstruction when symptomatic or dilating, add Glenn if the ventricle is inadequate, and always deal with accessory pathways and rhythm.",
+   "say": "Exam synthesis: displaced tricuspid leaflets, atrialised ventricle, huge right atrium, cyanosis through an ASD and WPW tachycardia spell Ebstein anomaly. Stabilise the newborn with prostaglandin, repair with cone reconstruction when symptomatic or dilating, add Glenn if the ventricle is inadequate, and always deal with accessory pathways and rhythm.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Answer"
+    ],
+    "rows": [
+     [
+      "Displaced leaflets",
+      "Ebstein anomaly"
+     ],
+     [
+      "WPW plus cyanosis",
+      "Ebstein with ASD"
+     ],
+     [
+      "Modern repair",
+      "Cone reconstruction"
+     ],
+     [
+      "Weak RV option",
+      "One-and-a-half repair"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Pregnancy and adult follow-up in Ebstein anomaly need rhythm, saturation, right heart size and valve function reviewed before conception, because volume load and arrhythmia risk rise in pregnancy. Many repaired patients do well, but unrepaired severe regurgitation with cyanosis and accessory pathways is a high-risk combination needing specialist congenital and electrophysiology care.",
+   "say": "Pregnancy and adult follow-up in Ebstein anomaly need rhythm, saturation, right heart size and valve function reviewed before conception, because volume load and arrhythmia risk rise in pregnancy. Many repaired patients do well, but unrepaired severe regurgitation with cyanosis and accessory pathways is a high-risk combination needing specialist congenital and electrophysiology care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pre-pregnancy check",
+     "Risk addressed"
+    ],
+    "rows": [
+     [
+      "Rhythm, pathways",
+      "Tachycardia in pregnancy"
+     ],
+     [
+      "Saturation, ASD",
+      "Cyanosis, paradoxical embolus"
+     ],
+     [
+      "Right heart size",
+      "Volume load tolerance"
+     ],
+     [
+      "Valve function",
+      "Failure risk"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AHA/ACC Guideline for the Management of Adults With Congenital Heart Disease (principles applied to surgical follow-up)",
+  "STS Congenital Heart Surgery Database congenital nomenclature and outcomes framework",
+  "EACTS congenital heart surgery guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

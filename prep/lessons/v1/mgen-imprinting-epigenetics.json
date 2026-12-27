@@ -1,0 +1,261 @@
+{
+ "v": 1,
+ "module": "mgen-imprinting-epigenetics",
+ "subject": "ss-medical-genetics",
+ "title": "Imprinting and Epigenetic Disorders",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Genomic imprinting** silences one parental copy of certain genes through methylation marks set in egg or sperm. Only the maternal or paternal copy is expressed, so deletions, uniparental disomy, or imprinting defects cause disease depending on parent of origin. Imprints are erased and reset each generation according to the sex of the transmitting parent.",
+   "say": "Genomic imprinting silences one parental copy of certain genes through methylation marks set in egg or sperm. Only the maternal or paternal copy is expressed, so deletions, uniparental disomy, or imprinting defects cause disease depending on parent of origin. Imprints are erased and reset each generation according to the sex of the transmitting parent.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Normal imprinting",
+     "points": [
+      "One parental copy silenced",
+      "Methylation marks parent of origin",
+      "Reset each generation by sex"
+     ]
+    },
+    "right": {
+     "title": "Imprinting disorder causes",
+     "points": [
+      "Deletion of active copy",
+      "Uniparental disomy, both copies one parent",
+      "Imprinting centre defect"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Prader-Willi syndrome** results from loss of paternal gene expression on chromosome 15q11-13: neonatal hypotonia and feeding difficulty, then hyperphagia, obesity, short stature, hypogonadism, and intellectual disability. **Angelman syndrome** results from loss of maternal UBE3A expression in brain: severe intellectual disability, absent speech, happy affect, ataxia, and epilepsy. Same region, opposite parent of origin, different syndromes.",
+   "say": "Prader-Willi syndrome results from loss of paternal gene expression on chromosome 15q11-13: neonatal hypotonia and feeding difficulty, then hyperphagia, obesity, short stature, hypogonadism, and intellectual disability. Angelman syndrome results from loss of maternal UBE3A expression in brain: severe intellectual disability, absent speech, happy affect, ataxia, and epilepsy. Same region, opposite parent of origin, different syndromes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Parent copy lost",
+     "Hallmarks"
+    ],
+    "rows": [
+     [
+      "Prader-Willi",
+      "Paternal expression lost",
+      "Hypotonia then hyperphagia, obesity"
+     ],
+     [
+      "Angelman",
+      "Maternal UBE3A lost",
+      "Severe disability, happy affect, ataxia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Mechanisms matter for recurrence. Paternal deletion causing Prader-Willi is usually de novo with low recurrence; maternal uniparental disomy also low; imprinting centre deletions can recur at high risk when transmitted by the relevant parent. Methylation testing diagnoses most Prader-Willi and Angelman cases first, then mechanism testing refines recurrence and cascade implications for relatives.",
+   "say": "Mechanisms matter for recurrence. Paternal deletion causing Prader-Willi is usually de novo with low recurrence; maternal uniparental disomy also low; imprinting centre deletions can recur at high risk when transmitted by the relevant parent. Methylation testing diagnoses most Prader-Willi and Angelman cases first, then mechanism testing refines recurrence and cascade implications for relatives.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Suspected Prader-Willi or Angelman"
+     },
+     {
+      "id": "b",
+      "label": "Methylation testing first"
+     },
+     {
+      "id": "c",
+      "label": "Determine mechanism: deletion, UPD, imprinting defect"
+     },
+     {
+      "id": "d",
+      "label": "Recurrence risk by mechanism"
+     },
+     {
+      "id": "e",
+      "label": "Cascade testing where indicated"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Beckwith-Wiedemann syndrome** is an overgrowth imprinting disorder of chromosome 11p15 with macrosomia, macroglossia, omphalocele, hemihypertrophy, and embryonal tumour risk including Wilms tumour and hepatoblastoma. Tumour surveillance with abdominal ultrasound and alpha-fetoprotein in early childhood is standard. Molecular subtype refines tumour risk and recurrence, since some mechanisms are inherited imprinting centre variants.",
+   "say": "Beckwith-Wiedemann syndrome is an overgrowth imprinting disorder of chromosome 11p15 with macrosomia, macroglossia, omphalocele, hemihypertrophy, and embryonal tumour risk including Wilms tumour and hepatoblastoma. Tumour surveillance with abdominal ultrasound and alpha-fetoprotein in early childhood is standard. Molecular subtype refines tumour risk and recurrence, since some mechanisms are inherited imprinting centre variants.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Beckwith-Wiedemann feature",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Overgrowth, macroglossia, omphalocele",
+      "Methylation testing 11p15"
+     ],
+     [
+      "Wilms tumour risk",
+      "Serial abdominal ultrasound surveillance"
+     ],
+     [
+      "Hepatoblastoma risk",
+      "Alpha-fetoprotein monitoring early childhood"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Silver-Russell syndrome** is the growth-restriction counterpart, often from loss of methylation on 11p15 paternal copy or maternal uniparental disomy of chromosome 7, with prenatal and postnatal growth failure, relative macrocephaly, triangular face, and body asymmetry. Growth hormone therapy and feeding support are considered. Comparing Beckwith-Wiedemann overgrowth with Silver-Russell restriction teaches parent-of-origin dosage effects.",
+   "say": "Silver-Russell syndrome is the growth-restriction counterpart, often from loss of methylation on 11p15 paternal copy or maternal uniparental disomy of chromosome 7, with prenatal and postnatal growth failure, relative macrocephaly, triangular face, and body asymmetry. Growth hormone therapy and feeding support are considered. Comparing Beckwith-Wiedemann overgrowth with Silver-Russell restriction teaches parent-of-origin dosage effects.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Beckwith-Wiedemann",
+     "points": [
+      "Overgrowth, macrosomia",
+      "Macroglossia, omphalocele",
+      "Embryonal tumour risk"
+     ]
+    },
+    "right": {
+     "title": "Silver-Russell",
+     "points": [
+      "Growth restriction pre and postnatal",
+      "Relative macrocephaly, triangular face",
+      "Feeding difficulty, asymmetry"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Uniparental disomy** means both copies of a chromosome come from one parent. Heterodisomy inherits both homologues, isodisomy duplicates one homologue and can unmask recessive variants. UPD of imprinted chromosomes 6, 7, 11, 14, 15, and 20 causes recognised syndromes; UPD elsewhere may still matter through recessive disease. SNP microarray regions of homozygosity can reveal isodisomy.",
+   "say": "Uniparental disomy means both copies of a chromosome come from one parent. Heterodisomy inherits both homologues, isodisomy duplicates one homologue and can unmask recessive variants. UPD of imprinted chromosomes 6, 7, 11, 14, 15, and 20 causes recognised syndromes; UPD elsewhere may still matter through recessive disease. SNP microarray regions of homozygosity can reveal isodisomy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "UPD type",
+     "Mechanism",
+     "Risk"
+    ],
+    "rows": [
+     [
+      "Heterodisomy",
+      "Both homologues from one parent",
+      "Imprinting disorder if imprinted chromosome"
+     ],
+     [
+      "Isodisomy",
+      "One homologue duplicated",
+      "Recessive variant unmasking plus imprinting"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Transient neonatal diabetes from chromosome 6q24 imprinting defects, Temple and Kagami-Ogata syndromes from chromosome 14 imprinting, and pseudohypoparathyroidism from GNAS imprinting show imprinting across medicine. Parent-of-origin history taking matters: same variant causes different disease depending on transmitting parent, as in GNAS where maternal transmission causes hormone resistance and paternal causes isolated skeletal features.",
+   "say": "Transient neonatal diabetes from chromosome 6q24 imprinting defects, Temple and Kagami-Ogata syndromes from chromosome 14 imprinting, and pseudohypoparathyroidism from GNAS imprinting show imprinting across medicine. Parent-of-origin history taking matters: same variant causes different disease depending on transmitting parent, as in GNAS where maternal transmission causes hormone resistance and paternal causes isolated skeletal features.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Disorder",
+     "Imprinting clue"
+    ],
+    "rows": [
+     [
+      "Transient neonatal diabetes",
+      "6q24 paternal overexpression"
+     ],
+     [
+      "Pseudohypoparathyroidism",
+      "GNAS maternal transmission, hormone resistance"
+     ],
+     [
+      "Temple syndrome",
+      "Chromosome 14 maternal UPD pattern"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Epigenetic testing needs tissue awareness: methylation patterns differ between blood, buccal, and affected tissues, and mosaic imprinting defects may be missed in blood. Assisted reproduction slightly raises imprinting disorder rates in epidemiological studies, counselled without alarm. Epigenetic variants are not DNA sequence changes, so exome sequencing alone misses them; methylation-specific testing is required when phenotype suggests imprinting disease. Imprinting clinics coordinate growth, feeding, endocrine, developmental, and tumour surveillance according to syndrome and molecular subtype, updating plans as children age and as mechanism testing refines recurrence risks for parents, siblings, and wider relatives.",
+   "say": "Epigenetic testing needs tissue awareness: methylation patterns differ between blood, buccal, and affected tissues, and mosaic imprinting defects may be missed in blood. Assisted reproduction slightly raises imprinting disorder rates in epidemiological studies, counselled without alarm. Epigenetic variants are not DNA sequence changes, so exome sequencing alone misses them; methylation-specific testing is required when phenotype suggests imprinting disease. Imprinting clinics coordinate growth, feeding, endocrine, developmental, and tumour surveillance according to syndrome and molecular subtype, updating plans as children age and as mechanism testing refines recurrence risks for parents, siblings, and wider relatives.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Phenotype suggests imprinting disorder"
+     },
+     {
+      "id": "b",
+      "label": "Order methylation-specific testing"
+     },
+     {
+      "id": "c",
+      "label": "Consider tissue mosaicism if negative"
+     },
+     {
+      "id": "d",
+      "label": "Determine mechanism for recurrence"
+     },
+     {
+      "id": "e",
+      "label": "Counsel parent-of-origin risks"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ACMG practice resources on imprinting disorders",
+  "GeneReviews imprinting disorder chapters",
+  "ESHRE guidance on imprinting and assisted reproduction"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

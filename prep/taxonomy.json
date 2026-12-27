@@ -17620,7 +17620,7 @@
         {
          "id": "sob-anatomy-development",
          "name": {
-          "en": "Embryology of the Urogenital System, M\u00fcllerian Anomalies and Pelvic Anatomy"
+          "en": "Embryology of the Urogenital System, Müllerian Anomalies and Pelvic Anatomy"
          },
          "size": "m"
         },
@@ -19606,6 +19606,140 @@
           "en": "Urological Physics: Optics, Electrosurgery Modalities, Laser Physics and Laparoscopic Access"
          },
          "size": "l"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ss-medical-genetics",
+     "code": "mgen",
+     "name": {
+      "en": "Medical Genetics"
+     },
+     "ex": [
+      "neet-ss",
+      "ini-ss"
+     ],
+     "medmcqa": null,
+     "sections": [
+      {
+       "id": "mgen-ss-neet",
+       "name": {
+        "en": "NEET-SS Medical Genetics"
+       },
+       "modules": [
+        {
+         "id": "mgen-inheritance-pedigree",
+         "name": {
+          "en": "Inheritance Patterns and Pedigree Analysis"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-cytogenetics-karyotype",
+         "name": {
+          "en": "Cytogenetics and Karyotyping"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-microarray-cnv",
+         "name": {
+          "en": "Chromosomal Microarray and Copy Number Variants"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-sequencing-variant-interpretation",
+         "name": {
+          "en": "Sequencing and Variant Interpretation"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-cancer-genetics",
+         "name": {
+          "en": "Cancer Genetics and Hereditary Cancer Syndromes"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-prenatal-screening-diagnosis",
+         "name": {
+          "en": "Prenatal Screening and Diagnosis"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-newborn-screening-iem",
+         "name": {
+          "en": "Newborn Screening and Inborn Errors of Metabolism"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-neurogenetics",
+         "name": {
+          "en": "Neurogenetics"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-cardiogenetics",
+         "name": {
+          "en": "Cardiogenetics"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-dysmorphology-skeletal",
+         "name": {
+          "en": "Dysmorphology and Skeletal Dysplasias"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-reproductive-pgt",
+         "name": {
+          "en": "Reproductive Genetics and Preimplantation Genetic Testing"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-imprinting-epigenetics",
+         "name": {
+          "en": "Imprinting and Epigenetic Disorders"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-mitochondrial",
+         "name": {
+          "en": "Mitochondrial Disorders"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-pharmacogenomics",
+         "name": {
+          "en": "Pharmacogenomics"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-counselling-ethics-consent",
+         "name": {
+          "en": "Genetic Counselling, Ethics and Consent"
+         },
+         "size": "m"
+        },
+        {
+         "id": "mgen-population-carrier-screening",
+         "name": {
+          "en": "Population and Carrier Screening"
+         },
+         "size": "m"
         }
        ]
       }
@@ -26644,6 +26778,542 @@
        ]
       }
      ]
+    },
+    {
+     "id": "ss-hpb-surgery",
+     "code": "hpb",
+     "name": {
+      "en": "Hepato-Pancreato Biliary Surgery"
+     },
+     "ex": [
+      "neet-ss",
+      "ini-ss"
+     ],
+     "medmcqa": null,
+     "sections": [
+      {
+       "id": "hpb-ss-neet",
+       "name": {
+        "en": "NEET-SS HPB Surgery"
+       },
+       "modules": [
+        {
+         "id": "hpb-liver-anatomy-segments",
+         "name": {
+          "en": "Liver Anatomy and Couinaud Segments"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-liver-resection-techniques",
+         "name": {
+          "en": "Liver Resection Techniques"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-hcc-surgery",
+         "name": {
+          "en": "Hepatocellular Carcinoma Surgery"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-colorectal-liver-metastases",
+         "name": {
+          "en": "Colorectal Liver Metastases"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-benign-liver-lesions",
+         "name": {
+          "en": "Benign Liver Lesions"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-liver-trauma-abscess-hydatid",
+         "name": {
+          "en": "Liver Trauma, Abscess and Hydatid Disease"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-portal-hypertension-surgery",
+         "name": {
+          "en": "Portal Hypertension Surgery"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-liver-transplant",
+         "name": {
+          "en": "Liver Transplantation"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-gallbladder-cancer",
+         "name": {
+          "en": "Gallbladder Cancer"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-cholangiocarcinoma",
+         "name": {
+          "en": "Cholangiocarcinoma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-bile-duct-injury-strictures",
+         "name": {
+          "en": "Bile Duct Injury and Strictures"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-choledochal-cyst-biliary",
+         "name": {
+          "en": "Choledochal Cyst and Biliary Disease"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-acute-pancreatitis-surgical",
+         "name": {
+          "en": "Acute Pancreatitis: Surgical Aspects"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-chronic-pancreatitis-surgery",
+         "name": {
+          "en": "Chronic Pancreatitis Surgery"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-pancreatic-cancer-whipple",
+         "name": {
+          "en": "Pancreatic Cancer and the Whipple Operation"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hpb-pancreatic-cystic-net",
+         "name": {
+          "en": "Pancreatic Cystic Lesions and Neuroendocrine Tumours"
+         },
+         "size": "m"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ss-thoracic-surgery",
+     "code": "thor",
+     "name": {
+      "en": "Thoracic Surgery"
+     },
+     "ex": [
+      "neet-ss",
+      "ini-ss"
+     ],
+     "medmcqa": null,
+     "sections": [
+      {
+       "id": "thor-ss-neet",
+       "name": {
+        "en": "NEET-SS Thoracic Surgery"
+       },
+       "modules": [
+        {
+         "id": "thor-lung-cancer-staging",
+         "name": {
+          "en": "Lung Cancer Staging and Resectability"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-lung-resection-vats",
+         "name": {
+          "en": "Lung Resection and VATS"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-mediastinal-tumours",
+         "name": {
+          "en": "Mediastinal Tumours"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-thymoma-myasthenia",
+         "name": {
+          "en": "Thymoma and Myasthenia Gravis"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-pleural-empyema-mesothelioma",
+         "name": {
+          "en": "Pleural Disease: Empyema and Mesothelioma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-pneumothorax-bullae",
+         "name": {
+          "en": "Pneumothorax and Bullous Disease"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-chest-wall-reconstruction",
+         "name": {
+          "en": "Chest Wall Tumours and Reconstruction"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-tracheal-surgery",
+         "name": {
+          "en": "Tracheal Surgery"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-oesophageal-thoracic",
+         "name": {
+          "en": "Thoracic Oesophageal Surgery"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-diaphragm",
+         "name": {
+          "en": "Diaphragm Surgery"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-lung-transplant-volume",
+         "name": {
+          "en": "Lung Transplantation and Volume Reduction"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-thoracic-trauma",
+         "name": {
+          "en": "Thoracic Trauma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-infections-tb-aspergilloma",
+         "name": {
+          "en": "Thoracic Infections: Tuberculosis and Aspergilloma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-carcinoid-net",
+         "name": {
+          "en": "Carcinoid and Neuroendocrine Tumours"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-pectus-deformity",
+         "name": {
+          "en": "Pectus and Chest Wall Deformity"
+         },
+         "size": "m"
+        },
+        {
+         "id": "thor-perioperative-air-leak",
+         "name": {
+          "en": "Perioperative Care and Air Leak"
+         },
+         "size": "m"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ss-paediatric-ctvs",
+     "code": "pctvs",
+     "name": {
+      "en": "Paediatric Cardiothoracic Vascular Surgery"
+     },
+     "ex": [
+      "neet-ss",
+      "ini-ss"
+     ],
+     "medmcqa": null,
+     "sections": [
+      {
+       "id": "pctvs-ss-neet",
+       "name": {
+        "en": "NEET-SS Paediatric CTVS"
+       },
+       "modules": [
+        {
+         "id": "pctvs-asd-vsd-pda",
+         "name": {
+          "en": "Left-to-right shunts: ASD, VSD and PDA closure"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-avsd",
+         "name": {
+          "en": "Atrioventricular septal defect: complete and partial repair"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-tetralogy-fallot",
+         "name": {
+          "en": "Tetralogy of Fallot: spells, repair and late pulmonary regurgitation"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-tga-arterial-switch",
+         "name": {
+          "en": "Transposition of the great arteries and the arterial switch"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-tapvc",
+         "name": {
+          "en": "Total anomalous pulmonary venous connection: obstructed emergency"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-single-ventricle-fontan",
+         "name": {
+          "en": "Single ventricle pathway: Glenn, Fontan and failing Fontan"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-coarctation-arch",
+         "name": {
+          "en": "Coarctation and aortic arch obstruction in the newborn"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-hlhs-norwood",
+         "name": {
+          "en": "Hypoplastic left heart syndrome and the Norwood pathway"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-truncus-pa-vsd",
+         "name": {
+          "en": "Truncus arteriosus and pulmonary atresia with VSD"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-ebstein-tricuspid",
+         "name": {
+          "en": "Ebstein anomaly and tricuspid valve surgery"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-alcapa-coronary",
+         "name": {
+          "en": "ALCAPA and congenital coronary anomalies"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-vascular-ring-tracheal",
+         "name": {
+          "en": "Vascular rings, slings and tracheal compression"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-ecmo-cardiac",
+         "name": {
+          "en": "Cardiac ECMO in children: indications, cannulation and weaning"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-perioperative-icu",
+         "name": {
+          "en": "Perioperative cardiac ICU: low output, crises and rhythm"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-cath-hybrid-interventions",
+         "name": {
+          "en": "Catheter and hybrid interventions in congenital heart disease"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pctvs-shunts-banding-palliation",
+         "name": {
+          "en": "Shunts, banding and staged palliation principles"
+         },
+         "size": "m"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ss-endocrine-surgery",
+     "code": "endsurg",
+     "name": {
+      "en": "Endocrine Surgery"
+     },
+     "ex": [
+      "neet-ss",
+      "ini-ss"
+     ],
+     "medmcqa": null,
+     "sections": [
+      {
+       "id": "endsurg-ss-neet",
+       "name": {
+        "en": "NEET-SS Endocrine Surgery"
+       },
+       "modules": [
+        {
+         "id": "endsurg-thyroid-nodule-cancer",
+         "name": {
+          "en": "Thyroid Nodule and Thyroid Cancer"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-toxic-goitre-graves",
+         "name": {
+          "en": "Toxic Goitre and Graves Disease"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-thyroidectomy-rln-complications",
+         "name": {
+          "en": "Thyroidectomy, Recurrent Laryngeal Nerve and Complications"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-primary-hyperparathyroidism",
+         "name": {
+          "en": "Primary Hyperparathyroidism"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-secondary-tertiary-parathyroid",
+         "name": {
+          "en": "Secondary and Tertiary Hyperparathyroidism"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-adrenal-incidentaloma",
+         "name": {
+          "en": "Adrenal Incidentaloma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-pheochromocytoma-paraganglioma",
+         "name": {
+          "en": "Phaeochromocytoma and Paraganglioma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-cushing-conn-adrenal",
+         "name": {
+          "en": "Cushing Syndrome and Conn Syndrome: Adrenal Causes"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-adrenocortical-cancer",
+         "name": {
+          "en": "Adrenocortical Carcinoma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-insulinoma-pancreatic-net",
+         "name": {
+          "en": "Insulinoma and Pancreatic Neuroendocrine Tumours"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-gep-net-surgery",
+         "name": {
+          "en": "Gastroenteropancreatic Neuroendocrine Tumour Surgery"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-men-hereditary-syndromes",
+         "name": {
+          "en": "MEN and Hereditary Endocrine Syndromes"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-neuroendocrine-liver-metastases",
+         "name": {
+          "en": "Neuroendocrine Liver Metastases"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-pituitary-transsphenoidal",
+         "name": {
+          "en": "Pituitary Tumours and Transsphenoidal Surgery"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-reoperative-neck-central",
+         "name": {
+          "en": "Reoperative Neck and Central Compartment Surgery"
+         },
+         "size": "m"
+        },
+        {
+         "id": "endsurg-intraop-pth-nerve-monitoring",
+         "name": {
+          "en": "Intraoperative PTH and Nerve Monitoring"
+         },
+         "size": "m"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -27027,6 +27697,140 @@
        ]
       }
      ]
+    },
+    {
+     "id": "ss-paediatric-hemato-oncology",
+     "code": "pho",
+     "name": {
+      "en": "Paediatric Hemato Oncology"
+     },
+     "ex": [
+      "neet-ss",
+      "ini-ss"
+     ],
+     "medmcqa": null,
+     "sections": [
+      {
+       "id": "pho-ss-neet",
+       "name": {
+        "en": "NEET-SS Paediatric Hemato Oncology"
+       },
+       "modules": [
+        {
+         "id": "pho-all",
+         "name": {
+          "en": "Acute Lymphoblastic Leukaemia"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-aml",
+         "name": {
+          "en": "Acute Myeloid Leukaemia"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-cml-mpn-mds",
+         "name": {
+          "en": "CML, Myeloproliferative Neoplasms and MDS"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-hodgkin-lymphoma",
+         "name": {
+          "en": "Hodgkin Lymphoma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-non-hodgkin-lymphoma",
+         "name": {
+          "en": "Non-Hodgkin Lymphoma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-neuroblastoma",
+         "name": {
+          "en": "Neuroblastoma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-wilms-abdominal-tumours",
+         "name": {
+          "en": "Wilms Tumour and Abdominal Tumours"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-germ-cell-tumours",
+         "name": {
+          "en": "Germ Cell Tumours"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-bone-tumours",
+         "name": {
+          "en": "Bone Tumours: Osteosarcoma and Ewing Sarcoma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-soft-tissue-rhabdomyosarcoma",
+         "name": {
+          "en": "Rhabdomyosarcoma and Soft Tissue Sarcomas"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-retinoblastoma",
+         "name": {
+          "en": "Retinoblastoma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-cns-tumours",
+         "name": {
+          "en": "Central Nervous System Tumours"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-benign-haematology-thalassemia",
+         "name": {
+          "en": "Benign Haematology and Thalassaemia"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-bleeding-clotting-disorders",
+         "name": {
+          "en": "Bleeding and Clotting Disorders"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-hsct-supportive-care",
+         "name": {
+          "en": "HSCT and Supportive Care"
+         },
+         "size": "m"
+        },
+        {
+         "id": "pho-late-effects-survivorship",
+         "name": {
+          "en": "Late Effects and Survivorship"
+         },
+         "size": "m"
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -27370,6 +28174,140 @@
           "en": "Skull base, larynx and neck surgery"
          },
          "size": "l"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ss-head-neck-oncology",
+     "code": "hnonc",
+     "name": {
+      "en": "Head and Neck Oncology"
+     },
+     "ex": [
+      "neet-ss",
+      "ini-ss"
+     ],
+     "medmcqa": null,
+     "sections": [
+      {
+       "id": "hnonc-ss-neet",
+       "name": {
+        "en": "NEET-SS Head and Neck Oncology"
+       },
+       "modules": [
+        {
+         "id": "hnonc-oral-cavity",
+         "name": {
+          "en": "Oral Cavity Cancer"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-oropharynx-hpv",
+         "name": {
+          "en": "HPV-Positive Oropharynx Cancer"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-nasopharynx",
+         "name": {
+          "en": "Nasopharyngeal Carcinoma"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-larynx",
+         "name": {
+          "en": "Larynx Cancer"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-hypopharynx",
+         "name": {
+          "en": "Hypopharynx Cancer"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-sinonasal-skullbase",
+         "name": {
+          "en": "Sinonasal and Skull Base Tumours"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-salivary-glands",
+         "name": {
+          "en": "Salivary Gland Cancer"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-thyroid-cancer",
+         "name": {
+          "en": "Thyroid Cancer"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-neck-nodes-unknown-primary",
+         "name": {
+          "en": "Neck Nodes and Unknown Primary"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-skin-melanoma",
+         "name": {
+          "en": "Cutaneous Cancer and Melanoma of Head and Neck"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-reconstruction-flaps",
+         "name": {
+          "en": "Reconstruction and Flaps After Head and Neck Ablation"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-radiotherapy-chemoradiation",
+         "name": {
+          "en": "Radiotherapy and Chemoradiation"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-systemic-immunotherapy",
+         "name": {
+          "en": "Systemic Therapy and Immunotherapy in Head and Neck Cancer"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-staging-imaging-biomarkers",
+         "name": {
+          "en": "Staging, Imaging and Biomarkers"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-margins-pathology",
+         "name": {
+          "en": "Margins and Pathology"
+         },
+         "size": "m"
+        },
+        {
+         "id": "hnonc-salvage-survivorship",
+         "name": {
+          "en": "Salvage, Survivorship and Palliative Care"
+         },
+         "size": "m"
         }
        ]
       }

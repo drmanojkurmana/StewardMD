@@ -1,0 +1,255 @@
+{
+ "v": 1,
+ "module": "mgen-dysmorphology-skeletal",
+ "subject": "ss-medical-genetics",
+ "title": "Dysmorphology and Skeletal Dysplasias",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Dysmorphology** assessment records growth, head size, facial features, hands, feet, skin, and internal anomalies, distinguishing malformations, deformations, and disruptions. Patterns of minor anomalies point to syndromes, while a single minor anomaly is usually insignificant. Photographs with consent, measurements plotted on charts, and family resemblance assessment prevent overcalling normal familial features as syndromic.",
+   "say": "Dysmorphology assessment records growth, head size, facial features, hands, feet, skin, and internal anomalies, distinguishing malformations, deformations, and disruptions. Patterns of minor anomalies point to syndromes, while a single minor anomaly is usually insignificant. Photographs with consent, measurements plotted on charts, and family resemblance assessment prevent overcalling normal familial features as syndromic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Term",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Malformation",
+      "Intrinsic developmental error, e.g. cleft palate"
+     ],
+     [
+      "Deformation",
+      "External force, e.g. positional talipes"
+     ],
+     [
+      "Disruption",
+      "Destruction of normal tissue, e.g. amniotic bands"
+     ],
+     [
+      "Sequence",
+      "Cascade from one primary defect"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Recognisable syndromes speed diagnosis: **Down syndrome** hypotonia and upslanting fissures; **Noonan syndrome** webbed neck, low hairline, pulmonary stenosis; **Williams syndrome** elfin facies and friendly affect; **Smith-Magenis** flat occiput and self-hugging; **Mowat-Wilson** hypertelorism and happy affect with Hirschsprung disease. Targeted testing or microarray and exome sequencing confirm clinical impressions.",
+   "say": "Recognisable syndromes speed diagnosis: Down syndrome hypotonia and upslanting fissures; Noonan syndrome webbed neck, low hairline, pulmonary stenosis; Williams syndrome elfin facies and friendly affect; Smith-Magenis flat occiput and self-hugging; Mowat-Wilson hypertelorism and happy affect with Hirschsprung disease. Targeted testing or microarray and exome sequencing confirm clinical impressions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Clues"
+    ],
+    "rows": [
+     [
+      "Noonan",
+      "Webbed neck, pulmonary stenosis, short stature"
+     ],
+     [
+      "Williams",
+      "Elfin facies, SVAS, friendly affect"
+     ],
+     [
+      "Mowat-Wilson",
+      "Hypertelorism, Hirschsprung, happy affect"
+     ],
+     [
+      "Smith-Magenis",
+      "Flat occiput, self-hug, sleep disturbance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Skeletal dysplasias** are classified by radiology, proportions, and genetics. Short-limb dwarfism divides into rhizomelic proximal shortening, mesomelic middle segment, and acromelic distal shortening. Trunk versus limb proportions, skull shape, spine, hands, and epiphyseal changes guide diagnosis. A skeletal survey with expert radiology review is central, alongside molecular testing with dysplasia gene panels.",
+   "say": "Skeletal dysplasias are classified by radiology, proportions, and genetics. Short-limb dwarfism divides into rhizomelic proximal shortening, mesomelic middle segment, and acromelic distal shortening. Trunk versus limb proportions, skull shape, spine, hands, and epiphyseal changes guide diagnosis. A skeletal survey with expert radiology review is central, alongside molecular testing with dysplasia gene panels.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Shortening type",
+     "Segment affected",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Rhizomelic",
+      "Proximal limb",
+      "Achondroplasia humerus, femur"
+     ],
+     [
+      "Mesomelic",
+      "Middle segment",
+      "Mesomelic dysplasias, forearms"
+     ],
+     [
+      "Acromelic",
+      "Hands and feet",
+      "Acromesomelic dysplasias"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Achondroplasia** from FGFR3 gain-of-function variants causes rhizomelic shortening, macrocephaly, frontal bossing, midface hypoplasia, and trident hands, with normal intelligence usually. Complications include foramen magnum stenosis in infancy, sleep apnoea, otitis media, spinal stenosis, and bowed legs. Most cases are de novo dominant; children of 2 affected parents risk lethal homozygous disease. Growth charts are condition-specific.",
+   "say": "Achondroplasia from FGFR3 gain-of-function variants causes rhizomelic shortening, macrocephaly, frontal bossing, midface hypoplasia, and trident hands, with normal intelligence usually. Complications include foramen magnum stenosis in infancy, sleep apnoea, otitis media, spinal stenosis, and bowed legs. Most cases are de novo dominant; children of 2 affected parents risk lethal homozygous disease. Growth charts are condition-specific.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Achondroplasia issue",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Foramen magnum stenosis",
+      "Infant MRI and neurosurgical review"
+     ],
+     [
+      "Sleep apnoea, otitis media",
+      "ENT and sleep surveillance"
+     ],
+     [
+      "Spinal stenosis",
+      "Neurology and orthopaedic follow-up"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Osteogenesis imperfecta** from collagen type I genes COL1A1 and COL1A2 causes bone fragility, blue sclerae, dentinogenesis imperfecta, hearing loss, and short stature in severe forms. Fractures with minimal trauma raise safeguarding differentials that genetics and radiology help resolve. Bisphosphonates, physiotherapy, orthopaedic rodding, hearing and dental surveillance form multidisciplinary care. Inheritance is usually dominant, with recessive forms also recognised.",
+   "say": "Osteogenesis imperfecta from collagen type I genes COL1A1 and COL1A2 causes bone fragility, blue sclerae, dentinogenesis imperfecta, hearing loss, and short stature in severe forms. Fractures with minimal trauma raise safeguarding differentials that genetics and radiology help resolve. Bisphosphonates, physiotherapy, orthopaedic rodding, hearing and dental surveillance form multidisciplinary care. Inheritance is usually dominant, with recessive forms also recognised.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Osteogenesis imperfecta clues",
+     "points": [
+      "Recurrent low-trauma fractures",
+      "Blue sclerae, brittle teeth",
+      "Family history of fragility"
+     ]
+    },
+    "right": {
+     "title": "Consider also",
+     "points": [
+      "Non-accidental injury assessment",
+      "Rickets and metabolic bone disease",
+      "Radiology pattern review"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Marfan syndrome** and related connective tissue disorders show tall stature, arachnodactyly, pectus deformity, scoliosis, lens dislocation, and aortic dilatation. **Ehlers-Danlos syndromes** feature skin hyperextensibility, joint hypermobility, and tissue fragility, with vascular type carrying arterial rupture risk. **Stickler syndrome** combines myopia, retinal detachment risk, cleft palate, hearing loss, and early arthritis from collagen variants.",
+   "say": "Marfan syndrome and related connective tissue disorders show tall stature, arachnodactyly, pectus deformity, scoliosis, lens dislocation, and aortic dilatation. Ehlers-Danlos syndromes feature skin hyperextensibility, joint hypermobility, and tissue fragility, with vascular type carrying arterial rupture risk. Stickler syndrome combines myopia, retinal detachment risk, cleft palate, hearing loss, and early arthritis from collagen variants.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Disorder",
+     "Signature"
+    ],
+    "rows": [
+     [
+      "Marfan, FBN1",
+      "Tall, lens dislocation, aortic dilatation"
+     ],
+     [
+      "Vascular EDS, COL3A1",
+      "Thin skin, arterial rupture"
+     ],
+     [
+      "Stickler, collagen II/XI",
+      "Myopia, retinal detachment, cleft palate"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Craniosynostosis syndromes fuse skull sutures prematurely: **Apert syndrome** with syndactyly, **Crouzon syndrome** with proptosis and midface hypoplasia, **Muenke syndrome** with coronal synostosis and hearing loss, largely FGFR-related. Raised intracranial pressure, airway obstruction, and eye exposure need craniofacial team care. Isolated sagittal synostosis is often non-syndromic with lower recurrence risk.",
+   "say": "Craniosynostosis syndromes fuse skull sutures prematurely: Apert syndrome with syndactyly, Crouzon syndrome with proptosis and midface hypoplasia, Muenke syndrome with coronal synostosis and hearing loss, largely FGFR-related. Raised intracranial pressure, airway obstruction, and eye exposure need craniofacial team care. Isolated sagittal synostosis is often non-syndromic with lower recurrence risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Distinguishing feature"
+    ],
+    "rows": [
+     [
+      "Apert",
+      "Complex syndactyly of hands and feet"
+     ],
+     [
+      "Crouzon",
+      "Proptosis, midface hypoplasia, normal hands"
+     ],
+     [
+      "Muenke",
+      "Coronal synostosis, sensorineural hearing loss"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Evaluation pathway: detailed phenotype and pedigree, growth and proportions, skeletal survey if dysplasia suspected, microarray for syndromic developmental delay, targeted or panel sequencing for recognisable patterns, and exome for undiagnosed syndromes. Management is anticipatory: surveillance checklists per syndrome, therapy and education support, family cascade testing, and reproductive counselling. Avoid attributing every feature to one diagnosis when dual pathology is possible. Syndrome diagnosis should be revisited when new features appear, growth deviates from condition-specific charts, or development differs from expectations, because dual diagnoses and evolving phenotypes can change surveillance, therapy, education support, and recurrence counselling for the family.",
+   "say": "Evaluation pathway: detailed phenotype and pedigree, growth and proportions, skeletal survey if dysplasia suspected, microarray for syndromic developmental delay, targeted or panel sequencing for recognisable patterns, and exome for undiagnosed syndromes. Management is anticipatory: surveillance checklists per syndrome, therapy and education support, family cascade testing, and reproductive counselling. Avoid attributing every feature to one diagnosis when dual pathology is possible. Syndrome diagnosis should be revisited when new features appear, growth deviates from condition-specific charts, or development differs from expectations, because dual diagnoses and evolving phenotypes can change surveillance, therapy, education support, and recurrence counselling for the family.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Detailed phenotype and pedigree"
+     },
+     {
+      "id": "b",
+      "label": "Growth, proportions, skeletal survey"
+     },
+     {
+      "id": "c",
+      "label": "Microarray or gene panel testing"
+     },
+     {
+      "id": "d",
+      "label": "Syndrome surveillance checklist"
+     },
+     {
+      "id": "e",
+      "label": "Family cascade and counselling"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ACMG practice resources on dysmorphology evaluation",
+  "GeneReviews skeletal dysplasia chapters",
+  "Nosology of genetic skeletal disorders"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "v": 1,
+ "module": "pho-bone-tumours",
+ "subject": "ss-paediatric-hemato-oncology",
+ "title": "Bone Tumours: Osteosarcoma and Ewing Sarcoma",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "The two main malignant bone tumours of adolescence are **osteosarcoma** and **Ewing sarcoma**. Persistent bone pain, night pain, swelling or a mass near a joint in a teenager must not be dismissed as sports injury. Plain radiograph is the first test, and referral to a specialist bone tumour centre should precede biopsy so the tract can be excised later.",
+   "say": "The two main malignant bone tumours of adolescence are osteosarcoma and Ewing sarcoma. Persistent bone pain, night pain, swelling or a mass near a joint in a teenager must not be dismissed as sports injury. Plain radiograph is the first test, and referral to a specialist bone tumour centre should precede biopsy so the tract can be excised later.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Persistent bone pain"
+     },
+     {
+      "id": "b",
+      "label": "Plain radiograph"
+     },
+     {
+      "id": "c",
+      "label": "Urgent specialist referral"
+     },
+     {
+      "id": "d",
+      "label": "Planned biopsy tract"
+     },
+     {
+      "id": "e",
+      "label": "Staging"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Osteosarcoma** favours the **metaphysis** of long bones around the knee, distal femur and proximal tibia, and the proximal humerus. Radiographs show bone destruction with new bone formation, **sunburst** periosteal reaction and **Codman triangle**. Histology shows malignant cells producing **osteoid**. Predispositions include hereditary retinoblastoma, Li-Fraumeni syndrome and prior radiotherapy to bone.",
+   "say": "Osteosarcoma favours the metaphysis of long bones around the knee, distal femur and proximal tibia, and the proximal humerus. Radiographs show bone destruction with new bone formation, sunburst periosteal reaction and Codman triangle. Histology shows malignant cells producing osteoid. Predispositions include hereditary retinoblastoma, Li-Fraumeni syndrome and prior radiotherapy to bone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Osteosarcoma"
+    ],
+    "rows": [
+     [
+      "Site",
+      "Metaphysis, around knee"
+     ],
+     [
+      "X-ray",
+      "Sunburst, Codman triangle"
+     ],
+     [
+      "Histology",
+      "Malignant osteoi"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ewing sarcoma** favours the **diaphysis** and flat bones such as pelvis and ribs, often with fever and raised inflammatory markers mimicking osteomyelitis. Radiographs may show **onion-skin** periosteal reaction and a large soft tissue mass. Tumour cells are small round blue cells expressing **CD99**, with **EWSR1-FLI1** fusion from **t(11;22)** in most cases.",
+   "say": "Ewing sarcoma favours the diaphysis and flat bones such as pelvis and ribs, often with fever and raised inflammatory markers mimicking osteomyelitis. Radiographs may show onion-skin periosteal reaction and a large soft tissue mass. Tumour cells are small round blue cells expressing CD99, with EWSR1-FLI1 fusion from t(11;22) in most cases.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Osteosarcoma",
+     "points": [
+      "Metaphysis",
+      "Osteoid production",
+      "Sunburst reaction"
+     ]
+    },
+    "right": {
+     "title": "Ewing sarcoma",
+     "points": [
+      "Diaphysis, flat bones",
+      "CD99, EWSR1-FLI1",
+      "Onion-skin reaction",
+      "Fever common"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Staging needs MRI of the whole involved bone for local extent and skip lesions, CT chest for **lung metastases**, the commonest metastatic site, and bone scan or PET for other bone disease. **Lactate dehydrogenase** and alkaline phosphatase carry prognostic information. Metastatic disease at presentation, especially bone metastases, worsens outlook in both tumour types substantially.",
+   "say": "Staging needs MRI of the whole involved bone for local extent and skip lesions, CT chest for lung metastases, the commonest metastatic site, and bone scan or PET for other bone disease. Lactate dehydrogenase and alkaline phosphatase carry prognostic information. Metastatic disease at presentation, especially bone metastases, worsens outlook in both tumour types substantially.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Test",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "MRI whole bone",
+      "Local extent, skip lesions"
+     ],
+     [
+      "CT chest",
+      "Lung metastases"
+     ],
+     [
+      "PET or bone scan",
+      "Other bone site"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Osteosarcoma therapy is **MAP** chemotherapy: high-dose methotrexate, doxorubicin and cisplatin, given before and after surgery. **Histological necrosis** after preoperative chemotherapy is a strong prognostic factor. Radiotherapy has little role because osteosarcoma is relatively radioresistant, reserved for unresectable sites such as some axial tumours or palliation of painful metastases in selected children.",
+   "say": "Osteosarcoma therapy is MAP chemotherapy: high-dose methotrexate, doxorubicin and cisplatin, given before and after surgery. Histological necrosis after preoperative chemotherapy is a strong prognostic factor. Radiotherapy has little role because osteosarcoma is relatively radioresistant, reserved for unresectable sites such as some axial tumours or palliation of painful metastases in selected children.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "MAP chemotherapy"
+     },
+     {
+      "id": "b",
+      "label": "Surgery"
+     },
+     {
+      "id": "c",
+      "label": "Necrosis assessment"
+     },
+     {
+      "id": "d",
+      "label": "More chemotherapy"
+     },
+     {
+      "id": "e",
+      "label": "Surveillance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Ewing sarcoma is both chemo and **radiosensitive**. Therapy uses alternating **VDC and IE** cycles (vincristine, doxorubicin, cyclophosphamide with ifosfamide and etoposide), plus local control by surgery, radiotherapy or both. Choice of local control balances cure against late effects: radiotherapy in a young child risks growth disturbance and second malignancy, so surgery is preferred when margins allow.",
+   "say": "Ewing sarcoma is both chemo and radiosensitive. Therapy uses alternating VDC and IE cycles (vincristine, doxorubicin, cyclophosphamide with ifosfamide and etoposide), plus local control by surgery, radiotherapy or both. Choice of local control balances cure against late effects: radiotherapy in a young child risks growth disturbance and second malignancy, so surgery is preferred when margins allow.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Surgery favoured",
+     "points": [
+      "Resectable with margins",
+      "Young child",
+      "Avoid RT late effects"
+     ]
+    },
+    "right": {
+     "title": "Radiotherapy favoured",
+     "points": [
+      "Unresectable site",
+      "Positive margins",
+      "Axial tumour"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Limb salvage** with endoprosthesis or allograft is preferred over amputation when oncologically safe, preserving function in most children. Rotationplasty is an option for tumours around the knee in young children. Rehabilitation, prosthetic support and psychological care are integral, and sporting expectations need honest discussion because endoprostheses restrict high-impact activity and may need revision surgery.",
+   "say": "Limb salvage with endoprosthesis or allograft is preferred over amputation when oncologically safe, preserving function in most children. Rotationplasty is an option for tumours around the knee in young children. Rehabilitation, prosthetic support and psychological care are integral, and sporting expectations need honest discussion because endoprostheses restrict high-impact activity and may need revision surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Option",
+     "Note"
+    ],
+    "rows": [
+     [
+      "Endoprosthesis",
+      "Limb salvage, revisions"
+     ],
+     [
+      "Rotationplasty",
+      "Durable, functional"
+     ],
+     [
+      "Amputation",
+      "When margins deman"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Late effects include anthracycline cardiomyopathy, cisplatin hearing loss, ifosfamide renal injury, alkylator infertility and second malignancy, plus prosthesis complications. Relapse most often involves lungs; resectable lung metastases may be removed. **Benign bone lesions** such as osteochondroma, simple bone cyst and Langerhans cell histiocytosis enter the differential and need specialist radiology review.",
+   "say": "Late effects include anthracycline cardiomyopathy, cisplatin hearing loss, ifosfamide renal injury, alkylator infertility and second malignancy, plus prosthesis complications. Relapse most often involves lungs; resectable lung metastases may be removed. Benign bone lesions such as osteochondroma, simple bone cyst and Langerhans cell histiocytosis enter the differential and need specialist radiology review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late effect",
+     "Cause"
+    ],
+    "rows": [
+     [
+      "Cardiomyopathy",
+      "Doxorubicin"
+     ],
+     [
+      "Hearing loss",
+      "Cisplatin"
+     ],
+     [
+      "Renal injury",
+      "Ifosfamide"
+     ],
+     [
+      "Infertility",
+      "Alkylator"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Examination synthesis: metaphysis, sunburst and osteoid mean osteosarcoma and MAP chemotherapy; diaphysis, onion-skin, CD99 and **EWSR1-FLI1** mean Ewing sarcoma and radiosensitivity. Persistent night pain in a teenager earns a radiograph and specialist referral before biopsy. Lung metastases, poor necrosis after chemotherapy and bone metastases are the adverse features examiners test.",
+   "say": "Examination synthesis: metaphysis, sunburst and osteoid mean osteosarcoma and MAP chemotherapy; diaphysis, onion-skin, CD99 and EWSR1-FLI1 mean Ewing sarcoma and radiosensitivity. Persistent night pain in a teenager earns a radiograph and specialist referral before biopsy. Lung metastases, poor necrosis after chemotherapy and bone metastases are the adverse features examiners test.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Osteosarcoma",
+     "points": [
+      "MAP chemotherapy",
+      "Necrosis prognostic",
+      "RT minor role"
+     ]
+    },
+    "right": {
+     "title": "Ewing",
+     "points": [
+      "VDC-IE chemotherapy",
+      "RT useful local control",
+      "Fever mimics infection"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Children's Oncology Group (COG) bone tumour protocols",
+  "SIOP (International Society of Paediatric Oncology)"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

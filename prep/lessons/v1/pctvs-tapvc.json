@@ -1,0 +1,332 @@
+{
+ "v": 1,
+ "module": "pctvs-tapvc",
+ "subject": "ss-paediatric-ctvs",
+ "title": "Total anomalous pulmonary venous connection: obstructed emergency",
+ "minutes": 5,
+ "steps": [
+  {
+   "tx": "In **total anomalous pulmonary venous connection**, all pulmonary veins drain to the systemic venous side instead of the left atrium, so oxygenated blood returns to the right heart and survival depends on a right-to-left shunt through an **atrial septal defect**. The left heart is often small because it receives only the shunted fraction of pulmonary venous return.",
+   "say": "In total anomalous pulmonary venous connection, all pulmonary veins drain to the systemic venous side instead of the left atrium, so oxygenated blood returns to the right heart and survival depends on a right-to-left shunt through an atrial septal defect. The left heart is often small because it receives only the shunted fraction of pulmonary venous return.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Normal",
+     "TAPVC"
+    ],
+    "rows": [
+     [
+      "Veins to left atrium",
+      "Veins to systemic veins"
+     ],
+     [
+      "Left heart filled",
+      "Left heart underfilled"
+     ],
+     [
+      "Series flow",
+      "Mixing in right heart"
+     ],
+     [
+      "Survival shunt",
+      "ASD right to left"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Anatomy is classified by drainage site: **supracardiac** via a vertical vein to the innominate vein, **cardiac** to the coronary sinus or right atrium, **infracardiac** below the diaphragm to the portal system, and **mixed** types. Infracardiac drainage is almost always obstructed because the long descending vein is compressed and its pathway has high resistance after birth.",
+   "say": "Anatomy is classified by drainage site: supracardiac via a vertical vein to the innominate vein, cardiac to the coronary sinus or right atrium, infracardiac below the diaphragm to the portal system, and mixed types. Infracardiac drainage is almost always obstructed because the long descending vein is compressed and its pathway has high resistance after birth.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Type",
+     "Drains to"
+    ],
+    "rows": [
+     [
+      "Supracardiac",
+      "Innominate via vertical vein"
+     ],
+     [
+      "Cardiac",
+      "Coronary sinus, right atrium"
+     ],
+     [
+      "Infracardiac",
+      "Portal system, obstructed"
+     ],
+     [
+      "Mixed",
+      "More than one site"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Obstructed TAPVC** is a neonatal surgical emergency: pulmonary venous blood cannot escape, so the lungs flood, pulmonary pressures soar, and the baby presents with severe cyanosis, respiratory distress and a **white-out chest** from pulmonary oedema, often with a normal-sized heart. This mimics persistent pulmonary hypertension or lung disease, but prostaglandin and ventilation will not fix a blocked vein.",
+   "say": "Obstructed TAPVC is a neonatal surgical emergency: pulmonary venous blood cannot escape, so the lungs flood, pulmonary pressures soar, and the baby presents with severe cyanosis, respiratory distress and a white-out chest from pulmonary oedema, often with a normal-sized heart. This mimics persistent pulmonary hypertension or lung disease, but prostaglandin and ventilation will not fix a blocked vein.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Vein obstructed"
+     },
+     {
+      "id": "b",
+      "label": "Pulmonary oedema, white-out"
+     },
+     {
+      "id": "c",
+      "label": "Severe cyanosis, acidosis"
+     },
+     {
+      "id": "d",
+      "label": "Echo confirms drainage"
+     },
+     {
+      "id": "e",
+      "label": "Emergency surgical repair"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Unobstructed TAPVC behaves like a large left-to-right shunt with mild cyanosis, right heart volume overload and heart failure over weeks. The classic snowman or figure-of-eight chest appearance belongs to supracardiac drainage with a dilated vertical vein and innominate vein. Even unobstructed cases are repaired in early infancy once diagnosed, before pulmonary vascular disease advances.",
+   "say": "Unobstructed TAPVC behaves like a large left-to-right shunt with mild cyanosis, right heart volume overload and heart failure over weeks. The classic snowman or figure-of-eight chest appearance belongs to supracardiac drainage with a dilated vertical vein and innominate vein. Even unobstructed cases are repaired in early infancy once diagnosed, before pulmonary vascular disease advances.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Obstructed",
+     "points": [
+      "Neonatal emergency",
+      "White-out lungs",
+      "Severe cyanosis"
+     ]
+    },
+    "right": {
+     "title": "Unobstructed",
+     "points": [
+      "Heart failure over weeks",
+      "Mild cyanosis",
+      "Snowman chest sign"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Echocardiography must show every pulmonary vein, the confluence behind the left atrium, the drainage pathway, any obstruction gradient, and the atrial shunt. Cross-sectional imaging helps mixed types or unclear anatomy, but in a crashing obstructed neonate imaging must not delay theatre. The key surgical question is where the confluence sits relative to the left atrium.",
+   "say": "Echocardiography must show every pulmonary vein, the confluence behind the left atrium, the drainage pathway, any obstruction gradient, and the atrial shunt. Cross-sectional imaging helps mixed types or unclear anatomy, but in a crashing obstructed neonate imaging must not delay theatre. The key surgical question is where the confluence sits relative to the left atrium.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Echo must show",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Each pulmonary vein",
+      "Mixed type excluded"
+     ],
+     [
+      "Confluence position",
+      "Anastomosis plan"
+     ],
+     [
+      "Obstruction site",
+      "Emergency grading"
+     ],
+     [
+      "Atrial shunt",
+      "Survival pathway"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Repair connects the pulmonary venous **confluence to the left atrium** with a wide anastomosis, ligates the vertical or descending vein, and closes the atrial septal defect. A **sutureless technique**, sewing pericardium to atrial wall around the vein ostia, reduces later stenosis in small or obstructed veins. The anastomosis must be tension-free and unobstructed or pulmonary hypertension persists.",
+   "say": "Repair connects the pulmonary venous confluence to the left atrium with a wide anastomosis, ligates the vertical or descending vein, and closes the atrial septal defect. A sutureless technique, sewing pericardium to atrial wall around the vein ostia, reduces later stenosis in small or obstructed veins. The anastomosis must be tension-free and unobstructed or pulmonary hypertension persists.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Bypass, arrest"
+     },
+     {
+      "id": "b",
+      "label": "Open confluence"
+     },
+     {
+      "id": "c",
+      "label": "Wide anastomosis to left atrium"
+     },
+     {
+      "id": "d",
+      "label": "Ligate anomalous vein"
+     },
+     {
+      "id": "e",
+      "label": "Close ASD, check pressures"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Postoperative pulmonary hypertension is common after obstructed repair because the pulmonary vasculature is reactive and the left heart is small and non-compliant. Careful ventilation, sedation, inhaled nitric oxide and patience are needed; leaving a small atrial communication can decompress the left heart in selected cases. Sudden deterioration demands echo to exclude anastomotic obstruction.",
+   "say": "Postoperative pulmonary hypertension is common after obstructed repair because the pulmonary vasculature is reactive and the left heart is small and non-compliant. Careful ventilation, sedation, inhaled nitric oxide and patience are needed; leaving a small atrial communication can decompress the left heart in selected cases. Sudden deterioration demands echo to exclude anastomotic obstruction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Post-op issue",
+     "Response"
+    ],
+    "rows": [
+     [
+      "Pulmonary hypertension",
+      "Nitric oxide, sedation"
+     ],
+     [
+      "Small left heart",
+      "Gentle filling, time"
+     ],
+     [
+      "Sudden deterioration",
+      "Echo anastomosis"
+     ],
+     [
+      "Low output",
+      "Inotropes, exclude obstruction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Late **pulmonary vein stenosis** is the feared complication, presenting with recurrent respiratory symptoms, pulmonary hypertension and right ventricular strain months after repair. It can be diffuse and hard to treat, needing catheter intervention, sutureless reoperation or, rarely, transplant assessment. Exam trap: obstructed TAPVC with white-out lungs needs emergency surgery, not prolonged medical stabilisation or septostomy.",
+   "say": "Late pulmonary vein stenosis is the feared complication, presenting with recurrent respiratory symptoms, pulmonary hypertension and right ventricular strain months after repair. It can be diffuse and hard to treat, needing catheter intervention, sutureless reoperation or, rarely, transplant assessment. Exam trap: obstructed TAPVC with white-out lungs needs emergency surgery, not prolonged medical stabilisation or septostomy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Late sign",
+     "Think"
+    ],
+    "rows": [
+     [
+      "Recurrent chest symptoms",
+      "Pulmonary vein stenosis"
+     ],
+     [
+      "Pulmonary hypertension",
+      "Vein narrowing"
+     ],
+     [
+      "Right ventricular strain",
+      "Obstructed return"
+     ],
+     [
+      "White-out neonate",
+      "Emergency repair"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The diagnostic habit that saves these babies is echoing pulmonary veins in every cyanosed newborn with pulmonary oedema, especially when the heart looks normal sized and lung disease treatment is failing. Obstructed venous return is a plumbing blockage behind the lungs, and only surgical connection to the left atrium relieves it in time.",
+   "say": "The diagnostic habit that saves these babies is echoing pulmonary veins in every cyanosed newborn with pulmonary oedema, especially when the heart looks normal sized and lung disease treatment is failing. Obstructed venous return is a plumbing blockage behind the lungs, and only surgical connection to the left atrium relieves it in time.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cyanosed newborn, wet lungs"
+     },
+     {
+      "id": "b",
+      "label": "Echo pulmonary veins"
+     },
+     {
+      "id": "c",
+      "label": "Obstruction confirmed"
+     },
+     {
+      "id": "d",
+      "label": "Do not delay for stabilisation"
+     },
+     {
+      "id": "e",
+      "label": "Emergency confluence repair"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ],
+     [
+      "d",
+      "e"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AHA/ACC Guideline for the Management of Adults With Congenital Heart Disease (principles applied to surgical follow-up)",
+  "STS Congenital Heart Surgery Database congenital nomenclature and outcomes framework",
+  "EACTS congenital heart surgery guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}
