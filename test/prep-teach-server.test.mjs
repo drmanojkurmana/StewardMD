@@ -185,7 +185,7 @@ test("prepaid balance keeps asking working past the free allowance, and the wall
 });
 
 test("provider failure: 502 ai-failed/provider, no usage cost, one record with status failed", async () => {
-  const env = envFor({ VERTEX_API_KEY: "" }); calls = [];
+  const env = envFor({ VERTEX_API_KEY: "", GEMINI_API_KEY: "" }); calls = [];
   const r = await post(env, mcq(), { token: "tok-e" });
   assert.equal(r.status, 502); assert.deepEqual([r.json.error, r.json.reason], ["ai-failed", "provider"]);
   assert.equal(recs(env).length, 1);
