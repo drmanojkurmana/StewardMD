@@ -1,4 +1,5 @@
-/* Cloud AI permission (privacy.js): nothing goes to an outside AI company before Allow (Apple 5.1.2(i)).
+/* Cloud AI permission (privacy.js): nothing goes to an outside AI company before the doctor agrees (Apple 5.1.2(i)).
+ * The agreement is the one tick on the first screen, with no question of its own (owner, 2026-12-28).
  * node --test test/ai-cloud-permission.test.mjs */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -6,37 +7,45 @@ import fs from "node:fs";
 import vm from "node:vm";
 const SRC = ["privacy-config.js", "privacy.js"].map((f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8")).join("\n");
 function boot(store = {}) {
-  const sent = [], sheets = [], toasts = [];
-  const el = () => { const h = {}; const n = { style: {}, set innerHTML(v) { n.html = v; }, setAttribute() {}, addEventListener(t, f) { h[t] = f; }, querySelector: () => ({ focus() {} }), querySelectorAll: () => [], remove() { n.gone = true; },
-    tap(ok) { h.click({ target: { closest: () => ({ getAttribute: () => ok }) } }); }, key(k) { h.keydown({ key: k, stopPropagation() {} }); } }; return n; };
+  const sent = [], toasts = [], D = {};
+  const el = () => { const h = {}, c = new Set(); return { style: {}, setAttribute() {}, classList: { add: (x) => c.add(x), remove: (x) => c.delete(x), contains: (x) => c.has(x) },
+    addEventListener(t, f) { (h[t] = h[t] || []).push(f); }, fire(t, e) { (h[t] || []).forEach((f) => f(e || {})); } }; };
+  const ids = { consentOverlay: el(), splashContinueBtn: el(), consentClose: el() };
   const w = { localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
-    document: { readyState: "loading", activeElement: { focus() {} }, addEventListener() {}, getElementById: () => null, createElement: el, body: { appendChild: (n) => sheets.push(n) } },
+    document: { readyState: "complete", activeElement: null, addEventListener(t, f) { D[t] = f; }, getElementById: (id) => ids[id] || null, body: { appendChild(n) { n.parentNode = this; } }, createElement: () => { throw new Error("no pop-up of its own"); } },
     toast: (m) => toasts.push(m), Response, Promise, setInterval: () => 0, clearInterval() {}, console,
     fetch: async (u, i) => { sent.push([u, i]); return new Response('{"ok":true}'); } };
   w.window = w; vm.createContext(w); vm.runInContext(SRC, w);
-  return { w, sent, sheets, toasts, store };
+  return { w, sent, toasts, store, onPage: () => ids.consentOverlay.parentNode === w.document.body, open: () => ids.consentOverlay.classList.contains("show"), agree: () => ids.splashContinueBtn.fire("click"), close: () => ids.consentClose.fire("click"),
+    outside: () => ids.consentOverlay.fire("click", { target: ids.consentOverlay }), escape: () => D.keydown({ key: "Escape" }) };
 }
 const POST = { method: "POST", body: "{}" };
 const tick = () => new Promise((r) => setTimeout(r, 0));
-test("the first AI request waits, and is sent only after Allow", async () => {
-  const b = boot(), p = b.w.fetch("/api/ai/explain", POST); await tick();
-  assert.equal(b.sent.length, 0); assert.equal(b.sheets.length, 1);
-  for (const s of ["outside AI companies", "photos", "voice recordings", "stewardmd.in/privacy"]) assert.ok(b.sheets[0].html.includes(s), s);
-  assert.doesNotMatch(b.sheets[0].html, /OpenAI|Gemini|DeepSeek|GPT|Google|Vertex|Groq|Runware/, "company names live only in the Privacy Policy it links to (owner, 2026-12-28)");
-  b.sheets[0].tap("1"); assert.deepEqual(await (await p).json(), { ok: true }); assert.equal(b.sent.length, 1);
-  await b.w.fetch("/api/ai/explain", POST); assert.equal(b.sheets.length, 1); assert.equal(b.sent.length, 2);
+test("the first AI request opens the login agreement and is sent only after the tick", async () => {
+  const b = boot(), p = b.w.fetch("/api/ai/explain", POST), q = b.w.fetch("/api/research/v1/projects/9/ai-draft", POST); await tick();
+  assert.equal(b.sent.length, 0); assert.equal(b.open(), true); assert.equal(b.onPage(), true, "out of the hidden opening screen");
+  b.agree(); assert.deepEqual(await (await p).json(), { ok: true }); await q; assert.equal(b.sent.length, 2); assert.equal(b.open(), false);
+  await b.w.fetch("/api/ai/explain", POST); assert.equal(b.open(), false); assert.equal(b.sent.length, 3);
 });
-test("Not now and Escape send nothing, and later requests stay off without asking again", async () => {
-  for (const act of [(s) => s.tap("0"), (s) => s.key("Escape")]) {
-    const b = boot(), p = b.w.fetch("/api/ai/transcribe", POST); await tick(); act(b.sheets[0]);
-    assert.equal((await (await p).json()).error, "ai-off"); assert.equal((await (await b.w.fetch("/api/ai/vision", POST)).json()).error, "ai-off");
-    assert.equal(b.sent.length, 0); assert.equal(b.sheets.length, 1); assert.match(b.toasts[0], /Settings/);
+test("closing the agreement in any way sends nothing, never hangs, and the next request opens it again", async () => {
+  for (const how of ["close", "outside", "escape"]) {
+    const b = boot(), p = b.w.fetch("/api/ai/transcribe", POST); await tick(); b[how]();
+    assert.equal((await (await p).json()).error, "ai-off", how); assert.equal(b.sent.length, 0);
+    const again = b.w.fetch("/api/ai/vision", POST); await tick(); assert.equal(b.open(), true, how); b.agree(); await again; assert.equal(b.sent.length, 1);
   }
 });
-test("an old consent record does not count, and two requests share one question", async () => {
-  const b = boot({ smd_consent_guest: JSON.stringify({ consentAcceptedAt: "2026-01-01", clinicalAuthorityConfirmedAt: "2026-01-01" }) });
-  const a = b.w.fetch("/api/ai/explain", POST), c = b.w.fetch("/api/research/v1/projects/9/ai-draft", POST); await tick();
-  assert.equal(b.sheets.length, 1); assert.equal(b.sent.length, 0); b.sheets[0].tap("1"); await a; await c; assert.equal(b.sent.length, 2);
+test("an agreement from before the AI clause does not count", async () => {
+  const b = boot({ smd_consent_guest: JSON.stringify({ consentAcceptedAt: "2026-01-01", clinicalAuthorityConfirmedAt: "2026-01-01", privacyPolicyVersion: "2026-08-16", termsVersion: "2026-08-16" }) });
+  const p = b.w.fetch("/api/ai/explain", POST); await tick(); assert.equal(b.sent.length, 0); assert.equal(b.open(), true); b.agree(); await p; assert.equal(b.sent.length, 1);
+});
+test("Off chosen in Settings stays off, even after the tick", async () => {
+  const b = boot({ smd_ai_cloud_ok1: "0" }); assert.equal((await (await b.w.fetch("/api/ai/explain", POST)).json()).error, "ai-off");
+  b.agree(); assert.equal(b.store.smd_ai_cloud_ok1, "0"); assert.equal(b.sent.length, 0); assert.match(b.toasts[0], /Settings/);
+});
+test("the tick names outside AI services; company names live only in the Privacy Policy, models nowhere in the app", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8"), t = html.slice(html.indexOf('id="splashAckCheckbox"')), label = t.slice(0, t.indexOf("</label>"));
+  assert.match(label, /what I enter in AI features is sent to outside AI services/); assert.doesNotMatch(label, /Runware|Google|Groq|OpenAI|Gemini|DeepSeek/);
+  assert.match(html, /\(Runware, or another AI provider named in this policy\)/); assert.doesNotMatch(SRC, /DeepSeek|Runware runs/);
 });
 test("only requests that reach an outside AI are held", () => {
   const S = boot().w.SMD_AI_PERMISSION.sendsToAi;

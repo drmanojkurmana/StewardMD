@@ -120,7 +120,7 @@ try {
   await call("Page.navigate", { url: `http://localhost:${PORT}/` });
 
   ok(await until(`!!(window.SMD_askMaik && window.SMD_AI && window.SMD_MAIK_PROOF && window.SMD_EDGE)`, 30000), "app loaded");
-  await ev(`['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove()); window.AI_PROXY='/api/ai'; localStorage.setItem('smd_maik_kb_preview','0'); SMD_askMaik(''); 1`);
+  await ev(`['introPoster','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove()); document.getElementById('splash').classList.add('hidden'); window.AI_PROXY='/api/ai'; localStorage.setItem('smd_maik_kb_preview','0'); SMD_askMaik(''); 1`);
   ok(await until(`!!document.querySelector('#maikSheet #maikQ')`, 10000), "MaiK opened");
   await ask("Acanthodis Nugrixans");
   ok(await until(`/Showing results for acanthosis nigricans/i.test(document.querySelector('#maikBody').textContent)`, 20000), "the misspelling is corrected, and the correction is shown");
@@ -131,9 +131,10 @@ try {
   ok(/acanthosis nigricans/i.test(t.split(/Showing results for/i)[1] || ""), "MaiK goes on to answer about acanthosis nigricans");
   await shot("misspelling");
 
-  // The first cloud answer waits for the doctor's yes to "Allow cloud AI?" (privacy.js, 2026-12-26).
-  ok(await until(`[...document.querySelectorAll('button')].some(b => b.textContent.trim() === 'Allow' && b.offsetParent)`, 15000), "MaiK asks before the first cloud answer");
-  await ev(`[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Allow' && b.offsetParent).click(); 1`);
+  // The first cloud answer waits for the login agreement, which covers cloud AI (privacy.js, 2026-12-28).
+  ok(await until(`(() => { const g = document.querySelector('#consentOverlay.show .splash-disclaimer-gate'); if (!g) return false; const r = g.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + 40); return getComputedStyle(g).visibility === 'visible' && g.contains(t); })()`, 15000), "the login agreement opens before the first cloud answer, no separate question");
+  await shot("agreement");
+  await ev(`(() => { const c = document.getElementById('splashAckCheckbox'); if (!c.checked) c.click(); document.getElementById('splashContinueBtn').click(); })()`);
   // Send is Stop while an answer is still coming: let the first one finish.
   ok(await until(`document.querySelectorAll('#maikBody details.maik-src').length === 1`, 40000), "the corrected question is answered");
   await sleep(500);

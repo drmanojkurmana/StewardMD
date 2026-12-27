@@ -1281,7 +1281,7 @@ html.smd-splash-v2 #splash .splash-module-pill{
         </div>
         <label class="splash-ack-row">
           <input type="checkbox" id="splashAckCheckbox">
-          <span>I am a <b>qualified, registered healthcare professional</b> using this within my scope of practice. I have read and agree to the <b>Disclaimer</b>, <b>Terms of Use</b> and <b>Privacy Notice</b>, and understand this is an educational aid with AI-summarised drug data, and I will independently verify every recommendation and dose before clinical use. I am <b>authorised to enter any patient information</b> I use and have obtained any consent required under applicable law and my institution’s policy.</span>
+          <span>I am a <b>qualified, registered healthcare professional</b> using this within my scope of practice. I have read and agree to the <b>Disclaimer</b>, <b>Terms of Use</b> and <b>Privacy Notice</b>, including that what I enter in AI features is sent to outside AI services, and understand this is an educational aid with AI-summarised drug data, and I will independently verify every recommendation and dose before clinical use. I am <b>authorised to enter any patient information</b> I use and have obtained any consent required under applicable law and my institution’s policy.</span>
         </label>
         <div class="splash-ack-links">
           <button type="button" class="splash-foot-link" onclick="openModal('disclaimerModal')">Read Disclaimer</button> ·
@@ -2213,7 +2213,7 @@ window.openExternal = function (u) {
       <p>We do <strong>not</strong> use advertising, analytics, or crash-reporting trackers/SDKs; we do <strong>not</strong> sell or rent your data or build ad profiles; and we do <strong>not</strong> use your clinical inputs or patient data to train AI models.</p>
 
       <div class="smd-modal-section">AI features (optional)</div>
-      <p>MaiK explanations send the content you submit to a language-model provider (by default Google Cloud Vertex AI or Runware; some requests use Groq or another configured provider) only to generate the response; it is not stored by us and not used to train models. "AI Vision" (ICU) reads the photo <strong>entirely on your device</strong> (the image never leaves it), and only the recognised text, after obvious identifiers are automatically redacted, is sent to structure the values. Optional imaging modules (skin, chest X-ray, ECG, off by default) may send the image or trace to our hosted models (Google Cloud Run, Mumbai) with your consent. Professional verification reads your submitted certificate or ID with AI only to extract your name; the document is not stored. You review every value.</p>
+      <p>MaiK explanations send the content you submit to a language-model provider (Runware, or another AI provider named in this policy) only to generate the response; it is not stored by us and not used to train models. "AI Vision" (ICU) reads the photo <strong>entirely on your device</strong> (the image never leaves it), and only the recognised text, after obvious identifiers are automatically redacted, is sent to structure the values. Optional imaging modules (skin, chest X-ray, ECG, off by default) may send the image or trace to our hosted models (Google Cloud Run, Mumbai) with your consent. Professional verification reads your submitted certificate or ID with AI only to extract your name; the document is not stored. You review every value.</p>
 
       <div class="smd-modal-section">Ward Sync (institutional)</div>
       <p>Where offered (GITAM/GIMSR users), Ward Sync relays clinical data from your institution's system using your own institutional login. The institution is the data controller; StewardMD is a secure conduit that does not store that patient data or your institution password.</p>
@@ -2676,7 +2676,7 @@ window.openExternal = function (u) {
 <!-- Privacy PR-A: SMD_PRIVACY config (version constants) + consent gate / versioned Privacy Notice
      (SMD_CONSENT). Loads after reasoning.js so it can guard SMD_AI. Reversible via localStorage
      smd_privacy_gate=0 (default ON). -->
-<script src="/privacy-config.js?v=gold363-nogem1-asr1" defer></script>
+<script src="/privacy-config.js?v=plainai1-gold363-nogem1-asr1" defer></script>
 <script src="/privacy.js?v=plainai1-gold363-dsh1-asr3" defer></script>
 <!-- Image Engine chooser for ICU Snapshot (Private Device OCR vs AI Vision). Needs SMD_AI
      (reasoning.js) at runtime; used by icu.js + the Settings section in home.js. -->
