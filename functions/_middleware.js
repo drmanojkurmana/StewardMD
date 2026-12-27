@@ -113,6 +113,18 @@ const ASSETLINKS = [
       ] } }
 ];
 
+const ADMIN_SIGNIN_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>StewardMD</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#fff;font-family:Helvetica,Inter,system-ui,sans-serif}main{text-align:center;padding:24px}h1{font-size:28px;margin:0 0 20px}button{background:#0f766e;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:16px;cursor:pointer}#m{color:#fca5a5;min-height:20px;font-size:14px}</style></head>
+<body><main><h1>StewardMD</h1><button id="b">Sign in with Google</button><p id="m"></p></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"><\/script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"><\/script>
+<script>firebase.initializeApp({apiKey:"AIzaSyCaqxRQfMtq95j0J_vLj7EF4sxrN0FhO0I",authDomain:"stewardmd-498ec.firebaseapp.com",projectId:"stewardmd-498ec",storageBucket:"stewardmd-498ec.firebasestorage.app",messagingSenderId:"911280405587",appId:"1:911280405587:web:d09038e15e98d69dc79aa6"});var auth=firebase.auth();
+function go(u){if(!u)return;u.getIdToken().then(function(t){return fetch("/api/admin-session",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({idToken:t})});}).then(function(r){if(r.ok)location.reload();else{document.getElementById("m").textContent="This account does not have access.";auth.signOut();}}).catch(function(){document.getElementById("m").textContent="Sign-in failed. Try again.";});}
+auth.onAuthStateChanged(go);
+document.getElementById("b").onclick=function(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(c){go(c.user);}).catch(function(){document.getElementById("m").textContent="Sign-in failed. Try again.";});};
+<\/script></body></html>`;
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
@@ -224,6 +236,33 @@ export async function onRequest(context) {
     return res;
   }
 
+
+  // ADMIN SERVER GATE (owner 2026-12-27): no /admin/* file — shell, JS, CSS — is
+  // served until the server verifies an owner session cookie (set by
+  // /api/admin-session after ownerOK). Signed-out visitors get only a bare
+  // sign-in page: no sidebar, no control names, no admin code.
+  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {
+    const { ownerOK } = await import("./_adminauth.js");
+    const cookieTok = readCookie(request.headers.get("Cookie"), "smd_admin");
+    let ok = false;
+    if (cookieTok) {
+      const probe = new Request(request.url, { headers: { Authorization: "Bearer " + cookieTok } });
+      ok = await ownerOK(probe, env).catch(() => false);
+    }
+    if (ok) {
+      const res = await next();
+      const h = new Headers(res.headers);
+      h.set("cache-control", "no-store");
+      h.set("x-robots-tag", "noindex, nofollow");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    }
+    const isPage = request.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/" || /\.html$/.test(url.pathname));
+    if (isPage) {
+      return new Response(ADMIN_SIGNIN_HTML, { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+    }
+    return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+  }
+
   const secretPath = ((env && env.SITE_ACCESS_PATH) || DEFAULT_SECRET_PATH).replace(/^\/+|\/+$/g, "");
   const token = await tokenFor(secretPath);
 
@@ -273,7 +312,7 @@ export async function onRequest(context) {
   //     the code is an opaque 80-bit handle, the record is PHI-FREE BY CONSTRUCTION (functions/
   //     _rx_store.js never writes a patient field and functions/_rx_public.js decides what may be
   //     said), it is rate-limited per IP, it runs no script at all, and it is served noindex.
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin") ||
+  if (url.pathname.startsWith("/api/") ||
       // /c/<slug> is the clinic's public page (functions/c/[slug].js): login-free by design, it shows
       // only what the admin typed for that page. It must work on stewardmd.in and wardsynq.com alike;
       // both are served by this same Pages project, so this one allow covers both hosts.

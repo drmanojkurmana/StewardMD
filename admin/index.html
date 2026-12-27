@@ -766,7 +766,7 @@
     showActivePane();
   }
   $("signInBtn").onclick=function(){ if(auth) auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){alert("Sign-in failed: "+((e&&e.message)||e));}); };
-  $("signOutBtn").onclick=function(){ if(auth) auth.signOut(); };
+  $("signOutBtn").onclick=function(){ fetch("/api/admin-session",{method:"DELETE"}).catch(function(){}).then(function(){ if(auth) auth.signOut().then(function(){location.reload();}); }); };
 
   // ---- Overview ----
   function setN(id,v){ var el=$(id); if(el)el.textContent=v; }
@@ -2084,7 +2084,7 @@
   function entlReload(){ if(entlLast) entlLookup(entlLast); }
   (function(){ var b=$("entlLookup"); if(!b)return; b.onclick=function(){ var p=entlIdPayload($("entlId").value); if(!p){ say("entlMsg","err","Enter an ID, email, or reg number."); return; } entlLookup(p); }; })();
 
-  if(auth){ auth.onAuthStateChanged(function(u){ signedInUI(u); if(u){ refresh(activePane); } }); }
+  if(auth){ auth.onAuthStateChanged(function(u){ signedInUI(u); if(u){ u.getIdToken().then(function(t){fetch("/api/admin-session",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({idToken:t})}).catch(function(){});}); refresh(activePane); } }); setInterval(function(){ var u=auth.currentUser; if(u) u.getIdToken(true).then(function(t){fetch("/api/admin-session",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({idToken:t})}).catch(function(){});}); }, 25*60*1000); }
   else { $("who").textContent="Firebase failed to load."; }
 })();
 </script>
