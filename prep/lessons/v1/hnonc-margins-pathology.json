@@ -1,290 +1,290 @@
 {
- "v": 1,
- "module": "hnonc-margins-pathology",
- "subject": "ss-head-neck-oncology",
- "title": "Margins and Pathology: What the Report Decides",
- "minutes": 8,
- "steps": [
-  {
-   "tx": "The pathology report is a treatment prescription: histology, grade, size, depth of invasion, margin distance, perineural and lymphovascular invasion, nodal count, largest node and extranodal extension together decide adjuvant therapy. Reading only the diagnosis line misses the features that mandate radiotherapy or cisplatin. Surgeon and pathologist orient the specimen together.",
-   "say": "The pathology report is a treatment prescription: histology, grade, size, depth of invasion, margin distance, perineural and lymphovascular invasion, nodal count, largest node and extranodal extension together decide adjuvant therapy. Reading only the diagnosis line misses the features that mandate radiotherapy or cisplatin. Surgeon and pathologist orient the specimen together.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Point",
-     "Detail"
-    ],
-    "rows": [
-     [
-      "Margin distance",
-      "Adjuvant decision"
-     ],
-     [
-      "Perineural invasion",
-      "RT trigger"
-     ],
-     [
-      "Node count and ENE",
-      "Adjuvant decision"
-     ],
-     [
-      "Orient specimen",
-      "Surgeon pathologist together"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Margin language is precise: **positive** means tumour at ink, **close** means within a few millimetres, clear means beyond that, with thresholds varying by site and guideline. In oral cavity surgery a clear margin of at least 5 mm is the aim. Frozen section guides intraoperative re-resection, but final paraffin sections overrule it.",
-   "say": "Margin language is precise: positive means tumour at ink, close means within a few millimetres, clear means beyond that, with thresholds varying by site and guideline. In oral cavity surgery a clear margin of at least 5 mm is the aim. Frozen section guides intraoperative re-resection, but final paraffin sections overrule it.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Positive margin",
-     "points": [
-      "Tumour at ink",
-      "Close margin: Within few millimetres"
-     ]
+  "v": 1,
+  "module": "hnonc-margins-pathology",
+  "subject": "ss-head-neck-oncology",
+  "title": "Margins and Pathology: What the Report Decides",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "The pathology report is a treatment prescription: histology, grade, size, depth of invasion, margin distance, perineural and lymphovascular invasion, nodal count, largest node and extranodal extension together decide adjuvant therapy. Reading only the diagnosis line misses the features that mandate radiotherapy or cisplatin. Surgeon and pathologist orient the specimen together.",
+      "say": "The pathology report is a treatment prescription: histology, grade, size, depth of invasion, margin distance, perineural and lymphovascular invasion, nodal count, largest node and extranodal extension together decide adjuvant therapy. Reading only the diagnosis line misses the features that mandate radiotherapy or cisplatin. Surgeon and pathologist orient the specimen together.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Margin distance",
+            "Adjuvant decision"
+          ],
+          [
+            "Perineural invasion",
+            "RT trigger"
+          ],
+          [
+            "Node count and ENE",
+            "Adjuvant decision"
+          ],
+          [
+            "Orient specimen",
+            "Surgeon pathologist together"
+          ]
+        ]
+      }
     },
-    "right": {
-     "title": "Clear oral margin",
-     "points": [
-      "At least 5 mm aim",
-      "Frozen section: Paraffin overrules"
-     ]
-    }
-   }
-  },
-  {
-   "tx": "Re-resecting a positive margin to clear, when feasible, is better than relying on chemoradiation to rescue it, and the re-resection specimen must be orientated to the exact positive site. Mucosal and deep margins differ: deep margin positivity in tongue or floor of mouth carries particular weight because re-resection is harder and recurrence less salvageable.",
-   "say": "Re-resecting a positive margin to clear, when feasible, is better than relying on chemoradiation to rescue it, and the re-resection specimen must be orientated to the exact positive site. Mucosal and deep margins differ: deep margin positivity in tongue or floor of mouth carries particular weight because re-resection is harder and recurrence less salvageable.",
-   "vis": {
-    "kind": "flow",
-    "nodes": [
-     {
-      "id": "a",
-      "label": "Re-resect positive"
-     },
-     {
-      "id": "b",
-      "label": "Orient re-resection"
-     },
-     {
-      "id": "c",
-      "label": "Deep margin"
-     },
-     {
-      "id": "d",
-      "label": "Mucosal margin"
-     }
-    ],
-    "edges": [
-     [
-      "a",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "c",
-      "d"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "**Perineural invasion**, tumour tracking along nerves, predicts local recurrence and justifies adjuvant radiotherapy, with named-nerve involvement in adenoid cystic carcinoma extending fields toward skull base. Lymphovascular invasion signals nodal and distant risk. Tumour budding and worst pattern of invasion refine oral cancer risk beyond depth alone in modern reporting.",
-   "say": "Perineural invasion, tumour tracking along nerves, predicts local recurrence and justifies adjuvant radiotherapy, with named-nerve involvement in adenoid cystic carcinoma extending fields toward skull base. Lymphovascular invasion signals nodal and distant risk. Tumour budding and worst pattern of invasion refine oral cancer risk beyond depth alone in modern reporting.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Point",
-     "Detail"
-    ],
-    "rows": [
-     [
-      "Perineural invasion",
-      "RT and field design"
-     ],
-     [
-      "Named nerve",
-      "Skull base field"
-     ],
-     [
-      "Lymphovascular invasion",
-      "Spread risk"
-     ],
-     [
-      "Tumour budding",
-      "Refines oral risk"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Extranodal extension is graded microscopic versus macroscopic, and macroscopic spread through the capsule into surrounding tissue carries the worst prognosis and the clearest cisplatin indication. Node yield matters too: an inadequate neck dissection with few nodes cannot reliably declare a neck negative, and pathology reports should state nodes examined per level.",
-   "say": "Extranodal extension is graded microscopic versus macroscopic, and macroscopic spread through the capsule into surrounding tissue carries the worst prognosis and the clearest cisplatin indication. Node yield matters too: an inadequate neck dissection with few nodes cannot reliably declare a neck negative, and pathology reports should state nodes examined per level.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Macroscopic ENE",
-     "points": [
-      "Worst prognosis",
-      "Microscopic ENE: Lesser weight"
-     ]
+    {
+      "tx": "Margin language is precise: **positive** means tumour at ink, **close** means within a few millimetres, clear means beyond that, with thresholds varying by site and guideline. In oral cavity surgery a clear margin of at least 5 mm is the aim. Frozen section guides intraoperative re-resection, but final paraffin sections overrule it.",
+      "say": "Margin language is precise: positive means tumour at ink, close means within a few millimetres, clear means beyond that, with thresholds varying by site and guideline. In oral cavity surgery a clear margin of at least 5 mm is the aim. Frozen section guides intraoperative re-resection, but final paraffin sections overrule it.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Positive margin",
+          "points": [
+            "Tumour at ink",
+            "Close margin: Within few millimetres"
+          ]
+        },
+        "right": {
+          "title": "Clear oral margin",
+          "points": [
+            "At least 5 mm aim",
+            "Frozen section: Paraffin overrules"
+          ]
+        }
+      }
     },
-    "right": {
-     "title": "Node yield",
-     "points": [
-      "Adequacy check",
-      "Levels reported: Per level counts"
-     ]
-    }
-   }
-  },
-  {
-   "tx": "Bone invasion must be distinguished from bone erosion or abutment: cortical erosion alone differs from marrow invasion, which changes mandible resection and staging. Cartilage invasion in larynx similarly separates preservation candidates from surgical ones. Pathologists need the clinical question stated, because decalcified bone sections take time and adjuvant timing depends on them.",
-   "say": "Bone invasion must be distinguished from bone erosion or abutment: cortical erosion alone differs from marrow invasion, which changes mandible resection and staging. Cartilage invasion in larynx similarly separates preservation candidates from surgical ones. Pathologists need the clinical question stated, because decalcified bone sections take time and adjuvant timing depends on them.",
-   "vis": {
-    "kind": "flow",
-    "nodes": [
-     {
-      "id": "a",
-      "label": "Cortical erosion"
-     },
-     {
-      "id": "b",
-      "label": "Marrow invasion"
-     },
-     {
-      "id": "c",
-      "label": "Cartilage invasion"
-     },
-     {
-      "id": "d",
-      "label": "Decalcification"
-     }
-    ],
-    "edges": [
-     [
-      "a",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "c",
-      "d"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Molecular pathology now sits inside routine reports: p16 for oropharynx, EBV studies for nasopharynx, HER2 and androgen receptor for salivary duct carcinoma, NTRK for secretory carcinoma, BRAF and RET for thyroid cancers. Sending these on the resection specimen avoids re-biopsy when metastatic therapy is later needed.",
-   "say": "Molecular pathology now sits inside routine reports: p16 for oropharynx, EBV studies for nasopharynx, HER2 and androgen receptor for salivary duct carcinoma, NTRK for secretory carcinoma, BRAF and RET for thyroid cancers. Sending these on the resection specimen avoids re-biopsy when metastatic therapy is later needed.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Point",
-     "Detail"
-    ],
-    "rows": [
-     [
-      "p16",
-      "Oropharynx report"
-     ],
-     [
-      "HER2 androgen",
-      "Salivary duct"
-     ],
-     [
-      "NTRK",
-      "Secretory carcinoma"
-     ],
-     [
-      "BRAF RET",
-      "Thyroid cancers"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Pathology quality is measurable: oriented specimens, margin distances in millimetres, depth, perineural and lymphovascular status, node yield per level and extranodal grading should appear in every report. Missing elements are requested before adjuvant decisions, not guessed. Molecular stains are added on the resection specimen so metastatic therapy years later does not need a new biopsy of inaccessible disease.",
-   "say": "Pathology quality is measurable: oriented specimens, margin distances in millimetres, depth, perineural and lymphovascular status, node yield per level and extranodal grading should appear in every report. Missing elements are requested before adjuvant decisions, not guessed. Molecular stains are added on the resection specimen so metastatic therapy years later does not need a new biopsy of inaccessible disease.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Oriented specimen",
-     "points": [
-      "Margin localisation",
-      "Millimetre distances: Not just clear"
-     ]
+    {
+      "tx": "Re-resecting a positive margin to clear, when feasible, is better than relying on chemoradiation to rescue it, and the re-resection specimen must be orientated to the exact positive site. Mucosal and deep margins differ: deep margin positivity in tongue or floor of mouth carries particular weight because re-resection is harder and recurrence less salvageable.",
+      "say": "Re-resecting a positive margin to clear, when feasible, is better than relying on chemoradiation to rescue it, and the re-resection specimen must be orientated to the exact positive site. Mucosal and deep margins differ: deep margin positivity in tongue or floor of mouth carries particular weight because re-resection is harder and recurrence less salvageable.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Re-resect positive"
+          },
+          {
+            "id": "b",
+            "label": "Orient re-resection"
+          },
+          {
+            "id": "c",
+            "label": "Deep margin"
+          },
+          {
+            "id": "d",
+            "label": "Mucosal margin"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
     },
-    "right": {
-     "title": "Node yield per level",
-     "points": [
-      "Adequacy",
-      "Molecular stains: On resection"
-     ]
+    {
+      "tx": "**Perineural invasion**, tumour tracking along nerves, predicts local recurrence and justifies adjuvant radiotherapy, with named-nerve involvement in adenoid cystic carcinoma extending fields toward skull base. Lymphovascular invasion signals nodal and distant risk. Tumour budding and worst pattern of invasion refine oral cancer risk beyond depth alone in modern reporting.",
+      "say": "Perineural invasion, tumour tracking along nerves, predicts local recurrence and justifies adjuvant radiotherapy, with named-nerve involvement in adenoid cystic carcinoma extending fields toward skull base. Lymphovascular invasion signals nodal and distant risk. Tumour budding and worst pattern of invasion refine oral cancer risk beyond depth alone in modern reporting.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Perineural invasion",
+            "RT and field design"
+          ],
+          [
+            "Named nerve",
+            "Skull base field"
+          ],
+          [
+            "Lymphovascular invasion",
+            "Spread risk"
+          ],
+          [
+            "Tumour budding",
+            "Refines oral risk"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Extranodal extension is graded microscopic versus macroscopic, and macroscopic spread through the capsule into surrounding tissue carries the worst prognosis; extranodal extension of any extent is the feature that, with positive margin, supports adding cisplatin. Node yield matters too: an inadequate neck dissection with few nodes cannot reliably declare a neck negative, and pathology reports should state nodes examined per level.",
+      "say": "Extranodal extension is graded microscopic versus macroscopic, and macroscopic spread through the capsule into surrounding tissue carries the worst prognosis; extranodal extension of any extent is the feature that, with positive margin, supports adding cisplatin. Node yield matters too: an inadequate neck dissection with few nodes cannot reliably declare a neck negative, and pathology reports should state nodes examined per level.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Macroscopic ENE",
+          "points": [
+            "Worst prognosis",
+            "Microscopic ENE: Lesser weight"
+          ]
+        },
+        "right": {
+          "title": "Node yield",
+          "points": [
+            "Adequacy check",
+            "Levels reported: Per level counts"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Bone invasion must be distinguished from bone erosion or abutment: cortical erosion alone differs from marrow invasion, which changes mandible resection and staging. Cartilage invasion in larynx similarly separates preservation candidates from surgical ones. Pathologists need the clinical question stated, because decalcified bone sections take time and adjuvant timing depends on them.",
+      "say": "Bone invasion must be distinguished from bone erosion or abutment: cortical erosion alone differs from marrow invasion, which changes mandible resection and staging. Cartilage invasion in larynx similarly separates preservation candidates from surgical ones. Pathologists need the clinical question stated, because decalcified bone sections take time and adjuvant timing depends on them.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Cortical erosion"
+          },
+          {
+            "id": "b",
+            "label": "Marrow invasion"
+          },
+          {
+            "id": "c",
+            "label": "Cartilage invasion"
+          },
+          {
+            "id": "d",
+            "label": "Decalcification"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Molecular pathology now sits inside routine reports: p16 for oropharynx, EBV studies for nasopharynx, HER2 and androgen receptor for salivary duct carcinoma, NTRK for secretory carcinoma, BRAF and RET for thyroid cancers. Sending these on the resection specimen avoids re-biopsy when metastatic therapy is later needed.",
+      "say": "Molecular pathology now sits inside routine reports: p16 for oropharynx, EBV studies for nasopharynx, HER2 and androgen receptor for salivary duct carcinoma, NTRK for secretory carcinoma, BRAF and RET for thyroid cancers. Sending these on the resection specimen avoids re-biopsy when metastatic therapy is later needed.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "p16",
+            "Oropharynx report"
+          ],
+          [
+            "HER2 androgen",
+            "Salivary duct"
+          ],
+          [
+            "NTRK",
+            "Secretory carcinoma"
+          ],
+          [
+            "BRAF RET",
+            "Thyroid cancers"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Pathology quality is measurable: oriented specimens, margin distances in millimetres, depth, perineural and lymphovascular status, node yield per level and extranodal grading should appear in every report. Missing elements are requested before adjuvant decisions, not guessed. Molecular stains are added on the resection specimen so metastatic therapy years later does not need a new biopsy of inaccessible disease.",
+      "say": "Pathology quality is measurable: oriented specimens, margin distances in millimetres, depth, perineural and lymphovascular status, node yield per level and extranodal grading should appear in every report. Missing elements are requested before adjuvant decisions, not guessed. Molecular stains are added on the resection specimen so metastatic therapy years later does not need a new biopsy of inaccessible disease.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Oriented specimen",
+          "points": [
+            "Margin localisation",
+            "Millimetre distances: Not just clear"
+          ]
+        },
+        "right": {
+          "title": "Node yield per level",
+          "points": [
+            "Adequacy",
+            "Molecular stains: On resection"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: positive margin and extranodal extension are the features that add cisplatin to postoperative radiotherapy. Perineural invasion, close margin, multiple nodes and advanced T category usually prompt consideration of radiotherapy itself. Re-resect a positive margin when feasible, respect deep margins, and demand node yield and ENE grading in every report.",
+      "say": "High-yield for the exam: positive margin and extranodal extension are the features that add cisplatin to postoperative radiotherapy. Perineural invasion, close margin, multiple nodes and advanced T category usually prompt consideration of radiotherapy itself. Re-resect a positive margin when feasible, respect deep margins, and demand node yield and ENE grading in every report.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Cisplatin triggers"
+          },
+          {
+            "id": "b",
+            "label": "RT triggers"
+          },
+          {
+            "id": "c",
+            "label": "Re-resection"
+          },
+          {
+            "id": "d",
+            "label": "Report quality"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
     }
-   }
-  },
-  {
-   "tx": "**High-yield for the exam**: positive margin and extranodal extension are the features that add cisplatin to postoperative radiotherapy. Perineural invasion, close margin, multiple nodes and advanced T category mandate radiotherapy itself. Re-resect a positive margin when feasible, respect deep margins, and demand node yield and ENE grading in every report.",
-   "say": "High-yield for the exam: positive margin and extranodal extension are the features that add cisplatin to postoperative radiotherapy. Perineural invasion, close margin, multiple nodes and advanced T category mandate radiotherapy itself. Re-resect a positive margin when feasible, respect deep margins, and demand node yield and ENE grading in every report.",
-   "vis": {
-    "kind": "flow",
-    "nodes": [
-     {
-      "id": "a",
-      "label": "Cisplatin triggers"
-     },
-     {
-      "id": "b",
-      "label": "RT triggers"
-     },
-     {
-      "id": "c",
-      "label": "Re-resection"
-     },
-     {
-      "id": "d",
-      "label": "Report quality"
-     }
-    ],
-    "edges": [
-     [
-      "a",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "c",
-      "d"
-     ]
-    ]
-   }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "College of American Pathologists protocol for head and neck specimens",
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers (pathology principles)",
+    "AJCC Cancer Staging Manual, 8th edition (pathological staging)"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
   }
- ],
- "quiz": [],
- "src": [],
- "refs": [
-  "College of American Pathologists protocol for head and neck specimens",
-  "NCCN Clinical Practice Guidelines: Head and Neck Cancers (pathology principles)",
-  "AJCC Cancer Staging Manual, 8th edition (pathological staging)"
- ],
- "gen": "AI",
- "checks": {
-  "shape": true,
-  "numbers": true,
-  "drugs": true,
-  "verbatim": true
- }
 }

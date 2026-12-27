@@ -35,8 +35,8 @@
    }
   },
   {
-   "tx": "Tumour markers are diagnostic pillars: **alpha-fetoprotein** rises in yolk sac tumour and some embryonal carcinoma, while **beta-hCG** rises in choriocarcinoma and some germinomas. **AFP is physiologically high in infancy** and falls over the first year, so values must be interpreted against age. Marker half-life after surgery helps judge completeness of resection and residual disease.",
-   "say": "Tumour markers are diagnostic pillars: alpha-fetoprotein rises in yolk sac tumour and some embryonal carcinoma, while beta-hCG rises in choriocarcinoma and some germinomas. AFP is physiologically high in infancy and falls over the first year, so values must be interpreted against age. Marker half-life after surgery helps judge completeness of resection and residual disease.",
+   "tx": "Tumour markers are diagnostic pillars: **alpha-fetoprotein** rises in yolk sac tumour and some embryonal carcinoma, while **beta-hCG** rises in choriocarcinoma and some germinomas. **AFP is physiologically high in infancy** and falls over the first year, so values must be interpreted against age. Marker half-life after surgery helps judge completeness of resection and residual disease. Marker half-life after surgery is plotted, not eyeballed: AFP falls over days and beta-hCG faster, so a plateau or rise signals residual secreting tumour needing reassessment.",
+   "say": "Tumour markers are diagnostic pillars: alpha-fetoprotein rises in yolk sac tumour and some embryonal carcinoma, while beta-hCG rises in choriocarcinoma and some germinomas. AFP is physiologically high in infancy and falls over the first year, so values must be interpreted against age. Marker half-life after surgery helps judge completeness of resection and residual disease. Marker half-life after surgery is plotted, not eyeballed: AFP falls over days and beta-hCG faster, so a plateau or rise signals residual secreting tumour needing reassessment.",
    "vis": {
     "kind": "compare",
     "left": {
@@ -128,8 +128,8 @@
    }
   },
   {
-   "tx": "Staging combines imaging, markers, surgical findings and histology. Pure **mature teratoma** is cured by complete surgery without chemotherapy, while immature teratoma management depends on grade, completeness and marker behaviour. Malignant germ cell tumours are highly **cisplatin sensitive**, and marker-positive residual masses after chemotherapy need careful interpretation because mature teratoma may remain.",
-   "say": "Staging combines imaging, markers, surgical findings and histology. Pure mature teratoma is cured by complete surgery without chemotherapy, while immature teratoma management depends on grade, completeness and marker behaviour. Malignant germ cell tumours are highly cisplatin sensitive, and marker-positive residual masses after chemotherapy need careful interpretation because mature teratoma may remain.",
+   "tx": "Staging combines imaging, markers, surgical findings and histology. Pure **mature teratoma** is cured by complete surgery without chemotherapy, while immature teratoma management depends on grade, completeness and marker behaviour. Malignant germ cell tumours are highly **cisplatin sensitive**, and marker-positive residual masses after chemotherapy need careful interpretation because mature teratoma may remain. Immature teratoma management depends on grade, completeness of resection and marker behaviour, and completely resected immature teratoma in children often needs surveillance rather than automatic chemotherapy.",
+   "say": "Staging combines imaging, markers, surgical findings and histology. Pure mature teratoma is cured by complete surgery without chemotherapy, while immature teratoma management depends on grade, completeness and marker behaviour. Malignant germ cell tumours are highly cisplatin sensitive, and marker-positive residual masses after chemotherapy need careful interpretation because mature teratoma may remain. Immature teratoma management depends on grade, completeness of resection and marker behaviour, and completely resected immature teratoma in children often needs surveillance rather than automatic chemotherapy.",
    "vis": {
     "kind": "table",
     "cols": [
@@ -211,8 +211,8 @@
    }
   },
   {
-   "tx": "Relapse is usually marker-heralded, so serial **AFP and beta-hCG** surveillance is central after treatment. Salvage may include high-dose chemotherapy with stem cell rescue and surgery for residual teratoma, which can grow despite marker normalisation (**growing teratoma syndrome**). Klinefelter syndrome predisposes to mediastinal germ cell tumours in adolescent boys, an association worth remembering.",
-   "say": "Relapse is usually marker-heralded, so serial AFP and beta-hCG surveillance is central after treatment. Salvage may include high-dose chemotherapy with stem cell rescue and surgery for residual teratoma, which can grow despite marker normalisation (growing teratoma syndrome). Klinefelter syndrome predisposes to mediastinal germ cell tumours in adolescent boys, an association worth remembering.",
+   "tx": "Relapse is usually marker-heralded, so serial **AFP and beta-hCG** surveillance is central after treatment. Salvage may include high-dose chemotherapy with stem cell rescue and surgery for residual teratoma, which can grow despite marker normalisation (**growing teratoma syndrome**). Klinefelter syndrome predisposes to mediastinal germ cell tumours in adolescent boys, an association worth remembering. Residual masses after chemotherapy are resected when feasible, because imaging cannot reliably separate necrosis, mature teratoma and viable malignant germ cell tumour within the same mass.",
+   "say": "Relapse is usually marker-heralded, so serial AFP and beta-hCG surveillance is central after treatment. Salvage may include high-dose chemotherapy with stem cell rescue and surgery for residual teratoma, which can grow despite marker normalisation (growing teratoma syndrome). Klinefelter syndrome predisposes to mediastinal germ cell tumours in adolescent boys, an association worth remembering. Residual masses after chemotherapy are resected when feasible, because imaging cannot reliably separate necrosis, mature teratoma and viable malignant germ cell tumour within the same mass.",
    "vis": {
     "kind": "flow",
     "nodes": [
@@ -258,8 +258,8 @@
    }
   },
   {
-   "tx": "Examination synthesis: always pair site with markers, remembering infant AFP is physiologically high. Sacrococcygeal teratoma excision must include the **coccyx**, ovarian surgery should spare fertility, and diabetes insipidus with a suprasellar mass suggests germinoma. Rising AFP or beta-hCG after treatment means relapse until proven otherwise, while a growing marker-negative mass may be mature teratoma.",
-   "say": "Examination synthesis: always pair site with markers, remembering infant AFP is physiologically high. Sacrococcygeal teratoma excision must include the coccyx, ovarian surgery should spare fertility, and diabetes insipidus with a suprasellar mass suggests germinoma. Rising AFP or beta-hCG after treatment means relapse until proven otherwise, while a growing marker-negative mass may be mature teratoma.",
+   "tx": "Site plus markers: always pair site with markers, remembering infant AFP is physiologically high. Sacrococcygeal teratoma excision must include the **coccyx**, ovarian surgery should spare fertility, and diabetes insipidus with a suprasellar mass suggests germinoma. Rising AFP or beta-hCG after treatment means relapse until proven otherwise, while a growing marker-negative mass may be mature teratoma.",
+   "say": "Site plus markers: always pair site with markers, remembering infant AFP is physiologically high. Sacrococcygeal teratoma excision must include the coccyx, ovarian surgery should spare fertility, and diabetes insipidus with a suprasellar mass suggests germinoma. Rising AFP or beta-hCG after treatment means relapse until proven otherwise, while a growing marker-negative mass may be mature teratoma.",
    "vis": {
     "kind": "table",
     "cols": [

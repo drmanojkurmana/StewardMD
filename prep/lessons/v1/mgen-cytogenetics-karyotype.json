@@ -1,243 +1,243 @@
 {
- "v": 1,
- "module": "mgen-cytogenetics-karyotype",
- "subject": "ss-medical-genetics",
- "title": "Cytogenetics and Karyotyping",
- "minutes": 8,
- "steps": [
-  {
-   "tx": "A **karyotype** examines stained chromosomes from dividing cells, usually blood lymphocytes, arranged by size and banding pattern. It detects **aneuploidy**, large deletions and duplications, translocations, and inversions. Resolution is limited, so small copy number changes below microscopic visibility need microarray. Karyotyping remains essential when a balanced rearrangement is suspected, because copy number tests miss balanced events.",
-   "say": "A karyotype examines stained chromosomes from dividing cells, usually blood lymphocytes, arranged by size and banding pattern. It detects aneuploidy, large deletions and duplications, translocations, and inversions. Resolution is limited, so small copy number changes below microscopic visibility need microarray. Karyotyping remains essential when a balanced rearrangement is suspected, because copy number tests miss balanced events.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Karyotype detects",
-     "points": [
-      "Aneuploidy, e.g. trisomy 21",
-      "Balanced translocations",
-      "Large deletions, duplications"
-     ]
+  "v": 1,
+  "module": "mgen-cytogenetics-karyotype",
+  "subject": "ss-medical-genetics",
+  "title": "Cytogenetics and Karyotyping",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "A **karyotype** examines stained chromosomes from dividing cells, usually blood lymphocytes, arranged by size and banding pattern. It detects **aneuploidy**, large deletions and duplications, translocations, and inversions. Resolution is limited, so small copy number changes below microscopic visibility need microarray. Karyotyping remains essential when a balanced rearrangement is suspected, because copy number tests miss balanced events.",
+      "say": "A karyotype examines stained chromosomes from dividing cells, usually blood lymphocytes, arranged by size and banding pattern. It detects aneuploidy, large deletions and duplications, translocations, and inversions. Resolution is limited, so small copy number changes below microscopic visibility need microarray. Karyotyping remains essential when a balanced rearrangement is suspected, because copy number tests miss balanced events.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Karyotype detects",
+          "points": [
+            "Aneuploidy, e.g. trisomy 21",
+            "Balanced translocations",
+            "Large deletions, duplications"
+          ]
+        },
+        "right": {
+          "title": "Karyotype misses",
+          "points": [
+            "Submicroscopic copy changes",
+            "Single gene variants",
+            "Low-level mosaicism sometimes"
+          ]
+        }
+      }
     },
-    "right": {
-     "title": "Karyotype misses",
-     "points": [
-      "Submicroscopic copy changes",
-      "Single gene variants",
-      "Low-level mosaicism sometimes"
-     ]
-    }
-   }
-  },
-  {
-   "tx": "**Trisomy 21**, Down syndrome, usually results from meiotic nondisjunction, with risk rising with maternal age. Features include hypotonia, upslanting palpebral fissures, single palmar crease, congenital heart disease, and intellectual disability. A minority arise from a **Robertsonian translocation**, where recurrence risk depends on which parent carries the balanced rearrangement, so parental karyotypes matter after a translocation case.",
-   "say": "Trisomy 21, Down syndrome, usually results from meiotic nondisjunction, with risk rising with maternal age. Features include hypotonia, upslanting palpebral fissures, single palmar crease, congenital heart disease, and intellectual disability. A minority arise from a Robertsonian translocation, where recurrence risk depends on which parent carries the balanced rearrangement, so parental karyotypes matter after a translocation case.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Cause of trisomy 21",
-     "Counselling point"
-    ],
-    "rows": [
-     [
-      "Nondisjunction",
-      "Recurrence mainly age-related"
-     ],
-     [
-      "Robertsonian translocation",
-      "Test both parents"
-     ],
-     [
-      "Mosaic trisomy 21",
-      "Phenotype often milder"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "**Trisomy 18** and **trisomy 13** cause severe congenital anomalies, growth restriction, and high neonatal mortality, though survival beyond infancy occurs in some children. Trisomy 18 features clenched hands with overlapping fingers and rocker-bottom feet; trisomy 13 features midline defects such as holoprosencephaly, clefts, and polydactyly. Prenatal diagnosis allows delivery planning and honest discussion of interventions.",
-   "say": "Trisomy 18 and trisomy 13 cause severe congenital anomalies, growth restriction, and high neonatal mortality, though survival beyond infancy occurs in some children. Trisomy 18 features clenched hands with overlapping fingers and rocker-bottom feet; trisomy 13 features midline defects such as holoprosencephaly, clefts, and polydactyly. Prenatal diagnosis allows delivery planning and honest discussion of interventions.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Trisomy 18 clues",
-     "points": [
-      "Clenched overlapping fingers",
-      "Rocker-bottom feet",
-      "Severe growth restriction"
-     ]
+    {
+      "tx": "**Trisomy 21**, Down syndrome, usually results from meiotic nondisjunction, with risk rising with maternal age. Features include hypotonia, upslanting palpebral fissures, single palmar crease, congenital heart disease, and intellectual disability. A minority arise from a **Robertsonian translocation**, where recurrence risk depends on which parent carries the balanced rearrangement, so parental karyotypes matter after a translocation case.",
+      "say": "Trisomy 21, Down syndrome, usually results from meiotic nondisjunction, with risk rising with maternal age. Features include hypotonia, upslanting palpebral fissures, single palmar crease, congenital heart disease, and intellectual disability. A minority arise from a Robertsonian translocation, where recurrence risk depends on which parent carries the balanced rearrangement, so parental karyotypes matter after a translocation case.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Cause of trisomy 21",
+          "Counselling point"
+        ],
+        "rows": [
+          [
+            "Nondisjunction",
+            "Recurrence mainly age-related"
+          ],
+          [
+            "Robertsonian translocation",
+            "Test both parents"
+          ],
+          [
+            "Mosaic trisomy 21",
+            "Phenotype often milder"
+          ]
+        ]
+      }
     },
-    "right": {
-     "title": "Trisomy 13 clues",
-     "points": [
-      "Holoprosencephaly, midline defects",
-      "Cleft lip and palate",
-      "Postaxial polydactyly"
-     ]
-    }
-   }
-  },
-  {
-   "tx": "Sex chromosome aneuploidies are often milder. **Turner syndrome**, 45,X, causes short stature, webbed neck, coarctation of the aorta, and ovarian failure in females. **Klinefelter syndrome**, 47,XXY, causes tall stature, small testes, infertility, and learning difficulties in males. Mosaic forms soften features. Both need lifelong surveillance of cardiac, endocrine, bone, and fertility issues.",
-   "say": "Sex chromosome aneuploidies are often milder. Turner syndrome, 45,X, causes short stature, webbed neck, coarctation of the aorta, and ovarian failure in females. Klinefelter syndrome, 47,XXY, causes tall stature, small testes, infertility, and learning difficulties in males. Mosaic forms soften features. Both need lifelong surveillance of cardiac, endocrine, bone, and fertility issues.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Syndrome",
-     "Karyotype",
-     "Key features"
-    ],
-    "rows": [
-     [
-      "Turner",
-      "45,X",
-      "Short stature, coarctation, ovarian failure"
-     ],
-     [
-      "Klinefelter",
-      "47,XXY",
-      "Tall, small testes, infertility"
-     ],
-     [
-      "Triple X",
-      "47,XXX",
-      "Often mild, tall stature"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "A **balanced translocation** carrier has rearranged chromosomes with no net gain or loss, so they are usually healthy, but meiosis can produce gametes with unbalanced segments. Outcomes include infertility, recurrent miscarriage, or a child with congenital anomalies and intellectual disability. **Robertsonian translocations** fuse acrocentric chromosomes; a 14;21 carrier mother has a substantial risk of a child with Down syndrome.",
-   "say": "A balanced translocation carrier has rearranged chromosomes with no net gain or loss, so they are usually healthy, but meiosis can produce gametes with unbalanced segments. Outcomes include infertility, recurrent miscarriage, or a child with congenital anomalies and intellectual disability. Robertsonian translocations fuse acrocentric chromosomes; a 14;21 carrier mother has a substantial risk of a child with Down syndrome.",
-   "vis": {
-    "kind": "flow",
-    "nodes": [
-     {
-      "id": "a",
-      "label": "Recurrent miscarriage or infertility"
-     },
-     {
-      "id": "b",
-      "label": "Karyotype both partners"
-     },
-     {
-      "id": "c",
-      "label": "Balanced translocation found"
-     },
-     {
-      "id": "d",
-      "label": "Counsel unbalanced offspring risk"
-     },
-     {
-      "id": "e",
-      "label": "Offer prenatal or PGT options"
-     }
-    ],
-    "edges": [
-     [
-      "a",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "c",
-      "d"
-     ],
-     [
-      "d",
-      "e"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "**Inversions** flip a chromosome segment. Pericentric inversions include the centromere and can produce recombinant chromosomes with duplications and deletions in offspring. Paracentric inversions usually cause infertility or miscarriage rather than viable unbalanced children. Risk depends on inversion size and breakpoints, so specialist cytogenetic counselling is needed rather than a generic figure for every carrier.",
-   "say": "Inversions flip a chromosome segment. Pericentric inversions include the centromere and can produce recombinant chromosomes with duplications and deletions in offspring. Paracentric inversions usually cause infertility or miscarriage rather than viable unbalanced children. Risk depends on inversion size and breakpoints, so specialist cytogenetic counselling is needed rather than a generic figure for every carrier.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Pericentric inversion",
-     "points": [
-      "Includes centromere",
-      "Recombinant offspring possible",
-      "Duplication plus deletion"
-     ]
+    {
+      "tx": "**Trisomy 18** and **trisomy 13** cause severe congenital anomalies, growth restriction, and high neonatal mortality, though survival beyond infancy occurs in some children. Trisomy 18 features clenched hands with overlapping fingers and rocker-bottom feet; trisomy 13 features midline defects such as holoprosencephaly, clefts, and polydactyly. Prenatal diagnosis allows delivery planning and honest discussion of interventions.",
+      "say": "Trisomy 18 and trisomy 13 cause severe congenital anomalies, growth restriction, and high neonatal mortality, though survival beyond infancy occurs in some children. Trisomy 18 features clenched hands with overlapping fingers and rocker-bottom feet; trisomy 13 features midline defects such as holoprosencephaly, clefts, and polydactyly. Prenatal diagnosis allows delivery planning and honest discussion of interventions.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Trisomy 18 clues",
+          "points": [
+            "Clenched overlapping fingers",
+            "Rocker-bottom feet",
+            "Severe growth restriction"
+          ]
+        },
+        "right": {
+          "title": "Trisomy 13 clues",
+          "points": [
+            "Holoprosencephaly, midline defects",
+            "Cleft lip and palate",
+            "Postaxial polydactyly"
+          ]
+        }
+      }
     },
-    "right": {
-     "title": "Paracentric inversion",
-     "points": [
-      "Excludes centromere",
-      "Dicentric or acentric products",
-      "Mainly infertility, miscarriage"
-     ]
+    {
+      "tx": "Sex chromosome aneuploidies are often milder. **Turner syndrome**, 45,X, causes short stature, webbed neck, coarctation of the aorta, and ovarian failure in females. **Klinefelter syndrome**, 47,XXY, causes tall stature, small testes, infertility, and learning difficulties in males. Mosaic forms soften features. Both need lifelong surveillance of cardiac, endocrine, bone, and fertility issues.",
+      "say": "Sex chromosome aneuploidies are often milder. Turner syndrome, 45,X, causes short stature, webbed neck, coarctation of the aorta, and ovarian failure in females. Klinefelter syndrome, 47,XXY, causes tall stature, small testes, infertility, and learning difficulties in males. Mosaic forms soften features. Both need lifelong surveillance of cardiac, endocrine, bone, and fertility issues.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Syndrome",
+          "Karyotype",
+          "Key features"
+        ],
+        "rows": [
+          [
+            "Turner",
+            "45,X",
+            "Short stature, coarctation, ovarian failure"
+          ],
+          [
+            "Klinefelter",
+            "47,XXY",
+            "Tall, small testes, infertility"
+          ],
+          [
+            "Triple X",
+            "47,XXX",
+            "Often mild, tall stature"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "A **balanced translocation** carrier has rearranged chromosomes with no net gain or loss, so they are usually healthy, but meiosis can produce gametes with unbalanced segments. Outcomes include infertility, recurrent miscarriage, or a child with congenital anomalies and intellectual disability. **Robertsonian translocations** fuse acrocentric chromosomes; a 14;21 carrier mother has a substantial risk of a child with Down syndrome.",
+      "say": "A balanced translocation carrier has rearranged chromosomes with no net gain or loss, so they are usually healthy, but meiosis can produce gametes with unbalanced segments. Outcomes include infertility, recurrent miscarriage, or a child with congenital anomalies and intellectual disability. Robertsonian translocations fuse acrocentric chromosomes; a 14;21 carrier mother has a substantial risk of a child with Down syndrome.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Recurrent miscarriage or infertility"
+          },
+          {
+            "id": "b",
+            "label": "Karyotype both partners"
+          },
+          {
+            "id": "c",
+            "label": "Balanced translocation found"
+          },
+          {
+            "id": "d",
+            "label": "Counsel unbalanced offspring risk"
+          },
+          {
+            "id": "e",
+            "label": "Offer prenatal or PGT options"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Inversions** flip a chromosome segment. Pericentric inversions include the centromere and can produce recombinant chromosomes with duplications and deletions in offspring. Paracentric inversions usually cause infertility or miscarriage rather than viable unbalanced children. Risk depends on inversion size and breakpoints, so specialist cytogenetic counselling is needed rather than a generic figure for every carrier.",
+      "say": "Inversions flip a chromosome segment. Pericentric inversions include the centromere and can produce recombinant chromosomes with duplications and deletions in offspring. Paracentric inversions usually cause infertility or miscarriage rather than viable unbalanced children. Risk depends on inversion size and breakpoints, so specialist cytogenetic counselling is needed rather than a generic figure for every carrier.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Pericentric inversion",
+          "points": [
+            "Includes centromere",
+            "Recombinant offspring possible",
+            "Duplication plus deletion"
+          ]
+        },
+        "right": {
+          "title": "Paracentric inversion",
+          "points": [
+            "Excludes centromere",
+            "Dicentric or acentric products",
+            "Mainly infertility, miscarriage"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Mosaicism** means 2 or more cell lines in one person, from a post-zygotic error. Blood karyotype may miss mosaicism confined to other tissues, so skin fibroblasts or buccal testing may be needed when suspicion is high. The proportion in blood does not reliably predict severity in brain or gonads. Counting more cells improves detection of low-level mosaicism.",
+      "say": "Mosaicism means 2 or more cell lines in one person, from a post-zygotic error. Blood karyotype may miss mosaicism confined to other tissues, so skin fibroblasts or buccal testing may be needed when suspicion is high. The proportion in blood does not reliably predict severity in brain or gonads. Counting more cells improves detection of low-level mosaicism.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Issue",
+          "Practical response"
+        ],
+        "rows": [
+          [
+            "Suspected mosaicism, normal blood",
+            "Test another tissue"
+          ],
+          [
+            "Low-level mosaicism",
+            "Count more metaphases"
+          ],
+          [
+            "Severity prediction",
+            "Blood level may mislead"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Choose the right test for the question. Suspected aneuploidy or balanced rearrangement needs **karyotype** or rapid aneuploidy testing. Developmental delay with congenital anomalies needs **microarray** first for copy number changes. Recurrent miscarriage needs parental karyotypes. Products of conception testing can explain a loss but maternal cell contamination must be excluded before interpreting a normal female result. Pearl: read the report's cell count and band resolution; a normal result from few cells excludes far less than a comprehensive study.",
+      "say": "Choose the right test for the question. Suspected aneuploidy or balanced rearrangement needs karyotype or rapid aneuploidy testing. Developmental delay with congenital anomalies needs microarray first for copy number changes. Recurrent miscarriage needs parental karyotypes. Products of conception testing can explain a loss but maternal cell contamination must be excluded before interpreting a normal female result. Pearl: read the report's cell count and band resolution; a normal result from few cells excludes far less than a comprehensive study.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Clinical question",
+          "First test"
+        ],
+        "rows": [
+          [
+            "Recurrent miscarriage, couple",
+            "Parental karyotypes"
+          ],
+          [
+            "Delay plus birth defects",
+            "Chromosomal microarray"
+          ],
+          [
+            "Suspected balanced translocation",
+            "Karyotype, not microarray"
+          ]
+        ]
+      }
     }
-   }
-  },
-  {
-   "tx": "**Mosaicism** means 2 or more cell lines in one person, from a post-zygotic error. Blood karyotype may miss mosaicism confined to other tissues, so skin fibroblasts or buccal testing may be needed when suspicion is high. The proportion in blood does not reliably predict severity in brain or gonads. Counting more cells improves detection of low-level mosaicism.",
-   "say": "Mosaicism means 2 or more cell lines in one person, from a post-zygotic error. Blood karyotype may miss mosaicism confined to other tissues, so skin fibroblasts or buccal testing may be needed when suspicion is high. The proportion in blood does not reliably predict severity in brain or gonads. Counting more cells improves detection of low-level mosaicism.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Issue",
-     "Practical response"
-    ],
-    "rows": [
-     [
-      "Suspected mosaicism, normal blood",
-      "Test another tissue"
-     ],
-     [
-      "Low-level mosaicism",
-      "Count more metaphases"
-     ],
-     [
-      "Severity prediction",
-      "Blood level may mislead"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Choose the right test for the question. Suspected aneuploidy or balanced rearrangement needs **karyotype** or rapid aneuploidy testing. Developmental delay with congenital anomalies needs **microarray** first for copy number changes. Recurrent miscarriage needs parental karyotypes. Products of conception testing can explain a loss but maternal cell contamination must be excluded before interpreting a normal female result. Laboratory reports should be read in full, including band resolution, number of cells counted, and mosaicism limits, because a normal result from few cells or a single tissue carries different weight from a comprehensive study.",
-   "say": "Choose the right test for the question. Suspected aneuploidy or balanced rearrangement needs karyotype or rapid aneuploidy testing. Developmental delay with congenital anomalies needs microarray first for copy number changes. Recurrent miscarriage needs parental karyotypes. Products of conception testing can explain a loss but maternal cell contamination must be excluded before interpreting a normal female result. Laboratory reports should be read in full, including band resolution, number of cells counted, and mosaicism limits, because a normal result from few cells or a single tissue carries different weight from a comprehensive study.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Clinical question",
-     "First test"
-    ],
-    "rows": [
-     [
-      "Recurrent miscarriage, couple",
-      "Parental karyotypes"
-     ],
-     [
-      "Delay plus birth defects",
-      "Chromosomal microarray"
-     ],
-     [
-      "Suspected balanced translocation",
-      "Karyotype, not microarray"
-     ]
-    ]
-   }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "ACMG technical standards for clinical genetics laboratories",
+    "ACMG practice guideline for chromosomal microarray",
+    "ISCN cytogenetic nomenclature"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
   }
- ],
- "quiz": [],
- "src": [],
- "refs": [
-  "ACMG technical standards for clinical genetics laboratories",
-  "ACMG practice guideline for chromosomal microarray",
-  "ISCN cytogenetic nomenclature"
- ],
- "gen": "AI",
- "checks": {
-  "shape": true,
-  "numbers": true,
-  "drugs": true,
-  "verbatim": true
- }
 }

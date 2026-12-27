@@ -1,277 +1,277 @@
 {
- "v": 1,
- "module": "mgen-counselling-ethics-consent",
- "subject": "ss-medical-genetics",
- "title": "Genetic Counselling, Ethics and Consent",
- "minutes": 8,
- "steps": [
-  {
-   "tx": "**Genetic counselling** helps people understand genetic contributions to disease, recurrence risks, testing options, and implications for relatives, supporting informed decisions aligned with their values. It is **non-directive** for reproductive decisions: counsellors provide information and support without steering toward termination, continuation, testing, or refusal. Risk figures need framing in absolute terms, with visual aids and teach-back.",
-   "say": "Genetic counselling helps people understand genetic contributions to disease, recurrence risks, testing options, and implications for relatives, supporting informed decisions aligned with their values. It is non-directive for reproductive decisions: counsellors provide information and support without steering toward termination, continuation, testing, or refusal. Risk figures need framing in absolute terms, with visual aids and teach-back.",
-   "vis": {
-    "kind": "flow",
-    "nodes": [
-     {
-      "id": "a",
-      "label": "Take pedigree and history"
-     },
-     {
-      "id": "b",
-      "label": "Assess risk and testing options"
-     },
-     {
-      "id": "c",
-      "label": "Explain in absolute terms"
-     },
-     {
-      "id": "d",
-      "label": "Explore values and decisions"
-     },
-     {
-      "id": "e",
-      "label": "Document plan and family communication"
-     }
-    ],
-    "edges": [
-     [
-      "a",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "c",
-      "d"
-     ],
-     [
-      "d",
-      "e"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "**Informed consent** for genetic testing covers purpose, possible results including uncertain and incidental findings, limits, implications for relatives, privacy and data storage, possible discrimination concerns, and right to decline. Consent for exome or genome sequencing is broader than single-gene testing because secondary findings and reanalysis arise. Children need parental consent plus assent where appropriate.",
-   "say": "Informed consent for genetic testing covers purpose, possible results including uncertain and incidental findings, limits, implications for relatives, privacy and data storage, possible discrimination concerns, and right to decline. Consent for exome or genome sequencing is broader than single-gene testing because secondary findings and reanalysis arise. Children need parental consent plus assent where appropriate.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Consent element",
-     "Why it matters"
-    ],
-    "rows": [
-     [
-      "Possible uncertain results",
-      "Avoids false expectation of certainty"
-     ],
-     [
-      "Incidental or secondary findings",
-      "Opt-in or opt-out recorded"
-     ],
-     [
-      "Family implications",
-      "Relatives may share variant risk"
-     ],
-     [
-      "Data storage and reanalysis",
-      "Future reinterpretation and recontact"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "**Confidentiality** protects genetic information, yet variants implicate relatives who could benefit from cascade testing. Proband-mediated communication with family letters is standard; direct contact without consent is exceptional and governed by law and ethics guidance where serious preventable harm and refusal coincide. Documentation of discussions and offers protects patients, relatives, and clinicians.",
-   "say": "Confidentiality protects genetic information, yet variants implicate relatives who could benefit from cascade testing. Proband-mediated communication with family letters is standard; direct contact without consent is exceptional and governed by law and ethics guidance where serious preventable harm and refusal coincide. Documentation of discussions and offers protects patients, relatives, and clinicians.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Confidentiality duty",
-     "points": [
-      "Do not disclose without consent",
-      "Family letters via proband",
-      "Record discussions carefully"
-     ]
+  "v": 1,
+  "module": "mgen-counselling-ethics-consent",
+  "subject": "ss-medical-genetics",
+  "title": "Genetic Counselling, Ethics and Consent",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "**Genetic counselling** helps people understand genetic contributions to disease, recurrence risks, testing options, and implications for relatives, supporting informed decisions aligned with their values. It is **non-directive** for reproductive decisions: counsellors provide information and support without steering toward termination, continuation, testing, or refusal. Risk figures need framing in absolute terms, with visual aids and teach-back.",
+      "say": "Genetic counselling helps people understand genetic contributions to disease, recurrence risks, testing options, and implications for relatives, supporting informed decisions aligned with their values. It is non-directive for reproductive decisions: counsellors provide information and support without steering toward termination, continuation, testing, or refusal. Risk figures need framing in absolute terms, with visual aids and teach-back.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Take pedigree and history"
+          },
+          {
+            "id": "b",
+            "label": "Assess risk and testing options"
+          },
+          {
+            "id": "c",
+            "label": "Explain in absolute terms"
+          },
+          {
+            "id": "d",
+            "label": "Explore values and decisions"
+          },
+          {
+            "id": "e",
+            "label": "Document plan and family communication"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
     },
-    "right": {
-     "title": "Duty to warn tension",
-     "points": [
-      "Relatives face preventable harm",
-      "Proband refuses communication",
-      "Seek ethics and legal advice"
-     ]
+    {
+      "tx": "**Informed consent** for genetic testing covers purpose, possible results including uncertain and incidental findings, limits, implications for relatives, privacy and data storage, possible discrimination concerns, and right to decline. Consent for exome or genome sequencing is broader than single-gene testing because secondary findings and reanalysis arise. Children need parental consent plus assent where appropriate.",
+      "say": "Informed consent for genetic testing covers purpose, possible results including uncertain and incidental findings, limits, implications for relatives, privacy and data storage, possible discrimination concerns, and right to decline. Consent for exome or genome sequencing is broader than single-gene testing because secondary findings and reanalysis arise. Children need parental consent plus assent where appropriate.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Consent element",
+          "Why it matters"
+        ],
+        "rows": [
+          [
+            "Possible uncertain results",
+            "Avoids false expectation of certainty"
+          ],
+          [
+            "Incidental or secondary findings",
+            "Opt-in or opt-out recorded"
+          ],
+          [
+            "Family implications",
+            "Relatives may share variant risk"
+          ],
+          [
+            "Data storage and reanalysis",
+            "Future reinterpretation and recontact"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Confidentiality** protects genetic information, yet variants implicate relatives who could benefit from cascade testing. Proband-mediated communication with family letters is standard; direct contact without consent is exceptional and governed by law and ethics guidance where serious preventable harm and refusal coincide. Documentation of discussions and offers protects patients, relatives, and clinicians.",
+      "say": "Confidentiality protects genetic information, yet variants implicate relatives who could benefit from cascade testing. Proband-mediated communication with family letters is standard; direct contact without consent is exceptional and governed by law and ethics guidance where serious preventable harm and refusal coincide. Documentation of discussions and offers protects patients, relatives, and clinicians.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Confidentiality duty",
+          "points": [
+            "Do not disclose without consent",
+            "Family letters via proband",
+            "Record discussions carefully"
+          ]
+        },
+        "right": {
+          "title": "Duty to warn tension",
+          "points": [
+            "Relatives face preventable harm",
+            "Proband refuses communication",
+            "Seek ethics and legal advice"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Predictive testing** of asymptomatic adults for adult-onset conditions needs counselling about benefits, limits, psychological impact, insurance and employment implications, and family effects. For Huntington disease, formal protocol applies. **Testing children** predictively is deferred for adult-onset conditions without childhood action, but offered where childhood surveillance or prevention exists, such as FAP, MEN2, or familial hypercholesterolaemia. The right not to know is protected as strongly as the right to know, and either choice can be revisited later.",
+      "say": "Predictive testing of asymptomatic adults for adult-onset conditions needs counselling about benefits, limits, psychological impact, insurance and employment implications, and family effects. For Huntington disease, formal protocol applies. Testing children predictively is deferred for adult-onset conditions without childhood action, but offered where childhood surveillance or prevention exists, such as FAP, MEN2, or familial hypercholesterolaemia. The right not to know is protected as strongly as the right to know, and either choice can be revisited later.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Scenario",
+          "Testing stance"
+        ],
+        "rows": [
+          [
+            "Adult, Huntington risk",
+            "Protocol-based predictive testing offered"
+          ],
+          [
+            "Child, adult-onset no action",
+            "Defer until adulthood, preserve autonomy"
+          ],
+          [
+            "Child, FAP or MEN2 risk",
+            "Offer, childhood prevention exists"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Reproductive counselling covers natural conception, prenatal diagnosis, PGT, donor gametes, adoption, and acceptance of risk, without directing choice. Cultural, religious, and personal values shape decisions; counsellors explore rather than judge. Disability perspectives matter: information about conditions should be balanced, current, and include lived experience resources, not only medical complications lists.",
+      "say": "Reproductive counselling covers natural conception, prenatal diagnosis, PGT, donor gametes, adoption, and acceptance of risk, without directing choice. Cultural, religious, and personal values shape decisions; counsellors explore rather than judge. Disability perspectives matter: information about conditions should be balanced, current, and include lived experience resources, not only medical complications lists.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Reproductive option",
+          "Counselling point"
+        ],
+        "rows": [
+          [
+            "Prenatal diagnosis",
+            "Decisions during pregnancy, time limits"
+          ],
+          [
+            "PGT",
+            "IVF burden, embryo selection values"
+          ],
+          [
+            "Donor gametes or adoption",
+            "Family building alternatives discussed"
+          ],
+          [
+            "No testing",
+            "Preparation and early treatment planning"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Genetic discrimination fears affect testing decisions. Legal protections vary by country and cover health insurance, employment, life insurance, and mortgages differently; counsellors give jurisdiction-specific information without guaranteeing protection. Documentation, timing of insurance applications, and predictive versus diagnostic testing distinctions may matter to families. Never promise confidentiality or legal protection beyond what local law actually provides.",
+      "say": "Genetic discrimination fears affect testing decisions. Legal protections vary by country and cover health insurance, employment, life insurance, and mortgages differently; counsellors give jurisdiction-specific information without guaranteeing protection. Documentation, timing of insurance applications, and predictive versus diagnostic testing distinctions may matter to families. Never promise confidentiality or legal protection beyond what local law actually provides.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Domain",
+          "Counselling caution"
+        ],
+        "rows": [
+          [
+            "Health insurance",
+            "Protections vary by jurisdiction"
+          ],
+          [
+            "Life insurance, mortgages",
+            "Often weaker protection than health cover"
+          ],
+          [
+            "Employment",
+            "Rules differ, check local law"
+          ],
+          [
+            "Family disclosure",
+            "Relatives have separate privacy rights"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Variant reclassification** and reanalysis create recontact duties. Consent should record preferences for recontact, updated contact details, and who receives amended reports. Laboratories issue amended classifications; clinics need systems to act, cascade test relatives, and revise surveillance. Families should know results are interpretations at a point in time, not immutable truths, especially uncertain variants.",
+      "say": "Variant reclassification and reanalysis create recontact duties. Consent should record preferences for recontact, updated contact details, and who receives amended reports. Laboratories issue amended classifications; clinics need systems to act, cascade test relatives, and revise surveillance. Families should know results are interpretations at a point in time, not immutable truths, especially uncertain variants.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Result issued with classification date"
+          },
+          {
+            "id": "b",
+            "label": "Evidence evolves over years"
+          },
+          {
+            "id": "c",
+            "label": "Laboratory amends classification"
+          },
+          {
+            "id": "d",
+            "label": "Clinic recontacts family"
+          },
+          {
+            "id": "e",
+            "label": "Cascade and surveillance revised"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Equity in genetics requires ancestry-aware interpretation, interpreter services, accessible materials, and attention to cost and travel barriers. Under-represented populations receive more uncertain results from database bias; counsellors acknowledge this honestly. Community engagement and diverse reference data improve accuracy. Ethical practice also resists deterministic language: genes raise probabilities, environments and choices still shape outcomes. Pearl: document the offer, the decision, and the family communication plan; that record is what makes later cascade testing possible.",
+      "say": "Equity in genetics requires ancestry-aware interpretation, interpreter services, accessible materials, and attention to cost and travel barriers. Under-represented populations receive more uncertain results from database bias; counsellors acknowledge this honestly. Community engagement and diverse reference data improve accuracy. Ethical practice also resists deterministic language: genes raise probabilities, environments and choices still shape outcomes. Pearl: document the offer, the decision, and the family communication plan; that record is what makes later cascade testing possible.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Equity issue",
+          "Response"
+        ],
+        "rows": [
+          [
+            "Database ancestry bias",
+            "Acknowledge uncertainty, use matched frequencies"
+          ],
+          [
+            "Language barriers",
+            "Professional interpreters, translated materials"
+          ],
+          [
+            "Cost and access",
+            "Transparent options, support pathways"
+          ]
+        ]
+      }
     }
-   }
-  },
-  {
-   "tx": "**Predictive testing** of asymptomatic adults for adult-onset conditions needs counselling about benefits, limits, psychological impact, insurance and employment implications, and family effects. For Huntington disease, formal protocol applies. **Testing children** predictively is deferred for adult-onset conditions without childhood action, but offered where childhood surveillance or prevention exists, such as FAP, MEN2, or familial hypercholesterolaemia.",
-   "say": "Predictive testing of asymptomatic adults for adult-onset conditions needs counselling about benefits, limits, psychological impact, insurance and employment implications, and family effects. For Huntington disease, formal protocol applies. Testing children predictively is deferred for adult-onset conditions without childhood action, but offered where childhood surveillance or prevention exists, such as FAP, MEN2, or familial hypercholesterolaemia.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Scenario",
-     "Testing stance"
-    ],
-    "rows": [
-     [
-      "Adult, Huntington risk",
-      "Protocol-based predictive testing offered"
-     ],
-     [
-      "Child, adult-onset no action",
-      "Defer until adulthood, preserve autonomy"
-     ],
-     [
-      "Child, FAP or MEN2 risk",
-      "Offer, childhood prevention exists"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Reproductive counselling covers natural conception, prenatal diagnosis, PGT, donor gametes, adoption, and acceptance of risk, without directing choice. Cultural, religious, and personal values shape decisions; counsellors explore rather than judge. Disability perspectives matter: information about conditions should be balanced, current, and include lived experience resources, not only medical complications lists.",
-   "say": "Reproductive counselling covers natural conception, prenatal diagnosis, PGT, donor gametes, adoption, and acceptance of risk, without directing choice. Cultural, religious, and personal values shape decisions; counsellors explore rather than judge. Disability perspectives matter: information about conditions should be balanced, current, and include lived experience resources, not only medical complications lists.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Reproductive option",
-     "Counselling point"
-    ],
-    "rows": [
-     [
-      "Prenatal diagnosis",
-      "Decisions during pregnancy, time limits"
-     ],
-     [
-      "PGT",
-      "IVF burden, embryo selection values"
-     ],
-     [
-      "Donor gametes or adoption",
-      "Family building alternatives discussed"
-     ],
-     [
-      "No testing",
-      "Preparation and early treatment planning"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Genetic discrimination fears affect testing decisions. Legal protections vary by country and cover health insurance, employment, life insurance, and mortgages differently; counsellors give jurisdiction-specific information without guaranteeing protection. Documentation, timing of insurance applications, and predictive versus diagnostic testing distinctions may matter to families. Never promise confidentiality or legal protection beyond what local law actually provides.",
-   "say": "Genetic discrimination fears affect testing decisions. Legal protections vary by country and cover health insurance, employment, life insurance, and mortgages differently; counsellors give jurisdiction-specific information without guaranteeing protection. Documentation, timing of insurance applications, and predictive versus diagnostic testing distinctions may matter to families. Never promise confidentiality or legal protection beyond what local law actually provides.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Domain",
-     "Counselling caution"
-    ],
-    "rows": [
-     [
-      "Health insurance",
-      "Protections vary by jurisdiction"
-     ],
-     [
-      "Life insurance, mortgages",
-      "Often weaker protection than health cover"
-     ],
-     [
-      "Employment",
-      "Rules differ, check local law"
-     ],
-     [
-      "Family disclosure",
-      "Relatives have separate privacy rights"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "**Variant reclassification** and reanalysis create recontact duties. Consent should record preferences for recontact, updated contact details, and who receives amended reports. Laboratories issue amended classifications; clinics need systems to act, cascade test relatives, and revise surveillance. Families should know results are interpretations at a point in time, not immutable truths, especially uncertain variants.",
-   "say": "Variant reclassification and reanalysis create recontact duties. Consent should record preferences for recontact, updated contact details, and who receives amended reports. Laboratories issue amended classifications; clinics need systems to act, cascade test relatives, and revise surveillance. Families should know results are interpretations at a point in time, not immutable truths, especially uncertain variants.",
-   "vis": {
-    "kind": "flow",
-    "nodes": [
-     {
-      "id": "a",
-      "label": "Result issued with classification date"
-     },
-     {
-      "id": "b",
-      "label": "Evidence evolves over years"
-     },
-     {
-      "id": "c",
-      "label": "Laboratory amends classification"
-     },
-     {
-      "id": "d",
-      "label": "Clinic recontacts family"
-     },
-     {
-      "id": "e",
-      "label": "Cascade and surveillance revised"
-     }
-    ],
-    "edges": [
-     [
-      "a",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "c",
-      "d"
-     ],
-     [
-      "d",
-      "e"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Equity in genetics requires ancestry-aware interpretation, interpreter services, accessible materials, and attention to cost and travel barriers. Under-represented populations receive more uncertain results from database bias; counsellors acknowledge this honestly. Community engagement and diverse reference data improve accuracy. Ethical practice also resists deterministic language: genes raise probabilities, environments and choices still shape outcomes. Good counselling records what was discussed, what decisions were made or deferred, what written information was given, and what family communication was agreed, so future clinicians can continue conversations without forcing families to repeat painful histories.",
-   "say": "Equity in genetics requires ancestry-aware interpretation, interpreter services, accessible materials, and attention to cost and travel barriers. Under-represented populations receive more uncertain results from database bias; counsellors acknowledge this honestly. Community engagement and diverse reference data improve accuracy. Ethical practice also resists deterministic language: genes raise probabilities, environments and choices still shape outcomes. Good counselling records what was discussed, what decisions were made or deferred, what written information was given, and what family communication was agreed, so future clinicians can continue conversations without forcing families to repeat painful histories.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Equity issue",
-     "Response"
-    ],
-    "rows": [
-     [
-      "Database ancestry bias",
-      "Acknowledge uncertainty, use matched frequencies"
-     ],
-     [
-      "Language barriers",
-      "Professional interpreters, translated materials"
-     ],
-     [
-      "Cost and access",
-      "Transparent options, support pathways"
-     ]
-    ]
-   }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NSGC Code of Ethics and practice guidelines",
+    "ACMG practice resources on genetic counselling and consent",
+    "ESHG recommendations on genetic testing and counselling"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
   }
- ],
- "quiz": [],
- "src": [],
- "refs": [
-  "NSGC Code of Ethics and practice guidelines",
-  "ACMG practice resources on genetic counselling and consent",
-  "ESHG recommendations on genetic testing and counselling"
- ],
- "gen": "AI",
- "checks": {
-  "shape": true,
-  "numbers": true,
-  "drugs": true,
-  "verbatim": true
- }
 }

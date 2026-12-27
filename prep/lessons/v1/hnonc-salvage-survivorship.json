@@ -1,290 +1,290 @@
 {
- "v": 1,
- "module": "hnonc-salvage-survivorship",
- "subject": "ss-head-neck-oncology",
- "title": "Salvage, Survivorship and Palliative Care",
- "minutes": 8,
- "steps": [
-  {
-   "tx": "Most recurrences appear in the first few years, so follow-up is front-loaded with examination of primary site and neck, endoscopy where the site is hidden, and imaging for symptoms or high-risk disease. Thyroid function follows neck irradiation, and dental, speech, swallowing and nutrition review are core follow-up, not extras.",
-   "say": "Most recurrences appear in the first few years, so follow-up is front-loaded with examination of primary site and neck, endoscopy where the site is hidden, and imaging for symptoms or high-risk disease. Thyroid function follows neck irradiation, and dental, speech, swallowing and nutrition review are core follow-up, not extras.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Point",
-     "Detail"
-    ],
-    "rows": [
-     [
-      "Early years",
-      "Highest recurrence risk"
-     ],
-     [
-      "Examination",
-      "Site and neck"
-     ],
-     [
-      "Thyroid check",
-      "After neck RT"
-     ],
-     [
-      "Speech swallow dental",
-      "Core follow-up"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Salvage surgery after radiotherapy or chemoradiation can cure selected locoregional recurrence, including salvage laryngectomy, neck dissection for nodal relapse and re-resection of oral recurrence. Wound complications are higher in irradiated tissue, so vascularised flap reinforcement, especially over pharynx and carotid, is standard planning. Distant disease must be excluded before morbid salvage.",
-   "say": "Salvage surgery after radiotherapy or chemoradiation can cure selected locoregional recurrence, including salvage laryngectomy, neck dissection for nodal relapse and re-resection of oral recurrence. Wound complications are higher in irradiated tissue, so vascularised flap reinforcement, especially over pharynx and carotid, is standard planning. Distant disease must be excluded before morbid salvage.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Salvage surgery",
-     "points": [
-      "Selected relapse curable",
-      "Irradiated tissue: More complications"
-     ]
+  "v": 1,
+  "module": "hnonc-salvage-survivorship",
+  "subject": "ss-head-neck-oncology",
+  "title": "Salvage, Survivorship and Palliative Care",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "Most recurrences appear in the first few years, so follow-up is front-loaded with examination of primary site and neck, endoscopy where the site is hidden, and imaging for symptoms or high-risk disease. Thyroid function follows neck irradiation, and dental, speech, swallowing and nutrition review are core follow-up, not extras.",
+      "say": "Most recurrences appear in the first few years, so follow-up is front-loaded with examination of primary site and neck, endoscopy where the site is hidden, and imaging for symptoms or high-risk disease. Thyroid function follows neck irradiation, and dental, speech, swallowing and nutrition review are core follow-up, not extras.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Early years",
+            "Highest recurrence risk"
+          ],
+          [
+            "Examination",
+            "Site and neck"
+          ],
+          [
+            "Thyroid check",
+            "After neck RT"
+          ],
+          [
+            "Speech swallow dental",
+            "Core follow-up"
+          ]
+        ]
+      }
     },
-    "right": {
-     "title": "Flap reinforcement",
-     "points": [
-      "Pharynx and carotid",
-      "Exclude distant: Before morbid salvage"
-     ]
-    }
-   }
-  },
-  {
-   "tx": "Re-irradiation with conformal, stereotactic or proton techniques suits unresectable recurrence or second primaries in previously treated fields, with carotid blowout and fistula as defining risks. Systemic therapy, immunotherapy first where suitable, treats incurable recurrence. The choice among salvage, re-irradiation and systemic therapy is multidisciplinary and preference-sensitive.",
-   "say": "Re-irradiation with conformal, stereotactic or proton techniques suits unresectable recurrence or second primaries in previously treated fields, with carotid blowout and fistula as defining risks. Systemic therapy, immunotherapy first where suitable, treats incurable recurrence. The choice among salvage, re-irradiation and systemic therapy is multidisciplinary and preference-sensitive.",
-   "vis": {
-    "kind": "flow",
-    "nodes": [
-     {
-      "id": "a",
-      "label": "Re-irradiation"
-     },
-     {
-      "id": "b",
-      "label": "Carotid blowout"
-     },
-     {
-      "id": "c",
-      "label": "Immunotherapy"
-     },
-     {
-      "id": "d",
-      "label": "Preference sensitive"
-     }
-    ],
-    "edges": [
-     [
-      "a",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "c",
-      "d"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Second primary cancers in lung, oesophagus and head and neck reflect field cancerisation from tobacco and alcohol, so cessation support and symptom vigilance continue for life. Continued smoking after treatment raises recurrence, second primary and wound complication rates, making cessation pharmacotherapy part of oncology care rather than lifestyle advice.",
-   "say": "Second primary cancers in lung, oesophagus and head and neck reflect field cancerisation from tobacco and alcohol, so cessation support and symptom vigilance continue for life. Continued smoking after treatment raises recurrence, second primary and wound complication rates, making cessation pharmacotherapy part of oncology care rather than lifestyle advice.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Point",
-     "Detail"
-    ],
-    "rows": [
-     [
-      "Field cancerisation",
-      "Second primaries"
-     ],
-     [
-      "Lung oesophagus",
-      "Watch sites"
-     ],
-     [
-      "Stop smoking",
-      "Part of treatment"
-     ],
-     [
-      "Cessation drugs",
-      "Offer actively"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Survivorship burdens include dry mouth and dental decay, hypothyroidism, hearing loss, shoulder dysfunction, trismus, taste change, depression and financial toxicity. Fluoride, saliva substitutes, jaw exercises, physiotherapy and psychological support are prescribed, not suggested. Feeding tube dependence and aspiration pneumonia are tracked as outcomes equal in importance to recurrence.",
-   "say": "Survivorship burdens include dry mouth and dental decay, hypothyroidism, hearing loss, shoulder dysfunction, trismus, taste change, depression and financial toxicity. Fluoride, saliva substitutes, jaw exercises, physiotherapy and psychological support are prescribed, not suggested. Feeding tube dependence and aspiration pneumonia are tracked as outcomes equal in importance to recurrence.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Dry mouth",
-     "points": [
-      "Dental decay risk",
-      "Trismus: Jaw exercises"
-     ]
+    {
+      "tx": "Salvage surgery after radiotherapy or chemoradiation can cure selected locoregional recurrence, including salvage laryngectomy, neck dissection for nodal relapse and re-resection of oral recurrence. Wound complications are higher in irradiated tissue, so vascularised flap reinforcement, especially over pharynx and carotid, is standard planning. Distant disease must be excluded before morbid salvage.",
+      "say": "Salvage surgery after radiotherapy or chemoradiation can cure selected locoregional recurrence, including salvage laryngectomy, neck dissection for nodal relapse and re-resection of oral recurrence. Wound complications are higher in irradiated tissue, so vascularised flap reinforcement, especially over pharynx and carotid, is standard planning. Distant disease must be excluded before morbid salvage.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Salvage surgery",
+          "points": [
+            "Selected relapse curable",
+            "Irradiated tissue: More complications"
+          ]
+        },
+        "right": {
+          "title": "Flap reinforcement",
+          "points": [
+            "Pharynx and carotid",
+            "Exclude distant: Before morbid salvage"
+          ]
+        }
+      }
     },
-    "right": {
-     "title": "Depression",
-     "points": [
-      "Screen and treat",
-      "Aspiration: Track as outcome"
-     ]
-    }
-   }
-  },
-  {
-   "tx": "Palliative care runs alongside anticancer therapy for advanced disease: pain control including neuropathic agents, airway planning before crisis obstruction, bleeding precautions where tumour nears carotid, nutrition decisions and advance care planning. A tracheostomy decision in incurable obstruction is preference-sensitive and should be discussed before emergency presentation forces it.",
-   "say": "Palliative care runs alongside anticancer therapy for advanced disease: pain control including neuropathic agents, airway planning before crisis obstruction, bleeding precautions where tumour nears carotid, nutrition decisions and advance care planning. A tracheostomy decision in incurable obstruction is preference-sensitive and should be discussed before emergency presentation forces it.",
-   "vis": {
-    "kind": "flow",
-    "nodes": [
-     {
-      "id": "a",
-      "label": "Pain control"
-     },
-     {
-      "id": "b",
-      "label": "Airway planning"
-     },
-     {
-      "id": "c",
-      "label": "Carotid bleed"
-     },
-     {
-      "id": "d",
-      "label": "Advance planning"
-     }
-    ],
-    "edges": [
-     [
-      "a",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "c",
-      "d"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Prognosis communication uses stage, site, HPV or EBV status, response and comorbidity, avoiding false precision from trial percentages that do not match the individual. Trial referral is offered where standard options are exhausted or where de-escalation and immunotherapy questions remain open. Honest uncertainty preserves trust better than invented certainty.",
-   "say": "Prognosis communication uses stage, site, HPV or EBV status, response and comorbidity, avoiding false precision from trial percentages that do not match the individual. Trial referral is offered where standard options are exhausted or where de-escalation and immunotherapy questions remain open. Honest uncertainty preserves trust better than invented certainty.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Point",
-     "Detail"
-    ],
-    "rows": [
-     [
-      "Individual prognosis",
-      "Not trial percentages"
-     ],
-     [
-      "Trial referral",
-      "Standard exhausted"
-     ],
-     [
-      "Honest uncertainty",
-      "Preserves trust"
-     ],
-     [
-      "HPV EBV status",
-      "Prognostic input"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Survivorship is scheduled care, not discharge: thyroid, dental, swallowing, shoulder, hearing, mood and second-primary vigilance each have an owner and interval. Salvage options and their limits are discussed before recurrence, so relapse decisions are informed rather than panicked. Carer burden is assessed explicitly, because head and neck survivorship is rarely carried by the patient alone. Palliative care involvement in advanced disease improves symptom control and planning without shortening anticancer treatment where benefit remains.",
-   "say": "Survivorship is scheduled care, not discharge: thyroid, dental, swallowing, shoulder, hearing, mood and second-primary vigilance each have an owner and interval. Salvage options and their limits are discussed before recurrence, so relapse decisions are informed rather than panicked. Carer burden is assessed explicitly, because head and neck survivorship is rarely carried by the patient alone. Palliative care involvement in advanced disease improves symptom control and planning without shortening anticancer treatment where benefit remains.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Scheduled survivorship",
-     "points": [
-      "Owner and interval",
-      "Salvage preview: Before recurrence"
-     ]
+    {
+      "tx": "Re-irradiation with conformal, stereotactic or proton techniques suits unresectable recurrence or second primaries in previously treated fields, with carotid blowout and fistula as defining risks. Systemic therapy, immunotherapy first where suitable, treats incurable recurrence. The choice among salvage, re-irradiation and systemic therapy is multidisciplinary and preference-sensitive.",
+      "say": "Re-irradiation with conformal, stereotactic or proton techniques suits unresectable recurrence or second primaries in previously treated fields, with carotid blowout and fistula as defining risks. Systemic therapy, immunotherapy first where suitable, treats incurable recurrence. The choice among salvage, re-irradiation and systemic therapy is multidisciplinary and preference-sensitive.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Re-irradiation"
+          },
+          {
+            "id": "b",
+            "label": "Carotid blowout"
+          },
+          {
+            "id": "c",
+            "label": "Immunotherapy"
+          },
+          {
+            "id": "d",
+            "label": "Preference sensitive"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
     },
-    "right": {
-     "title": "Palliative care",
-     "points": [
-      "Alongside treatment",
-      "Second primary vigilance: Lifelong"
-     ]
+    {
+      "tx": "Second primary cancers in lung, oesophagus and head and neck reflect field cancerisation from tobacco and alcohol, so cessation support and symptom vigilance continue for life. Continued smoking after treatment raises recurrence, second primary and wound complication rates, making cessation pharmacotherapy part of oncology care rather than lifestyle advice.",
+      "say": "Second primary cancers in lung, oesophagus and head and neck reflect field cancerisation from tobacco and alcohol, so cessation support and symptom vigilance continue for life. Continued smoking after treatment raises recurrence, second primary and wound complication rates, making cessation pharmacotherapy part of oncology care rather than lifestyle advice.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Field cancerisation",
+            "Second primaries"
+          ],
+          [
+            "Lung oesophagus",
+            "Watch sites"
+          ],
+          [
+            "Stop smoking",
+            "Part of treatment"
+          ],
+          [
+            "Cessation drugs",
+            "Offer actively"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Survivorship burdens include dry mouth and dental decay, hypothyroidism, hearing loss, shoulder dysfunction, trismus, taste change, depression and financial toxicity. Fluoride, saliva substitutes, jaw exercises, physiotherapy and psychological support are prescribed, not suggested. Feeding tube dependence and aspiration pneumonia are tracked as outcomes equal in importance to recurrence.",
+      "say": "Survivorship burdens include dry mouth and dental decay, hypothyroidism, hearing loss, shoulder dysfunction, trismus, taste change, depression and financial toxicity. Fluoride, saliva substitutes, jaw exercises, physiotherapy and psychological support are prescribed, not suggested. Feeding tube dependence and aspiration pneumonia are tracked as outcomes equal in importance to recurrence.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Dry mouth",
+          "points": [
+            "Dental decay risk",
+            "Trismus: Jaw exercises"
+          ]
+        },
+        "right": {
+          "title": "Depression",
+          "points": [
+            "Screen and treat",
+            "Aspiration: Track as outcome"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Palliative care runs alongside anticancer therapy for advanced disease: pain control including neuropathic agents, airway planning before crisis obstruction, bleeding precautions where tumour nears carotid, nutrition decisions and advance care planning. A tracheostomy decision in incurable obstruction is preference-sensitive and should be discussed before emergency presentation forces it.",
+      "say": "Palliative care runs alongside anticancer therapy for advanced disease: pain control including neuropathic agents, airway planning before crisis obstruction, bleeding precautions where tumour nears carotid, nutrition decisions and advance care planning. A tracheostomy decision in incurable obstruction is preference-sensitive and should be discussed before emergency presentation forces it.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Pain control"
+          },
+          {
+            "id": "b",
+            "label": "Airway planning"
+          },
+          {
+            "id": "c",
+            "label": "Carotid bleed"
+          },
+          {
+            "id": "d",
+            "label": "Advance planning"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Prognosis communication uses stage, site, HPV or EBV status, response and comorbidity, avoiding false precision from trial percentages that do not match the individual. Trial referral is offered where standard options are exhausted or where de-escalation and immunotherapy questions remain open. Honest uncertainty preserves trust better than invented certainty.",
+      "say": "Prognosis communication uses stage, site, HPV or EBV status, response and comorbidity, avoiding false precision from trial percentages that do not match the individual. Trial referral is offered where standard options are exhausted or where de-escalation and immunotherapy questions remain open. Honest uncertainty preserves trust better than invented certainty.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Individual prognosis",
+            "Not trial percentages"
+          ],
+          [
+            "Trial referral",
+            "Standard exhausted"
+          ],
+          [
+            "Honest uncertainty",
+            "Preserves trust"
+          ],
+          [
+            "HPV EBV status",
+            "Prognostic input"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Survivorship is scheduled care, not discharge: thyroid, dental, swallowing, shoulder, hearing, mood and second-primary vigilance each have an owner and interval. Salvage options and their limits are discussed before recurrence, so relapse decisions are informed rather than panicked. Carer burden is assessed explicitly, because head and neck survivorship is rarely carried by the patient alone. Palliative care involvement in advanced disease improves symptom control and planning without shortening anticancer treatment where benefit remains.",
+      "say": "Survivorship is scheduled care, not discharge: thyroid, dental, swallowing, shoulder, hearing, mood and second-primary vigilance each have an owner and interval. Salvage options and their limits are discussed before recurrence, so relapse decisions are informed rather than panicked. Carer burden is assessed explicitly, because head and neck survivorship is rarely carried by the patient alone. Palliative care involvement in advanced disease improves symptom control and planning without shortening anticancer treatment where benefit remains.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Scheduled survivorship",
+          "points": [
+            "Owner and interval",
+            "Salvage preview: Before recurrence"
+          ]
+        },
+        "right": {
+          "title": "Palliative care",
+          "points": [
+            "Alongside treatment",
+            "Second primary vigilance: Lifelong"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: recurrence clusters early, salvage surgery with flap reinforcement cures selected irradiated relapses, re-irradiation risks carotid blowout, second primaries demand lifelong tobacco cessation, and survivorship care covers thyroid, teeth, swallowing, shoulder and mood with the same seriousness as tumour surveillance.",
+      "say": "High-yield for the exam: recurrence clusters early, salvage surgery with flap reinforcement cures selected irradiated relapses, re-irradiation risks carotid blowout, second primaries demand lifelong tobacco cessation, and survivorship care covers thyroid, teeth, swallowing, shoulder and mood with the same seriousness as tumour surveillance.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Early recurrence"
+          },
+          {
+            "id": "b",
+            "label": "Salvage plus flap"
+          },
+          {
+            "id": "c",
+            "label": "Re-RT risk"
+          },
+          {
+            "id": "d",
+            "label": "Survivorship"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
     }
-   }
-  },
-  {
-   "tx": "**High-yield for the exam**: recurrence clusters early, salvage surgery with flap reinforcement cures selected irradiated relapses, re-irradiation risks carotid blowout, second primaries demand lifelong tobacco cessation, and survivorship care covers thyroid, teeth, swallowing, shoulder and mood with the same seriousness as tumour surveillance.",
-   "say": "High-yield for the exam: recurrence clusters early, salvage surgery with flap reinforcement cures selected irradiated relapses, re-irradiation risks carotid blowout, second primaries demand lifelong tobacco cessation, and survivorship care covers thyroid, teeth, swallowing, shoulder and mood with the same seriousness as tumour surveillance.",
-   "vis": {
-    "kind": "flow",
-    "nodes": [
-     {
-      "id": "a",
-      "label": "Early recurrence"
-     },
-     {
-      "id": "b",
-      "label": "Salvage plus flap"
-     },
-     {
-      "id": "c",
-      "label": "Re-RT risk"
-     },
-     {
-      "id": "d",
-      "label": "Survivorship"
-     }
-    ],
-    "edges": [
-     [
-      "a",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "c",
-      "d"
-     ]
-    ]
-   }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "NCCN Clinical Practice Guidelines: Head and Neck Cancers (follow-up and survivorship)",
+    "NCCN Guidelines: Survivorship",
+    "ASCO guideline on follow-up and survivorship in head and neck cancer"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
   }
- ],
- "quiz": [],
- "src": [],
- "refs": [
-  "NCCN Clinical Practice Guidelines: Head and Neck Cancers (follow-up and survivorship)",
-  "NCCN Guidelines: Survivorship",
-  "ASCO guideline on follow-up and survivorship in head and neck cancer"
- ],
- "gen": "AI",
- "checks": {
-  "shape": true,
-  "numbers": true,
-  "drugs": true,
-  "verbatim": true
- }
 }

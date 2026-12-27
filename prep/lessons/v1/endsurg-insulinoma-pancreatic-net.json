@@ -81,8 +81,8 @@
    }
   },
   {
-   "tx": "Localisation uses **pancreatic-protocol CT or MRI, endoscopic ultrasound** for small head lesions, and DOTATATE PET for well-differentiated tumours. Most insulinomas are found by modern imaging; selective arterial calcium stimulation with hepatic venous sampling is reserved for occult cases. Intraoperative ultrasound and palpation remain essential, especially for multiple tumours in MEN 1.",
-   "say": "Localisation uses pancreatic-protocol CT or MRI, endoscopic ultrasound for small head lesions, and DOTATATE PET for well-differentiated tumours. Most insulinomas are found by modern imaging; selective arterial calcium stimulation with hepatic venous sampling is reserved for occult cases. Intraoperative ultrasound and palpation remain essential, especially for multiple tumours in MEN 1.",
+   "tx": "Localisation uses **pancreatic-protocol CT or MRI and endoscopic ultrasound**, especially for small head lesions. Insulinomas often express few somatostatin receptors, so DOTATATE PET is less reliable here than in other pancreatic NETs. Selective arterial calcium stimulation with hepatic venous sampling is reserved for occult cases, and intraoperative ultrasound with palpation remains essential, especially for multiple tumours in MEN 1.",
+   "say": "Localisation uses pancreatic-protocol CT or MRI and endoscopic ultrasound, especially for small head lesions. Insulinomas often express few somatostatin receptors, so DOTATATE PET is less reliable here than in other pancreatic NETs. Selective arterial calcium stimulation with hepatic venous sampling is reserved for occult cases, and intraoperative ultrasound with palpation remains essential, especially for multiple tumours in MEN 1.",
    "vis": {
     "kind": "table",
     "cols": [
@@ -106,8 +106,8 @@
    }
   },
   {
-   "tx": "Surgery is curative for localised insulinoma. **Enucleation** suits small tumours away from the main pancreatic duct, while distal pancreatectomy, spleen-preserving where feasible, suits body and tail lesions close to the duct. Pancreaticoduodenectomy is rarely needed for benign head insulinoma. Diazoxide or octreotide can control hypoglycaemia while awaiting surgery in difficult cases.",
-   "say": "Surgery is curative for localised insulinoma. Enucleation suits small tumours away from the main pancreatic duct, while distal pancreatectomy, spleen-preserving where feasible, suits body and tail lesions close to the duct. Pancreaticoduodenectomy is rarely needed for benign head insulinoma. Diazoxide or octreotide can control hypoglycaemia while awaiting surgery in difficult cases.",
+   "tx": "Surgery is curative for localised insulinoma. **Enucleation** suits small tumours away from the main pancreatic duct, while distal pancreatectomy, spleen-preserving where feasible, suits body and tail lesions close to the duct. Pancreaticoduodenectomy is rarely needed for benign head insulinoma. Diazoxide controls hypoglycaemia while awaiting surgery; octreotide needs caution because suppressing glucagon can worsen hypoglycaemia in some patients.",
+   "say": "Surgery is curative for localised insulinoma. Enucleation suits small tumours away from the main pancreatic duct, while distal pancreatectomy, spleen-preserving where feasible, suits body and tail lesions close to the duct. Pancreaticoduodenectomy is rarely needed for benign head insulinoma. Diazoxide controls hypoglycaemia while awaiting surgery; octreotide needs caution because suppressing glucagon can worsen hypoglycaemia in some patients.",
    "vis": {
     "kind": "table",
     "cols": [
@@ -235,7 +235,7 @@
  "src": [],
  "refs": [
   "ENETS 2016 Pancreatic NET Guideline",
-  "Endocrine Society 2009 Insulinoma Guideline"
+  "Endocrine Society 2009 Hypoglycaemia Guideline"
  ],
  "gen": "AI",
  "checks": {

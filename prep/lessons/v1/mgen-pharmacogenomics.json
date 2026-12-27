@@ -1,243 +1,243 @@
 {
- "v": 1,
- "module": "mgen-pharmacogenomics",
- "subject": "ss-medical-genetics",
- "title": "Pharmacogenomics",
- "minutes": 8,
- "steps": [
-  {
-   "tx": "**Pharmacogenomics** uses genetic variation to predict drug response and toxicity, guiding drug choice and dose. Most prescribing still follows standard dosing, but specific gene-drug pairs have strong evidence and guideline recommendations. Testing may be reactive after toxicity, pre-emptive before prescribing, or panel-based stored for future use. Results need interpretation in clinical context, not genotype alone.",
-   "say": "Pharmacogenomics uses genetic variation to predict drug response and toxicity, guiding drug choice and dose. Most prescribing still follows standard dosing, but specific gene-drug pairs have strong evidence and guideline recommendations. Testing may be reactive after toxicity, pre-emptive before prescribing, or panel-based stored for future use. Results need interpretation in clinical context, not genotype alone.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Testing model",
-     "Use"
-    ],
-    "rows": [
-     [
-      "Reactive",
-      "After toxicity or non-response"
-     ],
-     [
-      "Pre-emptive",
-      "Before first prescription of drug"
-     ],
-     [
-      "Panel-based",
-      "Stored results guide future prescribing"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "**CYP2C19** loss-of-function variants reduce activation of clopidogrel, raising stent thrombosis risk after coronary intervention; guidelines support alternative antiplatelet therapy in poor metabolisers. CYP2C19 also affects voriconazole, antidepressants, and proton pump inhibitors. **CYP2D6** variation affects codeine activation to morphine, tramadol, tamoxifen, and many antidepressants and antipsychotics; ultrarapid metabolisers risk toxicity, poor metabolisers lack analgesia from codeine.",
-   "say": "CYP2C19 loss-of-function variants reduce activation of clopidogrel, raising stent thrombosis risk after coronary intervention; guidelines support alternative antiplatelet therapy in poor metabolisers. CYP2C19 also affects voriconazole, antidepressants, and proton pump inhibitors. CYP2D6 variation affects codeine activation to morphine, tramadol, tamoxifen, and many antidepressants and antipsychotics; ultrarapid metabolisers risk toxicity, poor metabolisers lack analgesia from codeine.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Gene",
-     "Drug implication"
-    ],
-    "rows": [
-     [
-      "CYP2C19 poor metaboliser",
-      "Clopidogrel less effective, consider alternative"
-     ],
-     [
-      "CYP2D6 ultrarapid",
-      "Codeine toxicity from excess morphine"
-     ],
-     [
-      "CYP2D6 poor metaboliser",
-      "Codeine ineffective for pain relief"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "**TPMT and NUDT15** deficiency impairs thiopurine metabolism, causing life-threatening myelosuppression from azathioprine and mercaptopurine at standard doses. Testing before thiopurines allows drastic dose reduction or avoidance. **DPYD** deficiency impairs fluorouracil and capecitabine clearance, causing severe mucositis, diarrhoea, and neutropenia; pre-treatment testing and dose reduction prevent fatal toxicity in cancer chemotherapy.",
-   "say": "TPMT and NUDT15 deficiency impairs thiopurine metabolism, causing life-threatening myelosuppression from azathioprine and mercaptopurine at standard doses. Testing before thiopurines allows drastic dose reduction or avoidance. DPYD deficiency impairs fluorouracil and capecitabine clearance, causing severe mucositis, diarrhoea, and neutropenia; pre-treatment testing and dose reduction prevent fatal toxicity in cancer chemotherapy.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Gene",
-     "Drug toxicity prevented"
-    ],
-    "rows": [
-     [
-      "TPMT, NUDT15 deficiency",
-      "Thiopurine myelosuppression"
-     ],
-     [
-      "DPYD deficiency",
-      "Fluoropyrimidine severe toxicity"
-     ],
-     [
-      "UGT1A1 reduced function",
-      "Irinotecan neutropenia, diarrhoea risk"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Immune-mediated reactions have strong HLA associations: **HLA-B*57:01** predicts abacavir hypersensitivity, **HLA-B*15:02** predicts carbamazepine Stevens-Johnson syndrome in Southeast Asian ancestry, and **HLA-A*31:01** raises carbamazepine reaction risk in other populations. Screening before prescribing prevents severe cutaneous and systemic reactions. Ancestry informs pre-test probability but testing decisions follow guideline and drug exposure plans.",
-   "say": "Immune-mediated reactions have strong HLA associations: HLA-B*57:01 predicts abacavir hypersensitivity, HLA-B*15:02 predicts carbamazepine Stevens-Johnson syndrome in Southeast Asian ancestry, and HLA-A*31:01 raises carbamazepine reaction risk in other populations. Screening before prescribing prevents severe cutaneous and systemic reactions. Ancestry informs pre-test probability but testing decisions follow guideline and drug exposure plans.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "HLA allele",
-     "Drug reaction"
-    ],
-    "rows": [
-     [
-      "HLA-B*57:01",
-      "Abacavir hypersensitivity syndrome"
-     ],
-     [
-      "HLA-B*15:02",
-      "Carbamazepine Stevens-Johnson syndrome"
-     ],
-     [
-      "HLA-A*31:01",
-      "Carbamazepine hypersensitivity reactions"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "**Warfarin** dosing is influenced by CYP2C9 and VKORC1 variants plus age, weight, diet, and interacting drugs; genotype-guided algorithms exist but INR monitoring remains essential. **Statin** muscle toxicity risk rises with SLCO1B1 reduced function, especially simvastatin. Pharmacogenomic results refine, never replace, clinical monitoring, adherence assessment, and interaction checking in prescribing decisions.",
-   "say": "Warfarin dosing is influenced by CYP2C9 and VKORC1 variants plus age, weight, diet, and interacting drugs; genotype-guided algorithms exist but INR monitoring remains essential. Statin muscle toxicity risk rises with SLCO1B1 reduced function, especially simvastatin. Pharmacogenomic results refine, never replace, clinical monitoring, adherence assessment, and interaction checking in prescribing decisions.",
-   "vis": {
-    "kind": "compare",
-    "left": {
-     "title": "Genotype helps",
-     "points": [
-      "Initial dose selection",
-      "Toxicity risk stratification",
-      "Alternative drug choice"
-     ]
+  "v": 1,
+  "module": "mgen-pharmacogenomics",
+  "subject": "ss-medical-genetics",
+  "title": "Pharmacogenomics",
+  "minutes": 8,
+  "steps": [
+    {
+      "tx": "**Pharmacogenomics** uses genetic variation to predict drug response and toxicity, guiding drug choice and dose. Most prescribing still follows standard dosing, but specific gene-drug pairs have strong evidence and guideline recommendations. Testing may be reactive after toxicity, pre-emptive before prescribing, or panel-based stored for future use. Results need interpretation in clinical context, not genotype alone.",
+      "say": "Pharmacogenomics uses genetic variation to predict drug response and toxicity, guiding drug choice and dose. Most prescribing still follows standard dosing, but specific gene-drug pairs have strong evidence and guideline recommendations. Testing may be reactive after toxicity, pre-emptive before prescribing, or panel-based stored for future use. Results need interpretation in clinical context, not genotype alone.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Testing model",
+          "Use"
+        ],
+        "rows": [
+          [
+            "Reactive",
+            "After toxicity or non-response"
+          ],
+          [
+            "Pre-emptive",
+            "Before first prescription of drug"
+          ],
+          [
+            "Panel-based",
+            "Stored results guide future prescribing"
+          ]
+        ]
+      }
     },
-    "right": {
-     "title": "Clinical care still needs",
-     "points": [
-      "Monitoring, e.g. INR for warfarin",
-      "Interaction and adherence review",
-      "Response assessment over time"
-     ]
+    {
+      "tx": "**CYP2C19** loss-of-function variants reduce activation of clopidogrel, raising stent thrombosis risk after coronary intervention; guidelines support alternative antiplatelet therapy in poor metabolisers. CYP2C19 also affects voriconazole, antidepressants, and proton pump inhibitors. **CYP2D6** variation affects codeine activation to morphine, tramadol, tamoxifen, and many antidepressants and antipsychotics; ultrarapid metabolisers risk toxicity, poor metabolisers lack analgesia from codeine.",
+      "say": "CYP2C19 loss-of-function variants reduce activation of clopidogrel, raising stent thrombosis risk after coronary intervention; guidelines support alternative antiplatelet therapy in poor metabolisers. CYP2C19 also affects voriconazole, antidepressants, and proton pump inhibitors. CYP2D6 variation affects codeine activation to morphine, tramadol, tamoxifen, and many antidepressants and antipsychotics; ultrarapid metabolisers risk toxicity, poor metabolisers lack analgesia from codeine.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Gene",
+          "Drug implication"
+        ],
+        "rows": [
+          [
+            "CYP2C19 poor metaboliser",
+            "Clopidogrel less effective, consider alternative"
+          ],
+          [
+            "CYP2D6 ultrarapid",
+            "Codeine toxicity from excess morphine"
+          ],
+          [
+            "CYP2D6 poor metaboliser",
+            "Codeine ineffective for pain relief"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**TPMT and NUDT15** deficiency impairs thiopurine metabolism, causing life-threatening myelosuppression from azathioprine and mercaptopurine at standard doses. Testing before thiopurines allows drastic dose reduction or avoidance. **DPYD** deficiency impairs fluorouracil and capecitabine clearance, causing severe mucositis, diarrhoea, and neutropenia; pre-treatment testing and dose reduction prevent fatal toxicity in cancer chemotherapy.",
+      "say": "TPMT and NUDT15 deficiency impairs thiopurine metabolism, causing life-threatening myelosuppression from azathioprine and mercaptopurine at standard doses. Testing before thiopurines allows drastic dose reduction or avoidance. DPYD deficiency impairs fluorouracil and capecitabine clearance, causing severe mucositis, diarrhoea, and neutropenia; pre-treatment testing and dose reduction prevent fatal toxicity in cancer chemotherapy.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Gene",
+          "Drug toxicity prevented"
+        ],
+        "rows": [
+          [
+            "TPMT, NUDT15 deficiency",
+            "Thiopurine myelosuppression"
+          ],
+          [
+            "DPYD deficiency",
+            "Fluoropyrimidine severe toxicity"
+          ],
+          [
+            "UGT1A1 reduced function",
+            "Irinotecan neutropenia, diarrhoea risk"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Immune-mediated reactions have strong HLA associations: **HLA-B*57:01** predicts abacavir hypersensitivity, **HLA-B*15:02** predicts carbamazepine Stevens-Johnson syndrome in Southeast Asian ancestry, and **HLA-A*31:01** raises carbamazepine reaction risk in other populations. Screening before prescribing prevents severe cutaneous and systemic reactions. Ancestry informs pre-test probability but testing decisions follow guideline and drug exposure plans.",
+      "say": "Immune-mediated reactions have strong HLA associations: HLA-B*57:01 predicts abacavir hypersensitivity, HLA-B*15:02 predicts carbamazepine Stevens-Johnson syndrome in Southeast Asian ancestry, and HLA-A*31:01 raises carbamazepine reaction risk in other populations. Screening before prescribing prevents severe cutaneous and systemic reactions. Ancestry informs pre-test probability but testing decisions follow guideline and drug exposure plans.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "HLA allele",
+          "Drug reaction"
+        ],
+        "rows": [
+          [
+            "HLA-B*57:01",
+            "Abacavir hypersensitivity syndrome"
+          ],
+          [
+            "HLA-B*15:02",
+            "Carbamazepine Stevens-Johnson syndrome"
+          ],
+          [
+            "HLA-A*31:01",
+            "Carbamazepine hypersensitivity reactions"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Warfarin** dosing is influenced by CYP2C9 and VKORC1 variants plus age, weight, diet, and interacting drugs; genotype-guided algorithms exist but INR monitoring remains essential. **Statin** muscle toxicity risk rises with SLCO1B1 reduced function, especially simvastatin. Pharmacogenomic results refine, never replace, clinical monitoring, adherence assessment, and interaction checking in prescribing decisions.",
+      "say": "Warfarin dosing is influenced by CYP2C9 and VKORC1 variants plus age, weight, diet, and interacting drugs; genotype-guided algorithms exist but INR monitoring remains essential. Statin muscle toxicity risk rises with SLCO1B1 reduced function, especially simvastatin. Pharmacogenomic results refine, never replace, clinical monitoring, adherence assessment, and interaction checking in prescribing decisions.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Genotype helps",
+          "points": [
+            "Initial dose selection",
+            "Toxicity risk stratification",
+            "Alternative drug choice"
+          ]
+        },
+        "right": {
+          "title": "Clinical care still needs",
+          "points": [
+            "Monitoring, e.g. INR for warfarin",
+            "Interaction and adherence review",
+            "Response assessment over time"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**G6PD deficiency** is X-linked and causes haemolysis with primaquine, rasburicase, methylene blue, fava beans, and some infections. Testing before primaquine for malaria radical cure prevents severe haemolysis, with quantitative assays preferred where possible. Female heterozygotes have variable enzyme activity from X inactivation, so qualitative tests can miss clinically important deficiency in women.",
+      "say": "G6PD deficiency is X-linked and causes haemolysis with primaquine, rasburicase, methylene blue, fava beans, and some infections. Testing before primaquine for malaria radical cure prevents severe haemolysis, with quantitative assays preferred where possible. Female heterozygotes have variable enzyme activity from X inactivation, so qualitative tests can miss clinically important deficiency in women.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "G6PD trigger",
+          "Risk"
+        ],
+        "rows": [
+          [
+            "Primaquine, tafenoquine",
+            "Haemolytic anaemia in deficiency"
+          ],
+          [
+            "Rasburicase, methylene blue",
+            "Haemolysis, methaemoglobinaemia concerns"
+          ],
+          [
+            "Fava beans, infection",
+            "Acute haemolytic episodes"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Implementation challenges include turnaround time, cost, variant coverage across ancestries, electronic record integration, and clinician education. Panel results stored without interpretation support create alert fatigue or misuse. Pharmacogenomic variants are usually not disease diagnoses, but some findings, such as DPYD or TPMT deficiency, have family implications. Consent should cover storage, future use, and possible incidental disease findings on broad panels. Phenoconversion from interacting drugs can make a genotypic normal metaboliser behave as a poor metaboliser in practice.",
+      "say": "Implementation challenges include turnaround time, cost, variant coverage across ancestries, electronic record integration, and clinician education. Panel results stored without interpretation support create alert fatigue or misuse. Pharmacogenomic variants are usually not disease diagnoses, but some findings, such as DPYD or TPMT deficiency, have family implications. Consent should cover storage, future use, and possible incidental disease findings on broad panels. Phenoconversion from interacting drugs can make a genotypic normal metaboliser behave as a poor metaboliser in practice.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Order pharmacogenomic test"
+          },
+          {
+            "id": "b",
+            "label": "Interpret with guideline, e.g. CPIC"
+          },
+          {
+            "id": "c",
+            "label": "Record actionable result in notes"
+          },
+          {
+            "id": "d",
+            "label": "Alert future prescribers"
+          },
+          {
+            "id": "e",
+            "label": "Review as guidelines update"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Direct-to-consumer pharmacogenomic reports need clinical confirmation before changing therapy, since variant coverage, calling accuracy, and interpretation vary. Ancestry-specific alleles may be missed by limited panels, giving false reassurance. Prescribers should check current CPIC or regulatory guidance, patient phenotype, interacting drugs causing phenoconversion, and organ function before acting on any genotype report. Pearl: a filed pharmacogenomic result only prevents harm when prescribers see interpreted, current, drug-specific advice at the moment of prescribing.",
+      "say": "Direct-to-consumer pharmacogenomic reports need clinical confirmation before changing therapy, since variant coverage, calling accuracy, and interpretation vary. Ancestry-specific alleles may be missed by limited panels, giving false reassurance. Prescribers should check current CPIC or regulatory guidance, patient phenotype, interacting drugs causing phenoconversion, and organ function before acting on any genotype report. Pearl: a filed pharmacogenomic result only prevents harm when prescribers see interpreted, current, drug-specific advice at the moment of prescribing.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Report caveat",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Limited variant panel",
+            "False reassurance possible, check coverage"
+          ],
+          [
+            "Interacting inhibitor drug",
+            "Phenoconversion changes effective metabolism"
+          ],
+          [
+            "Consumer report result",
+            "Confirm clinically before therapy change"
+          ]
+        ]
+      }
     }
-   }
-  },
-  {
-   "tx": "**G6PD deficiency** is X-linked and causes haemolysis with primaquine, rasburicase, methylene blue, fava beans, and some infections. Testing before primaquine for malaria radical cure prevents severe haemolysis, with quantitative assays preferred where possible. Female heterozygotes have variable enzyme activity from X inactivation, so qualitative tests can miss clinically important deficiency in women.",
-   "say": "G6PD deficiency is X-linked and causes haemolysis with primaquine, rasburicase, methylene blue, fava beans, and some infections. Testing before primaquine for malaria radical cure prevents severe haemolysis, with quantitative assays preferred where possible. Female heterozygotes have variable enzyme activity from X inactivation, so qualitative tests can miss clinically important deficiency in women.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "G6PD trigger",
-     "Risk"
-    ],
-    "rows": [
-     [
-      "Primaquine, tafenoquine",
-      "Haemolytic anaemia in deficiency"
-     ],
-     [
-      "Rasburicase, methylene blue",
-      "Haemolysis, methaemoglobinaemia concerns"
-     ],
-     [
-      "Fava beans, infection",
-      "Acute haemolytic episodes"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Implementation challenges include turnaround time, cost, variant coverage across ancestries, electronic record integration, and clinician education. Panel results stored without interpretation support create alert fatigue or misuse. Pharmacogenomic variants are usually not disease diagnoses, but some findings, such as DPYD or TPMT deficiency, have family implications. Consent should cover storage, future use, and possible incidental disease findings on broad panels.",
-   "say": "Implementation challenges include turnaround time, cost, variant coverage across ancestries, electronic record integration, and clinician education. Panel results stored without interpretation support create alert fatigue or misuse. Pharmacogenomic variants are usually not disease diagnoses, but some findings, such as DPYD or TPMT deficiency, have family implications. Consent should cover storage, future use, and possible incidental disease findings on broad panels.",
-   "vis": {
-    "kind": "flow",
-    "nodes": [
-     {
-      "id": "a",
-      "label": "Order pharmacogenomic test"
-     },
-     {
-      "id": "b",
-      "label": "Interpret with guideline, e.g. CPIC"
-     },
-     {
-      "id": "c",
-      "label": "Record actionable result in notes"
-     },
-     {
-      "id": "d",
-      "label": "Alert future prescribers"
-     },
-     {
-      "id": "e",
-      "label": "Review as guidelines update"
-     }
-    ],
-    "edges": [
-     [
-      "a",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "c",
-      "d"
-     ],
-     [
-      "d",
-      "e"
-     ]
-    ]
-   }
-  },
-  {
-   "tx": "Direct-to-consumer pharmacogenomic reports need clinical confirmation before changing therapy, since variant coverage, calling accuracy, and interpretation vary. Ancestry-specific alleles may be missed by limited panels, giving false reassurance. Prescribers should check current CPIC or regulatory guidance, patient phenotype, interacting drugs causing phenoconversion, and organ function before acting on any genotype report. Pharmacogenomic results should be reviewed whenever new drugs are prescribed, interacting medicines change, or guidelines update, because a result filed years earlier only prevents harm when prescribers see interpreted, current, drug-specific advice at the moment of prescribing.",
-   "say": "Direct-to-consumer pharmacogenomic reports need clinical confirmation before changing therapy, since variant coverage, calling accuracy, and interpretation vary. Ancestry-specific alleles may be missed by limited panels, giving false reassurance. Prescribers should check current CPIC or regulatory guidance, patient phenotype, interacting drugs causing phenoconversion, and organ function before acting on any genotype report. Pharmacogenomic results should be reviewed whenever new drugs are prescribed, interacting medicines change, or guidelines update, because a result filed years earlier only prevents harm when prescribers see interpreted, current, drug-specific advice at the moment of prescribing.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Report caveat",
-     "Action"
-    ],
-    "rows": [
-     [
-      "Limited variant panel",
-      "False reassurance possible, check coverage"
-     ],
-     [
-      "Interacting inhibitor drug",
-      "Phenoconversion changes effective metabolism"
-     ],
-     [
-      "Consumer report result",
-      "Confirm clinically before therapy change"
-     ]
-    ]
-   }
+  ],
+  "quiz": [],
+  "src": [],
+  "refs": [
+    "CPIC guidelines for pharmacogenetic prescribing",
+    "FDA Table of Pharmacogenetic Associations",
+    "DPWG pharmacogenetics guidelines"
+  ],
+  "gen": "AI",
+  "checks": {
+    "shape": true,
+    "numbers": true,
+    "drugs": true,
+    "verbatim": true
   }
- ],
- "quiz": [],
- "src": [],
- "refs": [
-  "CPIC guidelines for pharmacogenetic prescribing",
-  "FDA Table of Pharmacogenetic Associations",
-  "DPWG pharmacogenetics guidelines"
- ],
- "gen": "AI",
- "checks": {
-  "shape": true,
-  "numbers": true,
-  "drugs": true,
-  "verbatim": true
- }
 }

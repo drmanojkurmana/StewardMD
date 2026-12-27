@@ -106,8 +106,8 @@
    }
   },
   {
-   "tx": "**Primary aldosteronism (Conn syndrome)** is autonomous aldosterone excess causing hypertension, often with hypokalaemia, metabolic alkalosis and suppressed renin. It is commoner than once thought and carries cardiovascular risk beyond blood pressure alone. Screen resistant hypertension, hypertension with hypokalaemia, adrenal incidentaloma with hypertension, or early-onset hypertension with the aldosterone-renin ratio.",
-   "say": "Primary aldosteronism (Conn syndrome) is autonomous aldosterone excess causing hypertension, often with hypokalaemia, metabolic alkalosis and suppressed renin. It is commoner than once thought and carries cardiovascular risk beyond blood pressure alone. Screen resistant hypertension, hypertension with hypokalaemia, adrenal incidentaloma with hypertension, or early-onset hypertension with the aldosterone-renin ratio.",
+   "tx": "**Primary aldosteronism (Conn syndrome)** is autonomous aldosterone excess causing hypertension, often with hypokalaemia, metabolic alkalosis and suppressed renin. It is commoner than once thought and carries cardiovascular risk beyond blood pressure alone. The 2025 Endocrine Society guideline suggests screening all people with hypertension with aldosterone, renin and their ratio, where implementation is feasible.",
+   "say": "Primary aldosteronism (Conn syndrome) is autonomous aldosterone excess causing hypertension, often with hypokalaemia, metabolic alkalosis and suppressed renin. It is commoner than once thought and carries cardiovascular risk beyond blood pressure alone. The 2025 Endocrine Society guideline suggests screening all people with hypertension with aldosterone, renin and their ratio, where implementation is feasible.",
    "vis": {
     "kind": "table",
     "cols": [
@@ -120,19 +120,19 @@
       "High aldo, low renin"
      ],
      [
-      "Clues",
-      "HTN, low potassium"
+      "Screen",
+      "All hypertension, ARR"
      ],
      [
-      "Screen test",
-      "Aldosterone-renin ratio"
+      "Clues",
+      "HTN, low potassium"
      ]
     ]
    }
   },
   {
-   "tx": "Confirm primary aldosteronism with a **suppression test** such as saline infusion, captopril challenge or fludrocortisone suppression, after correcting potassium and reviewing interfering medicines. Then subtype: CT shows anatomy, but **adrenal vein sampling** is the reference test for lateralisation when surgery is contemplated, because incidentalomas and bilateral hyperplasia commonly mislead imaging.",
-   "say": "Confirm primary aldosteronism with a suppression test such as saline infusion, captopril challenge or fludrocortisone suppression, after correcting potassium and reviewing interfering medicines. Then subtype: CT shows anatomy, but adrenal vein sampling is the reference test for lateralisation when surgery is contemplated, because incidentalomas and bilateral hyperplasia commonly mislead imaging.",
+   "tx": "Suppression testing is now **selective**: saline infusion, captopril challenge or fludrocortisone suppression is used mainly when screening suggests an intermediate probability of lateralising disease and the patient wants to pursue surgery. CT shows anatomy, but **adrenal vein sampling** remains the reference test for lateralisation, because incidentalomas and bilateral hyperplasia commonly mislead imaging. Correct potassium and review interfering medicines first.",
+   "say": "Suppression testing is now selective: saline infusion, captopril challenge or fludrocortisone suppression is used mainly when screening suggests an intermediate probability of lateralising disease and the patient wants to pursue surgery. CT shows anatomy, but adrenal vein sampling remains the reference test for lateralisation, because incidentalomas and bilateral hyperplasia commonly mislead imaging. Correct potassium and review interfering medicines first.",
    "vis": {
     "kind": "table",
     "cols": [
@@ -142,7 +142,7 @@
     "rows": [
      [
       "Confirm",
-      "Suppression test"
+      "Suppression if selective"
      ],
      [
       "Subtype",
@@ -234,8 +234,8 @@
  "quiz": [],
  "src": [],
  "refs": [
-  "Endocrine Society 2008 Cushing Syndrome Guideline",
-  "Endocrine Society 2016 Primary Aldosteronism Guideline"
+  "Endocrine Society 2015 Treatment of Cushing Syndrome Guideline",
+  "Endocrine Society 2025 Primary Aldosteronism Guideline"
  ],
  "gen": "AI",
  "checks": {

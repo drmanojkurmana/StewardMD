@@ -82,8 +82,8 @@
    }
   },
   {
-   "tx": "**Pulmonary hypertensive crisis** after repair of large shunts causes sudden right ventricular failure, systemic hypotension and desaturation. Triggers are hypoxia, acidosis, pain, suctioning and agitation. Treatment is oxygen, hyperventilation to alkalosis, deep sedation and analgesia, inhaled **nitric oxide**, and supporting systemic pressure so the right coronary stays perfused during crisis.",
-   "say": "Pulmonary hypertensive crisis after repair of large shunts causes sudden right ventricular failure, systemic hypotension and desaturation. Triggers are hypoxia, acidosis, pain, suctioning and agitation. Treatment is oxygen, hyperventilation to alkalosis, deep sedation and analgesia, inhaled nitric oxide, and supporting systemic pressure so the right coronary stays perfused during crisis.",
+   "tx": "**Pulmonary hypertensive crisis** after repair of large shunts causes sudden right ventricular failure, systemic hypotension and desaturation. Triggers are hypoxia, acidosis, pain, suctioning and agitation. Treatment is oxygen, ventilation that avoids hypoxia and acidosis (brief hyperventilation only as a rescue), deep sedation and analgesia, inhaled **nitric oxide**, and supporting systemic pressure so the right coronary stays perfused during crisis.",
+   "say": "Pulmonary hypertensive crisis after repair of large shunts causes sudden right ventricular failure, systemic hypotension and desaturation. Triggers are hypoxia, acidosis, pain, suctioning and agitation. Treatment is oxygen, ventilation that avoids hypoxia and acidosis (brief hyperventilation only as a rescue), deep sedation and analgesia, inhaled nitric oxide, and supporting systemic pressure so the right coronary stays perfused during crisis.",
    "vis": {
     "kind": "table",
     "cols": [
@@ -111,8 +111,8 @@
    }
   },
   {
-   "tx": "**Junctional ectopic tachycardia** is the classic early postoperative arrhythmia, especially after VSD, Fallot and AVSD repair near conduction tissue. Loss of atrial kick drops output badly. Cooling, correcting electrolytes, reducing catecholamines, amiodarone or procainamide, and overdrive pacing to restore atrioventricular synchrony are the stepwise responses in cardiac intensive care.",
-   "say": "Junctional ectopic tachycardia is the classic early postoperative arrhythmia, especially after VSD, Fallot and AVSD repair near conduction tissue. Loss of atrial kick drops output badly. Cooling, correcting electrolytes, reducing catecholamines, amiodarone or procainamide, and overdrive pacing to restore atrioventricular synchrony are the stepwise responses in cardiac intensive care.",
+   "tx": "**Junctional ectopic tachycardia** is the classic early postoperative arrhythmia, especially after VSD, Fallot and AVSD repair near conduction tissue. Loss of atrial kick drops output badly. Avoiding hyperthermia, correcting electrolytes, reducing catecholamines, amiodarone or procainamide, and overdrive pacing to restore atrioventricular synchrony are the stepwise responses in cardiac intensive care.",
+   "say": "Junctional ectopic tachycardia is the classic early postoperative arrhythmia, especially after VSD, Fallot and AVSD repair near conduction tissue. Loss of atrial kick drops output badly. Avoiding hyperthermia, correcting electrolytes, reducing catecholamines, amiodarone or procainamide, and overdrive pacing to restore atrioventricular synchrony are the stepwise responses in cardiac intensive care.",
    "vis": {
     "kind": "flow",
     "nodes": [
@@ -257,8 +257,8 @@
    }
   },
   {
-   "tx": "Nutrition, infection prevention, delirium-aware sedation, physiotherapy and family presence complete recovery care. Exam synthesis: children hide shock behind normal pressure, low output peaks the first night, crises need oxygen, sedation and nitric oxide, junctional tachycardia needs cooling and synchrony, and any stalled recovery demands echo for residual lesion or tamponade.",
-   "say": "Nutrition, infection prevention, delirium-aware sedation, physiotherapy and family presence complete recovery care. Exam synthesis: children hide shock behind normal pressure, low output peaks the first night, crises need oxygen, sedation and nitric oxide, junctional tachycardia needs cooling and synchrony, and any stalled recovery demands echo for residual lesion or tamponade.",
+   "tx": "Nutrition, infection prevention, delirium-aware sedation, physiotherapy and family presence complete recovery care. Exam synthesis: children hide shock behind normal pressure, low output peaks the first night, crises need oxygen, sedation and nitric oxide, junctional tachycardia needs temperature and electrolyte control plus restored synchrony, and any stalled recovery demands echo for residual lesion or tamponade.",
+   "say": "Nutrition, infection prevention, delirium-aware sedation, physiotherapy and family presence complete recovery care. Exam synthesis: children hide shock behind normal pressure, low output peaks the first night, crises need oxygen, sedation and nitric oxide, junctional tachycardia needs temperature and electrolyte control plus restored synchrony, and any stalled recovery demands echo for residual lesion or tamponade.",
    "vis": {
     "kind": "table",
     "cols": [
@@ -336,9 +336,8 @@
  "quiz": [],
  "src": [],
  "refs": [
-  "AHA/ACC Guideline for the Management of Adults With Congenital Heart Disease (principles applied to surgical follow-up)",
-  "STS Congenital Heart Surgery Database congenital nomenclature and outcomes framework",
-  "EACTS congenital heart surgery guidance"
+  "Moss and Adams' Heart Disease in Infants, Children, and Adolescents (postoperative cardiac intensive care)",
+  "ELSO Guidelines for Pediatric Cardiac Failure (2021)"
  ],
  "gen": "AI",
  "checks": {
