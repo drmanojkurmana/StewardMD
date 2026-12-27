@@ -91,6 +91,7 @@ import { listChecklists, getChecklist, checklistSnapshot, getManual, putManual }
 import { findStudies, autoAddStudies } from "./_auto_studies.js";
 import { fetchPdf, listPdfCache, scibotDoiSearch } from "./_pdf_fetch.js";
 import { aiDraft } from "./_ai_draft.js";
+import { rmdPlansOn, paperGate, previewCut, plansView, DRAFT_TASKS } from "../../_research_plans.js";
 import { paperCard, explainPaperCard } from "./_paper_card.js";
 import { formatCheck } from "./_format_check.js";
 import { enrichRetractionRoute, enrichOpenAlexRoute } from "./_enrich.js";
@@ -1986,6 +1987,39 @@ async function prismaRoute(db, uid, projectId, requestId) {
   return json({ prisma, generatedTs: Date.now() }, 200, { "x-request-id": requestId });
 }
 
+/* ResearchMD plans (RMD_PLANS_ON=1, functions/_research_plans.js). The first successful AI draft of a
+ * project spends one paper credit of the project OWNER (co-authors draft on the owner's plan). No plan:
+ * one free preview per account, cut server-side so the full draft never leaves the server. Off: run(). */
+async function gatedPaper(ctx, projectId, task, input, run, allowPreview) {
+  const { env, db, requestId } = ctx;
+  if (!rmdPlansOn(env) || DRAFT_TASKS.indexOf(task) < 0) return run();
+  const project = await db.prepare(
+    "SELECT p.id, p.owner_uid, p.study_type, p.research_question FROM research_projects p JOIN research_members m ON m.project_id=p.id WHERE p.id=? AND m.uid=?")
+    .bind(projectId, ctx.uid).first();
+  if (!project) return run();   // not a member: aiDraft answers 403/404 itself
+  const ds = ((await db.prepare("SELECT id FROM research_datasets WHERE project_id=?").bind(projectId).all()).results || []).map((r) => r.id);
+  const inp = input || {};
+  const docText = task === "thesis_to_paper"
+    ? (typeof inp.text === "string" && inp.text) || (Array.isArray(inp.pages) ? inp.pages.map((pg) => String((pg && pg.text) || "")).join("\n") : "")
+    : "";
+  const owner = project.owner_uid || ctx.uid;
+  const gate = await paperGate(env, owner, { projectId, project, task, datasetIds: ds, docText,
+    claimsPro: owner === ctx.uid && !!(ctx.claims && ctx.claims.pro) });
+  if (gate.block || (gate.preview && !allowPreview)) {
+    const b = gate.block || { status: 402, code: "paper_credit_needed", reason: "no_plan", kind: gate.kind, message: "Writing papers needs a ResearchMD plan." };
+    return json({ error: { code: b.code, message: b.message, requestId }, reason: b.reason, kind: b.kind, paywall: "research" }, b.status, { "x-request-id": requestId });
+  }
+  if (gate.preview) ctx.rmdFreePreview = true;
+  const res = await run();
+  if (res.status < 200 || res.status >= 300) return res;
+  await gate.commit();
+  if (!gate.preview) return res;
+  let body = null;
+  try { body = await res.clone().json(); } catch (e) { return res; }
+  const cut = previewCut(body && body.draft);
+  return json(Object.assign({}, body, { draft: cut.draft, preview: true, previewStats: cut.stats, paywall: "research" }), 200, { "x-request-id": requestId });
+}
+
 export async function onRequest({ request, env, params }) {
   const requestId = request.headers.get("x-request-id") || uuid("req_");
   const parts = Array.isArray(params.path) ? params.path : (params.path ? [params.path] : []);
@@ -2118,7 +2152,8 @@ export async function onRequest({ request, env, params }) {
   const p3Jobs = path.match(/^\/v1\/projects\/([^/]+)\/jobs$/);
   if (p3Jobs && request.method === "POST") {
     let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid job payload", requestId); }
-    return createJob(Object.assign({}, p3Ctx, { projectId: p3Jobs[1] }), body);
+    const jobCtx = Object.assign({}, p3Ctx, { projectId: p3Jobs[1] });
+    return gatedPaper(jobCtx, p3Jobs[1], body && body.kind, null, () => createJob(jobCtx, body), false);
   }
   const p3Quote = path.match(/^\/v1\/projects\/([^/]+)\/jobs\/quote$/);
   if (p3Quote && request.method === "GET")
@@ -2529,7 +2564,12 @@ export async function onRequest({ request, env, params }) {
   const aiDraftRoute = path.match(/^\/v1\/projects\/([^/]+)\/ai-draft$/);
   if (aiDraftRoute && request.method === "POST") {
     let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid draft payload", requestId); }
-    return aiDraft(p3Ctx, aiDraftRoute[1], body);
+    return gatedPaper(p3Ctx, aiDraftRoute[1], body && body.task, body && body.input, () => aiDraft(p3Ctx, aiDraftRoute[1], body), true);
+  }
+  if (path === "/v1/plans" && request.method === "GET") {
+    const billing = await import("../billing/[[path]].js");
+    const P = billing.plans(env);
+    return json(await plansView(env, uid, P.research, { claimsPro: !!(claims && claims.pro) }), 200, { "x-request-id": requestId });
   }
   if (path === "/v1/thesis-topics" && request.method === "POST") {
     let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid topic search payload", requestId); }

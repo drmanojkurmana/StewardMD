@@ -35,6 +35,7 @@ import { getCredits, dailyCostCap, adminSetCredits, addCredits, setUserCostCap, 
 import { poolKeyFor } from "../../_ai_usage.js";
 import { effortTiersOn, isPayingSubscriber, getHighUsage } from "../../_maik_tiers.js";
 import { getEntitlement, writeEntitlement, clinicLimit, deviceLimit, recordTierPurchase, effectiveTierFor, oncoAddonActive } from "../../_entitlements.js";
+import { researchPlanTable, rmdPlanFromKey, rmdPlanKeyForProduct, clearGrantCache } from "../../_research_plans.js";
 import { oncoTrialState } from "../../_features.js";
 import { deviceLockOn } from "../../_devices.js";
 import { cfgPrice, warmBillingCfg, getBillingCfg, setBillingCfg } from "../../_billingcfg.js";
@@ -89,6 +90,8 @@ export function plans(env) {
       clinic: { amount: P("CLINIC_ADDON_MONTHLY", 13900), label: "Extra clinic" },
       prep: prepAddonPlan(env),   // PrepNucleus, open to anyone; prices live in functions/_prep_pro.js
     },
+    // ResearchMD plans (functions/_research_plans.js): paper credits + a fixed AI allowance; never Pro.
+    research: researchPlanTable(P),
     // Clinic Messaging - an add-on-shaped section, but real auto-renewable subscriptions in their own
     // App Store group so they stack on whatever base plan the doctor already holds. Units + product
     // ids live in functions/_quota.js, which is also what meters them.
@@ -113,6 +116,7 @@ export function selectAmount(env, body) {
   if (b.msgTier && P.msgTiers[b.msgTier]) { const m = P.msgTiers[b.msgTier]; return { amount: m.amount, months: 1, key: "msgtier:" + b.msgTier, label: m.label }; }
   if (b.quotaPack && P.packs[b.quotaPack]) { const q = P.packs[b.quotaPack]; return { amount: q.amount, months: 0, units: q.units, key: "pack:" + b.quotaPack, label: q.label }; }
   if (b.pack && P.tokens[b.pack]) { const k = P.tokens[b.pack]; return { amount: k.amount, months: 0, mt: k.mt, key: "tokens:" + b.pack, label: k.label + " tokens" }; }
+  if (b.rmdPlan && P.research[b.rmdPlan]) { const r = P.research[b.rmdPlan]; return { amount: r.amount, months: r.months, key: "rmd:" + b.rmdPlan, label: "ResearchMD " + r.label }; }
   if (b.addon && P.addons[b.addon]) { const a = P.addons[b.addon]; return { amount: a.amount, months: 1, key: "addon:" + b.addon, label: a.label }; }
   const plan = P[b.plan] ? b.plan : "monthly";
   return { amount: P[plan].amount, months: P[plan].months, key: "pro:" + plan, label: P[plan].label };
@@ -180,6 +184,15 @@ export async function fulfilPurchase(env, uid, planKey, months, source, deps) {
     return { ok: true, tokens: p.mt, balanceInr: r.balance, email: u.email };
   }
   const m = Math.max(1, +months || 1);
+  /* ResearchMD plans buy paper credits + an AI allowance, NOT Pro and NOT a tier (same fall-through
+   * bug the add-ons had). Recorded on the entitlement as rmdPlan/rmdPlanExp or rmdThesisExp. */
+  if (rmdPlanFromKey(planKey)) {
+    let rec = null;
+    try { rec = await (deps && deps.recordTierPurchase || recordTierPurchase)(env, uid, planKey, (deps && deps.days) ? { days: deps.days } : { months: m }, deps); } catch (e) { rec = null; }
+    if (!rec) return { ok: false, reason: "rmd-record-failed" };
+    try { await clearGrantCache(env, uid); } catch (e) {}
+    return Object.assign({}, rec, { ok: true, research: rmdPlanFromKey(planKey) });
+  }
   /* Add-ons (onco Rs 89, extra clinic Rs 139) buy the add-on, NOT a month of Pro. Before 2026-09-26
    * they fell through to grantPro below (audit finding 1): the same bug the token packs and Clinic
    * Messaging tiers already had. They return here, recording only the add-on on the entitlement. */
@@ -212,6 +225,8 @@ export async function traineeGate(env, uid, body, deps) {
 // in.stewardmd.<tier>.<monthly|halfyearly|annual> and in.stewardmd.addon.<name>; token packs keep their own
 // (consumable) id shape handled at the IAP route.
 export function planKeyFromProductId(productId) {
+  const rmd = rmdPlanKeyForProduct(productId);
+  if (rmd) return rmd;
   const m = /^in\.stewardmd\.([a-z]+)\.([a-z]+)$/.exec(String(productId || "").toLowerCase());
   if (!m) return null;
   // The app has always sent "in.stewardmd.onco.monthly" for the onco add-on (pro-paywall.js), which the
@@ -484,6 +499,12 @@ export async function onRequest(context) {
         if (!f.ok) { await unsee(); return json({ ok: false, valid: true, reason: f.reason }, 502); }
         return json({ ok: true, valid: true, platform: platform, tokens: f.tokens, balanceMt: inrToMt(f.balanceInr) });
       }
+      const iapRmd = rmdPlanKeyForProduct(body.productId);
+      if (iapRmd) {
+        const f = await fulfilPurchase(env, uid, iapRmd, 0, "iap-" + platform, { days: v.expiresAt ? daysFromExpiry(v.expiresAt) : 0 });
+        if (!f || !f.ok) { await unsee(); return json({ ok: false, valid: true, reason: (f && f.reason) || "fulfil-failed" }, 502); }
+        return json({ ok: true, valid: true, platform: platform, research: f.research, rmdPlanExp: f.rmdPlanExp || null, rmdThesisExp: f.rmdThesisExp || null });
+      }
       const iapPrep = prepPlanKeyForProduct(env, body.productId);
       if (iapPrep) {
         // Ref = the store token's hash: the same receipt re-posted extends nothing twice.
@@ -684,7 +705,10 @@ export async function onRequest(context) {
         return json({ ok: true, unmapped: true, action: v.action, notificationType: v.notificationType, notificationUUID: v.notificationUUID });
       }
       try {
-        if (v.action === "grant") {
+        if (rmdPlanKeyForProduct(v.productId)) {
+          /* A ResearchMD renewal extends the research plan only; a refund leaves Pro alone. */
+          if (v.action === "grant") await fulfilPurchase(env, uid, rmdPlanKeyForProduct(v.productId), 0, "iap-apple-notify", { days: v.expiresAt ? daysFromExpiry(v.expiresAt) : 30 });
+        } else if (v.action === "grant") {
           const days = v.expiresAt ? daysFromExpiry(v.expiresAt) : 30;
           await grantPro(env, uid, { days, source: "iap-apple-notify" });
           try { await recordTierPurchase(env, uid, planKeyFromProductId(v.productId), { days }); } catch (e) {}
@@ -726,7 +750,9 @@ export async function onRequest(context) {
         return json({ ok: true, unmapped: true, action: v.action, messageId: v.messageId, notificationType: v.notificationType });
       }
       try {
-        if (v.action === "grant") {
+        if (rmdPlanKeyForProduct(v.subscriptionId)) {
+          if (v.action === "grant") await fulfilPurchase(env, uid, rmdPlanKeyForProduct(v.subscriptionId), 0, "iap-google-rtdn", { days: v.expiresAt ? daysFromExpiry(v.expiresAt) : 30 });
+        } else if (v.action === "grant") {
           const days = v.expiresAt ? daysFromExpiry(v.expiresAt) : 30;
           await grantPro(env, uid, { days, source: "iap-google-rtdn" });
           try { await recordTierPurchase(env, uid, planKeyFromProductId(v.subscriptionId), { days }); } catch (e) {}
