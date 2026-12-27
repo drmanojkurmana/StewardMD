@@ -2,12 +2,12 @@
 const GP = ['Antibiogram', 'Dose calculator', 'Syndromes'];
 const RES = {
   'Internal Medicine': GP, 'General Surgery': ['SURGx', 'Dictate', 'Antibiogram'], 'Obstetrics & Gynaecology': ['Tokós', 'Dose calculator', 'Documents'],
-  'Paediatrics': ['Neonatal', 'Dose calculator', 'Calculators'], 'Anaesthesiology': ['Anaesthetica', 'ICU and Ward', 'Code Blue'], 'Orthopaedics': ['SURGx', 'RadioAnatome', 'Dictate'],
+  'Paediatrics': ['Neonatal', 'Dose calculator', 'Calculators'], 'Anaesthesiology': ['Anaesthetica', 'ICU and Ward', 'Code Blue'], 'Orthopaedics': ['Ostéon', 'SURGx', 'RadioAnatome'],
   'Ophthalmology': ['Ophthalmós', 'FundX AI', 'Drugs'], 'Otorhinolaryngology (ENT)': ['Otós', 'SURGx', 'Dictate'], 'Emergency Medicine': ['Code Blue', 'ICU and Ward', 'Calculators'],
   'Critical Care Medicine': ['ICU and Ward', 'Anaesthetica', 'Antibiogram'], 'Radiodiagnosis': ['RadioAnatome', 'ThoreX AI', 'KardiQ X AI'], 'Cardiology': ['KardiQ X', 'KardiQ X AI', 'Code Blue'],
   'Medical Oncology': ['ONCQIS', 'OncoTree', 'Cancer Staging'], 'Radiation Oncology': ['ONCQIS', 'Cancer Staging', 'OncoTree'], 'Nuclear Medicine': ['ONCQIS', 'Cancer Staging', 'RadioAnatome']
 };
-const own = { 'Internal Medicine': 'Antibiogram', 'General Surgery': 'SURGx', 'Obstetrics & Gynaecology': 'Tokós', 'Paediatrics': 'Neonatal', 'Anaesthesiology': 'Anaesthetica', 'Orthopaedics': 'SURGx', 'Ophthalmology': 'Ophthalmós', 'Otorhinolaryngology (ENT)': 'Otós', 'Emergency Medicine': 'Code Blue', 'Critical Care Medicine': 'ICU and Ward', 'Radiodiagnosis': 'RadioAnatome', 'Cardiology': 'KardiQ X' };
+const own = { 'Internal Medicine': 'Antibiogram', 'General Surgery': 'SURGx', 'Obstetrics & Gynaecology': 'Tokós', 'Paediatrics': 'Neonatal', 'Anaesthesiology': 'Anaesthetica', 'Orthopaedics': 'Ostéon', 'Ophthalmology': 'Ophthalmós', 'Otorhinolaryngology (ENT)': 'Otós', 'Emergency Medicine': 'Code Blue', 'Critical Care Medicine': 'ICU and Ward', 'Radiodiagnosis': 'RadioAnatome', 'Cardiology': 'KardiQ X' };
 const CLI = {}; for (const k in own) CLI[k] = ['OPD Queue', 'FollowCare', own[k]];
 export const ROLES = [
   { id: 'student', label: 'MBBS student', sub: 'Learning, exams, wards', place: 'Medical college', house: 'Medical college', room: 'anatomy room', hour: 9, choices: { General: ['PrepNucleus', 'CliniX', 'KardiQ X'] } },

@@ -76,7 +76,8 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 
 - [ ] **Ostéon, limb in danger (new 2026-12-27).** Taken from the app's own duty card "Pain out of proportion" (`osteon/duty.json`); wording shortened. App. **UNCHECKED** by an orthopaedic surgeon.
 - [ ] **Bedside tools, breathing rate (new 2026-12-27).** Five taps, rate worked out from the four gaps, as the app's own counter does; "For a real patient, count a full minute." App: `shift-core.js`, a full count is 60 seconds.
-- [ ] **Pictures that a specialist will look at closely (new 2026-12-27).** Coronary films in the cath lab (left and right, from BodyParts3D arteries, some branches end early because the atlas ends there), chest film, knee, pelvis and hand films, ear drum, inner ear, stomach ulcer,
+- [ ] **Rooms and machines that a specialist will look at closely (new 2026-12-27).** Linear accelerator (couch, gantry, head, imaging arms), PET CT, proton gantry, CT, cath lab arm, operating and orthopaedic theatres, anaesthesia machine, delivery bed with leg supports, incubator, ICU bed space, eye and ENT rooms. Own designs with no maker's name. **UNCHECKED** by each department.
+- [ ] **Pictures inside them (new 2026-12-27).** Coronary films in the cath lab (left and right, from BodyParts3D arteries, some branches end early because the atlas ends there), chest film, knee, pelvis and hand films, ear drum, inner ear, stomach ulcer,
   fetal heart paper, ventilator and monitor shapes, oxygen cylinder black with a white shoulder, nitrous oxide cylinder blue. **UNCHECKED**
 - [ ] **Plain words for each tool (new 2026-12-27).** `PLAIN` in `src/data.js`, for example "KardiQ X: Learn ECG and echo". Does any promise more than the tool does? **UNCHECKED**
 

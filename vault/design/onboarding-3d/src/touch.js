@@ -1,6 +1,7 @@
 // Touch and the app around this page. Inside StewardMD (onboard-3d.js opens it in a frame) HOST is the app's side of the bridge; on its own the page works without it.
 export const AT = /onboard-3d\.html$/.test(location.pathname) ? 'onboard-3d/' : ''; // the folder of the places and models: beside the page, or in the app's own folder
 export const HOST = (() => { try { return window.parent !== window && window.parent.SMD_OB3D_HOST || null; } catch (e) { return null; } })();
+export const PL = HOST && HOST.places || AT; // the full-size places: beside the page, or the address the app gives (they can also come from the app's server; with no internet the walk is skipped)
 // Haptics, one step stronger than asked for, and the big moments land twice (owner, 2026-12-26: "stronger haptics").
 // In the app they go through its own engine, so the haptics setting, the system's tuned effects and its 45 ms limit all apply.
 const UP = { selection: ['light'], tap: ['medium'], light: ['medium'], medium: ['heavy'], heavy: ['heavy', 'heavy'], success: ['heavy', 'success'], warning: ['heavy', 'warning'], error: ['heavy', 'error'] };

@@ -30,10 +30,17 @@ export function makeShot(R) {
   const W = (x, y, z, dx, dy, dz = -.045) => [put(MW, V(x, y, FZ + EYE + (z || 0))), turn(MW, V(dx, dy, dz).normalize())];
   const inWing = p => { inv.copy(MW).invert(); return v.copy(p).applyMatrix4(inv); };
   function through(i) { const s = side(i), y = doorY(i); return [W(-s * .28, y - 1.75, 0, s * .22, 1), W(-s * .30, y - .75, 0, s * .8, .62), W(s * .35, y - .14, 0, s, .12)]; }
-  const into = (i, w) => p => { const q = inWing(p); return Math.abs(q.x) > WX + .04 ? { zone: 2, s: 0, w } : { zone: 1, s: 0, w }; };
-  function timed(L, v0 = 0) { // even, unhurried speed: quick outside, slower through doors, and a soft stop at the table
-    const n = L.length, D = [0]; for (let i = 1; i < n; i++) D.push(D[i - 1] + L[i].p.distanceTo(L[i - 1].p) + .75 * L[i].d.angleTo(L[i - 1].d)); const tot = D[n - 1], base = L.map((q, i) => q.zone === 0 ? (q.w.name === 'college' && q.s > 6 ? 2.0 : 5.2) : q.zone === 2 ? 1.25 : 2.5 + Math.min(2.6, q.run || 0)), sm = base.map((b, i) => { let a = 0, m = 0; for (let j = i; j >= 0 && D[i] - D[j] < 2.4; j--) { a += base[j]; m++; } for (let j = i + 1; j < n && D[j] - D[i] < 2.4; j++) { a += base[j]; m++; } return a / m * Math.min(1, .14 + Math.sqrt((tot - D[i]) / 1.6)) * (v0 ? 1 : Math.min(1, .25 + Math.sqrt(D[i] / 1.6))); });
-    let t = 0; L.forEach((q, i) => { if (i) t += (D[i] - D[i - 1]) / ((sm[i] + sm[i - 1]) / 2); q.t = t; }); track = L; total = t; return t;
+  const into = (i, w) => p => { const q = inWing(p); return Math.abs(q.x) > WX - .1 ? { zone: 2, s: 0, w } : { zone: 1, s: 0, w }; };
+  // the stops become one even, curved road: samples a hand apart, then rounded, so neither the way nor the view has a corner
+  function rounded(L) {
+    const n = L.length, D = [0]; for (let i = 1; i < n; i++) D.push(D[i - 1] + L[i].p.distanceTo(L[i - 1].p) + .3 * L[i].d.angleTo(L[i - 1].d)); const tot = D[n - 1], m = Math.max(12, Math.round(tot / .06)), O = []; let k = 0;
+    for (let i = 0; i <= m; i++) { const x = tot * i / m; while (k < n - 2 && D[k + 1] < x) k++; const a = L[k], b = L[k + 1], f = D[k + 1] > D[k] ? cl((x - D[k]) / (D[k + 1] - D[k])) : 0, q = f < .5 ? a : b; O.push({ zone: q.zone, w: q.w, s: a.w === b.w ? a.s + (b.s - a.s) * f : q.s, p: a.p.clone().lerp(b.p, f), d: a.d.clone().lerp(b.d, f).normalize() }); }
+    const soft = (key, r) => { const src = O.map(q => q[key]); O.forEach((q, i) => { const h = Math.min(r, i, m - i); if (!h) return; const v = V(0, 0, 0); let a = 0; for (let j = -h; j <= h; j++) { const w = 1 + Math.cos(Math.PI * j / (h + 1)); v.addScaledVector(src[i + j], w); a += w; } q[key] = v.divideScalar(a); }); };
+    soft('p', 8); soft('d', 16); soft('d', 12); O.forEach(q => q.d.normalize()); return O;
+  }
+  function timed(L0, v0 = 0, want = 7.6) { // one steady speed from the first step to the last, with a soft start and a long, soft stop. Turning counts as way, so the view never whips round
+    const L = rounded(L0), n = L.length, D = [0]; for (let i = 1; i < n; i++) D.push(D[i - 1] + L[i].p.distanceTo(L[i - 1].p) + 1.05 * L[i].d.angleTo(L[i - 1].d)); const tot = D[n - 1], C = cl(tot / want, 1.7, 4.4), v = D.map(x => C * Math.min(1, v0 ? 1 : Math.sqrt(.02 + x / 2.4)) * Math.min(1, Math.sqrt(.003 + (tot - x) / 3.4)));
+    let t = 0; L.forEach((q, i) => { if (i) t += (D[i] - D[i - 1]) / ((v[i] + v[i - 1]) / 2); q.t = t; }); track = L; total = t; return t;
   }
   function doorSet(i) { // the two leaves of this door, cut out of the corridor and hung on their hinges
     if (!wing || i < 0) return null; if (hinge[i]) return hinge[i]; const s = side(i), y = doorY(i), a = s * (WX + .0205), b = s * (WX + .073), x0 = Math.min(a, b), x1 = Math.max(a, b), o = s * (WX + .17);
@@ -46,21 +53,24 @@ export function makeShot(R) {
     way(from = 0, v0 = 0) { // from outside to the table
       const L = [], I = new T.Matrix4(), o = OPEN[ext.name]; if (!o || !room) { own(L, 0, I, ext, from, ext.END, .05); return timed(L, v0); } own(L, 0, I, ext, from, o.leave, .05); const out = L.at(-1), P = [[out.p, out.d]], [p, q] = room.pose(0, 0, 0), i = DR.indexOf(room.name), r0 = [put(room.M, p), turn(room.M, q.sub(p).normalize())]; L.pop();
       if (wing) { P.push(W(0, WY + .6, 0, 0, 1)); const y = doorY(i); if (y > WY + 6) for (let a = WY + 3.6; a < y - 2.9; a += 3.6) P.push(W(0, a, 0, 0, 1)); P.push(...through(i), r0); } else P.push([out.p.clone().lerp(r0[0], .55), out.d.clone().lerp(r0[1], .4).normalize()], r0);
-      const z = into(i, room), go = Math.max(0, doorY(i) - WY - 6) / 6; bridge(L, P, a => a.y < o.y ? { zone: 0, s: o.leave, w: ext } : wing ? { ...z(a), run: go } : { zone: 2, s: 0, w: room }); own(L, 2, room.M, room, 0, room.END, .05); return timed(L, v0);
+      const z = into(i, room), go = Math.max(0, doorY(i) - WY - 6) / 6; bridge(L, P, a => a.y < o.y - .24 ? { zone: 0, s: o.leave, w: ext } : wing ? { ...z(a), run: go } : { zone: 2, s: 0, w: room }); own(L, 2, room.M, room, 0, room.END, .05); return timed(L, v0);
     },
     change(next) { // out of one door, along the corridor, in at the next: the camera draws back and never cuts
       const a = room, i = DR.indexOf(a.name), j = DR.indexOf(next.name), L = []; next.M = roomFrame(next, next.name); old = a; own(L, 2, a.M, a, a.END, 0, .05); const f = L.at(-1), y1 = doorY(i), y2 = doorY(j), s = side(i), P = [[f.p, f.d], W(s * .4, y1 - .1, 0, s, .15), W(-s * .1, y1 - .75, 0, s * .75, .7)]; L.pop();
       const ya = y1 - 1.5, yb = y2 - 2.9; if (Math.abs(yb - ya) > 1.2) for (let n = Math.max(1, Math.round(Math.abs(yb - ya) / 3.6)), q = 0; q <= n; q++) P.push(W(0, ya + (yb - ya) * q / n, 0, 0, 1)); else P.push(W(0, Math.min(ya, yb) - .3, 0, 0, 1));
-      const [p, q] = next.pose(0, 0, 0); P.push(...through(j), [put(next.M, p), turn(next.M, q.sub(p).normalize())]); const m = P.length - 3, go = Math.abs(y2 - y1) / 5; let half = 0; const T0 = []; bridge(T0, P, (c, u) => { const w = u * (P.length - 1) < m - 1.2 ? a : next, r = Math.abs(inWing(c).x) > WX + .04 ? 2 : 1; return { zone: r, s: 0, w, run: go }; }); L.push(...T0); own(L, 2, next.M, next, 0, next.END, .05); room = next; return timed(L);
+      const [p, q] = next.pose(0, 0, 0); P.push(...through(j), [put(next.M, p), turn(next.M, q.sub(p).normalize())]); const m = P.length - 3, go = Math.abs(y2 - y1) / 5; let half = 0; const T0 = []; bridge(T0, P, (c, u) => { const w = u * (P.length - 1) < m - 1.2 ? a : next, r = Math.abs(inWing(c).x) > WX - .1 ? 2 : 1; return { zone: r, s: 0, w, run: go }; }); L.push(...T0); own(L, 2, next.M, next, 0, next.END, .05); room = next; return timed(L, 0, 5.6);
     },
     back(from = 0) { this.way(from, 1); const n = total; track = [...track].reverse().map(q => ({ ...q, t: n - q.t })); return n; },
-    at(t) { t = cl(t, 0, total); if (k0 >= track.length || track[k0].t > t) k0 = 0; while (k0 < track.length - 2 && track[k0 + 1].t < t) k0++; const a = track[k0], b = track[k0 + 1] || a, f = b.t > a.t ? cl((t - a.t) / (b.t - a.t)) : 0; return { zone: f < .5 ? a.zone : b.zone, w: f < .5 ? a.w : b.w, s: a.w === b.w ? a.s + (b.s - a.s) * f : a.s, p: a.p.clone().lerp(b.p, f), d: a.d.clone().lerp(b.d, f).normalize() }; },
+    at(t) { t = cl(t, 0, total); if (k0 >= track.length || track[k0].t > t) k0 = 0; while (k0 < track.length - 2 && track[k0 + 1].t < t) k0++; const a = track[k0], b = track[k0 + 1] || a, f = b.t > a.t ? cl((t - a.t) / (b.t - a.t)) : 0; return { zone: f < .5 ? a.zone : b.zone, w: f < .5 ? a.w : b.w, s: a.w === b.w ? a.s + (b.s - a.s) * f : f < .5 ? a.s : b.s, p: a.p.clone().lerp(b.p, f), d: a.d.clone().lerp(b.d, f).normalize() }; },
     // how far the camera may go now: it waits in front of a door until the room behind it is ready
     hold(t) { const q = this.at(t); return q.zone < 2 && q.w !== ext && q.w && !q.w.ready; },
     doorAt: null,
     draw(q, yaw, pitch, t, out = null) {
       const d = q.d.clone().applyAxisAngle(Z, yaw * Math.PI / 180); d.z += Math.tan(pitch * Math.PI / 180) * Math.hypot(d.x, d.y); const see = (w, M, o = {}) => { inv.copy(M).invert(); const p = put(inv, q.p), e = p.clone().add(turn(inv, d).multiplyScalar(5)); if (w.free3) w.nearP(p, e.clone().sub(p).normalize()); w.draw(w === q.w && q.zone !== 1 ? q.s : 0, 0, 0, t, out, { cam: [p, e], ...o }); }, I = new T.Matrix4();
-      if (q.zone === 2) { see(q.w, q.w.M); return; }
+      if (q.zone === 2) { // in the doorway the corridor is gone already, but its two open door leaves stay until they are passed
+        const i = wing ? DR.indexOf(q.w.name) : -1, x = i < 0 ? 9 : Math.abs(inWing(q.p).x); if (x > WX + .8 || !wing.ready) { see(q.w, q.w.M); return; }
+        const h = doorSet(i); for (const k in hinge) { const b = hinge[k]; b.L.visible = b.Rr.visible = b.g.visible = false; } h.L.visible = h.Rr.visible = true; h.L.rotation.z = -h.s * 1.62; h.Rr.rotation.z = h.s * 1.62; wing.cut.ca.value.set(-1e5, -1e5, -1e5); wing.cut.cb.value.set(1e5, 1e5, 1e5); see(q.w, q.w.M); see(wing, MW, { over: true }); return;
+      }
       if (q.zone === 1) { const w = q.w, i = DR.indexOf(w.name), h = doorSet(i), c = inWing(q.p), far = Math.hypot(c.x - side(i) * WX, c.y - doorY(i)), open = w.ready ? ease(cl((2.55 - far) / 1.25)) : 0; for (const k in hinge) { const b = hinge[k]; b.L.visible = b.Rr.visible = b.g.visible = false; } wing.cut.ca.value.set(1, 1, 1); wing.cut.cb.value.set(0, 0, 0); this.open = open;
         if (open > 0) { see(w, w.M); wing.cut.ca.value.copy(h.lo); wing.cut.cb.value.copy(h.hi); h.L.visible = h.Rr.visible = h.g.visible = true; h.L.rotation.z = -h.s * open * 1.62; h.Rr.rotation.z = h.s * open * 1.62; } see(wing, MW, { over: open > 0 }); return; }
       const o = OPEN[ext.name], nx = wing || room; if (o && nx?.ready) { extGate ||= ext.gate(rectY(o)); extGate.visible = true; if (wing) { wing.cut.ca.value.set(1, 1, 1); wing.cut.cb.value.set(0, 0, 0); for (const k in hinge) hinge[k].L.visible = hinge[k].Rr.visible = hinge[k].g.visible = false; } see(nx, wing ? MW : room.M); see(ext, I, { over: true }); } else { if (extGate) extGate.visible = false; see(ext, I); }

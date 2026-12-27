@@ -100,6 +100,32 @@ body #smdStory .ss-l:focus,body #smdStory .ss-l:focus-visible{outline:none!impor
 @media(min-width:700px) and (min-height:700px){body #smdStory .ss-text{padding-top:34px}body #smdStory .ss-l{font-size:38px}body #smdStory .ss-l+.ss-l{font-size:25px}body #smdStory .ss-src,body #smdStory .ss-hint{font-size:16px}}
 @media(min-aspect-ratio:21/20){body #smdStory .ss-top{max-width:none}body #smdStory .ss-text{width:46%;margin:auto 0 0;padding:0 0 0 28px;text-align:left;min-height:0}body #smdStory .ss-l{margin-left:0}body #smdStory .ss-fill{flex:0 0 22px}body #smdStory .ss-bot{width:46%;max-width:480px;margin:0 0 auto;padding-left:28px}body #smdStory .ss-src{text-align:left}body #smdStory .ss-glow{left:72%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* the slim controls: one floating glass bar, a small glass back button and a title on glass. Drawn small, touched at 44 */
+.bar,.solo,.tiny,.gb i,.dock.room .ttl{color:#fff;background:linear-gradient(180deg,#24403ec4,#0e211fbd);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border:1px solid #ffffff4d;box-shadow:inset 0 1px 0 #ffffff4d,0 6px 20px #0000003d}
+.dock #sheet{background:none;box-shadow:none;border-radius:0;overflow:visible;left:0;right:0;width:auto;max-width:472px;margin:0 auto;bottom:max(12px,calc(var(--sab,env(safe-area-inset-bottom,0px)) - 6px));transition:opacity .7s ease;pointer-events:none;height:auto}
+.dock #body{padding:0 12px!important;gap:8px;justify-items:center}.dock #body>*{pointer-events:auto}
+.bar{display:flex;align-items:center;width:100%;height:56px;border-radius:28px;padding:0 6px 0 4px}.bar .ar{width:44px;height:44px;display:grid;place-items:center;flex:none;opacity:.92}.bar .ar svg{width:19px;height:19px}
+.bar .nm{flex:1;min-width:0;height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1.18;padding:0 2px}.bar .nm:first-child{align-items:flex-start;padding-left:16px}.bar .nm b{font-size:16px;font-weight:650;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .nm small{font-size:12.5px;color:#ffffffd6;display:flex;align-items:center;gap:2px;max-width:100%;white-space:nowrap}.bar .nm small svg{width:13px;height:13px;stroke-width:2.6}
+.bgo{height:44px;padding:0 17px;border-radius:22px;background:#fffaf0;color:#123c39;font-weight:650;font-size:15px;white-space:nowrap;flex:none;margin-left:2px}
+.solo{height:52px;padding:0 34px;border-radius:26px;font-weight:650;font-size:17px;background:#123c39f0}
+.ex{display:flex;gap:8px;justify-content:center}.tiny{position:relative;height:32px;padding:0 13px;border-radius:16px;font-weight:600;font-size:13px;white-space:nowrap}.tiny:before,.gb:before{content:"";position:absolute;inset:-6px 0}
+.gb{position:relative;width:44px;height:44px;display:grid;place-items:center;margin-left:-6px}.gb i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}.gb svg{width:19px;height:19px;margin-left:-2px}
+.dock:not([data-step="0"]) #head{max-width:none;padding-left:16px;padding-right:16px;width:auto;right:0;left:0}.dock:not([data-step="0"]) .nav{margin:0}.dock:not([data-step="0"]) .ttl{width:fit-content;max-width:calc(100% - 128px);margin:-44px auto 0;min-height:44px;text-align:center;display:grid;align-content:center;position:relative}
+.dock:not([data-step="0"]) h1{font-size:19px!important;line-height:1.15;letter-spacing:-.01em}.dock:not([data-step="0"]) .ttl p{font-size:13px!important;margin-top:1px;line-height:1.2}
+.dock.room .ttl{padding:5px 16px 6px!important;border-radius:22px!important;background:linear-gradient(180deg,#24403eb3,#0e211fa8)!important;margin-left:auto!important}main.dock.room .ttl,main.dock.room.wide .ttl *,main.dock.room .ttl *{color:#fff!important}.dock.room .ttl h1{font-size:16px!important}
+main.room #shade,main.dock.room #shade{display:none}main.dock #shade{height:150px;opacity:.7}main.dock[data-step="0"] #shade{height:250px;opacity:.8}.app.pre.dock .ttl{max-width:calc(100% - 216px)!important}
+.dock #edges .rnd{background:none;box-shadow:none;color:var(--on)}.dock.wide #edges .rnd:first-child{left:12px}.dock #lvl{bottom:0;color:#fff9;text-shadow:0 0 2px #0008}
+.wide.dock[data-step="0"] #head{width:auto}
+.dock h1 .smp{background:none!important;color:#fff;border-color:#ffffff8c;font-size:11px!important;padding:0 5px;margin-left:6px}.dock:not(.room) h1 .smp{color:inherit;border-color:currentColor}
+.dock .pin:not(.glass):not(.num):not(.note){height:30px;border-radius:15px;font-size:13.5px;color:#fff;background:linear-gradient(180deg,#24403ed0,#0e211fc4);border:1px solid #ffffff4d}
+.pin.num{width:28px;height:28px;font-size:13.5px;color:#fff;background:linear-gradient(180deg,#2c4745b8,#122524b0);border:1px solid #ffffff73;box-shadow:0 3px 10px #0004}.pin.num.on{background:#fffaf0;color:#123c39}button.pin.num:before{inset:-8px}
+/* lists, order, finish and examples: the same cream card, smaller */
+main:not(.dock) .nav{height:40px;margin-bottom:6px}main:not(.dock) h1{font-size:23px!important}main:not(.dock) .ttl p{font-size:14.5px!important;margin-top:2px}main:not(.dock) #sheet{border-radius:24px 24px 0 0}main.wide:not(.dock) #sheet{border-radius:24px}
+main:not(.dock) #body{gap:12px;padding:16px 16px max(16px,calc(var(--sab,env(safe-area-inset-bottom,0px)) + 6px))}main:not(.dock) .cta{min-height:48px;font-size:16px;border-radius:24px;padding:0 18px 0 20px;box-shadow:none}main:not(.dock) .ghost2{min-height:48px;font-size:15px;padding:0 16px;border-radius:24px}main:not(.dock) .chip{font-size:14.5px;min-height:44px}.slide{height:60px}.knob{height:48px;width:76px}
+.room:not(.dock):not(.wide) .ttl{width:fit-content;padding:6px 14px 7px;border-radius:18px;margin-left:-6px;background:#0e211f99;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* the controls come in softly once the camera has settled */
+#head,#sheet{transition:opacity .7s ease,height .43s var(--e)}
 </style></head><body>
 <main><div id="boot"><svg viewBox="0 0 44 80" fill="none" stroke="none"><rect x="2" y="2" width="40" height="76" rx="20" fill="#fffaf0"/><path d="M2 40V22a20 20 0 0 1 40 0v18z" fill="#0d6b63"/><path d="M2 40h40" stroke="#d9a55b" stroke-width="4"/></svg></div>
 <canvas role="img" aria-label="A small 3D world for each kind of doctor. Use the buttons to explore."></canvas>

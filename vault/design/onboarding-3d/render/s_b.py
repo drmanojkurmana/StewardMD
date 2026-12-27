@@ -3,8 +3,24 @@ from s_a import *; import k, tex
 def ob():   # labour room at first light: CTG machine, delivery bed, warmer ready for the baby
     k.reset(); W, Y1, H = 2.6, 2.5, 3.0; wl = paint('#e3d3c8', .6); room(W, -4, Y1, H, wl, wood('#b98d62', '#94693f', '#cda57a', 'oakfloor', 1, .4, 1, .12, (.16, 1.4)), back=False); wallhole(-2.0, -.1, .8, 2.55, W, H, Y1, wl); window((-1.05, Y1+.1, .8), 1.9, 1.75, wood('#d9c4a6', '#bfa37d', '#e6d6bc', 'palewood', 2), 2, 2); box(2.1, .36, .04, (-1.05, Y1+.06, .78), stone(), r=.008)
     cl = fabric('#e9d7c6', 'obcurt', 240, .95); [curtain(.38, 2.5, (x, Y1-.09, .12), cl, 5, .04, seed=x) for x in (-2.2, .06)]; tube([(-2.42, Y1-.09, 2.64), (.28, Y1-.09, 2.64)], .012, brass(), fine=0)
-    hbed((.72, 1.1, 0), 0, '#c98f86', .62, seed=11, rails=True); gaspanel((1.0, Y1-.03, 1.5), 0, 1.3); ctg((-.38, .35, 0), .25); warmer((-1.62, 1.05, 0), .62); bassinet((1.95, -.15, 0), -.45); lamp_ = asset('floorlamp', floorlamp); put(lamp_, (2.2, 2.0, 0)); put(gltf(khr('GlassVaseFlowers'), 'vase', .34), (-1.05, Y1-.0, .82), .3)
+    dbed((.74, 1.0, 0), .08); gaspanel((1.0, Y1-.03, 1.5), 0, 1.3); ctg((-.62, .95, 0), .2); warmer((-1.62, 1.05, 0), .62); bassinet((1.95, -.15, 0), -.45); lamp_ = asset('floorlamp', floorlamp); put(lamp_, (2.2, 2.0, 0)); put(gltf(khr('GlassVaseFlowers'), 'vase', .34), (-1.05, Y1-.0, .82), .3)
     outside(-6, near=15, col='#f0d9c0'); k.sky(12, -20, .22, 1, 2.2, 1); sun(22, -30, 9, '#ffcfa0', .8); portal((-1.05, Y1-.02, 1.7), (-.5, 0, 1.4), (1.9, 1.75)); area((1, -3.6, 2.7), (0, 1, .8), (3, 1.5), 62, '#ffeadb'); camera((-.02, -2.75, 1.5), (.02, 1.0, 1.2), 62, fstop=6.3, focus=(-.3, .3, 1))
+def dbed(loc, rot=0):   # delivery bed: raised back rest, short seat, the foot section dropped and slid under, padded leg rests on poles, hand grips
+    with since() as g:
+        e = enamel('#e4e5e0'); s = steel(); dg = plastic('#50575b', .45); pad = plastic('#b98a80', .42, None, .15); w = .84
+        box(.66, 1.25, .09, (0, .08, .15), dg, r=.03); [castor((x*.33, .08+y*.6, 0), .062) for x in (-1, 1) for y in (-1, 1)]; box(.42, .62, .42, (0, .12, .24), e, r=.03); box(w-.06, .98, .06, (0, .28, .66), e, r=.015)
+        cush = lambda a, b, h: extrude(rrect(a, b, .07), h, (0, 0, 0), pad, r=.035, seg=5)
+        with since() as q: cush(w, .52, .11)
+        group(q.objs, (0, -.02, .725), (0, 0, 0))
+        with since() as q: cush(w, .80, .10); extrude(rrect(w-.1, .76, .06), .02, (0, 0, -.022), e, r=.006); pillow((0, .19, .155), rot=(0, 0, .03), seed=5)
+        group(q.objs, (0, .24+.40*cos(.72), .735+.40*sin(.72)), (.72, 0, 0))
+        with since() as q: cush(w-.04, .46, .09); box(w-.10, .42, .03, (0, 0, -.028), e, r=.01)
+        group(q.objs, (0, -.30, .47), (0, 0, 0)); [tube([(x*.30, .1, .52), (x*.30, -.42, .47)], .016, s, fine=0) for x in (-1, 1)]
+        for x in (-1, 1):
+            box(.05, .30, .06, (x*(w/2+.02), -.06, .66), dg, r=.01); tube([(x*(w/2+.045), -.16, .68), (x*(w/2+.06), -.20, .98), (x*(w/2+.10), -.30, 1.10)], .015, s); 
+            sh_ = grid(1, 1, 24, 24, lambda u, v: Vector((.085*sin(u*2.5), v*.36, -.075*cos(u*2.5)+.02*v)), pad); solid(sh_, .022, 1); group([sh_], (x*(w/2+.09), -.36, 1.17), (.34, 0, x*.22))
+            tube([(x*(w/2+.055), .12, .70), (x*(w/2+.055), .12, .90), (x*(w/2+.055), .30, .93), (x*(w/2+.055), .34, .70)], .013, s, fine=0); tube([(x*(w/2+.055), .13, .905), (x*(w/2+.055), .28, .93)], .019, dg, fine=0)
+    return group(g.objs, loc, (0, 0, rot))
 def floorlamp(): lathe([(0, 0), (.14, 0), (.145, .012), (.02, .022), (0, .022)], m=brass()); cyl(.009, 1.45, (0, 0, .02), brass()); lathe([(.13, 1.38), (.2, 1.42), (.16, 1.70), (.158, 1.70), (.197, 1.42)], m=mat('shade', col='#f3dfbd', rough=.8, Emission_Color='#ffca85', Emission_Strength=.9)); point((0, 0, 1.52), 14, '#ffc98a', .05)
 def ctg(loc, rot=0):   # fetal heart monitor with its strip of paper, on a cart
     with since() as g:
