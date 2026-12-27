@@ -62,6 +62,7 @@ try {
       cancel:function(){ if(timer)clearTimeout(timer); var u=cur; cur=null; if(u&&u.onerror)u.onerror({error:"interrupted"}); }
     }});
     window.__said=said;
+    window.SMD_PREP_VOICE=false;   // keep the real Phonon model out of this screen test, as the PrepNucleus UI tests do
   })();` });
   await call("Page.navigate", { url: BASE });
   await until(`return !!window.NARKE_LOADER;`, 20000);
@@ -87,8 +88,10 @@ try {
   ok(await ev(`return [].every.call(document.querySelectorAll('#smdNarke button'), function(b){ return (b.getAttribute('aria-label')||b.textContent).trim().length>0; });`) === true, "every button has an accessible name");
   await shot("audio-en");
 
-  // Play: sentences advance with the highlight.
+  // Play: sentences advance with the highlight. English goes through the app's shared voice (SMD_SPEAK: Phonon on device).
+  await ev(`window.__shared=0; if(window.SMD_SPEAK){ var o=SMD_SPEAK.say; SMD_SPEAK.say=function(t,op){ window.__shared++; return o.call(SMD_SPEAK,t,op); }; } return 1;`);
   await ev(`document.querySelector('[data-act=nka-play]').click(); return 1;`);
+  ok(await ev(`return !!window.SMD_SPEAK && window.__shared===1;`) === true, "English Play goes through SMD_SPEAK, the shared on-device voice");
   ok(await ev(`return window.__said.length===1 && window.__said[0].lang==="en-IN";`) === true, "Play speaks the first sentence at once with an en-IN voice");
   ok(await until(`return +document.querySelector('.nka-s.on').getAttribute('data-i')>=2;`, 5000), "the highlight moves on as sentences end");
   ok(await ev(`return document.querySelector('[data-act=nka-play]').getAttribute('aria-label')==="Pause" && document.querySelector('.nka-s.on').getAttribute('aria-current')==="true";`) === true, "while playing the button says Pause; the sentence has aria-current");
@@ -110,8 +113,10 @@ try {
   await ev(`document.querySelector('[data-act=nka-lang][data-l=hi]').click(); return 1;`);
   ok(await until(`return document.querySelector('.nka-text').getAttribute('lang')==="hi" && /।$/.test(document.querySelector('.nka-s').textContent);`), "Hindi script: lang=hi, sentences end with the danda");
   ok(await ev(`return document.activeElement && document.activeElement.getAttribute('data-l');`) === "hi", "focus stays on the language button after the switch");
+  const sh0 = await ev(`return window.__shared;`);
   await ev(`document.querySelector('[data-act=nka-play]').click(); return 1;`);
   ok(await ev(`return window.__said[window.__said.length-1].lang;`) === "hi-IN", "Hindi uses the hi-IN voice");
+  ok(await ev(`return window.__shared;`) === sh0, "Hindi does not go through the English-only shared voice");
   await ev(`document.querySelector('[data-act=nka-play]').click(); return 1;`);
 
   // Tamil: no voice on this "phone".

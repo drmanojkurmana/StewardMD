@@ -1,9 +1,12 @@
 /* Narkē patient audio guide: the anaesthetist picks a language and a script at the bedside and the phone reads it
    to the patient or parent, one sentence at a time, with the sentence highlighted. ES5.
    Scripts: narke/guide/patient-audio.json (six languages, review "ai_drafted" shows the draft line).
-   Voice: the phone's own text to speech. In the app that is the native TextToSpeech plugin, because the Android
-   WebView has no speechSynthesis; elsewhere (the headless test) window.speechSynthesis. Nothing goes over the network
-   except the one JSON file from the app bundle. Pause is a stop that keeps the sentence; play starts that sentence again.
+   Voice: English goes through window.SMD_SPEAK, the app's one voice: the on-device Phonon model (English only), with
+   the phone's voice speaking until the model is ready, so speech never waits. The other five languages use the phone's
+   own text to speech: the native TextToSpeech plugin in the app (the Android WebView has no speechSynthesis), else
+   window.speechSynthesis. No patient text leaves the phone; the only downloads are the JSON from the app bundle and,
+   once, the Phonon model that SMD_SPEAK fetches for every English reader. Pause is a stop that keeps the sentence;
+   play starts that sentence again.
    Flag (default off): localStorage smd_narke_patient_audio = "1", or ?narke_audio=1 for one load. */
 (function (G) {
   "use strict";
@@ -108,8 +111,11 @@
       W.speak(u);
     });
   }
+  // English uses the app's shared voice (Phonon on device); Phonon has no Indian languages, so they keep the phone voice.
+  function shared() { return S.lang === "en" && G.SMD_SPEAK && G.SMD_SPEAK.say ? G.SMD_SPEAK : null; }
   function hush() {
     S.tok++; S.playing = false;
+    try { if (G.SMD_SPEAK && G.SMD_SPEAK.stop) G.SMD_SPEAK.stop(); } catch (e) {}
     try { var N = nativeTts(); if (N && N.stop) N.stop().catch(function () {}); } catch (e) {}
     try { var W = webTts(); if (W) W.cancel(); } catch (e) {}
   }
@@ -117,12 +123,13 @@
     hush();
     if (S.voice === false || S.voice === "none" || !S.flat.length) { sync(); return; }
     S.i = Math.max(0, Math.min(S.flat.length - 1, i)); S.playing = true; S.ended = false;
-    var my = S.tok, tag = langOf(S.lang).tts;
+    var my = S.tok, tag = langOf(S.lang).tts, SP = shared();
+    if (SP) try { SP.unlock(); } catch (e) {}   // inside the tap: iOS needs it for Phonon's audio element
     // The first sentence starts inside the tap (iOS speechSynthesis needs that); the rest follow after a short gap.
     (function step() {
       if (my !== S.tok) return;
       sync();
-      sayOne(S.flat[S.i], tag, S.rate).then(function () {
+      (SP ? SP.say(S.flat[S.i], { rate: S.rate }) : sayOne(S.flat[S.i], tag, S.rate)).then(function () {
         if (my !== S.tok) return;
         if (S.i < S.flat.length - 1) { S.i++; setTimeout(step, 350); } else { S.playing = false; S.ended = true; sync(); }
       }, function () {
@@ -188,7 +195,7 @@
     sync(true);
     if (S.voice === null) {
       var lang = S.lang;
-      checkVoice(L.tts).then(function (ok) {
+      (shared() ? Promise.resolve(true) : checkVoice(L.tts)).then(function (ok) {
         if (lang !== S.lang || st.view !== "nka") return;
         S.voice = ok;
         var el = I.root().querySelector(".nka-voice");
@@ -224,10 +231,11 @@
     S.err = false;
     I.getJSON("guide/patient-audio.json").then(function (d) { S.data = d; if (st.view === "nka") render(); }, function () { S.err = true; if (st.view === "nka") render(); });
   }
-  function open() { I.leave(); S.i = 0; S.ended = false; S.voice = null; render(); if (!S.data) load(); }
+  function warm() { var SP = shared(); if (SP && SP.load) try { SP.load(); } catch (e) {} }
+  function open() { I.leave(); S.i = 0; S.ended = false; S.voice = null; warm(); render(); if (!S.data) load(); }
 
   A["nka-retry"] = function () { load(); render(); };
-  A["nka-lang"] = function (b) { var l = b.getAttribute("data-l"); if (l === S.lang) return; hush(); S.lang = l; S.i = 0; S.voice = null; savePrefs(); render('[data-act=nka-lang][data-l="' + l + '"]'); };
+  A["nka-lang"] = function (b) { var l = b.getAttribute("data-l"); if (l === S.lang) return; hush(); S.lang = l; S.i = 0; S.voice = null; savePrefs(); warm(); render('[data-act=nka-lang][data-l="' + l + '"]'); };
   A["nka-script"] = function (b) { var s = b.getAttribute("data-s"); if (s === S.script) return; hush(); S.script = s; S.i = 0; savePrefs(); render('[data-act=nka-script][data-s="' + s + '"]'); };
   A["nka-play"] = function () { if (S.playing) { hush(); sync(true); } else play(S.ended ? 0 : S.i); };
   A["nka-prev"] = function () { if (S.i <= 0) return; if (S.playing) play(S.i - 1); else { S.i--; S.ended = false; sync(); } };
