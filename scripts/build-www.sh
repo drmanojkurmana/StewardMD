@@ -68,6 +68,8 @@ done
 # offline / in the native app where the CDN is unreachable (see loadPdfJs in
 # icu.js / medlist.js, which try /vendor/pdfjs/ before the CDN fallback). ──────
 [ -d vendor ] && cp -R vendor "$WWW/"
+# Colour vision plates (MIT, opened by colour-plates-tool.js in the bedside tools).
+[ -d colour-plates ] && cp -R colour-plates "$WWW/"
 
 # ── 2e. Connect Hospital phone discovery engine (ES modules loaded via dynamic
 # import() in the app WebView; connect-agent-onboarding.js is the only caller).
