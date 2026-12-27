@@ -49,6 +49,13 @@ function pdfFilename(title, doi) {
   const base = slugify(title) || (normaliseDoi(doi) || "paper").replace(/[/]/g, "_");
   return base.slice(0, 80) + ".pdf";
 }
+/* %PDF magic. Compare BYTES, not strings: String(buf[0]) is "37", never "%",
+ * so the old `String(buf[0]) !== "%"` test was always true and every download
+ * (Unpaywall, Europe PMC) and every cache read silently returned null. */
+export function isPdfMagic(buf) {
+  return !!buf && buf.byteLength >= 4 &&
+    buf[0] === 0x25 && buf[1] === 0x50 && buf[2] === 0x44 && buf[3] === 0x46;
+}
 async function fetchTimeout(url, ms, init) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms);
@@ -61,7 +68,7 @@ async function getBytes(url, ms, headers) {
     if (!res.ok) return null;
     const buf = new Uint8Array(await res.arrayBuffer());
     if (buf.byteLength < 5120 || buf.byteLength > MAX_PDF_BYTES) return null;
-    if (String(buf[0]) !== "%" || String(buf[1]) !== "P" || String(buf[2]) !== "D" || String(buf[3]) !== "F") return null;
+    if (!isPdfMagic(buf)) return null;
     return { bytes: buf, contentType: res.headers.get("content-type") || "" };
   } catch (e) { return null; }
 }
@@ -250,14 +257,20 @@ async function scihubChain(doi, env) {
 /* ---- cache + routes -------------------------------------------------------- */
 
 async function cacheGet(env, db, projectId, doiN) {
-  const row = await db.prepare("SELECT r2_key,filename,title,source FROM research_pdf_cache WHERE project_id=? AND doi=? ORDER BY created_ts DESC LIMIT 1")
-    .bind(projectId, doiN).first();
+  let row = null;
+  /* The cache table had no migration (0011_research_pdf_cache.sql), so this
+   * SELECT threw "no such table" and the whole route answered 500. A cache
+   * miss must never be louder than the ladder itself. */
+  try {
+    row = await db.prepare("SELECT r2_key,filename,title,source FROM research_pdf_cache WHERE project_id=? AND doi=? ORDER BY created_ts DESC LIMIT 1")
+      .bind(projectId, doiN).first();
+  } catch (e) { return null; }
   if (!row || !env.RESEARCH_R2 || !row.r2_key) return null;
   try {
     const obj = await env.RESEARCH_R2.get(row.r2_key);
     if (!obj) return null;
     const bytes = new Uint8Array(await obj.arrayBuffer());
-    if (bytes.byteLength < 5120 || String(bytes[0]) !== "%" || String(bytes[3]) !== "F") return null;
+    if (bytes.byteLength < 5120 || !isPdfMagic(bytes)) return null;
     return { bytes, source: row.source || "cache", filename: row.filename || pdfFilename(row.title, doiN) };
   } catch (e) { return null; }
 }
@@ -267,8 +280,10 @@ async function cachePut(env, db, projectId, uid, doiN, title, hit) {
   const key = "projects/" + projectId + "/papers/" + (normaliseDoi(doiN) || doiN) + "/" + id + ".pdf";
   try { await env.RESEARCH_R2.put(key, hit.bytes, { httpMetadata: { contentType: "application/pdf" } }); } catch (e) { return null; }
   const filename = pdfFilename(title, doiN);
-  await db.prepare("INSERT INTO research_pdf_cache (id,project_id,doi,filename,r2_key,size_bytes,title,source,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
-    .bind(id, projectId, doiN, filename, key, hit.bytes.byteLength, String(title || "").slice(0, 300), hit.source, uid, Date.now()).run();
+  try {
+    await db.prepare("INSERT INTO research_pdf_cache (id,project_id,doi,filename,r2_key,size_bytes,title,source,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
+      .bind(id, projectId, doiN, filename, key, hit.bytes.byteLength, String(title || "").slice(0, 300), hit.source, uid, Date.now()).run();
+  } catch (e) { return null; } /* PDF is still served; the cache row is best effort */
   return { id, filename };
 }
 
@@ -318,7 +333,7 @@ export async function fetchPdf(ctx, projectId, body) {
   if (!hit) return err(404, "no_pdf", "No PDF found for this DOI yet. It may be too new or behind a mirror that is down. Try again later.", requestId);
 
   const cached = await cachePut(env, db, projectId, uid, doiN, title || doi, hit);
-  await api.audit(db, projectId, uid, "pdf.fetched", cached ? cached.id : "", { doi: doiN, source: hit.source });
+  try { await api.audit(db, projectId, uid, "pdf.fetched", cached ? cached.id : "", { doi: doiN, source: hit.source }); } catch (e) { /* audit never blocks the PDF */ }
   return new Response(hit.bytes, { status: 200, headers: {
     "content-type": "application/pdf", "x-rmd-source": hit.source,
     "x-rmd-filename": encodeURIComponent(pdfFilename(title || doi, doi)), "x-request-id": requestId } });
