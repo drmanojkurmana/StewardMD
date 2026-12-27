@@ -14,21 +14,56 @@ object CodeBlueController {
     var analyzer: CompressionAnalyzer = CompressionAnalyzer()
         private set
 
+    private var pauseLogged = false
+    private var clockAt: Pair<Long, Long>? = null   // (code ms, wall ms) of the last clock tick
+
+    /** Called with each clock tick so a sensor event between ticks gets its own time. */
+    fun clockTick(nowMs: Long) {
+        clockAt = model.elapsedSeconds * 1000L to nowMs
+    }
+
+    private fun liveMs(nowMs: Long): Long {
+        val (code, wall) = clockAt ?: return model.elapsedSeconds * 1000L
+        return code + (nowMs - wall).coerceAtLeast(0L)
+    }
+
+    /** One accelerometer sample. Logs a pause at the last compression and a resume at the next. */
+    @Synchronized
+    fun onSample(sample: Double, sensorSeconds: Double?, nowMs: Long) {
+        val a = analyzer
+        a.add(sample, sensorSeconds)
+        val ago = a.secondsSinceLastCompression ?: return
+        val lastMs = liveMs(nowMs) - (ago * 1000).toLong()
+        if (a.paused && !pauseLogged && a.started) {
+            pauseLogged = true
+            model.recordPauseAt(lastMs)
+        } else if (!a.paused && pauseLogged) {
+            pauseLogged = false
+            model.recordResumeAt(lastMs)
+        }
+    }
+
+    private fun resetSensing() {
+        analyzer = CompressionAnalyzer()
+        pauseLogged = false
+        clockAt = null
+    }
+
     fun startNew(mode: CodeMode) {
         model = CodeBlueModel(mode)
-        analyzer = CompressionAnalyzer()
+        resetSensing()
     }
 
     fun restore(snap: SessionSnapshot, nowWallClock: Long): Boolean {
         val fresh = CodeBlueModel()
         if (!fresh.restoreFrom(snap, nowWallClock)) return false
         model = fresh
-        analyzer = CompressionAnalyzer()
+        resetSensing()
         return true
     }
 
     fun discard() {
         model = CodeBlueModel()
-        analyzer = CompressionAnalyzer()
+        resetSensing()
     }
 }

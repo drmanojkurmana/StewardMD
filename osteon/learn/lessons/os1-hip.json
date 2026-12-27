@@ -1,0 +1,136 @@
+{
+ "id": "os1-hip",
+ "unit": "os1",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": "ai_drafted",
+ "title": {
+  "en": "Why hip fractures are two diseases",
+  "hi": "कूल्हे का फ्रैक्चर दो बीमारियाँ क्यों है"
+ },
+ "idea": {
+  "en": "Inside the capsule the head can die. Outside it, the bone only needs holding.",
+  "hi": "Capsule के अंदर सिर मर सकता है। बाहर, हड्डी को बस थामना है।"
+ },
+ "see": {
+  "img": "films/neckfemur.webp",
+  "alt": {
+   "en": "A displaced break through the neck of the femur",
+   "hi": "Femur की गर्दन का खिसका हुआ फ्रैक्चर"
+  },
+  "caption": {
+   "en": "Neck of femur, fully displaced",
+   "hi": "गर्दन का फ्रैक्चर, पूरा खिसका"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.49,
+    "y": 0.32,
+    "label": {
+     "en": "Head",
+     "hi": "सिर"
+    },
+    "note": {
+     "en": "Its blood climbs up the neck and has been cut.",
+     "hi": "इसका खून गर्दन से चढ़ता है, जो कट गया है।"
+    }
+   },
+   {
+    "x": 0.22,
+    "y": 0.28,
+    "label": {
+     "en": "Greater trochanter",
+     "hi": "Greater trochanter"
+    },
+    "note": {
+     "en": "Breaks here heal well: plenty of blood.",
+     "hi": "यहाँ के फ्रैक्चर अच्छे जुड़ते हैं: खून भरपूर।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "The head gets most blood from vessels running up the neck.",
+    "hi": "सिर को ज़्यादातर खून गर्दन पर चढ़ती नलियों से मिलता है।"
+   },
+   {
+    "en": "A displaced neck break tears them. The head may die or never join.",
+    "hi": "खिसका फ्रैक्चर इन्हें फाड़ता है। सिर मर सकता है या जुड़ता नहीं।"
+   },
+   {
+    "en": "So: young, fix it soon. Older and displaced, replace it.",
+    "hi": "इसलिए: युवा, जल्दी जोड़ें। बुज़ुर्ग और खिसका, बदल दें।"
+   },
+   {
+    "en": "Between the trochanters blood is rich. A hip screw or nail holds it.",
+    "hi": "Trochanter के बीच खून भरपूर है। Hip screw या nail थाम लेता है।"
+   },
+   {
+    "en": "Either way, surgery today or tomorrow. Bed kills.",
+    "hi": "दोनों में ऑपरेशन आज या कल। बिस्तर जान लेता है।"
+   }
+  ],
+  "analogy": {
+   "en": "A flower on its stem, against a branch on a trunk.",
+   "hi": "डंठल पर फूल, और तने पर शाख।"
+  }
+ },
+ "spot": [
+  {
+   "en": "X-ray clean but still sore: MRI.",
+   "hi": "एक्स-रे साफ़ पर दर्द बना है: MRI।"
+  },
+  {
+   "en": "Ask why they fell.",
+   "hi": "पूछें कि गिरे क्यों।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "On the next pelvis film, draw Shenton's line on both sides.",
+   "hi": "अगली pelvis फ़िल्म पर दोनों ओर Shenton की रेखा खींचें।"
+  }
+ ],
+ "remember": {
+  "en": "Neck: blood. Trochanter: hold.",
+  "hi": "गर्दन: खून। Trochanter: थामना।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Active 82-year-old, fully displaced neck of femur. Usual plan?",
+    "hi": "82 साल, सक्रिय, गर्दन पूरी खिसकी। आम योजना?"
+   },
+   "o": [
+    {
+     "en": "Bed rest and traction",
+     "hi": "बिस्तर और traction"
+    },
+    {
+     "en": "Three screws",
+     "hi": "तीन स्क्रू"
+    },
+    {
+     "en": "Replace the hip, by today or tomorrow",
+     "hi": "कूल्हा बदलें, आज या कल"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "The head has lost its blood. Replacement lets them walk the next day.",
+    "hi": "सिर का खून जा चुका है। बदलने से अगले दिन चल सकते हैं।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-hip-injuries"
+ },
+ "glossary": [],
+ "sources": [
+  "NICE CG124: Hip fracture, management, https://www.nice.org.uk/guidance/cg124",
+  "ICMR Standard Treatment Workflow: Fracture neck of femur, https://icmr.gov.in/icmrobject/uploads/STWs/1726645315_4_fracture_neck_of_femur.pdf"
+ ]
+}

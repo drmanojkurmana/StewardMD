@@ -64,3 +64,12 @@ test("a steroid is a steroid, haemodialysis is dialysis", () => {
   const G = [["treatment", "Colchicine 1 mg then 0.5 mg one hour later."], ["pitfalls", "Old high-dose colchicine regimens, or colchicine in dialysis patients."]].map(([k, t], i) => ({ id: "g", title: "Gout", k, t, s: 1 - i / 10, top: true }));
   assert.match(T.show(G[0], G, "62M on hemodialysis, gout flare, colchicine 0.5 mg BD, ok?").split("\n")[1], /in dialysis patients/); assert.match(T.show(G[0], G, "62M, gout flare, colchicine 0.5 mg BD, ok?").split("\n")[1], /1 mg then/);
 });
+
+test("a plan that waits or sends home gets the page's admit line first, and other plans do not", () => {
+  const rows = [{ title: "Hip fracture", k: "treatment", s: 0.6, t: "Correct anaemia and electrolytes." }, { title: "Hip fracture", k: "treatment", s: 0.57, t: "Admit and operate on the day of admission or the day after." }, { title: "Hip fracture", k: "treatment", s: 0.58, t: "Review all patients within 48 hours of discharge." }];
+  assert.match(T.pickLines(rows, "hip fracture, surgery after 10 days, sending home, ok?")[0].t, /^Admit/); assert.match(T.pickLines(rows, "hip fracture, giving blood, ok?")[0].t, /^Correct/); assert.equal(rows[1].s, 0.57);
+});
+test("a warning that is clearly the closest line is kept whichever of the first pages it is on", () => {
+  const w = { title: "Self-harm", k: "pitfalls", s: 0.7, t: "Prescribing a month's supply of a tricyclic antidepressant after self-harm." }, d = { title: "Tricyclic antidepressant", k: "treatment", s: 0.6, t: "Asymptomatic patients with a normal ECG can go after 6 hours." };
+  assert.equal(T.warned([w, d]), w); assert.equal(T.warned([{ ...d, s: 0.7 }, { ...w, s: 0.6 }]), null); assert.equal(T.warned([{ ...w, s: 0.61 }, d]), null); assert.equal(T.warned([]), null);
+});

@@ -4,9 +4,34 @@
 import * as THREE from './vendor/three/three.module.min.js';
 import { GLTFLoader } from './vendor/three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/three/addons/libs/meshopt_decoder.module.js';
+import { dress, detailCanvas } from './tissue-core.mjs';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), D = Math.PI / 180, K = 1.12;
 let file = null;
 const load = (url) => (file = file || url.then((u) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(u)).catch((e) => { file = null; throw e; }));
+
+/* What floats inside the bone: the membranous labyrinth and its nerves, grown along the curves the shell was sculpted to (labyrinth.py).
+   Ducts are a third as wide as their canal and swell at the ampulla, by the utricle; the cochlear duct climbs two and a half turns. */
+const R2 = Math.SQRT1_2, C30 = Math.cos(Math.PI / 6);
+function worm(pts, rad, seg = 14) { // a tube whose width changes along its way
+  const c = new THREE.CatmullRomCurve3(pts), n = pts.length * 4, f = c.computeFrenetFrames(n, false), P = [], I = [], L = pts.length - 1;
+  for (let i = 0; i <= n; i++) { const t = i / n, p = c.getPoint(t), k = Math.min(L - 1e-6, t * L), a = Math.floor(k), w = rad[a] + (rad[a + 1] - rad[a]) * (k - a); for (let j = 0; j < seg; j++) { const q = j / seg * Math.PI * 2; P.push(...p.clone().addScaledVector(f.normals[i], Math.cos(q) * w).addScaledVector(f.binormals[i], Math.sin(q) * w).toArray()); if (i < n) { const x = i * seg + j, y = i * seg + (j + 1) % seg; I.push(x, y, x + seg, y, y + seg, x + seg); } } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
+}
+function inside() {
+  const out = new THREE.Group(), tile = new THREE.CanvasTexture(detailCanvas()); tile.wrapS = tile.wrapT = THREE.RepeatWrapping;
+  const add = (g, kind, extra) => { const n = g.attributes.position.count, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) a.set([1, 0, 0.5, 1], i * 4); g.setAttribute('lit', new THREE.BufferAttribute(a, 4)); const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.2, side: THREE.DoubleSide, ...extra }); dress(THREE, m, kind, tile, { kind, unit: 1.6 }); const x = new THREE.Mesh(g, m); x.renderOrder = 1; out.add(x); return x; };
+  const arc = (c, u, w, a, q = 1.03) => c.clone().addScaledVector(u, Math.cos(a * D) * q).addScaledVector(w, Math.sin(a * D) * q), run = (c, u, w, a, b, amp, first, last) => { const P = [], W = []; first.forEach((x) => { P.push(x); W.push(0.06); }); for (let i = 0, n = 34; i <= n; i++) { const q = a + (b - a) * i / n; P.push(arc(c, u, w, q)); W.push(0.052 + 0.088 * Math.exp(-(((q - amp) / 12) ** 2))); } last.forEach((x) => { P.push(x); W.push(0.07); }); return worm(P, W); };
+  const UP = V(R2, -R2, 0), Z = V(0, 0, 1), UH = V(1, 0, 0), WH = V(0, C30, 0.5), UA = V(R2, R2, 0).multiplyScalar(0.98), CA = V(-0.02, 0.12, 1.18), CP = UP.clone().multiplyScalar(K), CH = UH.clone().multiplyScalar(K), crus = V(0.10, -0.30, 0.62), soft = { emissive: 0x2c141c, transparent: true, opacity: 0.66, side: THREE.FrontSide };
+  add(run(CP, UP, Z, -122, 130, -112, [V(0.10, -0.02, -0.20)], [V(0.15, -0.33, 0.72), crus, V(0.03, -0.14, 0.24)]), 'membrane', soft); add(run(CH, UH, WH, 114, -136, 108, [V(0.12, 0.18, 0.10)], [V(0.12, -0.28, -0.08), V(0.02, -0.14, 0.0)]), 'membrane', soft); add(run(CA, UA, Z, -38, 208, -32, [V(0.16, 0.22, 0.20), V(0.40, 0.50, 0.42)], [V(0.05, -0.31, 0.76), crus]), 'membrane', soft);
+  const ball = (c, s) => { const g = new THREE.SphereGeometry(1, 40, 26); g.scale(...s); g.translate(...c); add(g, 'membrane', soft); }; ball([0.01, -0.05, 0.06], [0.21, 0.33, 0.20]); ball([0.03, 0.34, -0.26], [0.16, 0.17, 0.17]);
+  const ax = V(0.62, 0.66, -0.18).normalize(), e1 = ax.clone().cross(Z).normalize(), e2 = ax.clone().cross(e1), c0 = V(-0.10, 1.02, -0.62), co = [], cw = [], lam = [], li = []; // the cochlea, as the shell winds
+  for (let i = 0; i <= 90; i++) { const f = i / 90, t = f * 5 * Math.PI + 2.2, rad = 0.66 * (1 - f) ** 0.95 + 0.07, d = e1.clone().multiplyScalar(Math.cos(t)).addScaledVector(e2, Math.sin(t)), at = c0.clone().addScaledVector(ax, 0.86 * f); co.push(at.clone().addScaledVector(d, rad * 1.05)); cw.push((0.075 * (1 - f) + 0.032) * Math.min(1, 0.15 + i / 4, 0.15 + (90 - i) / 4)); lam.push(...at.clone().addScaledVector(d, Math.max(0.05, rad - 0.17 * (1 - f) - 0.06)).toArray(), ...at.clone().addScaledVector(d, rad).toArray()); if (i < 90) li.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
+  add(worm(co, cw), 'membrane', soft); const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lam, 3)); lg.setIndex(li); lg.computeVertexNormals(); add(lg, 'bone', { opacity: 0.85, transparent: true });
+  const nerve = (pts, a, b) => add(worm(pts.map((x) => V(...x)), pts.map((_, i) => a + (b - a) * i / (pts.length - 1)), 12), 'nerve', { emissive: 0x1a1204 }), j = [-0.55, 0.10, 0.02], meet = [-0.95, 0.16, -0.08], end = [-1.55, 0.20, -0.10], ap = arc(CP, UP, Z, -118), ah = arc(CH, UH, WH, 112), aa = arc(CA, UA, Z, -36);
+  nerve([ap.toArray(), [0.02, -0.30, -0.62], [-0.34, -0.10, -0.30], j, meet, end], 0.035, 0.085); nerve([ah.toArray(), [0.10, 0.44, 0.42], [-0.24, 0.30, 0.30], j, meet, end], 0.032, 0.085); nerve([aa.toArray(), [0.30, 0.50, 0.56], [-0.18, 0.30, 0.38], j, meet, end], 0.032, 0.085); nerve([[-0.12, -0.06, 0.02], [-0.32, 0.02, 0.04], j, meet, end], 0.05, 0.085);
+  nerve([c0.clone().addScaledVector(ax, 0.62).toArray(), c0.clone().addScaledVector(ax, 0.2).toArray(), c0.clone().addScaledVector(ax, -0.12).toArray(), [-0.52, 0.66, -0.46], [-0.95, 0.34, -0.26], [-1.55, 0.26, -0.18]], 0.045, 0.10);
+  return out;
+}
 
 /* G: a studio() of specialty-patient.mjs. o: {canvas, read: () => {nose, crown}, side: () => 1 or -1 (which side the camera stands),
    canals: CANALS of the model, words: {cupula, out}, file: promise of the model's address}. */
@@ -19,7 +44,8 @@ export async function canalView(G, o) {
     m.onBeforeCompile = (s) => { s.uniforms.uPick = pick; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aCanal; varying vec3 vCanal;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCanal = aCanal.rgb;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPick; varying vec3 vCanal;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat pk = clamp(dot(vCanal, uPick), 0.0, 1.0); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16, 0.66, 0.60), pk * 0.75);').replace('#include <opaque_fragment>', 'float rim = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 2.2); diffuseColor.a = clamp(diffuseColor.a * mix(1.25, 0.8, pk) + rim * 0.55, 0.0, 0.96);\n#include <opaque_fragment>'); }; return m; };
   const pick = { value: V(1, 0, 0) };
-  src.forEach((m) => { const geo = m.geometry.clone(); geo.setAttribute('aCanal', geo.attributes.color || geo.attributes.color_0); [[THREE.BackSide, 0.42], [THREE.FrontSide, 0.2]].forEach(([s, op], i) => { const x = new THREE.Mesh(geo, shell(s, op)); x.applyMatrix4(m.matrixWorld); x.renderOrder = i * 2; ear.add(x); }); });
+  src.forEach((m) => { const geo = m.geometry.clone(); geo.setAttribute('aCanal', geo.attributes.color || geo.attributes.color_0); [[THREE.BackSide, 0.20], [THREE.FrontSide, 0.10]].forEach(([s, op], i) => { const x = new THREE.Mesh(geo, shell(s, op)); x.applyMatrix4(m.matrixWorld); x.renderOrder = i * 2; ear.add(x); }); });
+  ear.add(inside());
   const gel = new THREE.Mesh(new THREE.SphereGeometry(0.2, 28, 18), new THREE.MeshPhysicalMaterial({ color: '#f0a93a', roughness: 0.35, transmission: 0, clearcoat: 0.6 })); gel.scale.set(0.95, 0.95, 0.24); gel.renderOrder = 1; ear.add(gel);
   const crystals = new THREE.Group(), chalk = new THREE.MeshStandardMaterial({ color: '#fffdf6', roughness: 0.55, emissive: '#6b675c', flatShading: true }); let sd = 5; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 26; i++) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.03 + rnd() * 0.03, 0), chalk); c.scale.set(1, 1.7, 0.8); c.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); c.userData = { a: (rnd() - 0.5) * 17, r: rnd() * 0.075, q: rnd() * 6.28 }; crystals.add(c); } crystals.renderOrder = 1; crystals.children.forEach((c) => { c.renderOrder = 1; }); ear.add(crystals);

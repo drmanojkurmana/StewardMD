@@ -183,6 +183,14 @@
       c.parts.forEach(function (p) { (ofPart[p] = ofPart[p] || []).push(c); });
     });
     parts.forEach(function (p) { byId[p.id] = p.i; });
+    // A few parts lie in the file of another system (tibialis anterior in a skeleton file): file id -> the systems it also serves.
+    var guests = {}, guestsBySystem = {};
+    parts.forEach(function (p) {
+      var c = (m.chunks || [])[p.chunk], s = (m.systems || [])[p.sys];
+      if (!c || !s || c.system === s.id) return;
+      (guests[c.id] = guests[c.id] || {})[s.id] = 1;
+      if (!p.src) (guestsBySystem[c.system] = guestsBySystem[c.system] || {})[s.id] = 1;
+    });
     var canon = m.canon || {};
     Object.keys(canon).forEach(function (cid) {
       var e = canon[cid];
@@ -193,7 +201,7 @@
     return {
       raw: m, parts: parts, concepts: concepts, conceptsOfPart: ofPart, conceptById: conceptById,
       systems: m.systems || [], regions: m.regions || [], canon: canon, fmaToCanon: fmaToCanon,
-      links: m.links || {}, explain: m.explain || {}, chunks: m.chunks || [], byId: byId,
+      links: m.links || {}, explain: m.explain || {}, chunks: m.chunks || [], guests: guests, guestsBySystem: guestsBySystem, byId: byId,
       source: m.source || {}, sources: m.sources || [{ id: "bp3d", name: "Reference body", short: "Reference" }],
       planes: m.planes || {}, lod: m.lod || null, live: m.live || null, body: m.body || null,
       atlas: m.atlas || null, tints: m.tints || {}, noBody: !!m.noBody
@@ -252,6 +260,14 @@
     var r = Math.sqrt(dx * dx + dy * dy + dz * dz) / 2 || 0.02;
     var vf = fovDeg * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * (aspect || 1));
     return r / Math.sin(Math.min(vf, hf) / 2) * 1.15;
+  }
+
+  // Camera distance that shows the whole box as seen from a view: a standing body fills a tall screen, feet included.
+  // fitDistance (one ball round the box) is for single structures seen from any side.
+  function fitBox(b, view, fovDeg, aspect) {
+    var dx = b[3] - b[0], dy = b[4] - b[1], dz = b[5] - b[2], cy = Math.abs(Math.cos(view.yaw)), sy = Math.abs(Math.sin(view.yaw)), cp = Math.abs(Math.cos(view.pitch)), sp = Math.abs(Math.sin(view.pitch));
+    var w = dx * cy + dz * sy, deep = dx * sy + dz * cy, h = dy * cp + deep * sp, t = Math.tan(fovDeg * Math.PI / 360);
+    return Math.max(h, w / (aspect || 1)) / 2 / t * 1.04 + (deep * cp + dy * sp) / 2;
   }
 
   function encodePick(i) { var v = i + 1; return [0, (v >> 8) & 255, v & 255]; }
@@ -477,13 +493,13 @@
 
   /* ---------- data ---------- */
   var _manifestP = null, _indexP = null;
-  // Atlas JSON from the media host first (Pages no longer ships it), then the old relative
-  // path, which is also where the native bundle keeps manifest/index.
+  // The app's own manifest/index first: it belongs to this code and names the exact files it needs. The copy on
+  // the media host may be months old (it was, until 2026-12-26) and serves only where the app has none.
   function fetchAtlasJson(url) {
     function ok(r) { return r && r.ok ? r.json() : Promise.reject(new Error("http " + (r && r.status))); }
     var alt = mediaUrl(url);
     if (alt === url) return G.fetch(url).then(ok);
-    return G.fetch(alt).then(ok).catch(function () { return G.fetch(url).then(ok); });
+    return G.fetch(url).then(ok).catch(function () { return G.fetch(alt).then(ok); });
   }
   function loadIndex() {
     if (st.index) return Promise.resolve(st.index);
@@ -509,7 +525,7 @@
   function inflate(buf, rawBytes) {
     if (buf.byteLength === rawBytes) return Promise.resolve(buf);
     if (typeof G.DecompressionStream === "undefined" || typeof G.Blob === "undefined") {
-      var no = new Error("This browser cannot decompress the 3D data."); no.fatal = true;
+      var no = new Error("This phone's software is too old to open the 3D data. Update it, then try again."); no.fatal = true;
       return Promise.reject(no);
     }
     var stream = new G.Blob([buf]).stream().pipeThrough(new G.DecompressionStream("gzip"));
@@ -561,10 +577,12 @@
     return G.fetch(url).then(function (r) { if (!r || !r.ok) throw new Error("http " + (r && r.status)); return r.arrayBuffer(); });
   }
   function fetchChunk(c) {
-    var bases = st.base != null ? [st.base] : dataBases(), i = 0;
+    var i = 0, bases = dataBases();
+    // The host that answered last goes first, never alone: no single host holds every body.
+    if (st.base != null) bases = [st.base].concat(bases.filter(function (b) { return b !== st.base; }));
     function attempt() {
       if (i >= bases.length) return Promise.reject(new Error("The 3D geometry is not published on this server yet."));
-      var base = bases[i++], url = dataUrl(c.url, base), cacheable = base === R2_BASE;
+      var base = bases[i++], url = dataUrl(c.url, base), cacheable = base === R2_BASE || base === media3dBase();
       return fetchBytes(url, cacheable).then(function (buf) {
         if (!looksLikeChunk(buf, c.bytes)) {
           if (cacheable && G.SMD_THOREX_MODEL_CACHE && G.SMD_THOREX_MODEL_CACHE.clearModels) { try { G.SMD_THOREX_MODEL_CACHE.clearModels({ cacheName: CACHE_NAME }); } catch (e) {} }
@@ -644,8 +662,9 @@
     st.sel.forEach(function (i) { sysNeeded[d.systems[d.parts[i].sys].id] = 1; });
     var want = srcIndex();
     if (want >= 1 && st.shell) sysNeeded.integumentary = 1;
+    var wanted = function (c) { return sysNeeded[c.system] || Object.keys(guestsOf(d, c)).some(function (s) { return sysNeeded[s]; }); };
     // failed chunks wait for the Retry button instead of being re-fetched on every tap
-    chunkSet().forEach(function (c) { if ((c.src || 0) === want && sysNeeded[c.system] && !st.chunks[c.id] && !st.failed[c.id]) need.push(c); });
+    chunkSet().forEach(function (c) { if ((c.src || 0) === want && wanted(c) && !st.chunks[c.id] && !st.failed[c.id]) need.push(c); });
     return need;
   }
   function ensureChunks() {
@@ -733,6 +752,233 @@
   var QVS = "attribute vec3 aPos; attribute vec2 aUv; uniform mat4 uVP; varying vec2 vUv; void main(){ vUv = aUv; gl_Position = uVP * vec4(aPos, 1.0); }";
   var QFS = "precision mediump float; varying vec2 vUv; uniform sampler2D uTex; uniform float uAlpha; void main(){ vec4 t = texture2D(uTex, vUv); gl_FragColor = vec4(t.rgb, uAlpha); }";
 
+  var tissueCore = null, tissueLoading = false, tissueTile = null;
+  /* ---------- living surfaces ---------- */
+  // tissue-core.mjs holds the tissue recipes and their shader, shared with AnatoScale. It is read once, on the first
+  // open; until it is there, or where a phone cannot run it, or with localStorage smd_atlas3d_real = "0", the plain
+  // shader above draws. One program for tissue, one for muscle and tendon: their streaks run along each part's own axis.
+  var TINT_KIND = { bone: "bone", tooth: "tooth", cartilage: "cartilage", muscle: "muscle", tendon: "tendon", fascia: "tendon", ligament: "tendon", nerve: "nerve", white: "white", grey: "cortex", artery: "coronary", vein: "vein", csf: "csf", lung: "lung", gland: "gland", mucosa: "stomach", bowel: "bowel", duct: "bile", organ: "liver", lymph: "bile", eye: "eye", iris: "eye", fat: "fat" };
+  var SYS_KIND = { skeletal: "bone", muscular: "muscle", arterial: "coronary", venous: "vein", cardiac: "heart", nervous: "cortex", digestive: "bowel", respiratory: "lung", urinary: "kidney", endocrine: "gland", lymphatic: "spleen", connective: "tendon", sensory: "white", reproductive: "stomach", integumentary: "stomach" };
+  function tissueOf(c) { return (c.tint && TINT_KIND[c.tint]) || SYS_KIND[c.system] || "white"; }
+  // The reference and CT bodies come without tissue tints, one chunk per system: there each part's name says what it is.
+  var NAME_KIND = [[/hepatic duct|biliary tree|pancreatic duct|duct of caudate/i, "bile"], [/taenia|gingiva|\blip\b|urethra/i, "stomach"], [/meso|mesenter/i, "fat"], [/hair|eyebrow/i, "hair"], [/skin|external ear/i, "skin"], [/epiglottis$/i, "cartilage"], [/leaflet|cusp of/i, "leaflet"], [/(third|fourth|lateral) ventricle$|interventricular foramen|aqueduct|central canal/i, "csf"], [/tentorium|\bfalx/i, "tendon"], [/white matter|corpus callosum|commissure|fornix|brachium|peduncle|internal capsule|medulla oblongata|\bpons$|midbrain|colliculus|geniculate|optic (tract|chiasm)|\bstria\b|lamina terminalis|septum of telen|mammillary/i, "white"], [/thalamus|caudate nucleus|putamen|pallid|amygdal|substantia|red nucleus|subthalamic|accumbens|claustrum|habenul/i, "nucleus"], [/cornea|\blens$|vitreous|chamber of|lacrimal lake/i, "csf"], [/\bchoroid$|\biris$|corona ciliaris/i, "nucleus"], [/sclera/i, "eye"], [/\bliver|hepatovenous segment|hepat(?!ic (arter|vein))/i, "liver"], [/gall ?bladder|bile|cystic duct/i, "bile"], [/spleen/i, "spleen"], [/pancrea/i, "pancreas"], [/stomach|esophag|oesophag|bladder|pharyn|tongue|uter(us|ine)|ureter/i, "stomach"], [/kidney|renal (cortex|medulla)/i, "kidney"], [/testis/i, "testis"], [/(^|[^a-z])thyroid gland/i, "thyroid"], [/saliva|parotid|sublingual|submandibular|lacrimal gland|seminal|prostat|thymus|pituitary|pineal/i, "acinar"], [/adrenal|suprarenal|gland/i, "gland"], [/colon|rect(um|al)|caecum|cecum|appendix/i, "colon"], [/bowel|jejun|ileum|duoden|intestin/i, "bowel"], [/lung/i, "lung"], [/trachea|bronch|larynx|cartilage/i, "cartilage"], [/ventricle of heart|myocard|\bheart|atrium/i, "heart"], [/\bnerve|ganglion|plexus|spinal cord/i, "nerve"], [/tendon|ligament|fascia|aponeuros/i, "tendon"], [/tooth|incisor|canine|molar/i, "tooth"], [/arter|aorta/i, "artery"], [/vein|vena/i, "vein"]];
+  // A vessel, nerve or node is named after the organ it serves (rectal artery, hepatic portal vein): what it is comes before that.
+  function kindOfPart(name, system) {
+    var n = name || "";
+    if (/pulmonary (trunk|arter)/i.test(n)) return "vein";                // coloured by the blood they carry, as in the atlas body
+    if (/pulmonary vein/i.test(n)) return "artery";
+    if (system === "connective") return "tendon";
+    if (system === "arterial" || /\barter(y|ies)\b/i.test(n)) return "artery";
+    if (system === "venous" || /\bveins?\b/i.test(n)) return "vein";
+    if (system === "muscular") return "muscle";
+    if (/choroid plexus/i.test(n)) return "mucosa";
+    if (/\b(nerves?|ganglion|plexus)\b/i.test(n)) return "nerve";
+    if (/\b(lymph|nodes?)\b/i.test(n)) return "acinar";
+    for (var i = 0; i < NAME_KIND.length; i++) if (NAME_KIND[i][0].test(n)) return NAME_KIND[i][1];
+    return SYS_KIND[system] || "white";
+  }
+  // The atlas body goes by its tints; these parts share a tint with another tissue (spleen and bladder with the liver, a nerve with bone).
+  var ATLAS_KIND = [[/^iris/i, "hair"], [/^hypoglossal nerve/i, "nerve"], [/^spleen/i, "spleen"], [/^kidney/i, "kidney"], [/^(urinary bladder|ureter|urethra|renal pelvis|stomach|ductus deferens|ejaculatory duct)/i, "stomach"], [/^(gallbladder|bile duct)/i, "bile"],
+    [/^(upper|lower) .*(molar|canine|incisor)/i, "tooth"], [/^testis/i, "testis"], [/^thyroid gland/i, "thyroid"], [/^\(?(accessory pancreatic|pancrea)/i, "pancreas"], [/^\(?(epididymis|prostate|seminal gland|accessory parotid|parotid|sublingual gland|submandibular|lacrimal gland|adenohypophysis|neurohypophysis|pineal gland|left lobe of thymus|right lobe of thymus)/i, "acinar"],
+    [/^(caudate nucleus|putamen|globus pallidus|lentiform nucleus|amygdaloid|habenula|red nucleus|septal nuclei|hippocampus)/i, "nucleus"], [/^(optic tract|optic chiasm|pyramid of medulla|olive|(superior|inferior) colliculus|(lateral|medial) geniculate|mamillary|stria)/i, "white"]];
+  function atlasKind(name) { for (var i = 0; i < ATLAS_KIND.length; i++) if (ATLAS_KIND[i][0].test(name || "")) return ATLAS_KIND[i][1]; return null; }
+  function partColours(d, core) {
+    var out = new Uint8Array(STATE_W * STATE_W * 4);
+    d.parts.forEach(function (p, i) {
+      var kind = p.src === 3 ? atlasKind(p.name) : kindOfPart(p.name, d.systems[p.sys].id); if (!kind) return;
+      var r = core.R[kind] || core.R.white; for (var k = 0; k < 3; k++) { var s = 16 - 8 * k; out[i * 4 + k] = Math.round((((r.a >> s) & 255) + ((r.b >> s) & 255)) / 2); } out[i * 4 + 3] = 255;
+    });
+    return out;
+  }
+  function lin(v) { return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+  function linRgb(n) { return [lin(((n >> 16) & 255) / 255), lin(((n >> 8) & 255) / 255), lin((n & 255) / 255)]; }
+  function realShaders(core, fibres) {
+    var def = fibres ? "#define FIBRES 1\n" : "", head = core.HEAD.replace("varying vec4 vLitC;", "vec4 vLitC;").replace("uniform vec3 uA, uB, uVeinC, uTeach;", "uniform vec3 uA_, uB_, uVeinC, uTeach; vec3 uA, uB; varying vec4 vPart;");
+    var vs = def + VS.replace("varying vec3 vN;", "uniform sampler2D uAxis, uPart; varying vec4 vPart; varying vec3 vRest, vRestN; varying vec4 vFib; varying vec3 vN;").replace(" gl_Position =", [
+      " vRest = aPos; vRestN = aNrm; vPart = texture2D(uPart, uv);",
+      "#ifdef FIBRES",
+      " vec4 ax4 = texture2D(uAxis, uv); vec3 ax = normalize(ax4.xyz * 2.0 - 1.0 + vec3(0.0001)), e1 = normalize(cross(ax, abs(ax.z) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0))), e2 = cross(ax, e1);",
+      " vFib = vec4(dot(aPos, e1) * 100.0, dot(aPos, e2) * 100.0, dot(aPos, ax) * 100.0, -9.0);",
+      "#endif",
+      " gl_Position ="].join("\n"));
+    var long = "e = tri1(p, n, 1.10);", skin = core.SKIN.replace(long, "e = f; if (uFine > 0.5) e = tri1(p, n, 1.10);");
+    if (skin === core.SKIN) throw new Error("the tissue recipe has changed");
+    var a = FS.indexOf(" vec3 L = normalize"), b = FS.indexOf(" c = mix(c, uSel");
+    var fs = "#extension GL_OES_standard_derivatives : enable\n" + def + "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n" + FS.slice(FS.indexOf("varying"), a).replace("void main(){", head + [
+      "uniform sampler2D uShade; uniform vec4 uView; uniform vec3 uAo; uniform float uLow, uTendon, uFine;",
+      "varying vec3 vPick;",
+      "void main(){"].join("\n")) + [
+      " uA = uA_; uB = uB_; if (vPart.a > 0.5) { vec3 q = pow(vPart.rgb, vec3(2.2)); uA = q * 0.62; uB = q * 1.42; }",
+      " float ao = 1.0; if (uAo.x > 0.0 && uPass < 1.5) ao = mix(1.0, texture2D(uShade, gl_FragCoord.xy * uView.xy).r, uAo.x);",
+      // the last number: each muscle a little lighter or darker
+      " vLitC = vec4(ao, uTendon, 0.5, fract((floor(vPick.y * 255.0 + 0.5) * 256.0 + floor(vPick.z * 255.0 + 0.5)) * 0.618)); vec4 diffuseColor = vec4(uA, 1.0);",
+      " if (uLow > 0.5) {",
+      "#ifdef FIBRES",
+      "  float ln = 0.5 + 0.5 * sin((vFib.x + 0.7 * vFib.y) * 9.0); diffuseColor.rgb = uQ.y < 0.40 ? mix(uA, uB, 0.6) : mix(vec3(0.130, 0.014, 0.012), vec3(0.190, 0.024, 0.019), ln) * (0.84 + 0.32 * vLitC.a);",
+      "#else",
+      "  diffuseColor.rgb = mix(uA, uB, 0.55);",
+      "#endif",
+      "  gH = 0.0; gFat = 0.0; } else",
+      skin,
+      " vec3 V = normalize(uEye - vP), sx = dFdx(vP), sy = dFdy(vP), r1 = cross(sy, n), r2 = cross(n, sx); float det = dot(sx, r1); vec2 dh = vec2(dFdx(gH), dFdy(gH)) * uQ.w * 0.00022; vec3 gr = sign(det) * (dh.x * r1 + dh.y * r2), m = normalize(abs(det) * n - gr); if (dot(m, V) < 0.0) m = n;",
+      " vec3 K = normalize(vec3(-0.45, 0.8, 0.75) + 0.25 * V), F_ = normalize(vec3(0.7, 0.25, -0.3)), h = normalize(K + V), w = reflect(-V, n); float hemi = 0.5 + 0.5 * m.y, wrap = max((dot(m, K) + 0.25) / 1.25, 0.0), nv = max(dot(n, V), 0.0), fr = 0.04 + 0.96 * pow(1.0 - nv, 5.0), sh = 0.35 + 0.65 * ao;",
+      " float rg = clamp(uQ.y + 0.10 * gFat, 0.08, 1.0), pw = 2.0 / (rg * rg * rg * rg) - 2.0, s1_ = pow(max(dot(m, h), 0.0), max(pw, 2.0)) * (pw + 8.0) * 0.0026, s2c = pow(max(dot(n, h), 0.0), 420.0) * 0.9 * uQ.z;",
+      " vec3 lightIn = vec3(1.0, 0.955, 0.90) * 1.12 * wrap * sh + mix(vec3(0.085, 0.075, 0.07), vec3(0.23, 0.245, 0.27), hemi) + vec3(0.13, 0.15, 0.19) * max(dot(m, F_), 0.0);",
+      " vec3 sky = mix(vec3(0.05, 0.045, 0.04), vec3(0.75, 0.80, 0.88), smoothstep(-0.2, 0.9, w.y)) + vec3(1.1) * smoothstep(0.86, 0.98, dot(w, normalize(vec3(-0.5, 0.75, 0.6))));",
+      " vec3 c = diffuseColor.rgb * lightIn + (vec3(s1_) + vec3(s2c)) * wrap * sh + sky * fr * uQ.z * 0.32 * ao;",
+      " c *= 0.92; c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0); c = pow(c, vec3(1.0 / 2.2)); float diff = max(dot(n, K), 0.0), spec = s2c * 0.1; vec3 L = K;",
+      ""].join("\n") + FS.slice(b);
+    return [vs, fs];
+  }
+  // The same colours and light without grain, relief or fibres, for a body that turns under a finger on a slower phone or is still loading:
+  // one program for every tissue, and nothing worked out per corner that is not used.
+  function slimShaders() {
+    var vs = VS.replace("varying vec3 vN;", "uniform sampler2D uPart; varying vec4 vPart; varying vec3 vN;").replace(" gl_Position =", " vPart = texture2D(uPart, uv);\n gl_Position =");
+    var a = FS.indexOf(" vec3 L = normalize"), b = FS.indexOf(" c = mix(c, uSel");
+    if (vs.indexOf("vPart =") < 0 || a < 0 || b < 0) throw new Error("the plain shader has changed");
+    var fs = "precision mediump float;\n" + FS.slice(FS.indexOf("varying"), a).replace("void main(){", "uniform vec3 uA_, uB_; uniform vec4 uQ; uniform float uFlesh; varying vec4 vPart;\nvoid main(){") + [
+      " vec3 t = mix(uA_, uB_, 0.55); if (vPart.a > 0.5) t = pow(vPart.rgb, vec3(2.2)) * 1.06; if (uFlesh > 0.5) t = vec3(0.160, 0.019, 0.0155);",
+      " vec3 V = normalize(uEye - vP), K = normalize(vec3(-0.45, 0.8, 0.75) + 0.25 * V); float hemi = 0.5 + 0.5 * n.y, nv = max(dot(n, V), 0.0), wrap = max((dot(n, K) + 0.25) / 1.25, 0.0), fr = pow(1.0 - nv, 5.0), s = pow(max(dot(n, normalize(K + V)), 0.0), 60.0) * (0.10 + 0.22 * uQ.z);",
+      " vec3 c = t * (vec3(1.0, 0.955, 0.90) * 1.12 * wrap + mix(vec3(0.085, 0.075, 0.07), vec3(0.23, 0.245, 0.27), hemi) + vec3(0.13, 0.15, 0.19) * max(dot(n, vec3(0.84, 0.30, -0.36)), 0.0)) + vec3(s) * wrap + vec3(0.40, 0.42, 0.46) * fr * uQ.z * 0.32;",
+      " c *= 0.92; c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0); c = pow(c, vec3(1.0 / 2.2)); float diff = max(dot(n, K), 0.0), spec = 0.0; vec3 L = K;",
+      ""].join("\n") + FS.slice(b);
+    return [vs, fs];
+  }
+  // Shadow of one point: how much of the open side of its surface is taken up by what stands near it, once close by (creases), once
+  // wider (hollows). Worked out at half size from the depth of the frame, then smoothed without crossing an edge.
+  var AO_VS = "attribute vec3 aPos; varying vec2 vUv; void main(){ vUv = aPos.xy * 0.5 + 0.5; gl_Position = vec4(aPos.xy, 0.0, 1.0); }";
+  var AO_HEAD = ["#extension GL_OES_standard_derivatives : enable", "#ifdef GL_FRAGMENT_PRECISION_HIGH", "precision highp float;", "#else", "precision mediump float;", "#endif",
+    "varying vec2 vUv; uniform sampler2D uTex; uniform vec4 uView; uniform vec3 uAo;",
+    "float zAt(sampler2D t, vec2 q) { float d = texture2D(t, q).r; return 2.0 * uView.z * uView.w / (uView.w + uView.z - (2.0 * d - 1.0) * (uView.w - uView.z)); }", ""].join("\n");
+  var AO_FS = AO_HEAD + ["vec3 at(vec2 q) { float z = zAt(uTex, q); return vec3((q * 2.0 - 1.0) * uAo.xy * z, -z); }",
+    "void main(){ float d0 = texture2D(uTex, vUv).r; if (d0 > 0.99999) { gl_FragColor = vec4(1.0); return; } vec3 p = at(vUv), l = p - at(vUv - vec2(uView.x, 0.0)), r = at(vUv + vec2(uView.x, 0.0)) - p, b = p - at(vUv - vec2(0.0, uView.y)), t = at(vUv + vec2(0.0, uView.y)) - p; vec3 dx = abs(l.z) < abs(r.z) ? l : r, dy = abs(b.z) < abs(t.z) ? b : t, n = normalize(cross(dx, dy));",
+    " float a0 = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))), o1 = 0.0, o2 = 0.0;",
+    " for (int i = 0; i < 24; i++) { float k = float(i), wide = step(11.5, k), f = (mod(k, 12.0) + 0.6) / 12.0, an = a0 + k * 2.399963, R = mix(0.007, 0.036, wide) * uAo.z; vec2 q = vUv + vec2(cos(an), sin(an)) * R * sqrt(f) / (uAo.xy * 2.0 * -p.z); vec3 v = at(q) - p; float d = length(v) + 1e-6, o = max(0.0, dot(v, n) / d - 0.12) * (1.0 - smoothstep(R * 1.1, R * 2.8, d)); o1 += o * (1.0 - wide); o2 += o * wide; }",
+    " float s = clamp(1.0 - 1.25 * o1 / 12.0, 0.0, 1.0) * clamp(1.0 - 1.30 * o2 / 12.0, 0.0, 1.0); gl_FragColor = vec4(vec3(pow(s, 1.7)), 1.0); }"].join("\n");
+  var AO_BLUR = AO_HEAD + ["uniform sampler2D uTex2;",
+    "void main(){ float z = zAt(uTex2, vUv), w = 0.0, s = 0.0; for (int x = -2; x < 3; x++) for (int y = -2; y < 3; y++) { vec2 q = vUv + vec2(float(x), float(y)) * uView.xy; float k = exp(-abs(zAt(uTex2, q) - z) / (0.006 * uAo.z)) * (1.0 - 0.10 * float(x * x + y * y)); k = max(k, 0.0); s += texture2D(uTex, q).r * k; w += k; } gl_FragColor = vec4(vec3(s / max(w, 1e-4)), 1.0); }"].join("\n");
+  function quadProgram(gl, fs) {
+    var p = gl.createProgram(), u = {}; gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, AO_VS)); gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(p, 0, "aPos"); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link: " + gl.getProgramInfoLog(p));
+    ["uTex", "uTex2", "uView", "uAo"].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); }); return { p: p, u: u };
+  }
+  function buildReal(R) {
+    var core = tissueCore, gl = R.gl; R.real = null;
+    if (!core || !realOn()) return;
+    try {
+      if (!gl.getExtension("OES_standard_derivatives") || gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 3) return;
+      var names = ["uTile", "uAxis", "uPart", "uShade", "uA_", "uB_", "uVeinC", "uTeach", "uP", "uQ", "uUnit", "uTeachK", "uPick", "uView", "uAo", "uLow", "uTendon", "uFine"];
+      var pr = [0, 1].map(function (f) { var s = realShaders(core, f), p = program(gl, s[0], s[1]); names.forEach(function (n) { p.u[n] = gl.getUniformLocation(p.p, n); }); return p; });
+      var sl = slimShaders(), slim = program(gl, sl[0], sl[1]); names.concat("uFlesh").forEach(function (n) { slim.u[n] = gl.getUniformLocation(slim.p, n); });
+      var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tissueTile || (tissueTile = core.detailCanvas())); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+      var table = function (unit, data) {
+        var q = gl.createTexture(); gl.activeTexture(unit); gl.bindTexture(gl.TEXTURE_2D, q); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, STATE_W, STATE_W, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+        [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); }); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); return q;
+      }, x = table(gl.TEXTURE3, new Uint8Array(STATE_W * STATE_W * 4)), y = table(gl.TEXTURE5, st.data ? partColours(st.data, core) : new Uint8Array(STATE_W * STATE_W * 4));
+      var dx = gl.getExtension("WEBGL_depth_texture"), ao = null;
+      if (dx) {
+        ao = { fbo: gl.createFramebuffer(), fbo2: gl.createFramebuffer(), color: gl.createTexture(), depth: gl.createTexture(), out: gl.createTexture(), w: 0, h: 0, shade: quadProgram(gl, AO_FS), blur: quadProgram(gl, AO_BLUR), vb: gl.createBuffer() };
+        gl.bindBuffer(gl.ARRAY_BUFFER, ao.vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), gl.STATIC_DRAW);
+      }
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, R.stateTex);
+      R.real = { prog: pr, slim: slim, tile: t, axis: x, part: y, partOk: !!st.data, ao: ao, kinds: {} };
+    } catch (e) { R.real = null; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, R.stateTex); if (G.console) G.console.warn("3D Anatomy keeps its plain surfaces:", e.message); }
+  }
+  function realOn() { try { return !(G.localStorage && G.localStorage.getItem("smd_atlas3d_real") === "0"); } catch (e) { return true; } }
+  function loadTissue() {
+    if (tissueCore || tissueLoading || !realOn()) return;
+    tissueLoading = true;
+    try {
+      (new Function("u", "return import(u)"))("/tissue-core.mjs?v=1").then(function (m) { tissueCore = m; if (st.gl && !st.lost) { buildReal(st.gl); axisUpload(); settleFrames(); } }, function () { tissueLoading = false; });
+    } catch (e) { tissueLoading = false; }
+  }
+  // The long axis of every muscle and tendon, from its own corners. A part can come in several chunks, so sums are kept.
+  function axisOf(raw, c, only) {
+    if (tissueOf(c) !== "muscle" && tissueOf(c) !== "tendon") return;
+    var P = new Float32Array(raw, c.pos, c.v * 3), I = new Uint16Array(raw, c.pid, c.v), M = st._axis || (st._axis = {}), seen = {}, i, s, k;
+    for (i = 0; i < c.v; i += 2) {
+      if (only && st.data.systems[st.data.parts[I[i]].sys].id !== only) continue;
+      s = M[I[i]] || (M[I[i]] = new Float64Array(10)); seen[I[i]] = 1; var x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+      s[0]++; s[1] += x; s[2] += y; s[3] += z; s[4] += x * x; s[5] += y * y; s[6] += z * z; s[7] += x * y; s[8] += x * z; s[9] += y * z;
+    }
+    var out = st._axisRgb || (st._axisRgb = new Uint8Array(STATE_W * STATE_W * 4));
+    for (k in seen) { var v = longAxis(M[k]); for (i = 0; i < 3; i++) out[k * 4 + i] = Math.round((v[i] * 0.5 + 0.5) * 255); out[k * 4 + 3] = 255; }
+    axisUpload();
+  }
+  function longAxis(s) {
+    var n = s[0], a = s[1] / n, b = s[2] / n, c = s[3] / n, xx = s[4] / n - a * a, yy = s[5] / n - b * b, zz = s[6] / n - c * c, xy = s[7] / n - a * b, xz = s[8] / n - a * c, yz = s[9] / n - b * c, v = [0.31, 0.9, 0.3], i;
+    for (i = 0; i < 40; i++) { var x = xx * v[0] + xy * v[1] + xz * v[2], y = xy * v[0] + yy * v[1] + yz * v[2], z = xz * v[0] + yz * v[1] + zz * v[2], l = Math.sqrt(x * x + y * y + z * z) || 1; v = [x / l, y / l, z / l]; }
+    return v;
+  }
+  function axisUpload() {
+    var R = st.gl; if (!R || !R.real || !st._axisRgb) return;
+    var gl = R.gl; gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, R.real.axis); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, st._axisRgb); gl.activeTexture(gl.TEXTURE0);
+  }
+  // Soft contact shadows need the depth of the frame first. They follow the finger on a phone that is quick enough;
+  // where a turning body misses frames (under about 50 a second) they wait until it stands still.
+  function depthPass() {
+    var R = st.gl, gl = R.gl, a = R.real.ao;
+    var c = st.cam, key = [c.yaw, c.pitch, c.dist, c.target.join()].join(), now = Date.now(), move = st._aoKey !== undefined && st._aoKey !== key, gap = now - (st._aoAt || 0);
+    st._aoKey = key; st._aoAt = now;
+    // slow: 1 = no shadows while it turns, 2 = no fine surface either. Both come back when it stands still.
+    if (move) {
+      setTimeout(function () { st._took = Date.now() - now; }, 0);
+      // A long gap is a resting finger, unless the last frame itself kept the page busy that long: then the phone is slower still.
+      var took = gap < 400 ? gap : (st._took || 0);
+      if (gap < 400 || took > 120) { st._ms = (st._ms || 16) * 0.8 + Math.min(took, 400) * 0.2; if (st._ms > (st._slow ? 28 : 20) && (st._slow || 0) < 2) { st._slow = (st._slow || 0) + 1; st._ms = 16; } }
+      if (st._slow) { st._low = st._slow > 1 ? 1 : 0; clearTimeout(st._aoTimer); st._aoTimer = setTimeout(function () { if (st.gl) invalidate(); }, 140); return 0; }
+    }
+    st._low = hasKeys(st.loading) ? 1 : 0;                               // each chunk that lands redraws the body
+    if (!a || hasKeys(st.loading)) return 0;                                   // still filling in: the shadows come with the last piece
+    var w = Math.max(2, st.canvas.width >> 1), h = Math.max(2, st.canvas.height >> 1);
+    var same = [key, w, h, st.explode, st.loaded, st._stateV, st.src, JSON.stringify([st.clip, st.plane && [st.plane.m, st.plane.i], !!st.imm])].join();
+    if (a.same === same) return 1;                                       // nothing moved since the last depth
+    a.same = same;
+    gl.activeTexture(gl.TEXTURE4);
+    if (a.w !== w || a.h !== h) {
+      var set = function () { [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); }); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); };
+      gl.bindTexture(gl.TEXTURE_2D, a.color); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); set();
+      gl.bindTexture(gl.TEXTURE_2D, a.out); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); set(); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, a.fbo2); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, a.color, 0);
+      gl.bindTexture(gl.TEXTURE_2D, a.depth); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT, w, h, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); set();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, a.fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, a.color, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, a.depth, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { R.real.ao = null; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE0); return 0; }
+      a.w = w; a.h = h;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, a.fbo); gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    drawScene(R.pick, true);
+    // depth -> shadow (a.color) -> smoothed shadow (a.out)
+    var near = Math.max(0.005, c.dist * 0.02), far = c.dist * 20 + 10, th = Math.tan(17 * Math.PI / 180), size = Math.max(0.35, Math.min(1.6, c.dist));
+    var pass = function (pr, to, src, src2) {
+      gl.useProgram(pr.p); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, to, 0);
+      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, src); gl.uniform1i(pr.u.uTex, 4); if (src2) { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, src2); gl.uniform1i(pr.u.uTex2, 5); }
+      gl.uniform4f(pr.u.uView, 1 / w, 1 / h, near, far); gl.uniform3f(pr.u.uAo, th * w / h, th, size); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    gl.bindFramebuffer(gl.FRAMEBUFFER, a.fbo2); gl.disable(gl.DEPTH_TEST); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.bindBuffer(gl.ARRAY_BUFFER, a.vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    pass(a.shade, a.color, a.depth); pass(a.blur, a.out, a.color, a.depth);
+    gl.enable(gl.DEPTH_TEST); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return 1;
+  }
+  function realUniforms(prog, near, far) {
+    var R = st.gl, gl = R.gl, u = prog.u, w = st.canvas.width, h = st.canvas.height;
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, R.real.tile); gl.uniform1i(u.uTile, 2);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, R.real.axis); gl.uniform1i(u.uAxis, 3);
+    gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, R.real.part); gl.uniform1i(u.uPart, 5);
+    if (!R.real.partOk && st.data) { R.real.partOk = true; gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, partColours(st.data, tissueCore)); }
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, st._ao && R.real.ao ? R.real.ao.out : R.real.tile); gl.uniform1i(u.uShade, 4); gl.activeTexture(gl.TEXTURE0);
+    gl.uniform4f(u.uView, 1 / w, 1 / h, near, far); gl.uniform3f(u.uAo, st._ao || 0, h / (2 * Math.tan(17 * Math.PI / 180)), Math.max(0.35, Math.min(1.6, st.cam.dist)));
+    gl.uniform1f(u.uLow, st._low || 0); gl.uniform1f(u.uFine, st.cam.dist < 1.15 ? 1 : 0);    // the finest grain is under a dot from further away
+     gl.uniform1f(u.uUnit, 100); gl.uniform1f(u.uTeachK, 0); gl.uniform1f(u.uPick, -1); gl.uniform3f(u.uTeach, 1, 1, 1);
+  }
+  function tissueUniforms(prog, c) {
+    var gl = st.gl.gl, K = st.gl.real.kinds, k = tissueOf(c), q = K[k];
+    if (!q) { var r = tissueCore.R[k], v = r.vein || [0, 0], cl = r.cell || [1, 0]; if (k === "eye") cl = [1, 0]; q = K[k] = { a: linRgb(r.a), b: linRgb(r.b), v: linRgb(v[0]), p: [v[1], cl[0], cl[1], r.fib || 0], q: [r.dry ? -1 : 0, r.rough, r.coat, r.bump] }; }
+    gl.uniform3fv(prog.u.uA_, q.a); gl.uniform3fv(prog.u.uB_, q.b); gl.uniform3fv(prog.u.uVeinC, q.v); gl.uniform4fv(prog.u.uP, q.p); gl.uniform4fv(prog.u.uQ, q.q); gl.uniform1f(prog.u.uTendon, k === "tendon" ? 1 : 0); gl.uniform1f(prog.u.uFlesh, k === "muscle" ? 1 : 0);
+  }
+
   function compile(gl, type, src) {
     var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error("shader: " + gl.getShaderInfoLog(s));
@@ -749,6 +995,7 @@
     return { p: p, u: u };
   }
 
+  var NO_3D = "3D Anatomy could not start on this phone. Close other apps, then open it again.";
   function initGL(canvas) {
     var gl = canvas.getContext("webgl", { antialias: true, alpha: false, depth: true, preserveDrawingBuffer: false, powerPreference: "high-performance" });
     if (!gl) throw new Error("This device could not start the 3D viewer (WebGL unavailable).");
@@ -761,7 +1008,7 @@
   function buildGL(gl) {
     if (!gl.getExtension("OES_element_index_uint")) throw new Error("32-bit mesh indices are not supported here.");
     if (gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 1) throw new Error("This GPU cannot read part state in the vertex stage.");
-    var R = { gl: gl, main: program(gl, VS, FS), pick: program(gl, VS, FS_PICK) };
+    var R = { gl: gl, main: program(gl, VS, FS), pick: program(gl, VS, FS_PICK), real: null };
     // slice quad program: its own attribute layout (0 = aPos, 1 = aUv)
     var qp = gl.createProgram();
     gl.attachShader(qp, compile(gl, gl.VERTEX_SHADER, QVS)); gl.attachShader(qp, compile(gl, gl.FRAGMENT_SHADER, QFS));
@@ -778,6 +1025,8 @@
     // Pick framebuffer (RGBA8 + depth), resized with the canvas.
     R.fbo = gl.createFramebuffer(); R.fboTex = gl.createTexture(); R.fboDepth = gl.createRenderbuffer(); R.fboW = 0; R.fboH = 0;
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);   // meshes are open shells: draw both faces
+    buildReal(R);
+    loadTissue();
     return R;
   }
   // iOS drops the GL context when the app is backgrounded or memory runs short. preventDefault
@@ -796,7 +1045,7 @@
   function onContextRestored(e) {
     if (e.target !== st.canvas || !st.gl) return;
     clearTimeout(st._lostTimer);
-    try { st.gl = buildGL(st.gl.gl); } catch (x) { st.err = x.message; paintProgress(); return; }
+    try { st.gl = buildGL(st.gl.gl); } catch (x) { st.err = NO_3D; if (G.console) G.console.warn(x); paintProgress(); return; }
     afterRestore();
   }
   // ponytail: last resort for a context that is never restored; a new canvas means a new context.
@@ -804,11 +1053,12 @@
     var old = st.canvas; if (!st.lost || !old || !old.parentNode || !isOpen()) return;
     var cv = old.cloneNode(false);
     old.parentNode.replaceChild(cv, old); st.canvas = cv;
-    try { st.gl = initGL(cv); } catch (x) { st.err = x.message; paintProgress(); return; }
+    try { st.gl = initGL(cv); } catch (x) { st.err = NO_3D; if (G.console) G.console.warn(x); paintProgress(); return; }
     bindInput(cv); resizeCanvas();
     afterRestore();
   }
   function afterRestore() {
+    axisUpload();
     // st.loading is kept: a fetch still in flight uploads into the new context when it lands
     st.lost = false; st.chunks = {}; st.loaded = 0; st.counted = {}; st.bytesDone = st.bytesTotal = 0;
     applyState();
@@ -816,19 +1066,38 @@
     ensureChunks().then(function () { paintProgress(); settleFrames(); });
     paintProgress(); settleFrames();
   }
+  // The other systems a file serves. A light file of the atlas body names its full file; those of the reference body are cut differently, so there any file of the system may.
+  function guestsOf(d, c) { return (c.of ? d.guests[c.of] : c.lod && !c.src ? d.guestsBySystem[c.system] : d.guests[c.id]) || {}; }
+  // The triangles of a file, sorted by the system their part belongs to. The corners stay shared.
+  function splitGuests(idx, pid, d, own) {
+    var sys = d.systems.map(function (s) { return s.id; }), out = { own: [], guests: {} };
+    for (var t = 0; t < idx.length; t += 3) {
+      var s = sys[d.parts[pid[idx[t]]].sys], to = s === own ? out.own : (out.guests[s] = out.guests[s] || []);
+      to.push(idx[t], idx[t + 1], idx[t + 2]);
+    }
+    out.own = new Uint32Array(out.own); Object.keys(out.guests).forEach(function (s) { out.guests[s] = new Uint32Array(out.guests[s]); });
+    return out;
+  }
   function uploadChunk(c, raw) {
     var gl = st.gl.gl;
     var vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(raw, c.pos, c.v * 3), gl.STATIC_DRAW);
     var nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Int16Array(raw, c.nrm, c.v * 3), gl.STATIC_DRAW);
     var pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Uint16Array(raw, c.pid, c.v), gl.STATIC_DRAW);
-    var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(raw, c.idx, c.i), gl.STATIC_DRAW);
-    st.chunks[c.id] = { vb: vb, nb: nb, pb: pb, ib: ib, n: c.i, system: c.system, src: c.src || 0, lod: !!c.lod, tint: c.tint || null };
+    var put = function (sys, tri) {
+      var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, tri, gl.STATIC_DRAW);
+      return { vb: vb, nb: nb, pb: pb, ib: ib, n: tri.length, system: sys, src: c.src || 0, lod: !!c.lod, tint: c.tint || null, guests: [] };
+    };
+    var idx = new Uint32Array(raw, c.idx, c.i), split = hasKeys(guestsOf(st.data, c)) ? splitGuests(idx, new Uint16Array(raw, c.pid, c.v), st.data, c.system) : null;
+    axisOf(raw, c);
+    var ch = st.chunks[c.id] = put(c.system, split ? split.own : idx);      // one entry a file; what it holds for other systems hangs on it
+    if (split) Object.keys(split.guests).forEach(function (s) { axisOf(raw, { system: s, tint: c.tint, pos: c.pos, pid: c.pid, v: c.v }, s); ch.guests.push(put(s, split.guests[s])); });
   }
+  function freeChunk(gl, c) { [c.vb, c.nb, c.pb, c.ib].concat(c.guests.map(function (g) { return g.ib; })).forEach(function (b) { gl.deleteBuffer(b); }); }
   function disposeGL() {
     var R = st.gl; if (!R) return;
     session++;
     var gl = R.gl;
-    Object.keys(st.chunks).forEach(function (k) { var c = st.chunks[k]; gl.deleteBuffer(c.vb); gl.deleteBuffer(c.nb); gl.deleteBuffer(c.pb); gl.deleteBuffer(c.ib); });
+    Object.keys(st.chunks).forEach(function (k) { var c = st.chunks[k]; freeChunk(gl, c); });
     st.chunks = {}; st.loaded = 0; st.loading = {};
     try { if (R.quadTex) gl.deleteTexture(R.quadTex); gl.deleteBuffer(R.quadVb); gl.deleteProgram(R.quad.p); } catch (e0) {}
     try { gl.deleteTexture(R.stateTex); gl.deleteTexture(R.fboTex); gl.deleteRenderbuffer(R.fboDepth); gl.deleteFramebuffer(R.fbo); gl.deleteProgram(R.main.p); gl.deleteProgram(R.pick.p); } catch (e) {}
@@ -841,7 +1110,7 @@
     var gl = R.gl;
     Object.keys(st.chunks).forEach(function (k) {
       var c = st.chunks[k]; if (!pred(c)) return;
-      gl.deleteBuffer(c.vb); gl.deleteBuffer(c.nb); gl.deleteBuffer(c.pb); gl.deleteBuffer(c.ib);
+      freeChunk(gl, c);
       delete st.chunks[k]; st.loaded = Math.max(0, st.loaded - 1);
     });
   }
@@ -851,7 +1120,7 @@
     var d = st.data, R = st.gl; if (!d || !R) return;
     var buf = R.stateData, selSet = {}, hasSel = st.sel.length > 0;
     st.sel.forEach(function (i) { selSet[i] = 1; });
-    var ri = st.region ? d.regions.indexOf(st.region) : -1, want = srcIndex();
+    var ri = st.region ? d.regions.indexOf(st.region) : -1, want = srcIndex(), seen = {};
     for (var i = 0; i < d.parts.length; i++) {
       var p = d.parts[i], o = i * 4;
       var sysId = d.systems[p.sys].id, shell = (p.src === 1 || p.src === 2) && sysId === "integumentary";
@@ -863,12 +1132,13 @@
       // it is what makes the organs read as a patient. Shown whenever the source is live
       // and the outline switch is on, regardless of region or isolate.
       if (shell) vis = p.src === want && st.shell && !st.hidden[i];
-      buf[o] = vis ? 255 : 0;
+      buf[o] = vis ? 255 : 0; if (vis) seen[sysId] = 1;
       buf[o + 1] = selSet[i] && !shell ? 255 : 0;
       buf[o + 2] = shell ? 128 : (hasSel && !selSet[i] && !st.isolate ? 255 : 0);
       buf[o + 3] = st.faded[i] && !shell ? 0 : 255;          // alpha 0 = faded by the user
     }
     var gl = R.gl;
+    st._stateV = (st._stateV || 0) + 1; st._seen = seen;                 // systems with something to draw
     gl.bindTexture(gl.TEXTURE_2D, R.stateTex);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, buf);
     invalidate();
@@ -883,6 +1153,12 @@
   function hasKeys(o) { for (var k in o) if (o[k]) return true; return false; }
 
   function drawScene(prog, pick, pass) {
+    var real = !pick && !(pass > 1.5) && st.gl.real;                    // see-through layers stack many deep and are a few percent opaque: the plain shader, as before
+    if (real && st._low) drawSet(real.slim, pick, pass, 2);
+    else if (real) { drawSet(real.prog[0], pick, pass, 0); drawSet(real.prog[1], pick, pass, 1); } else drawSet(prog, pick, pass, -1);
+  }
+  // set: -1 every chunk, 0 what has no fibres, 1 muscle and tendon, 2 every chunk in its tissue's colour
+  function drawSet(prog, pick, pass, set) {
     var R = st.gl, gl = R.gl, d = st.data, cam = st.cam;
     var w = st.canvas.width, h = st.canvas.height, aspect = w / Math.max(1, h);
     var eye = eyeFrom(cam);
@@ -907,14 +1183,19 @@
       gl.uniform1f(prog.u.uPass, pass || 0);
       gl.uniform1f(prog.u.uGhost, pass === 3 ? 0.42 : pass === 4 ? 0.26 : pass === 5 ? immAbove() : st._ghostA);
     }
+    if (set >= 0) realUniforms(prog, near, far);
     var sysIdx = {}; d.systems.forEach(function (s, i) { sysIdx[s.id] = i; });
     var want = srcIndex();
-    Object.keys(st.chunks).forEach(function (k) {
-      var c = st.chunks[k], si = sysIdx[c.system];
-      if (c.src !== want) return;
+    // Pass 1 with the rest see-through, and pass 3, draw the selection alone: skip the systems it is not in (their every corner was worked out and thrown away).
+    var only = null; if (!pick && (pass === 3 || (pass === 1 && !st._othersOpaque))) { only = {}; st.sel.forEach(function (i) { only[d.systems[d.parts[i].sys].id] = 1; }); }
+    Object.keys(st.chunks).reduce(function (l, k) { return l.concat(st.chunks[k], st.chunks[k].guests); }, []).forEach(function (c) {
+      var si = sysIdx[c.system];
+      if (c.src !== want || (only && !only[c.system]) || (st._seen && !st._seen[c.system])) return;
+      if (set >= 0 && set < 2 && (tissueOf(c) === "muscle" || tissueOf(c) === "tendon" ? 1 : 0) !== set) return;
       var off = sysOffset(si, st.explode);
       gl.uniform3f(prog.u.uOffset, off[0], off[1], off[2]);
       if (!pick) gl.uniform3fv(prog.u.uColor, new Float32Array(hexRgb((c.tint && d.tints[c.tint]) || d.systems[si].color)));
+      if (set >= 0) tissueUniforms(prog, c);
       gl.bindBuffer(gl.ARRAY_BUFFER, c.vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, c.nb); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.SHORT, true, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, c.pb); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.UNSIGNED_SHORT, false, 0, 0);
@@ -931,6 +1212,7 @@
   function render() {
     var R = st.gl; if (!R || !st.canvas) return;
     var gl = R.gl;
+    st._ao = R.real ? depthPass() : 0;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, st.canvas.width, st.canvas.height);
     gl.clearColor(0.07, 0.08, 0.09, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -1160,11 +1442,10 @@
   function focusSource() {
     var want = srcIndex(), idxs = st.data.parts.filter(function (p) { return p.src === want; }).map(function (p) { return p.i; });
     var b = unionBounds(st.data, idxs); if (!b) return;
+    resizeCanvas();   // the rows above and below have just been painted: measure the stage they left
     var aspect = st.canvas ? st.canvas.width / Math.max(1, st.canvas.height) : 1;
     var v = VIEWS[st.view] || VIEWS[0];
-    // The living torso is nearly square; on a tall phone canvas the width-fit leaves it small,
-    // so it may fill the width (the bottom bar never covers the body's centre).
-    st.camTo = { target: center(b), yaw: v.yaw, pitch: v.pitch, dist: fitDistance(b, 34, aspect) * (living() ? 0.86 : 1.02) };
+    st.camTo = { target: center(b), yaw: v.yaw, pitch: v.pitch, dist: fitBox(b, v, 34, aspect) };
     schedule();
   }
   function setLod(on) {
@@ -1251,10 +1532,7 @@
     st.camTo = { target: c, yaw: st.cam.yaw, pitch: st.cam.pitch, dist: dist };
     schedule();
   }
-  function resetCamera() {
-    st.camTo = { target: [0, 0.92, 0], yaw: 0.45, pitch: 0.12, dist: 2.7 };
-    schedule();
-  }
+  function resetCamera() { st.view = 0; focusSource(); }
   function bindInput(cv) {
     var ptrs = {}, n = 0, last = null, t0 = 0, moved = 0, pinch0 = 0, dist0 = 0, mid0 = null;
     // In the canvas's own CSS pixels. The app's Display setting zooms the whole document
@@ -1463,8 +1741,7 @@
       '<button class="a3d-btn sm" data-a3d-act="ct" data-m="' + esc(pl.m) + '" data-s="" data-i="' + pl.i + '">Open CT</button>' +
       '<button class="a3d-btn sm" data-a3d-act="planeoff" aria-label="Hide slice">×</button></div>' : "";
     var xr = Math.round((1 - ghostAlpha(st.sel.length > 0 && !st.isolate, st.xray)) * 100);
-    el.innerHTML = sliceRow + clipRowHtml() +
-      '<div class="a3d-tools">' +
+    var tools =
         (living() && defaultPlaneModule() ? '<button class="a3d-btn' + on(pl) + '" data-a3d-act="ctslice"' + pr(!!pl) + ' aria-label="Show a CT slice through the body">CT slice</button>' : "") +
         (living() && immEnabled() && st.data.planes[IMM_MODULES[st.src]] ? '<button class="a3d-btn" data-a3d-act="immopen" data-m="' + IMM_MODULES[st.src] + '" aria-label="Immersive CT: the body and its CT on one screen">Immersive</button>' : "") +
         (st.hist.length ? '<button class="a3d-btn accent" data-a3d-act="undo" aria-label="Undo the last hide, fade or isolate">Undo</button>' : "") +
@@ -1475,8 +1752,10 @@
         '<button class="a3d-btn' + on(st.clip) + '" data-a3d-act="clip"' + pr(!!st.clip) + ' aria-label="Cut plane">Cut</button>' +
         '<button class="a3d-btn' + on(st.quiz) + '" data-a3d-act="quiz"' + pr(!!st.quiz) + ' aria-label="Find it quiz">' + ico("target") + "Quiz</button>" +
         '<button class="a3d-btn icon" data-a3d-act="snap" aria-label="Save or share an image of this view">' + (ico("camera") || "Image") + "</button>" +
-        '<button class="a3d-btn" data-a3d-act="reset">Reset</button>' +
-      "</div>" +
+        '<button class="a3d-btn" data-a3d-act="reset">Reset</button>';
+    var n = tools.split("<button").length - 1;
+    el.innerHTML = sliceRow + clipRowHtml() +
+      '<div class="a3d-tools" style="--k:' + Math.ceil(n / Math.ceil(n / 5)) + '">' + tools + "</div>" +
       '<div class="a3d-sliders">' +
         '<label class="a3d-explode"><span>Explode</span><input type="range" min="0" max="100" value="' + Math.round(st.explodeTarget * 100) + '" data-a3d-act="explode" aria-label="Explode systems"></label>' +
         '<label class="a3d-explode"><span>X-ray</span><input type="range" min="0" max="96" value="' + xr + '" data-a3d-act="xray" aria-label="X-ray: see through everything that is not selected" aria-valuetext="' + xr + ' percent"></label>' +
@@ -1551,7 +1830,7 @@
         ? '<li><label><input type="checkbox" data-a3d-act="shell" ' + (st.shell ? "checked" : "") + '><i style="background:#c9a58a"></i><span>Body outline</span><small>skin from the CT</small></label></li>' +
           '<li><label><input type="checkbox" data-a3d-act="bowel" ' + (st.bowel ? "checked" : "") + '><i style="background:#d9a066"></i><span>Bowel</span><small>small bowel, colon, duodenum</small></label></li>'
         : want === 3 && st.data.atlas && (st.data.atlas.hide || []).length
-          ? (atlasLod(d) ? lodLi : "") + '<li><label><input type="checkbox" data-a3d-act="bowel" ' + (st.bowel ? "checked" : "") + '><i style="background:#d8cabd"></i><span>Membranes</span><small>fasciae, pleura, omenta, bursae</small></label></li>'
+          ? (atlasLod(d) ? lodLi : "") + '<li><label><input type="checkbox" data-a3d-act="bowel" ' + (st.bowel ? "checked" : "") + '><i style="background:#d8cabd"></i><span>Membranes</span><small>fasciae, pleura, omenta, bursae, clear parts of the eye</small></label></li>'
           : "");
     if (want === 1) delete counts.integumentary;   // the skin is the outline row, not a layer
     return '<div class="a3d-panel" id="a3dSystems"><div class="atlas-top">' +
@@ -1662,7 +1941,7 @@
         return nav.share({ files: [file], title: r.title }).catch(function (e) { if (!e || e.name !== "AbortError") downloadBlob(r.blob, r.name); });
       }
       downloadBlob(r.blob, r.name); toast("Image saved");
-    }).catch(function (e) { if (!e || e.name !== "AbortError") toast((e && e.message) || "Could not create the image"); });
+    }).catch(function (e) { if (!e || e.name !== "AbortError") toast("The image could not be made. Try again."); });
   }
   function blobB64(b) { return new Promise(function (res, rej) { var fr = new G.FileReader(); fr.onload = function () { res(String(fr.result).split(",")[1] || ""); }; fr.onerror = rej; fr.readAsDataURL(b); }); }
   function downloadBlob(b, name) {
@@ -1676,7 +1955,7 @@
     // a part counts when its state says visible, it is not faded, and every chunk of its
     // system in the active set has arrived (LOD chunks do not map 1:1 to part rows)
     var d = st.data, R = st.gl, want = srcIndex(), sysLoaded = {};
-    chunkSet().forEach(function (c) { if ((c.src || 0) !== want) return; if (sysLoaded[c.system] == null) sysLoaded[c.system] = true; if (!st.chunks[c.id]) sysLoaded[c.system] = false; });
+    chunkSet().forEach(function (c) { if ((c.src || 0) !== want) return; if (sysLoaded[c.system] == null) sysLoaded[c.system] = true; if (!st.chunks[c.id]) { sysLoaded[c.system] = false; Object.keys(guestsOf(d, c)).forEach(function (s) { sysLoaded[s] = false; }); } });
     return function (i) {
       var p = d.parts[i];
       return !!p && !!R && R.stateData[i * 4] === 255 && !st.faded[i] && sysLoaded[d.systems[p.sys].id] === true;
@@ -1923,7 +2202,7 @@
     if (act === "reset") {
       quizEnd();
       st.region = ""; st.isolate = false; st.hidden = {}; st.faded = {}; st.xray = null; st.clip = null; st.hist = []; st.explodeTarget = 0;
-      liveDefaults(); select([], null); applyState(); paintChips(); paintBar(); if (living()) focusSource(); else resetCamera(); return;
+      liveDefaults(); select([], null); applyState(); paintChips(); paintBar(); resetCamera(); return;
     }
     if (act === "tab") { st._tab = t.getAttribute("data-tab"); openSheet(); return; }
     if (act === "view") { cycleView(); return; }
@@ -2286,7 +2565,7 @@
       if (!isOpen()) return;
       var cv = G.document.getElementById("a3dCanvas");
       st.canvas = cv;
-      try { st.gl = initGL(cv); } catch (e) { st.err = e.message; paintProgress(); return; }
+      try { st.gl = initGL(cv); } catch (e) { st.err = NO_3D; if (G.console) G.console.warn(e); paintProgress(); return; }
       bindInput(cv);
       resizeCanvas();
       if (!st.imm) showHint();
@@ -2305,11 +2584,11 @@
       if (opts.canon && d.canon[opts.canon]) selectCanon(opts.canon, { noFocus: !!fromLive, prefer: fromLive ? planeSrc(opts.from.m) : opts.src });
       else if (opts.region) setRegion(opts.region);
       if (fromLive) setPlane(opts.from.m, opts.from.i);
-      else if (!opts.canon && living()) focusSource();
+      else if (!opts.canon && !opts.region) { focusSource(); if (st.camTo) { st.cam = st.camTo; st.camTo = null; } }
       if (opts.partId != null && d.byId[opts.partId] != null) select([d.byId[opts.partId]], { kind: "part", i: d.byId[opts.partId] });
       ensureChunks().then(function () { paintProgress(); if (st.sel.length && !st.plane) focusOn(st.sel, { pad: 1.25 }); invalidate(); });
       invalidate();
-    }).catch(function (e) { st.err = "Could not load the 3D anatomy manifest."; paintProgress(); });
+    }).catch(function (e) { st.err = "3D Anatomy could not be loaded. Check the connection, close this view and open it again."; paintProgress(); });
   }
   function close() {
     var el = G.document && G.document.getElementById("smdAtlas3d");
@@ -2371,8 +2650,9 @@
   G.ATLAS3D._quizTap = quizTap;
   G.ATLAS3D._pure = {
     canonicalOf: canonicalOf, parseManifest: parseManifest, withoutBody: withoutBody, atlasLod: atlasLod, search: search, unionBounds: unionBounds,
-    fitDistance: fitDistance, encodePick: encodePick, decodePick: decodePick, canonOfPart: canonOfPart,
+    fitDistance: fitDistance, fitBox: fitBox, fetchChunk: fetchChunk, encodePick: encodePick, decodePick: decodePick, canonOfPart: canonOfPart,
     linksFor: linksFor, regionParts: regionParts, perspective: perspective, lookAt: lookAt, mul: mul, eyeFrom: eyeFrom,
+    realShaders: realShaders, tissueOf: tissueOf, kindOfPart: kindOfPart, atlasKind: atlasKind, splitGuests: splitGuests, guestsOf: guestsOf, longAxis: longAxis,
     looksLikeChunk: looksLikeChunk, dataBases: dataBases, dataUrl: dataUrl,
     mediaBase: mediaBase, mediaUrl: mediaUrl, imgUrl: imgUrl,
     ghostAlpha: ghostAlpha, freeClip: freeClip, layerSnap: layerSnap, pushHist: pushHist, progressLabel: progressLabel,

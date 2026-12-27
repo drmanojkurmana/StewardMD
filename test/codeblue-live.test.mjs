@@ -270,14 +270,15 @@ test("snapshot older than 6 h discards", () => {
   assert.equal(edge.ok, "resume");
 });
 
-test("paused snapshot does not advance on wall time", () => {
+/* The code clock runs through a pause in CPR (it used to stop, so a pause read 0 s). */
+test("paused snapshot keeps the code clock running", () => {
   const s = E.newSession("adult", { wallNow: 0 });
   const snap = E.takeSnapshot(s, 100, 1000);
   snap.running = true;
   snap.paused = true;
   const r = E.restoreSnapshot(snap, 1000 + 600 * 1000);
   assert.equal(r.ok, "resume");
-  assert.equal(r.elapsed, 100);
+  assert.equal(r.elapsed, 700);
 });
 
 test("unreadable snapshot discards", () => {

@@ -82,7 +82,7 @@ export function collectSources(pkg) {
     });
   }
 
-  function addPassage(ref, section, text, page) {
+  function addPassage(ref, section, text, page, name) {
     const clean = String(text || "").replace(/\s+/g, " ").trim();
     if (clean.length < 10) return;
     const title = sourceTitle(ref, section);
@@ -92,7 +92,8 @@ export function collectSources(pkg) {
     src._seen.add(key);
     const p = { text: clean.slice(0, 600) };
     if (section) p.section = String(section).slice(0, 60);
-    if (ref && !isDispositionRef(ref)) p.ref = String(ref).slice(0, 140);
+    if (name) p.name = String(name).slice(0, 180);   // the real source (nameSources); the raw ref would hide it on installed apps
+    else if (ref && !isDispositionRef(ref)) p.ref = String(ref).slice(0, 140);
     if (page) p.page = String(page).slice(0, 40);
     src.passages.push(p);
   }
@@ -104,7 +105,7 @@ export function collectSources(pkg) {
       if (!k || !k.text) return;
       const ref = (k.source && k.source.ref) || fallbackRef;
       const page = k.source && k.source.page;
-      addPassage(ref, k.section || "", k.text, page);
+      addPassage(ref, k.section || "", k.text, page, k.source && k.source.name);
     });
   });
 
@@ -112,7 +113,7 @@ export function collectSources(pkg) {
     if (!c || !c.text) return;
     const ref = (c.source && c.source.ref) || "";
     const page = c.source && c.source.page;
-    addPassage(ref, c.section || "", c.text, page);
+    addPassage(ref, c.section || "", c.text, page, c.source && c.source.name);
   });
 
   if (pkg.treatment && typeof pkg.treatment === "object") {
@@ -126,7 +127,7 @@ export function collectSources(pkg) {
         const dLines = reg.dosing.slice(0, 8).map(formatDosingLine).filter(Boolean);
         if (dLines.length) chunks.push(dLines.join("; "));
       }
-      if (chunks.length) addPassage(reg.source || "StewardMD management protocol", "management", chunks.join(". "), "");
+      if (chunks.length) addPassage(reg.source || "StewardMD management protocol", "management", chunks.join(". "), "", t.sourceName);
     };
     addRegimen(t.default);
     (t.alternatives || []).slice(0, 4).forEach(addRegimen);
@@ -147,9 +148,24 @@ export function collectSources(pkg) {
     });
   }
 
+  // Same numbering as the phone's list; only the shown name changes (nameSources).
   return list
     .sort((a, b) => a.id - b.id)
-    .map((s) => ({ id: s.id, title: s.title, passages: s.passages }));
+    .map((s) => ({ id: s.id, title: realTitle(s), passages: s.passages }));
+}
+
+function realTitle(s) {
+  const names = [];
+  s.passages.forEach((p) => String(p.name || "").split("; ").forEach((n) => { if (n && names.indexOf(n) < 0) names.push(n); }));
+  return names.slice(0, 4).join("; ") || s.title;
+}
+
+/* The names behind the phone's numbered list, same order: shown when the citation check fails. */
+export function sourceNamesFor(pkg) {
+  const n = pkg && Array.isArray(pkg.sources) ? pkg.sources.length : 0;
+  if (!n) return [];
+  const all = collectSources(pkg), any = (all.find((s) => s.passages.some((p) => p.name)) || {}).title || "";
+  return all.slice(0, n).map((s) => (/^stewardmd (?:knowledge base|management protocol|drug index)$|^standard internal/i.test(s.title) && any) || s.title);
 }
 
 export function stripFollowups(md) {

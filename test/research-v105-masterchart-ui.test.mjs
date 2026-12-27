@@ -34,11 +34,16 @@ test("v105 Defect 3: bottom anchored footer with legible 12.5px Conditions + Wha
   assert.match(mcJs, /What happens next/);
 });
 
-test("v105 Defect 4: upload button labels are concise single-line text without ugly format wrap", () => {
+test("master-chart spacing: balanced two-line upload label, full-width centred buttons, one grid", () => {
   assert.match(mcJs, /<span>Upload master chart<\/span>/);
+  assert.match(mcJs, /rmd-mc-filelabel-sub">.*\(\.csv, \.xlsx, \.sav or \.dta\)/);
   assert.match(mcJs, /<span>Upload de-identified file<\/span>/);
   assert.match(mcJs, /Supports CSV, Excel \(\.xlsx\), SPSS \(\.sav\), or Stata \(\.dta\)\./);
-  assert.match(mcJs, /\.rmd-mc-filelabel\s*\{[^}]*white-space:\s*nowrap;/);
+  assert.match(mcJs, /\.rmd-mc-filelabel \{[^}]*flex-direction: column;/);
+  assert.match(mcJs, /\.rmd-mc-banner-action \.rmd-btn \{ width: 100%;/);
+  assert.match(mcJs, /\.rmd-mc-screen \{ padding: 20px 20px 28px;/);
+  assert.match(mcJs, /\.rmd-mc-upload \{[^}]*gap: 16px;[^}]*padding: 20px;/);
+  assert.match(mcJs, /\.rmd-mc-steps-card \{ margin-top: 16px; padding: 20px;/);
 });
 
 test("v105 Defect 5: 'Nothing is uploaded.' appears only once in drawUpload/headHtml", () => {

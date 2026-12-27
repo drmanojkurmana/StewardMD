@@ -223,25 +223,25 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 146px;
-  padding: 4px 9px;
+  width: max-content;
+  max-width: 182px;
+  padding: 6px 11px;
+  text-wrap: balance;
   border: 0;
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--as-lab-bg);
   box-shadow: var(--as-shadow-sm);
   color: var(--as-text);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.005em;
-  white-space: nowrap;
-  overflow: hidden;
+  text-align: left;
   transition: background-color 140ms var(--as-ease), color 140ms var(--as-ease), transform 140ms var(--as-ease);
 }
 
 .as-lab > span:last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .as-lab.is-active {
@@ -281,10 +281,10 @@
 
 .as-icon-btn {
   flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -330,7 +330,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
+  padding: 0;
   border: 0;
   border-radius: 999px;
   background: var(--as-surface);
@@ -340,8 +340,8 @@
 .as-tab {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 38px;
-  height: 44px;
+  min-height: 48px;
+  height: 48px;
   padding: 0 3px;
   border: 0;
   border-radius: 999px;
@@ -362,15 +362,8 @@
   font-weight: 600;
 }
 
-.as-tab-long,
-.as-tab-mol-long {
+.as-tab-long {
   display: none;
-}
-
-@media (min-width: 440px) {
-  .as-tab-mol-long {
-    display: inline;
-  }
 }
 
 @media (min-width: 540px) {
@@ -652,8 +645,8 @@
 
 .as-tool-btn {
   flex: 0 0 auto;
-  min-height: 44px;
-  min-width: 44px;
+  min-height: 48px;
+  min-width: 48px;
   padding: 0 11px;
   display: inline-flex;
   align-items: center;
@@ -838,10 +831,13 @@
 .as-sheet-close {
   box-shadow: none;
   background: transparent;
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  min-height: 40px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
 }
 
 .as-sheet-body {
@@ -901,8 +897,8 @@
 }
 
 .as-btn {
-  min-height: 38px;
-  padding: 0 13px;
+  min-height: 48px;
+  padding: 0 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1018,6 +1014,48 @@
   border-radius: 50%;
   flex: 0 0 7px;
   background: var(--dot, var(--as-acc));
+}
+
+.as-part-btn.is-removed {
+  opacity: 0.55;
+}
+
+.as-removed-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.as-removed-label {
+  color: var(--as-text-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.as-removed-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 6px 0 14px;
+  border-radius: 999px;
+  background: var(--as-active-bg);
+  color: var(--as-text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.as-removed-chip button {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--as-inv-bg);
+  color: var(--as-inv-ink);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .as-part-btn.is-active {
@@ -1499,6 +1537,74 @@
   }
 }
 
+/* Buttons on the first row, sliders and the drug target on the second, whichever organ is shown. */
+@media (max-width: 1099px) {
+  .as-toolbar:has(.as-slider-ctl)::before {
+    content: "";
+    order: 1;
+    flex: 0 0 100%;
+    height: 0;
+  }
+}
+
+/* Tablets held upright: the side panel already lists the parts, so the model gets the whole stage; names stay whole and the bar wraps. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .as-rail,
+  .as-telemetry,
+  .as-tab-long,
+  .as-tab-mol-long {
+    display: none;
+  }
+
+  .as-strip.is-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    gap: 4px;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .as-strip.is-wrap .as-pill {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .as-toolbar {
+    width: max-content;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 26px;
+    overflow: visible;
+  }
+
+  .as-tab {
+    flex: 1 1 auto;
+    padding: 0 6px;
+  }
+
+  .as-slider-ctl {
+    order: 2;
+  }
+
+  .as-tool-btn.is-primary {
+    order: 3;
+  }
+
+  .as-ecg-wrap {
+    top: calc(var(--as-strip-end, 150px) + 10px);
+  }
+
+  .as-scalebar {
+    left: 20px;
+    bottom: calc(var(--as-bar-top, 84px) + 12px);
+  }
+
+  .as-um-hud {
+    left: 50%;
+    width: min(460px, calc(100% - 40px));
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .as-toolbar,
   .as-um-hud {
@@ -1519,4 +1625,141 @@
     --as-line-strong: rgba(17, 19, 22, 0.48);
     --as-text-3: #3e4450;
   }
+}
+
+/* Phones: nothing runs off the edge. Organ and layer chips and the control bar wrap onto a second row. */
+@media (max-width: 767px) {
+  .as-strip.is-wrap { /* always three and three: choosing one never moves the others */
+    display: grid;
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .as-strip.is-wrap .as-pill {
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 14px;
+    justify-content: center;
+  }
+
+  .as-toolbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 2px;
+    padding: 4px 6px;
+    border-radius: 26px;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .as-tool-btn {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+
+  .as-tool-btn.is-primary { /* second row, after the sliders, in every view */
+    order: 3;
+    padding: 0 12px;
+  }
+
+  .as-slider-ctl {
+    order: 2;
+    font-size: 14px;
+    padding: 0 8px;
+  }
+
+  .as-slider-ctl input[type="range"] {
+    width: 72px;
+  }
+
+  .as-overlay:not(.is-um) .as-scalebar {
+    bottom: calc(var(--as-bar-top, 118px) + 12px);
+  }
+
+  .as-scalebar {
+    font-size: 12px;
+  }
+
+  .as-telemetry {
+    display: none;
+  }
+
+  .as-ecg-wrap {
+    top: calc(var(--as-strip-end, 150px) + 10px);
+  }
+
+  .as-tab {
+    flex: 1 1 auto;
+    font-size: 13px;
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 380px) {
+  .as-header {
+    gap: 4px;
+  }
+
+  .as-tabs {
+    gap: 0;
+    padding: 3px 2px;
+  }
+
+  .as-tab {
+    padding: 0 3px;
+  }
+
+  .as-slider-ctl input[type="range"] {
+    width: 58px;
+  }
+}
+
+/* The narrowest phones: the four tabs take a row of their own. */
+@media (max-width: 350px) {
+  .as-strip.is-wrap .as-pill {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
+  .as-toolbar {
+    padding: 4px;
+  }
+
+  .as-tool-btn,
+  .as-slider-ctl {
+    padding: 0 6px;
+  }
+
+  .as-slider-ctl input[type="range"] {
+    width: 46px;
+  }
+
+  .as-header {
+    flex-wrap: wrap;
+  }
+
+  .as-header .as-tabs {
+    order: 5;
+    flex: 1 0 100%;
+  }
+
+  .as-header .as-icon-btn[id="asBackBtn"] {
+    margin-right: auto;
+  }
+}
+
+/* The search button shares a class with the app's own search button: here it is round like its neighbours. */
+.as-overlay .as-icon-btn.as-icon-btn,
+body.ui-v2 .as-overlay .as-icon-btn {
+  border-radius: 999px !important;
+}
+
+.as-overlay .as-icon-btn::before {
+  inset: 0;
 }

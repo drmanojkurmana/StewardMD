@@ -1,0 +1,90 @@
+{
+  "id": "massivepe", "kind": "drill", "level": "resident", "review": "ai_drafted", "timeLimitSec": 540,
+  "title": { "en": "Massive pulmonary embolism under anaesthesia drill", "hi": "एनेस्थीसिया में मैसिव पल्मोनरी एम्बोलिज़्म ड्रिल" },
+  "scenario": {
+    "en": "A 64-year-old man, 80 kg, with colon cancer is having an open right hemicolectomy. He was in bed for two weeks before surgery. Three hours in, his numbers change suddenly. Teaching scenario, not a real patient.",
+    "hi": "कोलन कैंसर वाले 64 वर्षीय पुरुष, 80 kg, की ओपन राइट हेमीकोलेक्टॉमी हो रही है। सर्जरी से पहले वह दो हफ़्ते बिस्तर पर था। 3 घंटे बाद उसके आँकड़े अचानक बदलते हैं। यह शिक्षण परिदृश्य है, असली मरीज़ नहीं।"
+  },
+  "sources": [
+    { "label": "StewardMD Clinical Protocols: Pulmonary embolism", "path": "kb/clinical-protocols/pulmonary-embolism.json" },
+    { "label": "StewardMD Clinical Protocols: Adult cardiac arrest (ALS/ACLS)", "path": "kb/clinical-protocols/adult-cardiac-arrest.json" },
+    { "label": "Konstantinides SV, et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism. Eur Heart J 2020;41:543-603", "url": "https://academic.oup.com/eurheartj/article-lookup/doi/10.1093/eurheartj/ehz405" }
+  ],
+  "stages": [
+    { "id": "recognise", "src": 0, "timeSec": 45,
+      "vitals": { "hr": 128, "bp": "74/42", "spo2": 86, "etco2": { "label": { "en": "EtCO2 (mmHg)", "hi": "EtCO2 (mmHg)" }, "value": 20 } },
+      "prompt": { "en": "EtCO2 falls from 36 to 20 mmHg, SpO2 86%, BP 74/42 mmHg, HR 128/min. Airway pressure is unchanged and there is no new bleeding. What do you do?", "hi": "EtCO2 36 से 20 mmHg, SpO2 86%, BP 74/42 mmHg, HR 128/min। एयरवे प्रेशर नहीं बदला और कोई नया रक्तस्राव नहीं है। आप क्या करेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "support",
+          "text": { "en": "Call for help, give 100% O2, tell the surgeon, and think of massive PE. Quickly exclude disconnection, bleeding, anaphylaxis and air embolism.", "hi": "मदद बुलाएँ, 100% O2 दें, सर्जन को बताएँ, और मैसिव PE सोचें। डिस्कनेक्शन, रक्तस्राव, एनाफ़िलेक्सिस और एयर एम्बोलिज़्म जल्दी नकारें।" },
+          "feedback": { "en": "Cancer, immobility and major surgery make PE likely. A sudden fall in EtCO2 with shock and hypoxia fits a blocked pulmonary circulation.", "hi": "कैंसर, बिस्तर पर रहना और बड़ी सर्जरी PE की संभावना बढ़ाते हैं। शॉक और हाइपोक्सिया के साथ EtCO2 का अचानक गिरना फेफड़ों के बंद सर्कुलेशन से मेल खाता है।" } },
+        { "id": "b", "correct": false, "next": "support",
+          "text": { "en": "It is hypovolaemia. Give 2 L of crystalloid fast.", "hi": "यह हाइपोवोलेमिया है। 2 L क्रिस्टलॉइड तेज़ी से दें।" },
+          "feedback": { "en": "There is no bleeding. Large fluid boluses overstretch a failing right ventricle and make it worse.", "hi": "कोई रक्तस्राव नहीं है। बड़े फ़्लूइड बोलस फेल होते दाएँ वेंट्रिकल को और खींचते हैं और हालत बिगाड़ते हैं।" } }
+      ] },
+    { "id": "support", "src": 0, "timeSec": 60,
+      "vitals": { "hr": 132, "bp": "70/40", "cvp": { "label": { "en": "CVP (mmHg)", "hi": "CVP (mmHg)" }, "value": 18 } },
+      "prompt": { "en": "BP 70/40 mmHg and the CVP has risen to 18 mmHg. How do you support the circulation?", "hi": "BP 70/40 mmHg और CVP 18 mmHg हो गया। सर्कुलेशन को कैसे सँभालेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "echo",
+          "text": { "en": "Start noradrenaline and titrate to BP. Keep fluid cautious, no more than about 500 mL. Avoid anything that drops the BP further.", "hi": "नॉरएड्रेनालिन शुरू करें और BP के अनुसार बढ़ाएँ। फ़्लूइड सावधानी से, लगभग 500 mL से ज़्यादा नहीं। BP और गिराने वाली हर चीज़ से बचें।" },
+          "feedback": { "en": "The right ventricle needs pressure in the coronary arteries, not more volume. A vasopressor keeps it perfused.", "hi": "दाएँ वेंट्रिकल को कोरोनरी धमनियों में दबाव चाहिए, ज़्यादा वॉल्यूम नहीं। वैसोप्रेसर उसे खून पहुँचाता रहता है।" } },
+        { "id": "b", "correct": false, "next": "echo",
+          "text": { "en": "Keep giving fluid until the CVP reaches 25 mmHg.", "hi": "CVP 25 mmHg होने तक फ़्लूइड देते रहें।" },
+          "feedback": { "en": "A high CVP here means a failing right heart. More fluid pushes the septum into the left ventricle and lowers output.", "hi": "यहाँ ऊँचा CVP फेल होते दाएँ हृदय का संकेत है। और फ़्लूइड सेप्टम को बाएँ वेंट्रिकल में धकेलता है और आउटपुट घटाता है।" } }
+      ] },
+    { "id": "echo", "src": 0, "timeSec": 45,
+      "prompt": { "en": "Bedside echo shows a dilated right ventricle, a flattened septum and no tamponade. He cannot be moved to CT. What does this tell you?", "hi": "बेडसाइड इको में दायाँ वेंट्रिकल फैला है, सेप्टम चपटा है और टैम्पोनेड नहीं है। उसे CT तक नहीं ले जा सकते। इससे क्या पता चलता है?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "heparin",
+          "text": { "en": "In an unstable patient, RV dilatation with no other cause is enough to treat as high-risk PE. CT pulmonary angiography can wait until he is stable.", "hi": "अस्थिर मरीज़ में बिना दूसरे कारण के RV का फैलना हाई-रिस्क PE मानकर इलाज के लिए काफ़ी है। CT पल्मोनरी एंजियोग्राफ़ी उसके स्थिर होने तक रुक सकती है।" },
+          "feedback": { "en": "Transferring a shocked patient to CT risks arrest on the way.", "hi": "शॉक वाले मरीज़ को CT ले जाने में रास्ते में अरेस्ट का खतरा है।" } },
+        { "id": "b", "correct": false, "next": "heparin",
+          "text": { "en": "Close quickly and take him to CT before any treatment.", "hi": "जल्दी बंद करें और किसी भी इलाज से पहले उसे CT ले जाएँ।" },
+          "feedback": { "en": "He is too unstable for CT. The echo justifies treatment now.", "hi": "वह CT के लिए बहुत अस्थिर है। इको अभी इलाज को सही ठहराता है।" } }
+      ] },
+    { "id": "heparin", "src": 0, "timeSec": 60,
+      "prompt": { "en": "The surgeon has controlled bleeding and is closing. What anticoagulation do you give?", "hi": "सर्जन ने रक्तस्राव रोक दिया है और बंद कर रहा है। कौन सा एंटीकोएगुलेशन देंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "reperfuse",
+          "text": { "en": "Agree it with the surgeon, then unfractionated heparin 80 IU/kg IV bolus, then 18 IU/kg/h infusion, without waiting for imaging.", "hi": "सर्जन के साथ तय करें, फिर अनफ़्रैक्शनेटेड हेपरिन 80 IU/kg IV बोलस, उसके बाद 18 IU/kg/h इन्फ़्यूज़न, इमेजिंग का इंतज़ार किए बिना।" },
+          "feedback": { "en": "UFH is the choice when reperfusion may be needed, because it can be stopped and reversed. Bleeding after major surgery is a real risk, so decide together.", "hi": "जब रीपरफ़्यूज़न की ज़रूरत पड़ सकती है तब UFH चुनें, क्योंकि इसे रोका और उलटा जा सकता है। बड़ी सर्जरी के बाद रक्तस्राव असली खतरा है, इसलिए साथ में तय करें।" } },
+        { "id": "b", "correct": false, "next": "reperfuse",
+          "text": { "en": "Start an oral anticoagulant after he wakes up.", "hi": "जागने के बाद ओरल एंटीकोएगुलेंट शुरू करें।" },
+          "feedback": { "en": "High-risk PE needs immediate IV heparin. Oral agents come much later.", "hi": "हाई-रिस्क PE में तुरंत IV हेपरिन चाहिए। ओरल दवाएँ बहुत बाद में आती हैं।" } }
+      ] },
+    { "id": "reperfuse", "src": 2, "timeSec": 60,
+      "vitals": { "hr": 136, "bp": "64/36" },
+      "prompt": { "en": "Despite noradrenaline, BP is 64/36 mmHg. How do you remove the clot?", "hi": "नॉरएड्रेनालिन के बावजूद BP 64/36 mmHg है। क्लॉट कैसे हटाएँगे?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "arrest",
+          "text": { "en": "Call the PE response, cardiothoracic and interventional teams now for surgical embolectomy or catheter-directed treatment, because he has just had major surgery. Keep systemic thrombolysis for arrest or when these are not available.", "hi": "अभी PE रिस्पॉन्स, कार्डियोथोरेसिक और इंटरवेंशनल टीम बुलाएँ, सर्जिकल एम्बोलेक्टॉमी या कैथेटर से इलाज के लिए, क्योंकि उसकी अभी बड़ी सर्जरी हुई है। सिस्टमिक थ्रोम्बोलिसिस अरेस्ट के लिए या जब ये उपलब्ध न हों तब के लिए रखें।" },
+          "feedback": { "en": "Systemic thrombolysis is recommended for high-risk PE, but recent major surgery is a contraindication. In high-risk PE, relative contraindications may be accepted given the mortality. This is a senior decision.", "hi": "हाई-रिस्क PE में सिस्टमिक थ्रोम्बोलिसिस की सलाह है, पर हाल की बड़ी सर्जरी इसका निषेध है। हाई-रिस्क PE में मृत्यु दर देखते हुए सापेक्ष निषेध स्वीकार किए जा सकते हैं। यह सीनियर का फ़ैसला है।" } },
+        { "id": "b", "correct": false, "next": "arrest",
+          "text": { "en": "Give alteplase 100 mg IV over 2 hours now, with no discussion.", "hi": "अभी बिना चर्चा के एल्टेप्लेज़ 100 mg IV, 2 घंटे में दें।" },
+          "feedback": { "en": "That ignores the bleeding risk of a fresh laparotomy. Discuss mechanical options first, unless he arrests.", "hi": "इसमें ताज़ा लैपरोटॉमी का रक्तस्राव खतरा अनदेखा है। जब तक अरेस्ट न हो, पहले मैकेनिकल विकल्पों पर चर्चा करें।" } }
+      ] },
+    { "id": "arrest", "src": 1, "timeSec": 60,
+      "vitals": { "rhythm": { "label": { "en": "Monitor", "hi": "मॉनिटर" }, "value": "PEA" } },
+      "prompt": { "en": "Before the team arrives he goes into PEA. What do you do?", "hi": "टीम के आने से पहले वह PEA में चला जाता है। आप क्या करेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "after",
+          "text": { "en": "Start CPR and give adrenaline 1 mg IV. If a thrombolytic is not already running, give alteplase 0.6 mg/kg over 15 minutes (maximum 50 mg) now, and continue CPR for 60 to 90 minutes after the dose. Consider ECPR if available.", "hi": "CPR शुरू करें और एड्रेनालिन 1 mg IV दें। अगर थ्रोम्बोलाइटिक पहले से नहीं चल रहा, तो अभी एल्टेप्लेज़ 0.6 mg/kg, 15 मिनट में (अधिकतम 50 mg) दें, और खुराक के बाद 60 से 90 मिनट तक CPR जारी रखें। उपलब्ध हो तो ECPR पर विचार करें।" },
+          "feedback": { "en": "In arrest from suspected PE, the benefit of thrombolysis outweighs the bleeding risk. The drug needs time to work, so keep going.", "hi": "संदिग्ध PE से अरेस्ट में थ्रोम्बोलिसिस का फ़ायदा रक्तस्राव के खतरे से ज़्यादा है। दवा को असर के लिए समय चाहिए, इसलिए जारी रखें।" } },
+        { "id": "b", "correct": false, "next": "after",
+          "text": { "en": "CPR and adrenaline only. Thrombolysis is contraindicated after surgery.", "hi": "केवल CPR और एड्रेनालिन। सर्जरी के बाद थ्रोम्बोलिसिस वर्जित है।" },
+          "feedback": { "en": "In cardiac arrest from PE, thrombolysis is still given. Without it, CPR rarely succeeds.", "hi": "PE से कार्डियक अरेस्ट में थ्रोम्बोलिसिस फिर भी दिया जाता है। इसके बिना CPR शायद ही सफल होता है।" } }
+      ] },
+    { "id": "after", "src": 0, "timeSec": 45,
+      "vitals": { "hr": 110, "bp": "96/58", "spo2": 94 },
+      "prompt": { "en": "ROSC after 25 minutes. What is the plan?", "hi": "25 मिनट बाद ROSC। योजना क्या है?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "end",
+          "text": { "en": "ICU, watch the wound and drains for bleeding, continue heparin as agreed, confirm the diagnosis by CT once stable, and debrief.", "hi": "ICU, घाव और ड्रेन में रक्तस्राव पर नज़र, तय मुताबिक हेपरिन जारी, स्थिर होने पर CT से निदान पक्का करें, और डीब्रीफ़ करें।" },
+          "feedback": { "en": "Bleeding after thrombolysis and a fresh laparotomy is likely. Close watch and a shared plan with the surgeons matter.", "hi": "थ्रोम्बोलिसिस और ताज़ा लैपरोटॉमी के बाद रक्तस्राव की संभावना है। कड़ी निगरानी और सर्जनों के साथ साझा योजना ज़रूरी है।" } },
+        { "id": "b", "correct": false, "next": "end",
+          "text": { "en": "Stop all anticoagulation for a week because of the surgery.", "hi": "सर्जरी के कारण एक हफ़्ते के लिए सारा एंटीकोएगुलेशन बंद करें।" },
+          "feedback": { "en": "Without anticoagulation the clot can recur and kill him. Balance it with the bleeding risk, day by day.", "hi": "एंटीकोएगुलेशन के बिना क्लॉट फिर बन सकता है और जान ले सकता है। रक्तस्राव के खतरे के साथ रोज़ संतुलन बनाएँ।" } }
+      ] }
+  ]
+}

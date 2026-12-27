@@ -48,9 +48,11 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[Text Highlights]] - highlight and bold text while reading, in PrepNucleus Learn and the KB disease reader (flag `smd_hl`, default ON)
 - [[Ophthalmós]] — eye-imaging clinic trainer (OCT, disc, DR grading, ROP, case conference); flag
   `smd_ophthalmos` default ON (kill switch "0"): clinics, 3,035-question bank, notes, retinoscopy and neuro simulators, calculators; images on R2; content ai_drafted pending sign-off
-- [[Psyche]]: Psychiatry on duty, clinic medicines, tests and lessons; flag `smd_psyche` default ON, free; content ai_drafted pending psychiatrist review
+- [[Psyche]]: Psychiatry on duty, clinic medicines, tests and lessons; flag `smd_psyche` default ON, free; content checked by the owner 2026-12-26, no psychiatrist sign-off
+- [[Osteon]]: Orthopaedics on duty, fracture cards with limits, follow-up dates, theatre tools, lessons; flag `smd_osteon` default ON, free; content ai_drafted pending orthopaedic review
 - [[Otós]]: Ear, Nose and Throat with Hearing, Vertigo, Ear and Scope labs; flag `smd_otos` default ON, free; content ai_drafted pending ENT review
 - [[Tokós]]: OBGYN CTG reading trainer (12 real CTU-UHB traces, FIGO checklist, calipers); flag `smd_tokos` default OFF; content ai_drafted pending obstetrician review
+- [[Accessories]]: Bedside tools with the Watch, AirPods, Pencil, camera and screen (47 items, 18 flags); native parts wait for the Mac
 - [[Endoscopy Lab]]: drawn OGD and colonoscopy simulator (steer, photo set, Forrest, LA, Paris, Boston); flag `smd_endolab` default ON; content ai_drafted
 - [[PrepNucleus]]: exam question bank (NEET-PG / INI-CET, NEET-SS, USMLE), about 1,750 modules, FSRS; flag `smd_prep` default OFF
 - [[Study Studio]] (shown as **NoteBook** since 2026-11-27): PDF library, notebooks, viewer and pen inside PrepNucleus; flag `smd_study` default ON, needs `smd_prep`

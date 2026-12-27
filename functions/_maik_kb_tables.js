@@ -7,6 +7,7 @@
  * whose cite is not in the topic's citations list is never used. Callers gate
  * every use on cite2 (smd_maik_cite2), so with the flag off nothing here runs. */
 import { sourceTitle } from "./_maik_proof.js";
+import { cleanSourceName } from "./_maik_source_names.js";
 import { sectionKind, normConditionName, conditionNameVariants } from "./_maik_protocol_pick.js";
 
 export const KB_TABLE_EXPLAIN_CAP = 3000;
@@ -411,14 +412,14 @@ export function groupKbTableLines(topic, lines) {
     let g = groups.get(ln.citeId);
     if (!g) {
       g = {
-        title: sourceTitle(ln.label || ln.citeId, ""),
+        title: cleanSourceName(ln.label) || sourceTitle(ln.label || ln.citeId, ""),
         url: ln.url || "",
         pmid: "", site: "", year: "", pubtype: "", pubTypes: [],
         kind: "kb",
         kbTable: true,
         topicId: topic && topic.id ? String(topic.id) : "",
         citeId: String(ln.citeId),
-        refs: [[String(ln.label || ln.citeId), ln.url || ""]],
+        refs: [[cleanSourceName(ln.label) || String(ln.label || ln.citeId), ln.url || ""]],
         pendingNote: (topic && topic.pendingNote) || "",
         _lines: []
       };

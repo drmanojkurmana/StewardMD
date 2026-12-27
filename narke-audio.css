@@ -1,0 +1,50 @@
+/* Narkē patient audio guide (narke-audio.js). Plain paper or monitor surface from narke.css; the accent marks the
+   chosen language, script and speed and underlines the sentence being read. Large text for the patient to follow. */
+.nrk-root .nka-draft { margin: 4px 0 12px; padding: 10px 12px; border: 1px solid var(--nk-line); border-radius: 10px; background: var(--sp-s1); color: var(--sp-text); font-size: 14px; line-height: 1.4; }
+.nrk-root .nka-lede { margin: 0 0 4px; font-size: 15px; line-height: 1.45; color: var(--sp-mut); text-wrap: pretty; }
+
+.nrk-root .nka-opt { min-height: 48px; margin: 0; padding: 8px 10px; border: 1px solid var(--nk-line); border-radius: 12px; background: var(--sp-s1); color: var(--sp-text);
+  font: inherit; font-size: 16px; line-height: 1.25; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms var(--nk-ease), border-color 160ms var(--nk-ease), transform 140ms var(--nk-ease); }
+.nrk-root .nka-opt:active { transform: scale(0.97); }
+.nrk-root .nka-opt[aria-pressed="true"] { background: var(--nk-acc-soft); border-color: var(--nk-acc); font-weight: 650; }
+.nrk-root .nka-opt:focus-visible, .nrk-root .nka-ib:focus-visible { outline: 2px solid var(--nk-acc); outline-offset: 2px; }
+.nrk-root .nka-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.nrk-root .nka-list { display: grid; gap: 8px; }
+.nrk-root .nka-sc { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; text-align: start; }
+.nrk-root .nka-sc small { font-size: 13px; font-weight: 400; color: var(--sp-mut); }
+
+.nrk-root .nka-voice { margin: 12px 0 0; font-size: 14px; line-height: 1.45; color: var(--sp-mut); }
+.nrk-root .nka-voice:empty { display: none; }
+.nrk-root .nka-voice.bad { padding: 10px 12px; border: 1px solid var(--nk-line); border-radius: 10px; background: var(--sp-s1); color: var(--sp-text); }
+
+.nrk-root .nka-now { margin: 16px 0 8px; padding: 14px 16px; border: 1px solid var(--nk-line); border-radius: 14px; background: var(--sp-card); }
+.nrk-root .nka-count { font-size: 13px; color: var(--sp-mut); font-variant-numeric: tabular-nums; }
+.nrk-root .nka-cur { margin: 4px 0 0; min-height: 2.8em; font-size: 22px; line-height: 1.4; color: var(--sp-text); text-wrap: pretty; }
+
+.nrk-root .nka-h { margin: 18px 0 6px; font-size: 18px; font-weight: 650; color: var(--sp-text); }
+.nrk-root .nka-text p { margin: 0 0 12px; font-size: 17px; line-height: 1.65; color: var(--sp-text); overflow-wrap: anywhere; }
+.nrk-root .nka-s { border-radius: 4px; padding: 1px 0; transition: background-color 200ms var(--nk-ease), box-shadow 200ms var(--nk-ease); }
+.nrk-root .nka-s.on { background: var(--nk-acc-soft); box-shadow: inset 0 -2px 0 var(--nk-acc); }
+.nrk-root .nka-src { margin: 12px 0 8px; font-size: 13px; color: var(--sp-mut); }
+.nrk-root .nka-src summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.nrk-root .nka-src li { margin: 0 0 6px; }
+
+.nrk-root .nka-foot { border-top: 1px solid var(--nk-line); }
+.nrk-root .nka-ctl { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px 52px; gap: 8px; align-items: stretch; }
+.nrk-root .nka-ib { min-width: 52px; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 14px;
+  background: var(--sp-s2); color: var(--sp-text); font-size: 22px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms var(--nk-ease); }
+.nrk-root .nka-ib:active { transform: scale(0.96); }
+.nrk-root .nka-ib[disabled] { color: var(--sp-mut); opacity: 0.55; cursor: default; }
+.nrk-root .nka-ib[disabled]:active { transform: none; }
+.nrk-root .nka-play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.nrk-root .nka-i { display: inline-flex; }
+.nrk-root .nka-i svg { width: 22px; height: 22px; }
+.nrk-root .nka-speed { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.nrk-root .nka-speed .nka-opt { min-height: 46px; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nrk-root .nka-opt, .nrk-root .nka-ib, .nrk-root .nka-s { transition: none; }
+  .nrk-root .nka-opt:active, .nrk-root .nka-ib:active { transform: none; }
+}

@@ -2272,12 +2272,15 @@ html #researchMD#researchMD .rmd-projects-screen [data-rmd="phase1-route-wizard"
   margin-bottom:0 !important; /* inline style="margin-bottom:14px" in research-screen-projects.js */
 }
 html #researchMD#researchMD .rmd-tut-hub{
-  margin:0; padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+  margin:0; padding:var(--smd-card-pad) 0 var(--smd-card-pad) var(--smd-card-pad);
+  border-radius:var(--smd-radius-card);
 }
-html #researchMD#researchMD .rmd-tut-hub-head{ gap:var(--smd-space-8); margin-bottom:var(--smd-space-12); }
-html #researchMD#researchMD .rmd-tut-grid{ gap:var(--smd-grid-gutter); }
+html #researchMD#researchMD .rmd-tut-hub-head{ padding-right:var(--smd-card-pad); margin-bottom:var(--smd-space-4); }
+html #researchMD#researchMD .rmd-tut-grid{
+  gap:var(--smd-grid-gutter); padding:2px var(--smd-card-pad) 6px 0;
+}
 html #researchMD#researchMD .rmd-tut-card{
-  padding:var(--smd-card-pad-compact); gap:var(--smd-space-8); border-radius:var(--smd-radius-inner);
+  flex:0 0 min(84%,320px); padding:14px; gap:10px; border-radius:var(--smd-radius-inner);
 }
 html #researchMD#researchMD .rmd-tut-def{ min-height:var(--smd-touch); padding:0; gap:var(--smd-space-8); }
 html #researchMD#researchMD .rmd-project-grid{ gap:var(--smd-card-gap); }
@@ -4462,8 +4465,17 @@ html #proPay #ppSubNote{
 html #proPay button{ min-height:var(--smd-touch,48px); }
 
 /* Mesh background (owner 2026-12-25): only SurgX + Ask MaiK by default, changeable in
-   Settings > Display > Background (html[data-mesh-bg]). Light mode only. */
+   Settings > Display > Background (html[data-mesh-bg]). Light mode only.
+   Ask MaiK fix (owner phone screenshot 2026-12-27, plain white sheet): the mesh was
+   painted on SurgX and the "everywhere" list but never on #maikSheet itself — MaiK
+   relied on the WebGL aurora layer alone, so wherever that layer does not paint
+   (plain saved, low power, WebGL unavailable) the solid-sheet rule in appearance.css
+   left the whole screen white. The sheet now carries the mesh in CSS, under the
+   aurora drift; the :not(#_) chain out-specifies the solid-sheet rule. */
 html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #surgxRoot,
+html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_):not(#_),
+html[data-mesh-bg="maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_):not(#_),
+html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_):not(#_),
 html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #surgxRoot,
 html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) :is(
   #homeV2.rnav, #mdOverlay, #dbOverlay, #miOverlay, #abgOverlay, #mcOverlay,
@@ -4481,3 +4493,17 @@ html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) :is(
 }
 html[data-mesh-bg="off"] body:not(.dark):not(.v3-dark) #maikSheet .mk-atmo,
 html[data-mesh-bg="off"] body:not(.dark):not(.v3-dark) #maikSheet::before{ display:none !important; }
+/* MaiK surfaces float over the mesh: header/body/composer/disclaimer transparent,
+   welcome cards frosted glass. Drawer (.maik-side) stays solid (owner 2026-12-27). */
+html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) :is(.maik-hd,.maik-body,.maik-cmp,.maik-disc),
+html[data-mesh-bg="maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) :is(.maik-hd,.maik-body,.maik-cmp,.maik-disc),
+html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) :is(.maik-hd,.maik-body,.maik-cmp,.maik-disc){
+  background:transparent !important;
+}
+html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) .maik-cards,
+html[data-mesh-bg="maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) .maik-cards,
+html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) .maik-cards{
+  background:rgba(255,255,255,.72) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+}

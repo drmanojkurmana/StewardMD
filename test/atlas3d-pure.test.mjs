@@ -55,6 +55,13 @@ ok("unionBounds spans both kidneys", near(b[0], -0.1) && near(b[3], 0.1) && near
 ok("unionBounds of nothing is null", P.unionBounds(d, []) === null);
 const dist = P.fitDistance(b, 34, 1);
 ok("fitDistance is positive and grows with the box", dist > 0 && P.fitDistance([-1, -1, -1, 1, 1, 1], 34, 1) > dist);
+{ // fitBox: every corner of a standing body lands inside a phone-shaped screen, and the body is not a small figure in it
+  const body = [-0.335, 0, -0.131, 0.335, 1.708, 0.137], c = [0, 0.854, 0.003], T = Math.tan(17 * Math.PI / 180);
+  const reach = (v, asp) => { const D = P.fitBox(body, v, 34, asp), f = [Math.sin(v.yaw) * Math.cos(v.pitch), Math.sin(v.pitch), Math.cos(v.yaw) * Math.cos(v.pitch)], x = [Math.cos(v.yaw), 0, -Math.sin(v.yaw)], y = [f[1] * x[2] - f[2] * x[1], f[2] * x[0] - f[0] * x[2], f[0] * x[1] - f[1] * x[0]]; let m = 0;
+    for (let k = 0; k < 8; k++) { const q = [0, 1, 2].map((a) => body[(k >> a) & 1 ? a + 3 : a] - c[a]), d = (u) => q[0] * u[0] + q[1] * u[1] + q[2] * u[2], z = D - d(f); m = Math.max(m, Math.abs(d(y)) / z / T, Math.abs(d(x)) / z / T / asp); } return m; };
+  const all = [[0.45, 0.12], [0, 0.02], [Math.PI / 2, 0.02], [Math.PI, 0.02]].flatMap(([yaw, pitch]) => [0.55, 0.9, 1.8].map((a) => reach({ yaw, pitch }, a)));
+  ok("fitBox keeps head and feet on screen from every side view and still fills it", all.every((m) => m <= 1 && m > 0.75));
+}
 ok("fitDistance is larger for a portrait aspect (narrower horizontal fov)", P.fitDistance(b, 34, 0.5) > P.fitDistance(b, 34, 1.5));
 
 // --- pick encoding round trip ---
@@ -191,6 +198,25 @@ ok("wrapLines: short text is one line, empty is none", P.wrapLines("a b", 300, m
   ok("atlasLod: a stale LOD (a full chunk it does not cover) is ignored, full detail loads", P.atlasLod(stale) === null && P.atlasLod(P.parseManifest(Object.assign({}, nb, { atlas: {} }))) === null);
 }
 ok("whole-body flag defaults OFF", /BODY_DEFAULT_ON = false/.test(SRC));
+
+// --- living surfaces: the tissue recipes shared with AnatoScale ---
+{
+  const core = await import("../tissue-core.mjs"), M = JSON.parse(readFileSync(join(ROOT, "atlas/3d/manifest.json"), "utf8"));
+  const kinds = [...new Set(M.chunks.map((c) => P.tissueOf(c)))];
+  ok("every chunk of every body has a tissue recipe", kinds.every((k) => core.R[k]) && kinds.length > 12);
+  ok("tints go to the right tissue", P.tissueOf({ tint: "bone", system: "skeletal" }) === "bone" && P.tissueOf({ tint: "muscle", system: "muscular" }) === "muscle" && P.tissueOf({ tint: "tendon", system: "muscular" }) === "tendon" && P.tissueOf({ system: "cardiac" }) === "heart");
+  const D = P.parseManifest ? P.parseManifest(M) : M, nm = (n) => P.kindOfPart(n, "digestive");
+  ok("a body without tints names its tissue by the part", nm("Liver") === "liver" && nm("Gallbladder") === "bile" && nm("Pancreas") === "pancreas" && nm("Small bowel") === "bowel" && nm("Colon") === "colon" && P.kindOfPart("Left kidney", "urinary") === "kidney" && P.kindOfPart("Urinary bladder", "urinary") === "stomach" && P.kindOfPart("Hepatic artery", "arterial") === "artery" && P.kindOfPart("Femur", "skeletal") === "bone" && P.kindOfPart("Spleen", "lymphatic") === "spleen");
+  ok("each of those has a recipe", D.parts.filter((p) => p.src !== 3).every((p) => core.R[P.kindOfPart(p.name, M.systems[p.sys].id)]));
+  for (const fib of [0, 1]) {
+    const [vs, fs] = P.realShaders(core, fib);
+    ok("tissue shader " + fib + " keeps the part state, the cut and the passes", /vState\.r < 0\.5\) discard/.test(fs) && /uClipSel/.test(fs) && /uPass > 4\.5/.test(fs) && /uSel \*/.test(fs) && /shell > 0\.5/.test(fs));
+    ok("tissue shader " + fib + " is whole: one main, braces closed, no comment swallows a line", (fs.match(/void main\(\)/g) || []).length === 1 && fs.split("{").length === fs.split("}").length && vs.split("{").length === vs.split("}").length && !/\/\/ each/.test(fs));
+    ok("fibres only where asked " + fib, /#define FIBRES 1/.test(fs) === !!fib && /#define FIBRES 1/.test(vs) === !!fib);
+  }
+  const sum = new Float64Array(10), d = [0.6, 0.64, 0.48]; for (let i = 0; i < 400; i++) { const t = (i % 40) / 40 - 0.5, a = i * 2.4, x = d[0] * t + 0.03 * Math.cos(a), y = d[1] * t + 0.03 * Math.sin(a), z = d[2] * t + 0.02 * Math.cos(a * 1.7); [1, x, y, z, x * x, y * y, z * z, x * y, x * z, y * z].forEach((v, k) => { sum[k] += v; }); }
+  const v = P.longAxis(sum); ok("the long axis of a muscle comes from its own corners", Math.abs(v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) > 0.99);
+}
 
 console.log(`atlas3d-pure: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

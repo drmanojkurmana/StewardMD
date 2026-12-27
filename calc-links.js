@@ -68,7 +68,9 @@
     { re: /opioid withdrawal/i, calcs: ["cows"] },
     { re: /meningitis/i, calcs: ["bacterial_meningitis_score"] },
     { re: /neutropenic (fever|sepsis)|febrile neutropen/i, calcs: ["mascc"] },
-    { re: /kawasaki/i, calcs: ["kawasaki"] }
+    { re: /kawasaki/i, calcs: ["kawasaki"] },
+    { re: /\bards\b|acute respiratory distress|acute lung injury/i, calcs: ["berlin_ards", "peep_decremental", "lung_compliance"] },
+    { re: /type 2 diabetes|diabetes mellitus|\bt2dm\b|hyperglycaemi|hyperglycemi|uncontrolled (blood )?sugar/i, calcs: ["basal_titration"] }
   ];
 
   /* Scores that guide TREATMENT (anticoagulation, withdrawal dosing, step-up therapy, fluid and

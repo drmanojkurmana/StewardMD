@@ -1,0 +1,103 @@
+{
+  "id": "tension", "kind": "drill", "level": "resident", "review": "ai_drafted", "timeLimitSec": 480,
+  "title": { "en": "Tension pneumothorax under ventilation drill", "hi": "वेंटिलेशन में टेंशन न्यूमोथोरैक्स ड्रिल" },
+  "scenario": {
+    "en": "A 60-year-old man, 80 kg, fell from a ladder and broke several left ribs. He is having an emergency laparotomy for a splenic injury, on volume-controlled ventilation. Twenty minutes in, the ventilator alarms. Teaching scenario, not a real patient.",
+    "hi": "60 वर्षीय पुरुष, 80 kg, सीढ़ी से गिरा और उसकी बाईं कई पसलियाँ टूट गईं। स्प्लीन की चोट के लिए उसकी इमरजेंसी लैपरोटॉमी हो रही है, वॉल्यूम-कंट्रोल्ड वेंटिलेशन पर। 20 मिनट बाद वेंटिलेटर का अलार्म बजता है। यह शिक्षण परिदृश्य है, असली मरीज़ नहीं।"
+  },
+  "sources": [
+    { "label": "StewardMD Clinical Protocols: Spontaneous pneumothorax (tension pneumothorax section)", "path": "kb/clinical-protocols/spontaneous-pneumothorax.json" },
+    { "label": "American College of Surgeons. Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018", "document": true },
+    { "label": "StewardMD Clinical Protocols: Adult cardiac arrest (ALS/ACLS)", "path": "kb/clinical-protocols/adult-cardiac-arrest.json" },
+    { "label": "Association of Anaesthetists. Quick Reference Handbook (QRH): guidelines for crises in anaesthesia", "document": true }
+  ],
+  "stages": [
+    { "id": "recognise", "src": 3, "timeSec": 45,
+      "vitals": { "hr": 128, "bp": "80/44", "spo2": 87, "paw": { "label": { "en": "Peak airway pressure (cmH2O)", "hi": "पीक एयरवे प्रेशर (cmH2O)" }, "value": 42 } },
+      "prompt": { "en": "Peak airway pressure has climbed from 22 to 42 cmH2O. SpO2 87%, BP 80/44 mmHg. What do you do first?", "hi": "पीक एयरवे प्रेशर 22 से 42 cmH2O हो गया। SpO2 87%, BP 80/44 mmHg। पहले क्या करेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "examine",
+          "text": { "en": "Call for help, give 100% O2 and hand-ventilate to feel the lungs. Check the tube quickly for kinks, depth and secretions, then examine the chest.", "hi": "मदद बुलाएँ, 100% O2 दें और फेफड़ों को महसूस करने के लिए हाथ से वेंटिलेट करें। ट्यूब में मोड़, गहराई और स्राव जल्दी जाँचें, फिर छाती की जाँच करें।" },
+          "feedback": { "en": "High pressure with hypoxia and shock has a short list: blocked or misplaced tube, bronchospasm, and tension pneumothorax. A fast systematic check finds it.", "hi": "हाइपोक्सिया और शॉक के साथ ऊँचे प्रेशर की सूची छोटी है: बंद या खिसकी ट्यूब, ब्रॉन्कोस्पाज़्म, और टेंशन न्यूमोथोरैक्स। तेज़ क्रमबद्ध जाँच से कारण मिलता है।" } },
+        { "id": "b", "correct": false, "next": "worse",
+          "text": { "en": "It is bronchospasm. Give salbutamol through the circuit and wait.", "hi": "यह ब्रॉन्कोस्पाज़्म है। सर्किट से सालब्यूटामोल दें और इंतज़ार करें।" },
+          "feedback": { "en": "Bronchospasm does not usually drop the BP this fast. Examine before you treat.", "hi": "ब्रॉन्कोस्पाज़्म से आमतौर पर BP इतनी जल्दी नहीं गिरता। इलाज से पहले जाँच करें।" } },
+        { "id": "c", "correct": false, "next": "worse",
+          "text": { "en": "Increase the tidal volume and PEEP to recruit the lungs.", "hi": "फेफड़े खोलने के लिए टाइडल वॉल्यूम और PEEP बढ़ाएँ।" },
+          "feedback": { "en": "More pressure feeds a tension pneumothorax and cuts venous return further.", "hi": "ज़्यादा प्रेशर टेंशन न्यूमोथोरैक्स को बढ़ाता है और वीनस रिटर्न और घटाता है।" } }
+      ] },
+    { "id": "worse", "src": 0, "timeSec": 30,
+      "vitals": { "hr": 140, "bp": "62/34", "spo2": 78 },
+      "prompt": { "en": "SpO2 78%, BP 62/34 mmHg. The left chest barely moves. What now?", "hi": "SpO2 78%, BP 62/34 mmHg। बाईं छाती मुश्किल से हिल रही है। अब क्या?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "decompress",
+          "text": { "en": "Call for help, 100% O2, hand-ventilate and examine the chest now.", "hi": "मदद बुलाएँ, 100% O2, हाथ से वेंटिलेट करें और अभी छाती जाँचें।" },
+          "feedback": { "en": "Late but right. This is close to arrest.", "hi": "देर से, पर सही। यह अरेस्ट के करीब है।" } },
+        { "id": "b", "correct": false, "next": "pea",
+          "text": { "en": "Send for a portable chest X-ray.", "hi": "पोर्टेबल चेस्ट X-ray मँगाएँ।" },
+          "feedback": { "en": "Waiting for imaging in a clinical tension pneumothorax is a known killer.", "hi": "साफ़ दिखते टेंशन न्यूमोथोरैक्स में इमेजिंग का इंतज़ार जानलेवा गलती है।" } }
+      ] },
+    { "id": "examine", "src": 0, "timeSec": 30,
+      "prompt": { "en": "The tube is fine and a suction catheter passes freely. Breath sounds are absent on the left and the left chest is hyper-resonant. Neck veins are full. What is it?", "hi": "ट्यूब ठीक है और सक्शन कैथेटर आसानी से जाता है। बाईं ओर साँस की आवाज़ नहीं है और बाईं छाती हाइपर-रेज़ोनेंट है। गर्दन की नसें भरी हैं। यह क्या है?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "decompress",
+          "text": { "en": "Left tension pneumothorax.", "hi": "बायाँ टेंशन न्यूमोथोरैक्स।" },
+          "feedback": { "en": "Rib fractures plus positive pressure ventilation is a classic setting.", "hi": "पसली का फ़्रैक्चर और पॉज़िटिव प्रेशर वेंटिलेशन इसकी जानी-मानी स्थिति है।" } },
+        { "id": "b", "correct": false, "next": "decompress",
+          "text": { "en": "Right main bronchus intubation.", "hi": "दाएँ मेन ब्रॉन्कस में इंट्यूबेशन।" },
+          "feedback": { "en": "That gives quiet breath sounds on one side but not hyper-resonance, full neck veins and shock. The tube depth was checked.", "hi": "उसमें एक तरफ़ आवाज़ कम होती है पर हाइपर-रेज़ोनेंस, भरी गर्दन की नसें और शॉक नहीं। ट्यूब की गहराई जाँच ली गई थी।" } }
+      ] },
+    { "id": "decompress", "src": 1, "timeSec": 60,
+      "prompt": { "en": "How do you treat it, and where?", "hi": "इसका इलाज कैसे और कहाँ करेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "drain",
+          "text": { "en": "Decompress now, without imaging. In a ventilated patient an open finger thoracostomy at the 4th or 5th intercostal space, just in front of the mid-axillary line, is fast and reliable. A large cannula at the same site works if you cannot do that at once.", "hi": "बिना इमेजिंग अभी डीकम्प्रेस करें। वेंटिलेटेड मरीज़ में 4th या 5th इंटरकोस्टल स्पेस पर, मिड-एक्सिलरी लाइन के ठीक आगे, खुली फ़िंगर थोरैकोस्टॉमी तेज़ और भरोसेमंद है। तुरंत न हो सके तो उसी जगह बड़ा कैनुला काम करता है।" },
+          "feedback": { "en": "ATLS 10th edition moved the adult needle site to the 4th or 5th space anterior to the mid-axillary line, because the chest wall is thinner there. Older teaching used the 2nd space in the mid-clavicular line. Both are still seen.", "hi": "ATLS 10th edition ने वयस्क में सुई की जगह 4th या 5th स्पेस, मिड-एक्सिलरी लाइन के आगे, कर दी, क्योंकि वहाँ छाती की दीवार पतली होती है। पुरानी शिक्षा 2nd स्पेस मिड-क्लेविकुलर लाइन थी। दोनों अब भी दिखते हैं।" } },
+        { "id": "b", "correct": false, "next": "pea",
+          "text": { "en": "Get a chest X-ray first to confirm the side.", "hi": "पहले साइड पक्की करने के लिए चेस्ट X-ray कराएँ।" },
+          "feedback": { "en": "Do not wait for an X-ray. The diagnosis is clinical and the patient is in shock.", "hi": "X-ray का इंतज़ार न करें। निदान क्लिनिकल है और मरीज़ शॉक में है।" } }
+      ] },
+    { "id": "pea", "src": 2, "timeSec": 45,
+      "vitals": { "rhythm": { "label": { "en": "Monitor", "hi": "मॉनिटर" }, "value": "PEA" } },
+      "prompt": { "en": "The arterial trace goes flat but the ECG still shows a rhythm. What now?", "hi": "आर्टीरियल ट्रेस सपाट हो गया पर ECG पर रिदम अब भी है। अब क्या?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "drain",
+          "text": { "en": "PEA. Start CPR, give adrenaline 1 mg IV, and decompress the left chest during CPR. Decompress the right side too if he does not respond.", "hi": "PEA। CPR शुरू करें, एड्रेनालिन 1 mg IV दें, और CPR के दौरान बाईं छाती डीकम्प्रेस करें। जवाब न मिले तो दाईं ओर भी डीकम्प्रेस करें।" },
+          "feedback": { "en": "Tension pneumothorax is one of the 4 Ts. CPR alone will not work until the chest is decompressed.", "hi": "टेंशन न्यूमोथोरैक्स 4 Ts में से एक है। छाती डीकम्प्रेस होने तक केवल CPR काम नहीं करेगा।" } },
+        { "id": "b", "correct": false, "next": "drain",
+          "text": { "en": "CPR and adrenaline only, and look for causes later.", "hi": "केवल CPR और एड्रेनालिन, कारण बाद में देखें।" },
+          "feedback": { "en": "Treat the reversible cause during CPR. Decompress now.", "hi": "CPR के दौरान ही उलटने योग्य कारण का इलाज करें। अभी डीकम्प्रेस करें।" } }
+      ] },
+    { "id": "drain", "src": 0, "timeSec": 60,
+      "vitals": { "hr": 108, "bp": "104/62", "spo2": 95, "paw": { "label": { "en": "Peak airway pressure (cmH2O)", "hi": "पीक एयरवे प्रेशर (cmH2O)" }, "value": 26 } },
+      "prompt": { "en": "Air hisses out. BP rises to 104/62 mmHg and pressure falls to 26 cmH2O. What next?", "hi": "हवा सीटी की आवाज़ के साथ निकलती है। BP 104/62 mmHg हो जाता है और प्रेशर 26 cmH2O पर आ जाता है। आगे क्या?" },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "ventilate",
+          "text": { "en": "Insert a chest drain through the same site and connect it to an underwater seal. Never clamp a bubbling drain.", "hi": "उसी जगह से चेस्ट ड्रेन डालें और अंडरवॉटर सील से जोड़ें। बुलबुले वाला ड्रेन कभी क्लैम्प न करें।" },
+          "feedback": { "en": "A cannula kinks or blocks, and the tension can return under positive pressure. A drain is the definitive step.", "hi": "कैनुला मुड़ या बंद हो सकता है, और पॉज़िटिव प्रेशर में टेंशन लौट सकता है। ड्रेन ही पक्का कदम है।" } },
+        { "id": "b", "correct": false, "next": "ventilate",
+          "text": { "en": "Leave the cannula in place as the treatment.", "hi": "कैनुला को ही इलाज मानकर वहीं छोड़ दें।" },
+          "feedback": { "en": "A cannula is a bridge only. Follow it with a chest drain.", "hi": "कैनुला केवल अस्थायी सहारा है। उसके बाद चेस्ट ड्रेन डालें।" } }
+      ] },
+    { "id": "ventilate", "src": 3, "timeSec": 45,
+      "prompt": { "en": "Surgery continues. A colleague suggests adding nitrous oxide to cut the volatile dose. What do you say, and how do you ventilate?", "hi": "सर्जरी जारी है। एक साथी वोलेटाइल की खुराक घटाने के लिए नाइट्रस ऑक्साइड जोड़ने को कहता है। आप क्या कहेंगे, और कैसे वेंटिलेट करेंगे?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "after",
+          "text": { "en": "No nitrous oxide. Use oxygen with air, keep airway pressures as low as you can, and watch both sides of the chest.", "hi": "नाइट्रस ऑक्साइड नहीं। ऑक्सीजन के साथ एयर लें, एयरवे प्रेशर जितना हो सके कम रखें, और छाती के दोनों तरफ़ नज़र रखें।" },
+          "feedback": { "en": "Nitrous oxide diffuses into any air space and enlarges it. Fractured ribs can cause a pneumothorax on the other side too.", "hi": "नाइट्रस ऑक्साइड किसी भी हवा वाली जगह में जाकर उसे बड़ा करता है। टूटी पसलियाँ दूसरी तरफ़ भी न्यूमोथोरैक्स कर सकती हैं।" } },
+        { "id": "b", "correct": false, "next": "after",
+          "text": { "en": "Agree. The drain will handle any extra gas.", "hi": "सहमत हों। अतिरिक्त गैस ड्रेन सँभाल लेगा।" },
+          "feedback": { "en": "Avoid nitrous oxide with any pneumothorax, drained or not, and with other trapped air.", "hi": "किसी भी न्यूमोथोरैक्स में, ड्रेन हो या न हो, और फँसी हुई हवा में नाइट्रस ऑक्साइड से बचें।" } }
+      ] },
+    { "id": "after", "src": 0, "timeSec": 45,
+      "prompt": { "en": "The case ends. What is the plan?", "hi": "केस खत्म होता है। योजना क्या है?" },
+      "options": [
+        { "id": "a", "correct": true, "next": "end",
+          "text": { "en": "Chest X-ray to check the drain and both lungs, ICU or HDU, daily drain review, and a full record of the event.", "hi": "ड्रेन और दोनों फेफड़े देखने के लिए चेस्ट X-ray, ICU या HDU, रोज़ ड्रेन की समीक्षा, और घटना का पूरा रिकॉर्ड।" },
+          "feedback": { "en": "Imaging now confirms drain position and looks for a second pneumothorax or haemothorax.", "hi": "अब इमेजिंग ड्रेन की जगह पक्की करती है और दूसरा न्यूमोथोरैक्स या हीमोथोरैक्स ढूँढती है।" } },
+        { "id": "b", "correct": false, "next": "end",
+          "text": { "en": "Pull the drain at the end, as the lung is up.", "hi": "फेफड़ा फूल गया है, अंत में ड्रेन निकाल दें।" },
+          "feedback": { "en": "Remove a drain only when the lung has stayed up and there is no air leak, and usually not while he still needs positive pressure ventilation.", "hi": "ड्रेन तभी निकालें जब फेफड़ा फूला रहे और हवा का रिसाव न हो, और आमतौर पर तब नहीं जब उसे अभी पॉज़िटिव प्रेशर वेंटिलेशन चाहिए।" } }
+      ] }
+  ]
+}

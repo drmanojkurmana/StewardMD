@@ -126,6 +126,8 @@ could assess is the false reassurance the instrument exists to prevent. Distinct
 CAM (`cam`, Neurology, Inouye 1990), which needs a patient who can be interviewed; both stay
 reachable from `MEDCALC.find`. Test: `test/camicu.test.mjs`.
 
+Scores panel suggestions (2026-12-27): besides the working-diagnosis chips from `CALC_LINKS.forText`, `renderScoresPanel` in icu.js now suggests `peep_decremental` whenever the ventilator PEEP is above 0 and `pim3` for a patient under 16. They are suggestions only, never auto-scored: PIM3 needs admission fields ICU state does not hold. ARDS diagnoses also suggest the PEEP trial; diabetes or hyperglycaemia suggests `basal_titration` in ward and diagnosis views only; icu.js filters it out because it is a ward protocol, not for IV insulin in ICU.
+
 ## Gotchas
 - **iPad unit board is a grid (2026-11-04, `ipad-hospital.css`).** On `html.smd-tablet` at 700 px and wider the board's
   `.icu-v2-swipe` rows are grid items (2 columns portrait, 3 from 1100 px); every other child of `.icu-v2-board` spans the
@@ -167,3 +169,5 @@ Deps: [[Scan-Meds and Drug Index]] · [[Medical Knowledge Base]] · [[FollowCare
 their own JPEG to the engine chooser / OCR, anything else is drawn by pdf.js. `pdfjsImport` is the old whole-PDF
 path and the fallback (Rust off: `smd_rust_pdf=0`, missing or failed). Text-only PDFs get their review thumbnail
 drawn after the sheet opens (`addPdfThumbLater`). See Decisions 2026-12-20.
+
+See also [[Accessories]] (added 2026-12-27) for the Watch, AirPods, Pencil, camera and timeline tools that open from this module.

@@ -24,6 +24,15 @@ test("paracetamol: dose, volume per syrup, daily limit", () => {
   assert.equal(P.dayMax(14), 840);
   assert.equal(P.paraDose(14) * 4, P.dayMax(14));
 });
+test("vancomycin loading dose: never faster than 10 mg/min, never under 60 minutes (FDA label)", () => {
+  for (let w = 40; w <= 140; w++) {
+    const mg = P.vancLoad(w), h = P.vancHours(mg);
+    assert.ok(mg <= 3000 && h >= 1 && mg / (h * 60) <= 10, w + " kg: " + mg + " mg over " + h + " h");
+  }
+  assert.deepEqual([P.vancLoad(95), P.vancHours(2500)], [2500, 4.5]);
+  assert.deepEqual([P.vancLoad(140), P.vancHours(3000)], [3000, 5]);
+  assert.equal(P.vancHours(250), 1);
+});
 test("the CTG has late decelerations: the lowest point follows each contraction peak", () => {
   for (const c of P.CTG.contractions) {
     let lowT = 0, low = 999;

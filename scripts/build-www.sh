@@ -14,7 +14,7 @@ rm -rf "$WWW"
 mkdir -p "$WWW" "$WWW/kb/dist" "$WWW/kb/ai" "$WWW/kb/treatments" "$WWW/kb/protocols"
 
 # ── 1. Shipping HTML (exclude demos + site-verification pages) ────────────────
-for f in index.html privacy.html terms.html disclaimer.html support.html copyright.html; do
+for f in index.html onboard-3d.html privacy.html terms.html disclaimer.html support.html copyright.html; do
   [ -f "$f" ] && cp "$f" "$WWW/"
 done
 
@@ -148,6 +148,8 @@ if [ -d assets/vendor ]; then mkdir -p "$WWW/assets/vendor"; cp -R assets/vendor
 if [ -d data/neo ]; then mkdir -p "$WWW/data/neo"; cp data/neo/*.json "$WWW/data/neo/"; fi
 # Adult normal values (adult-ref.js fetches /data/ref/adult-ref-values.json).
 if [ -d data/ref ]; then mkdir -p "$WWW/data/ref"; cp data/ref/*.json "$WWW/data/ref/"; fi
+# Ordinary words (opd-emr.js fetches /data/scribe/ordinary-words.json for the brand suggestions).
+if [ -d data/scribe ]; then mkdir -p "$WWW/data/scribe"; cp data/scribe/*.json "$WWW/data/scribe/"; fi
 # Today in Medical History (today-history.js fetches /data/history/MM.json). source/ is the raw input, not shipped.
 if [ -d data/history ]; then mkdir -p "$WWW/data/history"; cp data/history/*.json "$WWW/data/history/"; fi
 if [ -d data/history/img ]; then mkdir -p "$WWW/data/history/img"; cp data/history/img/*.webp "$WWW/data/history/img/" 2>/dev/null || true; fi
@@ -291,7 +293,8 @@ if [ -d atlas ]; then
     mkdir -p "$WWW/atlas/anatoscale"
     cp atlas/anatoscale/manifest.json "$WWW/atlas/anatoscale/" 2>/dev/null || true
     if [ "${SMD_REMOTE_MEDIA:-}" != "1" ]; then
-      for f in atlas/anatoscale/*.bin.gz; do [ -f "$f" ] && cp "$f" "$WWW/atlas/anatoscale/"; done
+      # only the packs the manifest names: replaced ones stay in the repository but not in the app
+      for f in atlas/anatoscale/*.bin.gz; do [ -f "$f" ] && grep -q "$(basename "$f")" atlas/anatoscale/manifest.json && cp "$f" "$WWW/atlas/anatoscale/"; done
     fi
   fi
 fi
@@ -355,6 +358,8 @@ rm -rf "$WWW/otos/learn/units" "$WWW/otos/learn/media"/credits-*.json "$WWW/otos
 [ -d otos-models ] && mkdir -p "$WWW/otos-models" && cp -R otos-models/. "$WWW/otos-models/"
 # Psychē (psyche.js on the specialty engine, Psychiatry): content only, no models folder.
 [ -d psyche ] && mkdir -p "$WWW/psyche" && cp -R psyche/. "$WWW/psyche/" && rm -rf "$WWW/psyche/learn/units"
+# Ostéon (osteon.js on the specialty engine, Orthopaedics): content and drawn films, no models folder.
+[ -d osteon ] && mkdir -p "$WWW/osteon" && cp -R osteon/. "$WWW/osteon/" && rm -rf "$WWW/osteon/learn/units"
 # Neûron (neuron.js on the specialty engine, Neurology): the same layout. The check table is for tests only.
 [ -d neuron ] && mkdir -p "$WWW/neuron" && cp -R neuron/. "$WWW/neuron/" && rm -rf "$WWW/neuron/lesion/truth.json" "$WWW/neuron/learn/units"
 [ -d neuron-models ] && mkdir -p "$WWW/neuron-models" && cp -R neuron-models/. "$WWW/neuron-models/"

@@ -1200,6 +1200,14 @@
     psyche: function () {
       if (window.PSYCHE && PSYCHE.open) PSYCHE.open(); else toast("Psychē loading…");
     },
+    // Ostéon (Orthopaedics), the same rule.
+    osteon: function () {
+      if (window.OSTEON && OSTEON.open) OSTEON.open(); else toast("Ostéon loading…");
+    },
+    // Bedside tools (accessory-shell.js): counters, timers, pulse practice, hand hygiene, calipers and charts.
+    acctools: function () {
+      if (window.SMD_ACC) SMD_ACC.open(); else toast("Bedside tools loading…");
+    },
     // Neûron (Neurology), the same rule.
     neuron: function () {
       if (window.NEURON && NEURON.open) NEURON.open(); else toast("Neûron loading…");
@@ -2371,7 +2379,7 @@
     // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): an OGD and colonoscopy simulator with
     // drawn views (steer, photo set, mark and grade lesions: Forrest, Los Angeles, Paris, Boston). Default ON;
     // kill switch smd_endolab="0" or ?endolab=0. Content is ai_drafted: the overlay carries the draft mark.
-    { act: "endolab", ic: "gastroenterology", tt: "EndoVision", sub: "EndoSim scope trainer",
+    { act: "endolab", ic: "gastroenterology", anim: "endovision", tt: "EndoVision", sub: "EndoSim scope trainer",
       eligible: function () { try { var q = (location.search.match(/[?&]endolab=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_endolab") !== "0"; } catch (e) { return true; } } },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): the NEET-PG, INI-CET, NEET-SS and USMLE question
     // bank (vault/plans/PrepNucleus.md). ON for all (owner 2026-10-06); smd_prep="0" or ?prep=0 hides it.
@@ -2383,13 +2391,20 @@
     // list and tests. The rule and the kill switch are in PSYCHE_LOADER.enabled().
     { act: "psyche", ic: "self_improvement", tt: "Psychē", sub: "Psychiatry on call and clinic",
       eligible: function () { return !!(window.PSYCHE_LOADER && PSYCHE_LOADER.enabled()); } },
+    // Ostéon (osteon.js on the specialty engine, loaded on first open by osteon-loader.js): Orthopaedics on call, fracture
+    // cards, the follow-up list and theatre tools. The rule and the kill switch are in OSTEON_LOADER.enabled().
+    { act: "osteon", ic: "orthopedics", tt: "Ostéon", sub: "Fractures, on call and clinic",
+      eligible: function () { return !!(window.OSTEON_LOADER && OSTEON_LOADER.enabled()); } },
+    // Bedside tools (accessory-shell.js, flags in accessory-flags.js). Shown while at least one of its tools is on.
+    { act: "acctools", ic: "touch_app", tt: "Bedside tools", sub: "Counters, timers and coaches",
+      eligible: function () { return !!(window.SMD_ACC && SMD_ACC.enabled()); } },
     // Neûron (neuron.js on the specialty engine, loaded on first open by neuron-loader.js): Neurology, stage 1 the Lesion
     // Lab. ON for all (owner 2026-12-24); the rule and the kill switch are in NEURON_LOADER.enabled().
     { act: "neuron", ic: "psychology", tt: "Neûron", sub: "Find the lesion",
       eligible: function () { return !!(window.NEURON_LOADER && NEURON_LOADER.enabled()); } },
     // Otós (otos.js on the specialty engine, loaded on first open by otos-loader.js): Ear, Nose and Throat. ON for all
     // (owner 2026-12-24); kill switch smd_otos="0" or ?otos=0.
-    { act: "otos", ic: "hearing", tt: "Otós", sub: "Ear, nose and throat labs",
+    { act: "otos", ic: "hearing", anim: "otos", tt: "Otós", sub: "Ear, nose and throat labs",
       eligible: function () { try { var q = (location.search.match(/[?&]otos=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_otos") !== "0"; } catch (e) { return true; } } },
     { act: "narke", ic: "masks", tt: "Anaesthetica", sub: "Learn anaesthesia",
       eligible: function () { try { var q = (location.search.match(/[?&]narke=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_narke") !== "0"; } catch (e) { return true; } } },
@@ -2655,7 +2670,15 @@
     prep: '<img class="ai-brandmark ai-prep-img" src="/prepnucleus-logo.png" alt="PrepNucleus">',
     // ONCQIS: a tile-size cut of the owner's mark (assets/oncqis-glyph.svg): hexagon network, antibodies and the
     // targeted core, with the fine inner lattice dropped because it fused into a blob at 38px. Already white.
-    oncqis: '<img class="ai-brandmark ai-oncqis-img" src="/assets/oncqis-glyph.svg" alt="">'
+    oncqis: '<img class="ai-brandmark ai-oncqis-img" src="/assets/oncqis-glyph.svg" alt="">',
+
+    // Otós: the owner's triquetra mark (ear spiral, nose, throat; otos-logo.svg wraps the
+    // trimmed transparent PNG, exact mark). Same alpha-mask pattern: forced white on the badge.
+    otos: '<img class="ai-brandmark ai-otos-img" src="/otos-logo.svg" alt="">',
+
+    // EndoVision: the owner's EV knot mark (endovision-logo.svg wraps the trimmed transparent
+    // PNG, exact mark, approved as-is 2026-12-27). Same alpha-mask pattern: forced white on the badge.
+    endovision: '<img class="ai-brandmark ai-endovision-img" src="/endovision-logo.svg" alt="">'
   };
   /* Role box (owner, 2026-09-26): tools outside the user's role stay on Home but locked, after the
    * open ones, and explain themselves on tap. role-features.js owns the map; this is presentation
@@ -6331,7 +6354,10 @@
   }
   function maikV2() { try { var v = localStorage.getItem("smd_maik_v2"); return v === null ? true : v !== "0"; } catch (e) { return true; } }
   function maikEscH(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var isDark = function () { return (document.body.classList.contains("dark") || document.body.classList.contains("v3-dark") || (document.documentElement && document.documentElement.classList.contains("dark")) || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)); };
+  // App theme classes are the truth for the wordmark: a phone in system dark mode with the
+  // app in light theme got the white wordmark on the light sheet, invisible (owner
+  // screenshot 2026-12-27). Never guess from prefers-color-scheme here.
+  var isDark = function () { return (document.body.classList.contains("dark") || document.body.classList.contains("v3-dark") || (document.documentElement && document.documentElement.classList.contains("dark"))); };
   var MK_LOGO = function () { return isDark() ? "/maik-wordmark-white.png" : "/maik-wordmark-color.png"; };
   var MK = {
     new: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
@@ -7757,7 +7783,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (isShort && toks.length <= 2) {
         var _clinSignal = false;
         try { _clinSignal = !!(window.MaiKScope && MaiKScope.classify(n).medical); } catch (e) { _clinSignal = false; }
-        if (!_clinSignal) return { kind: "clarify" };
+        if (!_clinSignal) return { kind: "clarify", unknown: true };   // a word nobody recognised: may be misspelt
       }
       return { kind: "clinical" };
     }
@@ -9067,8 +9093,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         : ((window.SMD_MaiK && SMD_MaiK.sourceList) ? SMD_MaiK.sourceList(pkg).map(function (s) { return s.title; })
           : ((window.SMD_MaiK && SMD_MaiK.sourceTitles) ? SMD_MaiK.sourceTitles(pkg.retrieved || []) : []));
       srcArr = srcArr.map(function (t) { return String(t).replace(/^standard textbooks:\s*/i, ""); });   // one entry per [n], so never merged here
+      // The server sends the real book or guideline behind each entry; the app's own data has no book names.
+      var _realNames = !!(r && !(r.refs && r.refs.length) && !_refLine && Array.isArray(r.sourceNames) && r.sourceNames.length);
+      if (_realNames) srcArr = _cite2On ? r.sourceNames.filter(function (t, i, a) { return a.indexOf(t) === i; }) : r.sourceNames.slice();
       var bookSvg = MK.book;
-      var _plainSrcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + '<span>Reference</span><span class="maik-src-n">' + srcArr.length + '</span></summary><ol' + (r && r.refs && r.refs.length ? ' class="smd-books-keep"' : '') + '>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
+      var _plainSrcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + '<span>Reference</span><span class="maik-src-n">' + srcArr.length + '</span></summary><ol' + (_realNames || (r && r.refs && r.refs.length) ? ' class="smd-books-keep"' : '') + '>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
       var srcHTML = _plainSrcHTML;
       var gradeHTML = "";
       if (_cite2On) {
@@ -10272,7 +10301,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       } catch (e) {}
       return { question: n.indexOf(base) >= 0 ? q : p.name + ": " + q, retrieval: p.name + " " + q, topic: p.name };
     }
-    function maikSendRest(q, fromDrugAsk, lazyDone) {
+    function maikSendRest(q, fromDrugAsk, lazyDone, spelt) {
       if (!lazyDone && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
         var _need = [];
         if (SMD_LAZY_BOOT.isLazy("calculators") && !SMD_LAZY_BOOT.loaded("calculators")) _need.push(SMD_LAZY_BOOT.load("calculators"));
@@ -10388,6 +10417,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (route.kind === "patient") {
         q = maikStripIds(q);   // a hospital ID never reaches the model (the old redirect kept these messages on the phone)
         if (!fromDrugAsk && !MAIK_PT_ASK.test(q) && !body.querySelector(".maik-ptask") && maikPtAskOn()) { maikPatientCard(q); return; }
+      }
+      // "Acanthodis Nugrixans" got "Could you tell me the condition" twice (owner, 2026-12-27). Correct the
+      // spelling on the phone first and say so; a word still unknown goes to MaiK, never back to the doctor.
+      if (route.kind === "clarify" && route.unknown && /[a-z]{5}/i.test(q)) {
+        var _drugQ = false; try { _drugQ = SMD_DRUGLINK.drugsIn(q).length > 0; } catch (e) {}   // a drug name is never turned into a disease
+        if (!spelt && !_drugQ && window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.fixTerm) {
+          SMD_MAIK_ENGINE.fixTerm(q).then(null, function () { return { term: q, from: null }; }).then(function (ft) {
+            if (ft.from) bubble("ai", maikFixedLine(ft.term));
+            _maikSkipEdge = _skipEdge;
+            maikSendRest(ft.from ? ft.term : q, fromDrugAsk, true, true);
+          });
+          return;
+        }
+        if (!(maikV2() && _maikTopic && _maikTopic.topic)) { runClinical(q, q, "concise", active, maikCanonTopic(q)); return; }
       }
       if (route.kind === "clarify") {
         // Mid-conversation, a short unrecognised phrase ("Glasgow-Blatchford", "Rockall", "endoscopy

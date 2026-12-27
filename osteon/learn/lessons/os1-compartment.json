@@ -1,0 +1,123 @@
+{
+ "id": "os1-compartment",
+ "unit": "os1",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": "ai_drafted",
+ "title": {
+  "en": "Compartment syndrome: pain comes first",
+  "hi": "Compartment syndrome: सबसे पहले दर्द"
+ },
+ "idea": {
+  "en": "Muscle in a tight sleeve swells, and its own pressure shuts its blood off.",
+  "hi": "कसे खोल में मांसपेशी सूजती है और उसका दबाव खून बंद कर देता है।"
+ },
+ "see": {
+  "img": "films/tibiashaft.webp",
+  "alt": {
+   "en": "A broken tibia and fibula",
+   "hi": "टूटी tibia और fibula"
+  },
+  "caption": {
+   "en": "The commonest cause: a tibial shaft break",
+   "hi": "सबसे आम कारण: tibia का फ्रैक्चर"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.48,
+    "y": 0.46,
+    "label": {
+     "en": "Tibia",
+     "hi": "Tibia"
+    },
+    "note": {
+     "en": "Four compartments lie around this bone.",
+     "hi": "इस हड्डी के चारों ओर चार खाने हैं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Pressure rises inside the sleeve. Small vessels close first.",
+    "hi": "खोल के अंदर दबाव बढ़ता है। पहले छोटी नलियाँ बंद होती हैं।"
+   },
+   {
+    "en": "So pain is out of proportion, and worst when you stretch the toes.",
+    "hi": "इसलिए दर्द बहुत ज़्यादा, और उँगलियाँ खींचने पर सबसे तेज़।"
+   },
+   {
+    "en": "The big artery stays open for hours, so a good pulse means nothing.",
+    "hi": "बड़ी धमनी घंटों खुली रहती है, इसलिए अच्छी नाड़ी का कोई मतलब नहीं।"
+   },
+   {
+    "en": "Split everything to skin. Look again within 30 minutes.",
+    "hi": "सब कुछ त्वचा तक काटें। 30 मिनट के भीतर फिर देखें।"
+   },
+   {
+    "en": "Not better: fasciotomy, not another tablet.",
+    "hi": "आराम नहीं: fasciotomy, एक और गोली नहीं।"
+   }
+  ],
+  "analogy": {
+   "en": "A foot swelling inside a laced boot.",
+   "hi": "कसे जूते के अंदर सूजता पैर।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Diastolic minus compartment pressure under 30 is worrying.",
+   "hi": "Diastolic घटा compartment pressure 30 से कम हो तो चिंता की बात।"
+  },
+  {
+   "en": "An open fracture can still have it.",
+   "hi": "खुले फ्रैक्चर में भी हो सकता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Find a tibia patient and stretch the toes gently. Learn what normal looks like.",
+   "hi": "Tibia का एक मरीज़ देखें और उँगलियाँ धीरे से खींचें। सामान्य कैसा होता है, सीखें।"
+  }
+ ],
+ "remember": {
+  "en": "Pain on stretch. Split to skin. Thirty minutes.",
+  "hi": "खींचने पर दर्द। त्वचा तक काटें। तीस मिनट।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Tibia in a cast, rising pain, strong foot pulse. What now?",
+    "hi": "Tibia प्लास्टर में, दर्द बढ़ रहा है, नाड़ी अच्छी। अब क्या?"
+   },
+   "o": [
+    {
+     "en": "Wait, the pulse is good",
+     "hi": "रुकें, नाड़ी अच्छी है"
+    },
+    {
+     "en": "Split the cast to skin and look again within 30 minutes",
+     "hi": "प्लास्टर त्वचा तक काटें और 30 मिनट में फिर देखें"
+    },
+    {
+     "en": "Raise the leg high",
+     "hi": "पैर बहुत ऊँचा उठाएँ"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "A pulse does not rule it out. Raising it high lowers the blood pressure in the leg.",
+    "hi": "नाड़ी से यह ख़ारिज नहीं होता। बहुत ऊँचा उठाने से पैर में खून का दबाव घटता है।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-fracture-complications"
+ },
+ "glossary": [],
+ "sources": [
+  "BOA Standard: Compartment syndrome of the extremities (updated July 2025), https://www.boa.ac.uk/asset/D0432D40%2D5D99%2D4B64%2D9952F6EB1B60C166/"
+ ]
+}

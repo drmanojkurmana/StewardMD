@@ -12,6 +12,9 @@
 .nrn-root .np-note { grid-area: 1 / 1; align-self: end; margin: 0; padding: 6px 12px 8px; font-size: 13px; line-height: 1.4; text-align: center; color: var(--sp-mut); } .nrn-root .np.bare > .np-note { align-self: center; font-size: 15px; } .nrn-root .np-note:empty { display: none; }
 .nrn-root .np-rl { position: absolute; top: 8px; font-size: 13px; font-weight: 600; color: var(--sp-mut); pointer-events: none; } .nrn-root .np-rl.r { left: 12px; } .nrn-root .np-rl.l { right: 12px; }
 .nrn-root .np-eyes .np-rl, .nrn-root .n3 .np-rl { top: auto; bottom: 8px; padding: 2px 8px; border-radius: 6px; background: var(--sp-bg); color: var(--sp-text); } .nrn-root .np-eyes .np-rl.r { left: 8px; } .nrn-root .np-eyes .np-rl.l { right: 8px; }
+.nrn-root .np-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(3px) saturate(.85); opacity: .72; } .nrn-root .np-still.eyes { object-position: 50% 44%; }
+.nrn-root .np:not([data-state="wait"]) .np-still { display: none; } .nrn-root .np.three[data-state="wait"] > .np-live { visibility: visible; } .nrn-root .np.three[data-state="wait"] > .np-flat { visibility: hidden; }
+.nrn-root .np.three[data-state="wait"] > .np-note { z-index: 1; justify-self: center; margin-bottom: 10px; padding: 5px 12px; border-radius: 999px; background: var(--sp-bg); color: var(--sp-text); }
 /* shapes */
 .nrn-root .np-face { max-width: 380px; } .nrn-root .np-face .np-cv { aspect-ratio: 1; } .nrn-root .np-face .nl-face { max-width: 330px; }
 .nrn-root .np-eyes .np-cv { aspect-ratio: 5 / 2; } .nrn-root .np-eyes .nl-face { max-width: 260px; }
@@ -19,7 +22,7 @@
 .nrn-root .np-tall[data-view="back"] .np-rl.r { left: auto; right: 12px; } .nrn-root .np-tall[data-view="back"] .np-rl.l { right: auto; left: 12px; } .nrn-root .np-tall[data-view="side"] .np-rl { visibility: hidden; }
 .nrn-root .np[data-state="flat"] ~ .np-turn, .nrn-root .np[data-state="wait"] ~ .np-turn { visibility: hidden; } .nrn-root .np-flat .nl-bodies { width: 100%; max-width: 300px; margin-top: 8px; }
 .nrn-root .np ~ .ol-seg, .nrn-root .np-turn { margin-top: 12px; }
-.nrn-root .np-inset { position: absolute; right: 10px; bottom: 10px; width: 34%; padding: 4px 4px 2px; border-radius: 12px; background: var(--sp-bg); border: 1px solid var(--sp-line); text-align: center; font-size: 12px; color: var(--sp-mut); } .nrn-root .np-inset .nl-face { border-radius: 8px; }
+.nrn-root .np-inset { position: absolute; right: 10px; bottom: 10px; width: 34%; padding: 4px 4px 2px; border-radius: 12px; background: var(--sp-bg); border: 1px solid var(--sp-line); text-align: center; font-size: 12px; color: var(--sp-mut); } .nrn-root .np-inset img { display: block; width: 100%; height: auto; border-radius: 8px; } .nrn-root .np-inset .nl-face { border-radius: 8px; }
 /* reflex buttons down each side of the patient; 50px is 44 on the smallest phones, where the app draws its pages at 0.9 */
 .nrn-root .np-jerk .np-cv { aspect-ratio: auto; height: 372px; } .nrn-root .np-jerk .np-flat .nl-jerk { width: 148px; margin: 8px auto 0; }
 .nrn-root .np-jk { position: absolute; top: 30px; bottom: 8px; display: grid; align-content: space-between; justify-items: stretch; } .nrn-root .np-jk.r { left: 8px; } .nrn-root .np-jk.l { right: 8px; }

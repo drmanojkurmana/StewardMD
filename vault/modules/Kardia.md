@@ -79,3 +79,10 @@ and the box clips them; AngioLAB reserves those 40px through its own `--safe-r`,
 visible part. The credits sheet has no Privacy / Support row. Not reproduced on a real iPhone from CI (no WebKit here): check the right edge and the
 bottom edge on the device after the OTA.
 - **No oversize-frame hack for the labs (2026-10-27).** The 40px wider frame plus reserved right gutter (#1823) guessed at an iOS white strip; on the phone it left a blank right margin and the labs did not fill the tab. Removed: frames are 100% wide, the Probe Lab pads 8px, and both frames sit on Kardia's background so any edge strip is invisible. Do not reintroduce width tricks without measuring on the device.
+
+## Living tissue in the Probe Lab and AngioLAB (2026-12-25)
+
+- `kardia/probelab/kardia-tissue.js` and `kardia/angiolab/kardia-tissue.js` dress the labs' own meshes from outside: each imports the lab's three.js, patches `Object3D.add`, and puts a recipe of `tissue-core.mjs` on every named mesh. The labs' bundles and geometry are not edited (Decision 2026-10-26), so echo planes, projections and pictures are unchanged. If a bundle is replaced, check the export letters at the top of the file; a mismatch leaves the lab's own look.
+- Light, epicardial fat and the Probe Lab's coronary branches are worked out by `tools/kardia-tissue.py <work>` into `kardia-tissue.bin.gz` (add `angiolab` to do only that one). Branches: Z-Anatomy, CC BY-SA 4.0, laid over the lab's heart, for display only.
+- **AngioLAB room view:** the lab's boxes and capsules (C-arm, table, patient) are hidden and real shapes hung on the same moving groups (`hang()` in its `kardia-tissue.js`), so angles, distances and the red touch warning still come from the lab. Shapes: `python3 tools/angiolab-room.py person.json` into `kardia-room.bin.gz`; `person.json` is `window.R` of `tools/angiolab-room-person.html`. If the room is built differently one day, the lab keeps its own.
+- Test: `test/kardia-tissue.test.mjs`.

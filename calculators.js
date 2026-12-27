@@ -8192,7 +8192,7 @@
   function missingCount(c){
     var v=readValuesSafe(c), n=0;
     c.inputs.forEach(function(f){
-      if(f.type==="check") return;
+      if(f.type==="check"||f.optional) return;   // optional: compute handles a blank (e.g. PIM3 blood gas not taken)
       if(f.type==="select"){ if(v[f.id]===""||v[f.id]==null) n++; return; }
       if(f.type==="date"){ if(!v[f.id]) n++; return; }
       if(typeof v[f.id]!=="number"||isNaN(v[f.id])) n++;

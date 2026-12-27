@@ -349,7 +349,8 @@ export function evidenceStrength(source) {
   if (source.kind === "monograph") {
     return { level: null, label: isOfficialLabelRefs(source.refs) ? "Drug label" : "StewardMD Knowledge Base" };
   }
-  if (GUIDELINE_ACRONYMS.test(title) || GUIDELINE_PHRASE_RE.test(title)) return { level: 1, label: "Guideline" };
+  const _book = /textbook|principles of|handbook|recognizable patterns|clinical practice\b(?! guideline)|reference/i.test(title) || /^stewardmd page:/i.test(title);
+  if (!_book && (GUIDELINE_ACRONYMS.test(title) || GUIDELINE_PHRASE_RE.test(title))) return { level: 1, label: "Guideline" };
   // A KB/protocol passage (or the record's own ref list) naming its guideline counts as
   // Guideline with that name/year, instead of the generic KB label (Job L point 6).
   if (isKbLike) {

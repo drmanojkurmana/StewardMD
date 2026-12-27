@@ -1,5 +1,5 @@
 /* Neûron Lesion Lab: cut a pathway and watch the signs, or examine a patient and mark the lesion. ES5.
-   Signs come from neuron-models/lesion.js, pictures from neuron-lesion-art.js, the 3D patient from neuron-patient.js, patients from neuron/lesion/cases.json. */
+   Signs come from neuron-models/lesion.js, pictures from neuron-brain.mjs (the real brain) or neuron-lesion-art.js, the 3D patient from neuron-patient.js, patients from neuron/lesion/cases.json. */
 (function (G) {
   "use strict";
   var host = G.NEURON, L = host && host._labs, ART = G.NEURON_LESION_ART, PT = G.NEURON_PATIENT;
@@ -23,6 +23,7 @@
     pin: T("Pinprick", "सुई की चुभन"), vib: T("Vibration", "कंपन"), front: T("Front", "सामने"), back: T("Back", "पीछे"), feelKey: T("Red: not felt. Striped: felt less.", "लाल: महसूस नहीं। धारीदार: कम महसूस।"),
     grade: T("Strength out of 5", "5 में से ताकत"), arm: T("Arm", "बाँह"), leg: T("Leg", "पैर"), bodyA: T("Body map, {v}", "शरीर का नक्शा, {v}"), jerkKey: T("0 absent, + reduced, ++ normal, +++ brisk. Arrow: big toe.", "0 नहीं, + कम, ++ सामान्य, +++ तेज़। तीर: पैर का अँगूठा।"),
     tone: T("Tone", "टोन"), eyesA: T("The patient's eyes", "मरीज़ की आँखें"), faceA: T("The patient's face", "मरीज़ का चेहरा"), secA: T("Section: {x}", "काट: {x}"), 
+    seeR: T("The right side of the brain", "दिमाग का दायाँ हिस्सा"), seeL: T("The left side of the brain", "दिमाग का बायाँ हिस्सा"), nerveR: T("The patient's right side", "मरीज़ की दाईं ओर"), nerveL: T("The patient's left side", "मरीज़ की बाईं ओर"), inR: T("The inner face of the right half", "दाएँ हिस्से की भीतरी सतह"), inL: T("The inner face of the left half", "बाएँ हिस्से की भीतरी सतह"), seeBelow: T("Seen from below, like a scan", "नीचे से, जैसे स्कैन में"), seeBack: T("Seen from behind", "पीछे से"), seeFront: T("Seen from the front", "सामने से"), seePlexus: T("Seen from the front, middle of the collarbone removed. The names are nerve roots", "सामने से, हँसली का बीच का हिस्सा हटाकर। नाम नसों की जड़ों के हैं"), seeRoots: T("Seen from the front, vertebral bodies removed. The names are nerve roots", "सामने से, कशेरुकाओं का अगला भाग हटाकर। नाम नसों की जड़ों के हैं"), turnTap: T("Drag to turn, tap to choose", "घुमाने को खींचें, चुनने को छुएँ"), credit: T("Brain, nerves and spine: adapted from Z-Anatomy and BodyParts3D, CC BY-SA 4.0.", "दिमाग, नर्व और रीढ़: Z-Anatomy और BodyParts3D से रूपांतरित, CC BY-SA 4.0."), turnOnly: T("Drag to turn", "घुमाने के लिए खींचें"),
     shut: T("Shut the eyes", "आँखें बंद करें"), palate: T("Palate", "तालु"), torch: T("Torch", "टॉर्च"), off: T("Off", "बंद"), beatsStill: T("The eyes make small beats here. Movement is off on this phone.", "यहाँ आँखें छोटे झटके लेती हैं। इस फ़ोन पर हलचल बंद है।"),
     arms: T("Arms out", "बाँहें आगे"), wrist: T("Wrists up", "कलाइयाँ ऊपर"), spread: T("Fingers apart", "उँगलियाँ अलग"), thumb: T("Thumbs up", "अँगूठे ऊपर"), legs: T("Legs up", "पैर ऊपर"), feet: T("Feet up", "पंजे ऊपर"), tests: T("Test of strength", "ताकत की जाँच"),
     doarms: T("You ask for both arms out, palms up, with the eyes shut.", "आप दोनों बाँहें आगे, हथेलियाँ ऊपर और आँखें बंद करने को कहते हैं।"), dowrist: T("You hold both forearms and ask the patient to keep the wrists straight.", "आप दोनों अग्रबाहु पकड़कर कलाइयाँ सीधी रखने को कहते हैं।"), dospread: T("You hold both forearms and ask for the fingers wide apart.", "आप दोनों अग्रबाहु पकड़कर उँगलियाँ फैलाने को कहते हैं।"),
@@ -133,7 +134,7 @@
   function copy(X, k, v) { var Y = {}, q; for (q in X) Y[q] = X[q]; Y[k] = v; return Y; }
   function faceFig(X, o) {
     var e = M().eyes(X, "C"), act = E.act, lab = s(S.faceA) + ", " + s(S[act]), Y = act === "shut" ? copy(X, "ptosis", { R: X.face.R === "whole" ? X.ptosis.R : 2, L: X.face.L === "whole" ? X.ptosis.L : 2 }) : X;
-    function pal() { return ART.face(X, { act: "ah", eyes: e, label: h(S.palate), id: "p" }).replace('viewBox="30 14 260 260"', 'viewBox="128 186 64 52"'); }
+    function pal() { return pics() ? '<img src="' + BASE + "people/palate-" + (X.palate.R ? "R" : X.palate.L ? "L" : "0") + '.webp?v=1" width="384" height="312" alt="">' : ART.face(X, { act: "ah", eyes: e, label: h(S.palate), id: "p" }).replace('viewBox="30 14 260 260"', 'viewBox="128 186 64 52"'); }
     return PT.box({ who: PS.who(o.p), kind: "face", cls: "np-face", st: PS.full({ face: PS.face(X, act), eyes: PS.eyes(X, e) }), views: [{ cam: "face", label: lab, rl: RL, html: act === "ah" ? '<div class="np-inset">' + pal() + "<span>" + h(S.palate) + "</span></div>" : "" }] },
       ART.face(Y, { act: act === "shut" ? "rest" : act, eyes: e, label: esc(lab), id: "f" }));
   }
@@ -148,7 +149,7 @@
   function powerFig(X, o) {
     var t = E.test, st = PS.power(X, t), z = PS.power(M().normal(), t), c = SEE[t], bed = t === "legs" || t === "feet", zero = { R: 0, L: 0 };
     var from = t === "arms" ? { arms: { out: st.arms.out, palm: "up", drop: zero } } : t === "legs" ? { legs: { out: st.legs.out, drop: zero } } : t === "feet" ? { feet: { footDrop: zero } } : { hands: z.hands };
-    return PT.box({ who: PS.who(o.p), kind: "power" + t, cls: "np-wide", prop: bed ? "couch" : "stool", st: st, from: from, sec: t === "arms" || t === "legs" ? 2.4 : 0.7, views: [{ cam: { on: c.on, dir: c.dir, pad: c.pad, all: [st, z] }, label: s(S.patientA, { v: s(S["do" + t]) }), rl: bed ? null : RL }] }, "") +
+    return PT.box({ who: PS.who(o.p, true), kind: "power" + t, cls: "np-wide", prop: bed ? "couch" : "stool", st: st, from: from, sec: t === "arms" || t === "legs" ? 2.4 : 0.7, views: [{ cam: { on: c.on, dir: c.dir, pad: c.pad, all: [st, z] }, label: s(S.patientA, { v: s(S["do" + t]) }), rl: bed ? null : RL }] }, "") +
       '<p class="nl-key">' + h(S["do" + t]) + "</p>" + L.seg("nltest", PS.TESTS.map(function (a) { return [a, s(S[a])]; }), t, s(S.tests));
   }
   function feelFig(X, o) {
@@ -177,7 +178,7 @@
   // Balance: standing, eyes open or shut.
   function moveFig(X, o) {
     var b = PS.balance(X, E.shut), z = PS.full({ pose: "standing" });
-    return PT.box({ who: PS.who(o.p), kind: "move", cls: "np-tall", prop: b.stand ? "floor" : "stool", st: b.st, sway: b.fall || b.sway ? b : null, views: [{ cam: { on: ["crown", "wrist", "toe3-3", "foot"], dir: [1, 0.1, b.stand ? 0 : 0.5], pad: b.stand ? 0.2 : 0.1, all: [b.stand ? z : b.st] }, label: s(b.stand ? S.standA : S.chairA) + ", " + s(E.shut ? S.closed : S.open), rl: RL }] }, "") +
+    return PT.box({ who: PS.who(o.p, true), kind: "move", cls: "np-tall", prop: b.stand ? "floor" : "stool", st: b.st, sway: b.fall || b.sway ? b : null, views: [{ cam: { on: ["crown", "wrist", "toe3-3", "foot"], dir: [1, 0.1, b.stand ? 0 : 0.5], pad: b.stand ? 0.2 : 0.1, all: [b.stand ? z : b.st] }, label: s(b.stand ? S.standA : S.chairA) + ", " + s(E.shut ? S.closed : S.open), rl: RL }] }, "") +
       (b.stand ? L.seg("nlshut", [["", s(S.open)], ["1", s(S.closed)]], E.shut ? "1" : "", s(S.move)) : '<p class="nl-key">' + h(S.noStand) + "</p>");
   }
   function powerHtml(X) {
@@ -194,7 +195,7 @@
     var st = PS.full({ pose: E.sole ? "supine" : "chair", face: PS.face(X, "rest") }), btns = ["R", "L"].map(function (b) {
       return '<div class="np-jk ' + b.toLowerCase() + '">' + JO.map(function (j) { var v = valOf(X, j, b), bad = v !== "normal" && v !== "down"; return '<button type="button" data-act="nlkick" data-j="' + j + '" data-s="' + b + '"' + (bad ? ' class="bad"' : "") + '><span class="sp-sr">' + h(b === "R" ? S.R : S.Lf) + " </span><span>" + h(j === "plantar" ? S.plantar : JN[j]) + "</span> <b" + (j === "plantar" ? ' aria-hidden="true"' : "") + ">" + (j === "plantar" ? TOE[v] : MARK[v]) + '</b><span class="sp-sr">, ' + h(S[v === "normal" ? "jnormal" : v]) + "</span></button>"; }).join("") + "</div>";
     }).join("");
-    return PT.box({ who: PS.who(o.p), kind: "jerk" + E.sole, cls: "np-jerk", prop: E.sole ? "couch" : "stool", st: st, onFlat: paintBodies, views: [{ cam: E.sole ? { on: ["foot", "toe1-2", "toe5-1"].map(function (k) { return k + E.sole; }), dir: [0.5, 0.42, E.sole === "R" ? 1 : -1], pad: 0.05, room: 0.42 } : { on: ["crown", "wrist", "toe3-3"], dir: [1, 0.16, 0], pad: 0.04, room: 0.5 }, label: s(E.sole ? S.soleA : S.sitA), rl: E.sole ? null : RL, html: btns, over: wires }] }, jerkHtml(X));
+    return PT.box({ who: PS.who(o.p, true), kind: "jerk" + E.sole, cls: "np-jerk", prop: E.sole ? "couch" : "stool", st: st, onFlat: paintBodies, views: [{ cam: E.sole ? { on: ["foot", "toe1-2", "toe5-1"].map(function (k) { return k + E.sole; }), dir: [0.5, 0.42, E.sole === "R" ? 1 : -1], pad: 0.05, room: 0.42 } : { on: ["crown", "wrist", "toe3-3"], dir: [1, 0.16, 0], pad: 0.04, room: 0.5 }, label: s(E.sole ? S.soleA : S.sitA), rl: E.sole ? null : RL, html: btns, over: wires }] }, jerkHtml(X));
   }
   var SPOT = { biceps: ["lowerarm01", "upperarm01", 0.08], triceps: ["lowerarm01", "upperarm01", 0.24], supinator: ["lowerarm01", "wrist", 0.72], knee: ["lowerleg01", "foot", 0.08], ankle: ["foot", "lowerleg01", 0.06], plantar: ["toe1-1", "foot", 0.1] };
   function wires(g, w, hh, at, P, cv) { // a line from each button to its joint
@@ -204,11 +205,18 @@
       p = at(P.at(q[0] + d).lerp(P.at(q[1] + d), q[2])); x = ((d === "R" ? c.right : c.left) - r.left) * k; g.beginPath(); g.moveTo(x, ((c.top + c.bottom) / 2 - r.top) * k); g.lineTo(p[0], p[1]); g.stroke(); g.beginPath(); g.arc(p[0], p[1], 3 * k, 0, 7); g.fill();
     });
   }
+  /* Where the hammer lands: skin over the tendon, the way out of the skin (n) and the way the handle goes (h). Right is +z, he faces +x. */
+  var HIT = { biceps: [0.046, [0.85, 0.5, 0], [0.45, 0.35, 0.8]], triceps: [0.046, [-1, 0.25, 0.1], [-0.25, 0.75, 0.6], 82], supinator: [0.030, [0.1, 0.95, 0.3], [0.45, 0.15, 0.9]], knee: [0.074, [1, 0.10, 0], [0.30, 0.38, 0.86], 30], ankle: [0.040, [-1, 0.05, 0.1], [-0.25, 0.70, 0.65], 78] };                 // last: how far the camera goes round to his side to see it
+  function aim(P, j, d) {
+    var k = d === "R" ? 1 : -1, q = SPOT[j], a, b, c = HIT[j], n; function m(v) { return [v[0], v[1], v[2] * k]; }
+    if (j === "plantar") { a = P.at("foot" + d); b = P.at("toe5-1" + d); return { at: [a.x + 0.052, a.y - 0.030, a.z + 0.022 * k], to: [b.x + 0.022, b.y - 0.012, b.z + 0.004 * k], n: [0, 1, 0], h: m([-0.72, -0.42, -0.55]) }; }
+    a = P.at(q[0] + d).lerp(P.at(q[1] + d), q[2]); n = m(c[1]); b = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]); return { at: [a.x + n[0] / b * c[0], a.y + n[1] / b * c[0], a.z + n[2] / b * c[0]], n: n, h: m(c[2]), turn: -(c[3] || 0) * k };
+  }
   A.nlkick = function (b) {
     var j = b.getAttribute("data-j"), d = b.getAttribute("data-s"), k = PS.jerk(E.X, j, d), i, sole = j === "plantar" && d; I.haptic("light");
     if (sole !== E.sole) { E.sole = sole; redo('[data-act=nlkick][data-j="' + j + '"][data-s="' + d + '"]'); }
     if (sole) { k.hold = true; k.also = []; for (i = 2; i <= 5; i++) k.also.push({ bone: "toe" + i + "-1" + d, deg: k.deg * (k.deg > 0 ? 0.35 : 0.8) }); }
-    PT.play(k);
+    k.aim = function (P) { return aim(P, j, d); }; PT.play(k);
   };
   function jerkHtml(X) {
     var c = ""; ["R", "L"].forEach(function (b) { Object.keys(AT).forEach(function (j) { var v = j === "plantar" ? X.plantar[b] : X.jerks[b][j], bad = v !== "normal" && v !== "down", x = AT[j][0]; c += '<span class="nl-chip' + (bad ? " bad" : "") + '" style="left:' + (b === "R" ? x : 100 - x) + "%;top:" + AT[j][1] + '%">' + (j === "plantar" ? TOE[v] : MARK[v]) + "</span>"; }); });
@@ -220,7 +228,7 @@
   function paintBodies(el) { bodies(el, ""); }
   function paint(scope) {
     [].forEach.call(I.root().querySelectorAll("#nlExam .ol-seg"), function (q) { centre(q); });
-    bodies(scope || I.root(), '[data-body="nerve"]'); PT.mount();
+    bodies(scope || I.root(), '[data-body="nerve"]'); PT.mount(); brainUp();
   }
   function bodies(box, only) { // the flat body: the nerve picker, and the drawing that stands in for the 3D patient
     var X = E.X, col; [].forEach.call(box.querySelectorAll("canvas[data-body]" + only), function (cv) {
@@ -242,19 +250,43 @@
 
   /* ---------- the place picker: a strip of levels, the section, and named buttons for the same places ---------- */
   var P = { level: "deep", spot: null, side: "L" };
+  /* The section as a real brain (neuron-brain.mjs). While it loads its small picture stands there; if it cannot run, or localStorage
+     smd_neuron_brain is "0", the line drawing (neuron-lesion-art.js) is used. The drawing stays in the page for screen readers either way. */
+  var BR = { fails: 0, on: null, wait: null, off: 0, bad: false, seen: null, LV: { cortex: 1, deep: 1, visual: 1, midbrain: 1, pons: 1, medulla: 1, cerebellum: 1, cord: 1, root: 1, plexus: 1, nerve: 1 } };
+  function pics() { try { return G.localStorage.getItem("smd_neuron_brain") !== "0"; } catch (e) { return true; } } // the pictures made from the 3D models need no 3D themselves
+  function real3(l) { return !BR.bad && !!BR.LV[l] && pics() && PT.gl(); }
+  function thumb(l) { return BR.LV[l] && pics() ? '<img class="nb-th" src="' + BASE + "brain/thumb-" + l + '.webp?v=1" width="96" height="96" alt="">' : ART.thumb(l); }
+  function code(x) { return x ? x.spot + "|" + x.side : ""; }
+  function uncode(t) { var a = (t || "").split("|"); return a[1] ? { spot: a[0], side: a[1] } : null; }
+  function brainUp() {
+    var e = I.root().querySelector(".nl-pic.nb"), B = BR.on; G.clearTimeout(BR.off); if (!e) { if (B) B.detach(); return; }
+    if (!B) {
+      if (!BR.wait) BR.wait = import("/neuron-brain.mjs").then(function (m) {
+        return m.brain({ still: L.reduced(), pick: function (x) { if (!M().SPOTS[x.spot]) return; P.spot = x.spot; P.side = x.side; I.haptic("light"); draw(); }, turned: function (straight) { var q = I.root().querySelector(".nl-pic.nb"); if (q) q.classList.toggle("turned", !straight); }, lost: function () { BR.on = BR.wait = null; } });
+      }).then(function (b) { BR.on = b; brainUp(); }, function (x) { BR.wait = null; BR.bad = ++BR.fails > 1; if (G.console) G.console.warn("Neûron brain: the drawing is used", x); var q = I.root().querySelector(".nl-pic.nb"); if (q) q.classList.add("flat"); });
+      return;
+    }
+    B.still(L.reduced()); B.attach(e.querySelector(".nb-3d")); var up = B.show({ level: e.getAttribute("data-level"), side: e.getAttribute("data-side"), on: uncode(e.getAttribute("data-on")), truth: uncode(e.getAttribute("data-truth")), tap: e.hasAttribute("data-tap") });
+    if (!up) e.classList.add("live"); else { e.classList.remove("live"); up.then(function () { e.classList.add("live"); }, function () { e.classList.add("flat"); }); }
+  }
+  function leave3() { PT.free(); if (BR.on) BR.on.detach(); G.clearTimeout(BR.off); BR.off = G.setTimeout(function () { if (BR.on && !I.root().querySelector(".nl-pic.nb")) { BR.on.dispose(); BR.on = BR.wait = null; } }, 20000); }
   function spotsOf(l) { var m = M(); return Object.keys(m.SPOTS).filter(function (k) { return m.SPOTS[k].level === l; }); }
   function picture(o) { // o: {on, truth, tap}
     var l = o.level || P.level, lab = h(S.secA, { x: I.t(LV[l]) }), sideName = o.side || P.side;
+    var flatPic = function () { return l === "nerve" ? lines() : ART.section(l, { side: sideName, on: o.on, truth: o.truth, tap: o.tap, R: h(S.R), L: h(S.Lf), label: lab, t: esc }); };
+    if (real3(l)) return '<div class="nl-pic sec nb" data-level="' + l + '" data-side="' + sideName + '" data-on="' + code(o.on) + '" data-truth="' + code(o.truth) + '"' + (o.tap ? " data-tap" : "") + '><img class="nb-wait" src="' + BASE + "brain/thumb-" + l + '.webp?v=1" alt="">' + '<div class="nb-3d"></div><div class="nb-flat">' + flatPic() + "</div>" + (l === "cortex" || l === "plexus" || l === "nerve" && (o.truth || o.on) ? "" : '<span class="nb-rl s">' + h(l === "cerebellum" ? S.Lf : S.R) + '</span><span class="nb-rl e">' + h(l === "cerebellum" ? S.R : S.Lf) + "</span>") + '<p class="nb-how">' + h(l === "cortex" && (o.truth || o.on || {}).spot === "aca" ? ((o.truth || o.on).side === "R" ? S.inR : S.inL) : l === "cortex" ? (sideName === "R" ? S.seeR : S.seeL) : l === "cerebellum" ? S.seeBack : l === "nerve" && (o.truth || o.on) ? ((o.truth || o.on).side === "R" ? S.nerveR : S.nerveL) : l === "plexus" ? S.seePlexus : l === "root" ? S.seeRoots : l === "nerve" ? S.seeFront : S.seeBelow) + ". " + h(o.tap ? S.turnTap : S.turnOnly) + "</p></div>";
     if (l !== "nerve") return '<div class="nl-pic sec">' + ART.section(l, { side: sideName, on: o.on, truth: o.truth, tap: o.tap, R: h(S.R), L: h(S.Lf), label: lab, t: esc }) + "</div>";
-    var n = "", m = M();
+    return lines();
+    function lines() { var n = "";
     ["R", "L"].forEach(function (b) { spotsOf("nerve").forEach(function (k) {
       var cls = o.on && o.on.spot === k && o.on.side === b ? "zo s" : o.truth && o.truth.spot === k && o.truth.side === b ? "zt s" : "nerve", d = '<path class="' + cls + '" d="' + ART.NLINE[k] + '"/>' + (o.tap ? '<path class="hit s" style="stroke-width:44px" data-act="' + o.tap + '" data-o="' + k + '" data-s="' + b + '" d="' + ART.NLINE[k] + '"/>' : "");
       n += b === "R" ? d : '<g transform="matrix(-1 0 0 1 500 0)">' + d + "</g>"; }); });
-    return '<div class="nl-pic nerve"><canvas data-body="nerve" width="500" height="1200" aria-hidden="true"></canvas><svg class="nl-sec" viewBox="0 0 500 1200" role="img" aria-label="' + lab + '">' + n + '</svg><span class="nl-rl r">' + h(S.R) + '</span><span class="nl-rl l">' + h(S.Lf) + "</span></div>" + (m ? "" : "");
+    return '<div class="nl-pic nerve"><canvas data-body="nerve" width="500" height="1200" aria-hidden="true"></canvas><svg class="nl-sec" viewBox="0 0 500 1200" role="img" aria-label="' + lab + '">' + n + '</svg><span class="nl-rl r">' + h(S.R) + '</span><span class="nl-rl l">' + h(S.Lf) + "</span></div>";
+    }
   }
   function pickerHtml(tap) {
     var m = M(), mid = P.spot && m.SPOTS[P.spot].mid;
-    return '<div class="nl-film" role="group" aria-label="' + h(S.level) + '">' + m.LEVELS.map(function (l) { return '<button type="button" data-act="nllevel" data-v="' + l + '" aria-pressed="' + (l === P.level) + '">' + ART.thumb(l) + "<span>" + h(LV[l]) + "</span></button>"; }).join("") + "</div>" +
+    return '<div class="nl-film" role="group" aria-label="' + h(S.level) + '">' + m.LEVELS.map(function (l) { return '<button type="button" data-act="nllevel" data-v="' + l + '" aria-pressed="' + (l === P.level) + '">' + thumb(l) + "<span>" + h(LV[l]) + "</span></button>"; }).join("") + "</div>" +
       picture({ on: P.spot ? { spot: P.spot, side: P.side } : null, tap: tap }) +
       (mid ? "" : '<div class="nl-side"><span>' + h(S.pside) + "</span>" + L.seg("nlside", [["R", s(S.R)], ["L", s(S.Lf)]], P.side, s(S.pside)) + "</div>") +
       '<div class="nl-places" role="group" aria-label="' + h(S.place) + '">' + spotsOf(P.level).map(function (k) { return '<button type="button" data-act="nlspot" data-o="' + k + '" aria-pressed="' + (k === P.spot) + '">' + h(PL[k]) + "</button>"; }).join("") + "</div>";
@@ -270,8 +302,8 @@
   var D = null, c = null, U = null, X0 = { stage: "late" };
   function open(id) { L.withData("nll", s(S.title), ["lesion/cases.json"], function (d) { D = d.cases; if (!M()) return; REAL.load("real.json").then(function () { if (!host.isOpen()) return; if (id) start(id); else list(); }); }); }
   function list(focus) {
-    L.screen({ view: "nll", title: s(S.title), again: list, back: function () { L.toLabs("lesion"); }, focus: focus, html: '<p class="ol-lede">' + h(S.intro) + '</p><button type="button" class="nl-make" data-act="nlmake">' + ART.thumb("deep") + '<span><b>' + h(S.make) + "</b><span>" + h(S.makeLine) + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button>" +
-      L.caseList("lesion", D, { act: "nlcase", name: function (x, r) { return r ? I.t(PL[x.spot]) : s(S.patient, { n: D.indexOf(x) + 1 }); }, line: function (x) { return L.who(x) + ". " + I.t(x.hook); } }) });
+    L.screen({ view: "nll", title: s(S.title), again: list, back: function () { L.toLabs("lesion"); }, focus: focus, html: '<p class="ol-lede">' + h(S.intro) + '</p><button type="button" class="nl-make" data-act="nlmake">' + thumb("deep") + '<span><b>' + h(S.make) + "</b><span>" + h(S.makeLine) + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button>" +
+      L.caseList("lesion", D, { act: "nlcase", name: function (x, r) { return r ? I.t(PL[x.spot]) : s(S.patient, { n: D.indexOf(x) + 1 }); }, line: function (x) { return L.who(x) + ". " + I.t(x.hook); } }) + (pics() ? '<p class="nb-credit">' + h(S.credit) + "</p>" : "") });
   }
 
   /* ---------- make a lesion ---------- */
@@ -279,7 +311,7 @@
   function make(focus) {
     draw = make; var X = P.spot ? M().lesion(P.spot, P.side, X0.stage) : M().normal(), W = words(X); E.o = { brief: true };
     var sc = I.root().querySelector(".sp-scroll"), y = host._st.view === "nlx" && sc ? sc.scrollTop : 0;
-    L.screen({ view: "nlx", leave: PT.free, title: s(S.make), again: make, focus: focus, backLabel: s("allCases"), back: function () { list("[data-act=nlmake]"); }, html: '<div class="nl-lab"><div class="nl-col">' + pickerHtml("nlspot") + (P.spot ? stageSeg(P.spot, X0.stage) : "") + '</div><div class="nl-col" aria-live="polite">' + (P.spot ? '<h2 class="nl-name">' + h(PL[P.spot]) + (M().SPOTS[P.spot].mid ? "" : ", " + h(P.side === "R" ? S.onR : S.onL)) + "</h2>" + wordList(W) + examHtml(X, E.o) : '<p class="nl-norm">' + h(S.allN) + "</p>") + "</div></div>" });
+    L.screen({ view: "nlx", leave: leave3, title: s(S.make), again: make, focus: focus, backLabel: s("allCases"), back: function () { list("[data-act=nlmake]"); }, html: '<div class="nl-lab"><div class="nl-col">' + pickerHtml("nlspot") + (P.spot ? stageSeg(P.spot, X0.stage) : "") + '</div><div class="nl-col" aria-live="polite">' + (P.spot ? '<h2 class="nl-name">' + h(PL[P.spot]) + (M().SPOTS[P.spot].mid ? "" : ", " + h(P.side === "R" ? S.onR : S.onL)) + "</h2>" + wordList(W) + examHtml(X, E.o) : '<p class="nl-norm">' + h(S.allN) + "</p>") + "</div></div>" });
     sc = I.root().querySelector(".sp-scroll"); if (sc && y) sc.scrollTop = y; film(); if (!E.X || !P.spot) E.X = X; paint();
   }
   A.nlstage = function (b) { var v = b.getAttribute("data-v"); if (host._st.view === "nlx") { X0.stage = v; make('[data-act=nlstage][data-v="' + v + '"]'); } else { U.stage = v; answer('[data-act=nlstage][data-v="' + v + '"]'); } };
@@ -292,12 +324,12 @@
   function realOf() { return { id: c.id, spot: c.spot, mid: !!M().SPOTS[c.spot].mid, done: U.done }; }
   function bedside(focus) {
     E.o = { real: realOf(), p: c }; var X = M().lesion(c.spot, c.side, U.stage);
-    L.screen({ view: "nlc", leave: PT.free, title: s(S.patient, { n: n() }), sub: L.who(c), again: bedside, focus: focus, backLabel: s("allCases"), back: toList, html: '<p class="ol-story">' + esc(I.t(c.story)) + "</p>" + examHtml(X, E.o) + '<button type="button" class="sp-btn pri sp-wide ol-go" data-act="nlgo">' + h(S.where) + "</button>" }); paint();
+    L.screen({ view: "nlc", leave: leave3, title: s(S.patient, { n: n() }), sub: L.who(c), again: bedside, focus: focus, backLabel: s("allCases"), back: toList, html: '<p class="ol-story">' + esc(I.t(c.story)) + "</p>" + examHtml(X, E.o) + '<button type="button" class="sp-btn pri sp-wide ol-go" data-act="nlgo">' + h(S.where) + "</button>" }); paint();
   }
   A.nlgo = function () { locate(); };
   function locate(focus) {
     draw = locate; var sc = I.root().querySelector(".sp-scroll"), y = host._st.view === "nlm" && sc ? sc.scrollTop : 0;
-    L.screen({ view: "nlm", leave: PT.free, title: s(S.where), sub: s(S.patient, { n: n() }), again: locate, focus: focus, backLabel: s(S.examine), back: function () { bedside("[data-act=nlgo]"); }, html: '<p class="ol-lede">' + h(S.pick) + '</p><div class="nl-one">' + pickerHtml("nlspot") + '<button type="button" class="sp-btn pri sp-wide ol-go" data-act="nlmark"' + (P.spot ? "" : " disabled") + ">" + h(S.mark) + "</button></div>" });
+    L.screen({ view: "nlm", leave: leave3, title: s(S.where), sub: s(S.patient, { n: n() }), again: locate, focus: focus, backLabel: s(S.examine), back: function () { bedside("[data-act=nlgo]"); }, html: '<p class="ol-lede">' + h(S.pick) + '</p><div class="nl-one">' + pickerHtml("nlspot") + '<button type="button" class="sp-btn pri sp-wide ol-go" data-act="nlmark"' + (P.spot ? "" : " disabled") + ">" + h(S.mark) + "</button></div>" });
     sc = I.root().querySelector(".sp-scroll"); if (sc && y) sc.scrollTop = y; film(); paint();
   }
   A.nlmark = function () { if (!P.spot || U.done) return; U.done = true; U.guess = { spot: P.spot, side: P.side }; U.j = M().judge(U.guess, { spot: c.spot, side: c.side }); L.record("lesion", c.id, U.j.right); answer(); };
@@ -310,7 +342,7 @@
       cmp = (ex.length ? '<h3 class="nl-h3">' + h(S.extra) + "</h3>" + wordList(ex) : "") + (ms.length ? '<h3 class="nl-h3">' + h(S.miss) + "</h3>" + wordList(ms) : "");
     }
     var same = m.SPOTS[U.guess.spot].level === sp.level;
-    L.screen({ view: "nla", leave: PT.free, title: s(S.patient, { n: n() }), sub: L.who(c), again: answer, focus: focus || "[data-focus]", backLabel: s("allCases"), back: toList, html: '<div class="nl-lab"><div class="nl-col">' +
+    L.screen({ view: "nla", leave: leave3, title: s(S.patient, { n: n() }), sub: L.who(c), again: answer, focus: focus || "[data-focus]", backLabel: s("allCases"), back: toList, html: '<div class="nl-lab"><div class="nl-col">' +
       '<h2 class="nl-res ' + (j.right ? "ok" : "no") + '" tabindex="-1" data-focus="1">' + h(j.right ? S.all : S.some) + '</h2><ul class="nl-ticks">' + tick(j.level, j.level ? h(S.okLevel) : h(S.noLevel, { x: I.t(LV[sp.level]) })) + (j.sided ? tick(j.side, h(j.side ? S.okSide : S.noSide)) : tick(j.side, h(S.midSide))) + tick(j.spot, j.spot ? h(S.okPlace) : h(S.noPlace, { x: I.t(PL[c.spot]) })) + "</ul>" +
       REAL.html(picture({ level: sp.level, side: c.side, truth: { spot: c.spot, side: c.side }, on: !j.right && same ? { spot: U.guess.spot, side: U.guess.side } : null }) + (!j.right && same ? '<p class="nl-key">' + h(S.legend) + "</p>" : ""), { key: "lesion-scan", lab: "lesion", id: c.id, spot: c.spot, tab: "ct", side: sp.mid ? null : c.side, done: true, part: PART.ct }) + '</div><div class="nl-col">' +
       '<h3 class="nl-h3">' + h(S.whyH) + '</h3><p class="ol-p">' + esc(I.t(c.why)) + "</p>" + cmp + '<h3 class="nl-h3">' + h(S.trap) + '</h3><p class="ol-p">' + esc(I.t(c.trap)) + "</p>" + stageSeg(c.spot, U.stage) + examHtml(X, E.o) +
@@ -318,5 +350,5 @@
   }
 
   L.words = words;
-  L.add({ id: "lesion", title: S.title, line: S.line, count: 24, open: open, thumb: ART.thumb("deep") });
+  L.add({ id: "lesion", title: S.title, line: S.line, count: 24, open: open, thumb: thumb("cortex") });
 })(typeof window !== "undefined" ? window : this);

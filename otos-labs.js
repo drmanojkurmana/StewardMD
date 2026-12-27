@@ -59,7 +59,7 @@
     var rows = labs.map(function (l) {
       var d = rightCount(l.id);
       return '<li><button type="button" class="ol-lab" data-act="lab" data-t="' + l.id + '"><span class="ol-thumb" aria-hidden="true">' + l.thumb + '</span><span class="ol-lab-b"><b>' + h(l.title) + "</b><span>" + h(l.line) + "</span>" +
-        '<span class="ol-n">' + (d ? h("of", { d: I.fmt(d), n: I.fmt(l.count) }) : h("fresh", { n: I.fmt(l.count) })) + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button></li>";
+        '<span class="ol-n">' + (d ? h("of", { d: I.fmt(d), n: I.fmt(l.count) }) : l.count ? h("fresh", { n: I.fmt(l.count) }) : "") + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button></li>";
     }).join("");
     var K = host._labs.check; // testing a real patient comes first
     if (K) rows = '<li><button type="button" class="ol-lab ol-check" data-act="olcheck" data-t="check"><span class="ol-thumb" aria-hidden="true"><svg viewBox="0 0 72 72"><path class="th-t" d="M20 40V34a16 16 0 0 1 32 0v6"/><rect class="th-f" x="15" y="38" width="9" height="15" rx="4"/><rect class="th-f" x="48" y="38" width="9" height="15" rx="4"/><path class="th-t" d="M31 46v-6M36 50V36M41 46v-6"/></svg></span><span class="ol-lab-b"><b>' + h(K.title) + "</b><span>" + h(K.line) + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button></li>" + rows;
