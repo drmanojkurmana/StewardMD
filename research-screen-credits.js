@@ -30,11 +30,13 @@
     creditSource: "institution",
     institutionName: "Institution pool",
     packs: [
-      { pack: "tokens_50k", inr: 48, tokens: 50000, label: "Starter Pack: 50,000 MaiK Tokens*" },
-      { pack: "tokens_200k", inr: 192, tokens: 200000, label: "Standard Pack: 200,000 MaiK Tokens*" },
-      { pack: "tokens_500k", inr: 480, tokens: 500000, label: "Pro Pack: 500,000 MaiK Tokens*" }
+      /* Offline fallback only: the same keys and prices the server sells (functions/_credits.js TOKEN_PACKS). The live
+       * list from /v1/purchase/packs replaces it. The old "50k" pack keys were refused by the order route (400). */
+      { pack: "boost", inr: 49, tokens: 50000, label: "Boost" },
+      { pack: "plus", inr: 199, tokens: 200000, label: "Plus" },
+      { pack: "power", inr: 499, tokens: 500000, label: "Power" }
     ],
-    selectedPack: "tokens_50k",
+    selectedPack: "boost",
     costReport: null,
     usdInrRate: 96
   };
@@ -58,6 +60,20 @@
     return base.charAt(base.length - 1) === "*" ? base : (base + "*");
   }
 
+  /* The server sends the billing pack table as an object keyed by pack id, { boost: { mt, amount (paise), label } },
+   * not an array; read both so the screen always shows, and orders, what billing really sells. */
+  function normalizePacks(p) {
+    if (!p) return [];
+    if (p.length) return p;
+    var out = [];
+    for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k) && p[k] && p[k].mt) {
+      out.push({ pack: k, inr: Math.round((+p[k].amount || 0) / 100), tokens: +p[k].mt, label: p[k].label || k });
+    }
+    out.sort(function (a, b) { return a.tokens - b.tokens; });
+    return out;
+  }
+  SMD._normalizeResearchPacks = normalizePacks;   // for test/research-credits-packs.test.mjs
+
   function load(container) {
     var mySeq = ++seq;
     st.loading = true;
@@ -69,8 +85,10 @@
       SMD.api.request("GET", base + "/cost-report").catch(function () { return null; })
     ]).then(function (res) {
       if (mySeq !== seq) return;
-      if (res[0] && res[0].packs && res[0].packs.length) {
-        st.packs = res[0].packs;
+      var live = normalizePacks(res[0] && res[0].packs);
+      if (live.length) {
+        st.packs = live;
+        if (!live.some(function (x) { return x.pack === st.selectedPack; })) st.selectedPack = live[0].pack;
         if (res[0].usdInrRate) st.usdInrRate = res[0].usdInrRate;
       }
       st.costReport = (res[1] && res[1].report) || null;
