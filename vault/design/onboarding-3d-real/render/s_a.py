@@ -31,7 +31,7 @@ def med():   # internal medicine: the morning round. One bed, the window, the ch
     outside(-6, near=14); day(rot=-35, elev=33, sp=12); portal((-.85, Y1-.02, 1.7), (-.5, 0, 1.4), (2.4, 1.7)); area((1, -3.6, 2.8), (0, 1, .8), (3, 1.5), 60, '#fff3e2'); camera((-.35, -2.75, 1.5), (-.02, 1.2, 1.22), 62, fstop=6.3, focus=(-.2, -.1, 1))
 med.near, med.far, med.exp = 1.8, 20, .55
 def clip(loc, rot=0, pic=None):   # clipboard with a chart
-    with since() as g: extrude(rrect(.235, .33, .012), .004, (0, 0, 0), wood('#8d6440', '#6b4727', '#a87c52', 'clipb', 1), r=.001); [quad(.205, .285, (0, -.012, .0048+i*.0006), picture(pic or tex.sheet('chart2', seed=6), .75, name='chart2'), (0, 0, .01*i), curl=.0015, seg=8) for i in range(3)]; extrude(rrect(.11, .03, .008), .008, (0, .145, .005), steel(), r=.002); tube([(-.035, .155, .013), (-.03, .165, .022), (.03, .165, .022), (.035, .155, .013)], .003, chrome())
+    with since() as g: extrude(rrect(.235, .33, .012), .004, (0, 0, 0), wood('#8d6440', '#6b4727', '#a87c52', 'clipb', 1), r=.001); [quad(.205, .285, (0, -.012, .0048+i*.0006), picture(pic or tex.sheet('chart2', seed=6), .75, name='chart2'), (0, 0, .01*i), curl=.0015, seg=8) for i in range(3)]; mark(.030, (.075, .105, .0070), (0, 0, 0), depth=.0006); extrude(rrect(.11, .03, .008), .008, (0, .145, .005), steel(), r=.002); tube([(-.035, .155, .013), (-.03, .165, .022), (.03, .165, .022), (.035, .155, .013)], .003, chrome())
     return group(g.objs, loc, (0, 0, rot))
 def ophth(loc, rot=1.2):   # ophthalmoscope handle, torch and tendon hammer
     with since() as g:
