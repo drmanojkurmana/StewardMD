@@ -302,6 +302,25 @@
           <div id="cpnList" style="margin-top:10px"></div>
         </div>
         <div class="card">
+          <b>Institution seats</b>
+          <div class="hint" style="margin:2px 0 8px">Sell seats of one plan to a college or hospital. 25 or more seats get 20% off each seat, and every licence has a GST invoice. Collect payment by bank transfer or a Razorpay link, then mark it paid: the seats start that day. Doctors join with the code in the app. Needs the flag INSTITUTION_SEATS_ON set to 1.</div>
+          <label for="insName">Institution name</label>
+          <input id="insName" maxlength="120" required placeholder="e.g. GIMSR, Visakhapatnam">
+          <div class="row" style="margin-top:8px">
+            <div><label for="insGstin">GSTIN (optional)</label><input id="insGstin" maxlength="15" pattern="\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="15 characters" aria-describedby="insGstHint"></div>
+            <div><label for="insState">State code</label><input id="insState" maxlength="2" inputmode="numeric" pattern="\d{2}" required placeholder="e.g. 36" aria-describedby="insGstHint"></div>
+          </div>
+          <div class="hint" id="insGstHint" style="margin-top:4px">The two-digit GST state code of the buyer. With a GSTIN, it must match the GSTIN's first two digits.</div>
+          <div class="row" style="margin-top:8px">
+            <div><label for="insTier">Plan</label><select id="insTier"><option value="pro">Pro</option><option value="physician">Physician</option><option value="physicianpro">Physician Pro</option><option value="student">Trainee</option></select></div>
+            <div><label for="insCycle">Period</label><select id="insCycle"><option value="annual">1 year</option><option value="monthly">1 month</option></select></div>
+            <div><label for="insSeats">Seats</label><input id="insSeats" type="number" min="1" max="5000" step="1" required placeholder="25"></div>
+          </div>
+          <div class="qa" style="margin-top:12px"><button type="button" class="primary" id="insCreate">Create licence</button><button type="button" class="ghost" id="insReload">Reload list</button></div>
+          <div class="msg" id="insMsg" role="status" aria-live="polite"></div>
+          <div id="insList" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
           <b>AI credits · daily cost cap · co-resident pool</b>
           <div class="hint" style="margin:2px 0 8px">All keyed by the doctor's account email. Daily cost cap is rupees of AI/day (blank = clear to default). Credits are prepaid AI rupees spent above the cap. Co-resident pool links a second account to a pool owner so both share one AI bucket.</div>
           <label for="acEmail">Doctor email</label>
@@ -1000,6 +1019,64 @@
   }
   $("cpnCreate").onclick=cpnCreate; $("cpnReload").onclick=cpnLoad;
   $("cpnKind").onchange=function(){ var prep=$("cpnKind").value==="prep"; $("cpnStuWrap").style.display=prep?"":"none"; $("cpnFoundOpt").disabled=prep; if(prep&&$("cpnDur").value==="founding") $("cpnDur").value="months:12"; };
+
+  // ---- Institution seats (functions/_institution.js) ----
+  function insRs(p){ return "Rs "+(Math.round(p||0)/100).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  var INS_ERR={bad_name:"Enter the institution name.",bad_state:"Enter a two-digit GST state code.",bad_gstin:"That GSTIN is not 15 characters in the right format.",gstin_state_mismatch:"The GSTIN's first two digits do not match the state code.",bad_tier:"Pick a plan.",bad_cycle:"Pick a period.",bad_seats:"Seats must be a whole number from 1 to 5,000.",bad_payment_ref:"Enter the payment reference (UTR or Razorpay id).",already_paid:"Already marked paid.",not_found:"Licence not found.",not_a_member:"That account has no seat on this licence."};
+  function insErr(x){ if(x.s===401) return "Not an owner."; if(x.s===404&&x.d&&x.d.ok===undefined) return "Institution seats are off. Set INSTITUTION_SEATS_ON to 1."; var e=x.d&&x.d.error; return INS_ERR[e]||("Failed: "+(e||x.s)); }
+  function insPost(path,body){ return api("/api/billing/institution/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}); }
+  function insLoad(){
+    api("/api/billing/institution/list").then(function(x){
+      if(x.s!==200){ $("insList").innerHTML='<div class="hint">'+esc(insErr(x))+'</div>'; return; }
+      var ls=(x.d&&x.d.licences)||[];
+      if(!ls.length){ $("insList").innerHTML='<div class="hint">No licences yet.</div>'; return; }
+      $("insList").innerHTML=ls.map(function(l){
+        var q=l.quote||{}, used=(l.members||[]).length, d=function(ms){ return ms?new Date(ms).toLocaleDateString():""; };
+        var status=l.paid?("Paid, seats until "+d(l.expiresAt)+(l.expiresAt<Date.now()?" (ended)":"")):"Not paid";
+        var members=(l.members||[]).map(function(m){ return '<div style="display:flex;align-items:center;gap:8px;padding:3px 0"><code>'+esc(m.uid)+'</code><span>joined '+d(m.at)+'</span><span style="flex:1"></span><button type="button" class="ghost" data-ins-rel="'+esc(l.id)+'" data-uid="'+esc(m.uid)+'" style="padding:4px 8px">Free seat</button></div>'; }).join("");
+        return '<div class="hint" style="padding:9px 0;border-bottom:1px solid var(--line)">'+
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>'+esc(l.name)+'</b><span>'+esc(q.label||l.tier)+', '+(l.cycle==="annual"?"1 year":"1 month")+' · '+used+'/'+l.seats+' seats · '+insRs(q.total)+(q.discount?" ("+Math.round(q.discount*100)+"% off)":"")+' · '+esc(status)+'</span></div>'+
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px">Join code <code style="font-weight:800;letter-spacing:.05em">'+esc(l.code)+'</code>'+(l.invoiceNo?' · '+esc(l.invoiceNo):'')+'<span style="flex:1"></span>'+
+          (l.paid?'':'<button type="button" class="ghost" data-ins-paid="'+esc(l.id)+'" style="padding:5px 9px">Mark paid</button>')+
+          '<button type="button" class="ghost" data-ins-inv="'+esc(l.id)+'" style="padding:5px 9px">'+(l.paid?"Invoice":"Proforma")+'</button></div>'+members+'</div>';
+      }).join("");
+      $("insList").querySelectorAll("[data-ins-paid]").forEach(function(b){ b.onclick=function(){ insPaid(b.getAttribute("data-ins-paid")); }; });
+      $("insList").querySelectorAll("[data-ins-inv]").forEach(function(b){ b.onclick=function(){ insInvoice(b.getAttribute("data-ins-inv")); }; });
+      $("insList").querySelectorAll("[data-ins-rel]").forEach(function(b){ b.onclick=function(){ insRelease(b.getAttribute("data-ins-rel"),b.getAttribute("data-uid")); }; });
+    }).catch(function(){ $("insList").innerHTML='<div class="hint">Sign in first.</div>'; });
+  }
+  function insCreate(){
+    var body={ name:$("insName").value.trim(), gstin:$("insGstin").value.trim().toUpperCase(), state:$("insState").value.trim(), tier:$("insTier").value, cycle:$("insCycle").value, seats:parseInt($("insSeats").value,10)||0 };
+    say("insMsg","","Creating...");
+    insPost("create",body).then(function(x){
+      if(x.s!==200||!x.d.ok){ say("insMsg","err",insErr(x)); return; }
+      var q=x.d.licence.quote||{};
+      say("insMsg","ok","Licence created: "+q.seats+" seats at "+insRs(q.perSeat)+" each, "+insRs(q.total)+" with GST. Join code "+x.d.licence.code+".");
+      $("insName").value=""; $("insGstin").value=""; $("insSeats").value=""; insLoad();
+    }).catch(function(){ say("insMsg","err","Sign in first."); });
+  }
+  function insPaid(id){
+    var ref=prompt("Payment reference (bank UTR or Razorpay payment id):"); if(ref==null) return;
+    insPost("mark-paid",{id:id,paymentRef:ref.trim()}).then(function(x){
+      if(x.s!==200||!x.d.ok){ say("insMsg","err",insErr(x)); return; }
+      say("insMsg","ok","Marked paid. Invoice "+x.d.licence.invoiceNo+". Seats run until "+new Date(x.d.licence.expiresAt).toLocaleDateString()+"."); insLoad();
+    }).catch(function(){ say("insMsg","err","Sign in first."); });
+  }
+  function insRelease(id,uid){
+    if(!confirm("Free this seat? The account loses the plan only if it still comes from this licence. Time they paid for is kept.")) return;
+    insPost("release",{id:id,uid:uid}).then(function(x){
+      if(x.s!==200||!x.d.ok){ say("insMsg","err",insErr(x)); return; }
+      say("insMsg","ok","Seat freed."+(x.d.planRemoved?" Plan removed from that account.":" That account kept its own plan.")); insLoad();
+    }).catch(function(){ say("insMsg","err","Sign in first."); });
+  }
+  function insInvoice(id){
+    var w=window.open("","_blank");   // opened inside the click so pop-up blockers allow it
+    tok().then(function(t){ return fetch("/api/billing/institution/invoice",{method:"POST",headers:{"Authorization":"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({id:id})}); })
+      .then(function(r){ return r.ok?r.blob():null; })
+      .then(function(b){ if(!b){ if(w) w.close(); say("insMsg","err","Could not load the invoice."); return; } var u=URL.createObjectURL(b); if(w) w.location.href=u; else location.href=u; })
+      .catch(function(){ if(w) w.close(); say("insMsg","err","Sign in first."); });
+  }
+  $("insCreate").onclick=insCreate; $("insReload").onclick=insLoad;
 
   // ---- AI credits · daily cost cap · co-resident pool ----
   function acEmail(){ var v=$("acEmail").value.trim().toLowerCase(); if(!v){ say("acMsg","err","Enter the doctor's email."); } return v; }
@@ -1803,7 +1880,7 @@
   $("fbReload").onclick=fbLoad;
   $("fbClear").onclick=function(){ if(!confirm("Clear all MaiK feedback?"))return; api(AI+"/maik-feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}).then(function(){ fbLoad(); }); };
 
-  function refresh(pane){ if(!(auth&&auth.currentUser))return; if(pane==="audit")auditLoad(); else if(pane==="overview")ovLoad(); else if(pane==="support")supLoad(); else if(pane==="bugs")bugLoad(); else if(pane==="userctl")ucLoad(); else if(pane==="aictl")aicLoad(); else if(pane==="config")cfgLoad(); else if(pane==="crashes")crLoad(); else if(pane==="analytics")anLoad(); else if(pane==="feedback")fbLoad(); else if(pane==="colreports")colReportsLoad(); else if(pane==="notif")nLoad(); else if(pane==="sources")sLoad(); else if(pane==="logs")lLoad(); else if(pane==="verif")vLoad(); else if(pane==="ota")otaLoad(); else if(pane==="watch"){} else if(pane==="push")pStatus(); else if(pane==="ai")aiLoad(); else if(pane==="kardiox")kxLoad(); else if(pane==="xa")xaLoad(); else if(pane==="tenants")tnLoad(); else if(pane==="valrev")vrLoad(); else if(pane==="pro"){ try{ if(!$("etEmail").value) $("etEmail").value=(auth.currentUser.email||""); }catch(e){} try{ pbLoad(); }catch(e){} try{ bcLoad(); }catch(e){} try{ cpnLoad(); }catch(e){} } }
+  function refresh(pane){ if(!(auth&&auth.currentUser))return; if(pane==="audit")auditLoad(); else if(pane==="overview")ovLoad(); else if(pane==="support")supLoad(); else if(pane==="bugs")bugLoad(); else if(pane==="userctl")ucLoad(); else if(pane==="aictl")aicLoad(); else if(pane==="config")cfgLoad(); else if(pane==="crashes")crLoad(); else if(pane==="analytics")anLoad(); else if(pane==="feedback")fbLoad(); else if(pane==="colreports")colReportsLoad(); else if(pane==="notif")nLoad(); else if(pane==="sources")sLoad(); else if(pane==="logs")lLoad(); else if(pane==="verif")vLoad(); else if(pane==="ota")otaLoad(); else if(pane==="watch"){} else if(pane==="push")pStatus(); else if(pane==="ai")aiLoad(); else if(pane==="kardiox")kxLoad(); else if(pane==="xa")xaLoad(); else if(pane==="tenants")tnLoad(); else if(pane==="valrev")vrLoad(); else if(pane==="pro"){ try{ if(!$("etEmail").value) $("etEmail").value=(auth.currentUser.email||""); }catch(e){} try{ pbLoad(); }catch(e){} try{ bcLoad(); }catch(e){} try{ cpnLoad(); }catch(e){} try{ insLoad(); }catch(e){} } }
 
 
   // ---- Validation reviewers (owner-managed email allowlist for /validation) ----
