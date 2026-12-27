@@ -155,6 +155,12 @@
     }
   ];
 
+  // Module sample (module-samples.js): flag off or a paid plan returns false. See research.js apiRequest.
+  function sampleBlocked() {
+    var S = window.SMD_MODULE_SAMPLES;
+    if (S && S.active()) { S.deny("research"); return true; }
+    return false;
+  }
   function createOnServer(payload, onDone, onErr) {
     if (!SMD.api) {
       onErr({ message: "The research API is not available." });
@@ -580,6 +586,7 @@
     var newBtns = container.querySelectorAll('[data-rmd="new-project"]');
     for (var i = 0; i < newBtns.length; i++) {
       newBtns[i].onclick = function () {
+        if (sampleBlocked()) return;
         showCreateModal = true;
         renderProjects(container);
       };
@@ -602,6 +609,7 @@
     var p1UseBtn = container.querySelector('[data-rmd="phase1-start-recommended"]');
     if (p1UseBtn) {
       p1UseBtn.onclick = function () {
+        if (sampleBlocked()) return;
         phase1SelectedStudyType = phase1RouteResult ? phase1RouteResult.studyType : "";
         showCreateModal = true;
         renderProjects(container);

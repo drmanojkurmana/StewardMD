@@ -147,6 +147,10 @@
     }
     // A lesson's summary in index.json: title, minutes, idea, see {img | diagram}, test?.
     function meta(id) { return (W.ix && W.ix.lessons && W.ix.lessons[id]) || null; }
+    // Module sample (module-samples.js, host cfg.sample): on a free account only the first unit opens. A lesson in no unit is locked.
+    function unitIndex(id) { var u = (W.ix && W.ix.units) || []; for (var i = 0; i < u.length; i++) if (u[i].lessons.indexOf(id) >= 0) return i; return -1; }
+    function sampleLocked(id) { return !!(I.sample && I.sample()) && (unitIndex(id) < 0 || G.SMD_MODULE_SAMPLES.unitLocked(unitIndex(id))); }
+    function sampleChip() { return '<span class="sp-pro">' + ico("lock") + I.s("pro") + "</span>"; }
     function allIds() { var out = []; D.learnUnits(W.ix).forEach(function (u) { out = out.concat(u.lessons); }); return out; }
     function doneCount(ids) { return ids.filter(function (id) { return D.lessonDone(st.store, id); }).length; }
     function imgSrc(see) { return see.img ? I.imgUrl(see.img) : BASE + "learn/" + see.diagram; }
@@ -349,7 +353,7 @@
         if (!us.length) return;
         out += '<h2 class="sp-h2">' + s(lv) + "</h2>";
         us.forEach(function (u) {
-          var hmeta = s(lv) + " · " + s("ofDone", { d: fmt(doneCount(u.lessons)), n: fmt(u.lessons.length) }) + (lv === "resident" ? " " + badge("learn.resident") : "");
+          var hmeta = s(lv) + " · " + s("ofDone", { d: fmt(doneCount(u.lessons)), n: fmt(u.lessons.length) }) + (lv === "resident" ? " " + badge("learn.resident") : "") + (us.indexOf(u) >= 0 && I.sample && I.sample() && G.SMD_MODULE_SAMPLES.unitLocked(W.ix.units.indexOf(u)) ? " " + sampleChip() : "");
           out += '<details class="ln-unit" data-u="' + esc(u.id) + '"' + (unitOpen(u, defId) ? " open" : "") + ">" +
             '<summary class="ln-unit-sum"><span class="ln-unit-b"><h3>' + tx(u.title) + '</h3><span class="sp-small">' + hmeta + "</span></span>" +
             '<span class="sp-chev" aria-hidden="true">' + ico("chev") + '</span></summary><ol class="ln-lessons">' +
@@ -358,7 +362,7 @@
               var line = s("min", { n: l.minutes }) + (dn ? " · " + s("done") : "");
               return '<li><button type="button" class="ln-row" data-act="lesson" data-l="' + esc(id) + '" data-done="' + dn + '">' +
                 '<span class="ln-num" aria-hidden="true">' + (dn ? ico("check") || "✓" : i + 1) + "</span>" +
-                '<span class="ln-row-b"><b>' + tx(l.title) + '</b><span class="sp-small">' + line + (lv === "resident" ? " " + badge("learn.resident") : "") + "</span></span>" +
+                '<span class="ln-row-b"><b>' + tx(l.title) + '</b><span class="sp-small">' + line + (lv === "resident" ? " " + badge("learn.resident") : "") + (sampleLocked(id) ? " " + sampleChip() : "") + "</span></span>" +
                 (cfg.hubToday ? '<span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span>" : '<span class="sp-open" aria-hidden="true">\u2197</span>') + '<span class="sp-sr">' + (dn ? s("done") : s("toDo")) + "</span></button></li>";
             }).join("") + "</ol></details>";
         });
@@ -385,6 +389,7 @@
     }
     function isResident(id) { var u = unitOf(id), l = W.lessons[id]; return u ? u.level === "resident" : !!(l && l.level === "resident"); }
     function openLesson(id) {
+      if (sampleLocked(id)) return I.sampleDeny();
       var l = W.lessons[id], res = isResident(id);
       if (res && I.trial("learn.resident") === "used") return I.gate("learn.resident", function () {}); // the paywall; nothing to fetch
       if (!l) return fetchOpen(id);

@@ -49,7 +49,7 @@
     id: "kardia", global: "KARDIA", base: G.SMD_KARDIA_BASE || "/kardia/", rootId: "smdKardia", rootClass: "krd-root",
     storeKey: "smd_kardia_v1", prefKey: "smd_kardia_prefs", flag: "smd_kardia",
     title: T("Kardia", "कार्डिया"), subtitle: T("Echo and ECG learning", "इको और ECG सीखना"),
-    levels: { free: ["mbbs"] }, proFeature: "kardia",
+    levels: { free: ["mbbs"] }, sample: true, proFeature: "kardia",
     statusBg: "#06090b", draft: false
   });
   if (SP.features && SP.features.learn) SP.features.learn(host);

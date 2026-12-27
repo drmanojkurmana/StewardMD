@@ -431,6 +431,7 @@
             '<button type="button" class="sp-btn pri" data-act="drillopen" data-s="' + esc(m.id) + '">' + (ico("refresh") || "") + " " + s("retry") + "</button></div></div>", ".sp-btn");
         });
       };
+      if (I.sample && I.sample()) return I.sampleDeny();
       return m.level === "resident" ? I.gate("drill." + m.id, go) : go();
     }
     function intro(m) {

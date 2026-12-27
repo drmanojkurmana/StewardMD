@@ -47,7 +47,14 @@
     "sknx": "SknX dermatology AI",
     "kardiox": "KardiQ X ECG AI",
     "fundx": "FundX retinal AI",
-    "clinix": "The full CliniX library"
+    "clinix": "The full CliniX library",
+    // Free sample, full on any paid plan (module-samples.js). One new key per module, never shared with the old Resident locks.
+    "ophthalmos-sample": "The full Ophthalmós course",
+    "tokos-sample": "The full Tokós course",
+    "narke-sample": "The full Anaesthetica course",
+    "endovision-sample": "The full EndoVision case list",
+    "kardiqx-sample": "The full KardiQ X lesson library",
+    "research-sample": "Starting your own ResearchMD project"
   };
   function label(f) { return LABELS[f] || "This feature"; }
 

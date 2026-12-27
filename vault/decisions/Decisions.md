@@ -13594,3 +13594,12 @@ on a device in the cloud, so it stays open until the Mac has done so.
 drawing tests, pupils). Research tools stay off until a device test and the owner's word.
 
 **Corrected.** Code Blue pauses were logged about 3 s short and the compression fraction read high. Pauses now start at the last compression.
+
+## Six learning modules: free sample, full on any paid plan (owner, 2026-12-27, decision 4)
+
+Ophthalmós, Tokós, Anaesthetica, EndoVision, KardiQ X lessons and ResearchMD. RadioAnatome and AnatoMotion stay fully free.
+One flag, `smd_module_samples` (localStorage, or `?modulesamples=1` for one load), default OFF; flag off runs today's code. Helper
+`module-samples.js` (`SMD_MODULE_SAMPLES`); paid means the CliniX rule (billing verdict, early access, pro-verified). Sample: first lesson
+unit, first 5 cases per clinic, first 2 EndoVision cases per route, first 5 ECG lessons, ResearchMD practice project and tutorial only.
+Ophthalmós is gated from `module-samples-ophthalmos.js` so its files stay byte-identical to the module repo. Server key `learning_full`
+in `functions/_features.js`. Tokós Clinic tab (emergency cards) is left open on purpose: it is clinical reference, not learning.

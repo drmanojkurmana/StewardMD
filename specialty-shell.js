@@ -108,6 +108,10 @@
       try { if (G.toast) G.toast("This level is part of StewardMD Pro"); } catch (e) {}
     }
     function toast(m) { try { if (G.toast) G.toast(m); } catch (e) {} }
+    /* Module samples (smd_module_samples, module-samples.js): a host with cfg.sample, on a free account, keeps only its
+     * first lesson unit and a few cases. Everything here is inert unless the flag is on, so flag off runs today's code. */
+    function sampleOn() { try { return !!(cfg.sample && G.SMD_MODULE_SAMPLES && G.SMD_MODULE_SAMPLES.active()); } catch (e) { return false; } }
+    function sampleDeny() { try { G.SMD_MODULE_SAMPLES.deny(cfg.id); } catch (e) { showPro(); } }
     function ls() { try { return G.localStorage; } catch (e) { return null; } }
     function save() { D.saveStore(ls(), st.store, cfg.storeKey); }
     function savePrefs() { D.savePrefs(ls(), st.prefs, cfg.prefKey); }
@@ -242,7 +246,8 @@
     function clinicItems(spec) {
       var d = st.decks[spec.id];
       if (!d) return [];
-      return spec.items ? spec.items(d) : (d.items || []).map(function (it) { return { id: it.id, a: it.a, c: it }; });
+      var all = spec.items ? spec.items(d) : (d.items || []).map(function (it) { return { id: it.id, a: it.a, c: it }; });
+      return sampleOn() ? all.slice(0, G.SMD_MODULE_SAMPLES.LIMITS.cases) : all;
     }
     function clinicCounts(spec, lv) { return C.counts({ id: D.levelKey(spec.id, lv), items: clinicItems(spec) }, st.store, today()); }
 
@@ -656,7 +661,7 @@
       });
 
     var I = {
-      STR: S, T: T, esc: esc, ico: ico, s: s, raw: raw, tx: tx, t: t, lang: lang, fmt: fmt, haptic: haptic, isPro: isPro, showPro: showPro, toast: toast,
+      STR: S, T: T, esc: esc, ico: ico, s: s, raw: raw, tx: tx, t: t, lang: lang, fmt: fmt, haptic: haptic, isPro: isPro, showPro: showPro, sample: sampleOn, sampleDeny: sampleDeny, toast: toast,
       ls: ls, save: save, savePrefs: savePrefs, setPref: setPref, today: today, imgUrl: imgUrl, getJSON: getJSON, level: level, levelLocked: levelLocked,
       trial: trial, gate: gate, lockBadge: lockBadge, enabled: enabled, maikBtn: maikBtn, root: root, paint: paint, top: top, markTop: markTop,
       langBtn: langBtn, row: row, tile: tile, section: section, leave: leave, setRet: setRet, renderHub: renderHub, renderTest: renderTest,

@@ -1721,6 +1721,15 @@
   }
 
   /* library */
+  /* Module sample (module-samples.js, smd_module_samples): a free account keeps the first few lessons of the Learn
+   * library, in the pack's own order. Flag off: always false. An id outside the pack is locked, never silently open. */
+  function ecgSampleLocked(id) {
+    var S = window.SMD_MODULE_SAMPLES;
+    if (!S || !S.active()) return false;
+    var list = (window.SMD_KARDIOX_CONTENT && window.SMD_KARDIOX_CONTENT.ecgs) || [];
+    for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return S.ecgLocked(i);
+    return true;
+  }
   async function render08(host, ctx) {
     var P = ctx && ctx.providers ? ctx.providers : {};
     var lib = P.library || {};
@@ -1863,6 +1872,7 @@
       return tierLabel(e.tier) + ' · ' + st;
     };
     var affordance = function (e) {
+      if (ecgSampleLocked(e.id)) return '<span class="msr kx-lib-chev">lock</span>';
       if (e.status === 'mastered') return '<span class="msr fill kx-lib-check">check_circle</span>';
       if (e.status === 'inProgress') return '<span class="kx-lib-pct kx-data">' + Math.round(e.masteryPct || 0) + '%</span>';
       if (e.status === 'new' && e.tier === 'emergency') return '<span class="kx-lib-pill">EMERGENCY</span>';
@@ -3154,7 +3164,7 @@
       }
       case "kardiox-cam-deny": case "kardiox-retry": show("source"); return;
       case "kardiox-open": openStored(t.getAttribute("data-id")); return;
-      case "kxnav:lesson": state.lessonId = t.getAttribute("data-id"); haptic("light"); go("lesson"); return;
+      case "kxnav:lesson": if (ecgSampleLocked(t.getAttribute("data-id"))) { window.SMD_MODULE_SAMPLES.deny("kardiqx"); return; } state.lessonId = t.getAttribute("data-id"); haptic("light"); go("lesson"); return;
       case "kx-clear-ecgs": clearEcgs(); return;
       case "kx-toggle-confidence": toggleConfidence(); return;
       case "kx-toggle-acs": haptic("light"); toggleAcs(); return;
@@ -3186,7 +3196,7 @@
   wireSignout();
 
   // PrepNucleus deep link: open one lesson of the Learn library (called after mountLearn).
-  function openLesson(id) { state.lessonId = String(id); if (state.stack[state.stack.length - 1] !== "lesson") state.stack.push("lesson"); show("lesson"); }
+  function openLesson(id) { if (ecgSampleLocked(id)) { window.SMD_MODULE_SAMPLES.deny("kardiqx"); return; } state.lessonId = String(id); if (state.stack[state.stack.length - 1] !== "lesson") state.stack.push("lesson"); show("lesson"); }
   if (typeof window !== "undefined") window.SMD_KARDIOX_ROUTER = { mountLanding: mountLanding, mountLearn: mountLearn, openLesson: openLesson, isLearnOnly: function () { return !!state.learnOnly; }, nav: go, runPipeline: runPipeline, wipe: wipe };
 
 })();
