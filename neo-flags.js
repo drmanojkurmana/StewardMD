@@ -29,7 +29,10 @@
     return null;
   }
   function ls(k) { try { return G.localStorage.getItem(k); } catch (e) { return null; } }
+  // Held back on iPhone and iPad until a named clinician signs the dose data (owner 2026-12-26).
+  function held() { try { return G.Capacitor.getPlatform() === "ios"; } catch (e) { return false; } }
   function on() {
+    if (held()) return false;
     var v = q("neo"); if (v != null) return v;
     return ls(MASTER) !== "0";
   }
@@ -44,7 +47,7 @@
   }
   /* The layer's scripts load only when the master flag is on, so a device with it off pays nothing
    * beyond this file. Order matters (the record and hub first); async=false keeps insertion order. */
-  var VER = "neo3-pm1-iso1-ui3-gir1-lic3-rdf6-uia1";
+  var VER = "neo3-pm1-iso1-ui3-gir1-lic3-rdf6-uia1-asr1";
   var FILES = ["neo-patient", "neo-hub", "neo-dose", "neo-prep", "neo-infusions", "neo-fluids", "neo-growth", "neo-bili", "neo-scores", "neo-ref", "neo-proc", "neo-tdm"];
   var loaded = false;
   function load() {
@@ -53,6 +56,6 @@
     FILES.forEach(function (f) { var s = G.document.createElement("script"); s.src = "/" + f + ".js?v=" + VER; s.async = false; G.document.head.appendChild(s); });
     return true;
   }
-  G.SMD_NEO_FLAGS = { on: on, feature: feature, set: set, load: load, FEATURES: FEATURES, MASTER: MASTER, FILES: FILES, VER: VER };
+  G.SMD_NEO_FLAGS = { on: on, held: held, feature: feature, set: set, load: load, FEATURES: FEATURES, MASTER: MASTER, FILES: FILES, VER: VER };
   load();
 })(typeof window !== "undefined" ? window : globalThis);

@@ -145,3 +145,19 @@ test("cancel line before buying matches the checkout path", () => {
   const s = P.buyCancelView(true);
   assert.equal(s.kind, "store"); assert.equal(s.url, "https://apps.apple.com/account/subscriptions");
 });
+
+test("iOS: PrepNucleus Pro shows Apple's price only once StoreKit returns it, and no daily limit applies before that", async () => {
+  const { default: vm } = await import("node:vm"); const { readFileSync } = await import("node:fs");
+  for (const sold of [false, true]) {
+    let painted = "";
+    const host = { paint: (h) => { painted = h; }, bar: () => "", row: () => "ROW", push: (f) => f(), root: () => null };
+    const w = { document: { querySelector: () => null, querySelectorAll: () => [] }, localStorage: { getItem: () => null, setItem() {} }, location: { search: "" }, setTimeout, fetch: async () => ({ status: 401, json: async () => ({}) }),
+      PREP: { _host: host }, SMD_IAP: { isIOS: () => true, available: () => true, restore() {}, getProducts: async (ids) => (sold ? ids.map((id) => ({ id, price: "\u20b94,911.00" })) : []) } };
+    w.window = w; vm.createContext(w); vm.runInContext(readFileSync(new URL("../prep-pro.js", import.meta.url), "utf8"), w);
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(w.PrepPro.status().enforce, sold); assert.equal(w.PrepPro.homeHtml(host).includes("ROW"), sold);
+    w.PrepPro.openPricing();
+    assert.equal(painted.includes("\u20b94,911.00"), sold); assert.equal(painted.includes("pro-buy"), sold); assert.ok(!/1,499|4,999|pro-refund/.test(painted)); assert.ok(painted.includes("reportaproblem.apple.com"));
+    if (sold) assert.ok(painted.includes("stewardmd.in/terms") && painted.includes("stewardmd.in/privacy") && painted.includes("renews automatically"));
+  }
+});

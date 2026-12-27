@@ -13,7 +13,9 @@ const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const LEVEL = {
   bls: "mbbs", als: "mbbs", anaphylaxis: "mbbs", paedarrest: "mbbs",
   cico: "resident", last: "resident", mh: "resident", highspinal: "resident",
-  laryngospasm: "resident", bronchospasm: "resident", haemorrhage: "resident", aspiration: "resident"
+  laryngospasm: "resident", bronchospasm: "resident", haemorrhage: "resident", aspiration: "resident",
+  hyperkalaemia: "resident", airembolism: "resident", tension: "resident", oesophageal: "resident",
+  obsairway: "resident", vagal: "resident", massivepe: "resident", turp: "resident"
 };
 const IDS = Object.keys(LEVEL).sort();
 
@@ -21,7 +23,9 @@ const IDS = Object.keys(LEVEL).sort();
 const CITES = {
   bls: ["adult-cardiac-arrest"], als: ["adult-cardiac-arrest", "post-cardiac-arrest-care"], anaphylaxis: ["anaphylaxis"],
   paedarrest: ["paediatric-cardiac-arrest"], last: ["local-anaesthetic-systemic-toxicity"], mh: ["malignant-hyperthermia"],
-  haemorrhage: ["blood-transfusion"]
+  haemorrhage: ["blood-transfusion"],
+  hyperkalaemia: ["hyperkalaemia", "adult-cardiac-arrest", "rapid-sequence-intubation"], massivepe: ["pulmonary-embolism", "adult-cardiac-arrest"],
+  turp: ["hyponatraemia"], vagal: ["bradycardia-with-pulse", "adult-cardiac-arrest"]
 };
 
 // Every dose, energy and timing the drills teach, pinned to the app's protocol files word for word.
@@ -45,10 +49,25 @@ const PINS = {
   // Guideline-led drills (DAS, AIDAA, textbooks): only their kb-backed doses are pinned.
   highspinal: [["adult-cardiac-arrest", ["1 mg IV", "aiming for 5 minutes", "left uterine displacement"]]],
   laryngospasm: [["paediatric-cardiac-arrest", ["below 60/min"]]],
-  bronchospasm: [["acute-asthma-adult", ["2 g over 20 minutes", "100 mg IV every 6 hours"]], ["anaphylaxis", ["50 micrograms"]]]
+  bronchospasm: [["acute-asthma-adult", ["2 g over 20 minutes", "100 mg IV every 6 hours"]], ["anaphylaxis", ["50 micrograms"]]],
+  hyperkalaemia: [["hyperkalaemia", ["calcium chloride 10% 10 mL IV over 5 minutes", "calcium gluconate 10% 30 mL IV over 10 minutes", "10 units soluble (regular) insulin with 25 g glucose",
+    "50 mL of 50%", "2.2 mmol calcium", "1, 2, 4, 6 and 24 hours"]],
+    ["adult-cardiac-arrest", ["calcium chloride 10% 10 mL IV by rapid bolus", "sodium bicarbonate 8.4% 50 mmol", "separate lines or flush between"]],
+    ["rapid-sequence-intubation", ["burns or crush injury after 24 to 48 hours", "rocuronium 1.2 mg/kg"]]],
+  massivepe: [["pulmonary-embolism", ["no more than about 500 mL", "80 IU/kg IV bolus", "18 IU/kg/h infusion", "0.6 mg/kg over 15 minutes (maximum 50 mg)", "60 to 90 minutes",
+    "100 mg IV over 2 hours", "RV dilatation", "relative contraindications may be accepted"]], ["adult-cardiac-arrest", ["1 mg IV"]]],
+  turp: [["hyponatraemia", ["150 mL 3% sodium chloride IV over 20 minutes", "sodium at 20 minutes", "up to two times", "until sodium has risen by 5 mmol/L",
+    "10 mmol/L in the first 24 hours", "at 6 and 12 hours"]]],
+  vagal: [["bradycardia-with-pulse", ["500 micrograms", "repeated to a total of 3 mg", "1 mg IV bolus every 3 to 5 minutes", "2 to 10 micrograms/min", "pacing-capable"]],
+    ["adult-cardiac-arrest", ["1 mg IV or IO", "every 3 to 5 minutes", "50 to 100 microgram increments"]]],
+  tension: [["spontaneous-pneumothorax", ["Do not wait for an X-ray", "clamp a bubbling drain", "underwater seal"]], ["adult-cardiac-arrest", ["tension pneumothorax"]]],
+  oesophageal: [["rapid-sequence-intubation", ["No trace, wrong place", "two-point check", "sustained exhaled CO2 on waveform capnography", "the tube pass the cords"]],
+    ["adult-cardiac-arrest", ["oesophagus until proven otherwise"]]],
+  obsairway: [["rapid-sequence-intubation", ["end-tidal O2 of 0.9", "second-generation"]]],
+  airembolism: [["adult-cardiac-arrest", ["1 mg IV or IO", "every 3 to 5 minutes"]]]
 };
 
-test("all twelve drills exist and nothing else is in narke/drill", () => assert.deepEqual(drillIds("narke"), IDS));
+test("all twenty drills exist and nothing else is in narke/drill", () => assert.deepEqual(drillIds("narke"), IDS));
 
 test("narke-models/drill-core.js is a byte-identical copy of tokos-models/drill-core.js", () =>
   assert.equal(read("narke-models/drill-core.js"), read("tokos-models/drill-core.js"), "run node tools/tokos-build-drills.mjs --host narke"));

@@ -57,3 +57,16 @@
 - Never put "narke" in an engine file (`test/specialty-engine.test.mjs`).
 
 - **Iso figure (2026-10-12):** see [[Iso Figures]] for the isometric equipment figure shown here, its flag `smd_iso` and tests.
+
+## Patient audio guide (flag `smd_narke_patient_audio`, default OFF)
+- **What:** bedside read-aloud for patients and parents: pick a language (en, hi, bn, ta, te, mr) and a script
+  (consent explainer for adults, fasting for children, fasting for adults); the phone reads it sentence by sentence
+  with the sentence highlighted. Listed on the Test hub (`host.registerSim({id: "patient-audio"})`) only when the flag is on.
+- **Turn on:** localStorage `smd_narke_patient_audio = "1"` (reload the app), or `?narke_audio=1` for one load.
+- **Files:** `narke-audio.js` / `narke-audio.css` (in the loader's JS/CSS lists), data `narke/guide/patient-audio.json`
+  (`review: "ai_drafted"` shows "Draft text, awaiting clinical and language review").
+- **Voice:** native `@capacitor-community/text-to-speech` in the app (the Android WebView has no speechSynthesis), else
+  `window.speechSynthesis`. `isLanguageSupported` decides the "no voice for this language" note. Pause = stop that keeps
+  the sentence. No network beyond the bundled JSON.
+- **Tests:** `test/narke-audio.test.mjs`; browser `test/run-narke-audio-ui.mjs` (stubbed speechSynthesis; free `PORT=`, `CHROME_PORT=`).
+- **Open:** clinical review of all three scripts; native-speaker review of bn, ta, te, mr; device check of the native voice path.

@@ -23,7 +23,7 @@ test("every app tier is on the site at the app's monthly, annual and struck pric
 });
 
 test("add-ons match the app", () => {
-  assert.equal(rows["Physician Onco"].m, rs(P.addons.onco.amount));
+  assert.equal(rows["Onco add-on"].m, rs(P.addons.onco.amount));
   assert.equal(rows["Extra clinic"].m, rs(P.addons.clinic.amount));
 });
 
