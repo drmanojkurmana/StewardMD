@@ -7782,7 +7782,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (isShort && toks.length <= 2) {
         var _clinSignal = false;
         try { _clinSignal = !!(window.MaiKScope && MaiKScope.classify(n).medical); } catch (e) { _clinSignal = false; }
-        if (!_clinSignal) return { kind: "clarify" };
+        if (!_clinSignal) return { kind: "clarify", unknown: true };   // a word nobody recognised: may be misspelt
       }
       return { kind: "clinical" };
     }
@@ -9092,8 +9092,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         : ((window.SMD_MaiK && SMD_MaiK.sourceList) ? SMD_MaiK.sourceList(pkg).map(function (s) { return s.title; })
           : ((window.SMD_MaiK && SMD_MaiK.sourceTitles) ? SMD_MaiK.sourceTitles(pkg.retrieved || []) : []));
       srcArr = srcArr.map(function (t) { return String(t).replace(/^standard textbooks:\s*/i, ""); });   // one entry per [n], so never merged here
+      // The server sends the real book or guideline behind each entry; the app's own data has no book names.
+      var _realNames = !!(r && !(r.refs && r.refs.length) && !_refLine && Array.isArray(r.sourceNames) && r.sourceNames.length);
+      if (_realNames) srcArr = _cite2On ? r.sourceNames.filter(function (t, i, a) { return a.indexOf(t) === i; }) : r.sourceNames.slice();
       var bookSvg = MK.book;
-      var _plainSrcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + '<span>Reference</span><span class="maik-src-n">' + srcArr.length + '</span></summary><ol' + (r && r.refs && r.refs.length ? ' class="smd-books-keep"' : '') + '>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
+      var _plainSrcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + '<span>Reference</span><span class="maik-src-n">' + srcArr.length + '</span></summary><ol' + (_realNames || (r && r.refs && r.refs.length) ? ' class="smd-books-keep"' : '') + '>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
       var srcHTML = _plainSrcHTML;
       var gradeHTML = "";
       if (_cite2On) {
@@ -10297,7 +10300,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       } catch (e) {}
       return { question: n.indexOf(base) >= 0 ? q : p.name + ": " + q, retrieval: p.name + " " + q, topic: p.name };
     }
-    function maikSendRest(q, fromDrugAsk, lazyDone) {
+    function maikSendRest(q, fromDrugAsk, lazyDone, spelt) {
       if (!lazyDone && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
         var _need = [];
         if (SMD_LAZY_BOOT.isLazy("calculators") && !SMD_LAZY_BOOT.loaded("calculators")) _need.push(SMD_LAZY_BOOT.load("calculators"));
@@ -10413,6 +10416,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (route.kind === "patient") {
         q = maikStripIds(q);   // a hospital ID never reaches the model (the old redirect kept these messages on the phone)
         if (!fromDrugAsk && !MAIK_PT_ASK.test(q) && !body.querySelector(".maik-ptask") && maikPtAskOn()) { maikPatientCard(q); return; }
+      }
+      // "Acanthodis Nugrixans" got "Could you tell me the condition" twice (owner, 2026-12-27). Correct the
+      // spelling on the phone first and say so; a word still unknown goes to MaiK, never back to the doctor.
+      if (route.kind === "clarify" && route.unknown && /[a-z]{5}/i.test(q)) {
+        var _drugQ = false; try { _drugQ = SMD_DRUGLINK.drugsIn(q).length > 0; } catch (e) {}   // a drug name is never turned into a disease
+        if (!spelt && !_drugQ && window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.fixTerm) {
+          SMD_MAIK_ENGINE.fixTerm(q).then(null, function () { return { term: q, from: null }; }).then(function (ft) {
+            if (ft.from) bubble("ai", maikFixedLine(ft.term));
+            _maikSkipEdge = _skipEdge;
+            maikSendRest(ft.from ? ft.term : q, fromDrugAsk, true, true);
+          });
+          return;
+        }
+        if (!(maikV2() && _maikTopic && _maikTopic.topic)) { runClinical(q, q, "concise", active, maikCanonTopic(q)); return; }
       }
       if (route.kind === "clarify") {
         // Mid-conversation, a short unrecognised phrase ("Glasgow-Blatchford", "Rockall", "endoscopy
