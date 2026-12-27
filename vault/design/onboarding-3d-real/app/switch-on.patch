@@ -1,0 +1,338 @@
+diff --git a/index.html b/index.html
+index 29a9c6ed2..68bde12ba 100644
+--- a/index.html
++++ b/index.html
+@@ -2747,7 +2747,7 @@ window.openExternal = function (u) {
+ <!-- Guided tour (SMD_TOUR): first-run interactive onboarding + one-time contextual tips.
+      Additive/flag-gated (smd_onboarding_tour, default ON; ?tour=0 disables). Loads after
+      home.js + account.js so it can read the home DOM and the signed-in account. Returning users defer it until replay. -->
+-<script>/* smd_lazy_boot: Onboarding scripts (returning users only) */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("onboard",["/onboarding.js?v=logo1003-guides1-demo1-energy1-bugs1-help1-font1-dd2-sb1-ob2v1-pre1-asr3-dsh1-wh1","/onboard-tales.js?v=tales2prob1-paywallcut2-oto1-psy1","/onboard-story.js?v=story2-ob2-pre1-persona5-prob2-flow2-tap1-teal3-swarm3","/welcome-hero.js?v=wh4","/onboard-3d.js?v=ob3d3-loader1-capsule1","/onboard-v2.js?v=ob3d1-ob2v3-pre2-persona4-flow2-glass1-teal1-cover1-tryit1-white1-ref1-notester1-paywallcut1-wh2","/onboard-case.js?v=case1-pre1-persona3-flow1-chev2-white1-lt1-nosel1","/onboard-persona.js?v=persona4-wow1-white1-cb1-paywallcut2-oto1-psy1","/onboard-demos.js?v=demos6-flow1-chev1-tools1-white1-cbw1-nosel1-vancrate1"]);</script>
++<script>/* smd_lazy_boot: Onboarding scripts (returning users only) */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("onboard",["/onboarding.js?v=logo1003-guides1-demo1-energy1-bugs1-help1-font1-dd2-sb1-ob2v1-pre1-asr3-dsh1-wh1","/onboard-tales.js?v=tales2prob1-paywallcut2-oto1-psy1-ost1-acc1","/onboard-story.js?v=story2-ob2-pre1-persona5-prob2-flow2-tap1-teal3-swarm3","/welcome-hero.js?v=wh4","/onboard-3d.js?v=ob3d5-live1","/onboard-v2.js?v=ob3d1-ob2v3-pre2-persona4-flow2-glass1-teal1-cover1-tryit1-white1-ref1-notester1-paywallcut1-wh2","/onboard-case.js?v=case1-pre1-persona3-flow1-chev2-white1-lt1-nosel1","/onboard-persona.js?v=persona4-wow1-white1-cb1-paywallcut2-oto1-psy1-maik1","/onboard-demos.js?v=demos6-flow1-chev1-tools1-white1-cbw1-nosel1-vancrate1"]);</script>
+ <!-- Global haptics (SMD_HAPTICS): tactile feedback on every interactive tap. Additive; uses
+      @capacitor/haptics on iOS, SmdDevice system haptics on Android, no-op on web. Pref smd_haptics
+      (default ON; ?haptics=0 disables). Loads after native-bridge so Capacitor.Plugins exists. -->
+diff --git a/onboard-3d.js b/onboard-3d.js
+index 9150b5d64..a1f27e631 100644
+--- a/onboard-3d.js
++++ b/onboard-3d.js
+@@ -5,21 +5,17 @@
+    onboard-v2.js. It hands back { role, specialty, first, tools } (tools are home.js acts) and leaves.
+    Before sign-in the "Sign in" pill of onboard-v2.js stays on top of it, as on every other screen.
+ 
+-   Falls back to the steps it replaces, so nobody is ever stuck: switched off, no WebGL 2, a phone with little memory,
+-   reduced motion, not ready within READY_MS, an error before it is ready, or a lost graphics context that stays lost.
++   Since 2026-12-27 it is a live 3D place with real light: true shapes, coloured by light worked out beforehand (onboard-3d/, bundled
++   with the app; each place loads only when its role is picked). Falls back to the steps it replaces, so nobody is ever stuck:
++   switched off, no 3D graphics, not ready within READY_MS, or an error before it is ready.
+    Flag smd_ob3d, default ON: localStorage "0" or ?ob3d=0 turns it off, "1" or ?ob3d=1 forces it on. */
+ (function (G) {
+   "use strict";
+   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
+-  var READY_MS = 12000, SRC = "/onboard-3d.html?v=ob3d2-capsule1", ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
++  var READY_MS = 15000, SRC = "/onboard-3d.html?v=ob3d5-live1", ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
+ 
+-  // on: the flag ("1", "0" or null). env: { webgl2, memory (GB, or undefined when the phone does not say), still }.
+-  function allowed(on, env) {
+-    if (on === "0") return false;
+-    if (!env.webgl2) return false;
+-    if (on === "1") return true;
+-    return !(env.memory && env.memory < 3) && !env.still;
+-  }
++  // on: the flag ("1", "0" or null). A phone that cannot draw 3D says so by itself (the page throws before it is ready) and gets the older steps.
++  function allowed(on) { return on !== "0"; }
+   // Nothing from the frame is trusted as it comes: a known role, a short text, plain act ids.
+   function clean(d) {
+     if (!d || ROLES.indexOf(d.role) < 0) return null;
+@@ -30,20 +26,11 @@
+   var PURE = { allowed: allowed, clean: clean, ROLES: ROLES };
+   if (NODE) { module.exports = PURE; return; }
+ 
+-  var D = G.document, box = null, frame = null, timer = 0, settle = null, gl = null;
++  var D = G.document, box = null, frame = null, timer = 0, settle = null;
+   function flag() {
+     try { var q = (G.location.search.match(/[?&]ob3d=([^&]+)/) || [])[1]; if (q != null) return q === "0" ? "0" : "1"; return G.localStorage.getItem("smd_ob3d"); } catch (e) { return null; }
+   }
+-  function webgl2() {
+-    if (gl !== null) return gl;
+-    try { var x = D.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }); gl = !!x; var l = x && x.getExtension("WEBGL_lose_context"); if (l) l.loseContext(); } catch (e) { gl = false; }
+-    return gl;
+-  }
+-  function can() {
+-    var f = flag(), still = false; if (f === "0") return false;
+-    try { still = G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+-    return allowed(f, { webgl2: webgl2(), memory: G.navigator && G.navigator.deviceMemory, still: still });
+-  }
++  function can() { return allowed(flag()); }
+   // The Display setting shrinks or grows the whole page (home.js: documentElement.style.zoom). Safari does not pass that on
+   // into a frame, which then comes out too large for its box, so it is cancelled on ours (as fig-viewer.js does).
+   function unzoom() { var z = parseFloat(D.documentElement.style.zoom) || 1; return z === 1 ? "" : String(1 / z); }
+@@ -63,22 +50,15 @@
+     if (!D.getElementById("smdOb3dLoaderCss")) {
+       var st = D.createElement("style"); st.id = "smdOb3dLoaderCss";
+       st.textContent =
+-        "@property --smdPct{syntax:'<integer>';initial-value:0;inherits:false}" +
+-        "@keyframes smdOb3dFill{0%{transform:translateY(102%)}55%{transform:translateY(38%)}100%{transform:translateY(10%)}}" +
+-        "@keyframes smdOb3dCount{0%{--smdPct:0}55%{--smdPct:62}100%{--smdPct:90}}" +
+-        "@keyframes smdOb3dGlow{0%{opacity:.25;transform:scale(.82)}100%{opacity:.85;transform:scale(1.12)}}" +
++                "@keyframes smdOb3dGlow{0%{opacity:.25;transform:scale(.82)}100%{opacity:.85;transform:scale(1.12)}}" +
+         "@keyframes smdOb3dWave{from{transform:translateX(0)}to{transform:translateX(-2.55px)}}" +
+         "@keyframes smdOb3dSweep{0%{transform:translateX(-160%) skewX(-16deg);opacity:0}18%{opacity:1}55%,100%{transform:translateX(280%) skewX(-16deg);opacity:0}}" +
+         "@keyframes smdOb3dBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}" +
+         "#smdOb3dLoader .stage{animation:smdOb3dBreathe 3.6s ease-in-out infinite;will-change:transform}" +
+         "#smdOb3dLoader .glow{animation:smdOb3dGlow 6s cubic-bezier(.22,.61,.21,1) forwards;will-change:transform,opacity}" +
+-        "#smdOb3dLoader .fill{animation:smdOb3dFill 6s cubic-bezier(.22,.61,.21,1) forwards;will-change:transform}" +
++        "#smdOb3dLoader .fill{transform:translateY(calc((1 - var(--p,0)) * 102%));transition:transform .45s cubic-bezier(.22,.61,.21,1);will-change:transform}" +
+         "#smdOb3dLoader .wave{animation:smdOb3dWave 1.5s linear infinite;will-change:transform}" +
+         "#smdOb3dLoader .sweep{animation:smdOb3dSweep 3.4s ease-in-out infinite;will-change:transform,opacity}" +
+-        "#smdOb3dLoader .pct{counter-reset:smdPct var(--smdPct);animation:smdOb3dCount 6s cubic-bezier(.22,.61,.21,1) forwards}" +
+-        "#smdOb3dLoader .pct::after{content:counter(smdPct) '%'}" +
+-        "#smdOb3dLoader.done .fill{animation:none;transform:translateY(0);transition:transform .38s cubic-bezier(.22,.61,.21,1)}" +
+-        "#smdOb3dLoader.done .pct{animation:none;--smdPct:100}" +
+         "#smdOb3dLoader.done .stage{animation:smdOb3dSettle .55s cubic-bezier(.22,.61,.21,1)}" +
+         "@keyframes smdOb3dSettle{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}" +
+         "#smdOb3dLoader.done .glow{animation:none;opacity:1;transform:scale(1.22);transition:all .45s ease}" +
+@@ -86,7 +66,7 @@
+       D.head.appendChild(st);
+     }
+     loader = D.createElement("div"); loader.id = "smdOb3dLoader";
+-    loader.setAttribute("role", "status"); loader.setAttribute("aria-live", "polite"); loader.setAttribute("aria-label", "Loading the 3D tour");
++    loader.setAttribute("role", "status"); loader.setAttribute("aria-live", "polite"); loader.setAttribute("aria-label", "Loading the tour");
+     loader.style.cssText = "position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fffaf0;text-align:center;padding:32px;font-family:inherit;transition:opacity .35s ease;background:linear-gradient(180deg,#052b28 0%,#0a4a44 36%,#14665c 60%,#9fc4ba 84%,#f3ead8 100%)";
+     var svg = "<svg width='132' height='150' viewBox='-2.55 -2.85 5.1 5.7' aria-hidden='true' style='display:block;overflow:visible;filter:drop-shadow(0 18px 28px rgba(2,26,24,.45))'>" +
+       "<defs><clipPath id='smdMarkClip'><path d='" + MARK_PATH + "'/></clipPath>" +
+@@ -104,18 +84,24 @@
+       "<div class='glow' style='position:absolute;top:-46px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.42) 0%,rgba(245,158,11,.16) 42%,transparent 68%);pointer-events:none'></div>" +
+       "<div style='position:relative;overflow:hidden;border-radius:28px;padding:6px 10px'><div class='sweep' style='position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.20),transparent);pointer-events:none;z-index:1'></div>" + svg + "</div>" +
+       "<div class='pct' style='margin-top:26px;font-size:40px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.4px;text-shadow:0 2px 14px rgba(2,26,24,.35)'></div>" +
+-      "<div style='margin-top:12px;font-size:15.5px;font-weight:600;letter-spacing:.2px'>Preparing your 3D tour</div>" +
+-      "<div data-slow style='margin-top:6px;font-size:13px;opacity:.8;max-width:260px;line-height:1.45'>Building your capsule and tools.</div>" +
+-      "<button type='button' data-skip style='display:none;margin-top:18px;padding:11px 20px;border-radius:99px;border:1px solid rgba(255,250,240,.55);background:rgba(255,250,240,.10);color:#fffaf0;font-size:14.5px;font-weight:600'>Continue without 3D</button></div>";
++      "<div style='margin-top:12px;font-size:15.5px;font-weight:600;letter-spacing:.2px'>Preparing your tour</div>" +
++      "<div data-slow style='margin-top:6px;font-size:13px;opacity:.8;max-width:260px;line-height:1.45'>Getting the places ready.</div>" +
++      "<button type='button' data-skip style='display:none;margin-top:18px;padding:11px 20px;border-radius:99px;border:1px solid rgba(255,250,240,.55);background:rgba(255,250,240,.10);color:#fffaf0;font-size:14.5px;font-weight:600'>Continue without it</button></div>";
+     loader.querySelector("[data-skip]").addEventListener("click", function () { end(null); });
+-    box.appendChild(loader);
++    box.appendChild(loader); progress(0.05);
+     slowTimer = G.setTimeout(function () {
+       if (!loader) return;
+-      var s = loader.querySelector("[data-slow]"); if (s) s.textContent = "Still loading. You can keep waiting, or continue without the 3D tour.";
++      var s = loader.querySelector("[data-slow]"); if (s) s.textContent = "Still loading. You can keep waiting, or continue without the tour.";
+       var b = loader.querySelector("[data-skip]"); if (b) b.style.display = "block";
+     }, 6500);
+   }
++  // p: 0 to 1, told by the page as its pictures arrive (it used to be a timer, which said nothing true).
++  function progress(p) {
++    if (!loader || typeof p !== "number" || !(p >= 0)) return; p = Math.min(1, p);
++    loader.style.setProperty("--p", String(p)); loader.querySelector(".pct").textContent = Math.round(p * 100) + "%";
++  }
+   function hideLoader() {
++    progress(1);
+     G.clearTimeout(slowTimer);
+     if (loader) { var l = loader; loader = null; l.classList.add("done"); l.style.pointerEvents = "none";
+       G.setTimeout(function () { l.style.opacity = "0"; }, 400);
+@@ -144,7 +130,9 @@
+       box.style.cssText = "position:fixed;inset:0;z-index:2147482100;background:#0b3b3a;transition:opacity .35s ease";
+       var up = false;
+       G.SMD_OB3D_HOST = {
+-        pre: !!(o && o.pre), insets: insets,
++        pre: !!(o && o.pre), insets: insets, progress: progress,
++        // where the full-size places load from: "" = inside the app (default); or a folder on the app's own server, ending in "/"
++        places: typeof G.SMD_OB3D_PLACES === "string" ? G.SMD_OB3D_PLACES : "",
+         haptics: function () { return G.SMD_HAPTICS || null; },
+         ready: function () { up = true; G.clearTimeout(timer); hideLoader(); try { frame.contentWindow.focus(); } catch (e) {} },
+         done: function (d) { end(clean(d)); },
+diff --git a/onboard-persona.js b/onboard-persona.js
+index 357593395..30a38399b 100644
+--- a/onboard-persona.js
++++ b/onboard-persona.js
+@@ -107,7 +107,7 @@
+     "Radiodiagnosis": ["atlas", "thorex"], "Respiratory Medicine": ["thorex", "narke"], "Nephrology": ["dosecalc", "electrolytes"],
+     "Endocrinology": ["insulin"], "Infectious Diseases": ["antibiogram", "syndromes"], "Microbiology": ["antibiogram", "syndromes"],
+     "Pharmacology": ["interactions", "drugmenu"], "Psychiatry": ["psyche", "drugmenu", "interactions"], "Anatomy": ["atlas"],
+-    "Neonatology": ["neo"], "Emergency Medicine": ["codeblue", "icu"], "Critical Care Medicine": ["icu", "narke"],
++    "Orthopaedics": ["osteon"], "Neonatology": ["neo"], "Emergency Medicine": ["codeblue", "icu"], "Critical Care Medicine": ["icu", "narke"],
+     "Ophthalmology": ["ophthalmos", "retinalscan"], "Anaesthesiology": ["narke"], "Otorhinolaryngology (ENT)": ["otos", "surgx"], "Obstetrics & Gynaecology": ["tokos"]
+   };
+   // What residents and consultants add: the thesis and logbook for residents, the patients after discharge for consultants.
+@@ -130,7 +130,10 @@
+     // Owner 2026-12-05: "add code blue story in all": every toolkit carries Code Blue, at most 7th (the toolkit
+     // shows seven), and wowOrder() lifts it near the top of the list because it has a playable example.
+     var list = uniq(own.slice(0, 3).concat(add, ["codeblue"], own.slice(3), EVERYDAY));
+-    return list.slice(0, max || 8);
++    list = list.slice(0, max || 8);
++    // Owner 2026-12-27 ("fix all"): Ask MaiK is the one tool every doctor uses, so no toolkit goes without it.
++    if (list.indexOf("askai") < 0) list[list.length - 1] = "askai";
++    return list;
+   }
+ 
+   /* Pro, honestly: only features that are paid in the app today (onboard-v2.js BUDGET "P" items), worded for the
+diff --git a/onboard-tales.js b/onboard-tales.js
+index 9f97ee6d8..9b9d10b29 100644
+--- a/onboard-tales.js
++++ b/onboard-tales.js
+@@ -26,7 +26,7 @@
+       s: [["ctg", "<em>1:05 AM.</em> Labour room.", "The CTG has changed."], ["baby", "Is this baby coping?", "And after the birth, is she bleeding?"], ["book", "Tokós teaches CTG on real patterns,", "and the doses you check in the labour room."]] },
+     "Anaesthesiology": { tools: ["narke", "icu", "codeblue", "dosecalc", "electrolytes"], demo: "anaes",
+       s: [["baby", "<em>9:40 AM.</em> OT 3.", "Spinal for an emergency caesarean."], ["lungs", "<em>2:10 PM.</em> ICU, bed 3.", "ARDS. Set the ventilator."], ["wave", "Anaesthetica teaches the drugs and the ventilator,", "Code Blue runs the arrest."]] },
+-    "Orthopaedics": { tools: ["surgx", "atlas", "dictate", "docs", "drugmenu"], demo: null,
++    "Orthopaedics": { tools: ["osteon", "surgx", "atlas", "dictate", "docs", "drugmenu"], demo: null,
+       s: [["bone", "<em>11 PM.</em> Casualty.", "Fall from a bike. Closed fracture, shaft of femur."], ["clipboard", "Fixation tomorrow.", "Clot prophylaxis, consent, the implant checklist."], ["scalpel", "SURGx keeps the checklist and the OT note.", "RadioAnatome shows the anatomy on CT."]] },
+     "Radiodiagnosis": { tools: ["atlas", "thorex", "kardiox", "askai", "guidelines"], demo: null,
+       s: [["ribs", "The reporting room.", "A chest X-ray from casualty, marked urgent."], ["target", "A thin line at the right apex.", "Pneumothorax, or a skin fold?"], ["eye", "ThoreX AI gives a second read on the film.", "RadioAnatome maps anatomy on CT and MRI."]] },
+@@ -165,6 +165,7 @@
+     ophthalmos: ["Ophthalmós", [["eye", "Fundus, OCT, slit lamp, fields.", "Every eye image."], ["book", "Learned on real images,", "with every sign named."], ["check", "Then grade the next one", "yourself."]]],
+     tokos: ["Tokós", [["ctg", "CTG and O&G,", "learned by doing."], ["baby", "Baseline, variability,", "decelerations, the category."], ["check", "On real patterns,", "before the labour room asks you."]]],
+     psyche: ["Psychē", [["target", "An agitated patient:", "what to do first."], ["pill", "Blood tests and depots,", "on the right day."], ["check", "Tests to do on the phone.", ""]]],
++    acctools: ["Bedside tools", [["clipboard", "Counting drops with a watch?", "Tap once for each one."], ["wave", "Breaths, pulses, drips,", "and up to 8 ward timers."], ["check", "All in one place,", "at the bedside."]]],
+     osteon: ["Ostéon", [["target", "A limb in danger:", "what to do first."], ["joint", "Tap the bone,", "see what is acceptable."], ["check", "Plaster off, wires out,", "on the right day."]]],
+     neuron: ["Neûron", [["target", "Cut a pathway,", "watch the signs."], ["eye", "Examine the patient,", "mark the lesion."], ["check", "Neurology learned by doing.", ""]]],
+     otos: ["Otós", [["target", "Hearing, balance,", "the ear and the larynx."], ["eye", "Test, steer the scope,", "read the eye movements."], ["check", "ENT learned by doing.", ""]]],
+diff --git a/scripts/build-www.sh b/scripts/build-www.sh
+index 7daa5b138..1d59b4411 100644
+--- a/scripts/build-www.sh
++++ b/scripts/build-www.sh
+@@ -18,6 +18,10 @@ for f in index.html onboard-3d.html privacy.html terms.html disclaimer.html supp
+   [ -f "$f" ] && cp "$f" "$WWW/"
+ done
+ 
++# The buildings, rooms and tools of onboard-3d.html (made by vault/design/onboarding-3d/ship-app.mjs). All of them ship with the app,
++# so the tour also works with no internet on first open.
++mkdir -p "$WWW/onboard-3d" && cp -R onboard-3d/. "$WWW/onboard-3d/"
++
+ # ── 2. All root app JS (buildless app), minus the Capacitor config itself ─────
+ for f in *.js; do
+   case "$f" in
+diff --git a/test/onboard-3d.test.mjs b/test/onboard-3d.test.mjs
+index 47505bd61..83ded3a6f 100644
+--- a/test/onboard-3d.test.mjs
++++ b/test/onboard-3d.test.mjs
+@@ -1,9 +1,31 @@
+ // The 3D onboarding's app side (onboard-3d.js): who gets it, what is accepted from its frame, and that it is wired and shipped.
+-import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { createRequire } from "node:module";
++import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync, readdirSync, statSync } from "node:fs"; import { createRequire } from "node:module";
+ const req = createRequire(import.meta.url), O = req("../onboard-3d.js"), P = req("../onboard-persona.js"), rd = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
+-test("the off switch wins, and a phone that cannot draw it never gets it", () => {
+-  assert.equal(O.allowed(null, { webgl2: true }), true); assert.equal(O.allowed("0", { webgl2: true }), false); assert.equal(O.allowed("1", { webgl2: false }), false);
+-  assert.equal(O.allowed(null, { webgl2: true, memory: 2 }), false); assert.equal(O.allowed(null, { webgl2: true, memory: 4 }), true); assert.equal(O.allowed(null, { webgl2: true, still: true }), false);
++const ob = (f) => new URL("../onboard-3d/" + f, import.meta.url), src = (f) => rd("vault/design/onboarding-3d/src/" + f);
++test("only the off switch keeps it away", () => {
++  assert.equal(O.allowed(null), true); assert.equal(O.allowed("1"), true); assert.equal(O.allowed("0"), false);
++});
++test("every building, room and corridor the page can walk into is in the app, whole", () => {
++  const main = src("main.js"), rooms = src("data.js").match(/ROOMS = \{[\s\S]*?\};/)[0], dirs = new Set(readdirSync(ob("")).filter((d) => d !== "models"));
++  const want = new Set([...[...(main.match(/walkFor = \{[^}]*\}/)[0] + main.match(/WING = \{[^}]*\}/)[0]).matchAll(/'([a-z][a-z-]+)'(?!:)/g)].map((m) => m[1]), ...[...rooms.matchAll(/: \['([a-z]+)', '[^']*'(?:, '([a-z]+)')?/g)].flatMap((m) => m.slice(1).filter(Boolean)), "duty"]);
++  assert.ok(want.size >= 27, "the page names its places: " + [...want]); for (const w of want) assert.ok(dirs.has(w), "place missing from onboard-3d/: " + w);
++  for (const d of dirs) { const J = JSON.parse(readFileSync(ob(d + "/place.json"), "utf8")), light = readFileSync(ob(d + "/light.bin")), end = Math.max(...Object.values(J.pack).map(([a, n]) => a + n));
++    assert.equal(J.bin, 1, d); assert.equal(light.length, end, d + ": light.bin is cut short"); assert.equal(readFileSync(ob(d + "/shapes.bin")).length, J.size["shapes.bin"], d);
++    for (const k in J.keys) for (const f of [`v-${k}.webp`, `z-${k}.webp`]) { const [a, n] = J.pack[f]; assert.equal(light.toString("latin1", a, a + 4), "RIFF", d + " " + f); assert.ok(n > 60, d + " " + f); } }
++});
++test("every tool in the app has its own real object, and the six buildings are there", () => {
++  const has = new Set(readdirSync(ob("models"))), h = rd("home.js"), a0 = h.indexOf("var HOME_TOOLS = ["), app = [...h.slice(a0, h.indexOf("\n  ];", a0)).matchAll(/^\s*\{ act: "(\w+)"/gm)].map((m) => m[1]);
++  const acts = [...src("data.js").matchAll(/\['([a-z0-9]+)', '[^']+'\]/g)].map((m) => m[1]); assert.deepEqual([...acts].sort(), [...app].sort(), "every tool in the app has its place here");
++  for (const a of app) for (const f of [`t-${a}2.bin`, `t-${a}.webp`, `t-${a}_sh.webp`]) assert.ok(has.has(f), f);
++  for (const b of ["college", "hospital", "hospnight", "phc", "tower", "clinic", "cancer"]) for (const f of [b + "2.bin", b + ".webp", b + "_env.webp"]) assert.ok(has.has(f), f);
++});
++test("the app copies all of it, and it stays under its size limit", () => {
++  assert.match(rd("scripts/build-www.sh"), /cp -R onboard-3d\/\. "\$WWW\/onboard-3d\/"/); const size = (u) => readdirSync(u, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? size(new URL(e.name + "/", u)) : statSync(new URL(e.name, u)).size), 0);
++  const mb = size(ob("")) / 1e6; assert.ok(mb < 75, mb.toFixed(1) + " MB");
++});
++test("the role never changes by itself, and Ask MaiK is in every toolkit", () => {
++  const m = src("main.js"); for (const x of m.matchAll(/setInterval\([\s\S]{0,900}?, \d+\)/g)) assert.ok(!/setRole\(|turn\(/.test(x[0]), "a timer changes the role");
++  for (const r of P.ROLES) for (const s of P.needsSpecialty(r.id) ? P.TOP_SPECS : [""]) assert.ok(P.toolsFor(r.id, s).includes("askai"), r.id + " " + s);
+ });
+ test("only known roles and plain act ids come through", () => {
+   assert.equal(O.clean(null), null); assert.equal(O.clean({ role: "admin" }), null);
+diff --git a/test/onboard-persona.test.mjs b/test/onboard-persona.test.mjs
+index a424bd0ba..c91f66118 100644
+--- a/test/onboard-persona.test.mjs
++++ b/test/onboard-persona.test.mjs
+@@ -36,7 +36,7 @@ test("every specialty in the profile list maps to a family with a story and a de
+ test("the specialty's own module comes first", () => {
+   const first = (r, s) => P.toolsFor(r, s)[0];
+   assert.equal(first("resident", "Ophthalmology"), "ophthalmos");
+-  assert.equal(first("resident", "Orthopaedics"), "surgx");
++  assert.equal(first("resident", "Orthopaedics"), "osteon");
+   assert.equal(first("resident", "Anaesthesiology"), "narke");
+   assert.equal(first("consultant", "Obstetrics & Gynaecology"), "tokos");
+   assert.equal(first("resident", "Neonatology"), "neo");
+diff --git a/test/run-onboard-3d-ui.mjs b/test/run-onboard-3d-ui.mjs
+index 37ef1f459..276971035 100644
+--- a/test/run-onboard-3d-ui.mjs
++++ b/test/run-onboard-3d-ui.mjs
+@@ -1,37 +1,42 @@
+-/* Headless, in the real app page: the 3D onboarding before sign-in. Needs a graphics chip (WebGL 2 without a slow fallback).
+- *   1. Fresh install: it opens after the brand intro with Sign in on top; role, a tool's story, save, Continue -> the Pro step -> sign-in; role and first tool kept.
+- *   2. Another specialty, and Sign in, hand over to the steps it replaces.   3. Off switch and no WebGL 2: "Who are you?" as before.
+- * Run: node test/serve.mjs . 8962 & node test/run-onboard-3d-ui.mjs */
++/* Headless, in the real app page: the 3D onboarding before sign-in.
++ *   1. Fresh install: it opens after the brand intro with Sign in on top; role, specialty, a tool's story, save, Continue -> the Pro step -> sign-in; role and first tool kept.
++ *   2. Skip and Sign in hand over to the steps it replaces.   3. Off switch: "Who are you?" as before. No 3D graphics: the older steps.   4. A lost building never leaves anyone stuck.
++ * Run: node test/serve.mjs . 8962 & NODE_PATH=<folder with playwright, or playwright-core and @sparticuz/chromium> node test/run-onboard-3d-ui.mjs [1,2,3,4] */
+ import { createRequire } from "node:module";
+-const { chromium } = createRequire(process.env.NODE_PATH ? process.env.NODE_PATH + "/" : "/usr/lib/node_modules/")("playwright");
+-const BASE = process.env.BASE || "http://127.0.0.1:8962/index.html", SHOT = process.env.SHOT; let fails = 0; const ok = (c, m, x = "") => { console.log((c ? "PASS " : "FAIL ") + m, c ? "" : x); if (!c) fails++; };
+-const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=metal", "--ignore-gpu-blocklist", "--enable-gpu"] });
+-async function open(path = "", seed = {}, init = "") {
+-  const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); await c.addInitScript((s) => { for (const k in s) localStorage.setItem(k, s[k]); }, seed); if (init) await c.addInitScript(init);
+-  const p = await c.newPage(); p._errs = []; p.on("pageerror", (e) => p._errs.push(String(e).slice(0, 200))); await p.goto(BASE + path); await p.waitForTimeout(1500); await p.evaluate(() => { const s = document.getElementById("introPosterSkip"); if (s) s.click(); }); return p;
+-}
+-const frame = async (p) => { await p.waitForSelector("#smdOb3d iframe", { timeout: 15000 }); const f = await (await p.$("#smdOb3d iframe")).contentFrame(); await f.waitForFunction("window.__ready", null, { timeout: 15000 }); return f; };
+-const shot = (p, n) => SHOT ? p.screenshot({ path: `${SHOT}/${n}.png` }) : 0, click = (f, s) => f.locator(s).first().dispatchEvent("click");
+-{
+-  const p = await open("", {}, "window.__h = []; const t = setInterval(() => { if (window.SMD_HAPTICS && !window.SMD_HAPTICS.__w) { for (const k of ['light','medium','heavy','success','warning','selection']) window.SMD_HAPTICS[k] = () => window.__h.push(k); window.SMD_HAPTICS.__w = 1; clearInterval(t); } }, 20);");
+-  const f = await frame(p); await p.waitForTimeout(900); ok(true, "opens after the brand intro"); await shot(p, "a1");
+-  ok(await p.locator("#smdOb2Pre button").isVisible(), "Sign in stays on top"); await click(f, ".cta"); await p.waitForTimeout(1500); await shot(p, "a2");
+-  ok((await p.evaluate("__h")).filter((x) => x === "heavy").length >= 2, "opening the capsule is felt through the app's haptics", await p.evaluate("__h.join()"));
+-  await f.evaluate("SMD_OB3D.setRole(2)"); await click(f, ".cta"); await f.evaluate("SMD_OB3D.setSpec('Cardiology')"); await click(f, ".cta"); await p.waitForTimeout(1200); await shot(p, "a3");
+-  await click(f, "[data-act=try]"); await f.waitForFunction("SMD_STORY.playing()"); await p.waitForTimeout(2500); await shot(p, "a4"); ok(true, "Try plays the tool's story");
+-  ok(await p.evaluate("SMD_OB3D.back()"), "Android back is handled inside"); await f.waitForFunction("!SMD_OB3D.state.tale && SMD_OB3D.state.step === 7"); await p.waitForTimeout(900); await shot(p, "a5"); await click(f, "[data-act=back]");
+-  await click(f, "[data-act=next]"); await f.evaluate("SMD_OB3D.makeFirst(2)"); await f.focus(".slide"); await f.press(".slide", "Enter"); await f.waitForFunction("SMD_OB3D.state.step === 5"); await p.waitForTimeout(900); await shot(p, "a6"); const first = await f.evaluate("document.querySelector('.done b').textContent"); await click(f, "[data-act=finish]");
+-  await p.waitForSelector("#ob2Root [data-a=profree]", { timeout: 5000 }); await p.waitForTimeout(700); await shot(p, "a7"); ok(!(await p.$("#smdOb3d")), "Continue leads to the Pro step, the 3D page is gone");
+-  await p.locator("#ob2Root [data-a=profree]").click(); await p.waitForTimeout(900); const pre = JSON.parse(await p.evaluate("localStorage.getItem('smd_ob2_pre')")); ok(pre.role === "resident" && pre.speciality === "Cardiology" && pre.first === "codeblue", "role, specialty and first tool are kept for after sign-in (" + first + ")", JSON.stringify(pre));
+-  ok(await p.evaluate("['accountGate','disclaimerModal','splash'].some(i=>{const e=document.getElementById(i);return e&&!e.classList.contains('hidden')&&getComputedStyle(e).display!=='none'})"), "then sign-in"); ok(!p._errs.length, "no page errors", p._errs.join(" | ")); await p.context().close();
+-}
+-{
+-  const p = await open(); const f = await frame(p); await click(f, ".cta"); await f.evaluate("SMD_OB3D.setRole(3)"); await click(f, ".cta"); await click(f, "[data-act=list]"); await click(f, "[data-act=other]");
+-  await p.waitForSelector("#ob2Root .obp-spec", { timeout: 5000 }); await p.waitForFunction("!document.querySelector('#smdOb3d')", null, { timeout: 3000 }); ok(true, "Another specialty opens the live picker"); ok(await p.locator("#ob2Root .obp-role[aria-pressed=true]").count() === 1, "with the role already chosen"); await p.context().close();
+-}
+-{
+-  const p = await open(); await frame(p); await p.locator("#smdOb2Pre button").click(); await p.waitForFunction("!document.querySelector('#smdOb3d')", null, { timeout: 5000 }); ok(true, "Sign in closes it"); await p.context().close();
+-  const q = await open("?ob3d=0"); await q.waitForSelector("#ob2Root .obp-role", { timeout: 15000 }); ok(!(await q.$("#smdOb3d")), "switched off: Who are you? as before"); await q.context().close();
+-  const r = await open("", {}, "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return k==='webgl2'?null:g.call(this,k,o)}"); await r.waitForSelector("#ob2Root .obp-role", { timeout: 15000 }); ok(!(await r.$("#smdOb3d")), "no WebGL 2: Who are you? as before"); await r.context().close();
++const req = createRequire(process.env.NODE_PATH ? process.env.NODE_PATH + "/" : "/usr/lib/node_modules/"); let pw, launch = { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] };
++try { pw = req("playwright"); } catch (e) { pw = req("playwright-core"); const c = req("@sparticuz/chromium").default || req("@sparticuz/chromium"); launch = { executablePath: await c.executablePath(), headless: true, args: [...c.args.filter((a) => !/gl|gpu|swift/i.test(a)), ...launch.args] }; }
++const BASE = process.env.BASE || "http://127.0.0.1:8962/index.html", SHOT = process.env.SHOT, only = process.argv[2]?.split(","); let fails = 0; const ok = (c, m, x = "") => { console.log((c ? "PASS " : "FAIL ") + m, c ? "" : x); if (!c) fails++; };
++const b = await pw.chromium.launch(launch), LONG = { timeout: 45000 };
++async function open(path = "", seed = {}, init = "", route) {
++  const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: "block" }); await c.addInitScript((s) => { for (const k in s) localStorage.setItem(k, s[k]); }, seed); if (init) await c.addInitScript(init); if (route) await c.route(...route);
++  const p = await c.newPage(); p._errs = []; p.on("pageerror", (e) => p._errs.push(String(e).slice(0, 200))); await p.goto(BASE + path, { waitUntil: "domcontentloaded" }); await p.waitForTimeout(1500); await p.evaluate(() => { const s = document.getElementById("introPosterSkip"); if (s) s.click(); }); return p;
+ }
++const frame = async (p) => { await p.waitForSelector("#smdOb3d iframe", LONG); const f = await (await p.$("#smdOb3d iframe")).contentFrame(); await f.waitForFunction("window.__ready", null, LONG); return f; };
++const shot = (p, n) => SHOT ? p.screenshot({ path: `${SHOT}/${n}.png` }) : 0, click = (f, s) => f.locator(s).first().dispatchEvent("click"), gone = (p) => p.waitForFunction("!document.querySelector('#smdOb3d')", null, LONG);
++const T = {
++  async 1() {
++    const p = await open("", {}, "window.__h = []; const t = setInterval(() => { if (window.SMD_HAPTICS && !window.SMD_HAPTICS.__w) { for (const k of ['light','medium','heavy','success','warning','selection']) window.SMD_HAPTICS[k] = () => window.__h.push(k); window.SMD_HAPTICS.__w = 1; clearInterval(t); } }, 20);");
++    const f = await frame(p); await p.waitForFunction("!document.querySelector('#smdOb3dLoader')", null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(600); ok(!(await p.$("#smdOb3dLoader")), "opens after the brand intro, the loader is gone"); await shot(p, "a1");
++    ok(await p.locator("#smdOb2Pre button").isVisible(), "Sign in stays on top"); await click(f, ".cta"); await f.waitForFunction("SMD_OB3D.state.step === 1", null, LONG); await p.waitForTimeout(900); await shot(p, "a2");
++    ok((await p.evaluate("__h")).filter((x) => x === "heavy").length >= 2, "opening the capsule is felt through the app's haptics", await p.evaluate("__h.join()"));
++    for (let i = 0; i < 2; i++) { await click(f, "[data-act=nextrole]"); await p.waitForTimeout(700); } await shot(p, "a3"); await click(f, ".cta"); await f.waitForFunction("SMD_OB3D.state.list || __walk.WK.on", null, LONG); await click(f, ".chip >> text=/^Internal Medicine$/");
++    await f.waitForFunction("__walk.WK.on === 1", null, LONG); for (let i = 0; i < 60; i++) { await p.waitForTimeout(1500); await f.locator("canvas").first().dispatchEvent("pointerdown", { clientX: 200, clientY: 300, pointerId: 1 }); await f.locator("canvas").first().dispatchEvent("pointerup", { clientX: 200, clientY: 300, pointerId: 1 }); if (await f.evaluate("__walk.WK.on > 2")) break; }
++    await f.waitForFunction("__walk.WK.on > 2", null, { timeout: 120000 }); await p.waitForTimeout(1500); await shot(p, "a4"); ok(!(await f.evaluate("__walk.WK.err")), "walks from the building into the department's own room", await f.evaluate("__walk.WK.err")); ok(!(await f.$("#lvl")), "no test line inside the app");
++    await click(f, ".cta"); await f.waitForFunction("SMD_OB3D.state.step === 3", null, LONG); await p.waitForTimeout(1500); await shot(p, "a5"); ok(await p.evaluate("SMD_OB3D.back()"), "Android back is handled inside"); await f.waitForFunction("SMD_OB3D.state.step === 2", null, LONG); await click(f, ".cta"); await f.waitForFunction("SMD_OB3D.state.step === 3", null, LONG);
++    const ix = await f.evaluate("SMD_OB3D.tools().indexOf('Code Blue')"); await f.evaluate(`SMD_OB3D.makeFirst(${ix})`); await f.evaluate("SMD_OB3D.go(5)"); await f.waitForSelector("[data-act=finish]", { timeout: 300000 }); await p.waitForTimeout(900); await shot(p, "a6"); await click(f, "[data-act=finish]");
++    await p.waitForSelector("#ob2Root [data-a=profree]", LONG); await p.waitForTimeout(700); await shot(p, "a7"); await gone(p); ok(true, "Continue leads to the Pro step, the 3D page is gone");
++    await p.locator("#ob2Root [data-a=profree]").click(); await p.waitForTimeout(1200); const pre = JSON.parse(await p.evaluate("localStorage.getItem('smd_ob2_pre')")); ok(pre.role === "resident" && pre.speciality === "Internal Medicine" && pre.first === "codeblue", "role, specialty and first tool are kept for after sign-in", JSON.stringify(pre));
++    ok(await p.evaluate("['accountGate','disclaimerModal','splash'].some(i=>{const e=document.getElementById(i);return e&&!e.classList.contains('hidden')&&getComputedStyle(e).display!=='none'})"), "then sign-in"); ok(!p._errs.length, "no page errors", p._errs.join(" | ")); await p.context().close();
++  },
++  async 2() {
++    const p = await open(), f = await frame(p); await f.evaluate("SMD_OB3D.go(1)"); await click(f, "[data-act=quit]"); await p.waitForSelector("#ob2Root .obp-role", LONG); await gone(p); ok(true, "Skip opens the steps it replaces"); await p.context().close();
++    const q = await open(); await frame(q); await q.locator("#smdOb2Pre button").click(); await gone(q); ok(true, "Sign in closes it"); await q.context().close();
++  },
++  async 3() {
++    const q = await open("?ob3d=0"); await q.waitForSelector("#ob2Root .obp-role", LONG); ok(!(await q.$("#smdOb3d")), "switched off: Who are you? as before"); await q.context().close();
++    const r = await open("", {}, "const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return /webgl/.test(k)?null:g.call(this,k,o)}"); await r.waitForSelector("#ob2Root .obp-role", LONG); await gone(r); ok(true, "no 3D graphics: the older steps run instead"); await r.context().close();
++  },
++  async 4() { const p = await open("", {}, "", [/onboard-3d\/models\/college2\.bin/, (r) => r.abort()]), f = await frame(p); await p.waitForTimeout(1500); ok(true, "the college is lost: the capsule still opens"); await shot(p, "l1"); await p.context().close(); },
++};
++await Promise.all(Object.keys(T).filter((k) => !only || only.includes(k)).map((k) => T[k]().catch((e) => ok(false, "part " + k + " threw", e.message.slice(0, 300)))));
+ console.log(fails ? fails + " FAILED" : "ALL PASSED"); await b.close(); process.exit(fails ? 1 : 0);

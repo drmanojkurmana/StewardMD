@@ -1,0 +1,1 @@
+while ! grep -q "^BQDONE" /home/user/r/dq.log; do sleep 4; done; mkdir -p /home/user/pl/old/ent; mv /home/user/pl/ent/* /home/user/pl/old/ent/; cd /home/user/r; python3 pkeys.py ent /home/user/pl/ent 640 10 all geo > /home/user/pl/ent.log 2>&1; echo "ent2 done $(date +%T)" >> dq.log

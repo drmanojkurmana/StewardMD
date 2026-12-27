@@ -1,0 +1,1 @@
+cd /home/user/r; until grep -q "^ent2 done" dq.log; do sleep 4; done; python3 pkeys.py clinic-out /home/user/pl/clinic-out-new 640 10 all geo > /home/user/pl/clinic-out-new.log 2>&1; echo "clinicout2 done $(date +%T)" >> dq.log
