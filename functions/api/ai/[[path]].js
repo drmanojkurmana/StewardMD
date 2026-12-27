@@ -41,6 +41,7 @@ import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATT
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import { buildSentenceProof, collectSources, stripFollowups, sourceTitle, sourceNamesFor } from "../../_maik_proof.js";
 import { nameSources, cleanSourceName } from "../../_maik_source_names.js";
+import { articlesFor, articleFromPapers, withArticleCards, articleLines } from "../../_maik_articles.js";
 import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear, loadProtocolPapersIndex, protocolPaperEntries, fetchPapersByPmids, cleanPhrase } from "../../_maik_evidence.js";
 import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, textHasDose } from "../../_maik_cite.js";
 import { buildJudge, readJudge, judgeRowsOf, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
@@ -2529,6 +2530,7 @@ async function runCite2JobN(env, a) {
   // conflict against the picked protocol line.
   const kbSources = extractCiteKbSources(_kbCpkg, { hintTexts: a.units.map((u) => u.checkText || u.text), mistakeLabels: true });
   tm.sourcesMs = Date.now() - _srcT0;
+  const _articlesP = articlesFor(env, a.cpkg).catch(() => []);
   let papersP = null;
   const papersT0 = Date.now();
   const startPapers = () => {
@@ -2676,7 +2678,7 @@ async function runCite2JobN(env, a) {
     tm.totalMs = Date.now() - t0;
     return {
       ok: true, stage: "first", partial: true, complete: false,
-      sentences: built.sentences, proofSources: built.proofSources, strength: built.strength,
+      sentences: built.sentences, proofSources: withArticleCards(built.proofSources, await _articlesP), strength: built.strength,
       conflicts: detectThresholdConflicts(a.units), timings: tm,
       ...((_safetyResult && _safetyResult.failed) ? { safetyRead: "failed" } : {}),
       citeState: {
@@ -2716,7 +2718,7 @@ async function runCite2JobN(env, a) {
   let cacheKey = null;
   if (store && !hasDx && !hasPt && cacheEligibleCtx(a.cpkg)) {
     try {
-      cacheKey = "maik:cite:v3names:" + (await sha256hex(a.answer.trim() + "|" + fp + "|" + paperSources.map((s) => s.pmid || s.title).join(",") + (_safetyOn ? "|safetyW1" : "") + "|aa1"));
+      cacheKey = "maik:cite:v4article:" + (await sha256hex(a.answer.trim() + "|" + fp + "|" + paperSources.map((s) => s.pmid || s.title).join(",") + (_safetyOn ? "|safetyW1" : "") + "|aa1"));
       const hit = await store.get(cacheKey, "json");
       if (hit && hit.ok === true && Array.isArray(hit.sentences)) {
         tm.firstCheckMs = 0; tm.secondCheckMs = 0; tm.judgeMs = 0; tm.totalMs = Date.now() - t0;
@@ -2735,7 +2737,9 @@ async function runCite2JobN(env, a) {
   if (_safetyResult && !_safetyResult.failed) applySafetyFlags(built.sentences, _safetyResult.flags);
   tm.judgeMs = tm.firstCheckMs + tm.secondCheckMs;
   tm.totalMs = Date.now() - t0;
-  const payload = { ok: true, stage: "final", complete: true, sentences: built.sentences, proofSources: built.proofSources, strength: built.strength, conflicts: detectThresholdConflicts(a.units), timings: tm };
+  const _stored = await _articlesP;
+  const _articles = _stored.length ? _stored : (built.proofSources.some((p) => p.pmid) ? [] : articleFromPapers(paperSources));
+  const payload = { ok: true, stage: "final", complete: true, sentences: built.sentences, proofSources: withArticleCards(built.proofSources, _articles), strength: built.strength, conflicts: detectThresholdConflicts(a.units), timings: tm };
   if (_safetyResult && _safetyResult.failed) payload.safetyRead = "failed";
   if (store && cacheKey) a.later(store.put(cacheKey, JSON.stringify(payload), { expirationTtl: CITE_CACHE_TTL }));
   return payload;
@@ -3533,13 +3537,16 @@ export async function onRequest(context) {
         const _freeCheckOn = String(env.MAIK_FREECHECK || "") !== "0";
         let _pickedIds = [];   // Job P: picked protocol ids ride the reply to /cite
         let _pickedConditions = [];   // Job X: likely conditions ride too (search aid only, never shown)
+        let _articles = [];   // the page's own PubMed article: a small static file, read while the gate runs
+        const _articlesP = articlesFor(env, pkg).then((v) => { _articles = v; }).catch(() => {});
         function buildExplainExtras(ansText) {
           const fc = _freeCheckOn ? freeCheckAnswer(ansText, pkg) : null;
           const unsupported = (fc && fc.checked) ? fc.unsupported : [];
           const pr = (proofOn && ansText) ? buildSentenceProof(ansText, pkg) : null;
           const proofFields = pr ? Object.assign({ sentences: pr.sentences, proofSources: pr.sources }, (wantFollowups && pr.followups && pr.followups.length) ? { followups: pr.followups } : {}) : {};
-          const _names = sourceNamesFor(pkg);
+          const _names = sourceNamesFor(pkg).concat(articleLines(_articles));
           if (_names.length) proofFields.sourceNames = _names;
+          if (pr) proofFields.proofSources = withArticleCards(pr.sources, _articles);
           const sseExtra = Object.assign({}, unsupported.length ? { unsupported } : {}, proofFields, _pickedIds.length ? { pickedProtocols: _pickedIds.slice() } : {}, _pickedConditions.length ? { pickedConditions: _pickedConditions.slice() } : {});
           const jsonExtra = Object.assign({ unsupported }, proofFields, _pickedIds.length ? { pickedProtocols: _pickedIds.slice() } : {}, _pickedConditions.length ? { pickedConditions: _pickedConditions.slice() } : {});
           return { sseExtra, jsonExtra };
@@ -3564,6 +3571,7 @@ export async function onRequest(context) {
         try { _mark.qms = gate._qms; } catch (e) {}
         if (!gate.ok) return json({ error: "quota", reason: gate.reason, needsPro: !!gate.needsPro, message: gate.message }, gate.needsPro ? 402 : 429);
         _at("gate");
+        await Promise.race([_articlesP, new Promise((res) => setTimeout(res, 400))]);
         if (_hitP) {
           const _hit = await _hitP;
           if (_hit && _hit.text) {
