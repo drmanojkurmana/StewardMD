@@ -2255,7 +2255,7 @@
     });
   }
   /* Lean home (owner 2026-12-13, Bet 5 of vault/plans/prep-competitor-audit-2026-12-12.md): the goal card and The Daily
-     lead; Practise shows 4 tiles (My mistakes, Weak areas, Cards due, Custom) and More practice opens the rest in place;
+     lead; Practise showed 4 tiles and More practice opened the rest (owner 2026-12-28: all tiles visible, Focus included);
      Play shows 3 games and More games. Every row stays in the page. Flag smd_prep_lean default ON; "0" or ?lean=0 is the
      previous home. The usage counters (prep-metrics.js) decide what comes back. */
   function leanOn() { try { var q = (G.location.search.match(/[?&]lean=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on"; return G.localStorage.getItem("smd_prep_lean") !== "0"; } catch (e) { return true; } }
@@ -2300,29 +2300,27 @@
       // PrepReels (prep-medigram.js): the one swipe feed (Play's Swipe feed opens it too).
       (G.PREP_MEDIGRAM ? G.PREP_MEDIGRAM.homeHtml(HOST) : "") +
       // With the tab bar the Practise rows are a grid of icon tiles (prep.css .pn-grid4), the same rows and actions.
-      '<div class="pn-group' + (tabbed ? " pn-grid4" : "") + (lean ? " pn-lean" + (st.moreP ? " pn-xopen" : "") : "") + '">' +
-      (lean ? row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") + (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "") +
+      // Owner 2026-12-28: every Practise tile visible on home, Focus included; no More practice collapse.
+      '<div class="pn-group' + (tabbed ? " pn-grid4" : "") + '">' +
+      row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") + (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "") +
         (G.PREP_FLASH ? G.PREP_FLASH.homeRow(HOST) : "") + row("custom", ico("plus"), "Custom module", "Your own mix and count") +
-        row("more-p", ico(st.moreP ? "close" : "dots"), st.moreP ? "Fewer" : "More practice", "Nucleus360, ReWise, bookmarks, papers, decks") + '<div class="pn-xt">' : "") +
       // Nucleus360 (prep-nucleus360.js): learn a topic A to Z. Was only a button inside a module; it leads the Practise group now.
       (G.PREP_NUCLEUS360 && G.PREP_NUCLEUS360.on() ? row("n360-hub", ico("grid"), "Nucleus360", "Learn a topic A to Z through MCQs") : "") +
       (G.PREP_TT ? G.PREP_TT.homeRow(HOST) : "") +
-      (lean ? "" : row("custom", ico("plus"), "Custom module", "Your own mix and count") +
-      row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") +
-      (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "")) +
+
       row("bookmarks", ico("bm"), "Bookmarks", fmt(nb) + " saved") +
       // Previous year papers (prep-pyq.js): NEET-PG recall papers only, so the row shows on that tab.
       (G.PREP_PYQ && s.exam === "neet-pg" ? G.PREP_PYQ.homeRow(HOST) : "") +
       (tabbed ? "" : (G.PREP_TOOLS ? G.PREP_TOOLS.notebookRow(HOST) : "") + row("mocks", ico("clock"), "Mock exam", "Full pattern, marked")) +
       // Cards due (prep-flash.js): shows once the student has studied any module card.
-      (G.PREP_FLASH && !lean ? G.PREP_FLASH.homeRow(HOST) : "") +
+      
       (G.PREP_C ? row("c-home", ico("deck"), "Your decks", "Questions and cards from your PDF or notes") : "") +
       // Focus (prep-focus.js): its own tile, amber so it is seen (owner 2026-11-28); Play's Focus row stays too.
       (G.PREP_FOCUS ? G.PREP_FOCUS.homeRow(HOST) : "") +
       (G.STUDY ? G.STUDY.homeRow(HOST) : "") +
       // CliniX (clinix-bridge.js): today's CliniX topic, one tap into the clinical side.
       (G.SMD_CX_BRIDGE ? G.SMD_CX_BRIDGE.prepHomeRow(row) : "") +
-      (lean ? "</div>" : "") + "</div>" +
+      "</div>" +
       // IQoach (My coaching): due today, groups, pairs and Ask MaiK. Nothing without the coach file.
       coachHomeHtml() +
       (G.PREP_PLAY ? G.PREP_PLAY.homeHtml(HOST, lean) : "") +

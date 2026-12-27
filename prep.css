@@ -175,7 +175,8 @@ body.dark .pn-root .pn-bar-logo.pn-lg-d { display: inline-block; }
 /* Exactly two rows (owner 2026-12-20: "I need only two rows, I don't want this type of UI mistakes"): the Practise
    tiles flow down two equal rows and sideways with snap, four full tiles across, the rest one swipe away. Every tile
    is the same size; labels wrap to two lines and never clip. */
-.pn-root .pn-home > .pn-group.pn-grid4 { display: grid; grid-template-rows: repeat(2, 96px); grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 4); gap: 8px; border: 0; border-radius: 0; background: none; overflow-x: auto; overflow-y: hidden; box-shadow: none; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px; margin: -2px; }
+/* Owner 2026-12-28: all Practise tiles visible, wrap in a symmetric 4-column grid, no sideways scroll. */
+.pn-root .pn-home > .pn-group.pn-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 96px; gap: 8px; border: 0; border-radius: 0; background: none; overflow: visible; box-shadow: none; padding: 2px; margin: -2px; }
 .pn-root .pn-home > .pn-group.pn-grid4::-webkit-scrollbar { display: none; }
 .pn-root .pn-home > .pn-grid4 > .pn-row { flex-direction: column; justify-content: flex-start; align-items: center; gap: 7px; height: 96px; min-height: 96px; padding: 12px 4px 8px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); text-align: center; scroll-snap-align: start; overflow: hidden; }
 .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row::before, .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row > svg:last-child, .pn-root .pn-home > .pn-grid4 .pn-rb small { display: none; }
