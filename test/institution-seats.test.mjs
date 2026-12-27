@@ -22,6 +22,7 @@ function fakeKv() {
     m,
     async get(k) { return m.has(k) ? m.get(k) : null; },
     async put(k, v) { m.set(k, v); },
+    async delete(k) { m.delete(k); },
     async list({ prefix }) { return { keys: [...m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }; },
   };
 }
@@ -134,6 +135,15 @@ test("join: unpaid licence refused, paid grants tier until licence end, double j
   assert.equal((await joinLicence(ENV, c.licence.code, null, h.deps)).reason, "signin-required");
 });
 
+test("join: one seat per person across licences; freeing it allows another", async () => {
+  const h = harness(1.8e12);
+  const a = await paidLicence(h, 5), b = await paidLicence(h, 5);
+  assert.equal((await joinLicence(ENV, a.code, "u1", h.deps)).ok, true);
+  assert.equal((await joinLicence(ENV, b.code, "u1", h.deps)).reason, "seat-elsewhere");
+  await releaseSeat(ENV, { id: a.id, uid: "u1" }, h.deps);
+  assert.equal((await joinLicence(ENV, b.code, "u1", h.deps)).ok, true);
+});
+
 test("join: expired licence refused", async () => {
   const h = harness(1.8e12);
   const lic = await paidLicence(h, 5);
@@ -149,8 +159,18 @@ test("join: a doctor on a higher or longer plan is refused, never downgraded; st
   assert.equal((await joinLicence(ENV, lic.code, "big", h.deps)).reason, "already-has-plan");
   assert.equal(h.ents.big.tier, "physicianpro");
   assert.equal((await joinLicence(ENV, lic.code, "forever", h.deps)).reason, "already-has-plan");
+  h.ents.trForever = { tier: "trainee", tierExp: null };   // lower plan but forever: a seat would end it at licence end
+  assert.equal((await joinLicence(ENV, lic.code, "trForever", h.deps)).reason, "already-has-plan");
+  assert.equal(h.ents.trForever.tierExp, null);
+  h.ents.trLong = { tier: "trainee", tierExp: lic.expiresAt + DAY };
+  assert.equal((await joinLicence(ENV, lic.code, "trLong", h.deps)).reason, "already-has-plan");
   h.ents.short = { tier: "pro", tierExp: now + 10 * DAY };   // same plan, ends sooner: the seat extends it
   assert.equal((await joinLicence(ENV, lic.code, "short", h.deps)).ok, true);
+  // Freed after 5 days: their own paid plan comes back with its own end date.
+  h.deps.now = now + 5 * DAY;
+  const rel = await releaseSeat(ENV, { id: lic.id, uid: "short" }, h.deps);
+  assert.equal(rel.planRestored, true); assert.equal(h.ents.short.tier, "pro"); assert.equal(h.ents.short.tierExp, now + 10 * DAY);
+  h.deps.now = now;
   const stu = await paidLicence(h, 5, { tier: "student" });
   assert.equal((await joinLicence(ENV, stu.code, "s1", h.deps)).tier, "trainee");
 });
@@ -189,6 +209,9 @@ test("invoice: proforma until paid, escapes buyer text, placeholders for unset s
   const tax = invoiceHtml(Object.assign({ SELLER_GSTIN: "36AABCU9603R1ZM", SELLER_NAME: "Seller" }, ENV), paid);
   assert.match(tax, /Tax invoice/); assert.match(tax, /36AABCU9603R1ZM/); assert.ok(tax.indexOf(paid.invoiceNo) > 0);
   assert.doesNotMatch(tax, /\u2014/);
+  // Licence made with no seller details; the split appears once SELLER_GSTIN is set (same state here: CGST+SGST).
+  const later = invoiceHtml({ SELLER_GSTIN: "29AABCU9603R1ZM" }, paid);
+  assert.match(later, /CGST 9%/); assert.match(later, /SGST 9%/); assert.doesNotMatch(later, /split not shown/);
 });
 
 test("route: flag off is 404; admin routes refuse a caller with no owner credentials", async () => {

@@ -5,6 +5,17 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-27 · Institution seats: 20% off at 25 seats, GST invoice, join code
+- **Decision.** Owner decision 6. A college or hospital buys N seats of one plan (Trainee, Pro, Physician, Physician Pro);
+  25 or more seats get 20% off each seat (rounded once per seat, so seats x price = total). Prices come from `plans(env).tiers`.
+  GST is taken out of the inclusive total by the BILL-22 rule (`gstOn`), so taxable value is total minus GST and can differ
+  from total / 1.18 by one paisa. CGST + SGST or IGST from the buyer state against the seller GSTIN or `SELLER_STATE_CODE`.
+- **Decision.** The owner collects payment outside the code and marks the licence paid; the seats run 30 days or 365 days from
+  that day and the tax invoice number (`SMD-INST/<FY>/<serial>`) is given then. A seat never downgrades or shortens a plan
+  the doctor already holds; freeing it removes only what the licence wrote, and gives back a shorter paid plan.
+- **Trade-off.** KV has no transactions: two joins at once can overfill the last seat. No app screen redeems the code yet.
+- **Status.** Flag `INSTITUTION_SEATS_ON`, default off. Code in `functions/_institution.js`. Seller GSTIN, address and SAC unset.
+
 ## 2026-12-26 · Ostéon: drawn films, limits kept as data
 - **Decision.** X-ray pictures are drawn from the app's own 3D bones (BodyParts3D) with the break cut in, and each says so.
   No patient film and no picture from a book or website is used.

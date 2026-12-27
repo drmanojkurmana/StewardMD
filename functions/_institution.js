@@ -9,12 +9,13 @@
  *   POST create     owner  {name, gstin?, state, tier, cycle, seats}  -> {ok, licence}
  *   POST mark-paid  owner  {id, paymentRef}                           -> {ok, licence}
  *   GET  list       owner                                             -> {licences}
- *   POST release    owner  {id, uid}                                  -> {ok, licence, planRemoved, proRemoved}
+ *   POST release    owner  {id, uid}                                  -> {ok, licence, planRemoved, proRemoved, planRestored}
  *   POST invoice    owner  {id}                                       -> text/html (proforma until paid)
  *   POST join       signed-in doctor {code}                           -> {ok, tier, expiresAt} | {ok:false, reason}
  *
  * Store: MAIK_KV (as coupons). inst:lic:<id> = licence; inst:code:<CODE> = id (the join code is a
- * secret, so admin calls and URLs carry the id, never the code). inst:invseq:<FY> = last invoice serial.
+ * secret, so admin calls and URLs carry the id, never the code). inst:member:<uid> = id of the licence whose
+ * seat they hold (one seat per person). inst:invseq:<FY> = last invoice serial.
  * Money: whole paise, GST-inclusive prices, GST taken out by the BILL-22 rule (_region_in.js gstOn).
  * IO is deps-injectable (kv, getEntitlement, adminSetPlan, getUserClaims, revokePro) so it tests offline. */
 import { cfgFlag, cfgPrice } from "./_billingcfg.js";
@@ -161,19 +162,28 @@ export async function joinLicence(env, code, uid, deps) {
   const now = deps.now || Date.now();
   const v = joinVerdict(lic, uid, now);
   if (!v.ok) return v;
+  // One seat per person across all licences.
+  const other = await kv.get("inst:member:" + uid);
+  if (other && other !== lic.id) {
+    const o = await getLicence(env, other, deps);
+    if (o && o.expiresAt > now && (o.members || []).some((x) => x.uid === uid)) return { ok: false, reason: "seat-elsewhere" };
+  }
   const tier = entTierOf(lic.tier);
-  // Never downgrade or shorten what the doctor already holds (a Physician Pro subscriber joining a Pro seat).
+  // Never downgrade or shorten what the doctor already holds: refuse a higher plan, and any plan that
+  // outlasts the licence (adminSetPlan would overwrite its expiry with the licence end).
   const rec = await (deps.getEntitlement || getEntitlement)(env, uid, deps);
   const cur = effectiveTierFor(rec, now);
-  if (cur !== "free" && TIERS.indexOf(cur) >= TIERS.indexOf(tier)) {
+  if (cur !== "free") {
     const exp = rec && rec.tierExp;
-    if (exp == null || +exp >= lic.expiresAt || TIERS.indexOf(cur) > TIERS.indexOf(tier)) return { ok: false, reason: "already-has-plan", tier: cur };
+    if (TIERS.indexOf(cur) > TIERS.indexOf(tier) || exp == null || +exp >= lic.expiresAt) return { ok: false, reason: "already-has-plan", tier: cur };
   }
   // shortcut: KV has no transactions, so two joins in the same instant can both take the last seat; move members to a Firestore doc with a precondition if colleges report overfills.
   const r = await (deps.adminSetPlan || adminSetPlan)(env, { uid, tier, expiresAt: lic.expiresAt, updatedBy: "institution:" + lic.id }, deps);
   if (!r || r.ok === false) return { ok: false, reason: (r && r.error) || "grant-failed" };
-  lic.members = (lic.members || []).concat([{ uid, at: now }]);
+  // prev: the shorter plan they held, given back if the seat is freed before it would have ended.
+  lic.members = (lic.members || []).concat([{ uid, at: now, prev: cur !== "free" ? { tier: cur, tierExp: +rec.tierExp } : null }]);
   await kv.put("inst:lic:" + lic.id, JSON.stringify(lic));
+  await kv.put("inst:member:" + uid, lic.id);
   return { ok: true, tier, expiresAt: lic.expiresAt, institution: lic.name };
 }
 
@@ -185,13 +195,20 @@ export async function releaseSeat(env, body, deps) {
   const lic = await getLicence(env, body.id, deps);
   if (!lic) return { ok: false, error: "not_found" };
   const uid = String(body.uid || "");
-  if (!(lic.members || []).some((x) => x.uid === uid)) return { ok: false, error: "not_a_member" };
+  const member = (lic.members || []).find((x) => x.uid === uid);
+  if (!member) return { ok: false, error: "not_a_member" };
   lic.members = lic.members.filter((x) => x.uid !== uid);
   await kv.put("inst:lic:" + lic.id, JSON.stringify(lic));
-  const tier = entTierOf(lic.tier);
-  let planRemoved = false, proRemoved = false;
+  if ((await kv.get("inst:member:" + uid)) === lic.id) await kv.delete("inst:member:" + uid);
+  const tier = entTierOf(lic.tier), now = deps.now || Date.now();
+  let planRemoved = false, proRemoved = false, planRestored = false;
   const rec = await (deps.getEntitlement || getEntitlement)(env, uid, deps);
-  if (rec && rec.tier === tier && +rec.tierExp === +lic.expiresAt && rec.updatedBy === "institution:" + lic.id) {
+  const fromLicence = rec && rec.tier === tier && +rec.tierExp === +lic.expiresAt && rec.updatedBy === "institution:" + lic.id;
+  if (fromLicence && member.prev && member.prev.tierExp > now) {
+    // shortcut: the pro claim keeps the licence end until then (adminSetPlan never shortens a claim); fine while every paid tier carries pro.
+    await (deps.adminSetPlan || adminSetPlan)(env, { uid, tier: member.prev.tier, expiresAt: member.prev.tierExp, updatedBy: cleanText(body.updatedBy, 120) || null }, deps);
+    planRestored = true;
+  } else if (fromLicence) {
     // adminSetPlan free needs no expiry; it leaves the pro claim alone, which is handled just below.
     await (deps.adminSetPlan || adminSetPlan)(env, { uid, tier: "free", updatedBy: cleanText(body.updatedBy, 120) || null }, deps);
     planRemoved = true;
@@ -200,7 +217,7 @@ export async function releaseSeat(env, body, deps) {
       await (deps.revokePro || revokePro)(env, uid); proRemoved = true;
     }
   }
-  return { ok: true, licence: lic, planRemoved, proRemoved };
+  return { ok: true, licence: lic, planRemoved, proRemoved, planRestored };
 }
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -216,7 +233,10 @@ export function invoiceHtml(env, lic) {
   const sellerAddr = (env && env.SELLER_ADDRESS) || "[Seller address not set]";
   const sac = (env && env.SELLER_SAC) || "[SAC not set]";
   const title = lic.paid ? "Tax invoice" : "Proforma invoice";
-  const sp = q.split;
+  // Split from today's seller state, so licences made before SELLER_GSTIN was set still print it.
+  const seller = sellerState(env);
+  let sp = null;
+  if (seller && stateOk(lic.state)) { const x = gstSplit(q.gst / 100, seller !== lic.state); sp = { interState: seller !== lic.state, cgst: Math.round(x.cgst * 100), sgst: Math.round(x.sgst * 100), igst: Math.round(x.igst * 100) }; }
   const taxRows = !sp ? '<tr><td>GST ' + q.gstRate + '% (split not shown: seller state not set)</td><td class="n">' + rs(q.gst) + "</td></tr>"
     : sp.interState ? '<tr><td>IGST ' + q.gstRate + '%</td><td class="n">' + rs(sp.igst) + "</td></tr>"
       : '<tr><td>CGST ' + q.gstRate / 2 + '%</td><td class="n">' + rs(sp.cgst) + '</td></tr><tr><td>SGST ' + q.gstRate / 2 + '%</td><td class="n">' + rs(sp.sgst) + "</td></tr>";
@@ -224,7 +244,7 @@ export function invoiceHtml(env, lic) {
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + " " + esc(lic.invoiceNo || lic.id) + "</title>" +
     "<style>body{font:14px/1.5 system-ui,sans-serif;color:#111;max-width:760px;margin:24px auto;padding:0 16px}h1{font-size:20px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left;vertical-align:top}.n{text-align:right;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.muted{color:#555}@media print{body{margin:0}}</style></head><body>" +
     "<h1>" + esc(title) + "</h1><div class=\"muted\">" + (lic.invoiceNo ? "Invoice no. " + esc(lic.invoiceNo) + " &middot; " : "Reference " + esc(lic.id) + " &middot; ") + "Date " + esc(day(lic.paidAt || lic.createdAt)) + "</div>" +
-    '<div class="grid" style="margin-top:16px"><div><b>From</b><br>' + esc(sellerName) + "<br>" + esc(sellerAddr) + "<br>GSTIN " + esc(sellerGstin) + (q.sellerState ? "<br>State code " + esc(q.sellerState) : "") + "</div>" +
+    '<div class="grid" style="margin-top:16px"><div><b>From</b><br>' + esc(sellerName) + "<br>" + esc(sellerAddr) + "<br>GSTIN " + esc(sellerGstin) + (seller ? "<br>State code " + esc(seller) : "") + "</div>" +
     "<div><b>Bill to</b><br>" + esc(lic.name) + "<br>GSTIN " + esc(lic.gstin || "Not registered") + "<br>Place of supply: state code " + esc(lic.state) + "</div></div>" +
     '<table><thead><tr><th>Item</th><th>SAC</th><th class="n">Seats</th><th class="n">Per seat</th><th class="n">Amount</th></tr></thead><tbody>' +
     "<tr><td>StewardMD " + esc(q.label) + ", " + esc(q.cycle === "annual" ? "1 year" : "1 month") + " per seat" + esc(disc) + "</td><td>" + esc(sac) + '</td><td class="n">' + q.seats + '</td><td class="n">' + rs(q.perSeat) + '</td><td class="n">' + rs(q.total) + "</td></tr></tbody></table>" +
