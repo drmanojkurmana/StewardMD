@@ -63,24 +63,29 @@ function razorpayCfg(env) {
 export function plans(env) {
   const P = (k, d) => cfgPrice(env, k, d);   // live KV price override > env > default
   return {
-    monthly: { months: 1, amount: P("PRO_PRICE_MONTHLY", 59900), label: "Pro Monthly" },
-    annual: { months: 12, amount: P("PRO_PRICE_ANNUAL", 499900), label: "Pro Annual" },
+    monthly: { months: 1, amount: P("PRO_PRICE_MONTHLY", 59900), label: "Resident Pro Monthly" },
+    annual: { months: 12, amount: P("PRO_PRICE_ANNUAL", 499900), label: "Resident Pro Annual" },
     tiers: {
       student: { months: 1, amount: P("STUDENT_PRICE_MONTHLY", 19900), annual: P("STUDENT_PRICE_ANNUAL", 199900), regular: P("STUDENT_REGULAR", 39900), label: "Trainee", requiresVerify: true },
       coresident: { months: 1, amount: P("CORESIDENT_PRICE_MONTHLY", 29900), annual: P("CORESIDENT_PRICE_ANNUAL", 299900), regular: P("CORESIDENT_REGULAR", 99900), seats: 2, label: "Co-Resident" },
-      pro: { months: 1, amount: P("PRO_PRICE_MONTHLY", 59900), annual: P("PRO_PRICE_ANNUAL", 499900), regular: P("PRO_REGULAR", 99900), label: "Pro", popular: true },
+      pro: { months: 1, amount: P("PRO_PRICE_MONTHLY", 59900), annual: P("PRO_PRICE_ANNUAL", 499900), regular: P("PRO_REGULAR", 99900), half: P("PRO_PRICE_HALFYEARLY", 299900), label: "Resident Pro" },
       /* Defaults = what production serves (wrangler.toml env, read from /api/billing/plans 2026-09-26):
        * Rs 1,499 / Rs 2,499. They used to say Rs 749 / Rs 899 (a 2026-09-18 note), so dropping the env var
        * would have silently halved the price (audit finding 7). Two rules this ladder depends on:
-       *  - Every annual is 10x the monthly (two months free). 8x was tested and drops Physician below
+       *  - Labels follow the owner's plan names (2026-09-26, shipped 2026-12-27): Resident Pro / Clinician / Clinician Pro.
+       *    The KEYS (pro / physician / physicianpro) and store product IDs never change.
+       *  - `half` = a 6-month plan (owner 2026-12-27: PG postings rotate every 6 months), Resident Pro only for now.
+       *    Store id in.stewardmd.<tier>.halfyearly. No `popular` flag: "Most popular" needs sales data (ASCI).
+       *  - Annuals are 10x the monthly (two months free), except Resident Pro at 4,999 (about 8.3x, kept low for
+       *    residents on a stipend). 8x was tested and drops Physician below
        *    the 50% margin floor once the included FollowCare/Scribe quotas are paid for.
        *  - `regular` is the struck-through anchor. Owner 2026-09-26: Physician (Clinician) Rs 3,499 and
        *    Physician Pro (Clinician Pro) Rs 4,999. See vault/Role-Tiers.md section 10. */
-      physician: { months: 1, amount: P("PHYSICIAN_PRICE_MONTHLY", 149900), annual: P("PHYSICIAN_PRICE_ANNUAL", 1499900), regular: P("PHYSICIAN_REGULAR", 349900), label: "Physician" },
-      physicianpro: { months: 1, amount: P("PHYSICIANPRO_PRICE_MONTHLY", 249900), annual: P("PHYSICIANPRO_PRICE_ANNUAL", 2499900), regular: P("PHYSICIANPRO_REGULAR", 499900), label: "Physician Pro", premium: true },
+      physician: { months: 1, amount: P("PHYSICIAN_PRICE_MONTHLY", 149900), annual: P("PHYSICIAN_PRICE_ANNUAL", 1499900), regular: P("PHYSICIAN_REGULAR", 349900), label: "Clinician" },
+      physicianpro: { months: 1, amount: P("PHYSICIANPRO_PRICE_MONTHLY", 249900), annual: P("PHYSICIANPRO_PRICE_ANNUAL", 2499900), regular: P("PHYSICIANPRO_REGULAR", 499900), label: "Clinician Pro", premium: true },
     },
     addons: {
-      onco: { amount: P("ONCO_ADDON_MONTHLY", 8900), label: "Physician Onco" },
+      onco: { amount: P("ONCO_ADDON_MONTHLY", 8900), label: "Onco add-on" },
       clinic: { amount: P("CLINIC_ADDON_MONTHLY", 13900), label: "Extra clinic" },
       prep: prepAddonPlan(env),   // PrepNucleus, open to anyone; prices live in functions/_prep_pro.js
     },
@@ -101,7 +106,8 @@ export function plans(env) {
 export function selectAmount(env, body) {
   const P = plans(env); const b = body || {};
   if (b.tier && P.tiers[b.tier]) {
-    const t = P.tiers[b.tier], annual = b.cycle === "annual" && t.annual;
+    const t = P.tiers[b.tier], annual = b.cycle === "annual" && t.annual, half = !annual && b.cycle === "halfyearly" && t.half;
+    if (half) return { amount: t.half, months: 6, key: b.tier + ":halfyearly", label: t.label };
     return { amount: annual ? t.annual : t.amount, months: annual ? 12 : 1, key: b.tier + ":" + (annual ? "annual" : "monthly"), label: t.label };
   }
   if (b.msgTier && P.msgTiers[b.msgTier]) { const m = P.msgTiers[b.msgTier]; return { amount: m.amount, months: 1, key: "msgtier:" + b.msgTier, label: m.label }; }
@@ -203,7 +209,7 @@ export async function traineeGate(env, uid, body, deps) {
 }
 
 // App Store / Play product id -> the same plan key the web checkout issues.
-// in.stewardmd.<tier>.<monthly|annual> and in.stewardmd.addon.<name>; token packs keep their own
+// in.stewardmd.<tier>.<monthly|halfyearly|annual> and in.stewardmd.addon.<name>; token packs keep their own
 // (consumable) id shape handled at the IAP route.
 export function planKeyFromProductId(productId) {
   const m = /^in\.stewardmd\.([a-z]+)\.([a-z]+)$/.exec(String(productId || "").toLowerCase());
@@ -212,7 +218,7 @@ export function planKeyFromProductId(productId) {
   // tier rule below turned into "onco:monthly", a plan nobody sells (audit finding 2). Same product.
   if (m[1] === "onco") return "addon:onco";
   if (m[1] === "addon") return "addon:" + m[2];
-  if (m[2] !== "monthly" && m[2] !== "annual") return null;
+  if (m[2] !== "monthly" && m[2] !== "annual" && m[2] !== "halfyearly") return null;
   return m[1] + ":" + m[2];
 }
 

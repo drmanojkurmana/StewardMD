@@ -62,6 +62,12 @@ function envDefaultOn(env, key) { return String((env && env[envKey(key) + "_DEFA
 
 // ---- Matrix resolvers (pure) ----
 export function roleGatesOn(env) { return String((env && env.ROLE_GATES_ON) || "") === "1"; }
+/* Shadow mode (owner 2026-12-27, pricing doc decision 3): before ROLE_GATES_ON=1, log every decision the matrix WOULD
+ * deny, for two weeks, then switch on. ON by default while the gates are off; ROLE_GATES_SHADOW=0 silences it.
+ * Logs feature key, tier and role only: never a uid, email or anything about a patient.
+ * shortcut: console log only (read with `wrangler pages deployment tail`); move to a KV/analytics counter if the
+ * tail is too short to cover two weeks. */
+export function roleGatesShadowOn(env) { return !roleGatesOn(env) && String((env && env.ROLE_GATES_SHADOW) || "") !== "0"; }
 
 /* Physician Pro (Clinician Pro) and Ultimate include EARLY ACCESS to the four experimental imaging modules — no
  * access code needed (owner decision 2026-09-18). GRANT-ONLY: it never denies, so every other tier
@@ -131,6 +137,10 @@ export function featureAllowed(env, record, key, role, now) {
   if (earlyAccessAllows(key, effectiveTierFor(record, now))) return true;
   if (roleGatesOn(env)) {
     const m = matrixVerdict(record, key, role, now); if (m !== null) return m;
+  } else if (roleGatesShadowOn(env)) {
+    try {
+      if (matrixVerdict(record, key, role, now) === false) console.log(JSON.stringify({ tag: "role_gate_shadow", key, tier: effectiveTierFor(record, now), role: role || null }));
+    } catch (e) {}
   }
   if (entry.defaultOn) return true;
   const roles = envRoles(env, key) || entry.defaultRoles || [];

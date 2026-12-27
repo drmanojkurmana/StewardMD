@@ -628,7 +628,8 @@
           : '') +
         '</div>';
     }
-    h += '<p class="ps-hint" style="margin-top:10px">Decision support only, not a diagnosis. ' +
+    h += '<p class="ps-hint" style="margin-top:10px"><b>For learning and practice only, not for patient care.</b> This is not a diagnosis. ' +
+      'This check was tested on recordings from children made with a digital stethoscope, not with a phone. In that test it missed about 1 in 3 murmurs. ' +
       'It does not name a valve lesion or severity, and a clear result does not rule out ' +
       'heart disease. Confirm with echocardiography.</p></section>';
     return h;

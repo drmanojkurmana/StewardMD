@@ -115,10 +115,13 @@ test("int16 base64 decode round-trips", () => {
   vals.forEach((v, i) => assert.ok(Math.abs(out[i] - v / 32768) < 1e-6));
 });
 
-test("card frames the result as decision support with echo confirmation", () => {
+test("card frames the result as learning only with echo confirmation", () => {
   const html = MURMUR.cardHtml({ id: "r1", site: "mitral" }, 1);
   assert.match(html, /Murmur check/);
-  assert.match(html, /Decision support only, not a diagnosis/);
+  assert.match(html, /For learning and practice only, not for patient care/);
+  assert.match(html, /recordings from children made with a digital stethoscope, not with a phone/);
+  assert.match(html, /missed about 1 in 3 murmurs/);
+  assert.match(html, /This is not a diagnosis/);
   assert.match(html, /Confirm with echocardiography/);
   assert.match(html, /77 MB/);
   assert.doesNotMatch(html, /stenosis|regurgitation|severity grade/i);

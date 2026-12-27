@@ -29,7 +29,7 @@ const REDACT_FN_BODY = REASONING_SRC.slice(
 /* Owner decision 27 Nov 2026. Verbatim legal copy shown in the dialog. */
 const TITLE = "Before you send: patient information check";
 const BODY = "This text was flagged because it may contain patient identifiers. If you have checked it and it does not identify any patient, you can continue. Otherwise remove the identifiers first.";
-const CONFIRM = "By continuing, you confirm that the flagged text does not identify any patient. The text will be sent to our AI providers: Runware, which passes it to an OpenAI GPT model, and Google Vertex AI (Gemini), whose servers may be outside India. StewardMD logs this override (your user ID, the time, the type of identifier flagged and these terms version) but never the text itself.";
+const CONFIRM = "By continuing, you confirm that the flagged text does not identify any patient. The text will be sent to our AI providers: Runware, which runs OpenAI, Google Gemini and DeepSeek models, and Google Vertex AI (Gemini), whose servers may be outside India. StewardMD logs this override (your user ID, the time, the type of identifier flagged and these terms version) but never the text itself.";
 const BUTTON = "False detection, ignore and go ahead";
 const NEVER_NOTE = "Names, ID numbers and phone numbers can never be sent. Remove them before drafting.";
 
@@ -38,7 +38,7 @@ const T32_OPENING = "ResearchMD is a drafting and documentation aid for register
 const T32_REVIEW_STEP = "ResearchMD drafts from your own analyses and sources, requires a review step, and only accepts citations with a real DOI or PMID.";
 const T32_TAKEDOWN = "We acknowledge every grievance within 24 hours. We resolve general grievances within 7 days. We act within 36 hours on removal requests for content in the categories the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules 2021 specify, within 2 hours on complaints about intimate images or impersonation, and within 3 hours on a court order or an authorised Government officer's reasoned direction to remove unlawful content. Grievances about personal data are also handled under our privacy policy and are redressed within one month.";
 const T32_LIABILITY = "Section 21 applies: our total liability is limited to the greater of the amount you paid us in the 12 months before the claim or INR 5,000. Nothing in this clause limits liability for death or personal injury caused by negligence, for fraud, or for wilful misconduct. The cap in this clause applies to the aggregate of all claims in the 12 months before the claim, and does not exclude liability for deficiency in service, which is capped as above.";
-const P27_PROVIDERS = "Your drafting text is processed by Runware, which passes it to an OpenAI GPT model, and by Google Vertex AI (Gemini). Their servers may be outside India, including in the United States and the European Union. We do not send patient identifiers to Runware on its standard plan. A full list of our processors and sub-processors, the data shared with each, and the countries in which they process it, is available on request and is kept up to date on our data-sources page.";
+const P27_PROVIDERS = "Your drafting text is processed by Runware, which runs OpenAI, Google Gemini and DeepSeek models, and by Google Vertex AI (Gemini). Their servers may be outside India, including in the United States and the European Union. We do not send patient identifiers to Runware on its standard plan. A full list of our processors and sub-processors, the data shared with each, and the countries in which they process it, is available on request and is kept up to date on our data-sources page.";
 const P28_OVERRIDE = "Override records are retained for at least one year for audit and breach investigation, and erased thereafter unless another law requires longer retention. They are erased on withdrawal of consent or when the purpose for which they were kept is spent, subject to that one-year hold.";
 const P28_LITERATURE = "Literature search sends only your search words or article identifiers (such as a DOI, PMID or trial number) to PubMed, Europe PMC, Crossref, ClinicalTrials.gov and OpenAlex, which are mostly hosted in the United States. It never sends patient data. Do not type patient information into the search box.";
 const P28_LOG = "What we log. When you override the patient-information block by confirming a false detection, we log your user ID, the time, the type of identifier flagged and the terms version, but never the text itself. We keep this log to show that the override was made lawfully.";
@@ -659,7 +659,7 @@ describe("ResearchMD /ai-draft PHI override dialog (one action: false detection)
     assert.match(privacy, /AI drafting and patient identifiers/);
     assert.ok(!/Draft for counsel review/.test(privacy), "counsel signed off (27 Nov 2026): no draft marker");
     assert.match(privacy, /at least one year/);
-    assert.match(privacy, /Runware, which passes it to an OpenAI GPT model/); // real chain: Runware -> OpenAI GPT model (2026-11-27)
+    assert.match(privacy, /Runware, which runs OpenAI, Google Gemini and DeepSeek models/); // real chain: Runware -> OpenAI GPT model (2026-11-27)
     assert.match(privacy, /Google Vertex AI \(Gemini\)/);
   });
 
@@ -702,7 +702,7 @@ describe("ResearchMD /ai-draft PHI override dialog (one action: false detection)
     // Keywords the counsel brief requires on the pages.
     assert.ok(terms.includes("wilful misconduct"), "terms: wilful misconduct");
     assert.ok(terms.includes("36 hours"), "terms: 36 hours");
-    assert.ok(privacy.includes("OpenAI GPT model"), "privacy: OpenAI GPT model");
+    assert.ok(privacy.includes("DeepSeek models"), "privacy: DeepSeek models");
     assert.ok(privacy.includes("within 30 days"), "privacy: within 30 days");
 
     // No em or en dash inside the new paragraphs (scoped to the changed sections;

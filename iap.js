@@ -283,7 +283,7 @@
     TIERS: {
       trainee:      { monthly: "in.stewardmd.trainee.monthly",      annual: "in.stewardmd.trainee.annual" },
       coresident:   { monthly: "in.stewardmd.coresident.monthly",   annual: "in.stewardmd.coresident.annual" },
-      pro:          { monthly: "in.stewardmd.pro.monthly",          annual: "in.stewardmd.pro.annual" },
+      pro:          { monthly: "in.stewardmd.pro.monthly",          annual: "in.stewardmd.pro.annual", halfyearly: "in.stewardmd.pro.halfyearly" },
       physician:    { monthly: "in.stewardmd.physician.monthly",    annual: "in.stewardmd.physician.annual" },
       physicianpro: { monthly: "in.stewardmd.physicianpro.monthly", annual: "in.stewardmd.physicianpro.annual" },
       onco:         { monthly: "in.stewardmd.onco.monthly",         annual: "in.stewardmd.onco.annual" }

@@ -201,7 +201,7 @@
       '<div class="xa-card">' +
         '<div class="xa-ic">🔐</div>' +
         '<h3>Sign in required</h3>' +
-        '<p class="xa-sub">Beta access for ' + esc(t) + ' is tied to your StewardMD account and this device. Sign in, then enter your access code.</p>' +
+        '<p class="xa-sub">Access to ' + esc(t) + ' is tied to your StewardMD account and this device. Sign in, then enter your access code.</p>' +
         '<div class="xa-btns"><button class="xa-primary" data-xa="signin">Sign in</button><button class="xa-ghost xa-close" data-xa="close">Not now</button></div>' +
       '</div>';
     el.classList.add("on");
@@ -210,7 +210,7 @@
     var t = TITLES[feature] || feature;
     el.innerHTML =
       '<div class="xa-card">' +
-        '<div class="xa-badge">🟢 ' + esc(t) + ' Beta enabled</div>' +
+        '<div class="xa-badge">🟢 ' + esc(t) + ' enabled</div>' +
         '<div class="xa-ic">✅</div>' +
         '<h3>You\'re in</h3>' +
         '<p class="xa-sub">' + (viaPlan
@@ -248,6 +248,8 @@
   // cached token), otherwise shows the gate. Cached opens still re-verify in the background so a
   // revocation locks the feature by the next open.
   function gate(feature, onUnlock) {
+    // iOS: no AI readers, and no access codes (Apple allows unlocking only through its own purchase).
+    try { if (window.Capacitor.getPlatform() === "ios") { (window.SMD_toast || window.toast)("This AI reader is not available on iPhone and iPad."); return; } } catch (e) {}
     if (devBypass() || planUnlocks(feature)) { if (onUnlock) onUnlock(); return; }
     if (cachedActive(feature)) { if (onUnlock) onUnlock(); verify(feature); return; }
     ensure(feature).then(function (r) { if (r.active) { if (onUnlock) onUnlock(); } else openGate(feature, onUnlock); });

@@ -31,8 +31,8 @@ const PLANS = plansWith(TIERS);
 
 /* Sandbox with just enough DOM to render AND to click: querySelectorAll("[data-pp]") parses the
  * captured HTML back into stub elements, so wire() can bind onclick and a test can tap a card. */
-function run(platform, plans, status) {
-  let captured = "";
+function run(platform, plans, status, iap) {
+  let captured = "", sheet = "";
   // Memoised per render: wire() binds onclick on the objects it is handed, so tap() must get the
   // SAME objects back, not a fresh parse with onclick still null.
   let elsFor = "", els = [];
@@ -58,17 +58,17 @@ function run(platform, plans, status) {
     json: async () => (String(url).indexOf("/plans") > -1 ? (plans || PLANS) : (status || { promo: false, pro: false })),
   });
   const win = {
-    SMD_PRO: {}, SMD_API_BASE: "", ICONS: { get: () => "" }, fetch: fetchImpl,
+    SMD_IAP: iap, SMD_PRO: {}, SMD_API_BASE: "", ICONS: { get: () => "" }, fetch: fetchImpl,
     SMD_AUTH: { currentUser: { getIdToken: () => Promise.resolve("tok") } },
     Capacitor: platform === "ios" || platform === "android" ? { getPlatform: () => platform } : undefined,
   };
-  const doc = { createElement: () => node(), body: { style: {}, appendChild() {} }, addEventListener() {} };
+  const doc = { createElement: () => node(), body: { style: {}, appendChild(n) { sheet = n._h || ""; } }, addEventListener() {} };
   // SMD_AUTH is read as a bare global in the browser (the window.SMD_AUTH alias). Without it in the
   // sandbox fbUser() throws, quietly returns null, and every CTA assertion would be reading the
   // signed-out button instead of the real one.
-  const fn = new Function("window", "document", "location", "setTimeout", "clearInterval", "setInterval", "history", "navigator", "ICONS", "fetch", "SMD_AUTH", SRC);
-  fn(win, doc, { search: "", hash: "", pathname: "/" }, (f) => (typeof f === "function" ? f() : 0), () => {}, () => 0, { replaceState() {} }, {}, win.ICONS, fetchImpl, win.SMD_AUTH);
-  const root = { win, get html() { return captured; },
+  const fn = new Function("window", "document", "location", "setTimeout", "clearInterval", "setInterval", "history", "navigator", "ICONS", "fetch", "SMD_AUTH", "SMD_IAP", SRC);
+  fn(win, doc, { search: "", hash: "", pathname: "/" }, (f) => (typeof f === "function" ? f() : 0), () => {}, () => 0, { replaceState() {} }, {}, win.ICONS, fetchImpl, win.SMD_AUTH, win.SMD_IAP);
+  const root = { win, get html() { return captured; }, get sheet() { return sheet; },
     tap(pp, attr, val) {
       const el = stubEls().find((e) => e.getAttribute("data-pp") === pp && (!attr || e.getAttribute(attr) === val));
       assert.ok(el, "no [data-pp=" + pp + (attr ? " " + attr + "=" + val : "") + "] in the sheet");
@@ -77,7 +77,7 @@ function run(platform, plans, status) {
   return root;
 }
 const settle = () => new Promise((r) => setTimeout(r, 40));
-async function open(platform, plans, status) { const r = run(platform, plans, status); r.win.SMD_PRO.openPaywall(); await settle(); return r; }
+async function open(platform, plans, status, iap) { const r = run(platform, plans, status, iap); r.win.SMD_PRO.openPaywall(); await settle(); return r; }
 // the innerHTML of the card for one tier
 const card = (h, id) => (h.match(new RegExp('<button data-pp="tier" data-tier="' + id + '"[\\s\\S]*?</button>')) || [""])[0];
 // A tier's words live in ONE detail block shown for the selected tier, beside the two price cards.
@@ -102,11 +102,27 @@ test("Physician is preselected and Annual is preselected", async () => {
   assert.match(h, /data-cycle="monthly"[^>]*aria-pressed="false"/);
 });
 
-test("badges: MOST POPULAR / BEST VALUE / BEST FOR CLINICS", async () => {
+test("badges say who a plan is for, never an unbacked popularity or value claim (decision 7)", async () => {
   const r = await open("web");
-  assert.match(see(r, "pro"), /MOST POPULAR/);
-  assert.match(see(r, "physician"), /BEST VALUE/);
+  assert.match(see(r, "pro"), /FOR PG RESIDENTS/);
+  assert.match(see(r, "physician"), /FOR YOUR PRACTICE/);
   assert.match(see(r, "physicianpro"), /BEST FOR CLINICS/);
+  assert.doesNotMatch(r.html, /MOST POPULAR|BEST VALUE/, "even with popular:true in the payload");
+});
+
+test("6-month card only for a tier the server sells it for; price, per-day, GST line", async () => {
+  const T = Object.assign({}, TIERS, { pro: Object.assign({}, TIERS.pro, { half: 299900 }) });
+  const r = await open("web", plansWith(T));
+  r.tap("tier", "data-tier", "pro");
+  assert.match(r.html, /data-cycle="halfyearly"/, "Resident Pro shows a 6-month card");
+  r.tap("cycle", "data-cycle", "halfyearly");
+  assert.match(r.html, /data-cycle="halfyearly"[^>]*aria-pressed="true"/);
+  assert.match(r.html, /6 months/);
+  assert.match(r.html, /₹2,999\/6 months incl\. GST/, "CTA line names the 6-month price, GST included");
+  assert.match(r.html, /Save 17%/, "2,999 vs 6 x 599");
+  r.tap("tier", "data-tier", "physician");
+  assert.doesNotMatch(r.html, /data-cycle="halfyearly"/, "no 6-month Clinician");
+  assert.match(r.html, /data-cycle="monthly"[^>]*aria-pressed="true"|data-cycle="annual"[^>]*aria-pressed="true"/, "falls back to a sold cycle");
 });
 
 test("the quiet link reveals Trainee and Co-Resident, and every tier stays buyable", async () => {
@@ -121,26 +137,51 @@ test("the quiet link reveals Trainee and Co-Resident, and every tier stays buyab
   assert.ok(card(r.html, "student"), "and the revealed cards do not re-hide on repaint");
 });
 
-test("per-day hero line, both cycles, computed from the server price", async () => {
+// The everyday item a line names, and its rupee price as pro-paywall.js lists it (EVERYDAY).
+const ITEM_PRICE = { "a cutting chai": 10, "a samosa": 15, "a vada pav": 20, "a bottle of water": 20, "a plate of pani puri": 30,
+  "a cold drink": 40, "a masala dosa": 60, "an auto ride across town": 80, "a litre of petrol": 95, "a thali": 120,
+  "a coffee at a café": 150, "a movie ticket": 200, "a pizza": 250 };
+function dayLine(text, perDay, suffix) {
+  const m = new RegExp("₹" + perDay + " a day(?: each)?\\. Less than (.+?)" + (suffix || "") + "\\.").exec(text);
+  assert.ok(m, "per-day line for ₹" + perDay + " in: " + text.slice(0, 300));
+  assert.ok(ITEM_PRICE[m[1]] > perDay, m[1] + " must cost more than ₹" + perDay + " a day");
+  return m[1];
+}
+
+test("per-day line names an everyday spend that really costs more, both cycles", async () => {
   const r = await open("web");
   // annual (the default): 749000 paise / 365 = ₹21 ; 599000 / 365 = ₹16
-  assert.match(see(r, "physician"), /₹21 a day\. Less than a samosa, and it runs your clinic\./);
-  assert.match(see(r, "pro"), /₹16 a day\. Less than a samosa\./);
+  dayLine(see(r, "physician"), 21, ", and it runs your clinic");
+  dayLine(see(r, "pro"), 16);
   r.tap("cycle", "data-cycle", "monthly");
   // monthly: 74900/100/30 = ₹25 ; 59900/100/30 = ₹20
-  assert.match(see(r, "physician"), /₹25 a day\. Less than a samosa, and it runs your clinic\./);
-  assert.match(see(r, "pro"), /₹20 a day\. Less than a samosa\./);
+  dayLine(see(r, "physician"), 25, ", and it runs your clinic");
+  dayLine(see(r, "pro"), 20);
+  dayLine(see(r, "physicianpro"), 30, ", and we host your clinic");
   r.tap("showall");
-  assert.match(see(r, "student"), /₹7 a day\. Less than a cup of chai\./);
-  assert.match(see(r, "coresident"), /₹5 a day each\. Split with your co-resident\./, "2 seats: the figure is per doctor");
+  dayLine(see(r, "student"), 7);
+  assert.match(see(r, "coresident"), /₹5 a day each\./, "2 seats: the figure is per doctor");
+  dayLine(see(r, "coresident"), 5);
 });
 
-test("a KV price override moves the number and leaves the comparison word alone", async () => {
+test("a KV price override moves the number and the comparison follows it", async () => {
   const bumped = JSON.parse(JSON.stringify(TIERS));
-  bumped.physician.amount = 119900;            // owner raises the monthly price in KV
+  bumped.physician.amount = 149900;            // Rs 1,499 a month = Rs 50 a day: a samosa would now be false
   const r = await open("web", plansWith(bumped));
   r.tap("cycle", "data-cycle", "monthly");
-  assert.match(see(r, "physician"), /₹40 a day\. Less than a samosa, and it runs your clinic\./);
+  const item = dayLine(see(r, "physician"), 50, ", and it runs your clinic");
+  assert.notEqual(item, "a samosa");
+});
+
+test("everydayFor: always dearer than the daily price, rotates by day, nothing above the list", async () => {
+  const r = await open("web");
+  const f = r.win.SMD_PRO.everydayFor;
+  for (const d of [1, 5, 7, 14, 16, 20, 25, 41, 50, 68, 83, 140, 249]) {
+    for (let day = 0; day < 20; day++) assert.ok(ITEM_PRICE[f(d, day)] > d, d + " / day " + day + " -> " + f(d, day));
+  }
+  assert.notEqual(f(50, 0), f(50, 1), "a different item tomorrow when there is a choice");
+  assert.equal(f(250, 0), "", "no item dearer than the price: say nothing rather than something false");
+  assert.equal(f(7, 3), f(7, 3), "stable within a day");
 });
 
 test("SAVE% and the strike-through come from the server's `regular` only", async () => {
@@ -303,11 +344,44 @@ test("token store and the coupon field survive the redesign", async () => {
   assert.ok(h.includes("pp-code"), "coupon redeem on web");
 });
 
-test("iOS hides the coupon field and offers the coming-soon CTA when StoreKit is absent", async () => {
-  const h = (await open("ios")).html;
-  assert.ok(h.includes("Physician Pro"), "tiers still render on iOS");
-  assert.ok(!h.includes("pp-code"), "coupon field must be hidden on iOS");
-  assert.ok(h.includes("Subscriptions coming soon on iOS"));
+// Apple's own prices, deliberately different from the server's, and no PrepNucleus or boost pack for sale.
+const APPLE = { "in.stewardmd.trainee.monthly": 211, "in.stewardmd.pro.monthly": 611, "in.stewardmd.pro.annual": 6111, "in.stewardmd.physician.monthly": 755, "in.stewardmd.physician.annual": 7555,
+  "in.stewardmd.physicianpro.monthly": 911, "in.stewardmd.onco.monthly": 91, "in.stewardmd.tokens.plus": 222 };
+const storeKit = (over) => Object.assign({ purchase: () => Promise.resolve(), restore: () => Promise.resolve(),
+  getProducts: async (ids) => ids.filter((id) => APPLE[id]).map((id) => ({ id, price: "\u20b9" + APPLE[id], priceAmount: APPLE[id] })) }, over);
+const SERVER_ONLY = /\u20b9(4,999|5,990|7,490|8,990|599|749|899|1,499|179|199|89|49|245|2,499)(?![\d,])/;
+
+test("iOS shows Apple's prices only, never the server's, a struck price, a launch claim or a per-day figure", async () => {
+  const r = await open("ios", null, { promo: true, promoUntil: Date.UTC(2027, 2, 1), pro: true }, storeKit());
+  for (const id of ["physician", "pro", "physicianpro"]) { r.tap("tier", "data-tier", id); assert.ok(!SERVER_ONLY.test(r.html), id + " shows a server price: " + (r.html.match(SERVER_ONLY) || [])[0]); }
+  r.tap("tier", "data-tier", "physician"); r.tap("cycle", "data-cycle", "annual");
+  assert.match(r.html, /\u20b97,555/); assert.match(r.html, /\u20b991</); assert.match(r.html, /\u20b9222/);
+  assert.ok(!/line-through|Launch price|SAVE \d|a day|Free until the launch/.test(r.html));
+  assert.match(r.html, /If you subscribe now, payment starts today/);
+});
+test("iOS hides whatever StoreKit does not return", async () => {
+  const h = (await open("ios", null, null, storeKit())).html;
+  assert.ok(!h.includes('id="ppPrep"'), "PrepNucleus is not sold"); assert.ok(!h.includes('data-pack="boost"')); assert.ok(h.includes('data-pack="plus"'));
+  assert.ok(!h.includes("pp-code"), "no unlock code on iOS");
+});
+test("iOS: the renewal terms and working legal links sit on the sheet, and web is unchanged", async () => {
+  const h = (await open("ios", null, null, storeKit())).html;
+  assert.match(h, /renews automatically at the same price and period unless you cancel at least 24 hours before it ends/);
+  assert.ok(h.includes('href="https://stewardmd.in/terms"') && h.includes('href="https://stewardmd.in/privacy"') && h.includes("Restore purchases"));
+  assert.ok(!(await open("web")).html.includes("data-pp-legal"));
+});
+test("iOS with no App Store prices offers Try again and nothing to buy", async () => {
+  for (const iap of [undefined, storeKit({ getProducts: async () => [] }), storeKit({ getProducts: () => Promise.reject(new Error("offline")) })]) {
+    const h = (await open("ios", null, null, iap)).html;
+    assert.match(h, /Could not load App Store prices/); assert.ok(h.includes('data-pp="retry"')); assert.ok(!h.includes('data-pp="buy"')); assert.ok(!/coming soon/i.test(h));
+  }
+});
+test("iOS top-up sheet: Apple's price, no web price, one-time wording", async () => {
+  const info = { feature: "care", copy: { headline: "H", price: "\u20b9100 per patient", lines: ["\u20b95 a patient", "Plain line"] }, packs: [{ key: "care.25", units: 25, amount: 249900, webAmount: 219900, perUnit: 100 }, { key: "care.100", units: 100, amount: 899900 }] };
+  const r = run("ios", null, null, storeKit({ getProducts: async () => [{ id: "in.stewardmd.care.25", price: "\u20b92,511", priceAmount: 2511 }] }));
+  r.win.SMD_PRO.openTopUp(info); await settle();
+  const h = r.sheet;
+  assert.match(h, /\u20b92,511/); assert.ok(!/2,499|2,199|8,999|100 per patient|5 a patient| each/.test(h)); assert.match(h, /Plain line/); assert.match(h, /one-time purchase/);
 });
 
 test("no em-dash in any app-facing string", () => {
@@ -411,7 +485,7 @@ test("PrepNucleus add-on: for students and residents, anyone can buy, server pri
 });
 
 test("PrepNucleus monthly is hidden on iOS until its store product exists", async () => {
-  const h = (await open("ios")).html;
+  const h = (await open("ios", null, null, storeKit())).html;
   assert.ok(!/data-plan="month"/.test(h), "no monthly button on iOS without a monthly product id");
 });
 

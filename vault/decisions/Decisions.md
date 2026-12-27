@@ -5,6 +5,24 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-27 · 3D onboarding: real places, live 3D, light worked out beforehand
+- **Decision.** Every building, room and tool is a true 3D shape in the page. Its light and surface come from pictures rendered offline (Blender Cycles) from many standpoints and laid onto the shapes, so the camera moves through one place without a cut. Owner: "not as a pictures but 3D model world", "keep shot continuous rather than adding a fade blur inbetween".
+- **Why.** Sunlight, bounce light and glass at the level of the owner's reference reel cannot be computed live on a phone, and still pictures were rejected.
+- **Flow.** Capsule, building, front door, corridor, the department's own room, tools on its table. Rooms are shared by the general and the superspeciality hospital; oncology departments go to ONCQIS.
+- **Cost.** About 60 MB of files in `onboard-3d/`. Each place loads only when its role is picked.
+- **Kept.** The swarm stories, haptics, working examples, the saved-setup key and the bridge to onboard-v2.js.
+- **State.** Merged switched off on the owner's word ("Merge it till here"), in `vault/design/onboarding-3d-real/`. The app keeps the earlier intro. Switching on and sending to phones each wait for his yes.
+
+## 2026-12-27 · Pricing: allowance by plan, owner's plan names, 6-month Resident Pro, crossed prices stay (owner)
+**Decision.** From the pricing doc (https://claude.ai/artifact/R2PLp6Ncw3D5iM93f9hv32) the owner approved 2-7 and
+said "keep crossed prices". Prices unchanged. (2) AI allowance follows the purchased tier (`TIER_ALLOWANCE`, sized
+to keep ~80% of an iPhone sale at full use). (3) Plan rules on the server: shadow logging now, `ROLE_GATES_ON=1`
+after two weeks. (4) Ophthalmós, Tokós, Anaesthetica, EndoVision, KardiQ X lessons, ResearchMD: free sample, full
+on paid (flag `smd_module_samples`, off until a phone check). (5) PrepNucleus stays a separate add-on. (6) College
+and hospital seats: 25+ seats 20% off, GST invoice (flag `INSTITUTION_SEATS_ON`). (7) 6-month Resident Pro
+Rs 2,999, no unbacked "Most popular"/"Best value" badges, per day in whole rupees, "incl. GST".
+**Rejected:** dropping the crossed-out prices (owner kept them; the doc records the CCPA/ASCI risk).
+**Status:** code on branch pricing-plans-1227 (stacked on #3357); 6-month needs the App Store / Play product.
 ## 2026-12-27 · MaiK references name the real book, guideline or paper
 
 **Decision.** Owner, on seeing "StewardMD Knowledge Base" as the only reference: "it should show textbook or pubmed

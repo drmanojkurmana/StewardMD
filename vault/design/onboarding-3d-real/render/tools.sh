@@ -1,0 +1,2 @@
+P=$(pgrep -f "pkeys.py|bake.py" | while read x; do grep -q "State:.T" /proc/$x/status || echo $x; done); kill -STOP $P; rm -f /tmp/tl_*.png
+timeout 100 node /tmp/tools.mjs /mnt/user-data/outputs/intro-live 480 660 /tmp/tl_ 2 - "$1" 2>&1 | grep -i "err" | cut -c1-200; kill -CONT $P; cd /tmp; n=$(ls tl_*.png | wc -l); ffmpeg -v error -y $(for f in $(ls tl_*.png | sort -V); do echo -i $f; done) -filter_complex "$(for i in $(seq 0 $((n-1))); do echo -n "[$i]crop=480:400:0:60[v$i];"; done)$(for i in $(seq 0 $((n-1))); do echo -n "[v$i]"; done)hstack=inputs=$n" tl.png

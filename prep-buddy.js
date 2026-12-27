@@ -239,7 +239,7 @@
     var rt = S.host && S.host.root && S.host.root(), bar = rt && (rt.querySelector("#pvVoice") || rt.querySelector(".pn-qw > .pn-fb + .pn-navrow")), lift = 0;   // Voice mode's dock first
     if (bar) {
       var r = bar.getBoundingClientRect(), z = (rt.offsetWidth ? rt.getBoundingClientRect().width / rt.offsetWidth : 1) || 1;
-      if (r.height && r.bottom >= G.innerHeight - 4) lift = Math.max(0, Math.round((G.innerHeight - r.top) / z));
+      if (r.height && r.top < G.innerHeight && r.bottom > 0) lift = Math.max(0, Math.round((G.innerHeight - r.top) / z));   /* bar visible anywhere (tabs/safe area below body): stand on it, never over feedback text */
     }
     var v = lift ? lift + "px" : "0px", st = D.documentElement.style;
     if (st.getPropertyValue("--pnb-lift") !== v) { st.setProperty("--pnb-lift", v); st.setProperty("--pnb-safe", lift ? "0px" : "env(safe-area-inset-bottom,0px)"); }

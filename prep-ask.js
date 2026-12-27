@@ -108,6 +108,8 @@
     if (status === 429 && j.reason === "chat-limit") return { error: "chat-limit", note: "This chat has reached " + ONLINE_MAX + " online questions." };
     if (status === 429 && j.reason === "rate") return { error: "rate", note: "MaiK is still answering your last question. Try again in a few seconds." };
     if (status === 429 || status === 503) return { error: "busy", note: (j.message && !/\bAI\b/.test(j.message)) ? String(j.message) : "Ask MaiK online is busy just now. Try again later." };
+    // The server refuses a phone it cannot verify (functions/_appcheck.js); asking again within a minute gets the same reply.
+    if (status === 403 && j.error === "appcheck_required") return { error: "unverified", note: "StewardMD could not verify this device, so MaiK cannot answer online. Wait a minute and try again. If it keeps happening, update the app. Here is the stored explanation." };
     if (status === 0) return { error: "offline", note: "Ask MaiK online needs a connection. Here is the stored explanation." };
     return { error: "online-error", note: "MaiK could not answer online just now. Here is the stored explanation." };
   }

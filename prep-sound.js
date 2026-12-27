@@ -327,7 +327,7 @@
   }
   function homeHtml(h) { H = H || h; var st = state(); return homeSectionHtml(st); }
   function settingsHtml(h) { H = H || h;
-    return '<section class="pl-grp pl-g-sound"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 3v11.6a3.4 3.4 0 1 1-2-3.1V7.3l-8 1.6v7.7a3.4 3.4 0 1 1-2-3.1V5.4L20 3z"/></svg></span>Sound <span class="pn-sound-beta">Beta</span></h3><div data-sound-settings>' + settingsInner(state()) + "</div></section>"; }
+    return '<section class="pl-grp pl-g-sound"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 3v11.6a3.4 3.4 0 1 1-2-3.1V7.3l-8 1.6v7.7a3.4 3.4 0 1 1-2-3.1V5.4L20 3z"/></svg></span>Sound</h3><div data-sound-settings>' + settingsInner(state()) + "</div></section>"; }
   function closePlanSheet() { try { if (G.PREP_PLAN) G.PREP_PLAN.act("p-close"); } catch (e) {} }
   function act(a, b, h) { if (h) H = h; onAct(a, b); }
   function back() { if (S.sheet) { S.sheet = false; S.shareMsg = ""; S.wantFocus = true; render(); return true; } return false; }

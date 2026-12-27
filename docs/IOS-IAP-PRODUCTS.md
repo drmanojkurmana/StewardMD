@@ -17,14 +17,16 @@ owns the native StoreKit mechanism + creating these ASC products to match.
 - **Paywall UI + platform routing:** owned by Session B (iOS → `SMD_IAP`, web/Android → Razorpay/PhonePe).
 
 ## Auto-renewable subscriptions — group "StewardMD Pro"
+Display names in App Store Connect and Play must match the app labels: Resident Pro, Clinician, Clinician Pro, Onco add-on. Product IDs never change.
 | Product ID | Tier | Monthly (INR) | Annual (INR) |
 |---|---|---|---|
 | `in.stewardmd.trainee.monthly` / `.annual` | Trainee (Student/Intern/Resident) | 199 | 1,999 |
 | `in.stewardmd.coresident.monthly` / `.annual` | Co-Resident (2 accounts) | 299 | 2,999 |
-| `in.stewardmd.pro.monthly` / `.annual` | Pro | 599 | 4,999 |
-| `in.stewardmd.physician.monthly` / `.annual` | Physician | 1,499 | 14,999 |
-| `in.stewardmd.physicianpro.monthly` / `.annual` | Physician Pro | 2,499 | 24,999 |
-| `in.stewardmd.onco.monthly` / `.annual` | Physician Onco add-on (+₹89) | 89 | 899 |
+| `in.stewardmd.pro.monthly` / `.annual` | Resident Pro | 599 | 4,999 |
+| `in.stewardmd.pro.halfyearly` (NEW 2026-12-27, create in App Store Connect, 6-month duration, same group) | Resident Pro, 6 months | 2,999 for 6 months | |
+| `in.stewardmd.physician.monthly` / `.annual` | Clinician | 1,499 | 14,999 |
+| `in.stewardmd.physicianpro.monthly` / `.annual` | Clinician Pro | 2,499 | 24,999 |
+| `in.stewardmd.onco.monthly` / `.annual` | Onco add-on (+₹89) | 89 | 899 |
 
 ## Consumables — MaiK Token packs
 | Product ID | Tokens | Price (INR) |

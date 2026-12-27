@@ -1712,15 +1712,15 @@
     desc:"Converts an oral opioid to daily oral morphine equivalents.",
     inputs:[
       { id:"drug", label:"Opioid (oral)", type:"select", opts:[
-        {v:"1",t:"Morphine"},{v:"1.5",t:"Oxycodone"},{v:"1",t:"Hydrocodone"},{v:"4",t:"Hydromorphone"},
-        {v:"3",t:"Oxymorphone"},{v:"0.15",t:"Codeine"},{v:"0.1",t:"Tramadol"},{v:"0.4",t:"Tapentadol"} ] },
+        {v:"1",t:"Morphine"},{v:"1.5",t:"Oxycodone"},{v:"1",t:"Hydrocodone"},{v:"5",t:"Hydromorphone"},
+        {v:"3",t:"Oxymorphone"},{v:"0.15",t:"Codeine"},{v:"0.2",t:"Tramadol"},{v:"0.4",t:"Tapentadol"} ] },
       { id:"dose", label:"Total dose in 24 h", type:"number", unit:"mg/day", step:"1" }
     ],
     compute:function(v){
       if(!ok(v.dose)) return ERR;
       var f=parseFloat(v.drug)||1; var mme=r1(v.dose*f);
       var band = mme>=90?"≥90 MME/day: high risk; specialist review advised":mme>=50?"≥50 MME/day: increased overdose risk; use caution":"Lower range";
-      return { v:mme, u:"MME/day", i:band+". Methadone and transdermal fentanyl are NOT included (non-linear / route-specific). Ref: CDC opioid guidance." };
+      return { v:mme, u:"MME/day", i:band+". Methadone and transdermal fentanyl are NOT included. Do not use this figure to convert one opioid to another. Ref: CDC 2022 opioid guideline." };
     } },
 
   { id:"saag", cat:"Hepatology", icon:"", title:"Serum-Ascites Albumin Gradient (SAAG)",
@@ -8058,7 +8058,7 @@
     sgarbossa:"Sgarbossa EB et al. N Engl J Med 1996;334(9):561-566.",
     fisher:"Fisher CM, Kistler JP, Davis JM. Neurosurgery 1980;6(1):1-9.",
     steroid_conv:"Standard glucocorticoid equivalence table (hydrocortisone 20 mg to prednisolone 5 mg to dexamethasone 0.75 mg).",
-    mme:"CDC Guideline for Prescribing Opioids for Chronic Pain. CDC 2016, updated 2022. MME conversion table.",
+    mme:"Dowell D, et al. CDC Clinical Practice Guideline for Prescribing Opioids for Pain, United States, 2022. MMWR Recomm Rep 2022;71(3), MME table. doi:10.15585/mmwr.rr7103a1",
     saag:"Runyon BA et al. Ann Intern Med 1992;117(3):215-220.",
     ttkg:"Standard physiology definition of transtubular potassium gradient; no single defining paper exists.",
     ebv:"Butterworth JF, Mackey DC, Wasnick JD. Morgan and Mikhail's Clinical Anesthesiology, 7th ed (adult male 75, adult female 65, infant 80 mL/kg); Litman RS. Basics of Pediatric Anesthesia, 3rd ed (child >1 y 70, term neonate 85, preterm neonate 95 mL/kg).",
