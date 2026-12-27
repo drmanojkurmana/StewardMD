@@ -21,7 +21,8 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 test("the first AI request waits, and is sent only after Allow", async () => {
   const b = boot(), p = b.w.fetch("/api/ai/explain", POST); await tick();
   assert.equal(b.sent.length, 0); assert.equal(b.sheets.length, 1);
-  for (const s of ["Runware", "OpenAI", "Google Gemini", "DeepSeek", "Vertex AI", "Groq", "photos", "voice recordings", "stewardmd.in/privacy"]) assert.ok(b.sheets[0].html.includes(s), s);
+  for (const s of ["Runware", "Google", "Vertex AI", "Groq", "AI models", "photos", "voice recordings", "stewardmd.in/privacy"]) assert.ok(b.sheets[0].html.includes(s), s);
+  assert.doesNotMatch(b.sheets[0].html, /OpenAI|Gemini|DeepSeek|GPT/, "companies only: the model behind them changes on the server (owner, 2026-12-28)");
   b.sheets[0].tap("1"); assert.deepEqual(await (await p).json(), { ok: true }); assert.equal(b.sent.length, 1);
   await b.w.fetch("/api/ai/explain", POST); assert.equal(b.sheets.length, 1); assert.equal(b.sent.length, 2);
 });

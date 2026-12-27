@@ -183,7 +183,7 @@
         '<section role="dialog" aria-modal="true" aria-labelledby="smdAiAskT"><h2 id="smdAiAskT" tabindex="-1">Allow cloud AI?</h2>' +
         '<p>This feature sends what you enter to outside AI companies so they can prepare the answer.</p>' +
         '<p><b>What is sent:</b> your questions and case details, photos and documents you choose, and voice recordings that this device cannot turn into text.</p>' +
-        '<p><b>Who receives it:</b> Runware, which runs OpenAI, Google Gemini and DeepSeek models. Google Cloud Vertex AI and Groq handle some requests.</p>' +
+        '<p><b>Who receives it:</b> Runware, Google (Vertex AI) and Groq, which run the AI models we use.</p>' +
         '<p>Leave out patient names and ID numbers. Tools that work offline do not need this.</p>' +
         '<p>You can change this in Settings, Safety and clinical.</p>' +
         '<a href="https://stewardmd.in/privacy" target="_blank" rel="noopener">Privacy Policy</a>' +
