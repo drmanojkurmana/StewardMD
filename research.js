@@ -555,7 +555,19 @@
   /* Phase 2 API client: calls stewardmd.in/api/research/v1 per the frozen
    * contracts (docs/research/contracts/phase-2). Firebase ID token from
    * SMD_AUTH when present; errors normalize to {code, status, current}. */
+  /* Module sample (module-samples.js, smd_module_samples): a free account keeps the practice project, the tutorial and
+   * reading a paper. Starting or saving a project of its own is paid. This is the one place every such POST passes. */
+  function sampleBlocked() {
+    var S = window.SMD_MODULE_SAMPLES;
+    if (S && S.active()) { S.deny("research"); return true; }
+    return false;
+  }
   function apiRequest(method, path, body, options) {
+    if (String(method || "").toUpperCase() === "POST" && String(path || "").split("?")[0] === "/v1/projects" && sampleBlocked()) {
+      var se = new Error("Starting your own project is part of StewardMD Pro.");
+      se.code = "module_sample"; se.status = 0;
+      return Promise.reject(se);
+    }
     var isAiDraft = String(method || "").toUpperCase() === "POST" && path && /\/ai-draft(\?|$)/.test(path);
     var isPoJobs = String(method || "").toUpperCase() === "POST" && path && /\/jobs(\?|$)/.test(path);
     var supportsPhiOverride = isAiDraft || isPoJobs;
@@ -4601,6 +4613,7 @@
     } else if (act === "save") {
       saveActiveProjectToAccount();
     } else if (act === "practice-start") {
+      if (sampleBlocked()) return;
       navigate("start", {});
     } else if (act === "pubconsent") {
       navigate("pubconsent", {});

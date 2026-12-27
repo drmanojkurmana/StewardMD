@@ -40,6 +40,8 @@ export const FEATURE_REGISTRY = [
   { key: "sknx",             label: "SknX module",    defaultRoles: [], experimental: true },
   // Ladder features (matrix-gated; live only under ROLE_GATES_ON)
   { key: "clinix_all",       label: "CliniX full library",              tiers: PAID_TIERS },
+  // Six learning modules are a free sample, full on any paid plan (owner, 2026-12-27). Client flag smd_module_samples.
+  { key: "learning_full",    label: "Full learning modules",            tiers: PAID_TIERS },
   { key: "local_ai",         label: "On-device MaiK",                   tiers: ALL_TIERS },   // free for every user (owner, 2026-09-20)
   // PGMER-2023 logbook is PG ONLY (interns out) and belongs to the resident plans, Resident Pro (tier
   // "pro") included (audit finding 5, 2026-09-26). The verified PG role is still required on top.

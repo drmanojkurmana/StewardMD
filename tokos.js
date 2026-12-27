@@ -14,7 +14,7 @@
     id: "tokos", global: "TOKOS", base: G.SMD_TOKOS_BASE || "/tokos/", rootId: "smdTokos", rootClass: "tok-root",
     storeKey: "smd_tokos_v1", prefKey: "smd_tokos_prefs", flag: "smd_tokos",
     title: { en: "Tokós", hi: "टोकोस" }, subtitle: { en: "Obstetrics and Gynaecology", hi: "प्रसूति एवं स्त्री रोग" },
-    levels: { free: ["mbbs"] }, proFeature: "tokos", models: "TOKOS_MODELS", caseClinic: "ctg",
+    levels: { free: ["mbbs"] }, sample: true, proFeature: "tokos", models: "TOKOS_MODELS", caseClinic: "ctg",
     statusBg: "#fbf9f4", draft: true,
     hubToday: { clinic: "ctg", chip: { en: "CTG clinic", hi: "CTG क्लिनिक" },
       title: { en: "CTG trace reading", hi: "CTG ट्रेस पढ़ना" },

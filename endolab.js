@@ -330,6 +330,15 @@
   }
 
   /* ---------- hub ---------- */
+  /* Module sample (module-samples.js, smd_module_samples): a free account keeps the first two cases of each route.
+   * The Quick classify, atlas, snare and therapy rows stay open. Flag off: sampleLocked is always false. */
+  function sampleLocked(id) {
+    var S = G.SMD_MODULE_SAMPLES, c = S && S.active() && M.caseById(id);
+    if (!c) return false;
+    var same = M.CASES.filter(function (x) { return x.route === c.route; });
+    for (var i = 0; i < same.length; i++) if (same[i].id === id) return S.caseLocked(i, S.LIMITS.endoCases);
+    return false;
+  }
   function renderHub() {
     atlas = null; leave(); st.view = "hub"; st.run = null; st.drill = null;
     var s = st.store, coached = s.mode !== "exam", v1 = lookV1();
@@ -340,7 +349,7 @@
     var options = M.CASES.filter(function (c) { return c.route === route; }).map(function (c) {
       var best = s.best[c.id + "-v2"];
       return '<option value="' + esc(c.id) + '"' + (c.id === st.choice ? ' selected' : '') + '>' +
-        esc(c.title + " · " + c.level) + (best != null ? " · Best " + best + "%" : "") + '</option>';
+        esc(c.title + " · " + c.level) + (sampleLocked(c.id) ? " · Pro" : "") + (best != null ? " · Best " + best + "%" : "") + '</option>';
     }).join("");
     var db = s.best.drill;
     var html = '<div class="edl-scroll ev-home"><div class="edl-col">' +
@@ -385,6 +394,7 @@
 
   /* ---------- run ---------- */
   function startCase(id, seed) {
+    if (sampleLocked(id)) return G.SMD_MODULE_SAMPLES.deny("endovision");
     leave();
     var c = M.caseById(id); if (!c) return renderHub();
     seed = seed || ((Math.random() * 1e9) | 0) + 1;

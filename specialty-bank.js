@@ -220,7 +220,7 @@
     function topicOf(id) { var r = null; topicList().forEach(function (t) { if (t.id === id) r = t; }); return r; }
     function topicLabel(id) { var t = topicOf(id); return t ? I.tx(t.title) : esc(id); }
     function pool(items) { return D.mcqPool(items, I.level()); }
-    function levelGate(run) { return I.level() === "resident" ? I.gate("bank.resident", run) : run(); }
+    function levelGate(run) { if (I.sample && I.sample()) return I.sampleDeny(); return I.level() === "resident" ? I.gate("bank.resident", run) : run(); }
 
     /* ---------- data ---------- */
     // Never rejects: a missing index (404) is "empty"; any other failure is Q.err.
@@ -381,6 +381,7 @@
     function session(items, size, cap) { return C.buildSession(view(items), st.store, I.today(), { size: size, newCap: cap }).map(function (v) { return v.x; }); }
     function startMixed(n) {
       if (Q.mode === "exam") {
+        if (I.sample && I.sample()) return I.sampleDeny();
         // The timed exam is a Resident (Pro) feature: every difficulty, one free trial. The gate runs before any fetch.
         return I.gate("exam", function () {
           var ts = topicList(), ids = examTopics(ts, ts.length);
