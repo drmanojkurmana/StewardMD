@@ -1053,9 +1053,11 @@ body.dark .pn-root .pn-fb .pn-mtag { border-top-color: var(--pn-edge); }
    own bottom padding on a feedback screen so the row sits flush with the bottom edge; the row carries the safe-area padding,
    an opaque plate (::before) as wide as the column plus the body's 16px gutters, so it never adds sideways scroll and a hairline top border, so no text ever shows under or around the button, and
    the last explanation line scrolls clear of it (the 14px gap above the row, plus its own padding). */
-.pn-root .pn-run:has(> .pn-qw > .pn-fb + .pn-navrow) { padding-bottom: 0; }
+.pn-root .pn-run:has(> .pn-qw > .pn-fb + .pn-navrow) { padding-bottom: 0; scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .pn-root .pn-qw > .pn-fb + .pn-navrow { position: sticky; bottom: 0; z-index: 2; margin-top: 2px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); }
 .pn-root .pn-qw > .pn-fb button { scroll-margin-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }   /* a focused chip clears the sticky row */
+.pn-root .pn-qw > .pn-fb { scroll-margin-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+.pn-root .pn-qw > .pn-fb > :last-child { margin-bottom: 4px; }   /* last feedback line (memory aids) scrolls fully clear of the sticky row */
 .pn-root .pn-qw > .pn-fb + .pn-navrow::before { content: ""; position: absolute; inset: 0 -16px; z-index: -1; pointer-events: none; background: var(--pn-bg); border-top: 1px solid var(--pn-line); }
 
 .pn-root .pn-recap { display: flex; justify-content: center; gap: 4px; margin: 2px auto 0; max-width: 280px; width: 100%; }
