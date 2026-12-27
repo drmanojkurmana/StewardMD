@@ -102,11 +102,27 @@ test("Physician is preselected and Annual is preselected", async () => {
   assert.match(h, /data-cycle="monthly"[^>]*aria-pressed="false"/);
 });
 
-test("badges: MOST POPULAR / BEST VALUE / BEST FOR CLINICS", async () => {
+test("badges say who a plan is for, never an unbacked popularity or value claim (decision 7)", async () => {
   const r = await open("web");
-  assert.match(see(r, "pro"), /MOST POPULAR/);
-  assert.match(see(r, "physician"), /BEST VALUE/);
+  assert.match(see(r, "pro"), /FOR PG RESIDENTS/);
+  assert.match(see(r, "physician"), /FOR YOUR PRACTICE/);
   assert.match(see(r, "physicianpro"), /BEST FOR CLINICS/);
+  assert.doesNotMatch(r.html, /MOST POPULAR|BEST VALUE/, "even with popular:true in the payload");
+});
+
+test("6-month card only for a tier the server sells it for; price, per-day, GST line", async () => {
+  const T = Object.assign({}, TIERS, { pro: Object.assign({}, TIERS.pro, { half: 299900 }) });
+  const r = await open("web", plansWith(T));
+  r.tap("tier", "data-tier", "pro");
+  assert.match(r.html, /data-cycle="halfyearly"/, "Resident Pro shows a 6-month card");
+  r.tap("cycle", "data-cycle", "halfyearly");
+  assert.match(r.html, /data-cycle="halfyearly"[^>]*aria-pressed="true"/);
+  assert.match(r.html, /6 months/);
+  assert.match(r.html, /₹2,999\/6 months incl\. GST/, "CTA line names the 6-month price, GST included");
+  assert.match(r.html, /Save 17%/, "2,999 vs 6 x 599");
+  r.tap("tier", "data-tier", "physician");
+  assert.doesNotMatch(r.html, /data-cycle="halfyearly"/, "no 6-month Clinician");
+  assert.match(r.html, /data-cycle="monthly"[^>]*aria-pressed="true"|data-cycle="annual"[^>]*aria-pressed="true"/, "falls back to a sold cycle");
 });
 
 test("the quiet link reveals Trainee and Co-Resident, and every tier stays buyable", async () => {

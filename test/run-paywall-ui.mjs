@@ -174,6 +174,23 @@ try {
   ok(landed === "₹199", "after a roll the exact price always lands (even if frames pause): " + landed);
   await shot("04-prep-addon");
 
+  // ── 6-month Resident Pro (pricing doc decision 7) at the narrowest phone width ──
+  await call("Emulation.setDeviceMetricsOverride", { width: 360, height: 800, deviceScaleFactor: 2, mobile: true });
+  await ev(`var b=document.querySelector('[data-pp="tier"][data-tier="pro"]'); if(b){b.scrollIntoView({block:"center"}); b.click();} return 1;`);
+  await sleep(300);
+  ok(await ev(`return document.querySelectorAll('[data-pp="cycle"]').length`) === 3, "Resident Pro shows Yearly, 6 months, Monthly");
+  await tap('[data-pp="cycle"][data-cycle="halfyearly"]');
+  await sleep(900);
+  ok(await cycle() === "halfyearly", "6 months can be selected");
+  const half = String(await ev(`var c=document.querySelector('[aria-label="Billing period"]'); c.scrollIntoView({block:"center"}); return c.innerText;`));
+  ok(/6 months/.test(half) && /₹2,999/.test(half) && /Save 17%/.test(half), "6-month card: " + JSON.stringify(half.split("\n").slice(0, 12)));
+  const fits = await ev(`var g=document.querySelector('[aria-label="Billing period"]'); var bad=[].filter.call(g.querySelectorAll('[data-pp="cycle"] *'),function(e){var r=e.getBoundingClientRect(),p=e.closest('[data-pp="cycle"]').getBoundingClientRect();return r.right>p.right+0.5;}).length; return g.scrollWidth<=g.clientWidth+1 && bad===0;`);
+  ok(fits === true, "three cycle cards fit a 360 px phone without overflow");
+  ok(/Subscribe to Resident Pro · ₹2,999\/6 months/.test(String(await ctaText())), "CTA: " + await ctaText());
+  ok(/incl\. GST/.test(String(await sheetText())), "price line says incl. GST");
+  ok(!/MOST POPULAR|BEST VALUE/.test(String(await sheetText())), "no unbacked popularity or value badge");
+  await shot("05-resident-pro-6-months-360px");
+
   console.log(fails ? `\n${fails} FAILED` : "\nALL GREEN");
   process.exitCode = fails ? 1 : 0;
   ws.close();
