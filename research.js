@@ -58,7 +58,7 @@
    * PHI_OVERRIDE_TITLE, per the approved wording, and must not be "fixed". */
   var PHI_OVERRIDE_TITLE = "Before you send: patient information check";
   var PHI_OVERRIDE_BODY = "This text was flagged because it may contain patient identifiers. If you have checked it and it does not identify any patient, you can continue. Otherwise remove the identifiers first.";
-  var PHI_OVERRIDE_CONFIRM = "By continuing, you confirm that the flagged text does not identify any patient. The text will be sent to our AI providers: Runware, which passes it to an OpenAI GPT model, and Google Vertex AI (Gemini), whose servers may be outside India. StewardMD logs this override (your user ID, the time, the type of identifier flagged and these terms version) but never the text itself.";
+  var PHI_OVERRIDE_CONFIRM = "By continuing, you confirm that the flagged text does not identify any patient. The text will be sent to our AI providers: Runware, which runs OpenAI, Google Gemini and DeepSeek models, and Google Vertex AI (Gemini), whose servers may be outside India. StewardMD logs this override (your user ID, the time, the type of identifier flagged and these terms version) but never the text itself.";
   var PHI_OVERRIDE_BUTTON = "False detection, ignore and go ahead";
   var PHI_OVERRIDE_NEVER_NOTE = "Names, ID numbers and phone numbers can never be sent. Remove them before drafting.";
 
@@ -2638,12 +2638,21 @@
       "  #researchMD .rmd-tut-toggle svg { transition: none; }",
       "}",
       "#researchMD .rmd-tut-spot { outline: 3px solid var(--rmd-acc) !important; outline-offset: 2px; box-shadow: 0 0 0 5px rgba(21,128,61,0.22); transition: box-shadow 0.2s ease; }",
-      "#researchMD .rmd-tut-hub { margin-bottom: 18px; padding: 14px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-panel); }",
-      "#researchMD .rmd-tut-hub-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }",
-      "#researchMD .rmd-tut-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }",
-      "#researchMD .rmd-tut-card { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px; border: 1px solid var(--rmd-line); border-radius: 10px; background: var(--rmd-bg); }",
-      "#researchMD .rmd-tut-card-title { margin: 0; font: 700 14px var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-tut-card-eg { margin: 0; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); line-height: 1.4; }",
+      "#researchMD .rmd-tut-hub { margin-bottom: 18px; padding: 14px 0 14px 14px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-panel); overflow: hidden; }",
+      "#researchMD .rmd-tut-hub-head { padding-right: 14px; margin-bottom: 4px; }",
+      "#researchMD .rmd-tut-hub-title-row { display: flex; align-items: center; gap: 8px; }",
+      "#researchMD .rmd-tut-hub-title { margin: 0; font: 700 17px/1.3 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
+      "#researchMD .rmd-tut-hub-sub { margin: 3px 0 0; font-size: 13.5px; line-height: 1.42; }",
+      "#researchMD .rmd-tut-hub-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }",
+      "#researchMD .rmd-tut-hub-meta .rmd-tut-def { margin-left: 0; font-size: 12.5px; }",
+      "#researchMD .rmd-tut-swipe { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; font: 600 12px var(--rmd-f); color: var(--rmd-acc); }",
+      "#researchMD .rmd-tut-grid { display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding: 2px 14px 6px 0; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; }",
+      "#researchMD .rmd-tut-grid::-webkit-scrollbar { display: none; }",
+      "#researchMD .rmd-tut-card { flex: 0 0 min(84%, 320px); scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 14px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-bg); box-sizing: border-box; }",
+      "#researchMD .rmd-tut-card-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }",
+      "#researchMD .rmd-tut-card-title { margin: 0 0 4px; font: 700 15px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-tut-card-eg { margin: 0; font: 400 13px var(--rmd-f); color: var(--rmd-mut); line-height: 1.45; }",
+      "#researchMD .rmd-tut-launch { width: 100%; min-height: 44px; }",
       "#researchMD .rmd-start-tut-box { padding: 12px 14px; border: 1.5px solid var(--rmd-acc); border-radius: 10px; background: var(--rmd-fill); margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }",
       "#researchMD .rmd-pub-card { margin-top: 14px; }",
       "#researchMD .rmd-cele-backdrop { overflow: hidden; }",

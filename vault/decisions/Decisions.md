@@ -5,12 +5,26 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
-## 2026-12-27 · 3D onboarding: computed pictures instead of live models
-- **Decision.** Places, tools and the capsule are rendered offline (Blender Cycles) and shown as pictures with depth. The page has no three.js. Owner: "I should feel they are real not animated".
-- **Why.** Sunlight, bounce light, glass and leaves at the level of the owner's reference reel cannot be computed live on a phone.
-- **Cost.** A bigger app (size in `vault/design/onboarding-3d/HANDOFF.md`) and no free turning of an object.
+## 2026-12-27 · 3D onboarding: real places, live 3D, light worked out beforehand
+- **Decision.** Every building, room and tool is a true 3D shape in the page. Its light and surface come from pictures rendered offline (Blender Cycles) from many standpoints and laid onto the shapes, so the camera moves through one place without a cut. Owner: "not as a pictures but 3D model world", "keep shot continuous rather than adding a fade blur inbetween".
+- **Why.** Sunlight, bounce light and glass at the level of the owner's reference reel cannot be computed live on a phone, and still pictures were rejected.
+- **Flow.** Capsule, building, front door, corridor, the department's own room, tools on its table. Rooms are shared by the general and the superspeciality hospital; oncology departments go to ONCQIS.
+- **Cost.** About 60 MB of files in `onboard-3d/`. Each place loads only when its role is picked.
 - **Kept.** The swarm stories, haptics, working examples, the saved-setup key and the bridge to onboard-v2.js.
-- **Also.** Ask MaiK is in every toolkit; Ostéon comes first for Orthopaedics; every specialty has a room; the page opens on phones without WebGL.
+
+## 2026-12-27 · MaiK references name the real book, guideline or paper
+
+**Decision.** Owner, on seeing "StewardMD Knowledge Base" as the only reference: "it should show textbook or pubmed
+or whatever online article names right". MaiK's references now show the source recorded for each page. This changes the
+2026-09-24 rule for MaiK references only: names are shown, editions, chapters and page numbers still never are.
+
+**How.** The app bundle stays free of book names (`scripts/sanitize-sources.mjs`). The server looks the name up by page
+id (`functions/_maik_source_names.js`, map built by `scripts/build-maik-source-names.mjs`) and sends it with the answer.
+The bundle's "Standard textbooks: ..." line is a reading list for the subject and is never shown as a line's source.
+
+**Status.** 4,564 of 5,362 pages have a named source. The rest recorded only "references" of some kind; they show
+"StewardMD page: <name> (no outside source recorded)". Not covered: instant and on-phone answers, which have no server.
+The names are what our records say; the wording is StewardMD's own and was not compared with the books.
 
 ## 2026-12-26 · Ostéon: drawn films, limits kept as data
 - **Decision.** X-ray pictures are drawn from the app's own 3D bones (BodyParts3D) with the break cut in, and each says so.

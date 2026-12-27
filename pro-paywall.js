@@ -16,7 +16,8 @@
   function fbUser() { try { return (window.SMD_AUTH && SMD_AUTH.currentUser) || null; } catch (e) { return null; } }
   function token(fresh) { var u = fbUser(); return u ? u.getIdToken(!!fresh) : Promise.resolve(null); }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function inr(paise) { return "₹" + Math.round((+paise || 0) / 100).toLocaleString("en-IN"); }
+  var _sym = "₹";   // on iOS, the currency mark of the App Store account (set from StoreKit's own price text)
+  function inr(paise) { var v = (+paise || 0) / 100; return _sym + (_sym === "₹" ? Math.round(v).toLocaleString("en-IN") : v.toFixed(2)); }
   function fdate(ms) { try { return new Date(+ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } }
   function api(path, opts) {
     return token().then(function (t) {
@@ -38,7 +39,7 @@
   /* Default view: ANNUAL, three cards, Physician preselected. Trainee and Co-Resident are one tap
    * away behind the "I'm a student or resident" link — self-selection, not a hidden price: every
    * tier stays reachable and buyable, and the link opens automatically if one of them is selected. */
-  var _root = null, _tier = "physician", _cycle = "annual", _status = null, _plans = null, _plansMeta = null, _showAll = false, _rollFrom = null;
+  var _root = null, _tier = "physician", _cycle = "annual", _status = null, _plans = null, _plansMeta = null, _showAll = false, _rollFrom = null, _storeFail = false, _retry = null;
   /* Onboarding v2 (vault/plans/Onboarding-Conversion-v2.md, arm B only): openPaywall(feature, fresh, opts)
    * with opts.onboard = true may preselect a tier by role, narrow the default cards, replace the icon row
    * with up to 3 benefit lines, set the headline, and add "Continue with free". Everything else (prices
@@ -113,6 +114,53 @@
   };
   var TIER_IAP = { student: "trainee", coresident: "coresident", pro: "pro", physician: "physician", physicianpro: "physicianpro" };
   function iosNativeIap() { return plat() === "ios" && window.SMD_IAP && typeof SMD_IAP.purchase === "function"; }
+  /* iOS shows only what StoreKit returns: Apple charges its own price, not the server's figure, and an
+   * item Apple does not sell must not have a button. Resolves { productId: price in 1/100 units }. */
+  function applePrices(ids) {
+    if (!window.SMD_IAP || typeof SMD_IAP.getProducts !== "function") return Promise.reject(new Error("iap-unavailable"));
+    return Promise.resolve(SMD_IAP.getProducts(ids)).then(function (list) {
+      var map = {}, any = false;
+      (list || []).forEach(function (p) {
+        if (!p || !p.id || !(p.priceAmount > 0)) return;
+        map[p.id] = Math.round(p.priceAmount * 100); any = true;
+        var s = String(p.price || "").replace(/[\d.,\s\u00a0\u202f]/g, ""); if (s) _sym = s;
+      });
+      if (!any) throw new Error("no-products");
+      return map;
+    });
+  }
+  function planIds(plans) {
+    var ids = [productIdFor({ addon: "onco" })], pr = plans.addons && plans.addons.prep;
+    Object.keys(plans.tiers || {}).forEach(function (k) { ids.push(productIdFor({ tier: k, cycle: "monthly" }), productIdFor({ tier: k, cycle: "annual" })); });
+    Object.keys(plans.tokens || {}).forEach(function (k) { ids.push(productIdFor({ pack: k })); });
+    if (pr) ids.push(pr.productId, pr.monthProductId);
+    return ids.filter(Boolean);
+  }
+  function priced(o, amount) { var n = {}; Object.keys(o).forEach(function (k) { if (!/^(regular|annualRegular|annual|webAmount|compare|launchUntil|perUnit)$/.test(k)) n[k] = o[k]; }); n.amount = amount; return n; }
+  function applePlans(plans, S) {
+    var out = { tiers: {}, tokens: {}, addons: {} }, ad = plans.addons || {}, onco = S[productIdFor({ addon: "onco" })], pr = ad.prep;
+    Object.keys(plans.tiers || {}).forEach(function (k) {
+      var m = S[productIdFor({ tier: k, cycle: "monthly" })], y = S[productIdFor({ tier: k, cycle: "annual" })];
+      if (m) { out.tiers[k] = priced(plans.tiers[k], m); if (y) out.tiers[k].annual = y; }
+    });
+    Object.keys(plans.tokens || {}).forEach(function (k) { var a = S[productIdFor({ pack: k })]; if (a) out.tokens[k] = priced(plans.tokens[k], a); });
+    if (onco && ad.onco) out.addons.onco = priced(ad.onco, onco);
+    if (pr && (S[pr.productId] || S[pr.monthProductId])) {
+      out.addons.prep = priced(pr, S[pr.monthProductId] || S[pr.productId]); out.addons.prep.annual = S[pr.productId];
+      if (!S[pr.monthProductId]) out.addons.prep.monthProductId = null;
+    }
+    return out;
+  }
+  var STORE_FAIL = "Could not load App Store prices. Check your connection and try again.";
+  function storeFailHtml() { return '<div style="padding:32px 20px;text-align:center;font:500 14px/1.5 var(--pp-f);color:var(--ink,#14202b)">' + STORE_FAIL + '<div style="margin-top:12px"><button data-pp="retry" style="min-height:48px;padding:0 24px;border-radius:12px;border:1.5px solid var(--teal,#0e6e63);background:transparent;color:var(--teal,#0e6e63);font:600 15px var(--pp-f);cursor:pointer">Try again</button></div></div>'; }
+  // Apple 3.1.2: what renews, how to stop it, and the two legal links, on every iOS purchase sheet.
+  function legalHtml(renews) {
+    if (plat() !== "ios") return "";
+    var A = '<a target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--teal,#0e6e63);font:600 13px var(--pp-f)" href="https://stewardmd.in/';
+    return '<div data-pp-legal="1" style="padding:4px 20px 12px;font:500 12px/1.5 var(--pp-f);color:var(--slate,#2d4356);text-align:center">' +
+      (renews ? "Payment is charged to your Apple ID when you confirm. The subscription renews automatically at the same price and period unless you cancel at least 24 hours before it ends. Manage or cancel in Settings, Apple ID, Subscriptions. Top-ups are one-time purchases." : "This is a one-time purchase, charged to your Apple ID when you confirm. It does not renew.") +
+      "<div>" + A + 'terms">Terms of Use</a>' + A + 'privacy">Privacy Policy</a></div></div>';
+  }
   function productIdFor(body) {
     if (body.productId) return body.productId;   // PrepNucleus Pro: the server quote names the product
     if (body.tier) return "in.stewardmd." + (TIER_IAP[body.tier] || body.tier) + "." + (body.cycle === "annual" ? "annual" : "monthly");
@@ -262,6 +310,7 @@
    * (the `regular` anchor, x12 on a yearly card, else the plan's own price) and the date is the
    * server's promo end. No trial exists on any purchase path here, so nothing else promises one. */
   function promoAfterLine(t) {
+    if (plat() === "ios") return "";   // Apple charges on the day of purchase
     if (!(_status && _status.promo)) return "";
     var until = fdate(_status.promoUntil || _status.until);
     if (!until) return "";
@@ -290,7 +339,7 @@
       (note ? '<div style="font:500 12.5px/1.45 var(--pp-f);color:var(--slate,#2d4356);margin-top:4px">' + esc(note) + '</div>' : '') +
       (TIER_BLURB[id] ? '<div style="font:500 12.5px/1.5 var(--pp-f);color:var(--slate-soft,#5a7184);margin-top:6px">' + esc(TIER_BLURB[id]) + '</div>' : '') +
       (tierStrike(t) ? '<div style="font:500 12.5px/1.5 var(--pp-f);color:var(--slate-soft,#5a7184);margin-top:6px">Launch price, regular <span style="text-decoration:line-through">' + inr(tierStrike(t)) + '</span> (SAVE ' + savePct(t) + '%)</div>' : '') +
-      '<div style="font:600 12.5px/1.5 var(--pp-f);color:var(--teal,#0e6e63);margin-top:4px">' + esc(perDayLine(id, t)) + (spend ? ' <span style="font-weight:500;color:var(--slate,#2d4356)">' + esc(spend) + '</span>' : '') + '</div>' +
+      (plat() === "ios" ? "" : '<div style="font:600 12.5px/1.5 var(--pp-f);color:var(--teal,#0e6e63);margin-top:4px">' + esc(perDayLine(id, t)) + (spend ? ' <span style="font-weight:500;color:var(--slate,#2d4356)">' + esc(spend) + '</span>' : '') + '</div>') +
     '</div>';
   }
   /* Yearly / Monthly as two cards side by side, the selected one ticked. The yearly card's
@@ -344,7 +393,7 @@
       '<div style="font:800 13px var(--pp-f);color:var(--ink)">+' + inr(a.amount) + '<span style="font:600 10.5px var(--pp-f);color:var(--slate-soft)">/month</span></div></div>' +
       '<div style="font:500 11.5px/1.5 var(--pp-f);color:var(--slate-soft);margin-top:5px">Protocols, staging and toxicity are free on every plan. This adds the AI that reads the evidence with you: evidence overlay, protocol recommendations and higher onco AI limits.' +
       (trialDays ? ' Everyone gets a ' + trialDays + '-day trial first.' : '') + '</div>' +
-      '<div style="font:700 12px var(--pp-f);color:var(--teal,#0e6e63);margin-top:4px">' + esc("₹" + Math.round((a.amount / 100) / 30).toLocaleString("en-IN") + " a day.") + (ADDON_SPEND.onco ? ' <span style="font:600 11.5px var(--pp-f);color:var(--slate,#2d4356)">' + esc(ADDON_SPEND.onco) + '</span>' : '') + '</div>' +
+      (plat() === "ios" ? "" : '<div style="font:700 12px var(--pp-f);color:var(--teal,#0e6e63);margin-top:4px">' + esc("₹" + Math.round((a.amount / 100) / 30).toLocaleString("en-IN") + " a day.") + (ADDON_SPEND.onco ? ' <span style="font:600 11.5px var(--pp-f);color:var(--slate,#2d4356)">' + esc(ADDON_SPEND.onco) + '</span>' : '') + '</div>') +
       '<button data-pp="buy-addon" data-addon="onco" style="margin-top:9px;width:100%;min-height:44px;border:1.5px solid var(--teal,#0e6e63);background:transparent;color:var(--teal,#0e6e63);border-radius:10px;padding:10px;font:800 12.5px var(--pp-f);cursor:pointer">Add to any plan</button></div>';
   }
 
@@ -398,11 +447,11 @@
   function ctaBlock() {
     var BTN = "width:100%;min-height:52px;padding:14px;border:none;border-radius:14px;font:600 15.5px var(--pp-f);";
     if (!fbUser()) return ctaBar('<button data-pp="signin" style="' + BTN + 'background:var(--teal,#0e6e63);color:#fff;cursor:pointer">Sign in to subscribe</button>');
-    if (plat() === "ios" && !iosNativeIap()) return ctaBar('<button disabled style="' + BTN + 'background:var(--line,#d7dee3);color:var(--slate,#2d4356)">Subscriptions coming soon on iOS</button>');
+    if (plat() === "ios" && !iosNativeIap()) return ctaBar('<button disabled style="' + BTN + 'background:var(--line,#d7dee3);color:var(--slate,#2d4356)">Update the app to subscribe</button>');
     var t = tierOf(_tier), after = t ? promoAfterLine(t) : "";
     var store = plat() === "ios" ? "the App Store" : plat() === "android" ? "Razorpay" : "";   // Android pays through Razorpay, not Google Play (audit 2026-12-09)
     // One honest line under the button: what is charged and when, then how. Never a trial.
-    var line = t ? (after ? "Free until the launch ends, " + after.replace(/\.$/, "") : inr(tierPrice(t)) + tierPer(t) + " \u00b7 " + perDayTxt(t)) + ". Cancel anytime." : "Cancel anytime.";
+    var line = t ? (after ? "Free until the launch ends, " + after.replace(/\.$/, "") : inr(tierPrice(t)) + tierPer(t) + (plat() === "ios" ? "" : " \u00b7 " + perDayTxt(t))) + ". Cancel anytime." : "Cancel anytime.";
     var sub = activeMandate();
     var hasActiveSub = !!(sub && (sub.status === "active" || sub.status === "authenticated") && !sub.cancelAtPeriodEnd);
     var autopayBtn = "";
@@ -416,7 +465,7 @@
       (_ob ? '<div style="text-align:center;margin-top:4px"><button data-pp="obfree" style="min-height:44px;padding:0 16px;border:none;background:none;font:600 14.5px var(--pp-f);color:var(--ink,#14202b);cursor:pointer">Continue with free</button></div>' : '') +
       ((iosNativeIap() && typeof SMD_IAP.restore === "function") ? '<div style="text-align:center"><button data-pp="restore" style="min-height:44px;border:none;background:none;font:600 12.5px var(--pp-f);color:var(--slate,#2d4356);text-decoration:underline;text-underline-offset:3px;cursor:pointer">Restore purchases</button></div>'
         : plat() === "android" ? '<div style="text-align:center"><button data-pp="resync" style="min-height:44px;border:none;background:none;font:600 12.5px var(--pp-f);color:var(--slate,#2d4356);text-decoration:underline;text-underline-offset:3px;cursor:pointer">Restore purchases</button></div>' : '') +
-      ((_ob && iosNativeIap()) ? '<div style="font:500 11px/1.5 var(--pp-f);color:var(--slate-soft);text-align:center;margin-top:6px">Payment is charged to your Apple ID when you confirm. The subscription renews automatically at the same price and period unless you cancel at least 24 hours before it ends. Manage or cancel in Settings, Apple ID, Subscriptions.</div>' : ''));
+      '');
   }
   /* Onboarding: the default view shows the role's cards; this reveals every plan. */
   function obAllLink() {
@@ -462,7 +511,7 @@
     var banner = "";
     /* FIX 2: the launch banner states the offer in words. The sparkle icon is gone; the
      * outcome preview below shows what Pro produces instead. FIX 5: one accent (teal) here. */
-    if (promoOn) banner = '<div style="margin:18px 20px 0;padding:12px 14px;border-radius:12px;background:var(--panel,#fff);border:1px solid var(--line,#dfe3dc);font:500 13px/1.5 var(--pp-f);color:var(--ink,#14202b)">Launch period: Pro is <b>free for everyone until ' + esc(fdate(_status.promoUntil || _status.until)) + '</b>. Subscribe anytime to keep it after.</div>';
+    if (promoOn) banner = '<div style="margin:18px 20px 0;padding:12px 14px;border-radius:12px;background:var(--panel,#fff);border:1px solid var(--line,#dfe3dc);font:500 13px/1.5 var(--pp-f);color:var(--ink,#14202b)">Launch period: Pro is <b>free for everyone until ' + esc(fdate(_status.promoUntil || _status.until)) + '</b>. ' + (plat() === "ios" ? "If you subscribe now, payment starts today." : "Subscribe anytime to keep it after.") + '</div>';
     else if (isPaid) banner = '<div style="margin:18px 20px 0;padding:12px 14px;border-radius:12px;background:var(--panel,#fff);border:1px solid var(--line,#dfe3dc);font:600 13px var(--pp-f);color:var(--ink,#14202b)">' + ppIcoPx("check", 15) + ' Pro active' + (_status.until ? ' until ' + esc(fdate(_status.until)) : '') + '. Thank you!</div>';
 
     var sub = activeMandate();
@@ -482,7 +531,9 @@
         benefitRow() + banner + subNote +
         '<div role="group" aria-label="Plan" style="display:flex;flex-wrap:wrap;gap:3px;margin:24px 20px 0;padding:3px;border-radius:12px;background:var(--rds-surface-2,#eaeeec)">' + (obNarrow() ? cardsFor(_ob.cards) : cardsFor(TIER_MAIN) + (_showAll ? cardsFor(TIER_QUIET) : "")) + '</div>' +
         (obNarrow() ? obAllLink() : moreTiersLink()) + cycleCards() + tierDetail() +
-        '<div style="height:18px"></div>' + prepAddonRow() + addonRow() + tokenStore() + '</div>';
+        '<div style="height:18px"></div>' + prepAddonRow() + addonRow() + tokenStore() + legalHtml(true) + '</div>';
+    } else if (_storeFail) {
+      body = storeFailHtml();
     } else {
       body = '<div style="padding:20px 20px;text-align:center;color:var(--slate-soft);font:500 13px var(--pp-f)">Loading plans…</div>';
     }
@@ -525,6 +576,7 @@
       b.onclick = function () {
         var k = b.getAttribute("data-pp");
         if (k === "close") return close();
+        if (k === "retry") { b.disabled = true; return _retry && _retry(); }
         if (k === "tier") { rememberPrices(); _tier = b.getAttribute("data-tier"); obTrack("ob2_s6_tier", { tier: _tier }); paint(); return rollPrices(); }
         if (k === "cycle") { _cycle = b.getAttribute("data-cycle"); obTrack("ob2_s6_cycle", { cycle: _cycle }); return paint(); }
         if (k === "oball") { _ob.all = true; _showAll = true; return paint(); }
@@ -617,12 +669,16 @@
     }
     if (body && body._traineeChecked) { body = Object.assign({}, body); delete body._traineeChecked; }
     if (plat() === "ios") {
-      if (!iosNativeIap()) { toast("Purchases are coming soon on iOS."); return; }
+      if (!iosNativeIap()) { toast("Update the app to buy this."); return; }
       var pid = productIdFor(body); if (!pid) return;
       if (btn) btn.disabled = true;
       Promise.resolve(SMD_IAP.purchase(pid)).then(
         function () { toast("Purchase complete."); try { if (window.SMD_PRO && SMD_PRO.sync) SMD_PRO.sync(); } catch (e) {} refresh(); },
-        function () { if (btn) btn.disabled = false; toast("Purchase cancelled."); });
+        function (e) {
+          if (btn) btn.disabled = false;
+          var c = e && e.code;
+          toast(c === "cancelled" ? "Purchase cancelled." : c === "pending" ? "Waiting for approval. Your plan turns on once Apple confirms the payment." : "The purchase was not confirmed. If Apple charged you, tap Restore purchases.");
+        });
       return;
     }
     if (btn) btn.disabled = true;
@@ -697,7 +753,11 @@
     Promise.all([
       api("/api/billing/status").then(function (x) { return x.d || {}; }, function () { return {}; }),
       fetch(apiUrl("/api/billing/plans")).then(function (r) { return r.json(); }, function () { return {}; }),
-    ]).then(function (res) { _status = res[0]; _plansMeta = res[1] || null; _plans = (_plansMeta && _plansMeta.plans) || null; if (_root) paint(); });
+    ]).then(function (res) { _status = res[0]; _plansMeta = res[1] || null; _plans = (_plansMeta && _plansMeta.plans) || null; _storeFail = false; _retry = loadAndPaint;
+      if (plat() !== "ios") { if (_root) paint(); return; }
+      var server = _plans; _plans = null; if (_root) paint();
+      return (server ? applePrices(planIds(server)) : Promise.reject(new Error("no-plans"))).then(function (S) { _plans = applePlans(server, S); }, function () { _storeFail = true; }).then(function () { if (_root) paint(); });
+    });
   }
 
   function noticeReason() {
@@ -751,7 +811,21 @@
    * { error:"quota-exhausted", feature, packs, copy } — it needs no /plans fetch, so it works the
    * moment a refusal lands. ADDITIVE: nothing else in this file reads it. */
   function openTopUp(info) {
-    info = info || {}; close();
+    info = info || {};
+    if (plat() === "ios" && !info._apple) {
+      var idOf = function (p) { return productIdFor({ quotaPack: p.key }); }, tierOfMsg = function (t) { return productIdFor({ msgTier: t.key }); };
+      var show = function (S) {
+        var c = info.copy || {}, o = {}; Object.keys(info).forEach(function (k) { o[k] = info[k]; });
+        o._apple = true; o._fail = !S; o._from = info;
+        o.copy = { alert: c.alert, headline: c.headline, expiry: c.expiry, lines: (c.lines || []).filter(function (l) { return String(l).indexOf("₹") < 0; }) };
+        o.packs = S ? (info.packs || []).filter(function (p) { return S[idOf(p)]; }).map(function (p) { return priced(p, S[idOf(p)]); }) : [];
+        o.tiers = S ? (info.tiers || []).filter(function (t) { return S[tierOfMsg(t)]; }).map(function (t) { return priced(t, S[tierOfMsg(t)]); }) : [];
+        openTopUp(o);
+      };
+      applePrices((info.packs || []).map(idOf).concat((info.tiers || []).map(tierOfMsg))).then(show, function () { show(null); });
+      return;
+    }
+    close(); _retry = function () { var o = {}; Object.keys(info).forEach(function (k) { o[k] = info[k]; }); openTopUp(info._from || o); };
     var c = info.copy || {}, packs = info.packs || [];
     var title = info.feature === "scribe" ? "MaiK Voice Scribe consults" : info.feature === "msg" ? "Clinic Messaging" : info.feature === "dict" ? "Dictation credits" : "Patient credits";
     var unitWord = info.feature === "scribe" ? "consults" : info.feature === "dict" ? "credits" : "patients";
@@ -799,7 +873,8 @@
       (c.price ? '<div style="padding:10px 18px 2px"><div style="padding:11px 13px;border-radius:12px;background:var(--teal-soft,#e3f1ee);border:1px solid var(--teal,#0e6e63);font:700 13px/1.5 var(--pp-f);color:var(--teal,#0e6e63)">' + esc(c.price) + '</div></div>' : '') +
       (tiers ? '<div style="padding:8px 18px 2px">' + tiers + '</div>' : '') +
       (cards ? '<div style="padding:12px 18px 2px;display:flex;gap:8px">' + cards + '</div>' : '') +
-      '<div style="padding:10px 18px 22px;font:500 11.5px/1.5 var(--pp-f);color:var(--slate-soft);text-align:center">' + esc(c.expiry || "") + '</div>';
+      (info._fail ? storeFailHtml() : "") +
+      '<div style="padding:10px 18px 22px;font:500 11.5px/1.5 var(--pp-f);color:var(--slate-soft);text-align:center">' + esc(c.expiry || "") + '</div>' + legalHtml(!!tiers);
     var div = document.createElement("div");
     div.innerHTML = shell(inner);
     _root = div.firstChild; document.body.appendChild(_root); document.body.style.overflow = "hidden";

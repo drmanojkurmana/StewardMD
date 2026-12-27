@@ -297,7 +297,7 @@
           (window.SMD_IS_NATIVE ? swRow("autofetch", "Auto-fetch reports", "Keep a linked patient's labs/imaging fresh on launch & resume · GHIS login stored on THIS device only (Keychain/Keystore), per-patient consent · turn on/off per patient from the Ward Sync bar", flag("smd_autofetch", false)) : "") +
           '<button class="smd-nav-btn" data-open-ghis="1">' + svg("hospital", "smd-ico") + ' Open Ward Sync</button>' +
           '<div class="smd-nav-note">Opens the WardSynQ ward when this workplace keeps a WardSynQ record; otherwise the GHIS inpatient list above.</div>';
-        var toolsBody = swRow("whisper", "Clinical Dictation (Beta)", "On-device Whisper voice→text in MaiK Scribe · native app only (model downloads on first use)", flag("smd_whisper_clinical_dictation", false)) +
+        var toolsBody = swRow("whisper", "Clinical Dictation", "On-device Whisper voice→text in MaiK Scribe · native app only (model downloads on first use)", flag("smd_whisper_clinical_dictation", false)) +
           ((window.SMD_IMAGE_ENGINE && SMD_IMAGE_ENGINE.settingsHTML)
             ? '<div class="smd-nav-row" style="display:block"><div class="smd-nav-lbl" style="margin-bottom:6px">Image Engine</div>' + SMD_IMAGE_ENGINE.settingsHTML() + '</div>'
             : "");
@@ -2267,6 +2267,7 @@
    * tester who deliberately turned a module off keeps it off. */
   function earlyAccessTier() { try { return !!(window.SMD_PRO && window.SMD_PRO.hasEarlyAccess) && !!window.SMD_PRO.hasEarlyAccess(); } catch (e) { return false; } }
   function expTileOn(lsKey, param, modName) {
+    try { if (/^(fundx|kardiox|thorex|sknx)$/.test(param) && window.Capacitor.getPlatform() === "ios") return false; } catch (e) {}
     try {
       var mod = modName && window[modName];
       if (mod && mod.isOn && mod.isOn()) return true;
@@ -2378,7 +2379,7 @@
     // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): an OGD and colonoscopy simulator with
     // drawn views (steer, photo set, mark and grade lesions: Forrest, Los Angeles, Paris, Boston). Default ON;
     // kill switch smd_endolab="0" or ?endolab=0. Content is ai_drafted: the overlay carries the draft mark.
-    { act: "endolab", ic: "gastroenterology", tt: "EndoVision", sub: "EndoSim scope trainer",
+    { act: "endolab", ic: "gastroenterology", anim: "endovision", tt: "EndoVision", sub: "EndoSim scope trainer",
       eligible: function () { try { var q = (location.search.match(/[?&]endolab=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_endolab") !== "0"; } catch (e) { return true; } } },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): the NEET-PG, INI-CET, NEET-SS and USMLE question
     // bank (vault/plans/PrepNucleus.md). ON for all (owner 2026-10-06); smd_prep="0" or ?prep=0 hides it.
@@ -2673,7 +2674,11 @@
 
     // Otós: the owner's triquetra mark (ear spiral, nose, throat; otos-logo.svg wraps the
     // trimmed transparent PNG, exact mark). Same alpha-mask pattern: forced white on the badge.
-    otos: '<img class="ai-brandmark ai-otos-img" src="/otos-logo.svg" alt="">'
+    otos: '<img class="ai-brandmark ai-otos-img" src="/otos-logo.svg" alt="">',
+
+    // EndoVision: the owner's EV knot mark (endovision-logo.svg wraps the trimmed transparent
+    // PNG, exact mark, approved as-is 2026-12-27). Same alpha-mask pattern: forced white on the badge.
+    endovision: '<img class="ai-brandmark ai-endovision-img" src="/endovision-logo.svg" alt="">'
   };
   /* Role box (owner, 2026-09-26): tools outside the user's role stay on Home but locked, after the
    * open ones, and explain themselves on tap. role-features.js owns the map; this is presentation
@@ -2743,7 +2748,7 @@
     return '<button class="rnav-tile' + (t.feat && !locked ? ' feat' : '') + (locked ? ' role-locked' : '') + '" data-act="' + t.act + '" aria-label="' + t.tt + (t.beta ? ', beta' : '') + (fresh && !locked ? ', new to you' : '') + (locked ? ', locked for your role' : '') + '"' + (locked ? ' style="opacity:.5;filter:grayscale(1)"' : '') + '>' +
       '<span class="rnav-badge">' + icon + '</span>' +
       (fresh && !locked ? '<span class="rnav-tile-new" aria-hidden="true">New</span>' : '') +
-      (t.beta ? '<span class="rnav-tile-beta">BETA</span>' : '') +
+      (t.beta ? '<span class="rnav-tile-beta">Not validated</span>' : '') +
       (locked ? '<span class="rnav-tile-lock" aria-hidden="true" style="position:absolute;top:6px;right:6px;display:inline-flex">' + ric("lock") + '</span>' : '') +
       '<span class="rnav-tile-tt">' + (t.act === "askai" && window.SMD_MAIK_MARK ? window.SMD_MAIK_MARK.label(t.tt) : t.tt) + '</span><span class="rnav-tile-sub">' + t.sub + '</span></button>';
   }
@@ -6349,7 +6354,10 @@
   }
   function maikV2() { try { var v = localStorage.getItem("smd_maik_v2"); return v === null ? true : v !== "0"; } catch (e) { return true; } }
   function maikEscH(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var isDark = function () { return (document.body.classList.contains("dark") || document.body.classList.contains("v3-dark") || (document.documentElement && document.documentElement.classList.contains("dark")) || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)); };
+  // App theme classes are the truth for the wordmark: a phone in system dark mode with the
+  // app in light theme got the white wordmark on the light sheet, invisible (owner
+  // screenshot 2026-12-27). Never guess from prefers-color-scheme here.
+  var isDark = function () { return (document.body.classList.contains("dark") || document.body.classList.contains("v3-dark") || (document.documentElement && document.documentElement.classList.contains("dark"))); };
   var MK_LOGO = function () { return isDark() ? "/maik-wordmark-white.png" : "/maik-wordmark-color.png"; };
   var MK = {
     new: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
@@ -7775,7 +7783,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (isShort && toks.length <= 2) {
         var _clinSignal = false;
         try { _clinSignal = !!(window.MaiKScope && MaiKScope.classify(n).medical); } catch (e) { _clinSignal = false; }
-        if (!_clinSignal) return { kind: "clarify" };
+        if (!_clinSignal) return { kind: "clarify", unknown: true };   // a word nobody recognised: may be misspelt
       }
       return { kind: "clinical" };
     }
@@ -9085,8 +9093,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         : ((window.SMD_MaiK && SMD_MaiK.sourceList) ? SMD_MaiK.sourceList(pkg).map(function (s) { return s.title; })
           : ((window.SMD_MaiK && SMD_MaiK.sourceTitles) ? SMD_MaiK.sourceTitles(pkg.retrieved || []) : []));
       srcArr = srcArr.map(function (t) { return String(t).replace(/^standard textbooks:\s*/i, ""); });   // one entry per [n], so never merged here
+      // The server sends the real book or guideline behind each entry; the app's own data has no book names.
+      var _realNames = !!(r && !(r.refs && r.refs.length) && !_refLine && Array.isArray(r.sourceNames) && r.sourceNames.length);
+      if (_realNames) srcArr = _cite2On ? r.sourceNames.filter(function (t, i, a) { return a.indexOf(t) === i; }) : r.sourceNames.slice();
       var bookSvg = MK.book;
-      var _plainSrcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + '<span>Reference</span><span class="maik-src-n">' + srcArr.length + '</span></summary><ol' + (r && r.refs && r.refs.length ? ' class="smd-books-keep"' : '') + '>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
+      var _plainSrcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + '<span>Reference</span><span class="maik-src-n">' + srcArr.length + '</span></summary><ol' + (_realNames || (r && r.refs && r.refs.length) ? ' class="smd-books-keep"' : '') + '>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
       var srcHTML = _plainSrcHTML;
       var gradeHTML = "";
       if (_cite2On) {
@@ -10290,7 +10301,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       } catch (e) {}
       return { question: n.indexOf(base) >= 0 ? q : p.name + ": " + q, retrieval: p.name + " " + q, topic: p.name };
     }
-    function maikSendRest(q, fromDrugAsk, lazyDone) {
+    function maikSendRest(q, fromDrugAsk, lazyDone, spelt) {
       if (!lazyDone && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
         var _need = [];
         if (SMD_LAZY_BOOT.isLazy("calculators") && !SMD_LAZY_BOOT.loaded("calculators")) _need.push(SMD_LAZY_BOOT.load("calculators"));
@@ -10406,6 +10417,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (route.kind === "patient") {
         q = maikStripIds(q);   // a hospital ID never reaches the model (the old redirect kept these messages on the phone)
         if (!fromDrugAsk && !MAIK_PT_ASK.test(q) && !body.querySelector(".maik-ptask") && maikPtAskOn()) { maikPatientCard(q); return; }
+      }
+      // "Acanthodis Nugrixans" got "Could you tell me the condition" twice (owner, 2026-12-27). Correct the
+      // spelling on the phone first and say so; a word still unknown goes to MaiK, never back to the doctor.
+      if (route.kind === "clarify" && route.unknown && /[a-z]{5}/i.test(q)) {
+        var _drugQ = false; try { _drugQ = SMD_DRUGLINK.drugsIn(q).length > 0; } catch (e) {}   // a drug name is never turned into a disease
+        if (!spelt && !_drugQ && window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.fixTerm) {
+          SMD_MAIK_ENGINE.fixTerm(q).then(null, function () { return { term: q, from: null }; }).then(function (ft) {
+            if (ft.from) bubble("ai", maikFixedLine(ft.term));
+            _maikSkipEdge = _skipEdge;
+            maikSendRest(ft.from ? ft.term : q, fromDrugAsk, true, true);
+          });
+          return;
+        }
+        if (!(maikV2() && _maikTopic && _maikTopic.topic)) { runClinical(q, q, "concise", active, maikCanonTopic(q)); return; }
       }
       if (route.kind === "clarify") {
         // Mid-conversation, a short unrecognised phrase ("Glasgow-Blatchford", "Rockall", "endoscopy

@@ -238,7 +238,7 @@
   };
   var GROUPS = ["Medicines", "Fluids and feeding", "Check and chart", "Procedures"];
   function homeHtml() {
-    var ts = visibleTools(), h = '<div class="nh-intro">Newborn and NICU tools in one place. Add the baby above once, then pick a tool. Every number shows where it comes from. <b>Beta:</b> written with AI from published sources, not yet checked by a neonatologist. Always double-check.</div>';
+    var ts = visibleTools(), h = '<div class="nh-intro">Newborn and NICU tools in one place. Add the baby above once, then pick a tool. Every number shows where it comes from. Written with AI from published sources, not yet checked by a neonatologist. Always double-check.</div>';
     GROUPS.concat(["Other"]).forEach(function (g) {
       var mine = ts.filter(function (t) { return (FRIENDLY[t.id] ? FRIENDLY[t.id].g : "Other") === g; }); if (!mine.length) return;
       h += '<div class="nh-sec">' + esc(g) + '</div><div class="nh-tools">' + mine.map(function (t) { return '<button type="button" class="nh-tool" data-tool="' + esc(t.id) + '"><span class="material-symbols-rounded" aria-hidden="true">' + esc(t.icon || "child_care") + "</span>" + esc(t.title) + "<small>" + esc(t.sub || "") + "</small></button>"; }).join("") + "</div>";
@@ -309,7 +309,7 @@
     css();
     if (!root) {
       root = D.createElement("div"); root.id = "neoHub"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Neonatal tools");
-      root.innerHTML = '<div class="nh-top"><button type="button" class="nh-x" data-nh="back" aria-label="Back">‹ Close</button><div class="nh-t">Neonatal</div><span class="nh-beta" title="Beta: AI-drafted from cited references, awaiting neonatologist review">Beta</span></div><div class="nh-body"></div>';
+      root.innerHTML = '<div class="nh-top"><button type="button" class="nh-x" data-nh="back" aria-label="Back">‹ Close</button><div class="nh-t">Neonatal</div><span class="nh-beta" title="AI-drafted from cited references, awaiting neonatologist review">AI-drafted</span></div><div class="nh-body"></div>';
       root.addEventListener("click", onClick);
       root.addEventListener("input", onInput);
       root.addEventListener("change", onInput);

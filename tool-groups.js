@@ -26,10 +26,10 @@
   ];
   // What each tool does, in one line, for the All tools list. Plain words, no dashes.
   var DESC = {
-    retinalscan: "AI reading of a retinal photo. Beta, not yet validated.",
+    retinalscan: "AI reading of a retinal photo. Not yet clinically validated.",
     kardiox: "AI ECG reading, echo lessons, cases, labs and MCQs.",
-    thorex: "AI reading of a chest X-ray. Beta, not yet validated.",
-    sknx: "AI look at a skin lesion photo. Beta, not yet validated.",
+    thorex: "AI reading of a chest X-ray. Not yet clinically validated.",
+    sknx: "AI look at a skin lesion photo. Not yet clinically validated.",
     kxlearn: "ECG atlas, echo lessons, cases, ProbeLab, AngioLAB and MCQs.",
     clinix: "Clinical skills and examination, step by step.",
     surgx: "Surgical protocols, notes and checklists.",

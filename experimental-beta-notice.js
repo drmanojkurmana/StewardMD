@@ -53,10 +53,10 @@
       ov.className = "smd-beta-ov";
       ov.setAttribute("role", "dialog");
       ov.setAttribute("aria-modal", "true");
-      ov.setAttribute("aria-label", c.name + " beta notice");
+      ov.setAttribute("aria-label", c.name + " notice");
       ov.innerHTML = '<div class="smd-beta-sh">' +
-        '<span class="smd-beta-chip">BETA</span>' +
-        '<p class="smd-beta-h">' + c.name + ' is in beta</p>' +
+        '<span class="smd-beta-chip">Under evaluation</span>' +
+        '<p class="smd-beta-h">' + c.name + ' is not yet clinically validated</p>' +
         '<p class="smd-beta-p">' + c.line + '</p>' +
         '<button type="button" class="smd-beta-b">I understand, continue</button></div>';
       var go = function () { try { ov.remove(); } catch (e) {} next(); };

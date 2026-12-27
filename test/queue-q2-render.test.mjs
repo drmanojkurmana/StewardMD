@@ -42,11 +42,11 @@ test("flag off (the default): the earlier screen, with its three corrected texts
   assert.ok(!/Finish/.test(empty), "the empty consult card names no control that is not on the screen");
 });
 
-test("the flag is registered, off by default, with its kill switch for the record key on", () => {
+test("the flag is registered, on by default (owner, 2026-12-27), with its kill switch for the record key on", () => {
   const w = { location: { search: "" }, localStorage: { getItem: () => null, setItem() {} } };
   new Function("window", "module", FLAGS)(w, undefined);
   const d = w.SMD_QUEUE_FLAGS.defs();
-  assert.equal(d.smd_opd_q2.def, false);
+  assert.equal(d.smd_opd_q2.def, true);
   assert.equal(d.smd_opd_patient_key.def, true);
 });
 

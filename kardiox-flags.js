@@ -56,6 +56,8 @@
   function earlyAccess() { try { return !!(typeof window !== "undefined" && window.SMD_PRO && window.SMD_PRO.hasEarlyAccess && window.SMD_PRO.hasEarlyAccess()); } catch (e) { return false; } }
   function get(key) {
     var def = DEFS[key]; if (!def) return null;
+    // The AI reader is not in the iOS app until it is clinically validated (owner 2026-12-26); no link, plan or saved setting opens it.
+    try { if (key === "smd_kardiox" && window.Capacitor.getPlatform() === "ios") return false; } catch (e) {}
     var q = rawQuery(def.query); if (q != null) return coerce(def, q);   // ?query wins
     var s = store(), raw = s ? s.getItem(key) : null;
     if (raw == null && def.early && earlyAccess()) return true;
