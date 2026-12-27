@@ -12,9 +12,9 @@ export const OPEN = {
 };
 // how the small building in the bowl answers to the full-size one: a shared spot (front of the middle, at floor level) in both, and the size ratio across and up. from: where on the road the camera comes in
 export const TWIN = {
-  tower: { a: [0, -1.6, 0], s: [0, -1.168, 0], f: [1.37, 1.37], from: 0, sky: ['#7fa0c4', '#c3cdd8', '#f0dcc0'] }, onco: { a: [0, -1.6, 0], s: [0, -1.168, 0], f: [1.37, 1.37], from: 0, sky: ['#86abc4', '#d5d8d8', '#f6e6d8'] },
-  phc: { a: [0, 0, .48], s: [0, 1.2, .48], f: [1, 1], from: .9, sky: ['#7f9cc0', '#b9c8d6', '#e6dcc8'] }, 'clinic-out': { a: [-.15, 15, -.16], s: [-1.7, -.2, .3], f: [.9, 1], from: 1.1, sky: ['#1a2036', '#3a3548', '#6a5148'] },
-  college: { a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 3.5, sky: ['#7fa6cf', '#bcd0e0', '#e8e2d2'] }, 'gh-gold': { a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 1.5, sky: ['#8fa9c9', '#c3cbd6', '#ecdcc4'] }, 'gh-night': { a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 1.5, sky: ['#0b1430', '#1a2747', '#2c3a58'] },
+  tower: { a: [0, -1.6, 0], s: [0, -1.168, 0], f: [1.37, 1.37], from: 0, sky: ['#7fa0c4', '#c3cdd8', '#f0dcc0'], pane: { y: 6.5, x: [-2.4, 2.4], z: [0, 3.2] } }, onco: { a: [0, -1.6, 0], s: [0, -1.168, 0], f: [1.37, 1.37], from: 0, sky: ['#86abc4', '#d5d8d8', '#f6e6d8'] },
+  phc: { door: -.26, a: [0, 0, .48], s: [0, 1.2, .48], f: [1, 1], from: .9, sky: ['#7f9cc0', '#b9c8d6', '#e6dcc8'] }, 'clinic-out': { door: -.225, a: [-.15, 15, -.16], s: [-1.7, -.2, .3], f: [.9, 1], from: 1.8, sky: ['#1a2036', '#3a3548', '#6a5148'] },
+  college: { door: -.415, pane: { y: 1.95, x: [-1.62, 1.62], z: [1, 5.1] }, a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 3.5, sky: ['#7fa6cf', '#bcd0e0', '#e8e2d2'] }, 'gh-gold': { door: -.415, a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 2.3, sky: ['#8fa9c9', '#c3cbd6', '#ecdcc4'] }, 'gh-night': { door: -.415, a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 2.3, sky: ['#0b1430', '#1a2747', '#2c3a58'] },
 };
 const rectY = (o, d = 0) => [[o.x[0], o.y + d, o.z[0]], [o.x[1], o.y + d, o.z[0]], [o.x[1], o.y + d, o.z[1]], [o.x[0], o.y + d, o.z[1]]];
 export function makeShot(R) {
