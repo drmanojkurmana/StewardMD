@@ -161,7 +161,7 @@
     { id: "reason", title: "Reasoning v2", sub: "Live differential in the workflow", def: true, key: "smd_reason_v2" },
     { id: "safety", title: "Organ-safety overlay", sub: "Renal / hepatic / QT flags on advice", def: true, key: "smd_safety_overlay" },
     { id: "ai", title: "Ask Maik - Medical AI", sub: "Grounded knowledge assistant", def: true, key: "smd_ai" },
-    { id: "cloudai", title: "Cloud AI", sub: "Sends your questions, chosen photos and some voice recordings to Runware and the other AI services listed in our Privacy Policy", def: false, key: "smd_ai_cloud_ok1" },
+    { id: "cloudai", title: "Cloud AI", sub: "Sends your questions, chosen photos and some voice recordings to outside AI services. See our Privacy Policy", def: false, key: "smd_ai_cloud_ok1" },
     { id: "ghis", title: "GHIS Ward Sync", sub: "Live inpatient labs & radiology", def: true, key: "smd_ghis_ward" },
     { id: "clinic", title: "My Clinic (on-device EMR)", sub: "Personal clinic: local patients + consults, back up to Drive", def: true, key: "smd_personal_clinic" }
   ];
