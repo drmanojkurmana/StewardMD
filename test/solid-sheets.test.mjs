@@ -52,3 +52,14 @@ test('the greeting note does not inherit the big greeting\'s tight letter spacin
 test('index.html loads the new appearance.css', () => {
   assert.match(html, /appearance\.css\?v=[^"']*solidsheet1-glassb1/);
 });
+
+test('MaiK conversations drawer is solid in every appearance (owner screenshot 2026-12-27)', () => {
+  const i = css.indexOf('6. MaiK conversations drawer is solid');
+  assert.ok(i > css.indexOf(MARK), 'drawer fix after the glass rules, so it wins');
+  const block = css.slice(i);
+  assert.match(block, /html\[data-appearance\] body #maikSheet:not\(#_\):not\(#_\) \.maik-side/);
+  assert.match(block, /background: var\(--mk-bg, var\(--panel, #ffffff\)\) !important;/);
+  assert.match(block, /backdrop-filter: none !important;/);
+  assert.ok(!/transparent|color-mix/.test(block.replace(/\/\*[\s\S]*?\*\//g, '')), 'no see-through colour');
+  assert.match(html, /appearance\.css\?v=[^"']*maikside1/);
+});

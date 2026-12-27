@@ -95,7 +95,7 @@ await start("t_dosecalc");
 ok(await disabled('#smdDemo [data-d="next"]'), "dosecalc: waits for the weight");
 await slide("dVw", 80);
 ok(!(await has("#smdDemo .smd-skel-host")), "dosecalc: no result line is mistaken for a loading placeholder (skeletons.js)");
-ok(/2000 mg/.test(await txt("#smdDemo .d-res")) && /2 hours/.test(await txt("#smdDemo .d-res")), "dosecalc: 25 mg/kg at 80 kg is 2000 mg over 2 hours");
+ok(/2000 mg/.test(await txt("#smdDemo .d-res")) && /3\.5 hours/.test(await txt("#smdDemo .d-res")), "dosecalc: 25 mg/kg at 80 kg is 2000 mg over 3.5 hours (10 mg/min or less)");
 await slide("dVw", 140);
 ok(/3000 mg/.test(await txt("#smdDemo .d-res")), "dosecalc: capped at 3 g");
 ok(!(await disabled('#smdDemo [data-d="next"]')), "dosecalc: the button turns on in place");

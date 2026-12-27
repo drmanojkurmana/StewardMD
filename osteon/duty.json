@@ -1,0 +1,1711 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "danger": {
+  "flags": [
+   [
+    "bleed",
+    "Shocked, or the pelvis is loose"
+   ],
+   [
+    "pulse",
+    "No pulse, or a cold white hand or foot"
+   ],
+   [
+    "tight",
+    "Pain out of proportion, or a tense limb"
+   ],
+   [
+    "open",
+    "A wound over the fracture"
+   ],
+   [
+    "out",
+    "A joint is out, or the skin is stretched white"
+   ],
+   [
+    "nerve",
+    "Numb or weak"
+   ],
+   [
+    "cord",
+    "Both legs weak, or numb around the anus"
+   ]
+  ],
+  "plans": {
+   "bleed": {
+    "t": "Stop the bleeding",
+    "do": [
+     {
+      "t": "Call the trauma team. Press on visible bleeding, tourniquet if it will not stop.",
+      "refs": [
+       "ng37"
+      ]
+     },
+     {
+      "t": "Pelvic binder over the greater trochanters.",
+      "refs": [
+       "pelvis"
+      ]
+     },
+     {
+      "t": "Tranexamic acid within 1 hour of arrival if you can.",
+      "refs": [
+       "pelvis"
+      ]
+     },
+     {
+      "t": "Blood, not litres of clear fluid. Warm the patient."
+     },
+     {
+      "t": "CT with contrast. No log roll before it.",
+      "refs": [
+       "ng37"
+      ]
+     }
+    ],
+    "clock": null
+   },
+   "pulse": {
+    "t": "Get the blood back",
+    "do": [
+     {
+      "t": "Straighten the limb now, without waiting for X-ray. Feel again.",
+      "refs": [
+       "art"
+      ]
+     },
+     {
+      "t": "Still no pulse, bleeding or a growing swelling: call vascular and theatre at once.",
+      "refs": [
+       "art",
+       "ng37"
+      ]
+     },
+     {
+      "t": "Never explain it away as spasm. A warm hand or a Doppler sound does not clear the artery.",
+      "refs": [
+       "ng37"
+      ]
+     },
+     {
+      "t": "Start restoring flow within 1 hour of arrival. There is no safe waiting time.",
+      "refs": [
+       "art"
+      ]
+     },
+     {
+      "t": "Shunt, then fix the bone, then repair. Think of fasciotomy every time.",
+      "refs": [
+       "art"
+      ]
+     }
+    ],
+    "clock": "pulse"
+   },
+   "tight": {
+    "t": "Think compartment syndrome",
+    "do": [
+     {
+      "t": "Open every dressing and split the cast down to skin. All layers.",
+      "refs": [
+       "comp"
+      ]
+     },
+     {
+      "t": "Keep the limb at heart level, blood pressure up, oxygen on."
+     },
+     {
+      "t": "Look again within 30 minutes. No better: call for fasciotomy.",
+      "refs": [
+       "comp"
+      ]
+     },
+     {
+      "t": "Do not wait for a number if the signs are clear.",
+      "refs": [
+       "comp"
+      ]
+     },
+     {
+      "t": "Unsure or asleep: measure. Diastolic minus compartment under 30, or compartment over 40, is worrying.",
+      "refs": [
+       "comp"
+      ]
+     }
+    ],
+    "clock": "comp"
+   },
+   "open": {
+    "t": "Treat it as an open fracture",
+    "do": [
+     {
+      "t": "Antibiotic now, within 1 hour of injury if you can.",
+      "refs": [
+       "open"
+      ]
+     },
+     {
+      "t": "Take off large dirt. No washout in the emergency room.",
+      "refs": [
+       "open"
+      ]
+     },
+     {
+      "t": "Photograph it once. Wet gauze, clear film. Then leave it covered.",
+      "refs": [
+       "open"
+      ]
+     },
+     {
+      "t": "Straighten and splint. Pulse and nerves before and after.",
+      "refs": [
+       "open"
+      ]
+     },
+     {
+      "t": "Tetanus. Plastic surgeon and theatre plan."
+     }
+    ],
+    "clock": "open"
+   },
+   "out": {
+    "t": "Put it back",
+    "do": [
+     {
+      "t": "Pulse and nerves first, written down."
+     },
+     {
+      "t": "X-ray first, unless skin or blood supply is dying."
+     },
+     {
+      "t": "Reduce under sedation, splint, check pulse and nerves again."
+     },
+     {
+      "t": "Hip: within 6 hours.",
+      "refs": [
+       "rhipd"
+      ]
+     },
+     {
+      "t": "X-ray after. CT for a hip."
+     }
+    ],
+    "clock": "hip"
+   },
+   "nerve": {
+    "t": "Name the nerve",
+    "do": [
+     {
+      "t": "Which nerve, and was it there before you touched the limb?"
+     },
+     {
+      "t": "Loosen or split any cast or dressing.",
+      "refs": [
+       "nerve"
+      ]
+     },
+     {
+      "t": "A new loss after surgery or a reduction: call a senior now.",
+      "refs": [
+       "nerve"
+      ]
+     },
+     {
+      "t": "Discuss a nerve injury with a specialist unit within 24 hours.",
+      "refs": [
+       "nerve"
+      ]
+     }
+    ],
+    "clock": null
+   },
+   "cord": {
+    "t": "Protect the cord",
+    "do": [
+     {
+      "t": "Keep the whole spine still."
+     },
+     {
+      "t": "Test power, feeling and around the anus. Bladder scan.",
+      "refs": [
+       "ces"
+      ]
+     },
+     {
+      "t": "No injury, only back pain: emergency MRI, within 4 hours of asking.",
+      "refs": [
+       "ces"
+      ]
+     },
+     {
+      "t": "After an injury: ISNCSCI chart within 2 hours, transfer within 24.",
+      "refs": [
+       "sci"
+      ]
+     }
+    ],
+    "clock": "ces"
+   }
+  },
+  "none": [
+   {
+    "t": "Then you have time. Splint it, give pain relief, X-ray the joint above and below, and write down pulse and nerves."
+   }
+  ]
+ },
+ "clocks": {
+  "open": {
+   "t": "Open fracture",
+   "marks": [
+    [
+     "abx",
+     "Antibiotic",
+     1,
+     "open"
+    ],
+    [
+     "deb",
+     "Washout in theatre",
+     24,
+     "open"
+    ],
+    [
+     "cover",
+     "Skin cover",
+     72,
+     "open"
+    ]
+   ],
+   "opt": [
+    [
+     "now",
+     "Dirty, farm or sewage, or no pulse",
+     "deb",
+     0
+    ],
+    [
+     "high",
+     "High energy",
+     "deb",
+     12
+    ]
+   ],
+   "q": "What kind of wound?",
+   "base": "Other wounds"
+  },
+  "comp": {
+   "t": "Compartment watch",
+   "every": 60,
+   "first": 30,
+   "refs": [
+    "comp"
+   ],
+   "note": "Every hour: pain, pain on stretch, tension, feeling, power."
+  },
+  "pulse": {
+   "t": "Limb with no pulse",
+   "marks": [
+    [
+     "flow",
+     "Blood flow restarted",
+     1,
+     "art"
+    ]
+   ],
+   "up": true
+  },
+  "hip": {
+   "t": "Dislocated hip",
+   "marks": [
+    [
+     "red",
+     "Hip back in",
+     6,
+     "rhipd"
+    ]
+   ]
+  },
+  "hipfx": {
+   "t": "Hip fracture",
+   "marks": [
+    [
+     "op",
+     "Surgery",
+     "next",
+     "cg124"
+    ]
+   ],
+   "note": "NICE asks for surgery on the day of admission or the day after. The clock runs to the end of tomorrow.",
+   "refs": [
+    "cg124"
+   ]
+  },
+  "ces": {
+   "t": "Cauda equina scan",
+   "marks": [
+    [
+     "mri",
+     "MRI done",
+     4,
+     "ces"
+    ]
+   ]
+  }
+ },
+ "calls": [
+  {
+   "id": "compartment",
+   "t": "Pain out of proportion",
+   "line": "Tense limb, pain climbing",
+   "icon": "siren",
+   "ask": [
+    "What is the pain like when I move the toes or fingers?",
+    "Needing more and more pain relief?",
+    "What was done, and when? Cast, nail, crush, drip in the wrong place, blood thinner?"
+   ],
+   "do": [
+    {
+     "t": "Open dressings, split plaster and padding to skin.",
+     "refs": [
+      "comp"
+     ]
+    },
+    {
+     "t": "Limb at heart level. Blood pressure up."
+    },
+    {
+     "t": "Look again within 30 minutes. Not better: fasciotomy.",
+     "refs": [
+      "comp"
+     ]
+    },
+    {
+     "t": "Consultant decides, plastics within 24 hours after, back to theatre within 72.",
+     "refs": [
+      "comp"
+     ]
+    },
+    {
+     "t": "Leg: two cuts, all four compartments.",
+     "refs": [
+      "comp"
+     ]
+    },
+    {
+     "t": "Child: count the three As. Anxiety, agitation, and rising need for analgesia."
+    },
+    {
+     "t": "Check potassium, creatine kinase, urine colour."
+    }
+   ],
+   "avoid": [
+    "Waiting for the pulse to go. That is far too late.",
+    "Lifting it high on pillows.",
+    "A nerve block that hides the pain, without a plan to watch."
+   ],
+   "links": [
+    [
+     "tool",
+     "deltap",
+     "Pressure calculator"
+    ],
+    [
+     "op",
+     "leg-fasciotomy",
+     "Leg fasciotomy"
+    ],
+    [
+     "proto",
+     "acute-compartment-syndrome",
+     "Protocol"
+    ],
+    [
+     "proto",
+     "rhabdomyolysis",
+     "Muscle breakdown protocol"
+    ]
+   ],
+   "sev": "red",
+   "clock": "comp"
+  },
+  {
+   "id": "open",
+   "t": "Open fracture",
+   "line": "Antibiotic, photo, cover, theatre",
+   "icon": "droplet",
+   "ask": [
+    "How long ago, and how?",
+    "Soil, farm, sewage or water in it?",
+    "Tetanus shots? Penicillin allergy?"
+   ],
+   "do": [
+    {
+     "t": "Antibiotic within 1 hour of injury if you can.",
+     "refs": [
+      "open",
+      "ng37"
+     ]
+    },
+    {
+     "t": "ICMR: cefuroxime 1.5 g IV, three doses 8 hours apart.",
+     "refs": [
+      "icopen"
+     ]
+    },
+    {
+     "t": "Type III: add gentamicin 5 mg/kg once a day.",
+     "refs": [
+      "icopen"
+     ]
+    },
+    {
+     "t": "Soil: add metronidazole 500 mg IV every 8 hours.",
+     "refs": [
+      "icopen"
+     ]
+    },
+    {
+     "t": "Photograph, wet gauze, clear film, splint.",
+     "refs": [
+      "open"
+     ]
+    },
+    {
+     "t": "Theatre: at once if dirty or no pulse, within 12 hours if high energy, within 24 for the rest.",
+     "refs": [
+      "open"
+     ]
+    },
+    {
+     "t": "Skin cover within 72 hours.",
+     "refs": [
+      "open"
+     ]
+    },
+    {
+     "t": "Wash with 3, 6 or 9 litres for type I, II, III.",
+     "refs": [
+      "icopen"
+     ]
+    }
+   ],
+   "avoid": [
+    "Probing or washing it in the emergency room.",
+    "Deciding on amputation from a score alone.",
+    "Closing under tension."
+   ],
+   "links": [
+    [
+     "tool",
+     "gustilo",
+     "Gustilo type"
+    ],
+    [
+     "tool",
+     "ghois",
+     "Ganga score"
+    ],
+    [
+     "proto",
+     "open-fracture",
+     "Protocol"
+    ],
+    [
+     "proto",
+     "tetanus",
+     "Tetanus protocol"
+    ],
+    [
+     "op",
+     "open-fracture-debridement",
+     "Debridement"
+    ],
+    [
+     "calc",
+     "mess_score",
+     "MESS"
+    ]
+   ],
+   "sev": "red",
+   "clock": "open"
+  },
+  {
+   "id": "pulseless",
+   "t": "No pulse after an injury",
+   "line": "Straighten, feel again, call",
+   "icon": "pulse",
+   "ask": [
+    "When was the injury? When was the pulse last felt?",
+    "Has the limb been straightened?",
+    "Bleeding, or a swelling that grows?"
+   ],
+   "do": [
+    {
+     "t": "Straighten the limb and feel again.",
+     "refs": [
+      "art"
+     ]
+    },
+    {
+     "t": "No pulse, bleeding, or a growing swelling: theatre. These are hard signs.",
+     "refs": [
+      "ng37"
+     ]
+    },
+    {
+     "t": "Not sure: CT angiogram, with the trauma scan if there is one.",
+     "refs": [
+      "art"
+     ]
+    },
+    {
+     "t": "Knee dislocation: ankle pressure index under 0.9 needs a CT angiogram now.",
+     "refs": [
+      "kneedis"
+     ]
+    },
+    {
+     "t": "Flow restarted within 1 hour of arrival is the target.",
+     "refs": [
+      "art"
+     ]
+    },
+    {
+     "t": "Fasciotomy: think of it every time.",
+     "refs": [
+      "art"
+     ]
+    }
+   ],
+   "avoid": [
+    "Calling it spasm.",
+    "Trusting capillary refill or a Doppler sound.",
+    "Fixing the bone for hours before the shunt."
+   ],
+   "links": [
+    [
+     "fx",
+     "knee-dis",
+     "Knee dislocation"
+    ],
+    [
+     "fx",
+     "supracondylar",
+     "Supracondylar"
+    ],
+    [
+     "tool",
+     "abi",
+     "Ankle pressure index"
+    ]
+   ],
+   "sev": "red",
+   "clock": "pulse"
+  },
+  {
+   "id": "dislocated",
+   "t": "Joint out of place",
+   "line": "Hip, knee, ankle, shoulder, elbow",
+   "icon": "joint",
+   "ask": [
+    "How long has it been out?",
+    "Been out before? Any artificial joint?",
+    "Any numbness or weakness before you touched it?"
+   ],
+   "do": [
+    {
+     "t": "Pulse and nerves before. Write them down."
+    },
+    {
+     "t": "Hip within 6 hours.",
+     "refs": [
+      "rhipd"
+     ]
+    },
+    {
+     "t": "Ankle with white skin: at once, before the X-ray."
+    },
+    {
+     "t": "Sedation with monitoring. One or two good tries, then theatre."
+    },
+    {
+     "t": "Pulse and nerves after. X-ray after."
+    }
+   ],
+   "avoid": [
+    "Pulling on a shoulder with a neck fracture.",
+    "Pulling on an artificial hip without knowing which way it went."
+   ],
+   "links": [
+    [
+     "fx",
+     "hip-dis",
+     "Hip"
+    ],
+    [
+     "fx",
+     "knee-dis",
+     "Knee"
+    ],
+    [
+     "fx",
+     "shoulder-dis",
+     "Shoulder"
+    ],
+    [
+     "fx",
+     "elbow-dis",
+     "Elbow"
+    ],
+    [
+     "fx",
+     "ankle",
+     "Ankle"
+    ],
+    [
+     "proto",
+     "shoulder-dislocation",
+     "Shoulder protocol"
+    ]
+   ],
+   "sev": "red",
+   "clock": "hip"
+  },
+  {
+   "id": "pelvis",
+   "t": "Shock after a crash",
+   "line": "Binder, blood, scan",
+   "icon": "warn",
+   "ask": [
+    "How fast, how high?",
+    "Blood pressure and pulse now? Response to the first unit?",
+    "Blood thinners?"
+   ],
+   "do": [
+    {
+     "t": "Binder at the greater trochanters.",
+     "refs": [
+      "pelvis"
+     ]
+    },
+    {
+     "t": "Tranexamic acid within 1 hour.",
+     "refs": [
+      "pelvis"
+     ]
+    },
+    {
+     "t": "Major haemorrhage call. Blood early."
+    },
+    {
+     "t": "CT with contrast if stable enough.",
+     "refs": [
+      "pelvis"
+     ]
+    },
+    {
+     "t": "Still bleeding: embolise or pack, by what is quickest here.",
+     "refs": [
+      "pelvis"
+     ]
+    },
+    {
+     "t": "Fixing long bones: wait for lactate under 4.0, pH 7.25 or more, or base excess -5.5 or better.",
+     "refs": [
+      "eac"
+     ]
+    }
+   ],
+   "avoid": [
+    "Springing the pelvis to test it.",
+    "Log rolling before the scan.",
+    "A catheter pushed past blood at the urethra."
+   ],
+   "links": [
+    [
+     "proto",
+     "major-haemorrhage-trauma",
+     "Major haemorrhage"
+    ],
+    [
+     "calc",
+     "shock_index",
+     "Shock index"
+    ],
+    [
+     "calc",
+     "abc_massive_transfusion",
+     "ABC score"
+    ],
+    [
+     "proto",
+     "trauma-primary-survey",
+     "Primary survey"
+    ],
+    [
+     "fx",
+     "pelvis",
+     "Pelvic ring"
+    ]
+   ],
+   "sev": "red"
+  },
+  {
+   "id": "necrotising",
+   "t": "Red, very sore, very ill",
+   "line": "Necrotising infection",
+   "icon": "siren",
+   "ask": [
+    "Pain worse than it looks?",
+    "Diabetes, liver disease, on steroids?",
+    "How fast is the edge moving? Mark it."
+   ],
+   "do": [
+    {
+     "t": "Theatre now. Do not wait for a scan.",
+     "refs": [
+      "soft"
+     ]
+    },
+    {
+     "t": "Broad antibiotics now, with something that stops toxin."
+    },
+    {
+     "t": "Five deep samples.",
+     "refs": [
+      "soft"
+     ]
+    },
+    {
+     "t": "Look again in theatre or at the bedside within 6 hours.",
+     "refs": [
+      "soft"
+     ]
+    },
+    {
+     "t": "Critical care, fluids, glucose."
+    }
+   ],
+   "avoid": [
+    "Waiting for blisters, gas or a black patch.",
+    "Trusting a low LRINEC score."
+   ],
+   "links": [
+    [
+     "proto",
+     "necrotising-soft-tissue-infection",
+     "Protocol"
+    ]
+   ],
+   "sev": "red"
+  },
+  {
+   "id": "joint",
+   "t": "Hot swollen joint",
+   "line": "Septic until the needle says no",
+   "icon": "flask",
+   "ask": [
+    "Fever? Can they move it at all?",
+    "Artificial joint in there?",
+    "Gout before? Blood thinners? Injection drug use?"
+   ],
+   "do": [
+    {
+     "t": "Needle it before antibiotics, if they are well enough.",
+     "refs": [
+      "pjibo",
+      "kidinf"
+     ]
+    },
+    {
+     "t": "Send cell count, Gram stain, culture, crystals."
+    },
+    {
+     "t": "Blood cultures, CRP, white cells, urate."
+    },
+    {
+     "t": "Septic: wash it out, then antibiotics. ICMR: 2 weeks by vein, then 4 weeks by mouth.",
+     "refs": [
+      "icall"
+     ]
+    },
+    {
+     "t": "Artificial joint: only in theatre, never through cellulitis. Consultant within 48 hours, or operate within 6 hours if septic.",
+     "refs": [
+      "pjibo"
+     ]
+    }
+   ],
+   "avoid": [
+    "Antibiotics first in a well patient.",
+    "Letting crystals rule out infection. Both can be there."
+   ],
+   "links": [
+    [
+     "clinic",
+     "fluid",
+     "Read the joint fluid"
+    ],
+    [
+     "clinic",
+     "pji",
+     "Infected joint replacement"
+    ],
+    [
+     "proto",
+     "septic-arthritis",
+     "Septic arthritis protocol"
+    ],
+    [
+     "proto",
+     "acute-gout",
+     "Gout protocol"
+    ]
+   ]
+  },
+  {
+   "id": "limp",
+   "t": "Child with a limp or fever",
+   "line": "Hip pus, bone infection, slip or Perthes",
+   "icon": "baby",
+   "ask": [
+    "Fever? Can they stand on it?",
+    "Age? Pain at night?",
+    "Any fall? Does the story fit?"
+   ],
+   "do": [
+    {
+     "t": "Examine the hip in every sore knee."
+    },
+    {
+     "t": "White cells, CRP, ESR, blood culture of at least 2 ml.",
+     "refs": [
+      "kidinf"
+     ]
+    },
+    {
+     "t": "Hip ultrasound, then needle."
+    },
+    {
+     "t": "Septic hip: drain within 24 hours, sooner if ill.",
+     "refs": [
+      "kidinf"
+     ]
+    },
+    {
+     "t": "Bone infection: MRI within 48 hours.",
+     "refs": [
+      "kidinf"
+     ]
+    },
+    {
+     "t": "Age 10 to 16: AP and lateral hip. No weight until a slip is ruled out.",
+     "refs": [
+      "rsufe"
+     ]
+    }
+   ],
+   "avoid": [
+    "Calling it irritable hip with fever and a raised CRP.",
+    "A knee X-ray only."
+   ],
+   "links": [
+    [
+     "calc",
+     "kocher",
+     "Kocher criteria"
+    ],
+    [
+     "fx",
+     "sufe",
+     "Slipped epiphysis"
+    ],
+    [
+     "kb",
+     "legg_calve_perthes_disease",
+     "Perthes page"
+    ],
+    [
+     "kb",
+     "transient_synovitis_hip",
+     "Irritable hip page"
+    ],
+    [
+     "proto",
+     "osteomyelitis",
+     "Osteomyelitis protocol"
+    ]
+   ]
+  },
+  {
+   "id": "ces",
+   "t": "Back pain and saddle numbness",
+   "line": "Cauda equina: scan today",
+   "icon": "clock",
+   "ask": [
+    "Bladder: any change in going, or in the feeling of it?",
+    "Numb when you wipe?",
+    "Both legs? Sexual function? Since when?"
+   ],
+   "do": [
+    {
+     "t": "Power, reflexes, pinprick around the anus. A finger inside adds little.",
+     "refs": [
+      "ces"
+     ]
+    },
+    {
+     "t": "Bladder scan after passing urine. Over 200 ml makes it much more likely.",
+     "refs": [
+      "ces"
+     ]
+    },
+    {
+     "t": "Over 600 ml: catheter.",
+     "refs": [
+      "ces"
+     ]
+    },
+    {
+     "t": "MRI within 4 hours of asking, day or night.",
+     "refs": [
+      "ces"
+     ]
+    },
+    {
+     "t": "Incomplete: operate as soon as possible. Retention: within 24 hours of the scan.",
+     "refs": [
+      "ces"
+     ]
+    }
+   ],
+   "avoid": [
+    "Sending home with only a red flag leaflet when symptoms began this week.",
+    "Waiting for incontinence."
+   ],
+   "links": [
+    [
+     "proto",
+     "cauda-equina-syndrome",
+     "Protocol"
+    ],
+    [
+     "op",
+     "lumbar-discectomy-ces",
+     "Decompression"
+    ],
+    [
+     "kb",
+     "cauda_equina_syndrome",
+     "Cauda equina page"
+    ]
+   ],
+   "sev": "red",
+   "clock": "ces"
+  },
+  {
+   "id": "spine",
+   "t": "Spine injury",
+   "line": "Keep still, chart, scan",
+   "icon": "list",
+   "ask": [
+    "How did it happen? Any weakness at the scene?",
+    "Tingling or burning in the hands?",
+    "Known stiff spine?"
+   ],
+   "do": [
+    {
+     "t": "Immobilise the whole spine. CT first in adults.",
+     "refs": [
+      "spinebo"
+     ]
+    },
+    {
+     "t": "ISNCSCI chart within 2 hours, then repeat.",
+     "refs": [
+      "sci"
+     ]
+    },
+    {
+     "t": "MRI if signs and CT do not match.",
+     "refs": [
+      "spinebo"
+     ]
+    },
+    {
+     "t": "Blood pressure up. Slow pulse with low pressure: neurogenic shock."
+    },
+    {
+     "t": "Spinal cord centre: call early, transfer within 24 hours.",
+     "refs": [
+      "sci"
+     ]
+    },
+    {
+     "t": "Catheter, pressure areas, off the hard board."
+    }
+   ],
+   "avoid": [
+    "Forcing a stiff, bent neck into a collar.",
+    "Steroids as routine."
+   ],
+   "links": [
+    [
+     "tool",
+     "isncsci",
+     "ISNCSCI muscle chart"
+    ],
+    [
+     "calc",
+     "asia_impairment",
+     "ASIA grade"
+    ],
+    [
+     "calc",
+     "tlics",
+     "TLICS"
+    ],
+    [
+     "proto",
+     "spinal-cord-injury",
+     "Protocol"
+    ],
+    [
+     "proto",
+     "malignant-spinal-cord-compression",
+     "Cord compression by cancer"
+    ]
+   ]
+  },
+  {
+   "id": "hipfx",
+   "t": "Older person with a broken hip",
+   "line": "Block, bloods, theatre by tomorrow",
+   "icon": "bone",
+   "ask": [
+    "Why did they fall? Blackout?",
+    "Blood thinner, and the last dose?",
+    "How did they walk last month? Memory?"
+   ],
+   "do": [
+    {
+     "t": "Nerve block, paracetamol. No NSAIDs.",
+     "refs": [
+      "cg124"
+     ]
+    },
+    {
+     "t": "X-ray clean but painful: MRI, or CT within 24 hours.",
+     "refs": [
+      "cg124"
+     ]
+    },
+    {
+     "t": "ECG, bloods, group and save, fluids."
+    },
+    {
+     "t": "Physician or geriatrician sees them too."
+    },
+    {
+     "t": "Surgery today or tomorrow. Correct what can be corrected quickly.",
+     "refs": [
+      "cg124"
+     ]
+    },
+    {
+     "t": "Out of bed the day after.",
+     "refs": [
+      "cg124"
+     ]
+    }
+   ],
+   "avoid": [
+    "Cancelling for an echo that will not change the plan.",
+    "Skin traction as routine."
+   ],
+   "links": [
+    [
+     "fx",
+     "neck-femur",
+     "Neck of femur"
+    ],
+    [
+     "fx",
+     "intertroch",
+     "Intertrochanteric"
+    ],
+    [
+     "calc",
+     "nhfs_score",
+     "Nottingham hip score"
+    ],
+    [
+     "duty",
+     "cement",
+     "Collapse with cement"
+    ],
+    [
+     "proto",
+     "hip-fracture",
+     "Protocol"
+    ],
+    [
+     "proto",
+     "delirium",
+     "Delirium protocol"
+    ]
+   ],
+   "clock": "hipfx"
+  },
+  {
+   "id": "cast",
+   "t": "Tight or painful cast",
+   "line": "Split it first, ask later",
+   "icon": "shield",
+   "ask": [
+    "When was it put on? More pain than yesterday?",
+    "Can they move and feel their fingers or toes?",
+    "A burning spot?"
+   ],
+   "do": [
+    {
+     "t": "Split plaster and padding to skin, whole length. Spread it.",
+     "refs": [
+      "comp"
+     ]
+    },
+    {
+     "t": "Raise to heart level. Look again in 30 minutes.",
+     "refs": [
+      "comp"
+     ]
+    },
+    {
+     "t": "Not better: compartment syndrome until proved otherwise."
+    },
+    {
+     "t": "One sore spot: cut a window and look."
+    },
+    {
+     "t": "X-ray again after splitting. Position comes second to blood supply."
+    }
+   ],
+   "avoid": [
+    "More painkiller by phone.",
+    "Cutting only the top layer."
+   ],
+   "links": [
+    [
+     "duty",
+     "compartment",
+     "Pain out of proportion"
+    ],
+    [
+     "tool",
+     "cast",
+     "Cast care sheet"
+    ]
+   ]
+  },
+  {
+   "id": "breathless",
+   "t": "Breathless or confused after a fracture",
+   "line": "Clot, fat, or chest",
+   "icon": "pulse",
+   "ask": [
+    "Which day since the injury or surgery?",
+    "Oxygen level now? Rash on the chest or in the armpits?",
+    "Clot prevention given?"
+   ],
+   "do": [
+    {
+     "t": "Oxygen, ECG, blood gas, chest X-ray."
+    },
+    {
+     "t": "Fat embolism: 24 to 72 hours, breathless, confused, small red spots.",
+     "refs": [
+      "fes"
+     ]
+    },
+    {
+     "t": "No test proves it. Treatment is support, often in intensive care.",
+     "refs": [
+      "fes"
+     ]
+    },
+    {
+     "t": "Clot in the lung: CT angiogram."
+    },
+    {
+     "t": "Low sodium, sepsis, delirium, heart attack: check them too."
+    }
+   ],
+   "avoid": [
+    "Heparin for fat embolism.",
+    "Blaming age for confusion."
+   ],
+   "links": [
+    [
+     "tool",
+     "gurd",
+     "Gurd criteria"
+    ],
+    [
+     "proto",
+     "pulmonary-embolism",
+     "Pulmonary embolism"
+    ],
+    [
+     "proto",
+     "delirium",
+     "Delirium"
+    ]
+   ]
+  },
+  {
+   "id": "cement",
+   "t": "Collapse with bone cement",
+   "line": "In theatre, within minutes",
+   "icon": "siren",
+   "ask": [
+    "Oxygen drop? Pressure drop? Awake?"
+   ],
+   "do": [
+    {
+     "t": "100% oxygen. Call for help. Stop the reaming and hammering.",
+     "refs": [
+      "cement"
+     ]
+    },
+    {
+     "t": "Grade 1: oxygen under 94% or systolic down more than 20%.",
+     "refs": [
+      "cement"
+     ]
+    },
+    {
+     "t": "Grade 2: oxygen under 88%, systolic down more than 40%, or loss of consciousness.",
+     "refs": [
+      "cement"
+     ]
+    },
+    {
+     "t": "Grade 3: cardiac arrest. Start CPR.",
+     "refs": [
+      "cement"
+     ]
+    },
+    {
+     "t": "Treat as right heart failure: fluids, then vasopressors."
+    },
+    {
+     "t": "Next time: warn before cementing, wash and dry the canal, vent it, keep systolic within 20%.",
+     "refs": [
+      "cement"
+     ]
+    }
+   ],
+   "avoid": [
+    "Cementing without telling the anaesthetist."
+   ],
+   "links": [
+    [
+     "op",
+     "hip-hemiarthroplasty",
+     "Hemiarthroplasty"
+    ]
+   ],
+   "sev": "red"
+  },
+  {
+   "id": "wound",
+   "t": "Fever or leaking wound after an implant",
+   "line": "Get deep samples before antibiotics",
+   "icon": "droplet",
+   "ask": [
+    "Which operation, and which day?",
+    "Leaking for how long?",
+    "Well or septic?"
+   ],
+   "do": [
+    {
+     "t": "Septic: antibiotics now, theatre within 6 hours.",
+     "refs": [
+      "pjibo"
+     ]
+    },
+    {
+     "t": "Well: no antibiotics until samples are taken.",
+     "refs": [
+      "fri",
+      "pjibo"
+     ]
+    },
+    {
+     "t": "Joint replacement: consultant within 48 hours. Five samples for culture.",
+     "refs": [
+      "pjibo"
+     ]
+    },
+    {
+     "t": "Fracture metalwork: five for culture, two for histology. Two weeks off antibiotics first if stable.",
+     "refs": [
+      "fri"
+     ]
+    },
+    {
+     "t": "X-ray: loose screws, lines around metal."
+    }
+   ],
+   "avoid": [
+    "A course of tablets for a red wound over metal.",
+    "Trusting a surface swab."
+   ],
+   "links": [
+    [
+     "clinic",
+     "pji",
+     "Infected joint replacement"
+    ],
+    [
+     "fx",
+     "tibia",
+     "Tibial shaft"
+    ]
+   ]
+  },
+  {
+   "id": "footdrop",
+   "t": "New foot drop or weak hand",
+   "line": "After surgery, a cast or a block",
+   "icon": "note",
+   "ask": [
+    "When was it last normal?",
+    "Epidural or block still working?",
+    "Cast, brace or strap over the outer knee?"
+   ],
+   "do": [
+    {
+     "t": "Loosen everything, bend the knee and hip, turn the leg.",
+     "refs": [
+      "nerve"
+     ]
+    },
+    {
+     "t": "Turn off the block or epidural and test again."
+    },
+    {
+     "t": "Still there: call the surgeon now. Blood clot, screw or stretch.",
+     "refs": [
+      "nerve"
+     ]
+    },
+    {
+     "t": "Write it down, tell the patient, splint the joint."
+    },
+    {
+     "t": "Specialist nerve advice within 24 hours.",
+     "refs": [
+      "nerve"
+     ]
+    }
+   ],
+   "avoid": [
+    "Wait and see without a name and a time."
+   ],
+   "links": [
+    [
+     "clinic",
+     "nerves",
+     "Nerve checks"
+    ],
+    [
+     "duty",
+     "compartment",
+     "Compartment syndrome"
+    ]
+   ]
+  },
+  {
+   "id": "nai",
+   "t": "Does the story fit the fracture?",
+   "line": "A child hurt by someone",
+   "icon": "shield",
+   "ask": [
+    "What happened, in their words? Who saw it?",
+    "When, and why now?",
+    "Can the child do what the story needs: roll, crawl, walk?"
+   ],
+   "do": [
+    {
+     "t": "Any fracture in a child who does not walk needs a paediatrician."
+    },
+    {
+     "t": "Femur under 4 years: up to 30 percent are caused by someone.",
+     "refs": [
+      "rfs"
+     ]
+    },
+    {
+     "t": "Look at the whole child, undressed. Ears, mouth, bruises in odd places."
+    },
+    {
+     "t": "Admit. Tell the senior and the child protection lead."
+    },
+    {
+     "t": "Write the exact words used, with the time. Draw what you see."
+    }
+   ],
+   "avoid": [
+    "Accusing the family.",
+    "Sending home to sort out tomorrow."
+   ],
+   "links": [
+    [
+     "fx",
+     "femur-c",
+     "Femur, child"
+    ],
+    [
+     "fx",
+     "humeral-shaft-c",
+     "Humerus, child"
+    ]
+   ]
+  },
+  {
+   "id": "path",
+   "t": "A break with almost no force",
+   "line": "Cancer, infection or soft bone",
+   "icon": "search",
+   "ask": [
+    "Pain in that bone before it broke?",
+    "Any cancer, ever? Weight loss?",
+    "Bone tablets for years?"
+   ],
+   "do": [
+    {
+     "t": "X-ray the whole bone, and hold off nailing.",
+     "refs": [
+      "mbd"
+     ]
+    },
+    {
+     "t": "Calcium, kidney, blood count, protein bands, prostate marker.",
+     "refs": [
+      "mbd"
+     ]
+    },
+    {
+     "t": "CT chest, abdomen, pelvis within 24 hours.",
+     "refs": [
+      "mbd"
+     ]
+    },
+    {
+     "t": "One spot and no known cancer: could be a bone sarcoma. Sarcoma centre within 72 hours, before any biopsy or metal.",
+     "refs": [
+      "mbd"
+     ]
+    },
+    {
+     "t": "Known deposit, not broken yet: score the risk."
+    }
+   ],
+   "avoid": [
+    "Reaming through a primary bone tumour.",
+    "A biopsy by whoever is free."
+   ],
+   "links": [
+    [
+     "calc",
+     "mirels",
+     "Mirels score"
+    ],
+    [
+     "calc",
+     "sins",
+     "Spine instability (SINS)"
+    ],
+    [
+     "proto",
+     "osteoporosis",
+     "Osteoporosis protocol"
+    ],
+    [
+     "proto",
+     "malignant-spinal-cord-compression",
+     "Cord compression"
+    ]
+   ]
+  }
+ ],
+ "hand": {
+  "fields": [
+   [
+    "who",
+    "Age, sex, bed number (no name)"
+   ],
+   [
+    "what",
+    "Injury: side, bone, how and when"
+   ],
+   [
+    "skin",
+    "Skin: closed, tight, or wound size"
+   ],
+   [
+    "pulse",
+    "Pulse and capillary refill"
+   ],
+   [
+    "nerve",
+    "Nerves tested, and what is missing"
+   ],
+   [
+    "comp",
+    "Compartments, pain on stretch"
+   ],
+   [
+    "obs",
+    "Pulse rate, blood pressure, oxygen"
+   ],
+   [
+    "past",
+    "Illnesses, blood thinners, last meal"
+   ],
+   [
+    "done",
+    "Done so far"
+   ],
+   [
+    "ask",
+    "What I need from you"
+   ]
+  ],
+  "foot": "Sent from StewardMD. Check against the patient."
+ },
+ "refs": {
+  "open": {
+   "label": "BOA Standard: Open fractures (December 2017)",
+   "short": "BOA",
+   "url": "https://www.boa.ac.uk/asset/3B91AD0A%2D9081%2D4253%2D92F7D90E8DF0FB2C/"
+  },
+  "comp": {
+   "label": "BOA Standard: Compartment syndrome of the extremities (updated July 2025)",
+   "short": "BOA 2025",
+   "url": "https://www.boa.ac.uk/asset/D0432D40%2D5D99%2D4B64%2D9952F6EB1B60C166/"
+  },
+  "art": {
+   "label": "BOA Standard: Arterial injuries associated with musculoskeletal trauma (June 2026)",
+   "short": "BOA 2026",
+   "url": "https://www.boa.ac.uk/asset/7E8D1CA3%2D7448%2D47C7%2D84980C6D3E7E96B0/"
+  },
+  "soft": {
+   "label": "BOA Standard: Musculoskeletal soft tissue infections (July 2025)",
+   "short": "BOA 2025",
+   "url": "https://www.boa.ac.uk/asset/A04FA82B%2D859C%2D44C7%2D96F76BB381637E30/"
+  },
+  "spinebo": {
+   "label": "BOA Standard: Assessment of the spine in the trauma patient (April 2025)",
+   "short": "BOA 2025",
+   "url": "https://www.boa.ac.uk/asset/192A479C%2D1608%2D42F6%2D8D2A1802646ABC71/"
+  },
+  "pjibo": {
+   "label": "BOA Standard: Acute management of periprosthetic joint infection (updated April 2024)",
+   "short": "BOA 2024",
+   "url": "https://www.boa.ac.uk/asset/1D7D2F54%2D34B7%2D4C96%2D8A0EB80BAE3E3A07/"
+  },
+  "sci": {
+   "label": "BOA Standard: Traumatic spinal cord injury (November 2022)",
+   "short": "BOA 2022",
+   "url": "https://www.boa.ac.uk/asset/0789B509%2D99C6%2D4385%2DB4C3C54E2B200C69/"
+  },
+  "mbd": {
+   "label": "BOA Standard: Metastatic bone disease (June 2022)",
+   "short": "BOA 2022",
+   "url": "https://www.boa.ac.uk/asset/B047D54A%2D170C%2D4C57%2D87C9C5DFAC4641E7/"
+  },
+  "kidinf": {
+   "label": "BOA Standard: Children with acute musculoskeletal infection (2022)",
+   "short": "BOA 2022",
+   "url": "https://www.boa.ac.uk/asset/265761C4%2D3414%2D4377%2D89F3354EAEC7C6FE/"
+  },
+  "nerve": {
+   "label": "BOA Standard: Peripheral nerve injury (December 2021)",
+   "short": "BOA 2021",
+   "url": "https://www.boa.ac.uk/asset/3F12946D%2D0407%2D4A6D%2D875DB3C6A9C265EB/"
+  },
+  "fri": {
+   "label": "BOA Standard: Fracture related infections (September 2019)",
+   "short": "BOA 2019",
+   "url": "https://www.boa.ac.uk/asset/DEE7CBA7%2D5919%2D4F26%2DA286033FCF46A458/"
+  },
+  "pelvis": {
+   "label": "BOA Standard: Patients with pelvic fractures (January 2018)",
+   "short": "BOA 2018",
+   "url": "https://www.boa.ac.uk/asset/E0FF512B%2D6364%2D42EF%2DAF23617E1894D8BD/"
+  },
+  "ng37": {
+   "label": "NICE NG37: Fractures (complex), assessment and management",
+   "short": "NICE NG37",
+   "url": "https://www.nice.org.uk/guidance/ng37"
+  },
+  "cg124": {
+   "label": "NICE CG124: Hip fracture, management",
+   "short": "NICE CG124",
+   "url": "https://www.nice.org.uk/guidance/cg124"
+  },
+  "icopen": {
+   "label": "ICMR Standard Treatment Workflow: Open fracture",
+   "short": "ICMR",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726645314_9_open_fracture.pdf"
+  },
+  "icall": {
+   "label": "ICMR Standard Treatment Workflows: Orthopaedics, all",
+   "short": "ICMR",
+   "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1728474670_orthopaedics_all.pdf"
+  },
+  "ces": {
+   "label": "GIRFT National suspected cauda equina syndrome pathway (February 2023)",
+   "short": "GIRFT 2023",
+   "url": "https://spinal.co.uk/wp-content/uploads/2023/08/National-Suspected-Cauda-Equina-Pathway-February-2023-FINAL-V1-1.pdf"
+  },
+  "cement": {
+   "label": "AAGBI, BOA and BGS safety guideline: Cemented hemiarthroplasty for hip fracture (2015)",
+   "short": "AAGBI/BOA 2015",
+   "url": "https://anaesthetists.org/Portals/0/PDFs/Guidelines%20PDFs/Guideline_reducing_risk_hemiarthroplasty_for_hip_fracture_2015_final.pdf"
+  },
+  "fes": {
+   "label": "Fat embolism syndrome, review (2021)",
+   "short": "Review 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377378"
+  },
+  "eac": {
+   "label": "Early appropriate care: resuscitation targets before fixing major fractures (2014)",
+   "short": "Study 2014",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590279"
+  },
+  "kneedis": {
+   "label": "Vascular assessment after knee dislocation (Clin Orthop Relat Res 2017)",
+   "short": "CORR 2017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5340947"
+  },
+  "rsufe": {
+   "label": "Royal Children's Hospital Melbourne: Slipped upper femoral epiphysis",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Slipped_upper_femoral_epiphysis_SUFE_-_Emergency_Department/"
+  },
+  "rhipd": {
+   "label": "Royal Children's Hospital Melbourne: Hip dislocation",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/hip_dislocation_emergency/"
+  },
+  "rfs": {
+   "label": "Royal Children's Hospital Melbourne: Femoral shaft",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/femoral_shaft_emergency/"
+  }
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "id": "os1-open",
+ "unit": "os1",
+ "level": "mbbs",
+ "minutes": 4,
+ "review": "ai_drafted",
+ "title": {
+  "en": "An open fracture in the first hour",
+  "hi": "खुला फ्रैक्चर: पहला घंटा"
+ },
+ "idea": {
+  "en": "The antibiotic matters more than the wash.",
+  "hi": "धुलाई से ज़्यादा ज़रूरी antibiotic है।"
+ },
+ "see": {
+  "img": "films/femurshaft.webp",
+  "alt": {
+   "en": "The femoral shaft is broken and the ends have parted",
+   "hi": "Femur बीच से टूटा है और सिरे अलग हो गए हैं"
+  },
+  "caption": {
+   "en": "High energy: assume the skin is broken until you have looked all round",
+   "hi": "तेज़ चोट: चारों ओर देखे बिना त्वचा को साबुत न मानें"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.27,
+    "y": 0.45,
+    "label": {
+     "en": "Upper end",
+     "hi": "ऊपरी सिरा"
+    },
+    "note": {
+     "en": "A spike like this can go through skin and back in.",
+     "hi": "ऐसा नुकीला सिरा त्वचा चीरकर वापस जा सकता है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Germs settle within hours. Give the antibiotic within the first hour.",
+    "hi": "कीटाणु घंटों में जम जाते हैं। पहले घंटे में antibiotic दें।"
+   },
+   {
+    "en": "Lift off big dirt. Do not wash or probe it in the emergency room.",
+    "hi": "बड़ी गंदगी हटाएँ। कैज़ुअल्टी में न धोएँ, न कुरेदें।"
+   },
+   {
+    "en": "One photograph, wet gauze, clear film. Then nobody lifts it again.",
+    "hi": "एक फ़ोटो, गीली पट्टी, पारदर्शी फ़िल्म। फिर कोई न खोले।"
+   },
+   {
+    "en": "Straighten, splint, check pulse and nerves again.",
+    "hi": "सीधा करें, splint लगाएँ, नाड़ी और नस फिर जाँचें।"
+   },
+   {
+    "en": "Theatre within 24 hours, 12 if high energy, at once if filthy or no pulse. Cover within 72.",
+    "hi": "24 घंटे में ऑपरेशन, तेज़ चोट में 12, बहुत गंदा या नाड़ी न हो तो तुरंत। 72 घंटे में ढकें।"
+   }
+  ],
+  "analogy": {
+   "en": "Close the door before you clean the room.",
+   "hi": "कमरा साफ़ करने से पहले दरवाज़ा बंद करें।"
+  }
+ },
+ "spot": [
+  {
+   "en": "A small wound over a break is an open fracture.",
+   "hi": "फ्रैक्चर के ऊपर छोटा घाव भी खुला फ्रैक्चर है।"
+  },
+  {
+   "en": "Ask about tetanus.",
+   "hi": "Tetanus के बारे में पूछें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Find out where your casualty keeps the first antibiotic dose.",
+   "hi": "पता करें कि आपकी कैज़ुअल्टी में पहली खुराक कहाँ रखी है।"
+  }
+ ],
+ "remember": {
+  "en": "Antibiotic, photo, cover, splint.",
+  "hi": "Antibiotic, फ़ोटो, ढकना, splint।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Open tibia, 40 minutes after a crash. What first?",
+    "hi": "खुली tibia, दुर्घटना को 40 मिनट। पहले क्या?"
+   },
+   "o": [
+    {
+     "en": "Wash it with 3 litres in casualty",
+     "hi": "कैज़ुअल्टी में 3 लीटर से धोएँ"
+    },
+    {
+     "en": "Intravenous antibiotic now",
+     "hi": "अभी नस में antibiotic"
+    },
+    {
+     "en": "Wait for the X-ray",
+     "hi": "एक्स-रे का इंतज़ार"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Within the hour. The wash belongs in theatre.",
+    "hi": "एक घंटे के भीतर। धुलाई ऑपरेशन थिएटर में होती है।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-fracture-complications"
+ },
+ "glossary": [],
+ "sources": [
+  "BOA Standard: Open fractures (December 2017), https://www.boa.ac.uk/asset/3B91AD0A%2D9081%2D4253%2D92F7D90E8DF0FB2C/",
+  "NICE NG37: Fractures (complex), assessment and management, https://www.nice.org.uk/guidance/ng37"
+ ]
+}

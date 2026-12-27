@@ -3186,24 +3186,30 @@
     var s = document.createElement("style");
     s.id = "rmdMasterchartCss";
     s.textContent = [
-      "#researchMD .rmd-mc-screen { padding: 16px 16px 24px; max-width: 1100px; margin: 0 auto; width: 100%; box-sizing: border-box; }",
-      "#researchMD .rmd-mc-head h2 { margin: 0 0 4px; font: 700 20px var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-mc-privacy { display: flex; align-items: flex-start; gap: 7px; font: 500 13px/1.4 var(--rmd-f); color: var(--rmd-mut); margin: 6px 0 10px; }",
+      "#researchMD .rmd-mc-screen { padding: 20px 20px 28px; max-width: 1100px; margin: 0 auto; width: 100%; box-sizing: border-box; }",
+      "#researchMD .rmd-mc-head h2 { margin: 0 0 8px; font: 700 22px/1.25 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-mc-head .rmd-screen-subtitle { margin: 0; font: 400 14px/1.5 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-mc-privacy { display: flex; align-items: center; gap: 8px; font: 500 13.5px/1.5 var(--rmd-f); color: var(--rmd-mut); margin: 16px 0; }",
+      "#researchMD .rmd-mc-screen .rmd-banner { align-items: stretch; margin-top: 16px; }",
+      "#researchMD .rmd-mc-banner-action { margin-top: 12px; width: 100%; }",
+      "#researchMD .rmd-mc-banner-action .rmd-btn { width: 100%; box-sizing: border-box; justify-content: center; text-align: center; }",
       "#researchMD .rmd-mc-privacy svg { flex: 0 0 auto; color: var(--rmd-acc); margin-top: 2px; }",
       "#researchMD .rmd-mc-samplebadge { display: inline-block; margin: 0 0 8px; }",
-      "#researchMD .rmd-mc-upload { display: flex; flex-direction: column; gap: 12px; align-items: stretch; padding: 16px; }",
+      "#researchMD .rmd-mc-upload { display: flex; flex-direction: column; gap: 16px; align-items: stretch; padding: 20px; }",
       "#researchMD .rmd-mc-fileinput { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }",
-      "#researchMD .rmd-mc-filelabel { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; box-sizing: border-box; text-align: center; white-space: nowrap; }",
-      "#researchMD .rmd-mc-upload .rmd-btn { width: 100%; box-sizing: border-box; justify-content: center; text-align: center; line-height: 1.3; padding: 10px 14px; }",
-      "#researchMD .rmd-mc-zone { display: flex; flex-direction: column; gap: 6px; }",
-      "#researchMD .rmd-mc-zone-locked { background: var(--rmd-fill); border: 1px dashed var(--rmd-line); border-radius: 10px; padding: 12px; }",
+      "#researchMD .rmd-mc-filelabel { cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; box-sizing: border-box; text-align: center; }",
+      "#researchMD .rmd-mc-filelabel-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }",
+      "#researchMD .rmd-mc-filelabel-sub { font: 500 12.5px/1.4 var(--rmd-f); opacity: 0.85; white-space: nowrap; }",
+      "#researchMD .rmd-mc-upload .rmd-btn { width: 100%; min-height: 48px; box-sizing: border-box; justify-content: center; text-align: center; line-height: 1.35; padding: 12px 16px; }",
+      "#researchMD .rmd-mc-zone { display: flex; flex-direction: column; gap: 10px; }",
+      "#researchMD .rmd-mc-zone-locked { background: var(--rmd-fill); border: 1px dashed var(--rmd-line); border-radius: 14px; padding: 16px; }",
       "#researchMD .rmd-mc-zone-kicker { margin: 0; font: 600 12px/1.3 var(--rmd-f); color: var(--rmd-mut); text-transform: uppercase; letter-spacing: 0.04em; }",
-      "#researchMD .rmd-mc-zone-hint { margin: 0; font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-mut); }",
-      "#researchMD .rmd-mc-divider { display: flex; align-items: center; gap: 10px; font: 500 12px var(--rmd-f); color: var(--rmd-mut); margin: 2px 0; }",
+      "#researchMD .rmd-mc-zone-hint { margin: 0; font: 400 13px/1.5 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-mc-divider { display: flex; align-items: center; gap: 12px; font: 500 12px/1.4 var(--rmd-f); color: var(--rmd-mut); margin: 0; }",
       "#researchMD .rmd-mc-divider::before, #researchMD .rmd-mc-divider::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--rmd-line); }",
-      "#researchMD .rmd-mc-steps-card { margin-top: 14px; padding: 14px 16px; }",
-      "#researchMD .rmd-mc-steps-card h3 { margin: 0 0 8px; font: 600 14px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-mc-steps-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }",
+      "#researchMD .rmd-mc-steps-card { margin-top: 16px; padding: 20px; }",
+      "#researchMD .rmd-mc-steps-card h3 { margin: 0 0 12px; font: 600 14px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-mc-steps-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }",
       "#researchMD .rmd-mc-steps-list li { display: flex; align-items: flex-start; gap: 10px; font: 400 13px/1.45 var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-mc-step-num { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px; background: var(--rmd-acc-soft); color: var(--rmd-acc); font: 700 12px/22px var(--rmd-f); text-align: center; }",
       "#researchMD .rmd-mc-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 12px 0; }",
@@ -3318,19 +3324,19 @@
     if (isPatientUploadLocked()) {
       h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-iec-gate="1"><span><strong>Patient data upload locked:</strong> Record ethics committee approval or a waiver before uploading real patient rows. Next step: tap <strong>Record ethics approval</strong> below, or practice with the sample sheet.</span>';
       if (SMD.navigate) {
-        h += '<div style="margin-top:8px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
+        h += '<div class="rmd-mc-banner-action"><button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-iec">Record ethics approval</button></div>';
       }
       h += '</div>';
     } else if (mc.isTutorial && mc.isStudy && mc.iecStatus != null && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver") {
       h += '<div class="rmd-banner rmd-banner-info" role="status" data-rmd-mc-practice-notice="1"><span><strong>Practice mode (de-identified sheets only):</strong> This tutorial has no ethics approval recorded. Do not upload real patient data here. Start with the sample sheet below, or use a de-identified test file.</span>';
       if (SMD.navigate) {
-        h += '<div style="margin-top:8px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
+        h += '<div class="rmd-mc-banner-action"><button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-iec">Record ethics approval</button></div>';
       }
       h += '</div>';
     } else if (mc.isStudy && mc.iecStatus != null && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver") {
       h += '<div class="rmd-banner rmd-banner-info" role="status"><span>The ethics committee has not approved this study yet. Enter patient data only after approval or a waiver.</span>';
       if (SMD.navigate) {
-        h += '<div style="margin-top:6px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
+        h += '<div class="rmd-mc-banner-action"><button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-iec">Record ethics approval</button></div>';
       }
       h += '</div>';
     }
@@ -3412,9 +3418,8 @@
       h += '  </div>';
     } else {
       h += '  <div class="rmd-mc-zone">';
-      h += '    <label class="rmd-btn rmd-btn-primary rmd-mc-filelabel" for="rmdMcFile">' + uploadIcon + '<span>Upload master chart</span></label>';
+      h += '    <label class="rmd-btn rmd-btn-primary rmd-mc-filelabel" for="rmdMcFile"><span class="rmd-mc-filelabel-main">' + uploadIcon + '<span>Upload master chart</span></span><span class="rmd-mc-filelabel-sub">' + (sfOn ? "(.csv, .xlsx, .sav or .dta)" : "(.csv or .xlsx)") + '</span></label>';
       h += '    <input type="file" id="rmdMcFile" class="rmd-mc-fileinput" accept="' + fileAccept + '">';
-      h += '    <p class="rmd-mc-zone-hint">' + fmtNote + '</p>';
       h += '  </div>';
       h += '  <div class="rmd-mc-divider"><span>or try with fake data first</span></div>';
       h += '  <div class="rmd-mc-zone">';

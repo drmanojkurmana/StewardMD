@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const S=__dirname;
+module.exports=async(jobs,o={})=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ const N=o.par||3;let q=[...jobs];await Promise.all([...Array(Math.min(N,jobs.length))].map(async()=>{const c=await b.newContext({viewport:o.vp||{width:390,height:844},deviceScaleFactor:o.dpr||1,reducedMotion:o.rm?'reduce':'no-preference'});const p=await c.newPage();p.on('console',m=>{const t=m.text();if(!/ReadPixels|swiftshader|Automatic fallback/i.test(t))console.log('LOG',t.slice(0,500))});p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));
+ await p.goto('file://'+require('path').resolve(__dirname,'..')+'/StewardMD-3D.html?manual');await p.waitForFunction('window.__ready',{timeout:60000}).catch(()=>console.log('not ready'));
+ while(q.length){const [n,js]=q.shift();try{await p.evaluate(js);await p.waitForTimeout(o.wait||500);await p.screenshot({path:`${S}/${n}.png`})}catch(e){console.log(n,'FAIL',e.message.slice(0,300))}}await c.close()}));await b.close()};

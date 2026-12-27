@@ -189,7 +189,10 @@
       // A host may set its own tab order (cfg.tabOrder, a list of ids); tabs it does not name keep their place at the end.
       if (cfg.tabOrder) list = cfg.tabOrder.map(function (id) { return list.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean)
         .concat(list.filter(function (x) { return cfg.tabOrder.indexOf(x.id) < 0; }));
-      return '<div class="sp-seg ln-tabs' + (extra.length ? " ln-tabs" + (2 + extra.length) : "") + '" role="group" aria-label="' + s("mode") + '">' + list.map(function (x) {
+      // Tabs a host reaches another way (cfg.hideTabs) leave the bar.
+      if (cfg.hideTabs && cfg.hideTabs.indexOf(active) >= 0) active = "learn";
+      if (cfg.hideTabs) list = list.filter(function (x) { return cfg.hideTabs.indexOf(x.id) < 0; });
+      return '<div class="sp-seg ln-tabs' + (extra.length ? " ln-tabs" + list.length : "") + '" role="group" aria-label="' + s("mode") + '">' + list.map(function (x) {
         return '<button type="button" data-act="tab" data-t="' + esc(x.id) + '" aria-pressed="' + (x.id === active) + '">' + ico(x.icon) + x.label + "</button>";
       }).join("") + "</div>";
     }
@@ -226,9 +229,14 @@
       else if (!allIds().length) body = '<section class="sp-today ln-empty"><p class="sp-today-line">' + s("none") + '</p><button type="button" class="sp-btn sec sp-wide" data-act="tab" data-t="test">' + ico("target") + " " + s("goTest") + "</button></section>";
       else body = startCard() + reviseRow() + unitsHtml();
       paint(I.markTop(s("homeSub")) +
-        '<div class="sp-scroll sp-pad ln-home"><div class="sp-col">' + (cfg.hubToday && W.ix ? chipsHtml() : "") + tabs("learn") + (!cfg.hubToday && W.ix && allIds().length ? livelyHeadHtml() : "") + (I.featuredHtml ? I.featuredHtml() : "") + body + (host._exploreUI ? host._exploreUI.homeHtml() : "") + referenceHtml() +
+        '<div class="sp-scroll sp-pad ln-home"><div class="sp-col">' + (cfg.hubToday && W.ix ? chipsHtml() : "") + tabs("learn") + (!cfg.hubToday && W.ix && allIds().length ? livelyHeadHtml() : "") + quizCard() + (I.featuredHtml ? I.featuredHtml() : "") + body + (host._exploreUI ? host._exploreUI.homeHtml() : "") + referenceHtml() +
         "</div></div>", focusSel);
       wireUnits(); livelyCounts();
+    }
+    // The way into Quiz for a host whose tab bar leaves it out (cfg.hideTabs).
+    function quizCard() {
+      if (!cfg.hideTabs || cfg.hideTabs.indexOf("test") < 0) return "";
+      return '<button type="button" class="sp-feat" data-act="tab" data-t="test"><span class="sp-lead" aria-hidden="true">' + I.tile("target") + '</span><span class="sp-feat-b"><b>' + s("test") + "</b><span>" + s("testLine") + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button>";
     }
     function livelyCounts() {
       var root = I.root(); if (!root || !root.querySelectorAll) return;

@@ -160,6 +160,16 @@ test("lab-value vignettes reach their protocol; ordinary values and children do 
   assert.equal(L.labProtocolId("acute severe asthma in a 6 year old"), "");
   assert.equal(L.labProtocolId("Heparin bolus for 75 kg PE"), "pulmonary-embolism");
   assert.equal(L.labProtocolId("heparin for DVT prophylaxis after hip surgery"), "");
+  // Draft pages 2026-12-23
+  assert.equal(L.labProtocolId("Dextrose for hypoglycaemia 15 kg child"), "hypoglycaemia-child");
+  assert.equal(L.labProtocolId("neonatal hypoglycaemia day 2"), "");
+  assert.equal(L.labProtocolId("3 week old baby with bilious vomiting"), "bilious-vomiting-infant");
+  assert.equal(L.labProtocolId("adult bilious vomiting and distension"), "");
+  assert.equal(L.labProtocolId("55 year old diabetic with chest discomfort and BP 90/60"), "acute-chest-pain-assessment");
+  assert.equal(L.labProtocolId("tearing chest pain radiating to back"), "acute-aortic-syndrome");
+  assert.equal(L.labProtocolId("inferior STEMI with chest pain"), "stemi");
+  assert.equal(L.labProtocolId("chest pain worse on lying better sitting forward"), "acute-pericarditis");
+  assert.equal(L.labProtocolId("chest pain after a stab wound"), "");
   assert.equal(L.labProtocolId("Post op day 2 patient, calf swelling, fever"), "deep-vein-thrombosis");
   assert.equal(L.labProtocolId("calf cramps at night"), "");
   assert.equal(L.labProtocolId("BNP high, what does it mean"), "", "a BNP alone is not a heart failure vignette");

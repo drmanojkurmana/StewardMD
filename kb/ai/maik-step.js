@@ -9,18 +9,19 @@
   var SYSTEM = "You are MaiK, clinical decision support for doctors. The lines from the Knowledge Base are correct. Follow them even when the doctor's plan is different.";
   var ASK = "The doctor plans a step. Use the lines above to help.\nWrite exactly these two parts and nothing else:\n**Guide says:** copy the one line above that is about this exact step in this illness, word for word. If no line is about it, write \"no line about this step\".\n" +
     "**Do now:** 2 to 4 short bullet points that follow that line, the most urgent first, with doses only from the lines above that fit this patient. Never list a step that a line above forbids.";
-  var _v = null, _p = null;
+  var _v = {}, _p = {};
   function family(id) { return String(id).replace(/-(?:india|international)$/, ""); }
   function norm(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9.]+/g, " ").replace(/\.(?= |$)/g, "").trim(); }
 
-  function load() {
-    if (_v) return Promise.resolve(_v);
-    if (!_p) _p = Promise.all([fetch("/kb/ai/maik-step-vec.json").then(function (r) { return r.ok ? r.json() : null; }), fetch("/kb/ai/maik-step-vec.i8").then(function (r) { return r.ok ? r.arrayBuffer() : null; })]).then(function (x) {
+  /** The vectors of every page line, or of another list built the same way (maik-page-vec: the messages of scripts/maik-page-cases.txt). */
+  function load(name) {
+    name = name || "maik-step-vec"; if (_v[name]) return Promise.resolve(_v[name]);
+    if (!_p[name]) _p[name] = Promise.all([fetch("/kb/ai/" + name + ".json").then(function (r) { return r.ok ? r.json() : null; }), fetch("/kb/ai/" + name + ".i8").then(function (r) { return r.ok ? r.arrayBuffer() : null; })]).then(function (x) {
       if (!x[0] || !x[1]) return null;
       var v = new Int8Array(x[1]), n = 0; x[0].pages.forEach(function (p) { n += p[1]; });
-      return v.length === n * x[0].dims ? (_v = { d: x[0].dims, pages: x[0].pages, v: v }) : null;
-    }).catch(function () { return null; }).then(function (r) { if (!r) _p = null; return r; });
-    return _p;
+      return v.length === n * x[0].dims ? (_v[name] = { d: x[0].dims, pages: x[0].pages, v: v }) : null;
+    }).catch(function () { return null; }).then(function (r) { if (!r) delete _p[name]; return r; });
+    return _p[name];
   }
   /** Similarity of the question to every line, page by page. qv is the question's full vector; its first numbers are a shorter vector. */
   function lineSims(V, qv) {
@@ -49,7 +50,11 @@
     var ws = {}; (norm(q).match(/\b[a-z]{7,}\b/g) || []).forEach(function (w) { if (!/(?:ing|tion|ness|ment|ly|ed)$/.test(w)) ws[w] = 1; });
     return rows.filter(function (r) { return r.k !== "pitfalls" && r.k !== "prevention" && Object.keys(ws).some(function (w) { return norm(r.title).indexOf(w) < 0 && new RegExp("\\b" + w + "\\b[^.;]{0,40}?\\b\\d+(?:\\.\\d+)? ?(?:to ?\\d+(?:\\.\\d+)? ?)?(?:mg|mcg|g|units?|iu|mmol|ml)\\b", "i").test(r.t); }); })[0];
   }
+  /** "Sending home", "OPD tomorrow", "wait and watch": the page's line on admitting or acting now comes first. It was on the page and not shown first in 13 of 29 unclear answers from the right page (2026-12-26). */
+  var LATER = /\b(?:home|ghar|discharg\w*|opd|tomorrow|kal|subah|morning|baad|later|wait\w*|watch|observ\w*|obs|review|recheck|next (?:week|day)|after \d+ ?(?:hrs?|hours?|days?|d|weeks?|wks?))\b/i;
+  var NOW = /\b(?:admit\w*|admission|same[- ]day|immediate(?:ly)?|urgent(?:ly)?|emergency|at once|do not (?:delay|wait|discharge)|without delay)\b/i, CALM = /\b(?:out-?patients?|rather than admission|not (?:need|require)|of discharge|after discharge|re-?evaluate|re-?assess|review(?:ed)?|follow[- ]?up)\b/i, ACT = { immediate: 1, escalate: 1, disposition: 1, recognise: 1, treatment: 1 }, NUDGE = 0.06;
   function pickLines(rows, q) {
+    if (LATER.test(q || "")) rows = rows.map(function (r) { if (!ACT[r.k] || !NOW.test(r.t) || CALM.test(r.t)) return r; var o = {}; Object.keys(r).forEach(function (k) { o[k] = r[k]; }); o.s += NUDGE; return o; });
     if (!/\b(?:proph\w*|prevent\w*|contacts?|expos\w*|travel\w*)\b/i.test(q || "")) rows = rows.filter(function (r) { return r.k === "pitfalls" || NEG.test(r.t) || r.k !== "prevention" && !PREVENT.test(r.t); });   // scrub typhus treatment ended "for 6 weeks after exposure"
     rows = rows.slice().sort(function (a, b) { return b.s - a.s; });
     var warn = rows.filter(function (r) { return r.k === "pitfalls" || NEG.test(r.t); }).slice(0, WARNINGS), rest = rows.slice(0, LINES).filter(function (r) { return warn.indexOf(r) < 0; }).slice(0, LINES - warn.length), n = 0, dose = doseLine(rows, q);
@@ -137,8 +142,10 @@
     var a = rows[0], b = a && rows.filter(function (r) { return norm(r.t).slice(0, 40) !== norm(a.t).slice(0, 40); })[0];
     return a && b && a.s - b.s >= 0.02 ? a : null;
   }
+  /** A warning on one of the first pages that is clearly the closest line: "suicidal, amitriptyline 3 months supply" opened the overdose page without it (2026-12-26). */
+  function warned(rows) { var a = clear(rows); return a && (a.k === "pitfalls" || NEG.test(a.t)) ? a : null; }
   /** The line is known: the model may stop. */
   function enough(text, rows) { return !!picked(text, rows); }
-  root.SMD_MAIK_STEP = { SYSTEM: SYSTEM, evidence: evidence, prompt: prompt, finish: finish, show: show, clear: clear, enough: enough, pickPages: pickPages, pickLines: pickLines, lineSims: lineSims, load: load };
+  root.SMD_MAIK_STEP = { SYSTEM: SYSTEM, evidence: evidence, prompt: prompt, finish: finish, show: show, clear: clear, warned: warned, enough: enough, pickPages: pickPages, pickLines: pickLines, lineSims: lineSims, load: load };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_STEP;
 })(typeof window !== "undefined" ? window : this);

@@ -28,7 +28,6 @@ import AI from "../followcare-ai.js";
 import Voice from "../followcare-voice.js";
 
 function uuid() { return crypto.randomUUID(); }
-function isoDate(ms) { try { return new Date(ms || 0).toISOString().slice(0, 10); } catch (e) { return ""; } }
 
 // ---- per-hospital settings (fc_hospitals/{hospitalId}) -----------------------------------
 export async function getHospitalSettings(env, hospitalId) {
@@ -244,7 +243,7 @@ export async function submitVoiceResult(env, episodeId, payload, meta) {
   let notified = false;
   if (route.notify && typeof meta.notify === "function") { try { await meta.notify(ep, r.escalation); notified = true; } catch (e) {} }
   let ambulanceSent = null;
-  if (ambulance) { ambulanceSent = await notifyAmbulance(env, ep, settings, { problem: payload.patientStatement || "worsening reported on call", nowMs: now }); }
+  if (ambulance) { ambulanceSent = await notifyAmbulance(env, ep, settings, { nowMs: now }); }
   // A voice-detected danger sign or an ambulance request is ALWAYS urgent — push the doctor even if the
   // questionnaire score alone would not have escalated (previously payload.emergency was ignored entirely).
   if ((emergency || ambulance) && !notified && typeof meta.notify === "function") { try { await meta.notify(ep, "red"); notified = true; } catch (e) {} }
@@ -262,22 +261,9 @@ export async function submitVoiceResult(env, episodeId, payload, meta) {
 export async function notifyAmbulance(env, ep, settings, info) {
   const amb = settings.ambulance || {};
   if (!amb.enabled || !amb.phone) { await audit(env, { hospitalId: ep.hospitalId, episodeId: ep.episodeId, actor: "voice", action: "ambulance_requested", meta: { delivered: "not_configured" } }); return { ok: false, reason: "not_configured" }; }
-  let name = "", phone = "";
-  try { name = await decPHI(env, ep._phi.nameEnc); } catch (e) {}
-  try { phone = await decPHI(env, ep.isMinor ? ep._phi.guardianEnc : ep._phi.phoneEnc); } catch (e) {}
-  const now = (info && info.nowMs) || Date.now();
-  const full = "AMBULANCE REQUESTED — StewardMD FollowCare\n"
-    + "Patient: " + (name || "(name withheld)") + (phone ? " (" + phone + ")" : "") + "\n"
-    + "Hospital: " + (ep.hospitalId || "") + "\n"
-    + "Discharged: " + isoDate(ep.dischargeMs) + "\n"
-    + "Reported: " + String((info && info.problem) || "").slice(0, 160) + "\n"
-    + "Case: " + ep.episodeId + "\n"
-    + "Time: " + new Date(now).toISOString();
-  // WhatsApp, and the SMS that backs it up, carry no patient details (owner 2026-12-22: PHI).
-  const at = new Date(now).toISOString();
-  const body = amb.method === "whatsapp"
-    ? "AMBULANCE REQUESTED - StewardMD FollowCare\nCase: " + ep.episodeId + "\nTime: " + at + "\nPlease open FollowCare now for the details and respond."
-    : full;
+  // No patient name, phone or problem on any channel (owner 2026-12-22: PHI). The details are in FollowCare.
+  const at = new Date((info && info.nowMs) || Date.now()).toISOString();
+  const body = "AMBULANCE REQUESTED - StewardMD FollowCare\nCase: " + ep.episodeId + "\nTime: " + at + "\nPlease open FollowCare now for the details and respond.";
   const res = await sendToNumber(env, amb.phone, body, amb.method, { key: "staff_ambulance", slots: [ep.episodeId, at] });
   await audit(env, { hospitalId: ep.hospitalId, episodeId: ep.episodeId, actor: "voice", action: "ambulance_requested", meta: { delivered: res.ok ? "sent" : (res.skipped ? "skipped" : "failed"), method: amb.method } });
   return { ok: !!res.ok, delivered: res.ok ? "sent" : (res.skipped ? "skipped" : "failed") };

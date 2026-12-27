@@ -1,0 +1,3891 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "regions": [
+  {
+   "id": "shoulder",
+   "t": "Shoulder"
+  },
+  {
+   "id": "arm",
+   "t": "Upper arm"
+  },
+  {
+   "id": "elbow",
+   "t": "Elbow"
+  },
+  {
+   "id": "forearm",
+   "t": "Forearm"
+  },
+  {
+   "id": "wrist",
+   "t": "Wrist"
+  },
+  {
+   "id": "hand",
+   "t": "Hand"
+  },
+  {
+   "id": "spine",
+   "t": "Spine"
+  },
+  {
+   "id": "pelvis",
+   "t": "Pelvis"
+  },
+  {
+   "id": "hip",
+   "t": "Hip"
+  },
+  {
+   "id": "thigh",
+   "t": "Thigh"
+  },
+  {
+   "id": "knee",
+   "t": "Knee"
+  },
+  {
+   "id": "leg",
+   "t": "Leg"
+  },
+  {
+   "id": "ankle",
+   "t": "Ankle"
+  },
+  {
+   "id": "foot",
+   "t": "Foot"
+  }
+ ],
+ "cards": [
+  {
+   "id": "clavicle",
+   "region": "shoulder",
+   "age": "a",
+   "t": "Clavicle",
+   "look": "Usually the middle third: the inner piece rides up, the arm drags the outer piece down.",
+   "checks": [
+    {
+     "t": "Skin over the fracture: white, tented or open needs an urgent call."
+    },
+    {
+     "t": "Pulse and all hand nerves. The subclavian vessels and brachial plexus lie just behind."
+    },
+    {
+     "t": "Chest: look for a pneumothorax on the film."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Sling for comfort, then move the arm as pain settles."
+    }
+   ],
+   "op": [
+    {
+     "t": "Open fracture, threatened skin or a vessel injury."
+    },
+    {
+     "t": "For a displaced midshaft break, surgery gives a higher union rate and a similar long-term result. Decide with the patient.",
+     "refs": [
+      "aaoscl"
+     ]
+    },
+    {
+     "t": "Displaced outer-end breaks unite poorly, so get a shoulder opinion."
+    }
+   ],
+   "fu": [
+    {
+     "t": "Check X-ray at the first clinic visit, then until it has united."
+    }
+   ],
+   "miss": [
+    "A posterior sternoclavicular dislocation: breathless, hoarse or trouble swallowing. Needs CT."
+   ],
+   "film": "clavicle",
+   "links": []
+  },
+  {
+   "id": "clavicle-c",
+   "region": "shoulder",
+   "age": "c",
+   "t": "Clavicle, child",
+   "look": "Nearly all heal well in a sling, whatever the X-ray looks like.",
+   "checks": [
+    {
+     "t": "Skin at risk, pulse and hand nerves.",
+     "refs": [
+      "rclav"
+     ]
+    }
+   ],
+   "lim": {
+    "note": "",
+    "f": [
+     {
+      "k": "short",
+      "label": "Shortening",
+      "unit": "cm",
+      "max": 2,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "rclav"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Broad arm sling for 2 to 3 weeks.",
+     "refs": [
+      "rclav"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Refer: over 2 cm shortening, skin at risk, open, or a displaced inner or outer end.",
+     "refs": [
+      "rclav"
+     ]
+    }
+   ],
+   "miss": [
+    "Inner-end injuries are often growth plate injuries that push backwards."
+   ],
+   "film": "clavicle",
+   "links": []
+  },
+  {
+   "id": "shoulder-dis",
+   "region": "shoulder",
+   "age": "a",
+   "t": "Shoulder dislocation",
+   "look": "Front dislocation: the head sits below the coracoid. Back dislocation: the film can look almost normal.",
+   "checks": [
+    {
+     "t": "Axillary nerve: feeling over the outer shoulder, before and after reduction. Write it down."
+    },
+    {
+     "t": "Pulse at the wrist."
+    },
+    {
+     "t": "X-ray in two planes before reduction, to find a fracture of the neck of the humerus."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Reduce under pain relief or sedation, X-ray again, then sling."
+    },
+    {
+     "t": "Start gentle movement early, as pain allows."
+    }
+   ],
+   "op": [
+    {
+     "t": "Cannot be reduced, or a displaced tuberosity after reduction."
+    },
+    {
+     "t": "Over 40 and still weak after two weeks: look for a cuff tear."
+    }
+   ],
+   "miss": [
+    "Back dislocation after a fit or electric shock: arm locked in internal rotation. Get an axillary or Y view.",
+    "A tuberosity break that hides a neck fracture."
+   ],
+   "film": "shoulderdis",
+   "links": [
+    [
+     "proto",
+     "shoulder-dislocation",
+     "Shoulder dislocation protocol"
+    ]
+   ]
+  },
+  {
+   "id": "prox-humerus",
+   "region": "shoulder",
+   "age": "a",
+   "t": "Proximal humerus",
+   "look": "Older adult, simple fall. The arm and chest wall bruise over the next days.",
+   "cls": {
+    "t": "Neer parts: a part counts when moved over 1 cm or turned over 45°",
+    "rows": [
+     [
+      "One part",
+      "Nothing moved that far",
+      "Sling and early movement"
+     ],
+     [
+      "Two parts",
+      "One piece moved",
+      "Often sling. Ask if surgical neck or tuberosity is displaced"
+     ],
+     [
+      "Three or four parts",
+      "Head at risk of losing its blood supply",
+      "Shoulder opinion"
+     ]
+    ],
+    "refs": [
+     "msdph"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Axillary nerve: feeling over the outer shoulder.",
+     "refs": [
+      "msdph"
+     ]
+    },
+    {
+     "t": "Pulse: the axillary artery can tear in older people."
+    }
+   ],
+   "lim": {
+    "note": "Neer limits. Past either, that piece counts as displaced.",
+    "f": [
+     {
+      "k": "d",
+      "label": "Displacement",
+      "unit": "cm",
+      "max": 1,
+      "cmp": "le"
+     },
+     {
+      "k": "a",
+      "label": "Angulation",
+      "unit": "°",
+      "max": 45,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "msdph"
+    ]
+   },
+   "hold": [
+    {
+     "t": "One-part breaks: sling, ice and pain relief, then early range of motion.",
+     "refs": [
+      "msdph"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Fracture dislocation, split head, open break or vessel injury."
+    }
+   ],
+   "fu": [
+    {
+     "t": "X-ray again in 1 to 2 weeks to catch late movement."
+    }
+   ],
+   "miss": [
+    "A fracture dislocation, if no axillary or Y view was taken.",
+    "Osteoporosis: this is a fragility fracture, so treat the bone too."
+   ],
+   "film": "proxhumerus",
+   "links": [
+    [
+     "proto",
+     "osteoporosis",
+     "Osteoporosis protocol"
+    ]
+   ]
+  },
+  {
+   "id": "prox-humerus-c",
+   "region": "shoulder",
+   "age": "c",
+   "t": "Proximal humerus, child",
+   "look": "The growth plate here does most of the arm's growth, so big gaps remodel.",
+   "checks": [
+    {
+     "t": "Axillary nerve and pulse."
+    }
+   ],
+   "lim": {
+    "note": "Ages 5 and over.",
+    "age": [
+     5,
+     16
+    ],
+    "f": [
+     {
+      "k": "a",
+      "label": "Angulation",
+      "unit": "°",
+      "bands": [
+       [
+        13,
+        60
+       ],
+       [
+        99,
+        30
+       ]
+      ],
+      "cmp": "le"
+     },
+     {
+      "k": "d",
+      "label": "Displacement",
+      "unit": "% of width",
+      "bands": [
+       [
+        13,
+        50
+       ],
+       [
+        99,
+        30
+       ]
+      ],
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "rph"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Sling and body swathe under the shirt, then early movement."
+    }
+   ],
+   "op": [
+    {
+     "t": "Refer if past the limits, open, or with nerve or vessel signs.",
+     "refs": [
+      "rph"
+     ]
+    }
+   ],
+   "miss": [
+    "A break through a bone cyst.",
+    "In a baby, think of injury caused by someone."
+   ],
+   "links": []
+  },
+  {
+   "id": "humeral-shaft",
+   "region": "arm",
+   "age": "a",
+   "t": "Humeral shaft",
+   "look": "Radial nerve runs against the bone at the middle and lower third.",
+   "checks": [
+    {
+     "t": "Radial nerve: lift the wrist and fingers, feeling over the first web. Test before and after every splint.",
+     "refs": [
+      "humsh"
+     ]
+    },
+    {
+     "t": "Pulse and forearm compartments."
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "ap",
+      "label": "Front to back angle",
+      "unit": "°",
+      "max": 20,
+      "cmp": "le"
+     },
+     {
+      "k": "vv",
+      "label": "Side to side angle",
+      "unit": "°",
+      "max": 30,
+      "cmp": "le"
+     },
+     {
+      "k": "r",
+      "label": "Rotation",
+      "unit": "°",
+      "max": 15,
+      "cmp": "le"
+     },
+     {
+      "k": "s",
+      "label": "Shortening",
+      "unit": "cm",
+      "max": 3,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "humsh"
+    ]
+   },
+   "hold": [
+    {
+     "t": "U-slab first, then a functional brace at 7 to 10 days.",
+     "refs": [
+      "humsh"
+     ]
+    },
+    {
+     "t": "Union takes about 11 weeks on average.",
+     "refs": [
+      "humsh"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Open break, vessel injury, floating elbow, many injuries, or a position that cannot be held.",
+     "refs": [
+      "humsh"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "X-ray weekly for the first few weeks in the brace."
+    }
+   ],
+   "miss": [
+    "Radial nerve lost: 70 to 90 percent recover in 2 to 3 months. Splint the wrist and book nerve follow-up.",
+    "Weakness that starts after a reduction: loosen, then call a senior now."
+   ],
+   "film": "humerusshaft",
+   "links": []
+  },
+  {
+   "id": "humeral-shaft-c",
+   "region": "arm",
+   "age": "c",
+   "t": "Humeral shaft, child",
+   "look": "Uncommon. Ask how it happened, above all under 3 years.",
+   "checks": [
+    {
+     "t": "Radial nerve: thumbs up and wrist lift.",
+     "refs": [
+      "rhs"
+     ]
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "a",
+      "label": "Angulation",
+      "unit": "°",
+      "max": 10,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "rhs"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Sling with a U-slab or collar and cuff. Heals in 4 to 6 weeks.",
+     "refs": [
+      "rhs"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Open break, vessel injury or a position past the limit.",
+     "refs": [
+      "rhs"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Fracture clinic at 1 week.",
+     "refs": [
+      "rhs"
+     ]
+    }
+   ],
+   "miss": [
+    "Injury caused by someone, in a child who is not yet walking."
+   ],
+   "links": []
+  },
+  {
+   "id": "radial-head",
+   "region": "elbow",
+   "age": "a",
+   "t": "Radial head",
+   "look": "Fall on the hand. A raised back fat pad may be the only sign.",
+   "cls": {
+    "t": "Mason",
+    "rows": [
+     [
+      "I",
+      "Not displaced",
+      "Sling or splint 5 to 7 days, then move"
+     ],
+     [
+      "II",
+      "Over 2 mm or over 30° angulated",
+      "Elbow opinion"
+     ],
+     [
+      "III",
+      "In pieces",
+      "Refer"
+     ],
+     [
+      "IV",
+      "With elbow dislocation",
+      "Refer"
+     ]
+    ],
+    "refs": [
+     "aafp"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Can the elbow turn fully? A block to rotation needs a surgeon."
+    },
+    {
+     "t": "Press the wrist: pain there means the forearm membrane may be torn."
+    },
+    {
+     "t": "Posterior interosseous nerve: straighten the thumb and fingers."
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "d",
+      "label": "Displacement",
+      "unit": "mm",
+      "max": 2,
+      "cmp": "le"
+     },
+     {
+      "k": "a",
+      "label": "Angulation",
+      "unit": "°",
+      "max": 30,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "aafp"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Type I: splint 5 to 7 days, then early movement.",
+     "refs": [
+      "aafp"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Type II with a block to movement, III and IV: refer.",
+     "refs": [
+      "aafp"
+     ]
+    }
+   ],
+   "miss": [
+    "Coronoid and radial head break with a dislocation: the terrible triad."
+   ],
+   "links": [
+    [
+     "kb",
+     "terrible_triad_elbow",
+     "Terrible triad"
+    ]
+   ]
+  },
+  {
+   "id": "olecranon",
+   "region": "elbow",
+   "age": "a",
+   "t": "Olecranon",
+   "look": "Triceps pulls the piece away. Ask the patient to straighten the elbow against gravity.",
+   "checks": [
+    {
+     "t": "Can they straighten the elbow against gravity?",
+     "refs": [
+      "aafp"
+     ]
+    },
+    {
+     "t": "Ulnar nerve: spread the fingers, feeling in the little finger."
+    }
+   ],
+   "lim": {
+    "note": "Only if the elbow straightens against gravity.",
+    "f": [
+     {
+      "k": "d",
+      "label": "Displacement",
+      "unit": "mm",
+      "max": 2,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "aafp"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Splint in mid-flexion, then movement started early to avoid stiffness."
+    }
+   ],
+   "op": [
+    {
+     "t": "2 mm or more, or no active extension.",
+     "refs": [
+      "aafp"
+     ]
+    }
+   ],
+   "miss": [
+    "Elbow instability: look for a radial head or coronoid break."
+   ],
+   "links": []
+  },
+  {
+   "id": "elbow-dis",
+   "region": "elbow",
+   "age": "a",
+   "t": "Elbow dislocation",
+   "look": "Usually backwards. Simple means no fracture.",
+   "checks": [
+    {
+     "t": "Median and ulnar nerves and the pulse, before and after reduction."
+    },
+    {
+     "t": "After reduction: move it through its range. Does it stay in?",
+     "refs": [
+      "elbdis"
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "t": "Reduce under sedation, X-ray, then splint at 90° for 7 to 14 days.",
+     "refs": [
+      "elbdis"
+     ]
+    },
+    {
+     "t": "Then start moving. Long rest makes a stiff elbow."
+    }
+   ],
+   "op": [
+    {
+     "t": "Cannot be reduced, unstable after reduction, or any fracture with it.",
+     "refs": [
+      "elbdis"
+     ]
+    }
+   ],
+   "miss": [
+    "A small coronoid piece: ask for a CT."
+   ],
+   "links": [
+    [
+     "kb",
+     "terrible_triad_elbow",
+     "Terrible triad"
+    ]
+   ]
+  },
+  {
+   "id": "supracondylar",
+   "region": "elbow",
+   "age": "c",
+   "t": "Supracondylar humerus",
+   "look": "Fall on a straight arm, usually 5 to 7 years. The one that loses pulses.",
+   "cls": {
+    "t": "Gartland",
+    "rows": [
+     [
+      "I",
+      "Not displaced, fat pads only",
+      "Above-elbow backslab 90°, 3 weeks"
+     ],
+     [
+      "II",
+      "Tilted back, back cortex whole",
+      "Reduce. Fix if it will not hold"
+     ],
+     [
+      "III",
+      "Off completely",
+      "Reduce and wire today"
+     ]
+    ],
+    "refs": [
+     "rsup"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Radial pulse and capillary refill, both written down.",
+     "refs": [
+      "supra"
+     ]
+    },
+    {
+     "t": "Median with anterior interosseous (OK sign), radial, ulnar.",
+     "refs": [
+      "supra"
+     ]
+    },
+    {
+     "t": "Skin: a pucker or bruise in the elbow fold means the spike is through the muscle."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Type I: above-elbow backslab at 90° for 3 weeks.",
+     "refs": [
+      "rsup"
+     ]
+    },
+    {
+     "t": "X-ray at 1 week.",
+     "refs": [
+      "icall"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Theatre on the day of injury.",
+     "refs": [
+      "supra"
+     ]
+    },
+    {
+     "t": "Now: no pulse, poor blood flow, open break or threatened skin.",
+     "refs": [
+      "supra"
+     ]
+    },
+    {
+     "t": "At least two wires, 2 mm where the bone allows.",
+     "refs": [
+      "supra"
+     ]
+    },
+    {
+     "t": "Pink hand with no pulse: reduce first. Still no blood flow after reduction: explore the artery."
+    }
+   ],
+   "fu": [
+    {
+     "t": "Wires out at 3 to 4 weeks in clinic."
+    }
+   ],
+   "miss": [
+    "Pain with finger stretch: compartment syndrome.",
+    "Splinting past 90° with a swollen elbow.",
+    "Anterior interosseous nerve: no numb patch, only a weak OK sign."
+   ],
+   "links": [
+    [
+     "duty",
+     "pulseless",
+     "No pulse after an injury"
+    ],
+    [
+     "tool",
+     "critoe",
+     "Elbow growth centres"
+    ]
+   ]
+  },
+  {
+   "id": "lateral-condyle",
+   "region": "elbow",
+   "age": "c",
+   "t": "Lateral condyle",
+   "look": "Second commonest elbow break in children. Looks small, matters most.",
+   "checks": [
+    {
+     "t": "Ask for an oblique (internal rotation) view if any doubt.",
+     "refs": [
+      "rlat"
+     ]
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "d",
+      "label": "Gap on any view",
+      "unit": "mm",
+      "max": 2,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "rlat"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Under 2 mm: above-elbow cast.",
+     "refs": [
+      "rlat"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "2 mm or more needs theatre.",
+     "refs": [
+      "rlat"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "X-ray and clinic within 7 days, out of plaster if needed. It can slip.",
+     "refs": [
+      "rlat"
+     ]
+    }
+   ],
+   "miss": [
+    "Late slip, then non-union and a slow ulnar nerve palsy."
+   ],
+   "links": [
+    [
+     "tool",
+     "critoe",
+     "Elbow growth centres"
+    ]
+   ]
+  },
+  {
+   "id": "medial-epicondyle",
+   "region": "elbow",
+   "age": "c",
+   "t": "Medial epicondyle",
+   "look": "Half come with an elbow dislocation. Is the piece trapped in the joint?",
+   "checks": [
+    {
+     "t": "Ulnar nerve.",
+     "refs": [
+      "rmed"
+     ]
+    },
+    {
+     "t": "Find the medial epicondyle on the film. If trochlea is showing and it is not, look in the joint.",
+     "refs": [
+      "critoe"
+     ]
+    }
+   ],
+   "lim": {
+    "note": "5 to 15 mm: refer. Over 15 mm: urgent.",
+    "f": [
+     {
+      "k": "d",
+      "label": "Displacement",
+      "unit": "mm",
+      "max": 5,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "rmed"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Under 5 mm: above-elbow backslab, up to 3 weeks, then movement.",
+     "refs": [
+      "rmed"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Trapped in the joint, open, or ulnar nerve signs.",
+     "refs": [
+      "rmed"
+     ]
+    }
+   ],
+   "miss": [
+    "A trapped piece after the elbow is put back."
+   ],
+   "links": [
+    [
+     "tool",
+     "critoe",
+     "Elbow growth centres"
+    ]
+   ]
+  },
+  {
+   "id": "radial-neck",
+   "region": "elbow",
+   "age": "c",
+   "t": "Radial neck",
+   "look": "Fall on the hand. Pain on turning the forearm.",
+   "checks": [
+    {
+     "t": "Posterior interosseous nerve: straighten the thumb and fingers."
+    }
+   ],
+   "lim": {
+    "note": "Under 10 years. Near the end of growth, over 15° needs a referral.",
+    "f": [
+     {
+      "k": "a",
+      "label": "Angulation",
+      "unit": "°",
+      "max": 30,
+      "cmp": "le"
+     },
+     {
+      "k": "d",
+      "label": "Translation",
+      "unit": "% of width",
+      "max": 10,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "rrn"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Above-elbow backslab for 3 weeks.",
+     "refs": [
+      "rrn"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Past the limits: reduce, closed if possible.",
+     "refs": [
+      "rrn"
+     ]
+    }
+   ],
+   "miss": [
+    "Another elbow break: found in many of these."
+   ],
+   "links": []
+  },
+  {
+   "id": "pulled-elbow",
+   "region": "elbow",
+   "age": "c",
+   "t": "Pulled elbow",
+   "look": "Age 1 to 4. Arm held straight and still, palm down, not swollen.",
+   "checks": [
+    {
+     "t": "No swelling, bruise or bony tenderness. If there is, X-ray first.",
+     "refs": [
+      "rpull"
+     ]
+    },
+    {
+     "t": "Feel the collarbone too.",
+     "refs": [
+      "rpull"
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "t": "Child on a lap. Thumb on the radial head. Turn the palm fully down (hyperpronation) and feel for the click.",
+     "refs": [
+      "rpull"
+     ]
+    },
+    {
+     "t": "Or turn the palm up, then bend the elbow.",
+     "refs": [
+      "rpull"
+     ]
+    },
+    {
+     "t": "Using the arm again within 5 to 30 minutes. If not, try once more after 15 minutes.",
+     "refs": [
+      "rpull"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Two failed tries: X-ray and think again.",
+     "refs": [
+      "rpull"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Tell parents: never lift by the hand or wrist."
+    }
+   ],
+   "links": [
+    [
+     "kb",
+     "nursemaids_elbow",
+     "Pulled elbow page"
+    ]
+   ]
+  },
+  {
+   "id": "forearm",
+   "region": "forearm",
+   "age": "a",
+   "t": "Radius and ulna shaft",
+   "look": "Both bones act as one joint, so adults nearly always need plates.",
+   "checks": [
+    {
+     "t": "Compartments: pain on finger stretch."
+    },
+    {
+     "t": "X-ray the elbow and the wrist."
+    }
+   ],
+   "lim": {
+    "note": "For an ulna shaft broken alone (nightstick).",
+    "f": [
+     {
+      "k": "d",
+      "label": "Displacement",
+      "unit": "% of width",
+      "max": 50,
+      "cmp": "lt"
+     },
+     {
+      "k": "a",
+      "label": "Angulation",
+      "unit": "°",
+      "max": 10,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "aafp"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Ulna alone, within the limits: splint then forearm brace, 4 to 8 weeks.",
+     "refs": [
+      "aafp"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Both bones in an adult: plate.",
+     "refs": [
+      "ao"
+     ]
+    },
+    {
+     "t": "Ulna alone past the limits, or with radial head pain: refer.",
+     "refs": [
+      "aafp"
+     ]
+    }
+   ],
+   "miss": [
+    "Radial head out with an ulna break: Monteggia.",
+    "Wrist joint out with a radius break: Galeazzi."
+   ],
+   "film": "forearm",
+   "links": [
+    [
+     "fx",
+     "monteggia",
+     "Monteggia"
+    ],
+    [
+     "fx",
+     "galeazzi",
+     "Galeazzi"
+    ]
+   ]
+  },
+  {
+   "id": "monteggia",
+   "region": "forearm",
+   "age": "a",
+   "t": "Monteggia",
+   "look": "Ulna broken, radial head out. A line through the radius must cross the capitellum on every view.",
+   "cls": {
+    "t": "Bado",
+    "rows": [
+     [
+      "I",
+      "Head forwards",
+      "Commonest"
+     ],
+     [
+      "II",
+      "Head backwards",
+      "Commoner in adults"
+     ],
+     [
+      "III",
+      "Head outwards",
+      "Children"
+     ],
+     [
+      "IV",
+      "Both bones broken, head forwards",
+      "Rare"
+     ]
+    ],
+    "refs": [
+     "rmon"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Posterior interosseous nerve: straighten the thumb and fingers.",
+     "refs": [
+      "rmon"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "All need urgent orthopaedic care, at any age.",
+     "refs": [
+      "rmon"
+     ]
+    },
+    {
+     "t": "Adults: plate the ulna, and the radial head usually follows.",
+     "refs": [
+      "ao"
+     ]
+    }
+   ],
+   "miss": [
+    "A normal-looking ulna with a slight bow in a child."
+   ],
+   "film": "monteggia",
+   "links": [
+    [
+     "kb",
+     "monteggia_fracture",
+     "Monteggia page"
+    ]
+   ]
+  },
+  {
+   "id": "galeazzi",
+   "region": "forearm",
+   "age": "a",
+   "t": "Galeazzi",
+   "look": "Radius broken low down, wrist joint out. The fracture of necessity.",
+   "checks": [
+    {
+     "t": "Press the ulna head at the wrist: tender, loose or prominent?"
+    }
+   ],
+   "op": [
+    {
+     "t": "Adults: plate the radius, then test the wrist joint in theatre.",
+     "refs": [
+      "ao"
+     ]
+    },
+    {
+     "t": "Children: refer every one.",
+     "refs": [
+      "rgal"
+     ]
+    }
+   ],
+   "miss": [
+    "An ulna styloid break or a wide wrist joint on the film."
+   ],
+   "film": "galeazzi",
+   "links": [
+    [
+     "kb",
+     "galeazzi_fracture",
+     "Galeazzi page"
+    ]
+   ]
+  },
+  {
+   "id": "forearm-c",
+   "region": "forearm",
+   "age": "c",
+   "t": "Radius and ulna shaft, child",
+   "look": "Greenstick or complete. Younger bones bend back, rotation never does.",
+   "checks": [
+    {
+     "t": "Compartments and all three nerves (rock, paper, scissors, OK).",
+     "refs": [
+      "umem"
+     ]
+    },
+    {
+     "t": "X-ray elbow and wrist.",
+     "refs": [
+      "rfa"
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "t": "Above-elbow cast, well moulded, 6 weeks.",
+     "refs": [
+      "rfa"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Any rotation, open, or a position that cannot be held.",
+     "refs": [
+      "rfa"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Clinic with X-ray within 7 days.",
+     "refs": [
+      "pforearm",
+      "rfa"
+     ]
+    },
+    {
+     "t": "A consultant looks at the films within 48 hours.",
+     "refs": [
+      "pforearm"
+     ]
+    }
+   ],
+   "miss": [
+    "Radial head out: draw the line on every view."
+   ],
+   "film": "forearm",
+   "links": []
+  },
+  {
+   "id": "distal-radius",
+   "region": "wrist",
+   "age": "a",
+   "t": "Distal radius",
+   "look": "Colles tilts back, Smith tilts forward. Barton: the wrist goes with a broken lip.",
+   "checks": [
+    {
+     "t": "Median nerve: thumb to little finger, feeling in the index tip."
+    },
+    {
+     "t": "Tendon: can the thumb lift off the table?"
+    }
+   ],
+   "lim": {
+    "note": "Under 65. From 65, start without surgery unless the wrist is badly deformed or the nerve suffers.",
+    "f": [
+     {
+      "k": "t",
+      "label": "Backward tilt",
+      "unit": "°",
+      "max": 10,
+      "cmp": "le"
+     },
+     {
+      "k": "s",
+      "label": "Shortening",
+      "unit": "mm",
+      "max": 3,
+      "cmp": "le"
+     },
+     {
+      "k": "st",
+      "label": "Joint step",
+      "unit": "mm",
+      "max": 2,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "icdr",
+     "drbo"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Cast with the wrist neutral and three-point moulding, never bent hard forward.",
+     "refs": [
+      "drbo"
+     ]
+    },
+    {
+     "t": "Consider taking it off at 4 weeks.",
+     "refs": [
+      "drbo"
+     ]
+    },
+    {
+     "t": "65 and over: no surgery first.",
+     "refs": [
+      "drbo"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Within 72 hours for a joint break, within 7 days if outside the joint.",
+     "refs": [
+      "drbo",
+      "ng38"
+     ]
+    },
+    {
+     "t": "Forward-shifted (Smith, Barton): usually a plate, because a cast will not hold it."
+    }
+   ],
+   "fu": [
+    {
+     "t": "X-ray at 1 to 2 weeks if a slip would change the plan.",
+     "refs": [
+      "drbo"
+     ]
+    },
+    {
+     "t": "Fingers moving from day one."
+    }
+   ],
+   "miss": [
+    "Acute carpal tunnel: rising numbness after reduction needs release, not a pillow.",
+    "Scapholunate gap.",
+    "Fragility fracture: treat the bone."
+   ],
+   "film": "colles",
+   "links": [
+    [
+     "proto",
+     "distal-radius-fracture",
+     "Distal radius protocol"
+    ],
+    [
+     "op",
+     "distal-radius-fixation",
+     "Volar plate, step by step"
+    ],
+    [
+     "kb",
+     "colles_fracture",
+     "Colles page"
+    ],
+    [
+     "kb",
+     "smith_fracture",
+     "Smith page"
+    ]
+   ]
+  },
+  {
+   "id": "distal-radius-c",
+   "region": "wrist",
+   "age": "c",
+   "t": "Distal radius, child",
+   "look": "Buckle: a bump, no line through. Complete: a line through both sides.",
+   "checks": [
+    {
+     "t": "Pulse and median nerve.",
+     "refs": [
+      "rdr"
+     ]
+    }
+   ],
+   "lim": {
+    "age": [
+     0,
+     15
+    ],
+    "f": [
+     {
+      "k": "a",
+      "label": "Angulation",
+      "unit": "°",
+      "bands": [
+       [
+        5,
+        20
+       ],
+       [
+        10,
+        15
+       ],
+       [
+        99,
+        10
+       ]
+      ],
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "rdr"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Buckle: removable splint, 3 weeks. No rigid cast, no clinic.",
+     "refs": [
+      "rdr",
+      "ng38"
+     ]
+    },
+    {
+     "t": "Complete: below-elbow cast, 6 weeks.",
+     "refs": [
+      "rdr"
+     ]
+    },
+    {
+     "t": "Pieces side by side are fine up to 6 years if the angle is within the limit.",
+     "refs": [
+      "rdr"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Past the limits, open, or nerve signs: reduce.",
+     "refs": [
+      "rdr"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Complete breaks: clinic with X-ray within 7 days.",
+     "refs": [
+      "rdr"
+     ]
+    }
+   ],
+   "miss": [
+    "A growth plate injury that looks normal: tender right over the plate."
+   ],
+   "links": []
+  },
+  {
+   "id": "distal-radius-physis",
+   "region": "wrist",
+   "age": "c",
+   "t": "Distal radial growth plate",
+   "look": "Salter Harris II is commonest: a corner of bone comes with the plate.",
+   "checks": [
+    {
+     "t": "Median nerve.",
+     "refs": [
+      "rdp"
+     ]
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "a",
+      "label": "Angulation",
+      "unit": "°",
+      "max": 20,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "rdp"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Below-elbow cast.",
+     "refs": [
+      "rdp"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Over 20°: one gentle reduction, early.",
+     "refs": [
+      "rdp"
+     ]
+    },
+    {
+     "t": "5 days or more after the injury: do not reduce. A late pull harms the plate.",
+     "refs": [
+      "rdp"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Clinic with X-ray within 5 days.",
+     "refs": [
+      "rdp"
+     ]
+    },
+    {
+     "t": "Check growth later: X-ray at 6 to 12 months."
+    }
+   ],
+   "links": [
+    [
+     "calc",
+     "salter_harris",
+     "Salter Harris"
+    ]
+   ]
+  },
+  {
+   "id": "scaphoid",
+   "region": "wrist",
+   "age": "a",
+   "t": "Scaphoid",
+   "look": "Snuffbox pain after a fall. Normal first X-ray does not clear it.",
+   "checks": [
+    {
+     "t": "Press the snuffbox, the front tubercle, and along the thumb."
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "d",
+      "label": "Displacement on CT",
+      "unit": "mm",
+      "max": 2,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "scaph"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Suspected: MRI first if you can get it.",
+     "refs": [
+      "ng38"
+     ]
+    },
+    {
+     "t": "Waist under 2 mm or distal pole: below-elbow cast, thumb free.",
+     "refs": [
+      "scaph"
+     ]
+    },
+    {
+     "t": "CT at 6 to 8 weeks. Over half united before you let them go.",
+     "refs": [
+      "scaph"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "2 mm or more, or a displaced proximal pole: fix within 2 weeks.",
+     "refs": [
+      "scaph"
+     ]
+    }
+   ],
+   "miss": [
+    "A perilunate dislocation: check the lunate cup holds the capitate.",
+    "Proximal pole: slow blood supply, high risk of non-union."
+   ],
+   "film": "scaphoid",
+   "links": [
+    [
+     "kb",
+     "scaphoid_fracture",
+     "Scaphoid page"
+    ]
+   ]
+  },
+  {
+   "id": "metacarpal",
+   "region": "hand",
+   "age": "a",
+   "t": "Metacarpals",
+   "look": "Neck of the little finger metacarpal: the boxer's fracture.",
+   "checks": [
+    {
+     "t": "Make a fist: do any fingers cross? Rotation is never acceptable.",
+     "refs": [
+      "mc"
+     ]
+    },
+    {
+     "t": "A cut over the knuckle is a human bite until proved otherwise."
+    }
+   ],
+   "lim": {
+    "pick": {
+     "k": "ray",
+     "label": "Which one",
+     "o": [
+      [
+       "idx",
+       "Index or long",
+       15
+      ],
+      [
+       "ring",
+       "Ring",
+       45
+      ],
+      [
+       "small",
+       "Little",
+       50
+      ],
+      [
+       "thumb",
+       "Thumb",
+       30
+      ]
+     ]
+    },
+    "f": [
+     {
+      "k": "a",
+      "label": "Angulation at the neck",
+      "unit": "°",
+      "max": "ray",
+      "cmp": "le"
+     },
+     {
+      "k": "s",
+      "label": "Shortening",
+      "unit": "mm",
+      "max": 6,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "mc"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Splint with the knuckles bent 90°, 2 to 3 weeks, then move.",
+     "refs": [
+      "mc"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Any rotation, open, several bones, joint step, or past the limits.",
+     "refs": [
+      "mc"
+     ]
+    }
+   ],
+   "miss": [
+    "Dislocated base of the 4th and 5th: needs a true lateral.",
+    "Fight bite: wash out in theatre and give antibiotics."
+   ],
+   "film": "boxer",
+   "links": [
+    [
+     "kb",
+     "boxers_fracture",
+     "Boxer page"
+    ]
+   ]
+  },
+  {
+   "id": "bennett",
+   "region": "hand",
+   "age": "a",
+   "t": "Base of thumb (Bennett, Rolando)",
+   "look": "A corner stays put while the thumb is pulled off by abductor pollicis longus and the adductor.",
+   "checks": [
+    {
+     "t": "X-ray the thumb itself, true AP and lateral, not only the hand."
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "st",
+      "label": "Joint step after reduction",
+      "unit": "mm",
+      "max": 2,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "bennett"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Rarely stable in a cast alone."
+    }
+   ],
+   "op": [
+    {
+     "t": "Closed reduction and wires, thumb spica cast, wires out at about 4 weeks.",
+     "refs": [
+      "bennett"
+     ]
+    },
+    {
+     "t": "Open if closed reduction leaves over 2 mm.",
+     "refs": [
+      "bennett"
+     ]
+    }
+   ],
+   "miss": [
+    "Rolando: three pieces in a T or Y, a harder problem."
+   ],
+   "film": "bennett",
+   "links": [
+    [
+     "kb",
+     "bennett_fracture",
+     "Bennett page"
+    ],
+    [
+     "kb",
+     "rolando_fracture",
+     "Rolando page"
+    ]
+   ]
+  },
+  {
+   "id": "phalanx",
+   "region": "hand",
+   "age": "a",
+   "t": "Finger phalanges and mallet",
+   "look": "Ask for the finger X-ray, two planes.",
+   "checks": [
+    {
+     "t": "Fist: fingers in line? Nail plate level?"
+    },
+    {
+     "t": "Flexor tendons, each joint alone. Feeling on both sides of the finger."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Mallet: splint the end joint straight 24 hours a day, 4 to 6 weeks. One bend restarts the clock.",
+     "refs": [
+      "rphal"
+     ]
+    },
+    {
+     "t": "Stable shaft breaks: buddy strap and move."
+    }
+   ],
+   "op": [
+    {
+     "t": "Any rotation, joint step, or a break through the neck or condyles.",
+     "refs": [
+      "rphal"
+     ]
+    },
+    {
+     "t": "Mallet with the joint sliding forward."
+    }
+   ],
+   "miss": [
+    "Seymour: nail bed trapped in a growth plate. It is an open fracture."
+   ],
+   "links": [
+    [
+     "kb",
+     "mallet_finger",
+     "Mallet finger page"
+    ]
+   ]
+  },
+  {
+   "id": "metacarpal-c",
+   "region": "hand",
+   "age": "c",
+   "t": "Metacarpals, child",
+   "look": "Neck and shaft breaks. Remodelling is good, rotation is not.",
+   "checks": [
+    {
+     "t": "Fingers in line when bent?",
+     "refs": [
+      "rmc"
+     ]
+    }
+   ],
+   "lim": {
+    "note": "Shaft breaks.",
+    "pick": {
+     "k": "ray",
+     "label": "Which one",
+     "o": [
+      [
+       "idx",
+       "Index or long",
+       10
+      ],
+      [
+       "ring",
+       "Ring",
+       15
+      ],
+      [
+       "small",
+       "Little",
+       20
+      ]
+     ]
+    },
+    "f": [
+     {
+      "k": "a",
+      "label": "Shaft angulation",
+      "unit": "°",
+      "max": "ray",
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "rmc"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Volar slab or buddy straps, about 3 weeks."
+    }
+   ],
+   "op": [
+    {
+     "t": "Any rotation or past the limits: reduce.",
+     "refs": [
+      "rmc"
+     ]
+    },
+    {
+     "t": "Bite wound over the knuckle: urgent.",
+     "refs": [
+      "rmc"
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "neck",
+   "region": "spine",
+   "age": "a",
+   "t": "Neck injury",
+   "look": "Keep the neck still until it is cleared.",
+   "checks": [
+    {
+     "t": "Weak, numb or tingling limbs. Full ISNCSCI chart if anything is off.",
+     "refs": [
+      "sci"
+     ]
+    },
+    {
+     "t": "Low blood pressure with a slow pulse: neurogenic shock."
+    }
+   ],
+   "hold": [
+    {
+     "t": "CT first, not plain films, in adults with a serious mechanism.",
+     "refs": [
+      "spinebo"
+     ]
+    },
+    {
+     "t": "MRI if signs do not match the CT. Report within 1 hour.",
+     "refs": [
+      "spinebo"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Any cord signs: spinal centre within 24 hours.",
+     "refs": [
+      "sci"
+     ]
+    }
+   ],
+   "miss": [
+    "A second break further down the spine.",
+    "Stiff spine (ankylosing spondylitis): any pain is a fracture until CT says no."
+   ],
+   "links": [
+    [
+     "calc",
+     "canadian_cspine",
+     "Canadian C-spine rule"
+    ],
+    [
+     "calc",
+     "nexus_cspine",
+     "NEXUS"
+    ],
+    [
+     "calc",
+     "asia_impairment",
+     "ASIA grade"
+    ],
+    [
+     "duty",
+     "spine",
+     "Spine injury"
+    ]
+   ]
+  },
+  {
+   "id": "tl-spine",
+   "region": "spine",
+   "age": "a",
+   "t": "Thoracic and lumbar spine",
+   "look": "Fall from height or a road crash. Older adult: a wedge after a small fall.",
+   "cls": {
+    "t": "TLICS: shape, nerves, back ligaments",
+    "rows": [
+     [
+      "0 to 3",
+      "Usually stable",
+      "Brace or none, mobilise"
+     ],
+     [
+      "4",
+      "Either",
+      "Spine opinion"
+     ],
+     [
+      "5 or more",
+      "Unstable",
+      "Usually surgery"
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "t": "Leg power, feeling around the anus, bladder."
+    },
+    {
+     "t": "Both heels, hips and the wrists: look for the other breaks of a fall from height."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Stable wedge with no nerve signs: pain relief and walk."
+    }
+   ],
+   "op": [
+    {
+     "t": "Nerve signs, burst with canal pieces, or torn back ligaments."
+    }
+   ],
+   "miss": [
+    "Bladder scan: the cauda equina clue.",
+    "Cancer or infection behind a low-energy break."
+   ],
+   "film": "spine",
+   "links": [
+    [
+     "calc",
+     "tlics",
+     "TLICS score"
+    ],
+    [
+     "duty",
+     "ces",
+     "Back pain and saddle numbness"
+    ],
+    [
+     "proto",
+     "spinal-cord-injury",
+     "Spinal cord injury protocol"
+    ],
+    [
+     "kb",
+     "chance_fracture",
+     "Chance fracture page"
+    ]
+   ]
+  },
+  {
+   "id": "pelvis",
+   "region": "pelvis",
+   "age": "a",
+   "t": "Pelvic ring",
+   "look": "A ring breaks in two places. The patient dies of bleeding, so start there.",
+   "checks": [
+    {
+     "t": "Shock? Binder over the greater trochanters, not the waist.",
+     "refs": [
+      "pelvis"
+     ]
+    },
+    {
+     "t": "Blood at the urethra, or wounds in the groin or perineum: it may be open."
+    },
+    {
+     "t": "No log roll and no springing the pelvis before the scan.",
+     "refs": [
+      "ng37"
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "t": "Tranexamic acid as soon as possible, within 1 hour of arrival if you can.",
+     "refs": [
+      "pelvis"
+     ]
+    },
+    {
+     "t": "CT with contrast, head to thigh.",
+     "refs": [
+      "pelvis"
+     ]
+    },
+    {
+     "t": "Binder off within 24 hours, or fix.",
+     "refs": [
+      "pelvis"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Bleeding on: embolise or pack.",
+     "refs": [
+      "pelvis"
+     ]
+    },
+    {
+     "t": "Fix the ring within 72 hours of the patient being stable.",
+     "refs": [
+      "pelvis"
+     ]
+    }
+   ],
+   "miss": [
+    "Bladder or urethral injury: cystogram first if you suspect it.",
+    "Rectal or vaginal tears.",
+    "Older adult with groin pain and a normal hip: a ramus or sacral break."
+   ],
+   "film": "hipnormal",
+   "links": [
+    [
+     "duty",
+     "pelvis",
+     "Shock after a crash"
+    ],
+    [
+     "proto",
+     "major-haemorrhage-trauma",
+     "Major haemorrhage protocol"
+    ]
+   ]
+  },
+  {
+   "id": "neck-femur",
+   "region": "hip",
+   "age": "a",
+   "t": "Neck of femur",
+   "look": "Short leg turned out. A cracked neck can still be walked on.",
+   "cls": {
+    "t": "Garden",
+    "rows": [
+     [
+      "I",
+      "Cracked, tilted into valgus",
+      "Fix"
+     ],
+     [
+      "II",
+      "Complete, not moved",
+      "Fix"
+     ],
+     [
+      "III",
+      "Partly moved",
+      "By age, below"
+     ],
+     [
+      "IV",
+      "Fully moved",
+      "By age, below"
+     ]
+    ],
+    "refs": [
+     "icnof"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Why did they fall? ECG, blood pressure lying and standing."
+    },
+    {
+     "t": "Skin, the other hip, wrist and shoulder."
+    }
+   ],
+   "hold": [
+    {
+     "t": "X-ray normal but pain on walking: MRI, or CT if MRI cannot be done within 24 hours.",
+     "refs": [
+      "cg124"
+     ]
+    },
+    {
+     "t": "Nerve block early. Paracetamol 6-hourly. No NSAIDs.",
+     "refs": [
+      "cg124"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Surgery on the day of admission or the day after.",
+     "refs": [
+      "cg124"
+     ]
+    },
+    {
+     "t": "Up to 60 years: reduce and fix, soon, with three 6.5 mm screws or a hip screw.",
+     "refs": [
+      "icnof"
+     ]
+    },
+    {
+     "t": "Older and displaced: replace, cemented.",
+     "refs": [
+      "cg124",
+      "icnof"
+     ]
+    },
+    {
+     "t": "Total hip instead of half, if they walked outdoors with no more than a stick, are fit for it, and should stay independent beyond 2 years.",
+     "refs": [
+      "cg124"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Out of bed the day after surgery, full weight.",
+     "refs": [
+      "cg124"
+     ]
+    },
+    {
+     "t": "Bone protection and a falls check before home."
+    },
+    {
+     "t": "Clot prevention for a month.",
+     "refs": [
+      "ng89"
+     ]
+    }
+   ],
+   "miss": [
+    "A cancer deposit: ask for the whole femur.",
+    "Delirium, urine retention and pressure sores in the first two days."
+   ],
+   "film": "neckfemur",
+   "links": [
+    [
+     "calc",
+     "garden_femur",
+     "Garden grade"
+    ],
+    [
+     "calc",
+     "nhfs_score",
+     "Nottingham hip score"
+    ],
+    [
+     "op",
+     "hip-hemiarthroplasty",
+     "Hemiarthroplasty"
+    ],
+    [
+     "proto",
+     "hip-fracture",
+     "Hip fracture protocol"
+    ]
+   ]
+  },
+  {
+   "id": "intertroch",
+   "region": "hip",
+   "age": "a",
+   "t": "Intertrochanteric and subtrochanteric",
+   "look": "Blood supply is safe here. The question is whether it is stable.",
+   "cls": {
+    "t": "AO",
+    "rows": [
+     [
+      "31A1, A2.1",
+      "Stable",
+      "Sliding hip screw"
+     ],
+     [
+      "31A2.2, A2.3",
+      "Unstable",
+      "Nail"
+     ],
+     [
+      "31A3",
+      "Reverse oblique",
+      "Nail"
+     ],
+     [
+      "Subtrochanteric",
+      "Below the lesser trochanter",
+      "Nail"
+     ]
+    ],
+    "refs": [
+     "icit",
+     "cg124"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Haemoglobin: these bleed more than neck breaks."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Only if surgery would be harmful: comfort first."
+    }
+   ],
+   "op": [
+    {
+     "t": "Day of admission or the day after.",
+     "refs": [
+      "cg124"
+     ]
+    },
+    {
+     "t": "Sliding hip screw for most, nail if reverse oblique or subtrochanteric.",
+     "refs": [
+      "cg124",
+      "icit"
+     ]
+    },
+    {
+     "t": "Aim for a tip to apex distance under 25 mm."
+    }
+   ],
+   "fu": [
+    {
+     "t": "Full weight the day after.",
+     "refs": [
+      "cg124"
+     ]
+    }
+   ],
+   "miss": [
+    "A bisphosphonate break: thigh pain for weeks, thick outer cortex. X-ray the other femur."
+   ],
+   "film": "intertroch",
+   "links": [
+    [
+     "op",
+     "dynamic-hip-screw",
+     "Dynamic hip screw"
+    ],
+    [
+     "tool",
+     "ruler",
+     "Measure tip to apex"
+    ]
+   ]
+  },
+  {
+   "id": "hip-dis",
+   "region": "hip",
+   "age": "a",
+   "t": "Hip dislocation",
+   "look": "Back: leg short, bent, turned in. Front: turned out.",
+   "checks": [
+    {
+     "t": "Sciatic nerve: lift the foot, push it down, feeling on top of the foot."
+    },
+    {
+     "t": "Look for a neck break before you pull."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Reduce within 6 hours, under full relaxation.",
+     "refs": [
+      "rhipd"
+     ]
+    },
+    {
+     "t": "CT after reduction, for pieces in the joint and the back wall."
+    }
+   ],
+   "op": [
+    {
+     "t": "Cannot be reduced, pieces in the joint, or an unstable back wall."
+    }
+   ],
+   "miss": [
+    "Knee injury on the same side: dashboard.",
+    "Loss of blood supply to the head can show up to years later."
+   ],
+   "film": "hipdis",
+   "links": [
+    [
+     "duty",
+     "dislocated",
+     "Joint out of place"
+    ]
+   ]
+  },
+  {
+   "id": "hip-c",
+   "region": "hip",
+   "age": "c",
+   "t": "Neck of femur, child",
+   "look": "Rare and high energy. Blood supply is the worry.",
+   "cls": {
+    "t": "Delbet, and how often the head dies",
+    "rows": [
+     [
+      "I",
+      "Through the growth plate",
+      "100%"
+     ],
+     [
+      "II",
+      "Across the neck",
+      "61%"
+     ],
+     [
+      "III",
+      "Base of the neck",
+      "27%"
+     ],
+     [
+      "IV",
+      "Between the trochanters",
+      "14%"
+     ]
+    ],
+    "refs": [
+     "rnof"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Other injuries: this takes real force.",
+     "refs": [
+      "rnof"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "All need urgent orthopaedic care.",
+     "refs": [
+      "rnof"
+     ]
+    }
+   ],
+   "miss": [
+    "Injury caused by someone, in a small child."
+   ],
+   "links": []
+  },
+  {
+   "id": "sufe",
+   "region": "hip",
+   "age": "c",
+   "t": "Slipped upper femoral epiphysis",
+   "look": "Age 10 to 16 with hip, thigh or only KNEE pain. Often overweight, but not always.",
+   "cls": {
+    "t": "Can they walk on it?",
+    "rows": [
+     [
+      "Stable",
+      "Walks, even with crutches",
+      "Urgent admission"
+     ],
+     [
+      "Unstable",
+      "Cannot bear weight",
+      "Emergency"
+     ]
+    ],
+    "refs": [
+     "rsufe"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Bend the hip: it turns outwards by itself."
+    },
+    {
+     "t": "AP and lateral. No frog-leg if it is sudden and severe.",
+     "refs": [
+      "rsufe"
+     ]
+    },
+    {
+     "t": "Klein line along the top of the neck should cut the head.",
+     "refs": [
+      "rsufe"
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "t": "Stop walking now: wheelchair or trolley, no weight.",
+     "refs": [
+      "rsufe"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Same-day orthopaedics. Pinned where it lies.",
+     "refs": [
+      "rsufe"
+     ]
+    }
+   ],
+   "miss": [
+    "Knee X-rayed, hip never examined.",
+    "The other hip: can slip too. Under 10 or very short: check thyroid and hormones."
+   ],
+   "links": [
+    [
+     "kb",
+     "slipped_capital_femoral_epiphysis",
+     "Slipped epiphysis page"
+    ],
+    [
+     "duty",
+     "limp",
+     "Limping child"
+    ]
+   ]
+  },
+  {
+   "id": "femur",
+   "region": "thigh",
+   "age": "a",
+   "t": "Femoral shaft",
+   "look": "Up to a litre or more of blood in the thigh.",
+   "checks": [
+    {
+     "t": "Shock first. Then pulse and nerves."
+    },
+    {
+     "t": "X-ray the hip: a neck break hides in the same bone."
+    },
+    {
+     "t": "Compartments of the thigh."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Traction splint early for pain and bleeding."
+    },
+    {
+     "t": "Skin traction no more than 4.5 kg.",
+     "refs": [
+      "tract"
+     ]
+    },
+    {
+     "t": "Skeletal traction about one tenth to one seventh of body weight.",
+     "refs": [
+      "tract"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Nail it, within 36 hours if resuscitated: lactate under 4.0, or pH 7.25 or more, or base excess -5.5 or better.",
+     "refs": [
+      "eac"
+     ]
+    },
+    {
+     "t": "Not there yet: external fixator, resuscitate, return.",
+     "refs": [
+      "eac"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Watch for fat embolism in the first 24 to 72 hours.",
+     "refs": [
+      "fes"
+     ]
+    }
+   ],
+   "miss": [
+    "Ipsilateral neck of femur fracture.",
+    "Knee ligaments: test in theatre after nailing."
+   ],
+   "film": "femurshaft",
+   "links": [
+    [
+     "duty",
+     "breathless",
+     "Breathless after a fracture"
+    ],
+    [
+     "tool",
+     "traction",
+     "Traction pins and weights"
+    ]
+   ]
+  },
+  {
+   "id": "femur-c",
+   "region": "thigh",
+   "age": "c",
+   "t": "Femoral shaft, child",
+   "look": "Treatment goes by age and weight.",
+   "cls": {
+    "t": "By age",
+    "rows": [
+     [
+      "Under 6 months",
+      "",
+      "Pavlik harness or spica"
+     ],
+     [
+      "6 months to 5 years",
+      "",
+      "Spica, after traction if needed"
+     ],
+     [
+      "5 to 11 years",
+      "Under 50 kg",
+      "Flexible nails"
+     ],
+     [
+      "11 years and over",
+      "",
+      "Rigid nail from the side, or plate"
+     ]
+    ],
+    "refs": [
+     "rfs"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Ask about how it happened. Up to 30 percent under 4 years are caused by someone.",
+     "refs": [
+      "rfs"
+     ]
+    }
+   ],
+   "hold": [
+    {
+     "t": "Femoral nerve block, then skin traction, about 10 percent of body weight.",
+     "refs": [
+      "rfs"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Admit all.",
+     "refs": [
+      "rfs",
+      "ng38"
+     ]
+    }
+   ],
+   "miss": [
+    "Hip and knee on the same side."
+   ],
+   "links": [
+    [
+     "duty",
+     "nai",
+     "Does the story fit?"
+    ]
+   ]
+  },
+  {
+   "id": "patella",
+   "region": "knee",
+   "age": "a",
+   "t": "Patella",
+   "look": "Can they lift the leg straight? That decides it.",
+   "checks": [
+    {
+     "t": "Straight leg raise. Numb it with a block if pain stops them.",
+     "refs": [
+      "smw"
+     ]
+    }
+   ],
+   "lim": {
+    "note": "Only if the straight leg raise works.",
+    "f": [
+     {
+      "k": "st",
+      "label": "Joint step",
+      "unit": "mm",
+      "max": 2,
+      "cmp": "le"
+     },
+     {
+      "k": "g",
+      "label": "Gap",
+      "unit": "mm",
+      "max": 3,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "smw"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Knee straight in a brace, weight as comfortable, 4 to 6 weeks."
+    }
+   ],
+   "op": [
+    {
+     "t": "Cannot straighten, step over 2 to 3 mm, gap over 1 to 4 mm (papers differ).",
+     "refs": [
+      "smw"
+     ]
+    }
+   ],
+   "miss": [
+    "Quadriceps or patellar tendon tear: high or low patella, no fracture.",
+    "Two-part patella: smooth edge, upper outer corner, on both sides."
+   ],
+   "film": "patella",
+   "links": []
+  },
+  {
+   "id": "patella-dis",
+   "region": "knee",
+   "age": "a",
+   "t": "Patella dislocation",
+   "look": "Outwards, usually already back by the time you see it.",
+   "checks": [
+    {
+     "t": "Swollen within an hour: look for a loose piece of bone and cartilage."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Straighten the knee, gently push it back.",
+     "refs": [
+      "patbo"
+     ]
+    },
+    {
+     "t": "Three views after.",
+     "refs": [
+      "patbo"
+     ]
+    },
+    {
+     "t": "No cast. Walk on it as able.",
+     "refs": [
+      "patbo"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "A loose piece of joint: refer.",
+     "refs": [
+      "patbo"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Review within 2 weeks, physiotherapy by 3 weeks.",
+     "refs": [
+      "patbo"
+     ]
+    }
+   ],
+   "miss": [
+    "Osteochondral fragment."
+   ],
+   "links": [
+    [
+     "kb",
+     "patellar_dislocation",
+     "Patella page"
+    ]
+   ]
+  },
+  {
+   "id": "plateau",
+   "region": "knee",
+   "age": "a",
+   "t": "Tibial plateau",
+   "look": "Bumper or fall. The skin and the compartments decide the timing.",
+   "cls": {
+    "t": "Schatzker",
+    "rows": [
+     [
+      "I",
+      "Split, outer side",
+      "Young, screws"
+     ],
+     [
+      "II",
+      "Split and dent",
+      "Lift, graft, plate"
+     ],
+     [
+      "III",
+      "Dent only",
+      "Older bone"
+     ],
+     [
+      "IV",
+      "Inner side",
+      "High energy, think knee dislocation"
+     ],
+     [
+      "V",
+      "Both sides",
+      "High energy"
+     ],
+     [
+      "VI",
+      "Shaft off the joint",
+      "High energy"
+     ]
+    ],
+    "refs": [
+     "ictp"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Pulses, and ankle pressure index in type IV to VI."
+    },
+    {
+     "t": "Compartments, again and again, above all type IV to VI.",
+     "refs": [
+      "plateau"
+     ]
+    },
+    {
+     "t": "Peroneal nerve: lift the foot."
+    }
+   ],
+   "lim": {
+    "note": "A guide only: papers accept from 2 mm to 1 cm.",
+    "f": [
+     {
+      "k": "st",
+      "label": "Joint step",
+      "unit": "mm",
+      "max": 3,
+      "cmp": "le"
+     },
+     {
+      "k": "w",
+      "label": "Widening",
+      "unit": "mm",
+      "max": 5,
+      "cmp": "le"
+     },
+     {
+      "k": "m",
+      "label": "Malalignment",
+      "unit": "°",
+      "max": 5,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "plateau"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Barely moved and stable: hinged brace, movement early."
+    },
+    {
+     "t": "Full weight at about 8 to 12 weeks, when healed on X-ray.",
+     "refs": [
+      "plateau"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Open, compartment syndrome or vessel injury: now.",
+     "refs": [
+      "plateau"
+     ]
+    },
+    {
+     "t": "CT, then wait for the swelling to settle. Span with a fixator if it is short or unstable.",
+     "refs": [
+      "ictp"
+     ]
+    }
+   ],
+   "miss": [
+    "A small chip off the outer edge (Segond): the ACL has gone."
+   ],
+   "links": [
+    [
+     "kb",
+     "segond_fracture",
+     "Segond page"
+    ],
+    [
+     "duty",
+     "compartment",
+     "Pain out of proportion"
+    ]
+   ]
+  },
+  {
+   "id": "knee-dis",
+   "region": "knee",
+   "age": "a",
+   "t": "Knee dislocation",
+   "look": "Many go back on their own. A knee loose in two directions was dislocated.",
+   "checks": [
+    {
+     "t": "Pulses and ankle pressure index at once, then again and again.",
+     "refs": [
+      "kneedis"
+     ]
+    },
+    {
+     "t": "Under 0.9: CT angiogram now.",
+     "refs": [
+      "kneedis"
+     ]
+    },
+    {
+     "t": "Foot lift and toe lift: peroneal nerve."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Reduce now, check pulses again, splint in slight bend."
+    }
+   ],
+   "op": [
+    {
+     "t": "Hard signs (no pulse, bleeding, growing swelling): theatre, not a scan queue.",
+     "refs": [
+      "art",
+      "ng37"
+     ]
+    }
+   ],
+   "miss": [
+    "A pulse you can feel does not clear the artery by itself. Admit and repeat."
+   ],
+   "links": [
+    [
+     "duty",
+     "pulseless",
+     "No pulse after an injury"
+    ]
+   ]
+  },
+  {
+   "id": "tibia",
+   "region": "leg",
+   "age": "a",
+   "t": "Tibial shaft",
+   "look": "The commonest open long bone, and the commonest compartment syndrome.",
+   "checks": [
+    {
+     "t": "Skin all the way round."
+    },
+    {
+     "t": "Compartments hourly for 48 hours.",
+     "refs": [
+      "ng37"
+     ]
+    },
+    {
+     "t": "Knee and ankle on the film."
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "c",
+      "label": "Side to side angle",
+      "unit": "°",
+      "max": 5,
+      "cmp": "lt"
+     },
+     {
+      "k": "s",
+      "label": "Front to back angle",
+      "unit": "°",
+      "max": 10,
+      "cmp": "lt"
+     },
+     {
+      "k": "r",
+      "label": "Rotation",
+      "unit": "°",
+      "max": 5,
+      "cmp": "lt"
+     },
+     {
+      "k": "sh",
+      "label": "Shortening",
+      "unit": "cm",
+      "max": 1,
+      "cmp": "lt"
+     },
+     {
+      "k": "d",
+      "label": "Displacement",
+      "unit": "% of width",
+      "max": 50,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "tibsh"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Within the limits: long leg cast, then a below-knee brace."
+    }
+   ],
+   "op": [
+    {
+     "t": "Past the limits, open, compartment syndrome or many injuries. Nail for most shafts.",
+     "refs": [
+      "tibsh"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "X-ray weekly for the first weeks in plaster."
+    }
+   ],
+   "miss": [
+    "A back malleolus break with a low spiral: scan the ankle.",
+    "High fibula break: X-ray the ankle."
+   ],
+   "film": "tibiashaft",
+   "links": [
+    [
+     "op",
+     "tibial-im-nail",
+     "Tibial nail"
+    ],
+    [
+     "proto",
+     "open-fracture",
+     "Open fracture protocol"
+    ],
+    [
+     "duty",
+     "compartment",
+     "Pain out of proportion"
+    ]
+   ]
+  },
+  {
+   "id": "tibia-c",
+   "region": "leg",
+   "age": "c",
+   "t": "Tibial shaft, child",
+   "look": "Toddler's fracture: a faint spiral, or nothing at all, in a child who will not walk.",
+   "checks": [
+    {
+     "t": "Compartments. A child shows it as rising need for pain relief.",
+     "refs": [
+      "rts"
+     ]
+    }
+   ],
+   "lim": {
+    "age": [
+     0,
+     16
+    ],
+    "f": [
+     {
+      "k": "a",
+      "label": "Angulation",
+      "unit": "°",
+      "bands": [
+       [
+        8,
+        10
+       ],
+       [
+        99,
+        5
+       ]
+      ],
+      "cmp": "le"
+     },
+     {
+      "k": "s",
+      "label": "Shortening",
+      "unit": "mm",
+      "bands": [
+       [
+        8,
+        10
+       ],
+       [
+        99,
+        5
+       ]
+      ],
+      "cmp": "le"
+     },
+     {
+      "k": "r",
+      "label": "Rotation",
+      "unit": "°",
+      "bands": [
+       [
+        8,
+        10
+       ],
+       [
+        99,
+        5
+       ]
+      ],
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "rts"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Above-knee cast, 4 to 6 weeks.",
+     "refs": [
+      "rts"
+     ]
+    },
+    {
+     "t": "Toddler's fracture: cast is optional, up to 4 weeks.",
+     "refs": [
+      "rts"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Past the limits, open, or compartment signs.",
+     "refs": [
+      "rts"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Clinic with X-ray at about 1 week."
+    }
+   ],
+   "miss": [
+    "Bone infection in a limping toddler with fever."
+   ],
+   "links": [
+    [
+     "duty",
+     "limp",
+     "Limping child"
+    ]
+   ]
+  },
+  {
+   "id": "ankle",
+   "region": "ankle",
+   "age": "a",
+   "t": "Ankle",
+   "look": "Stable or not? One side broken and the inner side quiet is usually stable.",
+   "cls": {
+    "t": "Weber",
+    "rows": [
+     [
+      "A",
+      "Below the joint line",
+      "Stable, walk"
+     ],
+     [
+      "B",
+      "At the joint line",
+      "Test it: weight-bearing or stress film"
+     ],
+     [
+      "C",
+      "Above the joint line",
+      "Unstable, fix"
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "t": "Skin tight and white: reduce now, X-ray later."
+    },
+    {
+     "t": "Press the inner side and the whole fibula up to the knee."
+    },
+    {
+     "t": "Pulse and feeling."
+    }
+   ],
+   "lim": {
+    "note": "On a mortise view.",
+    "f": [
+     {
+      "k": "mc",
+      "label": "Inner (medial) clear space",
+      "unit": "mm",
+      "max": 5,
+      "cmp": "lt"
+     },
+     {
+      "k": "tf",
+      "label": "Tibia to fibula clear space",
+      "unit": "mm",
+      "max": 6,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "align"
+    ]
+   },
+   "hold": [
+    {
+     "t": "One malleolus, stable: walk on it in a boot or splint.",
+     "refs": [
+      "ng38"
+     ]
+    },
+    {
+     "t": "Over 60 and unstable: close-contact cast is an option.",
+     "refs": [
+      "anklebo"
+     ]
+    },
+    {
+     "t": "Not sure: weight-bearing film within 2 weeks.",
+     "refs": [
+      "anklebo"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Unstable and under 60: surgery on the day or the day after.",
+     "refs": [
+      "anklebo",
+      "ng38"
+     ]
+    },
+    {
+     "t": "Too swollen: reduce, splint, wait for wrinkles.",
+     "refs": [
+      "icall"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Clinic with X-ray at 1 to 2 weeks if treated without surgery."
+    }
+   ],
+   "miss": [
+    "Maisonneuve: high fibula, wide ankle.",
+    "Diabetes: slow to heal, longer in plaster."
+   ],
+   "film": "ankle",
+   "links": [
+    [
+     "calc",
+     "ottawa_ankle",
+     "Ottawa ankle rule"
+    ],
+    [
+     "op",
+     "ankle-orif",
+     "Ankle fixation"
+    ],
+    [
+     "kb",
+     "maisonneuve_fracture",
+     "Maisonneuve page"
+    ],
+    [
+     "tool",
+     "ruler",
+     "Measure the X-ray"
+    ]
+   ]
+  },
+  {
+   "id": "ankle-c",
+   "region": "ankle",
+   "age": "c",
+   "t": "Ankle, child",
+   "look": "The growth plate closes from the middle, then inner, then outer. That makes the odd shapes.",
+   "cls": {
+    "t": "Two to know",
+    "rows": [
+     [
+      "Tillaux",
+      "Outer front corner pulled off",
+      "CT"
+     ],
+     [
+      "Triplane",
+      "A corner in three planes",
+      "CT"
+     ]
+    ],
+    "refs": [
+     "rank"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Tender over the plate with a normal film: growth plate injury, or sprain.",
+     "refs": [
+      "rank"
+     ]
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "d",
+      "label": "Displacement",
+      "unit": "mm",
+      "max": 2,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "rank"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Under 2 mm: below-knee cast.",
+     "refs": [
+      "rank"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "2 mm or more, or any joint step: refer, CT.",
+     "refs": [
+      "rank"
+     ]
+    }
+   ],
+   "fu": [
+    {
+     "t": "Growth check for up to a year or two after a plate injury."
+    }
+   ],
+   "links": [
+    [
+     "calc",
+     "salter_harris",
+     "Salter Harris"
+    ]
+   ]
+  },
+  {
+   "id": "calcaneus",
+   "region": "foot",
+   "age": "a",
+   "t": "Calcaneus",
+   "look": "Fall from height. Look at the spine and the other heel.",
+   "checks": [
+    {
+     "t": "Blisters and skin over the back of the heel. A tongue piece can kill the skin within hours."
+    },
+    {
+     "t": "Foot compartments."
+    },
+    {
+     "t": "Spine."
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "d",
+      "label": "Joint displacement",
+      "unit": "mm",
+      "max": 2,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "aocal"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Under 2 mm: no weight, toe touch only, 6 weeks.",
+     "refs": [
+      "aocal"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Displaced joint, tongue type or open: foot surgeon."
+    }
+   ],
+   "miss": [
+    "Böhler angle: normal 20 to 40°. Flat means crushed.",
+    "Lumbar burst fracture."
+   ],
+   "film": "calcaneus",
+   "links": [
+    [
+     "tool",
+     "ruler",
+     "Measure Böhler angle"
+    ]
+   ]
+  },
+  {
+   "id": "lisfranc",
+   "region": "foot",
+   "age": "a",
+   "t": "Lisfranc (midfoot)",
+   "look": "Bruise on the sole after a twist. Missed on the first visit more than any other foot injury.",
+   "checks": [
+    {
+     "t": "Bruise on the sole, pain on twisting the forefoot."
+    },
+    {
+     "t": "Weight-bearing films of both feet.",
+     "refs": [
+      "lisf"
+     ]
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "g",
+      "label": "Gap, first to second metatarsal base",
+      "unit": "mm",
+      "max": 2,
+      "cmp": "le"
+     }
+    ],
+    "ref": [
+     "lisf"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Stable: no weight for 6 weeks, in a cast or boot.",
+     "refs": [
+      "lisf"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Gap over 2 mm or a fleck of bone in the gap.",
+     "refs": [
+      "lisf"
+     ]
+    }
+   ],
+   "miss": [
+    "Foot compartment syndrome.",
+    "Second metatarsal edge must line up with the middle cuneiform."
+   ],
+   "film": "lisfranc",
+   "links": [
+    [
+     "kb",
+     "lisfranc_injury",
+     "Lisfranc page"
+    ]
+   ]
+  },
+  {
+   "id": "fifth-mt",
+   "region": "foot",
+   "age": "a",
+   "t": "Fifth metatarsal base",
+   "look": "Where the line runs decides everything.",
+   "cls": {
+    "t": "Three zones",
+    "rows": [
+     [
+      "Tip",
+      "Avulsion, line into the cuboid joint",
+      "Boot or shoe, walk"
+     ],
+     [
+      "Jones",
+      "Line into the joint between 4th and 5th",
+      "Slow to heal, no weight"
+     ],
+     [
+      "Shaft",
+      "Stress fracture, further out",
+      "Slow to heal, refer"
+     ]
+    ],
+    "refs": [
+     "rmt"
+    ]
+   },
+   "checks": [
+    {
+     "t": "Press the base, then the outer ankle."
+    }
+   ],
+   "hold": [
+    {
+     "t": "Tip: stiff shoe or boot, 2 to 3 weeks.",
+     "refs": [
+      "rmt"
+     ]
+    }
+   ],
+   "op": [
+    {
+     "t": "Jones: clinic in 7 to 14 days. Athletes may choose a screw.",
+     "refs": [
+      "rmt"
+     ]
+    }
+   ],
+   "miss": [
+    "The growth centre in a child runs along the bone, not across it."
+   ],
+   "film": "jones",
+   "links": [
+    [
+     "kb",
+     "jones_fracture",
+     "Jones page"
+    ],
+    [
+     "calc",
+     "ottawa_ankle",
+     "Ottawa foot rule"
+    ]
+   ]
+  },
+  {
+   "id": "metatarsal-c",
+   "region": "foot",
+   "age": "c",
+   "t": "Metatarsals, child",
+   "look": "Usually a stubbed or crushed foot.",
+   "checks": [
+    {
+     "t": "Crush: foot compartments.",
+     "refs": [
+      "rmt"
+     ]
+    }
+   ],
+   "lim": {
+    "f": [
+     {
+      "k": "a",
+      "label": "Angulation",
+      "unit": "°",
+      "max": 20,
+      "cmp": "lt"
+     }
+    ],
+    "ref": [
+     "rmt"
+    ]
+   },
+   "hold": [
+    {
+     "t": "Stiff shoe or walking boot, about 3 weeks."
+    }
+   ],
+   "op": [
+    {
+     "t": "20° or more, several bones, open, or a Lisfranc gap.",
+     "refs": [
+      "rmt"
+     ]
+    }
+   ],
+   "miss": [
+    "Bunk bed fracture: base of the first metatarsal."
+   ],
+   "links": []
+  }
+ ],
+ "refs": {
+  "art": {
+   "label": "BOA Standard: Arterial injuries associated with musculoskeletal trauma (June 2026)",
+   "short": "BOA 2026",
+   "url": "https://www.boa.ac.uk/asset/7E8D1CA3%2D7448%2D47C7%2D84980C6D3E7E96B0/"
+  },
+  "spinebo": {
+   "label": "BOA Standard: Assessment of the spine in the trauma patient (April 2025)",
+   "short": "BOA 2025",
+   "url": "https://www.boa.ac.uk/asset/192A479C%2D1608%2D42F6%2D8D2A1802646ABC71/"
+  },
+  "patbo": {
+   "label": "BOA Standard: First time lateral patellar dislocation (December 2024)",
+   "short": "BOA 2024",
+   "url": "https://www.boa.ac.uk/asset/4D585229%2D6598%2D445C%2D81AB07A90CD15D65/"
+  },
+  "sci": {
+   "label": "BOA Standard: Traumatic spinal cord injury (November 2022)",
+   "short": "BOA 2022",
+   "url": "https://www.boa.ac.uk/asset/0789B509%2D99C6%2D4385%2DB4C3C54E2B200C69/"
+  },
+  "pforearm": {
+   "label": "BOA Standard: Early management of the paediatric forearm fracture (May 2021)",
+   "short": "BOA 2021",
+   "url": "https://www.boa.ac.uk/asset/57EA20EC%2D8EDB%2D46CE%2D879222A813CE9AF6/"
+  },
+  "supra": {
+   "label": "BOA Standard: Supracondylar fractures of the humerus in children (October 2020)",
+   "short": "BOA 2020",
+   "url": "https://www.boa.ac.uk/asset/A240155A%2DF0DD%2D4BE7%2D8C8AF7B6CC4DA795/"
+  },
+  "pelvis": {
+   "label": "BOA Standard: Patients with pelvic fractures (January 2018)",
+   "short": "BOA 2018",
+   "url": "https://www.boa.ac.uk/asset/E0FF512B%2D6364%2D42EF%2DAF23617E1894D8BD/"
+  },
+  "drbo": {
+   "label": "BOA Standard: Distal radial fractures (December 2017)",
+   "short": "BOA",
+   "url": "https://www.boa.ac.uk/asset/ECA9B368%2D6C1D%2D4A44%2DB98DE7CFC9247273/"
+  },
+  "anklebo": {
+   "label": "BOA Standard: Ankle fractures (August 2016)",
+   "short": "BOA",
+   "url": "https://www.boa.ac.uk/asset/F8B1C499%2DC38A%2D4805%2D8CB8D8EB3087BCA7/"
+  },
+  "ng37": {
+   "label": "NICE NG37: Fractures (complex), assessment and management",
+   "short": "NICE NG37",
+   "url": "https://www.nice.org.uk/guidance/ng37"
+  },
+  "ng38": {
+   "label": "NICE NG38: Fractures (non-complex), assessment and management",
+   "short": "NICE NG38",
+   "url": "https://www.nice.org.uk/guidance/ng38"
+  },
+  "cg124": {
+   "label": "NICE CG124: Hip fracture, management",
+   "short": "NICE CG124",
+   "url": "https://www.nice.org.uk/guidance/cg124"
+  },
+  "ng89": {
+   "label": "NICE NG89: Venous thromboembolism in over 16s",
+   "short": "NICE NG89",
+   "url": "https://www.nice.org.uk/guidance/ng89"
+  },
+  "icall": {
+   "label": "ICMR Standard Treatment Workflows: Orthopaedics, all",
+   "short": "ICMR",
+   "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1728474670_orthopaedics_all.pdf"
+  },
+  "icnof": {
+   "label": "ICMR Standard Treatment Workflow: Fracture neck of femur",
+   "short": "ICMR",
+   "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726645315_4_fracture_neck_of_femur.pdf"
+  },
+  "icdr": {
+   "label": "ICMR Standard Treatment Workflow: Fracture distal end radius",
+   "short": "ICMR",
+   "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726645316_3_fracture_distal_end_radius.pdf"
+  },
+  "icit": {
+   "label": "ICMR Standard Treatment Workflow: Intertrochanteric femoral fractures",
+   "short": "ICMR",
+   "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726645314_6_intertrochanteric_femoral_fractures.pdf"
+  },
+  "ictp": {
+   "label": "ICMR Standard Treatment Workflow: Tibial plateau fractures",
+   "short": "ICMR",
+   "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726645313_11_tibial_plateau_fractures.pdf"
+  },
+  "fes": {
+   "label": "Fat embolism syndrome, review (2021)",
+   "short": "Review 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377378"
+  },
+  "eac": {
+   "label": "Early appropriate care: resuscitation targets before fixing major fractures (2014)",
+   "short": "Study 2014",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4590279"
+  },
+  "kneedis": {
+   "label": "Vascular assessment after knee dislocation (Clin Orthop Relat Res 2017)",
+   "short": "CORR 2017",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5340947"
+  },
+  "elbdis": {
+   "label": "Cochrane review: Acute elbow dislocations in adults",
+   "short": "Cochrane",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6465046"
+  },
+  "bennett": {
+   "label": "Thumb metacarpal base fractures, review (2013)",
+   "short": "Review 2013",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3554222"
+  },
+  "plateau": {
+   "label": "Tibial plateau fractures in elderly people, review (2016)",
+   "short": "Review 2016",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4976737"
+  },
+  "humsh": {
+   "label": "StatPearls: Humeral shaft fractures",
+   "short": "StatPearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448074/"
+  },
+  "tibsh": {
+   "label": "Tibial shaft fractures: alignment and treatment, review (2020)",
+   "short": "Review 2020",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7534823"
+  },
+  "mc": {
+   "label": "StatPearls: Metacarpal fractures",
+   "short": "StatPearls",
+   "url": "https://www.statpearls.com/point-of-care/25041"
+  },
+  "aafp": {
+   "label": "Am Fam Physician: Common forearm fractures in adults (2009)",
+   "short": "AAFP 2009",
+   "url": "https://www.aafp.org/pubs/afp/issues/2009/1115/p1096.html"
+  },
+  "msdph": {
+   "label": "MSD Manual: Proximal humeral fractures",
+   "short": "MSD Manual",
+   "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/proximal-humeral-fractures"
+  },
+  "smw": {
+   "label": "Practical guidelines for patellar fractures in adults (Swiss Med Wkly 2020)",
+   "short": "SMW 2020",
+   "url": "https://smw.ch/article/doi/smw.2020.20165"
+  },
+  "aocal": {
+   "label": "AO Surgery Reference: Calcaneus, nonoperative treatment",
+   "short": "AO",
+   "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/calcaneous/simple-undisplaced-body-fractures/nonoperative-treatment"
+  },
+  "ao": {
+   "label": "AO Surgery Reference",
+   "short": "AO",
+   "url": "https://surgeryreference.aofoundation.org/"
+  },
+  "lisf": {
+   "label": "Lisfranc injuries, review (2019)",
+   "short": "Review 2019",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6667981"
+  },
+  "scaph": {
+   "label": "BSSH standards: Acute scaphoid fractures",
+   "short": "BSSH",
+   "url": "https://www.bssh.ac.uk/_userfiles/pages/files/professionals/Trauma%20standards/Scaphoid%20standards.pdf"
+  },
+  "aaoscl": {
+   "label": "AAOS guideline: Treatment of clavicle fractures (2022)",
+   "short": "AAOS 2022",
+   "url": "https://aaos.org/quality/quality-programs/upper-extremity-programs/treatment-of-clavicle-fractures/"
+  },
+  "tract": {
+   "label": "Traction for femoral fractures, technique review (2020)",
+   "short": "Review 2020",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7515792"
+  },
+  "critoe": {
+   "label": "Radiopaedia: Elbow ossification",
+   "short": "Radiopaedia",
+   "url": "https://radiopaedia.org/articles/elbow-ossification-centres"
+  },
+  "align": {
+   "label": "Lower limb alignment and foot angles, review (2021)",
+   "short": "Review 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8294812"
+  },
+  "umem": {
+   "label": "UMEM pearl: Quick nerve tests for the injured hand",
+   "short": "UMEM",
+   "url": "https://umem.org/educational_pearls/3606"
+  },
+  "rclav": {
+   "label": "Royal Children's Hospital Melbourne: Clavicle",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Clavicle_fractures_Emergency_Department/"
+  },
+  "rph": {
+   "label": "Royal Children's Hospital Melbourne: Proximal humerus",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Proximal_humeral_fractures_Emergency_Department/"
+  },
+  "rhs": {
+   "label": "Royal Children's Hospital Melbourne: Humeral shaft",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Humeral_shaft_fractures_Emergency_Department/"
+  },
+  "rsup": {
+   "label": "Royal Children's Hospital Melbourne: Supracondylar humerus",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Supracondylar_fracture_of_the_humerus_Emergency_Department/"
+  },
+  "rlat": {
+   "label": "Royal Children's Hospital Melbourne: Lateral condyle",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Lateral_condyle_fracture_of_the_humerus_Emergency_Department_setting/"
+  },
+  "rmed": {
+   "label": "Royal Children's Hospital Melbourne: Medial epicondyle",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Medial_epicondyle_emerg/"
+  },
+  "rmon": {
+   "label": "Royal Children's Hospital Melbourne: Monteggia",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Monteggia_fracturedislocations_Emergency_Department_setting/"
+  },
+  "rrn": {
+   "label": "Royal Children's Hospital Melbourne: Radial neck",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Radial_neck_fractures_Emergency_Department_setting/"
+  },
+  "rfa": {
+   "label": "Royal Children's Hospital Melbourne: Radius and ulna shaft",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Radialulna_shaft_diaphysis_fractures_Emergency_Department/"
+  },
+  "rgal": {
+   "label": "Royal Children's Hospital Melbourne: Galeazzi",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Galeazzi_fracturedislocations_Emergency_Department_setting/"
+  },
+  "rdr": {
+   "label": "Royal Children's Hospital Melbourne: Distal radius metaphysis",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Distal_radius_and_or_ulna_metaphyseal_fractures_Emergency_Department_setting/"
+  },
+  "rdp": {
+   "label": "Royal Children's Hospital Melbourne: Distal radial physis",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Distal_radial_physeal_fractures_Emergency_Department_setting/"
+  },
+  "rmc": {
+   "label": "Royal Children's Hospital Melbourne: Metacarpals",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Metacarpal_Fractures_%E2%80%93_Emergency_Department/"
+  },
+  "rphal": {
+   "label": "Royal Children's Hospital Melbourne: Finger phalanges",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Phalangeal_Finger_Fractures/"
+  },
+  "rsufe": {
+   "label": "Royal Children's Hospital Melbourne: Slipped upper femoral epiphysis",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Slipped_upper_femoral_epiphysis_SUFE_-_Emergency_Department/"
+  },
+  "rhipd": {
+   "label": "Royal Children's Hospital Melbourne: Hip dislocation",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/hip_dislocation_emergency/"
+  },
+  "rnof": {
+   "label": "Royal Children's Hospital Melbourne: Neck of femur",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/neck_of_femur_emergency/"
+  },
+  "rfs": {
+   "label": "Royal Children's Hospital Melbourne: Femoral shaft",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/femoral_shaft_emergency/"
+  },
+  "rts": {
+   "label": "Royal Children's Hospital Melbourne: Tibial shaft",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_emergency/"
+  },
+  "rank": {
+   "label": "Royal Children's Hospital Melbourne: Ankle and distal tibia",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/ankle_emergency/"
+  },
+  "rmt": {
+   "label": "Royal Children's Hospital Melbourne: Metatarsals",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Metatarsal_Foot_Fractures_-_Emergency_Department/"
+  },
+  "rpull": {
+   "label": "Royal Children's Hospital Melbourne: Pulled elbow",
+   "short": "RCH",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/Pulled_elbow/"
+  }
+ }
+}
