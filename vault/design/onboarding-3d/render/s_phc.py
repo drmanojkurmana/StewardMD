@@ -7,7 +7,7 @@ def gz(x, y):   # yard: nearly flat, a hollow near the camera that holds rain wa
     z = .03*fbm(x*.35, y*.35, 2, 4)+.008*fbm(x*2.5, y*2.5, 5, 3); d = ((x+.5)/3.6)**2+((y+8.35)/1.55)**2+.3*fbm(x*.7, y*.7, 9); z -= .26*max(0, 1-d)**.8 if d < 1 else 0; z -= .02*(math.exp(-((x-y*.55-6.4)/.14)**2)+math.exp(-((x-y*.55-5.2)/.14)**2))*(y < -3); return z
 def build():
     k.reset(); wl = weather('#e9dcbc'); dado = weather('#2f7a72', 'dado'); con = stone('#b7b0a3', '#948d80', 'conc', .85); wood_ = plastic('#2d6e74', .5, 'doorpaint', .1)
-    tr = lambda x, y: gz(x, y); g = grid(60, 40, 420, 420, lambda x, y: gz(x, y), earth('#a9835a', '#77603f', wet=-.13)); g.location = (0, 0, 0); grid(900, 900, 1, 1, lambda x, y: -.12, lawnmat(), (0, 464, 0)); water(9, 4.4, (-.5, -8.4, -.125), wave=.0022, scale=5)
+    tr = lambda x, y: gz(x, y); g = grid(60, 40, 420, 420, lambda x, y: gz(x, y), earth('#a9835a', '#77603f', wet=-.13)); g.location = (0, 0, 0); grid(900, 900, 1, 1, lambda x, y: -.12, lawnmat(), (0, 464, 0)); water(9, 4.4, (-.5, -8.4, -.125), wave=.0022, scale=5, col='#4a3725')
     # building
     B0, B1, D, PL = -6.6, 6.6, 5.0, .48; box(B1-B0+.5, 2.5+.1, PL, (0, -1.2, 0), con, r=.02); box(B1-B0, D, PL, (0, D/2, 0), con, r=.02)
     HW = 3.3; ops = [(-5.1, 1.3, .95, 1.35), (-2.9, 1.0, 0, 2.15), (0, 1.5, 0, 2.2), (2.9, 1.0, 0, 2.15), (5.1, 1.3, .95, 1.35)]; xs = [B0]
@@ -23,8 +23,8 @@ def build():
         else:
             if cx == 0: [shutter(w/2-.05, h-.09, (cx+s*(w/2-.05), .0, PL+.01), s, 1.45, wood_, 1) for s in (-1, 1)]
             else: shutter(w-.12, h-.09, (cx-(w/2-.06), .0, PL+.01), -1, .0 if cx < 0 else .5, wood_, 1)
-    seg(xs[-1], B1, 0, HW, wl, dado, PL); box(B1-B0-.5, .1, HW, (0, D, PL), wl, r=0); [box(.2, D, HW, (s*6.5, D/2, PL), wl, r=0) for s in (-1, 1)]; box(B1-B0+.9, D+.7, .16, (0, D/2+.1, PL+HW), con, r=.02); box(B1-B0+.9, .14, .5, (0, -.18, PL+HW+.16), wl, r=.02); box(B1-B0-.4, D-.3, .02, (0, D/2, PL+.0), terrazzo('#a8a08f', tile=.6), r=0)
-    area((-.2, 3, 3.3), (0, 1, 1), (5, 2), 120, '#fff2df'); quad(1.2, 1.6, (.35, 4.9, 2.1), picture(tex.poster('p1', 'VACCINES', 'Every Wednesday', '#f6e7b2', '#7c2a1c'), .6))
+    seg(xs[-1], B1, 0, HW, wl, dado, PL); box(B1-B0-.5, .1, HW, (0, D, PL), wl, r=0); [box(.2, D-.2, HW, (s*6.5, D/2+.1, PL), wl, r=0) for s in (-1, 1)]; box(B1-B0+.9, D+.7, .16, (0, D/2+.1, PL+HW), con, r=.02); box(B1-B0+.9, .14, .5, (0, -.18, PL+HW+.16), wl, r=.02); box(B1-B0-.4, D-.3, .02, (0, D/2, PL+.0), terrazzo('#a8a08f', tile=.6), r=0)
+    area((-.2, 3, 3.3), (0, 1, 1), (5, 2), 120, '#fff2df').visible_glossy = False; quad(1.2, 1.6, (.35, 4.9, 2.1), picture(tex.poster('p1', 'VACCINES', 'Every Wednesday', '#f6e7b2', '#7c2a1c'), .6))
     # verandah: columns, beam, tiled roof
     for i in range(7):
         x = -6.3+i*2.1
@@ -47,12 +47,15 @@ def build():
     lm = leafmat('#42661f', '#86a23a', 'neem'); put(tree('neem', 'Ash Large', 7, 10.5, lm, (.085, .028), 22, .55, 'oak', 5), (-7.6, -3.3, -.1), .6); lm2 = leafmat('#34541c', '#6d8a30', 'mango'); mg = tree('mango', 'Oak Large', 3, 9, lm2, (.17, .05), 14, .6, 'oak', 5)
     for x, y, s, r in ((9.6, 3.5, .95, 1), (-10.5, 9.5, 1.1, 2), (15, 16, 1.2, 4), (-19, 22, 1.2, .5), (3, 24, .9, 3), (-6, 34, 1, 0)): put(mg, (x, y, -.1), r, s)
     for i, (x, y, h) in enumerate(((7.2, 9, 10.5), (10.8, 12, 12), (-3.6, 13, 11), (-14, 14, 12), (18, 24, 12), (-1, 22, 11.5))): put(palm(i % 3+1, h if i < 3 else [10.5, 12, 11][i % 3]), (x, y, -.1), i*1.3)
-    kp = lambda x, y: not (abs(x) < 7.1 and y > -2.9) and not (.6 < x < 5.5 and y < -2) and ((x+.5)/3.9)**2+((y+8.4)/1.75)**2 > 1 and (abs(x) > 5.5 or y < -7 or random.random() < .22) and not (abs(x) < 1.5 and y > -7)
+    kp = lambda x, y: not (abs(x) < 7.1 and y > -2.9) and not (.6 < x < 5.5 and y < -2) and ((x+.5)/3.9)**2+((y+8.4)/1.75)**2 > 1 and (abs(x) > 5.5 or y < -7 or random.random() < .22) and not (abs(x) < 1.5 and y > -7) and not (-2.95 < x < -1.25 and y > -6.2)
     turf((-14, -10.6, 14, 6), 9000, .13, 1, z=tr, keep=kp); turf((-30, 5, 30, 30), 5000, .2, 4, sc=(1, 2.4))
     dl = twig('fallen', 3, .12, (.09, .032), mat('dryleaf', col='#8a6a2c', rough=.7), 3); points('fallenleaves', [(x, y, gz(x, y)+.012) for x, y in [(R_.uniform(-7, 7), R_.uniform(-10.5, -2.9)) for _ in range(700)] if ((x+.5)/3.7)**2+((y+8.4)/1.6)**2 > 1], dl, (.5, 1.1), .25, 5)
     def rock(i): r = R_; o = ball(1, (0, 0, 0), stone('#9c8f7e', '#6f6558', 'rock', .9), seg=20); [setattr(v, 'co', v.co*(1+.35*fbm(v.co.x*1.3+i, v.co.y*1.3, v.co.z*1.3))) for v in o.data.vertices]
     rk = [asset(f'rock{i}', lambda i=i: rock(i)) for i in range(4)]; r = random.Random(8)
-    for i in range(60): a = r.uniform(0, 6.28); d = r.uniform(.98, 1.18); x, y = -.5+3.7*d*cos(a), -8.4+1.6*d*sin(a); s = r.choice([.03, .04, .05, .09, .13]); put(rk[i % 4], (x, y, gz(x, y)+s*.2), r.uniform(0, 6), (s, s*r.uniform(.7, 1.2), s*.6))
+    for i in range(260):   # stones of every size, half sunk, thick in some places and none in others
+        a = r.uniform(0, 6.28); d = r.uniform(.96, 1.5); x, y = -.5+3.7*d*cos(a), -8.4+1.6*d*sin(a)
+        if fbm(x*.9, y*.9, 6) < -.12 or (.9 < x < 4 and y > -6.9): continue
+        s = r.choices([.012, .02, .032, .055, .10], [5, 5, 3, 1, .35])[0]*r.uniform(.8, 1.3); put(rk[i % 4], (x, y, gz(x, y)-s*.12), r.uniform(0, 6), (s, s*r.uniform(.6, 1.15), s*r.uniform(.45, .7)))
     # the Eastern Ghats behind, and morning haze
     for y, h, sd, c in ((260, 46, 1, '#5d7355'), (420, 78, 5, '#6c8073')): grid(900, 1, 200, 1, lambda x, z: Vector((x, 0, (z+.5)*(h*(.55+.6*fbm(x*.006+sd, sd, 0, 5))))), mat('hill'+c, col=c, rough=1), (0, y, 0))
     for y, a_ in ((19, .06), (30, .1), (60, .16), (180, .3), (320, .35)): haze(y, '#e9e3cf', a_, 60, -1, 1200)
@@ -73,9 +76,23 @@ def shutter(w, h, loc, s, a, m, panel=0):   # one leaf, hinged at loc, swung ope
         else: [box(w-.11, .034, .006, (-s*w/2, 0, .09+i*.035), m, r=.002, rot=(.7, 0, 0), base=False) for i in range(int((h-.12)/.035)) if abs(.09+i*.035-h/2) > .05]
         ball(.016, (-s*(w-.03), -.03, h*.48), brass())
     group(g.objs, loc, (0, 0, s*a))
+def bloom(col, dk):
+    def fn():
+        f = mat('petal'+col, lambda n, b: n.set(b, 'Base Color', n.mix(n.ramp(n('ShaderNodeVectorMath', {0: n.obj()}, operation='LENGTH').outputs['Value'], (.006, 1), (.022, 0)), col, dk)), rough=.55, Subsurface_Weight=.3, Subsurface_Scale=.004)
+        for q in range(5):
+            a = q*2*pi/5; V = []; F = []
+            for u in range(7):
+                for v in range(5): t = u/6; w = (.012*sin(pi*min(1, t*.86+.08))**.7)*(v-2)/2; d = .030*t; z = .012*t**.6-.009*t*t*t+.004*abs(v-2)/2*t; V.append((d*cos(a)-w*sin(a), d*sin(a)+w*cos(a), z))
+            F = [(u*5+v, u*5+v+1, u*5+v+6, u*5+v+5) for u in range(6) for v in range(4)]; mesh('petal', V, F, f, None, True)
+        ball(.0038, (0, 0, .007), plastic('#f0d98a', .6, 'feye'), seg=8)
+    return asset('bloom'+col, fn)
+def bloomat(col, dk, p):
+    o = put(bloom(col, dk), tuple(p), R_.uniform(0, 6), R_.uniform(.9, 1.35)); o.rotation_euler = (R_.uniform(.35, 1.15), R_.uniform(-.5, .5), R_.uniform(-.9, .9)); return o
 def pots():
     t = stone('#b0583a', '#8a3f28', 'terracotta', .8)
     for i, x in enumerate((-1.45, 1.05, -3.4, -5.4)):
         lathe([(0, 0), (.13, 0), (.19, .26), (.215, .26), (.215, .31), (.185, .31), (.17, .27), (0, .27)], (x, -2.5 if abs(x) > 2 else -2.72, .48 if abs(x) > 2 else 0), t); L = leafmat('#3d6a24', '#7da53a', 'potleaf'); points(f'pot{i}', [(x+R_.gauss(0, .06), (-2.5 if abs(x) > 2 else -2.72)+R_.gauss(0, .06), (.48 if abs(x) > 2 else 0)+.30+R_.uniform(0, .12)) for _ in range(16)], twig('pottw', 14, .32, (.1, .05), L, 5), (.7, 1.2), .9, i)
-        fl = mat('petal', col='#d8336b' if i % 2 else '#e9552b', rough=.6, Subsurface_Weight=.2); [ball(.022, (x+R_.gauss(0, .13), (-2.5 if abs(x) > 2 else -2.72)+R_.gauss(0, .13), (.48 if abs(x) > 2 else 0)+.5+R_.uniform(-.1, .15)), fl, (1, 1, .6), 10) for _ in range(14)]
+        X, Y, Z = x, (-2.5 if abs(x) > 2 else -2.72), (.48 if abs(x) > 2 else 0)+.30; col, dk = (('#c92f63', '#8f1a42') if i % 2 else ('#e2492a', '#9c2412')); st = plastic('#5f7f35', .6, 'fstem')
+        for _ in range(9):   # flowers on their own stems, each with five cupped petals and a pale eye
+            dx, dy = R_.gauss(0, .11), R_.gauss(0, .10); h = R_.uniform(.20, .36); top = Vector((X+dx, Y+dy, Z+h)); tube([(X+dx*.2, Y+dy*.2, Z-.02), (X+dx*.55, Y+dy*.5, Z+h*.6), top], .0028, st, fine=5, seg=6); bloomat(col, dk, top)
 if __name__ == '__main__': main('phc', build, near=4, far=80, exposure=.1)

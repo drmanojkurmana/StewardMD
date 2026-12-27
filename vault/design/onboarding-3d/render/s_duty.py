@@ -64,7 +64,7 @@ def build(q=1):
     rug = rugmat(); r_ = grid(2.1, 1.5, 160, 120, lambda x, y: .012+.004*fbm(x*3, y*3, 1)+.006*max(0, fbm(x*1.2, y*1.2, 4)), rug, (0, .15, 0)); solid(r_, .01, -1)
     for a_, b_ in ((.96, .1), (.86, .03)): 
         for sx in (-1, 1): box(b_*.5, 1.5*a_, .002, (sx*1.05*a_, .15, .0135), fabric('#d9bf8b', 'rugline', 90, 1), r=0)
-        for sy in (-1, 1): box(2.1*a_, b_*.5, .002, (0, .15+sy*.75*a_, .0135), fabric('#d9bf8b', 'rugline', 90, 1), r=0)
+        for sy in (-1, 1): box(2.1*a_-b_*.5, b_*.5, .002, (0, .15+sy*.75*a_, .0135), fabric('#d9bf8b', 'rugline', 90, 1), r=0)
     # outside: lawn, trees in evening haze, the old college dome far away
     grid(500, 500, 1, 1, lambda x, y: -7, mat('ground', col='#55562d', rough=1), (0, 260, 0))
     lm = leafmat('#3c5c20', '#7c9a34', 'nleaf'); tA = tree('tA', 'Oak Large', 11, 11, lm, (.15, .05), 14, .7, dens=2); tB = tree('tB', 'Ash Large', 4, 12, lm, (.14, .045), 14, .7, 'oak', 2); from o import palm; tC = tree('tC', 'Oak Medium', 31, 10, lm, (.16, .06), 14, .7, 'oak', 5); tD = tree('tD', 'Ash Medium', 17, 13, lm, (.13, .05), 14, .7, 'oak', 5)
@@ -86,7 +86,7 @@ def plaster():
 def cornice(W, Y0, Y1, H, m):
     pr = [(0, 0), (.14, 0), (.14, .018), (.12, .024), (.105, .05), (.07, .08), (.035, .10), (.028, .13), (0, .13)]
     for (x0, x1, fx) in ((-W, W, 1),): V = [(x, Y1-a, H-b) for x in (x0, x1) for a, b in pr]; L = len(pr); mesh('corn', V, [(i, i+1, i+1+L, i+L) for i in range(L-1)], m)
-    for s in (-1, 1): V = [(s*(W-a), y, H-b) for y in (Y0, Y1) for a, b in pr]; L = len(pr); mesh('corn', V, [(i, i+1, i+1+L, i+L) for i in range(L-1)], m)
+    for s in (-1, 1): V = [(s*(W-a), y, H-b-.0008) for y in (Y0, Y1) for a, b in pr]; L = len(pr); mesh('corn', V, [(i, i+1, i+1+L, i+L) for i in range(L-1)], m)
 def chair():
     m = leather('#3b2417'); w = wood('#6b3f22', '#3f2312', '#8d5a32', 'chairw', 2, .35); wa = wood('#6b3f22', '#3f2312', '#8d5a32', 'chairw0', 0, .35)
     seat = cushion(.46, .45, .085, (0, 0, .455), m, e=.22, wrinkle=.004, pinch=.02); box(.45, .44, .035, (0, 0, .405), wa, r=.008)

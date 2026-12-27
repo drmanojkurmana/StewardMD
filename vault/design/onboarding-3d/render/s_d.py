@@ -226,7 +226,7 @@ def onco():   # cancer day care: recliners facing a garden, first light
     grid(500, 500, 1, 1, lambda x, y: -.1, lawnmat(), (0, 252.8, 0)); turf((-9, 3.0, 9, 14), 9000, .1, 3); hedge(-7, 7, 13.5, 14.3, .9, 4); lm = leafmat('#4b6f27', '#a3b84a', 'gleaf'); t1 = tree('gA', 'Ash Medium', 5, 7, lm, (.09, .034), 18, .5, 'oak', 5); t2 = tree('gB', 'Oak Medium', 8, 8, lm, (.10, .04), 16, .5, 'oak', 5); [put(t, (x, y, -.1), r, s) for x, y, r, s, t in ((-3.4, 8.5, 0, .8, t1), (3.6, 10, 2, .85, t2), (-7, 16, 1, 1, t2), (.4, 18, 3, .9, t1), (7.5, 17, 4, 1.05, t1), (-13, 24, 0, 1.2, t2), (12, 28, 1, 1.2, t2), (-2, 34, 2, 1.2, t1))]
     fl = [('#e9b7c4', 'fpink'), ('#f2d06b', 'fyel'), ('#ffffff', 'fwht')]; r = random.Random(3); [ball(r.uniform(.03, .05), (r.uniform(-6, 6), 12.9+r.uniform(-.5, .4), r.uniform(.2, .6)), mat(n_, col=c, rough=.6, Subsurface_Weight=.2), (1, 1, .6), 10) for i in range(260) for c, n_ in (fl[i % 3],)]
     for y, a_ in ((10, .05), (20, .12), (40, .25), (90, .4)): haze(y, '#ffe9cd', a_, 24, -1)
-    k.sky(10, -35, .22, 1, 2.0, 1); sun(24, -38, 10, '#ffd2a2', .8); portal((0, Y1-.02, 1.45), (0, 0, 1.2), (4.6, 2.3)); area((0, -3.6, 2.7), (0, 1, .8), (3.4, 1.4), 56, '#fff0df'); camera((.0, -2.65, 1.42), (.02, 1.0, 1.12), 62, fstop=6.3, focus=(-.3, .7, .8))
+    k.sky(10, -35, .22, 1, 2.0, 1); sun(24, -38, 10, '#ffd2a2', .8); portal((0, Y1-.02, 1.45), (0, 0, 1.2), (4.6, 2.3)); area((0, -3.6, 2.7), (0, 1, .8), (3.4, 1.4), 56, '#fff0df').visible_glossy = False; camera((.0, -2.65, 1.42), (.02, 1.0, 1.12), 62, fstop=6.3, focus=(-.3, .7, .8))
 onco.near, onco.far = 1.8, 24
 def recliner(loc, rot=0, col='#b5694a'):
     with since() as g:

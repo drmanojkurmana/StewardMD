@@ -95,6 +95,14 @@ def ambulance(loc, rot=0):   # a white van seen from behind, doors open (nose fa
         for s in (-1, 1):
             box(.80, .012, 1.55, (s*.42, y, .58), w, r=.03); box(.66, .014, .58, (s*.42, y+.002, 1.45), gl, r=.05); box(.80, .013, .12, (s*.42, y+.001, 1.16), red, r=.001); box(.09, .03, .36, (s*.885, y-.01, .95), plastic('#b01a12', .12, 'taillamp', .6), r=.015); box(.09, .03, .1, (s*.885, y-.01, 1.34), plastic('#e07a12', .15, 'amberlens', .6), r=.015); tube([(s*.06, y+.01, .9), (s*.06, y+.04, .93), (s*.06, y+.04, 1.05), (s*.06, y+.01, 1.08)], .012, dk)
         box(1.8, .1, .16, (0, y+.02, .40), dk, r=.03); box(1.3, .30, .13, (0, 1.9, 2.24), plastic('#dfe4e6', .2), r=.03); [box(.36, .22, .11, (s*.45, 1.9, 2.26), glow('#5a8bff' if s < 0 else '#ff4a35', 26, 'beacon%d' % s), r=.03) for s in (-1, 1)]; quad(1.1, .17, (0, y+.0075, 2.10), picture(tex.label('amb', 'AMBULANCE', '', '#efeee9', '#c22a20', 1200, 185), .3), (pi/2, 0, pi))
+        cut = plastic('#2a2d2f', .6, 'seam_'); teal = plastic('#1f7f78', .25, None, .5)
+        for s in (-1, 1):   # the sides: cab door, sliding door, windows, stripes, name, lamps, mirror
+            x = s*(Wd/2+.001); R_y = (pi/2, 0, s*pi/2)
+            extrude([(-1.72, 1.24), (-1.35, 1.86), (-.72, 1.90), (-.72, 1.24)], .006, (x-(0 if s > 0 else .006), 0, 0), gl, r=.002, rot=(pi/2, 0, pi/2)); box(.006, .98, .50, (x, .02, 1.34), gl, r=.03); box(.006, 1.2, .34, (x, 1.45, 1.46), plastic('#dfe7e8', .25, 'frost', .5), r=.03)
+            box(.005, 4.55, .10, (x, .05, 1.10), teal, r=.001); box(.005, 4.62, .035, (x, .04, 1.03), red, r=.001); [box(.006, .008, z1-z0, (x, y, z0), cut, r=0) for y, z0, z1 in ((-1.80, .5, 1.3), (-.62, .5, 2.05), (.62, .5, 2.08), (-.60, .5, 2.05))]; [box(.02, .13, .03, (x, y, .97), dk, r=.008) for y in (-.78, .46)]
+            quad(1.55, .24, (x+s*.004, 1.40, 1.95), picture(tex.label('ambs', 'AMBULANCE', '', '#efeee9', '#c22a20', 1240, 192), .3), R_y); box(.012, .16, .10, (x, -2.16, .82), plastic('#f4f4ee', .1, 'headl', .8), r=.02); box(.10, .16, .22, (s*(Wd/2+.12), -1.80, 1.30), dk, r=.03); tube([(s*Wd/2, -1.74, 1.34), (s*(Wd/2+.12), -1.78, 1.36)], .012, dk, fine=0)
+            for y in (-1.6, 1.45): lathe([(.36, -.006), (.40, -.004), (.40, .004), (.36, .006)], (s*(Wd/2+.002), y, .335), dk, rot=(0, pi/2, 0), arc=2*pi)
+        quad(1.62, .94, (0, -1.868, 1.575), gl, (atan2(.77, .60), 0, 0)); [box(.34, .03, .13, (s*.68, -2.44, .74), plastic('#f4f4ee', .1, 'headl', .8), r=.03) for s in (-1, 1)]; box(1.86, .10, .22, (0, -2.44, .42), dk, r=.04); box(.9, .02, .16, (0, -2.452, .74), dk, r=.02); quad(.46, .10, (0, -2.499, .53), plastic('#f3f3ee', .4, 'platew')); box(1.3, .30, .13, (0, -1.0, 2.20), plastic('#dfe4e6', .2), r=.03)
     return group(g.objs, loc, (0, 0, rot))
 ALL = dict(ward=ward, med=med, surg=surg, icu=icu, er=er)
 def go(ALL):
