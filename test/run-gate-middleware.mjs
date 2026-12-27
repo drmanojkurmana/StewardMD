@@ -49,8 +49,15 @@ chk("GET /api/verifications/action (email link) passes through",
 // 4) Any other /api call (Resend-triggering endpoints, native app) passes through.
 chk("POST /api/verify-doctor passes through", passedThrough(await run(ORIGIN + "/api/verify-doctor", { method: "POST" })));
 
-// 5) Admin console page loads (protected by its own owner login).
-chk("GET /admin/ passes through", passedThrough(await run(ORIGIN + "/admin/", { headers: doc })));
+// 5) Admin console is SERVER-gated: signed-out gets only a bare sign-in page
+// (no shell/nav/control names); admin assets 404 signed-out.
+{
+  const res = await run(ORIGIN + "/admin/", { headers: doc });
+  const body = await res.text();
+  chk("GET /admin/ signed-out = 401 sign-in only", res.status === 401 && /Sign in with Google/.test(body) && !/User control|AI control|Remote config|MaiK feedback/.test(body));
+  const asset = await run(ORIGIN + "/admin/dashboard.js", { headers: { "Sec-Fetch-Dest": "script" } });
+  chk("GET /admin/dashboard.js signed-out = 404", asset.status === 404);
+}
 
 // 6) Assets are never REPLACED by the gate with a page — and since the web app was killed
 // (native-only), the app bundle itself must be hard-404'd rather than served to a browser.
