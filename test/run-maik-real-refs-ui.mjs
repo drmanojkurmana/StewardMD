@@ -28,6 +28,9 @@ const TYPES = {
 
 const { nameSources } = await import("../functions/_maik_source_names.js");
 const { sourceNamesFor, buildSentenceProof } = await import("../functions/_maik_proof.js");
+const { withArticleCards, articleLines } = await import("../functions/_maik_articles.js");
+const ART = [{ pmid: "30000001", title: "Acanthosis nigricans: a review", site: "J Test Dermatol", year: "2024", pubTypes: ["Review"], line: "Acanthosis nigricans is a velvety hyperpigmented thickening of flexural skin." }];
+let citeOk = false;
 const LINE = "Standard textbooks: Rook's Textbook of Dermatology; Andrews' Diseases of the Skin";
 const MD = "### Answer\nAcanthosis nigricans is most often a marker of insulin resistance.\n\n### Do not\n- Do not delay malignancy screening if the onset is abrupt.";
 const asked = []; let cites = 0;
@@ -43,7 +46,7 @@ const server = http.createServer((req, res) => {
       const strip = (c) => { if (c && c.source && !/^stewardmd/i.test(c.source.ref || "")) c.source = { ref: LINE, page: "" }; };
       (pkg.grounding || []).forEach((g) => (g.knowledge || []).forEach(strip)); (pkg.retrieved || []).forEach(strip);
       nameSources(pkg);
-      const pr = buildSentenceProof(MD, pkg), extra = { sentences: pr.sentences, proofSources: pr.sources, sourceNames: sourceNamesFor(pkg) };
+      const pr = buildSentenceProof(MD, pkg), extra = { sentences: pr.sentences, proofSources: pr.sources, sourceNames: sourceNamesFor(pkg).concat(articleLines(ART)) };
       if (url.searchParams.get("stream") === "1") {
         res.writeHead(200, { "content-type": "text/event-stream; charset=utf-8" });
         res.write("data: " + JSON.stringify({ delta: MD }) + "\n\n");
@@ -52,7 +55,9 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
-  if (p === "/api/ai/cite") { cites++; req.resume(); req.on("end", () => { res.writeHead(200, { "content-type": "application/json" }); res.end('{"ok":false}'); }); return; }
+  if (p === "/api/ai/cite") { cites++; req.resume(); req.on("end", () => { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(citeOk ? { ok: true, stage: "final", complete: true, strength: null, conflicts: [],
+    sentences: [{ text: "Acanthosis nigricans is most often a marker of insulin resistance.", sources: [1], supported: true, status: "cited" }],
+    proofSources: withArticleCards([{ id: 1, title: "Rook's Textbook of Dermatology; Fitzpatrick's Dermatology", url: "", strength: "", refs: [], passages: [{ text: "Most commonly a marker of insulin resistance." }] }], ART) } : { ok: false })); }); return; }
   if (p.startsWith("/api/")) {
     res.writeHead(404, { "content-type": "application/json" });
     res.end('{"error":"not_found"}');
@@ -136,10 +141,20 @@ try {
   const refs = await ev(`[...document.querySelectorAll('#maikBody details.maik-src li')].map(x => x.textContent.trim())`);
   console.log("REFERENCES:", JSON.stringify(refs), "asked:", JSON.stringify(asked), "checks tried:", cites);
   ok(refs.length && refs.every((r) => !GENERIC.test(r)) && /Rook/.test(refs.join()) && /Fitzpatrick/.test(refs.join()), "the list names the real books");
-  ok(refs.length === 2, "two answers, one entry each: no book is listed twice");
+  ok(refs.length === 4 && refs.filter((x) => /Rook/.test(x)).length === 2, "two answers: the books once each, then the article");
+  ok(refs.filter((x) => /Acanthosis nigricans: a review\. J Test Dermatol, 2024\. PubMed 30000001/.test(x)).length === 2, "every answer lists the PubMed article");
   ok(cites === 4, "a failed check is tried once more");
   await ev(`document.querySelector('#maikBody details.maik-src').scrollIntoView({block:'center'}); 1`);
   await shot("references");
+
+  citeOk = true;
+  await ask("What causes acanthosis nigricans in children?");
+  ok(await until(`!!document.querySelector('#maikBody .maik-src-trigger')`, 40000), "a finished check shows the references button");
+  await ev(`document.querySelector('#maikBody .maik-src-trigger').click(); 1`); await sleep(600);
+  const sheet = await ev(`(() => { const s = document.getElementById('maikProofSheet'), a = [...s.querySelectorAll('a.maik-proof-ext')].find(x => /PubMed/.test(x.textContent)); return { t: s.innerText, href: a ? a.href : '', h: a ? a.getBoundingClientRect().height : 0, over: s.scrollWidth > s.clientWidth }; })()`);
+  ok(/Rook's Textbook/.test(sheet.t) && /Acanthosis nigricans: a review/.test(sheet.t) && !GENERIC.test(sheet.t), "the sheet shows the book and the article");
+  ok(sheet.href === "https://pubmed.ncbi.nlm.nih.gov/30000001/" && sheet.h >= 43.9 && !sheet.over, "the article opens on PubMed (" + sheet.h + " px)");
+  await shot("sheet"); await ev(`SMD_MAIK_PROOF.close && SMD_MAIK_PROOF.close(); 1`); await sleep(400);
 
   await ask("zzyqlor");
   await sleep(2500);
