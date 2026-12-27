@@ -152,6 +152,14 @@ export function joinVerdict(lic, uid, now) {
   return { ok: true };
 }
 
+/* The app's "Have a code?" box posts to /coupon/redeem. When that code is not a coupon and seats are on, try it as an
+ * institution join code, so doctors need no new screen. null = not a seat code either (keep the coupon answer). */
+export async function couponFallbackToSeat(env, couponResult, code, uid, deps) {
+  if (!couponResult || couponResult.ok || couponResult.reason !== "not-found" || !institutionOn(env)) return null;
+  const j = await joinLicence(env, code, uid, deps);
+  if (!j.ok && j.reason === "not-found") return null;
+  return { status: j.ok ? 200 : (j.reason === "signin-required" ? 401 : 409), body: Object.assign({ type: "institution" }, j) };
+}
 export async function joinLicence(env, code, uid, deps) {
   deps = deps || {};
   if (!uid) return { ok: false, reason: "signin-required" };

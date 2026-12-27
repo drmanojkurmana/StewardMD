@@ -2,7 +2,7 @@
  * Fake KV (Map) + fake entitlement/claims IO injected via deps. No network. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { quoteSeats, joinVerdict, joinLicence, createLicence, markPaid, releaseSeat, invoiceHtml, institutionRoute, gstinOk, listLicences } from "../functions/_institution.js";
+import { quoteSeats, joinVerdict, joinLicence, couponFallbackToSeat, createLicence, markPaid, releaseSeat, invoiceHtml, institutionRoute, gstinOk, listLicences } from "../functions/_institution.js";
 import { ownerOK } from "../functions/_adminauth.js";
 
 // Same shape and defaults as plans(env).tiers in functions/api/billing/[[path]].js.
@@ -234,4 +234,17 @@ test("route: flag off is 404; admin routes refuse a caller with no owner credent
   const env = Object.assign({ UPDATES_ADMIN_TOKEN: "right-token-value" }, ENV);
   req = new Request("https://x/api/billing/institution/list", { headers: { "X-Admin-Token": "right-token-value" } });
   assert.equal((await institutionRoute(req, env, "list", ctxFor(req, env))).status, 200);
+});
+
+test("the app's code box: a seat code that is not a coupon joins the licence; coupons and unknown codes are untouched", async () => {
+  const h = harness(Date.now());
+  const lic = await paidLicence(h, 25);
+  const notFound = { ok: false, reason: "not-found" };
+  const j = await couponFallbackToSeat(ENV, notFound, lic.code, "u1", h.deps);
+  assert.equal(j.status, 200); assert.equal(j.body.ok, true); assert.equal(j.body.type, "institution");
+  assert.equal(h.ents.u1.tier, "pro");
+  assert.equal((await couponFallbackToSeat(ENV, notFound, lic.code, "u1", h.deps)).status, 409, "second join refused");
+  assert.equal(await couponFallbackToSeat(ENV, notFound, "NOPE-NOPE", "u2", h.deps), null, "unknown code keeps the coupon answer");
+  assert.equal(await couponFallbackToSeat(ENV, { ok: true }, lic.code, "u3", h.deps), null, "a real coupon wins");
+  assert.equal(await couponFallbackToSeat({}, notFound, lic.code, "u4", h.deps), null, "flag off: nothing");
 });
