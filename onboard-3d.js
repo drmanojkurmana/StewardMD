@@ -131,6 +131,8 @@
       var up = false;
       G.SMD_OB3D_HOST = {
         pre: !!(o && o.pre), insets: insets, progress: progress,
+        // where the full-size places load from: "" = inside the app (default); or a folder on the app's own server, ending in "/"
+        places: typeof G.SMD_OB3D_PLACES === "string" ? G.SMD_OB3D_PLACES : "",
         haptics: function () { return G.SMD_HAPTICS || null; },
         ready: function () { up = true; G.clearTimeout(timer); hideLoader(); try { frame.contentWindow.focus(); } catch (e) {} },
         done: function (d) { end(clean(d)); },
