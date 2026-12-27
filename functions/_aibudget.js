@@ -10,7 +10,7 @@
  * claims.verified. Pro tiers ignore it.
  * (Task 2 adds getEntitlement/usageKv imports for the KV-cached monthlyCapFor reader.) */
 
-import { getEntitlement, effectiveTierFor } from "./_entitlements.js";
+import { getEntitlement } from "./_entitlements.js";
 import { usageKv } from "./_usage.js";
 
 export const PREMIUM_MODELS = ["kardiox_ecg19"];
@@ -68,8 +68,15 @@ export function tierAllowance(env, tier) {
   if (!Object.prototype.hasOwnProperty.call(TIER_ALLOWANCE, tier)) return null;
   return num(env && env["BUDGET_TIER_" + tier.toUpperCase() + "_TOKENS"], TIER_ALLOWANCE[tier]);
 }
+// The purchased tier still in date (same rule as _entitlements.js effectiveTierFor). Kept local: many tests replace
+// _entitlements.js with a partial mock, and an import here would break every module that loads this file.
+function liveTier(record, now) {
+  const t = String((record && record.tier) || "").trim().toLowerCase();
+  const exp = record && record.tierExp;
+  return t && !(exp != null && +exp <= (now || Date.now())) ? t : "free";
+}
 export function effectiveAllowance(env, isPro, role, phoneVerified, record, month, now) {
-  const byTier = isPro ? tierAllowance(env, effectiveTierFor(record, now)) : null;
+  const byTier = isPro ? tierAllowance(env, liveTier(record, now)) : null;
   const base = (record && record.aiCapTokens != null) ? Math.max(0, num(record.aiCapTokens, 0))
     : byTier != null ? byTier : roleAllowance(env, isPro, role, phoneVerified);
   return base + currentMonthGrant(record, month);
