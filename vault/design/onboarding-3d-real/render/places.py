@@ -19,14 +19,21 @@ def clear(x0, x1, y0, y1, z0, z1, big=1.2):   # takes away what stands in this b
         if x0 < c.x < x1 and y0 < c.y < y1 and z0 < c.z < z1 and max(hi-lo) < big: bpy.data.objects.remove(o); n += 1
     print('cleared', n, flush=True)
 def keep_lamp(fn, *a): return fn(*a)
+def sweep(x0, x1, y0, y1, z):   # takes grouped things (stethoscope, tea) off a table so the tools have it to themselves
+    D(); dg = bpy.context.evaluated_depsgraph_get(); L = set()
+    for i in dg.object_instances:
+        if not i.is_instance or i.object.type != 'MESH' or not i.parent: continue
+        P = [i.matrix_world @ Vector(c) for c in i.object.bound_box]; c = sum(P, Vector())/8
+        if x0 < c.x < x1 and y0 < c.y < y1 and z-.02 < c.z < z+.2: L.add(i.parent.original.name)
+    [bpy.data.objects.remove(bpy.data.objects[n]) for n in L]; print('SWEPT', len(L))
 def ward():
-    s_a.ward(); clear(-.30, .84, 4.18, 4.85, .781, 1.6); clear(-.45, .5, 4.25, 4.5, .781, .9); area((0, 3.2, 2.9), (0, 4.6, .8), (1.2, .6), 14, '#ffd9ab')
+    s_a.ward(); clear(-.30, .84, 4.18, 4.85, .781, 1.6); clear(-.45, .5, 4.25, 4.5, .781, .9); sweep(-.3, .6, 4.18, 4.8, .782); area((0, 3.2, 2.9), (0, 4.6, .8), (1.2, .6), 14, '#ffd9ab')
 def duty():
     s_duty.build(); clear(-.52, .86, .9, 1.72, .762, 1.5); clear(-.35, 1.3, -.5, .93, .02, 1.4, 1.6)
 def er():
     s_a.er(); world((.50, .66, .92), 1.5); sun(38, 205, 5.0, '#ffe6c2', .6); st = metal('#c9cdcf', .25, 'ertable'); box(1.55, .62, .03, (.1, -.80, .90), st, r=.006); box(1.5, .56, .02, (.1, -.80, .28), st, r=.004); [cyl(.016, .90, (.1+a*.72, -.80+b*.27, 0), st) for a in (-1, 1) for b in (-1, 1)]; area((.1, -1.6, 2.8), (.1, -.8, .9), (1, .6), 10, '#fff4e6')
 def clinic():
-    s_d.clinic(); clear(-.52, .74, .55, 1.27, .772, 1.5); clear(-.9, 1.0, -.45, .5, .02, 1.3, 1.4); ch = asset('chair', s_duty.chair); [put(ch, (x, y, 0), pi+a) for x, y, a in ((-1.32, -.15, 1.0), (1.42, -.1, -1.0))]
+    s_d.clinic(); clear(-.52, .74, .55, 1.27, .772, 1.5); sweep(-.4, .6, .55, 1.27, .772); clear(-.9, 1.0, -.45, .5, .02, 1.3, 1.4); ch = asset('chair', s_duty.chair); [put(ch, (x, y, 0), pi+a) for x, y, a in ((-1.32, -.15, 1.0), (1.42, -.1, -1.0))]
 def consult():
     s_e.talk(); clear(-2.3, 2.3, .2, 1.5, .03, 1.45, 1.5); w = wood('#5d3820', '#341d0f', '#7d5030', 'execdesk', 0, .28, 1, .35); v = wood('#54321c', '#2f1a0d', '#70472a', 'execdesk2', 2, .34); lt = fabric('#4a3a2e', 'execleather', 200, .5)
     box(2.0, .92, .045, (0, .95, .725), w, r=.01, seg=3); [box(.46, .84, .70, (s*.74, .95, .025), v, r=.006) for s in (-1, 1)]; box(1.05, .03, .55, (0, 1.2, .17), v, r=.004); ch = asset('chair', s_duty.chair); put(ch, (.1, 1.72, 0), .1); [put(ch, (x, y, 0), pi+a) for x, y, a in ((-1.45, -.05, .9), (1.45, -.05, -.9))]

@@ -48,7 +48,7 @@ const touchDown = (o, K) => {
 };
 export const realTool = (file, wide, tall, deep, cx = 0, cz = 0) => () => {
   const big = Math.max(wide, tall, deep), K = 1.95 / Math.max(wide, tall * .95, deep * .9), g = new T.Group(), sh = new T.Mesh(new T.PlaneGeometry(K, K), shade(null)); sh.visible = false; sh.rotation.x = -PI / 2; sh.position.set(-cx * K, -.006, -cz * K); pic('t-' + file + '_sh.webp', false).then(t => { sh.material.uniforms.m.value = t; }).catch(() => { sh.scale.setScalar(0); }); sh.userData.k = 'glow'; sh.renderOrder = 1; g.add(sh); let O = null;
-  island('t-' + file, K, 'room_env.webp').then(o => { const c = touchDown(o, K); if (c) { sh.material.uniforms.c.value = c; sh.material.uniforms.hc.value = 1; } o.position.set(-cx * K, 0, -cz * K); { const b = new T.Box3().setFromObject(o); self.hw = Math.max(b.max.x, -b.min.x); self.hd = Math.max(b.max.z, -b.min.z); } g.add(o); O = o; }).catch(() => missing.push(file));
+  island('t-' + file, K, 'room_env.webp').then(o => { const c = touchDown(o, K); if (c) { sh.material.uniforms.c.value = c; sh.material.uniforms.hc.value = 1; } o.position.set(-cx * K, 0, -cz * K); { const b = new T.Box3().setFromObject(o); self.hw = Math.max(b.max.x, -b.min.x); self.hd = Math.max(b.max.z, -b.min.z); self.hh = b.max.y; self.bb = [b.min.x, b.max.x, b.min.z, b.max.z]; } g.add(o); O = o; }).catch(() => missing.push(file));
   const self = { g, real: 1, K, hw: wide * K / 2, hd: deep * K / 2, rs: Math.min(1, .42 / big) * Math.max(1, .23 / big), seat(v, r = 0) { sh.visible = v; sh.material.uniforms.rr.value = r; sh.material.uniforms.o.value.set(-cx * K, cz * K); }, top: tall * K, fit: 1, wait: () => !O, u() { if (O) O.userData.face(); } }; return self;
 };
 

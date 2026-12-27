@@ -1,0 +1,1 @@
+cd /tmp; for q in "$@"; do set -- $q; (timeout 116 node solid.mjs ${SITE:-/mnt/user-data/outputs/intro-live} ${W:-393} ${H:-760} /tmp/sx$1 $2 "$(echo $3 | tr _ ' ')" - > /tmp/sx$1.log 2>&1; echo "$2 $3 $(grep -c '^ok' /tmp/sx$1.log) ok $(grep 'HIT\|ERR\|rror' /tmp/sx$1.log | cut -c1-300)") & done; wait
