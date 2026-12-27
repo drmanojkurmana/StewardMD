@@ -305,7 +305,11 @@ export async function paperGate(env, uid, input) {
 
   if (paper && now - paper.ts < PAPER_OPEN_MS) {
     let diff = lockDiff(paper.lock, lock);
-    if (!diff && fp && paper.fp && !sameDocument(paper.fp, fp)) diff = "document";
+    // shortcut: the thesis screen sends one call per section with only that section's pages, so slices of one
+    // thesis never fingerprint-match each other; inside a project that already holds its paper the document is
+    // not re-checked. A doctor could swap in a second thesis in the same project; upgrade by fingerprinting the
+    // whole upload on the client and sending it with every section call.
+    if (!diff && fp && paper.fp && kind !== "thesis" && !sameDocument(paper.fp, fp)) diff = "document";
     if (!diff) {
       return { run: true, kind, commit: async () => {
         let dirty = false;

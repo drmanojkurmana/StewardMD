@@ -2932,7 +2932,7 @@
         });
       }
       draftPromise.then(function (resp) {
-        if (resp.status >= 200 && resp.status < 300 && resp.data && resp.data.draft && resp.data.draft.sections) {
+        if (resp.status >= 200 && resp.status < 300 && resp.data && !resp.data.preview && resp.data.draft && resp.data.draft.sections) {
           var secMap = resp.data.draft.sections;
           var fullDraftText = "";
           var draftedHeadings = [];

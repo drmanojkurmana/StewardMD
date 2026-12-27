@@ -90,6 +90,8 @@ test("Starter covers short papers only; credits carry one month, capped at 2x", 
 test("identity lock: edits are free, design/question/data changes are a new paper", () => {
   const a = lockOf("Cohort study", "Vitamin D levels and sepsis mortality in ICU adults", []);
   assert.equal(lockDiff(a, lockOf("Cohort study", "Vitamin D levels and sepsis mortality in adult ICU", [])), null);
+  assert.equal(lockDiff(lockOf("Case Report", "", []), lockOf("Case Report", "", [])), null, "blank question both times");
+  assert.equal(lockDiff(lockOf("Case Report", "", []), lockOf("Case Report", "Rare presentation of Kikuchi disease", [])), null, "question written after the first draft");
   assert.equal(lockDiff(a, lockOf("Randomized Controlled Trial", "Vitamin D levels and sepsis mortality in ICU adults", [])), "design");
   assert.equal(lockDiff(a, lockOf("Cohort study", "Metformin and diabetic foot ulcer healing time", [])), "question");
   const b = lockOf("Cohort study", "Vitamin D levels and sepsis mortality in ICU adults", ["ds1"]);
@@ -150,8 +152,9 @@ test("gate: the same thesis uploaded into a new project is the same paper", asyn
   assert.equal(a.newPaper, true); await a.commit();
   const b = await paperGate(e, "u1", { projectId: "p2", project: proj("Thesis to Journal Article", ""), task: "thesis_to_paper", docText: doc + " revised", deps: entDeps(rec), now: NOW });
   assert.equal(b.run, true); assert.ok(!b.newPaper);
-  const c = await paperGate(e, "u1", { projectId: "p1", project: proj("Thesis to Journal Article", ""), task: "thesis_to_paper", docText: "Topical phenytoin for diabetic foot ulcers: a randomised trial. 80 patients, healing 72.5% vs 45.0%, p=0.01", deps: entDeps(rec), now: NOW });
-  assert.equal(c.block.reason, "changed_document");
+  // The thesis screen drafts section by section, each call carrying only that section's pages: still one paper.
+  const c = await paperGate(e, "u1", { projectId: "p1", project: proj("Thesis to Journal Article", ""), task: "thesis_to_paper", docText: "Discussion. Our mortality of 34.9% matches earlier Indian cohorts of 410 and 1,102 adults", deps: entDeps(rec), now: NOW });
+  assert.equal(c.run, true); assert.ok(!c.newPaper, "a later section is not a new thesis");
 });
 
 test("fixed AI: each plan period adds its allowance to the wallet exactly once", async () => {
