@@ -34,18 +34,19 @@ test("closing the agreement in any way sends nothing, never hangs, and the next 
     const again = b.w.fetch("/api/ai/vision", POST); await tick(); assert.equal(b.open(), true, how); b.agree(); await again; assert.equal(b.sent.length, 1);
   }
 });
-test("an agreement from before the AI clause does not count", async () => {
-  const b = boot({ smd_consent_guest: JSON.stringify({ consentAcceptedAt: "2026-01-01", clinicalAuthorityConfirmedAt: "2026-01-01", privacyPolicyVersion: "2026-08-16", termsVersion: "2026-08-16" }) });
-  const p = b.w.fetch("/api/ai/explain", POST); await tick(); assert.equal(b.sent.length, 0); assert.equal(b.open(), true); b.agree(); await p; assert.equal(b.sent.length, 1);
+test("a doctor who already accepted the Privacy Notice at login is never asked again", async () => {
+  const b = boot({ smd_consent_guest: JSON.stringify({ consentAcceptedAt: "2026-01-01" }) });
+  await b.w.fetch("/api/ai/explain", POST); assert.equal(b.sent.length, 1); assert.equal(b.open(), false);
 });
 test("Off chosen in Settings stays off, even after the tick", async () => {
   const b = boot({ smd_ai_cloud_ok1: "0" }); assert.equal((await (await b.w.fetch("/api/ai/explain", POST)).json()).error, "ai-off");
   b.agree(); assert.equal(b.store.smd_ai_cloud_ok1, "0"); assert.equal(b.sent.length, 0); assert.match(b.toasts[0], /Settings/);
 });
-test("the tick names outside AI services; company names live only in the Privacy Policy, models nowhere in the app", () => {
-  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8"), t = html.slice(html.indexOf('id="splashAckCheckbox"')), label = t.slice(0, t.indexOf("</label>"));
-  assert.match(label, /what I enter in AI features is sent to outside AI services/); assert.doesNotMatch(label, /Runware|Google|Groq|OpenAI|Gemini|DeepSeek/);
-  assert.match(html, /\(Runware, or another AI provider named in this policy\)/); assert.doesNotMatch(SRC, /DeepSeek|Runware runs/);
+test("the AI wording is in the Privacy Policy only; the login text stays as it was, and no AI model is named", () => {
+  const read = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8"), html = read("index.html"), t = html.slice(html.indexOf('id="splashAckCheckbox"')), label = t.slice(0, t.indexOf("</label>"));
+  assert.match(label, /<b>Privacy Notice<\/b>, and understand this is an educational aid/);
+  for (const f of ["index.html", "privacy.html"]) assert.match(read(f), /By accepting the Privacy Notice you agree that what you enter in AI features is sent to these outside AI services/, f);
+  assert.doesNotMatch(SRC, /DeepSeek|Runware runs/);
 });
 test("only requests that reach an outside AI are held", () => {
   const S = boot().w.SMD_AI_PERMISSION.sendsToAi;

@@ -147,7 +147,7 @@
   // ── proactive gate after sign-in + defense-in-depth AI guard ──────────────
   function maybePrompt() {
     if (!P.gateOn() || !isSignedIn()) return;
-    getConsent().then(function (rec) { if (!isCurrent(rec) || aiState() === null) openGate(); });
+    getConsent().then(function (rec) { if (!isCurrent(rec)) openGate(); });
   }
 
   function guardAI() {
@@ -171,11 +171,14 @@
   function aiState() { try { return localStorage.getItem(AI_KEY); } catch (e) { return null; } }
   function setAi(on) { try { localStorage.setItem(AI_KEY, on ? "1" : "0"); } catch (e) {} }
   function sendsToAi(url, method) { url = String(url || ""); return !/^(?:GET|HEAD|OPTIONS|DELETE)?$/i.test(method || "") && AI_RE.test(url) && !AI_SKIP.test(url); }
-  // The permission is part of the login agreement (owner, 2026-12-28): one tick on the first screen, no question of its own.
-  // Not agreed yet: that same screen opens. Closing it sends nothing, and the next request opens it again.
+  // The permission is the Privacy Notice the doctor accepts at login; its AI section says where the text goes
+  // (owner, 2026-12-28: no question of its own). Nobody has accepted yet: that login screen opens, and closing it sends nothing.
   function askAi() {
     if (!_aiAsk) {
-      _aiAsk = new Promise(function (resolve) { _pending.push(function () { resolve(aiState() === "1"); }); openGate(); });
+      _aiAsk = getConsent().then(function (rec) {
+        if (rec && rec.consentAcceptedAt) { setAi(true); return true; }
+        return new Promise(function (resolve) { _pending.push(function () { resolve(aiState() === "1"); }); openGate(); });
+      });
       _aiAsk.then(function () { _aiAsk = null; });
     }
     return _aiAsk;
@@ -232,7 +235,7 @@
         sb.__consentHooked = true;
         sb.addEventListener("click", function () {
           try { recordConsent(false); } catch (e) {}   // optional consent → Settings, default off
-          if (aiState() !== "0") setAi(true);           // the tick names cloud AI; an Off chosen in Settings stays
+          if (aiState() !== "0") setAi(true);           // accepting the Privacy Notice covers cloud AI; an Off chosen in Settings stays
           closeGate();                                  // hide the splash overlay
           resolveAll(true);                             // release any AI/entry waiters
         });
