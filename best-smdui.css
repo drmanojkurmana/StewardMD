@@ -4462,8 +4462,17 @@ html #proPay #ppSubNote{
 html #proPay button{ min-height:var(--smd-touch,48px); }
 
 /* Mesh background (owner 2026-12-25): only SurgX + Ask MaiK by default, changeable in
-   Settings > Display > Background (html[data-mesh-bg]). Light mode only. */
+   Settings > Display > Background (html[data-mesh-bg]). Light mode only.
+   Ask MaiK fix (owner phone screenshot 2026-12-27, plain white sheet): the mesh was
+   painted on SurgX and the "everywhere" list but never on #maikSheet itself — MaiK
+   relied on the WebGL aurora layer alone, so wherever that layer does not paint
+   (plain saved, low power, WebGL unavailable) the solid-sheet rule in appearance.css
+   left the whole screen white. The sheet now carries the mesh in CSS, under the
+   aurora drift; the :not(#_) chain out-specifies the solid-sheet rule. */
 html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #surgxRoot,
+html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_):not(#_),
+html[data-mesh-bg="maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_):not(#_),
+html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_):not(#_),
 html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #surgxRoot,
 html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) :is(
   #homeV2.rnav, #mdOverlay, #dbOverlay, #miOverlay, #abgOverlay, #mcOverlay,
@@ -4481,3 +4490,17 @@ html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) :is(
 }
 html[data-mesh-bg="off"] body:not(.dark):not(.v3-dark) #maikSheet .mk-atmo,
 html[data-mesh-bg="off"] body:not(.dark):not(.v3-dark) #maikSheet::before{ display:none !important; }
+/* MaiK surfaces float over the mesh: header/body/composer/disclaimer transparent,
+   welcome cards frosted glass. Drawer (.maik-side) stays solid (owner 2026-12-27). */
+html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) :is(.maik-hd,.maik-body,.maik-cmp,.maik-disc),
+html[data-mesh-bg="maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) :is(.maik-hd,.maik-body,.maik-cmp,.maik-disc),
+html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) :is(.maik-hd,.maik-body,.maik-cmp,.maik-disc){
+  background:transparent !important;
+}
+html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) .maik-cards,
+html[data-mesh-bg="maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) .maik-cards,
+html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) .maik-cards{
+  background:rgba(255,255,255,.72) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+}
