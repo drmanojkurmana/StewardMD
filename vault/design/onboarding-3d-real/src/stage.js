@@ -66,7 +66,7 @@ export function createStage(canvas) {
       if (a > cap && tier < 3) { slow[tier] = (slow[tier] || 0) + 1; tried = a; good = 0; api.tier = tier + 1; } else if (a < cap - 3.6 && tier > 0) { if (++good > 2 && (slow[tier - 1] || 0) < 2) { good = 0; api.tier = tier - 1; } } else good = 0; },
     light(focusX = 0, focusZ = 0) {
       const h = sky[0], n = uni.night.value; skyU.a.value.copy(sky[1]); skyU.b.value.copy(sky[2]); skyU.c.value.copy(sky[3]); const a = PI * clamp((h - 5.5) / 13.6); const day = h < 19.6; const sx = day ? -cos(a) * 9 : 6, sy = day ? 4 + sin(a) * 7 : 9; const dip = h > 18.9 && h < 20.2 ? Math.abs(h - 19.6) / .65 : 1; sun.position.set(focusX + sx, sy, focusZ + 8); sun.target.position.set(focusX, 0, focusZ); sun.color.copy(sky[4]); sun.intensity = sky[5] * clamp(dip); hemi.color.copy(sky[6]); hemi.groundColor.copy(sky[8]); hemi.intensity = sky[7]; scene.environmentIntensity = mix(.42, .2, clamp(n)); 
-      skyU.s.value.set(day ? mix(.12, .9, clamp((h - 6) / 13)) : .8, day ? .5 + sin(a) * .42 : .8, day ? (h > 18.9 ? clamp((19.6 - h) / .7) : 1) : .75 * clamp((h - 19.6) / .6)); skyU.sc.value.copy(sky[4]);
+      skyU.s.value.set(day ? mix(.12, .9, clamp((h - 6) / 13)) : .8, (day ? .5 + sin(a) * .42 : .8) - (api.sunDrop || 0), day ? (h > 18.9 ? clamp((19.6 - h) / .7) : 1) : .75 * clamp((h - 19.6) / .6)); skyU.sc.value.copy(sky[4]);
       const t = uni.time.value; clouds.forEach(m => { const u = m.userData; m.position.set(((u.x + t * u.v + 14) % 28) - 14, u.y, u.z); m.material.color.copy(sky[3]).lerp(WHT, mix(.62, .1, clamp(n))).multiplyScalar(mix(1.05, .95, clamp(n))); }); comp.uniforms.dim.value = mix(1, 1.12, clamp(n));
     },
     dust: stepDust, jar(k) { jarK = k; },

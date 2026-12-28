@@ -130,7 +130,7 @@ main:not(.dock) .nav{height:40px;margin-bottom:6px}main:not(.dock) h1{font-size:
 main:not(.dock) #body{gap:12px;padding:16px 16px max(16px,calc(var(--sab,env(safe-area-inset-bottom,0px)) + 6px))}main:not(.dock) .cta{min-height:48px;font-size:16px;border-radius:24px;padding:0 18px 0 20px;box-shadow:none}main:not(.dock) .ghost2{min-height:48px;font-size:15px;padding:0 16px;border-radius:24px}main:not(.dock) .chip{font-size:14.5px;min-height:44px}.slide{height:60px}.knob{height:48px;width:76px}
 .room:not(.dock):not(.wide) .ttl{width:fit-content;padding:6px 14px 7px;border-radius:18px;margin-left:-6px;background:#0e211f99;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 /* the controls come in softly once the camera has settled */
-#head,#sheet{transition:opacity .7s ease,height .43s var(--e)}
+#head,#sheet{transition:opacity .7s ease,height .43s var(--e)}main.intro #head,main.intro #sheet{opacity:0;transition:none}.pre main.dock[data-step="1"]:not(.room) .ttl{max-width:calc(100% - 24px)!important;align-content:start}.pre main.dock[data-step="1"]:not(.room) .ttl h1{line-height:44px;min-height:44px}.pre main.dock[data-step="1"]:not(.room) .ttl p{margin-top:8px}
 </style></head><body>
 <main><div id="boot"><svg viewBox="0 0 44 80" fill="none" stroke="none"><rect x="2" y="2" width="40" height="76" rx="20" fill="#fffaf0"/><path d="M2 40V22a20 20 0 0 1 40 0v18z" fill="#0d6b63"/><path d="M2 40h40" stroke="#d9a55b" stroke-width="4"/></svg></div>
 <canvas role="img" aria-label="A small 3D world for each kind of doctor. Use the buttons to explore."></canvas>

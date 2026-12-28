@@ -25,5 +25,5 @@ export function makePill() {
   const print = new T.Mesh(ge, new T.MeshBasicMaterial({ map, transparent: true, color: '#f6ead6', depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); print.renderOrder = 2; low.add(print);
   return { g, print, u(o, spin) { // o: 0 closed, 1 gone. A twist, a small pop, then the two halves slide apart along their own length
     const turn = ease(clamp(o / .3)), part = ease(clamp((o - .14) / .62)), pop = sin(clamp(o / .22) * PI) * .05; g.visible = o < .985;
-    low.rotation.y = spin + turn * PI * .5; up.rotation.y = -turn * .6; up.position.y = pop + part * 7.2; low.position.y = -pop - part * 6.4; up.rotation.z = part * -.18; low.rotation.z = part * -.14; U.a.value = 1 - part * .75; } };
+    low.rotation.y = spin + turn * PI * .5; up.rotation.y = -turn * .6; up.position.y = pop + part * 7.2; low.position.y = -pop - part * 11; up.rotation.z = part * -.18; low.rotation.z = part * -.14; U.a.value = 1 - part * .75; } };
 }

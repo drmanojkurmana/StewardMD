@@ -23,7 +23,7 @@
   "use strict";
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
   var WORLD = true, READY_MS = 25000, ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
-  var SRC = "/onboard-3d-world.html?v=ob3w2", LITE = "/onboard-3d.html?v=ob3d2-capsule1", LIST = "/onboard-3d-pack.json?v=ob3w1";
+  var SRC = "/onboard-3d-world.html?v=ob3w3", LITE = "/onboard-3d.html?v=ob3d2-capsule1", LIST = "/onboard-3d-pack.json?v=ob3w1";
   var MEDIA = "https://media.stewardmd.in/onboard-3d/", STORE = "smd-ob3d-v1", KEY = "https://stewardmd.in/__smd_ob3d/";
 
   /* ================= pure ================= */
@@ -180,6 +180,8 @@
       L + " .k{pointer-events:auto;min-width:88px;height:44px;margin:0;padding:0 20px;border:0;background:none;color:rgba(255,255,255,.86);font:600 14px/44px inherit;font-family:inherit;font-size:14px;font-weight:600}" +
       L + " .f{position:absolute;left:0;right:0;bottom:calc(34px * var(--z,1));transform:scale(var(--z,1));transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;gap:6px}" +
       L + " .f span{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.45)}" + L + " .f img{height:53px;width:auto;object-fit:contain}" +
+      L + " .bg{position:absolute;inset:0;background:" + BACK + "}" +
+      "html.smd-ob3d-on #smdOb2Pre button{color:#fff!important;border-color:rgba(255,255,255,.3)!important;background:linear-gradient(180deg,rgba(36,64,62,.86),rgba(14,33,31,.84))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 20px rgba(0,0,0,.24)!important}" +
       L + " .g{transition:opacity .22s ease}" + L + ".go .g{opacity:0}" + L + ".go .m svg{filter:none}" +
       "@media (max-height:520px){" + L + " .f{display:none}}";
     D.head.appendChild(st);
@@ -208,27 +210,29 @@
       : s.trouble === "lost" ? "The connection was lost at " + mb(s.got) + " MB. Trying again."
       : "Downloading your 3D tour: " + mb(s.got) + " of " + mb(s.total) + " MB");
   }
-  // The logo leaves its place, lands on the capsule's own printed logo, and the scene opens in a circle around it.
+  // The capsule grows out from behind the logo and carries it to its place, where it becomes the capsule's own printed logo.
   // at(): where that printed logo is right now ({x, y, h, turn}); asked again on every frame, so the two meet even while the capsule moves.
   function reveal(at) {
-    // to(false): the capsule's own print waits until the logo has landed, so there is only ever one
-    function to(show) { try { return typeof at === "function" ? at(show) : at || null; } catch (e) { return null; } }
+    // to(false, go): the capsule's own print waits until the logo has landed, so there is only ever one; go moves the capsule with it
+    function to(show, go) { try { return typeof at === "function" ? at(show, go) : at || null; } catch (e) { return null; } }
     var l = loader, f = frame, b = box; loader = null; if (!l || !f) return;
     var m = l.querySelector(".m"), r = m.getBoundingClientRect(), o = b.getBoundingClientRect(), z = o.width / b.offsetWidth || 1;
-    var cx = (r.left + r.width / 2 - o.left) / z, cy = (r.top + r.height / 2 - o.top) / z, W = b.clientWidth, H = b.clientHeight, R = Math.ceil(Math.sqrt(Math.pow(Math.max(cx, W - cx), 2) + Math.pow(Math.max(cy, H - cy), 2))) + 4;
-    if (reduced() || !to() || !m.animate) { f.style.clipPath = f.style.webkitClipPath = "none"; l.classList.add("go"); l.style.transition = "opacity .2s"; l.style.opacity = "0"; G.setTimeout(function () { l.remove(); }, 260); return; }
+    var cx = (r.left + r.width / 2 - o.left) / z, cy = (r.top + r.height / 2 - o.top) / z, first = to(false);
+    function open1() { f.style.clipPath = f.style.webkitClipPath = "none"; }
+    if (reduced() || !first || !m.animate) { to(true); open1(); l.classList.add("go"); l.style.transition = "opacity .2s"; l.style.opacity = "0"; G.setTimeout(function () { l.remove(); }, 260); return; }
     var ink = 0; try { var g = m.querySelector("svg"), q = 1e9, w = -1e9; [].forEach.call(g.querySelectorAll(".sbs-fill").length ? g.querySelectorAll(".sbs-fill") : g.querySelectorAll("path"), function (e) { var x = e.getBBox(); q = Math.min(q, x.y); w = Math.max(w, x.y + x.height); }); ink = (w - q) / g.viewBox.baseVal.height * 107; } catch (e) {}
-    var EASE = "cubic-bezier(.62,.02,.22,1)", MS = 950, Z = parseFloat(l.style.getPropertyValue("--z")) || 1, t0 = 0, last = to(false); l.classList.add("go");
-    f.style.clipPath = f.style.webkitClipPath = "circle(0px at " + cx + "px " + cy + "px)"; void f.offsetWidth;
-    f.style.transition = "clip-path " + MS + "ms " + EASE + " 160ms,-webkit-clip-path " + MS + "ms " + EASE + " 160ms";
-    f.style.clipPath = f.style.webkitClipPath = "circle(" + R + "px at " + cx + "px " + cy + "px)";
+    // One move, one easing: the green gives way to the sky under the logo while the capsule grows out from behind it and carries it to its place.
+    var MS = 1350, Z = parseFloat(l.style.getPropertyValue("--z")) || 1, t0 = 0, last = first, bg = D.createElement("div"); bg.className = "bg"; l.insertBefore(bg, l.firstChild); l.classList.add("go"); open1();
+    to(false, { x: cx, y: cy, e: 0, k: 0 });
     G.requestAnimationFrame(function step() {
-      if (box !== b) return; var t = G.performance.now(); t0 = t0 || t; var u = Math.max(0, Math.min(1, (t - t0 - 120) / MS)), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2, a = last = to(t - t0 >= MS + 120) || last;
+      if (box !== b) return; var t = G.performance.now(); t0 = t0 || t; var u = Math.max(0, Math.min(1, (t - t0 - 180) / MS)), e = u * u * u * (u * (u * 6 - 15) + 10), k = Math.pow(e, .42), done = u >= 1;
+      var a = last = to(done, done ? null : { x: cx, y: cy, e: e, k: k }) || last;
+      bg.style.opacity = String(1 - Math.min(1, e / .5));
       m.style.transform = "translate(" + (a.x - cx) * e / Z + "px," + (a.y - cy) * e / Z + "px) rotate(" + (a.turn || 0) * e + "rad) scale(" + (1 + (a.h / Z / (ink || 88) - 1) * e) + ")";
-      if (t - t0 < MS + 120) return G.requestAnimationFrame(step);
-      if (!m.done) { m.done = t; try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.light) G.SMD_HAPTICS.light(); } catch (x) {} }
+      if (!done) return G.requestAnimationFrame(step);
+      if (!m.done) { m.done = t; bg.remove(); try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.light) G.SMD_HAPTICS.light(); } catch (x) {} }
       var o1 = 1 - (t - m.done) / 240; m.style.opacity = String(Math.max(0, o1)); if (o1 > 0) return G.requestAnimationFrame(step);
-      G.setTimeout(function () { l.remove(); }, 0); f.style.transition = ""; f.style.clipPath = f.style.webkitClipPath = "none";
+      G.setTimeout(function () { l.remove(); }, 0);
     });
   }
   // The start-up screen lifts first (its own time, unchanged); only then does the logo move.
@@ -240,7 +244,7 @@
     D.body.appendChild(p); var c = G.getComputedStyle(p), r = { top: parseFloat(c.paddingTop) || 0, bottom: parseFloat(c.paddingBottom) || 0 }; p.remove(); return r;
   }
   function close() {
-    G.clearTimeout(timer); G.clearTimeout(slowTimer); loader = null; if (watch) { watch.disconnect(); watch = null; }
+    G.clearTimeout(timer); G.clearTimeout(slowTimer); loader = null; D.documentElement.classList.remove("smd-ob3d-on"); if (watch) { watch.disconnect(); watch = null; }
     if (load) { load.stop(); load = null; }
     if (box) {
       var b = box, f = frame; box = frame = null; try { delete G.SMD_OB3D_HOST; } catch (e) { G.SMD_OB3D_HOST = null; }
@@ -284,6 +288,7 @@
       frame.onload = function () { try { frame.contentWindow.addEventListener("error", function () { if (!up) end(null); }); } catch (e) { end(null); } };
       frame.onerror = function () { end(null); };
       function begin() { timer = G.setTimeout(function () { if (!up) end(null); }, READY_MS); frame.src = world ? SRC : LITE; }
+      if (world) D.documentElement.classList.add("smd-ob3d-on");
       box.appendChild(frame); D.body.appendChild(box); fit(); showLoader();
       if (G.MutationObserver) { watch = new G.MutationObserver(fit); watch.observe(D.documentElement, { attributes: true, attributeFilter: ["style"] }); }
       if (!world) { say("Opening"); bar(1); return begin(); }
