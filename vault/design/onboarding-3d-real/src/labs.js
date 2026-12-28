@@ -9,7 +9,7 @@ export const LAB = { 'Neûron': neuron };
 export function early(n) { if (n !== 'Neûron') return; nr ||= (window.NEURON_LOADER ? Promise.resolve() : add('/neuron-loader.js')).then(() => window.NEURON_LOADER.load()).then(() => { if (!window.NEURON?._labs?.words) throw new Error('no lab'); }); nr.catch(() => { nr = null; }); bm ||= import(BRAIN); bm.catch(() => { bm = null; }); return Promise.all([nr, bm]); }
 
 function neuron(root, foot, hooks) {
-  let dead = false, B = null, timers = [], n = 0, seen = {}, told = 0; const later = (f, ms) => timers.push(setTimeout(() => dead || f(), ms));
+  let dead = false, B = null, timers = [], n = 0, taps = 0, seen = {}, told = 0; const later = (f, ms) => timers.push(setTimeout(() => dead || f(), ms));
   root.innerHTML = `<p class="sit">Opening the Lesion Lab</p><p class="lt"></p><div class="lab wait"><div id="smdNeuron"><div class="lb"></div><div class="lp"><div class="lf"></div><q class="lq" hidden></q></div></div><p class="ask"></p><ul class="sg" role="status"><li class="mo">No signs yet.</li></ul></div><p class="src"></p>${foot}`;
   const $ = q => root.querySelector(q), sit = $('.sit'), lab = $('.lab'), fig = $('.lf'), ask = $('.ask'), sg = $('.sg'), q = $('.lq'), tag = $('.lt');
   const M = () => window.NEURON_MODELS.lesion, PT = () => window.NEURON_PATIENT, tr = x => window.NEURON._internal.t(x);
@@ -29,11 +29,11 @@ function neuron(root, foot, hooks) {
     const w = O.includes('broca') ? '"Water... me... water."' : O.includes('wernicke') ? '"The table went blue for the running, you know, all of them."' : ''; q.hidden = !w; q.textContent = w; return S; } // the two lines are the Lesion Lab's own
   function cut(x) {
     const m = M(); if (dead || !m.SPOTS[x.spot]) return; timers.forEach(clearTimeout); timers = []; hap('heavy'); lab.classList.add('hit'); root.classList.add('labhit');
-    B.show({ level: 'cortex', side: x.side, on: x, truth: null, tap: true }); const X = m.lesion(x.spot, x.side, 'late'), W = window.NEURON._labs.words(X), S = scenes(X); if (!seen[x.spot]) { seen[x.spot] = 1; n++; }
+    B.show({ level: 'cortex', side: x.side, on: x, truth: null, tap: true }); const X = m.lesion(x.spot, x.side, 'late'), W = window.NEURON._labs.words(X), S = scenes(X); taps++; if (!seen[x.spot]) { seen[x.spot] = 1; n++; }
     tag.textContent = NAME[x.spot] + ', ' + (x.side === 'L' ? 'left' : 'right') + ' side';
-    sg.innerHTML = W.slice(0, 3).map((w, i) => `<li style="--i:${i}">${tr(w.t)}</li>`).join('') + (W.length > 3 ? `<li class="mo" style="--i:3">and ${W.length - 3} more signs</li>` : '');
+    sg.innerHTML = W.slice(0, 3).map((w, i) => `<li style="--i:${i}">${tr(w.t)}</li>`).join('') + (W.length > 3 ? `<li class="mo" style="--i:3">and ${W.length - 3} more sign${W.length > 4 ? 's' : ''}</li>` : '');
     sit.textContent = n < 2 ? 'See what he lost? Now touch another place.' : 'Each place takes away something else.'; hooks.touch(false);
-    S[0](); S.slice(1).forEach((f, i) => later(f, 3600 * (i + 1))); hooks.size(); if (n >= 2 && !told) later(() => { told = 1; hooks.done(); }, 2600 + 3600 * (S.length - 1));
+    S[0](); S.slice(1).forEach((f, i) => later(f, 3600 * (i + 1))); hooks.size(); if (!told) later(() => { told = 1; hooks.done(); }, (n >= 2 || taps > 2 ? 2600 : 11000) + 3600 * (S.length - 1)); // one lesion and a rest is enough: nobody is kept here
   }
   const NAME = { 'mca-sup': 'Middle cerebral artery, upper division', aca: 'Anterior cerebral artery', parietal: 'Parietal lobe', temporal: 'Temporal lobe, back part', occipital: 'Occipital lobe' }; // as in the lab
   const slow = setTimeout(() => { if (!dead && !B) fail(); }, 25000);
