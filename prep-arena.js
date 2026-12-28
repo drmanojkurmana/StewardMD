@@ -294,7 +294,7 @@
       var r = root(), els = r ? r.querySelectorAll("[data-cd]") : [];
       if (!els.length) { G.clearInterval(A.cd); A.cd = 0; return; }
       var now = Date.now();
-      for (var i = 0; i < els.length; i++) { var ev = evById(els[i].getAttribute("data-cd")); if (ev) els[i].textContent = eventLine(ev, now); }
+      for (var i = 0; i < els.length; i++) { var ev = evById(els[i].getAttribute("data-cd")); if (ev) els[i].textContent = /pn-dy-cdv/.test(els[i].className || "") ? countdown(Math.max(0, ev.start - now)) : eventLine(ev, now); }
     }, 1000);
   }
 
@@ -500,9 +500,13 @@
     return '<section class="pn-daily" id="pnDaily" aria-label="The Daily">' + dailyCardInner() + "</section>";
   }
   function dailyCardInner() {
-    var now = Date.now(), lab = "The Daily \u00b7 7 to 11 pm \u00b7 20 questions";
-    var shell = function (line, act, v, attr, cls) {
-      return '<button type="button" class="pn-next pn-daily-b' + (cls ? " " + cls : "") + '" data-act="' + act + '"' + (v ? ' data-v="' + esc(v) + '"' : "") + '><span class="pn-ri" aria-hidden="true">' + H.ico("bolt") + '</span><span class="pn-rb"><small>' + esc(lab) + "</small><b" + (attr || "") + ">" + esc(line) + "</b></span>" + H.ico("chev") + "</button>";
+    var now = Date.now();
+    /* Editorial ticket (owner pick Daily A, 2026-12-29): time block, title, countdown right. */
+    var shell = function (line, act, v, attr, cls, cd) {
+      var right = cd ? '<span class="pn-dy-cd"><small>' + esc(cd[0]) + '</small><b class="pn-dy-cdv"' + (attr || "") + ">" + esc(cd[1]) + "</b></span>" : H.ico("chev");
+      return '<button type="button" class="pn-next pn-daily-b' + (cls ? " " + cls : "") + '" data-act="' + act + '"' + (v ? ' data-v="' + esc(v) + '"' : "") +
+        '><span class="pn-dy-time" aria-hidden="true"><b>7\u201311</b><small>pm</small></span>' +
+        '<span class="pn-rb"><small class="pn-dy-k">The Daily</small><b>20 questions</b><span class="pn-dy-meta">' + esc(line) + "</span></span>" + right + "</button>";
     };
     if (!online()) return shell("Needs a connection", "a-daily");
     if (!user()) return shell("Sign in to take tonight's Daily", "a-daily");
@@ -511,7 +515,7 @@
     if (d.k === "result") return shell("Tonight's result is ready", "a-dres", d.ev.id, null, "res");
     if (d.k === "done") return shell(eventLine(d.ev, now), "a-dshare", d.ev.id, ' data-cd="' + esc(d.ev.id) + '"');
     if (d.k === "live") return shell(d.ev.started ? "In progress, resume" : "Open now till 11 pm", "a-daily", null, null, "live");
-    if (d.k === "soon") return shell(eventLine(d.ev, now), "a-daily", null, ' data-cd="' + esc(d.ev.id) + '"');
+    if (d.k === "soon") return shell("Same set for everyone tonight", "a-daily", null, ' data-cd="' + esc(d.ev.id) + '"', null, ["Starts in", countdown(d.ev.start - now)]);
     return "";
   }
   function paintDailyCard() { var el = root() && root().querySelector("#pnDaily"); if (el) { el.innerHTML = dailyCardInner(); tick(); } }
