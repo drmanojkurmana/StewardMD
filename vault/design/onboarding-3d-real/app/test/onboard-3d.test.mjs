@@ -15,7 +15,7 @@ test("every building, room and corridor the page can walk into is in the app, wh
 });
 test("every tool in the app has its own real object, and the six buildings are there", () => {
   const has = new Set(readdirSync(ob("models"))), h = rd("home.js"), a0 = h.indexOf("var HOME_TOOLS = ["), app = [...h.slice(a0, h.indexOf("\n  ];", a0)).matchAll(/^\s*\{ act: "(\w+)"/gm)].map((m) => m[1]);
-  const acts = [...src("data.js").matchAll(/\['([a-z0-9]+)', '[^']+'\]/g)].map((m) => m[1]); assert.deepEqual([...acts].sort(), [...app].sort(), "every tool in the app has its place here");
+  const acts = [...src("data.js").split("export const ROOMS")[0].matchAll(/\['([a-z0-9]+)', '[^']+'\]/g)].map((m) => m[1]); assert.deepEqual([...acts].sort(), [...app].sort(), "every tool in the app has its place here");
   for (const a of app) for (const f of [`t-${a}2.bin`, `t-${a}.webp`, `t-${a}_sh.webp`]) assert.ok(has.has(f), f);
   for (const b of ["college", "hospital", "hospnight", "phc", "tower", "clinic", "cancer"]) for (const f of [b + "2.bin", b + ".webp", b + "_env.webp"]) assert.ok(has.has(f), f);
 });

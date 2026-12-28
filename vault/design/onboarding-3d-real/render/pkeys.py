@@ -14,11 +14,12 @@ else: POSE = None
 KEYS = {f'k{i:02d}': (s, 0) for i, s in enumerate(ST)}; KEYS.update({'d0': (len(PATH)-1, .01, 0, -24), 'e0': (0, .01, 0, 0)} if len(PATH) == 4 else {}); KEYS.update({f'{a}{i}': (q, 0, y) for i, q in enumerate(SD) for a, y in (('a', 38), ('b', -38))})   # a, b: looking to the left and right
 HF = 44
 if POSE: KEYS = {k_: (0, 0) for k_ in POSE}; HF, ASP = 68, 1.25
+XP = json.load(open(f'/home/user/roam/{NAME}_x.json')) if os.path.exists(f'/home/user/roam/{NAME}_x.json') else {}; KEYS = {**{k_: (0, 0) for k_ in XP}, **KEYS}   # x: standpoints for walking about freely
 FN(); noglare(); S = bpy.context.scene; meta = {'path': PATH, 'hfov': HF, 'keys': {}}; t0 = time.time()
 def place(nm):
-    s, off, yw, pt = (*KEYS[nm], 0, 0)[:4]; p, t = [Vector(q) for q in POSE[nm]] if POSE else at(s); hf, asp = HF, ASP
+    s, off, yw, pt = (*KEYS[nm], 0, 0)[:4]; p, t = [Vector(q) for q in (XP[nm] if nm in XP else POSE[nm])] if POSE or nm in XP else at(s); hf, asp = (86 if NAME[:2] == 'gh' else 80, 1.0) if nm in XP else (HF, ASP)
     if nm == 'e0': p = p+Vector((-.1, -1.25, .05)); t = Vector((p.x-.9, p.y+5, p.z-.75)); hf, asp = 82, 1.3
-    p = p+Vector((off, 0, 0)); t = p+Matrix.Rotation(np.radians(yw), 3, 'Z')@(t-p); t.z += np.tan(np.radians(pt))*(t-p).to_2d().length; o = camera(tuple(p), tuple(t), hf, level=False); bpy.context.view_layer.update(); f = 1/np.tan(np.radians(hf/2)); meta['keys'][nm] = {'s': s, 'off': off, 'yaw': yw, 'cam': [list(r) for r in o.matrix_world], 'f': f, 'asp': asp}; return o
+    p = p+Vector((off, 0, 0)); t = p+Matrix.Rotation(np.radians(yw), 3, 'Z')@(t-p); t.z += np.tan(np.radians(pt))*(t-p).to_2d().length; o = camera(tuple(p), tuple(t), hf, level=False); bpy.context.view_layer.update(); f = 1/np.tan(np.radians(hf/2)); meta['keys'][nm] = {**({'x': 1} if nm in XP else {}), 's': s, 'off': off, 'yaw': yw, 'cam': [list(r) for r in o.matrix_world], 'f': f, 'asp': asp}; return o
 ov = bpy.data.materials.new('zz'); ov.use_nodes = True; n = N(ov.node_tree); o_ = next(x for x in n.n if x.type == 'OUTPUT_MATERIAL'); z = n('ShaderNodeCameraData').outputs['View Z Depth']; e = n('ShaderNodeEmission', {0: n.math('DIVIDE', .5, z)}); n.l.new(e.outputs[0], o_.inputs[0])
 def depth(out, px):
     vl = bpy.context.view_layer; c = S.cycles; r = S.render; v = S.view_settings; w = S.world; vis = [o for o in S.objects if o.type == 'LIGHT' or o.name.startswith(('fog', 'pane'))]; vl.material_override = ov; S.world = None; [setattr(o, 'hide_render', True) for o in vis]; keep = (v.view_transform, v.look, v.exposure); v.look = 'None'; v.view_transform = 'Raw'; v.exposure = 0; c.samples = 1; c.use_adaptive_sampling = False; c.use_denoising = False; fw = c.pixel_filter_type; c.pixel_filter_type = 'BOX'; c.filter_width = .01; r.resolution_x, r.resolution_y = px, round(px*meta['keys'][nm]['asp']); r.image_settings.color_mode = 'BW'; r.image_settings.color_depth = '16'; r.filepath = out; bpy.ops.render.render(write_still=True)
@@ -27,14 +28,14 @@ for nm in (WH or KEYS):
     place(nm)
     if (len(ARG) > 3 and ARG[3] == 'none'): continue
     if os.path.exists(f'{OUT}/{nm}.png') and os.path.exists(f'{OUT}/{nm}_z.png'): continue
-    s = KEYS[nm][0]; ex = EXP; meta['keys'][nm]['exp'] = ex; k.render(f'{OUT}/{nm}.png', (wx := PX if len(KEYS[nm]) < 3 else PX*3//4, round(wx*meta['keys'][nm]['asp'])), SPP, exposure=ex); depth(f'{OUT}/{nm}_z.png', max(360, wx*2//3)); json.dump(meta, open(f'{OUT}/keys.json', 'w')); print('KEY', nm, round(time.time()-t0), flush=True)
+    s = KEYS[nm][0]; ex = EXP; meta['keys'][nm]['exp'] = ex; k.render(f'{OUT}/{nm}.png', (wx := PX*2 if nm in XP else PX if len(KEYS[nm]) < 3 else PX*3//4, round(wx*meta['keys'][nm]['asp'])), SPP, exposure=ex); depth(f'{OUT}/{nm}_z.png', max(360, wx//2 if nm in XP else wx*2//3)); json.dump(meta, open(f'{OUT}/keys.json', 'w')); print('KEY', nm, round(time.time()-t0), flush=True)
 [place(nm) for nm in KEYS]; json.dump(meta, open(f'{OUT}/keys.json', 'w'))
 if 'geo' in ARG:
     import bmesh, re
     dg = bpy.context.evaluated_depsgraph_get(); raw, items = {}, []
     for i in dg.object_instances:
         o = i.object.original
-        if i.object.type not in ('MESH', 'CURVE', 'FONT') or i.object.hide_render or o.name.startswith(('fog', 'pane')): continue
+        if i.object.type not in ('MESH', 'CURVE', 'FONT') or i.object.hide_render or o.name.startswith(('fog', 'pane')) or o.get('bg') or (i.parent and i.parent.original.get('bg')): continue
         items.append((o, i.matrix_world.copy()))
     for o, w in items:
         if o.name not in raw:
@@ -68,6 +69,7 @@ if 'geo' in ARG:
             me.calc_loop_triangles(); v = np.empty(len(me.vertices)*3, np.float32); me.vertices.foreach_get('co', v); f = np.empty(len(me.loop_triangles)*3, np.int32); me.loop_triangles.foreach_get('vertices', f); dec[on] = (v.reshape(-1, 3), f)
         v, f = dec[on]; M = np.array(w); q = v@M[:3, :3].T+M[:3, 3]; P.append(q); T.append(np.full(len(q), 4 if nm == 'water' else 2 if re.search('lawn|paving', nm) else 1 if nm == 'palmleaf' else 0, np.uint8)); I.append(f+base); base += len(q)
         cnt[nm] += len(f)//3
+    if NAME[:2] == 'gh': q = [(-95, -46.5, -.4), (95, -46.5, -.4), (95, -46.5, 17), (-95, -46.5, 17)]; P.append(np.array(q, float)); T.append(np.full(4, 5, np.uint8)); I.append(np.array([0, 1, 2, 0, 2, 3])+base); base += 4   # 5: the far view
     P, T, I = np.concatenate(P), np.concatenate(T), np.concatenate(I); print('solid', len(P), len(I)//3, cnt.most_common(14), flush=True)
     LB, LI = [], {}
     blob = b''; head = {'nv': len(P), 'ni': len(I), 'leaves': {}}

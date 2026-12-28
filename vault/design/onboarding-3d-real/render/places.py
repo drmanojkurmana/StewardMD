@@ -19,14 +19,24 @@ def clear(x0, x1, y0, y1, z0, z1, big=1.2):   # takes away what stands in this b
         if x0 < c.x < x1 and y0 < c.y < y1 and z0 < c.z < z1 and max(hi-lo) < big: bpy.data.objects.remove(o); n += 1
     print('cleared', n, flush=True)
 def keep_lamp(fn, *a): return fn(*a)
+def softfill():   # the lamps that fill a room never show as pale squares in its window glass
+    for o in bpy.context.scene.objects:
+        if o.type == 'LIGHT' and o.data.type == 'AREA': o.visible_glossy = False; o.visible_transmission = False
+def sweep(x0, x1, y0, y1, z):   # takes grouped things (stethoscope, tea) off a table so the tools have it to themselves
+    D(); dg = bpy.context.evaluated_depsgraph_get(); L = set()
+    for i in dg.object_instances:
+        if not i.is_instance or i.object.type != 'MESH' or not i.parent: continue
+        P = [i.matrix_world @ Vector(c) for c in i.object.bound_box]; c = sum(P, Vector())/8
+        if x0 < c.x < x1 and y0 < c.y < y1 and z-.02 < c.z < z+.2: L.add(i.parent.original.name)
+    [bpy.data.objects.remove(bpy.data.objects[n]) for n in L]; print('SWEPT', len(L))
 def ward():
-    s_a.ward(); clear(-.30, .84, 4.18, 4.85, .781, 1.6); clear(-.45, .5, 4.25, 4.5, .781, .9); area((0, 3.2, 2.9), (0, 4.6, .8), (1.2, .6), 14, '#ffd9ab')
+    s_a.ward(); clear(-.30, .84, 4.18, 4.85, .781, 1.6); clear(-.45, .5, 4.25, 4.5, .781, .9); sweep(-.3, .6, 4.18, 4.8, .782); area((0, 3.2, 2.9), (0, 4.6, .8), (1.2, .6), 14, '#ffd9ab'); softfill()
 def duty():
     s_duty.build(); clear(-.52, .86, .9, 1.72, .762, 1.5); clear(-.35, 1.3, -.5, .93, .02, 1.4, 1.6)
 def er():
     s_a.er(); world((.50, .66, .92), 1.5); sun(38, 205, 5.0, '#ffe6c2', .6); st = metal('#c9cdcf', .25, 'ertable'); box(1.55, .62, .03, (.1, -.80, .90), st, r=.006); box(1.5, .56, .02, (.1, -.80, .28), st, r=.004); [cyl(.016, .90, (.1+a*.72, -.80+b*.27, 0), st) for a in (-1, 1) for b in (-1, 1)]; area((.1, -1.6, 2.8), (.1, -.8, .9), (1, .6), 10, '#fff4e6')
 def clinic():
-    s_d.clinic(); clear(-.52, .74, .55, 1.27, .772, 1.5); clear(-.9, 1.0, -.45, .5, .02, 1.3, 1.4); ch = asset('chair', s_duty.chair); [put(ch, (x, y, 0), pi+a) for x, y, a in ((-1.32, -.15, 1.0), (1.42, -.1, -1.0))]
+    s_d.clinic(); clear(-.95, .74, .55, 1.27, .772, 1.6); sweep(-.4, .6, .55, 1.27, .772); clear(-.9, 1.0, -.45, .5, .02, 1.3, 1.4); ch = asset('chair', s_duty.chair); [put(ch, (x, y, 0), pi+a) for x, y, a in ((-1.32, -.15, 1.0), (1.42, -.1, -1.0))]; softfill()
 def consult():
     s_e.talk(); clear(-2.3, 2.3, .2, 1.5, .03, 1.45, 1.5); w = wood('#5d3820', '#341d0f', '#7d5030', 'execdesk', 0, .28, 1, .35); v = wood('#54321c', '#2f1a0d', '#70472a', 'execdesk2', 2, .34); lt = fabric('#4a3a2e', 'execleather', 200, .5)
     box(2.0, .92, .045, (0, .95, .725), w, r=.01, seg=3); [box(.46, .84, .70, (s*.74, .95, .025), v, r=.006) for s in (-1, 1)]; box(1.05, .03, .55, (0, 1.2, .17), v, r=.004); ch = asset('chair', s_duty.chair); put(ch, (.1, 1.72, 0), .1); [put(ch, (x, y, 0), pi+a) for x, y, a in ((-1.45, -.05, .9), (1.45, -.05, -.9))]
@@ -95,8 +105,9 @@ def wing(st='gov'):   # one lamp-lit corridor for the whole hospital: a named do
             box(.14, 2*WD, H-WH_, (s*(WX+.07), y, z+WH_), up_, r=0); [box(.19, .07, WH_+.07, (s*(WX+.055), y+q*(WD+.035), z), fr, r=.006) for q in (-1, 1)]; box(.19, 2*WD+.14, .07, (s*(WX+.055), y, z+WH_), fr, r=.006)
             for q in (-1, 1): yc = y+q*WD/2; box(.045, WD-.006, WH_-.012, (s*(WX+.05), yc, z+.006), lf, r=.002); box(.004, WD-.04, .26, (s*(WX+.0265), yc, z+.03), stl, r=0); box(.004, .22, .62, (s*(WX+.0265), yc, z+1.42), stl, r=.0); box(.004, .17, .57, (s*(WX+.0245), yc, z+1.445), gl_, r=0); box(.004, .09, .30, (s*(WX+.0265), y+q*.10, z+.98), stl, r=0)
             nm = DOORS[i][1]; col = red if i == 0 else blue; w_ = .30+.088*len(nm); box(.03, w_, .24, (s*(WX-.015), y, z+WH_+.17), col, r=.008); text(nm, .115, (s*(WX-.032), y, z+WH_+.25), wt, rot=(pi/2, 0, -s*pi/2), depth=.003)
-            f_ = min(1.12, .22+.062*len(nm)); xs = s*(WX-.03-f_/2); box(f_, .03, .20, (xs, y-WD-.30, z+2.58), col, r=.006); [text(nm, .078, (xs, y-WD-.30-.0175*g_, z+2.645), wt, rot=(pi/2, 0, 0 if g_ > 0 else pi), depth=.002) for g_ in (1, -1)]; box(.05, .02, .02, (s*(WX-.02), y-WD-.30, z+2.72), stl, r=0)
+            f_ = min(1.12, .22+.062*len(nm)); xs = s*(WX-.03-f_/2); box(f_, .03, .20, (xs, y-WD-.30, z+2.58), col, r=.006); [text(nm, .078, (xs, y-WD-.30-.0175*g_, z+2.645), wt, rot=(pi/2, 0, 0 if g_ > 0 else pi), depth=.002) for g_ in (1, -1)]; box(.05, .02, .02, (s*(WX-.02), y-WD-.30, z+2.72), stl, r=0); i % 4 == 1 and mark(.13, (s*(WX-.012), y-WD-.62, z+1.62), (pi/2, 0, -s*pi/2), depth=.004)
     box(2*WX, .14, H, (0, end+.07, z), up_, r=0); box(2*WX, .012, 1.18, (0, end-.006, z), dd, r=0); [(box(.78, .05, 2.3, (q*.40, end-.02, z), lf, r=.004), box(.24, .006, .66, (q*.40, end-.048, z+1.38), glow('#fff3dc', 1.6, 'endglow'), r=0)) for q in (-1, 1)]; box(1.3, .03, .24, (0, end-.02, z+2.45), plastic('#1d6b45', .35, 'exitg', .3), r=.008); text('LIFTS TO HELIPAD' if st == 'corp' else 'WARDS AND LIFTS', .12, (0, end-.037, z+2.53), wt, depth=.003)
+    smdplate(.40, (0, end-.036, z+2.93), (pi/2, 0, 0), .02); box(1.9, 1.05, .014, (0, WY0+1.35, z), fabric('#1d4a40', 'doormat', 420, .97, sheen=.2), r=.006); [mark(.36, (g_*.42, WY0+1.35, z+.0145), (0, 0, 0 if g_ < 0 else pi), True, .0025, m=fabric('#efeee6', 'matmark', 420, .95)) for g_ in (-1, 1)]   # one reads right on the way in, one on the way out
     for j in range(0 if not cp else n_+1, n_+1): y = WY0+1.2+j*WP; box(1.24, .32, .05, (0, y, z+H-.05), enamel('#f4f4f0'), r=.008); box(1.18, .26, .012, (0, y, z+H-.06), glow('#fdfaf2', 5, 'wpanel'), r=0, base=False) if 0 else quad(1.18, .26, (0, y, z+H-.056), glow('#fdfaf2', 5, 'wpanel'), (pi, 0, 0)); area((0, y, z+H-.07), (0, y, z), (1.18, .26), 62, '#fff7ea')
     if cp:   # one long line of light in a white ceiling, and a soft wash down both walls
         quad(.16, L-1.2, (0, cy, z+H-.012), glow('#fffaf0', 9, 'wpanel'), (pi, 0, 0)); [box(.02, L-1.2, .03, (s*.09, cy, z+H-.02), fr, r=0) for s in (-1, 1)]
@@ -110,6 +121,13 @@ def wing(st='gov'):   # one lamp-lit corridor for the whole hospital: a named do
     for y, s, a in () if cp else ((doory(2)+WP/2, 1, ('WASH HANDS', 'Before every patient', '#dff0ea', '#14524a')), (doory(0)+WP/2, -1, ('QUIET PLEASE', 'Patients are resting', '#f6ecd4', '#7c2a1c')), (doory(6)+WP/2, 1, ('FALLS', 'Rails up, floor dry', '#fbe7dc', '#8a3322'))): quad(.62, .88, (s*(WX-.016), y, z+2.32), picture(tex.poster('wg'+a[0][:4], *a), .5), (pi/2, 0, -s*pi/2)); box(.012, .66, .92, (s*(WX-.008), y, z+1.42), plastic('#d9d4c4', .6, 'pframe'), r=0)
     rd = plastic('#b3201c', .25, 'extred', .5)
     for y, s in ((doory(2)-WP/2+.55, -1),)+(((doory(6)+WP/2+.5, -1),) if n_ > 3 else ()): lathe([(0, 0), (.075, 0), (.08, .02), (.08, .40), (.05, .47), (.02, .49), (.02, .53), (0, .53)], (s*(WX-.12), y, z+1.2), rd, 40); tube([(s*(WX-.12), y, z+1.72), (s*(WX-.14), y+.07, z+1.70), (s*(WX-.13), y+.10, z+1.42)], .010, blackmetal(), fine=6); box(.05, .10, .05, (s*(WX-.12), y, z+1.72), blackmetal(), r=.006)
+    if not cp:   # the wall around the front door, seen from the corridor on the way out: seen by the eye only, so the light stays as it was
+        FD, FH, yf = .88, 2.70, WY0+.03
+        with since() as gf:
+            [box(WX-FD+.02, .08, H, (s*(WX+FD+.02)/2, yf, z), up_, r=0) for s in (-1, 1)]; box(2*FD+.02, .08, H-FH, (0, yf, z+FH), up_, r=0)
+            for s in (-1, 1): box(WX-FD-.09, .012, 1.18, (s*(WX+FD+.09)/2, yf+.045, z), dd, r=0); box(WX-FD-.09, .02, .10, (s*(WX+FD+.09)/2, yf+.05, z), stone('#6d675c', '#4f4a41', 'wskirt', .3), r=.003); box(.09, .13, FH+.09, (s*(FD+.045), yf+.012, z), fr, r=.006)
+            box(2*FD+.18, .13, .09, (0, yf+.012, z+FH), fr, r=.006); box(1.02, .03, .24, (0, yf+.055, z+FH+.17), paint('#17593a', .95, 'exitm'), r=.004); text('WAY OUT', .14, (0, yf+.072, z+FH+.24), paint('#fbfaf4', .9, 'signm'), rot=(pi/2, 0, pi), depth=.003)
+        for o in gf.objs: o.visible_diffuse = o.visible_glossy = o.visible_shadow = o.visible_transmission = o.visible_volume_scatter = False
     [area((0, WY0-.1, z+1.8), (0, WY0+6, z+1.2), (2.6, 2.4), 30, '#fff1dc')]; haze(end-1, '#f4efe4', .04, 6, z) if 0 else None
 def wingkeys(DOORS=None):
     DOORS = DOORS or globals()['DOORS']; YS = [y for y in (1.0, 3.6, 6.6, 10.0, 13.6, 17.2, 20.8, 24.2) if y < doory(len(DOORS)-1)-.5]
@@ -215,6 +233,15 @@ def noglare():
 OUT = (0, 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.2); GHP = [((5.4, -48, 7.6), (.3, 0, 7.4)), ((4.6, -34, 4.4), (.2, 0, 6.4)), ((4.1, -23, 2.4), (.2, 0, 5.4)), ((3.75, -14.2, 1.9), (.1, 0, 4.5)), ((3.55, -9.0, 1.85), (0, 0, 3.7)), ((1.7, -5.9, 2.15), (0, 1.5, 3.0)), ((.3, -3.2, 2.62), (0, 6, 2.8)), ((0, .6, 2.62), (0, 14, 2.6)), ((0, 4.4, 2.6), (.1, 17, 2.5))]
 GHC = [((1.2, -24, 3.6), (0, 0, 4.2)), ((.9, -17, 3.0), (0, 0, 3.6)), ((.6, -11, 2.75), (0, 2, 3.2)), ((.3, -6.5, 2.65), (0, 6, 2.75)), ((.1, -3, 2.62), (0, 10, 2.62)), ((0, .6, 2.62), (0, 14, 2.6)), ((0, 4.4, 2.6), (0, 17, 2.5))]; CEN = (0, 1, 2, 3, 4, 4.9)   # straight up the middle, level
 RP = [((1.7, -3.75, 1.66), (-.7, 1.2, 1.15)), ((1.15, -3.4, 1.63), (-.35, 1.1, 1.12)), ((.5, -2.95, 1.6), (0, .9, 1.08)), ((.1, -2.5, 1.55), (.1, .8, 1.03))]; R3 = (0, .75, 1.5, 2.25, 3); SX = lambda e: (RP, R3, (1, 3), e)
+def paedday():   # the children's ward: a child's bed at the window; the big incubator stands by the wall, so the small one on the table has no twin behind it
+    src = inspect.getsource(s_b.paed); a = "incubator((-.28, .72, 0), .12);"; assert a in src
+    src = src.replace(a, "incubator((-1.85, -.75, 0), 1.45); hbed((-.05, 1.12, 0), 0, '#e3b04b', .5, seed=5);"); s_b.__dict__.setdefault('hbed', __import__('s_a').hbed); exec(src, s_b.__dict__); s_b.paed()
+    # the painted hills on the wall become a whole picture: a sun, clouds, trees and birds
+    X = 2.494; cnt = [0]; disc = lambda y, z, r, c, n_: cnt.__setitem__(0, cnt[0]+1) or cyl(r, .003, (X-.0011*(cnt[0] % 9), y, z), paint(c, .6, 'mural'+n_), rot=(0, -pi/2, 0), bev=0, base=False)
+    disc(-.55, 1.95, .20, '#f2b63c', 'sun'); [box(.004, .03, .11, (X-.002, -.55+.29*cos(i*pi/6), 1.95+.29*sin(i*pi/6)-.055), paint('#f2b63c', .6, 'muralsun'), r=0, rot=(i*pi/6-pi/2, 0, 0)) for i in range(12)]
+    [disc(y, z, r, '#fbfaf5', 'cloud') for y, z, r in ((.75, 2.02, .12), (.92, 2.07, .15), (1.10, 2.02, .12), (-1.75, 1.78, .10), (-1.61, 1.82, .13), (-1.46, 1.78, .10))]
+    for y, z in ((-1.55, .62), (-1.05, .50), (-2.05, .52)): box(.004, .05, z, (X+.003, y, 0), paint('#8a5f3c', .6, 'muraltrunk'), r=0); [disc(y+a, z+.16+b, r, '#5f9e74' if r > .13 else '#8cc08f', 'leaf'+('a' if r > .13 else 'b')) for a, b, r in ((0, 0, .20), (.10, .12, .12), (-.09, .10, .12))]
+    [tube([(X-.002, y-.07, z+.03), (X-.002, y-.03, z+.045), (X-.002, y, z), (X-.002, y+.03, z+.045), (X-.002, y+.07, z+.03)], .006, paint('#4a5f63', .6, 'muralbird'), fine=0) for y, z in ((.15, 2.12), (.35, 1.98), (-.05, 1.86))]
 def erday():   # casualty by day: the same room, its ambulance doors closed and frosted, bright with daylight behind them (one plain surface, so nothing thin can break up)
     s_a.er(); al = metal('#c2c6c8', .35, 'eralu'); Y = 3.4
     for o in [o for o in bpy.data.objects if o.name.startswith('pane')]: bpy.data.objects.remove(o)
@@ -225,7 +252,7 @@ def erday():   # casualty by day: the same room, its ambulance doors closed and 
     area((0, Y-.25, 1.3), (0, -1, .9), (2.3, 2.0), 45, '#eaf2ff'); world((.35, .42, .5), .5); st = metal('#c9cdcf', .25, 'ertable'); box(1.55, .62, .03, (.1, -.80, .90), st, r=.006); box(1.5, .56, .02, (.1, -.80, .28), st, r=.004); [cyl(.016, .90, (.1+a*.72, -.80+b*.27, 0), st) for a in (-1, 1) for b in (-1, 1)]; area((.1, -1.6, 2.8), (.1, -.8, .9), (1, .6), 10, '#fff4e6')
 
 R4 = (0, .5, 1, 1.5, 2, 2.5, 3)
-SC = {   'med': (dep(medward, 'wood', (-1.6, 1.25, -1.35, .45)), *SX(.55)), 'surg': (dep(s_a.surg), *SX(.3)), 'anaes': (dep(s_b.anaesroom), *SX(.3)), 'ob': (dep(s_b.ob, 'wood'), *SX(.3)), 'paed': (dep(s_b.paed, 'wood'), *SX(.3)), 'icu': (dep(s_a.icu), *SX(.3)), 'ortho': (dep(s_d.ortho), *SX(.45)), 'ent': (dep(s_d.ent, 'wood'), *SX(.45)), 'eye': (dep(s_d.eye, 'wood'), *SX(.75)), 'ct': (dep(s_d.radio), *SX(.3)), 'phcroom': (phcroom, [((1.7, -3.75, 1.64), (-.7, 1.2, 1.1)), ((1.15, -3.4, 1.6), (-.35, 1.1, 1.05)), ((.5, -2.95, 1.54), (0, .9, .98)), ((.1, -2.55, 1.47), (.1, .8, 1.0))], R3, (1, 3), .35), 'cath': (dep(s_d.cath), *SX(.45)),
+SC = {   'med': (dep(medward, 'wood', (-1.6, 1.25, -1.35, .45)), *SX(.55)), 'surg': (dep(s_a.surg), *SX(.3)), 'anaes': (dep(s_b.anaesroom), *SX(.3)), 'ob': (dep(s_b.ob, 'wood'), *SX(.3)), 'paed': (dep(paedday, 'wood'), *SX(.3)), 'icu': (dep(s_a.icu), *SX(.3)), 'ortho': (dep(s_d.ortho), *SX(.45)), 'ent': (dep(s_d.ent, 'wood'), *SX(.45)), 'eye': (dep(s_d.eye, 'wood'), *SX(.75)), 'ct': (dep(s_d.radio), *SX(.3)), 'phcroom': (phcroom, [((1.7, -3.75, 1.64), (-.7, 1.2, 1.1)), ((1.15, -3.4, 1.6), (-.35, 1.1, 1.05)), ((.5, -2.95, 1.54), (0, .9, .98)), ((.1, -2.55, 1.47), (.1, .8, 1.0))], R3, (1, 3), .35), 'cath': (dep(s_d.cath), *SX(.45)),
  # scene, road, stops on the road, stops with a look to both sides, exposure
  'college': (c2.college2, None, None, None, None),
  'gh-gold': (gh_gold, GHC, CEN, (.8, 3), .25), 'gh-night': (gh_night, GHC, CEN, (.8, 3), .35),
@@ -259,3 +286,68 @@ def petal_(c, n):   # one small flower
     def fn(): m = mat(n, col=c, rough=.6, Subsurface_Weight=.2); a_ = [2*pi*i/5 for i in range(5)]; mesh('pet', [q for a in a_ for q in ((0, 0, 0), (.045*cos(a-.6), .045*sin(a-.6), .012), (.07*cos(a), .07*sin(a), .02), (.045*cos(a+.6), .045*sin(a+.6), .012))], [(i*4, i*4+1, i*4+2, i*4+3) for i in range(5)], m)
     return asset('fl_'+n, fn)
 SC['onco'] = (onco, *SC['tower'][1:])
+
+# ---------- the garden one can walk about in: a wall and a closed gate at the road, the town behind them, and the hospital's own banners
+def gardenedge():
+    pl = plastic('#d9cba6', .7, 'edgewall'); cp = stone('#c4b79c', '#93866c', 'coping', .75); ir = plastic('#1f3a33', .4, 'edgeiron', .4)
+    with since() as g:
+        Y = -32.0
+        for s in (-1, 1):
+            box(24.4, .26, 1.7, (s*17.7, Y, 0), pl, r=.01); box(24.6, .40, .12, (s*17.7, Y, 1.7), cp, r=.02); box(.26, 30, 1.7, (s*30, -17, 0), pl, r=.01); box(.40, 30.2, .12, (s*30, -17, 1.7), cp, r=.02)
+            for x in (5.35, 2.35): box(.62, .62, 2.5, (s*x, Y, 0), pl, r=.015); box(.80, .80, .14, (s*x, Y, 2.5), cp, r=.02); lathe([(0, 0), (.17, .03), (.24, .2), (.17, .37), (0, .42)], (s*x, Y, 2.64), cp)
+            [box(.035, .035, 1.9, (s*(2.75+i*.145), Y, .1), ir, r=0) for i in range(16)]; [box(2.4, .05, .05, (s*3.85, Y, z), ir, r=0) for z in (.16, 1.0, 1.9)]   # railing
+            [box(.035, .035, 2.05-.35*abs(i/14-0)**1.5, (s*(.05+i*.142), Y, .08), ir, r=0) for i in range(14)]; [box(1.98, .05, .06, (s*1.02, Y, z), ir, r=0) for z in (.16, 1.05, 1.62)]   # the closed gate
+        rd = mat('road9', lambda n, b: n.set(b, 'Base Color', n.mix(n.noise(3, 6, .7, n.pos()), '#4a4a48', '#5d5b57')), rough=.9); box(260, 7.5, .05, (0, -37.6, -.06), rd, r=0); box(260, 1.6, .14, (0, -42.6, -.05), tiles('#b9a888', (.6, .6), '#75674f', 'paving3', .8, .42, 'XY', .5, .006), r=0)
+        lm = leafmat('#35521b', '#74903a', 'clgleaf'); l2 = leafmat('#2f4a1e', '#5f7d33', 'clgleaf2'); T1 = tree('rain', 'Oak Large', 21, 12, lm, (.12, .045), 16, .62, 'oak', 4); T2 = tree('ashy', 'Ash Large', 9, 13, l2, (.10, .034), 18, .6, 'oak', 4); had = set(k.COL.objects)
+        for i, (x, y, sc) in enumerate(((-34, -48, 1.0), (-21, -46, .85), (-9.5, -47, .95), (5, -46.5, .8), (17, -48, 1.0), (30, -46, .9), (44, -49, 1.1), (-48, -50, 1.1), (-2, -62, 1.2), (24, -64, 1.3), (-26, -66, 1.3), (62, -52, 1.2), (-64, -54, 1.2), (38, -20, 1.0), (-39, -16, 1.0))): put(T1 if i % 2 else T2, (x, y, 0), i*1.3, sc)
+        w = bpy.data.materials['blocks']; r = random.Random(5)
+        for x, y, a, h in ((-52, -84, 22, 11), (-20, -92, 26, 15), (12, -88, 20, 12), (40, -96, 28, 17), (76, -90, 26, 13), (-90, -96, 30, 16), (-4, -130, 40, 24), (60, -140, 40, 28), (-60, -140, 44, 26)): box(a, 12, h, (x, y, 0), w, r=.02); box(a+.6, 12.6, .7, (x, y, h), w, r=.02); box(4, 4, 3, (x+a*.2, y, h+.7), w, r=.02)
+        for o in set(k.COL.objects)-had: o['bg'] = 1   # the far town: one wide picture behind the gate, no shapes of its own
+        for y, a_ in ((-55, .14), (-78, .26), (-115, .40)): haze(y, '#f3e4c4', a_, 40, 0, 900)
+    box(8.4, .62, .857, (0, -2.10, 0), stone('#c4b79c', '#93866c', 'coping', .75), r=.01, name='topstep')   # the last step meets the landing
+    st9 = metal('#8f979a', .35, 'bollard'); hedge = c2.hedge
+    for s in (-1, 1):
+        x0, x1 = sorted((s*5.7, s*11.2)); hedge(x0, x1, -7.62, -7.2, .5, 7+s)
+        for i in range(6): cyl(.055, .92, (s*11.0, -6.7+i*1.22, 0), st9); ball(.07, (s*11.0, -6.7+i*1.22, .95), st9)
+        [tube([(s*11.0, -6.7+(i+q/6)*1.22, .80-.16*sin(pi*q/6)) for q in range(7)], .011, st9, fine=0) for i in range(5)]
+    bn = fabric('#0f5c52', 'banner', 300, .9)
+    with since() as g3:
+        for s in (-1, 1):
+            for y in (-9.3, -19.3): tube([(s*3.0, y, 2.98), (s*3.62, y, 2.98)], .012, ir, fine=0); grid(.50, .92, 8, 14, lambda u, v: Vector((u*.96+s*3.33, y+.012*sin((v+.5)*5+s)*(.5-v), 2.50+v*.92)), bn); mark(.36, (s*3.33, y-.022, 2.56), (pi/2, 0, 0), True, .002)
+    for o in g.objs+g3.objs: o.visible_shadow = False
+    for o in g.objs: o.visible_diffuse = o.visible_glossy = o.visible_volume_scatter = False
+_gg = gh_gold
+def gh_gold(): _gg(); gardenedge()
+SC['gh-gold'] = (gh_gold, *SC['gh-gold'][1:])
+# ---------- rooms one can walk about in: the wall behind the guided camera, with its door (seen by the eye only, so the light of the room stays exactly as it was)
+RDX, RDY = 1.7, -4.0
+def backwall(W=2.5, H=3.2, wall=None, kind='gov'):
+    from mathutils import Vector as V_
+    if wall is None:
+        for o in bpy.data.objects:
+            if o.type == 'MESH' and o.data.materials and len(o.data.vertices) == 8:
+                c = [o.matrix_world@V_(b) for b in o.bound_box]; lo = [min(p[i] for p in c) for i in range(3)]; hi = [max(p[i] for p in c) for i in range(3)]
+                if abs(lo[0]-W) < .02 and hi[0]-lo[0] < .16 and hi[1]-lo[1] > 5: wall = o.data.materials[0]; H = hi[2]
+    print('BACKWALL', wall and wall.name, round(H, 2)); y = RDY-.05; x0, x1 = RDX-WD, RDX+WD
+    with since() as g:
+        box(x0+W+.1, .1, H, ((x0-W-.1)/2, y, 0), wall, r=0); x1 < W and box(W+.1-x1, .1, H, ((W+.1+x1)/2, y, 0), wall, r=0); box(2*WD, .1, H-WH_, (RDX, y, WH_), wall, r=0)
+        fr = enamel('#e9e6dc'); [box(.07, .15, WH_+.07, (RDX+q*(WD+.035), y, 0), fr, r=.006) for q in (-1, 1)]; box(2*WD+.14, .15, .07, (RDX, y, WH_), fr, r=.006)
+        lf = plastic('#5f8f88', .33, 'leaf_', .3); lf.name = 'doorpanel'; stl = metal('#c9cdcf', .28, 'wingsteel'); gl_ = plastic('#16201f', .06, 'vis', .9)
+        for q in (-1, 1): xc = RDX+q*WD/2; box(WD-.006, .045, WH_-.012, (xc, y+.0, .006), lf, r=.002); box(WD-.04, .004, .26, (xc, y+.0245, .03), stl, r=0); box(.22, .004, .62, (xc, y+.0245, 1.42), stl, r=0); box(.17, .004, .57, (xc, y+.0265, 1.445), gl_, r=0); box(.09, .004, .30, (RDX+q*.10, y+.0245, .98), stl, r=0)
+        box(.95, .02, .20, (RDX-.12, RDY+.012, WH_+.16), plastic('#1d6b45', .35, 'exitg', .3), r=.006); text('WAY OUT', .11, (RDX-.12, RDY+.024, WH_+.225), plastic('#fbfaf4', .5, 'signw'), rot=(pi/2, 0, pi), depth=.002)
+        box(1.5, .035, 1.0, (-.9, RDY+.02, 1.15), wood('#8a5a34', '#5c391f', '#ad7a4c', 'pinframe', 1), r=.006); box(1.42, .012, .92, (-.9, RDY+.036, 1.19), fabric('#b08a5a', 'cork', 260, .9), r=0)
+        for i, (px, pz, w_, h_, c_, r_) in enumerate(((-1.32, 1.62, .27, .37, '#f4f1e6', .03), (-.98, 1.70, .22, .30, '#dcebf0', -.04), (-.60, 1.60, .30, .40, '#f7ecd0', .02), (-1.30, 1.30, .22, .15, '#e5efdf', -.03), (-.94, 1.32, .20, .22, '#f6e2dc', .05), (-.52, 1.28, .20, .14, '#f4f1e6', -.02))): quad(w_, h_, (px, RDY+.045, pz), paint(c_, .8, f'note{i}'), (pi/2, r_, pi)); [box(w_*(.72 if j % 3 else .5), .001, .008, (px, RDY+.0465, pz+h_*.28-j*.032), paint('#6d7472', .8, 'ink'), r=0) for j in range(max(2, int(h_/.05)))]
+    with since() as g2: smdplate(.42, (.42, RDY+.004, 1.72), (pi/2, 0, pi), .02)
+    g.objs += g2.objs
+    for o in g.objs: o.visible_diffuse = o.visible_glossy = o.visible_shadow = o.visible_transmission = o.visible_volume_scatter = False
+    return g.objs
+def roamkeys(nm):
+    f = f'/home/user/roam/{nm}.json'; return {a: (tuple(p), tuple(t)) for a, (p, t) in json.load(open(f)).items()} if os.path.exists(f) else {'x0': ((0, 1.2, 1.62), (1.2, -4, 1.3))}
+def roamroom(nm): 
+    fn = SC[nm][0]
+    def f(): fn(); backwall()
+    return f
+WALKED = ('med', 'paed')
+for nm_ in WALKED: SC[nm_] = (roamroom(nm_), *SC[nm_][1:])
+
+SC['paedt'] = SC['paed']

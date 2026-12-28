@@ -44,7 +44,7 @@ def arc2(x0, x1, n, z, h, y, wall, trim, aw=.62, ah=.78, inner=2.6, rail=True, d
     box(L, inner, .10, (c, y+inner/2+.2, z+h-.13), lime('#e4dac4', 'galceil'), r=0); box(L, inner+.2, .1, (c, y+inner/2, z-.06), tiles('#a98f6b', (.4, .4), '#6f5c44', 'galtile', .35, .3, 'XY', .5, .002), r=0)
     for i, x in enumerate(X):
         mid = not rail and i == n//2; put(cdoor(D[0], D[1], mid) if door(i) else cwindow(*W), (x, y+inner+.02, z if door(i) else z+wz)); 
-        if not rail or i % 3 == 1: tube([(x+w*.32, y+inner-.03, z+h*.62), (x+w*.32, y+inner-.16, z+h*.66), (x+w*.32, y+inner-.2, z+h*.60)], .012, blackmetal()); lathe([(0, 0), (.05, .01), (.07, .06), (.05, .12), (0, .13)], (x+w*.32, y+inner-.2, z+h*.60-.13), glow('#ffdca8', 2.2, 'gallamp'), 20) if rail or not mid else None
+        if (i % 3 == 1) if rail else not mid: tube([(x+w*.32, y+inner-.03, z+h*.62), (x+w*.32, y+inner-.16, z+h*.66), (x+w*.32, y+inner-.2, z+h*.60)], .012, blackmetal()); lathe([(0, 0), (.05, .01), (.07, .06), (.05, .12), (0, .13)], (x+w*.32, y+inner-.2, z+h*.60-.13), glow('#ffdca8', 2.2, 'gallamp'), 20) if rail or not mid else None
     if rail:   # the rooms: far wall, side walls every two bays, ceiling, tube lights, a fan, a cupboard, a blackboard
         r = random.Random(seed); Y = y+inner+.22; wl = paint('#dccfae', .75, 'roomw'); box(L, .1, h, (c, Y+deep, z), wl, r=0); box(L, deep, .05, (c, Y+deep/2, z+h-.06), paint('#e6e0cf', .8, 'roomc'), r=0); box(L, deep, .05, (c, Y+deep/2, z-.02), tiles('#b9ab8d', (.4, .4), '#85775e', 'roomf', .3), r=0)
         for q in range(0, n+1, 2): box(.12, deep, h, (x0+q*w, Y+deep/2, z), wl, r=0)

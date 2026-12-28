@@ -43,7 +43,7 @@ export const REAL = {
   'AgentConnect': ['agentconnect', 0.292, 0.185, 0.329, -0.027, -0.028],
   'Drugs': ['drugmenu', 0.217, 0.153, 0.224, -0.005, 0.006],
   'Scan Meds': ['interactions', 0.320, 0.177, 0.268, -0.001, 0.016],
-  'Antibiogram': ['antibiogram', 0.330, 0.133, 0.306, 0.025, -0.025],
+  'Antibiogram': ['antibiogram', 0.274, 0.028, 0.250, -0.003, -0.005],
   'Syndromes': ['syndromes', 0.247, 0.081, 0.195, 0.027, 0.005],
   'Search ICD': ['icdsearch', 0.246, 0.159, 0.295, 0.001, -0.007],
   'Scheme Search': ['govschemes', 0.260, 0.046, 0.204, 0.002, -0.002],
