@@ -165,3 +165,10 @@ The heart is no longer a toy. Tokós is a real machine and the stories are back.
 - RadioAnatome is recorded (`src/levels.js`), because its 3D body comes from the server. AnatoMotion keeps our arm with the tool's facts, because its 3D pack opens only after sign-in.
 - `src/real-tools.js` is something else: the sizes of the baked table models.
 - All the files these tools need are already in the phone bundle. `scripts/build-www.sh` now keeps two small files (0.2 MB) that it used to drop.
+
+## Every specialty, and the steps after the tour (29 Dec 2026)
+
+- The app knows 56 specialties (`onboard-tales.js`). 16 are the first list; "More specialties" opens all of them, A to Z. `ALSO` in `src/data.js` gives each of the other 40 the closest existing room; toolkits come from the app's own list through `kits.mjs`, which stops if a specialty has no room. No specialty leads back to the older steps.
+- The older steps still run in two cases: a phone that cannot draw the 3D, and Skip after a minute of waiting. They, the setup, the Pro step, sign-in and registration now have the start-up screen's green, glass panels, cream buttons and the same type (`onboard-flow.js`, off with `smd_ob_teal` = "0").
+- After the tour the setup shows the role and specialty in one line with Change, and does not ask them again.
+- `test/run-onboard-3d-ui.mjs` presses on through the walk and the story, so it finishes on a slow machine.
