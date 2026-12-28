@@ -196,10 +196,12 @@
   /* Teal onboarding (owner 2026-12-05: "If teal background and white not mixing use the same gradient for storyboard
      too"): every onboarding screen sits on the intro poster's teal gradient, light phone or dark, so the intro and the
      first questions read as one piece. Off with localStorage smd_ob_teal = "0" (the white / black screens come back). */
-  var TEAL = "radial-gradient(420px 420px at 100% 0%,rgba(63,199,179,.26) 0%,rgba(63,199,179,0) 70%),radial-gradient(420px 420px at 0% 100%,rgba(240,192,96,.10) 0%,rgba(240,192,96,0) 70%),radial-gradient(120% 90% at 18% 8%,#1a4a42 0%,#0e2e2a 32%,#0d1b26 62%,#0a141c 100%)";
+  /* 2026-12-29: the same green as the 3D intro's start-up screen, and the same glass, cream and type as its panels, so
+     the steps after the tour (and a phone that cannot run it) read as one piece with it. */
+  var TEAL = "radial-gradient(125% 90% at 50% 18%,#0d5049 0%,#08302b 55%,#061f1c 100%)";
   function tealOn() { try { return G.localStorage.getItem("smd_ob_teal") !== "0"; } catch (e) { return true; } }
   if (D && D.documentElement && tealOn()) D.documentElement.classList.add("smd-ob-teal");
-  var BG = "background:" + TEAL + " fixed!important;background-color:#0d1b26!important;";
+  var BG = "background:" + TEAL + " fixed!important;background-color:#08302b!important;";
   CSS += "html.smd-ob-teal #smdFlowStage,html.smd-ob-teal #smdFlowStage.light{" + BG + "}" +
     "html.smd-ob-teal body #ob2Root,html.smd-ob-teal body:not(.dark):not(.v3-dark) #ob2Root{--o-bg:transparent!important;--o-card:rgba(255,255,255,.07)!important;--o-card2:rgba(255,255,255,.11)!important;--o-ink:#f2f2f0!important;--o-mut:rgba(242,242,240,.7)!important;--o-line:rgba(255,255,255,.13)!important;--o-acc:#f2f2f0!important;--o-acc-soft:rgba(255,255,255,.12)!important;--o-on:#0d1b26!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}" +
     "html.smd-ob-teal #smdStory{" + BG + "color:#f5f3ee}" +
@@ -215,6 +217,19 @@
     "html.smd-ob-teal #ob2Root .ob2-sheet input{background:#163a40!important}" +
     "html.smd-ob-teal #ob2Root .ob2-sheet .ob2-row span.v{color:#f2f2f0}" +
     "html.smd-ob-teal body #smdDemo,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdDemo,html.smd-ob-teal body #smdCase,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdCase{--k-bg:transparent!important;--k-s1:rgba(255,255,255,.07)!important;--k-s2:rgba(255,255,255,.11)!important;--k-line:rgba(255,255,255,.12)!important;--k-ink:#f2f2f0!important;--k-mut:rgba(242,242,240,.7)!important;--k-dim:rgba(242,242,240,.5)!important;--k-acc:#f2f2f0!important;--k-acc-ink:#0d1b26!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}";
+  var R3 = "html.smd-ob-teal body #ob2Root", R3L = "html.smd-ob-teal body:not(.dark):not(.v3-dark) #ob2Root", GLASS = "linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05))";
+  CSS += R3 + "," + R3L + "{--o-ink:#fffaf0!important;--o-mut:rgba(255,250,240,.74)!important;--o-line:rgba(255,255,255,.2)!important;--o-acc:#fffaf0!important;--o-on:#123c39!important;--o-f:'Atkinson Hyperlegible Next',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;color:#fffaf0}" +
+    R3 + " .ob2-h{font-size:1.625rem;font-weight:650;letter-spacing:-.014em}" + R3 + " .ob2-q{font-weight:650}" + R3 + " .ob2-h.ob2-h:focus-visible{outline:none}" +
+    R3 + " .ob2-card," + R3 + " .obp-pro," + R3 + " .obp-list," + R3 + " .obp-hero{background:" + GLASS + ";border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}" +
+    R3 + " .ob2-chip," + R3 + " .obp-role{border-width:1px;border-radius:18px}" +
+    R3 + " .ob2-btn{min-height:52px;border-radius:26px;background:#fffaf0;font-weight:650;color:#123c39!important}" + R3 + " .ob2-ghost," + R3 + " .ob2-tonal{border-radius:22px;min-height:44px;font-weight:600}" +
+    R3 + " .ob2-ref-in," + R3 + " .ob2-sel{border-radius:14px;border-width:1px}" +
+    R3 + " .ob2-sheet>div{border-radius:24px 24px 0 0;background:#0d3a35!important}" + R3 + " .ob2-sheet input{background:#134a44!important;border-width:1px;border-radius:14px}";
+  // sign-in and registration, the two screens that follow: same green, type, glass and cream button
+  CSS += "html.smd-ob-teal body #accountGate,html.smd-ob-teal body #verifyGate{" + BG + "--sans:'Atkinson Hyperlegible Next',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;--vg-accent:#fffaf0;font-family:var(--sans);color:#fffaf0}" +
+    "html.smd-ob-teal #accountGate .account-title,html.smd-ob-teal #accountGate .splash-name,html.smd-ob-teal #verifyGate .vfx-title{font-family:var(--sans);font-weight:650;color:#fffaf0}html.smd-ob-teal #accountGate .splash-name .accent{color:inherit}" +
+    "html.smd-ob-teal #accountGate .account-card,html.smd-ob-teal #verifyGate .vfx-card{background:" + GLASS + ";border:1px solid rgba(255,255,255,.2);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}" +
+    "html.smd-ob-teal #accountGate .account-card button{font-family:var(--sans)}html.smd-ob-teal body #verifyGate #verifySubmit{background:#fffaf0;color:#123c39;font-weight:650;font-family:var(--sans);border-radius:26px;box-shadow:none}";
   /* iPad (owner 2026-12-05: "All should fit iPad screens too, optimise for iPads too"): the onboarding is laid out for a
      phone column; on a tablet the same column and its text grow by about a third instead of floating small in the middle. */
   CSS += "@media (min-width:700px) and (min-height:700px){" +
