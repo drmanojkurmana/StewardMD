@@ -81,3 +81,49 @@ test("a web page that is refused every file counts it; one byte, or no internet,
   const f = O.refused; let n = 0; for (let i = 0; i < 8; i++) n = f({ trouble: "lost", got: 0 }, n); assert.equal(n, 8);
   assert.equal(f({ trouble: "lost", got: 5 }, 7), 0); assert.equal(f({ trouble: "offline", got: 0 }, 7), 0); assert.equal(f({ trouble: null, got: 0 }, 7), 0);
 });
+
+test("one tool at a time: its own words for the first departments, every shown tool in a doctor's day once, and kits as in the app", async () => {
+  const W = await import("data:text/javascript," + encodeURIComponent(src("why.js"))), names = [...src("data.js").split("export const ROOMS")[0].matchAll(/\['([a-z0-9]+)', '([^']+)'\]/g)].map((m) => [m[1], m[2]]), of = Object.fromEntries(names);
+  const day = W.DAY.flatMap((d) => d.k); assert.deepEqual([...day].sort(), names.map((x) => x[1]).filter((n) => n !== "Bedside dosing" && n !== "Review content").sort(), "a doctor's day holds every tool once"); assert.match(src("data.js"), /'Bedside dosing', 'Review content', 'KardiQ X AI', 'ThoreX AI', 'SknX AI', 'FundX AI', 'OncoTree', 'Cancer Staging', \.\.\.\(ios\(\) \? \['Neonatal'\]/);
+  for (const s of ["Internal Medicine", "Neurology"]) for (const a of P.toolsFor("resident", s).slice(0, 3)) { const w = W.WHY[of[a]]; assert.ok(w && w.when.length === 2 && w.does && w.get && w.tag, s + ": " + of[a]); }
+  for (const n in W.WHY) assert.ok(day.includes(n), n); const kits = src("kits.js"); assert.ok(kits.includes(P.toolsFor("resident", "Neurology").slice(0, 3).map((a) => of[a]).join("', '")) || P.toolsFor("resident", "Neurology").slice(0, 3).every((a) => kits.includes(of[a])), "run: node kits.mjs");
+});
+test("every specialty the app knows opens a room in the 3D, for residents, consultants and clinic doctors", async () => {
+  const D = await import("../vault/design/onboarding-3d-real/src/data.js"), T = (await import("../onboard-tales.js")).default, K = await import("../vault/design/onboarding-3d-real/src/kits.js");
+  const all = Object.keys(T.SPEC); assert.ok(all.length > 50);
+  for (const id of ["resident", "consultant", "clinic"]) { const r = D.ROLES.find((x) => x.id === id); for (const s of all) { assert.ok(r.choices[s] && r.choices[s].length, id + ": " + s); assert.ok(D.ROOMS[s], s); } for (const s in D.EXTRA) assert.equal(K.MORE[id + "|" + s].length, 8, id + ": " + s); }
+});
+test("the emergency and ward tools open the app's own files, and none is still marked unfinished", () => {
+  const js = src("own-tools.js"); assert.doesNotMatch(js, /wip: 1/);
+  for (const n of ["Code Blue", "Insulin", "Electrolytes", "Bedside tools", "Neonatal", "Ward Sync", "ICU and Ward", "SURGx", "Drugs", "Scan Meds", "ONCQIS", "FollowCare", "MAiTRI", "Specialty Kits", "Documents", "Colleagues", "ResearchMD"]) assert.ok(js.includes(`'${n}': { box: '`), n);
+  for (const [, l] of js.matchAll(/seq\(\[([^\]]+)\]\)/g)) for (const [, f] of l.matchAll(/'([^']+)'/g)) assert.ok(rd(f).length, f);
+  assert.doesNotMatch(js, /ghisDisconnect/); assert.match(rd("neo-flags.js"), /function held\(\)[^}]*=== "ios"/);
+});
+test("Start Case and ONCQIS say what the app's own pages say", () => {
+  const abm = rd("kb/clinical-protocols/acute-bacterial-meningitis.json"), t = src("tries.js"); assert.ok(abm.includes("cultures, dexamethasone and antibiotics first, then CT, then LP if safe") && t.includes("Cultures, dexamethasone and antibiotics first, then CT, then LP if safe"));
+  assert.ok(abm.includes("never delay the first dose for LP or imaging") && t.includes("Never delay the first dose for LP or imaging"));
+  const o = JSON.parse(rd("kb/oncotree/colorectal.json")), n = (i) => o.nodes.find((x) => x.id === i), own = src("own-tools.js"); assert.match(o.subtitle, /NCCN Colon Cancer Version 3\.2026/); assert.ok(own.includes("NCCN Colon 3.2026"));
+  for (const [i, k] of [["n_colon_mmr", "pmmr"], ["n_colon_stage_pmmr", "s3"], ["n_colon_iii_idea", "low"]]) assert.ok(n(i).options.some((x) => x.id === k) && own.includes(`[data-ot-opt=${k}]`)); assert.match(n("n_tx_colon_iii_low").title, /CAPOX 3 months \(preferred\)/);
+});
+test("Skip on the loading screen: hidden at first, one minute, and gone when everything is there", () => {
+  const js = rd("onboard-3d.js"); assert.match(js, /SKIP_MS = 60000/); assert.match(js, /data-skip style='visibility:hidden'/); assert.doesNotMatch(src("main.js"), /data-act="(?:quit|other)"/);
+});
+test("Neûron plays the app's own Lesion Lab, and the files it opens are in the app", () => {
+  const js = src("labs.js"); assert.match(js, /'\/neuron-brain\.mjs'/); assert.match(js, /NEURON_LOADER\.load\(\)/); assert.match(js, /_labs\.words\(X\)/);
+  const M = req("../neuron-models/lesion.js"); for (const k of js.match(/const NAME = \{(.*?)\};/)[1].matchAll(/'?([\w-]+)'?: '/g)) assert.ok(M.SPOTS[k[1]], k[1] + " is a place in the lab");
+  const app = rd("neuron-lesion.js"); for (const q of ["Water... me... water.", "The table went blue for the running, you know, all of them."]) assert.ok(app.includes(q) && js.includes(q), q);
+  const why = src("why.js"); for (const [f, n] of [["neuron/stroke/cases.json", "20 patients"], ["neuron/eeg/cases.json", "24 records"], ["neuron/nerve/cases.json", "16 studies"]]) { const c = JSON.parse(rd(f)); assert.equal((c.cases || c).length, parseInt(n)); assert.ok(why.includes(n), n); }
+});
+test("Guides shows the app's own protocols word for word, and the coma score uses the app's own words", async () => {
+  const { GUIDES: G } = await import("data:text/javascript," + encodeURIComponent(src("guides.js"))), dir = new URL("../kb/clinical-protocols/", import.meta.url), all = readdirSync(dir, { recursive: true }).filter((f) => String(f).endsWith(".json")).map((f) => readFileSync(new URL(String(f), dir), "utf8")).join("\n");
+  assert.equal(G.p.length, 3); for (const p of G.p) for (const [a, b] of p.steps) for (const t of [a, b]) assert.ok(all.includes(JSON.stringify(t).slice(1, -1)), t);
+  const calc = rd("calculators.js"), g = calc.slice(calc.indexOf('{ id:"gcs", cat:'), calc.indexOf('{ id:"gcs", cat:') + 1600); for (const [, v, t] of src("tries.js").split("const GCS = ")[1].split(";")[0].matchAll(/\['(\d)', '([^']+)'\]/g)) assert.ok(g.includes(`t:"${t} (${v})"`), t);
+});
+
+test("the tour marks what needs Pro, on tools it really shows, and the Pro page promises nothing else", async () => {
+  const { PRO, TOOL } = await import(new URL("../vault/design/onboarding-3d-real/src/data.js", import.meta.url));
+  for (const [n, v] of Object.entries(PRO)) { assert.ok(TOOL[n], n + " is a tool"); assert.match(v, /^(Part )?Pro$/); }
+  for (const n of ["CliniX", "KardiQ X", "FollowCare", "Documents", "Ward Sync", "Ask MaiK"]) assert.ok(PRO[n], n + " is marked");
+  const said = readFileSync(new URL("../onboard-persona.js", import.meta.url), "utf8") + readFileSync(new URL("../onboard-v2.js", import.meta.url), "utf8");
+  assert.ok(!/tried stays free|are yours to use/.test(said));
+});

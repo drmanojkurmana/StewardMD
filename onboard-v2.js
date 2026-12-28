@@ -588,7 +588,7 @@
     var P = G.SMD_PERSONA, p = persona(), tier = p.pro.plan; P.css();
     var b = '<div class="ob2-over">' + esc(p.name) + '</div>' +
       '<h1 class="ob2-h">Pro, for the way you work.</h1>' +
-      '<p class="ob2-sub">The tools above are yours to use. Pro adds the parts that save the most time.</p>' + P.proHtml(p, TIER_NAME[tier] || "Pro");
+      '<p class="ob2-sub">You have seen what the tools do. Pro adds the parts that save the most time.</p>' + P.proHtml(p, TIER_NAME[tier] || "Pro", S.saw3d);
     frame({ back: true, skip: false, body: b, foot: '<button class="ob2-btn" data-a="profree">Continue free</button><button class="ob2-link" data-a="prowant">Show me Pro after I sign in</button>' + preFoot() });
     if (!S.viewed12) { S.viewed12 = 1; track("ob2_pro_view", { family: p.family, tier: tier }); }
   }
@@ -596,12 +596,14 @@
   /* ----------------------------------- step 1 ----------------------------------- */
   function step1() {
     var r = S.role, jobs = r ? JOBS_BY_ROLE[r] : [], pains = S.job ? (PAINS_BY_JOB[S.job] || []) : [];
-    var needsSpec = r === "resident" || r === "consultant" || r === "clinic";
+    var needsSpec = r === "resident" || r === "consultant" || r === "clinic", known = !!(S.saw3d && r && !S.ask1 && (!needsSpec || S.speciality));
     var b = '<div class="ob2-over">For registered doctors and medical students only.</div>' +
       '<h1 class="ob2-h">Let\'s set StewardMD up for your work.</h1>' +
-      '<p class="ob2-sub">Three quick questions. You can change any answer later in Profile.</p>' +
-      '<div class="ob2-q" id="ob2q1">You are</div><div class="ob2-chips">' + ROLES.map(function (x) { return chip("role", x.id, x.label, r === x.id); }).join("") + '</div>';
-    if (needsSpec) b += '<div class="ob2-card" style="padding:4px 16px"><button class="ob2-row" data-a="spec"><b>Your specialty</b><span class="v">' + esc(S.speciality || "Choose specialty") + '</span></button></div>';
+      '<p class="ob2-sub">' + (known ? "Two" : "Three") + ' quick questions. You can change any answer later in Profile.</p>';
+    // The 3D tour has just asked who they are: one line that says so, not the same question again.
+    if (known) b += '<div class="ob2-card" style="padding:4px 16px"><button class="ob2-row" data-a="rerole"><b>' + esc((ROLES.filter(function (x) { return x.id === r; })[0] || {}).label || "") + (needsSpec && S.speciality ? '<br><span class="ob2-mut" style="font-weight:400">' + esc(S.speciality) + '</span>' : "") + '</b><span class="v">Change</span></button></div>';
+    else b += '<div class="ob2-q" id="ob2q1">You are</div><div class="ob2-chips">' + ROLES.map(function (x) { return chip("role", x.id, x.label, r === x.id); }).join("") + '</div>';
+    if (needsSpec && !known) b += '<div class="ob2-card" style="padding:4px 16px"><button class="ob2-row" data-a="spec"><b>Your specialty</b><span class="v">' + esc(S.speciality || "Choose specialty") + '</span></button></div>';
     if (r) b += '<div class="ob2-q" id="ob2q2">What do you most want StewardMD to handle?</div><div class="ob2-chips col">' + jobs.map(function (j) { return chip("job", j, jobLabel(j, r), S.job === j); }).join("") + '</div>';
     if (S.job) b += '<div class="ob2-q" id="ob2q3">What is making that hard right now?</div><div class="ob2-chips col">' + pains.map(function (p) { return chip("pain", p, PAIN_LABEL[p], S.pain === p); }).join("") + '</div>';
     if (S.pain) b += '<div class="ob2-card ob2-ans" id="ob2ans">' + esc(answerLine(S.job, S.pain)) + '</div>';
@@ -931,6 +933,7 @@
     if (a === "pain") { hap(); S.pain = v; track("ob2_s1_pain", { job: S.job, pain: v }); saveLocal(); render(); return scrollTo("ob2ans"); }
     if (a === "prac") { hap(); var p = S.practice || [], k = p.indexOf(v); if (k > -1) p.splice(k, 1); else p.push(v); S.practice = p; saveLocal(); return rerender(2); }
     if (a === "exam") { hap(); S.exam = v; saveLocal(); return rerender(2); }
+    if (a === "rerole") { S.ask1 = 1; return render(); }
     if (a === "spec") return pickSheet("Specialty", specialities(), S.speciality, function (x) { S.speciality = x; saveLocal(); render(); });
     if (a === "state") return pickSheet("Your state", STATES, S.state, function (x) { S.state = x; S.sample = undefined; saveLocal(); render(); });
     if (a === "sampletap") { track("ob2_s2_sample_tap", {}); return; }
