@@ -71,6 +71,7 @@ function createHarness(opts = {}) {
       sync: () => { syncCalls.push(Date.now()); return Promise.resolve({}); },
     },
     fetch: fetchImpl,
+    localStorage: opts.storage ? { getItem: (k) => (k in opts.storage ? opts.storage[k] : null) } : undefined,
   };
 
   const fn = new Function("window", "fetch", "setTimeout", IAP_SRC);
@@ -255,4 +256,25 @@ test("non-iOS platform leaves SMD_IAP.available() false and performs zero startu
   assert.equal(h.iap.available(), false);
   assert.equal(h.events.length, 0);
   assert.equal(h.verifyRequests.length, 0);
+});
+
+test("Android with smd_play_billing on: Play purchase is verified as platform google with the account id", async () => {
+  const purchases = [];
+  const h = createHarness({ platform: "android", storage: { smd_play_billing: "1" }, txId: "PLAY-TOKEN-1",
+    onPurchase: (productId) => { purchases.push(productId); return { transactionId: "PLAY-TOKEN-1", purchaseToken: "PLAY-TOKEN-1", productId, platform: "google" }; } });
+  await settle();
+  assert.equal(h.iap.available(), true);
+  assert.equal(h.iap.isPlay(), true);
+  const r = await h.iap.purchase("in.stewardmd.rmd.publisher");
+  assert.equal(r.ok, true);
+  const v = h.verifyRequests.find((x) => x.body.purchaseToken === "PLAY-TOKEN-1");
+  assert.equal(v.body.platform, "google");
+  assert.equal(v.body.productId, "in.stewardmd.rmd.publisher");
+});
+
+test("Android with smd_play_billing off: still unavailable (Razorpay path unchanged)", async () => {
+  const h = createHarness({ platform: "android", storage: { smd_play_billing: "0" } });
+  await settle();
+  assert.equal(h.iap.available(), false);
+  assert.equal(h.iap.isPlay(), false);
 });

@@ -18,6 +18,7 @@ import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
 import com.getcapacitor.community.speechrecognition.SpeechRecognition;
 import in.stewardmd.captureguard.CaptureGuardPlugin;
+import in.stewardmd.iap.IapPlugin;
 import in.stewardmd.maikbook.MaikBookPlugin;
 import in.stewardmd.prepsound.PrepSoundPlugin;
 import in.stewardmd.whisper.WhisperPlugin;
@@ -41,6 +42,8 @@ public class MainActivity extends BridgeActivity {
         // Lesson-image capture guard (FLAG_SECURE while a realistic lesson image is on screen).
         // Registered explicitly like Whisper so it exists even if capacitor.plugins.json is stale.
         registerPlugin(CaptureGuardPlugin.class);
+        // Google Play Billing (ResearchMD plans); iap.js keeps it off unless smd_play_billing is on.
+        registerPlugin(IapPlugin.class);
         // PrepNucleus Sound: background ambient service + Keystore secure storage.
         // Registered explicitly like CaptureGuard so it exists even if capacitor.plugins.json is stale.
         registerPlugin(PrepSoundPlugin.class);
