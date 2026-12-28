@@ -592,13 +592,14 @@
     // Voice model, opposite the language (owner 2026-12-16: "Give model selection option too on other side
     // opposite to english"). Same choice as Settings > Voice models: Automatic (default) / Standard / Best.
     // iOS only, like Settings: Android always runs the Standard models.
-    var showModel = hasW && !android;
+    var mChoices = sheetModelChoices(hasW, android);
+    var showModel = mChoices.length > 0;
     var modelBtn = showModel
       ? '<button type="button" class="smdv-langbtn smdv-modelbtn" id="smdvModelBtn" aria-expanded="false" aria-controls="smdvModels"><span class="smdv-sr">Voice model: </span><span id="smdvModelName">' + esc(modelLabel()) + '</span>' + SV_ICON.chev + '</button>'
       : "";
     var modelMenu = showModel
       ? '<div class="smdv-langs smdv-models" id="smdvModels" role="radiogroup" aria-label="Voice model" hidden>' +
-          MODEL_CHOICES.map(function (m) { var on = sheetTierChoice() === m[0]; return '<button type="button" class="smdv-lang smdv-model' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-model="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join("") +
+          mChoices.map(function (m) { var on = sheetTierChoice() === m[0]; return '<button type="button" class="smdv-lang smdv-model' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-model="' + m[0] + '"' + (m[0] === "mini" ? ' aria-label="Mai-Voice Mini"' : "") + '>' + esc(m[1]) + '</button>'; }).join("") +
         '</div>'
       : "";
     root.innerHTML =
@@ -655,7 +656,7 @@
     }
     function engineFor() {
       if (force) return force;
-      if (miniActive()) return MINI_KEY;
+      if (miniUseOn() && miniApi()) return MINI_KEY;
       return scribeEngine({ force: force, whisper: hasW, lang: dictLang, android: android, ready: readyFor("en") });
     }
     function diagText() {
@@ -746,7 +747,18 @@
         var mn = root.querySelector("#smdvModelName"); if (mn) mn.textContent = modelLabel();
         setModelMenu(false);
         force = null;                      // a new model gets a fresh try
-        checkInstalled().then(autoDownload);
+        if (md === "mini" && miniApi()) {
+          checkMini().then(function (have) {
+            if (have) { dlNote = ""; if (!recording && lastState === "idle") setHint("Mai-Voice Mini ready."); updateDiag(); paintDisc(); return; }
+            dlNote = "Downloading Mai-Voice Mini…";
+            if (!recording && lastState === "idle") setHint(dlNote);
+            miniApi().download({ onProgress: function (p) { dlNote = "Downloading Mai-Voice Mini " + Math.round((p || 0) * 100) + "%…"; if (!recording && lastState === "idle") setHint(dlNote); } })
+              .then(function () { _miniReady = true; dlNote = ""; if (!recording && lastState === "idle") setHint("Mai-Voice Mini ready."); updateDiag(); paintDisc(); })
+              .catch(function () { dlNote = "Mai-Voice Mini download failed. Tap to retry."; if (!recording) setHint(dlNote); });
+          });
+        } else {
+          checkInstalled().then(autoDownload);
+        }
         updateDiag(); paintDisc();
         return;
       }
@@ -1169,8 +1181,15 @@
   }
   // The sheet's model button: the same choice as Settings, saved the same way.
   var MODEL_CHOICES = [["auto", "Automatic"], ["base", "Standard"], ["ultimate", "Best"]];
-  function sheetTierChoice() { return tiersFlagOn() ? tierChoice() : "base"; }
+  function sheetModelChoices(hasW, android) {
+    if (hasW && !android) return miniApi() ? MODEL_CHOICES.concat([["mini", "Mini"]]) : MODEL_CHOICES;
+    if (miniApi()) return [["auto", "Standard"], ["mini", "Mini"]];
+    return [];
+  }
+  function sheetTierChoice() { return (miniUseOn() && miniApi()) ? "mini" : (tiersFlagOn() ? tierChoice() : "base"); }
   function setSheetTier(t) {
+    if (t === "mini") { setMiniUse(true); return; }
+    setMiniUse(false);
     try {
       localStorage.setItem("smd_voice_tiers", "1");
       if (t === "auto") localStorage.setItem(TIER_MODE_KEY, "auto");
@@ -1179,6 +1198,7 @@
   }
   // What the button says: the model in use, and "Auto" when the device chose it.
   function modelLabel() {
+    if (miniUseOn() && miniApi()) return "Mai-Voice Mini";
     var name = tiersFlagOn() && voiceTier() === "ultimate" ? "Best" : "Standard";
     return tiersFlagOn() && !tierManual() ? "Auto · " + name : name;
   }
@@ -1450,6 +1470,8 @@
   window.SMD_VOICE = { listen: listen, stop: stop, openDialog: openDialog, modelSettingsHTML: modelSettingsHTML, wireModelSettings: wireModelSettings,
     oneModelReady: function () { return _oneReady && oneModelOn(); },                // the model for every language is on the phone
     miniAvailable: function () { return !!(miniApi() && _miniReady); },
+    miniUseOn: miniUseOn,
+    setMiniUse: setMiniUse,
     checkMini: checkMini,
     // Fetch it in the background, only when this is Wi-Fi for sure. The recorder calls this after a consultation, never during one.
     prepareOneModel: function () {

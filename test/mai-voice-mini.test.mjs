@@ -303,3 +303,44 @@ test("voice.js modelSettingsHTML renders Mai-Voice Mini even without the native 
   assert.match(html, /data-smdv-ms-mini/);
   assert.doesNotMatch(html, /—/, "no em dash in new Voice models copy");
 });
+
+test("voice-ambient.js skips Whisper probeModel for Mai-Voice Mini and reports Mai-Voice Mini chip", async () => {
+  const ambSrc = readFileSync(new URL("../voice-ambient.js", import.meta.url), "utf8");
+  const listened = [];
+  const models = [];
+  const win = {
+    localStorage: { getItem: () => null, setItem() {} },
+    SMD_VOICE: {
+      oneModelReady: () => false,
+      probeModel: () => "small-q8_0",
+      pickModel: () => "mai-voice-mini",
+      modelCode: (k) => k === "mai-voice-mini" ? "Mai-Voice Mini" : k,
+      listen: (o) => { listened.push(o); return { stop() {}, flush() {} }; }
+    },
+    setTimeout,
+    clearTimeout
+  };
+  win.window = win;
+  vm.runInNewContext(ambSrc, { ...win, console });
+  const ses = win.SMD_AMBIENT.start({
+    language: "auto",
+    model: "mai-voice-mini",
+    onModel: (c) => models.push(c)
+  });
+  assert.equal(listened.length, 1);
+  assert.equal(listened[0].model, "mai-voice-mini");
+  assert.equal(models[0], "Mai-Voice Mini");
+  ses.stop();
+});
+
+test("OPD Queue/EMR, Scribe sheet, and MaiK Ask all expose Mai-Voice Mini selection without em dashes", () => {
+  const opdSrc = readFileSync(new URL("../opd-emr.js", import.meta.url), "utf8");
+  const homeSrc = readFileSync(new URL("../home.js", import.meta.url), "utf8");
+  assert.match(opdSrc, /data-oe-inp="voice-model"/);
+  assert.match(opdSrc, /value="mai-voice-mini"/);
+  assert.match(opdSrc, /model: opdMiniSelected\(\) \? "mai-voice-mini" : undefined/);
+  assert.match(VOICE_SRC, /aria-label="Mai-Voice Mini"/);
+  assert.match(VOICE_SRC, /setMiniUse/);
+  assert.match(homeSrc, /data-eng="mai-voice-mini"/);
+  assert.match(homeSrc, /engine: mini \? "mai-voice-mini"/);
+});
