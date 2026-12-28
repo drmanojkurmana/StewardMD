@@ -41,6 +41,7 @@ async function upload({ list, data }) {
 async function check({ list }) {
   let bad = 0, bytes = 0; await pool(8, list.parts, async ([name, len, crc]) => { try { const r = await fetch(LIVE + name + ".bin"), b = new Uint8Array(await r.arrayBuffer()); if (!r.ok || b.length !== len || crc32(b) !== crc) throw new Error(`HTTP ${r.status}, ${b.length} bytes`); bytes += len; } catch (e) { bad++; console.error("BAD", name, e.message); } });
   for (const o of ["capacitor://localhost", "https://localhost"]) { const r = await fetch(LIVE + list.parts[0][0] + ".bin", { headers: { Origin: o } }); await r.arrayBuffer(); console.log(`origin ${o}: allow-origin ${r.headers.get("access-control-allow-origin")}, cache ${r.headers.get("cache-control")}`); }
+  for (const o of ["https://stewardmd.in", "https://www.stewardmd.in", "https://claude-onboard-3d-on.stewardmd.pages.dev"]) { const r = await fetch(LIVE + list.parts[0][0] + ".bin", { headers: { Origin: o } }); await r.arrayBuffer(); console.log(`site ${o}: allow-origin ${r.headers.get("access-control-allow-origin")}`); }   // for the record only: the app is what counts
   console.log(`${list.parts.length - bad} of ${list.parts.length} parts right, ${(bytes / 1e6).toFixed(1)} MB`); if (bad) process.exit(1);
 }
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
