@@ -31,8 +31,8 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 - [ ] **Guides, anaphylaxis in an adult.** Order: remove the trigger, call for help, lie flat; adrenaline 0.5 mg IM, outer thigh; high flow oxygen, monitoring;
   no better at 5 minutes, adrenaline again and IV fluids. Search: [Resuscitation Council UK 2021](https://www.resus.org.uk/sites/default/files/2021-04/Anaphylaxis%20algorithm%202021.pdf).
   **UNCHECKED:** "remove the trigger" was not in the extract.
-- [ ] **Dose calculator, vancomycin (live, wording changed).** MRSA in the blood, critically ill: 25 mg/kg, nearest 250 mg, ceiling 3,000 mg; "give it slowly, at your hospital's rate".
-  Search: [2020 consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC7358040) (20 to 35 mg/kg, maximum 3,000 mg). Sum.
+- [ ] **Dose calculator, piperacillin-tazobactam (new example, 28 Dec 2026).** The app's own night-call patient: woman of 68, 60 kg, creatinine 2.1, clearance 24 mL/min
+  (Cockcroft-Gault): 2.25 g IV every 6 hours. App: patient from `onboard-case.js`, bands and doses from `RENAL_DOSING` in `app.js`. Sum. **UNCHECKED** against a guideline.
 - [ ] **ICU and Ward, noradrenaline.** 4 mg in 50 mL, 60 kg: 0.28 mcg/kg/min is 12.6 mL/hour. Sum. **UNCHECKED:** the slider range, 0.02 to 0.5 mcg/kg/min.
 - [ ] **Insulin, DKA (live).** 0.1 units/kg/hour, 50 units in 50 mL saline. Search: [JBDS, March 2023](https://abcd.care/sites/abcd.care/files/site_uploads/JBDS_Guidelines_Current/JBDS_02_Single_page_pathway_March_2023.pdf).
 - [ ] **Bedside dosing, starting ward insulin.** 0.4 units/kg/day, half basal, the rest over three meals; less in kidney disease, the elderly, poor intake.

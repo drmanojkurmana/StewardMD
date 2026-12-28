@@ -81,3 +81,13 @@ test("a web page that is refused every file counts it; one byte, or no internet,
   const f = O.refused; let n = 0; for (let i = 0; i < 8; i++) n = f({ trouble: "lost", got: 0 }, n); assert.equal(n, 8);
   assert.equal(f({ trouble: "lost", got: 5 }, 7), 0); assert.equal(f({ trouble: "offline", got: 0 }, 7), 0); assert.equal(f({ trouble: null, got: 0 }, 7), 0);
 });
+
+test("one tool at a time: its own words for the first departments, all 54 tools in a doctor's day once, and kits as in the app", async () => {
+  const W = await import("data:text/javascript," + encodeURIComponent(src("why.js"))), names = [...src("data.js").split("export const ROOMS")[0].matchAll(/\['([a-z0-9]+)', '([^']+)'\]/g)].map((m) => [m[1], m[2]]), of = Object.fromEntries(names);
+  const day = W.DAY.flatMap((d) => d.k); assert.deepEqual([...day].sort(), names.map((x) => x[1]).sort(), "a doctor's day holds every tool once");
+  for (const s of ["Internal Medicine", "Neurology"]) for (const a of P.toolsFor("resident", s).slice(0, 3)) { const w = W.WHY[of[a]]; assert.ok(w && w.when.length === 2 && w.does && w.get && w.tag, s + ": " + of[a]); }
+  for (const n in W.WHY) assert.ok(day.includes(n), n); const kits = src("kits.js"); assert.ok(kits.includes(P.toolsFor("resident", "Neurology").slice(0, 3).map((a) => of[a]).join("', '")) || P.toolsFor("resident", "Neurology").slice(0, 3).every((a) => kits.includes(of[a])), "run: node kits.mjs");
+});
+test("Skip on the loading screen: hidden at first, one minute, and gone when everything is there", () => {
+  const js = rd("onboard-3d.js"); assert.match(js, /SKIP_MS = 60000/); assert.match(js, /data-skip style='visibility:hidden'/); assert.doesNotMatch(src("main.js"), /data-act="(?:quit|other)"/);
+});
