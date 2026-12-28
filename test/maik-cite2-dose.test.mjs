@@ -294,10 +294,10 @@ function fakeDoc() {
   };
 }
 
-test("client: warn sentence gets the amber 'No source found. Check before use.' mark", () => {
+test("client: warn sentence gets the amber 'No reference found. Check before use.' mark", () => {
   const nodes = Proof.createCiteNodes(fakeDoc(), 0, { text: "Apixaban 7 mg daily.", sources: [], supported: false, status: "uncited", warn: true }, true);
   assert.equal(nodes.length, 1);
-  assert.equal(nodes[0].textContent, "No source found. Check before use.");
+  assert.equal(nodes[0].textContent, "No reference found. Check before use.");
   assert.match(nodes[0].className, /is-warn/);
 });
 
