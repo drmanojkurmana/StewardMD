@@ -304,18 +304,20 @@
       // fine-tune detects badly. SMD_VOICE.listen() therefore pins auto->te whenever it resolves the
       // specialist; leaving "auto" here is still correct for the multilingual weights.
       var routedModel = opts.model || (root.SMD_VOICE.pickModel ? root.SMD_VOICE.pickModel(effLang) : undefined);
+      var isMini = routedModel === "mai-voice-mini";
+      if (isMini && reqLang === "auto") effLang = "auto";
       var decodeLang = (reqLang === "auto") ? "auto" : reqLang;
       // FIRST window in Auto = a short DETECTION-ONLY pass on the multilingual weights (probeRoute()).
       // Decoding "auto" is safe there and only there; the specialist stays pinned to "te" as measured.
       // Skipped when the caller pinned a model, off Clinical (the fast fallback has no model routing),
       // and after it has run once per session.
-      probing = !!(probeEnabled && !probeDone && !one && !opts.model && engine === "clinical" &&
+      probing = !!(probeEnabled && !probeDone && !one && !isMini && !opts.model && engine === "clinical" &&
                    reqLang === "auto" && detectedLang === null && root.SMD_VOICE.probeModel);
       if (probing) { routedModel = root.SMD_VOICE.probeModel(); decodeLang = "auto"; }
       // Tell the caller which on-device model this chunk will use (for the "which model" chip).
       try {
-        if (opts.onModel && engine === "clinical" && root.SMD_VOICE.pickModel) {
-          var mk = probing ? routedModel : root.SMD_VOICE.pickModel(effLang);
+        if (opts.onModel && engine === "clinical" && (opts.model || root.SMD_VOICE.pickModel)) {
+          var mk = probing ? routedModel : (opts.model || root.SMD_VOICE.pickModel(effLang));
           opts.onModel(root.SMD_VOICE.modelCode ? root.SMD_VOICE.modelCode(mk) : mk, effLang);
         } else if (opts.onModel && engine === "fast") { opts.onModel("Device STT", effLang); }
       } catch (e) {}

@@ -275,8 +275,12 @@ try {
           await sleep(200);
           const lay4 = await ev(LAYOUT);
           ok(lay4.length === 0, `${t}: model picker open ${lay4.length ? JSON.stringify(lay4) : 'clean'}`);
-          ok((await ev(`[...document.querySelectorAll('.smdv-model')].map(b => b.textContent).join(',')`)) === 'Automatic,Standard,Best', `${t}: model choices`);
+          ok((await ev(`[...document.querySelectorAll('.smdv-model')].map(b => b.textContent).join(',')`)) === 'Automatic,Standard,Best,Mini', `${t}: model choices`);
           await shot(`${tag}-2b-model`);
+          await ev(`(document.querySelector('[data-model="mini"]').click(), 1)`);
+          ok((await ev(`document.querySelector('#smdvModelName').textContent`)) === 'Mai-Voice Mini', `${t}: model button reads Mai-Voice Mini`);
+          await ev(`(document.querySelector('#smdvModelBtn').click(), 1)`);
+          await sleep(100);
           await ev(`(document.querySelector('[data-model="auto"]').click(), 1)`);
           ok((await ev(`document.querySelector('#smdvModelName').textContent`)) === 'Auto · Best', `${t}: model button reads Auto · Best`);
           await ev(`(document.querySelector('#smdvRec').click(), 1)`);
