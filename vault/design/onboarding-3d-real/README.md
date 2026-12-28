@@ -1,11 +1,12 @@
-# The new 3D onboarding: SWITCHED OFF, not in the app yet
+# The 3D onboarding that the app opens (since 28 Dec 2026)
 
-This folder holds the whole new intro (real buildings, 21 rooms, 54 tools). The app still opens the intro in `onboard-3d.html` at the repository root, which is unchanged. Nothing in this folder is copied to phones: `scripts/build-www.sh` does not read `vault/`.
-
-- `app/` is the ready version: the page, its opener, `onboard-3d/` with every place and tool, and the tests.
-- `app/switch-on.patch` holds the small changes to the app's own files (page token, build script, tests, the Osteon entry in the role kits).
-- **To switch it on, only after the owner says yes to phones:** from the repository root run `git apply --3way vault/design/onboarding-3d-real/app/switch-on.patch`, then `cp -r vault/design/onboarding-3d-real/app/onboard-3d vault/design/onboarding-3d-real/app/onboard-3d.html .`, bump the `?v=` token of `onboard-3d.js` in `index.html`, and run `node --test test/onboard-3d.test.mjs`. The test reads the source from `vault/design/onboarding-3d/`, so change that path to `vault/design/onboarding-3d-real/` (page copy: `app/onboard-3d.html`).
-- Paths inside the older notes below say `onboarding-3d`; they mean this folder.
+- **The page** is `onboard-3d-world.html` at the repository root, built from this folder. Its opener is `onboard-3d.js`.
+- **Its places and models** (`app/onboard-3d/`, about 58 MB) are not in the app and not in a phone update. A new doctor's phone downloads them at the
+  start, with a real progress bar, and the tour opens only when all of them are there and checked. `tools/onboard-3d-media.mjs` cuts them into parts, writes
+  the list the app ships (`onboard-3d-pack.json`), uploads them to the public media bucket and checks them (GitHub: Actions, "App media upload", folders `onboard-3d`).
+  **After any change in `app/onboard-3d/`: run the tool, commit the list, and run that upload BEFORE a phone update goes out.** Old parts stay, so older apps keep working.
+- **Way back:** the first 3D tour (`onboard-3d.html`, source `vault/design/onboarding-3d`) is still in the app. `WORLD = false` in `onboard-3d.js` brings it back for everybody;
+  `?ob3d=lite` or localStorage `smd_ob3d` = `lite` on one phone; `0` switches all 3D off.
 - Not saved here because of size: the raw lit pictures and downloaded models. They are in the owner's project files under `3d-onboarding/raw`.
 
 # StewardMD 3D onboarding
@@ -42,10 +43,10 @@ panels. `src/story.js` the app's swarm stories. `src/touch.js` touch, haptics an
 
 ## Build and check
 ```
-NODE_DIR=<folder with esbuild and rollup> node build.mjs   # writes StewardMD-3D.html and the shipped onboard-3d.html
-node ship-app.mjs <folder of finished places> <repository root>   # writes onboard-3d/
+NODE_DIR=<folder with esbuild and rollup> node build.mjs   # writes StewardMD-3D.html; copy it to onboard-3d-world.html at the root
+node ship-app.mjs <folder of finished places> app   # writes app/onboard-3d/, then node tools/onboard-3d-media.mjs
 node check.mjs                                             # every app tool has one home, one object, one example
 node --test ../../../test/onboard-3d.test.mjs
 node test/serve.mjs . 8962 & node test/run-onboard-3d-ui.mjs   # the whole way inside the real app page
 ```
-Never edit `onboard-3d.html` by hand. Credits are at the end of that file.
+Never edit `onboard-3d-world.html` by hand. Credits are at the end of that file.

@@ -1,9 +1,9 @@
 // Real objects for the live scene. Shapes and light are made in Blender (render/bake.py); here they are true 3D that the camera moves round.
-import { AT } from './touch.js';
+import { AT, grab } from './touch.js';
 import { T, PI } from './kit.js';
 import { unzip, loosen, loosen8 } from './walk.js';
 const BASE = AT + 'models/', RANGE = 2, ENVK = 4; // the texture holds light up to 2; the surroundings were saved two stops down
-const buf = u => fetch(BASE + u).then(r => { if (!r.ok) throw Error(u); return r.arrayBuffer(); }).then(unzip);
+const buf = u => grab(BASE + u).then(r => { if (!r.ok) throw Error(u); return r.arrayBuffer(); }).then(unzip);
 const pic = async (u, srgb = true) => { const im = await createImageBitmap(new Blob([await buf(u)], { type: 'image/webp' }), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), t = new T.Texture(im); t.flipY = false; if (srgb) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; }; // read like every other file: a picture tag is refused where the page runs in a closed frame
 export const missing = []; // names of files that did not arrive
 const open = b => { const n = new DataView(b).getUint32(0, true); return { h: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), at: 4 + n, b }; };

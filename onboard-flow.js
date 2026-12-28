@@ -5,7 +5,8 @@
    screen. A screen that leaves turns to dust: it crumbles left to right in small pieces, each piece blows away up
    and to the right and fades out. The next screen is already there underneath and is revealed as the dust goes.
 
-     releaseEl(el)  the leaving screen dissolves into dust (a ghost copy crumbles while the caller removes the real one)
+     releaseEl(el)  the leaving screen fades over the next one (a ghost copy, while the caller removes the real one).
+                    It crumbled to dust until 2026-12-28 (owner: "swarm like transition doent look better")
      release(pts)   points (the story's particles) blow away as dust, left to right
      land(el)       kept for callers; nothing gathers any more (no-op)
      take(n)        kept for callers; nothing is carried into the story any more (returns [])
@@ -123,23 +124,7 @@
     p.push({ x: x, y: y, vx: 0.2 + r() * 0.9, vy: -0.15 - r() * 0.7, at: at, life: 900 + r() * 700, c: c, a0: 0.55 + r() * 0.45, s: (big ? 1.6 : 1.1) + r() * (big ? 1.6 : 1.2), j: r() * 6.28 });
   }
 
-  // Visible boxes of a screen with their ink colour: headings, text, buttons and pictures.
-  var SEL = "h1,h2,h3,h4,p,li,button,a,img,svg,input,label,.ob2-chip,.ob2-card,.k-card,.ip-appname,.ip-tagline-sub,.ip-quote,.ip-stat-num,.ip-stat-label";
-  function inkRects(el) {
-    var out = [], W = G.innerWidth, H = G.innerHeight;
-    if (!el || !el.querySelectorAll) return out;
-    var list = el.querySelectorAll(SEL);
-    for (var i = 0; i < list.length && out.length < 140; i++) {
-      var n = list[i], b = n.getBoundingClientRect();
-      if (b.width < 4 || b.height < 4 || b.bottom < 0 || b.top > H || b.right < 0 || b.left > W) continue;
-      if (n.closest && n.closest("[hidden],.ip-hidden")) continue;
-      var c = colorOf(n), bg = /^(BUTTON|A)$/.test(n.tagName) || /chip|card/.test(n.className || "") ? bgOf(n) : null;
-      out.push({ x: Math.max(0, b.left), y: Math.max(0, b.top), w: Math.min(W, b.right) - Math.max(0, b.left), h: Math.min(H, b.bottom) - Math.max(0, b.top), c: c, bg: bg });
-    }
-    return out;
-  }
-
-  /* ---------- the ghost: a still copy of the leaving screen that crumbles ---------- */
+  /* ---------- the ghost: a still copy of the leaving screen that fades ---------- */
   // The copy sits where the screen was, wrapped in bare copies of its ancestors so the screen's own CSS still applies.
   // Its animations are frozen at their current values (a copy would otherwise replay its entrance).
   function freeze(src, dst) {
@@ -165,27 +150,6 @@
     g.appendChild(top);
     return g;
   }
-  // The ghost's mask: a coarse grid of cells, each cell let go at its own moment (dieAt). Drawn on a small canvas
-  // and set as the mask image a few times a second, so the screen crumbles in pieces.
-  function crumble(g, cells, t0) {
-    var cols = cells.cols, rows = cells.rows, mc = D.createElement("canvas"); mc.width = cols; mc.height = rows;
-    var mx = mc.getContext("2d"), lastN = -1;
-    function paint() {
-      if (!g.parentNode) return;
-      var f = (G.performance.now() - t0) / DUR, n = 0;
-      mx.clearRect(0, 0, cols, rows); mx.fillStyle = "#000";
-      for (var i = 0; i < cells.die.length; i++) if (cells.die[i] > f) { mx.fillRect(i % cols, (i / cols) | 0, 1, 1); n++; }
-      if (n !== lastN) {
-        lastN = n;
-        var u = "url(" + mc.toDataURL() + ")";
-        g.style.webkitMaskImage = u; g.style.maskImage = u;
-      }
-      if (f >= 1 || !n) { if (g.parentNode) g.parentNode.removeChild(g); return; }
-      G.setTimeout(paint, 40);
-    }
-    paint();
-  }
-
   /* ---------- API ---------- */
   // Points (the story's particles: [x, y, colour]) blow away as dust, left to right.
   function release(pts, color, o) {
@@ -198,35 +162,14 @@
     }
     loop();
   }
-  // The leaving screen turns to dust. The caller may hide or remove the real element straight away.
+  // The leaving screen fades quietly over the next one. It crumbled to dust until 2026-12-28 (owner: "swarm like transition
+  // doent look better"); the story's own particles (release) still blow away. The caller may hide or remove the real element straight away.
   function releaseEl(el) {
-    if (!on() || !el || !D.body || !el.getBoundingClientRect) return false;
-    var W = G.innerWidth, H = G.innerHeight;
-    if (!W || !H) return false;
-    var cell = Math.max(10, Math.round(Math.min(W, H) / 40)), cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
-    var r = rng(cols * 31 + rows), die = new Array(cols * rows), i;
-    for (i = 0; i < die.length; i++) die[i] = dieAt(i % cols, cols, r());
-    var g;
-    try { g = ghostOf(el); D.body.appendChild(g); } catch (e) { g = null; }
-    var now = G.performance.now(), v = veil(), rects = inkRects(el), bg = bgOf(el), n = budget();
-    // Ink dust: every text, button and picture crumbles in its own colour.
-    var pts = samplePts(rects, Math.round(n * (bg ? 0.75 : 1)), 11);
-    for (i = 0; i < pts.length; i++) {
-      var p = pts[i], k = Math.min(cols - 1, (p[0] / cell) | 0) + Math.min(rows - 1, (p[1] / cell) | 0) * cols, rc = null;
-      for (var j = 0; j < rects.length; j++) { var R = rects[j]; if (p[0] >= R.x && p[0] <= R.x + R.w && p[1] >= R.y && p[1] <= R.y + R.h) { rc = R; if (R.c) break; } }
-      var ink = rc ? (rc.bg && r() < 0.6 ? rc.bg : rc.c) : colorOf(el);
-      grain(v.P, p[0], p[1], ink, now + DUR * die[k], r, true);
-    }
-    // Background dust: a full screen with its own backdrop crumbles too, thinner.
-    if (bg) {
-      var bn = Math.round(n * 0.25);
-      for (i = 0; i < bn; i++) {
-        var x = r() * W, y = r() * H, kk = Math.min(cols - 1, (x / cell) | 0) + Math.min(rows - 1, (y / cell) | 0) * cols;
-        grain(v.P, x, y, bg, now + DUR * die[kk], r, false);
-      }
-    }
-    if (g) crumble(g, { cols: cols, rows: rows, die: die }, now);
-    loop();
+    if (!on() || !el || !D.body || !el.getBoundingClientRect || !G.innerWidth || !G.innerHeight) return false;
+    var g; try { g = ghostOf(el); D.body.appendChild(g); } catch (e) { return false; }
+    var gone = function () { if (g.parentNode) g.parentNode.removeChild(g); };
+    try { g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-out", fill: "both" }).onfinish = gone; } catch (e) { gone(); }
+    G.setTimeout(gone, 600);
     return true;
   }
   // Kept for the screens that call them: nothing gathers into the next screen and nothing is carried into the story.
@@ -301,13 +244,15 @@
   }
   function cover() {
     if (!D || !D.body || D.getElementById("smdFlowCover") || !preDue()) return;
-    var c = D.createElement("div"); c.id = "smdFlowCover"; c.setAttribute("aria-hidden", "true"); c.setAttribute("data-no-motion", "");
+    var c = D.createElement("div"); c.id = "smdFlowCover"; if (G.__smdOb3w) c.className = "w3"; c.setAttribute("aria-hidden", "true"); c.setAttribute("data-no-motion", "");
     D.body.appendChild(c);
     G.setTimeout(uncover, 25000);
   }
   CSS += "#smdFlowCover{position:fixed;inset:0;z-index:799;background:#0a0a0a;transition:opacity .35s ease;pointer-events:none}" +
     "html.smd-ob-teal #smdFlowCover{" + BG + "}" +
-    "body:not(.dark):not(.v3-dark) #smdFlowCover{background:#f6f5f2}html.smd-ob-teal body #smdFlowCover{" + BG + "}";
+    "body:not(.dark):not(.v3-dark) #smdFlowCover{background:#f6f5f2}html.smd-ob-teal body #smdFlowCover{" + BG + "}" +
+    // under the 3D welcome it is the start-up screen's own green, so no other colour shows in between
+    "html.smd-ob-teal body #smdFlowCover.w3{background:radial-gradient(125% 90% at 50% 18%,#0d5049 0%,#08302b 55%,#061f1c 100%)!important}";
   if (D && D.head && !D.getElementById("smdFlowCss")) { var st = D.createElement("style"); st.id = "smdFlowCss"; st.textContent = CSS; D.head.appendChild(st); }
 
   if (D && D.body) cover(); else if (D) D.addEventListener("DOMContentLoaded", cover);
