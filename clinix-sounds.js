@@ -36,7 +36,7 @@
   /* ---------- the two courses ---------- */
   var COURSES = {
     heart: {
-      id: "heart", pre: "hs", key: "smd_clinix_hs_v1", base: "/clinix/heart-sounds/", dataV: "hs3", flag: "smd_clinix_heartsounds",
+      id: "heart", pre: "hs", key: "smd_clinix_hs_v1", base: "/clinix/heart-sounds/", dataV: "hs4", flag: "smd_clinix_heartsounds",
       title: "Heart sounds", unit: "heartbeat", scope: 4, test: "hs09",
       groups: [["Start here", ["hs01"]], ["Valve murmurs", ["hs02", "hs03", "hs04", "hs05", "hs06"]], ["Extra heart sounds", ["hs07", "hs08", "hs13", "hs14"]],
         ["More conditions", ["hs10", "hs11", "hs12", "hs15", "hs16"]]],
@@ -66,7 +66,7 @@
       wave: "M0 20 H40 L44 8 L48 32 L52 20 H92 L95 12 L98 28 L101 20 H160 L164 8 L168 32 L172 20 H212 L215 12 L218 28 L221 20 H300"
     },
     lung: {
-      id: "lung", pre: "rs", key: "smd_clinix_rs_v1", base: "/clinix/lung-sounds/", dataV: "rs2", flag: "smd_clinix_lungsounds",
+      id: "lung", pre: "rs", key: "smd_clinix_rs_v1", base: "/clinix/lung-sounds/", dataV: "rs3", flag: "smd_clinix_lungsounds",
       title: "Lung sounds", unit: "breath", scope: 6, test: "rs13",
       groups: [["Normal breath sounds", ["rs01", "rs02", "rs03", "rs04"]], ["Added sounds", ["rs05", "rs06", "rs07", "rs08", "rs09", "rs10"]],
         ["Putting it together", ["rs11", "rs12"]]],
