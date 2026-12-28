@@ -23,7 +23,7 @@
   "use strict";
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
   var WORLD = true, READY_MS = 25000, ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
-  var SRC = "/onboard-3d-world.html?v=ob3w1", LITE = "/onboard-3d.html?v=ob3d2-capsule1", LIST = "/onboard-3d-pack.json?v=ob3w1";
+  var SRC = "/onboard-3d-world.html?v=ob3w2", LITE = "/onboard-3d.html?v=ob3d2-capsule1", LIST = "/onboard-3d-pack.json?v=ob3w1";
   var MEDIA = "https://media.stewardmd.in/onboard-3d/", STORE = "smd-ob3d-v1", KEY = "https://stewardmd.in/__smd_ob3d/";
 
   /* ================= pure ================= */
@@ -185,7 +185,7 @@
     D.head.appendChild(st);
   }
   function showLoader() {
-    css(); loader = D.createElement("div"); loader.id = "smdOb3dLoader"; loader.style.setProperty("--z", String(parseFloat(D.documentElement.style.zoom) || 1));   // the Display setting scales the start-up screen, so this one too
+    css(); loader = D.createElement("div"); loader.id = "smdOb3dLoader"; var sp = D.getElementById("smdBootSplash"); loader.style.setProperty("--z", String(sp ? (parseFloat(D.documentElement.style.zoom) || 1) * (parseFloat(sp.style.zoom) || 1) : 1));   // drawn at exactly the size of the start-up screen it takes over
     loader.setAttribute("role", "status"); loader.setAttribute("aria-live", "polite"); loader.setAttribute("aria-label", "Loading the 3D tour");
     var svg = splashForm || "<svg viewBox='-2.95 -2.95 5.9 5.9' aria-hidden='true'><path fill='currentColor' d='" + MARK_PATH + "'/></svg>";
     loader.innerHTML = "<div class='c'><div class='m'>" + svg + "</div><div class='w g'>Steward<span>MD</span></div><div class='t g'>Built by clinicians, for clinicians</div><div class='b g'><span></span></div>" +
@@ -211,18 +211,19 @@
   // The logo leaves its place, lands on the capsule's own printed logo, and the scene opens in a circle around it.
   // at(): where that printed logo is right now ({x, y, h, turn}); asked again on every frame, so the two meet even while the capsule moves.
   function reveal(at) {
-    function to() { try { return typeof at === "function" ? at() : at || null; } catch (e) { return null; } }
+    // to(false): the capsule's own print waits until the logo has landed, so there is only ever one
+    function to(show) { try { return typeof at === "function" ? at(show) : at || null; } catch (e) { return null; } }
     var l = loader, f = frame, b = box; loader = null; if (!l || !f) return;
     var m = l.querySelector(".m"), r = m.getBoundingClientRect(), o = b.getBoundingClientRect(), z = o.width / b.offsetWidth || 1;
     var cx = (r.left + r.width / 2 - o.left) / z, cy = (r.top + r.height / 2 - o.top) / z, W = b.clientWidth, H = b.clientHeight, R = Math.ceil(Math.sqrt(Math.pow(Math.max(cx, W - cx), 2) + Math.pow(Math.max(cy, H - cy), 2))) + 4;
     if (reduced() || !to() || !m.animate) { f.style.clipPath = f.style.webkitClipPath = "none"; l.classList.add("go"); l.style.transition = "opacity .2s"; l.style.opacity = "0"; G.setTimeout(function () { l.remove(); }, 260); return; }
     var ink = 0; try { var g = m.querySelector("svg"), q = 1e9, w = -1e9; [].forEach.call(g.querySelectorAll(".sbs-fill").length ? g.querySelectorAll(".sbs-fill") : g.querySelectorAll("path"), function (e) { var x = e.getBBox(); q = Math.min(q, x.y); w = Math.max(w, x.y + x.height); }); ink = (w - q) / g.viewBox.baseVal.height * 107; } catch (e) {}
-    var EASE = "cubic-bezier(.62,.02,.22,1)", MS = 950, Z = parseFloat(l.style.getPropertyValue("--z")) || 1, t0 = 0, last = to(); l.classList.add("go");
+    var EASE = "cubic-bezier(.62,.02,.22,1)", MS = 950, Z = parseFloat(l.style.getPropertyValue("--z")) || 1, t0 = 0, last = to(false); l.classList.add("go");
     f.style.clipPath = f.style.webkitClipPath = "circle(0px at " + cx + "px " + cy + "px)"; void f.offsetWidth;
     f.style.transition = "clip-path " + MS + "ms " + EASE + " 160ms,-webkit-clip-path " + MS + "ms " + EASE + " 160ms";
     f.style.clipPath = f.style.webkitClipPath = "circle(" + R + "px at " + cx + "px " + cy + "px)";
     G.requestAnimationFrame(function step() {
-      if (box !== b) return; var t = G.performance.now(); t0 = t0 || t; var u = Math.max(0, Math.min(1, (t - t0 - 120) / MS)), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2, a = last = to() || last;
+      if (box !== b) return; var t = G.performance.now(); t0 = t0 || t; var u = Math.max(0, Math.min(1, (t - t0 - 120) / MS)), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2, a = last = to(t - t0 >= MS + 120) || last;
       m.style.transform = "translate(" + (a.x - cx) * e / Z + "px," + (a.y - cy) * e / Z + "px) rotate(" + (a.turn || 0) * e + "rad) scale(" + (1 + (a.h / Z / (ink || 88) - 1) * e) + ")";
       if (t - t0 < MS + 120) return G.requestAnimationFrame(step);
       if (!m.done) { m.done = t; try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.light) G.SMD_HAPTICS.light(); } catch (x) {} }

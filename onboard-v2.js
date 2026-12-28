@@ -1245,6 +1245,14 @@
       }, card ? 450 : 0);
     })();
   }
+  // The welcome now starts behind the start-up logo, so the sign-in screen it leads to can still leave the page (signed in
+  // another way, or a harness that strips the first-run screens): then it goes too, quietly, and marks nothing as done.
+  function dropPre() {
+    try { if (G.SMD_OB3D) G.SMD_OB3D.close(); } catch (e) {}
+    if (_root) { _root.remove(); _root = null; } whOff(); if (_bar) { _bar.remove(); _bar = null; }
+    D.documentElement.classList.remove("smd-ob2pre"); D.body.style.overflow = ""; S = null;
+    try { if (G.SMD_FLOW) G.SMD_FLOW.stage(false); } catch (e) {}
+  }
   // Hand over to sign-in: the landing's disclaimer first when it has not been accepted on this phone,
   // otherwise the sign-in screen itself.
   function toSignIn() {
@@ -1275,7 +1283,9 @@
       stop(over);
       if (over) { var ip = D.getElementById("introPoster"), sk = D.getElementById("introPosterSkip"); if (ip) ip.classList.add("hidden"); try { if (sk) sk.click(); } catch (e) {} }
       runPre();
+      if (over) lead = setInterval(function () { if (!preActive()) return clearInterval(lead); if (!D.getElementById("accountGate")) { clearInterval(lead); dropPre(); } }, 200);
     }
+    var lead = 0;
     function stop(over) { clearInterval(iv); if (!over) free(); try { G.removeEventListener("smd:intro-out", tick); } catch (e) {} try { if (!_root && G.SMD_FLOW && G.SMD_FLOW.uncover) G.SMD_FLOW.uncover(); } catch (e) {} }
     // The intro announces it is leaving, so onboarding starts that moment and covers it (no landing between).
     try { G.addEventListener("smd:intro-out", tick); } catch (e) {}
