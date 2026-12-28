@@ -212,16 +212,84 @@
   function realFetch() { return (W && (W.CapacitorWebFetch || W.fetch)) ? (W.CapacitorWebFetch || W.fetch).bind(W) : (typeof fetch !== "undefined" ? fetch : null); }
   function realCaches(opts) { return opts && opts.caches !== undefined ? opts.caches : (W && W.caches ? W.caches : (typeof caches !== "undefined" ? caches : null)); }
   function realIdb(opts) { return opts && opts.indexedDB !== undefined ? opts.indexedDB : (W && W.indexedDB ? W.indexedDB : (typeof indexedDB !== "undefined" ? indexedDB : null)); }
-  function realSubtle(opts) { return opts && opts.subtle ? opts.subtle : (W && W.crypto && W.crypto.subtle ? W.crypto.subtle : (typeof crypto !== "undefined" && crypto.subtle ? crypto.subtle : null)); }
+  function realSubtle(opts) { return opts && opts.subtle !== undefined ? opts.subtle : (W && W.crypto && W.crypto.subtle ? W.crypto.subtle : (typeof crypto !== "undefined" && crypto.subtle ? crypto.subtle : null)); }
+
+  // FIPS 180-4 pure-JS fallback used only when WebCrypto SubtleCrypto is unavailable.
+  var SHA256_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  function sha256Pure(bytes) {
+    var src = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    var len = src.length;
+    var bitLen = len * 8;
+    var padLen = ((len + 9 + 63) & ~63);
+    var h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    var h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    var w = new Uint32Array(64);
+    var blk = new Uint8Array(64);
+    for (var off = 0; off < padLen; off += 64) {
+      var i;
+      if (off + 64 <= len) {
+        for (i = 0; i < 16; i++) {
+          var p = off + i * 4;
+          w[i] = ((src[p] << 24) | (src[p + 1] << 16) | (src[p + 2] << 8) | src[p + 3]) >>> 0;
+        }
+      } else {
+        blk.fill(0);
+        if (off < len) blk.set(src.subarray(off, len), 0);
+        if (off <= len && len - off < 64) blk[len - off] = 0x80;
+        if (off + 64 === padLen) {
+          var hi = Math.floor(bitLen / 0x100000000);
+          var lo = bitLen >>> 0;
+          blk[56] = (hi >>> 24) & 255; blk[57] = (hi >>> 16) & 255; blk[58] = (hi >>> 8) & 255; blk[59] = hi & 255;
+          blk[60] = (lo >>> 24) & 255; blk[61] = (lo >>> 16) & 255; blk[62] = (lo >>> 8) & 255; blk[63] = lo & 255;
+        }
+        for (i = 0; i < 16; i++) {
+          var q = i * 4;
+          w[i] = ((blk[q] << 24) | (blk[q + 1] << 16) | (blk[q + 2] << 8) | blk[q + 3]) >>> 0;
+        }
+      }
+      for (i = 16; i < 64; i++) {
+        var x = w[i - 15], y = w[i - 2];
+        var s0 = (((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3)) >>> 0;
+        var s1 = (((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10)) >>> 0;
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      var a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (i = 0; i < 64; i++) {
+        var S1 = (((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7))) >>> 0;
+        var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+        var t1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+        var S0 = (((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10))) >>> 0;
+        var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        var t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    var hs = [h0, h1, h2, h3, h4, h5, h6, h7], hex = "";
+    for (var j = 0; j < 8; j++) hex += ("00000000" + hs[j].toString(16)).slice(-8);
+    return hex;
+  }
 
   function sha256Hex(bytes, opts) {
     var subtle = realSubtle(opts);
-    if (!subtle) return Promise.reject(makeErr("no-webcrypto", "WebCrypto unavailable for SHA-256 check"));
+    if (!subtle) {
+      return Promise.resolve().then(function () { return sha256Pure(bytes); });
+    }
     return Promise.resolve(subtle.digest("SHA-256", bytes)).then(function (h) {
       var a = new Uint8Array(h), s = "";
       for (var i = 0; i < a.length; i++) s += (a[i] < 16 ? "0" : "") + a[i].toString(16);
       return s;
-    });
+    }, function () { return sha256Pure(bytes); });
   }
 
   function idbOpen(idbImpl, pack) {
@@ -276,37 +344,42 @@
 
   function cacheHas(url, pack, opts) {
     var cachesImpl = realCaches(opts), idbImpl = realIdb(opts);
+    function checkIdb() { return (idbImpl && idbImpl.open) ? idbHas(idbImpl, pack, url) : Promise.resolve(false); }
     if (cachesImpl && cachesImpl.open) {
       return Promise.resolve(cachesImpl.open(pack.cacheName)).then(function (c) {
-        return c.match(url).then(function (r) { return !!r; });
-      }, function () { return false; });
+        return c.match(url).then(function (r) { return r ? true : checkIdb(); }, checkIdb);
+      }, checkIdb);
     }
-    if (idbImpl && idbImpl.open) return idbHas(idbImpl, pack, url);
-    return Promise.resolve(false);
+    return checkIdb();
   }
   function cacheGet(url, pack, opts) {
     var cachesImpl = realCaches(opts), idbImpl = realIdb(opts);
+    function checkIdb() { return (idbImpl && idbImpl.open) ? idbGet(idbImpl, pack, url) : Promise.resolve(null); }
     if (cachesImpl && cachesImpl.open) {
       return Promise.resolve(cachesImpl.open(pack.cacheName)).then(function (c) {
-        return c.match(url).then(function (r) { return r ? r.arrayBuffer() : null; });
-      }, function () { return null; });
+        return c.match(url).then(function (r) { return r ? r.arrayBuffer() : checkIdb(); }, checkIdb);
+      }, checkIdb);
     }
-    if (idbImpl && idbImpl.open) return idbGet(idbImpl, pack, url);
-    return Promise.resolve(null);
+    return checkIdb();
   }
   function cachePut(url, bytes, pack, opts) {
     var cachesImpl = realCaches(opts), idbImpl = realIdb(opts);
+    function putIdb() {
+      if (!(idbImpl && idbImpl.open)) return Promise.reject(makeErr("storage-full", "not enough device storage to save model"));
+      return idbPut(idbImpl, pack, url, bytes).catch(function () {
+        throw makeErr("storage-full", "not enough device storage to save model");
+      });
+    }
     if (cachesImpl && cachesImpl.open) {
       return Promise.resolve(cachesImpl.open(pack.cacheName)).then(function (c) {
         var hdrs = { "Content-Type": "application/octet-stream", "Content-Length": String(bytes.byteLength) };
-        return c.put(url, new Response(bytes.slice ? bytes.slice(0) : bytes, { headers: hdrs }));
-      });
+        return c.put(url, new Response(bytes, { headers: hdrs }));
+      }).catch(putIdb);
     }
-    if (idbImpl && idbImpl.open) return idbPut(idbImpl, pack, url, bytes);
-    return Promise.resolve();
+    return putIdb();
   }
 
-  function fetchStream(fetchImpl, url, onBytes) {
+  function fetchStreamOnce(fetchImpl, url, onBytes) {
     return Promise.resolve(fetchImpl(url)).then(function (res) {
       if (!res || !res.ok) throw makeErr("model-unavailable", "HTTP " + (res ? res.status : "error") + " for " + url);
       if (!res.body || !res.body.getReader) {
@@ -320,7 +393,12 @@
         return reader.read().then(function (r) {
           if (r.done) {
             var out = new Uint8Array(total), off = 0;
-            for (var i = 0; i < chunks.length; i++) { out.set(chunks[i], off); off += chunks[i].length; }
+            for (var i = 0; i < chunks.length; i++) {
+              out.set(chunks[i], off);
+              off += chunks[i].length;
+              chunks[i] = null;
+            }
+            chunks.length = 0;
             return out.buffer;
           }
           chunks.push(r.value); total += r.value.length;
@@ -329,6 +407,19 @@
         });
       }
       return pump();
+    });
+  }
+
+  function fetchStream(fetchImpl, url, onBytes) {
+    var added = 0;
+    function tick(n) { added += n; if (onBytes) onBytes(n); }
+    return fetchStreamOnce(fetchImpl, url, tick).catch(function (err) {
+      if (err && /HTTP 4\d\d/.test(String(err.message || ""))) throw err;
+      if (added && onBytes) onBytes(-added);
+      added = 0;
+      return new Promise(function (res) { setTimeout(res, 1000); }).then(function () {
+        return fetchStreamOnce(fetchImpl, url, tick);
+      });
     });
   }
 
