@@ -48,6 +48,8 @@ public class NfcPlugin extends Plugin {
     private static final String TAG = "NfcPlugin";
     private NfcAdapter nfcAdapter;
     private boolean isScanning = false;
+    /** Reader mode is on (main thread only). disableReaderMode() on an idle activity would register it with Android's NFC code for nothing. */
+    private boolean readerOn = false;
     private PluginCall pendingWriteCall = null;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private Runnable writeTimeoutRunnable = null;
@@ -55,12 +57,41 @@ public class NfcPlugin extends Plugin {
     @Override
     public void load() {
         super.load();
+        surviveNfcServiceDeath();
         try {
             nfcAdapter = NfcAdapter.getDefaultAdapter(getContext());
         } catch (Exception e) {
             Log.w(TAG, "Failed to get default NfcAdapter", e);
             nfcAdapter = null;
         }
+    }
+
+    /**
+     * After one scan, Android calls its NFC service on every pause and resume from its OWN thread pool. When that
+     * service has died it throws DeadObjectException there, where no try/catch of ours can reach, and the whole app
+     * went down (Pixel 9, Android 17, 2026-12-27, screen locked). Losing that one background call is harmless.
+     * Everything else goes to the previous handler unchanged.
+     */
+    private static boolean guardInstalled = false;
+    private static void surviveNfcServiceDeath() {
+        if (guardInstalled) return;
+        guardInstalled = true;
+        final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler((t, e) -> {
+            if (t != Looper.getMainLooper().getThread() && isNfcServiceDeath(e)) {
+                Log.w(TAG, "Android's NFC service died; ignored", e);
+                return;
+            }
+            if (prev != null) prev.uncaughtException(t, e);
+        });
+    }
+
+    static boolean isNfcServiceDeath(Throwable e) {
+        boolean dead = false;
+        for (Throwable c = e; c != null; c = c.getCause()) if (c instanceof android.os.DeadObjectException) dead = true;
+        if (!dead) return false;
+        for (StackTraceElement f : e.getStackTrace()) if (f.getClassName().startsWith("android.nfc.")) return true;
+        return false;
     }
 
     @PluginMethod
@@ -184,6 +215,7 @@ public class NfcPlugin extends Plugin {
                             NfcAdapter.FLAG_READER_NFC_V |
                             NfcAdapter.FLAG_READER_NO_PLATFORM_SOUNDS;
                 nfcAdapter.enableReaderMode(activity, this::onTagDiscoveredInternal, flags, null);
+                readerOn = true;
             } catch (Exception e) {
                 Log.e(TAG, "Failed to enableReaderMode", e);
             }
@@ -195,6 +227,8 @@ public class NfcPlugin extends Plugin {
         if (activity == null || nfcAdapter == null) return;
 
         activity.runOnUiThread(() -> {
+            if (!readerOn) return;
+            readerOn = false;
             try {
                 nfcAdapter.disableReaderMode(activity);
             } catch (Exception e) {

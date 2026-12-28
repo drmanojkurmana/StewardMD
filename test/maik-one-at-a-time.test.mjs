@@ -41,3 +41,38 @@ test("an app build without releaseEmbed still answers", async () => {
   assert.ok(!r.error);
   assert.ok(log.includes("generate") && !log.includes("free-embed"));
 });
+
+/* Pixel 9, 2026-12-29: Stop before the first word was read as a blank answer and asked again (63 s of extra work), and Stop
+ * during the search still started the model. */
+test("Stop ends the answer: no second try, and no model run when stopped during the search", async () => {
+  const src = (gen, onSearch) => {
+    const Llama = { available: async () => ({ available: true, loaded: true }), load: async () => ({ loaded: true }), generate: gen,
+      cancel: async () => ({}), release: async () => ({}), addListener: () => ({ remove() {} }) };
+    const win = { Capacitor: { isNativePlatform: () => true, Plugins: { Llama } }, SMD_MAIK_RAG: require("../kb/ai/maik-lite-rag.js"),
+      SMD_MAIK_KB_STORE: { loadBook: async () => { if (onSearch) onSearch(); return { search: () => [], cite: () => ({}), idfOf: () => 5, us: (w) => w }; } },
+      SMD_MAIK_MODELS: { PACKS: { "maik-lite": { label: "MAiK Lite", nCtx: 4096, nPredict: 512, noThink: true } }, caps: () => ({ kb: true }), pathFor: async () => "/tmp/x.gguf", totalBytes: () => 1e9 },
+      localStorage: { getItem: () => null, setItem() {}, removeItem() {} } };
+    new Function("window", "localStorage", SRC)(win, win.localStorage);
+    return win.SMD_MAIK_LOCAL;
+  };
+  let runs = 0, L = src(async () => { runs++; L.cancel(); return { text: "", ms: 1 }; });
+  let r = await L.answer({ question: "Treatment of hypertension?" }, { pack: "maik-lite" }, null);
+  assert.equal(r.error, "cancelled"); assert.equal(runs, 1, "asked once");
+  runs = 0; L = src(async () => { runs++; return { text: "x", ms: 1 }; }, () => L.cancel());
+  r = await L.answer({ question: "Treatment of hypertension?" }, { pack: "maik-lite" }, null);
+  assert.equal(r.error, "cancelled"); assert.equal(runs, 0, "never asked");
+  runs = 0; L = src(async () => { runs++; return { text: runs === 1 ? "" : "Amlodipine is a first choice.", ms: 1 }; });
+  r = await L.answer({ question: "Treatment of hypertension?" }, { pack: "maik-lite" }, null);
+  assert.equal(runs, 2, "a real blank answer is still asked again");
+});
+
+test("a guideline book that is not on the phone never holds up the question", async () => {
+  const log = []; let fetched = 0;
+  const KB = { GUIDE: true, installedCached: () => false, ensure: () => { fetched++; return new Promise(() => {}); }, loadBook: () => new Promise(() => {}) };
+  const Llama = { available: async () => ({ available: true, loaded: true }), load: async () => ({ loaded: true }), generate: async () => { log.push("generate"); return { text: "Amlodipine is a first choice.", ms: 5 }; }, cancel: async () => ({}), release: async () => ({}), addListener: () => ({ remove() {} }) };
+  const win = { Capacitor: { isNativePlatform: () => true, Plugins: { Llama } }, SMD_MAIK_RAG: require("../kb/ai/maik-lite-rag.js"), SMD_MAIK_KB_STORE: KB,
+    SMD_MAIK_MODELS: { PACKS: { "maik-lite": { label: "MAiK Lite", nCtx: 4096, nPredict: 512, noThink: true } }, caps: () => ({ kb: true }), pathFor: async () => "/tmp/x.gguf", totalBytes: () => 1e9 }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} } };
+  new Function("window", "localStorage", SRC)(win, win.localStorage);
+  await win.SMD_MAIK_LOCAL.answer({ question: "Treatment of hypertension?" }, { pack: "maik-lite" }, null);
+  assert.deepEqual(log, ["generate"]); assert.equal(fetched, 1, "the download starts in the background");
+});

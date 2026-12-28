@@ -283,7 +283,8 @@
     }
 
     // still for hidden, reduced motion, and Low Power Mode / Battery Saver (power-state.js)
-    function active() { return !dead && sheet.isConnected && sheet.classList.contains('on') && !document.hidden && !reduced.matches && !(window.SMD_POWER && window.SMD_POWER.low); }
+    // and while an on-device answer runs (maik-local.js localBusy; the body class observer below restarts it)
+    function active() { return !dead && sheet.isConnected && sheet.classList.contains('on') && !document.hidden && !reduced.matches && !document.body.classList.contains('maik-local-busy') && !(window.SMD_POWER && window.SMD_POWER.low); }
     function frame(t) {
       raf = 0; if (!sheet.isConnected) { destroy(); return; } if (!active() || plainNow()) return;
       if (t - last >= 24) {

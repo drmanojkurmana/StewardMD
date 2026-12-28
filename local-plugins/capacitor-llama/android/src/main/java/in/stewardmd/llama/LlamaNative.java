@@ -69,7 +69,7 @@ public final class LlamaNative {
      *
      * @param nGpuLayers 0 on Android (no usable offload path); non-zero is reserved for iOS/Metal.
      */
-    public static native long loadModel(String modelPath, int nGpuLayers);
+    public static native long loadModel(String modelPath, int nGpuLayers, boolean repack);
 
     /** Free a model handle from {@link #loadModel}. Safe with 0. */
     public static native void freeModel(long model);
@@ -99,6 +99,9 @@ public final class LlamaNative {
 
     /** Ask the in-flight {@link #generate} to stop. Also aborts a long prefill. */
     public static native void cancelGenerate();
+
+    /** Forget an earlier cancel. Call before checking whether THIS run was cancelled while queued. */
+    public static native void clearCancel();
 
     /**
      * Apply the GGUF's own chat template to one system+user turn. Returns null when the model

@@ -131,12 +131,15 @@
    * "hi rx of uti" must NOT match. test/maik-greeting-route.test.mjs guards exactly that: a greeting
    * carrying a real question routes clinical, and a narrow keyword allow-list once broke it. */
   var GREET_HEAD = /^(hi+|hey+|hello+|helo|yo|hiya|namaste|namaskar|salaam|salam|greetings|good|morning|evening)$/;
+  var HELLO_SLIP = /^[Hh](?:u|ii+|ai|lo|lw|elo|ell|wllo)[.!]*$/;   // a mistyped hi or hello, alone
   var GREET_TAIL = /^(morning|afternoon|evening|day|there|maik|doctor|doc|sir|madam|mate|again)$/;
   // "thanks" in a hypercalcaemia chat was answered with a spinal MRI (Mac, 2026-12-25). Every word must be thanks or goodbye.
   var THANKS = /^(?:ok(?:ay)?\s+|great\s+|got it\s+)?(?:thanks?(?:\s*(?:you|u))?|thankyou|thx|ty|dhanyava+d|shukriya|bye|good\s*night)(?:\s+(?:a lot|so much|very much|maik|doctor|doc|sir|madam|bye|again|for (?:the |your )?help))*$/;
   function isThanks(q) { return THANKS.test(String(q == null ? "" : q).toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim()); }
   function isGreeting(q) {
     if (isThanks(q)) return true;
+    // "Hu" for "Hi" was answered as a drug, "recombinant human G-CSF" (Pixel 9, 2026-12-29). "HU" in capitals stays clinical.
+    if (HELLO_SLIP.test(String(q == null ? "" : q).trim())) return true;
     var toks = String(q == null ? "" : q).toLowerCase().replace(/[^a-z\s']/g, " ").split(/\s+/).filter(Boolean);
     if (!toks.length || toks.length > 3) return false;
     if (!GREET_HEAD.test(toks[0])) return false;
@@ -1724,6 +1727,11 @@
     // evidence is 3 pages, each cut to the sentences that answer the question (TRIM_CHARS).
     var GUIDE = !!KB.GUIDE, TK = GUIDE ? 3 : RAG.TOPK;   // 539-question exam, 2026-12-18: 3 pages 79.0%, 4 pages 78.5%, 5 pages 77.4%
     var PICK = GUIDE ? 20 : TK * 4;   // candidates the rerank chooses from
+    // The guideline book is 573 MB: fetch it in the background and answer now. Waiting here cost 24 s a question (Pixel 9, 2026-12-29).
+    if (GUIDE && !(KB.sourcesOn && KB.sourcesOn()) && KB.installedCached && !KB.installedCached()) {
+      if (KB.ensure) KB.ensure().catch(function () {});
+      return Promise.resolve(null);
+    }
     var useVec = (GUIDE || (!rt.length && heatLevel() === 0)) && !!(BV && BV.available());   // hot: the add-on meaning search is skipped (the guideline book keeps it, it is built for it)
     return (KB.sourcesOn && KB.sourcesOn() && KB.loadSources ? KB.loadSources(RAG) : KB.loadBook(RAG)).then(function (bk) {
       if (!useVec) return [bk, null];
@@ -3166,8 +3174,10 @@
   function noteHeat(perf) { var st = perf && (perf.thermalEnd || perf.thermalStart); if (st) _heat = { state: String(st), at: Date.now() }; }
   function heatLevel() {
     var age = Date.now() - _heat.at;
-    if (_heat.state === "critical" && age < 180000) return 2;
-    if ((_heat.state === "serious" || _heat.state === "critical") && age < 300000) return 1;
+    // iPhone says "serious"; Android says "severe", then "critical", "emergency", "shutdown". Android's "severe" was never matched.
+    var stop = /^(?:critical|emergency|shutdown)$/.test(_heat.state);
+    if (stop && age < 180000) return 2;
+    if ((stop || /^(?:serious|severe)$/.test(_heat.state)) && age < 300000) return 1;
     return 0;
   }
   var TOO_HOT = "Your phone is too hot for MaiK to answer on the phone right now. Give it a few minutes away from the charger, or use MaiK Edge meanwhile.";
@@ -5025,6 +5035,7 @@ function asksOpen(q) {
       });
     }
     if (heatLevel() === 2) return Promise.resolve({ error: TOO_HOT });
+    var asked = _cancels;
     // opts.images = local file paths. Empty for the ordinary text path.
     var images = (opts && opts.images && opts.images.length) ? opts.images.slice(0, MAX_IMAGES) : [];
     if (images.length && !visionReady(packId)) {
@@ -5094,6 +5105,7 @@ function asksOpen(q) {
     // Queued like every other local generation, and NOT background: the clinician is watching this
     // one, so it goes ahead of any queued Scribe drafting (it cannot interrupt one already running).
     return serial(function () {
+    if (_cancels !== asked) return Promise.resolve({ error: "cancelled" });
     var _tSend = _diag ? Date.now() : 0;
     var _diagLoad = _diag ? { t0: _tSend, loadMs: 0, mlxFallback: false } : null;
     var _tFirstTok = 0, _tLastTok = 0, _streamTokens = 0, _firstTokCount = 0;
@@ -5289,6 +5301,7 @@ function asksOpen(q) {
         }
         // A loop stop cancels the native call; whatever it then resolves or rejects with, the answer is
         // the text streamed so far (collapseRepeats trims the loop in stripReasoning).
+        if (_cancels !== asked) return { error: "cancelled" };
         if (!images.length) return Promise.resolve(L.generate(common)).then(function (r) { return (_loopStop && r && r.error) ? { text: acc } : r; },
           function (e) { if (_loopStop) return { text: acc }; throw e; });
         // IMAGE PATH. mtmd reads the file itself, so paths cross the bridge, never base64 - a phone
@@ -5322,6 +5335,8 @@ function asksOpen(q) {
         // budget). Measured on-device 2026-08-31: a second pass with sampling jitter and a
         // directness nudge recovers most of these, so retry ONCE before surfacing an error.
         // Text path only: an image answer costs a full vision prefill and is not think-prone.
+        // Stop before the first word is a stop, not a blank answer: the retry read 711 tokens again for 63 s (Pixel 9, 2026-12-29).
+        if (!text && _cancels !== asked && !_loopStop) return { error: "cancelled" };
         if (!text && !images.length && !(opts && opts._retried)) {
           // Same evidence as this attempt, so the retry is checked like any answer (T57).
           return retry({ _retried: true, temperature: 0.35, nudge: true, pack: packId, _grounding: grounding,
@@ -5604,8 +5619,10 @@ function asksOpen(q) {
     var fresh = function () {
       return serial(function () {
         return ensureLoaded(packId).then(function () {
-          // One token is enough to walk the whole graph and fault the weights in.
-          return L.generate({ prompt: "ok", system: "", nPredict: 1, temperature: 0, stream: false });
+          // One token faults the weights in; the real system prompt leaves its prefix in the KV cache, so the first
+          // question prefills only its own part (prefix reuse, perf plan #2). "ok" with no system cached nothing useful.
+          var pk = (models() && models().PACKS[packId]) || {};
+          return L.generate({ prompt: "ok", system: pk.system || SYSTEM_STABLE, nPredict: 1, temperature: 0, stream: false });
         });
       }, { background: true }).then(function () { _warmed = packId; return true; }, function () { return false; });
     };
@@ -5614,7 +5631,8 @@ function asksOpen(q) {
       .then(function (a) { if (a && a.loaded) return true; _warmed = null; _loadedPack = null; return fresh(); }, function () { return true; });
   }
 
-  function cancel() { var L = llama(); if (L && L.cancel) { try { return L.cancel(); } catch (e) {} } }
+  var _cancels = 0;   // every cancel counts, so an answer still searching or about to retry knows it was stopped
+  function cancel() { _cancels++; var L = llama(); if (L && L.cancel) { try { return L.cancel(); } catch (e) {} } }
 
   function release() {
     var L = llama();

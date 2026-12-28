@@ -7705,7 +7705,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
        * The replies are deliberately ONE short line. The old version was a scripted paragraph listing
        * everything MaiK could do, which is what made it read as a bot rather than an assistant.
        */
-      if (byeHit || (casualHit && toks.length <= 8 && greetOnly)) {
+      // "Hu" for "Hi" (Pixel 9, 2026-12-29): the on-device list of mistyped hellos, so it needs no model call either.
+      var slip = toks.length === 1 && !!(window.SMD_MAIK_LOCAL && SMD_MAIK_LOCAL.isGreeting && SMD_MAIK_LOCAL.isGreeting(q));
+      if (byeHit || (casualHit && toks.length <= 8 && (greetOnly || slip))) {
         // On-device used to be exempted ("free and offline: let it answer in its own voice"). Owner
         // transcripts 2026-09-19: MaiK Lite took 7 to 9 s to say hello, wrapped in the clinical
         // disclaimer and answer chips, and MAiK Cortex answered "Hi" with a leaked training template

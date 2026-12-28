@@ -61,3 +61,39 @@ test("T55: repetition penalty is 1.05 on both platforms and still in every chain
   assert.equal((JNI.match(/kRepeatPenalty, 0\.0f|penalty_repeat=\*\/kRepeatPenalty/g) || []).length, 2);
   assert.doesNotMatch(ENG + JNI, /1\.15f?, 0\.0/);
 });
+
+/* Pixel 9 audit 2026-12-29 (Clinical Kompact V1). */
+const LE = readFileSync(new URL(P + "android/src/main/java/in/stewardmd/llama/LlamaEngine.java", import.meta.url), "utf8");
+const NFC = readFileSync(new URL("../android/app/src/main/java/in/stewardmd/app/NfcPlugin.java", import.meta.url), "utf8");
+const LOCAL = readFileSync(new URL("../maik-local.js", import.meta.url), "utf8");
+
+test("Android: weights stay file-backed unless the phone has room for a private copy", () => {
+  assert.match(JNI, /mp\.use_extra_bufts = repack;/);
+  assert.match(AJ, /REPACK_SPARE/);
+  assert.match(LE, /LlamaNative\.loadModel\(/);
+});
+
+test("Android: a cancel that lands while a run is queued is kept", () => {
+  assert.equal((JNI.match(/g_cancel\.store\(false/g) || []).length, 1, "only clearCancel resets the flag");
+  assert.match(JNI, /LlamaNative_clearCancel[\s\S]{0,80}\{\s*g_cancel\.store\(false/);
+  assert.match(AJ, /cancelledWhileQueued\(/);
+});
+
+test("Android: releasing the search model waits for the worker thread", () => {
+  assert.equal((AJ.match(/worker\.execute\(engine::releaseEmbed\)/g) || []).length, 2);
+  assert.doesNotMatch(AJ, /engine\.releaseEmbed\(\)/, "never freed straight from a system callback");
+});
+
+test("Android: a warm phone writes with fewer threads, checked during the answer", () => {
+  assert.match(JNI, /const int cap = t >= 3 \? 2 : t >= 1 \? 3 : g_threads;/);
+  assert.ok((JNI.match(/apply_heat_threads\(ctx\);/g) || []).length >= 2);
+});
+
+test("Android: only a dead NFC service is survived, never another crash", () => {
+  const i = NFC.indexOf("boolean isNfcServiceDeath("), body = NFC.slice(i, i + 500);
+  assert.ok(i > 0); assert.match(body, /DeadObjectException/); assert.match(body, /android\.nfc\./);
+});
+
+test("the warm-up reads the real system prompt, so the first question reuses it", () => {
+  assert.match(LOCAL, /L\.generate\(\{ prompt: "ok", system: pk\.system \|\| SYSTEM_STABLE, nPredict: 1/);
+});

@@ -36,10 +36,11 @@ const route = grab(/function maikRoute\(q, active\)\s*\{[\s\S]*?\n {4}\}/, "maik
 // The real firewall, not a stub: maikRoute asks it whether a short query has clinical signal, which
 // is the whole point of the fix that removed maikRoute's own rival keyword list.
 const MaiKScope = createRequire(import.meta.url)("../kb/ai/maik-scope.js");
+const MaikLocal = createRequire(import.meta.url)("../maik-local.js");
 // Routing now depends on WHICH ENGINE would pay for the answer, so the harness can set it.
 let ENGINE = "cloud";
-const maikRoute = new Function("window", `${norm}\n${lev}\n${cas}\nfunction isPatientSpecific(){return false;}\n${route}\nreturn maikRoute;`)(
-  { MaiKScope, SMD_MAIK_ENGINE: { effective: () => ENGINE } });
+const maikRoute = new Function("window", "SMD_MAIK_LOCAL", `${norm}\n${lev}\n${cas}\nfunction isPatientSpecific(){return false;}\n${route}\nreturn maikRoute;`)(
+  { MaiKScope, SMD_MAIK_ENGINE: { effective: () => ENGINE }, SMD_MAIK_LOCAL: MaikLocal }, MaikLocal);
 const setEngine = (e) => { ENGINE = e; };
 const kind = (q) => maikRoute(q, false).kind;
 
@@ -84,6 +85,10 @@ setEngine("local");
 ok("how-are-you gets a reply to the question", /well/.test(maikRoute("hello maik how are you doing", false).reply));
 ok("how are you + clinical still clinical", kind("hi how are you, dose of amoxicillin for otitis") === "clinical");
 
+// Pixel 9, 2026-12-29: "Hu" for "Hi" was answered as a drug.
+[["Hu"], ["hwllo"], ["Hlo"]].forEach(([q]) => ok(kind(q) === "casual", "mistyped hello is casual: " + JSON.stringify(q) + " -> " + kind(q)));
+[["HU"], ["hus"], ["hap"], ["hb"]].forEach(([q]) => ok(kind(q) !== "casual", "short clinical word is not a hello: " + JSON.stringify(q) + " -> " + kind(q)));
+
 // A greeting WITH a real question still gets answered on every engine - the original bug.
 ["cloud", "rag", "local"].forEach((e) => {
   setEngine(e);
@@ -110,7 +115,7 @@ setEngine("cloud");
 ok(kind("rx of uti") === "clinical", "CONTROL 'rx of uti' still clinical");
 
 // source guard
-ok(/var greetOnly =/.test(home) && /casualHit && toks.length <= 8 && greetOnly/.test(home), "maikRoute still gates on greetOnly (not the old keyword allow-list)");
+ok(/var greetOnly =/.test(home) && /casualHit && toks.length <= 8 && \(greetOnly \|\| slip\)/.test(home), "maikRoute still gates on greetOnly (not the old keyword allow-list)");
 ok(!home.includes("Hello. I can help with clinical knowledge"), "the scripted greeting is gone from home.js");
 ok(!/var MAIK_ACK =/.test(home), "MAIK_ACK is dead code once the ack reply is gone");
 

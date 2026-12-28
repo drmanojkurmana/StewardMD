@@ -155,13 +155,13 @@ const { L } = load();
 // no way to NOT answer clinically, so with no question it invented a topic.
 {
   const { L: LG } = load();
-  for (const q of ["hi", "Hi", "hello", "hey", "hiya", "Hi there", "hello doctor", "good morning", "hey MaiK", "namaste"])
+  for (const q of ["hi", "Hi", "hello", "hey", "hiya", "Hi there", "hello doctor", "good morning", "hey MaiK", "namaste", "Hu", "hu", "hii", "hwllo", "Hlo."])
     ok(`greeting detected: ${JSON.stringify(q)}`, LG.isGreeting(q) === true);
 
   // THE regression this must never cause. A greeting carrying a real question routes CLINICAL -
   // "Hi rx of uti" once got a canned hello instead of an answer (see maik-greeting-route.test.mjs).
   for (const q of ["hi rx of uti", "hello what is the dose of vancomycin", "good morning, meropenem in meningitis",
-                   "vancomycin dose", "hyponatremia", ""])
+                   "vancomycin dose", "hyponatremia", "HU", "hu dose", "hus", "hap", ""])
     ok(`NOT a greeting: ${JSON.stringify(q)}`, LG.isGreeting(q) === false);
 
   // The fix must not be paid for on every clinical answer: SYSTEM is prefill on the critical path.

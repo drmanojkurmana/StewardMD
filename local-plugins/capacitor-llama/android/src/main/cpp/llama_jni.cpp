@@ -61,6 +61,15 @@ static inline int thermal_yield_us(int produced) {
     if (t >= 1) return 3000;       // from the first token (2026-12-04, matches iOS): typical answers never reached 512
     return 0;
 }
+// Warm Pixel 9 (Kompact V1, 2026-12-29): 3 writing threads hold 3.8 to 4.2 tok/s, 4 swing between 1.6 and 5.6.
+// Cool, 4 are faster (8.3 to 9.0 against 7.5), so the cut follows the thermal status.
+static int g_threads = 4, g_threads_batch = 6;   // what the loaded context asked for
+static void apply_heat_threads(llama_context* ctx) {
+    const int t = g_thermal.load(std::memory_order_relaxed);
+    const int cap = t >= 3 ? 2 : t >= 1 ? 3 : g_threads;
+    llama_set_n_threads(ctx, std::min(g_threads, cap), t >= 3 ? std::min(g_threads_batch, 4) : g_threads_batch);
+}
+
 static const char* thermal_name(int t) {
     switch (t) { case 0: return "none"; case 1: return "light"; case 2: return "moderate"; case 3: return "severe";
                  case 4: return "critical"; case 5: return "emergency"; case 6: return "shutdown"; default: return "unknown"; }
@@ -102,10 +111,15 @@ static int prefill_reuse(llama_context* ctx, std::vector<llama_token>& kv, llama
         llama_memory_clear(mem, true);
     }
     kv.clear();
+    apply_heat_threads(ctx);
     for (size_t i = common; i < toks.size(); i += (size_t) n_batch) {
         const int n = (int) std::min((size_t) n_batch, toks.size() - i);
         llama_batch batch = llama_batch_get_one(const_cast<llama_token*>(toks.data()) + i, (int32_t) n);
-        if (llama_decode(ctx, batch) != 0) { llama_memory_clear(mem, true); return -1; }
+        if (llama_decode(ctx, batch) != 0) {
+            llama_memory_clear(mem, true);
+            // abort_cb makes a cancelled decode fail too: that is a clean stop, not an error.
+            return g_cancel.load(std::memory_order_relaxed) ? (int) common : -1;
+        }
         if (g_cancel.load(std::memory_order_relaxed)) { llama_memory_clear(mem, true); return (int) common; }
     }
     kv = toks;
@@ -163,7 +177,7 @@ Java_in_stewardmd_llama_LlamaNative_initBackend(JNIEnv*, jobject) {
 
 JNIEXPORT jlong JNICALL
 Java_in_stewardmd_llama_LlamaNative_loadModel(
-        JNIEnv* env, jobject, jstring modelPath, jint nGpuLayers) {
+        JNIEnv* env, jobject, jstring modelPath, jint nGpuLayers, jboolean repack) {
     const char* path = env->GetStringUTFChars(modelPath, nullptr);
     if (path == nullptr) return 0;
     llama_model_params mp = llama_model_default_params();
@@ -174,7 +188,10 @@ Java_in_stewardmd_llama_LlamaNative_loadModel(
     // _MMAP keeps weights as file-backed CLEAN pages the kernel can evict. Never _MLOCK here, which
     // would pin 2.5 GB dirty and guarantee a jetsam kill.
     mp.load_mode    = LLAMA_LOAD_MODE_MMAP;
-    LOGI("loadModel: %s (n_gpu_layers=%d)", path, (int) nGpuLayers);
+    // Repacking copies every Q4_K tensor into PRIVATE memory, which defeats the mmap above. Pixel 9, Kompact V1,
+    // 2026-12-29: 2.6 GB private with it, 0.27 GB without; under memory pressure decode fell to 0.45 tok/s.
+    mp.use_extra_bufts = repack;
+    LOGI("loadModel: %s (n_gpu_layers=%d repack=%d)", path, (int) nGpuLayers, (int) repack);
     llama_model* m = llama_model_load_from_file(path, mp);
     env->ReleaseStringUTFChars(modelPath, path);
     if (m == nullptr) LOGE("llama_model_load_from_file returned null");
@@ -224,6 +241,10 @@ Java_in_stewardmd_llama_LlamaNative_newContext(
         c = llama_init_from_model(m, cp);
     }
     g_kv_q8.store(q8); g_flash.store(fa);
+    if (c != nullptr) {
+        g_threads = std::max(1, (int) nThreads);
+        g_threads_batch = nThreadsBatch > 0 ? (int) nThreadsBatch : g_threads;
+    }
     if (c == nullptr) LOGE("llama_init_from_model returned null (n_ctx=%d)", (int) nCtx);
     else LOGI("newContext: n_ctx=%d threads=%d n_batch=%d n_ubatch=%d threads_batch=%d kv_q8=%d flash_attn=%d",
               (int) nCtx, (int) nThreads, (int) cp.n_batch, (int) cp.n_ubatch, (int) cp.n_threads_batch, (int) q8, (int) fa);
@@ -263,6 +284,13 @@ Java_in_stewardmd_llama_LlamaNative_lastStats(JNIEnv* env, jobject) {
 JNIEXPORT void JNICALL
 Java_in_stewardmd_llama_LlamaNative_freeContext(JNIEnv*, jobject, jlong h) {
     if (h != 0) llama_free(reinterpret_cast<llama_context*>(h));
+}
+
+/* Cleared by LlamaPlugin just before a queued run starts, never inside generate(): clearing it there lost a
+ * cancel that arrived while the run was still queued, and the whole answer ran on in the background. */
+JNIEXPORT void JNICALL
+Java_in_stewardmd_llama_LlamaNative_clearCancel(JNIEnv*, jobject) {
+    g_cancel.store(false, std::memory_order_relaxed);
 }
 
 JNIEXPORT void JNICALL
@@ -350,7 +378,6 @@ Java_in_stewardmd_llama_LlamaNative_generate(
     auto* dmdl = reinterpret_cast<llama_model*>(draftModelHandle);
     if (ctx == nullptr || mdl == nullptr) return nullptr;
 
-    g_cancel.store(false, std::memory_order_relaxed);
     const llama_vocab* vocab = llama_model_get_vocab(mdl);
     GenStats st;
     st.thermalStart = g_thermal.load(std::memory_order_relaxed);
@@ -564,6 +591,7 @@ Java_in_stewardmd_llama_LlamaNative_generate(
              * climbing. Checked every 8 tokens (~2 s at the measured rate) so the atomic read is negligible. */
             if ((produced & 7) == 0) {
                 if (thermal_should_stop()) { stoppedHot = true; break; }
+                apply_heat_threads(ctx);
             }
             const int nap = thermal_yield_us(produced);
             if (nap > 0) usleep((useconds_t) nap);
@@ -606,7 +634,6 @@ Java_in_stewardmd_llama_LlamaNative_pick(
     auto* ctx = reinterpret_cast<llama_context*>(ctxHandle);
     auto* mdl = reinterpret_cast<llama_model*>(modelHandle);
     if (ctx == nullptr || mdl == nullptr || promptStr == nullptr || choices == nullptr) return nullptr;
-    g_cancel.store(false, std::memory_order_relaxed);
     const llama_vocab* vocab = llama_model_get_vocab(mdl);
     const int nc = env->GetArrayLength(choices);
     if (nc < 1) return nullptr;
@@ -756,7 +783,6 @@ Java_in_stewardmd_llama_LlamaNative_generateWithImage(
     auto* mdl = reinterpret_cast<llama_model*>(modelHandle);
     if (ctx == nullptr || mdl == nullptr) return nullptr;
 
-    g_cancel.store(false, std::memory_order_relaxed);
     const llama_vocab* vocab = llama_model_get_vocab(mdl);
     const int n_ctx  = (int) llama_n_ctx(ctx);
     const int n_batch = (int) llama_n_batch(ctx);

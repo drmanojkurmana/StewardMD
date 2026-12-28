@@ -135,3 +135,16 @@ test("iOS keeps its behaviour: a Rust open failure is reported, never a WebView 
   assert.equal(r.lastError, "open index: bad file");
   assert.equal(r.off, undefined);
 });
+
+test("Android: a download the model host refuses goes through the native fetch (Pixel 9, 2026-12-29)", async () => {
+  const kv = {}, sizes = {}, saved = [globalThis.window, globalThis.fetch]; let web = 0, native = 0;
+  const F = { stat: async ({ path }) => { if (!(path in sizes)) throw new Error("none"); return { size: sizes[path] }; }, mkdir: async () => {}, deleteFile: async () => {},
+    appendFile: async ({ path, data }) => { sizes[path] = (sizes[path] || 0) + Buffer.from(data, "base64").length; } };
+  globalThis.window = { Capacitor: { getPlatform: () => "android", isNativePlatform: () => true, Plugins: { Filesystem: F } }, CapacitorWebFetch: async () => { web++; throw new TypeError("Failed to fetch"); } };
+  globalThis.fetch = async (u, o) => { native++; const [a, b] = /bytes=(\d+)-(\d+)/.exec(o.headers.Range).slice(1).map(Number); return { status: 206, arrayBuffer: async () => new ArrayBuffer(b - a + 1) }; };
+  try {
+    const KB = load(kv);
+    assert.deepEqual(await KB.ensure(), { installed: true });
+    assert.ok(web > 0 && native === web); assert.equal(sizes["maik-kb/" + KB.NAME], KB.BYTES);
+  } finally { [globalThis.window, globalThis.fetch] = saved; }
+});
