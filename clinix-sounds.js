@@ -21,6 +21,10 @@
  * shown behind the small "Sound attribution and license" line (smd-attrib.js).
  * Store: localStorage smd_clinix_hs_v1 / smd_clinix_rs_v1 (per person: wiped on sign-out with the other CliniX keys).
  * Flags: smd_clinix_heartsounds, smd_clinix_lungsounds (clinix-flags.js). Off: that course's row is hidden.
+ * READ ALOUD (owner 2026-12-28): a lesson step (and "What to remember") can be read out with PrepNucleus
+ * Voice mode's reader, SMD_SPEAK.say(..., { natural: true }) - the on-device Phonon voice, system voice only
+ * when Phonon cannot run here, exactly as the presentation script read in clinix-screens.js. The listening
+ * test's question steps get no button, so nothing gives the answer away.
  */
 (function (G) {
   "use strict";
@@ -94,6 +98,31 @@
   function visibleSteps(lesson, full) {
     return ((lesson && lesson.steps) || []).filter(function (s) { return s.type !== "answer" && (full || !s.repeat); });
   }
+  // What Read aloud says for one step: its title, then the words on the card. Question steps say nothing.
+  function stepSayText(step, easy) {
+    if (!step || step.type === "question") return "";
+    var out = [step.title || ""];
+    if (step.type === "text") {
+      var sent = easy ? (step.sentences_easy && step.sentences_easy.length ? step.sentences_easy : [step.body_easy])
+        : (step.sentences && step.sentences.length ? step.sentences : [step.body]);
+      out = out.concat(sent || []);
+    } else {
+      out.push(easy ? step.cue_easy : step.cue);
+      var lf = easy ? step.listen_for_easy : step.listen_for;
+      if (lf) out.push("Listen for. " + lf);
+    }
+    return out.filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+  }
+  function summarySayText(lesson, easy) {
+    if (!lesson) return "";
+    var kp = (easy ? lesson.key_points_easy : lesson.key_points) || [];
+    var out = ["What to remember."].concat(kp);
+    [["Timing", lesson.timing], ["Pitch", lesson.pitch], ["Character", lesson.character], ["Best heard at", lesson.best_site],
+     ["Position", lesson.position], ["Stethoscope", lesson.stethoscope]].forEach(function (r) {
+      if (r[1] && !/^mixed$/i.test(r[1])) out.push(r[0] + ": " + r[1] + ".");
+    });
+    return out.filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+  }
   function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + (t % 60 < 10 ? "0" : "") + (t % 60); }
   function dayNum(now) {
     try { if (!now && G.SMD_STUDY && G.SMD_STUDY.today) return G.SMD_STUDY.today(); } catch (e) {}
@@ -154,7 +183,7 @@
   }
   function save(c) { try { G.localStorage.setItem(c.key, JSON.stringify(load(c))); } catch (e) {} }
   function wipe() {
-    mem = {}; stop();
+    mem = {}; stop(); voiceStop();
     for (var k in COURSES) { try { G.localStorage.removeItem(COURSES[k].key); } catch (e) {} }
   }
   function flagOn(cid) {
@@ -397,6 +426,55 @@
     if (resizeWired || !G.addEventListener) return;
     resizeWired = true;
     G.addEventListener("resize", function () { sync(); });
+  }
+
+  /* ---------- read aloud: PrepNucleus Voice mode's reader (SMD_SPEAK natural) ---------- */
+  var voice = { run: null, dl: null };
+  function voiceStop() {
+    if (!voice.run) return;
+    voice.run = null; voice.dl = null;
+    try { if (G.SMD_SPEAK) G.SMD_SPEAK.stop(); } catch (e) {}
+  }
+  function voicePaint() {
+    var root = G.document && G.document.getElementById("clinixRoot"); if (!root) return;
+    var on = !!voice.run, pct = voice.dl;
+    var btn = root.querySelector('[data-act="cx-snd-read"]');
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(on));
+      btn.classList.toggle("cxhs-read--on", on);
+      btn.innerHTML = ic(on ? "stop_circle" : "record_voice_over") + "<span>" + (on ? "Stop reading" : "Read aloud") + "</span>";
+    }
+    var dl = root.querySelector(".cxhs-dl");
+    if (dl) {
+      dl.hidden = pct == null;
+      var fill = dl.querySelector(".cxhs-dl-fill"), t = dl.querySelector(".cxhs-dl-pct");
+      if (fill) fill.style.width = Math.round((pct || 0) * 100) + "%";
+      if (t) t.textContent = Math.round((pct || 0) * 100) + "%";
+    }
+  }
+  function readBtn() {
+    var on = !!voice.run;
+    return '<button type="button" class="cxhs-read' + (on ? " cxhs-read--on" : "") + '" data-act="cx-snd-read" aria-pressed="' + on + '">' +
+      ic(on ? "stop_circle" : "record_voice_over") + "<span>" + (on ? "Stop reading" : "Read aloud") + "</span></button>";
+  }
+  // First use only: the one-time natural voice download, as in PrepNucleus Voice mode.
+  function readDl() {
+    var pct = voice.dl;
+    return '<div class="cxhs-dl" role="status"' + (pct == null ? " hidden" : "") + '><div class="cxhs-dl-t"><b>Getting the natural voice</b>' +
+      '<span>One time, 65 MB. Reading starts when it is ready. <span class="cxhs-dl-pct">' + Math.round((pct || 0) * 100) + '%</span></span></div>' +
+      '<div class="cxhs-dl-bar"><div class="cxhs-dl-fill" style="width:' + Math.round((pct || 0) * 100) + '%"></div></div></div>';
+  }
+  function readToggle(text) {
+    if (voice.run) { voiceStop(); voicePaint(); return; }
+    var SP = G.SMD_SPEAK;
+    if (!SP || !text) { X.toast("Reading aloud is not available on this device"); return; }
+    stop();   // never talk over the recording
+    var run = {}; voice.run = run; voice.dl = null;
+    SP.unlock();   // inside the tap: iOS lets audio start only from a tap
+    voicePaint();
+    SP.say(text, { natural: true, rate: 0.95, onProgress: function (p) { if (voice.run !== run) return; voice.dl = p; voicePaint(); } })
+      .then(function () { if (voice.run === run) { voice.run = null; voice.dl = null; voicePaint(); } },
+        function () { if (voice.run === run) { voice.run = null; voice.dl = null; voicePaint(); X.toast("Reading aloud is not available on this device"); } });
   }
 
   /* ---------- markup ---------- */
@@ -646,6 +724,8 @@
   /* ---------- screen: a lesson (and the listening test) ---------- */
   function openLesson(c, id, o) {
     o = o || {};
+    voiceStop();
+    try { if (G.SMD_SPEAK && G.SMD_SPEAK.load) G.SMD_SPEAK.load(); } catch (e) {}   // the voice file is ready by the Read aloud tap
     var st = load(c), s = ss(c);
     s.L = { id: id, phase: o.review ? "sum" : "steps", q: 0, picked: null, score: 0, review: !!o.review, test: { picks: {}, right: 0 } };
     if (id === c.test || (st.done[id] && !o.review && !(st.pos[id] && st.pos[id].i))) st.pos[id] = { i: 0 };
@@ -667,7 +747,8 @@
     h += '<div class="cxhs-stepn">Step ' + (i + 1) + " of " + steps.length + "</div>";
     h += '<article class="cxhs-card cxhs-step" data-step="' + esc(s.id) + '">';
     var kind = s.type === "text" ? ["menu_book", "Read"] : s.type === "question" ? ["quiz", "Name this sound"] : ["headphones", "Listen"];
-    h += '<div class="cxhs-kick">' + ic(kind[0]) + esc(kind[1]) + "</div><h2>" + esc(s.title) + "</h2>";
+    h += '<div class="cxhs-stephead"><div class="cxhs-kick">' + ic(kind[0]) + esc(kind[1]) + "</div>" +
+      (stepSayText(s, easy) ? readBtn() : "") + "</div>" + readDl() + "<h2>" + esc(s.title) + "</h2>";
     if (s.type === "text") {
       var sent = easy ? (s.sentences_easy && s.sentences_easy.length ? s.sentences_easy : [s.body_easy]) : (s.sentences && s.sentences.length ? s.sentences : [s.body]);
       h += '<div class="cxhs-text">' + sent.filter(Boolean).map(function (x, k) { return '<p style="--d:' + Math.min(k, 8) + '">' + gloss(x) + "</p>"; }).join("") + "</div>";
@@ -736,7 +817,7 @@
     if (L.phase === "sum") {
       var kp = st.easy ? lesson.key_points_easy : lesson.key_points;
       if (L.review) { var cl = firstClip(lesson); if (cl) h += '<section class="cxhs-card"><div class="cxhs-kick">' + ic("headphones") + "Listen once more</div>" + player(cl, { label: lesson.title }) + "</section>"; }
-      h += '<section class="cxhs-card"><div class="cxhs-kick">' + ic("lightbulb") + "What to remember</div><ul class=\"cxhs-kp\">" + (kp || []).map(function (k) { return "<li>" + gloss(k) + "</li>"; }).join("") + "</ul>" +
+      h += '<section class="cxhs-card"><div class="cxhs-stephead"><div class="cxhs-kick">' + ic("lightbulb") + "What to remember</div>" + readBtn() + "</div>" + readDl() + '<ul class="cxhs-kp">'  + (kp || []).map(function (k) { return "<li>" + gloss(k) + "</li>"; }).join("") + "</ul>" +
         factsHtml(lesson) + figs(id, lesson.best_site) + "</section>";
       h += '<div class="cxhs-nav">' + (L.review ? "" : '<button type="button" class="cx-btn cx-btn--ghost" data-act="cx-snd-relisten">' + ic("replay") + "<span>Listen again</span></button>") +
         '<button type="button" class="cx-btn cx-btn--primary" data-act="cx-snd-quiz"><span>' + (lesson.quiz.length ? lesson.quiz.length + " questions" : "Finish") + "</span>" + ic("arrow_forward") + "</button></div>";
@@ -886,6 +967,7 @@
   function render(key, host, ctx) {
     var c = courseOf(key); if (!c) return;
     X = ctx; K = c; css(); wireResize(); popClose();
+    if (key.slice(2) !== "l") voiceStop();
     var sfx = key.slice(2);
     if (sfx === "") return renderHub(host);
     if (sfx === "l") return renderLesson(host);
@@ -906,24 +988,24 @@
     X = ctx; K = c;
     var id = t && t.getAttribute("data-id"), st = load(c), s = ss(c), L = s.L, D = s.D, pre = c.pre;
     switch (a) {
-      case "cx-snd-play": X.haptic("light"); toggle(t.getAttribute("data-src")); return true;
+      case "cx-snd-play": X.haptic("light"); voiceStop(); voicePaint(); toggle(t.getAttribute("data-src")); return true;
       case "cx-snd-loop": opts.loop = !opts.loop; if (au) au.loop = opts.loop; sync(); return true;
       case "cx-snd-slow": opts.slow = !opts.slow; if (au) rate(au); sync(); X.toast(opts.slow ? "Playing at three quarters speed. The pitch stays the same." : "Normal speed"); return true;
       case "cx-snd-open": X.haptic("light"); stop(); openLesson(c, id); if (X.top() === pre + "l") { X.repaint(); scrollTop(); } else X.go(pre + "l"); return true;
       case "cx-snd-review": X.haptic("light"); openLesson(c, id, { review: true }); X.go(pre + "l"); return true;
-      case "cx-snd-home": X.haptic("light"); stop(); X.toScreen(pre); return true;
+      case "cx-snd-home": X.haptic("light"); stop(); voiceStop(); X.toScreen(pre); return true;
       case "cx-snd-retry": X.repaint(); return true;
       case "cx-snd-tip": st.tip = 1; save(c); X.repaint(); return true;
       case "cx-snd-easy": st.easy = id === "1"; save(c); X.repaint(); return true;
       case "cx-snd-full": st.full = id === "1"; save(c); X.repaint(); return true;
       case "cx-snd-gloss": X.haptic("light"); X.go(pre + "g"); return true;
-      case "cx-snd-prep": X.haptic("light"); stop(); if (!X.openPrep(id || c.prepAll[0])) X.toast("PrepNucleus is not available right now"); return true;
+      case "cx-snd-prep": X.haptic("light"); stop(); voiceStop(); if (!X.openPrep(id || c.prepAll[0])) X.toast("PrepNucleus is not available right now"); return true;
       case "cx-snd-term": popOpen(t.getAttribute("data-term")); return true;
       case "cx-snd-pop-close": popClose(); return true;
       case "cx-snd-compare": X.haptic("light"); s.C.pair = 0; X.go(pre + "c"); return true;
-      case "cx-snd-pair": X.haptic("light"); stop(); s.C.pair = +id || 0; X.repaint(); return true;
+      case "cx-snd-pair": X.haptic("light"); stop(); voiceStop(); s.C.pair = +id || 0; X.repaint(); return true;
       case "cx-snd-drill":
-        X.haptic("light"); stop(); newRound(c, id === "time" ? "time" : "name");
+        X.haptic("light"); stop(); voiceStop(); newRound(c, id === "time" ? "time" : "name");
         if (X.top() === pre + "d") { X.repaint(); scrollTop(); } else X.go(pre + "d");
         autoplayDrill(c); return true;
       case "cx-snd-dpick": {
@@ -945,8 +1027,13 @@
     if (!lesson) return false;
     var isTest = L.id === c.test, steps = visibleSteps(lesson, st.full || isTest), pos = st.pos[L.id] || (st.pos[L.id] = { i: 0 });
     switch (a) {
+      case "cx-snd-read": {
+        X.haptic("light");
+        readToggle(L.phase === "sum" ? summarySayText(lesson, st.easy) : stepSayText(steps[Math.max(0, Math.min(pos.i || 0, steps.length - 1))], st.easy));
+        return true;
+      }
       case "cx-snd-next": {
-        X.haptic("light"); stop();
+        X.haptic("light"); stop(); voiceStop();
         if (pos.i >= steps.length - 1) {
           L.phase = "sum";
           if (isTest) {
@@ -960,14 +1047,14 @@
         if (L.phase === "steps" && ns && ns.audio) start(ns.audio.src);
         return true;
       }
-      case "cx-snd-prev": X.haptic("light"); stop(); if (pos.i > 0) { pos.i--; save(c); } X.repaint(); scrollTop(); return true;
+      case "cx-snd-prev": X.haptic("light"); stop(); voiceStop(); if (pos.i > 0) { pos.i--; save(c); } X.repaint(); scrollTop(); return true;
       case "cx-snd-relisten": {
         X.haptic("light"); L.phase = "steps";
         for (var k = 0; k < steps.length; k++) if (steps[k].audio) { pos.i = k; break; }
         save(c); X.repaint(); scrollTop(); return true;
       }
       case "cx-snd-quiz":
-        X.haptic("light"); stop();
+        X.haptic("light"); stop(); voiceStop();
         if (!lesson.quiz.length) { L.phase = "done"; finishLesson(c, lesson); }
         else { L.phase = "quiz"; L.q = 0; L.picked = null; L.score = 0; }
         X.repaint(); scrollTop(); return true;
@@ -1001,15 +1088,15 @@
     cssDone = true;
     if (G.document.querySelector('link[href^="/clinix-sounds.css"]')) return;
     var l = G.document.createElement("link");
-    l.rel = "stylesheet"; l.href = "/clinix-sounds.css?v=cxsnd2";
+    l.rel = "stylesheet"; l.href = "/clinix-sounds.css?v=cxsnd3-voice1";
     G.document.head.appendChild(l);
   }
 
   var API = {
-    on: flagOn, open: open, render: render, act: act, stop: stop, wipe: wipe, owns: function (key) { return !!courseOf(key); },
+    on: flagOn, open: open, render: render, act: act, stop: function () { stop(); voiceStop(); }, wipe: wipe, owns: function (key) { return !!courseOf(key); },
     store: function (cid) { return load(COURSES[cid || "heart"]); }, COURSES: COURSES,
     _pure: { decodePeaks: decodePeaks, visibleSteps: visibleSteps, fmt: fmt, nextReview: nextReview, dueList: dueList, pickRound: pickRound, drillPool: drillPool,
-      termRe: termRe, termFor: termFor, order: order, courseOf: courseOf, GAPS: GAPS, HEART_SITE: HEART_SITE, LUNG_SITE: LUNG_SITE },
+      termRe: termRe, termFor: termFor, order: order, courseOf: courseOf, stepSayText: stepSayText, summarySayText: summarySayText, GAPS: GAPS, HEART_SITE: HEART_SITE, LUNG_SITE: LUNG_SITE },
     _state: function () { return { S: S, cur: cur, opts: opts, DATA: DATA }; },
     _reset: function () { mem = {}; DATA = {}; S = {}; }
   };
