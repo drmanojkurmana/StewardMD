@@ -90,7 +90,7 @@ test("one tool at a time: its own words for the first departments, every shown t
 });
 test("the emergency and ward tools open the app's own files, and none is still marked unfinished", () => {
   const js = src("own-tools.js"); assert.doesNotMatch(js, /wip: 1/);
-  for (const n of ["Code Blue", "Insulin", "Electrolytes", "Bedside tools", "Neonatal", "Ward Sync", "ICU and Ward", "SURGx", "Drugs", "Scan Meds", "ONCQIS"]) assert.ok(js.includes(`'${n}': { box: '`), n);
+  for (const n of ["Code Blue", "Insulin", "Electrolytes", "Bedside tools", "Neonatal", "Ward Sync", "ICU and Ward", "SURGx", "Drugs", "Scan Meds", "ONCQIS", "FollowCare", "MAiTRI", "Specialty Kits", "Documents", "Colleagues", "ResearchMD"]) assert.ok(js.includes(`'${n}': { box: '`), n);
   for (const [, l] of js.matchAll(/seq\(\[([^\]]+)\]\)/g)) for (const [, f] of l.matchAll(/'([^']+)'/g)) assert.ok(rd(f).length, f);
   assert.doesNotMatch(js, /ghisDisconnect/); assert.match(rd("neo-flags.js"), /function held\(\)[^}]*=== "ios"/);
 });
