@@ -35,7 +35,7 @@ if 'geo' in ARG:
     dg = bpy.context.evaluated_depsgraph_get(); raw, items = {}, []
     for i in dg.object_instances:
         o = i.object.original
-        if i.object.type not in ('MESH', 'CURVE', 'FONT') or i.object.hide_render or o.name.startswith(('fog', 'pane')): continue
+        if i.object.type not in ('MESH', 'CURVE', 'FONT') or i.object.hide_render or o.name.startswith(('fog', 'pane')) or o.get('bg') or (i.parent and i.parent.original.get('bg')): continue
         items.append((o, i.matrix_world.copy()))
     for o, w in items:
         if o.name not in raw:
@@ -69,6 +69,7 @@ if 'geo' in ARG:
             me.calc_loop_triangles(); v = np.empty(len(me.vertices)*3, np.float32); me.vertices.foreach_get('co', v); f = np.empty(len(me.loop_triangles)*3, np.int32); me.loop_triangles.foreach_get('vertices', f); dec[on] = (v.reshape(-1, 3), f)
         v, f = dec[on]; M = np.array(w); q = v@M[:3, :3].T+M[:3, 3]; P.append(q); T.append(np.full(len(q), 4 if nm == 'water' else 2 if re.search('lawn|paving', nm) else 1 if nm == 'palmleaf' else 0, np.uint8)); I.append(f+base); base += len(q)
         cnt[nm] += len(f)//3
+    if NAME[:2] == 'gh': q = [(-95, -46.5, -.4), (95, -46.5, -.4), (95, -46.5, 17), (-95, -46.5, 17)]; P.append(np.array(q, float)); T.append(np.full(4, 5, np.uint8)); I.append(np.array([0, 1, 2, 0, 2, 3])+base); base += 4   # 5: the far view
     P, T, I = np.concatenate(P), np.concatenate(T), np.concatenate(I); print('solid', len(P), len(I)//3, cnt.most_common(14), flush=True)
     LB, LI = [], {}
     blob = b''; head = {'nv': len(P), 'ni': len(I), 'leaves': {}}

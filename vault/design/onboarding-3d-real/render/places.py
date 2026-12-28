@@ -229,6 +229,12 @@ RP = [((1.7, -3.75, 1.66), (-.7, 1.2, 1.15)), ((1.15, -3.4, 1.63), (-.35, 1.1, 1
 def paedday():   # the children's ward: a child's bed at the window; the big incubator stands by the wall, so the small one on the table has no twin behind it
     src = inspect.getsource(s_b.paed); a = "incubator((-.28, .72, 0), .12);"; assert a in src
     src = src.replace(a, "incubator((-1.85, -.75, 0), 1.45); hbed((-.05, 1.12, 0), 0, '#e3b04b', .5, seed=5);"); s_b.__dict__.setdefault('hbed', __import__('s_a').hbed); exec(src, s_b.__dict__); s_b.paed()
+    # the painted hills on the wall become a whole picture: a sun, clouds, trees and birds
+    X = 2.494; cnt = [0]; disc = lambda y, z, r, c, n_: cnt.__setitem__(0, cnt[0]+1) or cyl(r, .003, (X-.0011*(cnt[0] % 9), y, z), paint(c, .6, 'mural'+n_), rot=(0, -pi/2, 0), bev=0, base=False)
+    disc(-.55, 1.95, .20, '#f2b63c', 'sun'); [box(.004, .03, .11, (X-.002, -.55+.29*cos(i*pi/6), 1.95+.29*sin(i*pi/6)-.055), paint('#f2b63c', .6, 'muralsun'), r=0, rot=(i*pi/6-pi/2, 0, 0)) for i in range(12)]
+    [disc(y, z, r, '#fbfaf5', 'cloud') for y, z, r in ((.75, 2.02, .12), (.92, 2.07, .15), (1.10, 2.02, .12), (-1.75, 1.78, .10), (-1.61, 1.82, .13), (-1.46, 1.78, .10))]
+    for y, z in ((-1.55, .62), (-1.05, .50), (-2.05, .52)): box(.004, .05, z, (X+.003, y, 0), paint('#8a5f3c', .6, 'muraltrunk'), r=0); [disc(y+a, z+.16+b, r, '#5f9e74' if r > .13 else '#8cc08f', 'leaf'+('a' if r > .13 else 'b')) for a, b, r in ((0, 0, .20), (.10, .12, .12), (-.09, .10, .12))]
+    [tube([(X-.002, y-.07, z+.03), (X-.002, y-.03, z+.045), (X-.002, y, z), (X-.002, y+.03, z+.045), (X-.002, y+.07, z+.03)], .006, paint('#4a5f63', .6, 'muralbird'), fine=0) for y, z in ((.15, 2.12), (.35, 1.98), (-.05, 1.86))]
 def erday():   # casualty by day: the same room, its ambulance doors closed and frosted, bright with daylight behind them (one plain surface, so nothing thin can break up)
     s_a.er(); al = metal('#c2c6c8', .35, 'eralu'); Y = 3.4
     for o in [o for o in bpy.data.objects if o.name.startswith('pane')]: bpy.data.objects.remove(o)
@@ -285,10 +291,11 @@ def gardenedge():
             [box(.035, .035, 1.9, (s*(2.75+i*.145), Y, .1), ir, r=0) for i in range(16)]; [box(2.4, .05, .05, (s*3.85, Y, z), ir, r=0) for z in (.16, 1.0, 1.9)]   # railing
             [box(.035, .035, 2.05-.35*abs(i/14-0)**1.5, (s*(.05+i*.142), Y, .08), ir, r=0) for i in range(14)]; [box(1.98, .05, .06, (s*1.02, Y, z), ir, r=0) for z in (.16, 1.05, 1.62)]   # the closed gate
         rd = mat('road9', lambda n, b: n.set(b, 'Base Color', n.mix(n.noise(3, 6, .7, n.pos()), '#4a4a48', '#5d5b57')), rough=.9); box(260, 7.5, .05, (0, -37.6, -.06), rd, r=0); box(260, 1.6, .14, (0, -42.6, -.05), tiles('#b9a888', (.6, .6), '#75674f', 'paving3', .8, .42, 'XY', .5, .006), r=0)
-        lm = leafmat('#35521b', '#74903a', 'clgleaf'); l2 = leafmat('#2f4a1e', '#5f7d33', 'clgleaf2'); T1 = tree('rain', 'Oak Large', 21, 12, lm, (.12, .045), 16, .62, 'oak', 4); T2 = tree('ashy', 'Ash Large', 9, 13, l2, (.10, .034), 18, .6, 'oak', 4)
+        lm = leafmat('#35521b', '#74903a', 'clgleaf'); l2 = leafmat('#2f4a1e', '#5f7d33', 'clgleaf2'); T1 = tree('rain', 'Oak Large', 21, 12, lm, (.12, .045), 16, .62, 'oak', 4); T2 = tree('ashy', 'Ash Large', 9, 13, l2, (.10, .034), 18, .6, 'oak', 4); had = set(k.COL.objects)
         for i, (x, y, sc) in enumerate(((-34, -48, 1.0), (-21, -46, .85), (-9.5, -47, .95), (5, -46.5, .8), (17, -48, 1.0), (30, -46, .9), (44, -49, 1.1), (-48, -50, 1.1), (-2, -62, 1.2), (24, -64, 1.3), (-26, -66, 1.3), (62, -52, 1.2), (-64, -54, 1.2), (38, -20, 1.0), (-39, -16, 1.0))): put(T1 if i % 2 else T2, (x, y, 0), i*1.3, sc)
         w = bpy.data.materials['blocks']; r = random.Random(5)
         for x, y, a, h in ((-52, -84, 22, 11), (-20, -92, 26, 15), (12, -88, 20, 12), (40, -96, 28, 17), (76, -90, 26, 13), (-90, -96, 30, 16), (-4, -130, 40, 24), (60, -140, 40, 28), (-60, -140, 44, 26)): box(a, 12, h, (x, y, 0), w, r=.02); box(a+.6, 12.6, .7, (x, y, h), w, r=.02); box(4, 4, 3, (x+a*.2, y, h+.7), w, r=.02)
+        for o in set(k.COL.objects)-had: o['bg'] = 1   # the far town: one wide picture behind the gate, no shapes of its own
         for y, a_ in ((-55, .14), (-78, .26), (-115, .40)): haze(y, '#f3e4c4', a_, 40, 0, 900)
     box(8.4, .62, .857, (0, -2.10, 0), stone('#c4b79c', '#93866c', 'coping', .75), r=.01, name='topstep')   # the last step meets the landing
     st9 = metal('#8f979a', .35, 'bollard'); hedge = c2.hedge
@@ -335,3 +342,5 @@ def roamroom(nm):
     return f
 WALKED = ('med', 'paed')
 for nm_ in WALKED: SC[nm_] = (roamroom(nm_), *SC[nm_][1:])
+
+SC['paedt'] = SC['paed']

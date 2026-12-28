@@ -1,0 +1,1 @@
+rm -f /tmp/r_*.png; S=100 bash /tmp/ro.sh 393 760 /tmp/r_ "$1" 2>&1 | grep -i "rror\|warn"; cd /tmp; L=$(ls r_[a-i].png); ffmpeg -v error -y $(for f in $L; do echo -i $f; done) -filter_complex "hstack=inputs=$(echo $L | wc -w)" r.png
