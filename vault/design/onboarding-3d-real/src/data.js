@@ -32,7 +32,7 @@ export const TOOL = {
   'Scheme Search': 'Scheme package codes, rates', 'CME Credits': 'Log CPD hours for renewal', 'AnatoMotion': 'Muscles in 3D motion', 'Neûron': 'Find the lesion', 'Psychē': 'Psychiatry on call and clinic', 'EndoVision': 'EndoSim scope trainer', 'Guides': 'Treatment protocols to read', 'ResearchMD': 'Study to paper, guided', 'Ostéon': 'Fractures, on call and clinic', 'Bedside tools': 'Counters, timers and coaches'
 };
 // Tools whose model shows a made-up trace, picture or number: the panel says Sample beside the name.
-export const SAMPLE = ['KardiQ X AI', 'Calculators', 'FundX AI', 'ThoreX AI', 'OPD Queue', 'Scan Meds', 'SknX AI', 'Dx Patient'];
+export const SAMPLE = ['KardiQ X AI', 'Calculators', 'FundX AI', 'ThoreX AI', 'OPD Queue', 'SknX AI', 'Dx Patient'];
 // One home for every tool in the app: [tool id in home.js, name shown here]. check.mjs fails if one is missing or listed twice.
 export const PLACES = [
   { place: 'Medical college', sky: ['#5c9bc6', '#b4d5e2', '#f4ebd2'], sub: 'Learn and practise', hour: 9, tools: [['clinix', 'CliniX'], ['prep', 'PrepNucleus'], ['atlas', 'RadioAnatome'], ['anatomotion', 'AnatoMotion'], ['tokos', 'Tokós'], ['ophthalmos', 'Ophthalmós'], ['otos', 'Otós'], ['neuron', 'Neûron'], ['psyche', 'Psychē'], ['narke', 'Anaesthetica'], ['endolab', 'EndoVision']] },
@@ -47,9 +47,10 @@ export const PLACES = [
 // Every department opens its own room (owner, 2026-12-27): [folder of the room, its name].
 export const ROOMS = { 'Internal Medicine': ['med', 'Medicine ward'], 'General Surgery': ['surg', 'Operating theatre'], 'Anaesthesiology': ['anaes', 'Theatre, at the anaesthesia machine'], 'Obstetrics & Gynaecology': ['ob', 'Labour room'], 'Paediatrics': ['paed', 'Children\u2019s ward'], 'Orthopaedics': ['ortho', 'Orthopaedic room'], 'Ophthalmology': ['eye', 'Eye examination room'], 'Otorhinolaryngology (ENT)': ['ent', 'ENT examination room'], 'Emergency Medicine': ['er', 'Casualty'], 'Critical Care Medicine': ['icu', 'ICU'], 'Radiodiagnosis': ['ct', 'CT room'], 'Cardiology': ['cath', 'Cath lab'], 'Neurology': ['med', 'Medicine ward'], 'Medical Oncology': ['chemo', 'Chemotherapy ward'], 'Radiation Oncology': ['linac', 'Linear accelerator room', 'proton', 'Proton therapy room'], 'Nuclear Medicine': ['petct', 'PET CT room'] };
 export const ONCO = ['Medical Oncology', 'Radiation Oncology', 'Nuclear Medicine']; // these open ONCQIS, the cancer hospital
-// Not shown here: tools that only open another tool or are for reviewers, and Neonatal on iPhone and iPad, where the app holds it back (neo-flags.js).
+// Not shown here: tools that only open another tool or are for reviewers, the four AI photo tools (not on iPhone or iPad, early access on Android), and Neonatal on iPhone and iPad, where the app holds it back (neo-flags.js).
 const W = globalThis.window, cap = () => { try { return W.parent.Capacitor || W.Capacitor; } catch { return null; } }, ios = () => { const c = cap(); return c && c.getPlatform ? c.getPlatform() === 'ios' : /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1); };
-export const OUT = new Set(W ? ['Bedside dosing', 'Review content', ...(ios() ? ['Neonatal'] : [])] : []);
-export const shown = (l, spare = []) => { const n = l.length, a = l.filter(x => !OUT.has(x)); for (const x of spare) if (a.length < n && !a.includes(x)) a.push(x); return a; };
+export const OUT = new Set(W ? ['Bedside dosing', 'Review content', 'KardiQ X AI', 'ThoreX AI', 'SknX AI', 'FundX AI', ...(ios() ? ['Neonatal'] : [])] : []);
+const SWAP = { 'FundX AI': ['Scan Meds', 'Guides'], 'ThoreX AI': ['AnatoMotion'], 'KardiQ X AI': ['Calculators', 'Guides', 'Scan Meds'], 'SknX AI': ['Drugs'], 'Neonatal': ['Drugs', 'Antibiogram'] };
+export const shown = (l, spare = []) => { const a = l.filter(x => !OUT.has(x)), out = []; for (const x of l) { if (!OUT.has(x)) { out.push(x); continue; } const y = [...(SWAP[x] || []), ...spare].find(y => !a.includes(y) && !out.includes(y) && !OUT.has(y)); if (y) out.push(y); } return out; };
 for (const p of PLACES) p.tools = p.tools.filter(t => !OUT.has(t[1]));
 for (const r of ROLES) for (const k in r.choices) r.choices[k] = shown(r.choices[k], ['Dose calculator', 'Antibiogram', 'Documents']);
