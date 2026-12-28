@@ -135,6 +135,16 @@
       return ns.status === "active" && (node.nodeType === "end" || node.showsRecommendation);
     }).map(function (id) { return st.byId[id]; });
   }
+  // What the LAST answer led to when the graph also has a question after it (treatment, then "if it comes back").
+  // Without this the Steps view asked the later question and never showed the treatment that had been reached.
+  function justReached(state) {
+    var steps = answeredSteps(state), last = steps[steps.length - 1];
+    if (!last || !ENG()) return [];
+    var before = {}, k;
+    for (k in st.answers) if (k !== last.id) before[k] = st.answers[k];
+    var was = ENG().evaluate(st.graph, before, { rebaseId: st.rebaseId }).nodes;
+    return reachedOutcomes(state).filter(function (n) { return n.nodeType !== "question" && !(was[n.id] && was[n.id].status === "active"); });
+  }
   function answeredSteps(state) {
     return state.order.filter(function (id) {
       var ns = state.nodes[id], node = st.byId[id];
@@ -1216,11 +1226,19 @@
       '</div>';
   }
 
+  // The guideline version of THIS cancer, as its own graph states it. Nothing is shown when the graph names none.
+  function guidelineVersion(g) {
+    if (!g) return "";
+    var inSub = /\(([^()]*\d+\.20\d\d[^()]*)\)/.exec(String(g.subtitle || ""));
+    if (inSub) return inSub[1].replace(/NCCN (Guidelines )?/g, "").trim();
+    var v = g.version || (/Version (\d+\.20\d\d)/.exec(String(g.sourceNote || "") + " " + String(g.provenanceNote || "")) || [])[1];
+    return v ? "Version " + v : "";
+  }
   function navToolbarHtml(state) {
     var cur = currentQuestion(state);
     var curName = cur ? (cur.name || cur.title || "") : "Recommendations";
     var title = (st.graph && st.graph.title) || "Breast Cancer";
-    var version = "Version 6.2026: July 29, 2026";
+    var version = guidelineVersion(st.graph);
     var mode = currentNavMode();
 
     return '<div class="ot-nav-toolbar">' +
@@ -1228,7 +1246,7 @@
         (st.sidebarOpen === false ? '<button class="ot-nav-tb-btn" data-ot-act="nav-sidebar-toggle" aria-label="Open Table of Contents">' + ms("menu") + '</button>' : "") +
         '<div class="ot-nav-brand">' +
           '<span class="ot-nav-brand-t">' + esc(title) + '</span>' +
-          '<span class="ot-nav-brand-v">' + esc(version) + '</span>' +
+          (version ? '<span class="ot-nav-brand-v">' + esc(version) + '</span>' : "") +
         '</div>' +
         '<div class="ot-nav-crumb-sep">/</div>' +
         '<div class="ot-nav-cur-node">' + esc(curName) + '</div>' +
@@ -1497,7 +1515,10 @@
 
     var cur = currentQuestion(state);
     var mid = "";
-    if (cur) mid = questionCardHtml(cur, state);
+    if (cur) {
+      var got = justReached(state);
+      mid = got.map(function (n) { return outcomeHtml(n, state); }).join("") + (got.length ? '<h3 class="ot-next-h">Next question</h3>' : "") + questionCardHtml(cur, state);
+    }
     else {
       var outs = reachedOutcomes(state);
       mid = outs.length ? outs.map(function (n) { return outcomeHtml(n, state); }).join("")
@@ -2497,7 +2518,7 @@
 
   var API = {
     open: open, close: close, _evalState: evalState, _bodyHtml: bodyHtml, _st: st,
-    _answer: answer, _select: selectProtocol, _doHandoff: doHandoff, _version: "1.0"
+    _answer: answer, _guidelineVersion: guidelineVersion, _select: selectProtocol, _doHandoff: doHandoff, _version: "1.0"
   };
   if (root) root.SMD_ONCOTREE = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;

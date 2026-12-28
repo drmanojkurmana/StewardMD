@@ -342,3 +342,31 @@ test("NCCN NAVIGATOR: toolbar mode switch allows toggling between Flowchart and 
 });
 
 
+
+/* 2026-12-29: in the Steps view the treatment an answer led to was skipped when the graph goes on to a later question
+ * (colon stage III low risk went straight to "Recurrence: pattern"). */
+test("Steps view shows the treatment just reached, then the later question, in every cancer", () => {
+  const ENG = require(join(ROOT, "oncotree-engine.js")); let seen = 0;
+  for (const f of readdirSync(join(ROOT, "kb/oncotree")).filter(x => x.endsWith(".json"))) {
+    const g = JSON.parse(readFileSync(join(ROOT, "kb/oncotree", f), "utf8")), by = {}; g.nodes.forEach(n => (by[n.id] = n));
+    let answers = {};
+    for (let i = 0; i < 10; i++) {
+      const on = (a) => { const ev = ENG.evaluate(g, a, {}); return { ev, list: ev.order.map(id => by[id]).filter(n => ev.nodes[n.id].status === "active") }; };
+      const now = on(answers), q = now.list.find(n => n.nodeType === "question" && !now.ev.nodes[n.id].isAnswered);
+      if (!q || !(q.options || []).length) break;
+      const next = { ...answers, [q.id]: q.options[0].id }, was = new Set(now.list.map(n => n.id)), after = on(next);
+      const got = after.list.filter(n => n.nodeType === "end" && !was.has(n.id));
+      if (got.length) {
+        const s = UI._st; s.graph = g; s.byId = by; s.protocols = {}; s.answers = next; s.rebaseId = null; s.openedProtocol = null; s.selection = null; s.view = "pathway"; s.loading = false; s.error = null;
+        const html = UI._bodyHtml(); for (const n of got) { const t = String(n.title || n.name).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); assert.ok(html.includes(t), f + ": " + n.id + " is shown"); } seen++;
+      }
+      answers = next;
+    }
+  }
+  assert.ok(seen > 40, "walked " + seen);
+});
+test("the navigator names the guideline version of its own cancer", () => {
+  const v = (id) => UI._guidelineVersion(JSON.parse(readFileSync(join(ROOT, "kb/oncotree", id + ".json"), "utf8")));
+  assert.match(v("colorectal"), /Colon Cancer Version 3\.2026.*Rectal Version 2\.2026/); assert.match(v("breast"), /6\.2026/); assert.match(v("anal"), /2\.2026/); assert.match(v("rectal"), /2\.2026/);
+  for (const id of ["lung", "prostate", "thyroid"]) assert.doesNotMatch(v(id), /6\.2026/, id);
+});
