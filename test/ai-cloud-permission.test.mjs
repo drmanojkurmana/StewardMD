@@ -42,9 +42,10 @@ test("Off chosen in Settings stays off, even after the tick", async () => {
   const b = boot({ smd_ai_cloud_ok1: "0" }); assert.equal((await (await b.w.fetch("/api/ai/explain", POST)).json()).error, "ai-off");
   b.agree(); assert.equal(b.store.smd_ai_cloud_ok1, "0"); assert.equal(b.sent.length, 0); assert.match(b.toasts[0], /Settings/);
 });
-test("the AI wording is in the Privacy Policy only; the login text stays as it was, and no AI model is named", () => {
+test("the AI wording is in the policy pages; the login tick stays as it was, and no AI model is named", () => {
   const read = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8"), html = read("index.html"), t = html.slice(html.indexOf('id="splashAckCheckbox"')), label = t.slice(0, t.indexOf("</label>"));
   assert.match(label, /<b>Privacy Notice<\/b>, and understand this is an educational aid/);
+  assert.match(html.slice(html.indexOf('id="consentOverlay"'), html.indexOf('id="splashContinueBtn"')), /AI features use outside services\. Please read our Privacy Policy\./, "one small line points to it (Apple 5.1.2(i))");
   for (const f of ["index.html", "privacy.html"]) assert.match(read(f), /By accepting the Privacy Notice you agree that what you enter in AI features is sent to these outside AI services/, f);
   for (const f of ["index.html", "terms.html"]) assert.match(read(f), /What you enter in AI features is sent to outside AI services to prepare the answer, as described in the Privacy Policy/, f);
   assert.doesNotMatch(SRC, /DeepSeek|Runware runs/);
