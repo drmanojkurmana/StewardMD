@@ -234,6 +234,7 @@
      phone column; on a tablet the same column and its text grow by about a third instead of floating small in the middle. */
   CSS += "@media (min-width:700px) and (min-height:700px){" +
     "#ob2Root>.ob2-top,#ob2Root>.ob2-body,#ob2Root>.ob2-foot,#ob2Root>[class*=sheet]{zoom:1.32}" +
+    "#ob2Root .ob2-sheet>div{max-height:58vh}" +   // the zoom above counts on top: 80vh pushed the title and Close off the screen
     "#smdStory .ss-top,#smdStory .ss-text,#smdStory .ss-bot{zoom:1.38}#smdStory .ss-bot{width:min(100%,600px);margin:0 auto;box-sizing:border-box}" +
     "#smdDemo>*,#smdCase>*{zoom:1.3}" +
     "#smdOb2Pre{zoom:1.15}" +
