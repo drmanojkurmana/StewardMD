@@ -91,3 +91,14 @@ test("one tool at a time: its own words for the first departments, all 54 tools 
 test("Skip on the loading screen: hidden at first, one minute, and gone when everything is there", () => {
   const js = rd("onboard-3d.js"); assert.match(js, /SKIP_MS = 60000/); assert.match(js, /data-skip style='visibility:hidden'/); assert.doesNotMatch(src("main.js"), /data-act="(?:quit|other)"/);
 });
+test("Neûron plays the app's own Lesion Lab, and the files it opens are in the app", () => {
+  const js = src("labs.js"); assert.match(js, /'\/neuron-brain\.mjs'/); assert.match(js, /NEURON_LOADER\.load\(\)/); assert.match(js, /_labs\.words\(X\)/);
+  const M = req("../neuron-models/lesion.js"); for (const k of js.match(/const NAME = \{(.*?)\};/)[1].matchAll(/'?([\w-]+)'?: '/g)) assert.ok(M.SPOTS[k[1]], k[1] + " is a place in the lab");
+  const app = rd("neuron-lesion.js"); for (const q of ["Water... me... water.", "The table went blue for the running, you know, all of them."]) assert.ok(app.includes(q) && js.includes(q), q);
+  const why = src("why.js"); for (const [f, n] of [["neuron/stroke/cases.json", "20 patients"], ["neuron/eeg/cases.json", "24 records"], ["neuron/nerve/cases.json", "16 studies"]]) { const c = JSON.parse(rd(f)); assert.equal((c.cases || c).length, parseInt(n)); assert.ok(why.includes(n), n); }
+});
+test("Guides shows the app's own protocols word for word, and the coma score uses the app's own words", async () => {
+  const { GUIDES: G } = await import("data:text/javascript," + encodeURIComponent(src("guides.js"))), dir = new URL("../kb/clinical-protocols/", import.meta.url), all = readdirSync(dir, { recursive: true }).filter((f) => String(f).endsWith(".json")).map((f) => readFileSync(new URL(String(f), dir), "utf8")).join("\n");
+  assert.equal(G.p.length, 3); for (const p of G.p) for (const [a, b] of p.steps) for (const t of [a, b]) assert.ok(all.includes(JSON.stringify(t).slice(1, -1)), t);
+  const calc = rd("calculators.js"), g = calc.slice(calc.indexOf('{ id:"gcs", cat:'), calc.indexOf('{ id:"gcs", cat:') + 1600); for (const [, v, t] of src("tries.js").split("const GCS = ")[1].split(";")[0].matchAll(/\['(\d)', '([^']+)'\]/g)) assert.ok(g.includes(`t:"${t} (${v})"`), t);
+});

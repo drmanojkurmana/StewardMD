@@ -2,6 +2,7 @@
 
 **2026-12-28, evening: every tool explains itself.** Owner: understanding each tool "less than 3/10", "Old intro had it more", two looks felt broken. Then: no 3D work now, only the flow.
 - Part 1, a sample for him: the first three tools run one at a time in the room (README, "One tool at a time"), a doctor's day after them, Neurology in the Medicine ward, no "Another department", no Skip among the roles.
+- His answer to the sample: tools must show their wow feature, not only MCQs. Neûron now runs the real Lesion Lab, Guides opens a real protocol, Calculators is the Glasgow Coma Scale. `BEST-FEATURES.md` lists all 54 and waits for his corrections.
 - On the loading screen Skip appears only after one minute, and only while the download is unfinished.
 - Part 2 waits for his yes: own words for all 54 tools, every specialty mapped to a room, and the steps after the tour in the same look. The older screens still in `src/main.js` (steps 4, 5, 6) go then.
 

@@ -1,8 +1,8 @@
 // Runs one working example at a time inside the sheet. mount() returns { stop, show } and calls hooks.touch / hooks.done.
-import { TRY } from './tries.js'; import { live } from './kit.js';
-export const hasTry = n => !!TRY[n];
-export const line = n => TRY[n].w;
+import { TRY } from './tries.js'; import { live } from './kit.js'; import { LAB } from './labs.js';
+export const hasTry = n => !!TRY[n] || !!LAB[n];
 export function mount(root, name, foot, hooks) {
+  if (LAB[name]) return LAB[name](root, foot, hooks);
   const d = TRY[name], s = {}, tm = new Set(); let dead = false, playing = false, told = false, ft = 0; const fin = ms => { if (told) return; clearTimeout(ft); ft = setTimeout(() => { if (dead || told || !s.done) return; told = true; hooks.done(); }, ms); }; // the way on shows once the result has been read, never under a moving finger
   const e = { later: (f, ms) => { const t = setTimeout(() => { tm.delete(t); if (!dead) f(); }, ms); tm.add(t); }, draw: () => { draw(); if (s.done && !told) { hooks.touch(true); fin(700); } hooks.size(); } };
   Object.keys(live).forEach(k => delete live[k]);

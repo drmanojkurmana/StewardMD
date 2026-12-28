@@ -28,9 +28,7 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 
 ## 1. Doses and emergencies
 
-- [ ] **Guides, anaphylaxis in an adult.** Order: remove the trigger, call for help, lie flat; adrenaline 0.5 mg IM, outer thigh; high flow oxygen, monitoring;
-  no better at 5 minutes, adrenaline again and IV fluids. Search: [Resuscitation Council UK 2021](https://www.resus.org.uk/sites/default/files/2021-04/Anaphylaxis%20algorithm%202021.pdf).
-  **UNCHECKED:** "remove the trigger" was not in the extract.
+- [ ] **Guides, three protocols.** Status epilepticus, acute ischaemic stroke and Guillain-Barré syndrome, word for word from the app (`kb/clinical-protocols`), four steps each. The app's text is AI-drafted and unsigned.
 - [ ] **Dose calculator, piperacillin-tazobactam (new example, 28 Dec 2026).** The app's own night-call patient: woman of 68, 60 kg, creatinine 2.1, clearance 24 mL/min
   (Cockcroft-Gault): 2.25 g IV every 6 hours. App: patient from `onboard-case.js`, bands and doses from `RENAL_DOSING` in `app.js`. Sum. **UNCHECKED** against a guideline.
 - [ ] **ICU and Ward, noradrenaline.** 4 mg in 50 mL, 60 kg: 0.28 mcg/kg/min is 12.6 mL/hour. Sum. **UNCHECKED:** the slider range, 0.02 to 0.5 mcg/kg/min.
@@ -59,11 +57,10 @@ Highest clinical risk first. Tick a line only if you would teach it to a junior.
 - [ ] **EndoVision.** Forrest IIa: raised vessel, no bleeding, high risk, usually treated by scope. Search: [ESGE 2021](https://thieme-connect.de/products/ejournals/html/10.1055/a-1369-5274),
   [table of Forrest classes](https://pmc.ncbi.nlm.nih.gov/articles/PMC10027415/table/goad011-T4) (IIa is a non-bleeding visible vessel; IIc is a flat pigmented spot).
   **UNCHECKED:** the word "raised", and the painted picture, repainted 2026-12-26 (stomach, opening, ulcer with a pale fibrin base, a red rim, and one raised dark red vessel that throws a shadow, no blood). Would an endoscopist grade this picture IIa?
-- [ ] **Neûron.** Right face with forehead spared, right arm, word-finding trouble: left cortex, middle cerebral territory. **UNCHECKED**
-  The brain is a real reference anatomy (BodyParts3D, adult male), seen from the left. After the answer (since 2026-12-27) the whole left inferior frontal gyrus and the whole left precentral gyrus light up. **UNCHECKED:** is that the right patch for these signs?
+- [ ] **Neûron.** Since 28 Dec 2026 the app's own Lesion Lab runs here (its lesions, signs, patient and spoken lines). Nothing to check beyond the lab itself, which still says "To be verified, draft".
 - [ ] **Start Case.** Prompts and first tests for chest pain, breathlessness and fever, including ECG within 10 minutes. **UNCHECKED**
 - [ ] **Dx Patient.** Which findings count for lupus (malar rash, low platelets, blood in urine), endocarditis (new murmur, blood in urine), rheumatic fever (new murmur, sore throat), reactive arthritis (none of these). **UNCHECKED**
-- [ ] **Calculators, CURB-65 (live).** 3 of 5 is severe: admit, assess for ICU. **UNCHECKED** in this review.
+- [ ] **Calculators, Glasgow Coma Scale (live).** The app's own options and result words (`calculators.js`, id gcs). **UNCHECKED** in this review.
 - [ ] **ONCQIS, colon cancer.** I: surgery, follow-up. II: surgery, discuss chemotherapy if high risk, MMR. III: surgery, adjuvant chemotherapy, MMR. IV: systemic treatment first for most, RAS, BRAF, MMR. **UNCHECKED**
 - [ ] **OncoTree.** Order: colonoscopy and biopsy; CT chest, abdomen and pelvis; CEA and MMR; tumour board. **UNCHECKED**
 - [ ] **Cancer Staging, colon.** T1 or T2 N0 is I; T3 or T4 N0 is II; N1 or N2 is III; M1 is IV. Search, in part: [AJCC 8](https://www.facs.org/media/vf4n5vzd/colorectal-8th-ed.pdf).
