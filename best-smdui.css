@@ -4471,14 +4471,16 @@ html #proPay button{ min-height:var(--smd-touch,48px); }
    relied on the WebGL aurora layer alone, so wherever that layer does not paint
    (plain saved, low power, WebGL unavailable) the solid-sheet rule in appearance.css
    left the whole screen white. The sheet now carries the mesh in CSS, under the
-   aurora drift; the :not(#_) chain out-specifies the solid-sheet rule. */
+   aurora drift; the :not(#_) chain out-specifies the solid-sheet rule.
+   Owner 2026-12-28 (add, do not replace): that mesh now paints ONLY when the
+   added Peach Lavender background is selected (.mk-bg-peachlavender, set by
+   maik-atmosphere.js). Plain stays plain white; Tiranga and the other presets
+   show their own aurora with no mesh override. */
 /* Owner correction 2026-12-28: NO green in Ask MaiK — peach + lavender on cream only.
    Green belongs to SurgX alone, and there it is the green SurgX had before the mesh:
    surgx.css drape wash #D7E9E3 -> #EAF3F0 -> #F5F8F7. #surgxRoot is therefore NOT in
    the mesh selectors below (any Background setting), so its own wash paints again. */
-html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_):not(#_),
-html[data-mesh-bg="maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_):not(#_),
-html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_):not(#_),
+html body:not(.dark):not(.v3-dark) #maikSheet.mk-bg-peachlavender:not(#_):not(#_),
 html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) :is(
   #homeV2.rnav, #mdOverlay, #dbOverlay, #miOverlay, #abgOverlay, #mcOverlay,
   #smdPrep, #clinixRoot, #smdOncoTree, #kardioxRoot, #thorexRoot,
@@ -4496,15 +4498,20 @@ html[data-mesh-bg="off"] body:not(.dark):not(.v3-dark) #maikSheet .mk-atmo,
 html[data-mesh-bg="off"] body:not(.dark):not(.v3-dark) #maikSheet::before{ display:none !important; }
 /* MaiK surfaces float over the mesh: header/body/composer/disclaimer transparent,
    welcome cards frosted glass. Drawer (.maik-side) stays solid (owner 2026-12-27). */
-html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) :is(.maik-hd,.maik-body,.maik-cmp,.maik-disc),
-html[data-mesh-bg="maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) :is(.maik-hd,.maik-body,.maik-cmp,.maik-disc),
-html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) :is(.maik-hd,.maik-body,.maik-cmp,.maik-disc){
+html body:not(.dark):not(.v3-dark) #maikSheet.mk-bg-peachlavender:not(#_) :is(.maik-hd,.maik-body,.maik-cmp,.maik-disc){
   background:transparent !important;
 }
-html[data-mesh-bg="surgx-maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) .maik-cards,
-html[data-mesh-bg="maik"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) .maik-cards,
-html[data-mesh-bg="everywhere"] body:not(.dark):not(.v3-dark) #maikSheet:not(#_) .maik-cards{
+html body:not(.dark):not(.v3-dark) #maikSheet.mk-bg-peachlavender:not(#_) .maik-cards{
   background:rgba(255,255,255,.72) !important;
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   backdrop-filter:blur(18px) saturate(140%);
+}
+/* Plain means plain white (owner 2026-12-28: "Who asked you to remove plain
+   white"). His Plain selection wins over every mesh/appearance rule: solid
+   white sheet, no gradient, drawer solid white. */
+html body:not(.dark):not(.v3-dark) #maikSheet.mk-bg-plain:not(#_):not(#_){
+  background:#fff !important;
+}
+html body:not(.dark):not(.v3-dark) #maikSheet.mk-bg-plain .maik-side{
+  background:#fff !important;
 }
