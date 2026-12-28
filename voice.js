@@ -119,6 +119,16 @@
   // It takes Auto, Hindi, Telugu, Tamil and Kannada. English picked by hand keeps its own model, which is better at English.
   // Used only once its file is on the phone; until then every language keeps its old route. smd_voice_one = "0" turns it off.
   var ONE_MODEL = "one-small-q8_0", _oneReady = false;
+  var MINI_KEY = "mai-voice-mini", MINI_USE_KEY = "smd_mai_voice_mini_use", _miniReady = false;
+  function miniApi() { return window.SMD_MAI_VOICE_MINI || null; }
+  function miniUseOn() { try { return localStorage.getItem(MINI_USE_KEY) === "1"; } catch (e) { return false; } }
+  function setMiniUse(on) { try { localStorage.setItem(MINI_USE_KEY, on ? "1" : "0"); } catch (e) {} }
+  function checkMini() {
+    var M = miniApi();
+    if (!(M && M.isInstalled)) return Promise.resolve(_miniReady = false);
+    return M.isInstalled().then(function (ok) { return (_miniReady = !!ok); }, function () { return (_miniReady = false); });
+  }
+  function miniActive() { return !!(miniApi() && miniUseOn() && _miniReady); }
   function oneModelOn() { try { return localStorage.getItem("smd_voice_one") !== "0"; } catch (e) { return true; } }
   function checkOne() {
     var N = window.SMD_NATIVE;
@@ -191,10 +201,11 @@
     "tamil-small-q8_0":    { label: "StewardVoice · Tamil", tag: "தமிழ் specialist", mb: 254 },
     // The hands-free quiz listener (option A to D, next, repeat, stop). Owner 2026-12-16: no module names on voice models.
     "tiny-q5_1":           { label: "Hands-free quiz listener", tag: "Quiz commands", mb: 31 },
-    "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 }
+    "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 },
+    "mai-voice-mini":      { label: "Mai-Voice Mini", tag: "EN · HI · TE · TA · KN · live streaming", mb: 134, mini: true }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
-  var MODEL_CODE = { "one-small-q8_0": "SV-One", "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi", "kannada-small-q8_0": "SV-Kannada", "tamil-small-q8_0": "SV-Tamil" };
+  var MODEL_CODE = { "one-small-q8_0": "SV-One", "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi", "kannada-small-q8_0": "SV-Kannada", "tamil-small-q8_0": "SV-Tamil", "mai-voice-mini": "Mai-Voice Mini" };
 
   // Whisper `initial_prompt` — primes the decoder for Indian-English CLINICAL dictation so accented
   // English + drug/organism/lab terms are recognised. Built by REUSE: a high-yield medical seed
@@ -312,6 +323,36 @@
   function listen(opts) {
     opts = opts || {};
     stop();
+    // Mai-Voice Mini (on-device WASM streaming) runs on both iOS and Android when enabled and downloaded.
+    var wantMini = opts.engine === MINI_KEY || opts.model === MINI_KEY ||
+      (opts.engine === "clinical" && miniActive() && !opts.model) ||
+      (!opts.engine && miniActive());
+    if (wantMini) {
+      var M = miniApi();
+      if (M && typeof M.startStream === "function") {
+        try {
+          var mh = M.startStream({
+            silenceEndpointMs: Number(opts.silenceEndpointMs) || 0,
+            onPartial: dropGarbled(opts.onPartial),
+            onFinal: dropGarbled(opts.onFinal),
+            onFlush: dropGarbled(opts.onFlush),
+            onError: opts.onError,
+            onDownloadProgress: opts.onDownloadProgress,
+            onState: function (s) { if (opts.onState) opts.onState(s, "Mai-Voice Mini (on-device)"); }
+          });
+          _active = {
+            engine: "Mai-Voice Mini (on-device)",
+            mode: "stream",
+            stop: (mh && typeof mh.stop === "function") ? function () { return mh.stop(); } : function () {},
+            flush: (mh && typeof mh.flush === "function") ? function () { return mh.flush(); } : undefined,
+            flushLive: (mh && typeof mh.flushLive === "function") ? function () { return mh.flushLive(); } : undefined
+          };
+          return _active;
+        } catch (e) { /* fall through to error */ }
+      }
+      if (opts.onError) opts.onError("clinical-unavailable");
+      return null;
+    }
     // CLINICAL DICTATION (on-device Whisper) — only when explicitly requested via engine:"clinical"
     // AND available (native plugin + flag). Never auto-falls-back to cloud; on failure it signals
     // "clinical-unavailable" so the UI can OFFER Fast Dictation. Fast path below is untouched.
@@ -551,13 +592,14 @@
     // Voice model, opposite the language (owner 2026-12-16: "Give model selection option too on other side
     // opposite to english"). Same choice as Settings > Voice models: Automatic (default) / Standard / Best.
     // iOS only, like Settings: Android always runs the Standard models.
-    var showModel = hasW && !android;
+    var mChoices = sheetModelChoices(hasW, android);
+    var showModel = mChoices.length > 0;
     var modelBtn = showModel
       ? '<button type="button" class="smdv-langbtn smdv-modelbtn" id="smdvModelBtn" aria-expanded="false" aria-controls="smdvModels"><span class="smdv-sr">Voice model: </span><span id="smdvModelName">' + esc(modelLabel()) + '</span>' + SV_ICON.chev + '</button>'
       : "";
     var modelMenu = showModel
       ? '<div class="smdv-langs smdv-models" id="smdvModels" role="radiogroup" aria-label="Voice model" hidden>' +
-          MODEL_CHOICES.map(function (m) { var on = sheetTierChoice() === m[0]; return '<button type="button" class="smdv-lang smdv-model' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-model="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join("") +
+          mChoices.map(function (m) { var on = sheetTierChoice() === m[0]; return '<button type="button" class="smdv-lang smdv-model' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-model="' + m[0] + '"' + (m[0] === "mini" ? ' aria-label="Mai-Voice Mini"' : "") + '>' + esc(m[1]) + '</button>'; }).join("") +
         '</div>'
       : "";
     root.innerHTML =
@@ -612,16 +654,21 @@
       for (var i = 0; i < keys.length; i++) if (inst[keys[i]]) return true;
       return false;
     }
-    function engineFor() { return scribeEngine({ force: force, whisper: hasW, lang: dictLang, android: android, ready: readyFor("en") }); }
+    function engineFor() {
+      if (force) return force;
+      if (miniUseOn() && miniApi()) return MINI_KEY;
+      return scribeEngine({ force: force, whisper: hasW, lang: dictLang, android: android, ready: readyFor("en") });
+    }
     function diagText() {
       var e = engineFor();
+      if (e === MINI_KEY) return "Mai-Voice Mini · live streaming";
       if (e === "clinical") return "StewardVoice · " + voiceTier() + " · " + (MODEL_CODE[whisperModel(dictLang)] || whisperModel(dictLang)) + " · " + dictLang;
       return "Device speech · " + dictLang;
     }
     function updateDiag() { try { sheet.setAttribute("data-sv", diagText()); } catch (e) {} }
     function paintDisc() {
       if (!discEl) return;
-      var where = engineFor() === "clinical" ? "on this " + noun : "on this " + noun + " when it can";
+      var where = (engineFor() === "clinical" || engineFor() === MINI_KEY) ? "on this " + noun : "on this " + noun + " when it can";
       discEl.textContent = (target === "text"
         ? "Your voice becomes text " + where + ". Nothing is sent until you tap Use this text."
         : "Your voice becomes text " + where + ". MaiK reads only the text, and nothing is added until you review it.");
@@ -700,7 +747,18 @@
         var mn = root.querySelector("#smdvModelName"); if (mn) mn.textContent = modelLabel();
         setModelMenu(false);
         force = null;                      // a new model gets a fresh try
-        checkInstalled().then(autoDownload);
+        if (md === "mini" && miniApi()) {
+          checkMini().then(function (have) {
+            if (have) { dlNote = ""; if (!recording && lastState === "idle") setHint("Mai-Voice Mini ready."); updateDiag(); paintDisc(); return; }
+            dlNote = "Downloading Mai-Voice Mini…";
+            if (!recording && lastState === "idle") setHint(dlNote);
+            miniApi().download({ onProgress: function (p) { dlNote = "Downloading Mai-Voice Mini " + Math.round((p || 0) * 100) + "%…"; if (!recording && lastState === "idle") setHint(dlNote); } })
+              .then(function () { _miniReady = true; dlNote = ""; if (!recording && lastState === "idle") setHint("Mai-Voice Mini ready."); updateDiag(); paintDisc(); })
+              .catch(function () { dlNote = "Mai-Voice Mini download failed. Tap to retry."; if (!recording) setHint(dlNote); });
+          });
+        } else {
+          checkInstalled().then(autoDownload);
+        }
         updateDiag(); paintDisc();
         return;
       }
@@ -1065,7 +1123,25 @@
       ".smdv-prog-track>i{display:block;height:100%;width:0;background:var(--teal,#0f766e);border-radius:999px;box-shadow:0 0 10px var(--teal,#0f766e);transition:width .25s}",
       ".smdv-ms-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}",
       ".smdv-ms-hint{font:600 11px/1.5 var(--sans);color:var(--slate-soft,#64748b)}",
-      ".smdv-ms-off{border:none;background:none;color:var(--slate-soft,#94a3b8);font:700 11px var(--sans);text-decoration:underline;text-underline-offset:2px;cursor:pointer;flex:none}"
+      ".smdv-ms-off{border:none;background:none;color:var(--slate-soft,#94a3b8);font:700 11px var(--sans);text-decoration:underline;text-underline-offset:2px;cursor:pointer;flex:none}",
+      ".smdv-mini-card .smdv-card-btn{min-width:44px;min-height:44px;transition:transform 140ms cubic-bezier(0.23,1,0.32,1)}",
+      ".smdv-mini-card .smdv-card-btn:active{transform:scale(0.97)}",
+      ".smdv-mini-card .smdv-card-btn:disabled{cursor:not-allowed;opacity:.6}",
+      ".smdv-mini-card .smdv-card-btn:focus-visible,.smdv-mini-switch:focus-visible{outline:2px solid var(--teal,#0f766e);outline-offset:2px}",
+      ".smdv-mini-card .smdv-pct{font-variant-numeric:tabular-nums}",
+      ".smdv-mini-card .smdv-prog-track>i{box-shadow:none}",
+      ".smdv-mini-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#e2e8f0)}",
+      ".smdv-mini-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line,#e2e8f0);background:var(--panel,#fff);color:var(--ink,#0f172a);font:600 13px var(--sans);cursor:pointer;transition:transform 140ms cubic-bezier(0.23,1,0.32,1)}",
+      ".smdv-mini-switch:active{transform:scale(0.97)}",
+      ".smdv-mini-switch[aria-checked='true']{border-color:var(--teal,#0f766e)}",
+      ".smdv-mini-track{position:relative;width:32px;height:18px;border-radius:999px;background:var(--slate-soft,#64748b);flex:none}",
+      ".smdv-mini-switch[aria-checked='true'] .smdv-mini-track{background:var(--teal,#0f766e)}",
+      ".smdv-mini-track>i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform 140ms cubic-bezier(0.23,1,0.32,1)}",
+      ".smdv-mini-switch[aria-checked='true'] .smdv-mini-track>i{transform:translateX(14px)}",
+      ".smdv-mini-state{font:700 12px var(--sans);color:var(--slate-soft,#475569)}",
+      ".smdv-mini-switch[aria-checked='true'] .smdv-mini-state{color:var(--teal,#0f766e)}",
+      "@media (hover:hover) and (pointer:fine){.smdv-mini-card .smdv-card-btn:hover,.smdv-mini-switch:hover{border-color:var(--teal,#0f766e)}}",
+      "@media (prefers-reduced-motion:reduce){.smdv-mini-card .smdv-card-btn,.smdv-mini-switch,.smdv-mini-track>i{transition:none!important}}"
     ].join("");
     (document.head || document.documentElement).appendChild(s);
   }
@@ -1073,14 +1149,12 @@
   // ── MaiK Scribe · Voice-model dashboard (rendered in the sidebar Settings ▸ Advanced block).
   // Lets the clinician enable tiers, pick Base/Pro/Ultimate, and DOWNLOAD/DELETE each on-device model
   // with a progress %, so first use doesn't depend on dictating (and never needs a dev console). ──
+  var MINI_CREDITS = "Voice training credits: FastConformer base by NVIDIA NeMo (Apache-2.0); Whisper by OpenAI; Telugu model by vasista22; recordings from Eka Care, Mozilla Common Voice, Fareez OSCE, and PriMock57, AI4Bharat NPTEL the IndicVoices, Kathbath, Rasa and Rural Women sets by AI4Bharat, ReSpin by IISc, and Hinglish by agarwalayushi (CC BY 4.0); Spoken Tutorial health lessons, IIT Bombay (CC BY-SA 4.0).";
   function modelSettingsHTML() {
     injectCSS();   // the dashboard lives in the sidebar (dialog never opened) — ensure its styles exist
-    if (!whisperPluginPresent()) return '<div class="smdv-ms-note">On-device StewardVoice models are available in the iOS app only.</div>';
+    var hasW = whisperPluginPresent();
     var on = tiersFlagOn(), choice = tierChoice(), noun = deviceNoun();
-    // Automatic is the default (owner 2026-12-16): the device's memory picks Standard or Best. Choosing
-    // one by hand is still possible here, quietly. Android runs Standard models either way, so it shows
-    // only what is in use.
-    var picker = isAndroidNative()
+    var picker = !hasW ? "" : isAndroidNative()
       ? '<div class="smdv-ms-hint smdv-ms-auto" data-smdv-ms-auto>Chosen automatically for this ' + noun + '.</div>'
       : '<div class="smdv-ms-tiers" role="radiogroup" aria-label="Voice model">' +
           [["auto", "Automatic"], ["base", "Standard"], ["ultimate", "Best"]].map(function (t) {
@@ -1089,12 +1163,14 @@
           }).join("") +
         '</div><div class="smdv-ms-hint smdv-ms-auto" data-smdv-ms-auto>' + esc(tierLine()) + '</div>';
     return '<div class="smdv-ms" data-smdv-ms>' +
-      // Owner 2026-12-07: "show downloaded models ... under downloaded list and management".
       '<div class="smdv-ms-sub">Downloaded on this ' + noun + '</div><div class="smdv-ms-have" data-smdv-ms-have><div class="smdv-ms-note">Checking…</div></div>' +
-      '<div class="smdv-ms-sub">Hands-free quiz <em>· listens for A to D, next, repeat</em></div><div data-smdv-ms-prep></div>' +
-      '<div class="smdv-ms-sub">Multilingual voice <em>· English · Hindi · Telugu</em></div>' +
-      picker +
-      '<div class="smdv-ms-models" data-smdv-ms-models></div>' +
+      '<div class="smdv-ms-sub">Mai-Voice Mini <em>· Live streaming, 5 Indian languages</em></div><div data-smdv-ms-mini></div>' +
+      (hasW
+        ? '<div class="smdv-ms-sub">Hands-free quiz <em>· listens for A to D, next, repeat</em></div><div data-smdv-ms-prep></div>' +
+          '<div class="smdv-ms-sub">Multilingual voice <em>· English · Hindi · Telugu</em></div>' +
+          picker +
+          '<div class="smdv-ms-models" data-smdv-ms-models></div>'
+        : '<div class="smdv-ms-note">Additional StewardVoice models are available in the iOS app.</div>') +
       '<div class="smdv-ms-foot" data-smdv-ms-foot></div>' +
     '</div>';
   }
@@ -1105,8 +1181,15 @@
   }
   // The sheet's model button: the same choice as Settings, saved the same way.
   var MODEL_CHOICES = [["auto", "Automatic"], ["base", "Standard"], ["ultimate", "Best"]];
-  function sheetTierChoice() { return tiersFlagOn() ? tierChoice() : "base"; }
+  function sheetModelChoices(hasW, android) {
+    if (hasW && !android) return miniApi() ? MODEL_CHOICES.concat([["mini", "Mini"]]) : MODEL_CHOICES;
+    if (miniApi()) return [["auto", "Standard"], ["mini", "Mini"]];
+    return [];
+  }
+  function sheetTierChoice() { return (miniUseOn() && miniApi()) ? "mini" : (tiersFlagOn() ? tierChoice() : "base"); }
   function setSheetTier(t) {
+    if (t === "mini") { setMiniUse(true); return; }
+    setMiniUse(false);
     try {
       localStorage.setItem("smd_voice_tiers", "1");
       if (t === "auto") localStorage.setItem(TIER_MODE_KEY, "auto");
@@ -1115,6 +1198,7 @@
   }
   // What the button says: the model in use, and "Auto" when the device chose it.
   function modelLabel() {
+    if (miniUseOn() && miniApi()) return "Mai-Voice Mini";
     var name = tiersFlagOn() && voiceTier() === "ultimate" ? "Best" : "Standard";
     return tiersFlagOn() && !tierManual() ? "Auto · " + name : name;
   }
@@ -1162,9 +1246,46 @@
         prog.style.display = "none"; el.classList.toggle("installed", !!ok);
       }).catch(function () { st.textContent = "Status unavailable"; });
     }
-    var haveEl = box.querySelector("[data-smdv-ms-have]"), prepEl = box.querySelector("[data-smdv-ms-prep]");
+    var haveEl = box.querySelector("[data-smdv-ms-have]"), prepEl = box.querySelector("[data-smdv-ms-prep]"), miniEl = box.querySelector("[data-smdv-ms-mini]");
     var NV_KEY = "prep_voice_have_phonon";   // set by prep-voice.js once the PrepNucleus natural voice is saved
     function nvHave() { try { return localStorage.getItem(NV_KEY) === "1"; } catch (e) { return false; } }
+    function miniCardHTML(installed) {
+      var M = miniApi(), use = installed && miniUseOn();
+      var stText = !M ? "Unavailable on this build" : installed ? "Installed" : "Not downloaded";
+      var stCls = !M ? "smdv-st" : installed ? "smdv-st ok" : "smdv-st no";
+      return '<div class="smdv-card smdv-mini-card' + (installed ? " installed" : "") + '" data-mini="1" data-key="' + MINI_KEY + '">' +
+        '<div class="smdv-card-top">' +
+          '<div class="smdv-card-info"><div class="smdv-card-t">Mai-Voice Mini</div>' +
+            '<div class="smdv-card-s"><span class="smdv-card-tag">EN · HI · TE · TA · KN · live streaming</span> · ~134 MB · <b data-st class="' + stCls + '">' + stText + '</b></div></div>' +
+          (installed
+            ? '<button type="button" class="smdv-card-btn del" data-mini-del aria-label="Delete Mai-Voice Mini">' + vcIco("trash") + '</button>'
+            : (M ? '<button type="button" class="smdv-card-btn dl" data-mini-dl aria-label="Download Mai-Voice Mini">' + vcIco("download") + '</button>' : "")) +
+        '</div>' +
+        '<div class="smdv-prog" data-prog style="display:none"><span class="smdv-pct" data-pct>0%</span><div class="smdv-prog-track"><i data-fill></i></div></div>' +
+        (installed
+          ? '<div class="smdv-mini-actions">' +
+              '<button type="button" role="switch" aria-checked="' + (use ? "true" : "false") + '" class="smdv-mini-switch" data-mini-use>' +
+                '<span>Use for dictation</span>' +
+                '<span class="smdv-mini-track" aria-hidden="true"><i></i></span>' +
+                '<span class="smdv-mini-state">' + (use ? "On" : "Off") + '</span>' +
+              '</button>' +
+            '</div>'
+          : "") +
+      '</div>';
+    }
+    function renderMini() {
+      if (!miniEl) return;
+      var M = miniApi();
+      if (!(M && M.isInstalled)) { miniEl.innerHTML = miniCardHTML(false); return; }
+      miniEl.innerHTML = miniCardHTML(_miniReady);
+      M.isInstalled().then(function (ok) {
+        _miniReady = !!ok;
+        if (!ok && miniUseOn()) setMiniUse(false);
+        if (miniEl.isConnected !== false) miniEl.innerHTML = miniCardHTML(_miniReady);
+      }, function () {
+        if (miniEl.isConnected !== false) miniEl.innerHTML = miniCardHTML(false);
+      });
+    }
     function nvCard() {
       var have = nvHave();
       return '<div class="smdv-card' + (have ? " installed" : "") + '" data-nv="1"><div class="smdv-card-top"><div class="smdv-card-info"><div class="smdv-card-t">Natural reading voice</div>' +
@@ -1174,11 +1295,15 @@
     // Every model on the phone, whatever list it belongs to, with its size and a delete button.
     function renderHave() {
       if (!haveEl) return;
-      var keys = Object.keys(MODEL_META);
-      Promise.all(keys.map(function (k) { return N && N.whisperModelInstalled ? N.whisperModelInstalled(k).catch(function () { return {}; }) : Promise.resolve({}); })).then(function (rs) {
-        var on = keys.filter(function (k, i) { return rs[i] && rs[i].installed; });
-        var mb = on.reduce(function (t, k) { return t + (MODEL_META[k].mb || 0); }, 0) + (nvHave() ? 65 : 0);
-        haveEl.innerHTML = (on.length || nvHave() ? on.map(card).join("") + (nvHave() ? nvCard() : "") + '<div class="smdv-ms-used">About ' + mb + " MB in all</div>"
+      var keys = Object.keys(MODEL_META).filter(function (k) { return !MODEL_META[k].mini; });
+      var M = miniApi();
+      var miniCheck = (M && M.isInstalled) ? M.isInstalled().catch(function () { return false; }) : Promise.resolve(false);
+      Promise.all([miniCheck].concat(keys.map(function (k) { return N && N.whisperModelInstalled ? N.whisperModelInstalled(k).catch(function () { return {}; }) : Promise.resolve({}); }))).then(function (rs) {
+        var miniOk = !!rs[0]; _miniReady = miniOk;
+        var wRs = rs.slice(1);
+        var on = keys.filter(function (k, i) { return wRs[i] && wRs[i].installed; });
+        var mb = on.reduce(function (t, k) { return t + (MODEL_META[k].mb || 0); }, 0) + (miniOk ? 134 : 0) + (nvHave() ? 65 : 0);
+        haveEl.innerHTML = (on.length || miniOk || nvHave() ? (miniOk ? miniCardHTML(true) : "") + on.map(card).join("") + (nvHave() ? nvCard() : "") + '<div class="smdv-ms-used">About ' + mb + " MB in all</div>"
           : '<div class="smdv-ms-note">No voice models downloaded yet.</div>');
         on.forEach(refreshStatus);
       });
@@ -1213,6 +1338,10 @@
     }
 
     function renderModels() {
+      if (!modelsEl) {
+        if (footEl) footEl.innerHTML = '<div class="smdv-ms-note">' + MINI_CREDITS + '</div>';
+        return;
+      }
       if (!tiersFlagOn()) {
         modelsEl.innerHTML = '<div class="smdv-ms-note">Tap Automatic above to turn on multilingual voice.</div>';
         footEl.innerHTML = ""; return;
@@ -1229,7 +1358,7 @@
         return { g: g, keys: keys };
       });
       // Nothing may be dropped if TIER_MODELS gains a model no group claims.
-      var rest = Object.keys(MODEL_META).filter(function (k) { return !placed[k] && shown(k) && tiersUsing(k).length; });
+      var rest = Object.keys(MODEL_META).filter(function (k) { return !MODEL_META[k].mini && !placed[k] && shown(k) && tiersUsing(k).length; });
       if (rest.length) blocks.push({ g: { key: "other", title: "Other models", note: "" }, keys: rest });
 
       modelsEl.innerHTML = blocks.filter(function (b) { return b.keys.length; }).map(function (b) {
@@ -1251,13 +1380,42 @@
       }).join("");
 
       footEl.innerHTML = '<span class="smdv-ms-hint">Downloads once over Wi-Fi.</span><button class="smdv-ms-off" data-smdv-ms-off>Turn off</button>' +
-        '<div class="smdv-ms-note">Voice training credits: Whisper by OpenAI; Telugu model by vasista22; recordings from Eka Care, Mozilla Common Voice, Fareez OSCE, and PriMock57, AI4Bharat NPTEL the IndicVoices, Kathbath, Rasa and Rural Women sets by AI4Bharat, ReSpin by IISc, and Hinglish by agarwalayushi (CC BY 4.0); Spoken Tutorial health lessons, IIT Bombay (CC BY-SA 4.0).</div>';
+        '<div class="smdv-ms-note">' + MINI_CREDITS + '</div>';
       // Status is fetched for EVERY listed model, not just the active tier's, so a collapsed group
       // already shows "Installed" when the clinician opens it.
       blocks.forEach(function (b) { b.keys.forEach(refreshStatus); });
     }
     box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-smdv-ms-tier],[data-smdv-ms-off],[data-dl],[data-del],[data-delnv]"); if (!b) return;
+      var b = e.target.closest("[data-smdv-ms-tier],[data-smdv-ms-off],[data-dl],[data-del],[data-delnv],[data-mini-dl],[data-mini-del],[data-mini-use]"); if (!b) return;
+      if (b.hasAttribute("data-mini-dl")) {
+        var M = miniApi();
+        if (!(M && M.download)) { (window.toast || function () {})("Mai-Voice Mini is unavailable on this build."); return; }
+        var mel = b.closest(".smdv-card");
+        var mprog = mel && mel.querySelector("[data-prog]"), mpct = mel && mel.querySelector("[data-pct]"), mfill = mel && mel.querySelector("[data-fill]"), mst = mel && mel.querySelector("[data-st]");
+        b.style.display = "none";
+        if (mprog) mprog.style.display = "";
+        if (mst) { mst.textContent = "Downloading…"; mst.className = "smdv-st dl"; }
+        M.download({ onProgress: function (p) { var v = Math.round((p || 0) * 100); if (mpct) mpct.textContent = v + "%"; if (mfill) mfill.style.width = v + "%"; } })
+          .then(function () { _miniReady = true; setMiniUse(true); (window.toast || function () {})("Mai-Voice Mini ready."); renderMini(); renderHave(); })
+          .catch(function () {
+            if (mprog) mprog.style.display = "none";
+            b.style.display = "";
+            if (mst) { mst.textContent = "Download failed. Tap to retry"; mst.className = "smdv-st off"; }
+          });
+        return;
+      }
+      if (b.hasAttribute("data-mini-use")) {
+        var nextOn = !miniUseOn();
+        setMiniUse(nextOn);
+        renderMini(); renderHave();
+        return;
+      }
+      if (b.hasAttribute("data-mini-del")) {
+        var Md = miniApi();
+        if (!window.confirm("Delete Mai-Voice Mini (~134 MB)? You can download it again anytime.")) return;
+        if (Md && Md.remove) Md.remove().then(function () { _miniReady = false; setMiniUse(false); renderMini(); renderHave(); (window.toast || function () {})("Mai-Voice Mini removed."); }).catch(function () {});
+        return;
+      }
       var t = b.getAttribute("data-smdv-ms-tier");
       if (t) {   // a choice turns multilingual voice ON: Automatic follows the device, the others are fixed
         try {
@@ -1306,17 +1464,21 @@
     function paintAutoLine() { var a = box.querySelector("[data-smdv-ms-auto]"); if (a && !isAndroidNative()) a.textContent = tierLine(); }
     // The device's memory may be read after this screen first paints (cold start): repaint when it is.
     refreshDeviceTier().then(function () { if (box.isConnected) { paintAutoLine(); renderModels(); } }, function () {});
-    renderModels(); renderPrep(); renderHave();
+    renderModels(); renderPrep(); renderMini(); renderHave();
   }
 
   window.SMD_VOICE = { listen: listen, stop: stop, openDialog: openDialog, modelSettingsHTML: modelSettingsHTML, wireModelSettings: wireModelSettings,
     oneModelReady: function () { return _oneReady && oneModelOn(); },                // the model for every language is on the phone
+    miniAvailable: function () { return !!(miniApi() && _miniReady); },
+    miniUseOn: miniUseOn,
+    setMiniUse: setMiniUse,
+    checkMini: checkMini,
     // Fetch it in the background, only when this is Wi-Fi for sure. The recorder calls this after a consultation, never during one.
     prepareOneModel: function () {
       if (!whisperAvailable() || !oneModelOn() || !onWifiForSure()) return Promise.resolve(false);
       return checkOne().then(function (have) { return have || ensureModel(ONE_MODEL).then(function () { return _oneReady; }); }).catch(function () { return false; });
     },
-    pickModel: function (lang) { return whisperModel(lang); },                      // which on-device model a language routes to (tier-aware)
+    pickModel: function (lang) { return miniActive() ? MINI_KEY : whisperModel(lang); }, // which on-device model a language routes to (tier-aware)
     modelCode: function (k) { return MODEL_CODE[k] || k; },                          // branded short code (SV-Telugu / SV-Ultra / …)
     probeModel: function () { return PROBE_MODEL; },                                 // multilingual weights: the only ones safe to decode with "auto"
     tierModels: function (t) { return tierModels(t || voiceTier()); },               // model keys a tier needs, minus anything not published yet
@@ -1328,12 +1490,13 @@
     scribeEngine: scribeEngine,                                                      // pure: which engine the Scribe sheet uses (exposed for tests)
     decodeWaitMs: decodeWaitMs,                                                      // pure: how long the sheet waits for a transcript (exposed for tests)
     ensureModel: ensureModel,                                                        // shared background download of one model
-    available: function () { return { native: !!(window.SMD_NATIVE && window.SMD_NATIVE.transcribe), webspeech: !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !isIOS(), aistt: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder), whisper: whisperAvailable() }; } };
+    available: function () { return { native: !!(window.SMD_NATIVE && window.SMD_NATIVE.transcribe), webspeech: !!(window.SpeechRecognition || window.webkitSpeechRecognition) && !isIOS(), aistt: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder), whisper: whisperAvailable(), mini: !!(miniApi() && _miniReady) }; } };
   // Read this device's memory once at start-up, so the tier (and the model the first-launch download
   // offers) matches the device from the first dictation on. Plugins register after this file loads on
   // some builds, so try again shortly if the first read found nothing.
   try {
     checkOne();
+    checkMini();
     refreshDeviceTier().then(function (r) {
       if (r && !r.totalMemory && r.platform !== "web") setTimeout(function () { try { refreshDeviceTier(); } catch (e) {} }, 4000);
     }, function () {});

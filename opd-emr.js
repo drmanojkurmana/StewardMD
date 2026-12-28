@@ -971,7 +971,7 @@
     // OFF (idle) — invite to start.
     if (!on) {
       return '<div class="oe-vc idle">' +
-        '<div class="oe-vc-head"><span class="oe-vc-eyebrow">MaiK Scribe</span>' + langs + "</div>" + specialtyPicker() +
+        '<div class="oe-vc-head"><span class="oe-vc-eyebrow">MaiK Scribe</span>' + langs + "</div>" + specialtyPicker() + voiceModelPicker() +
         '<button class="oe-vc-orb" data-oe-act="voice-toggle" aria-label="Start MaiK Scribe"><span class="oe-vc-aura"></span><span class="oe-vc-aura d2"></span>' + ms("mic", true) + "</button>" +
         '<div class="oe-vc-status">' + (tx ? "MaiK Scribe completed" : "Start MaiK Scribe") + "</div>" +
         invChips() +
@@ -995,7 +995,7 @@
       '<button class="oe-vc-orb" data-oe-act="voice-pause" aria-label="' + (paused ? "Resume dictation" : "Pause dictation") + '"><span class="oe-vc-aura"></span><span class="oe-vc-aura d2"></span>' + ms("mic", true) + "</button>" +
       '<div class="oe-vc-status2" id="oeVoiceStatus" aria-live="polite" aria-atomic="true">' + esc(paused ? "MaiK Scribe paused" : (st.voiceStatus || "MaiK Scribe is listening")) + "</div>" +
       (paused ? "" : '<div class="oe-vc-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>') +
-      txBox + invChips() + readout + langs +
+      txBox + invChips() + readout + langs + voiceModelPicker() +
       '<div class="oe-vc-priv sm">' + ms("lock") + "<span>On-device · not saved or sent to the cloud</span></div>" +
     "</div>";
   }
@@ -2075,6 +2075,7 @@
     if (inp === "proto-q") { st.protoQuery = el.value; renderProtoOut(); return; }   // local filter, no network, keep focus
     if (inp === "proto-type") { st.protoOncoType = el.value; renderProtoOut(); return; }
     if (inp === "scribe-spec") return setScribeSpecialty(el.value);
+    if (inp === "voice-model") return setOpdVoiceModel(el.value);
     if (inp.indexOf("proto-as-txt:") === 0) {   // silent: a repaint per keystroke would close the keyboard
       var a = st.protoAssign; if (a) { a.edits = a.edits || {}; a.edits[inp.slice(13)] = el.value; }
       return;
@@ -5036,6 +5037,7 @@
     _amb = G.SMD_AMBIENT.start({
       speaker: "doctor",
       language: st.voiceLang || "auto",                     // en | auto | te — multilingual Whisper decodes Telugu + code-switch
+      model: opdMiniSelected() ? "mai-voice-mini" : undefined,
       // Remembers this visit's detected language across a Stop-then-record-more, so the Auto probe
       // (and the model load behind it) is paid once per consult, not once per restart. Keyed per
       // visit on purpose: carrying one patient's language into the next would decode the next
@@ -5052,7 +5054,7 @@
       onTranscript: function (t) { _lastFullTranscript = _priorTranscript + (t || ""); setTranscript(_lastFullTranscript); if (scribeLiveOn()) _lastSpeechAt = now(); },
       onModel: function (code) { setModelChip(code); },     // "which model" chip (Auto adapts per chunk)
       onRefine: gatedRefine,                                 // rolling capture (Task 5) is wired: fires every refineEveryChunks windows + once more on Stop (the flushed final chunk); stopVoice() only makes its own call as a fallback when there's no in-flight chunk to flush. gatedRefine cost-guards the periodic ticks; the flush call still always refines (see gatedRefine's comment).
-      onState: function (s) { if (s === "fallback") st.voiceFallback = true; setVoiceStatus(s === "listening" ? (st.voiceFallback ? "MaiK Scribe is listening (device dictation)" : "MaiK Scribe is listening") : s === "fallback" ? "Whisper model not installed - using device dictation" : s === "preparing" ? "Preparing model…" : s === "downloading" ? "Downloading model…" : ""); },
+      onState: function (s) { if (s === "fallback") st.voiceFallback = true; setVoiceStatus(s === "listening" ? (st.voiceFallback ? "MaiK Scribe is listening (device dictation)" : "MaiK Scribe is listening") : s === "fallback" ? "Whisper model not installed - using device dictation" : s === "preparing" ? "Preparing model…" : s === "downloading" ? (opdMiniSelected() ? "Downloading Mai-Voice Mini…" : "Downloading model…") : ""); },
       onError: function (err) { setVoiceStatus(err === "clinical-unavailable" ? "On-device voice unavailable on this build." : "Voice error - tap to retry."); st.voiceOn = false; _amb = null; if (_elapsedTmr) { clearInterval(_elapsedTmr); _elapsedTmr = null; } paint(); }
     });
   }
@@ -5610,6 +5612,40 @@
       list.map(function (t) {
         return '<option value="' + esc(t.id) + '"' + (t.id === cur ? " selected" : "") + ' title="' + esc(t.description || "") + '">' + esc(t.label) + "</option>";
       }).join("") + "</select>" + (kitsOn() ? '<button type="button" class="oe-vc-spec1k" data-oe-act="tab:kit" title="Open the Specialty tab">' + ms("stethoscope") + "Kit</button>" : "") + "</div>";
+  }
+  function opdMiniSelected() {
+    try { return !!(G.localStorage && G.localStorage.getItem("smd_mai_voice_mini_use") === "1"); } catch (e) { return false; }
+  }
+  function setOpdVoiceModel(val) {
+    var useMini = val === "mai-voice-mini";
+    if (G.SMD_VOICE && G.SMD_VOICE.setMiniUse) G.SMD_VOICE.setMiniUse(useMini);
+    else { try { if (G.localStorage) G.localStorage.setItem("smd_mai_voice_mini_use", useMini ? "1" : "0"); } catch (e) {} }
+    if (st.voiceOn) stopVoice();
+    if (useMini && G.SMD_MAI_VOICE_MINI && G.SMD_MAI_VOICE_MINI.isInstalled) {
+      G.SMD_MAI_VOICE_MINI.isInstalled().then(function (ok) {
+        if (ok) { if (G.SMD_VOICE && G.SMD_VOICE.checkMini) G.SMD_VOICE.checkMini(); st.miniDlNote = ""; paint(); return; }
+        st.miniDlNote = "Downloading Mai-Voice Mini 0%"; paint();
+        G.SMD_MAI_VOICE_MINI.download({ onProgress: function (p) { st.miniDlNote = "Downloading Mai-Voice Mini " + Math.round((p || 0) * 100) + "%"; paint(); } })
+          .then(function () { st.miniDlNote = ""; if (G.SMD_VOICE && G.SMD_VOICE.checkMini) G.SMD_VOICE.checkMini(); toast("Mai-Voice Mini ready."); paint(); })
+          .catch(function () { st.miniDlNote = "Mai-Voice Mini download failed. Retry in Settings > Voice models."; paint(); });
+      }).catch(function () { paint(); });
+      return;
+    }
+    st.miniDlNote = "";
+    paint();
+  }
+  function voiceModelPicker() {
+    if (!G.SMD_MAI_VOICE_MINI && !(G.SMD_VOICE && G.SMD_VOICE.miniUseOn)) return "";
+    var useMini = opdMiniSelected();
+    var ready = !!(G.SMD_VOICE && G.SMD_VOICE.miniAvailable && G.SMD_VOICE.miniAvailable());
+    var miniLbl = ready ? "Mai-Voice Mini (ready, 5 langs)" : "Mai-Voice Mini (~134 MB, 5 langs)";
+    return '<div class="oe-vc-spec1 oe-vc-msel"><span>Voice model</span>' +
+      '<select class="oe-vc-spec1s" data-oe-inp="voice-model" aria-label="Voice model">' +
+        '<option value="default"' + (!useMini ? " selected" : "") + '>Default (auto)</option>' +
+        '<option value="mai-voice-mini"' + (useMini ? " selected" : "") + '>' + esc(miniLbl) + '</option>' +
+      '</select>' +
+      (st.miniDlNote ? '<span class="oe-vc-mdlnote" aria-live="polite" style="font-variant-numeric:tabular-nums">' + esc(st.miniDlNote) + '</span>' : "") +
+      '</div>';
   }
   // The review panel's "this specialty expects these" prompt. Never fills anything in.
   function specialtyMissingHtml(st) {
