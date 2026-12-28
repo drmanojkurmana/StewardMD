@@ -1284,42 +1284,48 @@ html.smd-splash-v2 #splash .splash-module-pill{
 
     <div class="smd-consent-overlay" id="consentOverlay" aria-hidden="true">
       <div class="splash-disclaimer-gate" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
-        <button type="button" class="consent-x" id="consentClose" aria-label="Close">✕</button>
-        <div class="splash-disclaimer-title" id="consentTitle">Before you continue</div>
-        <div class="splash-disclaimer-body">
-          StewardMD is an <b>educational clinical reasoning aid</b>, <b>not a validated decision-support tool</b>. Drug data is <b>AI-summarised from official labels</b>, so <b>verify every dose against the primary source</b> and apply your own clinical judgment. No liability is accepted for clinical decisions.
+        <div class="consent-handle" aria-hidden="true"></div>
+        <div class="consent-head">
+          <div class="consent-shield" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6v5.2c0 4.6-3 8-7 9.7-4-1.7-7-5.1-7-9.7V5.6L12 3z"/><path d="M9 11.6l2.1 2.1L15.4 9.4"/></svg></div>
+          <div class="consent-head-text">
+            <div class="splash-disclaimer-title" id="consentTitle">Before you continue</div>
+            <div class="consent-subtitle">Please read and confirm</div>
+          </div>
+          <button type="button" class="consent-x" id="consentClose" aria-label="Close">✕</button>
         </div>
+        <p class="splash-disclaimer-body">StewardMD is an educational clinical reasoning aid, not a validated decision-support tool. Drug data is AI-summarised from official labels, so verify every dose against the primary source and apply your own clinical judgment. No liability is accepted for clinical decisions. I am a <b>qualified, registered healthcare professional</b> using this within my scope of practice. I have read and agree to the <button type="button" class="consent-link" onclick="openModal('disclaimerModal')">Disclaimer</button>, <button type="button" class="consent-link" onclick="openModal('termsModal')">Terms &amp; Conditions</button> and <button type="button" class="consent-link" onclick="openModal('privacyModal')">Privacy Policy</button>, and understand this is an educational aid with AI-summarised drug data, and I will independently verify every recommendation and dose before clinical use. I am authorised to enter any patient information I use and have obtained any consent required under applicable law and my institution’s policy. AI features use outside services. Please read our <button type="button" class="consent-link" onclick="openModal('privacyModal')">Privacy Policy</button>.</p>
         <label class="splash-ack-row">
           <input type="checkbox" id="splashAckCheckbox">
-          <span>I am a <b>qualified, registered healthcare professional</b> using this within my scope of practice. I have read and agree to the <b>Disclaimer</b>, <b>Terms of Use</b> and <b>Privacy Notice</b>, and understand this is an educational aid with AI-summarised drug data, and I will independently verify every recommendation and dose before clinical use. I am <b>authorised to enter any patient information</b> I use and have obtained any consent required under applicable law and my institution’s policy.</span>
+          <span>I confirm and agree to the above</span>
         </label>
-        <div class="splash-ack-links">
-          <button type="button" class="splash-foot-link" onclick="openModal('disclaimerModal')">Read Disclaimer</button> ·
-          <button type="button" class="splash-foot-link" onclick="openModal('termsModal')">Read Terms &amp; Conditions</button> ·
-          <button type="button" class="splash-foot-link" onclick="openModal('privacyModal')">Privacy Policy</button>
-        </div>
-        <p class="splash-ack-note" style="margin:10px 0 0;font-size:12px;line-height:1.5;text-align:center;color:#475569">AI features use outside services. Please read our Privacy Policy.</p>
         <button class="splash-continue-btn" id="splashContinueBtn" disabled>I Accept &amp; Continue</button>
       </div>
     </div>
     <style>
-    .smd-consent-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,18,26,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:var(--z-gate,300);padding:18px;box-sizing:border-box}
+    .smd-consent-overlay{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(8,18,26,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:var(--z-gate,300);box-sizing:border-box}
     .smd-consent-overlay.show{display:flex;animation:cfade .2s ease}
     @keyframes cfade{from{opacity:0}to{opacity:1}}
-    .smd-consent-overlay .splash-disclaimer-gate{position:relative;max-width:480px;width:100%;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--panel,#fff);border:1px solid var(--line,#d7dee3);border-radius:18px;padding:24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.34);margin:0;text-align:left;animation:crise .24s cubic-bezier(.2,.7,.2,1)}
-    @keyframes crise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
-    .smd-consent-overlay .consent-x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:9px;border:1px solid var(--line,#d7dee3);background:transparent;color:var(--slate,#2d4356);font-size:15px;cursor:pointer;line-height:1}
-    .smd-consent-overlay .splash-ack-links{margin:11px 0 4px;font-size:12px}
-    .smd-consent-overlay .splash-disclaimer-gate,.smd-consent-overlay .splash-disclaimer-title{color:#0F172A!important}
-    .smd-consent-overlay .splash-disclaimer-body,.smd-consent-overlay .splash-disclaimer-body b,.smd-consent-overlay .splash-ack-row,.smd-consent-overlay .splash-ack-row span,.smd-consent-overlay .splash-ack-row b{color:#243244!important}
-    /* Bigger, easier-to-hit checkbox (was 18px — read as a tiny target). The whole row is
-       already a clickable <label>, but a 24px box + comfortable row padding make it obvious. */
-    .smd-consent-overlay .splash-ack-row{padding:16px 2px 0;min-height:44px}
-    .smd-consent-overlay .splash-ack-row input{accent-color:#0F766E;width:24px;height:24px;flex:0 0 auto;margin-top:1px;cursor:pointer}
-    .smd-consent-overlay .splash-continue-btn{background:#0F766E!important;color:#fff!important;border:none!important}
-    .smd-consent-overlay .splash-foot-link{color:#0F766E!important}
-    body.dark .smd-consent-overlay .splash-disclaimer-gate{background:#ffffff!important;border-color:#e2e8f0!important}
-    .smd-consent-overlay .consent-x{color:#334155!important;border-color:#e2e8f0!important}
+    .smd-consent-overlay .splash-disclaimer-gate{position:relative;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border:none;border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 44px rgba(0,0,0,.30);box-sizing:border-box;animation:crise .24s ease}
+    @keyframes crise{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
+    .smd-consent-overlay .consent-handle{width:40px;height:4px;border-radius:2px;background:#CBD5E1;margin:0 auto 16px}
+    .smd-consent-overlay .consent-head{display:flex;align-items:center;gap:12px}
+    .smd-consent-overlay .consent-shield{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:#E6F4F1;display:flex;align-items:center;justify-content:center}
+    .smd-consent-overlay .consent-head-text{flex:1 1 auto;min-width:0}
+    .smd-consent-overlay .splash-disclaimer-title{font-size:19px;line-height:1.25;font-weight:700;color:#0F172A!important;margin:0;text-align:left;letter-spacing:-.01em}
+    .smd-consent-overlay .consent-subtitle{font-size:13px;line-height:1.4;color:#64748B;margin-top:2px}
+    .smd-consent-overlay .consent-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:none;background:#F1F5F9;color:#475569!important;font-size:14px;cursor:pointer;line-height:1;padding:0}
+    .smd-consent-overlay .splash-disclaimer-body{font-size:13px;line-height:19px;color:#334155!important;margin:16px 0 0;text-align:left}
+    .smd-consent-overlay .splash-disclaimer-body b{color:#0F172A!important;font-weight:700}
+    .smd-consent-overlay .consent-link{display:inline;background:none;border:none;padding:0;margin:0;font:inherit;font-weight:700;color:#0F766E;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+    .smd-consent-overlay .splash-ack-row{display:flex;align-items:center;gap:12px;margin-top:18px;padding:16px 0 0;border-top:1px solid #E2E8F0;min-height:44px;font-size:14px;line-height:1.4;font-weight:600;color:#0F172A!important;cursor:pointer;box-sizing:border-box}
+    .smd-consent-overlay .splash-ack-row span{color:#0F172A!important}
+    .smd-consent-overlay .splash-ack-row input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:0 0 auto;margin:0;border:1.5px solid #94A3B8;border-radius:7px;background:#fff;cursor:pointer;position:relative}
+    .smd-consent-overlay .splash-ack-row input:checked{background:#0F766E;border-color:#0F766E}
+    .smd-consent-overlay .splash-ack-row input:checked::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+    .smd-consent-overlay .splash-continue-btn{width:100%;height:48px;margin-top:14px;background:#0F766E!important;color:#fff!important;border:none!important;border-radius:999px;padding:0;font-size:15px;font-weight:700;cursor:pointer}
+    .smd-consent-overlay .splash-continue-btn:disabled{background:#99C9C2!important;color:#fff!important;cursor:not-allowed}
+    body.dark .smd-consent-overlay .splash-disclaimer-gate{background:#ffffff!important}
+    @media (prefers-reduced-motion:reduce){.smd-consent-overlay.show,.smd-consent-overlay .splash-disclaimer-gate{animation:none}}
     </style>
     <script>
     (function(){
@@ -3397,7 +3403,7 @@ window.openExternal = function (u) {
      Flag smd_prep, default ON ("0" or ?prep=0 turns it off). -->
 <script src="/prep-startup.js?v=pnstart5-hap1-skip1-ld1" defer></script>
 <script src="/prep-cohort-flags.js?v=pncoh1-on1" defer></script>
-<script src="/prep-loader.js?v=prep292" defer></script>
+<script src="/prep-loader.js?v=prep293" defer></script>
 <script src="/smd-speak.js?v=speak2-natural1" defer></script>
 <!-- Otós (Ear, Nose and Throat): only the loader at boot; the engine and its files load on first open (otos-loader.js) -->
 <script src="/otos-loader.js?v=oto14" defer></script>
