@@ -1,5 +1,5 @@
 import { T, B, M, mk, uni, PI, sin, cos, clamp, mix, ease, back, rnd, tickScreen, GOLD, IVORY, WHITE } from './kit.js';
-import { ROLES, TOOL, PLACES, SAMPLE, ROOMS, ONCO } from './data.js';
+import { ROLES, TOOL, PLACES, SAMPLE, ROOMS, ONCO, shown, OUT } from './data.js';
 import { WORLDS, SHELL, shell } from './worlds.js';
 import { TOOLS3D, look } from './tools.js';
 import { KITS } from './gen.js';
@@ -14,6 +14,8 @@ import { HOST, AT, PL, grab, hap, beats } from './touch.js';
 const $ = (s, r = document) => r.querySelector(s), main = $('main'), canvas = $('canvas'), head = $('#head'), sheet = $('#sheet'), body = $('#body'), pins = $('#pins'), live = $('#live');
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, KEY = 'smd-room-demo', clock = () => performance.now() / 1000;
 Object.assign(KITS, MORE); for (const r of ['resident', 'consultant']) ONCO.forEach(k => { KITS[r + '|' + k] = [...{ 'Medical Oncology': ['ONCQIS', 'OncoTree', 'Cancer Staging'], 'Radiation Oncology': ['ONCQIS', 'Cancer Staging', 'OncoTree'], 'Nuclear Medicine': ['ONCQIS', 'Cancer Staging', 'RadioAnatome'] }[k], 'Ask MaiK', 'Drugs', 'Calculators', ...(r === 'resident' ? ['ResearchMD', 'NMC eLOGBook'] : ['Documents', 'FollowCare'])]; });
+for (const d of DAY) d.k = d.k.filter(n => !OUT.has(n));
+for (const k in KITS) KITS[k] = shown(KITS[k], ['Drugs', 'Antibiogram', 'Documents', 'Calculators', 'Guides']);
 let S = { step: 0, role: 0, spec: 'General', tool: 0, hour: ROLES[0].hour, zoom: false, place: 0, pick: 0, first: 0, tried: {}, name: '', beat: 0, day: 0, tour: null }, saved = null, auto = !RM;
 if (!HOST) try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && ROLES[s.id] && ROLES[s.id].choices[s.spec]) saved = { ...s, tool: clamp(s.tool | 0, 0, 7), hour: clamp(+s.hour || 16, 8, 22) }; } catch (e) { /* a broken save is ignored */ }
 const FULL = {}, role = () => ROLES[S.role], tools = () => { const k = role().id + '|' + (S.spec === 'General' ? '' : S.spec), K = KITS[k]; return FULL[k] ||= K.includes('Ask MaiK') ? K : [...K.slice(0, 3), 'Ask MaiK', ...K.slice(3)]; }, /* every role gets Ask MaiK */ order = () => [S.first, ...tools().map((_, i) => i).filter(i => i !== S.first)], top3 = () => order().slice(0, 3).map(i => tools()[i]), trio = () => S.step === 2 || S.step === 3 || S.step === 8, dayOf = i => { const seen = top3(), L = DAY[i].k.filter(n => !(LOCK[role().id] || []).includes(n)), a = L.filter(n => !seen.includes(n)); return { ...DAY[i], k: a.slice(0, 3), more: a.length - 3 }; }, table3 = () => S.step === 8 ? dayOf(S.day).k : top3(), buzz = ms => hap(ms < 10 ? 'medium' : 'heavy');

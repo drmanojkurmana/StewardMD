@@ -20,8 +20,8 @@ export const ROLES = [
 export const TOOL = {
   'PrepNucleus': 'NEET-PG and exam questions', 'CliniX': 'Exam skills, step by step', 'KardiQ X': 'Axis, rate, rhythm, echo views and cases',
   'Calculators': 'qSOFA, NEWS2, MELD, Wells, CHA2DS2-VASc', 'Antibiogram': 'Your local resistance', 'Dose calculator': 'Dose for one patient',
-  'Syndromes': 'Pneumonia, cellulitis, UTI. Which antibiotic to start?', 'SURGx': 'Surgery notes and checklists', 'Dictate': 'Speak, get a written note',
-  'Tokós': 'Learn O&G and CTG. Emergencies are practice drills.', 'Documents': 'Fitness, medical leave, consent, referral', 'Neonatal': 'Newborn and NICU care', 'Anaesthetica': 'Learn anaesthesia',
+  'Syndromes': 'Pneumonia, cellulitis, UTI. Which antibiotic to start?', 'SURGx': 'Speak once, the operation note fills', 'Dictate': 'Speak, get a written note',
+  'Tokós': 'Learn O&G and CTG. Emergencies are practice drills.', 'Documents': 'Fitness, medical leave, consent, referral', 'Neonatal': 'Fluids and doses for newborns', 'Anaesthetica': 'Learn anaesthesia',
   'ICU and Ward': 'Critical care tools', 'Code Blue': 'Cardiac arrest timer and practice cases', 'RadioAnatome': 'Anatomy on CT and MRI',
   'Ophthalmós': 'Learn eye scans and images', 'FundX AI': 'AI reads a retina photo', 'Drugs': 'Look up any medicine', 'Otós': 'Learn ear, nose and throat',
   'ThoreX AI': 'AI reads a chest X-ray', 'KardiQ X AI': 'AI ECG, echo, cases and labs', 'OPD Queue': 'Manage your OPD patients', 'FollowCare': 'Follow up after discharge',
@@ -32,7 +32,7 @@ export const TOOL = {
   'Scheme Search': 'Scheme package codes, rates', 'CME Credits': 'Log CPD hours for renewal', 'AnatoMotion': 'Muscles in 3D motion', 'Neûron': 'Find the lesion', 'Psychē': 'Psychiatry on call and clinic', 'EndoVision': 'EndoSim scope trainer', 'Guides': 'Treatment protocols to read', 'ResearchMD': 'Study to paper, guided', 'Ostéon': 'Fractures, on call and clinic', 'Bedside tools': 'Counters, timers and coaches'
 };
 // Tools whose model shows a made-up trace, picture or number: the panel says Sample beside the name.
-export const SAMPLE = ['KardiQ X AI', 'Calculators', 'FundX AI', 'ThoreX AI', 'ICU and Ward', 'Code Blue', 'OPD Queue', 'Scan Meds', 'SknX AI', 'Dx Patient'];
+export const SAMPLE = ['KardiQ X AI', 'Calculators', 'FundX AI', 'ThoreX AI', 'OPD Queue', 'Scan Meds', 'SknX AI', 'Dx Patient'];
 // One home for every tool in the app: [tool id in home.js, name shown here]. check.mjs fails if one is missing or listed twice.
 export const PLACES = [
   { place: 'Medical college', sky: ['#5c9bc6', '#b4d5e2', '#f4ebd2'], sub: 'Learn and practise', hour: 9, tools: [['clinix', 'CliniX'], ['prep', 'PrepNucleus'], ['atlas', 'RadioAnatome'], ['anatomotion', 'AnatoMotion'], ['tokos', 'Tokós'], ['ophthalmos', 'Ophthalmós'], ['otos', 'Otós'], ['neuron', 'Neûron'], ['psyche', 'Psychē'], ['narke', 'Anaesthetica'], ['endolab', 'EndoVision']] },
@@ -47,3 +47,9 @@ export const PLACES = [
 // Every department opens its own room (owner, 2026-12-27): [folder of the room, its name].
 export const ROOMS = { 'Internal Medicine': ['med', 'Medicine ward'], 'General Surgery': ['surg', 'Operating theatre'], 'Anaesthesiology': ['anaes', 'Theatre, at the anaesthesia machine'], 'Obstetrics & Gynaecology': ['ob', 'Labour room'], 'Paediatrics': ['paed', 'Children\u2019s ward'], 'Orthopaedics': ['ortho', 'Orthopaedic room'], 'Ophthalmology': ['eye', 'Eye examination room'], 'Otorhinolaryngology (ENT)': ['ent', 'ENT examination room'], 'Emergency Medicine': ['er', 'Casualty'], 'Critical Care Medicine': ['icu', 'ICU'], 'Radiodiagnosis': ['ct', 'CT room'], 'Cardiology': ['cath', 'Cath lab'], 'Neurology': ['med', 'Medicine ward'], 'Medical Oncology': ['chemo', 'Chemotherapy ward'], 'Radiation Oncology': ['linac', 'Linear accelerator room', 'proton', 'Proton therapy room'], 'Nuclear Medicine': ['petct', 'PET CT room'] };
 export const ONCO = ['Medical Oncology', 'Radiation Oncology', 'Nuclear Medicine']; // these open ONCQIS, the cancer hospital
+// Not shown here: tools that only open another tool or are for reviewers, and Neonatal on iPhone and iPad, where the app holds it back (neo-flags.js).
+const W = globalThis.window, cap = () => { try { return W.parent.Capacitor || W.Capacitor; } catch { return null; } }, ios = () => { const c = cap(); return c && c.getPlatform ? c.getPlatform() === 'ios' : /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1); };
+export const OUT = new Set(W ? ['Bedside dosing', 'Review content', ...(ios() ? ['Neonatal'] : [])] : []);
+export const shown = (l, spare = []) => { const n = l.length, a = l.filter(x => !OUT.has(x)); for (const x of spare) if (a.length < n && !a.includes(x)) a.push(x); return a; };
+for (const p of PLACES) p.tools = p.tools.filter(t => !OUT.has(t[1]));
+for (const r of ROLES) for (const k in r.choices) r.choices[k] = shown(r.choices[k], ['Dose calculator', 'Antibiogram', 'Documents']);
