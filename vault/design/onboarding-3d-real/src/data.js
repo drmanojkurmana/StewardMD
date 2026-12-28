@@ -1,3 +1,4 @@
+import { MORE } from './kits.js';
 // Roles, specialties and first tools: carried over unchanged from the first StewardMD-3D.html.
 const GP = ['Antibiogram', 'Dose calculator', 'Syndromes'];
 const RES = {
@@ -9,6 +10,14 @@ const RES = {
 };
 const own = { 'Internal Medicine': 'Antibiogram', 'General Surgery': 'SURGx', 'Obstetrics & Gynaecology': 'Tokós', 'Paediatrics': 'Neonatal', 'Anaesthesiology': 'Anaesthetica', 'Orthopaedics': 'Ostéon', 'Ophthalmology': 'Ophthalmós', 'Otorhinolaryngology (ENT)': 'Otós', 'Emergency Medicine': 'Code Blue', 'Critical Care Medicine': 'ICU and Ward', 'Radiodiagnosis': 'RadioAnatome', 'Cardiology': 'KardiQ X', 'Neurology': 'Neûron' };
 const CLI = {}; for (const k in own) CLI[k] = ['OPD Queue', 'FollowCare', own[k]];
+// Every other specialty the app knows (onboard-tales.js) opens the room closest to it, so nobody is sent back to the older steps: [room, its specialties].
+const ALSO = { 'Internal Medicine': ['Clinical Haematology', 'Clinical Immunology', 'Dermatology, Venereology & Leprosy', 'Endocrinology', 'Family Medicine', 'Gastroenterology', 'Geriatric Medicine', 'Hepatology', 'Infectious Diseases', 'Nephrology', 'Palliative Medicine', 'Respiratory Medicine', 'Rheumatology', 'Other'],
+  'General Surgery': ['Cardiothoracic & Vascular Surgery', 'Endocrine Surgery', 'Neurosurgery', 'Paediatric Surgery', 'Plastic & Reconstructive Surgery', 'Surgical Gastroenterology', 'Surgical Oncology', 'Urology', 'Vascular Surgery'],
+  'Paediatrics': ['Neonatology', 'Paediatric Cardiology'], 'Orthopaedics': ['Physical Medicine & Rehabilitation', 'Sports Medicine'], 'Otorhinolaryngology (ENT)': ['Dentistry / OMFS'], 'Emergency Medicine': ['Trauma Surgery'],
+  duty: ['Anatomy', 'Biochemistry', 'Community Medicine', 'Forensic Medicine', 'Hospital Administration', 'Microbiology', 'Pathology', 'Pharmacology', 'Physiology', 'Psychiatry', 'Transfusion Medicine'] };
+export const EXTRA = Object.fromEntries(Object.entries(ALSO).flatMap(([r, l]) => l.map(s => [s, r])).sort((a, b) => a[0] === 'Other' ? 1 : b[0] === 'Other' ? -1 : a[0] < b[0] ? -1 : 1));
+for (const k in EXTRA) { if (MORE['resident|' + k]) RES[k] = MORE['resident|' + k].slice(0, 3); if (MORE['clinic|' + k]) CLI[k] = MORE['clinic|' + k].slice(0, 3); }
+for (const k of ['Medical Oncology', 'Radiation Oncology', 'Nuclear Medicine']) if (MORE['clinic|' + k]) CLI[k] = MORE['clinic|' + k].slice(0, 3);
 export const ROLES = [
   { id: 'student', label: 'MBBS student', sub: 'Learning, exams, wards', place: 'Medical college', house: 'Medical college', room: 'anatomy room', hour: 9, choices: { General: ['PrepNucleus', 'CliniX', 'KardiQ X'] } },
   { id: 'intern', label: 'Intern', sub: 'Wards, night duties, NEET-PG', place: 'Night ward', house: 'General hospital', room: 'night ward', hour: 22, choices: { General: ['PrepNucleus', 'Calculators', 'CliniX'] } },
@@ -46,11 +55,12 @@ export const PLACES = [
 
 // Every department opens its own room (owner, 2026-12-27): [folder of the room, its name].
 export const ROOMS = { 'Internal Medicine': ['med', 'Medicine ward'], 'General Surgery': ['surg', 'Operating theatre'], 'Anaesthesiology': ['anaes', 'Theatre, at the anaesthesia machine'], 'Obstetrics & Gynaecology': ['ob', 'Labour room'], 'Paediatrics': ['paed', 'Children\u2019s ward'], 'Orthopaedics': ['ortho', 'Orthopaedic room'], 'Ophthalmology': ['eye', 'Eye examination room'], 'Otorhinolaryngology (ENT)': ['ent', 'ENT examination room'], 'Emergency Medicine': ['er', 'Casualty'], 'Critical Care Medicine': ['icu', 'ICU'], 'Radiodiagnosis': ['ct', 'CT room'], 'Cardiology': ['cath', 'Cath lab'], 'Neurology': ['med', 'Medicine ward'], 'Medical Oncology': ['chemo', 'Chemotherapy ward'], 'Radiation Oncology': ['linac', 'Linear accelerator room', 'proton', 'Proton therapy room'], 'Nuclear Medicine': ['petct', 'PET CT room'] };
+for (const k in EXTRA) ROOMS[k] = ROOMS[EXTRA[k]] || ['duty', 'Duty room'];
 export const ONCO = ['Medical Oncology', 'Radiation Oncology', 'Nuclear Medicine']; // these open ONCQIS, the cancer hospital
 // Not shown here: tools that only open another tool (OncoTree and Cancer Staging open from inside ONCQIS) or are for reviewers, the four AI photo tools (not on iPhone or iPad, early access on Android), and Neonatal on iPhone and iPad, where the app holds it back (neo-flags.js).
 const W = globalThis.window, cap = () => { try { return W.parent.Capacitor || W.Capacitor; } catch { return null; } }, ios = () => { const c = cap(); return c && c.getPlatform ? c.getPlatform() === 'ios' : /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1); };
 export const OUT = new Set(W ? ['Bedside dosing', 'Review content', 'KardiQ X AI', 'ThoreX AI', 'SknX AI', 'FundX AI', 'OncoTree', 'Cancer Staging', ...(ios() ? ['Neonatal'] : [])] : []);
-const SWAP = { 'OncoTree': ['Scan Meds'], 'Cancer Staging': ['Calculators'], 'FundX AI': ['Scan Meds', 'Guides'], 'ThoreX AI': ['AnatoMotion'], 'KardiQ X AI': ['Calculators', 'Guides', 'Scan Meds'], 'SknX AI': ['Drugs'], 'Neonatal': ['Drugs', 'Antibiogram'] };
+const SWAP = { 'OncoTree': ['ONCQIS', 'Scan Meds'], 'Cancer Staging': ['ONCQIS', 'Calculators'], 'FundX AI': ['Scan Meds', 'Guides'], 'ThoreX AI': ['AnatoMotion'], 'KardiQ X AI': ['Calculators', 'Guides', 'Scan Meds'], 'SknX AI': ['Drugs'], 'Neonatal': ['Drugs', 'Antibiogram'] };
 export const shown = (l, spare = []) => { const a = l.filter(x => !OUT.has(x)), out = []; for (const x of l) { if (!OUT.has(x)) { out.push(x); continue; } const y = [...(SWAP[x] || []), ...spare].find(y => !a.includes(y) && !out.includes(y) && !OUT.has(y)); if (y) out.push(y); } return out; };
 for (const p of PLACES) p.tools = p.tools.filter(t => !OUT.has(t[1]));
 for (const r of ROLES) for (const k in r.choices) r.choices[k] = shown(r.choices[k], ['Dose calculator', 'Antibiogram', 'Documents']);

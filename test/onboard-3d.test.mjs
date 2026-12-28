@@ -88,6 +88,11 @@ test("one tool at a time: its own words for the first departments, every shown t
   for (const s of ["Internal Medicine", "Neurology"]) for (const a of P.toolsFor("resident", s).slice(0, 3)) { const w = W.WHY[of[a]]; assert.ok(w && w.when.length === 2 && w.does && w.get && w.tag, s + ": " + of[a]); }
   for (const n in W.WHY) assert.ok(day.includes(n), n); const kits = src("kits.js"); assert.ok(kits.includes(P.toolsFor("resident", "Neurology").slice(0, 3).map((a) => of[a]).join("', '")) || P.toolsFor("resident", "Neurology").slice(0, 3).every((a) => kits.includes(of[a])), "run: node kits.mjs");
 });
+test("every specialty the app knows opens a room in the 3D, for residents, consultants and clinic doctors", async () => {
+  const D = await import("../vault/design/onboarding-3d-real/src/data.js"), T = (await import("../onboard-tales.js")).default, K = await import("../vault/design/onboarding-3d-real/src/kits.js");
+  const all = Object.keys(T.SPEC); assert.ok(all.length > 50);
+  for (const id of ["resident", "consultant", "clinic"]) { const r = D.ROLES.find((x) => x.id === id); for (const s of all) { assert.ok(r.choices[s] && r.choices[s].length, id + ": " + s); assert.ok(D.ROOMS[s], s); } for (const s in D.EXTRA) assert.equal(K.MORE[id + "|" + s].length, 8, id + ": " + s); }
+});
 test("the emergency and ward tools open the app's own files, and none is still marked unfinished", () => {
   const js = src("own-tools.js"); assert.doesNotMatch(js, /wip: 1/);
   for (const n of ["Code Blue", "Insulin", "Electrolytes", "Bedside tools", "Neonatal", "Ward Sync", "ICU and Ward", "SURGx", "Drugs", "Scan Meds", "ONCQIS", "FollowCare", "MAiTRI", "Specialty Kits", "Documents", "Colleagues", "ResearchMD"]) assert.ok(js.includes(`'${n}': { box: '`), n);
