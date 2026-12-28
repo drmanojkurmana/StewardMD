@@ -1267,7 +1267,7 @@
   // The 3D tour's opening carries the start-up logo on (onboard-3d.js, owner 2026-12-28): it goes up behind the start-up screen,
   // so its download starts at once and nothing shows in between, and the quote screen is left out on that way in.
   function opens3d() { try { var O = G.SMD_OB3D; return !!(O && O.full && O.full() && personaOn() && O.can()); } catch (e) { return false; } }
-  function free() { try { if (G.__smdOb3w) G.__smdOb3w = "no"; } catch (e) {} }   // the start-up screen need not wait for it
+  function free() { try { if (G.__smdOb3w && G.__smdOb3w !== "no") { G.__smdOb3w = "no"; var st = D.querySelector("style[data-smd=one-opening]"); if (st) st.remove(); } } catch (e) {} }   // and the quote screen comes back: this phone opens as it did before   // the start-up screen need not wait for it
   function watchPre() {
     var n = 0, iv = 0;
     function tick() {
