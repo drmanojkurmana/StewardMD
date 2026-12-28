@@ -1397,10 +1397,15 @@
         if (mst) { mst.textContent = "Downloading…"; mst.className = "smdv-st dl"; }
         M.download({ onProgress: function (p) { var v = Math.round((p || 0) * 100); if (mpct) mpct.textContent = v + "%"; if (mfill) mfill.style.width = v + "%"; } })
           .then(function () { _miniReady = true; setMiniUse(true); (window.toast || function () {})("Mai-Voice Mini ready."); renderMini(); renderHave(); })
-          .catch(function () {
+          .catch(function (err) {
+            try { console.error("[Mai-Voice Mini] download failed", err); } catch (e2) {}
             if (mprog) mprog.style.display = "none";
             b.style.display = "";
-            if (mst) { mst.textContent = "Download failed. Tap to retry"; mst.className = "smdv-st off"; }
+            var code = err && err.code;
+            var msg = code === "storage-full" ? "Not enough storage. Free space and tap to retry"
+              : (code === "sha256-mismatch" || code === "size-mismatch") ? "File check failed. Tap to retry"
+              : "Download failed. Check connection and tap to retry";
+            if (mst) { mst.textContent = msg; mst.className = "smdv-st off"; }
           });
         return;
       }
