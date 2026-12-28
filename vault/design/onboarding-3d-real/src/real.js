@@ -1,7 +1,7 @@
 // Real objects for the live scene. Shapes and light are made in Blender (render/bake.py); here they are true 3D that the camera moves round.
 import { AT } from './touch.js';
 import { T, PI } from './kit.js';
-import { unzip } from './walk.js';
+import { unzip, loosen, loosen8 } from './walk.js';
 const BASE = AT + 'models/', RANGE = 2, ENVK = 4; // the texture holds light up to 2; the surroundings were saved two stops down
 const buf = u => fetch(BASE + u).then(r => { if (!r.ok) throw Error(u); return r.arrayBuffer(); }).then(unzip);
 const pic = async (u, srgb = true) => { const im = await createImageBitmap(new Blob([await buf(u)], { type: 'image/webp' }), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), t = new T.Texture(im); t.flipY = false; if (srgb) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; }; // read like every other file: a picture tag is refused where the page runs in a closed frame
@@ -28,7 +28,7 @@ export async function island(name, scale, around) {
   const [b, map, env] = await Promise.all([buf(name + '2.bin'), pic(name + '.webp'), pic(around || name + '_env.webp')]), { h, at } = open(b), g = new T.Group(), mats = [];
   env.mapping = T.EquirectangularReflectionMapping;
   for (const [w, q] of Object.entries(h.groups)) {
-    const n = q.nv, o = at + q.at, a = new Uint16Array(b.slice(o, o + n * 10)), oc = new Int8Array(b, o + n * 10, n * 2), mi = new Uint8Array(b, o + n * 12, n), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), col = new Float32Array(n * 3), ro = new Float32Array(n);
+    const n = q.nv, o = at + q.at, tt = h.tight, a = tt ? loosen(b, o, n, 5, 5, new Uint16Array(n * 5)) : new Uint16Array(b.slice(o, o + n * 10)), oc = tt ? loosen8(b, o + n * 10, n, 2, new Int8Array(n * 2)) : new Int8Array(b, o + n * 10, n * 2), mi = tt ? loosen8(b, o + n * 12, n, 1, new Uint8Array(n)) : new Uint8Array(b, o + n * 12, n), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), col = new Float32Array(n * 3), ro = new Float32Array(n);
     for (let i = 0; i < n; i++) { const p = i * 5, m = q.mats[mi[i]], e = w === 'glow' ? Math.min(m[4], 1.15) : 1; for (let k = 0; k < 3; k++) { pos[i * 3 + k] = q.lo[k] + (q.hi[k] - q.lo[k]) * a[p + k] / 65535; col[i * 3 + k] = m[k] * e; } let x = oc[i * 2] / 127, y = oc[i * 2 + 1] / 127; const z = 1 - Math.abs(x) - Math.abs(y); if (z < 0) { const t = x; x = (1 - Math.abs(y)) * (t < 0 ? -1 : 1); y = (1 - Math.abs(t)) * (y < 0 ? -1 : 1); } const l = Math.hypot(x, y, z) || 1; nor[i * 3] = x / l; nor[i * 3 + 1] = y / l; nor[i * 3 + 2] = z / l; ro[i] = m[3]; uv[i * 2] = a[p + 3] / 65535; uv[i * 2 + 1] = a[p + 4] / 65535; }
     const ib = new Uint8Array(b, o + n * 13 + (n * 13) % 2, q.ib), idx = new Uint32Array(q.ni); let c = 0, last = 0; for (let i = 0; i < q.ni; i++) { let x = 0, sh = 0, y; do { y = ib[c++]; x += (y & 127) * 2 ** sh; sh += 7; } while (y & 128); last += x & 1 ? -(x + 1) / 2 : x / 2; idx[i] = last; } // points first, then the triangles as small steps
     const e = new T.BufferGeometry(), set = (n, v, k) => e.setAttribute(n, new T.BufferAttribute(v, k)); set('position', pos, 3); set('normal', nor, 3); set('uv', uv, 2); set('color', col, 3); set('ro', ro, 1); e.setIndex(new T.BufferAttribute(idx, 1)); e.applyMatrix4(turn); e.scale(scale, scale, scale);
