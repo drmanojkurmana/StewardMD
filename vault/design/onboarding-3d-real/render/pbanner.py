@@ -28,8 +28,10 @@ import numpy as _n
 from PIL import Image
 from bpy_extras.object_utils import world_to_camera_view as wc
 B4 = [[Vector((sx*3.33+dx, y+dy, z)) for dx in (-.29, .29) for dy in (-.05, .05) for z in (1.98, 3.02)] for sx in (-1, 1) for y in (-9.3, -19.3)]
+if NAME == 'wing': bx9 = lambda x, y, z: [Vector((p, q, r)) for p in x for q in y for r in z]; B4 = [bx9((-1.78, 1.78), (1.88, 2.06), (1.0, 4.36)), bx9((-.97, .97), (2.70, 3.80), (1.0, 1.03))]; WH = WH or list(KEYS)
 for nm in WH:
-    o = place(nm); W = PX*2; R = []; f_ = f'{OUT}/{nm}.png'
+    if not os.path.exists(f'{OUT}/{nm}.png'): continue
+    o = place(nm); W = Image.open(f'{OUT}/{nm}.png').size[0]; HH = Image.open(f'{OUT}/{nm}.png').size[1]; R = []; f_ = f'{OUT}/{nm}.png'
     for b in B4:
         q = [wc(S, S.camera, p) for p in b]
         if min(a.z for a in q) < .15: q = [a for a in q if a.z > .15]
@@ -39,6 +41,6 @@ for nm in WH:
     if R and sum((c[2]-c[0])*(c[3]-c[1]) for c in R) > .4*(max(c[2] for c in R)-min(c[0] for c in R))*(max(c[3] for c in R)-min(c[1] for c in R)): R = [[min(c[0] for c in R), min(c[1] for c in R), max(c[2] for c in R), max(c[3] for c in R)]]
     im = Image.open(f_).convert('RGB')
     for c in R:
-        c = [round(c[0]*W)/W, round(c[1]*W)/W, round(c[2]*W)/W, round(c[3]*W)/W]; k.render('/tmp/bcrop.png', (W, W), SPP, exposure=EXP, crop=c); p = Image.open('/tmp/bcrop.png').convert('RGB'); im.paste(p, (round(c[0]*W), W-round(c[1]*W)-p.size[1])); S.render.use_border = S.render.use_crop_to_border = False
-    if R: im.save(f_); depth(f'{OUT}/{nm}_z.png', W//2)
+        c = [round(c[0]*W)/W, round(c[1]*HH)/HH, round(c[2]*W)/W, round(c[3]*HH)/HH]; k.render('/tmp/bcrop.png', (W, HH), SPP, exposure=EXP, crop=c); p = Image.open('/tmp/bcrop.png').convert('RGB'); im.paste(p, (round(c[0]*W), HH-round(c[1]*HH)-p.size[1])); S.render.use_border = S.render.use_crop_to_border = False
+    if R: im.save(f_); depth(f'{OUT}/{nm}_z.png', Image.open(f'{OUT}/{nm}_z.png').size[0])
     print('KEY', nm, len(R), round(time.time()-t0), flush=True)
