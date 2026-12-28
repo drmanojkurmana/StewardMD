@@ -473,7 +473,9 @@ fi
 if [ "${SMD_REMOTE_MEDIA:-}" = "1" ]; then
   find "$WWW/prep/lessons/v1" -name '*.json' ! -name 'index.json' -delete 2>/dev/null || true
   find "$WWW/prep/lessons/media" -type f \( -name '*.svg' -o -name '*.webp' \) -delete 2>/dev/null || true
-  rm -rf "$WWW/clinix/media/practicals" "$WWW/clinix/media/skills" "$WWW/media/anim" "$WWW/patient"
+  rm -rf "$WWW/clinix/media/practicals" "$WWW/clinix/media/skills" "$WWW/media/anim"
+  # Two small files stay (0.2 MB): the first-open tour shows the Otos ear canal and the room behind the couch before sign-in.
+  find "$WWW/patient" -type f ! -name 'labyrinth-1.glb' ! -name 'room-1.webp' -delete 2>/dev/null || true
   # Pictures and clips only. Every .json stays (manifests and credits). SurgX GIFs stay (three files).
   # ProbeLab stays: its iframe loads hashed scripts that fetch same-origin files and never see this loader.
   # Tokos explorer mechanism frames stay: they are not under tokos/media or tokos/learn.

@@ -153,3 +153,15 @@ The heart is no longer a toy. Tokós is a real machine and the stories are back.
 2. A doctor signs `REVIEW.md`. Nobody has. Owner-only blocker.
 3. Speed on an older or cheaper phone. The Pixel 9 holds 60.
 4. Owner decides whether it goes into the app, behind an off switch. Nothing is merged or shipped.
+
+## The app's own tools inside the sheet (28 Dec 2026)
+
+`src/own-tools.js` opens the real screen of a tool inside the sheet, instead of an example of ours. One entry per tool:
+`box` (the id of the tool's own root, so its styles and code work unchanged), `load`, `go` (opens the right screen), `css` (what to hide, kept inside the box),
+`h` (tallest it needs), `say` (the steps: `t` what to do, `on` the control to touch, `ms` how long to look, `pre`, `v`, `type`, `play`, `when`, `see`), `close`, `keep`
+(the tool's saved settings, put back when it closes). Nothing medical is written there. Psyche's reminder is switched off, or the tour would set a real alarm.
+
+- Real screens: Otos, Tokos, Anaesthetica, Osteon, Psyche, CliniX, EndoVision, KardiQ X (its Echo Lab page in a frame, only the two free views). Neuron has its own code in `labs.js`.
+- RadioAnatome is recorded (`src/levels.js`), because its 3D body comes from the server. AnatoMotion keeps our arm with the tool's facts, because its 3D pack opens only after sign-in.
+- `src/real-tools.js` is something else: the sizes of the baked table models.
+- All the files these tools need are already in the phone bundle. `scripts/build-www.sh` now keeps two small files (0.2 MB) that it used to drop.

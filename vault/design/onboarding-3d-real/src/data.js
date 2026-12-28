@@ -32,7 +32,7 @@ export const TOOL = {
   'Scheme Search': 'Scheme package codes, rates', 'CME Credits': 'Log CPD hours for renewal', 'AnatoMotion': 'Muscles in 3D motion', 'Neûron': 'Find the lesion', 'Psychē': 'Psychiatry on call and clinic', 'EndoVision': 'EndoSim scope trainer', 'Guides': 'Treatment protocols to read', 'ResearchMD': 'Study to paper, guided', 'Ostéon': 'Fractures, on call and clinic', 'Bedside tools': 'Counters, timers and coaches'
 };
 // Tools whose model shows a made-up trace, picture or number: the panel says Sample beside the name.
-export const SAMPLE = ['KardiQ X', 'KardiQ X AI', 'Calculators', 'FundX AI', 'ThoreX AI', 'ICU and Ward', 'Code Blue', 'Anaesthetica', 'OPD Queue', 'Scan Meds', 'SknX AI', 'Dx Patient'];
+export const SAMPLE = ['KardiQ X AI', 'Calculators', 'FundX AI', 'ThoreX AI', 'ICU and Ward', 'Code Blue', 'OPD Queue', 'Scan Meds', 'SknX AI', 'Dx Patient'];
 // One home for every tool in the app: [tool id in home.js, name shown here]. check.mjs fails if one is missing or listed twice.
 export const PLACES = [
   { place: 'Medical college', sky: ['#5c9bc6', '#b4d5e2', '#f4ebd2'], sub: 'Learn and practise', hour: 9, tools: [['clinix', 'CliniX'], ['prep', 'PrepNucleus'], ['atlas', 'RadioAnatome'], ['anatomotion', 'AnatoMotion'], ['tokos', 'Tokós'], ['ophthalmos', 'Ophthalmós'], ['otos', 'Otós'], ['neuron', 'Neûron'], ['psyche', 'Psychē'], ['narke', 'Anaesthetica'], ['endolab', 'EndoVision']] },

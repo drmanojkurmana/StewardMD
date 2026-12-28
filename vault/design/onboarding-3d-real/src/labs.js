@@ -1,12 +1,12 @@
 // The app's own labs, played inside the sheet: not a copy and not a quiz. Neûron: neuron-loader.js brings the real Lesion Lab (its brain, its patient, its
 // rules for which sign follows which lesion). Nothing medical is written here: every sign, name and question comes from those files.
-import { hap } from './touch.js';
+import { hap } from './touch.js'; import { REAL, real, before } from './own-tools.js';
 const add = (u, m) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = () => no(new Error(u)); document.head.append(s); });
 let nr = null, bm = null;
 const BRAIN = '/neuron-brain.mjs', calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // called early, while the tool's moment is told, so the lab is there when the doctor arrives
-export const LAB = { 'Neûron': neuron };
-export function early(n) { if (n !== 'Neûron') return; nr ||= (window.NEURON_LOADER ? Promise.resolve() : add('/neuron-loader.js')).then(() => window.NEURON_LOADER.load()).then(() => { if (!window.NEURON?._labs?.words) throw new Error('no lab'); }); nr.catch(() => { nr = null; }); bm ||= import(BRAIN); bm.catch(() => { bm = null; }); return Promise.all([nr, bm]); }
+export const LAB = { 'Neûron': neuron }; for (const n in REAL) LAB[n] = (root, foot, hooks) => real(REAL[n], root, foot, hooks);
+export function early(n) { if (REAL[n]) { before(REAL[n]); return REAL[n].load().catch(e => console.warn(e)); } if (n !== 'Neûron') return; nr ||= (window.NEURON_LOADER ? Promise.resolve() : add('/neuron-loader.js')).then(() => window.NEURON_LOADER.load()).then(() => { if (!window.NEURON?._labs?.words) throw new Error('no lab'); }); nr.catch(() => { nr = null; }); bm ||= import(BRAIN); bm.catch(() => { bm = null; }); return Promise.all([nr, bm]); }
 
 function neuron(root, foot, hooks) {
   let dead = false, B = null, timers = [], n = 0, taps = 0, seen = {}, told = 0; const later = (f, ms) => timers.push(setTimeout(() => dead || f(), ms));
