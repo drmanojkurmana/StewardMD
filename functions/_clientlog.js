@@ -67,3 +67,49 @@ export async function getClientErrors(store) {
 export async function clearClientErrors(store) {
   if (!store) return; try { await store.put(CLIENTLOG_KEY, "[]", { expirationTtl: TTL }); } catch (e) {}
 }
+// CSP violation reports (report-uri / report-to in _headers) -> clientlog records.
+// Browsers send either the legacy shape {"csp-report": {...kebab-case...}} or the
+// Reporting API shape [{type:"csp-violation", body:{...camelCase...}}]. Neither matches
+// the clientlog allowlist, so without this adapter every report was silently dropped.
+// Normalisation is the flood defence: blocked-uri collapses to "eval"/"inline", a bare
+// scheme for extension/data/blob noise, or a scrubbed path, so the finite set of real
+// eval call sites dedupes into a handful of counted rows instead of evicting crashes
+// from the 200-row ring. At most 5 reports per POST are recorded.
+export function cspReportToClientLog(body) {
+  var reports = [];
+  if (Array.isArray(body)) {
+    for (var i = 0; i < body.length && reports.length < 5; i++) {
+      var item = body[i];
+      if (item && typeof item === "object" && item.body && typeof item.body === "object" &&
+          (item.type === "csp-violation" || item.body.effectiveDirective || item.body.blockedURL)) {
+        reports.push(item.body);
+      }
+    }
+  } else if (body && typeof body === "object" && body["csp-report"] && typeof body["csp-report"] === "object") {
+    reports.push(body["csp-report"]);
+  } else {
+    return [];
+  }
+  return reports.map(function (r) {
+    var directive = String(r["effective-directive"] || r.effectiveDirective || r["violated-directive"] || "script-src").split(" ")[0];
+    var blocked = String(r["blocked-uri"] || r.blockedURL || "");
+    var blockedNorm;
+    if (!blocked) blockedNorm = "inline";
+    else if (/^(eval|inline)$/.test(blocked)) blockedNorm = blocked;
+    else if (/^[a-z][a-z0-9+.-]*:$/i.test(blocked) || /^(chrome-extension|moz-extension|safari-web-extension|about|data|blob):/i.test(blocked)) {
+      blockedNorm = blocked.split(":")[0].toLowerCase() + ":";
+    } else blockedNorm = scrubUrl(blocked);
+    var source = scrubUrl(String(r["source-file"] || r.sourceFile || ""));
+    var line = r["line-number"] || r.lineNumber || "";
+    return {
+      level: "warn",
+      message: "csp_violation:" + directive + ":" + blockedNorm,
+      stack: source ? (source + (line ? ":" + line : "")) : "",
+      url: String(r["document-uri"] || r.documentURL || ""),
+      build: "",
+      platform: "web-csp",
+      ua: "",
+      uidHash: "",
+    };
+  });
+}

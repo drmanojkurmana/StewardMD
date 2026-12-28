@@ -4,7 +4,7 @@
  * the language switch, the draft mark and the list of tools. Files of a tool load on its first open (FILES). Flags: accessory-flags.js. */
 (function (G) {
   "use strict";
-  var D = G.document, V = "acc1", tools = {}, order = [], root = null, cur = null, ctx = null, stack = [], loaded = {};
+  var D = G.document, V = "acc1-cvp1", tools = {}, order = [], root = null, cur = null, ctx = null, stack = [], loaded = {};
   /* Tool id -> flag, title, line under it and the files it needs, so the list can show before any tool file is loaded. */
   var EYE = ["screen-scale.js", "eye-exam-core.js", "eye-exam.js"];
   var LIST = [
@@ -20,6 +20,7 @@
     ["acuity", "smd_eye_exam", ["Distance acuity", "दूर की दृष्टि"], ["6/6 letters at their true size", "सही आकार के 6/6 अक्षर"], EYE],
     ["nearva", "smd_eye_exam", ["Near vision", "पास की दृष्टि"], ["At 33 or 40 cm", "33 या 40 cm पर"], EYE],
     ["colourdots", "smd_eye_exam", ["Colour dots", "रंग बिंदु"], ["Screening aid, not validated", "स्क्रीनिंग सहायक, प्रमाणित नहीं"], EYE],
+    ["colourplates", "smd_eye_exam", ["Colour vision plates", "रंग दृष्टि प्लेटें"], ["14 original plates, screening only", "14 मूल प्लेटें, केवल स्क्रीनिंग"], ["colour-plates-tool.js"]],
     ["contrast", "smd_eye_exam", ["Letter contrast", "अक्षर कॉन्ट्रास्ट"], ["Falling grey at 1 m", "1 m पर घटता ग्रे"], EYE],
     ["pupil", "smd_pupil", ["Pupil light response (research)", "पुतली की प्रतिक्रिया (शोध)"], ["Size as a part of the iris", "iris के हिस्से के रूप में आकार"], EYE],
     ["burn", "smd_burn_paint", ["Burn chart", "बर्न चार्ट"], ["Paint the body, get the percent", "शरीर पर रंगें, प्रतिशत पाएं"], ["burn-core.js", "burn-paint.js"]],

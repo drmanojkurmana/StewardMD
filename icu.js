@@ -3430,6 +3430,7 @@
     var vnt = _raw.ventilator || {}, ag = _raw.patient && _raw.patient.age;
     if (+vnt.peep > 0 && linkIds.indexOf("peep_decremental") < 0) linkIds = linkIds.concat(["peep_decremental"]);
     if (ag != null && ag !== "" && !isNaN(+ag) && +ag < 16 && linkIds.indexOf("pim3") < 0) linkIds = linkIds.concat(["pim3"]);
+    if (ag != null && ag !== "" && !isNaN(+ag) && +ag >= 16 && linkIds.indexOf("mpm0_3") < 0) linkIds = linkIds.concat(["mpm0_3"]);
     if (window.MEDCALC && MEDCALC._calcs) { var _have = {}; MEDCALC._calcs.forEach(function (c) { _have[c.id] = 1; }); linkIds = linkIds.filter(function (id) { return _have[id] && id !== "basal_titration"; }); }   // basal titration is a ward protocol, not for ICU insulin infusions
     var done = {}; rows.forEach(function (r) { done[r.id] = 1; });
     var manualExtra = Object.keys(ms).filter(function (id) { return !done[id]; });   // clinician-calculated, not auto-computed (e.g. from a suggested chip)

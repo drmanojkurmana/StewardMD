@@ -65,8 +65,11 @@
 - **Turn on:** localStorage `smd_narke_patient_audio = "1"` (reload the app), or `?narke_audio=1` for one load.
 - **Files:** `narke-audio.js` / `narke-audio.css` (in the loader's JS/CSS lists), data `narke/guide/patient-audio.json`
   (`review: "ai_drafted"` shows "Draft text, awaiting clinical and language review").
-- **Voice:** native `@capacitor-community/text-to-speech` in the app (the Android WebView has no speechSynthesis), else
-  `window.speechSynthesis`. `isLanguageSupported` decides the "no voice for this language" note. Pause = stop that keeps
-  the sentence. No network beyond the bundled JSON.
-- **Tests:** `test/narke-audio.test.mjs`; browser `test/run-narke-audio-ui.mjs` (stubbed speechSynthesis; free `PORT=`, `CHROME_PORT=`).
+- **Voice:** English goes through `window.SMD_SPEAK` (smd-speak.js), the app's one voice: the on-device Phonon 31M model,
+  with the phone voice speaking until Phonon is ready, so speech never waits (owner 2026-12-28, "we have on device TTS
+  model why not use it"). Phonon is English only (`lang: "en"`), so hi, bn, ta, te and mr keep the phone voice: native
+  `@capacitor-community/text-to-speech` in the app (the Android WebView has no speechSynthesis), else
+  `window.speechSynthesis`; `isLanguageSupported` decides the "no voice for this language" note. Pause = stop that keeps
+  the sentence. No patient text leaves the phone; SMD_SPEAK downloads the Phonon model once, as it does for every English reader.
+- **Tests:** `test/narke-audio.test.mjs`; browser `test/run-narke-audio-ui.mjs` (stubbed speechSynthesis and `SMD_PREP_VOICE=false`, so it checks routing through SMD_SPEAK, not Phonon itself; free `PORT=`, `CHROME_PORT=`).
 - **Open:** clinical review of all three scripts; native-speaker review of bn, ta, te, mr; device check of the native voice path.

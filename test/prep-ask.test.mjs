@@ -75,6 +75,10 @@ test("online replies map to MaiK wording, never AI", () => {
   assert.match(A.onlineNote(429, { reason: "device-cap", message: "Daily AI limit for this device reached." }).note, /busy/, "a server message with AI is replaced");
   assert.equal(A.onlineNote(0).error, "offline");
   assert.equal(A.onlineNote(502).error, "online-error");
+  // a simulator with no registered App Check token looked like a MaiK fault (owner, 2026-12-27)
+  assert.equal(A.onlineNote(403, { error: "appcheck_required" }).error, "unverified");
+  assert.match(A.onlineNote(403, { error: "appcheck_required" }).note, /could not verify this device/);
+  assert.equal(A.onlineNote(403, { error: "unauthorised" }).error, "online-error");
   [401, 0, 502, 503].forEach((s) => assert.doesNotMatch(A.onlineNote(s, {}).note, /\bAI\b/));
 });
 

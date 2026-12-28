@@ -13626,3 +13626,21 @@ on a device in the cloud, so it stays open until the Mac has done so.
 drawing tests, pupils). Research tools stay off until a device test and the owner's word.
 
 **Corrected.** Code Blue pauses were logged about 3 s short and the compression fraction read high. Pauses now start at the last compression.
+
+## 2026-12-28 · ResearchMD plans: paper credits, locked paper identity, fixed AI allowance
+
+**Decision.** ResearchMD paper writing is paid. It comes with Resident Pro (`pro`), Clinician Pro (`physicianpro`) and `ultimate`, not Clinician
+(`physician`). Everyone else buys Starter ₹399 a month (2 credits, short papers only), Researcher ₹499 (2 credits), Publisher ₹879 (10 credits)
+or the Thesis pass ₹2,999 once for 12 months. A short paper costs 1 credit and a study costs 2. Server flag `RMD_PLANS_ON` ("1" = on, default off).
+See [[ResearchMD]].
+
+**Rules.** The credit is spent at the first AI draft (`ai-draft` draft tasks and `manuscript_draft` jobs), charged to the project OWNER's plan.
+After that the design, the question and the data are locked, and changing one counts as a new paper. A blank question can be filled in later,
+and a first dataset can be added later. An uploaded thesis is fingerprinted, so the same thesis in another project costs nothing. A paper stays
+open for 12 months. Unused credits carry over one month, capped at 2x. A research purchase never grants Pro or a tier.
+
+**Free preview.** One per account with no plan, on `case_report_draft`, `manuscript_draft` and `manuscript_expand` through `ai-draft`, paid by us.
+The server cuts it to 140 words plus counts, so the full draft never reaches the phone.
+
+**Shortcuts (known limits).** The plan's MaiK Tokens go into the shared MaiK wallet, so they can be spent outside ResearchMD. Within one
+project the thesis document is not re-checked, because the thesis screen sends one call per section. The jobs route gives no preview.
