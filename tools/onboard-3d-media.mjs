@@ -15,7 +15,7 @@
  * reading its own parts, a new one never mixes with them, and an unchanged part is never sent twice. */
 import fs from "node:fs"; import path from "node:path"; import { createHash } from "node:crypto"; import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), FROM = path.join(ROOT, "vault/design/onboarding-3d-real/app/onboard-3d"), LIST = path.join(ROOT, "onboard-3d-pack.json");
-const PART = 524288, BUCKET = "stewardmd-public-media", PREFIX = "onboard-3d/", LIVE = "https://media.stewardmd.in/" + PREFIX;
+const PART = +process.env.OB3D_PART || 524288, BUCKET = "stewardmd-public-media", PREFIX = "onboard-3d/", LIVE = "https://media.stewardmd.in/" + PREFIX;
 const TAB = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
 export const crc32 = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = TAB[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
 const walk = (d, rel = "") => fs.readdirSync(path.join(d, rel), { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1)).flatMap((e) => e.isDirectory() ? walk(d, rel + e.name + "/") : [rel + e.name]);
@@ -46,5 +46,5 @@ async function check({ list }) {
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), P = pack(), out = a.includes("--out") ? a[a.indexOf("--out") + 1] : null;
   if (a.includes("--upload")) await upload(P); else if (a.includes("--check")) await check(P);
-  else { fs.writeFileSync(LIST, JSON.stringify(P.list)); console.log(`${Object.keys(P.list.files).length} files, ${P.list.parts.length} parts, ${(P.list.total / 1e6).toFixed(1)} MB; the list is ${(fs.statSync(LIST).size / 1024).toFixed(0)} KB`); if (out) { fs.mkdirSync(out, { recursive: true }); P.list.parts.forEach(([n], k) => fs.writeFileSync(path.join(out, n + ".bin"), P.data[k])); } }
+  else { fs.writeFileSync(process.env.OB3D_LIST || LIST, JSON.stringify(P.list)); console.log(`${Object.keys(P.list.files).length} files, ${P.list.parts.length} parts, ${(P.list.total / 1e6).toFixed(1)} MB; the list is ${(JSON.stringify(P.list).length / 1024).toFixed(0)} KB`); if (out) { fs.mkdirSync(out, { recursive: true }); P.list.parts.forEach(([n], k) => fs.writeFileSync(path.join(out, n + ".bin"), P.data[k])); } }
 }
