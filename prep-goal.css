@@ -1,49 +1,33 @@
-/* Points, daily goal and weekly league (prep-goal.js, owner 2026-12-13). Scoped under .pn-root .gl-*. The goal card is
-   a dark stage like the Daily's result, so the day's one number reads as the moment it is. Reduced motion: final state.
-   Glow on the home goal card is kept at 10% of the first cut (owner 2026-12-13). */
-.pn-root .gl-card { position: relative; overflow: hidden; margin: 10px 0 14px; padding: 18px 18px 14px; border-radius: 26px; color: #fff; isolation: isolate;
-  background: radial-gradient(130% 90% at 0% 0%, #24406c 0%, #101d38 50%, #080d1a 100%); box-shadow: 0 18px 40px -26px rgba(0,0,0,.7); }
-.pn-root .gl-card::before { content: ""; position: absolute; z-index: -1; right: -90px; top: -110px; width: 260px; height: 260px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(246,196,83,.045), transparent 65%); filter: blur(40px); animation: gl-drift 10s ease-in-out infinite alternate; }
-@keyframes gl-drift { to { transform: translate(-30px, 40px) scale(1.2); } }
+/* Points, daily goal and weekly league (prep-goal.js, owner 2026-12-13). Scoped under .pn-root .gl-*.
+   Home goal card: editorial light (owner pick Goal A, 2026-12-29): flat white, navy ink, hairlines,
+   one thin ring, no gradient, glow, shine or chips. Reduced motion: final state. */
+.pn-root .gl-card { margin: 10px 0 14px; padding: 16px; border-radius: 16px; background: #fff; color: #111c44; border: 1px solid #e3e0d8; }
 .pn-root .gl-top { display: flex; align-items: center; gap: 16px; }
-.pn-root .gl-ringb { position: relative; flex: none; width: 112px; height: 112px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
-.pn-root .gl-ringb:active { transform: scale(.97); }
+.pn-root .gl-ringb { position: relative; flex: none; width: 96px; height: 96px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
 .pn-root .gl-ring { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-.pn-root .gl-tr { fill: none; stroke: rgba(255,255,255,.1); }
-.pn-root .gl-ar { fill: none; stroke-linecap: round; stroke-dasharray: var(--c); stroke-dashoffset: var(--o); filter: drop-shadow(0 0 8px rgba(246,196,83,.055)); transition: stroke-dashoffset .9s cubic-bezier(.22,1,.36,1); }
+.pn-root .gl-tr { fill: none; stroke: #ece9e2; }
+.pn-root .gl-ar { fill: none; stroke-linecap: round; stroke-dasharray: var(--c); stroke-dashoffset: var(--o); transition: stroke-dashoffset .9s cubic-bezier(.22,1,.36,1); }
 .pn-root .gl-ar.draw { animation: gl-draw 1.3s .15s cubic-bezier(.22,1,.36,1) both; }
 @keyframes gl-draw { from { stroke-dashoffset: var(--c); } to { stroke-dashoffset: var(--o); } }
-.pn-root .gl-ringb.met .gl-ar { filter: drop-shadow(0 0 14px rgba(255,226,154,.09)); }
 .pn-root .gl-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.pn-root .gl-n { font-size: 34px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, #fff 30%, #ffe29a); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.pn-root .gl-mid small { margin-top: 3px; font-size: 12px; font-weight: 650; color: rgba(255,255,255,.65); }
-.pn-root .gl-tick { position: absolute; right: 2px; bottom: 6px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #10301f;
-  background: linear-gradient(145deg, #6ff0b8, #2cc489); box-shadow: 0 4px 12px -4px rgba(44,196,137,.09); animation: gl-pop .5s .6s cubic-bezier(.34,1.56,.64,1) both; }
-.pn-root .gl-tick svg { width: 18px; height: 18px; }
-@keyframes gl-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.pn-root .gl-n { font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #111c44; }
+.pn-root .gl-mid small { font-size: 12px; line-height: 16px; color: #6b7280; }
 .pn-root .gl-side { min-width: 0; flex: 1; }
-.pn-root .gl-k { margin: 0; font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: #ffe29a; }
-.pn-root .gl-t { margin: 4px 0 8px; font-size: 18px; line-height: 1.25; font-weight: 750; }
-.pn-root .gl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.pn-root .gl-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 650; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); }
-.pn-root .gl-chip svg { width: 14px; height: 14px; }
-.pn-root .gl-chip.fire { color: #ffd9a0; border-color: rgba(255,170,80,.45); background: rgba(255,140,40,.16); }
-.pn-root .gl-go { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 14px;
-  font: inherit; font-size: 16px; font-weight: 800; color: #1b1405; background: linear-gradient(135deg, #ffe29a, var(--pn-c-amber, #f0b65a)); box-shadow: 0 10px 22px -12px rgba(240,182,90,.095); cursor: pointer; }
-.pn-root .gl-go svg { width: 16px; height: 16px; }
-.pn-root .gl-go::after { content: ""; position: absolute; top: 0; bottom: 0; left: -50%; width: 30%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.065), transparent); animation: gl-shine 3.4s 1.2s ease-in-out infinite; }
-@keyframes gl-shine { 0% { left: -50%; } 40%, 100% { left: 130%; } }
-.pn-root .gl-go:active { transform: scale(.97); }
-.pn-root .gl-lg { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin-top: 14px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 18px;
-  background: rgba(255,255,255,.06); color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.pn-root .gl-k { margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8a6d1f; }
+.pn-root .gl-t { margin: 4px 0 0; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -.01em; }
+.pn-root .gl-meta { margin: 8px 0 12px; font-size: 13px; line-height: 18px; color: #5b6472; font-variant-numeric: tabular-nums; }
+.pn-root .gl-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border: 0; border-radius: 999px;
+  font: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #111c44; cursor: pointer; }
+.pn-root .gl-go svg { width: 14px; height: 14px; }
+.pn-root .gl-lg { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin-top: 16px; padding: 16px 0 0; border: 0; border-top: 1px solid #ece9e2;
+  background: none; color: #111c44; font: inherit; text-align: left; cursor: pointer; }
 .pn-root .gl-lg > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.pn-root .gl-lg b { font-size: 15px; font-weight: 750; }
-.pn-root .gl-lg small { font-size: 13px; color: rgba(255,255,255,.7); }
-.pn-root .gl-lg.z-up small { color: #7ff0bf; } .pn-root .gl-lg.z-down small { color: #ffb19a; }
-.pn-root .gl-emb { flex: none; width: 34px; height: 34px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+.pn-root .gl-lg b { font-size: 15px; line-height: 20px; font-weight: 600; }
+.pn-root .gl-lg small { margin-top: 2px; font-size: 13px; line-height: 18px; color: #6b7280; }
+.pn-root .gl-lg.z-up small { color: #137a4b; } .pn-root .gl-lg.z-down small { color: #b3402a; }
+.pn-root .gl-emb { flex: none; width: 20px; height: 20px; }
 .pn-root .gl-emb svg { width: 100%; height: 100%; }
-.pn-root .gl-cv { width: 18px; height: 18px; opacity: .6; }
+.pn-root .gl-cv { width: 18px; height: 18px; color: #9aa1ad; }
 
 /* goal sheet */
 .pn-root .gl-sheet h2 { margin: 6px 0 4px; }
@@ -84,7 +68,7 @@
 .pn-root .gl-sep.up { color: var(--pn-ok); } .pn-root .gl-sep.down { color: var(--pn-bad); }
 .pn-root .gl-join { margin-top: 16px; opacity: 1; transform: none; animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .pn-root .gl-card::before, .pn-root .gl-ar.draw, .pn-root .gl-tick, .pn-root .gl-go::after, .pn-root .gl-emblem, .pn-root .gl-row { animation: none !important; }
+  .pn-root .gl-ar.draw, .pn-root .gl-emblem, .pn-root .gl-row { animation: none !important; }
   .pn-root .gl-row { opacity: 1; transform: none; }
 }
 

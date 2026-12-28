@@ -104,17 +104,21 @@
   .pn-root .dy-bar i { width: var(--w); }
 }
 
-/* The Daily card on home (prep-arena.js dailyCardInner): a night-sky card; a pulsing dot while it is open, a gold
-   edge when tonight's result is ready. */
-.pn-root .pn-daily .pn-daily-b { position: relative; overflow: hidden; width: 100%; max-width: none; margin: 0; min-height: 76px; border-radius: 22px; color: #fff;
-  border: 1px solid rgba(255,255,255,.1); background: linear-gradient(135deg, #2b1f4d 0%, #142242 55%, #0a1224 100%); box-shadow: 0 14px 32px -22px rgba(20,20,60,.9); }
-.pn-root .pn-daily .pn-daily-b::before { content: ""; position: absolute; right: -40px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(160,110,255,.45), transparent 65%); filter: blur(24px); pointer-events: none; }
-.pn-root .pn-daily .pn-daily-b .pn-rb small { color: #ffe29a; font-weight: 700; }
-.pn-root .pn-daily .pn-daily-b .pn-rb b { color: #fff; }
-.pn-root .pn-daily .pn-daily-b .pn-ri { position: relative; background: linear-gradient(145deg, #ffe29a, #f0a53c); color: #1b1405; box-shadow: 0 0 0 0 rgba(246,196,83,.6); }
-.pn-root .pn-daily .pn-daily-b.live .pn-ri { animation: dy-pulse 1.8s ease-out infinite; }
-.pn-root .pn-daily .pn-daily-b.live .pn-ri::after { content: ""; position: absolute; right: -1px; top: -1px; width: 11px; height: 11px; border-radius: 50%; background: #ff4d5e; border: 2px solid #142242; }
-.pn-root .pn-daily .pn-daily-b.res { border-color: rgba(246,196,83,.65); box-shadow: 0 0 0 1px rgba(246,196,83,.35), 0 14px 32px -18px rgba(246,196,83,.6); }
-.pn-root .pn-daily .pn-daily-b svg:last-child { color: rgba(255,255,255,.6); }
-@keyframes dy-pulse { 0% { box-shadow: 0 0 0 0 rgba(246,196,83,.6); } 70% { box-shadow: 0 0 0 14px rgba(246,196,83,0); } 100% { box-shadow: 0 0 0 0 rgba(246,196,83,0); } }
-@media (prefers-reduced-motion: reduce) { .pn-root .pn-daily .pn-daily-b.live .pn-ri { animation: none; } }
+/* The Daily card on home (prep-arena.js dailyCardInner): editorial ticket (owner pick Daily A, 2026-12-29).
+   Flat white, navy ink, hairlines; time block left, countdown right. No gradient, glow or pulse. */
+.pn-root .pn-daily .pn-daily-b { display: flex; align-items: center; gap: 16px; width: 100%; max-width: none; margin: 0; min-height: 0; padding: 16px;
+  border-radius: 16px; background: #fff; color: #111c44; border: 1px solid #e3e0d8; font: inherit; text-align: left; cursor: pointer; }
+.pn-root .pn-daily .pn-daily-b:active { background: #faf9f6; }
+.pn-root .pn-daily .pn-dy-time { position: relative; flex: none; text-align: center; padding-right: 16px; border-right: 1px solid #ece9e2; }
+.pn-root .pn-daily .pn-dy-time b { display: block; font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.pn-root .pn-daily .pn-dy-time small { display: block; font-size: 12px; line-height: 16px; color: #6b7280; }
+.pn-root .pn-daily .pn-daily-b.live .pn-dy-time::after { content: ""; position: absolute; right: 6px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: #c0392b; }
+.pn-root .pn-daily .pn-daily-b .pn-rb { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+.pn-root .pn-daily .pn-daily-b .pn-dy-k { order: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8a6d1f; }
+.pn-root .pn-daily .pn-daily-b .pn-rb b { margin-top: 2px; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -.01em; color: #111c44; white-space: normal; }
+.pn-root .pn-daily .pn-dy-meta { margin-top: 2px; font-size: 13px; line-height: 18px; color: #5b6472; }
+.pn-root .pn-daily .pn-dy-cd { flex: none; text-align: right; }
+.pn-root .pn-daily .pn-dy-cd small { display: block; font-size: 12px; line-height: 16px; color: #6b7280; }
+.pn-root .pn-daily .pn-dy-cd b { display: block; font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: #111c44; }
+.pn-root .pn-daily .pn-daily-b.res { border-color: #8a6d1f; }
+.pn-root .pn-daily .pn-daily-b > svg:last-child { flex: none; width: 18px; height: 18px; color: #9aa1ad; }
