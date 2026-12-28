@@ -12,9 +12,9 @@ export const OPEN = {
 };
 // how the small building in the bowl answers to the full-size one: a shared spot (front of the middle, at floor level) in both, and the size ratio across and up. from: where on the road the camera comes in
 export const TWIN = {
-  tower: { a: [0, -1.6, 0], s: [0, -1.168, 0], f: [1.37, 1.37], from: 0, sky: ['#7fa0c4', '#c3cdd8', '#f0dcc0'] }, onco: { a: [0, -1.6, 0], s: [0, -1.168, 0], f: [1.37, 1.37], from: 0, sky: ['#86abc4', '#d5d8d8', '#f6e6d8'] },
-  phc: { a: [0, 0, .48], s: [0, 1.2, .48], f: [1, 1], from: .9, sky: ['#7f9cc0', '#b9c8d6', '#e6dcc8'] }, 'clinic-out': { a: [-.15, 15, -.16], s: [-1.7, -.2, .3], f: [.9, 1], from: 1.1, sky: ['#1a2036', '#3a3548', '#6a5148'] },
-  college: { a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 3.5, sky: ['#7fa6cf', '#bcd0e0', '#e8e2d2'] }, 'gh-gold': { a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 1.5, sky: ['#8fa9c9', '#c3cbd6', '#ecdcc4'] }, 'gh-night': { a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 1.5, sky: ['#0b1430', '#1a2747', '#2c3a58'] },
+  tower: { a: [0, -1.6, 0], s: [0, -1.168, 0], f: [1.37, 1.37], from: 0, sky: ['#7fa0c4', '#c3cdd8', '#f0dcc0'], pane: { y: 6.5, x: [-2.4, 2.4], z: [0, 3.2] } }, onco: { a: [0, -1.6, 0], s: [0, -1.168, 0], f: [1.37, 1.37], from: 0, sky: ['#86abc4', '#d5d8d8', '#f6e6d8'] },
+  phc: { door: -.26, a: [0, 0, .48], s: [0, 1.2, .48], f: [1, 1], from: .9, sky: ['#7f9cc0', '#b9c8d6', '#e6dcc8'] }, 'clinic-out': { door: -.225, a: [-.15, 15, -.16], s: [-1.7, -.2, .3], f: [.9, 1], from: 1.8, sky: ['#1a2036', '#3a3548', '#6a5148'] },
+  college: { door: -.415, pane: { y: 1.95, x: [-1.62, 1.62], z: [1, 5.1] }, a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 3.5, sky: ['#7fa6cf', '#bcd0e0', '#e8e2d2'] }, 'gh-gold': { door: -.415, a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 2.3, sky: ['#8fa9c9', '#c3cbd6', '#ecdcc4'] }, 'gh-night': { door: -.415, a: [0, -1.8, 1], s: [0, 2.7, .5], f: [1.78, 1.36], from: 2.3, sky: ['#0b1430', '#1a2747', '#2c3a58'] },
 };
 const rectY = (o, d = 0) => [[o.x[0], o.y + d, o.z[0]], [o.x[1], o.y + d, o.z[0]], [o.x[1], o.y + d, o.z[1]], [o.x[0], o.y + d, o.z[1]]];
 export function makeShot(R) {
@@ -39,13 +39,18 @@ export function makeShot(R) {
     soft('p', 8); soft('d', 16); soft('d', 12); O.forEach(q => q.d.normalize()); return O;
   }
   function timed(L0, v0 = 0, want = 7.6) { // one steady speed from the first step to the last, with a soft start and a long, soft stop. Turning counts as way, so the view never whips round
-    const L = rounded(L0), n = L.length, D = [0]; for (let i = 1; i < n; i++) D.push(D[i - 1] + L[i].p.distanceTo(L[i - 1].p) + 1.05 * L[i].d.angleTo(L[i - 1].d)); const tot = D[n - 1], C = cl(tot / want, 1.7, 4.4), v = D.map(x => C * Math.min(1, v0 ? 1 : Math.sqrt(.02 + x / 2.4)) * Math.min(1, Math.sqrt(.003 + (tot - x) / 3.4)));
+    const L = rounded(L0), n = L.length, D = [0]; for (let i = 1; i < n; i++) D.push(D[i - 1] + Math.max(1e-4, L[i].p.distanceTo(L[i - 1].p) + 1.05 * L[i].d.angleTo(L[i - 1].d))); const tot = D[n - 1], C = cl(tot / want, 1.7, 6);
+    // like a car on a bend: it slows before a sharp turn and picks up after it, and never jerks
+    const slope = (key, i, h) => { const a = Math.max(0, i - h), b = Math.min(n - 1, i + h); return L[b][key].clone().sub(L[a][key]).divideScalar(D[b] - D[a]); }, bend = (key, i) => { const a = Math.max(0, i - 4), b = Math.min(n - 1, i + 4); return slope(key, b, 3).sub(slope(key, a, 3)).length() / (D[b] - D[a]); };
+    const lim = D.map((x, i) => Math.min(C, Math.sqrt(7.5 / Math.max(1e-3, bend('p', i))), Math.sqrt(6.5 / Math.max(1e-3, bend('d', i))), 1.85 / Math.max(1e-3, slope('d', i, 3).length()))), v = lim.map((x, i) => { let a = 0, w = 0; for (let k = Math.max(0, i - 5); k <= Math.min(n - 1, i + 5); k++) { const m = Math.min(...lim.slice(Math.max(0, k - 5), k + 6)); a += m; w++; } return a / w; });
+    v.forEach((x, i) => { v[i] = x * Math.min(1, v0 ? 1 : Math.sqrt(.02 + D[i] / 2.4)) * Math.min(1, Math.sqrt(.003 + (tot - D[i]) / 3.4)); }); for (let i = 1; i < n; i++) v[i] = Math.min(v[i], Math.sqrt(v[i - 1] ** 2 + 9 * (D[i] - D[i - 1]))); for (let i = n - 2; i >= 0; i--) v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 9 * (D[i + 1] - D[i])));
     let t = 0; L.forEach((q, i) => { if (i) t += (D[i] - D[i - 1]) / ((v[i] + v[i - 1]) / 2); q.t = t; }); track = L; total = t; return t;
   }
   function doorSet(i) { // the two leaves of this door, cut out of the corridor and hung on their hinges
     if (!wing || i < 0) return null; if (hinge[i]) return hinge[i]; const s = side(i), y = doorY(i), a = s * (WX + .0205), b = s * (WX + .073), x0 = Math.min(a, b), x1 = Math.max(a, b), o = s * (WX + .17);
     return hinge[i] = { s, lo: V(Math.min(s * (WX + .019), s * (WX + .08)), y - LEAF + .001, FZ + .003), hi: V(Math.max(s * (WX + .019), s * (WX + .08)), y + LEAF - .001, FZ + DH - .004), L: wing.leaf([x0, y - LEAF + .004, FZ + .008], [x1, y - .003, FZ + DH - .008], [b, y - LEAF]), Rr: wing.leaf([x0, y + .003, FZ + .008], [x1, y + LEAF - .004, FZ + DH - .008], [b, y + LEAF]), g: wing.gate([[o, y - LEAF - .12, FZ - .02], [o, y + LEAF + .12, FZ - .02], [o, y + LEAF + .12, FZ + DH + .12], [o, y - LEAF - .12, FZ + DH + .12]]) };
   }
+  const wide = x => 1.62 + .5 * ease(cl((x - WX + .9) / 1.1)); // the leaves give way a little more as the camera passes, so it never brushes one
   let extGate = null, k0 = 0;
   const api = {
     get total() { return total; }, get track() { return track; }, get room() { return room; }, get wing() { return wing; },
@@ -69,10 +74,10 @@ export function makeShot(R) {
       const d = q.d.clone().applyAxisAngle(Z, yaw * Math.PI / 180); d.z += Math.tan(pitch * Math.PI / 180) * Math.hypot(d.x, d.y); const see = (w, M, o = {}) => { inv.copy(M).invert(); const p = put(inv, q.p), e = p.clone().add(turn(inv, d).multiplyScalar(5)); if (w.free3) w.nearP(p, e.clone().sub(p).normalize()); w.draw(w === q.w && q.zone !== 1 ? q.s : 0, 0, 0, t, out, { cam: [p, e], ...o }); }, I = new T.Matrix4();
       if (q.zone === 2) { // in the doorway the corridor is gone already, but its two open door leaves stay until they are passed
         const i = wing ? DR.indexOf(q.w.name) : -1, x = i < 0 ? 9 : Math.abs(inWing(q.p).x); if (x > WX + .8 || !wing.ready) { see(q.w, q.w.M); return; }
-        const h = doorSet(i); for (const k in hinge) { const b = hinge[k]; b.L.visible = b.Rr.visible = b.g.visible = false; } h.L.visible = h.Rr.visible = true; h.L.rotation.z = -h.s * 1.62; h.Rr.rotation.z = h.s * 1.62; wing.cut.ca.value.set(-1e5, -1e5, -1e5); wing.cut.cb.value.set(1e5, 1e5, 1e5); see(q.w, q.w.M); see(wing, MW, { over: true }); return;
+        const h = doorSet(i); for (const k in hinge) { const b = hinge[k]; b.L.visible = b.Rr.visible = b.g.visible = false; } h.L.visible = h.Rr.visible = true; h.L.rotation.z = -h.s * wide(x); h.Rr.rotation.z = h.s * wide(x); wing.cut.ca.value.set(-1e5, -1e5, -1e5); wing.cut.cb.value.set(1e5, 1e5, 1e5); see(q.w, q.w.M); see(wing, MW, { over: true }); return;
       }
       if (q.zone === 1) { const w = q.w, i = DR.indexOf(w.name), h = doorSet(i), c = inWing(q.p), far = Math.hypot(c.x - side(i) * WX, c.y - doorY(i)), open = w.ready ? ease(cl((2.55 - far) / 1.25)) : 0; for (const k in hinge) { const b = hinge[k]; b.L.visible = b.Rr.visible = b.g.visible = false; } wing.cut.ca.value.set(1, 1, 1); wing.cut.cb.value.set(0, 0, 0); this.open = open;
-        if (open > 0) { see(w, w.M); wing.cut.ca.value.copy(h.lo); wing.cut.cb.value.copy(h.hi); h.L.visible = h.Rr.visible = h.g.visible = true; h.L.rotation.z = -h.s * open * 1.62; h.Rr.rotation.z = h.s * open * 1.62; } see(wing, MW, { over: open > 0 }); return; }
+        if (open > 0) { see(w, w.M); wing.cut.ca.value.copy(h.lo); wing.cut.cb.value.copy(h.hi); h.L.visible = h.Rr.visible = h.g.visible = true; h.L.rotation.z = -h.s * open * wide(Math.abs(c.x)); h.Rr.rotation.z = h.s * open * wide(Math.abs(c.x)); } see(wing, MW, { over: open > 0 }); return; }
       const o = OPEN[ext.name], nx = wing || room; if (o && nx?.ready) { extGate ||= ext.gate(rectY(o)); extGate.visible = true; if (wing) { wing.cut.ca.value.set(1, 1, 1); wing.cut.cb.value.set(0, 0, 0); for (const k in hinge) hinge[k].L.visible = hinge[k].Rr.visible = hinge[k].g.visible = false; } see(nx, wing ? MW : room.M); see(ext, I, { over: true }); } else { if (extGate) extGate.visible = false; see(ext, I); }
     },
     near(q) { if (q.zone === 0) return ext.near(q.s); if (q.zone === 2) return q.w.near(q.s); }

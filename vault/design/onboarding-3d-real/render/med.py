@@ -2,6 +2,15 @@
 from o import *; import k, tex
 WH, LG, DG = '#eceae4', '#c9cbca', '#4a4f53'
 def enamel(c=WH, r=.32): return plastic(c, r, None, .25)
+import json as _js
+_MK = _js.load(open('/home/user/r/mark.json')); _MA = [p for q in _MK.values() for p in q]; _MC = ((max(p[0] for p in _MA)+min(p[0] for p in _MA))/2, (max(p[1] for p in _MA)+min(p[1] for p in _MA))/2); _MS = max(p[1] for p in _MA)-min(p[1] for p in _MA)
+def mark(size, loc, rot=(pi/2, 0, 0), white=False, depth=.002, m=None, glow_=0):   # the StewardMD mark, from its own outline, in its own green (or white, as on the app's icon), standing 'size' high
+    m = m or (glow('#ffffff', glow_, 'smdlit') if glow_ else plastic('#fbfbf8', .38, 'smdwhite') if white else plastic('#255642', .38, 'smdgreen', .2)); f = size/_MS
+    with since() as g: [extrude([((p[0]-_MC[0])*f, (p[1]-_MC[1])*f) for p in q], depth, (0, 0, 0), m, r=min(.0008, depth*.3), name='smdmark') for q in _MK.values()]
+    return group(g.objs, loc, rot)
+def smdplate(size, loc, rot=(pi/2, 0, 0), depth=.006):   # the app's icon as a small plate: white mark on its teal
+    with since() as g: extrude(rrect(size, size, size*.22), depth, (0, 0, 0), plastic('#0f665d', .3, 'smdteal', .3), r=min(.002, depth*.3)); mark(size*.62, (0, 0, depth), (0, 0, 0), True, .0015)
+    return group(g.objs, loc, rot)
 def castor(loc, r=.05, m=None):
     def fn():
         w = plastic('#5b6063', .5); cyl(r, .022, (-.011, .02, r), w, rot=(0, pi/2, 0), bev=.005); cyl(r*.45, .026, (-.013, .02, r), metal(), rot=(0, pi/2, 0)); box(.034, r*1.5, .02, (0, .012, r*1.95), plastic('#3a3e41', .5), r=.006); [box(.004, r*1.0, r*1.3, (s*.016, .015, r*.8), plastic('#3a3e41', .5), r=.001) for s in (-1, 1)]; cyl(.012, .05, (0, 0, r*2.1), chrome())
@@ -58,7 +67,7 @@ def hbed(loc, rot=0, blanket='#8fb7b3', head=.55, rails=True, sheet_=None, empty
         e = enamel('#e4e5e0'); s = steel(); dg = plastic('#50575b', .45); L, W = 2.0, .9; box(.72, 1.75, .07, (0, 0, .17), dg, r=.02); [castor((x*.36, y*.86, 0), .062) for x in (-1, 1) for y in (-1, 1)]; [tube([(x*.28, y*.4, .22), (x*.28, y*.62, .46)], .028, e, fine=0) for x in (-1, 1) for y in (-1, 1)]; box(W-.04, L-.04, .05, (0, 0, .47), e, r=.015)
         for y, h in ((L/2+.03, .52), (-L/2-.03, .36)):   # end boards
             extrude(rrect(W, h, .09), .035, (0, y+.0175, .50+h/2), enamel('#ece9df'), r=.012, rot=(pi/2, 0, 0)); extrude(rrect(W-.16, h-.16, .05), .038, (0, y+.019, .50+h/2), plastic('#9fc0bd', .35, None, .2), r=.006, rot=(pi/2, 0, 0)); extrude(rrect(.34, .035, .017), .044, (0, y+.022, .5+h-.055), plastic('#5a6468', .4), r=.004, rot=(pi/2, 0, 0))
-        mt = fabric('#dfe3dd', 'mattress', 420, .8); sh = sheet_ or fabric('#eceae2', 'ward sheet', 520, .92, sheen=.1); kn = .12
+        mark(.135, (.25, -L/2-.0525, .655), (pi/2, 0, 0)); mt = fabric('#dfe3dd', 'mattress', 420, .8); sh = sheet_ or fabric('#eceae2', 'ward sheet', 520, .92, sheen=.1); kn = .12
         def top(y): return .665+(max(0, y-kn)*math.tan(head) if y > kn else .03*math.exp(-((y+.35)/.22)**2))
         def mat_(x, y): Y = y*(L-.06); X = x*(W-.03); e_ = max(0, 1-(abs(x)*2)**10)*max(0, 1-(abs(y)*2)**22); drop = (1-e_**.5)*.13; return Vector((X, Y-(max(0, Y-kn)*(1-cos(head))*.6), top(Y)-drop+.006*fbm(X*4, Y*4, seed)+.004*fbm(X*13, Y*9, seed+3)))
         grid(1, 1, 60, 120, mat_, sh); 

@@ -371,8 +371,7 @@ def t_antibiogram():   # a real culture plate: lawn of growth, discs, clear ring
         dish(); lathe([(0, .0018), (.0625, .0018), (.0625, .0068), (.061, .0072), (0, .0070)], m=mat('agar', ag, rough=.2), seg=160)
         for x, y, r, t in P: cyl(.0032, .0010, (x, y, .0070), mat('disc', col='#fbfaf4', rough=.9), seg=40, bev=.0002); text(t, .0022, (x, y, .00805), blackmetal(), (0, 0, 0), .00002, font=tex.F % 700)
     group(g.objs, (-.015, .005, .002), (.0, 0, .2), 1.65)
-    with since() as g: dish(lid=True)
-    group(g.objs, (.115, .075, .062), (1.05, 0, .85), 1.65) if False else group(g.objs, (.095, .085, .055), (.95, .0, -.75), 1.25); lathe([(0, 0), (.003, 0), (.003, .10), (.0012, .11), (.0012, .15), (0, .15)], (-.02, -.125, .003), plastic('#7fb3d1', .3), rot=(0, pi/2, .10))
+    lathe([(0, 0), (.003, 0), (.003, .10), (.0012, .11), (.0012, .15), (0, .15)], (.118, .075, .0032), plastic('#7fb3d1', .3), rot=(pi/2, 0, .09))
 @small('phc', at=(0, 0, .07), cam=(.36, -1.0, .42))
 def t_syndromes():   # which antibiotic to start: vials, a thermometer, a swab
     vial((-.06, .045, 0), .080, .021, '#c96a3a', 'ANTIBIOTIC', '1 g'); vial((.0, .065, 0), .080, .021, '#3f9a63', 'ANTIBIOTIC', '500 mg'); vial((.06, .045, 0), .080, .021, '#3b7fb0', 'ANTIBIOTIC', '2 g')

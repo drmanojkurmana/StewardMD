@@ -215,7 +215,7 @@
       return '<button type="button" class="rp-plan-b" role="radio" data-plan="' + id + '" aria-checked="' + (id === _sel) + '">' +
         '<span class="rp-pn">' + esc(p.label) + (id === best ? '<span class="rp-badge">Best value</span>' : "") + '</span>' +
         '<span class="rp-pp">' + inr(p.amount) + '<small>' + (p.once ? " once" : " a month") + '</small></span>' +
-        '<span class="rp-pd">' + esc(perPaper(id, p)) + (id === "thesis" ? ". Statisticians often charge \u20b93,000 to \u20b910,000 for thesis analysis." : "") + '</span></button>';
+        '<span class="rp-pd">' + esc(perPaper(id, p)) + (id === "thesis" ? ". Statisticians often charge \u20b95,000 to \u20b915,000 for thesis analysis." : "") + '</span></button>';
     }).join("");
     return s('<p class="rp-eyebrow">ResearchMD</p>') +
       s('<h2 class="">' + esc(head) + '</h2>') +

@@ -12,8 +12,8 @@ const CLI = {}; for (const k in own) CLI[k] = ['OPD Queue', 'FollowCare', own[k]
 export const ROLES = [
   { id: 'student', label: 'MBBS student', sub: 'Learning, exams, wards', place: 'Medical college', house: 'Medical college', room: 'anatomy room', hour: 9, choices: { General: ['PrepNucleus', 'CliniX', 'KardiQ X'] } },
   { id: 'intern', label: 'Intern', sub: 'Wards, night duties, NEET-PG', place: 'Night ward', house: 'General hospital', room: 'night ward', hour: 22, choices: { General: ['PrepNucleus', 'Calculators', 'CliniX'] } },
-  { id: 'resident', label: 'PG resident', sub: 'Your branch, thesis, logbook', place: 'Your department', house: 'General hospital', room: 'room of your department', hour: 19, choices: RES },
-  { id: 'consultant', label: 'Consultant', sub: 'Hospital practice', place: 'Superspeciality hospital', house: 'Superspeciality hospital', room: 'room of your department', hour: 16, choices: RES },
+  { id: 'resident', label: 'PG resident', sub: 'Your branch, thesis, logbook', place: 'Your department', house: 'General hospital', room: 'room of your branch', hour: 19, choices: RES },
+  { id: 'consultant', label: 'Consultant', sub: 'Hospital practice', place: 'Superspeciality hospital', house: 'Superspeciality hospital', room: 'room of your branch', hour: 16, choices: RES },
   { id: 'mo', label: 'Medical officer', sub: 'Casualty, PHC, CHC, government hospital', place: 'Primary health centre', house: 'Primary health centre', room: 'consulting room', hour: 11, choices: { General: ['Code Blue', 'Antibiogram', 'Dose calculator'] } },
   { id: 'clinic', label: 'Own clinic or OPD', sub: 'Patients, prescriptions, follow-up', place: 'Your clinic', house: 'Family clinic', room: 'consulting room', hour: 20, choices: CLI }
 ];

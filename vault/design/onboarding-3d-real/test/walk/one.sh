@@ -1,0 +1,2 @@
+# one.sh w h role dept out : the room at the table, at twice the pixels
+P=$(pgrep -f "pkeys.py" | while read x; do grep -q "State:.T" /proc/$x/status || echo $x; done); [ -n "$P" ] && kill -STOP $P; rm -f /tmp/on_*.png; timeout 100 node /tmp/seat2.mjs /mnt/user-data/outputs/intro-live $1 $2 /tmp/on_ $3 "${4//_/ }" - 3 9 1 2>&1 | grep -i "err" | cut -c1-300; [ -n "$P" ] && kill -CONT $P; cp $(ls /tmp/on_*.png | sort -V | tail -1) $5
