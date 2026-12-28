@@ -8,19 +8,24 @@
 
   var STORAGE_KEY = 'smd_maik_atmo_cfg';
 
-  /* Light default (owner, 2026-12-28): peach, lavender and cream — no green in Ask MaiK,
-   * matching the CSS mesh; green stays only in SurgX. Dark keeps its original palette. */
+  /* Owner, 2026-12-28: ADD, do not replace. Every existing background option stays
+   * (Plain, Tiranga Fusion, Borealis Emerald, Cosmic Indigo, Warm Sunset, Nordic
+   * Glacier) and Peach Lavender is added alongside. Absolute: no green in Ask MaiK
+   * in any background, light or dark — green stays only in SurgX. So each preset
+   * keeps its name and identity, with its green stop swapped for the closest
+   * non-green tone (Tiranga: saffron/cream/navy). Saved selections are untouched:
+   * Plain stays Plain, a saved Tiranga stays Tiranga. */
   var DEFAULT_CONFIG = {
     light: {
-      color1: '#f0a878',
-      color2: '#9aa0e0',
-      color3: '#f7e8d0',
+      color1: '#b4510a',
+      color2: '#f7e8d0',
+      color3: '#060351',
       blend: 0.51,
       speed: 1.6
     },
     dark: {
       color1: '#FF671F',
-      color2: '#046A38',
+      color2: '#F7E8D0',
       color3: '#06038D',
       blend: 0.49,
       speed: 1.2
@@ -28,11 +33,12 @@
   };
 
   var PRESETS = [
-    { id: 'tiranga', name: 'Tiranga Fusion', color1: '#f0a878', color2: '#9aa0e0', color3: '#f7e8d0', blend: 0.51, speed: 1.6 },
-    { id: 'borealis', name: 'Borealis Emerald', color1: '#046a38', color2: '#0ea5e9', color3: '#ed670a', blend: 0.52, speed: 1.5 },
-    { id: 'cosmic', name: 'Cosmic Indigo', color1: '#4f46e5', color2: '#06b6d4', color3: '#f43f5e', blend: 0.54, speed: 1.6 },
+    { id: 'tiranga', name: 'Tiranga Fusion', color1: '#b4510a', color2: '#f7e8d0', color3: '#060351', blend: 0.51, speed: 1.6 },
+    { id: 'peachlavender', name: 'Peach Lavender', color1: '#f0a878', color2: '#9aa0e0', color3: '#f7e8d0', blend: 0.51, speed: 1.6 },
+    { id: 'borealis', name: 'Borealis Emerald', color1: '#0ea5e9', color2: '#f59e0b', color3: '#38bdf8', blend: 0.52, speed: 1.5 },
+    { id: 'cosmic', name: 'Cosmic Indigo', color1: '#4f46e5', color2: '#8b5cf6', color3: '#f43f5e', blend: 0.54, speed: 1.6 },
     { id: 'sunset', name: 'Warm Sunset', color1: '#b4510a', color2: '#dc2626', color3: '#4338ca', blend: 0.50, speed: 1.8 },
-    { id: 'glacier', name: 'Nordic Glacier', color1: '#0284c7', color2: '#059669', color3: '#1e3a8a', blend: 0.48, speed: 1.4 }
+    { id: 'glacier', name: 'Nordic Glacier', color1: '#0284c7', color2: '#38bdf8', color3: '#1e3a8a', blend: 0.48, speed: 1.4 }
   ];
 
   function cleanHex(h, fallback) {
@@ -40,6 +46,20 @@
     var s = String(h).trim().replace(/^#/, '');
     if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
     return (/^[0-9a-fA-F]{6}$/.test(s)) ? ('#' + s.toLowerCase()) : fallback;
+  }
+
+  /* No green in Ask MaiK, ever: a green-dominant stop (saved old palette or a
+   * custom colour pick) is swapped for cream in light mode, deep navy in dark.
+   * The selection itself is never changed — Plain stays Plain, Tiranga stays
+   * Tiranga; only the green tone is replaced. */
+  function deGreen(hex, theme) {
+    var rgb = hexToRgb(hex);
+    if (rgb[1] > rgb[0] && rgb[1] > rgb[2]) {
+      var h = cleanHex(hex, '');
+      if (h === '#035524' || h === '#046a38') return '#f7e8d0';   // old Tiranga green stop -> cream, stays Tiranga
+      return theme === 'dark' ? '#2b3a8f' : '#f7e8d0';
+    }
+    return hex;
   }
 
   function hexToRgb(hex) {
@@ -61,23 +81,19 @@
         if (o) {
           var lt = o.light || o;
           var dk = o.dark || DEFAULT_CONFIG.dark;
-          /* Saved copy of the old light default (saffron/green/navy) follows the new
-           * no-green default; any other saved palette is the user's own choice, kept. */
-          if (cleanHex(lt.color1, '') === '#b4510a' && cleanHex(lt.color2, '') === '#035524' &&
-              cleanHex(lt.color3, '') === '#060351') lt = DEFAULT_CONFIG.light;
           return {
             light: {
-              color1: cleanHex(lt.color1, DEFAULT_CONFIG.light.color1),
-              color2: cleanHex(lt.color2, DEFAULT_CONFIG.light.color2),
-              color3: cleanHex(lt.color3, DEFAULT_CONFIG.light.color3),
+              color1: deGreen(cleanHex(lt.color1, DEFAULT_CONFIG.light.color1), 'light'),
+              color2: deGreen(cleanHex(lt.color2, DEFAULT_CONFIG.light.color2), 'light'),
+              color3: deGreen(cleanHex(lt.color3, DEFAULT_CONFIG.light.color3), 'light'),
               blend: Math.min(0.95, Math.max(0.1, Number(lt.blend) || DEFAULT_CONFIG.light.blend)),
               speed: Math.min(3.5, Math.max(0.2, Number(lt.speed) || DEFAULT_CONFIG.light.speed)),
               plain: lt.plain === true
             },
             dark: {
-              color1: cleanHex(dk.color1, DEFAULT_CONFIG.dark.color1),
-              color2: cleanHex(dk.color2, DEFAULT_CONFIG.dark.color2),
-              color3: cleanHex(dk.color3, DEFAULT_CONFIG.dark.color3),
+              color1: deGreen(cleanHex(dk.color1, DEFAULT_CONFIG.dark.color1), 'dark'),
+              color2: deGreen(cleanHex(dk.color2, DEFAULT_CONFIG.dark.color2), 'dark'),
+              color3: deGreen(cleanHex(dk.color3, DEFAULT_CONFIG.dark.color3), 'dark'),
               blend: Math.min(0.95, Math.max(0.1, Number(dk.blend) || DEFAULT_CONFIG.dark.blend)),
               speed: Math.min(3.5, Math.max(0.2, Number(dk.speed) || DEFAULT_CONFIG.dark.speed)),
               plain: dk.plain === true
@@ -95,17 +111,17 @@
   function setConfig(patch) {
     if (!patch) return currentConfig;
     if (patch.light) {
-      if (patch.light.color1) currentConfig.light.color1 = cleanHex(patch.light.color1, currentConfig.light.color1);
-      if (patch.light.color2) currentConfig.light.color2 = cleanHex(patch.light.color2, currentConfig.light.color2);
-      if (patch.light.color3) currentConfig.light.color3 = cleanHex(patch.light.color3, currentConfig.light.color3);
+      if (patch.light.color1) currentConfig.light.color1 = deGreen(cleanHex(patch.light.color1, currentConfig.light.color1), 'light');
+      if (patch.light.color2) currentConfig.light.color2 = deGreen(cleanHex(patch.light.color2, currentConfig.light.color2), 'light');
+      if (patch.light.color3) currentConfig.light.color3 = deGreen(cleanHex(patch.light.color3, currentConfig.light.color3), 'light');
       if (patch.light.blend != null) currentConfig.light.blend = Math.min(0.95, Math.max(0.1, Number(patch.light.blend)));
       if (patch.light.speed != null) currentConfig.light.speed = Math.min(3.5, Math.max(0.2, Number(patch.light.speed)));
       currentConfig.light.plain = patch.light.plain === true;   // any palette edit brings the aurora back
     }
     if (patch.dark) {
-      if (patch.dark.color1) currentConfig.dark.color1 = cleanHex(patch.dark.color1, currentConfig.dark.color1);
-      if (patch.dark.color2) currentConfig.dark.color2 = cleanHex(patch.dark.color2, currentConfig.dark.color2);
-      if (patch.dark.color3) currentConfig.dark.color3 = cleanHex(patch.dark.color3, currentConfig.dark.color3);
+      if (patch.dark.color1) currentConfig.dark.color1 = deGreen(cleanHex(patch.dark.color1, currentConfig.dark.color1), 'dark');
+      if (patch.dark.color2) currentConfig.dark.color2 = deGreen(cleanHex(patch.dark.color2, currentConfig.dark.color2), 'dark');
+      if (patch.dark.color3) currentConfig.dark.color3 = deGreen(cleanHex(patch.dark.color3, currentConfig.dark.color3), 'dark');
       if (patch.dark.blend != null) currentConfig.dark.blend = Math.min(0.95, Math.max(0.1, Number(patch.dark.blend)));
       if (patch.dark.speed != null) currentConfig.dark.speed = Math.min(3.5, Math.max(0.2, Number(patch.dark.speed)));
       currentConfig.dark.plain = patch.dark.plain === true;
@@ -127,8 +143,8 @@
    * applied to the theme on screen. "tiranga" is each theme's own default, so dark keeps exactly the
    * background it always had; the other palettes are the Display presets; "plain" hides the aurora,
    * the glow and the thinking glyphs, and no animation loop runs. */
-  var BG_BLURB = { tiranga: 'Saffron, green and navy aurora. The original.', borealis: 'Emerald, sky blue and amber aurora.', cosmic: 'Indigo, cyan and rose aurora.', sunset: 'Amber, red and indigo aurora.', glacier: 'Ocean blue, green and navy aurora.', plain: 'No aurora and no motion. A calm, solid backdrop.' };
-  var BG_SHORT = { tiranga: 'Default', borealis: 'Borealis', cosmic: 'Cosmic', sunset: 'Sunset', glacier: 'Glacier', plain: 'Plain', custom: 'Custom' };
+  var BG_BLURB = { tiranga: 'Saffron, cream and navy aurora. The original.', peachlavender: 'Peach, lavender and cream aurora.', borealis: 'Sky blue, amber and ice aurora.', cosmic: 'Indigo, violet and rose aurora.', sunset: 'Amber, red and indigo aurora.', glacier: 'Ocean blue, ice and navy aurora.', plain: 'No aurora and no motion. A calm, solid backdrop.' };
+  var BG_SHORT = { tiranga: 'Default', peachlavender: 'Peach Lavender', borealis: 'Borealis', cosmic: 'Cosmic', sunset: 'Sunset', glacier: 'Glacier', plain: 'Plain', custom: 'Custom' };
   function themeOf(theme) { return theme === 'dark' ? 'dark' : 'light'; }
   function bgPalette(theme, id) {
     if (id === 'tiranga') return DEFAULT_CONFIG[themeOf(theme)];
@@ -148,8 +164,8 @@
   function backgrounds(theme) {
     var list = PRESETS.map(function (p) {
       var c = bgPalette(theme, p.id);
-      return { id: p.id, name: p.id === 'tiranga' ? (themeOf(theme) === 'dark' ? p.name : 'Peach Lavender') + ' (default)' : p.name,
-        blurb: p.id === 'tiranga' && themeOf(theme) !== 'dark' ? 'Peach, lavender and cream aurora. The default.' : (BG_BLURB[p.id] || ''),
+      return { id: p.id, name: p.id === 'tiranga' ? p.name + ' (default)' : p.name,
+        blurb: BG_BLURB[p.id] || '',
         preview: 'linear-gradient(160deg,' + hexToRgba(c.color1, 0.85) + ' 0%,' + hexToRgba(c.color3, 0.75) + ' 55%,' + hexToRgba(c.color2, 0.8) + ' 100%),var(--mk-bg)' };
     });
     list.push({ id: 'plain', name: 'Plain', blurb: BG_BLURB.plain, preview: 'var(--mk-bg)' });
@@ -193,6 +209,13 @@
       layer.classList.toggle('mk-atmo-plain', !!cfg.plain);
     }
     function plainNow() { return !!(dark ? currentConfig.dark : currentConfig.light).plain; }
+    /* The CSS mesh paints only for Peach Lavender; Plain is plain white and every
+     * other preset shows its own aurora with no mesh override (owner 2026-12-28). */
+    function markSheet() {
+      var id = choice(dark ? 'dark' : 'light');
+      sheet.classList.toggle('mk-bg-plain', id === 'plain');
+      sheet.classList.toggle('mk-bg-peachlavender', id === 'peachlavender');
+    }
 
     function releaseGL() {
       if (!gl) return;
@@ -227,7 +250,7 @@
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       } else if (busy && ctx) {
         ctx.font = FONT; ctx.textBaseline = 'top';
-        var shades = dark ? ['#3b7560', '#70c4a1', '#6c9cb5'] : [cfg.color1, cfg.color2, cfg.color3];
+        var shades = dark ? ['#8a6a4a', '#9aa0e0', '#6c9cb5'] : [cfg.color1, cfg.color2, cfg.color3];
         /* Energy: repaint only the cells whose glyph, colour or 8-bit alpha changed since they were
          * last painted. Cells never overlap (cellsFit), so clearing a cell's box and redrawing it gives
          * the same pixels as the full clear + redraw (test/run-maik-atmosphere-pixels.mjs). */
@@ -277,6 +300,7 @@
       layer.classList.toggle('mk-atmo-dark', dark);
       var cfg = dark ? currentConfig.dark : currentConfig.light;
       applyCssGlow(cfg);
+      markSheet();
       paint();
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       last = performance.now();
@@ -300,6 +324,7 @@
       syncConfig: function () {
         var cfg = dark ? currentConfig.dark : currentConfig.light;
         applyCssGlow(cfg);
+        markSheet();
         if (!raf && active() && !cfg.plain) { last = performance.now(); raf = requestAnimationFrame(frame); }   // leaving Plain restarts the loop
         fresh = true; paint();
       },
