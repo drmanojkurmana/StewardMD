@@ -2138,8 +2138,9 @@ async function runCiteJudge(env, sources, sentTexts, opts) {
   let usedModel = "";
   let tok = null;
 
+  let rw = null;
   if (useRunware) {
-    const rw = await runwareGenerate(env, [{ text: judge.user }], {
+    rw = await runwareGenerate(env, [{ text: judge.user }], {
       model: opts.model || RUNWARE_DEFAULT_MODEL,
       system: judge.system,
       temperature: 0,
@@ -2148,7 +2149,15 @@ async function runCiteJudge(env, sources, sentTexts, opts) {
       thinking: false,
       timeoutMs: 15000
     });
-    if (!rw || rw.status >= 400 || !rw.data || rw.data.error) return { ok: false };
+    // Runware refused (dead key, no credit, outage): the shared gen() below still has the Google providers.
+    // Without this one revoked key removed every citation in the app (2026-12-27).
+    if (!rw || rw.status >= 400 || !rw.data || rw.data.error) {
+      try { console.warn("[cite judge] runware failed, HTTP " + ((rw && rw.status) || 0)); } catch (e) {}
+      rw = null;
+      if (typeof opts.gen !== "function") return { ok: false };
+    }
+  }
+  if (rw) {
     usedModel = rw.model || opts.model || RUNWARE_DEFAULT_MODEL;
     const ch = rw.data.candidates && rw.data.candidates[0];
     const parts = (ch && ch.content && ch.content.parts) || [];
@@ -2163,13 +2172,15 @@ async function runCiteJudge(env, sources, sentTexts, opts) {
     }
   } else {
     if (typeof opts.gen !== "function") return { ok: false };
-    replyText = await opts.gen([{ text: judge.user }], judge.maxTokens, {
-      system: judge.system,
-      temperature: 0,
-      json: true,
-      noTier: true,
-      timeoutMs: 15000
-    });
+    try {
+      replyText = await opts.gen([{ text: judge.user }], judge.maxTokens, Object.assign({
+        system: judge.system,
+        temperature: 0,
+        json: true,
+        noTier: true,
+        timeoutMs: 15000
+      }, useRunware ? { model: MODEL_HARD_DEFAULT } : {}));
+    } catch (e) { return { ok: false }; }   // one failed group must not throw away the others
     usedModel = (opts.meta && opts.meta.model) || modelId(env);
     tok = opts.tokens ? opts.tokens(judge.system.length + judge.user.length, replyText) : null;
   }

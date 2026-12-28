@@ -185,8 +185,10 @@ test("prepaid balance keeps asking working past the free allowance, and the wall
 });
 
 test("provider failure: 502 ai-failed/provider, no usage cost, one record with status failed", async () => {
-  const env = envFor({ VERTEX_API_KEY: "" }); calls = [];
+  const env = envFor(); calls = []; const old = reply; reply = () => { throw new Error("fetch failed"); };   // Vertex and the Google backup both down
   const r = await post(env, mcq(), { token: "tok-e" });
+  reply = old;
+  assert.ok(calls.some((c) => c.url.includes("aiplatform")) && calls.some((c) => c.url.includes("generativelanguage")), "both providers were tried");
   assert.equal(r.status, 502); assert.deepEqual([r.json.error, r.json.reason], ["ai-failed", "provider"]);
   assert.equal(recs(env).length, 1);
   const doc = JSON.parse(env.MAIK_KV.m.get("aiu:doc:em:e@example.com:" + DAY));

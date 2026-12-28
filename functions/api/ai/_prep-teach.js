@@ -326,7 +326,7 @@ export async function handlePrepTeach(ctx) {
   const meta = {}, t0 = Date.now();
   let text = "", err = null;
   try {
-    text = await callGemini(env, [{ text: p.user }], p.maxOut, { model, providers: ["vertex"], labels: { app: "prep" }, system: p.system, temperature: p.temperature, meta });
+    text = await callGemini(env, [{ text: p.user }], p.maxOut, { model, providers: ["vertex", "developer"], labels: { app: "prep" }, system: p.system, temperature: p.temperature, meta });
   } catch (e) { err = e; }
   const latencyMs = Date.now() - t0;
   text = typeof text === "string" ? text.trim() : "";
@@ -372,7 +372,7 @@ export async function handlePrepTeach(ctx) {
 
   // 8. exactly one usage record, then the breaker and the console cost counter (no text anywhere)
   const day = istDay(now);
-  const extra = { feature: req.kind === "chat" ? "prep:teach-chat" : "prep:teach", model, provider: "vertex", promptTokens: inTok, completionTokens: outTok + thinkTok, thinkTokens: thinkTok, estCostInr: inr, latencyMs, status, httpStatus };
+  const extra = { feature: req.kind === "chat" ? "prep:teach-chat" : "prep:teach", model, provider: meta.provider || "vertex", promptTokens: inTok, completionTokens: outTok + thinkTok, thinkTokens: thinkTok, estCostInr: inr, latencyMs, status, httpStatus };
   const meter = (async () => {
     try {
       if (commit) await commit(extra);
