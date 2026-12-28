@@ -53,7 +53,9 @@
     return out;
   }
   function mb(n) { return (n / 1e6).toFixed(1); }
-  var PURE = { allowed: allowed, clean: clean, crc32: crc32, cuts: cuts, mb: mb, ROLES: ROLES, WORLD: WORLD, SRC: SRC, LITE: LITE };
+  // The 3D files are let out to the app. A web page that is refused every one of them (online, and not a single byte) shows the first tour instead of waiting for ever.
+  function refused(s, n) { return s.trouble === "lost" && !s.got ? n + 1 : 0; }
+  var PURE = { refused: refused, allowed: allowed, clean: clean, crc32: crc32, cuts: cuts, mb: mb, ROLES: ROLES, WORLD: WORLD, SRC: SRC, LITE: LITE };
 
   /* ================= the download =================
      loader(list, env) -> { start(), stop(), file(name), got(), total }. env: { fetches: [fn...], cache, base, tell(state), wait(ms, fn), online() }.
@@ -258,13 +260,15 @@
   function fetches() {   // the web view's own fetch tells the bytes as they come; the native one is the way round when a host refuses it
     var a = []; try { if (typeof G.CapacitorWebFetch === "function") a.push(G.CapacitorWebFetch.bind(G)); } catch (e) {} a.push(function (u, o) { return G.fetch(u, o); }); return a;
   }
+  function native() { try { return !!(G.Capacitor && G.Capacitor.isNativePlatform && G.Capacitor.isNativePlatform()); } catch (e) { return false; } }
   function getAll() {
+    var no = 0, shut = null, gate = new Promise(function (_, bad) { shut = bad; }); gate.catch(function () {});
     var mine = box, base = typeof G.SMD_OB3D_MEDIA === "string" ? G.SMD_OB3D_MEDIA : MEDIA;
     return Promise.all([G.fetch(LIST).then(function (r) { if (!r.ok) throw new Error("no list"); return r.json(); }), G.caches ? G.caches.open(STORE).catch(function () { return null; }) : null]).then(function (x) {
       if (box !== mine || !mine) throw new Error("closed");
-      load = makeLoad(x[0], { fetches: fetches(), cache: x[1], base: base, tell: told, online: online, clear: function (t) { G.clearTimeout(t); }, wait: function (ms, fn) {
+      load = makeLoad(x[0], { fetches: fetches(), cache: x[1], base: base, tell: function (s) { told(s); no = refused(s, no); if (no >= 8 && !native()) { load.stop(); shut(new Error("refused")); } }, online: online, clear: function (t) { G.clearTimeout(t); }, wait: function (ms, fn) {
         var t = G.setTimeout(done, ms), on = false; function done() { if (on) return; on = true; G.clearTimeout(t); G.removeEventListener("online", back1); fn(); } function back1() { if (ms < 20000) done(); } G.addEventListener("online", back1); return t; } });
-      var L = load; return L.start().then(function () { if (load === L) L.tidy(); });
+      var L = load; return Promise.race([gate, L.start()]).then(function () { if (load === L) L.tidy(); });
     });
   }
 
@@ -292,7 +296,10 @@
       box.appendChild(frame); D.body.appendChild(box); fit(); showLoader();
       if (G.MutationObserver) { watch = new G.MutationObserver(fit); watch.observe(D.documentElement, { attributes: true, attributeFilter: ["style"] }); }
       if (!world) { say("Opening"); bar(1); return begin(); }
-      getAll().then(function () { if (box === mine) { say("Opening"); begin(); } }, function () { if (box === mine) end(null); });
+      getAll().then(function () { if (box === mine) { say("Opening"); begin(); } }, function (e) {
+        if (box !== mine) return; if (!e || e.message !== "refused") return end(null);
+        world = false; load = null; delete G.SMD_OB3D_HOST.file; D.documentElement.classList.remove("smd-ob3d-on"); say("Opening"); bar(1); begin();
+      });
     });
   }
   // Android back: one step back inside; false when there is nothing to go back to.

@@ -76,3 +76,8 @@ test("the opening is one picture: no quote screen in between, no gold swarm in t
 test("nothing in the page loads from the network, and no em-dash is shown", () => {
   const html = rd("onboard-3d-world.html") + rd("onboard-3d.js"); assert.doesNotMatch(html, /<(?:script|img|link)[^>]+(?:src|href)="https?:/); assert.ok(!html.includes("\u2014"), "em-dash");
 });
+
+test("a web page that is refused every file counts it; one byte, or no internet, starts the count again", () => {
+  const f = O.refused; let n = 0; for (let i = 0; i < 8; i++) n = f({ trouble: "lost", got: 0 }, n); assert.equal(n, 8);
+  assert.equal(f({ trouble: "lost", got: 5 }, 7), 0); assert.equal(f({ trouble: "offline", got: 0 }, 7), 0); assert.equal(f({ trouble: null, got: 0 }, 7), 0);
+});
