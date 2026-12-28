@@ -119,3 +119,11 @@ test("Guides shows the app's own protocols word for word, and the coma score use
   assert.equal(G.p.length, 3); for (const p of G.p) for (const [a, b] of p.steps) for (const t of [a, b]) assert.ok(all.includes(JSON.stringify(t).slice(1, -1)), t);
   const calc = rd("calculators.js"), g = calc.slice(calc.indexOf('{ id:"gcs", cat:'), calc.indexOf('{ id:"gcs", cat:') + 1600); for (const [, v, t] of src("tries.js").split("const GCS = ")[1].split(";")[0].matchAll(/\['(\d)', '([^']+)'\]/g)) assert.ok(g.includes(`t:"${t} (${v})"`), t);
 });
+
+test("the tour marks what needs Pro, on tools it really shows, and the Pro page promises nothing else", async () => {
+  const { PRO, TOOL } = await import(new URL("../vault/design/onboarding-3d-real/src/data.js", import.meta.url));
+  for (const [n, v] of Object.entries(PRO)) { assert.ok(TOOL[n], n + " is a tool"); assert.match(v, /^(Part )?Pro$/); }
+  for (const n of ["CliniX", "KardiQ X", "FollowCare", "Documents", "Ward Sync", "Ask MaiK"]) assert.ok(PRO[n], n + " is marked");
+  const said = readFileSync(new URL("../onboard-persona.js", import.meta.url), "utf8") + readFileSync(new URL("../onboard-v2.js", import.meta.url), "utf8");
+  assert.ok(!/tried stays free|are yours to use/.test(said));
+});

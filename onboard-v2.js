@@ -588,7 +588,7 @@
     var P = G.SMD_PERSONA, p = persona(), tier = p.pro.plan; P.css();
     var b = '<div class="ob2-over">' + esc(p.name) + '</div>' +
       '<h1 class="ob2-h">Pro, for the way you work.</h1>' +
-      '<p class="ob2-sub">The tools ' + (S.saw3d ? "you just tried" : "above") + ' are yours to use. Pro adds the parts that save the most time.</p>' + P.proHtml(p, TIER_NAME[tier] || "Pro");
+      '<p class="ob2-sub">You have seen what the tools do. Pro adds the parts that save the most time.</p>' + P.proHtml(p, TIER_NAME[tier] || "Pro", S.saw3d);
     frame({ back: true, skip: false, body: b, foot: '<button class="ob2-btn" data-a="profree">Continue free</button><button class="ob2-link" data-a="prowant">Show me Pro after I sign in</button>' + preFoot() });
     if (!S.viewed12) { S.viewed12 = 1; track("ob2_pro_view", { family: p.family, tier: tier }); }
   }

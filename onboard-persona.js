@@ -299,11 +299,11 @@
   }
   var PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2l6 3.8-6 3.8z" fill="currentColor"/></svg>';
   var TICK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function proHtml(p, planName) {
+  function proHtml(p, planName, marked) {
     return '<div class="obp-pro obp-deal"><span class="tag" style="--i:0">' + esc(planName || "Pro") + '</span><ul>' + p.pro.lines.map(function (l, i) {
       return '<li style="--i:' + (i + 1) + '"><i>' + TICK + '</i><span>' + esc(l) + '</span></li>';
     }).join("") + '</ul></div>' +
-      '<p class="obp-free">Everything you just tried stays free. Pro adds the lines above. Plans and prices are shown after you sign in.</p>';
+      '<p class="obp-free">' + (marked ? "The parts marked Pro need Pro. The rest is free today." : "The lines above need Pro, and a few tools are partly Pro.") + ' Plans and prices are shown after you sign in.</p>';
   }
   // Pin the persona's top tools on Home, in order (home.js SMD_HOME_PIN puts each one first, so pin in reverse).
   function pinTools(p, n) {

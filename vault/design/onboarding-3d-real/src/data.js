@@ -42,6 +42,8 @@ export const TOOL = {
 };
 // Tools whose model shows a made-up trace, picture or number: the panel says Sample beside the name.
 export const SAMPLE = ['KardiQ X AI', 'Calculators', 'FundX AI', 'ThoreX AI', 'OPD Queue', 'SknX AI', 'Dx Patient'];
+// What needs StewardMD Pro, by the app's own lists and locks (onboard-v2.js BUDGET, ghis-ward.js, clinix-screens.js, kardia.js, ophthalmos.js, prep-pro.js): the whole tool, or a part of it. The tour says so beside the name.
+export const PRO = { 'Dictate': 'Pro', 'Documents': 'Pro', 'OPD Queue': 'Pro', 'FollowCare': 'Pro', 'NMC eLOGBook': 'Pro', 'Ward Sync': 'Pro', 'CliniX': 'Part Pro', 'Ask MaiK': 'Part Pro', 'ICU and Ward': 'Part Pro', 'PrepNucleus': 'Part Pro', 'KardiQ X': 'Part Pro', 'Ophthalmós': 'Part Pro' };
 // One home for every tool in the app: [tool id in home.js, name shown here]. check.mjs fails if one is missing or listed twice.
 export const PLACES = [
   { place: 'Medical college', sky: ['#5c9bc6', '#b4d5e2', '#f4ebd2'], sub: 'Learn and practise', hour: 9, tools: [['clinix', 'CliniX'], ['prep', 'PrepNucleus'], ['atlas', 'RadioAnatome'], ['anatomotion', 'AnatoMotion'], ['tokos', 'Tokós'], ['ophthalmos', 'Ophthalmós'], ['otos', 'Otós'], ['neuron', 'Neûron'], ['psyche', 'Psychē'], ['narke', 'Anaesthetica'], ['endolab', 'EndoVision']] },
