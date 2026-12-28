@@ -86,7 +86,7 @@ public class IapPlugin extends Plugin implements PurchasesUpdatedListener {
         });
     }
 
-    // The monthly base plan's own offer (base plans are named "monthly" in Play Console).
+    // The monthly base plan's own offer; a product without one (the Thesis pass, prepaid "yearly") uses its only plan.
     private ProductDetails.SubscriptionOfferDetails offerFor(ProductDetails d) {
         List<ProductDetails.SubscriptionOfferDetails> offers = d.getSubscriptionOfferDetails();
         if (offers == null || offers.isEmpty()) return null;

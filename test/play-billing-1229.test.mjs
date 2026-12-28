@@ -1,4 +1,4 @@
-// Google Play Billing for the ResearchMD plans (2026-12-29): one-time verify, acknowledge/consume after the
+// Google Play Billing for the ResearchMD plans (2026-12-29): prepaid Thesis verify, acknowledge after the
 // grant, a retry when the acknowledge failed, and no second grant for the same token.
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";
@@ -14,21 +14,13 @@ async function rsaPem() {
 const playEnv = async () => ({ GOOGLE_PLAY_SA_JSON: JSON.stringify({ client_email: "sa@x.iam", private_key: await rsaPem() }), GOOGLE_PLAY_PACKAGE: "in.stewardmd.app" });
 const oauth = { ok: true, status: 200, json: async () => ({ access_token: "AT" }) };
 
-test("Play one-time product: Thesis pass verifies through purchases.products, purchased = valid", async () => {
+test("Thesis pass is a prepaid subscription: verified through subscriptionsv2, about 12 months", async () => {
   const env = await playEnv(); const calls = [];
-  const fetchFn = async (url) => { calls.push(url); return url.includes("oauth2") ? oauth : { ok: true, status: 200, json: async () => ({ purchaseState: 0, acknowledgementState: 0, consumptionState: 0 }) }; };
+  const fetchFn = async (url) => { calls.push(url); return url.includes("oauth2") ? oauth : { ok: true, status: 200, json: async () => ({ subscriptionState: "SUBSCRIPTION_STATE_ACTIVE", acknowledgementState: "ACKNOWLEDGEMENT_STATE_PENDING", lineItems: [{ productId: "in.stewardmd.rmd.thesis", expiryTime: "2027-12-29T00:00:00Z", prepaidPlan: {} }] }) }; };
   const r = await realIap.verifyPurchase(env, { platform: "google", productId: "in.stewardmd.rmd.thesis", purchaseToken: "tok-1" }, { fetch: fetchFn });
-  assert.equal(r.valid, true); assert.equal(r.kind, "product"); assert.equal(r.acknowledged, false); assert.equal(r.expiresAt, null);
-  assert.ok(calls[1].includes("/purchases/products/in.stewardmd.rmd.thesis/tokens/tok-1"), calls[1]);
-});
-
-test("Play one-time product: cancelled or pending purchase is not valid", async () => {
-  const env = await playEnv();
-  for (const state of [1, 2]) {
-    const fetchFn = async (url) => url.includes("oauth2") ? oauth : { ok: true, status: 200, json: async () => ({ purchaseState: state }) };
-    const r = await realIap.verifyPurchase(env, { platform: "google", productId: "in.stewardmd.rmd.thesis", purchaseToken: "t" }, { fetch: fetchFn });
-    assert.equal(r.valid, false, "state " + state);
-  }
+  assert.equal(r.valid, true); assert.equal(r.kind, "subscription"); assert.equal(r.acknowledged, false);
+  assert.equal(r.expiresAt, Date.parse("2027-12-29T00:00:00Z"));
+  assert.ok(calls[1].includes("/purchases/subscriptionsv2/tokens/tok-1"), calls[1]);
 });
 
 test("Play subscription verify reports whether Google already has it acknowledged", async () => {
@@ -38,7 +30,7 @@ test("Play subscription verify reports whether Google already has it acknowledge
   assert.equal(r.valid, true); assert.equal(r.kind, "subscription"); assert.equal(r.acknowledged, false);
 });
 
-test("acknowledge: subscriptions are acknowledged, the Thesis pass is consumed, failures never throw", async () => {
+test("acknowledge: every product, the Thesis pass included, is acknowledged as a subscription; failures never throw", async () => {
   const env = await playEnv(); const posts = [];
   let status = 204;
   const fetchFn = async (url, opts) => { if (url.includes("oauth2")) return oauth; posts.push({ url, method: opts && opts.method }); return { ok: status < 300, status }; };
@@ -46,7 +38,7 @@ test("acknowledge: subscriptions are acknowledged, the Thesis pass is consumed, 
   assert.equal(r.ok, true);
   assert.ok(posts[0].url.endsWith("/purchases/subscriptions/in.stewardmd.rmd.starter/tokens/s1:acknowledge")); assert.equal(posts[0].method, "POST");
   r = await realIap.acknowledgeGooglePlay(env, { productId: "in.stewardmd.rmd.thesis", purchaseToken: "p1" }, { fetch: fetchFn });
-  assert.ok(posts[1].url.endsWith("/purchases/products/in.stewardmd.rmd.thesis/tokens/p1:consume"));
+  assert.ok(posts[1].url.endsWith("/purchases/subscriptions/in.stewardmd.rmd.thesis/tokens/p1:acknowledge"));
   status = 500;
   r = await realIap.acknowledgeGooglePlay(env, { productId: "in.stewardmd.rmd.starter", purchaseToken: "s2" }, { fetch: fetchFn });
   assert.deepEqual(r, { ok: false, reason: "play-ack-500" });

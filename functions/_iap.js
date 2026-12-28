@@ -75,11 +75,6 @@ export async function verifyPurchase(env, purchase, io) {
   } catch (e) { return { configured: true, valid: false, reason: "verify-error" }; }
 }
 
-// Play one-time products (not subscriptions). Today only the ResearchMD Thesis pass.
-export function isPlayOneTimeProductId(productId) {
-  return /^in\.stewardmd\.rmd\.thesis$/.test(String(productId || ""));
-}
-
 async function playAccessToken(env, fetchFn) {
   let sa; try { sa = JSON.parse(env.GOOGLE_PLAY_SA_JSON); } catch (e) { return { reason: "bad-sa-json" }; }
   if (!sa.client_email || !sa.private_key) return { reason: "bad-sa-json" };
@@ -101,8 +96,8 @@ function playBase(env) {
   return "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/" + encodeURIComponent(env.GOOGLE_PLAY_PACKAGE) + "/purchases/";
 }
 
-// Google Play: subscriptions via purchases.subscriptionsv2.get (ACTIVE / IN_GRACE => valid);
-// one-time products via purchases.products.get (purchaseState 0 => valid). The OAuth token is minted from
+// Google Play: every ResearchMD product is a subscription (the Thesis pass is a 12-month prepaid plan), checked
+// via purchases.subscriptionsv2.get (ACTIVE / IN_GRACE => valid). The OAuth token is minted from
 // GOOGLE_PLAY_SA_JSON (RS256 JWT bearer grant, androidpublisher scope).
 async function verifyGooglePlay(env, purchase, fetchFn) {
   const token = purchase && (purchase.purchaseToken || purchase.receipt);
@@ -110,22 +105,6 @@ async function verifyGooglePlay(env, purchase, fetchFn) {
   const at = await playAccessToken(env, fetchFn);
   if (!at.token) return { configured: true, valid: false, reason: at.reason };
   const auth = { headers: { Authorization: "Bearer " + at.token } };
-  if (isPlayOneTimeProductId(purchase.productId)) {
-    const pr = await fetchFn(playBase(env) + "products/" + encodeURIComponent(purchase.productId) + "/tokens/" + encodeURIComponent(token), auth);
-    const pd = await pr.json();
-    if (!pr.ok) return { configured: true, valid: false, reason: "play-lookup-failed" };
-    return {
-      configured: true,
-      valid: pd.purchaseState === 0,
-      expiresAt: null,
-      source: "google-play",
-      kind: "product",
-      state: "PURCHASE_STATE_" + pd.purchaseState,
-      acknowledged: pd.acknowledgementState === 1 || pd.consumptionState === 1,
-      obfuscatedExternalAccountId: pd.obfuscatedExternalAccountId || null,
-      productId: pd.productId || purchase.productId
-    };
-  }
   const sr = await fetchFn(playBase(env) + "subscriptionsv2/tokens/" + encodeURIComponent(token), auth);
   const sd = await sr.json();
   if (!sr.ok) return { configured: true, valid: false, reason: "play-lookup-failed" };
@@ -146,8 +125,7 @@ async function verifyGooglePlay(env, purchase, fetchFn) {
 }
 
 /* Tell Google a verified purchase was granted. Play refunds a purchase that is not acknowledged within 3
- * days. Subscriptions are acknowledged; one-time products are consumed (consuming also acknowledges and
- * lets the doctor buy another Thesis pass later). Returns { ok, reason? }; never throws. The verify route
+ * days. Returns { ok, reason? }; never throws. The verify route
  * calls this again whenever the same token comes back, so a failed call is retried on the next verify. */
 export async function acknowledgeGooglePlay(env, purchase, io) {
   io = io || {};
@@ -159,9 +137,7 @@ export async function acknowledgeGooglePlay(env, purchase, io) {
     if (!iapConfigured(env, "google")) return { ok: false, reason: "not-configured" };
     const at = await playAccessToken(env, fetchFn);
     if (!at.token) return { ok: false, reason: at.reason };
-    const oneTime = isPlayOneTimeProductId(productId);
-    const url = playBase(env) + (oneTime ? "products/" : "subscriptions/") + encodeURIComponent(productId) +
-      "/tokens/" + encodeURIComponent(token) + (oneTime ? ":consume" : ":acknowledge");
+    const url = playBase(env) + "subscriptions/" + encodeURIComponent(productId) + "/tokens/" + encodeURIComponent(token) + ":acknowledge";
     const r = await fetchFn(url, { method: "POST", headers: { Authorization: "Bearer " + at.token, "Content-Type": "application/json" }, body: "{}" });
     return r.ok ? { ok: true } : { ok: false, reason: "play-ack-" + r.status };
   } catch (e) { return { ok: false, reason: "ack-error" }; }
