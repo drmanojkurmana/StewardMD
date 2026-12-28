@@ -84,15 +84,21 @@ test("a web page that is refused every file counts it; one byte, or no internet,
 
 test("one tool at a time: its own words for the first departments, every shown tool in a doctor's day once, and kits as in the app", async () => {
   const W = await import("data:text/javascript," + encodeURIComponent(src("why.js"))), names = [...src("data.js").split("export const ROOMS")[0].matchAll(/\['([a-z0-9]+)', '([^']+)'\]/g)].map((m) => [m[1], m[2]]), of = Object.fromEntries(names);
-  const day = W.DAY.flatMap((d) => d.k); assert.deepEqual([...day].sort(), names.map((x) => x[1]).filter((n) => n !== "Bedside dosing" && n !== "Review content").sort(), "a doctor's day holds every tool once"); assert.match(src("data.js"), /'Bedside dosing', 'Review content', 'KardiQ X AI', 'ThoreX AI', 'SknX AI', 'FundX AI', \.\.\.\(ios\(\) \? \['Neonatal'\]/);
+  const day = W.DAY.flatMap((d) => d.k); assert.deepEqual([...day].sort(), names.map((x) => x[1]).filter((n) => n !== "Bedside dosing" && n !== "Review content").sort(), "a doctor's day holds every tool once"); assert.match(src("data.js"), /'Bedside dosing', 'Review content', 'KardiQ X AI', 'ThoreX AI', 'SknX AI', 'FundX AI', 'OncoTree', 'Cancer Staging', \.\.\.\(ios\(\) \? \['Neonatal'\]/);
   for (const s of ["Internal Medicine", "Neurology"]) for (const a of P.toolsFor("resident", s).slice(0, 3)) { const w = W.WHY[of[a]]; assert.ok(w && w.when.length === 2 && w.does && w.get && w.tag, s + ": " + of[a]); }
   for (const n in W.WHY) assert.ok(day.includes(n), n); const kits = src("kits.js"); assert.ok(kits.includes(P.toolsFor("resident", "Neurology").slice(0, 3).map((a) => of[a]).join("', '")) || P.toolsFor("resident", "Neurology").slice(0, 3).every((a) => kits.includes(of[a])), "run: node kits.mjs");
 });
 test("the emergency and ward tools open the app's own files, and none is still marked unfinished", () => {
   const js = src("own-tools.js"); assert.doesNotMatch(js, /wip: 1/);
-  for (const n of ["Code Blue", "Insulin", "Electrolytes", "Bedside tools", "Neonatal", "Ward Sync", "ICU and Ward", "SURGx", "Drugs", "Scan Meds"]) assert.ok(js.includes(`'${n}': { box: '`), n);
+  for (const n of ["Code Blue", "Insulin", "Electrolytes", "Bedside tools", "Neonatal", "Ward Sync", "ICU and Ward", "SURGx", "Drugs", "Scan Meds", "ONCQIS"]) assert.ok(js.includes(`'${n}': { box: '`), n);
   for (const [, l] of js.matchAll(/seq\(\[([^\]]+)\]\)/g)) for (const [, f] of l.matchAll(/'([^']+)'/g)) assert.ok(rd(f).length, f);
   assert.doesNotMatch(js, /ghisDisconnect/); assert.match(rd("neo-flags.js"), /function held\(\)[^}]*=== "ios"/);
+});
+test("Start Case and ONCQIS say what the app's own pages say", () => {
+  const abm = rd("kb/clinical-protocols/acute-bacterial-meningitis.json"), t = src("tries.js"); assert.ok(abm.includes("cultures, dexamethasone and antibiotics first, then CT, then LP if safe") && t.includes("Cultures, dexamethasone and antibiotics first, then CT, then LP if safe"));
+  assert.ok(abm.includes("never delay the first dose for LP or imaging") && t.includes("Never delay the first dose for LP or imaging"));
+  const o = JSON.parse(rd("kb/oncotree/colorectal.json")), n = (i) => o.nodes.find((x) => x.id === i), own = src("own-tools.js"); assert.match(o.subtitle, /NCCN Colon Cancer Version 3\.2026/); assert.ok(own.includes("NCCN Colon 3.2026"));
+  for (const [i, k] of [["n_colon_mmr", "pmmr"], ["n_colon_stage_pmmr", "s3"], ["n_colon_iii_idea", "low"]]) assert.ok(n(i).options.some((x) => x.id === k) && own.includes(`[data-ot-opt=${k}]`)); assert.match(n("n_tx_colon_iii_low").title, /CAPOX 3 months \(preferred\)/);
 });
 test("Skip on the loading screen: hidden at first, one minute, and gone when everything is there", () => {
   const js = rd("onboard-3d.js"); assert.match(js, /SKIP_MS = 60000/); assert.match(js, /data-skip style='visibility:hidden'/); assert.doesNotMatch(src("main.js"), /data-act="(?:quit|other)"/);
