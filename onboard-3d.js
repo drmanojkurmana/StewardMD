@@ -221,8 +221,8 @@
     f.style.clipPath = f.style.webkitClipPath = "circle(0px at " + cx + "px " + cy + "px)"; void f.offsetWidth;
     f.style.transition = "clip-path " + MS + "ms " + EASE + " 160ms,-webkit-clip-path " + MS + "ms " + EASE + " 160ms";
     f.style.clipPath = f.style.webkitClipPath = "circle(" + R + "px at " + cx + "px " + cy + "px)";
-    G.requestAnimationFrame(function step(t) {
-      if (box !== b) return; t0 = t0 || t; var u = Math.max(0, Math.min(1, (t - t0 - 120) / MS)), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2, a = last = to() || last;
+    G.requestAnimationFrame(function step() {
+      if (box !== b) return; var t = G.performance.now(); t0 = t0 || t; var u = Math.max(0, Math.min(1, (t - t0 - 120) / MS)), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2, a = last = to() || last;
       m.style.transform = "translate(" + (a.x - cx) * e / Z + "px," + (a.y - cy) * e / Z + "px) rotate(" + (a.turn || 0) * e + "rad) scale(" + (1 + (a.h / Z / (ink || 88) - 1) * e) + ")";
       if (t - t0 < MS + 120) return G.requestAnimationFrame(step);
       if (!m.done) { m.done = t; try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.light) G.SMD_HAPTICS.light(); } catch (x) {} }

@@ -14,7 +14,7 @@
  * All files stand one after another and are cut into 512 KB parts. A part's name is the hash of its bytes, so an older app keeps
  * reading its own parts, a new one never mixes with them, and an unchanged part is never sent twice. */
 import fs from "node:fs"; import path from "node:path"; import { createHash } from "node:crypto"; import { fileURLToPath } from "node:url";
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), FROM = path.join(ROOT, "vault/design/onboarding-3d-real/app/onboard-3d"), LIST = path.join(ROOT, "onboard-3d-pack.json");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), FROM = process.env.OB3D_FROM || path.join(ROOT, "vault/design/onboarding-3d-real/app/onboard-3d"), LIST = path.join(ROOT, "onboard-3d-pack.json");
 const PART = +process.env.OB3D_PART || 524288, BUCKET = "stewardmd-public-media", PREFIX = "onboard-3d/", LIVE = "https://media.stewardmd.in/" + PREFIX;
 const TAB = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
 export const crc32 = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = TAB[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
