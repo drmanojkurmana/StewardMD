@@ -306,7 +306,7 @@ def gardenedge():
     bn = fabric('#0f5c52', 'banner', 300, .9)
     with since() as g3:
         for s in (-1, 1):
-            for y in (-9.3, -19.3): tube([(s*3.0, y, 2.98), (s*3.62, y, 2.98)], .012, ir, fine=0); grid(.50, .92, 8, 14, lambda u, v: Vector((u*.5+s*3.35, y+.012*sin((v+.5)*5+s)*(.5-v), 2.50+v*.92)), bn); mark(.30, (s*3.35, y-.022, 2.56), (pi/2, 0, 0), True, .002)
+            for y in (-9.3, -19.3): tube([(s*3.0, y, 2.98), (s*3.62, y, 2.98)], .012, ir, fine=0); grid(.50, .92, 8, 14, lambda u, v: Vector((u*.96+s*3.33, y+.012*sin((v+.5)*5+s)*(.5-v), 2.50+v*.92)), bn); mark(.36, (s*3.33, y-.022, 2.56), (pi/2, 0, 0), True, .002)
     for o in g.objs+g3.objs: o.visible_shadow = False
     for o in g.objs: o.visible_diffuse = o.visible_glossy = o.visible_volume_scatter = False
 _gg = gh_gold
