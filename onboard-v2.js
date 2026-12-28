@@ -379,7 +379,7 @@
   }
   /* Handovers (onboard-flow.js, owner 2026-12-05 "dots morph"): a screen that leaves turns into dots that the
      next screen, story or demo picks up; a screen that renders while dots are in flight gathers them. */
-  function leave() { try { if (G.SMD_FLOW) G.SMD_FLOW.releaseEl(_root); } catch (e) {} _root.style.display = "none"; }
+  function leave() { try { if (G.SMD_FLOW && _root.firstElementChild) G.SMD_FLOW.releaseEl(_root); } catch (e) {} _root.style.display = "none"; }
   function frame(o) {
     if (S && S.pre) o.skip = false;
     var plan = stepsPlan(), idx = plan.indexOf(S.step);
@@ -1245,6 +1245,14 @@
       }, card ? 450 : 0);
     })();
   }
+  // The welcome now starts behind the start-up logo, so the sign-in screen it leads to can still leave the page (signed in
+  // another way, or a harness that strips the first-run screens): then it goes too, quietly, and marks nothing as done.
+  function dropPre() {
+    try { if (G.SMD_OB3D) G.SMD_OB3D.close(); } catch (e) {}
+    if (_root) { _root.remove(); _root = null; } whOff(); if (_bar) { _bar.remove(); _bar = null; }
+    D.documentElement.classList.remove("smd-ob2pre"); D.body.style.overflow = ""; S = null;
+    try { if (G.SMD_FLOW) G.SMD_FLOW.stage(false); } catch (e) {}
+  }
   // Hand over to sign-in: the landing's disclaimer first when it has not been accepted on this phone,
   // otherwise the sign-in screen itself.
   function toSignIn() {
@@ -1256,20 +1264,29 @@
     var g = D.getElementById("accountGate"); if (g) g.classList.remove("hidden");
   }
   // Start once the boot splash and the brand intro are gone, only when nobody is signed in.
+  // The 3D tour's opening carries the start-up logo on (onboard-3d.js, owner 2026-12-28): it goes up behind the start-up screen,
+  // so its download starts at once and nothing shows in between, and the quote screen is left out on that way in.
+  function opens3d() { try { var O = G.SMD_OB3D; return !!(O && O.full && O.full() && personaOn() && O.can()); } catch (e) { return false; } }
+  function free() { try { if (G.__smdOb3w && G.__smdOb3w !== "no") { G.__smdOb3w = "no"; var st = D.querySelector("style[data-smd=one-opening]"); if (st) st.remove(); } } catch (e) {} }   // and the quote screen comes back: this phone opens as it did before   // the start-up screen need not wait for it
   function watchPre() {
     var n = 0, iv = 0;
     function tick() {
       n++;
       var done = preDoneNow();
       if (done || accountSignedIn() || flag() === "0" || n > 1800) return stop();
-      if (isShown("smdBootSplash") || isShown("introPoster")) return;
+      var over = opens3d() && !!D.getElementById("accountGate"); if (!over) free();
+      if (!over && (isShown("smdBootSplash") || isShown("introPoster"))) return;
       // It leads to sign-in: with no sign-in screen in the page (a harness that strips the first-run
       // screens to test one view) there is nothing to lead to, so it does not start.
       if (!D.getElementById("accountGate")) return;
       if (G.SMD_STORY && G.SMD_STORY.playing && G.SMD_STORY.playing()) return;
-      stop(); runPre();
+      stop(over);
+      if (over) { var ip = D.getElementById("introPoster"), sk = D.getElementById("introPosterSkip"); if (ip) ip.classList.add("hidden"); try { if (sk) sk.click(); } catch (e) {} }
+      runPre();
+      if (over) lead = setInterval(function () { if (!preActive()) return clearInterval(lead); if (!D.getElementById("accountGate")) { clearInterval(lead); dropPre(); } }, 200);
     }
-    function stop() { clearInterval(iv); try { G.removeEventListener("smd:intro-out", tick); } catch (e) {} try { if (!_root && G.SMD_FLOW && G.SMD_FLOW.uncover) G.SMD_FLOW.uncover(); } catch (e) {} }
+    var lead = 0;
+    function stop(over) { clearInterval(iv); if (!over) free(); try { G.removeEventListener("smd:intro-out", tick); } catch (e) {} try { if (!_root && G.SMD_FLOW && G.SMD_FLOW.uncover) G.SMD_FLOW.uncover(); } catch (e) {} }
     // The intro announces it is leaving, so onboarding starts that moment and covers it (no landing between).
     try { G.addEventListener("smd:intro-out", tick); } catch (e) {}
     iv = setInterval(tick, 100);

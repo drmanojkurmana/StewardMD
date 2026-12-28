@@ -36,7 +36,7 @@ test("every specialty in the profile list maps to a family with a story and a de
 test("the specialty's own module comes first", () => {
   const first = (r, s) => P.toolsFor(r, s)[0];
   assert.equal(first("resident", "Ophthalmology"), "ophthalmos");
-  assert.equal(first("resident", "Orthopaedics"), "surgx");
+  assert.equal(first("resident", "Orthopaedics"), "osteon");
   assert.equal(first("resident", "Anaesthesiology"), "narke");
   assert.equal(first("consultant", "Obstetrics & Gynaecology"), "tokos");
   assert.equal(first("resident", "Neonatology"), "neo");

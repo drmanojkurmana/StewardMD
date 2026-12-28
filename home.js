@@ -12584,8 +12584,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     var _sh = document.getElementById("hvSheet"); if (_sh) _sh.style.zoom = _inv;
     var _scr = document.getElementById("hvScrim"); if (_scr) _scr.style.zoom = _inv;
     // Launch logo (owner 2026-12-07): the native launch logo is drawn at 107 pt, 64.8 pt above centre. The boot splash
-    // it hands over to stays out of the app zoom so the two line up and the logo does not shrink when this runs.
-    var _sb = document.getElementById("smdBootSplash"); if (_sb && _sb.classList.contains("sbs-held")) _sb.style.zoom = _inv;
+    // it hands over to stays out of the app zoom so the two line up and the logo does not shrink when this runs
+    // (owner 2026-12-28: held or not; the native hand-over drops sbs-held before this runs, and a 390 px phone shrank it 5%).
+    var _sb = document.getElementById("smdBootSplash"); if (_sb) _sb.style.zoom = _inv;
   }
   window.SMD_ZOOM = { prep: prepZoomD, now: zoomOfD, apply: zoomNowD };
   try {

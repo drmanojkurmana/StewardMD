@@ -1,9 +1,60 @@
 // The 3D onboarding's app side (onboard-3d.js): who gets it, what is accepted from its frame, and that it is wired and shipped.
-import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { createRequire } from "node:module";
+import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync, readdirSync } from "node:fs"; import { createRequire } from "node:module";
 const req = createRequire(import.meta.url), O = req("../onboard-3d.js"), P = req("../onboard-persona.js"), rd = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
-test("the off switch wins, and a phone that cannot draw it never gets it", () => {
-  assert.equal(O.allowed(null, { webgl2: true }), true); assert.equal(O.allowed("0", { webgl2: true }), false); assert.equal(O.allowed("1", { webgl2: false }), false);
-  assert.equal(O.allowed(null, { webgl2: true, memory: 2 }), false); assert.equal(O.allowed(null, { webgl2: true, memory: 4 }), true); assert.equal(O.allowed(null, { webgl2: true, still: true }), false);
+import { pack, crc32 } from "../tools/onboard-3d-media.mjs";
+const V = "vault/design/onboarding-3d-real/", ob = (f) => new URL("../" + V + "app/onboard-3d/" + f, import.meta.url), src = (f) => rd(V + "src/" + f), LIST = JSON.parse(rd("onboard-3d-pack.json"));
+test("who gets it: not when switched off, without 3D graphics or on a phone with little memory", () => {
+  const good = { webgl2: true, memory: 8 }; assert.equal(O.allowed(null, good), true); assert.equal(O.allowed("0", good), false); assert.equal(O.allowed(null, { webgl2: true }), true);
+  assert.equal(O.allowed(null, { webgl2: false }), false); assert.equal(O.allowed("1", { webgl2: false }), false); assert.equal(O.allowed(null, { webgl2: true, memory: 2 }), false); assert.equal(O.allowed("1", { webgl2: true, memory: 2 }), true);
+});
+test("every building, room and corridor the page can walk into is in the app, whole", () => {
+  const main = src("main.js"), rooms = src("data.js").match(/ROOMS = \{[\s\S]*?\};/)[0], dirs = new Set(readdirSync(ob("")).filter((d) => d !== "models"));
+  const want = new Set([...[...(main.match(/walkFor = \{[^}]*\}/)[0] + main.match(/WING = \{[^}]*\}/)[0]).matchAll(/'([a-z][a-z-]+)'(?!:)/g)].map((m) => m[1]), ...[...rooms.matchAll(/: \['([a-z]+)', '[^']*'(?:, '([a-z]+)')?/g)].flatMap((m) => m.slice(1).filter(Boolean)), "duty"]);
+  assert.ok(want.size >= 27, "the page names its places: " + [...want]); for (const w of want) assert.ok(dirs.has(w), "place missing from onboard-3d/: " + w);
+  for (const d of dirs) { const J = JSON.parse(readFileSync(ob(d + "/place.json"), "utf8")), light = readFileSync(ob(d + "/light.bin")), end = Math.max(...Object.values(J.pack).map(([a, n]) => a + n));
+    assert.equal(J.bin, 1, d); assert.equal(light.length, end, d + ": light.bin is cut short"); assert.equal(readFileSync(ob(d + "/shapes.bin")).length, J.size["shapes.bin"], d);
+    for (const k in J.keys) for (const f of [`v-${k}.webp`, `z-${k}.webp`]) { const [a, n] = J.pack[f]; assert.equal(light.toString("latin1", a, a + 4), "RIFF", d + " " + f); assert.ok(n > 60, d + " " + f); } }
+});
+test("every tool in the app has its own real object, and the six buildings are there", () => {
+  const has = new Set(readdirSync(ob("models"))), h = rd("home.js"), a0 = h.indexOf("var HOME_TOOLS = ["), app = [...h.slice(a0, h.indexOf("\n  ];", a0)).matchAll(/^\s*\{ act: "(\w+)"/gm)].map((m) => m[1]);
+  const acts = [...src("data.js").split("export const ROOMS")[0].matchAll(/\['([a-z0-9]+)', '[^']+'\]/g)].map((m) => m[1]); assert.deepEqual([...acts].sort(), [...app].sort(), "every tool in the app has its place here");
+  for (const a of app) for (const f of [`t-${a}2.bin`, `t-${a}.webp`, `t-${a}_sh.webp`]) assert.ok(has.has(f), f);
+  for (const b of ["college", "hospital", "hospnight", "phc", "tower", "clinic", "cancer"]) for (const f of [b + "2.bin", b + ".webp", b + "_env.webp"]) assert.ok(has.has(f), f);
+});
+const P0 = pack();
+test("the app ships only the list of the 3D files; the list is the one of these very files", () => {
+  assert.deepEqual(LIST, JSON.parse(JSON.stringify(P0.list)), "run: node tools/onboard-3d-media.mjs"); assert.ok(LIST.total < 75e6);
+  const b = rd("scripts/build-www.sh"); assert.match(b, /for f in index\.html onboard-3d\.html onboard-3d-world\.html onboard-3d-pack\.json /); assert.doesNotMatch(b, /cp -R onboard-3d\//);
+  assert.equal(O.crc32(Buffer.from("123456789")), 0xcbf43926); assert.equal(crc32(Buffer.from("123456789")), 0xcbf43926);
+});
+// a pretend phone and server: serve(name, try number) -> bytes, or an error
+function phone(serve, cache = new Map()) {
+  const tries = {}, told = [], env = { base: "", online: () => env.net !== false, tell: (s) => told.push(s), wait: (ms, f) => setTimeout(f, ms >= 20000 ? 400 : 1), clear: clearTimeout, asked: 0,
+    cache: { match: async (k) => (cache.has(k) ? new Response(cache.get(k)) : undefined), put: async (k, r) => { cache.set(k, await r.arrayBuffer()); }, keys: async () => [...cache.keys()].map((url) => ({ url })), delete: async (r) => cache.delete(r.url || r) } };
+  env.fetches = [async (u) => { env.asked++; const n = u.replace(".bin", ""), k = LIST.parts.findIndex((p) => p[0] === n); tries[n] = (tries[n] || 0) + 1; return serve(k, tries[n]); }];
+  return { env, told, cache, load: O.makeLoad(LIST, env) };
+}
+const good = (k) => new Response(P0.data[k]);
+test("everything is downloaded and checked, the bar never goes back, and a second visit downloads nothing", async () => {
+  const a = phone(good); await a.load.start(); assert.equal(a.load.got(), LIST.total); assert.equal(a.env.asked, LIST.parts.length);
+  let was = 0; for (const s of a.told) { assert.ok(s.got >= was, "the bar went back"); was = s.got; } assert.equal(was, LIST.total);
+  for (const f of ["college/light.bin", "college/place.json", "models/t-askai.webp"]) assert.ok(Buffer.from(await a.load.file(f)).equals(readFileSync(ob(f))), f);
+  await assert.rejects(a.load.file("nothing/place.json")); await assert.rejects(a.load.file("constructor"));
+  a.cache.set("https://stewardmd.in/__smd_ob3d/old", new ArrayBuffer(4)); const b = phone(good, a.cache); await b.load.start(); assert.equal(b.env.asked, 0); assert.equal(b.told.at(-1).need, 0); b.load.tidy(); await new Promise((r) => setTimeout(r, 20)); assert.ok(!a.cache.has("https://stewardmd.in/__smd_ob3d/old"));
+});
+test("wrong bytes, a dropped line and a silent server are tried again; what is already there is kept", async () => {
+  const cut = (k) => new Response(P0.data[k].subarray(0, 1000)), bent = (k) => { const b = Buffer.from(P0.data[k]); b[7] ^= 1; return new Response(b); };
+  const a = phone((k, t) => { if (t > 1) return good(k); if (k % 9 === 1) return cut(k); if (k % 9 === 2) return bent(k); if (k % 9 === 3) throw new Error("line dropped"); if (k === 4) return new Response(new ReadableStream({ start(c) { c.enqueue(new Uint8Array(P0.data[k].subarray(0, 500))); } })); if (k % 9 === 5) return new Response("", { status: 503 }); return good(k); });
+  await a.load.start(); assert.equal(a.load.got(), LIST.total); assert.ok(a.told.some((s) => s.trouble === "lost")); for (const [k, v] of a.cache) assert.equal(crc32(new Uint8Array(v)), LIST.parts.find((p) => k.endsWith(p[0]))[2]);
+  a.cache.delete("https://stewardmd.in/__smd_ob3d/" + LIST.parts[5][0]); const b = phone(good, a.cache); await b.load.start(); assert.equal(b.env.asked, 1, "it carries on where it stopped");
+});
+test("no internet: it says so and never starts; it finishes by itself when the internet is back", async () => {
+  let net = false, over = false; const a = phone((k) => { if (!net) throw new Error("offline"); return good(k); }); a.env.net = false; const p = a.load.start().then(() => { over = true; }); await new Promise((r) => setTimeout(r, 150)); assert.equal(over, false); assert.equal(a.told.at(-1).trouble, "offline"); net = true; a.env.net = true; await p; assert.equal(a.load.got(), LIST.total);
+  const c = phone(() => { throw new Error("x"); }); const q = c.load.start(); setTimeout(() => c.load.stop(), 20); await assert.rejects(q); const n = c.env.asked; await new Promise((r) => setTimeout(r, 60)); assert.ok(c.env.asked <= n + 4, "Skip stops the download");
+});
+test("the role never changes by itself, and Ask MaiK is in every toolkit", () => {
+  const m = src("main.js"); for (const x of m.matchAll(/setInterval\([\s\S]{0,900}?, \d+\)/g)) assert.ok(!/setRole\(|turn\(/.test(x[0]), "a timer changes the role");
+  for (const r of P.ROLES) for (const s of P.needsSpecialty(r.id) ? P.TOP_SPECS : [""]) assert.ok(P.toolsFor(r.id, s).includes("askai"), r.id + " " + s);
 });
 test("only known roles and plain act ids come through", () => {
   assert.equal(O.clean(null), null); assert.equal(O.clean({ role: "admin" }), null);
@@ -12,13 +63,21 @@ test("only known roles and plain act ids come through", () => {
 });
 test("its roles, specialties and tools are the app's own", () => {
   assert.deepEqual([...O.ROLES].sort(), P.ROLES.map((r) => r.id).sort());
-  const html = rd("onboard-3d.html"); for (const s of P.TOP_SPECS) assert.ok(html.includes(s), s + " is missing from the 3D page");
+  const html = rd("onboard-3d-world.html"); for (const s of P.TOP_SPECS) assert.ok(html.includes(s), s + " is missing from the 3D page");
 });
-test("it is loaded before onboard-v2.js, bundled, and the shipped page is the built one", () => {
-  const ix = rd("index.html"), a = ix.indexOf('"/onboard-3d.js?v='), b = ix.indexOf('"/onboard-v2.js?v='); assert.ok(a > 0 && a < b);
-  assert.match(rd("scripts/build-www.sh"), /for f in index\.html onboard-3d\.html /); assert.equal(rd("onboard-3d.html"), rd("vault/design/onboarding-3d/StewardMD-3D.html"));
-  assert.match(rd("onboard-v2.js"), /n === 10 && open3d\(\)/); assert.match(rd("swipe-back.js"), /SMD_OB3D\.back\(\)/);
+test("it is loaded before onboard-v2.js, the new tour is on, and the first one is still there to go back to", () => {
+  const ix = rd("index.html"), a = ix.indexOf('"/onboard-3d.js?v='), b = ix.indexOf('"/onboard-v2.js?v='); assert.ok(a > 0 && a < b); assert.equal(O.WORLD, true); assert.match(O.SRC, /^\/onboard-3d-world\.html\?v=/); assert.match(O.LITE, /^\/onboard-3d\.html\?v=/);
+  assert.equal(rd("onboard-3d.html"), rd("vault/design/onboarding-3d/StewardMD-3D.html")); assert.match(rd("onboard-v2.js"), /n === 10 && open3d\(\)/); assert.match(rd("swipe-back.js"), /SMD_OB3D\.back\(\)/);
+});
+test("the opening is one picture: no quote screen in between, no gold swarm in the capsule, and signed-in clinicians do not wait", () => {
+  const ix = rd("index.html"); assert.match(ix, /__smdOb3w="wait"/); assert.match(ix, /one-opening/); assert.match(ix, /ac\.type!=="guest"/); assert.match(rd("onboard-v2.js"), /__smdOb3w = "no"/);
+  assert.doesNotMatch(src("main.js"), /burst\('(?:burst|jar)'\)/); assert.match(src("stage.js"), /dustS = \{ mode: 'jar', stir: 0, vis: 0 \}/);
 });
 test("nothing in the page loads from the network, and no em-dash is shown", () => {
-  const html = rd("onboard-3d.html"); assert.doesNotMatch(html, /<(?:script|img|link)[^>]+(?:src|href)="https?:/); assert.ok(!html.includes("\u2014"), "em-dash");
+  const html = rd("onboard-3d-world.html") + rd("onboard-3d.js"); assert.doesNotMatch(html, /<(?:script|img|link)[^>]+(?:src|href)="https?:/); assert.ok(!html.includes("\u2014"), "em-dash");
+});
+
+test("a web page that is refused every file counts it; one byte, or no internet, starts the count again", () => {
+  const f = O.refused; let n = 0; for (let i = 0; i < 8; i++) n = f({ trouble: "lost", got: 0 }, n); assert.equal(n, 8);
+  assert.equal(f({ trouble: "lost", got: 5 }, 7), 0); assert.equal(f({ trouble: "offline", got: 0 }, 7), 0); assert.equal(f({ trouble: null, got: 0 }, 7), 0);
 });

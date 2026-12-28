@@ -107,7 +107,7 @@
     "Radiodiagnosis": ["atlas", "thorex"], "Respiratory Medicine": ["thorex", "narke"], "Nephrology": ["dosecalc", "electrolytes"],
     "Endocrinology": ["insulin"], "Infectious Diseases": ["antibiogram", "syndromes"], "Microbiology": ["antibiogram", "syndromes"],
     "Pharmacology": ["interactions", "drugmenu"], "Psychiatry": ["psyche", "drugmenu", "interactions"], "Anatomy": ["atlas"],
-    "Neonatology": ["neo"], "Emergency Medicine": ["codeblue", "icu"], "Critical Care Medicine": ["icu", "narke"],
+    "Orthopaedics": ["osteon"], "Neonatology": ["neo"], "Emergency Medicine": ["codeblue", "icu"], "Critical Care Medicine": ["icu", "narke"],
     "Ophthalmology": ["ophthalmos", "retinalscan"], "Anaesthesiology": ["narke"], "Otorhinolaryngology (ENT)": ["otos", "surgx"], "Obstetrics & Gynaecology": ["tokos"]
   };
   // What residents and consultants add: the thesis and logbook for residents, the patients after discharge for consultants.
@@ -130,7 +130,10 @@
     // Owner 2026-12-05: "add code blue story in all": every toolkit carries Code Blue, at most 7th (the toolkit
     // shows seven), and wowOrder() lifts it near the top of the list because it has a playable example.
     var list = uniq(own.slice(0, 3).concat(add, ["codeblue"], own.slice(3), EVERYDAY));
-    return list.slice(0, max || 8);
+    list = list.slice(0, max || 8);
+    // Owner 2026-12-27 ("fix all"): Ask MaiK is the one tool every doctor uses, so no toolkit goes without it.
+    if (list.indexOf("askai") < 0) list[list.length - 1] = "askai";
+    return list;
   }
 
   /* Pro, honestly: only features that are paid in the app today (onboard-v2.js BUDGET "P" items), worded for the
