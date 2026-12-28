@@ -109,10 +109,12 @@
   // de-identified-data consent is NOT on the gate — it's an opt-in in Settings ›
   // Privacy & Data Controls (default off), so consent stays specific + withdrawable.
   function openGate() {
-    if (_gateOpen) return;
     var ov = document.getElementById("consentOverlay");
+    if (_gateOpen && ov && ov.classList.contains("show")) return;
     if (ov) {
       _gateOpen = true;
+      // It is written inside #splash, which is invisible once the app is open: show it from the page itself.
+      try { if (ov.parentNode !== document.body) document.body.appendChild(ov); } catch (e) {}
       try { ov.style.zIndex = "10002"; } catch (e) {}   // above all sheets including #maikSheet (z-index 999)
       if (!ov.classList.contains("show")) {
         ov.setAttribute("aria-hidden", "false");
@@ -161,7 +163,7 @@
   }
 
   // ── cloud AI permission ─────────────────────────────────────────────────
-  // "1" allowed, "0" declined, unset = ask. Change the key name when the companies or the data change.
+  // "1" agreed on the first screen, "0" turned off in Settings, unset = not agreed yet. Change the key name when the companies or the data change.
   var AI_KEY = "smd_ai_cloud_ok1", _aiAsk = null, _aiTold = 0;
   var AI_RE = /\/api\/(?:(?:ai|thorex|sknx|fundx|kardiox)\/|retrieve(?:[\/?]|$)|verify-doctor(?:[\/?]|$)|research\/(?!.*extractions\/device).*(?:ai-draft|suggest|paper-card|topics|scibot|gap-check|read-any-paper|internal\/llm|\/jobs))/;
   var AI_SKIP = /\/api\/(?:ai\/(?:health|usage|status|admin|figures)|[a-z]+\/(?:health|feedback))(?:[\/?]|$)/;
@@ -169,37 +171,16 @@
   function aiState() { try { return localStorage.getItem(AI_KEY); } catch (e) { return null; } }
   function setAi(on) { try { localStorage.setItem(AI_KEY, on ? "1" : "0"); } catch (e) {} }
   function sendsToAi(url, method) { url = String(url || ""); return !/^(?:GET|HEAD|OPTIONS|DELETE)?$/i.test(method || "") && AI_RE.test(url) && !AI_SKIP.test(url); }
+  // The permission is the Privacy Notice the doctor accepts at login; its AI section says where the text goes
+  // (owner, 2026-12-28: no question of its own). Nobody has accepted yet: that login screen opens, and closing it sends nothing.
   function askAi() {
-    if (_aiAsk) return _aiAsk;
-    _aiAsk = new Promise(function (resolve) {
-      var D = document, back = D.activeElement, ov = D.createElement("div");
-      ov.id = "smdAiAsk";
-      ov.innerHTML = '<style>#smdAiAsk{position:fixed;inset:0;z-index:2147482500;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.55)}' +
-        '#smdAiAsk section{box-sizing:border-box;width:100%;max-width:460px;max-height:92vh;overflow:auto;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;background:var(--panel,#fff);color:var(--ink,#14202b);font:400 15px/1.5 var(--sans,system-ui)}' +
-        '@media(min-width:520px){#smdAiAsk{align-items:center}#smdAiAsk section{border-radius:16px}}' +
-        '#smdAiAsk h2{margin:0 0 8px;font:600 20px/1.3 var(--sans,system-ui);outline:none}#smdAiAsk p{margin:0 0 12px}#smdAiAsk b{font-weight:600}' +
-        '#smdAiAsk a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal,#0e6e63)}#smdAiAsk div{display:flex;gap:12px;margin-top:8px}' +
-        '#smdAiAsk button{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--teal,#0e6e63);font:600 16px var(--sans,system-ui);cursor:pointer;background:transparent;color:var(--teal,#0e6e63)}#smdAiAsk button[data-ok="1"]{background:#0e6e63;border-color:#0e6e63;color:#fff}</style>' +
-        '<section role="dialog" aria-modal="true" aria-labelledby="smdAiAskT"><h2 id="smdAiAskT" tabindex="-1">Allow cloud AI?</h2>' +
-        '<p>This feature sends what you enter to outside AI companies so they can prepare the answer.</p>' +
-        '<p><b>What is sent:</b> your questions and case details, photos and documents you choose, and voice recordings that this device cannot turn into text.</p>' +
-        '<p><b>Who receives it:</b> Runware, which runs OpenAI, Google Gemini and DeepSeek models. Google Cloud Vertex AI and Groq handle some requests.</p>' +
-        '<p>Leave out patient names and ID numbers. Tools that work offline do not need this.</p>' +
-        '<p>You can change this in Settings, Safety and clinical.</p>' +
-        '<a href="https://stewardmd.in/privacy" target="_blank" rel="noopener">Privacy Policy</a>' +
-        '<div><button type="button" data-ok="0">Not now</button><button type="button" data-ok="1">Allow</button></div></section>';
-      function done(ok) { setAi(ok); _aiAsk = null; ov.remove(); try { back.focus(); } catch (e) {} resolve(ok); }
-      ov.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-ok]"); if (b) done(b.getAttribute("data-ok") === "1"); });
-      ov.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") { e.stopPropagation(); return done(false); }
-        if (e.key !== "Tab") return;
-        var f = ov.querySelectorAll("a,button"), first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && (D.activeElement === first || D.activeElement.id === "smdAiAskT")) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && D.activeElement === last) { e.preventDefault(); first.focus(); }
+    if (!_aiAsk) {
+      _aiAsk = getConsent().then(function (rec) {
+        if (rec && rec.consentAcceptedAt) { setAi(true); return true; }
+        return new Promise(function (resolve) { _pending.push(function () { resolve(aiState() === "1"); }); openGate(); });
       });
-      D.body.appendChild(ov);
-      try { ov.querySelector("h2").focus(); } catch (e) {}
-    });
+      _aiAsk.then(function () { _aiAsk = null; });
+    }
     return _aiAsk;
   }
   function aiToast(m) { try { (window.SMD_toast || window.toast)(m); } catch (e) {} }
@@ -254,6 +235,7 @@
         sb.__consentHooked = true;
         sb.addEventListener("click", function () {
           try { recordConsent(false); } catch (e) {}   // optional consent → Settings, default off
+          if (aiState() !== "0") setAi(true);           // accepting the Privacy Notice covers cloud AI; an Off chosen in Settings stays
           closeGate();                                  // hide the splash overlay
           resolveAll(true);                             // release any AI/entry waiters
         });
@@ -263,6 +245,10 @@
       if (cx && !cx.__consentHooked) {
         cx.__consentHooked = true;
         cx.addEventListener("click", function () { closeGate(); resolveAll(false); });
+        // Tapping outside or Escape hides the screen too (index.html): release the waiters, or MaiK would wait forever.
+        var ovl = document.getElementById("consentOverlay"), away = function () { if (_gateOpen || _pending.length) { closeGate(); resolveAll(false); } };
+        if (ovl) ovl.addEventListener("click", function (e) { if (e.target === ovl) away(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") away(); });
       }
     } catch (e) {}
     // Attach to auth state so the gate appears right after sign-in.

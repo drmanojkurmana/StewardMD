@@ -1288,6 +1288,7 @@ html.smd-splash-v2 #splash .splash-module-pill{
           <button type="button" class="splash-foot-link" onclick="openModal('termsModal')">Read Terms &amp; Conditions</button> ·
           <button type="button" class="splash-foot-link" onclick="openModal('privacyModal')">Privacy Policy</button>
         </div>
+        <p class="splash-ack-note" style="margin:10px 0 0;font-size:12px;line-height:1.5;text-align:center;color:#475569">AI features use outside services. Please read our Privacy Policy.</p>
         <button class="splash-continue-btn" id="splashContinueBtn" disabled>I Accept &amp; Continue</button>
       </div>
     </div>
@@ -2213,7 +2214,7 @@ window.openExternal = function (u) {
       <p>We do <strong>not</strong> use advertising, analytics, or crash-reporting trackers/SDKs; we do <strong>not</strong> sell or rent your data or build ad profiles; and we do <strong>not</strong> use your clinical inputs or patient data to train AI models.</p>
 
       <div class="smd-modal-section">AI features (optional)</div>
-      <p>MaiK explanations send the content you submit to a language-model provider (by default Google Cloud Vertex AI or Runware; some requests use Groq or another configured provider) only to generate the response; it is not stored by us and not used to train models. "AI Vision" (ICU) reads the photo <strong>entirely on your device</strong> (the image never leaves it), and only the recognised text, after obvious identifiers are automatically redacted, is sent to structure the values. Optional imaging modules (skin, chest X-ray, ECG, off by default) may send the image or trace to our hosted models (Google Cloud Run, Mumbai) with your consent. Professional verification reads your submitted certificate or ID with AI only to extract your name; the document is not stored. You review every value.</p>
+      <p>MaiK explanations send the content you submit to a language-model provider (Runware, or another AI provider named in this policy) only to generate the response; it is not stored by us and not used to train models. "AI Vision" (ICU) reads the photo <strong>entirely on your device</strong> (the image never leaves it), and only the recognised text, after obvious identifiers are automatically redacted, is sent to structure the values. Optional imaging modules (skin, chest X-ray, ECG, off by default) may send the image or trace to our hosted models (Google Cloud Run, Mumbai) with your consent. Professional verification reads your submitted certificate or ID with AI only to extract your name; the document is not stored. You review every value. By accepting the Privacy Notice you agree that what you enter in AI features is sent to these outside AI services to prepare the answer. You can turn this off in Settings, Safety and clinical.</p>
 
       <div class="smd-modal-section">Ward Sync (institutional)</div>
       <p>Where offered (GITAM/GIMSR users), Ward Sync relays clinical data from your institution's system using your own institutional login. The institution is the data controller; StewardMD is a secure conduit that does not store that patient data or your institution password.</p>
@@ -2262,7 +2263,7 @@ window.openExternal = function (u) {
       <p>Content is decision support, not medical advice. The drug-interaction checker is a <strong>non-exhaustive screen</strong> (not every drug/interaction; a pharmacist and full reference remain essential). The antibiogram is a <strong>teaching guide</strong>, not a substitute for susceptibility testing or your local antibiogram. Content may be incomplete or out of date.</p>
 
       <div class="smd-modal-section">AI features</div>
-      <p>Optional AI output can be incomplete, inaccurate, or fabricated; it is not medical advice and must be verified by you. Do not use AI to make or automate clinical decisions.</p>
+      <p>Optional AI output can be incomplete, inaccurate, or fabricated; it is not medical advice and must be verified by you. Do not use AI to make or automate clinical decisions. What you enter in AI features is sent to outside AI services to prepare the answer, as described in the Privacy Policy. By accepting these Terms you agree to this. You can turn it off in Settings, Safety and clinical.</p>
       <p><strong>MaiK Tokens (*Conditions apply):</strong> AI usage and estimates are shown in MaiK Tokens only (*Conditions apply). Quoted figures are indicative; actual MaiK Token consumption can sometimes be 10x to 100x higher depending on input size, multi-step verification, retries, and third-party AI model behaviour not controlled by MAIKNOWLEDGE LLP.</p>
 
       <div class="smd-modal-section">Your responsibilities &amp; patient data</div>
@@ -2677,8 +2678,8 @@ window.openExternal = function (u) {
 <!-- Privacy PR-A: SMD_PRIVACY config (version constants) + consent gate / versioned Privacy Notice
      (SMD_CONSENT). Loads after reasoning.js so it can guard SMD_AI. Reversible via localStorage
      smd_privacy_gate=0 (default ON). -->
-<script src="/privacy-config.js?v=gold363-nogem1-asr1" defer></script>
-<script src="/privacy.js?v=gold363-dsh1-asr3" defer></script>
+<script src="/privacy-config.js?v=plainai1-gold363-nogem1-asr1" defer></script>
+<script src="/privacy.js?v=plainai1-gold363-dsh1-asr3" defer></script>
 <!-- Image Engine chooser for ICU Snapshot (Private Device OCR vs AI Vision). Needs SMD_AI
      (reasoning.js) at runtime; used by icu.js + the Settings section in home.js. -->
 <script src="/image-engine.js?v=hardlocal3-dsh1" defer></script>
@@ -2740,7 +2741,7 @@ window.openExternal = function (u) {
 <link rel="stylesheet" href="/settings-ui.css?v=settings1005-ipad2-ipad3-ios9-inner1-ai1-noedgemodel1-a11y1">
 <link rel="stylesheet" href="/settings-v2.css?v=sv2a-ipad2-sbc1-apple3">
 <script defer src="/settings-ui.js?v=settings1005-ios3-admin1-ref1-upisub1"></script>
-<script defer src="/sidebar-redesign.js?v=surgx1-settings1005-dd1-acct1-prog1-otaonly1-push3-ios1-sbtheme1-swg1-drugdraft1-fu1-fc1-mkbk1-ref1-digest2-wa1-upisub1-refrow1-a11y1-lb2-sv2a-ipad1-sbc1-dsh1-otaerr1-maik1-apple3-otaask1-otastay1-asr3"></script>
+<script defer src="/sidebar-redesign.js?v=plainai1-surgx1-settings1005-dd1-acct1-prog1-otaonly1-push3-ios1-sbtheme1-swg1-drugdraft1-fu1-fc1-mkbk1-ref1-digest2-wa1-upisub1-refrow1-a11y1-lb2-sv2a-ipad1-sbc1-dsh1-otaerr1-maik1-apple3-otaask1-otastay1-asr3"></script>
 <!-- Settings ▸ Apple Watch page (SMD_APPLE_WATCH). Additive; the sidebar's Apple Watch row
      opens it. Auto-detects pairing via the WatchBridge plugin; degrades to an info card on web.
      Must load after sidebar-redesign.js so the row's action resolves. -->
