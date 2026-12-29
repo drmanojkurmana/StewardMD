@@ -122,7 +122,7 @@
     if (!on()) return; css();
     hosts().forEach(function (x) {
       if (x.host._living) return; x.host._living = true; function go() { open(x.k); }
-      if (x.k === "o") { x.host._sims.push({ id: "living", title: STR.title.en, sub: STR.sub.en, icon: "eye", open: go }); return; }
+      if (x.k === "o") { x.host._sims.unshift({ id: "living", title: STR.title.en, sub: STR.sub.en, icon: "eye", open: go, line: function () { return count("o") + " signs, step by step and as a quiz"; } }); return; }
       x.host._labs.add({ id: "living", title: STR.title, line: x.k === "p" ? STR.lineP : STR.line, count: count(x.k), open: go, thumb: THUMB });
       var l = x.host._labs.list, i = l.length - 1; if (i > 0 && l[i].id === "living") l.unshift(l.pop());
     });
