@@ -127,3 +127,11 @@ test("the tour marks what needs Pro, on tools it really shows, and the Pro page 
   const said = readFileSync(new URL("../onboard-persona.js", import.meta.url), "utf8") + readFileSync(new URL("../onboard-v2.js", import.meta.url), "utf8");
   assert.ok(!/tried stays free|are yours to use/.test(said));
 });
+
+test("the welcome runs before sign-in, so its vertigo patient is the light one inside the app", () => {
+  const f = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8"), s = f("specialty-patient.mjs");
+  assert.match(s.slice(s.indexOf("export async function vertigoView"), s.indexOf("export async function vertigoView") + 500), /light: window\.SMD_LIGHT_PATIENT/);
+  assert.match(f("vault/design/onboarding-3d-real/src/own-tools.js"), /'Otós': host\([\s\S]{0,2600}window\.SMD_LIGHT_PATIENT = 1/);
+  assert.match(f("onboard-3d-world.html"), /SMD_LIGHT_PATIENT/);
+  assert.match(f("scripts/build-www.sh"), /WWW\/patient" -type f ! -name 'labyrinth-1\.glb'/); // the big ones are not in the bundle
+});

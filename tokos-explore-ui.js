@@ -238,12 +238,19 @@
       MS.svg[file] = txt;
     }, function () { MS.err[file] = 1; }).then(function () { MS.busy[file] = 0; if (curId() === "mechanism") paint("mechanism"); });
   }
+  // The painted pair for this course; a chosen part, another start position or a failed picture shows the drawn frame.
+  function paintedHtml(m, i, label) {
+    var p = m.pictures && !MS.part && !MS.noPic && m.pictures(MS.start, i, { persistentOP: MS.op });
+    if (!p) return "";
+    if (!MS.pre) { MS.pre = m.movements.map(function (x, k) { var q = m.pictures(MS.start, k); return ["side", "below"].map(function (v) { var im = new G.Image(); im.src = frameUrl(q[v]); return im; }); }); }
+    return '<div class="tkx-fig tkx-fig-pic" role="img" aria-label="' + esc(label) + '"><img src="' + esc(frameUrl(p.side)) + '" alt="" width="800" height="800"><img src="' + esc(frameUrl(p.below)) + '" alt="" width="800" height="800"></div>';
+  }
   X.mechanism = {
     test: { mcqTopic: "ob-labour" },
     body: function (m) {
       var r = mechStep(m, MS.start, MS.op, MS.i), st = r.step, mv = r.movement, file = mv.file, pos = m.positions;
-      var fam = pos[MS.start].family, fig = MS.svg[file]
-        ? '<div class="tkx-fig" role="img" aria-label="' + esc(raw("figAlt", { m: t(mv.title) })) + '">' + orientBelow(MS.svg[file], m, st, mv.id) + "</div>"
+      var fam = pos[MS.start].family, label = raw("figAlt", { m: t(mv.title) }), pic = paintedHtml(m, r.i, label), fig = pic ? pic : MS.svg[file]
+        ? '<div class="tkx-fig" role="img" aria-label="' + esc(label) + '">' + orientBelow(MS.svg[file], m, st, mv.id) + "</div>"
         : MS.err[file] ? errHtml("tkxmsvg") : '<div class="tkx-fig tkx-fig-sk" aria-busy="true"><span class="sp-sr" role="status">' + s("loading") + "</span></div>";
       if (!MS.svg[file] && !MS.err[file]) loadSvg(file);
       var segs = r.seq.steps.map(function (x, k) {
@@ -287,6 +294,7 @@
       if (!box) return;
       [].forEach.call(box.querySelectorAll("[data-part]"), function (el) { el.classList.toggle("tkx-hl", el.getAttribute("data-part") === MS.part); });
       var svg = box.querySelector("svg");
+      [].forEach.call(box.querySelectorAll("img"), function (im) { im.onerror = function () { MS.noPic = 1; paint("mechanism"); }; });
       if (svg) { svg.setAttribute("aria-hidden", "true"); svg.removeAttribute("width"); svg.removeAttribute("height"); }
     },
     key: function (e) {
