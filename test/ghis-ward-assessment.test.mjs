@@ -167,7 +167,7 @@ test("a 200 from Searchnew is not evidence of anything on its own", () => {
   assert.match(SRC, /HTTP 200 PROVES NOTHING/,
     "the reasoning must stay next to the code it justifies");
   const fn = SRC.slice(SRC.indexOf("export async function saveAssessment"));
-  assert.match(fn, /indexOf\(mr\) !== -1/, "the activation response must name the patient");
+  assert.match(fn, /echoed = pageNamesPatient\(a && a\.body, mr\)/, "the activation response must name the patient");
   assert.ok(!/epiActivated = !!\(a && a\.status >= 200 && a\.status < 300\);/.test(fn),
     "the status-only check must not come back");
 });

@@ -30,6 +30,7 @@ import { resolveClinicalActor } from "./actor.js";
 import { RecordService } from "./service.js";
 import { AuthError, PermissionError } from "../_connect/permission.js";
 import { patientIdForMrn } from "./opd-identity.js";
+import { ADMISSION_CLASSES } from "./migrate-inpatient.js";
 
 const str = (v) => (v == null ? "" : String(v).trim());
 const TYPE = "AdmissionRequest";
@@ -248,8 +249,9 @@ async function admissionWaitingList(request, env, ctx) {
   /* Who is CURRENTLY an inpatient. Derived, so it cannot disagree with the ward list, and used only
    * to REPORT - never to close a request. A patient may hold two, and picking one by identity would
    * close the wrong one. */
+  // Every inpatient class: a stay moved into intensive care is recorded as ICU and is still this patient's admission.
   const admitted = new Set((encounters || [])
-    .filter((e) => e && e.class === "IPD" && e.status === "in-progress")
+    .filter((e) => e && ADMISSION_CLASSES.includes(e.class) && e.status === "in-progress")
     .map((e) => str(e.patientId)));
 
   const want = str(ctx.specialty).toLowerCase();

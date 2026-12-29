@@ -133,6 +133,9 @@ const cases = [
   ["dir: LIST/enumerate directory", await allowed(getDocs(collection(C, "doctorDirectory"))), false, "directory never listable"],
   ["dir: create own entry", await allowed(setDoc(doc(E, "doctorDirectory/SMD-NEWEEE"), { uid: "docE", name: "Dr E", at: now })), true, "own directory entry"],
   ["dir: create spoofed uid", await allowed(setDoc(doc(E, "doctorDirectory/SMD-SPOOF1"), { uid: "docA", name: "x", at: now })), false, "can't claim another's uid"],
+  ["dir: client registers an email entry", await allowed(setDoc(doc(E, "doctorDirectory/e_hashvictim"), { uid: "docE", name: "Dr E", at: now })), false, "email entries are the server's to create"],
+  ["dir: owner refreshes own email entry", await allowed(updateDoc(doc(B, "doctorDirectory/e_hashb"), { name: "Dr B2" })), true, "an existing entry stays its owner's"],
+  ["dir: owner marks own entry verified", await allowed(updateDoc(doc(B, "doctorDirectory/e_hashb"), { verified: true })), false, "only the server says verified"],
   ["dir: overwrite another's entry", await allowed(updateDoc(doc(B, "doctorDirectory/SMD-AAA111"), { uid: "docB" })), false, "ID uniqueness protected"],
 
   // ── patients / timeline / tasks / presence (new isMember/canInstruct) ───────

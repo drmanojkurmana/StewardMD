@@ -39,6 +39,7 @@ import { problemLine, problemsForSummary } from "./migrate-problem.js";
 import { diagnosisFor } from "./patient-record.js";
 import { reconciliationIdFor, reconciliationForSummary } from "./med-reconciliation.js";
 import { ADMISSION_CLASSES, freeMasterBed, releaseBedClaim, stopOrderVersion, CONTINUED_AT_HOME } from "./migrate-inpatient.js";
+import { endDeviceLinks } from "./migrate-device.js";
 import { chargesForPatient, unbilledItems } from "./charge-capture.js";
 import { reconciliationOf } from "../../wardsynq/wardsynq-invoice.js";
 import { invoicesForStay } from "./invoice.js";
@@ -628,6 +629,7 @@ async function dischargePatient(request, env, ctx) {
   });
   if (current.attendingId) candidate.attendingId = current.attendingId;
   if (current.reason) candidate.reason = current.reason;
+  if (current.classBeforeIcu) candidate.classBeforeIcu = current.classBeforeIcu;   // compliance.js counts the admission under it
   candidate.disposition = disposition;
   if (str(ctx.destination)) candidate.destination = str(ctx.destination);
   if (str(ctx.dispositionNote)) candidate.dispositionNote = str(ctx.dispositionNote);
@@ -671,9 +673,10 @@ async function dischargePatient(request, env, ctx) {
       try { await stopOrderVersion(svc, o, resolved.actor.id, home ? CONTINUED_AT_HOME : "discharged", dischargedAt, null); (home ? ordersContinuedAtHome : ordersStopped).push(o.id); }
       catch (e) { ordersNotStopped.push({ orderId: o.id, drug: o.drug || null, error: str(e && e.message) }); }
     }
+    const devices = await endDeviceLinks(svc, { patientId: current.patientId, by: resolved.actor.id, reason: "patient discharged" });
     return { ...base, ok: true, written: 1, encounterId, patientId: current.patientId, status: "finished", dischargedAt, disposition, dosesInFlight: inFlight,
       ordersStopped, ordersContinuedAtHome, takeHomeMedications: candidate.takeHomeMedications, ...(ordersNotStopped.length ? { ordersNotStopped } : {}),
-      billDeferred: candidate.billDeferred || null, dischargeOverride: candidate.dischargeOverride || null,
+      ...devices, billDeferred: candidate.billDeferred || null, dischargeOverride: candidate.dischargeOverride || null,
       version: out.record.version, actor: resolved.actor.id, role: resolved.role };
   } catch (e) {
     return { ...base, ...writeFailure(e, { encounterId, written: 0, actor: resolved.actor.id }) };

@@ -64,15 +64,35 @@ test("_medText joins medication.text + dosage.text", () => {
 
 test("_pushToICU calls ICU.ingestPatient + ingestWardHistory with mapped labs (source=Connect EMR)", () => {
   let pt = null, ward = null;
-  const CPT = load({ ICU: { ingestPatient: (o) => { pt = o; }, ingestWardHistory: (o) => { ward = o; } } });
+  const order = [];
+  const CPT = load({ ICU: { beginPatientImport: (o) => { order.push("begin"); assert.equal(o.patientId, "P1"); assert.equal(o.hospitalId, "T1"); assert.equal(o.source, "Connect EMR"); return { ok: true }; }, ingestPatient: (o) => { order.push("patient"); pt = o; }, ingestWardHistory: (o) => { order.push("labs"); ward = o; } } });
   const b = { patient: { id: "P1", name: { text: "X" }, gender: "male", birthDate: "2000-01-01" }, conditions: [{ code: { text: "DKA" } }], observations: [{ code: { text: "Na" }, value: { value: 140, unit: "mmol/L" } }] };
-  const out = CPT._pushToICU(b);
+  const out = CPT._pushToICU(b, { hospitalId: "T1" });
+  assert.deepEqual(order, ["begin", "patient", "labs"], "whose record it is gets decided before the name or anything else is written");
+  assert.equal(ward.hospitalId, "T1");
   assert.equal(out.labs, 1);
   assert.equal(pt.name, "X");
   assert.equal(pt.diagnosis, "DKA");
   assert.equal(ward.source, "Connect EMR");
   assert.equal(ward.labs.length, 1);
   assert.equal(ward.labs[0].test, "Na");
+});
+
+test("_pushToICU writes nothing when ICU refuses the import, and says why", () => {
+  let wrote = 0; const w = () => { wrote++; };
+  const CPT = load({ ICU: { beginPatientImport: () => ({ ok: false, reason: "patient-changed", message: "Another patient was opened." }), ingestPatient: w, ingestWardHistory: w, ingestWardImaging: w } });
+  const out = CPT._pushToICU({ patient: { id: "P1", name: { text: "X" } }, observations: [{ code: { text: "Na" }, value: { value: 140 } }] }, { hospitalId: "T1" });
+  assert.equal(wrote, 0); assert.equal(out.error, "Another patient was opened."); assert.equal(out.labs, 0);
+});
+
+test("the real ICU: a Connect patient never lands on a hand-typed one", async () => {
+  const { loadIcu } = await import("./_icu-harness.mjs");
+  const h = loadIcu(); h.ICU.ingestPatient({ name: "Hand Typed", weightKg: 48 });
+  const CPT = load({ ICU: h.ICU });
+  const out = CPT._pushToICU({ patient: { id: "P1", name: { text: "Xavier" } }, observations: [{ code: { text: "Sodium" }, value: { value: 140, unit: "mmol/L" }, effectiveDateTime: "2026-12-28T08:00:00Z" }] }, { hospitalId: "T1" });
+  assert.equal(out.error, undefined); assert.match(out.note, /Hand Typed was kept/);
+  assert.equal(h.S().patient.name, "Xavier"); assert.equal(h.S().patient.weightKg, null); assert.equal(h.S().wardSync.hospitalId, "T1");
+  assert.equal(h.roster()[0].name, "Hand Typed");
 });
 
 test("_sendMeds pushes each med through MEDLIST.parseEntry + add(_, 'connect')", () => {

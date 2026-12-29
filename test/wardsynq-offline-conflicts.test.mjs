@@ -314,10 +314,34 @@ test("G2 screen: offline, a bedside write is kept on the device and never shown 
   const body = { orgId: ORG, patientId: "p1", entries: [{ direction: "in", kind: "oral", value: "100", at: "2026-09-14T08:00:00Z" }] };
   lost.W._bedsideWrite("fluid", body, { label: "Fluid entry", patientId: "p1" }, () => { throw new Error("no answer arrived"); }, "Could not chart that.");
   for (let i = 0; i < 20 && !/saved on this device/.test(lost.W._st.note || ""); i++) await tick();
-  assert.equal(lost.calls.length, 3, "the ordinary retries first");
+  assert.equal(lost.calls.filter((c) => c.u.endsWith("/ward/fluid")).length, 3, "the ordinary retries first");   // the screen also reads who is acting
   const q = await lost.sb.WARD_OFFLINE.device().list();
   assert.equal(q.length, 1);
   assert.equal(q[0].body.idempotencyKey, lost.calls[0].body.idempotencyKey, "the resend is the same write as the attempt whose answer was lost");
+});
+
+test("G2 screen: an entry whose send fails after the next person has signed in is kept for the person who made it, and never sent as the other", async () => {
+  const tokOf = (n) => Buffer.from("org-wsq~cfa:" + n + ".1999999999999").toString("base64url") + ".sig";
+  let down = true;
+  const ward = loadWard({ onLine: true, answer: async (u) => {
+    if (!down || !/\/ward\/(vitals|fluid)$/.test(u)) return { json: { ok: true, written: 1 } };
+    ward.sb.localStorage.getItem = (k) => (k === "smd_opd_staff_tok" ? tokOf("nurse2") : "");   // the handover happens while it is being sent
+    return new Error("network");
+  } });
+  const W2 = ward.W; W2._st.orgId = ORG; W2._st.sel = { patientId: "p1", encounterId: "e1" };
+  const first = ward.sb.localStorage.getItem;
+  W2._bedsideWrite("fluid", { orgId: ORG, patientId: "p1", entries: [{ direction: "in", kind: "oral", value: "100" }] }, { label: "Fluid entry", patientId: "p1" }, () => {}, "Could not chart that.");
+  const box = ward.sb.WARD_OFFLINE.device();
+  for (let i = 0; i < 40 && !(await box.list()).length; i++) await tick();
+  ward.sb.localStorage.getItem = first;
+  const saved = W2.bridge.saveVitals({ orgId: ORG, encounterId: "e1", patientId: "p1", vitals: { pulse: "90" }, idempotencyKey: "k-icu" });
+  assert.equal((await saved).state, "queued");
+  assert.deepEqual(Array.from(await box.list(), (i) => i.actor), ["staff:org-wsq~cfa:nurse1", "staff:org-wsq~cfa:nurse1"]);
+  down = false; ward.calls.length = 0;
+  assert.equal((await box.sync()).sent, 0, "nurse2 is signed in: nothing of nurse1's goes");
+  assert.equal(box.state().others, 2);
+  ward.sb.localStorage.getItem = first;
+  assert.equal((await box.sync()).sent, 2, "sent when nurse1 is back");
 });
 
 test("G2 screen: the conflict review shows the entry beside the record now; a discard the server did not record leaves it on the device; a recorded one removes it", async () => {

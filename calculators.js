@@ -8498,7 +8498,7 @@
         var rec=(S.labs&&S.labs.recent)||{};
         for(var lk in rec){ if(rec[lk]!=null&&rec[lk]!=="") snap.labs[lk]=rec[lk]; }
         snap.srcMap=S.src||{};
-        if(S.wardSync && S.wardSync.patientId) snap.src="Ward Sync";
+        if(S.wsq) snap.src="WardSynQ"; else if(S.wardSync && S.wardSync.patientId) snap.src="Ward Sync";
         return snap;
       }
     }catch(e){}

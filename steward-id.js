@@ -45,6 +45,15 @@
   function bUser() { try { return window.firebase && window.firebase.auth().currentUser; } catch (e) { return null; } }
   function bServerTs() { try { return window.firebase.firestore.FieldValue.serverTimestamp(); } catch (e) { return null; } }
 
+  // Ask the server to list this account under an email it has proved. Resolves { ok, error }.
+  function bRegisterEmail(email) {
+    var u = bUser();
+    if (!u || !u.getIdToken || typeof fetch !== "function") return Promise.resolve({ ok: false, error: "no-user" });
+    return u.getIdToken().then(function (t) {
+      return fetch("/api/auth/directory-email", { method: "POST", headers: { "Authorization": "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify({ email: email }) });
+    }).then(function (r) { return r.json(); }).then(function (j) { return j || {}; });
+  }
+
   function profRef(db, uid) { return db.collection("users").doc(uid).collection("profile").doc("self"); }
   function dirRef(db, key) { return db.collection("doctorDirectory").doc(key); }
 
@@ -55,6 +64,7 @@
     var getName = deps.getName || function () { var u = bUser(); return (u && (u.displayName || "")) || ""; };
     var getEmail = deps.getEmail || function () { var u = bUser(); return (u && (u.email || "")) || ""; };
     var serverTs = deps.serverTimestamp || bServerTs;
+    var registerEmail = deps.registerEmail || bRegisterEmail;
     var db = getDb(), uid = getUid();
     if (!db || !uid) { cb && cb(null); return; }
     if (_cache.uid !== uid) { _cache.uid = uid; _cache.smdId = null; }   // account switched — re-resolve
@@ -62,7 +72,7 @@
     profRef(db, uid).get().then(function (snap) {
       var data = (snap && snap.exists) ? (snap.data() || {}) : {};
       if (data.smdId) { _cache.uid = uid; _cache.smdId = data.smdId; cb && cb(data.smdId); return; }
-      adoptOrMint(db, uid, getName(), getEmail(), serverTs, cb);
+      adoptOrMint(db, uid, getName(), getEmail(), serverTs, registerEmail, cb);
     }, function () {
       // A FAILED read is NOT "this user has no ID". Minting here is how a permanent ID changed:
       // one unreachable-Firestore moment (native cold start, flaky ward wifi) and the user came
@@ -75,8 +85,8 @@
   // No smdId on the private profile doc. Before minting, look the user up in their own email
   // index: that pointer survives a lost/unreadable profile doc, so the SAME account gets the SAME
   // ID back instead of a new one. Only ever adopts a pointer this uid already owns.
-  function adoptOrMint(db, uid, name, email, serverTs, cb) {
-    if (!email) { mint(db, uid, name, email, serverTs, 0, cb); return; }
+  function adoptOrMint(db, uid, name, email, serverTs, registerEmail, cb) {
+    if (!email) { mint(db, uid, name, email, serverTs, registerEmail, 0, cb); return; }
     dirRef(db, "e_" + emailHash(email)).get().then(function (d) {
       var cur = (d && d.exists && d.data) ? (d.data() || {}) : {};
       if (cur.smdId && cur.uid === uid) {
@@ -85,7 +95,7 @@
         });
         return;
       }
-      mint(db, uid, name, email, serverTs, 0, cb);
+      mint(db, uid, name, email, serverTs, registerEmail, 0, cb);
     }, function () {
       // Same reasoning as above: an unreadable index may be hiding an existing ID.
       cb && cb(null);
@@ -107,7 +117,7 @@
     }).then(function (id) { cb(id || smdId); }, function () { cb(smdId); });
   }
 
-  function mint(db, uid, name, email, serverTs, attempt, cb) {
+  function mint(db, uid, name, email, serverTs, registerEmail, attempt, cb) {
     if (attempt > 6) { cb && cb(null); return; }
     var smdId = genId(), ts = serverTs && serverTs();
     var ref = dirRef(db, smdId);
@@ -122,30 +132,22 @@
       // abandoned (its directory row is an unreferenced orphan, which costs nothing).
       claimProfile(db, uid, smdId, name, ts, function (finalId) {
         _cache.uid = uid; _cache.smdId = finalId;
-        // Email-index write is GUARDED: never overwrite an e_{hash} pointer that already belongs to a
-        // DIFFERENT uid (one-email-one-account). Chained before cb so the write order is deterministic.
+        // The email index is the SERVER's to write: it checks that this account owns the address, which
+        // the Firestore rules cannot, and never takes an entry another account holds. Chained before cb
+        // so the order is deterministic.
         var p = Promise.resolve();
         if (email) {
-          var eRef = dirRef(db, "e_" + emailHash(email));
-          try {
-            p = db.runTransaction(function (tx) {
-              return tx.get(eRef).then(function (d) {
-                var cur = d && d.exists && d.data ? (d.data() || {}) : {};
-                if (cur.uid && cur.uid !== uid) return;   // owned by another account — leave it alone
-                tx.set(eRef, { uid: uid, name: name, smdId: finalId, at: ts }, { merge: true });
-              });
-            }).catch(function () {});
-          } catch (e) { p = Promise.resolve(); }
+          try { p = Promise.resolve(registerEmail(email)).catch(function () {}); } catch (e) { p = Promise.resolve(); }
         }
         p.then(function () { cb && cb(finalId); });
       });
     }, function () {
-      if (attempt < 6) { mint(db, uid, name, email, serverTs, attempt + 1, cb); return; }
+      if (attempt < 6) { mint(db, uid, name, email, serverTs, registerEmail, attempt + 1, cb); return; }
       cb && cb(null);
     });
   }
 
-  var API = { genId: genId, emailHash: emailHash, normalizeId: normalizeId, my: my, ensure: ensure, _reset: function () { _cache.uid = null; _cache.smdId = null; } };
+  var API = { registerEmail: bRegisterEmail, genId: genId, emailHash: emailHash, normalizeId: normalizeId, my: my, ensure: ensure, _reset: function () { _cache.uid = null; _cache.smdId = null; } };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   if (typeof window !== "undefined") window.SMD_STEWARD_ID = API;
 })();

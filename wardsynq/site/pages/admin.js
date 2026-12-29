@@ -1191,7 +1191,7 @@
       '<div class="row"><label class="f"><span>' + esc(T(c, "site.admin.hospital.clinical.template", "Template")) + '</span><select id="clinTpl"><option value="">' + esc(T(c, "site.admin.hospital.clinical.chooseTemplate", "Choose a template")) + "</option>" +
         Object.keys(t).map(function (k) { return '<option value="' + esc(k) + '">' + esc(t[k].label) + "</option>"; }).join("") + "</select></label>" +
         '<button class="btn ghost" id="clinApply" type="button">' + esc(T(c, "site.admin.hospital.clinical.applyTemplate", "Fill the form from the template")) + '</button></div><div id="clinTplNote" class="quiet"></div>' +
-      '<div class="row"><label class="f"><span>' + esc(T(c, "site.admin.hospital.clinical.highAlert", "High-alert drugs, one per line")) + '</span><textarea id="clinHigh" rows="4">' + lines(s.highAlertDrugs) + "</textarea></label>" +
+      '<div class="row"><label class="f"><span>' + esc(T(c, "site.admin.hospital.clinical.highAlert", "High-alert drugs, one per line")) + '</span><textarea id="clinHigh" rows="4">' + lines(s.highAlertDrugs) + "</textarea>" + (r.whenBlank && r.whenBlank.highAlertDrugs && !(s.highAlertDrugs || []).length ? '<small class="quiet">' + EN(c, esc(r.whenBlank.highAlertDrugs)) + "</small>" : "") + "</label>" +
         '<label class="f"><span>' + esc(T(c, "site.admin.hospital.clinical.abx", "Antibiotics counted for days of therapy, one per line")) + '</span><textarea id="clinAbx" rows="4">' + lines(s.antibiotics) + "</textarea></label></div>" +
       '<div class="row"><label class="f"><span>' + esc(T(c, "site.admin.hospital.clinical.controlled", "Controlled drugs (NDPS register; a second person witnesses every dispense, dose and wastage), one per line")) + '</span><textarea id="clinControlled" rows="4">' + lines(s.controlledDrugs) + "</textarea></label>" +
         '<label class="f"><span>' + esc(T(c, "site.admin.hospital.clinical.emergencyMeds", "Emergency medicines (a stock-out of any is counted for NABH), one per line")) + '</span><textarea id="clinEmergency" rows="4">' + lines(s.emergencyMedicines) + "</textarea></label></div>" +
@@ -1455,6 +1455,18 @@
       SMS_FAILED: T(c, "site.admin.hospital.alert.reason.smsFailed", "the SMS could not be sent"),
     }[code];
   }
+  /* Off, on but not yet tested, or on and tested. s.test comes from the test record (functions/_wardsynq/alert-test.js):
+   * confirmed on the phone by the person who received it. A test decides these words only, never whether a real alert is sent. */
+  function alertTestHtml(c, s) {
+    var esc = c.esc, t = s.test;
+    var line = !s.enabled ? '<div class="msg err"><b>' + esc(T(c, "site.admin.hospital.alert.stateOff", "Phone alerts are off.")) + "</b> " + esc(T(c, "site.admin.hospital.alert.stateOffNote", "Critical results and high early warning scores reach nobody's phone, and every ward screen says so. Tick the box below and save to turn them on.")) + "</div>"
+      : !t ? '<div class="msg err">' + esc(T(c, "site.admin.hospital.alert.testUnread", "Phone alerts are on. Whether they have been tested could not be read. Reload this page.")) + "</div>"
+      : t.tested ? '<p class="msg ok"><b>' + esc(T(c, "site.admin.hospital.alert.stateLive", "Phone alerts are on and tested.")) + "</b> " + esc(T(c, "site.admin.hospital.alert.confirmedBy", "Receipt confirmed on the phone by")) + " " + EN(c, esc(t.confirmedBy)) + ", " + EN(c, esc(alertWhen(t.confirmedAt))) + ".</p>"
+      : '<div class="msg err"><b>' + esc(T(c, "site.admin.hospital.alert.stateUntested", "Phone alerts are on, not yet tested.")) + "</b> " + esc(T(c, "site.admin.hospital.alert.stateUntestedNote", "Real alerts are being sent, but nobody has confirmed that one arrives.")) +
+        (t.sentAt ? " " + esc(T(c, "site.admin.hospital.alert.testWaiting", "A test was sent and has not been confirmed: open it on your phone, press \"I received this test alert\", then reload this page. Sent:")) + " " + EN(c, esc(alertWhen(t.sentAt))) + "." : "") + "</div>";
+    return line + (s.enabled ? '<button class="btn" id="alTest" type="button">' + esc(T(c, "site.admin.hospital.alert.sendTest", "Send a test alert to my phone")) + '</button><div id="alTestMsg"></div>' : "");
+  }
+  function alertWhen(iso) { return String(iso || "").slice(0, 16).replace("T", " ") + " UTC"; }
   function alertCardHtml(c, s) {
     var esc = c.esc;
     var h = '<div class="card" id="admAlertCard"><h2>' + esc(T(c, "site.admin.hospital.alert.title", "Critical result alerts to phones")) + "</h2>";
@@ -1475,8 +1487,8 @@
     var fails = (s.failures || []).map(function (f) {
       return "<tr><td>" + esc(f.at || "") + "</td><td>" + esc(f.level || "") + (f.sms ? " (" + esc(T(c, "site.admin.hospital.alert.sms", "SMS")) + ")" : "") + '</td><td class="mono">' + esc(f.loopId) + "</td><td>" + esc(alertReasonLabel(c, f.reason) || f.reason) + "</td></tr>";
     }).join("");
-    return h +
-      '<label class="f"><span><input type="checkbox" id="alEnabled"' + (s.enabled ? " checked" : "") + "> " + esc(T(c, "site.admin.hospital.alert.pushToggle", "Push critical results to phones through the StewardMD app")) + "</span></label>" +
+    return h + alertTestHtml(c, s) +
+      '<label class="f"><span><input type="checkbox" id="alEnabled"' + (s.enabled ? " checked" : "") + "> " + esc(T(c, "site.admin.hospital.alert.pushToggleAll", "Send critical results, high early warning scores (NEWS2) and positive sepsis screens to phones through the StewardMD app")) + "</span></label>" +
       '<p class="quiet">' + esc(T(c, "site.admin.hospital.alert.pushIntro", "The push names the ward and bed only, never the patient. The detail opens after the phone is unlocked, and only for the people it was sent to. Acknowledging is still done with a sentence saying what was done.")) + "</p>" +
       "<h3>" + esc(T(c, "site.admin.hospital.alert.whoTells", "Who each level tells")) + "</h3>" +
       (lv.approval ? '<p class="msg ok">' + esc(T(c, "site.admin.hospital.alert.defaultApproved", "Default ladder approved by")) + " " + EN(c, esc(ap.approvedBy)) + " " + esc(T(c, "site.admin.hospital.alert.on", "on")) + " " + EN(c, esc(ap.approvedOn)) + ".</p>"   /* LT-35: no internal decision reference on a hospital's screen */
@@ -1542,6 +1554,15 @@
     slot.innerHTML = alertCardHtml(c, null);
     c.api("/ward/alert-status?orgId=" + encodeURIComponent(c.state.orgId)).then(function (r) {
       slot.innerHTML = alertCardHtml(c, r && r.ok ? r : false);
+      var tb = document.getElementById("alTest");
+      if (tb) tb.onclick = function () {
+        tb.disabled = true;
+        var say = function (ok, html) { tb.disabled = false; var m = document.getElementById("alTestMsg"); if (m) m.innerHTML = '<div class="msg ' + (ok ? "ok" : "err") + '">' + html + "</div>"; };
+        c.api("/ward/alert-test", { orgId: c.state.orgId }).then(function (r) {
+          if (r && r.ok) say(true, c.esc(T(c, "site.admin.hospital.alert.testSent", "Test sent. Open it on your phone and press \"I received this test alert\", then reload this page. If it does not arrive in a minute, check that your phone allows notifications for StewardMD.")));
+          else say(false, EN(c, c.esc(refusal(c, r))));
+        }, function () { say(false, c.esc(T(c, "site.admin.hospital.alert.testFailed", "The test could not be sent. Check the connection and try again."))); });
+      };
       var btn = document.getElementById("alSave");
       if (!btn) return;
       btn.onclick = function () {
@@ -1556,7 +1577,7 @@
         c.api("/org/update", { orgId: c.state.orgId, wardsynq: out.wardsynq }).then(function (u) {
           btn.disabled = false;
           if (!u || !u.ok) { m.innerHTML = '<div class="msg err">' + EN(c, c.esc(refusal(c, u))) + "</div>"; return; }
-          c.state.org = u.org; c.toast(out.wardsynq.alerts.push.enabled ? T(c, "site.admin.hospital.alert.savedOn", "Saved. Critical results are pushed to phones.") : T(c, "site.admin.hospital.alert.savedOff", "Saved. Critical results are not pushed to phones.")); loadAlertCard(c);
+          c.state.org = u.org; c.toast(out.wardsynq.alerts.push.enabled ? T(c, "site.admin.hospital.alert.savedOnTest", "Saved. Phone alerts are on. Send a test alert to check that they arrive.") : T(c, "site.admin.hospital.alert.savedOff", "Saved. Critical results are not pushed to phones.")); loadAlertCard(c);
         });
       };
     });

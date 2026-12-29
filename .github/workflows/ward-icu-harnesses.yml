@@ -1,0 +1,62 @@
+name: Ward, ICU and WardSynQ harnesses
+# Tests only. This never deploys, holds no secret and calls no live service.
+#
+# data: runs on every ward or ICU pull request. No browser.
+# browser: the ward, ICU and WardSynQ screens in headless Chrome. No workflow ran them before 2026-12-28. It is started
+#   by hand (Actions > this workflow > Run workflow) because it was written where no Chrome was available, so which
+#   harnesses pass today is not known. Run it before publishing wardsynq.com. After a green run, move the names that
+#   passed onto pull requests.
+on:
+  workflow_dispatch: {}
+  pull_request:
+    branches: [main]
+    paths: ['ward*.js', 'ward.css', 'icu*.js', 'discharge*', 'patient-register*', 'wardsynq/**', 'functions/_wardsynq/**', 'functions/api/queue/**', 'scripts/build-wardsynq-site.sh', 'test/run-ward*', 'test/run-icu*', '.github/workflows/ward-icu-harnesses.yml']
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Concurrent writers never lose or overwrite a record
+        run: node --experimental-sqlite test/run-wardsynq-concurrency.mjs
+      - name: Restore from an export gives the right record back
+        run: node --experimental-sqlite test/run-wardsynq-rto.mjs
+      - name: The wardsynq.com build holds every file its pages ask for
+        run: node --test test/wardsynq-site-build.test.mjs
+  browser:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ['ward', 'icu', 'wardsynq']
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run every harness that needs only Chrome
+        run: |
+          mkdir -p harness-logs; failed=0
+          for f in test/run-${{ matrix.group }}-*.mjs; do
+            n=$(basename "$f" .mjs)
+            # Not here: these need a local record server, the live site, or a phone.
+            case "$n" in *persistence-cross-session|run-wardsynq-com-journey|run-wardsynq-site-smoke|run-wardsynq-staff-nav-i18n|run-icu-ocr-device|run-wardsynq-concurrency|run-wardsynq-rto) continue;; esac
+            if timeout 180 node --experimental-sqlite --experimental-test-module-mocks "$f" > "harness-logs/$n.txt" 2>&1; then r=pass; else r=FAIL; failed=$((failed+1)); fi
+            echo "$r $n"; echo "- $r $n" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "$failed failed"; [ "$failed" -eq 0 ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harness-logs-${{ matrix.group }}
+          path: harness-logs

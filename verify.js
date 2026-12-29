@@ -653,10 +653,10 @@
         // Reload once signOut settles — but never let a slow/hanging signOut block it.
         var reloaded = false;
         function go() { if (reloaded) return; reloaded = true; try { location.reload(); } catch (e) {} }
-        // S3: off the hospital's critical-result alerts first, while the account still works (native-push.js,
-        // bounded wait; a failure is recorded there and told on the next launch).
-        var P = window.SMD_WSQ_PUSH, rel = Promise.resolve();
-        try { if (P && P.accountSignOut) rel = Promise.resolve(P.accountSignOut()).catch(function () {}); } catch (e) {}
+        // The hospital staff session and this phone's critical-result alerts first, while the account still works
+        // (hospital-auth.js, bounded wait; a failure is recorded and told on the next launch).
+        var HA = window.SMD_HOSPITAL_AUTH, P = window.SMD_WSQ_PUSH, rel = Promise.resolve();
+        try { if (HA && HA.releaseAccount) rel = HA.releaseAccount(); else if (P && P.accountSignOut) rel = Promise.resolve(P.accountSignOut()).catch(function () {}); } catch (e) {}
         rel.then(function () {
           var p = (a && a.signOut) ? a.signOut() : Promise.resolve();
           Promise.resolve(p).catch(function () {}).then(go);

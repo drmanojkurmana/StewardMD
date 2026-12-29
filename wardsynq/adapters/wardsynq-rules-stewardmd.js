@@ -43,9 +43,9 @@ const SEVERITY_MAP = Object.freeze({
  * not machine-checkable and must not be parsed into a safety control by regex.
  *
  * So this is a hand-authored SEED of the few drugs where an absolute ceiling is both well
- * established and where exceeding it is plausibly lethal. It is deliberately tiny. An empty entry
- * means "no ceiling known", which the engine treats as no finding, so a short honest table is safe
- * where a long guessed one would not be.
+ * established and where exceeding it is plausibly lethal. It is deliberately tiny. A drug with no entry
+ * has no ceiling here and its dose is NOT checked: the order check says so to the prescriber by name
+ * (wardsynq-safety.js doseLimitsNotHeld), because silence read as a dose within limits.
  *
  * UNAPPROVED. Requires Head of Clinical Pharmacy sign-off before it can gate a real order.
  */

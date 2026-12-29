@@ -82,6 +82,7 @@ try {
   // 4) manual override is preserved — Ward change records a conflict, doesn't overwrite
   const r4 = await ev(`
     ICU.reset && ICU.reset();
+    ICU.ingestFromWard({ patientId: "T2", source: "Ward Sync", labs: [] });   // the override is on THIS patient; a value typed with nobody open is kept apart (see icu-import-identity.test.mjs)
     ICU.ingestLabs({ na: 140 }); ICU.state().src.na = { source: "Manual", ts: 1 };
     var res = ICU.ingestFromWard({ patientId: "T2", source: "Ward Sync", labs: [{ test: "Sodium", result: "120", low: "135", high: "145" }] });
     return JSON.stringify({ na: ICU.state().labs.recent.na, conflicts: (ICU.state().conflicts||[]).length });

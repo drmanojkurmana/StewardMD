@@ -18,6 +18,9 @@ mkdir -p "$OUT/wardsynq/site" "$OUT/wardsynq/ui" "$OUT/wardsynq/adapters" "$OUT/
 cp "$ROOT/wardsynq/site/index.html" "$OUT/index.html"
 # The patient and family portal (P2.9): its own page, no staff session. portal.js rides the *.js copy below.
 cp "$ROOT/wardsynq/site/portal.html" "$OUT/portal.html"
+# The same page at the address Admin offers by default for links in patient messages (pages/engage.js). Without this
+# copy a patient following that link met the staff sign-in page.
+cp "$ROOT/wardsynq/site/portal.html" "$OUT/wardsynq/site/portal.html"
 cp "$ROOT/wardsynq/site/_worker.js" "$OUT/_worker.js"
 cp "$ROOT/wardsynq/site/"*.js "$ROOT/wardsynq/site/"*.css "$ROOT/wardsynq/site/"*.webmanifest "$OUT/wardsynq/site/"
 rm -f "$OUT/wardsynq/site/_worker.js"
@@ -33,6 +36,19 @@ cp -R "$ROOT/wardsynq/site/i18n" "$OUT/wardsynq/site/i18n"
 # "fact_checkProvenance" — and the print stylesheet was absent, which is why the printed PDF came out
 # as unstyled running text. One file, four symptoms.
 for f in hospital-auth.js ward.js ward-offline.js ward-labels.js ward-dicom-viewer.js opd-pulse-model.js opd-offline-desk.js opd-live.js opd-dashboard.js opd-dashboard.css ward.css discharge.js discharge.css patient-register.js patient-register.css opd.html opd-display.html clinic-billing.html; do
+  cp "$ROOT/$f" "$OUT/$f"
+done
+# What the OPD console, the cashier station and the wall display load beside the files above: file-label barcode
+# and QR, NFC, the ID scanner, the number helper, motion and iPad styles, the logo. They were missing until
+# 2026-12-28 with no visible error: Pages answers a missing path with the sign-in page, so the scanner, NFC and
+# label codes were simply not there. test/wardsynq-site-build.test.mjs runs this script and fails if any page
+# or script here refers to a file that is not in the output.
+for f in motion.css ipad-hospital.css smd-num.js pglog-qr.js barcode128.js smd-nfc.js steward-identity-resolver.js smd-identity-scanner.js logo.png; do
+  cp "$ROOT/$f" "$OUT/$f"
+done
+# The published legal and help pages, byte-identical to stewardmd.in: /privacy, /terms, /support, /copyright,
+# /disclaimer, /refunds. Pages serves name.html at /name.
+for f in privacy.html terms.html support.html copyright.html disclaimer.html refunds.html; do
   cp "$ROOT/$f" "$OUT/$f"
 done
 # The QR encoder (MIT, vendored) the Patients page draws ABDM Scan and Share counter QR codes with.
@@ -74,8 +90,18 @@ cp "$ROOT/kb/protocols/"*.json "$OUT/kb/protocols/" 2>/dev/null || true
 #     when served from wardsynq.com (stewardmd.in answers CORS for the wardsynq.com origin). The Firebase
 #     hosts are the account sign-in.
 #   frame-ancestors 'none' (also in its own always-enforced header) and X-Frame-Options DENY stop clickjacking.
+#
+# Caching. Pages, data and the stamp: no-store, never kept. Scripts and styles: no-cache, which lets the browser keep
+# the file but makes it ask on every load; an unchanged file is a 304 with no body, so a second sign-in does not
+# download about 4 MB again. They are NOT immutable on purpose: a _headers rule matches the path and cannot see the ?v=
+# token, the tokens are bumped by hand and have been missed, and a stale ward.js is a clinical risk. Long caching
+# needs a content hash in the path and a check that the answer is really the script, which belongs in _worker.js.
 CSP="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net/npm/dicom-parser@1.8.21/dist/dicomParser.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://stewardmd.in https://www.gstatic.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com; frame-src 'self' https://stewardmd-498ec.firebaseapp.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
-printf '/*\n  X-Robots-Tag: noindex\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Permissions-Policy: geolocation=(), camera=(self), microphone=(self), payment=(), nfc=(self)\n  Content-Security-Policy: %s\n  Cache-Control: no-store\n/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=604800\n' "$CSP" > "$OUT/_headers"
+printf '/*\n  X-Robots-Tag: noindex\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  Permissions-Policy: geolocation=(), camera=(self), microphone=(self), payment=(), nfc=(self)\n  Content-Security-Policy: %s\n  Cache-Control: no-store\n/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=604800\n/*.js\n  ! Cache-Control\n  Cache-Control: no-cache\n/*.css\n  ! Cache-Control\n  Cache-Control: no-cache\n' "$CSP" > "$OUT/_headers"
+
+# build.json: when this copy was built and the hash of each script and style, so scripts/check-wardsynq-deploy.mjs can
+# say whether wardsynq.com and stewardmd.in are running the same files. No commit id (as /api/health, 2026-12-21).
+node "$ROOT/scripts/wardsynq-build-stamp.mjs" "$OUT"
 
 echo "built $OUT ($(find "$OUT" -type f | wc -l | tr -d ' ') files)"
 if [ "${1:-}" = "--deploy" ]; then
@@ -83,4 +109,5 @@ if [ "${1:-}" = "--deploy" ]; then
   # bindings) is never read for this project.
   cd "$OUT"
   npx --yes --prefix "$ROOT" wrangler pages deploy . --project-name wardsynq --branch main --commit-dirty=true
+  echo "Now run: node scripts/check-wardsynq-deploy.mjs   (compares wardsynq.com with stewardmd.in)"
 fi
