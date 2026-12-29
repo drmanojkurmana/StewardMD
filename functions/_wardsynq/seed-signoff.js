@@ -27,7 +27,8 @@
 import ALLERGY_SEED from "../../wardsynq/data/allergy-classes.seed.json";
 import THRESHOLD_SEED from "../../wardsynq/data/critical-thresholds.seed.json";
 import { DOSE_LIMITS_SEED, PREGNANCY_LACTATION_SEED } from "../../wardsynq/adapters/wardsynq-rules-stewardmd.js";
-import { DEFAULT_CRITICAL_LIMITS } from "./critical-results.js";
+import { DEFAULT_CRITICAL_LIMITS, PAEDIATRIC_CRITICAL_LIMITS } from "./critical-results.js";
+import { HIGH_ALERT_STARTER } from "./high-alert.js";
 import { BANDS as PEWS_BANDS } from "../../wardsynq/wardsynq-pews.js";
 import { MEOWS_BANDS } from "../../wardsynq/wardsynq-obstetrics.js";
 import { ESCALATION as NEWS2_ESCALATION, RESPONDER_LADDER } from "../../wardsynq/wardsynq-deterioration.js";
@@ -55,6 +56,10 @@ export function seedLists() {
       items: entries(PREGNANCY_LACTATION_SEED).map(([k, v]) => ({ id: k, label: k, content: v })) },
     { id: "critical-limits", title: "Default critical limits", source: "functions/_wardsynq/critical-results.js DEFAULT_CRITICAL_LIMITS", seedVersion: "code",
       items: entries(DEFAULT_CRITICAL_LIMITS).map(([k, v]) => ({ id: k, label: (v && v.display) || k, content: v })) },
+    { id: "critical-limits-children", title: "Default critical limits for children", source: "functions/_wardsynq/critical-results.js PAEDIATRIC_CRITICAL_LIMITS (Genzen and Tormey, Am J Clin Pathol 2011;135:505-513, Table 1)", seedVersion: "code",
+      items: entries(PAEDIATRIC_CRITICAL_LIMITS).map(([k, v]) => ({ id: k, label: v[0].display, content: v })) },
+    { id: "high-alert-medicines", title: "High-alert medicines used while a hospital has set none", source: "functions/_wardsynq/high-alert.js HIGH_ALERT_STARTER (" + HIGH_ALERT_STARTER.source + ")", seedVersion: HIGH_ALERT_STARTER.version,
+      items: HIGH_ALERT_STARTER.items.map((i) => ({ id: i.id, label: i.label, content: i })) },
     { id: "critical-thresholds", title: "Critical threshold seed", source: "wardsynq/data/critical-thresholds.seed.json", seedVersion: THRESHOLD_SEED.version,
       items: entries(THRESHOLD_SEED.thresholds).map(([k, v]) => ({ id: k, label: (v && v.analyte) || k, content: v })) },
     { id: "pews-bands", title: "PEWS age bands", source: "wardsynq/wardsynq-pews.js BANDS", seedVersion: "code",

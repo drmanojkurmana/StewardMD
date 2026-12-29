@@ -135,6 +135,16 @@
       return ns.status === "active" && (node.nodeType === "end" || node.showsRecommendation);
     }).map(function (id) { return st.byId[id]; });
   }
+  // What the LAST answer led to when the graph also has a question after it (treatment, then "if it comes back").
+  // Without this the Steps view asked the later question and never showed the treatment that had been reached.
+  function justReached(state) {
+    var steps = answeredSteps(state), last = steps[steps.length - 1];
+    if (!last || !ENG()) return [];
+    var before = {}, k;
+    for (k in st.answers) if (k !== last.id) before[k] = st.answers[k];
+    var was = ENG().evaluate(st.graph, before, { rebaseId: st.rebaseId }).nodes;
+    return reachedOutcomes(state).filter(function (n) { return n.nodeType !== "question" && !(was[n.id] && was[n.id].status === "active"); });
+  }
   function answeredSteps(state) {
     return state.order.filter(function (id) {
       var ns = state.nodes[id], node = st.byId[id];
@@ -1216,11 +1226,19 @@
       '</div>';
   }
 
+  // The guideline version of THIS cancer, as its own graph states it. Nothing is shown when the graph names none.
+  function guidelineVersion(g) {
+    if (!g) return "";
+    var inSub = /\(([^()]*\d+\.20\d\d[^()]*)\)/.exec(String(g.subtitle || ""));
+    if (inSub) return inSub[1].replace(/NCCN (Guidelines )?/g, "").trim();
+    var v = g.version || (/Version (\d+\.20\d\d)/.exec(String(g.sourceNote || "") + " " + String(g.provenanceNote || "")) || [])[1];
+    return v ? "Version " + v : "";
+  }
   function navToolbarHtml(state) {
     var cur = currentQuestion(state);
     var curName = cur ? (cur.name || cur.title || "") : "Recommendations";
     var title = (st.graph && st.graph.title) || "Breast Cancer";
-    var version = "Version 6.2026: July 29, 2026";
+    var version = guidelineVersion(st.graph);
     var mode = currentNavMode();
 
     return '<div class="ot-nav-toolbar">' +
@@ -1228,7 +1246,7 @@
         (st.sidebarOpen === false ? '<button class="ot-nav-tb-btn" data-ot-act="nav-sidebar-toggle" aria-label="Open Table of Contents">' + ms("menu") + '</button>' : "") +
         '<div class="ot-nav-brand">' +
           '<span class="ot-nav-brand-t">' + esc(title) + '</span>' +
-          '<span class="ot-nav-brand-v">' + esc(version) + '</span>' +
+          (version ? '<span class="ot-nav-brand-v">' + esc(version) + '</span>' : "") +
         '</div>' +
         '<div class="ot-nav-crumb-sep">/</div>' +
         '<div class="ot-nav-cur-node">' + esc(curName) + '</div>' +
@@ -1497,7 +1515,10 @@
 
     var cur = currentQuestion(state);
     var mid = "";
-    if (cur) mid = questionCardHtml(cur, state);
+    if (cur) {
+      var got = justReached(state);
+      mid = got.map(function (n) { return outcomeHtml(n, state); }).join("") + (got.length ? '<h3 class="ot-next-h">Next question</h3>' : "") + questionCardHtml(cur, state);
+    }
     else {
       var outs = reachedOutcomes(state);
       mid = outs.length ? outs.map(function (n) { return outcomeHtml(n, state); }).join("")
@@ -1568,22 +1589,28 @@
     }
   }
 
+  // A blank or invalid box gives NO dose. It never falls back to an example value.
+  var CALC_MISSING = "Enter age, weight, creatinine and AUC to calculate the dose.";
+  function calcMissingAlert() { return '<div class="ot-alert warning">' + ms("info") + " " + CALC_MISSING + "</div>"; }
   function calvertCalcHtml(params) {
     params = params || {};
     var p = params.patient || {};
-    var age = params.age != null ? params.age : (p.age != null ? p.age : 65);
+    // The example values are for an empty calculator only. For a picked patient, what is not known stays blank.
+    function known(v, example) { return v != null ? v : (p.patientId ? "" : example); }
+    var age = params.age != null ? params.age : known(p.age, 65);
     var sex = params.sex || p.sex || "male";
-    var weight = params.weight != null ? params.weight : (p.weightKg != null ? p.weightKg : 70);
-    var scr = params.scr != null ? params.scr : (p.creatinine != null ? p.creatinine : 1.0);
+    var weight = params.weight != null ? params.weight : known(p.weightKg, 70);
+    var scr = params.scr != null ? params.scr : known(p.creatinine, 1.0);
     var auc = params.auc != null ? params.auc : 5.0;
 
     var cg = G.SMD_ONCO_ORGAN_DOSE ? G.SMD_ONCO_ORGAN_DOSE.calculateCockcroftGault({ age: age, weightKg: weight, serumCreatinine: scr, sex: sex }) : { crcl: 60 };
     var calvert = G.SMD_ONCO_ORGAN_DOSE ? G.SMD_ONCO_ORGAN_DOSE.calculateCalvertCarboplatin({ targetAuc: auc, gfr: cg.crcl }) : { totalDoseMg: 425, gfrUsed: 60 };
 
-    var crcl = cg.crcl || 0;
+    var crcl = cg.crcl || 0, noDose = !(cg.crcl > 0) || calvert.totalDoseMg == null;
     var renalStage = "Normal (≥ 90 mL/min)";
     var stageBadge = "badge-success";
-    if (crcl < 15) { renalStage = "Kidney Failure (< 15 mL/min)"; stageBadge = "badge-danger"; }
+    if (noDose) { renalStage = "Not calculated"; stageBadge = "badge-warning"; }
+    else if (crcl < 15) { renalStage = "Kidney Failure (< 15 mL/min)"; stageBadge = "badge-danger"; }
     else if (crcl < 30) { renalStage = "Severe Impairment (15–29 mL/min)"; stageBadge = "badge-danger"; }
     else if (crcl < 60) { renalStage = "Moderate Impairment (30–59 mL/min)"; stageBadge = "badge-warning"; }
     else if (crcl < 90) { renalStage = "Mild Impairment (60–89 mL/min)"; stageBadge = "badge-info"; }
@@ -1638,7 +1665,7 @@
             '<span class="ot-res-title">' + ms("water_drop") + ' Creatinine Clearance (CrCl)</span>' +
             '<span class="badge ' + stageBadge + '" id="otCalcStageBadge">' + renalStage + '</span>' +
           '</div>' +
-          '<div class="ot-res-val" id="otCalcCrclVal">' + round2(crcl) + ' <span class="ot-res-unit">mL/min</span></div>' +
+          '<div class="ot-res-val" id="otCalcCrclVal">' + (noDose ? "-" : round2(crcl)) + ' <span class="ot-res-unit">mL/min</span></div>' +
           '<div class="ot-res-sub">Cockcroft-Gault: ((140 - Age) × Weight) / (72 × SCr)' + (isFemale ? ' × 0.85' : '') + '</div>' +
         '</div>' +
 
@@ -1648,12 +1675,12 @@
             (calvert.isGfrCapped ? '<span class="badge badge-warning" id="otCalcCapBadge">GFR Capped at 125</span>' : '<span class="badge badge-info" id="otCalcCapBadge">Target AUC ' + auc + '</span>') +
           '</div>' +
           '<div class="ot-res-val ot-res-glow" id="otCalcDoseVal">' + round2(calvert.totalDoseMg) + ' <span class="ot-res-unit">mg</span></div>' +
-          '<div class="ot-res-sub" id="otCalcDoseSub">Calvert: Dose = AUC ' + auc + ' × (' + round2(calvert.gfrUsed) + ' + 25)' + (calvert.isGfrCapped ? ' · GFR capped at 125 mL/min per ASCO/FDA/NCCN safety guidance' : '') + '</div>' +
+          '<div class="ot-res-sub" id="otCalcDoseSub">' + (noDose ? CALC_MISSING : 'Calvert: Dose = AUC ' + auc + ' × (' + round2(calvert.gfrUsed) + ' + 25)') + (calvert.isGfrCapped ? ' · GFR capped at 125 mL/min per ASCO/FDA/NCCN safety guidance' : '') + '</div>' +
         '</div>' +
       '</div>' +
 
       '<div class="ot-calc-alerts" id="otCalcAlerts">' +
-        (crcl < 45 ? '<div class="ot-alert danger">' + ms("warning") + ' <b>Cisplatin Contraindicated:</b> CrCl ' + round2(crcl) + ' mL/min is below 45 mL/min. Switch to Carboplatin dosed by Calvert formula.</div>' : (crcl < 60 ? '<div class="ot-alert warning">' + ms("info") + ' <b>Renal Caution:</b> CrCl ' + round2(crcl) + ' mL/min. For Cisplatin, reduce dose by 25% or switch to Carboplatin. For Capecitabine, reduce dose by 25%.</div>' : '<div class="ot-alert success">' + ms("verified") + ' <b>Normal Renal Function:</b> Standard cytotoxic dosing permitted without renal reduction.</div>')) +
+        (noDose ? calcMissingAlert() : crcl < 45 ? '<div class="ot-alert danger">' + ms("warning") + ' <b>Cisplatin Contraindicated:</b> CrCl ' + round2(crcl) + ' mL/min is below 45 mL/min. Switch to Carboplatin dosed by Calvert formula.</div>' : (crcl < 60 ? '<div class="ot-alert warning">' + ms("info") + ' <b>Renal Caution:</b> CrCl ' + round2(crcl) + ' mL/min. For Cisplatin, reduce dose by 25% or switch to Carboplatin. For Capecitabine, reduce dose by 25%.</div>' : '<div class="ot-alert success">' + ms("verified") + ' <b>Normal Renal Function:</b> Standard cytotoxic dosing permitted without renal reduction.</div>')) +
       '</div>' +
       '</div>';
   }
@@ -1667,25 +1694,26 @@
     var scrInp = shell.querySelector("[data-ot-calc='scr']");
     var aucInp = shell.querySelector("[data-ot-calc='auc']");
 
-    var age = Number(ageInp ? ageInp.value : 65) || 65;
+    var age = Number(ageInp ? ageInp.value : 65);
     var sex = (sexInp ? sexInp.value : "male") || "male";
-    var weight = Number(wtInp ? wtInp.value : 70) || 70;
-    var scr = Number(scrInp ? scrInp.value : 1.0) || 1.0;
-    var auc = Number(aucInp ? aucInp.value : 5.0) || 5.0;
+    var weight = Number(wtInp ? wtInp.value : 70);
+    var scr = Number(scrInp ? scrInp.value : 1.0);
+    var auc = Number(aucInp ? aucInp.value : 5.0);
 
     var cg = G.SMD_ONCO_ORGAN_DOSE.calculateCockcroftGault({ age: age, weightKg: weight, serumCreatinine: scr, sex: sex });
     var calvert = G.SMD_ONCO_ORGAN_DOSE.calculateCalvertCarboplatin({ targetAuc: auc, gfr: cg.crcl });
 
-    var crcl = cg.crcl || 0;
+    var crcl = cg.crcl || 0, noDose = !(cg.crcl > 0) || calvert.totalDoseMg == null;
     var renalStage = "Normal (≥ 90 mL/min)";
     var stageBadge = "badge-success";
-    if (crcl < 15) { renalStage = "Kidney Failure (< 15 mL/min)"; stageBadge = "badge-danger"; }
+    if (noDose) { renalStage = "Not calculated"; stageBadge = "badge-warning"; }
+    else if (crcl < 15) { renalStage = "Kidney Failure (< 15 mL/min)"; stageBadge = "badge-danger"; }
     else if (crcl < 30) { renalStage = "Severe Impairment (15–29 mL/min)"; stageBadge = "badge-danger"; }
     else if (crcl < 60) { renalStage = "Moderate Impairment (30–59 mL/min)"; stageBadge = "badge-warning"; }
     else if (crcl < 90) { renalStage = "Mild Impairment (60–89 mL/min)"; stageBadge = "badge-info"; }
 
     var crclValEl = D.getElementById("otCalcCrclVal");
-    if (crclValEl) crclValEl.innerHTML = round2(crcl) + ' <span class="ot-res-unit">mL/min</span>';
+    if (crclValEl) crclValEl.innerHTML = (noDose ? "-" : round2(crcl)) + ' <span class="ot-res-unit">mL/min</span>';
     var stageBadgeEl = D.getElementById("otCalcStageBadge");
     if (stageBadgeEl) {
       stageBadgeEl.className = "badge " + stageBadge;
@@ -1706,12 +1734,12 @@
     }
     var doseSubEl = D.getElementById("otCalcDoseSub");
     if (doseSubEl) {
-      doseSubEl.textContent = "Calvert: Dose = AUC " + auc + " × (" + round2(calvert.gfrUsed) + " + 25)" + (calvert.isGfrCapped ? " · GFR capped at 125 mL/min per ASCO/FDA/NCCN safety guidance" : "");
+      doseSubEl.textContent = noDose ? CALC_MISSING : "Calvert: Dose = AUC " + auc + " × (" + round2(calvert.gfrUsed) + " + 25)" + (calvert.isGfrCapped ? " · GFR capped at 125 mL/min per ASCO/FDA/NCCN safety guidance" : "");
     }
 
     var alertsEl = D.getElementById("otCalcAlerts");
     if (alertsEl) {
-      alertsEl.innerHTML = (crcl < 45
+      alertsEl.innerHTML = noDose ? calcMissingAlert() : (crcl < 45
         ? '<div class="ot-alert danger">' + ms("warning") + ' <b>Cisplatin Contraindicated:</b> CrCl ' + round2(crcl) + ' mL/min is below 45 mL/min. Switch to Carboplatin dosed by Calvert formula.</div>'
         : (crcl < 60
           ? '<div class="ot-alert warning">' + ms("info") + ' <b>Renal Caution:</b> CrCl ' + round2(crcl) + ' mL/min. For Cisplatin, reduce dose by 25% or switch to Carboplatin. For Capecitabine, reduce dose by 25%.</div>'
@@ -2024,22 +2052,29 @@
         G.GHIS.pickPatient(function (pk) {
           if (!pk || !pk.patientId) return;
           if (G.toast) G.toast("Fetching labs for " + (pk.name || "patient") + "…");
+          var mySeq = st.calcFetchSeq = (st.calcFetchSeq || 0) + 1;   // a slow answer for an earlier pick must not fill this one
           G.GHIS.latestLabsFor(pk.patientId).then(function (res) {
+            if (mySeq !== st.calcFetchSeq) return;
             res = res || {};
             var dem = res.patient || {}, labs = res.labs || {};
-            var filled = [];
-            if (dem.age) { var aInp2 = D.querySelector("[data-ot-calc='age']"); if (aInp2) { aInp2.value = dem.age; filled.push("age"); } }
+            var filled = [], blank = [];
+            if (dem.age) { var aInp2 = D.querySelector("[data-ot-calc='age']"); if (aInp2) { aInp2.value = dem.age; filled.push("age"); } } else blank.push("age");
             if (dem.sex) { var sInp2 = D.querySelector("[data-ot-calc='sex']"); if (sInp2) { sInp2.value = /^f/i.test(String(dem.sex)) ? "female" : "male"; filled.push("sex"); } }
-            if (dem.weightKg) { var wInp2 = D.querySelector("[data-ot-calc='weight']"); if (wInp2) { wInp2.value = dem.weightKg; filled.push("weight"); } }
-            if (labs.creatinine != null) { var scInp2 = D.querySelector("[data-ot-calc='scr']"); if (scInp2) { scInp2.value = labs.creatinine; filled.push("creatinine"); } }
+            if (dem.weightKg) { var wInp2 = D.querySelector("[data-ot-calc='weight']"); if (wInp2) { wInp2.value = dem.weightKg; filled.push("weight"); } } else blank.push("weight");
+            // No safe value for THIS patient empties the box: one left from the last patient would dose this one.
+            blank.forEach(function (k) { var el = D.querySelector("[data-ot-calc='" + k + "']"); if (el) el.value = ""; });
+            var scInp2 = D.querySelector("[data-ot-calc='scr']");
+            if (scInp2) { scInp2.value = labs.creatinine != null ? labs.creatinine : ""; if (labs.creatinine != null) filled.push("creatinine"); }
             st.ctx = st.ctx || {};
             st.ctx.patient = Object.assign({}, st.ctx.patient || {}, { name: pk.name, patientId: pk.patientId, age: dem.age, sex: dem.sex, weightKg: dem.weightKg, creatinine: labs.creatinine });
-            if (labs.creatinine != null) st.ctx.serumCreatinine = labs.creatinine;
-            if (dem.age) st.ctx.age = dem.age;
+            if (labs.creatinine != null) st.ctx.serumCreatinine = labs.creatinine; else delete st.ctx.serumCreatinine;
+            if (dem.age) st.ctx.age = dem.age; else delete st.ctx.age;
             var lbl = D.querySelector("[data-ot-calc-patient]");
             if (lbl) lbl.textContent = (pk.name || "Patient") + " · WardSynQ" + (labs.creatinineDate ? " · creatinine " + labs.creatinineDate : "");
             updateCalvertCalc();
-            if (G.toast) G.toast(filled.length ? ("Filled " + filled.join(", ") + " from WardSynQ") : "No creatinine on file for this patient; enter it manually.");
+            var scrWhy = { unread: "Some lab reports did not load.", undated: "The creatinine date is unclear.", conflict: "Two creatinine results disagree.", unit: "The creatinine unit is unclear.", none: "No serum creatinine found." };
+            var scrNote = labs.creatinine != null ? "" : (scrWhy[labs.creatinineReason] || "No serum creatinine found.") + " Enter it manually.";
+            if (G.toast) G.toast(((filled.length ? "Filled " + filled.join(", ") + ". " : "") + scrNote + (blank.length ? " Enter the " + blank.join(" and ") + "." : "")).trim());
           }).catch(function () { if (G.toast) G.toast("Could not fetch labs from WardSynQ."); });
         });
         return;
@@ -2189,10 +2224,11 @@
         h += '<div class="ot-organ-calc-divider"></div>';
         h += '<h4 style="margin:14px 0 6px;font-size:15px;font-weight:700;">Interactive Bedside Calculator</h4>';
         h += calvertCalcHtml({
-          age: c.age || 65,
-          sex: c.sex || "male",
-          weight: c.weightKg || 70,
-          scr: c.serumCreatinine || 1.1,
+          patient: c.patient || {},
+          age: c.age || undefined,
+          sex: c.sex || undefined,
+          weight: c.weightKg || undefined,
+          scr: c.serumCreatinine || (c.patient && c.patient.patientId ? undefined : 1.1),
           auc: (asArr(pObj.drugs).find(function(d) { return d.basis === "auc"; }) || {}).dosePerUnit || 5
         });
         st.superpowerModal = { title: "Organ Function & Calvert Dosing (" + esc(pObj.name || proto) + ")", html: h };
@@ -2497,7 +2533,7 @@
 
   var API = {
     open: open, close: close, _evalState: evalState, _bodyHtml: bodyHtml, _st: st,
-    _answer: answer, _select: selectProtocol, _doHandoff: doHandoff, _version: "1.0"
+    _answer: answer, _guidelineVersion: guidelineVersion, _select: selectProtocol, _doHandoff: doHandoff, _version: "1.0"
   };
   if (root) root.SMD_ONCOTREE = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;

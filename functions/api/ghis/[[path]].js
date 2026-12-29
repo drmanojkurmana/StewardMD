@@ -689,8 +689,8 @@ async function getOpdHistory(env, token, patientId, visitId, episodeId, dbg) {
 // WRITE helper: after a service is picked, GHIS needs its pack-rate id + price, which FilterServices does NOT
 // return. The `addservices?Id=<id>` GET carries them. Its response shape is UNVERIFIED (not captured) — parsed
 // tolerantly; the client can also pass packRateId/price through to skip this lookup.
-async function getServiceDetail(env, token, id) {
-  const r = await ghisReq(env, token, 'GET', '/Doctor/Home/addservices?Id=' + encodeURIComponent(id || ''), null, { 'X-Requested-With': 'XMLHttpRequest' });
+async function getServiceDetail(env, token, id, cookie) {
+  const r = await ghisReq(env, token, 'GET', '/Doctor/Home/addservices?Id=' + encodeURIComponent(id || ''), null, cookie ? { 'X-Requested-With': 'XMLHttpRequest', 'Cookie': cookie } : { 'X-Requested-With': 'XMLHttpRequest' });
   if (r.unauth) return r;
   let d = parseGhis(r.body); if (Array.isArray(d)) d = d[0] || {}; d = d || {};
   const pk = (ks) => { for (let i = 0; i < ks.length; i++) { const v = d[ks[i]]; if (v != null && String(v).trim() !== '') return String(v).trim(); } return ''; };
@@ -701,17 +701,65 @@ async function getServiceDetail(env, token, id) {
     desc: pk(['material_desc', 'Service_desc']), serviceType: pk(['Service_type']) || 'In house'
   };
 }
+/* Does this GHIS page name this patient? The MR must stand as a whole token: "MR2609736" must not
+ * match inside "MR26097363", which is somebody else. Case and stray spaces in the caller's MR are
+ * ignored. This is the ONLY evidence that Searchnew opened the visit (a 200 proves nothing). */
+export function pageNamesPatient(body, mr) {
+  const id = String(mr || '').trim();
+  if (id.length < 3) return false;                     // "1" would be found on any page
+  const esc = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp('(^|[^A-Za-z0-9])' + esc + '(?![A-Za-z0-9])', 'i').test(String(body || ''));
+}
+/* Open one patient's visit in the GHIS session and CONFIRM it. GHIS files a write against whatever
+ * visit its own session has open, so nothing may be posted unless this returned ok. */
+async function openVisit(env, token, s, mr, epi, cookie) {
+  if (!mr || !epi) return { ok: false, cookie };
+  let a;
+  try {
+    a = await ghisReq(env, token, 'POST', '/Doctor/Home/Searchnew', '__RequestVerificationToken=' + encodeURIComponent(s.csrf || '') + '&recordNo=' + encodeURIComponent(mr + '-' + epi), { 'X-Requested-With': 'XMLHttpRequest', 'Referer': GHIS + '/Doctor/home', 'Cookie': cookie });
+  } catch (e) { return { ok: false, cookie }; }
+  if (a.unauth) return { unauth: true, ok: false, cookie };
+  if (a.setCookie && a.setCookie.length) cookie = mergeCookies(cookie, a.setCookie);
+  return { ok: a.status >= 200 && a.status < 300 && pageNamesPatient(a.body, mr), cookie };
+}
+/* Did GHIS SAY the order went in? Its answers to a write are plain sentences at HTTP 200 (the
+ * assessment: "Successfully submitted" / "Unable to process your request !"), so a 2xx is not an
+ * answer, and neither is an HTML page. The exact CreateServices sentence has NOT been captured:
+ * anything that is not a short plain success sentence counts as not confirmed. */
+export function orderAccepted(body) {
+  let t = String(body == null ? '' : body).trim();
+  try { const j = JSON.parse(t); if (typeof j === 'string') t = j.trim(); } catch (e) {}
+  if (!t || t.length > 200 || /[<{]/.test(t)) return false;
+  if (/\b(not|un\w*|fail\w*|error\w*|invalid|denied|cannot|already|exists?)\b/i.test(t)) return false;
+  return /\bsuccess(ful|fully)?\b/i.test(t);
+}
 // WRITE: order an investigation. Field names VERIFIED from a live CreateServices capture (2026-08-07). serviceId,
 // deptId, groupId, desc come from the search row; pack-rate id + price (absent from search) are fetched via
 // getServiceDetail (addservices) unless the body supplies them. `antibiotics` is GHIS's (odd) name for the
 // typed indication field. Never fabricates values we don't have.
+/* WHO THE ORDER IS FOR. CreateServices carries no patient: GHIS files it against the visit its session
+ * has open, which may be the last patient this doctor looked at on any screen. So the caller must name
+ * the patient AND the visit, that visit is opened here, the page GHIS returns must name that patient,
+ * and only then is the order posted. The visit is opened a second time right before the post, because
+ * the service lookup in between is long enough for another screen of the same doctor to move it.
+ *
+ * THREE OUTCOMES. ok:true - GHIS said so. `unconfirmed` - the order was sent and GHIS's answer does not
+ * say what happened; the doctor checks GHIS, and nothing here retries, because a second post is a
+ * second order. Anything else - nothing was sent. App versions that send no patient land in the last. */
 export async function orderInvestigation(env, token, body) {
   const s = await getSession(env, token); if (!s) return { unauth: true };
   body = body || {};
   const id = String(body.serviceId || '');
   if (!id) return { ok: false, status: 400, error: 'missing serviceId' };
+  const mr = String(body.patientId || '').trim();
+  const epi = String(body.episodeId || body.visitId || '').trim();
+  if (!mr || !epi) return { ok: false, status: 409, error: 'visit_required', resp: 'Order not sent. Update the app, reopen the patient, then order again.' };
+  const notOpen = { ok: false, status: 409, error: 'visit_not_open', resp: 'Order not sent. This visit did not open. Reopen the patient and try again.' };
+  let v = await openVisit(env, token, s, mr, epi, s.cookie);
+  if (v.unauth) return { unauth: true };
+  if (!v.ok) return notOpen;
   let det = {};
-  try { const d = await getServiceDetail(env, token, id); if (d && !d.unauth) det = d; } catch (e) {}
+  try { const d = await getServiceDetail(env, token, id, v.cookie); if (d && !d.unauth) det = d; } catch (e) {}
   const p = new URLSearchParams();
   p.set('__RequestVerificationToken', s.csrf || '');
   p.set('mat_dept_id', String(body.deptId || det.deptId || ''));
@@ -729,8 +777,15 @@ export async function orderInvestigation(env, token, body) {
   p.set('collection', String(body.collection || ''));
   p.set('specimen', String(body.specimen || ''));
   p.set('X-Requested-With', 'XMLHttpRequest');
-  const r = await ghisReq(env, token, 'POST', '/Doctor/Home/CreateServices', p.toString(), { 'X-Requested-With': 'XMLHttpRequest' });
-  return r.unauth ? r : { ok: r.status >= 200 && r.status < 300, status: r.status };
+  v = await openVisit(env, token, s, mr, epi, v.cookie);
+  if (v.unauth) return { unauth: true };
+  if (!v.ok) return notOpen;
+  const unconfirmed = (status) => ({ ok: false, unconfirmed: true, status: status || 0, error: 'order_not_confirmed', resp: 'Order not confirmed. Check GHIS before you order it again.' });
+  let r;
+  try { r = await ghisReq(env, token, 'POST', '/Doctor/Home/CreateServices', p.toString(), { 'X-Requested-With': 'XMLHttpRequest', 'Cookie': v.cookie }); }
+  catch (e) { return unconfirmed(0); }                 // the connection dropped AFTER sending: it may be in
+  if (r.unauth || r.status < 200 || r.status >= 300 || !orderAccepted(r.body)) return unconfirmed(r.status);
+  return { ok: true, status: r.status };
 }
 // WRITE: prescribe a medication (Medication_form, ~14 fields). Only `frequency` + CSRF are captured names;
 // the rest are UNVERIFIED guesses built tolerantly from the body. Fix against a real capture before enabling.
@@ -871,6 +926,7 @@ export async function saveAssessment(env, token, body) {
    * not take would mean writing into whichever visit happened to be active from a previous
    * request — a cross-patient write. So it is recorded, and required before a create. */
   let epiActivated = false;
+  let confirmedEpi = '';                                // the FIRST visit GHIS confirmed: the caller's own, when it opens
   const activateAndLoad = async (epi, how) => {
     if (mr && epi) {
       epiUsed = epi;
@@ -889,8 +945,9 @@ export async function saveAssessment(env, token, body) {
          * echoes their MR (13 occurrences for MR00000001-IPMR000000001, 0 in the failed case).
          * Cheap, already in hand, and it confirms the identity rather than the transport.
          * The body is never logged — only whether it referenced the MR we asked for. */
-        const echoed = String((a && a.body) || '').indexOf(mr) !== -1;
+        const echoed = pageNamesPatient(a && a.body, mr);
         epiActivated = !!(a && a.status >= 200 && a.status < 300 && echoed);
+        if (epiActivated && !confirmedEpi) confirmedEpi = epi;
         attempts.push(how + ':act' + ((a && a.status) || '?') + ':ck' + sc.length + (echoed ? ':mr-ok' : ':mr-absent'));
       } catch (e) { attempts.push(how + ':act-threw'); }
     } else { epiActivated = false; attempts.push(how + ':no-epi'); }
@@ -1000,20 +1057,34 @@ export async function saveAssessment(env, token, body) {
    * The guard refused BOTH since 2026-08-13, so the first-ever save for any visit was blocked — the
    * regression behind "it used to work". Told apart by whether we have a real patient AND visit to
    * attach the new record to: with both, this is a create, not an orphan. With neither, still refused.
+   * A record id from the client does NOT stand in for an opened visit (it used to, and the form's "0"
+   * was then posted anyway: a new record on whatever visit was open).
    *
    * Proven against the live server: the form comes back fully rendered (175KB, 113 fields) with
    * patient_id "" and doc_id 0, and Searchnew returns 200 setting no cookies — i.e. GHIS is handing us
    * a blank NEW assessment form, not a failed activation. */
-  const attachTo = String(body.episodeId || '') || epiUsed;
-  /* A create needs a CONFIRMED activation now, not merely an episode we could name. The posted ids
+  /* Every write needs a CONFIRMED visit now, not merely an episode we could name. The posted ids
    * no longer target the record (they are sent exactly as the form gave them, which for a new
-   * assessment is empty — matching GHIS's own UI), so "we know the episode" is no longer evidence
-   * that the write will land on it. Only a successful Searchnew is. */
-  const canCreate = !!(mr && attachTo && epiActivated);
-  if ((formDoc == null || String(formDoc) === '' || String(formDoc) === '0') && !clientDoc && !canCreate) {
+   * assessment is empty, matching GHIS's own UI), so "we know the episode" is no longer evidence
+   * that the write will land on it. Two things are: a Searchnew that answered with this patient's
+   * page, or a saved record that itself names this patient. */
+  const formEmpty = formDoc == null || String(formDoc) === '' || String(formDoc) === '0';
+  /* The search above may have moved the session on to another candidate visit. A blank form belongs to
+   * the visit that was confirmed first, so go back to it before writing. */
+  if (formEmpty && confirmedEpi && (epiUsed !== confirmedEpi || !epiActivated)) {
+    const v = await openVisit(env, token, s, mr, confirmedEpi, cookie);
+    if (v.unauth) return { unauth: true };
+    epiActivated = v.ok; epiUsed = confirmedEpi; cookie = v.cookie;
+  }
+  if (!(mr && epiUsed && epiActivated) && (formEmpty || !formPid)) {
     // Carry WHAT WAS TRIED. "not activated" alone cost two round-trips of guessing; this says whether
     // the caller's episode was absent or simply rejected, and whether GHIS's own OPD list had a row.
     return { ok: false, status: 409, resp: 'no_active_assessment: form doc_id is 0 (visit not activated) — refusing to write a blank/duplicate [tried ' + (attempts.join(' ') || 'none') + ']' };
+  }
+  /* The form is blank but the app loaded a saved record earlier: its current text is not in hand, so
+   * appending here would replace that text with the note alone. */
+  if (formEmpty && clientDoc && Object.keys(body.appendFields || {}).length) {
+    return { ok: false, status: 409, resp: 'no_active_assessment: the saved assessment could not be read - refusing to append to it' };
   }
   const fields = body.fields || {};
   Object.keys(fields).forEach(function (k) {
@@ -1036,7 +1107,9 @@ export async function saveAssessment(env, token, body) {
   // The GET form is authoritative for the ids + antiforgery token — the doctor only edits clinical
   // fields. Use client-supplied ids ONLY as a fallback when the form omitted them: overriding the
   // form's real episode/doc id with a stale client value makes GHIS reject the post ("Unable to process").
-  if (!all['assessment.Initial_Assessment_doc_id'] && body.docId != null && String(body.docId) !== '') all['assessment.Initial_Assessment_doc_id'] = String(body.docId);
+  // GHIS writes "no record" as "0", which is truthy: treating it as an id is how a known record was
+  // posted as new.
+  if (formEmpty && clientDoc) all['assessment.Initial_Assessment_doc_id'] = clientDoc;
   /* PAYLOAD: send the ids exactly as the form gave them — which for a new assessment means EMPTY.
    *
    * This file used to fill assessment.patient_id and assessment.episode_id in whenever the form
@@ -1052,7 +1125,7 @@ export async function saveAssessment(env, token, body) {
    *
    * So every create we sent deviated from the one payload known to work. Matching it exactly
    * removes that whole class of doubt; what it costs is that the ids are no longer a backstop, so
-   * the confirmed-activation requirement on canCreate above is now load-bearing rather than
+   * the confirmed-visit requirement above is now load-bearing rather than
    * belt-and-braces. An UPDATE is unaffected: the form supplies the real ids and we pass them
    * through untouched, exactly as before. */
   if (!all['assessment.patient_id']) all['assessment.patient_id'] = '';
@@ -1075,7 +1148,7 @@ export async function saveAssessment(env, token, body) {
   const ok = /successfully\s+(submitted|updated)/i.test(rb);
   // Say whether this CREATED the visit's first assessment or updated an existing one — the two were
   // indistinguishable, which is how a blocked create looked like a broken save.
-  const mode = (formDoc && String(formDoc) !== '0') || clientDoc ? 'update' : 'create';
+  const mode = !formEmpty || clientDoc ? 'update' : 'create';
   return r.unauth ? r : { ok: ok, mode: mode, status: r.status, resp: rb.slice(0, 200) + (ok ? '' : ' [tried ' + attempts.join(' ') + ']') };
 }
 

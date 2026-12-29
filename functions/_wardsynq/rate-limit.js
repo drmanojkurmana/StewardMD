@@ -10,6 +10,8 @@
  * green dashboard as proof of a global cap. ponytail: memory store, KV binding when configured.
  */
 
+import { hmacHex, equalHex } from "../_connect/agent/hmac.js";
+
 const str = (v) => (v == null ? "" : String(v).trim());
 
 /** Module-level memory store. Per isolate, by design and by admission. */
@@ -85,17 +87,46 @@ async function hit(deps, opts) {
   };
 }
 
+/* THE ADDRESS BEHIND wardsynq.com. That site's worker forwards /api/* here, so CF-Connecting-IP is one
+ * fixed Cloudflare address for everybody on it and they would all share one sign-in limit. The worker
+ * sends the real address as X-Wsq-Client: "<ms>|<ip>|<hmac>", signed with a key both sides hold. Anyone
+ * can type a header, so an unsigned, altered or old one is ignored and the limit counts as before.
+ * The key: env.WSQ_CLIENT_IP_KEY, else the entry of the same name in WSQ_RL_KV, because production is at
+ * Cloudflare's cap of 128 text bindings and one more secret there fails the deploy. No key: no change. */
+const CLIENT_IP_KEY = "WSQ_CLIENT_IP_KEY";
+const CLIENT_IP_MAX_AGE_MS = 60000;
+let clientIpKey = { kv: null, value: "", until: 0 };
+async function clientIpSecret(env) {
+  if (env && env[CLIENT_IP_KEY]) return str(env[CLIENT_IP_KEY]);
+  const kv = env && env.WSQ_RL_KV;
+  if (!kv || typeof kv.get !== "function") return "";
+  if (clientIpKey.kv === kv && clientIpKey.until > Date.now()) return clientIpKey.value;
+  let value = "";
+  try { value = str(await kv.get(CLIENT_IP_KEY)); } catch { /* unreadable is unset */ }
+  clientIpKey = { kv, value, until: Date.now() + (value ? 300000 : 60000) };
+  return value;
+}
+async function signedClientIp(env, request) {
+  const h = str(request && request.headers && request.headers.get("X-Wsq-Client"));
+  const m = /^(\d{13})\|([0-9a-fA-F:.]{3,45})\|([0-9a-f]{64})$/.exec(h);
+  if (!m || Math.abs(Date.now() - Number(m[1])) > CLIENT_IP_MAX_AGE_MS) return "";
+  const key = await clientIpSecret(env);
+  if (key.length < 32) return "";                      // unset, or too short to be a key
+  return equalHex(await hmacHex(key, "wsq-client|" + m[1] + "|" + m[2]), m[3]) ? m[2] : "";
+}
+
 /**
  * SEC-15: a per-client-address limit for the doors that take a secret from an unauthenticated caller
  * (staff sign-in, the patient portal). Per-account lockouts stop guessing one account; they do nothing
  * against one address spraying guesses across many accounts. The address is Cloudflare's
- * CF-Connecting-IP, which the edge sets and a client cannot; it is hashed before it becomes a key.
+ * CF-Connecting-IP, which the edge sets and a client cannot (or, through wardsynq.com, the signed
+ * address above); it is hashed before it becomes a key.
  * With no such header (a local runtime, the tests) there is no address to count and this allows.
  * No WSQ_RL binding here: a binding's limit is its own configuration, sized for ward traffic, not
  * for sign-in. ponytail: per-isolate memory unless WSQ_RL_KV or MAIK_KV is bound (see header).
  */
 async function ipHit(env, request, scope, limit, windowMs) {
-  const ip = str(request && request.headers && request.headers.get("CF-Connecting-IP"));
+  const ip = (await signedClientIp(env, request)) || str(request && request.headers && request.headers.get("CF-Connecting-IP"));
   if (!ip) return { allowed: true, remaining: -1, retryAfterSeconds: 0, store: "none" };
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("rl-ip:" + ip)));
   const h = [...d.slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -105,4 +136,4 @@ async function ipHit(env, request, scope, limit, windowMs) {
 /** For tests and for a deployment that wants a clean slate. */
 function resetMemory() { MEMORY.clear(); }
 
-export { hit, ipHit, memoryStore, kvStore, resetMemory };
+export { hit, ipHit, signedClientIp, memoryStore, kvStore, resetMemory };

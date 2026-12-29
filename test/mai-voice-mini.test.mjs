@@ -344,3 +344,76 @@ test("OPD Queue/EMR, Scribe sheet, and MaiK Ask all expose Mai-Voice Mini select
   assert.match(homeSrc, /data-eng="mai-voice-mini"/);
   assert.match(homeSrc, /engine: mini \? "mai-voice-mini"/);
 });
+
+function makeMemIdb() {
+  const db = new Map();
+  return {
+    db,
+    open: () => {
+      const req = { result: null, error: null, onupgradeneeded: null, onsuccess: null, onerror: null };
+      queueMicrotask(() => {
+        const fakeDb = {
+          objectStoreNames: { contains: () => true },
+          createObjectStore() {},
+          transaction: () => {
+            const tx = { oncomplete: null, onerror: null, error: null };
+            tx.objectStore = () => ({
+              put: (val, key) => { db.set(key, val); queueMicrotask(() => { if (tx.oncomplete) tx.oncomplete(); }); },
+              get: (key) => { const r = { result: null, onsuccess: null, onerror: null }; queueMicrotask(() => { r.result = db.get(key); if (r.onsuccess) r.onsuccess(); }); return r; },
+              getKey: (key) => { const r = { result: null, onsuccess: null, onerror: null }; queueMicrotask(() => { r.result = db.has(key) ? key : undefined; if (r.onsuccess) r.onsuccess(); }); return r; }
+            });
+            return tx;
+          }
+        };
+        req.result = fakeDb;
+        if (req.onsuccess) req.onsuccess();
+      });
+      return req;
+    },
+    deleteDatabase: () => {
+      const req = { onsuccess: null, onerror: null, onblocked: null };
+      queueMicrotask(() => { db.clear(); if (req.onsuccess) req.onsuccess(); });
+      return req;
+    }
+  };
+}
+
+test("Cache API rejection falls back to IndexedDB and remains readable offline", async () => {
+  const { pack, blobs } = makeFixturePack();
+  const rejectingCaches = {
+    open: async () => ({
+      match: async () => undefined,
+      put: async () => { throw new Error("QuotaExceededError"); }
+    }),
+    delete: async () => true
+  };
+  const idb = makeMemIdb();
+  const calls = [];
+  await MVM.download({
+    pack,
+    caches: rejectingCaches,
+    indexedDB: idb,
+    fetch: fakeStreamFetch(blobs, calls),
+    subtle: makeSubtle()
+  });
+  assert.equal(calls.length, 4);
+  assert.equal(idb.db.size, 4);
+  assert.equal(await MVM.isInstalled({ pack, caches: rejectingCaches, indexedDB: idb }), true);
+
+  const calls2 = [];
+  await MVM.download({ pack, caches: rejectingCaches, indexedDB: idb, fetch: fakeStreamFetch(blobs, calls2), subtle: makeSubtle() });
+  assert.equal(calls2.length, 0, "IDB fallback must satisfy offline checks without refetch");
+});
+
+test("pure-JS SHA-256 fallback matches Node crypto when WebCrypto subtle is absent", async () => {
+  const { pack, blobs } = makeFixturePack();
+  const caches = makeMemCaches();
+  await MVM.download({
+    pack,
+    caches,
+    indexedDB: null,
+    fetch: fakeStreamFetch(blobs),
+    subtle: null
+  });
+  assert.equal(await MVM.isInstalled({ pack, caches, indexedDB: null }), true);
+});

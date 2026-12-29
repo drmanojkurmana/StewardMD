@@ -184,14 +184,15 @@
       var mine = deviceId(), ok = (d.devices || []).some(function (x) { return x.id === mine; });
       if (!ok) {
         try { (window.toast || function () {})("Signed out: this account is active on another device."); } catch (e) {}
-        // S3: off the hospital's critical-result alerts first, while the account still works (native-push.js).
-        var P = window.SMD_WSQ_PUSH, rel = Promise.resolve();
-        try { if (P && P.accountSignOut) rel = Promise.resolve(P.accountSignOut()).catch(function () {}); } catch (e) {}
+        // The hospital staff session and this phone's critical-result alerts first, while the account still works.
+        var HA = window.SMD_HOSPITAL_AUTH, P = window.SMD_WSQ_PUSH, rel = Promise.resolve();
+        try { if (HA && HA.releaseAccount) rel = HA.releaseAccount(); else if (P && P.accountSignOut) rel = Promise.resolve(P.accountSignOut()).catch(function () {}); } catch (e) {}
         rel.then(function () { try { var a = auth(); if (a && a.signOut) a.signOut(); } catch (e) {} });
       }
     }, function () {});
   }
   onChange(function () { try { checkDevice(); } catch (e) {} });
+  onChange(function () { try { if (window.SMD_guardStaffSession) window.SMD_guardStaffSession(); } catch (e) {} });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { try { checkDevice(); } catch (e) {} } });
 
   // Enrich the legacy account object with the real provider + uid (keeps app.js as writer).

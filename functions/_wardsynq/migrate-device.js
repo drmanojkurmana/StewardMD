@@ -15,7 +15,11 @@
  * to rehydrate an EmergencyBundle: the real class runs, its own validation and derivation intact,
  * seeded from disk instead of from memory that was never going to survive the request.
  *
- * node --test test/wardsynq-device.test.mjs
+ * A LINK BELONGS TO A PATIENT IN A BED. A transfer, a discharge and a death end it (endDeviceLinks). A link that
+ * outlived any of those because ending it failed charts nothing: every reading re-checks the stay and the bed
+ * (linkRefusal) and is refused when they no longer match, so it never lands on the patient who left.
+ *
+ * node --test test/wardsynq-transfer-class-devices.test.mjs test/wardsynq-icu.test.mjs
  */
 
 import { DeviceGateway, DeviceGatewayError } from "../../wardsynq/wardsynq-iomt.js";
@@ -66,6 +70,81 @@ async function hydrateGateway(svc, deviceId) {
   return { gw, current };
 }
 
+const CLOSED = Object.freeze(["finished", "cancelled"]);
+const low = (v) => str(v).toLowerCase();
+/* The stay and the death are read from the repository, not through the caller's read scope: this is the server's own
+ * check, nothing read here is returned, and a role that may chart from a monitor but not read stays must still be
+ * protected by it (claimBed in migrate-inpatient.js reads the same way). */
+const readRaw = (svc, type, id) => svc.repository.latest(svc.tenantId, type, id);
+
+/**
+ * Why a reading must NOT be charted on this link, or null when the link still holds. FAILS CLOSED: a stay that
+ * cannot be read, or that the link never named, is a refusal and not a pass.
+ * -> { status, error, detail, ended } ; `ended` is true when the link itself is stale and should be closed.
+ */
+async function linkRefusal(svc, a) {
+  const no = (error, detail, status) => ({ error, detail, status: status || 409, ended: !status });
+  if (!str(a.encounterId)) return no("DEVICE_STAY_UNKNOWN", "This monitor was linked without a stay. Scan it to the patient again.");
+  let enc, patient;
+  try { [enc, patient] = [await readRaw(svc, "Encounter", a.encounterId), await readRaw(svc, "Patient", a.patientId)]; }
+  catch { return no("DEVICE_CHECK_FAILED", "The patient's stay could not be checked, so the reading was not charted. Try again.", 502); }
+  if (!enc || str(enc.patientId) !== str(a.patientId)) return no("DEVICE_STAY_UNKNOWN", "This monitor's stay was not found. Scan it to the patient again.");
+  if (CLOSED.includes(enc.status)) return no("DEVICE_STAY_CLOSED", "The patient this monitor was linked to has left. Scan it to the patient now in the bed.");
+  if (patient && patient.deceased) return no("DEVICE_PATIENT_DECEASED", "The patient this monitor was linked to is recorded as deceased. Nothing was charted.");
+  const loc = enc.location || {};
+  const moved = a.linkedAt
+    ? low(a.linkedAt.ward) !== low(loc.ward) || low(a.linkedAt.bed) !== low(loc.bed)
+    // A link made before the bed was kept on it: the stay's own move time is what there is.
+    : !!enc.movedAt && !(Date.parse(enc.movedAt) < Date.parse(a.at));
+  if (moved) return no("DEVICE_PATIENT_MOVED", "The patient this monitor was linked to has moved to another bed. Scan it again.");
+  return null;
+}
+
+/* Ending a link is a consequence of the move, the discharge or the death, so whoever may do that may end it, whether or
+ * not their own role may scan a monitor (a bed manager may not). It is written as them, through the governed store. */
+function linkCloser(svc) {
+  const a = svc.actor || {}, scope = a.scope || {};
+  const add = (list) => (Array.isArray(list) && !list.includes(TYPE) ? [...list, TYPE] : list);
+  return new RecordService({
+    repository: svc.repository, pseudonym: svc.pseudonym, tenant: svc.tenant, role: svc.role, roleSource: svc.roleSource,
+    actor: { ...a, scope: { ...scope, read: add(scope.read), write: add(scope.write) } },
+  });
+}
+
+/** Closes one stored link. Reads it again on a conflict: someone else may have just moved the monitor. */
+async function endLink(svc, link, by, reason) {
+  let current = link;
+  for (let tries = 0; ; tries++) {
+    const next = { ...current, endedAt: new Date().toISOString(), endedBecause: reason, endedBy: by || null };
+    delete next.version; delete next.meta; delete next.writtenBy;
+    try { await svc.put(next, { expectedVersion: current.version }); return true; }
+    catch (e) {
+      if (!(e instanceof VersionConflictError) || tries >= 2) throw e;
+      current = await svc.get(TYPE, link.id);
+      if (!current || current.endedAt || str(current.patientId) !== str(link.patientId)) return false;
+    }
+  }
+}
+
+/**
+ * Ends every device link this patient has: they have moved, left or died. Never throws and never undoes the move; a
+ * link that could not be ended is NAMED so the screen can say so.
+ * -> { devicesUnlinked: [deviceId], devicesNotUnlinked?: [{ deviceId, error }] } ; a null deviceId = the links could
+ * not even be read.
+ */
+async function endDeviceLinks(svc, { patientId, by, reason }) {
+  const devicesUnlinked = [], failed = [];
+  let closer, rows;
+  try { closer = linkCloser(svc); rows = (await closer.byPatient(TYPE, patientId)) || []; }
+  catch { return { devicesUnlinked, devicesNotUnlinked: [{ deviceId: null, error: "links_unreadable" }] }; }
+  for (const r of rows) {
+    if (!r || r.endedAt || str(r.patientId) !== str(patientId)) continue;
+    try { if (await endLink(closer, r, by, reason)) devicesUnlinked.push(r.deviceId); }
+    catch (e) { failed.push({ deviceId: r.deviceId || null, error: e instanceof VersionConflictError ? "changed_meanwhile" : "write_failed" }); }
+  }
+  return { devicesUnlinked, ...(failed.length ? { devicesNotUnlinked: failed } : {}) };
+}
+
 /** DeviceAssociation, plain and versioned like every other record in this codebase. */
 function associationRecord(id, association, patientId) {
   return { resourceType: TYPE, id, patientId, ...association, source: { system: "wardsynq-native", sourceId: `device-association:${id}` } };
@@ -103,11 +182,19 @@ async function deviceAssociate(request, env, ctx) {
   if (!realPatient) return { ...base, ok: false, status: 404, error: "patient_not_found", written: 0 };
   const mrn = ((realPatient.identifiers || []).find((i) => i && i.system === "opd-mrn") || {}).value || null;
 
+  /* The link is to a stay in a bed, and is checked against both on every reading, so it is refused here when the
+   * stay is not this patient's or has ended. */
+  let stay;
+  try { stay = str(input.encounterId) ? await readRaw(svc, "Encounter", str(input.encounterId)) : null; }
+  catch (e) { return { ...base, ok: false, status: 502, error: "record_read_failed", detail: str(e && e.message), written: 0 }; }
+  if (!stay || str(stay.patientId) !== patientId) return { ...base, ok: false, status: 422, error: "stay_required", detail: "Open the patient's current stay and link the monitor from there.", written: 0 };
+  if (CLOSED.includes(stay.status) || realPatient.deceased) return { ...base, ok: false, status: 409, error: "stay_closed", detail: "This stay has ended, so a monitor cannot be linked to it.", written: 0 };
+
   const { gw, current } = await hydrateGateway(svc, deviceId);
   let association;
   try {
     association = await gw.associate({
-      device: input.device, encounterId: input.encounterId,
+      device: input.device, encounterId: stay.id,
       patient: { id: patientId, mrn, wristbandBarcode: mrn },
       scannedWristband: input.scannedWristband, scannedAssetTag: input.scannedAssetTag,
       actorId: resolved.actor.id,
@@ -115,6 +202,7 @@ async function deviceAssociate(request, env, ctx) {
   } catch (e) {
     return { ...base, ...writeFailure(e, { written: 0 }) };
   }
+  association.linkedAt = { ward: (stay.location && stay.location.ward) || null, bed: (stay.location && stay.location.bed) || null };
 
   try {
     const out = await svc.put(associationRecord(id, association, patientId), {
@@ -157,7 +245,8 @@ async function deviceDissociate(request, env, ctx) {
  * One device reading, turned into a canonical Observation by the real DeviceGateway logic, then
  * persisted through the SAME governed door every other Observation goes through. Refuses outright
  * (NOT_ASSOCIATED) if the device has no active, stored association - a reading nobody owns must not
- * reach a chart, whether the process just started or has been running for a day.
+ * reach a chart, whether the process just started or has been running for a day. Refuses too when the link has
+ * outlived the stay or the bed it was made in (linkRefusal); the stale link is then closed.
  * ctx: { migration, reading: {deviceId, code, value, unit?, signalQualityIndex?, measuredAt?, codeSystem?}, actorDeps, recordDeps }
  */
 async function deviceIngest(request, env, ctx) {
@@ -172,7 +261,15 @@ async function deviceIngest(request, env, ctx) {
   const { svc, resolved, error } = await openService(request, env, ctx, "record:write");
   if (error) return { ...base, ...error, written: 0 };
 
-  const { gw } = await hydrateGateway(svc, deviceId);
+  const { gw, current } = await hydrateGateway(svc, deviceId);
+  if (current && !current.endedAt) {
+    const refused = await linkRefusal(svc, current);
+    if (refused) {
+      // So the ward's own screen stops showing this monitor as linked. The refusal stands whether or not this lands.
+      if (refused.ended) await endLink(linkCloser(svc), current, resolved.actor.id, `link no longer valid: ${refused.error}`).catch(() => {});
+      return { ...base, ok: false, status: refused.status, error: refused.error, detail: refused.detail, deviceId, charted: false, written: 0 };
+    }
+  }
   let observation;
   try {
     observation = await gw.ingest(reading);
@@ -231,4 +328,4 @@ async function deviceList(request, env, ctx) {
   return { ...base, ok: true, devices: (rows || []).filter((r) => r && !r.endedAt) };
 }
 
-export { TYPE, deviceAssociationId, deviceAssociate, deviceDissociate, deviceIngest, deviceStatus, deviceList };
+export { TYPE, deviceAssociationId, deviceAssociate, deviceDissociate, deviceIngest, deviceStatus, deviceList, endDeviceLinks };

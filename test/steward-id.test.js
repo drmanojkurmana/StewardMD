@@ -70,8 +70,10 @@ function makeFakeDb(profStore, dir) {
   };
 }
 
+const asked = [];
 function depsFor(db, uid, name, email) {
   return {
+    registerEmail: async (e) => { asked.push(e); return { ok: true }; },
     getDb: () => db,
     getUid: () => uid,
     getName: () => name,
@@ -97,7 +99,10 @@ function depsFor(db, uid, name, email) {
   assert.ok(/^SMD-[A-Z2-9]{6}$/.test(id2), "minted an id");
   assert.equal(profStore2.self.smdId, id2, "cached on profile");
   assert.ok(dir2[id2] && dir2[id2].uid === "uid2", "directory entry by id");
-  assert.ok(dir2["e_" + S.emailHash("b@b.com")], "email index written");
+  // The email index is written by the server after it checks the address (test/doctor-directory.test.mjs):
+  // the app asks once, and never writes the entry itself.
+  assert.deepEqual(asked, ["b@b.com"], "the server is asked to list the email");
+  assert.ok(!dir2["e_" + S.emailHash("b@b.com")], "the app does not write the email index");
 
   // GUARD: mint must NOT clobber an e_{hash} pointer already owned by a DIFFERENT uid
   // (one-email-one-account). Pre-seed the email index to another account, then mint.
@@ -180,7 +185,7 @@ function depsFor(db, uid, name, email) {
   const idRace = await new Promise(r => S.ensure(depsFor(raceDb, "uidR", "Dr R", "r@h.org"), r));
   assert.equal(idRace, "SMD-OTHERD", "loser adopts the winner's id");
   assert.equal(profRace.self.smdId, "SMD-OTHERD", "profile keeps the id it already had");
-  assert.equal(dirRace["e_" + S.emailHash("r@h.org")].smdId, "SMD-OTHERD", "email index points at the surviving id");
+  assert.equal(asked[asked.length - 1], "r@h.org", "the server lists the email, reading the surviving id off the profile");
 
   console.log("ok");
 })();

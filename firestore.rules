@@ -108,11 +108,17 @@ service cloud.firestore {
     match /doctorDirectory/{key} {
       allow get: if isSignedIn();
       allow list: if false;
+      // An email entry (e_...) is created only by the server, which checks that the account owns the
+      // address (functions/_doctor_directory.js). A rule cannot recompute the hash in the key, so a
+      // client create here would let anyone register a colleague's email before they join.
       allow create: if isSignedIn()
+                    && !key.matches('e_.*')
                     && request.resource.data.uid == request.auth.uid;
+      // The owner may refresh their own entry, but not mark it verified: that word is the server's.
       allow update: if isSignedIn()
                     && resource.data.uid == request.auth.uid
-                    && request.resource.data.uid == resource.data.uid;
+                    && request.resource.data.uid == resource.data.uid
+                    && request.resource.data.get('verified', false) == resource.data.get('verified', false);
       allow delete: if false;
     }
 

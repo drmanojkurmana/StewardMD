@@ -15,8 +15,9 @@
  * used to spam codes to arbitrary addresses. Storage: CASES_KV (falls back to GHIS_KV), same as the
  * doctor-verification records. No PII beyond the account email is stored, and it self-expires.
  */
-import { verifyFirebaseToken } from "../../_fbauth.js";
-import { mergeUserClaims, lookupUidByEmail, setUserPassword, getUserClaims } from "../../_fbadmin.js";
+import { verifyFirebaseToken, verifiedEmailOf } from "../../_fbauth.js";
+import { mergeUserClaims, lookupUidByEmail, setUserPassword, getUserClaims, accountEmails } from "../../_fbadmin.js";
+import { registerDirectoryEmail } from "../../_doctor_directory.js";
 import { phoneTrialPatch, warmTrialMode } from "../../_trial_ledger.js";
 import { isOwnerClaims } from "../../_entitlement.js";
 import { emailOtp, emailResetCode } from "../../_email.js";
@@ -161,7 +162,24 @@ async function handle(context) {
   }
   if (action === "anchor-verify") {
     var r2 = await anchorVerify(who, await request.json().catch(() => ({})), store, () => mergeUserClaims(env, who.uid, { anchorVerified: true }), env);
+    if (r2.ok) r2.directory = await directoryEntry(env, who, r2.email);
     return json(r2, r2.status || 200);
+  }
+
+  /* POST /api/auth/directory-email body { email? } -> lets colleagues find the caller by an email the caller
+   * has PROVED: the token's own verified address, or a linked Google/Apple one (functions/_doctor_directory.js).
+   * An address proved by a code instead is entered by anchor-verify and verify-otp themselves. */
+  if (action === "directory-email") {
+    var db0 = await request.json().catch(function () { return {}; });
+    var proved = verifiedEmailOf(who.claims);
+    var want = String((db0 && db0.email) || proved || "").trim().toLowerCase();
+    if (!validEmail(want)) return json({ ok: false, error: "bad-email" }, 400);
+    if (want !== proved) {
+      var mine = await accountEmails(env, who.uid);
+      if (!mine || mine.linked.indexOf(want) < 0) return json({ ok: false, error: "email-not-verified" }, 403);
+    }
+    var de = await directoryEntry(env, who, want);
+    return json(de, de.status || 200);
   }
 
   // Mobile-number verification (2026-09-19): WhatsApp code, SMS as backup. Keyed otp:phone:<uid>.
@@ -256,10 +274,18 @@ async function handle(context) {
     try { await store.delete(otpKey(who.uid)); } catch (e) {}
     // emailVerifiedFor pins the proof to THIS address: _fbauth.js verifiedEmailOf ignores the claim once the account's email differs.
     try { await mergeUserClaims(env, who.uid, { emailVerified: true, emailVerifiedFor: who.email }); } catch (e) {}   // best-effort; client also flags it in profile
+    await directoryEntry(env, who, who.email);
     return json({ ok: true, verified: true });
   }
 
   return json({ ok: false, error: "not-found" }, 404);
+}
+
+/* Best effort: a directory that cannot be written never undoes the verification it follows. */
+async function directoryEntry(env, who, email) {
+  try {
+    return await registerDirectoryEmail(env, who.uid, email, { name: who.name, emailsOf: async function (uid) { var a = await accountEmails(env, uid); return a && a.all; } });
+  } catch (e) { return { ok: false, error: "directory-unavailable", status: 503 }; }
 }
 
 // ---- anchor email (Apple "Hide My Email" proxy fix) --------------------------------------

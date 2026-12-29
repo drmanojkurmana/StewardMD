@@ -88,6 +88,7 @@ import { RecordService } from "./service.js";
 import { AuthError, PermissionError } from "../_connect/permission.js";
 import { resolveMigration } from "./migration-tenant.js";
 import { patientIdForTicket, encounterIdForTicket, medicationOrderIdForTicket } from "./opd-identity.js";
+import { doseFromText, safetyAtOrderFrom } from "./opd-rx-check.js";
 
 /** The tenant's mode for this migration. Its own settings key; unknown or absent is "off". */
 async function prescriptionMigration(env, session, deps) {
@@ -130,7 +131,8 @@ function orderFromPrescription(input) {
     // carries no GHIS id at all — opd-emr.js's wardsynq drug search sets rx.drugCodeSystem so this
     // is never mislabeled as a GHIS id it is not.
     drugCodeSystem: str(rx.drugCodeSystem) || "ghis-drug-id",
-    dose: null,                                   // see the header: Quantity is not a dose
+    // Quantity is not a dose (see the header). The Dose box is, and only when it is plainly one amount and one unit.
+    dose: doseFromText(rx.doseText),
     route: str(rx.route) || null,
     frequency: str(rx.frequency) || null,
     prescriberId: input.prescriberId,
@@ -157,6 +159,7 @@ function samePrescription(a, b) {
   if (!a || !b) return false;
   const same = (k) => (a[k] || "") === (b[k] || "");
   return a.drugCode === b.drugCode && a.patientId === b.patientId && a.encounterId === b.encounterId
+    && JSON.stringify(a.dose || null) === JSON.stringify(b.dose || null)
     && a.status === b.status && same("route") && same("frequency") && same("form")
     && same("quantity") && same("duration") && same("instructions") && same("signedBy");
 }
@@ -187,6 +190,8 @@ async function recordPrescription(request, env, ctx) {
   const canSign = resolved.actor.kind === "human" && !!resolved.actor.credential;
   const candidate = orderFromPrescription({ ticket: ctx.ticket, rx: ctx.rx, prescriberId: resolved.actor.id, canSign });
   if (!candidate) return { ...base, ok: false, status: 422, error: "unusable_prescription", written: 0, actor: resolved.actor.id };
+  // What the check found and the prescriber's reason, on the order as the ward keeps them (the reason attributed here).
+  if (ctx.safety) candidate.safetyAtOrder = safetyAtOrderFrom(ctx.safety, ctx.overrideReason, resolved.actor.id, new Date().toISOString());
   const orderId = candidate.id;
 
   const svc = new RecordService({ repository: ctx.recordDeps.repository, pseudonym: ctx.recordDeps.pseudonym, tenant: resolved.tenant, actor: resolved.actor, role: resolved.role, roleSource: resolved.source });

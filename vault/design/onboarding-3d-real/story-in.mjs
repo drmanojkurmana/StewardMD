@@ -21,5 +21,5 @@ export function story(here, tools) {
   swap('if (e.key === "ArrowRight" || e.key === " ")', 'e.stopImmediatePropagation(); if (e.key === "ArrowRight" || e.key === " ")'); // the page behind has keys of its own
   s = s.replace(/env\(safe-area-inset-(top|bottom),0px\)/g, (_, k) => `var(--sa${k[0]},env(safe-area-inset-${k},0px))`); // a frame gets no safe areas of its own: the app hands them in
   const tell = {}; for (const [act] of tools) { const l = T.scenesFor('f_' + act); if (l && l.length) tell['f_' + act] = l.map((x, i) => i ? x : { ...x, fx: 'burst' }); }
-  return `window.SMD_STORY_END=["",""];window.SMD_STORY_ART={};(function(){var D=${JSON.stringify(tell)};window.SMD_TALES={scenesFor:function(t){return D[t]&&D[t].map(function(x){return x.cta?Object.assign({},x,{cta:SMD_STORY_END[0],more:SMD_STORY_END[1]}):x})}}})();\n` + s;
+  return `window.SMD_STORY_END=["",""];window.SMD_STORY_ART={};(function(){var D=${JSON.stringify(tell)};window.SMD_TALES={raw:D,now:null,scenesFor:function(t){return window.SMD_TALES.now?[window.SMD_TALES.now]:D[t]}}})();\n` + s;
 }

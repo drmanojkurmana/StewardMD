@@ -166,3 +166,18 @@ test("a direct OP start turns forward past the left, the side it then restitutes
   assert.deepEqual(ir.via, ["LOP", "LOT", "LOA"]);
   assert.equal(r.steps.find((x) => x.id === "restitution").after, "LOA");
 });
+
+test("painted pictures: only for the course they show, on disk, credited and unreviewed", () => {
+  for (let i = 0; i < 8; i++) {
+    const p = M.pictures("LOT", i);
+    for (const v of ["side", "below"]) {
+      assert.ok(existsSync(join(root, p[v])), p[v]);
+      const c = credits.items.find((x) => "tokos/explorer/" + x.file === p[v]);
+      assert.ok(c, p[v] + " has a credits entry"); assert.equal(c.route, "ai_generated"); assert.equal(c.reviewed, false);
+    }
+  }
+  for (const s of M.positionOrder) if (s !== "LOT") assert.equal(M.pictures(s, 0), null, s + " keeps the drawn frames");
+  assert.equal(M.pictures("LOT", 8), null);
+  // the turn the pictures were painted for
+  assert.deepEqual(M.sequence("LOT").steps.map((x) => x.after), ["LOT", "LOT", "LOT", "OA", "OA", "LOA", "LOT", "LOT"]);
+});

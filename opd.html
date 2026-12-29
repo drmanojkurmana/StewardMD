@@ -356,7 +356,7 @@
 <link rel="stylesheet" href="/patient-register.css?v=preg2-abdm">
 <link rel="stylesheet" href="/motion.css?v=pf2">
 <script src="/smd-num.js?v=num2"></script>
-<link rel="stylesheet" href="/ward.css?v=pf2">
+<link rel="stylesheet" href="/ward.css?v=pf2-wsi1">
 <link rel="stylesheet" href="/opd-dashboard.css?v=3">
 <link rel="stylesheet" href="/ipad-hospital.css?v=ipm1">
 <script>/* ipad-native.css/js: a large touch screen (iPad, big Android tablet) gets html.smd-tablet before first paint. Kill switch: localStorage smd_ipad_native=0 */try{(function(){var s=window.screen||{};if((navigator.maxTouchPoints||0)>1&&Math.min(s.width||0,s.height||0)>=600&&localStorage.getItem("smd_ipad_native")!=="0")document.documentElement.classList.add("smd-tablet")})()}catch(e){}</script>
@@ -412,7 +412,12 @@
     return send();
   }
   function can(cap){return st.who&&st.who.caps&&st.who.caps.indexOf(cap)>-1;}
-  function onLogin(tokType,tok,orgId){ st.tokType=tokType; st.tok=tok||""; if(orgId){st.hospital=orgId;localStorage.setItem(LS_HOSP,orgId);} localStorage.setItem(LS_TT,tokType); if(tok)localStorage.setItem(LS_TOK,tok); else localStorage.removeItem(LS_TOK); boot(); }
+  function onLogin(tokType,tok,orgId){ st.tokType=tokType; st.tok=tok||""; if(orgId){st.hospital=orgId;localStorage.setItem(LS_HOSP,orgId);} localStorage.setItem(LS_TT,tokType); if(tok)localStorage.setItem(LS_TOK,tok); else localStorage.removeItem(LS_TOK); staffOwner(tok); boot(); }
+  // Which StewardMD account (if any) was signed in when this staff session started. hospital-auth.js in the app ends the
+  // session once a different account is signed in; same record as its noteStaffSession.
+  function staffOwner(tok){ try{ if(!tok){ localStorage.removeItem("smd_opd_staff_owner"); return; } var a=fbAuth(),u=(a&&a.currentUser)||null,r=JSON.parse(localStorage.getItem("stewardmd_account")||"null")||{};
+    if(u&&u.isAnonymous) u=null;
+    localStorage.setItem("smd_opd_staff_owner",JSON.stringify({t:String(tok).slice(-12),u:u?String(u.uid):r.type==="guest"?"guest:"+(r.expiresAt||""):String(r.uid||""),e:String((u?u.email:r.type==="guest"?"":r.email)||"").toLowerCase()})); }catch(e){} }
 
   // ---- login: StewardMD account (owner/doctor) · Staff PIN · Staff email · GITAM/GHIS ----
   function renderLogin(msg,method){
@@ -3434,6 +3439,6 @@
 <footer style="text-align:center;padding:14px 16px calc(12px + env(safe-area-inset-bottom));color:#94a3b8;font:500 11px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif">&copy; 2026 StewardMD &middot; All rights reserved &middot; <a href="/copyright" style="color:#94a3b8">MAIKNOWLEDGE LLP</a></footer>
 <script>window.WSQ_BUG_REPORTER_NO_FAB=true;</script>
 <script src="/wardsynq/site/bug-reporter.js?v=5"></script>
-<script src="/ward.js?v=ward75-recall-r7-scribe18-sid1-sid1-mkw1" defer></script>
+<script src="/ward.js?v=ward75-recall-r7-scribe18-sid1-sid1-mkw1-wsi1" defer></script>
 </body>
 </html>

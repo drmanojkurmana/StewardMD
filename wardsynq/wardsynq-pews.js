@@ -75,8 +75,9 @@ const BANDS = Object.freeze({
 const EFFORT = Object.freeze({ NORMAL: "normal", MILD: "mild", MODERATE: "moderate", SEVERE: "severe" });
 const EFFORT_SCORE = Object.freeze({ [EFFORT.NORMAL]: 0, [EFFORT.MILD]: 1, [EFFORT.MODERATE]: 2, [EFFORT.SEVERE]: 3 });
 
-/** AVPU. As in the adult charts, anything but Alert is significant. */
-const AVPU = Object.freeze(["A", "V", "P", "U"]);
+/** AVPU, plus the ward form's C (new confusion). As in the adult charts, anything but Alert is significant: without C a
+ * confused child read as "consciousness not recorded" and the score never completed. */
+const AVPU = Object.freeze(["A", "C", "V", "P", "U"]);
 
 const RISK = Object.freeze({ LOW: "low", MEDIUM: "medium", HIGH: "high" });
 
@@ -89,6 +90,9 @@ const PEWS_LOINC = Object.freeze({
   "59408-5": "oxygenSaturation",
   "80339-5": "consciousness",
   "8310-5": "temperature",
+  // The two only a child's chart needs, under the record's own codes (functions/_wardsynq/migrate-vitals.js).
+  respiratoryEffort: "respiratoryEffort",
+  capillaryRefillSeconds: "capillaryRefillSeconds",
 });
 
 const REQUIRED = Object.freeze([
@@ -102,6 +106,11 @@ class PewsError extends Error {
     this.name = "PewsError";
     this.code = code || "PEWS_VIOLATION";
   }
+}
+
+/** PURE. Does this chart score this patient? The one age rule: the score, the ward list and the vitals form all use it. */
+function pewsApplies(patient, nowIso) {
+  return Object.prototype.hasOwnProperty.call(BANDS, ageBandOf(patient || {}, nowIso).band);
 }
 
 /** Distance outside a band, scored 0 to 3. Below is scored harder: a low rate in a child is late. */
@@ -160,8 +169,9 @@ function pews(values, patient, nowIso) {
   put("respiratoryRate", values.respiratoryRate,
     scoreAgainst(values.respiratoryRate, ranges.respiratoryRate, { lowIsWorse: true }));
 
-  const effort = values.respiratoryEffort;
-  put("respiratoryEffort", effort, EFFORT_SCORE[effort] ?? null);
+  // An own key only: "constructor" is not an effort. Any word off the scale is missing, never normal.
+  const effort = typeof values.respiratoryEffort === "string" ? values.respiratoryEffort.trim().toLowerCase() : "";
+  put("respiratoryEffort", effort, Object.prototype.hasOwnProperty.call(EFFORT_SCORE, effort) ? EFFORT_SCORE[effort] : null);
 
   const spo2 = values.oxygenSaturation;
   put("oxygenSaturation", spo2,
@@ -180,7 +190,8 @@ function pews(values, patient, nowIso) {
 
   const crt = values.capillaryRefillSeconds;
   put("capillaryRefillSeconds", crt,
-    typeof crt !== "number" ? null : crt <= 2 ? 0 : crt <= 3 ? 1 : crt <= 4 ? 2 : 3);
+    // Zero, a negative or NaN is not a measurement, and must not read as a brisk refill.
+    typeof crt !== "number" || !(crt > 0) ? null : crt <= 2 ? 0 : crt <= 3 ? 1 : crt <= 4 ? 2 : 3);
 
   const avpu = typeof values.consciousness === "string" ? values.consciousness.trim().toUpperCase() : null;
   put("consciousness", values.consciousness, avpu && AVPU.includes(avpu) ? (avpu === "A" ? 0 : 3) : null);
@@ -237,5 +248,5 @@ function pewsFromObservations(observations, patient, opts = {}) {
 
 export {
   BANDS, EFFORT, EFFORT_SCORE, AVPU, RISK, PEWS_LOINC, REQUIRED, PewsError,
-  scoreAgainst, pews, pewsFromObservations,
+  pewsApplies, scoreAgainst, pews, pewsFromObservations,
 };

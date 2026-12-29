@@ -63,7 +63,8 @@
     alerts: [],                 // DERIVED — written by recompute()
     scores: [],                 // DERIVED — auto-computed clinical scores (icu-autoscores.js), written by recompute()
     src: {},                    // per-field provenance: { <field>: { source, ts } } source ∈ Ward Sync|Imported report|Manual
-    wardSync: { connected: false, lastTs: null, newUpdate: false, patientId: null },
+    wardSync: { connected: false, lastTs: null, newUpdate: false, patientId: null },   // + source, hospitalId: patientId is only unique inside one source and hospital (see wardIdentity)
+    wsq: null,                  // the WardSynQ patient this is (wardsynq-icu-bridge.js): { orgId, patientId, encounterId, ... }. null for every other patient
     conflicts: [],              // [{ key, label, ward, manual, wardTs, manualTs }] — clinician resolves
     manualScores: {},           // { <scoreId>: { value, unit, info, ts } } — results the clinician computed in the full calculator; shown on the Scores panel + persisted with the case
     meta: { updated: null }
@@ -335,9 +336,12 @@
     modalEl.innerHTML = gcsSheetHTML();
     modalEl.classList.add("on");
   }
+  // Vitals a person typed outside the review sheet. A WardSynQ patient's go the typed way (ICU.ingestFromWard), which is
+  // where wardsynq-icu-bridge.js lists them to be saved to the record.
+  function ingestTypedVitals(v) { if (isWsqPatient()) ICU.ingestFromWard({ source: "Manual", vitals: v }); else ingestMonitor(v); }
   function gcsSave() {
     var t = gcsTotal(); if (t == null) return;
-    ingestMonitor({ gcs: t });     // charted like any other vital, then every score recomputes
+    ingestTypedVitals({ gcs: t });     // charted like any other vital, then every score recomputes
     // Opened FROM a score's fill sheet (sfgcs): go back to it with the other answers still typed in,
     // rather than dropping the clinician on the overview having lost them.
     if (_sfId) { openScoreFill(_sfId, true); if (window.toast) toast("GCS " + t + (_gcs.vt ? "T" : "") + " recorded"); return; }
@@ -544,13 +548,13 @@
   // Batch Ward Sync imaging import — dedup by content key, never overwrite, cap.
   function ingestWardImaging(bundle) {
     bundle = bundle || {};
+    var gate = importGate(bundle); if (!gate.ok) return importRefused(gate);
     var pid = bundle.patientId != null ? String(bundle.patientId) : null;
     // PHI isolation: scope Ward Sync imaging to the patient being loaded. If the imported
     // patient differs from the Ward Sync radiology already held, DROP the prior patient's
     // reports (Manual notes are kept) so one patient's imaging can never appear under another.
     if (pid != null) {
       STATE.imaging = (STATE.imaging || []).filter(function (r) { return r.source !== "Ward Sync" || String(r.wardPatientId) === pid; });
-      STATE.wardSync = STATE.wardSync || {}; STATE.wardSync.patientId = bundle.patientId;
     }
     var have = {}; (STATE.imaging || []).forEach(function (r) { if (r.id) have[r.id] = 1; });
     var added = 0, dup = 0;
@@ -561,11 +565,12 @@
       have[rec.id] = 1; STATE.imaging.push(rec); added++;
     });
     if (added) capImaging();
-    return { added: added, duplicates: dup, total: (STATE.imaging || []).length };
+    return { ok: true, switched: !!gate.switched, message: gate.message || "", added: added, duplicates: dup, total: (STATE.imaging || []).length };
   }
   // ICU "Fetch Imaging" — pulls this patient's radiology via Ward Sync (ghis-ward.js).
   function imagingFetch() {
-    var pid = (_raw.wardSync && _raw.wardSync.patientId) || null;
+    if (isWsqPatient()) { if (window.toast) toast("This patient is from WardSynQ. Press Refresh on the WardSynQ line to load new reports."); return; }
+    var who = wardIdentity(_raw), pid = (who && srcKey(who.source) === "wardsync") ? who.patientId : null;
     if (pid && window.GHIS && GHIS.fetchImagingIntoICU) { GHIS.fetchImagingIntoICU(pid); }
     else { wardSyncFetch(); }   // opens the ward picker; selecting a patient imports labs + imaging
   }
@@ -656,6 +661,10 @@
   // vitals, findings, correlation/dx caches — BUG L7 — or the Lab Watch badge/highlight/draft —
   // BUG M5) can survive a patient switch.
   function resetState() {
+    // A shared patient must be let go BEFORE anything is cleared, or the mirror would save the blank
+    // (or the next patient) over that patient for the whole team.
+    if (_grpPtId) grpTeardownPatient();
+    _ptEpoch++;
     var d = clone(DEFAULT_STATE); Object.keys(d).forEach(function (k) { STATE[k] = d[k]; });
     _lwBadge = 0; _lwHighlight = null; _lwDraft = null;
     _corrCache = {}; _corrErr = null; _corrBusy = false; _corrAnalysed = false; askReset();
@@ -665,6 +674,8 @@
   // each mode keeps its own scratch patient (bufKey is namespaced by _wardMode). Same key-copy shape
   // as grpApplyState; missing keys fall back to DEFAULT_STATE.
   function ctxLoadBuffer() {
+    if (_grpPtId) grpTeardownPatient();
+    _ptEpoch++;
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(bufKey()) || "null"); } catch (e) {}
     if (!raw || typeof raw !== "object") raw = clone(DEFAULT_STATE);
@@ -683,8 +694,7 @@
     _lastType[u.cat] = t;
     _wardMode = (_unit.cat === "ward");
     unitSavePref();
-    try { if (grpActive()) grpTeardownPatient(); } catch (e) {}
-    _grpPtId = null;
+    try { grpTeardownPatient(); } catch (e) {}
     try { ctxLoadBuffer(); } catch (e) {}
     _screen = "board"; _active = "overview"; _ws = "overview"; _wsLast = {};
   }
@@ -728,124 +738,347 @@
     if (grpActive() && _grp) return (_grp.name || ctxLabel()) + (_grp.hospital ? " · " + _grp.hospital : "");
     return (_unit.type || ctxLabel()) + (_unit.hospital ? " · " + _unit.hospital : "");
   }
-  // BUG C1 (cross-patient contamination): ingestFromWard/ingestWardHistory MERGE into live STATE
-  // (their contract is "callers reset/select the patient before syncing"). Loading a DIFFERENT
-  // ward patient must therefore start clean, or the previous patient's weight/infusions/vitals/
-  // findings/ABG bleed onto the new one. Fires ONLY on a genuine ward-patient switch (patientId
-  // present AND different from the one already loaded); a re-sync of the SAME patient still
-  // merges, and non-ward imports (Snapshot/manual/voice — no bundle.patientId) are unaffected.
-  function wardSwitchGuard(bundle) {
-    var pid = bundle && bundle.patientId;
-    if (pid == null || pid === "") return;
-    var cur = (STATE.wardSync && STATE.wardSync.patientId);
-    if (cur != null && cur !== "" && String(cur) !== String(pid)) resetState();
+  /* ---- Which patient does an import belong to? -------------------------------------------------
+   * Every import that carries a patient id goes through beginPatientImport BEFORE it writes. Merging
+   * is allowed only into the same hospital patient or into an empty record. Anything else is kept
+   * safe first (saved patients list, or the shared unit) and the import starts clean.
+   *
+   * A hospital id is unique only inside one source and one hospital: "1042" in GHIS and "1042" in a
+   * connected EMR are two people. So identity is source + hospitalId + patientId. */
+  var _ptEpoch = 1;          // goes up each time ICU_STATE is given over to another patient
+  var _lastBegin = null;     // the last identity beginPatientImport opened: { key, epoch, hospitalId }
+  var PT_CHANGED_MSG = "Another patient was opened while this was loading, so nothing was added. Open the right patient and try again.";
+  function idStr(v) { return v == null ? "" : String(v).trim(); }
+  // Hand this to an import as `expect` when its data is fetched first and written later.
+  function importToken() { return "pt" + _ptEpoch; }
+  function srcKey(v) { return idStr(v).toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+  function wardRawKey(st) { var w = (st && st.wardSync) || {}; return idStr(w.patientId) + "|" + srcKey(w.source) + "|" + idStr(w.hospitalId); }
+  // Identity stored in a state, or null. States saved before source was recorded are read from the
+  // provenance of their own values; with none, they came from Ward Sync (the first and main source).
+  function wardIdentity(st) {
+    var w = (st && st.wardSync) || {}, pid = idStr(w.patientId);
+    if (!pid) return null;
+    var src = idStr(w.source), legacy = !src;
+    if (legacy) {
+      var feeds = { wardsync: "Ward Sync", connectemr: "Connect EMR", wardsynq: "WardSynQ" }, seen = {};
+      Object.keys((st && st.src) || {}).forEach(function (k) { var f = feeds[srcKey(st.src[k] && st.src[k].source)]; if (f) seen[f] = 1; });
+      ((st && st.imaging) || []).forEach(function (r) { var f = feeds[srcKey(r && r.source)]; if (f) seen[f] = 1; });
+      var names = Object.keys(seen);
+      src = names.length === 1 ? names[0] : (names.length ? "" : "Ward Sync");   // two feeds in one old record: cannot tell, so it matches nothing
+    }
+    return { patientId: pid, source: src, hospitalId: idStr(w.hospitalId), legacy: legacy };
+  }
+  function nameKey(n) { return idStr(n).toLowerCase().replace(/\b(mr|mrs|ms|miss|dr|master|baby|shri|smt|kum)\b\.?/g, " ").split(/[^a-z0-9\u0080-\uffff]+/).filter(Boolean).sort().join(" "); }
+  function samePersonDetails(st, name, mrn) {
+    var p = (st && st.patient) || {};
+    // An MRN that only repeats the patient id (GHIS) says nothing new: two hospitals can both have a 1042.
+    var a = idStr(mrn).toLowerCase(), b = idStr(p.mrn).toLowerCase(), pid = idStr(st && st.wardSync && st.wardSync.patientId).toLowerCase();
+    if (a && b && !(a === b && a === pid)) return a === b;
+    return !!nameKey(name) && nameKey(name) === nameKey(p.name);
+  }
+  function sameWardPatient(st, inc) {
+    var cur = wardIdentity(st);
+    if (!cur || cur.patientId !== inc.patientId || !cur.source || srcKey(cur.source) !== srcKey(inc.source)) return false;
+    if (cur.hospitalId === inc.hospitalId) return true;
+    if (cur.hospitalId && inc.hospitalId) return false;
+    // Ward Sync names its hospital on every import; "" is GHIS itself, not "unknown".
+    if (inc.hospitalSaid && !cur.legacy && srcKey(inc.source) === "wardsync") return false;
+    // One side does not say which hospital. Accept only the import just opened here, or matching details.
+    if (st === _raw && !inc.hospitalId && _lastBegin && _lastBegin.epoch === _ptEpoch && _lastBegin.key === wardRawKey(st)) return true;
+    return samePersonDetails(st, inc.name, inc.mrn);
+  }
+  // Is there anything at all in this record a person or an import put there? Stricter than hasData():
+  // a weight, an allergy or a goal typed for one patient must not end up on the next one either.
+  function recordIsBlank(st) {
+    function empty(v) {
+      if (v == null || v === "" || v === false) return true;
+      if (typeof v !== "object") return false;
+      return Object.keys(v).every(function (k) { return empty(v[k]); });
+    }
+    st = st || {};
+    return Object.keys(DEFAULT_STATE).every(function (k) {
+      if (k === "meta" || k === "wardSync" || k === "history" || k === "alerts" || k === "scores" || k === "src") return true;   // derived, or only says where values came from
+      if (k === "patient") return Object.keys(st.patient || {}).every(function (f) { return f === "_id" || empty(st.patient[f]); });
+      if (k === "labs") return empty((st.labs || {}).recent) && !((st.labs || {}).trends || []).length;
+      return Array.isArray(st[k]) ? !st[k].length : empty(st[k]);
+    });
+  }
+  // Nothing in here was entered by a person: all of it can be fetched again from the hospital system.
+  function importOnly(st) {
+    if (!wardIdentity(st)) return false;
+    var p = st.patient || {}, src = st.src || {}, feed = /^(wardsync|connectemr|wardsynq)$/;
+    if ((st.vitals || []).length || (st.infusions || []).length || (st.treatment || []).length || (st.findings || []).length || (st.goals || []).length) return false;
+    if ([st.abg, st.ventilator, st.rounds, st.manualScores].some(function (o) { return o && Object.keys(o).length; })) return false;
+    if (Object.keys(st.fluids || {}).some(function (k) { return st.fluids[k] != null && st.fluids[k] !== ""; })) return false;
+    if (["weightKg", "heightCm", "complaints", "allergies", "codeStatus", "pastHistory", "status", "icuDay"].some(function (k) { return p[k] != null && p[k] !== ""; })) return false;
+    if (Object.keys(src).some(function (k) { return !feed.test(srcKey(src[k] && src[k].source)); })) return false;
+    return (st.imaging || []).every(function (r) { return r && feed.test(srcKey(r.source)) && !r.comment && !r.reviewed && !r.inSummary; });
+  }
+  // Roster / shared-doc id for a hospital patient. Ward Sync keeps its original short id; other
+  // sources carry their name and hospital so that equal numbers never share one record.
+  function wardRecordId(prefix, ident) {
+    if (srcKey(ident.source) === "wardsync" && !ident.hospitalId) return prefix + ident.patientId;
+    return prefix + srcKey(ident.source) + "_" + (ident.hospitalId ? encodeURIComponent(ident.hospitalId) + "_" : "") + encodeURIComponent(ident.patientId);
+  }
+  // The id this hospital patient already has in a list, or the one they should get. An older record
+  // under the short id is reused only when it really is the same patient.
+  function wardEntryId(prefix, ident, list) {
+    var full = wardRecordId(prefix, ident), short = prefix + ident.patientId, e = null;
+    (list || []).forEach(function (x) { if (x && x.id === short) e = x; });
+    if (e && e.state && !recordIsBlank(e.state)) {
+      if (sameWardPatient(e.state, ident)) return short;
+      if (full === short) return prefix + srcKey(ident.source) + "_" + encodeURIComponent(ident.patientId);   // someone else already holds the short id
+    }
+    return full;
+  }
+  // Keep the patient on screen before another one takes the screen: an entry in Saved patients, the
+  // same shape savePatient() writes. A shared patient's data already lives in its unit, so it is only
+  // kept here if it was changed after the unit was left. Never pushes another saved patient out.
+  // -> { ok, saved, name, message }
+  function stashSolo() {
+    if (_grpPtId || recordIsBlank(_raw)) return { ok: true, saved: false };
+    var shared = _raw.meta && _raw.meta.shared;
+    if (shared && shared.h === grpStateHash(_raw)) return { ok: true, saved: false };
+    var r = loadRoster(), id = _raw.patient && _raw.patient._id, ident = wardIdentity(_raw), at = -1, i;
+    if (shared) id = null;   // a copy of a shared patient must not reuse the shared id
+    if (!id) id = (ident && ident.source && !shared) ? wardRecordId("pw_", ident) : ("p" + uniqSuffix());
+    for (i = 0; i < r.length; i++) if (r[i].id === id) at = i;
+    // The id is taken by someone else (records from before source was part of the id): use a new one.
+    if (at >= 0 && ident && r[at].state && !sameWardPatient(r[at].state, { patientId: ident.patientId, source: ident.source, hospitalId: ident.hospitalId, hospitalSaid: !ident.legacy, name: _raw.patient.name, mrn: _raw.patient.mrn })) { id = "p" + uniqSuffix(); at = -1; }
+    var name = (_raw.patient && _raw.patient.name) || "";
+    if (at < 0 && r.length >= MAX_CASES) {
+      if (importOnly(_raw)) return { ok: true, saved: false };
+      return { ok: false, reason: "saved-list-full", message: "Saved patients is full (" + MAX_CASES + "). Remove one there first so the patient on screen can be kept, then try again." };
+    }
+    var snap = clone(_raw); snap.alerts = []; if (snap.meta) delete snap.meta.shared; snap.patient._id = id;
+    var entry = { id: id, name: name || "Unnamed", dx: snap.patient.diagnosis || "", bed: snap.patient.bed || "", mrn: snap.patient.mrn || "", savedAt: nowTs(), state: snap };
+    if (at >= 0) r[at] = entry; else r.push(entry);
+    saveRoster(r);
+    if (!loadRoster().some(function (x) { return x.id === id && x.savedAt === entry.savedAt; })) return { ok: false, reason: "save-failed", message: "The patient on screen could not be saved on this device, so the new one was not opened. Free some storage and try again." };
+    return { ok: true, saved: true, name: name };
+  }
+  // Before a shared patient takes the screen. The list being full must not lock a doctor out of a
+  // patient, so then it is their choice.
+  function stashOrConfirm() {
+    var st = stashSolo(); if (st.ok) return true;
+    var n = _raw.patient && _raw.patient.name;
+    try { return !!window.confirm((n ? pv("name", n) : "The patient on screen") + " could not be kept in Saved patients. Continue and lose what is on screen?"); } catch (e) { return false; }
+  }
+  /* beginPatientImport({ source, hospitalId, patientId, name, mrn, expect })
+   *   -> { ok: true, switched: bool, message }   the caller may now write this patient's data
+   *   -> { ok: false, reason, message }          nothing was touched; show message, write nothing
+   * expect (optional), for data that arrives later than it was asked for:
+   *   importToken() taken when the fetch began: refused if the user has since opened someone else;
+   *   "same": background refresh, only ever into this patient, never opens one. */
+  function beginPatientImport(o) {
+    o = o || {};
+    var inc = { patientId: idStr(o.patientId), source: idStr(o.source) || "Ward Sync", hospitalId: idStr(o.hospitalId), hospitalSaid: o.hospitalId != null, name: o.name, mrn: o.mrn };
+    function no(reason, message) { return { ok: false, reason: reason, message: message }; }
+    function took(switched, message) {
+      if (!_raw.wardSync) STATE.wardSync = clone(DEFAULT_STATE.wardSync);
+      STATE.wardSync.patientId = inc.patientId; STATE.wardSync.source = inc.source;
+      STATE.wardSync.hospitalId = inc.hospitalId || idStr(_raw.wardSync.hospitalId);
+      if (_grpBound && _grpPtId) _grpBound.ward = wardRawKey(_raw);
+      _lastBegin = { key: wardRawKey(_raw), epoch: _ptEpoch };
+      return { ok: true, switched: !!switched, message: message || "" };
+    }
+    if (!inc.patientId) return no("no-patient-id", "This patient has no hospital ID, so their record was not opened. Check the patient list and try again.");
+    if (_grpPtId && !_grpBound) return no("patient-loading", "The open patient is still loading. Try again in a moment.");
+    var locked = !!(_grpBound && _grpBound.locked), here = !locked && sameWardPatient(_raw, inc);
+    if (here) return took(false);
+    if (o.expect === "same") return no("patient-changed", PT_CHANGED_MSG);
+    if (o.expect && o.expect !== importToken()) return no("patient-changed", PT_CHANGED_MSG);
+    var blank = !locked && recordIsBlank(_raw) && !wardIdentity(_raw), who = (_raw.patient && _raw.patient.name) || "", msg = "";
+    // Newly admitted shared patient, nothing charted yet: this import is what fills it.
+    if (blank && _grpPtId) { _raw.wardSync = clone(DEFAULT_STATE.wardSync); return took(false); }
+    if (_grpPtId) {
+      grpTeardownPatient();   // saves this device's own waiting edits to THAT patient, then lets go of it
+      msg = (who ? pv("name", who) : "The other patient") + " is unchanged in the shared unit. This patient was opened separately.";
+    } else if (!recordIsBlank(_raw)) {
+      var st = stashSolo(); if (!st.ok) return no(st.reason, st.message);
+      if (st.saved) msg = (st.name ? pv("name", st.name) : "The other patient") + " was kept in Saved patients.";
+    }
+    var switched = !blank;
+    if (switched) { try { closeForm(); } catch (e) {} }   // a half-filled form belongs to the patient who just left
+    resetState();
+    var old = resumeSaved(inc);
+    // Doses and settings charted before may be from days ago or an earlier stay: say so, never bring them back silently.
+    if (old && !importOnly(old.state)) msg = (msg ? msg + " " : "") + "Your charting from " + fmtWhen(old.savedAt) + " was reopened. Check that it is still current.";
+    return took(switched, msg);
+  }
+  /* The same hospital patient was open here before and is in Saved patients (stashSolo): carry on in that record. A
+   * second, empty one would replace it under the same id the next time it is kept, and lose what was charted in it. */
+  function resumeSaved(inc) {
+    var e = loadRoster().filter(function (x) { return x && x.state && sameWardPatient(x.state, inc); }).sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); })[0];
+    if (!e) return null;
+    Object.keys(DEFAULT_STATE).forEach(function (k) { STATE[k] = clone(e.state[k] != null ? e.state[k] : DEFAULT_STATE[k]); });
+    STATE.patient._id = e.id;
+    return e;
+  }
+  function importGate(bundle) {
+    if (idStr(bundle.patientId)) {
+      var p = bundle.patient || {};
+      return beginPatientImport({ source: bundle.source, hospitalId: bundle.hospitalId, patientId: bundle.patientId, name: p.name, mrn: p.mrn, expect: bundle.expect });
+    }
+    // No hospital id (a photo, a PDF, dictation): it belongs to the patient it was started on.
+    if (bundle.expect && bundle.expect !== "same" && bundle.expect !== importToken()) return { ok: false, reason: "patient-changed", message: PT_CHANGED_MSG };
+    return { ok: true, switched: false, message: "" };
+  }
+  function importRefused(gate) { return { ok: false, reason: gate.reason, message: gate.message, switched: false, applied: [], mappedLabs: 0, reports: 0, points: 0, keys: [], conflicts: 0, added: 0, duplicates: 0 }; }
+  // The loaded patient's id in GHIS, or "" when they came from another hospital system.
+  function ghisPid() { try { var i = wardIdentity(_raw); return (i && srcKey(i.source) === "wardsync" && !i.hospitalId) ? i.patientId : ""; } catch (e) { return ""; } }
+
+  /* ---- Which result is the current one? --------------------------------------------------------
+   * labs.recent drives alerts, scores and doses, so a result that merely ARRIVED last must not become
+   * the current one. src[key].ts is when the shown value was taken or reported, and:
+   *   src.day      the report gave a date but no time (ts is that day at 08:00, a placeholder)
+   *   src.undated  a hospital feed gave no date at all (ts is when it was imported)
+   * Rules, in order:
+   *   1. nothing shown yet            -> take it
+   *   2. shown value typed by hand    -> never replaced; the clinician chooses (conflict card)
+   *   3. entered by a clinician now (photo, dictation, typing) with no date -> taken as current
+   *   4. both times known             -> the later one is current; the other only joins the trend
+   *   5. order cannot be known (no date, or same day without a time) and the values differ
+   *                                   -> the shown value stays and the clinician chooses
+   * Every dated result joins labs.trends in time order. */
+  var DAY_MS = 86400000;
+  function isFeed(source) { return /^(wardsync|connectemr|wardsynq)$/.test(srcKey(source)); }
+  function sameDay(a, b) { var x = new Date(a), y = new Date(b); return x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate(); }
+  // Saved before src.day existed: exactly 08:00 is the placeholder parseWardDate used.
+  function srcIsDay(p) { if (p.day != null) return !!p.day; var d = new Date(p.ts); return isFeed(p.source) && d.getHours() === 8 && !d.getMinutes() && !d.getSeconds(); }
+  // Bundle labs -> [{ key, label, v, ts|null, day }]. ts null = this result has no usable date.
+  function labRowsOf(bundle) {
+    var out = [], limit = nowTs() + DAY_MS;
+    function push(key, label, result, units, date) {
+      var v = parseFloat(result); if (isNaN(v)) return;
+      var w = wardWhen(date), ts = w ? w.ts : (bundle.ts || null);
+      if (ts != null && ts > limit) { ts = null; w = null; }   // a date in the future is a wrong date, not the newest result
+      out.push({ key: key, label: label, v: units === false ? v : wardToSI(key, v, units), ts: ts, day: !!(w && w.day) });
+    }
+    (bundle.labs || []).forEach(function (t) { var key = mapWardLab(t.test); if (key) push(key, t.test, t.result, t.units, t.date); });
+    // pre-keyed labs (e.g. from OCR vision, which already returns ICU keys, in app units)
+    if (bundle.mapped) Object.keys(bundle.mapped).forEach(function (key) { push(key, key, bundle.mapped[key], false, null); });
+    return out;
+  }
+  // An undated value sits in the trend at its import time, a guess. Take it out once a dated result is current.
+  function dropUndatedPoint(S, key) {
+    var R = S === STATE ? _raw : S;
+    S.labs.trends = R.labs.trends.map(function (t) { if (!t.undated || t[key] == null) return t; t = Object.assign({}, t); delete t[key]; return t; })
+      .filter(function (t) { return Object.keys(t).some(function (k) { return k !== "ts" && k !== "undated"; }); });
+  }
+  // Write lab rows into S (ICU_STATE, or a plain copy) by the rules above.
+  function mergeLabRows(S, rows, source) {
+    var R = S === STATE ? _raw : S;   // read plain arrays, write through S
+    var feed = isFeed(source), now = nowTs(), out = { applied: {}, conflicts: [], points: 0, keys: {}, times: {}, hadNew: false };
+    if (!S.src) S.src = {};
+    // Dated first, oldest to newest; undated last, so that they are judged against what is known.
+    rows = rows.slice().sort(function (a, b) { return a.ts == null ? (b.ts == null ? 0 : 1) : b.ts == null ? -1 : a.ts - b.ts; });
+    function addPoint(ts, key, v, undated) {
+      var tr = R.labs.trends, i;
+      for (i = 0; i < tr.length; i++) if (tr[i].ts === ts && Number(tr[i][key]) === v) return false;
+      for (i = 0; i < tr.length; i++) if (tr[i].ts === ts && tr[i][key] == null && !!tr[i].undated === !!undated) { S.labs.trends[i][key] = v; return true; }
+      var row = { ts: ts }; if (undated) row.undated = true; row[key] = v; S.labs.trends.push(row);
+      return true;
+    }
+    rows.forEach(function (r) {
+      var key = r.key, cur = S.labs.recent[key], prev = S.src[key], has = cur != null && cur !== "", same = has && Number(cur) === r.v;
+      out.times[r.ts == null ? "none" : r.ts] = 1;
+      var fresh = r.ts != null && addPoint(r.ts, key, r.v);
+      if (fresh) { out.points++; out.keys[key] = 1; }
+      function take() {
+        var undated = r.ts == null && feed, s = { source: source, ts: r.ts != null ? r.ts : now, day: r.day };
+        if (undated) s.undated = true;
+        if (r.ts != null && prev && prev.undated) dropUndatedPoint(S, key);
+        if (r.ts == null && !(undated && same) && addPoint(now, key, r.v, undated)) { out.points++; out.keys[key] = 1; }
+        if (!same) out.hadNew = true;
+        S.labs.recent[key] = r.v; S.src[key] = s; out.applied[key] = 1;
+        out.conflicts = out.conflicts.filter(function (c) { return c.key !== key || c.kind !== "time"; });
+      }
+      function ask(kind) {
+        var mark = r.v + "@" + (r.ts == null ? "" : r.ts);
+        if (prev && prev.kept === mark) return;                       // already asked, and answered "keep"
+        out.conflicts = out.conflicts.filter(function (c) { return c.key !== key; });
+        out.conflicts.push({ key: key, label: r.label, ward: r.v, manual: cur, wardTs: r.ts, wardDay: r.day, manualTs: prev ? prev.ts : null, source: source, kind: kind });
+      }
+      if (!has) return take();
+      if (source === "Manual") return take();                          // the clinician's own new entry
+      if (prev && prev.source === "Manual") { if (!same && (fresh || r.ts == null)) ask("manual"); return; }
+      if (r.ts == null && !feed) return take();                        // read and confirmed by a clinician just now
+      if (!prev || !prev.ts) return take();
+      if (r.ts == null) { if (prev.undated) take(); else if (!same) ask("time"); return; }
+      if (same) { if (prev.undated || r.ts > prev.ts) take(); return; }
+      if (prev.undated) { if (r.ts >= prev.ts) take(); else if (fresh) ask("time"); return; }
+      if ((r.day || srcIsDay(prev)) && isFeed(prev.source) && sameDay(r.ts, prev.ts)) { if (fresh) ask("time"); return; }
+      if (r.ts >= prev.ts) return take();
+      // Older than a value a clinician photographed or dictated. That time is when it was ENTERED, not
+      // when the sample was taken, so within a day the order is not certain.
+      if (!isFeed(prev.source) && !prev.dated && fresh && prev.ts - r.ts <= DAY_MS) ask("time");
+    });
+    var tr = R.labs.trends;
+    if (tr.some(function (t, i) { return i && tr[i - 1].ts > t.ts; })) S.labs.trends = tr.slice().sort(function (a, b) { return a.ts - b.ts; });
+    if (S.labs.trends.length > MAX_SERIES) S.labs.trends.splice(0, S.labs.trends.length - MAX_SERIES);
+    // One card per value: the newest question replaces an older one, and an answered value drops it.
+    var asked = {}; out.conflicts.forEach(function (c) { asked[c.key] = 1; });
+    if (out.conflicts.length || (R.conflicts || []).some(function (c) { return out.applied[c.key]; })) {
+      S.conflicts = (R.conflicts || []).filter(function (c) { return c.kind === "team" || (!asked[c.key] && !out.applied[c.key]); }).concat(out.conflicts);
+    }
+    return out;
   }
 
   function ingestFromWard(bundle) {
     bundle = bundle || {};
-    wardSwitchGuard(bundle);
-    var source = bundle.source || "Ward Sync", ts = bundle.ts || nowTs(), applied = {}, conflicts = [], hadNew = false;
+    var gate = importGate(bundle); if (!gate.ok) return importRefused(gate);   // decides WHICH patient before anything is written
+    var source = bundle.source || "Ward Sync", ts = bundle.ts || nowTs();
     if (bundle.patient) ingestPatient(bundle.patient);
-    var labVals = {};
-    (bundle.labs || []).forEach(function (t) {
-      var key = mapWardLab(t.test); if (!key) return;
-      var v = parseFloat(t.result); if (isNaN(v)) return;
-      v = wardToSI(key, v, t.units);   // conventional (mg/dL, g/dL) → app SI so Ca/Mg/PO₄/glu/creat/alb aren't mis-scaled
-      var prevSrc = STATE.src[key];
-      if (prevSrc && prevSrc.source === "Manual" && STATE.labs.recent[key] != null && Number(STATE.labs.recent[key]) !== v) {
-        conflicts.push({ key: key, label: t.test, ward: v, manual: STATE.labs.recent[key], wardTs: ts, manualTs: prevSrc.ts, source: source });
-        return;  // preserve manual override; surface both for the clinician
-      }
-      if (STATE.labs.recent[key] == null || Number(STATE.labs.recent[key]) !== v) hadNew = true;
-      labVals[key] = v; applied[key] = { source: source, ts: ts };
-    });
-    // pre-keyed labs (e.g. from OCR vision, which already returns ICU keys) — same
-    // conflict-safety as name-mapped labs.
-    if (bundle.mapped) Object.keys(bundle.mapped).forEach(function (key) {
-      var v = parseFloat(bundle.mapped[key]); if (isNaN(v)) return;
-      var prevSrc = STATE.src[key];
-      if (prevSrc && prevSrc.source === "Manual" && STATE.labs.recent[key] != null && Number(STATE.labs.recent[key]) !== v) {
-        conflicts.push({ key: key, label: key, ward: v, manual: STATE.labs.recent[key], wardTs: ts, manualTs: prevSrc.ts, source: source }); return;
-      }
-      if (STATE.labs.recent[key] == null || Number(STATE.labs.recent[key]) !== v) hadNew = true;
-      labVals[key] = v; applied[key] = { source: source, ts: ts };
-    });
-    if (Object.keys(labVals).length) ingestLabs(labVals);
+    var L = mergeLabRows(STATE, labRowsOf(bundle), source);   // never lets an older result, or a feed, replace what it must not
     if (bundle.ventilator && Object.keys(bundle.ventilator).length) { ingestVentilator(bundle.ventilator); STATE.src.ventilator = { source: source, ts: ts }; }
-    Object.keys(applied).forEach(function (k) { STATE.src[k] = applied[k]; });
     if (bundle.vitals && Object.keys(bundle.vitals).length) { ingestMonitor(bundle.vitals); ["hr", "sbp", "dbp", "map", "rr", "spo2", "temp", "uop", "lactate"].forEach(function (k) { if (bundle.vitals[k] != null) STATE.src[k] = { source: source, ts: ts }; }); }
     if (bundle.abg && Object.keys(bundle.abg).length) { Object.keys(bundle.abg).forEach(function (k) { STATE.abg[k] = bundle.abg[k]; }); STATE.abg.ts = ts; STATE.src.abg = { source: source, ts: ts }; }
-    // merge (don't clobber) any newly-detected conflicts
-    if (conflicts.length) { STATE.conflicts = (STATE.conflicts || []).filter(function (c) { return !conflicts.some(function (n) { return n.key === c.key; }); }).concat(conflicts); }
-    STATE.wardSync = { connected: true, lastTs: ts, patientId: bundle.patientId || (STATE.wardSync && STATE.wardSync.patientId) || null, newUpdate: hadNew && !!(STATE.wardSync && STATE.wardSync.lastTs) };
+    STATE.wardSync = Object.assign({}, _raw.wardSync || {}, { connected: true, lastTs: ts, newUpdate: L.hadNew && !!(_raw.wardSync && _raw.wardSync.lastTs) });   // identity (patientId, source, hospitalId) was set by the import gate
     recompute(_raw);   // BUG #1: recompute alerts after a Ward-Sync import (abg/vent write directly to state)
     lwScan();          // Lab Watch: detect new results this sync brought in (no-op unless a watch is active)
-    return { applied: Object.keys(applied), conflicts: conflicts.length, mappedLabs: Object.keys(labVals).length };
+    var applied = Object.keys(L.applied);
+    return { ok: true, switched: !!gate.switched, message: gate.message || "", applied: applied, conflicts: L.conflicts.length, mappedLabs: applied.length };
   }
 
-  // Parse a Ward/LIS report date to a timestamp. Handles ISO and "DD-MON-YYYY [HH:MM]"
-  // (GHIS style, e.g. "03-JUL-2026" / "03-Jul-2026 08:30"). Defaults to 08:00 if no time.
-  // Returns ms epoch, or null if unrecognisable (caller falls back to ingestion time).
+  // Parse a Ward/LIS report date to a timestamp. Handles ISO, "DD-MON-YYYY [HH:MM [AM|PM]]" (GHIS
+  // style, e.g. "03-JUL-2026" / "03-Jul-2026 08:30") and "DD/MM/YYYY [HH:MM]": day first, as Indian
+  // hospital systems write it (Date.parse would read 03/07 as 7 March). No time -> 08:00, day: true.
+  // wardWhen -> { ts, day } or null if unrecognisable. parseWardDate -> ms epoch or null.
   var MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
-  function parseWardDate(s) {
+  function wardWhen(s) {
     if (!s && s !== 0) return null;
     s = String(s).trim(); if (!s) return null;
-    var m = s.match(/(\d{1,2})[-\/\s]([A-Za-z]{3,})[-\/\s](\d{2,4})(?:[\sT,]+(\d{1,2}):(\d{2}))?/);
-    if (m) {
-      var mo = MON[m[2].slice(0, 3).toLowerCase()];
-      if (mo != null) { var yr = +m[3]; if (yr < 100) yr += 2000; return new Date(yr, mo, +m[1], m[4] != null ? +m[4] : 8, m[5] != null ? +m[5] : 0).getTime(); }
+    function at(y, mo, d) {
+      if (y < 100) y += 2000;
+      if (mo < 0 || mo > 11 || d < 1 || d > 31) return null;
+      var t = s.match(/(?:^|[\sT,])(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?\s*([AaPp][Mm])?/), h = t ? +t[1] : 8;
+      if (t && t[4]) h = (h % 12) + (/p/i.test(t[4]) ? 12 : 0);
+      return { ts: new Date(y, mo, d, h, t ? +t[2] : 0, t && t[3] ? +t[3] : 0).getTime(), day: !t };
     }
-    var t = Date.parse(s); return isNaN(t) ? null : t;
+    var m = s.match(/(\d{1,2})[-\/\s]([A-Za-z]{3,})[-\/\s](\d{2,4})/);
+    if (m && MON[m[2].slice(0, 3).toLowerCase()] != null) return at(+m[3], MON[m[2].slice(0, 3).toLowerCase()], +m[1]);
+    m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})(?!\d)/);
+    if (m) return (+m[2] > 12 && +m[1] <= 12) ? at(+m[3], +m[1] - 1, +m[2]) : at(+m[3], +m[2] - 1, +m[1]);
+    m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) return at(+m[1], +m[2] - 1, +m[3]);
+    var t = Date.parse(s); return isNaN(t) ? null : { ts: t, day: false };
   }
+  function parseWardDate(s) { var w = wardWhen(s); return w ? w.ts : null; }
 
-  // Ward Sync HISTORY ingestion (ICU Trends). Unlike ingestFromWard (which keeps only the
-  // latest value), this preserves the per-report time series: rows carry a `date` (report
-  // date), are grouped by timestamp, mapped with the SAME safe mapper (mapWardLab + wardToSI +
-  // specimen guard) and appended as dated snapshots to labs.trends[]. recent[key] is set from
-  // the NEWEST report only, and a clinician's Manual value is never overwritten (a conflict is
-  // recorded instead). Re-imports are deduped by (ts,key,value). Everything is scoped to the
-  // patient currently loaded in ICU — callers reset/select the patient before syncing.
+  // Ward Sync HISTORY ingestion (ICU Trends). Preserves the per-report time series: rows carry a
+  // `date`, are mapped with the SAME safe mapper (mapWardLab + wardToSI + specimen guard) and join
+  // labs.trends[] in time order. Which one becomes recent[key] is decided by mergeLabRows (above).
+  // Re-imports are deduped by (ts,key,value).
   function ingestWardHistory(bundle) {
     bundle = bundle || {};
-    wardSwitchGuard(bundle);   // BUG C1: a different ward patient starts clean (see wardSwitchGuard)
-    var source = bundle.source || "Ward Sync";
+    var gate = importGate(bundle); if (!gate.ok) return importRefused(gate);   // decides WHICH patient before anything is written
     if (bundle.patient) ingestPatient(bundle.patient);
-    var byTs = {}, tsList = [];
-    (bundle.labs || []).forEach(function (t) {
-      var key = mapWardLab(t.test); if (!key) return;
-      var v = parseFloat(t.result); if (isNaN(v)) return;
-      v = wardToSI(key, v, t.units);
-      var ts = parseWardDate(t.date) || bundle.ts || nowTs();
-      if (!byTs[ts]) { byTs[ts] = {}; tsList.push(ts); }
-      byTs[ts][key] = v;   // last row wins within the same report timestamp
-    });
-    tsList.sort(function (a, b) { return a - b; });   // oldest → newest so recent = last
-    var pts = 0, keysSeen = {}, newestByKey = {}, conflicts = [];
-    tsList.forEach(function (ts) {
-      var rec = byTs[ts], fresh = {};
-      Object.keys(rec).forEach(function (k) {
-        var dup = (STATE.labs.trends || []).some(function (r) { return r.ts === ts && r[k] === rec[k]; });
-        if (dup) return;                                  // dedup re-imported reports
-        fresh[k] = rec[k]; keysSeen[k] = 1; pts++;
-        newestByKey[k] = { v: rec[k], ts: ts };           // ascending → last assignment is newest
-      });
-      if (Object.keys(fresh).length) STATE.labs.trends.push(Object.assign({ ts: ts }, fresh));
-    });
-    if (STATE.labs.trends.length > MAX_SERIES) STATE.labs.trends.splice(0, STATE.labs.trends.length - MAX_SERIES);
-    Object.keys(newestByKey).forEach(function (k) {
-      var prev = STATE.src[k], nv = newestByKey[k];
-      if (prev && prev.source === "Manual" && STATE.labs.recent[k] != null && Number(STATE.labs.recent[k]) !== nv.v) {
-        conflicts.push({ key: k, label: k, ward: nv.v, manual: STATE.labs.recent[k], wardTs: nv.ts, manualTs: prev.ts, source: source });
-        return;   // preserve clinician's manual value; surface a conflict
-      }
-      STATE.labs.recent[k] = nv.v; STATE.src[k] = { source: source, ts: nv.ts };
-    });
-    if (conflicts.length) STATE.conflicts = (STATE.conflicts || []).concat(conflicts);
-    STATE.wardSync.connected = true; STATE.wardSync.lastTs = nowTs(); STATE.wardSync.newUpdate = pts > 0;
-    if (bundle.patientId) STATE.wardSync.patientId = bundle.patientId;
+    var L = mergeLabRows(STATE, labRowsOf(bundle), bundle.source || "Ward Sync");
+    STATE.wardSync.connected = true; STATE.wardSync.lastTs = nowTs(); STATE.wardSync.newUpdate = L.points > 0;
     // STATE mutations above go through the reactive proxy, which coalesces a recompute()+render.
     lwScan();   // Lab Watch: detect new results this sync brought in (no-op unless a watch is active)
-    return { reports: tsList.length, points: pts, keys: Object.keys(keysSeen), conflicts: conflicts.length };
+    return { ok: true, switched: !!gate.switched, message: gate.message || "", reports: Object.keys(L.times).length, points: L.points, keys: Object.keys(L.keys), conflicts: L.conflicts.length };
   }
 
   // Build a COMPLETE patient state snapshot from a Ward-Sync bundle as a PURE object — never touches
@@ -856,26 +1089,27 @@
     var st = clone(DEFAULT_STATE), src = bundle.source || "Ward Sync";
     var p = bundle.patient || {};
     Object.keys(p).forEach(function (k) { if (k in st.patient) st.patient[k] = p[k]; });
-    var byTs = {}, tsList = [];
-    (bundle.labs || []).forEach(function (t) {
-      var key = mapWardLab(t.test); if (!key) return;
-      var v = parseFloat(t.result); if (isNaN(v)) return;
-      v = wardToSI(key, v, t.units);
-      var ts = parseWardDate(t.date) || bundle.ts || nowTs();
-      if (!byTs[ts]) { byTs[ts] = {}; tsList.push(ts); }
-      byTs[ts][key] = v;   // last row wins within one report timestamp
-    });
-    tsList.sort(function (a, b) { return a - b; });   // oldest → newest so recent = the last write
-    tsList.forEach(function (ts) {
-      var rec = byTs[ts]; st.labs.trends.push(Object.assign({ ts: ts }, rec));
-      Object.keys(rec).forEach(function (k) { st.labs.recent[k] = rec[k]; st.src[k] = { source: src, ts: ts }; });
-    });
+    mergeLabRows(st, labRowsOf(bundle), src);
     // Demo Test Hospital only: real Ward Sync bundles never carry `.vitals` (there is no such
     // source), so this is inert for a real patient. Lets a saved roster entry (a solo unit's
     // board, not just the one live-open patient) already carry a filled vitals timeline.
     if (bundle.vitals && bundle.vitals.length) st.vitals = bundle.vitals.slice();
-    st.wardSync = { connected: true, lastTs: nowTs(), newUpdate: false, patientId: bundle.patientId || null };
+    st.wardSync = { connected: true, lastTs: nowTs(), newUpdate: false, patientId: bundle.patientId || null, source: src, hospitalId: idStr(bundle.hospitalId) };
     st.meta = { updated: nowTs() };
+    return st;
+  }
+  // Adding a patient who is already on the board refreshes them; it must not throw away what was charted.
+  function refreshWardState(existing, bundle) {
+    var st = clone(existing), p = bundle.patient || {};
+    Object.keys(DEFAULT_STATE).forEach(function (k) { if (st[k] == null) st[k] = clone(DEFAULT_STATE[k]); });
+    Object.keys(p).forEach(function (k) {
+      if (!(k in DEFAULT_STATE.patient) || p[k] == null || p[k] === "") return;
+      if (st.patient[k] == null || st.patient[k] === "" || k === "bed" || k === "dept" || k === "doctor") st.patient[k] = p[k];   // where they are now comes from the hospital
+    });
+    mergeLabRows(st, labRowsOf(bundle), bundle.source || "Ward Sync");
+    if ((bundle.vitals || []).length && !(st.vitals || []).length) st.vitals = bundle.vitals.slice();
+    st.wardSync = Object.assign({}, st.wardSync, { connected: true, lastTs: nowTs(), patientId: idStr(bundle.patientId), source: bundle.source || "Ward Sync", hospitalId: idStr(bundle.hospitalId) || idStr(st.wardSync && st.wardSync.hospitalId) });
+    if (bundle.episodeId) st.wardSync.episodeId = String(bundle.episodeId);
     return st;
   }
   // Add a Ward-Sync patient to the CURRENTLY-SELECTED unit's board WITHOUT navigating away (supports
@@ -883,20 +1117,27 @@
   // local unit-scoped roster. Deduped by the ward patientId so re-ticking updates, not duplicates.
   // Returns a Promise. Never disturbs the currently-open live patient (buildWardState is pure).
   function addWardPatientToRoster(bundle) {
-    var st = buildWardState(bundle), wardId = (st.wardSync && st.wardSync.patientId) || null;
+    var st = buildWardState(bundle), ident = wardIdentity(st);
+    if (ident) { ident.name = st.patient.name; ident.mrn = st.patient.mrn; ident.hospitalSaid = !!bundle && bundle.hospitalId != null; }
     // Auto-link the GHIS visit/episode id so this inpatient stays connected to their GHIS record
     // (needed for the EMR workspace + Initial Assessment write-back). Travels with the shared unit too.
     if (bundle && bundle.episodeId) { st.wardSync = st.wardSync || {}; st.wardSync.episodeId = String(bundle.episodeId); }
     if (grpActive() && _grp && _grp.id) {
-      var api = groupsApi(), pid = "w_" + (wardId || uniqSuffix());
+      var api = groupsApi(), pid = ident ? wardEntryId("w_", ident, _grpPatients) : "w_" + uniqSuffix();
       st.patient._id = pid;
-      if (api && api.upsertPatient) return api.upsertPatient(_grp.id, pid, st, "Added from Ward Sync");
+      // Someone may already be charting on this patient: refresh their record, never replace it.
+      if (api && api.upsertPatient) return api.upsertPatient(_grp.id, pid, st, "Added from Ward Sync", { create: true, merge: function (theirs) {
+        if (!theirs || recordIsBlank(theirs)) return { state: st };
+        if (ident && wardIdentity(theirs) && !sameWardPatient(theirs, ident)) throw new Error("icu-identity-mismatch");
+        var next = refreshWardState(theirs, bundle); next.patient._id = pid; return { state: next };
+      } });
       return Promise.reject(new Error("group-api-unavailable"));
     }
-    var id = "pw_" + (wardId || uniqSuffix());
+    var id = ident ? wardEntryId("pw_", ident, loadRoster()) : "pw_" + uniqSuffix();
+    var r = loadRoster(), found = false, i;
+    for (i = 0; i < r.length; i++) if (r[i].id === id && r[i].state) st = refreshWardState(r[i].state, bundle);
     st.patient._id = id;
     var entry = { id: id, name: st.patient.name || "Unnamed", dx: st.patient.diagnosis || "", bed: st.patient.bed || "", mrn: st.patient.mrn || "", savedAt: nowTs(), state: st };
-    var r = loadRoster(), found = false, i;
     // BUG B5: this path supports ticking several ward patients in a row (a bulk import), so unlike
     // the manual Save button a per-row confirm() would be the wrong interruption — surface the
     // clash as a toast instead and let the import proceed; the clinician still sees it happened.
@@ -917,14 +1158,16 @@
   // Inverse of addWardPatientToRoster: un-add a Ward-Sync patient from the CURRENT unit's board, using
   // the same deterministic id derived from the ward patientId. Group unit -> Firestore removePatient;
   // solo unit -> local rosterRemove (pure, no navigation). Returns a Promise.
-  function removeWardPatientFromRoster(patientId) {
+  // opts: { source, hospitalId } for a patient added from anywhere but Ward Sync.
+  function removeWardPatientFromRoster(patientId, opts) {
+    var ident = { patientId: idStr(patientId), source: idStr(opts && opts.source) || "Ward Sync", hospitalId: idStr(opts && opts.hospitalId), hospitalSaid: !!opts && opts.hospitalId != null };
     if (!patientId) return Promise.reject(new Error("no-patientId"));
     if (grpActive() && _grp && _grp.id) {
       var api = groupsApi();
-      if (api && api.removePatient) return Promise.resolve(api.removePatient(_grp.id, "w_" + patientId));
+      if (api && api.removePatient) return Promise.resolve(api.removePatient(_grp.id, wardEntryId("w_", ident, _grpPatients)));
       return Promise.reject(new Error("group-api-unavailable"));
     }
-    var p = rosterRemove("pw_" + patientId);
+    var p = rosterRemove(wardEntryId("pw_", ident, loadRoster()));
     try { if (ICU.isOpen()) paintPassive(); } catch (e) {}
     return Promise.resolve(p);
   }
@@ -1036,7 +1279,7 @@
       '.icu-imp-note{font:600 12px/1.5 var(--font);color:var(--muted);padding:10px 16px}' +
       '.icu-imp-thumb{max-height:120px;max-width:calc(100% - 32px);margin:0 16px;border-radius:8px;border:1px solid var(--line);object-fit:contain}' +
       '.icu-imp-rows{flex:1;overflow-y:auto;padding:8px 16px}' +
-      '.icu-imp-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:7px 0;font:600 13.5px var(--font)}.icu-imp-k{flex:0 0 34%}.icu-imp-row input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:600 14px var(--font)}' +
+      '.icu-imp-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:7px 0;font:600 13.5px var(--font)}.icu-imp-k{flex:0 0 34%}.icu-imp-row input,.icu-imp-row select{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:600 14px var(--font)}' +
       '.icu-imp-dup,.icu-imp-diff{flex-basis:100%;margin-left:34%;font:600 11px var(--font)}.icu-imp-dup{color:var(--ok)}.icu-imp-diff{color:var(--warn)}' +
       '.icu-imp-actions{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.icu-imp-actions .icu-btn{flex:1}.icu-imp-go{background:var(--teal,#0e6e63)!important;color:#fff!important;border-color:var(--teal,#0e6e63)!important}' +
       '.icu-vitals-c{margin:0 0 2px}.icu-vitals-c>summary{list-style:none;cursor:pointer;font:700 12px var(--font);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.icu-vitals-c>summary::-webkit-details-marker{display:none}.icu-vitals-c>summary:after{content:"▸";margin-left:auto;color:var(--muted)}.icu-vitals-c[open]>summary:after{content:"▾"}.icu-vitals-c[open]>summary{margin-bottom:8px}.icu-vitals-c .vs-k{color:var(--muted);font-weight:600}' +
@@ -2154,10 +2397,12 @@
   }
 
   var IMPORT_LBL = { na: "Sodium", k: "Potassium", cl: "Chloride", hco3: "HCO₃", ca: "Calcium", ica: "Ionised Ca", mg: "Magnesium", po4: "Phosphate", glu: "Glucose", creat: "Creatinine", urea: "Urea", alb: "Albumin", wbc: "WBC", hb: "Hb", plt: "Platelets", inr: "INR", crp: "CRP", bili: "Bilirubin", ast: "AST", alt: "ALT", lactate: "Lactate",
-    hr: "Heart rate", sbp: "Systolic BP", dbp: "Diastolic BP", map: "MAP", rr: "Resp rate", spo2: "SpO₂", temp: "Temp", cvp: "CVP", etco2: "EtCO₂",
+    hr: "Heart rate", sbp: "Systolic BP", dbp: "Diastolic BP", map: "MAP", rr: "Resp rate", spo2: "SpO₂", temp: "Temp", cvp: "CVP", etco2: "EtCO₂", gcs: "GCS", uop: "Urine mL/h", o2: "On supplemental O₂?",
     ph: "pH", paco2: "PaCO₂", pao2: "PaO₂", be: "Base excess", fio2: "FiO₂", mode: "Mode", peep: "PEEP", tv: "Tidal volume", peak: "Peak", plateau: "Plateau" };
   var IMPORT_GROUP = { labs: "mapped", monitor: "vitals", abg: "abg", ventilator: "ventilator" };
+  var _impFor = null;   // importToken() of the patient on screen when a photo / PDF import began
   function importFileInput(kind, method) {
+    _impFor = importToken();
     // Native: a programmatic <input type=file>.click() does NOT open a picker in
     // WKWebView — use the Capacitor Camera plugin and feed its dataUrl into the SAME
     // OCR pipeline (compressImage → doOcr → SMD_AI.vision). Web keeps the file input.
@@ -2365,6 +2610,7 @@
   // the clinician TAP a recognized value to drop it into the focused box. Nothing is
   // ingested until confirmed. Fully works offline / with AI off.
   function openImportReview(kind, fields, dataUrl, lines, source) {
+    var forPt = (!source && _impFor) || importToken();   // typed / dictated values: whoever is on screen now
     fields = fields || {}; lines = lines || [];
     var extracted = Object.keys(fields), aiMode = extracted.length > 0;
     var showKeys = aiMode ? extracted : (IMPORT_FIELDS[kind] || IMPORT_FIELDS.labs);
@@ -2377,7 +2623,9 @@
       var dup = (val !== "" && cur != null && cur !== "" && String(cur) === String(val)) ? '<span class="icu-imp-dup">≈ already recorded</span>'
         : (val !== "" && cur != null && cur !== "") ? '<span class="icu-imp-diff">differs from current ' + esc(cur) + '</span>' : "";
       return '<label class="icu-imp-row"><span class="icu-imp-k">' + esc(IMPORT_LBL[k] || k) + '</span>' +
-        '<input data-impk="' + k + '" aria-label="' + esc(IMPORT_LBL[k] || k) + '" value="' + esc(val) + '" ' + (k === "mode" ? 'type="text"' : 'type="number" step="any" inputmode="decimal"') + '>' + dup + "</label>";
+        // Extra oxygen is Yes or No: a number box shows it empty and drops it.
+        (k === "o2" ? '<select data-impk="o2" aria-label="' + esc(IMPORT_LBL.o2) + '">' + ["", "No", "Yes"].map(function (o) { return '<option value="' + o + '"' + (o === String(val) ? " selected" : "") + ">" + (o || "—") + "</option>"; }).join("") + "</select>" :
+        '<input data-impk="' + k + '" aria-label="' + esc(IMPORT_LBL[k] || k) + '" value="' + esc(val) + '" ' + (k === "mode" ? 'type="text"' : 'type="number" step="any" inputmode="decimal"') + '>') + dup + "</label>";
     }).join("");
     var linesPanel = lines.length ? (
       '<div class="icu-imp-note" style="margin-top:8px">' + ico("note","📝") + ' <b>Recognized on-device</b>: tap a value to drop it into the focused box.</div>' +
@@ -2411,11 +2659,13 @@
     el.querySelector("#icuImpX").addEventListener("click", close);
     el.querySelector("#icuImpCancel").addEventListener("click", close);
     el.querySelector("#icuImpConfirm").addEventListener("click", function () {
-      var vals = {}; el.querySelectorAll("[data-impk]").forEach(function (i) { var k = i.getAttribute("data-impk"), v = i.value; if (v !== "" && v != null) vals[k] = (k === "mode") ? v : parseFloat(v); });
+      var vals = {}; el.querySelectorAll("[data-impk]").forEach(function (i) { var k = i.getAttribute("data-impk"), v = i.value; if (v !== "" && v != null) vals[k] = (k === "mode" || k === "o2") ? v : parseFloat(v); });
       if (!Object.keys(vals).length) { close(); return; }
       var bundle = { source: source || "Imported report" }; bundle[IMPORT_GROUP[kind] || "mapped"] = vals;
+      bundle.expect = forPt;
       var res = ICU.ingestFromWard(bundle);
       close(); paint();
+      if (res && res.ok === false) { if (window.toast) toast(res.message); return; }
       try { if (window.toast) toast((manual ? "Saved " : "Imported ") + Object.keys(vals).length + " value(s)" + (res && res.conflicts ? " · " + res.conflicts + " conflict(s) to review" : "")); } catch (e) {}
     });
   }
@@ -2441,6 +2691,7 @@
     return out;
   }
   function openImportReviewAll(sections, dataUrl, lines, note, source) {
+    var forPt = (!source && _impFor) || importToken();
     sections = sections || {}; lines = lines || [];
     var hasVals = ["labs", "abg", "vitals", "ventilator"].some(function (s) { return sections[s] && Object.keys(sections[s]).length; });
     if (!hasVals && !lines.length) { importProgress("No values could be read: try a clearer photo, or enter values manually.", true); return; }
@@ -2500,8 +2751,10 @@
       if (Object.keys(groups.vitals).length) bundle.vitals = groups.vitals;
       if (Object.keys(groups.abg).length) bundle.abg = groups.abg;
       if (Object.keys(groups.ventilator).length) bundle.ventilator = groups.ventilator;
+      bundle.expect = forPt;
       var res = ICU.ingestFromWard(bundle);
       close(); paint();
+      if (res && res.ok === false) { if (window.toast) toast(res.message); return; }
       try { if (window.toast) toast("Imported " + n + " value(s)" + (res && res.conflicts ? " · " + res.conflicts + " conflict(s) to review" : "")); } catch (e) {}
     });
   }
@@ -2848,12 +3101,13 @@
   // per-analyte and fires only while the app is open; this registers a server-side watch that
   // alerts even when the app is fully closed. Consent-gated; needs a signed-in Google/Apple
   // account and a Ward-Sync-linked patient (so the server can poll GHIS for new labs).
-  function lwWardPid() { try { return (_raw.wardSync && _raw.wardSync.patientId) || ""; } catch (e) { return ""; } }
+  function lwWardPid() { return ghisPid(); }   // the background watch polls GHIS, so another hospital's id must never reach it
   function lwHasPatient() { var p = _raw.patient || {}; return !!(p._id || lwWardPid() || (p.name && String(p.name).trim())); }
   function lwBgAvailable() { return !!(window.SMD_WATCH && window.SMD_AUTH && window.SMD_AUTH.currentUser && lwWardPid()); }
   function lwEnableBackground() {
     if (!(window.SMD_WATCH && window.SMD_AUTH && window.SMD_AUTH.currentUser)) { if (window.toast) toast("Sign in with your Google/Apple account for alerts when the app is closed."); return; }
     var pid = lwWardPid();
+    if (isWsqPatient()) { if (window.toast) toast("Background alerts are not available for a WardSynQ patient. Press Refresh to check for new results."); return; }
     if (!pid) { if (window.toast) toast("Open this patient from Ward Sync first: background alerts poll GHIS."); return; }
     var p = _raw.patient || {}, name = p.name || (_raw.wardSync && _raw.wardSync.name) || "patient";
     try { if (window.SMD_enableNativePush) window.SMD_enableNativePush(); } catch (e) {}
@@ -3291,6 +3545,7 @@
   var _grpJoinPending = null;  // stashed ?icujoin= raw value while signed out (processed after sign-in)
   var _grpJoinConfirm = null;  // pending invite awaiting the user's confirm {gid,code,inv}
   // ---- ICU v2 Phase 3 (round-note composer + auto-timeline + smart notifications) ----
+  var _grpBound = null;        // { gid, pid, ward, locked }: whose data ICU_STATE holds for the open shared patient. Null until its record has arrived. The mirror may only write while this still matches.
   var _grpPrevSync = null;     // last-synced mirror payload — the auto-timeline diff baseline (null = no baseline yet)
   var _roundSel = {};          // round-note composer: preset index → chosen (true)
   var _roundExtra = [];        // round-note composer: custom instructions the user added
@@ -3602,7 +3857,7 @@
     if (bad) { modalEl.innerHTML = scoreFillHTML(row, need); return; }
     if (!Object.keys(byDomain).length && !need.gcs) { if (window.toast) toast("Enter at least one value"); return; }
 
-    if (byDomain.monitor) ingestMonitor(byDomain.monitor);
+    if (byDomain.monitor) ingestTypedVitals(byDomain.monitor);
     if (byDomain.labs) ingestLabs(byDomain.labs);
     if (byDomain.abg) { Object.keys(byDomain.abg).forEach(function (k) { STATE.abg[k] = byDomain.abg[k]; }); STATE.abg.ts = nowTs(); }
     if (byDomain.patient) ingestPatient(byDomain.patient);
@@ -4179,7 +4434,12 @@
     if (s < 86400) return Math.round(s / 3600) + " h"; return Math.round(s / 86400) + " d";
   }
   // Ward Sync status — non-technical, never shows raw API errors.
+  /* A patient opened from a WardSynQ ward chart (wardsynq-icu-bridge.js). That id means nothing to GHIS, or worse, is
+   * somebody else's number there, so every GHIS fetch in this file asks here first. */
+  function isWsqPatient() { var i = wardIdentity(_raw); return !!(_raw.wsq || (i && srcKey(i.source) === "wardsynq")); }
+  function wsqBanner() { try { return (window.SMD_WSQ_ICU && SMD_WSQ_ICU.banner()) || (isWsqPatient() ? '<div class="icu-ward">This patient is from WardSynQ. Reopen them from the ward to refresh.</div>' : ""); } catch (e) { return ""; } }
   function renderWardBanner() {
+    if (isWsqPatient()) return "";   // wsqBanner() says where this patient's data came from
     var w = _raw.wardSync || {}; var loggedIn = false;
     // ONE GHIS session across the app: read the shared window.GHIS store (scoped per account), not the
     // legacy bare "ghis_token" key (which the ghis-ward migration removes). Signing in at Ward Sync / OPD
@@ -4206,15 +4466,33 @@
       + afCtl + '</div>'
       + (w.newUpdate ? '<div class="icu-ward-new" data-icu-act="dismissupdate"><span style="color:#2563eb">●</span> New laboratory update detected: widgets refreshed. Tap to dismiss.</div>' : "");
   }
+  // Two people changed the same thing at the same time (mergeStates). Both values are shown.
+  function renderTeamConflict(c) {
+    function show(v) {
+      if (v == null || v === "") return "removed";
+      if (v === true || v === false) return v ? "yes" : "no";
+      if (typeof v !== "object") return String(v);
+      return [v.drug || v.name || v.studyName || v.displayLabel, v.dose != null && v.dose !== "" ? v.dose + " " + (v.unit || "") : "", v.rateMlHr != null ? v.rateMlHr + " mL/h" : "", v.route, v.freq].filter(Boolean).join(" · ") || "changed";
+    }
+    return '<div class="icu-card" style=""><b>' + esc(c.label) + '</b>' +
+      '<p class="icu-doc-sub" style="margin:4px 0 6px">Two people changed this at the same time. Check, then choose.</p>' +
+      '<div class="icu-row"><span>Shown now' + (c.manualBy ? " (" + esc(c.manualBy) + ")" : "") + '</span><b>' + esc(show(c.manual)) + "</b></div>" +
+      '<div class="icu-row"><span>Other entry' + (c.wardBy ? " (" + esc(c.wardBy) + ")" : "") + '</span><b>' + esc(show(c.ward)) + "</b></div>" +
+      '<div style="display:flex;gap:8px;margin-top:8px"><button class="icu-btn" data-icu-act="conflict:' + esc(c.key) + '|ward">Use other entry</button>' +
+      '<button class="icu-btn" data-icu-act="conflict:' + esc(c.key) + '|manual">Keep shown value</button></div></div>';
+  }
   // Ward-vs-manual conflicts (clinician resolves; never auto-overwritten).
   function renderConflicts() {
     var cs = _raw.conflicts || []; if (!cs.length) return "";
     return '<div class="icu-sec-lbl">' + ico("warn", "⚠️") + ' Value conflicts: your choice</div>' + cs.map(function (c) {
+      if (c.kind === "team") return renderTeamConflict(c);
+      var timed = c.kind === "time", from = c.source || "Ward Sync";
       return '<div class="icu-card" style=""><b>' + esc(c.label) + '</b>' +
-        '<div class="icu-row"><span>Ward Sync (' + fmtAgo(c.wardTs) + ')</span><b>' + esc(c.ward) + "</b></div>" +
-        '<div class="icu-row"><span>Your manual entry (' + fmtAgo(c.manualTs) + ')</span><b>' + esc(c.manual) + "</b></div>" +
-        '<div style="display:flex;gap:8px;margin-top:8px"><button class="icu-btn" data-icu-act="conflict:' + esc(c.key) + '|ward">Use Ward value</button>' +
-        '<button class="icu-btn" data-icu-act="conflict:' + esc(c.key) + '|manual">Keep mine</button></div></div>';
+        (timed ? '<p class="icu-doc-sub" style="margin:4px 0 6px">The report time does not show which result is newer. Check the report, then choose.</p>' : "") +
+        '<div class="icu-row"><span>' + esc(from) + ' (' + (!c.wardTs ? "no time given" : c.wardDay ? "that day, no time given" : fmtAgo(c.wardTs)) + ')</span><b>' + esc(c.ward) + "</b></div>" +
+        '<div class="icu-row"><span>' + (timed ? "Shown now" : "Your manual entry") + (c.manualTs ? " (" + fmtAgo(c.manualTs) + ")" : "") + '</span><b>' + esc(c.manual) + "</b></div>" +
+        '<div style="display:flex;gap:8px;margin-top:8px"><button class="icu-btn" data-icu-act="conflict:' + esc(c.key) + '|ward">' + (timed ? "Use this result" : "Use Ward value") + '</button>' +
+        '<button class="icu-btn" data-icu-act="conflict:' + esc(c.key) + '|manual">' + (timed ? "Keep shown value" : "Keep mine") + '</button></div></div>';
     }).join("");
   }
   // Compact electrolyte/renal alert summary from the deterministic ELYTE engine.
@@ -4316,10 +4594,11 @@
       var alertsTop = ovAlertsPanel(_raw.alerts, ovv === "b" ? "ranked" : "grouped"), body;
       if (ovv === "c") body = '<div class="icu-ovv icu-ovv-c"><div class="icu-ovv-col">' + alertsTop + elyteAlerts + mid + renderScoresPanel() + '</div><div class="icu-ovv-col">' + medCore + tab + '</div></div>';
       else body = '<div class="icu-ovv icu-ovv-' + ovv + '">' + alertsTop + elyteAlerts + mid + medCore + tab + '</div>';
-      return '<div class="icu-scroll"><div class="icu-wrap">' + patientBanner() + renderSubNav() + (mon ? renderWardBanner() : "") + renderConflicts() + body + '</div></div>';
+      return '<div class="icu-scroll"><div class="icu-wrap">' + patientBanner() + wsqBanner() + renderSubNav() + (mon ? renderWardBanner() : "") + renderConflicts() + body + '</div></div>';
     }
     return '<div class="icu-scroll"><div class="icu-wrap">' +
       patientBanner() +
+      wsqBanner() +
       renderSubNav() +
       "" /* v2: classic "How it works" coach retired — it overlapped the diagnosis tour and used stale solo-patient copy */ +
       ((isOv && hd) ? severityKey() : "") +
@@ -4922,34 +5201,44 @@
     return "{" + out.join(",") + "}";
   }
   function grpStateHash(st) {
-    // history (icu-timeline.js) is left out: it only follows other fields, and opening an old shared patient, which starts
+    // scores are derived on every device, like alerts. history (icu-timeline.js) is left out: it only follows other fields, and opening an old shared patient, which starts
     // its history, must not write to the team or show as an update.
-    var s; try { var c = grpMirrorPayload(st); delete c.history; s = stableStringify(c); } catch (e) { s = ""; }
+    var s; try { var c = grpMirrorPayload(st); delete c.history; delete c.scores; s = stableStringify(c); } catch (e) { s = ""; }
     var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; }
     return (h >>> 0).toString(36) + ":" + s.length;
   }
   // Load a shared patient's state into ICU_STATE so every existing renderer/tab shows it. Sets the
   // echo-suppression hash so the resulting reactive notify() does NOT bounce back to Firestore.
-  function grpApplyState(state, id) {
+  // rev: the record's save counter. A snapshot older than what is already here is ignored.
+  function grpApplyState(state, id, rev) {
     try {
-      /* UNSYNCED LOCAL EDITS ALWAYS WIN. The mirror is debounced by 1500ms, so for that window a local
-       * change exists ONLY on this device while the shared doc still holds the previous state. Any
-       * snapshot arriving in that window has a different hash and used to overwrite the edit that had
-       * just been made. Reported as "added treatment is only added in timeline but not in the treatment
-       * section": txLogTimeline() writes its event IMMEDIATELY while the drug itself waits for the
-       * debounce, so the timeline entry survived and the drug vanished. This affects every field, not
-       * just treatment - treatment is simply where the asymmetry is visible.
-       * Skipping is safe: our write lands when the debounce fires and the next snapshot carries the
-       * merged result, so a genuine remote change is applied a moment later rather than lost. */
-      if (_grpMirrorT) return;
+      if (_grpPtId !== id) return;
+      if ((rev || 0) < _grpRev) return;
+      if (_grpSending && _grpSending.pid === id) { _grpHeld = { state: state, rev: rev }; return; }   // our own save is on its way: decide once it has answered
       // Defense-in-depth: never let a BLANK/stale remote snapshot wipe good local data for the SAME
       // patient (e.g. a Ward-Sync fill still queued to sync up). If the incoming remote state has no
       // clinical content but we currently hold some for this id, keep local and let the mirror push it.
       if (state && !stateHasData(state) && hasData() && (STATE.patient && STATE.patient._id === id)) return;
+      /* UNSYNCED LOCAL EDITS ALWAYS WIN A PLACE. The save waits 1.5 s, so an edit just made exists only
+       * here while the shared record still holds the version before it. Replacing the screen with a
+       * snapshot in that window lost the edit ("added treatment is only added in timeline but not in
+       * the treatment section"). It is merged instead: the colleague's change appears at once and the
+       * edit made here stays and is saved. */
+      if (_grpBound && !_grpBound.locked && _grpBound.pid === id && String(_raw.patient && _raw.patient._id) === String(id)) {
+        if (sameSharedIdentity(_raw, state)) { _grpBound.saved = true; grpTakeRemote(state, rev); return; }
+        if (grpStateHash(_raw) !== _grpLastHash) _grpErr = "This record was replaced by another patient's on another device, so your last change was not saved.";
+      }
       Object.keys(DEFAULT_STATE).forEach(function (k) { STATE[k] = (state[k] != null) ? clone(state[k]) : clone(DEFAULT_STATE[k]); });
       STATE.patient._id = id;
+      grpBind(id, false); _grpBound.saved = true; _grpRev = rev || 0;
       _grpLastHash = grpStateHash(_raw);
       _grpPrevSync = grpMirrorPayload(_raw);   // Phase 3: re-baseline the auto-timeline diff to the applied remote state (no re-emit)
+      var out = outboxAll()[_grpBound.gid + "/" + id];   // changes made here that never reached the unit: put them back on top
+      if (out && out.base && sameSharedIdentity(out.mine, _raw)) {
+        var back = mergeStates(out.base, out.mine, _grpPrevSync, { mine: v2AccountName() }).state;
+        Object.keys(DEFAULT_STATE).forEach(function (k) { if (k !== "meta" && back[k] != null && !mEq(_raw[k], back[k])) STATE[k] = clone(back[k]); });
+        STATE.patient._id = id; _grpBound.ward = wardRawKey(_raw);
+      }
     } catch (e) {}
   }
   // The list source the board/alerts consume: LIVE shared unit when a group is active; empty while
@@ -5252,6 +5541,7 @@
       // registration from ICU collaboration at all). Small delay so it doesn't compete with the
       // board's own loading/skeleton paint.
       setTimeout(function () { try { grpMaybeOfferPush(); } catch (e) {} }, 1500);
+      setTimeout(function () { try { grpFlushOutbox(); } catch (e) {} }, 3000);   // changes that could not be sent last time
     }
     if (!silent) { _screen = "board"; _paintTop = true; paint(); }
   }
@@ -5293,32 +5583,385 @@
       } catch (e) {}
     });
   }
-  function grpTeardownPatient() {
+  // Remember which shared patient ICU_STATE now holds, and under which hospital identity.
+  function grpBind(pid, locked) {
+    _grpBound = { gid: _grp && _grp.id, pid: pid, ward: wardRawKey(_raw), locked: !!locked };
+    if (!_raw.meta) _raw.meta = {};
+    _raw.meta.shared = { h: grpStateHash(_raw) };   // marks this data as the unit's, not this device's (see stashSolo)
+  }
+  // True only while ICU_STATE still holds the shared patient a save was scheduled for.
+  function grpBoundOk(gid, pid) {
+    var b = _grpBound;
+    return !!(b && !b.locked && b.gid === gid && b.pid === pid && _grpPtId === pid &&
+      String((_raw.patient && _raw.patient._id) || "") === String(pid) && wardRawKey(_raw) === b.ward);
+  }
+  // Leave the open shared patient. Edits still waiting for the 1.5 s save are written first, to that
+  // patient only. opts.drop: write nothing (the patient was removed, or the account changed).
+  function grpTeardownPatient(opts) {
+    if (_grpPtId && !(opts && opts.drop)) { try { grpMirrorFlush(); } catch (e) {} }
+    if (_grpPtId && _grpBound && !_grpBound.locked && grpBoundOk(_grpBound.gid, _grpPtId)) {
+      if (!_raw.meta) _raw.meta = {};
+      _raw.meta.shared = { h: grpStateHash(_raw) };
+    }
     if (_grpSubPt) { try { _grpSubPt(); } catch (e) {} _grpSubPt = null; }
     if (_grpSubPres) { try { _grpSubPres(); } catch (e) {} _grpSubPres = null; }
     if (_grpMirrorT) { try { clearTimeout(_grpMirrorT); } catch (e) {} _grpMirrorT = null; }
     var api = groupsApi(); if (api && api.leavePatient) { try { api.leavePatient(); } catch (e) {} }
-    _grpPtId = null; _grpPtVM = null; _grpPresence = []; _grpLastHash = null; _grpPrevSync = null;
+    _grpPtId = null; _grpPtVM = null; _grpPresence = []; _grpLastHash = null; _grpPrevSync = null; _grpBound = null; _grpSending = null; _grpHeld = null; _grpRev = 0;
     try { window.SMD_liveActivity && window.SMD_liveActivity.end("icu-tasks"); } catch (e) {}
+  }
+  /* ---- Two people charting on one shared patient -----------------------------------------------
+   * Every save used to write the whole record, so the later save removed what a colleague had added
+   * since. Now a save is a three-way merge: base = the shared record this device last had, mine =
+   * what is on this screen, theirs = what is saved now (read inside the same Firestore transaction).
+   *   - lists (infusions, treatments, vitals, trends, imaging ...) keep both people's additions;
+   *   - a field only one of them changed keeps that change;
+   *   - a field both changed to different values keeps the saved value and raises a conflict card
+   *     holding both. Nothing is dropped without being shown.
+   * Pure: runs again when the transaction retries. -> { state, conflicts: [cards added] } */
+  var MERGE_KEYS = {   // lists whose items have an identity; other lists are compared by content
+    infusions: function (x) { return idStr(x && x.drug).toLowerCase(); }, treatment: function (x) { return idStr(x && x.id); },
+    imaging: function (x) { return idStr(x && x.id); }, findings: function (x) { return idStr(x && (x.canonicalFindingId || x.displayLabel)); }
+  };
+  // One drug is one order: a dose from one person with a rate or frequency from another is a third order
+  // nobody gave. These are never mixed field by field.
+  var WHOLE = { infusions: 1, treatment: 1 };
+  var MERGE_QUIET = { ts: 1, at: 1, by: 1, byUid: 1, byName: 1, source: 1, importedAt: 1, updated: 1 };   // who and when, not a clinical value
+  function mEmpty(v) { return v == null || v === ""; }
+  function mEq(a, b) { return (mEmpty(a) && mEmpty(b)) || stableStringify(a === undefined ? null : a) === stableStringify(b === undefined ? null : b); }
+  function mObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
+  function keyedList(list, keyOf) {
+    var n = {}, out = { order: [], by: {} };
+    (list || []).forEach(function (x) { var k = keyOf(x) || "?"; n[k] = (n[k] || 0) + 1; if (n[k] > 1) k += "#" + n[k]; out.order.push(k); out.by[k] = x; });
+    return out;
+  }
+  function byTs(a, b) { return ((a && a.ts) || 0) - ((b && b.ts) || 0); }
+  var MERGE_TOP = { patient: "Patient", ventilator: "Ventilator", fluids: "Fluids", rounds: "Rounds", abg: "ABG", infusions: "Infusion", treatment: "Treatment", imaging: "Imaging", findings: "Finding", manualScores: "Score" };
+  var MERGE_FIELD = { peep: "PEEP", fio2: "FiO₂", tv: "tidal volume", rr: "rate", weightKg: "weight (kg)", heightCm: "height (cm)", icuDay: "ICU day", codeStatus: "code status", pastHistory: "past history", mrn: "MRN", rateMlHr: "rate (mL/h)", intake24h: "intake 24 h", output24h: "output 24 h", urine24h: "urine 24 h", net24h: "net 24 h", freq: "frequency", ph: "pH" };
+  function mergeStates(base, mine, theirs, who) {
+    function whole(o) { var x = {}; Object.keys(DEFAULT_STATE).forEach(function (k) { x[k] = DEFAULT_STATE[k]; }); Object.keys(o || {}).forEach(function (k) { if (o[k] != null) x[k] = o[k]; }); return x; }
+    base = whole(base); mine = whole(mine); theirs = whole(theirs); who = who || {};
+    var cards = [];
+    function card(path, m, t, item) {
+      var f = path[path.length - 1], name = item && (item.drug || item.name || item.studyName || item.displayLabel);
+      var label = (MERGE_TOP[path[0]] || path[0]) + (name ? " " + name : "") + (name && path.length < 3 ? "" : ": " + (MERGE_FIELD[f] || f));
+      cards.push({ key: "team_" + imgHash(path.join("\u0001")), kind: "team", path: path.slice(), label: label, ward: m === undefined ? null : m, manual: t === undefined ? null : t, wardBy: who.mine || "", manualBy: who.theirs || "", ts: nowTs() });
+    }
+    function m3(path, b, m, t, item) {
+      if (mEq(m, t)) return t === undefined ? m : t;
+      if (mEq(b, m)) return t;
+      if (mEq(b, t)) return m;
+      if (Array.isArray(m) && Array.isArray(t)) return MERGE_KEYS[path[0]] && path.length === 1 ? listByKey(path, b, m, t) : listByContent(b, m, t);
+      if (mObj(m) && mObj(t)) {
+        var out = {}, bo = mObj(b) ? b : {};
+        Object.keys(t).concat(Object.keys(m)).forEach(function (k) { if (Object.prototype.hasOwnProperty.call(out, k)) return; var v = m3(path.concat(k), bo[k], m[k], t[k], item); if (v !== undefined) out[k] = v; });
+        return out;
+      }
+      if (MERGE_QUIET[path[path.length - 1]]) return (typeof m === "number" && typeof t === "number") ? Math.max(m, t) : t;
+      card(path, m, t, item);
+      return t;
+    }
+    // Keep an item unless one side removed it. An edit is "old one removed, new one added".
+    function listByContent(b, m, t) {
+      var ks = function (l) { var o = {}; (l || []).forEach(function (x) { o[stableStringify(x)] = 1; }); return o; };
+      var kb = ks(b), km = ks(m), kt = ks(t), out = t.filter(function (x) { var k = stableStringify(x); return !(kb[k] && !km[k]); });
+      m.forEach(function (x) { var k = stableStringify(x); if (!kb[k] && !kt[k]) out.push(x); });
+      return out.some(function (x) { return x && x.ts; }) ? out.slice().sort(byTs) : out;
+    }
+    function listByKey(path, b, m, t) {
+      var K = MERGE_KEYS[path[0]], B = keyedList(b, K), M = keyedList(m, K), T = keyedList(t, K), out = [];
+      T.order.forEach(function (k) {
+        var x = T.by[k], had = B.by[k], own = M.by[k];
+        if (own && WHOLE[path[0]] && !mEq(own, x)) {
+          if (had && mEq(had, own)) out.push(x); else if (had && mEq(had, x)) out.push(own);
+          else { card(path.concat(k), own, x, x); out.push(x); }
+          return;
+        }
+        if (own) { out.push(m3(path.concat(k), had || {}, own, x, x)); return; }
+        if (!had) { out.push(x); return; }                       // they added it
+        if (mEq(had, x)) return;                                 // I removed it, they left it alone
+        card(path.concat(k), null, x, x); out.push(x);           // I removed it while they changed it
+      });
+      M.order.forEach(function (k) {
+        if (T.by[k]) return;
+        var x = M.by[k], had = B.by[k];
+        if (!had) { out.push(x); return; }                       // I added it
+        if (mEq(had, x)) return;                                 // they removed it, I left it alone
+        card(path.concat(k), x, null, x);                        // they removed it while I changed it
+      });
+      return out;
+    }
+    var out = {}, seen = {};
+    Object.keys(DEFAULT_STATE).concat(Object.keys(theirs), Object.keys(mine)).forEach(function (k) {
+      if (seen[k] || k === "alerts" || k === "meta" || k === "labs" || k === "src" || k === "conflicts" || k === "history" || k === "wardSync" || k === "scores") return;
+      seen[k] = 1;
+      var b = base[k], m = mine[k], t = theirs[k];
+      // One blood gas is one sample: never mix the pH of one with the CO2 of another. The later sample
+      // shows; the other stays in the timeline (history.abg).
+      if (k === "abg" && !mEq(m, t) && !mEq(b, m) && !mEq(b, t) && m && t && m.ts && t.ts && m.ts !== t.ts) { out[k] = m.ts > t.ts ? m : t; return; }
+      if (k === "manualScores") {
+        var ms = {}; Object.keys(Object.assign({}, t, m)).forEach(function (id) {
+          var bb = (b || {})[id], mm = (m || {})[id], tt = (t || {})[id];
+          var v = mEq(mm, tt) || mEq(bb, mm) ? tt : mEq(bb, tt) ? mm : !mm ? tt : !tt ? mm : ((mm.ts || 0) > (tt.ts || 0) ? mm : tt);
+          if (v) ms[id] = v;
+        }); out[k] = ms; return;
+      }
+      // The WardSynQ link is bookkeeping, not charting: never ask about it. The later load shows, and every
+      // typed value waiting to go to the record is kept, with "saved" winning over "not saved yet".
+      if (k === "wsq" && m && t && !mEq(m, t)) { out[k] = mergeWsq(m, t); return; }
+      out[k] = m3([k], b, m, t);
+    });
+    // Net balance follows intake and output, which two people may each have changed.
+    if (out.fluids && !mEmpty(out.fluids.intake24h) && !mEmpty(out.fluids.output24h)) {
+      var net = cards.filter(function (c) { return c.path[0] === "fluids" && c.path[1] === "net24h"; });
+      if (net.length) { out.fluids.net24h = +out.fluids.intake24h - +out.fluids.output24h; cards = cards.filter(function (c) { return net.indexOf(c) < 0; }); }
+    }
+    // Labs: a value and where it came from travel together.
+    var bl = base.labs || {}, ml = mine.labs || {}, tl = theirs.labs || {}, bs = base.src || {}, msrc = mine.src || {}, ts_ = theirs.src || {}, rec = {}, src = {}, labKeys = {};
+    [bl.recent, ml.recent, tl.recent].forEach(function (o) { Object.keys(o || {}).forEach(function (k) { labKeys[k] = 1; }); });
+    Object.keys(labKeys).forEach(function (k) {
+      var bv = (bl.recent || {})[k], mv = (ml.recent || {})[k], tv = (tl.recent || {})[k], M = msrc[k], T = ts_[k];
+      var mCh = !mEq(bv, mv) || !mEq(bs[k], M), tCh = !mEq(bv, tv) || !mEq(bs[k], T), useMine;
+      if (!mCh) useMine = false; else if (!tCh) useMine = true;
+      else if (mEq(mv, tv)) useMine = ((M && M.ts) || 0) > ((T && T.ts) || 0);
+      else {
+        var mMan = !!M && M.source === "Manual", tMan = !!T && T.source === "Manual", mt = (M && M.ts) || 0, tt = (T && T.ts) || 0;
+        var label = (TREND_INTERP[k] && TREND_INTERP[k].label) || k;
+        if (mMan !== tMan) {                                     // typed value is kept, as with any sync
+          useMine = mMan; var f = mMan ? T : M;
+          cards.push({ key: k, label: label, ward: mMan ? tv : mv, manual: mMan ? mv : tv, wardTs: f ? f.ts : null, wardDay: !!(f && f.day), manualTs: (mMan ? M : T).ts, source: (f && f.source) || "Ward Sync", kind: "manual" });
+        } else if (!mMan && mt && tt && mt !== tt && !(M.undated || T.undated)) useMine = mt > tt;   // two hospital results: the later one, both are in the trend
+        else { useMine = false; card(["labs", "recent", k], mv, tv); cards[cards.length - 1].label = label; }
+      }
+      var v = useMine ? mv : tv, s = useMine ? M : T;
+      if (!mEmpty(v)) rec[k] = v; if (s) src[k] = s;
+    });
+    Object.keys(Object.assign({}, ts_, msrc)).forEach(function (k) {
+      if (labKeys[k]) return;
+      var M = msrc[k], T = ts_[k], v = mEq(bs[k], M) ? T : mEq(bs[k], T) ? M : ((M && M.ts) || 0) > ((T && T.ts) || 0) ? M : T;
+      if (v) src[k] = v;
+    });
+    out.labs = { recent: rec, trends: mEq(ml.trends, tl.trends) ? (tl.trends || []) : listByContent(bl.trends, ml.trends || [], tl.trends || []) };
+    out.src = src;
+    [out.labs.trends, out.vitals].forEach(function (a) { if (a && a.length > MAX_SERIES) a.splice(0, a.length - MAX_SERIES); });
+    var mw = mine.wardSync || {}, tw = theirs.wardSync || {};
+    out.wardSync = Object.assign({}, tw, idStr(mw.patientId) ? mw : {}, { connected: !!(mw.connected || tw.connected), lastTs: Math.max(mw.lastTs || 0, tw.lastTs || 0) || null, newUpdate: !!(mw.newUpdate || tw.newUpdate) });
+    var bh = base.history || {}, mh = mine.history || {}, th = theirs.history || {};
+    out.history = Object.assign({}, th, { since: Math.min(mh.since || Infinity, th.since || Infinity), cut: Object.assign({}, th.cut) });
+    if (!isFinite(out.history.since)) out.history.since = null;
+    Object.keys(mh.cut || {}).forEach(function (k) { out.history.cut[k] = Math.max(mh.cut[k] || 0, out.history.cut[k] || 0); });
+    ["abg", "vent", "inf"].forEach(function (k) { out.history[k] = mEq(mh[k], th[k]) ? (th[k] || []) : listByContent(bh[k], mh[k] || [], th[k] || []); });
+    // Open cards: gone if either person answered it, replaced if asked again now.
+    var bc = keyedList(base.conflicts, function (c) { return c.key; }).by, mc = keyedList(mine.conflicts, function (c) { return c.key; }).by, tc = keyedList(theirs.conflicts, function (c) { return c.key; }).by, again = {};
+    cards.forEach(function (c) { again[c.key] = 1; });
+    out.conflicts = Object.keys(Object.assign({}, tc, mc)).filter(function (k) { return !again[k] && !(bc[k] && (!mc[k] || !tc[k])); }).map(function (k) { return tc[k] || mc[k]; }).concat(cards);
+    out.scores = mine.scores || []; out.alerts = [];
+    return { state: clone(out), conflicts: cards };
+  }
+  function mergeWsq(m, t) {
+    var top = (m.asOf || 0) > (t.asOf || 0) ? m : t;
+    if (m.orgId !== t.orgId || m.patientId !== t.patientId || m.encounterId !== t.encounterId) return top;
+    var rank = { ready: 1, sending: 2, failed: 3, queued: 4, same: 5, saved: 6 }, by = {}, list = [];
+    (t.charted || []).concat(m.charted || []).forEach(function (c) {
+      var id = c.id + "|" + c.key, at = by[id];
+      if (at == null) { by[id] = list.length; list.push(c); } else if ((rank[c.st] || 0) > (rank[list[at].st] || 0)) list[at] = c;
+    });
+    return Object.assign({}, top, { charted: list });
+  }
+  // The clinician chose the value that is not showing: put it where the card says.
+  function applyTeamChoice(c) {
+    var p = c.path || [], node = STATE, i, K = MERGE_KEYS[p[0]];
+    if (K) {
+      var list = _raw[p[0]] || [], at = keyedList(list, K).order.indexOf(p[1]);
+      if (p.length === 2) {
+        if (c.ward == null) STATE[p[0]] = list.filter(function (x, n) { return n !== at; });
+        else if (at < 0) STATE[p[0]] = list.concat([clone(c.ward)]);
+        else STATE[p[0]][at] = clone(c.ward);
+        return;
+      }
+      if (at < 0) return;
+      node = STATE[p[0]][at]; p = p.slice(2);
+    }
+    for (i = 0; i < p.length - 1; i++) { if (!mObj(node[p[i]])) node[p[i]] = {}; node = node[p[i]]; }
+    node[p[p.length - 1]] = c.ward == null ? null : clone(c.ward);
+    if (c.path[0] === "labs") STATE.src[c.path[2]] = { source: "Manual", ts: nowTs() };   // a person picked it: no feed may replace it silently
+    recompute(_raw);
+  }
+  function sameSharedIdentity(a, b) { var x = wardIdentity(a), y = wardIdentity(b); return !x || !y || (x.patientId === y.patientId && (!x.source || !y.source || srcKey(x.source) === srcKey(y.source)) && (!x.hospitalId || !y.hospitalId || x.hospitalId === y.hospitalId)); }
+
+  /* Mirror ICU_STATE -> the shared record, 1.5 s after the last change. The unit and patient are fixed
+   * when the save is SCHEDULED. When it runs, it writes only if ICU_STATE still holds that patient.
+   * A save that fails (offline) is kept on this device and sent again; see the outbox below. */
+  var _grpJob = null;          // { gid, pid } of the waiting save
+  var _grpSending = null;      // { gid, pid, mine, promise } of the save now on its way for the open patient
+  var _grpHeld = null;         // newest shared snapshot that arrived meanwhile
+  var _grpRev = 0;             // revision of the shared record that _grpPrevSync holds
+  var _grpRetryT = null;
+  function grpMirrorSchedule(ms) {
+    if (!grpActive() || !_grpPtId || !ICU.isOpen()) return;
+    if (!_grpBound) return;                                       // its record has not arrived yet: ICU_STATE is still someone else
+    if (_grpBound.locked) return;
+    if (grpStateHash(_raw) === _grpLastHash) return;              // unchanged vs last synced → no write
+    if (_grpMirrorT) { try { clearTimeout(_grpMirrorT); } catch (e) {} }
+    _grpJob = { gid: _grpBound.gid, pid: _grpBound.pid };
+    _grpMirrorT = setTimeout(function () { var j = _grpJob; _grpMirrorT = null; _grpJob = null; grpMirrorWrite(j); }, ms || 1500);
+  }
+  // Write what is still waiting, now (called before the shared patient is let go).
+  function grpMirrorFlush() {
+    if (_grpMirrorT) { try { clearTimeout(_grpMirrorT); } catch (e) {} _grpMirrorT = null; }
+    _grpJob = null;
+    if (_grpBound && !_grpBound.locked) grpMirrorWrite({ gid: _grpBound.gid, pid: _grpBound.pid }, true);
+  }
+  function grpMirrorWrite(job, leaving) {
+    if (!job || !job.gid || !job.pid) return;
+    if (!grpBoundOk(job.gid, job.pid)) {
+      _grpErr = "Not saved to the unit: this screen no longer shows that patient. Open the patient again from the unit board.";
+      if (ICU.isOpen()) paintPassive();
+      return;
+    }
+    if (grpStateHash(_raw) === _grpLastHash) return;
+    var mine = grpMirrorPayload(_raw), base = _grpPrevSync, create = !_grpBound.saved, first = _grpSending;
+    var owner = ownerNow();
+    // Leaving: keep a copy here first. If the patient is opened again (or the app closes) before the unit has
+    // answered, the change is put back on the screen instead of being missing there.
+    if (leaving) outboxPut({ gid: job.gid, pid: job.pid, base: base, mine: mine, create: create, owner: owner });
+    if (first && first.gid === job.gid && first.pid === job.pid) {
+      if (!leaving) return;                                       // its answer schedules the next save
+      // Leaving while a save is on its way: send the rest after it, on top of whichever version it left.
+      first.promise.then(function (ok) { return grpSend({ gid: job.gid, pid: job.pid, base: ok ? first.mine : base, mine: mine, create: ok ? false : create, owner: owner }); });
+      return;
+    }
+    var sent = grpSend({ gid: job.gid, pid: job.pid, base: base, mine: mine, create: create });
+    if (leaving) return;
+    var me = { gid: job.gid, pid: job.pid, mine: mine, promise: sent };
+    _grpSending = me; _grpHeld = null;
+    sent.then(function (ok) {
+      if (_grpSending === me) _grpSending = null; else return;    // the patient was left meanwhile
+      if (!grpBoundOk(job.gid, job.pid)) return;
+      var held = _grpHeld; _grpHeld = null;
+      if (ok) { _grpBound.saved = true; _grpPrevSync = mine; _grpLastHash = grpStateHash(mine); grpTakeRemote(ok.state || mine, ok.rev); }
+      if (held) grpApplyState(held.state, job.pid, held.rev);
+      grpMirrorSchedule(ok ? 1500 : 15000);                       // typed meanwhile, or try again
+    });
+  }
+  // One save. Resolves { state, rev } as saved, or null when it was not saved (then it is in the outbox,
+  // or the record is gone / not ours to write). Never rejects.
+  function grpSend(j) {
+    var gid = j.gid, pid = j.pid, key = gid + "/" + pid;
+    if (!j.owner) j.owner = ownerNow();
+    if (j.owner !== ownerNow()) { outboxPut(j); return Promise.resolve(null); }   // another account signed in meanwhile: it waits for its own author
+    // Phase 3: the author-stamped audit events for this coalesced burst (the debounce is the de-dupe window).
+    var events = j.base != null ? grpDiffEvents(j.base, j.mine) : [], luText = grpChangeSummary(events);
+    var api = groupsApi(), p, started = nowTs();
+    function sendState() { var s = clone(j.mine); return s; }
+    try {
+      if (!api || !api.upsertPatient) throw new Error("group-api-unavailable");
+      p = Promise.resolve(api.upsertPatient(gid, pid, sendState(), luText, {
+        create: !!j.create,
+        merge: function (theirs, info) {
+          if (!theirs) return { state: sendState() };
+          if (!sameSharedIdentity(j.mine, theirs)) throw new Error("icu-identity-mismatch");
+          return mergeStates(j.base, j.mine, grpMirrorPayload(theirs), { mine: v2AccountName(), theirs: (info && info.byName) || "" });
+        }
+      }));
+    } catch (e) { p = Promise.reject(e); }
+    // No answer in 30 s counts as not sent. If it did arrive, sending it again merges to the same record.
+    p = Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error("timeout")); }, 30000); })]);
+    return p.then(function (res) {
+      _grpErr = null; outboxDrop(key, started, j.owner);
+      if (api.addTimelineEvent) events.forEach(function (ev) { try { var pr = api.addTimelineEvent(gid, pid, ev); if (pr && pr.then) pr.then(null, function () {}); } catch (e) {} });
+      // Critical value → alert the WHOLE unit immediately (Tier-1 push, bypasses prefs). One push per
+      // critical analyte in this burst; server excludes the author + falls back to solo verifiability.
+      var buzz = false;
+      events.forEach(function (ev) { if (ev && ev.type === "critical" && ev.crit) { buzz = true; try { grpNotifyCritical(gid, pid, ev.crit); } catch (e) {} } });
+      if (buzz) { try { if (window.SMD_HAPTICS) window.SMD_HAPTICS.warning(); } catch (e) {} }   // one buzz per burst
+      return (res && res.state) ? res : { state: j.mine, rev: 0 };
+    }, function (e) {
+      var m = String((e && (e.message || e.code)) || ""), here = _grpBound && _grpBound.gid === gid && _grpBound.pid === pid;
+      if (/icu-patient-removed/.test(m)) {
+        outboxDrop(key, 0, j.owner); if (here) _grpBound.locked = true;
+        _grpErr = "This patient was removed from the unit, so your last change was not saved. Go back to the unit board.";
+      } else if (/icu-identity-mismatch/.test(m)) {
+        outboxDrop(key, 0, j.owner); if (here) _grpBound.locked = true;
+        _grpErr = "The unit's record now belongs to a different patient, so your last change was not saved. Go back to the unit board and open the patient again.";
+      } else if (/permission|denied|forbidden/i.test(m)) { outboxDrop(key, 0, j.owner); _grpErr = grpErrText(e); }
+      else { outboxPut(j); _grpErr = grpErrText(e); grpRetryLater(); m = ""; }
+      if (m && window.toast) toast(_grpErr);
+      if (ICU.isOpen()) paintPassive();
+      return null;
+    });
+  }
+  /* Outbox: saves that could not be sent, per account, on this device. A transaction cannot be queued
+   * by Firestore while offline, so the change is kept here with the version it was made on, and merged
+   * when the unit is reachable. Dropped after 7 days, like the shared data itself. */
+  function outboxKey(owner) { return "stewardmd_icu_outbox:" + (owner || ownerNow()); }
+  function outboxAll(owner) { var o = {}; try { o = JSON.parse(localStorage.getItem(outboxKey(owner)) || "{}") || {}; } catch (e) {} Object.keys(o).forEach(function (k) { if (!o[k] || nowTs() - (o[k].at || 0) > 7 * DAY_MS) delete o[k]; }); return o; }
+  function outboxWrite(o, owner) { try { if (Object.keys(o).length) localStorage.setItem(outboxKey(owner), JSON.stringify(o)); else localStorage.removeItem(outboxKey(owner)); } catch (e) {} }
+  function outboxPut(j) {
+    var o = outboxAll(j.owner), k = j.gid + "/" + j.pid;
+    // Replaces an earlier unsent change to the same record: this one was made on top of it.
+    o[k] = { gid: j.gid, pid: j.pid, base: j.base, mine: j.mine, create: !!j.create, at: nowTs() };
+    outboxWrite(o, j.owner);
+  }
+  // upTo: a save that was started before a newer change was put here must not remove that change.
+  function outboxDrop(k, upTo, owner) { var o = outboxAll(owner); if (o[k] && !(upTo && o[k].at > upTo)) { delete o[k]; outboxWrite(o, owner); } }
+  function grpFlushOutbox() {
+    if (!groupMode()) return;
+    var o = outboxAll();
+    Object.keys(o).forEach(function (k) {
+      var j = o[k];
+      if (_grpPtId === j.pid && _grpBound) { grpMirrorSchedule(200); return; }   // open now: its screen is the newest version
+      if (_grpPtId === j.pid || _outBusy[k]) return;
+      _outBusy[k] = 1; grpSend(j).then(function () { delete _outBusy[k]; });
+    });
+  }
+  var _outBusy = {};
+  function grpRetryLater() { if (_grpRetryT) return; _grpRetryT = setTimeout(function () { _grpRetryT = null; grpFlushOutbox(); }, 15000); }
+  try { window.addEventListener("online", function () { grpFlushOutbox(); }); } catch (e) {}
+  // The shared record now reads `remote`. Bring it onto the screen without losing what was typed here.
+  function grpTakeRemote(remote, rev) {
+    var r = grpMirrorPayload(remote), rh = grpStateHash(r);
+    if (rev) _grpRev = Math.max(_grpRev, rev);
+    if (rh === _grpLastHash) { _grpPrevSync = r; return; }
+    var dirty = _grpPrevSync != null && grpStateHash(_raw) !== _grpLastHash, next = r;
+    if (dirty) {
+      var m = mergeStates(_grpPrevSync, grpMirrorPayload(_raw), r, { mine: v2AccountName(), theirs: (_grpPtVM && _grpPtVM.patient && _grpPtVM.patient.lastUpdate && _grpPtVM.patient.lastUpdate.byName) || "" });
+      next = m.state;
+    }
+    var open = {}; (_raw.conflicts || []).forEach(function (c) { open[c.key] = 1; });
+    var asked = (next.conflicts || []).filter(function (c) { return c.kind === "team" && !open[c.key]; });
+    var id = _raw.patient && _raw.patient._id;
+    Object.keys(DEFAULT_STATE).forEach(function (k) { if (k === "meta") return; var v = (next[k] != null) ? next[k] : DEFAULT_STATE[k]; if (!mEq(_raw[k], v)) STATE[k] = clone(v); });
+    if (id && _raw.patient._id !== id) STATE.patient._id = id;
+    _grpPrevSync = r; _grpLastHash = rh;
+    if (_grpBound) _grpBound.ward = wardRawKey(_raw);
+    if (asked.length && window.toast) toast("You and a colleague changed the same value: " + asked[0].label + (asked.length > 1 ? " and " + (asked.length - 1) + " more" : "") + ". Choose under Value conflicts.");
   }
   // Open a shared patient: subscribe to the doc (+ timeline + tasks) + presence, join presence.
   function grpOpenPatient(id) {
     if (!grpActive() || !id) return;
     if (id === _grpPtId) { _paintTop = true; paint(); return; }
     grpTeardownPatient();
+    if (!stashOrConfirm()) return;   // a patient of this device only is about to be replaced on screen
+    _ptEpoch++;
     _grpPtId = id; _grpPtVM = null; _grpPresence = []; _grpErr = null;
     var api = groupsApi(), gid = _grp.id;
     if (api) {
       _grpSubPt = api.subscribePatient(gid, id, function (vm) {
         _grpPtVM = vm || null;
-        if (vm && vm.patient && vm.patient.locked) {
+        if (vm && vm.patient && vm.patient.locked && _grpBound && !_grpBound.locked && _grpBound.pid === id) {
+          _grpErr = "Couldn\u2019t read the latest changes to this patient. Check your connection. What you see may be out of date.";   // keep what is on screen, edits included
+        } else if (vm && vm.patient && vm.patient.locked) {
           Object.keys(DEFAULT_STATE).forEach(function (k) { STATE[k] = clone(DEFAULT_STATE[k]); });
           STATE.patient._id = id;
+          grpBind(id, true);   // locked: this blank must never be saved over the real record
           _grpLastHash = grpStateHash(_raw);
           _grpPrevSync = grpMirrorPayload(_raw);
           _grpErr = "Couldn\u2019t unlock this patient\u2019s record. Check your connection and retry.";
         } else if (vm && vm.patient && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) {
-          grpApplyState(vm.patient.state, id);
+          grpApplyState(vm.patient.state, id, vm.patient.rev);
+        } else if (vm && vm.patient && vm.patient.state && !_grpBound && String(_raw.patient && _raw.patient._id) === String(id)) {
+          grpBind(id, false); _grpBound.saved = true; _grpRev = vm.patient.rev || 0; _grpLastHash = grpStateHash(_raw); _grpPrevSync = grpMirrorPayload(_raw);   // already showing exactly this record
         }
         grpNotifTick();
         if (ICU.isOpen() && _screen === "patient") paintLive();
@@ -5335,17 +5978,20 @@
   function grpAdmit() {
     if (!grpActive()) return;
     grpTeardownPatient();
+    if (!stashOrConfirm()) return;
+    _ptEpoch++;
     var id = "p" + uniqSuffix();
     _grpPtId = id; _grpPtVM = { patient: null, timeline: [], tasks: [] }; _grpPresence = [];
     Object.keys(DEFAULT_STATE).forEach(function (k) { STATE[k] = clone(DEFAULT_STATE[k]); });
     STATE.patient._id = id;
+    grpBind(id, false);
     _grpLastHash = grpStateHash(_raw);                          // baseline to the BLANK state: the empty admit is NOT written; the first real edit / Ward-Sync fill changes the hash and creates the doc (no more blank "Patient · No diagnosis" cards from abandoned admits)
     _grpPrevSync = grpMirrorPayload(_raw);                      // Phase 3: blank baseline so the first edits self-log to the timeline
     var api = groupsApi(), gid = _grp.id;
     if (api) {
       _grpSubPt = api.subscribePatient(gid, id, function (vm) {
         _grpPtVM = vm || _grpPtVM;
-        if (vm && vm.patient && !vm.patient.locked && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) grpApplyState(vm.patient.state, id);
+        if (vm && vm.patient && !vm.patient.locked && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) grpApplyState(vm.patient.state, id, vm.patient.rev);
         grpNotifTick();
         if (ICU.isOpen() && _screen === "patient") paintLive();
       });
@@ -6703,8 +7349,9 @@
       rootEl.innerHTML = renderV2Settings() + renderV2BottomBar();
     } else if (_screen === "team") {
       rootEl.innerHTML = renderV2Team() + renderV2BottomBar();
-    } else if (grpActive() && _grpPtId && _grpPtVM === null) {
-      // Phase 4: an open shared patient whose live view-model has not returned yet — calm loading.
+    } else if (grpActive() && _grpPtId && (_grpPtVM === null || !_grpBound)) {
+      // Phase 4: an open shared patient whose live view-model has not returned yet — calm loading. Its notes and
+      // tasks can arrive before its record: until the record is here, ICU_STATE still holds the PREVIOUS patient.
       rootEl.innerHTML = renderV2PatientLoading();
     } else {
       var fab = isMonWs() ? '<button id="icuSnap" data-icu-act="snapshot" aria-label="ICU Snapshot">' + ico("camera", "📷") + '</button>' : "";
@@ -6765,8 +7412,10 @@
   // are per-account (ownerNow) and cleared on Save or Cancel; only an interrupted session
   // ever leaves one behind. Local-device only, same class as the state already persisted.
   function formDraftKey(domain) { return "smd_icu_draft:" + (typeof ownerNow === "function" ? ownerNow() : "anon") + ":" + domain; }
-  function readFormDraft(domain) { try { var d = JSON.parse(localStorage.getItem(formDraftKey(domain)) || "null"); if (d && d.at && (nowTs() - d.at) < 1800000 && d.vals) return d.vals; } catch (e) {} return null; }
-  function writeFormDraft(domain, vals) { try { if (vals && Object.keys(vals).length) localStorage.setItem(formDraftKey(domain), JSON.stringify({ at: nowTs(), vals: vals })); else localStorage.removeItem(formDraftKey(domain)); } catch (e) {} }
+  // A draft belongs to the patient it was typed for: after a reload another patient may be on screen, and must not be offered it.
+  function draftPatient() { var p = _raw.patient || {}; return [wardRawKey(_raw), idStr(p._id), idStr(p.mrn), nameKey(p.name)].join("|"); }
+  function readFormDraft(domain) { try { var d = JSON.parse(localStorage.getItem(formDraftKey(domain)) || "null"); if (d && d.at && (nowTs() - d.at) < 1800000 && d.vals && d.pt === draftPatient()) return d.vals; } catch (e) {} return null; }
+  function writeFormDraft(domain, vals) { try { if (vals && Object.keys(vals).length) localStorage.setItem(formDraftKey(domain), JSON.stringify({ at: nowTs(), pt: draftPatient(), vals: vals })); else localStorage.removeItem(formDraftKey(domain)); } catch (e) {} }
   function clearFormDraft(domain) { try { if (domain) localStorage.removeItem(formDraftKey(domain)); } catch (e) {} }
   function collectFormValues() { var obj = {}; if (modalEl) modalEl.querySelectorAll("[data-k]").forEach(function (el) { var v = el.value; if (v !== "" && v != null) obj[el.getAttribute("data-k")] = v; }); return obj; }
   function openForm(domain) {
@@ -6945,6 +7594,7 @@
         return false;
       }
       function runSnap(kind, out, dataUrl, original) {
+        var startedOn = importToken();   // the patient on screen when reading began; the result may only land there
         if (!dataUrl) { if (out) out.textContent = "Couldn't read that image: try again or enter manually."; return; }
         // Patient details / EMR case sheet: its own schema (name/age/sex/history/etc. are mostly
         // free text, not the numeric labs/vitals/ABG/vent set), so it gets a dedicated review sheet
@@ -6958,6 +7608,7 @@
             if (!r || r.cancelled) { if (out) out.textContent = ""; return; }
             if (r.mode === "fields" && r.fields && Object.keys(r.fields).length) {
               if (out) out.textContent = "✓ Read: review below.";
+              if (startedOn !== importToken()) { if (out) out.textContent = PT_CHANGED_MSG; return; }
               openPatientReview(r.fields, dataUrl);
               return;
             }
@@ -6982,17 +7633,19 @@
             var sec = coerceSections(r && r.fields), keys = [];
             ["labs", "abg", "vitals", "ventilator"].forEach(function (sc) { if (sec[sc]) keys = keys.concat(Object.keys(sec[sc])); });
             if (keys.length) {
-              var bundle = { source: "ICU Snapshot" };
+              var bundle = { source: "ICU Snapshot", expect: startedOn };
               if (sec.labs) bundle.mapped = sec.labs;
               if (sec.vitals) bundle.vitals = sec.vitals;
               if (sec.abg) bundle.abg = sec.abg;
               if (sec.ventilator) bundle.ventilator = sec.ventilator;
-              try { ingestFromWard(bundle); paint(); } catch (e) {}
+              var ing = null; try { ing = ingestFromWard(bundle); paint(); } catch (e) {}
+              if (ing && ing.ok === false) { if (out) out.textContent = ing.message; return; }
               if (out) out.textContent = "✓ Imported " + keys.length + " value(s): " + keys.join(", ") + ": verify in the tabs.";
             } else if (!linesMsg(out, r) && out) out.textContent = "Couldn't read that image: try again or enter manually.";
             return;
           }
           if (r.mode === "fields" && r.fields && Object.keys(r.fields).length) {
+            if (startedOn !== importToken()) { if (out) out.textContent = PT_CHANGED_MSG; return; }
             try { if (ICU[ING[kind]]) ICU[ING[kind]](r.fields); } catch (e) {}
             if (out) out.textContent = "✓ Imported: " + Object.keys(r.fields).join(", ") + ": verify in the tabs.";
           } else if (!linesMsg(out, r) && out) out.textContent = "Couldn't read that image: try again or enter manually.";
@@ -7287,7 +7940,7 @@
     // If this patient came from GHIS Ward Sync, pull the mobile + a short address snippet from GHIS
     // demographics (best-effort, non-blocking): the phone saves re-typing, the address lets FollowCare
     // auto-detect the patient's language. Falls through to the enrol form regardless.
-    var mr = (_raw.wardSync && _raw.wardSync.patientId) || p.mrn || "";
+    var mr = isWsqPatient() ? "" : (_raw.wardSync && _raw.wardSync.patientId) || p.mrn || "";   // a GHIS lookup: never with another hospital's number
     var needsLookup = (!prefill.phone || !(prefill.addressText || prefill.state || prefill.city));
     if (needsLookup && mr && window.GHIS && GHIS.fetchDemographics && GHIS.isConnected && GHIS.isConnected()) {
       var opened = false, go = function () { if (!opened) { opened = true; FollowCare.openEnroll(prefill); } };
@@ -8826,6 +9479,8 @@
   // KI-M3: load THIS owner's own scoped live buffer into STATE (used on account switch / the
   // first post-load sync). Migrates the legacy unscoped buffer if the scoped one is absent.
   function loadOwnerBuffer(owner) {
+    if (_grpPtId) grpTeardownPatient({ drop: true });   // different account: never write under it for the previous one
+    _ptEpoch++;
     try {
       var raw = JSON.parse(localStorage.getItem(bufKey(owner)) || localStorage.getItem(LS_KEY) || "null");
       if (raw && typeof raw === "object") Object.keys(DEFAULT_STATE).forEach(function (k) { STATE[k] = (raw[k] != null) ? clone(raw[k]) : clone(DEFAULT_STATE[k]); });
@@ -8861,6 +9516,7 @@
       } else {
         // Real account switch or sign-out → wipe the previous clinician's open patient, then
         // load THIS owner's OWN saved buffer (so they see their work, not an empty dashboard).
+        try { grpTeardownPatient({ drop: true }); } catch (e) {}
         try { if (typeof ICU !== "undefined" && ICU.reset) ICU.reset(); } catch (e) {}
         loadOwnerBuffer(now);
         _ownerBufSynced = true;
@@ -8935,6 +9591,7 @@
     }
     STATE.patient._id = id;                                  // reactive write persists live state
     var snap = clone(_raw); snap.alerts = [];                // derived; recomputed on load
+    if (snap.meta) delete snap.meta.shared;
     var entry = { id: id, name: _raw.patient.name || "Unnamed", dx: _raw.patient.diagnosis || "", bed: _raw.patient.bed || "", savedAt: nowTs(), state: snap };
     // 1) local mirror (immediate, offline-safe), capped at MAX_CASES
     var r = loadRoster(), found = false, i;
@@ -8962,6 +9619,8 @@
     });
   }
   function applyState(d, id) {
+    if (_grpPtId) grpTeardownPatient();   // a saved patient is opening: let the shared one go first
+    _ptEpoch++;
     Object.keys(DEFAULT_STATE).forEach(function (k) { STATE[k] = (d[k] != null) ? clone(d[k]) : clone(DEFAULT_STATE[k]); });
     STATE.patient._id = id;
     _screen = "patient";   // v2: loading a saved patient opens its workspace (not the board)
@@ -9028,7 +9687,7 @@
     var gid = _grp.id, pid = _grpPtId;
     api.removePatient(gid, pid).then(function () {
       if (window.toast) toast("Patient removed from unit");
-      grpTeardownPatient(); _screen = "board"; _paintTop = true; if (ICU.isOpen()) paint();
+      grpTeardownPatient({ drop: true }); _screen = "board"; _paintTop = true; if (ICU.isOpen()) paint();   // drop: saving now would bring the removed patient back
     }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t remove: instructing roles only"); if (ICU.isOpen()) paintPassive(); });
   }
   function newPatient() {
@@ -9237,7 +9896,7 @@
       api.removePatient(_grp.id, id).then(function () {
         if (window.toast) toast("Patient removed from unit");
       }, function (e) { _grpErr = grpErrText(e); if (window.toast) toast("Couldn’t remove: instructing roles only"); if (ICU.isOpen()) paintPassive(); });
-      if (id === _grpPtId) grpTeardownPatient();
+      if (id === _grpPtId) grpTeardownPatient({ drop: true });
     } else {
       rosterRemove(id);
       if (id === ((_raw.patient && _raw.patient._id) || "cur")) {
@@ -9515,7 +10174,8 @@
       case "cblive": try { if (window.CodeBlueLive) CodeBlueLive.open(); } catch (x) {} break;
       case "cbtrain": try { if (window.CodeBlueTrainer) CodeBlueTrainer.open(); } catch (x) {} break;
       case "cbecg": try { if (window.CodeBlueECG) CodeBlueECG.open(); } catch (x) {} break;
-      case "autofetch": try { if (window.SMD_AUTOFETCH) SMD_AUTOFETCH.openManager((_raw.wardSync && _raw.wardSync.patientId) || "", (_raw.patient && _raw.patient.name) || ""); } catch (x) {} break;
+      case "autofetch": try { if (window.SMD_AUTOFETCH) SMD_AUTOFETCH.openManager(ghisPid(), (_raw.patient && _raw.patient.name) || ""); } catch (x) {} break;
+      case "wsq": try { if (window.SMD_WSQ_ICU) SMD_WSQ_ICU.act(arg); } catch (x) {} break;
       case "savept": savePatient(); break;
       case "patients": openRoster(); break;
       case "loadpt": loadPatient(arg); break;
@@ -10011,6 +10671,8 @@
     // Load a referral received from another doctor (referrals.js): add it to this device's roster, then open it.
     ingestReferral: function (entry) { if (!entry || !entry.state) return; var r = loadRoster(); r.push(entry); saveRoster(capTen(r)); try { ICU.open(); } catch (e) {} applyState(entry.state, entry.id); },
     ingestInfusion: ingestInfusion, _bridgeInfusion: bridgeInfusion, _bridgeInfusionFromCalc: bridgeInfusionFromCalc, _installInfBridge: installInfBridge, _infWeightBridge: infWeightBridge,
+    // The one way an import with a patient id gets in. See beginPatientImport.
+    beginPatientImport: beginPatientImport, importToken: importToken,
     ingestFromWard: ingestFromWard, ingestWardHistory: ingestWardHistory, addWardPatientToRoster: addWardPatientToRoster, removeWardPatientFromRoster: removeWardPatientFromRoster, _buildWardState: buildWardState, parseWardDate: parseWardDate, mapWardLab: mapWardLab, _compressImage: compressImage, startImport: startImport, _review: openImportReview, reviewVoice: reviewVoice,
     _patientReview: openPatientReview, _savePatientCapture: savePatientCapture, _patientCapFields: PATIENT_CAP_FIELDS,
     ingestImaging: ingestImaging, ingestWardImaging: ingestWardImaging, imagingOn: icuImagingOn, _imgModality: imgModality, _imgCritical: imgCritical, _parseImaging: parseImagingSections,
@@ -10028,8 +10690,17 @@
     clearNewUpdate: function () { if (STATE.wardSync) STATE.wardSync.newUpdate = false; },
     resolveConflict: function (key, choice) { // choice: "ward" | "manual"
       var c = (STATE.conflicts || []).filter(function (x) { return x.key === key; })[0]; if (!c) return;
-      if (choice === "ward") { var o = {}; o[key] = c.ward; ingestLabs(o); STATE.src[key] = { source: c.source || "Ward Sync", ts: c.wardTs }; }
-      else { STATE.src[key] = { source: "Manual", ts: c.manualTs }; }
+      if (c.kind === "team") { if (choice === "ward") applyTeamChoice(c); }
+      else if (choice === "ward") {
+        if (c.wardTs) dropUndatedPoint(STATE, key);
+        STATE.labs.recent[key] = c.ward;
+        STATE.src[key] = { source: c.source || "Ward Sync", ts: c.wardTs || nowTs(), day: !!c.wardDay };
+        if (!c.wardTs) { STATE.src[key].undated = true; var row = { ts: nowTs(), undated: true }; row[key] = c.ward; STATE.labs.trends.push(row); }   // a dated result is in the trend already
+        recompute(_raw);
+      } else {
+        var was = _raw.src[key] || {};   // remember the answer, so the next sync does not ask again
+        STATE.src[key] = Object.assign({}, was, c.kind === "time" ? {} : { source: "Manual", ts: c.manualTs }, { kept: c.ward + "@" + (c.wardTs || "") });
+      }
       STATE.conflicts = (STATE.conflicts || []).filter(function (x) { return x.key !== key; });
     },
     // patient roster (save current / reopen previous / share / clear)
@@ -10125,7 +10796,7 @@
     _bufKey: bufKey, _reconcileOwner: reconcileOwner, _loadOwnerBuffer: loadOwnerBuffer, _resetBufSync: function () { _ownerBufSynced = false; },
     // Phase 3 pure-transform test seams (deterministic, DOM-free): round-note→plan, auto-timeline
     // diff, notification derive + unread-count.
-    _grpRoundPlan: grpRoundPlan, _grpDiffEvents: grpDiffEvents, _grpChangeSummary: grpChangeSummary,
+    _grpAdmit: grpAdmit, _grpUse: function (g) { grpSelect(g, true); }, _mergeStates: mergeStates, _grpFlushOutbox: grpFlushOutbox, _grpRoundPlan: grpRoundPlan, _grpDiffEvents: grpDiffEvents, _grpChangeSummary: grpChangeSummary,
     _grpDeriveNotifs: grpDeriveNotifs, _grpUnreadCount: grpUnreadCount,
     // Read-only counts (no PHI) for the twice-daily digest reminder.
     digestCounts: function () {
@@ -10168,6 +10839,7 @@
     }
   };
   window.ICU = ICU;
+  try { if (window.SMD_WSQ_ICU) SMD_WSQ_ICU.attach(); } catch (e) {}   // it may have loaded first, with the ward
 
   // KI-M3 backstop: on app resume (a shared ward device may have been handed over + re-authed
   // while backgrounded), re-check the owner. reconcileOwner only wipes/reloads if the owner
@@ -10202,39 +10874,7 @@
     // Ward-Sync fill: ghis-ward.js calls ICU.open() right after ingest, flipping _screen to "board"
     // synchronously before the async reactive notify() reached this subscriber → the sync was lost
     // and only grpAdmit's blank doc survived. (Paired with ghis-ward.js: ICU.open('overview').)
-    if (!grpActive() || !_grpPtId || !ICU.isOpen()) return;
-    if (grpStateHash(_raw) === _grpLastHash) return;             // unchanged vs last synced → no write
-    if (_grpMirrorT) { try { clearTimeout(_grpMirrorT); } catch (e) {} }
-    _grpMirrorT = setTimeout(function () {
-      _grpMirrorT = null;
-      var h = grpStateHash(_raw); if (h === _grpLastHash) return;
-      _grpLastHash = h;
-      // Phase 3: derive the author-stamped audit events for this coalesced burst (the debounce is the
-      // de-dupe window; a remote echo never reaches here because grpApplyState re-baselines the hash).
-      var nextPayload = grpMirrorPayload(_raw);
-      var events = (_grpPrevSync != null) ? grpDiffEvents(_grpPrevSync, nextPayload) : [];
-      _grpPrevSync = nextPayload;
-      var luText = grpChangeSummary(events);   // richer "what changed" line for the board footer + notifications
-      try {
-        var api = groupsApi();
-        if (api && api.upsertPatient) api.upsertPatient(_grp.id, _grpPtId, _raw, luText).then(function () { _grpErr = null; }, function (e) { _grpErr = grpErrText(e); if (ICU.isOpen()) paintPassive(); });
-        if (api && api.addTimelineEvent) {
-          for (var i = 0; i < events.length; i++) {
-            (function (ev) { try { var pr = api.addTimelineEvent(_grp.id, _grpPtId, ev); if (pr && pr.then) pr.then(null, function () {}); } catch (e) {} })(events[i]);
-          }
-        }
-        // Critical value → alert the WHOLE unit immediately (Tier-1 push, bypasses prefs). One push per
-        // critical analyte in this burst; server excludes the author + falls back to solo verifiability.
-        var critBuzz = false;
-        for (var ci = 0; ci < events.length; ci++) {
-          if (events[ci] && events[ci].type === "critical" && events[ci].crit) {
-            try { grpNotifyCritical(_grp.id, _grpPtId, events[ci].crit); } catch (e) {}
-            critBuzz = true;
-          }
-        }
-        if (critBuzz) { try { if (window.SMD_HAPTICS) window.SMD_HAPTICS.warning(); } catch (e) {} }   // one buzz per burst
-      } catch (e) {}
-    }, 1500);
+    grpMirrorSchedule();
   });
 
   // Per-account on-device isolation: attach to Firebase auth once it's loaded so
