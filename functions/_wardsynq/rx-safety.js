@@ -15,6 +15,9 @@
  * a contraindicated finding here. Interaction checks run against the patient's actual active
  * MedicationOrder history, as they always did.
  *
+ * WHO GATES NOW. This file is the narrow half: it names what could not be read. The outpatient write is held for a
+ * reason by opd-rx-check.js, which runs the ward order check on the whole prescription.
+ *
  * PURE / TESTABLE: this file never imports the (large) real rule-pack JSON itself — the compiled
  * pack is a dependency, injected by the caller (see rulepack.js, the one file that loads the real
  * StewardMD content and is imported only by the route). Tests build their own small pack.

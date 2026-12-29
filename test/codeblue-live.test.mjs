@@ -539,3 +539,8 @@ test("past entries: capped at 50, newest first, short link id only", () => {
   assert.equal(list[0].linkShort, "abcdef");
   assert.equal(E.shortLinkId(null), "");
 });
+
+test("the rhythm picture of PEA shows organised beats, only asystole is a flat line", async () => {
+  const { readFileSync } = await import("node:fs"), js = readFileSync(new URL("../codeblue-live.js", import.meta.url), "utf8");
+  assert.match(js, /\/Asystole\/\.test\(r\) \? "0,12 36,12"/); assert.match(js, /\/PEA\/\.test\(r\) \? "0,13 5,13 7,6/);
+});

@@ -192,6 +192,26 @@ export async function lookupUserByUid(env, uid) {
 
 // Pure merge core: patch over current claims, pruning keys set to null/undefined (delete
 // semantics). Exported so the clobber-safe behaviour is unit-testable without the network.
+/* Every address an account signs in with (its own and each linked provider's), lowercased. null when the
+ * lookup fails, so a caller never mistakes "could not ask" for "has none". */
+export async function accountEmails(env, uid) {
+  try {
+    const project = env.FIREBASE_PROJECT_ID || FB_PROJECT_DEFAULT;
+    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${project}/accounts:lookup`, {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${await serviceAccountToken(env)}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ localId: [String(uid)] }),
+    });
+    if (!res.ok) return null;
+    const u = ((await res.json()).users || [])[0];
+    if (!u) return { all: [], linked: [] };
+    const low = (e) => String(e || "").trim().toLowerCase();
+    // google.com / apple.com only: those providers prove the address. "password" is whatever was typed.
+    const linked = (u.providerUserInfo || []).filter((p) => p.providerId === "google.com" || p.providerId === "apple.com").map((p) => low(p.email)).filter(Boolean);
+    return { all: [low(u.email), ...linked].filter(Boolean), linked };
+  } catch (e) { return null; }
+}
+
 export function mergeClaims(cur, patch) {
   const next = Object.assign({}, cur || {}, patch || {});
   Object.keys(next).forEach((k) => { if (next[k] == null) delete next[k]; });

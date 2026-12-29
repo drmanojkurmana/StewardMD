@@ -29,6 +29,7 @@
 import { GovernanceError } from "../../wardsynq/wardsynq-actors.js";
 import { resolveClinicalActor } from "./actor.js";
 import { RecordService } from "./service.js";
+import { endDeviceLinks } from "./migrate-device.js";
 import { VersionConflictError } from "./repository.js";
 import { AuthError, PermissionError } from "../_connect/permission.js";
 
@@ -129,7 +130,8 @@ async function recordDeath(request, env, ctx) {
   try {
     const next = { ...patient, deceased: block };
     const out = await svc.put(next, { expectedVersion: patient.version, idempotencyKey: ctx.idempotencyKey || null });
-    return { ...base, ok: true, written: 1, patientId, deceased: block, version: out.record.version, actor: resolved.actor.id };
+    const devices = await endDeviceLinks(svc, { patientId, by: resolved.actor.id, reason: "death recorded" });
+    return { ...base, ok: true, written: 1, patientId, deceased: block, ...devices, version: out.record.version, actor: resolved.actor.id };
   } catch (e) {
     return { ...base, ...writeFailure(e), written: 0 };
   }

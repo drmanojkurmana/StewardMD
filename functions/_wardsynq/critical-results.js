@@ -18,7 +18,7 @@
  *    it is critical, whatever this file's table says. The table can only ever ADD. Software that
  *    can talk a laboratory out of its own critical flag is not a safety feature.
  *
- * 2. THE LIMITS ARE A DEFAULT, NOT A STANDARD. `DEFAULT_CRITICAL_LIMITS` are common adult values
+ * 2. THE LIMITS ARE A DEFAULT, NOT A STANDARD. (A child is also checked against PAEDIATRIC_CRITICAL_LIMITS.) `DEFAULT_CRITICAL_LIMITS` are common adult values
  *    and every one of them is wrong for someone: a neonate, a dialysis patient with a chronically
  *    high potassium, an oncology patient living at a platelet count that would alarm anyone else.
  *    They are org-configurable and a site is expected to replace them with its own laboratory's
@@ -42,6 +42,7 @@ import { resolveClinicalActor } from "./actor.js";
 import { RecordService } from "./service.js";
 import { AuthError, PermissionError } from "../_connect/permission.js";
 import { numericValue } from "../../wardsynq/wardsynq-model.js";
+import { BAND, BANDS_IN_ORDER, ageBandOf, forBand } from "../../wardsynq/wardsynq-paediatrics.js";
 import { patientLabels, labelKey, actorName } from "./patient-label.js";
 import { Dispatcher, NotifyError } from "../../wardsynq/wardsynq-notify.js";
 
@@ -69,6 +70,27 @@ const DEFAULT_CRITICAL_LIMITS = Object.freeze({
   "2524-7": Object.freeze({ display: "Lactate", unit: "mmol/L", low: null, high: 4 }),
   "2160-0": Object.freeze({ display: "Creatinine", unit: "mg/dL", low: null, high: 7 }),
   "1975-2": Object.freeze({ display: "Bilirubin total", unit: "mg/dL", low: null, high: 15 }),
+});
+
+/* CHILDREN'S CRITICAL LIMITS, as banded entries for wardsynq-paediatrics.js forBand(). Every child was judged by the
+ * adult table alone: a sodium of 157 or a platelet count of 45 in an infant opened no loop.
+ *
+ * Source: Genzen JR, Tormey CA, "Pathology Consultation on Reporting of Critical Values", Am J Clin Pathol
+ * 2011;135(4):505-513, Table 1, "Pediatric-specific ranges" (doi:10.1309/AJCP9IZT7BMBCJRS). The authors offer it as a
+ * starting point, not a guideline. A row the table calls neonatal is given to neonates only; one it does not is given
+ * to every child. An analyte with no row here has no child's limit in that source, and none was invented.
+ *
+ * UNAPPROVED: needs clinician sign-off (laboratory and paediatric leads; Admin, Clinical seed data). */
+const CHILD_BANDS = Object.freeze([BAND.NEONATE, BAND.INFANT, BAND.TODDLER, BAND.CHILD, BAND.ADOLESCENT]);
+const banded = (bands, display, unit, low, high) => Object.freeze(bands.map((band) => Object.freeze({ band, display, unit, low, high })));
+const PAEDIATRIC_CRITICAL_LIMITS = Object.freeze({
+  "2823-3": banded([BAND.NEONATE], "Potassium", "mmol/L", 2.8, 7.8),
+  "2951-2": banded(CHILD_BANDS, "Sodium", "mmol/L", 121, 156),
+  "2345-7": banded([BAND.NEONATE], "Glucose", "mg/dL", 30, 325),
+  "718-7": banded([BAND.NEONATE], "Haemoglobin", "g/dL", 10, 22),
+  "777-3": banded(CHILD_BANDS, "Platelets", "10*3/uL", 50, 900),
+  "2160-0": banded(CHILD_BANDS, "Creatinine", "mg/dL", null, 3.8),
+  "1975-2": banded([BAND.NEONATE], "Bilirubin total", "mg/dL", null, 15),
 });
 
 /** How long an open loop may sit before it is called overdue, by how loud it already is. */
@@ -174,6 +196,32 @@ function classify(obs, limits) {
   return null;
 }
 
+/**
+ * PURE. The same question for THIS patient, whose age decides which limits are read.
+ *
+ *   adult          the hospital's table (or the default), as before
+ *   child          that table AND the child's band: critical under either is critical
+ *   age not known  that table AND every child's band: critical under any is critical
+ *
+ * WHY EITHER, AND NOT THE CHILD'S LIMITS ALONE. Some published neonatal limits are wider than the adult ones (potassium
+ * 7.8 against 6.2, glucose 30 against 45). Nobody at the hospital has signed them, so they may add an alert and may not
+ * take away one the ward gets today. And a patient whose age is missing could be either: a false alarm costs a phone
+ * call, a missed one is the harm this file exists for. `limitBand` says whose limit fired.
+ */
+function classifyFor(obs, table, patient, nowIso) {
+  const first = classify(obs, table);
+  if (first && first.critical) return first.basis === "limit" ? { ...first, limitBand: BAND.ADULT } : first;
+  const { band } = ageBandOf(patient || {}, nowIso);
+  if (band === BAND.ADULT) return first;
+  const entries = PAEDIATRIC_CRITICAL_LIMITS[str(obs && obs.code)];
+  for (const b of band === BAND.UNKNOWN ? BANDS_IN_ORDER.slice(0, -1) : [band]) {
+    const sel = forBand(entries, b);
+    const hit = sel.applies ? classify(obs, { [str(obs.code)]: sel.entry }) : null;
+    if (hit && hit.critical) return { ...hit, limitBand: b, ...(band === BAND.UNKNOWN ? { ageUnknown: true } : {}) };
+  }
+  return first;
+}
+
 /** PURE. One loop per (report, analyte, value): a re-ingested result reopens nothing and duplicates nothing. */
 
 const slugOf = (v) => str(v).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -221,8 +269,13 @@ function CriticalResultLoop(input) {
     observationId: i.observationId || null,
     code: i.code, display: i.display || i.code,
     value: i.value == null ? null : i.value, unit: i.unit || null,
+    /* What this loop is about. Absent on a laboratory or imaging result. "deterioration" (NEWS2) and "sepsis" are
+     * opened by deterioration-alerts.js: tier is urgent or emergency, observedAt the reading it was last raised on. */
+    ...(i.kind ? { kind: i.kind, tier: i.tier || null, observedAt: i.observedAt || null, rises: Array.isArray(i.rises) ? i.rises : [] } : {}),
     basis: i.basis,                       // "lab" | "limit" — whose authority flagged this
     bound: i.bound || null,
+    // Whose limit fired: "adult" or a child's age band. ageUnknown: no age on record, so every band was checked.
+    limitBand: i.limitBand || null, ageUnknown: i.ageUnknown === true,
     // CLIN-07: set when basis is "unit-mismatch": the unit the limit is in, which the result was not.
     expectedUnit: i.expectedUnit || null,
     state: STATES.includes(i.state) ? i.state : "open",
@@ -304,10 +357,15 @@ async function openCriticalLoops(request, env, ctx) {
   const out = [], uncomparable = [];
   let opened = 0;
 
+  // Unreadable is treated as age not known, which checks more limits, never fewer.
+  let patient = null;
+  try { patient = await svc.get("Patient", report.patientId); } catch { patient = null; }
+  const judge = (o) => classifyFor(o, table, patient, reportedAt);
+
   /* A report the LAB flagged critical, whose individual rows carry no flag we can attribute, still
    * gets a loop. Dropping it because the row-level detail is thinner than the header would be
    * exactly the silent failure this whole file exists to prevent. */
-  const anyRowCritical = observations.some((o) => classify(o, table) && classify(o, table).critical);
+  const anyRowCritical = observations.some((o) => { const h = judge(o); return !!h && h.critical; });
   const rows = observations.slice();
   if (report.critical && !anyRowCritical) {
     rows.push({ code: report.code, display: report.code, value: null, unit: null, sourceCritical: true, id: null });
@@ -315,7 +373,7 @@ async function openCriticalLoops(request, env, ctx) {
 
   let openedForReview = 0;
   for (const obs of rows) {
-    const hit = classify(obs, table);
+    const hit = judge(obs);
     if (!hit) continue;
     /* CLIN-07: a value nobody could compare with the limit opens a loop too, marked unit-mismatch, so a
      * clinician looks at it. Listing it only on the laboratory's release response left a potassium of 7.5
@@ -361,7 +419,7 @@ async function openCriticalLoops(request, env, ctx) {
       id, patientId: report.patientId, encounterId: report.encounterId || null,
       reportId, observationId: obs.id || null,
       code: hit.code, display: hit.display, value: hit.value, unit: hit.unit,
-      basis: hit.basis, bound: hit.bound, state: "open", expectedUnit: hit.expectedUnit || null,
+      basis: hit.basis, bound: hit.bound, state: "open", expectedUnit: hit.expectedUnit || null, limitBand: hit.limitBand || null, ageUnknown: hit.ageUnknown === true,
       reportedAt, openedAt: new Date().toISOString(), notification, notifications: notices,
     });
     try {
@@ -392,7 +450,8 @@ function summary(l, nowMs, policy) {
     loopId: l.id, patientId: l.patientId, encounterId: l.encounterId || null,
     reportId: l.reportId, observationId: l.observationId || null,
     code: l.code, display: l.display, value: l.value, unit: l.unit,
-    basis: l.basis, bound: l.bound || null, expectedUnit: l.expectedUnit || null, state: l.state,
+    basis: l.basis, bound: l.bound || null, limitBand: l.limitBand || null, ageUnknown: l.ageUnknown === true, expectedUnit: l.expectedUnit || null, state: l.state,
+    ...(l.kind ? { kind: l.kind, tier: l.tier || null } : {}),
     reportedAt: l.reportedAt, openedAt: l.openedAt,
     acknowledgedBy: l.acknowledgedBy || null, acknowledgedByName: l.acknowledgedByName || null, acknowledgedAt: l.acknowledgedAt || null,
     action: l.action || null, closedBy: l.closedBy || null, closedAt: l.closedAt || null,
@@ -501,7 +560,7 @@ async function listCriticalLoops(request, env, ctx) {
 }
 
 export {
-  STATES, DEFAULT_CRITICAL_LIMITS, DEFAULT_ESCALATION, CriticalResultLoop,
-  canonUnit, limitsFor, classify, loopIdFor, escalationOf, minutesSinceReported,
+  STATES, DEFAULT_CRITICAL_LIMITS, PAEDIATRIC_CRITICAL_LIMITS, DEFAULT_ESCALATION, CriticalResultLoop,
+  canonUnit, limitsFor, classify, classifyFor, loopIdFor, escalationOf, minutesSinceReported,
   openCriticalLoops, acknowledgeCritical, listCriticalLoops,
 };

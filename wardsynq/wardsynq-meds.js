@@ -210,12 +210,18 @@ class MedicationAdministrationRecord {
    *   highAlertDrugs product names/codes requiring a second-nurse witness (insulin, heparin, opioids
    *                  and the like). The LIST is configuration, not clinical logic; it belongs to the
    *                  hospital formulary, which is why it is injected rather than hardcoded here.
+   *   isHighAlertOrder (order) => boolean, the same question answered on generics and brands
+   *                  (functions/_wardsynq/high-alert.js). Added to the list above, never in place of it.
+   *   witnessWaivable  true only when nobody at the hospital chose the list: one nurse alone may then give
+   *                  the dose with a reason, which is kept on the record. Default: a witness is absolute.
    */
   constructor(deps) {
     deps = deps || {};
     this.bus = deps.bus || null;
     this.safetyCheck = deps.safetyCheck || denyWithoutSafetyEngine;
     this.highAlertDrugs = (deps.highAlertDrugs || []).map((d) => String(d).toUpperCase());
+    this.isHighAlertOrder = typeof deps.isHighAlertOrder === "function" ? deps.isHighAlertOrder : null;
+    this.witnessWaivable = deps.witnessWaivable === true;
     this.windowMinutes = deps.windowMinutes ?? 60;
     this.allowLate = deps.allowLate === true;
   }
@@ -265,7 +271,7 @@ class MedicationAdministrationRecord {
 
   isHighAlert(order) {
     const drug = String(order && (order.drugCode || order.drug) || "").toUpperCase();
-    return this.highAlertDrugs.some((flagged) => drug.includes(flagged));
+    return this.highAlertDrugs.some((flagged) => drug.includes(flagged)) || !!(this.isHighAlertOrder && order && this.isHighAlertOrder(order));
   }
 
   /**
@@ -371,6 +377,8 @@ class MedicationAdministrationRecord {
    */
   async administer(record, input) {
     const { order, nurseId, witnessId } = input || {};
+    const aloneReason = String((input && input.aloneReason) || "").trim();
+    let alone = null;
     if (!nurseId) throw new MedicationSafetyError("administer() needs nurseId", [{ code: "NO_ACTOR" }]);
     /* Codex F3: the order the dose is given against is required, and it must still be the order the dose was verified,
      * dispensed and scanned under. Whatever version a caller says it saw, a clinically material amendment since the
@@ -383,20 +391,24 @@ class MedicationAdministrationRecord {
       throw new MedicationSafetyError("order changed since this dose was checked", reasons);
     }
     if (order && this.isHighAlert(order)) {
-      if (!witnessId) {
-        const reasons = [{ code: "WITNESS_REQUIRED", message: "high-alert medication requires a second nurse witness" }];
+      if (!witnessId && this.witnessWaivable && aloneReason) {
+        alone = { reason: aloneReason, by: nurseId, at: nowIso() };
+      } else if (!witnessId) {
+        const reasons = [this.witnessWaivable
+          ? { code: "WITNESS_REQUIRED", aloneAllowed: true, message: "High-alert medicine: a second person should check and witness this dose. If nobody is available, give the reason. It is recorded with your name." }
+          : { code: "WITNESS_REQUIRED", message: "high-alert medication requires a second nurse witness" }];
         await this._block(record, reasons, nurseId);
         throw new MedicationSafetyError("second nurse witness required", reasons);
       }
-      if (witnessId === nurseId) {
+      if (witnessId && witnessId === nurseId) {
         const reasons = [{ code: "WITNESS_NOT_INDEPENDENT", message: "witness must be a different clinician" }];
         await this._block(record, reasons, nurseId);
         throw new MedicationSafetyError("witness must differ from administering nurse", reasons);
       }
     }
     return this.transition(record, STATES.ADMINISTERED, {
-      actorId: nurseId,
-      patch: { administeredBy: nurseId, witnessedBy: witnessId || null, administeredAt: nowIso(),
+      actorId: nurseId, reason: alone ? `high-alert dose given without a second person: ${alone.reason}` : null,
+      patch: { administeredBy: nurseId, witnessedBy: witnessId || null, administeredAt: nowIso(), ...(alone ? { givenWithoutWitness: alone } : {}),
         // Codex F2: the version in force when it was given. Materially the snapshot's (checked above); fixed from here on.
         orderVersion: order.version != null ? order.version : record.orderVersion ?? null },
     });

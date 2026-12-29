@@ -2275,7 +2275,7 @@
   }
 
   function rhythmPic(r) {
-    var pts = /VF/.test(r) ? "0,14 6,6 12,16 18,8 24,15 30,7 36,14" : /VT/.test(r) ? "0,16 6,4 12,16 18,4 24,16 30,4 36,16" : /PEA|Asystole/.test(r) ? "0,12 36,12" : /Brady/.test(r) ? "0,12 8,12 11,5 14,12 24,12 27,5 30,12 36,12" : /Tachy/.test(r) ? "0,12 4,5 8,12 12,5 16,12 20,5 24,12 28,5 32,12 36,12" : "0,12 8,12 11,5 14,12 22,12 25,5 28,12 36,12";
+    var pts = /VF/.test(r) ? "0,14 6,6 12,16 18,8 24,15 30,7 36,14" : /VT/.test(r) ? "0,16 6,4 12,16 18,4 24,16 30,4 36,16" : /PEA/.test(r) ? "0,13 5,13 7,6 9,17 10,13 21,13 23,6 25,17 26,13 36,13" : /Asystole/.test(r) ? "0,12 36,12" : /Brady/.test(r) ? "0,12 8,12 11,5 14,12 24,12 27,5 30,12 36,12" : /Tachy/.test(r) ? "0,12 4,5 8,12 12,5 16,12 20,5 24,12 28,5 32,12 36,12" : "0,12 8,12 11,5 14,12 22,12 25,5 28,12 36,12";
     return '<svg class="cbl-rhythmpic" viewBox="0 0 36 20" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="cbl-schematic">schematic</span>';
   }
   function openRhythmSheet() {

@@ -409,7 +409,7 @@
   }
 
   var api = {
-    bookingSection: bookingSection, intakeSection: intakeSection, commSection: commSection, surveysSection: surveysSection, surveyPage: surveyPage,
+    langNote: langNote, bookingSection: bookingSection, intakeSection: intakeSection, commSection: commSection, surveysSection: surveysSection, surveyPage: surveyPage,
     esc: esc, section: section, privacySection: privacySection, renderRecord: renderRecord, renderPhase: renderPhase, statusSection: statusSection, dischargeItem: dischargeItem, dischargeSection: dischargeSection, documentItem: documentItem
   };
   if (typeof window !== "undefined") window.WSQPortal = api;
@@ -442,7 +442,14 @@
     var cur = document.documentElement.lang || "en";
     var langs = window.WSQI18n ? window.WSQI18n.languages() : [{ code: "en", name: "English" }];
     var opts = langs.map(function (l) { return '<option value="' + esc(l.code) + '"' + (l.code === cur ? " selected" : "") + ">" + esc(l.name) + "</option>"; }).join("");
-    return '<div class="lang-switch"><label class="sr-only" for="pLang">' + esc(tr("lang.label")) + '</label><select id="pLang">' + opts + "</select></div>";
+    return '<div class="lang-switch"><label class="sr-only" for="pLang">' + esc(tr("lang.label")) + '</label><select id="pLang">' + opts + "</select></div>" + langNote(cur, langs);
+  }
+  /** Said in English on purpose: a warning about an unchecked translation cannot itself be one. Goes away for a language
+   *  the day its file registers with reviewed:true. */
+  function langNote(code, langs) {
+    var l = langs.filter(function (x) { return x.code === code; })[0];
+    if (!l || l.reviewed || code === "en") return "";
+    return '<p class="quiet" lang="en" data-lang-unchecked="' + esc(code) + '">This translation has not been checked by a clinician. If unsure, use English or ask staff.</p>';
   }
 
   var lastPhase = null;

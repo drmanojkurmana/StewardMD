@@ -66,7 +66,7 @@ import { resultsMigration, recordResult } from "../../_wardsynq/migrate-results.
 import { encounterMigration, recordEncounterSync, ENCOUNTER_TERMINAL_STATUSES } from "../../_wardsynq/migrate-encounter.js";
 import { recordLinkForOrg } from "../../_wardsynq/migration-tenant.js";
 import { actorDeps as wsqActorDeps, recordDeps as wsqRecordDeps } from "../../_wardsynq/deps.js";
-import { checkPrescriptionSafety } from "../../_wardsynq/rx-safety.js";
+import { checkOpdPrescription, opdRefusal } from "../../_wardsynq/opd-rx-check.js";
 import { getRulePack } from "../../_wardsynq/rulepack.js";
 import { orderEntryRulePack } from "../../_wardsynq/order-entry-pack.js"; // + the NFI tables the owner has signed off
 // Inpatient ward + eMAR (2026-09-07). Same shape as every OPD migration above: the route resolves
@@ -266,7 +266,10 @@ import { runTick } from "../../_wardsynq/ops-tick.js";
 // S3 P0: critical results pushed to phones, behind org setting wardsynq.alerts.push.enabled (default off).
 import { notifyDepsFor, directoryFromEnv, smsSetup, staffReaders, commsPorts, alertAdmins, alertsEnabled, pushToIdentities } from "../../_wardsynq/alert-deps.js";
 import { backupHospital, failureAlert } from "../../_wardsynq/backup-schedule.js";
-import { alertDeliveryStatus } from "../../_wardsynq/push-alerts.js";
+import { alertDeliveryStatus, dutyPhones } from "../../_wardsynq/push-alerts.js";
+import { checkDeterioration, lactateReportPatient } from "../../_wardsynq/deterioration-alerts.js";
+import { readTest, testState, sendTestAlert, phoneAlertState } from "../../_wardsynq/alert-test.js";
+import { nativePushEnabled, nativeTokensById, sendNativeToTokens } from "../../_nativepush.js";
 import { KIND, logEvent } from "../../_wardsynq/observability.js";
 import { explainOrderSafety } from "../../_wardsynq/maik-cds.js";
 import { checkAdvisories } from "../../_wardsynq/advisory-authoring.js";
@@ -917,6 +920,12 @@ async function wsqBackup(env, org, mig) {
   if (failed) console.error("wsq backup failed", mig.tenantId, r.step, r.error);
   return r;
 }
+/* One outpatient prescription, checked: the same call for the screen's question and for the write's own. */
+async function opdRxCheck(request, env, wOrg, tenantId, ticket, rx) {
+  const w = (wOrg && wOrg.wardsynq) || {};
+  return checkOpdPrescription(request, env, { ticket, rx, tenantId, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, tenantId),
+    rulePack: await orderEntryRulePack(env), lactationWindowDays: w.lactationWindowDays });
+}
 /* The one stock location the laboratory's own authority reaches (reagents and consumables). */
 const LAB_STOCK_LOCATION = "Laboratory";
 /* A RELEASED RESULT IS CHECKED AGAINST THE CRITICAL LIMITS, ALWAYS. openCriticalLoops was only
@@ -940,6 +949,18 @@ async function wsqReleaseCriticalCheck(request, env, deps, wOrg, mig, wsqCfg, re
   } catch (e) {
     return { checked: false, error: "critical_check_failed" };
   }
+}
+/* Observations (or a lactate) just went onto the record: is this a NEWS2 or a sepsis screen somebody must be
+ * told about? Always after the write and never able to undo it; the answer goes back with the save. */
+async function wsqDeteriorationCheck(env, wOrg, mig, deps, patientId) {
+  const repository = deps.recordDeps.repository;
+  return checkDeterioration({ repository, tenantId: mig.tenantId, patientId, notifyDeps: notifyDepsFor(env, wOrg, mig.tenantId, repository) });
+}
+async function wsqLactateCheck(env, wOrg, mig, deps, reportId) {
+  try {
+    const patientId = await lactateReportPatient(deps.recordDeps.repository, mig.tenantId, reportId);
+    return patientId ? await wsqDeteriorationCheck(env, wOrg, mig, deps, patientId) : null;
+  } catch (e) { return { checked: false, say: "The result was saved, but the sepsis screen could not be checked against it." }; }
 }
 /* ONE HOSPITAL'S BACKGROUND PASS, from either trigger: ordinary ward traffic, or the worker's cron through
  * /ops/tick-all (S3 P0, so a quiet hospital at 03:00 still escalates). The same two-minute gate serves
@@ -1774,7 +1795,7 @@ export async function onRequest(context) {
          * named clinician, and the store enforces the write scope independently. */
         criticals: CAPS.EMR_VIEW, acknowledge: CAPS.EMR_TREAT, "flag-critical": CAPS.EMR_TREAT,
         // S3 P0: whether critical results reach phones, the ladder in force, and which loops told nobody. Ids only.
-        "alert-status": CAPS.STAFF_ADMIN,
+        "alert-status": CAPS.STAFF_ADMIN, "alert-test": CAPS.STAFF_ADMIN,
         // Who the level-2 ward rule would tell NOW, per ward, as counts per role (no names): the ward list's own bar.
         "alert-cover": CAPS.QUEUE_VIEW,
         // Moving a patient between beds is the same administrative act as admitting them to one.
@@ -2900,6 +2921,9 @@ export async function onRequest(context) {
             idempotencyKey: idemFor(body.idempotencyKey, "note", c.index), noteWriterOverride }),
         };
         const r = await saveConsultation(request, env, { ...deps, body, encounterId: body.encounterId, writers: cWriters });
+        // Observations charted in a consultation are observations: the same check as /ward/vitals, after the commit.
+        const cVitals = r && r.ok && (r.results || []).find((x) => x && x.piece === "vitals" && x.ok);
+        if (cVitals) r.deterioration = await wsqDeteriorationCheck(env, wOrg, mig, deps, cVitals.patientId || body.patientId);
         return json(r, r.ok ? 200 : (r.status || 502), request);
       }
       if (sub === "list" && method === "GET") {
@@ -3399,6 +3423,9 @@ export async function onRequest(context) {
           // What a clinician HERE writes a vital in, when the caller did not say. See _region.js.
           tempUnit: unitsFor(wOrg && wOrg.region).temp, weightUnit: unitsFor(wOrg && wOrg.region).weight,
           idempotencyKey: body.idempotencyKey || null });
+        /* A resend of observations already on the record is checked too: the first request may have been cut off between the
+         * write and the check, and nobody would ever be told. The check raises nothing twice (one loop per finding). */
+        if (r && (r.written || (r.observations || []).some((o) => o && o.skipped === "already_recorded"))) r.deterioration = await wsqDeteriorationCheck(env, wOrg, mig, deps, body.patientId);
         return json(r, r.ok ? 200 : (r.status || 502), request);
       }
       if (sub === "medication-order" && method === "POST") {
@@ -4450,6 +4477,8 @@ export async function onRequest(context) {
       }
       if (sub === "icu-record" && method === "POST") {
         const r = await recordIcu(request, env, { ...deps, kind: body.kind, patientId: body.patientId, encounterId: body.encounterId, at: body.at, values: body.values, idempotencyKey: body.idempotencyKey || null });
+        // A blood gas carries a lactate, which the sepsis screen reads.
+        if (r && r.ok && body.kind === "abg") r.deterioration = await wsqDeteriorationCheck(env, wOrg, mig, deps, body.patientId);
         return json(r, r.ok ? 200 : (r.status || 502), request);
       }
       if (sub === "icu" && method === "GET") {
@@ -4484,7 +4513,7 @@ export async function onRequest(context) {
         if (!roster || !roster.ok) return json(roster || { ok: false, error: "ward_unavailable" }, (roster && roster.status) || 502, request);
         const CAP = 60, patients = (roster.patients || []).slice(0, CAP);
         const rows = await Promise.all(patients.map(async (p) => {
-          const r = await patientSurveillance(request, env, { ...deps, patientId: p.patientId, encounterId: p.encounterId, schedule: wsqSchedule(wsqCfg) }).catch((e) => ({ ok: false, error: "failed", detail: String((e && e.message) || e).slice(0, 200) }));
+          const r = await patientSurveillance(request, env, { ...deps, patientId: p.patientId, encounterId: p.encounterId, schedule: wsqSchedule(wsqCfg), rulePack: getRulePack() }).catch((e) => ({ ok: false, error: "failed", detail: String((e && e.message) || e).slice(0, 200) }));
           return r && r.ok
             ? { patientId: p.patientId, encounterId: p.encounterId, patient: p, signals: r.signals, notEvaluated: r.notEvaluated, ...(r.acknowledgementsUnread ? { acknowledgementsUnread: true } : {}) }
             : { patientId: p.patientId, encounterId: p.encounterId, patient: p, signals: null, notEvaluated: [], failed: (r && (r.detail || r.error)) || "could not be computed" };
@@ -4540,7 +4569,7 @@ export async function onRequest(context) {
          * before the model is asked. A failure to compute them is passed on as such, never as "no findings". */
         let facts = null;
         if (MAIK_COPILOT[String(body.task || "")]) {
-          const sv = await patientSurveillance(request, env, { ...deps, patientId: body.patientId, encounterId: body.encounterId, schedule: wsqSchedule(wsqCfg) }).catch(() => null);
+          const sv = await patientSurveillance(request, env, { ...deps, patientId: body.patientId, encounterId: body.encounterId, schedule: wsqSchedule(wsqCfg), rulePack: getRulePack() }).catch(() => null);
           facts = sv && sv.ok
             ? { computedAt: sv.computedAt, signals: sv.signals.map((x) => ({ id: x.id, ruleId: x.ruleId, label: x.label, summary: x.summary, source: x.source, firstSeenAt: x.firstSeenAt, evidence: x.evidence.map((e) => ({ resourceType: e.resourceType, id: e.id, value: e.value, unit: e.unit, at: e.at })) })),
                 abnormalLabs: sv.abnormalLabs, notEvaluated: sv.notEvaluated }
@@ -4852,6 +4881,7 @@ export async function onRequest(context) {
         });
         // Checked against the critical limits straight after the write (wsqReleaseCriticalCheck).
         if (r && r.ok && r.reportId) r.criticalCheck = await wsqReleaseCriticalCheck(request, env, deps, wOrg, mig, wsqCfg, r.reportId, body.idempotencyKey || null);
+        if (r && r.ok && r.reportId) { const d = await wsqLactateCheck(env, wOrg, mig, deps, r.reportId); if (d) r.deterioration = d; }
         if (r && r.ok) { try { r.opdRecalled = await opdResultBack(env, wOrg, body.patientId); } catch (e) {} }   // plan item 10
         return json(r, r.ok ? 200 : (r.status || 502), request);
       }
@@ -4864,6 +4894,7 @@ export async function onRequest(context) {
           deltaLimits: (wsqCfg && wsqCfg.deltaLimits) || null, autoVerify: (wsqCfg && wsqCfg.autoVerify) || null, labVerification: (wsqCfg && wsqCfg.labVerification) || null,
         });
         if (r && r.released && r.reportId) r.criticalCheck = await wsqReleaseCriticalCheck(request, env, deps, wOrg, mig, wsqCfg, r.reportId, "analyser-release:" + String(body.inboxId || ""));
+        if (r && r.released && r.reportId) { const d = await wsqLactateCheck(env, wOrg, mig, deps, r.reportId); if (d) r.deterioration = d; }
         return json(r, r.ok ? 200 : (r.status || 502), request);
       }
       if (sub === "analyser-inbox" && method === "GET") {
@@ -5643,7 +5674,15 @@ export async function onRequest(context) {
         return json(r, r.ok ? 200 : (r.status || 502), request);
       }
       if (sub === "alert-status" && method === "GET") {
-        const r = await alertDeliveryStatus({ repository: deps.recordDeps.repository, tenantId: mig.tenantId, wsqCfg, actorId: actor.id, smsMissing: smsSetup(env, wOrg).missing, orgId: wOrg.id, directory: directoryFromEnv(env), readers: staffReaders(env, wOrg) });
+        const test = await readTest(deps.recordDeps.repository, mig.tenantId).then(testState, () => null);
+        const r = await alertDeliveryStatus({ test, repository: deps.recordDeps.repository, tenantId: mig.tenantId, wsqCfg, actorId: actor.id, smsMissing: smsSetup(env, wOrg).missing, orgId: wOrg.id, directory: directoryFromEnv(env), readers: staffReaders(env, wOrg) });
+        return json(r, r.ok ? 200 : (r.status || 502), request);
+      }
+      /* A test alert to the administrator's own phone. The hospital's alerts read "not yet tested" until the person
+       * holding that phone confirms it there (POST /api/push/notice/<nid>/confirm). */
+      if (sub === "alert-test" && method === "POST") {
+        const r = await sendTestAlert({ repository: deps.recordDeps.repository, tenantId: mig.tenantId, orgId: wOrg.id, actorId: actor.id, directory: directoryFromEnv(env),
+          sendToTokens: async (ids, msg) => sendNativeToTokens(env, await nativeTokensById(env, ids), msg) });
         return json(r, r.ok ? 200 : (r.status || 502), request);
       }
       /* Owner 2026-09-15: a ward with nobody on duty is visible BEFORE an alert happens. ?ward= one ward; blank = every
@@ -5658,7 +5697,13 @@ export async function onRequest(context) {
           const nowMs = Date.now();
           const policy = (wsqCfg && wsqCfg.criticalEscalation) || null;
           const shiftsDefined = shiftList && shiftList.ok ? shiftList.shifts.filter((s) => s.active !== false).length : null;
-          return json({ ok: true, wards: wards.map((w) => wardAlertCover({ policy, members, duty: duty.onDuty, statuses: st.statuses, unit: w, nowMs })), partial: !!(duty.partial || st.partial), shiftsDefined }, 200, request);
+          /* Whether an alert would reach a phone at all, for the standing notice on the ward and critical results
+           * screens. Counts only. Each part that cannot be read is "unknown", never "working". */
+          const [duties, test] = await Promise.all([
+            dutyPhones({ orgId: wOrg.id, directory: directoryFromEnv(env), readers }, policy, want).catch(() => ({ ok: false })),
+            readTest(deps.recordDeps.repository, mig.tenantId).then(testState, () => null)]);
+          const phoneAlerts = { state: phoneAlertState({ enabled: alertsEnabled(wOrg), configured: nativePushEnabled(env), duty: duties, test }), onDuty: duties.ok ? duties.onDuty : null, withPhone: duties.ok ? duties.withPhone : null, testedAt: (test && test.confirmedAt) || null };
+          return json({ ok: true, phoneAlerts, wards: wards.map((w) => wardAlertCover({ policy, members, duty: duty.onDuty, statuses: st.statuses, unit: w, nowMs })), partial: !!(duty.partial || st.partial), shiftsDefined }, 200, request);
         } catch (e) {
           return json({ ok: false, error: "duty_read_failed", message: "Who is on duty could not be read. Do not read this as nobody on duty." }, 502, request);
         }
@@ -5697,6 +5742,7 @@ export async function onRequest(context) {
             // An unscorable result carries no number: 0 would read as "well" for a patient simply not observed.
             if (n && n.ok && n.score) row.news2 = n.score.scorable === false ? { total: null, risk: null, scorable: false } : { total: n.score.total != null ? n.score.total : null, risk: n.score.risk || null, scorable: true };
             else row.problems.push("early-warning score could not be worked out");
+            if (n && n.ok) row.paging = n.paging;
           } catch { row.problems.push("early-warning score could not be worked out"); }
           return row;
         }));
@@ -5705,8 +5751,10 @@ export async function onRequest(context) {
         const nursing = await nursingWard(request, env, { ...wdeps, patients: patients.map((p) => ({ patientId: p.patientId, encounterId: p.encounterId })) }).catch(() => new Map());
         for (const row of rows) {
           const n = nursing.get(row.patientId);
-          // The NEWS2 module's own "high" band. Shown, never paged: escalation is the nurse's call.
-          row.escalation = row.news2 && row.news2.scorable && row.news2.risk === "high" ? { score: row.news2.total, risk: "high", text: "NEWS2 " + row.news2.total + " (high). Escalation is your call; nothing has been paged." } : null;
+          // The NEWS2 module's own "high" band, or anything that should have been paged and was not. The words say what
+          // was really sent (deterioration-alerts.js): escalating a patient nobody was paged for is still the nurse's call.
+          row.escalation = row.news2 && row.news2.scorable && (row.news2.risk === "high" || (row.paging && row.paging.paged === false))
+            ? { score: row.news2.total, risk: row.news2.risk, text: "NEWS2 " + row.news2.total + " (" + row.news2.risk + "). " + ((row.paging && row.paging.say) || "Whether anyone was paged could not be read. Do not assume somebody was.") } : null;
           if (!n) { row.assignment = null; row.tasksOpen = null; row.tasksOverdue = null; row.vitals = null; row.problems.push("nursing assignment, tasks and observation schedule could not be read"); continue; }
           row.assignment = n.assignment; row.tasksOpen = n.tasksOpen; row.tasksOverdue = n.tasksOverdue; row.vitals = n.vitals;
           row.problems.push(...n.problems);
@@ -5804,7 +5852,7 @@ export async function onRequest(context) {
       if (sub === "mar" && method === "POST") {
         const r = await administerStep(request, env, {
           ...deps, action: body.action, orderId: body.orderId, dueAt: body.dueAt, expectedOrderVersion: body.expectedOrderVersion,
-          patient: body.patient, scan: body.scan, reason: body.reason, witnessId: body.witnessId, uncheckedReason: body.uncheckedReason,
+          patient: body.patient, scan: body.scan, reason: body.reason, witnessId: body.witnessId, aloneReason: body.aloneReason, uncheckedReason: body.uncheckedReason,
           // CLIN-18: the witness's own staff PIN, checked like a PIN sign-in (same hash, lockout and audit), never stored.
           witnessPinCheck: (id, pin) => verifyWitnessPin({ getMemberAuth: (x) => ORG.getMemberAuth(env, wOrgId, x),
             recordAttempt: (a, nx) => ORG.recordMemberPinAttempt(env, wOrgId, a.identity, nx),
@@ -6328,7 +6376,7 @@ export async function onRequest(context) {
       if (!az.ok) return json(azRefusal(az), az.reason === "org_not_found" ? 404 : 403, request);
       const o = await ORG.getOrg(env, orgId);
       if (!o || o.mode !== "wardsynq") return json({ ok: false, error: "not_a_wardsynq_hospital", message: "Clinical settings belong to a WardSynQ hospital." }, 409, request);
-      if (method === "GET") return json({ ok: true, settings: CLINICAL.readClinicalSettings(o.wardsynq), templates: CLINICAL.TEMPLATES }, 200, request);
+      if (method === "GET") return json({ ok: true, settings: CLINICAL.readClinicalSettings(o.wardsynq), templates: CLINICAL.TEMPLATES, whenBlank: CLINICAL.WHEN_BLANK }, 200, request);
       if (method !== "POST") return json({ ok: false, error: "not_found" }, 404, request);
       const tpl = cb.templateId ? CLINICAL.TEMPLATES[cb.templateId] : null;
       if (cb.templateId && !tpl) return json({ ok: false, error: "unknown_template", message: "There is no such template." }, 422, request);
@@ -6811,24 +6859,20 @@ export async function onRequest(context) {
       if (q) rows = rows.filter((t) => (t.name || "").toLowerCase().indexOf(q) > -1 || (t.code || "").toLowerCase().indexOf(q) > -1);
       return json({ ok: true, rows: rows.slice(0, 50).map((t) => ({ id: t.id, name: t.name, code: t.code || "", kind: t.kind, pricePaise: (t.pricePaise != null ? t.pricePaise : (t.price || 0)), dosageForm: t.dosageForm || "", stock: t.stock != null ? t.stock : null, unit: t.unit || "" })) }, 200, request);
     }
-    // Native prescribing's advisory-only CDSS pre-check (WardSynQ-native hospitals). NEVER gates -
-    // see functions/_wardsynq/rx-safety.js's header (unapproved clinical content, per
-    // vault/modules/WardSynQ.md's STATUS line). The doctor sees this BEFORE confirming the
-    // prescription; the write always proceeds regardless of what it finds.
-    if (method === "GET" && seg === "rx-safety") {
-      const { s, err } = await loadSessionFor(env, url.searchParams.get("sessionId"), actor, request); if (err) return err;
+    /* The outpatient prescription check: the ward's order check (functions/_wardsynq/opd-rx-check.js) for this visit's
+     * patient, shown to the doctor BEFORE they confirm. It writes nothing; /timeline asks it again before the order is
+     * written. POST carries the draft in the body; GET stays for an app that has not updated yet. */
+    if ((method === "GET" || method === "POST") && seg === "rx-safety") {
+      const rb = method === "POST" ? await readBody(request) : { sessionId: url.searchParams.get("sessionId"), ticketId: url.searchParams.get("ticketId"),
+        rx: { name: url.searchParams.get("drug") || "", generic: url.searchParams.get("generic") || "" } };
+      const { s, err } = await loadSessionFor(env, rb.sessionId, actor, request); if (err) return err;
       await requireSessionCap(env, actor, s, CAPS.EMR_TREAT);
-      const t = await Q.getTicket(env, url.searchParams.get("ticketId") || "");
+      const t = await Q.getTicket(env, rb.ticketId || "");
       if (!t || t.sessionId !== s.id) return json({ ok: false, error: "not_found" }, 404, request);
       const wOrg = await ORG.getOrg(env, s.orgId || s.hospitalId);
       const wsq = await wsqForcedMigration(env, wOrg);
-      if (!wsq || wsq.error) return json({ ok: true, safety: { unapproved: true, rulePackVersion: null, unresolvedDrug: true, findings: [], degraded: true } }, 200, request);
-      const safety = await checkPrescriptionSafety(request, env, {
-        candidate: { drug: url.searchParams.get("drug") || "", generic: url.searchParams.get("generic") || "" },
-        patientId: patientIdForTicket(t), tenantId: wsq.tenantId,
-        actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, wsq.tenantId), rulePack: getRulePack(),
-      });
-      return json({ ok: true, safety }, 200, request);
+      if (!wsq || wsq.error) return json({ ok: true, safety: { unapproved: true, rulePackVersion: null, unresolvedDrug: true, findings: [], degraded: true, needsReason: true } }, 200, request);
+      return json({ ok: true, safety: await opdRxCheck(request, env, wOrg, wsq.tenantId, t, rb.rx) }, 200, request);
     }
     // Nurse-station board: rooms (status/counts) + unassigned pool for an org+day.
     /* THE OPD PULSE: one hospital's whole outpatient day, in the figures somebody can act on.
@@ -7361,7 +7405,14 @@ export async function onRequest(context) {
         /* A chosen id is a platform operator's call: any signed-in account naming one could claim a real
          * hospital's id before that hospital arrived, and own the org every connector points at. */
         if (body.hospitalId && !actor.isOwner) return json({ ok: false, error: "forbidden", message: "Only StewardMD can create a hospital under a chosen ID." }, 403, request);
-        const o = await ORG.createOrg(env, { id: body.hospitalId || undefined, name: body.name || "Hospital", mode: "connect", connectorId: body.connectorId || null }, actor.id);
+        const chosenId = body.hospitalId ? String(body.hospitalId).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 80) : "";
+        if (chosenId) {
+          // A chosen id that a hospital or a clinical record already uses would make this org its staff
+          // registry (_wardsynq/org.js links the two by a shared id).
+          const tenant = env.CONNECT_DB ? await env.CONNECT_DB.prepare("SELECT id FROM connect_tenant WHERE id=?").bind(chosenId).first() : null;
+          if (tenant || await ORG.getOrg(env, chosenId)) return json({ ok: false, error: "id_in_use", message: "That hospital ID is already in use. Choose another one." }, 409, request);
+        }
+        const o = await ORG.createOrg(env, { name: body.name || "Hospital", mode: "connect", connectorId: body.connectorId || null }, actor.id, { chosenId });
         return json({ ok: true, org: o }, 200, request);
       }
       if (seg === "onboard" && sub === "wardsynq") {   // self-service: a WardSynQ-native hospital (org + its own clinical-record tenant)
@@ -7714,15 +7765,13 @@ export async function onRequest(context) {
         // personal clinic, connect FHIR EMR, GHIS) takes the unchanged flag-gated path below. Reuses
         // the SAME migrator/ctx dispatch and recordX functions verbatim - only how `mig` is computed
         // differs. PRESCRIPTIONS, since 2026-09-06 (second pass): forced authoritative like the other
-        // three, now that rx-safety.js's advisory-only CDSS pre-check exists (GET /rx-safety, called
-        // by opd-emr.js BEFORE the doctor confirms). That check NEVER gates this write - it cannot,
-        // per its own header (unapproved clinical content) - so a prescription with no known
-        // interaction data behaves exactly as one with a clean check: the record write proceeds
-        // either way, informed rather than blind.
+        // three. The order check (opd-rx-check.js) is asked here again, on the server: a serious finding,
+        // or a check that did not run, needs the prescriber's reason; nothing found needs nothing.
         let wsqMig = null;
+        let wsqOrg = null;
         if (isVitals || isAssessment || isInvOrder || isPrescription) {
           const wOrg = await ORG.getOrg(env, s.orgId || s.hospitalId);
-          wsqMig = await wsqForcedMigration(env, wOrg);
+          wsqMig = await wsqForcedMigration(env, wOrg); wsqOrg = wOrg;
           if (wsqMig && wsqMig.error) return json({ ok: false, error: wsqMig.error }, 409, request);
         }
         // Four independent migrations share this one endpoint, because that is where each write
@@ -7742,6 +7791,12 @@ export async function onRequest(context) {
           : isInvOrder ? await invOrderMigration(env, s, { getOrg: ORG.getOrg, tenantRow: wsqTenantRow })
           : isPrescription ? await prescriptionMigration(env, s, { getOrg: ORG.getOrg, tenantRow: wsqTenantRow })
           : { mode: "off" });
+        let rxSafety = null;
+        if (isPrescription && wsqMig) {
+          rxSafety = await opdRxCheck(request, env, wsqOrg, wsqMig.tenantId, t, body.rx);
+          const no = opdRefusal(rxSafety, body.overrideReason);
+          if (no) return json({ ok: false, error: "record_refused", safety: rxSafety, wardsynq: { ok: false, written: 0, ...no } }, 409, request);
+        }
         const migrator = isVitals ? recordVitals : isSignOff ? recordAssessmentSignOff : isInvOrder ? recordInvestigationOrder : isPrescription ? recordPrescription : recordAssessment;
         if (mig.mode !== "off") {
           const ctx = isVitals
@@ -7749,7 +7804,7 @@ export async function onRequest(context) {
             : isInvOrder
             ? { migration: mig, session: s, ticket: t, order: body.order, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, mig.tenantId) }
             : isPrescription
-            ? { migration: mig, session: s, ticket: t, rx: body.rx, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, mig.tenantId) }
+            ? { migration: mig, session: s, ticket: t, rx: body.rx, safety: rxSafety, overrideReason: body.overrideReason, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, mig.tenantId) }
             : { migration: mig, session: s, ticket: t, vals: body.vals, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, mig.tenantId) };
           if (mig.mode === "authoritative") {
             // The record must accept before the timeline copy is made — true for vitals, whose

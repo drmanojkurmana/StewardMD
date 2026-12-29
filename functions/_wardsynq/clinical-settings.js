@@ -7,12 +7,14 @@
  * backup-run.js for rpoMinutes, migrate-maternity.js for lactationWindowDays), and that is the safe reading. WardSynQ ships no drug list and no clinical
  * interval of its own here: shipping one would be clinical content nobody at the hospital approved (D10).
  * So the template states every setting explicitly as not configured, and the hospital's pharmacy and
- * clinical governance fill it in on the Admin screen. Another template can be added to TEMPLATES later
+ * clinical governance fill it in on the Admin screen. ONE EXCEPTION, highAlertDrugs: a blank list left insulin and
+ * heparin without a second check, so while it is blank high-alert.js uses a published starter list. Another template can be added to TEMPLATES later
  * (a group's, a signed-off starter set); nothing else changes.
  *
  * criticalEscalation is deliberately NOT here: it is being built with the alert path (branch
  * s3-p0-alert-path) and has its own validation there.
  */
+import { HIGH_ALERT_STARTER } from "./high-alert.js";
 
 /* controlledDrugs joined 2026-09-16 (statutory registers): the drug master's controlled-drug flag, as the names the
  * pharmacy writes. A drug named here is kept in the NDPS register (controlled-drugs.js), and dispensing or giving
@@ -23,6 +25,10 @@
  * counts as on time, from the hospital's antibiotic policy. The antibiogram minimum is the isolate count below which a
  * percentage is not shown; CLSI M39 recommends 30, and the hospital sets it. None has a default here. */
 export const CLINICAL_SETTING_KEYS = Object.freeze(["highAlertDrugs", "antibiotics", "orderVerifyWithinHours", "edReassessMinutes", "patientAccess", "rpoMinutes", "controlledDrugs", "lactationWindowDays", "emergencyMedicines", "prophylaxisWindowMinutes", "antibiogramMinIsolates"]);
+/** What a blank setting does where it is not simply "off", in words the Admin screen shows beside the box. */
+export const WHEN_BLANK = Object.freeze({
+  highAlertDrugs: `While this is blank, a starter list is used (${HIGH_ALERT_STARTER.source}; not yet signed off by your hospital). It covers: ${HIGH_ALERT_STARTER.items.map((i) => i.label.toLowerCase()).join("; ")}. A nurse who is alone can still give a dose with a reason. Enter your own list to replace it; a second person is then always needed.`,
+});
 const ACUITIES = ["1", "2", "3", "4", "5"];
 const MAX_LIST = 300, MAX_NAME = 80;
 

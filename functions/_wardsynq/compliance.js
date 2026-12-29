@@ -381,6 +381,8 @@ const LAMA = /\blama\b|\bdama\b|against medical advice/i;
 /* Admissions are the stays a patient is admitted to. ICU is left out because an ICU stay is recorded as its own encounter
  * inside an admission, and counting it would count the same admission twice. */
 const ADMIT = new Set(["IPD", "MATERNITY", "PEDIATRICS", "NICU"]);
+/* A stay moved into the ICU is still the admission it began as (migrate-inpatient.js transferPatient, classBeforeIcu). */
+const admitClass = (e) => (e.class === "ICU" && e.classBeforeIcu) || e.class;
 const night = (t, w) => { const v = ms(t); if (v == null) return false; const h = new Date(v + w.offsetMs).getUTCHours(); return h >= 20 || h < 8; };
 function hmisHelpers(rows) {
   const pat = new Map(rows.Patient.map((p) => [str(p.id), p]));
@@ -398,7 +400,7 @@ function hmisHelpers(rows) {
   return { band };
 }
 const BAND_NOTE = "A patient with no recorded sex or date of birth is in no band, so is not counted here.";
-const stays = (r, w, pick) => r.Encounter.filter((e) => ADMIT.has(e.class) && e.status !== "cancelled" && pick(e, w));
+const stays = (r, w, pick) => r.Encounter.filter((e) => ADMIT.has(admitClass(e)) && e.status !== "cancelled" && pick(e, w));
 const admitted = (e, w) => inW(e.periodStart, w);
 const discharged = (e, w) => e.status === "finished" && inW(e.periodEnd, w);
 const diedStay = (r) => { const dead = new Map(r.Patient.filter((p) => p.deceased && p.deceased.at).map((p) => [str(p.id), ms(p.deceased.at)])); return (e) => DIED.test(str(e.disposition)) || (dead.has(str(e.patientId)) && dead.get(str(e.patientId)) <= (ms(e.periodEnd) || 0) + DAY && dead.get(str(e.patientId)) >= (ms(e.periodStart) || 0)); };

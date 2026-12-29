@@ -28,7 +28,11 @@
  * only once the alert is answered, or when it cannot be opened here, and says the result is still
  * escalating.
  *
- * Inert unless smd_wsq_push is on (wardsynq-flags.js). STATUS: IMPLEMENTED. NOT clinically validated.
+ * A TEST ALERT (kind "test", sent by an administrator to their own phone) opens here too. It has no
+ * patient. "I received this test alert" posts /api/push/notice/<nid>/confirm, which is what lets the
+ * hospital's settings say phone alerts are working (functions/_wardsynq/alert-test.js).
+ *
+ * Inert when the person turned smd_wsq_push off on this phone (wardsynq-flags.js; on by default). STATUS: IMPLEMENTED. NOT clinically validated.
  */
 (function () {
   "use strict";
@@ -107,12 +111,17 @@
     } else if (s.phase === "loading") {
       h += line("who", "Loading the alert.");
     } else if (s.phase === "failed") {
-      h += line("state err", s.err) + line("note", STILL_OPEN) + btn("retry", "take", "Try again") + btn("close", "cannot", "Close");
+      h += line("state err", s.err) + (s.kind === "test" ? "" : line("note", STILL_OPEN)) + btn("retry", "take", "Try again") + btn("close", "cannot", "Close");
     } else if (s.phase === "switch") {
       var hosp = (s.other && s.other.hospital) || "another hospital";
       h += line("who", "This alert is from " + hosp + ", not the hospital this phone is working in.") +
         line("note", "Switch to " + hosp + " to open it. Nothing about the patient is shown until you do.") +
         btn("switch", "take", "Switch to " + hosp) + btn("close", "cannot", "Not now") + line("note", STILL_OPEN);
+    } else if (s.phase === "detail" && s.notice && s.notice.kind === "test") {
+      h += line("who", "This is a test from " + (s.notice.hospital || "your hospital") + ". No patient is involved.") +
+        line("note", "Press the button to record that a test alert reached this phone. Until someone does, the hospital's phone alerts show as not yet tested.") +
+        '<p class="state' + (s.err ? " err" : "") + '" id="wsq-alert-state" role="status" aria-live="polite">' + esc(s.err || s.msg || "") + "</p>" +
+        btn("confirmtest", "take", "I received this test alert", s.busy) + btn("close", "cannot", "Close without confirming", s.busy);
     } else if (s.phase === "detail") {
       var n = s.notice || {}, pt = n.patient || {}, loc = n.location || {}, res = n.result || {};
       var where = [loc.ward && "Ward " + loc.ward, loc.bed && "bed " + loc.bed].filter(Boolean).join(", ") || "Not recorded";
@@ -249,6 +258,12 @@
     }, "That you informed the doctor", true);
   }
 
+  function confirmTest() {
+    answer(PUSH_API + "/notice/" + st.nid + "/confirm", {}, function (r) {
+      return r.status === 200 && r.body && r.body.ok ? "Recorded. This hospital's phone alerts now show as tested." : "";
+    }, "That the test arrived");
+  }
+
   function onClick(ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest("[data-wsq-act]") : null;
     if (!b || !st || b.disabled) return;
@@ -258,7 +273,8 @@
     if (a === "switch") { switchTo(); return; }
     if (a === "close") { close(); return; }
     if (st.phase !== "detail" || st.busy) return;
-    if (a === "ack") acknowledge();
+    if (a === "confirmtest") confirmTest();
+    else if (a === "ack") acknowledge();
     else if (a === "decline") decline();
     else if (a === "inform") inform();
   }

@@ -24,6 +24,24 @@ A phone cannot compute sunlight, bounce light and glass at this level. So the li
    moves, turns and passes behind things. It may turn only as far as there is light.
 Small buildings and tools are ordinary models with their light baked in (`render/bake.py`, `src/real.js`).
 
+## One tool at a time (`src/why.js`, since 28 Dec 2026)
+Owner: "Let one whole tool, let him experience the whole tool, then give the option to move to next tool."
+1. **When you need it:** one real moment, told by the dots (`tell` in `src/story.js`, one scene). It goes on by itself.
+2. **What it does:** one sentence beside the object in the room. It goes on by itself.
+3. **Try it:** the tool's best real feature, one or two touches (`src/tries.js`; Neûron runs the app's own Lesion Lab, `src/labs.js`). It waits for the doctor. Only when it is finished do "What you get" and the one button on ("Next tool: ...") appear.
+
+Owner, 28 Dec: "its not about only MCQ right?" A quiz stays only for PrepNucleus. The best feature of all 54, for him to correct, is `BEST-FEATURES.md`.
+
+**The app's own labs (`src/labs.js`).** The page loads `/neuron-loader.js` and `/neuron-brain.mjs` from the app, so the brain, the patient and every sign are the real ones; the intro holds no copy and no medical text of its own.
+While a lab is open the room behind it stops drawing (`S.cover` in `src/main.js`). If the lab can't open in 25 seconds, a line says so and the doctor goes on.
+`why().more` adds one last screen (Neûron: Stroke, EEG and Nerve Lab, with pictures of their own screens in `src/shots.js`).
+`src/guides.js` holds three protocols word for word from `kb/clinical-protocols` (`kits.mjs` writes it).
+
+The first three tools of the department run in turn, then a doctor's day (`DAY`: OPD, ward, emergency, study, paperwork) shows where the others help, then the toolkit.
+Every tool tapped anywhere runs the same three steps. The X in the corner always leads to the toolkit. A tool seen once does not start by itself again.
+`WHY` holds the hand-written words; a tool without its own falls back to its story in `onboard-tales.js` (marked `draft`).
+Neurology shares the Medicine ward and has its own tools (`kits.mjs` writes `src/kits.js` from `onboard-persona.js`; run it after a change there).
+
 ## The way through (`src/shot.js`)
 Capsule, ring of buildings, straight zoom into the full-size building, door, corridor, department door, table. One unbroken shot: no cut, fade
 or blur. Changing department walks out and in at the next door. ONCQIS is reached through the three oncology departments.
@@ -43,7 +61,7 @@ panels. `src/story.js` the app's swarm stories. `src/touch.js` touch, haptics an
 
 ## Build and check
 ```
-NODE_DIR=<folder with esbuild and rollup> node build.mjs   # writes StewardMD-3D.html; copy it to onboard-3d-world.html at the root
+NODE_DIR=<folder with esbuild and rollup> node build.mjs   # writes StewardMD-3D.html here and onboard-3d-world.html at the root
 node ship-app.mjs <folder of finished places> app   # writes app/onboard-3d/, then node tools/onboard-3d-media.mjs
 node check.mjs                                             # every app tool has one home, one object, one example
 node --test ../../../test/onboard-3d.test.mjs

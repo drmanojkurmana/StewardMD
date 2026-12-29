@@ -122,9 +122,13 @@
     if (ending) return;
     ending = true;
     if (!lget(USED_KEY)) lset(USED_KEY, String(Date.now()));
+    // A hospital staff session opened during the guest session ends with it (hospital-auth.js, bounded wait).
+    var rel = null;
+    try { if (window.SMD_HOSPITAL_AUTH && SMD_HOSPITAL_AUTH.releaseAccount) rel = SMD_HOSPITAL_AUTH.releaseAccount(); } catch (e) {}
     lrem(ACCOUNT_KEY);
     unmount();
-    try { location.reload(); } catch (e) {}
+    function go() { try { location.reload(); } catch (e) {} }
+    if (rel) rel.then(go, go); else go();
   }
 
   var lastAnnounced = null;

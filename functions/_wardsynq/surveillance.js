@@ -38,6 +38,7 @@ import { verificationState, TYPE as VERIFICATION } from "./pharmacy-verify.js";
 import { reconciliationIdFor, reconciliationSummary } from "./med-reconciliation.js";
 import { dischargeSummaryIdFor } from "./migrate-discharge.js";
 import { marSchedule } from "./mar-schedule.js";
+import { highAlertFor } from "./high-alert.js";
 
 const TYPE = "SurveillanceAcknowledgement";
 const str = (v) => (v == null ? "" : String(v).trim());
@@ -132,14 +133,14 @@ function labRule(d, out) {
 }
 
 function medicationRules(d, out) {
-  const high = Array.isArray(d.cfg.highAlertDrugs) ? d.cfg.highAlertDrugs.filter((x) => str(x)) : [];
-  if (!high.length) out.notEvaluated.push({ ruleId: "high-alert-dose-overdue", reason: "this hospital has not configured highAlertDrugs" });
-  else if (!d.schedule) out.notEvaluated.push({ ruleId: "high-alert-dose-overdue", reason: "the medication schedule could not be read" });
+  // The hospital's own list, or the starter list while it is blank (high-alert.js).
+  const high = highAlertFor(d.cfg, d.rulePack || null);
+  if (!d.schedule) out.notEvaluated.push({ ruleId: "high-alert-dose-overdue", reason: "the medication schedule could not be read" });
   else {
-    const emar = new MedicationAdministrationRecord({ highAlertDrugs: high });
+    const emar = new MedicationAdministrationRecord({ isHighAlertOrder: high.matches });
     const grace = Number.isFinite(d.cfg.graceMinutes) ? d.cfg.graceMinutes : 60;   // mar-schedule.js isOverdue default
     for (const row of d.schedule.due || []) {
-      if (!row.overdue || !emar.isHighAlert({ drug: row.drug })) continue;
+      if (!row.overdue || !emar.isHighAlert({ drug: row.drug, route: row.route })) continue;
       out.signals.push(signal("high-alert-dose-overdue", row.administrationId || `${row.orderId}-${row.dueAt}`, d.patientId, d.encounterId,
         iso(Date.parse(row.dueAt) + grace * 60000), `${row.drug}${row.dose ? " " + row.dose : ""} due ${row.dueAt} is not resolved${row.status ? " (" + row.status + ")" : " (not started)"}.`,
         [{ resourceType: "MedicationOrder", id: row.orderId, value: row.drug, unit: null, at: row.dueAt }]
@@ -270,7 +271,7 @@ async function patientSurveillance(request, env, ctx) {
   if (encounter && str(encounter.patientId) !== patientId) return { ...base, ok: false, status: 409, error: "encounter_mismatch" };
 
   const res = evaluateSignals({ patientId, encounterId: eid || null, patient, encounter: encounter || null, observations, orders, verifications,
-    loops, tasks, frequency: frequency === undefined ? undefined : frequency, reconciliation, dischargeSummary, schedule, nowMs,
+    loops, tasks, frequency: frequency === undefined ? undefined : frequency, reconciliation, dischargeSummary, schedule, nowMs, rulePack: ctx.rulePack || null,
     cfg: { deltaLimits: cfg.deltaLimits || null, highAlertDrugs: cfg.highAlertDrugs || [], orderVerifyWithinHours: cfg.orderVerifyWithinHours,
       graceMinutes: Number.isFinite(cfg.marGraceMinutes) ? cfg.marGraceMinutes : undefined } });
   const ackRows = acks || [];

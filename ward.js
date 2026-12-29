@@ -228,7 +228,9 @@
   /* Who owns what this device holds: the signed-in person, read from their own credential. Ownership on the
    * device only; the server authorises every send. A different person signing in never sees or sends it. */
   function offlineActor() {
-    var t = staffTok();
+    // The same choice authHeaders makes, so what is kept is always under the credential that will send it: a staff
+    // session for another hospital, or started under another account, is not who is acting here.
+    var HA = G.SMD_HOSPITAL_AUTH, t = HA && HA.staffTokenFor ? HA.staffTokenFor(st.orgId) : staffTok();
     if (t) {
       try { var b = G.atob(t.split(".")[0].replace(/-/g, "+").replace(/_/g, "/")), i = b.lastIndexOf("."); return i > 0 ? "staff:" + b.slice(0, i) : null; } catch (e) { return null; }
     }
@@ -249,13 +251,99 @@
     var bar = typeof document !== "undefined" && document.getElementById ? document.getElementById("wOffBar") : null;
     if (bar) bar.outerHTML = offlineBar(st);
   }
+  /* THE ICU DASHBOARD'S WAY IN (wardsynq-icu-bridge.js, the app only). It reads one patient and writes vitals through
+   * THIS file's transport, sign-in and outbox, so there is one route, one permission check and one queue. It answers
+   * only for the hospital the ward is on: st.orgId chooses the credential (authHeaders), so another hospital is refused. */
+  /* No hospital yet (the app restarted straight into the ICU dashboard): the patient's own, which is where Back to ward
+   * would go. The server still decides whether this person may use it. A hospital already open here is never changed. */
+  function bridgeOn(orgId) {
+    if (!st.orgId && orgId) st.orgId = String(orgId);
+    return !!st.orgId && String(st.orgId) === String(orgId);
+  }
+  var bridge = {
+    chart: function () {
+      var s = st.sel; if (!s || st.view !== "chart" || !st.orgId || !s.encounterId || !s.patientId) return null;
+      return { orgId: String(st.orgId), patientId: String(s.patientId), encounterId: String(s.encounterId), name: s.name || "", mrn: s.mrn || "", ward: s.ward || "", bed: s.bed || "", demo: !!st.demo };
+    },
+    read: function (orgId, patientId, page) {
+      if (!bridgeOn(orgId)) return Promise.reject({ why: "hospital" });
+      return apiGet("/ward/fhir?orgId=" + encodeURIComponent(orgId) + "&patient=" + encodeURIComponent(patientId) + "&_type=Patient,Observation,DiagnosticReport,AllergyIntolerance&_count=200&_page=" + (Number(page) || 0));
+    },
+    hospital: function (orgId) {
+      return apiGet("/whoami?orgId=" + encodeURIComponent(orgId)).then(function (r) { return (r && r.ok && String(r.orgId) === String(orgId) && r.orgName) || ""; }, function () { return ""; });
+    },
+    /* -> { state: "answered" | "queued" | "refused", answer?, why? }. "answered" is the server's own answer, per reading.
+     * why is a code, never words: the bridge says it, in the ICU dashboard. */
+    saveVitals: function (body) {
+      if (!bridgeOn(body.orgId)) return Promise.resolve({ state: "refused", why: "hospital" });
+      var box = outbox(), by = offlineActor();
+      var keep = function () {
+        if (!box) return { state: "refused", why: "device" };
+        return box.enqueue("vitals", body, { label: "Vitals", patientId: body.patientId, actor: by }).then(function () { return { state: "queued" }; },
+          function () { return { state: "refused", why: "device" }; });
+      };
+      if (box && !isOnline()) return keep();
+      // Not apiPost: an accepted post there also empties the ward form a person last pressed.
+      return authHeaders().then(function (h) { return fetchRetry(API + "/ward/vitals", { method: "POST", headers: h, credentials: "include", body: JSON.stringify(body) }); })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          return { state: "answered", answer: r };
+        }, keep);
+    },
+    // ask: whether the chart can be left without losing typed entries. Otherwise the ward closes, and forgets its patients.
+    leave: function (ask) { if (ask) return !unsavedTyping(root()); close(); return true; },
+    show: function (orgId, encounterId) { open({ orgId: orgId, encounterId: encounterId }); }
+  };
+  /* ---- WHOSE NAME GOES ON THE RECORD, on every ward screen. ------------------------------------------
+   * Read from the same credential the ward sends (offlineActor), so it can never name anyone else; the role and
+   * the staff record's name come from the server. Until they answer, the sign-in itself is shown, never a blank. */
+  function actingFallback(key) {
+    if (key.indexOf("staff:") === 0) { var id = key.slice(6); return staffIdWords(id.slice(id.indexOf("~") + 1)); }
+    var name = "";
+    try { name = firebase.auth().currentUser.displayName || ""; } catch (e) {}
+    return name || wT("ward.a-clinician-account", "a clinician account");
+  }
+  // A mobile-number sign-in ID is not shown (LT-36), as staffWhoFallback.
+  function staffIdWords(id) { return !id || /^(fb|cfa|ghis):/.test(id) || /^\+?[\d\s().-]{7,}$/.test(id) ? wT("ward.a-clinician-account", "a clinician account") : id; }
+  function actingCheck() {
+    var key = offlineActor() || "", a = st.acting;
+    var same = !!(a && a.key === key && a.org === st.orgId);
+    if (same && a.asked) return;
+    if (!key || !st.orgId) { st.acting = null; return; }
+    var mine = st.acting = same ? a : { key: key, org: st.orgId, staff: key.indexOf("staff:") === 0, name: actingFallback(key), role: "", asked: false };
+    if (!isOnline()) return;   // the sign-in is known offline; the role is asked for once there is a connection
+    mine.asked = true;
+    var show = function () {
+      var el = document.getElementById("wActing");
+      if (st.acting === mine && el) el.outerHTML = actingBar(st);
+    };
+    apiGet("/whoami?orgId=" + encodeURIComponent(mine.org)).then(function (w) {
+      if (!w || !w.ok || st.acting !== mine) return;
+      mine.role = String(w.role || "");
+      if (!mine.staff) { if (w.name && w.name !== "Doctor") mine.name = String(w.name); show(); return; }
+      show();
+      return apiGet("/ward/staff-identities?orgId=" + encodeURIComponent(mine.org) + "&ids=" + encodeURIComponent(w.name || "")).then(function (r) {
+        var p = r && r.ok && r.identities && r.identities[w.name];
+        if (p && p.name) { mine.name = p.name + (p.employeeId ? " (" + p.employeeId + ")" : ""); show(); }
+      });
+    }).catch(function () {});
+  }
+  /* PURE. The strip under the ward header. Switch opens the hospital desk, where this session signs out; the
+   * hospital website has its own Sign out in view, so it gets the name alone. */
+  function actingBar(state) {
+    var a = state.acting;
+    if (!a) return "";
+    return '<div class="w-acting w-noprint" id="wActing">' + ms("badge") + "<span>" +
+      wTH("ward.acting-as", "Acting as {who}", { who: "<b>" + esc(a.name) + "</b>" + (a.role ? ", " + esc(a.role) : "") }, "who") + "</span>" +
+      (a.staff && G.QUEUE && G.QUEUE.open && !G.WSQ ? '<button type="button" class="w-btn ghost sm" data-w-act="switchuser">' + wTH("ward.switch-user", "Switch user") + "</button>" : "") + "</div>";
+  }
   function syncOutbox() { var box = outbox(); if (box) box.sync().then(function () {}, function () {}); }
   function bedsideWrite(kind, body, opts, onAnswer, failMsg) {
     body.idempotencyKey = body.idempotencyKey || offlineKey();
-    var box = outbox();
+    var box = outbox(), by = offlineActor();   // read now: whoever is signed in when the send fails is not its author
     var keep = function () {
       if (!box) { st.busy = false; st.err = wT("ward.no-connection-and-this-device-cannot", "{failMsg} No connection, and this device cannot keep it: record it on paper.", { failMsg: failMsg }); paint(); return; }
-      return box.enqueue(kind, body, { label: opts.label, patientId: opts.patientId, expectedVersion: opts.expectedVersion }).then(function () {
+      return box.enqueue(kind, body, { label: opts.label, patientId: opts.patientId, expectedVersion: opts.expectedVersion, actor: by }).then(function () {
         st.busy = false; st.err = ""; st.refusal = null;
         st.note = wT("ward.no-connection-saved-on-this-device", "No connection. {label} saved on this device, not yet sent: it is NOT in the record until it is sent, and it sends when the connection returns.", { label: opts.label });
         if (opts.onKept) opts.onKept();
@@ -726,12 +814,41 @@
   function alertCoverHtml(state) {
     var c = state.alertCover;
     if (c == null) return "<p class=\"w-hint\">" + wTH("ward.loading-who-would-be-alerted-now", "Loading who would be alerted now...") + "</p>";
-    if (c === false || !c.ok) return '<p class="w-hint warn">' + ms("error") + wTH("ward.who-would-be-alerted-now-could", "Who would be alerted now could not be read. Do not read this as nobody on duty.", null, "", 1) + "</p>";
+    if (c === false || !c.ok || !c.wards) return '<p class="w-hint warn">' + ms("error") + wTH("ward.who-would-be-alerted-now-could", "Who would be alerted now could not be read. Do not read this as nobody on duty.", null, "", 1) + "</p>";
     if (!c.wards.length) return '<p class="w-hint warn">' + ms("notifications_off") + wTH("ward.no-wards-are-set-up-so", "No wards are set up, so nobody can be found on duty in a ward.") + "</p>";
     return '<div class="w-mini">' + coverSetupHtml(c) + c.wards.map(function (w) {
       return '<p class="w-hint' + (w.total ? "" : " warn") + '">' + ms(w.total ? "notifications_active" : "notifications_off") +
         "<b>" + esc(w.ward) + "</b>: " + wTH("ward.level-2-alert-would-reach", "level 2 alert would reach") + " " + (w.total ? esc(groupCounts(w.counts)) : "<b>" + wTH("ward.nobody-on-duty", "nobody on duty") + "</b> (" + esc(groupCounts(w.counts)) + ")") + "</p>";
     }).join("") + (c.partial ? "<p class=\"w-hint warn\">" + wTH("ward.the-rota-could-not-be-read", "The rota could not be read in full; counts may be low.", null, "", 1) + "</p>" : "") + "</div>";
+  }
+  /* A STANDING NOTICE, never silent (audit 2026-12): whether a critical result or a high early warning score would
+   * reach a phone at all, from /ward/alert-cover phoneAlerts (functions/_wardsynq/alert-test.js). Shown on the ward
+   * and on the critical results board for as long as it is true. "Working" is said only after a confirmed test. */
+  function hospitalPhonesHtml(state) {
+    var c = state.alertCover;
+    if (c == null) return "";
+    var p = c && c.ok ? c.phoneAlerts : null, s = p ? p.state : "unknown";
+    var bad = function (icon, html) { return '<div class="w-hint warn" id="wHospitalPhones" role="status">' + ms(icon) + "<span>" + html + "</span></div>"; };
+    if (s === "live") return '<p class="w-hint" id="wHospitalPhones">' + ms("notifications_active") + "<span>" + wTH("ward.phones-live", "Phone alerts are on and tested. {n} of {total} on duty have a phone registered.", { n: esc(p.withPhone), total: esc(p.onDuty) }, "n total", 1) + "</span></p>";
+    if (s === "untested") return bad("notification_important", wTH("ward.phones-untested", "Phone alerts are on, not yet tested. {n} of {total} on duty have a phone registered. Check this board too, and ask the hospital administrator to send a test alert (Admin, Hospital).", { n: esc(p.withPhone), total: esc(p.onDuty) }, "n total", 1));
+    if (s === "off") return bad("notifications_off", "<b>" + wTH("ward.phones-off", "Phone alerts are off for this hospital.") + "</b> " + wTH("ward.phones-off-next", "Critical results and high early warning scores reach nobody's phone. Watch the critical results board, and ask the hospital administrator to turn alerts on (Admin, Hospital).", null, "", 1));
+    if (s === "not-configured") return bad("notifications_off", "<b>" + wTH("ward.phones-not-configured", "Phone alerts cannot be sent from this server.") + "</b> " + wTH("ward.phones-watch-board", "Watch the critical results board, and tell the hospital administrator.", null, "", 1));
+    if (s === "nobody-on-duty") return bad("notifications_off", "<b>" + wTH("ward.phones-nobody", "Nobody is on duty to be alerted.") + "</b> " + wTH("ward.phones-nobody-next", "Critical results reach only the ordering doctor and the hospital's named contacts. If you are on duty, mark yourself on duty.", null, "", 1));
+    if (s === "no-phone") return bad("notifications_off", "<b>" + wTH("ward.phones-none", "Nobody on duty has a phone registered for alerts.") + "</b> " + wTH("ward.phones-none-next", "Watch the critical results board. Each person on duty: open StewardMD on your phone, choose this hospital and allow notifications.", null, "", 1));
+    return bad("error", wTH("ward.phones-unknown", "Whether phone alerts are working could not be read. Do not assume they are. Watch the critical results board.", null, "", 1));
+  }
+  /* THIS PHONE, for the person holding it: on, off, blocked by the phone's own settings, or not registered yet, with
+   * the switch beside it (native-push.js SMD_WSQ_PUSH). A browser has no such phone and says so. null = being read. */
+  function thisPhoneHtml(state) {
+    var p = state.phoneStatus, s = p && p.state;
+    if (!p) return "";
+    var btn = function (on, label) { return ' <button class="w-btn sm' + (on ? "" : " ghost") + '" data-w-act="phonealerts:' + (on ? "on" : "off") + '" type="button"' + (state.phoneBusy ? " disabled" : "") + ">" + label + "</button>"; };
+    var row = function (warn, icon, html, b) { return '<div class="w-hint' + (warn ? " warn" : "") + '" id="wThisPhone">' + ms(icon) + "<span><b>" + wTH("ward.this-phone", "Critical alerts on this phone:") + "</b> " + html + "</span>" + (b || "") + "</div>"; };
+    if (s === "unsupported") return '<p class="w-hint" id="wThisPhone">' + ms("smartphone") + "<span>" + wTH("ward.this-phone-browser", "This browser does not receive critical alerts. They arrive in the StewardMD app on your phone.", null, "", 1) + "</span></p>";
+    if (s === "on") return row(false, "notifications_active", wTH("ward.this-phone-on", "on."), btn(false, wTH("ward.this-phone-turn-off", "Turn off")));
+    if (s === "blocked") return row(true, "notifications_off", wTH("ward.this-phone-blocked", "blocked. This phone does not let StewardMD show notifications, so no alert can arrive. Allow them in the phone's settings, then come back here.", null, "", 1), btn(true, wTH("ward.this-phone-check", "Check again")));
+    if (s === "off") return row(true, "notifications_off", wTH("ward.this-phone-off", "off. You will not be alerted on this phone.", null, "", 1), btn(true, wTH("ward.this-phone-turn-on", "Turn on")));
+    return row(true, "notification_important", wTH("ward.this-phone-pending", "not registered yet, so no alert can arrive.", null, "", 1), btn(true, wTH("ward.this-phone-turn-on", "Turn on")));
   }
   /* LT-04: when a ward's level 2 alert would reach nobody, the hospital admin is told WHAT to set up, with the way
    * there: shifts in the Staff rota when none are defined, else staff assigned to the shifts running now. Only for
@@ -747,7 +864,7 @@
   }
   function listView(state) {
     var leftTools =
-      dutyCardHtml(state) +
+      dutyCardHtml(state) + thisPhoneHtml(state) +
       wardStatusHtml(state.wardMetrics) +
       '<div class="w-card"><div class="w-card-h">' + ms("hub") + "<h3>" + wTH("ward.boards-and-tools", "Boards and tools") + "</h3></div><div class=\"w-tools\">" +
       "<button class=\"w-btn\" data-w-act=\"board\" title=\"" + wTA("ward.admit-a-patient-to-a-bed", "Admit a patient to a bed") + "\">" + ms("add_circle") + wTH("ward.admit", "Admit") + "</button>" +
@@ -808,7 +925,7 @@
       "<div class=\"w-filter\"><input id=\"wQ\" data-phi-input type=\"search\" autocomplete=\"off\" placeholder=\"" + wTA("ward.search-name-mrn-bed-ward-or", "Search name, MRN, bed, ward or department") + "\" value=\"" + esc(state.q || "") + '">' +
       "<input id=\"wWard\" type=\"text\" placeholder=\"" + wTA("ward.ward-blank-all", "Ward (blank = all)") + "\" value=\"" + esc(state.ward) + '">' +
       "<button class=\"w-btn ghost\" data-w-act=\"setward\" type=\"button\">" + wTH("ward.apply", "Apply") + "</button></div>" +
-      alertCoverHtml(state) +
+      hospitalPhonesHtml(state) + alertCoverHtml(state) +
       '<div id="wRoster">' + rosterHtml(state) + "</div></div>" + transfersBoardHtml(state);
 
     return '<div class="w-split-layout">' +
@@ -2146,7 +2263,7 @@
    * A vital is one of the names the server gives the ward's own vital-sign codes (migrate-vitals.js
    * VITAL_CODES), matched from the start of the label. The old substring test (hr, rr, bp, temp) caught
    * laboratory values such as "Thrombocytes" and filed them under "Vital signs set". */
-  var VITAL_LABEL = /^(Systolic blood pressure|Diastolic blood pressure|Heart rate|Body temperature|Oxygen saturation|Respiratory rate|Body weight|Supplemental oxygen|ACVPU|Level of consciousness)\b/i;
+  var VITAL_LABEL = /^(Systolic blood pressure|Diastolic blood pressure|Heart rate|Body temperature|Oxygen saturation|Respiratory rate|Body weight|Supplemental oxygen|ACVPU|Level of consciousness|Breathing effort|Capillary refill time)\b/i;
   function groupTimelineEvents(events) {
     if (!events || !events.length) return [];
     var out = [];
@@ -2601,6 +2718,23 @@
    * problem: nothing downstream can tell, the adult plausibility band (25 to 300 kg) passes 154,
    * and every weight-based infusion rate computed from it is 2.2 times out. */
   function weightUnitLabel() { return st.region === "US" ? "lb" : "kg"; }
+  /* What only a child's early-warning score needs (wardsynq-pews.js). WHO is a child is the server's answer, by the
+   * score's own age rule: the ward list says it per row, and the loaded score names the band it used. The values are the
+   * scorer's words. A blank is not recorded and leaves the score incomplete. */
+  var EFFORT = [["", "ward.not-recorded3", "Not recorded"], ["normal", "ward.pac-neck-normal", "Normal"], ["mild", "ward.severity-mild", "mild"],
+    ["moderate", "ward.severity-moderate", "moderate"], ["severe", "ward.severity-severe", "severe"]];
+  function childScored(state) {
+    var s = state.sel, n = state.news2;
+    if (!s) return false;
+    return s.pews === true || !!(n && n.tool === "PEWS" && n.patientId === s.patientId && n.score && /^(infant|toddler|child|adolescent)$/.test(n.score.band || ""));
+  }
+  function childVitals(state, prefix, d) {
+    if (!childScored(state)) return "";
+    var cur = cDraft(d, prefix + "effort");
+    return '<div class="w-fluid"><label class="w-f"><span>' + wTH("ward.score-param-respiratory-effort", "Breathing effort") + '</span><select id="' + prefix + 'effort">' +
+      EFFORT.map(function (o) { return '<option value="' + o[0] + '"' + (cur && cur === o[0] ? " selected" : "") + ">" + wTH(o[1], o[2]) + "</option>"; }).join("") + "</select></label>" +
+      '<label class="w-f"><span>' + wTH("ward.score-param-capillary-refill", "Capillary refill time") + " <i>" + esc("s") + '</i></span><input id="' + prefix + 'crt" type="text" inputmode="decimal" autocomplete="off" value="' + esc(cDraft(d, prefix + "crt")) + '"></label></div>';
+  }
   function vitalsCard() {
     var f = VITALS.map(function (v) {
       var unit = v.u !== null ? v.u : v.k === "weight" ? weightUnitLabel() : tempUnitLabel();
@@ -2613,6 +2747,7 @@
       "<select id=\"wv_o2\"><option value=\"\">" + wTH("ward.not-recorded3", "Not recorded") + "</option><option value=\"0\">" + wTH("ward.breathing-air", "Breathing air") + "</option><option value=\"1\">" + wTH("ward.on-oxygen", "On oxygen") + "</option></select></label>" +
       "<label class=\"w-f\"><span>" + wTH("ward.consciousness", "Consciousness") + " <i>ACVPU</i></span><select id=\"wv_acvpu\">" +
       ACVPU.map(function (a) { return '<option value="' + esc(a[0]) + '">' + esc(wTEn(a[1])) + "</option>"; }).join("") + "</select></label></div>" +
+      childVitals(st, "wv_", null) +
       // Weight is not decoration: a weight-based dose is REFUSED at the bedside until the ward has
       // actually weighed the patient, and this is where that weight comes from.
       "<p class=\"w-hint\">" + wTH("ward.blank-fields-are-not-recorded-a", "Blank fields are not recorded. A value that is not plainly one number is skipped, never guessed at.") + "</p>" +
@@ -2623,6 +2758,7 @@
         ? '<button class="w-btn" data-w-act="vitals" disabled aria-busy="true">' + ms("progress_activity") + wTH("ward.recording-vitals", "Recording vitals...") + "</button>"
         : '<button class="w-btn" data-w-act="vitals">' + ms("save") + wTH("ward.record-vitals", "Record vitals") + "</button>") +
       (!st.vitalsSaving && st.vitalsSaid ? '<p class="w-hint' + (st.vitalsSaid.ok ? "" : " warn") + '" role="status">' + ms(st.vitalsSaid.ok ? "check_circle" : "error") + esc(st.vitalsSaid.text) + wEnglishOf(st.vitalsSaid.text) + "</p>" : "") +
+      (!st.vitalsSaving && st.vitalsSaid ? pagingHtml(st.vitalsSaid.paging) : "") +
       "</div>";
   }
 
@@ -2679,7 +2815,9 @@
     return '<div class="w-card"><div class="w-card-h">' + ms("monitoring") + "<h3>" + wTH("ward.flowsheet", "Flowsheet") + "</h3>" +
       "<button class=\"w-ic\" data-w-act=\"flowsheet\" title=\"" + wTA("ward.refresh", "Refresh") + "\">" + ms("refresh") + "</button></div>" +
       score + grid +
-      '<p class="w-hint">' + ms("info") + wTH("ward.this-is-a-score-not-an", "This is a score, not an escalation. Nothing here pages anyone.") + "</p></div>";
+      // Who was told is the server's own answer from the record (deterioration-alerts.js), never a fixed sentence.
+      (n && n.paging && n.paging.say ? '<p class="w-hint' + (n.paging.paged === false || n.paging.state === "unknown" ? " warn" : "") + '" id="wNews2Paging">' + ms(n.paging.paged === true ? "notifications_active" : "info") + esc(n.paging.say) + "</p>"
+        : '<p class="w-hint">' + ms("info") + wTH("ward.score-not-escalation", "This is a score, not an escalation. It does not show whether anyone was paged.", null, "", 1) + "</p>") + "</div>";
   }
 
   function marCard(state) {
@@ -3339,8 +3477,10 @@
     var s = state.sel || {};
     var isEd = s.class === "ED";
     var isIcu = s.class === "ICU";
-    var isMaternity = s.class === "MATERNITY";
-    var isPediatric = s.class === "PEDIATRICS" || s.class === "NICU";
+    // In intensive care a child or a mother keeps the cards of the stay they came from.
+    var kind = isIcu && s.classBeforeIcu ? s.classBeforeIcu : s.class;
+    var isMaternity = kind === "MATERNITY";
+    var isPediatric = kind === "PEDIATRICS" || kind === "NICU";
     var isNicu = s.class === "NICU";
     var edDemog = s.sex ? ' &middot; <b class="w-sex">' + esc(String(s.sex).toUpperCase()) + "</b>" : "";
     var header = isEd
@@ -3352,6 +3492,8 @@
         "<div><b>" + phiWho(s.name, "", s.patientId) + "</b><small>" + (s.name && s.mrn ? phi("id", s.mrn) + " &middot; " : "") + esc(s.ward || "") + (s.bed ? " &middot; " + wTH("ward.bed2", "bed {bed}", { bed: esc(s.bed) }, "bed") : "") + " &middot; " + wTH("ward.admitted", "admitted {admittedAt}", { admittedAt: when(s.admittedAt) }, "admittedAt") + "</small></div>" +
         "<button class=\"w-btn\" data-w-act=\"consultation\" title=\"" + wTA("ward.examine-diagnose-prescribe-order-and-write", "Examine, diagnose, prescribe, order and write up - saved together") + "\">" + ms("edit_note") + wTH("ward.consultation", "Consultation") + "</button>" +
         "<button class=\"w-btn\" data-w-act=\"workspace\" title=\"" + wTA("ward.everything-about-this-patient-on-one", "Everything about this patient on one screen") + "\">" + ms("fact_check") + wTH("ward.workspace", "Workspace") + "</button>" +
+        // This patient in the app's ICU dashboard (wardsynq-icu-bridge.js). Only the app loads it; wardsynq.com has no ICU dashboard.
+        (G.SMD_WSQ_ICU && G.SMD_WSQ_ICU.button ? G.SMD_WSQ_ICU.button() : "") +
         chartNavHtml(state) + "</div>";
 
     var edTopCards = isEd ? (vitalsCard() + noteCard(state)) : "";
@@ -6588,7 +6730,7 @@
       return '<li class="lvl-' + esc(esc_.level || "due") + '">' +
         '<div class="w-crit-h"><b>' + esc(c.display || c.code) + "</b>" +
         (c.value == null ? "" : '<span class="w-crit-v">' + esc(c.value) + (c.unit ? " " + esc(c.unit) : "") + "</span>") +
-        '<span class="w-crit-b">' + (c.basis === "lab" ? wTH("ward.flagged-by-the-lab", "flagged by the lab") : c.basis === "limit" ? wTH("ward.outside-critical-limit", "outside critical limit", null, "", 1) : c.basis === "unit-mismatch" ? wTH("ward.crit-unit-unchecked", "not checked: unit {unit} is not {expected}", { unit: esc(c.unit || "-"), expected: esc(c.expectedUnit || "") }, "unit expected") : esc(c.basis || "")) + "</span></div>" +
+        '<span class="w-crit-b">' + (c.basis === "lab" ? wTH("ward.flagged-by-the-lab", "flagged by the lab") : c.basis === "limit" ? wTH("ward.outside-critical-limit", "outside critical limit", null, "", 1) : c.basis === "unit-mismatch" ? wTH("ward.crit-unit-unchecked", "not checked: unit {unit} is not {expected}", { unit: esc(c.unit || "-"), expected: esc(c.expectedUnit || "") }, "unit expected") : c.kind === "deterioration" ? wTH("ward.crit-news2", "early warning score") : c.kind === "sepsis" ? wTH("ward.crit-sepsis", "sepsis screen") : esc(c.basis || "")) + "</span></div>" +
         '<div class="w-crit-m">' + ms("person") + critWho(c) +
         " &middot; " + ms("schedule") + (mins == null ? "" : wTH("ward.min-since-reported", "{mins} min since reported", { mins: mins }, "mins")) +
         (esc_.level === "escalate" ? " &middot; ESCALATE" : esc_.level === "overdue" ? " &middot; " + wTH("ward.overdue2", "overdue") : "") +
@@ -6604,6 +6746,7 @@
     return "<div class=\"w-chart-h\"><button class=\"w-ic\" data-w-act=\"back\" aria-label=\"" + wTA("ward.back2", "Back") + "\">" + ms("arrow_back") + "</button>" +
       "<div><b>" + wTH("ward.critical-results", "Critical results", null, "", 1) + "</b><small>" + wTH("ward.hospital-wide", "hospital-wide") + "</small></div>" +
       "<button class=\"w-ic\" data-w-act=\"critsboardload\" title=\"" + wTA("ward.refresh", "Refresh") + "\">" + ms("refresh") + "</button></div>" +
+      hospitalPhonesHtml(state) + thisPhoneHtml(state) +
       '<div class="w-card"><div class="w-card-h">' + ms("priority_high") + "<h3>" + wTH("ward.open-loops", "Open loops") + (Array.isArray(state.critsBoard) ? " &middot; " + openLoops.length : "") + "</h3></div>" +
       "<p class=\"w-hint\">" + wTH("ward.acknowledging-records-that-you-have-seen", "Acknowledging records that you have seen this and what you did. It is not a way to clear the list.") + "</p>" +
       (state.critsBoard === false ? '<p class="w-hint warn">' + ms("error") + wTH("ward.critical-results-could-not-be-loaded", "Critical results could not be loaded. Do not read this as none open. Check the laboratory system directly.", null, "", 1) + "</p>"
@@ -6812,7 +6955,7 @@
       read("cultures in progress", "/ward/cultures-in-progress?" + q, function (r) { out.cultures = r.cultures || []; out.histopathology = r.histopathology || []; if (r.partialWarning) out.errors.push(r.partialWarning); }),
       read("critical results", "/ward/criticals?" + q + "&names=1", function (r) {
         // The laboratory's own loops. A radiology report id starts wsq-rad-; a lab one does not.
-        out.criticals = (r.loops || []).filter(function (l) { return !radCriticalOf(l); });
+        out.criticals = (r.loops || []).filter(function (l) { return !radCriticalOf(l) && !l.kind; });   // a NEWS2 or sepsis alert (kind) is the ward's, not the laboratory's
       }),
       // The roster is what turns a patientId into a name. Its failure is not fatal to the board:
       // the rows still render, they just cannot be named, and labWho says so per row.
@@ -7848,7 +7991,7 @@
         (c.value == null ? "" : '<span class="w-crit-v">' + esc(c.value) + (c.unit ? " " + esc(c.unit) : "") + "</span>") +
         // Whose call this was. A laboratory's own flag and a configured threshold are never
         // presented as the same thing.
-        '<span class="w-crit-b">' + (c.basis === "lab" ? wTH("ward.flagged-by-the-lab", "flagged by the lab") : c.basis === "limit" ? wTH("ward.outside-critical-limit", "outside critical limit", null, "", 1) : c.basis === "unit-mismatch" ? wTH("ward.crit-unit-unchecked", "not checked: unit {unit} is not {expected}", { unit: esc(c.unit || "-"), expected: esc(c.expectedUnit || "") }, "unit expected") : esc(c.basis || "")) + "</span></div>" +
+        '<span class="w-crit-b">' + (c.basis === "lab" ? wTH("ward.flagged-by-the-lab", "flagged by the lab") : c.basis === "limit" ? wTH("ward.outside-critical-limit", "outside critical limit", null, "", 1) : c.basis === "unit-mismatch" ? wTH("ward.crit-unit-unchecked", "not checked: unit {unit} is not {expected}", { unit: esc(c.unit || "-"), expected: esc(c.expectedUnit || "") }, "unit expected") : c.kind === "deterioration" ? wTH("ward.crit-news2", "early warning score") : c.kind === "sepsis" ? wTH("ward.crit-sepsis", "sepsis screen") : esc(c.basis || "")) + "</span></div>" +
         '<div class="w-crit-m">' + ms("schedule") + (mins == null ? "" : wTH("ward.min-since-reported", "{mins} min since reported", { mins: mins }, "mins")) +
         (esc_.level === "escalate" ? " &middot; ESCALATE" : esc_.level === "overdue" ? " &middot; " + wTH("ward.overdue2", "overdue") : "") +
         (c.state === "acknowledged" ? " &middot; " + wTH("ward.acknowledged-by", "acknowledged by") + " " + staffWho(c.acknowledgedBy, c.acknowledgedByName) : "") + "</div>" +
@@ -7954,13 +8097,22 @@
     return (results || []).filter(function (x) { return x.safety; }).map(function (x) {
       var sf = x.safety;
       if (sf.checked === false) return '<p class="w-hint warn">' + ms("error") + wTH("ward.the-safety-check-could-not-run", "The safety check could not run, so nothing about this order was checked.", null, "", 1) + "</p>";
-      var f = (sf.findings || []);
-      return f.length ? '<ul class="w-mini">' + f.map(function (g) { return '<li class="w-st due"><b>' + wTH("ward.warning-heading", "Warning") + "</b> <span lang=\"en\">" + esc(g.message || g.code) + "</span></li>"; }).join("") + "</ul>" : "";
+      // What it found, then what it could not check (no dose limit held, no renal table): silence would read as checked.
+      var row = function (word) { return function (g) { return '<li class="w-st due"><b>' + word + "</b> <span lang=\"en\">" + esc(g.message || g.code) + "</span></li>"; }; };
+      var rows = (sf.findings || []).map(row(wTH("ward.warning-heading", "Warning"))).concat((sf.coverage || []).map(row(wTH("ward.not-checked", "Not checked"))));
+      return rows.length ? '<ul class="w-mini">' + rows.join("") + "</ul>" : "";
     }).join("");
   }
+  /* PURE. After observations are saved: what to say about who was told ({ warn, text } rows), from the server's own answer. */
+  function pagingLines(det) {
+    var pg = det && det.paging, out = det && !det.checked ? [{ warn: true, text: det.say }] : [];
+    [pg && pg.news2, pg && pg.sepsis].forEach(function (x) { if (x && x.say && x.paged != null) out.push({ warn: x.paged === false, text: x.say }); });
+    return out;
+  }
+  function pagingHtml(rows) { return (rows || []).map(function (x) { return '<p class="w-hint' + (x.warn ? " warn" : "") + '" role="alert">' + ms(x.warn ? "error" : "notifications_active") + esc(x.text) + "</p>"; }).join(""); }
   function consultationResultView(r) {
     if (!r) return "";
-    if (r.ok) return "<div class=\"w-sub\"><h4>" + wTH("ward.saved2", "Saved") + "</h4><p>" + (r.written === 1 ? wTH("ward.item-written-to-the-chart-one", "{written} item written to the chart.", { written: esc(r.written) }, "written") : wTH("ward.item-written-to-the-chart-many", "{written} items written to the chart.", { written: esc(r.written) }, "written")) + "</p>" + consultSafetyView(r.results) + "</div>";
+    if (r.ok) return "<div class=\"w-sub\"><h4>" + wTH("ward.saved2", "Saved") + "</h4><p>" + (r.written === 1 ? wTH("ward.item-written-to-the-chart-one", "{written} item written to the chart.", { written: esc(r.written) }, "written") : wTH("ward.item-written-to-the-chart-many", "{written} items written to the chart.", { written: esc(r.written) }, "written")) + "</p>" + pagingHtml(pagingLines(r.deterioration)) + consultSafetyView(r.results) + "</div>";
     if (r.refused && r.refused.length) {
       return "<div class=\"w-sub\"><h4>" + wTH("ward.not-saved-and-nothing-was-written", "Not saved - and nothing was written", null, "", 1) + "</h4>" +
         "<p>" + wTH("ward.this-role-may-not-write-every", "This role may not write every part of this consultation, so none of it was saved. The chart is unchanged.") + "</p><ul class=\"w-mini\">" +
@@ -7991,7 +8143,7 @@
    * clears it with everything else. */
   var C_FIELDS = ["wcProbText", "wcProbCode", "wcProbVs", "wcMoDrug", "wcMoValue", "wcMoUnit",
     "wcMoRoute", "wcMoFreq", "wcMoOverride", "wcInvCode", "wcInvReason", "wcInvPri", "wcNoteTpl", "wcNoteText",
-    "wc_o2", "wc_acvpu"];
+    "wc_o2", "wc_acvpu", "wc_effort", "wc_crt"];
   function cDraft(d, id) { return (d && d[id]) || ""; }
   /* Options for one of the consultation's dropdowns, with whatever was already chosen marked
    * selected - a select rebuilt without this silently snaps back to its first option, which on the
@@ -8046,7 +8198,7 @@
       "<div class=\"w-fluid\"><label class=\"w-f\"><span>" + wTH("ward.supplemental-oxygen", "Supplemental oxygen") + "</span>" +
       '<select id="wc_o2">' + cOpts(d, "wc_o2", [["", "Not recorded"], ["0", "Breathing air"], ["1", "On oxygen"]]) + "</select></label>" +
       "<label class=\"w-f\"><span>" + wTH("ward.consciousness", "Consciousness") + " <i>ACVPU</i></span><select id=\"wc_acvpu\">" +
-      cOpts(d, "wc_acvpu", ACVPU) + "</select></label></div></div>" +
+      cOpts(d, "wc_acvpu", ACVPU) + "</select></label></div>" + childVitals(state, "wc_", d) + "</div>" +
 
       /* The code search is the SAME one the chart's own diagnosis box uses. It is offered here and
        * never required: a coded diagnosis is better, an uncoded one is honest, and a guessed code is
@@ -10431,7 +10583,7 @@
        * a fabricated patient that reads as a real one is the whole hazard. */
       (state.demo ? "<span class=\"w-demo\" title=\"" + wTA("ward.fabricated-patients-for-demonstration-nothing-he", "Fabricated patients, for demonstration. Nothing here is a real person or a real clinical record.") + "\">DEMO</span>" : "") +
       (state.busy ? '<span class="w-busy">' + ms("progress_activity") + "</span>" : "<span></span>") +
-      "<button class=\"w-ic\" data-w-act=\"keys\" aria-label=\"" + wTA("ward.keyboard-shortcuts", "Keyboard shortcuts") + "\" aria-keyshortcuts=\"?\">" + ms("keyboard") + "</button></header>" +
+      "<button class=\"w-ic\" data-w-act=\"keys\" aria-label=\"" + wTA("ward.keyboard-shortcuts", "Keyboard shortcuts") + "\" aria-keyshortcuts=\"?\">" + ms("keyboard") + "</button></header>" + actingBar(state) +
       '<div class="w-canvas" id="wCanvas"' + (PHI_VIEWS[state.view || "list"] ? "" : " data-phi-unmasked") + '>' + banner(state) + labelOfferBar(state) + offlineBar(state) +
       (state.view === "offline" ? offlineView(state)
         : state.view === "chart" ? ipadChart(state)
@@ -10696,6 +10848,7 @@
     // The staff site's page language follows the picker; elsewhere (the StewardMD app) the page's own stays.
     if (G.WSQ && G.WSQ.state && typeof document !== "undefined") document.documentElement.lang = wLang();
     whoScreen(screen);
+    actingCheck();
     el.innerHTML = _render(st);
     whoFetch();
     typedRestore(typed, el);
@@ -10725,7 +10878,7 @@
   function loadWard(afterList) {
     st.busy = true; paint();
     return apiGet("/ward/list?orgId=" + encodeURIComponent(st.orgId) + (st.ward ? "&ward=" + encodeURIComponent(st.ward) : ""))
-      .then(function (r) { st.listFailed = !settle(r); if (!st.listFailed) { st.patients = r.patients || []; if (r.region) st.region = r.region; if (r.labels) st.labels = r.labels; } st.loaded = true; if (typeof afterList === "function") afterList(); paint(); return Promise.all([loadCosigns(), loadQuality(), loadOverrides(), loadExceptions(), loadEmergencyStatus(), loadWardMetrics(), loadDuty(), loadAlertCover(), loadTransfers()]); })
+      .then(function (r) { st.listFailed = !settle(r); if (!st.listFailed) { st.patients = r.patients || []; if (r.region) st.region = r.region; if (r.labels) st.labels = r.labels; } st.loaded = true; if (typeof afterList === "function") afterList(); paint(); return Promise.all([loadCosigns(), loadQuality(), loadOverrides(), loadExceptions(), loadEmergencyStatus(), loadWardMetrics(), loadDuty(), loadAlertCover(), loadPhoneStatus(), loadTransfers()]); })
       .catch(function () { st.busy = false; st.err = wT("ward.could-not-reach-the-ward", "Could not reach the ward."); st.loaded = true; st.listFailed = true; paint(); });
   }
   function loadDuty() {
@@ -10733,6 +10886,28 @@
     return apiGet("/roster/duty-status?orgId=" + encodeURIComponent(st.orgId))
       .then(function (r) { st.duty = r && r.ok ? r : r && r.error === "not_ward_team" ? { notWardTeam: true } : { ok: false, message: r && (r.message || r.error) }; paint(); })
       .catch(function () { st.duty = false; paint(); });
+  }
+  function loadPhoneStatus() {
+    var P = G.SMD_WSQ_PUSH;
+    if (!P || !P.status) { st.phoneStatus = { state: "unsupported" }; return Promise.resolve(); }
+    return P.status(st.orgId).then(function (s) { st.phoneStatus = s; paint(); }, function () { st.phoneStatus = { state: "pending" }; paint(); });
+  }
+  function setPhoneAlerts(on) {
+    var P = G.SMD_WSQ_PUSH;
+    if (!P || !P.setOn || st.phoneBusy) return;
+    var run = function () {
+      st.phoneBusy = true; paint();
+      var after = function () { st.phoneBusy = false; return loadPhoneStatus().then(loadAlertCover); };
+      return P.setOn(on, st.orgId).then(after, after);
+    };
+    if (!on) {
+      askFor({ title: wTH("ward.this-phone-off-title", "Turn off critical alerts on this phone?", null, "", 1), icon: "notifications_off", danger: true, ok: wTH("ward.this-phone-turn-off", "Turn off"),
+        text: wTH("ward.this-phone-off-text", "You will not be alerted here about critical results or deteriorating patients.", null, "", 1) }, run);
+      return;
+    }
+    run();
+    // The phone hands over its token a moment after it is allowed, so the first answer can still be "not registered yet".
+    setTimeout(loadPhoneStatus, 4000);
   }
   function loadAlertCover() {
     st.alertCover = null;
@@ -11902,6 +12077,7 @@
       .catch(function () { st.busy = false; st.err = wT("ward.could-not-withdraw-that-authorisation", "Could not withdraw that authorisation."); paint(); });
   }
   function loadCritsBoard() {
+    loadAlertCover(); loadPhoneStatus();
     return apiGet("/ward/criticals?orgId=" + encodeURIComponent(st.orgId) + "&names=1")
       .then(function (r) { st.critsBoard = (r && r.ok) ? (r.loops || []) : false; paint(); })
       .catch(function () { st.critsBoard = false; paint(); });
@@ -12713,15 +12889,20 @@
     return all.filter(function (q) { return q.id === id; })[0] || null;
   }
   // After a step: refresh whichever screen it was taken from, and the ward list when a patient moved.
-  function xferAfter(moved) { if (st.view === "chart" && st.sel) loadStayPlan(); loadTransfers(); if (moved) loadWard(); }
+  function xferAfter(moved, r, ward) {
+    if (st.view === "chart" && st.sel) loadStayPlan();
+    loadTransfers();
+    if (moved && r && r.transferred) loadWardSaying(moveNote(r, st.note, ward), devicesLeft(r));
+    else if (moved) loadWard();
+  }
   function xferStep(route, id, extra, okMsg, moved) {
     var q = xferFind(id); if (!q) return Promise.resolve();
     var body = Object.assign({ orgId: st.orgId, requestId: id, expectedVersion: q.version }, extra || {});
     st.busy = true; paint();
     return apiPost(route, body)
       .then(function (r) {
-        if (r && r.error === "request_not_closed") { st.busy = false; st.err = wT("ward.xfer-not-closed", "The patient was moved, but the request could not be marked complete. Refresh; do not move the patient again."); xferAfter(true); return; }
-        if (settle(r, okMsg)) xferAfter(moved); else { xferAfter(false); }
+        if (r && r.error === "request_not_closed") { st.busy = false; st.err = wT("ward.xfer-not-closed", "The patient was moved, but the request could not be marked complete. Refresh; do not move the patient again.") + (devicesLeft(r) ? " " + devicesLeft(r) : ""); xferAfter(true); return; }
+        if (settle(r, okMsg)) xferAfter(moved, r, (q.to && q.to.ward) || ""); else { xferAfter(false); }
       })
       .catch(function () { st.busy = false; st.err = wT("ward.xfer-step-failed", "Could not record that step of the transfer."); paint(); });
   }
@@ -12758,6 +12939,28 @@
         options: [["no", wTH("ward.no", "No")], ["yes", wTH("ward.yes", "Yes")]] }] : [] },
       function (v) { return transferSend(ward, bed, v.override === "yes"); });
   }
+  /* What a move did besides moving the patient, in the server's own answer: the kind of stay it is now, and the monitors
+   * it unlinked. A monitor still linked is an error on the screen, never a quiet success. */
+  function moveNote(r, said, ward) {
+    if (!r || !r.ok) return said;
+    var cls = r.stayClass && (CLASS_LABEL[r.stayClass] || r.stayClass);
+    if (r.stayClass && r.stayClass !== r.stayClassBefore) said += " " + wT("ward.move-stay-now", "Stay type is now {type}.", { type: wTEn(cls) });
+    else if (["ward_type_not_set", "ward_not_listed", "wards_unreadable"].indexOf(r.stayClassKept) >= 0) said += " " + wT("ward.move-stay-kept", "The type of {ward} is not set, so the stay type is still {type}. Set the ward's type in Admin.", { ward: ward, type: wTEn(cls) });
+    if ((r.devicesUnlinked || []).length) said += " " + wT("ward.move-devices-ended", "Monitors unlinked: {ids}. Scan the ones used now.", { ids: r.devicesUnlinked.join(", ") });
+    return said;
+  }
+  function devicesLeft(r) {
+    var left = (r && r.devicesNotUnlinked) || [];
+    if (!left.length) return "";
+    var ids = left.map(function (d) { return d.deviceId; }).filter(Boolean).join(", ");
+    return ids ? wT("ward.devices-still-linked", "Still linked to this patient: {ids}. Remove these monitors from the patient before using them for anyone else.", { ids: ids })
+      : wT("ward.devices-not-checked", "The monitors linked to this patient could not be checked. Remove them from the patient before using them for anyone else.");
+  }
+  // Loading the list clears the banner, so what must be read is said again after it.
+  function loadWardSaying(note, left) {
+    st.note = note; if (left) st.err = left;
+    return loadWard().then(function () { if (left) st.err = left; if (left || !st.err) { st.note = note; paint(); } });
+  }
   function transferSend(ward, bed, override) {
     var s = st.sel; if (!s) return Promise.resolve();
     st.busy = true; paint();
@@ -12769,7 +12972,7 @@
           loadBoard(); return;
         }
         if (settle(r, r && r.written ? (bed.trim() ? wT("ward.moved-to-bed", "Moved to {ward}, bed {bed}.", { ward: ward.trim(), bed: bed.trim() }) : wT("ward.moved-to-ward", "Moved to {ward}.", { ward: ward.trim() })) : wT("ward.already-there", "Already there."))) {
-          st.transferPending = false; st.board = null; st.sel = null; st.view = "list"; loadWard();
+          st.transferPending = false; st.board = null; st.sel = null; st.view = "list"; loadWardSaying(moveNote(r, st.note, ward.trim()), devicesLeft(r));
         } else paint();
       })
       .catch(function () { st.busy = false; st.err = wT("ward.could-not-record-the-transfer", "Could not record the transfer."); paint(); });
@@ -13071,7 +13274,7 @@
   function loadNews2() {
     var s = st.sel; if (!s) return Promise.resolve();
     return apiGet("/ward/news2?orgId=" + encodeURIComponent(st.orgId) + "&patientId=" + encodeURIComponent(s.patientId))
-      .then(function (r) { if (r && r.ok) st.news2 = r; paint(); })
+      .then(function (r) { if (st.sel !== s) return; if (r && r.ok) st.news2 = r; paint(); })
       .catch(function () {});
   }
   /* Asserting a diagnosis. The screen carries the words and, if the clinician has one, the code; it
@@ -13292,8 +13495,8 @@
         if (r && r.ok) {
           // Said after the ward list reloads: loading the list clears the banner, which hid this success before.
           var said = wT("ward.stay-ended-the-bed-is-free", "Stay ended. The bed is free.");
-          st.dc = null; st.sel = null; st.view = "list"; st.note = said;
-          loadWard().then(function () { if (!st.err) { st.note = said; paint(); } });
+          st.dc = null; st.sel = null; st.view = "list";
+          loadWardSaying(said, devicesLeft(r));
           return;
         }
         if (st.dc !== dc) return;
@@ -15325,7 +15528,7 @@
         orgId: st.orgId, patientId: s.patientId, confirm: true,
         deceased: { at: iso || undefined, cause: v.cause || undefined, certifiedBy: v.certifiedBy || undefined },
       })
-        .then(function (r) { if (settle(r, r && r.ok ? wT("ward.recorded", "Recorded.") : null)) loadPeople(); else paint(); })
+        .then(function (r) { if (settle(r, r && r.ok ? wT("ward.recorded", "Recorded.") : null)) { if (devicesLeft(r)) st.err = devicesLeft(r); loadPeople(); } else paint(); })
         .catch(function () { st.busy = false; st.err = wT("ward.could-not-record-that", "Could not record that."); paint(); });
     });
   }
@@ -15368,6 +15571,7 @@
     if (v.weight) v.weightUnit = st.region === "US" ? "lb" : "kg";
     var o2 = val("wc_o2"); if (o2 !== "") { v.o2 = o2; anyVital = true; }
     var ac = val("wc_acvpu"); if (ac) { v.acvpu = ac; anyVital = true; }
+    var ef = val("wc_effort"), cr = val("wc_crt"); if (ef) { v.effort = ef; anyVital = true; } if (cr) { v.crt = cr; anyVital = true; }
     if (anyVital) body.vitals = [v];
 
     var probText = val("wcProbText"), probCode = val("wcProbCode");
@@ -15473,7 +15677,7 @@
     // The draft goes with them, or the next repaint puts the saved consultation straight back.
     st.cDraft = null; st.cIcd = undefined;
     VITALS.forEach(function (f) { var el = document.getElementById("wc_" + f.k); if (el) el.value = ""; });
-    ["wc_o2", "wc_acvpu", "wcProbText", "wcProbCode", "wcProbVs", "wcMoDrug", "wcMoValue", "wcMoUnit",
+    ["wc_o2", "wc_acvpu", "wc_effort", "wc_crt", "wcProbText", "wcProbCode", "wcProbVs", "wcMoDrug", "wcMoValue", "wcMoUnit",
       "wcMoRoute", "wcMoFreq", "wcMoOverride", "wcInvCode", "wcInvReason", "wcInvPri", "wcNoteTpl", "wcNoteText"]
       .forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ""; });
     Array.prototype.forEach.call(document.querySelectorAll(".wcInstr"), function (b) { b.checked = false; });
@@ -16302,17 +16506,20 @@
     // Not recorded and "no" are different: an empty select writes nothing, "0" records breathing air.
     var o2 = val("wv_o2"); if (o2 !== "") { v.o2 = o2; any = true; }
     var ac = val("wv_acvpu"); if (ac) { v.acvpu = ac; any = true; }
+    var ef = val("wv_effort"), cr = val("wv_crt"); if (ef) { v.effort = ef; any = true; } if (cr) { v.crt = cr; any = true; }
     if (!any) { st.err = wT("ward.nothing-to-record", "Nothing to record."); paint(); return; }
     if (st.vitalsSaving) return;
     st.vitalsSaving = true; st.vitalsSaid = null;
+    var paging = [];
     st.busy = true; paint();
     var clearVitals = function () {
       VITALS.forEach(function (f) { var el = document.getElementById("wv_" + f.k); if (el) el.value = ""; });
-      ["wv_o2", "wv_acvpu"].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ""; });
+      ["wv_o2", "wv_acvpu", "wv_effort", "wv_crt"].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ""; });
     };
     var done = function () {
       st.vitalsSaving = false;
       if (st.sel === s) st.vitalsSaid = st.err || st.refusal ? { ok: false, text: st.err || wT("ward.vitals-not-recorded-see-above", "Not recorded. The reason is shown above.") } : st.note ? { ok: true, text: st.note } : null;
+      if (st.vitalsSaid) st.vitalsSaid.paging = paging;
       paint();
     };
     Promise.resolve(bedsideWrite("vitals", { orgId: st.orgId, encounterId: s.encounterId, patientId: s.patientId, vitals: v, recordedAt: new Date().toISOString() },
@@ -16323,6 +16530,8 @@
           if (r && !r.written) st.err = wT("ward.nothing-was-recorded-no-field-held", "Nothing was recorded - no field held a plain number.");
           else {
             clearVitals();
+            // Whether these observations needed somebody told, and whether anyone was (deterioration-alerts.js).
+            paging = pagingLines(r.deterioration);
             /* THE SCORE PANEL HAS TO RE-READ, OR IT REPORTS THE OBSERVATIONS AS MISSING.
              *
              * Recording vitals repainted from existing client state, so the Flowsheet sitting
@@ -16415,6 +16624,16 @@
             function (why) { return marSend(action, s, d, Object.assign(body, { uncheckedReason: why })); },
             { icon: "warning", danger: true, label: wTH("ward.safety-check-did-not-run-reason", "Reason to continue without the checks"),
               text: wTH("ward.safety-check-did-not-run-for", "The allergy and medicine checks could not run for {drug}. Check the patient's allergies and this order by hand before you give the dose.", { drug: esc(d.drug || "") }, "drug", 1) });
+          return;
+        }
+        /* A high-alert dose with nobody to witness it. Only where the server says one nurse may go on alone (the hospital has
+         * set no list of its own): the nurse gives the reason, recorded with their name. Close the box to add a witness instead. */
+        var alone = r && r.error === "refused" && action === "administer" && !body.aloneReason && (r.reasons || []).filter(function (x) { return x && x.aloneAllowed; })[0];
+        if (alone) {
+          settle(r); paint();
+          askReason(esc(d.drug || ""), wT("ward.a-reason-is-required-to-a", "A reason is required to {action} a dose.", { action: marWord(action) }), null,
+            function (why) { return marSend(action, s, d, Object.assign(body, { aloneReason: why })); },
+            { icon: "group", danger: true, text: '<span lang="en">' + esc(alone.message) + "</span>", label: wTH("ward.reason-required", "Reason (required)") });
           return;
         }
         st.marWarn = r && r.ok && (r.safetyWarnings || []).length ? { drug: d.drug || "", lines: r.safetyWarnings } : null;
@@ -16611,6 +16830,10 @@
       return;
     }
     if (cmd === "close") { close(); return; }
+    if (cmd === "switchuser") {
+      if (unsavedTyping(root())) { announce(wT("ward.this-screen-has-unsaved-entries-save", "This screen has unsaved entries. Save or clear them first: moving now would discard them.")); return; }
+      close(); G.QUEUE.open(); return;
+    }
     if (cmd === "chartcat") { chartNavShow(arg); return; }
     chartNavNote(cmd);
     if (cmd === "keys") { showKeys(); return; }
@@ -16625,6 +16848,7 @@
     if (cmd === "offlinediscard") { offlineChoice(arg, "discard"); return; }
     if (cmd === "reload") { loadWard(); return; }
     if (cmd === "dutyset") { setDuty(arg); return; }
+    if (cmd === "phonealerts") { setPhoneAlerts(arg === "on"); return; }
     if (cmd === "setward") { st.ward = val("wWard"); loadWard(); return; }
     if (cmd === "setcls") { st.cls = arg; var r0 = document.getElementById("wRoster"); if (r0) { var m0 = focusMark(); r0.innerHTML = rosterHtml(st); focusRestore(m0); } else paint(); return; }
     if (cmd === "back") {
@@ -17353,6 +17577,7 @@
     if (cmd === "deathrecord") { deathRecord(); return; }
     if (cmd === "deathwithdraw") { deathWithdraw(); return; }
     if (cmd === "consultation") { consultationOpen(); return; }
+    if (cmd === "icubridge") { if (G.SMD_WSQ_ICU) G.SMD_WSQ_ICU.open(); return; }
     if (cmd === "approvals") { approvalsOpen(); return; }
     if (cmd === "purchasing") { purchasingOpen(); return; }
     if (cmd === "poraise") { poRaise(); return; }
@@ -17511,6 +17736,7 @@
     if (opts.demo !== undefined) st.demo = !!opts.demo;
     if (!st.orgId) { try { G.toast && G.toast(wT("ward.the-ward-needs-a-hospital", "The ward needs a hospital.")); } catch (e) {} return; }
     st.view = "list"; st.sel = null; st.loaded = false; st.err = ""; st.note = ""; st.refusal = null;
+    st.acting = null;   // who is acting is asked again each time the ward opens
     outbox();
     var el = root(); el.classList.add("on");
     el.removeEventListener("click", onClick); el.addEventListener("click", onClick);
@@ -17535,7 +17761,10 @@
      *
      * Every hospital act already loads itself (loadBoard, loadEd, cashierOpen, loadReports, ...), so
      * the roster read is only needed when no act is given - opening the plain ward list. */
-    if (!(opts.act && HOSPITAL_ACTS.indexOf(opts.act) >= 0)) loadWard();
+    if (!(opts.act && HOSPITAL_ACTS.indexOf(opts.act) >= 0)) loadWard(opts.encounterId ? function () {
+      // Back from the ICU dashboard: straight to the chart it was opened from, if that stay is still on the list.
+      if (st.view === "list" && !st.sel && (st.patients || []).some(function (p) { return p.encounterId === opts.encounterId; })) dispatch("open:" + opts.encounterId);
+    } : null);
     // A hospital-level view requested by the shell (bed board, ED, twin...). Only the verbs the ward
     // list's own toolbar offers: a chart-scoped verb needs a selected patient and is not honoured.
     if (opts.returnToOpd) st.returnToOpd = true;
@@ -17614,7 +17843,11 @@
     });
   } catch (e) {}
 
-  G.WARD = { filterRoster: filterRoster, open: open, close: close, _render: _render, _st: st, _growthCard: growthCard, _radWorklistRow: radWorklistRow, _offlineChoice: offlineChoice, _bedsideWrite: bedsideWrite, _dispatch: function (a) { dispatch(a); }, _nextFor: nextFor, _problem: problem, _balanceWindow: balanceWindow, _scoreWhyNot: scoreWhyNot, _pathologyCard: pathologyCard, _labTemplateApply: labTemplateApply, _startDictation: startDictation, _chartCats: CHART_CATS, _chartNavHtml: chartNavHtml, _chartNavKey: chartNavKey, _keys: SHORTCUTS, _keyIntent: keyIntent, _onKey: onKey, _runShortcut: runShortcut,
+  /* The hospital staff session ended elsewhere in the app (StewardMD sign-out, another account signed in). hospital-auth.js
+   * has already closed this screen; the hospital it was showing is forgotten too, so the next person starts from theirs. */
+  try { G.addEventListener("smd:staff-session-ended", function () { st.orgId = ""; st.acting = null; }); } catch (e) {}
+
+  G.WARD = { filterRoster: filterRoster, bridge: bridge, open: open, close: close, _render: _render, _st: st, _growthCard: growthCard, _radWorklistRow: radWorklistRow, _offlineChoice: offlineChoice, _bedsideWrite: bedsideWrite, _dispatch: function (a) { dispatch(a); }, _nextFor: nextFor, _problem: problem, _balanceWindow: balanceWindow, _scoreWhyNot: scoreWhyNot, _pathologyCard: pathologyCard, _labTemplateApply: labTemplateApply, _startDictation: startDictation, _chartCats: CHART_CATS, _chartNavHtml: chartNavHtml, _chartNavKey: chartNavKey, _keys: SHORTCUTS, _keyIntent: keyIntent, _onKey: onKey, _runShortcut: runShortcut,
     // UI-04 regression test (test/ward-icd-search-stale.test.mjs): drives the live-search input directly.
     _onInput: onInput,
     // The one staff identity rendering, for discharge.js (owner 2026-09-16: name and employee id wherever staff are named).

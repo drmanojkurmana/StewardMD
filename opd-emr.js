@@ -318,6 +318,7 @@
         '<button class="oe-toggle' + (d.emergency ? " on" : "") + '" data-oe-act="inv-emg">' + ms(d.emergency ? "check_box" : "check_box_outline_blank") + "Emergency</button>" +
         action + "</div>";
     }
+    if (st.invNote) draft = '<div class="oe-note" role="alert">' + esc(st.invNote) + "</div>" + draft;
     var dictatedShelf = "";
     if (st.dictatedInv && st.dictatedInv.length) {
       dictatedShelf = '<div class="oe-vc-orders" style="margin:0 0 12px;background:#f8fafc;padding:9px 12px;border-radius:8px;border:1px solid #e2e8ec"><div class="oe-vc-orders-h" style="font-size:12px;font-weight:600;color:#475569;display:flex;gap:6px;align-items:center;margin-bottom:6px">' + ms("playlist_add_check") + '<span>Queued in this consultation (dictated or from an order set):</span></div><div class="oe-vc-chips" style="display:flex;flex-wrap:wrap;gap:6px">' +
@@ -337,6 +338,7 @@
         : writeNote();
       draft = '<div class="oe-draft"><div class="oe-draft-h">' + ms("medication") + "<b>" + esc(d.drug.name) + "</b>" +
         '<button class="oe-x" data-oe-act="med-clear" aria-label="Remove">' + ms("close") + "</button></div>" +
+        (st.source === "wardsynq" ? fieldRow("Dose", textInp("med-dose", d.dose, "e.g. 500 mg")) : "") +
         fieldRow("Route", textInp("med-route", d.route, "e.g. Oral")) +
         fieldRow("Form", textInp("med-form", d.form, "e.g. Tablet")) +
         fieldRow("Quantity", textInp("med-qty", d.qty, "e.g. 10")) +
@@ -1811,11 +1813,13 @@
   // the stewardmd.in base in-app (relative /api hits the Capacitor local origin). Best-effort; silent on failure.
   function qBase() { try { var h = (G.location && G.location.hostname) || ""; return /(^|\.)stewardmd\.in$/i.test(h) ? "" : "https://stewardmd.in"; } catch (e) { return "https://stewardmd.in"; } }
   function fbTok() { try { var u = (G.SMD_AUTH && G.SMD_AUTH.currentUser) || (G.firebase && G.firebase.auth && G.firebase.auth().currentUser); return (u && u.getIdToken) ? u.getIdToken() : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } }
-  function addToTimeline(kind, text, vals, signOff, order, rx) {
-    if (!st.ticketId || !st.sessionId || !text) return;   // only when opened from a queue ticket
+  // `who` is the visit a GHIS answer belongs to (postWrite): the doctor may have opened somebody else while waiting for it.
+  function addToTimeline(kind, text, vals, signOff, order, rx, who) {
+    var v = who || st, ticketId = v.ticketId, sessionId = v.sessionId;
+    if (!ticketId || !sessionId || !text) return;   // only when opened from a queue ticket
     fbTok().then(function (t) {
       if (!t) return;
-      var body = { sessionId: st.sessionId, ticketId: st.ticketId, kind: kind, text: String(text).slice(0, 1000) };
+      var body = { sessionId: sessionId, ticketId: ticketId, kind: kind, text: String(text).slice(0, 1000) };
       // The doctor's Authorise, only after GHIS confirmed it. Distinct from a content save on purpose:
       // it carries no fields, and it must never be mistaken for one.
       if (signOff) body.signOff = true;
@@ -2018,7 +2022,7 @@
 
   // free-text field edits update state silently (no repaint) so focus/caret are never lost mid-typing.
   function setField(inp, val) {
-    var map = { "inv-dx": ["invDraft", "diagnosis"], "med-route": ["medDraft", "route"], "med-form": ["medDraft", "form"], "med-qty": ["medDraft", "qty"], "med-freq": ["medDraft", "frequency"], "med-dur": ["medDraft", "duration"], "med-remarks": ["medDraft", "remarks"],
+    var map = { "inv-dx": ["invDraft", "diagnosis"], "med-dose": ["medDraft", "dose"], "med-route": ["medDraft", "route"], "med-form": ["medDraft", "form"], "med-qty": ["medDraft", "qty"], "med-freq": ["medDraft", "frequency"], "med-dur": ["medDraft", "duration"], "med-remarks": ["medDraft", "remarks"],
       "cinv-name": ["invDraft", "name"], "cinv-note": ["invDraft", "note"], "crx-drug": ["medDraft", "drug"], "crx-dose": ["medDraft", "dose"], "crx-freq": ["medDraft", "frequency"], "crx-dur": ["medDraft", "duration"], "crx-rem": ["medDraft", "remarks"],
       "imm-vac": ["immunDraft", "vaccineCode"], "imm-dose": ["immunDraft", "doseNumber"], "imm-lot": ["immunDraft", "lotNumber"],
       "imm-when": ["immunDraft", "occurrenceDateTime"], "imm-note": ["immunDraft", "note"] };
@@ -2978,7 +2982,7 @@
     if (_rx2LangLoading || typeof document === "undefined" || !document.createElement) { cb(); return; }
     _rx2LangLoading = true;
     var load = (G.smdLazy) ? G.smdLazy : function (src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; (document.head || document.documentElement).appendChild(s); }); };
-    load("/wardsynq/site/i18n.js?v=64").then(function () { return load("/wardsynq/site/print-lang.js?v=30"); }).then(function () {
+    load("/wardsynq/site/i18n.js?v=68").then(function () { return load("/wardsynq/site/print-lang.js?v=30"); }).then(function () {
       _rx2LangLoading = false;
       if (lang && G.WSQPrint && G.WSQPrint.ensureLoaded) G.WSQPrint.ensureLoaded(lang, cb); else cb();
     }, function () { _rx2LangLoading = false; cb(); });
@@ -3191,7 +3195,7 @@
         if (!rx2DraftForPatient(d, (st.patient || {}).mrn)) return;
         return new Promise(function (resolve) {
           var e = rx2Effective(l);
-          st.medDraft = { drug: { name: e.drug, id: l.drugId || "", sub: "" }, route: "", form: "", qty: e.dose, frequency: e.freq, duration: e.duration, remarks: e.remarks };
+          st.medDraft = { drug: { name: e.drug, id: l.drugId || "", sub: "" }, route: "", form: "", dose: e.dose, qty: e.dose, frequency: e.freq, duration: e.duration, remarks: e.remarks };
           submitPrescribe(function (ok, reason) {
             if (ok) { var ix = d.lines.indexOf(l); if (ix >= 0) d.lines.splice(ix, 1); }
             else { l.checked = true; l.saveError = String(reason || "Save was not completed. Check and try again."); }
@@ -3810,6 +3814,8 @@
       var tried = (r.match(/\[tried [^\]]*\]/) || [""])[0];
       return "This visit is not open in " + emrLabel() + " right now. Reopen the patient from the queue, then save again - nothing you typed is lost. " + tried;
     }
+    // The server's own plain sentences about an order are already written for the doctor.
+    if (/^Order not (sent|confirmed)\./.test(r)) return r;
     if (/patient_mismatch/.test(r)) return emrLabel() + " returned a different patient's form, so the save was stopped. Reopen this patient and try again.";
     return r ? ("GHIS: " + r.slice(0, 90)) : "Could not complete the request. Please try again.";
   }
@@ -3817,21 +3823,25 @@
   // Every write: explicit confirm() -> POST. 501 / disabled -> clean "being set up" toast (never a raw error).
   function postWrite(path, body, okMsg, tl, onOk, onFail) {
     var fail = function (msg) { toast(msg); if (onFail) try { onFail(msg); } catch (e) {} };
-    var a = ghisAuth();
+    var a = ghisAuth(), was = st;   // the patient this write is for, whoever is on screen when GHIS answers
     fetch(a.base + path, { method: "POST", headers: authHeaders({ "Content-Type": "application/json" }), credentials: "include", body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (d) { return { status: r.status, ok: r.ok, d: d || {} }; }); })
       .then(function (res) {
         var d = res.d;
         if (res.status === 501 || d.error === "emr_write_disabled" || d.error === "assessment_write_not_captured") { fail("This is being set up and is not live yet."); return; }
         if (res.status === 401 || d.error === "login_required") { fail("Connect Ward Sync (GHIS) first."); return; }
+        if (!res.ok && !d.resp && path === "/inv-order") { fail("Order not confirmed. Check GHIS before you order it again."); return; }
         if (!res.ok || d.ok === false) { fail(ghisSay(d.resp)); return; }
         toast(okMsg);
-        if (tl && tl.text) { addToTimeline(tl.kind, tl.text, tl.vals, tl.signOff, tl.order, tl.rx); setTimeout(loadTimeline, 600); }   // mirror this action into the visit summary + refresh the Profile timeline
-        st.invDraft = {}; st.medDraft = {};
+        if (tl && tl.text) { addToTimeline(tl.kind, tl.text, tl.vals, tl.signOff, tl.order, tl.rx, was); setTimeout(loadTimeline, 600); }   // mirror this action into the visit summary + refresh the Profile timeline
+        was.invDraft = {}; was.medDraft = {};
         if (onOk) try { onOk(); } catch (e) {}
-        loadProfile({ patientId: st.patient.mrn || "", recordNo: st.recordNo || "" });
+        if (st === was) loadProfile({ patientId: st.patient.mrn || "", recordNo: st.recordNo || "" });
       })
-      .catch(function () { fail("Could not complete the request. Please try again."); });
+      .catch(function () {
+        // An order that lost its answer may still have reached GHIS: never invite a second one.
+        fail(path === "/inv-order" ? "Order not confirmed. Check GHIS before you order it again." : "Could not complete the request. Please try again.");
+      });
   }
   // WardSynQ-native hospital (source "wardsynq"): the assessment write goes DIRECTLY to the WardSynQ
   // record over the SAME /api/queue/timeline endpoint addToTimeline() already posts to for the GHIS
@@ -3841,6 +3851,7 @@
   function wardsynqSay(d) {
     var err = d && d.error;
     if (err === "wardsynq_tenant_not_configured") return "WardSynQ is not fully set up for this hospital yet. Contact support.";
+    if (err === "record_refused" && d.wardsynq && d.wardsynq.detail && /^safety_/.test(d.wardsynq.error || "")) return d.wardsynq.detail;
     if (err === "record_refused") return "Could not save to the clinical record - " + ((d.wardsynq && d.wardsynq.error) || "try again") + ".";
     if (err === "not_found") return "This visit could not be found. Reopen the patient from the queue and try again.";
     return "Could not complete the request. Please try again.";
@@ -3852,9 +3863,11 @@
   function postWardsynqTimeline(kind, text, extra, okMsg, onOk, onFail) {
     var fail = function (msg) { toast(msg); if (onFail) try { onFail(msg); } catch (e) {} };
     if (!st.ticketId || !st.sessionId) { fail("Open this patient from the queue to save."); return; }
+    // Fixed now, before the token: another patient may be open by the time it, or the answer, arrives. onOk is given `was`.
+    var was = st, visit = { sessionId: st.sessionId, ticketId: st.ticketId, kind: kind, text: text };
     fbTok().then(function (t) {
       if (!t) { fail("Sign in to WardSynQ first."); return; }
-      var body = Object.assign({ sessionId: st.sessionId, ticketId: st.ticketId, kind: kind, text: text }, extra || {});
+      var body = Object.assign(visit, extra || {});
       fetch(qBase() + "/api/queue/timeline", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().then(function (d) { return { status: r.status, ok: r.ok, d: d || {} }; }); })
         .then(function (res) {
@@ -3862,7 +3875,7 @@
           if (!res.ok || d.ok === false) { fail(wardsynqSay(d)); return; }
           toast(okMsg);
           setTimeout(loadTimeline, 600);
-          if (onOk) try { onOk(); } catch (e) {}
+          if (onOk) try { onOk(was); } catch (e) {}
         })
         .catch(function () { fail("Could not complete the request. Please try again."); });
     }).catch(function () { fail("Could not complete the request. Please try again."); });
@@ -3872,16 +3885,14 @@
     if (followUpLink()) extra.parentEncounterId = followUpLink();
     postWardsynqTimeline("assessment", assessSummary(st.assessVals), extra, okMsg, onOk);
   }
-  // Advisory-only CDSS pre-check (functions/_wardsynq/rx-safety.js) - shown to the doctor BEFORE
-  // they confirm a native prescription. NEVER blocks: the promise always resolves to a safety
-  // object (possibly with findings, possibly degraded), never rejects, so a check that fails never
-  // stops the doctor from prescribing - it only stops them from prescribing UNINFORMED.
-  function checkWardsynqRxSafety(drug, generic) {
+  // The order check (functions/_wardsynq/opd-rx-check.js: the ward's own, on dose, route, frequency, allergies, kidney
+  // function and current medicines), shown to the doctor BEFORE they confirm. The promise always resolves to a safety
+  // object, degraded when the check could not run; submitPrescribe asks for a reason then. The server asks again.
+  function checkWardsynqRxSafety(rx) {
     if (!st.ticketId || !st.sessionId) return Promise.resolve({ unapproved: true, findings: [], degraded: true });
     return fbTok().then(function (t) {
       if (!t) return { unapproved: true, findings: [], degraded: true };
-      var q = "sessionId=" + encodeURIComponent(st.sessionId) + "&ticketId=" + encodeURIComponent(st.ticketId) + "&drug=" + encodeURIComponent(drug || "") + "&generic=" + encodeURIComponent(generic || "");
-      return fetch(qBase() + "/api/queue/rx-safety?" + q, { headers: { Authorization: "Bearer " + t } })
+      return fetch(qBase() + "/api/queue/rx-safety", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ sessionId: st.sessionId, ticketId: st.ticketId, rx: rx }) })
         .then(function (r) { return r.json().catch(function () { return null; }); })
         .then(function (d) { return (d && d.ok && d.safety) || { unapproved: true, findings: [], degraded: true }; })
         .catch(function () { return { unapproved: true, findings: [], degraded: true }; });
@@ -3914,8 +3925,20 @@
     var gap = un.length ? "\n\nNOT compared against: " + un.slice(0, 5).join(", ") + " (not recognised by the decision-support content). Check those yourself." : "";
     if (!safety.findings || !safety.findings.length) return "\n\n(No interaction or allergy match found against this patient's record. Unapproved content, not a substitute for clinical judgment.)" + gap;
     var lines = safety.findings.slice(0, 5).map(function (f) { return "- " + f.message; });
-    return "\n\nUNAPPROVED decision support flags:\n" + lines.join("\n") + gap + "\n\nUse clinical judgment. This does not block the prescription.";
+    return "\n\nUNAPPROVED decision support flags:\n" + lines.join("\n") + gap + (rxNeedsReason(safety) ? "\n\nUse clinical judgment. A reason is needed to go on." : "\n\nUse clinical judgment. This does not block the prescription.");
   }
+  // Must the doctor give a reason? The server says so; an older answer is read the same way: a check that did not run, a
+  // medicine it did not know, or a finding that is more than a warning.
+  function rxNeedsReason(s) {
+    return !s || !!(s.needsReason || s.degraded || (s.notChecked || []).length || s.unresolvedDrug ||
+      (s.findings || []).some(function (f) { return f.disposition === "block" || f.disposition === "overridable"; }));
+  }
+  // What the check did not cover (no dose limit held, no renal table), so silence is never read as a pass.
+  function rxCoverageNote(s) {
+    var c = (s && s.coverage) || [];
+    return c.length ? "\n\nNot checked:\n" + c.slice(0, 5).map(function (f) { return "- " + f.message; }).join("\n") : "";
+  }
+  function typedReason(msg) { try { return String((G.prompt && G.prompt(msg, "")) || "").trim(); } catch (e) { return ""; } }
   function confirmed(msg) { try { return !!(G.confirm && G.confirm(msg)); } catch (e) { return false; } }
   function submitInvOrder() {
     var d = st.invDraft || {}; if (!d.service) return;
@@ -3925,7 +3948,7 @@
     // no drug-dosing risk (unlike prescriptions), so unlike submitPrescribe this is safe to enable now.
     if (st.source === "wardsynq") {
       if (!confirmed('Order "' + d.service.name + '" for this patient?')) return;
-      postWardsynqTimeline("note", text, { order: order }, "Investigation ordered.", function () { st.invDraft = {}; paint(); });
+      postWardsynqTimeline("note", text, { order: order }, "Investigation ordered.", function (v) { v.invDraft = {}; paint(); });
       return;
     }
     if (!confirmed('Order "' + d.service.name + '" for this patient in GHIS?')) return;
@@ -3934,24 +3957,47 @@
     // re-parsing this sentence. Ignored entirely by clinics with the migration off, which is all of
     // them today. Note `emergency` and `diagnosis` are carried here even though GHIS itself drops
     // them - that is what makes the record keep what the doctor actually entered.
-    postWrite("/inv-order", { serviceId: d.service.id, diagnosis: d.diagnosis || "", emergency: !!d.emergency }, "Investigation ordered.",
-      { kind: "note", text: text, order: order });
+    /* GHIS files an order against whichever visit its session has open, so the order says whose it is
+     * and the server opens and checks that visit first. "Not confirmed" is its own outcome: the order
+     * MAY be in GHIS, so the draft goes away (one more tap would be a second order) and a note stays on
+     * the tab until the next order. */
+    var forPatient = st, mrn = (st.patient || {}).mrn || "", visit = st.episodeId || st.visitId || "";
+    if (!mrn || !visit) { toast("Order not sent. Open this patient from the queue, then order again."); return; }
+    if (st.invSending) return;
+    st.invSending = true; st.invNote = "";
+    postWrite("/inv-order", { serviceId: d.service.id, patientId: mrn, episodeId: visit, diagnosis: d.diagnosis || "", emergency: !!d.emergency }, "Investigation ordered.",
+      { kind: "note", text: text, order: order }, function () { forPatient.invSending = false; }, function (msg) {
+        forPatient.invSending = false;
+        if (!/^Order not confirmed\./.test(msg)) return;
+        forPatient.invDraft = {}; forPatient.invNote = d.service.name + ": " + msg;
+        if (st === forPatient) paint();
+      });
   }
   function submitPrescribe(done) {
     var finish = function (ok, reason) { if (typeof done === "function") try { done(ok, reason || ""); } catch (e) {} };
     var d = st.medDraft || {}; if (!d.drug) { finish(false, "No medicine selected."); return; }
     var rxText = [d.drug.name, d.route, d.form, d.qty, d.frequency, d.duration].filter(Boolean).join(" ") + (d.remarks ? " - " + d.remarks : "");
-    // WardSynQ-native hospital: straight to the WardSynQ record, with an advisory-only CDSS
-    // pre-check (functions/_wardsynq/rx-safety.js) shown BEFORE the doctor confirms. That check
-    // never blocks - see its header (unapproved clinical content) - it only informs.
+    // WardSynQ-native hospital: straight to the WardSynQ record, with the order check shown first. Nothing found: one
+    // confirm, as before. A serious finding, or a check that did not run: a typed reason, kept on the order. A dose above
+    // an absolute ceiling is not sent (the server would refuse it).
     if (st.source === "wardsynq") {
       var rxFor = (st.patient || {}).mrn;
-      checkWardsynqRxSafety(d.drug.name, d.drug.name).then(function (safety) {
+      var rx = { drugId: d.drug.id, name: d.drug.name || "", generic: d.drug.name || "", drugCodeSystem: "wardsynq-tariff", doseText: d.dose || "", route: d.route || "", form: d.form || "", qty: d.qty || "", frequency: d.frequency || "", duration: d.duration || "", remarks: d.remarks || "" };
+      if (d.dose && d.dose !== d.qty) rxText = [d.drug.name, d.dose, d.route, d.form, d.qty, d.frequency, d.duration].filter(Boolean).join(" ") + (d.remarks ? " - " + d.remarks : "");
+      checkWardsynqRxSafety(rx).then(function (safety) {
         if ((st.patient || {}).mrn !== rxFor) { finish(false, "Another patient was opened. Nothing was prescribed."); return; }
-        if (!confirmed('Prescribe "' + d.drug.name + '" for this patient?' + wardsynqSafetyNote(safety))) { finish(false, "Prescription was not confirmed."); return; }
+        if (safety && safety.hardStop) {
+          var stop = "Not prescribed. " + (safety.findings || []).filter(function (f) { return f.disposition === "block"; }).map(function (f) { return f.message; }).join(" ") + " Change the dose or the medicine.";
+          toast(stop); finish(false, stop); return;
+        }
+        var note = wardsynqSafetyNote(safety) + rxCoverageNote(safety), reason = "";
+        if (rxNeedsReason(safety)) {
+          reason = typedReason('Prescribe "' + d.drug.name + '" for this patient?' + note + "\n\nTo go on, type your reason. It is recorded with your name.");
+          if (!reason) { toast("Not prescribed. A reason is needed."); finish(false, "Not prescribed. A reason is needed."); return; }
+        } else if (!confirmed('Prescribe "' + d.drug.name + '" for this patient?' + note)) { finish(false, "Prescription was not confirmed."); return; }
         postWardsynqTimeline("medication", rxText,
-          { rx: { drugId: d.drug.id, name: d.drug.name || "", generic: d.drug.name || "", drugCodeSystem: "wardsynq-tariff", route: d.route || "", form: d.form || "", qty: d.qty || "", frequency: d.frequency || "", duration: d.duration || "", remarks: d.remarks || "" } },
-          "Prescribed.", function () { st.medDraft = {}; finish(true); paint(); }, function (msg) { finish(false, msg); });
+          { rx: rx, overrideReason: reason || undefined },
+          "Prescribed.", function (v) { v.medDraft = {}; finish(true); paint(); }, function (msg) { finish(false, msg); });
       }, function () { finish(false, "Could not complete the request. Please try again."); });
       return;
     }
@@ -3985,13 +4031,14 @@
     // WardSynQ-native hospital: straight to the WardSynQ record. No GHIS call - a WardSynQ write is
     // the whole save, not a mirror of one, so its own success/failure is what the doctor sees.
     if (st.source === "wardsynq") {
-      postWardsynqAssessment(buildAssessPayload(st.assessVals || {}), "Saved to " + emrLabel() + ".", false, function () { st.savedConsult = true; paint(); });
+      postWardsynqAssessment(buildAssessPayload(st.assessVals || {}), "Saved to " + emrLabel() + ".", false, function (v) { v.savedConsult = true; paint(); });
       return;
     }
     var _body = { patientId: st.patient.mrn || "", episodeId: st.episodeId || "", docId: oeDocId(), fields: buildAssessPayload(st.assessVals || {}) };
     if (followUpLink()) _body.parentEncounterId = followUpLink();
+    var savedFor = st;
     postWrite("/assessment-save", _body, "Saved to " + emrLabel() + ". It appears under the patient's Initial Assessment (not Clinical notes).",
-      { kind: "assessment", text: assessSummary(st.assessVals), vals: buildAssessPayload(st.assessVals || {}) }, function () { st.savedConsult = true; paint(); });
+      { kind: "assessment", text: assessSummary(st.assessVals), vals: buildAssessPayload(st.assessVals || {}) }, function () { savedFor.savedConsult = true; if (st === savedFor) paint(); });
   }
   // Clear every field and save the blank assessment to GHIS (deliberate wipe of the current Initial Assessment).
   function clearAssessment() {
@@ -5979,9 +6026,9 @@
     if (st.source === "wardsynq") {
       if (!st.savedConsult) { toast("Save the assessment first, then authorise it."); return; }
       if (!confirmed("Authorise this assessment?\n\nIt is signed off in " + emrLabel() + ". The record is then LOCKED - you cannot edit or save it again.")) return;
-      postWardsynqAssessment(null, "Authorised in " + emrLabel() + ".", true, function () {
-        st.assessAuthorized = { by: st.author || "", on: "" };
-        endConsult();
+      postWardsynqAssessment(null, "Authorised in " + emrLabel() + ".", true, function (v) {
+        v.assessAuthorized = { by: v.author || "", on: "" };
+        if (st === v) endConsult();   // never the consult of a patient opened since
       });
       return;
     }
@@ -5990,16 +6037,18 @@
     if (!confirmed("Authorise this assessment?\n\nIt is signed off in " + emrLabel() + " and moves into Clinical notes. The record is then LOCKED - you cannot edit or save it again.")) return;
     // GHIS's own Authorize button (signOff1 -> Home/signoffinitialAssessmentnew). The consult is only
     // finished once GHIS confirms the sign-off, so a failed authorise never silently advances the queue.
+    var signedFor = st;
     postWrite("/assessment-authorize",
       { patientId: (st.patient && st.patient.mrn) || "", episodeId: st.episodeId || "", docId: oeDocId() },
       "Authorised in " + emrLabel() + ". It is now in Clinical notes.",
       { kind: "assessment", text: "Authorised (signed off)", signOff: true },
       function () {
         // Reflect the lock immediately: GHIS will no longer accept a write for this record.
-        st.assessAuthorized = { by: st.author || "", on: "" };
+        signedFor.assessAuthorized = { by: signedFor.author || "", on: "" };
         // The "Authorised by" line is a second timeline entry for the reader; it is NOT a second
         // sign-off, so it carries neither fields nor the signOff flag and the record ignores it.
-        try { addToTimeline("assessment", "Authorised by " + (st.author || "the doctor")); } catch (e) {}
+        try { addToTimeline("assessment", "Authorised by " + (signedFor.author || "the doctor"), null, false, null, null, signedFor); } catch (e) {}
+        if (st !== signedFor) return;   // another patient is open now: do not end THEIR consult
         endConsult();
       });
   }
@@ -6047,6 +6096,6 @@
   // support/debug screen) can read or wipe it without reaching into OPDEMR internals.
   G.SMD_SCRIBE_FEEDBACK = { list: scribeFeedbackRead, clear: function () { scribeFeedbackWrite([]); } };
 
-  G.OPDEMR = { openProfile: openProfile, close: close, kitHost: kitHost, _render: _render, _drugPickText: _drugPickText, _drugSuggest: scribeDrugSuggest, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _toggleFieldMic: toggleFieldMic, _endConsult: endConsult, _consultToER: consultToER, _askMaik: askMaik, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _voiceCoerce: voiceCoerce, _inferHistory: _inferHistory, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink, _rx2On: rx2On, _rx2Paper: rx2Paper, _rx2Lang: rx2Lang, _rx2PreviousVisit: rx2PreviousVisit, _rx2Draft: rx2Draft, _rx2DraftForPatient: rx2DraftForPatient, _rx2CheckLines: rx2CheckLines, _rx2Favs: rx2Favs, _rx2SaveFav: rx2SaveFav, _rx2TrExact: rx2TrExact, _rx2InstrFor: rx2InstrFor, _rx2TranslatedBlock: rx2TranslatedBlock, _rx2PanelHtml: rx2PanelHtml, _rx2SaveTicked: rx2SaveTicked, _rx2LoadRepeat: rx2LoadRepeat, _rx2InsertFav: rx2InsertFav, _rx2InsertTemplate: rx2InsertTemplate, _rx2MakeLine: rx2MakeLine, _rx2ParseDateTime: rx2ParseDateTime, _rx2SetLineText: rx2SetLineText, _rx2PickChoice: rx2PickChoice, _rx2LoadLangs: rx2LoadLangs, _rx2Effective: rx2Effective }
-  if (typeof module !== "undefined" && module.exports) module.exports = { kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _inferHistory: _inferHistory, _voiceCoerce: voiceCoerce, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink, _rx2On: rx2On, _rx2Paper: rx2Paper, _rx2Lang: rx2Lang, _rx2PreviousVisit: rx2PreviousVisit, _rx2Draft: rx2Draft, _rx2DraftForPatient: rx2DraftForPatient, _rx2CheckLines: rx2CheckLines, _rx2Favs: rx2Favs, _rx2SaveFav: rx2SaveFav, _rx2TrExact: rx2TrExact, _rx2InstrFor: rx2InstrFor, _rx2TranslatedBlock: rx2TranslatedBlock, _rx2PanelHtml: rx2PanelHtml, _rx2SaveTicked: rx2SaveTicked, _rx2LoadRepeat: rx2LoadRepeat, _rx2InsertFav: rx2InsertFav, _rx2InsertTemplate: rx2InsertTemplate, _rx2MakeLine: rx2MakeLine }
+  G.OPDEMR = { openProfile: openProfile, close: close, kitHost: kitHost, _render: _render, _drugPickText: _drugPickText, _drugSuggest: scribeDrugSuggest, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _toggleFieldMic: toggleFieldMic, _endConsult: endConsult, _consultToER: consultToER, _askMaik: askMaik, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _submitPrescribe: submitPrescribe, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _voiceCoerce: voiceCoerce, _inferHistory: _inferHistory, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink, _rx2On: rx2On, _rx2Paper: rx2Paper, _rx2Lang: rx2Lang, _rx2PreviousVisit: rx2PreviousVisit, _rx2Draft: rx2Draft, _rx2DraftForPatient: rx2DraftForPatient, _rx2CheckLines: rx2CheckLines, _rx2Favs: rx2Favs, _rx2SaveFav: rx2SaveFav, _rx2TrExact: rx2TrExact, _rx2InstrFor: rx2InstrFor, _rx2TranslatedBlock: rx2TranslatedBlock, _rx2PanelHtml: rx2PanelHtml, _rx2SaveTicked: rx2SaveTicked, _rx2LoadRepeat: rx2LoadRepeat, _rx2InsertFav: rx2InsertFav, _rx2InsertTemplate: rx2InsertTemplate, _rx2MakeLine: rx2MakeLine, _rx2ParseDateTime: rx2ParseDateTime, _rx2SetLineText: rx2SetLineText, _rx2PickChoice: rx2PickChoice, _rx2LoadLangs: rx2LoadLangs, _rx2Effective: rx2Effective }
+  if (typeof module !== "undefined" && module.exports) module.exports = { kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _submitPrescribe: submitPrescribe, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _inferHistory: _inferHistory, _voiceCoerce: voiceCoerce, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink, _rx2On: rx2On, _rx2Paper: rx2Paper, _rx2Lang: rx2Lang, _rx2PreviousVisit: rx2PreviousVisit, _rx2Draft: rx2Draft, _rx2DraftForPatient: rx2DraftForPatient, _rx2CheckLines: rx2CheckLines, _rx2Favs: rx2Favs, _rx2SaveFav: rx2SaveFav, _rx2TrExact: rx2TrExact, _rx2InstrFor: rx2InstrFor, _rx2TranslatedBlock: rx2TranslatedBlock, _rx2PanelHtml: rx2PanelHtml, _rx2SaveTicked: rx2SaveTicked, _rx2LoadRepeat: rx2LoadRepeat, _rx2InsertFav: rx2InsertFav, _rx2InsertTemplate: rx2InsertTemplate, _rx2MakeLine: rx2MakeLine }
 })();

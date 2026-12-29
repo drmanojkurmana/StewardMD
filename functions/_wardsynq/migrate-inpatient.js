@@ -30,7 +30,8 @@ import { VersionConflictError } from "./repository.js";
 import { resolveClinicalActor } from "./actor.js";
 import { RecordService, ListCeilingError } from "./service.js";
 import { AuthError, PermissionError } from "../_connect/permission.js";
-import { vitalsToObservations, VITAL_CODES, displayUnit } from "./migrate-vitals.js";
+import { vitalsToObservations, VITAL_CODES, PAEDIATRIC_CODES, displayUnit } from "./migrate-vitals.js";
+import { pewsApplies } from "../../wardsynq/wardsynq-pews.js";
 import { patientIdForMrn, admissionIdFor } from "./opd-identity.js";
 import { recordOverrides } from "./override-analytics.js";
 import { resolveFormulary, formularyStatus } from "./formulary.js";
@@ -69,6 +70,8 @@ async function verifyApprovalRef(svc, ref, drug, ctx) {
 import { isActive as emergencyIsActive } from "./emergency-mode.js";
 import { compileAdvisories, evaluateAdvisories } from "./advisories.js";
 import { getWardByName, getBedByName, updateBed, listWards, listBeds, listDepartments, getOrg } from "../_opd_org_store.js";
+import { wardClass, nextStayClass } from "./ward-class.js";
+import { endDeviceLinks } from "./migrate-device.js";
 import { expectedDischargeMap, eddStatus, hospitalToday } from "./expected-discharge.js";
 
 const IPD = "IPD";
@@ -188,6 +191,13 @@ async function admitPatient(request, env, ctx) {
   const { svc, resolved, error } = await openService(request, env, ctx, "record:write");
   if (error) return { ...base, ...error, written: 0 };
 
+  /* No unit named by the person admitting (the form's "General ward"): a ward the hospital has typed as intensive care,
+   * maternity, paediatrics or NICU says which stay this is. A unit the person named is theirs and stands. */
+  if (!ADMISSION_CLASSES.includes(str(ctx.admission && ctx.admission.class).toUpperCase())) {
+    const known = await wardClass(env, ctx.orgId, candidate.location.ward, ctx.wsqCfg);
+    if (known.cls && !known.isDefault) candidate.class = known.cls;
+  }
+
   let current;
   try { current = await svc.get("Encounter", candidate.id); }
   catch (e) { return { ...base, ok: false, status: 502, error: "record_read_failed", detail: str(e && e.message), written: 0 }; }
@@ -251,7 +261,10 @@ async function admitPatient(request, env, ctx) {
       const w = await getWardByName(env, ctx.orgId, candidate.location.ward).catch(() => null);
       if (w) { const b = await getBedByName(env, ctx.orgId, w.id, candidate.location.bed).catch(() => null); await occupyMasterBed(env, b, resolved.actor.id); }
     }
-    return { ...base, ok: true, written: 1, encounterId: candidate.id, patientId: candidate.patientId, version: out.record.version, replayed: out.replayed, actor: resolved.actor.id, role: resolved.role, ...(admissionOverride ? { emergencyOverride: admissionOverride } : {}) };
+    // Coming in from the emergency department or another bed: a monitor linked there stays there.
+    const stayed = current && str(current.location && current.location.ward) === candidate.location.ward && str(current.location && current.location.bed) === str(candidate.location.bed);
+    const devices = out.replayed || stayed ? {} : await endDeviceLinks(svc, { patientId: candidate.patientId, by: resolved.actor.id, reason: `patient admitted to ${candidate.location.ward}` });
+    return { ...base, ok: true, written: 1, encounterId: candidate.id, patientId: candidate.patientId, stayClass: candidate.class, ...devices, version: out.record.version, replayed: out.replayed, actor: resolved.actor.id, role: resolved.role, ...(admissionOverride ? { emergencyOverride: admissionOverride } : {}) };
   } catch (e) {
     if (candidate.location.bed) await releaseBedClaim(svc, candidate);
     return { ...base, ...writeFailure(e, { encounterId: candidate.id, written: 0, actor: resolved.actor.id }) };
@@ -526,10 +539,12 @@ async function listWard(request, env, ctx) {
   const patients = open.map((e) => {
     const p = byId.get(e.patientId) || null;
     return {
-      encounterId: e.id, patientId: e.patientId, class: e.class,
+      encounterId: e.id, patientId: e.patientId, class: e.class, classBeforeIcu: e.classBeforeIcu || null,
       // What a human on the ward actually reads. Null rather than invented when the chart has none.
       name: (p && (p.name || p.display)) || null,
       mrn: (p && p.mrn) || null,
+      // Scored on the children's chart, so the vitals form asks for breathing effort and capillary refill. No age sent.
+      pews: !!p && pewsApplies(p),
       ward: (e.location && e.location.ward) || null, bed: (e.location && e.location.bed) || null,
       department: (e.location && deptOf.get(e.location.ward)) || null,
       admittedAt: e.periodStart || null, attendingId: e.attendingId || null, version: e.version,
@@ -950,8 +965,9 @@ function sameBed(a, b) {
 }
 
 /**
- * Moves an admitted patient to another ward or bed.
- * ctx: { migration, encounterId, ward, bed, reason?, movedAt?, actorDeps, recordDeps }
+ * Moves an admitted patient to another ward or bed. The stay's class follows the destination ward's type
+ * (ward-class.js), and every device linked to the patient is unlinked (migrate-device.js): both said on the answer.
+ * ctx: { migration, encounterId, ward, bed, reason?, movedAt?, statedClass?, wsqCfg?, actorDeps, recordDeps }
  */
 async function transferPatient(request, env, ctx) {
   const mig = ctx.migration;
@@ -1029,8 +1045,13 @@ async function transferPatient(request, env, ctx) {
 
   const from = { ward: (current.location && current.location.ward) || null, bed: (current.location && current.location.bed) || null };
   const movedAt = str(ctx.movedAt) || new Date().toISOString();
+  const stated = str(ctx.statedClass).toUpperCase();
+  const stay = nextStayClass({
+    current, known: await wardClass(env, ctx.orgId, ward, ctx.wsqCfg),
+    stated: ADMISSION_CLASSES.includes(stated) ? stated : null, sameWard: str(from.ward).toLowerCase() === ward.toLowerCase(),
+  });
   const next = Encounter({
-    id: current.id, patientId: current.patientId, class: current.class, status: current.status,
+    id: current.id, patientId: current.patientId, class: stay.cls, status: current.status,
     identifiers: current.identifiers,
     location: { facilityId: (current.location && current.location.facilityId) || null, ward, bed: bed || null },
     periodStart: current.periodStart, periodEnd: current.periodEnd || null,
@@ -1043,6 +1064,8 @@ async function transferPatient(request, env, ctx) {
   next.movedAt = movedAt;
   next.movedBy = resolved.actor.id;
   next.movedFrom = from;
+  if (stay.classBeforeIcu) next.classBeforeIcu = stay.classBeforeIcu;
+  if (stay.cls !== current.class) next.classChangedFrom = current.class;
   const why = str(ctx.reason);
   if (why) next.moveReason = why;
   if (transferOverride) next.emergencyOverride = transferOverride;
@@ -1058,7 +1081,9 @@ async function transferPatient(request, env, ctx) {
         if (w) { const b = await getBedByName(env, ctx.orgId, w.id, bed).catch(() => null); await occupyMasterBed(env, b, resolved.actor.id); }
       }
     }
-    return { ...base, ok: true, written: 1, encounterId, patientId: current.patientId, from, to, movedAt, version: out.record.version, actor: resolved.actor.id, role: resolved.role, ...(transferOverride ? { emergencyOverride: transferOverride } : {}) };
+    const devices = await endDeviceLinks(svc, { patientId: current.patientId, by: resolved.actor.id, reason: `patient moved to ${ward}${bed ? `, bed ${bed}` : ""}` });
+    return { ...base, ok: true, written: 1, encounterId, patientId: current.patientId, from, to, movedAt,
+      stayClass: stay.cls, stayClassBefore: current.class, stayClassKept: stay.kept, ...devices, version: out.record.version, actor: resolved.actor.id, role: resolved.role, ...(transferOverride ? { emergencyOverride: transferOverride } : {}) };
   } catch (e) {
     if (bed && bedClaimIdFor(from.ward, from.bed) !== bedClaimIdFor(ward, bed)) await releaseBedClaim(svc, { id: encounterId, location: to });
     return { ...base, ...writeFailure(e, { encounterId, written: 0, actor: resolved.actor.id }) };
@@ -1255,7 +1280,7 @@ async function bedBoard(request, env, ctx) {
  * flowsheet two cards below was already rendering "SYSTOLIC BLOOD PRESSURE" from this same source.
  * A code that is not in the table keeps its code - never a name this file invented for it. */
 const OBSERVATION_NAME = Object.freeze(Object.fromEntries(
-  Object.values(VITAL_CODES).filter((v) => v && v.code).map((v) => [v.code, v.display]),
+  [...Object.values(VITAL_CODES), ...Object.values(PAEDIATRIC_CODES)].filter((v) => v && v.code).map((v) => [v.code, v.display]),
 ));
 
 /* A PERSON'S NAME, NOT THE ID THE SYSTEM FILES THEM UNDER.

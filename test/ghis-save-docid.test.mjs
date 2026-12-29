@@ -249,16 +249,15 @@ test("CREATE: doc_id 0 needs a patient, a visit, AND a confirmed activation", ()
    * the ONLY thing deciding which chart a create lands in, so naming an episode proves nothing.
    * Only a Searchnew that actually returned 2xx does. */
   const save = GHIS.slice(GHIS.indexOf("export async function saveAssessment"), GHIS.indexOf("export async function onRequest"));
-  assert.match(save, /const canCreate = !!\(mr && attachTo && epiActivated\)/,
-    "a create needs both ids and a confirmed activation");
-  assert.match(save, /&& !clientDoc && !canCreate\)/, "…and only then is the refusal still correct");
-  assert.match(save, /const attachTo = String\(body\.episodeId \|\| ''\) \|\| epiUsed/,
-    "the visit may have come from the roster lookup rather than the caller");
+  /* Tightened again 2026-12-29: a record id from the client no longer waives the opened visit.
+   * Behaviour is driven against a fake GHIS in ghis-visit-confirmed.test.mjs. */
+  assert.match(save, /if \(!\(mr && epiUsed && epiActivated\) && \(formEmpty \|\| !formPid\)\)/,
+    "a write needs a patient, a visit and a confirmed activation");
   /* MEASURED against the live server, 2026-08-26: HTTP 200 proves nothing. An unauthenticated
    * session and a working one BOTH answered 200 to Searchnew - the first a redirect stub, the
    * second the patient's own page. A guard on the status alone could not fail. What separates them
    * is the body echoing the MR that was activated (13 occurrences vs 0). */
-  assert.match(save, /const echoed = String\(\(a && a\.body\) \|\| ''\)\.indexOf\(mr\) !== -1/,
+  assert.match(save, /const echoed = pageNamesPatient\(a && a\.body, mr\)/,
     "activation is confirmed by the response naming the patient, not by the status");
   assert.match(save, /epiActivated = !!\(a && a\.status >= 200 && a\.status < 300 && echoed\)/,
     "both the transport AND the identity must agree");
@@ -295,7 +294,7 @@ test("UPDATE is untouched: a form that HAS the ids still passes them through", (
   // Both writes are guarded on the field being ABSENT, so a populated form value survives.
   assert.match(save, /if \(!all\['assessment\.patient_id'\]\) all\['assessment\.patient_id'\] = ''/);
   assert.match(save, /if \(!all\['assessment\.episode_id'\]\) all\['assessment\.episode_id'\] = ''/);
-  assert.match(save, /if \(!all\['assessment\.Initial_Assessment_doc_id'\] && body\.docId/,
+  assert.match(save, /if \(formEmpty && clientDoc\) all\['assessment\.Initial_Assessment_doc_id'\] = clientDoc/,
     "the doc id keeps its client fallback — that one IS still read back from the form");
 });
 
@@ -310,7 +309,7 @@ test("the patient-mismatch abort still fires, and still runs BEFORE the payload 
 
 test("CREATE: the response says whether it created or updated", () => {
   const save = GHIS.slice(GHIS.indexOf("export async function saveAssessment"), GHIS.indexOf("export async function onRequest"));
-  assert.match(save, /const mode = \(formDoc && String\(formDoc\) !== '0'\) \|\| clientDoc \? 'update' : 'create'/);
+  assert.match(save, /const mode = !formEmpty \|\| clientDoc \? 'update' : 'create'/);
 });
 
 test("REFUSAL still stands when there is nothing to attach to", () => {
@@ -363,7 +362,7 @@ test("LOCK: authorising is spelled out as irreversible, and re-authorising is bl
   assert.match(fn, /already authorised/, "no double sign-off");
   assert.match(fn, /Save the assessment first/, "and nothing to sign off before a save");
   assert.match(fn, /LOCKED/, "the confirm says plainly that it cannot be edited afterwards");
-  assert.match(fn, /st\.assessAuthorized = \{/, "the lock is reflected immediately on success");
+  assert.match(fn, /signedFor\.assessAuthorized = \{/, "the lock is reflected immediately on success");
 });
 
 test("AUTHORISE: the server calls GHIS's real sign-off endpoint", () => {

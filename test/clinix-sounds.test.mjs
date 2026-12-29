@@ -332,6 +332,61 @@ for (const c of COURSES) {
   });
 }
 
+
+test("automatic reading: starts on lesson open and step change, stop silences one step, questions silent", async () => {
+  SND._reset(); localStorage.removeItem(SND.COURSES.heart.key);
+  const says = [], resolvers = [];
+  let unlocks = 0, stops = 0;
+  globalThis.SMD_SPEAK = {
+    load: () => {}, unlock: () => { unlocks++; }, stop: () => { stops++; },
+    say: (text, opts) => { says.push({ text, natural: !!(opts && opts.natural) }); return new Promise((r) => resolvers.push(r)); }
+  };
+  try {
+    const lesson = { id: "hs01", title: "Normal heart sounds", category: "Start here",
+      key_points: ["S1 then S2"], key_points_easy: ["Lub then dub"], timing: "S1 systole S2 diastole",
+      steps: [
+        { id: "s1", type: "text", title: "Two sounds", sentences: ["S1 is lub."], sentences_easy: ["The first sound is lub."] },
+        { id: "s2", type: "listen", title: "Hear it", cue: "Listen now.", cue_easy: "Listen now.", listen_for: "lub dub", listen_for_easy: "lub dub",
+          audio: { src: "clinix/heart-sounds/audio/hs01/x.mp4", dur: 5, peaks: "0123", markers: [] } },
+        { id: "s3", type: "question", title: "Name this sound", cue: "What is it?", options: ["Normal", "Murmur"], answer: "Normal",
+          audio: { src: "clinix/heart-sounds/audio/hs01/y.mp4", dur: 5, peaks: "0123", markers: [] } }
+      ],
+      quiz: [{ question: "S1 is?", options: ["Lub", "Dub"], answer_index: 0, explanation: "S1 is lub." }] };
+    SND._state().DATA.heart = { index: { lessons: [{ id: "hs01", title: lesson.title }], glossary: [] }, lessons: { hs01: lesson }, pending: {} };
+    const { host, ctx } = harness();
+    ctx.go("hs");
+    SND.act("cx-snd-open", btn({ "data-id": "hs01" }), ctx);
+    await settle();
+    assert.ok(unlocks >= 1, "the entry tap unlocks audio");
+    assert.equal(says.length, 1, "reading starts on lesson start, no tap on the pill");
+    assert.match(says[0].text, /Two sounds.*first sound is lub/);
+    assert.equal(says[0].natural, true, "PrepNucleus Voice mode reader");
+    ctx.repaint();
+    assert.match(host.innerHTML, /Stop reading/);
+    assert.equal(says.length, 1, "a repaint never restarts the step");
+    SND.act("cx-snd-read", btn({}), ctx);           // Stop reading
+    assert.ok(stops >= 1);
+    ctx.repaint();
+    assert.equal(says.length, 1, "stopping does not immediately restart the same step");
+    SND.act("cx-snd-next", btn({}), ctx);           // listen step reads, then its recording plays
+    assert.equal(says.length, 2);
+    assert.match(says[1].text, /Hear it.*Listen for\. lub dub/);
+    resolvers.at(-1)(); await settle();
+    assert.equal(SND._state().cur.src, lesson.steps[1].audio.src, "recording plays after the read, never over it");
+    SND.act("cx-snd-next", btn({}), ctx);           // question step: silence
+    assert.equal(says.length, 2, "question steps are never read");
+    SND.act("cx-snd-prev", btn({}), ctx);           // Back reads again
+    assert.equal(says.length, 3, "Back reads the step again");
+    SND.act("cx-snd-next", btn({}), ctx);
+    SND.act("cx-snd-next", btn({}), ctx);           // What to remember
+    assert.match(host.innerHTML, /What to remember/);
+    assert.equal(says.length, 4);
+    assert.match(says[3].text, /What to remember\. Lub then dub/);
+    SND.act("cx-snd-quiz", btn({}), ctx);
+    assert.equal(says.length, 4, "the quiz is never read");
+  } finally { delete globalThis.SMD_SPEAK; SND._reset(); }
+});
+
 /* ---------- 4. wiring ---------- */
 test("flags exist and default on", () => {
   const f = read("clinix-flags.js");

@@ -107,9 +107,9 @@
   /* ---------- home: the goal card ---------- */
   function ring(frac, size, stroke, id) {
     var r = (size - stroke) / 2, C = 2 * Math.PI * r, f = Math.max(0, Math.min(1, frac)), off = (C * (1 - f)).toFixed(1);
-    return '<svg class="gl-ring" viewBox="0 0 ' + size + " " + size + '" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset=".6" stop-color="#f6c453"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs>' +
+    return '<svg class="gl-ring" viewBox="0 0 ' + size + " " + size + '" aria-hidden="true">' +
       '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" class="gl-tr" stroke-width="' + stroke + '"/>' +
-      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" class="gl-ar" stroke="url(#' + id + ')" stroke-width="' + stroke + '" style="--c:' + C.toFixed(1) + ";--o:" + off + '"/></svg>';
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" class="gl-ar" stroke="#111c44" stroke-width="' + stroke + '" style="--c:' + C.toFixed(1) + ";--o:" + off + '"/></svg>';
   }
   function cardHtml(h) {
     if (h) H = h;
@@ -129,11 +129,11 @@
     var t = today() || { pts: 0, goal: 50, week: 0, run: 0 }, frac = t.goal ? t.pts / t.goal : 0, met = t.pts >= t.goal;
     var tierName = (TIERS.filter(function (x) { return x.v === t.goal; })[0] || TIERS[1]).k;
     return '<div class="gl-top">' +
-      '<button type="button" class="gl-ringb' + (met ? " met" : "") + '" data-act="gl-goal" aria-label="' + t.pts + " of " + t.goal + ' points today. Change daily goal">' + ring(frac, 112, 11, "glGrad") +
-      '<span class="gl-mid"><b class="gl-n" data-to="' + t.pts + '">' + t.pts + '</b><small>of ' + t.goal + "</small></span>" + (met ? '<span class="gl-tick" aria-hidden="true">' + tick() + "</span>" : "") + "</button>" +
+      '<button type="button" class="gl-ringb' + (met ? " met" : "") + '" data-act="gl-goal" aria-label="' + t.pts + " of " + t.goal + ' points today. Change daily goal">' + ring(frac, 96, 6, "glGrad") +
+      '<span class="gl-mid"><b class="gl-n" data-to="' + t.pts + '">' + t.pts + '</b><small>of ' + t.goal + "</small></span></button>" +
       '<div class="gl-side"><p class="gl-k">' + (met ? "Goal hit" : "Daily goal") + " · " + esc(tierName) + "</p>" +
       '<p class="gl-t">' + (met ? "Every point now lifts your league rank" : Math.max(0, t.goal - t.pts) + " points to go") + "</p>" +
-      '<div class="gl-chips">' + (t.run >= 1 ? '<span class="gl-chip fire">' + flame() + t.run + (t.run === 1 ? " day" : " days") + "</span>" : "") + '<span class="gl-chip">' + fmt(t.week) + " this week</span></div>" +
+      '<p class="gl-meta">' + (t.run >= 1 ? t.run + (t.run === 1 ? " day streak" : " days streak") + " \u00b7 " : "") + fmt(t.week) + " this week</p>" +
       '<button type="button" class="gl-go" data-act="solvenext">' + play() + (t.pts ? "Continue" : "Start") + "</button></div></div>" +
       leagueLine();
   }

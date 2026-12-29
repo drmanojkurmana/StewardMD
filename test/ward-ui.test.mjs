@@ -791,6 +791,7 @@ test("FLOWSHEET: an empty hour is a plain dash, never a value that looks recorde
     ] },
     news2: { ok: true, tool: "NEWS2", score: { scorable: false, reason: "Not enough recorded to score." } },
   }));
+  assert.doesNotMatch(html, /Nothing here pages anyone/, "no longer true: saving a high score alerts the clinicians on duty");
   assert.match(html, /Systolic BP/);
   assert.match(html, /118 mmHg/);
   assert.match(html, /Not enough recorded to score\./);
