@@ -63,7 +63,7 @@ test("problem first: every specialty story shows the mistake, then a sourced num
     assert.deepEqual(ids.slice(0, 4), ["s0", "miss", "stat", "fix"], s);
     const sc = T.specScenes(s, "resident"), st = sc[2], fx = sc[3];
     assert.ok(st.broken && fx.spark && st.shape === fx.shape, s + ": the number cracks the shape, the fix re-forms it");
-    assert.ok(st.count > 0 && /^Source: \S/.test(st.src), s + ": a number with its source");
+    assert.ok(st.count > 0 && /^Reference: \S/.test(st.src), s + ": a number with its source");
     const em = /<em>([^<]+)<\/em>/.exec(st.lines[0]); assert.ok(em, s + ": the number is in the line");
     assert.equal(em[1], (st.dec ? st.count.toFixed(st.dec) : ST.fmtIN(st.count)) + st.unit, s + ": counts up to what it says");
     assert.equal(st.hap, "scatter"); assert.equal(fx.hap, "bloom");
@@ -74,7 +74,7 @@ test("problem first: every specialty story shows the mistake, then a sourced num
 test("tool stories with a number put it before the fix, sourced", () => {
   for (const a of Object.keys(T.FSTAT)) {
     const sc = T.featureScenes(a), i = sc.findIndex((x) => x.id === "stat");
-    assert.equal(i, 1, a); assert.ok(/^Source: \S/.test(sc[i].src), a); assert.ok(sc[i + 1].spark, a);
+    assert.equal(i, 1, a); assert.ok(/^Reference: \S/.test(sc[i].src), a); assert.ok(sc[i + 1].spark, a);
   }
 });
 test("MaiK: no zero-percent claim; it checks claims against its library", () => {

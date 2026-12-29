@@ -642,7 +642,7 @@ test("cards: due queue from FSRS (due first, then new), grading Good or Again un
   assert.equal(q[0].id, "c_0", "the due card comes first");
   assert.ok(!q.some((c) => c.id === "c_1"), "a card not yet due is not shown");
   assert.equal(CARDS.dueQueue(cards, store, 101, C, { all: true }).length, 14 - 1);
-  assert.equal(CARDS.srcLine(cards[0]), "From your source: Iron", "heading only: the app shows no page numbers");
+  assert.equal(CARDS.srcLine(cards[0]), "From your material: Iron", "heading only: the app shows no page numbers");
   assert.equal(CARDS.srcLine({ src: { p: [3, 4], h: "" } }), "");
   assert.equal(CARDS.nextDueText(store, cards, 100), "Next cards are due tomorrow.");
 });

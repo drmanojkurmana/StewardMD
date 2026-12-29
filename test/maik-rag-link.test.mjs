@@ -195,7 +195,7 @@ test("the toggle renders as a real switch with the app's own markup and an acces
   E.setRagLinked(false);
   const off = E.ragLinkHTML();
   assert.match(off, /aria-checked="false"/);
-  assert.match(off, /shows no sources/, "off: says what it costs");
+  assert.match(off, /shows no references/, "off: says what it costs");
   assert.doesNotMatch(off, /Disconnected/);
   assert.doesNotMatch(off, /class="smd-nav-sw on"/, "off state is not painted as on");
 });

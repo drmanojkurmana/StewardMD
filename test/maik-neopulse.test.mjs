@@ -323,7 +323,7 @@ test("NeoPulse footer discLabel says web-sourced only when web answer shown, and
   assert.equal(E.discLabel(), "On-device \u00b7 NeoPulse (web-sourced), verify independently");
 
   E.syncDisc("none");
-  assert.equal(E.discLabel(), "On-device \u00b7 NeoPulse found no web source");
+  assert.equal(E.discLabel(), "On-device \u00b7 NeoPulse found no web reference");
 
   E.syncDisc("local");
   assert.ok(!/web-sourced/i.test(E.discLabel()), "bypassed local turn does not claim web-sourced: " + E.discLabel());

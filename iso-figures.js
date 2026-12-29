@@ -11,7 +11,7 @@
    Node: module.exports = the pure helpers (test/iso-figures.test.mjs). */
 (function (G) {
   "use strict";
-  var V = "iso3";
+  var V = "iso4";
   var NUM = /(-?\d*\.?\d+(?:e[-+]?\d+)?)/;
 
   /* ================= pure helpers ================= */

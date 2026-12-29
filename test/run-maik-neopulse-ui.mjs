@@ -9,7 +9,7 @@
  *   6. Depth chip (Short -> 250, Detailed -> 800) controls webPolish nPredict.
  *   7. Follow-up after ESBL turn sends history containing ESBL to researchSnippets.
  *   8. Attached case & attached image skip web calls and render normal local answer + one-line notice.
- *   9. Search error / no-trusted / offline show plain card ("No trusted web source found, so I did not guess." / "No internet..."), 44px "Answer from MaiK's own knowledge" button, ZERO auto Llama calls, footer "On-device · NeoPulse found no web source"; clicking the button bypasses NeoPulse once without turning off the switch.
+ *   9. Search error / no-trusted / offline show plain card ("No trusted web reference found, so I did not guess." / "No internet..."), 44px "Answer from MaiK's own knowledge" button, ZERO auto Llama calls, footer "On-device · NeoPulse found no web reference"; clicking the button bypasses NeoPulse once without turning off the switch.
  *
  * USAGE: node test/run-maik-neopulse-ui.mjs
  */
@@ -394,7 +394,7 @@ try {
   ok(caseState.netLen === 0, "Attached case makes ZERO web calls");
   ok(/NeoPulse skipped for attached patient case/i.test(caseState.notice), "Attached case shows one-line notice (got: " + caseState.notice + " | txt: " + caseState.txt.slice(0, 260) + ")");
 
-  // 7. No trusted web source -> plain no-guess card + 44px button + ZERO auto Llama calls + footer "found no web source"
+  // 7. No trusted web source -> plain no-guess card + 44px button + ZERO auto Llama calls + footer "found no web reference"
   await ev(`
     window.__netCalls = [];
     window.__llamaCalls = [];
@@ -429,7 +429,7 @@ try {
   ok(noTrustState.llamaLen === 0, "No-trusted makes ZERO Llama.generate calls (no guessing)");
   ok(noTrustState.btnText === "Answer from MaiK's own knowledge", "Button has exact label (got: " + noTrustState.btnText + ")");
   ok(noTrustState.btnH >= 44 && noTrustState.btnW >= 44, `Fallback button >=44px target (${noTrustState.btnW}x${noTrustState.btnH})`);
-  ok(noTrustState.disc === "On-device \u00b7 NeoPulse found no web source", "Footer says 'On-device · NeoPulse found no web source' (got: " + noTrustState.disc + ")");
+  ok(noTrustState.disc === "On-device \u00b7 NeoPulse found no web reference", "Footer says 'On-device · NeoPulse found no web reference' (got: " + noTrustState.disc + ")");
 
   // Screenshot of no-result card in light & dark mode at 390px
   const shotCardLight = await call("Page.captureScreenshot", { format: "png" });
@@ -468,7 +468,7 @@ try {
   ok(!/web-sourced/i.test(bypassState.disc), "Bypassed turn footer does not claim web-sourced (got: " + bypassState.disc + ")");
   ok(bypassState.npSaved === "1", "Saved NeoPulse switch stays ON (smd_maik_neopulse=" + bypassState.npSaved + ")");
 
-  // 7c. Search error (HTTP 500) -> same no-guess card + ZERO Llama calls + footer "found no web source"
+  // 7c. Search error (HTTP 500) -> same no-guess card + ZERO Llama calls + footer "found no web reference"
   await ev(`
     window.__netCalls = [];
     window.__llamaCalls = [];
@@ -493,7 +493,7 @@ try {
     });
   `));
   ok(errCard.llamaLen === 0 && errCard.hasBtn && /No trusted web reference found, so I did not guess\./.test(errCard.txt), "Search error shows no-guess card with zero auto Llama calls");
-  ok(errCard.disc === "On-device \u00b7 NeoPulse found no web source", "Search error footer says 'On-device · NeoPulse found no web source'");
+  ok(errCard.disc === "On-device \u00b7 NeoPulse found no web reference", "Search error footer says 'On-device · NeoPulse found no web reference'");
 
   // 8. Attached image skips web + shows one-line notice
   await ev(`
@@ -553,7 +553,7 @@ try {
     });
   `));
   ok(offState.netLen === 0 && offState.llamaLen === 0 && offState.hasBtn && /No internet/i.test(offState.txt), "Offline shows 'No internet' card with zero fetch and zero auto Llama calls (got: " + offState.txt + ")");
-  ok(offState.disc === "On-device \u00b7 NeoPulse found no web source", "Offline footer says 'On-device · NeoPulse found no web source'");
+  ok(offState.disc === "On-device \u00b7 NeoPulse found no web reference", "Offline footer says 'On-device · NeoPulse found no web reference'");
 
   // 10. Task 7: Non-medical questions refused locally BEFORE web/Llama call
   for (const nonMed of ["Who is cm of Tamil Nadu", "Did delimitation bill pass", "best biryani in Hyderabad"]) {

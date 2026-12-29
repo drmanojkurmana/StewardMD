@@ -160,10 +160,10 @@ test("capnography: transit time = line volume / sampling flow", () => {
 
 test("wiring: index.html, product page and the five host modules", () => {
   const index = read("index.html");
-  assert.match(index, /<script src="\/iso-figures\.js\?v=iso3" defer><\/script>/);
+  assert.match(index, /<script src="\/iso-figures\.js\?v=iso4" defer><\/script>/);
   assert.ok(!/src="\/iso-fig-/.test(index), "no figure in the core bundle");
-  assert.match(read("iso-figures.js"), /var V = "iso3"/);
-  assert.match(read("product/index.html"), /data-smd-iso="circle-system"[\s\S]*\/iso-figures\.js\?v=iso3/);
+  assert.match(read("iso-figures.js"), /var V = "iso4"/);
+  assert.match(read("product/index.html"), /data-smd-iso="circle-system"[\s\S]*\/iso-figures\.js\?v=iso4/);
   const nk = read("narke-explore-ui.js");
   assert.match(nk, /SMD_ISO\.slot\("circle-system", \{ controls: false/);
   assert.match(nk, /SMD_ISO\.set\("circle-system"/);
