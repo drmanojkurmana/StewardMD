@@ -15,8 +15,104 @@
   window.__ghisWardLoaded = true;
   function wIco(n){ return (window.ICONS && ICONS.get) ? ICONS.get(n) : ""; }
 
-  var CSS = "#ghisPanel {\n  position: fixed; inset: 0; z-index: 18000;\n  background: var(--paper, #ffffff); display: flex; flex-direction: column;\n  transform: translateX(100%);\n  transition: transform 0.3s cubic-bezier(.4,0,.2,1);\n}\n#ghisPanel.open { transform: translateX(0); }\n.ghis-header {\n  display: flex; align-items: center; gap: 10px;\n  padding: calc(14px + env(safe-area-inset-top)) 16px 14px; border-bottom: 1px solid var(--line, #e2e8f0);\n  background: var(--panel, #f8fafc); flex-shrink: 0;\n}\n.ghis-back { background: none; border: none; cursor: pointer; font-size: 20px; color: var(--teal, #14b8a6); padding: 4px 8px; }\n.ghis-title { flex: 1; font-size: 16px; font-weight: 700; color: var(--ink, #0f172a); display: flex; align-items: center; gap: 8px; }\n.ghis-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }\n.ghis-dot-off { background: #aaa; }\n.ghis-dot-on { background: #22c55e; box-shadow: 0 0 6px #22c55e88; }\n.ghis-refresh-btn { background: none; border: 1px solid var(--line, #e2e8f0); border-radius: 8px; cursor: pointer; font-size: 16px; color: var(--teal, #14b8a6); padding: 4px 10px; }\n.ghis-body { flex: 1; overflow-y: auto; padding: 16px; }\n.ghis-setup-card { background: var(--panel, #f8fafc); border: 1px solid var(--line, #e2e8f0); border-radius: 14px; padding: 20px; max-width: 480px; margin: 20px auto; }\n.ghis-setup-title { font-size: 15px; font-weight: 700; color: var(--ink, #0f172a); margin-bottom: 14px; }\n.ghis-setup-sub { font-size: 12px; color: var(--slate, #64748b); margin: -8px 0 14px; }\n.ghis-login-input { width: 100%; background: var(--paper, #ffffff); border: 1px solid var(--line, #e2e8f0); border-radius: 8px; color: var(--ink, #0f172a); font-size: 14px; padding: 11px; box-sizing: border-box; margin-bottom: 10px; }\n.ghis-login-input:focus { outline: none; border-color: var(--teal, #14b8a6); }\n.ghis-remember { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--slate, #64748b); margin-bottom: 4px; cursor: pointer; }\n.ghis-remember input { width: 15px; height: 15px; }\n.ghis-setup-steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }\n.ghis-step { font-size: 13px; color: var(--slate, #64748b); display: flex; gap: 10px; align-items: flex-start; }\n.ghis-step-num { background: var(--teal, #14b8a6); color: #fff; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }\n.ghis-step code { background: var(--paper, #ffffff); border: 1px solid var(--line, #e2e8f0); border-radius: 5px; padding: 1px 5px; font-size: 12px; color: var(--teal, #14b8a6); }\n.ghis-cookie-input { width: 100%; min-height: 80px; background: var(--paper, #ffffff); border: 1px solid var(--line, #e2e8f0); border-radius: 8px; color: var(--ink, #0f172a); font-size: 11px; padding: 8px; box-sizing: border-box; resize: vertical; font-family: monospace; }\n.ghis-connect-btn { margin-top: 10px; width: 100%; background: var(--teal, #14b8a6); color: #fff; border: none; border-radius: 10px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; }\n.ghis-connect-btn:hover { opacity: 0.88; }\n.ghis-setup-error { color: #ef4444; font-size: 12px; margin-top: 8px; min-height: 16px; }\n.ghis-logout-btn { background: none; border: 1px solid var(--line, #e2e8f0); border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--slate, #64748b); padding: 6px 10px; }\n.ghis-filter-row { display: flex; gap: 8px; margin-bottom: 8px; }\n.ghis-filter-input { flex: 1; background: var(--panel, #f8fafc); border: 1px solid var(--line, #e2e8f0); border-radius: 8px; color: var(--ink, #0f172a); padding: 8px 12px; font-size: 13px; }\n.ghis-filter-row2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; margin-bottom: 8px; }\n@media (min-width: 560px) { .ghis-filter-row2 { grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); } }\n.ghis-filter-sel { min-width: 0; background: var(--panel, #f8fafc); border: 1px solid var(--line, #e2e8f0); border-radius: 8px; color: var(--ink, #0f172a); padding: 8px 10px; font-size: 12.5px; cursor: pointer; }\n.ghis-filter-sel:focus { outline: none; border-color: var(--teal, #14b8a6); }\n.ghis-count { font-size: 12px; color: var(--slate, #64748b); margin: 0 2px 10px; font-weight: 600; }\n.ghis-pt-list { display: flex; flex-direction: column; gap: 8px; }\n.ghis-pt-card { background: var(--panel, #f8fafc); border: 1px solid var(--line, #e2e8f0); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: border-color 0.15s; }\n.ghis-pt-card:hover { border-color: var(--teal, #14b8a6); }\n.ghis-pt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }\n.ghis-pt-name { font-size: 14px; font-weight: 700; color: var(--ink, #0f172a); }\n.ghis-pt-status { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; white-space: nowrap; }\n.ghis-status-occupied { background: #dcfce7; color: #16a34a; }\n.ghis-status-bed { background: #fef9c3; color: #b45309; }\n.ghis-status-discharge { background: #fee2e2; color: #dc2626; }\n.ghis-status-other { background: var(--paper, #ffffff); color: var(--slate, #64748b); }\n.ghis-pt-meta { font-size: 12px; color: var(--slate, #64748b); margin-top: 4px; }\n.ghis-pt-dept { font-size: 12px; color: var(--teal, #14b8a6); font-weight: 600; margin-top: 2px; }\n.ghis-pt-actions { margin-top: 10px; }\n.ghis-pt-call { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--teal, #14b8a6); background: transparent; color: var(--teal, #14b8a6); font: 700 12px var(--sans, system-ui); padding: 7px 14px; border-radius: 8px; cursor: pointer; }\n.ghis-pt-call:active { transform: scale(0.96); }\n.ghis-pt-call:disabled { opacity: 0.5; }\n.ghis-pt-call svg { width: 15px; height: 15px; }\n.ghis-loading { text-align: center; color: var(--slate, #64748b); font-size: 13px; padding: 30px; }\n.ghis-empty { text-align: center; color: var(--slate, #64748b); font-size: 13px; padding: 30px; }\n/* Lab drawer */\n#ghisWard { position: relative; }\n.ghis-lab-drawer { position: fixed; inset: 0; background: var(--paper, #ffffff); z-index: 18001; display: flex; flex-direction: column; }\n.ghis-lab-header { display: flex; align-items: center; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; border-bottom: 1px solid var(--line, #e2e8f0); background: var(--panel, #f8fafc); flex-shrink: 0; }\n.ghis-back-sm { background: none; border: none; cursor: pointer; font-size: 14px; color: var(--teal, #14b8a6); font-weight: 700; padding: 4px 8px; }\n.ghis-lab-title { font-size: 14px; font-weight: 700; color: var(--ink, #0f172a); }\n.ghis-lab-body { padding: 14px 16px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }\n.ghis-lab-group { margin-bottom: 14px; }\n.ghis-lab-group-name { font-size: 12px; font-weight: 700; color: var(--teal, #14b8a6); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }\n.ghis-lab-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line, #e2e8f0); font-size: 13px; }\n.ghis-lab-test { color: var(--ink, #0f172a); }\n.ghis-lab-val { font-weight: 700; }\n.ghis-lab-val.abnormal { color: #ef4444; }\n.ghis-lab-date { font-size: 11px; color: var(--slate, #64748b); }\n.ghis-lab-empty { color: var(--slate, #64748b); font-size: 13px; text-align: center; padding: 20px; }\n.ghis-lab-count { font-size: 12px; color: var(--slate, #64748b); margin-bottom: 10px; }\n.ghis-lab-order { border: 1px solid var(--line, #e2e8f0); border-radius: 8px; padding: 10px 12px; margin-bottom: 6px; cursor: pointer; transition: background .12s; }\n.ghis-lab-order:hover { background: rgba(20,184,166,0.05); }\n.ghis-lab-order.open { border-color: var(--teal, #14b8a6); background: rgba(20,184,166,0.04); }\n.ghis-lab-order-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }\n.ghis-lab-order-name { font-weight: 600; font-size: 13px; color: var(--ink, #0f172a); }\n.ghis-lab-order-dept { font-size: 11px; color: var(--slate, #64748b); white-space: nowrap; }\n.ghis-lab-detail { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line, #e2e8f0); }\n.ghis-lab-detail-empty { color: var(--slate, #64748b); font-size: 12px; padding: 6px 0; }\n.ghis-lab-abx { font-size: 12px; color: var(--ink, #0f172a); background: rgba(20,184,166,0.06); border-radius: 6px; padding: 6px 8px; margin: 4px 0 8px; white-space: pre-wrap; }\n.ghis-lab-section-title { font-size: 13px; font-weight: 700; color: var(--ink, #0f172a); margin: 4px 0 10px; }\n.ghis-rad-order { border-color: rgba(99,102,241,0.35); }\n.ghis-rad-order:hover { background: rgba(99,102,241,0.05); }\n.ghis-rad-order.open { border-color: #6366f1; background: rgba(99,102,241,0.05); }\n.ghis-rad-meta { font-size: 11px; color: var(--slate, #64748b); margin-bottom: 6px; }\n.ghis-rad-report { font-size: 13px; line-height: 1.5; color: var(--ink, #0f172a); white-space: pre-wrap; }\n.ghis-rad-divider { height: 1px; background: var(--line, #e2e8f0); margin: 14px 0; }\n/* dark mode overrides */\nbody.dark .ghis-status-occupied { background: #14532d; color: #86efac; }\nbody.dark .ghis-status-bed { background: #451a03; color: #fcd34d; }\nbody.dark .ghis-status-discharge { background: #450a0a; color: #fca5a5; }\n\n.ghis-ward-fab {\n  position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); right: 20px; z-index: 17000;\n  display: inline-flex; align-items: center; gap: 6px;\n  padding: 10px 16px; border: none; border-radius: 999px; cursor: pointer;\n  background: var(--teal, #14b8a6); color: #fff; font-size: 14px; font-weight: 600;\n  box-shadow: 0 4px 14px rgba(0,0,0,0.18); font-family: inherit;\n}\n.ghis-ward-fab:hover { filter: brightness(1.05); }\n/* App-consistent header + control icons (SVG, no emoji) */\n#ghisPanel .ghis-header svg { width: 20px; height: 20px; }\n.ghis-back, .ghis-refresh-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; padding: 0; transition: transform .1s ease; }\n.ghis-back { border: 1px solid var(--line, #e2e8f0); background: var(--paper, #fff); color: var(--teal, #14b8a6); }\n.ghis-back:active, .ghis-refresh-btn:active, .ghis-logout-btn:active { transform: scale(0.93); }\n.ghis-title svg { width: 20px; height: 20px; color: var(--teal, #14b8a6); flex: 0 0 auto; }\n.ghis-flip { display: inline-flex; }\n.ghis-flip svg { transform: scaleX(-1); }\n.ghis-logout-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; }\n.ghis-logout-btn svg { width: 18px; height: 18px; }\n.ghis-back-sm { display: inline-flex; align-items: center; gap: 5px; }\n.ghis-back-sm svg { width: 15px; height: 15px; }\n";
-  var PANEL_HTML = "<div id=\"ghisPanel\">\n  <div class=\"ghis-header\">\n    <button class=\"ghis-back\" onclick=\"closeGHIS();try{window.SMD_showHome&&window.SMD_showHome()}catch(e){}\" aria-label=\"Back to home\">{{ic:back}}</button>\n    <div class=\"ghis-title\"><div class=\"ghis-ttl\"><b id=\"ghisTtl\">Ward Sync</b><small id=\"ghisSubTtl\"></small></div><span id=\"ghisConnDot\" class=\"ghis-dot ghis-dot-off\"></span></div>\n    <button class=\"ghis-refresh-btn\" id=\"ghisWatchedBtn\" onclick=\"if(window.SMD_WATCH&&window.SMD_WATCH.openManager)window.SMD_WATCH.openManager();else alert('Sign in with your Google/Apple account to see watched patients.')\" title=\"Lab Watch 24/7, background lab alerts\" aria-label=\"Lab Watch\">{{ic:bell}}</button>\n    <button class=\"ghis-refresh-btn\" id=\"ghisRefreshBtn\" onclick=\"ghisRefresh()\" title=\"Refresh\" aria-label=\"Refresh\">{{ic:refresh}}</button>\n  </div>\n\n  <div id=\"ghisSetup\" class=\"ghis-body\">\n    <div class=\"ghis-setup-card\">\n      <div class=\"ghis-setup-title\">Sign in to GHIS</div>\n      <div class=\"ghis-setup-sub\">Use your own GITAM HIS login.</div>\n      <input id=\"ghisUserId\" class=\"ghis-login-input\" type=\"text\" autocomplete=\"username\" placeholder=\"GHIS User ID\">\n      <input id=\"ghisPassword\" class=\"ghis-login-input\" type=\"password\" autocomplete=\"current-password\" placeholder=\"Password\"\n             onkeydown=\"if(event.key==='Enter') ghisConnect()\">\n      <div class=\"ghis-setup-sub\" style=\"margin:2px 0 12px\">Your password is used only to sign in and is never stored on our servers. If your session times out, just sign in again.</div>\n      <button class=\"ghis-connect-btn\" onclick=\"ghisConnect()\">Sign in</button>\n      <div id=\"ghisSetupError\" class=\"ghis-setup-error\"></div>\n    </div>\n  </div>\n\n  <div id=\"ghisWard\" class=\"ghis-body\" style=\"display:none;\">\n    <div id=\"ghisAddTarget\" style=\"display:none;align-items:center;box-sizing:border-box;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line,#e4eae8);border-radius:10px;background:var(--paper,#f6f8f6)\"></div>\n    <label class=\"ghis-filter-row ghis-sbox\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/></svg><input id=\"ghisSearchPt\" data-phi-input class=\"ghis-filter-input\" placeholder=\"Name, ID or bed\" oninput=\"ghisApplyFilters()\" /></label>\n    <div class=\"ghis-chips\" id=\"ghisChips\"><button type=\"button\" class=\"ghis-chip on\" id=\"ghisChipAll\" onclick=\"ghisClearFilters()\">All</button><button type=\"button\" class=\"ghis-chip\" id=\"ghisFToggle\" onclick=\"ghisToggleFilters()\" aria-expanded=\"false\" aria-controls=\"ghisFilterPanel\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M7 12h10M10 18h4\"/></svg><span>Filters</span><b id=\"ghisFCount\" hidden></b></button><button type=\"button\" class=\"ghis-chip\" id=\"ghisChipSel\" onclick=\"GHIS.toggleSelMode()\" aria-pressed=\"false\">Select</button></div>\n    <div id=\"ghisFilterPanel\" class=\"ghis-fpanel\" hidden>\n      <label class=\"ghis-fl\" data-fl=\"ghisFFloor\"><span>Floor</span><select id=\"ghisFFloor\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">All floors</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFWard\"><span>Ward</span><select id=\"ghisFWard\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">All wards</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFBranch\"><span>Department</span><select id=\"ghisFBranch\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">All departments</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFDoctor\"><span>Doctor</span><select id=\"ghisFDoctor\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">All doctors</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFStatus\"><span>Status</span><select id=\"ghisFStatus\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">Any status</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFGender\"><span>Gender</span><select id=\"ghisFGender\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">All genders</option><option value=\"m\">Male</option><option value=\"f\">Female</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFSort\"><span>Sort</span><select id=\"ghisFSort\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">Hospital order</option><option value=\"bed\">Bed</option><option value=\"name\">Name A to Z</option><option value=\"ward\">Ward</option><option value=\"floor\">Floor</option><option value=\"doctor\">Doctor</option></select></label>\n      <button class=\"ghis-fclear\" type=\"button\" onclick=\"ghisClearFilters()\">Clear all filters</button>\n      <button class=\"ghis-signout\" type=\"button\" onclick=\"ghisDisconnect()\">Sign out of this hospital</button>\n    </div>\n    <div id=\"ghisActiveF\" class=\"ghis-activef\"></div>\n    <div id=\"ghisCount\" class=\"ghis-count\"></div>\n\n    <div id=\"ghisPatientList\" class=\"ghis-pt-list\"></div>\n\n    <div id=\"ghisLabDrawer\" class=\"ghis-lab-drawer\" style=\"display:none;\">\n      <div class=\"ghis-lab-header\">\n        <button class=\"ghis-back-sm\" onclick=\"closeLabDrawer()\">{{ic:back}} Back</button>\n        <div class=\"ghis-lab-title\" id=\"ghisLabTitle\"></div>\n      </div>\n      <div id=\"ghisLabBody\" class=\"ghis-lab-body\"></div>\n    </div>\n  </div>\n</div>";
+  var CSS = ".ghis-retry{background:none;border:none;min-height:40px;padding:6px 8px;color:var(--teal,#0e6e63);font:700 13.5px var(--sans,system-ui);text-decoration:underline;cursor:pointer}\n#ghisPanel {\n  position: fixed; inset: 0; z-index: 18000;\n  background: var(--paper, #ffffff); display: flex; flex-direction: column;\n  transform: translateX(100%);\n  transition: transform 0.3s cubic-bezier(.4,0,.2,1);\n}\n#ghisPanel.open { transform: translateX(0); }\n.ghis-header {\n  display: flex; align-items: center; gap: 10px;\n  padding: calc(14px + env(safe-area-inset-top)) 16px 14px; border-bottom: 1px solid var(--line, #e2e8f0);\n  background: var(--panel, #f8fafc); flex-shrink: 0;\n}\n.ghis-back { background: none; border: none; cursor: pointer; font-size: 20px; color: var(--teal, #14b8a6); padding: 4px 8px; }\n.ghis-title { flex: 1; font-size: 16px; font-weight: 700; color: var(--ink, #0f172a); display: flex; align-items: center; gap: 8px; }\n.ghis-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }\n.ghis-dot-off { background: #aaa; }\n.ghis-dot-on { background: #22c55e; box-shadow: 0 0 6px #22c55e88; }\n.ghis-refresh-btn { background: none; border: 1px solid var(--line, #e2e8f0); border-radius: 8px; cursor: pointer; font-size: 16px; color: var(--teal, #14b8a6); padding: 4px 10px; }\n.ghis-body { flex: 1; overflow-y: auto; padding: 16px; }\n.ghis-setup-card { background: var(--panel, #f8fafc); border: 1px solid var(--line, #e2e8f0); border-radius: 14px; padding: 20px; max-width: 480px; margin: 20px auto; }\n.ghis-setup-title { font-size: 15px; font-weight: 700; color: var(--ink, #0f172a); margin-bottom: 14px; }\n.ghis-setup-sub { font-size: 12px; color: var(--slate, #64748b); margin: -8px 0 14px; }\n.ghis-login-input { width: 100%; background: var(--paper, #ffffff); border: 1px solid var(--line, #e2e8f0); border-radius: 8px; color: var(--ink, #0f172a); font-size: 14px; padding: 11px; box-sizing: border-box; margin-bottom: 10px; }\n.ghis-login-input:focus { outline: none; border-color: var(--teal, #14b8a6); }\n.ghis-remember { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--slate, #64748b); margin-bottom: 4px; cursor: pointer; }\n.ghis-remember input { width: 15px; height: 15px; }\n.ghis-setup-steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }\n.ghis-step { font-size: 13px; color: var(--slate, #64748b); display: flex; gap: 10px; align-items: flex-start; }\n.ghis-step-num { background: var(--teal, #14b8a6); color: #fff; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }\n.ghis-step code { background: var(--paper, #ffffff); border: 1px solid var(--line, #e2e8f0); border-radius: 5px; padding: 1px 5px; font-size: 12px; color: var(--teal, #14b8a6); }\n.ghis-cookie-input { width: 100%; min-height: 80px; background: var(--paper, #ffffff); border: 1px solid var(--line, #e2e8f0); border-radius: 8px; color: var(--ink, #0f172a); font-size: 11px; padding: 8px; box-sizing: border-box; resize: vertical; font-family: monospace; }\n.ghis-connect-btn { margin-top: 10px; width: 100%; background: var(--teal, #14b8a6); color: #fff; border: none; border-radius: 10px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; }\n.ghis-connect-btn:hover { opacity: 0.88; }\n.ghis-setup-error { color: #ef4444; font-size: 12px; margin-top: 8px; min-height: 16px; }\n.ghis-logout-btn { background: none; border: 1px solid var(--line, #e2e8f0); border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--slate, #64748b); padding: 6px 10px; }\n.ghis-filter-row { display: flex; gap: 8px; margin-bottom: 8px; }\n.ghis-filter-input { flex: 1; background: var(--panel, #f8fafc); border: 1px solid var(--line, #e2e8f0); border-radius: 8px; color: var(--ink, #0f172a); padding: 8px 12px; font-size: 13px; }\n.ghis-filter-row2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; margin-bottom: 8px; }\n@media (min-width: 560px) { .ghis-filter-row2 { grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); } }\n.ghis-filter-sel { min-width: 0; background: var(--panel, #f8fafc); border: 1px solid var(--line, #e2e8f0); border-radius: 8px; color: var(--ink, #0f172a); padding: 8px 10px; font-size: 12.5px; cursor: pointer; }\n.ghis-filter-sel:focus { outline: none; border-color: var(--teal, #14b8a6); }\n.ghis-count { font-size: 12px; color: var(--slate, #64748b); margin: 0 2px 10px; font-weight: 600; }\n.ghis-pt-list { display: flex; flex-direction: column; gap: 8px; }\n.ghis-pt-card { background: var(--panel, #f8fafc); border: 1px solid var(--line, #e2e8f0); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: border-color 0.15s; }\n.ghis-pt-card:hover { border-color: var(--teal, #14b8a6); }\n.ghis-pt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }\n.ghis-pt-name { font-size: 14px; font-weight: 700; color: var(--ink, #0f172a); }\n.ghis-pt-status { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; white-space: nowrap; }\n.ghis-status-occupied { background: #dcfce7; color: #16a34a; }\n.ghis-status-bed { background: #fef9c3; color: #b45309; }\n.ghis-status-discharge { background: #fee2e2; color: #dc2626; }\n.ghis-status-other { background: var(--paper, #ffffff); color: var(--slate, #64748b); }\n.ghis-pt-meta { font-size: 12px; color: var(--slate, #64748b); margin-top: 4px; }\n.ghis-pt-dept { font-size: 12px; color: var(--teal, #14b8a6); font-weight: 600; margin-top: 2px; }\n.ghis-pt-actions { margin-top: 10px; }\n.ghis-pt-call { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--teal, #14b8a6); background: transparent; color: var(--teal, #14b8a6); font: 700 12px var(--sans, system-ui); padding: 7px 14px; border-radius: 8px; cursor: pointer; }\n.ghis-pt-call:active { transform: scale(0.96); }\n.ghis-pt-call:disabled { opacity: 0.5; }\n.ghis-pt-call svg { width: 15px; height: 15px; }\n.ghis-loading { text-align: center; color: var(--slate, #64748b); font-size: 13px; padding: 30px; }\n.ghis-empty { text-align: center; color: var(--slate, #64748b); font-size: 13px; padding: 30px; }\n/* Lab drawer */\n#ghisWard { position: relative; }\n.ghis-lab-drawer { position: fixed; inset: 0; background: var(--paper, #ffffff); z-index: 18001; display: flex; flex-direction: column; }\n.ghis-lab-header { display: flex; align-items: center; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; border-bottom: 1px solid var(--line, #e2e8f0); background: var(--panel, #f8fafc); flex-shrink: 0; }\n.ghis-back-sm { background: none; border: none; cursor: pointer; font-size: 14px; color: var(--teal, #14b8a6); font-weight: 700; padding: 4px 8px; }\n.ghis-lab-title { font-size: 14px; font-weight: 700; color: var(--ink, #0f172a); }\n.ghis-lab-body { padding: 14px 16px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }\n.ghis-lab-group { margin-bottom: 14px; }\n.ghis-lab-group-name { font-size: 12px; font-weight: 700; color: var(--teal, #14b8a6); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }\n.ghis-lab-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line, #e2e8f0); font-size: 13px; }\n.ghis-lab-test { color: var(--ink, #0f172a); }\n.ghis-lab-val { font-weight: 700; }\n.ghis-lab-val.abnormal { color: #ef4444; }\n.ghis-lab-date { font-size: 11px; color: var(--slate, #64748b); }\n.ghis-lab-empty { color: var(--slate, #64748b); font-size: 13px; text-align: center; padding: 20px; }\n.ghis-lab-count { font-size: 12px; color: var(--slate, #64748b); margin-bottom: 10px; }\n.ghis-lab-order { border: 1px solid var(--line, #e2e8f0); border-radius: 8px; padding: 10px 12px; margin-bottom: 6px; cursor: pointer; transition: background .12s; }\n.ghis-lab-order:hover { background: rgba(20,184,166,0.05); }\n.ghis-lab-order.open { border-color: var(--teal, #14b8a6); background: rgba(20,184,166,0.04); }\n.ghis-lab-order-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }\n.ghis-lab-order-name { font-weight: 600; font-size: 13px; color: var(--ink, #0f172a); }\n.ghis-lab-order-dept { font-size: 11px; color: var(--slate, #64748b); white-space: nowrap; }\n.ghis-lab-detail { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--line, #e2e8f0); }\n.ghis-lab-detail-empty { color: var(--slate, #64748b); font-size: 12px; padding: 6px 0; }\n.ghis-lab-abx { font-size: 12px; color: var(--ink, #0f172a); background: rgba(20,184,166,0.06); border-radius: 6px; padding: 6px 8px; margin: 4px 0 8px; white-space: pre-wrap; }\n.ghis-lab-section-title { font-size: 13px; font-weight: 700; color: var(--ink, #0f172a); margin: 4px 0 10px; }\n.ghis-rad-order { border-color: rgba(99,102,241,0.35); }\n.ghis-rad-order:hover { background: rgba(99,102,241,0.05); }\n.ghis-rad-order.open { border-color: #6366f1; background: rgba(99,102,241,0.05); }\n.ghis-rad-meta { font-size: 11px; color: var(--slate, #64748b); margin-bottom: 6px; }\n.ghis-rad-report { font-size: 13px; line-height: 1.5; color: var(--ink, #0f172a); white-space: pre-wrap; }\n.ghis-rad-divider { height: 1px; background: var(--line, #e2e8f0); margin: 14px 0; }\n/* dark mode overrides */\nbody.dark .ghis-status-occupied { background: #14532d; color: #86efac; }\nbody.dark .ghis-status-bed { background: #451a03; color: #fcd34d; }\nbody.dark .ghis-status-discharge { background: #450a0a; color: #fca5a5; }\n\n.ghis-ward-fab {\n  position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); right: 20px; z-index: 17000;\n  display: inline-flex; align-items: center; gap: 6px;\n  padding: 10px 16px; border: none; border-radius: 999px; cursor: pointer;\n  background: var(--teal, #14b8a6); color: #fff; font-size: 14px; font-weight: 600;\n  box-shadow: 0 4px 14px rgba(0,0,0,0.18); font-family: inherit;\n}\n.ghis-ward-fab:hover { filter: brightness(1.05); }\n/* App-consistent header + control icons (SVG, no emoji) */\n#ghisPanel .ghis-header svg { width: 20px; height: 20px; }\n.ghis-back, .ghis-refresh-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; padding: 0; transition: transform .1s ease; }\n.ghis-back { border: 1px solid var(--line, #e2e8f0); background: var(--paper, #fff); color: var(--teal, #14b8a6); }\n.ghis-back:active, .ghis-refresh-btn:active, .ghis-logout-btn:active { transform: scale(0.93); }\n.ghis-title svg { width: 20px; height: 20px; color: var(--teal, #14b8a6); flex: 0 0 auto; }\n.ghis-flip { display: inline-flex; }\n.ghis-flip svg { transform: scaleX(-1); }\n.ghis-logout-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; }\n.ghis-logout-btn svg { width: 18px; height: 18px; }\n.ghis-back-sm { display: inline-flex; align-items: center; gap: 5px; }\n.ghis-back-sm svg { width: 15px; height: 15px; }\n";
+  var PANEL_HTML = "<div id=\"ghisPanel\">\n  <div class=\"ghis-header\">\n    <button class=\"ghis-back\" onclick=\"closeGHIS();try{window.SMD_showHome&&window.SMD_showHome()}catch(e){}\" aria-label=\"Back to home\">{{ic:back}}</button>\n    <div class=\"ghis-title\"><div class=\"ghis-ttl\"><b id=\"ghisTtl\">Ward Sync</b><small id=\"ghisSubTtl\"></small></div><span id=\"ghisConnDot\" class=\"ghis-dot ghis-dot-off\"></span></div>\n    <button class=\"ghis-refresh-btn\" id=\"ghisWatchedBtn\" onclick=\"if(window.SMD_WATCH&&window.SMD_WATCH.openManager)window.SMD_WATCH.openManager();else alert('Sign in with your Google/Apple account to see watched patients.')\" title=\"Lab Watch 24/7, background lab alerts\" aria-label=\"Lab Watch\">{{ic:bell}}</button>\n    <button class=\"ghis-refresh-btn\" id=\"ghisRefreshBtn\" onclick=\"ghisRefresh()\" title=\"Refresh\" aria-label=\"Refresh\">{{ic:refresh}}</button>\n  </div>\n\n  <div id=\"ghisSetup\" class=\"ghis-body\">\n    <div class=\"ghis-setup-card\">\n      <div class=\"ghis-setup-title\">Sign in to GHIS</div>\n      <div class=\"ghis-setup-sub\">Use your own GITAM HIS login.</div>\n      <input id=\"ghisUserId\" class=\"ghis-login-input\" type=\"text\" autocomplete=\"username\" placeholder=\"GHIS User ID\">\n      <input id=\"ghisPassword\" class=\"ghis-login-input\" type=\"password\" autocomplete=\"current-password\" placeholder=\"Password\"\n             onkeydown=\"if(event.key==='Enter') ghisConnect()\">\n      <div class=\"ghis-setup-sub\" style=\"margin:2px 0 12px\">Your password is used only to sign in and is never stored on our servers. If your session times out, just sign in again.</div>\n      <button class=\"ghis-connect-btn\" onclick=\"ghisConnect()\">Sign in</button>\n      <div id=\"ghisSetupError\" class=\"ghis-setup-error\"></div>\n    </div>\n  </div>\n\n  <div id=\"ghisWard\" class=\"ghis-body\" style=\"display:none;\">\n    <div id=\"ghisAddTarget\" style=\"display:none;align-items:center;box-sizing:border-box;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line,#e4eae8);border-radius:10px;background:var(--paper,#f6f8f6)\"></div>\n    <label class=\"ghis-filter-row ghis-sbox\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5\"/></svg><input id=\"ghisSearchPt\" data-phi-input class=\"ghis-filter-input\" placeholder=\"Name, ID or bed\" oninput=\"ghisApplyFilters()\" /></label>\n    <div class=\"ghis-chips\" id=\"ghisChips\"><button type=\"button\" class=\"ghis-chip on\" id=\"ghisChipAll\" onclick=\"ghisClearFilters()\">All</button><button type=\"button\" class=\"ghis-chip\" id=\"ghisFToggle\" onclick=\"ghisToggleFilters()\" aria-expanded=\"false\" aria-controls=\"ghisFilterPanel\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M7 12h10M10 18h4\"/></svg><span>Filters</span><b id=\"ghisFCount\" hidden></b></button><button type=\"button\" class=\"ghis-chip\" id=\"ghisChipSel\" onclick=\"GHIS.toggleSelMode()\" aria-pressed=\"false\">Select</button></div>\n    <div id=\"ghisFilterPanel\" class=\"ghis-fpanel\" hidden>\n      <label class=\"ghis-fl\" data-fl=\"ghisFFloor\"><span>Floor</span><select id=\"ghisFFloor\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">All floors</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFWard\"><span>Ward</span><select id=\"ghisFWard\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">All wards</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFBranch\"><span>Department</span><select id=\"ghisFBranch\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">All departments</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFDoctor\"><span>Doctor</span><select id=\"ghisFDoctor\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">All doctors</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFStatus\"><span>Status</span><select id=\"ghisFStatus\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">Any status</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFGender\"><span>Gender</span><select id=\"ghisFGender\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">All genders</option><option value=\"m\">Male</option><option value=\"f\">Female</option></select></label>\n      <label class=\"ghis-fl\" data-fl=\"ghisFSort\"><span>Sort</span><select id=\"ghisFSort\" class=\"ghis-filter-sel\" onchange=\"ghisApplyFilters()\"><option value=\"\">Hospital order</option><option value=\"bed\">Bed</option><option value=\"name\">Name A to Z</option><option value=\"ward\">Ward</option><option value=\"floor\">Floor</option><option value=\"doctor\">Doctor</option></select></label>\n      <button class=\"ghis-fclear\" type=\"button\" onclick=\"ghisClearFilters()\">Clear all filters</button>\n      <button class=\"ghis-signout\" type=\"button\" onclick=\"showGhisScreen('hospital')\">Change hospital</button>\n      <button class=\"ghis-signout\" type=\"button\" onclick=\"ghisDisconnect()\">Sign out of this hospital</button>\n    </div>\n    <div id=\"ghisActiveF\" class=\"ghis-activef\"></div>\n    <div id=\"ghisCount\" class=\"ghis-count\"></div>\n\n    <div id=\"ghisPatientList\" class=\"ghis-pt-list\"></div>\n\n    <div id=\"ghisLabDrawer\" class=\"ghis-lab-drawer\" style=\"display:none;\">\n      <div class=\"ghis-lab-header\">\n        <button class=\"ghis-back-sm\" onclick=\"closeLabDrawer()\">{{ic:back}} Back</button>\n        <div class=\"ghis-lab-title\" id=\"ghisLabTitle\"></div>\n      </div>\n      <div id=\"ghisLabBody\" class=\"ghis-lab-body\"></div>\n    </div>\n  </div>\n</div>";
+
+  /* WARDSYNQ HOSPITALS: ONLY WHAT THE SERVER CONFIRMS (window.SMD_WSQ_LINK).
+   * A typed code used to be stored on the phone and called "linked" with no check, and opening it showed
+   * the demo hospital as if it were that hospital. Now the list is GET /api/queue/orgs, the same read
+   * the OPD hospital chooser uses: hospitals this account owns or is a member of, or the one hospital a
+   * staff session belongs to. Nothing is stored except the workplace of a hospital the person opened,
+   * under the key queue.js and ward.js already share. WARD itself is authorised by the server again. */
+  var WSQ = window.SMD_WSQ_LINK = (function () {
+    var OLD_KEY = 'smd_wardsynq_hospitals', confirmed = {}, confirmedFor = '';
+    // Old unchecked links are removed, never shown and never opened.
+    function purgeOld() {
+      try { localStorage.removeItem(OLD_KEY); } catch (e) {}
+      try { var a = localStorage.getItem('smd_active_hospital_id') || ''; if (a.replace(/"/g, '').toLowerCase().indexOf('smd-') === 0) localStorage.removeItem('smd_active_hospital_id'); } catch (e) {}
+    }
+    purgeOld();
+    function auth() { return window.SMD_HOSPITAL_AUTH || null; }
+    function who() {
+      var uid = '', st = '';
+      try { uid = (window.SMD_AUTH && window.SMD_AUTH.currentUser && window.SMD_AUTH.currentUser.uid) || ''; } catch (e) {}
+      try { st = localStorage.getItem('smd_opd_staff_tok') || ''; } catch (e) {}
+      return uid + '|' + st;
+    }
+    function accountToken() {
+      var HA = auth();
+      if (HA && HA.accountToken) return Promise.resolve(HA.accountToken()).catch(function () { return null; });
+      try { var u = window.SMD_AUTH && window.SMD_AUTH.currentUser; if (u && u.getIdToken) return u.getIdToken().catch(function () { return null; }); } catch (e) {}
+      return Promise.resolve(null);
+    }
+    function read(headers) {
+      return fetch((window.SMD_API_BASE || '') + '/api/queue/orgs', { headers: headers, cache: 'no-store' }).then(function (r) {
+        if (r.status === 401 || r.status === 403) return { state: 'signedout', orgs: [] };
+        if (!r.ok) return { state: 'offline', orgs: [] };
+        return r.json().then(function (j) {
+          if (!j || j.ok !== true || !Array.isArray(j.orgs)) return { state: 'offline', orgs: [] };
+          return { state: 'ok', orgs: j.orgs };
+        });
+      }).catch(function () { return { state: 'offline', orgs: [] }; });
+    }
+    /* -> { state: 'ok' | 'signedout' | 'offline', orgs: [{ id, name, code }] }. Never rejects. An account
+     * and a staff session can both be on one phone, so both are asked; a half answer says so (partial). */
+    function hospitals() {
+      var HA = auth(), ready = HA && HA.authReady ? HA.authReady(4000) : Promise.resolve();
+      return Promise.resolve(ready).then(accountToken).then(function (tok) {
+        var staff = ''; try { staff = localStorage.getItem('smd_opd_staff_tok') || ''; } catch (e) {}
+        var asks = [], me = who();
+        if (tok) asks.push(read({ 'Authorization': 'Bearer ' + tok }));
+        if (staff) asks.push(read({ 'X-Staff-Token': staff }));
+        if (!asks.length) return { state: 'signedout', orgs: [] };
+        return Promise.all(asks).then(function (rs) {
+          var ok = rs.filter(function (r) { return r.state === 'ok'; }), seen = {}, orgs = [];
+          if (me !== who()) return { state: 'signedout', orgs: [] };   // the person changed while we asked
+          if (!ok.length) return { state: rs.some(function (r) { return r.state === 'offline'; }) ? 'offline' : 'signedout', orgs: [] };
+          ok.forEach(function (r) {
+            r.orgs.forEach(function (o) {
+              if (!o || !o.id || o.mode !== 'wardsynq' || seen[o.id]) return;
+              seen[o.id] = true; orgs.push({ id: String(o.id), name: String(o.name || 'Hospital'), code: String(o.code || '') });
+            });
+          });
+          confirmed = seen; confirmedFor = me;
+          return { state: 'ok', orgs: orgs, partial: rs.some(function (r) { return r.state === 'offline'; }) };
+        });
+      }).catch(function () { return { state: 'offline', orgs: [] }; });
+    }
+    function norm(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^SMD/, ''); }
+    // A code is only ever matched against the person's own confirmed hospitals; the server has no
+    // join-by-code, a hospital adds its staff.
+    function find(code) {
+      var c = norm(code);
+      if (!c) return Promise.resolve({ state: 'empty', org: null });
+      return hospitals().then(function (r) {
+        if (r.state !== 'ok') return { state: r.state, org: null };
+        var hit = r.orgs.filter(function (o) { return norm(o.code) === c; })[0] || null;
+        return { state: hit ? 'ok' : (r.partial ? 'offline' : 'notmember'), org: hit };
+      });
+    }
+    function message(state) {
+      if (state === 'signedout') return 'Sign in to StewardMD first, then try again.';
+      if (state === 'offline') return 'Could not check with the server. Check your connection and try again.';
+      if (state === 'empty') return 'Enter your hospital code.';
+      if (state === 'noward') return 'The ward is not ready yet. Try again in a moment.';
+      return 'You are not a member of a hospital with this code. Ask your hospital admin to add you.';
+    }
+    // Open the real ward. Only for a hospital confirmed for the person signed in now. -> 'ok' | a refusal state.
+    function open(orgId) {
+      orgId = String(orgId || '');
+      if (!orgId || !confirmed[orgId] || confirmedFor !== who()) return 'notmember';
+      if (!(window.WARD && window.WARD.open)) return 'noward';
+      // The remembered hospital, exactly as queue.js pickwsq and the alert screen write it.
+      try { localStorage.setItem('smd_opd_workplace', 'wardsynq:' + orgId); } catch (e) {}
+      try { if (window.SMD_WSQ_PUSH && window.SMD_WSQ_PUSH.bind) window.SMD_WSQ_PUSH.bind(orgId, true); } catch (e) {}
+      try { if (window.closeGHIS) window.closeGHIS(); } catch (e) {}
+      window.WARD.open({ orgId: orgId });
+      return 'ok';
+    }
+    return { hospitals: hospitals, find: find, open: open, message: message, purgeOld: purgeOld };
+  })();
 
   function inject() {
     var GHIS = window.GHIS = window.GHIS || {};
@@ -50,7 +146,7 @@
             '<div class="ghis-setup-card">' +
               '<div class="ghis-setup-title">Select your hospital</div>' +
               '<div class="ghis-setup-sub">Choose your hospital to connect its ward + labs.</div>' +
-              '<div class="ghis-setup-sub" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--teal,#0e6e63);margin:14px 0 4px">WardSynq Hospitals (Native EMR)</div>' +
+              '<div class="ghis-setup-sub" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--teal,#0e6e63);margin:14px 0 4px">Your WardSynQ hospitals</div>' +
               '<div id="ghisWardSynqHosp"></div>' +
               '<div class="ghis-setup-sub" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--teal,#0e6e63);margin:14px 0 4px">Linked Hospitals (Agent Adapters &amp; Feeds)</div>' +
               '<button class="ghis-connect-btn" onclick="ghisSelectHospital(\'gimsr\')">' + wIco("hospital") + ' GIMSR</button>' +
@@ -124,6 +220,39 @@
       // authFetch() short-circuits to demoFetch() while this is non-null — no network call, no
       // credential, entirely local. Cleared on sign-out (ghisDisconnect).
       var DEMO = null;
+      // Which ward list was asked for last. A slow list must not land under another hospital, the demo included.
+      var _listGen = 0;
+      function isDemoPid(pid) {
+        return !!(DEMO && DEMO.patients && DEMO.patients.some(function (p) { return String(p.patientId) === String(pid); }));
+      }
+      // Leaving the demo for any real hospital: its patients go, so none can sit under a real name.
+      function clearDemo() {
+        if (!DEMO) return;
+        DEMO = null; _patients = []; _connected = false; _addedPids = {}; GHIS._sel = {}; _listGen++;
+        try { dot(false); } catch (e) {}
+        try { GHIS.clearSelectedPatient(); } catch (e) {}
+        // Nothing of the demo stays on screen once its banner is gone: a background sign-in ends the demo too.
+        try {
+          var l = document.getElementById('ghisPatientList'), dr = document.getElementById('ghisLabDrawer');
+          if (l) l.innerHTML = '<div class="ghis-empty">The demo is closed. Tap Refresh to load the ward list.</div>';
+          if (dr) dr.style.display = 'none';
+        } catch (e) {}
+        renderDemoBanner();
+      }
+      /* PERMANENT, NO CLOSE BUTTON: on the panel (list, picker) and inside the patient drawer, which
+       * covers the panel. It goes only when the demo patients do. */
+      function renderDemoBanner() {
+        [['ghisDemoBar', 'ghisPanel', '.ghis-header'], ['ghisDemoBarPt', 'ghisLabDrawer', '.ghis-lab-header']].forEach(function (x) {
+          var el = document.getElementById(x[0]), host = document.getElementById(x[1]);
+          if (!DEMO) { if (el && el.parentNode) el.parentNode.removeChild(el); return; }
+          if (el || !host) return;
+          var head = host.querySelector(x[2]);
+          el = document.createElement('div'); el.id = x[0]; el.setAttribute('role', 'status');
+          el.style.cssText = 'flex:0 0 auto;padding:8px 14px;background:#b45309;color:#fff;font:700 13.5px/1.35 var(--sans,system-ui);text-align:center';
+          el.textContent = 'DEMO. These patients are not real.';
+          host.insertBefore(el, head ? head.nextSibling : host.firstChild);
+        });
+      }
       function demoFetch(path) {
         var pm = path.match(/patientId=([^&]+)/);
         var pid = pm ? decodeURIComponent(pm[1]) : null;
@@ -271,6 +400,26 @@
           });
         }, ADAPTER_KEEPALIVE_MS);
       }
+      // When a lab result is from. The order row has only a date, so several results of one day could not
+      // be put in order. The report carries its collection and report time: use the first of those that
+      // has a clock time and fits the order date, else the order date.
+      function labWhen(d, o) {
+        var ord = (o && (o.orderDate || o.date)) || '', parse = window.ICU && ICU.parseWardDate, od = parse && parse(ord);
+        var c = [d && d.collected, d && d.reported];
+        for (var i = 0; parse && i < c.length; i++) {
+          if (!c[i] || !/\d{1,2}:\d{2}/.test(String(c[i]))) continue;
+          var ts = parse(c[i]); if (!ts || ts > Date.now() + 36e5) continue;
+          if (!od || (ts > od - 2 * 864e5 && ts < od + 30 * 864e5)) return c[i];
+        }
+        return ord;
+      }
+      /* Which hospital is answering the ward calls right now. A patient id means nothing without it: an
+       * agent-built adapter for another hospital serves the same /lab paths as GHIS. "" = GHIS itself. */
+      function feedHospital() {
+        if (DEMO || !adapterSessionFresh()) return '';
+        var o = [_adapterCtx.origin].concat(_adapterCtx.origins || []).join(' ');
+        return /ghis\.gitam\.edu/i.test(o) ? '' : String(_adapterCtx.host || _adapterCtx.tid || 'adapter');
+      }
       function adapterSessionFresh() { return !!(_adapterCtx && _adapterCtx.at && (Date.now() - _adapterCtx.at) < ADAPTER_SESSION_MS); }
       function checkSession() {
         if (adapterSessionFresh()) return Promise.resolve(true);
@@ -286,7 +435,11 @@
       // fetch wrapper that attaches the bearer token; on 401 it tries a SILENT refresh ONCE and
       // retries, only falling back to the login screen if that fails.
       function authFetch(path, opts, _retried) {
-        if (DEMO) return demoFetch(path);
+        if (DEMO) {
+          // A real patient's read (a linked ICU patient refreshing in the background) never gets a demo answer.
+          var dpm = /[?&]patientId=([^&]+)/.exec(path);
+          if (!dpm || isDemoPid(decodeURIComponent(dpm[1]))) return demoFetch(path);
+        }
         opts = opts || {};
         opts.headers = opts.headers || {};
         var t = getToken();
@@ -331,18 +484,23 @@
       // Hospital picker actions (multi-hospital: the choice is recorded in the canonical
       // registry so per-doctor stores stay isolated per hospital via SMD_HOSPITALS.getStoreId).
       window.ghisSelectHospital = function (id) {
+        /* ONLY THE ID 'stewardmd' IS THE DEMO. Anything else this picker does not know is a WardSynQ
+         * hospital the server confirmed, or a refusal. It is never the demo patients. */
+        if (id !== 'gimsr' && id !== 'stewardmd') {
+          clearDemo();
+          var opened = WSQ.open(id);
+          if (opened !== 'ok') { showScreen('hospital'); try { if (window.toast) window.toast(opened === 'noward' ? WSQ.message('noward') : 'This hospital is not linked to your account.'); } catch (e) {} }
+          return;
+        }
         try { if (window.SMD_HOSPITALS && SMD_HOSPITALS.setActive) SMD_HOSPITALS.setActive(id); } catch (e) {}
         if (id === 'gimsr') {
+          clearDemo();
           // GIMSR keeps its legacy GHIS login path. An approved GIMSR adapter, when one exists,
           // stays launchable from its own listed button (openAdapterHospital flow, untouched);
           // the picker still lands on setup, preserving existing GIMSR functionality.
           showScreen('setup');
         }
-        else if (id === 'stewardmd') window.ghisLoadDemoHospital();
-        else if (id && id.indexOf('smd-') === 0) {
-          window.ghisLoadDemoHospital();
-          if (window.toast) window.toast('Connected to ' + id.toUpperCase() + ' (WardSynq Native)');
-        }
+        else window.ghisLoadDemoHospital();
       };
       // Connect platform: open the self-service EMR console (falls back to the request form if not loaded).
       window.ghisOpenConnectConsole = function () { try { if (window.SMD_openConnectEmr) window.SMD_openConnectEmr(); else showScreen('addhospital'); } catch (e) {} };
@@ -590,28 +748,26 @@
             b.onclick = function () { window.ghisOpenAdapterHospital(b.getAttribute('data-adapter-dep')); };
           });
           ghisRenderConnectHospitals();   // redraw the older list without the hospitals now served by an adapter
-          ghisRenderWardSynqHospitals();
         }).catch(function () {});
       }
+      // The person's own WardSynQ hospitals, as the server confirms them now. Tapping one opens its real ward.
+      var _wsqGen = 0;
       function ghisRenderWardSynqHospitals() {
         var box = document.getElementById('ghisWardSynqHosp'); if (!box) return;
-        var list = [];
-        try { list = JSON.parse(localStorage.getItem('smd_wardsynq_hospitals') || '[]'); } catch (e) {}
-        if (!list.length) {
-          box.innerHTML = '<div class="ghis-setup-sub" style="margin:2px 0 8px;font-size:12px;font-style:italic">No WardSynq client hospitals linked yet. Tap Add your hospital below to link with an smd-xxxx code.</div>';
-          return;
-        }
-        var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-        box.innerHTML = list.map(function (h) {
-          return '<button class="ghis-connect-btn" style="border:1.5px solid var(--teal,#0e6e63);margin-bottom:4px" data-ws-hosp="' + esc(h.code) + '">' +
-            wIco('hospital') + ' ' + esc(h.name || h.code) + '</button>' +
-            '<div class="ghis-setup-sub" style="margin:2px 0 8px">WardSynq Native EMR &middot; Code: ' + esc(h.code) + '</div>';
-        }).join('');
-        [].slice.call(box.querySelectorAll('[data-ws-hosp]')).forEach(function (b) {
-          b.onclick = function () {
-            var code = b.getAttribute('data-ws-hosp');
-            ghisSelectHospital(code);
-          };
+        var gen = ++_wsqGen, note = function (t) { return '<div class="ghis-setup-sub" style="margin:2px 0 8px">' + t + '</div>'; };
+        box.innerHTML = note('Checking your hospitals…');
+        WSQ.hospitals().then(function (r) {
+          box = document.getElementById('ghisWardSynqHosp'); if (!box || gen !== _wsqGen) return;
+          var retry = ' <button type="button" class="ghis-retry" onclick="ghisRenderWardSynqHospitals()">Try again</button>';
+          if (r.state !== 'ok') { box.innerHTML = note(esc(WSQ.message(r.state)) + (r.state === 'offline' ? retry : '')); return; }
+          box.innerHTML = r.orgs.map(function (o) {
+            return '<button class="ghis-connect-btn" style="margin-bottom:4px" data-ws-hosp="' + esc(o.id) + '">' + wIco('hospital') + ' ' + esc(o.name) + '</button>' +
+              note('Opens the ward' + (o.code ? ' &middot; ' + esc(o.code) : ''));
+          }).join('') + (r.partial ? note('Some hospitals could not be checked.' + retry) : '') +
+            (!r.orgs.length && !r.partial ? note('None yet. Your hospital admin can add you to one.') : '');
+          [].slice.call(box.querySelectorAll('[data-ws-hosp]')).forEach(function (b) {
+            b.onclick = function () { window.ghisSelectHospital(b.getAttribute('data-ws-hosp')); };
+          });
         });
       }
       window.ghisRenderWardSynqHospitals = ghisRenderWardSynqHospitals;
@@ -675,7 +831,8 @@
         var it = _adapterConns[depId]; if (!it) return;
         var conn = it.conn, origin = conn.origins[0], host = origin.replace(/^https?:\/\//, '');
         var el = document.getElementById('ghisPatientList');
-        _connectCtx = null; _patients = [];
+        clearDemo();
+        _connectCtx = null; _patients = []; _listGen++;
         try { showScreen('ward'); } catch (e) {}
         if (el) el.innerHTML = '<div class="ghis-loading">Signing in to ' + esc(host) + '...</div>';
         var plugin = connectPlugin();
@@ -837,6 +994,90 @@
         if (m && _MON[m[2].toUpperCase()] != null) return new Date(+m[3], _MON[m[2].toUpperCase()], +m[1], +(m[4] || 0), +(m[5] || 0)).getTime();
         var t = Date.parse(String(s || '')); return isNaN(t) ? 0 : t;
       }
+      /*LABPICK_START*/
+      /* STRICT lab date, for choosing the newest result of one test. Dates used to be compared as text, so
+       * "31-JAN-2026" beat "03-JUL-2026". Returns ms, or null when the text does not name one certain day:
+       * 03/07/2026 is March or July depending on the reader, so it is refused, not guessed. */
+      function labDateMs(s) {
+        s = String(s == null ? '' : s).trim();
+        var MON = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 }, y, mo, d;
+        var TIME = '(?:[T ,]+(\\d{1,2}):(\\d{2})(?::(\\d{2})(?:\\.\\d+)?)?\\s*(AM|PM)?)?\\s*(Z|[+-]\\d{2}:?\\d{2})?$';
+        var m = new RegExp('^(\\d{1,2})[-/ ]([A-Za-z]{3})[A-Za-z]*[-/ ,]+(\\d{4})' + TIME, 'i').exec(s);
+        if (m) { d = +m[1]; mo = MON[m[2].toUpperCase()]; y = +m[3]; }
+        else if ((m = new RegExp('^(\\d{4})-(\\d{2})-(\\d{2})' + TIME, 'i').exec(s))) { y = +m[1]; mo = +m[2] - 1; d = +m[3]; }
+        else if ((m = new RegExp('^(\\d{1,2})[-/.](\\d{1,2})[-/.](\\d{4})' + TIME, 'i').exec(s))) {
+          if (+m[1] <= 12 && +m[2] <= 12 && +m[1] !== +m[2]) return null;
+          if (+m[2] > 12) { mo = +m[1] - 1; d = +m[2]; } else { d = +m[1]; mo = +m[2] - 1; }
+          y = +m[3];
+        }
+        if (!m || mo == null) return null;
+        var hh = +(m[4] || 0), mi = +(m[5] || 0), ss = +(m[6] || 0), ap = String(m[7] || '').toUpperCase(), tz = m[8];
+        if (ap === 'PM' && hh < 12) hh += 12; else if (ap === 'AM' && hh === 12) hh = 0;
+        if (hh > 23 || mi > 59 || ss > 59) return null;
+        var chk = new Date(y, mo, d);
+        if (chk.getFullYear() !== y || chk.getMonth() !== mo || chk.getDate() !== d) return null;   // 31 February
+        if (tz) {
+          var u = Date.UTC(y, mo, d, hh, mi, ss);
+          if (!/^z$/i.test(tz)) { var t = tz.replace(':', ''); u -= (t.charAt(0) === '-' ? -1 : 1) * ((+t.slice(1, 3)) * 60 + (+t.slice(3, 5))) * 60000; }
+          return u;
+        }
+        return new Date(y, mo, d, hh, mi, ss).getTime();
+      }
+      /* SERUM CREATININE IN mg/dL, OR null. It fills the Calvert (carboplatin) calculator, so anything
+       * uncertain is "no value" and the doctor types it.
+       * Conversion: 1 mg/dL = 88.4 umol/L (KDIGO 2012 CKD guideline, conversion factors table).
+       * needs clinician sign-off: the factor's use here, and the limits marked below. */
+      var UMOL_PER_MGDL = 88.4;
+      function isSerumCreatinine(r) {
+        var t = String(r.test || ''), all = [t, r.order, r.specimen, r.group].map(function (x) { return String(x || ''); }).join(' | ');
+        if (!/creatinine|creatinin\b/i.test(t)) return false;
+        if (/ratio|clearance|e?gfr|filtration|albumin|protein|\bacr\b|\bpcr\b|[:\/]\s*(?:\w+\W+)?creat|creat\w*\s*[:\/]\s*\w/i.test(t)) return false;
+        return !/urin|\b24\s*-?\s*h|clearance|\bspot\b|fluid|ascit|pleural|periton|synovial|pericardial|\bcsf\b|cerebrospinal|\bdrain|dialysa|amniotic/i.test(all);
+      }
+      function creatinineMgDl(r) {
+        var m = /^\s*(\d{1,4}(?:\.\d+)?)\s*([a-z\u00b5\u03bc][a-z\u00b5\u03bc]*\s*\/\s*[a-z]+)?\s*(?:\(?[HL]\)?|\*)?\s*$/i.exec(String(r.result == null ? '' : r.result));
+        if (!m) return null;                                  // "<0.5", "1,2", "see note"
+        var v = parseFloat(m[1]), u = String(r.units || m[2] || '').toLowerCase().replace(/[\s.]+/g, ''), hi = parseFloat(r.high), mg;
+        if (r.units && m[2] && String(m[2]).toLowerCase().replace(/\s+/g, '') !== u) return null;   // two units that disagree
+        if (/^mgs?\/(dl|100ml)$/.test(u) || u === 'mg%') mg = v;
+        else if (/^([\u00b5\u03bcu]mol|micromol|micromoles?|mcmol)\/l(it(er|re))?$/.test(u)) mg = v / UMOL_PER_MGDL;
+        else if (!u && hi >= 0.5 && hi <= 2) mg = v;          // no unit, but the lab's own upper limit is a mg/dL one (needs clinician sign-off)
+        else return null;
+        // Outside this range the unit or the row is more likely wrong than the patient (needs clinician sign-off).
+        if (!(mg >= 0.1 && mg <= 25)) return null;
+        return Math.round(mg * 100) / 100;
+      }
+      /* rows: [{ test, result, units, high, order, specimen, date }]; rows.failed / failedDates = reports not read.
+       * -> { value, date } or { reason }. The NEWEST serum creatinine or nothing: never an older one in
+       * place of a newer one that could not be read. */
+      function pickCreatinine(rows, now) {
+        var c = (rows || []).filter(isSerumCreatinine).filter(function (r) { return /\d/.test(String(r.result == null ? '' : r.result)); });
+        var missed = (rows && rows.failedDates) || [];
+        if (!c.length) return { reason: rows && (rows.failed || missed.length) ? 'unread' : 'none' };
+        var best = null, bestT = -Infinity, clash = false;
+        function drawn(r) { var x = labDateMs(r.collected); return x == null ? -Infinity : x; }   // two draws under one order date
+        for (var i = 0; i < c.length; i++) {
+          var t = labDateMs(c[i].date);
+          if (t == null || t > now + 86400000) return { reason: 'undated' };
+          if (t > bestT || (t === bestT && drawn(c[i]) > drawn(best))) { best = c[i]; bestT = t; clash = false; }
+          else if (t === bestT && drawn(c[i]) === drawn(best) && creatinineMgDl(c[i]) !== creatinineMgDl(best)) clash = true;
+        }
+        // A report that did not load and may be newer could hold a newer creatinine.
+        var day = new Date(bestT); day = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
+        if (missed.some(function (d) { var x = labDateMs(d); return x == null || x >= day; })) return { reason: 'unread' };
+        if (clash) return { reason: 'conflict' };
+        var v = creatinineMgDl(best);
+        return v == null ? { reason: 'unit' } : { value: v, date: String(best.date).trim() };
+      }
+      /*LABPICK_END*/
+      /* A LAB READ THAT FAILED IS NOT "NO LABS". A detail reply counts as read only when it carries a tests list. */
+      function labDetailMissed(d) { return !d || !!d.error || !!d.unreadable || Object.prototype.toString.call(d.tests) !== '[object Array]'; }
+      function labListMissed(j) { return !j || !!j.error || !!j.unreadable || Object.prototype.toString.call(j.orders) !== '[object Array]'; }
+      // miss = { list: true when the order list itself failed, n: reports that failed, of: reports asked for }
+      function labMissText(miss) {
+        if (miss.list) return 'Labs could not be loaded. Try again.';
+        return miss.n ? miss.n + ' of ' + miss.of + ' lab reports could not be loaded. Try again.' : '';
+      }
       // Trend line for one lab (needs two points): normal range as a faint band, latest point marked.
       function _spark(it) {
         var pts = it.pts.slice(-8);
@@ -914,6 +1155,8 @@
         if (doc && doc.toLowerCase() !== 'dr' && doc.toLowerCase() !== 'dr.') dem.doctor = doc;
         if (p.deptDescription) dem.dept = p.deptDescription;
         var a = parseInt(p.dob, 10); if (!isNaN(a) && a > 0 && a < 130) dem.age = a;
+        // The name travels with the patient into every ICU list, unit and share, so the mark is on it.
+        if (isDemoPid(p.patientId)) { dem.name = 'DEMO ' + (dem.name || 'patient'); dem.hospital = 'DEMO'; }
         return dem;
       }
       // "Adding to: <unit> ▾" bar — reflects/switches the dashboard's active unit so ticks file into
@@ -958,7 +1201,7 @@
         return t ? 'Dr. ' + _nameCase(t) : '';
       }
       function _hospitalName() {
-        if (DEMO) return 'StewardMD Hospital';
+        if (DEMO) return 'DEMO: StewardMD Hospital';
         if (_connectCtx && _connectCtx.name) return _connectCtx.name;
         if (_adapterCtx && (_adapterCtx.label || _adapterCtx.name)) return _adapterCtx.label || _adapterCtx.name;
         return 'GIMSR';
@@ -1070,6 +1313,7 @@
     
       function renderLabDetail(d) {
         if (d.error === 'session_expired') return '<div class="ghis-lab-empty">Session expired: reconnect in the Ward panel.</div>';
+        if (labDetailMissed(d)) return '<div class="ghis-lab-detail-empty">This report could not be loaded. Close it and try again.</div>';
         var tests = d.tests || [];
         if (tests.length === 0) return '<div class="ghis-lab-detail-empty">No values recorded for this order.</div>';
         /* WHEN WAS THIS DRAWN. Both adapters already answer with the sample's own timestamps
@@ -1146,6 +1390,7 @@
           DEMO = { patients: flat, labsByPatientId: labsById, imagingByPatientId: imgById,
             imagingByResultId: imgByResult, vitalsByPatientId: vitalsById };
           _connected = true; try { dot(true); } catch (e) {}
+          renderDemoBanner();
           showScreen('ward');
           ghisLoadPatients();
 
@@ -1156,13 +1401,17 @@
             if (window.ICU && ICU.selectUnitByKey && ICU.addWardPatientToRoster) {
               var micuPatients = flat.filter(function (p) { return p.deptDescription === 'StewardMD MICU'; });
               if (micuPatients.length) {
-                ICU.selectUnitByKey('s:icu:' + encodeURIComponent('StewardMD MICU'));
-                micuPatients.forEach(function (p) {
-                  ICU.addWardPatientToRoster({
-                    patient: demoFromPatient(p), patientId: p.patientId, episodeId: p.episodeId, source: 'Ward Sync',
-                    labs: labsById[p.patientId] || [], vitals: vitalsById[p.patientId] || []
+                var demoUnit = 'DEMO StewardMD MICU';
+                Promise.resolve(ICU.selectUnitByKey('s:icu:' + encodeURIComponent(demoUnit))).then(function () {
+                  // Only ever into the demo's own unit. If another unit (a shared one) is still active, add nobody.
+                  if (!DEMO || !ICU.currentUnitLabel || String(ICU.currentUnitLabel()).indexOf(demoUnit) !== 0) return;
+                  micuPatients.forEach(function (p) {
+                    Promise.resolve(ICU.addWardPatientToRoster({
+                      patient: demoFromPatient(p), patientId: p.patientId, episodeId: p.episodeId, source: 'Ward Sync demo',
+                      labs: labsById[p.patientId] || [], vitals: vitalsById[p.patientId] || []
+                    })).catch(function () {});
                   });
-                });
+                }).catch(function () {});
               }
             }
           } catch (e) {}
@@ -1170,7 +1419,7 @@
         // Persist a token another module obtained via the SAME /login proxy (e.g. the OPD
         // queue's sign-in) so the whole app shares ONE GHIS session — sign in once, everywhere.
         // Empty string signs out everywhere. Scoped per Firebase uid like every GHIS token here.
-        setToken: function(t) { setToken(t || ''); _connected = !!t; try { dot(!!t); } catch (e) {} },
+        setToken: function(t) { if (t) clearDemo(); setToken(t || ''); _connected = !!t; try { dot(!!t); } catch (e) {} },
         // Programmatic login for device-local Auto-fetch (autofetch.js): silently sign in with a
         // credential the doctor stored in the OS Keychain/Keystore ON THIS DEVICE. Same /login as
         // the manual form; resolves true on success. Never persists the password anywhere here.
@@ -1181,7 +1430,7 @@
             return fetch(PROXY + '/login', { method: 'POST', headers: h, body: JSON.stringify({ userId: userId, password: password }) });
           })
             .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
-            .then(function(res) { if (res.ok && res.d && res.d.token) { setToken(res.d.token); _connected = true; try { dot(true); } catch (e) {} return true; } return false; })
+            .then(function(res) { if (res.ok && res.d && res.d.token) { clearDemo(); setToken(res.d.token); _connected = true; try { dot(true); } catch (e) {} return true; } return false; })
             .catch(function() { return false; });
         },
         // NON-UI session check: resolves true if a live session is ready (silently refreshed, or
@@ -1209,6 +1458,7 @@
         openPatientById: function(patientId) {
           if (!patientId) return;
           var pid = String(patientId);
+          if (DEMO && !isDemoPid(pid)) clearDemo();   // an alert about a real patient never searches the demo list
           try { window.openGHIS && window.openGHIS(); } catch (e) {}
           var tries = 0;
           (function waitAndOpen() {
@@ -1298,10 +1548,12 @@
         renderTrends: function(patientId) {
           var box = document.getElementById('ghisTrendSection');
           if (!box || !GHIS.fetchLabTests) { if (box) box.innerHTML = ''; return; }
+          function missNote(t) { return '<div class="ghis-lab-empty" role="alert">' + esc(t) + ' <button type="button" class="ghis-retry" onclick="GHIS.renderTrends(\'' + jsq(patientId) + '\')">Retry</button></div>'; }
           var labP = GHIS.fetchLabTests(patientId);
           if (GHIS._drawerCache && GHIS._drawerCache.patientId === String(patientId)) GHIS._drawerCache.labs = labP;
           labP.then(function(rows) {
             if (String(GHIS._patientId) !== String(patientId)) return;   // the doctor already opened someone else
+            var missed = rows && rows.failed ? missNote(labMissText({ n: rows.failed, of: rows.asked })) : '';
             var by = {}, keys = [];
             (rows || []).forEach(function(r) {
               var v = parseFloat(String(r.result == null ? '' : r.result).replace(/[^\d.\-]/g, ''));
@@ -1321,17 +1573,17 @@
               it.flag = (!isNaN(it.high) && it.last.v > it.high) ? 'High' : (!isNaN(it.low) && it.last.v < it.low) ? 'Low' : '';
               return it;
             });
-            if (!items.length) { box.innerHTML = ''; return; }
+            if (!items.length) { box.innerHTML = missed; return; }
             items.sort(function(a, b) { return ((b.flag ? 1 : 0) - (a.flag ? 1 : 0)) || (b.last.t - a.last.t); });
             var newest = items.reduce(function(m, it) { return it.last.t > m.t ? it.last : m; }, items[0].last);
-            box.innerHTML = '<div class="ghis-sec"><div class="ghis-sec-h"><span>Latest results</span><span>' + esc(newest.d || '') + '</span></div>' +
+            box.innerHTML = missed + '<div class="ghis-sec"><div class="ghis-sec-h"><span>Latest results</span><span>' + esc(newest.d || '') + '</span></div>' +
               items.slice(0, 12).map(function(it) {
                 var fl = it.flag ? '<span class="ghis-flag ' + (it.flag === 'High' ? 'hi' : 'lo') + '">' + it.flag + '</span>' : '<span class="ghis-flag ok">OK</span>';
                 if (isNaN(it.low) && isNaN(it.high)) fl = '';
                 return '<div class="ghis-tr"><span class="ghis-tr-n">' + esc(it.name) + (it.units ? '<small>' + esc(it.units) + '</small>' : '') + '</span>' + _spark(it) +
                   '<b class="ghis-tr-v' + (it.flag ? ' bad' : '') + '">' + esc(String(it.last.v)) + '</b>' + (fl || '<span></span>') + '</div>';
               }).join('') + '</div>';
-          }).catch(function() { box.innerHTML = ''; });
+          }).catch(function() { if (String(GHIS._patientId) === String(patientId)) box.innerHTML = missNote('Labs could not be loaded.'); });
         },
         // Bridge a ward patient into the ICU dashboard. Transfers DEMOGRAPHICS only
         // (name/age/sex/bed/dept) — structured lab auto-import is deliberately NOT done
@@ -1367,20 +1619,39 @@
           var body = pnl ? pnl.querySelector('.ghis-body') : null;
           if (!opts.silent && body) body.innerHTML = '<div class="ghis-loading">Syncing labs into ICU dashboard…</div>';
           GHIS._patientId = patientId;
+          // The labs arrive seconds later. Remember who was open in ICU now, and which request this is:
+          // a late answer must never land in a patient the doctor opened in the meantime. A background
+          // refresh may only update the patient already open.
+          var expect = opts.silent ? 'same' : (ICU.importToken ? ICU.importToken() : undefined);
+          if (!opts.silent) GHIS._icuLoadSeq = (GHIS._icuLoadSeq || 0) + 1;
+          var mySeq = GHIS._icuLoadSeq || 0, hosp = feedHospital();
+          var refused = function (r) {
+            try { if (typeof opts.onRefused === 'function') opts.onRefused(r); } catch (e) {}
+            if (opts.silent) return;
+            var m = (r && r.message) || 'This patient could not be opened in ICU. Please try again.';
+            if (body) { var box = document.createElement('div'); box.className = 'ghis-lab-empty'; box.textContent = m; body.innerHTML = ''; body.appendChild(box); }
+            try { if (window.toast) toast(m); } catch (e) {}
+          };
           // Fetch recent lab panels and flatten to test/result/ref rows for ICU's safe mapper.
-          var labs = [];
+          var labs = [], miss = { list: false, n: 0, of: 0 };
           authFetch('/lab?patientId=' + encodeURIComponent(patientId)).then(function (j) {
             var orders = ((j && j.orders) || []).slice(0, 25);
+            miss.list = labListMissed(j); miss.of = orders.length;
             return Promise.all(orders.map(function (o) {
               return authFetch('/lab-detail?renderId=' + encodeURIComponent(o.renderId) + '&episodeId=' + encodeURIComponent(o.episodeId) + '&patientId=' + encodeURIComponent(patientId))
-                .then(function (d) { (d && d.tests || []).forEach(function (t) { labs.push({ test: t.test, result: t.result, units: t.units, low: t.low, high: t.high, date: o.orderDate || o.date }); }); }).catch(function () {});
+                .then(function (d) { if (labDetailMissed(d)) miss.n++; (d && d.tests || []).forEach(function (t) { labs.push({ test: t.test, result: t.result, units: t.units, low: t.low, high: t.high, date: labWhen(d, o) }); }); }).catch(function () { miss.n++; });
             }));
-          }).catch(function () {}).then(function () {
+          }).catch(function () { miss.list = true; }).then(function () {
+            if (!opts.silent && mySeq !== GHIS._icuLoadSeq) return null;   // a newer patient was picked: this answer is out of date
+            if (feedHospital() !== hosp) return { ok: false, message: 'The hospital was changed while this patient was loading, so nothing was added. Open the patient again.' };
             // Preserve the per-report time series (ICU Trends) when available; fall back to the
-            // latest-only path on older builds.
-            var res = (ICU.ingestWardHistory
-              ? ICU.ingestWardHistory({ patient: dem, patientId: patientId, source: 'Ward Sync', labs: labs })
-              : ICU.ingestFromWard({ patient: dem, patientId: patientId, source: 'Ward Sync', labs: labs }));
+            // latest-only path on older builds. (Returns a promise while icu.js is still lazy-loading.)
+            return ICU.ingestWardHistory
+              ? ICU.ingestWardHistory({ patient: dem, patientId: patientId, hospitalId: hosp, source: 'Ward Sync', labs: labs, expect: expect })
+              : ICU.ingestFromWard({ patient: dem, patientId: patientId, hospitalId: hosp, source: 'Ward Sync', labs: labs, expect: expect });
+          }).then(function (res) {
+            if (res === null) { try { if (typeof opts.onRefused === 'function') opts.onRefused(res); } catch (e) {} return; }
+            if (res && res.ok === false) { refused(res); return; }
             // Demo Test Hospital only: real GHIS never supplies a vitals monitor feed (there is no
             // such source), so this never fires for a real patient. Replays a multi-day vitals
             // timeline (HR/BP/RR/temp/GCS/SpO2/urine/lactate) through the SAME ingestMonitor() a
@@ -1395,13 +1666,13 @@
             // still opens the workspace + toasts. Either way the reactive ICU state repaints if it's open.
             if (!opts.silent) { try { if (pnl) pnl.classList.remove('open'); } catch (e) {} ICU.open('overview'); }
             try { if (typeof after === 'function') after(); } catch (e) {}
-            try { if (!opts.silent && window.toast) { var np = (res && (res.points != null ? res.points : res.mappedLabs)) || 0, nr = (res && res.reports) || 0; toast('ICU synced: ' + np + ' value' + (np === 1 ? '' : 's') + (nr > 1 ? ' across ' + nr + ' reports' : '') + ' from Ward Sync' + (res && res.conflicts ? ' · ' + res.conflicts + ' to review' : '')); } } catch (e) {}
+            try { if (!opts.silent && window.toast) { var np = (res && (res.points != null ? res.points : res.mappedLabs)) || 0, nr = (res && res.reports) || 0; toast('ICU synced: ' + np + ' value' + (np === 1 ? '' : 's') + (nr > 1 ? ' across ' + nr + ' reports' : '') + ' from Ward Sync' + (res && res.conflicts ? ' · ' + res.conflicts + ' to review' : '') + (res && res.message ? '. ' + res.message : '') + (labMissText(miss) ? '. ' + labMissText(miss) : '')); } } catch (e) {}
             // Radiology (TEXT only) streams in ASYNCHRONOUSLY when the feature is on. The ICU state
             // subscription repaints the Imaging tab when records arrive; a slow/failed/hung fetch
             // can never stall the dashboard (which already opened above).
             if (ICU.ingestWardImaging && (!ICU.imagingOn || ICU.imagingOn())) {
               GHIS.fetchImaging(patientId).then(function (records) {
-                var ir = ICU.ingestWardImaging({ patientId: patientId, source: 'Ward Sync', imaging: records });
+                var ir = feedHospital() !== hosp ? null : ICU.ingestWardImaging({ patientId: patientId, hospitalId: hosp, source: 'Ward Sync', imaging: records, expect: 'same' });
                 try { if (!opts.silent && window.toast && ir && ir.added) toast(ir.added + ' imaging report' + (ir.added === 1 ? '' : 's') + ' imported'); } catch (e) {}
               }).catch(function () {});
             }
@@ -1413,20 +1684,23 @@
           if (!window.ICU || !ICU.addWardPatientToRoster) { if (!quiet) alert('Dashboard not loaded.'); return Promise.reject(new Error('no_dashboard')); }
           var p = null, list = (typeof _patients !== 'undefined' && _patients) || [];
           for (var i = 0; i < list.length; i++) { if (String(list[i].patientId) === String(patientId)) { p = list[i]; break; } }
-          var dem = demoFromPatient(p), labs = [];
+          var dem = demoFromPatient(p), labs = [], hosp = feedHospital(), miss = { list: false, n: 0, of: 0 };
           return authFetch('/lab?patientId=' + encodeURIComponent(patientId)).then(function (j) {
             var orders = ((j && j.orders) || []).slice(0, 25);
+            miss.list = labListMissed(j); miss.of = orders.length;
             return Promise.all(orders.map(function (o) {
               return authFetch('/lab-detail?renderId=' + encodeURIComponent(o.renderId) + '&episodeId=' + encodeURIComponent(o.episodeId) + '&patientId=' + encodeURIComponent(patientId))
-                .then(function (d) { (d && d.tests || []).forEach(function (t) { labs.push({ test: t.test, result: t.result, units: t.units, low: t.low, high: t.high, date: o.orderDate || o.date }); }); }).catch(function () {});
+                .then(function (d) { if (labDetailMissed(d)) miss.n++; (d && d.tests || []).forEach(function (t) { labs.push({ test: t.test, result: t.result, units: t.units, low: t.low, high: t.high, date: labWhen(d, o) }); }); }).catch(function () { miss.n++; });
             }));
-          }).catch(function () {}).then(function () {
-            return Promise.resolve(ICU.addWardPatientToRoster({ patient: dem, patientId: patientId, episodeId: episodeId, source: 'Ward Sync', labs: labs })).then(function () {
+          }).catch(function () { miss.list = true; }).then(function () {
+            var moved = feedHospital() !== hosp;   // the ward list was switched to another hospital meanwhile
+            return (moved ? Promise.reject(new Error('hospital_changed')) : Promise.resolve(ICU.addWardPatientToRoster({ patient: dem, patientId: patientId, hospitalId: hosp, episodeId: episodeId, source: 'Ward Sync', labs: labs }))).then(function () {
               _addedPids[patientId] = true;
-              if (!quiet) { try { if (window.toast) toast('Added ' + (dem.name ? pv('name', dem.name) : 'patient') + ' to ' + (ICU.currentUnitLabel ? ICU.currentUnitLabel() : 'dashboard')); } catch (e) {} }
+              if (!quiet) { try { if (window.toast) toast('Added ' + (dem.name ? pv('name', dem.name) : 'patient') + ' to ' + (ICU.currentUnitLabel ? ICU.currentUnitLabel() : 'dashboard') + (labMissText(miss) ? '. ' + labMissText(miss) : '')); } catch (e) {} }
+              return { labMiss: miss };
             }, function (err) {
               delete _addedPids[patientId];
-              if (!quiet) { try { if (window.toast) toast('Couldn’t add: open the dashboard and choose a unit first.'); } catch (e) {} if (typeof ghisApplyFilters === 'function') ghisApplyFilters(); }
+              if (!quiet) { try { if (window.toast) toast(moved ? 'The hospital was changed while adding, so nothing was added. Tap Add again.' : 'Couldn’t add: open the dashboard and choose a unit first.'); } catch (e) {} if (typeof ghisApplyFilters === 'function') ghisApplyFilters(); }
               throw err || new Error('add_failed');
             });
           });
@@ -1439,7 +1713,7 @@
             delete _addedPids[patientId];
             var sp0 = (el.parentNode) ? el.parentNode.querySelector('span') : null; if (sp0) sp0.textContent = 'Add';
             if (window.ICU && ICU.removeWardPatientFromRoster) {
-              Promise.resolve(ICU.removeWardPatientFromRoster(patientId)).then(function () {
+              Promise.resolve(ICU.removeWardPatientFromRoster(patientId, { hospitalId: feedHospital() })).then(function () {
                 try { if (window.toast) toast('Removed from dashboard'); } catch (e) {}
               }, function () {
                 _addedPids[patientId] = true; el.checked = true; if (sp0) sp0.textContent = 'Added';
@@ -1480,8 +1754,11 @@
           patientId = patientId || GHIS._patientId;
           if (!patientId) { try { window.openGHIS && window.openGHIS(); } catch (e) {} return; }
           GHIS._patientId = patientId;
+          // Only ever into the patient on screen: the hospital list may have been changed since they were opened.
+          var expect = 'same', hosp = feedHospital();
           GHIS.fetchImaging(patientId).then(function(records) {
-            var res = ICU.ingestWardImaging({ patientId: patientId, source: 'Ward Sync', imaging: records });
+            var res = ICU.ingestWardImaging({ patientId: patientId, hospitalId: hosp, source: 'Ward Sync', imaging: records, expect: expect });
+            if (res && res.ok === false) { if (window.toast) toast(res.message); return; }
             try { if (window.toast) toast(res && res.added ? ('Imported ' + res.added + ' imaging report' + (res.added === 1 ? '' : 's') + (res.duplicates ? ' · ' + res.duplicates + ' already present' : '')) : 'No new imaging reports for this patient.'); } catch (e) {}
           }).catch(function(){ if (window.toast) toast('Couldn’t load imaging right now. Please try again.'); });
         },
@@ -1588,50 +1865,36 @@
           var items = Object.keys(GHIS._sel).map(function(k) { return GHIS._sel[k]; });
           if (!items.length) return;
           if (!window.ICU || !ICU.addWardPatientToRoster) { try { if (window.toast) toast('Open the ICU dashboard and choose a unit first.'); } catch (e) {} return; }
-          var done = 0, ok = 0, bar = document.getElementById('ghisSelBar');
+          var done = 0, ok = 0, short = 0, bar = document.getElementById('ghisSelBar');
           if (bar) bar.classList.add('busy');
           function progress() { var t = document.getElementById('ghisSelTxt'); if (t) t.textContent = 'Adding ' + (done + 1) + ' of ' + items.length + '\u2026'; }
           items.reduce(function(chain, it) {
             return chain.then(function() {
               progress();
-              return GHIS.addToDashboard(it.episodeId, it.patientId, it.name, true).then(function() { ok++; }, function() {});
+              return GHIS.addToDashboard(it.episodeId, it.patientId, it.name, true).then(function(r) { ok++; if (r && r.labMiss && (r.labMiss.list || r.labMiss.n)) short++; }, function() {});
             }).then(function() { done++; });
           }, Promise.resolve()).then(function() {
             GHIS._sel = {};
             if (bar) bar.classList.remove('busy');
             var unit = (window.ICU && ICU.currentUnitLabel) ? ICU.currentUnitLabel() : 'the dashboard';
-            try { if (window.toast) toast(ok === items.length ? 'Added ' + ok + (ok === 1 ? ' patient' : ' patients') + ' to ' + unit : 'Added ' + ok + ' of ' + items.length + '. Open the dashboard to check the rest.'); } catch (e) {}
+            try { if (window.toast) toast((ok === items.length ? 'Added ' + ok + (ok === 1 ? ' patient' : ' patients') + ' to ' + unit : 'Added ' + ok + ' of ' + items.length + '. Open the dashboard to check the rest.') + (short ? ' Some labs did not load for ' + short + (short === 1 ? ' patient' : ' patients') + '. Add them again to retry.' : '')); } catch (e) {}
             if (typeof window.ghisApplyFilters === 'function') window.ghisApplyFilters(); else renderSelBar();
           });
         },
         /* QA BUG-018: newest lab values for one ward patient, for modules that only need a few numbers
          * (the oncology Calvert calculator wants creatinine + demographics). Resolves
-         * { patient:{age,sex,name,weightKg?}, labs:{creatinine,creatinineDate,...} }. Uses the same
-         * /lab + /lab-detail calls loadIntoICU uses; PHI stays in memory on this device. */
+         * { patient:{age,sex,name,weightKg?}, labs:{creatinine (mg/dL),creatinineDate} }, or labs.creatinineReason
+         * when no value is safe to fill (pickCreatinine). Rejects when the labs could not be read at all.
+         * PHI stays in memory on this device. */
         latestLabsFor: function(patientId) {
           var list = (typeof _patients !== 'undefined' && _patients) || [], p = null;
           for (var i = 0; i < list.length; i++) { if (String(list[i].patientId) === String(patientId)) { p = list[i]; break; } }
           var dem = demoFromPatient(p);
-          var WANT = { creatinine: /creatinine/i, urea: /urea|bun/i, bilirubin: /total\s*bili|bilirubin\s*\(?total/i, anc: /absolute\s*neutro|anc\b/i, platelets: /platelet/i, hb: /h(ae|e)moglobin|\bhb\b/i };
-          var found = {};
-          return authFetch('/lab?patientId=' + encodeURIComponent(patientId)).then(function (j) {
-            var orders = ((j && j.orders) || []).slice(0, 12);
-            return Promise.all(orders.map(function (o) {
-              return authFetch('/lab-detail?renderId=' + encodeURIComponent(o.renderId) + '&episodeId=' + encodeURIComponent(o.episodeId) + '&patientId=' + encodeURIComponent(patientId))
-                .then(function (d) {
-                  (d && d.tests || []).forEach(function (t) {
-                    var v = parseFloat(String(t.result || '').replace(/[^\d.]/g, '')); if (isNaN(v)) return;
-                    Object.keys(WANT).forEach(function (k) {
-                      if (!WANT[k].test(String(t.test || ''))) return;
-                      var when = o.orderDate || o.date || '';
-                      if (!found[k] || String(when) > String(found[k].date)) found[k] = { value: v, date: when };
-                    });
-                  });
-                }).catch(function () {});
-            }));
-          }).catch(function () {}).then(function () {
-            var labs = {};
-            Object.keys(found).forEach(function (k) { labs[k] = found[k].value; labs[k + 'Date'] = found[k].date; });
+          // fetchLabTests reads whichever hospital this list came from (GHIS, an adapter or a FHIR feed).
+          return GHIS.fetchLabTests(patientId).then(function (rows) {
+            var c = pickCreatinine(rows, Date.now()), labs = { labsFailed: rows.failed || 0 };
+            if (c.value != null) { labs.creatinine = c.value; labs.creatinineUnit = 'mg/dL'; labs.creatinineDate = c.date; }
+            else labs.creatinineReason = c.reason;   // 'none' | 'unread' | 'undated' | 'conflict' | 'unit'
             return { patient: dem, labs: labs };
           });
         },
@@ -1645,13 +1908,15 @@
           var prevBody = pnl ? pnl.querySelector('.ghis-body') : null;
           if (prevBody) prevBody.innerHTML = '<div class="ghis-loading">Importing reports for ' + (name ? phi('name', name) : phi('id', patientId, esc(patientId))) + '…</div>';
           GHIS._patientId = patientId;
-          var labs = [], culture = [], radiology = [];
+          var labs = [], culture = [], radiology = [], miss = { list: false, n: 0, of: 0 };
           // 1) lab orders -> lab-detail for each recent order
           authFetch('/lab?patientId=' + encodeURIComponent(patientId)).then(function(j) {
             var orders = ((j && j.orders) || []).slice(0, 25);
+            miss.list = labListMissed(j); miss.of = orders.length;
             return Promise.all(orders.map(function(o) {
               return authFetch('/lab-detail?renderId=' + encodeURIComponent(o.renderId) + '&episodeId=' + encodeURIComponent(o.episodeId) + '&patientId=' + encodeURIComponent(patientId))
                 .then(function(d) {
+                  if (labDetailMissed(d)) miss.n++;
                   (d && d.tests || []).forEach(function(t) {
                     labs.push({ test: t.test, result: t.result, units: t.units, low: t.low, high: t.high, critical: t.critical });
                     if (t.antibiogram && String(t.antibiogram).trim()) culture.push({ name: (o.serviceName || 'Culture') + ': ' + (t.test || ''), detail: String(t.antibiogram) });
@@ -1660,9 +1925,9 @@
                     else if (/blood\s*culture|bactec|blood\s*c\/s/i.test((o.serviceName || '') + ' ' + (t.test || '')) && t.result && String(t.result).trim()) culture.push({ name: (o.serviceName || 'Blood culture') + (t.test ? ': ' + t.test : ''), detail: String(t.result), bloodCulture: true });
                   });
                   if (/culture|sensitivit/i.test(o.serviceName || '') && (!d || !(d.tests || []).length)) culture.push({ name: o.serviceName, detail: '(open in Ward Sync for full report)' });
-                }).catch(function(){});
+                }).catch(function(){ miss.n++; });
             }));
-          }).catch(function(){}).then(function() {
+          }).catch(function(){ miss.list = true; }).then(function() {
             // 2) radiology orders -> reports
             return authFetch('/radiology?patientId=' + encodeURIComponent(patientId)).then(function(j) {
               var orders = ((j && j.orders) || []).slice(0, 12);
@@ -1675,6 +1940,7 @@
             var age = pObj ? parseInt(pObj.dob, 10) : NaN;
             DX.importPatient({ patientName: name || (pObj && pObj.patientFirstName) || '', age: (!isNaN(age) && age > 0 && age < 130) ? age : null, sex: pObj && pObj.gender, labs: labs, radiology: radiology, culture: culture, mrn: (pObj && pObj.patientId) || '' });
             try { if (pnl) pnl.classList.remove('open'); } catch (e) {}
+            try { if (labMissText(miss) && window.toast) toast(labMissText(miss)); } catch (e) {}
           });
         },
         loadMedications: function(patientId) {
@@ -1724,6 +1990,7 @@
               }
               var nr = notReadHtml(j);
               if (nr) { body.innerHTML = nr; return; }
+              if (labListMissed(j)) { body.innerHTML = '<div class="ghis-lab-empty">Couldn’t load labs right now: please try again.</div>'; return; }
               var orders = (j && j.orders) || [];
               if (orders.length === 0) {
                 body.innerHTML = '<div class="ghis-lab-empty">No lab orders found for this patient.</div>';
@@ -1843,7 +2110,7 @@
                 '&patientId=' + encodeURIComponent(GHIS._patientId || ''))
             .then(function(d) {
               det.innerHTML = renderLabDetail(d);
-              det.setAttribute('data-loaded', '1');
+              if (!labDetailMissed(d)) det.setAttribute('data-loaded', '1');   // a failed read is asked for again on the next tap
             })
             .catch(function(e) {
               det.innerHTML = '<div class="ghis-lab-detail-empty">Error: ' + esc(e.message) + '</div>';
@@ -1901,16 +2168,24 @@
             });
           }
           return authFetch('/lab?patientId=' + encodeURIComponent(patientId)).then(function(j) {
-            var orders = ((j && j.orders) || []).slice(0, 25);
+            if (labListMissed(j)) throw new Error('labs_unread');   // rejects: callers already say the read failed
+            var all = j.orders.slice(), failed = 0, failedDates = [];
+            // The newest 25, whatever order the hospital listed them in (left as listed when a date is unclear).
+            if (all.every(function(o) { return labDateMs(o.orderDate || o.date) != null; })) all = all.map(function(o, i) { return { o: o, i: i, t: labDateMs(o.orderDate || o.date) }; }).sort(function(a, b) { return (b.t - a.t) || (a.i - b.i); }).map(function(x) { return x.o; });
+            // Not in date order and too many to read all: the newest may be among those left out, so they count as not read.
+            else all.slice(25).forEach(function(o) { failedDates.push(o.orderDate || o.date || ''); });
+            var orders = all.slice(0, 25);
+            function missedOne(o) { failed++; failedDates.push(o.orderDate || o.date || ''); }
             var per = [];
             return Promise.all(orders.map(function(o, oi) {
               return authFetch('/lab-detail?renderId=' + encodeURIComponent(o.renderId) + '&episodeId=' + encodeURIComponent(o.episodeId) + '&patientId=' + encodeURIComponent(patientId))
-                .then(function(d) { per[oi] = (d && d.tests || []).map(function(t) { return { test: t.test, result: t.result, units: t.units, low: t.low, high: t.high, range: t.range, critical: t.critical, antibiogram: t.antibiogram, method: t.method, collected: d && d.collected, reported: d && d.reported, order: o.serviceName, date: o.orderDate || o.date || '', _oi: oi }; }); })
-                .catch(function() {});
+                .then(function(d) { if (labDetailMissed(d)) missedOne(o); per[oi] = (d && d.tests || []).map(function(t) { return { test: t.test, result: t.result, units: t.units, low: t.low, high: t.high, range: t.range, critical: t.critical, antibiogram: t.antibiogram, method: t.method, collected: d && d.collected, reported: d && d.reported, order: o.serviceName, specimen: (d && d.sampleType) || '', group: (d && d.group) || '', date: o.orderDate || o.date || '', _oi: oi }; }); })
+                .catch(function() { missedOne(o); });
             })).then(function() {
               // Newest first, whatever order the replies came back in: callers (calculator fill) take the first hit as the latest value.
               var rows = [].concat.apply([], per.filter(Boolean));
               rows.sort(function(a, b) { return (_whenMs(b.date) - _whenMs(a.date)) || (a._oi - b._oi); });
+              rows.failed = failed; rows.failedDates = failedDates; rows.asked = orders.length;   // how many reports did not load (an array property: callers that only read rows are unchanged)
               return rows;
             });
           });
@@ -1948,7 +2223,8 @@
           return;
         }
         // No saved login? Ask which hospital first (GIMSR → GHIS login; others → request form).
-        if (!getToken()) { showScreen('hospital'); return; }
+        // The demo is never resumed by a hospital sign-in: ask again.
+        if (DEMO || !getToken()) { showScreen('hospital'); return; }
         // Have a saved login? Verify the token and go straight to the ward.
         fetch(PROXY + '/status', { headers: { 'Authorization': 'Bearer ' + getToken() } })
           .then(function(r) { return r.json(); })
@@ -2021,6 +2297,7 @@
             return;
           }
           if (res.ok && res.d.token) {
+            clearDemo();
             setToken(res.d.token);
             document.getElementById('ghisPassword').value = '';
             _connected = true; dot(true);
@@ -2035,14 +2312,14 @@
       };
     
       window.ghisDisconnect = function() {
-        if (_adapterCtx) { var actx = _adapterCtx; _adapterCtx = null; adapterCloseBrowser(actx); _patients = []; try { GHIS.clearSelectedPatient(); } catch (e) {} showScreen('hospital'); return; }
-        DEMO = null;
+        if (_adapterCtx) { var actx = _adapterCtx; _adapterCtx = null; adapterCloseBrowser(actx); _patients = []; _listGen++; try { GHIS.clearSelectedPatient(); } catch (e) {} showScreen('hospital'); return; }
+        clearDemo();
         var t = getToken();
         if (t) { fetch(PROXY + '/logout', { method: 'POST', headers: { 'Authorization': 'Bearer ' + t } }).catch(function(){}); }
         setToken('');
         _connected = false;
         dot(false);
-        _patients = [];
+        _patients = []; _listGen++;
         // Patient-scoped privacy: drop the selected patient + any GHIS medication-import draft.
         try { GHIS.clearSelectedPatient(); } catch (e) {}
         showScreen('setup');
@@ -2059,6 +2336,8 @@
       // patient into ICU via the Connect patient pull (labs/vitals/imaging/meds), mirroring the GHIS path.
       window.ghisLoadConnectRoster = function (tid, hospName) {
         var el = document.getElementById('ghisPatientList');
+        clearDemo();
+        var gen = ++_listGen;
         try { showGhisScreen('ward'); } catch (e) {}
         if (el) el.innerHTML = '<div class="ghis-loading">Loading ' + esc(hospName || 'hospital') + ' ward list…</div>';
         if (!window.SMD_CONNECT || !SMD_CONNECT.connections) { if (el) el.innerHTML = '<div class="ghis-empty">Connect is unavailable.</div>'; return; }
@@ -2066,6 +2345,7 @@
           var fhir = (conns || []).filter(function (c) { return c && c.connectionId; })[0];
           if (!fhir) { if (el) el.innerHTML = '<div class="ghis-empty">No FHIR connection on this hospital yet. Add one in Connect EMR.</div>'; return; }
           return SMD_CONNECT.worklist({ tenantId: tid, connectionId: fhir.connectionId }).then(function (r) {
+            if (gen !== _listGen) return;
             if (!r || r.error) { if (el) el.innerHTML = '<div class="ghis-empty">Could not load the ward list: ' + esc((r && r.error) || 'error') + '</div>'; return; }
             _connectCtx = { tid: tid, cid: fhir.connectionId, name: hospName || '' };
             _patients = (r.rows || []);
@@ -2076,10 +2356,11 @@
       };
       function ghisLoadPatients() {
         _connectCtx = null; _adapterCtx = null;   // a GHIS roster load clears any Connect-hospital context
-        var el = document.getElementById('ghisPatientList');
+        var el = document.getElementById('ghisPatientList'), gen = ++_listGen;
         if (el) el.innerHTML = '<div class="ghis-loading">Loading ward patients…</div>';
         authFetch('/patients')
           .then(function(raw) {
+            if (gen !== _listGen) return;
             var data;
             try { data = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch(e) { data = []; }
             _patients = Array.isArray(data) ? data : [];
@@ -2087,7 +2368,7 @@
             ghisApplyFilters();
           })
           .catch(function(e) {
-            if (el) el.innerHTML = '<div class="ghis-empty">Error: ' + esc(e.message) + '</div>';
+            if (el && gen === _listGen) el.innerHTML = '<div class="ghis-empty">Error: ' + esc(e.message) + '</div>';
           });
       }
     
@@ -2274,7 +2555,7 @@
           var now = ghisOwner();
           if (now === lastOwner) return;      // same account (e.g. token refresh) — leave as-is
           lastOwner = now;
-          _connected = false; _patients = []; _connectCtx = null; dot(false);
+          _connected = false; _patients = []; _connectCtx = null; _listGen++; dot(false);
           var panel = document.getElementById('ghisPanel');
           if (panel && panel.classList.contains('open')) {
             // Panel is open during the switch → re-run the normal entry logic so it

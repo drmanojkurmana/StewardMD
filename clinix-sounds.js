@@ -21,10 +21,13 @@
  * shown behind the small "Sound attribution and license" line (smd-attrib.js).
  * Store: localStorage smd_clinix_hs_v1 / smd_clinix_rs_v1 (per person: wiped on sign-out with the other CliniX keys).
  * Flags: smd_clinix_heartsounds, smd_clinix_lungsounds (clinix-flags.js). Off: that course's row is hidden.
- * READ ALOUD (owner 2026-12-28): a lesson step (and "What to remember") can be read out with PrepNucleus
- * Voice mode's reader, SMD_SPEAK.say(..., { natural: true }) - the on-device Phonon voice, system voice only
- * when Phonon cannot run here, exactly as the presentation script read in clinix-screens.js. The listening
- * test's question steps get no button, so nothing gives the answer away.
+ * READ ALOUD (owner 2026-12-28, automatic 2026-12-29): a lesson step (and "What to remember") is read out
+ * automatically on lesson start and on every Next/Back, with PrepNucleus Voice mode's reader,
+ * SMD_SPEAK.say(..., { natural: true }) - the on-device Phonon voice, system voice only when Phonon cannot
+ * run here, exactly as the presentation script read in clinix-screens.js. The tap that opens the lesson
+ * (or taps Next/Back) unlocks audio first, so reading begins on the start screen itself. Stop reading
+ * silences that step only; the next step reads again. The listening test's question steps and the quiz
+ * are never read, so nothing gives an answer away, and reading and a recording never play together.
  */
 (function (G) {
   "use strict";
@@ -428,12 +431,37 @@
     G.addEventListener("resize", function () { sync(); });
   }
 
-  /* ---------- read aloud: PrepNucleus Voice mode's reader (SMD_SPEAK natural) ---------- */
-  var voice = { run: null, dl: null };
+  /* ---------- read aloud: PrepNucleus Voice mode's reader (SMD_SPEAK natural), automatic ---------- */
+  // curKey/curText: the step on screen. autoKey: the step automatic reading already handled (running,
+  // finished or failed), so a repaint never restarts it. mutedKey: the step the learner stopped (Stop
+  // reading, or pressing play on the recording) - that step stays silent, the next step reads again.
+  // pending: automatic reading is waiting on the voice (first download / audio unlock); the first tap
+  // anywhere in the lesson unlocks audio and, if the start was blocked, starts it then.
+  var voice = { run: null, dl: null, curKey: null, curText: "", autoKey: null, mutedKey: null, pending: null, toasted: false };
   function voiceStop() {
+    voice.pending = null;
     if (!voice.run) return;
     voice.run = null; voice.dl = null;
     try { if (G.SMD_SPEAK) G.SMD_SPEAK.stop(); } catch (e) {}
+  }
+  function voiceClear() { voiceStop(); voice.curKey = null; voice.curText = ""; voice.autoKey = null; voice.mutedKey = null; }
+  // Inside the tap that opens the lesson / moves a step: iOS lets audio start only from a tap, so the
+  // entry tap itself unlocks the voice and reading then begins on the start screen with no second tap.
+  function voiceUnlock() { try { if (G.SMD_SPEAK && G.SMD_SPEAK.unlock) G.SMD_SPEAK.unlock(); } catch (e) {} }
+  var unlockWired = false;
+  function wireVoiceUnlock() {
+    if (unlockWired || !G.document || !G.document.addEventListener) return;
+    unlockWired = true;
+    G.document.addEventListener("pointerdown", function (e) {
+      if (!voice.pending) return;
+      var root = G.document.getElementById("clinixRoot");
+      if (!root || !e.target || !root.contains(e.target)) return;
+      voiceUnlock();
+      var p = voice.pending;
+      if (p && p.blocked && !voice.run && voice.curKey === p.key && voice.mutedKey !== p.key) {
+        voice.pending = null; voice.autoKey = null; autoRead(p.key, p.text, p.after);
+      }
+    }, true);
   }
   function voicePaint() {
     var root = G.document && G.document.getElementById("clinixRoot"); if (!root) return;
@@ -457,24 +485,61 @@
     return '<button type="button" class="cxhs-read' + (on ? " cxhs-read--on" : "") + '" data-act="cx-snd-read" aria-pressed="' + on + '">' +
       ic(on ? "stop_circle" : "record_voice_over") + "<span>" + (on ? "Stop reading" : "Read aloud") + "</span></button>";
   }
-  // First use only: the one-time natural voice download, as in PrepNucleus Voice mode.
+  // First use only: the one-time natural voice download, as in PrepNucleus Voice mode. The lesson stays
+  // fully usable while it downloads; reading starts by itself when the voice is ready.
   function readDl() {
     var pct = voice.dl;
     return '<div class="cxhs-dl" role="status"' + (pct == null ? " hidden" : "") + '><div class="cxhs-dl-t"><b>Getting the natural voice</b>' +
       '<span>One time, 65 MB. Reading starts when it is ready. <span class="cxhs-dl-pct">' + Math.round((pct || 0) * 100) + '%</span></span></div>' +
       '<div class="cxhs-dl-bar"><div class="cxhs-dl-fill" style="width:' + Math.round((pct || 0) * 100) + '%"></div></div></div>';
   }
-  function readToggle(text) {
-    if (voice.run) { voiceStop(); voicePaint(); return; }
+  // Start reading one step. auto: started by opening/moving, not by the pill - a failure then waits for
+  // the first tap instead of nagging, and toasts at most once. after: run when the read finishes by
+  // itself (Next into a listen step then plays its recording, as Next always did, never over the voice).
+  function readStart(key, text, auto, after) {
     var SP = G.SMD_SPEAK;
-    if (!SP || !text) { X.toast("Reading aloud is not available on this device"); return; }
+    if (!SP || !text) {
+      if (auto && !SP) {   // no reader at all: say so once, and do not hold the recording hostage
+        if (!voice.toasted) { voice.toasted = true; X.toast("Reading aloud is not available on this device"); }
+        if (after) after();
+      } else if (!auto) X.toast("Reading aloud is not available on this device");
+      return;
+    }
     stop();   // never talk over the recording
     var run = {}; voice.run = run; voice.dl = null;
-    SP.unlock();   // inside the tap: iOS lets audio start only from a tap
+    if (auto) voice.pending = { key: key, text: text, after: after, blocked: false };
     voicePaint();
     SP.say(text, { natural: true, rate: 0.95, onProgress: function (p) { if (voice.run !== run) return; voice.dl = p; voicePaint(); } })
-      .then(function () { if (voice.run === run) { voice.run = null; voice.dl = null; voicePaint(); } },
-        function () { if (voice.run === run) { voice.run = null; voice.dl = null; voicePaint(); X.toast("Reading aloud is not available on this device"); } });
+      .then(function () {
+        if (voice.run !== run) return;
+        voice.run = null; voice.dl = null; voice.pending = null; voicePaint();
+        if (after && voice.curKey === key && voice.mutedKey !== key) after();
+      }, function () {
+        if (voice.run !== run) return;
+        voice.run = null; voice.dl = null; voicePaint();
+        if (auto) {
+          voice.pending = { key: key, text: text, after: after, blocked: true };
+          if (!voice.toasted) { voice.toasted = true; X.toast("Tap anywhere and reading will start"); }
+        } else X.toast("Reading aloud is not available on this device");
+      });
+  }
+  // Automatic reading for the step now on screen. Called on every lesson render; the guards make it
+  // start once per step - on lesson start, on Next/Back, and on "What to remember" - and never again
+  // for a step already read, finished, or stopped by the learner.
+  function autoRead(key, text, after) {
+    voice.curKey = key; voice.curText = text || "";
+    if (voice.mutedKey && voice.mutedKey !== key) voice.mutedKey = null;   // a stop silences that step only
+    if (!text) { voice.autoKey = null; voiceStop(); return; }   // question steps: silence, no answer given away
+    if (voice.autoKey === key || voice.mutedKey === key) return;
+    voice.autoKey = key;
+    wireVoiceUnlock();
+    readStart(key, text, true, after);
+  }
+  function readToggle(text) {
+    if (voice.run) { voice.mutedKey = voice.curKey; voiceStop(); voicePaint(); return; }
+    voice.mutedKey = null; voice.autoKey = voice.curKey;
+    voiceUnlock();   // inside the tap: iOS lets audio start only from a tap
+    readStart(voice.curKey, text, false, null);
   }
 
   /* ---------- markup ---------- */
@@ -724,8 +789,9 @@
   /* ---------- screen: a lesson (and the listening test) ---------- */
   function openLesson(c, id, o) {
     o = o || {};
-    voiceStop();
-    try { if (G.SMD_SPEAK && G.SMD_SPEAK.load) G.SMD_SPEAK.load(); } catch (e) {}   // the voice file is ready by the Read aloud tap
+    voiceClear(); voice.toasted = false;
+    voiceUnlock();   // the entry tap unlocks audio, so automatic reading starts on the start screen
+    try { if (G.SMD_SPEAK && G.SMD_SPEAK.load) G.SMD_SPEAK.load(); } catch (e) {}
     var st = load(c), s = ss(c);
     s.L = { id: id, phase: o.review ? "sum" : "steps", q: 0, picked: null, score: 0, review: !!o.review, test: { picks: {}, right: 0 } };
     if (id === c.test || (st.done[id] && !o.review && !(st.pos[id] && st.pos[id].i))) st.pos[id] = { i: 0 };
@@ -770,6 +836,10 @@
     host.innerHTML = h;
     mount(host);
     preloadNext(steps, i);
+    var afterSrc = (L.autoPlay && L.autoPlay === s.id && s.audio) ? s.audio.src : null;
+    L.autoPlay = null;
+    autoRead(c.id + ":" + id + ":step:" + s.id + ":" + (easy ? "easy" : "orig"), stepSayText(s, easy),
+      afterSrc ? function () { start(afterSrc); } : null);
   }
   function cap(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
   function testPick(c, s) {
@@ -847,6 +917,8 @@
     h += "</div>";
     host.innerHTML = h;
     mount(host);
+    if (L.phase === "sum" && id !== c.test) autoRead(c.id + ":" + id + ":sum:" + (st.easy ? "easy" : "orig"), summarySayText(lesson, st.easy), null);
+    else { voice.curKey = null; voice.curText = ""; voice.autoKey = null; voiceStop(); }
   }
   function figs(id, site) { var f = cycle(id) + siteMap(id, site); return f ? '<div class="cxhs-figs">' + f + "</div>" : ""; }
   function whenText(dd) { return dd <= 0 ? "today" : dd === 1 ? "tomorrow" : "in " + dd + " days"; }
@@ -967,7 +1039,7 @@
   function render(key, host, ctx) {
     var c = courseOf(key); if (!c) return;
     X = ctx; K = c; css(); wireResize(); popClose();
-    if (key.slice(2) !== "l") voiceStop();
+    if (key.slice(2) !== "l") voiceClear();
     var sfx = key.slice(2);
     if (sfx === "") return renderHub(host);
     if (sfx === "l") return renderLesson(host);
@@ -978,6 +1050,7 @@
   function open(cid, ctx) {
     var c = COURSES[cid]; if (!c) return;
     X = ctx; K = c; css();
+    try { if (G.SMD_SPEAK && G.SMD_SPEAK.load) G.SMD_SPEAK.load(); } catch (e) {}
     loadIndex(c).catch(function () {});
     ctx.go(c.pre);
   }
@@ -988,7 +1061,7 @@
     X = ctx; K = c;
     var id = t && t.getAttribute("data-id"), st = load(c), s = ss(c), L = s.L, D = s.D, pre = c.pre;
     switch (a) {
-      case "cx-snd-play": X.haptic("light"); voiceStop(); voicePaint(); toggle(t.getAttribute("data-src")); return true;
+      case "cx-snd-play": X.haptic("light"); voice.mutedKey = voice.curKey; voiceStop(); voicePaint(); toggle(t.getAttribute("data-src")); return true;
       case "cx-snd-loop": opts.loop = !opts.loop; if (au) au.loop = opts.loop; sync(); return true;
       case "cx-snd-slow": opts.slow = !opts.slow; if (au) rate(au); sync(); X.toast(opts.slow ? "Playing at three quarters speed. The pitch stays the same." : "Normal speed"); return true;
       case "cx-snd-open": X.haptic("light"); stop(); openLesson(c, id); if (X.top() === pre + "l") { X.repaint(); scrollTop(); } else X.go(pre + "l"); return true;
@@ -1033,7 +1106,7 @@
         return true;
       }
       case "cx-snd-next": {
-        X.haptic("light"); stop(); voiceStop();
+        X.haptic("light"); stop(); voiceStop(); voiceUnlock();
         if (pos.i >= steps.length - 1) {
           L.phase = "sum";
           if (isTest) {
@@ -1042,14 +1115,16 @@
             if (L.test.right === tot) X.celebrate("Listening test", "All " + tot + " sounds named", "cxsnd-test:" + c.id + ":" + dayNum());
           }
         } else { pos.i++; save(c); }
-        X.repaint(); scrollTop();
         var ns = steps[pos.i];
-        if (L.phase === "steps" && ns && ns.audio) start(ns.audio.src);
+        // The new step reads itself first; its recording then plays, as Next always played it.
+        L.autoPlay = (L.phase === "steps" && ns && ns.audio && stepSayText(ns, st.easy)) ? ns.id : null;
+        X.repaint(); scrollTop();
+        if (L.phase === "steps" && ns && ns.audio && !stepSayText(ns, st.easy)) start(ns.audio.src);
         return true;
       }
-      case "cx-snd-prev": X.haptic("light"); stop(); voiceStop(); if (pos.i > 0) { pos.i--; save(c); } X.repaint(); scrollTop(); return true;
+      case "cx-snd-prev": X.haptic("light"); stop(); voiceStop(); voiceUnlock(); if (pos.i > 0) { pos.i--; save(c); } X.repaint(); scrollTop(); return true;
       case "cx-snd-relisten": {
-        X.haptic("light"); L.phase = "steps";
+        X.haptic("light"); stop(); voiceStop(); voiceUnlock(); L.phase = "steps";
         for (var k = 0; k < steps.length; k++) if (steps[k].audio) { pos.i = k; break; }
         save(c); X.repaint(); scrollTop(); return true;
       }
@@ -1088,17 +1163,17 @@
     cssDone = true;
     if (G.document.querySelector('link[href^="/clinix-sounds.css"]')) return;
     var l = G.document.createElement("link");
-    l.rel = "stylesheet"; l.href = "/clinix-sounds.css?v=cxsnd3-voice1";
+    l.rel = "stylesheet"; l.href = "/clinix-sounds.css?v=cxsnd4-autoread1";
     G.document.head.appendChild(l);
   }
 
   var API = {
-    on: flagOn, open: open, render: render, act: act, stop: function () { stop(); voiceStop(); }, wipe: wipe, owns: function (key) { return !!courseOf(key); },
+    on: flagOn, open: open, render: render, act: act, stop: function () { stop(); voiceClear(); }, wipe: wipe, owns: function (key) { return !!courseOf(key); },
     store: function (cid) { return load(COURSES[cid || "heart"]); }, COURSES: COURSES,
     _pure: { decodePeaks: decodePeaks, visibleSteps: visibleSteps, fmt: fmt, nextReview: nextReview, dueList: dueList, pickRound: pickRound, drillPool: drillPool,
       termRe: termRe, termFor: termFor, order: order, courseOf: courseOf, stepSayText: stepSayText, summarySayText: summarySayText, GAPS: GAPS, HEART_SITE: HEART_SITE, LUNG_SITE: LUNG_SITE },
-    _state: function () { return { S: S, cur: cur, opts: opts, DATA: DATA }; },
-    _reset: function () { mem = {}; DATA = {}; S = {}; }
+    _state: function () { return { S: S, cur: cur, opts: opts, DATA: DATA, voice: voice }; },
+    _reset: function () { mem = {}; DATA = {}; S = {}; voiceClear(); }
   };
   G.SMD_CLINIX_SOUNDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;

@@ -322,7 +322,7 @@ function factsFor(def, rows, ctx) {
       return out;
     }
     case "critical-ack":
-      return (rows.CriticalResultLoop || []).filter((l) => l && ms(l.reportedAt || l.openedAt) != null).map((l) => {
+      return (rows.CriticalResultLoop || []).filter((l) => l && !l.kind && ms(l.reportedAt || l.openedAt) != null).map((l) => {
         const at = ms(l.reportedAt || l.openedAt), ack = ms(l.acknowledgedAt);
         return { at, ward: wardAt(l, idx, at), ref: ref("CriticalResultLoop", l), minutes: ack != null && ack >= at ? Math.round((ack - at) / 60000) : null };
       });

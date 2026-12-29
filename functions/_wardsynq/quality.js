@@ -87,7 +87,8 @@ function computeMeasures(input) {
    * only the acknowledged ones would drop exactly the failures the measure exists to find: a result
    * nobody ever acknowledged would leave the calculation entirely and the rate would read 100%. */
   const window = Number(i.ackWindowMinutes);
-  const loops = (i.loops || []).filter((l) => l && inPeriod(l.reportedAt || l.openedAt, fromMs, toMs));
+  // Results only: a NEWS2 or sepsis alert (deterioration-alerts.js) is not a critical result and would change this indicator's meaning.
+  const loops = (i.loops || []).filter((l) => l && !l.kind && inPeriod(l.reportedAt || l.openedAt, fromMs, toMs));
   if (!Number.isFinite(window) || window <= 0) {
     out.push(notComputable(
       "critical-ack-within-window", "Critical results acknowledged within the escalation window",
@@ -146,7 +147,7 @@ function computeMeasures(input) {
   /* 3. A SIGNED DISCHARGE SUMMARY FOR EVERY CLOSED STAY. The denominator is stays that ENDED in the
    * period; a stay still open is not late, it is ongoing, and counting it would make the measure a
    * function of how busy the ward is. */
-  const closed = (i.encounters || []).filter((e) => e && e.class === "IPD" && e.status === "finished" && inPeriod(e.periodEnd, fromMs, toMs));
+  const closed = (i.encounters || []).filter((e) => e && (e.class === "IPD" || (e.class === "ICU" && e.classBeforeIcu === "IPD")) && e.status === "finished" && inPeriod(e.periodEnd, fromMs, toMs));
   /* The summary is a ClinicalNote with noteType "discharge-summary" - it is not its own resource
    * type. Filtering on the note type matters: counting every signed note against a stay would report
    * a discharge summary wherever anybody had signed a ward round entry. */

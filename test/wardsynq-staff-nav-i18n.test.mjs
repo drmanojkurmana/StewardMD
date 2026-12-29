@@ -145,3 +145,16 @@ test("Admin Center tab keys exist in English and are wired through ctx.navTr, no
     assert.notEqual(win.WSQI18n.t(k, null, "en"), k, k + " must be a real English key");
   });
 });
+
+test("the sign-in page links the privacy policy, terms and support, names the company, and says how to get a new password or PIN", () => {
+  const { win, doc, st } = loadEnv(false);
+  for (const [tab, help] of [["account", /StewardMD app, tap Continue with email, then Forgot password/], ["staff", /Ask your hospital admin/]]) {
+    st._loginTab = tab;
+    let el = makeEl();
+    win.WSQ._pages ? win.WSQ._pages.login.render({ el }) : win.WSQ.render("login");
+    const html = el.innerHTML || doc.getElementById("page").innerHTML;
+    for (const href of ["/privacy", "/terms", "/support"]) assert.ok(html.includes('href="' + href + '"'), tab + " " + href);
+    assert.match(html, help);
+    assert.ok(html.includes("MAIKNOWLEDGE LLP (LLPIN ADA-6560)") && read("privacy.html").includes("MAIKNOWLEDGE LLP (LLPIN ADA-6560)"), "the company is the one the published policy names");
+  }
+});

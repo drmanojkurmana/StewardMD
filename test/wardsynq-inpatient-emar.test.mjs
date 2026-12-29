@@ -3644,7 +3644,9 @@ test("AN INCOMPLETE NEWS2 IS NEVER REASSURING, however low the partial total", a
    * fact, is how a system gets trusted for something it has no authority to say. */
   assert.equal(scored.escalationApproved, false);
   assert.match(scored.escalationWarning, /UNAPPROVED seed content/);
-  assert.match(scored.monitoring, /Nothing has been paged/);
+  // True per state since alerts were wired (deterioration-alerts.js): a normal score pages nobody, and says so.
+  assert.equal(scored.paging.state, "below");
+  assert.match(scored.monitoring, /Nobody is paged at this score/);
 
   // With the hospital's own policy configured, it is theirs and the warning goes.
   const org = docs.get(`q_orgs/${ORG}`);
@@ -7240,7 +7242,7 @@ test("NURSING TASKS: created, overdue when open past due, done or cancelled with
   assert.equal(panel.tasksOverdue, 0);
 });
 
-test("OBSERVATION FREQUENCY: none set says so (never 'not due'); a weight is not obs; set, overdue, then not due after vitals; a high NEWS2 is flagged, not paged", async () => {
+test("OBSERVATION FREQUENCY: none set says so (never 'not due'); a weight is not obs; set, overdue, then not due after vitals; a high NEWS2 with phone alerts off says nobody was paged", async () => {
   seedHospital();
   const { adm } = await admittedPatientOnDrug();
   const panel = () => as(NURSE, `/ward/nursing-patient?orgId=${ORG}&patientId=${adm.patientId}&encounterId=${adm.encounterId}`);
@@ -7258,7 +7260,7 @@ test("OBSERVATION FREQUENCY: none set says so (never 'not due'); a weight is not
   assert.equal(p.vitals.state, "not_due"); assert.equal(p.vitals.everyHours, 4); assert.ok(p.vitals.dueAt);
   const row = (await as(NURSE, `/ward/nurse-worklist?orgId=${ORG}`)).rows.find((r) => r.patientId === adm.patientId);
   assert.equal(row.news2.risk, "high", JSON.stringify(row.news2));
-  assert.match(row.escalation.text, /NEWS2 \d+ \(high\)\. Escalation is your call; nothing has been paged\./);
+  assert.match(row.escalation.text, /NEWS2 \d+ \(high\)\. Nobody has been paged: this hospital's phone alerts are off\. Call the doctor now\./);
   assert.equal(row.vitals.state, "not_due");
 });
 

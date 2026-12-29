@@ -82,6 +82,11 @@ const ALLOW = {
   "patient-register.js": {
     "the default submit label before open() translates it (the phone app has no catalog)": ["Add to queue"],
   },
+  "wardsynq/site/shell.js": {
+    "the operating company's registered name, number and address, as the published privacy policy states them": [
+      "MAIKNOWLEDGE LLP (LLPIN ADA-6560), Visakhapatnam, Andhra Pradesh, India",
+    ],
+  },
   "wardsynq/site/bug-reporter.js": {
     "the developer's Markdown copy and the stored report stay English": [
       "- **Severity**: ", "- **Location**: ", "- **URL**: ", "- **Active Patient**: ", " (Bed: ", "- **Target Element**: `",

@@ -171,10 +171,12 @@ test("4. a lab moving further outside its recorded range three times is a signal
   assert.ok(!rules(noRange).includes("lab-worsening"));
 });
 
-test("5. medication rules run only on the hospital's own list and window; unconfigured is NOT EVALUATED", () => {
+test("5. medication rules: a blank high-alert list runs on the starter list; an unconfigured verify window is NOT EVALUATED", () => {
   const schedule = { due: [{ orderId: "ord-hep", drug: "Heparin", dose: "5000 units", dueAt: at(180), administrationId: "mar-1", status: null, overdue: true }] };
   const off = evaluateSignals({ patientId: "pat-1", observations: [], schedule, orders: [], verifications: [], nowMs: NOW, tasks: [] });
-  assert.equal(notEval(off, "high-alert-dose-overdue").length, 1);
+  // Was "not evaluated" while no list was set, so an overdue heparin dose was nobody's signal (high-alert.js).
+  assert.equal(notEval(off, "high-alert-dose-overdue").length, 0);
+  assert.deepEqual(rules(off), ["high-alert-dose-overdue"]);
   assert.equal(notEval(off, "order-unverified").length, 1);
   const order = { id: "ord-hep", version: 1, status: "active", drug: "Heparin", meta: meta(at(600)) };
   const on = evaluateSignals({ patientId: "pat-1", observations: [], schedule, orders: [order], verifications: [], nowMs: NOW, tasks: [], cfg: { highAlertDrugs: ["heparin"], orderVerifyWithinHours: 4 } });
@@ -225,7 +227,7 @@ test("8. a doctor reads the signals; roles without the chart are refused by the 
   assert.equal(r.__status, 200, JSON.stringify(r));
   assert.ok(rules(r).includes("news2-rising"), JSON.stringify(r));
   assert.equal(r.notBuilt[0].ruleId, "readmission-risk");
-  assert.ok(notEval(r, "high-alert-dose-overdue").length, "no list configured is said, not hidden");
+  assert.equal(notEval(r, "high-alert-dose-overdue").length, 0, "with no hospital list the starter list is evaluated");
   for (const who of [PHARMACY, CASHIER]) {
     assert.equal((await survey(who)).__status, 403, who);
     assert.equal((await as(who, `/ward/surveillance?orgId=${ORG}`)).__status, 403, who);

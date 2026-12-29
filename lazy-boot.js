@@ -551,7 +551,7 @@
       asyncMethods: [
         "handleJoinUrl", "resume", "openLabWatch", "openDischarge", "ingestReferral",
         "openUnits", "openWard", "selectUnitByKey", "addWardPatientToRoster",
-        "ingestFromWard", "ingestWardHistory", "ingestWardImaging"
+        "ingestFromWard", "ingestWardHistory", "ingestWardImaging", "beginPatientImport"
       ],
       syncProps: {
         curView: function () { return null; },

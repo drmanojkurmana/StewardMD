@@ -246,6 +246,45 @@ test("SECURITY: only a StewardMD platform operator may create a hospital under a
   assert.equal(op.org.id, "gh-real-hospital");
 });
 
+test("SECURITY: POST /org never uses an id from the request, so it cannot claim a clinical record's hospital", async () => {
+  reset();
+  tenants.set("city-hospital-ab12cd", { id: "city-hospital-ab12cd", name: "City Hospital" });
+  for (const extra of [{ id: "city-hospital-ab12cd" }, { id: "city-hospital-ab12cd", chosenId: "city-hospital-ab12cd", opts: { chosenId: "city-hospital-ab12cd" } }]) {
+    const r = await api("/org", "POST", { name: "Squat", mode: "native", ...extra }, asFirebase(OWNER_EMAIL));
+    assert.equal(r.__status, 200, JSON.stringify(r));
+    assert.match(r.org.id, /^[0-9a-f]{32}$/, "the server made the id");
+    assert.ok(docs.has("q_orgs/" + r.org.id));
+  }
+  assert.ok(!docs.has("q_orgs/city-hospital-ab12cd"));
+  const { orgForTenant } = await import("../functions/_wardsynq/org.js");
+  assert.equal(await orgForTenant(ENV, { id: "city-hospital-ab12cd" }), null, "the record still has no staff registry");
+});
+
+test("SECURITY: a platform operator's chosen id is refused when a hospital or a clinical record already uses it", async () => {
+  reset();
+  ENV.OWNER_EMAILS = OWNER_EMAIL;
+  try {
+    tenants.set("city-hospital-ab12cd", { id: "city-hospital-ab12cd", name: "City Hospital" });
+    seedOrg("gh-taken", OWNER, "Taken");
+    for (const hospitalId of ["city-hospital-ab12cd", "gh-taken"]) {
+      const r = await api("/onboard/hospital", "POST", { name: "X", hospitalId }, asFirebase(OWNER_EMAIL));
+      assert.equal(r.__status, 409, JSON.stringify(r)); assert.equal(r.error, "id_in_use");
+    }
+    const ok = await api("/onboard/hospital", "POST", { name: "X", hospitalId: "gh-free" }, asFirebase(OWNER_EMAIL));
+    assert.equal(ok.__status, 200, JSON.stringify(ok)); assert.equal(ok.org.id, "gh-free");
+  } finally { delete ENV.OWNER_EMAILS; }
+});
+
+test("an organisation linked to one clinical record never answers for another that shares its id", async () => {
+  reset();
+  seedOrg("rec-b", OWNER, "Linked elsewhere");
+  const { orgForTenant } = await import("../functions/_wardsynq/org.js");
+  assert.equal((await orgForTenant(ENV, { id: "rec-b" })).id, "rec-b", "the shared id still links");
+  docs.get("q_orgs/rec-b").fields.connectTenantId = "rec-a";
+  assert.equal(await orgForTenant(ENV, { id: "rec-b" }), null);
+  assert.equal((await orgForTenant(ENV, { id: "rec-a" })).id, "rec-b");
+});
+
 test("POST /onboard/wardsynq: 503s when the record store isn't configured", async () => {
   reset();
   delete ENV.CONNECT_DB;

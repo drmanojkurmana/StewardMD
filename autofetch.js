@@ -54,7 +54,18 @@
   function isEnabled(pid) { try { return !!pid && localStorage.getItem(pKey(pid)) === "1"; } catch (e) { return false; } }
   function setEnabled(pid, v) { try { if (v) localStorage.setItem(pKey(pid), "1"); else localStorage.removeItem(pKey(pid)); } catch (e) {} }
 
-  function curWardPid() { try { return (window.ICU_STATE && ICU_STATE.wardSync && ICU_STATE.wardSync.patientId) || ""; } catch (e) { return ""; } }
+  /* A WardSynQ patient (wardsynq-icu-bridge.js) is never fetched from GHIS: that id is not a GHIS id, and the same number
+   * there can be another person at another hospital. */
+  function fromWardSynQ() { try { var S = window.ICU_STATE; return !!(S && (S.wsq || (S.wardSync && S.wardSync.source === "WardSynQ"))); } catch (e) { return false; } }
+  // GHIS id of the open patient. "" when they came from another hospital system: the same number in
+  // GHIS would be a different person. (No source recorded = an older record; ICU decides on ingest.)
+  function curWardPid() {
+    try {
+      var w = window.ICU_STATE && ICU_STATE.wardSync;
+      if (!w || !w.patientId || (w.source && w.source !== "Ward Sync")) return "";
+      return w.patientId;
+    } catch (e) { return ""; }
+  }
   function haveCred() { return !!(window.SMD_SECURE && SMD_SECURE.available()); }
 
   // ── secure credential (device-only) ─────────────────────────────────────────
@@ -80,15 +91,20 @@
   function refreshNow(pid, opts) {
     opts = opts || {};
     pid = pid || curWardPid();
+    if (fromWardSynQ()) { if (opts.manual) toast("This patient is from WardSynQ. Use Refresh on the WardSynQ line."); return Promise.resolve(false); }
     if (!pid || _busy) return Promise.resolve(false);
     var _cd = opts.force ? 0 : (opts.cooldown != null ? opts.cooldown : COOLDOWN_MS);
     if (_last[pid] && (Date.now() - _last[pid]) < _cd) return Promise.resolve(false);
     if (!(window.GHIS && GHIS.loadIntoICU)) return Promise.resolve(false);
     _busy = true;
     return ensureConnected().then(function (okConn) {
+      if (fromWardSynQ()) { _busy = false; return false; }   // the ICU changed patient while GHIS was signing in
       if (!okConn) { _busy = false; if (opts.manual) toast("Open Ward Sync and sign in to refresh."); return false; }
       _last[pid] = Date.now();
-      try { GHIS.loadIntoICU(pid, function () { _busy = false; if (opts.manual) toast("Refreshed from Ward Sync ✓"); }, { silent: true }); }
+      try { GHIS.loadIntoICU(pid, function () { _busy = false; if (opts.manual) toast("Refreshed from Ward Sync ✓"); }, {
+        silent: true,   // only ever updates the patient who is still open
+        onRefused: function () { _busy = false; delete _last[pid]; if (opts.manual) toast("Not refreshed: another patient is open now. Open this patient and try again."); }
+      }); }
       catch (e) { _busy = false; }
       // loadIntoICU is fire-and-forget (its own async); release busy shortly in case the callback never fires
       setTimeout(function () { _busy = false; }, 8000);

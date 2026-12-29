@@ -306,6 +306,7 @@
       dx: (data.dx != null && data.dx !== "") ? data.dx : (pt.diagnosis || ""),
       bed: (data.bed != null && data.bed !== "") ? data.bed : (pt.bed || ""),
       savedAt: data.savedAt || tsToMs(data.updatedAt) || tsToMs(data.reviewedAt) || null,
+      rev: (typeof data.rev === "number") ? data.rev : 0,   // save counter: tells an older snapshot from a newer one
       state: st,
       severity: data.severity || null,
       reviewedAt: tsToMs(data.reviewedAt),
@@ -342,6 +343,7 @@
       pii = pii || {};
       var merged = {}; for (var k in data) merged[k] = data[k];
       merged.name = pii.name; merged.dx = pii.dx; merged.bed = pii.bed; merged.state = pii.state;
+      if (pii.lu && data.lastUpdate) merged.lastUpdate = Object.assign({}, data.lastUpdate, { text: pii.lu });
       delete merged.enc;
       return mapPatientDoc(id, merged);
     }, function () {
@@ -373,6 +375,16 @@
       id: id, ts: tsToMs(data.ts), type: data.type || "note", title: data.title || "",
       detail: data.detail || "", by: data.by || null, byName: data.byName || "", byRole: data.byRole || null
     };
+  }
+  var TL_SEALED = "Update the app to read this entry";
+  // Entries written before encryption, and those the server adds for the watch, are plain: shown as is.
+  function mapTimelineDec(id, data, gid) {
+    data = data || {};
+    if (!data.enc) return Promise.resolve(mapTimeline(id, data));
+    function shown(title, detail) { var o = mapTimeline(id, data); o.title = title || ""; o.detail = detail || ""; return o; }
+    var fail = function () { return shown("Locked entry", "Could not unlock this entry. Check your connection and open the patient again."); };
+    if (!window.SMD_ICU_CRYPTO) return Promise.resolve(fail());
+    return window.SMD_ICU_CRYPTO.decObj(gid, data.enc).then(function (x) { x = x || {}; return shown(x.title, x.detail); }, fail);
   }
   function mapTask(id, data) {
     data = data || {};
@@ -1005,7 +1017,7 @@
     function emit() { cb && cb({ patient: vm.patient, timeline: vm.timeline.slice(), tasks: vm.tasks.slice() }); }
     return makeSub(function (db) {
       var base = ptRef(db, gid, pid);
-      var offs = [], active = true, ptSeq = 0;
+      var offs = [], active = true, ptSeq = 0, tlSeq = 0, opened = {};
       offs.push(base.onSnapshot(function (d) {
         var cur = ++ptSeq;
         if (!(d && d.exists)) { vm.patient = null; emit(); return; }
@@ -1019,7 +1031,13 @@
         });
       }, function () { if (active) emit(); }));
       offs.push(base.collection("timeline").orderBy("ts", "desc").onSnapshot(function (snap) {
-        var a = []; snap.forEach(function (x) { a.push(mapTimeline(x.id, x.data())); }); vm.timeline = a; if (active) emit();
+        var docs = [], cur = ++tlSeq; snap.forEach(function (x) { docs.push({ id: x.id, data: x.data() }); });
+        if (!docs.some(function (x) { return x.data && x.data.enc; })) { vm.timeline = docs.map(function (x) { return mapTimeline(x.id, x.data); }); if (active) emit(); return; }
+        // Entries never change once written, so each is opened once.
+        Promise.all(docs.map(function (x) {
+          if (opened[x.id]) return Promise.resolve(Object.assign({}, opened[x.id], { ts: tsToMs(x.data && x.data.ts) }));
+          return mapTimelineDec(x.id, x.data, gid).then(function (o) { if (o.title !== "Locked entry") opened[x.id] = o; return o; });
+        })).then(function (a) { if (active && cur === tlSeq) { vm.timeline = a; emit(); } });
       }, function () {}));
       offs.push(base.collection("tasks").orderBy("ts", "desc").onSnapshot(function (snap) {
         var a = []; snap.forEach(function (x) { a.push(mapTask(x.id, x.data())); }); vm.tasks = a; if (active) emit();
@@ -1028,37 +1046,68 @@
     });
   }
   // Write the shared patient doc. Carries ICU_STATE.src source tags through unchanged (never
-  // discarded); free-text status is last-writer-wins (acceptable per the spec).
-  function upsertPatient(gid, pid, state, lastUpdateText) {
+  // discarded).
+  // opts.merge(theirs, { byName }) -> { state }: read the saved record and write the merged one in a
+  // single transaction, so a colleague's save in between is merged, not overwritten. theirs is null
+  // when there is no record yet (allowed only with opts.create: a removed patient must not come back).
+  // It may run more than once. Resolves { pid, state, rev } as saved. Needs the network: Firestore does
+  // not queue transactions offline, so the caller keeps a failed save and sends it again.
+  // Without opts the state is written as it is and pid is resolved.
+  function upsertPatient(gid, pid, state, lastUpdateText, opts) {
     return new Promise(function (resolve, reject) {
       if (!icuGroupsOn()) return reject(new Error("icu-groups-disabled"));
       fs(function (db) {
         var uid = currentUid();
         if (!db || !uid) return reject(new Error("firestore-unavailable"));
         bumpPtSeq(gid, pid);
-        var clean = sanitizeState(state);
-        var pt = clean.patient || {};
-        var doc = {
-          name: pt.name || "Patient", dx: pt.diagnosis || "", bed: pt.bed || "",
-          state: clean,
-          savedAt: nowMs(),
-          expiresAt: retentionExpiry(),   // DPDP 7-day auto-clear: the PHI-bearing patient doc is now TTL-eligible too (was only timeline/tasks); refreshed on every update
-          updatedAt: fieldValue().serverTimestamp(),
-          lastUpdate: { by: uid, byName: currentName(), text: String(lastUpdateText || "Updated patient"), at: fieldValue().serverTimestamp() }
-        };
-        var sev = severityOf(clean); if (sev) doc.severity = sev;
-        function writeDoc() { track(ptRef(db, gid, pid).set(doc, { merge: true })).then(function () { resolve(pid); }, reject); }
-        if (!icuEncOn()) { writeDoc(); return; }
+        function build(clean) {
+          var pt = clean.patient || {};
+          var doc = {
+            name: pt.name || "Patient", dx: pt.diagnosis || "", bed: pt.bed || "",
+            state: clean,
+            savedAt: nowMs(),
+            expiresAt: retentionExpiry(),   // DPDP 7-day auto-clear: the PHI-bearing patient doc is now TTL-eligible too (was only timeline/tasks); refreshed on every update
+            updatedAt: fieldValue().serverTimestamp(),
+            lastUpdate: { by: uid, byName: currentName(), text: String(lastUpdateText || "Updated patient"), at: fieldValue().serverTimestamp() }
+          };
+          var sev = severityOf(clean); if (sev) doc.severity = sev;
+          return doc;
+        }
         // Encrypt the PHI fields on-device (name/dx/bed/state); keep operational fields cleartext
         // (severity/timestamps/lastUpdate) so the board still sorts. Fail-CLOSED: if the key can't
         // be obtained, do NOT fall back to writing cleartext PHI.
-        window.SMD_ICU_CRYPTO.encObj(gid, { name: doc.name, dx: doc.dx, bed: doc.bed, state: doc.state }).then(function (blob) {
-          doc.enc = blob;
-          var FV = fieldValue();
-          if (FV && FV.delete) { doc.name = FV.delete(); doc.dx = FV.delete(); doc.bed = FV.delete(); doc.state = FV.delete(); }
-          else { delete doc.name; delete doc.dx; delete doc.bed; delete doc.state; }
-          writeDoc();
-        }, function (e) { reject(e || new Error("icu-encrypt-failed")); });
+        function seal(doc) {
+          if (!icuEncOn()) return Promise.resolve(doc);
+          // The "what changed" line names drugs and results, so it goes under the seal too.
+          return window.SMD_ICU_CRYPTO.encObj(gid, { name: doc.name, dx: doc.dx, bed: doc.bed, state: doc.state, lu: doc.lastUpdate.text }).then(function (blob) {
+            doc.enc = blob; doc.lastUpdate.text = "Updated patient";
+            var FV = fieldValue();
+            if (FV && FV.delete) { doc.name = FV.delete(); doc.dx = FV.delete(); doc.bed = FV.delete(); doc.state = FV.delete(); }
+            else { delete doc.name; delete doc.dx; delete doc.bed; delete doc.state; }
+            return doc;
+          }, function (e) { throw e || new Error("icu-encrypt-failed"); });
+        }
+        if (!(opts && typeof opts.merge === "function")) {
+          seal(build(sanitizeState(state))).then(function (doc) {
+            track(ptRef(db, gid, pid).set(doc, { merge: true })).then(function () { resolve(pid); }, reject);
+          }, reject);
+          return;
+        }
+        if (typeof db.runTransaction !== "function") return reject(new Error("firestore-unavailable"));
+        var ref = ptRef(db, gid, pid);
+        track(db.runTransaction(function (tx) {
+          return tx.get(ref).then(function (d) {
+            var data = (d && d.exists) ? (d.data() || {}) : null;
+            if (!data && !opts.create) throw new Error("icu-patient-removed");
+            return (data ? mapPatientDocDec(pid, data, gid) : Promise.resolve(null)).then(function (p) {
+              if (p && p.locked) throw new Error("icu-locked");   // cannot read it, so must not replace it
+              var out = opts.merge(p ? p.state : null, { byName: (p && p.lastUpdate && p.lastUpdate.byName) || "" });
+              var clean = sanitizeState(out.state), doc = build(clean), rev = ((p && p.rev) || 0) + 1;
+              doc.rev = rev;
+              return seal(doc).then(function (sealed) { tx.set(ref, sealed, { merge: true }); return { pid: pid, state: clean, rev: rev }; });
+            });
+          });
+        })).then(resolve, reject);
       });
     });
   }
@@ -1097,7 +1146,15 @@
         var e = buildTimelineEvent(ev, { uid: uid, name: currentName(), role: _ctx.role });
         e.ts = fieldValue().serverTimestamp();
         e.expiresAt = retentionExpiry();   // 7-day retention — Firestore TTL policy on timeline.expiresAt
-        track(ptRef(db, gid, pid).collection("timeline").add(e)).then(function (ref) { resolve(ref.id); }, reject);
+        function add() { track(ptRef(db, gid, pid).collection("timeline").add(e)).then(function (ref) { resolve(ref.id); }, reject); }
+        if (!icuEncOn()) { add(); return; }
+        // Notes, handovers and "what changed" lines are patient data like the record beside them, so they
+        // are sealed with the same unit key. Fail-CLOSED: no key, no write. An app too old to open the
+        // seal shows the plain title below instead of an empty entry.
+        window.SMD_ICU_CRYPTO.encObj(gid, { title: e.title, detail: e.detail }).then(function (blob) {
+          e.enc = blob; e.title = TL_SEALED; e.detail = "";
+          add();
+        }, function (err) { reject(err || new Error("icu-encrypt-failed")); });
       });
     });
   }
@@ -1270,7 +1327,7 @@
     currentOpenPatient: currentOpenPatient,
     subscribePresence: subscribePresence,
     // pure test seams (deterministic transforms — used by the rules/logic harness)
-    _mapGroupDoc: mapGroupDoc, _mapMemberDoc: mapMemberDoc, _mapPatientDoc: mapPatientDoc, _mapPatientDocDec: mapPatientDocDec, _mapTimeline: mapTimeline, _mapTask: mapTask,
+    _mapGroupDoc: mapGroupDoc, _mapMemberDoc: mapMemberDoc, _mapPatientDoc: mapPatientDoc, _mapPatientDocDec: mapPatientDocDec, _mapTimeline: mapTimeline, _mapTimelineDec: mapTimelineDec, _mapTask: mapTask,
     _icuEncOn: icuEncOn, _hasPlaintextPhi: hasPlaintextPhi, _plaintextPayload: plaintextPayload,
     _migratePatientDoc: migratePatientDoc, _migratePatients: migratePatients,
     _buildTimelineEvent: buildTimelineEvent, _buildTask: buildTask, _taskStatusPatch: taskStatusPatch,

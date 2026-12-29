@@ -745,8 +745,15 @@
   // and the server mints an ORG-BOUND staff token. Until now the app only ever sent a Firebase token,
   // which is why "I'm front-desk staff" could only point at the web console.
   var LS_STAFF = "smd_opd_staff_tok";
-  function staffTok() { if (st.staffTok) return st.staffTok; try { st.staffTok = localStorage.getItem(LS_STAFF) || ""; } catch (e) {} return st.staffTok; }
-  function setStaffTok(t) { st.staffTok = t || ""; try { if (t) localStorage.setItem(LS_STAFF, t); else localStorage.removeItem(LS_STAFF); } catch (e) {} }
+  // The stored session decides: one ended elsewhere (a StewardMD sign-out) must not live on in this screen's memory.
+  // Kept in memory alone only where this device refused to store it.
+  function staffTok() { if (!st.staffMem) { try { st.staffTok = localStorage.getItem(LS_STAFF) || ""; } catch (e) {} } return st.staffTok; }
+  function setStaffTok(t) {
+    st.staffTok = t || ""; st.staffMem = false;
+    try { if (t) localStorage.setItem(LS_STAFF, t); else localStorage.removeItem(LS_STAFF); } catch (e) { st.staffMem = !!t; }
+    try { if (G.SMD_HOSPITAL_AUTH && G.SMD_HOSPITAL_AUTH.noteStaffSession) G.SMD_HOSPITAL_AUTH.noteStaffSession(t); } catch (e) {}
+  }
+  function forgetStaff() { st.staffTok = ""; st.staffMem = false; st.staffWho = null; st.board = null; clearInterval(st.pollId); }
   /* S3 P1: critical-result alerts follow the hospital this phone works in. native-push.js binds the phone
    * to that hospital identity (and unbinds on staff sign-out, called BEFORE the token is cleared so the
    * request can still authenticate). Inert unless smd_wsq_push is on, and on the web. */
@@ -765,6 +772,7 @@
   function authHeaders() {
     var t = staffTok(), HA = G.SMD_HOSPITAL_AUTH, bound = HA && t ? HA.staffTokenOrg(t) : "";
     if (bound && bound !== requestOrg()) t = "";
+    if (bound && t && !st.staffMem && HA.staffTokenFor && !HA.staffTokenFor(bound)) t = "";   // started under another StewardMD account
     if (t) return Promise.resolve({ "Content-Type": "application/json", "X-Staff-Token": t });
     return fbToken().then(function (t2) { var h = { "Content-Type": "application/json" }; if (t2) h.Authorization = "Bearer " + t2; return h; });
   }
@@ -961,8 +969,9 @@
     if (cmd === "newclinicgo") { createClinic(); return; }
     if (cmd === "addhosp") { try { window.open("https://stewardmd.in/admin/connect-emr", "_blank"); } catch (e) { try { location.href = "https://stewardmd.in/admin/connect-emr"; } catch (x) {} } return; }  // reuse the Connect EMR onboarding wizard
     if (cmd === "stafflogin") { staffLogin(); return; }
-    if (cmd === "staffout") { if (!signOutDesk()) return; wsqAlerts("unbind", (G.SMD_HOSPITAL_AUTH && G.SMD_HOSPITAL_AUTH.staffTokenOrg(staffTok())) || st.orgId); setStaffTok(""); try { if (G.StewardIdentityResolver && G.StewardIdentityResolver.clearCache) G.StewardIdentityResolver.clearCache(); } catch (e) {} st.staffWho = null; st.board = null; clearInterval(st.pollId); root().innerHTML = _chooseType(); return; }
+    if (cmd === "staffout") { if (!signOutDesk()) return; staffOut(); return; }
     if (cmd === "fdrefresh") { loadFrontDesk(); return; }
+    if (cmd === "fdward") { openStaffWard(); return; }
     if (cmd === "pulse") { loadPulse(true); return; }
     if (cmd === "reconcile") {
       apiPost("/opd-reconcile", { orgId: st.orgId }).then(function (r) {
@@ -1401,6 +1410,7 @@
             : "Wrong Clinic ID, login or PIN.";
           root().innerHTML = _staffGate(msg); prefillStaff(); return;
         }
+        wsqAlerts("unbind", r.orgId, true);   // an earlier sign-in's alerts here, with its own credential, before this one replaces it
         setStaffTok(r.token);
         try { localStorage.setItem("smd_opd_staff_org", org); if (r.orgCode) localStorage.setItem("smd_opd_clinic_code", r.orgCode); } catch (e) {}
         st.orgId = r.orgId || "";
@@ -1420,13 +1430,15 @@
     var own = G.SMD_HOSPITAL_AUTH ? G.SMD_HOSPITAL_AUTH.staffTokenOrg(staffTok()) : "";
     if (own) st.orgId = own;
     apiGet("/whoami").then(function (w) {
-      if (!w || !w.ok) { setStaffTok(""); root().innerHTML = _staffGate("Your session ended. Sign in again."); prefillStaff(); return; }
+      if (!w || !w.ok) { try { if (G.SMD_HOSPITAL_AUTH && G.SMD_HOSPITAL_AUTH.endStaffSession) G.SMD_HOSPITAL_AUTH.endStaffSession(); } catch (e) {} setStaffTok(""); root().innerHTML = _staffGate("Your session ended. Sign in again."); prefillStaff(); return; }
       if (w.twoStepRequired) { el.innerHTML = _wrap('<p class="q-gate-sub">Your clinic requires two-step sign-in for your role. Set it up at wardsynq.com under Sign-in security, then sign in here again.</p><button class="q-gate-close" data-q-act="staffout">Sign out</button>'); return; }
       st.staffWho = w; st.orgId = w.orgId || st.orgId || "";
+      // A WardSynQ hospital (the server's word) becomes this phone's hospital, so the ward opens on it.
+      if (w.mode === "wardsynq" && st.orgId) _setWp("wardsynq:" + st.orgId);
       if (!w.twoStepRequired) wsqAlerts("bind", st.orgId, true);
       if (!st.orgId) { el.innerHTML = _wrap('<p class="q-gate-sub">You are not assigned to a clinic yet. Ask the clinic owner to add you.</p><button class="q-gate-close" data-q-act="staffout">Back</button>'); return; }
       return apiGet("/opd-board?orgId=" + encodeURIComponent(st.orgId)).then(function (b) {
-        if (!b || !b.ok) { el.innerHTML = _wrap('<p class="q-gate-sub">Could not load the clinic board.</p><button class="q-gate-btn" data-q-act="fdrefresh">Retry</button><button class="q-gate-close" data-q-act="staffout">Sign out</button>'); return; }
+        if (!b || !b.ok) { el.innerHTML = _wrap('<p class="q-gate-sub">Could not load the clinic board.</p>' + (staffWard() ? '<button class="q-gate-btn" data-q-act="fdward">Open the ward</button>' : '') + '<button class="q-gate-btn" data-q-act="fdrefresh">Retry</button><button class="q-gate-close" data-q-act="staffout">Sign out</button>'); return; }
         st.board = b;
         el.innerHTML = renderFrontDesk(b);
         clearInterval(st.pollId);
@@ -1449,6 +1461,13 @@
     }).catch(function () { el.innerHTML = _wrap('<p class="q-gate-sub">Could not reach the server.</p><button class="q-gate-btn" data-q-act="fdrefresh">Retry</button>'); });
   }
 
+  /* May this person be offered the inpatient ward? The hospital runs WardSynQ and the role reads charts. Only what
+   * is offered: the server checks every ward request. */
+  function staffWard() { var w = st.staffWho; return !!(w && w.mode === "wardsynq" && !w.twoStepRequired && staffCan("emr.view") && staffCan("queue.view")); }
+  function openStaffWard() {
+    if (G.WARD && G.WARD.open) { G.WARD.open({ orgId: st.orgId }); return; }
+    try { G.toast && G.toast("The ward is still loading. Try again in a moment."); } catch (e) {}
+  }
   function renderFrontDesk(b) {
     var who = st.staffWho || {}, rooms = (b && b.rooms) || [], pool = (b && b.pool) || [];
     var canAdd = staffCan("queue.add"), canAssign = staffCan("queue.assign");
@@ -1489,6 +1508,13 @@
         '<button class="q-gate-btn q-fd-add-btn" data-q-act="fdadd">' + ms("person_add") + '<span>Add patient</span></button>' +
       '</div>'
     ) : '';
+    if (staffWard()) banner = '<div class="q-fd-banner">' +
+        '<div class="q-fd-banner-text">' +
+          '<div class="q-fd-banner-title">Inpatient ward</div>' +
+          '<div class="q-fd-banner-sub">Your patients, charts, vitals and doses</div>' +
+        '</div>' +
+        '<button class="q-gate-btn q-fd-add-btn" data-q-act="fdward">' + ms("bed") + '<span>Open the ward</span></button>' +
+      '</div>' + banner;
 
     var kpis = '<section class="q-kpis q-fd-kpis">' +
       kpi("Waiting", "groups", String(waitingTotal), '<div class="q-kpi-sub">in rooms</div>') +
@@ -1594,6 +1620,30 @@
     if (d.pending()) { var sure = true; try { sure = window.confirm(d.pending() + " offline check-in(s) have not reached the queue yet and will be lost. Sign out anyway?"); } catch (e) {} if (!sure) return false; }
     d.clear(); OFFD = null; return true;
   }
+  /* The front desk's own sign-out. Ends the hospital session everywhere in the app (hospital-auth.js: alerts, the
+   * open ward, the remembered hospital). Ward entries still waiting for a connection stay on this device under
+   * the person who made them, so that is said and nothing is lost. */
+  function staffOut() {
+    var HA = G.SMD_HOSPITAL_AUTH, held = 0;
+    if (HA && HA.endStaffSession) {
+      try { held = HA.unsentEntries(); } catch (e) {}
+      HA.endStaffSession();
+    } else {
+      wsqAlerts("unbind", st.orgId);
+      try { if (G.StewardIdentityResolver && G.StewardIdentityResolver.clearCache) G.StewardIdentityResolver.clearCache(); } catch (e) {}
+    }
+    setStaffTok(""); forgetStaff();
+    root().innerHTML = _chooseType();
+    if (held) { try { G.toast && G.toast((held === 1 ? "1 ward entry has" : held + " ward entries have") + " not been sent yet. Sign in to the ward here again to send " + (held === 1 ? "it." : "them.")); } catch (e) {} }
+  }
+  // Ended from outside this screen (StewardMD sign-out, another account signed in): the desk lets go of it too.
+  try {
+    G.addEventListener("smd:staff-session-ended", function () {
+      forgetStaff(); liveStop();
+      var el = document.getElementById("smdQueue");
+      if (el && el.querySelector && el.querySelector(".q-fd")) { el.innerHTML = _staffGate("Your hospital sign-in ended. Sign in again."); prefillStaff(); }
+    });
+  } catch (e) {}
   // Signing out: the unsent check-ins are settled first (offSignOut), then the live stream ends with the session.
   function signOutDesk() { if (!offSignOut()) return false; liveStop(); return true; }
   function printTokenSlip(o) {

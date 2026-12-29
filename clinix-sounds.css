@@ -115,7 +115,7 @@ body.dark #clinixRoot .cxhs-stepbar i { background: var(--cx-line); }
 #clinixRoot .cxhs-stephead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 #clinixRoot .cxhs-stephead .cxhs-kick { min-width: 0; }
 /* Read aloud (PrepNucleus Voice mode reader): one quiet pill, accent only while reading. */
-#clinixRoot .cxhs-read { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+#clinixRoot .cxhs-read { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px;
   border: 1px solid var(--cx-line); border-radius: 999px; background: var(--cx-surface-2); color: var(--cxhs-acc);
   font: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: background-color .15s ease, color .15s ease, transform .15s ease; }
@@ -124,11 +124,11 @@ body.dark #clinixRoot .cxhs-stepbar i { background: var(--cx-line); }
 #clinixRoot .cxhs-read:focus-visible { outline: 2px solid var(--cxhs-acc); outline-offset: 2px; }
 #clinixRoot .cxhs-read--on { background: var(--cxhs-acc); border-color: var(--cxhs-acc); color: var(--cx-on-acc, #fff); }
 body.dark #clinixRoot .cxhs-read--on { color: #06171d; }
-#clinixRoot .cxhs-dl { margin: 12px 0 2px; padding: 12px 14px; background: var(--cx-teach-soft, var(--cx-surface-2)); border-radius: var(--cx-r-ctl); }
+#clinixRoot .cxhs-dl { margin: 12px 0 0; padding: 12px 16px; background: var(--cx-teach-soft, var(--cx-surface-2)); border-radius: var(--cx-r-ctl); }
 #clinixRoot .cxhs-dl[hidden] { display: none; }
 #clinixRoot .cxhs-dl-t { font-size: 14px; line-height: 1.4; color: var(--cx-ink); }
 #clinixRoot .cxhs-dl-t b { display: block; font-weight: 700; }
-#clinixRoot .cxhs-dl-bar { margin-top: 10px; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--cxhs-acc) 18%, transparent); overflow: hidden; }
+#clinixRoot .cxhs-dl-bar { margin-top: 8px; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--cxhs-acc) 18%, transparent); overflow: hidden; }
 #clinixRoot .cxhs-dl-fill { height: 100%; width: 0; border-radius: inherit; background: var(--cxhs-acc); transition: width .3s ease; }
 #clinixRoot .cxhs-dl-pct { margin-left: 4px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--cxhs-acc); }
 @media (prefers-reduced-motion: reduce) { #clinixRoot .cxhs-read, #clinixRoot .cxhs-dl-fill { transition: none; } }

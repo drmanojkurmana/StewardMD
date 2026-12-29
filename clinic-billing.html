@@ -724,6 +724,10 @@
         tok = r.token; orgId = r.orgId; tt = "staff";
         try {
           localStorage.setItem("smd_opd_staff_tok", r.token);
+          // Which StewardMD account (if any) was signed in when this began; hospital-auth.js in the app ends the session for another.
+          var au = (window.firebase && firebase.auth && firebase.apps && firebase.apps.length) ? firebase.auth().currentUser : null, ar = JSON.parse(localStorage.getItem("stewardmd_account") || "null") || {};
+          if (au && au.isAnonymous) au = null;
+          localStorage.setItem("smd_opd_staff_owner", JSON.stringify({ t: String(r.token).slice(-12), u: au ? String(au.uid) : ar.type === "guest" ? "guest:" + (ar.expiresAt || "") : String(ar.uid || ""), e: String((au ? au.email : ar.type === "guest" ? "" : ar.email) || "").toLowerCase() }));
           localStorage.setItem("smd_opd_toktype", "staff");
           localStorage.setItem("smd_opd_hospital", r.orgId);
           if (r.orgCode) localStorage.setItem("smd_opd_clinic_code", r.orgCode);

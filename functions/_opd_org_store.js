@@ -27,9 +27,14 @@ async function uniqueOrgCode(env) {
   for (let i = 0; i < 6; i++) { const c = M.genSmdCode("SMD-", 6); if (!(await getOrgByCode(env, c))) return c; }
   return M.genSmdCode("SMD-", 8);   // wider space fallback (collisions astronomically unlikely)
 }
-export async function createOrg(env, body, ownerUid) {
+/* THE ID IS THE SERVER'S. A tenant with no linked organisation resolves to the organisation that shares
+ * its id (_wardsynq/org.js), so whoever could name an id could own a hospital's staff registry. `body` is
+ * often a request body, so an id in it is ignored; the platform operator's two routes, which carry a
+ * legacy hospital id over, pass it separately as opts.chosenId. An id already taken is refused:
+ * wCreate never overwrites. */
+export async function createOrg(env, body, ownerUid, opts) {
   body = body || {};
-  const id = body.id ? sanitize(body.id) : newId();
+  const id = opts && opts.chosenId ? sanitize(opts.chosenId) : newId();
   const code = await uniqueOrgCode(env);
   // region: which country this hospital is in. Absent means India (M.org decides), so every existing
   // caller is unchanged; a US hospital has to be created as one, which was impossible before.
@@ -749,5 +754,5 @@ export async function authorizeOrg(env, actor, orgId, cap, target) {
 export async function backfillOrg(env, hospitalId, ownerUid, mode, connectorId) {
   const existing = await getOrg(env, hospitalId);
   if (existing) return existing;
-  return createOrg(env, { id: hospitalId, name: hospitalId, mode: mode || "native", connectorId: connectorId || null }, ownerUid || "");
+  return createOrg(env, { name: hospitalId, mode: mode || "native", connectorId: connectorId || null }, ownerUid || "", { chosenId: hospitalId });
 }

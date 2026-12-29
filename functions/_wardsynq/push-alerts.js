@@ -79,7 +79,9 @@ function serverPushChannel(deps) {
     const at = new Date().toISOString();
     const loop = { id: payload.loopId, reportId: payload.reportId, encounterId: payload.encounterId };
     const who = await resolveRecipients({ orgId: deps.orgId, loop, level, policy: deps.policy }, deps.readers);
-    const notice = { nid: null, kind: "critical", level, at, recipients: who.recipients, noDevice: [], sent: 0, total: 0, receipts: [] };
+    // A test alert never travels this path (alert-test.js), so a loop can never be dressed as one.
+    const kind = PUSH_TITLES[payload.kind] && payload.kind !== "test" ? payload.kind : "critical";
+    const notice = { nid: null, kind, level, at, recipients: who.recipients, noDevice: [], sent: 0, total: 0, receipts: [] };
     // The named level-2 ward rule, the ward it tested, people per role, and the total resolved (owner 2026-09-15); for a patient with
     // no ward, ward null and noWardCover: the admitting doctor (or why skipped) and the residents on duty, by department or hospital.
     if (who.wardRule) notice.wardRule = { ...who.wardRule, recipients: who.recipients.length };
@@ -99,7 +101,7 @@ function serverPushChannel(deps) {
       notice.nid = randomNid();
       // The pointer is written before anything is sent: a phone must never hold an nid that resolves to nothing.
       await deps.directory.putNotice(notice.nid, { orgId: deps.orgId, tenantId: deps.tenantId, loopId: payload.loopId });
-      const out = tokenIds.size ? await deps.sendToTokens([...tokenIds], thinPayload("critical", notice.nid, who.location)) : { sent: 0, total: 0 };
+      const out = tokenIds.size ? await deps.sendToTokens([...tokenIds], thinPayload(kind, notice.nid, who.location)) : { sent: 0, total: 0 };
       notice.sent = out.sent || 0;
       notice.total = out.total || 0;
       if (!notice.total) notice.reason = "NO_DEVICE";
@@ -122,7 +124,7 @@ async function dispatchLevel(notifyDeps, loop, level) {
   const notices = [];
   let notification;
   try {
-    const sent = await new Dispatcher(notifyDeps || {}).send({ loopId: loop.id, patientId: loop.patientId, reportId: loop.reportId || null, encounterId: loop.encounterId || null, code: loop.code, display: loop.display, value: loop.value, unit: loop.unit, level, escalation: level, notices }, undefined, { retries: 2 });
+    const sent = await new Dispatcher(notifyDeps || {}).send({ loopId: loop.id, patientId: loop.patientId, reportId: loop.reportId || null, encounterId: loop.encounterId || null, code: loop.code, display: loop.display, value: loop.value, unit: loop.unit, kind: loop.kind || null, level, escalation: level, notices }, undefined, { retries: 2 });
     notification = { attempted: true, delivered: sent.delivered, channels: sent.attempts.map((a) => ({ channel: a.channel, delivered: a.delivered, detail: a.detail })) };
   } catch (e) {
     notification = { attempted: true, delivered: false, reason: e instanceof NotifyError ? e.code : "NOTIFY_ERROR", detail: str(e && e.message).slice(0, 200) };
@@ -298,25 +300,37 @@ async function declineNotice(ctx) {
  * -> { ok: true, checked, noDevice: [{identity, role, why}], partial } or { ok: false, error }. Never throws.
  */
 async function phoneCoverage(ctx, levels, rule) {
+  const got = await ladderNow(ctx, levels, rule, "");
+  if (!got.ok) return got;
+  return { ok: true, checked: got.people.length, noDevice: got.people.filter((p) => !p.phone).map(({ phone, ...p }) => p), partial: got.partial };
+}
+/** Of the people on duty now (in `unit`, or anywhere when blank) whom the ladder would tell, how many have a phone
+ * registered. Counts only, for a ward screen. -> { ok: true, onDuty, withPhone, partial } or { ok: false, error }. */
+async function dutyPhones(ctx, policy, unit) {
+  const got = await ladderNow(ctx, levelsFor(policy), level2WardRuleOf(policy).rule, str(unit));
+  if (!got.ok) return got;
+  const duty = got.people.filter((p) => p.why === "on duty");
+  return { ok: true, onDuty: duty.length, withPhone: duty.filter((p) => p.phone).length, partial: got.partial };
+}
+async function ladderNow(ctx, levels, rule, unit) {
   if (!ctx.directory || !ctx.readers) return { ok: false, error: "store_unavailable" };
   try {
     const team = levels.overdue.roles.includes("nurse") ? (rule === "all-on-duty-nurses-in-ward" ? WARD_TEAM_ROLES.nurse : Object.values(WARD_TEAM_ROLES).flat()) : [];
     const roles = new Set([...LEVELS.flatMap((k) => levels[k].roles), ...team]);
     const members = (await ctx.readers.members()) || [];
     const active = new Map(members.filter((m) => m && m.active !== false).map((m) => [str(m.identity), str(m.role)]));
-    const duty = roles.size ? await ctx.readers.onDuty("") : { onDuty: [] };
+    const duty = roles.size ? await ctx.readers.onDuty(unit) : { onDuty: [] };
     if (!duty || duty.ok === false) return { ok: false, error: "rota_read_failed" };
     const st = roles.size && ctx.readers.dutyStatuses ? await ctx.readers.dutyStatuses() : { statuses: [] };
     if (!st || st.ok === false) return { ok: false, error: "duty_status_read_failed" };
     const people = new Map();
-    for (const a of onDutyNow({ unit: "", duty: duty.onDuty, statuses: st.statuses })) {
+    for (const a of onDutyNow({ unit, duty: duty.onDuty, statuses: st.statuses })) {
       const id = a.identity;
       if (roles.has(active.get(id))) people.set(id, { identity: id, role: active.get(id), why: "on duty" });
     }
     for (const id of new Set(LEVELS.flatMap((k) => levels[k].contacts))) if (!people.has(id)) people.set(id, { identity: id, role: active.get(id) || null, why: "named contact" });
-    const noDevice = [];
-    for (const p of people.values()) if (!(await ctx.directory.devicesFor(ctx.orgId, p.identity)).length) noDevice.push(p);
-    return { ok: true, checked: people.size, noDevice, partial: !!duty.partial };
+    for (const p of people.values()) p.phone = (await ctx.directory.devicesFor(ctx.orgId, p.identity)).length > 0;
+    return { ok: true, people: [...people.values()], partial: !!duty.partial };
   } catch (e) {
     return { ok: false, error: "read_failed", detail: str(e && e.message).slice(0, 200) };
   }
@@ -351,6 +365,8 @@ async function alertDeliveryStatus(ctx) {
   return {
     ok: true,
     enabled: !!(cfg.alerts && cfg.alerts.push && cfg.alerts.push.enabled === true),
+    // The last test alert (alert-test.js). null = could not be read, never "not tested".
+    test: ctx.test === undefined ? null : ctx.test,
     levels, defaults: DEFAULT_LEVELS, wardRule,
     phones: await phoneCoverage(ctx, levels, wardRule.rule),
     minutes: { acknowledgeWithinMinutes: (cfg.criticalEscalation && cfg.criticalEscalation.acknowledgeWithinMinutes) || 30, escalateAfterMinutes: (cfg.criticalEscalation && cfg.criticalEscalation.escalateAfterMinutes) || 60 },
@@ -361,4 +377,4 @@ async function alertDeliveryStatus(ctx) {
   };
 }
 
-export { PUSH_TITLES, PAYLOAD_KEYS, RECEIPT_KINDS, thinPayload, serverPushChannel, dispatchLevel, levelWindowMinutes, smsFallbackDue, smsFallbackSender, readNotice, receiptNotice, declineNotice, phoneCoverage, alertDeliveryStatus };
+export { PUSH_TITLES, PAYLOAD_KEYS, RECEIPT_KINDS, thinPayload, serverPushChannel, dispatchLevel, levelWindowMinutes, smsFallbackDue, smsFallbackSender, readNotice, receiptNotice, declineNotice, phoneCoverage, dutyPhones, alertDeliveryStatus };

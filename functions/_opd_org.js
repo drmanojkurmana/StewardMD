@@ -520,7 +520,9 @@ export function authorizeOrgAccess(orgDoc, membershipDoc, actorId, orgId, cap, t
   if (!orgDoc || String(orgDoc.id) !== String(orgId)) return { ok: false, reason: "org_not_found" };
   if (isOwnerOfOrg(orgDoc, actorId)) return { ok: true, role: "admin", owner: true };
   const m = membershipDoc;
-  if (!canAccessOrg(m, orgId)) return { ok: false, reason: "not_a_member" };
+  /* `disabled`: this hospital knows them and has ended their access, which is not the same as never having heard of
+   * them. A caller with a second membership list (actor.js) must not let that list answer instead. */
+  if (!canAccessOrg(m, orgId)) return { ok: false, reason: "not_a_member", ...(m && !m.active && String(m.orgId) === String(orgId) ? { disabled: true } : {}) };
   // The capability travels with the refusal so the message can say what was actually refused.
   // Without it every refusal in the product had to guess, and the one hardcoded guess was wrong.
   if (cap && !can(m.role, cap)) return { ok: false, reason: "forbidden", role: m.role, cap };

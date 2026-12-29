@@ -65,9 +65,11 @@ const { verifyStaffSession, mintStaffSession } = await import("../functions/_opd
 const { orgForTenant, authorizeOrg } = await import("../functions/_wardsynq/org.js");
 export const H = { RECORD: new MemoryRepository() };
 const TENANT_ROW = { id: "tenant-wsq", name: "WSQ Ward", status: "active", mode: "live", settings: JSON.stringify({ wardsynq: { orgId: "org-wsq" } }) };
+/** More WardSynQ hospitals, for a test that needs two: rows shaped like TENANT_ROW. */
+export const EXTRA_TENANTS = [];
 const tenantDb = {
   prepare: () => ({ bind: (...a) => ({
-    first: async () => (String(a[0]) === TENANT_ROW.id ? { ...TENANT_ROW } : null),
+    first: async () => { const t = [TENANT_ROW, ...EXTRA_TENANTS].find((x) => x.id === String(a[0])); return t ? { ...t } : null; },
     all: async () => ({ results: [] }), run: async () => ({ success: true, meta: {} }),
   }) }),
   batch: async () => [],
