@@ -109,7 +109,7 @@ try {
       diffs: /Differential considerations/i.test(txt),
       correlate: /Correlate with/i.test(txt),
       redflags: /Urgent red flags/i.test(txt),
-      source: /Source:.*Ward Sync report/i.test(txt),
+      source: /From:.*Ward Sync report/i.test(txt),
       crit: !!document.querySelector('#icuAsOut .icu-img-crit') });`));
   ok(AI.pktKeys.length > 0 && AI.pktHasReport, "AI mode actually sent the de-identified packet (report text included)");
   ok(AI.draft && AI.notDx, "AI result framed as 'Draft — clinician review required' + 'not a diagnosis'");

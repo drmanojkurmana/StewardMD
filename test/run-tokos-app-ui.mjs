@@ -114,7 +114,7 @@ try {
   await ev(`document.querySelector('#smdReview [data-rv-act="sel:tool-mgso4"]').click(); return 1;`);
   await until(`return !!document.querySelector('#smdReview [data-rv-act="read"]');`);
   await ev(`document.querySelector('#smdReview [data-rv-act="read"]').click(); return 1;`);
-  ok(await until(`var t=document.querySelector('#smdReview .rv-text'); return !!t && /Worked example/.test(t.textContent) && /Source/.test(t.textContent);`, 5000), "a calculator shows its worked examples and sources");
+  ok(await until(`var t=document.querySelector('#smdReview .rv-text'); return !!t && /Worked example/.test(t.textContent) && /Reference/.test(t.textContent);`, 5000), "a calculator shows its worked examples and sources");
   await ev(`document.querySelector('#smdReview [data-rv-act="back"]').click(); return 1;`);
   await ev(`document.querySelector('#smdReview [data-rv-act="sel:bank-ob-labour"]').click(); return 1;`);
   await until(`return !!document.querySelector('#smdReview [data-rv-act="read"]');`);
