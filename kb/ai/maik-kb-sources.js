@@ -36,7 +36,7 @@
         { name: "maik-kb-guidelines.mbd", bytes: 6677554, sha: "d34f083424322cc90e9adf26b76c51304a28b8e3560b12f84e7980284b7a0b32" },
         { name: "maik-kb-guidelines.vec-q8.i8", bytes: 49356288, sha: "a95e630f929ba335e8024c5932f93e41688adf1274c3fdd9d6bdcc416f5fbb1d", vec: { dims: 768, scale: 350.97271728515625 } }
       ] },
-    { id: "meaning", label: "Meaning search pack", sub: "Finds passages that mean the same thing. Needs a ticked source with vectors.",
+    { id: "meaning", label: "Meaning search pack", sub: "Finds passages that mean the same thing. Needs a ticked reference with vectors.",
       tickDefault: false, hasVectors: false, isPack: true,
       files: [{ name: "embedding-gemma-2", bytes: 210000000, sha: "PENDING", packId: "embedding-gemma-2" }] }
   ];

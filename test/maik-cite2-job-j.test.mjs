@@ -1,6 +1,6 @@
 /* test/maik-cite2-job-j.test.mjs — Job J steps 2-5 with stubbed fetch:
  * treatment dosing reaches the checker as its own block (600-char passage cap),
- * no false "Source disagrees" (same drug/measure + number/route/direction),
+ * no false "Reference disagrees" (same drug/measure + number/route/direction),
  * cite2 prompt rule (sourced doses only, no repeats, ~20 statements),
  * papers: 24h edge cache on every search/fetch, raceFirst takes the first
  * answering source for /explain while the default merge still completes. */

@@ -52,7 +52,7 @@ try {
   ok(!/Test Person/.test(q), "Ask MaiK question has no patient name (no PHI)");
   await ev(`document.getElementById('mcScoreBar_oakland_lgib').click(); 1`); await sleep(200);
   ok(await ev(`!document.querySelector('#mcScore_oakland_lgib .mc-score-detail').hidden`), "tapping the score card expands it");
-  ok(/Source:/.test(await ev(`document.querySelector('#mcScore_oakland_lgib .mc-score-detail').textContent`)), "expanded card shows the source");
+  ok(/Reference:/.test(await ev(`document.querySelector('#mcScore_oakland_lgib .mc-score-detail').textContent`)), "expanded card shows the source");
   await ev(`document.getElementById('mcCvBack').click(); 1`); await sleep(200);
   ok(await until(`!!document.querySelector('#mcList .mc-card')`), "back returns to the list");
   ok((await ev(`JSON.parse(localStorage.getItem('smd_calc_recent')||'[]').indexOf('oakland_lgib')>=0`)) === true, "opening records Recent");

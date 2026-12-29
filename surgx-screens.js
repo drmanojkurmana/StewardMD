@@ -321,7 +321,7 @@
     var txt = ev.citation(src);
     if (!txt) return "";
     var url = src.url && /^https?:\/\//i.test(src.url) ? src.url : "";
-    return '<span class="cite">' + ic("menu_book") + " <b>Source:</b> " +
+    return '<span class="cite">' + ic("menu_book") + " <b>Reference:</b> " +
       (url ? '<a href="' + attr(url) + '" target="_blank" rel="noopener noreferrer">' + esc(txt) + "</a>" : esc(txt)) +
       "</span>";
   }
@@ -342,7 +342,7 @@
       var c = ev.currency(compiled, todayISO());
       if (c.count) {
         var yrs = c.oldest === c.newest ? String(c.oldest) : (c.oldest + " to " + c.newest);
-        pills.push('<span class="sgx-pill">' + ic("verified") + " Sources " + esc(yrs) + "</span>");
+        pills.push('<span class="sgx-pill">' + ic("verified") + " References " + esc(yrs) + "</span>");
       }
       if (c.overdue) {
         // The one fact that earns a full banner: a guideline reference past its own review date is
@@ -365,7 +365,7 @@
     { n: "01", id: "notes", act: "notes", tt: "Notes", sb: "Operative, pre-op, post-op, progress and discharge documentation", icon: "clinical_notes" },
     { n: "02", id: "protocols", act: "protocols", tt: "Protocols", sb: "Emergencies and pathways across every surgical specialty", icon: "emergency" },
     { n: "03", id: "procedures", act: "procedures", tt: "Procedures", sb: "Step-by-step operative reference, by specialty", icon: "content_cut" },
-    { n: "04", id: "evidence", act: "evidence", tt: "Evidence", sb: "Guidelines, sources and the reasoning behind them", icon: "menu_book" },
+    { n: "04", id: "evidence", act: "evidence", tt: "Evidence", sb: "Guidelines, references and the reasoning behind them", icon: "menu_book" },
     { n: "05", id: "cases", act: "cases", tt: "Cases", sb: "Interactive surgical reasoning with a senior surgeon's questions", icon: "psychology" }
   ];
 
@@ -441,7 +441,7 @@
       wrap(statHTML +
         '<div class="sgx-seclabel sgx-seclabel-row"><span>Sections</span>' + specMeta + '</div><div class="sgx-secs">' + rows + "</div>" + recentHTML +
         '<div class="sgx-disclaim">Decision support for clinicians. Educational content is reference material, not ' +
-        "patient-specific advice, and everything here carries its source. Calculators, drug data, the antibiogram and " +
+        "patient-specific advice, and everything here carries its reference. Calculators, drug data, the antibiogram and " +
         "MaiK are the app's own; SURGX links into them rather than keeping copies. Surgical protocol logic is shared " +
         "with the Surgery workspace, so there is exactly one version of it.</div>");
   }
@@ -710,7 +710,7 @@
   function sourcesCard(sources) {
     if (!sources || !sources.length) return "";
     var ev = EV();
-    return '<div class="sgx-card"><h4>Guideline sources</h4>' + sources.map(function (s) {
+    return '<div class="sgx-card"><h4>Guideline references</h4>' + sources.map(function (s) {
       var txt = ev ? ev.citation(s) : (s.org + " · " + s.title);
       var url = s.url && /^https?:\/\//i.test(s.url) ? s.url : "";
       return '<div class="sgx-item"><span class="txt">' +
@@ -925,7 +925,7 @@
 
     return head("Evidence", "04") + wrap(search +
       '<div class="sgx-banner info">' + ic("edit_note") +
-      " Every entry is our own explanation of what a source says and why it matters, with a pointer to the " +
+      " Every entry is our own explanation of what a reference says and why it matters, with a pointer to the " +
       "authoritative document. We do not reproduce guideline text, tables or figures.</div>" + rows);
   }
 
@@ -959,11 +959,11 @@
 
     body += '<div class="sgx-card"><h4>Go further</h4>' +
       '<div class="sgx-disclaim" style="border:none;margin:0;padding:0 0 10px">A live literature review uses one of your two ' +
-      "daily MaiK Evidence Review credits and returns cited sources. It is never run automatically.</div>" +
+      "daily MaiK Evidence Review credits and returns cited references. It is never run automatically.</div>" +
       '<button class="sgx-btn wide" data-sgx="lit" data-q="' + attr(rec.title) + '">' + ic("search") +
       " Review current literature</button><div id=\"sgxLit\"></div></div>";
 
-    body += '<div class="sgx-disclaim">Evidence changes. Check the date on the source before relying on it, and prefer ' +
+    body += '<div class="sgx-disclaim">Evidence changes. Check the date on the reference before relying on it, and prefer ' +
       "your local policy where one exists.</div>";
 
     return head(rec.title, "04 · Evidence") + wrap(body);
@@ -1002,7 +1002,7 @@
       if (!r.ok) {
         var msg = r.reason === "quota"
           ? (r.message || "You have used today's evidence reviews. This resets at midnight.")
-          : "Literature review is unavailable right now. The sources above still apply.";
+          : "Literature review is unavailable right now. The references above still apply.";
         hostEl.innerHTML = '<div class="sgx-banner warn">' + ic("info") + " " + esc(msg) + "</div>";
         return;
       }
@@ -1014,7 +1014,7 @@
       hostEl.innerHTML = '<div class="sgx-banner info">' + ic("auto_awesome") +
         " MaiK Evidence Review · trusted literature, verify independently" + (r.cached ? " · cached" : "") + "</div>" +
         '<div class="sgx-md">' + mdLite(r.text) + "</div>" +
-        (srcs ? '<div class="sgx-card" style="margin-top:10px"><h4>Sources</h4><ol style="margin:0;padding-left:18px;font:500 12.5px/1.6 var(--sgx-sans)">' + srcs + "</ol></div>" : "");
+        (srcs ? '<div class="sgx-card" style="margin-top:10px"><h4>References</h4><ol style="margin:0;padding-left:18px;font:500 12.5px/1.6 var(--sgx-sans)">' + srcs + "</ol></div>" : "");
     });
   }
 

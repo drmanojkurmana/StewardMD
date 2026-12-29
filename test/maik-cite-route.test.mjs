@@ -400,9 +400,9 @@ test("client helpers: flag on by default (owner, 2026-12-27), late reply guard, 
   const cNodes = MaiKProof.createCiteNodes(fakeDoc, 0, { supported: true, sources: [1], status: "cited" }, true);
   assert.equal(cNodes.length, 1, "no partly note on a fully cited sentence");
 
-  // Source link label: PubMed only with a pmid, otherwise "Open source".
+  // Source link label: PubMed only with a pmid, otherwise "Open reference".
   const proofSrc = readFileSync(new URL("../maik-proof.js", import.meta.url), "utf8");
-  assert.ok(proofSrc.includes('src.pmid ? "Open on PubMed" : "Open source"'));
+  assert.ok(proofSrc.includes('src.pmid ? "Open on PubMed" : "Open reference"'));
 
   // Harrison/textbooks keep the existing neutral sourceTitle name.
   assert.equal(sourceTitle("Harrison 22e", "harrison.pearl"), "Standard internal-medicine reference");

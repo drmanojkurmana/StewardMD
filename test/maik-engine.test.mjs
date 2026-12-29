@@ -314,12 +314,12 @@ function load(env = {}) {
   const dOn = E.discLabel();
   ok("on-device (KB connected) does NOT claim cloud-style grounded", !/^Grounded/i.test(dOn));
   ok("on-device (KB connected) is on-device and names the knowledge base", /On-device/i.test(dOn) && /knowledge base/i.test(dOn));
-  ok("on-device (KB connected) does NOT claim it read nothing", !/no sources/i.test(dOn));
+  ok("on-device (KB connected) does NOT claim it read nothing", !/no references/i.test(dOn));
 
   E.setRagLinked(false);
   const d = E.discLabel();
   ok("on-device does NOT claim grounded", !/Grounded/i.test(d));
-  ok("on-device (KB disconnected) says it is on-device with no sources", /On-device/i.test(d) && /no sources/i.test(d));
+  ok("on-device (KB disconnected) says it is on-device with no sources", /On-device/i.test(d) && /no references/i.test(d));
   ok("every variant still tells the clinician to verify", /verify independently/i.test(d) && /verify independently/i.test(dOn));
   E.setRagLinked(true);   // leave the default restored for any later block
 }

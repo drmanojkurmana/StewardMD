@@ -386,7 +386,7 @@
         '<div class="th-tags">' + (e.in ? '<span class="th-in">India</span>' : '') + '<span class="th-cat">' + esc(e.c) + '</span>' + (e.sp ? '<span class="th-sp">' + esc(e.sp) + '</span>' : '') + '</div>' +
         '<h3 class="th-tt">' + esc(e.t) + '</h3>' +
         '<p class="th-sm">' + esc(e.s) + '</p>' +
-        (u ? '<a class="th-src" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Source: ' + esc(h) + '</a>' : '') +
+        (u ? '<a class="th-src" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Reference: ' + esc(h) + '</a>' : '') +
       '</div></li>';
   }
 
@@ -434,7 +434,7 @@
         '<button type="button" class="th-step" data-step="1" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
       '</div>' +
       '<div class="th-body"><ol class="th-list" aria-live="polite"></ol>' +
-        '<p class="th-foot">Compiled from public sources. Check the source before you cite it.</p></div>';
+        '<p class="th-foot">Compiled from public references. Check the reference before you cite it.</p></div>';
     sheet.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target.closest("button") : null;
       if (!t) return;

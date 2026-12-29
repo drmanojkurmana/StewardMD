@@ -294,10 +294,10 @@ function fakeDoc() {
   };
 }
 
-test("client: warn sentence gets the amber 'No source found. Check before use.' mark", () => {
+test("client: warn sentence gets the amber 'No reference found. Check before use.' mark", () => {
   const nodes = Proof.createCiteNodes(fakeDoc(), 0, { text: "Apixaban 7 mg daily.", sources: [], supported: false, status: "uncited", warn: true }, true);
   assert.equal(nodes.length, 1);
-  assert.equal(nodes[0].textContent, "No source found. Check before use.");
+  assert.equal(nodes[0].textContent, "No reference found. Check before use.");
   assert.match(nodes[0].className, /is-warn/);
 });
 
@@ -306,7 +306,7 @@ test("client: neutral titles pass through; sheet control appears for warn-only a
   assert.equal(Proof.cite2KbTitle("StewardMD Drug Index", ""), "StewardMD Drug Index");
   assert.equal(Proof.cite2KbTitle("Acute pulmonary embolism: risk stratification and treatment", ""), "Acute pulmonary embolism: risk stratification and treatment");
   const ctrl = Proof.renderSourcesControl({ sentences: [{ text: "Apixaban 7 mg daily.", sources: [], supported: false, warn: true }], sources: [] });
-  assert.match(ctrl, /without a source · View passages/, "sheet reachable when only unsourced dose statements exist");
+  assert.match(ctrl, /without a reference · View passages/, "sheet reachable when only unsourced dose statements exist");
   assert.equal(Proof.renderSourcesControl({ sentences: [{ text: "Rest well.", sources: [], supported: false }], sources: [] }), "");
 });
 

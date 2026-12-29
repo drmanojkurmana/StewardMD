@@ -10,7 +10,7 @@
  */
 (function (G) {
   "use strict";
-  var VER = "aref1", URL_ = "/data/ref/adult-ref-values.json";
+  var VER = "aref1-refw1", URL_ = "/data/ref/adult-ref-values.json";
   var doc = null, pend = null;
 
   /* ---------------- pure ---------------- */
@@ -159,7 +159,7 @@
       '<section class="nh-card"><h3>Adult normal values</h3>' +
       '<label for="arQ" class="nh-work">Search a test (name or abbreviation)</label><input id="arQ" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Potassium, ALT, TSH…" value="' + esc(query) + '"></section>' +
       '<div data-ar="list" aria-live="polite" style="display:flex;flex-direction:column;gap:12px">' + listHtml() + "</div>" + sourcesHtml() +
-      '<div class="nh-foot">Adults only. Each value names its source. Use your own laboratory\'s range where it differs.</div>';
+      '<div class="nh-foot">Adults only. Each value names its reference. Use your own laboratory\'s range where it differs.</div>';
     if (hit.length) { var el = b.querySelector(".nh-row.hit"); if (el && el.scrollIntoView) setTimeout(function () { try { el.scrollIntoView({ block: "nearest" }); } catch (e) {} }, 60); }
   }
   function close() { if (root) root.hidden = true; D.body.classList.remove("smd-adultref-open"); }

@@ -542,7 +542,7 @@
       }
       if (!trusted.length && srcs.length) {
         var listText = srcs.map(function (s, i) {
-          return (i + 1) + ". " + String((s && (s.title || s.site || s.url)) || "Source").trim() + (s && s.url ? "\n" + String(s.url) : "");
+          return (i + 1) + ". " + String((s && (s.title || s.site || s.url)) || "Reference").trim() + (s && s.url ? "\n" + String(s.url) : "");
         }).join("\n\n");
         return {
           text: listText,
@@ -1404,7 +1404,7 @@
             '<div class="smd-nav-lbl">Check answers against the Knowledge Base</div>' +
             '<div class="smd-nav-sub">' + (on
               ? "The model reads the StewardMD Knowledge Base before answering and every claim is checked against it. Slower, and the safer default."
-              : "Off: faster, but the model answers from its own training and shows no sources.") +
+              : "Off: faster, but the model answers from its own training and shows no references.") +
               " MaiK Cloud and " + (edgeOn() ? "MaiK Edge" : "Knowledge Base only") + " are always checked." +
             '</div>' +
           '</div>' +
@@ -1441,8 +1441,8 @@
         '<div class="smd-nav-rl"><div class="smd-nav-lbl">' + src.label + '</div>' +
         '<div class="smd-nav-sub">' + src.sub + " " + rs.text + meaningNote + '</div></div>' + btn + '</div>';
     }).join("");
-    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="group" aria-label="Knowledge Base sources">' +
-      '<div class="smd-nav-sub" style="padding:12px 2px 4px;font-weight:600">Knowledge Base sources. Tick each one you want. MaiK searches every ticked source on this phone.</div>' + rows + '</div>';
+    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="group" aria-label="Knowledge Base references">' +
+      '<div class="smd-nav-sub" style="padding:12px 2px 4px;font-weight:600">Knowledge Base references. Tick each one you want. MaiK searches every ticked reference on this phone.</div>' + rows + '</div>';
   }
   function bookExtrasHTML() {
     if (kbSourcesOn()) return kbSourcesHTML();
@@ -1726,7 +1726,7 @@
         var id = b.getAttribute("data-me-srcdl") || b.getAttribute("data-me-srcretry"), KB = window.SMD_MAIK_KB_STORE;
         if (!KB || !KB.ensureSource) return;
         b.disabled = true;
-        Promise.resolve(KB.ensureSource(id)).then(function () { toast("Knowledge Base source is on this phone."); }, function () { toast("Download failed. Tap Retry to try again."); }).then(function () { rerender(b, root); });
+        Promise.resolve(KB.ensureSource(id)).then(function () { toast("Knowledge Base reference is on this phone."); }, function () { toast("Download failed. Tap Retry to try again."); }).then(function () { rerender(b, root); });
       });
     });
     root.querySelectorAll("[data-me-srccancel]").forEach(function (b) {
@@ -1952,17 +1952,17 @@
       if (neopulseOn()) {
         var st = (arguments.length > 0) ? override : _npFooter;
         if (st === "web") return "On-device \u00b7 " + NEOPULSE_LABEL + " (web-sourced), verify independently";
-        if (st === "none") return "On-device \u00b7 " + NEOPULSE_LABEL + " found no web source";
+        if (st === "none") return "On-device \u00b7 " + NEOPULSE_LABEL + " found no web reference";
         if (st === "local") {
           return ragLinked()
             ? "On-device \u00b7 StewardMD knowledge base, verify independently"
-            : "On-device \u00b7 AI-generated, no sources, verify independently";
+            : "On-device \u00b7 AI-generated, no references, verify independently";
         }
         return "On-device \u00b7 " + NEOPULSE_LABEL + ", verify independently";
       }
       return ragLinked()
         ? "On-device \u00b7 StewardMD knowledge base, verify independently"
-        : "On-device \u00b7 AI-generated, no sources, verify independently";
+        : "On-device \u00b7 AI-generated, no references, verify independently";
     }
     // Pref is on-device but the pack cannot answer yet, so KB only is standing in. Say so: the KB
     // switch reads "disconnected" while this footer names the knowledge base, and without the
@@ -2207,7 +2207,7 @@
         : npPaused
           ? "Paused while " + NEOPULSE_LABEL + " is on."
           : on ? "Reads the StewardMD Knowledge Base, then checks every claim against it."
-               : "Off - the model answers from its own training. Faster, nothing checked, no sources.";
+               : "Off - the model answers from its own training. Faster, nothing checked, no references.";
       return '<div style="height:1px;background:var(--mk-bd,#e2e8f0);margin:6px 0 0"></div>' +
         '<div style="display:flex;align-items:center;gap:12px;padding:13px 16px 4px">' +
           '<span style="flex:1;min-width:0">' +

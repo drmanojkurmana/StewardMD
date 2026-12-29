@@ -16,7 +16,7 @@
     var who = /stewardmd|maik(?:nowledge)?|redrawn|^$/i.test(cr) ? "StewardMD original" : cr;
     var bits = [e(who)];
     if (who !== "StewardMD original" && info.li) bits.push(e(info.li));
-    if (who !== "StewardMD original" && /^https:\/\//.test(info.u || "")) bits.push('<a href="' + e(info.u) + '" target="_blank" rel="noopener noreferrer">Source</a>');
+    if (who !== "StewardMD original" && /^https:\/\//.test(info.u || "")) bits.push('<a href="' + e(info.u) + '" target="_blank" rel="noopener noreferrer">Reference</a>');
     return '<details class="oph-attrib" style="font-size:11px;margin-top:2px"><summary style="min-height:44px;cursor:pointer">Image attribution and license \u24d8</summary>' + bits.join(" · ") + "</details>";
   }
   var O = G.OPHTHALMOS, I = O._internal, st = O._st, S = G.OPHTHALMOS_STAGE, D = G.OPHTHALMOS_DATA;
@@ -127,7 +127,7 @@
         ? '<div class="oph-redraw-slot" data-rf-key="note:' + esc(n.id) + '"></div>'
         : "") +
       '<section class="oph-practise" aria-label="Practise this">' + practiseHtml(n) + "</section>" +
-      '<h2 class="oph-nh" id="ophSrc">Sources</h2><ol class="oph-refs">' + srcs + "</ol>" +
+      '<h2 class="oph-nh" id="ophSrc">References</h2><ol class="oph-refs">' + srcs + "</ol>" +
       (nx ? '<button class="oph-nextnote" data-act="note" data-n="' + esc(nx.id) + '"><span class="oph-small">Next note</span><b>' + esc(nx.title) + "</b>" +
         '<span class="oph-chev" aria-hidden="true">' + ico("chev") + "</span></button>" : "") +
       "</article></div>");

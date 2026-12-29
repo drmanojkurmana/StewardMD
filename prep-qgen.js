@@ -91,7 +91,7 @@
   // A review item's state for the owner: "ok" approved, "drop", or "" (not decided). Flagged items start undecided.
   function bulkApprove(list) { var n = 0; (list || []).forEach(function (r) { if (!r.st && (!r.it.qg || r.it.qg.v === "ok")) { r.st = "ok"; n++; } }); return n; }
   function approved(list) { return (list || []).filter(function (r) { return r.st === "ok"; }).map(function (r) { return r.it; }); }
-  var WHY = { disagree: "The checker chose a different answer", "multiple-best": "More than one option may be right", "factual-doubt": "A fact may be wrong", outdated: "May be outdated", "not-in-source": "Not supported by the source", "no-verdict": "Not checked" };
+  var WHY = { disagree: "The checker chose a different answer", "multiple-best": "More than one option may be right", "factual-doubt": "A fact may be wrong", outdated: "May be outdated", "not-in-source": "Not supported by the material", "no-verdict": "Not checked" };
 
   var PURE = { nextN: nextN, codeOf: codeOf, msgOf: msgOf, retryable: retryable, avoidOf: avoidOf, leftLine: leftLine, bulkApprove: bulkApprove, approved: approved, examFor: examFor, PER: PER, COUNTS: COUNTS, MSG: MSG, WHY: WHY, QRETRY_MS: QRETRY_MS };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
@@ -666,7 +666,7 @@
       '<button type="button" class="pn-mod" data-act="g-pubs"><span class="pn-mb"><b>Published questions</b><small>See what students have, delete selected ones or all</small></span>' + host.ico("chev") + "</button>" +
       seg("Make it from", "qgASrcL", chip("g-asrc", "topic", "A topic", au.kind === "topic") + chip("g-asrc", "notes", "Notes", au.kind === "notes") + chip("g-asrc", "pdf", "A PDF", au.kind === "pdf")) +
       '<label class="pc-lbl" for="qgATopic">Topic for MaiK</label><input id="qgATopic" name="topic" class="pc-in" maxlength="150" autocomplete="off" value="' + esc(au.topic) + '">' +
-      (au.kind === "notes" ? '<label class="pc-lbl" for="qgAText">Notes (every question must be answerable from them)</label><textarea id="qgAText" name="source" class="pc-in pc-ta" rows="7" placeholder="Paste the source chunks…">' + esc(au.text) + "</textarea>" +
+      (au.kind === "notes" ? '<label class="pc-lbl" for="qgAText">Notes (every question must be answerable from them)</label><textarea id="qgAText" name="source" class="pc-in pc-ta" rows="7" placeholder="Paste the material…">' + esc(au.text) + "</textarea>" +
         '<p class="pn-mut pn-small">' + fmtN(au.text.length) + " of " + fmtN(OWNER_GROUND_MAX) + " characters</p>" : "") +
       (au.kind === "pdf" ? pdfPicker(host, esc) : "") +
       '<label class="pc-lbl" for="qgAN">How many questions</label><input id="qgAN" name="count" class="pc-in" type="number" inputmode="numeric" min="1" max="400" value="' + au.n + '">' +
@@ -767,7 +767,7 @@
         var ed = r.ed;
         return '<li class="pn-panel qg-item' + (r.st === "ok" ? " is-ok" : r.st === "drop" ? " is-drop" : "") + '" data-i="' + i + '">' +
           '<p class="qg-meta"><span class="qg-n">' + (i + 1) + "</span>" + (it.imp ? '<span class="qg-pass">Imported, not checked by MaiK</span>' : fl ? '<span class="qg-flag">' + host.ico("flag") + " " + esc((it.qg.why || []).map(function (w) { return WHY[w] || w; }).join(", ")) + "</span>" : '<span class="qg-pass">' + host.ico("check") + " Passed the checks</span>") +
-          (it.qg && it.qg.u ? '<span class="qg-u">Not from a source</span>' : "") + "</p>" +
+          (it.qg && it.qg.u ? '<span class="qg-u">Not from your material</span>' : "") + "</p>" +
           (ed ? '<label class="pc-lbl" for="qgE' + i + '">Question</label><textarea id="qgE' + i + '" class="pc-in pc-ta qg-edq" data-i="' + i + '" rows="4">' + esc(it.q) + "</textarea>" : '<p class="qg-q">' + esc(it.q) + "</p>") +
           '<ol class="qg-opts">' + it.o.map(function (o, k) { return '<li class="' + (k === it.a ? "key" : "") + '"><span class="pn-l">' + L[k] + "</span><span>" + esc(o) + (k === it.a ? '<span class="pc-sr"> (answer)</span>' : "") + (fl && it.qg.pick === k && k !== it.a ? ' <small class="qg-pick">checker chose this</small>' : "") + "</span></li>"; }).join("") + "</ol>" +
           (ed ? '<label class="pc-lbl" for="qgX' + i + '">Explanation</label><textarea id="qgX' + i + '" class="pc-in pc-ta qg-edx" data-i="' + i + '" rows="4">' + esc(it.exp) + "</textarea>" : '<p class="pn-mut pn-small qg-exp">' + esc(it.exp) + "</p>") +

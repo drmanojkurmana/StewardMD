@@ -16,7 +16,7 @@
     backLabs: T("Back to Labs", "लैब पर वापस"), cases: T("Cases", "केस"), mbbs: T("MBBS", "MBBS"), resident: T("Resident", "Resident"),
     right: T("Right", "सही"), notRight: T("Not right", "सही नहीं"), done: T("Done", "हो गया"), again: T("Try again", "फिर से करें"), age: T("{a} years, {s}", "{a} वर्ष, {s}"), m: T("male", "पुरुष"), f: T("female", "महिला"), months: T("{a} months, {s}", "{a} महीने, {s}"),
     yourAnswer: T("Your answer", "आपका उत्तर"), answer: T("Answer", "उत्तर"), next: T("Next case", "अगला केस"), allCases: T("All cases", "सभी केस"), back: T("Back to the lab", "लैब पर वापस"),
-    nextStep: T("What to do next", "आगे क्या करें"), remember: T("Remember", "याद रखें"), whyNot: T("Why not", "क्यों नहीं"), src: T("Sources", "स्रोत"), lesson: T("Read the lesson", "पाठ पढ़ें"), depth: T("Depth", "गहराई"), noView: T("The 3D view is not available on this device.", "इस डिवाइस पर 3D दृश्य उपलब्ध नहीं।"), look: T("What you see", "क्या दिखता है"), whyL: T("Why", "क्यों")
+    nextStep: T("What to do next", "आगे क्या करें"), remember: T("Remember", "याद रखें"), whyNot: T("Why not", "क्यों नहीं"), src: T("References", "संदर्भ"), lesson: T("Read the lesson", "पाठ पढ़ें"), depth: T("Depth", "गहराई"), noView: T("The 3D view is not available on this device.", "इस डिवाइस पर 3D दृश्य उपलब्ध नहीं।"), look: T("What you see", "क्या दिखता है"), whyL: T("Why", "क्यों")
   };
   function s(k, v) { return I.t(typeof k === "string" ? STR[k] || T(k, k) : k).replace(/\{(\w)\}/g, function (m, x) { return v && v[x] != null ? v[x] : m; }); }
   function h(k, v) { return esc(s(k, v)); }

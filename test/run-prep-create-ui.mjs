@@ -221,7 +221,7 @@ try {
   // Every /api/ request stops here and is answered locally: serve.mjs would otherwise proxy it to a real host.
   await call("Fetch.enable", { patterns: [{ urlPattern: "*/api/*", requestStage: "Request" }] });
   await setSize(SIZES[0]);
-  await call("Page.addScriptToEvaluateOnNewDocument", { source: `window.SMD_PREP_SETUP=false; window.SMD_PREP_BANK_VER="v1"; window.SMD_PREP_PYQ_VER="v2"; window.SMD_PREP_BASE=${JSON.stringify(FIX)}; window.SMD_PREP_BANK_API=${JSON.stringify(FIX + "api/")}; window.confirm=function(){return true;}; window.SMD_PREP_ONBOARD=false; try{localStorage.setItem("smd_prep","1");}catch(e){}` });
+  await call("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("smd_ai_cloud_ok1","1")}catch(e){} window.SMD_PREP_SETUP=false; window.SMD_PREP_BANK_VER="v1"; window.SMD_PREP_PYQ_VER="v2"; window.SMD_PREP_BASE=${JSON.stringify(FIX)}; window.SMD_PREP_BANK_API=${JSON.stringify(FIX + "api/")}; window.confirm=function(){return true;}; window.SMD_PREP_ONBOARD=false; try{localStorage.setItem("smd_prep","1");}catch(e){}` });
   const clean = `["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`;
   const signIn = `PREP_C.cfg.gap = 0; window.SMD_AUTH = { currentUser: { uid: "u-test", getIdToken: function () { return Promise.resolve("test-token"); } } }; return 1;`;
   await call("Page.navigate", { url: BASE });
@@ -250,7 +250,7 @@ try {
 
   // ---- Make a deck from pasted notes: Source, then Settings
   await click('#smdPrep [data-act="c-new"]');
-  ok(await until(`return !!document.getElementById("pcText") && /Source/.test(document.querySelector(".pc-steps").textContent);`), "Make a deck: step 1 Source with the paste box");
+  ok(await until(`return !!document.getElementById("pcText") && /Material/.test(document.querySelector(".pc-steps").textContent);`), "Make a deck: step 1 Source with the paste box");
   ok(await smallButtons() === "", "source screen: every button is at least 44 px tall " + await smallButtons());
   await ev(`var t=document.getElementById("pcText"); t.value=${JSON.stringify(NOTES)}; t.dispatchEvent(new Event("input")); return 1;`);
   await shots("source");
@@ -339,7 +339,7 @@ try {
   ok(api.calls.filter((c) => c.op === "mcq").flatMap((c) => c.body.facts.map((f) => f.fid)).every((f) => !used.has(f) && used.add(f)), "each fact is sent once");
   text = await screenText();
   ok(/16 of 50 in the deck/.test(text), "the source had 6 facts left: 16 of 50 in the deck" + (/16 of 50/.test(text) ? "" : ": " + text.slice(0, 160)));
-  ok(/Every part of this source has been used|Saved on this phone/.test(text), "and says so");
+  ok(/Every part of this material has been used|Saved on this phone/.test(text), "and says so");
   await click('#smdPrep [data-act="c-done"]');
   await until(`return !!document.querySelector("#pcDeckView .pc-dhero");`, 5000);
   await ev(`PREP.back(); return 1;`);

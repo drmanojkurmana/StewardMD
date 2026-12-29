@@ -40,7 +40,7 @@ test("treatment text uses the treatment record's own source, with its guideline"
 test("a page with no usable source says so and names no book", () => {
   const pkg = nameSources({ sources: [{ n: 1, title: "StewardMD Knowledge Base" }], grounding: [{ diseaseId: "no_such_page", name: "Rare thing", knowledge: [
     { section: "overview", text: "A rare thing with a long description.", source: { ref: DERM } }] }] });
-  assert.equal(sourceNamesFor(pkg)[0], "StewardMD page: Rare thing (no outside source recorded)");
+  assert.equal(sourceNamesFor(pkg)[0], "StewardMD page: Rare thing (no outside reference recorded)");
 });
 
 test("names carry no edition, chapter, page or internal note", () => {

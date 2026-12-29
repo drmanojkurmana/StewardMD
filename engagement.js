@@ -210,7 +210,7 @@
       '</div>' +
       '<div class="smd-card"><h4>Today <span class="smd-pill">+' + tot + ' KU</span></h4>' + streakLine +
         '<div class="smd-src">' + src("read", "Reading") + src("case", "Cases") + src("calc", "Calculators") + src("maik", "MaiK") + '</div>' +
-        '<div class="smd-hint">Tap a row to earn more. Each source has a daily limit.</div></div>' +
+        '<div class="smd-hint">Tap a row to earn more. Each activity has a daily limit.</div></div>' +
       (q.label || goals ? '<div class="smd-card"><h4>Daily quest ' + (q.completedToday ? '<span class="smd-pill">' + egIco("check") + ' Done</span>' : '<span class="smd-pill amber">+' + (q.reward || 20) + ' KU</span>') + '</h4>' +
         (q.label ? '<div class="smd-sm smd-muted" style="margin:-6px 0 6px">' + esc(q.label) + '</div>' : '') + goals + '</div>' : '') +
       '<div class="smd-card"><h4>Next reward</h4>' + reward + '</div>' +

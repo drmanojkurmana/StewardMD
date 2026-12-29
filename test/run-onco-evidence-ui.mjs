@@ -74,7 +74,7 @@ try {
   const div = (await ev(`return document.getElementById("divergence").textContent || "";`)) || "";
   ok(/EVIDENCE DIVERGENCE/.test(div), "the EVIDENCE DIVERGENCE view renders");
   ok(/Clinical review required/i.test(div), "the divergence view states 'Clinical review required'");
-  ok(/Source 1/.test(div) && /Source 2/.test(div), "both divergent sources render");
+  ok(/Reference 1/.test(div) && /Reference 2/.test(div), "both divergent sources render");
   ok(await ev(`return window.__lastDivergence === null;`) === true, "no divergence selection is recorded before an explicit click");
   await ev(`document.querySelector('#divergence [data-onco-ev="divergence-select"][data-src-index="1"]').click(); return 1;`); await sleep(80);
   ok(await ev(`return window.__lastDivergence && window.__lastDivergence.selected === "NCCN Colon";`) === true, "clicking a source records that selection");

@@ -1445,7 +1445,7 @@
     if (p.meta) L.push("Context: " + p.meta);
     if (record.eye) L.push("Eye: " + String(record.eye).toUpperCase());
     if (record.timestamp) { try { L.push("Date: " + new Date(record.timestamp).toLocaleString()); } catch (e) {} }
-    L.push("Source: " + (record.source === "upload" ? "Uploaded image" : "Live capture"));
+    L.push("Image: " + (record.source === "upload" ? "Uploaded image" : "Live capture"));
     L.push("Image quality: " + qw.label + (q.overall != null ? " (" + Math.round(q.overall) + "/100)" : ""), "");
     if (rep) {
       if (rep.urgentFindings && rep.urgentFindings.length) L.push("URGENT: " + rep.urgentFindings.map(function (s) { return s.replace(/_/g, " "); }).join(", "), "");

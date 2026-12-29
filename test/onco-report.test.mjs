@@ -114,7 +114,7 @@ test("evidence and protocol-version block renders the snapshotted evidence + fro
 test("evidence block degrades gracefully with no evidence on file (says so, invents nothing)", () => {
   const plan = fixturePlan();   // RCHOP fixture carries no evidence
   const html = REPORT.buildProtocolSheet(plan, {});
-  assert.ok(html.indexOf("No source evidence recorded") >= 0, "an empty evidence snapshot is stated, never fabricated");
+  assert.ok(html.indexOf("No reference evidence recorded") >= 0, "an empty evidence snapshot is stated, never fabricated");
 });
 
 test("nursing-administration section lists premeds + each drug with its CONFIRMED dose + route, never a recomputed number, still exactly 2 pages", () => {

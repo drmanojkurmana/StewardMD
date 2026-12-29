@@ -135,15 +135,15 @@
       var disagree = Math.max(DISAGREE_FLOOR, 1 - (hasRivals ? COMPETING_PENALTY : 0) - (conflicts.length ? CONFLICT_PENALTY : 0));
       var sharpness = sq * (0.5 + 0.5 * mc) * (0.5 + 0.5 * agreement) * boost * disagree;
       var fused = clamp(0.5 + (combined - 0.5) * sharpness, CLAMP_LO, CLAMP_HI);
-      var dis = labelKeys.filter(function (k) { return k !== key; }).map(function (k) { return groups[k].display + " (sources: " + Object.keys(groups[k].src).sort().join(",") + ")"; });
+      var dis = labelKeys.filter(function (k) { return k !== key; }).map(function (k) { return groups[k].display + " (read by: " + Object.keys(groups[k].src).sort().join(",") + ")"; });
       conflicts.forEach(function (cf) { if (typeof cf.note === "string") dis.push("conflict: " + cf.note); });
       return finding(g.display, fused, srcs, agreement, conc, combined, sq, mc, dis);
     });
     findings.sort(function (a, b) { return b.fusedConfidence - a.fusedConfidence || b.ruleConcordance - a.ruleConcordance || b.agreement - a.agreement || (a.label < b.label ? -1 : 1); });
 
     var top = findings[0];
-    if (totalSources <= 1) warnings.push("only one source contributed; consensus not established");
-    else if (hasRivals && top.agreement < LOW_AGREEMENT) warnings.push("sources disagree on the primary finding; consensus is weak");
+    if (totalSources <= 1) warnings.push("only one reader contributed; consensus not established");
+    else if (hasRivals && top.agreement < LOW_AGREEMENT) warnings.push("readers disagree on the primary finding; consensus is weak");
     var overall = clamp(top.fusedConfidence * (0.5 + 0.5 * sq), CLAMP_LO, CLAMP_HI);
     return { findings: findings, topLabel: top.label, overallConfidence: Math.round(overall * 1000) / 1000, method: METHOD, warnings: warnings };
   }

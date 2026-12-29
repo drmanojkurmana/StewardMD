@@ -21,16 +21,16 @@
  "measure": "S",
  "verification": {
   "status": "double-checked",
-  "note": "Part 1: Part A of the report (chapters 1 to 3). Every table was parsed from the text layer automatically, every cell was checked arithmetically (printed n/N against the printed %), and every value was then compared by eye against page renders at scale 2.2 to 2.4 (wide tables cut into halves or thirds). Source inconsistencies found this way are recorded as printed with notes (M. morganii urine amikacin, A. baumannii ward colistin, S. maltophilia ceftazidime and others). Part 2: Part B (chapters 4 to 9). Every extracted table was parsed from the PDF text layer automatically (automatic table extraction and text lines, no retyping) and then compared value by value by eye against page images rendered at scale 2.2 to 3.2 and cropped by column group: Tables 4.1, 4.3, 4.4, 5.1 to 5.9, 6.1, 6.2, 6.4 to 6.15, 6.17, 7.1 to 7.4, 8.3, 9.27 to 9.29 and 9.39 to 9.41 (Table 9.44, also compared, is excluded: see excluded). Every printed n/N was also checked arithmetically against its printed percentage; the source inconsistencies found are recorded as printed with a row or per-drug note."
+  "note": "Part 1: Part A of the report (chapters 1 to 3). Every table was parsed from the text layer automatically, every cell was checked arithmetically (printed n/N against the printed %), and every value was then compared by eye against page renders at scale 2.2 to 2.4 (wide tables cut into halves or thirds). Reference inconsistencies found this way are recorded as printed with notes (M. morganii urine amikacin, A. baumannii ward colistin, S. maltophilia ceftazidime and others). Part 2: Part B (chapters 4 to 9). Every extracted table was parsed from the PDF text layer automatically (automatic table extraction and text lines, no retyping) and then compared value by value by eye against page images rendered at scale 2.2 to 3.2 and cropped by column group: Tables 4.1, 4.3, 4.4, 5.1 to 5.9, 6.1, 6.2, 6.4 to 6.15, 6.17, 7.1 to 7.4, 8.3, 9.27 to 9.29 and 9.39 to 9.41 (Table 9.44, also compared, is excluded: see excluded). Every printed n/N was also checked arithmetically against its printed percentage; the reference inconsistencies found are recorded as printed with a row or per-drug note."
  },
  "notes": "ICMR AMRSN 2024, part A: Enterobacterales (chapter 2) and non-fermenting Gram-negative bacilli (chapter 3), plus isolation counts from chapter 1. 99,027 culture-positive isolates from the network's tertiary-care centres. Enterobacterales rows are 'all specimens except urine and faeces' (spec nonurine) by location, urine rows are all locations; non-fermenter rows are 'all samples (except faeces)' (spec all) by location and by specimen. Colistin figures are percent intermediate. CR and CS rows are carbapenem-resistant and carbapenem-susceptible subsets. Counts: Table 1.3 by location (all specimens) and Tables 1.5, 1.10, 1.13 and 1.17 by specimen (all locations); the two sets overlap, so their sum is not an isolate total. CoNS counts are the Table 1.13 CoNS total; Enterococcus spp. counts are the unspeciated group of Table 1.17 (E. faecalis and E. faecium are counted separately). Part B of the ICMR AMRSN 2024 annual report (merged by the lead with Part A, chapters 1 to 3): typhoidal Salmonella, diarrhoeal pathogens, staphylococci and enterococci, fungi, S. pneumoniae (invasive, Table 8.3) and ICU HAI surveillance susceptibility (cohort \"hai\"). Cells printed as \"(-)\" (too few isolates) are left out. Fungal tables print S, I/SDD and R; only S is recorded. Several fungal percentages are printed 0.1 above the count ratio (e.g. 17/18 printed 94.5); recorded as printed. Isolates come from tertiary care hospitals; the report says the data do not reflect community AMR (p5). The ICMR network report for 2024 (21 regional centres; 99,027 culture-positive isolates). Extracted in two parts by table chapter and merged; the transcribed national summary used before this is superseded.",
  "issues": [
   "Second reader 2026-09-26: every cell of every extracted table was re-read by eye from page renders (scale 2.5 to 4, cropped by column group) before comparing with the file: all 1,321 cells (the seeded 25% sample of 330 cells plus all the rest), all 158 row n, every printed tested count (nt), all 163 isolation counts (Tables 1.3, 1.5, 1.10, 1.13, 1.17) and all 22 trend series year by year (1,290 points, Tables 2.6, 2.7, 2.9, 2.17, 2.18, 3.3, 3.6, 3.9, 3.12, 4.3, 4.4, 5.2, 5.4, 5.5, 5.7, 5.9, 6.4, 6.8, 6.9, 6.11, 6.15, 6.17).",
   "Second reader: 0 transcription errors found: no wrong value, n, nt, count or trend year, no OPD/ward/ICU column swap, and specimen and setting mapping match each table heading; no table needed a correction re-read.",
   "Second reader: the 6 conflict entries were checked on the page and are correct as written (M. morganii urine amikacin 121/154 (8.6); A. baumannii ward colistin 1927/1997 (69.5); S. maltophilia ceftazidime 21/36 (58.3) in Tables 3.7 and 3.9 vs 2/36 (5.6) in Table 3.8; P. aeruginosa BSI netilmicin 25/57 (38.6); Enterococcus spp. UTI vancomycin 18/98 (81.6); S. aureus UTI clindamycin 6/10 (16.0)).",
-  "Second reader: the 14 cells the validator does not keep (7 caution, 5 intrinsic, 2 hidden) are all printed that way, none is a transcription error. The E. faecium count mismatches (OPD 569 vs 570, ward 1791 vs 1793) are printed in Tables 6.14 and 1.3 (source inconsistency, already noted on the rows).",
-  "Second reader: the dropped trend point (K. pneumoniae urine cefazolin 2021, printed 1970/3560 (55.3), identical to amikacin 2021 on p87) is confirmed; the row note still said 'recorded as printed' and now says it was left out. Added a per-drug note for Table 6.14 E. faecalis ICU vancomycin, printed 287/312 (92) with ICU N=303 (source inconsistency; value unchanged).",
-  "CoNS species rows added 2026-09-26 (the app now has species keys): Table 6.10 (p155, 'CoNS isolated from all specimens', no location split; spec all, set all, like its S. saprophyticus row) columns S. haemolyticus (N=1572), S. epidermidis (N=1269) and S. hominis (N=1241), 9 cells each (27 in all) with n/N as printed. First reading from the text layer (words assigned to columns by the table's vertical grid lines), second from the page image (scale 3.2, cropped to the first three species columns, top and bottom halves); the two agreed on all 27 percentages, 27 n/N and 3 N. Every n/N was checked against its printed percentage: all agree except S. epidermidis tetracycline 250/460 printed 54.4 (54.348%, source rounding; per-drug note, recorded as printed). The excluded entry for these columns was removed.",
+  "Second reader: the 14 cells the validator does not keep (7 caution, 5 intrinsic, 2 hidden) are all printed that way, none is a transcription error. The E. faecium count mismatches (OPD 569 vs 570, ward 1791 vs 1793) are printed in Tables 6.14 and 1.3 (reference inconsistency, already noted on the rows).",
+  "Second reader: the dropped trend point (K. pneumoniae urine cefazolin 2021, printed 1970/3560 (55.3), identical to amikacin 2021 on p87) is confirmed; the row note still said 'recorded as printed' and now says it was left out. Added a per-drug note for Table 6.14 E. faecalis ICU vancomycin, printed 287/312 (92) with ICU N=303 (reference inconsistency; value unchanged).",
+  "CoNS species rows added 2026-09-26 (the app now has species keys): Table 6.10 (p155, 'CoNS isolated from all specimens', no location split; spec all, set all, like its S. saprophyticus row) columns S. haemolyticus (N=1572), S. epidermidis (N=1269) and S. hominis (N=1241), 9 cells each (27 in all) with n/N as printed. First reading from the text layer (words assigned to columns by the table's vertical grid lines), second from the page image (scale 3.2, cropped to the first three species columns, top and bottom halves); the two agreed on all 27 percentages, 27 n/N and 3 N. Every n/N was checked against its printed percentage: all agree except S. epidermidis tetracycline 250/460 printed 54.4 (54.348%, reference rounding; per-drug note, recorded as printed). The excluded entry for these columns was removed.",
   "Enterobacterales species rows added 2026-09-26 (the app now has keys koxytoca, kaerogenes, enterobacter and prettgeri): Table 2.1 (p56, nonurine/all) columns K. oxytoca (N=352, 10 cells), K. (Enterobacter) aerogenes (N=62, 8), Enterobacter spp. (N=229, 10) and P. rettgeri (N=88, 7); Table 2.14 (p79, urine/all) columns K. oxytoca (N=211, 13), Enterobacter spp. (N=87, 4) and P. rettgeri (N=33, 3); n/N as printed, cells printed (-) or - left out. Also the Table 2.8 yearly trend (p66, Enterobacter species, 2017 to 2024, 9 drugs, 72 points) on the nonurine Enterobacter spp. row, and the Table 1.5 Enterobacter spp. counts (p20, 8 specimens; urine 87 = the Table 2.14 N, total 316 = 229 + 87). No other susceptibility table of the report has these organisms (text search of all 206 pages, spacing ignored; chapter 9 lists them only in organism distributions). First reading from the text layer (words placed in cells by each table's ruling lines; the same parse reproduced all 177 cells already recorded from the other columns of Tables 2.1 and 2.14), second from page images (scale 4, target columns cropped beside the drug column); the two agreed on all 174 table items (15 N, 159 cells or trend points) and the 8 counts. Printed n/N against printed %: K. oxytoca urine ciprofloxacin 73/211 printed 34.4 (34.6%; re-read at scale 8, per-drug note) and three truncated Table 2.8 points (row note), all recorded as printed. Klebsiella spp. stays excluded (K. pneumoniae key); the excluded entries for Tables 2.1, 2.14 and 2.8 and for the Table 1.5 count rows were updated."
  ],
  "rows": [
@@ -3078,7 +3078,7 @@
      ]
     ]
    },
-   "note": "Trend from Table 2.18 (p87, urine); its 2024 column matches Table 2.14 (fosfomycin is in Table 2.14 only). In Table 2.18 the 2021 cefazolin cell (1970/3560, 55.3) is identical to the 2021 amikacin cell, probably a source copying error; left out of the trend (see excluded).",
+   "note": "Trend from Table 2.18 (p87, urine); its 2024 column matches Table 2.14 (fosfomycin is in Table 2.14 only). In Table 2.18 the 2021 cefazolin cell (1970/3560, 55.3) is identical to the 2021 amikacin cell, probably a reference copying error; left out of the trend (see excluded).",
    "specimen_as_printed": "urine"
   },
   {
@@ -3120,7 +3120,7 @@
     "nitrofurantoin": 193
    },
    "notes": {
-    "ciprofloxacin": "printed 73/211 (34.4); 73/211 is 34.6% (source inconsistency); recorded as printed"
+    "ciprofloxacin": "printed 73/211 (34.4); 73/211 is 34.6% (reference inconsistency); recorded as printed"
    },
    "specimen_as_printed": "urine"
   },
@@ -3333,7 +3333,7 @@
     "cotrimoxazole": 96
    },
    "notes": {
-    "amikacin": "Printed 8.6, but the printed count 121/154 gives 78.6; source inconsistency, recorded as printed.",
+    "amikacin": "Printed 8.6, but the printed count 121/154 gives 78.6; reference inconsistency, recorded as printed.",
     "ciprofloxacin": "Printed 71/159: the denominator exceeds the column N of 154; recorded as printed.",
     "imipenem": "The report notes that Proteus, Providencia and Morganella spp. may have raised imipenem MICs by mechanisms other than carbapenemase production."
    },
@@ -4643,7 +4643,7 @@
     "levofloxacin": 3138
    },
    "notes": {
-    "colistin": "Report footnote: the colistin figure is the percentage intermediate (CLSI gives colistin no susceptible category). Printed 69.5, but the printed count 1927/1997 gives 96.5; source inconsistency, recorded as printed."
+    "colistin": "Report footnote: the colistin figure is the percentage intermediate (CLSI gives colistin no susceptible category). Printed 69.5, but the printed count 1927/1997 gives 96.5; reference inconsistency, recorded as printed."
    },
    "specimen_as_printed": "all samples except faeces",
    "conflict": {
@@ -5066,7 +5066,7 @@
     ]
    },
    "notes": {
-    "ceftazidime": "Tables 3.7 and 3.9 print 21/36 (58.3); Table 3.8 prints 2/36 (5.6) for all specimens except faeces. Source inconsistency; Table 3.7 value recorded."
+    "ceftazidime": "Tables 3.7 and 3.9 print 21/36 (58.3); Table 3.8 prints 2/36 (5.6) for all specimens except faeces. Reference inconsistency; Table 3.7 value recorded."
    },
    "note": "Trend from Table 3.9 (p109); its 2024 column has the same counts as the Table 3.7 Total column, printed to two decimals (minocycline 95.45, levofloxacin 88.55, co-trimoxazole 87.43).",
    "specimen_as_printed": "all samples",
@@ -7796,7 +7796,7 @@
      ]
     ]
    },
-   "note": "Trend: Table 6.9 (p153 to 154), MRSA from all samples. Cefoxitin and oxacillin series not recorded: they define the phenotype, and the source prints non-zero MRSA values for 2017 to 2023 (e.g. oxacillin 6.1% in 2017)."
+   "note": "Trend: Table 6.9 (p153 to 154), MRSA from all samples. Cefoxitin and oxacillin series not recorded: they define the phenotype, and the reference prints non-zero MRSA values for 2017 to 2023 (e.g. oxacillin 6.1% in 2017)."
   },
   {
    "spec": "all",
@@ -8567,7 +8567,7 @@
    },
    "specimen_as_printed": "All samples",
    "notes": {
-    "cotrimoxazole": "printed 570/1179 while the ICU column N is 1178 (source inconsistency); recorded as printed"
+    "cotrimoxazole": "printed 570/1179 while the ICU column N is 1178 (reference inconsistency); recorded as printed"
    }
   },
   {
@@ -8962,7 +8962,7 @@
    },
    "specimen_as_printed": "Deep Infections",
    "notes": {
-    "vancomycin": "printed 1206/1206 (99.8): count and percentage disagree (source inconsistency); recorded as printed"
+    "vancomycin": "printed 1206/1206 (99.8): count and percentage disagree (reference inconsistency); recorded as printed"
    }
   },
   {
@@ -9064,7 +9064,7 @@
    },
    "specimen_as_printed": "All Specimens",
    "notes": {
-    "tetracycline": "printed 250/460 (54.4); 250/460 is 54.348% (source rounding); recorded as printed"
+    "tetracycline": "printed 250/460 (54.4); 250/460 is 54.348% (reference rounding); recorded as printed"
    },
    "note": "S. epidermidis column of Table 6.10 (CoNS species); these isolates are also counted in the CoNS rows."
   },
@@ -9772,7 +9772,7 @@
     "linezolid": 303
    },
    "notes": {
-    "vancomycin": "printed 287/312 (92) while the ICU column N is 303 (source inconsistency); recorded as printed"
+    "vancomycin": "printed 287/312 (92) while the ICU column N is 303 (reference inconsistency); recorded as printed"
    },
    "specimen_as_printed": "All samples"
   },
@@ -10072,7 +10072,7 @@
     "linezolid": 511
    },
    "specimen_as_printed": "All samples",
-   "note": "Table 6.14 prints OPD N=569; Table 1.3 (p17) prints 570 for E. faecium in this location, a count that includes the 3 faecal isolates (source inconsistency between tables; N recorded as printed in Table 6.14)."
+   "note": "Table 6.14 prints OPD N=569; Table 1.3 (p17) prints 570 for E. faecium in this location, a count that includes the 3 faecal isolates (reference inconsistency between tables; N recorded as printed in Table 6.14)."
   },
   {
    "spec": "all",
@@ -10101,7 +10101,7 @@
     "linezolid": 1682
    },
    "specimen_as_printed": "All samples",
-   "note": "Table 6.14 prints Ward N=1791; Table 1.3 (p17) prints 1793 for E. faecium in this location, a count that includes the 3 faecal isolates (source inconsistency between tables; N recorded as printed in Table 6.14)."
+   "note": "Table 6.14 prints Ward N=1791; Table 1.3 (p17) prints 1793 for E. faecium in this location, a count that includes the 3 faecal isolates (reference inconsistency between tables; N recorded as printed in Table 6.14)."
   },
   {
    "spec": "all",
@@ -10155,7 +10155,7 @@
    },
    "specimen_as_printed": "All samples",
    "notes": {
-    "voriconazole": "printed 714/822 (86.3); 714/822 is 86.9% (source inconsistency); recorded as printed"
+    "voriconazole": "printed 714/822 (86.3); 714/822 is 86.9% (reference inconsistency); recorded as printed"
    }
   },
   {
@@ -10542,7 +10542,7 @@
    },
    "specimen_as_printed": "Urine",
    "notes": {
-    "voriconazole": "printed 19/21 (90.6); 19/21 is 90.5% (source rounding); recorded as printed"
+    "voriconazole": "printed 19/21 (90.6); 19/21 is 90.5% (reference rounding); recorded as printed"
    }
   },
   {
@@ -10608,7 +10608,7 @@
     "cefotaxime": 8
    },
    "specimen_as_printed": "Invasive isolates, meningeal criteria",
-   "note": "Invasive isolates interpreted with meningeal (meningitis) breakpoints, filed under CSF. Source cautions that few isolates met meningeal criteria. Chapter 8 isolates were received at the national reference laboratory (p172), a different set from the network isolation counts in Table 1.27 (p53: S. pneumoniae blood 74, CSF 3)."
+   "note": "Invasive isolates interpreted with meningeal (meningitis) breakpoints, filed under CSF. Reference cautions that few isolates met meningeal criteria. Chapter 8 isolates were received at the national reference laboratory (p172), a different set from the network isolation counts in Table 1.27 (p53: S. pneumoniae blood 74, CSF 3)."
   },
   {
    "spec": "blood",
@@ -10831,9 +10831,9 @@
    },
    "specimen_as_printed": "BSI (ICU HAI surveillance)",
    "cohort": "hai",
-   "note": "ICU HAI surveillance: bloodstream infections. Netilmicin printed 25/57 (38.6): count and percentage disagree (source inconsistency), recorded as printed.",
+   "note": "ICU HAI surveillance: bloodstream infections. Netilmicin printed 25/57 (38.6): count and percentage disagree (reference inconsistency), recorded as printed.",
    "notes": {
-    "netilmicin": "printed 25/57 (38.6); 25/57 is 43.9% (source inconsistency); recorded as printed"
+    "netilmicin": "printed 25/57 (38.6); 25/57 is 43.9% (reference inconsistency); recorded as printed"
    },
    "conflict": {
     "netilmicin": "Table 9.27 prints 38.6% but its counts are 25/57 = 43.9%"
@@ -11251,7 +11251,7 @@
    },
    "specimen_as_printed": "UTI (ICU HAI surveillance)",
    "cohort": "hai",
-   "note": "ICU HAI surveillance: urinary tract infections. Vancomycin printed 18/98 (81.6): count and percentage disagree (source inconsistency), recorded as printed. Tetracycline printed 14/44 with the percentage as \"(31/8)\", not recorded.",
+   "note": "ICU HAI surveillance: urinary tract infections. Vancomycin printed 18/98 (81.6): count and percentage disagree (reference inconsistency), recorded as printed. Tetracycline printed 14/44 with the percentage as \"(31/8)\", not recorded.",
    "notes": {
     "vancomycin": "printed 18/98 (81.6): count and percentage disagree; recorded as printed"
    },
@@ -11287,7 +11287,7 @@
    },
    "specimen_as_printed": "UTI (ICU HAI surveillance)",
    "cohort": "hai",
-   "note": "ICU HAI surveillance: urinary tract infections. Source marks this column \"numbers too low\" (N=14). Clindamycin printed 6/10 (16.0): count and percentage disagree (source inconsistency), recorded as printed.",
+   "note": "ICU HAI surveillance: urinary tract infections. Reference marks this column \"numbers too low\" (N=14). Clindamycin printed 6/10 (16.0): count and percentage disagree (reference inconsistency), recorded as printed.",
    "notes": {
     "clindamycin": "printed 6/10 (16.0): count and percentage disagree; recorded as printed"
    },
@@ -12564,7 +12564,7 @@
   },
   {
    "what": "Tables 4.1, 4.3, 4.4, 5.1 to 5.9: cells with the percentage printed as (-)",
-   "why": "source withholds the percentage (too few isolates tested, e.g. S. Typhi levofloxacin 1/22, ofloxacin 1/8, S. Paratyphi A azithromycin 0/0, nalidixic acid for Shigella and V. cholerae, DEC azithromycin 0/0); left out"
+   "why": "reference withholds the percentage (too few isolates tested, e.g. S. Typhi levofloxacin 1/22, ofloxacin 1/8, S. Paratyphi A azithromycin 0/0, nalidixic acid for Shigella and V. cholerae, DEC azithromycin 0/0); left out"
   },
   {
    "what": "Table 6.2 Total columns (p143 to 144)",
@@ -12643,11 +12643,11 @@
   },
   {
    "what": "Table 9.44 ventilator-associated pneumonia, Acinetobacter baumannii",
-   "why": "not integrated: the table repeats identical counts across many antibiotics (2/81 five times, 9/19 nine times) and contradicts the same organisms in the bloodstream table (A. baumannii tigecycline 2.5% vs 75.8%), which points to copy errors in the source"
+   "why": "not integrated: the table repeats identical counts across many antibiotics (2/81 five times, 9/19 nine times) and contradicts the same organisms in the bloodstream table (A. baumannii tigecycline 2.5% vs 75.8%), which points to copy errors in the reference"
   },
   {
    "what": "Table 9.44 ventilator-associated pneumonia, Pseudomonas aeruginosa",
-   "why": "not integrated: the table repeats identical counts across many antibiotics (2/81 five times, 9/19 nine times) and contradicts the same organisms in the bloodstream table (A. baumannii tigecycline 2.5% vs 75.8%), which points to copy errors in the source"
+   "why": "not integrated: the table repeats identical counts across many antibiotics (2/81 five times, 9/19 nine times) and contradicts the same organisms in the bloodstream table (A. baumannii tigecycline 2.5% vs 75.8%), which points to copy errors in the reference"
   }
  ],
  "isolates": 99027,

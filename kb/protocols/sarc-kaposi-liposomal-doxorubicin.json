@@ -10,7 +10,7 @@
   ],
   "cycleLengthDays": 21,
   "cycles": 2,
-  "cyclesNote": "continue per response and tolerance; not a fixed cycle count (source states every 2 to 3 weeks)",
+  "cyclesNote": "continue per response and tolerance; not a fixed cycle count (reference states every 2 to 3 weeks)",
   "caps": "protocol",
   "source": {
     "nccn": "Standard Guidelines (NCCN), Kaposi Sarcoma",
@@ -77,7 +77,7 @@
       "dosePerUnit": 20,
       "unit": "mg/m2",
       "route": "IV",
-      "notes": "Source: Standard Guidelines (NCCN), Kaposi Sarcoma v2.2026, First-Line Systemic Therapy Dosing (KS-A), line 921 to 922. Pegylated liposomal DOXOrubicin 20 mg/m2 IV every 2 to 3 weeks (cycleLengthDays modeled as 21 with a 14 to 21 day source-stated interval). DISTINCT ANTHRACYCLINE PROFILE: pegylated liposomal doxorubicin has different pharmacokinetics and a lower per-cycle cardiotoxicity profile than conventional doxorubicin, so the conventional free-doxorubicin cumulative 450/550 mg/m2 ceiling does NOT translate directly; caps.perDose and cumulativeLifetime are left null. Instead, per NCCN footnote d (line 980), perform echocardiography before the initial course and periodically and consider limiting the lifetime dose. ISMP tall-man applied (DOXOrubicin). AIDS context: give with optimized ART; low-grade neutropenia is the common toxicity in HIV-associated disease. ALTERNATIVE first-line option: Paclitaxel, dose-schedule options 60 mg/m2 IV weekly, 100 mg/m2 IV every 2 weeks, 100 mg/m2 IV every 3 weeks, or 135 mg/m2 IV every 3 weeks (line 923 to 926), modeled here as a sourced note rather than a separate drug.",
+      "notes": "Reference: Standard Guidelines (NCCN), Kaposi Sarcoma v2.2026, First-Line Systemic Therapy Dosing (KS-A), line 921 to 922. Pegylated liposomal DOXOrubicin 20 mg/m2 IV every 2 to 3 weeks (cycleLengthDays modeled as 21 with a 14 to 21 day reference-stated interval). DISTINCT ANTHRACYCLINE PROFILE: pegylated liposomal doxorubicin has different pharmacokinetics and a lower per-cycle cardiotoxicity profile than conventional doxorubicin, so the conventional free-doxorubicin cumulative 450/550 mg/m2 ceiling does NOT translate directly; caps.perDose and cumulativeLifetime are left null. Instead, per NCCN footnote d (line 980), perform echocardiography before the initial course and periodically and consider limiting the lifetime dose. ISMP tall-man applied (DOXOrubicin). AIDS context: give with optimized ART; low-grade neutropenia is the common toxicity in HIV-associated disease. ALTERNATIVE first-line option: Paclitaxel, dose-schedule options 60 mg/m2 IV weekly, 100 mg/m2 IV every 2 weeks, 100 mg/m2 IV every 3 weeks, or 135 mg/m2 IV every 3 weeks (line 923 to 926), modeled here as a sourced note rather than a separate drug.",
       "provenance": {
         "layer": "guideline",
         "source": "Standard Guidelines (NCCN), Kaposi Sarcoma",

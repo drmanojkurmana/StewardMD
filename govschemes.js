@@ -631,7 +631,7 @@
 
     var retrieved = "";
     try { var ts = Number(g(src, "retrieved_ts") || g(d, "retrieved_ts")); if (ts) retrieved = new Date(ts).toLocaleDateString("en-IN"); } catch (e) {}
-    html += '<div class="gs-sec"><div class="gs-sec-h">Source</div><div class="gs-src">' +
+    html += '<div class="gs-sec"><div class="gs-sec-h">Reference</div><div class="gs-src">' +
       esc(g(src, "authority") || g(d, "scheme_authority") || "Not stated") +
       (unverified ? "" : '<span class="gs-verified">verified</span>') + '<br>' +
       (g(src, "url") ? '<a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.url) + "</a><br>" : "") +

@@ -1413,7 +1413,7 @@
     "vancomycin": 100,
     "teicoplanin": 100
    },
-   "note": "Read from the embedded table picture (no text layer). Source inconsistency: penicillin is printed as 33% and oxacillin as 20% (penicillin cannot exceed methicillin susceptibility); both recorded as printed. n is the printed \"No. of patient\".",
+   "note": "Read from the embedded table picture (no text layer). Reference inconsistency: penicillin is printed as 33% and oxacillin as 20% (penicillin cannot exceed methicillin susceptibility); both recorded as printed. n is the printed \"No. of patient\".",
    "specimen_as_printed": "URINE"
   },
   {
@@ -1510,7 +1510,7 @@
  ],
  "issues": [
   "Second reader 2026-09-26: all 771 cells and all 52 row n re-read from the page images and written down before comparing with the file: the three picture tables (ICU Gram-negative p10, OPD Gram-negative p29, OPD Gram-positive p30) from the embedded images at native resolution zoomed 2x to 3x, the ICU Gram-positive table (p11) from the page rendered at scale 4.5. This covers the seeded sample of 281 cells, with the picture tables sampled at 40% (p10 122 of 306, p29 59 of 147, p30 48 of 121; p11 52 of 197). 0 errors, nothing corrected; organism, specimen group (blood, CSF, pus, respiratory, urine) and setting agree for every row. One-decimal values fit their row n (6.2 = 1/16, 9.1 = 1/11, 6.8 = 5/73, 9.6 = 7/73).",
-  "Second reader: the 53 cells the validator does not keep (3 cautions, 30 intrinsic, 19 hidden, 1 suppressed) are printed as recorded. The suppressed OPD urine S. aureus penicillin 33 is printed with oxacillin 20 (n 7) on p30, a source inconsistency (row note kept). The caution ICU pus E. cloacae colistin 0 (n 2) is printed 0 on p10, beside imipenem 0 and tigecycline 0 with ertapenem and meropenem 100. The two vancomycin cautions added by the current rules are printed that way on p30: OPD pus CoNS vancomycin 89 (teicoplanin also 89, n 9) and OPD urine S. epidermidis vancomycin 50 (teicoplanin also 50, n 2).",
+  "Second reader: the 53 cells the validator does not keep (3 cautions, 30 intrinsic, 19 hidden, 1 suppressed) are printed as recorded. The suppressed OPD urine S. aureus penicillin 33 is printed with oxacillin 20 (n 7) on p30, a reference inconsistency (row note kept). The caution ICU pus E. cloacae colistin 0 (n 2) is printed 0 on p10, beside imipenem 0 and tigecycline 0 with ertapenem and meropenem 100. The two vancomycin cautions added by the current rules are printed that way on p30: OPD pus CoNS vancomycin 89 (teicoplanin also 89, n 9) and OPD urine S. epidermidis vancomycin 50 (teicoplanin also 50, n 2).",
   "Second reader: the \"CoNS\" rows are confirmed as other coagulase-negative staphylococci: p11 prints CoNS rows (blood 10, CSF 2, pus 5) beside separate Staphylococcus epidermidis rows (blood 22, CSF 2, pus 1, urine 1), p30 likewise (CoNS pus 9, urine 4; S. epidermidis pus 6, urine 2), and the p9 and p28 pie charts list \"Staphylococcus, coagulase negative\" apart from S. epidermidis and S. haemolyticus. The p9 and p28 charts print percent shares only, so recording no counts is right. Grammar fixed in the two OPD CoNS row notes (\"pie charts (p28) list\")."
  ]
 }

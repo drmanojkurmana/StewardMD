@@ -35,7 +35,7 @@
     }
   ],
   "supportiveCare": [
-    "Consider dose reduction or growth-factor support for PS 2 patients. Source: SCLC v1.2027, SCL-E 3 of 6, line 1031.",
+    "Consider dose reduction or growth-factor support for PS 2 patients. Reference: SCLC v1.2027, SCL-E 3 of 6, line 1031.",
     "Fatigue and hematologic toxicities are substantial with topotecan, particularly at the recommended schedule (DeVita 12th ed. line 73900); monitor counts and reduce dose or add growth-factor support per clinical review.",
     "Oral and IV topotecan are similar in activity and tolerability (DeVita 12th ed. lines 19448 to 19451), so either route may be used per the guideline (SCL-E 3 of 6); the encoded oral dose 2.3 mg/m2/day for 5 days is grounded, while the IV 1.5 mg/m2/day for 5 days every 21 days value is printed only in non-SCLC contexts in the corpus (DeVita lines 180065 and 175882)."
   ],
@@ -65,7 +65,7 @@
       "dosePerUnit": 2.3,
       "unit": "mg/m2",
       "route": "PO",
-      "notes": "Source: DeVita 12th ed. lines 19448 to 19451 (Oral topotecan 2.3 mg/m2/day orally once daily for 5 consecutive days, repeated every 21 days; activity and tolerability similar to the IV formulation in small cell lung cancer patients). This is the SCLC-explicit grounded dose. Alternative route: IV topotecan 1.5 mg/m2/day for 5 days every 21 days is the conventional intravenous second-line SCLC dose; in the provided corpus that 1.5 mg/m2 for 5 days every 21 days value is printed only in non-SCLC contexts (DeVita line 180065, ovarian PLD registration trial; DeVita line 175882, regimen table), so its numeric value is grounded to those non-SCLC entries rather than an SCLC-specific line. Fatigue and hematologic toxicities are substantial with topotecan, particularly at the recommended schedule (DeVita line 73900); topotecan is markedly myelosuppressive and renally cleared, so monitor counts and renal function and dose-adjust accordingly.",
+      "notes": "Reference: DeVita 12th ed. lines 19448 to 19451 (Oral topotecan 2.3 mg/m2/day orally once daily for 5 consecutive days, repeated every 21 days; activity and tolerability similar to the IV formulation in small cell lung cancer patients). This is the SCLC-explicit grounded dose. Alternative route: IV topotecan 1.5 mg/m2/day for 5 days every 21 days is the conventional intravenous second-line SCLC dose; in the provided corpus that 1.5 mg/m2 for 5 days every 21 days value is printed only in non-SCLC contexts (DeVita line 180065, ovarian PLD registration trial; DeVita line 175882, regimen table), so its numeric value is grounded to those non-SCLC entries rather than an SCLC-specific line. Fatigue and hematologic toxicities are substantial with topotecan, particularly at the recommended schedule (DeVita line 73900); topotecan is markedly myelosuppressive and renally cleared, so monitor counts and renal function and dose-adjust accordingly.",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Cancer PPO 12th ed.",

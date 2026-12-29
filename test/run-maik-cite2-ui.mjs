@@ -227,7 +227,7 @@ try {
   ok(await ev(`SMD_MAIK_PROOF_FLAGS.cite2On()`) === true, "smd_maik_cite2 enabled by ?maikcite=1");
 
   await setTheme("dark");
-  await ev(`['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove()); window.AI_PROXY='/api/ai'; localStorage.setItem('smd_maik_kb_preview','0'); SMD_askMaik(''); 1`);
+  await ev(`['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove()); window.AI_PROXY='/api/ai'; localStorage.setItem('smd_maik_kb_preview','0'); localStorage.setItem('smd_ai_cloud_ok1','1'); SMD_askMaik(''); 1`);
   ok(await until(`!!document.querySelector('#maikSheet #maikQ')`, 10000), "MaiK sheet opened");
   await sleep(300);
 
@@ -267,11 +267,11 @@ try {
     const unsup = b.querySelectorAll('.maik-unsup').length;
     const pending = b.querySelectorAll('.maik-cite-pending').length;
     const ansHtml = b.querySelector('.maik-sec--answer .maik-sec-body')?.innerHTML || '';
-    return { cites, flags, trigH, strength, unsup, pending, ansHtml, hasOldWording: /not in the cited references/i.test(raw), hasHeadingFlag: /Symptom-Directed Therapy:\s*(No source found|Source disagrees)/i.test(raw), hasGrade: /\b(?:GRADE|proven)\b/i.test(strength), overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+    return { cites, flags, trigH, strength, unsup, pending, ansHtml, hasOldWording: /not in the cited references/i.test(raw), hasHeadingFlag: /Symptom-Directed Therapy:\s*(No reference found|Reference disagrees)/i.test(raw), hasGrade: /\b(?:GRADE|proven)\b/i.test(strength), overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
   })()`);
   console.log("DIAG ansHtml:", citedState.ansHtml);
   ok(citedState.cites.length >= 2, `superscript citations rendered (${citedState.cites.join(",")})`);
-  ok(citedState.flags.some((f) => f.text === "No source found. Check before use.") && citedState.flags.some((f) => f.text === "Source disagrees"), "amber No-source-found and Source disagrees markers rendered");
+  ok(citedState.flags.some((f) => f.text === "No reference found. Check before use.") && citedState.flags.some((f) => f.text === "Reference disagrees"), "amber No-source-found and Reference disagrees markers rendered");
   ok(citedState.flags.some((f) => f.text === "Do not rely on this line: It recommends what the answer above rules out"), "Job W safety flag rendered with why text");
   ok(citedState.unsup === 0 && !citedState.hasOldWording, "old 'not in the cited references' wording completely gone");
   ok(!citedState.hasHeadingFlag, "heading 'Symptom-Directed Therapy:' is not marked");

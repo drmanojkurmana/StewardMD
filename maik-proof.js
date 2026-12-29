@@ -350,15 +350,15 @@
         cf.setAttribute("data-proof-sent", String(sentIdx));
         if (hasSrc) {
           cf.setAttribute("data-cite", String(sentObj.sources[0]));
-          cf.setAttribute("aria-label", "Source disagrees, view reference " + sentObj.sources[0]);
+          cf.setAttribute("aria-label", "Reference disagrees, view reference " + sentObj.sources[0]);
         }
-        cf.textContent = "Source disagrees";
+        cf.textContent = "Reference disagrees";
         nodes.push(cf);
       } else if (sentObj.warn) {
         var wn = doc.createElement("span");
         wn.className = "maik-cite-flag is-warn";
         wn.setAttribute("data-proof-sent", String(sentIdx));
-        wn.textContent = "No source found. Check before use.";
+        wn.textContent = "No reference found. Check before use.";
         nodes.push(wn);
       }
     } else if (!sentObj.supported) {
@@ -435,7 +435,7 @@
     var out = [];
     if (pkg && Array.isArray(pkg.sources) && pkg.sources.length) {
       for (var i = 0; i < pkg.sources.length; i++) {
-        out.push({ id: Number(pkg.sources[i].n) || (i + 1), title: String(pkg.sources[i].title || "Source"), passages: [] });
+        out.push({ id: Number(pkg.sources[i].n) || (i + 1), title: String(pkg.sources[i].title || "Reference"), passages: [] });
       }
     } else if (Array.isArray(fallbackTitles) && fallbackTitles.length) {
       for (var j = 0; j < fallbackTitles.length; j++) {
@@ -718,7 +718,7 @@
   function classifySectionHeading(rawHeading) {
     var clean = String(rawHeading || "").replace(/^\s*#{1,6}\s+/, "").replace(/\*\*|__|\x60/g, "").replace(/:\s*$/, "").trim();
     if (/^(?:danger\s+signs?|red\s+flags?)$/i.test(clean)) return { kind: "danger", title: "Danger signs" };
-    if (/^not\s+in\s+our\s+sources$/i.test(clean)) return { kind: "general", title: "Not in our sources" };
+    if (/^not\s+in\s+our\s+(?:sources|references)$/i.test(clean)) return { kind: "general", title: "Not in our references" };
     if (/^(?:direct\s+)?answer$/i.test(clean)) return { kind: "answer", title: "Answer" };
     if (/^check\s+first$/i.test(clean)) return { kind: "check", title: "Check first" };
     if (/^(?:(?:next|management)\s+)?steps$/i.test(clean)) return { kind: "steps", title: "Steps" };
@@ -914,7 +914,7 @@
     var n = payload.sources ? payload.sources.length : 0;
     var label = n
       ? n + " reference" + (n > 1 ? "s" : "") + " · View passages"
-      : warnN + " without a source · View passages";
+      : warnN + " without a reference · View passages";
     return '<div class="maik-src maik-proof-src">' +
       '<button type="button" class="maik-src-trigger" data-proof-open="1">' +
         bookIconSVG() +
@@ -970,7 +970,7 @@
           '<h2 id="maikProofTitle" class="maik-proof-title">References</h2>' +
           '<div id="maikProofMeta" class="maik-proof-meta"></div>' +
         '</div>' +
-        '<button type="button" id="maikProofClose" class="maik-proof-close" aria-label="Close sources">' +
+        '<button type="button" id="maikProofClose" class="maik-proof-close" aria-label="Close references">' +
           '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
         '</button>' +
       '</div>' +
@@ -1118,8 +1118,8 @@
     var warnHtml = "";
     if (warnSents.length) {
       var wItems = warnSents.map(function (x) { return '<li class="maik-proof-nosrc-item">' + escH(x.text) + '</li>'; }).join("");
-      warnHtml = '<section class="maik-proof-nosrc" role="note" aria-label="No source found. Check before use.">' +
-        '<div class="maik-proof-nosrc-hd">No source found. Check before use.</div>' +
+      warnHtml = '<section class="maik-proof-nosrc" role="note" aria-label="No reference found. Check before use.">' +
+        '<div class="maik-proof-nosrc-hd">No reference found. Check before use.</div>' +
         '<ul class="maik-proof-nosrc-list">' + wItems + '</ul></section>';
     }
     var leadHtml = safetyHtml + warnHtml;
@@ -1189,7 +1189,7 @@
           '</div>'
         : '<span class="maik-proof-card-title">' + escH(displayTitle) + '</span>';
       var extLink = cardUrl
-        ? '<a class="maik-proof-ext" href="' + escH(cardUrl) + '" target="_blank" rel="noopener noreferrer" data-proof-ext="' + escH(cardUrl) + '">' + (src.pmid ? "Open on PubMed" : "Open source") + '</a>'
+        ? '<a class="maik-proof-ext" href="' + escH(cardUrl) + '" target="_blank" rel="noopener noreferrer" data-proof-ext="' + escH(cardUrl) + '">' + (src.pmid ? "Open on PubMed" : "Open reference") + '</a>'
         : '';
       // Monograph refs shown as given (Job M point 1).
       var refsHtml = "";

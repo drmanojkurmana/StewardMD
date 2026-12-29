@@ -62,7 +62,7 @@ test("grading threshold boundaries", () => {
 
 test("UI wiring: stable ids, loader registration, ES5, British text hygiene", () => {
   const ui = readFileSync("kardia-calc.js", "utf8");
-  for (const s of ["kcalc-search", "kcalc-item-", "kcalc-input-", "kcalc-result-", "kcalc-fav", "Worked example", "Measure this in Scan Lab", "Sources and limitations", "Where to measure"]) assert.ok(ui.includes(s), s);
+  for (const s of ["kcalc-search", "kcalc-item-", "kcalc-input-", "kcalc-result-", "kcalc-fav", "Worked example", "Measure this in Scan Lab", "References and limitations", "Where to measure"]) assert.ok(ui.includes(s), s);
   const loader = readFileSync("kardia-loader.js", "utf8");
   assert.ok(loader.includes('"kardia-calc.css"') && loader.includes('"kardia-calc-data.js"') && loader.includes('"kardia-calc.js"'), "loader lists calc files");
   assert.ok(loader.indexOf('"kardia-calc-data.js"') < loader.indexOf('"kardia-calc.js"'), "data before UI");

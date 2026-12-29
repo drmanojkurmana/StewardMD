@@ -36,7 +36,7 @@
 
   var REFR = {
     id: "refr", title: "Refraction", sub: "Transpose, vertex distance", icon: "sliders",
-    src: "Thin-lens optics", cite: "Source: thin-lens effective power, as in Elkington, Frank, Greaney, Clinical Optics, 1999.",
+    src: "Thin-lens optics", cite: "Reference: thin-lens effective power, as in Elkington, Frank, Greaney, Clinical Optics, 1999.",
     rule: "Transpose: add the cylinder to the sphere, flip the cylinder’s sign, turn the axis 90°. Vertex: each principal meridian F becomes F ÷ (1 − dF), d in metres moved toward the eye.",
     init: { s: -2, c: -1.5, ax: 180, vf: 12, vt: 0 },
     fields: [
@@ -87,7 +87,7 @@
   var VA = {
     id: "va", title: "Visual acuity", sub: "Snellen, logMAR (log of the minimum angle of resolution) and letters", icon: "eye",
     src: "Gregori, Feuer, Rosenfeld 2010",
-    cite: "Sources: Gregori, Feuer, Rosenfeld 2010 (letters from Snellen); chart lines from Ferris, Kassoff, Bresnick, Bailey 1982 (ETDRS).",
+    cite: "References: Gregori, Feuer, Rosenfeld 2010 (letters from Snellen); chart lines from Ferris, Kassoff, Bresnick, Bailey 1982 (ETDRS).",
     rule: "logMAR = log10(denominator ÷ numerator). ETDRS letters = 85 − 50 × logMAR, to the nearest letter.",
     init: { kind: "m6", val: 12 },
     fields: function (v) {
@@ -126,7 +126,7 @@
   var IOL = {
     id: "iol", title: "Intraocular lens (IOL) power", sub: "Sanders-Retzlaff-Kraff theoretical (SRK/T) formula for a target", icon: "calc",
     src: "Retzlaff, Sanders, Kraff 1990",
-    cite: "Source: Retzlaff, Sanders, Kraff 1990, J Cataract Refract Surg 16:333, with the 1990 erratum (16:528) to the axial length correction.",
+    cite: "Reference: Retzlaff, Sanders, Kraff 1990, J Cataract Refract Surg 16:333, with the 1990 erratum (16:528) to the axial length correction.",
     rule: "The Sanders-Retzlaff-Kraff theoretical (SRK/T) formula predicts where the lens will sit (effective lens position, ELP) from the corneal height and the A-constant, then solves thin-lens vergence for the target at a 12 mm vertex.",
     init: { al: 23.5, k1: 43.25, k2: 44, a: 118.7, tg: -0.5 },
     fields: [
@@ -169,7 +169,7 @@
   var ROP = {
     id: "rop", title: "Retinopathy of prematurity (ROP) treatment", sub: "Early Treatment for ROP (ETROP) type 1 or 2", icon: "baby",
     src: "ETROP 2003 · ICROP3 2021",
-    cite: "Sources: Early Treatment for ROP Cooperative Group 2003, Arch Ophthalmol 121:1684; ICROP3, Chiang et al. 2021, Ophthalmology 128:e51.",
+    cite: "References: Early Treatment for ROP Cooperative Group 2003, Arch Ophthalmol 121:1684; ICROP3, Chiang et al. 2021, Ophthalmology 128:e51.",
     rule: function (v, r) { return r && r.rule ? "ETROP: " + r.rule : "ETROP type 1: zone I any stage with plus; zone I stage 3; zone II stage 2 or 3 with plus. Type 2: zone I stage 1 or 2; zone II stage 3; both without plus."; },
     init: { zone: 2, stage: 2, plus: "none", arop: false },
     fields: [
@@ -205,7 +205,7 @@
   var DR = {
     id: "dr", title: "Diabetic retinopathy (DR) severity", sub: "International Clinical Diabetic Retinopathy (ICDR) level and review interval", icon: "droplet",
     src: "ICDR 2003 · AAO PPP 2024",
-    cite: "Sources: Wilkinson et al. 2003, Ophthalmology 110:1677 (international scale); AAO Diabetic Retinopathy PPP, 2024 edition (Lim et al., Ophthalmology 2025;132:P75), Table 5 for follow-up.",
+    cite: "References: Wilkinson et al. 2003, Ophthalmology 110:1677 (international scale); AAO Diabetic Retinopathy PPP, 2024 edition (Lim et al., Ophthalmology 2025;132:P75), Table 5 for follow-up.",
     rule: "4-2-1 rule: severe non-proliferative diabetic retinopathy (NPDR) when any one is present: more than 20 intraretinal haemorrhages in each of 4 quadrants, definite venous beading in 2 or more, prominent intraretinal microvascular abnormality (IRMA) in 1 or more.",
     init: { ma: false, hem: false, ex: false, hemQ: 0, vbQ: 0, irmaQ: 0, nvd: false, nve: false, nvMod: false, vh: false, dme: "none" },
     fields: [
@@ -259,7 +259,7 @@
   var UM = {
     id: "um", title: "Uveal melanoma", sub: "American Joint Committee on Cancer (AJCC) 8th edition T category", icon: "ribbon",
     src: "AJCC 8th edition",
-    cite: "Source: AJCC Cancer Staging Manual, 8th edition, uveal melanoma (Kivelä et al.); grid as reproduced by Baron, Di Nicola, Shields 2018. Choroid and ciliary body only: iris melanoma has its own T categories.",
+    cite: "Reference: AJCC Cancer Staging Manual, 8th edition, uveal melanoma (Kivelä et al.); grid as reproduced by Baron, Di Nicola, Shields 2018. Choroid and ciliary body only: iris melanoma has its own T categories.",
     rule: "Find the size category in the grid from the largest basal diameter and the thickness, then add a to e: b ciliary body, c extraocular extension up to 5 mm, d both, e extension over 5 mm.",
     init: { lbd: 10, th: 3.5, cb: false, exe: "none" },
     fields: [

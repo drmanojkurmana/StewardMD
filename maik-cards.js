@@ -121,7 +121,7 @@
   function drugTable(drugs) { return "## Drugs and doses\n| Drug | Dose | Notes |\n|---|---|---|\n" + drugs.map(function (d) { return "| **" + cell(d.name) + "** | " + cell(d.dose) + " | " + cell(d.notes) + " |"; }).join("\n"); }
   function protoRefs(p) {
     var R = (p.sources || []).map(function (s) { return cell(s.org + ": " + s.title + (s.year && String(s.title).indexOf(s.year) < 0 ? " (" + s.year + ")" : "")); });
-    if (!p.review || p.review.status !== "clinician_reviewed") R.push("StewardMD protocol built from the sources above. Clinician review is pending.");
+    if (!p.review || p.review.status !== "clinician_reviewed") R.push("StewardMD protocol built from the references above. Clinician review is pending.");
     return R;
   }
   /* "When do I refer": every protocol line about referral, ICU or specialist help, word for word. */

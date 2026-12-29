@@ -59,7 +59,7 @@
     if (psLoading) return psLoading; // pocketsteth
     psLoading = new Promise(function (res, rej) { // pocketsteth
       var s = document.createElement("script"); // pocketsteth
-      s.src = "/pocketsteth.js?v=ps10"; // pocketsteth
+      s.src = "/pocketsteth.js?v=ps10-refw1"; // pocketsteth
       s.async = false; // pocketsteth
       s.onload = function () { res(PS()); }; // pocketsteth
       s.onerror = function () { psLoading = null; rej(new Error("load pocketsteth.js")); }; // pocketsteth
@@ -1297,7 +1297,7 @@
     var rs = M() ? M().reviewStatus(sk) : "draft";
     var reviewed = rs === "approved" || rs === "published";
     return '<div class="cx-src">' + (reviewed ? '<span class="cx-src-badge">Clinician reviewed</span> ' : "") +
-      "Source: " + esc(parts.join("; ")) + "</div>";
+      "Reference: " + esc(parts.join("; ")) + "</div>";
   }
 
   /* ── screen: OSCE station ────────────────────────────────────────────────── */

@@ -31,7 +31,7 @@ const EDITIONS = {
       hero({ eyebrow: "MaiK AI", big: "Ask the case.", small: "Type it or dictate it. MaiK answers with citations, and when you name a score it opens the calculator instead of guessing." }) +
       tile({ eyebrow: "Patient Summary", glyph: "&#128203;", title: "Summarises the chart.", text: "Pulls active problems, labs and medicines into one structured handoff for your review." }) +
       tile({ eyebrow: "Scribe", glyph: "&#127908;", title: "Writes the note.", text: "Dictate at the bedside. A structured note appears, ready to review and sign." }) +
-      tile({ eyebrow: "Evidence", glyph: "&#128218;", title: "Cites its sources.", text: "Every answer is grounded in the StewardMD Knowledge Base, with the reference beside the claim." }) +
+      tile({ eyebrow: "Evidence", glyph: "&#128218;", title: "Cites its references.", text: "Every answer is grounded in the StewardMD Knowledge Base, with the reference beside the claim." }) +
       ctaRow("Try MaiK", PRO, "See every Pro feature", PRO) + priceLine(chai(p)),
   }; },
 

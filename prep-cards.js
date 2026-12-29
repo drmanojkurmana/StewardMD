@@ -21,7 +21,7 @@
   function grade(store, C, card, knew, today) { return C.review(store, cardDeckKey(card.deckId), card.id, C.gradeFor(!!knew), today); }
   // Where the fact came from: the section heading. No page numbers on screen (owner rule, 2026-09-24: emoji-icons.js
   // strips page locators from the rendered page); src.p stays stored for "View source".
-  function srcLine(card) { var s = card && card.src; return s && s.h ? "From your source: " + s.h : ""; }
+  function srcLine(card) { var s = card && card.src; return s && s.h ? "From your material: " + s.h : ""; }
   function nextDueText(store, cards, today) {
     var min = null;
     (cards || []).forEach(function (c) { var v = store.cards[cardDeckKey(c.deckId) + ":" + c.id]; if (v && v[3] > today && (min == null || v[3] < min)) min = v[3]; });

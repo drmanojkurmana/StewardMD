@@ -332,7 +332,7 @@ try {
   ok(await ev(`return document.querySelectorAll('${CBL} [data-state="flowchart"] .cbl-node').length >= 5;`) === true, "flowchart has nodes");
   ok(await ev(`return document.querySelectorAll('${CBL} [data-state="flowchart"] .cbl-node .cbl-gsrc').length === 0;`) === true, "flowchart nodes carry no repeated citation");
   ok(await ev(`return document.querySelectorAll('${CBL} [data-state="flowchart"] .cbl-flowsrc').length === 1;`) === true, "flowchart shows its source once");
-  ok(await ev(`return document.querySelector('${CBL} [data-state="flowchart"] .cbl-flowsrc').textContent === "Source: AHA 2020 adult cardiac arrest algorithm";`) === true, "flowchart source footnote text");
+  ok(await ev(`return document.querySelector('${CBL} [data-state="flowchart"] .cbl-flowsrc').textContent === "Reference: AHA 2020 adult cardiac arrest algorithm";`) === true, "flowchart source footnote text");
   ok(await ev(`return document.querySelector('${CBL} [data-state="flowchart"]').textContent.indexOf("Non-shockable rhythm.") >= 0;`) === true, "flowchart writes Non-shockable with a hyphen");
   ok(await ev(`return document.querySelector('${CBL} [data-state="flowchart"]').textContent.indexOf("Non shockable") < 0;`) === true, "no unhyphenated Non shockable label");
   ok(await ev(`return !document.querySelector('${CBL} [data-state="reference-grid"] .cbl-refprompts');`) === true, "no duplicated prompts inside reference tiles");

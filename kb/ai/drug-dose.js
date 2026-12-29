@@ -237,7 +237,7 @@
   // A label's "Pediatric Use" paragraph ("safety and effectiveness ... established") is not a dose (iPhone 2026-12-23, ondansetron).
   function hasDose(t) { return /\d\s*(?:mg|mcg|microgram|µg|g|units?|iu|ml)\b/i.test(String(t || "")); }
 
-  var FOOT = "Source: StewardMD Drugs Database (official label). Verify against your local formulary.";
+  var FOOT = "Reference: StewardMD Drugs Database (official label). Verify against your local formulary.";
 
   function render(hit, section, resp, typed, illness) {
     var data = (resp && resp.data) || null;

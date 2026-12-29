@@ -965,7 +965,7 @@
         var basis = (r.p.mgPerKg != null ? r.p.mgPerKg + " mg/kg" : "") + (r.p.maxMg != null ? (r.p.mgPerKg != null ? ", not more than " : "at most ") + r.p.maxMg + " mg" : "");
         return '<div class="kit-result"><div><span>Maximum dose</span><strong>' + esc(r.mg) + ' mg</strong><small>' + esc(r.drug.label + (r.withA ? " with adrenaline" : ", plain")) + "</small></div>" +
           (r.ml != null ? "<div><span>Volume</span><strong>" + esc(r.ml) + " mL</strong><small>of " + esc(r.pct) + "% (" + esc(r.pct * 10) + " mg/mL)</small></div>" : "") + "</div>" +
-          '<p class="kit-muted">' + esc(basis) + (r.capped ? ": the weight-based dose is above the ceiling, so the ceiling applies" : "") + (r.wCapped && r.weightCapKg ? ". Worked out for " + r.weightCapKg + " kg, the most the source counts" : "") + ". Source: " + esc(laSrc(r, d)) + ".</p>" + notes(d && d.notes);
+          '<p class="kit-muted">' + esc(basis) + (r.capped ? ": the weight-based dose is above the ceiling, so the ceiling applies" : "") + (r.wCapped && r.weightCapKg ? ". Worked out for " + r.weightCapKg + " kg, the most the reference counts" : "") + ". Reference: " + esc(laSrc(r, d)) + ".</p>" + notes(d && d.notes);
       },
       text: function (t) {
         var r = laCalc(t); if (!r) return "";

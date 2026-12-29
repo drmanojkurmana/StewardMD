@@ -53,7 +53,7 @@ try {
   ok(/POTASSIUM|Potassium/.test(tx) && /3\.5-5\.2 mmol\/L/.test(tx) && /3\.5-5\.0 mEq\/L/.test(tx), "searching potassium shows 3.5-5.2 mmol/L and 3.5-5.0 mEq/L");
   ok(/RCPA SPIA harmonised reference intervals/.test(tx) && /ABIM Laboratory Test Reference Ranges, January 2026/.test(tx), "each value names its source");
   ok(await ev(`return document.querySelectorAll("#adultRef [data-ar=list] .nh-row").length;`) === 1, "only the potassium row is listed");
-  ok(/Sources/i.test(tx) && /rcpa\.edu\.au/.test(tx), "the sources list is at the bottom");
+  ok(/References/i.test(tx) && /rcpa\.edu\.au/.test(tx), "the sources list is at the bottom");
   ok(!/[—]/.test(tx), "no em-dash on the page");
   await ev(`var q=document.getElementById("arQ"); q.value="zzqx"; q.dispatchEvent(new Event("input",{bubbles:true})); return 1;`); await sleep(150);
   ok(/No adult range on file/.test(String(await text())), "an unknown test says so");

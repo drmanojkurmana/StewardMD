@@ -1215,7 +1215,7 @@
         '<button class="ins-chip" data-ins="fd-naive" data-v="0" aria-pressed="' + (!st.fdNaive ? "true" : "false") + '">Already using insulin</button></div></div>';
     if (st.fdNaive) {
       h += '<div class="ins-field"><div class="ins-lab">Initial total-per-day (TDD) assumption <span class="u">u/kg/day</span></div>' + mini("fdFactor", "u/kg/day", st.fdFactor) +
-        '<div class="ins-tgt-note">An ASSUMPTION, not a known value. Estimated total per day (TDD), ISF and insulin still working (IOB) 0 u are shown with their sources in the result.</div></div>' +
+        '<div class="ins-tgt-note">An ASSUMPTION, not a known value. Estimated total per day (TDD), ISF and insulin still working (IOB) 0 u are shown with their references in the result.</div></div>' +
         '<div class="ins-field"><div class="ins-grid2">' + mini("isfOverride", "Override ISF (1 unit drops sugar by) " + isfUnit() + " (optional)", st.isfOverride) + '</div></div>';
     } else {
       h += '<div class="ins-field"><div class="ins-grid2">' + mini("fdTdd", "Known total per day (TDD) u/day (optional)", st.fdTdd) + mini("isfOverride", "Override ISF (1 unit drops sugar by) " + isfUnit() + " (optional)", st.isfOverride) + '</div>' +
@@ -1670,7 +1670,7 @@
           '<div class="ins-howp-sec"><h4>Method</h4><p>' + howItWorks(m) + '</p></div>' +
           '<div class="ins-howp-sec"><h4>Formula</h4><code>' + res.formula + '</code></div>' +
           (assumeHTML ? '<div class="ins-howp-sec"><h4>What the numbers mean</h4><ul>' + assumeHTML + '</ul></div>' : '') +
-          (refsHTML ? '<div class="ins-howp-sec ins-howp-src"><h4>Trusted medical source</h4><ul>' + refsHTML + '</ul></div>' : '') +
+          (refsHTML ? '<div class="ins-howp-sec ins-howp-src"><h4>Trusted medical reference</h4><ul>' + refsHTML + '</ul></div>' : '') +
         '</div>' +
       '</div>' +
       (warnHTML ? '<div class="ins-card ins-warns ins-bf"><div class="ins-card-t">Safety checks</div>' + warnHTML +

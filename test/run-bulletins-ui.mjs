@@ -303,7 +303,7 @@ try {
   ok(await until(`!!document.querySelector('#smdReview [data-bl-act="edit:b-draft"]')`), "Try again loads the queue");
   await ev(`document.querySelector('#smdReview [data-bl-act="edit:b-draft"]').click();true`);
   ok(await until(`!!document.querySelector('#smdReview .bl-preview .smd-bl')`), "editor shows a live preview");
-  ok(await ev(`['1','2','3'].map(function(n){return document.getElementById('bl_s'+n).textContent}).join('|')==='1Read the source|2Write it in your own words|3Classify'`), "editor runs in the order of the work: read, write, classify");
+  ok(await ev(`['1','2','3'].map(function(n){return document.getElementById('bl_s'+n).textContent}).join('|')==='1Read the reference|2Write it in your own words|3Classify'`), "editor runs in the order of the work: read, write, classify");
   ok(await ev(`!!document.querySelector('#smdReview [data-bl-act="set:kind:approval"][aria-pressed="true"]')&&!!document.querySelector('#smdReview [data-bl-act="set:india_status:cdsco_approved"][aria-pressed="true"]')&&!!document.querySelector('#smdReview [data-bl-act="set:review_months:12"][aria-pressed="true"]')&&!document.querySelector('#smdReview select')`), "saved choices show as pressed chips, no dropdowns");
   ok(await ev(`/Ready to sign/.test(document.getElementById('bl_bar_s').textContent)&&getComputedStyle(document.querySelector('#smdReview .bl-bar')).position==='sticky'`), "the bottom bar says a complete draft is ready");
   await shot("desk-editor-top"); await audit("editor");
@@ -442,7 +442,7 @@ try {
   await load("?rvtab=bulletins");
   ok(await until(`!!document.querySelector('#smdReview.on')&&(document.querySelector('#smdReview [data-rv-act="kind:bulletin"]')||{}).getAttribute&&document.querySelector('#smdReview [data-rv-act="kind:bulletin"]').getAttribute('aria-selected')==='true'`, 20000), "the review link opens the Review Desk on Clinical updates");
   ok(await ev(`document.querySelector('#smdReview [data-rv-act="kind:bulletin"]').textContent.trim()==='Clinical updates (2)'`), "the tab shows how many items wait");
-  ok(await until(`/Waiting for you: 1 new source item, 1 draft\./.test(document.querySelector('#smdReview').textContent)`), "the queue says what is waiting");
+  ok(await until(`/Waiting for you: 1 new reference item, 1 draft\./.test(document.querySelector('#smdReview').textContent)`), "the queue says what is waiting");
   await sleep(2500);
   const top = await ev(`(function(){var e=document.elementFromPoint(innerWidth/2,innerHeight/2);var r=e&&e.closest('#smdReview');var o=[];for(var n=e;n&&n!==document.body&&o.length<6;n=n.parentElement)o.push((n.id?'#'+n.id:n.tagName)+'.'+String(n.className).split(' ')[0]+':z'+getComputedStyle(n).zIndex+':o'+getComputedStyle(n).opacity);return r?'ok':o.join(' < ')})()`);
   ok(top === "ok", "the Review Desk sheet is on top once the app has started", top);

@@ -50,7 +50,7 @@ export function nameSources(pkg) {
     if (!c || typeof c !== "object" || !id) return;
     const src = c.source && typeof c.source === "object" ? c.source : {};
     c.source = Object.assign({}, src, { name: recordedSource(id, c.section, src.ref) || cleanSourceName(src.ref) ||
-      "StewardMD page: " + String(title || String(id).replace(/_/g, " ")).slice(0, 90) + " (no outside source recorded)" });
+      "StewardMD page: " + String(title || String(id).replace(/_/g, " ")).slice(0, 90) + " (no outside reference recorded)" });
   };
   (Array.isArray(pkg.grounding) ? pkg.grounding : []).forEach((g) => { if (g) (Array.isArray(g.knowledge) ? g.knowledge : []).forEach((k) => put(k, g.diseaseId, g.name)); });
   (Array.isArray(pkg.retrieved) ? pkg.retrieved : []).forEach((c) => { if (c) put(c, c.diseaseId, c.diseaseName); });

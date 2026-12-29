@@ -506,7 +506,7 @@
     var chars = 0;
     doc.sents.forEach(function (s) { chars += s.tx.length + 1; });
     if (pageCount > PAGE_CAP) return { error: "Pick " + PAGE_CAP + " pages or fewer." };
-    if (chars > CHARS_CAP) return { error: "This source has too much text for one deck. Pick fewer pages or paste less." };
+    if (chars > CHARS_CAP) return { error: "This material has too much text for one deck. Pick fewer pages or paste less." };
     if (chars < MIN_CHARS || doc.sents.length < 3) return { error: "There is too little text to make questions. Add at least a paragraph." };
     return { ok: true, chars: chars };
   }

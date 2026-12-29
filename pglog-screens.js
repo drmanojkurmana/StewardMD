@@ -667,7 +667,7 @@
     if (BK() && BK().available()) h.push(navRow("backup", "cloud_sync", "Backup to Google Drive", BK().describe()));
 
     h.push('<div class="pgl-banner" data-t="ai" style="margin-top:18px">' + ic("policy") +
-      "<div>Requirements shown here are traced to their NMC source. This app does not certify " +
+      "<div>Requirements shown here are traced to their NMC reference. This app does not certify " +
       "compliance and does not determine examination eligibility: your University and institution do.</div></div>");
 
     var bar = '<div class="pgl-actionbar">' +
@@ -1620,7 +1620,7 @@
       "A range expands to one record per day. Re-entering a day corrects it.", errs);
     h += banner("info", "policy",
       "PGMER-2023 5.5 states 80% attendance. The 751 / 501-day figures come from the PGMEB FAQ, a " +
-      "<b>secondary source</b> we could not fetch as a primary document. What counts as an attended day " +
+      "<b>secondary reference</b> we could not fetch as a primary document. What counts as an attended day " +
       "is your institution's rule. This records, it does not adjudicate.");
     return h;
   }
@@ -4258,7 +4258,7 @@
     var msg = r.label + "\n\n" +
       (p.target == null ? p.done + " logged and verified (this requirement states no number)"
                         : p.done + " of " + p.target + (p.per && p.per !== "course" ? " per " + p.per : "")) +
-      "\n\nSource: " + (C() ? C().sourceLabel(r.source) : r.source) + (r.clause ? " " + r.clause : "") +
+      "\n\nReference: " + (C() ? C().sourceLabel(r.source) : r.source) + (r.clause ? " " + r.clause : "") +
       (r.quote ? "\n\n“" + r.quote + "”" : "") +
       (r.note ? "\n\n" + r.note : "") +
       (r.targetSource === "institution" ? "\n\nThis target was set by your institution, not by the NMC." : "");

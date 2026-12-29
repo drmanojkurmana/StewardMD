@@ -60,7 +60,7 @@ test("counts: candidates (new items without a bulletin), drafts, source changes,
 test("message: says what waits, opens the Review Desk tab, no em-dash", () => {
   const m = digestMessage({ candidates: 2, drafts: 1, source_changed: 1, review_due: 0, total: 4 });
   assert.equal(m.title, "Clinical updates to review");
-  assert.equal(m.body, "2 new journal and FDA items, 1 source change to re-check, 1 draft. Read each against its source and sign what should reach the disease page.");
+  assert.equal(m.body, "2 new journal and FDA items, 1 reference change to re-check, 1 draft. Read each against its reference and sign what should reach the disease page.");
   assert.equal(m.url, "/?rvtab=bulletins");
   assert.equal(REVIEW_URL, "/?rvtab=bulletins");
   assert.ok(!/—/.test(m.title + m.body));

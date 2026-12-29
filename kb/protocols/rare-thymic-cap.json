@@ -44,7 +44,7 @@
   "supportiveCare": [
     "CISplatin: pre and post IV hydration; monitor nephrotoxicity, ototoxicity, and neurotoxicity.",
     "DOXOrubicin: cumulative anthracycline dose tracking and LVEF assessment.",
-    "Antiemetics: high emetic risk (cisplatin plus anthracycline). G-CSF per febrile-neutropenia risk assessment (VERIFY against a cited source before asserting a tier)."
+    "Antiemetics: high emetic risk (cisplatin plus anthracycline). G-CSF per febrile-neutropenia risk assessment (VERIFY against a cited reference before asserting a tier)."
   ],
   "monitoring": [
     "CBC before each cycle",
@@ -81,7 +81,7 @@
       "dosePerUnit": 50,
       "unit": "mg/m2",
       "route": "IV with pre and post hydration",
-      "notes": "Source: DeVita 12th ed., lines 77665 to 77666 (Loehrer intergroup CAP for recurrent/metastatic thymoma). CISplatin 50 mg/m2 IV, given day 1 of each 3-week cycle (single-day administration; DeVita states the doses and 3-week cycling, day-of-cycle is the conventional CAP schedule). Requires pre and post IV hydration; monitor nephrotoxicity, ototoxicity, and neurotoxicity. Tall-man per ISMP.",
+      "notes": "Reference: DeVita 12th ed., lines 77665 to 77666 (Loehrer intergroup CAP for recurrent/metastatic thymoma). CISplatin 50 mg/m2 IV, given day 1 of each 3-week cycle (single-day administration; DeVita states the doses and 3-week cycling, day-of-cycle is the conventional CAP schedule). Requires pre and post IV hydration; monitor nephrotoxicity, ototoxicity, and neurotoxicity. Tall-man per ISMP.",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology, 12th ed.",
@@ -105,7 +105,7 @@
       "dosePerUnit": 50,
       "unit": "mg/m2",
       "route": "IV",
-      "notes": "Source: DeVita 12th ed., lines 77665 to 77666. DOXOrubicin 50 mg/m2 IV, day 1 of each 3-week cycle. Anthracycline: track cumulative lifetime dose (warn 450, hard 550 mg/m2, conventional ceiling, not a dose from the source table); assess LVEF. Tall-man per ISMP.",
+      "notes": "Reference: DeVita 12th ed., lines 77665 to 77666. DOXOrubicin 50 mg/m2 IV, day 1 of each 3-week cycle. Anthracycline: track cumulative lifetime dose (warn 450, hard 550 mg/m2, conventional ceiling, not a dose from the reference table); assess LVEF. Tall-man per ISMP.",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology, 12th ed.",
@@ -134,7 +134,7 @@
       "dosePerUnit": 500,
       "unit": "mg/m2",
       "route": "IV",
-      "notes": "Source: DeVita 12th ed., lines 77665 to 77666. Cyclophosphamide 500 mg/m2 IV, day 1 of each 3-week cycle.",
+      "notes": "Reference: DeVita 12th ed., lines 77665 to 77666. Cyclophosphamide 500 mg/m2 IV, day 1 of each 3-week cycle.",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology, 12th ed.",

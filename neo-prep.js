@@ -120,7 +120,7 @@
     if (r.dilute && !r.dilute.ok) {
       h += '<div class="nh-row"><div class="nh-lbl">4. Dilute before giving</div><div class="nh-val" style="font-size:19px">Make up to ' + esc(fmtN(r.dilute.total.v)) + " mL</div><div class=\"nh-work\">" + esc("Add " + fmtN(r.dilute.add.v) + " mL so the concentration is at most " + fmtN(r.dilute.maxC) + " " + S.unit + "/mL") + "</div>" + A.srcLine(doc, r.dilute.src) + "</div>";
       lines.push("Dilute: make up to " + fmtN(r.dilute.total.v) + " mL (max " + fmtN(r.dilute.maxC) + " " + S.unit + "/mL)");
-    } else if (r.dilute && r.dilute.ok) h += '<div class="nh-row"><div class="nh-work">Within the source maximum concentration for giving (' + esc(fmtN(r.dilute.maxC) + " " + S.unit + "/mL") + ").</div>" + A.srcLine(doc, r.dilute.src) + "</div>";
+    } else if (r.dilute && r.dilute.ok) h += '<div class="nh-row"><div class="nh-work">Within the reference maximum concentration for giving (' + esc(fmtN(r.dilute.maxC) + " " + S.unit + "/mL") + ").</div>" + A.srcLine(doc, r.dilute.src) + "</div>";
     ["infusion", "stability", "compatibility"].forEach(function (k) {
       var xs = drug[k] || []; if (!xs.length) return;
       h += '<div class="nh-row"><div class="nh-lbl">' + (k === "infusion" ? "Giving" : k === "stability" ? "Stability" : "Compatibility") + "</div>" + xs.map(function (x) { return '<div class="nh-work" style="font-family:inherit">' + esc(x.text || "") + "</div>" + A.srcLine(doc, x); }).join("") + "</div>";

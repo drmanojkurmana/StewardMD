@@ -73,7 +73,7 @@
     "gentamicin": 42,
     "colistin": 100
    },
-   "note": "Fewer than 30 isolates (marked * in the source). Cells marked X (not tested, intrinsic resistance or minimal isolates), NT, NA or blank are left out.",
+   "note": "Fewer than 30 isolates (marked * in the reference). Cells marked X (not tested, intrinsic resistance or minimal isolates), NT, NA or blank are left out.",
    "notes": {
     "colistin": "column printed as 'Colistin (%I)': percent intermediate; CLSI has no susceptible category for colistin, so this is the share not resistant"
    },
@@ -131,7 +131,7 @@
     "gentamicin": 21,
     "colistin": 93
    },
-   "note": "Printed as Klebsilella pneumoniae. Fewer than 30 isolates (marked * in the source). Cells marked X (not tested, intrinsic resistance or minimal isolates), NT, NA or blank are left out.",
+   "note": "Printed as Klebsilella pneumoniae. Fewer than 30 isolates (marked * in the reference). Cells marked X (not tested, intrinsic resistance or minimal isolates), NT, NA or blank are left out.",
    "notes": {
     "colistin": "column printed as 'Colistin (%I)': percent intermediate; CLSI has no susceptible category for colistin, so this is the share not resistant"
    },
@@ -190,7 +190,7 @@
     "amikacin": "printed 64%, but the row has only 9 isolates and no whole number of 9 or fewer gives 64%",
     "colistin": "printed 93% (% intermediate), but the row has only 9 isolates and no whole number of 9 or fewer gives 93%"
    },
-   "note": "Fewer than 30 isolates (marked * in the source). Cells marked X (not tested, intrinsic resistance or minimal isolates), NT, NA or blank are left out. Printed as Pseudomonas aerogenosa. Amikacin (64%) and colistin (93%) cannot come from 9 isolates; recorded as printed.",
+   "note": "Fewer than 30 isolates (marked * in the reference). Cells marked X (not tested, intrinsic resistance or minimal isolates), NT, NA or blank are left out. Printed as Pseudomonas aerogenosa. Amikacin (64%) and colistin (93%) cannot come from 9 isolates; recorded as printed.",
    "notes": {
     "colistin": "column printed as 'Colistin (%I)': percent intermediate; CLSI has no susceptible category for colistin, so this is the share not resistant"
    },
@@ -1153,8 +1153,8 @@
     "daptomycin": 100
    },
    "conflict": {
-    "cefoxitin": "cefoxitin (35%) and oxacillin (58%) both report methicillin susceptibility and should agree; the source figures disagree",
-    "oxacillin": "cefoxitin (35%) and oxacillin (58%) both report methicillin susceptibility and should agree; the source figures disagree"
+    "cefoxitin": "cefoxitin (35%) and oxacillin (58%) both report methicillin susceptibility and should agree; the reference figures disagree",
+    "oxacillin": "cefoxitin (35%) and oxacillin (58%) both report methicillin susceptibility and should agree; the reference figures disagree"
    },
    "note": "Cells marked X (not tested, intrinsic resistance or minimal isolates), NT, NA or blank are left out.",
    "specimen_as_printed": "Pus"
@@ -1270,7 +1270,7 @@
    },
    "cohort": "hai",
    "clinical": "General Medicine ICU, HAP/VAP, book page 107",
-   "note": "Printed as Klebsiella pneumonia (N=30). Clinical antibiogram of the Department of General Medicine ICU for HAP/VAP (time frame June 2024 to November 2024 per book page 103): percentage susceptibility is computed from laboratory results and clinical response (patients susceptible plus patients who responded to an in-vitro resistant antibiotic, minus patients who did not respond to an in-vitro susceptible antibiotic, over the number of isolates), not a laboratory percent susceptible. Drugs marked * (piperacillin-tazobactam, meropenem) may be given empirically for VAP because patients responded despite in-vitro resistance. Among the 30 isolates, 2 were pan-resistant (source footnote). Cells printed '-' are left out.",
+   "note": "Printed as Klebsiella pneumonia (N=30). Clinical antibiogram of the Department of General Medicine ICU for HAP/VAP (time frame June 2024 to November 2024 per book page 103): percentage susceptibility is computed from laboratory results and clinical response (patients susceptible plus patients who responded to an in-vitro resistant antibiotic, minus patients who did not respond to an in-vitro susceptible antibiotic, over the number of isolates), not a laboratory percent susceptible. Drugs marked * (piperacillin-tazobactam, meropenem) may be given empirically for VAP because patients responded despite in-vitro resistance. Among the 30 isolates, 2 were pan-resistant (reference footnote). Cells printed '-' are left out.",
    "notes": {
     "piptazo": "printed 3.33*",
     "meropenem": "printed 6.66*",
@@ -1313,7 +1313,7 @@
   "Setting changed on the lead's instruction: the 24 rows printed IPD were set ward and are now set inpatient (all inpatients), because the blood, urine and pus tables have no separate ICU column, so IPD covers every inpatient. Row notes and the file notes say so. The file has no count tables, so no counts changed. Dedup keys re-checked with the validator: no duplicate rows (the only ICU row is the K. pneumoniae clinical antibiogram, cohort hai).",
   "Urine S. aureus: the page prints 'OPD 19 IPD 17' in the isolates column with one row of values (confirmed at scale 5); 36 is not printed, it is the extractor's sum of the two, stated in the row note. Kept as n = 36.",
   "Cells not kept, all as printed: blood OPD P. aeruginosa amikacin 64 and colistin 93 (n = 9, conflicts confirmed), urine OPD CoNS ampicillin 57 and pus IPD CoNS ampicillin 35 (suppressed), pus OPD P. aeruginosa colistin 9.8, pus OPD S. aureus cefoxitin 35 against oxacillin 58, clinical antibiogram K. pneumoniae colistin 33.33.",
-  "Added 2 conflicts the extraction missed (source inconsistencies, values kept as printed): blood IPD B. cepacia complex co-trimoxazole 87.6% with 32 isolates, and pus OPD A. baumannii complex colistin 99% with 51 isolates; neither percentage can come from a whole number of isolates up to the row total.",
+  "Added 2 conflicts the extraction missed (reference inconsistencies, values kept as printed): blood IPD B. cepacia complex co-trimoxazole 87.6% with 32 isolates, and pus OPD A. baumannii complex colistin 99% with 51 isolates; neither percentage can come from a whole number of isolates up to the row total.",
   "The excluded book page 107 A. baumannii clinical row was compared with AIIMS_RISHIKESH_MICU_2023 page 18: all 12 values are identical, so leaving it out is right.",
   "Lead 2026-09-26: the two conflicts within one point of an achievable figure (B. cepacia co-trimoxazole 87.6 of 32; pus OPD A. baumannii colistin 99 of 51) are dropped: the build tolerates rounding up to one point everywhere else."
  ]

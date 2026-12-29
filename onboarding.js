@@ -993,7 +993,7 @@
       { screen: "dx", sel: "#dxImportPt", title: "Import the patient", body: "Pull labs, imaging and cultures from Ward Sync straight into the case, then add symptoms on top." },
       { screen: "home", sel: '[data-act="syndromes"]', title: "Syndromes", body: "Start from the syndrome instead: empiric to definitive therapy, likely organisms, coverage, dose, route, duration and de-escalation, with the hospital policy and AWaRe class on every drug." },
       { screen: "home", sel: '[data-act="antibiogram"]', title: "Antibiogram", body: "Local susceptibility by organism and specimen. The ICMR antibiogram is built in when no local one is loaded." },
-      { screen: "home", sel: '[data-act="guidelines"]', title: "Guidelines and protocols", body: "Surviving Sepsis, IDSA, ICMR, WHO, GOLD, NICE and more, offline. Every recommendation in the app carries its source badge." },
+      { screen: "home", sel: '[data-act="guidelines"]', title: "Guidelines and protocols", body: "Surviving Sepsis, IDSA, ICMR, WHO, GOLD, NICE and more, offline. Every recommendation in the app carries its reference badge." },
       { screen: "home", sel: null, title: "The antibiotic gate", cta: "Done", body: "Before any antibiotic is suggested the case is graded from Infection very likely to Non-infectious favoured. Antibiotics surface only when infection genuinely leads, with sepsis and febrile-neutropenia safety rules. StewardMD supports the decision; you make it." }
     ] },
     { id: "maik", icon: "spark", name: "MaiK AI", sub: "Ask, dictate, attach, review · 1 min", steps: [
@@ -1001,7 +1001,7 @@
       { screen: "maik", sel: "#maikSend", title: "Send", body: "Answers are grounded in the StewardMD Knowledge Base with the citation beside the claim. Chips under an answer open the calculator, the Drug Index or a follow-up." },
       { screen: "maik", sel: "#maikMic", title: "Dictate: MaiK Scribe", body: "Hold the microphone and speak the history and examination. A structured note comes back to review, edit and sign. Read every line before it enters the record." },
       { screen: "maik", sel: "#maikImg,#maikExtract", title: "Attach an image", body: "With an on-device model loaded a camera button appears here: photograph an ECG, a chest film, a fundus or a lesion and ask about it. Imaging AI is decision support: it never makes the diagnosis." },
-      { screen: "maik", sel: "#maikResearch", title: "Evidence Review", body: "A cited answer on a management question, references listed, each one openable to the source passage." },
+      { screen: "maik", sel: "#maikResearch", title: "Evidence Review", body: "A cited answer on a management question, references listed, each one openable to the reference passage." },
       { screen: "maik", sel: "#maikExtract", title: "Extract findings", body: "Turn a pasted vignette or a dictated history into structured findings for the reasoning engine." },
       { screen: "maik", sel: "#maikNew,#maikMenu", title: "Threads", body: "Start a new thread for a new patient; earlier threads stay in the side list. Free accounts have a monthly AI allowance; Pro removes the cap." }
     ] },
@@ -1016,7 +1016,7 @@
     { id: "calculators", icon: "calc", name: "Calculators", sub: "Hundreds of scores, by name · 30s", steps: [
       { screen: "calc", sel: "#mcSearch", title: "Search by name", body: "CURB-65, HACOR, CrCl, MELD, CHA2DS2-VASc. Type the name; the calculator opens with its inputs, interpretation and citation." },
       { screen: "calc", sel: ".mc-cats", title: "Browse by category", body: "Swipe the category rail: cardiology, critical care, renal, hepatology, neurology and more." },
-      { screen: "calc", sel: ".mc-list,.mc-body", title: "Fill and read", body: "Enter the values; the score, the band and the source appear below. Age fields expect a plausible age and say so rather than returning a wrong number." },
+      { screen: "calc", sel: ".mc-list,.mc-body", title: "Fill and read", body: "Enter the values; the score, the band and the reference appear below. Age fields expect a plausible age and say so rather than returning a wrong number." },
       { screen: "calc", sel: null, title: "Ask MaiK by name", cta: "Done", body: "In MaiK, typing a score's name opens the same calculator and costs nothing. Related calculators also appear on diagnosis cards when they matter." }
     ] },
     { id: "hospital", icon: "hospital", name: "Hospital: ICU, Ward, clinic", sub: "Ward Sync, Lab Watch, OPD, FollowCare · 1 min", steps: [
@@ -1046,7 +1046,7 @@
       { screen: "sidebar", sel: '[data-sbr-act="aiusage"]', title: "AI Usage", body: "MaiK tokens used today, the remaining allowance and the top-up packs." },
       { screen: "sidebar", sel: '[data-sbr-act="settings"]', title: "Settings", body: "Notifications (choose what reaches you; critical and overdue alerts always come through), Appearance and Theme (font size, density, auto-fit, and typefaces such as Atkinson Hyperlegible and Lexend), AI and advanced options, all in one place." },
       { screen: "sidebar", sel: '[data-sbr-act="help"]', title: "Help and support", body: "Contact the team and track your requests. Feature news email can be switched off with the Unsubscribe button in any such email; account notices always arrive." },
-      { screen: "sidebar", sel: '[data-sbr-act="disclaimer"]', title: "The rules the app follows", body: "Clinical decision support and an educational aid: verify every dose and recommendation against the primary source. No confirmed diagnoses. Patient details never leave the device in notifications, SMS or logs." }
+      { screen: "sidebar", sel: '[data-sbr-act="disclaimer"]', title: "The rules the app follows", body: "Clinical decision support and an educational aid: verify every dose and recommendation against the primary reference. No confirmed diagnoses. Patient details never leave the device in notifications, SMS or logs." }
     ] }
   ];
 
@@ -1132,7 +1132,7 @@
       { screen: "steward", find: function () { return stewardCard("09"); }, title: "De-escalation plan",
         body: "The exit is planned on day one: narrow to the organism once cultures return, and the total duration by pathogen." },
       { screen: "steward", find: function () { return stewardCard("10"); }, title: "The evidence",
-        body: "Every recommendation carries its source. Open the reference to read the passage the line came from." },
+        body: "Every recommendation carries its reference. Open the reference to read the passage the line came from." },
       { screen: "steward", sel: null, title: "You just did the whole loop", cta: "Done",
         body: "Findings in, the gate, the ranked differential, a committed diagnosis and its stewardship plan. That is the loop for every patient. This demo case is cleared now; your own cases live in My Cases." }
     ] };
