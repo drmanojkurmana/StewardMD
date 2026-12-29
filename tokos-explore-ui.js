@@ -238,12 +238,31 @@
       MS.svg[file] = txt;
     }, function () { MS.err[file] = 1; }).then(function () { MS.busy[file] = 0; if (curId() === "mechanism") paint("mechanism"); });
   }
-  // The painted pair for this course; a chosen part, another start position or a failed picture shows the drawn frame.
+  // The painted pair, with a mark on the chosen part. A picture that fails to load falls back to the drawn frame.
+  function markSvg(list) {
+    var out = "";
+    list.forEach(function (k) {
+      var x = k[0] === "below" ? 100 : 0, n = k.slice(2), d, one;
+      if (k[1] === "o") one = function (c) { return '<ellipse class="' + c + '" cx="' + r1(n[0] + x) + '" cy="' + r1(n[1]) + '" rx="' + n[2] + '" ry="' + n[3] + '" transform="rotate(' + (n[4] || 0) + " " + r1(n[0] + x) + " " + r1(n[1]) + ')"/>'; };
+      else if (k[1] === "p") one = function (c) { return '<circle class="' + c + " tkx-pt" + '" cx="' + r1(n[0] + x) + '" cy="' + r1(n[1]) + '" r="1.9"/>'; };
+      else {
+        // a smooth line through the points
+        var P = []; for (var q = 0; q < n.length; q += 2) P.push([n[q] + x, n[q + 1]]);
+        d = "M" + r1(P[0][0]) + " " + r1(P[0][1]);
+        for (q = 0; q < P.length - 1; q++) { var a = P[q - 1] || P[q], b = P[q], e = P[q + 1], f = P[q + 2] || e; d += "C" + [b[0] + (e[0] - a[0]) / 6, b[1] + (e[1] - a[1]) / 6, e[0] - (f[0] - b[0]) / 6, e[1] - (f[1] - b[1]) / 6, e[0], e[1]].map(r1).join(" "); }
+        one = function (c) { return '<path class="' + c + '" d="' + d + '"/>'; }; }
+      out += one("tkx-mk0") + one("tkx-mk");
+    });
+    return '<svg class="tkx-marks" viewBox="0 0 200 100" aria-hidden="true">' + out + "</svg>";
+  }
   function paintedHtml(m, i, label) {
-    var p = m.pictures && !MS.part && !MS.noPic && m.pictures(MS.start, i, { persistentOP: MS.op });
+    var p = m.pictures && !MS.noPic && m.pictures(MS.start, i, { persistentOP: MS.op }), k = p && MS.part && m.marks ? m.marks(MS.start, i, MS.part, { persistentOP: MS.op }) : null;
     if (!p) return "";
-    if (!MS.pre) { MS.pre = m.movements.map(function (x, k) { var q = m.pictures(MS.start, k); return ["side", "below"].map(function (v) { var im = new G.Image(); im.src = frameUrl(q[v]); return im; }); }); }
-    return '<div class="tkx-fig tkx-fig-pic" role="img" aria-label="' + esc(label) + '"><img src="' + esc(frameUrl(p.side)) + '" alt="" width="800" height="800"><img src="' + esc(frameUrl(p.below)) + '" alt="" width="800" height="800"></div>';
+    if (MS.pre !== MS.start + MS.op) { MS.pre = MS.start + MS.op; MS.hold = m.movements.map(function (x, n) { var q = m.pictures(MS.start, n, { persistentOP: MS.op }); return ["side", "below"].map(function (v) { var im = new G.Image(); im.src = frameUrl(q[v]); return im; }); }); }
+    // a right-sided start is the mirror image: each view turns over in its own place
+    var c = p.mirror ? ' class="tkx-mir"' : "";
+    if (k && p.mirror) k = k.map(function (a) { var b = a.slice(); if (b[1] === "l") for (var q = 2; q < b.length; q += 2) b[q] = 100 - b[q]; else { b[2] = 100 - b[2]; if (b[6]) b[6] = -b[6]; } return b; });
+    return '<div class="tkx-fig tkx-fig-pic" role="img" aria-label="' + esc(label) + '"><img' + c + ' src="' + esc(frameUrl(p.side)) + '" alt="" width="800" height="800"><img' + c + ' src="' + esc(frameUrl(p.below)) + '" alt="" width="800" height="800">' + (k ? markSvg(k) : "") + "</div>";
   }
   X.mechanism = {
     test: { mcqTopic: "ob-labour" },
@@ -252,7 +271,9 @@
       var fam = pos[MS.start].family, label = raw("figAlt", { m: t(mv.title) }), pic = paintedHtml(m, r.i, label), fig = pic ? pic : MS.svg[file]
         ? '<div class="tkx-fig" role="img" aria-label="' + esc(label) + '">' + orientBelow(MS.svg[file], m, st, mv.id) + "</div>"
         : MS.err[file] ? errHtml("tkxmsvg") : '<div class="tkx-fig tkx-fig-sk" aria-busy="true"><span class="sp-sr" role="status">' + s("loading") + "</span></div>";
-      if (!MS.svg[file] && !MS.err[file]) loadSvg(file);
+      if (!pic && !MS.svg[file] && !MS.err[file]) loadSvg(file);
+      var own = st.text || {}, title = own.title || mv.title, what = own.what || mv.what, why = own.what ? own.why : mv.why;
+      var parts = (mv.parts || []).filter(function (p) { return !pic || m.marks(MS.start, r.i, p, { persistentOP: MS.op }).length; });
       var segs = r.seq.steps.map(function (x, k) {
         return '<button type="button" class="tkx-segn" data-act="tkxmgo" data-v="' + k + '"' + (k === r.i ? ' aria-current="step"' : "") + ' aria-label="' + esc(t(m.movements[k].title)) + '">' + (k + 1) + "</button>";
       }).join("");
@@ -260,12 +281,12 @@
       var notes = r.i === r.n - 1 ? [raw("bornAs", { p: r.seq.bornAs })].concat(r.seq.notes.map(t)) : [];
       return '<section class="tkx-sec tkx-first" aria-labelledby="tkxMvH">' +
         '<div class="tkx-steps" role="group" aria-label="' + s("mvStep", { i: r.i + 1, n: r.n }) + '">' + segs + "</div>" +
-        '<h2 class="tkx-h" id="tkxMvH"><span class="sp-small">' + s("mvStep", { i: r.i + 1, n: r.n }) + "</span>" + tx(mv.title) + "</h2>" +
+        '<h2 class="tkx-h" id="tkxMvH"><span class="sp-small">' + s("mvStep", { i: r.i + 1, n: r.n }) + "</span>" + tx(title) + "</h2>" +
         fig +
         '<div class="tkx-pair"><button type="button" class="sp-btn sec" data-act="tkxmstep" data-v="-1"' + (r.i ? "" : " disabled") + ">" + s("prev") + '</button><button type="button" class="sp-btn pri" data-act="tkxmstep" data-v="1"' + (r.i < r.n - 1 ? "" : " disabled") + ">" + s("next") + "</button></div>" +
-        '<p class="tkx-lead">' + tx(mv.what) + "</p>" + (mv.why ? '<p class="tkx-p"><b>' + s("why") + ".</b> " + tx(mv.why) + "</p>" : "") +
+        '<p class="tkx-lead">' + tx(what) + "</p>" + (why ? '<p class="tkx-p"><b>' + s("why") + ".</b> " + tx(why) + "</p>" : "") +
         '<p class="tkx-p tkx-turn">' + turn + "</p>" + notes.map(function (n) { return '<p class="tkx-p">' + esc(n) + "</p>"; }).join("") +
-        (mv.parts && mv.parts.length ? '<h3 class="tkx-h3">' + s("parts") + '</h3><div class="tkx-chips">' + mv.parts.map(function (p) {
+        (parts.length ? '<h3 class="tkx-h3">' + s("parts") + '</h3><div class="tkx-chips">' + parts.map(function (p) {
           return '<button type="button" class="tkx-chip" data-act="tkxmpart" data-v="' + esc(p) + '" aria-pressed="' + (MS.part === p) + '">' + tx(m.parts[p]) + "</button>";
         }).join("") + "</div>" : "") + "</section>" +
         '<section class="tkx-sec" aria-labelledby="tkxPosH"><h2 class="sp-h2" id="tkxPosH">' + s("engagesAs") + "</h2>" +
@@ -286,7 +307,7 @@
     input: function (el) {
       var k = el.getAttribute("data-xin");
       if (k === "station") { MS.station = +el.value; el.setAttribute("aria-valuetext", signed(MS.station) + " cm"); repaintLive("mechanism"); }
-      else if (k === "start") { MS.start = el.value; if (M("mechanism").positions[MS.start].family !== "posterior") MS.op = false; paint("mechanism", '[data-xin="start"]'); }
+      else if (k === "start") { MS.start = el.value; MS.part = null; if (M("mechanism").positions[MS.start].family !== "posterior") MS.op = false; paint("mechanism", '[data-xin="start"]'); }
       touched("mechanism");
     },
     after: function () {
@@ -307,7 +328,7 @@
   A.tkxmstep = function (b) { mstep(+b.getAttribute("data-v")); };
   A.tkxmgo = function (b) { MS.i = +b.getAttribute("data-v"); MS.part = null; touched("mechanism"); again(); };
   A.tkxmpart = function (b) { var p = b.getAttribute("data-v"); MS.part = MS.part === p ? null : p; touched("mechanism"); again(); };
-  A.tkxmop = function () { MS.op = !MS.op; touched("mechanism"); again(); };
+  A.tkxmop = function () { MS.op = !MS.op; MS.part = null; touched("mechanism"); again(); };
   A.tkxmsvg = function () { MS.err = {}; again(); };
 
   /* ================= cycle ================= */
