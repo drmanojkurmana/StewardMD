@@ -25,7 +25,7 @@ import { requireAppCheck } from "../../_appcheck.js";
 import { entitlementFor, grantPro, revokePro, promoUntil, promoActive } from "../../_entitlement.js";
 import { markFirstSeen } from "../../_lifecycle.js";
 import { reconcileVerifiedClaim } from "../../_verify_claim.js";
-import { verifyPurchase, daysFromExpiry, iapConfigured, verifyAppleNotificationV2, verifyGooglePlayRtdn } from "../../_iap.js";
+import { verifyPurchase, acknowledgeGooglePlay, daysFromExpiry, iapConfigured, verifyAppleNotificationV2, verifyGooglePlayRtdn } from "../../_iap.js";
 import { lookupUidByEmail, lookupUserByUid, getUserClaims } from "../../_fbadmin.js";
 import { emailProConfirmation } from "../../_email.js";
 import { createCoupon, redeemCoupon, revokeCoupon, listCoupons } from "../../_coupons.js";
@@ -460,7 +460,11 @@ export async function onRequest(context) {
       const seenKey = "iap:seen:" + (await sha256Hex(String(tok))).slice(0, 40) + ":" + String(v.expiresAt || "");
       if (seenKv && !prepPlanKeyForProduct(env, body.productId)) {
         let seen = null; try { seen = await seenKv.get(seenKey, "json"); } catch (e) {}
-        if (seen) return json({ ok: seen.uid === uid, valid: true, already: true, platform: platform }, seen.uid === uid ? 200 : 409);
+        if (seen) {
+          // A Play purchase whose acknowledge failed last time comes back here: retry it, or Google refunds it.
+          if (seen.uid === uid && platform === "google" && !v.acknowledged) await acknowledgeGooglePlay(env, { productId: body.productId, purchaseToken: tok });
+          return json({ ok: seen.uid === uid, valid: true, already: true, platform: platform }, seen.uid === uid ? 200 : 409);
+        }
         try { await seenKv.put(seenKey, JSON.stringify({ uid: uid, at: Date.now() }), { expirationTtl: 400 * 86400 }); } catch (e) {}
       }
       // Persist store-identifier -> uid mapping so future Apple ASSN v2 / Play RTDN renewals & refunds resolve to this account.
@@ -503,6 +507,8 @@ export async function onRequest(context) {
       if (iapRmd) {
         const f = await fulfilPurchase(env, uid, iapRmd, 0, "iap-" + platform, { days: v.expiresAt ? daysFromExpiry(v.expiresAt) : 0 });
         if (!f || !f.ok) { await unsee(); return json({ ok: false, valid: true, reason: (f && f.reason) || "fulfil-failed" }, 502); }
+        // shortcut: only ResearchMD products are sold through Play today, so only this branch acknowledges; add it to any other branch before selling that product on Play.
+        if (platform === "google" && !v.acknowledged) await acknowledgeGooglePlay(env, { productId: body.productId, purchaseToken: tok });
         return json({ ok: true, valid: true, platform: platform, research: f.research, rmdPlanExp: f.rmdPlanExp || null, rmdThesisExp: f.rmdThesisExp || null });
       }
       const iapPrep = prepPlanKeyForProduct(env, body.productId);

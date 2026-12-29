@@ -256,6 +256,7 @@
     var fine = _root.querySelector(".rp-fine");
     if (fine) fine.textContent = p.once ? "Paid once. It does not renew." :
       plat() === "ios" ? "Renews monthly through Apple until you cancel in Settings. Unused credits carry over one month." :
+      (G.SMD_IAP && typeof G.SMD_IAP.isPlay === "function" && G.SMD_IAP.isPlay()) ? "Renews monthly through Google Play until you cancel in the Play Store. Unused credits carry over one month." :
       "Paid one month at a time. It does not renew on its own. Unused credits carry over one month.";
   }
 
