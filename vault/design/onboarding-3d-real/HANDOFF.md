@@ -1,5 +1,11 @@
 # State of the 3D onboarding (read this first)
 
+**2026-12-28, evening: every tool explains itself.** Owner: understanding each tool "less than 3/10", "Old intro had it more", two looks felt broken. Then: no 3D work now, only the flow.
+- Part 1, a sample for him: the first three tools run one at a time in the room (README, "One tool at a time"), a doctor's day after them, Neurology in the Medicine ward, no "Another department", no Skip among the roles.
+- His answer to the sample: tools must show their wow feature, not only MCQs. Neûron now runs the real Lesion Lab, Guides opens a real protocol, Calculators is the Glasgow Coma Scale. `BEST-FEATURES.md` lists all 54 and waits for his corrections.
+- On the loading screen Skip appears only after one minute, and only while the download is unfinished.
+- Part 2 waits for his yes: own words for all 54 tools, every specialty mapped to a room, and the steps after the tour in the same look. The older screens still in `src/main.js` (steps 4, 5, 6) go then.
+
 **2026-12-27: rebuilt as live 3D with light worked out beforehand.** Owner: "I want pur 3d models everywhere to look this real ... not as a pictures but 3D model world".
 How it works and how to build it: `README.md`. Owner's rules for it:
 - Real buildings inside the capsule; Get started shows them; choosing a role goes into the building and its room.
@@ -147,3 +153,22 @@ The heart is no longer a toy. Tokós is a real machine and the stories are back.
 2. A doctor signs `REVIEW.md`. Nobody has. Owner-only blocker.
 3. Speed on an older or cheaper phone. The Pixel 9 holds 60.
 4. Owner decides whether it goes into the app, behind an off switch. Nothing is merged or shipped.
+
+## The app's own tools inside the sheet (28 Dec 2026)
+
+`src/own-tools.js` opens the real screen of a tool inside the sheet, instead of an example of ours. One entry per tool:
+`box` (the id of the tool's own root, so its styles and code work unchanged), `load`, `go` (opens the right screen), `css` (what to hide, kept inside the box),
+`h` (tallest it needs), `say` (the steps: `t` what to do, `on` the control to touch, `ms` how long to look, `pre`, `v`, `type`, `play`, `when`, `see`), `close`, `keep`
+(the tool's saved settings, put back when it closes). Nothing medical is written there. Psyche's reminder is switched off, or the tour would set a real alarm.
+
+- Real screens: Otos, Tokos, Anaesthetica, Osteon, Psyche, CliniX, EndoVision, KardiQ X (its Echo Lab page in a frame, only the two free views). Neuron has its own code in `labs.js`.
+- RadioAnatome is recorded (`src/levels.js`), because its 3D body comes from the server. AnatoMotion keeps our arm with the tool's facts, because its 3D pack opens only after sign-in.
+- `src/real-tools.js` is something else: the sizes of the baked table models.
+- All the files these tools need are already in the phone bundle. `scripts/build-www.sh` now keeps two small files (0.2 MB) that it used to drop.
+
+## Every specialty, and the steps after the tour (29 Dec 2026)
+
+- The app knows 56 specialties (`onboard-tales.js`). 16 are the first list; "More specialties" opens all of them, A to Z. `ALSO` in `src/data.js` gives each of the other 40 the closest existing room; toolkits come from the app's own list through `kits.mjs`, which stops if a specialty has no room. No specialty leads back to the older steps.
+- The older steps still run in two cases: a phone that cannot draw the 3D, and Skip after a minute of waiting. They, the setup, the Pro step, sign-in and registration now have the start-up screen's green, glass panels, cream buttons and the same type (`onboard-flow.js`, off with `smd_ob_teal` = "0").
+- After the tour the setup shows the role and specialty in one line with Change, and does not ask them again.
+- `test/run-onboard-3d-ui.mjs` presses on through the walk and the story, so it finishes on a slow machine.

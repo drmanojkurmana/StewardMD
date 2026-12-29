@@ -651,6 +651,7 @@ body.dark .ot-search-box { background: rgba(255, 255, 255, 0.06); }
 .ot-cat { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ot-c, #785EF0); }
 .ot-cat .material-symbols-outlined { font-size: 15px; }
 .ot-step-title { font-size: 20px; font-weight: 700; letter-spacing: -.01em; margin: 2px 0 6px; }
+.ot-next-h { font-size: 14px; font-weight: 700; color: var(--slate, #5b6b7a); margin: 18px 2px 8px; }
 .ot-step-desc { color: var(--ot-sub); font-size: 13.5px; margin: 0 0 14px; }
 /* Node checklist / criteria list (workup investigations, treatment components, follow-up) - NCCN-style */
 .ot-bullets { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 7px; }

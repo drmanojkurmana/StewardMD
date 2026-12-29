@@ -167,8 +167,10 @@
   function signOutInstead() {
     try { localStorage.removeItem(K_LASTUNLOCK); } catch (e) {}
     try { var b = document.getElementById("sessionSignOut"); if (b) { b.click(); return; } } catch (e) {}
+    var rel = null, go = function () { location.reload(); };
+    try { if (window.SMD_HOSPITAL_AUTH && SMD_HOSPITAL_AUTH.releaseAccount) rel = SMD_HOSPITAL_AUTH.releaseAccount(); } catch (e) {}
     try { localStorage.removeItem("stewardmd_account"); } catch (e) {}
-    location.reload();
+    if (rel) rel.then(go, go); else go();
   }
 
   // ---- shared overlay shell ----

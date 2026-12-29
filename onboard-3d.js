@@ -8,7 +8,8 @@
    to full". Its places and models (about 58 MB) are NOT in the app: onboard-3d-pack.json lists them in 512 KB parts, each
    named after its own bytes, and the phone fetches them from the public media host (tools/onboard-3d-media.mjs), checks every
    one and keeps it. The page opens only when all of them are there. A dropped download carries on where it stopped, a second
-   visit downloads nothing, and only a phone that really shows the tour downloads it. Skip is always there.
+   visit downloads nothing, and only a phone that really shows the tour downloads it. Skip shows only when the download is still
+   not finished after SKIP_MS (owner, 2026-12-28: "Then give him a skip button").
 
    Same day: "swarm like transition doent look better. Overall opening app first 5 secs doesn't look good". So the opening is one
    picture: this loader stands exactly where the start-up logo stands (same place, size and background, index.html
@@ -22,8 +23,8 @@
 (function (G) {
   "use strict";
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
-  var WORLD = true, READY_MS = 25000, ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
-  var SRC = "/onboard-3d-world.html?v=ob3w3", LITE = "/onboard-3d.html?v=ob3d2-capsule1", LIST = "/onboard-3d-pack.json?v=ob3w1";
+  var WORLD = true, READY_MS = 25000, SKIP_MS = 60000, ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
+  var SRC = "/onboard-3d-world.html?v=ob3w11", LITE = "/onboard-3d.html?v=ob3d2-capsule1", LIST = "/onboard-3d-pack.json?v=ob3w1";
   var MEDIA = "https://media.stewardmd.in/onboard-3d/", STORE = "smd-ob3d-v1", KEY = "https://stewardmd.in/__smd_ob3d/";
 
   /* ================= pure ================= */
@@ -193,9 +194,9 @@
     loader.setAttribute("role", "status"); loader.setAttribute("aria-live", "polite"); loader.setAttribute("aria-label", "Loading the 3D tour");
     var svg = splashForm || "<svg viewBox='-2.95 -2.95 5.9 5.9' aria-hidden='true'><path fill='currentColor' d='" + MARK_PATH + "'/></svg>";
     loader.innerHTML = "<div class='c'><div class='m'>" + svg + "</div><div class='w g'>Steward<span>MD</span></div><div class='t g'>Built by clinicians, for clinicians</div><div class='b g'><span></span></div>" +
-      "<div class='u g'><div class='n' data-say></div>" + (world ? "<button type='button' class='k' data-skip>Skip</button>" : "") + "</div></div>" +
+      "<div class='u g'><div class='n' data-say></div>" + (world ? "<button type='button' class='k' data-skip style='visibility:hidden'>Skip</button>" : "") + "</div></div>" +
       "<div class='f g'><span>developed by</span><img src='/maik-logo-white.png' alt='MaiK' height='44'></div>";
-    var k = loader.querySelector("[data-skip]"); if (k) k.addEventListener("click", function () { end(null); });
+    var k = loader.querySelector("[data-skip]"); if (k) { k.addEventListener("click", function () { end(null); }); slowTimer = G.setTimeout(function () { k.style.visibility = "visible"; }, SKIP_MS); }
     box.appendChild(loader);
   }
   function say(t) { var e = loader && loader.querySelector("[data-say]"); if (e && e.textContent !== t) e.textContent = t; }
@@ -206,7 +207,7 @@
   }
   function told(s) {
     bar(s.got / s.total);
-    if (s.got >= s.total) return say("Opening");
+    if (s.got >= s.total) { G.clearTimeout(slowTimer); var k = loader && loader.querySelector("[data-skip]"); if (k) k.style.visibility = "hidden"; return say("Opening"); }
     if (!s.need) return;
     say(s.trouble === "offline" ? "No internet. The download carries on by itself when you are back online."
       : s.trouble === "lost" ? "The connection was lost at " + mb(s.got) + " MB. Trying again."

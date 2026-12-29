@@ -77,6 +77,11 @@ body.dark #smdWard { --bg: #0d1211; --on-surface: #e8edeb; --on-surface-variant:
 #smdWard .w-top { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: calc(10px + env(safe-area-inset-top)) 12px 10px; background: var(--sc-lowest); border-bottom: 1px solid var(--outline-variant); }
 #smdWard .w-title { font-weight: 700; font-size: 15px; letter-spacing: .2px; }
+/* Whose name goes on the record: under the header on every ward screen. */
+#smdWard .w-acting { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 2px 14px; font-size: 13px;
+  color: var(--on-surface); background: var(--sc); border-bottom: 1px solid var(--outline-variant); }
+#smdWard .w-acting span:not(.material-symbols-outlined) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#smdWard .w-acting .material-symbols-outlined { font-size: 18px; }
 #smdWard .w-busy { color: var(--primary); animation: w-spin 1s linear infinite; display: inline-flex; }
 @keyframes w-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { #smdWard .w-busy { animation: none; } }

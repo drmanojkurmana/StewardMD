@@ -76,7 +76,7 @@
       s: [["drop", "Cancer pain, nine out of ten.", "On tramadol, still awake at night."], ["pill", "Time for morphine.", "How much, and what for breakthrough pain?"], ["book", "The dose calculator and Drugs,", "with the pain ladder in Guides."]] },
     "Cardiology": { tools: ["kxlearn", "kardiox", "codeblue", "drugmenu", "calculators"], demo: null,
       s: [["heart", "<em>2:40 AM.</em> Chest pain, bed 6.", "The ECG is on your phone."], ["wave", "ST elevation in II, III and aVF.", "No cath lab tonight. Thrombolyse?"], ["target", "KardiQ X teaches the echo and ECG reads.", "KardiQ X AI gives a second read on the ECG."]] },
-    "Neurology": { tools: ["guidelines", "calculators", "drugmenu", "askai"], demo: null,
+    "Neurology": { tools: ["neuron", "guidelines", "calculators", "drugmenu", "askai"], demo: null,
       s: [["brain", "Right arm weak,", "since two hours ago."], ["target", "The window is four and a half hours.", "Thrombolyse, or not?"], ["book", "Guides hold the stroke protocol.", "MaiK answers with its sources."]] },
     "Nephrology": { tools: ["electrolytes", "dosecalc", "calculators", "drugmenu"], demo: null,
       s: [["kidney", "Potassium 6.8.", "Peaked T waves."], ["wave", "Dialysis is an hour away.", "What do you give now?"], ["drop", "Electrolytes gives the steps with the working.", "The dose calculator adjusts every drug for her GFR."]] },

@@ -961,15 +961,15 @@
           '<span style="font:600 12px var(--sans,sans-serif);color:var(--slate,#64748b);margin-left:auto">Native EMR</span>' +
         '</div>' +
         '<div style="font:800 18px var(--hfont,sans-serif);color:var(--ink,#0f172a);letter-spacing:-0.01em">' +
-          'WardSynq Hospital Code Link' +
+          'Your WardSynQ hospital' +
         '</div>' +
-        '<div style="font:600 13.5px var(--sans,sans-serif);color:var(--slate,#64748b);margin:4px 0 10px">For hospitals &amp; clinics running StewardMD native WardSynq EMR</div>' +
+        '<div style="font:600 13.5px var(--sans,sans-serif);color:var(--slate,#64748b);margin:4px 0 10px">For hospitals that run WardSynQ</div>' +
         '<div style="font:500 13.5px var(--sans,sans-serif);color:var(--ink,#334155);line-height:1.55;margin-bottom:12px">' +
-          'If your institution has purchased or deployed WardSynq, enter your assigned hospital or clinic ID (e.g. <code>smd-metro</code>, <code>smd-kims</code>) to link your institution.' +
+          'Enter your hospital code (e.g. <code>SMD-AB12CD</code>) to open its ward. Your hospital admin must have added you.' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
-          '<input id="smdWardSynqInput" placeholder="e.g. smd-metro or smd-kims" style="flex:1;min-width:200px;border:1px solid var(--line,#cbd5e1);border-radius:11px;padding:11px 14px;font:600 14px monospace;background:var(--paper,#f8fafc);color:var(--ink,#0f172a)" autocapitalize="none" spellcheck="false">' +
-          '<button id="smdBtnLinkWardSynq" type="button" style="min-height:44px;padding:8px 20px;background:var(--teal,#0e6e63);color:#fff;border:none;border-radius:11px;font:700 14px var(--sans,sans-serif);cursor:pointer">Link Hospital</button>' +
+          '<input id="smdWardSynqInput" placeholder="Hospital code" aria-label="Hospital code" style="flex:1;min-width:200px;border:1px solid var(--line,#cbd5e1);border-radius:11px;padding:11px 14px;font:600 14px monospace;background:var(--paper,#f8fafc);color:var(--ink,#0f172a)" autocapitalize="characters" spellcheck="false">' +
+          '<button id="smdBtnLinkWardSynq" type="button" style="min-height:44px;padding:8px 20px;background:var(--teal,#0e6e63);color:#fff;border:none;border-radius:11px;font:700 14px var(--sans,sans-serif);cursor:pointer">Open hospital</button>' +
         '</div>' +
         '<div id="smdWardSynqMsg" style="margin-top:10px;font:600 13px var(--sans,sans-serif);display:none"></div>' +
         '<div id="smdWardSynqList" style="margin-top:12px"></div>';
@@ -1027,65 +1027,53 @@
         };
       }
 
+      /* WardSynQ hospitals come from the server only (window.SMD_WSQ_LINK, ghis-ward.js). A code is checked
+       * against the hospitals this person is a member of; nothing is linked, stored or opened otherwise. */
+      var WSQL = window.SMD_WSQ_LINK, btnLinkWs = card3.querySelector("#smdBtnLinkWardSynq");
+      var wsInput = card3.querySelector("#smdWardSynqInput"), wsMsg = card3.querySelector("#smdWardSynqMsg");
+      function wsSay(text, bad) {
+        if (!wsMsg) return;
+        wsMsg.style.display = text ? "block" : "none";
+        wsMsg.style.color = bad ? "var(--red,#ef4444)" : "var(--slate,#64748b)";
+        wsMsg.textContent = text;
+      }
+      function wsOpen(orgId) {
+        var r = WSQL.open(orgId);
+        if (r === "ok") closeHub(); else wsSay(WSQL.message(r), true);
+      }
       function renderWardSynqList() {
         var listBox = card3.querySelector("#smdWardSynqList");
-        if (!listBox) return;
-        var list = [];
-        try { list = JSON.parse(localStorage.getItem("smd_wardsynq_hospitals") || "[]"); } catch (e) {}
-        if (!list.length) { listBox.innerHTML = ""; return; }
-        listBox.innerHTML = '<div style="font:700 12px var(--sans,sans-serif);color:var(--slate,#64748b);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Your Linked WardSynq Hospitals</div>' +
-          list.map(function (h, idx) {
-            return '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--paper,#f8fafc);border:1px solid var(--line,#e2e8f0);border-radius:10px;margin-bottom:6px">' +
-              '<div style="flex:1"><b style="font-size:13.5px">' + (h.name || h.code) + '</b> <span style="font-family:monospace;font-size:12px;color:var(--teal,#0e6e63);margin-left:4px">(' + h.code + ')</span></div>' +
-              '<button type="button" data-ws-open="' + h.code + '" style="background:var(--teal,#0e6e63);color:#fff;border:none;border-radius:8px;padding:6px 12px;font:700 12px var(--sans,sans-serif);cursor:pointer">Open in Ward Sync</button>' +
-              '<button type="button" data-ws-del="' + idx + '" style="background:none;border:none;color:var(--red,#ef4444);font:600 16px sans-serif;cursor:pointer;padding:4px 8px">&times;</button>' +
-            '</div>';
-          }).join("");
-        listBox.querySelectorAll("[data-ws-open]").forEach(function (b) {
-          b.onclick = function () {
-            closeHub();
-            setTimeout(function () {
-              ACT.ward();
-              if (window.ghisSelectHospital) window.ghisSelectHospital(b.getAttribute("data-ws-open"));
-            }, 100);
-          };
-        });
-        listBox.querySelectorAll("[data-ws-del]").forEach(function (b) {
-          b.onclick = function () {
-            var i = parseInt(b.getAttribute("data-ws-del"), 10);
-            list.splice(i, 1);
-            try { localStorage.setItem("smd_wardsynq_hospitals", JSON.stringify(list)); } catch (e) {}
-            renderWardSynqList();
-            if (window.ghisRenderAdapterHospitals) window.ghisRenderAdapterHospitals();
-          };
+        if (!listBox || !WSQL) return;
+        WSQL.hospitals().then(function (r) {
+          listBox.textContent = "";
+          if (r.state !== "ok" || !r.orgs.length) return;
+          var h = document.createElement("div");
+          h.style.cssText = "font:700 13px var(--sans,sans-serif);color:var(--slate,#64748b);margin-bottom:6px";
+          h.textContent = "Your hospitals";
+          listBox.appendChild(h);
+          r.orgs.forEach(function (o) {
+            var row = document.createElement("div"), nm = document.createElement("div"), b = document.createElement("button");
+            row.style.cssText = "display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--paper,#f8fafc);border:1px solid var(--line,#e2e8f0);border-radius:10px;margin-bottom:6px";
+            nm.style.cssText = "flex:1;min-width:0;font:700 14px var(--sans,sans-serif);color:var(--ink,#0f172a)";
+            nm.textContent = o.name + (o.code ? " (" + o.code + ")" : "");
+            b.type = "button"; b.setAttribute("data-ws-open", o.id); b.textContent = "Open ward";
+            b.style.cssText = "background:var(--teal,#0e6e63);color:#fff;border:none;border-radius:8px;min-height:40px;padding:6px 12px;font:700 13px var(--sans,sans-serif);cursor:pointer";
+            b.onclick = function () { wsOpen(o.id); };
+            row.appendChild(nm); row.appendChild(b); listBox.appendChild(row);
+          });
         });
       }
       renderWardSynqList();
-
-      var btnLinkWs = card3.querySelector("#smdBtnLinkWardSynq");
-      var wsInput = card3.querySelector("#smdWardSynqInput");
-      var wsMsg = card3.querySelector("#smdWardSynqMsg");
       if (btnLinkWs && wsInput) {
         btnLinkWs.onclick = function () {
-          var code = (wsInput.value || "").trim().toLowerCase();
-          if (!code) {
-            wsMsg.style.display = "block"; wsMsg.style.color = "var(--red,#ef4444)";
-            wsMsg.textContent = "Please enter a hospital or clinic code (e.g. smd-metro).";
-            return;
-          }
-          if (code.indexOf("smd-") !== 0) code = "smd-" + code;
-          var hName = code.replace(/^smd-/, "").toUpperCase() + " Hospital (WardSynq)";
-          var list = [];
-          try { list = JSON.parse(localStorage.getItem("smd_wardsynq_hospitals") || "[]"); } catch (e) {}
-          if (!list.some(function (x) { return x.code === code; })) {
-            list.push({ code: code, name: hName, linkedAt: Date.now() });
-            try { localStorage.setItem("smd_wardsynq_hospitals", JSON.stringify(list)); } catch (e) {}
-          }
-          wsInput.value = "";
-          wsMsg.style.display = "block"; wsMsg.style.color = "var(--teal,#0e6e63)";
-          wsMsg.innerHTML = '&check; Linked <b>' + hName + '</b> successfully! Ward units and beds are now available in Ward Sync.';
-          renderWardSynqList();
-          if (window.ghisRenderAdapterHospitals) window.ghisRenderAdapterHospitals();
+          if (!WSQL) { wsSay("Ward Sync is not ready yet. Try again in a moment.", true); WSQL = window.SMD_WSQ_LINK; return; }
+          btnLinkWs.disabled = true; wsSay("Checking your hospital…", false);
+          WSQL.find(wsInput.value).then(function (r) {
+            btnLinkWs.disabled = false;
+            if (r.state !== "ok") { wsSay(WSQL.message(r.state), true); return; }
+            wsInput.value = ""; wsSay("", false);
+            wsOpen(r.org.id);
+          });
         };
       }
     } catch (e) {
@@ -5059,6 +5047,8 @@
   // Wipes the user's cloud cases (Firestore users/{key}/cases), every local app key,
   // and the Firebase auth account. Works for a signed-in account and for guest (local-only).
   function smdWipeLocalData() {
+    // Account deletion: the hospital staff session ends too, before its token is wiped (hospital-auth.js).
+    try { if (window.SMD_HOSPITAL_AUTH && SMD_HOSPITAL_AUTH.releaseAccount) SMD_HOSPITAL_AUTH.releaseAccount(); } catch (e) {}
     try {
       var kill = [];
       for (var i = 0; i < localStorage.length; i++) {

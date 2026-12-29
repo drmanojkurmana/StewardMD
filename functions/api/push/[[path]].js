@@ -13,6 +13,7 @@
  *   POST /api/push/unregister-member body={ orgId, token }             -> sign-out: this device only, unbound
  *   GET  /api/push/notice/<nid>?orgId=<workplace>                     -> detail, for an addressee in that hospital only
  *   POST /api/push/notice/<nid>/decline  body={ reason? }             -> "I cannot attend": next tier now
+ *   POST /api/push/notice/<nid>/confirm                               -> a TEST alert arrived on this phone
  *   POST /api/push/wardsynq-receipt  body={ noticeId, kind }          -> v2 notices: onto the loop record
  *
  * Subscribing/registering is open to any user (it's their own device opting in). Sending is
@@ -27,6 +28,7 @@ import { CAPS } from "../../_queue_roles.js";
 import { recordDeps } from "../../_wardsynq/deps.js";
 import { directoryFromEnv, notifyDepsFor } from "../../_wardsynq/alert-deps.js";
 import { readNotice, receiptNotice, declineNotice } from "../../_wardsynq/push-alerts.js";
+import { readTestNotice, confirmTestNotice } from "../../_wardsynq/alert-test.js";
 import { identify } from "../../_fbauth.js";
 import { ownerOK } from "../../_adminauth.js";
 import { escalateOverdueTask, sweepOverdue, isGroupMember, notifyNewInstruction, notifyCriticalValue, remindTask } from "../../_taskpush.js";
@@ -278,6 +280,11 @@ export async function onRequest(context) {
     const org = await ORG.getOrg(env, pointer.orgId);
     if (!org || String(org.connectTenantId || "") !== String(pointer.tenantId)) return json({ ok: false, error: "not_found" }, 404);
     const ctx = { repository: recordDeps(env, pointer.tenantId).repository, tenantId: pointer.tenantId, nid, pointer, callerIds: who.ids.map((i) => pointer.orgId + "~" + i), actorId: who.actor.id, orgName: org.name || null, policy: (org.wardsynq && org.wardsynq.criticalEscalation) || null };
+    // A test alert has no loop and no patient: it can be opened and confirmed, and nothing else.
+    if (pointer.testId) {
+      const r = method === "GET" && !action ? await readTestNotice(ctx) : method === "POST" && action === "confirm" ? await confirmTestNotice(ctx) : { ok: false, status: 404, error: "not_found" };
+      return json(r, r.ok ? 200 : r.status || 502);
+    }
     if (method === "GET" && !action) { const r = await readNotice(ctx); return json(r, r.ok ? 200 : r.status || 502); }
     if (method === "POST" && action === "decline") {
       let body = {}; try { body = (await request.json()) || {}; } catch (e) {}
@@ -297,6 +304,8 @@ export async function onRequest(context) {
       const who = await hospitalCaller(request, env, pointerR.orgId, CAPS.EMR_VIEW);
       if (who.status === 401) return json({ ok: false, error: who.error }, 401);
       if (who.status) return json({ ok: false, error: "not_found" }, 404);
+      // A test is confirmed by a person pressing the button, never by a handset's own receipt.
+      if (pointerR.testId) return json({ ok: true, test: true });
       const r = await receiptNotice({ repository: recordDeps(env, pointerR.tenantId).repository, tenantId: pointerR.tenantId, nid: body.noticeId, pointer: pointerR, callerIds: who.ids.map((i) => pointerR.orgId + "~" + i), actorId: who.actor.id, kind: body.kind, device: body.device });
       return json(r, r.ok ? 200 : r.status || 502);
     }

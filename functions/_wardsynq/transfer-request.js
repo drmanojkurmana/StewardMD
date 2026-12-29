@@ -180,14 +180,16 @@ async function executeTransfer(request, env, ctx) {
     }
     moved = await transferPatient(request, env, {
       ...ctx, encounterId: req.encounterId, ward: req.to.ward, bed: req.bed.bed,
+      statedClass: req.to.unit === "icu" ? "ICU" : null,   // the unit the sending team asked for; a typed ward still decides
       reason: `Transfer request (${req.urgency}): ${req.reason}`, idempotencyKey: ctx.idempotencyKey ? `${ctx.idempotencyKey}:move` : null,
     });
     if (!moved.ok) return { refuse: { ...moved, transferred: false } };
-    return { fields: { status: "completed", completedBy: r.actor.id, completedAt: new Date().toISOString(), movedAt: moved.movedAt || null }, extra: { transferred: true, to: moved.to || null, encounterVersion: moved.version || null } };
+    return { fields: { status: "completed", completedBy: r.actor.id, completedAt: new Date().toISOString(), movedAt: moved.movedAt || null }, extra: { transferred: true, to: moved.to || null, encounterVersion: moved.version || null,
+      stayClass: moved.stayClass, stayClassBefore: moved.stayClassBefore, stayClassKept: moved.stayClassKept, devicesUnlinked: moved.devicesUnlinked, ...(moved.devicesNotUnlinked ? { devicesNotUnlinked: moved.devicesNotUnlinked } : {}) } };
   });
   // The patient moved but the request was not closed: say so, never success, and never "not moved".
   if (!out.ok && moved && moved.ok) {
-    return { ...out, status: 502, error: "request_not_closed", transferred: true, detail: "The patient was moved, but this request could not be marked complete. Refresh; do not move the patient again." };
+    return { ...out, status: 502, error: "request_not_closed", transferred: true, detail: "The patient was moved, but this request could not be marked complete. Refresh; do not move the patient again.", ...(moved.devicesNotUnlinked ? { devicesNotUnlinked: moved.devicesNotUnlinked } : {}) };
   }
   return out;
 }

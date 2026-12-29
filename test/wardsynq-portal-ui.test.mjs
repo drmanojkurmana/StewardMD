@@ -151,3 +151,33 @@ test("listGrants refuses when the feature is off and without a patient, and neve
   assert.ok(body.length > 500 && body.includes("grantSections"), "the slice is the function, not an empty string");
   assert.doesNotMatch(body.replace(/\/\*[\s\S]*?\*\/|\/\/.*$|^\s*\*.*$/gm, ""), /codeHash|tokenHash/, "a grant readable by staff must not be a way to become the patient");
 });
+
+test("portal: a language no clinician has checked says so in English; English and a reviewed language do not", () => {
+  const window = {};
+  vm.runInNewContext(I18N, { window });
+  vm.runInNewContext(PORTAL, { window });
+  const P = window.WSQPortal, langs = window.WSQI18n.languages();
+  assert.ok(langs.length > 1);
+  for (const l of langs) {
+    const h = P.langNote(l.code, langs);
+    if (l.code === "en") assert.equal(h, "");
+    else { assert.match(h, /lang="en"/); assert.match(h, /This translation has not been checked by a clinician\. If unsure, use English or ask staff\./); }
+  }
+  window.WSQI18n.register("hi", "Hindi", {}, { reviewed: true });
+  assert.equal(P.langNote("hi", window.WSQI18n.languages()), "");
+});
+
+test("portal: the unchecked-language note is on the page a patient sees, under the language picker", () => {
+  const root = { innerHTML: "", addEventListener() {}, querySelector: () => null };
+  const doc = (lang) => ({ documentElement: { lang }, getElementById: (id) => (id === "portal" ? root : null), createElement: () => ({}), addEventListener() {},
+    head: { appendChild: (el) => { el.onload(); } } });
+  for (const lang of ["ta", "en"]) {
+    const window = { addEventListener() {} };
+    const document = doc(lang), ls = { getItem: (k) => (/lang/i.test(k) ? lang : null), setItem() {}, removeItem() {} };
+    const ctx = { window, document, localStorage: ls, sessionStorage: ls, location: { hash: "", search: "", pathname: "/portal" }, history: { replaceState() {} }, fetch: () => new Promise(() => {}), setTimeout, clearTimeout, URLSearchParams };
+    vm.runInNewContext(I18N, ctx);
+    vm.runInNewContext(PORTAL, ctx);
+    assert.ok(root.innerHTML.includes('id="pLang"'), "the page was drawn");
+    assert.equal(root.innerHTML.includes("data-lang-unchecked"), lang !== "en", lang);
+  }
+});

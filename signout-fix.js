@@ -42,18 +42,33 @@
     // resolves only after auth persistence is cleared — so awaiting it before reload is
     // what guarantees the account isn't re-hydrated on the next load.
     var a = auth();
-    return releaseHospitalAlerts().then(function () {
+    return releaseHospital().then(function () {
       if (a && a.signOut) return Promise.resolve(a.signOut()).catch(function () {});
     });
   }
 
-  /* S3: take this phone off the WardSynQ hospital's critical-result alerts for this account FIRST, while
-   * the account's credential still works (native-push.js; bounded wait, a failure recorded there and told
-   * on the next launch). Resolves whatever happens: sign-out is never blocked by it. */
-  function releaseHospitalAlerts() {
-    var P = window.SMD_WSQ_PUSH;
+  /* The hospital side leaves first, while its credentials still work (hospital-auth.js, bounded wait): the
+   * staff session ends on this device, its patient screens are forgotten and this phone is taken off the
+   * hospital's critical-result alerts. A failure is recorded and told on the next launch. Resolves whatever
+   * happens: sign-out is never blocked by it. Every other sign-out route calls the same function. */
+  function releaseHospital() {
+    var HA = window.SMD_HOSPITAL_AUTH, P = window.SMD_WSQ_PUSH;
+    try { if (HA && HA.releaseAccount) return Promise.resolve(HA.releaseAccount()).catch(function () {}); } catch (e) {}
     try { if (P && P.accountSignOut) return Promise.resolve(P.accountSignOut()).catch(function () {}); } catch (e) {}
     return Promise.resolve();
+  }
+
+  /* Bedside entries still waiting for a connection. They are not deleted and nobody else can see or send
+   * them, but they are not in the record either, so say so before the person who can send them leaves. */
+  function confirmUnsentEntries() {
+    var n = 0;
+    try { var HA = window.SMD_HOSPITAL_AUTH; if (HA && HA.unsentEntries) n = HA.unsentEntries(); } catch (x) {}
+    if (!n) return true;
+    try {
+      return window.confirm((n === 1 ? "1 ward entry has" : n + " ward entries have") + " not reached the hospital record yet.\n\n" +
+        (n === 1 ? "It stays on this device and is" : "They stay on this device and are") + " sent only when you sign in to the ward here again. Tell your team what is missing.\n\n" +
+        "Sign out anyway? Cancel to stay signed in and send first.");
+    } catch (x) { return true; }
   }
 
   /* Tell the feature modules to wipe their per-person data.
@@ -127,7 +142,7 @@
   document.addEventListener("click", function (e) {
     var t = e.target && e.target.closest && e.target.closest("#sessionSignOut, #smdSbSignOut");
     if (!t || signingOut) return;
-    if (!confirmNoteLoss()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (!confirmUnsentEntries() || !confirmNoteLoss()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     signingOut = true;
     // Suppress app.js's synchronous location.reload() so our async teardown can complete.
     e.preventDefault();
@@ -140,4 +155,25 @@
       try { location.reload(); } catch (x) { signingOut = false; }
     });
   }, true);
+
+  /* A staff session started under one StewardMD account ends when another is signed in, however the change
+   * came about (an account switch, a sign-out in another tab, a route that did not run the teardown above).
+   * Checked at start, on resume, and whenever the sign-in state changes. */
+  function guardStaffSession() {
+    var HA = window.SMD_HOSPITAL_AUTH, S = window.SMD_SSO;
+    if (signingOut || !HA || !HA.staffSessionForeign) return;
+    var settled = false;
+    try { settled = !!(S && S.state && S.state() === "out"); } catch (e) {}
+    if (!HA.staffSessionForeign(settled)) return;
+    HA.endStaffSession();
+    try { if (window.toast) window.toast("Hospital sign-in ended because the StewardMD account changed. Sign in to the hospital again."); } catch (e) {}
+  }
+  window.SMD_guardStaffSession = guardStaffSession;
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") guardStaffSession(); });
+  try {
+    window.addEventListener("smd:auth", guardStaffSession);
+    window.addEventListener("pageshow", guardStaffSession);
+  } catch (e) {}
+  // hospital-auth.js loads after this file, so the first check waits for it.
+  if (document.readyState === "complete") guardStaffSession(); else document.addEventListener("DOMContentLoaded", guardStaffSession);
 })();

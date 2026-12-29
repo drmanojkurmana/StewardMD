@@ -40,6 +40,15 @@ body:not(.dark):not(.v3-dark) .tok-root { --tkx-fsh: #0369a1; --tkx-lh: #a15c07;
 
 /* the frame: the original SVG, a light plate in both themes */
 .tok-root .tkx-fig { aspect-ratio: 2 / 1; border-radius: 14px; overflow: hidden; background: #f5f0e6; }
+.tok-root .tkx-fig-pic { display: grid; grid-template-columns: 1fr 1fr; background: #f6f2e7; }
+.tok-root .tkx-fig-pic img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: cover; }
+.tok-root .tkx-fig-pic { position: relative; }
+.tok-root .tkx-fig-pic .tkx-mir { transform: scaleX(-1); }
+.tok-root .tkx-fig-pic .tkx-marks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tok-root .tkx-mk0, .tok-root .tkx-mk { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tok-root .tkx-mk0 { stroke: #fff; stroke-width: 2.4; opacity: 0.9; }
+.tok-root .tkx-mk { stroke: #0e6f86; stroke-width: 1.2; }
+.tok-root circle.tkx-mk { fill: #0e6f86; }
 .tok-root .tkx-fig svg { display: block; width: 100%; height: 100%; }
 .tok-root .tkx-fig-sk, .tok-root .tkx-sk { background: var(--sp-s1); }
 .tok-root .tkx-sk { height: 220px; border-radius: 14px; }
