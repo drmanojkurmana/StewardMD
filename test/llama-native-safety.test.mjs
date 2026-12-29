@@ -97,3 +97,8 @@ test("Android: only a dead NFC service is survived, never another crash", () => 
 test("the warm-up reads the real system prompt, so the first question reuses it", () => {
   assert.match(LOCAL, /L\.generate\(\{ prompt: "ok", system: pk\.system \|\| SYSTEM_STABLE, nPredict: 1/);
 });
+
+test("Android: one lasting worker pool, not new threads for every token", () => {
+  assert.match(JNI, /static ggml_threadpool_t pool = /);
+  assert.match(JNI, /llama_attach_threadpool\(c, pool, pool\)/);
+});

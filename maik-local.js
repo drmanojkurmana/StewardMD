@@ -4678,7 +4678,7 @@
     var hit = ALLERGY.filter(function (a) { a.who.lastIndex = 0; return a.who.test(t); }); if (!hit.length) return null;
     var lines = [], drugs = [];
     hit.forEach(function (a) {
-      var m = a.drugs.exec(q.replace(no, " ").replace(a.who, " ")); if (!m && !ABOUT_PATIENT.test(t)) return;   // "how is penicillin allergy tested?" is not about a patient
+      var m = a.drugs.exec(q.replace(no, " ").replace(a.who, " ")); if (!m && !ABOUT_PATIENT.test(t) && !/\b(?:adult|man|woman|male|female|lady|boy|girl|icu|admitted)\b/i.test(t)) return;   // "how is penicillin allergy tested?" is not about a patient
       lines.push(m ? "- **No. Do not give " + m[0].toLowerCase().replace(/^nsaid/, "NSAID") + ": this patient has " + (/^a/.test(a.n) ? "an " : "a ") + a.n + " allergy.** The same goes for " + a.all + ", unless the allergy has been ruled out." + a.more : "- **" + a.n.charAt(0).toUpperCase() + a.n.slice(1) + " allergy:** do not give " + a.all + ", unless the allergy has been ruled out." + a.more); drugs.push(a.drugs);
     });
     return lines.length ? { lines: lines, drugs: drugs } : null;
