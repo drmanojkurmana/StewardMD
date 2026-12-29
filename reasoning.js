@@ -6683,7 +6683,7 @@
       (labs ? '<details class="dx-imp-sec" open><summary>🧪 Laboratory (' + (imp.labs || []).length + ')</summary><table class="dx-imp-tbl"><tbody>' + labs + '</tbody></table></details>' : '') +
       (rad ? '<details class="dx-imp-sec"><summary>🩻 Imaging</summary>' + rad + '</details>' : '') +
       (cult ? '<details class="dx-imp-sec"><summary>🧫 Culture / sensitivity</summary>' + cult + '</details>' : '') +
-      '<div class="dx-imp-note">Imported reports are clinician-reviewable context. The differential updates only from findings you confirm. Verify every value against the reference.</div></div>';
+      '<div class="dx-imp-note">Imported reports are clinician-reviewable context. The differential updates only from findings you confirm. Verify every value against the original report.</div></div>';
     el.querySelectorAll("[data-impf]").forEach(function (b) { b.addEventListener("click", function () { addFinding(b.getAttribute("data-impf")); }); });
     var x = el.querySelector("#dxImpClear"); if (x) x.addEventListener("click", function () { S.imported = null; renderImported(); });
   }
