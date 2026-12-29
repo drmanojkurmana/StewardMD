@@ -97,10 +97,11 @@ test("mechanism view from below: the frames turn to the learner's start position
   assert.deepEqual(rots(at("ROP", 5)), [-90, -135]);
   assert.deepEqual(rots(at("ROP", 6)), [-135, 180]);
   assert.match(below(at("ROP", 6)), /data-part="shoulders" transform="translate\([^)]*\) rotate\(-90\)"/);
-  // no turn, no arrow: an OA start at internal rotation, and a persistent OP after the turn back
+  // a persistent OP restitutes to ROP; no turn, no arrow: an OA start at internal rotation, a persistent OP at extension
   assert.match(below(at("LOP", 7, true)), /data-part="shoulders" transform="translate\([^)]*\) rotate\(90\)"/); // shoulders born front to back
   assert.doesNotMatch(below(at("OA", 3)), /A62 62/);
-  assert.doesNotMatch(below(at("ROP", 5, true)), /A56 56/);
+  assert.deepEqual(rots(at("ROP", 5, true)), [90, 135]);
+  assert.match(below(at("ROP", 5, true)), /A56 56/); assert.doesNotMatch(below(at("ROP", 4, true)), /A\d+ \d+ 0 [01] [01] [-\d.]+ [-\d.]+"[^>]*marker-end/);
 });
 
 test("popqFit: lowering tvl pulls Ba, Bp, C and D back into range", () => {
