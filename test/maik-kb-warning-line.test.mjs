@@ -22,7 +22,7 @@ test("a proposed unsafe action gets the page's own warning", async () => {
 });
 test("the warning sits above the model's answer instead of replacing it", () => {
   const src = readFileSync(at("/maik-local.js"), "utf8");
-  assert.match(src, /answerBody\(pkg, opts, od\)\.then\(function \(r\) \{ if \(pre && r && r\.text\) r\.text = pre \+ r\.text/);
+  assert.match(src, /answerBody\(pkg, mo, od\)\.then\(function \(r\) \{ if \(pre && r && r\.text\) r\.text = \([^;]*\? pre\.replace\(brief, ""\) : pre\) \+ r\.text/);
   assert.equal(/out\.push\(wl\)/.test(src), false, "decisive() must not carry it: a decisive line replaces the whole answer");
 });
 test("a plain question about the illness gets no warning line", async () => {

@@ -281,7 +281,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, protocolOf: protocolOf, how: how, aliases: aliases, kbIds: kbIds, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, protocolOf: protocolOf, how: how, aliases: aliases, kbIds: kbIds, topic: topic, urgentLead: URGENT_LEAD };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1062,3 +1062,16 @@ test("a follow-up about the same illness is not answered with the whole page aga
   const pkg = { question: "what next?", asked: "what next?", history: [{ q: "snake bite, what to do", a: "" }] };
   assert.equal(await L.pageDecides(pkg, {}), "");
 });
+// Owner, 2026-12-29: "many answers are not from model. i want from model". The page gives the line on top; the model's words follow.
+test("Kompact V1 writes the answer itself under the page's one line, with the DKA check first", async () => {
+  const LLAMA = window.Capacitor, MODELS = window.SMD_MAIK_MODELS; let runs = 0;
+  const said = "Call for help, sit the patient up and record the vital signs. Repeat the assessment every fifteen minutes.";
+  window.Capacitor = { isNativePlatform: () => true, getPlatform: () => "android", Plugins: { Llama: { available: async () => ({ available: true, loaded: true, availableMemory: 4e9 }), loadModel: async () => ({}), load: async () => ({}), generate: async () => { runs++; return { text: said }; }, cancel: async () => {}, release: async () => {}, addListener: () => ({ remove() {} }) } } };
+  window.SMD_MAIK_MODELS = { PACKS: { "clinical-kompact-v1": { id: "clinical-kompact-v1", label: "K" } }, caps: () => ({ medical: true, kb: true, nCtx: 4096 }), totalBytes: () => 2.4e9, pathFor: async () => "/x", activePack: () => "clinical-kompact-v1" };
+  try {
+    for (const [typed, top] of [["pt sugar 450 wat to giv", /^\*\*First rule out diabetic ketoacidosis/], ["snak bite came now wich injecton", /^\*\*From the StewardMD protocol: Snakebite/], ["pt k 6.8 wat now", /^\*\*From the StewardMD protocol: Hyperkal/]]) {
+      runs = 0; const shown = [], r = await L.answer({ question: typed, asked: typed, history: [], grounding: null }, { pack: "clinical-kompact-v1", _ungrounded: true }, (t) => shown.push(t));
+      assert.ok(runs > 0, typed + ": the model was not asked"); assert.match(r.text, top); assert.ok(r.text.includes("Call for help, sit the patient up"), typed + ": " + r.text); assert.match(shown[0], top);
+    }
+  } finally { window.Capacitor = LLAMA; window.SMD_MAIK_MODELS = MODELS; }
+});

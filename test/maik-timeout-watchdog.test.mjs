@@ -34,7 +34,9 @@ ok(/_armTO\(\)/.test(onDelta) && /_streamStarted = true/.test(onDelta) && /if \(
 const m = home.match(/MAIK_TO_MS = (?:_maikLocalTurn \? (\d+) : )?(\d+)/);
 ok(m && Number(m[2]) >= 60000, "MAIK_TO_MS gives native cold-start headroom (>=60000, was 40000): " + (m && m[2]));
 ok(m && Number(m[1]) >= 150000, "on-device turns get a longer no-progress budget: " + (m && m[1]));
-ok(/_maikTimedOut\(\) \{[\s\S]{0,400}SMD_MAIK_LOCAL\.cancel\(\)/.test(home), "the watchdog cancels the on-device job it gives up on");
+ok(/_maikTimedOut\(\) \{[\s\S]{0,800}SMD_MAIK_LOCAL\.cancel\(\)/.test(home), "the watchdog cancels the on-device job it gives up on");
+ok(/if \(!_maikDone && _maikLocalTurn && !_moreTime && window\.SMD_MAIK_LOCAL\.queueState\(\)\.running\) \{ _moreTime = true; _armTO\(\); return; \}/.test(home), "a local answer still being worked on gets exactly one more round");
+ok(/var _keep = _streamStarted \? _tw\.innerHTML/.test(home) && /_tw\.innerHTML = _keep \+/.test(home), "a timeout keeps the safety warning already on screen");
 
 // staged reassurance while waiting, and it is cleared on progress/finish/error
 ok(/_stageT\.push\(setTimeout/.test(home) && /Composing your answer/.test(home), "staged reassurance messages exist");

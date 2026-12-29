@@ -4933,16 +4933,32 @@ function asksOpen(q) {
     var two = [stepAnswer, sectionAnswer]; if (asksOpen(String(pkg && (pkg.asked || pkg.question) || ""))) two.reverse();
     return two[0](pkg, opts, onDelta).then(function (r) { return r || two[1](pkg, opts, onDelta); });
   }
+  // Owner 2026-12-29: Kompact V1 writes the answer itself. The page gives one line on top and checks the doses; it answers alone only when the phone is too hot or nothing usable was written.
+  function modelWrites(opts) {
+    return ((opts && opts.pack) || currentPack()) === "clinical-kompact-v1" && !!llama() && heatLevel() < 2 && !(opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length)));
+  }
+  function pageBrief(pkg, top) {
+    return loadProtocols().then(function (L0) {
+      var p = chatProtocol(pkg, L0); if (!p || !(top || EMERGENCY_PAGE.test(p.id) || URGENT[p.id])) return "";
+      return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        var plan = shortPlan(d); return plan ? urgentFirst("**" + TOP_HEAD + ": " + p.title + "**\n" + plan, pkg, L0) : "";
+      });
+    }).catch(function () { return ""; });
+  }
   function answerPlain(pkg, opts, onDelta) {
+    var writes = modelWrites(opts), brief = "", mo = writes ? Object.assign({}, opts, { _model: true, _noCard: true }) : opts;
     return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
+      var page = !!top && top.indexOf("**" + TOP_HEAD) === 0; if (!writes || top && !page) return top;
+      return pageBrief(pkg, page).then(function (b) { brief = b; if (b && onDelta) try { onDelta(b + CHECKING); } catch (e) {} return ""; });
+    }).then(function (top) {
       // For a proposed step, a page summary or a warning that only shares words with the plan comes second: of 33 such answers 8 were unsafe, 3 with the plan check (blind review, 2026-12-25).
       return top && top !== _holdTop && (top.indexOf("**" + TOP_HEAD) === 0 || top === _wordWarn) ? planOrPage(pkg, opts, onDelta).then(function (st) { return st || top; }) : top;
     }).then(function (top) {
       if (top && top.step) return top;
       // The page's own warning goes above the model's answer, never instead of it: replacing it lost the fuller answer on 5 of 228 chat questions (2026-12-22).
       if (!top) return planOrPage(pkg, opts, onDelta).then(function (st) { return st || warnTop(pkg, opts).then(function (w) {
-        var pre = w ? "**" + WARN_HEAD + ":** " + w + "\n\n" : "", od = pre && onDelta ? function (t) { return onDelta(pre + t); } : onDelta;
-        return answerBody(pkg, opts, od).then(function (r) { if (pre && r && r.text) r.text = pre + r.text; return r; });
+        var pre = (w ? "**" + WARN_HEAD + ":** " + w + "\n\n" : "") + brief, od = pre && onDelta ? function (t) { return onDelta(pre + t); } : onDelta;
+        return answerBody(pkg, mo, od).then(function (r) { if (pre && r && r.text) r.text = (r.text.indexOf("**" + TOP_HEAD) === 0 ? pre.replace(brief, "") : pre) + r.text; return r; });
       }); }).then(function (r) {
         if (!r || !r.text || r.step || (opts && (opts.mode || opts.systemOverride)) || r.text.indexOf(TOP_HEAD) >= 0) return r;
         return loadProtocols().then(function (L0) {
@@ -4951,9 +4967,11 @@ function asksOpen(q) {
         });
       });
       // A protocol answer can miss the page's own warning: heat stroke, "paracetamol given, another dose?" got the cooling plan only (Mac 2026-12-22).
-      return warnTop(pkg, opts).then(function (w) {
+      return Promise.all([warnTop(pkg, opts), loadProtocols().catch(function () { return []; })]).then(function (wl) {
+        var w = wl[0];
         // A direct rule ("Avoid a thiazide: the sodium is low") is not topped by a line that only shares words with the question ("thiazide-type diuretic first").
         if (w && top.indexOf(w.slice(0, 60)) < 0 && (top.indexOf("**" + TOP_HEAD) === 0 || !/^\*\*(?:No|Not|Avoid|Do not|Stop|Halve)\b/.test(top))) top = "**" + WARN_HEAD + ":** " + w + "\n\n" + top;
+        top = urgentFirst(top, pkg, wl[1]);
         if (onDelta) try { onDelta(top); } catch (e) {}
         return { text: top, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
       });
@@ -4984,16 +5002,21 @@ function asksOpen(q) {
      The phone wrote that answer for 77 seconds and threw it away (iPhone 2026-12-24), so the page is shown at once. */
   // "What to do" on these must not wait for the model: on a hot phone it passed the 3 minute limit for chest pain, snakebite and asthma (Pixel 9, 2026-12-29).
   var EMERGENCY_PAGE = /^(?:acute-chest-pain-assessment|stemi|nste-acs|acute-asthma-(?:adult|child)|anaphylaxis|snakebite-envenomation|scorpion-sting|status-epilepticus(?:-in-children)?|hyperkalaemia|(?:organophosphate|aluminium-phosphide|paraquat|rodenticide|dhatura|methanol)-poisoning|poisoning-general-approach|pre-eclampsia-eclampsia(?:-india)?|postpartum-haemorrhage(?:-india)?|dengue|paediatric-dehydration-diarrhoea(?:-india)?|diabetic-ketoacidosis|paediatric-dka|hypoglycaemia(?:-child)?|sepsis-septic-shock|hypertensive-emergency|acute-ischaemic-stroke|heat-stroke|copd-exacerbation|upper-gi-bleeding-nonvariceal|adult-cardiac-arrest)$/;
+  // "Sugar 450, what to give" got insulin doses with no word about DKA (Pixel 9, 2026-12-29).
+  function urgentFirst(t, pkg, L0) {
+    var K = window.SMD_MAIK_CARDS, lead = t && K && K.urgentLead && K.urgentLead[urgentId(pkg, L0)];
+    return lead && t.indexOf(lead) < 0 ? lead + "\n\n" + t : t;
+  }
   function pageDecides(pkg, opts) {
     var q = String(pkg && pkg.question || "");
-    if (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length)) || LATER_Q.test(q) && !DRUG_ASK.test(q)) return Promise.resolve("");
+    if (opts && (opts._model || opts.mode || opts.systemOverride || (opts.images && opts.images.length)) || LATER_Q.test(q) && !DRUG_ASK.test(q)) return Promise.resolve("");
     return loadProtocols().then(function (L0) {
       // A new illness later in a chat counts as a first question. The history still goes to protocolSays, which needs an earlier "pregnant".
       var h = (pkg && pkg.history) || [], alone = Object.assign({}, pkg, { history: [] }), own = chatProtocol(alone, L0), now = own && chatProtocol(pkg, L0);
       var fresh = !h.length || own && now && now.id === own.id && !h.some(function (t, i) { var b = t && t.q && chatProtocol({ question: t.q, asked: t.q, history: h.slice(0, i) }, L0); return b && b.id === own.id; });
       if (!fresh) return "";
       var ask = planQ(alone) && (NUMBER_Q.test(q) || DRUG_ASK.test(q) || own && EMERGENCY_PAGE.test(own.id));
-      return ask || own && EMERGENCY_PAGE.test(own.id) && (bareCase(alone, own) || /poisoning/.test(own.id) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 15) ? protocolSays(pkg, 0, true, true) : "";
+      return ask || own && EMERGENCY_PAGE.test(own.id) && (bareCase(alone, own) || /poisoning/.test(own.id) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 15) ? protocolSays(pkg, 0, true, true).then(function (t) { return urgentFirst(t, alone, L0); }) : "";
     }).catch(function () { return ""; });
   }
   function answerChecked(pkg, opts, onDelta) {
@@ -5019,6 +5042,12 @@ function asksOpen(q) {
       return (act ? protocolSays(pkg, act2 || whole ? 0 : 2.5, whole) : Promise.resolve("")).then(function (say) {
         return say || !none || !act ? say : protocolSays(pkg, 0, true);   // "mastitis penicillin allergy": the checks emptied the answer and the doctor got an error (Mac replay 2026-12-19)
       }).then(function (say) {
+        if (opts && opts._model && !none && r && r.text) {
+          // The model's answer stays. Its doses that match no source go, and the page's own lines follow with the checked ones.
+          var open = doseOpen(r.text) || r.text.indexOf(DOSE_LEFT_OUT) >= 0; if (!say || !open && !own) return r;
+          var mine = r.text.split("\n").filter(function (ln) { return ln.indexOf(DOSE_UNCHECKED) < 0 && ln.indexOf(DOSE_LEFT_OUT) < 0 && !(own && DOSE_IN_TEXT.test(ln)); }).join("\n").trim();
+          r.text = (bare(mine) ? "" : mine + "\n\n") + say + "\n\nReference: StewardMD Knowledge Base."; return r;
+        }
         if (say && whole) { r.text = say + "\n\nReference: StewardMD Knowledge Base."; return r; }
         if (none && say) return { text: (hot ? "The phone is too hot for MaiK to write an answer, so this is the StewardMD page.\n\n" : "") + say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (!r || !r.text) return r;
