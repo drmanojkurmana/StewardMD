@@ -127,3 +127,9 @@ test("the tour marks what needs Pro, on tools it really shows, and the Pro page 
   const said = readFileSync(new URL("../onboard-persona.js", import.meta.url), "utf8") + readFileSync(new URL("../onboard-v2.js", import.meta.url), "utf8");
   assert.ok(!/tried stays free|are yours to use/.test(said));
 });
+
+test("the welcome runs before sign-in, so the vertigo patient falls back to the light one inside the app", () => {
+  const s = readFileSync(new URL("../specialty-patient.mjs", import.meta.url), "utf8"), sh = readFileSync(new URL("../scripts/build-www.sh", import.meta.url), "utf8");
+  assert.match(s.slice(s.indexOf("export async function vertigoView")), /^[^\n]*\n[^\n]*\n[^\n]*createPatient\(\{ who: o\.who \}\)\.catch\(\(\) => createPatient\(\{ who: o\.who, light: 1 \}\)\)/);
+  assert.match(sh, /WWW\/patient" -type f ! -name 'labyrinth-1\.glb'/); // the big ones are not in the bundle
+});

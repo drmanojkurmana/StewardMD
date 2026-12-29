@@ -590,7 +590,8 @@ export function studio() {
 
 /* Otós Vertigo: the patient on the couch and the same patient's eyes. o: {who, couch, eyes: canvases, now(): eyes for this frame}. */
 export async function vertigoView(o) {
-  const P = await createPatient({ who: o.who }), G = studio(), bed = couch(), k = { side: 1, ear: null }; let now = null, blink = 2.5, base = null, canal = null; G.patient = P; G.scene.add(P.root, bed);
+  // signed out, offline or in the welcome tour: the light patient that ships inside the app
+  const P = await createPatient({ who: o.who }).catch(() => createPatient({ who: o.who, light: 1 })), G = studio(), bed = couch(), k = { side: 1, ear: null }; let now = null, blink = 2.5, base = null, canal = null; G.patient = P; G.scene.add(P.root, bed);
   const mark = new THREE.Mesh(new THREE.SphereGeometry(0.013, 20, 14), new THREE.MeshStandardMaterial({ color: '#17b49a', emissive: '#0b6b5e', roughness: 0.4 })); mark.visible = false; P.bones.head.add(mark);
   const face = () => { const r = P.read(); return { mid: P.at('eyeR').add(P.at('eyeL')).multiplyScalar(0.5), nose: V(...r.nose), crown: V(...r.crown) }; };
   // A blurred examination room behind the couch, cut to the shape of the screen, and the couch's soft shadow on the floor.
