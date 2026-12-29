@@ -758,3 +758,10 @@ Independent tickable sources, each in exactly one place (no passage repeats): St
 - `BEDSIDE` in `maik-local.js` (findings that point one way) is read only when nothing else matched. `PAGE_SWAP` corrects four known wrong pages. Add a clue only with its look-alikes in `test/maik-bedside-emergencies.test.mjs`.
 - `readable()` reads Hinglish and misspelt questions again in plain English, only when the typed words reach no page. Short words are fixed from the `MISSPELT` list, never by rule ("strike" is one letter from "stroke").
 - `doseLines()` answers a dose question from the matched page's own drug list, without the model. It stays silent for kidney, liver, pregnancy, allergy and repeat-dose questions.
+
+## Clinical Kompact V1 on Android: speed, heat, Stop (Pixel 9, 2026-12-29, branch kompact-pixel-speed)
+- `worker_pool()` in `llama_jni.cpp` keeps one set of ggml threads for the life of the process. Without it ggml starts and joins them for every token: 1.9 against 3.9 tok/s on the same warm phone. Benchmark tools make their own pool, so they never show this.
+- `apply_heat_threads()` drops to 3 writing threads at thermal status 1 and 2 at status 3, checked every 8 tokens.
+- A question never waits for the 573 MB guideline book. It downloads in the background and pauses while an answer is being written.
+- `_cancels` in `maik-local.js` counts Stops, so a stopped answer does not start its blank-answer retry. The native side does the same for runs still in the queue.
+- GOTCHA: a test build takes a live OTA bundle like any other install and then runs the live JavaScript. Check `CapacitorUpdater.current()` before measuring, and `reset()` to go back to the built-in files.

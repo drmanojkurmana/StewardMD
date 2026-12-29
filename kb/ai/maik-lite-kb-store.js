@@ -214,8 +214,11 @@
   function isNative() { var c = cap(); return !!(c && c.isNativePlatform && c.isNativePlatform()); }
   function fs() { var c = cap(); return (c && c.Plugins && c.Plugins.Filesystem) || null; }
   function fetchImpl() {
-    try { if (typeof window !== "undefined" && typeof window.CapacitorWebFetch === "function") return window.CapacitorWebFetch.bind(window); } catch (e) {}
-    return (typeof fetch !== "undefined") ? fetch : null;
+    var plain = (typeof fetch !== "undefined") ? fetch : null, web = null;
+    try { if (typeof window !== "undefined" && typeof window.CapacitorWebFetch === "function") web = window.CapacitorWebFetch.bind(window); } catch (e) {}
+    if (!web || !plain || !androidApp()) return web || plain;
+    // models.stewardmd.in refuses Android's origin (https://localhost), so a blocked request goes through the native fetch.
+    return function (u, o) { return web(u, o).catch(function () { return plain(u, o); }); };
   }
   function lget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -249,6 +252,7 @@
   function subscribe(fn) { _subs.push(fn); return function () { _subs = _subs.filter(function (f) { return f !== fn; }); }; }
   function state() { return _state; }
 
+  function answering() { try { return document.body.classList.contains("maik-local-busy"); } catch (e) { return false; } }
   /** Download one file in 2 MB ranges, resuming a partial file. report(bytesOfThisFile) drives the overall progress. */
   function downloadFile(F, fx, f, report, isCancelled) {
     var url = "https://models.stewardmd.in/maik/" + f.name;
@@ -266,6 +270,8 @@
       function step(offset) {
         if (isCancelled()) throw new Error("cancelled");
         if (offset >= f.bytes) return Promise.resolve();
+        // Questions never wait for the guideline book, so its download can wait while the phone writes an answer.
+        if (BOOK === BOOKS.guide1 && answering()) return new Promise(function (r) { setTimeout(r, 1000); }).then(function () { return step(offset); });
         var end = Math.min(offset + CHUNK_BYTES, f.bytes) - 1;
         return chunk(offset, end, 1).then(function (r) {
           if (!r || (r.status !== 206 && r.status !== 200)) throw new Error("download failed (" + (r && r.status) + ")");

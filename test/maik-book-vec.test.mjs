@@ -100,3 +100,8 @@ test("topRows never throws: no fetch, broken embedder or bad meta all resolve to
     assert.equal(await V.topRows("q", 5, null), null, "404");
   } finally { if (prev === undefined) delete globalThis.window; else globalThis.window = prev; }
 });
+
+test("queryVec with force and no search pack resolves to null, so the answer goes on without meaning search", async () => {
+  const V = fresh();
+  assert.equal(await withWindow({ localStorage: ls({}) }, () => V.queryVec("gout in CKD", { force: true })), null);
+});

@@ -7695,7 +7695,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
        * The replies are deliberately ONE short line. The old version was a scripted paragraph listing
        * everything MaiK could do, which is what made it read as a bot rather than an assistant.
        */
-      if (byeHit || (casualHit && toks.length <= 8 && greetOnly)) {
+      // "Hu" for "Hi" (Pixel 9, 2026-12-29): the on-device list of mistyped hellos, so it needs no model call either.
+      var slip = toks.length === 1 && !!(window.SMD_MAIK_LOCAL && SMD_MAIK_LOCAL.isGreeting && SMD_MAIK_LOCAL.isGreeting(q));
+      if (byeHit || (casualHit && toks.length <= 8 && (greetOnly || slip))) {
         // On-device used to be exempted ("free and offline: let it answer in its own voice"). Owner
         // transcripts 2026-09-19: MaiK Lite took 7 to 9 s to say hello, wrapped in the clinical
         // disclaimer and answer chips, and MAiK Cortex answered "Hi" with a leaked training template
@@ -9481,15 +9483,19 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // buffers it) — the answer is fetched whole then typed out — so nothing lands until the end and the
       // ceiling must comfortably cover a cold Vertex/KB start + a full grounded answer. The old fixed 40s
       // nuked in-flight answers ("took too long" WHILE it was still generating). Fires only if truly stuck.
-      var _timedOut = false;
+      var _timedOut = false, _moreTime = false;
       function _maikTimedOut() {
+        // A hot phone can need more than 3 minutes to read the prompt. While the model is working, the answer gets one more round.
+        try { if (!_maikDone && _maikLocalTurn && !_moreTime && window.SMD_MAIK_LOCAL.queueState().running) { _moreTime = true; _armTO(); return; } } catch (e) {}
         if (_maikDone) return; _maikDone = true; _timedOut = true; _clearStages(); _fsResume();
         // Cancel the on-device job too: left running it kept burning battery, and "Tap to retry" queued
         // behind it on the engine's single queue (audit T13).
         try { if (_maikLocalTurn && window.SMD_MAIK_LOCAL && window.SMD_MAIK_LOCAL.cancel) window.SMD_MAIK_LOCAL.cancel(); } catch (e) {}
         try {
           var _tw = _live();
-          _tw.innerHTML = '<div class="maik-welcome">MaiK took too long to respond. The knowledge search may be busy. <a href="#" class="maik-retry" style="color:var(--mk-teal,#0e6e63);font-weight:700;text-decoration:none">Tap to retry</a></div>';
+          // Text already on screen stays: this message wiped "Do not give amoxicillin: this patient has a penicillin allergy" (Pixel 9, 2026-12-29).
+          var _keep = _streamStarted ? _tw.innerHTML.replace("Checking the Knowledge Base for more...", "") : "";
+          _tw.innerHTML = _keep + '<div class="maik-welcome">MaiK took too long to respond. The knowledge search may be busy. <a href="#" class="maik-retry" style="color:var(--mk-teal,#0e6e63);font-weight:700;text-decoration:none">Tap to retry</a></div>';
           try { _tw.removeAttribute("data-mg"); } catch (e) {}
           _persist();
           var _rl = _tw.querySelector(".maik-retry");

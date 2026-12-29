@@ -85,9 +85,9 @@ public class LlamaPlugin extends Plugin {
         try {
             getContext().registerComponentCallbacks(new android.content.ComponentCallbacks2() {
                 @Override public void onConfigurationChanged(android.content.res.Configuration c) {}
-                @Override public void onLowMemory() { engine.releaseEmbed(); }
+                @Override public void onLowMemory() { worker.execute(engine::releaseEmbed); }
                 @Override public void onTrimMemory(int level) {
-                    if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) engine.releaseEmbed();
+                    if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) worker.execute(engine::releaseEmbed);
                 }
             });
         } catch (Throwable ignore) {}
@@ -200,6 +200,32 @@ public class LlamaPlugin extends Plugin {
         }, "llama-verify").start();
     }
 
+    private static final long REPACK_SPARE = 3L << 30;
+
+    /** Free + reclaimable bytes, or 0 when Android will not say. */
+    private long availMem() {
+        try {
+            android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+            ((android.app.ActivityManager) getContext().getSystemService(android.content.Context.ACTIVITY_SERVICE)).getMemoryInfo(mi);
+            return mi.availMem;
+        } catch (Throwable t) { return 0; }
+    }
+
+    /** Raised by every cancel, so a run still waiting on the worker knows it was stopped before it started. */
+    private final java.util.concurrent.atomic.AtomicInteger cancels = new java.util.concurrent.atomic.AtomicInteger();
+
+    private void cancelRuns() {
+        cancels.incrementAndGet();
+        engine.cancel();
+    }
+
+    /** On the worker, before a run: true when it was cancelled while queued. Clear first, then check, so a cancel
+     *  landing in between is still seen by the token loop. */
+    private boolean cancelledWhileQueued(int queuedAt) {
+        if (engine.isAvailable()) LlamaNative.clearCancel();
+        return cancels.get() != queuedAt;
+    }
+
     /** Is on-device inference possible on this build/ABI at all? Cheap, synchronous. */
     @PluginMethod
     public void available(PluginCall call) {
@@ -261,20 +287,26 @@ public class LlamaPlugin extends Plugin {
         // Prefill knobs. Defaults chosen by measurement on a Pixel 9 (see docs/MAIK_OFFLINE_RUNBOOK).
         final int nBatch = call.getInt("nBatch", 512);
         final int nUbatch = call.getInt("nUbatch", 512);
-        final int nThreadsBatch = call.getInt("nThreadsBatch", Runtime.getRuntime().availableProcessors());
+        final int nThreadsBatch = call.getInt("nThreadsBatch", readThreads());
         // Perf plan (2026-09-21): q8_0 KV + flash attention (default on), and the optional
         // speculative-decoding draft. See LlamaEngine.load.
         final boolean kvQ8 = Boolean.TRUE.equals(call.getBoolean("kvQ8", true));
         final boolean flashAttn = Boolean.TRUE.equals(call.getBoolean("flashAttn", true));
         final String draftPath = call.getString("draftPath", "");
+        final Boolean repackOpt = call.getBoolean("repack");   // absent = decide by free memory, below
         android.util.Log.i("LlamaPlugin", "load: queued " + path);
         worker.execute(() -> {
             try {
-                engine.load(path, nCtx, nThreads, nBatch, nUbatch, nThreadsBatch, kvQ8, flashAttn, draftPath);
+                // Repacked weights read the prompt about 1.6x faster but are a private copy of the whole file, and the copy
+                // adds about 9 s to the load. Only when the phone keeps REPACK_SPARE free after it.
+                final boolean repack = repackOpt != null ? repackOpt
+                    : availMem() > new java.io.File(path).length() + REPACK_SPARE;
+                engine.load(path, nCtx, nThreads, nBatch, nUbatch, nThreadsBatch, kvQ8, flashAttn, draftPath, repack);
                 android.util.Log.i("LlamaPlugin", "load: resolving");
                 call.resolve(new JSObject().put("loaded", true).put("nCtx", nCtx).put("nThreads", nThreads)
                     .put("nBatch", nBatch).put("nUbatch", nUbatch).put("nThreadsBatch", nThreadsBatch)
-                    .put("kvQ8", kvQ8).put("flashAttn", flashAttn).put("draft", draftPath != null && !draftPath.isEmpty()));
+                    .put("kvQ8", kvQ8).put("flashAttn", flashAttn).put("repack", repack)
+                    .put("draft", draftPath != null && !draftPath.isEmpty()));
             } catch (LlamaException e) {
                 emitError(e);
                 call.reject(e.detail, e.err.code);
@@ -353,7 +385,9 @@ public class LlamaPlugin extends Plugin {
         final boolean stream = call.getBoolean("stream", true);
         final String[] arrPaths = paths.toArray(new String[0]);
 
+        final int queuedAt = cancels.get();
         worker.execute(() -> {
+            if (cancelledWhileQueued(queuedAt)) { call.resolve(new JSObject().put("text", "").put("ms", 0)); return; }
             long t0 = System.currentTimeMillis();
             startThermalWatch();
             try {
@@ -392,7 +426,9 @@ public class LlamaPlugin extends Plugin {
         // when a choice is not one token.
         final JSObject pick = call.getObject("pick", null);
 
+        final int queuedAt = cancels.get();
         worker.execute(() -> {
+            if (cancelledWhileQueued(queuedAt)) { call.resolve(new JSObject().put("text", "").put("ms", 0)); return; }
             long t0 = System.currentTimeMillis();
             startThermalWatch();
             try {
@@ -479,14 +515,14 @@ public class LlamaPlugin extends Plugin {
     /** Stop the running generation; generate() still resolves with the partial text. */
     @PluginMethod
     public void cancel(PluginCall call) {
-        engine.cancel();
+        cancelRuns();
         call.resolve();
     }
 
     /** Free the model + context. The JS side calls this on app pause to survive backgrounding. */
     @PluginMethod
     public void release(PluginCall call) {
-        engine.cancel();
+        cancelRuns();
         worker.execute(() -> {
             engine.release();
             call.resolve(new JSObject().put("released", true));
@@ -530,7 +566,7 @@ public class LlamaPlugin extends Plugin {
 
     /** cancel() + release() queued behind it on the worker, then the released-on-our-own event (T60). */
     private void cancelAndRelease() {
-        engine.cancel();
+        cancelRuns();
         worker.execute(() -> {
             engine.release();
             notifyListeners("llamaReleased", new JSObject().put("reason", "background"));
@@ -549,5 +585,13 @@ public class LlamaPlugin extends Plugin {
     private int defaultThreads() {
         int cores = Runtime.getRuntime().availableProcessors();
         return Math.max(2, Math.min(4, cores / 2));
+    }
+
+    /**
+     * Threads for reading the prompt. Two cores stay free for the screen: on a Pixel 9 six threads read as fast as eight
+     * (17.0 against 18.1 tok/s cool, 13.8 against 13.2 warm) for 14 to 32% less processor time (2026-12-29).
+     */
+    private int readThreads() {
+        return Math.max(defaultThreads(), Runtime.getRuntime().availableProcessors() - 2);
     }
 }

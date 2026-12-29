@@ -69,7 +69,7 @@ public final class LlamaEngine {
 
     /** Full form: nBatch/nUbatch/nThreadsBatch drive PREFILL cost (0 = library default). */
     public void load(String path, int nCtx, int nThreads, int nBatch, int nUbatch, int nThreadsBatch) throws LlamaException {
-        load(path, nCtx, nThreads, nBatch, nUbatch, nThreadsBatch, true, true, null);
+        load(path, nCtx, nThreads, nBatch, nUbatch, nThreadsBatch, true, true, null, false);
     }
 
     /**
@@ -78,7 +78,7 @@ public final class LlamaEngine {
      * names a same-tokeniser draft for speculative decoding; a missing or incompatible draft is skipped.
      */
     public void load(String path, int nCtx, int nThreads, int nBatch, int nUbatch, int nThreadsBatch,
-                     boolean kvQ8, boolean flashAttn, String draftPath) throws LlamaException {
+                     boolean kvQ8, boolean flashAttn, String draftPath, boolean repack) throws LlamaException {
         if (!LlamaNative.isAvailable()) throw new LlamaException(LlamaErr.UNSUPPORTED_ARCHITECTURE, "libllama_jni.so missing for this ABI");
         File f = new File(path);
         if (!f.exists() || f.length() == 0) throw new LlamaException(LlamaErr.MODEL_MISSING, "no model at the given path");
@@ -91,7 +91,7 @@ public final class LlamaEngine {
             LlamaNative.initBackend();
 
             // n_gpu_layers = 0: Android has no usable offload path here, the tuned CPU kernels are it.
-            model = LlamaNative.loadModel(path, 0);
+            model = LlamaNative.loadModel(path, 0, repack);
             if (model == 0) throw new LlamaException(LlamaErr.MODEL_CORRUPTED, "model failed to load");
 
             ctx = LlamaNative.newContext(model, nCtx > 0 ? nCtx : DEFAULT_N_CTX, Math.max(1, nThreads),
@@ -103,7 +103,7 @@ public final class LlamaEngine {
             loadedPath = path;
 
             if (wantDraft != null) {
-                long dm = LlamaNative.loadModel(wantDraft, 0);
+                long dm = LlamaNative.loadModel(wantDraft, 0, repack);
                 if (dm != 0 && LlamaNative.vocabCompatible(model, dm)) {
                     long dc = LlamaNative.newContext(dm, nCtx > 0 ? nCtx : DEFAULT_N_CTX, Math.max(1, nThreads),
                                                      nBatch, nUbatch, nThreadsBatch, kvQ8, flashAttn);
@@ -115,7 +115,7 @@ public final class LlamaEngine {
                 }
             }
             Log.i(TAG, "model loaded, n_ctx=" + (nCtx > 0 ? nCtx : DEFAULT_N_CTX) + " threads=" + nThreads
-                + " kvQ8=" + kvQ8 + " flashAttn=" + flashAttn + " draft=" + (draftCtx != 0));
+                + " kvQ8=" + kvQ8 + " flashAttn=" + flashAttn + " draft=" + (draftCtx != 0) + " repack=" + repack);
         }
     }
 
@@ -273,14 +273,15 @@ public final class LlamaEngine {
                 throw new LlamaException(LlamaErr.LOW_MEMORY, "not enough free memory for the embedding model");
             LlamaNative.initBackend();
             // n_gpu_layers = 0: CPU-only; keeps no GPU buffers beside the chat model.
-            embedModel = LlamaNative.loadModel(path, 0);
+            embedModel = LlamaNative.loadModel(path, 0, false);
             if (embedModel == 0) throw new LlamaException(LlamaErr.MODEL_CORRUPTED, "embedding model failed to load");
             loadedEmbedPath = path;
         }
         return embedModel;
     }
 
-    /** Drop the embedding model (memory pressure). The chat model is untouched. */
+    /** Drop the embedding model (memory pressure). The chat model is untouched. Call on the plugin's worker thread only:
+     *  embed() reads the model there without the lock, so a free from another thread is a use-after-free. */
     public void releaseEmbed() {
         synchronized (lock) {
             if (embedModel != 0) { LlamaNative.freeModel(embedModel); embedModel = 0; }

@@ -131,12 +131,15 @@
    * "hi rx of uti" must NOT match. test/maik-greeting-route.test.mjs guards exactly that: a greeting
    * carrying a real question routes clinical, and a narrow keyword allow-list once broke it. */
   var GREET_HEAD = /^(hi+|hey+|hello+|helo|yo|hiya|namaste|namaskar|salaam|salam|greetings|good|morning|evening)$/;
+  var HELLO_SLIP = /^[Hh](?:u|ii+|ai|lo|lw|elo|ell|wllo)[.!]*$/;   // a mistyped hi or hello, alone
   var GREET_TAIL = /^(morning|afternoon|evening|day|there|maik|doctor|doc|sir|madam|mate|again)$/;
   // "thanks" in a hypercalcaemia chat was answered with a spinal MRI (Mac, 2026-12-25). Every word must be thanks or goodbye.
   var THANKS = /^(?:ok(?:ay)?\s+|great\s+|got it\s+)?(?:thanks?(?:\s*(?:you|u))?|thankyou|thx|ty|dhanyava+d|shukriya|bye|good\s*night)(?:\s+(?:a lot|so much|very much|maik|doctor|doc|sir|madam|bye|again|for (?:the |your )?help))*$/;
   function isThanks(q) { return THANKS.test(String(q == null ? "" : q).toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim()); }
   function isGreeting(q) {
     if (isThanks(q)) return true;
+    // "Hu" for "Hi" was answered as a drug, "recombinant human G-CSF" (Pixel 9, 2026-12-29). "HU" in capitals stays clinical.
+    if (HELLO_SLIP.test(String(q == null ? "" : q).trim())) return true;
     var toks = String(q == null ? "" : q).toLowerCase().replace(/[^a-z\s']/g, " ").split(/\s+/).filter(Boolean);
     if (!toks.length || toks.length > 3) return false;
     if (!GREET_HEAD.test(toks[0])) return false;
@@ -1724,6 +1727,11 @@
     // evidence is 3 pages, each cut to the sentences that answer the question (TRIM_CHARS).
     var GUIDE = !!KB.GUIDE, TK = GUIDE ? 3 : RAG.TOPK;   // 539-question exam, 2026-12-18: 3 pages 79.0%, 4 pages 78.5%, 5 pages 77.4%
     var PICK = GUIDE ? 20 : TK * 4;   // candidates the rerank chooses from
+    // The guideline book is 573 MB: fetch it in the background and answer now. Waiting here cost 24 s a question (Pixel 9, 2026-12-29).
+    if (GUIDE && !(KB.sourcesOn && KB.sourcesOn()) && KB.installedCached && !KB.installedCached()) {
+      if (KB.ensure) KB.ensure().catch(function () {});
+      return Promise.resolve(null);
+    }
     var useVec = (GUIDE || (!rt.length && heatLevel() === 0)) && !!(BV && BV.available());   // hot: the add-on meaning search is skipped (the guideline book keeps it, it is built for it)
     return (KB.sourcesOn && KB.sourcesOn() && KB.loadSources ? KB.loadSources(RAG) : KB.loadBook(RAG)).then(function (bk) {
       if (!useVec) return [bk, null];
@@ -2275,7 +2283,7 @@
     // "breathing normally", "wheeze absent", "throat clear": a normal finding is not a sign (review of PR 3182, 2026-12-21).
     var NORMAL_SIGN = /\b(?:breath\w*|wheez\w*|stridor|chest|voice|throat|tongue|swallow\w*|bp|blood pressure|spo2|sats?|vitals)\b(?:\s+(?:is|was|are|were|sounds?|entry|completely|totally|fully|quite|all|seems?|looks?))*\s*[:=-]?\s*(?:normal\w*|absent|nil|negative|clear|fine|ok|okay|comfortabl\w*|stable|not present|unaffected|intact)\b/gi;
     // "Silent chest, spo2 86" got the long-term asthma page, and an MI in someone with an old stroke got the stroke page (2026-12-20).
-    if (p && p.id === "asthma-long-term-management" && /\b(?:silent chest|cyanos\w*|(?:can ?not|can'?t|unable to) (?:speak|talk|complete)|spo2 ?(?:is |of )?(?:[5-8]\d|9[01])|acute severe|exhaust\w*|accessory)\b/i.test(sickQ)) p = byId(child ? "acute-asthma-child" : "acute-asthma-adult") || p;
+    if (p && p.id === "asthma-long-term-management" && /\b(?:silent chest|cyanos\w*|(?:can ?not|can'?t|unable to) (?:speak|talk|complete)|spo2 ?(?:is |of )?(?:[5-8]\d|9[01])|acute severe|exhaust\w*|accessory)\b/i.test(sickQ) || p && p.id === "asthma-long-term-management" && CANT_BREATHE.test(q) && !/\b(?:prevent\w*|controller|preventer|step (?:up|down)|between attacks|per (?:week|month)|every (?:day|night))\b/i.test(q)) p = byId(child ? "acute-asthma-child" : "acute-asthma-adult") || p;
     if (!child && (!p || p.id === "acute-ischaemic-stroke") && /\b(?:anterior|inferior|lateral|posterior) (?:wall )?mi\b|\bstemi\b/i.test(sickQ) && !/\b(?:nstemi|old|previous|past|prior|last (?:month|year)|h\/o|(?:19|20)\d\d)\b[^.,;?]{0,12}\b(?:mi|stemi)\b|\b(?:mi|stemi)\b[^.,;?]{0,12}\b(?:(?:days?|wks?|weeks?|months?|years?|yrs?) (?:back|ago)|(?:19|20)\d\d)\b|\b(?:droop\w*|slurr\w*|aphasi\w*|hemipleg\w*)\b/i.test(sickQ)) p = byId("stemi") || p;
     // BP 240/130 with blurred vision was answered from the scleroderma page.
     var hiBp = /\b(1[89]\d|2\d\d) ?\/ ?(\d{2,3})\b/.exec(sickQ);
@@ -2566,6 +2574,7 @@
     { id: "sepsis-septic-shock", a: 1, all: [/\b(?:fever\w*|febrile|infect\w*|septic|rigors?)\b/, /\bbp ?(?:is |of )?[4-8]\d ?\/|\blactate ?(?:is |of )?(?:[4-9]|1\d)\b/], not: /\b(?:dose|pregnan\w*|deliver\w*|post ?partum|bleed\w*|trauma|rta|snake|bite|sting|dengue|platelets?|malaria|chest pain|anaphyla\w*|steroids?|chemo\w*|neutrop\w*|rash|hives)\b/ },
     { id: "self-harm-and-suicide-risk", all: [/\bsuicidal\b|\bwants? to (?:die|end (?:his|her) life|kill (?:him|her)self)\b/], not: /\b(?:tablets?|consum\w*|ingest\w*|poison\w*|overdos\w*|hanging|hanged|drank|swallow\w*|cut)\b/ }
   ];
+  var CANT_BREATHE = /\bnot (?:able to )?breath\w*|\b(?:can'?t|cannot|can not|unable to) breathe?\b|\bbreathless\w*|\bgasping\b|\bhaving an? (?:asthma )?attack\b/i;
   var PAGE_SWAP = [   // [page picked, findings that move it, unless, page to use, 1 = children only, 1 = opens on its first steps]
     [/^hypertension-management/, /\b(?:pregnan\w*|antenatal|\d{1,2} ?(?:weeks?|wks?) (?:pregnan\w*|gestation))\b/i, /\b(?:not pregnant|planning|post ?partum|pre-?eclamp\w*|eclamp\w*)\b/i, "chronic-hypertension-in-pregnancy"],
     [/^(?:bradycardia-with-pulse|tachycardia-with-pulse|hypertension-)/, /(?=[\s\S]*\b(?:amlodipine|verapamil|diltiazem|nifedipine|cilnidipine|\w+olol)\b)[\s\S]*\b(?:overdos\w*|consumed|ingested|swallowed|(?:took|taken) (?:[1-9]\d|a strip|whole strip))\b/i, null, "beta-blocker-and-calcium-blocker-overdose", 0, 1],
@@ -3166,8 +3175,10 @@
   function noteHeat(perf) { var st = perf && (perf.thermalEnd || perf.thermalStart); if (st) _heat = { state: String(st), at: Date.now() }; }
   function heatLevel() {
     var age = Date.now() - _heat.at;
-    if (_heat.state === "critical" && age < 180000) return 2;
-    if ((_heat.state === "serious" || _heat.state === "critical") && age < 300000) return 1;
+    // iPhone says "serious"; Android says "severe", then "critical", "emergency", "shutdown". Android's "severe" was never matched.
+    var stop = /^(?:critical|emergency|shutdown)$/.test(_heat.state);
+    if (stop && age < 180000) return 2;
+    if ((stop || /^(?:serious|severe)$/.test(_heat.state)) && age < 300000) return 1;
     return 0;
   }
   var TOO_HOT = "Your phone is too hot for MaiK to answer on the phone right now. Give it a few minutes away from the charger, or use MaiK Edge meanwhile.";
@@ -4579,7 +4590,7 @@
       return { x: x, i: i, s: named.some(function (w) { return foldSp(x.name + " " + (x.notes || "") + " " + x.dose).indexOf(w) >= 0; }) || (noIv && /\b(?:im|intranasal|buccal|intramusc\w*)\b/i.test(x.name + " " + x.dose)) ? 1 : 0 };
     }).sort(function (a, b) { return b.s - a.s || a.i - b.i; }).map(function (y) { return y.x; }).slice(0, 4).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); })).filter(function (t, i, a) { return a.indexOf(t) === i; });
   }
-  function protocolSays(pkg, sure, whole) {
+  function protocolSays(pkg, sure, whole, fresh) {   // fresh: a new problem later in the chat also opens with the page's summary
     return loadProtocols().then(function (L0) {
       var p = chatProtocol(pkg, L0);
       if (!p || typeof fetch !== "function" || !(whole || bedside(pkg, { passages: [{ protocol: p.id }] }))) return "";
@@ -4592,7 +4603,7 @@
         if (!sure && L1.length) L1 = emergencyLine(d).concat(L1).filter(function (t, i, a) { return a.indexOf(t) === i; });
         // "Give empirical treatment" for an eschar got two lines about doxycycline and no dose (Mac replay 2026-12-19).
         if (!whole && !sure && RX_Q.test(String(pkg && pkg.question || "")) && !L1.some(function (t) { return DOSE_IN_TEXT.test(t); })) L1 = L1.slice(0, 2).concat((d.drugs || []).slice(0, 2).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); }));
-        var plan = !((pkg && pkg.history) || []).length ? shortPlan(d) : "";
+        var plan = fresh || !((pkg && pkg.history) || []).length ? shortPlan(d) : "";
         var list = L1.map(function (t) { return "- " + t; }).join("\n");
         if (sure) return list ? "**" + TOP_HEAD + ": " + p.title + "**\n" + list + (plan ? "\n\n" + plan.trim() : "") : "";   // the act-now line stays first
         return list || plan ? "**" + TOP_HEAD + ": " + p.title + "**\n" + plan + list : "";
@@ -4668,7 +4679,7 @@
     var hit = ALLERGY.filter(function (a) { a.who.lastIndex = 0; return a.who.test(t); }); if (!hit.length) return null;
     var lines = [], drugs = [];
     hit.forEach(function (a) {
-      var m = a.drugs.exec(q.replace(no, " ").replace(a.who, " ")); if (!m && !ABOUT_PATIENT.test(t)) return;   // "how is penicillin allergy tested?" is not about a patient
+      var m = a.drugs.exec(q.replace(no, " ").replace(a.who, " ")); if (!m && !ABOUT_PATIENT.test(t) && !/\b(?:adult|man|woman|male|female|lady|boy|girl|icu|admitted)\b/i.test(t)) return;   // "how is penicillin allergy tested?" is not about a patient
       lines.push(m ? "- **No. Do not give " + m[0].toLowerCase().replace(/^nsaid/, "NSAID") + ": this patient has " + (/^a/.test(a.n) ? "an " : "a ") + a.n + " allergy.** The same goes for " + a.all + ", unless the allergy has been ruled out." + a.more : "- **" + a.n.charAt(0).toUpperCase() + a.n.slice(1) + " allergy:** do not give " + a.all + ", unless the allergy has been ruled out." + a.more); drugs.push(a.drugs);
     });
     return lines.length ? { lines: lines, drugs: drugs } : null;
@@ -4686,7 +4697,12 @@
   var SHORT = { genta: "gentamicin", amox: "amoxicillin", amoxy: "amoxicillin", piptaz: "piperacillin-tazobactam", diclo: "diclofenac", cotrim: "co-trimoxazole", amlod: "amlodipine", dilt: "diltiazem", metop: "metoprolol", amio: "amiodarone", hydrocort: "hydrocortisone", vanco: "vancomycin", ceftri: "ceftriaxone",
     azithro: "azithromycin", clinda: "clindamycin", dexa: "dexamethasone", mtx: "methotrexate", ntg: "nitroglycerin", lmwh: "enoxaparin", cbz: "carbamazepine", vpa: "valproate", inh: "isoniazid", clexan: "enoxaparin", pcm: "paracetamol", chb: "complete heart block", pheo: "phaeochromocytoma" };
   var DRUG_SLIPS = { metfromin: "metformin", metformine: "metformin", pencillin: "penicillin", penicilin: "penicillin", pencilin: "penicillin", penicillen: "penicillin", primaqin: "primaquine", physostigmin: "physostigmine", sorbitrte: "sorbitrate" };
+  // Whole words only, and none of these is a word of its own. "Penicilin alergy, giv amoxycilin" got no allergy warning (Pixel 9, 2026-12-29).
+  var TYPOS = { wat: "what", wht: "what", wich: "which", wch: "which", giv: "give", snak: "snake", injecton: "injection", injction: "injection", astma: "asthma", asthama: "asthma", breething: "breathing", brething: "breathing", breathng: "breathing",
+    feaver: "fever", fevr: "fever", platlet: "platelet", platlets: "platelets", platelat: "platelet", platelats: "platelets", symtoms: "symptoms", symtom: "symptom", symptms: "symptoms", toung: "tongue", tounge: "tongue", alergy: "allergy", allergi: "allergy", alergic: "allergic", losse: "loose", pregnent: "pregnant", pregnet: "pregnant",
+    hedache: "headache", headach: "headache", throte: "throat", tablit: "tablet", tablits: "tablets", sweting: "sweating", stoping: "stopping", poisning: "poisoning", insectiside: "insecticide", tretment: "treatment", treatmnt: "treatment", comming: "coming", nifidipine: "nifedipine", nifidipin: "nifedipine", amoxycilin: "amoxicillin", amoxicilin: "amoxicillin" };
   function spelled(t) {
+    t = String(t == null ? "" : t).replace(/\b[a-z]{3,}\b/gi, function (w) { return Object.prototype.hasOwnProperty.call(TYPOS, w.toLowerCase()) ? TYPOS[w.toLowerCase()] : w; });
     t = String(t == null ? "" : t).replace(/\bpip[ -]taz\w*/gi, "piperacillin-tazobactam").replace(/\b(?:s\.? ?)?cr(?:eat)? (?=\d(?:\.\d+)?\b(?! ?(?:g|mg|ml|cl)\b))/gi, "creatinine ").replace(/\b[a-z]+\b/gi, function (w) { return Object.prototype.hasOwnProperty.call(DRUG_SLIPS, w.toLowerCase()) ? DRUG_SLIPS[w.toLowerCase()] : w; });
     try {   // the app's own strict spelling matcher: six letters or more, same first letter, one slip (two in long names)
       var hits = window.SMD_DRUGLINK.find(t, { fuzzy: true }).filter(function (h) { return h.fuzzy && !/^[a-z]+(?:e|es|s)$/i.test(h.text) || h.fuzzy && String(h.generic).length > 8; });
@@ -4917,16 +4933,32 @@ function asksOpen(q) {
     var two = [stepAnswer, sectionAnswer]; if (asksOpen(String(pkg && (pkg.asked || pkg.question) || ""))) two.reverse();
     return two[0](pkg, opts, onDelta).then(function (r) { return r || two[1](pkg, opts, onDelta); });
   }
+  // Owner 2026-12-29: Kompact V1 writes the answer itself. The page gives one line on top and checks the doses; it answers alone only when the phone is too hot or nothing usable was written.
+  function modelWrites(opts) {
+    return ((opts && opts.pack) || currentPack()) === "clinical-kompact-v1" && !!llama() && heatLevel() < 2 && !(opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length)));
+  }
+  function pageBrief(pkg, top) {
+    return loadProtocols().then(function (L0) {
+      var p = chatProtocol(pkg, L0); if (!p || !(top || EMERGENCY_PAGE.test(p.id) || URGENT[p.id])) return "";
+      return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        var plan = shortPlan(d); return plan ? urgentFirst("**" + TOP_HEAD + ": " + p.title + "**\n" + plan, pkg, L0) : "";
+      });
+    }).catch(function () { return ""; });
+  }
   function answerPlain(pkg, opts, onDelta) {
+    var writes = modelWrites(opts), brief = "", mo = writes ? Object.assign({}, opts, { _model: true, _noCard: true }) : opts;
     return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
+      var page = !!top && top.indexOf("**" + TOP_HEAD) === 0; if (!writes || top && !page) return top;
+      return pageBrief(pkg, page).then(function (b) { brief = b; if (b && onDelta) try { onDelta(b + CHECKING); } catch (e) {} return ""; });
+    }).then(function (top) {
       // For a proposed step, a page summary or a warning that only shares words with the plan comes second: of 33 such answers 8 were unsafe, 3 with the plan check (blind review, 2026-12-25).
       return top && top !== _holdTop && (top.indexOf("**" + TOP_HEAD) === 0 || top === _wordWarn) ? planOrPage(pkg, opts, onDelta).then(function (st) { return st || top; }) : top;
     }).then(function (top) {
       if (top && top.step) return top;
       // The page's own warning goes above the model's answer, never instead of it: replacing it lost the fuller answer on 5 of 228 chat questions (2026-12-22).
       if (!top) return planOrPage(pkg, opts, onDelta).then(function (st) { return st || warnTop(pkg, opts).then(function (w) {
-        var pre = w ? "**" + WARN_HEAD + ":** " + w + "\n\n" : "", od = pre && onDelta ? function (t) { return onDelta(pre + t); } : onDelta;
-        return answerBody(pkg, opts, od).then(function (r) { if (pre && r && r.text) r.text = pre + r.text; return r; });
+        var pre = (w ? "**" + WARN_HEAD + ":** " + w + "\n\n" : "") + brief, od = pre && onDelta ? function (t) { return onDelta(pre + t); } : onDelta;
+        return answerBody(pkg, mo, od).then(function (r) { if (pre && r && r.text) r.text = (r.text.indexOf("**" + TOP_HEAD) === 0 ? pre.replace(brief, "") : pre) + r.text; return r; });
       }); }).then(function (r) {
         if (!r || !r.text || r.step || (opts && (opts.mode || opts.systemOverride)) || r.text.indexOf(TOP_HEAD) >= 0) return r;
         return loadProtocols().then(function (L0) {
@@ -4935,9 +4967,11 @@ function asksOpen(q) {
         });
       });
       // A protocol answer can miss the page's own warning: heat stroke, "paracetamol given, another dose?" got the cooling plan only (Mac 2026-12-22).
-      return warnTop(pkg, opts).then(function (w) {
+      return Promise.all([warnTop(pkg, opts), loadProtocols().catch(function () { return []; })]).then(function (wl) {
+        var w = wl[0];
         // A direct rule ("Avoid a thiazide: the sodium is low") is not topped by a line that only shares words with the question ("thiazide-type diuretic first").
         if (w && top.indexOf(w.slice(0, 60)) < 0 && (top.indexOf("**" + TOP_HEAD) === 0 || !/^\*\*(?:No|Not|Avoid|Do not|Stop|Halve)\b/.test(top))) top = "**" + WARN_HEAD + ":** " + w + "\n\n" + top;
+        top = urgentFirst(top, pkg, wl[1]);
         if (onDelta) try { onDelta(top); } catch (e) {}
         return { text: top, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
       });
@@ -4966,10 +5000,24 @@ function asksOpen(q) {
   }
   /* A dose or "which drug" question about a plan our page holds ends as the page's own text whatever the model writes (whole, below).
      The phone wrote that answer for 77 seconds and threw it away (iPhone 2026-12-24), so the page is shown at once. */
+  // "What to do" on these must not wait for the model: on a hot phone it passed the 3 minute limit for chest pain, snakebite and asthma (Pixel 9, 2026-12-29).
+  var EMERGENCY_PAGE = /^(?:acute-chest-pain-assessment|stemi|nste-acs|acute-asthma-(?:adult|child)|anaphylaxis|snakebite-envenomation|scorpion-sting|status-epilepticus(?:-in-children)?|hyperkalaemia|(?:organophosphate|aluminium-phosphide|paraquat|rodenticide|dhatura|methanol)-poisoning|poisoning-general-approach|pre-eclampsia-eclampsia(?:-india)?|postpartum-haemorrhage(?:-india)?|dengue|paediatric-dehydration-diarrhoea(?:-india)?|diabetic-ketoacidosis|paediatric-dka|hypoglycaemia(?:-child)?|sepsis-septic-shock|hypertensive-emergency|acute-ischaemic-stroke|heat-stroke|copd-exacerbation|upper-gi-bleeding-nonvariceal|adult-cardiac-arrest)$/;
+  // "Sugar 450, what to give" got insulin doses with no word about DKA (Pixel 9, 2026-12-29).
+  function urgentFirst(t, pkg, L0) {
+    var K = window.SMD_MAIK_CARDS, lead = t && K && K.urgentLead && K.urgentLead[urgentId(pkg, L0)];
+    return lead && t.indexOf(lead) < 0 ? lead + "\n\n" + t : t;
+  }
   function pageDecides(pkg, opts) {
     var q = String(pkg && pkg.question || "");
-    if (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length)) || !planQ(pkg) || !(NUMBER_Q.test(q) || DRUG_ASK.test(q)) || LATER_Q.test(q) && !DRUG_ASK.test(q)) return Promise.resolve("");
-    return protocolSays(pkg, 0, true).catch(function () { return ""; });
+    if (opts && (opts._model || opts.mode || opts.systemOverride || (opts.images && opts.images.length)) || LATER_Q.test(q) && !DRUG_ASK.test(q)) return Promise.resolve("");
+    return loadProtocols().then(function (L0) {
+      // A new illness later in a chat counts as a first question. The history still goes to protocolSays, which needs an earlier "pregnant".
+      var h = (pkg && pkg.history) || [], alone = Object.assign({}, pkg, { history: [] }), own = chatProtocol(alone, L0), now = own && chatProtocol(pkg, L0);
+      var fresh = !h.length || own && now && now.id === own.id && !h.some(function (t, i) { var b = t && t.q && chatProtocol({ question: t.q, asked: t.q, history: h.slice(0, i) }, L0); return b && b.id === own.id; });
+      if (!fresh) return "";
+      var ask = planQ(alone) && (NUMBER_Q.test(q) || DRUG_ASK.test(q) || own && EMERGENCY_PAGE.test(own.id));
+      return ask || own && EMERGENCY_PAGE.test(own.id) && (bareCase(alone, own) || /poisoning/.test(own.id) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 15) ? protocolSays(pkg, 0, true, true).then(function (t) { return urgentFirst(t, alone, L0); }) : "";
+    }).catch(function () { return ""; });
   }
   function answerChecked(pkg, opts, onDelta) {
     return pageDecides(pkg, opts).then(function (say) {
@@ -4994,6 +5042,12 @@ function asksOpen(q) {
       return (act ? protocolSays(pkg, act2 || whole ? 0 : 2.5, whole) : Promise.resolve("")).then(function (say) {
         return say || !none || !act ? say : protocolSays(pkg, 0, true);   // "mastitis penicillin allergy": the checks emptied the answer and the doctor got an error (Mac replay 2026-12-19)
       }).then(function (say) {
+        if (opts && opts._model && !none && r && r.text) {
+          // The model's answer stays. Its doses that match no source go, and the page's own lines follow with the checked ones.
+          var open = doseOpen(r.text) || r.text.indexOf(DOSE_LEFT_OUT) >= 0; if (!say || !open && !own) return r;
+          var mine = r.text.split("\n").filter(function (ln) { return ln.indexOf(DOSE_UNCHECKED) < 0 && ln.indexOf(DOSE_LEFT_OUT) < 0 && !(own && DOSE_IN_TEXT.test(ln)); }).join("\n").trim();
+          r.text = (bare(mine) ? "" : mine + "\n\n") + say + "\n\nReference: StewardMD Knowledge Base."; return r;
+        }
         if (say && whole) { r.text = say + "\n\nReference: StewardMD Knowledge Base."; return r; }
         if (none && say) return { text: (hot ? "The phone is too hot for MaiK to write an answer, so this is the StewardMD page.\n\n" : "") + say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (!r || !r.text) return r;
@@ -5025,6 +5079,7 @@ function asksOpen(q) {
       });
     }
     if (heatLevel() === 2) return Promise.resolve({ error: TOO_HOT });
+    var asked = _cancels;
     // opts.images = local file paths. Empty for the ordinary text path.
     var images = (opts && opts.images && opts.images.length) ? opts.images.slice(0, MAX_IMAGES) : [];
     if (images.length && !visionReady(packId)) {
@@ -5094,6 +5149,7 @@ function asksOpen(q) {
     // Queued like every other local generation, and NOT background: the clinician is watching this
     // one, so it goes ahead of any queued Scribe drafting (it cannot interrupt one already running).
     return serial(function () {
+    if (_cancels !== asked) return Promise.resolve({ error: "cancelled" });
     var _tSend = _diag ? Date.now() : 0;
     var _diagLoad = _diag ? { t0: _tSend, loadMs: 0, mlxFallback: false } : null;
     var _tFirstTok = 0, _tLastTok = 0, _streamTokens = 0, _firstTokCount = 0;
@@ -5289,6 +5345,7 @@ function asksOpen(q) {
         }
         // A loop stop cancels the native call; whatever it then resolves or rejects with, the answer is
         // the text streamed so far (collapseRepeats trims the loop in stripReasoning).
+        if (_cancels !== asked) return { error: "cancelled" };
         if (!images.length) return Promise.resolve(L.generate(common)).then(function (r) { return (_loopStop && r && r.error) ? { text: acc } : r; },
           function (e) { if (_loopStop) return { text: acc }; throw e; });
         // IMAGE PATH. mtmd reads the file itself, so paths cross the bridge, never base64 - a phone
@@ -5322,6 +5379,8 @@ function asksOpen(q) {
         // budget). Measured on-device 2026-08-31: a second pass with sampling jitter and a
         // directness nudge recovers most of these, so retry ONCE before surfacing an error.
         // Text path only: an image answer costs a full vision prefill and is not think-prone.
+        // Stop before the first word is a stop, not a blank answer: the retry read 711 tokens again for 63 s (Pixel 9, 2026-12-29).
+        if (!text && _cancels !== asked && !_loopStop) return { error: "cancelled" };
         if (!text && !images.length && !(opts && opts._retried)) {
           // Same evidence as this attempt, so the retry is checked like any answer (T57).
           return retry({ _retried: true, temperature: 0.35, nudge: true, pack: packId, _grounding: grounding,
@@ -5604,8 +5663,10 @@ function asksOpen(q) {
     var fresh = function () {
       return serial(function () {
         return ensureLoaded(packId).then(function () {
-          // One token is enough to walk the whole graph and fault the weights in.
-          return L.generate({ prompt: "ok", system: "", nPredict: 1, temperature: 0, stream: false });
+          // One token faults the weights in; the real system prompt leaves its prefix in the KV cache, so the first
+          // question prefills only its own part (prefix reuse, perf plan #2). "ok" with no system cached nothing useful.
+          var pk = (models() && models().PACKS[packId]) || {};
+          return L.generate({ prompt: "ok", system: pk.system || SYSTEM_STABLE, nPredict: 1, temperature: 0, stream: false });
         });
       }, { background: true }).then(function () { _warmed = packId; return true; }, function () { return false; });
     };
@@ -5614,7 +5675,8 @@ function asksOpen(q) {
       .then(function (a) { if (a && a.loaded) return true; _warmed = null; _loadedPack = null; return fresh(); }, function () { return true; });
   }
 
-  function cancel() { var L = llama(); if (L && L.cancel) { try { return L.cancel(); } catch (e) {} } }
+  var _cancels = 0;   // every cancel counts, so an answer still searching or about to retry knows it was stopped
+  function cancel() { _cancels++; var L = llama(); if (L && L.cancel) { try { return L.cancel(); } catch (e) {} } }
 
   function release() {
     var L = llama();
@@ -5665,7 +5727,7 @@ function asksOpen(q) {
    * ponytail: a plain FIFO with one priority tier. A real scheduler would need the engine to
    * support pre-emption, which it does not. */
   var _running = false, _waiting = [], _touchJob = null;
-  var JOB_TIMEOUT_MS = 180000;   // IDLE time: a wedged native call must not stall every later one forever
+  var JOB_TIMEOUT_MS = 360000;   // IDLE time: a wedged native call must not stall every later one forever
   var PAINT_MS = 66;             // live-answer repaint interval (~15/s); see answer()
   function serial(fn, opts) {
     opts = opts || {};
@@ -5714,7 +5776,7 @@ function asksOpen(q) {
           finish(false, new Error("on-device generation timed out"));
         }, JOB_TIMEOUT_MS);
         // A pending timeout must never be a reason for the host to stay alive (it kept `node --test`
-        // running for the full three minutes, then fired into a finished test). No-op in a WebView.
+        // running for its full length, then fired into a finished test). No-op in a WebView.
         if (timer && typeof timer.unref === "function") timer.unref();
       } catch (e) {}
     }
@@ -5723,7 +5785,7 @@ function asksOpen(q) {
   }
   /** Queue depth, for tests and diagnostics. */
   function queueState() { return { running: _running, waiting: _waiting.length }; }
-  /** Test hook: shorten the per-job timeout (the real one is three minutes). */
+  /** Test hook: shorten the per-job timeout (the real one is six minutes). */
   function setJobTimeoutMs(ms) { JOB_TIMEOUT_MS = Math.max(1, Number(ms) || 1); return JOB_TIMEOUT_MS; }
 
   function tracked(fn) {
