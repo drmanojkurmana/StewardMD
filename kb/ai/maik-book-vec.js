@@ -160,6 +160,7 @@
   function queryVec(question, opt) {
     if (!available() && !(opt && opt.force)) return Promise.resolve(null);
     var E = (opt && opt.embedder) || embedder();
+    if (!E) return Promise.resolve(null);   // force skips the check above, and a null here threw away the whole answer
     return E.embedText(String(question || "")).then(function (qv) { return (qv && qv.length === DIMS) ? qv : null; }, function () { return null; });
   }
 
