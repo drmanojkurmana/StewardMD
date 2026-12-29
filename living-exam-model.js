@@ -115,7 +115,7 @@
   function aim(pt, ex) { return N.eyes(pt.P, { h: ex.h || 0, v: ex.v || 0, cover: ex.cover || null, tilt: ex.tilt || 0, near: !!ex.near }); }
   function lids(pt, ex) { // how far each upper lid is down: 0 where it belongs, 1 shut. Below 0: pulled up.
     var P = pt.P, L = N.lids(P, ex.drops), out = {};
-    BOTH.forEach(function (s) { var m = L[s].mrd1; if (P.lev[s] < 0.12) m = -4.7; if (pt.id === "mg") m -= lim((ex.up || 0) / 14, 0, 1) * (s === pt.side ? 3.6 : 2.2); if (ex.lift === s || ex.lift === "B") m = Math.max(m, 4); out[s] = (4 - m) / 9; });
+    BOTH.forEach(function (s) { var m = L[s].mrd1; if (P.lev[s] < 0.12) m = -5; if (pt.id === "mg") m -= lim((ex.up || 0) / 14, 0, 1) * (s === pt.side ? 3.6 : 2.2); if (ex.lift === s || ex.lift === "B") m = Math.max(m, 4); out[s] = (4 - m) / 9; });
     return out;
   }
   function pupils(pt, ex) { return N.pupils(pt.P, { room: ex.room || "light", light: ex.light || null, near: !!ex.near, drops: ex.drops, filter: ex.filter }); }

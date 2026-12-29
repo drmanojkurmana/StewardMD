@@ -6,7 +6,7 @@ Used by `living-face.mjs`, `living-face-geo.mjs`, `living-face-light.mjs` and `l
 | --- | --- | --- |
 | Head shape, eyes, teeth and the face movements (`morphs-1.bin`, `<who>-1.bin`) | Adapted from ICT-FaceKit Light, USC Institute for Creative Technologies, https://github.com/USC-ICT/ICT-FaceKit . Three made-up people, each a mix of several of the model's shape directions, so none of them is a real person. Mesh cut, split and packed by `tools/living-face/build.py`. | MIT, text below |
 | Skin, relief, pores, creases, beard shadow, iris and sclera pictures (`*.webp`) | Painted by StewardMD's own code (`tools/living-face/skin.py`, `eye.py`). No photograph was used. | StewardMD |
-| Folds of shade (`<who>-ao.u8`), posters | Rendered from the above by `tools/living-face/ao.py` and the app's own renderer | StewardMD |
+| Folds of shade (`<who>-ao.bin`), posters | Rendered from the above by `tools/living-face/ao.py` and the app's own renderer | StewardMD |
 | Hair, brows, lashes, shirt, eye muscles, instruments, lighting | Drawn by the app at run time | StewardMD |
 | three.js (`vendor/three`) | https://threejs.org | MIT, `vendor/three/LICENSE` |
 

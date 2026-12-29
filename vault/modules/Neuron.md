@@ -31,3 +31,4 @@ The drawn arm and leg are gone. `neuron/nerve/{armP,armD,legL,legM}.webp` are pi
 - Root names sit at each root's own end, not beside the cord. The flat drawing (`neuron-lesion-art.js`, for a phone without 3D) follows the same connections.
 
 See also [[Accessories]] (added 2026-12-27) for the Watch, AirPods, Pencil, camera and timeline tools that open from this module.
+- Living patient, 2026-12-29: first lab in the list, and the face and eye figures of the Lesion and Stroke Labs. See [[Living Patient]].

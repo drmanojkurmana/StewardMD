@@ -8,7 +8,7 @@
   "use strict";
   var D = G.document; if (!D) return;
   if (G.LIVING_EXAM) { G.LIVING_EXAM.hook(); return; }
-  var V = "lf1", BOTH = ["R", "L"], M = null, N = null;
+  var V = "lf1", BASE = G.SMD_LIVING_BASE || "/", BOTH = ["R", "L"], M = null, N = null;
   function T(en, hi) { return { en: en, hi: hi }; }
   function on() { try { return G.localStorage.getItem("smd_livingface") !== "0"; } catch (e) { return true; } }
   function reduced() { try { return G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
@@ -22,13 +22,13 @@
     return !noGl;
   }
   function script(src) { return new Promise(function (ok, no) { var s = D.createElement("script"); s.src = src + "?v=" + V; s.onload = ok; s.onerror = function () { s.remove(); no(new Error(src)); }; D.head.appendChild(s); }); }
-  function css() { if (D.querySelector("link[data-living]")) return; var l = D.createElement("link"); l.rel = "stylesheet"; l.href = "/living-exam.css?v=" + V; l.setAttribute("data-living", "1"); D.head.appendChild(l); }
+  function css() { if (D.querySelector("link[data-living]")) return; var l = D.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "living-exam.css?v=" + V; l.setAttribute("data-living", "1"); D.head.appendChild(l); }
   function model() { // the rules; they need no 3D
-    css(); if (!rules) rules = (G.OPHTHALMOS_NEURO ? Promise.resolve() : script("/ophthalmos-neuro.js")).then(function () { return G.LIVING_EXAM_MODEL || script("/living-exam-model.js"); }).then(function () { M = G.LIVING_EXAM_MODEL; N = M.N; return M; });
+    css(); if (!rules) rules = (G.OPHTHALMOS_NEURO ? Promise.resolve() : script(BASE + "ophthalmos-neuro.js")).then(function () { return G.LIVING_EXAM_MODEL || script(BASE + "living-exam-model.js"); }).then(function () { M = G.LIVING_EXAM_MODEL; N = M.N; return M; });
     rules.then(null, function () { rules = null; }); return rules;
   }
   function engine() {
-    if (!libs) { try { libs = (new Function("u", "return import(u)"))("/living-face.mjs?v=" + V); } catch (e) { libs = Promise.reject(e); } libs = libs.then(function (m) { F = m; return m; }); libs.then(null, function () { libs = null; }); }
+    if (!libs) { try { libs = (G.SMD_IMPORT || new Function("u", "return import(u)"))(BASE + "living-face.mjs?v=" + V); } catch (e) { libs = Promise.reject(e); } libs = libs.then(function (m) { F = m; return m; }); libs.then(null, function () { libs = null; }); }
     return libs;
   }
   // The person, ready to draw. The one before is given back first, so a phone never holds two.
@@ -116,7 +116,7 @@
   function $(q) { return U && U.el ? U.el.querySelector(q) : null; }
 
   function hosts() { return [G.NEURON && G.NEURON._labs && { k: "n", host: G.NEURON }, G.OTOS && G.OTOS._labs && { k: "p", host: G.OTOS }, G.OPHTHALMOS && G.OPHTHALMOS._sims && G.OPHTHALMOS._internal && { k: "o", host: G.OPHTHALMOS }].filter(Boolean); }
-  var THUMB = '<img class="le-thumb" src="/living-face/poster-arjun.webp?v=' + V + '" alt="" loading="lazy" decoding="async">';
+  var THUMB = '<img class="le-thumb" src="' + BASE + 'living-face/poster-arjun.webp?v=' + V + '" alt="" loading="lazy" decoding="async">';
   function count(k) { return { n: 23, o: 19, p: 9 }[k]; } // signs of each module without the healthy one; checked by the tests
   function hook() { // puts the lab where the module lists its labs; safe to call again
     if (!on()) return; css();
@@ -146,7 +146,7 @@
   function state(x) { if (!U || !U.el) return; U.el.setAttribute("data-state", x); var n = $(".le-note"); n.innerHTML = x === "live" ? "" : x === "wait" ? '<span class="le-spin" aria-hidden="true"></span><span>' + h("wait") + "</span>" : "<span>" + h(x === "none" ? "none" : "bad") + "</span>" + (x === "bad" ? '<button type="button" class="le-btn" data-le="retry">' + h("retry") + "</button>" : ""); }
 
   function shell() {
-    return '<div class="le-stage"><img class="le-post" src="/living-face/poster-' + U.who + ".webp?v=" + V + '" alt=""><canvas class="le-cv" role="img" aria-label="' + h("title") + '"></canvas><canvas class="le-ov" aria-hidden="true"></canvas>' +
+    return '<div class="le-stage"><img class="le-post" src="' + BASE + 'living-face/poster-' + U.who + ".webp?v=" + V + '" alt=""><canvas class="le-cv" role="img" aria-label="' + h("title") + '"></canvas><canvas class="le-ov" aria-hidden="true"></canvas>' +
       '<span class="le-rl r">' + h("pr") + '</span><span class="le-rl l">' + h("pl") + "</span>" +
       '<div class="le-cams" role="group" aria-label="' + h("views") + '">' + ["face", "eyes", "mus"].map(function (c) { return '<button type="button" data-le="cam" data-v="' + c + '" aria-pressed="' + (U.cam === c) + '" aria-label="' + h("v" + c) + '" title="' + h("v" + c) + '">' + ICO["v" + c] + "</button>"; }).join("") + '<button type="button" data-le="swap" aria-label="' + h("swap") + '" title="' + h("swap") + '">' + ICO.swap + "</button></div>" +
       '<p class="le-read" role="status" aria-live="polite"></p><div class="le-note"></div></div>' +
@@ -220,7 +220,7 @@
   function act(a) { if (U.ex.act === a) return; U.ex.act = a; U.dirty = true; Array.prototype.forEach.call(U.el.querySelectorAll('[data-le="act"]'), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === a)); }); wake(); }
   function view(c) { if (U.cam === c) return; U.cam = c; U.turn = U.tilt = 0; U.zoom = 1; U.pan = [0, 0]; U.dirty = true; Array.prototype.forEach.call(U.el.querySelectorAll('[data-le="cam"]'), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === c)); }); wake(); }
   var DO = {
-    retry: function () { model().then(function () { if (!U) return; if (!U.pt) { setSign(first(), U.side, U.sev); panel(); tools(); } load(); }); }, cam: view, swap: function () { U.who = PEOPLE[(PEOPLE.indexOf(U.who) + 1) % 3]; U.el.querySelector(".le-post").src = "/living-face/poster-" + U.who + ".webp?v=" + V; if (gl()) load(); },
+    retry: function () { model().then(function () { if (!U) return; if (!U.pt) { setSign(first(), U.side, U.sev); panel(); tools(); } load(); }); }, cam: view, swap: function () { U.who = PEOPLE[(PEOPLE.indexOf(U.who) + 1) % 3]; U.el.querySelector(".le-post").src = BASE + "living-face/poster-" + U.who + ".webp?v=" + V; if (gl()) load(); },
     mode: function (v) { U.mode = v; U.pick = false; fresh(); if (v === "test") newCase(); if (v === "guide") { U.step = 0; play(U.steps[0].id); } if (v === "explore") U.tool = "look"; tools(); panel('[data-le="mode"][data-v="' + v + '"]'); wake(); },
     pick: function () { U.pick = !U.pick; panel('[data-le="pick"]'); }, sign: function (v) { U.pick = false; setSign(v, U.side, v === "umn" ? "mod" : U.sev); fresh(); if (U.mode === "guide") play(U.steps[0].id); panel('[data-le="pick"]'); wake(); }, side: function (v) { setSign(U.sign, v, U.sev); if (U.mode === "guide") play(U.steps[0].id); panel('[data-le="side"][data-v="' + v + '"]'); wake(); }, sev: function (v) { setSign(U.sign, U.side, v); if (U.mode === "guide") play(U.steps[0].id); panel('[data-le="sev"][data-v="' + v + '"]'); wake(); },
     act: function (v) { U.auto = null; act(v); }, next: function () { if (U.step + 1 < U.steps.length) goStep(U.step + 1); else DO.mode("explore"); }, prev: function () { if (U.step) goStep(U.step - 1); }, replay: function () { play(U.steps[U.step].id); }, ans: function (v) { answer(+v); }, newcase: function () { newCase(); tools(); panel(".le-q"); wake(); },

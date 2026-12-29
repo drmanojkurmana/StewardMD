@@ -10,4 +10,4 @@ for k in('open','shut'):
     m.color_attributes.new('ao','FLOAT_COLOR','POINT'); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o
     bpy.ops.object.bake(type='AO',target='VERTEX_COLORS'); a=np.empty(len(P)*4,np.float32); m.color_attributes['ao'].data.foreach_get('color',a); res[k]=a.reshape(-1,4)[:,0]; print(k,res[k].min(),res[k].mean())
 P=np.fromfile(f'{who}-open.f32',np.float32).reshape(-1,3); d=np.minimum(*[np.linalg.norm((P-e[:3])*[1,1.15,1],axis=1)/e[3] for e in eyes]); lid=np.clip((1.62-d)/.45,0,1); lid=lid*lid*(3-2*lid)
-np.stack([res['open'],res['shut'],lid],1).clip(0,1).__mul__(255).round().astype(np.uint8).tofile(f'out/{who}-ao.u8')
+np.stack([res['open'],res['shut'],lid],1).clip(0,1).__mul__(255).round().astype(np.uint8).tofile(f'out/{who}-ao.bin')
