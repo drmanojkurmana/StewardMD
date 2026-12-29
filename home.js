@@ -9483,8 +9483,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // buffers it) — the answer is fetched whole then typed out — so nothing lands until the end and the
       // ceiling must comfortably cover a cold Vertex/KB start + a full grounded answer. The old fixed 40s
       // nuked in-flight answers ("took too long" WHILE it was still generating). Fires only if truly stuck.
-      var _timedOut = false;
+      var _timedOut = false, _moreTime = false;
       function _maikTimedOut() {
+        // A hot phone can need more than 3 minutes to read the prompt. While the model is working, the answer gets one more round.
+        try { if (!_maikDone && _maikLocalTurn && !_moreTime && window.SMD_MAIK_LOCAL.queueState().running) { _moreTime = true; _armTO(); return; } } catch (e) {}
         if (_maikDone) return; _maikDone = true; _timedOut = true; _clearStages(); _fsResume();
         // Cancel the on-device job too: left running it kept burning battery, and "Tap to retry" queued
         // behind it on the engine's single queue (audit T13).

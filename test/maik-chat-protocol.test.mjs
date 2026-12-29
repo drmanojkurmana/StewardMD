@@ -1043,3 +1043,22 @@ test("newborn fever advice is for newborns: an age in months or years wins over 
   for (const q of ["10 day old baby with fever 38.5, feeding well, can I send home?", "newborn fever 38.6, feeding well", "infant 12 days, fever 38.4, first steps?", "3 week old boy fever 39"]) assert.match(await say(q), /Under 1 month old/, q);
   assert.match(await say("6 week old baby fever 38.6, first steps?"), /under 3 months old/);
 });
+
+// Typed on a Pixel 9 on 2026-12-29: 14 of 15 went to the model, and on a hot phone each one passed the 3 minute limit.
+const NAIVE = [["chest pain left side sweting wat to do sir", "acute-chest-pain-assessment", /12-lead ECG/], ["snak bite came now wich injecton", "snakebite-envenomation", /antivenom|ASV/i], ["astma pt not breething good plz tell tretment", "acute-asthma-adult", /salbutamol/i],
+  ["fits not stoping 10 min wat injection", "status-epilepticus", /lorazepam|midazolam|diazepam/i], ["poisning by farmer insectiside, saliva comming", "organophosphate-poisoning", /atropine/i], ["pt k 6.8 wat now", "hyperkalaemia", /calcium gluconate/i]];
+test("misspelt emergencies open their page without the model, first in a chat or after another patient", async () => {
+  for (const before of [[], [{ q: "pt sugar 450 wat to giv", a: "" }]]) for (const [typed, id, must] of NAIVE) {
+    const q = L.generic(typed), pkg = L.readable({ question: q, asked: q, history: before }, P);
+    assert.equal((L.chatProtocol(pkg, P) || {}).id, id, typed); assert.match(await L.pageDecides(pkg, {}), must, typed);
+  }
+});
+test("a misspelt allergy still stops the drug, and spelling never changes ordinary words", () => {
+  const q = L.generic("penicilin alergy pt can i giv amoxycilin");
+  assert.match(L.allergyCheck({ question: q, asked: q, history: [] }).lines[0], /Do not give amoxicillin/);
+  for (const t of ["What is the swelling in this patient?", "Watt per kg on the ergometer", "lose weight"]) assert.equal(L.generic(t), t);
+});
+test("a follow-up about the same illness is not answered with the whole page again", async () => {
+  const pkg = { question: "what next?", asked: "what next?", history: [{ q: "snake bite, what to do", a: "" }] };
+  assert.equal(await L.pageDecides(pkg, {}), "");
+});
