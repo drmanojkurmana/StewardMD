@@ -357,6 +357,8 @@ rm -rf "$WWW/narke/learn/units" "$WWW/narke/learn/media"/credits-*.json "$WWW/na
 rm -rf "$WWW/otos/learn/units" "$WWW/otos/learn/media"/credits-*.json "$WWW/otos/learn/competencies.json" "$WWW/otos/learn/competency-map.json" "$WWW/otos/vertigo/truth.json"
 # The shared 3D patient (specialty-patient.mjs). Dropped again below when the media comes from R2.
 [ -d patient ] && mkdir -p "$WWW/patient" && cp patient/*.glb patient/*.webp "$WWW/patient/"
+# The living patient (living-exam.js, living-face*.mjs at the root): shape, skin and eyes of three made-up people. Small enough to ship inside the app, so it works offline.
+[ -d living-face ] && mkdir -p "$WWW/living-face" && cp living-face/* "$WWW/living-face/"
 [ -d otos-models ] && mkdir -p "$WWW/otos-models" && cp -R otos-models/. "$WWW/otos-models/"
 # Psychē (psyche.js on the specialty engine, Psychiatry): content only, no models folder.
 [ -d psyche ] && mkdir -p "$WWW/psyche" && cp -R psyche/. "$WWW/psyche/" && rm -rf "$WWW/psyche/learn/units"

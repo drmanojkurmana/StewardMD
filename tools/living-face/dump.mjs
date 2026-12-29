@@ -1,0 +1,2 @@
+import fs from 'fs'; import {unpack,makeShape} from './web/geo.mjs'; const rd=f=>{const b=fs.readFileSync(f);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)};
+const M=unpack(rd('out/morphs-1.bin')); for(const w of process.argv.slice(2)){const s=makeShape(M,unpack(rd(`out/${w}-1.bin`))); s.mix({});s.round(); fs.writeFileSync(`${w}-open.f32`,Buffer.from(s.S.buffer)); s.mix({eyeBlink_L:1,eyeBlink_R:1});s.round(); fs.writeFileSync(`${w}-shut.f32`,Buffer.from(s.S.buffer)); fs.writeFileSync('quads.u32',Buffer.from(s.Q.buffer));}
