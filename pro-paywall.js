@@ -691,6 +691,20 @@
       return;
     }
     if (body && body._traineeChecked) { body = Object.assign({}, body); delete body._traineeChecked; }
+    // ResearchMD plans on Android go through Google Play when the Play bridge is on (iap.js isPlay()).
+    // Everything else on Android stays on Razorpay: no other product is sold through Play.
+    if (plat() === "android" && body && body.rmdPlan && window.SMD_IAP && typeof SMD_IAP.isPlay === "function" && SMD_IAP.isPlay() && SMD_IAP.available()) {
+      var gid = productIdFor(body); if (!gid) return;
+      if (btn) btn.disabled = true;
+      Promise.resolve(SMD_IAP.purchase(gid)).then(
+        function () { toast("Purchase complete."); try { if (window.SMD_PRO && SMD_PRO.sync) SMD_PRO.sync(); } catch (e) {} refresh(); },
+        function (e) {
+          if (btn) btn.disabled = false;
+          var c = e && e.code;
+          toast(c === "cancelled" ? "Purchase cancelled." : c === "pending" ? "Waiting for approval. Your plan turns on once Google Play confirms the payment." : "The purchase was not confirmed. If Google Play charged you, reopen the app and it will retry.");
+        });
+      return;
+    }
     if (plat() === "ios") {
       if (!iosNativeIap()) { toast("Update the app to buy this."); return; }
       var pid = productIdFor(body); if (!pid) return;

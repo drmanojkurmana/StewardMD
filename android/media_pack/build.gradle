@@ -1,0 +1,12 @@
+// Install-time Play asset pack for the app's large media (videos, image folders). Play caps the base module at
+// 500 MB; install-time packs install with the app and their files sit in the same assets/ tree, so the WebView
+// reads them at the same public/... paths. scripts/android-release-bundle.sh fills it for a release bundle only;
+// debug APKs never include asset packs, so they keep every file in the app module.
+apply plugin: 'com.android.asset-pack'
+
+assetPack {
+    packName = "media_pack"
+    dynamicDelivery {
+        deliveryType = "install-time"
+    }
+}

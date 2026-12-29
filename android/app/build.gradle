@@ -12,6 +12,8 @@ if (hasReleaseKeystore) {
 
 android {
     namespace = "in.stewardmd.app"
+    // Big media ships in this install-time pack in release bundles (see android/media_pack/build.gradle).
+    assetPacks = [":media_pack"]
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "in.stewardmd.app"
@@ -21,7 +23,8 @@ android {
         // build carrying the prescription QR verifier + native scanner (and the minSdk 24 -> 26 move).
         // 14 -> 15 for the Capacitor 8.4.3 security build (GHSA-rvm3-566m-v7fv).
         // 18 -> 19 (release 9) for the build carrying the MaiK book's Rust search (libmaik_book.so).
-        versionCode 20
+        // 20 -> 21: first bundle with the media asset pack (base module under Play's 500 MB cap).
+        versionCode 21
         versionName "9"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

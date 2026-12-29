@@ -5,8 +5,10 @@
  * via the App Store Server API and grants the entitlement — a purchase is never trusted from the
  * client, and StoreKit transaction.finish() is called ONLY AFTER the server returns 2xx. On app
  * start, sign-in, foreground resume, and Transaction.updates events, unfinished transactions are
- * re-posted (server dedupes idempotently) and finished once confirmed. iOS-only; on web/Android
- * SMD_IAP.available() is false and the paywall uses PhonePe/Razorpay.
+ * re-posted (server dedupes idempotently) and finished once confirmed.
+ * On Android the same plugin runs Google Play Billing (the server acknowledges after verifying), but
+ * only when localStorage smd_play_billing is "1" (isPlay()); otherwise SMD_IAP.available() is false
+ * on Android and the paywall uses PhonePe/Razorpay.
  *
  * CONTRACT the paywall codes against (agreed via the session sync board):
  *   SMD_IAP.purchase(productId) -> Promise that RESOLVES only on a verified successful purchase
@@ -31,7 +33,10 @@
   function plat() { try { var C = G.Capacitor; return (C && (typeof C.getPlatform === "function" ? C.getPlatform() : C.platform)) || "web"; } catch (e) { return "web"; } }
   function plugin() { try { var C = G.Capacitor; return (C && C.Plugins && C.Plugins.Iap) || null; } catch (e) { return null; } }
   function isIOS() { return plat() === "ios"; }
-  function available() { return isIOS() && !!plugin(); }
+  // Google Play Billing on Android stays off until the owner switches it on (localStorage smd_play_billing = "1").
+  function playOn() { try { return !!(G.localStorage && G.localStorage.getItem("smd_play_billing") === "1"); } catch (e) { return false; } }
+  function isPlay() { return plat() === "android" && playOn(); }
+  function available() { return (isIOS() || isPlay()) && !!plugin(); }
   function fail(code) { var e = new Error(code); e.code = code; return e; }
 
   function getAuth() {
@@ -54,7 +59,11 @@
   }
   function purchaseRaw(productId) {
     var p = plugin(); if (!p) return Promise.reject(fail("iap-unavailable"));
-    return p.purchase({ productId: productId });   // -> { transactionId,... } | { cancelled } | { pending }
+    var opts = { productId: productId };
+    // Play stores this account id with the purchase, so refund and renewal notices can find the account.
+    var u = currentUser();
+    if (!isIOS() && u && u.uid) opts.accountId = String(u.uid).replace(/[^A-Za-z0-9]/g, "").slice(0, 64);
+    return p.purchase(opts);   // -> { transactionId,... } | { cancelled } | { pending }
   }
   function restoreRaw() {
     var p = plugin(); if (!p) return Promise.reject(fail("iap-unavailable"));
@@ -94,7 +103,7 @@
       return doFetch(apiUrl("/api/billing/iap/verify"), {
         method: "POST",
         headers: Object.assign({ "Content-Type": "application/json" }, h),
-        body: JSON.stringify({ platform: "apple", productId: productId, purchaseToken: transactionId })
+        body: JSON.stringify({ platform: isIOS() ? "apple" : "google", productId: productId, purchaseToken: transactionId })
       }).then(function (r) {
         return r.json().then(function (d) { return { s: r.status, d: d }; }, function () { return { s: r.status, d: {} }; });
       });
@@ -272,6 +281,7 @@
   G.SMD_IAP = {
     available: available,
     isIOS: isIOS,
+    isPlay: isPlay,
     getProducts: getProducts,     // [{ id, displayName, description, price, priceAmount }]
     purchase: purchase,           // verified+finished: resolve on success, reject on cancel/failure
     restore: restore,             // verified: resolve { ok } | reject ("none" | reason)
