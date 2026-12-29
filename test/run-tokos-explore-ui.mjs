@@ -103,7 +103,7 @@ try {
   await click('[data-act=tkxmgo][data-v="3"]');
   ok(await until(`return /Internal rotation/i.test(document.getElementById("tkxMvH").textContent) && /90 degrees/.test(document.querySelector(".tkx-turn").textContent);`), "internal rotation from LOT turns the occiput 90 degrees");
   await click('[data-act=tkxmpart][data-v="occiput"]');
-  ok(await until(`return !!document.querySelector('.tkx-fig [data-part=occiput].tkx-hl') && document.querySelector('[data-act=tkxmpart][data-v=occiput]').getAttribute("aria-pressed")==="true";`), "a part chip highlights that part in the picture");
+  ok(await until(`return !!document.querySelector('.tkx-fig-pic .tkx-marks circle') && document.querySelector('[data-act=tkxmpart][data-v=occiput]').getAttribute("aria-pressed")==="true";`), "a part chip highlights that part in the picture");
   await ev(`document.querySelector('[data-act=tkxmstep][data-v="1"]').focus(); return 1;`);
   await key("ArrowRight", "ArrowRight", 39);
   ok(await until(`return /Extension/.test(document.getElementById("tkxMvH").textContent);`), "Right arrow steps forward (keyboard)");
@@ -114,8 +114,11 @@ try {
   await click("[data-act=tkxmop]");
   await ev(`var s=document.querySelector('[data-xin=start]'); s.value="ROP"; s.dispatchEvent(new Event("change",{bubbles:true})); return 1;`);
   await click('[data-act=tkxmgo][data-v="3"]');
-  ok(await until(`var h=[].map.call(document.querySelectorAll('.tkx-fig [data-view=below] [data-part=head]'),function(g){return g.getAttribute("transform").replace(/.*rotate\\(([-0-9.]+)\\).*/,"$1");}); return h.join()==="135,-90";`),
-    "view from below follows the start: ROP (dashed) turns to OA");
+  ok(await until(`var i=[].map.call(document.querySelectorAll(".tkx-fig-pic img"),function(x){return x.className+x.getAttribute("src").replace(/.*pictures./," ").replace(/[.]webp.*/,"");}); return i.join()==="tkx-mir 4-side,tkx-mir 4-below";`),
+    "a right-sided start shows the mirrored pictures: ROP turns to OA");
+  await click('[data-act=tkxmgo][data-v="2"]');
+  ok(await until(`return /head-lop-below/.test(document.querySelectorAll(".tkx-fig-pic img")[1].src);`), "before the turn the head lies at the chosen start");
+  await click('[data-act=tkxmgo][data-v="3"]');
   await shot("02b-mechanism-rop-dark");
   await slide("[data-xin=station]", 3);
   ok(await text("#tkxLive .tkx-num") === "+3 cm" && /Below the ischial spines/.test(await text("#tkxLive")), "station slider: +3 cm, below the spines (live, no repaint)");

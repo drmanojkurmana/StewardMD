@@ -167,17 +167,30 @@ test("a direct OP start turns forward past the left, the side it then restitutes
   assert.equal(r.steps.find((x) => x.id === "restitution").after, "LOA");
 });
 
-test("painted pictures: only for the course they show, on disk, credited and unreviewed", () => {
-  for (let i = 0; i < 8; i++) {
-    const p = M.pictures("LOT", i);
+test("painted pictures: every forward start, on disk, credited and unreviewed", () => {
+  for (const s of M.positionOrder) for (let i = 0; i < 8; i++) {
+    const p = M.pictures(s, i);
     for (const v of ["side", "below"]) {
       assert.ok(existsSync(join(root, p[v])), p[v]);
       const c = credits.items.find((x) => "tokos/explorer/" + x.file === p[v]);
       assert.ok(c, p[v] + " has a credits entry"); assert.equal(c.route, "ai_generated"); assert.equal(c.reviewed, false);
     }
+    assert.equal(p.mirror, /^RO/.test(s), s);
+    assert.equal(M.pictures(s, i, { persistentOP: true }), null, "a persistent posterior head keeps the drawn frames");
   }
-  for (const s of M.positionOrder) if (s !== "LOT") assert.equal(M.pictures(s, 0), null, s + " keeps the drawn frames");
   assert.equal(M.pictures("LOT", 8), null);
-  // the turn the pictures were painted for
-  assert.deepEqual(M.sequence("LOT").steps.map((x) => x.after), ["LOT", "LOT", "LOT", "OA", "OA", "LOA", "LOT", "LOT"]);
+  assert.match(M.pictures("LOP", 2).below, /head-lop-below/); assert.match(M.pictures("ROP", 2).below, /head-lop-below/); assert.match(M.pictures("OA", 0).below, /\/4-below/);
+});
+test("the pictures show the course the model gives for each start", () => {
+  const right = { OA: "OA", LOA: "ROA", LOT: "ROT" };
+  for (const s of M.positionOrder) {
+    const got = M.sequence(s).steps.map((x) => x.after), want = [s, s, s].concat(["OA", "OA", "LOA", "LOT", "LOT"].map((x) => (/^RO/.test(s) ? right[x] : x)));
+    assert.deepEqual(got, want, s);
+  }
+});
+test("every part chip has a mark on the picture, inside the frame", () => {
+  for (const s of M.positionOrder) M.movements.forEach((mv, i) => (mv.parts || []).forEach((q) => {
+    const k = M.marks(s, i, q.id || q); assert.ok(k.length, `${s} ${i + 1} ${q.id || q}`);
+    for (const a of k) { assert.ok(["side", "below"].includes(a[0]) && ["o", "p", "l"].includes(a[1])); assert.ok(a.slice(2, 4).every((n) => n > 0 && n < 100)); }
+  }));
 });

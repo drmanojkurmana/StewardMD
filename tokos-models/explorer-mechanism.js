@@ -35,7 +35,7 @@
     outlet: { en: "Pelvic outlet", hi: "Pelvic outlet (श्रोणि का निचला द्वार)" },
     spines: { en: "Ischial spines (station 0)", hi: "Ischial spines (कूल्हे की हड्डी के काँटे, station 0)" },
     head: { en: "Fetal head", hi: "शिशु का सिर" },
-    occiput: { en: "Occiput (red dot)", hi: "Occiput (लाल बिंदु)" },
+    occiput: { en: "Occiput", hi: "Occiput (सिर का पिछला हिस्सा)" },
     chin: { en: "Chin", hi: "ठोड़ी (chin)" },
     shoulders: { en: "Shoulders", hi: "कंधे" },
     perineum: { en: "Perineum", hi: "Perineum (मूलाधार)" }
@@ -87,13 +87,40 @@
   ];
   var FRAME_FILES = ["01-engagement", "02-descent", "03-flexion", "04-internal-rotation", "05-extension", "06-restitution", "07-external-rotation", "08-expulsion"];
   MOVEMENTS.forEach(function (m, i) { m.order = i + 1; m.file = FRAME_DIR + FRAME_FILES[i] + ".svg"; });
-  /* Painted pictures (made with an AI image tool, not yet checked by an obstetrician) exist for one course only: a head that
-     engages in LOT, turns forward to OA and restitutes to the mother's left. Every other course keeps the drawn frames. */
-  var PICTURE_START = "LOT";
+  /* Painted pictures (made with an AI image tool, not yet checked by an obstetrician). They were painted for a head that
+     engages in LOT. Every forward course shares movements 4 to 8 with it, so only the view from below of movements 1 to 3
+     has its own picture per start (head-<position>-below; OA is the head of movement 4). A right-sided course is the mirror
+     image: its side view is then seen from the mother's right. A persistent posterior head is born another way and keeps
+     the drawn frames. */
+  var PIC = FRAME_DIR + "pictures/", LEFT_OF = { ROA: "LOA", ROT: "LOT", ROP: "LOP" };
   function pictures(start, i, opts) {
-    if (start !== PICTURE_START || (opts && opts.persistentOP) || !MOVEMENTS[i]) return null;
-    var p = FRAME_DIR + "pictures/" + (i + 1);
-    return { side: p + "-side.webp", below: p + "-below.webp" };
+    if (!POSITIONS[start] || (opts && opts.persistentOP) || !MOVEMENTS[i]) return null;
+    var left = LEFT_OF[start] || start, own = i < 3 && left !== "LOT";
+    return { side: PIC + (i + 1) + "-side.webp", below: PIC + (own ? (left === "OA" ? "4" : "head-" + left.toLowerCase()) : i + 1) + "-below.webp", mirror: !!LEFT_OF[start] };
+  }
+  /* Where each named part lies on the pictures: [view, shape, numbers], in hundredths of one square picture.
+     o = ring (x, y, rx, ry, turn), p = point (x, y), l = line (x1 y1 x2 y2 ...). A part that a picture does not show
+     clearly has no mark in that view. */
+  var SYM = ["side", "o", 29.5, 74, 6.5, 9, -24], SYM_B = ["below", "o", 50, 24.5, 3.4, 5.4, 0];
+  var SAC = ["side", "l", 63, 37.5, 72, 43, 79.5, 52, 84, 62, 83.5, 70, 80, 79], SAC_B = ["below", "o", 50, 72.5, 17, 12.5, 0];
+  var SPINE = ["side", "p", 71, 67.5], RIM = ["below", "l", 35.5, 60, 42, 64.6, 50, 66, 58, 64.6, 64.5, 60];
+  var HEAD_S = [[51, 54, 13.5, 15], [53.5, 57.5, 13.2, 15], [54.5, 58, 13, 15], [54.5, 58, 13, 15], [57.5, 81.5, 14.8, 15.6], [58.5, 81.5, 14.2, 15.4], [60.5, 83.5, 13.2, 14.2], [67.3, 86.5, 11, 11.5]];
+  var HEAD_B = [[49.7, 48, 16, 14], [49.7, 48, 16, 14], [49.7, 48, 16, 14], [50, 48, 14.2, 15.4], [50, 48.6, 14.2, 15.4], [50.5, 50.5, 14.6, 14.2], [50, 48.6, 14.2, 13.6], [50, 48.8, 14.2, 13.6]];
+  var OCC_S = [[43.8, 61.3], [46.7, 65.4], [47.7, 66.2], [47.7, 66.2], [46, 85.5], [50, 84.5], [60.5, 85], null];
+  var OCC_B = [[60.6, 48.8], [60.6, 48.8], [60.6, 48.8], [50.6, 39.6], [50, 36], [57.8, 41.5], [60, 48], null];
+  function marks(start, i, part) {
+    var left = LEFT_OF[start] || start, own = i < 3 && left !== "LOT", a = own ? POSITIONS[left].angle * Math.PI / 180 : 0, out = [];
+    if (part === "symphysis") out.push(i === 7 ? ["side", "o", 31.5, 56.5, 5, 7.2, -24] : SYM, SYM_B);
+    else if (part === "sacrum") out.push(SAC, SAC_B);
+    else if (part === "inlet") out.push(["side", "l", 25.5, 66, 61, 38]);
+    else if (part === "outlet") out.push(["side", "l", 34, 81, 80, 79]);
+    else if (part === "spines") out.push(SPINE);
+    else if (part === "head") out.push(["side", "o"].concat(HEAD_S[i], 0), own ? ["below", "o", 50, 48, 15.4, 15.2, 0] : ["below", "o"].concat(HEAD_B[i], 0));
+    else if (part === "occiput" && OCC_S[i]) out.push(["side", "p"].concat(OCC_S[i]), own ? ["below", "p", 50 + Math.sin(a) * 10.4, 48 - Math.cos(a) * 10.4] : ["below", "p"].concat(OCC_B[i]));
+    else if (part === "chin") out.push(["side", "p"].concat(i === 4 ? [64.5, 68.8] : [47.8, 47.8]));
+    else if (part === "perineum") out.push(i === 7 ? ["below", "l", 36.5, 60.5, 42, 66, 50, 69.6, 58, 66, 63.5, 60.5] : RIM);
+    else if (part === "shoulders") { if (i === 5) out.push(["below", "o", 38, 42.5, 4, 6.5, 0]); else if (i === 6) out.push(["below", "o", 49, 35.2, 7, 3, 0], ["below", "o", 50, 62.4, 6.5, 2.4, 0]); else out.push(["side", "o", 44, 67, 6, 6, 0], ["below", "o", 49.6, 34, 7.6, 6, 0], ["below", "o", 49.6, 64, 7.6, 6, 0]); }
+    return out;
   }
 
   /* ACOG station: the pelvis above and below the ischial spines is divided into fifths at 1 cm intervals; 0 is the
@@ -167,14 +194,14 @@
     review: "ai_drafted",
     notes: {
       sevenOrEight: { en: "Textbooks list seven movements (engagement, descent, flexion, internal rotation, extension, external rotation, expulsion) and treat restitution as part of external rotation. This explorer shows restitution as its own step so the turn back can be seen.", hi: "किताबें सात movements गिनती हैं (engagement, descent, flexion, internal rotation, extension, external rotation, expulsion) और restitution को external rotation का हिस्सा मानती हैं। यहाँ restitution को अलग कदम दिखाया गया है ताकि वापस घूमना दिखे।" },
-      sideView: { en: "The left picture is a side view drawn as if the occiput were anterior, the usual textbook view, so that flexion and extension can be seen. In the painted pictures this holds for movements 1 to 3; from movement 4 their side view shows the real turn. The right picture is the view from below and shows the true position of the occiput.", hi: "बायाँ चित्र side view है जिसे occiput anterior मानकर बनाया गया है (आम textbook view), ताकि flexion और extension दिखें। रंगीन चित्रों में यह बात movement 1 से 3 पर लागू है; movement 4 से उनका side view असली घुमाव दिखाता है। दायाँ चित्र नीचे से देखा गया दृश्य है और occiput की असली स्थिति दिखाता है।" },
+      sideView: { en: "The left picture is a side view drawn as if the occiput were anterior, the usual textbook view, so that flexion and extension can be seen. In the painted pictures this holds for movements 1 to 3; from movement 4 their side view shows the real turn, and for a right-sided start it is seen from the mother's right. The right picture is the view from below and shows the true position of the occiput.", hi: "बायाँ चित्र side view है जिसे occiput anterior मानकर बनाया गया है (आम textbook view), ताकि flexion और extension दिखें। रंगीन चित्रों में यह बात movement 1 से 3 पर लागू है; movement 4 से उनका side view असली घुमाव दिखाता है, और दाईं ओर की शुरुआत में वह माँ के दाएँ से देखा गया है। दायाँ चित्र नीचे से देखा गया दृश्य है और occiput की असली स्थिति दिखाता है।" },
       viewFromBelow: { en: "View from below: the front of the mother is at the top and the mother's left is on the right of the picture.", hi: "नीचे से दृश्य: माँ का सामने का हिस्सा ऊपर है और माँ का बायाँ हिस्सा चित्र के दाईं ओर है।" },
-      painted: { en: "The painted pictures were made with an AI image tool and still need an obstetrician's check. Choose a part, or another start position, to see the drawn diagram.", hi: "रंगीन चित्र AI image tool से बने हैं और obstetrician की जाँच अभी बाकी है। आरेख देखने के लिए कोई हिस्सा या दूसरी शुरुआती स्थिति चुनें।" },
+      painted: { en: "The painted pictures were made with an AI image tool and still need an obstetrician's check. A persistent posterior head shows the drawn diagram.", hi: "रंगीन चित्र AI image tool से बने हैं और obstetrician की जाँच अभी बाकी है। Persistent posterior सिर के लिए रेखाचित्र दिखता है।" },
       estimate: { en: "Pictures are diagrams, not to scale.", hi: "चित्र केवल आरेख हैं, पैमाने के अनुसार नहीं।" }
     },
     frameDir: FRAME_DIR,
     positions: POSITIONS, positionOrder: ORDER_POS, parts: PARTS, movements: MOVEMENTS,
-    stationScale: STATION, station: station, rotation: rotation, sequence: sequence, nearestPosition: nearestPos, pictures: pictures,
+    stationScale: STATION, station: station, rotation: rotation, sequence: sequence, nearestPosition: nearestPos, pictures: pictures, marks: marks,
     movement: function (id) { for (var i = 0; i < MOVEMENTS.length; i++) if (MOVEMENTS[i].id === id) return MOVEMENTS[i]; return null; }
   };
 });
