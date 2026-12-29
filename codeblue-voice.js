@@ -99,7 +99,10 @@
     btn.setAttribute("aria-pressed", listening ? "true" : "false");
     btn.setAttribute("aria-label", listening ? "Stop voice input" : "Voice input: tap and speak a command");
     var lab = btn.querySelector("span");
-    if (lab) lab.textContent = listening ? "Listening" : "Voice";
+    /* Only when it changes: this runs from the page observer, and writing the text is itself a page change. Writing it
+       every time made the observer call itself without end and froze the whole app once a code was running. */
+    var word = listening ? "Listening" : "Voice";
+    if (lab && lab.textContent !== word) lab.textContent = word;
     btn.style.color = listening ? "#c62828" : "";
   }
 
