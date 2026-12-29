@@ -44,5 +44,5 @@ def sclera(path,seed,red=.6): # across: angle round the eye. up: 0 at the limbus
     m=(red*side*(1.05*b+.55*f+.55*bh))[...,None]; tint=np.array([.55,2.3,2.0]); c=base*np.exp(-m*tint)
     c=c*(1-(.16*side*sm(.2,.9,v))[...,None]*red)+lin((205,120,105))*(.16*side*sm(.2,.9,v))[...,None]*red
     cv2.imwrite(path,(np.clip(enc(c),0,1)*255).astype(np.uint8)[::-1,:,::-1])
-iris('out/iris-arjun.png',4,(120,66,26),(88,46,20),(30,18,12)); iris('out/iris-meera.png',9,(96,52,24),(66,36,20),(24,15,11)); iris('out/iris-raghav.png',14,(116,74,38),(84,54,32),(44,36,34))
+iris('out/iris-arjun.png',4,(150,96,50),(106,67,36),(40,24,14)); iris('out/iris-meera.png',9,(128,80,45),(90,56,32),(32,20,13)); iris('out/iris-raghav.png',14,(142,102,66),(102,75,49),(50,40,36))
 sclera('out/sclera.png',2)

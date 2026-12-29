@@ -162,11 +162,11 @@ def person(who,n=2048,nh=1024):
         fk=np.zeros((N,N),np.float32); m=int((900 if face else 160)*c['freck']*1.7); fx=rs.rand(m);fy=rs.rand(m); fr=(.0008+.0024*rs.rand(m)**2.2)*(1 if face else 1.7); dabs(fk,fx,fy,fr,.18+.62*rs.rand(m)**1.8,1+.5*rs.rand(m),rs.rand(m)*3,0); fk*=.6+.5*fbm(P,20,S+50,2)+.4*R['cheek']+.2*R['nose']
         mo=np.zeros((N,N),np.float32); m=9 if face else 4; dabs(mo,.22+.56*rs.rand(m),.30+.56*rs.rand(m),(.0016+.0016*rs.rand(m))*(1 if face else 1.6),.6+.4*rs.rand(m),1+.25*rs.rand(m),rs.rand(m)*3,1)
         sp=np.zeros((N,N),np.float32); m=70 if face else 10; dabs(sp,rs.rand(m),rs.rand(m),.0012+.0022*rs.rand(m),.3+.5*rs.rand(m),1+.4*rs.rand(m),rs.rand(m)*3,0)
-        mel=mel+2.1*fk+.10*(small[...,2]-.5)+.16*(big[...,2]-.5)+.18*fur+.10*fur2+.42*pore*(1-.4*fe); blood=blood+.9*sp+.16*pore+.2*(small[...,2]-.5)
+        mel=mel+3.0*fk+.20*(small[...,2]-.5)+.34*(big[...,2]-.5)+.18*fur+.10*fur2+.42*pore*(1-.4*fe); blood=blood+1.3*sp+.16*pore+.45*(small[...,2]-.5)+.4*(big[...,1]-.5)
         br=R['beard']*c['beard']; fol=cells(N,(520 if face else 260),wx*0,wy*0,ax,ay,np.ones((N,N),np.float32),S+7); dots=(1-sm(.12,.34,fol[...,0]))
         base=lin(np.array(c['tone'])/255.); k=np.stack([base[0]*np.exp(-.20*mel-.030*blood),base[1]*np.exp(-.30*mel-.190*blood),base[2]*np.exp(-.42*mel-.165*blood)],-1)
         k*=(1-br*.06)[...,None]*np.array([1,1.0,1.03])**br[...,None]; k*=(1-.12*br*dots)[...,None]
-        k=k*(1-mo[...,None])+mo[...,None]*lin(np.array([72,45,36])/255.)
+        k=k*(1-.8*mo[...,None])+.8*mo[...,None]*lin(np.array([84,46,28])/255.)
         if face: # lips: darker rim, pinker middle
             lt=np.array([150,86,76] if not fe else [158,86,78])/255.; lv=lin(lt)*np.exp(.10*fbm(P,5,S+60,3)-.30*lipg)[...,None]*np.array([1,1,1]); rim=np.exp(-((lip-.5)/.22)**2)*(1-abs(2*lipm-1)*.3); lower=sm(.445,.415,Y)[...,None]; lv=lv*(1+.13*lower); k=k*(1-lipm[...,None]*.9)+lv*lipm[...,None]*.9; k*=(1-.10*rim)[...,None]
             # wet pink edge of the lids and the inner corner
