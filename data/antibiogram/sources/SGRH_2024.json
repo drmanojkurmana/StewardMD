@@ -29,7 +29,7 @@
   "Second reader 2026-09-26: all 1,043 cells (the seeded 25% sample of 261, spread over all 10 GPC and GNB tables on pages 2 to 6, plus every other cell), all 115 row n values and all 279 organism counts were read from the page images (tables at scale 3 cut into halves with the row labels kept; chart legends and \"others\" lists at scale 5, scale 8 where needed) before comparing with the extraction. An independent word-position parse of the PDF text layer agreed with that reading on all 129 printed table rows (n and every cell, dashes included).",
   "Result: 0 transcription errors, nothing corrected. No wrong value or n; OPD, ward and ICU correct on every row (also confirmed from the yellow, blue and pink row fills); organism and specimen correct on every row; every printed value of a recorded column is in the file. The 14 table rows not recorded are exactly the 13 rows printed all \"-\" plus blood S. Paratyphi A ICU (n=1, Quinolones 0 only), as excluded says. No table exceeded the 2% error threshold, but every table was re-read in full anyway.",
   "Combined columns: all 18 Cefoxitin/Oxacillin cells (under oxacillin), all 23 Imipenem/Meropenem cells (under meropenem, blood and body fluid GNB) and all 41 Glycopeptides cells (under vancomycin) carry their cell note; the 4 blood S. pneumoniae non-meningitis cells carry the meningitis values (penicillin 41 OPD and 33 ICU, ceftriaxone 83 and 83), and the *Imipenem footnote is noted on the 6 Proteus cells.",
-  "Cells the build does not keep, all printed that way (not transcription errors): Proteus urine nitrofurantoin 0 in OPD, ward and ICU and Proteus pus minocycline 8, 9 and 15 (intrinsic); body fluid OPD CoNS penicillin 8 while the same row prints Cefoxitin/Oxacillin 0 (suppressed, source inconsistency); respiratory ward S. pneumoniae penicillin 97 and ceftriaxone 97 with n = 21 (caution, conflict entries).",
+  "Cells the build does not keep, all printed that way (not transcription errors): Proteus urine nitrofurantoin 0 in OPD, ward and ICU and Proteus pus minocycline 8, 9 and 15 (intrinsic); body fluid OPD CoNS penicillin 8 while the same row prints Cefoxitin/Oxacillin 0 (suppressed, reference inconsistency); respiratory ward S. pneumoniae penicillin 97 and ceftriaxone 97 with n = 21 (caution, conflict entries).",
   "Count mismatches, all printed that way (organism chart one more than the table n, each noted on its row): blood ICU E. coli 153 and 152; urine ward E. coli 498 and 497, E. faecalis 38 and 37; urine ICU E. coli 220 and 219, P. aeruginosa 68 and 67; pus OPD K. pneumoniae 357 and 356; pus ward CoNS 46 and 45; body fluid OPD CoNS 13 and 12; body fluid ward K. pneumoniae 88 and 87, E. coli 100 and 99.",
   "Also as printed, and not visible to the build because the table row is all \"-\" and not recorded: body fluid ICU \"Staphylococcus spp.\" is 9 in the chart's \"others\" list and 8 in the GPC table. The body fluid ICU \"others\" list sums to 49 against \"Others-50\" (read at scale 8). Every other panel adds up: legend entries plus Others equal the printed Isolates, the \"others\" entries sum to Others, and every bar label equals its legend entry."
  ],
@@ -370,8 +370,8 @@
     "levofloxacin": "Levofloxacin"
    },
    "notes": {
-    "penicillin": "non-meningitis breakpoint column (Penicillin Non Meningitis); with the meningitis breakpoint the source prints 41%",
-    "ceftriaxone": "non-meningitis breakpoint column (Ceftriaxone non Meningitis); with the meningitis breakpoint the source prints 83%"
+    "penicillin": "non-meningitis breakpoint column (Penicillin Non Meningitis); with the meningitis breakpoint the reference prints 41%",
+    "ceftriaxone": "non-meningitis breakpoint column (Ceftriaxone non Meningitis); with the meningitis breakpoint the reference prints 83%"
    },
    "note": "Printed as \"Strept. pneumoniae\".",
    "specimen_as_printed": "Blood"
@@ -400,8 +400,8 @@
    },
    "notes": {
     "vancomycin": "printed as Glycopeptides (vancomycin and teicoplanin reported as one figure; the 2011 edition heads this column Vancomycin/Teicoplanin); recorded under vancomycin",
-    "penicillin": "non-meningitis breakpoint column (Penicillin Non Meningitis); with the meningitis breakpoint the source prints 33%",
-    "ceftriaxone": "non-meningitis breakpoint column (Ceftriaxone non Meningitis); with the meningitis breakpoint the source prints 83%"
+    "penicillin": "non-meningitis breakpoint column (Penicillin Non Meningitis); with the meningitis breakpoint the reference prints 33%",
+    "ceftriaxone": "non-meningitis breakpoint column (Ceftriaxone non Meningitis); with the meningitis breakpoint the reference prints 83%"
    },
    "note": "Printed as \"Strept. pneumoniae\".",
    "specimen_as_printed": "Blood"
@@ -637,7 +637,7 @@
    "notes": {
     "meropenem": "printed as one combined Imipenem/Meropenem column; recorded under meropenem"
    },
-   "note": "Source inconsistency: the organism chart for blood ICU isolates prints 153 (legend printed \"E. coli1-53\", bar label 153), the susceptibility table n = 152; both recorded as printed.",
+   "note": "Reference inconsistency: the organism chart for blood ICU isolates prints 153 (legend printed \"E. coli1-53\", bar label 153), the susceptibility table n = 152; both recorded as printed.",
    "specimen_as_printed": "Blood"
   },
   {
@@ -1012,7 +1012,7 @@
    "notes": {
     "vancomycin": "printed as Glycopeptides (vancomycin and teicoplanin reported as one figure; the 2011 edition heads this column Vancomycin/Teicoplanin); recorded under vancomycin"
    },
-   "note": "Printed as \"Enterococci faecalis\". Source inconsistency: the organism chart for urine ward isolates prints 38, the susceptibility table n = 37; both recorded as printed.",
+   "note": "Printed as \"Enterococci faecalis\". Reference inconsistency: the organism chart for urine ward isolates prints 38, the susceptibility table n = 37; both recorded as printed.",
    "specimen_as_printed": "Urine"
   },
   {
@@ -1189,7 +1189,7 @@
     "fosfomycin": "Fosfomycin",
     "minocycline": "Minocycline"
    },
-   "note": "Source inconsistency: the organism chart for urine ward isolates prints 498, the susceptibility table n = 497; both recorded as printed.",
+   "note": "Reference inconsistency: the organism chart for urine ward isolates prints 498, the susceptibility table n = 497; both recorded as printed.",
    "specimen_as_printed": "Urine"
   },
   {
@@ -1234,7 +1234,7 @@
     "fosfomycin": "Fosfomycin",
     "minocycline": "Minocycline"
    },
-   "note": "Source inconsistency: the organism chart for urine ICU isolates prints 220, the susceptibility table n = 219; both recorded as printed.",
+   "note": "Reference inconsistency: the organism chart for urine ICU isolates prints 220, the susceptibility table n = 219; both recorded as printed.",
    "specimen_as_printed": "Urine"
   },
   {
@@ -1402,7 +1402,7 @@
     "meropenem": "Meropenem"
    },
    "notes": {
-    "imipenem": "printed under *Imipenem; the source footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
+    "imipenem": "printed under *Imipenem; the reference footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
     "nitrofurantoin": "printed 0 (confirmed on the page); the build treats this as intrinsic resistance"
    },
    "specimen_as_printed": "Urine"
@@ -1446,7 +1446,7 @@
     "meropenem": "Meropenem"
    },
    "notes": {
-    "imipenem": "printed under *Imipenem; the source footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
+    "imipenem": "printed under *Imipenem; the reference footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
     "nitrofurantoin": "printed 0 (confirmed on the page); the build treats this as intrinsic resistance"
    },
    "specimen_as_printed": "Urine"
@@ -1490,7 +1490,7 @@
     "meropenem": "Meropenem"
    },
    "notes": {
-    "imipenem": "printed under *Imipenem; the source footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
+    "imipenem": "printed under *Imipenem; the reference footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
     "nitrofurantoin": "printed 0 (confirmed on the page); the build treats this as intrinsic resistance"
    },
    "specimen_as_printed": "Urine"
@@ -1623,7 +1623,7 @@
     "imipenem": "*Imipenem",
     "meropenem": "Meropenem"
    },
-   "note": "Source inconsistency: the organism chart for urine ICU isolates prints 68, the susceptibility table n = 67; both recorded as printed.",
+   "note": "Reference inconsistency: the organism chart for urine ICU isolates prints 68, the susceptibility table n = 67; both recorded as printed.",
    "specimen_as_printed": "Urine"
   },
   {
@@ -1805,7 +1805,7 @@
     "oxacillin": "printed as one combined Cefoxitin/Oxacillin column (methicillin susceptibility); recorded under oxacillin",
     "vancomycin": "printed as Glycopeptides (vancomycin and teicoplanin reported as one figure; the 2011 edition heads this column Vancomycin/Teicoplanin); recorded under vancomycin"
    },
-   "note": "Printed as \"Staphylococci spp.\", a row separate from Staph. aureus; recorded as coagulase-negative staphylococci (the 2011 edition of this newsletter labels the same row \"Staphylococci spp. (CONS)\"). Source inconsistency: the organism chart for pus ward isolates prints 46, the susceptibility table n = 45; both recorded as printed.",
+   "note": "Printed as \"Staphylococci spp.\", a row separate from Staph. aureus; recorded as coagulase-negative staphylococci (the 2011 edition of this newsletter labels the same row \"Staphylococci spp. (CONS)\"). Reference inconsistency: the organism chart for pus ward isolates prints 46, the susceptibility table n = 45; both recorded as printed.",
    "specimen_as_printed": "Pus / Tissue"
   },
   {
@@ -2235,7 +2235,7 @@
     "tigecycline": "Tigecycline",
     "minocycline": "Minocycline"
    },
-   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the source). Source inconsistency: the organism chart for pus OPD isolates prints 357, the susceptibility table n = 356; both recorded as printed.",
+   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the reference). Reference inconsistency: the organism chart for pus OPD isolates prints 357, the susceptibility table n = 356; both recorded as printed.",
    "specimen_as_printed": "Pus / Tissue"
   },
   {
@@ -2278,7 +2278,7 @@
     "tigecycline": "Tigecycline",
     "minocycline": "Minocycline"
    },
-   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the source).",
+   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the reference).",
    "specimen_as_printed": "Pus / Tissue"
   },
   {
@@ -2321,7 +2321,7 @@
     "tigecycline": "Tigecycline",
     "minocycline": "Minocycline"
    },
-   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the source).",
+   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the reference).",
    "specimen_as_printed": "Pus / Tissue"
   },
   {
@@ -2363,7 +2363,7 @@
     "minocycline": "Minocycline"
    },
    "notes": {
-    "imipenem": "printed under *Imipenem; the source footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
+    "imipenem": "printed under *Imipenem; the reference footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
     "minocycline": "printed 8 (confirmed on the page); the build treats this as intrinsic resistance"
    },
    "specimen_as_printed": "Pus / Tissue"
@@ -2407,7 +2407,7 @@
     "minocycline": "Minocycline"
    },
    "notes": {
-    "imipenem": "printed under *Imipenem; the source footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
+    "imipenem": "printed under *Imipenem; the reference footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
     "minocycline": "printed 9 (confirmed on the page); the build treats this as intrinsic resistance"
    },
    "specimen_as_printed": "Pus / Tissue"
@@ -2451,7 +2451,7 @@
     "minocycline": "Minocycline"
    },
    "notes": {
-    "imipenem": "printed under *Imipenem; the source footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
+    "imipenem": "printed under *Imipenem; the reference footnote advises an alternative method before reporting Vitek 2 imipenem results for Proteus, Morganella and Providencia",
     "minocycline": "printed 15 (confirmed on the page); the build treats this as intrinsic resistance"
    },
    "specimen_as_printed": "Pus / Tissue"
@@ -2754,9 +2754,9 @@
    },
    "notes": {
     "oxacillin": "printed as one combined Cefoxitin/Oxacillin column (methicillin susceptibility); recorded under oxacillin",
-    "penicillin": "printed 8 (confirmed on the page) while the Cefoxitin/Oxacillin column of the same row prints 0; a source inconsistency, recorded as printed"
+    "penicillin": "printed 8 (confirmed on the page) while the Cefoxitin/Oxacillin column of the same row prints 0; a reference inconsistency, recorded as printed"
    },
-   "note": "Printed as \"Staphylococcus spp.\", a row separate from Staph. aureus; recorded as coagulase-negative staphylococci (the 2011 edition of this newsletter labels the same row \"Staphylococci spp. (CONS)\"). Source inconsistency: the organism chart for body fluid OPD isolates prints 13, the susceptibility table n = 12; both recorded as printed.",
+   "note": "Printed as \"Staphylococcus spp.\", a row separate from Staph. aureus; recorded as coagulase-negative staphylococci (the 2011 edition of this newsletter labels the same row \"Staphylococci spp. (CONS)\"). Reference inconsistency: the organism chart for body fluid OPD isolates prints 13, the susceptibility table n = 12; both recorded as printed.",
    "specimen_as_printed": "Body fluids"
   },
   {
@@ -2869,7 +2869,7 @@
    "notes": {
     "meropenem": "printed as one combined Imipenem/Meropenem column; recorded under meropenem"
    },
-   "note": "Source inconsistency: the organism chart for body fluid ward isolates prints 88, the susceptibility table n = 87; both recorded as printed.",
+   "note": "Reference inconsistency: the organism chart for body fluid ward isolates prints 88, the susceptibility table n = 87; both recorded as printed.",
    "specimen_as_printed": "Body fluids"
   },
   {
@@ -2999,7 +2999,7 @@
    "notes": {
     "meropenem": "printed as one combined Imipenem/Meropenem column; recorded under meropenem"
    },
-   "note": "Source inconsistency: the organism chart for body fluid ward isolates prints 100 (legend printed \"E. col-100\"), the susceptibility table n = 99; both recorded as printed.",
+   "note": "Reference inconsistency: the organism chart for body fluid ward isolates prints 100 (legend printed \"E. col-100\"), the susceptibility table n = 99; both recorded as printed.",
    "specimen_as_printed": "Body fluids"
   },
   {
@@ -3636,7 +3636,7 @@
     "tigecycline": "Tigecycline",
     "minocycline": "Minocycline"
    },
-   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the source).",
+   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the reference).",
    "specimen_as_printed": "Respiratory specimen"
   },
   {
@@ -3679,7 +3679,7 @@
     "tigecycline": "Tigecycline",
     "minocycline": "Minocycline"
    },
-   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the source).",
+   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the reference).",
    "specimen_as_printed": "Respiratory specimen"
   },
   {
@@ -3722,7 +3722,7 @@
     "tigecycline": "Tigecycline",
     "minocycline": "Minocycline"
    },
-   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the source).",
+   "note": "Printed as \"Klebseilla pneumoniae\" (misspelt in the reference).",
    "specimen_as_printed": "Respiratory specimen"
   },
   {

@@ -93,7 +93,7 @@
   }
 
   function renderReview(host) {
-    host.innerHTML = '<header class="sknx-cap-head"><button type="button" class="sknx-cap-close" data-act="sknx-new" aria-label="Back to photo sources">' + ic("arrow_back") + '</button><h2 class="sknx-cap-title">Review your photo</h2><button type="button" class="sknx-cap-close" data-act="sknx-close" aria-label="Close SknX">' + ic("close") + '</button></header>' +
+    host.innerHTML = '<header class="sknx-cap-head"><button type="button" class="sknx-cap-close" data-act="sknx-new" aria-label="Back to photo options">' + ic("arrow_back") + '</button><h2 class="sknx-cap-title">Review your photo</h2><button type="button" class="sknx-cap-close" data-act="sknx-close" aria-label="Close SknX">' + ic("close") + '</button></header>' +
       '<div class="sknx-cap-body sknx-review"><ol class="sknx-journey" aria-label="Analysis steps"><li><b>✓</b> Add photo</li><li aria-current="step"><b>2</b> Add context</li><li><b>3</b> Review findings</li></ol>' +
       '<figure class="sknx-preview"><img src="' + esc(state.previewUrl || "") + '" alt="Selected skin photo for review"><figcaption>Check focus, lighting, and the area of interest.</figcaption></figure>' +
       '<button type="button" class="sknx-btn sknx-btn-secondary" data-act="sknx-source" data-source="library">' + ic("photo_library") + 'Replace photo</button>' + hxFormHtml("capture") +

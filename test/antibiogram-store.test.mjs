@@ -279,7 +279,7 @@ test("CSV export carries the source, period, data version, figures with a cautio
   const t = S7.table("inst:L", "urine", "all");
   const csv = S7.csv(t, { scope: "Lambda" });
   assert.match(csv, /^Antibiogram exported from StewardMD,/);
-  assert.match(csv, /\nSource,Lambda\n/);
+  assert.match(csv, /\nReference,Lambda\n/);
   assert.match(csv, /\nPeriod,January to December 2024\n/);
   assert.match(csv, /\nData version,[0-9a-f]{12}\n/);
   assert.match(csv, /,(50|90)\*/, "a figure with a caution is exported, marked");

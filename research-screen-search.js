@@ -368,11 +368,11 @@
     var addedTotal = 0;
     for (var ak in st.topicAdded) if (Object.prototype.hasOwnProperty.call(st.topicAdded, ak)) addedTotal++;
     h.push('<div class="rmd-card" style="margin-bottom:14px;">');
-    h.push('<h3 class="rmd-card-heading">Quick Search (All Online Sources)</h3>');
+    h.push('<h3 class="rmd-card-heading">Quick Search (All Online Databases)</h3>');
     h.push('<p class="rmd-muted" style="margin-top:0;">Type any topic in plain words. Searches PubMed, Europe PMC, and Crossref together (0 MaiK tokens) so you can add papers directly.</p>');
     h.push('<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;">');
     h.push('<input type="search" id="rmd_topic_q" value="' + esc(st.topicQuery) + '" maxlength="500" placeholder="e.g. BCG vaccine tuberculosis randomised trial" aria-label="Search topic across PubMed, Europe PMC, and Crossref" style="flex:1 1 220px;min-width:0;min-height:44px;padding:10px 14px;border-radius:12px;font-size:15px;box-sizing:border-box;">');
-    h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="topic-search"' + (st.topicBusy ? " disabled" : "") + '>' + (st.topicBusy ? "Searching…" : "Search All Sources") + '</button>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="topic-search"' + (st.topicBusy ? " disabled" : "") + '>' + (st.topicBusy ? "Searching…" : "Search All Databases") + '</button>');
     h.push('</div>');
     h.push('<p class="rmd-field-hint" style="margin:6px 0 0;">Search words go to PubMed, Europe PMC, Crossref, ClinicalTrials.gov and OpenAlex (mostly US-hosted). Do not type patient information.</p>');
     if (st.topicBusy) {

@@ -5711,7 +5711,7 @@
   function maikGist(text, cap) {
     var lines = String(text == null ? "" : text).replace(/\s*\[\s*\d+(?:\s*[,;&]\s*\d+)*\s*\]/g, "").split(/\n+/)
       .map(function (x) { return x.replace(/[#*_`>]/g, "").replace(/\s+/g, " ").trim(); })
-      .filter(function (x) { return x && !/^(source|sources|verify against|left out|not in the stewardmd)/i.test(x); });
+      .filter(function (x) { return x && !/^(source|sources|references?\s*:|verify against|left out|not in the stewardmd)/i.test(x); });
     if (!lines.length) return "";
     var keep = [lines[0]];
     for (var i = 1; i < lines.length; i++) if (/^([-•]|\d+[.)])\s/.test(lines[i]) || /\d/.test(lines[i]) || lines[i].length < 60) keep.push(lines[i]);
@@ -7090,7 +7090,7 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
    ~25px hit area so it is actually tappable one-handed (R5 #5). */
 .maik-cite{cursor:pointer;padding:0 1px;line-height:0;position:relative}
 .maik-cite::after{content:"";position:absolute;inset:-8px}
-/* expandable <details> sources: the app uses <details class="maik-src">, so make it a
+/* expandable <details> references: the app uses <details class="maik-src">, so make it a
    disclosure block (overrides the spec's flat flex row while keeping its border/spacing/teal) */
 .maik-src{display:block}
 .maik-src summary{cursor:pointer;color:var(--mk-teal);display:flex;align-items:center;gap:5px;list-style:none;font:600 10.5px 'Inter'}
@@ -7994,9 +7994,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     function maikWebSourcesHTML(sources, openAttr, unit) {
       if (!sources || !sources.length) return "";
-      var lblUnit = unit || "web source";
+      var lblUnit = unit || "web reference";
       var items = sources.map(function (s) {
-        var t = maikEscH((s && (s.title || s.site || s.url)) || "source");
+        var t = maikEscH((s && (s.title || s.site || s.url)) || "reference");
         var safeU = (s && s.url && /^https?:\/\//i.test(s.url)) ? maikEscH(s.url) : "";
         var siteTag = (s && s.site) ? ' <span style="color:var(--slate-soft,#94a3b8)">· ' + maikEscH(s.site) + (s.date ? ' · ' + maikEscH(s.date) : '') + '</span>' : (s && s.date ? ' <span style="color:var(--slate-soft,#94a3b8)">· ' + maikEscH(s.date) + '</span>' : '');
         return '<li>' + (safeU ? '<a href="' + safeU + '" target="_blank" rel="noopener noreferrer" style="color:#0e6e63">' + t + '</a>' : t) + siteTag + '</li>';
@@ -8019,7 +8019,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { scroll(); } catch (e) {}
       // Staged progress + the live green dot so a ~15s web round-trip (search + synthesis) is clearly
       // WORKING, never a frozen "Researching…" line. Cleared the instant the answer/timeout lands.
-      var _wt = [[5000, "Searching medical sources"], [12000, "Synthesizing the evidence"], [30000, "Almost there, finalizing"]].map(function (s) {
+      var _wt = [[5000, "Searching medical references"], [12000, "Synthesizing the evidence"], [30000, "Almost there, finalizing"]].map(function (s) {
         return setTimeout(function () { try { busy.innerHTML = maikBufferHTML(s[1], "maik-webbusy"); } catch (e) {} }, s[0]);
       });
       function _clr() { _wt.forEach(function (t) { try { clearTimeout(t); } catch (e) {} }); }
@@ -8059,14 +8059,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // Clickable source links — the TinyFish fast path returns r.sources = [{title,url,site}]
           // (numbered to match the [n] citations in the answer); the Gemini-grounding fallback
           // returns none. URLs are scheme-validated (http/https only) + escaped to stay XSS-safe.
-          var srcHTML = maikWebSourcesHTML(r.sources, r.mode === "web-polish", "web source");
+          var srcHTML = maikWebSourcesHTML(r.sources, r.mode === "web-polish", "web reference");
           container.insertAdjacentHTML("beforeend", '<div class="maik-b ai" style="margin-top:8px"><div class="maik-attr" style="display:flex;align-items:center;gap:6px;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK</span><span style="opacity:.7">· web-sourced, verify independently</span></div>' + bd + srcHTML + '</div>');
           // Remember the topic after a web answer too, so a follow-up ("what medicines?", "dose?") stays in
           // context instead of being resolved cold. (KB answers already set _maikTopic via maikRenderAnswer.)
           try { if (maikV2()) { _maikTopic = { topic: maikCanonTopic(q), question: q, depth: "concise", lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; maikRememberTurn(q, r.text); } } catch (e) {}
           try { scroll(); } catch (e) {} _persistWeb();
         } else if (r && r.reason === "quota") {
-          container.insertAdjacentHTML("beforeend", '<div class="maik-welcome" style="margin-top:8px">Web research is unavailable right now (usage limit reached). Please verify against a reference source.</div>');
+          container.insertAdjacentHTML("beforeend", '<div class="maik-welcome" style="margin-top:8px">Web research is unavailable right now (usage limit reached). Please verify against a trusted reference.</div>');
           try { scroll(); } catch (e) {} _persistWeb();
         } else if (r && (r.error === "offline" || r.blocked || r.error === "LOCAL_CAPABILITY_REQUIRED") && r.message) {
           container.insertAdjacentHTML("beforeend", '<div class="maik-welcome" style="margin-top:8px">' + maikEscH(r.message) + '</div>');
@@ -8102,8 +8102,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikRenderNeopulseNoResult(bub, q, depth, isOffline) {
       try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.syncDisc) SMD_MAIK_ENGINE.syncDisc("none"); } catch (e) {}
       var msg = isOffline
-        ? "No internet, so no web source was checked and I did not guess."
-        : "No trusted web source found, so I did not guess.";
+        ? "No internet, so no web reference was checked and I did not guess."
+        : "No trusted web reference found, so I did not guess.";
       bub.innerHTML =
         '<div class="maik-np-card">' +
           '<div class="maik-np-notice">' + maikEscH(msg) + '</div>' +
@@ -8211,7 +8211,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (r && r.text) {
           var bd = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(String(r.text)) : maikEscH(String(r.text));
           var _isWebLocal = (r.engine === "local" || r.mode === "web-polish" || r.mode === "web-local" || r.engine === "rag");
-          var srcHTML = maikWebSourcesHTML(r.sources, true, _isWebLocal ? "web source" : "source");
+          var srcHTML = maikWebSourcesHTML(r.sources, true, _isWebLocal ? "web reference" : "reference");
           if (_isWebLocal) {
             var npLbl = (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.NEOPULSE_LABEL) || "NeoPulse";
             var sub = (r.engine === "rag") ? "· KB-only mode" : (_np ? ("· " + npLbl + " (web-sourced), verify independently") : "· web-sourced, verify independently");
@@ -8242,7 +8242,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           targetBub.innerHTML = '<div class="maik-welcome">' + maikEscH(r.message) + '</div>';
         } else {
           var _errLbl = _localRes ? "Web research is unavailable right now" : "Evidence review is unavailable right now";
-          targetBub.innerHTML = '<div class="maik-welcome">' + _errLbl + ((r && r.reason === "quota") ? ' (usage limit reached)' : '') + '. Please verify against a reference source.</div>';
+          targetBub.innerHTML = '<div class="maik-welcome">' + _errLbl + ((r && r.reason === "quota") ? ' (usage limit reached)' : '') + '. Please verify against a trusted reference.</div>';
         }
         try { scroll(); } catch (e) {}
         try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
@@ -8259,7 +8259,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           maikRenderNeopulseNoResult(targetBub, q, _depth, false);
           return;
         }
-        try { targetBub.innerHTML = '<div class="maik-welcome">' + (_localRes ? "Web research" : "Evidence review") + ' is unavailable right now. Please verify against a reference source.</div>'; scroll(); _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
+        try { targetBub.innerHTML = '<div class="maik-welcome">' + (_localRes ? "Web research" : "Evidence review") + ' is unavailable right now. Please verify against a trusted reference.</div>'; scroll(); _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
       });
     }
     // ── Deterministic follow-up chips (ZERO extra AI tokens): derived purely from the grounded
@@ -8753,7 +8753,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         ? ((window.KBFigure && window.KBFigure.redrawCaptionHtml)
             ? window.KBFigure.redrawCaptionHtml({ c: title || "" }, { showTitle: false, captionClass: "maik-lb-foot" })
             : ('<figcaption class="smd-rfig-cap maik-lb-foot"><span class="smd-rfig-leg">' + maikEscH(title || "") + '</span><span class="smd-rfig-cr">Credits: StewardMD Original</span></figcaption>'))
-        : ('<div class="maik-lb-foot">' + maikEscH((title || "").slice(0, 120)) + (page ? ('<span>Tap the figure to open ' + maikEscH(site || "the source") + ' ↗</span>') : '') + '</div>');
+        : ('<div class="maik-lb-foot">' + maikEscH((title || "").slice(0, 120)) + (page ? ('<span>Tap the figure to open ' + maikEscH(site || "the reference") + ' ↗</span>') : '') + '</div>');
       ov.innerHTML = '<div class="maik-lb-bar"><span class="maik-lb-src">' + maikEscH(site || "") + '</span>' +
         '<button type="button" class="maik-lb-x" aria-label="Close">✕</button></div>' +
         '<div class="maik-lb-wrap"><img ' + imgAttrs + ' alt="' + maikEscH(title || "") + '" referrerpolicy="no-referrer" draggable="false"></div>' +
@@ -8830,7 +8830,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         }).join("");
         if (!cards) return;
         var strip = document.createElement("div"); strip.className = "maik-figs" + (figs.length === 1 ? " one" : ""); strip.setAttribute("data-topic", fkey);
-        strip.innerHTML = '<div class="maik-figs-h">Related figures from trusted sources</div><div class="maik-figs-row">' + cards + '</div>';
+        strip.innerHTML = '<div class="maik-figs-h">Related figures from trusted references</div><div class="maik-figs-row">' + cards + '</div>';
         // Figure taps are handled by the delegated body listener, so they work in a reopened thread.
         // A hotlink the source blocks removes its own card; an empty strip removes itself.
         strip.querySelectorAll("img").forEach(function (im) {
@@ -9743,7 +9743,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               // proactive safety
               if (!_augLocal) (MaiKCopilot.safetyScan(res, {}) || []).forEach(function (a) { var w = document.createElement("div"); w.className = "maik-verify"; w.textContent = (a.level === "warn" ? "⚠ " : "") + a.msg; host.appendChild(w); });
               // evidence contradiction (from the enriched package)
-              if (!_augLocal && p && p._brainContradictions && p._brainContradictions.length) { var c = p._brainContradictions[0]; var wc = document.createElement("div"); wc.className = "maik-verify"; wc.textContent = "Sources differ: " + c.reason + "; confirm against your local protocol."; host.appendChild(wc); }
+              if (!_augLocal && p && p._brainContradictions && p._brainContradictions.length) { var c = p._brainContradictions[0]; var wc = document.createElement("div"); wc.className = "maik-verify"; wc.textContent = "References differ: " + c.reason + "; confirm against your local protocol."; host.appendChild(wc); }
               // clinical workflow (ordered next steps)
               var wf = MaiKCopilot.workflow(res);
               if (wf && wf.steps.length) {
@@ -11547,7 +11547,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { maikResearchLabel(); } catch (e) {}
       if (researchBtn) { researchBtn.classList.toggle("on", _researchMode); researchBtn.setAttribute("aria-pressed", _researchMode ? "true" : "false"); }
       var _effR = maikEffEngine();
-      var _phR = (_effR && _effR !== "cloud") ? "Search trusted medical sources…" : "Review the evidence on…";
+      var _phR = (_effR && _effR !== "cloud") ? "Search trusted medical references…" : "Review the evidence on…";
       try { if (qEl) qEl.placeholder = _researchMode ? _phR : ((body && body.querySelector(".maik-b")) ? "Ask a follow-up…" : "Ask MaiK…"); } catch (e) {}
     }
     (function () {
@@ -11584,10 +11584,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       el.innerHTML = '<span class="maik-as-grab" aria-hidden="true"></span>' +
         '<h3 class="maik-res-tt">Research</h3>' +
         '<p class="maik-res-body">' + (cloud
-          ? "MaiK reviews trusted medical literature \u2014 PubMed, WHO, CDC, NICE, ICMR, Cochrane and specialty guidelines \u2014 and answers with sources you can check. It is an evidence review, not a general web search."
-          : "MaiK searches trusted medical sources and writes the answer on this phone, with sources you can check.") + '</p>' +
+          ? "MaiK reviews trusted medical literature \u2014 PubMed, WHO, CDC, NICE, ICMR, Cochrane and specialty guidelines \u2014 and answers with references you can check. It is an evidence review, not a general web search."
+          : "MaiK searches trusted medical references and writes the answer on this phone, with references you can check.") + '</p>' +
         '<div class="maik-res-rows">' +
-          '<p><b>Use it for</b> guidelines, doses and recent evidence \u2014 when the source matters.</p>' +
+          '<p><b>Use it for</b> guidelines, doses and recent evidence \u2014 when the reference matters.</p>' +
           '<p><b>Skip it for</b> quick recall. Normal MaiK is faster.</p>' +
           '<p><b>How</b> turn Research on, ask your question, tap it off when done.' + (cloud ? " Cloud reviews: 2 per day." : "") + '</p>' +
         '</div>' +
@@ -11617,7 +11617,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (_researchMode) {
         var _effT = maikEffEngine();
         if (_effT && _effT !== "cloud") {
-          try { toast("Research mode on. MaiK searches trusted medical sources."); } catch (e) {}
+          try { toast("Research mode on. MaiK searches trusted medical references."); } catch (e) {}
         } else {
           var _left = maikResearchLabel();
           try { toast("Research mode on. MaiK reviews trusted medical literature" + (_left == null ? " (2 per day)." : (_left ? ". " + _left + " left today." : ". None left today; resets at midnight."))); } catch (e) {}

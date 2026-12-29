@@ -589,7 +589,7 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
 
   // 5. Table 1 resolves real journal names instead of extraction location
   const charTbl = spec.tables.find((t) => t.id === "characteristics");
-  const jCol = charTbl.headers.indexOf("Journal / Source");
+  const jCol = charTbl.headers.indexOf("Journal / Reference");
   assert.ok(jCol >= 0, "Table 1 has a Journal / Source column");
   assert.equal(charTbl.rows[0][jCol], "N Engl J Med");
   assert.equal(charTbl.rows[3][jCol], "Am J Perinatol");
@@ -709,7 +709,7 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
   });
   const charPpr = specPpr.tables.find((t) => t.id === "characteristics");
   assert.equal(charPpr.rows[0][0], "Hasan 2021");
-  const jColPpr = charPpr.headers.indexOf("Journal / Source");
+  const jColPpr = charPpr.headers.indexOf("Journal / Reference");
   assert.ok(jColPpr >= 0, "Table 1 has a Journal / Source column");
   assert.equal(charPpr.rows[0][jColPpr], "Research Square (Preprint)");
   assert.equal(charPpr.rows[1][jColPpr], "BMJ");
@@ -814,7 +814,7 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
     runs: [run]
   });
   const pprTbl = pprSpec.tables.find((t) => t.id === "characteristics");
-  const jColTbl = pprTbl.headers.indexOf("Journal / Source");
+  const jColTbl = pprTbl.headers.indexOf("Journal / Reference");
   assert.ok(jColTbl >= 0, "Table 1 has a Journal / Source column");
   assert.equal(pprTbl.rows[0][jColTbl], "Research Square (Preprint)");
 });

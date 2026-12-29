@@ -361,7 +361,7 @@
       var s = src[t.source];
       return "<li><b>" + esc(t.title) + "</b><span>" + esc(s.name) + " · " + esc(s.license) + "</span><p>" + esc(s.cite) + "</p></li>";
     }).join("");
-    paint(top("Back", "Images and sources", "Open datasets, credited") +
+    paint(top("Back", "Images and references", "Open datasets, credited") +
       '<div class="oph-scroll oph-pad"><p>Every image is a real clinical image from an openly licensed research dataset, downloaded from its authors’ repository. Answers are the dataset’s own labels.</p>' +
       '<ul class="oph-sources">' + list + "</ul>" +
       '<p class="oph-note">' + esc(st.cfg.reviewNote) + "</p></div>");

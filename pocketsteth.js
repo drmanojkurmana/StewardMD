@@ -2043,8 +2043,8 @@
     h += "</div>";
 
     if (hasAndroidSources()) {
-      h += '<div class="ps-list-note"><h3 class="ps-meta">Sound source (Android)</h3>' +
-        '<div class="ps-seg ps-seg--wrap" role="group" aria-label="Sound source">';
+      h += '<div class="ps-list-note"><h3 class="ps-meta">Sound input (Android)</h3>' +
+        '<div class="ps-seg ps-seg--wrap" role="group" aria-label="Sound input">';
       for (var si = 0; si < S.sources.length; si++) {
         var src = S.sources[si];
         if (src.id === "measurement") continue;

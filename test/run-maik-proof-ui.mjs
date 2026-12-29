@@ -199,7 +199,7 @@ try {
   ok(await until(`!!(window.SMD_askMaik && window.SMD_AI && window.SMD_MAIK_PROOF && window.SMD_MAIK_PROOF_FLAGS)`, 30000), "app, MaiK, and MaiK Proof loaded");
   ok(await ev(`SMD_MAIK_PROOF_FLAGS.on()`) === true, "smd_maik_proof defaults ON");
 
-  await ev(`localStorage.setItem('smd_theme','light'); document.body.classList.remove('dark','v3-dark'); ['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove()); window.AI_PROXY='/api/ai'; localStorage.setItem('smd_maik_kb_preview','0'); SMD_askMaik(''); 1`);
+  await ev(`localStorage.setItem('smd_theme','light'); document.body.classList.remove('dark','v3-dark'); ['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove()); window.AI_PROXY='/api/ai'; localStorage.setItem('smd_maik_kb_preview','0'); localStorage.setItem('smd_ai_cloud_ok1','1'); SMD_askMaik(''); 1`);
   ok(await until(`!!document.querySelector('#maikSheet #maikQ')`, 10000), "MaiK sheet opened");
   await sleep(500);
 
@@ -377,7 +377,7 @@ try {
   await call("Page.navigate", { url: `http://localhost:${PORT}/?maikproof=0` });
   ok(await until(`!!(window.SMD_askMaik && window.SMD_MAIK_PROOF_FLAGS)`, 30000), "reloaded with ?maikproof=0");
   ok(await ev(`SMD_MAIK_PROOF_FLAGS.on()`) === false, "?maikproof=0 disables smd_maik_proof");
-  await ev(`['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove()); window.AI_PROXY='/api/ai'; localStorage.setItem('smd_maik_kb_preview','0'); SMD_askMaik(''); 1`);
+  await ev(`['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove()); window.AI_PROXY='/api/ai'; localStorage.setItem('smd_maik_kb_preview','0'); localStorage.setItem('smd_ai_cloud_ok1','1'); SMD_askMaik(''); 1`);
   await until(`!!document.querySelector('#maikSheet #maikQ')`, 10000);
   await ev(`(() => { const q=document.querySelector('#maikQ'); q.value='uncomplicated P. falciparum malaria in Odisha'; q.dispatchEvent(new Event('input',{bubbles:true})); document.querySelector('#maikSend').click(); })()`);
   ok(await until(`!!document.querySelector('#maikBody .maik-b.ai details.maik-src')`, 15000), "with ?maikproof=0, classic <details class='maik-src'> renders instead");

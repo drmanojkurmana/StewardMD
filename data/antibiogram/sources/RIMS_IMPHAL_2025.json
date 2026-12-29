@@ -26,8 +26,8 @@
  "notes": "From the RIMS Hospital Antibiotic Policy 2026 (4th edition), section 4A 'RIMS Hospital Antibiogram 2024-25' (book pages 23 to 48, PDF pages 38 to 63): 18,381 samples and 7,722 culture-positive isolates from July 2024 to June 2025. Specimen tables are for all locations; location tables (OPD, ward, ICU) are for all specimens, except the staphylococcal location table (Table 33), which is headed all specimens except urine (recorded as non-urine; some of its printed isolate numbers are all-specimen totals, see row notes), and the enterococcal location table (Table 45), which excludes faecal samples (recorded as all specimens). SS is recorded as sterile sites: the Table 7 note defines SS as fluid from sterile spaces (abdominal, intercostal tube, pancreatic drain, pericardial, peritoneal and pleural fluid) and Table 14 calls it sterile site samples, although the footnote to Table 6 expands SS as surgical site. The yearly trend tables print 0 for years in which an agent was not tested (in Table 24 cefoperazone-sulbactam, ceftazidime-avibactam, norfloxacin and tigecycline are 0 for 2020 to 2024 and have values only for 2025), so a 0 for these agents in the Enterobacterales tables (Tables 17 to 23), mainly in rows with few isolates, may mean not tested; values are recorded as printed, with a per-drug note. Two columns printed 0 throughout are left out as not tested (plazomicin in Table 20, fosfomycin for E. faecium in Table 45; see excluded). Imipenem is printed far below meropenem for E. coli and K. pneumoniae throughout. Gentamicin HL is high-level gentamicin. 'Staphylococcus spp.' in the organism tables (Tables 8, 9, 11, 12 and 15) is recorded as other coagulase-negative staphylococci: Table 25 lists the same 277 isolates as CoNS without species identification; the CoNS susceptibility rows (342) include the speciated CoNS. Table 36 prints different specimen totals (7,764 culture positive) from Table 6 (7,722), and 12 S. maltophilia where Table 35 lists 11.",
  "issues": [
   "Second reader 2026-09-26: all 1,439 cells, all 117 row n and all 230 counts re-read from the native 150 dpi page images (crops upscaled 1.6 to 5 times, column headers re-read at zoom) and transcribed before comparing. The seeded sample (360 cells over all 20 tables) and every other cell, n and count agree with the file: 0 corrected. Organism, specimen, setting, phenotype and page agree for all 117 rows.",
-  "Second reader: all 137 cells the validator does not keep are printed as recorded (source, not transcription): 68 paired-agent cautions (imipenem far below meropenem for E. coli and K. pneumoniae in 17 rows of Tables 17 to 23; cefotaxime far below ceftriaxone in 17 rows), 18 S. aureus linezolid cautions, 39 intrinsic (Proteeae minocycline, tigecycline, nitrofurantoin) and 12 hidden urine tigecycline cells.",
-  "Second reader: headers of Tables 17 to 21 re-read at zoom: Imipenem sits between Ertapenem and Levofloxacin and Meropenem follows Levofloxacin; Cefotaxime is the first cephalosporin column and Ceftriaxone follows Ceftazidime-avibactam. 15 pairs checked against them, no swap or shift: imipenem/meropenem for E. coli and K. pneumoniae in blood (36/76, 11/44), urine (27/74, 13/51), LRT (24/56, 19/48), SI (24/66, 18/45) and SS (20/62, 14/64); cefotaxime/ceftriaxone for urine Citrobacter spp. (0/100) and C. koseri (30/70), LRT P. stuartii (0/100), SI C. freundii (10/40) and SS C. freundii (0/100). Tables 22 and 23 label imipenem and meropenem by row, and Table 24 with its text (imipenem 22.0% against meropenem 64.0% in 2025) shows the low imipenem is the source's own figure.",
+  "Second reader: all 137 cells the validator does not keep are printed as recorded (reference, not transcription): 68 paired-agent cautions (imipenem far below meropenem for E. coli and K. pneumoniae in 17 rows of Tables 17 to 23; cefotaxime far below ceftriaxone in 17 rows), 18 S. aureus linezolid cautions, 39 intrinsic (Proteeae minocycline, tigecycline, nitrofurantoin) and 12 hidden urine tigecycline cells.",
+  "Second reader: headers of Tables 17 to 21 re-read at zoom: Imipenem sits between Ertapenem and Levofloxacin and Meropenem follows Levofloxacin; Cefotaxime is the first cephalosporin column and Ceftriaxone follows Ceftazidime-avibactam. 15 pairs checked against them, no swap or shift: imipenem/meropenem for E. coli and K. pneumoniae in blood (36/76, 11/44), urine (27/74, 13/51), LRT (24/56, 19/48), SI (24/66, 18/45) and SS (20/62, 14/64); cefotaxime/ceftriaxone for urine Citrobacter spp. (0/100) and C. koseri (30/70), LRT P. stuartii (0/100), SI C. freundii (10/40) and SS C. freundii (0/100). Tables 22 and 23 label imipenem and meropenem by row, and Table 24 with its text (imipenem 22.0% against meropenem 64.0% in 2025) shows the low imipenem is the reference's own figure.",
   "Second reader: S. aureus linezolid confirmed as printed in every staphylococcal table: Table 27 73.4 (MSSA 76.4, MRSA 72.1), Table 28 79.4 (MRSA 80), Table 29 78 (82.5, 75.4), Table 30 75.4 (79.2, 73.3), Table 31 70.4 (73.8, 69.1), Table 33 72.3 (OPD 67.9, ward 78.5, ICU 74.3); Table 34 prints 80.3% for staphylococci in 2025.",
   "Second reader: the 4 count mismatches are printed that way: A. baumannii 634 (ward 336) in Table 15 against 635 (ward 337) in Table 38 (Tables 35 and 36 also print 635, Tables 4 and 8 print 634); E. faecium 260 (OPD 50) in Table 15 against 259 (OPD 49) in Table 45, which excludes faecal samples (Table 13 lists 1 faecal E. faecium).",
   "Second reader: SS as sterile sites confirmed. Table 6 footnote: 'SS=Surgical site'. Table 7 note 7: 'SS (Sterile sites) includes: Fluid from sterile spaces, Abdominal fluid, Intracostal tube fluid, Pancreatic drain fluid, Pericardial fluid, Peritoneal fluid and Pleural fluid'. Table 7 note 5 puts wound swabs under Superficial Infection, and Tables 14 and 21 are titled sterile site samples.",
@@ -63,7 +63,7 @@
     "tigecycline": 100
    },
    "specimen_as_printed": "Blood",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "blood",
@@ -126,7 +126,7 @@
     "tigecycline": 13
    },
    "specimen_as_printed": "Blood",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "blood",
@@ -328,7 +328,7 @@
     "cotrimoxazole": 50
    },
    "specimen_as_printed": "Urine",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "urine",
@@ -365,7 +365,7 @@
     "norfloxacin": "the report prints 0 for agents it did not test (Table 24 shows norfloxacin as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Urine",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
@@ -405,7 +405,7 @@
     "tigecycline": "the report prints 0 for agents it did not test (Table 24 shows tigecycline as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Urine",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "tigecycline": "0 as printed. Tigecycline has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested."
    }
@@ -445,7 +445,7 @@
     "norfloxacin": "the report prints 0 for agents it did not test (Table 24 shows norfloxacin as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Urine",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
@@ -482,7 +482,7 @@
     "cotrimoxazole": 48.7
    },
    "specimen_as_printed": "Urine",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "urine",
@@ -549,7 +549,7 @@
     "norfloxacin": "the report prints 0 for agents it did not test (Table 24 shows norfloxacin as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Urine",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
@@ -586,7 +586,7 @@
     "cotrimoxazole": 100
    },
    "specimen_as_printed": "Urine",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source."
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference."
   },
   {
    "spec": "urine",
@@ -653,7 +653,7 @@
     "tigecycline": "the report prints 0 for agents it did not test (Table 24 shows tigecycline as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Urine",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source."
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference."
   },
   {
    "spec": "urine",
@@ -690,7 +690,7 @@
     "norfloxacin": "the report prints 0 for agents it did not test (Table 24 shows norfloxacin as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Urine",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
@@ -792,7 +792,7 @@
     "tigecycline": 39
    },
    "specimen_as_printed": "LRT (lower respiratory tract)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "respiratory",
@@ -823,7 +823,7 @@
     "cefoperazone_sulbactam": "the report prints 0 for agents it did not test (Table 24 shows cefoperazone-sulbactam as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "LRT (lower respiratory tract)",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "tigecycline": "0 as printed. Tigecycline has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested."
@@ -926,7 +926,7 @@
     "tigecycline": 21
    },
    "specimen_as_printed": "LRT (lower respiratory tract)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "respiratory",
@@ -1020,7 +1020,7 @@
     "ceftazidime_avibactam": "the report prints 0 for agents it did not test (Table 24 shows ceftazidime-avibactam as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "LRT (lower respiratory tract)",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
@@ -1128,7 +1128,7 @@
     "ceftazidime_avibactam": "the report prints 0 for agents it did not test (Table 24 shows ceftazidime-avibactam as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "LRT (lower respiratory tract)",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested."
@@ -1228,7 +1228,7 @@
     "ceftazidime_avibactam": "the report prints 0 for agents it did not test (Table 24 shows ceftazidime-avibactam as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "LRT (lower respiratory tract)",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested."
@@ -1259,7 +1259,7 @@
     "tigecycline": 37
    },
    "specimen_as_printed": "Superficial infection (SI)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "pus",
@@ -1289,7 +1289,7 @@
     "tigecycline": "the report prints 0 for agents it did not test (Table 24 shows tigecycline as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Superficial infection (SI)",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "tigecycline": "0 as printed. Tigecycline has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested."
    }
@@ -1323,7 +1323,7 @@
     "ceftazidime_avibactam": "the report prints 0 for agents it did not test (Table 24 shows ceftazidime-avibactam as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Superficial infection (SI)",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "tigecycline": "0 as printed. Tigecycline has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested."
@@ -1353,7 +1353,7 @@
     "piptazo": 10
    },
    "specimen_as_printed": "Superficial infection (SI)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "pus",
@@ -1512,7 +1512,7 @@
     "tigecycline": "the report prints 0 for agents it did not test (Table 24 shows tigecycline as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Superficial infection (SI)",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source."
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference."
   },
   {
    "spec": "pus",
@@ -1573,7 +1573,7 @@
     "ceftazidime_avibactam": "the report prints 0 for agents it did not test (Table 24 shows ceftazidime-avibactam as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Superficial infection (SI)",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested."
@@ -1609,7 +1609,7 @@
     "ceftazidime_avibactam": "the report prints 0 for agents it did not test (Table 24 shows ceftazidime-avibactam as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "Superficial infection (SI)",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested."
@@ -1643,7 +1643,7 @@
     "tigecycline": "the report prints 0 for agents it did not test (Table 24 shows tigecycline as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "SS (sterile sites)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source).",
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference).",
    "notes": {
     "tigecycline": "0 as printed. Tigecycline has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested."
    }
@@ -1678,7 +1678,7 @@
     "ceftazidime_avibactam": "the report prints 0 for agents it did not test (Table 24 shows ceftazidime-avibactam as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "SS (sterile sites)",
-   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the source.",
+   "note": "Cefotaxime and ceftriaxone differ widely in this row as printed in the reference.",
    "notes": {
     "cefoperazone_sulbactam": "0 as printed. Cefoperazone-sulbactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
     "ceftazidime_avibactam": "0 as printed. Ceftazidime-avibactam has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested.",
@@ -1709,7 +1709,7 @@
     "tigecycline": 33
    },
    "specimen_as_printed": "SS (sterile sites)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "sterile",
@@ -1808,7 +1808,7 @@
     "cotrimoxazole": 50
    },
    "specimen_as_printed": "All specimens (by location)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "all",
@@ -1839,7 +1839,7 @@
     "cotrimoxazole": 55.1
    },
    "specimen_as_printed": "All specimens (by location)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "all",
@@ -1870,7 +1870,7 @@
     "cotrimoxazole": 44.4
    },
    "specimen_as_printed": "All specimens (by location)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "all",
@@ -1904,7 +1904,7 @@
     "norfloxacin": "the report prints 0 for agents it did not test (Table 24 shows norfloxacin as 0 for 2020 to 2024, with values only for 2025), so a 0 in the Enterobacterales tables may mean not tested"
    },
    "specimen_as_printed": "All specimens (by location)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source).",
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference).",
    "notes": {
     "norfloxacin": "0 as printed. Norfloxacin has values only for 2025 in the yearly trend table (Table 24), which prints 0 for years before an agent was tested, so this 0 may mean not tested."
    }
@@ -1938,7 +1938,7 @@
     "cotrimoxazole": 48.7
    },
    "specimen_as_printed": "All specimens (by location)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "all",
@@ -1969,7 +1969,7 @@
     "cotrimoxazole": 58
    },
    "specimen_as_printed": "All specimens (by location)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "all",
@@ -2000,7 +2000,7 @@
     "cotrimoxazole": 48
    },
    "specimen_as_printed": "All specimens (by location)",
-   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the source)."
+   "note": "Imipenem is printed far lower than meropenem throughout this report (as printed in the reference)."
   },
   {
    "spec": "all",

@@ -188,11 +188,11 @@
 
     /* Institution Credit Source Card */
     h.push('<div class="rmd-card">');
-    h.push('<div class="rmd-card-top"><h3 class="rmd-card-heading">Credit Source</h3>');
+    h.push('<div class="rmd-card-top"><h3 class="rmd-card-heading">Credits From</h3>');
     h.push('<span class="rmd-badge rmd-badge-pill" id="rmdCreditSourceBadge">' + esc(st.institutionName) + '</span></div>');
     h.push('<p class="rmd-muted">Research projects draw from your institution credit pool first when available. Managed spend caps remain strictly enforced per step.</p>');
     h.push('<div class="rmd-provenance-box">');
-    h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">Source</span><span>' + (st.creditSource === "institution" ? "Institution pool" : "Personal wallet") + '</span></div>');
+    h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">Paid from</span><span>' + (st.creditSource === "institution" ? "Institution pool" : "Personal wallet") + '</span></div>');
     h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">Status</span><span>Active</span></div>');
     h.push('</div>');
     h.push('</div>');

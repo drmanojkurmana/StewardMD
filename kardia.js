@@ -488,7 +488,7 @@
   function echoProvHtml(v) {
     var p = v && v.provenance ? v.provenance : null;
     if (!p || !p.guideline) return "";
-    return '<p class="sp-small krd-src">' + I.tx(T("Source", "स्रोत")) + ": " + I.esc(p.guideline) + ". " +
+    return '<p class="sp-small krd-src">' + I.tx(T("Reference", "संदर्भ")) + ": " + I.esc(p.guideline) + ". " +
       I.esc(p.author || "Kardia team (AI drafted)") + ". " +
       I.tx(T("Awaiting review.", "समीक्षा बाकी है।")) + " " +
       I.tx(T("Updated", "अपडेट")) + " " + I.esc(p.date || "2026-11-01") + ".</p>";

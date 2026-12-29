@@ -336,7 +336,7 @@
       var band = bandFor(v), d = doseFor(abx.slug, abx.label, v);
       var html = '<div class="rd-crcl">' + Math.round(v) + ' <small>mL/min</small></div>' +
         '<span class="rd-band ' + bandClass(band) + '">' + escH(band) + '</span>';
-      if (sourceLabel) html += '<div class="rd-src">Source: ' + escH(sourceLabel) + '</div>';
+      if (sourceLabel) html += '<div class="rd-src">Reference: ' + escH(sourceLabel) + '</div>';
       html += '<div class="rd-dose">';
       if (d && d.dose) {
         html += '<div class="lbl">Give at this renal function</div><div class="rd-give">' + escH(d.dose) + (d.draft ? '<span class="rd-draft">draft · verify locally</span>' : '') + '</div>';

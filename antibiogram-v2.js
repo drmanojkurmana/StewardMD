@@ -75,7 +75,7 @@
       if (old) list = [{ id: st.scope, label: old.short + " " + old.year + " (older edition)", group: "Older edition" }].concat(list);
     }
     list.forEach(function (s) { if (!groups[s.group]) { groups[s.group] = []; order.push(s.group); } groups[s.group].push(s); });
-    return '<select class="v2-sel" id="v2Scope" aria-label="Antibiogram source">' + order.map(function (g) {
+    return '<select class="v2-sel" id="v2Scope" aria-label="Antibiogram reference">' + order.map(function (g) {
       return '<optgroup label="' + esc(g) + '">' + groups[g].map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === st.scope ? " selected" : "") + ">" + esc(s.label) + "</option>"; }).join("") + "</optgroup>";
     }).join("") + "</select>";
   }
@@ -113,7 +113,7 @@
     if (!src) return "";
     var eds = src.local ? [] : S().editions(src.inst);
     var v = src.verification || {};
-    var vs = v.status === "double-checked" ? "Checked twice against the source" : v.status === "transcribed" ? "Transcribed summary: isolate counts not given, figures shown but never pooled" : v.status === "local" ? "Imported on this device" : "Checked once";
+    var vs = v.status === "double-checked" ? "Checked twice against the reference" : v.status === "transcribed" ? "Transcribed summary: isolate counts not given, figures shown but never pooled" : v.status === "local" ? "Imported on this device" : "Checked once";
     var anyR = t.orgs.some(function (o) { return o.measure === "R"; }), hai = t.orgs.some(function (o) { return o.cohort === "hai"; });
     // "Show them" opens this source's sheet, where the disagreements and repeats are listed.
     var showSrc = src.local ? "" : ' <button class="v2-link" data-v2="src" data-id="' + esc(src.id) + '">Show them</button>';
@@ -121,10 +121,10 @@
       src.focus ? "<b>Covers " + esc(src.focus) + " only.</b> It is never pooled with hospital-wide antibiograms or used as a hospital profile." : "",
       anyR ? '<span class="v2-mut">This report prints % resistant. % susceptible is shown as 100 minus % resistant, so intermediate results count as susceptible here.</span>' : "",
       hai ? '<span class="v2-mut">Rows marked ICU HAI come from ICU device-associated infection surveillance (bloodstream, urinary and ventilator-associated infections), not from all ICU isolates.</span>' : "",
-      src.checks && src.checks.length ? '<span class="v2-mut">The source\'s own tables disagree in ' + src.checks.length + " place" + (src.checks.length === 1 ? "" : "s") + ".</span>" + showSrc : "",
+      src.checks && src.checks.length ? '<span class="v2-mut">The reference\'s own tables disagree in ' + src.checks.length + " place" + (src.checks.length === 1 ? "" : "s") + ".</span>" + showSrc : "",
       src.copies && src.copies.length ? '<span class="v2-mut">' + src.copies.length + " row" + (src.copies.length === 1 ? " repeats" : "s repeat") + " another row's figures exactly; those figures carry a caution.</span>" + showSrc : ""
     ].filter(Boolean);
-    var open = src.url ? '<button class="v2-link" data-v2="open-url" data-url="' + esc(src.url) + '">Open the source</button>' :
+    var open = src.url ? '<button class="v2-link" data-v2="open-url" data-url="' + esc(src.url) + '">Open the reference</button>' :
       src.page ? '<button class="v2-link" data-v2="open-url" data-url="' + esc(src.page) + '">Open the web page that lists it</button>' : "";
     var edl = eds.length > 1 ? '<span class="v2-mut">Editions ' + eds.map(function (e) { return esc(e.edLabel || e.year); }).join(", ") + " (tap a figure for its trend)</span>" : "";
     return '<div class="v2-meta"><div class="v2-mt">' + esc(src.name || src.short) + "</div>" +
@@ -187,7 +187,7 @@
     h += metaLine(t);
     h += phenoStrip();
     if (!orgs.length) {
-      h += '<div class="v2-empty">No data for this specimen and setting in this source. Try another specimen or "All settings".</div>';
+      h += '<div class="v2-empty">No data for this specimen and setting in this reference. Try another specimen or "All settings".</div>';
     } else {
       h += '<div class="v2-tw" tabindex="0" aria-label="Antibiogram table, scrolls sideways"><table class="v2-t"><caption class="sr-only">' + esc(S().scopeLabel(st.scope)) + ", " + esc(R().SPECIMENS[st.spec].label) + ", " + esc(R().SETTINGS[st.set].label) + ", " + (st.mode === "r" ? "percent resistant" : "percent susceptible") + "</caption><thead><tr>" +
         '<th scope="col" class="v2-oh">Organism</th><th scope="col" class="v2-nh">' + (t.pooled ? "Isolates (sites)" : "Isolates") + "</th>" +
@@ -203,12 +203,12 @@
       });
       h += "</tbody></table></div>";
       h += '<div class="v2-legend"><div class="v2-lg-row"><span class="v2-lg-t">Colour by % susceptible</span><span><i class="v2-sw b5"></i>90 or more</span><span><i class="v2-sw b4"></i>80 to 89</span><span><i class="v2-sw b3"></i>60 to 79</span><span><i class="v2-sw b2"></i>40 to 59</span><span><i class="v2-sw b1"></i>under 40</span></div>' +
-        '<ul class="v2-lg-keys"><li><b>IR</b> intrinsic resistance</li><li><b>*</b> grey: failed a data check' + (t.pooled ? ", or from fewer than 3 institutions" : "") + ", shown for reference</li><li><b>!</b> not shown: failed a check</li><li>Grey rows: under 30 isolates (CLSI M39), not pooled</li><li>Tap any figure for its source and checks</li></ul></div>";
+        '<ul class="v2-lg-keys"><li><b>IR</b> intrinsic resistance</li><li><b>*</b> grey: failed a data check' + (t.pooled ? ", or from fewer than 3 institutions" : "") + ", shown for reference</li><li><b>!</b> not shown: failed a check</li><li>Grey rows: under 30 isolates (CLSI M39), not pooled</li><li>Tap any figure for its reference and checks</li></ul></div>";
     }
     h += wiscaHtml(t);
     // Redesign: Sources sits beside the exports (it is where every figure on this screen comes from).
     h += '<div class="v2-foot"><div class="v2-acts"><button class="v2-btn" data-v2="csv">Export CSV</button><button class="v2-btn" data-v2="pdf">' + (nativePdf() ? "Save as PDF" : "Print or save as PDF") + "</button>" +
-      (pro() ? '<button class="v2-btn" data-tab="sources">Sources</button>' : "") + "</div>" +
+      (pro() ? '<button class="v2-btn" data-tab="sources">References</button>' : "") + "</div>" +
       '<p class="v2-mut">Cumulative antibiograms describe past isolates; they do not replace a culture for your patient. Intrinsic resistance per CLSI M100 Appendix B and EUCAST expected resistant phenotypes; AWaRe per WHO 2023. Decision support only.</p></div>';
     return h;
   }
@@ -221,7 +221,7 @@
     ensureState();
     var t = S().table(st.scope, st.spec, st.set);
     var h = '<div class="v2">';
-    h += '<div class="v2-bar"><label class="v2-lab" for="v2Scope">Source</label>' + scopeSelect() + "</div>";
+    h += '<div class="v2-bar"><label class="v2-lab" for="v2Scope">Reference</label>' + scopeSelect() + "</div>";
     h += chips();
     h += '<div class="v2-tools"><input type="search" class="v2-q" id="v2Q" placeholder="Find an organism or antibiotic" value="' + esc(st.q) + '" autocomplete="off" aria-label="Find an organism or antibiotic">' +
       '<div class="v2-seg" role="group" aria-label="Show"><button data-v2="mode" data-v="s" class="' + (st.mode === "s" ? "on" : "") + '" aria-pressed="' + (st.mode === "s") + '">% susceptible</button><button data-v2="mode" data-v="r" class="' + (st.mode === "r" ? "on" : "") + '" aria-pressed="' + (st.mode === "r") + '">% resistant</button></div></div>';
@@ -239,7 +239,7 @@
     if (!drugs.length) return "";
     var opt = function (sel) { return '<option value="">' + (sel === "B" ? "None" : "Choose an antibiotic") + "</option>" + drugs.map(function (d) { var v = sel === "A" ? st.drugA : st.drugB; return '<option value="' + d + '"' + (v === d ? " selected" : "") + ">" + esc(R().drugLabel(d)) + " (" + (R().aware(d) || "") + ")</option>"; }).join(""); };
     var h = '<section class="v2-wis" aria-label="Estimated empiric coverage"><h3>Estimated empiric coverage</h3>' +
-      '<p class="v2-mut">The share of isolates a regimen would have covered, weighted by how often each organism grew (weighted-incidence method). Bacteria that grew from ' + esc(specPhrase(st.spec)) + " (" + lc(esc(R().SETTINGS[st.set].label)) + ") in this source.</p>" +
+      '<p class="v2-mut">The share of isolates a regimen would have covered, weighted by how often each organism grew (weighted-incidence method). Bacteria that grew from ' + esc(specPhrase(st.spec)) + " (" + lc(esc(R().SETTINGS[st.set].label)) + ") in this reference.</p>" +
       '<div class="v2-wrow"><label class="v2-wl"><span>Antibiotic</span><select class="v2-sel" id="v2DrugA" aria-label="First antibiotic">' + opt("A") + '</select></label><label class="v2-wl"><span>With a second antibiotic (optional)</span><select class="v2-sel" id="v2DrugB" aria-label="Second antibiotic (optional)">' + opt("B") + "</select></label></div>" +
       (st.spec === "blood" ? '<label class="v2-chk"><input type="checkbox" id="v2Cons"' + (st.cons ? " checked" : "") + "> Count coagulase-negative staphylococci (often contaminants)</label>" : "");
     if (st.drugA) {
@@ -286,7 +286,7 @@
       if (p.src.bp) withBp.push((kind === "pool" ? p.src.short + " " : "") + (p.src.edLabel || p.src.year) + ": " + p.src.bp); else without++;
     });
     var line = withBp.length ? "Breakpoints stated: " + withBp.sort().join("; ") + (without ? "; " + without + " other" + (without === 1 ? " does" : "s do") + " not state an edition" : "") + "."
-      : (without === 1 ? "The source does not state its breakpoint edition." : "None of these sources states its breakpoint edition.");
+      : (without === 1 ? "The reference does not state its breakpoint edition." : "None of these references states its breakpoint edition.");
     return '<div class="v2-note">' + esc(ch.map(function (x) { return x.text; }).join(". ")) + ". " +
       (kind === "trend" ? "Part of a change across these years can come from the breakpoints rather than from resistance." : "The institutions pooled here may read their results with different CLSI editions.") +
       '<br><span class="v2-mut">' + esc(line) + "</span></div>";
@@ -328,16 +328,16 @@
       h += '<div class="v2-note">' + (cc.act === "suppress" ? "Not shown: " : cc.act === "hide" ? "Not relevant here: " : "Caution: ") + esc(cc.why) + ".</div>";
     }
     if (c.parts.length) {
-      h += '<h4>' + (c.pooled ? "Each institution" : "Source") + "</h4><ul class=\"v2-parts\">" + c.parts.map(function (p) {
+      h += '<h4>' + (c.pooled ? "Each institution" : "Reference") + "</h4><ul class=\"v2-parts\">" + c.parts.map(function (p) {
         var ok = p.act === "keep" && !(p.n != null && p.n < 30), w = typeof p.s === "number" ? Math.max(2, p.s) : 0;
         return '<li class="' + (ok ? "" : "v2-dim") + '"><div class="v2-pl"><b>' + esc(p.src.short) + "</b> " + esc(p.src.year) + (p.derived ? " (combined)" : "") + '<span class="v2-mut"> · ' + fmtN(p.nt || p.n) + " isolates" + (p.page ? " · page " + p.page : "") + "</span></div>" +
           (p.act === "intrinsic" ? '<div class="v2-mut">intrinsic resistance</div>' : '<div class="v2-bar2"><span class="v2-trk"><i style="width:' + w + '%"></i></span><span class="v2-bv">' + (typeof p.s === "number" ? num(p.s) + "%" : "") + "</span></div>") +
           (!ok ? '<div class="v2-mut">' + esc(p.act !== "keep" ? (p.why || p.act) : "fewer than 30 isolates: shown, not pooled") + "</div>" : "") +
           (p.spAs ? '<div class="v2-mut">Specimen as printed: ' + esc(p.spAs) + "</div>" : "") +
           (p.src.bp ? '<div class="v2-mut">Breakpoints: ' + esc(p.src.bp) + "</div>" : "") +
-          (p.nFrom ? '<div class="v2-mut">Isolate number from the source\'s organism table.</div>' : "") +
-          (p.note ? '<div class="v2-mut">Source note: ' + esc(p.note) + "</div>" : "") +
-          (p.src.url ? '<button class="v2-link" data-v2="open-url" data-url="' + esc(p.src.url) + '">Open source</button>' :
+          (p.nFrom ? '<div class="v2-mut">Isolate number from the reference\'s organism table.</div>' : "") +
+          (p.note ? '<div class="v2-mut">Reference note: ' + esc(p.note) + "</div>" : "") +
+          (p.src.url ? '<button class="v2-link" data-v2="open-url" data-url="' + esc(p.src.url) + '">Open reference</button>' :
             p.src.page ? '<button class="v2-link" data-v2="open-url" data-url="' + esc(p.src.page) + '">Open the page that lists it</button>' : "") + "</li>";
       }).join("") + "</ul>";
     }
@@ -358,7 +358,7 @@
     h += '<div class="v2-mut">' + esc(R0.SPECIMENS[st.spec].label) + ", " + lc(esc(R0.SETTINGS[st.set].label)) + " · " + (o.n != null ? fmtN(o.n) + " isolates" : "isolates not given") + (t.pooled ? " from " + o.k + " institution" + (o.k === 1 ? "" : "s") : "") + "</div>";
     if (o.as && o.as !== R0.orgLabel(o.org)) h += '<div class="v2-mut">Reported as: ' + esc(o.as) + "</div>";
     if (o.spAs) h += '<div class="v2-mut">Specimen as printed: ' + esc(o.spAs) + "</div>";
-    if (o.nFrom) h += '<div class="v2-mut">Isolate number from the source\'s organism table (none is printed beside its susceptibility table).</div>';
+    if (o.nFrom) h += '<div class="v2-mut">Isolate number from the reference\'s organism table (none is printed beside its susceptibility table).</div>';
     if (o.derived) h += '<div class="v2-note">Combined by StewardMD from the ' + esc(o.how) + ", weighting each by its isolates.</div>";
     if ((t.pooled && o.lowOnly) || (!t.pooled && (o.lowN || o.noN))) h += '<div class="v2-note">Fewer than 30 isolates (or no count given): the percentages are unstable and are not pooled or used by reasoning (CLSI M39).</div>';
     h += '<ul class="v2-parts">' + ds.map(function (d) {
@@ -418,7 +418,7 @@
     });
     var stat = function (n, what) { return "<div><b>" + n + "</b><span>" + what + "</span></div>"; };
     // Redesign: Sources opens from the action row, so it carries its own way back.
-    var h = '<div class="v2">' + (pro() ? '<div class="v2-subnav"><button class="v2-back" data-tab="resistance" aria-label="Back to resistance">&lsaquo; Resistance</button></div><h2 class="v2-h2">Sources</h2>' : "") +
+    var h = '<div class="v2">' + (pro() ? '<div class="v2-subnav"><button class="v2-back" data-tab="resistance" aria-label="Back to resistance">&lsaquo; Resistance</button></div><h2 class="v2-h2">References</h2>' : "") +
       '<section class="v2-card"><h3>Where the numbers come from</h3>' +
       "<p>StewardMD searched Indian hospital, medical college and surveillance-network websites for published antibiograms (the census).</p>" +
       '<div class="v2-stats">' +
@@ -427,19 +427,19 @@
         stat(fmtN(reg.length - notInt.length), "documents integrated") +
         stat(fmtN(D.stats.isolates), "isolates") +
       "</div>" +
-      "<p><b>" + integrated.length + "</b> sources in use: " + kinds.institution + " institution antibiograms, " + kinds.network + " network reports and " + kinds.study + " published hospital studies" + (C && C.searches ? ". " + fmtN(C.searches) + " search queries logged" : "") + ".</p>" +
-      '<p class="v2-mut">Figures were read from each source document: ' + v.dc + " sources checked twice against the document" + (v.sc ? ", " + v.sc + " checked once" : "") + (v.tr ? ", " + v.tr + " transcribed summaries without isolate counts" : "") + ".</p>" +
-      '<details class="v2-more"><summary>How every figure is checked</summary><p class="v2-mut">Every cell went through automatic checks: intrinsic resistance, impossible percentages for the isolate count, MRSA consistency, paired antibiotics that must agree, specimen relevance, agreement with the source\'s own isolate-count tables, and figures repeated value for value from another edition. ' +
+      "<p><b>" + integrated.length + "</b> references in use: " + kinds.institution + " institution antibiograms, " + kinds.network + " network reports and " + kinds.study + " published hospital studies" + (C && C.searches ? ". " + fmtN(C.searches) + " search queries logged" : "") + ".</p>" +
+      '<p class="v2-mut">Figures were read from each reference document: ' + v.dc + " references checked twice against the document" + (v.sc ? ", " + v.sc + " checked once" : "") + (v.tr ? ", " + v.tr + " transcribed summaries without isolate counts" : "") + ".</p>" +
+      '<details class="v2-more"><summary>How every figure is checked</summary><p class="v2-mut">Every cell went through automatic checks: intrinsic resistance, impossible percentages for the isolate count, MRSA consistency, paired antibiotics that must agree, specimen relevance, agreement with the reference\'s own isolate-count tables, and figures repeated value for value from another edition. ' +
         fmtN(D.stats.act.caution) + " figures carry a caution, " + fmtN(D.stats.act.suppress) + " were not shown and " + fmtN(D.stats.act.intrinsic) + " are intrinsic resistance.</p></details>" +
       (Object.keys(reasons).length ? '<details class="v2-more"><summary>Why ' + notInt.length + " documents are not used</summary><ul class=\"v2-reasons\">" + Object.keys(reasons).sort(function (a, b) { return reasons[b] - reasons[a]; }).map(function (r) { return "<li><span>" + esc(r) + "</span><b>" + reasons[r] + "</b></li>"; }).join("") + "</ul></details>" : "") +
       '<p class="v2-mut">Most Indian hospitals do not publish their antibiogram online, and some websites refuse connections from outside India, so a hospital missing here may still have one. Your own laboratory\'s antibiogram can be added under My hospital.</p></section>';
-    h += '<input type="search" class="v2-q" id="v2SrcQ" placeholder="Find an institution, city or state" value="' + esc(st.srcQ) + '" aria-label="Find a source">';
+    h += '<input type="search" class="v2-q" id="v2SrcQ" placeholder="Find an institution, city or state" value="' + esc(st.srcQ) + '" aria-label="Find a reference">';
     h += '<div id="v2SrcOut">' + sourcesListHtml(integrated, notInt, q) + "</div>";
     return h + "</div>";
   }
   var CHECKED = {
-    "double-checked": "read from the source and re-read by a second, independent reader against the page images",
-    "single-checked": "read from the source and checked once against the page images",
+    "double-checked": "read from the reference and re-read by a second, independent reader against the page images",
+    "single-checked": "read from the reference and checked once against the page images",
     transcribed: "transcribed from a published summary table without isolate numbers; never pooled"
   };
   function detailHtml(s, d) {
@@ -464,13 +464,13 @@
     var h = '<div class="v2-sh"><div class="v2-shh"><b>' + esc(s.name) + '</b><button class="v2-x" data-v2="sheet-close" aria-label="Close">Close</button></div>' +
       '<div class="v2-mut">' + esc([s.city, s.state].filter(Boolean).join(", ")) + " · " + esc(s.period || s.year) + " · " + esc(s.sector) + "</div>" +
       "<p>" + esc(s.citation) + "</p>" + (s.summary ? '<p class="v2-mut">' + esc(s.summary) + "</p>" : "") +
-      "<p><b>Breakpoints:</b> " + esc(s.bp || "the source does not state its interpretive standard or edition") + "</p>" +
+      "<p><b>Breakpoints:</b> " + esc(s.bp || "the reference does not state its interpretive standard or edition") + "</p>" +
       "<p><b>Checking:</b> " + esc(CHECKED[s.verification && s.verification.status] || "") + "</p>" +
-      (s.url ? '<button class="v2-btn" data-v2="open-url" data-url="' + esc(s.url) + '">Open the source document</button>' : "") +
+      (s.url ? '<button class="v2-btn" data-v2="open-url" data-url="' + esc(s.url) + '">Open the reference document</button>' : "") +
       (s.page ? '<button class="v2-btn" data-v2="open-url" data-url="' + esc(s.page) + '">Open the web page that lists it</button>' : "") +
       '<button class="v2-btn" data-v2="view-src" data-id="' + esc(s.id) + '">View this antibiogram</button>';
     if (eds.length > 1) h += "<h4>Editions</h4><ul class=\"v2-parts\">" + eds.map(function (e) { return '<li><button class="v2-link" data-v2="view-src" data-id="' + esc(e.id) + '">' + esc(e.edLabel || e.year) + "</button> " + esc(e.period || "") + "</li>"; }).join("") + "</ul>";
-    if (s.checks && s.checks.length) h += "<h4>The source's own tables disagree</h4><ul class=\"v2-parts\">" + s.checks.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul><p class=\"v2-mut\">Figures are shown as printed. Isolate numbers in these rows come from the antibiogram table.</p>";
+    if (s.checks && s.checks.length) h += "<h4>The reference's own tables disagree</h4><ul class=\"v2-parts\">" + s.checks.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul><p class=\"v2-mut\">Figures are shown as printed. Isolate numbers in these rows come from the antibiogram table.</p>";
     if (s.copies && s.copies.length) h += "<h4>Figures repeated from another table or edition</h4><ul class=\"v2-parts\">" + s.copies.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul><p class=\"v2-mut\">Figures that repeat another row value for value are almost certainly copied, not new data; they are shown with a caution and are not pooled or used by reasoning.</p>";
     // The full notes, how the report was read and what was left out are long and mostly for
     // auditors: collapsed, and fetched only when the sheet opens (detailHtml fills it).
@@ -485,7 +485,7 @@
   function mine() {
     var loc = S().localGet(), R0 = R();
     var h = '<div class="v2"><section class="v2-card"><h3>Your hospital\'s antibiogram</h3>' +
-      "<p>Import your laboratory's antibiogram. It then works like any other source: on this screen, in the stewardship console and in syndrome reasoning once you choose it as the active profile.</p>" +
+      "<p>Import your laboratory's antibiogram. It then works like any other reference: on this screen, in the stewardship console and in syndrome reasoning once you choose it as the active profile.</p>" +
       '<p class="v2-mut">The file is read and checked on this device; nothing is uploaded. In an isolate list, patient identifiers are used only to keep the first isolate per patient and are then discarded. Only the summary is saved.</p></section>';
     if (loc) {
       h += '<section class="v2-card"><h3>' + esc(loc.name) + "</h3><p>" + esc(loc.period || "") + " · " + esc(loc.method === "isolates" ? "from an isolate list (" + fmtN(loc.stats && loc.stats.isolates) + " isolates, " + fmtN(loc.stats && loc.stats.firstIsolates) + " first isolates per patient)" : "from a summary table") + " · " + loc.rows.length + " rows · saved " + esc((loc.imported || "").slice(0, 10)) + "</p>" +
@@ -617,7 +617,7 @@
       "<p>Figures: " + esc(info.measure) + ". Shading by % susceptible: 90 or more, 80 to 89, 60 to 79, 40 to 59, under 40. IR = intrinsic resistance; * = failed a data check" + (info.pooled ? " or from fewer than 3 institutions" : "") + ", shown for reference only (listed below); rows in italics rest on fewer than 30 isolates and are unstable (CLSI M39).</p>" +
       tables + key +
       (checks.length ? "<h2>Checks</h2><ul>" + checks.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
-      '<p class="ft">Exported from StewardMD on ' + esc(info.exported) + " (data version " + esc(info.version) + "). Decision support only; verify against the source. stewardmd.in</p></body></html>";
+      '<p class="ft">Exported from StewardMD on ' + esc(info.exported) + " (data version " + esc(info.version) + "). Decision support only; verify against the reference. stewardmd.in</p></body></html>";
   }
 
   /* ------------------------------------------------------------------ events --- */
@@ -889,7 +889,7 @@
 
   window.ABG_V2 = { on: on, render: render, click: click, change: change, input: input, css: css, state: st,
     // Redesign: three tabs; Sources opens from the action row under the table.
-    tabs: function () { return !on() ? null : pro() ? [["resistance", "Resistance"], ["mine", "My hospital"]] : [["resistance", "Resistance rates"], ["sources", "Sources"], ["mine", "My hospital"]]; },
+    tabs: function () { return !on() ? null : pro() ? [["resistance", "Resistance"], ["mine", "My hospital"]] : [["resistance", "Resistance rates"], ["sources", "References"], ["mine", "My hospital"]]; },
     pro: pro,
     _cellSheet: cellSheet, _pdfHtml: pdfHtml, _parsePeriod: parsePeriod, _fmtPeriod: fmtPeriod };
 })();

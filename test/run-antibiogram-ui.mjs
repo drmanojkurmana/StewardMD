@@ -136,7 +136,7 @@ try {
   /* ---- Sources: in the redesign (flag smd_abg_pro) it opens from the action row, not a tab ---- */
   ok(await ev(`[...document.querySelectorAll('#abgOverlay .abg-tab')].map(b=>b.dataset.tab).join(',')==='coverage,compass,resistance,mine'`), 'four tabs: Spectrum, BugCompass, Resistance, My hospital');
   ok(await ev(`(()=>{const t=[...document.querySelectorAll('#abgOverlay .abg-tab')];const one=b=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().height<1.7*parseFloat(getComputedStyle(b).fontSize)};return t.length===4&&t.every(b=>b.scrollWidth<=b.clientWidth+1&&one(b)&&b.offsetHeight>=44)})()`), 'each tab label fits on one line at 390 px, in a tab at least 44 px tall');
-  ok(await ev(`[...document.querySelectorAll('#abgOverlay .v2-foot .v2-btn')].map(b=>b.textContent).join('|')==='Export CSV|Print or save as PDF|Sources'`), 'Sources sits beside the exports');
+  ok(await ev(`[...document.querySelectorAll('#abgOverlay .v2-foot .v2-btn')].map(b=>b.textContent).join('|')==='Export CSV|Print or save as PDF|References'`), 'Sources sits beside the exports');
   await sleep(2500);   // drug-link decorates asynchronously (5 names here without the no-druglink class)
   ok(await ev(`!document.querySelector('#abgOverlay .smd-drug')`), 'drug names on this data screen are plain (drug-link leaves the overlay alone)');
   await click('#abgOverlay .v2-foot [data-tab="sources"]');
@@ -145,7 +145,7 @@ try {
   ok(await ev(`/checked twice against the document/.test(document.querySelector('#abgBody').innerText)`), 'verification counts are stated per source');
   await ev(`[...document.querySelectorAll('.v2-src button[data-v2="src"]')].find(b=>/SKIMS/.test(b.textContent))?.click()`);
   ok(await until(`/own tables disagree/i.test(document.querySelector('#abgV2Sheet').innerText)`), "a source's own inconsistencies are shown");
-  ok(/Breakpoints: (CLSI|EUCAST|the source does not state)/.test(await text('#abgV2Sheet')), 'the source sheet says which breakpoints the source used, or that it does not say');
+  ok(/Breakpoints: (CLSI|EUCAST|the reference does not state)/.test(await text('#abgV2Sheet')), 'the source sheet says which breakpoints the source used, or that it does not say');
   ok(await ev(`ABG_STORE.sourceById('SKIMS_2023').bp==='CLSI M100, 33rd edition'&&!ABG_STORE.sourceById('SKIMS_2025').bp`), 'the edition is recorded as each document states it (SKIMS 2023: CLSI M100 33rd; 2025: not stated)');
   // A sheet opened again after another closed must fill the screen (dialog-motion once left scale(0.97) on it).
   ok(await until(`(()=>{const o=document.querySelector('#abgV2Sheet'),s=o.querySelector('.v2-sh');return getComputedStyle(o).transform==='none'&&Math.abs(s.getBoundingClientRect().bottom-innerHeight)<2})()`), 'the reopened sheet is not scaled and reaches the bottom of the screen');
@@ -154,7 +154,7 @@ try {
   ok(await until(`/How the figures were read|Nothing further is recorded/.test(document.querySelector('#abgV2Sheet .v2-det')?.innerHTML||'')`), 'the collapsed detail loads on demand');
   ok(await ev(`!document.querySelector('#abgV2Sheet .v2-more').open`), 'the detail starts collapsed');
   ok(!/\.py\b|\.cjs\b|scratchpad/.test(await ev(`document.querySelector('#abgV2Sheet').textContent`)), 'no script or file names on the source sheet');
-  ok(/Checking: read from the source and re-read by a second, independent reader/.test(await text('#abgV2Sheet')), 'the checking line is a plain statement');
+  ok(/Checking: read from the reference and re-read by a second, independent reader/.test(await text('#abgV2Sheet')), 'the checking line is a plain statement');
   await shot('abg-source-sheet');
   await click('#abgV2Sheet [data-v2="sheet-close"]');
   await click('#abgBody .v2-back');

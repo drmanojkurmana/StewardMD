@@ -77,7 +77,7 @@ try {
   await step1(p, "resident", "notes", "paper", "Internal Medicine");
   await step2(p, "resident", "Telangana");
   let t = await txt(p);
-  ok(/E\. coli in urine, Telangana/.test(t) && /Nitrofurantoin: 81% susceptible/.test(t) && /1,240 isolates, 2 sources, 2023 to 2024/.test(t), "real state figure with n, sources and years");
+  ok(/E\. coli in urine, Telangana/.test(t) && /Nitrofurantoin: 81% susceptible/.test(t) && /1,240 isolates, 2 references, 2023 to 2024/.test(t), "real state figure with n, sources and years");
   ok(/South India, pooled/.test(t), "default antibiogram is the region scope the store lists");
   await shot(p, "resident-step2");
   await tap(p, '#ob2Root [data-a="next"]');

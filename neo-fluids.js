@@ -69,7 +69,7 @@
     if (!wKg) return A.note("Add the baby's weight today (in grams) at the top first.");
     var g = gir(S.rate, S.pct, wKg); if (g == null) return A.note("Enter the drip rate and the sugar (dextrose) strength.", "info");
     var h = '<div class="nh-row"><div class="nh-lbl">Sugar the baby is getting (GIR)</div><div class="nh-val">' + r2(g) + ' mg/kg/min</div><div class="nh-work">= ' + r2(g * 1440 / 1000) + " g/kg/day (x 1440 min/day / 1000 mg/g)</div>" + '<div class="nh-work">' + A.esc(num(S.rate) + " mL/h x " + num(S.pct) + "% x 10 / (60 x " + wKg + " kg)") + "</div></div>";
-    var G0 = doc && doc.gir; if (G0 && G0.quote) h += '<div class="nh-work">How the source works it out: ' + A.esc(G0.formula || "") + "</div>" + A.srcLine(doc, G0);
+    var G0 = doc && doc.gir; if (G0 && G0.quote) h += '<div class="nh-work">How the reference works it out: ' + A.esc(G0.formula || "") + "</div>" + A.srcLine(doc, G0);
     ((G0 && G0.targets) || []).forEach(function (t) { var m = inBand(t.when, A.neo()); if (m.ok === false) return; h += '<div class="nh-work">' + A.esc((t.label || "Target") + ": " + (t.lo != null ? t.lo : "") + (t.hi != null ? " to " + t.hi : "") + " " + (t.unit || "mg/kg/min")) + "</div>" + A.srcLine(doc, t); });
     if (!G0 || !(G0.targets || []).length) h += A.note("No newborn GIR target on file.", "info");
     A.setSheet("fl", { title: "Glucose infusion rate", tag: "Neonatal fluids", lines: ["Baby: " + G.SMD_NEO.summary(), "GIR: " + r2(g) + " mg/kg/min (" + num(S.rate) + " mL/h of " + num(S.pct) + "% dextrose, " + wKg + " kg)"] });
@@ -83,7 +83,7 @@
       var r = x.row; return '<tr class="' + (x.ok === true ? "hit" : "") + '"><td>' + A.esc((r.label ? r.label + ": " : "") + condTxt(r.when)) + "</td><td>" + A.esc((r.lo != null ? r.lo : "") + (r.hi != null ? " to " + r.hi : "")) + "</td></tr>";
     }).join("") + "</table></div>";
     hit.forEach(function (x) { h += A.srcLine(doc, x.row); });
-    if (!hit.length && d.dol != null) h += A.note("No row fits this baby exactly. Pick from the table and check the source.");
+    if (!hit.length && d.dol != null) h += A.note("No row fits this baby exactly. Pick from the table and check the reference.");
     ["resuscitation", "maintenance_fluid", "pn_stop", "ratios"].forEach(function (k) {
       (doc[k] || []).forEach(function (x) { if (x.when && inBand(x.when, d).ok === false) return; h += '<div class="nh-work" style="font-family:inherit">' + A.esc(x.label || "") + "</div>" + A.srcLine(doc, x); });
     });
@@ -151,14 +151,14 @@
       compute: function (v) { if (!(v.wt > 0) || isNaN(v.rate) || isNaN(v.pct)) return { err: "Enter all required values." }; if (v.wt < 30) return { err: "Enter the weight in grams." }; var g = gir(v.rate, v.pct, v.wt / 1000); return { v: Math.round(g * 100) / 100, u: "mg/kg/min", i: "rate x % x 10 / (60 x kg). Draft neonatal tool: verify locally." }; } });
     G.SMD_NEO_HUB.api.dataOrNull("fluids").then(function (doc) {
       if (!doc || !(doc.daily_volumes || []).length) return;
-      M.register({ id: "neo_fluid_dol", cat: "Neonatology", icon: "", title: "Neonatal Fluid Volume by Day of Life", desc: "mL/kg/day band for day of life and gestation or birth weight, from the cited source.", draft: true, kw: ["fluid", "day of life", "neonatal", "maintenance"],
+      M.register({ id: "neo_fluid_dol", cat: "Neonatology", icon: "", title: "Neonatal Fluid Volume by Day of Life", desc: "mL/kg/day band for day of life and gestation or birth weight, from the cited reference.", draft: true, kw: ["fluid", "day of life", "neonatal", "maintenance"],
         inputs: [{ id: "dol", label: "Day of life", type: "number", step: "1" }, { id: "ga", label: "Gestation at birth", type: "number", unit: "weeks", step: "1" }, { id: "bw", label: "Birth weight", type: "number", unit: "g", step: "10" }],
         compute: function (v) {
           if (isNaN(v.dol)) return { err: "Enter the day of life." };
           var d = { dol: v.dol, gaDays: isNaN(v.ga) ? null : v.ga * 7, birthWeightG: isNaN(v.bw) ? null : v.bw };
           var hits = volumesFor(doc, d).filter(function (x) { return x.ok === true; });
           if (!hits.length) return { err: "No row on file fits these values." };
-          var r = hits[0].row; return { v: (r.lo != null ? r.lo : "") + (r.hi != null ? "-" + r.hi : ""), u: "mL/kg/day", i: (r.label || "") + (hits.length > 1 ? " (" + hits.length + " rows match; see the Neonatal tools screen)" : "") + ". Source: " + ((doc.sources[r.src] || {}).title || r.src) + ". Draft." };
+          var r = hits[0].row; return { v: (r.lo != null ? r.lo : "") + (r.hi != null ? "-" + r.hi : ""), u: "mL/kg/day", i: (r.label || "") + (hits.length > 1 ? " (" + hits.length + " rows match; see the Neonatal tools screen)" : "") + ". Reference: " + ((doc.sources[r.src] || {}).title || r.src) + ". Draft." };
         } });
     });
   }

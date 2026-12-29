@@ -311,7 +311,7 @@
       : "ThoreX Clinical Engine 1";
     var sections = {
       clinicalInformation: { title: SECTION_TITLES.clinicalInformation, text: buildClinicalInformation(opts) },
-      technique: { title: SECTION_TITLES.technique, text: buildTechnique(clinical) + " Source: " + engineLabel + "." },
+      technique: { title: SECTION_TITLES.technique, text: buildTechnique(clinical) + " Read by: " + engineLabel + "." },
       imageQuality: { title: SECTION_TITLES.imageQuality, text: buildImageQuality(analysis) },
       findings: { title: SECTION_TITLES.findings, items: findingItems },
       impression: { title: SECTION_TITLES.impression, text: buildImpression(findingItems) },

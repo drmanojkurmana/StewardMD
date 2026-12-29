@@ -2,7 +2,7 @@
  *
  * 1. Runs the Medical Updates pipeline (journals, openFDA, CDSCO lists), so the queue is fresh.
  * 2. Counts what needs a doctor: new source items without a bulletin (candidates), drafts, bulletins whose
- *    source changed, and signed bulletins due for review within 30 days.
+ *    reference changed, and signed bulletins due for review within 30 days.
  * 3. Sends one native push to every ACTIVE signer's devices (tokens bound to "fb:<uid>"): tapping it opens
  *    the Review Desk "Clinical updates" tab (/?rvtab=bulletins). Nothing is sent when nothing is waiting.
  * 4. Records the run in bulletin_settings ('review_digest_ts') and bulletin_audit ('review_digest').
@@ -41,13 +41,13 @@ export async function pendingCounts(env, now, signer) {
 export function digestMessage(c) {
   const parts = [];
   if (c.candidates) parts.push(c.candidates + " new journal and FDA item" + (c.candidates === 1 ? "" : "s"));
-  if (c.source_changed) parts.push(c.source_changed + " source change" + (c.source_changed === 1 ? "" : "s") + " to re-check");
+  if (c.source_changed) parts.push(c.source_changed + " reference change" + (c.source_changed === 1 ? "" : "s") + " to re-check");
   if (c.drafts) parts.push(c.drafts + " draft" + (c.drafts === 1 ? "" : "s"));
   if (c.review_due) parts.push(c.review_due + " due for review");
   if (c.second_reads) parts.push(c.second_reads + " to read as second doctor");
   return {
     title: "Clinical updates to review",
-    body: parts.join(", ") + ". Read each against its source and sign what should reach the disease page.",
+    body: parts.join(", ") + ". Read each against its reference and sign what should reach the disease page.",
     url: REVIEW_URL, tag: "smd-bulletin-review",
   };
 }

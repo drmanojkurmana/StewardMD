@@ -16,7 +16,7 @@
     en: {
       backHub: "Back to Anaesthetica", caseOf: "Case {i} of {n}", askCapno: "Which capnogram is this?", askMon: "What is the most likely problem?",
       teaching: "Teaching signal, not patient data", right: "Correct", wrong: "Not this one", answer: "Answer", yours: "Yours",
-      see: "What the trace shows", points: "Teaching points", sources: "Sources", nextReview: "Next review in", day: "day", days: "days",
+      see: "What the trace shows", points: "Teaching points", sources: "References", nextReview: "Next review in", day: "day", days: "days",
       next: "Next case", capAria: "Capnograph screen, synthetic teaching signal", monAria: "Monitor screen, synthetic teaching signal",
       noModel: "The teaching signals did not load. Close Anaesthetica, check your connection and open it again.", close: "Close Anaesthetica",
       notConn: "Not connected", trend: "EtCO2, last 15 min", co2: "CO2 mmHg", ecg: "ECG II", pleth: "Pleth", nibp: "NIBP", hr: "HR",
@@ -27,7 +27,7 @@
     hi: {
       backHub: "एनेस्थेटिका पर वापस", caseOf: "{n} में से केस {i}", askCapno: "यह कौन सा कैपनोग्राम है?", askMon: "सबसे संभावित समस्या क्या है?",
       teaching: "शिक्षण सिग्नल, मरीज़ का डेटा नहीं", right: "सही", wrong: "यह नहीं", answer: "उत्तर", yours: "आपका",
-      see: "ट्रेस क्या दिखाता है", points: "मुख्य बातें", sources: "स्रोत", nextReview: "अगला दोहराव", day: "दिन में", days: "दिन में",
+      see: "ट्रेस क्या दिखाता है", points: "मुख्य बातें", sources: "संदर्भ", nextReview: "अगला दोहराव", day: "दिन में", days: "दिन में",
       next: "अगला केस", capAria: "कैपनोग्राफ़ स्क्रीन, कृत्रिम शिक्षण सिग्नल", monAria: "मॉनिटर स्क्रीन, कृत्रिम शिक्षण सिग्नल",
       noModel: "शिक्षण सिग्नल लोड नहीं हुए। एनेस्थेटिका बंद करें, कनेक्शन जांचें और फिर खोलें।", close: "एनेस्थेटिका बंद करें",
       notConn: "जुड़ा नहीं", trend: "EtCO2, पिछले 15 मिनट", co2: "CO2 mmHg", ecg: "ECG II", pleth: "Pleth", nibp: "NIBP", hr: "HR",

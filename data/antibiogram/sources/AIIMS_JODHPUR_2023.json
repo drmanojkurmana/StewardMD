@@ -19,9 +19,9 @@
  "measure": "S",
  "verification": {
   "status": "double-checked",
-  "note": "p12 parsed from the PDF text layer and compared value by value with the rendered page. pp13 to 17 have no text layer (tables are embedded images): read from page images in two independent passes, pass 1 from the embedded table images upscaled 2 to 3x, pass 2 from the pages rendered at scale 3 to 5 and cropped into different column and row groups. Only values both passes agreed on are recorded (all agreed). Every susceptible/tested pair was also checked against its printed percentage; five printed percentages disagree with their own counts (ICU blood E. coli aztreonam and imipenem, ICU blood K. pneumoniae ciprofloxacin, ICU respiratory A. baumannii and Pseudomonas amikacin) and are recorded as printed; the four material ones carry a conflict entry and the imipenem slip (61.55% printed, 61.54% by count) a per-drug note. Every cell the validator did not keep was re-read on the page image afterwards and matches the source."
+  "note": "p12 parsed from the PDF text layer and compared value by value with the rendered page. pp13 to 17 have no text layer (tables are embedded images): read from page images in two independent passes, pass 1 from the embedded table images upscaled 2 to 3x, pass 2 from the pages rendered at scale 3 to 5 and cropped into different column and row groups. Only values both passes agreed on are recorded (all agreed). Every susceptible/tested pair was also checked against its printed percentage; five printed percentages disagree with their own counts (ICU blood E. coli aztreonam and imipenem, ICU blood K. pneumoniae ciprofloxacin, ICU respiratory A. baumannii and Pseudomonas amikacin) and are recorded as printed; the four material ones carry a conflict entry and the imipenem slip (61.55% printed, 61.54% by count) a per-drug note. Every cell the validator did not keep was re-read on the page image afterwards and matches the reference."
  },
- "notes": "Institute Antibiogram 2022-2023 (pages 12 to 17) of the AIIMS Jodhpur Antimicrobial Policy dated January 2024. The data period is printed only as 2022-2023, without months (it may be a calendar or a financial year), so no end month is given. Tables: OPD Gram positives and Gram negatives from various samples (p12, %S only); OPD Salmonella (p13, specimen not stated); IPD Enterobacteriaceae from various samples (p14); IPD A. baumannii and P. aeruginosa by specimen, except faeces (p15); Gram positives from various samples, S. aureus, MSSA, MRSA and Enterococcus (p15, setting not stated, recorded as all settings); ICU blood Gram negatives, MSSA, Enterococcus and Candida, and ICU respiratory Gram negatives (pp16 to 17, isolate numbers not printed). IPD is recorded as wards, 'various samples' and 'All Specimens' as all specimens, LRT as respiratory, superficial infection as pus, deep infection as deep. Cells printed as 0/0 (no isolate tested) and cells marked * with (-) (fewer than 30 tested, no percentage printed) are left out; no percentage was computed from counts. Several ICU percentages are truncated rather than rounded in the source (e.g. 1/29 printed 3.4%); they are recorded as printed. The live AIIMS Jodhpur site was unreachable at retrieval; the PDF was downloaded from the Internet Archive copy of the same URL (snapshot 2025-08-31).",
+ "notes": "Institute Antibiogram 2022-2023 (pages 12 to 17) of the AIIMS Jodhpur Antimicrobial Policy dated January 2024. The data period is printed only as 2022-2023, without months (it may be a calendar or a financial year), so no end month is given. Tables: OPD Gram positives and Gram negatives from various samples (p12, %S only); OPD Salmonella (p13, specimen not stated); IPD Enterobacteriaceae from various samples (p14); IPD A. baumannii and P. aeruginosa by specimen, except faeces (p15); Gram positives from various samples, S. aureus, MSSA, MRSA and Enterococcus (p15, setting not stated, recorded as all settings); ICU blood Gram negatives, MSSA, Enterococcus and Candida, and ICU respiratory Gram negatives (pp16 to 17, isolate numbers not printed). IPD is recorded as wards, 'various samples' and 'All Specimens' as all specimens, LRT as respiratory, superficial infection as pus, deep infection as deep. Cells printed as 0/0 (no isolate tested) and cells marked * with (-) (fewer than 30 tested, no percentage printed) are left out; no percentage was computed from counts. Several ICU percentages are truncated rather than rounded in the reference (e.g. 1/29 printed 3.4%); they are recorded as printed. The live AIIMS Jodhpur site was unreachable at retrieval; the PDF was downloaded from the Internet Archive copy of the same URL (snapshot 2025-08-31).",
  "rows": [
   {
    "spec": "all",
@@ -97,7 +97,7 @@
     "fosfomycin": 97,
     "nitrofurantoin": 70
    },
-   "note": "OPD, various samples; the table prints %S only (no isolate numbers). Cefotaxime (60%) and ceftriaxone (24%) differ widely in the source; both recorded as printed.",
+   "note": "OPD, various samples; the table prints %S only (no isolate numbers). Cefotaxime (60%) and ceftriaxone (24%) differ widely in the reference; both recorded as printed.",
    "specimen_as_printed": "various samples"
   },
   {
@@ -193,7 +193,7 @@
     "levofloxacin": 1,
     "cotrimoxazole": 5
    },
-   "note": "OPD Salmonella isolates; specimen not stated in the source. Cells printed as 0/0 (not tested) are left out.",
+   "note": "OPD Salmonella isolates; specimen not stated in the reference. Cells printed as 0/0 (not tested) are left out.",
    "notes": {
     "cotrimoxazole": "printed as Trimethoprim-sulfamethoxazole"
    },
@@ -241,7 +241,7 @@
     "piptazo": 1407,
     "cotrimoxazole": 636
    },
-   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime (621/1387, 44.8%) and ceftriaxone (46/354, 13%) differ widely in the source; both recorded as printed.",
+   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime (621/1387, 44.8%) and ceftriaxone (46/354, 13%) differ widely in the reference; both recorded as printed.",
    "notes": {
     "cotrimoxazole": "printed as Trimethoprim-sulfamethoxazole"
    },
@@ -314,7 +314,7 @@
     "piptazo": 9,
     "cotrimoxazole": 7
    },
-   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime and ceftriaxone differ widely in the source (few isolates tested for one of them); both recorded as printed.",
+   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime and ceftriaxone differ widely in the reference (few isolates tested for one of them); both recorded as printed.",
    "notes": {
     "cotrimoxazole": "printed as Trimethoprim-sulfamethoxazole"
    },
@@ -437,7 +437,7 @@
     "piptazo": 8,
     "cotrimoxazole": 1
    },
-   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime and ceftriaxone differ widely in the source (few isolates tested for one of them); both recorded as printed.",
+   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime and ceftriaxone differ widely in the reference (few isolates tested for one of them); both recorded as printed.",
    "notes": {
     "cotrimoxazole": "printed as Trimethoprim-sulfamethoxazole"
    },
@@ -615,7 +615,7 @@
     "piptazo": 32,
     "cotrimoxazole": 2
    },
-   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime and ceftriaxone differ widely in the source (few isolates tested for one of them); both recorded as printed.",
+   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime and ceftriaxone differ widely in the reference (few isolates tested for one of them); both recorded as printed.",
    "notes": {
     "cotrimoxazole": "printed as Trimethoprim-sulfamethoxazole"
    },
@@ -743,7 +743,7 @@
     "piptazo": 10,
     "cotrimoxazole": 7
    },
-   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime and ceftriaxone differ widely in the source (few isolates tested for one of them); both recorded as printed.",
+   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime and ceftriaxone differ widely in the reference (few isolates tested for one of them); both recorded as printed.",
    "notes": {
     "cotrimoxazole": "printed as Trimethoprim-sulfamethoxazole"
    },
@@ -787,7 +787,7 @@
     "piptazo": 11,
     "cotrimoxazole": 1
    },
-   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime and ceftriaxone differ widely in the source (few isolates tested for one of them); both recorded as printed.",
+   "note": "IPD, various samples. Cells printed as 0/0 (not tested) are left out. Cefotaxime and ceftriaxone differ widely in the reference (few isolates tested for one of them); both recorded as printed.",
    "notes": {
     "cotrimoxazole": "printed as Trimethoprim-sulfamethoxazole"
    },
@@ -1094,7 +1094,7 @@
     "cotrimoxazole": 467,
     "vancomycin": 176
    },
-   "note": "Printed as Sau. Setting not stated in the source (heading: Gram positives isolated from various samples); recorded as all settings. Percentages are printed with a leading minus sign (e.g. 186/443 printed as -42), a formatting artefact; recorded as positive values, which match the printed susceptible/tested counts. Cells marked * with (-) (fewer than 30 tested) have no percentage in the source and are left out.",
+   "note": "Printed as Sau. Setting not stated in the reference (heading: Gram positives isolated from various samples); recorded as all settings. Percentages are printed with a leading minus sign (e.g. 186/443 printed as -42), a formatting artefact; recorded as positive values, which match the printed susceptible/tested counts. Cells marked * with (-) (fewer than 30 tested) have no percentage in the reference and are left out.",
    "notes": {
     "cotrimoxazole": "printed as Trimethoprim-sulfamethoxazole"
    },
@@ -1128,7 +1128,7 @@
     "cotrimoxazole": 202,
     "vancomycin": 70
    },
-   "note": "Setting not stated in the source (heading: Gram positives isolated from various samples); recorded as all settings. Percentages are printed with a leading minus sign (e.g. 186/443 printed as -42), a formatting artefact; recorded as positive values, which match the printed susceptible/tested counts. Cells marked * with (-) (fewer than 30 tested) have no percentage in the source and are left out.",
+   "note": "Setting not stated in the reference (heading: Gram positives isolated from various samples); recorded as all settings. Percentages are printed with a leading minus sign (e.g. 186/443 printed as -42), a formatting artefact; recorded as positive values, which match the printed susceptible/tested counts. Cells marked * with (-) (fewer than 30 tested) have no percentage in the reference and are left out.",
    "notes": {
     "cotrimoxazole": "printed as Trimethoprim-sulfamethoxazole"
    },
@@ -1164,7 +1164,7 @@
     "cotrimoxazole": 265,
     "vancomycin": 106
    },
-   "note": "The source prints 8/265 (3%) cefoxitin-susceptible among MRSA, which is internally inconsistent; recorded as printed. Setting not stated in the source (heading: Gram positives isolated from various samples); recorded as all settings. Percentages are printed with a leading minus sign (e.g. 186/443 printed as -42), a formatting artefact; recorded as positive values, which match the printed susceptible/tested counts. Cells marked * with (-) (fewer than 30 tested) have no percentage in the source and are left out.",
+   "note": "The reference prints 8/265 (3%) cefoxitin-susceptible among MRSA, which is internally inconsistent; recorded as printed. Setting not stated in the reference (heading: Gram positives isolated from various samples); recorded as all settings. Percentages are printed with a leading minus sign (e.g. 186/443 printed as -42), a formatting artefact; recorded as positive values, which match the printed susceptible/tested counts. Cells marked * with (-) (fewer than 30 tested) have no percentage in the reference and are left out.",
    "notes": {
     "cotrimoxazole": "printed as Trimethoprim-sulfamethoxazole"
    },
@@ -1194,7 +1194,7 @@
     "teicoplanin": 72,
     "vancomycin": 95
    },
-   "note": "Setting not stated in the source (heading: Gram positives isolated from various samples); recorded as all settings. Cells marked * with (-) (fewer than 30 tested) have no percentage in the source and are left out.",
+   "note": "Setting not stated in the reference (heading: Gram positives isolated from various samples); recorded as all settings. Cells marked * with (-) (fewer than 30 tested) have no percentage in the reference and are left out.",
    "notes": {
     "gentamicin_hl": "printed as Gentamicin_HL"
    },
@@ -1222,7 +1222,7 @@
     "teicoplanin": 27,
     "vancomycin": 32
    },
-   "note": "Setting not stated in the source (heading: Gram positives isolated from various samples); recorded as all settings. Cells marked * with (-) (fewer than 30 tested) have no percentage in the source and are left out.",
+   "note": "Setting not stated in the reference (heading: Gram positives isolated from various samples); recorded as all settings. Cells marked * with (-) (fewer than 30 tested) have no percentage in the reference and are left out.",
    "notes": {
     "gentamicin_hl": "printed as Gentamicin_HL"
    },
@@ -1250,7 +1250,7 @@
     "teicoplanin": 38,
     "vancomycin": 38
    },
-   "note": "Setting not stated in the source (heading: Gram positives isolated from various samples); recorded as all settings. Cells marked * with (-) (fewer than 30 tested) have no percentage in the source and are left out.",
+   "note": "Setting not stated in the reference (heading: Gram positives isolated from various samples); recorded as all settings. Cells marked * with (-) (fewer than 30 tested) have no percentage in the reference and are left out.",
    "notes": {
     "gentamicin_hl": "printed as Gentamicin_HL"
    },
@@ -1300,7 +1300,7 @@
     "piptazo": "printed as Pip taz",
     "levofloxacin": "printed as levoflox",
     "gentamicin": "printed as gentamycin",
-    "imipenem": "printed as 16 susceptible of 26 (61.55%); 16 of 26 is 61.54%, a small arithmetic slip in the source; recorded as printed"
+    "imipenem": "printed as 16 susceptible of 26 (61.55%); 16 of 26 is 61.54%, a small arithmetic slip in the reference; recorded as printed"
    },
    "specimen_as_printed": "Blood"
   },

@@ -57,7 +57,7 @@ test("onboarding wiring: not before sign-in; once after sign-up, ahead of the us
   assert.ok(ob.includes("onNext: function () { track(\"ob2_welcome_next\", {}); close(false); }") && ob.includes("onSkip: function () { track(\"ob2_welcome_skip\", {}); close(true); }"));
   const oj = readFileSync(join(ROOT, "onboarding.js"), "utf8");
   assert.ok(oj.includes("O.welcomeAfter(function (skipped) { if (!skipped) firstRun(O); })) return;\n      firstRun(O);"), "Get started carries on to the usual first run, Skip goes Home");
-  assert.ok(html.includes("dsh1-wh1\"") && html.includes("paywallcut1-wh2\""), "onboarding.js and onboard-v2.js tokens bumped");
+  assert.ok(html.includes("dsh1-wh1-") && html.includes("paywallcut1-wh2-"), "onboarding.js and onboard-v2.js tokens bumped");
   const an = readFileSync(join(ROOT, "functions/_analytics.js"), "utf8");
   for (const e of ["ob2_welcome_view", "ob2_welcome_next", "ob2_welcome_skip"]) assert.ok(an.includes('"' + e + '"'), e + " is allow-listed");
 });

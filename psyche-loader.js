@@ -4,7 +4,7 @@
    On for everyone (PUBLIC below). Kill switch: localStorage smd_psyche = "0", or ?psyche=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "psy5";
+  var V = "psy6";
   var PUBLIC = true; // shown to every doctor (owner 2026-12-26: "Show and send")
   var CSS = ["specialty.css", "specialty-real.css", "psyche.css"];
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",

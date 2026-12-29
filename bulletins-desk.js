@@ -12,16 +12,16 @@
   var BASE = "/api/updates/bulletins";
   var TYPE_KIND = { safety_alert: "safety", drug_approval: "approval", guideline: "guideline", trial: "trial" };
   var CHECKS = [
-    ["source_read", "I have read the primary source, not only the summary."],
-    ["numbers_match", "Every number in this bulletin matches the source."],
+    ["source_read", "I have read the primary reference, not only the summary."],
+    ["numbers_match", "Every number in this bulletin matches the reference."],
     ["india_checked", "I have checked the India (CDSCO) status."],
     ["own_words", "It is written in my own words (at most one quoted sentence)."],
   ];
   var FIELD_LABEL = {
     headline: "Headline", what_changed: "What changed", applies_to: "Applies to", evidence_note: "Evidence note",
-    source_label: "Source name", source_url: "Source link", source_date: "Source date", doi: "DOI", pmid: "PMID",
+    source_label: "Reference name", source_url: "Reference link", source_date: "Reference date", doi: "DOI", pmid: "PMID",
     kind: "Type", evidence_type: "Evidence type", regulator: "Regulator", india_status: "India status",
-    review_months: "Review interval", disease_ids: "Diseases", update_id: "Source item",
+    review_months: "Review interval", disease_ids: "Diseases", update_id: "Reference item",
   };
   var ERR = {
     required: "is required", "too-short": "is too short", "too-long": "is too long", invalid: "is not valid",
@@ -119,7 +119,7 @@
   }
   function checksFor(c) {
     var w = [], s = c._src || {}, src = [s.title, s.summary].join(" "), r = c._cdsco;
-    if (c.source_url && isIndexLink(c.source_url)) w.push(["index_link", "The source link opens a list page, not the item itself. Link the exact announcement or paper."]);
+    if (c.source_url && isIndexLink(c.source_url)) w.push(["index_link", "The reference link opens a list page, not the item itself. Link the exact announcement or paper."]);
     if (r && !r.error && (r.checked || []).length) {
       var q = String(r.q || cdscoQuery(c));
       if ((r.matches || []).length && (c.india_status === "not_approved_india" || c.india_status === "unknown"))
@@ -130,7 +130,7 @@
     if (s.summary && overlap(c.what_changed, s.summary) >= 0.6) w.push(["ai_verbatim", "What changed is still mostly the AI summary's wording. Rewrite it in your own words."]);
     if (s.summary) {
       var nn = numbersNotIn([c.headline, c.what_changed, c.applies_to].join(" "), src);
-      if (nn.length) w.push(["numbers_unsourced", "Not in the source summary: " + nn.join(", ") + ". Check each against the paper."]);
+      if (nn.length) w.push(["numbers_unsourced", "Not in the reference summary: " + nn.join(", ") + ". Check each against the paper."]);
     }
     return w;
   }
@@ -230,7 +230,7 @@
   // Tappable links so the signer can open and check the exact source; refreshed as the fields change.
   function verifyLinks(c) {
     var a = function (id, href, label) { return '<a id="' + id + '" class="bl-vlink"' + (href ? ' href="' + esc(href) + '"' : ' aria-disabled="true"') + ' target="_blank" rel="noopener noreferrer">' + label + "</a>"; };
-    return '<div class="bl-vlinks">' + a("bl_open_url", toHttps(c.source_url), "Open source") + a("bl_open_doi", doiUrl(c.doi), "Open DOI") + a("bl_open_pmid", pmidUrl(c.pmid), "Open in PubMed") + "</div>";
+    return '<div class="bl-vlinks">' + a("bl_open_url", toHttps(c.source_url), "Open reference") + a("bl_open_doi", doiUrl(c.doi), "Open DOI") + a("bl_open_pmid", pmidUrl(c.pmid), "Open in PubMed") + "</div>";
   }
   function refreshVerifyLinks() {
     var set = function (id, href) { var el = D.getElementById(id); if (!el) return; if (href) { el.setAttribute("href", href); el.removeAttribute("aria-disabled"); } else { el.removeAttribute("href"); el.setAttribute("aria-disabled", "true"); } };
@@ -293,7 +293,7 @@
     var d = r.data || {};
     if (d.error === "invalid" && d.errors) return d.errors.map(function (e) { return (FIELD_LABEL[e.field] || e.field) + " " + (ERR[e.code] || e.code); }).join(". ") + ".";
     if (d.error === "changed" || d.error === "stale") return "The text changed. Review it again before signing.";
-    if (d.error === "source-changed") return "The source changed since this draft was saved. Read the source again, save, then sign.";
+    if (d.error === "source-changed") return "The reference changed since this draft was saved. Read the reference again, save, then sign.";
     if (d.error === "checklist-incomplete") return "Tick every item before signing.";
     if (d.error === "same-signer") return "You signed this one. A different doctor must be the second reader.";
     if (d.error === "not-awaiting-second") return "This update no longer needs a second reader. Go back to the queue.";
@@ -347,9 +347,9 @@
       else if (L[0] && n < L[0]) add(k, label, target, src, false);
     }
     var su = String(c.source_url || "").trim(), sd = String(c.source_date || "").trim();
-    text("source_label", "Source name", "bl_source_label", true);
-    if (su.length < 12 || !B()._httpsUrl(su)) add("source_url", "Source link", "bl_source_url", true, !!su);
-    if (!realDate(sd)) add("source_date", "Source date", "bl_source_date", true, !!sd);
+    text("source_label", "Reference name", "bl_source_label", true);
+    if (su.length < 12 || !B()._httpsUrl(su)) add("source_url", "Reference link", "bl_source_url", true, !!su);
+    if (!realDate(sd)) add("source_date", "Reference date", "bl_source_date", true, !!sd);
     if (c.doi && !/^10\.\d{4,9}\/\S+$/.test(String(c.doi).trim())) add("doi", "DOI", "bl_doi", true, true);
     if (c.pmid && !/^\d{1,10}$/.test(String(c.pmid).trim())) add("pmid", "PMID", "bl_pmid", true, true);
     text("headline", "Headline", "bl_headline");
@@ -367,7 +367,7 @@
   /* ---------------- shared pieces ---------------- */
   function typeChip(kind) {
     var lab = (B().KIND || {})[kind];
-    return '<span class="bl-type bl-k-' + (lab ? kind : "other") + '">' + esc(lab || "Source item") + "</span>";
+    return '<span class="bl-type bl-k-' + (lab ? kind : "other") + '">' + esc(lab || "Reference item") + "</span>";
   }
   function metaLine(org, date) { var t = [org, fmtDate(date)].filter(Boolean).join(" · "); return t ? '<span class="bl-meta">' + esc(t) + "</span>" : ""; }
   function chev() { return '<span class="material-symbols-outlined kit-ic bl-chev" aria-hidden="true">expand_more</span>'; }
@@ -378,9 +378,9 @@
 
   /* ---------------- queue ---------------- */
   var NOTE = {
-    source_changed: ["The source changed since it was signed. Read it again.", "warn", "sync_problem", "Check again"],
+    source_changed: ["The reference changed since it was signed. Read it again.", "warn", "sync_problem", "Check again"],
     review_due: ["Review due. Check it still holds, then sign again.", "warn", "event_repeat", "Review"],
-    source_missing: ["The source item was removed.", "warn", "link_off", "Open"],
+    source_missing: ["The reference item was removed.", "warn", "link_off", "Open"],
     edited: ["Edited, not signed yet.", "", "edit_note", "Continue"],
     draft: ["Draft, not signed yet.", "", "edit_note", "Continue"],
   };
@@ -443,8 +443,8 @@
         '<button type="button" class="kit-pill" data-bl-act="kill">' + ms(me.killed ? "toggle_on" : "block") + (me.killed ? "Switch back on" : "Switch off for everyone") + "</button>" : "") +
       "</div></div>" : "";
     var waiting = pd && pd.total ? "Waiting for you: " + [
-      pd.candidates ? pd.candidates + " new source item" + (pd.candidates === 1 ? "" : "s") : "",
-      pd.source_changed ? pd.source_changed + " source change" + (pd.source_changed === 1 ? "" : "s") : "",
+      pd.candidates ? pd.candidates + " new reference item" + (pd.candidates === 1 ? "" : "s") : "",
+      pd.source_changed ? pd.source_changed + " reference change" + (pd.source_changed === 1 ? "" : "s") : "",
       pd.drafts ? pd.drafts + " draft" + (pd.drafts === 1 ? "" : "s") : "",
       pd.review_due ? pd.review_due + " due for review" : "",
       pd.second_reads ? pd.second_reads + " to read as second doctor" : ""].filter(Boolean).join(", ") + "." : "Nothing waiting for you.";
@@ -489,20 +489,20 @@
     var ch = s.change && s.change.whats_changed_json ? (function () { try { return JSON.parse(s.change.whats_changed_json) || []; } catch (e) { return []; } })() : [];
     var srcMiss = miss.some(function (m) { return m.src; });
     var srcSum = [c.source_label, fmtDate(c.source_date), c.doi ? "DOI" : "", c.pmid ? "PMID" : ""].filter(Boolean).join(", ");
-    return '<section class="kit-card bl-step" aria-labelledby="bl_s1">' + stepHead(1, "bl_s1", "Read the source") +
+    return '<section class="kit-card bl-step" aria-labelledby="bl_s1">' + stepHead(1, "bl_s1", "Read the reference") +
       '<p class="bl-src-t">' + esc(s.title || c.source_label || "") + "</p>" +
       '<p class="bl-q-top">' + typeChip(c.kind || TYPE_KIND[s.type] || "") + metaLine(s.org, s.date) + "</p>" +
-      (ch.length ? '<div class="bl-banner warn">' + ms("sync_problem") + "<div><b>What changed in the source</b><ul>" + ch.map(function (x) { return "<li>" + esc(x.topic || "") + ": " + esc(x.previous || "") + " to " + esc(x.current || "") + "</li>"; }).join("") + "</ul></div></div>" : "") +
+      (ch.length ? '<div class="bl-banner warn">' + ms("sync_problem") + "<div><b>What changed in the reference</b><ul>" + ch.map(function (x) { return "<li>" + esc(x.topic || "") + ": " + esc(x.previous || "") + " to " + esc(x.current || "") + "</li>"; }).join("") + "</ul></div></div>" : "") +
       verifyLinks(c) +
       (s.summary ? fold("ai", DS.open.ai, '<span class="bl-fold-l">AI summary, not reviewed</span>', '<p class="kit-muted bl-ai">' + esc(String(s.summary).slice(0, 1500)) + "</p>") : "") +
-      (s.summary && isNew && !c._drafted ? '<div class="bl-draftbox"><button type="button" class="kit-add" data-bl-act="draft">' + ms("edit_note") + "Draft from source</button>" +
+      (s.summary && isNew && !c._drafted ? '<div class="bl-draftbox"><button type="button" class="kit-add" data-bl-act="draft">' + ms("edit_note") + "Draft from reference</button>" +
         '<span class="kit-muted">Fills a first draft from the AI summary. You rewrite it and check every number.</span></div>' : "") +
-      fold("src", DS.open.src || srcMiss, '<span class="bl-fold-l">Source details</span><span class="bl-fold-s' + (srcMiss ? " miss" : "") + '">' +
+      fold("src", DS.open.src || srcMiss, '<span class="bl-fold-l">Reference details</span><span class="bl-fold-s' + (srcMiss ? " miss" : "") + '">' +
         esc(srcMiss ? "check: " + names(miss.filter(function (m) { return m.src; })) : "filled in: " + srcSum) + "</span>",
         '<div class="kit-grid bl-srcgrid">' +
-        field("bl_source_label", "Source name (journal, regulator notice)", txt("bl_source_label", c.source_label, 160), true) +
-        field("bl_source_url", "Source link (https)", txt("bl_source_url", c.source_url, 500), true) +
-        field("bl_source_date", "Source date", '<input id="bl_source_date" type="date" class="kit-inp" value="' + esc(c.source_date || "") + '">') +
+        field("bl_source_label", "Reference name (journal, regulator notice)", txt("bl_source_label", c.source_label, 160), true) +
+        field("bl_source_url", "Reference link (https)", txt("bl_source_url", c.source_url, 500), true) +
+        field("bl_source_date", "Reference date", '<input id="bl_source_date" type="date" class="kit-inp" value="' + esc(c.source_date || "") + '">') +
         field("bl_doi", "DOI (optional)", txt("bl_doi", c.doi, 100)) +
         field("bl_pmid", "PMID (optional)", txt("bl_pmid", c.pmid, 10)) + "</div>") +
       "</section>";
@@ -515,11 +515,11 @@
   }
   function numbersHtml(c) {
     var nums = numbersIn(c.what_changed + " " + c.applies_to + " " + c.headline);
-    return nums.length ? '<span class="kit-fl">Numbers to check against the source</span><div class="kit-row">' + nums.map(function (n) { return '<span class="bl-num">' + esc(n) + "</span>"; }).join("") + "</div>" : "";
+    return nums.length ? '<span class="kit-fl">Numbers to check against the reference</span><div class="kit-row">' + nums.map(function (n) { return '<span class="bl-num">' + esc(n) + "</span>"; }).join("") + "</div>" : "";
   }
   function writeStep(c) {
     return '<section class="kit-card bl-step" aria-labelledby="bl_s2">' + stepHead(2, "bl_s2", "Write it in your own words") +
-      (c._drafted ? '<p class="bl-banner warn bl-drafted" role="status">' + ms("edit_note") + "<span>Drafted from the AI summary. Rewrite it in your own words and check every number against the primary source before signing. India status is yours to set.</span></p>" : "") +
+      (c._drafted ? '<p class="bl-banner warn bl-drafted" role="status">' + ms("edit_note") + "<span>Drafted from the AI summary. Rewrite it in your own words and check every number against the primary reference before signing. India status is yours to set.</span></p>" : "") +
       fmtBar() +
       tfield("headline", "Headline", c.headline, 170, 0, "One line a colleague can act on") +
       tfield("what_changed", "What changed", c.what_changed, 520, 4, "What to do differently, for whom, with the key number") +
@@ -548,7 +548,7 @@
       chips("evidence_type", "Evidence", Object.keys(Bk.EVID).map(function (k) { return [k, Bk.EVID[k]]; }), c.evidence_type) +
       chips("regulator", "Regulator", REG_OPTS, c.regulator || "") +
       chips("review_months", "Review again in", REVIEW_OPTS, String(c.review_months || 12)) +
-      tfield("evidence_note", "Evidence note (optional, only a grade the source states)", c.evidence_note, 160, 0, "For example: Class I, level A") +
+      tfield("evidence_note", "Evidence note (optional, only a grade the reference states)", c.evidence_note, 160, 0, "For example: Class I, level A") +
       "</section>";
   }
   function names(list) { var n = list.map(function (m) { return m.label; }); return n.slice(0, 3).join(", ") + (n.length > 3 ? " and " + (n.length - 3) + " more" : ""); }
@@ -580,7 +580,7 @@
       (c.disease_ids.length ? '<div class="bl-chips">' + c.disease_ids.map(function (d) {
         return '<button type="button" class="bl-chip on" data-bl-act="undz:' + esc(d) + '" aria-label="Remove ' + esc(diseaseName(d)) + '">' + esc(diseaseName(d)) + ms("close") + "</button>";
       }).join("") + "</div>" : "") +
-      (sug.length ? '<span class="bl-hint">Named in the source, tap to add:</span><div class="bl-chips">' + sug.map(function (x) {
+      (sug.length ? '<span class="bl-hint">Named in the reference, tap to add:</span><div class="bl-chips">' + sug.map(function (x) {
         return '<button type="button" class="bl-chip" data-bl-act="dz:' + esc(x[0]) + '">' + ms("add") + esc(x[1]) + "</button>";
       }).join("") + "</div>" : "") +
       '<input id="bl_dq" type="search" class="kit-inp" enterkeyhint="search" placeholder="' + (c.disease_ids.length >= 5 ? "Five is the limit. Remove one to add another." : "Search the library to add a disease") + '" autocomplete="off" autocapitalize="none" spellcheck="false" value="' + esc(DS.dq) + '"' + (c.disease_ids.length >= 5 ? " disabled" : "") + ">" +
@@ -673,10 +673,10 @@
     return '<button type="button" class="kit-link" data-bl-act="back">' + ms("arrow_back") + "Back to the queue</button>" +
       '<h2 class="dl-h">Read as second doctor</h2>' + msgHtml() +
       '<p class="kit-muted">Signed by ' + esc(drName(it._signedName)) + ", Reg. No. " + esc(it._signedReg || "") + ", on " + esc(fmtDate(it._signedTs)) +
-      ". Read it against the source and confirm only if you would sign it yourself.</p>" +
+      ". Read it against the reference and confirm only if you would sign it yourself.</p>" +
       checksHtml(checksFor(it), "Checks") + verifyLinks(it) +
       '<div class="bl-preview">' + B().card(secondPreview(it)) + "</div>" +
-      ((it._src || {}).summary ? fold("ai2", DS.open.ai2, '<span class="bl-fold-l">AI summary of the source, not reviewed</span>', '<p class="kit-muted bl-ai">' + esc(String(it._src.summary).slice(0, 1500)) + "</p>") : "") +
+      ((it._src || {}).summary ? fold("ai2", DS.open.ai2, '<span class="bl-fold-l">AI summary of the reference, not reviewed</span>', '<p class="kit-muted bl-ai">' + esc(String(it._src.summary).slice(0, 1500)) + "</p>") : "") +
       '<fieldset class="bl-cks"><legend class="kit-fl">Before you confirm, check each point yourself</legend>' + CHECKS.map(function (c) {
         return '<label class="bl-ck" for="bl_ck_' + c[0] + '"><input type="checkbox" id="bl_ck_' + c[0] + '"' + (ck[c[0]] ? " checked" : "") + "><span>" + esc(c[1]) + "</span></label>";
       }).join("") + "</fieldset>" +
@@ -714,7 +714,7 @@
     var kv = '<dl class="rv-kv bl-num-kv">' +
       row("Days from publication to the disease page", d.n ? "Median " + esc(d.median) + ", 90% within " + esc(d.p90) + " (" + d.n + " update" + (d.n === 1 ? "" : "s") + ")" : "No signed updates yet") +
       row("Correction rate", c.of ? esc(c.rate) + "% (" + c.corrected + " of " + c.of + " later edited, sent back or retracted)" : "No signed updates yet", "Aim: under 5%. Second reader is " + (m.second_reader ? "on" : "off") + " for approvals and safety alerts.") +
-      row("Coverage", v.total ? v.signed + " of " + v.total + " source items signed (" + pct(v.signed, v.total) + "), " + v.skipped + " skipped, " + v.waiting + " waiting" : "No source items in this period") +
+      row("Coverage", v.total ? v.signed + " of " + v.total + " reference items signed (" + pct(v.signed, v.total) + "), " + v.skipped + " skipped, " + v.waiting + " waiting" : "No reference items in this period") +
       row("Waiting", (b.waiting || 0) + " item" + (b.waiting === 1 ? "" : "s") + (b.oldest_days != null ? ", oldest " + b.oldest_days + " days" : "") + "; " + (b.drafts || 0) + " draft" + (b.drafts === 1 ? "" : "s") + "; " + (b.second_reads || 0) + " second read" + (b.second_reads === 1 ? "" : "s")) +
       row("Signed with checks showing", String(m.signed_with_warnings || 0), "Signed while a pre-sign check (list-page link, CDSCO mismatch, AI wording, unsourced number) was showing.") +
       "</dl>";
@@ -723,7 +723,7 @@
         rows.map(function (r) { return "<tr>" + r.map(function (x, i) { return "<td" + (i ? ' class="n"' : "") + ">" + esc(x) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" : "";
     };
     return head + kv +
-      '<h3 class="bl-gh">By source</h3>' + (table(["Source", "Items", "Signed", "Skipped", "Waiting"], (v.by_source || []).map(function (r) { return [r.source, r.total, r.signed, r.skipped, r.waiting]; })) || '<p class="kit-muted">No source items in this period.</p>') +
+      '<h3 class="bl-gh">By reference</h3>' + (table(["Reference", "Items", "Signed", "Skipped", "Waiting"], (v.by_source || []).map(function (r) { return [r.source, r.total, r.signed, r.skipped, r.waiting]; })) || '<p class="kit-muted">No reference items in this period.</p>') +
       '<h3 class="bl-gh">Signers</h3>' + (table(["Doctor", "Signed", "Second reads", "Sent back"], (m.signers || []).map(function (r) { return [drName(r.name), r.signs, r.cosigns, r.returns]; })) || '<p class="kit-muted">No active signers.</p>');
   }
 
@@ -1030,7 +1030,7 @@
       var it = ((DS.queue && DS.queue.items) || []).filter(function (x) { return x.id === arg; })[0];
       if (it) {
         DS.cur = fromItem(it); DS.view = "edit"; DS.dq = ""; DS.undo = null; DS.open = { prev: DS.open.prev };
-        if (it.state === "source_changed") say("The source changed. Read it again, update the text if needed, then save and sign.", "warn"); else say("");
+        if (it.state === "source_changed") say("The reference changed. Read it again, update the text if needed, then save and sign.", "warn"); else say("");
         rerender(); scrollTop();
       }
       return;

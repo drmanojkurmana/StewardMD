@@ -323,7 +323,7 @@ test("NeoPulse footer discLabel says web-sourced only when web answer shown, and
   assert.equal(E.discLabel(), "On-device \u00b7 NeoPulse (web-sourced), verify independently");
 
   E.syncDisc("none");
-  assert.equal(E.discLabel(), "On-device \u00b7 NeoPulse found no web source");
+  assert.equal(E.discLabel(), "On-device \u00b7 NeoPulse found no web reference");
 
   E.syncDisc("local");
   assert.ok(!/web-sourced/i.test(E.discLabel()), "bypassed local turn does not claim web-sourced: " + E.discLabel());
@@ -383,7 +383,7 @@ test("home.js routes normal questions through NeoPulse when active, shows no-gue
   assert.match(HOME_SRC, /"Writing"/);
   assert.match(HOME_SRC, /NeoPulse answers medical questions only\./);
   assert.match(HOME_SRC, /maik-np-notice/);
-  assert.match(HOME_SRC, /No trusted web source found, so I did not guess\./);
+  assert.match(HOME_SRC, /No trusted web reference found, so I did not guess\./);
   assert.match(HOME_SRC, /Answer from MaiK\\?'s own knowledge/);
   assert.match(HOME_SRC, /data-maik-np-fallback/);
   assert.match(HOME_SRC, /syncDisc\("none"\)/);
@@ -447,7 +447,7 @@ test("Task 6 & Task 8: streaming emits Thinking -> Writing, delivers multiple de
   assert.equal(badRes.polished, false);
   assert.equal(badRes.checkFailed, true);
   assert.match(badRes.text, /500 mg/);
-  assert.match(badRes.text, /Shown from the source text to keep numbers exact\./);
+  assert.match(badRes.text, /Shown from the reference text to keep numbers exact\./);
   assert.ok(!badRes.text.includes("875"));
 });
 
@@ -468,7 +468,7 @@ test("Task 9 & Task 11: client rejects PMC interstitial and guards incomplete tr
   );
   assert.equal(rCap.incomplete, true);
   assert.equal(rCap.polished, false);
-  assert.equal(rCap.text, "The sources I found did not include the treatment details.");
+  assert.equal(rCap.text, "The references I found did not include the treatment details.");
   assert.equal(rCap.sources.length, 1);
 
   // Organophosphate poisoning treatment question where source only had 0.5% hypochlorite decontamination (no atropine/pralidoxime)
@@ -481,7 +481,7 @@ test("Task 9 & Task 11: client rejects PMC interstitial and guards incomplete tr
     { pack: "maik-lite", neopulse: true }
   );
   assert.equal(rOp.incomplete, true);
-  assert.equal(rOp.text, "The sources I found did not include the treatment details.");
+  assert.equal(rOp.text, "The references I found did not include the treatment details.");
   assert.equal(rOp.sources[0].url, "https://www.who.int/op");
 });
 

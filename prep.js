@@ -2539,7 +2539,7 @@
             '<h3>' + esc(c.title || c.id) + '</h3>' +
             '<p class="pn-mut"><small>' + esc(c.subject ? c.subject.toUpperCase() : "") + (c.author ? ' · ' + esc(c.author) : '') + '</small></p>' +
             '<p>Licence: ' + (c.licenceUrl ? '<a href="' + esc(c.licenceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(c.licence || "Open licence") + '</a>' : esc(c.licence || "Open licence")) + '</p>' +
-            (c.sourceUrl ? '<p><a href="' + esc(c.sourceUrl) + '" target="_blank" rel="noopener noreferrer"><small>Original source</small></a></p>' : '') +
+            (c.sourceUrl ? '<p><a href="' + esc(c.sourceUrl) + '" target="_blank" rel="noopener noreferrer"><small>Original reference</small></a></p>' : '') +
             '</article>';
         }).join("");
     }).catch(function () {

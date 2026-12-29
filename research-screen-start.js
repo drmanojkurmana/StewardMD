@@ -1104,7 +1104,7 @@
     h.push('          <input type="text" id="rmd_iec_coi" data-iec="conflictOfInterest" value="' + esc(id.conflictOfInterest) + '">' + noteBadge(st.iecDrafted, "conflictOfInterest", id.conflictOfInterest));
     h.push('        </div>');
     h.push('        <div class="rmd-field">');
-    h.push('          <label for="rmd_iec_fund">Funding source</label>');
+    h.push('          <label for="rmd_iec_fund">Funding</label>');
     h.push('          <input type="text" id="rmd_iec_fund" data-iec="funding" value="' + esc(id.funding) + '">' + noteBadge(st.iecDrafted, "funding", id.funding));
     h.push('        </div>');
     h.push('      </div>');
@@ -1319,7 +1319,7 @@
     h.push('          <input type="text" id="rmd_ctri_status" data-ctri="recruitmentStatus" value="' + esc(ctd.recruitmentStatus) + '" readonly="readonly">');
     h.push('        </div>');
     h.push('        <div class="rmd-field">');
-    h.push('          <label for="rmd_ctri_fund">Funding source</label>');
+    h.push('          <label for="rmd_ctri_fund">Funding</label>');
     h.push('          <input type="text" id="rmd_ctri_fund" data-ctri="fundingSource" value="' + esc(ctd.fundingSource) + '">' + noteBadge(st.ctriDrafted, "fundingSource", ctd.fundingSource));
     h.push('        </div>');
     h.push('      </div>');

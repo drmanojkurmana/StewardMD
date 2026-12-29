@@ -1933,7 +1933,7 @@
         '<button type="button" class="cbl-bchip' + (activeBranch === "nonshockable" ? " on" : "") + '" data-act="notes-branch" data-branch="nonshockable" aria-pressed="' + (activeBranch === "nonshockable") + '">Non-shockable</button></div>' +
         '<div class="cbl-branches">' + branchHtml("shockable", "Shockable: VF and pulseless VT", shockPrompts) + branchHtml("nonshockable", "Non-shockable: PEA and asystole", nonPrompts) + "</div>" + flowConn() +
         flowNode("rosc", "ROSC: post-ROSC care", sess.rosc ? "done" : "", sess.rosc ? false : true, SRC.postRosc) +
-        '<p class="cbl-flowsrc">Source: ' + esc(modeSrc(sess.mode)) + "</p></div>";
+        '<p class="cbl-flowsrc">Reference: ' + esc(modeSrc(sess.mode)) + "</p></div>";
     }
     var prompts = algoPrompts();
     var seen = false;
@@ -1944,7 +1944,7 @@
       return flowNode(p.id, p.text, st, loggable, p.src);
     });
     return '<div class="cbl-flowchart" data-state="flowchart" data-algo="' + esc(notesAlgo) + '">' + nodes2.join(flowConn()) +
-      (prompts.length && prompts[0].src ? '<p class="cbl-flowsrc">Source: ' + esc(prompts[0].src) + "</p>" : "") + "</div>";
+      (prompts.length && prompts[0].src ? '<p class="cbl-flowsrc">Reference: ' + esc(prompts[0].src) + "</p>" : "") + "</div>";
   }
   function notesTabView() {
     var algoTabs = [["arrest", "Arrest"], ["brady", "Bradycardia"], ["tachy", "Tachycardia"], ["postrosc", "ROSC"]].map(function (t) {

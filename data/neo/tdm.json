@@ -125,9 +125,9 @@
       {
         "id": "ke",
         "name": "Elimination rate constant from two levels",
-        "text": "Ke = ln(C1/C2)/(t1 - t2), as printed in the source",
+        "text": "Ke = ln(C1/C2)/(t1 - t2), as printed in the reference",
         "form": "ke = ln(c1/c2) / (t2 - t1)",
-        "caveat": "Source prints the denominator as 't 1 - t 2' without brackets; the engine uses the elapsed time between the two draws (later minus earlier) so ke is positive. The worksheet source writes the same quantity as [Ln(C2) - Ln(C1)]/(T2 - T1), which is negative ke.",
+        "caveat": "Reference prints the denominator as 't 1 - t 2' without brackets; the engine uses the elapsed time between the two draws (later minus earlier) so ke is positive. The worksheet reference writes the same quantity as [Ln(C2) - Ln(C1)]/(T2 - T1), which is negative ke.",
         "src": "tdm-vanco-pk-eq",
         "quote": "Calculate observed K e from 2 levels | K e = ln (C 1 /C 2 )/t 1 − t 2"
       },
@@ -151,7 +151,7 @@
         "name": "True peak (Cmax), back-extrapolated from the first level",
         "text": "Cmax = C1/(e^(-Ke x tin))",
         "form": "cmax = c1 / exp(-ke * t_back)",
-        "caveat": "Source writes the exponent time as 'tin' (infusion time). The worksheet source uses Tp; the engine should use the time from end of infusion to the first draw. Reviewer to confirm.",
+        "caveat": "Reference writes the exponent time as 'tin' (infusion time). The worksheet reference uses Tp; the engine should use the time from end of infusion to the first draw. Reviewer to confirm.",
         "src": "tdm-vanco-pk-eq",
         "quote": "Calculate true peak (Cmax) | Cmax = C 1 /(e −Ke(tin) )"
       },
@@ -168,7 +168,7 @@
         "name": "AUC during infusion (linear trapezoid)",
         "text": "AUCinf = tin x (Cmax + Cmin)/2",
         "form": "auc_inf = tin * (cmax + cmin) / 2",
-        "caveat": "Source prints 'AUC inf = t in (Cmax + Cmin/2)'; the trapezoid is tin times the mean of Cmin and Cmax. The worksheet source writes '[Ce + Ct(zero if loading dose))/2) x infusion duration', which supports the bracketed reading. For a first (loading) dose the starting concentration is zero.",
+        "caveat": "Reference prints 'AUC inf = t in (Cmax + Cmin/2)'; the trapezoid is tin times the mean of Cmin and Cmax. The worksheet reference writes '[Ce + Ct(zero if loading dose))/2) x infusion duration', which supports the bracketed reading. For a first (loading) dose the starting concentration is zero.",
         "src": "tdm-vanco-pk-eq",
         "quote": "Calculate AUC during infusion using linear trapezoidal rule | AUC inf = t in (Cmax + Cmin/2)"
       },
@@ -184,7 +184,7 @@
         "name": "AUC during elimination (log-down, mono-exponential integral)",
         "text": "AUCelim = (Cmax - Cmin)/Ke",
         "form": "auc_elim = (cmax - cmin) / ke",
-        "caveat": "Source labels this row 'linear trapezoidal rule', but (Cmax - Cmin)/Ke is the exact integral of the mono-exponential decline (the log-down part of a linear-up log-down calculation). The worksheet source instead uses a linear trapezoid, (Ce + Ct)/2 x time, for the post-infusion area; that overestimates AUC. Reviewer to choose.",
+        "caveat": "Reference labels this row 'linear trapezoidal rule', but (Cmax - Cmin)/Ke is the exact integral of the mono-exponential decline (the log-down part of a linear-up log-down calculation). The worksheet reference instead uses a linear trapezoid, (Ce + Ct)/2 x time, for the post-infusion area; that overestimates AUC. Reviewer to choose.",
         "src": "tdm-vanco-pk-eq",
         "quote": "Calculate AUC during elimination using linear trapezoidal rule | AUC elim = (Cmax − Cmin)/K e"
       },
@@ -193,7 +193,7 @@
         "name": "Daily AUC from one dosing interval",
         "text": "AUC24 = (AUCinf + AUCelim) x (24/tau)",
         "coef": { "hours_per_day": 24, "form": "auc24 = (auc_inf + auc_elim) * hours_per_day / tau" },
-        "caveat": "Source prints 'AUC inf + AUC elim (24/tau)' without brackets; the guideline (sampling note) scales the whole interval AUC by doses per day.",
+        "caveat": "Reference prints 'AUC inf + AUC elim (24/tau)' without brackets; the guideline (sampling note) scales the whole interval AUC by doses per day.",
         "src": "tdm-vanco-pk-eq",
         "quote": "Calculate AUC 24 | AUC 24 = AUC inf + AUC elim (24/tau)"
       }

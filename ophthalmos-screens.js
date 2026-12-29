@@ -66,14 +66,14 @@
       '<div class="oph-top"><button class="oph-back" data-act="back" aria-label="Close Ophthalmós">‹</button>' +
       '<div class="oph-title"><b class="oph-mark">Ophthalmós</b><span>Eye imaging clinic</span></div>' +
       '<button class="oph-icon" data-act="stats" aria-label="Your accuracy">' + ico("trend") + "</button>" +
-      '<button class="oph-icon" data-act="sources" aria-label="Images and sources">' + ico("info") + "</button></div>" +
+      '<button class="oph-icon" data-act="sources" aria-label="Images and references">' + ico("info") + "</button></div>" +
       '<div class="oph-scroll oph-pad">' + (O._learn ? O._learn.tabs("test") : "") +
       '<div class="oph-levelrow"><div class="oph-seg" role="group" aria-label="Level">' + seg + "</div>" +
       '<span class="oph-small">' + esc(st.cfg.levels[lv].sub) + "</span></div>" +
       '<section class="oph-today" aria-label="Today">' + today + "</section>" +
       '<h2 class="oph-h2">Clinics</h2><ul class="oph-clinics">' + rows + "</ul>" + bankRows() + (O._learn ? "" : readRows()) + simRows() + (O._learn ? "" : toolRows()) + fundxRow() +
       '<p class="oph-note">' +
-      '<button class="oph-link" data-act="sources">Images and sources</button></p></div>');
+      '<button class="oph-link" data-act="sources">Images and references</button></p></div>');
   }
 
   // Simulators registered in O._sims (ophthalmos-retino.js, ophthalmos-neuro.js). Same row as a clinic,
@@ -126,7 +126,7 @@
     var tools = O._tools || [];
     st.view = "tools"; st.onBack = null;
     I.paint(I.top("Back", "Clinical calculators", fmt(tools.length) + " tools") +
-      '<div class="oph-scroll oph-pad"><p class="oph-small oph-tools-note">For learning, not for clinical decisions. Each result shows its rule and source.</p>' +
+      '<div class="oph-scroll oph-pad"><p class="oph-small oph-tools-note">For learning, not for clinical decisions. Each result shows its rule and reference.</p>' +
       '<ul class="oph-clinics" aria-label="Calculators">' + tools.map(toolRow).join("") + "</ul></div>");
   }
 

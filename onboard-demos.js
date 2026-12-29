@@ -319,7 +319,7 @@
         return true;
       }
     },
-    end: { h: "Checklist, prophylaxis, note. Done before the next case.", used: [["SURGx", "Checklists and OT notes for every case"], ["Antibiogram and guidelines", "The antibiotic, with its source"], ["Dictate with MaiK", "Speak, get a structured note"]] }
+    end: { h: "Checklist, prophylaxis, note. Done before the next case.", used: [["SURGx", "Checklists and OT notes for every case"], ["Antibiogram and guidelines", "The antibiotic, with its reference"], ["Dictate with MaiK", "Speak, get a structured note"]] }
   };
 
   /* ---------------- eye ---------------- */
@@ -659,7 +659,7 @@
             '<div class="d-pair bad"><b>Warfarin + Metronidazole</b><span class="lv">Major</span><p>Metronidazole slows warfarin breakdown. The INR rises and bleeding follows within days. Avoid the pair, or reduce warfarin and check the INR in 3 to 5 days.</p></div>' +
             '<div class="d-pair"><b>Warfarin + Amlodipine</b><span class="lv">No significant interaction</span></div>' +
             '<div class="d-pair"><b>Metronidazole + Amlodipine</b><span class="lv">No significant interaction</span></div></div>' +
-            '<p class="k-mut" style="margin-top:12px">Example check. In the app every flagged pair shows its source.</p>',
+            '<p class="k-mut" style="margin-top:12px">Example check. In the app every flagged pair shows its reference.</p>',
           foot: nextBtn("Finish") };
       }
     ],
@@ -830,7 +830,7 @@
       }
     ],
     input: function (k, v) { if (k !== "dVw") return; S.d.vw = +v; S.d.vmoved = 1; patch(); },
-    end: { h: "Weight in, dose out, with the working shown.", used: [["Dose calculator", "Weight and kidney based doses, with the source"]] }
+    end: { h: "Weight in, dose out, with the working shown.", used: [["Dose calculator", "Weight and kidney based doses, with the reference"]] }
   };
 
   /* ---- Calculators: CURB-65 ---- */

@@ -111,7 +111,7 @@
     if (m === "no-device") return "No capture device is connected. Connect it, then try again.";
     if (m === "native-unsupported") return "This phone does not offer external capture devices.";
     if (/whep/i.test(m)) return "The network stream did not answer. Check the device address and that it is on the same network.";
-    return "The image source could not start.";
+    return "The video feed could not start.";
   }
   // External capture device through the native EndoCapture component. Frames arrive as small JPEGs and are
   // drawn into a canvas that stands in for a video element: tick() reads videoWidth, videoHeight and readyState

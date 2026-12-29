@@ -165,14 +165,14 @@
     var ev = plan.evidenceSnapshot || tmpl.evidence || null;
     var core = ev ? arr(ev.core) : [];
     var rows = core.length
-      ? '<table class="otbl"><thead><tr><th>Layer</th><th>Source</th><th>Status</th></tr></thead><tbody>' +
+      ? '<table class="otbl"><thead><tr><th>Layer</th><th>Reference</th><th>Status</th></tr></thead><tbody>' +
         core.map(function (e) { e = e || {}; return "<tr><td>" + esc(e.layer || "core") + "</td><td>" + esc(e.source || "") + "</td><td>" + esc(e.evidenceStatus || "") + "</td></tr>"; }).join("") +
         "</tbody></table>"
-      : '<div class="legend">No source evidence recorded on this treatment plan.</div>';
+      : '<div class="legend">No reference evidence recorded on this treatment plan.</div>';
     return "<h2>Evidence and protocol version</h2>" +
       '<div class="meta">' +
       metaRow("Protocol version", version || "Not provided") +
-      metaRow("Source protocol", plan.sourceProtocolId || plan.protocolId || "Not provided") +
+      metaRow("Protocol used", plan.sourceProtocolId || plan.protocolId || "Not provided") +
       (plan.hospitalImplementationVersion ? metaRow("Hospital implementation", plan.hospitalImplementationVersion) : "") +
       "</div>" + rows;
   }

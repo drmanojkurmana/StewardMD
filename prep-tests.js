@@ -97,7 +97,7 @@
   }
   function srcLine(p) {
     var keys = Object.keys(p.sources || {});
-    if (p.status !== "official" && !keys.length) return "Provisional: no official document; pattern from secondary sources.";
+    if (p.status !== "official" && !keys.length) return "Provisional: no official document; pattern from secondary references.";
     var s0 = p.sources[keys[0]];
     return (p.status === "official" ? "Official format: " : "Provisional: format from ") + s0.title + ", checked " + dmy(p.verified_on) + "." + (p.status === "official" ? "" : " Some rules are not stated there and are assumed.");
   }

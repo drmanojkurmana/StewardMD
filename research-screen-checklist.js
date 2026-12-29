@@ -12,7 +12,7 @@
  *      <script src="/research-checklist.js?v=rmd4" defer></script>
  *      <script src="/research-doc-editor.js?v=rmddoc1" defer></script>
  *      <script src="/research-submission.js?v=rmd3" defer></script>
- *      <script src="/research-screen-checklist.js?v=rmd11" defer></script>
+ *      <script src="/research-screen-checklist.js?v=rmd11-refw1" defer></script>
  *
  * 2. research.js, renderShell() tabs array, has ["checklist", "Checklist"].
  *
@@ -1191,7 +1191,7 @@
     }
     if (st.filled && (st.filled.source || st.filled.licence)) {
       h.push('<footer class="rmd-checklist-credit" id="rmdChecklistCredit">');
-      if (st.filled.source) h.push('<p class="rmd-checklist-credit-line"><span class="rmd-checklist-credit-key">Source</span> ' + esc(st.filled.source) + '</p>');
+      if (st.filled.source) h.push('<p class="rmd-checklist-credit-line"><span class="rmd-checklist-credit-key">Reference</span> ' + esc(st.filled.source) + '</p>');
       if (st.filled.licence) h.push('<p class="rmd-checklist-credit-line"><span class="rmd-checklist-credit-key">Licence</span> ' + esc(st.filled.licence) + '</p>');
       h.push('</footer>');
     }

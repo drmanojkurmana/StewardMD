@@ -77,7 +77,7 @@
       '<span class="kcalc-rval">' + r.v + " <small>" + esc(c.out.u) + "</small></span></div>" +
       (r.extra ? '<p class="kcalc-extra">' + esc(r.extra) + "</p>" : "") +
       (r.g ? '<p class="kcalc-grade kcalc-t-' + tone + '">' + esc(r.g.grade) + '</p><p class="kcalc-gdetail">' + esc(r.g.detail) + "</p>" : "") +
-      '<p class="kcalc-src">Source: ' + esc(c.source) + ". Draft, to be verified.</p></div>";
+      '<p class="kcalc-src">Reference: ' + esc(c.source) + ". Draft, to be verified.</p></div>";
   }
   function trustOf(c) { return (G.KCALC_TRUST && G.KCALC_TRUST[c.id]) || null; }
   function provLine(t) {
@@ -150,7 +150,7 @@
     h += '<section aria-label="Formula"><h3 class="kcalc-sec">Formula</h3>' + formulaHtml(c) + "</section>";
     h += '<div class="kcalc-actions"><button type="button" class="sp-btn pri" data-act="kcalc-example" data-id="' + c.id + '">Worked example</button>' +
       '<button type="button" class="sp-btn sec" data-act="kcalc-scan" data-view="' + esc(c.view) + '">Measure this in Scan Lab</button></div>';
-    h += '<section aria-label="Sources and limitations"><h3 class="kcalc-sec">Sources and limitations</h3><p class="kcalc-how">Source: ' + esc(c.source) + '.</p><p class="kcalc-how">' + esc(c.limits) + '</p><p class="kcalc-how">Draft content, to be verified by the owner before clinical use. Check the primary guideline for the full pathway.</p></section>';
+    h += '<section aria-label="References and limitations"><h3 class="kcalc-sec">References and limitations</h3><p class="kcalc-how">Reference: ' + esc(c.source) + '.</p><p class="kcalc-how">' + esc(c.limits) + '</p><p class="kcalc-how">Draft content, to be verified by the owner before clinical use. Check the primary guideline for the full pathway.</p></section>';
     return h;
   }
   function html() { if (!S.I) return ""; var c = S.cur ? calcById(S.cur) : null; return '<div class="sp-scroll sp-pad"><div class="sp-col kcalc">' + (c ? detailHtml(c) : listHtml()) + "</div></div>"; }

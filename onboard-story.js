@@ -53,8 +53,8 @@
     if (track === "prep") {
       var h = a.hours || 3, mo = monthsFrom(h);
       return [
-        { id: "crowd", lines: ["<em>" + fmtIN(STATS.prepAppeared) + "</em>\u00a0doctors sat NEET-PG 2025."], count: STATS.prepAppeared, shape: "crowd", pal: "night", hap: "land", fx: "rain", hold: 3400, src: "Source: NBEMS result notice, Aug 2025" },
-        { id: "seats", lines: ["<em>" + fmtIN(STATS.prepSeats) + "</em>\u00a0PG seats.", "Roughly one for every four or five."], shape: "seats", pal: "night", hap: "fall", hold: 3600, src: "Source: NMC seat matrix for 2025 counselling" },
+        { id: "crowd", lines: ["<em>" + fmtIN(STATS.prepAppeared) + "</em>\u00a0doctors sat NEET-PG 2025."], count: STATS.prepAppeared, shape: "crowd", pal: "night", hap: "land", fx: "rain", hold: 3400, src: "Reference: NBEMS result notice, Aug 2025" },
+        { id: "seats", lines: ["<em>" + fmtIN(STATS.prepSeats) + "</em>\u00a0PG seats.", "Roughly one for every four or five."], shape: "seats", pal: "night", hap: "fall", hold: 3600, src: "Reference: NMC seat matrix for 2025 counselling" },
         { id: "phone", lines: ["How many hours a day does your phone take?"], shape: "phone", pal: "night", fx: "swirl", mascot: true, ask: { key: "hours", opts: [[1, "1 hour"], [3, "3 hours"], [5, "5 hours"], [7, "7 or more"]] } },
         { id: "months", lines: ["<em>" + h + (h === 1 ? " hour" : " hours") + "</em> a day is <em>" + mo + " months</em> a year.", "Time you can take back."], shape: "calendar", months: mo, pal: "amber", hap: "warn", hold: 3800 },
         { id: "turn", lines: ["PrepNucleus turns that time into practice."], shape: "logo-prep", pal: "prussian", hap: "bloom", fx: "burst", hold: 3000 },
@@ -93,7 +93,7 @@
         { id: "go", lines: ["An example patient, not a real one.", "Spot it, act, hand over. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Take the call" }
       ],
       p_student: [
-        { id: "crowd", lines: ["<em>" + fmtIN(STATS.prepAppeared) + "</em>\u00a0doctors sat NEET-PG 2025."], count: STATS.prepAppeared, shape: "crowd", pal: "ink", hap: "land", fx: "rain", hold: 3200, src: "Source: NBEMS result notice, Aug 2025" },
+        { id: "crowd", lines: ["<em>" + fmtIN(STATS.prepAppeared) + "</em>\u00a0doctors sat NEET-PG 2025."], count: STATS.prepAppeared, shape: "crowd", pal: "ink", hap: "land", fx: "rain", hold: 3200, src: "Reference: NBEMS result notice, Aug 2025" },
         { id: "miss", lines: ["The marks are in the questions", "you keep getting wrong."], shape: "target", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
         { id: "do", lines: ["Learn it by doing.", "Not by reading it twice."], shape: "cap", pal: "ink", hap: "bloom", hold: 2600 },
         { id: "go", lines: ["One question and one clinical skill.", "About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Start" }

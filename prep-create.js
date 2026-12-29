@@ -61,10 +61,10 @@
 
   /* ---------- errors (6.0): { error, reason, retryAfter? } -> one short message ---------- */
   var MSG = {
-    "bad-input": "The source could not be used. Try a shorter or cleaner piece of text.",
+    "bad-input": "The material could not be used. Try a shorter or cleaner piece of text.",
     "sign-in": "Sign in to make a deck. Your decks are kept on this phone and in your account.",
     "needs-plan": "Making decks is not part of your plan.",
-    "too-large": "This source is too large for one deck. Pick fewer pages.",
+    "too-large": "This material is too large for one deck. Pick fewer pages.",
     "rate": "Too many requests at once. Wait a few seconds and try again.",
     "circuit-breaker": "Deck making is paused for today. Please try again tomorrow.",
     "daily-calls": "You have reached today's limit for making questions. Try again tomorrow.",
@@ -77,7 +77,7 @@
     "ai-timeout": "The question writer took too long. Try again.",
     "offline": "No connection. Check the internet and try again.",
     "storage": "The phone storage is full, so the deck could not be saved. Free some space and try again.",
-    "deck-not-started": "The source for this deck is gone from this phone, so no more questions can be added. What you made is safe: practise it below.",
+    "deck-not-started": "The material for this deck is gone from this phone, so no more questions can be added. What you made is safe: practise it below.",
     "unknown": "Something went wrong. Try again."
   };
   var BY_STATUS = { 400: "bad-input", 401: "sign-in", 402: "needs-plan", 413: "too-large", 429: "rate", 502: "ai-failed", 504: "ai-timeout" };
@@ -377,7 +377,7 @@
     if (unused) return { op: "batch" };
     return null;
   }
-  var PHASE = { imcq: "Writing questions on your images", facts: "Finding the key facts in your source", mcq: "Writing questions", solve: "Checking each answer blind", review: "Reviewing each question", regen: "Rewriting the questions that failed a check", batch: "Writing questions" };
+  var PHASE = { imcq: "Writing questions on your images", facts: "Finding the key facts in your material", mcq: "Writing questions", solve: "Checking each answer blind", review: "Reviewing each question", regen: "Rewriting the questions that failed a check", batch: "Writing questions" };
 
   // The server's code-gate names (mcq "rejected") as the reason handed back in avoid.
   var GATE_WHY = { g1: "it did not have exactly four options", g2: "the key was repeated as a distractor", g3: "two options were the same",
@@ -823,7 +823,7 @@
         '<p class="pn-mut pn-small">' + m.run.accepted + " of " + m.run.target + " were ready when it paused. It picks up where it stopped.</p>";
       else if (canMore) more = '<button type="button" class="pn-btn pri" data-act="c-more" data-d="' + id + '">' + host.ico("plus") + " Make " + roundTarget(st.n) + " more questions</button>" +
         '<p class="pn-mut pn-small" id="pcMoreLine">' + st.n + " of " + st.max + " in this deck. Uses " + mtLine(mtEstimate(m)) + ".</p>";
-      else more = '<p class="pc-morel">' + (m.noSrc ? "Every saved fact of this deck has a question. To add more, make a deck again from the same pages." : "Every part of this source has been used. Make a new deck from more material.") + "</p>";
+      else more = '<p class="pc-morel">' + (m.noSrc ? "Every saved fact of this deck has a question. To add more, make a deck again from the same pages." : "Every part of this material has been used. Make a new deck from more material.") + "</p>";
       v.innerHTML = '<section class="pn-panel pc-dhero" aria-label="Progress">' +
         '<p class="pc-dfig"><b class="pn-big">' + host.fmt(st.n) + '</b><span class="pn-mut">of ' + st.max + " questions</span></p>" +
         '<span class="pn-prog pc-bar" aria-hidden="true"><i style="transform:scaleX(' + frac.toFixed(3) + ')"></i></span>' +
@@ -847,7 +847,7 @@
 
   /* ---------- Make a deck: steps ---------- */
   function steps(host, at) {
-    var list = cs.kind === "pdf" ? ["Source", "Pages", "Settings"] : ["Source", "Settings"];
+    var list = cs.kind === "pdf" ? ["Material", "Pages", "Settings"] : ["Material", "Settings"];
     return '<ol class="pc-steps" aria-label="Step ' + (at + 1) + " of " + list.length + '">' + list.map(function (n, i) {
       return '<li class="' + (i < at ? "done" : i === at ? "on" : "") + '"' + (i === at ? ' aria-current="step"' : "") + "><span>" + (i < at ? host.ico("check") : i + 1) + "</span>" + n + "</li>";
     }).join("") + "</ol>";
@@ -869,7 +869,7 @@
       (cs.pdf && !cs.busy ? '<button type="button" class="pn-mod" data-act="c-pages"><span class="pn-mb"><b>' + esc(cs.pdf.name) + "</b><small>" + host.fmt(cs.pdf.pages) + " pages · " + cs.sel.length + " chosen</small></span>" + host.ico("chev") + "</button>" : "") +
       '<p class="pn-mut pn-small">' + (SR.canOcr() ? "Scanned pages are read on this phone, up to " + SR.OCR_PAGE_CAP + " in one deck. Nothing is uploaded for this." : "Scanned pages are read only in the StewardMD phone app. Here, only PDFs with real text work.") + "</p>";
     host.paint(host.bar("Make a deck", "", "back") + '<div class="pn-body" id="pcCreateView">' + steps(host, 0) +
-      '<div class="pn-wrap pc-seg" role="group" aria-label="Source">' + chip("paste", "Paste notes") + chip("pdf", "PDF") + "</div>" + src +
+      '<div class="pn-wrap pc-seg" role="group" aria-label="Material">' + chip("paste", "Paste notes") + chip("pdf", "PDF") + "</div>" + src +
       (cs.err ? '<p class="pn-err" role="alert" id="pcErr" tabindex="-1">' + esc(cs.err) + "</p>" : "") + "</div>", cs.err ? "#pcErr" : null);
     var r = host.root();
     if (!r) return;
@@ -1162,7 +1162,7 @@
       var id = deckIdFor({ uid: u && u.uid, sha: sha, exam: exam, profileV: prof.v || 1, pv: PV, model: MODEL });
       return DK.getDeck(id).then(function (old) {
         resetCreate(host); cs.pending = null;
-        if (old) { host.toast("You already have a deck from this source. Adding questions to it."); return startMore(host, old.id, true, src.imgs); }
+        if (old) { host.toast("You already have a deck from this material. Adding questions to it."); return startMore(host, old.id, true, src.imgs); }
         var m = DK.newManifest({ id: id, title: title, exam: exam, profileV: prof.v || 1, pv: PV, model: MODEL, source: { type: src.kind, name: src.name, pages: SR.pageSpan(src.pages), sha: sha } });
         m.diff = diff;
         if (src.ocr) m.source.ocr = src.ocr;
@@ -1264,7 +1264,7 @@
         (res.mt ? '<p class="pn-mut pn-small" id="pcMt">Used ' + fmtN(res.mt) + " MaiK Tokens" + (job.wallet && job.wallet.costCapOn && job.wallet.balanceMt != null ? ", " + fmtN(job.wallet.balanceMt) + " left in your account" : "") + ".</p>" : "") +
         (b.caps ? '<p class="pn-mut pn-small" id="pcCaps">' + esc(b.caps) + "</p>" : "") + "</section>" +
         (note ? '<p class="pn-mut pn-small" id="pcNote">' + esc(note) + "</p>" : "") +
-        (res.ok ? '<p class="pn-mut">' + (res.stopped ? "Stopped. What was made is saved." : res.full ? "This deck now has all its " + DECK_MAX + " questions. Make a new deck from the next chapter for more." : n ? "Saved on this phone" + (user() ? " and in your account." : ".") : res.more ? "No question passed the checks this time. Try again for 10 more." : "Every part of this source has been used. Make a new deck from more material.") + "</p>" :
+        (res.ok ? '<p class="pn-mut">' + (res.stopped ? "Stopped. What was made is saved." : res.full ? "This deck now has all its " + DECK_MAX + " questions. Make a new deck from the next chapter for more." : n ? "Saved on this phone" + (user() ? " and in your account." : ".") : res.more ? "No question passed the checks this time. Try again for 10 more." : "Every part of this material has been used. Make a new deck from more material.") + "</p>" :
           '<p class="pn-err" role="alert" id="pcErr" tabindex="-1">' + esc(res.message) + "</p>") +
         (has ? '<button type="button" class="pn-btn pri" data-act="c-prac" data-d="' + id + '">' + host.ico("play") + " Practise this deck</button>" : "") +
         (!res.ok && res.retry ? '<button type="button" class="pn-btn" data-act="c-resume">Try again</button>' :

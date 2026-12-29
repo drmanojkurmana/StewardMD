@@ -77,7 +77,7 @@ test("doseDrawerView renders protocol dose, calculation, rounding and the final 
   assert.ok(low.indexOf("final") >= 0, "shows the final dose");
   assert.ok(html.indexOf(rituximabLin.final + " mg") >= 0, "final confirmed/calculated dose value present");
   assert.ok(html.indexOf('data-oe-act="onco-drawer-close"') >= 0, "close action present");
-  assert.ok(low.indexOf("view protocol source") >= 0 && low.indexOf("view audit trail") >= 0, "static affordances present");
+  assert.ok(low.indexOf("view protocol reference") >= 0 && low.indexOf("view audit trail") >= 0, "static affordances present");
 });
 
 test("doseDrawerView never invents: no lineage renders verify, not a fabricated dose", () => {

@@ -317,7 +317,7 @@
         if (s.verified) {
           h.push('            <button type="button" class="rmd-status-pill rmd-status-verified" data-rmd-verify="' + esc(s.id) + '" title="Click to unverify">Verified</button>');
         } else {
-          h.push('            <button type="button" class="rmd-status-pill rmd-status-unverified" data-rmd-verify="' + esc(s.id) + '" title="Click to verify against source">Unverified</button>');
+          h.push('            <button type="button" class="rmd-status-pill rmd-status-unverified" data-rmd-verify="' + esc(s.id) + '" title="Click to verify against the paper">Unverified</button>');
         }
         h.push('            <button type="button" class="rmd-icon-btn" data-rmd-edit="' + esc(s.id) + '" title="Edit study data">');
         h.push('              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>');
@@ -345,7 +345,7 @@
       h.push('        <ol class="rmd-studies-welcome-steps">');
       h.push('          <li><strong>Find and add studies:</strong> Search PubMed and Europe PMC or paste a study link or DOI.</li>');
       h.push('          <li><strong>Read open-access or local PDFs:</strong> Extract 2x2 counts, means/SD, or HRs directly on this device.</li>');
-      h.push('          <li><strong>Verify at least 2 studies:</strong> Confirm numbers match the source quote to unlock Run Meta-Analysis.</li>');
+      h.push('          <li><strong>Verify at least 2 studies:</strong> Confirm numbers match the quote from the paper to unlock Run Meta-Analysis.</li>');
       h.push('        </ol>');
       h.push('        <div class="rmd-studies-welcome-actions">');
       h.push('          <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="find-studies">Find and add studies</button>');
@@ -353,7 +353,7 @@
       h.push('        </div>');
       h.push('      </div>');
     } else {
-      h.push('      <div class="rmd-empty-pane"><p>Select a study from the list to inspect its numbers, source quote, and verification status.</p></div>');
+      h.push('      <div class="rmd-empty-pane"><p>Select a study from the list to inspect its numbers, quote from the paper, and verification status.</p></div>');
     }
     h.push('    </div>');
 
@@ -422,7 +422,7 @@
     // Provenance & Locator Section (Per locator.schema.json)
     var loc = s.locator || {};
     h.push('  <div class="rmd-section-block">');
-    h.push('    <h4 class="rmd-section-label">Evidence Provenance &amp; Source Document</h4>');
+    h.push('    <h4 class="rmd-section-label">Evidence Provenance &amp; Reference Document</h4>');
     h.push('    <div class="rmd-provenance-box">');
     h.push('      <div class="rmd-prov-row"><span class="rmd-prov-lbl">Citation:</span> <span>' + esc(loc.citation || "No citation provided") + '</span></div>');
     if (loc.page) {
@@ -437,7 +437,7 @@
     var quote = s.quote || loc.quote;
     if (quote) {
       h.push('      <div class="rmd-quote-block">');
-      h.push('        <div class="rmd-quote-tag">Exact Source Quote</div>');
+      h.push('        <div class="rmd-quote-tag">Exact Quote from the Paper</div>');
       h.push('        <blockquote>&ldquo;' + esc(quote) + '&rdquo;</blockquote>');
       h.push('      </div>');
     }
@@ -536,7 +536,7 @@
 
     // Evidence Locator Section (Per locator.schema.json)
     h.push('    <div class="rmd-locator-section">');
-    h.push('      <h4 class="rmd-section-label">Source provenance (where the numbers came from)</h4>');
+    h.push('      <h4 class="rmd-section-label">Where the numbers came from</h4>');
     h.push('      <div class="rmd-field">');
     h.push('        <label for="rmd_st_citation">Citation (the paper reference or DOI) <span class="rmd-req">*</span></label>');
     h.push('        <input type="text" id="rmd_st_citation" required placeholder="e.g. Aronson JD, Am Rev Tuberc 1948; 58:255-281" value="' + esc(locator.citation || '') + '">');
@@ -556,7 +556,7 @@
     h.push('      <div class="rmd-field">');
     h.push('        <label for="rmd_st_quote">Exact quote (the sentence from the paper with the numbers)</label>');
     h.push('        <textarea id="rmd_st_quote" rows="2" placeholder="e.g. At 10 years, 4 cases occurred in the vaccinated group (n=123)...">' + esc(seed ? (seed.quote || locator.quote || '') : '') + '</textarea>');
-    h.push('        <span class="rmd-field-hint">Quote the exact sentence or table cell to allow source auditing.</span>');
+    h.push('        <span class="rmd-field-hint">Quote the exact sentence or table cell so it can be checked.</span>');
     h.push('      </div>');
     h.push('    </div>');
 
@@ -565,7 +565,7 @@
     h.push('    <div class="rmd-field rmd-checkbox-field">');
     h.push('      <label class="rmd-check-label">');
     h.push('        <input type="checkbox" id="rmd_st_verified"' + (isVer ? ' checked' : '') + '>');
-    h.push('        <span>I have verified these values against the cited source quote and page.</span>');
+    h.push('        <span>I have verified these values against the cited quote and page.</span>');
     h.push('      </label>');
     h.push('      <p class="rmd-check-note">ResearchMD strictly requires verification before any study can be included in a meta-analysis.</p>');
     h.push('    </div>');

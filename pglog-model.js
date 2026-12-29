@@ -1605,7 +1605,7 @@
       total: blocking.length,
       // Deliberately NOT called "eligible". This is what the checklist shows; the University decides.
       allChecklistItemsMet: blocking.every(function (r) { return r.met === true; }),
-      disclaimer: "This is a checklist of requirements traced to their NMC source. Eligibility to " +
+      disclaimer: "This is a checklist of requirements traced to their NMC reference. Eligibility to " +
         "appear for the examination is determined by the University and the institution, not by this app."
     };
   }

@@ -178,7 +178,7 @@ try {
     "the engine's own antimicrobial reference string survives");
 
   // Provenance is not optional.
-  ok((await ev("document.querySelector('#surgxRoot .sgx-wrap').textContent.includes('Source:')")) === true,
+  ok((await ev("document.querySelector('#surgxRoot .sgx-wrap').textContent.includes('Reference:')")) === true,
     "action items carry a visible source line");
   ok((await ev("!/pending clinician review|awaiting clinical/i.test(document.querySelector('#surgxRoot .sgx-wrap').textContent)")) === true,
     "ALL OPEN: no draft or pending-review notice on the protocol");

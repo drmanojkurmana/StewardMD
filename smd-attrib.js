@@ -139,7 +139,7 @@
     ensureCss();
     close();
     var d = describe(info), rows = "";
-    rows += '<p class="smd-attrib-who">' + esc(d.who || "Source not recorded") + "</p>";
+    rows += '<p class="smd-attrib-who">' + esc(d.who || "Reference not recorded") + "</p>";
     if (d.ai) rows += '<p class="smd-attrib-ai">AI-generated ' + kind(info).toLowerCase() + "</p>";
     if (d.li) rows += '<p class="smd-attrib-li">License: ' + esc(d.li) + "</p>";
     var wrap = doc.createElement("div");
@@ -149,7 +149,7 @@
     var head = kind(info) + " attribution and license";
     wrap.setAttribute("aria-label", head);
     wrap.innerHTML = '<div class="smd-attrib-card"><h3>' + head + "</h3>" + rows +
-      '<div class="smd-attrib-btns">' + (d.u ? '<button type="button" class="smd-attrib-src" data-smd-attrib-src="' + esc(d.u) + '">Open the source page</button>' : "") +
+      '<div class="smd-attrib-btns">' + (d.u ? '<button type="button" class="smd-attrib-src" data-smd-attrib-src="' + esc(d.u) + '">Open the reference page</button>' : "") +
       '<button type="button" class="smd-attrib-close" data-smd-attrib-close>Close</button></div></div>';
     doc.body.appendChild(wrap);
     openEl = wrap; lastFocus = from || null;

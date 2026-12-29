@@ -146,7 +146,7 @@
     h.push('    </details>');
 
     h.push('    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">');
-    h.push('      <button type="submit" class="rmd-btn rmd-btn-primary" data-rmd="gap-run"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? "Checking live sources..." : "Check gap (0 MaiK tokens)") + '</button>');
+    h.push('      <button type="submit" class="rmd-btn rmd-btn-primary" data-rmd="gap-run"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? "Checking live databases..." : "Check gap (0 MaiK tokens)") + '</button>');
     h.push('      <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="gap-back-projects">Back</button>');
     h.push('    </div>');
     h.push('  </form>');

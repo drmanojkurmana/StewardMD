@@ -374,7 +374,7 @@ try {
   ok(await until('(()=>{const e=document.getElementById("rmdChecklistCsv");if(!e)return false;const t=e.textContent||"";return t.indexOf("section,number,topic,status")===0 && t.indexOf("Bias")!==-1 && t.indexOf("auto")!==-1})()', 4000), 'csv export contains the header, the Bias row and a status');
 
   const creditText = await text('#rmdChecklistCredit');
-  ok(/Source/.test(creditText) && /Licence/.test(creditText), 'checklist footer names the source and the licence');
+  ok(/Reference/.test(creditText) && /Licence/.test(creditText), 'checklist footer names the source and the licence');
   ok(/STROBE/.test(creditText), 'footer source names the reporting guideline');
   ok(await until('(()=>{const t=(document.getElementById("rmdChecklistCsv")||{}).textContent||"";const rows=t.trim().split("\\n");return rows[0].indexOf("section,number,topic,status")===0 && /,source,licence$/.test(rows[0]) && rows.length>1 && rows.slice(1).every(function(r){return /,CC BY 4\\.0$/.test(r)})})()', 4000), 'csv export repeats the source and licence on every row');
 

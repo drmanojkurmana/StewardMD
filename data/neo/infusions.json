@@ -8,7 +8,7 @@
   "by": null,
   "date": null
  },
- "_conventions": "concentrations[].v is per 1 mL unless per_ml is given (sources write X unit/mL). ASHP S4S pediatric standards are for children under 50 kg; VON standards are NICU (table 1: 500 g or more, table 2: less than 500 g current weight). range is present only when an FDA label states a neonatal or pediatric rate; adult-only ranges are left out. initial[] holds label starting rates. highAlert follows the ISMP 2018 acute care list (highAlertBasis).",
+ "_conventions": "concentrations[].v is per 1 mL unless per_ml is given (references write X unit/mL). ASHP S4S pediatric standards are for children under 50 kg; VON standards are NICU (table 1: 500 g or more, table 2: less than 500 g current weight). range is present only when an FDA label states a neonatal or pediatric rate; adult-only ranges are left out. initial[] holds label starting rates. highAlert follows the ISMP 2018 acute care list (highAlertBasis).",
  "sources": {
   "inf-ashp-s4s-peds": {
    "title": "ASHP Standardize 4 Safety: Pediatric Continuous Infusion Standards (updated June 2026)",

@@ -69,7 +69,7 @@
       "dosePerUnit": 3,
       "unit": "mg/kg",
       "route": "IV",
-      "notes": "Source: DeVita 12th ed., line 33128: nivolumab 3 mg/kg IV combined with ipilimumab 1 mg/kg IV every 3 weeks for up to 4 induction cycles, then single-agent nivolumab maintenance. Induction dose modeled here (day 1, q21). Maintenance is single-agent nivolumab per DeVita; the exact maintenance flat schedule (e.g., 240 mg every 2 weeks or 480 mg every 4 weeks per label) is described in regimen.cycles and is a labeling detail, not modeled as a separate numeric drug dose.",
+      "notes": "Reference: DeVita 12th ed., line 33128: nivolumab 3 mg/kg IV combined with ipilimumab 1 mg/kg IV every 3 weeks for up to 4 induction cycles, then single-agent nivolumab maintenance. Induction dose modeled here (day 1, q21). Maintenance is single-agent nivolumab per DeVita; the exact maintenance flat schedule (e.g., 240 mg every 2 weeks or 480 mg every 4 weeks per label) is described in regimen.cycles and is a labeling detail, not modeled as a separate numeric drug dose.",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology, 12th ed.",
@@ -93,7 +93,7 @@
       "dosePerUnit": 1,
       "unit": "mg/kg",
       "route": "IV",
-      "notes": "Source: DeVita 12th ed., line 33128: ipilimumab 1 mg/kg IV with nivolumab 3 mg/kg IV every 3 weeks for 4 induction cycles. Ipilimumab is given during induction only (4 doses); it is NOT continued in maintenance.",
+      "notes": "Reference: DeVita 12th ed., line 33128: ipilimumab 1 mg/kg IV with nivolumab 3 mg/kg IV every 3 weeks for 4 induction cycles. Ipilimumab is given during induction only (4 doses); it is NOT continued in maintenance.",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology, 12th ed.",

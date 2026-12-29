@@ -306,10 +306,10 @@
         '<div class="kx-src-body">' +
   
           // Dashed drop-zone (drag target on iPad; sources below are the tap actions).
-          '<div class="kx-drop" role="group" aria-label="Drop an ECG here. Drag and drop on iPad, or choose a source below.">' +
+          '<div class="kx-drop" role="group" aria-label="Drop an ECG here. Drag and drop on iPad, or choose an option below.">' +
             '<span class="kx-drop-ic">' + ic('upload_file') + '</span>' +
             '<b class="kx-drop-title">Drop an ECG here</b>' +
-            '<span class="kx-drop-sub">Drag &amp; drop on iPad, or choose a source below</span>' +
+            '<span class="kx-drop-sub">Drag &amp; drop on iPad, or choose an option below</span>' +
           '</div>' +
   
           // 2x2 source cards.

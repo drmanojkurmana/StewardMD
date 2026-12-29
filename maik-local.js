@@ -4605,7 +4605,7 @@
    * for a trial that does not exist (Mac replay 2026-12-19). "" when there is nothing to refuse. */
   function unknownFact(pkg, grounding) {
     var q = String(pkg && pkg.question || ""), pages = String(grounding && grounding.evidenceText || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
-    var ask = " Check the source itself, or ask MaiK Cloud when you are online.", m, RE = /\b([A-Z][A-Za-z]*[A-Z][A-Za-z]*(?:[- ]?[A-Z]*\d*)*)(?:,? (?:phase \d |randomi[sz]ed )?)(?:trial|study)\b/g;
+    var ask = " Check the reference itself, or ask MaiK Cloud when you are online.", m, RE = /\b([A-Z][A-Za-z]*[A-Z][A-Za-z]*(?:[- ]?[A-Z]*\d*)*)(?:,? (?:phase \d |randomi[sz]ed )?)(?:trial|study)\b/g;
     while ((m = RE.exec(q))) {
       var name = m[1].trim(), key = name.toLowerCase().replace(/[^a-z0-9]+/g, "");
       if (key.length > 4 && pages.indexOf(key) < 0) return "The Knowledge Base has nothing on the **" + name + "** " + (/study$/.test(m[0]) ? "study" : "trial") + ", so MaiK cannot give its results or confirm that it exists." + ask;
@@ -5889,7 +5889,7 @@ function asksOpen(q) {
     function digest() {
       return "The on-device model's answer could not be verified against the web results, so here are the " +
         "results themselves:\n\n" + list.map(function (s, i) {
-          return "**" + (i + 1) + ". " + String(s.title || s.site || "Source").trim() + "**" +
+          return "**" + (i + 1) + ". " + String(s.title || s.site || "Reference").trim() + "**" +
             (s.snippet ? "\n" + String(s.snippet).trim() : "") + (s.url ? "\n" + String(s.url) : "");
         }).join("\n\n");
     }
@@ -6279,7 +6279,7 @@ function asksOpen(q) {
       var c = cleanWebText(item.text || item.snippet || "", perCap, qSelect);
       if (!c) continue;
       var site = String(item.site || hostOfUrl(item.url) || "").trim();
-      var title = String(item.title || site || "Source").trim();
+      var title = String(item.title || site || "Reference").trim();
       var url = String(item.url || "").trim();
       var dt = formatWebDate(item.date || item.published_date || "");
       kept.push({ url: url, title: title, site: site, date: dt, cleaned: c });
@@ -6324,10 +6324,10 @@ function asksOpen(q) {
       return res;
     }
     function incompleteTx() {
-      return { text: "The sources I found did not include the treatment details.", sources: sources, engine: "local", mode: "web-polish", polished: false, incomplete: true };
+      return { text: "The references I found did not include the treatment details.", sources: sources, engine: "local", mode: "web-polish", polished: false, incomplete: true };
     }
     // Critical heat: show the sources as written rather than start the model (no GPU work at all).
-    if (heatLevel() === 2) return Promise.resolve(fallback("Your phone is too hot to write a summary right now, so the source text is shown."));
+    if (heatLevel() === 2) return Promise.resolve(fallback("Your phone is too hot to write a summary right now, so the reference text is shown."));
     var L = llama();
     if (!L) return Promise.resolve(fallback());
     var packId = o.pack || currentPack();
@@ -6437,7 +6437,7 @@ function asksOpen(q) {
         var chk = webPolishCheck(trimmed, combinedClean);
         if (!chk.ok) {
           if (npMode && isTreatmentQuestion(q) && !hasTreatmentDetail(combinedClean)) { finish(incompleteTx()); return; }
-          finish(fallback(npMode ? "Shown from the source text to keep numbers exact." : ""));
+          finish(fallback(npMode ? "Shown from the reference text to keep numbers exact." : ""));
           return;
         }
         if (npMode && isTreatmentQuestion(q) && !hasTreatmentDetail(trimmed)) {

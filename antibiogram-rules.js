@@ -466,14 +466,14 @@
       if (row.clinical) { c.act = "caution"; c.why = "a clinical antibiogram (" + row.clinical + "): the figure combines laboratory results with how patients responded to treatment, so it is not a laboratory percent susceptible and is not used"; return; }
       // The extractor found the source contradicting itself for this figure (e.g. a printed %
       // that its own printed counts do not give).
-      if (conflict[d]) { c.act = "caution"; c.why = "the source contradicts itself: " + conflict[d]; return; }
+      if (conflict[d]) { c.act = "caution"; c.why = "the reference contradicts itself: " + conflict[d]; return; }
       if (HIGH_LEVEL_AG.indexOf(d) >= 0 && ENTEROCOCCI.indexOf(org) < 0) { c.act = "hide"; c.why = "high-level aminoglycoside screening applies to enterococci only"; return; }
       if (URINE_ONLY.indexOf(d) >= 0 && row.spec && row.spec !== "urine" && row.spec !== "all") { c.act = "hide"; c.why = drugLabel(d) + " is reported for urinary isolates only"; return; }
       if (NOT_RESPIRATORY.indexOf(d) >= 0 && row.spec === "respiratory") { c.act = "hide"; c.why = "daptomycin is inactivated by lung surfactant"; return; }
       if (NOT_URINE.indexOf(d) >= 0 && row.spec === "urine") { c.act = "hide"; c.why = drugLabel(d) + " reaches too little concentration in urine to treat a urinary infection"; return; }
       // A table the extraction found internally inconsistent (e.g. levofloxacin 0% beside
       // ciprofloxacin 11% for 953 isolates): every figure in it is shown with a caution, never pooled.
-      if (row.unreliable) { c.act = "caution"; c.why = "this table of the source is not internally consistent (" + row.unreliable + "), so none of its figures is used"; return; }
+      if (row.unreliable) { c.act = "caution"; c.why = "this table of the reference is not internally consistent (" + row.unreliable + "), so none of its figures is used"; return; }
       // A 0 the source itself suggests means "not tested" rather than "all resistant".
       if (untested[d] && v === 0) { c.act = "caution"; c.why = "printed 0, which here probably means not tested rather than all resistant: " + untested[d]; return; }
       if (isStaph && (pheno === "MRSA" || pheno === "MR") && v > 0 && (STAPH_BL_LABILE.indexOf(d) >= 0 || STAPH_BL_STABLE.indexOf(d) >= 0 || d === "cefoxitin")) {
@@ -491,10 +491,10 @@
       // (Not the methicillin markers themselves, piperacillin alone, which penicillinase-producing
       // MSSA destroy, or ceftazidime, which is weak against staphylococci.)
       if (fox != null && STAPH_BL_STABLE.indexOf(d) >= 0 && ["oxacillin", "cloxacillin", "piperacillin", "ceftazidime"].indexOf(d) < 0 && v < fox - 20) {
-        c.act = "caution"; c.why = drugLabel(d) + " susceptibility (" + v + "%) is far below methicillin (cefoxitin/oxacillin) susceptibility (" + fox + "%), but methicillin-susceptible staphylococci are susceptible to it; the source figures disagree"; return;
+        c.act = "caution"; c.why = drugLabel(d) + " susceptibility (" + v + "%) is far below methicillin (cefoxitin/oxacillin) susceptibility (" + fox + "%), but methicillin-susceptible staphylococci are susceptible to it; the reference figures disagree"; return;
       }
-      if (approx.indexOf(d) >= 0) { c.act = "caution"; c.why = "approximate (read from a chart in the source)"; return; }
-      if (!achievable(v, c.nt != null ? c.nt : row.n)) { c.act = "caution"; c.why = "no whole number of the " + (c.nt != null ? c.nt : row.n) + " isolates gives " + v + "%; check the source"; return; }
+      if (approx.indexOf(d) >= 0) { c.act = "caution"; c.why = "approximate (read from a chart in the reference)"; return; }
+      if (!achievable(v, c.nt != null ? c.nt : row.n)) { c.act = "caution"; c.why = "no whole number of the " + (c.nt != null ? c.nt : row.n) + " isolates gives " + v + "%; check the reference"; return; }
       if (d === "fosfomycin" && row.spec && row.spec !== "urine" && row.spec !== "all") { c.act = "caution"; c.why = "fosfomycin breakpoints are for urinary isolates; systemic use needs MIC testing"; return; }
       // CLSI (2020 onward) has no susceptible category for colistin or polymyxin B, only
       // intermediate and resistant, and laboratories report these agents in different ways: a 0%
@@ -539,7 +539,7 @@
       if (!ca || !cb || !base[a] || !base[b] || !comparable(ca, cb)) return;
       if (Math.abs(ca.s - cb.s) > gap) { var w = why + " (" + drugLabel(a) + " " + ca.s + "%, " + drugLabel(b) + " " + cb.s + "%)"; flag(ca, w); flag(cb, w); }
     }
-    if (orgGroup(org) === "entero") pair("cefotaxime", "ceftriaxone", 20, "cefotaxime and ceftriaxone should give nearly the same result; the source figures disagree");
+    if (orgGroup(org) === "entero") pair("cefotaxime", "ceftriaxone", 20, "cefotaxime and ceftriaxone should give nearly the same result; the reference figures disagree");
     // Imipenem and meropenem: close for Enterobacterales except the Proteeae (Proteus, Morganella,
     // Providencia have intrinsically raised imipenem MICs); P. aeruginosa can lose imipenem first
     // (OprD), so it and Acinetobacter get a wider margin. Burkholderia and Stenotrophomonas are
@@ -554,14 +554,14 @@
       if (ci.s < cm.s - gap) flag(ci, why + "; imipenem is the outlier (imipenem disks lose potency, a known cause of false resistance)" + txt);
       else if (cm.s < ci.s - gap) { flag(ci, why + txt); flag(cm, why + txt); }
     }
-    if (grp === "entero" && PROTEEAE.indexOf(org) < 0) carbapenems(25, "imipenem and meropenem should give similar results for this organism; the source figures disagree");
-    if (org === "paeruginosa" || org === "acinetobacter") carbapenems(30, "imipenem and meropenem rarely differ this much for non-fermenters; the source figures disagree");
+    if (grp === "entero" && PROTEEAE.indexOf(org) < 0) carbapenems(25, "imipenem and meropenem should give similar results for this organism; the reference figures disagree");
+    if (org === "paeruginosa" || org === "acinetobacter") carbapenems(30, "imipenem and meropenem rarely differ this much for non-fermenters; the reference figures disagree");
     // Fluoroquinolones: ciprofloxacin and levofloxacin give similar results; for Enterobacterales and
     // staphylococci an isolate susceptible to ciprofloxacin (or ofloxacin) is susceptible to
     // levofloxacin, so levofloxacin cannot be far below them.
-    if (grp !== "fungi") pair("ciprofloxacin", "levofloxacin", 35, "ciprofloxacin and levofloxacin should give similar results; the source figures disagree");
+    if (grp !== "fungi") pair("ciprofloxacin", "levofloxacin", 35, "ciprofloxacin and levofloxacin should give similar results; the reference figures disagree");
     if (grp === "entero" || (ORGS[org] && ORGS[org].staph)) {
-      ["ciprofloxacin", "ofloxacin"].forEach(function (a) { atMost(a, "levofloxacin", 10, "an isolate susceptible to " + drugLabel(a).toLowerCase() + " is also levofloxacin-susceptible, so levofloxacin cannot be this much lower; the source figures disagree"); });
+      ["ciprofloxacin", "ofloxacin"].forEach(function (a) { atMost(a, "levofloxacin", 10, "an isolate susceptible to " + drugLabel(a).toLowerCase() + " is also levofloxacin-susceptible, so levofloxacin cannot be this much lower; the reference figures disagree"); });
     }
     // Enterobacterales hierarchy: an isolate susceptible to ceftriaxone or cefotaxime is carbapenem-
     // susceptible, one susceptible to ertapenem is meropenem-susceptible, one susceptible to
@@ -569,28 +569,28 @@
     // isolates are almost always amikacin-susceptible. A figure far out of that order is an error.
     if (grp === "entero") {
       ["ceftriaxone", "cefotaxime"].forEach(function (a) {
-        ["meropenem", "ertapenem"].concat(PROTEEAE.indexOf(org) < 0 ? ["imipenem"] : []).forEach(function (b) { atMost(a, b, 20, "an isolate susceptible to " + drugLabel(a).toLowerCase() + " is carbapenem-susceptible, so " + drugLabel(b).toLowerCase() + " cannot be this much lower; the source figures disagree"); });
+        ["meropenem", "ertapenem"].concat(PROTEEAE.indexOf(org) < 0 ? ["imipenem"] : []).forEach(function (b) { atMost(a, b, 20, "an isolate susceptible to " + drugLabel(a).toLowerCase() + " is carbapenem-susceptible, so " + drugLabel(b).toLowerCase() + " cannot be this much lower; the reference figures disagree"); });
       });
-      atMost("ertapenem", "meropenem", 10, "an ertapenem-susceptible isolate is meropenem-susceptible, so meropenem cannot be this much lower; the source figures disagree");
-      ["ceftriaxone", "cefotaxime"].forEach(function (b) { atMost("cefuroxime", b, 10, "a cefuroxime-susceptible isolate is also " + drugLabel(b).toLowerCase() + "-susceptible, so " + drugLabel(b).toLowerCase() + " cannot be this much lower; the source figures disagree"); });
-      atMost("gentamicin", "amikacin", 20, "gentamicin-susceptible Enterobacterales are almost always amikacin-susceptible, so amikacin cannot be this much lower; the source figures disagree");
+      atMost("ertapenem", "meropenem", 10, "an ertapenem-susceptible isolate is meropenem-susceptible, so meropenem cannot be this much lower; the reference figures disagree");
+      ["ceftriaxone", "cefotaxime"].forEach(function (b) { atMost("cefuroxime", b, 10, "a cefuroxime-susceptible isolate is also " + drugLabel(b).toLowerCase() + "-susceptible, so " + drugLabel(b).toLowerCase() + " cannot be this much lower; the reference figures disagree"); });
+      atMost("gentamicin", "amikacin", 20, "gentamicin-susceptible Enterobacterales are almost always amikacin-susceptible, so amikacin cannot be this much lower; the reference figures disagree");
     }
     // Echinocandins: caspofungin, micafungin and anidulafungin give similar results for Candida;
     // caspofungin MIC testing varies between laboratories, so a wide gap is a testing problem.
     if (grp === "fungi") {
-      pair("caspofungin", "micafungin", 20, "the echinocandins should give similar results for Candida (caspofungin testing varies between laboratories); the source figures disagree");
-      pair("caspofungin", "anidulafungin", 20, "the echinocandins should give similar results for Candida (caspofungin testing varies between laboratories); the source figures disagree");
-      pair("micafungin", "anidulafungin", 20, "the echinocandins should give similar results for Candida; the source figures disagree");
+      pair("caspofungin", "micafungin", 20, "the echinocandins should give similar results for Candida (caspofungin testing varies between laboratories); the reference figures disagree");
+      pair("caspofungin", "anidulafungin", 20, "the echinocandins should give similar results for Candida (caspofungin testing varies between laboratories); the reference figures disagree");
+      pair("micafungin", "anidulafungin", 20, "the echinocandins should give similar results for Candida; the reference figures disagree");
     }
     // Cefoxitin and oxacillin both measure methicillin resistance in staphylococci.
-    if (ORGS[org] && ORGS[org].staph && !pheno) pair("cefoxitin", "oxacillin", 20, "cefoxitin and oxacillin both measure methicillin resistance and should agree; the source figures disagree");
+    if (ORGS[org] && ORGS[org].staph && !pheno) pair("cefoxitin", "oxacillin", 20, "cefoxitin and oxacillin both measure methicillin resistance and should agree; the reference figures disagree");
     // Streptococci: penicillin and ampicillin (or amoxicillin) move together.
-    if (isStrep) { pair("penicillin", "ampicillin", 25, "penicillin and ampicillin should give similar results for streptococci; the source figures disagree"); pair("penicillin", "amoxicillin", 25, "penicillin and amoxicillin should give similar results for streptococci; the source figures disagree"); }
+    if (isStrep) { pair("penicillin", "ampicillin", 25, "penicillin and ampicillin should give similar results for streptococci; the reference figures disagree"); pair("penicillin", "amoxicillin", 25, "penicillin and amoxicillin should give similar results for streptococci; the reference figures disagree"); }
     // A beta-lactamase inhibitor only adds activity: an ampicillin-susceptible isolate is also
     // susceptible to ampicillin-sulbactam and amoxicillin-clavulanate.
     if (grp !== "fungi") {
       ["amoxiclav", "ampsulbactam"].forEach(function (b) {
-        ["ampicillin", "amoxicillin"].forEach(function (a) { atMost(a, b, 10, "an isolate susceptible to " + drugLabel(a).toLowerCase() + " is also susceptible to " + drugLabel(b).toLowerCase() + ", so " + drugLabel(b).toLowerCase() + " cannot be this much lower; the source figures disagree"); });
+        ["ampicillin", "amoxicillin"].forEach(function (a) { atMost(a, b, 10, "an isolate susceptible to " + drugLabel(a).toLowerCase() + " is also susceptible to " + drugLabel(b).toLowerCase() + ", so " + drugLabel(b).toLowerCase() + " cannot be this much lower; the reference figures disagree"); });
       });
     }
     // One direction only: a tetracycline-susceptible isolate is also doxycycline- and
@@ -611,7 +611,7 @@
       }
       if (bad) { var w = why + " (" + drugLabel(a) + " " + ca.s + "%, " + drugLabel(b) + " " + cb.s + "%)"; flag(ca, w); flag(cb, w); }
     }
-    ["doxycycline", "minocycline"].forEach(function (b) { atMost("tetracycline", b, 15, "a tetracycline-susceptible isolate is also " + drugLabel(b).toLowerCase() + "-susceptible (CLSI), so tetracycline cannot be this much higher; the source figures disagree"); });
+    ["doxycycline", "minocycline"].forEach(function (b) { atMost("tetracycline", b, 15, "a tetracycline-susceptible isolate is also " + drugLabel(b).toLowerCase() + "-susceptible (CLSI), so tetracycline cannot be this much higher; the reference figures disagree"); });
     // Warnings that do not change a cell.
     if ((org === "efaecalis" || org === "efaecium" || org === "enterococcus") && typeof s.vancomycin === "number" && typeof s.teicoplanin === "number" && s.vancomycin > s.teicoplanin + 10)
       out.flags.push("vanco>teico");

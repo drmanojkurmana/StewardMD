@@ -1104,7 +1104,7 @@
     }
     h.push('<div class="rmd-extract-field-actions">');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-capture="' + esc(key) + '">Capture quote</button>');
-    h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-source="' + esc(key) + '">Show source</button>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-source="' + esc(key) + '">Show reference</button>');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-verify="' + esc(key) + '"' + (st.busy ? " disabled" : "") + '>Verify</button>');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-correct="' + esc(key) + '">Correct</button>');
     h.push('</div>');

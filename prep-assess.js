@@ -117,7 +117,7 @@
     }
     var prov = {}; (p.provenance || []).forEach(function (r) {
       need(typeof r.official === "boolean" && /^\d{4}-\d{2}-\d{2}$/.test(r.verified_on || ""), "provenance " + r.field);
-      if (r.official) need(r.src && p.sources && p.sources[r.src] && p.sources[r.src].url, "official rule " + r.field + " without a source");
+      if (r.official) need(r.src && p.sources && p.sources[r.src] && p.sources[r.src].url, "official rule " + r.field + " without a reference");
       prov[r.field] = r;
     });
     NEED_PROV.forEach(function (k) { need(!!prov[k], "no provenance for " + k); });

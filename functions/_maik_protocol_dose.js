@@ -456,7 +456,7 @@ export function stripDosingFromText(text, dosedNames) {
   });
   return kept.join(" ").replace(/\s+/g, " ").trim();
 }
-export const DOSING_FILTERED_PLACEHOLDER = "General dosing for a drug this protocol doses is not shown here; see the protocol source.";
+export const DOSING_FILTERED_PLACEHOLDER = "General dosing for a drug this protocol doses is not shown here; see the protocol reference.";
 /* Monograph facts for a protocol-dosed drug: general dosage (and missed-dose
  * and dose-bearing admin/overdose) facts leave; contraindications,
  * interactions, renal/hepatic adjustment, pregnancy/lactation and monitoring

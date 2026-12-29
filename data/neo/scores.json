@@ -93,11 +93,11 @@
  "not_included": [
   {
    "id": "osst",
-   "reason": "NeoFast Calc (Ponto Direto Tech, Brazil) lists an 'OSST scale' among its scores but does not expand the acronym; no source defining a neonatal OSST with items was found."
+   "reason": "NeoFast Calc (Ponto Direto Tech, Brazil) lists an 'OSST scale' among its scores but does not expand the acronym; no reference defining a neonatal OSST with items was found."
   },
   {
    "id": "bsri",
-   "reason": "NeoFast Calc lists a 'BSRI scale' without expansion; no source defining a neonatal BSRI with items was found."
+   "reason": "NeoFast Calc lists a 'BSRI scale' without expansion; no reference defining a neonatal BSRI with items was found."
   }
  ],
  "scores": [
@@ -483,15 +483,15 @@
    ],
    "notes": [
     {
-     "text": "Treatment start rules in the source varied by site (not one standard): 3 consecutive scores of at least 8 or 2 consecutive of at least 12 at one site; 2 consecutive of at least 8 or 1 of at least 12 in the multisite trial.",
+     "text": "Treatment start rules in the reference varied by site (not one standard): 3 consecutive scores of at least 8 or 2 consecutive of at least 12 at one site; 2 consecutive of at least 8 or 1 of at least 12 in the multisite trial.",
      "src": "sc-finnegan-jamanet",
      "quote": "3 consecutive scores of at least 8 or 2 consecutive scores of at least 12 on the FNAST at the Kentucky sites; 2 consecutive scores of at least 8 or 1 score of at least 12 on the FNAST for the multisite study"
     },
     {
-     "text": "Score each sign present in the scoring interval; for graded items pick the single highest option. Item definitions (mild vs moderate tremor, excessive cry) are not in this source."
+     "text": "Score each sign present in the scoring interval; for graded items pick the single highest option. Item definitions (mild vs moderate tremor, excessive cry) are not in this reference."
     },
     {
-     "text": "Interpretation bands use lt (strictly below) where the source says '<'."
+     "text": "Interpretation bands use lt (strictly below) where the reference says '<'."
     }
    ]
   },
@@ -721,7 +721,7 @@
    },
    "notes": [
     {
-     "text": "English option labels are StewardMD translations; label_pt is the source wording (Brazil Ministry of Health reproduction of Capurro 1978). The original Capurro et al. J Pediatr 1978 was not fetched (paywalled)."
+     "text": "English option labels are StewardMD translations; label_pt is the reference wording (Brazil Ministry of Health reproduction of Capurro 1978). The original Capurro et al. J Pediatr 1978 was not fetched (paywalled)."
     },
     {
      "text": "Somatic Capurro uses the 5 physical characteristics only.",
@@ -925,7 +925,7 @@
      "text": "Source is the 2002/2003 tool on n-pass.com (Internet Archive capture 2003-11-25); later printed versions may word criteria differently. Glyphs Û, ˜ and ® in quotes are encoding artefacts of the archived page, kept verbatim."
     },
     {
-     "text": "Interpretation uses gt (strictly above) because the source says '> 3'."
+     "text": "Interpretation uses gt (strictly above) because the reference says '> 3'."
     }
    ]
   },
@@ -1077,7 +1077,7 @@
    ],
    "notes": [
     {
-     "text": "Option points are stored as magnitudes (source prints -1 and -2; the validator cannot check negative numbers). negate: true means display the sum as a negative score (0 to -10)."
+     "text": "Option points are stored as magnitudes (reference prints -1 and -2; the validator cannot check negative numbers). negate: true means display the sum as a negative score (0 to -10)."
     },
     {
      "text": "Deep sedation goal -10 to -5, only with ventilatory support.",
@@ -1227,7 +1227,7 @@
    ],
    "notes": [
     {
-     "text": "Source describes the original Rodwell 1988 system in prose; its Table 1 (age-specific normal ranges for total leukocyte, total PMN and immature PMN counts, and the I:T cut-off) is an image and was not captured, so the clinician decides abnormal/elevated."
+     "text": "Reference describes the original Rodwell 1988 system in prose; its Table 1 (age-specific normal ranges for total leukocyte, total PMN and immature PMN counts, and the I:T cut-off) is an image and was not captured, so the clinician decides abnormal/elevated."
     },
     {
      "text": "Original: Rodwell RL, Leslie AL, Tudehope DI. J Pediatr 1988;112:761-7 (not fetched, paywalled)."
@@ -1346,7 +1346,7 @@
      "quote": "This scale evaluates, also, eyes opening response, verbal response and motor response to stimuli, but it is limited only for infants and toddlers."
     },
     {
-     "text": "Secondary source (Ciurea et al, J Med Life 2008). Original Raimondi and Hirschauer, Childs Brain 1984;11:12-35 not fetched. Lowest ocular option reads 'Fixed pupils or EOM paralyzed' here; other secondary sources say 'and'. No interpretation bands in the source."
+     "text": "Secondary source (Ciurea et al, J Med Life 2008). Original Raimondi and Hirschauer, Childs Brain 1984;11:12-35 not fetched. Lowest ocular option reads 'Fixed pupils or EOM paralyzed' here; other secondary references say 'and'. No interpretation bands in the reference."
     }
    ]
   },

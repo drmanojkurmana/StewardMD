@@ -20,7 +20,7 @@
   "status": "double-checked",
   "note": "columns parsed from the PDF text layer (a PDF parser grid), every table page then compared by eye with the rendered page (2026-09-26)"
  },
- "notes": "Specimen-wise antibiogram with each organism split by IPD (wards), OPD and ICU. Sterile body fluids, pus and swabs are reported together (shown here as pus, wounds and body fluids). Grey cells in the source (not tested, not applicable or intrinsic resistance) are absent.",
+ "notes": "Specimen-wise antibiogram with each organism split by IPD (wards), OPD and ICU. Sterile body fluids, pus and swabs are reported together (shown here as pus, wounds and body fluids). Grey cells in the reference (not tested, not applicable or intrinsic resistance) are absent.",
  "issues": [
   "Second reader 2026-09-26: all 863 cells (the 216-cell random sample and every other cell), all 82 row n values and all 141 organism counts were read from the page images (scale 3, wide tables cut into halves or quarters with the row labels kept) before being compared with the extraction; a word-position parse of the PDF text layer agreed with that reading in every cell.",
   "Result: no transcription errors (0 of 863 cells, 0 of 82 n values; organism, specimen and IPD/OPD/ICU setting correct on every row; the 121 non-zero counts correct). Added the 20 zero counts printed in the organism tables (pages 3, 6, 9 and 12) that had been left out, for example S. aureus 0 in urine ICU and CoNS 0 in respiratory IPD.",
@@ -1459,7 +1459,7 @@
     "linezolid": "LZD",
     "teicoplanin": "TEC"
    },
-   "note": "Source inconsistency, recorded as printed: the page 9 organism table counts S. aureus IPD 74 and OPD 78, but the MRSA and MSSA rows of this table add up to IPD 78 (62 + 16) and OPD 74 (62 + 12)."
+   "note": "Reference inconsistency, recorded as printed: the page 9 organism table counts S. aureus IPD 74 and OPD 78, but the MRSA and MSSA rows of this table add up to IPD 78 (62 + 16) and OPD 74 (62 + 12)."
   },
   {
    "spec": "respiratory",
@@ -1486,7 +1486,7 @@
     "linezolid": "LZD",
     "teicoplanin": "TEC"
    },
-   "note": "Source inconsistency, recorded as printed: the page 9 organism table counts S. aureus IPD 74 and OPD 78, but the MRSA and MSSA rows of this table add up to IPD 78 (62 + 16) and OPD 74 (62 + 12)."
+   "note": "Reference inconsistency, recorded as printed: the page 9 organism table counts S. aureus IPD 74 and OPD 78, but the MRSA and MSSA rows of this table add up to IPD 78 (62 + 16) and OPD 74 (62 + 12)."
   },
   {
    "spec": "respiratory",
@@ -1541,7 +1541,7 @@
     "linezolid": "LZD",
     "teicoplanin": "TEC"
    },
-   "note": "Source inconsistency, recorded as printed: the page 9 organism table counts S. aureus IPD 74 and OPD 78, but the MRSA and MSSA rows of this table add up to IPD 78 (62 + 16) and OPD 74 (62 + 12)."
+   "note": "Reference inconsistency, recorded as printed: the page 9 organism table counts S. aureus IPD 74 and OPD 78, but the MRSA and MSSA rows of this table add up to IPD 78 (62 + 16) and OPD 74 (62 + 12)."
   },
   {
    "spec": "respiratory",
@@ -1570,7 +1570,7 @@
     "linezolid": "LZD",
     "teicoplanin": "TEC"
    },
-   "note": "Source inconsistency, recorded as printed: the page 9 organism table counts S. aureus IPD 74 and OPD 78, but the MRSA and MSSA rows of this table add up to IPD 78 (62 + 16) and OPD 74 (62 + 12)."
+   "note": "Reference inconsistency, recorded as printed: the page 9 organism table counts S. aureus IPD 74 and OPD 78, but the MRSA and MSSA rows of this table add up to IPD 78 (62 + 16) and OPD 74 (62 + 12)."
   },
   {
    "spec": "respiratory",
@@ -2196,7 +2196,7 @@
    "notes": {
     "teicoplanin": "printed low in the cell; the second reader confirmed it sits inside this setting's cell border"
    },
-   "note": "Source inconsistency, recorded as printed: the page 12 organism table counts Enterococcus spp. IPD 20 and OPD 16, but the E. faecalis and E. faecium rows of this table add up to IPD 16 (12 + 4) and OPD 20 (18 + 2); ICU 4 agrees."
+   "note": "Reference inconsistency, recorded as printed: the page 12 organism table counts Enterococcus spp. IPD 20 and OPD 16, but the E. faecalis and E. faecium rows of this table add up to IPD 16 (12 + 4) and OPD 20 (18 + 2); ICU 4 agrees."
   },
   {
    "spec": "pus",
@@ -2226,7 +2226,7 @@
    "notes": {
     "teicoplanin": "printed low in the cell; the second reader confirmed it sits inside this setting's cell border"
    },
-   "note": "Source inconsistency, recorded as printed: the page 12 organism table counts Enterococcus spp. IPD 20 and OPD 16, but the E. faecalis and E. faecium rows of this table add up to IPD 16 (12 + 4) and OPD 20 (18 + 2); ICU 4 agrees."
+   "note": "Reference inconsistency, recorded as printed: the page 12 organism table counts Enterococcus spp. IPD 20 and OPD 16, but the E. faecalis and E. faecium rows of this table add up to IPD 16 (12 + 4) and OPD 20 (18 + 2); ICU 4 agrees."
   },
   {
    "spec": "pus",
@@ -2275,7 +2275,7 @@
     "gentamicin": "GEN",
     "teicoplanin": "TEC"
    },
-   "note": "Source inconsistency, recorded as printed: the page 12 organism table counts Enterococcus spp. IPD 20 and OPD 16, but the E. faecalis and E. faecium rows of this table add up to IPD 16 (12 + 4) and OPD 20 (18 + 2); ICU 4 agrees."
+   "note": "Reference inconsistency, recorded as printed: the page 12 organism table counts Enterococcus spp. IPD 20 and OPD 16, but the E. faecalis and E. faecium rows of this table add up to IPD 16 (12 + 4) and OPD 20 (18 + 2); ICU 4 agrees."
   },
   {
    "spec": "pus",
@@ -2300,7 +2300,7 @@
     "gentamicin": "GEN",
     "teicoplanin": "TEC"
    },
-   "note": "Source inconsistency, recorded as printed: the page 12 organism table counts Enterococcus spp. IPD 20 and OPD 16, but the E. faecalis and E. faecium rows of this table add up to IPD 16 (12 + 4) and OPD 20 (18 + 2); ICU 4 agrees."
+   "note": "Reference inconsistency, recorded as printed: the page 12 organism table counts Enterococcus spp. IPD 20 and OPD 16, but the E. faecalis and E. faecium rows of this table add up to IPD 16 (12 + 4) and OPD 20 (18 + 2); ICU 4 agrees."
   },
   {
    "spec": "pus",
@@ -2611,7 +2611,7 @@
     "meropenem": "MEM",
     "cotrimoxazole": "SXT"
    },
-   "note": "Source inconsistency, recorded as printed: the page 12 organism table counts Acinetobacter spp. IPD 269 and ICU 13, but this table prints IPD n=209 and ICU n=73 (OPD 32 and the total of 314 agree)."
+   "note": "Reference inconsistency, recorded as printed: the page 12 organism table counts Acinetobacter spp. IPD 269 and ICU 13, but this table prints IPD n=209 and ICU n=73 (OPD 32 and the total of 314 agree)."
   },
   {
    "spec": "pus",
@@ -2682,7 +2682,7 @@
     "meropenem": "MEM",
     "cotrimoxazole": "SXT"
    },
-   "note": "Source inconsistency, recorded as printed: the page 12 organism table counts Acinetobacter spp. IPD 269 and ICU 13, but this table prints IPD n=209 and ICU n=73 (OPD 32 and the total of 314 agree)."
+   "note": "Reference inconsistency, recorded as printed: the page 12 organism table counts Acinetobacter spp. IPD 269 and ICU 13, but this table prints IPD n=209 and ICU n=73 (OPD 32 and the total of 314 agree)."
   },
   {
    "spec": "pus",

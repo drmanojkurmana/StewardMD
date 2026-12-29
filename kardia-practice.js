@@ -850,7 +850,7 @@
       (pr.data.id === "pulse_check"
         ? '<p><button type="button" class="sp-btn sec sp-wide" data-pact="proto-codeblue">Open in Code Blue</button></p>'
         : "") +
-      '<p class="sp-small">Sources: ' + pr.data.sources.map(function (s) { return esc(s); }).join("; ") + ".</p>" +
+      '<p class="sp-small">References: ' + pr.data.sources.map(function (s) { return esc(s); }).join("; ") + ".</p>" +
       '<p><button type="button" class="sp-btn pri sp-wide" data-pact="protocols">All protocols</button></p>' + draftNote());
   }
   function openCodeBlue() {

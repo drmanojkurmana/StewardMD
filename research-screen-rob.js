@@ -304,7 +304,7 @@
       }
     }
     h.push('<div class="rmd-field"><label for="rmdQuote_' + esc(dom.key) + '">Supporting quote (required)</label><textarea id="rmdQuote_' + esc(dom.key) + '" data-rmd-quote="' + esc(dom.key) + '" rows="2">' + esc(d.quote) + '</textarea></div>');
-    h.push('<div class="rmd-field"><label for="rmdPage_' + esc(dom.key) + '">Source page</label><input type="text" id="rmdPage_' + esc(dom.key) + '" data-rmd-page="' + esc(dom.key) + '" value="' + esc(d.page) + '" placeholder="e.g. 4"></div>');
+    h.push('<div class="rmd-field"><label for="rmdPage_' + esc(dom.key) + '">Page in the paper</label><input type="text" id="rmdPage_' + esc(dom.key) + '" data-rmd-page="' + esc(dom.key) + '" value="' + esc(d.page) + '" placeholder="e.g. 4"></div>');
     h.push('</div>');
     return h.join("\n");
   }
@@ -345,7 +345,7 @@
     h.push('</div>');
     var overall = (a.consensus && a.consensus.overall) || (a.self && a.self.overall);
     if (overall) h.push('<p class="rmd-rob-overall">Overall: <span class="rmd-light ' + lightClass(overall) + '">' + esc(jLabel(overall)) + '</span></p>');
-    h.push('<p class="rmd-muted rmd-rob-source">Source: ' + esc(def.source) + '</p>');
+    h.push('<p class="rmd-muted rmd-rob-source">Reference: ' + esc(def.source) + '</p>');
     h.push('</div>');
     return h.join("\n");
   }

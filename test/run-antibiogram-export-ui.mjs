@@ -76,7 +76,7 @@ try {
     ev('ABG.close();1');
   }
   const csvHead = await ev(`ABG_STORE.csv(ABG_STORE.table('india','all','all'),{scope:'India'}).split('\\n').slice(0,3).join(' / ')`);
-  ok(/exported from StewardMD/i.test(csvHead) && /Source,India/.test(csvHead), 'SMD-12 the CSV starts with a StewardMD header block: ' + csvHead);
+  ok(/exported from StewardMD/i.test(csvHead) && /Reference,India/.test(csvHead), 'SMD-12 the CSV starts with a StewardMD header block: ' + csvHead);
 
   /* ---- SMD-11: the import period is picked (From / To month and year), stored one way ---- */
   await ev(`ABG.open({tab:'mine'});1`);

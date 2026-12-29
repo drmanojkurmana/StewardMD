@@ -31,7 +31,7 @@
     "Radiodiagnosis": { tools: ["atlas", "thorex", "kardiox", "askai", "guidelines"], demo: null,
       s: [["ribs", "The reporting room.", "A chest X-ray from casualty, marked urgent."], ["target", "A thin line at the right apex.", "Pneumothorax, or a skin fold?"], ["eye", "ThoreX AI gives a second read on the film.", "RadioAnatome maps anatomy on CT and MRI."]] },
     "Pathology": { tools: ["staging", "oncotree", "askai", "guidelines"], demo: null,
-      s: [["flask", "A frozen section.", "The surgeon is waiting in OT."], ["target", "Margins, nodes, grade.", "The report decides the stage."], ["book", "Cancer Staging gives the TNM stage,", "MaiK answers with its sources."]] },
+      s: [["flask", "A frozen section.", "The surgeon is waiting in OT."], ["target", "Margins, nodes, grade.", "The report decides the stage."], ["book", "Cancer Staging gives the TNM stage,", "MaiK answers with its references."]] },
     "Microbiology": { tools: ["antibiogram", "syndromes", "askai", "guidelines"], demo: "case",
       s: [["flask", "A year of culture reports.", "Thousands of isolates."], ["bug", "Which drugs still work here?", "The wards need the answer, not a spreadsheet."], ["check", "The Antibiogram shows your local resistance.", "Syndromes turns it into a first choice."]] },
     "Pharmacology": { tools: ["interactions", "drugmenu", "dosecalc", "askai"], demo: null,
@@ -65,11 +65,11 @@
     "Hospital Administration": { tools: ["hospital", "docs", "queue", "govschemes"], demo: null,
       s: [["clipboard", "NABH audit in three weeks.", "Every ward, every form."], ["ward", "Consents, certificates,", "OPD, ICU and ward on one view?"], ["check", "Documents keeps the formats.", "Hospital puts OPD, ICU and ward together."]] },
     "Nuclear Medicine": { tools: ["guidelines", "askai", "calculators"], demo: null,
-      s: [["target", "A thyroid scan.", "One hot nodule, the rest suppressed."], ["drop", "A toxic adenoma.", "Radioiodine next?"], ["book", "Guides hold the protocol.", "MaiK answers with its sources."]] },
+      s: [["target", "A thyroid scan.", "One hot nodule, the rest suppressed."], ["drop", "A toxic adenoma.", "Radioiodine next?"], ["book", "Guides hold the protocol.", "MaiK answers with its references."]] },
     "Radiation Oncology": { tools: ["oncohome", "staging", "oncotree", "guidelines"], demo: null,
       s: [["target", "A planning CT.", "Carcinoma cervix."], ["clipboard", "The stage decides the fields", "and the brachytherapy."], ["book", "Cancer Staging gives the stage.", "ONCQIS holds the treatment pathway."]] },
     "Transfusion Medicine": { tools: ["guidelines", "askai", "calculators"], demo: null,
-      s: [["drop", "A massive bleed in OT.", "Six units in an hour."], ["target", "Red cells, plasma, platelets.", "Is the ratio right?"], ["book", "Guides hold the massive transfusion protocol.", "MaiK answers with its sources."]] },
+      s: [["drop", "A massive bleed in OT.", "Six units in an hour."], ["target", "Red cells, plasma, platelets.", "Is the ratio right?"], ["book", "Guides hold the massive transfusion protocol.", "MaiK answers with its references."]] },
     "Sports Medicine": { tools: ["atlas", "guidelines", "askai"], demo: null,
       s: [["bone", "A footballer twisted his knee.", "Swollen within two hours."], ["target", "Blood in the joint.", "ACL?"], ["eye", "RadioAnatome shows the knee on MRI.", "Guides hold the rehab protocol."]] },
     "Palliative Medicine": { tools: ["dosecalc", "drugmenu", "guidelines", "followcare"], demo: null,
@@ -77,7 +77,7 @@
     "Cardiology": { tools: ["kxlearn", "kardiox", "codeblue", "drugmenu", "calculators"], demo: null,
       s: [["heart", "<em>2:40 AM.</em> Chest pain, bed 6.", "The ECG is on your phone."], ["wave", "ST elevation in II, III and aVF.", "No cath lab tonight. Thrombolyse?"], ["target", "KardiQ X teaches the echo and ECG reads.", "KardiQ X AI gives a second read on the ECG."]] },
     "Neurology": { tools: ["neuron", "guidelines", "calculators", "drugmenu", "askai"], demo: null,
-      s: [["brain", "Right arm weak,", "since two hours ago."], ["target", "The window is four and a half hours.", "Thrombolyse, or not?"], ["book", "Guides hold the stroke protocol.", "MaiK answers with its sources."]] },
+      s: [["brain", "Right arm weak,", "since two hours ago."], ["target", "The window is four and a half hours.", "Thrombolyse, or not?"], ["book", "Guides hold the stroke protocol.", "MaiK answers with its references."]] },
     "Nephrology": { tools: ["electrolytes", "dosecalc", "calculators", "drugmenu"], demo: null,
       s: [["kidney", "Potassium 6.8.", "Peaked T waves."], ["wave", "Dialysis is an hour away.", "What do you give now?"], ["drop", "Electrolytes gives the steps with the working.", "The dose calculator adjusts every drug for her GFR."]] },
     "Gastroenterology": { tools: ["guidelines", "syndromes", "calculators", "drugmenu"], demo: null,
@@ -89,15 +89,15 @@
     "Medical Oncology": { tools: ["oncohome", "oncotree", "staging", "drugmenu"], demo: null,
       s: [["target", "A new breast cancer.", "ER positive, HER2 positive."], ["clipboard", "Workup, stage,", "then which therapy first?"], ["book", "OncoTree walks the workup.", "ONCQIS and Cancer Staging give the pathway."]] },
     "Clinical Haematology": { tools: ["guidelines", "askai", "calculators", "drugmenu"], demo: null,
-      s: [["drop", "Platelets 12,000.", "Fever, day 5. Dengue season."], ["target", "Transfuse,", "or watch?"], ["book", "Guides hold the dengue protocol.", "MaiK answers with its sources."]] },
+      s: [["drop", "Platelets 12,000.", "Fever, day 5. Dengue season."], ["target", "Transfuse,", "or watch?"], ["book", "Guides hold the dengue protocol.", "MaiK answers with its references."]] },
     "Rheumatology": { tools: ["guidelines", "drugmenu", "calculators", "askai"], demo: null,
-      s: [["bone", "Swollen knuckles.", "Morning stiffness for two hours."], ["target", "RA factor negative.", "Still rheumatoid arthritis?"], ["book", "Guides hold the methotrexate protocol.", "MaiK answers with its sources."]] },
+      s: [["bone", "Swollen knuckles.", "Morning stiffness for two hours."], ["target", "RA factor negative.", "Still rheumatoid arthritis?"], ["book", "Guides hold the methotrexate protocol.", "MaiK answers with its references."]] },
     "Clinical Immunology": { tools: ["guidelines", "askai", "antibiogram"], demo: null,
-      s: [["lungs", "24 years old.", "A third pneumonia this year."], ["target", "Bad luck,", "or the immune system?"], ["book", "Guides and MaiK,", "with the sources named."]] },
+      s: [["lungs", "24 years old.", "A third pneumonia this year."], ["target", "Bad luck,", "or the immune system?"], ["book", "Guides and MaiK,", "with the references named."]] },
     "Infectious Diseases": { tools: ["antibiogram", "syndromes", "dosecalc", "guidelines"], demo: "case",
       s: [["bug", "Klebsiella in the blood.", "Carbapenem resistant."], ["target", "What is left,", "and at what dose?"], ["check", "The Antibiogram shows what still works here.", "The dose calculator adjusts it."]] },
     "Critical Care Medicine": { tools: ["icu", "narke", "antibiogram", "codeblue", "electrolytes", "dosing"], demo: "case",
-      s: [["lungs", "ICU, bed 3.", "Septic shock. Noradrenaline rising."], ["bug", "The source,", "and the right antibiotic, in the first hour."], ["wave", "ICU and Ward holds the drips.", "The Antibiogram holds your local data."]] },
+      s: [["lungs", "ICU, bed 3.", "Septic shock. Noradrenaline rising."], ["bug", "The reference,", "and the right antibiotic, in the first hour."], ["wave", "ICU and Ward holds the drips.", "The Antibiogram holds your local data."]] },
     "Neonatology": { tools: ["neo", "dosecalc", "calculators", "electrolytes"], demo: "paeds",
       s: [["baby", "1.4 kg, day two.", "Jaundice rising."], ["target", "Phototherapy,", "or exchange?"], ["check", "Neonatal holds newborn and NICU care.", "The dose calculator doses by weight."]] },
     "Paediatric Cardiology": { tools: ["kxlearn", "neo", "dosecalc"], demo: null,
@@ -125,9 +125,9 @@
     "Dentistry / OMFS": { tools: ["surgx", "docs", "drugmenu"], demo: null,
       s: [["bone", "A fractured mandible.", "After an assault."], ["clipboard", "An MLC,", "then the OT."], ["check", "Documents drafts the certificate.", "SURGx keeps the OT note."]] },
     "Physical Medicine & Rehabilitation": { tools: ["guidelines", "askai", "docs"], demo: null,
-      s: [["bone", "Stroke, week two.", "Can she walk again?"], ["target", "The plan for each week,", "and the goals."], ["book", "Guides hold the rehab protocols.", "MaiK answers with its sources."]] },
+      s: [["bone", "Stroke, week two.", "Can she walk again?"], ["target", "The plan for each week,", "and the goals."], ["book", "Guides hold the rehab protocols.", "MaiK answers with its references."]] },
     "Other": { tools: ["askai", "guidelines", "drugmenu", "calculators"], demo: null,
-      s: [["bubble", "Your specialty.", "Your questions."], ["target", "A dose, a protocol,", "a second opinion."], ["book", "MaiK answers with its sources.", "Guides hold the protocols."]] }
+      s: [["bubble", "Your specialty.", "Your questions."], ["target", "A dose, a protocol,", "a second opinion."], ["book", "MaiK answers with its references.", "Guides hold the protocols."]] }
   };
 
   // The scene after the specialty story: what the role adds.
@@ -149,7 +149,7 @@
     drugmenu: ["Drugs", [["pill", "A brand name on an old prescription.", "What is in it?"], ["book", "Every medicine,", "the brands sold in India, the doses."], ["check", "One search,", "on your phone."]]],
     interactions: ["Scan Meds", [["phone", "A bag of strips", "from three different doctors."], ["pill", "Photograph them.", "Scan Meds reads each one."], ["check", "Every pair checked for interactions,", "before you add one more."]]],
     calculators: ["Calculators", [["target", "qSOFA, NEWS2, MELD,", "Wells, CHA2DS2-VASc."], ["clipboard", "The scores you are asked for", "on the round."], ["check", "Each with its inputs", "and what the number means."]]],
-    guidelines: ["Guides", [["book", "Which protocol is current?", "Which year?"], ["clipboard", "Treatment protocols to read,", "with the source named."], ["check", "So you can say where the advice", "comes from."]]],
+    guidelines: ["Guides", [["book", "Which protocol is current?", "Which year?"], ["clipboard", "Treatment protocols to read,", "with the reference named."], ["check", "So you can say where the advice", "comes from."]]],
     askai: ["Ask MaiK", [["bubble", "A question at 2 AM.", "No senior to ask."], ["book", "MaiK checks each claim against the StewardMD library", "and removes or flags what it cannot support."], ["check", "A second opinion.", "You decide."]]],
     icu: ["ICU and Ward", [["lungs", "ICU, bed 3.", "Ventilator, drips, sedation."], ["wave", "The settings and the drip rates,", "worked out for this patient."], ["check", "Critical care tools,", "on one screen."]]],
     codeblue: ["Code Blue", [["heart", "Cardiac arrest.", "Compressions started."], ["wave", "Shocks, adrenaline, every 3 to 5 minutes.", "Who is keeping time?"], ["check", "Code Blue keeps the time and the log,", "so the team can work."]]],
@@ -266,7 +266,7 @@
     "Respiratory Medicine": { fix: ["ThoreX AI reads the film with you.", "Drugs shows each inhaler and its dose."] },
     "Gastroenterology": { s0: ["<em>The endoscopy list.</em>", "Ten scopes before lunch."], fix: ["Guides hold the protocols.", "Calculators hold the scores you are asked for."] },
     "Hepatology": { s0: ["An OPD ultrasound.", "Fatty liver, grade 2."], fix: ["Calculators hold MELD and the liver scores.", "Guides hold the workup."] },
-    "Clinical Haematology": { s0: ["Hb 6.8.", "A tired 24 year old."], fix: ["Guides hold the anaemia workup.", "MaiK answers with its sources."] },
+    "Clinical Haematology": { s0: ["Hb 6.8.", "A tired 24 year old."], fix: ["Guides hold the anaemia workup.", "MaiK answers with its references."] },
     "Clinical Immunology": { s0: ["<em>Lunch hour.</em> Casualty.", "Prawns, then swollen lips, BP 80/50."], fix: ["Guides hold the anaphylaxis protocol:", "adrenaline into the thigh, first."] },
     "Critical Care Medicine": { s0: ["ICU, bed 3.", "Pneumonia, oxygen falling on the ventilator."], fix: ["Anaesthetica teaches lung-protective ventilation.", "ICU and Ward holds the drips."] },
     "Cardiothoracic & Vascular Surgery": { s0: ["Tearing chest pain,", "through to the back."] },
@@ -330,7 +330,7 @@
   /* The number scene: the signature shape cracked apart, the number counting up to land with a scatter. */
   function statScene(id, shape, n, dec, unit, l1, l2, src) {
     var shown = (dec ? n.toFixed(dec) : fmtIN(n)) + unit;
-    return { id: id, shape: shape, broken: true, lines: [l1.replace("{n}", "<em>" + shown + "</em>"), l2], count: n, dec: dec, unit: unit, src: "Source: " + src, pal: "ink", hap: "scatter", fx: "burst", hold: 1 };
+    return { id: id, shape: shape, broken: true, lines: [l1.replace("{n}", "<em>" + shown + "</em>"), l2], count: n, dec: dec, unit: unit, src: "Reference: " + src, pal: "ink", hap: "scatter", fx: "burst", hold: 1 };
   }
   /* The story for a specialty and role: the moment, the mistake, the number, the fix, the role scene, then go. */
   function specScenes(spec, role) {

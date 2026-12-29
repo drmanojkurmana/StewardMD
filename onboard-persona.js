@@ -93,7 +93,7 @@
       line: "Casualty and ward on one phone: Code Blue, antibiotics from local data, doses, and certificates and MLC paperwork." },
     desk: { story: null, demo: null, name: "Your specialty",
       tools: ["askai", "guidelines", "drugmenu", "interactions", "calculators", "docs"],
-      line: "The tools for your own specialty first, and MaiK for any question, with its sources." },
+      line: "The tools for your own specialty first, and MaiK for any question, with its references." },
     clinic: { story: "p_clinic", demo: "clinic", name: "Clinic and OPD",
       tools: ["queue", "followcare", "interactions", "dictate", "docs", "drugmenu", "antibiogram", "askai"],
       line: "Your OPD on your phone: the queue, prescriptions, FollowCare reminders and documents." }

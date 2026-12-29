@@ -3992,7 +3992,7 @@
         (e.comments ? '<div class="dx-policy-note">' + esc(e.comments) + '</div>' : "") +
         orgHTML(lead._syn) + deescHTML(lead._syn) +
         '<div class="dx-policy-refs">Secondary references: ICMR AMRSN 2024 · IDSA · Surviving Sepsis Campaign</div>' +
-        (e.table ? '<div class="dx-policy-cite">Source: GIMSR Antibiotic Policy ' + esc(e.table) + ', p.' + e.page + '</div>' : "") +
+        (e.table ? '<div class="dx-policy-cite">Reference: GIMSR Antibiotic Policy ' + esc(e.table) + ', p.' + e.page + '</div>' : "") +
         regionSuscHTML(lead) +
         '<button class="dx-select inf" data-sel="' + lead.id + '">Open full stewardship page →</button>' +
       '</div>';
@@ -6306,7 +6306,7 @@
     var spec = {
       antibiogram: { kicker: "National resistance intelligence", title: "Antibiogram", copy: "Compare ICMR AMRSN susceptibility data by organism. Your local hospital antibiogram should take priority when available.", search: "Search antibiotics" },
       aware: { kicker: "WHO stewardship framework", title: "AWaRe classification", copy: "The WHO stewardship framework. Understand Access, Watch and Reserve groups at a glance, then review the antibiotics available in StewardMD.", search: "Search classes or antibiotics" },
-      guidelines: { kicker: "Trusted clinical sources", title: "Guidelines & references", copy: "Browse official national and international guidance in one focused clinical index. Confirm the current published version before use.", search: "Search guidelines or organisations" }
+      guidelines: { kicker: "Trusted clinical references", title: "Guidelines & references", copy: "Browse official national and international guidance in one focused clinical index. Confirm the current published version before use.", search: "Search guidelines or organisations" }
     }[tab];
     var body = document.getElementById("sbrefBody"); if (!body || !spec) return;
     body.scrollTop = 0;
@@ -6329,7 +6329,7 @@
       Array.prototype.forEach.call(nodes, function (node) { var on = !q || node.textContent.toLowerCase().indexOf(q) >= 0; node.hidden = !on; if (on) shown++; });
       if (tab === "guidelines") Array.prototype.forEach.call(body.querySelectorAll(".sbref-sec"), function (sec) { var links = sec.querySelectorAll(".sbref-gl"); if (links.length) sec.hidden = !Array.prototype.some.call(links, function (link) { return !link.hidden; }); });
       var count = document.getElementById("kblibToolCount");
-      if (count) count.textContent = shown ? (q ? "Showing " : "") + shown + (tab === "antibiogram" ? " antibiotics" : tab === "aware" ? " AWaRe groups" : " guideline sources") : "No matches. Try a broader search.";
+      if (count) count.textContent = shown ? (q ? "Showing " : "") + shown + (tab === "antibiogram" ? " antibiotics" : tab === "aware" ? " AWaRe groups" : " guideline references") : "No matches. Try a broader search.";
     }
     intro.querySelector("input").addEventListener("input", paint);
     if (tab === "antibiogram") {
@@ -6683,7 +6683,7 @@
       (labs ? '<details class="dx-imp-sec" open><summary>🧪 Laboratory (' + (imp.labs || []).length + ')</summary><table class="dx-imp-tbl"><tbody>' + labs + '</tbody></table></details>' : '') +
       (rad ? '<details class="dx-imp-sec"><summary>🩻 Imaging</summary>' + rad + '</details>' : '') +
       (cult ? '<details class="dx-imp-sec"><summary>🧫 Culture / sensitivity</summary>' + cult + '</details>' : '') +
-      '<div class="dx-imp-note">Imported reports are clinician-reviewable context. The differential updates only from findings you confirm. Verify every value against the source.</div></div>';
+      '<div class="dx-imp-note">Imported reports are clinician-reviewable context. The differential updates only from findings you confirm. Verify every value against the original report.</div></div>';
     el.querySelectorAll("[data-impf]").forEach(function (b) { b.addEventListener("click", function () { addFinding(b.getAttribute("data-impf")); }); });
     var x = el.querySelector("#dxImpClear"); if (x) x.addEventListener("click", function () { S.imported = null; renderImported(); });
   }
@@ -8181,7 +8181,7 @@
       // numbered sources footer. NUMERIC-only so real bracketed prose is never touched; degrades to
       // nothing when the model emits no markers.
       t = t.replace(/\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\]/g, function (_, ns) {
-        return ns.split(/\s*,\s*/).map(function (n) { return '<sup class="maik-cite" data-cite="' + n + '" title="Show source ' + n + '">' + n + "</sup>"; }).join("");
+        return ns.split(/\s*,\s*/).map(function (n) { return '<sup class="maik-cite" data-cite="' + n + '" title="Show reference ' + n + '">' + n + "</sup>"; }).join("");
       });
       return t;
     }
@@ -8857,7 +8857,7 @@
       if (/duration/.test(t)) return smdTxt(card.querySelector(".duration-value"));
       if (/coverage/.test(t)) { var c = card.querySelectorAll(".coverage-row, .cov-row, li").length; return c ? (c + " item" + (c > 1 ? "s" : "")) : ""; }
       if (/investigation/.test(t)) { var iv = card.querySelectorAll("li").length; return iv ? (iv + " investigation" + (iv > 1 ? "s" : "")) : ""; }
-      if (/reference|evidence/.test(t)) { var rf = card.querySelectorAll(".ev-source, .ref-item, li").length; return rf ? (rf + " source" + (rf > 1 ? "s" : "")) : ""; }
+      if (/reference|evidence/.test(t)) { var rf = card.querySelectorAll(".ev-source, .ref-item, li").length; return rf ? (rf + " reference" + (rf > 1 ? "s" : "")) : ""; }
       if (/stewardship/.test(t)) return "Stewardship rationale";
       if (/mdr risk/.test(t)) return smdTxt(card.querySelector(".tox-pill, .mdr-pill, .pill"));
       if (/interaction/.test(t)) { var di = card.querySelectorAll(".ddi-row, li").length; return di ? (di + " interaction" + (di > 1 ? "s" : "")) : ""; }

@@ -32,7 +32,7 @@
     ]},
     { h: ftIco("pills") + " Antimicrobial Stewardship", items: [
       { n: "Syndrome decision console", d: "From a selected diagnosis (or 'New clinical decision'), get empiric + definitive therapy, likely organisms, a coverage matrix, doses, route, duration, de-escalation and stewardship notes: with guideline references." },
-      { n: "Hospital Antimicrobial Policy", d: "Pick your hospital at the top of the reasoning screen. <b>GIMSR</b> policy (HIC-3e 2024) is built in; recommendations show a <b>Recommendation Source</b> badge with the GIMSR logo, plus ICMR/IDSA secondary references." },
+      { n: "Hospital Antimicrobial Policy", d: "Pick your hospital at the top of the reasoning screen. <b>GIMSR</b> policy (HIC-3e 2024) is built in; recommendations show a <b>Recommendation Reference</b> badge with the GIMSR logo, plus ICMR/IDSA secondary references." },
       { n: "AWaRe classification", d: "Antibiotics are flagged <b>Watch</b> or <b>Reserve · AMS approval</b> per the WHO/GIMSR AWaRe lists, to support responsible prescribing." },
       { n: "Treatment-failure / escalation wizard", d: "Enter the current drug, dose and duration to get an escalation/de-escalation recommendation based on resistance and guidelines." }
     ]},

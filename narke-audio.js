@@ -63,7 +63,7 @@
     loading: T("Loading the scripts…", "विषय लोड हो रहे हैं…"),
     loadErr: T("The scripts did not load. Close Anaesthetica and open it again.", "विषय लोड नहीं हुए। एनेस्थेटिका बंद करके फिर खोलें।"),
     retry: T("Try again", "फिर कोशिश करें"),
-    sources: T("Sources", "स्रोत")
+    sources: T("References", "संदर्भ")
   };
   function tx(o) { return esc(I.t(o)); }
   function sx(o, v) { return tx(o).replace(/\{(\w+)\}/g, function (m, k) { return v && v[k] != null ? esc(v[k]) : m; }); }
