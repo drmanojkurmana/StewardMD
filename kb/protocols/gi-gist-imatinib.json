@@ -23,7 +23,7 @@
   "biomarkers": {
     "KIT": "mutation predicts response (category 1 first-line for KIT-mutant GIST)",
     "PDGFRA": "most PDGFRA mutations are imatinib-sensitive EXCEPT exon 18 D842V, which is imatinib-resistant",
-    "note": "Imatinib is the preferred first-line tyrosine kinase inhibitor for KIT-mutant or PDGFRA-mutant GIST (excluding PDGFRA exon 18 D842V). KIT exon 9 mutations respond less well at 400 mg/day and are the group for whom the source-stated 800 mg/day (400 mg twice daily) is selected. PDGFRA D842V responds to avapritinib and is unlikely to respond to imatinib or most other approved GIST TKIs. SDH-deficient and NF1-associated GIST that lack KIT/PDGFRA mutations are generally imatinib-insensitive. Per Standard Guidelines (NCCN), Gastrointestinal Stromal Tumors, GIST-B (Principles of Mutation Testing) and GIST-D (Principles of Systemic Therapy), and DeVita 12th ed."
+    "note": "Imatinib is the preferred first-line tyrosine kinase inhibitor for KIT-mutant or PDGFRA-mutant GIST (excluding PDGFRA exon 18 D842V). KIT exon 9 mutations respond less well at 400 mg/day and are the group for whom the reference-stated 800 mg/day (400 mg twice daily) is selected. PDGFRA D842V responds to avapritinib and is unlikely to respond to imatinib or most other approved GIST TKIs. SDH-deficient and NF1-associated GIST that lack KIT/PDGFRA mutations are generally imatinib-insensitive. Per Standard Guidelines (NCCN), Gastrointestinal Stromal Tumors, GIST-B (Principles of Mutation Testing) and GIST-D (Principles of Systemic Therapy), and DeVita 12th ed."
   },
   "stage": [
     "resected intermediate-to-high-risk (adjuvant)",
@@ -81,7 +81,7 @@
       "dosePerUnit": 400,
       "unit": "mg",
       "route": "PO",
-      "notes": "Source: DeVita 12th ed. (line 118304) and Standard Guidelines (NCCN) GIST v1.2026 (gist lines 1442, 1487, 1646). Imatinib 400 mg PO once daily, given continuously (represented as days 1 to 28 of a 28-day cycle). DOSE ESCALATION: for KIT exon 9-mutant GIST the source states 800 mg/day given as 400 mg twice daily (DeVita line 118228; NCCN gist lines 1655, 1659, 1667); the same 800 mg/day escalation is a source-stated option on progression at 400 mg (DeVita line 118414). ADJUVANT DURATION: adjuvant imatinib is given for 3 years after resection of intermediate-to-high-risk GIST (DeVita line 118249; NCCN gist line 1487, 3-year adjuvant). No ISMP tall-man form. Monitor for periorbital/peripheral edema and fluid retention, hepatotoxicity (LFTs), and cytopenias.",
+      "notes": "Reference: DeVita 12th ed. (line 118304) and Standard Guidelines (NCCN) GIST v1.2026 (gist lines 1442, 1487, 1646). Imatinib 400 mg PO once daily, given continuously (represented as days 1 to 28 of a 28-day cycle). DOSE ESCALATION: for KIT exon 9-mutant GIST the reference states 800 mg/day given as 400 mg twice daily (DeVita line 118228; NCCN gist lines 1655, 1659, 1667); the same 800 mg/day escalation is a reference-stated option on progression at 400 mg (DeVita line 118414). ADJUVANT DURATION: adjuvant imatinib is given for 3 years after resection of intermediate-to-high-risk GIST (DeVita line 118249; NCCN gist line 1487, 3-year adjuvant). No ISMP tall-man form. Monitor for periorbital/peripheral edema and fluid retention, hepatotoxicity (LFTs), and cytopenias.",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology, 12th ed.",

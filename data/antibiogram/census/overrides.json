@@ -1,5 +1,5 @@
 {
- "_about": "Lead decisions per census document: integrated (the source file(s) it became, when the id differs), reason (why it is not integrated), duplicate_of (the same document found twice). Read by scripts/abg-register.mjs.",
+ "_about": "Lead decisions per census document: integrated (the reference file(s) it became, when the id differs), reason (why it is not integrated), duplicate_of (the same document found twice). Read by scripts/abg-register.mjs.",
  "KARSNET_DISTRICT_2024": {
   "integrated": [
    "KARSNET_ALAPPUZHA_2024",
@@ -7,7 +7,7 @@
    "KARSNET_PATHANAMTHITTA_2024",
    "KARSNET_THIRUVANANTHAPURAM_2024"
   ],
-  "reason": "split into one source per district; the Thrissur district tables are not integrated (17 of 37 figures contradict the document's own repeat tables and chart)"
+  "reason": "split into one reference per district; the Thrissur district tables are not integrated (17 of 37 figures contradict the document's own repeat tables and chart)"
  },
  "SVIMS_BSI_2024": {
   "integrated": "SVIMS_2024"

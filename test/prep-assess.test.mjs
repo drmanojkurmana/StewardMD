@@ -45,7 +45,7 @@ test("every profile validates; official rules have a source; no dashes", () => {
   const nos = JSON.parse(JSON.stringify(A.profile("neet-pg"))); nos.provenance = nos.provenance.filter((r) => r.field !== "/scoring/incorrect");
   assert.ok(A.validateProfile(nos).some((e) => /no provenance for \/scoring\/incorrect/.test(e)));
   const unsrc = JSON.parse(JSON.stringify(A.profile("fmge"))); unsrc.provenance[0].src = "NOPE";
-  assert.ok(A.validateProfile(unsrc).some((e) => /without a source/.test(e)));
+  assert.ok(A.validateProfile(unsrc).some((e) => /without a reference/.test(e)));
 });
 
 test("official numbers as checked in the stored bulletins (2026-10-10)", () => {

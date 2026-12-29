@@ -234,9 +234,9 @@ describe("F-20 screen registration", () => {
     assert.ok(src.indexOf('var ADVANCED_TABS = ["ipd", "credits", "institution", "templates", "journals", "sources"];') >= 0,
       "ADVANCED_TABS contains sources");
     const sb = createSandbox(RESEARCH_FILES);
-    assert.equal(sb.win.SMD_RESEARCH.TAB_LABELS.sources, "Data sources", "tab label");
+    assert.equal(sb.win.SMD_RESEARCH.TAB_LABELS.sources, "Databases", "tab label");
     assert.ok(sb.win.SMD_RESEARCH.HELP.sources, "HELP entry exists");
-    assert.equal(sb.win.SMD_RESEARCH.HELP.sources.name, "Data sources and licences", "help name");
+    assert.equal(sb.win.SMD_RESEARCH.HELP.sources.name, "Databases and licences", "help name");
   });
 
   test("index.html loads the screen script with a cache-bust token, like its neighbours", () => {
@@ -325,7 +325,7 @@ describe("F-20 sources screen renders every source and processor", () => {
 
   test("the screen renders without a project too (reachable from any project state)", () => {
     const html = renderSourcesScreen(null);
-    assert.ok(asText(html).indexOf("Data sources and licences") >= 0, "title renders");
+    assert.ok(asText(html).indexOf("Databases and licences") >= 0, "title renders");
     assert.ok(html.indexOf('rmd-badge-soft') < 0, "no project badge without a project");
   });
 

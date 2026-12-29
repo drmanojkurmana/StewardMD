@@ -4229,19 +4229,19 @@
 
         // 4) Deep clinical review (AI) — PROMINENT, ENABLED as soon as there is usable context.
         //    NOT gated on a working diagnosis: its output HELPS identify the diagnosis + correlate.
-        var dBlock = _corrBusy ? icuThinkHTML("Deep clinical review", ["Reading the recorded labs, vitals and imaging", "Correlating the findings against each other", "Checking StewardMD's trusted sources", "Drafting what fits, and what does not"]) : (dDeep ? '<div class="icu-corr-deep">' + corrDeepHTML(dDeep) + "</div>" : (_corrErr ? '<div class="icu-corr-deep">' + corrDeepHTML(_corrErr) + "</div>" : ""));
+        var dBlock = _corrBusy ? icuThinkHTML("Deep clinical review", ["Reading the recorded labs, vitals and imaging", "Correlating the findings against each other", "Checking StewardMD's trusted references", "Drafting what fits, and what does not"]) : (dDeep ? '<div class="icu-corr-deep">' + corrDeepHTML(dDeep) + "</div>" : (_corrErr ? '<div class="icu-corr-deep">' + corrDeepHTML(_corrErr) + "</div>" : ""));
         out += '<div class="icu-card"><div class="icu-sec-lbl">' + ico("pulse", "✨") + ' Deep clinical review <span class="icu-phase">AI</span></div>' +
-          '<p class="icu-doc-sub" style="margin:0 0 8px">Correlates your findings with available labs, imaging and vitals against StewardMD’s trusted sources: to help identify the diagnosis, flag what doesn’t fit and suggest next checks. Advisory only; you confirm the de-identified context that is sent.</p>' +
+          '<p class="icu-doc-sub" style="margin:0 0 8px">Correlates your findings with available labs, imaging and vitals against StewardMD’s trusted references: to help identify the diagnosis, flag what doesn’t fit and suggest next checks. Advisory only; you confirm the de-identified context that is sent.</p>' +
           '<button class="icu-btn" data-icu-act="corrdeep"' + ((_corrBusy || !usable) ? " disabled" : "") + (!usable ? ' title="Add findings, labs, imaging or vitals first"' : "") + '>' + ico("pulse", "✨") + " Deep clinical review</button>" +
           (!usable ? '<p class="icu-doc-sub" style="margin:6px 0 0">Add findings, labs, imaging or vitals above to enable deep review.</p>' : "") + dBlock +
           // "Search trusted sources" — external guideline/evidence lookup (corrext → openEvidenceLookup),
           // shown directly BELOW Deep clinical review exactly as in the classic ICU: always visible,
           // NOT gated on a deep review or a working diagnosis (disabled only if turned off in Settings).
           (extEvidenceOn()
-            ? '<button class="icu-btn ghost" data-icu-act="corrext" style="margin-top:8px">' + ico("search", "🔎") + " Search trusted sources</button>"
-            : '<button class="icu-btn ghost" disabled title="Turned off in Settings" style="margin-top:8px">' + ico("search", "🔎") + " Search trusted sources</button>") +
+            ? '<button class="icu-btn ghost" data-icu-act="corrext" style="margin-top:8px">' + ico("search", "🔎") + " Search trusted references</button>"
+            : '<button class="icu-btn ghost" disabled title="Turned off in Settings" style="margin-top:8px">' + ico("search", "🔎") + " Search trusted references</button>") +
           askMaikBtn("margin-top:8px") +
-          (deepDone ? '<p class="icu-doc-sub" style="margin-top:6px">Use the review to choose a working diagnosis below, ask MaiK about it, or search trusted sources for guideline support.</p>' : "") + '</div>';
+          (deepDone ? '<p class="icu-doc-sub" style="margin-top:6px">Use the review to choose a working diagnosis below, ask MaiK about it, or search trusted references for guideline support.</p>' : "") + '</div>';
       }
 
       // 5) Working diagnosis — set from the review’s suggestion (deterministic differential) or KB
@@ -4261,7 +4261,7 @@
           '<p class="icu-doc-sub" style="margin-top:8px">Searches StewardMD’s clinical knowledge base and sets the working diagnosis: clinician-editable, never auto-applied.</p>';
       } else {
         // Management / treatment considerations surface ONLY once a working diagnosis is selected, and stay advisory.
-        wdx += (icuDxFlowOn() ? '<div class="icu-corr-note">' + ico("info", "ⓘ") + ' Management considerations for <b>' + esc(p.diagnosis) + '</b> are <b>advisory</b>: verify against local protocol, ICMR/guideline sources and your clinical judgement.</div>' : "") +
+        wdx += (icuDxFlowOn() ? '<div class="icu-corr-note">' + ico("info", "ⓘ") + ' Management considerations for <b>' + esc(p.diagnosis) + '</b> are <b>advisory</b>: verify against local protocol, ICMR/guideline references and your clinical judgement.</div>' : "") +
           dxManagementHTML(p.diagnosis) +
           '<button class="icu-btn ghost" data-icu-act="dxsearch" style="margin-top:10px">' + ico("search", "🔎") + ' Change working diagnosis</button>' +
           icdBtnHTML;
@@ -8727,7 +8727,7 @@
       assistSection("Correlate with", s.correlateWith) +
       assistSection("Urgent red flags", redFlags) +
       assistSection("Suggested next checks", s.nextChecks);
-    var src = "Source: " + (mode === "ai" ? "AI summary" : "Deterministic extract") + " of " + (rec.modality || "imaging") + ": Ward Sync report" + (rec.reportDateTime ? " dated " + imgFmtDate(rec.reportDateTime) : "");
+    var src = "From: " + (mode === "ai" ? "AI summary" : "Deterministic extract") + " of " + (rec.modality || "imaging") + ": Ward Sync report" + (rec.reportDateTime ? " dated " + imgFmtDate(rec.reportDateTime) : "");
     return crit +
       '<div class="icu-assist-draft">' + (mode === "ai" ? "Draft: clinician review required. Advisory only; not a diagnosis." : "Deterministic extract. Advisory only; not a diagnosis.") + "</div>" +
       bodyH + '<div class="icu-assist-src">' + esc(src) + "</div>" +
@@ -8989,7 +8989,7 @@
       if (m.tx && m.tx.length) out += '<div class="icu-corr-sub" style="margin-top:6px">First-line management</div>' + m.tx.map(function (s) { return '<div class="icu-row"><span>• ' + esc(s) + '</span></div>'; }).join("");
       if (m.ix && m.ix.length) out += '<div class="icu-corr-sub" style="margin-top:6px">Key investigations</div>' + m.ix.map(function (s) { return '<div class="icu-row"><span>• ' + esc(s) + '</span></div>'; }).join("");
       if (m.dispo) out += '<p class="icu-doc-sub" style="margin:6px 0 0"><b>Disposition:</b> ' + esc(m.dispo) + '</p>';
-      if (m.src) out += '<p class="icu-doc-sub" style="margin:4px 0 0;color:var(--muted)">Source: ' + esc(m.src) + '</p>';
+      if (m.src) out += '<p class="icu-doc-sub" style="margin:4px 0 0;color:var(--muted)">Reference: ' + esc(m.src) + '</p>';
       out += '</div>';
     }
     var pi = protocolIndexFor(name);
@@ -9276,17 +9276,17 @@
     if (_evBusy) return '<div class="icu-assist-msg">Searching trusted references…</div>';
     var res = _evCache[topic];
     var terms = topic ? '<div class="icu-corr-sub">Search terms</div><div class="icu-corr-chips"><span class="icu-corr-chip">' + esc(topic) + "</span></div>" : "";
-    var hubs = '<div class="icu-corr-sub">Trusted guideline sources: tap to search this topic</div><div class="icu-ev-hubs">' + EVIDENCE_HUBS.map(function (h) {
+    var hubs = '<div class="icu-corr-sub">Trusted guideline references: tap to search this topic</div><div class="icu-ev-hubs">' + EVIDENCE_HUBS.map(function (h) {
       var u = h.url.indexOf("{q}") >= 0 ? h.url.replace("{q}", encodeURIComponent(topic)) : h.url;
       return '<a class="icu-ev-hub" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(h.org) + "</a>";
     }).join("") + "</div>";
     var cites = "";
-    if (_evErr) cites = '<div class="icu-assist-msg">' + esc(_evErr.error === "quota" ? "Usage limit reached: try again later; use the trusted sources above." : "Couldn’t reach the reference service right now: use the trusted sources above.") + "</div>";
+    if (_evErr) cites = '<div class="icu-assist-msg">' + esc(_evErr.error === "quota" ? "Usage limit reached: try again later; use the trusted references above." : "Couldn’t reach the reference service right now: use the trusted references above.") + "</div>";
     else if (res && res.results && res.results.length) cites = '<div class="icu-corr-sub">Peer-reviewed guidelines &amp; reviews (' + esc(res.source || "PubMed") + ')</div>' + res.results.map(function (r) {
       return '<a class="icu-ev-cite" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer"><div class="t">' + esc(r.title) + '</div><div class="m">' + esc([r.journal, r.year, r.pubtype].filter(Boolean).join(" · ")) + "</div></a>";
     }).join("");
-    else if (res) cites = '<div class="icu-assist-msg" style="color:var(--muted)">StewardMD’s built-in citation lookup returned nothing for this exact query: this does <b>not</b> mean no evidence exists. Tap a trusted source above to search this topic.</div>';
-    return terms + hubs + cites + '<div class="icu-assist-src">External references: <b>not StewardMD-verified</b>. Confirm against the source and local protocol before acting.</div>';
+    else if (res) cites = '<div class="icu-assist-msg" style="color:var(--muted)">StewardMD’s built-in citation lookup returned nothing for this exact query: this does <b>not</b> mean no evidence exists. Tap a trusted reference above to search this topic.</div>';
+    return terms + hubs + cites + '<div class="icu-assist-src">External references: <b>not StewardMD-verified</b>. Confirm against the reference and local protocol before acting.</div>';
   }
   function openEvidenceLookup() {
     if (!extEvidenceOn()) { if (window.toast) toast("External references are turned off in Settings."); return; }
@@ -9384,7 +9384,7 @@
     var fLabels = (ev.findings || []).map(function (f) { return (f.polarity === "absent" ? "No " : f.polarity === "possible" ? "? " : f.temporality === "historical" ? "H/o " : "") + f.label; });
     var evAll = fLabels.concat(ev.img).concat(ev.labs).concat(ev.vitals || []);
     var evidence = evAll.length ? '<div class="icu-corr-sub">Evidence assembled</div>' + corrChips(evAll) : "";
-    var deepBlock = _corrBusy ? icuThinkHTML("Deep clinical review", ["Reading the recorded labs, vitals and imaging", "Correlating the findings against each other", "Checking StewardMD's trusted sources", "Drafting what fits, and what does not"]) : (deep ? '<div class="icu-corr-deep">' + corrDeepHTML(deep) + "</div>" : (_corrErr ? '<div class="icu-corr-deep">' + corrDeepHTML(_corrErr) + "</div>" : ""));
+    var deepBlock = _corrBusy ? icuThinkHTML("Deep clinical review", ["Reading the recorded labs, vitals and imaging", "Correlating the findings against each other", "Checking StewardMD's trusted references", "Drafting what fits, and what does not"]) : (deep ? '<div class="icu-corr-deep">' + corrDeepHTML(deep) + "</div>" : (_corrErr ? '<div class="icu-corr-deep">' + corrDeepHTML(_corrErr) + "</div>" : ""));
     return header + '<div class="icu-card">' + badge + redflags + considBlock + supporting + missing + evidence +
       '<div class="icu-img-btns" style="margin-top:10px">' +
         '<button class="icu-btn" data-icu-act="corrdeep"' + (_corrBusy ? " disabled" : "") + '>' + ico("pulse", "✨") + ' Deep clinical review</button>' +

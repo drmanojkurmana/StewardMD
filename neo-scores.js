@@ -73,9 +73,9 @@
       compute: function (v) {
         var r = compute(score, v);
         if (r.missing) return { err: "Choose: " + r.missing.slice(0, 3).join(", ") + (r.missing.length > 3 ? " and " + (r.missing.length - 3) + " more" : "") + "." };
-        if (score.type === "criteria") return { html: '<div class="mc-res-box"><div class="mc-res-num">' + (r.eligible ? "Criteria met" : "Criteria not met") + '</div><div class="mc-res-i">' + r.groups.map(function (g) { return esc(g.group.label) + ": " + g.count + " of " + g.need + " needed" + (g.met ? " (met)" : ""); }).join("<br>") + "<br>Draft: verify against the source and local protocol.</div></div>" };
+        if (score.type === "criteria") return { html: '<div class="mc-res-box"><div class="mc-res-num">' + (r.eligible ? "Criteria met" : "Criteria not met") + '</div><div class="mc-res-i">' + r.groups.map(function (g) { return esc(g.group.label) + ": " + g.count + " of " + g.need + " needed" + (g.met ? " (met)" : ""); }).join("<br>") + "<br>Draft: verify against the reference and local protocol.</div></div>" };
         if (score.type === "single") return { v: r.value, u: "", i: esc(r.text) + ". Draft." };
-        return { v: r.value, u: r.unit || "points", i: (r.band ? esc(r.band.text) + ". " : "") + (score.type === "formula" ? "Sum of items " + r.sum + ". " : "") + "Draft: verify against the source." };
+        return { v: r.value, u: r.unit || "points", i: (r.band ? esc(r.band.text) + ". " : "") + (score.type === "formula" ? "Sum of items " + r.sum + ". " : "") + "Draft: verify against the reference." };
       }
     };
   }
@@ -92,7 +92,7 @@
       registerAll();
       el.innerHTML = '<section class="nh-card"><h3>Scores ' + A.badge(doc) + '</h3><div class="nh-list">' + doc.scores.map(function (s) { return '<button type="button" class="nh-li" data-score="' + A.esc("neo_" + s.id.replace(/-/g, "_")) + '"><span>' + A.esc(s.name) + "<br><small>" + A.esc(s.purpose || "") + "</small></span></button>"; }).join("") + "</div>" +
         ((doc.notes || []).map(function (n) { return A.note(n.text, "info") + A.srcLine(doc, n); }).join("")) +
-        ((doc.not_included || []).length ? A.note("Not on file: " + doc.not_included.map(function (x) { return x.id.toUpperCase(); }).join(", ") + " (no source defining them was found).", "info") : "") +
+        ((doc.not_included || []).length ? A.note("Not on file: " + doc.not_included.map(function (x) { return x.id.toUpperCase(); }).join(", ") + " (no reference defining them was found).", "info") : "") +
         (A.redrawSlotHtml ? A.redrawSlotHtml("scores") : "") +
         '<div class="nh-foot">Tap a score to fill it in. It opens in Calculators (Neonatology).</div></section>';
       if (A.wireRedraw) A.wireRedraw(el, "scores");

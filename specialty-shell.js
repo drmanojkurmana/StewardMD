@@ -42,7 +42,7 @@
     tools: T("Calculators", "कैलकुलेटर"), reading: T("Reading", "पढ़ें"),
     seenLine: T("{s} of {n} seen", "{n} में से {s} देखे"), waiting: T("{d} waiting", "{d} बाकी"),
     simNone: T("Not started", "अभी शुरू नहीं"), simLine: T("{ok} of {n} runs right", "{n} में से {ok} सही"),
-    nTools: T("{n} tools", "{n} टूल"), toolsNote: T("For learning, not for clinical decisions. Each result shows its rule and source.", "सीखने के लिए, क्लिनिकल निर्णय के लिए नहीं। हर नतीजे के साथ उसका नियम और स्रोत दिखता है।"),
+    nTools: T("{n} tools", "{n} टूल"), toolsNote: T("For learning, not for clinical decisions. Each result shows its rule and reference.", "सीखने के लिए, क्लिनिकल निर्णय के लिए नहीं। हर नतीजे के साथ उसका नियम और संदर्भ दिखता है।"),
     nothing: T("Nothing waiting here today", "आज यहाँ कुछ बाकी नहीं"),
     sessionDone: T("Session done", "सत्र पूरा"), caughtUp: T("All caught up for today", "आज के सभी केस पूरे"),
     doneLine: T("{n} cases read in this session.", "इस सत्र में {n} केस पढ़े।"), emptyLine: T("No cases are due. New and due cases come back tomorrow.", "अभी कोई केस बाकी नहीं। नए और बाकी केस कल आएंगे।"),

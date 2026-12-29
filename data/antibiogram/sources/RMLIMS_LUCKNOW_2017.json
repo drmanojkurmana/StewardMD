@@ -26,10 +26,10 @@
  "issues": [
   "Second reader 2026-09-26: every cell re-read from the page images (tables pp7, 8, 10, 11, 13 and 14 at scale 3 to 4, header row attached to each crop) and typed out before comparing with the file: all 2,304 cells (the seeded sample of 576 is part of this), all 139 row n and all 139 row locations. 0 transcription errors, no value changed. A third, mechanical read (text-layer characters assigned to colour bands and header columns) agrees on all 2,304 numbers; its one oddity is a stray large \"7\" in the text layer at body-fluid OPD P. aeruginosa netilmicin, which the page shows as 72 (recorded 72).",
   "Second reader: locations checked by eye and by sampling each row's fill colour against the page legend (ICU grey, OPD salmon, IPD yellow, SRCLI blue; the body-fluid IPD rows use a stronger yellow). Row order differs between tables (blood ICU, OPD, IPD, SRCLI; urine, respiratory and pus ICU, IPD, OPD, SRCLI; pus E. coli ICU, IPD, SRCLI, OPD), so it cannot stand in for the colour; every recorded row carries the location of its colour.",
-  "Second reader: all 172 counts re-read from the organism charts (pp6, 9, 12; each bar matched to its legend entry by colour and order): all as recorded. The three count mismatches are printed that way (source inconsistencies): blood IPD Enterobacter spp. chart 14, table 40; respiratory ICU P. mirabilis chart 11, table 10; pus OPD E. faecalis chart 12, table 9.",
-  "Second reader: the 9 rows excluded for a contradicted location are right. The charts give the OPD and IPD numbers the other way round from the table colours for blood Enterococcus spp. (chart OPD 5, IPD 15; table 15, 5), CoNS (32, 94; table 94, 32), S. aureus (8, 15; table 15, 8) and body-fluid A. baumannii (8, 1; table 1, 8), and pus E. coli OPD 137, SRCLI 55 against the OPD-coloured row 55 and the SRCLI-coloured row 137. The charts are the self-consistent side (the blood OPD box has 67 culture positives in all, so it cannot hold 94 CoNS, and the blood ICU and SRCLI GPC rows agree with their charts), so the blood GPC OPD and IPD row colours look swapped; the rows stay out because the source contradicts itself.",
+  "Second reader: all 172 counts re-read from the organism charts (pp6, 9, 12; each bar matched to its legend entry by colour and order): all as recorded. The three count mismatches are printed that way (reference inconsistencies): blood IPD Enterobacter spp. chart 14, table 40; respiratory ICU P. mirabilis chart 11, table 10; pus OPD E. faecalis chart 12, table 9.",
+  "Second reader: the 9 rows excluded for a contradicted location are right. The charts give the OPD and IPD numbers the other way round from the table colours for blood Enterococcus spp. (chart OPD 5, IPD 15; table 15, 5), CoNS (32, 94; table 94, 32), S. aureus (8, 15; table 15, 8) and body-fluid A. baumannii (8, 1; table 1, 8), and pus E. coli OPD 137, SRCLI 55 against the OPD-coloured row 55 and the SRCLI-coloured row 137. The charts are the self-consistent side (the blood OPD box has 67 culture positives in all, so it cannot hold 94 CoNS, and the blood ICU and SRCLI GPC rows agree with their charts), so the blood GPC OPD and IPD row colours look swapped; the rows stay out because the reference contradicts itself.",
   "Second reader: every cell the validator does not keep is printed as recorded: 36 caution cells (24 findings in 21 rows: 9 tetracycline above doxycycline, 3 imipenem against meropenem, 8 colistin 0 to 40%, blood ICU S. aureus linezolid 83, and blood ICU Enterococcus chloramphenicol 92 of 11, blood OPD Klebsiella cefepime 5 of 4 and urine IPD Enterobacter nitrofurantoin 35 of 8, which no whole number of isolates gives), the 7 suppressed staphylococcal cefoperazone-sulbactam cells (36, 33, 100, 91, 14, 68 and 50, each above cefoxitin) and all 149 intrinsic cells.",
-  "Second reader: urine Klebsiella spp. (p10). In all four rows (ICU 6, IPD 6, OPD 16 and the unrecorded SRCLI 23) the page prints the numbers centred in the COL and OFFLOX cells (colistin 0, 0, 15, 65; ofloxacin 0, 20, 7, 64) and \"-\" in the TOB, NX and NF cells, and the text layer places them at the COL and OFFLOX header centres. The E. coli, Citrobacter, Enterobacter and Acinetobacter rows show the reverse (values under TOB, NX and NF, \"-\" under COL and OFFLOX) and the Proteus spp. rows print values under COL only, so a one-column shift in the source is possible, but nothing on the page shows one: kept as printed with the extractor's notes.",
+  "Second reader: urine Klebsiella spp. (p10). In all four rows (ICU 6, IPD 6, OPD 16 and the unrecorded SRCLI 23) the page prints the numbers centred in the COL and OFFLOX cells (colistin 0, 0, 15, 65; ofloxacin 0, 20, 7, 64) and \"-\" in the TOB, NX and NF cells, and the text layer places them at the COL and OFFLOX header centres. The E. coli, Citrobacter, Enterobacter and Acinetobacter rows show the reverse (values under TOB, NX and NF, \"-\" under COL and OFFLOX) and the Proteus spp. rows print values under COL only, so a one-column shift in the reference is possible, but nothing on the page shows one: kept as printed with the extractor's notes.",
   "Second reader: notes corrected, no values changed. The blood rows' HLG/G note said every other table prints GENTA and HLG separately, but the urine table has only an HLG column (high-level gentamicin in the report's abbreviation list), where its staphylococcal gentamicin figures sit; the four urine staphylococcal rows now say so. Added to excluded that the blood OPD organism chart counts 1 Citrobacter spp. where the table prints a 0-isolate OPD row."
  ],
  "rows": [
@@ -119,7 +119,7 @@
    "note": "ICU row (location shown by the row colour). Printed as 'CONS'. The blood table has one column headed HLG/G: read as high-level gentamicin for enterococci and gentamicin for staphylococci (the body-fluid, respiratory and pus tables print GENTA and HLG separately, with HLG blank for staphylococci and GENTA blank for enterococci; the urine table has only an HLG column).",
    "specimen_as_printed": "Blood",
    "notes": {
-    "cefoperazone_sulbactam": "printed 36 with cefoxitin (CX) 8 (re-read on the page): the source reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci",
+    "cefoperazone_sulbactam": "printed 36 with cefoxitin (CX) 8 (re-read on the page): the reference reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci",
     "linezolid": "printed 81 (re-read on the page image)"
    }
   },
@@ -170,7 +170,7 @@
    "note": "ICU row (location shown by the row colour). The blood table has one column headed HLG/G: read as high-level gentamicin for enterococci and gentamicin for staphylococci (the body-fluid, respiratory and pus tables print GENTA and HLG separately, with HLG blank for staphylococci and GENTA blank for enterococci; the urine table has only an HLG column).",
    "specimen_as_printed": "Blood",
    "notes": {
-    "cefoperazone_sulbactam": "printed 33 with cefoxitin (CX) 0 (re-read on the page): the source reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci",
+    "cefoperazone_sulbactam": "printed 33 with cefoxitin (CX) 0 (re-read on the page): the reference reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci",
     "linezolid": "printed 83 (re-read on the page image)"
    }
   },
@@ -994,7 +994,7 @@
    "note": "OPD row (location shown by the row colour).",
    "specimen_as_printed": "Body fluids",
    "notes": {
-    "cefoperazone_sulbactam": "printed 100 with cefoxitin (CX) 67 (re-read on the page): the source reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci"
+    "cefoperazone_sulbactam": "printed 100 with cefoxitin (CX) 67 (re-read on the page): the reference reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci"
    }
   },
   {
@@ -1091,7 +1091,7 @@
    "note": "OPD row (location shown by the row colour). Printed as 'CONS'.",
    "specimen_as_printed": "Body fluids",
    "notes": {
-    "cefoperazone_sulbactam": "printed 91 with cefoxitin (CX) 45 (re-read on the page): the source reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci"
+    "cefoperazone_sulbactam": "printed 91 with cefoxitin (CX) 45 (re-read on the page): the reference reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci"
    }
   },
   {
@@ -1128,7 +1128,7 @@
     "teicoplanin": "TEICO",
     "chloramphenicol": "CHLOR"
    },
-   "note": "ICU row (location shown by the row colour). Re-read on the page: printed as recorded. Most figures of this small row are 0, 50, 67 or 100, and 8 or 9 of them equal those of another small ICU row of this report (respiratory ICU CoNS n=9, respiratory ICU E. faecium n=3, body-fluid ICU E. faecium n=2), which may be coincidence or a row copied in the source.",
+   "note": "ICU row (location shown by the row colour). Re-read on the page: printed as recorded. Most figures of this small row are 0, 50, 67 or 100, and 8 or 9 of them equal those of another small ICU row of this report (respiratory ICU CoNS n=9, respiratory ICU E. faecium n=3, body-fluid ICU E. faecium n=2), which may be coincidence or a row copied in the reference.",
    "specimen_as_printed": "Body fluids"
   },
   {
@@ -2769,11 +2769,11 @@
     "colistin": "COL",
     "ofloxacin": "OFFLOX"
    },
-   "note": "ICU row (location shown by the row colour). The Klebsiella rows of this table print values under COL and OFFLOX and none under TOB, NX and NF, the reverse of the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the source cannot be excluded.",
+   "note": "ICU row (location shown by the row colour). The Klebsiella rows of this table print values under COL and OFFLOX and none under TOB, NX and NF, the reverse of the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the reference cannot be excluded.",
    "specimen_as_printed": "Urine",
    "notes": {
-    "colistin": "printed under the COL column, but this table's other Enterobacterales rows have no COL values and have TOB, NX and NF values where this row has none: possibly shifted one column in the source",
-    "ofloxacin": "printed under the OFFLOX column, but this table's other Enterobacterales rows have no OFFLOX values and have TOB, NX and NF values where this row has none: possibly shifted one column in the source"
+    "colistin": "printed under the COL column, but this table's other Enterobacterales rows have no COL values and have TOB, NX and NF values where this row has none: possibly shifted one column in the reference",
+    "ofloxacin": "printed under the OFFLOX column, but this table's other Enterobacterales rows have no OFFLOX values and have TOB, NX and NF values where this row has none: possibly shifted one column in the reference"
    }
   },
   {
@@ -2816,11 +2816,11 @@
     "colistin": "COL",
     "ofloxacin": "OFFLOX"
    },
-   "note": "IPD row (location shown by the row colour). The Klebsiella rows of this table print values under COL and OFFLOX and none under TOB, NX and NF, the reverse of the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the source cannot be excluded.",
+   "note": "IPD row (location shown by the row colour). The Klebsiella rows of this table print values under COL and OFFLOX and none under TOB, NX and NF, the reverse of the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the reference cannot be excluded.",
    "specimen_as_printed": "Urine",
    "notes": {
-    "colistin": "printed under the COL column, but this table's other Enterobacterales rows have no COL values and have TOB, NX and NF values where this row has none: possibly shifted one column in the source",
-    "ofloxacin": "printed under the OFFLOX column, but this table's other Enterobacterales rows have no OFFLOX values and have TOB, NX and NF values where this row has none: possibly shifted one column in the source"
+    "colistin": "printed under the COL column, but this table's other Enterobacterales rows have no COL values and have TOB, NX and NF values where this row has none: possibly shifted one column in the reference",
+    "ofloxacin": "printed under the OFFLOX column, but this table's other Enterobacterales rows have no OFFLOX values and have TOB, NX and NF values where this row has none: possibly shifted one column in the reference"
    }
   },
   {
@@ -2863,11 +2863,11 @@
     "colistin": "COL",
     "ofloxacin": "OFFLOX"
    },
-   "note": "OPD row (location shown by the row colour). The Klebsiella rows of this table print values under COL and OFFLOX and none under TOB, NX and NF, the reverse of the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the source cannot be excluded.",
+   "note": "OPD row (location shown by the row colour). The Klebsiella rows of this table print values under COL and OFFLOX and none under TOB, NX and NF, the reverse of the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the reference cannot be excluded.",
    "specimen_as_printed": "Urine",
    "notes": {
-    "colistin": "printed under the COL column, but this table's other Enterobacterales rows have no COL values and have TOB, NX and NF values where this row has none: possibly shifted one column in the source",
-    "ofloxacin": "printed under the OFFLOX column, but this table's other Enterobacterales rows have no OFFLOX values and have TOB, NX and NF values where this row has none: possibly shifted one column in the source"
+    "colistin": "printed under the COL column, but this table's other Enterobacterales rows have no COL values and have TOB, NX and NF values where this row has none: possibly shifted one column in the reference",
+    "ofloxacin": "printed under the OFFLOX column, but this table's other Enterobacterales rows have no OFFLOX values and have TOB, NX and NF values where this row has none: possibly shifted one column in the reference"
    }
   },
   {
@@ -2909,7 +2909,7 @@
     "tetracycline": "TET",
     "colistin": "COL"
    },
-   "note": "ICU row (location shown by the row colour). The Proteus rows of this table print values under COL and none under TOB, NX, OFFLOX and NF, unlike the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the source cannot be excluded.",
+   "note": "ICU row (location shown by the row colour). The Proteus rows of this table print values under COL and none under TOB, NX, OFFLOX and NF, unlike the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the reference cannot be excluded.",
    "specimen_as_printed": "Urine"
   },
   {
@@ -2951,7 +2951,7 @@
     "tetracycline": "TET",
     "colistin": "COL"
    },
-   "note": "IPD row (location shown by the row colour). The Proteus rows of this table print values under COL and none under TOB, NX, OFFLOX and NF, unlike the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the source cannot be excluded.",
+   "note": "IPD row (location shown by the row colour). The Proteus rows of this table print values under COL and none under TOB, NX, OFFLOX and NF, unlike the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the reference cannot be excluded.",
    "specimen_as_printed": "Urine"
   },
   {
@@ -2993,7 +2993,7 @@
     "tetracycline": "TET",
     "colistin": "COL"
    },
-   "note": "OPD row (location shown by the row colour). The Proteus rows of this table print values under COL and none under TOB, NX, OFFLOX and NF, unlike the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the source cannot be excluded.",
+   "note": "OPD row (location shown by the row colour). The Proteus rows of this table print values under COL and none under TOB, NX, OFFLOX and NF, unlike the E. coli, Citrobacter, Enterobacter and Acinetobacter rows; these cells are left out because a one-column shift in the reference cannot be excluded.",
    "specimen_as_printed": "Urine"
   },
   {
@@ -3322,10 +3322,10 @@
     "chloramphenicol": "CHLOR",
     "netilmicin": "NETIL"
    },
-   "note": "ICU row (location shown by the row colour). Printed as 'CONS'. Re-read on the page: printed as recorded. Most figures of this small row are 0, 50, 67 or 100, and 8 or 9 of them equal those of another small ICU row of this report (respiratory ICU CoNS n=9, respiratory ICU E. faecium n=3, body-fluid ICU E. faecium n=2), which may be coincidence or a row copied in the source.",
+   "note": "ICU row (location shown by the row colour). Printed as 'CONS'. Re-read on the page: printed as recorded. Most figures of this small row are 0, 50, 67 or 100, and 8 or 9 of them equal those of another small ICU row of this report (respiratory ICU CoNS n=9, respiratory ICU E. faecium n=3, body-fluid ICU E. faecium n=2), which may be coincidence or a row copied in the reference.",
    "specimen_as_printed": "Respiratory specimens (sputum, BAL, mini BAL, throat swab and tracheal aspirate)",
    "notes": {
-    "cefoperazone_sulbactam": "printed 14 with cefoxitin (CX) 0 (re-read on the page): the source reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci"
+    "cefoperazone_sulbactam": "printed 14 with cefoxitin (CX) 0 (re-read on the page): the reference reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci"
    }
   },
   {
@@ -3456,7 +3456,7 @@
     "teicoplanin": "TEICO",
     "chloramphenicol": "CHLOR"
    },
-   "note": "ICU row (location shown by the row colour). Re-read on the page: printed as recorded. Most figures of this small row are 0, 50, 67 or 100, and 8 or 9 of them equal those of another small ICU row of this report (respiratory ICU CoNS n=9, respiratory ICU E. faecium n=3, body-fluid ICU E. faecium n=2), which may be coincidence or a row copied in the source.",
+   "note": "ICU row (location shown by the row colour). Re-read on the page: printed as recorded. Most figures of this small row are 0, 50, 67 or 100, and 8 or 9 of them equal those of another small ICU row of this report (respiratory ICU CoNS n=9, respiratory ICU E. faecium n=3, body-fluid ICU E. faecium n=2), which may be coincidence or a row copied in the reference.",
    "specimen_as_printed": "Respiratory specimens (sputum, BAL, mini BAL, throat swab and tracheal aspirate)"
   },
   {
@@ -5021,7 +5021,7 @@
    "note": "OPD row (location shown by the row colour).",
    "specimen_as_printed": "Pus",
    "notes": {
-    "cefoperazone_sulbactam": "printed 68 with cefoxitin (CX) 47 (re-read on the page): the source reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci"
+    "cefoperazone_sulbactam": "printed 68 with cefoxitin (CX) 47 (re-read on the page): the reference reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci"
    }
   },
   {
@@ -5171,7 +5171,7 @@
    "note": "OPD row (location shown by the row colour). Printed as 'CONS'.",
    "specimen_as_printed": "Pus",
    "notes": {
-    "cefoperazone_sulbactam": "printed 50 with cefoxitin (CX) 21 (re-read on the page): the source reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci"
+    "cefoperazone_sulbactam": "printed 50 with cefoxitin (CX) 21 (re-read on the page): the reference reports cefoperazone-sulbactam as more active than cefoxitin in staphylococci"
    }
   },
   {
@@ -8026,7 +8026,7 @@
    "why": "SRCLI (State Referral Centre for Laboratory Investigation) is a separate location category, not OPD, ward or ICU"
   },
   {
-   "what": "Rows whose location the source contradicts: blood OPD Enterococcus spp. n=15 (p7); blood IPD Enterococcus spp. n=5 (p7); blood OPD Coagulase-negative staphylococci n=94 (p7); blood IPD Coagulase-negative staphylococci n=32 (p7); blood OPD Staphylococcus aureus n=15 (p7); blood IPD Staphylococcus aureus n=8 (p7); sterile OPD Acinetobacter baumannii n=1 (p8); sterile IPD Acinetobacter baumannii n=8 (p8); pus OPD Escherichia coli n=55 (p14)",
+   "what": "Rows whose location the reference contradicts: blood OPD Enterococcus spp. n=15 (p7); blood IPD Enterococcus spp. n=5 (p7); blood OPD Coagulase-negative staphylococci n=94 (p7); blood IPD Coagulase-negative staphylococci n=32 (p7); blood OPD Staphylococcus aureus n=15 (p7); blood IPD Staphylococcus aureus n=8 (p7); sterile OPD Acinetobacter baumannii n=1 (p8); sterile IPD Acinetobacter baumannii n=8 (p8); pus OPD Escherichia coli n=55 (p14)",
    "why": "the organism chart of the same specimen gives these isolate numbers to the other location (OPD and IPD swapped for blood Enterococcus spp., CoNS and S. aureus and body-fluid A. baumannii; OPD and SRCLI for pus E. coli), so the location of the row cannot be determined"
   },
   {
@@ -8060,7 +8060,7 @@
   },
   {
    "what": "Urine Klebsiella spp. and Proteus spp. rows (ICU, IPD, OPD): values printed under COL and OFFLOX (Klebsiella) or COL (Proteus): Klebsiella spp. urine icu: colistin 0, ofloxacin 0; Klebsiella spp. urine ward: colistin 0, ofloxacin 20; Klebsiella spp. urine opd: colistin 15, ofloxacin 7; Proteus spp. urine icu: colistin 0; Proteus spp. urine ward: colistin 50; Proteus spp. urine opd: colistin 25",
-   "why": "these rows print values under COL and OFFLOX with none under TOB, NX and NF, the reverse of the other urine rows, so a one-column shift in the source cannot be excluded; the rest of each row is kept"
+   "why": "these rows print values under COL and OFFLOX with none under TOB, NX and NF, the reverse of the other urine rows, so a one-column shift in the reference cannot be excluded; the rest of each row is kept"
   }
  ]
 }

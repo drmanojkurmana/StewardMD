@@ -6622,7 +6622,7 @@
         tables.push({
           id: "characteristics",
           caption: "Characteristics of included studies (n = " + charRows.length + ").",
-          headers: ["Study", "Year", "Design", "Identifier", "Journal / Source", "Outcome data (Vac vs Ctrl)", "Overall RoB 2"],
+          headers: ["Study", "Year", "Design", "Identifier", "Journal / Reference", "Outcome data (Vac vs Ctrl)", "Overall RoB 2"],
           colWidths: [17, 7, 13, 17, 14, 18, 14],
           rows: charRows,
           footnotes: []

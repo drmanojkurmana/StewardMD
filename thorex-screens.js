@@ -253,10 +253,10 @@
           '<h2 class="tx-src-title" id="txSrcTitle">Add a chest X-ray</h2>' +
         "</div>" +
         '<div class="tx-src-body">' +
-          '<div class="tx-drop" role="group" aria-label="Drop a chest X-ray here. Drag and drop on iPad, or choose a source below.">' +
+          '<div class="tx-drop" role="group" aria-label="Drop a chest X-ray here. Drag and drop on iPad, or choose an option below.">' +
             '<span class="tx-drop-ic" aria-hidden="true">' + ic("upload_file") + "</span>" +
             '<b class="tx-drop-title">Drop an image here</b>' +
-            '<span class="tx-drop-sub">Drag &amp; drop on iPad, or choose a source below</span>' +
+            '<span class="tx-drop-sub">Drag &amp; drop on iPad, or choose an option below</span>' +
           "</div>" +
           '<div class="tx-src-grid">' +
             srcCard("camera", "photo_camera", "Camera", "Guided capture") +

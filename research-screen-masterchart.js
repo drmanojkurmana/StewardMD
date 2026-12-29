@@ -360,7 +360,7 @@
     var rawCount = (mc.rawRows && mc.rawRows.length) ? mc.rawRows.length : mc.rows.length;
     var rows = [
       ["De-identification check", "0 PII columns retained", "Direct identifiers (names, phone, MRN) excluded; coded analysis only"],
-      ["Uploaded source vs clean cohort", rawCount + " uploaded -> " + mc.rows.length + " analysed", "Raw upload snapshot preserved read-only (" + eligible().length + " clinical variables)"],
+      ["Uploaded file vs clean cohort", rawCount + " uploaded -> " + mc.rows.length + " analysed", "Raw upload snapshot preserved read-only (" + eligible().length + " clinical variables)"],
       ["Missingness across cells", missCells + " / " + totalCells + " (" + missPct + ")", "Complete-case handling per model; no synthetic imputation"],
       ["Duplicate rows", String(audit.duplicates ? audit.duplicates.length : 0), audit.duplicates && audit.duplicates.length ? "Duplicate record(s) flagged for review" : "Zero duplicate records detected"],
       ["Coding & plausibility audit", String((audit.codingIssues ? audit.codingIssues.length : 0) + (audit.impossible ? audit.impossible.length : 0)) + " flags", (audit.outliers && audit.outliers.length ? (audit.outliers.length + " extreme outlier(s) >3xIQR kept without silent deletion") : "All ranges and category codings verified")]
@@ -4668,7 +4668,7 @@
       ? ds.citation
       : "Own hospital or clinic data";
     h += '<div class="rmd-mc-source-bar">';
-    h += '  <span><strong>Data source:</strong> ' + esc(dsSummary) + '</span>';
+    h += '  <span><strong>Data from:</strong> ' + esc(dsSummary) + '</span>';
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="toggle-source-edit">' + (mc.editingSource ? "Done" : "Where is this data from?") + '</button>';
     h += '</div>';
     if (mc.editingSource) {

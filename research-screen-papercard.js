@@ -737,7 +737,7 @@
           }
           if (n) {
             var srcLabel = ({ cache: "cached copy", unpaywall: "open access (Unpaywall)", epmc: "Europe PMC full text", scibot: "via SCI-Bot", scihub: "Sci-Hub" })[res.source] || res.source;
-            n.textContent = srcLabel ? ("Source: " + srcLabel) : "";
+            n.textContent = srcLabel ? ("Reference: " + srcLabel) : "";
           }
           setTimeout(function () { pdfBtn.innerHTML = prevHtml; pdfBtn.disabled = false; pdfBtn.removeAttribute("data-busy"); }, 2500);
         }).catch(function (err) {

@@ -24,7 +24,7 @@
   "status": "double-checked",
   "note": "Tables 1, 3, 5, 7, 9, 10 and 11 parsed from the PDF text layer (cells assigned by the table ruling lines and word positions); Tables 6, 8 and 12 (incomplete ruling) entered from the text-layer word lines. Every value, n and location label was then compared by eye with the rendered page images (scale 2.5 whole pages; Tables 7, 9 and 11 again at scale 3.2 in two halves each), 2026-09-26."
  },
- "notes": "Antibiogram of WHO priority pathogens (Acinetobacter, Pseudomonas, E. coli, Klebsiella, Salmonella, S. aureus, Enterococcus) at GMC Srinagar, deduplicated with WHONET. IPD (inpatient wards) is recorded as ward; ICU is a separate column throughout. Overall Tables 5 and 6 (no specimen or location split) are recorded as all specimens, all settings. The \"Number of isolates\" printed in Tables 5 and 6 (e.g. E. coli 1045, S. aureus 878) is higher for every organism than the counts of Tables 1 and 3 (E. coli 976, S. aureus 775); both are recorded as printed. For E. coli, S. aureus and Enterococcus the Table 5 and 6 numbers match the unlabelled \"By Isolate\" (before deduplication) bars of Figure 3 (about 1045, 878 and 370), so the overall tables may count isolates before deduplication, although the report says the deduplicated file was used for AST; Figure 3 matches neither table for Klebsiella, Pseudomonas or Acinetobacter. Table 6 prints S. aureus co-trimoxazole 100.0, which the pus table (75% and 85%) contradicts (marked as a conflict). The source prints 0 in every drug column of strata with no isolates (e.g. blood OPD), so some printed zeros in small strata may stand for no result; they are kept as printed and zero-isolate rows are not extracted. Every printed 0 was checked by the second reader: a 0 for a drug that no table of this report shows tested for that organism, and a 0 that the January to June 2024 report of the same department contradicts (it prints a higher figure for isolates that are part of the full-year stratum, or \"-\" for the same isolates), is marked as a conflict; the other 0s are for drugs this report shows tested for the organism and may be real. Vancomycin for S. aureus is \"Mic Nd\" or \"Not Done\" everywhere except the urine table, which prints 0 (kept, marked as a conflict). Table 5 prints \"-\" (not tested) for Klebsiella ampicillin-sulbactam and Pseudomonas cefepime, but the blood, urine and pus tables print values for them (mostly 0); those cells are marked as conflicts. Counts: Table 1 (all specimens by location, 3924 isolates including 2 Salmonella), Table 3 (by specimen, all locations; the tracheal aspirate and respiratory sample columns are both recorded as respiratory, so each organism has two respiratory entries), and the strata Tables 7, 10 and 11 print with 0 isolates. Table 1 counts 6 ICU Enterococcus isolates while the blood, urine and pus tables list 3, 4 and 1 ICU isolates. The report states that percentages from more than 30 isolates are considered significant. Burkholderia (blood only) and Proteus mirabilis (pus only) appear in the specimen tables but not in Tables 1 and 3. The January to June 2024 report (GMC_SRINAGAR_2024_H1) also disagrees with some non-zero full-year figures by more than its isolates allow (e.g. blood IPD Burkholderia ceftazidime 73% here against 18.5% for 38 of the 48 isolates there); those figures are kept as printed.",
+ "notes": "Antibiogram of WHO priority pathogens (Acinetobacter, Pseudomonas, E. coli, Klebsiella, Salmonella, S. aureus, Enterococcus) at GMC Srinagar, deduplicated with WHONET. IPD (inpatient wards) is recorded as ward; ICU is a separate column throughout. Overall Tables 5 and 6 (no specimen or location split) are recorded as all specimens, all settings. The \"Number of isolates\" printed in Tables 5 and 6 (e.g. E. coli 1045, S. aureus 878) is higher for every organism than the counts of Tables 1 and 3 (E. coli 976, S. aureus 775); both are recorded as printed. For E. coli, S. aureus and Enterococcus the Table 5 and 6 numbers match the unlabelled \"By Isolate\" (before deduplication) bars of Figure 3 (about 1045, 878 and 370), so the overall tables may count isolates before deduplication, although the report says the deduplicated file was used for AST; Figure 3 matches neither table for Klebsiella, Pseudomonas or Acinetobacter. Table 6 prints S. aureus co-trimoxazole 100.0, which the pus table (75% and 85%) contradicts (marked as a conflict). The reference prints 0 in every drug column of strata with no isolates (e.g. blood OPD), so some printed zeros in small strata may stand for no result; they are kept as printed and zero-isolate rows are not extracted. Every printed 0 was checked by the second reader: a 0 for a drug that no table of this report shows tested for that organism, and a 0 that the January to June 2024 report of the same department contradicts (it prints a higher figure for isolates that are part of the full-year stratum, or \"-\" for the same isolates), is marked as a conflict; the other 0s are for drugs this report shows tested for the organism and may be real. Vancomycin for S. aureus is \"Mic Nd\" or \"Not Done\" everywhere except the urine table, which prints 0 (kept, marked as a conflict). Table 5 prints \"-\" (not tested) for Klebsiella ampicillin-sulbactam and Pseudomonas cefepime, but the blood, urine and pus tables print values for them (mostly 0); those cells are marked as conflicts. Counts: Table 1 (all specimens by location, 3924 isolates including 2 Salmonella), Table 3 (by specimen, all locations; the tracheal aspirate and respiratory sample columns are both recorded as respiratory, so each organism has two respiratory entries), and the strata Tables 7, 10 and 11 print with 0 isolates. Table 1 counts 6 ICU Enterococcus isolates while the blood, urine and pus tables list 3, 4 and 1 ICU isolates. The report states that percentages from more than 30 isolates are considered significant. Burkholderia (blood only) and Proteus mirabilis (pus only) appear in the specimen tables but not in Tables 1 and 3. The January to June 2024 report (GMC_SRINAGAR_2024_H1) also disagrees with some non-zero full-year figures by more than its isolates allow (e.g. blood IPD Burkholderia ceftazidime 73% here against 18.5% for 38 of the 48 isolates there); those figures are kept as printed.",
  "issues": [
   "Second reader 2026-09-26: all 510 cells (seeded sample 128), all 60 row n, organisms and settings, and all 63 counts (Tables 1 and 3 and the zero strata) re-read against the page images (whole pages at scale 2.5, table crops at scale 3 to 4) before comparing with the file; 0 transcription errors and no IPD/OPD/ICU swaps (Table 8 lists Enterococcus as IPD, ICU, OPD and S. aureus as IPD, OPD, ICU; both mapped correctly).",
   "Cells not kept confirmed as printed: 10 intrinsic (Table 5 Pseudomonas co-trimoxazole 100; blood Burkholderia amikacin and gentamicin; urine Pseudomonas ceftriaxone 0; pus Proteus tetracycline 0) and 6 percentages no whole number of isolates gives (urine ICU E. coli fosfomycin 92, urine ICU Klebsiella fosfomycin 70, urine OPD Acinetobacter ampicillin-sulbactam 70, pus ICU E. coli imipenem and meropenem 60, urine IPD S. aureus fosfomycin 98).",
@@ -35,7 +35,7 @@
   "Added a conflict to overall S. aureus co-trimoxazole 100.0 (Table 6): the pus table prints 75% (IPD, n=503) and 85% (OPD, n=128).",
   "Overall isolate numbers: the Table 5 and 6 row notes are correct (E. coli 1045, Klebsiella 904, Pseudomonas 604, Acinetobacter 525, Enterococcus 370, S. aureus 878 against 976, 811, 532, 482, 346 and 775 in Tables 1 and 3, and the Table 6 location splits 283/78/9 and 706/157/15 against 262/78/6 and 610/141/24). Figure 3 (no data labels) measures about 1045 E. coli, 878 S. aureus and 370 Enterococcus isolates before deduplication, so Tables 5 and 6 may be built from the isolates before deduplication; added to notes.",
   "Not changed, for the lead: non-zero figures that the January to June 2024 report makes impossible if its isolates are part of the full-year strata: blood IPD Burkholderia ceftazidime 73 (18.5%, n=38; at most about 40% possible; row note added), urine ICU E. coli piperacillin-tazobactam 100 (50%, n=4), blood IPD Enterococcus ampicillin 10 (55%, n=30), urine IPD Klebsiella meropenem 70 (K. pneumoniae 9.7%, n=41), urine OPD S. aureus cefoxitin 88 (33.3%, n=3), blood IPD Enterococcus and S. aureus linezolid 100 (93.3% and 96.7%). Blood OPD Acinetobacter has 0 isolates here but 2 in the January to June report.",
-  "Lead 2026-09-26: 25 figures cannot be reconciled with the January to June 2024 report (its isolates are part of this full-year report; the implied July to December share would fall outside 0 to 100%): marked as source conflicts."
+  "Lead 2026-09-26: 25 figures cannot be reconciled with the January to June 2024 report (its isolates are part of this full-year report; the implied July to December share would fall outside 0 to 100%): marked as reference conflicts."
  ],
  "rows": [
   {
@@ -58,7 +58,7 @@
     "tetracycline": 31.4,
     "cotrimoxazole": 60
    },
-   "note": "Printed as \"Acinetobacter sp.\". Source inconsistency: this table prints 525 isolates, while Table 1 (by location) and Table 3 (by specimen) count 482.",
+   "note": "Printed as \"Acinetobacter sp.\". Reference inconsistency: this table prints 525 isolates, while Table 1 (by location) and Table 3 (by specimen) count 482.",
    "printed": {
     "ampsulbactam": "Ampicillin/Salbactum",
     "piptazo": "Piperacillin/Tazobactam",
@@ -94,7 +94,7 @@
     "piptazo": "Piperacillin/Tazobactam",
     "cotrimoxazole": "Trimethoprim/Sulfamethoxazole"
    },
-   "note": "Source inconsistency: this table prints 1045 isolates, while Table 1 (by location) and Table 3 (by specimen) count 976."
+   "note": "Reference inconsistency: this table prints 1045 isolates, while Table 1 (by location) and Table 3 (by specimen) count 976."
   },
   {
    "spec": "all",
@@ -118,7 +118,7 @@
     "tetracycline": 57.1,
     "cotrimoxazole": 20
    },
-   "note": "Printed as \"Klebsiella Sp.\". Source inconsistency: this table prints 904 isolates, while Table 1 (by location) and Table 3 (by specimen) count 811.",
+   "note": "Printed as \"Klebsiella Sp.\". Reference inconsistency: this table prints 904 isolates, while Table 1 (by location) and Table 3 (by specimen) count 811.",
    "printed": {
     "amoxiclav": "Amoxicillin-Clavulanate",
     "piptazo": "Piperacillin/Tazobactam",
@@ -148,7 +148,7 @@
     "piptazo": 74.3,
     "cotrimoxazole": 100
    },
-   "note": "Printed as \"Pseudomonas\". Source inconsistency: this table prints 604 isolates, while Table 1 (by location) and Table 3 (by specimen) count 532.",
+   "note": "Printed as \"Pseudomonas\". Reference inconsistency: this table prints 604 isolates, while Table 1 (by location) and Table 3 (by specimen) count 532.",
    "printed": {
     "piptazo": "Piperacillin/Tazobactam",
     "cotrimoxazole": "Trimethoprim/Sulfamethoxazole"
@@ -177,7 +177,7 @@
     "teicoplanin": 75,
     "vancomycin": 77.8
    },
-   "note": "Printed as \"Enterococcus sp.\". Table 6 also splits the 370 isolates as inpatients 283, OPD 78, ICU 9 (Table 1 counts 262, 78 and 6). Source inconsistency: this table prints 370 isolates, while Table 1 (by location) and Table 3 (by specimen) count 346.",
+   "note": "Printed as \"Enterococcus sp.\". Table 6 also splits the 370 isolates as inpatients 283, OPD 78, ICU 9 (Table 1 counts 262, 78 and 6). Reference inconsistency: this table prints 370 isolates, while Table 1 (by location) and Table 3 (by specimen) count 346.",
    "printed": {
     "gentamicin_hl": "Gentamicin-High"
    },
@@ -204,7 +204,7 @@
     "teicoplanin": 66.7,
     "cotrimoxazole": 100
    },
-   "note": "Printed as \"Staphylococcus aureus ss. aureus\". Vancomycin printed as \"Mic Nd\" (MIC not done). Table 6 also splits the 878 isolates as inpatients 706, OPD 157, ICU 15 (Table 1 counts 610, 141 and 24). Source inconsistency: this table prints 878 isolates, while Table 1 (by location) and Table 3 (by specimen) count 775.",
+   "note": "Printed as \"Staphylococcus aureus ss. aureus\". Vancomycin printed as \"Mic Nd\" (MIC not done). Table 6 also splits the 878 isolates as inpatients 706, OPD 157, ICU 15 (Table 1 counts 610, 141 and 24). Reference inconsistency: this table prints 878 isolates, while Table 1 (by location) and Table 3 (by specimen) count 775.",
    "printed": {
     "cotrimoxazole": "Trimethoprim/Sulfamethoxazole"
    },
@@ -264,7 +264,7 @@
     "imipenem": "Impenem",
     "piptazo": "Piperacillin/Tazobactam"
    },
-   "note": "3 printed values are 0 (amoxicillin-clavulanate, cefepime, tetracycline). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
+   "note": "3 printed values are 0 (amoxicillin-clavulanate, cefepime, tetracycline). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
    "conflict": {
     "tetracycline": "the annual report prints 0 where a drug was not tested, so this 0 may mean no result: Table 5, the blood IPD row and all pus rows leave E. coli tetracycline blank, and no table of this report prints a figure above 0 for it",
     "cefepime": "the annual report prints 0 where a drug was not tested, so this 0 may mean no result: the January to June 2024 report of the same department prints cefepime 100% for blood ICU E. coli (n=4, part of this full-year stratum), which a full-year 0% contradicts",
@@ -294,7 +294,7 @@
     "piptazo": 13,
     "tetracycline": 0
    },
-   "note": "Printed as \"Klebsiella sp.\". 3 printed values are 0 (ampicillin-sulbactam, ciprofloxacin, tetracycline). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
+   "note": "Printed as \"Klebsiella sp.\". 3 printed values are 0 (ampicillin-sulbactam, ciprofloxacin, tetracycline). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
    "printed": {
     "ampsulbactam": "Ampicillin/sulbactam",
     "amoxiclav": "amoxicillin/clavulinic acid",
@@ -327,7 +327,7 @@
     "piptazo": 0,
     "tetracycline": 0
    },
-   "note": "Printed as \"Klebsiella sp.\". 11 printed values are 0 (amikacin, gentamicin, ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, ceftriaxone, ciprofloxacin, imipenem, meropenem, piperacillin-tazobactam, tetracycline). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
+   "note": "Printed as \"Klebsiella sp.\". 11 printed values are 0 (amikacin, gentamicin, ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, ceftriaxone, ciprofloxacin, imipenem, meropenem, piperacillin-tazobactam, tetracycline). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
    "printed": {
     "ampsulbactam": "Ampicillin/sulbactam",
     "amoxiclav": "amoxicillin/clavulinic acid",
@@ -392,7 +392,7 @@
     "meropenem": 0,
     "piptazo": 0
    },
-   "note": "Printed as \"Pseudomonas sp.\". 7 printed values are 0 (gentamicin, aztreonam, cefepime, ciprofloxacin, imipenem, meropenem, piperacillin-tazobactam). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
+   "note": "Printed as \"Pseudomonas sp.\". 7 printed values are 0 (gentamicin, aztreonam, cefepime, ciprofloxacin, imipenem, meropenem, piperacillin-tazobactam). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
    "printed": {
     "imipenem": "Impenem",
     "piptazo": "Piperacillin/Tazobactam"
@@ -425,7 +425,7 @@
     "piptazo": 0,
     "tetracycline": 0
    },
-   "note": "Printed as \"Burkholderia sp.\". 5 printed values are 0 (ciprofloxacin, imipenem, meropenem, piperacillin-tazobactam, tetracycline). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible. The January to June 2024 report of the same department prints ceftazidime 18.5%, ciprofloxacin 25% and meropenem 66.7% for 38 blood IPD B. cepacia isolates; this full-year row (48 isolates) cannot be reconciled with them (ceftazidime 73% is not possible if those 38 isolates are included: at most about 40%).",
+   "note": "Printed as \"Burkholderia sp.\". 5 printed values are 0 (ciprofloxacin, imipenem, meropenem, piperacillin-tazobactam, tetracycline). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible. The January to June 2024 report of the same department prints ceftazidime 18.5%, ciprofloxacin 25% and meropenem 66.7% for 38 blood IPD B. cepacia isolates; this full-year row (48 isolates) cannot be reconciled with them (ceftazidime 73% is not possible if those 38 isolates are included: at most about 40%).",
    "printed": {
     "imipenem": "Impenem",
     "piptazo": "Piperacillin/Tazobactam"
@@ -462,7 +462,7 @@
     "piptazo": 0,
     "tetracycline": 0
    },
-   "note": "Printed as \"Burkholderia sp.\". 8 printed values are 0 (gentamicin, amoxicillin-clavulanate, ceftazidime, ciprofloxacin, imipenem, meropenem, piperacillin-tazobactam, tetracycline). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible. The January to June 2024 report of the same department prints ceftazidime 41.7%, ciprofloxacin 25% and meropenem 63.6% for 28 blood ICU B. cepacia isolates and \"-\" (not tested) for amikacin, gentamicin and the other drugs; this full-year row has the same 28 isolates but none of those figures.",
+   "note": "Printed as \"Burkholderia sp.\". 8 printed values are 0 (gentamicin, amoxicillin-clavulanate, ceftazidime, ciprofloxacin, imipenem, meropenem, piperacillin-tazobactam, tetracycline). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible. The January to June 2024 report of the same department prints ceftazidime 41.7%, ciprofloxacin 25% and meropenem 63.6% for 28 blood ICU B. cepacia isolates and \"-\" (not tested) for amikacin, gentamicin and the other drugs; this full-year row has the same 28 isolates but none of those figures.",
    "printed": {
     "amoxiclav": "amoxicillin/clavulinic acid",
     "imipenem": "Impenem",
@@ -634,9 +634,9 @@
     "piptazo": "Piperacillin/Tazobactam"
    },
    "notes": {
-    "fosfomycin": "Printed 92% for 6 isolates, which cannot be produced by 6 or fewer isolates tested; checked on the page, kept as printed (source error)."
+    "fosfomycin": "Printed 92% for 6 isolates, which cannot be produced by 6 or fewer isolates tested; checked on the page, kept as printed (reference error)."
    },
-   "note": "6 printed values are 0 (gentamicin, ampicillin, amoxicillin-clavulanate, cefepime, imipenem, meropenem). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
+   "note": "6 printed values are 0 (gentamicin, ampicillin, amoxicillin-clavulanate, cefepime, imipenem, meropenem). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
    "conflict": {
     "imipenem": "the annual report prints 0 where a drug was not tested, so this 0 may mean no result: the January to June 2024 report of the same department prints imipenem 75% for urine ICU E. coli (n=4, part of this full-year stratum), which a full-year 0% contradicts",
     "meropenem": "the annual report prints 0 where a drug was not tested, so this 0 may mean no result: the January to June 2024 report of the same department prints meropenem 75% for urine ICU E. coli (n=4, part of this full-year stratum), which a full-year 0% contradicts",
@@ -692,7 +692,7 @@
     "piptazo": "Piperacillin/Tazobactam"
    },
    "notes": {
-    "ampsulbactam": "Printed 70% for 7 isolates, which cannot be produced by 7 or fewer isolates tested; checked on the page, kept as printed (source error)."
+    "ampsulbactam": "Printed 70% for 7 isolates, which cannot be produced by 7 or fewer isolates tested; checked on the page, kept as printed (reference error)."
    }
   },
   {
@@ -718,7 +718,7 @@
     "imipenem": "Impenem",
     "piptazo": "Piperacillin/Tazobactam"
    },
-   "note": "6 printed values are 0 (gentamicin, ampicillin-sulbactam, ceftazidime, ciprofloxacin, imipenem, piperacillin-tazobactam). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "6 printed values are 0 (gentamicin, ampicillin-sulbactam, ceftazidime, ciprofloxacin, imipenem, piperacillin-tazobactam). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "urine",
@@ -787,7 +787,7 @@
     "amoxiclav": "cannot be reconciled with the same hospital's January to June 2024 report (0% of 15 there), whose isolates are part of this full-year figure (67% of 30)",
     "imipenem": "cannot be reconciled with the same hospital's January to June 2024 report (20% of 15 there), whose isolates are part of this full-year figure (8% of 30)"
    },
-   "note": "3 printed values are 0 (amikacin, ampicillin-sulbactam, ciprofloxacin). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "3 printed values are 0 (amikacin, ampicillin-sulbactam, ciprofloxacin). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "urine",
@@ -817,12 +817,12 @@
     "piptazo": "Piperacillin/Tazobactam"
    },
    "notes": {
-    "fosfomycin": "Printed 70% for 6 isolates, which cannot be produced by 6 or fewer isolates tested; checked on the page, kept as printed (source error)."
+    "fosfomycin": "Printed 70% for 6 isolates, which cannot be produced by 6 or fewer isolates tested; checked on the page, kept as printed (reference error)."
    },
    "conflict": {
     "ampsulbactam": "Table 5 (all specimens) prints \"-\" (not tested) for this organism and drug, but this table prints 0; the 0 may stand for no result"
    },
-   "note": "9 printed values are 0 (amikacin, gentamicin, ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, ceftriaxone, ciprofloxacin, imipenem, meropenem). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "9 printed values are 0 (amikacin, gentamicin, ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, ceftriaxone, ciprofloxacin, imipenem, meropenem). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "urine",
@@ -891,7 +891,7 @@
     "ceftriaxone": "the annual report prints 0 where a drug was not tested, so this 0 may mean no result: Table 5 and the blood and pus tables print IR (intrinsic resistance, not tested) for Pseudomonas and ceftriaxone",
     "fosfomycin": "the annual report prints 0 where a drug was not tested, so this 0 may mean no result: no table of this report shows fosfomycin tested for Pseudomonas, and every Pseudomonas row of the urine table prints 0"
    },
-   "note": "3 printed values are 0 (ceftriaxone, ciprofloxacin, fosfomycin). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "3 printed values are 0 (ceftriaxone, ciprofloxacin, fosfomycin). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "urine",
@@ -927,7 +927,7 @@
     "fosfomycin": "the annual report prints 0 where a drug was not tested, so this 0 may mean no result: no table of this report shows fosfomycin tested for Pseudomonas, and every Pseudomonas row of the urine table prints 0",
     "imipenem": "the annual report prints 0 where a drug was not tested, so this 0 may mean no result: the January to June 2024 report of the same department prints imipenem 100% for urine ICU P. aeruginosa (n=1, part of this full-year stratum), which a full-year 0% contradicts"
    },
-   "note": "7 printed values are 0 (amikacin, gentamicin, aztreonam, cefepime, ceftriaxone, fosfomycin, imipenem). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "7 printed values are 0 (amikacin, gentamicin, aztreonam, cefepime, ceftriaxone, fosfomycin, imipenem). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "pus",
@@ -1007,10 +1007,10 @@
     "piptazo": "Piperacillin/Tazobactam"
    },
    "notes": {
-    "imipenem": "Printed 60% for 4 isolates, which cannot be produced by 4 or fewer isolates tested; checked on the page, kept as printed (source error).",
-    "meropenem": "Printed 60% for 4 isolates, which cannot be produced by 4 or fewer isolates tested; checked on the page, kept as printed (source error)."
+    "imipenem": "Printed 60% for 4 isolates, which cannot be produced by 4 or fewer isolates tested; checked on the page, kept as printed (reference error).",
+    "meropenem": "Printed 60% for 4 isolates, which cannot be produced by 4 or fewer isolates tested; checked on the page, kept as printed (reference error)."
    },
-   "note": "5 printed values are 0 (ampicillin, amoxicillin-clavulanate, cefepime, ceftriaxone, ciprofloxacin). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "5 printed values are 0 (ampicillin, amoxicillin-clavulanate, cefepime, ceftriaxone, ciprofloxacin). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "pus",
@@ -1086,7 +1086,7 @@
     "imipenem": "Impenem",
     "piptazo": "Piperacillin/Tazobactam"
    },
-   "note": "7 printed values are 0 (amikacin, gentamicin, ampicillin-sulbactam, ceftazidime, ciprofloxacin, imipenem, meropenem). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "7 printed values are 0 (amikacin, gentamicin, ampicillin-sulbactam, ceftazidime, ciprofloxacin, imipenem, meropenem). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "pus",
@@ -1149,7 +1149,7 @@
    "conflict": {
     "ampsulbactam": "Table 5 (all specimens) prints \"-\" (not tested) for this organism and drug, but this table prints 0; the 0 may stand for no result"
    },
-   "note": "4 printed values are 0 (ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, imipenem). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "4 printed values are 0 (ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, imipenem). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "pus",
@@ -1180,7 +1180,7 @@
    "conflict": {
     "ampsulbactam": "Table 5 (all specimens) prints \"-\" (not tested) for this organism and drug, but this table prints 0; the 0 may stand for no result"
    },
-   "note": "10 printed values are 0 (gentamicin, ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, ceftriaxone, ciprofloxacin, imipenem, meropenem, piperacillin-tazobactam, tetracycline). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "10 printed values are 0 (gentamicin, ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, ceftriaxone, ciprofloxacin, imipenem, meropenem, piperacillin-tazobactam, tetracycline). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "pus",
@@ -1250,7 +1250,7 @@
     "imipenem": "Impenem",
     "piptazo": "Piperacillin/Tazobactam"
    },
-   "note": "3 printed values are 0 (ceftazidime, meropenem, piperacillin-tazobactam). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "3 printed values are 0 (ceftazidime, meropenem, piperacillin-tazobactam). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "pus",
@@ -1309,7 +1309,7 @@
     "piptazo": 0,
     "tetracycline": 0
    },
-   "note": "Printed as \"Protues Mirabilis\". 8 printed values are 0 (gentamicin, ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, imipenem, meropenem, piperacillin-tazobactam, tetracycline). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
+   "note": "Printed as \"Protues Mirabilis\". 8 printed values are 0 (gentamicin, ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, imipenem, meropenem, piperacillin-tazobactam, tetracycline). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
    "printed": {
     "ampsulbactam": "Ampicillin/Salbactum",
     "amoxiclav": "Amoxicillin-Clavunate",
@@ -1383,7 +1383,7 @@
     "linezolid": 100,
     "vancomycin": 0
    },
-   "note": "Printed as \"Enterococcus Sp.\". 3 printed values are 0 (ampicillin, erythromycin, vancomycin). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
+   "note": "Printed as \"Enterococcus Sp.\". 3 printed values are 0 (ampicillin, erythromycin, vancomycin). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible.",
    "printed": {
     "gentamicin_hl": "Gentamicin-High"
    },
@@ -1430,7 +1430,7 @@
     "gentamicin": 0,
     "linezolid": 100
    },
-   "note": "Printed as \"Staphylococcus aureus ss. aureus\". 4 printed values are 0 (cefoxitin, ciprofloxacin, erythromycin, gentamicin). The source fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
+   "note": "Printed as \"Staphylococcus aureus ss. aureus\". 4 printed values are 0 (cefoxitin, ciprofloxacin, erythromycin, gentamicin). The reference fills strata without isolates with 0, so some of these zeros may stand for no result rather than 0% susceptible."
   },
   {
    "spec": "blood",
@@ -1542,7 +1542,7 @@
     "vancomycin": "printed 0, but Tables 6, 8 and 12 report vancomycin for S. aureus as not done (\"Mic Nd\", \"Not Done\"); the 0 is probably a placeholder"
    },
    "notes": {
-    "fosfomycin": "Printed 98% for 26 isolates, which cannot be produced by 26 or fewer isolates tested; checked on the page, kept as printed (source error)."
+    "fosfomycin": "Printed 98% for 26 isolates, which cannot be produced by 26 or fewer isolates tested; checked on the page, kept as printed (reference error)."
    }
   },
   {
@@ -2136,47 +2136,47 @@
   {
    "what": "Table 7, page 12: Escherichia coli OPD row (0 isolates)",
    "org": "Escherichia coli",
-   "why": "no isolates in this stratum; the source fills the row with 0 (or \"-\") as placeholders"
+   "why": "no isolates in this stratum; the reference fills the row with 0 (or \"-\") as placeholders"
   },
   {
    "what": "Table 7, page 12: Klebsiella sp. OPD row (0 isolates)",
    "org": "Klebsiella sp.",
-   "why": "no isolates in this stratum; the source fills the row with 0 (or \"-\") as placeholders"
+   "why": "no isolates in this stratum; the reference fills the row with 0 (or \"-\") as placeholders"
   },
   {
    "what": "Table 7, page 12: Pseudomonas sp. OPD row (0 isolates)",
    "org": "Pseudomonas sp.",
-   "why": "no isolates in this stratum; the source fills the row with 0 (or \"-\") as placeholders"
+   "why": "no isolates in this stratum; the reference fills the row with 0 (or \"-\") as placeholders"
   },
   {
    "what": "Table 7, page 12: Burkholderia sp. OPD row (0 isolates)",
    "org": "Burkholderia sp.",
-   "why": "no isolates in this stratum; the source fills the row with 0 (or \"-\") as placeholders"
+   "why": "no isolates in this stratum; the reference fills the row with 0 (or \"-\") as placeholders"
   },
   {
    "what": "Table 7, page 12: Acinetobacter sp. OPD row (0 isolates)",
    "org": "Acinetobacter sp.",
-   "why": "no isolates in this stratum; the source fills the row with 0 (or \"-\") as placeholders"
+   "why": "no isolates in this stratum; the reference fills the row with 0 (or \"-\") as placeholders"
   },
   {
    "what": "Table 7, page 12: Salmonella Typhi OPD row (0 isolates)",
    "org": "Salmonella Typhi",
-   "why": "no isolates in this stratum; the source fills the row with 0 (or \"-\") as placeholders"
+   "why": "no isolates in this stratum; the reference fills the row with 0 (or \"-\") as placeholders"
   },
   {
    "what": "Table 7, page 12: Salmonella Typhi ICU row (0 isolates)",
    "org": "Salmonella Typhi",
-   "why": "no isolates in this stratum; the source fills the row with 0 (or \"-\") as placeholders"
+   "why": "no isolates in this stratum; the reference fills the row with 0 (or \"-\") as placeholders"
   },
   {
    "what": "Table 11, page 16: Protues Mirabilis ICU row (0 isolates)",
    "org": "Protues Mirabilis",
-   "why": "no isolates in this stratum; the source fills the row with 0 (or \"-\") as placeholders"
+   "why": "no isolates in this stratum; the reference fills the row with 0 (or \"-\") as placeholders"
   },
   {
    "what": "Table 10, page 15: Staphylococcus aureus ss. aureus ICU row (0 isolates)",
    "org": "Staphylococcus aureus ss. aureus",
-   "why": "no isolates in this stratum; the source fills the row with 0 (or \"-\") as placeholders"
+   "why": "no isolates in this stratum; the reference fills the row with 0 (or \"-\") as placeholders"
   },
   {
    "what": "Table 2 (page 8): samples received, culture positive and priority pathogens by sample type",

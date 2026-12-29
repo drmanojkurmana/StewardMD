@@ -527,7 +527,7 @@
       mask.appendChild(video);
       var bar = doc.createElement("div"); bar.id = "krdRealBar"; bar.className = "kel-real-bar"; bar.hidden = true;
       bar.innerHTML =
-        '<div class="kel-real-row"><div class="kel-real-switch" role="group" aria-label="Image source">' +
+        '<div class="kel-real-row"><div class="kel-real-switch" role="group" aria-label="Image type">' +
         '<button type="button" class="kel-real-btn" id="krdRealSim" data-kel-real="simulated" aria-pressed="false">Simulated</button>' +
         '<button type="button" class="kel-real-btn" id="krdRealReal" data-kel-real="real" aria-pressed="true">Real</button></div>' +
         '<button type="button" class="kel-real-label" id="krdRealLabel" aria-haspopup="dialog">Real patient</button></div>' +

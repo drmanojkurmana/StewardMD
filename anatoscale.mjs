@@ -3470,7 +3470,7 @@ function createRuntime() {
               return '<button type="button" class="as-jump" data-jump-organ="' + esc(oid) + '"><span>' + esc(om.title) + "</span><small>Organs</small></button>";
             }).join("") + "</div>";
         }
-        body += '<div class="as-citation"><strong>Source:</strong> ' + esc(meta.source) + "</div>";
+        body += '<div class="as-citation"><strong>Reference:</strong> ' + esc(meta.source) + "</div>";
       }
     }
 
@@ -3490,7 +3490,7 @@ function createRuntime() {
     let html = '<div class="as-credit-block"><p>Educational reference only. Not for clinical diagnosis or patient care decisions.</p></div>';
     html += '<div class="as-sec-label">Anatomy attribution</div><div class="as-credit-block"><p>' + esc(CREDIT_ANATOMY) + '</p><p>' + esc(CREDIT_ORGANS) + "</p></div>";
     if (activeMol) {
-      html += '<div class="as-sec-label">Active structure source</div><div class="as-credit-block"><p><b>' + esc(activeMol.title) + ':</b> ' + esc(activeMol.source) + "</p></div>";
+      html += '<div class="as-sec-label">Active structure reference</div><div class="as-credit-block"><p><b>' + esc(activeMol.title) + ':</b> ' + esc(activeMol.source) + "</p></div>";
     }
     infoBodyEl.innerHTML = html;
   }

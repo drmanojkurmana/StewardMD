@@ -368,9 +368,9 @@
       ? '<div class="cme-review-note" role="note">' +
           "<strong>Requirement to be confirmed:</strong> this council entry is pending clinician verification (" +
           esc(c.hoursRequired) + " " + esc(c.unit || "credit hours") + " / " + esc(c.cycleYears) + " years). " +
-          (srcUrl ? '<a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">Check council source</a>' : "") +
+          (srcUrl ? '<a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">Check council reference</a>' : "") +
         "</div>"
-      : (srcUrl ? '<div class="cme-source-note">Source: <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(c.shortName || c.name) + "</a></div>" : "");
+      : (srcUrl ? '<div class="cme-source-note">Reference: <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(c.shortName || c.name) + "</a></div>" : "");
 
     var cryptoWarn = (st && !st.cryptoAvailable())
       ? '<div class="cme-alert" role="alert">Device encryption (WebCrypto) is unavailable here. Device-local CME storage is disabled to protect your records.</div>'

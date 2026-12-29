@@ -85,8 +85,8 @@
       if (m.stages) add("drill-" + m.id, N + " drill: " + m.title.en, "Emergency drill, " + m.stages.length + " steps, " + (LEVEL[m.level] || m.level));
       else if (m.init) add("sim-labour", N + " labour room: " + m.title.en, "Simulator settings: progress curves, oxytocin steps, scenarios");
     });
-    kind("tool").forEach(function (m) { add("tool-" + m.id, N + " calculator: " + m.title.en, (m.sources || []).length + " source" + ((m.sources || []).length === 1 ? "" : "s") + ", " + (m.examples || []).length + " worked examples"); });
-    kind("explorer").forEach(function (m) { add("explorer-" + m.id, N + " explorer: " + m.title.en, (m.sources || []).length + " sources, rules and teaching text"); });
+    kind("tool").forEach(function (m) { add("tool-" + m.id, N + " calculator: " + m.title.en, (m.sources || []).length + " reference" + ((m.sources || []).length === 1 ? "" : "s") + ", " + (m.examples || []).length + " worked examples"); });
+    kind("explorer").forEach(function (m) { add("explorer-" + m.id, N + " explorer: " + m.title.en, (m.sources || []).length + " references, rules and teaching text"); });
     if (host === "narke") {
       if (M.signals) { add("clinic-capno", "Anaesthetica clinic: capnography", "Teaching points per pattern, synthetic signals"); add("clinic-monitor", "Anaesthetica clinic: monitor reading", "Teaching points per crisis scenario, synthetic signals"); }
       return out;
@@ -159,7 +159,7 @@
     host = host || "tokos";
     var M = G[SPEC[host].models] || {}, m, rows = [], L = S.specLearn[host], bank = S.specBank[host];
     function tt(o) { return o && typeof o === "object" ? o : { en: o == null ? "" : String(o), hi: "" }; }
-    function srcs(list) { (list || []).forEach(function (x) { rows.push(["Source", x.label || x.url || String(x), ""]); }); }
+    function srcs(list) { (list || []).forEach(function (x) { rows.push(["Reference", x.label || x.url || String(x), ""]); }); }
     function bilingual(o, path, depth, out) { // every {en, hi} under o as [path, en, hi]; functions skipped, depth capped
       if (!o || typeof o !== "object" || depth > 6) return;
       if (typeof o.en === "string" && typeof o.hi === "string") { out.push([path, o.en, o.hi]); return; }
@@ -215,7 +215,7 @@
         if (c.describe) rows.push([h + ": trace", tt(c.describe).en, tt(c.describe).hi]);
         (c.points || []).forEach(function (pt) { rows.push([h, pt.en, pt.hi]); });
       });
-      Object.keys(m.SOURCES || {}).forEach(function (k) { rows.push(["Source", m.SOURCES[k].label, ""]); });
+      Object.keys(m.SOURCES || {}).forEach(function (k) { rows.push(["Reference", m.SOURCES[k].label, ""]); });
     } else if (host === "tokos" && /^clinic-(em-|ref-|tree-|antenatal$|nav$)/.test(id)) {
       var K = S.tokosClinic, refs = (K && K.refs) || {};
       function refRows(list) { (list || []).forEach(function (k) { if (refs[k]) rows.push(["Reference", refs[k].label + " " + refs[k].url, ""]); }); }
@@ -252,7 +252,7 @@
       var U = G.TOKOS_US;
       if (id === "clinic-fetal-planes") Object.keys(U.PLANES).forEach(function (k) { U.PLANES[k].points.forEach(function (pt) { rows.push([words(k), pt.en, pt.hi]); }); });
       else { U.HC_POINTS.points.forEach(function (pt) { rows.push(["Head circumference", pt.en, pt.hi]); }); U.HC_BANDS.forEach(function (b) { rows.push(["Scoring band " + b.id, "Error up to " + b.maxPct + "% of the sonographer's HC (Tokós choice, not a guideline)", ""]); }); }
-      Object.keys(U.SOURCES).forEach(function (k) { rows.push(["Source", U.SOURCES[k].label, ""]); });
+      Object.keys(U.SOURCES).forEach(function (k) { rows.push(["Reference", U.SOURCES[k].label, ""]); });
     }
     return rows;
   }
@@ -331,7 +331,7 @@
         (tokText && S.showText ? tokosTextHtml(it.id) : "") +
         '<div class="kit-grid"><label class="kit-field wide" for="rv_dec"><span class="kit-fl">Your decision</span><select id="rv_dec" class="kit-inp"><option value=""></option>' +
         DECISIONS.map(function (x) { return '<option value="' + x[0] + '"' + (d.decision === x[0] ? " selected" : "") + ">" + x[1] + "</option>"; }).join("") + "</select></label>" +
-        '<label class="kit-field wide" for="rv_comment"><span class="kit-fl">Comments (which section, what to change, with your source)</span><textarea id="rv_comment" rows="5" class="kit-inp">' + esc(d.comment || "") + "</textarea></label>" +
+        '<label class="kit-field wide" for="rv_comment"><span class="kit-fl">Comments (which section, what to change, with your reference)</span><textarea id="rv_comment" rows="5" class="kit-inp">' + esc(d.comment || "") + "</textarea></label>" +
         '<label class="kit-field" for="rv_name"><span class="kit-fl">Reviewer name</span><input id="rv_name" class="kit-inp" value="' + esc(r.name) + '"></label>' +
         '<label class="kit-field" for="rv_reg"><span class="kit-fl">Registration number' + (r.verified ? " (verified)" : "") + '</span><input id="rv_reg" class="kit-inp" value="' + esc(r.regNo) + '"' + (r.verified ? " readonly" : "") + "></label></div>" +
         '<div class="kit-row"><button type="button" class="kit-add" data-rv-act="save">' + ms("task_alt") + "Save decision</button>" + (d.decision ? '<button type="button" class="kit-clear" data-rv-act="undo">Remove my decision</button>' : "") + "</div>";

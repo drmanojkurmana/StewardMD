@@ -306,7 +306,7 @@
     var r = doseFor(d, cc);
     if (r && r.noChange) return '<div class="k-hl"><p class="k-say">' + esc(d.label) + ': <b>no renal adjustment at this CrCl.</b></p></div><p class="k-mut" style="margin:8px 0 0">From the verified dose table in the app.</p>';
     if (r && r.dose) return '<div class="k-hl"><p class="k-say">' + esc(d.label) + ': <b>' + redDose(esc(r.dose)) + '</b></p>' + (r.note ? '<p class="k-mut" style="margin:6px 0 0">' + esc(r.note) + '</p>' : "") + '</div><p class="k-mut" style="margin:8px 0 0">From the verified dose table in the app. Check before you write.</p>';
-    return '<div class="k-hl"><p class="k-say">The dose tool shows ' + esc(d.label) + "'s renal guidance for this CrCl, with its source.</p></div>";
+    return '<div class="k-hl"><p class="k-say">The dose tool shows ' + esc(d.label) + "'s renal guidance for this CrCl, with its reference.</p></div>";
   }
   function beatDose() {
     var cc = crcl(PATIENT.age, PATIENT.wt, S.scr, true), bd = band(cc), pct = Math.round((S.scr - 0.5) / (4.5 - 0.5) * 100);

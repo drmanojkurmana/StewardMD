@@ -717,7 +717,7 @@
   function getStateForStage(stage, cls) {
     stage = String(stage || '').toLowerCase();
     cls = String(cls || '');
-    if (cls.indexOf('webbusy') !== -1 || stage.indexOf('web') !== -1 || stage.indexOf('medical sources') !== -1) {
+    if (cls.indexOf('webbusy') !== -1 || stage.indexOf('web') !== -1 || stage.indexOf('medical references') !== -1) {
       if (stage.indexOf('synthesizing') !== -1 || stage.indexOf('evidence') !== -1) return 'weaving';
       if (stage.indexOf('finalizing') !== -1 || stage.indexOf('almost') !== -1) return 'composing';
       return 'searching';

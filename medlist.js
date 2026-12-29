@@ -1272,7 +1272,7 @@
 
     var header = el("div", { cls: "ml-header" });
     header.appendChild(el("h2", { cls: "ml-title", text: "Review scanned medicines" }));
-    header.appendChild(el("p", { cls: "ml-subtitle", text: "Verify each row against the source. Nothing is added until you confirm." }));
+    header.appendChild(el("p", { cls: "ml-subtitle", text: "Verify each row against the original. Nothing is added until you confirm." }));
     header.appendChild(el("div", { cls: "ml-advisory",
       text: "Extracted for review only: confirm every medicine, strength, route, and frequency. Illegible or unmapped rows need manual review." }));
     _root.appendChild(header);
@@ -1557,7 +1557,7 @@
     whyBody.appendChild(detailRow("Severity", sevLabel));
     if (finding.mechanism && finding.mechanism !== consequence) whyBody.appendChild(detailRow("Mechanism", finding.mechanism));
     if (finding.monitoring) whyBody.appendChild(detailRow("Monitoring", finding.monitoring));
-    if (finding.source) whyBody.appendChild(detailRow("Source", finding.source));
+    if (finding.source) whyBody.appendChild(detailRow("Reference", finding.source));
     if (finding.evidence) whyBody.appendChild(detailRow("Evidence", finding.evidence));
     (finding.sourceUrls || (finding.sourceUrl ? [finding.sourceUrl] : [])).forEach(function (url, index) {
       if (/^https:\/\//.test(url)) whyBody.appendChild(el("a", { text: "Read prescribing information" + (index ? " (" + (index + 1) + ")" : ""), attrs: { href: url, target: "_blank", rel: "noopener noreferrer", style: "display:block;margin-top:8px" } }));

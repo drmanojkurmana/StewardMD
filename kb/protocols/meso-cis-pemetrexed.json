@@ -50,7 +50,7 @@
     "Pemetrexed requires folic acid + vitamin B12 supplementation (Harrison line 82142) and dexamethasone rash prophylaxis.",
     "cisplatin: IV hydration and nephro-/oto-/neurotoxicity monitoring (magnesium repletion).",
     "Bevacizumab (if used): monitor blood pressure, proteinuria, and bleeding/thrombosis risk.",
-    "Carboplatin (AUC-dosed) is a source-listed alternative platinum for patients unfit for cisplatin (guideline line 774)."
+    "Carboplatin (AUC-dosed) is a reference-listed alternative platinum for patients unfit for cisplatin (guideline line 774)."
   ],
   "monitoring": [
     "CBC before each cycle",
@@ -85,7 +85,7 @@
       "dosePerUnit": 75,
       "unit": "mg/m2",
       "route": "IV (with hydration)",
-      "notes": "PLATINUM (cisplatin modeled; carboplatin is a source-listed alternative platinum per the guideline, line 774). Dose value grounded to DeVita 12th ed. line 68904 (cisplatin 75 mg/m2 plus pemetrexed 500 mg/m2 every 3 weeks). CISplatin 75 mg/m2 IV day 1 with IV hydration and nephro-/oto-/neurotoxicity precautions (DeVita line 132304 hydration; line 16606 irreversible nephro-, neuro-, ototoxicities). Mesothelioma indication for the cisplatin/pemetrexed doublet is grounded to Harrison line 82143 to 82144 and the MAPS mesothelioma trial (DeVita line 292733).",
+      "notes": "PLATINUM (cisplatin modeled; carboplatin is a reference-listed alternative platinum per the guideline, line 774). Dose value grounded to DeVita 12th ed. line 68904 (cisplatin 75 mg/m2 plus pemetrexed 500 mg/m2 every 3 weeks). CISplatin 75 mg/m2 IV day 1 with IV hydration and nephro-/oto-/neurotoxicity precautions (DeVita line 132304 hydration; line 16606 irreversible nephro-, neuro-, ototoxicities). Mesothelioma indication for the cisplatin/pemetrexed doublet is grounded to Harrison line 82143 to 82144 and the MAPS mesothelioma trial (DeVita line 292733).",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Cancer PPO 12th ed.",
@@ -112,7 +112,7 @@
       "dosePerUnit": 500,
       "unit": "mg/m2",
       "route": "IV",
-      "notes": "Source: DeVita 12th ed. line 68904 (pemetrexed 500 mg/m2 every 3 weeks). Pemetrexed 500 mg/m2 IV day 1. REQUIRES folic acid and vitamin B12 supplementation to reduce toxicity (Harrison line 82142) plus dexamethasone premedication for rash prophylaxis (standard supportive care).",
+      "notes": "Reference: DeVita 12th ed. line 68904 (pemetrexed 500 mg/m2 every 3 weeks). Pemetrexed 500 mg/m2 IV day 1. REQUIRES folic acid and vitamin B12 supplementation to reduce toxicity (Harrison line 82142) plus dexamethasone premedication for rash prophylaxis (standard supportive care).",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Cancer PPO 12th ed.",
@@ -139,7 +139,7 @@
       "dosePerUnit": 15,
       "unit": "mg/kg",
       "route": "IV",
-      "notes": "OPTIONAL add-on (the +/- in the regimen name). Source: bevacizumab 15 mg/kg every 21 days dose grounded to DeVita 12th ed. line 68586; the mesothelioma bevacizumab-plus-cisplatin/pemetrexed combination (MAPS) is grounded to DeVita line 292733 and the guideline (line 776 to 777, (Carboplatin or Cisplatin)/Pemetrexed + Bevacizumab, category 1). Bevacizumab 15 mg/kg IV day 1 every 21 days. Anti-VEGF: check for contraindications (bleeding, uncontrolled hypertension, recent surgery).",
+      "notes": "OPTIONAL add-on (the +/- in the regimen name). Reference: bevacizumab 15 mg/kg every 21 days dose grounded to DeVita 12th ed. line 68586; the mesothelioma bevacizumab-plus-cisplatin/pemetrexed combination (MAPS) is grounded to DeVita line 292733 and the guideline (line 776 to 777, (Carboplatin or Cisplatin)/Pemetrexed + Bevacizumab, category 1). Bevacizumab 15 mg/kg IV day 1 every 21 days. Anti-VEGF: check for contraindications (bleeding, uncontrolled hypertension, recent surgery).",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Cancer PPO 12th ed.",

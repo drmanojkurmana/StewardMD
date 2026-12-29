@@ -38,7 +38,7 @@
     "continue ADT to maintain castrate testosterone below 50 ng/dL (PROS-G).",
     "confirm PSMA-positive disease on PSMA-PET before treatment; an FDG PET/CT may help identify low-PSMA / non-PSMA-avid disease that derives less benefit (PROS-J, prostate line 3850).",
     "administer by an appropriately licensed nuclear-medicine facility; treatment rooms monitored for contamination; provide written radiation-safety instructions (PROS-J, prostate lines 3853 to 3855).",
-    "cycles: up to 6 treatments (source-stated up to 6; some patients receive 4 to 6)."
+    "cycles: up to 6 treatments (reference-stated up to 6; some patients receive 4 to 6)."
   ],
   "monitoring": [
     "CBC (myelosuppression) before each dose and on follow-up",
@@ -70,7 +70,7 @@
       "dosePerUnit": 200,
       "unit": "mCi",
       "route": "IV",
-      "notes": "Source: Standard Guidelines (NCCN) Prostate v6.2026, PROS-J (prostate line 3851) and Discussion (prostate line 7813). DOSE: 200 mCi (7.4 GBq) IV every 6 weeks for up to 6 treatments (VISION). UNIT NOTE: the true unit is radioactivity; unit is recorded as mCi (200 mCi = 7.4 GBq), consistent with the schema enum; the dose is source-established, so no field is set to VERIFY. Radioligand: no ISMP tall-man form. Administer by an appropriately licensed facility with gamma-radiation-safety precautions; post-treatment SPECT/PET can be used to monitor PSMA expression for adaptive dosing (PROS-J, prostate line 3852).",
+      "notes": "Reference: Standard Guidelines (NCCN) Prostate v6.2026, PROS-J (prostate line 3851) and Discussion (prostate line 7813). DOSE: 200 mCi (7.4 GBq) IV every 6 weeks for up to 6 treatments (VISION). UNIT NOTE: the true unit is radioactivity; unit is recorded as mCi (200 mCi = 7.4 GBq), consistent with the schema enum; the dose is reference-established, so no field is set to VERIFY. Radioligand: no ISMP tall-man form. Administer by an appropriately licensed facility with gamma-radiation-safety precautions; post-treatment SPECT/PET can be used to monitor PSMA expression for adaptive dosing (PROS-J, prostate line 3852).",
       "provenance": {
         "layer": "guideline",
         "source": "Standard Guidelines (NCCN), Prostate Cancer",

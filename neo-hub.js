@@ -21,7 +21,7 @@
   function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
 
   var D = G.document, FL = function () { return G.SMD_NEO_FLAGS; };
-  var VER = "neo3-ui5";
+  var VER = "neo3-ui5-refw1";
   var TOOLS = [], root = null, cur = "home", curOpts = null, editing = false;
 
   function on() { return !!(FL() && FL().on()); }
@@ -55,7 +55,7 @@
   /* Licence fix (licneo): the app shows our own-words summary (`text`), never the verbatim
    * source quote (`quote` stays in the data file as internal provenance for validate.mjs).
    * Where no summary exists yet, the screen says so plainly instead of quoting the source. */
-  var SRC_PENDING = "Our own-words summary of this source is being prepared. The cited source details are shown below.";
+  var SRC_PENDING = "Our own-words summary of this reference is being prepared. The cited reference details are shown below.";
   function srcLine(doc, item) {
     if (!doc || !item || !item.src) return "";
     var s = (doc.sources || {})[item.src] || {};
@@ -238,7 +238,7 @@
   };
   var GROUPS = ["Medicines", "Fluids and feeding", "Check and chart", "Procedures"];
   function homeHtml() {
-    var ts = visibleTools(), h = '<div class="nh-intro">Newborn and NICU tools in one place. Add the baby above once, then pick a tool. Every number shows where it comes from. Written with AI from published sources, not yet checked by a neonatologist. Always double-check.</div>';
+    var ts = visibleTools(), h = '<div class="nh-intro">Newborn and NICU tools in one place. Add the baby above once, then pick a tool. Every number shows where it comes from. Written with AI from published references, not yet checked by a neonatologist. Always double-check.</div>';
     GROUPS.concat(["Other"]).forEach(function (g) {
       var mine = ts.filter(function (t) { return (FRIENDLY[t.id] ? FRIENDLY[t.id].g : "Other") === g; }); if (!mine.length) return;
       h += '<div class="nh-sec">' + esc(g) + '</div><div class="nh-tools">' + mine.map(function (t) { return '<button type="button" class="nh-tool" data-tool="' + esc(t.id) + '"><span class="material-symbols-rounded" aria-hidden="true">' + esc(t.icon || "child_care") + "</span>" + esc(t.title) + "<small>" + esc(t.sub || "") + "</small></button>"; }).join("") + "</div>";
@@ -246,7 +246,7 @@
     return h + glossaryHtml();
   }
   function glossaryHtml() {
-    var G2 = [["GA (gestational age)", "Weeks of pregnancy when the baby was born. A baby born at 34 weeks 5 days counts as 34 weeks."], ["PNA (postnatal age)", "How old the baby is now, in days or hours since birth."], ["Day of life", "The first 24 hours is day 1."], ["PMA (corrected age)", "Weeks at birth plus age now. A baby born at 30 weeks who is 2 weeks old is 32 weeks PMA."], ["GIR", "How much sugar the drip gives, in mg per kg per minute."], ["TSB", "Total serum bilirubin, the jaundice blood test."], ["mL/h", "Pump rate: millilitres per hour."], ["Draft", "Written with AI from the source shown, not yet approved by a neonatologist."]];
+    var G2 = [["GA (gestational age)", "Weeks of pregnancy when the baby was born. A baby born at 34 weeks 5 days counts as 34 weeks."], ["PNA (postnatal age)", "How old the baby is now, in days or hours since birth."], ["Day of life", "The first 24 hours is day 1."], ["PMA (corrected age)", "Weeks at birth plus age now. A baby born at 30 weeks who is 2 weeks old is 32 weeks PMA."], ["GIR", "How much sugar the drip gives, in mg per kg per minute."], ["TSB", "Total serum bilirubin, the jaundice blood test."], ["mL/h", "Pump rate: millilitres per hour."], ["Draft", "Written with AI from the reference shown, not yet approved by a neonatologist."]];
     return '<details class="nh-card nh-gloss"><summary>What do these words mean?</summary><dl>' + G2.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + "</dl></details>";
   }
   var API = null;

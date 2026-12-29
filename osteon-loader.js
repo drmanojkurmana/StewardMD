@@ -4,7 +4,7 @@
    On for everyone (PUBLIC below). Kill switch: localStorage smd_osteon = "0", or ?osteon=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "ost1";
+  var V = "ost1-refw1";
   var PUBLIC = true; // the module ships only when the owner says so; its cards stay marked as a draft until an orthopaedic surgeon signs off
   var CSS = ["specialty.css", "specialty-real.css", "osteon.css"];
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",

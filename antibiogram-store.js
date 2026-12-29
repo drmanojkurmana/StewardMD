@@ -21,7 +21,7 @@
  * ======================================================================================== */
 (function () {
   "use strict";
-  var ABG_V = "cf3668260f3d";
+  var ABG_V = "60ccb9231aac";
   var R = window.ABG_RULES;
   var ACT = { k: "keep", i: "intrinsic", h: "hide", x: "suppress", c: "caution" };
   var LOCAL_KEY = "smd_abg_local";
@@ -732,7 +732,7 @@
   function csv(t, labels) {
     var q = function (x) { x = x == null ? "" : String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
     var info = exportInfo(t, labels && labels.scope), lines = [];
-    [["Antibiogram exported from StewardMD", "decision support; verify against the source"], ["Source", info.source], ["Period", info.period], ["Citation", info.citation],
+    [["Antibiogram exported from StewardMD", "decision support; verify against the reference"], ["Reference", info.source], ["Period", info.period], ["Citation", info.citation],
       ["Specimen", info.specimen], ["Setting", info.setting], ["Figures", info.measure], ["Data version", info.version], ["Exported", info.exported],
       ["Key", "IR = intrinsic resistance; a value ending in * failed a data check" + (t.pooled ? " or comes from fewer than 3 institutions" : "") + " and is shown for reference only (see Checks below); blank = not reported, not relevant to the specimen, or not shown"]]
       .forEach(function (kv) { lines.push(kv.map(q).join(",")); });

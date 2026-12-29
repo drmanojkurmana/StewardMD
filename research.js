@@ -3664,7 +3664,7 @@
     rob: "Risk of Bias", data: "Data", run: "Run", grade: "GRADE",
     manuscript: "Manuscript", checklist: "Checklist", ready: "Submit",
     ipd: "IPD", credits: "Credits", institution: "Institution",
-    templates: "Templates", journals: "Journals", sources: "Data sources",
+    templates: "Templates", journals: "Journals", sources: "Databases",
     topic: "Find a thesis topic",
     timeline: "Thesis timeline",
     thesis: "Thesis", "thesis-auto": "Make paper", "thesis-type": "Paper type", "thesis-journal": "Journal",
@@ -3901,7 +3901,7 @@
       action: { label: "Back to my project", fallback: "studies" }
     },
     sources: {
-      name: "Data sources and licences",
+      name: "Databases and licences",
       do: "See which public databases ResearchMD searches, what is sent to each one, their licence terms, and which companies process your data.",
       eg: "",
       gloss: "",
@@ -5139,7 +5139,7 @@
         title_length: "Title length (character and word count of the headline)",
         tables_figures: "Tables and figures limit (number of displays and illustrations)",
         tables_figures_count: "Tables and figures limit (number of displays and illustrations)",
-        reference_count: "Reference count (number of cited sources)",
+        reference_count: "Reference count (number of cited papers)",
         reference_style: "Reference style consistency (Vancouver numbered vs author-year citation format)",
         run_tokens: "Analysis token resolution (all computed statistical figures verified)",
         tokens_resolved: "Analysis token resolution (all computed statistical figures verified)",

@@ -102,7 +102,7 @@
           '<label class="rec-check"><input id="recNew" type="checkbox"' + (rc.newLesions ? " checked" : "") + '> New lesion(s) present</label>' +
         '</div>' +
         '<div id="recResult">' + resultHtml() + '</div>' +
-        '<div class="oh-ctx-note">Reference calculation only (RECIST 1.1). Confirm target-lesion selection, measurability and node rules against the source. Not an order or a diagnosis.</div>' +
+        '<div class="oh-ctx-note">Reference calculation only (RECIST 1.1). Confirm target-lesion selection, measurability and node rules against the reference. Not an order or a diagnosis.</div>' +
       '</div>';
     var base = el.querySelector("#recBase"), cur = el.querySelector("#recCur"), nad = el.querySelector("#recNadir"), nw = el.querySelector("#recNew");
     function repaint() { var box = el.querySelector("#recResult"); if (box) box.innerHTML = resultHtml(); }

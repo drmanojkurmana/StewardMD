@@ -268,7 +268,7 @@
     var h = [];
     h.push('<div class="rmd-studies-screen rmd-sources-screen">');
     h.push('<div class="rmd-studies-topbar"><div class="rmd-topbar-left"><div class="rmd-topbar-proj-info">');
-    h.push('<h2 class="rmd-topbar-proj-title">Data sources and licences</h2>');
+    h.push('<h2 class="rmd-topbar-proj-title">Databases and licences</h2>');
     if (project && project.title) h.push('<span class="rmd-badge rmd-badge-soft">' + esc(project.title) + '</span>');
     h.push('</div></div></div>');
 
@@ -298,7 +298,7 @@
 
     h.push('<div class="rmd-card">');
     h.push('<h3 class="rmd-card-heading">Credit lines and retrieval dates</h3>');
-    h.push('<p class="rmd-muted" style="margin:0">Screens that show literature results also show the credit line each source requires, and the date the results were retrieved when the screen knows it. The credit lines are the exact wording the database terms ask for.</p>');
+    h.push('<p class="rmd-muted" style="margin:0">Screens that show literature results also show the credit line each database requires, and the date the results were retrieved when the screen knows it. The credit lines are the exact wording the database terms ask for.</p>');
     h.push('</div>');
 
     h.push('<div class="rmd-card">');

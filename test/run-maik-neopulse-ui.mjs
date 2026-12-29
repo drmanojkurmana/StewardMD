@@ -425,7 +425,7 @@ try {
       netLen: window.__netCalls.length
     });
   `));
-  ok(noTrustState.hasCard && /No trusted web source found, so I did not guess\./.test(noTrustState.txt), "No-trusted shows plain no-guess card (got: " + noTrustState.txt + ")");
+  ok(noTrustState.hasCard && /No trusted web reference found, so I did not guess\./.test(noTrustState.txt), "No-trusted shows plain no-guess card (got: " + noTrustState.txt + ")");
   ok(noTrustState.llamaLen === 0, "No-trusted makes ZERO Llama.generate calls (no guessing)");
   ok(noTrustState.btnText === "Answer from MaiK's own knowledge", "Button has exact label (got: " + noTrustState.btnText + ")");
   ok(noTrustState.btnH >= 44 && noTrustState.btnW >= 44, `Fallback button >=44px target (${noTrustState.btnW}x${noTrustState.btnH})`);
@@ -492,7 +492,7 @@ try {
       llamaLen: window.__llamaCalls.length
     });
   `));
-  ok(errCard.llamaLen === 0 && errCard.hasBtn && /No trusted web source found, so I did not guess\./.test(errCard.txt), "Search error shows no-guess card with zero auto Llama calls");
+  ok(errCard.llamaLen === 0 && errCard.hasBtn && /No trusted web reference found, so I did not guess\./.test(errCard.txt), "Search error shows no-guess card with zero auto Llama calls");
   ok(errCard.disc === "On-device \u00b7 NeoPulse found no web source", "Search error footer says 'On-device · NeoPulse found no web source'");
 
   // 8. Attached image skips web + shows one-line notice
@@ -685,7 +685,7 @@ try {
     var last = b[b.length - 1];
     return JSON.stringify({ txt: last ? last.textContent : "" });
   `));
-  ok(!repRes.txt.includes("875") && /500 mg/.test(repRes.txt) && /Shown from the source text to keep numbers exact\./.test(repRes.txt),
+  ok(!repRes.txt.includes("875") && /500 mg/.test(repRes.txt) && /Shown from the reference text to keep numbers exact\./.test(repRes.txt),
     "Check failure replaces streamed text with cleaned source + exact-numbers line (got: " + repRes.txt.slice(0, 220) + ")");
 
   console.log(fails === 0 ? "\nALL GREEN: NeoPulse UI harness passed" : `\n${fails} FAILED`);

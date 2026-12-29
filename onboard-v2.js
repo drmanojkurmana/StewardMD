@@ -60,7 +60,7 @@
     "abx.change": "Protocols name the guideline and year they come from, and physician-signed Clinical Bulletins say what changed.",
     "abx": "You get the guideline choice with local resistance data beside it.",
     "dose.check": "Every dose shows the renal and weight adjustment with the working, so you can check it rather than trust it.",
-    "dose.slow": "Search the drug, enter weight and creatinine, and the adjusted dose comes back with its source.",
+    "dose.slow": "Search the drug, enter weight and creatinine, and the adjusted dose comes back with its reference.",
     "dose": "Doses come with the adjustment and the working shown.",
     "read": "Use the ECG and anatomy atlases at the bedside, with MaiK cloud answers when you want a second check.",
     "notes.paper": "Dictate on the ward and MaiK Scribe drafts the summary. You edit and sign it.",
@@ -69,8 +69,8 @@
     "opd": "Your OPD queue, notes and prescriptions in one place.",
     "docs.paper": "Certificates, consent and referral letters fill from your profile and registration. You check and sign.",
     "docs": "Prescriptions and certificates fill from your profile. You check and sign.",
-    "guide.change": "Clinical Bulletins are signed by physicians and say what changed and where the source is.",
-    "guide": "Protocols name their source and year, and Clinical Bulletins flag what changed.",
+    "guide.change": "Clinical Bulletins are signed by physicians and say what changed and where the reference is.",
+    "guide": "Protocols name their reference and year, and Clinical Bulletins flag what changed.",
     "logbook.paper": "Log a case on your phone in the NMC PGMER-2023 format your guide verifies.",
     "logbook": "Your NMC PG eLogbook, on your phone, in the format your guide verifies.",
     "exam.examclose": "You get a daily plan sized to the days left, with revision that comes back just before you forget.",
@@ -622,7 +622,7 @@
       (S.job === "exam" ? '<div class="ob2-mut" style="margin-bottom:4px">A real number you will use on the wards</div>' : "") + pre +
       '<div style="font-weight:700">E. coli in urine, ' + esc(sm.label) + '</div>' +
       '<div class="ob2-big">Nitrofurantoin: ' + sm.pct + '% susceptible</div>' +
-      '<div class="ob2-mut">' + fmtN(sm.n) + ' isolates, ' + sm.sources + (sm.sources === 1 ? " source" : " sources") + (years(sm) ? ", " + years(sm) : "") + '.</div>' +
+      '<div class="ob2-mut">' + fmtN(sm.n) + ' isolates, ' + sm.sources + (sm.sources === 1 ? " reference" : " references") + (years(sm) ? ", " + years(sm) : "") + '.</div>' +
       '<button class="ob2-tbtn" data-a="sampletap" style="padding:0;color:var(--o-acc)">See the full antibiogram</button></div>';
   }
   function roleLine() {

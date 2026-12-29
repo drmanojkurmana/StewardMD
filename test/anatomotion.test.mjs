@@ -151,7 +151,7 @@ test('facts: 50 upper limb, 50 lower limb, 24 trunk and 45 head and neck muscles
   const cn = FACTS.muscles.filter((m) => /CN (V3|VII)/.test(m.nerve));
   assert.equal(cn.length, 23); assert.ok(cn.every((m) => !m.roots), 'cranial nerve muscles carry no Roots row');
   const mjs = read('anatomotion.mjs');
-  assert.ok(mjs.includes('Main blood supply') && mjs.includes('<b>References</b>') && !mjs.includes('Sources: '), 'Main blood supply label and References About');
+  assert.ok(mjs.includes('Main blood supply') && mjs.includes('<b>References</b>') && !mjs.includes('References: '), 'Main blood supply label and References About');
   const text = JSON.stringify(FACTS) + read('anatomotion.mjs') + read('anatomotion.css');
   assert.ok(!/\u2014/.test(text), 'no em-dash');
   assert.ok(!/gemini/i.test(text), 'no Gemini');

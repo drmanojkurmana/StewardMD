@@ -8855,7 +8855,7 @@
       b.addEventListener("click", function(){
         var pt=(window.ICU_STATE && ICU_STATE.patient)||{};
         var r=fillFields(c, {}, photo(), { age:pt.age, sex:pt.sex, src:"Imported" }); run();
-        body.innerHTML='<div class="mc-af-note"><div class="mc-af-note-h">'+mcIco("camera")+' From imported report'+(photoName()?' · '+esc(photoName()):'')+'</div>'+afNoteRows(r)+'<div class="mc-af-verify">'+mcIco("warn")+' Verify against the source report before relying on the result.</div></div>';
+        body.innerHTML='<div class="mc-af-note"><div class="mc-af-note-h">'+mcIco("camera")+' From imported report'+(photoName()?' · '+esc(photoName()):'')+'</div>'+afNoteRows(r)+'<div class="mc-af-verify">'+mcIco("warn")+' Verify against the reference report before relying on the result.</div></div>';
       });
     }
     function pick(p){
@@ -9081,7 +9081,7 @@
     main.innerHTML=h;
     var v=readValuesSafe(c);
     det.innerHTML=breakdownHTML(c, v, out)+   // the verdict line above already carries the full interpretation
-      '<div class="mc-score-actions"><button type="button" class="mc-copy-btn" id="mcCopy_'+c.id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Copy result</span></button>'+(c.ref?'<div class="mc-score-src">Source: '+esc(c.ref)+'</div>':"")+'</div>';
+      '<div class="mc-score-actions"><button type="button" class="mc-copy-btn" id="mcCopy_'+c.id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span>Copy result</span></button>'+(c.ref?'<div class="mc-score-src">Reference: '+esc(c.ref)+'</div>':"")+'</div>';
     card.classList.add("mc-score-done");
     var cp=document.getElementById("mcCopy_"+c.id);
     if(cp) cp.addEventListener("click", function(){
@@ -9130,7 +9130,7 @@
       var srcEl=document.querySelector('[data-src-for="'+inp.id+'"]');
       if(srcEl) srcEl.textContent=srcLabel;
     });
-    if(noteEl) noteEl.innerHTML='<div class="mc-af-note"><div class="mc-af-note-h">Auto-filled: verify each value</div><div>Filled '+filled+' of '+total+'. Source: '+esc(srcLabel)+'.</div></div>';
+    if(noteEl) noteEl.innerHTML='<div class="mc-af-note"><div class="mc-af-note-h">Auto-filled: verify each value</div><div>Filled '+filled+' of '+total+'. Reference: '+esc(srcLabel)+'.</div></div>';
     if(run) run(false);
     return { filled:filled, total:total };
   }
@@ -9150,7 +9150,7 @@
         '<button class="mc-calc-btn'+(_resultCb&&id===_resultCbId?" mc-use":"")+'" id="mcCalc_'+id+'">'+(_resultCb&&id===_resultCbId?"Use this result":"Calculate")+'</button>'+
         '<button type="button" class="mc-reset-btn" id="mcReset_'+id+'">Reset</button>'+
         '<div class="mc-result" id="mcRes_'+id+'"></div>'+
-        (c.draft?'<div class="mc-draft">Draft: AI-drafted from the cited source, not yet clinician-approved.</div>':"")+
+        (c.draft?'<div class="mc-draft">Draft: AI-drafted from the cited reference, not yet clinician-approved.</div>':"")+
         (c.ref?'<div class="mc-ref">'+mcIco("book")+' <b>Reference:</b> '+esc(c.ref)+'</div>':"")+
         (c.srcHtml||"")+
       '</div>'+
@@ -9253,7 +9253,7 @@
       '<div class="mc-inputs">'+inputHTML(c)+'</div>'+
       '<button class="mc-calc-btn" id="mcCalc_'+id+'">Calculate</button>'+
       '<div class="mc-result" id="mcRes_'+id+'"></div>'+
-      (c.draft?'<div class="mc-draft">Draft: AI-drafted from the cited source, not yet clinician-approved.</div>':"")+
+      (c.draft?'<div class="mc-draft">Draft: AI-drafted from the cited reference, not yet clinician-approved.</div>':"")+
       (c.ref?'<div class="mc-ref">'+mcIco("book")+' <b>Reference:</b> '+esc(c.ref)+'</div>':"")+
       (c.srcHtml||"");
     function run(fromBtn){

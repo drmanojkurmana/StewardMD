@@ -161,7 +161,7 @@
       // flaky network must not tell a surgeon their patient is unwritable.
       return { canWrite: true, willCreate: false, reason: "", note: "" };
     }
-    return { canWrite: false, reason: "Unknown patient source." };
+    return { canWrite: false, reason: "Unknown patient record." };
   }
 
   function describe(link) {

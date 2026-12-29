@@ -435,7 +435,7 @@
     var out = [];
     if (pkg && Array.isArray(pkg.sources) && pkg.sources.length) {
       for (var i = 0; i < pkg.sources.length; i++) {
-        out.push({ id: Number(pkg.sources[i].n) || (i + 1), title: String(pkg.sources[i].title || "Source"), passages: [] });
+        out.push({ id: Number(pkg.sources[i].n) || (i + 1), title: String(pkg.sources[i].title || "Reference"), passages: [] });
       }
     } else if (Array.isArray(fallbackTitles) && fallbackTitles.length) {
       for (var j = 0; j < fallbackTitles.length; j++) {
@@ -718,7 +718,7 @@
   function classifySectionHeading(rawHeading) {
     var clean = String(rawHeading || "").replace(/^\s*#{1,6}\s+/, "").replace(/\*\*|__|\x60/g, "").replace(/:\s*$/, "").trim();
     if (/^(?:danger\s+signs?|red\s+flags?)$/i.test(clean)) return { kind: "danger", title: "Danger signs" };
-    if (/^not\s+in\s+our\s+sources$/i.test(clean)) return { kind: "general", title: "Not in our sources" };
+    if (/^not\s+in\s+our\s+(?:sources|references)$/i.test(clean)) return { kind: "general", title: "Not in our references" };
     if (/^(?:direct\s+)?answer$/i.test(clean)) return { kind: "answer", title: "Answer" };
     if (/^check\s+first$/i.test(clean)) return { kind: "check", title: "Check first" };
     if (/^(?:(?:next|management)\s+)?steps$/i.test(clean)) return { kind: "steps", title: "Steps" };

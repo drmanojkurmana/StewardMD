@@ -137,8 +137,8 @@ test("the header disclaimer tells the truth in each state, and never says 'no so
 
   assert.notEqual(on, off, "the disclaimer must change with the switch");
   assert.match(on, /Knowledge Base/i, "connected: names the Knowledge Base");
-  assert.doesNotMatch(on, /no sources/i, "connected: must not claim it read nothing");
-  assert.match(off, /no sources/i, "disconnected: says plainly that nothing was read");
+  assert.doesNotMatch(on, /no references/i, "connected: must not claim it read nothing");
+  assert.match(off, /no references/i, "disconnected: says plainly that nothing was read");
   assert.doesNotMatch(off, /Knowledge Base/i, "disconnected: must not imply the KB was used");
 });
 

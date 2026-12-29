@@ -88,7 +88,7 @@
       (b.applies_to ? '<p class="smd-bl-row"><b>Applies to:</b> ' + fmt(esc(b.applies_to)) + "</p>" : "") +
       '<p class="smd-bl-row smd-bl-in' + (ind[1] ? " " + ind[1] : "") + '"><b>In India:</b> ' + esc(ind[0]) + "</p>" +
       (ev ? '<p class="smd-bl-row"><b>Evidence:</b> ' + esc(ev) + "</p>" : "") +
-      '<p class="smd-bl-row"><b>Source:</b> ' + src + "</p>" +
+      '<p class="smd-bl-row"><b>Reference:</b> ' + src + "</p>" +
       '<p class="smd-bl-sig">' + sig + "</p>" +
       '<p class="smd-bl-foot">Check your local protocol before acting.</p>' +
       indiaAccess(b) +

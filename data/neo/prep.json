@@ -8,7 +8,7 @@
   "by": null,
   "date": null
  },
- "_conventions": "Concentrations: when a source writes 'X unit/mL' the per-mL field (per_ml, final_per_ml, final_max_per_ml) is left out and means 1 mL; it is present only when the source states another volume (e.g. 0.1 mg/0.1 mL). Solution presentations give v in vol_ml total. Powder presentations have no vol_ml (vial size is not drug volume). market US = FDA label; no Indian (IN) presentations were found in the StewardMD catalogue.",
+ "_conventions": "Concentrations: when a reference writes 'X unit/mL' the per-mL field (per_ml, final_per_ml, final_max_per_ml) is left out and means 1 mL; it is present only when the reference states another volume (e.g. 0.1 mg/0.1 mL). Solution presentations give v in vol_ml total. Powder presentations have no vol_ml (vial size is not drug volume). market US = FDA label; no Indian (IN) presentations were found in the StewardMD catalogue.",
  "sources": {
   "prep-acetaminophen": {
    "title": "Acetaminophen FDA label (set id 9744d804-2857-47ef-a27a-bca27db9394c, version 5, effective 20231101)",
@@ -860,8 +860,8 @@
      "add_ml": 10,
      "final_v": 100,
      "final_unit": "mg",
-     "note": "Approximate; table columns interleaved in source text, pairing 1 g with 100 mg/mL inferred from column order",
-     "text": "Add 10 mL Sterile Water for Injection (IV) to the 1 g vial to give about 100 mg per mL. Approximate; table columns interleaved in source text, pairing 1 g with 100 mg/mL inferred from column order.",
+     "note": "Approximate; table columns interleaved in reference text, pairing 1 g with 100 mg/mL inferred from column order",
+     "text": "Add 10 mL Sterile Water for Injection (IV) to the 1 g vial to give about 100 mg per mL. Approximate; table columns interleaved in reference text, pairing 1 g with 100 mg/mL inferred from column order.",
      "src": "prep-ceftazidime",
      "quote": "Intravenous 1 gram vial 2 gram vial 10 10 10.8 To obtain a dose of 1 g, withdraw 10 mL from the vial following reconstitution. 11.5 To obtain a dose of 2 g, withdraw 11.5 mL from the vial following reconstitution. 100 170"
     },
@@ -872,8 +872,8 @@
      "add_ml": 10,
      "final_v": 170,
      "final_unit": "mg",
-     "note": "Approximate; table columns interleaved in source text, pairing 2 g with 170 mg/mL inferred from column order",
-     "text": "Add 10 mL Sterile Water for Injection (IV) to the 2 g vial to give about 170 mg per mL. Approximate; table columns interleaved in source text, pairing 2 g with 170 mg/mL inferred from column order.",
+     "note": "Approximate; table columns interleaved in reference text, pairing 2 g with 170 mg/mL inferred from column order",
+     "text": "Add 10 mL Sterile Water for Injection (IV) to the 2 g vial to give about 170 mg per mL. Approximate; table columns interleaved in reference text, pairing 2 g with 170 mg/mL inferred from column order.",
      "src": "prep-ceftazidime",
      "quote": "Intravenous 1 gram vial 2 gram vial 10 10 10.8 To obtain a dose of 1 g, withdraw 10 mL from the vial following reconstitution. 11.5 To obtain a dose of 2 g, withdraw 11.5 mL from the vial following reconstitution. 100 170"
     },

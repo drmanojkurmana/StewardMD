@@ -129,7 +129,7 @@ function footer(o) {
     : '';
   return '<tr><td style="padding:36px 32px 40px;text-align:center;font-family:' + FONT + ';font-size:12px;line-height:1.6;color:' + LIGHT + '">' +
     (o.marketing && o.unsub ? button("Unsubscribe", o.unsub, { color: "#e8e8ed", margin: "0 auto 22px" }).replace('color:#fff', 'color:' + INK).replace('font-size:16px', 'font-size:13px').replace('padding:13px 26px', 'padding:9px 18px') : "") +
-    '<div>' + why + 'StewardMD is clinical decision support for registered clinicians. It is an educational aid: verify every recommendation and dose against the primary source and your own judgement.</div>' +
+    '<div>' + why + 'StewardMD is clinical decision support for registered clinicians. It is an educational aid: verify every recommendation and dose against the primary reference and your own judgement.</div>' +
     '<div style="margin-top:14px">' + links.join(' &nbsp;&middot;&nbsp; ') + '</div>' +
     '<div style="margin-top:14px">' + COMPANY + ' &nbsp;&middot;&nbsp; <a href="' + APP + '" style="color:' + LIGHT + ';text-decoration:none">stewardmd.in</a><br>Copyright &copy; ' + new Date().getFullYear() + ' ' + COMPANY + '. All rights reserved.</div>' +
     '</td></tr>';

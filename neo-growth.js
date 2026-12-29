@@ -153,9 +153,9 @@
   function rxOut(A, doc) {
     if (!doc) return A.noData("primitive reflexes");
     /* Licence fix (licneo): show the own-words `text`, never the source quote; say so plainly when pending. */
-    function part(t, x) { if (!x) return ""; var txt = (typeof x.text === "string" && x.text.replace(/\s/g, "")) ? x.text : "Our own-words summary of this source is being prepared."; return '<div class="nh-work" style="font-family:inherit"><b>' + A.esc(t) + ":</b> " + A.esc(txt) + "</div>" + A.srcLine(doc, x); }
+    function part(t, x) { if (!x) return ""; var txt = (typeof x.text === "string" && x.text.replace(/\s/g, "")) ? x.text : "Our own-words summary of this reference is being prepared."; return '<div class="nh-work" style="font-family:inherit"><b>' + A.esc(t) + ":</b> " + A.esc(txt) + "</div>" + A.srcLine(doc, x); }
     return (doc.reflexes || []).map(function (r) {
-      return "<details class=\"nh-row\"><summary><b>" + A.esc(r.name) + "</b></summary>" + part("Elicit", r.elicit) + part("Response", r.response) + part("Appears", r.appears) + part("Disappears", r.disappears) + part("Abnormal", r.abnormal) + ((r.alt || []).length ? "<details><summary>Other sources disagree</summary>" + r.alt.map(function (a) { return part(a.topic || "Also", a); }).join("") + "</details>" : "") + "</details>";
+      return "<details class=\"nh-row\"><summary><b>" + A.esc(r.name) + "</b></summary>" + part("Elicit", r.elicit) + part("Response", r.response) + part("Appears", r.appears) + part("Disappears", r.disappears) + part("Abnormal", r.abnormal) + ((r.alt || []).length ? "<details><summary>Other references disagree</summary>" + r.alt.map(function (a) { return part(a.topic || "Also", a); }).join("") + "</details>" : "") + "</details>";
     }).join("") + ((doc.missing || []).length ? A.note("Not on file: " + doc.missing.map(function (m) { return m.name || m; }).join(", "), "info") : "");
   }
 

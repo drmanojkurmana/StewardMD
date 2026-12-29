@@ -605,8 +605,8 @@
 
     var reviewNote = summary.unreviewed
       ? "<div class=\"note\">Requirement to be confirmed: this council entry is marked ai_drafted and has not yet been confirmed by a clinician." +
-        (src ? " Source: <a href=\"" + escHtml(src) + "\">" + escHtml(src) + "</a>." : "") + "</div>"
-      : (src ? "<div class=\"meta\">Council source: <a href=\"" + escHtml(src) + "\">" + escHtml(src) + "</a></div>" : "");
+        (src ? " Reference: <a href=\"" + escHtml(src) + "\">" + escHtml(src) + "</a>." : "") + "</div>"
+      : (src ? "<div class=\"meta\">Council reference: <a href=\"" + escHtml(src) + "\">" + escHtml(src) + "</a></div>" : "");
 
     return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
       "<title>CME/CPD Summary Report</title>" +

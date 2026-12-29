@@ -1451,10 +1451,10 @@
       return '<div class="abg-empty"><div class="abg-empty-ic">' + abIco("trend") + '</div><b>Antibiogram unavailable</b><p>The susceptibility dataset has not loaded yet, or this profile has no antibiogram. Reopen this screen in a moment.</p></div>';
 
     var curId = (window.HOSPITAL && window.HOSPITAL.current) ? window.HOSPITAL.current().id : "ICMR";
-    var h = '<div class="abg-srcbar"><label class="abg-srclab">Source</label>' +
-      '<select class="abg-srcsel" id="abgSrc" aria-label="Antibiogram source">' + sourceOptions(curId) + '</select></div>';
+    var h = '<div class="abg-srcbar"><label class="abg-srclab">Reference</label>' +
+      '<select class="abg-srcsel" id="abgSrc" aria-label="Antibiogram reference">' + sourceOptions(curId) + '</select></div>';
 
-    h += '<div class="abg-warn"><b>' + (src.dated ? "Dated source." : (src.composite ? "Regional best-of composite." : "Reference data.")) + '</b> ' + esc(src.source || "") +
+    h += '<div class="abg-warn"><b>' + (src.dated ? "Dated reference." : (src.composite ? "Regional best-of composite." : "Reference data.")) + '</b> ' + esc(src.source || "") +
       (src.note ? ': ' + esc(src.note) : '') + ' <b>Shown as % of isolates resistant.</b> Tap any organism for microbiology and AMR profile, or any antibiotic to view prescribing details in the Drug Database.</div>';
 
     var orgs = src.org || {};
@@ -1479,7 +1479,7 @@
             '<span class="abg-dr-n">' + esc(drugName) + '</span>' +
             '<span class="abg-dr-link-arrow">↗</span>' +
           '</button>' +
-          (v.src ? ' <i class="abg-prov" title="tap for source">' + abIco("info") + '</i>' : '');
+          (v.src ? ' <i class="abg-prov" title="tap for reference">' + abIco("info") + '</i>' : '');
         if (s == null) {
           h += '<span class="abg-dr-q">' + esc(v.q || "not reported") + '</span>';
         } else {
@@ -1799,7 +1799,7 @@
         if (pr && !e.target.closest(".abg-dr-n-btn")) {
           var src = abgData(), o = src && src.org && src.org[pr.getAttribute("data-org")];
           var c = o && o.d && o.d[pr.getAttribute("data-drug")];
-          if (c && c.src) toast(drugLabel(pr.getAttribute("data-drug")) + " · " + pr.getAttribute("data-org") + ": source: " + srcLabel(c.src));
+          if (c && c.src) toast(drugLabel(pr.getAttribute("data-drug")) + " · " + pr.getAttribute("data-org") + ": reference: " + srcLabel(c.src));
           return;
         }
       }

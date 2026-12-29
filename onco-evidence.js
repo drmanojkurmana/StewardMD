@@ -143,7 +143,7 @@
   function regimenCol(clsExtra, heading, d) {
     return '<div class="oev-ua-col' + clsExtra + '"><div class="oev-ua-col-h">' + esc(heading) + "</div>" +
       descRow("Regimen", d.name) + descRow("Drugs", (d.drugs || []).join(", ")) +
-      descRow("Version", d.version) + descRow("Source", d.source) + "</div>";
+      descRow("Version", d.version) + descRow("Reference", d.source) + "</div>";
   }
 
   // renderUpdateAvailable(protocol, guidelineEntry): the UPDATE AVAILABLE overlay. Shows BOTH the current
@@ -178,8 +178,8 @@
   // clinical-review-required and selection is ALWAYS null: divergence is never auto-reconciled here.
   function _divergenceModel(entry) {
     entry = entry || {};
-    var sources = (entry.sources || []).map(function (s) { s = s || {}; return { name: s.name || "Unknown source", version: s.version == null ? null : s.version, value: s.value }; });
-    var difference = entry.note || sources.map(function (s, i) { return "Source " + (i + 1) + " (" + s.name + "): " + (s.value == null ? "not stated" : String(s.value)); }).join("; ");
+    var sources = (entry.sources || []).map(function (s) { s = s || {}; return { name: s.name || "Unknown reference", version: s.version == null ? null : s.version, value: s.value }; });
+    var difference = entry.note || sources.map(function (s, i) { return "Reference " + (i + 1) + " (" + s.name + "): " + (s.value == null ? "not stated" : String(s.value)); }).join("; ");
     return { field: entry.field || "", sources: sources, difference: difference, note: entry.note || "", resolution: "clinical-review-required", reviewRequired: true, selection: null };
   }
 
@@ -190,14 +190,14 @@
     var m = _divergenceModel(entry);
     var srcRows = m.sources.map(function (s, i) {
       var v = (s.version ? " v" + s.version : "");
-      return '<div class="oev-div-src"><span class="oev-div-src-k">Source ' + (i + 1) + "</span><span class=\"oev-div-src-v\">" + esc(s.name + v + ": " + (s.value == null ? "not stated" : String(s.value))) + "</span></div>";
+      return '<div class="oev-div-src"><span class="oev-div-src-k">Reference ' + (i + 1) + "</span><span class=\"oev-div-src-v\">" + esc(s.name + v + ": " + (s.value == null ? "not stated" : String(s.value))) + "</span></div>";
     }).join("");
     var selBtns = m.sources.map(function (s, i) {
       return '<button class="oev-div-btn" data-onco-ev="divergence-select" data-field="' + esc(m.field) + '" data-src-index="' + i + '">Record: prefer ' + esc(s.name) + "</button>";
     }).join("");
     return '<section class="oev-div"><div class="oev-div-h">EVIDENCE DIVERGENCE</div>' +
       '<div class="oev-div-field">Field: ' + esc(m.field || "not specified") + "</div>" +
-      '<div class="oev-div-sources">' + (srcRows || '<div class="oev-empty">No sources recorded.</div>') + "</div>" +
+      '<div class="oev-div-sources">' + (srcRows || '<div class="oev-empty">No references recorded.</div>') + "</div>" +
       '<div class="oev-div-diff"><span class="oev-div-diff-k">Difference</span> ' + esc(m.difference || "not described") + "</div>" +
       '<div class="oev-div-review">Clinical review required</div>' +
       '<div class="oev-div-select">' + selBtns + "</div>" +

@@ -768,7 +768,7 @@
     if (idx >= state.progress.length) { state.phase = "done"; render(); return; }
     var p = state.progress[idx];
     p.status = "reading";
-    p.text = "Reading abstract & open-access sources...";
+    p.text = "Reading abstracts & open-access papers...";
     render();
     var body = { items: [pickId(p.item)], outcome: outcome };
     SMD.api.request("POST", "/v1/projects/" + state.pid + "/studies/auto-add", body)

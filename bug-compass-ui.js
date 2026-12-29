@@ -849,13 +849,13 @@
     var groups = {}, order = [];
     scopes.forEach(function (s) {
       if (sq && s.label.toLowerCase().indexOf(sq) === -1 && (s.group || "").toLowerCase().indexOf(sq) === -1) return;
-      var g = s.group || "Sources";
+      var g = s.group || "References";
       if (!groups[g]) { groups[g] = []; order.push(g); }
       groups[g].push(s);
     });
 
     if (!order.length) {
-      return '<div class="bc-set-group"><div class="bc-scope-empty">No data sources match "' + esc(state.scopeSearch) + '".</div></div>';
+      return '<div class="bc-set-group"><div class="bc-scope-empty">No data references match "' + esc(state.scopeSearch) + '".</div></div>';
     }
     return order.map(function (g) {
       return '<div class="bc-scope-grp">' +
@@ -929,7 +929,7 @@
           '<h4 class="bc-set-hdr" id="bcSettingsScopeLbl">Pick a hospital or region</h4>' +
           '<div class="bc-search-wrap bc-scope-search">' +
             '<span class="bc-search-ic">' + ICONS.search + '</span>' +
-            '<input type="search" id="bcScopeSearch" class="bc-search-in" placeholder="Filter India pooled, region, or hospital" value="' + esc(state.scopeSearch) + '" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Filter data sources" />' +
+            '<input type="search" id="bcScopeSearch" class="bc-search-in" placeholder="Filter India pooled, region, or hospital" value="' + esc(state.scopeSearch) + '" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Filter data references" />' +
             '<button type="button" id="bcScopeSearchClr" class="bc-search-clr" data-bc="clear-scope-search" aria-label="Clear filter"' + (sq ? '' : ' hidden') + '>' + ICONS.close + '</button>' +
           '</div>' +
           '<div class="bc-scope-list" id="bcScopeList" role="radiogroup" aria-labelledby="bcSettingsScopeLbl">' + renderScopeListInner(ctx) + '</div>' +

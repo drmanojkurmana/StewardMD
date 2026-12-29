@@ -30,7 +30,7 @@
   "histology": "malignant pleural mesothelioma (epithelioid, biphasic, or sarcomatoid; largest benefit in biphasic/sarcomatoid histology)",
   "premedications": [],
   "supportiveCare": [
-    "6-week (42-day) cycle: nivolumab 3 mg/kg every 2 weeks (or 360 mg flat every 3 weeks) plus ipilimumab 1 mg/kg every 6 weeks. CheckMate 743 treated up to 2 years; exact stopping rule (2-year cap) is not printed in the provided corpus and should be confirmed clinically. Source: DeVita 12th ed. lines 33121 to 33124, 292972.",
+    "6-week (42-day) cycle: nivolumab 3 mg/kg every 2 weeks (or 360 mg flat every 3 weeks) plus ipilimumab 1 mg/kg every 6 weeks. CheckMate 743 treated up to 2 years; exact stopping rule (2-year cap) is not printed in the provided corpus and should be confirmed clinically. Reference: DeVita 12th ed. lines 33121 to 33124, 292972.",
     "Monitor for immune-related adverse events from dual checkpoint blockade (higher irAE rate than single-agent): thyroid/endocrine, hepatic, pneumonitis, colitis, dermatologic, hypophysitis.",
     "Nivolumab and hyaluronidase-nvhy subcutaneous injection is NOT approved for concurrent use with IV ipilimumab (guideline footnote f, line 810)."
   ],
@@ -60,7 +60,7 @@
       "dosePerUnit": 3,
       "unit": "mg/kg",
       "route": "IV",
-      "notes": "Source: DeVita 12th ed. lines 33121 to 33124, which state that in mesothelioma or NSCLC nivolumab is given at 3 mg/kg every 2 weeks OR 360 mg (flat) every 3 weeks, combined with ipilimumab 1 mg/kg every 6 weeks (CheckMate 743 regimen). Modeled here as nivolumab 3 mg/kg IV every 2 weeks (days 1, 15, 29 within a 42-day / 6-week cycle). SOURCE-STATED ALTERNATIVE: nivolumab 360 mg flat every 3 weeks (basis flat, days 1 and 22 of the 42-day cycle).",
+      "notes": "Reference: DeVita 12th ed. lines 33121 to 33124, which state that in mesothelioma or NSCLC nivolumab is given at 3 mg/kg every 2 weeks OR 360 mg (flat) every 3 weeks, combined with ipilimumab 1 mg/kg every 6 weeks (CheckMate 743 regimen). Modeled here as nivolumab 3 mg/kg IV every 2 weeks (days 1, 15, 29 within a 42-day / 6-week cycle). Reference-STATED ALTERNATIVE: nivolumab 360 mg flat every 3 weeks (basis flat, days 1 and 22 of the 42-day cycle).",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Cancer PPO 12th ed.",
@@ -86,7 +86,7 @@
       "dosePerUnit": 1,
       "unit": "mg/kg",
       "route": "IV",
-      "notes": "Source: DeVita 12th ed. lines 33121 to 33124. Ipilimumab 1 mg/kg IV every 6 weeks (day 1 of the 42-day / 6-week cycle), combined with nivolumab, in mesothelioma (CheckMate 743).",
+      "notes": "Reference: DeVita 12th ed. lines 33121 to 33124. Ipilimumab 1 mg/kg IV every 6 weeks (day 1 of the 42-day / 6-week cycle), combined with nivolumab, in mesothelioma (CheckMate 743).",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Cancer PPO 12th ed.",

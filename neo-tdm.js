@@ -65,7 +65,7 @@
     var AE = doc.aminoglycoside_ei || {}, NG = AE.neonatal_gentamicin || {}, esc = A.esc, h = "";
     var rules = (NG.nice || []).filter(function (x) { return x.id === "trough-target"; })[0];
     var g = gentTrough(S.trough, S.doses, rules);
-    if (g) { h += '<div class="nh-row"><div class="nh-lbl">Trough</div><div class="nh-val" style="font-size:20px">' + esc(num(S.trough) + " mg/L: " + (g.ok ? "below" : "not below") + " " + g.target + " mg/L") + "</div>" + (g.ok ? "" : '<div class="nh-note">Adjust the dose interval as the source says.</div>') + A.srcLine(doc, rules) + "</div>"; }
+    if (g) { h += '<div class="nh-row"><div class="nh-lbl">Trough</div><div class="nh-val" style="font-size:20px">' + esc(num(S.trough) + " mg/L: " + (g.ok ? "below" : "not below") + " " + g.target + " mg/L") + "</div>" + (g.ok ? "" : '<div class="nh-note">Adjust the dose interval as the reference says.</div>') + A.srcLine(doc, rules) + "</div>"; }
     var pk = (NG.nice || []).filter(function (x) { return x.id === "peak-low"; })[0], pv = num(S.peak);
     if (pk && pv != null) h += '<div class="nh-row"><div class="nh-lbl">Peak</div><div class="nh-work" style="font-family:inherit">' + esc(pv < pk.peak_lt.v ? "Below " + pk.peak_lt.v + " mg/L: " + pk.label : "Not below " + pk.peak_lt.v + " mg/L.") + "</div>" + A.srcLine(doc, pk) + "</div>";
     h += "<details open><summary>Neonatal gentamicin monitoring on file</summary>" + (NG.nice || []).concat(NG.fda || []).map(function (x) { return '<div class="nh-work" style="font-family:inherit">' + esc(x.label || "") + "</div>" + A.srcLine(doc, x); }).join("") + "</details>";

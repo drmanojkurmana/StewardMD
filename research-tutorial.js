@@ -1688,7 +1688,7 @@
         }
       },
       search: {
-        ask: "Type a plain topic in Quick Search and click Search All Sources, OR click Enter & Show Me.",
+        ask: "Type a plain topic in Quick Search and click Search All Databases, OR click Enter & Show Me.",
         why: "Searching PubMed, Europe PMC, and Crossref in one box prevents missed evidence.",
         sel: '#rmd_topic_q, [data-rmd="topic-search"]',
         autoDo: function (body) {
@@ -1699,7 +1699,7 @@
             var addAll = D.querySelector('[data-rmd="topic-add-all"]');
             if (addAll) addAll.click();
           }, 220);
-          return "Searched all 3 live online sources and queued papers directly into Screening.";
+          return "Searched all 3 live online databases and queued papers directly into Screening.";
         }
       },
       screening: {
@@ -1723,7 +1723,7 @@
         }
       },
       extract: {
-        ask: "Verify the extracted event counts (4/123 vs 11/139) with their source quote, or click Enter & Show Me.",
+        ask: "Verify the extracted event counts (4/123 vs 11/139) with their quote from the paper, or click Enter & Show Me.",
         why: "Attesting every extracted number with a verbatim PDF quote prevents data-entry errors in meta-analysis.",
         sel: '[data-rmd="extract-verify-all"], [data-rmd="extract-save"]',
         autoDo: function () {
@@ -1731,7 +1731,7 @@
           sb2.stepsDone.extract = true;
           saveSandbox(proj.id, sb2);
           if (SMD.refreshScreen) SMD.refreshScreen();
-          return "Verified extracted 2x2 trial counts with source quotes.";
+          return "Verified extracted 2x2 trial counts with quotes from the papers.";
         }
       },
       rob: {

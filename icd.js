@@ -429,7 +429,7 @@
           (g(d, "chapter") ? '<div class="icd-card-ch">Chapter ' + esc(d.chapter) + '</div>' : "") +
         '</div>' +
         '<button type="button" class="r2-btn r2-primary" data-r2="copy">Copy code and name</button>' +
-        '<div class="icd-src">Source: WHO ' + esc(g(d, "system")) + ' public reference release. Classification reference data, no patient information.</div>';
+        '<div class="icd-src">Reference: WHO ' + esc(g(d, "system")) + ' public reference release. Classification reference data, no patient information.</div>';
     }
     return banner + '<div class="icd-dhead">' +
         '<div class="icd-dcode">' + esc(g(d, "code")) + '<span class="icd-card-sys">' + esc(g(d, "system")) + '</span>' +
@@ -437,7 +437,7 @@
         '<div class="icd-dname">' + esc(g(d, "title")) + '</div>' +
         (g(d, "chapter") ? '<div class="icd-card-ch">Chapter/category ' + esc(d.chapter) + '</div>' : "") +
       '</div>' +
-      '<div class="icd-src">Source: WHO ' + esc(g(d, "system")) + ' public reference release. Non-PHI classification reference data.</div>';
+      '<div class="icd-src">Reference: WHO ' + esc(g(d, "system")) + ' public reference release. Non-PHI classification reference data.</div>';
   }
   function openDetail(id) {
     if (splitOn() && root.querySelector("#icdResults")) { openDetailSplit(id); return; }

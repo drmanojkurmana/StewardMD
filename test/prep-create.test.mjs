@@ -669,7 +669,7 @@ test("re-register: an already-done chunk is re-sent first, else the first chunk"
 });
 
 test("deck-not-started message says the source is gone and the questions stay for practice", () => {
-  assert.equal(PC.MSG["deck-not-started"], "The source for this deck is gone from this phone, so no more questions can be added. What you made is safe: practise it below.");
+  assert.equal(PC.MSG["deck-not-started"], "The material for this deck is gone from this phone, so no more questions can be added. What you made is safe: practise it below.");
   assert.equal(PC.canRetry("deck-not-started"), false);
 });
 

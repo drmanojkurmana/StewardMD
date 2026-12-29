@@ -384,7 +384,7 @@ export function renderRefHtml(entry, opts = {}) {
       `<p class="lead">${esc(view.lead)}</p>` +
       view.detailHtml +
       `<section class="panel" aria-labelledby="source-heading">` +
-        `<h2 id="source-heading">Source and review</h2>` +
+        `<h2 id="source-heading">Reference and review</h2>` +
         `<p class="provenance"><strong>Citation:</strong> ${esc(item.citation)}</p>` +
         `<p class="provenance" style="margin-top:8px"><strong>Last reviewed:</strong> ${esc(item.lastReviewed)}</p>` +
       `</section>` +
