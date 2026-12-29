@@ -40,6 +40,8 @@ body:not(.dark):not(.v3-dark) .tok-root { --tkx-fsh: #0369a1; --tkx-lh: #a15c07;
 
 /* the frame: the original SVG, a light plate in both themes */
 .tok-root .tkx-fig { aspect-ratio: 2 / 1; border-radius: 14px; overflow: hidden; background: #f5f0e6; }
+.tok-root .tkx-fig-pic { display: grid; grid-template-columns: 1fr 1fr; background: #f6f2e7; }
+.tok-root .tkx-fig-pic img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: cover; }
 .tok-root .tkx-fig svg { display: block; width: 100%; height: 100%; }
 .tok-root .tkx-fig-sk, .tok-root .tkx-sk { background: var(--sp-s1); }
 .tok-root .tkx-sk { height: 220px; border-radius: 14px; }

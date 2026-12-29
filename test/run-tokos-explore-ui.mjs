@@ -89,7 +89,7 @@ try {
 
   /* ---- mechanism ---- */
   await click('[data-act=exopen][data-x="mechanism"]');
-  ok(await until(`return !!document.querySelector('.tkx[data-tkx=mechanism] .tkx-fig svg [data-part]');`), "mechanism: the original SVG frame is inlined");
+  ok(await until(`var i=document.querySelectorAll('.tkx[data-tkx=mechanism] .tkx-fig-pic img'); return i.length===2 && i[0].naturalWidth===800 && i[1].naturalWidth===800;`), "mechanism: LOT opens on the painted pair");
   ok(await text(".tkx-meta .tkx-lv") === "MBBS" && await text(".tkx-meta .tkx-draft") === "AI draft, awaiting specialist review", "level and AI-draft review mark shown");
   ok(await ev(`return !!document.querySelector('.tkx-src ol.tkx-refs li a[href^="https://"]');`) === true, "sources listed with links");
   ok(await until(`return !!document.querySelector('.tkx [data-act=lesson][data-l="ob3-mechanism"]');`), "Learn this links the mechanism lesson from the index");
@@ -102,7 +102,6 @@ try {
   ok(await until(`return /Descent/.test(document.getElementById("tkxMvH").textContent) && document.querySelector('[data-act=tkxmgo][aria-current=step]').getAttribute("data-v")==="1";`), "Next steps to Descent");
   await click('[data-act=tkxmgo][data-v="3"]');
   ok(await until(`return /Internal rotation/i.test(document.getElementById("tkxMvH").textContent) && /90 degrees/.test(document.querySelector(".tkx-turn").textContent);`), "internal rotation from LOT turns the occiput 90 degrees");
-  await until(`return !!document.querySelector('.tkx-fig svg');`);
   await click('[data-act=tkxmpart][data-v="occiput"]');
   ok(await until(`return !!document.querySelector('.tkx-fig [data-part=occiput].tkx-hl') && document.querySelector('[data-act=tkxmpart][data-v=occiput]').getAttribute("aria-pressed")==="true";`), "a part chip highlights that part in the picture");
   await ev(`document.querySelector('[data-act=tkxmstep][data-v="1"]').focus(); return 1;`);

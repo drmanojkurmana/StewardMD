@@ -87,6 +87,14 @@
   ];
   var FRAME_FILES = ["01-engagement", "02-descent", "03-flexion", "04-internal-rotation", "05-extension", "06-restitution", "07-external-rotation", "08-expulsion"];
   MOVEMENTS.forEach(function (m, i) { m.order = i + 1; m.file = FRAME_DIR + FRAME_FILES[i] + ".svg"; });
+  /* Painted pictures (made with an AI image tool, not yet checked by an obstetrician) exist for one course only: a head that
+     engages in LOT, turns forward to OA and restitutes to the mother's left. Every other course keeps the drawn frames. */
+  var PICTURE_START = "LOT";
+  function pictures(start, i, opts) {
+    if (start !== PICTURE_START || (opts && opts.persistentOP) || !MOVEMENTS[i]) return null;
+    var p = FRAME_DIR + "pictures/" + (i + 1);
+    return { side: p + "-side.webp", below: p + "-below.webp" };
+  }
 
   /* ACOG station: the pelvis above and below the ischial spines is divided into fifths at 1 cm intervals; 0 is the
      level of the spines, +5 is the head visible at the introitus. */
@@ -159,13 +167,14 @@
     review: "ai_drafted",
     notes: {
       sevenOrEight: { en: "Textbooks list seven movements (engagement, descent, flexion, internal rotation, extension, external rotation, expulsion) and treat restitution as part of external rotation. This explorer shows restitution as its own step so the turn back can be seen.", hi: "किताबें सात movements गिनती हैं (engagement, descent, flexion, internal rotation, extension, external rotation, expulsion) और restitution को external rotation का हिस्सा मानती हैं। यहाँ restitution को अलग कदम दिखाया गया है ताकि वापस घूमना दिखे।" },
-      sideView: { en: "The left picture is a side view drawn as if the occiput were anterior, the usual textbook view, so that flexion and extension can be seen. The right picture is the view from below and shows the true position of the occiput.", hi: "बायाँ चित्र side view है जिसे occiput anterior मानकर बनाया गया है (आम textbook view), ताकि flexion और extension दिखें। दायाँ चित्र नीचे से देखा गया दृश्य है और occiput की असली स्थिति दिखाता है।" },
+      sideView: { en: "The left picture is a side view drawn as if the occiput were anterior, the usual textbook view, so that flexion and extension can be seen. In the painted pictures this holds for movements 1 to 3; from movement 4 their side view shows the real turn. The right picture is the view from below and shows the true position of the occiput.", hi: "बायाँ चित्र side view है जिसे occiput anterior मानकर बनाया गया है (आम textbook view), ताकि flexion और extension दिखें। रंगीन चित्रों में यह बात movement 1 से 3 पर लागू है; movement 4 से उनका side view असली घुमाव दिखाता है। दायाँ चित्र नीचे से देखा गया दृश्य है और occiput की असली स्थिति दिखाता है।" },
       viewFromBelow: { en: "View from below: the front of the mother is at the top and the mother's left is on the right of the picture.", hi: "नीचे से दृश्य: माँ का सामने का हिस्सा ऊपर है और माँ का बायाँ हिस्सा चित्र के दाईं ओर है।" },
+      painted: { en: "The painted pictures were made with an AI image tool and still need an obstetrician's check. Choose a part, or another start position, to see the drawn diagram.", hi: "रंगीन चित्र AI image tool से बने हैं और obstetrician की जाँच अभी बाकी है। आरेख देखने के लिए कोई हिस्सा या दूसरी शुरुआती स्थिति चुनें।" },
       estimate: { en: "Pictures are diagrams, not to scale.", hi: "चित्र केवल आरेख हैं, पैमाने के अनुसार नहीं।" }
     },
     frameDir: FRAME_DIR,
     positions: POSITIONS, positionOrder: ORDER_POS, parts: PARTS, movements: MOVEMENTS,
-    stationScale: STATION, station: station, rotation: rotation, sequence: sequence, nearestPosition: nearestPos,
+    stationScale: STATION, station: station, rotation: rotation, sequence: sequence, nearestPosition: nearestPos, pictures: pictures,
     movement: function (id) { for (var i = 0; i < MOVEMENTS.length; i++) if (MOVEMENTS[i].id === id) return MOVEMENTS[i]; return null; }
   };
 });

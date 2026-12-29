@@ -451,7 +451,7 @@
         }
       } catch (e) {}
       page.appendChild(h("div", { "class": "fc-sum" }, [
-        pill(c.red + " urgent", ESC.red), pill(c.orange + " review", ESC.orange), pill(c.green + " on track", ESC.green)
+        pill(c.red + " urgent", ESC.red), pill(c.orange + " review", ESC.orange), c.yellow ? pill(c.yellow + " watch", ESC.yellow) : null, pill(c.green + " on track", ESC.green)
       ]));
       // The two primary actions sit on ONE row: they are siblings, not a sequence, and stacking
       // them pushed the recovery board (the actual content of this screen) below the fold.
