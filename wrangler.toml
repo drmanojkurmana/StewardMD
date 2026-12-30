@@ -110,6 +110,9 @@ bucket_name = "stewardmd-offline"
 # DPDP §8(7) storage limitation: auto-erase a FollowCare episode 7 days after it is
 # recovered/closed (active follow-ups are never touched; see functions/_followcare_dispatch.js).
 [vars]
+# Cloudflare caps a Pages Function at 128 text bindings (these vars + dashboard secrets). At 130 every production
+# deploy failed (2026-12-29..31). Vars whose value equals the code default are left out: MAIK_CACHE_VERSION ("1"),
+# FOUNDING_SEATS (500), PGLOG_VERIFY_BASE (https://stewardmd.in). Remove one before adding one.
 # PrepNucleus MaiK modules (functions/_prep-qgen.js) set NO vars here on purpose: production is at Cloudflare's limit
 # of 128 text bindings (vars + secrets; 133 failed the 640190c deploy). The secret ANTHROPIC_API_KEY switches it on;
 # code defaults: 3 modules a day, 30 questions a module, $5 a day for all students, Author = drmanojkurmana@gmail.com.
@@ -140,7 +143,6 @@ FOLLOWCARE_MSG_CHANNEL = "whatsapp"
 # Never caches case/PHI answers. Bump MAIK_CACHE_VERSION to invalidate the whole cache after a
 # prompt/model/KB change. Set "0" to disable instantly.
 MAIK_ANSWER_CACHE = "1"
-MAIK_CACHE_VERSION = "1"
 # MaiK cite-or-abstain: "1" makes the model ground+cite and say "verify / not certain" instead of
 # confidently guessing. Set "0" to revert to the prior prompt exactly.
 MAIK_ABSTAIN = "1"
@@ -189,7 +191,6 @@ CREDIT_CONVERSION = "0.5"            # buy ₹50 credits → ₹25 of AI allowan
 FOUNDING_AI_GRANT_INR = "120"
 FOUNDING_AI_REFILL_INR = "120"
 FOUNDING_DAILY_CAP_INR = "0.01"      # ~0 free daily allowance → founding AI draws the annual pool
-FOUNDING_SEATS = "500"
 # Anti-sharing device lock: "1" enforces the signed-in-device limit (1/tier, Co-Resident + Physician Pro 2;
 # override per role via DEVICE_LIMIT_<ROLE>). "0"/unset = record-only, no eviction. Clinic limits per role
 # are code defaults (Pro 2, Physician 4, Physician Pro 6; override via CLINIC_LIMIT_<ROLE>).
@@ -211,7 +212,6 @@ DEVICE_LOCK_ON = "0"
 # ROTATION IS EFFECTIVELY PERMANENT: the digest is derived from the key, so changing it makes every
 # code ever issued read as TAMPERED. Rotate only in response to an actual key compromise, and expect
 # to re-issue certificates.
-PGLOG_VERIFY_BASE = "https://stewardmd.in"
 RESEARCH_CONTACT_EMAIL = "support@stewardmd.in"
 # AI_COST_CAP_ON intentionally UNSET → the rupee cost cap + founding pool stay INERT until go-live.
 
