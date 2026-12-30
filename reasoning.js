@@ -6904,6 +6904,14 @@
     } catch (e) {}
     return Promise.resolve(base);
   }
+  // The native stream is an XHR, which app-check-init.js does not cover (it wraps fetch only), and /api/ai refuses a
+  // request without the token since 2026-12-22. Without this every native stream got a 403 and fell back to the
+  // whole-answer fetch: no words for 10+ s. Same 4 s wait as the fetch wrapper; no token sends it unchanged.
+  function withAppCheck(h) {
+    var ac = window.SMD_APPCHECK && window.SMD_APPCHECK.getToken;
+    if (typeof ac !== "function" || h["X-Firebase-AppCheck"]) return h;
+    return raceTimeout(ac(false), 4000, null).then(function (t) { if (t) h["X-Firebase-AppCheck"] = t; return h; });
+  }
   function aiOn() { try { var v = localStorage.getItem("smd_ai"); return v === null ? true : v === "1"; } catch (e) { return true; } }   // default ON for Pro (promo = all users); server gates non-Pro. Off only if user explicitly disabled.
   // Bound any network await so a request that NEVER settles can't hang MaiK forever. On the native
   // app, CapacitorHttp proxies fetch and does NOT honour AbortController, so the AbortController-based
@@ -7512,7 +7520,7 @@
         // 12 s, not 9: the client budget must sit OUTSIDE the server's 10 s connect window, else a slow but
         // healthy first token aborted here and fallback() paid for the same answer twice (cost audit 2026-10-02).
         var NX_FIRST = 12000, NX_STALL = 14000, NX_TOTAL = 30000;   // server: connect 10s, idle 12s
-        return aiHeaders().then(function (h) {
+        return aiHeaders().then(withAppCheck).then(function (h) {
           return new Promise(function (resolve) {
             var xhr = new XHRc(), idx = 0, acc = "", nbuf = "", sawDone = false, sawStalled = false, sawCut = false, doneSentences = null, doneNames = null, doneProofSources = null, doneFollowups = null, sawUnsupported = null, sawTierInfo = null, sawTierNote = null, doneStrength = null, doneConflicts = null, sawCite2Proof = false, donePickedProtocols = null, donePickedConditions = null, fin = false, nt = null;
             function settle(v) { if (fin) return; fin = true; if (nt) { clearTimeout(nt); nt = null; } resolve(v); }

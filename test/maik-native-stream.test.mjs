@@ -111,3 +111,12 @@ test("resume re-warms the resolver, so the first tap is not the failing one", ()
   assert.match(src, /catch\(function \(\) \{\}\)|catch\(function \(\)\{\}\)|\.catch\(function \(\) \{\}\)/,
     "fire and forget - the warm-up must never surface an error of its own");
 });
+
+test("REGRESSION: the native stream XHR carries the App Check token (10+ s wait, 2026-12-30)", () => {
+  // /api/ai answers 403 without X-Firebase-AppCheck; app-check-init.js wraps fetch, not XHR.
+  assert.match(SRC, /aiHeaders\(\)\.then\(withAppCheck\)\.then\(function \(h\) \{\s*return new Promise\(function \(resolve\) \{\s*var xhr = new XHRc\(\)/);
+  const fn = SRC.slice(SRC.indexOf("function withAppCheck"), SRC.indexOf("function withAppCheck") + 400);
+  assert.match(fn, /SMD_APPCHECK/);
+  assert.match(fn, /raceTimeout\(ac\(false\), 4000, null\)/, "a slow attestation must not hang the answer");
+  assert.match(fn, /X-Firebase-AppCheck/);
+});
