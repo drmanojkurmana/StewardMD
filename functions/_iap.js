@@ -7,7 +7,8 @@
  * it NEVER returns valid:true without a real store confirmation (no fake grants).
  *
  * OWNER PROVISIONING (then the seams below become live):
- *   Google Play: env GOOGLE_PLAY_SA_JSON (service-account JSON) + GOOGLE_PLAY_PACKAGE (in.stewardmd.app).
+ *   Google Play: env GOOGLE_PLAY_SA_JSON (service-account JSON); GOOGLE_PLAY_PACKAGE is optional, default in.stewardmd.app
+ *   (left unset: Pages is at its 128-binding cap).
  *   Apple:       env APPLE_ASC_KEY (.p8 contents) + APPLE_ASC_KEY_ID + APPLE_ASC_ISSUER + APPLE_BUNDLE_ID.
  * Plus a native billing plugin on the client (Play Billing / StoreKit) that makes the purchase and POSTs the
  * token/transaction to /api/billing/iap/verify. See docs/native-only-lock.md.
@@ -57,7 +58,7 @@ export function appleCfg(env) {
 }
 
 export function iapConfigured(env, platform) {
-  if (platform === "google") return !!(env && env.GOOGLE_PLAY_SA_JSON && env.GOOGLE_PLAY_PACKAGE);
+  if (platform === "google") return !!(env && env.GOOGLE_PLAY_SA_JSON);
   if (platform === "apple") { const a = appleCfg(env); return !!(a.key && a.keyId && a.issuer && a.bundleId); }
   return false;
 }
@@ -93,7 +94,7 @@ async function playAccessToken(env, fetchFn) {
 }
 
 function playBase(env) {
-  return "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/" + encodeURIComponent(env.GOOGLE_PLAY_PACKAGE) + "/purchases/";
+  return "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/" + encodeURIComponent(env.GOOGLE_PLAY_PACKAGE || "in.stewardmd.app") + "/purchases/";
 }
 
 // Google Play: every ResearchMD product is a subscription (the Thesis pass is a 12-month prepaid plan), checked
