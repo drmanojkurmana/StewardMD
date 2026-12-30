@@ -710,7 +710,7 @@
       })).then(checkOne).then(function () { updateDiag(); paintDisc(); });
     }
     function autoDownload() {
-      if (!hasW || !autoDownloadOK()) return;
+      if (!hasW || !autoDownloadOK() || livePick()) return;   // a live model is in use: no big download it does not need
       wantKeys().forEach(function (key) {
         if (inst[key] || !WHISPER_MB(key)) return;
         if (key === ONE_MODEL && readyFor(dictLang) && !onWifiForSure()) {   // dictation works already: never spend mobile data on the better voice
@@ -722,15 +722,18 @@
         if (android && key === whisperModel("en") && dictLang === "en") return;
         var label = "Getting the voice model for this " + noun + " ready";
         function show(v) {
+          if (livePick()) return;   // Mini or V2 Live was picked meanwhile: this line would hide its own message
           dlNote = label + ", " + Math.round((v || 0) * 100) + "%";
           if (root && quietLine() !== null) setHint(dlNote);
         }
         show(_dlPct[key] || 0);
         ensureModel(key, show).then(function () {
-          inst[key] = true; dlNote = "";
+          inst[key] = true; if (livePick()) return;
+          dlNote = "";
           if (root && quietLine() !== null) setHint("Voice model ready.");
           updateDiag(); paintDisc();
         }, function () {
+          if (livePick()) return;
           dlNote = "";
           if (root && quietLine() !== null) setHint("");
         });
@@ -771,13 +774,16 @@
         force = null;                      // a new model gets a fresh try
         if (LIVE[md] && LIVE[md].api()) {
           var lv = LIVE[md];
+          // Only the model still picked may write the line under the mic (a quick change from Mini to V2 Live left Mini's words there).
+          var say = function (note, hint) { if (livePick() !== lv) return; dlNote = note; if (quietLine() !== null) setHint(hint || note); };
+          say("");
           lv.check().then(function (have) {
-            if (have) { dlNote = ""; if (!recording && lastState === "idle") setHint(lv.name + " ready."); updateDiag(); paintDisc(); return; }
-            dlNote = "Downloading " + lv.name + "…";
-            if (!recording && lastState === "idle") setHint(dlNote);
-            lv.api().download({ onProgress: function (p) { dlNote = "Downloading " + lv.name + " " + Math.round((p || 0) * 100) + "%…"; if (!recording && lastState === "idle") setHint(dlNote); } })
-              .then(function () { lv.ready(true); dlNote = ""; if (!recording && lastState === "idle") setHint(lv.name + " ready."); updateDiag(); paintDisc(); })
-              .catch(function () { dlNote = lv.name + " download failed. Tap to retry."; if (!recording) setHint(dlNote); });
+            if (livePick() !== lv) return;
+            if (have) { say("", lv.name + " ready."); updateDiag(); paintDisc(); return; }
+            say("Downloading " + lv.name + "…");
+            lv.api().download({ onProgress: function (p) { say("Downloading " + lv.name + " " + Math.round((p || 0) * 100) + "%…"); } })
+              .then(function () { lv.ready(true); say("", lv.name + " ready."); updateDiag(); paintDisc(); })
+              .catch(function () { say(lv.name + " download failed. Tap to retry."); });
           });
         } else {
           checkInstalled().then(autoDownload);

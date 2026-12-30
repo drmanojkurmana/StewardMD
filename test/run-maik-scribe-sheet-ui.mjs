@@ -268,13 +268,13 @@ try {
         if (target === 'reasoning') {
           await shot(`${tag}-1-open`);
           await ev(`(document.querySelector('#smdvLangBtn').click(), 1)`);
-          await sleep(200);
+          await sleep(400);
           const lay2 = await ev(LAYOUT);
           ok(lay2.length === 0, `${t}: language picker open ${lay2.length ? JSON.stringify(lay2) : 'clean'}`);
           await shot(`${tag}-2-language`);
           await ev(`(document.querySelector('[data-lang="en"]').click(), 1)`);
           await ev(`(document.querySelector('#smdvModelBtn').click(), 1)`);
-          await sleep(200);
+          await sleep(400);
           const lay4 = await ev(LAYOUT);
           ok(lay4.length === 0, `${t}: model picker open ${lay4.length ? JSON.stringify(lay4) : 'clean'}`);
           ok((await ev(`[...document.querySelectorAll('.smdv-model')].map(b => b.textContent).join(',')`)) === 'Automatic,Standard,Best,Mini,V2 Live', `${t}: model choices`);
@@ -284,6 +284,9 @@ try {
           await ev(`(document.querySelector('#smdvModelBtn').click(), document.querySelector('[data-model="v2"]').click(), 1)`);
           ok((await ev(`document.querySelector('#smdvModelName').textContent`)) === 'Mai-Voice V2 Live', `${t}: model button reads Mai-Voice V2 Live`);
           await sleep(400);   // let the press animation finish before measuring
+          await ev(`(window.__dlP && window.__dlP.onProgress(0.5), 1)`);
+          const h5 = await ev(`document.querySelector('#smdvHint').textContent`);
+          ok(/V2 Live/.test(h5) && !/Getting the voice model/.test(h5), `${t}: the other model's download does not cover V2 Live's own line (${h5})`);
           const lay5 = await ev(LAYOUT);
           ok(lay5.length === 0, `${t}: with V2 Live chosen ${lay5.length ? JSON.stringify(lay5) : 'clean'}`);
           await ev(`(document.querySelector('#smdvModelBtn').click(), 1)`);
