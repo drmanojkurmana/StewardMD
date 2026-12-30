@@ -113,14 +113,7 @@ bucket_name = "stewardmd-offline"
 # PrepNucleus MaiK modules (functions/_prep-qgen.js) set NO vars here on purpose: production is at Cloudflare's limit
 # of 128 text bindings (vars + secrets; 133 failed the 640190c deploy). The secret ANTHROPIC_API_KEY switches it on;
 # code defaults: 3 modules a day, 30 questions a module, $5 a day for all students, Author = drmanojkurmana@gmail.com.
-# OPS-26/F26: OFF by default. functions/api/ai/[[path]].js documents in detail why this must default
-# off (a 2026-08-20 commit silently flipped this fallback to "1", re-enabling an SSE-hang regression;
-# restored to OFF), and docs/MAIK_ARCHITECTURE_AUDIT.md states streaming is effectively off. Cloudflare
-# Pages named environments (production included) do not inherit this bare [vars] block, so production
-# was already unaffected either way - but a preview/branch deploy or `wrangler pages dev` locally with
-# real AI creds in .dev.vars DOES pick this up, which silently re-enabled the exact regression the code
-# says was reverted, in exactly the environment someone would exercise it.
-MAIK_LIVE_STREAM = "0"
+# MaiK always streams live: hardcoded in functions/api/ai/[[path]].js, no MAIK_LIVE_STREAM var (owner, 2026-12-31).
 AI_PROVIDER = "vertex"        # Vertex main (VERTEX_API_KEY), Gemini key = fallback (owner, 2026-09-24)
 FOLLOWCARE_RETENTION_DAYS = "7"
 # Admin/owner allowlist (comma-separated Google account emails). The authoritative server gate
