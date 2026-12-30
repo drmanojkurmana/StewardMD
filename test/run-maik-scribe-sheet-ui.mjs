@@ -237,7 +237,7 @@ try {
   await call('Emulation.setDeviceMetricsOverride', { width: 393, height: 852, deviceScaleFactor: 2, mobile: true });
   await call('Page.enable');
   await call('Runtime.enable');
-  await call('Page.navigate', { url: `http://localhost:${PORT}/` });
+  await call('Page.navigate', { url: `http://localhost:${PORT}/?ob2=0` });
   ok(await until('!!window.SMD_LAZY_BOOT || !!(window.SMD_VOICE && SMD_VOICE.listen)', 30000), 'app loaded');
   await ev(`(['introPoster','splash','accountGate','introOverlay','smdBootSplash','disclaimerModal'].forEach(k => document.getElementById(k)?.remove()), 1)`);
   await ev(`(window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy('voice') ? SMD_LAZY_BOOT.load('voice') : null, 1)`);
@@ -283,6 +283,7 @@ try {
           ok((await ev(`document.querySelector('#smdvModelName').textContent`)) === 'Mai-Voice Mini', `${t}: model button reads Mai-Voice Mini`);
           await ev(`(document.querySelector('#smdvModelBtn').click(), document.querySelector('[data-model="v2"]').click(), 1)`);
           ok((await ev(`document.querySelector('#smdvModelName').textContent`)) === 'Mai-Voice V2 Live', `${t}: model button reads Mai-Voice V2 Live`);
+          await sleep(400);   // let the press animation finish before measuring
           const lay5 = await ev(LAYOUT);
           ok(lay5.length === 0, `${t}: with V2 Live chosen ${lay5.length ? JSON.stringify(lay5) : 'clean'}`);
           await ev(`(document.querySelector('#smdvModelBtn').click(), 1)`);
