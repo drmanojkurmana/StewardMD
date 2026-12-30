@@ -28,10 +28,10 @@
   var MEDIA = "https://media.stewardmd.in/onboard-3d/", STORE = "smd-ob3d-v1", KEY = "https://stewardmd.in/__smd_ob3d/";
 
   /* ================= pure ================= */
-  // on: the flag. env: { webgl2, memory (GB, or undefined when the phone does not say) }.
+  // on: the flag. env: { webgl2, memory (GB, or undefined when the phone does not say), died (the app was closed while the tour was up) }.
   function allowed(on, env) {
     if (on === "0" || !env.webgl2) return false;
-    return on === "1" || !(env.memory && env.memory < 3);
+    return on === "1" || !(env.died || (env.memory && env.memory < 3.5));   // under 4 GB: the line sits between what 3 GB and 4 GB phones report (owner, 2026-12-30)
   }
   // Nothing from the frame is trusted as it comes: a known role, a short text, plain act ids.
   function clean(d) {
@@ -140,6 +140,22 @@
   function flag() {
     try { var q = (G.location.search.match(/[?&]ob3d=([^&]+)/) || [])[1]; if (q != null) return q === "0" || q === "lite" ? q : "1"; return G.localStorage.getItem("smd_ob3d"); } catch (e) { return null; }
   }
+  // The tour takes about 750 MB. An iPhone never tells the page its memory (navigator.deviceMemory), so the native side is asked; it answers in a few ms.
+  var ram = 0, asked = 0, looks = 0, BUSY = "smd_ob3d_busy", died = false;
+  try { died = G.localStorage.getItem(BUSY) === "1"; } catch (e) {}
+  try {
+    var C = G.Capacitor;
+    if (C && C.nativePromise && C.isNativePlatform()) {
+      asked = 1;
+      C.nativePromise("Llama", "available", {}).then(function (a) { ram = (Number(a && a.totalMemory) || 0) / 1e9; asked = 0; }, function () { asked = 0; });
+    }
+  } catch (e) { asked = 0; }
+  // Counted in looks (onboard-v2.js looks every 100 ms), not in clock time: a busy start-up can hold the answer back for seconds. A phone that never answers goes on after 30.
+  function asking() { return !!asked && ++looks < 30; }
+  // Set while the tour is on screen. Still there at the next start: the phone closed the app under it, so that phone keeps the steps from then on.
+  function busy(on) { if (died) return; try { if (on) G.localStorage.setItem(BUSY, "1"); else G.localStorage.removeItem(BUSY); } catch (e) {} }
+  D.addEventListener("visibilitychange", function () { if (box) busy(!D.hidden); });
+  G.addEventListener("pagehide", function () { busy(false); });
   function full() { return WORLD && flag() !== "lite"; }
   function webgl2() {
     if (gl !== null) return gl;
@@ -149,7 +165,7 @@
   function can() {
     var f = flag(); if (f === "0") return false;
     if (!full()) { try { if (f !== "1" && G.matchMedia("(prefers-reduced-motion: reduce)").matches) return false; } catch (e) {} }
-    return allowed(f === "lite" ? null : f, { webgl2: webgl2(), memory: G.navigator && G.navigator.deviceMemory });
+    return allowed(f === "lite" ? null : f, { webgl2: webgl2(), memory: ram || (G.navigator && G.navigator.deviceMemory), died: died });
   }
   function reduced() { try { return G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
   // The Display setting shrinks or grows the whole page (home.js: documentElement.style.zoom). Safari does not pass that on
@@ -247,7 +263,7 @@
     D.body.appendChild(p); var c = G.getComputedStyle(p), r = { top: parseFloat(c.paddingTop) || 0, bottom: parseFloat(c.paddingBottom) || 0 }; p.remove(); return r;
   }
   function close() {
-    G.clearTimeout(timer); G.clearTimeout(slowTimer); loader = null; D.documentElement.classList.remove("smd-ob3d-on"); if (watch) { watch.disconnect(); watch = null; }
+    busy(false); G.clearTimeout(timer); G.clearTimeout(slowTimer); loader = null; D.documentElement.classList.remove("smd-ob3d-on"); if (watch) { watch.disconnect(); watch = null; }
     if (load) { load.stop(); load = null; }
     if (box) {
       var b = box, f = frame; box = frame = null; try { delete G.SMD_OB3D_HOST; } catch (e) { G.SMD_OB3D_HOST = null; }
@@ -277,7 +293,7 @@
   function open(o) {
     if (box) return Promise.resolve(null);
     return new Promise(function (resolve) {
-      settle = resolve; world = full();
+      settle = resolve; world = full(); busy(true);
       box = D.createElement("div"); box.id = "smdOb3d"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Set up StewardMD");
       box.style.cssText = "position:fixed;inset:0;z-index:2147482100;overflow:hidden;background:#08302b " + BACK + ";transition:opacity .35s ease";
       var up = false, mine = box;
@@ -306,5 +322,5 @@
   // Android back: one step back inside; false when there is nothing to go back to.
   function back() { try { return !!(frame && frame.contentWindow.SMD_OB3D_BACK && frame.contentWindow.SMD_OB3D_BACK()); } catch (e) { return false; } }
 
-  G.SMD_OB3D = { can: can, open: open, close: function () { settle = null; close(); }, back: back, active: function () { return !!box; }, full: full, _pure: PURE };
+  G.SMD_OB3D = { can: can, asking: asking, open: open, close: function () { settle = null; close(); }, back: back, active: function () { return !!box; }, full: full, _pure: PURE };
 })(typeof window !== "undefined" ? window : this);
