@@ -149,6 +149,8 @@ const STUB = `(() => {
     Whisper: { startTranscribe: () => Promise.resolve({}) },
     Llama: { available: () => Promise.resolve({ totalMemory: 8.4e9 }) }
   });
+  // The test browser runs without a graphics chip; an 8 GB iPhone has one, so V2 Live is on offer there.
+  if (window.SMD_MAI_VOICE_V2_LIVE) window.SMD_MAI_VOICE_V2_LIVE.supported = true;
   window.__tw = null; window.__fast = null;
   window.SMD_NATIVE = Object.assign(window.SMD_NATIVE || {}, {
     transcribe(o) { window.__fast = o; return () => {}; },
@@ -275,10 +277,14 @@ try {
           await sleep(200);
           const lay4 = await ev(LAYOUT);
           ok(lay4.length === 0, `${t}: model picker open ${lay4.length ? JSON.stringify(lay4) : 'clean'}`);
-          ok((await ev(`[...document.querySelectorAll('.smdv-model')].map(b => b.textContent).join(',')`)) === 'Automatic,Standard,Best,Mini', `${t}: model choices`);
+          ok((await ev(`[...document.querySelectorAll('.smdv-model')].map(b => b.textContent).join(',')`)) === 'Automatic,Standard,Best,Mini,V2 Live', `${t}: model choices`);
           await shot(`${tag}-2b-model`);
           await ev(`(document.querySelector('[data-model="mini"]').click(), 1)`);
           ok((await ev(`document.querySelector('#smdvModelName').textContent`)) === 'Mai-Voice Mini', `${t}: model button reads Mai-Voice Mini`);
+          await ev(`(document.querySelector('#smdvModelBtn').click(), document.querySelector('[data-model="v2"]').click(), 1)`);
+          ok((await ev(`document.querySelector('#smdvModelName').textContent`)) === 'Mai-Voice V2 Live', `${t}: model button reads Mai-Voice V2 Live`);
+          const lay5 = await ev(LAYOUT);
+          ok(lay5.length === 0, `${t}: with V2 Live chosen ${lay5.length ? JSON.stringify(lay5) : 'clean'}`);
           await ev(`(document.querySelector('#smdvModelBtn').click(), 1)`);
           await sleep(100);
           await ev(`(document.querySelector('[data-model="auto"]').click(), 1)`);

@@ -123,6 +123,26 @@
   function miniApi() { return window.SMD_MAI_VOICE_MINI || null; }
   function miniUseOn() { try { return localStorage.getItem(MINI_USE_KEY) === "1"; } catch (e) { return false; } }
   function setMiniUse(on) { try { localStorage.setItem(MINI_USE_KEY, on ? "1" : "0"); } catch (e) {} }
+  // Mai-Voice V2 Live: the bigger live model, on the phone's graphics chip. Same switch as Mini ("1" Mini, "v2" this one), so only one can be on.
+  var V2_KEY = "mai-voice-v2-live", _v2Ready = false;
+  // Only on 8 GB iPhones (the "ultimate" class): the page reaches about 1.5 GB while it listens, and iOS closed it at 2 GB on an iPhone 15 Pro. Smaller phones keep Mini.
+  function v2Api() { var V = window.SMD_MAI_VOICE_V2_LIVE; return V && V.supported && autoTier() === "ultimate" ? V : null; }
+  function v2UseOn() { try { return localStorage.getItem(MINI_USE_KEY) === "v2"; } catch (e) { return false; } }
+  function setV2Use(on) { try { localStorage.setItem(MINI_USE_KEY, on ? "v2" : "0"); } catch (e) {} }
+  function checkV2() {
+    var V = window.SMD_MAI_VOICE_V2_LIVE;
+    if (!V) return Promise.resolve(_v2Ready = false);
+    // iOS closed the app for memory while this model was busy: go back to the usual model instead of doing it again.
+    if (V.diedLastTime) { V.diedLastTime = false; if (v2UseOn()) { setV2Use(false); try { if (localStorage.getItem("smd_maik_scribe_engine") === V2_KEY) localStorage.removeItem("smd_maik_scribe_engine"); } catch (e) {} (window.toast || function () {})("Mai-Voice V2 Live used too much memory last time, so it is off. You can turn it on again in Settings."); } }
+    return V.ready.then(function (ok) { return ok ? V.isInstalled() : false; }).then(function (ok) { return (_v2Ready = !!ok); }, function () { return (_v2Ready = false); });
+  }
+  function v2Active() { return !!(v2Api() && v2UseOn() && _v2Ready); }
+  // The live model picked for dictation, Mini or V2, or null.
+  function livePick() { return v2UseOn() && v2Api() ? LIVE.v2 : miniUseOn() && miniApi() ? LIVE.mini : null; }
+  var LIVE = {
+    mini: { id: "mini", key: MINI_KEY, name: "Mai-Voice Mini", mb: 134, tag: "EN · HI · TE · TA · KN · live streaming", api: miniApi, check: checkMini, using: miniUseOn, use: setMiniUse, ready: function (v) { if (v !== undefined) _miniReady = v; return _miniReady; } },
+    v2: { id: "v2", key: V2_KEY, name: "Mai-Voice V2 Live", mb: 260, tag: "EN · HI · TE · TA · KN · live streaming, more accurate", api: v2Api, check: checkV2, using: v2UseOn, use: setV2Use, ready: function (v) { if (v !== undefined) _v2Ready = v; return _v2Ready; } }
+  };
   function checkMini() {
     var M = miniApi();
     if (!(M && M.isInstalled)) return Promise.resolve(_miniReady = false);
@@ -202,10 +222,11 @@
     // The hands-free quiz listener (option A to D, next, repeat, stop). Owner 2026-12-16: no module names on voice models.
     "tiny-q5_1":           { label: "Hands-free quiz listener", tag: "Quiz commands", mb: 31 },
     "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 },
-    "mai-voice-mini":      { label: "Mai-Voice Mini", tag: "EN · HI · TE · TA · KN · live streaming", mb: 134, mini: true }
+    "mai-voice-mini":      { label: "Mai-Voice Mini", tag: "EN · HI · TE · TA · KN · live streaming", mb: 134, mini: true },
+    "mai-voice-v2-live":   { label: "Mai-Voice V2 Live", tag: "EN · HI · TE · TA · KN · live streaming, more accurate", mb: 260, mini: true }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
-  var MODEL_CODE = { "one-small-q8_0": "SV-One", "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi", "kannada-small-q8_0": "SV-Kannada", "tamil-small-q8_0": "SV-Tamil", "mai-voice-mini": "Mai-Voice Mini" };
+  var MODEL_CODE = { "one-small-q8_0": "SV-One", "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi", "kannada-small-q8_0": "SV-Kannada", "tamil-small-q8_0": "SV-Tamil", "mai-voice-mini": "Mai-Voice Mini", "mai-voice-v2-live": "Mai-Voice V2 Live" };
 
   // Whisper `initial_prompt` — primes the decoder for Indian-English CLINICAL dictation so accented
   // English + drug/organism/lab terms are recognised. Built by REUSE: a high-yield medical seed
@@ -324,11 +345,12 @@
     opts = opts || {};
     stop();
     // Mai-Voice Mini (on-device WASM streaming) runs on both iOS and Android when enabled and downloaded.
+    var wantV2 = opts.engine === V2_KEY || opts.model === V2_KEY || (v2Active() && !opts.model && (!opts.engine || opts.engine === "clinical"));
     var wantMini = opts.engine === MINI_KEY || opts.model === MINI_KEY ||
       (opts.engine === "clinical" && miniActive() && !opts.model) ||
       (!opts.engine && miniActive());
-    if (wantMini) {
-      var M = miniApi();
+    if (wantV2 || wantMini) {
+      var M = wantV2 ? v2Api() : miniApi(), liveName = (wantV2 ? LIVE.v2.name : LIVE.mini.name) + " (on-device)";
       if (M && typeof M.startStream === "function") {
         try {
           var mh = M.startStream({
@@ -338,10 +360,10 @@
             onFlush: dropGarbled(opts.onFlush),
             onError: opts.onError,
             onDownloadProgress: opts.onDownloadProgress,
-            onState: function (s) { if (opts.onState) opts.onState(s, "Mai-Voice Mini (on-device)"); }
+            onState: function (s) { if (opts.onState) opts.onState(s, liveName); }
           });
           _active = {
-            engine: "Mai-Voice Mini (on-device)",
+            engine: liveName,
             mode: "stream",
             stop: (mh && typeof mh.stop === "function") ? function () { return mh.stop(); } : function () {},
             flush: (mh && typeof mh.flush === "function") ? function () { return mh.flush(); } : undefined,
@@ -599,7 +621,7 @@
       : "";
     var modelMenu = showModel
       ? '<div class="smdv-langs smdv-models" id="smdvModels" role="radiogroup" aria-label="Voice model" hidden>' +
-          mChoices.map(function (m) { var on = sheetTierChoice() === m[0]; return '<button type="button" class="smdv-lang smdv-model' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-model="' + m[0] + '"' + (m[0] === "mini" ? ' aria-label="Mai-Voice Mini"' : "") + '>' + esc(m[1]) + '</button>'; }).join("") +
+          mChoices.map(function (m) { var on = sheetTierChoice() === m[0]; return '<button type="button" class="smdv-lang smdv-model' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-model="' + m[0] + '"' + (LIVE[m[0]] ? ' aria-label="' + LIVE[m[0]].name + '"' : "") + '>' + esc(m[1]) + '</button>'; }).join("") +
         '</div>'
       : "";
     root.innerHTML =
@@ -656,19 +678,19 @@
     }
     function engineFor() {
       if (force) return force;
-      if (miniUseOn() && miniApi()) return MINI_KEY;
+      if (livePick()) return livePick().key;
       return scribeEngine({ force: force, whisper: hasW, lang: dictLang, android: android, ready: readyFor("en") });
     }
     function diagText() {
       var e = engineFor();
-      if (e === MINI_KEY) return "Mai-Voice Mini · live streaming";
+      if (e === MINI_KEY || e === V2_KEY) return MODEL_CODE[e] + " · live streaming";
       if (e === "clinical") return "StewardVoice · " + voiceTier() + " · " + (MODEL_CODE[whisperModel(dictLang)] || whisperModel(dictLang)) + " · " + dictLang;
       return "Device speech · " + dictLang;
     }
     function updateDiag() { try { sheet.setAttribute("data-sv", diagText()); } catch (e) {} }
     function paintDisc() {
       if (!discEl) return;
-      var where = (engineFor() === "clinical" || engineFor() === MINI_KEY) ? "on this " + noun : "on this " + noun + " when it can";
+      var where = (engineFor() === "clinical" || livePick()) ? "on this " + noun : "on this " + noun + " when it can";
       discEl.textContent = (target === "text"
         ? "Your voice becomes text " + where + ". Nothing is sent until you tap Use this text."
         : "Your voice becomes text " + where + ". MaiK reads only the text, and nothing is added until you review it.");
@@ -747,14 +769,15 @@
         var mn = root.querySelector("#smdvModelName"); if (mn) mn.textContent = modelLabel();
         setModelMenu(false);
         force = null;                      // a new model gets a fresh try
-        if (md === "mini" && miniApi()) {
-          checkMini().then(function (have) {
-            if (have) { dlNote = ""; if (!recording && lastState === "idle") setHint("Mai-Voice Mini ready."); updateDiag(); paintDisc(); return; }
-            dlNote = "Downloading Mai-Voice Mini…";
+        if (LIVE[md] && LIVE[md].api()) {
+          var lv = LIVE[md];
+          lv.check().then(function (have) {
+            if (have) { dlNote = ""; if (!recording && lastState === "idle") setHint(lv.name + " ready."); updateDiag(); paintDisc(); return; }
+            dlNote = "Downloading " + lv.name + "…";
             if (!recording && lastState === "idle") setHint(dlNote);
-            miniApi().download({ onProgress: function (p) { dlNote = "Downloading Mai-Voice Mini " + Math.round((p || 0) * 100) + "%…"; if (!recording && lastState === "idle") setHint(dlNote); } })
-              .then(function () { _miniReady = true; dlNote = ""; if (!recording && lastState === "idle") setHint("Mai-Voice Mini ready."); updateDiag(); paintDisc(); })
-              .catch(function () { dlNote = "Mai-Voice Mini download failed. Tap to retry."; if (!recording) setHint(dlNote); });
+            lv.api().download({ onProgress: function (p) { dlNote = "Downloading " + lv.name + " " + Math.round((p || 0) * 100) + "%…"; if (!recording && lastState === "idle") setHint(dlNote); } })
+              .then(function () { lv.ready(true); dlNote = ""; if (!recording && lastState === "idle") setHint(lv.name + " ready."); updateDiag(); paintDisc(); })
+              .catch(function () { dlNote = lv.name + " download failed. Tap to retry."; if (!recording) setHint(dlNote); });
           });
         } else {
           checkInstalled().then(autoDownload);
@@ -1052,8 +1075,10 @@
       ".smdv-ta::placeholder{color:var(--sv-sub);opacity:.75}",
       ".smdv-ta:focus{box-shadow:inset 0 0 0 1.5px var(--sv-accent)}",
       ".smdv-langs{display:flex;margin:12px 0 0;padding:2px;border-radius:10px;background:var(--sv-hair2);box-shadow:inset 0 0 0 .5px var(--sv-hair)}",
+      ".smdv-models{flex-wrap:wrap}",
       ".smdv-langs[hidden]{display:none}",
       ".smdv-lang{flex:1 1 0;min-width:0;min-height:36px;border:0;border-radius:8px;background:none;color:var(--sv-ink);font:500 14px var(--sans);cursor:pointer;padding:0 4px;white-space:nowrap}",
+      ".smdv-models .smdv-lang{flex:1 1 auto;padding:0 10px}",
       ".smdv-lang.on{background:var(--sv-card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}",
       ".smdv-opts{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}",
       ".smdv-modelbtn{margin-left:auto;padding:0 2px 0 6px}",
@@ -1149,7 +1174,7 @@
   // ── MaiK Scribe · Voice-model dashboard (rendered in the sidebar Settings ▸ Advanced block).
   // Lets the clinician enable tiers, pick Base/Pro/Ultimate, and DOWNLOAD/DELETE each on-device model
   // with a progress %, so first use doesn't depend on dictating (and never needs a dev console). ──
-  var MINI_CREDITS = "Voice training credits: FastConformer base by NVIDIA NeMo (Apache-2.0); Whisper by OpenAI; Telugu model by vasista22; recordings from Eka Care, Mozilla Common Voice, Fareez OSCE, and PriMock57, AI4Bharat NPTEL the IndicVoices, Kathbath, Rasa and Rural Women sets by AI4Bharat, ReSpin by IISc, and Hinglish by agarwalayushi (CC BY 4.0); Spoken Tutorial health lessons, IIT Bombay (CC BY-SA 4.0).";
+  var MINI_CREDITS = "Voice training credits: SraVaani by ARTPARK, IISc (MIT); FastConformer base by NVIDIA NeMo (Apache-2.0); Whisper by OpenAI; Telugu model by vasista22; recordings from Eka Care, Mozilla Common Voice, Fareez OSCE, and PriMock57, AI4Bharat NPTEL the IndicVoices, Kathbath, Rasa and Rural Women sets by AI4Bharat, ReSpin by IISc, and Hinglish by agarwalayushi (CC BY 4.0); Spoken Tutorial health lessons, IIT Bombay (CC BY-SA 4.0).";
   function modelSettingsHTML() {
     injectCSS();   // the dashboard lives in the sidebar (dialog never opened) — ensure its styles exist
     var hasW = whisperPluginPresent();
@@ -1165,6 +1190,7 @@
     return '<div class="smdv-ms" data-smdv-ms>' +
       '<div class="smdv-ms-sub">Downloaded on this ' + noun + '</div><div class="smdv-ms-have" data-smdv-ms-have><div class="smdv-ms-note">Checking…</div></div>' +
       '<div class="smdv-ms-sub">Mai-Voice Mini <em>· Live streaming, 5 Indian languages</em></div><div data-smdv-ms-mini></div>' +
+      (v2Api() ? '<div class="smdv-ms-sub">Mai-Voice V2 Live <em>· Live streaming, 5 Indian languages, more accurate</em></div><div data-smdv-ms-v2></div>' : "") +
       (hasW
         ? '<div class="smdv-ms-sub">Hands-free quiz <em>· listens for A to D, next, repeat</em></div><div data-smdv-ms-prep></div>' +
           '<div class="smdv-ms-sub">Multilingual voice <em>· English · Hindi · Telugu</em></div>' +
@@ -1182,13 +1208,13 @@
   // The sheet's model button: the same choice as Settings, saved the same way.
   var MODEL_CHOICES = [["auto", "Automatic"], ["base", "Standard"], ["ultimate", "Best"]];
   function sheetModelChoices(hasW, android) {
-    if (hasW && !android) return miniApi() ? MODEL_CHOICES.concat([["mini", "Mini"]]) : MODEL_CHOICES;
-    if (miniApi()) return [["auto", "Standard"], ["mini", "Mini"]];
-    return [];
+    var live = (miniApi() ? [["mini", "Mini"]] : []).concat(v2Api() ? [["v2", "V2 Live"]] : []);
+    if (hasW && !android) return MODEL_CHOICES.concat(live);
+    return live.length ? [["auto", "Standard"]].concat(live) : [];
   }
-  function sheetTierChoice() { return (miniUseOn() && miniApi()) ? "mini" : (tiersFlagOn() ? tierChoice() : "base"); }
+  function sheetTierChoice() { return livePick() ? livePick().id : (tiersFlagOn() ? tierChoice() : "base"); }
   function setSheetTier(t) {
-    if (t === "mini") { setMiniUse(true); return; }
+    if (LIVE[t]) { LIVE[t].use(true); return; }
     setMiniUse(false);
     try {
       localStorage.setItem("smd_voice_tiers", "1");
@@ -1198,7 +1224,7 @@
   }
   // What the button says: the model in use, and "Auto" when the device chose it.
   function modelLabel() {
-    if (miniUseOn() && miniApi()) return "Mai-Voice Mini";
+    if (livePick()) return livePick().name;
     var name = tiersFlagOn() && voiceTier() === "ultimate" ? "Best" : "Standard";
     return tiersFlagOn() && !tierManual() ? "Auto · " + name : name;
   }
@@ -1246,20 +1272,21 @@
         prog.style.display = "none"; el.classList.toggle("installed", !!ok);
       }).catch(function () { st.textContent = "Status unavailable"; });
     }
-    var haveEl = box.querySelector("[data-smdv-ms-have]"), prepEl = box.querySelector("[data-smdv-ms-prep]"), miniEl = box.querySelector("[data-smdv-ms-mini]");
+    var haveEl = box.querySelector("[data-smdv-ms-have]"), prepEl = box.querySelector("[data-smdv-ms-prep]"), miniEl = box.querySelector("[data-smdv-ms-mini]"), v2El = box.querySelector("[data-smdv-ms-v2]");
     var NV_KEY = "prep_voice_have_phonon";   // set by prep-voice.js once the PrepNucleus natural voice is saved
     function nvHave() { try { return localStorage.getItem(NV_KEY) === "1"; } catch (e) { return false; } }
-    function miniCardHTML(installed) {
-      var M = miniApi(), use = installed && miniUseOn();
+    function miniCardHTML(installed, L) {
+      L = L || LIVE.mini;
+      var M = L.api(), use = installed && L.using();
       var stText = !M ? "Unavailable on this build" : installed ? "Installed" : "Not downloaded";
       var stCls = !M ? "smdv-st" : installed ? "smdv-st ok" : "smdv-st no";
-      return '<div class="smdv-card smdv-mini-card' + (installed ? " installed" : "") + '" data-mini="1" data-key="' + MINI_KEY + '">' +
+      return '<div class="smdv-card smdv-mini-card' + (installed ? " installed" : "") + '" data-mini="' + L.id + '" data-key="' + L.key + '">' +
         '<div class="smdv-card-top">' +
-          '<div class="smdv-card-info"><div class="smdv-card-t">Mai-Voice Mini</div>' +
-            '<div class="smdv-card-s"><span class="smdv-card-tag">EN · HI · TE · TA · KN · live streaming</span> · ~134 MB · <b data-st class="' + stCls + '">' + stText + '</b></div></div>' +
+          '<div class="smdv-card-info"><div class="smdv-card-t">' + L.name + '</div>' +
+            '<div class="smdv-card-s"><span class="smdv-card-tag">' + L.tag + '</span> · ~' + L.mb + ' MB · <b data-st class="' + stCls + '">' + stText + '</b></div></div>' +
           (installed
-            ? '<button type="button" class="smdv-card-btn del" data-mini-del aria-label="Delete Mai-Voice Mini">' + vcIco("trash") + '</button>'
-            : (M ? '<button type="button" class="smdv-card-btn dl" data-mini-dl aria-label="Download Mai-Voice Mini">' + vcIco("download") + '</button>' : "")) +
+            ? '<button type="button" class="smdv-card-btn del" data-mini-del aria-label="Delete ' + L.name + '">' + vcIco("trash") + '</button>'
+            : (M ? '<button type="button" class="smdv-card-btn dl" data-mini-dl aria-label="Download ' + L.name + '">' + vcIco("download") + '</button>' : "")) +
         '</div>' +
         '<div class="smdv-prog" data-prog style="display:none"><span class="smdv-pct" data-pct>0%</span><div class="smdv-prog-track"><i data-fill></i></div></div>' +
         (installed
@@ -1274,6 +1301,7 @@
       '</div>';
     }
     function renderMini() {
+      if (v2El) { v2El.innerHTML = miniCardHTML(_v2Ready, LIVE.v2); checkV2().then(function (ok) { if (v2El.isConnected !== false) v2El.innerHTML = miniCardHTML(ok, LIVE.v2); }); }
       if (!miniEl) return;
       var M = miniApi();
       if (!(M && M.isInstalled)) { miniEl.innerHTML = miniCardHTML(false); return; }
@@ -1298,12 +1326,12 @@
       var keys = Object.keys(MODEL_META).filter(function (k) { return !MODEL_META[k].mini; });
       var M = miniApi();
       var miniCheck = (M && M.isInstalled) ? M.isInstalled().catch(function () { return false; }) : Promise.resolve(false);
-      Promise.all([miniCheck].concat(keys.map(function (k) { return N && N.whisperModelInstalled ? N.whisperModelInstalled(k).catch(function () { return {}; }) : Promise.resolve({}); }))).then(function (rs) {
-        var miniOk = !!rs[0]; _miniReady = miniOk;
-        var wRs = rs.slice(1);
+      Promise.all([miniCheck, checkV2()].concat(keys.map(function (k) { return N && N.whisperModelInstalled ? N.whisperModelInstalled(k).catch(function () { return {}; }) : Promise.resolve({}); }))).then(function (rs) {
+        var miniOk = !!rs[0], v2Ok = !!rs[1]; _miniReady = miniOk;
+        var wRs = rs.slice(2);
         var on = keys.filter(function (k, i) { return wRs[i] && wRs[i].installed; });
-        var mb = on.reduce(function (t, k) { return t + (MODEL_META[k].mb || 0); }, 0) + (miniOk ? 134 : 0) + (nvHave() ? 65 : 0);
-        haveEl.innerHTML = (on.length || miniOk || nvHave() ? (miniOk ? miniCardHTML(true) : "") + on.map(card).join("") + (nvHave() ? nvCard() : "") + '<div class="smdv-ms-used">About ' + mb + " MB in all</div>"
+        var mb = on.reduce(function (t, k) { return t + (MODEL_META[k].mb || 0); }, 0) + (miniOk ? 134 : 0) + (v2Ok ? 260 : 0) + (nvHave() ? 65 : 0);
+        haveEl.innerHTML = (on.length || miniOk || v2Ok || nvHave() ? (v2Ok ? miniCardHTML(true, LIVE.v2) : "") + (miniOk ? miniCardHTML(true) : "") + on.map(card).join("") + (nvHave() ? nvCard() : "") + '<div class="smdv-ms-used">About ' + mb + " MB in all</div>"
           : '<div class="smdv-ms-note">No voice models downloaded yet.</div>');
         on.forEach(refreshStatus);
       });
@@ -1387,38 +1415,37 @@
     }
     box.addEventListener("click", function (e) {
       var b = e.target.closest("[data-smdv-ms-tier],[data-smdv-ms-off],[data-dl],[data-del],[data-delnv],[data-mini-dl],[data-mini-del],[data-mini-use]"); if (!b) return;
+      var mel = b.closest(".smdv-card"), L = LIVE[mel && mel.getAttribute("data-mini")] || LIVE.mini;
       if (b.hasAttribute("data-mini-dl")) {
-        var M = miniApi();
-        if (!(M && M.download)) { (window.toast || function () {})("Mai-Voice Mini is unavailable on this build."); return; }
-        var mel = b.closest(".smdv-card");
+        var M = L.api();
+        if (!(M && M.download)) { (window.toast || function () {})(L.name + " is unavailable on this build."); return; }
         var mprog = mel && mel.querySelector("[data-prog]"), mpct = mel && mel.querySelector("[data-pct]"), mfill = mel && mel.querySelector("[data-fill]"), mst = mel && mel.querySelector("[data-st]");
         b.style.display = "none";
         if (mprog) mprog.style.display = "";
         if (mst) { mst.textContent = "Downloading…"; mst.className = "smdv-st dl"; }
         M.download({ onProgress: function (p) { var v = Math.round((p || 0) * 100); if (mpct) mpct.textContent = v + "%"; if (mfill) mfill.style.width = v + "%"; } })
-          .then(function () { _miniReady = true; setMiniUse(true); (window.toast || function () {})("Mai-Voice Mini ready."); renderMini(); renderHave(); })
+          .then(function () { L.ready(true); L.use(true); (window.toast || function () {})(L.name + " ready."); renderMini(); renderHave(); })
           .catch(function (err) {
-            try { console.error("[Mai-Voice Mini] download failed", err); } catch (e2) {}
+            try { console.error("[" + L.name + "] download failed", err); } catch (e2) {}
             if (mprog) mprog.style.display = "none";
             b.style.display = "";
             var code = err && err.code;
             var msg = code === "storage-full" ? "Not enough storage. Free space and tap to retry"
-              : (code === "sha256-mismatch" || code === "size-mismatch") ? "File check failed. Tap to retry"
+              : (code === "sha256-mismatch" || code === "size-mismatch" || code === "bad-hash" || code === "bad-size") ? "File check failed. Tap to retry"
               : "Download failed. Check connection and tap to retry";
             if (mst) { mst.textContent = msg; mst.className = "smdv-st off"; }
           });
         return;
       }
       if (b.hasAttribute("data-mini-use")) {
-        var nextOn = !miniUseOn();
-        setMiniUse(nextOn);
+        L.use(!L.using());
         renderMini(); renderHave();
         return;
       }
       if (b.hasAttribute("data-mini-del")) {
-        var Md = miniApi();
-        if (!window.confirm("Delete Mai-Voice Mini (~134 MB)? You can download it again anytime.")) return;
-        if (Md && Md.remove) Md.remove().then(function () { _miniReady = false; setMiniUse(false); renderMini(); renderHave(); (window.toast || function () {})("Mai-Voice Mini removed."); }).catch(function () {});
+        var Md = L.api();
+        if (!window.confirm("Delete " + L.name + " (~" + L.mb + " MB)? You can download it again anytime.")) return;
+        if (Md && Md.remove) Md.remove().then(function () { L.ready(false); if (L.using()) L.use(false); renderMini(); renderHave(); (window.toast || function () {})(L.name + " removed."); }).catch(function () {});
         return;
       }
       var t = b.getAttribute("data-smdv-ms-tier");
@@ -1478,12 +1505,14 @@
     miniUseOn: miniUseOn,
     setMiniUse: setMiniUse,
     checkMini: checkMini,
+    // Mini and V2 Live side by side for the other screens: { api, check, using, use, ready, name, key, mb }.
+    live: LIVE, livePick: livePick,
     // Fetch it in the background, only when this is Wi-Fi for sure. The recorder calls this after a consultation, never during one.
     prepareOneModel: function () {
       if (!whisperAvailable() || !oneModelOn() || !onWifiForSure()) return Promise.resolve(false);
       return checkOne().then(function (have) { return have || ensureModel(ONE_MODEL).then(function () { return _oneReady; }); }).catch(function () { return false; });
     },
-    pickModel: function (lang) { return miniActive() ? MINI_KEY : whisperModel(lang); }, // which on-device model a language routes to (tier-aware)
+    pickModel: function (lang) { return v2Active() ? V2_KEY : miniActive() ? MINI_KEY : whisperModel(lang); }, // which on-device model a language routes to (tier-aware)
     modelCode: function (k) { return MODEL_CODE[k] || k; },                          // branded short code (SV-Telugu / SV-Ultra / …)
     probeModel: function () { return PROBE_MODEL; },                                 // multilingual weights: the only ones safe to decode with "auto"
     tierModels: function (t) { return tierModels(t || voiceTier()); },               // model keys a tier needs, minus anything not published yet
@@ -1502,6 +1531,7 @@
   try {
     checkOne();
     checkMini();
+    checkV2();
     refreshDeviceTier().then(function (r) {
       if (r && !r.totalMemory && r.platform !== "web") setTimeout(function () { try { refreshDeviceTier(); } catch (e) {} }, 4000);
     }, function () {});
