@@ -152,9 +152,9 @@
   } catch (e) { asked = 0; }
   // Counted in looks (onboard-v2.js looks every 100 ms), not in clock time: a busy start-up can hold the answer back for seconds. A phone that never answers goes on after 30.
   function asking() { return !!asked && ++looks < 30; }
-  // Set while the tour is on screen. Still there at the next start: the phone closed the app under it, so that phone keeps the steps from then on.
+  // Set while the 3D page itself is open (not during the download, which needs little memory). Still there at the next start: the phone closed the app under it, so that phone keeps the steps from then on.
   function busy(on) { if (died) return; try { if (on) G.localStorage.setItem(BUSY, "1"); else G.localStorage.removeItem(BUSY); } catch (e) {} }
-  D.addEventListener("visibilitychange", function () { if (box) busy(!D.hidden); });
+  D.addEventListener("visibilitychange", function () { if (frame && frame.src) busy(!D.hidden); });
   G.addEventListener("pagehide", function () { busy(false); });
   function full() { return WORLD && flag() !== "lite"; }
   function webgl2() {
@@ -293,7 +293,7 @@
   function open(o) {
     if (box) return Promise.resolve(null);
     return new Promise(function (resolve) {
-      settle = resolve; world = full(); busy(true);
+      settle = resolve; world = full();
       box = D.createElement("div"); box.id = "smdOb3d"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Set up StewardMD");
       box.style.cssText = "position:fixed;inset:0;z-index:2147482100;overflow:hidden;background:#08302b " + BACK + ";transition:opacity .35s ease";
       var up = false, mine = box;
@@ -308,7 +308,7 @@
       frame = D.createElement("iframe"); frame.title = "Set up StewardMD"; frame.style.cssText = "position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;border:0;clip-path:circle(0px at 50% 45%);-webkit-clip-path:circle(0px at 50% 45%)";
       frame.onload = function () { try { frame.contentWindow.addEventListener("error", function () { if (!up) end(null); }); } catch (e) { end(null); } };
       frame.onerror = function () { end(null); };
-      function begin() { timer = G.setTimeout(function () { if (!up) end(null); }, READY_MS); frame.src = world ? SRC : LITE; }
+      function begin() { busy(true); timer = G.setTimeout(function () { if (!up) end(null); }, READY_MS); frame.src = world ? SRC : LITE; }
       if (world) D.documentElement.classList.add("smd-ob3d-on");
       box.appendChild(frame); D.body.appendChild(box); fit(); showLoader();
       if (G.MutationObserver) { watch = new G.MutationObserver(fit); watch.observe(D.documentElement, { attributes: true, attributeFilter: ["style"] }); }
