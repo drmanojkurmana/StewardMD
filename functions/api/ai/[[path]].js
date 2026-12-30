@@ -3196,7 +3196,7 @@ export async function onRequest(context) {
       enabled: enabled,
       provider: order[0],
       ai_provider_env: (env.AI_PROVIDER || null),
-      live_stream_env: (env.MAIK_LIVE_STREAM || null),
+      live_stream: true,
       fallback_available: !!(fb && PROVIDERS[fb] && PROVIDERS[fb].available(env)),
       fallback_provider: fb,
       model: modelId(env),
@@ -3496,8 +3496,10 @@ export async function onRequest(context) {
         let _genReasoning = _writer ? _writer.reasoning : undefined;
         let _writerActive = !!_writer;
         const wantFollowups = proofOn && !isTutor && !!(body && body.proof === 1) && !(body && body.tier === 2);
-        const liveStream = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_LIVE_STREAM || "").toLowerCase()) >= 0
-          || new URL(request.url).searchParams.get("livestream") === "1";
+        // Always live (owner hard rule, 2026-12-31): words must appear as the model writes them. No env var, no
+        // query flag, no off switch; do not add one back. A dead upstream is still covered by the stream's own
+        // first-token/idle/total limits and the client's whole-answer fallback.
+        const liveStream = true;
         // ── Answer cache (flag MAIK_ANSWER_CACHE, default OFF) ──────────────────────────────────────
         // This MUST sit above the live-stream early return. It used to sit under it, so whenever
         // MAIK_LIVE_STREAM (or ?livestream=1) was on the handler returned the SSE response before ever
@@ -3789,22 +3791,8 @@ export async function onRequest(context) {
         // provider can't stream we fall straight through to the unchanged JSON path below, so the
         // answer never fails to arrive.
         // (wantStream is computed above, before the cache read.)
-        // True live token streaming from the provider is UNRELIABLE in production (the SSE upstream
-        // opens then delivers zero bytes, so the client stalls on an empty stream and only recovers via
-        // a late fallback — the "MaiK took too long" hang, first diagnosed and fixed in #554/#559).
-        // Default OFF: serve stream requests from the RELIABLE whole-answer call below and hand the
-        // answer back over the SSE channel the client is already listening on (streamTextAsSSE).
-        // 2026-08-20's "developer API + streaming" perf commit silently flipped this fallback from ""
-        // to "1", re-enabling the exact hang this comment describes (the provider-order half of that
-        // commit - developer-first, vertex fallback - is a real, kept improvement; only the streaming
-        // flip regressed). Restored to OFF. Flip MAIK_LIVE_STREAM=1 to try true streaming again, but
-        // only after confirming the empty-stream failure mode above is actually fixed upstream.
-        // Per-request opt-in (?livestream=1) so the live path can be exercised against REAL provider
-        // credentials without enabling it for anyone else. Preview deployments have no AI secrets
-        // (aiEnabled is false there), so a preview is not a usable staging environment for this.
-        // Default stays OFF: absent the param and the env flag, behaviour is byte-identical, so a
-        // regression here cannot reach a clinician who did not ask for it.
-        // (liveStream is computed above, before the cache read.)
+        // Live token streaming, always on (liveStream above). The old empty-SSE hang (#554/#559) and the blank
+        // answers (test/maik-sse-framing.test.mjs) are handled by the stream limits and the client fallback.
         if (wantStream && liveStream && !_imgs.count) {   // image questions take the whole-answer path below
           let up = null;
           const _tUp = Date.now();   // when we ISSUE the upstream request — the baseline for firstTokMs
