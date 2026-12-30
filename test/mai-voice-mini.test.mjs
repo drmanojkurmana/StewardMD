@@ -338,11 +338,11 @@ test("OPD Queue/EMR, Scribe sheet, and MaiK Ask all expose Mai-Voice Mini select
   const homeSrc = readFileSync(new URL("../home.js", import.meta.url), "utf8");
   assert.match(opdSrc, /data-oe-inp="voice-model"/);
   assert.match(opdSrc, /value="mai-voice-mini"/);
-  assert.match(opdSrc, /model: opdMiniSelected\(\) \? "mai-voice-mini" : undefined/);
-  assert.match(VOICE_SRC, /aria-label="Mai-Voice Mini"/);
+  assert.match(opdSrc, /model: opdLive\(\) \? opdLive\(\)\.key : opdMiniSelected\(\) \? "mai-voice-mini" : undefined/);
+  assert.match(VOICE_SRC, /aria-label="' \+ LIVE\[m\[0\]\]\.name/); assert.match(VOICE_SRC, /name: "Mai-Voice Mini"/);
   assert.match(VOICE_SRC, /setMiniUse/);
   assert.match(homeSrc, /data-eng="mai-voice-mini"/);
-  assert.match(homeSrc, /engine: mini \? "mai-voice-mini"/);
+  assert.match(homeSrc, /engine: mini \? engine :/); assert.match(homeSrc, /"mai-voice-mini": "Mai-Voice Mini"/);
 });
 
 function makeMemIdb() {

@@ -304,7 +304,7 @@
       // fine-tune detects badly. SMD_VOICE.listen() therefore pins auto->te whenever it resolves the
       // specialist; leaving "auto" here is still correct for the multilingual weights.
       var routedModel = opts.model || (root.SMD_VOICE.pickModel ? root.SMD_VOICE.pickModel(effLang) : undefined);
-      var isMini = routedModel === "mai-voice-mini";
+      var isMini = routedModel === "mai-voice-mini" || routedModel === "mai-voice-v2-live";
       if (isMini && reqLang === "auto") effLang = "auto";
       var decodeLang = (reqLang === "auto") ? "auto" : reqLang;
       // FIRST window in Auto = a short DETECTION-ONLY pass on the multilingual weights (probeRoute()).
