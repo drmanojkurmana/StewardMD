@@ -125,7 +125,7 @@
   function setMiniUse(on) { try { localStorage.setItem(MINI_USE_KEY, on ? "1" : "0"); } catch (e) {} }
   // Mai-Voice V2 Live: the bigger live model, on the phone's graphics chip. Same switch as Mini ("1" Mini, "v2" this one), so only one can be on.
   var V2_KEY = "mai-voice-v2-live", _v2Ready = false;
-  // Only on 8 GB iPhones (the "ultimate" class): the page reaches about 1.5 GB while it listens, and iOS closed it at 2 GB on an iPhone 15 Pro. Smaller phones keep Mini.
+  // Only on 8 GB iPhones (the "ultimate" class): the only size it has been measured on (iPhone 15 Pro: it adds about 350 to 400 MB). Smaller phones keep Mini.
   function v2Api() { var V = window.SMD_MAI_VOICE_V2_LIVE; return V && V.supported && autoTier() === "ultimate" ? V : null; }
   function v2UseOn() { try { return localStorage.getItem(MINI_USE_KEY) === "v2"; } catch (e) { return false; } }
   function setV2Use(on) { try { localStorage.setItem(MINI_USE_KEY, on ? "v2" : "0"); } catch (e) {} }

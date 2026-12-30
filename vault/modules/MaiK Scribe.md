@@ -455,7 +455,9 @@ doctor picks it (Settings > Voice models, the Scribe sheet, MaiK's mic, the OPD 
   `voice.js` after a measured run on such a phone.
 - **If iOS closes the app for memory while it listens**, `smd_mai_voice_v2_live_busy` stays set, and the next launch turns the model off and says so.
 - **Measured inside the app on an iPhone 15 Pro (iOS 27.3), recorded clips fed in place of the microphone:** 10 of 10 clips gave the same text as the Mac;
-  5 minutes of live dictation with no error, longest gap between updates 2.5 s; page memory 1,473 MB, highest 1,551 MB.
+  5 minutes of live dictation with no error, longest gap between updates 2.5 s.
+- **Memory, same phone, one reading 40 s into dictation:** page 751 to 828 MB, against 436 to 525 MB without the model. With the graphics process it adds about 350 to 400 MB.
+  Measure signed in or with `smd_ob3d` = "0": the signed-out 3D welcome adds about 750 MB (it made the first readings, up to 1,551 MB, too high).
 - **Words wrong per 100 on our 725 practice clips, live path (letters in brackets):** English 14.4 (8.7), Hindi 14.5 (6.4), Telugu 29.8 (11.3),
   Tamil 33.0 (11.2), Kannada 36.0 (12.4). It writes numbers as words and adds no punctuation, so doses must be read back by the doctor.
 - Not tested: a real microphone in a clinic, dictated doses. Tests: `test/mai-voice-v2-live.test.mjs`.
