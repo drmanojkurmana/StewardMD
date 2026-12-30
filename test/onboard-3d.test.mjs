@@ -6,6 +6,8 @@ const V = "vault/design/onboarding-3d-real/", ob = (f) => new URL("../" + V + "a
 test("who gets it: not when switched off, without 3D graphics or on a phone with little memory", () => {
   const good = { webgl2: true, memory: 8 }; assert.equal(O.allowed(null, good), true); assert.equal(O.allowed("0", good), false); assert.equal(O.allowed(null, { webgl2: true }), true);
   assert.equal(O.allowed(null, { webgl2: false }), false); assert.equal(O.allowed("1", { webgl2: false }), false); assert.equal(O.allowed(null, { webgl2: true, memory: 2 }), false); assert.equal(O.allowed("1", { webgl2: true, memory: 2 }), true);
+  for (const [gb, ok] of [[2.1, false], [2.95, false], [3.1, false], [3.7, true], [4, true], [8.05, true]]) assert.equal(O.allowed(null, { webgl2: true, memory: gb }), ok, gb + " GB");
+  assert.equal(O.allowed(null, { webgl2: true, memory: 8, died: true }), false, "the app was closed under the tour once"); assert.equal(O.allowed("1", { webgl2: true, died: true }), true);
 });
 test("every building, room and corridor the page can walk into is in the app, whole", () => {
   const main = src("main.js"), rooms = src("data.js").match(/ROOMS = \{[\s\S]*?\};/)[0], dirs = new Set(readdirSync(ob("")).filter((d) => d !== "models"));
