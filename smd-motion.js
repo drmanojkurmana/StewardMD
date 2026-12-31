@@ -58,7 +58,7 @@
   }
   // morph: card to page and back, about 300 ms, no overshoot. menu: a menu or dialog out of its button, about 280 ms,
   // a hair of overshoot so it lands with life.
-  var PRESET = { open: [340, 28], push: [340, 38], settle: [420, 34], morph: [700, 50], menu: [560, 38] };
+  var PRESET = { open: [520, 44], push: [560, 44], settle: [600, 46], morph: [800, 54], menu: [640, 44] }; /* v2 2026-12-29: was 473-532ms floaty tails + overshoot; now 310-383ms, soft settle */
   var PURE = { springCurve: springCurve, linearEasing: linearEasing, morphFrom: morphFrom, PRESET: PRESET };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
   if (!G || !G.document || G.SMD_MOTION) return;
@@ -223,8 +223,8 @@
     var o = originFor(el, src); if (!o || !IND) return null;
     var e = ease("menu"), keep = el.style.transformOrigin;
     el.style.transformOrigin = o.origin;
-    var a = anim(el, [{ scale: "0.2" }, { scale: "1" }], { duration: e.duration, easing: e.easing, fill: "backwards", id: "smd-pop" });
-    anim(el, [{ opacity: 0.5 }, { opacity: 1 }], { duration: Math.round(e.duration * 0.35), easing: "linear", fill: "backwards", id: "smd-pop" });
+    var a = anim(el, [{ scale: "0.72" }, { scale: "1" }], { duration: e.duration, easing: e.easing, fill: "backwards", id: "smd-pop" });
+    anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: Math.round(e.duration * 0.35), easing: "linear", fill: "backwards", id: "smd-pop" });
     if (a) a.onfinish = a.oncancel = function () { el.style.transformOrigin = keep; };
     else el.style.transformOrigin = keep;
     return a ? o : null;
@@ -234,7 +234,7 @@
     if (!IND) { if (done) done(); return null; }
     var keep = el.style.transformOrigin; el.style.transformOrigin = origin;
     clearPops(el);
-    var a = anim(el, [{ scale: "1" }, { scale: "0.2" }], { duration: 200, easing: "cubic-bezier(.4, 0, .9, .6)", fill: "forwards", id: "smd-pop" });
+    var a = anim(el, [{ scale: "1" }, { scale: "0.78" }], { duration: 200, easing: "cubic-bezier(.4, 0, .9, .6)", fill: "forwards", id: "smd-pop" });
     anim(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, delay: 90, easing: "linear", fill: "forwards", id: "smd-pop" });
     var fin = false, end = function () { if (fin) return; fin = true; el.style.transformOrigin = keep; if (done) done(); };
     if (a) { a.onfinish = a.oncancel = end; } else end();
@@ -274,7 +274,7 @@
         { duration: e.duration, easing: e.easing, fill: "backwards", id: "pn-nav" }));
     });
     if (ghost) out.push(anim(ghost, d > 0 ? [{ transform: "translateX(0px)", clipPath: "inset(0px 0px 0px 0px)" }, { transform: "translateX(" + Math.round(-w * 0.3) + "px)", clipPath: "inset(0px " + Math.round(gw * 0.7) + "px 0px 0px)" }] :
-      [{ transform: "translateX(0px)", boxShadow: "-12px 0 32px rgba(0,0,0,.18)" }, { transform: "translateX(" + w + "px)", boxShadow: "-12px 0 32px rgba(0,0,0,0)" }],
+      [{ transform: "translateX(0px)" }, { transform: "translateX(" + w + "px)" }], /* no animated box-shadow: paint per frame */
       { duration: e.duration, easing: e.easing, fill: "forwards" }));
     return out;
   }
@@ -289,11 +289,11 @@
   // Content that changed in place with no direction (a filter, a toggle): it slides up a short way on a spring.
   function nudgeUp(list) {
     var e = ease("settle");
-    (list || []).forEach(function (el) { anim(el, [{ transform: "translateY(22px)" }, { transform: "translateY(0px)" }], { duration: e.duration, easing: e.easing, fill: "backwards", id: "pn-nav" }); });
+    (list || []).forEach(function (el) { anim(el, [{ transform: "translateY(14px)", opacity: 0.4 }, { transform: "translateY(0px)", opacity: 1 }], { duration: e.duration, easing: e.easing, fill: "backwards", id: "pn-nav" }); });
   }
   function stagger(list) {
-    var e = ease("settle");
-    Array.prototype.slice.call(list || [], 0, 10).forEach(function (el, i) { anim(el, [{ transform: "translateY(16px)" }, { transform: "translateY(0px)" }], { duration: e.duration, easing: e.easing, delay: 40 + i * 28, fill: "backwards" }); });
+    /* 12px + fade, 260ms, 24ms step, cap 8: done ~430ms (was 724ms, no fade, double-motion wobble) */
+    Array.prototype.slice.call(list || [], 0, 8).forEach(function (el, i) { anim(el, [{ transform: "translateY(12px)", opacity: 0 }, { transform: "translateY(0px)", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.23,1,.32,1)", delay: i * 24, fill: "backwards" }); });
   }
 
   /* Whole-screen View Transitions (a list row opening its screen, view-transitions.js; a Back tap, page-motion.js):
@@ -316,7 +316,7 @@
     (D.head || D.documentElement).appendChild(st);
   })();
   // A View Transition owns the screen while it runs: page-motion.js keeps its own entrance off it.
-  function vtBusy() { return Date.now() - (G.__smdVtAt || 0) < 900; }
+  function vtBusy() { return Date.now() - (G.__smdVtAt || 0) < 450; } /* v2: was 900ms, ~2x the transition */
 
   G.SMD_MOTION = { on: on, ease: ease, source: source, take: take, morphIn: morphIn, morphOut: morphOut, morphOutKf: morphOutKf, originFor: originFor, popIn: popIn, popOut: popOut, riseFromEdge: riseFromEdge, sinkToEdge: sinkToEdge, riseIn: riseIn, sinkKf: sinkKf, push: push, page: page, nudgeUp: nudgeUp, tabDir: tabDir, vtBusy: vtBusy, stagger: stagger, _pure: PURE };
 })(typeof window !== "undefined" ? window : this);

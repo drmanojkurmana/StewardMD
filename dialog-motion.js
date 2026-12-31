@@ -50,12 +50,12 @@
 
   // start (hidden) inline state to PRIME sync; Motion IN keyframes + opts; Motion OUT keyframes + opts.
   var F = {
-    sheet: { start: { transform: "translateY(100%)" }, kin: { transform: ["translateY(100%)", "translateY(0px)"], opacity: [0.7, 1] }, oin: { type: "spring", stiffness: 280, damping: 32 }, kout: { transform: "translateY(100%)", opacity: 0.5 }, oout: { duration: 0.22, easing: "ease-in" } },
+    sheet: { start: { transform: "translateY(100%)" }, kin: { transform: ["translateY(100%)", "translateY(0px)"], opacity: [0.7, 1] }, oin: { type: "spring", stiffness: 420, damping: 40 }, kout: { transform: "translateY(100%)", opacity: 0.5 }, oout: { duration: 0.22, easing: "ease-in" } },
     scrim: { start: { opacity: "0" }, kin: { opacity: [0, 1] }, oin: { duration: 0.2, easing: "ease-out" }, kout: { opacity: 0 }, oout: { duration: 0.16, easing: "ease-in" } },
     // A full-screen dialog slides up from the bottom edge and back down (owner 2026-10-31: no cross-fades). The family
     // keeps its old name so callers and tests that read it still match.
-    fade:  { start: { transform: "translateY(100%)" }, kin: { transform: ["translateY(100%)", "translateY(0px)"] }, oin: { type: "spring", stiffness: 340, damping: 36 }, kout: { transform: "translateY(100%)" }, oout: { duration: 0.28, easing: [0.32, 0, 0.67, 0] } },
-    modal: { start: { opacity: "0", transform: "scale(0.94)" }, kin: { opacity: [0, 1], transform: ["scale(0.94)", "scale(1)"] }, oin: { type: "spring", stiffness: 340, damping: 28 }, kout: { opacity: 0, transform: "scale(0.97)" }, oout: { duration: 0.14, easing: "ease-in" } }
+    fade:  { start: { transform: "translateY(100%)" }, kin: { transform: ["translateY(100%)", "translateY(0px)"] }, oin: { type: "spring", stiffness: 420, damping: 40 }, kout: { transform: "translateY(100%)" }, oout: { duration: 0.28, easing: [0.32, 0, 0.67, 0] } },
+    modal: { start: { opacity: "0", transform: "scale(0.96)" }, kin: { opacity: [0, 1], transform: ["scale(0.96)", "scale(1)"] }, oin: { type: "spring", stiffness: 460, damping: 40 }, kout: { opacity: 0, transform: "scale(0.97)" }, oout: { duration: 0.14, easing: "ease-in" } }
   };
 
   var openState = new WeakSet();
@@ -96,7 +96,7 @@
     if (f.start.opacity !== undefined) el.style.opacity = f.start.opacity;
     el.style.transform = f.start.transform !== undefined ? f.start.transform : "";
     var ctrl; try { ctrl = window.Motion.animate(el, f.kin, f.oin); } catch (e) {}
-    var settle = function () { try { el.style.opacity = ""; el.style.transform = ""; } catch (e) {} };
+    var settle = function () { try { el.style.opacity = ""; el.style.transform = ""; el.style.transition = ""; } catch (e) {} }; /* restore transition: leaving "none" killed sheet drag snap-back forever (v2 audit) */
     if (ctrl && ctrl.finished && ctrl.finished.then) ctrl.finished.then(settle).catch(settle);
     setTimeout(settle, 700);   // safety: never leave the dialog stuck in its primed/animating state
   }
@@ -119,6 +119,7 @@
       } catch (e) {}
     }
     try { window.Motion.animate(el, kout, f.oout); } catch (e) {}
+    setTimeout(function () { try { el.style.transition = ""; } catch (e) {} }, 450);
   }
   function onOpen(el) { if (openState.has(el)) return; openState.add(el); if (reduced() || !visible(el)) return; animateIn(el); }
   function onClose(el) { if (!openState.has(el)) return; openState.delete(el); if (reduced()) return; animateOut(el); }

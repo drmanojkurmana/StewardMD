@@ -4943,13 +4943,15 @@
     // readOnly: the B6 fallback is explicitly read-only (device roster shown while disconnected) -
     // no swipe-to-remove, since that resolves local-vs-group the same wrong way.
     var actPrefix = opts.actPrefix || "openpt", readOnly = !!opts.readOnly;
-    var attn = list.filter(function (p) { return p.sev !== "stable"; });
-    var attnHTML = (_v2Filter === "all" && attn.length)
-      ? '<div class="icu-v2-sec-lbl">Needs your attention</div><div class="icu-v2-attn">' + attn.map(function (p) {
-          return '<button class="icu-v2-attn-card ' + p.sev + '" data-icu-act="' + actPrefix + ':' + encodeURIComponent(p.id) + '"' + v2CardAria(p) + '>' +
-            '<div class="icu-v2-attn-kind">' + V2_LABEL[p.sev] + '</div>' +
-            '<div class="icu-v2-attn-name">Bed ' + esc(p.bed || "—") + ' · ' + phi("name", p.name, esc(p.name || "Patient")) + '</div>' +
-            '<div class="icu-v2-attn-detail">' + (esc(v2Reason(p.snap)) || v2ReasonFallback(p)) + '</div></button>';
+    // ICU v7 bed-map hero (owner approved 2026-12-29): the ward bed is the object.
+    // Every bed a tile, colour only for severity, tap opens the same patient (no function lost).
+    var bedMap = list.slice().sort(function (a, b) { return (parseInt(a.bed, 10) || 999) - (parseInt(b.bed, 10) || 999); });
+    var attnHTML = (_v2Filter === "all" && list.length)
+      ? '<div class="icu-v2-sec-lbl">Ward bed map</div><div class="icu-v7-bedmap">' + bedMap.map(function (p) {
+          return '<button class="icu-v7-bed ' + p.sev + '" data-icu-act="' + actPrefix + ':' + encodeURIComponent(p.id) + '"' + v2CardAria(p) + '>' +
+            '<span class="icu-v7-bed-no">' + esc(p.bed || "—") + '</span>' +
+            '<span class="icu-v7-bed-tx"><b>' + phi("name", p.name, esc(p.name || "Patient")) + '</b>' +
+            '<span>' + V2_LABEL[p.sev] + ' · ' + (esc(v2Reason(p.snap)) || v2ReasonFallback(p)) + '</span></span></button>';
         }).join("") + '</div>'
       : "";
     var chips = [{ k: "all", label: "All" }, { k: "critical", label: "Critical" }, { k: "review", label: "Needs review" }, { k: "stable", label: "Stable" }].concat(icuAcuityV2On() ? [{ k: "unassessed", label: "Not assessed" }] : []);
@@ -6080,13 +6082,15 @@
         '<p class="icu-v2-empty-p">Admit the first patient: everyone in ' + esc(gname) + ' will see them instantly.</p>' +
         '<button class="icu-btn icu-v2-empty-cta" data-icu-act="icuadmit">＋ Admit patient</button></div></div></div>';
     }
-    var attn = list.filter(function (p) { return p.sev !== "stable"; });
-    var attnHTML = (_v2Filter === "all" && attn.length)
-      ? '<div class="icu-v2-sec-lbl">Needs your attention</div><div class="icu-v2-attn">' + attn.map(function (p) {
-          return '<button class="icu-v2-attn-card ' + p.sev + '" data-icu-act="openpt:' + encodeURIComponent(p.id) + '"' + v2CardAria(p) + '>' +
-            '<div class="icu-v2-attn-kind">' + V2_LABEL[p.sev] + '</div>' +
-            '<div class="icu-v2-attn-name">Bed ' + esc(p.bed || "—") + ' · ' + phi("name", p.name, esc(p.name || "Patient")) + '</div>' +
-            '<div class="icu-v2-attn-detail">' + (esc(v2Reason(p.snap)) || v2ReasonFallback(p)) + '</div></button>';
+    // ICU v7 bed-map hero (owner approved 2026-12-29): the ward bed is the object.
+    // Every bed a tile, colour only for severity, tap opens the same patient (no function lost).
+    var bedMap = list.slice().sort(function (a, b) { return (parseInt(a.bed, 10) || 999) - (parseInt(b.bed, 10) || 999); });
+    var attnHTML = (_v2Filter === "all" && list.length)
+      ? '<div class="icu-v2-sec-lbl">Ward bed map</div><div class="icu-v7-bedmap">' + bedMap.map(function (p) {
+          return '<button class="icu-v7-bed ' + p.sev + '" data-icu-act="openpt:' + encodeURIComponent(p.id) + '"' + v2CardAria(p) + '>' +
+            '<span class="icu-v7-bed-no">' + esc(p.bed || "—") + '</span>' +
+            '<span class="icu-v7-bed-tx"><b>' + phi("name", p.name, esc(p.name || "Patient")) + '</b>' +
+            '<span>' + V2_LABEL[p.sev] + ' · ' + (esc(v2Reason(p.snap)) || v2ReasonFallback(p)) + '</span></span></button>';
         }).join("") + '</div>'
       : "";
     var chips = [{ k: "all", label: "All" }, { k: "critical", label: "Critical" }, { k: "review", label: "Needs review" }, { k: "stable", label: "Stable" }].concat(icuAcuityV2On() ? [{ k: "unassessed", label: "Not assessed" }] : []);

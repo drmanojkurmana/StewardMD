@@ -89,6 +89,7 @@
 
   function counter(st, from, to) {
     var off = to.length - from.length, anims = [], i;
+    var dir = (parseFloat(to) < parseFloat(from)) ? -1 : 1; /* roll down when value falls */
     clear(st.vis);
     for (i = 0; i < to.length; i++) {
       var oc = i - off >= 0 ? from.charAt(i - off) : null, nc = to.charAt(i);
@@ -97,24 +98,29 @@
       if (oc != null) { od = mk("", oc); slot.appendChild(od); }
       slot.appendChild(nu);
       st.vis.appendChild(slot);
-      if (od) anims.push(run(st, od, { transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-0.55em)", opacity: 0 }, 200));
-      anims.push(run(st, nu, { transform: "translateY(0.55em)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }, 200));
+      var dly = Math.min(i, 4) * 18;
+      if (od) anims.push(run(st, od, { transform: "translateY(0)", opacity: 1 }, { transform: "translateY(" + (-0.55 * dir) + "em)", opacity: 0 }, 200, dly));
+      anims.push(run(st, nu, { transform: "translateY(" + (0.55 * dir) + "em)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }, 200, dly));
     }
     st.shown = to;
     whenAll(st, anims, function () { st.anims = []; paint(st, to); });
   }
   function clinical(st, from, to) {
-    var out = mk("", from);
-    clear(st.vis); st.vis.appendChild(out);
-    var a = run(st, out, { transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-4px)", opacity: 0 }, 120);
-    whenAll(st, [a], function () {
-      st.anims = [];
-      var nu = mk("", to);
-      clear(st.vis); st.vis.appendChild(nu);
-      st.shown = to;
-      var b = run(st, nu, { transform: "translateY(4px)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }, 180);
-      whenAll(st, [b], function () { st.anims = []; paint(st, to); });
-    });
+    /* Overlap out/in (total ~200ms, opacity floor .35): sequential 120+180 left
+       the dose/vital unreadable at ~0 opacity mid-swap — a blink, not premium. */
+    clear(st.vis);
+    var out = mk("", from), nu = mk("", to);
+    out.style.display = "inline-block"; nu.style.display = "inline-block";
+    nu.style.marginLeft = "-0.01em";
+    var wrap = mk("smd-num-swap");
+    wrap.appendChild(out); wrap.appendChild(nu);
+    st.vis.appendChild(wrap);
+    st.shown = to;
+    var a = run(st, out, { transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-3px)", opacity: 0.35 }, 90);
+    var b = run(st, nu, { transform: "translateY(3px)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }, 140, 60);
+    /* hide the old value once the new one has landed, then settle to plain text */
+    if (a) a.onfinish = function () { out.style.visibility = "hidden"; };
+    whenAll(st, [b], function () { st.anims = []; paint(st, to); });
   }
 
   var NUM = {

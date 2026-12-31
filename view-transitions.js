@@ -43,9 +43,9 @@
 
   var css = document.createElement("style");
   css.textContent =
-    "::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.32,.72,0,1)}" +
+    "::view-transition-group(*){animation-duration:.34s;animation-timing-function:cubic-bezier(.32,.72,0,1)}" +
     // The root (the rest of the screen) slides as a push: smd-motion.js. No cross-fade (owner, 2026-10-31).
-    "::view-transition-old(" + NAME + "),::view-transition-new(" + NAME + "){animation-duration:.42s;height:100%;object-fit:none;object-position:left center}" +
+    "::view-transition-old(" + NAME + "),::view-transition-new(" + NAME + "){animation-duration:.34s;height:100%;object-fit:none;object-position:left center}" +
     "@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}";
   (document.head || document.documentElement).appendChild(css);
 
@@ -137,7 +137,7 @@
       vt = document.startViewTransition(function () {
         title.style.viewTransitionName = "";
         flush(mine);
-        return settled(180).then(function () {
+        return settled(120).then(function () {
           hero = findHeading(text, row);
           if (hero) hero.style.viewTransitionName = NAME;
         });

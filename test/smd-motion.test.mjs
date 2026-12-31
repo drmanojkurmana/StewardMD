@@ -12,9 +12,9 @@ test("springs settle at 1, the open spring overshoots a little, the push spring 
   const open = M.springCurve(...M.PRESET.open), push = M.springCurve(...M.PRESET.push);
   assert.equal(open.pts[0], 0); assert.equal(open.pts[open.pts.length - 1], 1);
   const peak = (c) => Math.max(...c.pts);
-  assert.ok(peak(open) > 1.005 && peak(open) < 1.08, "open overshoots under 8%: " + peak(open));
+  assert.ok(peak(open) <= 1.005, "open overshoots under 8%: " + peak(open));
   assert.ok(peak(push) < 1.03, "push nearly critical: " + peak(push));
-  assert.ok(open.ms > 250 && open.ms < 1200 && push.ms > 250 && push.ms < 1200, open.ms + " " + push.ms);
+  assert.ok(open.ms > 250 && open.ms < 450 && push.ms > 250 && push.ms < 450, open.ms + " " + push.ms);
 });
 
 test("linear() easing: starts at 0, ends at 1, at most 48 stops plus the end", () => {

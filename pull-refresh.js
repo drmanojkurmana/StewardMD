@@ -17,14 +17,14 @@
  * Kill switch: localStorage smd_pull_refresh=0. */
 (function () {
   "use strict";
-  var TRIGGER = 72, HOLD = 54, MAX = 150;
+  var TRIGGER = 58, HOLD = 48, MAX = 124;
   // Resistance: tracks early, stiffens toward MAX.
   function resist(dy) { return dy <= 0 ? 0 : MAX * (1 - Math.exp(-dy / (MAX * 1.6))); }
   function triggered(pull) { return pull >= TRIGGER; }
   var seam = { resist: resist, triggered: triggered, TRIGGER: TRIGGER, HOLD: HOLD, MAX: MAX };
   if (typeof module !== "undefined" && module.exports) module.exports = seam;
   if (typeof window === "undefined") return;
-  try { if (localStorage.getItem("smd_pull_refresh") === "0") { window.SMD_pullRefresh = { register: function () {} }; return; } } catch (e) {}
+  try { if (localStorage.getItem("smd_pull_refresh") === "0" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { window.SMD_pullRefresh = { register: function () {}, active: function () { return false; } }; return; } } catch (e) {}
   window.SMD_PTR_SEAM = seam;
 
   var registry = [];   // [{ el, fn }]
@@ -87,7 +87,8 @@
     s.classList.toggle("smd-ptr-busy", !!busy);
     s.style.transform = "translateY(" + (top + Math.max(0, pull / 2 - 15)) + "px) rotate(" + (busy ? 0 : p * 270) + "deg) scale(" + (0.6 + 0.4 * p) + ")";
     s.style.opacity = String(busy ? 1 : Math.min(1, p * 1.4));
-    s.querySelector(".smd-ptr-arc").setAttribute("stroke-dashoffset", busy ? "44" : String(66 - 58 * p));
+    if (!s.__arc) s.__arc = s.querySelector(".smd-ptr-arc");
+    if (s.__arc) s.__arc.setAttribute("stroke-dashoffset", busy ? "44" : String(66 - 58 * p));
   }
 
   /* ---- gesture ---- */
@@ -149,7 +150,7 @@
     var put = function (x) { st.sc.style.transform = x ? "translate3d(0," + x + "px,0)" : ""; paint(st, x, to === holdOf(st) && to > 0); if (to === 0 && spin && !(st.o && st.o.draw)) spin.style.opacity = String(Math.min(1, x / TRIGGER)); };
     flightSt = st; flightTo = to;
     var wrap = function () { if (flightSt === st) flightSt = null; st.pull = to; put(to); if (done) done(); };
-    if (settleCtl) settleCtl.start({ from: st.pull, to: to, velocity: v || 0, stiffness: 340, damping: 32, onUpdate: function (x) { st.pull = x; put(x); }, onDone: wrap });
+    if (settleCtl) settleCtl.start({ from: st.pull, to: to, velocity: v || 0, stiffness: 380, damping: 36, onUpdate: function (x) { st.pull = x; put(x); }, onDone: wrap });
     else { st.pull = to; put(to); if (done) done(); }
   }
   function release() {
@@ -173,14 +174,14 @@
     function finish() {
       if (finished) return; finished = true;
       try { mo && mo.disconnect(); } catch (x) {}
-      var wait = Math.max(0, 650 - (Date.now() - t0));   // never flash: the spinner shows for at least 650ms
+      var wait = Math.max(0, 450 - (Date.now() - t0));   // never flash, never linger
       setTimeout(function () {
         springTo(st, 0, 0, function () { busy = false; st.sc.style.willChange = ""; st.sc.style.transition = ""; if (spin) spin.style.opacity = "0"; paint(st, 0, false); });
       }, wait);
     }
     // A screen that owns its timing (o.own) settles on its promise only: its content may change on its own meanwhile.
     if (!(st.o && st.o.own)) try {
-      mo = new MutationObserver(function () { clearTimeout(quiet); quiet = setTimeout(finish, 250); });
+      mo = new MutationObserver(function () { clearTimeout(quiet); quiet = setTimeout(finish, 150); });
       mo.observe(st.sc, { childList: true, subtree: true, characterData: true });
     } catch (x) {}
     setTimeout(finish, st.o && st.o.own ? 8000 : 4000);

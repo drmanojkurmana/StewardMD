@@ -133,7 +133,7 @@ try{var _sq=location.search||"";var _sv=!/[?&]splashv2=0\b/.test(_sq)&&(/[?&]spl
 <link rel="stylesheet" href="/appearance.css?v=appx6-flatsquare-kbglass1-rd1-km1-notile1-brands2-read1-uia2-solidsheet1-glassb1-maikside1">
 <link rel="stylesheet" href="/graphite-dark.css?v=black5-revert1">
 <!-- BEST SMDUI measurement layer: spacing/radius/type/touch tokens + Home/nav batch 1. See BEST-SMDUI.md. -->
-<link rel="stylesheet" href="/best-smdui.css?v=cxdarkcontrast1-bestsmdui5-surgxgreen25-maikmesh1-rmdtutscroll1-maiknogreen1-maikplain1">
+<link rel="stylesheet" href="/best-smdui.css?v=icuv7bedmap1-cxdarkcontrast1-bestsmdui5-surgxgreen25-maikmesh1-rmdtutscroll1-maiknogreen1-maikplain1">
 <!-- Horizontal-slide lock: a device sub-pixel / vw / safe-area overflow was letting full-screen
      overlays scroll sideways, dragging the page and exposing the dark scrim on the right. Lock the
      horizontal axis on the app's scroll surfaces (vertical scroll kept). Nested horizontal scrollers
@@ -397,7 +397,7 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
   /* SEQUENCE: the classic frame holds a beat, then crossfades into the personalised phase 2
      (avatar, name, glass foot), which stays within the boot script's three-second total and
      Face ID / PIN fires by itself. Both screens are passive: no button, no hold. */
-  var BEAT=3000,XF=600,rm=false,t0=Date.now(); /* owner 2026-12-26: logo may wait 3s, then ONE continuous morph to welcome (no scene cut) */
+  var BEAT=3000,XF=520,rm=false,t0=Date.now(); /* owner 2026-12-26: logo may wait 3s, then ONE continuous morph to welcome (no scene cut) */
   try{rm=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
   function live(){return !!s.parentNode&&!s.classList.contains("sbs-hide");}
   /* Do not consume the beat behind the native launch surface. native-bridge starts this clock at
@@ -414,21 +414,13 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
     var word=s.querySelector(".sbs-word"),tag=s.querySelector(".sbs-tag"),
         bar=s.querySelector(".sbs-bar"),foot=s.querySelector(".sbs-foot");
     if(!stage||!logo||!logo.animate){s.classList.add("smd-boot-phase2");return;}
-    var mark=s.querySelector(".sbs-mark");
-    var markShown=s.classList.contains("sbs-dark")||(mark&&getComputedStyle(mark).display!=="none");
+    /* Owner 2026-12-29: logo ONE constant size, no zoom at last. No clone at all:
+       the REAL stage (92px in both phases) FLIP-travels splash -> welcome with
+       translate only. A clone (mask/img, then SVG) had different artwork padding
+       and popped bigger at settle; same element cannot. */
     var a=stage.getBoundingClientRect();
     if(a.width<20){s.classList.add("smd-boot-phase2");return;}
-    /* Clone whichever logo the user actually sees: dark = white CSS-mask mark,
-       light = the img. Cloning the hidden one would make the logo vanish mid-morph. */
-    var clone=document.createElement(markShown?"span":"img");
-    clone.setAttribute("aria-hidden","true");
-    var base="position:fixed;z-index:2147483100;pointer-events:none;margin:0;left:"+a.left+"px;top:"+a.top+"px;width:"+a.width+"px;height:"+a.height+"px;transform-origin:0 0;will-change:transform;visibility:visible;opacity:1";
-    if(markShown){var mcs=getComputedStyle(mark);
-      clone.style.cssText=base+";display:block;background:"+(s.classList.contains("sbs-dark")?"#ffffff":"#0e6e63")+
-        ";-webkit-mask-image:url(/logo.png);-webkit-mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;mask-image:url(/logo.png);mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-mode:alpha;filter:"+mcs.filter;
-    }else{clone.src=logo.src;clone.alt="";clone.style.cssText=base+";object-fit:contain";}
-    document.body.appendChild(clone);
-    stage.style.visibility="hidden";
+    var acx=a.left+a.width/2,acy=a.top+a.height/2;
     /* !important inline: the splash CSS entrance animations (fill both) would
        otherwise override WAAPI and the wordmark would vanish instead of easing out. */
     [word,tag,bar].forEach(function(el,i){if(!el)return;
@@ -436,28 +428,31 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
       el.style.setProperty("opacity","0","important");
       el.style.setProperty("transform","translateY(-8px)","important");});
     setTimeout(function(){
-      if(!live()){clone.remove();return;}
+      if(!live())return;
       s.classList.add("smd-boot-phase2");
+      /* Synchronous FLIP invert before paint: stage jumps to welcome layout, transform
+         puts it back at splash centre, then travels home. Translate only, no scale. */
+      stage.style.setProperty("animation","none","important");
       var b=stage.getBoundingClientRect();
-      var dx=b.left-a.left,dy=b.top-a.top,sc=b.width/a.width;
-      var anim=clone.animate(
-        [{transform:"translate(0,0) scale(1)"},
-         {transform:"translate("+dx+"px,"+dy+"px) scale("+sc+")"}],
-        {duration:XF,easing:"cubic-bezier(.32,.72,0,1)",fill:"forwards"});
+      var dx=acx-(b.left+b.width/2),dy=acy-(b.top+b.height/2);
+      var anim=stage.animate(
+        [{transform:"translate("+dx+"px,"+dy+"px)"},
+         {transform:"translate(0,0)"}],
+        {duration:XF,easing:"cubic-bezier(.32,.72,0,1)",fill:"both"});
       var hello=s.querySelector(".sbs-hello");
       var rise=[hello&&hello.querySelector(".sbs-dp"),hello&&hello.querySelector(".sbs-hello-txt"),bar,foot];
       rise.forEach(function(el,i){if(!el)return;
         el.style.setProperty("opacity","0","important");
         el.style.setProperty("transform","translateY(16px)","important");
         requestAnimationFrame(function(){requestAnimationFrame(function(){
-          el.style.setProperty("transition","opacity .48s cubic-bezier(.22,1,.36,1) "+(120+i*90)+"ms,transform .48s cubic-bezier(.22,1,.36,1) "+(120+i*90)+"ms","important");
+          el.style.setProperty("transition","opacity .42s cubic-bezier(.22,1,.36,1) "+(60+i*70)+"ms,transform .42s cubic-bezier(.22,1,.36,1) "+(60+i*70)+"ms","important");
           el.style.setProperty("opacity","1","important");
           el.style.setProperty("transform","translateY(0px)","important");
         });});});
-      var end=function(){stage.style.visibility="";clone.remove();};
-      if(anim){anim.onfinish=end;anim.oncancel=end;}
+      var end=function(){try{anim&&anim.cancel();}catch(e){}};
+      if(anim){anim.onfinish=end;}
       setTimeout(end,XF+250);
-    },340);
+    },180);
   })();
 }catch(e){}})();</script>
 <style>
@@ -615,6 +610,9 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
   html.smd-splash-v2 #smdBootSplash.smd-boot-phase2.sbs-personal .sbs-logo,
   html.smd-splash-v2 #smdBootSplash.smd-boot-phase2.sbs-personal .sbs-mark{width:92px;height:92px}
   html.smd-splash-v2 #smdBootSplash.smd-boot-phase2.sbs-personal .sbs-logo-stage{width:92px;height:92px}
+  /* Owner 2026-12-29: logo ONE constant size, no zoom at last. Personal splash stage is
+     92px from first paint (same as welcome), so the morph is travel-only, never scale. */
+  html.smd-splash-v2 #smdBootSplash.sbs-personal .sbs-logo-stage{width:92px;height:92px}
   html.smd-splash-v2 #smdBootSplash.smd-boot-phase2.sbs-personal .sbs-word{display:none}
   html.smd-splash-v2 #smdBootSplash.smd-boot-phase2.sbs-personal .sbs-tag{display:none}
   html.smd-splash-v2 #smdBootSplash.smd-boot-phase2 .sbs-hello[hidden]{display:none}
@@ -2832,7 +2830,7 @@ window.openExternal = function (u) {
 <script src="/launch-morph.js?v=pm2" defer></script>
 <script>/* smd_lazy_boot: Clinical Workspaces */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("workspaces",["/workspaces.js?v=gold1051-wsroute-surgx1-energy1-esc1-neo1-mkai1-mkw1-ipad2-dsh1-tokx1","/ws-surgery.js?v=gold363-dsh1","/ws-ent.js?v=gold363-dsh1","/ws-ophthalmology.js?v=gold363-dsh1","/ws-obstetrics_gynaecology.js?v=gold363-dsh1","/ws-urology.js?v=gold363-dsh1","/ws-dentistry_omfs.js?v=gold363-dsh1","/ws-paediatrics.js?v=gold363-dsh1"]);</script>
 <!-- Clinical vocabulary registry (SMD_VOCAB) + ICU dashboard + collab backend -->
-<script>/* smd_lazy_boot: ICU Workstation */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s,o){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("icu",["/clinical-vocab.js?v=gold363","/icu-timeline.js?v=acc1","/icu.js?v=mpm1-prana1-tm1-hardlocal3-qa24-fr1r925-pushdiag1-dosecalc1-cel1-pm2-wg1-mkai1-mkw1-la1-snd1-grp1-ui1-kit1-ov1-ty2-wpick1-fu36-phi1-digest1-mkproof3-secicu1-bc5-hap1-dsh1-dose1-watchreceipt2-rustpdf1-as21-wsi1-refw1","/wardsynq-icu-bridge.js?v=1-wsi1","/discharge-ghis.js?v=dg1-dsh1","/icu-crypto.js?v=secicu1","/icu-collab.js?v=gold455-energy1-grp1-secicu2-watchreceipt2-wsi1"],{deps:["calculators","drugs_ddi"],onLoad:function(){if(window.INF&&window.ICU&&window.ICU.open)window.INF.openDashboard=window.ICU.open;}});</script>
+<script>/* smd_lazy_boot: ICU Workstation */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s,o){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("icu",["/clinical-vocab.js?v=gold363","/icu-timeline.js?v=acc1","/icu.js?v=icuv7bedmap1-mpm1-prana1-tm1-hardlocal3-qa24-fr1r925-pushdiag1-dosecalc1-cel1-pm2-wg1-mkai1-mkw1-la1-snd1-grp1-ui1-kit1-ov1-ty2-wpick1-fu36-phi1-digest1-mkproof3-secicu1-bc5-hap1-dsh1-dose1-watchreceipt2-rustpdf1-as21-wsi1-refw1","/wardsynq-icu-bridge.js?v=1-wsi1","/discharge-ghis.js?v=dg1-dsh1","/icu-crypto.js?v=secicu1","/icu-collab.js?v=gold455-energy1-grp1-secicu2-watchreceipt2-wsi1"],{deps:["calculators","drugs_ddi"],onLoad:function(){if(window.INF&&window.ICU&&window.ICU.open)window.INF.openDashboard=window.ICU.open;}});</script>
 
 <!-- WardSynQ shadow observation of GHIS ingest. BOTH DEFAULT OFF and neither ships enabled.
 
