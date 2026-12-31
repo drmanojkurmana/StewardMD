@@ -29,7 +29,7 @@ function makeReasoningClient({ isNative = false, fetchImpl, xhrCtor } = {}) {
   const factory = new Function(
     "fetch", "ReadableStream", "AbortController", "TextDecoder", "setTimeout", "clearTimeout", "window",
     "function aiBase(){return '/api/ai';} function aiOn(){return true;}" +
-    "function aiHeaders(){return Promise.resolve({'Content-Type':'application/json'});}" +
+    "function aiHeaders(){return Promise.resolve({'Content-Type':'application/json'});} function withAppCheck(h){return h;}" +
     "function raceTimeout(p){return p;}" +
     "return {" + srcG + ", " + srcS + "};"
   );
