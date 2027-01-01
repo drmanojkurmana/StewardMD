@@ -27,6 +27,7 @@ const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.mjs': '
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p.startsWith('/api/')) { res.writeHead(404, { 'content-type': 'application/json' }); res.end('{"error":"not_found"}'); return; }
+  if (/^\/connect-emr\.html$/.test(p)) { res.writeHead(200, { 'content-type': 'text/html' }); res.end(readFileSync(join(APP, 'admin/connect-emr.html'))); return; }
   let fp = join(APP, normalize(p === '/' ? '/index.html' : p).replace(/^(\.\.[/\\])+/, ''));
   if (!existsSync(fp) && extname(p) && existsSync(join(APP, 'data', p))) fp = join(APP, 'data', p);
   if (!existsSync(fp) && !extname(p) && existsSync(fp + '.html')) fp += '.html';
@@ -205,7 +206,7 @@ async function runAct(act) {
   try {
     if (PLAN) { for (const path of PLAN[act] || []) { try { const ok = await fresh(path); const info = await page.evaluate(CANDS); const r = await capture(page, act, path, errs, info); if (!ok) r.missed = true; } catch (e) { report.push({ act, path, failed: String(e.message).slice(0, 200) }); } } }
     else {
-      await fresh([]); const base = await page.evaluate(CANDS); seen.add(base.sig); await capture(page, act, [], errs, base); n++;
+      await fresh([]); let base = await page.evaluate(CANDS); for (let k = 0; k < 5 && base.cands.length < 2; k++) { await page.waitForTimeout(1200); base = await page.evaluate(CANDS); } seen.add(base.sig); await capture(page, act, [], errs, base); n++;
       let queue = base.cands.map((c) => [[c.label, c.n]]); let clean = true;
       while (queue.length && n < CAP && Date.now() - T0 < BUDGET && Date.now() - t0 < 240000) {
         const path = queue.shift();
