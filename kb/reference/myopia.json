@@ -1,0 +1,189 @@
+{
+  "id": "myopia",
+  "name": "Myopia (short sight)",
+  "hyTerms": [
+    "Full eye examination",
+    "Retinal check",
+    "Astigmatism",
+    "Keratoconus",
+    "Cataract",
+    "Glasses or contact lenses",
+    "Surgery to reshape the cornea",
+    "More time outdoors",
+    "Regular eye tests"
+  ],
+  "aliases": [
+    "short-sightedness",
+    "nearsightedness",
+    "near-sighted"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology / Optometry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "National Eye Institute. Nearsightedness (myopia)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Distant objects look blurred while near vision is clear",
+      "Usually starts between 6 and 14 years and gets worse until the early twenties",
+      "Children who spend more time outdoors are less likely to get it",
+      "High myopia raises the risk of retinal detachment",
+      "Squinting and eye strain are clues; mild cases may have no symptoms"
+    ],
+    "pathophysiology": "The eyeball is too long or the cornea or lens has the wrong shape, so light focuses in front of the retina. It runs in families.",
+    "additionalDifferentials": [
+      "Astigmatism: Blur at all distances; often present too",
+      "Keratoconus",
+      "Cataract"
+    ],
+    "additionalInvestigations": [
+      "Full eye examination: Simple and painless; finds and measures the error",
+      "Retinal check: In high myopia"
+    ],
+    "redFlags": [
+      "Sudden loss or shadowing of vision: possible retinal detachment"
+    ],
+    "prognosis": "Vision is normal with correction in most people. High myopia carries a risk of other eye disease.",
+    "pitfalls": [
+      "Waiting for complaints in a child, as mild cases may have no symptoms"
+    ],
+    "management": [
+      "Glasses or contact lenses: Usual treatment",
+      "Surgery to reshape the cornea: An option for adults",
+      "More time outdoors: Linked with lower risk in children",
+      "Regular eye tests: Through childhood and the teens"
+    ],
+    "references": [
+      "National Eye Institute. Nearsightedness (myopia). https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/nearsightedness-myopia",
+      "National Eye Institute. Types of refractive errors, 2025. https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/types-refractive-errors"
+    ],
+    "crossLinks": [
+      "myopic_maculopathy",
+      "retinal_detachment",
+      "keratoconus",
+      "hypermetropia",
+      "astigmatism"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "National Eye Institute. Nearsightedness (myopia)",
+      "kind": "web",
+      "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/nearsightedness-myopia"
+    },
+    {
+      "id": "c2",
+      "label": "National Eye Institute. Types of refractive errors, 2025",
+      "kind": "web",
+      "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/types-refractive-errors"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "myopia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full eye examination",
+          "cells": [
+            {
+              "text": "Simple and painless; finds and measures the error"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Retinal check",
+          "cells": [
+            {
+              "text": "In high myopia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "myopia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Astigmatism",
+          "cells": [
+            {
+              "text": "Blur at all distances; often present too"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "myopia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Glasses or contact lenses",
+          "cells": [
+            {
+              "text": "Usual treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery to reshape the cornea",
+          "cells": [
+            {
+              "text": "An option for adults"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "More time outdoors",
+          "cells": [
+            {
+              "text": "Linked with lower risk in children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Regular eye tests",
+          "cells": [
+            {
+              "text": "Through childhood and the teens"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

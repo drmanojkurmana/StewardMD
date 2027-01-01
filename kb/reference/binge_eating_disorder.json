@@ -1,0 +1,223 @@
+{
+  "id": "binge_eating_disorder",
+  "name": "Binge eating disorder",
+  "hyTerms": [
+    "Private, respectful interview",
+    "Screen for depression, anxiety and substance use",
+    "Blood pressure, glucose and lipids",
+    "Ask about vomiting, laxatives and fasting",
+    "Bulimia nervosa",
+    "Overeating without loss of control",
+    "Obesity without binge eating",
+    "Cognitive behavioural therapy",
+    "Interpersonal therapy",
+    "Lisdexamfetamine",
+    "Support for weight and general health",
+    "Treat coexisting illness"
+  ],
+  "aliases": [
+    "BED",
+    "compulsive overeating"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Reas DL, Grilo CM. Pharmacological treatment of binge eating disorder: update review and synthesis. Expert Opinion on Pharmacotherapy, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated eating of unusually large amounts with a feeling of losing control",
+      "At least once a week for 3 months, with marked distress",
+      "No regular vomiting, laxatives or over-exercise, which separates it from bulimia nervosa",
+      "It is the commonest eating disorder, affecting about 2 to 3 percent of adults in their lifetime",
+      "Obesity is common, and it affects both sexes and all ages"
+    ],
+    "pathophysiology": "Psychological, biological and social factors act together.",
+    "additionalDifferentials": [
+      "Bulimia nervosa: Regular compensating behaviour",
+      "Overeating without loss of control",
+      "Obesity without binge eating"
+    ],
+    "additionalInvestigations": [
+      "Private, respectful interview: Ask about loss of control and distress",
+      "Screen for depression, anxiety and substance use: Often coexist",
+      "Blood pressure, glucose and lipids: Where obesity is present",
+      "Ask about vomiting, laxatives and fasting: Points to bulimia nervosa"
+    ],
+    "redFlags": [
+      "Vomiting, laxative use or fasting",
+      "Rapid weight gain",
+      "Severe low mood"
+    ],
+    "prognosis": "Tends to last for years without treatment. Psychological treatment does better than medicine alone.",
+    "pitfalls": [
+      "Giving only weight loss advice",
+      "Relying on medicine alone, as relapse is common after stopping"
+    ],
+    "management": [
+      "Cognitive behavioural therapy: First choice",
+      "Interpersonal therapy: Alternative",
+      "Lisdexamfetamine: Approved in the United States for moderate to severe disease; not for weight loss",
+      "Support for weight and general health: After eating is steadier, without blame",
+      "Treat coexisting illness: Depression, anxiety and diabetes"
+    ],
+    "references": [
+      "Reas DL, Grilo CM. Pharmacological treatment of binge eating disorder: update review and synthesis. Expert Opinion on Pharmacotherapy, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4491373",
+      "Davis HA et al. Overview of binge eating disorder. Current Cardiovascular Risk Reports, 2020. https://link.springer.com/10.1007/s12170-020-00664-2"
+    ],
+    "crossLinks": [
+      "bulimia_nervosa",
+      "anorexia_nervosa",
+      "obesity",
+      "major_depressive_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Reas DL, Grilo CM. Pharmacological treatment of binge eating disorder: update review and synthesis. Expert Opinion on Pharmacotherapy, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4491373"
+    },
+    {
+      "id": "c2",
+      "label": "Davis HA et al. Overview of binge eating disorder. Current Cardiovascular Risk Reports, 2020",
+      "kind": "web",
+      "url": "https://link.springer.com/10.1007/s12170-020-00664-2"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "binge_eating_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Private, respectful interview",
+          "cells": [
+            {
+              "text": "Ask about loss of control and distress"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for depression, anxiety and substance use",
+          "cells": [
+            {
+              "text": "Often coexist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure, glucose and lipids",
+          "cells": [
+            {
+              "text": "Where obesity is present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about vomiting, laxatives and fasting",
+          "cells": [
+            {
+              "text": "Points to bulimia nervosa"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "binge_eating_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Bulimia nervosa",
+          "cells": [
+            {
+              "text": "Regular compensating behaviour"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "binge_eating_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "First choice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Interpersonal therapy",
+          "cells": [
+            {
+              "text": "Alternative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lisdexamfetamine",
+          "cells": [
+            {
+              "text": "Approved in the United States for moderate to severe disease; not for weight loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Support for weight and general health",
+          "cells": [
+            {
+              "text": "After eating is steadier, without blame"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat coexisting illness",
+          "cells": [
+            {
+              "text": "Depression, anxiety and diabetes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "id": "colour_vision_deficiency",
+  "name": "Colour vision deficiency (colour blindness)",
+  "hyTerms": [
+    "Dot pattern colour plates",
+    "Other colour tests",
+    "Full eye examination",
+    "Medicine review",
+    "Optic nerve disease",
+    "Cataract",
+    "Cone dystrophy",
+    "Drug toxicity",
+    "Explain and adapt",
+    "Tell the school",
+    "Tinted glasses or lenses",
+    "Treat the cause",
+    "Career and genetic advice"
+  ],
+  "aliases": [
+    "colour blindness",
+    "color blindness",
+    "red-green colour blindness",
+    "daltonism"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology / Genetics",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "National Eye Institute. Color blindness, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Difficulty telling some colours apart, most often red from green",
+      "Affects about 1 in 12 men and far fewer women",
+      "Most cases are inherited, present from birth and stable",
+      "New colour loss suggests disease of the retina or optic nerve, or a drug effect",
+      "Seeing no colour at all is rare and comes with light sensitivity and shaking eyes"
+    ],
+    "pathophysiology": "One or more of the three types of cone cell in the retina are missing or work differently. The red and green genes lie on the X chromosome, so men are affected more. Blue-yellow loss is rare and affects both sexes equally.",
+    "additionalDifferentials": [
+      "Optic nerve disease",
+      "Cataract: Colour vision falls with age",
+      "Cone dystrophy",
+      "Drug toxicity"
+    ],
+    "additionalInvestigations": [
+      "Dot pattern colour plates: Quick screening test",
+      "Other colour tests: Show the type and severity",
+      "Full eye examination: If acquired or getting worse",
+      "Medicine review: Some drugs affect colour vision"
+    ],
+    "redFlags": [
+      "New colour loss",
+      "Falling vision, light sensitivity or shaking eyes"
+    ],
+    "prognosis": "Inherited forms do not get worse or threaten sight, and most people adapt well. Children may need help in class and adults at work.",
+    "pitfalls": [
+      "Labelling a child slow at learning colours without testing",
+      "Assuming new colour loss is inherited"
+    ],
+    "management": [
+      "Explain and adapt: Labels, positions and phone apps that name colours",
+      "Tell the school: Avoid teaching by colour alone",
+      "Tinted glasses or lenses: Raise contrast for some; do not restore normal vision",
+      "Treat the cause: In acquired cases, including changing a drug",
+      "Career and genetic advice: When needed"
+    ],
+    "references": [
+      "National Eye Institute. Color blindness, 2025. https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness",
+      "MedlinePlus Genetics. Color vision deficiency, 2026. https://medlineplus.gov/genetics/condition/color-vision-deficiency"
+    ],
+    "crossLinks": [
+      "achromatopsia",
+      "optic_neuritis",
+      "cone_dystrophy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "National Eye Institute. Color blindness, 2025",
+      "kind": "web",
+      "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness"
+    },
+    {
+      "id": "c2",
+      "label": "MedlinePlus Genetics. Color vision deficiency, 2026",
+      "kind": "web",
+      "url": "https://medlineplus.gov/genetics/condition/color-vision-deficiency"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "colour_vision_deficiency-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dot pattern colour plates",
+          "cells": [
+            {
+              "text": "Quick screening test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Other colour tests",
+          "cells": [
+            {
+              "text": "Show the type and severity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full eye examination",
+          "cells": [
+            {
+              "text": "If acquired or getting worse"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Some drugs affect colour vision"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "colour_vision_deficiency-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Cataract",
+          "cells": [
+            {
+              "text": "Colour vision falls with age"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "colour_vision_deficiency-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain and adapt",
+          "cells": [
+            {
+              "text": "Labels, positions and phone apps that name colours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tell the school",
+          "cells": [
+            {
+              "text": "Avoid teaching by colour alone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tinted glasses or lenses",
+          "cells": [
+            {
+              "text": "Raise contrast for some; do not restore normal vision"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "In acquired cases, including changing a drug"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Career and genetic advice",
+          "cells": [
+            {
+              "text": "When needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
