@@ -61,7 +61,7 @@ test("Mental Healthcare Act: section and dated deadlines", () => {
 test("clozapine counts and missed doses, lithium bands, late paliperidone", () => {
   assert.equal(C.clzAnc("uk", 1490), "ukStop"); assert.equal(C.clzAnc("uk", 1800), "ukAmber"); assert.equal(C.clzAnc("eu", 1200), "euMild"); assert.equal(C.clzAnc("eu", 900), "euStop"); assert.equal(C.clzAnc("us", 499), "usStop"); assert.equal(C.clzAnc("india", 1200), "ukStop"); assert.equal(C.clzAnc("india", 1700), "ukAmber"); assert.equal(C.clzStep("india", 125).words, "weekly"); assert.equal(C.clzStep("india", 900).days, 28); assert.equal(C.clzAnc("uk", 1.8 * 1000000), null);
   assert.equal(C.clzMissed("uk", 47), "resume"); assert.equal(C.clzMissed("uk", 49), "restart"); assert.equal(C.clzMissed("us", 40), "us1"); assert.equal(C.clzMissed("us", 60), "us2"); assert.equal(C.clzMissed("us", 80), "restart");
-  assert.equal(C.liLevel(1.5), "toxic"); assert.equal(C.liLevel(1.3), "high"); assert.equal(C.liLevel(0.8), "in"); assert.equal(C.liLevel(0.9, true), "above");
+  assert.equal(C.liLevel(1.5), "toxic"); assert.equal(C.liLevel(1.3), "high"); assert.equal(C.liLevel(0.8), "in"); assert.equal(C.liLevel(0.9, true), "above"); assert.equal(C.liLevel(0.5, true), "inOld"); assert.equal(C.liLevel(0.5), "low");
   assert.equal(C.paliLate(42), "onTime"); assert.equal(C.paliLate(43), "twoDoses"); assert.equal(C.paliLate(183), "restart");
 });
 test("due dates: the next blood test or injection, and how late it is", () => {

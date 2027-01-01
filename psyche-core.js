@@ -141,7 +141,7 @@
   function liLevel(v, older) {
     v = +v; if (!(v >= 0 && v < 20)) return null;
     if (v >= 1.5) return "toxic"; if (v > 1.2) return "high";
-    if (older) return v < 0.4 ? "low" : v <= 0.8 ? "in" : "above";
+    if (older) return v < 0.4 ? "low" : v <= 0.8 ? "inOld" : "above";
     return v < 0.6 ? "low" : "in";
   }
   var DEPOT = { // days between injections, [shortest, longest], IPS 2025 table 8
