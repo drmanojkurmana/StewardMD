@@ -1277,6 +1277,7 @@
       n++;
       var done = preDoneNow();
       if (done || accountSignedIn() || flag() === "0" || n > 1800) return stop();
+      if (G.SMD_OB3D && G.SMD_OB3D.asking && G.SMD_OB3D.asking()) return;   // the phone is still telling how much memory it has
       var over = opens3d() && !!D.getElementById("accountGate"); if (!over) free();
       if (!over && (isShown("smdBootSplash") || isShown("introPoster"))) return;
       // It leads to sign-in: with no sign-in screen in the page (a harness that strips the first-run

@@ -12104,14 +12104,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     var INLINE_MIC = scribeInlineOn();
     var EKEY = "smd_maik_scribe_engine";
     var recActive = null, recStopping = false, recSuppress = false, recBase = "", lpTimer = null, longPressed = false;
-    function scGetEngine() { try { var v = localStorage.getItem(EKEY); return (v === "fast" || v === "clinical" || v === "mai-voice-mini") ? v : null; } catch (e) { return null; } }
+    function scGetEngine() { try { var v = localStorage.getItem(EKEY); return (v === "fast" || v === "clinical" || v === "mai-voice-mini" || (v === "mai-voice-v2-live" && scV2Avail())) ? v : null; } catch (e) { return null; } }
     function scSetEngine(v) {
       try {
         localStorage.setItem(EKEY, v);
-        if (window.SMD_VOICE && SMD_VOICE.setMiniUse) SMD_VOICE.setMiniUse(v === "mai-voice-mini");
+        if (v === "mai-voice-v2-live") SMD_VOICE.live.v2.use(true);
+        else if (window.SMD_VOICE && SMD_VOICE.setMiniUse) SMD_VOICE.setMiniUse(v === "mai-voice-mini");
       } catch (e) {}
     }
     function scClinicalAvail() { try { return !!(window.SMD_VOICE && SMD_VOICE.available && SMD_VOICE.available().whisper); } catch (e) { return false; } }
+    function scV2Avail() { try { return !!SMD_VOICE.live.v2.api(); } catch (e) { return false; } }
+    var SC_LIVE = { "mai-voice-mini": "Mai-Voice Mini", "mai-voice-v2-live": "Mai-Voice V2 Live" };
     function scMiniAvail() { try { return !!window.SMD_MAI_VOICE_MINI; } catch (e) { return false; } }
     // recGen: every scStart bumps it and each callback checks it, so a late final from a session that was
     // replaced (Clinical watchdog -> Fast) cannot end or overwrite the new one. recWatch: that watchdog.
@@ -12151,9 +12154,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       recBase = (qEl.value || "").trim(); recStopping = false; recSuppress = false;
       try { qEl.blur(); } catch (e) {}   // drop the keyboard so it can't steal the mic (the prior inline-capture bug)
       scMicState("prep");
-      var clin = engine === "clinical", mini = engine === "mai-voice-mini", gen = ++recGen, live = false, dl = false;
+      var clin = engine === "clinical", mini = SC_LIVE[engine], gen = ++recGen, live = false, dl = false;
       if (recWatch) { clearTimeout(recWatch); recWatch = null; }
-      scPh(mini ? "Preparing Mai-Voice Mini\u2026" : clin ? "Preparing clinical dictation\u2026" : "Starting the mic\u2026");
+      scPh(mini ? "Preparing " + mini + "\u2026" : clin ? "Preparing clinical dictation\u2026" : "Starting the mic\u2026");
       function mine() { return gen === recGen; }
       // Clinical that never reaches the mic (model load hung, no download under way) falls back to Fast
       // instead of pulsing teal forever. A real download keeps going: its progress shows in the box.
@@ -12165,15 +12168,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         scStart("fast");
       }, 8000);
       recActive = SMD_VOICE.listen({
-        engine: mini ? "mai-voice-mini" : clin ? "clinical" : undefined,
+        engine: mini ? engine : clin ? "clinical" : undefined,
         onState: function (st) {
           if (!mine()) return;
           if (st === "listening" || st === "recording") { live = true; scMicState("live"); scPh(clin ? "Listening\u2026 text appears when you tap the mic to stop" : "Listening\u2026"); }
           else if (st === "transcribing") { scMicState("prep"); scPh("Transcribing\u2026"); }
-          else if (st === "downloading") { dl = true; scMicState("prep"); scPh(mini ? "Downloading Mai-Voice Mini (first use only)\u2026" : "Downloading clinical model (first use only)\u2026"); }
+          else if (st === "downloading") { dl = true; scMicState("prep"); scPh(mini ? "Downloading " + mini + " (first use only)\u2026" : "Downloading clinical model (first use only)\u2026"); }
           else if (st === "preparing") scMicState("prep");
         },
-        onDownloadProgress: function (p) { if (!mine()) return; dl = true; scMicState("prep"); var pc = Math.round((p || 0) * 100); scPh((mini ? "Downloading Mai-Voice Mini " : "Downloading clinical model ") + pc + "% (first use only)"); try { micBtn.title = "Downloading model " + pc + "%"; } catch (e) {} },
+        onDownloadProgress: function (p) { if (!mine()) return; dl = true; scMicState("prep"); var pc = Math.round((p || 0) * 100); scPh((mini ? "Downloading " + mini + " " : "Downloading clinical model ") + pc + "% (first use only)"); try { micBtn.title = "Downloading model " + pc + "%"; } catch (e) {} },
         onPartial: function (t) { if (mine()) scWrite(t); },
         onFinal: function (t) { if (!mine()) return; scWrite(t); scEnd(true); },
         onError: function (err) { if (mine()) scErr(err); }
@@ -12182,14 +12185,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     function scTap() {
       if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("voice") && !SMD_LAZY_BOOT.loaded("voice")) {
-        SMD_LAZY_BOOT.open("voice", scTap, "Voice intake");
+        // V2 Live needs a moment to ask the phone about its graphics chip; without the wait a saved V2 choice reads as unset.
+        SMD_LAZY_BOOT.open("voice", function () { var V = window.SMD_MAI_VOICE_V2_LIVE; if (V) V.ready.then(scTap); else scTap(); }, "Voice intake");
         return;
       }
       if (!INLINE_MIC) { openScribeDialog(); return; }
       if (recActive || recStopping) { recStopping = true; scMicState("prep"); try { SMD_VOICE.stop(); } catch (e) {} setTimeout(function () { if (recStopping) scEnd(true); }, 8000); return; }
       var eng = scGetEngine();
       if (eng === null && (scClinicalAvail() || scMiniAvail())) { scChooser(true); return; }   // first use + a real choice exists
-      scStart(eng === "mai-voice-mini" ? "mai-voice-mini" : eng === "clinical" ? "clinical" : "fast");
+      scStart(SC_LIVE[eng] ? eng : eng === "clinical" ? "clinical" : "fast");
     }
     var SC_SPARK = '<svg class="maik-eng-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>';
     var SC_PULSE = '<svg class="maik-eng-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>';
@@ -12202,13 +12206,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       pop.innerHTML = '<div class="maik-eng-h">Dictation mode</div>' +
         '<button type="button" class="maik-eng-opt' + (cur === "fast" ? " on" : "") + '" data-eng="fast">' + SC_SPARK + '<span><span class="maik-eng-tt">Fast</span><span class="maik-eng-sb">Instant, on-device. Best for quick notes.</span></span></button>' +
         '<button type="button" class="maik-eng-opt' + (cur === "clinical" ? " on" : "") + '" data-eng="clinical"' + (hasClin ? "" : " disabled") + '>' + SC_PULSE + '<span><span class="maik-eng-tt">Clinical</span><span class="maik-eng-sb">' + (hasClin ? "On-device medical model. Accents &amp; drug names. First use downloads ~181 MB." : "Available in the installed app only.") + '</span></span></button>' +
-        (hasMini ? '<button type="button" class="maik-eng-opt' + (cur === "mai-voice-mini" ? " on" : "") + '" data-eng="mai-voice-mini">' + SC_PULSE + '<span><span class="maik-eng-tt">Mai-Voice Mini</span><span class="maik-eng-sb">5 Indian languages, live streaming on device (~134 MB first use).</span></span></button>' : "");
+        (hasMini ? '<button type="button" class="maik-eng-opt' + (cur === "mai-voice-mini" ? " on" : "") + '" data-eng="mai-voice-mini">' + SC_PULSE + '<span><span class="maik-eng-tt">Mai-Voice Mini</span><span class="maik-eng-sb">5 Indian languages, live streaming on device (~134 MB first use).</span></span></button>' : "") +
+        (scV2Avail() ? '<button type="button" class="maik-eng-opt' + (cur === "mai-voice-v2-live" ? " on" : "") + '" data-eng="mai-voice-v2-live">' + SC_PULSE + '<span><span class="maik-eng-tt">Mai-Voice V2 Live</span><span class="maik-eng-sb">5 Indian languages, more accurate, live on device (~260 MB first use).</span></span></button>' : "");
       (sheet.querySelector(".maik-cmp") || sheet).appendChild(pop);
       pop.addEventListener("click", function (ev) {
         var b = ev.target && ev.target.closest ? ev.target.closest(".maik-eng-opt") : null;
         if (!b || b.hasAttribute("disabled")) return;
         var e = b.getAttribute("data-eng"); scSetEngine(e); scChooserClose();
-        if (thenRecord) scStart(e); else toast("Dictation set to " + (e === "mai-voice-mini" ? "Mai-Voice Mini" : e === "clinical" ? "Clinical" : "Fast") + ".");
+        if (thenRecord) scStart(e); else toast("Dictation set to " + (SC_LIVE[e] ? SC_LIVE[e] : e === "clinical" ? "Clinical" : "Fast") + ".");
       });
       setTimeout(function () { document.addEventListener("pointerdown", scChooserOutside, true); }, 0);
     }

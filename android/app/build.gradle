@@ -24,7 +24,8 @@ android {
         // 14 -> 15 for the Capacitor 8.4.3 security build (GHSA-rvm3-566m-v7fv).
         // 18 -> 19 (release 9) for the build carrying the MaiK book's Rust search (libmaik_book.so).
         // 20 -> 21: first bundle with the media asset pack (base module under Play's 500 MB cap).
-        versionCode 21
+        // 21 -> 22: 21 shipped without google-services.json, so Firebase never started and push registration crashed the app.
+        versionCode 22
         versionName "9"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

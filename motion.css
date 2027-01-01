@@ -32,10 +32,11 @@ html { -webkit-tap-highlight-color: transparent; }
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
-  transition: transform var(--smd-dur-press) var(--smd-ease-strong);
+  transition: transform 180ms var(--smd-ease-strong); /* release: soft settle */
 }
 :where(button, [role="button"], summary, input[type="button"], input[type="submit"], .tile, .v3-tile, .v4-tile, .card[data-tap], [data-press]):not([data-nopress], :disabled, [aria-disabled="true"]):active {
   transform: scale(.97);
+  transition-duration: 70ms; /* press: fast dip, no lag */
 }
 
 /* B11 input zoom: not needed. The app shell (index.html) sets maximum-scale=1 / user-scalable=no, so
@@ -55,7 +56,8 @@ table, time, output { font-variant-numeric: tabular-nums; }
 /* SMD_NUM (smd-num.js): per-digit roll layers. The sr node holds the real text for assistive tech. */
 .smd-sr, .smd-num-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .smd-num-vis { white-space: pre; }
-.smd-num-slot { display: inline-grid; }
+.smd-num-slot { display: inline-grid; overflow: hidden; height: 1em; vertical-align: bottom; }
+.smd-num-swap { display: inline-grid; } .smd-num-swap > * { grid-area: 1 / 1; }
 .smd-num-slot > * { grid-area: 1 / 1; }
 
 /* B7: skeleton primitive. Pulse <= 1.2s; static under reduced motion. Shapes mirror real content. */
@@ -74,7 +76,7 @@ table, time, output { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
   :where(button, [role="button"], summary, .tile, .v3-tile, .v4-tile, .card[data-tap], [data-press]):active { transform: none; }
-  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+  *, *::before, *::after { animation: none !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   .smd-skel { animation: none !important; }
   .smd-skel-late { animation-delay: 300ms !important; animation-duration: 1ms !important; }
 }

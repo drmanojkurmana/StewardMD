@@ -38,10 +38,10 @@
   var SKIP_ID = /^(smdBootSplash|introPoster|splash|accountGate|introOverlay|disclaimerModal|phvRoot|maikSheet|maikScrim|smdPushPop|smdOtaBanner|smdFlowStage|smdFlowVeil|ob2Root|smdStory|smdDemo|smdCase)$/;
   // dialog-motion.js's own selector: those elements are its job.
   var DIALOG = "#maikSheet,#maikScrim,.hv-sheet,.hv-scrim,[role=dialog],.modal,.overlay,.drawer,.sheet,.ntf-overlay,.smd-dialog";
-  var IN = { duration: 300, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" };
+  var IN = { duration: 260, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" };
   var OUT = { duration: 190, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" };
-  var K_IN = [{ opacity: 0, transform: "translateY(16px) scale(.992)" }, { opacity: 1, transform: "none" }];
-  var K_OUT = [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(12px) scale(.994)" }];
+  var K_IN = [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }];
+  var K_OUT = [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(8px)" }];
 
   function reduced() { try { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
   function skip(el) {
@@ -250,8 +250,8 @@
       var ga = a[a.length - 1]; if (ga) ga.onfinish = ga.oncancel = drop;
       setTimeout(drop, 900);
     }
-    var rows = n.querySelectorAll(":scope > ul > li, :scope > ol > li, :scope > * > ul > li");
-    if (dir > 0 && rows.length > 1) mm.stagger(rows);
+    /* No row stagger during a page push: rows already travel with the page.
+       Two curves at once was the classic non-premium wobble (v2 audit). */
   }
 
   function handle(muts) {

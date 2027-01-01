@@ -5084,7 +5084,7 @@
     _amb = G.SMD_AMBIENT.start({
       speaker: "doctor",
       language: st.voiceLang || "auto",                     // en | auto | te — multilingual Whisper decodes Telugu + code-switch
-      model: opdMiniSelected() ? "mai-voice-mini" : undefined,
+      model: opdLive() ? opdLive().key : opdMiniSelected() ? "mai-voice-mini" : undefined,
       // Remembers this visit's detected language across a Stop-then-record-more, so the Auto probe
       // (and the model load behind it) is paid once per consult, not once per restart. Keyed per
       // visit on purpose: carrying one patient's language into the next would decode the next
@@ -5101,7 +5101,7 @@
       onTranscript: function (t) { _lastFullTranscript = _priorTranscript + (t || ""); setTranscript(_lastFullTranscript); if (scribeLiveOn()) _lastSpeechAt = now(); },
       onModel: function (code) { setModelChip(code); },     // "which model" chip (Auto adapts per chunk)
       onRefine: gatedRefine,                                 // rolling capture (Task 5) is wired: fires every refineEveryChunks windows + once more on Stop (the flushed final chunk); stopVoice() only makes its own call as a fallback when there's no in-flight chunk to flush. gatedRefine cost-guards the periodic ticks; the flush call still always refines (see gatedRefine's comment).
-      onState: function (s) { if (s === "fallback") st.voiceFallback = true; setVoiceStatus(s === "listening" ? (st.voiceFallback ? "MaiK Scribe is listening (device dictation)" : "MaiK Scribe is listening") : s === "fallback" ? "Whisper model not installed - using device dictation" : s === "preparing" ? "Preparing model…" : s === "downloading" ? (opdMiniSelected() ? "Downloading Mai-Voice Mini…" : "Downloading model…") : ""); },
+      onState: function (s) { if (s === "fallback") st.voiceFallback = true; setVoiceStatus(s === "listening" ? (st.voiceFallback ? "MaiK Scribe is listening (device dictation)" : "MaiK Scribe is listening") : s === "fallback" ? "Whisper model not installed - using device dictation" : s === "preparing" ? "Preparing model…" : s === "downloading" ? (opdLive() ? "Downloading " + opdLive().name + "…" : opdMiniSelected() ? "Downloading Mai-Voice Mini…" : "Downloading model…") : ""); },
       onError: function (err) { setVoiceStatus(err === "clinical-unavailable" ? "On-device voice unavailable on this build." : "Voice error - tap to retry."); st.voiceOn = false; _amb = null; if (_elapsedTmr) { clearInterval(_elapsedTmr); _elapsedTmr = null; } paint(); }
     });
   }
@@ -5660,6 +5660,7 @@
         return '<option value="' + esc(t.id) + '"' + (t.id === cur ? " selected" : "") + ' title="' + esc(t.description || "") + '">' + esc(t.label) + "</option>";
       }).join("") + "</select>" + (kitsOn() ? '<button type="button" class="oe-vc-spec1k" data-oe-act="tab:kit" title="Open the Specialty tab">' + ms("stethoscope") + "Kit</button>" : "") + "</div>";
   }
+  function opdLive() { return (G.SMD_VOICE && G.SMD_VOICE.livePick && G.SMD_VOICE.livePick()) || null; }   // the live model in use, Mini or V2 Live
   function opdMiniSelected() {
     try { return !!(G.localStorage && G.localStorage.getItem("smd_mai_voice_mini_use") === "1"); } catch (e) { return false; }
   }
@@ -5668,13 +5669,16 @@
     if (G.SMD_VOICE && G.SMD_VOICE.setMiniUse) G.SMD_VOICE.setMiniUse(useMini);
     else { try { if (G.localStorage) G.localStorage.setItem("smd_mai_voice_mini_use", useMini ? "1" : "0"); } catch (e) {} }
     if (st.voiceOn) stopVoice();
-    if (useMini && G.SMD_MAI_VOICE_MINI && G.SMD_MAI_VOICE_MINI.isInstalled) {
-      G.SMD_MAI_VOICE_MINI.isInstalled().then(function (ok) {
-        if (ok) { if (G.SMD_VOICE && G.SMD_VOICE.checkMini) G.SMD_VOICE.checkMini(); st.miniDlNote = ""; paint(); return; }
-        st.miniDlNote = "Downloading Mai-Voice Mini 0%"; paint();
-        G.SMD_MAI_VOICE_MINI.download({ onProgress: function (p) { st.miniDlNote = "Downloading Mai-Voice Mini " + Math.round((p || 0) * 100) + "%"; paint(); } })
-          .then(function () { st.miniDlNote = ""; if (G.SMD_VOICE && G.SMD_VOICE.checkMini) G.SMD_VOICE.checkMini(); toast("Mai-Voice Mini ready."); paint(); })
-          .catch(function () { st.miniDlNote = "Mai-Voice Mini download failed. Retry in Settings > Voice models."; paint(); });
+    var V2 = G.SMD_VOICE && G.SMD_VOICE.live && G.SMD_VOICE.live.v2;
+    if (V2 && val === V2.key) V2.use(true);
+    var L = opdLive();
+    if (L) {
+      L.check().then(function (ok) {
+        if (ok) { st.miniDlNote = ""; paint(); return; }
+        st.miniDlNote = "Downloading " + L.name + " 0%"; paint();
+        L.api().download({ onProgress: function (p) { st.miniDlNote = "Downloading " + L.name + " " + Math.round((p || 0) * 100) + "%"; paint(); } })
+          .then(function () { st.miniDlNote = ""; L.check(); toast(L.name + " ready."); paint(); })
+          .catch(function () { st.miniDlNote = L.name + " download failed. Retry in Settings > Voice models."; paint(); });
       }).catch(function () { paint(); });
       return;
     }
@@ -5683,13 +5687,14 @@
   }
   function voiceModelPicker() {
     if (!G.SMD_MAI_VOICE_MINI && !(G.SMD_VOICE && G.SMD_VOICE.miniUseOn)) return "";
-    var useMini = opdMiniSelected();
+    var useMini = opdMiniSelected(), V2 = G.SMD_VOICE && G.SMD_VOICE.live && G.SMD_VOICE.live.v2, useV2 = !!V2 && opdLive() === V2;
     var ready = !!(G.SMD_VOICE && G.SMD_VOICE.miniAvailable && G.SMD_VOICE.miniAvailable());
     var miniLbl = ready ? "Mai-Voice Mini (ready, 5 langs)" : "Mai-Voice Mini (~134 MB, 5 langs)";
     return '<div class="oe-vc-spec1 oe-vc-msel"><span>Voice model</span>' +
       '<select class="oe-vc-spec1s" data-oe-inp="voice-model" aria-label="Voice model">' +
-        '<option value="default"' + (!useMini ? " selected" : "") + '>Default (auto)</option>' +
+        '<option value="default"' + (!useMini && !useV2 ? " selected" : "") + '>Default (auto)</option>' +
         '<option value="mai-voice-mini"' + (useMini ? " selected" : "") + '>' + esc(miniLbl) + '</option>' +
+        (V2 && V2.api() ? '<option value="' + V2.key + '"' + (useV2 ? " selected" : "") + '>Mai-Voice V2 Live (' + (V2.ready() ? "ready" : "~260 MB") + ', 5 langs, more accurate)</option>' : "") +
       '</select>' +
       (st.miniDlNote ? '<span class="oe-vc-mdlnote" aria-live="polite" style="font-variant-numeric:tabular-nums">' + esc(st.miniDlNote) + '</span>' : "") +
       '</div>';

@@ -4515,3 +4515,118 @@ html body:not(.dark):not(.v3-dark) #maikSheet.mk-bg-plain:not(#_):not(#_){
 html body:not(.dark):not(.v3-dark) #maikSheet.mk-bg-plain .maik-side{
   background:#fff !important;
 }
+
+/* ICU & Ward open-ui redesign (preview 2026-12-25, owner approval pending).
+   Light mode: white sticky header (no teal block), green accent, anchored rows,
+   icon tiles, chevron space, press .98, pill nav. Nothing outside its box. */
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2{ --bg:#f4f7f5; --primary:#0b7a55; --fill:#0b7a55; --primary2:#0b7a55; --primary-soft:#e2f2ea; box-sizing:border-box; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 *,body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 *::before,body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 *::after{ box-sizing:border-box; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-uhead{ position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(14px); color:#10201a; border-bottom:1px solid #e2eae5; padding:calc(12px + env(safe-area-inset-top)) 16px 14px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-utitle{ color:#10201a; font-size:21px; font-weight:800; letter-spacing:-.02em; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-usub{ color:#5b6b63; font-size:13px; font-weight:550; margin-top:2px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-ubtn{ width:46px; height:46px; border-radius:14px; background:#eef4f0; color:#0b7a55; border:1px solid #dfe9e2; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-strip{ gap:8px; margin-top:14px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount{ background:#fff; border:1px solid #e2eae5; border-radius:16px; padding:12px 4px 10px; color:#10201a; transition:transform .12s ease; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount:active{ transform:scale(.98); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount b{ font-size:22px; font-variant-numeric:tabular-nums; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount span{ font-size:11px; color:#5b6b63; font-weight:650; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.on{ background:#0b7a55; border-color:#0b7a55; color:#fff; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.on span{ color:rgba(255,255,255,.85); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-board{ padding:16px; max-width:100%; overflow-x:hidden; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-card{ border-radius:20px; border:1px solid #e2eae5; box-shadow:0 6px 20px rgba(16,32,26,.06); margin-bottom:12px; transition:transform .12s ease; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-card:active{ transform:scale(.98); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-card-body{ padding:16px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-empty{ background:#fff; border:1px solid #e2eae5; border-radius:24px; padding:36px 24px; box-shadow:0 10px 30px rgba(16,32,26,.07); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-empty-ic{ width:72px; height:72px; margin:0 auto 16px; border-radius:22px; background:#e2f2ea; color:#0b7a55; display:flex; align-items:center; justify-content:center; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-empty-t{ font-size:21px; font-weight:800; color:#10201a; letter-spacing:-.02em; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-empty-p{ color:#5b6b63; font-size:15px; line-height:1.55; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-btn{ min-height:54px; border-radius:16px; font-weight:750; transition:transform .12s ease; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-btn:active{ transform:scale(.98); }
+body:not(.dark):not(.v3-dark) .icu-tour-card{ border:1px solid #e2eae5; border-radius:24px; box-shadow:0 18px 44px rgba(16,32,26,.14); padding:20px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-navbtn{ border-radius:16px; min-height:56px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-navbtn.on{ background:#e2f2ea; color:#0b7a55; font-weight:750; }
+@media (prefers-reduced-motion:reduce){ body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-card,body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-btn,body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount{ transition:none; } }
+body:not(.dark):not(.v3-dark) .smdt-tip{ background:#fff !important; color:#10201a !important; border:1px solid #e2eae5; border-radius:24px; box-shadow:0 18px 44px rgba(16,32,26,.14); }
+body:not(.dark):not(.v3-dark) .smdt-tip-t{ color:#10201a !important; }
+body:not(.dark):not(.v3-dark) .smdt-tip-x{ color:#5b6b63 !important; }
+body:not(.dark):not(.v3-dark) .smdt-tip-b.gho{ color:#5b6b63 !important; }
+body:not(.dark):not(.v3-dark) .smdt-tip-b.pri{ background:#0b7a55 !important; color:#fff !important; border-radius:14px; min-height:50px; }
+
+/* ICU v5 (preview): status-first board. Count numbers visible, attention snap cards
+   fully inside viewport, vitals as tiles, severity pills, press .95 spring feel. */
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2{ --bg:#f2f6f3; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount{ min-height:64px; justify-content:center; border-radius:18px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount b{ color:#10201a; font-size:24px; font-weight:800; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.crit b{ color:#c62828; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.review b{ color:#9a6a00; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.stable b{ color:#0b7a55; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount span{ color:#5b6b63 !important; font-size:11px; font-weight:700; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.on b{ color:#fff; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.on span{ color:rgba(255,255,255,.88) !important; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-sec-lbl{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#5b6b63; margin:18px 2px 10px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn{ scroll-snap-type:x mandatory; padding-bottom:8px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-card{ width:min(300px,calc(100vw - 64px)); scroll-snap-align:start; border-radius:20px; padding:16px; border:1px solid #f0d9d9; background:#fffafa; box-shadow:0 8px 24px rgba(198,40,40,.08); transition:transform .12s cubic-bezier(.22,1,.36,1); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-card.review{ border-color:#efe3c2; background:#fffdf4; box-shadow:0 8px 24px rgba(154,106,0,.08); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-card:active{ transform:scale(.98); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-kind{ font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-name{ font-size:17px; font-weight:800; letter-spacing:-.01em; margin-top:8px; white-space:normal; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-detail{ font-size:13.5px; line-height:1.5; margin-top:6px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-filters{ margin-top:10px; padding-bottom:2px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-fchip{ min-height:44px; padding:0 18px; border-radius:999px; font-weight:700; transition:transform .12s cubic-bezier(.22,1,.36,1); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-fchip:active{ transform:scale(.95); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-card{ border-radius:22px; overflow:hidden; text-align:left; width:100%; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-card-name{ font-size:18px; font-weight:800; letter-spacing:-.01em; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-card-dx{ font-size:14px; margin-top:3px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-bed{ width:54px; height:54px; border-radius:16px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-bed b{ font-size:20px; font-weight:800; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-pill{ border-radius:999px; padding:6px 12px; font-size:12px; font-weight:800; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vstrip{ gap:6px; border-top:0; padding-top:0; margin-top:14px; flex-wrap:wrap; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vc{ flex:1 1 52px; background:#f4f7f5; border:1px solid #e6eee9; border-radius:14px; padding:9px 4px 8px; text-align:center; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vc.crit{ background:#fdf0f0; border-color:#f3c2c0; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vc.warn{ background:#fdf8e7; border-color:#efe3c2; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vk{ font-size:10.5px; font-weight:800; letter-spacing:.1em; color:#5b6b63; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vv{ font-size:18px; font-weight:800; font-variant-numeric:tabular-nums; margin-top:2px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-card-foot{ padding:10px 16px; font-size:13px; }
+@media (prefers-reduced-motion:reduce){ body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-card,body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-fchip{ transition:none; } body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-card:active,body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-fchip:active{ transform:none; } }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vstrip{ flex-wrap:nowrap; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vc{ flex:1 1 0; min-width:0; padding:9px 2px 8px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vv{ font-size:16.5px; white-space:nowrap; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-card-demo{ font-size:13px; font-weight:650; color:#5b6b63; margin-left:6px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-banner{ border-radius:0 0 24px 24px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-tabs{ border-radius:18px; padding:5px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-tab{ min-height:46px; border-radius:14px; font-weight:700; transition:transform .12s cubic-bezier(.22,1,.36,1); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-tab:active{ transform:scale(.95); }
+@media (prefers-reduced-motion:reduce){ body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-tab{ transition:none; } }
+
+/* ICU v6 research-led: colour only for urgency, stable neutral, attention stacked
+   (nothing cut off), severity before detail, glanceable tabular vitals. */
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-scount.stable b{ color:#5b6b63; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn{ display:flex; flex-direction:column; gap:10px; overflow:visible; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-card{ width:100%; max-width:100%; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-card:not(.review){ background:#c62828; border-color:#c62828; color:#fff; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-card:not(.review) .icu-v2-attn-kind,
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-card:not(.review) .icu-v2-attn-detail{ color:rgba(255,255,255,.88); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-attn-card:not(.review) .icu-v2-attn-name{ color:#fff; font-size:19px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-card{ box-shadow:0 4px 16px rgba(16,32,26,.05); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vc{ background:#f7f9f8; border-color:#e9efec; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-vv{ font-size:17px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-banner-vitals .icu-v2-vc,
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v2-banner .icu-v2-vc{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.28); }
+
+/* ICU v7 bed-map hero: ward as object, colour only urgency, calm press .95 */
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bedmap{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed{ display:flex; gap:12px; align-items:center; text-align:left; min-height:92px; padding:14px; border-radius:20px; border:1px solid #e9efec; background:#fff; box-shadow:0 4px 16px rgba(16,32,26,.05); transition:transform .12s cubic-bezier(.22,1,.36,1); box-sizing:border-box; width:100%; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed:active{ transform:scale(.95); }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed-no{ flex:0 0 auto; width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:850; background:#f2f5f3; color:#33413a; font-variant-numeric:tabular-nums; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed.critical{ background:#c62828; border-color:#c62828; color:#fff; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed.critical .icu-v7-bed-no{ background:rgba(255,255,255,.18); color:#fff; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed.review{ background:#fff8ec; border-color:#f0d9ae; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed.review .icu-v7-bed-no{ background:#fbeecd; color:#8a5a00; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed-tx{ min-width:0; display:flex; flex-direction:column; gap:3px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed-tx b{ font-size:15.5px; line-height:1.25; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed-tx > span{ font-size:12.5px; line-height:1.4; opacity:.82; }
+@media (prefers-reduced-motion:reduce){ body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed{ transition:none; } body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed:active{ transform:none; } }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed{ flex-direction:column; align-items:flex-start; gap:8px; min-height:0; padding:12px 14px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed-no{ width:44px; height:44px; font-size:20px; border-radius:14px; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed-tx b{ font-size:14.5px; overflow-wrap:anywhere; }
+body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed-tx > span{ font-size:12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }

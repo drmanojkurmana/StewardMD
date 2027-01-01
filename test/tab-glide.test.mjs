@@ -17,7 +17,7 @@ assert.doesNotMatch(css, /smd-search-cancel/);
 assert.match(js, /Escape/);
 assert.match(css, /cubic-bezier\(\.32,1\.3,\.36,1\)/);
 // v3 premium liquid physics
-assert.match(js, /var K = 240, C = 24/); // spring stiffness/damping, slight overshoot
+assert.match(js, /var K = 380, C = 36/); // spring stiffness/damping, slight overshoot
 assert.match(js, /stretch/); // liquid stretch along travel
 assert.match(js, /rubber band/);
 assert.match(js, /smd-glide-preview/); // nearest-tab drag preview

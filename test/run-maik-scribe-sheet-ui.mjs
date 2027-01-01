@@ -149,6 +149,8 @@ const STUB = `(() => {
     Whisper: { startTranscribe: () => Promise.resolve({}) },
     Llama: { available: () => Promise.resolve({ totalMemory: 8.4e9 }) }
   });
+  // The test browser runs without a graphics chip; an 8 GB iPhone has one, so V2 Live is on offer there.
+  if (window.SMD_MAI_VOICE_V2_LIVE) window.SMD_MAI_VOICE_V2_LIVE.supported = true;
   window.__tw = null; window.__fast = null;
   window.SMD_NATIVE = Object.assign(window.SMD_NATIVE || {}, {
     transcribe(o) { window.__fast = o; return () => {}; },
@@ -235,7 +237,7 @@ try {
   await call('Emulation.setDeviceMetricsOverride', { width: 393, height: 852, deviceScaleFactor: 2, mobile: true });
   await call('Page.enable');
   await call('Runtime.enable');
-  await call('Page.navigate', { url: `http://localhost:${PORT}/` });
+  await call('Page.navigate', { url: `http://localhost:${PORT}/?ob2=0` });
   ok(await until('!!window.SMD_LAZY_BOOT || !!(window.SMD_VOICE && SMD_VOICE.listen)', 30000), 'app loaded');
   await ev(`(['introPoster','splash','accountGate','introOverlay','smdBootSplash','disclaimerModal'].forEach(k => document.getElementById(k)?.remove()), 1)`);
   await ev(`(window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy('voice') ? SMD_LAZY_BOOT.load('voice') : null, 1)`);
@@ -266,19 +268,27 @@ try {
         if (target === 'reasoning') {
           await shot(`${tag}-1-open`);
           await ev(`(document.querySelector('#smdvLangBtn').click(), 1)`);
-          await sleep(200);
+          await sleep(400);
           const lay2 = await ev(LAYOUT);
           ok(lay2.length === 0, `${t}: language picker open ${lay2.length ? JSON.stringify(lay2) : 'clean'}`);
           await shot(`${tag}-2-language`);
           await ev(`(document.querySelector('[data-lang="en"]').click(), 1)`);
           await ev(`(document.querySelector('#smdvModelBtn').click(), 1)`);
-          await sleep(200);
+          await sleep(400);
           const lay4 = await ev(LAYOUT);
           ok(lay4.length === 0, `${t}: model picker open ${lay4.length ? JSON.stringify(lay4) : 'clean'}`);
-          ok((await ev(`[...document.querySelectorAll('.smdv-model')].map(b => b.textContent).join(',')`)) === 'Automatic,Standard,Best,Mini', `${t}: model choices`);
+          ok((await ev(`[...document.querySelectorAll('.smdv-model')].map(b => b.textContent).join(',')`)) === 'Automatic,Standard,Best,Mini,V2 Live', `${t}: model choices`);
           await shot(`${tag}-2b-model`);
           await ev(`(document.querySelector('[data-model="mini"]').click(), 1)`);
           ok((await ev(`document.querySelector('#smdvModelName').textContent`)) === 'Mai-Voice Mini', `${t}: model button reads Mai-Voice Mini`);
+          await ev(`(document.querySelector('#smdvModelBtn').click(), document.querySelector('[data-model="v2"]').click(), 1)`);
+          ok((await ev(`document.querySelector('#smdvModelName').textContent`)) === 'Mai-Voice V2 Live', `${t}: model button reads Mai-Voice V2 Live`);
+          await sleep(400);   // let the press animation finish before measuring
+          await ev(`(window.__dlP && window.__dlP.onProgress(0.5), 1)`);
+          const h5 = await ev(`document.querySelector('#smdvHint').textContent`);
+          ok(/V2 Live/.test(h5) && !/Getting the voice model/.test(h5), `${t}: the other model's download does not cover V2 Live's own line (${h5})`);
+          const lay5 = await ev(LAYOUT);
+          ok(lay5.length === 0, `${t}: with V2 Live chosen ${lay5.length ? JSON.stringify(lay5) : 'clean'}`);
           await ev(`(document.querySelector('#smdvModelBtn').click(), 1)`);
           await sleep(100);
           await ev(`(document.querySelector('[data-model="auto"]').click(), 1)`);

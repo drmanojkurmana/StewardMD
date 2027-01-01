@@ -5,6 +5,8 @@
 set -euo pipefail
 A="$(cd "$(dirname "$0")/../android" && pwd)"
 SRC="$A/app/src/main/assets/public"
+# Without it the google-services plugin is skipped silently, Firebase never starts and the app crashes on push registration (build 21).
+[ -f "$A/app/google-services.json" ] || { echo "no $A/app/google-services.json: copy ~/.stewardmd-keys/google-services.json there first" >&2; exit 1; }
 DST="$A/media_pack/src/main/assets/public"
 [ -d "$SRC" ] || { echo "no $SRC: run scripts/build-www.sh and npx cap sync android first" >&2; exit 1; }
 # Move every file matching the find tests from $1 to $2, keeping paths (no rsync: macOS openrsync's

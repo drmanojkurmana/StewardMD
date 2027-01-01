@@ -29,11 +29,13 @@
   "use strict";
 
   /* ---------- pure helpers (test seam) ---------- */
-  var SUCCESS_MS = 470, CIRCLE_MS = 260, TICK_MS = 210, EXPAND_MS = 350, SHIFT_MS = 200;
+  var SUCCESS_MS = 470, CIRCLE_MS = 300, TICK_MS = 270, EXPAND_MS = 320, SHIFT_MS = 200;
   function tickSegments(total) {
     total = total || SUCCESS_MS;
     var circle = Math.round(total * CIRCLE_MS / SUCCESS_MS);
-    return { circle: circle, tick: total - circle, tickDelay: circle, total: total };
+    var tick = Math.round(total * TICK_MS / SUCCESS_MS);
+    /* overlap: tick starts while circle is finishing — sequential felt stop-start */
+    return { circle: circle, tick: tick, tickDelay: total - tick, total: total };
   }
   // Press scale by scene: emergency/CodeBlue crisp, large rows gentle, small controls signature.
   function pressScale(w, h, emergency) {
@@ -49,10 +51,10 @@
     return n;
   }
   var NUM_CLINICAL = [".mc-score-num b", "#doseCalc .dc-big b", "#doseCalc .dc-val",
-    "#doseCalc .dc-adj", ".dc-der b", ".kcalc-rval", ".bc-stat-pill.exp",
-    "#icuRoot .icu-vc .vv", ".icu-v2-vv", ".icu-v2-mv-v"];
+    "#doseCalc .dc-adj", ".dc-der b", ".kcalc-rval", ".bc-stat-pill.exp"];
   var NUM_COUNTER = [".atlas-score", ".cx-score-pct", ".w-chip b"];
-  var NUM_NEVER = [".w-news2", "#krdScore", ".abg-cell", ".us-chip", ".tcl-timer", ".cbl-clock"];
+  var NUM_NEVER = [".w-news2", "#krdScore", ".abg-cell", ".us-chip", ".tcl-timer", ".cbl-clock",
+    "#icuRoot .icu-vc .vv", ".icu-v2-vv", ".icu-v2-mv-v"]; /* ICU vitals: instant, never blink */
   function numKindFor(matchesClinical, matchesCounter, matchesNever) {
     if (matchesNever) return null;
     if (matchesClinical) return "clinical";
@@ -105,9 +107,9 @@
       "--smd-ease-smooth:cubic-bezier(.22,1,.36,1);--smd-ease-shared:cubic-bezier(.32,.72,0,1);",
       "--smd-scale-press:.95;--smd-scale-drag:1.05;--smd-scale-modal:.96;--smd-scale-dropdown:.97;--smd-scale-sheet-bg:.92}",
       /* press coverage for tappables the global rule misses; JS adds the class on pointerdown */
-      ".smd-p-press{transition:transform 120ms cubic-bezier(.23,1,.32,1)}",
-      ".smd-p-pressing{transform:scale(.97)}",
-      ".smd-p-pressing-crisp{transform:scale(.98);transition-duration:80ms}",
+      ".smd-p-press{transition:transform 180ms cubic-bezier(.23,1,.32,1)}",
+      ".smd-p-pressing{transform:scale(.97);transition-duration:70ms}",
+      ".smd-p-pressing-crisp{transform:scale(.98);transition-duration:60ms}",
       /* accordion */
       ".smd-acc-wrap{display:grid;grid-template-rows:0fr}",
       ".smd-acc-wrap.smd-acc-open{grid-template-rows:1fr}",
@@ -115,22 +117,22 @@
       "details.smd-acc>summary{list-style:none;cursor:pointer}",
       "details.smd-acc>summary::-webkit-details-marker{display:none}",
       /* chip / row enter (API + opt-in classes) */
-      "@keyframes smdChipIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}",
-      ".smd-chip-in{animation:smdChipIn 200ms cubic-bezier(.22,1,.36,1) both}",
-      "@keyframes smdRowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
-      ".smd-row-in{animation:smdRowIn 250ms cubic-bezier(.22,1,.36,1) both}",
+      "@keyframes smdChipIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}",
+      ".smd-chip-in{animation:smdChipIn 180ms cubic-bezier(.23,1,.32,1) both;transform-origin:center}",
+      ".smd-chip-out{transition:opacity 140ms cubic-bezier(.23,1,.32,1),transform 140ms cubic-bezier(.23,1,.32,1);opacity:0;transform:scale(.97)}",
+      ".smd-row-out{transition:opacity 140ms cubic-bezier(.23,1,.32,1),transform 140ms cubic-bezier(.23,1,.32,1);opacity:0;transform:translateY(-4px)}",
+      "@keyframes smdRowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}",
+      ".smd-row-in{animation:smdRowIn 220ms cubic-bezier(.23,1,.32,1) both;transform-origin:top}",
       /* MaiK thinking shimmer text (linear, AI surface only) */
-      "@keyframes smdShimmer{from{background-position:200% 0}to{background-position:-200% 0}}",
-      ".smd-shimmer-text{background:linear-gradient(90deg,currentColor 40%,rgba(127,127,127,.35) 50%,currentColor 60%);",
-      "background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;",
-      "animation:smdShimmer 1.6s linear infinite}",
+      "@keyframes smdShimmer{0%,100%{opacity:.55}50%{opacity:1}}",
+      ".smd-shimmer-text{animation:smdShimmer 1.4s ease-in-out infinite}",
       /* error shake: 80ms segments, form fields only (JS-gated) */
-      "@keyframes smdShake{0%,100%{transform:none}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}",
-      ".smd-shaking{animation:smdShake 320ms cubic-bezier(.22,1,.36,1)}",
+      "@keyframes smdShake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}",
+      ".smd-shaking{animation:smdShake 360ms linear}",
       /* pull-refresh scrollers: stop the page behind from rubber-banding */
       "#smdWard .w-canvas,.icu-v2-scroll,.icu-scroll{overscroll-behavior-y:contain}",
       /* reorder lift */
-      ".smd-reorder-lift{transform:scale(1.05);box-shadow:0 12px 32px rgba(0,0,0,.22);position:relative;z-index:5}",
+      ".smd-reorder-lift{transform:scale(1.05);box-shadow:0 12px 32px rgba(0,0,0,.22);position:relative;z-index:5;transition:box-shadow 150ms cubic-bezier(.23,1,.32,1)}",
       "[data-smd-reorder] [data-smd-drag-handle]{touch-action:none}",
       "@media (prefers-reduced-motion: reduce){.smd-p-pressing,.smd-p-pressing-crisp{transform:none}",
       ".smd-chip-in,.smd-row-in,.smd-shaking{animation:none}.smd-shimmer-text{animation:none;color:inherit;background:none}}"
@@ -213,8 +215,7 @@
     var acc = wrapDetails(det);
     if (!acc || !acc.wrap.animate) return;          // fail-safe: native toggle
     e.preventDefault();
-    if (det.__smdAccBusy) return;
-    det.__smdAccBusy = true;
+    if (acc.wrap.getAnimations) acc.wrap.getAnimations().forEach(function (a) { a.cancel(); });
     var opening = !det.open;
     var finish = function () { det.__smdAccBusy = false; };
     if (opening) {
@@ -227,11 +228,11 @@
     } else {
       var b = acc.wrap.animate(
         [ { gridTemplateRows: "1fr", opacity: 1 }, { gridTemplateRows: "0fr", opacity: 0 } ],
-        { duration: EXPAND_MS, easing: "ease-out", fill: "both" });
+        { duration: 240, easing: "cubic-bezier(.32,.72,0,1)", fill: "both" });
       var close = function () {
         acc.wrap.classList.remove("smd-acc-open"); det.open = false; finish();
       };
-      if (b) b.onfinish = close; setTimeout(function () { if (det.open) close(); }, EXPAND_MS + 80);
+      if (b) b.onfinish = close; setTimeout(function () { if (det.open) close(); }, 320);
     }
   }
 
@@ -246,8 +247,11 @@
     if (!pressEligible(r.width, r.height)) return;
     var crisp = inEmergency(el);
     el.classList.add("smd-p-press", crisp ? "smd-p-pressing-crisp" : "smd-p-pressing");
+    if (!crisp) el.style.transform = "scale(" + pressScale(r.width, r.height, false) + ")";
     var clear = function () {
+      el.style.transform = "";
       el.classList.remove("smd-p-pressing", "smd-p-pressing-crisp");
+      setTimeout(function () { el.classList.remove("smd-p-press"); }, 200); /* don't leave transition class competing forever */
       D.removeEventListener("pointerup", clear, true);
       D.removeEventListener("pointercancel", clear, true);
     };
@@ -301,37 +305,58 @@
       e.preventDefault();
       var items = Array.prototype.slice.call(listEl.children);
       var startY = e.clientY, from = items.indexOf(item);
+      /* Cache geometry once: per-move getBoundingClientRect on every sibling
+         (including in-flight transforms) caused layout thrash + index flicker. */
+      var rects = items.map(function (x) { return x.getBoundingClientRect(); });
+      var centres = items.filter(function (x) { return x !== item; })
+        .map(function (x) { var r = rects[items.indexOf(x)]; return r.top + r.height / 2; });
+      var slotH = rects[from].height, lastDy = 0, rafId = 0, lastTo = from;
+      items.forEach(function (x) { if (x !== item) x.style.transition = "transform " + SHIFT_MS + "ms cubic-bezier(.22,1,.36,1)"; });
       item.classList.add("smd-reorder-lift");
-      var move = function (ev) {
-        var dy = ev.clientY - startY;
-        item.style.transform = "translateY(" + dy + "px) scale(1.05)";
-        var centres = items.filter(function (x) { return x !== item; })
-          .map(function (x) { var r = x.getBoundingClientRect(); return r.top + r.height / 2; });
-        var to = reorderIndex(centres, e.clientY + dy);
-        items.forEach(function (x) {
+      var paint = function () {
+        rafId = 0;
+        item.style.transform = "translateY(" + lastDy + "px) scale(1.05)";
+        var to = reorderIndex(centres, startY + lastDy);
+        if (to === lastTo) return;
+        lastTo = to; item.__smdTo = to;
+        items.forEach(function (x, idx) {
           if (x === item) return;
-          var idx = items.indexOf(x);
           var shift = 0;
-          if (from < to && idx > from && idx <= to) shift = -item.offsetHeight;
-          if (from > to && idx < from && idx >= to) shift = item.offsetHeight;
-          x.style.transition = "transform " + SHIFT_MS + "ms cubic-bezier(.22,1,.36,1)";
+          if (from < to && idx > from && idx <= to) shift = -slotH;
+          if (from > to && idx < from && idx >= to) shift = slotH;
           x.style.transform = shift ? "translateY(" + shift + "px)" : "";
         });
-        item.__smdTo = to;
+      };
+      var move = function (ev) {
+        lastDy = ev.clientY - startY;
+        if (!rafId) rafId = requestAnimationFrame(paint);
       };
       var up = function () {
         D.removeEventListener("pointermove", move, true);
         D.removeEventListener("pointerup", up, true);
+        D.removeEventListener("pointercancel", up, true);
+        if (rafId) cancelAnimationFrame(rafId);
         var to = item.__smdTo == null ? from : item.__smdTo;
-        items.forEach(function (x) { x.style.transform = ""; x.style.transition = ""; });
-        item.classList.remove("smd-reorder-lift");
-        var ref = listEl.children[to > from ? to + 1 : to] || null;
-        if (ref !== item) listEl.insertBefore(item, ref);
-        if (typeof o.onReorder === "function") o.onReorder(from, to, item);
-        listEl.dispatchEvent(new CustomEvent("smd:reorder", { bubbles: true, detail: { from: from, to: to } }));
+        /* Settle into the slot (180ms) instead of instant snap on drop. */
+        var targetDy = (to - from) * slotH;
+        var settle = item.animate ? item.animate(
+          [{ transform: "translateY(" + lastDy + "px) scale(1.05)" },
+           { transform: "translateY(" + targetDy + "px) scale(1)" }],
+          { duration: 180, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }) : null;
+        var finish = function () {
+          items.forEach(function (x) { x.style.transform = ""; x.style.transition = ""; });
+          item.style.transform = "";
+          item.classList.remove("smd-reorder-lift");
+          var ref = listEl.children[to > from ? to + 1 : to] || null;
+          if (ref !== item) listEl.insertBefore(item, ref);
+          if (typeof o.onReorder === "function") o.onReorder(from, to, item);
+          listEl.dispatchEvent(new CustomEvent("smd:reorder", { bubbles: true, detail: { from: from, to: to } }));
+        };
+        if (settle) { settle.onfinish = finish; setTimeout(finish, 260); } else finish();
       };
       D.addEventListener("pointermove", move, true);
       D.addEventListener("pointerup", up, true);
+      D.addEventListener("pointercancel", up, true);
     });
     return true;
   }
@@ -339,11 +364,11 @@
   /* ---------- 6. error shake (auth/settings fields only) ---------- */
   function maybeShake(el) {
     if (!el || off() || el.tagName !== "INPUT") return;
-    var auth = !!(el.closest && el.closest(".smdea,#accountGate,[data-settings-ui],.sbr-set-ov"));
+    var auth = !!(el.closest && el.closest(".smdea,#accountGate,[data-settings-ui],.sbr-set-ov,#smdClinic .pc-f"));
     var clinical = !!(el.closest && el.closest("#doseCalc,.mc-calc,#icuRoot,#smdWard,.cx-root,.sgx-root"));
     if (!shakeAllowed(auth, clinical, inEmergency(el))) return;
     el.classList.remove("smd-shaking"); void el.offsetWidth; el.classList.add("smd-shaking");
-    setTimeout(function () { el.classList.remove("smd-shaking"); }, 380);
+    setTimeout(function () { el.classList.remove("smd-shaking"); }, 400);
   }
 
 
@@ -405,22 +430,31 @@
     if (!tabFadeAllowed(true, keep, inEmergency(bar), isCurrentTab(tab))) return;
     var sel = TAB_FADE_BARS.filter(function (s) { return bar.matches(s); })[0];
     pendingTabFade = { at: Date.now(), sel: sel };
-    /* Let the module render synchronously, then fade only its content region.
-       Two frames: render + page-motion suppression both settle first. */
-    requestAnimationFrame(function () { requestAnimationFrame(function () {
+    /* Fade in the MutationObserver microtask — after the module renders but
+       BEFORE paint. Double-rAF let new content paint at full opacity, then
+       jump to 0 and fade: a visible flicker on every tab switch. */
+    var doneFade = false;
+    var mo = typeof MutationObserver !== "undefined" ? new MutationObserver(function () {
+      if (doneFade) return; doneFade = true; mo.disconnect();
       if (!pendingTabFade || pendingTabFade.sel !== sel) return;
       pendingTabFade = null;
       fadeContent(tabContentOf(sel));
-    }); });
+    }) : null;
+    if (mo && D.body) mo.observe(D.body, { childList: true, subtree: true });
+    requestAnimationFrame(function () {
+      if (doneFade) return; doneFade = true; if (mo) mo.disconnect();
+      if (!pendingTabFade || pendingTabFade.sel !== sel) return;
+      pendingTabFade = null;
+      fadeContent(tabContentOf(sel));
+    });
     setTimeout(function () { if (pendingTabFade && pendingTabFade.sel === sel) pendingTabFade = null; }, 950);
   }
 
   /* ---------- observers: numbers, shake, reorder lists, ICU pull-refresh ---------- */
-  var scanQueued = false;
-  function queueScan() {
-    if (scanQueued) return; scanQueued = true;
-    setTimeout(function () { scanQueued = false; scanNumbers(D.body); drawSuccessIcons(); }, 160);
-  }
+  /* Scan synchronously in the MutationObserver microtask (before paint): the old
+     160ms debounce let the NEW value paint, then snapped back to old and rolled —
+     the single biggest non-premium flash in the app. */
+  function queueScan(root) { scanNumbers(root || D.body); drawSuccessIcons(); }
   /* Dynamic-notify success icon: stroke-draw circle then tick (470ms) once. */
   function drawSuccessIcons() {
     if (off() || !D.querySelectorAll) return;
@@ -452,7 +486,10 @@
             r.target.getAttribute("aria-invalid") === "true") maybeShake(r.target);
         if (r.type === "childList" || r.type === "characterData") needScan = true;
       }
-      if (needScan) queueScan();
+      if (needScan) { var seen = []; for (i = 0; i < records.length; i++) {
+        var tg = records[i].target;
+        var host = tg.nodeType === 1 ? tg : tg.parentElement;
+        if (host && seen.indexOf(host) < 0) { seen.push(host); queueScan(host); } } }
     });
     mo.observe(D.body, { childList: true, subtree: true, characterData: true,
       attributes: true, attributeFilter: ["aria-invalid"] });
@@ -476,15 +513,25 @@
 
   function staggerIn(listEl, opts) {
     if (!listEl || off()) return;
-    var o = opts || {}, step = o.step || 28, cap = o.cap || 10;
+    var o = opts || {}, step = o.step || 24, cap = o.cap || 8;
     var kids = listEl.children, i;
-    for (i = 0; i < kids.length && i < cap; i++) {
-      kids[i].classList.add("smd-row-in");
-      kids[i].style.animationDelay = (i * step) + "ms";
-    }
+    for (i = 0; i < kids.length && i < cap; i++) (function (kid, idx) {
+      kid.classList.add("smd-row-in");
+      kid.style.animationDelay = (idx * step) + "ms";
+      kid.addEventListener("animationend", function h() {
+        kid.removeEventListener("animationend", h);
+        kid.classList.remove("smd-row-in"); kid.style.animationDelay = "";
+      });
+    })(kids[i], i);
   }
 
-  G.SMD_PREMIUM = { successTick: successTick, buttonSuccess: buttonSuccess,
+  function exitEl(el, kind, cb) {
+    if (!el) { if (cb) cb(); return; }
+    if (off()) { if (cb) cb(); return; }
+    el.classList.add(kind === "row" ? "smd-row-out" : "smd-chip-out");
+    setTimeout(function () { if (cb) cb(); }, 150);
+  }
+  G.SMD_PREMIUM = { successTick: successTick, buttonSuccess: buttonSuccess, exit: exitEl,
     reorder: reorder, staggerIn: staggerIn, shake: maybeShake, off: off,
     tabFadeActive: tabFadeActive, TAB_FADE_MS: TAB_FADE_MS,
     SUCCESS_MS: SUCCESS_MS, EXPAND_MS: EXPAND_MS };

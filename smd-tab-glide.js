@@ -68,7 +68,7 @@
     return sel === 1;
   }
   /* ---- Liquid spring ---- */
-  var K = 240, C = 24; /* stiffness, damping: zeta ~0.78, gentle overshoot */
+  var K = 380, C = 36; /* stiffness, damping: zeta ~0.92, soft settle no wobble (v2) */
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function state(box) {
     if (!box._smdSpring) box._smdSpring = {

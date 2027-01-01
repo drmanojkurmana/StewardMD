@@ -57,6 +57,9 @@ The names are what our records say; the wording is StewardMD's own and was not c
 - **Decision.** Owner: "merge ship it". `onboard-3d.html` (one offline file built from `vault/design/onboarding-3d`) opens in its own
   frame through `onboard-3d.js`, at step 10 of `onboard-v2.js`. It hands back role, specialty and the tool that opens first; the Pro step,
   sign-in, the setup questions and Home pins go on as before. Flag `smd_ob3d`, default ON, `"0"` turns it off.
+- **2026-12-30, small phones.** The 3D tour takes about 750 MB (iPhone 15 Pro, page memory with and without it). Owner: old onboarding for phones
+  under 4 GB. iPhones never report `navigator.deviceMemory`, so `onboard-3d.js` asks the native Llama plugin (`available().totalMemory`) and
+  `onboard-v2.js` waits for the answer. Under 3.5 GB reported, or if the app was closed under the tour once (`smd_ob3d_busy`), the older steps run.
 - **Why a frame.** Neither side's styles or scripts can reach the other, and closing it gives the graphics memory back at once.
 - **Never stuck.** No WebGL 2, under 3 GB of memory, reduced motion, not ready in 12 seconds, an early error or a lost graphics context
   all lead to the steps it replaced. "Another specialty" opens the live picker with all 56.

@@ -1,7 +1,7 @@
 /* Headless, in the real app page: the 3D onboarding before sign-in.
  *   1. Fresh install: it opens after the brand intro with Sign in on top; role, department, the first tool from its moment to its example, the toolkit, Continue -> the Pro step -> sign-in; role and first tool kept.
  *   2. Sign in closes it.   3. Off switch: "Who are you?" as before. No 3D graphics: the older steps.   4. A lost building never leaves anyone stuck.
- * The parts are served here from the repository, in place of the media host. 5. The same opening on an iPad. 6. A line that drops, then no internet: Skip works. 7. A web page that may not read the files.
+ * The parts are served here from the repository, in place of the media host. 5. The same opening on an iPad. 6. A line that drops, then no internet: Skip works. 7. A web page that may not read the files. 8. Little memory, or closed under the tour: the older steps.
  * Run: node test/serve.mjs . 8962 & NODE_PATH=<folder with playwright, or playwright-core and @sparticuz/chromium> node test/run-onboard-3d-ui.mjs [1,2,3,4] */
 import { createRequire } from "node:module"; import { pack } from "../tools/onboard-3d-media.mjs"; const P0 = pack(), PART = new Map(P0.list.parts.map(([n], k) => [n, P0.data[k]])); let seen = 0;
 const req = createRequire(process.env.NODE_PATH ? process.env.NODE_PATH + "/" : "/usr/lib/node_modules/"); let pw, launch = { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] };
@@ -46,6 +46,12 @@ const T = {
     const q = await open("", {}, "Object.defineProperty(navigator, 'onLine', { get: () => false }); const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => st(f, ms === 60000 ? 9000 : ms, ...a); /* the minute before Skip, shortened */", (r) => r.abort()); await q.waitForFunction("/No internet/.test(document.querySelector('#smdOb3dLoader [data-say]')?.textContent || '')", null, LONG); await q.waitForFunction("!document.querySelector('#smdBootSplash')", null, LONG); ok(!(await q.evaluate("document.querySelector('#smdOb3d iframe').src")), "no download: it says so and the tour does not start"); const sk = q.locator("#smdOb3dLoader [data-skip]"); ok(!(await sk.isVisible()), "no Skip at first"); await sk.waitFor({ state: "visible", timeout: 45000 }); ok(true, "Skip comes after the wait"); await shot(q, "n1"); await sk.click(); await q.waitForSelector("#ob2Root .obp-role", LONG); await gone(q); ok(true, "Skip leads on"); await q.context().close();
   },
   async 7() { const p = await open("", {}, "", (r) => r.abort()), f = await frame(p); ok(/onboard-3d\.html/.test(f.url()), "a web page that is refused the files shows the first tour, not an endless wait", f.url()); ok(!p._errs.length, "no page errors", p._errs.join(" | ")); await p.context().close(); },
+  async 8() {
+    const phone = (gb) => `window.Capacitor = { isNativePlatform: () => true, getPlatform: () => "ios", Plugins: {}, nativePromise: (p) => p === "Llama" ? new Promise((r) => setTimeout(() => r({ totalMemory: ${gb}e9 }), 300)) : Promise.reject(new Error("no")) };`;
+    const p = await open("", {}, phone(3.1)); await p.waitForSelector("#ob2Root .obp-role", LONG); ok(!(await p.$("#smdOb3d")), "an iPhone with 3 GB: Who are you? as before, no 3D"); await p.context().close();
+    const r = await open("", { smd_ob3d_busy: "1" }); await r.waitForSelector("#ob2Root .obp-role", LONG); ok(!(await r.$("#smdOb3d")), "the app was closed under the tour: the older steps from then on"); await r.context().close();
+    const q = await open("", {}, phone(8)); await q.waitForSelector("#smdOb3d", LONG); ok(await q.evaluate("!document.querySelector('#smdOb3d iframe').src && localStorage.getItem('smd_ob3d_busy') === null"), "8 GB: no crash mark while it downloads"); await frame(q); ok(await q.evaluate("localStorage.getItem('smd_ob3d_busy') === '1'"), "8 GB: the tour opens, marked while it is up"); await q.locator("#smdOb2Pre button").click(); await gone(q); ok(await q.evaluate("localStorage.getItem('smd_ob3d_busy') === null"), "leaving it clears the mark"); await q.context().close();
+  }
 };
 await Promise.all(Object.keys(T).filter((k) => !only || only.includes(k)).map((k) => T[k]().catch((e) => ok(false, "part " + k + " threw", e.message.slice(0, 300)))));
 console.log(fails ? fails + " FAILED" : "ALL PASSED"); await b.close(); process.exit(fails ? 1 : 0);

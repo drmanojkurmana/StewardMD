@@ -31,11 +31,12 @@
     "radial-gradient(circle 18px at 18px 18px,var(--sk) 97%,transparent 100%) 4px 14px/40px 72px repeat-y," +
     "linear-gradient(var(--sk) 0 11px,transparent 11px) 56px 18px/58% 72px repeat-y," +
     "linear-gradient(var(--sk) 0 9px,transparent 9px) 56px 38px/34% 72px repeat-y!important;" +
-    "animation:smdSkel 1.3s cubic-bezier(.4,0,.2,1) infinite}" +
+    "animation:smdSkelIn .2s cubic-bezier(.23,1,.32,1) .3s both,smdSkelPulse 1.2s ease-in-out .3s infinite}" +
     "." + HOST + " *{visibility:hidden}" +
     "body.dark ." + HOST + ",body.v3-dark ." + HOST + "{--sk:rgba(255,255,255,.08);--sh:rgba(255,255,255,.07)}" +
     "@media (prefers-color-scheme:dark){html:not([data-theme=light]) body:not(.light) ." + HOST + "{--sk:rgba(255,255,255,.08);--sh:rgba(255,255,255,.07)}}" +
-    "@keyframes smdSkel{to{background-position:250% 0,4px 14px,56px 18px,56px 38px}}" +
+    "@keyframes smdSkelIn{from{opacity:0}to{opacity:1}}" +
+    "@keyframes smdSkelPulse{0%,100%{opacity:1}50%{opacity:.55}}" +
     "." + LD_SRC + "{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}" +
     "@media (prefers-reduced-motion:reduce){." + HOST + "{animation:none}}";
   var st = document.createElement("style"); st.textContent = css;
@@ -149,7 +150,7 @@
   }
   function fadeIn(el) {
     if (reduced() || !el.animate || el.nodeType !== 1) return;
-    try { el.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "cubic-bezier(0,0,.2,1)" }); } catch (e) {}
+    try { el.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(.23,1,.32,1)" }); } catch (e) {}
   }
 
   var mo = new MutationObserver(function (muts) {
@@ -174,10 +175,7 @@
         fadeIn(h.el);
       }
     }
-    for (var t = 0; t < touched.length; t++) {
-      var kids = touched[t].children;
-      for (var c = 0; c < kids.length && c < 30; c++) fadeIn(kids[c]);
-    }
+    for (var t = 0; t < touched.length; t++) fadeIn(touched[t]); /* container only: 30 children rising = wobble */
   });
   function start() {
     scan(document.body);
