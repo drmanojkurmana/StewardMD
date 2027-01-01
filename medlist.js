@@ -517,6 +517,11 @@
 
   // Shared line-icon accessor (window.ICONS catalog); guarded for load order, empty fallback.
   function mlIco(name, cls) { return (window.ICONS && ICONS.get) ? ICONS.get(name, cls || "ml-ico") : ""; }
+  // Premium icon set for this screen: the app's own SVG catalogue (home.js
+  // ICONS) — self-contained, crisp offline/native (an icon font degrades to
+  // ligature text there). Glyphs chosen to read instantly: list = paste a
+  // list, snapshot = scan a document, ward = patient chart, pills = one
+  // medicine. Treatment (size/stroke/duotone) lives in best-smdui.css.
 
   function fieldLine(med) {
     var parts = [];
@@ -733,7 +738,7 @@
       tx.appendChild(el("span", { cls: "ml-action-t", text: t }));
       tx.appendChild(el("span", { cls: "ml-action-d", text: d }));
       c.appendChild(tx);
-      c.appendChild(el("span", { cls: "ml-action-chev", text: "\u203a", attrs: { "aria-hidden": "true" } }));
+      c.appendChild(el("span", { cls: "ml-action-chev", html: mlIco("chev") }));
       c.addEventListener("click", onClick);
       grid.appendChild(c);
       return c;
@@ -745,20 +750,20 @@
     hero.appendChild(el("span", { cls: "ml-search-hero-t", text: "Search generic or brand name" }));
     hero.addEventListener("click", function () { _openAdd = "index"; render(); });
     container.appendChild(hero);
-    row("", mlIco("edit"), "Type / Paste list", "e.g. metformin 500 mg BD",
+    row("", mlIco("list"), "Type / Paste list", "e.g. metformin 500 mg BD",
       { "data-ml-open": "paste" }, function () { _openAdd = "paste"; render(); });
     // Scan = on-device-first AI Vision (native ML Kit OCR) — hide on web.
-    if (window.SMD_IS_NATIVE) row("", mlIco("camera"), "Scan prescription", "Prescription, OPD ticket or case sheet",
+    if (window.SMD_IS_NATIVE) row("", mlIco("snapshot"), "Scan prescription", "Prescription, OPD ticket or case sheet",
       { "data-ml-scan": "1" }, function () { startScan(); });
     // ONE Ward Sync entry: patient-select / chart-import action.
     var ward = wardReadyState();
-    row("", mlIco("hospital"),
+    row("", mlIco("ward"),
       ward.ready ? "Ward Sync: " + ptInitials(ward.pt.name) : "Ward Sync",
       ward.ready ? "Fetch medication history" : "Select patient, import chart",
       { "data-ml-wardsync-card": "1", "data-ml-wardsync": "1",
         "aria-label": ward.ready ? "Ward Sync: fetch medication history" : "Ward Sync: select patient and import chart" },
       function () { wardPrimaryAction(); });
-    row("ml-type-one", mlIco("plus"), "Type one medicine", "Add a single medicine by name",
+    row("ml-type-one", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>', "Type one medicine", "Add a single medicine by name",
       { "data-ml-open": "manual" }, function () { _openAdd = "manual"; render(); });
     container.appendChild(grid);
   }

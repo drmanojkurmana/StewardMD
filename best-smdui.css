@@ -1341,8 +1341,9 @@ html body #miOverlay#miOverlay .ddi-head{
 html body #miOverlay#miOverlay .ddi-back{
   width:var(--smd-touch); height:var(--smd-touch); margin-left:calc(-1 * var(--smd-space-12));
   border:0; background:transparent !important; box-shadow:none !important;
-  color:var(--ddi-teal); font-size:26px; font-weight:400;
+  color:var(--ddi-ink); font-size:26px; font-weight:400;
 }
+html body #miOverlay#miOverlay .ddi-back svg{ width:24px; height:24px; display:block; }
 html body #miOverlay#miOverlay .ddi-head-title{
   font-size:17px; line-height:22px; font-weight:700; letter-spacing:-.01em;
   color:var(--ddi-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
@@ -1396,7 +1397,9 @@ html body #miOverlay#miOverlay .ml-search-hero{
 }
 html body #miOverlay#miOverlay .ml-search-hero:active{ border-color:var(--ddi-teal); }
 html body #miOverlay#miOverlay .ml-search-hero-ic{ display:flex; color:var(--ddi-teal); }
-html body #miOverlay#miOverlay .ml-search-hero-ic svg{ width:20px; height:20px; }
+html body #miOverlay#miOverlay .ml-search-hero-ic svg{
+  width:22px; height:22px; display:block; stroke-width:2.2;
+}
 html body #miOverlay#miOverlay .ml-search-hero-t{
   font-size:15px; line-height:22px; font-weight:400; color:var(--ddi-faint);
 }
@@ -1413,10 +1416,13 @@ html body #miOverlay#miOverlay .ml-action-card{
 }
 html body #miOverlay#miOverlay .ml-action-card:active{ background:var(--ddi-teal-soft) !important; }
 html body #miOverlay#miOverlay .ml-action-ic{
-  flex:0 0 auto; width:36px; height:36px; display:flex; align-items:center; justify-content:center;
-  background:var(--ddi-teal-soft); border-radius:10px; color:var(--ddi-teal);
+  flex:0 0 auto; width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+  background:transparent; border:0; border-radius:0; color:var(--ddi-ink);
 }
-html body #miOverlay#miOverlay .ml-action-ic svg{ width:20px; height:20px; }
+html body #miOverlay#miOverlay .ml-action-ic svg{
+  width:24px; height:24px; display:block; stroke-width:2;
+  color:var(--ddi-ink); fill:var(--ddi-teal-soft);
+}
 html body #miOverlay#miOverlay .ml-action-tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
 html body #miOverlay#miOverlay .ml-action-t{
   font-size:15px; line-height:20px; font-weight:600; color:var(--ddi-ink);
@@ -1425,7 +1431,10 @@ html body #miOverlay#miOverlay .ml-action-d{
   font-size:13px; line-height:18px; font-weight:400; color:var(--ddi-sub);
 }
 html body #miOverlay#miOverlay .ml-action-chev{
-  flex:0 0 auto; font-size:20px; line-height:1; color:var(--ddi-faint); padding-right:2px;
+  flex:0 0 auto; display:flex; align-items:center; color:var(--ddi-faint);
+}
+html body #miOverlay#miOverlay .ml-action-chev svg{
+  width:18px; height:18px; display:block; stroke-width:2.2;
 }
 /* your-list panel */
 html body #miOverlay#miOverlay .ml-list-panel{

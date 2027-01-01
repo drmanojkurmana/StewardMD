@@ -261,7 +261,7 @@
     // then a thin advisory line, then the workspace body owned by MEDLIST.mount.
     interactionsRoot.innerHTML=
       '<header class="ddi-head">'+
-        '<button class="ddi-back" id="miClose" aria-label="Back" title="Back">‹</button>'+
+        '<button class="ddi-back" id="miClose" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>'+
         '<div class="ddi-head-titles"><div class="ddi-head-title">Drug Interactions</div>'+
         '<div class="ddi-head-sub">Medication safety check</div></div>'+
         '<button type="button" class="ddi-patient" id="ddiPatientPill" aria-label="Ward Sync: no patient selected, select patient">Select patient</button>'+
