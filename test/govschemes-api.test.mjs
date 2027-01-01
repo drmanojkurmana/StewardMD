@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { ftsQuery, isCodeLike, clampLimit, normaliseName } from "../functions/_schemes_repo.js";
+import { ftsQuery, isCodeLike, clampLimit, normaliseName, splitIcdCodes, normIcdSystem } from "../functions/_schemes_repo.js";
 
 test("ftsQuery: lowercase, [a-z0-9]+ tokens, each prefix-matched, space-joined", () => {
   assert.equal(ftsQuery("Modified Radical Mastectomy"), "modified* radical* mastectomy*");
@@ -42,7 +42,25 @@ test("_schemes_repo.js SQL uses only ? placeholders, never template-interpolated
     assert.ok(!/\$\{/.test(line), "template interpolation found in a SQL-bearing line: " + line.trim());
   }
   // Every WHERE clause comparison binds through a placeholder, not a literal spliced value.
-  assert.ok(/WHERE p\.treatment_code = \?/.test(src));
+  assert.ok(/WHERE upper\(p\.treatment_code\) = upper\(\?\)/.test(src));
   assert.ok(/WHERE packages_fts MATCH \?/.test(src));
   assert.ok(/WHERE p\.id = \?/.test(src));
+});
+
+test("splitIcdCodes: splits multi-code fields, drops placeholders, dedupes", () => {
+  assert.deepEqual(splitIcdCodes("E11.9, I10"), ["E11.9", "I10"]);
+  assert.deepEqual(splitIcdCodes("e11.9; i10 / E11.9"), ["E11.9", "I10"]);
+  assert.deepEqual(splitIcdCodes("-"), []);
+  assert.deepEqual(splitIcdCodes("XXX"), []);
+  assert.deepEqual(splitIcdCodes(""), []);
+  assert.deepEqual(splitIcdCodes(null), []);
+  assert.deepEqual(splitIcdCodes("29.2"), ["29.2"]);
+});
+
+test("normIcdSystem: canonical systems only, anything else is no filter", () => {
+  assert.equal(normIcdSystem("icd-10"), "ICD-10");
+  assert.equal(normIcdSystem("ICD11"), "ICD-11");
+  assert.equal(normIcdSystem("source"), "source");
+  assert.equal(normIcdSystem("banana"), "");
+  assert.equal(normIcdSystem(undefined), "");
 });
