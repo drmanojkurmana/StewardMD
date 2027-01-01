@@ -31,7 +31,7 @@ jobs:
         with: { node-version: '22' }
       - run: cd h && npm install --no-save --no-audit --no-fund playwright-core
       - run: sudo apt-get install -y -qq fonts-noto-core >/dev/null 2>&1 || true
-      - run: cd h && env PLAN=crawl/plan.json ACTS=$(jq -r 'keys|join(",")' crawl/plan.json) DPR=2 WORKERS=2 APP=$GITHUB_WORKSPACE/app OUT=$GITHUB_WORKSPACE/out/${{ matrix.r.tag }}/${{ matrix.mode }} MODE=${{ matrix.mode }} SHARD=${{ matrix.shard }}/${{ fromJSON(needs.plan.outputs.cfg).shards }} node crawl/crawl.mjs
+      - run: cd h && env PLAN=${{ matrix.r.plan }} ACTS=$(jq -r 'keys|join(",")' ${{ matrix.r.plan }}) DPR=2 WORKERS=2 APP=$GITHUB_WORKSPACE/app OUT=$GITHUB_WORKSPACE/out/${{ matrix.r.tag }}/${{ matrix.mode }} MODE=${{ matrix.mode }} SHARD=${{ matrix.shard }}/${{ fromJSON(needs.plan.outputs.cfg).shards }} node crawl/crawl.mjs
       - name: Put the pictures on their own branch (not app code)
         if: always()
         env: { URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git", B: "${{ fromJSON(needs.plan.outputs.cfg).out }}" }
