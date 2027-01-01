@@ -1312,128 +1312,245 @@ html body #miOverlay#miOverlay .ml-footer-hint{
 }
 
 
-/* ---- Interactions clean-up 2027-01-02 (owner: "too dirty") ----
-   One Ward Sync tile (duplicate card removed in medlist.js), compact
-   collapsible advisory, equal tiles, no empty reviews card, readable
-   disabled CTA, iPad centred column. Measurement only. */
+/* ---- Drug Interactions premium redesign 2027-01-02 (owner rated the
+   mesh/frosted version 1/10: "no ai slop"). Flat solid surface on THIS
+   screen only, hairlines over cards, one teal accent, form first.
+   Other screens and background options untouched. ---- */
+html body #miOverlay#miOverlay{
+  --ddi-bg:#f7f6f3; --ddi-surface:#ffffff; --ddi-ink:#101820;
+  --ddi-sub:#5b6b7a; --ddi-faint:#8a97a3; --ddi-line:#e4e2dc;
+  --ddi-teal:#0e6e63; --ddi-teal-soft:#e8f2f0;
+  background:var(--ddi-bg) !important; background-image:none !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  font-family:Helvetica,Inter,-apple-system,system-ui,sans-serif;
+  color:var(--ddi-ink);
+}
+html body.dark #miOverlay#miOverlay, html body.v3-dark #miOverlay#miOverlay{
+  --ddi-bg:#000000; --ddi-surface:#101418; --ddi-ink:#f2f5f7;
+  --ddi-sub:#9aa7b4; --ddi-faint:#6b7885; --ddi-line:#232a31;
+  --ddi-teal:#2fbfa9; --ddi-teal-soft:#0d2422;
+}
+/* header integrated into the flat surface, no white slab, no mint pill */
 html body #miOverlay#miOverlay .ddi-head{
-  gap:var(--smd-space-8);
-  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8))
-          var(--smd-margin-screen) var(--smd-space-8);
+  background:transparent !important; backdrop-filter:none !important;
+  border-bottom:0; box-shadow:none !important;
+  gap:var(--smd-space-8); align-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-12))
+          var(--smd-margin-screen) var(--smd-space-4);
+}
+html body #miOverlay#miOverlay .ddi-back{
+  width:var(--smd-touch); height:var(--smd-touch); margin-left:calc(-1 * var(--smd-space-12));
+  border:0; background:transparent !important; box-shadow:none !important;
+  color:var(--ddi-teal); font-size:26px; font-weight:400;
 }
 html body #miOverlay#miOverlay .ddi-head-title{
-  font-size:22px; line-height:28px; white-space:nowrap;
-  overflow:hidden; text-overflow:ellipsis;
+  font-size:17px; line-height:22px; font-weight:700; letter-spacing:-.01em;
+  color:var(--ddi-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
 html body #miOverlay#miOverlay .ddi-head-sub{
-  margin-top:0; font-size:13px; line-height:18px; white-space:nowrap;
+  margin-top:0; font-size:12px; line-height:16px; font-weight:400; color:var(--ddi-sub);
 }
 html body #miOverlay#miOverlay .ddi-patient{
-  height:36px; min-height:36px; margin:var(--smd-space-6) 0;
-  padding:0 var(--smd-space-12); display:inline-flex; align-items:center;
-  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
-  cursor:pointer; font-family:inherit;
+  height:var(--smd-touch); min-height:var(--smd-touch); margin:0 calc(-1 * var(--smd-space-8)) 0 0;
+  padding:0 var(--smd-space-8); display:inline-flex; align-items:center; gap:var(--smd-space-4);
+  border:0; border-radius:0; background:transparent !important; box-shadow:none !important;
+  font-family:inherit; font-size:13px; line-height:16px; font-weight:600;
+  color:var(--ddi-teal); cursor:pointer; white-space:nowrap;
 }
+html body #miOverlay#miOverlay .ddi-patient::after{ content:"\203a"; font-size:17px; color:var(--ddi-faint); }
 html body #miOverlay#miOverlay .ddi-advisory{
-  padding:var(--smd-space-8) var(--smd-margin-screen);
-  font-size:12px; line-height:16px; white-space:nowrap;
-  overflow:hidden; text-overflow:ellipsis;
+  background:transparent !important; backdrop-filter:none !important; border:0;
+  padding:0 var(--smd-margin-screen); margin-left:calc(var(--smd-touch) - var(--smd-space-12));
+  font-size:12px; line-height:16px; font-weight:400; color:var(--ddi-faint);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
+/* layout: composed column, no void */
+html body #miOverlay#miOverlay .ddi-body{ flex:1; min-height:0; display:flex; flex-direction:column; }
+html body #miOverlay#miOverlay .ml-root{ flex:1; min-height:0; display:flex; flex-direction:column; }
 html body #miOverlay#miOverlay .ml-work{
-  max-width:840px; margin:0 auto; width:100%; box-sizing:border-box;
-  padding:var(--smd-space-16) var(--smd-margin-screen) var(--smd-space-24);
-  gap:var(--smd-section-gap);
+  flex:1; min-height:0; overflow-y:auto; width:100%; max-width:640px;
+  margin:0 auto; box-sizing:border-box; align-content:start;
+  padding:var(--smd-space-24) var(--smd-margin-screen) var(--smd-space-32);
+  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--smd-space-32);
 }
-html body #miOverlay#miOverlay .ml-work-empty{ grid-template-columns:minmax(0,1fr); }
-html body #miOverlay#miOverlay .ml-empty-head{ margin:0 0 var(--smd-space-12); }
-html body #miOverlay#miOverlay .ml-empty-title{ font-size:17px; line-height:22px; }
+html body #miOverlay#miOverlay .ml-main, html body #miOverlay#miOverlay .ml-aside{ min-width:0; }
+html body #miOverlay#miOverlay .ml-work-populated .ml-aside{ order:-1; }
+html body #miOverlay#miOverlay .ml-eyebrow{
+  font-size:12px; line-height:16px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ddi-teal); margin:0 0 var(--smd-space-8);
+}
+html body #miOverlay#miOverlay .ml-empty-head{ margin:0 0 var(--smd-space-20); }
+html body #miOverlay#miOverlay .ml-empty-title{
+  font-size:28px; line-height:34px; font-weight:700; letter-spacing:-.02em; color:var(--ddi-ink);
+}
 html body #miOverlay#miOverlay .ml-empty-sub{
-  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+  margin-top:var(--smd-space-8); font-size:15px; line-height:22px; font-weight:400; color:var(--ddi-sub);
 }
+/* hero search field */
+html body #miOverlay#miOverlay .ml-search-hero{
+  width:100%; min-height:56px; box-sizing:border-box; display:flex; align-items:center;
+  gap:var(--smd-space-12); padding:0 var(--smd-space-16); margin:0 0 var(--smd-space-8);
+  background:var(--ddi-surface) !important; border:1px solid var(--ddi-line);
+  border-radius:var(--smd-radius-inner); box-shadow:none !important;
+  font-family:inherit; cursor:pointer; text-align:left;
+}
+html body #miOverlay#miOverlay .ml-search-hero:active{ border-color:var(--ddi-teal); }
+html body #miOverlay#miOverlay .ml-search-hero-ic{ display:flex; color:var(--ddi-teal); }
+html body #miOverlay#miOverlay .ml-search-hero-ic svg{ width:20px; height:20px; }
+html body #miOverlay#miOverlay .ml-search-hero-t{
+  font-size:15px; line-height:22px; font-weight:400; color:var(--ddi-faint);
+}
+/* add methods: clean ruled list, not tiles */
 html body #miOverlay#miOverlay .ml-action-grid{
-  gap:var(--smd-grid-gutter); grid-auto-rows:1fr;
+  display:block; border-top:1px solid var(--ddi-line);
 }
 html body #miOverlay#miOverlay .ml-action-card{
-  height:100%; min-height:96px; box-sizing:border-box;
-  gap:var(--smd-space-4); padding:var(--smd-card-pad);
-  border-radius:var(--smd-radius-card);
+  width:100%; min-height:64px; box-sizing:border-box; display:flex; flex-direction:row;
+  align-items:center; gap:var(--smd-space-12); padding:var(--smd-space-12) 0;
+  background:transparent !important; backdrop-filter:none !important;
+  border:0; border-bottom:1px solid var(--ddi-line); border-radius:0;
+  box-shadow:none !important; font-family:inherit; cursor:pointer; text-align:left;
+}
+html body #miOverlay#miOverlay .ml-action-card:active{ background:var(--ddi-teal-soft) !important; }
+html body #miOverlay#miOverlay .ml-action-ic{
+  flex:0 0 auto; width:36px; height:36px; display:flex; align-items:center; justify-content:center;
+  background:var(--ddi-teal-soft); border-radius:10px; color:var(--ddi-teal);
 }
 html body #miOverlay#miOverlay .ml-action-ic svg{ width:20px; height:20px; }
-html body #miOverlay#miOverlay .ml-action-t{ font-size:16px; line-height:22px; }
-html body #miOverlay#miOverlay .ml-action-d{ font-size:13px; line-height:18px; }
-html body #miOverlay#miOverlay .ml-action-grid-compact .ml-action-card{
-  min-height:var(--smd-touch); height:auto; padding:var(--smd-space-8) var(--smd-space-12);
-  border-radius:var(--smd-radius-pill);
+html body #miOverlay#miOverlay .ml-action-tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+html body #miOverlay#miOverlay .ml-action-t{
+  font-size:15px; line-height:20px; font-weight:600; color:var(--ddi-ink);
 }
-html body #miOverlay#miOverlay .ml-type-one{
-  width:100%; min-height:var(--smd-touch); margin-top:var(--smd-card-gap);
-  padding:0 var(--smd-space-16); display:flex; align-items:center;
-  justify-content:center; gap:var(--smd-space-8);
-  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+html body #miOverlay#miOverlay .ml-action-d{
+  font-size:13px; line-height:18px; font-weight:400; color:var(--ddi-sub);
 }
-html body #miOverlay#miOverlay .ml-list-count{ font-size:17px; line-height:22px; }
+html body #miOverlay#miOverlay .ml-action-chev{
+  flex:0 0 auto; font-size:20px; line-height:1; color:var(--ddi-faint); padding-right:2px;
+}
+/* your-list panel */
+html body #miOverlay#miOverlay .ml-list-panel{
+  background:var(--ddi-surface) !important; backdrop-filter:none !important;
+  border:1px solid var(--ddi-line); border-radius:var(--smd-radius-card);
+  box-shadow:none !important; padding:var(--smd-space-16);
+}
+html body #miOverlay#miOverlay .ml-list-head{
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:var(--smd-space-8); margin:0 0 var(--smd-space-12);
+}
+html body #miOverlay#miOverlay .ml-list-count{
+  font-size:17px; line-height:22px; font-weight:700; letter-spacing:-.01em; color:var(--ddi-ink);
+}
+html body #miOverlay#miOverlay .ml-list-badge{
+  font-size:13px; line-height:18px; font-weight:600; color:var(--ddi-sub); white-space:nowrap;
+}
+html body #miOverlay#miOverlay .ml-progress{
+  height:4px; border-radius:999px; background:var(--ddi-line); overflow:hidden;
+}
+html body #miOverlay#miOverlay .ml-progress-fill{
+  height:100%; border-radius:999px; background:var(--ddi-teal); transition:width .25s ease;
+}
+html body #miOverlay#miOverlay .ml-progress-label{
+  margin-top:var(--smd-space-8); font-size:12px; line-height:16px; font-weight:500; color:var(--ddi-sub);
+}
+html body #miOverlay#miOverlay .ml-list-empty{
+  margin-top:var(--smd-space-16); padding:var(--smd-space-20) 0 var(--smd-space-8);
+  border-top:1px solid var(--ddi-line);
+}
+html body #miOverlay#miOverlay .ml-list-empty-t{
+  font-size:15px; line-height:22px; font-weight:600; color:var(--ddi-ink);
+}
+html body #miOverlay#miOverlay .ml-list-empty-d{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px; color:var(--ddi-sub); max-width:42ch;
+}
+html body #miOverlay#miOverlay .ml-list-actions{
+  display:flex; flex-wrap:wrap; gap:var(--smd-space-8); margin:var(--smd-space-12) 0 0;
+}
+html body #miOverlay#miOverlay .ml-mini-btn{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12); display:inline-flex; align-items:center;
+  gap:var(--smd-space-4); border:1px solid var(--ddi-line); border-radius:10px;
+  background:transparent !important; box-shadow:none !important;
+  font-family:inherit; font-size:13px; line-height:16px; font-weight:600; color:var(--ddi-ink); cursor:pointer;
+}
+html body #miOverlay#miOverlay .ml-mini-btn-primary{
+  border-color:transparent; background:var(--ddi-teal-soft) !important; color:var(--ddi-teal);
+}
+html body #miOverlay#miOverlay .ml-rows{ margin-top:var(--smd-space-8); border-top:1px solid var(--ddi-line); }
+html body #miOverlay#miOverlay .ml-row, html body #miOverlay#miOverlay .ml-row-grouped{
+  background:transparent !important; backdrop-filter:none !important; box-shadow:none !important;
+  border:0; border-bottom:1px solid var(--ddi-line); border-radius:0;
+  padding:var(--smd-space-12) 0; min-height:56px;
+}
+html body #miOverlay#miOverlay .ml-row-title{ font-size:15px; line-height:22px; font-weight:600; color:var(--ddi-ink); }
+html body #miOverlay#miOverlay .ml-row-line{ margin-top:2px; font-size:13px; line-height:18px; color:var(--ddi-sub); }
+html body #miOverlay#miOverlay .ml-icon-btn{
+  min-width:var(--smd-touch); min-height:var(--smd-touch); border:0; border-radius:10px;
+  background:transparent !important; box-shadow:none !important; color:var(--ddi-sub);
+}
+/* reviews: ruled list under the panel, no card-on-card */
+html body #miOverlay#miOverlay .ml-aside-card{
+  margin-top:var(--smd-space-24); padding:0; background:transparent !important;
+  backdrop-filter:none !important; border:0; border-radius:0; box-shadow:none !important;
+}
+html body #miOverlay#miOverlay .ml-aside-title{
+  margin:0 0 var(--smd-space-4); font-size:12px; line-height:16px; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--ddi-sub);
+}
+html body #miOverlay#miOverlay .ml-review-list{ display:block; border-top:1px solid var(--ddi-line); }
+html body #miOverlay#miOverlay .ml-review-chip{
+  display:block; padding:var(--smd-space-8) 0; border:0; border-bottom:1px solid var(--ddi-line);
+  border-radius:0; background:none !important; font-size:13px; line-height:18px; font-weight:500; color:var(--ddi-ink);
+}
+html body #miOverlay#miOverlay .ml-aside-note{
+  margin-top:var(--smd-space-12); font-size:12px; line-height:16px; color:var(--ddi-faint);
+}
+/* footer: integrated hairline bar, quiet disabled, teal enabled */
 html body #miOverlay#miOverlay .ml-footer{
+  background:var(--ddi-bg) !important; backdrop-filter:none !important;
+  border-top:1px solid var(--ddi-line); box-shadow:none !important;
   padding:var(--smd-space-12) var(--smd-margin-screen)
           calc(var(--smd-space-12) + env(safe-area-inset-bottom,0px));
 }
-html body #miOverlay#miOverlay .ml-footer-inner{ max-width:840px; margin:0 auto; }
+html body #miOverlay#miOverlay .ml-footer-inner{ max-width:640px; margin:0 auto; }
 html body #miOverlay#miOverlay .ml-check-btn{
-  height:var(--smd-touch); min-height:var(--smd-touch);
-  padding:0 var(--smd-space-20); border-radius:var(--smd-radius-pill);
-  font-size:15px; line-height:20px;
+  width:100%; height:52px; min-height:52px; padding:0 var(--smd-space-20);
+  border:0; border-radius:12px; background:var(--ddi-teal); color:#ffffff;
+  box-shadow:none !important; font-family:inherit;
+  font-size:15px; line-height:20px; font-weight:700; cursor:pointer;
 }
 html body #miOverlay#miOverlay .ml-check-btn:disabled{
-  background:var(--teal-soft,#e3f1ee); color:var(--teal,#0e6e63);
-  box-shadow:inset 0 0 0 1px var(--teal,#0e6e63); opacity:1;
+  background:var(--ddi-line); color:var(--ddi-faint); box-shadow:none !important; opacity:1; cursor:default;
 }
 html body #miOverlay#miOverlay .ml-footer-hint{
-  margin-top:var(--smd-space-8); font-size:12px; line-height:16px;
+  margin-top:var(--smd-space-8); text-align:center;
+  font-size:12px; line-height:16px; font-weight:400; color:var(--ddi-faint);
 }
-/* iPad / tablet: 24px margins, content capped at 840 and centred,
-   four equal tiles across, CTA a normal primary button (not full-bleed). */
-@media (min-width:600px){
+/* sheets inherit the flat surface */
+html body #miOverlay#miOverlay .ml-sheet{
+  background:var(--ddi-surface) !important; backdrop-filter:none !important; box-shadow:none !important;
+}
+/* iPad: true two-pane — add methods left, your list right */
+@media (min-width:700px){
   html body #miOverlay#miOverlay .ddi-head,
+  html body #miOverlay#miOverlay .ml-footer{
+    padding-left:max(24px,calc((100vw - 1024px)/2));
+    padding-right:max(24px,calc((100vw - 1024px)/2));
+  }
   html body #miOverlay#miOverlay .ddi-advisory{
-    padding-left:max(var(--smd-margin-screen),calc((100vw - 840px)/2));
-    padding-right:max(var(--smd-margin-screen),calc((100vw - 840px)/2));
+    padding-left:max(24px,calc((100vw - 1024px)/2));
+    padding-right:max(24px,calc((100vw - 1024px)/2));
   }
   html body #miOverlay#miOverlay .ml-work{
-    padding:var(--smd-space-24) var(--smd-margin-screen) var(--smd-space-32);
+    max-width:1024px; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    gap:48px; padding:var(--smd-space-32) 24px var(--smd-space-40);
   }
-  html body #miOverlay#miOverlay .ml-action-grid:not(.ml-action-grid-compact){
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-  html body #miOverlay#miOverlay .ml-action-grid:not(.ml-action-grid-compact) .ml-action-t{
-    min-height:44px;
-  }
+  html body #miOverlay#miOverlay .ml-work-populated .ml-aside{ order:0; }
+  html body #miOverlay#miOverlay .ml-empty-title{ font-size:32px; line-height:38px; }
   html body #miOverlay#miOverlay .ml-footer-inner{
-    display:flex; align-items:center; justify-content:flex-end;
-    gap:var(--smd-space-16);
+    max-width:1024px; display:flex; align-items:center; justify-content:flex-end; gap:var(--smd-space-16);
   }
-  html body #miOverlay#miOverlay .ml-check-btn{
-    width:auto; min-width:240px; max-width:360px; flex:0 0 auto;
-  }
-  html body #miOverlay#miOverlay .ml-footer-hint{
-    order:-1; margin-top:0; text-align:right;
-  }
+  html body #miOverlay#miOverlay .ml-check-btn{ width:auto; min-width:260px; flex:0 0 auto; }
+  html body #miOverlay#miOverlay .ml-footer-hint{ order:-1; margin-top:0; text-align:right; }
 }
-@media (min-width:900px){
-  html body #miOverlay#miOverlay .ml-work:not(.ml-work-empty){
-    grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);
-    gap:var(--smd-section-gap);
-  }
-}
-
-
-html body #miOverlay#miOverlay .ml-row{ padding:var(--smd-space-12) var(--smd-card-pad); }
-html body #miOverlay#miOverlay .ml-action-grid-compact .ml-action-card{
-  flex-direction:row; align-items:center; justify-content:center;
-  min-height:var(--smd-touch); height:auto;
-  gap:var(--smd-space-8); padding:var(--smd-space-8) var(--smd-space-12);
-  border-radius:var(--smd-radius-pill);
-}
-html body #miOverlay#miOverlay .ml-action-grid-compact .ml-action-t{ font-size:13px; line-height:16px; }
-html body #miOverlay#miOverlay .ml-action-grid-compact .ml-action-ic svg{ width:16px; height:16px; }
 
 /* ---- Sheets / search / dose form: inputs 48 / r12 / 16px ---- */
 html body #miOverlay#miOverlay .ml-sheet{ border-radius:var(--smd-radius-sheet) var(--smd-radius-sheet) 0 0; }
@@ -4754,3 +4871,75 @@ body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed{ flex-direction:column
 body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed-no{ width:44px; height:44px; font-size:20px; border-radius:14px; }
 body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed-tx b{ font-size:14.5px; overflow-wrap:anywhere; }
 body:not(.dark):not(.v3-dark) #icuRoot.icu-v2 .icu-v7-bed-tx > span{ font-size:12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+/* Drug Interactions flat-surface enforcement (2027-01-02): appearance/mesh
+   layers use :not(#_) specificity + !important; match and exceed them so
+   this screen stays flat solid. Scoped to #miOverlay only. */
+html[data-appearance] body #miOverlay#miOverlay:not(#_):not(#_):not(#_),
+html body #miOverlay#miOverlay:not(#_):not(#_):not(#_){
+  background:var(--ddi-bg,#f7f6f3) !important; background-image:none !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+}
+html[data-appearance] body #miOverlay#miOverlay:not(#_):not(#_) :is(.ddi-head,.ddi-advisory,.ml-action-card,.ml-row,.ml-row-grouped,.ml-aside-card,.ml-footer),
+html body #miOverlay#miOverlay:not(#_):not(#_) :is(.ddi-head,.ddi-advisory,.ml-action-card,.ml-row,.ml-row-grouped,.ml-aside-card,.ml-footer){
+  background:transparent !important; background-image:none !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  box-shadow:none !important;
+}
+html[data-appearance] body #miOverlay#miOverlay:not(#_):not(#_) :is(.ml-search-hero,.ml-list-panel,.ml-sheet),
+html body #miOverlay#miOverlay:not(#_):not(#_) :is(.ml-search-hero,.ml-list-panel,.ml-sheet){
+  background:var(--ddi-surface,#fff) !important; background-image:none !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  box-shadow:none !important;
+}
+html[data-appearance] body #miOverlay#miOverlay:not(#_):not(#_) .ml-footer,
+html body #miOverlay#miOverlay:not(#_):not(#_) .ml-footer{
+  background:var(--ddi-bg,#f7f6f3) !important;
+}
+html[data-appearance] body #miOverlay#miOverlay:not(#_):not(#_) .ml-action-card,
+html body #miOverlay#miOverlay:not(#_):not(#_) .ml-action-card{
+  border:0 !important; border-bottom:1px solid var(--ddi-line,#e4e2dc) !important;
+  border-radius:0 !important;
+}
+
+/* Drug Interactions premium polish pass 2 */
+html body #miOverlay#miOverlay .ddi-head{ border:0 !important; }
+html body #miOverlay#miOverlay .ddi-advisory{
+  border:0 !important; box-shadow:none !important; background:transparent !important;
+  margin-left:calc(var(--smd-touch) - var(--smd-space-12) + var(--smd-space-8));
+  padding-left:var(--smd-margin-screen);
+}
+html body #miOverlay#miOverlay .ml-search-hero{ justify-content:flex-start; }
+html body #miOverlay#miOverlay .ml-action-card.ml-type-one{ margin-top:0; }
+html body #miOverlay#miOverlay .ml-work-empty .ml-aside-card{ display:none; }
+@media (min-width:700px){
+  html body #miOverlay#miOverlay .ml-work-empty .ml-aside-card{ display:block; }
+  html body #miOverlay#miOverlay .ddi-advisory{
+    margin-left:calc(var(--smd-touch) - var(--smd-space-12) + var(--smd-space-8));
+    padding-left:max(24px,calc((100vw - 1024px)/2));
+  }
+}
+
+/* Drug Interactions premium polish pass 3: no boxed advisory/aside */
+html[data-appearance] body #miOverlay#miOverlay:not(#_):not(#_) :is(.ddi-head,.ddi-advisory,.ml-aside-card),
+html body #miOverlay#miOverlay:not(#_):not(#_) :is(.ddi-head,.ddi-advisory,.ml-aside-card){
+  border:0 !important; outline:0 !important; border-radius:0 !important;
+}
+html body #miOverlay#miOverlay .ddi-advisory{
+  margin-left:0; padding:0 var(--smd-margin-screen) 0 calc(var(--smd-margin-screen) + 44px);
+}
+html body #miOverlay#miOverlay .ml-source-badge, html body #miOverlay#miOverlay .ml-conf-badge{
+  background:var(--ddi-teal-soft) !important; color:var(--ddi-teal) !important;
+  border:0 !important; box-shadow:none !important;
+}
+@media (min-width:700px){
+  html body #miOverlay#miOverlay .ddi-advisory{
+    padding-left:calc(max(24px,calc((100vw - 1024px)/2)) + 44px);
+  }
+}
+html[data-appearance] body #miOverlay#miOverlay:not(#_):not(#_) :is(.ml-row,.ml-row-grouped,.ml-rows),
+html body #miOverlay#miOverlay:not(#_):not(#_) :is(.ml-row,.ml-row-grouped,.ml-rows){
+  border:0 !important; border-bottom:1px solid var(--ddi-line,#e4e2dc) !important;
+  border-radius:0 !important; outline:0 !important;
+}
+html body #miOverlay#miOverlay .ml-rows{ border-top:1px solid var(--ddi-line) !important; }

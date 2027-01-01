@@ -264,7 +264,7 @@
         '<button class="ddi-back" id="miClose" aria-label="Back" title="Back">‹</button>'+
         '<div class="ddi-head-titles"><div class="ddi-head-title">Drug Interactions</div>'+
         '<div class="ddi-head-sub">Medication safety check</div></div>'+
-        '<button type="button" class="ddi-patient" id="ddiPatientPill" aria-label="Ward Sync: no patient selected, select patient">No patient</button>'+
+        '<button type="button" class="ddi-patient" id="ddiPatientPill" aria-label="Ward Sync: no patient selected, select patient">Select patient</button>'+
       '</header>'+
       '<div class="ddi-advisory">Clinical decision support: verify with local protocol.</div>'+
       '<div class="ddi-body" id="miBody"></div>';
@@ -285,7 +285,7 @@
     var pill=interactionsRoot&&interactionsRoot.querySelector("#ddiPatientPill"); if(!pill) return;
     var pt=null; try{ pt=window.GHISMEDS&&window.GHISMEDS.getSelectedPatient&&window.GHISMEDS.getSelectedPatient(); }catch(e){}
     if(pt&&pt.patientId){ pill.textContent="● "+ptInitials(pt.name); pill.className="ddi-patient ddi-patient-on"; pill.title="Ward Sync patient selected"; }
-    else { pill.textContent="No patient"; pill.className="ddi-patient"; pill.title=""; }
+    else { pill.textContent="Select patient"; pill.className="ddi-patient"; pill.title=""; }
   }
   function openInteractions(){
     ensureInteractionsRoot();

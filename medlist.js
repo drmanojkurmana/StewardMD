@@ -726,38 +726,41 @@
   // No raw input is shown until an action is tapped.
   function renderActionGrid(container, compact) {
     var grid = el("div", { cls: "ml-action-grid" + (compact ? " ml-action-grid-compact" : "") });
-    function card(cls, ic, t, d, attrs, onClick) {
+    function row(cls, ic, t, d, attrs, onClick) {
       var c = el("button", { cls: "ml-action-card " + cls, attrs: Object.assign({ type: "button" }, attrs || {}) });
       c.appendChild(el("span", { cls: "ml-action-ic", html: ic }));
-      c.appendChild(el("span", { cls: "ml-action-t", text: t }));
-      c.appendChild(el("span", { cls: "ml-action-d", text: d }));
+      var tx = el("span", { cls: "ml-action-tx" });
+      tx.appendChild(el("span", { cls: "ml-action-t", text: t }));
+      tx.appendChild(el("span", { cls: "ml-action-d", text: d }));
+      c.appendChild(tx);
+      c.appendChild(el("span", { cls: "ml-action-chev", text: "\u203a", attrs: { "aria-hidden": "true" } }));
       c.addEventListener("click", onClick);
       grid.appendChild(c);
       return c;
     }
-    card("ml-action-primary", mlIco("search"), "Search Drug Index", "Generic or brand",
-      { "data-ml-open": "index" }, function () { _openAdd = "index"; render(); });
-    card("", mlIco("edit"), "Type / Paste list", "e.g. metformin 500 mg BD",
+    // Hero: search is the primary way in, styled as the field it opens.
+    var hero = el("button", { cls: "ml-search-hero", attrs: { type: "button", "data-ml-open": "index",
+      "aria-label": "Search Drug Index by generic or brand name" } });
+    hero.appendChild(el("span", { cls: "ml-search-hero-ic", html: mlIco("search") }));
+    hero.appendChild(el("span", { cls: "ml-search-hero-t", text: "Search generic or brand name" }));
+    hero.addEventListener("click", function () { _openAdd = "index"; render(); });
+    container.appendChild(hero);
+    row("", mlIco("edit"), "Type / Paste list", "e.g. metformin 500 mg BD",
       { "data-ml-open": "paste" }, function () { _openAdd = "paste"; render(); });
     // Scan = on-device-first AI Vision (native ML Kit OCR) — hide on web.
-    if (window.SMD_IS_NATIVE) card("", mlIco("camera"), "Scan prescription", "Prescription or case sheet",
+    if (window.SMD_IS_NATIVE) row("", mlIco("camera"), "Scan prescription", "Prescription, OPD ticket or case sheet",
       { "data-ml-scan": "1" }, function () { startScan(); });
-    // ONE Ward Sync entry: this tile is the patient-select / chart-import action
-    // (same wardPrimaryAction the old duplicate card button called).
+    // ONE Ward Sync entry: patient-select / chart-import action.
     var ward = wardReadyState();
-    card("", mlIco("hospital"),
+    row("", mlIco("hospital"),
       ward.ready ? "Ward Sync: " + ptInitials(ward.pt.name) : "Ward Sync",
       ward.ready ? "Fetch medication history" : "Select patient, import chart",
       { "data-ml-wardsync-card": "1", "data-ml-wardsync": "1",
         "aria-label": ward.ready ? "Ward Sync: fetch medication history" : "Ward Sync: select patient and import chart" },
       function () { wardPrimaryAction(); });
+    row("ml-type-one", mlIco("plus"), "Type one medicine", "Add a single medicine by name",
+      { "data-ml-open": "manual" }, function () { _openAdd = "manual"; render(); });
     container.appendChild(grid);
-
-    // quick single-medicine typing entry (keeps a data-ml-open='manual' hook)
-    var typeLink = el("button", { cls: "ml-mini-btn ml-type-one", html: mlIco("plus") + " Type one medicine",
-      attrs: { "data-ml-open": "manual", type: "button" }, });
-    typeLink.addEventListener("click", function () { _openAdd = "manual"; render(); });
-    container.appendChild(typeLink);
   }
 
   function wardReadyState() {
@@ -1382,26 +1385,44 @@
       return (m.generic && String(m.generic).trim()) || (m.name && String(m.name).trim()) || (m.raw && String(m.raw).trim());
     }).length;
 
-    var work = el("div", { cls: "ml-work" });
+    var work = el("div", { cls: "ml-work" + (present > 0 ? " ml-work-populated" : " ml-work-empty") });
     var main = el("div", { cls: "ml-main" });
     var aside = el("div", { cls: "ml-aside" });
 
-    if (!list.length && !showUndoRow) {
-      // ---- empty state: heading + action grid (no raw input shown yet) ----
-      var head = el("div", { cls: "ml-empty-head" });
-      head.appendChild(el("div", { cls: "ml-empty-title", text: "Medication list" }));
-      head.appendChild(el("div", { cls: "ml-empty-sub",
-        text: "Choose how to add medicines." }));
-      main.appendChild(head);
-      renderActionGrid(main);
-    } else {
-      // ---- populated list ----
-      var lh = el("div", { cls: "ml-list-head" });
-      var countText = present + " medicine" + (present !== 1 ? "s" : "") + " selected";
-      lh.appendChild(el("div", { cls: "ml-list-count", text: resolved || clinicalList.length ? countText : "Medication list" }));
-      lh.appendChild(el("div", { cls: "ml-list-updated", text: "Last updated just now" }));
-      main.appendChild(lh);
+    // ---- left / first: add medicines (form first) ----
+    var head = el("div", { cls: "ml-empty-head" });
+    head.appendChild(el("div", { cls: "ml-eyebrow", text: "Medication list" }));
+    head.appendChild(el("div", { cls: "ml-empty-title",
+      text: present > 0 ? "Add another medicine" : "What is the patient taking?" }));
+    head.appendChild(el("div", { cls: "ml-empty-sub",
+      text: present > 0 ? "Search, paste, scan or import to build the list."
+                        : "Add at least two medicines to screen for interactions." }));
+    main.appendChild(head);
+    renderActionGrid(main, present > 0);
 
+    // ---- right / second: the list itself, designed even when empty ----
+    var panel = el("section", { cls: "ml-list-panel", attrs: { "aria-label": "Your medication list" } });
+    var lh = el("div", { cls: "ml-list-head" });
+    lh.appendChild(el("div", { cls: "ml-list-count", text: "Your list" }));
+    lh.appendChild(el("div", { cls: "ml-list-badge",
+      text: present + (present === 1 ? " medicine" : " medicines") }));
+    panel.appendChild(lh);
+    // Real progress toward the 2-medicine minimum, never a fake number.
+    var prog = el("div", { cls: "ml-progress", attrs: { "aria-hidden": "true" } });
+    var fill = el("div", { cls: "ml-progress-fill" });
+    fill.style.width = Math.min(100, present * 50) + "%";
+    prog.appendChild(fill);
+    panel.appendChild(prog);
+    panel.appendChild(el("div", { cls: "ml-progress-label",
+      text: present >= 2 ? "Ready to check" : present + " of 2 minimum added" }));
+
+    if (!list.length && !showUndoRow) {
+      var empty = el("div", { cls: "ml-list-empty" });
+      empty.appendChild(el("div", { cls: "ml-list-empty-t", text: "No medicines yet" }));
+      empty.appendChild(el("div", { cls: "ml-list-empty-d",
+        text: "Medicines you add appear here so you can review the list before checking." }));
+      panel.appendChild(empty);
+    } else {
       var actions = el("div", { cls: "ml-list-actions" });
       var addMore = el("button", { cls: "ml-mini-btn ml-mini-btn-primary", html: mlIco("plus") + " Add medicine", attrs: { type: "button", "data-ml-add-more": "1" } });
       addMore.addEventListener("click", function () { _openAdd = "index"; render(); });
@@ -1410,21 +1431,15 @@
       var saveBtn = el("button", { cls: "ml-mini-btn", text: "Save draft", attrs: { type: "button" } });
       saveBtn.addEventListener("click", function () { try { localStorage.setItem("smd_medlist_draft", JSON.stringify(getList())); } catch (_) {} toast("Draft saved"); });
       actions.appendChild(addMore); actions.appendChild(clearBtn); actions.appendChild(saveBtn);
-      main.appendChild(actions);
-
+      panel.appendChild(actions);
       var rows = el("div", { cls: "ml-rows", attrs: { id: "ml-cards" } });
       if (showUndoRow) rows.appendChild(renderMedCard(_lastRemoved.med));
       clinicalList.forEach(function (clinicalMed) { rows.appendChild(renderClinicalMedCard(clinicalMed)); });
-      main.appendChild(rows);
-
-      // "Import more" surfaces the action grid again beneath the list.
-      var moreLabel = el("div", { cls: "ml-search-label", text: "Add more" });
-      main.appendChild(moreLabel);
-      renderActionGrid(main, true);
+      panel.appendChild(rows);
     }
+    aside.appendChild(panel);
+    renderReviewAside(aside);
 
-    if (present > 0) renderReviewAside(aside);
-    else work.classList.add("ml-work-empty");
     work.appendChild(main); work.appendChild(aside);
     if (_checking) work.setAttribute("inert", "");
     _root.appendChild(work);
