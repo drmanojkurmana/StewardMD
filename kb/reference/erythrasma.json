@@ -1,0 +1,214 @@
+{
+  "id": "erythrasma",
+  "name": "Erythrasma",
+  "hyTerms": [
+    "Wood's lamp",
+    "Gram stain of scrapings",
+    "Potassium hydroxide mount",
+    "Culture",
+    "Tinea",
+    "Candidal intertrigo",
+    "Inverse psoriasis",
+    "Pityriasis versicolor",
+    "Seborrhoeic or contact dermatitis",
+    "Topical antibiotic",
+    "Oral macrolide",
+    "Keep folds dry"
+  ],
+  "aliases": [
+    "Corynebacterium minutissimum infection",
+    "intertriginous corynebacterial infection"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infectious disease",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Erythrasma: Pathogenesis and Diagnostic Challenges. Cureus, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Superficial infection of skin folds by Corynebacterium minutissimum",
+      "Red to brown, finely scaling patches in the groin, axilla, under the breast or between the toes, with little or no itch",
+      "Coral-red glow under Wood's lamp is the characteristic clue",
+      "Warmth, sweating, obesity and diabetes favour it",
+      "It is often mistaken for a fungal infection and does not respond to measures aimed only at fungi"
+    ],
+    "pathophysiology": "C. minutissimum is part of normal skin flora. In warm, moist, rubbing skin it multiplies in the outer layer. It produces coproporphyrin III, which gives the coral-red fluorescence under ultraviolet light.",
+    "additionalDifferentials": [
+      "Tinea: Fungal elements on microscopy and no coral-red glow",
+      "Candidal intertrigo: Yeast on microscopy and no coral-red glow",
+      "Inverse psoriasis: Biopsy if in doubt",
+      "Pityriasis versicolor",
+      "Seborrhoeic or contact dermatitis"
+    ],
+    "additionalInvestigations": [
+      "Wood's lamp: Coral-red fluorescence; sensitivity is not firmly established",
+      "Gram stain of scrapings: Gram-positive bacilli",
+      "Potassium hydroxide mount: Excludes dermatophyte or Candida infection",
+      "Culture: Difficult and usually unnecessary"
+    ],
+    "redFlags": [
+      "Spreading warmth, pain or fever suggesting deeper infection",
+      "Widespread or recurrent disease: check for diabetes"
+    ],
+    "prognosis": "Clears with treatment in most cases. Little reliable recurrence data was found.",
+    "pitfalls": [
+      "Repeated antifungal courses without looking under Wood's lamp",
+      "Missing a second infection with fungus or Candida"
+    ],
+    "management": [
+      "Topical antibiotic: Fusidic acid, clindamycin or mupirocin for 7 to 14 days in localised disease",
+      "Oral macrolide: Erythromycin or clarithromycin for extensive or resistant disease",
+      "Keep folds dry: Reduce moisture and friction; address weight and diabetes"
+    ],
+    "references": [
+      "Erythrasma: Pathogenesis and Diagnostic Challenges. Cureus, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11441456"
+    ],
+    "crossLinks": [
+      "dermatophytosis",
+      "superficial_fungal_infections",
+      "tinea_versicolor"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Erythrasma: Pathogenesis and Diagnostic Challenges. Cureus, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11441456"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "erythrasma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Wood's lamp",
+          "cells": [
+            {
+              "text": "Coral-red fluorescence; sensitivity is not firmly established"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gram stain of scrapings",
+          "cells": [
+            {
+              "text": "Gram-positive bacilli"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Potassium hydroxide mount",
+          "cells": [
+            {
+              "text": "Excludes dermatophyte or Candida infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Culture",
+          "cells": [
+            {
+              "text": "Difficult and usually unnecessary"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "erythrasma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Tinea",
+          "cells": [
+            {
+              "text": "Fungal elements on microscopy and no coral-red glow"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Candidal intertrigo",
+          "cells": [
+            {
+              "text": "Yeast on microscopy and no coral-red glow"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inverse psoriasis",
+          "cells": [
+            {
+              "text": "Biopsy if in doubt"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "erythrasma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Topical antibiotic",
+          "cells": [
+            {
+              "text": "Fusidic acid, clindamycin or mupirocin for 7 to 14 days in localised disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral macrolide",
+          "cells": [
+            {
+              "text": "Erythromycin or clarithromycin for extensive or resistant disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Keep folds dry",
+          "cells": [
+            {
+              "text": "Reduce moisture and friction; address weight and diabetes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

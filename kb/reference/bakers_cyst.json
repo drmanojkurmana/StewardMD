@@ -1,0 +1,225 @@
+{
+  "id": "bakers_cyst",
+  "name": "Baker cyst (popliteal cyst)",
+  "hyTerms": [
+    "Duplex ultrasound",
+    "MRI",
+    "Knee radiograph",
+    "Deep vein thrombosis",
+    "Popliteal artery aneurysm",
+    "Muscle tear",
+    "Cellulitis",
+    "Soft tissue tumour",
+    "Conservative care",
+    "Treat the knee condition",
+    "Ultrasound-guided aspiration with steroid",
+    "Arthroscopy",
+    "Open excision",
+    "Emergency fasciotomy"
+  ],
+  "aliases": [
+    "Baker's cyst",
+    "popliteal cyst",
+    "ruptured Baker cyst",
+    "gastrocnemius-semimembranosus bursa cyst"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "Orthopaedics / Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ruptured Baker's Cyst Demystified. Cureus, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Joint fluid distends the bursa between the medial head of gastrocnemius and semimembranosus, behind the knee",
+      "Up to 94 percent in adults go with a problem inside the knee, such as a meniscal tear, cartilage damage or arthritis",
+      "Rupture causes sudden calf pain and swelling that closely mimics deep vein thrombosis",
+      "A crescent-shaped bruise below the medial ankle suggests rupture but is not always present",
+      "Use duplex ultrasound first, mainly to exclude thrombosis"
+    ],
+    "pathophysiology": "The bursa connects with the knee through an opening in the back of the capsule that acts as a one-way valve. When the knee makes excess fluid, it is pumped into the bursa. A rapid rise in pressure can burst the cyst, and synovial fluid then tracks down the calf.",
+    "additionalDifferentials": [
+      "Deep vein thrombosis: Clot on duplex ultrasound; can look identical",
+      "Popliteal artery aneurysm",
+      "Muscle tear",
+      "Cellulitis",
+      "Soft tissue tumour"
+    ],
+    "additionalInvestigations": [
+      "Duplex ultrasound: Excludes deep vein thrombosis and shows the cyst or fluid tracking down the calf",
+      "MRI: Best test when ultrasound is unclear; shows the rupture and the joint problem",
+      "Knee radiograph: Degenerative change"
+    ],
+    "redFlags": [
+      "Severe or increasing calf pain with tightness or numbness: compartment syndrome",
+      "Hot swollen knee with fever",
+      "Pulsatile swelling",
+      "Leg swelling with breathlessness"
+    ],
+    "prognosis": "Symptoms after rupture usually improve over 4 to 12 weeks. Recurrence is common if the underlying knee problem is not treated.",
+    "pitfalls": [
+      "Starting anticoagulation for presumed thrombosis without imaging",
+      "Assuming a known cyst excludes thrombosis",
+      "Removing the cyst without treating the joint"
+    ],
+    "management": [
+      "Conservative care: Rest, ice, compression, elevation and a short NSAID course if safe",
+      "Treat the knee condition: The key to preventing return",
+      "Ultrasound-guided aspiration with steroid: For persistent symptoms; evidence is limited",
+      "Arthroscopy: Treats joint damage and widens the valve opening",
+      "Open excision: Used less often because of recurrence",
+      "Emergency fasciotomy: For compartment syndrome"
+    ],
+    "references": [
+      "Ruptured Baker's Cyst Demystified. Cureus, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC12810733/"
+    ],
+    "crossLinks": [
+      "dvt",
+      "osteoarthritis",
+      "rheumatoid",
+      "popliteal_artery_aneurysm",
+      "meniscal_tear"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ruptured Baker's Cyst Demystified. Cureus, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12810733/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bakers_cyst-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Duplex ultrasound",
+          "cells": [
+            {
+              "text": "Excludes deep vein thrombosis and shows the cyst or fluid tracking down the calf"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Best test when ultrasound is unclear; shows the rupture and the joint problem"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Knee radiograph",
+          "cells": [
+            {
+              "text": "Degenerative change"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bakers_cyst-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Deep vein thrombosis",
+          "cells": [
+            {
+              "text": "Clot on duplex ultrasound; can look identical"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bakers_cyst-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Conservative care",
+          "cells": [
+            {
+              "text": "Rest, ice, compression, elevation and a short NSAID course if safe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the knee condition",
+          "cells": [
+            {
+              "text": "The key to preventing return"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound-guided aspiration with steroid",
+          "cells": [
+            {
+              "text": "For persistent symptoms; evidence is limited"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Arthroscopy",
+          "cells": [
+            {
+              "text": "Treats joint damage and widens the valve opening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Open excision",
+          "cells": [
+            {
+              "text": "Used less often because of recurrence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Emergency fasciotomy",
+          "cells": [
+            {
+              "text": "For compartment syndrome"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

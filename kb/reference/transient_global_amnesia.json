@@ -1,0 +1,246 @@
+{
+  "id": "transient_global_amnesia",
+  "name": "Transient global amnesia",
+  "hyTerms": [
+    "Neurological and cognitive examination",
+    "Blood glucose",
+    "MRI with diffusion",
+    "EEG",
+    "Transient epileptic amnesia",
+    "Posterior circulation stroke",
+    "Hypoglycaemia or intoxication",
+    "Head injury",
+    "Observe",
+    "Reassure patient and family",
+    "Urgent imaging",
+    "No specific drug treatment",
+    "Manage vascular risk factors"
+  ],
+  "aliases": [
+    "amnesic episode"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Guideline Transient Global Amnesia of the German Society of Neurology, S1. Neurological Research and Practice, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden inability to form new memories, lasting 1 to 24 hours and averaging 6 to 8 hours",
+      "The person knows who they are, is alert, and repeats the same questions",
+      "About 75 percent are aged 50 to 70; onset under 50 is rare and should prompt another look",
+      "Exertion, emotional stress or straining comes before up to 85 percent of attacks",
+      "It does not raise the risk of stroke or dementia"
+    ],
+    "pathophysiology": "The hippocampus stops storing new information for a few hours. Small, short-lived changes in the CA1 region can be seen on diffusion MRI a day or more after onset. The cause is unknown, and there is no convincing evidence that emboli are responsible.",
+    "additionalDifferentials": [
+      "Transient epileptic amnesia: Shorter and more frequent attacks, more than 3 a year, with EEG abnormality and response to antiseizure medicine",
+      "Posterior circulation stroke: Focal signs or infarct involving the hippocampus",
+      "Hypoglycaemia or intoxication: History and blood tests",
+      "Head injury: History or signs of trauma"
+    ],
+    "additionalInvestigations": [
+      "Neurological and cognitive examination: No focal deficit and personal identity preserved",
+      "Blood glucose: Excludes hypoglycaemia",
+      "MRI with diffusion: Most sensitive 24 to 72 hours after onset: tiny hippocampal lesions, though a normal scan does not exclude it",
+      "EEG: When attacks are brief or frequent, to look for epilepsy"
+    ],
+    "redFlags": [
+      "Any focal neurological sign",
+      "Severe headache, vomiting, fever, drowsiness or confusion",
+      "Memory not recovered after 24 hours",
+      "Age under 50",
+      "Loss of personal identity"
+    ],
+    "prognosis": "Excellent. Memory returns within 24 hours apart from a permanent gap for the episode. Recurrence is reported in 12 to 27 percent.",
+    "pitfalls": [
+      "Treating it as a transient ischaemic attack once criteria are met",
+      "Accepting the diagnosis when there are focal signs",
+      "Relying on an MRI done in the first hours"
+    ],
+    "management": [
+      "Observe: For at least 24 hours or until memory returns, especially if nobody can stay with the patient",
+      "Reassure patient and family: Benign condition with a low chance of repeat",
+      "Urgent imaging: If the picture is atypical",
+      "No specific drug treatment: None is supported by evidence",
+      "Manage vascular risk factors: As for anyone else"
+    ],
+    "references": [
+      "Guideline Transient Global Amnesia of the German Society of Neurology, S1. Neurological Research and Practice, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10116751/"
+    ],
+    "crossLinks": [
+      "tia",
+      "seizure_epilepsy",
+      "ischemic_stroke"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Guideline Transient Global Amnesia of the German Society of Neurology, S1. Neurological Research and Practice, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10116751/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "transient_global_amnesia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Neurological and cognitive examination",
+          "cells": [
+            {
+              "text": "No focal deficit and personal identity preserved"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood glucose",
+          "cells": [
+            {
+              "text": "Excludes hypoglycaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI with diffusion",
+          "cells": [
+            {
+              "text": "Most sensitive 24 to 72 hours after onset: tiny hippocampal lesions, though a normal scan does not exclude it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "When attacks are brief or frequent, to look for epilepsy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "transient_global_amnesia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Transient epileptic amnesia",
+          "cells": [
+            {
+              "text": "Shorter and more frequent attacks, more than 3 a year, with EEG abnormality and response to antiseizure medicine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Posterior circulation stroke",
+          "cells": [
+            {
+              "text": "Focal signs or infarct involving the hippocampus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hypoglycaemia or intoxication",
+          "cells": [
+            {
+              "text": "History and blood tests"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Head injury",
+          "cells": [
+            {
+              "text": "History or signs of trauma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "transient_global_amnesia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Observe",
+          "cells": [
+            {
+              "text": "For at least 24 hours or until memory returns, especially if nobody can stay with the patient"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reassure patient and family",
+          "cells": [
+            {
+              "text": "Benign condition with a low chance of repeat"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent imaging",
+          "cells": [
+            {
+              "text": "If the picture is atypical"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No specific drug treatment",
+          "cells": [
+            {
+              "text": "None is supported by evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Manage vascular risk factors",
+          "cells": [
+            {
+              "text": "As for anyone else"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "postherpetic_neuralgia",
+  "name": "Postherpetic neuralgia",
+  "hyTerms": [
+    "Clinical diagnosis",
+    "Sensory examination",
+    "Screen for mood, sleep and function",
+    "Nerve root compression",
+    "Trigeminal neuralgia",
+    "Diabetic or other neuropathy",
+    "Gabapentin or pregabalin",
+    "Tricyclic antidepressant",
+    "Lidocaine 5 percent patch",
+    "Capsaicin 8 percent patch",
+    "Duloxetine",
+    "Botulinum toxin or pulsed radiofrequency",
+    "Low-dose opioid",
+    "Antiviral treatment of shingles"
+  ],
+  "aliases": [
+    "PHN",
+    "post-herpetic neuralgia",
+    "post-shingles pain",
+    "neuropathic pain after herpes zoster"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Pain",
+  "specialty": "Neurology / Pain Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Postherpetic Neuralgia: Mechanisms, Risk Factors, and Stratified Management. CNS Neuroscience & Therapeutics, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Pain in the affected dermatome that lasts at least 90 days after the shingles rash began",
+      "It follows 5 to more than 30 percent of shingles cases, and risk climbs steeply with age",
+      "Severe early pain, a severe or widespread rash, diabetes, smoking, immunosuppression and antiviral treatment started after 3 days all raise the risk",
+      "Pain may be burning, or provoked by light touch or heat, sometimes with numbness",
+      "Fewer than half of patients get 50 percent relief from any one medicine, so set expectations early"
+    ],
+    "pathophysiology": "Varicella-zoster virus reactivates in a sensory ganglion and damages nerve fibres. Injured fibres become overexcitable and spinal pain pathways become sensitised, so pain continues after the skin heals. Some patients mainly have irritable surviving nerves, others mainly have sensory loss.",
+    "additionalDifferentials": [
+      "Nerve root compression",
+      "Trigeminal neuralgia",
+      "Diabetic or other neuropathy"
+    ],
+    "additionalInvestigations": [
+      "Clinical diagnosis: Dermatomal pain 90 days or more after a zoster rash",
+      "Sensory examination: Allodynia, heat hyperalgesia or sensory loss",
+      "Screen for mood, sleep and function: Anxiety and depression are common"
+    ],
+    "redFlags": [
+      "Suicidal thoughts",
+      "New weakness, sphincter disturbance or spreading sensory loss",
+      "Eye pain or redness after ophthalmic zoster"
+    ],
+    "prognosis": "Pain may last months to years and occasionally more than a decade.",
+    "pitfalls": [
+      "Delaying pain relief during acute shingles",
+      "Starting an opioid early",
+      "Ignoring drowsiness and dizziness from gabapentinoids",
+      "Starting a tricyclic in an older adult without an ECG"
+    ],
+    "management": [
+      "Gabapentin or pregabalin: First-line option",
+      "Tricyclic antidepressant: Effective; nortriptyline or desipramine may be better tolerated than amitriptyline in older adults, after a baseline ECG",
+      "Lidocaine 5 percent patch: First-line option for localised pain",
+      "Capsaicin 8 percent patch: Single clinic application",
+      "Duloxetine: Evidence comes from neuropathic pain in general",
+      "Botulinum toxin or pulsed radiofrequency: Second line, in specialist care",
+      "Low-dose opioid: Third line only",
+      "Antiviral treatment of shingles: Start within 72 hours of the rash, with early pain control",
+      "Zoster vaccination: The live vaccine cut postherpetic neuralgia by 66.5 percent in a trial of adults aged 60 and over; live vaccine is contraindicated in pregnancy and immunosuppression. Follow current vaccine advice"
+    ],
+    "references": [
+      "Postherpetic Neuralgia: Mechanisms, Risk Factors, and Stratified Management. CNS Neuroscience & Therapeutics, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13317692/",
+      "Herpes Zoster and Postherpetic Neuralgia: Practical Consideration for Prevention and Treatment. Korean Journal of Pain, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4500781/"
+    ],
+    "crossLinks": [
+      "varicella_zoster",
+      "trigeminal_neuralgia_bell_s_palsy",
+      "herpes_zoster_ophthalmicus"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Postherpetic Neuralgia: Mechanisms, Risk Factors, and Stratified Management. CNS Neuroscience & Therapeutics, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13317692/"
+    },
+    {
+      "id": "c2",
+      "label": "Herpes Zoster and Postherpetic Neuralgia: Practical Consideration for Prevention and Treatment. Korean Journal of Pain, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4500781/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "postherpetic_neuralgia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical diagnosis",
+          "cells": [
+            {
+              "text": "Dermatomal pain 90 days or more after a zoster rash"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sensory examination",
+          "cells": [
+            {
+              "text": "Allodynia, heat hyperalgesia or sensory loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for mood, sleep and function",
+          "cells": [
+            {
+              "text": "Anxiety and depression are common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "postherpetic_neuralgia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Gabapentin or pregabalin",
+          "cells": [
+            {
+              "text": "First-line option"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tricyclic antidepressant",
+          "cells": [
+            {
+              "text": "Effective; nortriptyline or desipramine may be better tolerated than amitriptyline in older adults, after a baseline ECG"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Lidocaine 5 percent patch",
+          "cells": [
+            {
+              "text": "First-line option for localised pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Capsaicin 8 percent patch",
+          "cells": [
+            {
+              "text": "Single clinic application"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Duloxetine",
+          "cells": [
+            {
+              "text": "Evidence comes from neuropathic pain in general"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Botulinum toxin or pulsed radiofrequency",
+          "cells": [
+            {
+              "text": "Second line, in specialist care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Low-dose opioid",
+          "cells": [
+            {
+              "text": "Third line only"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiviral treatment of shingles",
+          "cells": [
+            {
+              "text": "Start within 72 hours of the rash, with early pain control"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Zoster vaccination",
+          "cells": [
+            {
+              "text": "The live vaccine cut postherpetic neuralgia by 66.5 percent in a trial of adults aged 60 and over; live vaccine is contraindicated in pregnancy and immunosuppression. Follow current vaccine advice"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

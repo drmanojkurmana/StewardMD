@@ -8,7 +8,7 @@
   "use strict";
   var D = G.document; if (!D) return;
   if (G.LIVING_EXAM) { G.LIVING_EXAM.hook(); return; }
-  var V = "lf1", BASE = G.SMD_LIVING_BASE || "/", BOTH = ["R", "L"], M = null, N = null;
+  var V = "lf2", BASE = G.SMD_LIVING_BASE || "/", BOTH = ["R", "L"], M = null, N = null;
   function T(en, hi) { return { en: en, hi: hi }; }
   function on() { try { return G.localStorage.getItem("smd_livingface") !== "0"; } catch (e) { return true; } }
   function reduced() { try { return G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }

@@ -5,7 +5,7 @@
    Flag: smd_anatoscale (default ON; ?anatoscale=0 or localStorage smd_anatoscale = "0" disables). */
 (function (G) {
   "use strict";
-  var V = "as12";
+  var V = "as13-removed-ui";
   var loading = null;
 
   function enabled() {

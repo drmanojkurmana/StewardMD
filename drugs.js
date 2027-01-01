@@ -261,15 +261,19 @@
     // then a thin advisory line, then the workspace body owned by MEDLIST.mount.
     interactionsRoot.innerHTML=
       '<header class="ddi-head">'+
-        '<button class="ddi-back" id="miClose" aria-label="Back" title="Back">‹</button>'+
+        '<button class="ddi-back" id="miClose" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>'+
         '<div class="ddi-head-titles"><div class="ddi-head-title">Drug Interactions</div>'+
         '<div class="ddi-head-sub">Medication safety check</div></div>'+
-        '<div class="ddi-patient" id="ddiPatientPill">No patient selected</div>'+
+        '<button type="button" class="ddi-patient" id="ddiPatientPill" aria-label="Ward Sync: no patient selected, select patient">Select patient</button>'+
       '</header>'+
-      '<div class="ddi-advisory">Clinical decision support: verify important decisions with local protocol.</div>'+
+      '<div class="ddi-advisory">Clinical decision support: verify with local protocol.</div>'+
       '<div class="ddi-body" id="miBody"></div>';
     document.body.appendChild(interactionsRoot);
     interactionsRoot.querySelector("#miClose").addEventListener("click", closeInteractions);
+    interactionsRoot.querySelector("#ddiPatientPill").addEventListener("click", function(){
+      try { if (window.openGHIS) { window.openGHIS(); return; } } catch(e){}
+      if (window.toast) window.toast("Open Ward Sync from the menu to pick a patient.");
+    });
     return interactionsRoot;
   }
   function ptInitials(name){
@@ -281,7 +285,7 @@
     var pill=interactionsRoot&&interactionsRoot.querySelector("#ddiPatientPill"); if(!pill) return;
     var pt=null; try{ pt=window.GHISMEDS&&window.GHISMEDS.getSelectedPatient&&window.GHISMEDS.getSelectedPatient(); }catch(e){}
     if(pt&&pt.patientId){ pill.textContent="● "+ptInitials(pt.name); pill.className="ddi-patient ddi-patient-on"; pill.title="Ward Sync patient selected"; }
-    else { pill.textContent="No patient selected"; pill.className="ddi-patient"; pill.title=""; }
+    else { pill.textContent="Select patient"; pill.className="ddi-patient"; pill.title=""; }
   }
   function openInteractions(){
     ensureInteractionsRoot();

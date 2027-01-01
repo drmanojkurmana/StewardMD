@@ -1,0 +1,233 @@
+{
+  "id": "wellens_syndrome",
+  "name": "Wellens syndrome",
+  "hyTerms": [
+    "Serial 12-lead ECGs",
+    "Troponin",
+    "Coronary angiography",
+    "Echocardiography",
+    "Left ventricular hypertrophy",
+    "Right bundle branch block",
+    "Hypertrophic cardiomyopathy",
+    "Pulmonary embolism",
+    "Cocaine-related coronary spasm",
+    "Myocardial bridging or takotsubo cardiomyopathy",
+    "Urgent cardiology referral",
+    "Treat as acute coronary syndrome",
+    "Monitored bed",
+    "Coronary angiography and revascularisation"
+  ],
+  "aliases": [
+    "Wellens' syndrome",
+    "Wellens sign",
+    "LAD coronary T-wave syndrome",
+    "LAD T-wave inversion syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular",
+  "specialty": "Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Wellens Syndrome. StatPearls (last updated 31 July 2023)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "An ECG pattern seen when the patient is free of pain: biphasic or deeply inverted T waves in V2 and V3 after recent angina",
+      "It signals critical narrowing of the proximal left anterior descending artery and should be treated as a pre-infarction state",
+      "Type A, biphasic T waves, makes up about 25 percent; type B, deep symmetrical inversion, about 75 percent. Type A can evolve into type B",
+      "Supporting criteria are an isoelectric ST segment or less than 1 mm of elevation, preserved R-wave progression and no precordial Q waves",
+      "Troponin is usually normal or only slightly raised, so a normal result does not make the patient safe",
+      "Stress testing should be avoided because it can precipitate infarction and sudden death"
+    ],
+    "pathophysiology": "The usual explanation is transient obstruction of the left anterior descending artery, most often from plaque rupture, with clot lysis before infarction is complete. The T-wave change appears as the artery reopens, and may reflect coronary spasm, stunned myocardium or oedema from repeated ischaemia and reperfusion. If the artery closes again, the T waves may appear to normalise or the ST segment may rise.",
+    "additionalDifferentials": [
+      "Raised intracranial pressure or other central nervous system injury",
+      "Left ventricular hypertrophy",
+      "Right bundle branch block",
+      "Hypertrophic cardiomyopathy",
+      "Pulmonary embolism",
+      "Cocaine-related coronary spasm: Produces a pseudo-Wellens pattern through vasospasm",
+      "Myocardial bridging or takotsubo cardiomyopathy: Recognised pseudo-Wellens mimics"
+    ],
+    "additionalInvestigations": [
+      "Serial 12-lead ECGs: T-wave change in V2 and V3, sometimes V1 to V6, persisting for hours to weeks when pain-free",
+      "Troponin: Normal or slightly raised",
+      "Coronary angiography: Significant proximal LAD narrowing",
+      "Echocardiography: Wall motion and ejection fraction can be normal, as in the reported case"
+    ],
+    "redFlags": [
+      "Return of chest pain",
+      "T waves that become upright during pain (pseudo-normalisation)",
+      "New ST elevation",
+      "Any plan to send the patient for a stress test"
+    ],
+    "prognosis": "In the early studies about three-quarters of patients managed without revascularisation developed anterior infarction within weeks. Outcome is good when the artery is opened promptly.",
+    "pitfalls": [
+      "Being reassured by absent pain and a normal troponin",
+      "Recording only one ECG",
+      "Ordering an exercise or pharmacological stress test",
+      "Giving beta-blockers to a patient whose picture is due to cocaine"
+    ],
+    "management": [
+      "Urgent cardiology referral: As soon as the pattern is recognised or suspected",
+      "Treat as acute coronary syndrome: Aspirin, heparin, nitrates and, if not hypotensive, a beta-blocker until catheterisation",
+      "Monitored bed: Intensive care and urgent catheterisation if symptomatic",
+      "Coronary angiography and revascularisation: Percutaneous intervention is the definitive treatment in most; surgery in selected patients"
+    ],
+    "references": [
+      "Wellens Syndrome. StatPearls (last updated 31 July 2023). https://www.statpearls.com/point-of-care/31330",
+      "Wellens Syndrome. Internal Medicine, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10332972/"
+    ],
+    "crossLinks": [
+      "acs",
+      "takotsubo_cardiomyopathy",
+      "hypertrophic_cardiomyopathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Wellens Syndrome. StatPearls (last updated 31 July 2023)",
+      "kind": "web",
+      "url": "https://www.statpearls.com/point-of-care/31330"
+    },
+    {
+      "id": "c2",
+      "label": "Wellens Syndrome. Internal Medicine, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10332972/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "wellens_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Serial 12-lead ECGs",
+          "cells": [
+            {
+              "text": "T-wave change in V2 and V3, sometimes V1 to V6, persisting for hours to weeks when pain-free"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Troponin",
+          "cells": [
+            {
+              "text": "Normal or slightly raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Coronary angiography",
+          "cells": [
+            {
+              "text": "Significant proximal LAD narrowing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiography",
+          "cells": [
+            {
+              "text": "Wall motion and ejection fraction can be normal, as in the reported case"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "wellens_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Cocaine-related coronary spasm",
+          "cells": [
+            {
+              "text": "Produces a pseudo-Wellens pattern through vasospasm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Myocardial bridging or takotsubo cardiomyopathy",
+          "cells": [
+            {
+              "text": "Recognised pseudo-Wellens mimics"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "wellens_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Urgent cardiology referral",
+          "cells": [
+            {
+              "text": "As soon as the pattern is recognised or suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat as acute coronary syndrome",
+          "cells": [
+            {
+              "text": "Aspirin, heparin, nitrates and, if not hypotensive, a beta-blocker until catheterisation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Monitored bed",
+          "cells": [
+            {
+              "text": "Intensive care and urgent catheterisation if symptomatic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Coronary angiography and revascularisation",
+          "cells": [
+            {
+              "text": "Percutaneous intervention is the definitive treatment in most; surgery in selected patients"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

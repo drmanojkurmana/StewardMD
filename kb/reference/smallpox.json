@@ -1,0 +1,275 @@
+{
+  "id": "smallpox",
+  "name": "Smallpox (variola)",
+  "hyTerms": [
+    "CDC risk assessment",
+    "Variola PCR",
+    "Varicella testing",
+    "Clinical photographs and contact history",
+    "Chickenpox",
+    "Mpox",
+    "Disseminated herpes zoster",
+    "Hand, foot and mouth disease",
+    "Erythema multiforme or Stevens-Johnson syndrome",
+    "Molluscum contagiosum",
+    "Isolate at once",
+    "Call public health immediately",
+    "Supportive care",
+    "Tecovirimat or brincidofovir"
+  ],
+  "aliases": [
+    "variola",
+    "variola major",
+    "variola virus infection"
+  ],
+  "class": "infective",
+  "system": "Infectious Diseases",
+  "specialty": "Infectious Diseases / Public Health",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Smallpox: Diagnosis and Evaluation. CDC (25 October 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Eradicated: the last natural case was in 1977. Any suspected case is a public health emergency",
+      "High fever and prostration for 1 to 4 days come before the rash",
+      "Lesions are deep, firm, round and all at the same stage on any one part of the body",
+      "Rash is densest on the face and the ends of the limbs, and may affect palms and soles",
+      "Chickenpox is the usual mimic, and mpox causes swollen lymph nodes, which smallpox does not"
+    ],
+    "pathophysiology": "Variola virus is an orthopoxvirus. After the febrile prodrome, lesions appear first in the mouth, on the face or on the forearms. They progress slowly from macules to papules to pustules, each stage lasting 1 to 2 days.",
+    "additionalDifferentials": [
+      "Chickenpox: Little or no prodrome in children; lesions at different stages",
+      "Mpox: Lymph node swelling; exposure history",
+      "Disseminated herpes zoster: Often starts in one dermatome; older or immunocompromised",
+      "Hand, foot and mouth disease: Mild illness, peripheral rash",
+      "Erythema multiforme or Stevens-Johnson syndrome: Target lesions or mucosal involvement",
+      "Molluscum contagiosum: Small umbilicated lesions in a well person"
+    ],
+    "additionalInvestigations": [
+      "CDC risk assessment: High risk: febrile prodrome, classic lesions and same stage of development together",
+      "Variola PCR: Only in designated laboratories after public health advice; confirmed by a national reference laboratory",
+      "Varicella testing: When risk is low or moderate",
+      "Clinical photographs and contact history: Support rapid expert review"
+    ],
+    "redFlags": [
+      "All three major criteria present",
+      "Several people with the same illness",
+      "Toxic patient with a uniform pustular rash",
+      "Laboratory exposure to orthopoxvirus"
+    ],
+    "prognosis": "No modern treatment outcome data exist, because the antivirals were approved on animal evidence. Early vaccination after exposure can prevent or lessen illness.",
+    "pitfalls": [
+      "Sending routine samples before public health advice",
+      "Leaving the patient in a waiting area",
+      "Assuming chickenpox in an adult with a severe prodrome"
+    ],
+    "management": [
+      "Isolate at once: Airborne isolation room, with fitted respirator, gloves and gown for staff",
+      "Call public health immediately: Local or national authority",
+      "Supportive care: Mainstay of treatment",
+      "Tecovirimat or brincidofovir: Approved in the United States on animal data; supply is through public health",
+      "Vaccinate contacts: Best within 2 to 3 days of exposure and still useful within the first week"
+    ],
+    "references": [
+      "Smallpox: Diagnosis and Evaluation. CDC (25 October 2024). https://www.cdc.gov/smallpox/hcp/diagnosis-testing/index.html",
+      "Clinical Treatment of Smallpox. CDC (23 October 2024). https://www.cdc.gov/smallpox/hcp/clinical-care/index.html"
+    ],
+    "crossLinks": [
+      "monkeypox",
+      "varicella_zoster",
+      "hand_foot_mouth_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Smallpox: Diagnosis and Evaluation. CDC (25 October 2024)",
+      "kind": "web",
+      "url": "https://www.cdc.gov/smallpox/hcp/diagnosis-testing/index.html"
+    },
+    {
+      "id": "c2",
+      "label": "Clinical Treatment of Smallpox. CDC (23 October 2024)",
+      "kind": "web",
+      "url": "https://www.cdc.gov/smallpox/hcp/clinical-care/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "smallpox-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CDC risk assessment",
+          "cells": [
+            {
+              "text": "High risk: febrile prodrome, classic lesions and same stage of development together"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Variola PCR",
+          "cells": [
+            {
+              "text": "Only in designated laboratories after public health advice; confirmed by a national reference laboratory"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Varicella testing",
+          "cells": [
+            {
+              "text": "When risk is low or moderate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clinical photographs and contact history",
+          "cells": [
+            {
+              "text": "Support rapid expert review"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "smallpox-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Chickenpox",
+          "cells": [
+            {
+              "text": "Little or no prodrome in children; lesions at different stages"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mpox",
+          "cells": [
+            {
+              "text": "Lymph node swelling; exposure history"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Disseminated herpes zoster",
+          "cells": [
+            {
+              "text": "Often starts in one dermatome; older or immunocompromised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand, foot and mouth disease",
+          "cells": [
+            {
+              "text": "Mild illness, peripheral rash"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Erythema multiforme or Stevens-Johnson syndrome",
+          "cells": [
+            {
+              "text": "Target lesions or mucosal involvement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Molluscum contagiosum",
+          "cells": [
+            {
+              "text": "Small umbilicated lesions in a well person"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "smallpox-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Isolate at once",
+          "cells": [
+            {
+              "text": "Airborne isolation room, with fitted respirator, gloves and gown for staff"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Call public health immediately",
+          "cells": [
+            {
+              "text": "Local or national authority"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "Mainstay of treatment"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Tecovirimat or brincidofovir",
+          "cells": [
+            {
+              "text": "Approved in the United States on animal data; supply is through public health"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Vaccinate contacts",
+          "cells": [
+            {
+              "text": "Best within 2 to 3 days of exposure and still useful within the first week"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

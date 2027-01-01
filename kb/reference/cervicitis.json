@@ -1,0 +1,280 @@
+{
+  "id": "cervicitis",
+  "name": "Cervicitis",
+  "hyTerms": [
+    "Speculum examination",
+    "NAAT for chlamydia and gonorrhoea",
+    "Tests for trichomonas and bacterial vaginosis",
+    "Mycoplasma genitalium NAAT",
+    "HIV and syphilis tests",
+    "Bimanual examination",
+    "Pelvic inflammatory disease",
+    "Vaginitis",
+    "Cervical dysplasia, polyp or cancer",
+    "Immediate empirical treatment",
+    "Doxycycline",
+    "Add gonorrhoea treatment",
+    "Treat trichomonas or bacterial vaginosis",
+    "Partners"
+  ],
+  "aliases": [
+    "mucopurulent cervicitis",
+    "infective cervicitis",
+    "inflammation of the cervix"
+  ],
+  "class": "infective",
+  "system": "Gynaecology / Infectious disease",
+  "specialty": "Obstetrics and Gynaecology / Sexual Health",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Urethritis and Cervicitis. CDC STI Treatment Guidelines, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Defined by pus-like discharge from the cervical canal, or bleeding when a swab is gently passed through the os",
+      "Often silent; some notice discharge, or bleeding between periods or after sex",
+      "Chlamydia and gonorrhoea are the commonest organisms found, but many cases have no identified cause, especially over the age of 30",
+      "Trichomonas, herpes simplex and Mycoplasma genitalium are other causes",
+      "Always look for pelvic inflammatory disease"
+    ],
+    "pathophysiology": "Infection or irritation inflames the columnar lining of the cervical canal. Chlamydia trachomatis and Neisseria gonorrhoeae may spread upward to cause pelvic inflammatory disease. Bacterial vaginosis and frequent douching may contribute, though evidence is limited.",
+    "additionalDifferentials": [
+      "Pelvic inflammatory disease: Pelvic tenderness, pain or fever",
+      "Vaginitis: Vaginal rather than cervical discharge",
+      "Cervical dysplasia, polyp or cancer: Consider when symptoms persist and tests are negative"
+    ],
+    "additionalInvestigations": [
+      "Speculum examination: Mucopurulent discharge or easily provoked bleeding",
+      "NAAT for chlamydia and gonorrhoea: Vaginal, cervical or urine sample",
+      "Tests for trichomonas and bacterial vaginosis: Wet mount misses about half of trichomonas infections, so use a further test if negative",
+      "Mycoplasma genitalium NAAT: Consider, especially in persistent disease",
+      "HIV and syphilis tests: For all",
+      "Bimanual examination: Tenderness suggests pelvic inflammatory disease"
+    ],
+    "redFlags": [
+      "Pelvic pain or fever",
+      "Pregnancy",
+      "Persistent bleeding after sex",
+      "Visible cervical lesion"
+    ],
+    "prognosis": "Usually resolves when the cause and partners are treated. Management of persistent cervicitis with negative tests is not well defined.",
+    "pitfalls": [
+      "Treating the patient but not partners from the past 60 days",
+      "Accepting a negative wet mount as excluding trichomonas",
+      "Testing for Ureaplasma or group B streptococcus, which is not recommended",
+      "Repeated antibiotics without looking for a non-infectious cause"
+    ],
+    "management": [
+      "Immediate empirical treatment: If aged under 25, new or multiple partners, a partner with infection, or follow-up is uncertain",
+      "Doxycycline: Recommended first choice for 7 days; azithromycin is the alternative",
+      "Add gonorrhoea treatment: When individual or local risk is high",
+      "Treat trichomonas or bacterial vaginosis: If found",
+      "Partners: Test and treat; avoid sex until all are treated",
+      "Retest at 3 months: After chlamydia, gonorrhoea or trichomonas",
+      "Gynaecology referral: For persistent symptoms with negative tests"
+    ],
+    "references": [
+      "Urethritis and Cervicitis. CDC STI Treatment Guidelines, 2021. https://www.cdc.gov/std/treatment-guidelines/urethritis-and-cervicitis.htm"
+    ],
+    "crossLinks": [
+      "gonorrhea",
+      "trichomoniasis",
+      "bacterial_vaginosis",
+      "pelvic_inflammatory_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Urethritis and Cervicitis. CDC STI Treatment Guidelines, 2021",
+      "kind": "web",
+      "url": "https://www.cdc.gov/std/treatment-guidelines/urethritis-and-cervicitis.htm"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cervicitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Speculum examination",
+          "cells": [
+            {
+              "text": "Mucopurulent discharge or easily provoked bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "NAAT for chlamydia and gonorrhoea",
+          "cells": [
+            {
+              "text": "Vaginal, cervical or urine sample"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tests for trichomonas and bacterial vaginosis",
+          "cells": [
+            {
+              "text": "Wet mount misses about half of trichomonas infections, so use a further test if negative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mycoplasma genitalium NAAT",
+          "cells": [
+            {
+              "text": "Consider, especially in persistent disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HIV and syphilis tests",
+          "cells": [
+            {
+              "text": "For all"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bimanual examination",
+          "cells": [
+            {
+              "text": "Tenderness suggests pelvic inflammatory disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cervicitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Pelvic inflammatory disease",
+          "cells": [
+            {
+              "text": "Pelvic tenderness, pain or fever"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vaginitis",
+          "cells": [
+            {
+              "text": "Vaginal rather than cervical discharge"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cervical dysplasia, polyp or cancer",
+          "cells": [
+            {
+              "text": "Consider when symptoms persist and tests are negative"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cervicitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Immediate empirical treatment",
+          "cells": [
+            {
+              "text": "If aged under 25, new or multiple partners, a partner with infection, or follow-up is uncertain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Doxycycline",
+          "cells": [
+            {
+              "text": "Recommended first choice for 7 days; azithromycin is the alternative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Add gonorrhoea treatment",
+          "cells": [
+            {
+              "text": "When individual or local risk is high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat trichomonas or bacterial vaginosis",
+          "cells": [
+            {
+              "text": "If found"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Partners",
+          "cells": [
+            {
+              "text": "Test and treat; avoid sex until all are treated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Retest at 3 months",
+          "cells": [
+            {
+              "text": "After chlamydia, gonorrhoea or trichomonas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gynaecology referral",
+          "cells": [
+            {
+              "text": "For persistent symptoms with negative tests"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "id": "furuncle_carbuncle",
+  "name": "Boil, furunculosis and carbuncle",
+  "hyTerms": [
+    "Examination",
+    "Swab for culture",
+    "Check for an underlying condition",
+    "Hidradenitis suppurativa",
+    "Infected epidermoid cyst",
+    "Cutaneous myiasis",
+    "Cleanse and cover",
+    "Incision and drainage",
+    "Oral anti-staphylococcal antibiotic",
+    "Decolonisation for recurrent boils",
+    "Hygiene",
+    "Correct risk factors"
+  ],
+  "aliases": [
+    "furuncle",
+    "boil",
+    "carbuncle",
+    "furunculosis",
+    "staphylococcal boil"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infectious disease",
+  "specialty": "Dermatology / General Practice",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Boils (furunculosis). DermNet (modified 23 May 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A boil is a deep infection of one hair follicle; a carbuncle has several heads",
+      "Staphylococcus aureus is the usual cause, and 10 to 20 percent of people carry it on the skin",
+      "Most patients are healthy, but diabetes, immune deficiency, iron deficiency and smoking increase risk",
+      "A boil usually runs its course in about 10 days",
+      "Recurrent boils call for a swab and treatment of carriage in the patient and sometimes the household"
+    ],
+    "pathophysiology": "Staphylococci carried in the nostrils, armpits, groin or buttock cleft enter a follicle through friction or a small nick. Infection spreads deep around the follicle and may form an abscess or extend into nearby skin as cellulitis.",
+    "additionalDifferentials": [
+      "Hidradenitis suppurativa",
+      "Infected epidermoid cyst",
+      "Cutaneous myiasis"
+    ],
+    "additionalInvestigations": [
+      "Examination: Tender red lump or pustule centred on a follicle; several openings in a carbuncle",
+      "Swab for culture: When boils do not clear or keep returning; looks for resistant staphylococci",
+      "Check for an underlying condition: Diabetes, anaemia, iron deficiency or immune deficiency"
+    ],
+    "redFlags": [
+      "Fever or feeling unwell",
+      "Spreading redness",
+      "Large or fluctuant swelling suggesting an abscess",
+      "Recurrent disease"
+    ],
+    "prognosis": "Most settle within about 10 days. Recurrence is a problem mainly in people who carry S. aureus.",
+    "pitfalls": [
+      "Repeated antibiotic courses without a swab",
+      "Treating the patient but not household carriers",
+      "Missing diabetes"
+    ],
+    "management": [
+      "Cleanse and cover: Antiseptic wash and a dry dressing",
+      "Incision and drainage: Usually enough for a simple fluctuant boil",
+      "Oral anti-staphylococcal antibiotic: For fever, cellulitis, lymphadenitis, difficult sites or failed drainage; usually flucloxacillin. Trials do not show one oral drug to be best",
+      "Decolonisation for recurrent boils: Antiseptic body wash and antiseptic or antibiotic ointment in the nostrils",
+      "Hygiene: Do not share towels; change underclothes and night clothes regularly",
+      "Correct risk factors: Diabetes, iron deficiency, smoking and weight"
+    ],
+    "references": [
+      "Boils (furunculosis). DermNet (modified 23 May 2024). https://dermnetnz.org/topics/boil",
+      "Interventions for bacterial folliculitis and boils (furuncles and carbuncles). Cochrane Database of Systematic Reviews, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8130991/"
+    ],
+    "crossLinks": [
+      "staphylococcus_aureus_mrsa",
+      "CELLULITIS",
+      "hidradenitis_suppurativa"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Boils (furunculosis). DermNet (modified 23 May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/boil"
+    },
+    {
+      "id": "c2",
+      "label": "Interventions for bacterial folliculitis and boils (furuncles and carbuncles). Cochrane Database of Systematic Reviews, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8130991/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "furuncle_carbuncle-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "Tender red lump or pustule centred on a follicle; several openings in a carbuncle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Swab for culture",
+          "cells": [
+            {
+              "text": "When boils do not clear or keep returning; looks for resistant staphylococci"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check for an underlying condition",
+          "cells": [
+            {
+              "text": "Diabetes, anaemia, iron deficiency or immune deficiency"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "furuncle_carbuncle-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cleanse and cover",
+          "cells": [
+            {
+              "text": "Antiseptic wash and a dry dressing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Incision and drainage",
+          "cells": [
+            {
+              "text": "Usually enough for a simple fluctuant boil"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Oral anti-staphylococcal antibiotic",
+          "cells": [
+            {
+              "text": "For fever, cellulitis, lymphadenitis, difficult sites or failed drainage; usually flucloxacillin. Trials do not show one oral drug to be best"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Decolonisation for recurrent boils",
+          "cells": [
+            {
+              "text": "Antiseptic body wash and antiseptic or antibiotic ointment in the nostrils"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hygiene",
+          "cells": [
+            {
+              "text": "Do not share towels; change underclothes and night clothes regularly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Correct risk factors",
+          "cells": [
+            {
+              "text": "Diabetes, iron deficiency, smoking and weight"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

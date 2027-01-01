@@ -1,8 +1,8 @@
 /* The living face: one lifelike head for Neûron, Ophthalmós and Otós. Shape in living-face-geo.mjs, light in living-face-light.mjs.
    Everything a module sets is PLAIN STATE, and right and left are always the PATIENT'S. x of an eye is plus to the patient's right, y is plus up. */
 import * as THREE from './vendor/three/three.module.min.js';
-import { unpack, makeShape } from './living-face-geo.mjs?v=lf1';
-import { LIGHT, SKIN_V, SKIN_F, FULL_V, BLUR_F, MM_F, RELIEF_F } from './living-face-light.mjs?v=lf1';
+import { unpack, makeShape } from './living-face-geo.mjs?v=lf2';
+import { LIGHT, SKIN_V, SKIN_F, FULL_V, BLUR_F, MM_F, RELIEF_F } from './living-face-light.mjs?v=lf2';
 export { THREE };
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, D2 = Math.PI / 180;
 const G3 = THREE.GLSL3, SIDES = ['R', 'L'];
@@ -19,7 +19,7 @@ const STUDIO = [
   { d: [.05, -.62, .80], s: 4, c: [1, .90, .82], k: .16 } // bounce from the shirt
 ];
 
-export const ASSET = { base: new URL('./living-face/', import.meta.url).href, url: (n) => ASSET.base + n + '?v=lf1' };
+export const ASSET = { base: new URL('./living-face/', import.meta.url).href, url: (n) => ASSET.base + n + '?v=lf2' };
 const buf = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.arrayBuffer(); });
 // Pictures come through fetch, so they stay usable in WebGL inside a sandboxed page too.
 const pic = (u, o = {}) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.blob(); }).then((b) => new Promise((ok, no) => { const url = URL.createObjectURL(b), im = new Image(); im.onerror = () => { URL.revokeObjectURL(url); no(new Error('picture ' + u)); }; im.onload = () => { const t = new THREE.Texture(im); t.colorSpace = o.srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = o.wrap || THREE.ClampToEdgeWrapping; t.wrapT = o.wrapT || THREE.ClampToEdgeWrapping; t.anisotropy = o.aniso || 8; t.needsUpdate = true; URL.revokeObjectURL(url); ok(t); }; im.src = url; }));
@@ -63,7 +63,7 @@ export function createStage(o = {}) { // one WebGL picture for every canvas on t
     R.setRenderTarget(null); R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.setClearColor(0, 0); R.clear(); f.before(cam); R.render(f.scene, cam); R.setScissorTest(false);
     const g = canvas.getContext('2d'); g.clearRect(0, 0, w, h); if (look.back) { const q = g.createRadialGradient(w * .5, h * .42, h * .05, w * .5, h * .5, h * .85); q.addColorStop(0, look.back[0]); q.addColorStop(1, look.back[1]); g.fillStyle = q; g.fillRect(0, 0, w, h); } g.drawImage(cv, 0, cv.height - h, w, h, 0, 0, w, h); return cam;
   };
-  me.dispose = () => { me.dead = true; me.faces.forEach((f) => f.dispose()); flat.concat(mm, shadow).forEach((t) => t.dispose()); shadow.depthTexture.dispose(); R.dispose(); R.forceContextLoss(); };
+  me.dispose = () => { me.dead = true; me.faces.slice().forEach((f) => f.dispose()); flat.concat(mm, shadow).forEach((t) => t.dispose()); shadow.depthTexture.dispose(); R.dispose(); R.forceContextLoss(); };
   me.lost = (fn) => cv.addEventListener('webglcontextlost', fn); return me;
 }
 
@@ -77,12 +77,12 @@ export async function createFace(stage, who = 'arjun', o = {}) {
   const PRE = 'precision highp float; precision highp int; precision highp sampler2D;\n';
   const raw = (v, f, u, x) => { const m = new THREE.RawShaderMaterial(Object.assign({ glslVersion: G3, vertexShader: PRE + v, fragmentShader: PRE + f, uniforms: Object.assign({}, U, u) }, x)); trash.push(m); return m; };
   // relief pictures to slopes, once
-  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), qs = new THREE.Scene(); quad.frustumCulled = false; qs.add(quad); const none = new THREE.Camera();
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), qs = new THREE.Scene(); quad.frustumCulled = false; qs.add(quad); const none = new THREE.Camera(); trash.push(quad.geometry);
   function slopes(t, k, wrap) { const w = t.image.width, h = t.image.height, T = new THREE.WebGLRenderTarget(w, h, { type: THREE.UnsignedByteType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, anisotropy: 8 }); if (wrap) T.texture.wrapS = T.texture.wrapT = THREE.RepeatWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; quad.material = raw(FULL_V, RELIEF_F, { tIn: { value: t }, uPx: { value: new THREE.Vector2(1 / w, 1 / h) }, uK: { value: new THREE.Vector4(k[0], k[1], 0, 0) } }, { depthTest: false }); R.setRenderTarget(T); R.render(qs, none); R.setRenderTarget(null); t.dispose(); trash.push(T); return T.texture; }
   const nFace = slopes(hFace, [.62, 2.6]), nHead = slopes(hHead, [.5, 2.2]), nMicro = slopes(tMicro, [.42, 1.6], true), nCrease = slopes(tCrease, [1.1, 3.0]);
 
   /* skin */
-  const geo = new THREE.BufferGeometry(), aP = new THREE.BufferAttribute(g.pos, 3).setUsage(THREE.DynamicDrawUsage), aN = new THREE.BufferAttribute(g.nrm, 3).setUsage(THREE.DynamicDrawUsage), a8 = new Uint8Array(ao), aA = new Uint8Array(g.ids.length * 4); for (let i = 0; i < g.ids.length; i++) for (let k = 0; k < 3; k++) aA[i * 4 + k] = a8[g.ids[i] * 3 + k];
+  const geo = new THREE.BufferGeometry(); trash.push(geo); const aP = new THREE.BufferAttribute(g.pos, 3).setUsage(THREE.DynamicDrawUsage), aN = new THREE.BufferAttribute(g.nrm, 3).setUsage(THREE.DynamicDrawUsage), a8 = new Uint8Array(ao), aA = new Uint8Array(g.ids.length * 4); for (let i = 0; i < g.ids.length; i++) for (let k = 0; k < 3; k++) aA[i * 4 + k] = a8[g.ids[i] * 3 + k];
   geo.setAttribute('position', aP); geo.setAttribute('normal', aN); geo.setAttribute('uv', new THREE.BufferAttribute(g.uv, 2)); const aoA = new THREE.BufferAttribute(aA, 4, true); geo.setAttribute('ao', aoA); geo.setIndex(new THREE.BufferAttribute(g.index, 1));
   const skinU = { uFlat: { value: 0 }, uShut0: { value: 0 }, uShut1: { value: 0 }, tFace: { value: tFace }, tHead: { value: tHead }, tFaceN: { value: nFace }, tHeadN: { value: nHead }, tMicro: { value: nMicro }, tMask: { value: tMask }, tCrease: { value: nCrease }, uCr: { value: [0, 0, 0, 0, 0, 0, 0] }, tB0: { value: stage.flat[1].texture }, tB1: { value: stage.flat[2].texture }, tB2: { value: stage.flat[4].texture }, uTone: { value: V3(1, 1, 1) }, uBump: { value: 1.65 * L.relief }, uDetail: { value: .75 * L.relief }, uUnder: { value: V3(...L.hair).multiplyScalar(2.2) }, uSeed: { value: 0 } };
   const skinMat = raw(SKIN_V, SKIN_F, skinU, { side: THREE.DoubleSide }), flatMat = raw(SKIN_V, '#define TAPS 40\n' + SKIN_F, Object.assign({}, skinU, { tB0: { value: null }, tB1: { value: null }, tB2: { value: null } }), { side: THREE.DoubleSide, depthTest: false }), mmMat = raw(SKIN_V, MM_F, skinU, { side: THREE.DoubleSide, depthTest: false });
@@ -238,7 +238,7 @@ export async function createFace(stage, who = 'arjun', o = {}) {
   };
   me.muscles = (on, strength, hot) => { me.bare = on; last = ''; [skin, parts.teeth.m, parts.gums.m, parts.lac.m].concat(Object.values(hairs)).forEach((m) => { m.visible = !on; }); shirt.visible = !on; muscles.visible = on; if (on) { mus.forEach((m) => { const { s, k } = m.userData; m.material.uniforms.uPow.value = strength ? clamp(strength[s][k], 0, 1) : 1; m.material.uniforms.uHot.value = hot === s + k ? 1 : 0; }); pull(); } SIDES.forEach((s) => { eyes[s].u.uBare.value = on ? 1 : 0; if (on) eyes[s].u.uShade.value = 0; }); me.dirty = !on; };
   me.before = () => { root.updateMatrixWorld(true); SIDES.forEach((s) => { const E = eyes[s]; E.u.uToEye.value.setFromMatrix4(E.m.matrixWorld).transpose(); E.u.uToHead.value.copy(head.matrixWorld).invert().multiply(E.m.matrixWorld); }); };
-  me.dispose = () => trash.forEach((t) => t.dispose && t.dispose());
+  me.dispose = () => { scene.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); trash.forEach((t) => t.dispose && t.dispose()); const i = stage.faces.indexOf(me); if (i >= 0) stage.faces.splice(i, 1); };
   me.set(me.st); stage.faces.push(me); return me;
 }
 export const CAMS = { // looks at the face: width and height that must fit, in cm

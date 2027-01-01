@@ -1,0 +1,283 @@
+{
+  "id": "hepatitis_b",
+  "name": "Hepatitis B virus infection",
+  "hyTerms": [
+    "Hepatitis B surface antigen",
+    "HBV DNA",
+    "ALT",
+    "APRI or transient elastography",
+    "Anti-HDV antibody, then HDV RNA if positive",
+    "HIV test",
+    "HBeAg",
+    "Hepatitis A, C or E",
+    "Hepatitis D co-infection or superinfection",
+    "Drug-induced liver injury",
+    "Autoimmune hepatitis",
+    "Who to treat",
+    "Tenofovir disoproxil fumarate or entecavir",
+    "Tenofovir alafenamide"
+  ],
+  "aliases": [
+    "HBV infection",
+    "hepatitis B",
+    "chronic hepatitis B",
+    "acute hepatitis B",
+    "CHB"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Infectious disease",
+  "specialty": "Hepatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "WHO Guidelines for the Prevention, Diagnosis, Care and Treatment for People with Chronic Hepatitis B Infection, 2024: executive summary",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "About 240 million people live with chronic infection and only about 27 percent know it",
+      "Age at infection decides the outcome: about 95 percent of infected infants become chronic carriers, compared with under 5 percent of adults",
+      "Most new infections cause no symptoms, so diagnosis depends on testing for surface antigen",
+      "Chronic infection can lead to cirrhosis and liver cancer, which cause most of its deaths",
+      "The 2024 WHO guideline widened treatment: under it more than half of people with chronic infection will need an antiviral",
+      "Everyone with surface antigen should also be tested for hepatitis D where possible"
+    ],
+    "pathophysiology": "Hepatitis B spreads from mother to child at birth, through contact with blood or open sores in early childhood, by unsafe injections or sharps and through sex. Infection is usually cleared when acquired in adulthood but tends to persist when acquired in infancy. Years of persistent infection can lead to fibrosis, cirrhosis and hepatocellular carcinoma.",
+    "additionalDifferentials": [
+      "Hepatitis A, C or E: Cannot be told apart by symptoms; needs laboratory tests",
+      "Hepatitis D co-infection or superinfection: Anti-HDV and HDV RNA positive",
+      "Drug-induced liver injury",
+      "Autoimmune hepatitis"
+    ],
+    "additionalInvestigations": [
+      "Hepatitis B surface antigen: Shows current infection; offer to all adults where prevalence is above 2 percent and to every pregnant woman",
+      "HBV DNA: Above 2,000 IU/mL with raised ALT is a reason to treat",
+      "ALT: Persistently raised level supports treatment",
+      "APRI or transient elastography: APRI above 0.5 or stiffness above 7 kPa suggests significant fibrosis",
+      "Anti-HDV antibody, then HDV RNA if positive: Detects hepatitis D",
+      "HIV test: Affects the choice of treatment",
+      "HBeAg: Helps decide on treatment in pregnancy"
+    ],
+    "redFlags": [
+      "Jaundice with confusion or bleeding, suggesting acute liver failure",
+      "Ascites, variceal bleeding or encephalopathy",
+      "Planned immunosuppression or chemotherapy in a person with surface antigen",
+      "Pregnancy with a high viral load"
+    ],
+    "prognosis": "Most adults recover from acute infection. Antiviral treatment of chronic infection slows cirrhosis, lowers the risk of liver cancer and improves survival, but is usually lifelong. Hepatitis B caused an estimated 1.1 million deaths in 2024.",
+    "pitfalls": [
+      "Assuming a person without symptoms does not need staging",
+      "Using raised ALT alone to decide, when fibrosis is enough reason to treat",
+      "Missing hepatitis D",
+      "Forgetting to test and vaccinate household members and partners"
+    ],
+    "management": [
+      "Who to treat: Any one of: significant fibrosis; HBV DNA above 2,000 IU/mL with raised ALT; co-infection, immunosuppression, family history of liver cancer or cirrhosis, other relevant illness; or persistently raised ALT where DNA testing is unavailable",
+      "Tenofovir disoproxil fumarate or entecavir: Preferred first-line tablets",
+      "Tenofovir alafenamide: Where there is kidney disease or osteoporosis, or risk of them",
+      "Pregnancy: Tenofovir when HBV DNA is 200,000 IU/mL or more or HBeAg is positive; WHO also allows treating all surface antigen positive women, preferably from the second trimester",
+      "Acute infection: Supportive care; no specific treatment",
+      "Vaccination: First dose within 24 hours of birth, then two or three more; protection lasts at least 20 years"
+    ],
+    "references": [
+      "WHO Guidelines for the Prevention, Diagnosis, Care and Treatment for People with Chronic Hepatitis B Infection, 2024: executive summary. https://pmc.ncbi.nlm.nih.gov/articles/PMC11462912/",
+      "Hepatitis B fact sheet. World Health Organization (11 December 2026). https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
+    ],
+    "crossLinks": [
+      "hepatitis_d",
+      "chronic_hepatitis",
+      "VIRAL_HEPATITIS",
+      "hepatocellular_carcinoma",
+      "decomp_cirrhosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "WHO Guidelines for the Prevention, Diagnosis, Care and Treatment for People with Chronic Hepatitis B Infection, 2024: executive summary",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462912/"
+    },
+    {
+      "id": "c2",
+      "label": "Hepatitis B fact sheet. World Health Organization (11 December 2026)",
+      "kind": "web",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hepatitis_b-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hepatitis B surface antigen",
+          "cells": [
+            {
+              "text": "Shows current infection; offer to all adults where prevalence is above 2 percent and to every pregnant woman"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "HBV DNA",
+          "cells": [
+            {
+              "text": "Above 2,000 IU/mL with raised ALT is a reason to treat"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ALT",
+          "cells": [
+            {
+              "text": "Persistently raised level supports treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "APRI or transient elastography",
+          "cells": [
+            {
+              "text": "APRI above 0.5 or stiffness above 7 kPa suggests significant fibrosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anti-HDV antibody, then HDV RNA if positive",
+          "cells": [
+            {
+              "text": "Detects hepatitis D"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HIV test",
+          "cells": [
+            {
+              "text": "Affects the choice of treatment"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "HBeAg",
+          "cells": [
+            {
+              "text": "Helps decide on treatment in pregnancy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hepatitis_b-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Hepatitis A, C or E",
+          "cells": [
+            {
+              "text": "Cannot be told apart by symptoms; needs laboratory tests"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Hepatitis D co-infection or superinfection",
+          "cells": [
+            {
+              "text": "Anti-HDV and HDV RNA positive"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hepatitis_b-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Who to treat",
+          "cells": [
+            {
+              "text": "Any one of: significant fibrosis; HBV DNA above 2,000 IU/mL with raised ALT; co-infection, immunosuppression, family history of liver cancer or cirrhosis, other relevant illness; or persistently raised ALT where DNA testing is unavailable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tenofovir disoproxil fumarate or entecavir",
+          "cells": [
+            {
+              "text": "Preferred first-line tablets"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tenofovir alafenamide",
+          "cells": [
+            {
+              "text": "Where there is kidney disease or osteoporosis, or risk of them"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pregnancy",
+          "cells": [
+            {
+              "text": "Tenofovir when HBV DNA is 200,000 IU/mL or more or HBeAg is positive; WHO also allows treating all surface antigen positive women, preferably from the second trimester"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Acute infection",
+          "cells": [
+            {
+              "text": "Supportive care; no specific treatment"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Vaccination",
+          "cells": [
+            {
+              "text": "First dose within 24 hours of birth, then two or three more; protection lasts at least 20 years"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}
