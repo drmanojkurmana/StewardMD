@@ -28,7 +28,7 @@
     { id: "medicine", label: "General Medicine", mbbs: "medicine", group: "medical", ss: "ss-general-medicine" },
     { id: "surgery", label: "General Surgery", mbbs: "surgery", group: "surgical", ss: "ss-general-surgery" },
     { id: "paediatrics", label: "Paediatrics", mbbs: "paediatrics", group: "paediatric" },
-    { id: "obg", label: "Obstetrics & Gynaecology", mbbs: "obstetrics-gynaecology", group: "obs-gynae" },
+    { id: "obg", label: "Obstetrics & Gynaecology", mbbs: "obstetrics-gynaecology", group: "obs-gynae", ss: "ss-obg" },
     { id: "orthopaedics", label: "Orthopaedics", mbbs: "orthopaedics", group: "orthopaedics" },
     { id: "radiology", label: "Radiology", mbbs: "radiology", group: "radio-diagnosis", ss: "ss-radiology" },
     { id: "anaesthesia", label: "Anaesthesia", mbbs: "anaesthesia", group: "anaesthesiology" },
@@ -59,13 +59,13 @@
     "Neurology": "ss-neurology", "Endocrinology": "ss-endocrinology", "Clinical Haematology": "ss-haematology", "Rheumatology": "ss-rheumatology-immunology",
     "Surgical Oncology": "ss-surgical-oncology", "GI Surgery": null, "Urology": "ss-urology", "Neurosurgery": "ss-neurosurgery",
     "CTVS": "ss-ctvs", "Plastic Surgery": "ss-plastic-surgery", "Paediatric Surgery": "ss-paediatric-surgery", "Neonatology": "ss-neonatology",
-    "Paediatric Cardiology": "ss-paediatric-cardiology", "Paediatric Neurology": "ss-paediatric-neurology", "Paediatric Critical Care": "ss-paediatric-critical-care",
+    "Paediatric Cardiology": "ss-paediatric-cardiology", "Paediatric Neurology": "ss-paediatric-neurology", "Paediatric Critical Care": "ss-paediatric-critical-care", "Paediatric Endocrinology": "ss-paediatric-endocrinology",
     "Gynaecologic Oncology": "ss-gynaecological-oncology", "Reproductive Medicine": "ss-reproductive-medicine", "Fetal Medicine": null
   };
   function ssTargets(spec) {
     if (spec === "medicine") return ["Medical Oncology", "Cardiology", "Gastroenterology", "Nephrology", "Neurology", "Endocrinology", "Clinical Haematology", "Rheumatology"];
     if (spec === "surgery") return ["Surgical Oncology", "GI Surgery", "Urology", "Neurosurgery", "CTVS", "Plastic Surgery", "Paediatric Surgery"];
-    if (spec === "paediatrics") return ["Neonatology", "Paediatric Cardiology", "Paediatric Neurology", "Paediatric Critical Care"];
+    if (spec === "paediatrics") return ["Neonatology", "Paediatric Cardiology", "Paediatric Neurology", "Paediatric Critical Care", "Paediatric Endocrinology"];
     if (spec === "obg") return ["Gynaecologic Oncology", "Reproductive Medicine", "Fetal Medicine"];
     return ["Medical Oncology", "Surgical Oncology", "Cardiology", "Neurosurgery", "Urology", "Neonatology"];
   }

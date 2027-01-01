@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-bone-water-metabolism",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Rickets, Calcium Disorders and Posterior Pituitary",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Mineralisation** needs calcium, phosphate, vitamin D action and alkaline phosphatase at the growth plate. Rickets is defective mineralisation in growing bone, causing bowing, widened wrists, delayed dentition, bone pain and short stature. Biochemistry separates nutritional deficiency, phosphate wasting, vitamin D metabolism defects, renal disease and hypophosphatasia, where alkaline phosphatase is paradoxically low.",
+   "say": "Mineralisation needs calcium, phosphate, vitamin D action and alkaline phosphatase at the growth plate. Rickets is defective mineralisation in growing bone, causing bowing, widened wrists, delayed dentition, bone pain and short stature. Biochemistry separates nutritional deficiency, phosphate wasting, vitamin D metabolism defects, renal disease and hypophosphatasia, where alkaline phosphatase is paradoxically low.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Calcium",
+      "Substrate for hydroxyapatite"
+     ],
+     [
+      "Phosphate",
+      "Growth-plate mineralisation"
+     ],
+     [
+      "ALP low",
+      "Think hypophosphatasia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nutritional rickets** follows vitamin D deficiency, low calcium intake or both, with low phosphate, raised alkaline phosphatase, secondary hyperparathyroidism and low or normal calcium. Treatment restores vitamin D and calcium, corrects diet and sunlight risks, and monitors healing biochemistry and radiographs. Deformity usually remodels with growth if metabolic control is achieved early.",
+   "say": "Nutritional rickets follows vitamin D deficiency, low calcium intake or both, with low phosphate, raised alkaline phosphatase, secondary hyperparathyroidism and low or normal calcium. Treatment restores vitamin D and calcium, corrects diet and sunlight risks, and monitors healing biochemistry and radiographs. Deformity usually remodels with growth if metabolic control is achieved early.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pattern"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Monitor"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypophosphataemic rickets** is renal phosphate wasting, often FGF23-mediated as in X-linked hypophosphataemia from PHEX variants. Calcium and PTH are near normal, phosphate remains low, and dental abscesses, enthesopathy and short stature occur. Conventional phosphate and active vitamin D, or burosumab in eligible patients, require renal, dental and orthopaedic surveillance.",
+   "say": "Hypophosphataemic rickets is renal phosphate wasting, often FGF23-mediated as in X-linked hypophosphataemia from PHEX variants. Calcium and PTH are near normal, phosphate remains low, and dental abscesses, enthesopathy and short stature occur. Conventional phosphate and active vitamin D, or burosumab in eligible patients, require renal, dental and orthopaedic surveillance.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "FGF23 high",
+     "points": [
+      "Renal phosphate wasting",
+      "Bowing, dental abscesses, family history"
+     ]
+    },
+    "right": {
+     "title": "Care",
+     "points": [
+      "Metabolic, dental, orthopaedic teams"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Vitamin D-dependent rickets** type 1 is CYP27B1 failure to make calcitriol, so 25-hydroxyvitamin D is normal but active hormone is low. Type 2 is receptor resistance, with very high calcitriol and sometimes alopecia. Recognising the level of defect explains failure of nutritional vitamin D and directs calcitriol, calcium or specialist therapy.",
+   "say": "Vitamin D-dependent rickets type 1 is CYP27B1 failure to make calcitriol, so 25-hydroxyvitamin D is normal but active hormone is low. Type 2 is receptor resistance, with very high calcitriol and sometimes alopecia. Recognising the level of defect explains failure of nutritional vitamin D and directs calcitriol, calcium or specialist therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Type 1",
+      "Low calcitriol, enzyme defect"
+     ],
+     [
+      "Type 2",
+      "High calcitriol, receptor resistance"
+     ],
+     [
+      "Alopecia",
+      "Supports severe receptor defect"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypocalcaemia** causes jitteriness, tetany, laryngospasm, seizures and prolonged QT interval. PTH, phosphate, magnesium, vitamin D, renal function and urine calcium separate hypoparathyroidism, vitamin D deficiency, pseudohypoparathyroidism and activating calcium-sensing receptor disease. Magnesium must be corrected, because low magnesium impairs PTH secretion and action and makes hypocalcaemia refractory.",
+   "say": "Hypocalcaemia causes jitteriness, tetany, laryngospasm, seizures and prolonged QT interval. PTH, phosphate, magnesium, vitamin D, renal function and urine calcium separate hypoparathyroidism, vitamin D deficiency, pseudohypoparathyroidism and activating calcium-sensing receptor disease. Magnesium must be corrected, because low magnesium impairs PTH secretion and action and makes hypocalcaemia refractory.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Symptoms"
+     },
+     {
+      "id": "b",
+      "label": "Low PTH"
+     },
+     {
+      "id": "c",
+      "label": "High PTH"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypercalcaemia** causes polyuria, dehydration, constipation, abdominal pain, kidney injury and shortened QT interval. Suppressed PTH suggests vitamin D excess, malignancy, Williams syndrome or granulomatous disease; non-suppressed PTH suggests hyperparathyroidism or familial hypocalciuric hypercalcaemia. Hydration is first-line in severe disease, and thiazides worsen hypercalcaemia by reducing urinary calcium loss.",
+   "say": "Hypercalcaemia causes polyuria, dehydration, constipation, abdominal pain, kidney injury and shortened QT interval. Suppressed PTH suggests vitamin D excess, malignancy, Williams syndrome or granulomatous disease; non-suppressed PTH suggests hyperparathyroidism or familial hypocalciuric hypercalcaemia. Hydration is first-line in severe disease, and thiazides worsen hypercalcaemia by reducing urinary calcium loss.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "PTH suppressed",
+     "points": [
+      "Vitamin D, malignancy, Williams",
+      "Hyperparathyroid or FHH"
+     ]
+    },
+    "right": {
+     "title": "Severe",
+     "points": [
+      "Hydrate, stop culprits, specialist therapy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Central diabetes insipidus** is ADH deficiency causing dilute polyuria, thirst and hypernatraemia if water access fails, with urine concentrating after desmopressin. Causes include craniopharyngioma, surgery, Langerhans cell histiocytosis, germinoma and congenital defects. Desmopressin plus excess water intake causes hyponatraemia, so fluid guidance and sick-day plans are safety-critical.",
+   "say": "Central diabetes insipidus is ADH deficiency causing dilute polyuria, thirst and hypernatraemia if water access fails, with urine concentrating after desmopressin. Causes include craniopharyngioma, surgery, Langerhans cell histiocytosis, germinoma and congenital defects. Desmopressin plus excess water intake causes hyponatraemia, so fluid guidance and sick-day plans are safety-critical.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "ADH absent",
+      "Dilute urine, rising sodium"
+     ],
+     [
+      "Desmopressin",
+      "Concentrates urine in central DI"
+     ],
+     [
+      "Risk",
+      "Excess water causes hyponatraemia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nephrogenic diabetes insipidus and SIADH** are opposite water disorders. Nephrogenic resistance, often AVPR2 variants, fails desmopressin and needs low solute load and frequent fluids. SIADH retains water, causing euvolaemic hyponatraemia with concentrated urine; fluid restriction and treating the cause are central, while hypotonic fluids worsen dilution.",
+   "say": "Nephrogenic diabetes insipidus and SIADH are opposite water disorders. Nephrogenic resistance, often AVPR2 variants, fails desmopressin and needs low solute load and frequent fluids. SIADH retains water, causing euvolaemic hyponatraemia with concentrated urine; fluid restriction and treating the cause are central, while hypotonic fluids worsen dilution.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Nephrogenic DI"
+     },
+     {
+      "id": "b",
+      "label": "SIADH"
+     },
+     {
+      "id": "c",
+      "label": "Both"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** read calcium, phosphate, alkaline phosphatase and PTH as a pattern, then ask whether urine phosphate or calcium wasting explains it. Low alkaline phosphatase with rickets-like bone disease is hypophosphatasia, not nutritional deficiency. For water balance, pair serum and urine osmolality with sodium and volume status before choosing desmopressin, fluids or fluid restriction. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: read calcium, phosphate, alkaline phosphatase and PTH as a pattern, then ask whether urine phosphate or calcium wasting explains it. Low alkaline phosphatase with rickets-like bone disease is hypophosphatasia, not nutritional deficiency. For water balance, pair serum and urine osmolality with sodium and volume status before choosing desmopressin, fluids or fluid restriction. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Mineral pattern",
+     "points": [
+      "Ca, phosphate, ALP, PTH together",
+      "Hypophosphatasia trap"
+     ]
+    },
+    "right": {
+     "title": "Water",
+     "points": [
+      "Serum plus urine osmolality"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Global consensus on nutritional rickets (Munns et al.)",
+  "ESPE/BSPED bone and mineral guidance",
+  "ESPE diabetes insipidus guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

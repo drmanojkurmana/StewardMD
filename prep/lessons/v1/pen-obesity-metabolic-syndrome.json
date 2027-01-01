@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-obesity-metabolic-syndrome",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Childhood Obesity, Metabolic Syndrome and Youth Type 2 Diabetes",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Childhood obesity** is defined by BMI centiles for age and sex and evaluated through growth pattern, family context, sleep, activity, diet, medicines, mental health and comorbidities. Obesity with growth deceleration suggests hypothyroidism, Cushing syndrome or syndromic disease; common obesity usually preserves height velocity. Stigma-free, family-based care is the foundation at every severity.",
+   "say": "Childhood obesity is defined by BMI centiles for age and sex and evaluated through growth pattern, family context, sleep, activity, diet, medicines, mental health and comorbidities. Obesity with growth deceleration suggests hypothyroidism, Cushing syndrome or syndromic disease; common obesity usually preserves height velocity. Stigma-free, family-based care is the foundation at every severity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Define",
+      "BMI centile, not adult cut-off"
+     ],
+     [
+      "Growth clue",
+      "Falling height suggests endocrine cause"
+     ],
+     [
+      "Care",
+      "Family-based, non-stigmatising"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Syndromic and monogenic obesity** is suspected with severe early-onset hyperphagia, developmental delay, dysmorphism, retinal disease, polydactyly or consanguinity. Prader-Willi, Bardet-Biedl, leptin deficiency and MC4R defects have specific surveillance and sometimes targeted therapy. Genetic testing in severe early obesity reduces blame and guides family counselling and treatment eligibility.",
+   "say": "Syndromic and monogenic obesity is suspected with severe early-onset hyperphagia, developmental delay, dysmorphism, retinal disease, polydactyly or consanguinity. Prader-Willi, Bardet-Biedl, leptin deficiency and MC4R defects have specific surveillance and sometimes targeted therapy. Genetic testing in severe early obesity reduces blame and guides family counselling and treatment eligibility.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Early severe"
+     },
+     {
+      "id": "b",
+      "label": "Syndromic"
+     },
+     {
+      "id": "c",
+      "label": "Testing"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Comorbidities** include hypertension, dyslipidaemia, impaired glucose tolerance, youth type 2 diabetes, metabolic liver disease, sleep apnoea, orthopaedic pain, PCOS and depression. Screening is by age, severity and risk, with blood pressure technique, lipids, glycaemia, liver enzymes, sleep history and mood assessment. Treating each component matters more than labelling metabolic syndrome alone.",
+   "say": "Comorbidities include hypertension, dyslipidaemia, impaired glucose tolerance, youth type 2 diabetes, metabolic liver disease, sleep apnoea, orthopaedic pain, PCOS and depression. Screening is by age, severity and risk, with blood pressure technique, lipids, glycaemia, liver enzymes, sleep history and mood assessment. Treating each component matters more than labelling metabolic syndrome alone.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Screen",
+     "points": [
+      "BP, lipids, glucose, liver, sleep, mood",
+      "Aggressive, early complications"
+     ]
+    },
+    "right": {
+     "title": "Principle",
+     "points": [
+      "Treat components and drivers"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Youth type 2 diabetes** is associated with obesity, acanthosis nigricans, family history, negative autoantibodies and preserved C-peptide, though ketosis can occur and classification evolves. Intensive lifestyle, metformin, GLP-1 based therapy or insulin are chosen by HbA1c, symptoms and ketosis, with complication screening from diagnosis. Antibody testing avoids missing autoimmune diabetes.",
+   "say": "Youth type 2 diabetes is associated with obesity, acanthosis nigricans, family history, negative autoantibodies and preserved C-peptide, though ketosis can occur and classification evolves. Intensive lifestyle, metformin, GLP-1 based therapy or insulin are chosen by HbA1c, symptoms and ketosis, with complication screening from diagnosis. Antibody testing avoids missing autoimmune diabetes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Clues",
+      "Obesity, acanthosis, family history"
+     ],
+     [
+      "Confirm",
+      "Antibodies, C-peptide in context"
+     ],
+     [
+      "Treat",
+      "Lifestyle plus drugs by severity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Metabolic liver disease and lipids** track silently. Raised transaminases in obesity need exclusion of viral, autoimmune and metabolic liver disease, fibrosis staging and intensified metabolic care. Familial hypercholesterolaemia causes markedly raised LDL independent of obesity and needs cascade screening and statin therapy in childhood to prevent premature atherosclerosis.",
+   "say": "Metabolic liver disease and lipids track silently. Raised transaminases in obesity need exclusion of viral, autoimmune and metabolic liver disease, fibrosis staging and intensified metabolic care. Familial hypercholesterolaemia causes markedly raised LDL independent of obesity and needs cascade screening and statin therapy in childhood to prevent premature atherosclerosis.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Liver"
+     },
+     {
+      "id": "b",
+      "label": "LDL very high"
+     },
+     {
+      "id": "c",
+      "label": "Action"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sleep, blood pressure and PCOS** amplify cardiometabolic risk. Obstructive sleep apnoea causes hypertension, insulin resistance and poor school performance; polysomnography and ENT or CPAP pathways follow severity. PCOS needs persistent ovulatory dysfunction plus hyperandrogenism in adolescents, with metabolic and psychological screening alongside menstrual and dermatological care.",
+   "say": "Sleep, blood pressure and PCOS amplify cardiometabolic risk. Obstructive sleep apnoea causes hypertension, insulin resistance and poor school performance; polysomnography and ENT or CPAP pathways follow severity. PCOS needs persistent ovulatory dysfunction plus hyperandrogenism in adolescents, with metabolic and psychological screening alongside menstrual and dermatological care.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Sleep apnoea",
+     "points": [
+      "Snoring, apnoeas, daytime sleepiness",
+      "Confirm with ambulatory monitoring"
+     ]
+    },
+    "right": {
+     "title": "PCOS",
+     "points": [
+      "Metabolic and mood screening"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Pharmacotherapy and surgery** escalate care for selected adolescents with severe obesity or comorbidity despite intensive lifestyle treatment. GLP-1 receptor agonists improve weight and glycaemia with gastrointestinal counselling and nutrition support. Metabolic surgery in experienced multidisciplinary centres can durably improve comorbidity, with lifelong micronutrient, bone, psychological and pregnancy-timing follow-up.",
+   "say": "Pharmacotherapy and surgery escalate care for selected adolescents with severe obesity or comorbidity despite intensive lifestyle treatment. GLP-1 receptor agonists improve weight and glycaemia with gastrointestinal counselling and nutrition support. Metabolic surgery in experienced multidisciplinary centres can durably improve comorbidity, with lifelong micronutrient, bone, psychological and pregnancy-timing follow-up.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "GLP-1",
+      "Weight and glycaemia, GI effects"
+     ],
+     [
+      "Surgery",
+      "Selected severe obesity with comorbidity"
+     ],
+     [
+      "Both",
+      "Nutrition and long-term follow-up essential"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Weight stigma** harms mental health, eating behaviour and clinic engagement. Private weighing, respectful language, realistic health goals, bullying and eating-disorder screening, sleep and activity routines, water instead of sugar-sweetened drinks and family food environment changes outperform shame-based counselling. Health behaviours and comorbidity control matter alongside BMI trajectory.",
+   "say": "Weight stigma harms mental health, eating behaviour and clinic engagement. Private weighing, respectful language, realistic health goals, bullying and eating-disorder screening, sleep and activity routines, water instead of sugar-sweetened drinks and family food environment changes outperform shame-based counselling. Health behaviours and comorbidity control matter alongside BMI trajectory.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stigma"
+     },
+     {
+      "id": "b",
+      "label": "Goals"
+     },
+     {
+      "id": "c",
+      "label": "Screen"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** growth pattern separates common obesity from endocrine or syndromic disease, and comorbidity screening decides urgency. Severe early hyperphagia prompts genetic evaluation; youth type 2 diabetes needs antibody-aware classification and early complication screening. Effective care is family-based and stigma-free, escalating to pharmacotherapy or surgery only in selected adolescents with structured follow-up. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: growth pattern separates common obesity from endocrine or syndromic disease, and comorbidity screening decides urgency. Severe early hyperphagia prompts genetic evaluation; youth type 2 diabetes needs antibody-aware classification and early complication screening. Effective care is family-based and stigma-free, escalating to pharmacotherapy or surgery only in selected adolescents with structured follow-up. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Growth falling",
+     "points": [
+      "Endocrine or syndromic cause",
+      "Genetic evaluation"
+     ]
+    },
+    "right": {
+     "title": "Escalation",
+     "points": [
+      "Selected, structured, long-term follow-up"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AAP clinical practice guideline on childhood obesity 2023",
+  "Endocrine Society paediatric obesity guideline",
+  "ISPAD type 2 diabetes guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

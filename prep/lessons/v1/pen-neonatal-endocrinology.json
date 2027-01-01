@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-neonatal-endocrinology",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Neonatal Endocrinology and Newborn Screening",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Newborn screening** detects treatable disorders before symptoms cause irreversible harm, including congenital hypothyroidism, salt-wasting CAH, metabolic disease and cystic fibrosis by local programme. Positive screens need urgent confirmatory testing and specialist contact, not watchful waiting. Early sampling, transfusion, prematurity and central hypothyroidism can cause false negatives, so clinical suspicion overrides screening.",
+   "say": "Newborn screening detects treatable disorders before symptoms cause irreversible harm, including congenital hypothyroidism, salt-wasting CAH, metabolic disease and cystic fibrosis by local programme. Positive screens need urgent confirmatory testing and specialist contact, not watchful waiting. Early sampling, transfusion, prematurity and central hypothyroidism can cause false negatives, so clinical suspicion overrides screening.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Purpose",
+      "Treat before irreversible harm"
+     ],
+     [
+      "Positive",
+      "Urgent confirmatory testing"
+     ],
+     [
+      "False negative",
+      "Clinical suspicion overrides screen"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Congenital hypothyroidism** treatment starts immediately after confirmatory bloods, because brain development depends on thyroid hormone and imaging must not delay levothyroxine. Transient dysfunction follows prematurity, maternal antibodies or drugs, iodine imbalance and illness, sometimes needing temporary treatment and later re-evaluation. Frequent monitoring in infancy protects development without overtreatment.",
+   "say": "Congenital hypothyroidism treatment starts immediately after confirmatory bloods, because brain development depends on thyroid hormone and imaging must not delay levothyroxine. Transient dysfunction follows prematurity, maternal antibodies or drugs, iodine imbalance and illness, sometimes needing temporary treatment and later re-evaluation. Frequent monitoring in infancy protects development without overtreatment.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Treat"
+     },
+     {
+      "id": "b",
+      "label": "Transient"
+     },
+     {
+      "id": "c",
+      "label": "Monitor"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Neonatal hypoglycaemia** risk groups include preterm, growth-restricted, large-for-gestational-age and infants of diabetic mothers, plus ill or poorly feeding newborns. Early feeding, glucose monitoring and dextrose thresholds follow neonatal protocols. Persistent, recurrent or high-infusion-requirement hypoglycaemia needs critical samples and evaluation for hyperinsulinism, hormone deficiency or metabolic disease.",
+   "say": "Neonatal hypoglycaemia risk groups include preterm, growth-restricted, large-for-gestational-age and infants of diabetic mothers, plus ill or poorly feeding newborns. Early feeding, glucose monitoring and dextrose thresholds follow neonatal protocols. Persistent, recurrent or high-infusion-requirement hypoglycaemia needs critical samples and evaluation for hyperinsulinism, hormone deficiency or metabolic disease.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "At risk",
+     "points": [
+      "Preterm, SGA, LGA, diabetic mother",
+      "Critical sample, specialist referral"
+     ]
+    },
+    "right": {
+     "title": "Brain",
+     "points": [
+      "Avoid recurrent prolonged episodes"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Congenital hyperinsulinism** causes persistent hypoglycaemia with high glucose requirement, detectable insulin during hypoglycaemia and suppressed ketones and free fatty acids. Potassium-channel gene defects are common, diazoxide responsiveness varies, and focal disease may be curable by limited pancreatectomy after imaging. Urgent treatment prevents seizures and brain injury.",
+   "say": "Congenital hyperinsulinism causes persistent hypoglycaemia with high glucose requirement, detectable insulin during hypoglycaemia and suppressed ketones and free fatty acids. Potassium-channel gene defects are common, diazoxide responsiveness varies, and focal disease may be curable by limited pancreatectomy after imaging. Urgent treatment prevents seizures and brain injury.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Biochemistry",
+      "Insulin present, ketones suppressed"
+     ],
+     [
+      "Genes",
+      "KCNJ11 and ABCC8 common"
+     ],
+     [
+      "Focal disease",
+      "Imaging may guide curative surgery"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Salt-wasting CAH** can present as shock, dehydration, hyponatraemia, hyperkalaemia, hypoglycaemia and virilisation in the first weeks, mimicking sepsis. Fluids, dextrose and stress hydrocortisone precede definitive steroid results, while karyotype and imaging inform DSD care. Normal electrolytes on day two do not exclude evolving salt wasting or need for follow-up.",
+   "say": "Salt-wasting CAH can present as shock, dehydration, hyponatraemia, hyperkalaemia, hypoglycaemia and virilisation in the first weeks, mimicking sepsis. Fluids, dextrose and stress hydrocortisone precede definitive steroid results, while karyotype and imaging inform DSD care. Normal electrolytes on day two do not exclude evolving salt wasting or need for follow-up.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Mimic"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Trap"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Atypical genitalia and micropenis** are endocrine signals. Ambiguous genitalia needs CAH exclusion, karyotype, hormones, imaging and multidisciplinary support before assignment. Micropenis with hypoglycaemia, prolonged jaundice or central hypothyroidism suggests congenital hypopituitarism. Communication supports bonding without premature certainty, and irreversible non-urgent surgery is deferred where safe.",
+   "say": "Atypical genitalia and micropenis are endocrine signals. Ambiguous genitalia needs CAH exclusion, karyotype, hormones, imaging and multidisciplinary support before assignment. Micropenis with hypoglycaemia, prolonged jaundice or central hypothyroidism suggests congenital hypopituitarism. Communication supports bonding without premature certainty, and irreversible non-urgent surgery is deferred where safe.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Ambiguous",
+     "points": [
+      "Exclude CAH, multidisciplinary DSD care",
+      "Consider hypopituitarism"
+     ]
+    },
+    "right": {
+     "title": "Communication",
+     "points": [
+      "Honest, supported, no rushed certainty"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Neonatal calcium disorders** present with jitteriness, seizures, poor feeding, constipation or polyuria. Hypocalcaemia with high phosphate and low PTH suggests hypoparathyroidism, maternal hyperparathyroidism effect, DiGeorge syndrome or activating calcium-sensing receptor disease. Hypercalcaemia with suppressed PTH suggests vitamin D excess, Williams syndrome or subcutaneous fat necrosis. Magnesium is always checked.",
+   "say": "Neonatal calcium disorders present with jitteriness, seizures, poor feeding, constipation or polyuria. Hypocalcaemia with high phosphate and low PTH suggests hypoparathyroidism, maternal hyperparathyroidism effect, DiGeorge syndrome or activating calcium-sensing receptor disease. Hypercalcaemia with suppressed PTH suggests vitamin D excess, Williams syndrome or subcutaneous fat necrosis. Magnesium is always checked.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Low calcium",
+      "PTH, phosphate, magnesium pattern"
+     ],
+     [
+      "High calcium",
+      "PTH suppressed or not"
+     ],
+     [
+      "Always",
+      "Check magnesium and maternal history"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Neonatal diabetes and maternal effects** complete the picture. Diabetes before six months is usually monogenic, often potassium-channel related and sulfonylurea-responsive, needing urgent genetics. Maternal diabetes causes fetal hyperinsulinism, macrosomia and hypoglycaemia; maternal Graves antibodies cause transient neonatal hyperthyroidism. Anticipatory monitoring follows maternal history as much as newborn examination.",
+   "say": "Neonatal diabetes and maternal effects complete the picture. Diabetes before six months is usually monogenic, often potassium-channel related and sulfonylurea-responsive, needing urgent genetics. Maternal diabetes causes fetal hyperinsulinism, macrosomia and hypoglycaemia; maternal Graves antibodies cause transient neonatal hyperthyroidism. Anticipatory monitoring follows maternal history as much as newborn examination.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Diabetes under six months"
+     },
+     {
+      "id": "b",
+      "label": "Diabetic mother"
+     },
+     {
+      "id": "c",
+      "label": "Graves mother"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** newborn endocrine disease is time-critical because brain, glucose, sodium and airway risks evolve before classic signs appear. Screening positives need confirmatory action, persistent hypoglycaemia needs critical samples, and maternal history predicts neonatal thyroid, glucose and calcium disorders. Normal early electrolytes or a normal screen never override a sick or syndromic newborn. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: newborn endocrine disease is time-critical because brain, glucose, sodium and airway risks evolve before classic signs appear. Screening positives need confirmatory action, persistent hypoglycaemia needs critical samples, and maternal history predicts neonatal thyroid, glucose and calcium disorders. Normal early electrolytes or a normal screen never override a sick or syndromic newborn. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Screen positive",
+     "points": [
+      "Confirm and act urgently",
+      "Critical sample and cause search"
+     ]
+    },
+    "right": {
+     "title": "Maternal history",
+     "points": [
+      "Predicts newborn endocrine risk"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESPE newborn screening guidance",
+  "ESPE/ETA congenital hypothyroidism guideline",
+  "AAP neonatal hypoglycaemia guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

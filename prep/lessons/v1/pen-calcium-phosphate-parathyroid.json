@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-calcium-phosphate-parathyroid",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Calcium, Phosphate, Parathyroid and Metabolic Bone Disease",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Calcium homeostasis** integrates PTH, calcitriol, calcitonin, FGF23, kidney, gut and bone. PTH raises calcium by bone resorption, renal reabsorption and calcitriol synthesis, while lowering phosphate through renal excretion. FGF23 wastes phosphate and suppresses calcitriol. Interpreting calcium without albumin or ionised calcium, phosphate, magnesium, PTH, vitamin D and renal function invites error.",
+   "say": "Calcium homeostasis integrates PTH, calcitriol, calcitonin, FGF23, kidney, gut and bone. PTH raises calcium by bone resorption, renal reabsorption and calcitriol synthesis, while lowering phosphate through renal excretion. FGF23 wastes phosphate and suppresses calcitriol. Interpreting calcium without albumin or ionised calcium, phosphate, magnesium, PTH, vitamin D and renal function invites error.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "PTH",
+      "Raises calcium, lowers phosphate"
+     ],
+     [
+      "FGF23",
+      "Wastes phosphate, suppresses calcitriol"
+     ],
+     [
+      "Interpret",
+      "Calcium with PTH, phosphate, magnesium, kidney"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypoparathyroidism** causes hypocalcaemia, hyperphosphataemia and low PTH, from surgery, DiGeorge syndrome, autoimmune disease or calcium-sensing receptor activation. Chronic treatment targets low-normal calcium sufficient for symptoms, because absent PTH makes hypercalciuria and nephrocalcinosis likely if calcium is normalised aggressively. Urine calcium and renal imaging are monitored.",
+   "say": "Hypoparathyroidism causes hypocalcaemia, hyperphosphataemia and low PTH, from surgery, DiGeorge syndrome, autoimmune disease or calcium-sensing receptor activation. Chronic treatment targets low-normal calcium sufficient for symptoms, because absent PTH makes hypercalciuria and nephrocalcinosis likely if calcium is normalised aggressively. Urine calcium and renal imaging are monitored.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pattern"
+     },
+     {
+      "id": "b",
+      "label": "Target"
+     },
+     {
+      "id": "c",
+      "label": "Monitor"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pseudohypoparathyroidism** is PTH resistance, so calcium is low and phosphate high despite raised PTH, often with Albright features of short stature, round face, brachydactyly and subcutaneous ossifications from GNAS defects. TSH resistance may coexist. Treatment uses calcium and active vitamin D while monitoring growth, weight and other hormone resistances.",
+   "say": "Pseudohypoparathyroidism is PTH resistance, so calcium is low and phosphate high despite raised PTH, often with Albright features of short stature, round face, brachydactyly and subcutaneous ossifications from GNAS defects. TSH resistance may coexist. Treatment uses calcium and active vitamin D while monitoring growth, weight and other hormone resistances.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Resistance",
+     "points": [
+      "High PTH but low calcium",
+      "Short, round face, brachydactyly"
+     ]
+    },
+    "right": {
+     "title": "Treat",
+     "points": [
+      "Calcium and active vitamin D"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Hyperparathyroidism** in children is uncommon and more often hereditary or multigland than in adults, so MEN1, MEN2A, CDC73 and calcium-sensing disorders are considered. Stones, bone disease, hypercalciuria and marked hypercalcaemia favour parathyroidectomy after localisation. Familial hypocalciuric hypercalcaemia mimics disease with low urine calcium and should not be operated on.",
+   "say": "Hyperparathyroidism in children is uncommon and more often hereditary or multigland than in adults, so MEN1, MEN2A, CDC73 and calcium-sensing disorders are considered. Stones, bone disease, hypercalciuria and marked hypercalcaemia favour parathyroidectomy after localisation. Familial hypocalciuric hypercalcaemia mimics disease with low urine calcium and should not be operated on.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Child disease",
+      "Consider hereditary syndromes"
+     ],
+     [
+      "Surgery",
+      "Stones, bone disease, severe hypercalcaemia"
+     ],
+     [
+      "FHH",
+      "Low urine calcium, avoid parathyroidectomy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CKD mineral bone disorder** combines phosphate retention, calcitriol deficiency, FGF23 excess and secondary hyperparathyroidism, impairing growth and bone strength. Management controls phosphate, calcium, vitamin D analogues, nutrition and PTH with nephrology, avoiding adynamic bone from oversuppression. It differs from nutritional rickets, where phosphate is low and renal function normal.",
+   "say": "CKD mineral bone disorder combines phosphate retention, calcitriol deficiency, FGF23 excess and secondary hyperparathyroidism, impairing growth and bone strength. Management controls phosphate, calcium, vitamin D analogues, nutrition and PTH with nephrology, avoiding adynamic bone from oversuppression. It differs from nutritional rickets, where phosphate is low and renal function normal.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "CKD pattern"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Avoid"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**FGF23 phosphate disorders** are mirror images. Excess FGF23 in X-linked hypophosphataemia or tumour-induced osteomalacia wastes phosphate and causes rickets; deficient FGF23 action in tumoral calcinosis causes hyperphosphataemia and ectopic calcification. Burosumab blocks FGF23 in eligible XLH, while tumour resection can cure acquired disease. Dental and orthopaedic care accompany metabolic control.",
+   "say": "FGF23 phosphate disorders are mirror images. Excess FGF23 in X-linked hypophosphataemia or tumour-induced osteomalacia wastes phosphate and causes rickets; deficient FGF23 action in tumoral calcinosis causes hyperphosphataemia and ectopic calcification. Burosumab blocks FGF23 in eligible XLH, while tumour resection can cure acquired disease. Dental and orthopaedic care accompany metabolic control.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "FGF23 excess",
+     "points": [
+      "Hypophosphataemic rickets",
+      "Tumoral calcinosis"
+     ]
+    },
+    "right": {
+     "title": "Targeted",
+     "points": [
+      "Burosumab in eligible XLH"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Paediatric osteoporosis** requires clinically significant fractures, especially vertebral compression, plus low size-adjusted BMD; DXA alone does not define disease in growing children. Glucocorticoids, inflammation, immobility, undernutrition, delayed puberty and primary bone disorders such as osteogenesis imperfecta are evaluated. Bisphosphonates reduce resorption and fracture burden in selected fragility, with dental and mineral monitoring.",
+   "say": "Paediatric osteoporosis requires clinically significant fractures, especially vertebral compression, plus low size-adjusted BMD; DXA alone does not define disease in growing children. Glucocorticoids, inflammation, immobility, undernutrition, delayed puberty and primary bone disorders such as osteogenesis imperfecta are evaluated. Bisphosphonates reduce resorption and fracture burden in selected fragility, with dental and mineral monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Diagnosis",
+      "Fractures plus low BMD, not DXA alone"
+     ],
+     [
+      "Causes",
+      "Steroids, inflammation, immobility, OI"
+     ],
+     [
+      "Bisphosphonates",
+      "Selected fragility, monitor minerals"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tubular bone disease** links kidney and skeleton. Distal renal tubular acidosis causes acidosis, rickets, hypercalciuria and nephrocalcinosis, improving with alkali. Fanconi syndrome wastes phosphate, bicarbonate, glucose and amino acids, causing hypophosphataemic rickets and prompting cystinosis evaluation. Bone disease that ignores urine and acid-base status misses treatable renal causes.",
+   "say": "Tubular bone disease links kidney and skeleton. Distal renal tubular acidosis causes acidosis, rickets, hypercalciuria and nephrocalcinosis, improving with alkali. Fanconi syndrome wastes phosphate, bicarbonate, glucose and amino acids, causing hypophosphataemic rickets and prompting cystinosis evaluation. Bone disease that ignores urine and acid-base status misses treatable renal causes.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Distal RTA"
+     },
+     {
+      "id": "b",
+      "label": "Fanconi"
+     },
+     {
+      "id": "c",
+      "label": "Principle"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** calcium disorders are pattern-recognition exercises across PTH, phosphate, magnesium, vitamin D, renal function and urine calcium. Low urine calcium protects against parathyroid surgery in familial hypocalciuric hypercalcaemia, while hypercalciuria limits calcium targets in hypoparathyroidism. Rickets with normal vitamin D demands phosphate-wasting, tubular or genetic evaluation rather than escalating nutritional therapy. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: calcium disorders are pattern-recognition exercises across PTH, phosphate, magnesium, vitamin D, renal function and urine calcium. Low urine calcium protects against parathyroid surgery in familial hypocalciuric hypercalcaemia, while hypercalciuria limits calcium targets in hypoparathyroidism. Rickets with normal vitamin D demands phosphate-wasting, tubular or genetic evaluation rather than escalating nutritional therapy. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Pattern",
+     "points": [
+      "PTH, phosphate, magnesium, kidney, urine calcium",
+      "Low urine calcium, avoid surgery"
+     ]
+    },
+    "right": {
+     "title": "Rickets, vitamin D normal",
+     "points": [
+      "Phosphate or tubular cause"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESPE/BSPED calcium and bone guidance",
+  "Endocrine Society hypoparathyroidism guideline",
+  "KDIGO CKD mineral and bone disorder guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

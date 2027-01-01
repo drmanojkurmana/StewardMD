@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-thyroid-growth",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Thyroid Disorders, Short Stature and Skeletal Dysplasias",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Congenital hypothyroidism** is usually asymptomatic at birth, yet delayed levothyroxine causes irreversible neurodevelopmental harm, so newborn screening and immediate treatment after confirmatory bloods are essential. Thyroid dysgenesis is the commonest permanent cause in iodine-sufficient settings; dyshormonogenesis gives goitre and may be recessive. Imaging must never delay hormone replacement.",
+   "say": "Congenital hypothyroidism is usually asymptomatic at birth, yet delayed levothyroxine causes irreversible neurodevelopmental harm, so newborn screening and immediate treatment after confirmatory bloods are essential. Thyroid dysgenesis is the commonest permanent cause in iodine-sufficient settings; dyshormonogenesis gives goitre and may be recessive. Imaging must never delay hormone replacement.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Screen",
+      "Detect before symptoms"
+     ],
+     [
+      "Treat",
+      "Levothyroxine immediately after bloods"
+     ],
+     [
+      "Aetiology",
+      "Dysgenesis commonest permanent cause"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Central hypothyroidism** shows low free T4 without appropriate TSH rise and signals hypothalamic-pituitary disease, especially with growth failure, hypoglycaemia or micropenis. Other pituitary hormones, particularly cortisol, are assessed, and levothyroxine is guided by free T4 rather than TSH. Hydrocortisone precedes levothyroxine when ACTH deficiency is possible.",
+   "say": "Central hypothyroidism shows low free T4 without appropriate TSH rise and signals hypothalamic-pituitary disease, especially with growth failure, hypoglycaemia or micropenis. Other pituitary hormones, particularly cortisol, are assessed, and levothyroxine is guided by free T4 rather than TSH. Hydrocortisone precedes levothyroxine when ACTH deficiency is possible.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Free T4 low"
+     },
+     {
+      "id": "b",
+      "label": "Check"
+     },
+     {
+      "id": "c",
+      "label": "Dose"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hashimoto thyroiditis** is the commonest acquired hypothyroidism in iodine-sufficient regions, causing goitre, fatigue, constipation, weight gain, growth deceleration and delayed bone age. Levothyroxine restores growth and development, with monitoring for associated autoimmunity. Severe longstanding hypothyroidism can paradoxically cause precocious puberty and pituitary hyperplasia mimicking adenoma.",
+   "say": "Hashimoto thyroiditis is the commonest acquired hypothyroidism in iodine-sufficient regions, causing goitre, fatigue, constipation, weight gain, growth deceleration and delayed bone age. Levothyroxine restores growth and development, with monitoring for associated autoimmunity. Severe longstanding hypothyroidism can paradoxically cause precocious puberty and pituitary hyperplasia mimicking adenoma.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Goitre",
+     "points": [
+      "Antibodies, high TSH, low free T4",
+      "Deceleration reverses with treatment"
+     ]
+    },
+    "right": {
+     "title": "Mimic",
+     "points": [
+      "Pituitary hyperplasia can regress"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Graves disease** from TSH-receptor antibodies causes weight loss, tremor, palpitations, diffuse goitre and ophthalmopathy with suppressed TSH and raised free T4 and T3. Antithyroid drugs are first-line in most children, with beta blockade for symptoms. Fever or sore throat on thionamides demands urgent neutrophil count for agranulocytosis.",
+   "say": "Graves disease from TSH-receptor antibodies causes weight loss, tremor, palpitations, diffuse goitre and ophthalmopathy with suppressed TSH and raised free T4 and T3. Antithyroid drugs are first-line in most children, with beta blockade for symptoms. Fever or sore throat on thionamides demands urgent neutrophil count for agranulocytosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Antibodies",
+      "TSH receptor stimulation"
+     ],
+     [
+      "Treat",
+      "Antithyroid drug, beta blockade"
+     ],
+     [
+      "Safety",
+      "Sore throat, fever, urgent blood count"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Thyroid nodules in children** carry higher malignancy risk than in adults, especially with irradiation, lymphadenopathy and suspicious ultrasound features. Specialist ultrasound and fine-needle aspiration guide surgery, while medullary cancer risk in MEN2 is RET codon-stratified and may need prophylactic thyroidectomy. Differentiated cancer prognosis is usually excellent with appropriate therapy.",
+   "say": "Thyroid nodules in children carry higher malignancy risk than in adults, especially with irradiation, lymphadenopathy and suspicious ultrasound features. Specialist ultrasound and fine-needle aspiration guide surgery, while medullary cancer risk in MEN2 is RET codon-stratified and may need prophylactic thyroidectomy. Differentiated cancer prognosis is usually excellent with appropriate therapy.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Child nodule"
+     },
+     {
+      "id": "b",
+      "label": "Assess"
+     },
+     {
+      "id": "c",
+      "label": "MEN2"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Short stature evaluation** starts with accurate serial height, growth velocity, parental target height, puberty, bone age and systemic review. Thyroid disease, coeliac disease, chronic kidney or inflammatory disease, undernutrition and Turner syndrome in girls are excluded before growth hormone testing. One height point never diagnoses growth hormone deficiency.",
+   "say": "Short stature evaluation starts with accurate serial height, growth velocity, parental target height, puberty, bone age and systemic review. Thyroid disease, coeliac disease, chronic kidney or inflammatory disease, undernutrition and Turner syndrome in girls are excluded before growth hormone testing. One height point never diagnoses growth hormone deficiency.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Measure",
+     "points": [
+      "Serial height and velocity",
+      "Parental height context"
+     ]
+    },
+    "right": {
+     "title": "Exclude",
+     "points": [
+      "Thyroid, coeliac, chronic disease, Turner"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Familial short stature and constitutional delay** are normal variants with different tempo. Familial short stature tracks near target with normal bone age and puberty; constitutional delay has delayed bone age, late puberty and adult height often within target. Falling centiles, low velocity or height far below target requires pathological evaluation even in short families.",
+   "say": "Familial short stature and constitutional delay are normal variants with different tempo. Familial short stature tracks near target with normal bone age and puberty; constitutional delay has delayed bone age, late puberty and adult height often within target. Falling centiles, low velocity or height far below target requires pathological evaluation even in short families.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Familial",
+      "Normal bone age and tempo"
+     ],
+     [
+      "Constitutional",
+      "Delayed bone age and puberty"
+     ],
+     [
+      "Pathology",
+      "Falling centiles, low velocity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Skeletal dysplasias** cause disproportionate short stature. Achondroplasia from FGFR3 gain of function gives short limbs, macrocephaly and normal trunk; SHOX deficiency gives mesomelic shortening and Madelung deformity; Noonan and Silver-Russell syndromes add cardiac, feeding and imprinting features. Condition-specific charts, genetics and surveillance replace generic short-stature pathways.",
+   "say": "Skeletal dysplasias cause disproportionate short stature. Achondroplasia from FGFR3 gain of function gives short limbs, macrocephaly and normal trunk; SHOX deficiency gives mesomelic shortening and Madelung deformity; Noonan and Silver-Russell syndromes add cardiac, feeding and imprinting features. Condition-specific charts, genetics and surveillance replace generic short-stature pathways.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Achondroplasia"
+     },
+     {
+      "id": "b",
+      "label": "SHOX"
+     },
+     {
+      "id": "c",
+      "label": "Syndromes"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** thyroid pattern plus growth velocity localises disease. High TSH with low free T4 is primary failure; low free T4 without TSH rise is central disease needing cortisol assessment. Weight gain with growth failure suggests hypothyroidism or Cushing syndrome, while disproportionate short stature suggests skeletal dysplasia rather than growth hormone deficiency. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: thyroid pattern plus growth velocity localises disease. High TSH with low free T4 is primary failure; low free T4 without TSH rise is central disease needing cortisol assessment. Weight gain with growth failure suggests hypothyroidism or Cushing syndrome, while disproportionate short stature suggests skeletal dysplasia rather than growth hormone deficiency. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "High TSH",
+     "points": [
+      "Primary thyroid failure",
+      "Central disease, check cortisol"
+     ]
+    },
+    "right": {
+     "title": "Disproportion",
+     "points": [
+      "Think skeletal dysplasia"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESPE/ETA congenital hypothyroidism guideline",
+  "ETA Graves hyperthyroidism guideline",
+  "PES short stature evaluation guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}
