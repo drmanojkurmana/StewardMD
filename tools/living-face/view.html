@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#222}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script type="module">
+const q=new URLSearchParams(location.search);
+try{ const F=await import('/living-face.mjs'); const st=F.createStage({lite:q.has('lite')}); const f=await F.createFace(st,q.get('who')||'arjun'); const s=JSON.parse(q.get('s')||'{}'); const E=s.eyes||{};
+ f.set({w:s.w||{},eyes:{R:Object.assign({x:0,y:0,t:0,pupil:3.5},E.R),L:Object.assign({x:0,y:0,t:0,pupil:3.5},E.L)},head:s.head}); if(q.has('mus')) f.muscles(true,JSON.parse(q.get('mus')||'null')); if(s.torch){st.U.uTorch.value.set(...s.torch,1);st.U.uTorchDir.value.set(...(s.tdir||[0,0,-1]));} if(q.get('k'))st.studio(+q.get('k'));
+ const c=document.getElementById('c'); const cam=q.get('cam')||'face'; const t=performance.now(); st.draw(f,c,Object.assign(F.aim(cam[0]==='{'?JSON.parse(cam):cam,innerWidth/innerHeight,+q.get('turn')||0,+q.get('tilt')||0,+q.get('zoom')||1),{back:['#5f7480','#2d3b45']})); window.f=f;window.st=st; console.log('hair',Object.entries(f.hairs).map(([k,m])=>k+':'+m.geometry.instanceCount).join(' '),'gap',f.eyes.L.gap); document.title='ready'; }catch(e){document.title='ERR '+e.message;console.log(e.stack)}
+</script>

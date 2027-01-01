@@ -61,18 +61,27 @@
   function loop() {
     G.clearInterval(raf); raf = G.setInterval(function () { var ck = G.document.getElementById("ovClock"); if (!ck || !U || !U.test) return G.clearInterval(raf); var n = Math.max(0, Math.floor((Date.now() - U.t0) / 1000)) + " s"; if (ck.textContent !== n) ck.textContent = n; }, 200);
   }
-  function stop() { G.clearInterval(raf); if (V) { V.dispose(); V = null; } want = null; }
+  function stop() { G.clearInterval(raf); if (LV) { LV.stop(); LV = null; } if (V) { V.dispose(); V = null; } want = null; }
+  /* The strip with the eyes takes the lifelike face (living-exam.js) as soon as it is there. Until then, and when it cannot load, the couch patient's own eyes stay. */
+  var LV = null;
+  function lifelike() {
+    var E = G.LIVING_EXAM, ey = G.document.getElementById("ovEyes"), nu; if (LV) { LV.stop(); LV = null; } if (!E || !ey || !E.on() || !E.gl()) return; nu = ey.cloneNode(false);
+    function eye(e, k) { var x = -(e.x || 0) * 34, y = -(e.y || 0) * 26; return { x: x, y: y, lx: Math.round(x / 6) * 6, ly: Math.round(y / 6) * 6, t: (e.rot || 0) * 18.3 * k, pupil: 3.5 }; } // screen terms to the patient's own right, up and intorsion
+    var me = LV = E.figure({ who: who(), live: function () { return !!live(); }, views: [{ canvas: nu, cam: "eyes", over: function (g, w, hh, at) { var n = live(), q, r; if (!n || !n.cover) return; q = at(n.cover); r = Math.min(w * 0.17, hh * 0.44); g.fillStyle = "#15191b"; g.beginPath(); g.arc(q[0], q[1], r, 0, 7); g.fill(); g.fillRect(q[0] - r * 0.1, q[1] + r * 0.9, r * 0.2, hh); } }],
+      state: function () { var n = live() || { R: {}, L: {} }; return { direct: { w: {}, eyes: { R: eye(n.R, 1), L: eye(n.L, -1) }, head: { yaw: -(n.head || 0) * 21, pitch: 0, roll: 0 } } }; },
+      ready: function () { if (LV === me && ey.parentNode) ey.parentNode.replaceChild(nu, ey); }, fail: function () { if (LV === me) { LV = null; if (V && nu.isConnected) V.attach(null, nu); } } });
+  }
   // One patient for the whole visit: screens come and go, the patient stays and moves on from the last position.
   function who() { var x = st.view === "ovc" ? c : null; return !x ? "man2" : x.sex === "f" ? "woman" : x.age >= 48 ? "man" : "man2"; }
   function shown() { var f = I.root().querySelector(".ov-see"); if (f) f.classList.add("ready"); }
   function patient(step, side, from) {
     var cv = G.document.getElementById("ovPatient"), ey = G.document.getElementById("ovEyes"), w = who(), job = want = { step: step, side: side }; if (!cv) return;
     if (V && (!V.alive() || V.who !== w)) { V.dispose(); V = null; }
-    if (V) { V.attach(cv, ey); shown(); V.ear(side); V.pose(step, L.reduced()); return; }
+    if (V) { V.attach(cv, ey); shown(); lifelike(); V.ear(side); V.pose(step, L.reduced()); return; }
     L.patient3d().then(function (m) { return want === job || want ? m.vertigoView({ who: w, couch: cv, eyes: ey, now: live, still: L.reduced() }) : null; }).then(function (v) {
       if (!v) return; if (!want || !cv.isConnected && !G.document.getElementById("ovPatient")) return v.dispose(); if (V) V.dispose();
       V = v; V.who = w; V.attach(G.document.getElementById("ovPatient"), G.document.getElementById("ovEyes")); V.ear(want.side); if (from) { V.pose(from, true); V.pose(want.step, false); } else V.pose(want.step, true); if (st.view === "ovm") canal(true);
-      shown();
+      shown(); lifelike();
     }).then(null, function (e) {
       // The loader says why (remote-media.js); anything else means this phone cannot draw 3D.
       var see = I.root().querySelector(".ov-see"), why = e && e.why, m = why === "signin" ? S.noSign : why ? S.noNet : S.noView; if (!see || !want) return;

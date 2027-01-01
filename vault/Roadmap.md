@@ -279,3 +279,8 @@ screen behind `smd_opd_q2`, tests in CI. See [[OPD Queue]].
 - [ ] Owner check on a phone after build-www, cap sync and a native rebuild (only verified in headless Chrome).
 - [ ] After owner approval: delete the earlier markup branches and the `smd_ref_ui2` flag.
 - [ ] Lift the shared palette (`.q2app` in queue.css, `.r2` in ref-ui.css) into one token file.
+
+## Living patient (2026-12-29)
+- [ ] Clinician review of the 25 signs and the step by step words (neurology, ophthalmology, ENT).
+- [ ] Time it on a mid-range Android phone and an older iPhone; only software rendering was possible when it was built.
+- [ ] Glasses, pinhole and visual fields; tongue and palate, so the last face figures can leave the older patient.

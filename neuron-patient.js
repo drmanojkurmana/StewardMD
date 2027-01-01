@@ -141,7 +141,7 @@
   function box(plan, drawn) {
     next = plan; plan.words = !drawn; var three = gl(); // while the person loads there is a still of the same face or an empty stage, not the drawing
     return '<div class="np ' + (plan.cls || "") + (three ? " three" : "") + (drawn ? "" : " bare") + '" data-state="wait"><div class="np-flat">' + (drawn || "") + '</div><div class="np-live n' + plan.views.length + '">' + plan.views.map(function (v) {
-      return '<figure><div class="np-cv">' + (three && isFace(v) ? '<img class="np-still' + (v.cam === "eyes" ? " eyes" : "") + '" src="/neuron/people/face-' + plan.who.replace("-exam", "") + '.webp?v=1" alt="">' : "") + '<canvas role="img" aria-label="' + esc(v.label) + '"' + (plan.turn ? ' tabindex="0" aria-roledescription="' + esc(plan.turn.name) + '"' : "") + "></canvas>" + (v.rl ? '<span class="np-rl r">' + h(v.rl[0]) + '</span><span class="np-rl l">' + h(v.rl[1]) + "</span>" : "") + (v.html || "") + "</div>" + (v.cap ? "<figcaption>" + esc(v.cap) + "</figcaption>" : "") + "</figure>";
+      return '<figure><div class="np-cv">' + (three && isFace(v) ? '<img class="np-still' + (v.cam === "eyes" ? " eyes" : "") + '" src="' + (alive(plan) && v.cam === "face" ? "/living-face/poster-" + G.LIVING_EXAM.AS[plan.who.replace("-exam", "")] : "/neuron/people/face-" + plan.who.replace("-exam", "")) + '.webp?v=1" alt="">' : "") + '<canvas role="img" aria-label="' + esc(v.label) + '"' + (plan.turn ? ' tabindex="0" aria-roledescription="' + esc(plan.turn.name) + '"' : "") + "></canvas>" + (v.rl ? '<span class="np-rl r">' + h(v.rl[0]) + '</span><span class="np-rl l">' + h(v.rl[1]) + "</span>" : "") + (v.html || "") + "</div>" + (v.cap ? "<figcaption>" + esc(v.cap) + "</figcaption>" : "") + "</figure>";
     }).join("") + '</div><p class="np-note" role="status">' + h(STR.wait) + "</p></div>";
   }
   function say(state, k) { if (!cur || !cur.el) return; cur.el.setAttribute("data-state", state); cur.el.querySelector(".np-note").textContent = k ? I.t(STR[k]) : ""; }
@@ -151,6 +151,7 @@
     cur = null; if (!el || !next) return;
     plan = cur = next; plan.el = el; plan.t = 0; plan.was = was && was.live && was.kind === plan.kind && was.who === plan.who ? was : null;
     if (!gl()) return flat("none");
+    if (living(plan, my, el)) return;
     if (Date.now() < bad) return flat(why);
     var have = men[plan.who.replace("-exam", "")]; have = have && have.P;
     if (have && !plan.skin) return go(have);
@@ -160,7 +161,18 @@
     });
   }
   function isFace(v) { return v.cam === "face" || v.cam === "eyes"; }
-  function free() { G.clearTimeout(freeId); tok++; cur = null; next = null; freeId = G.setTimeout(drop, 400); } // short wait: the next screen of the lab may need the same patient
+  /* A figure that shows only the face or the eyes takes the lifelike face (living-exam.js). When that one cannot load, or is switched off, everything here goes on as before. */
+  function alive(plan) { var E = G.LIVING_EXAM; return !!E && E.on() && E.gl() && !plan.old && !plan.skin && !plan.turn && !plan.sway && plan.views.every(isFace) && (plan.st.face || {}).act !== "tongue"; }
+  function living(plan, my, el) {
+    if (!alive(plan)) return false; var E = G.LIVING_EXAM, cv = [].slice.call(el.querySelectorAll(".np-cv > canvas")), own = plan.views.map(function (v) { var x = null; if (v.before) v.before({ set: function (o) { x = o; } }); return x; });
+    plan.lst = plan.st; if (S3) { G.clearTimeout(freeId); freeId = G.setTimeout(drop, 400); } // one 3D picture at a time
+    plan.fig = E.figure({ who: plan.who.replace("-exam", ""), beat: plan.beat, state: function (i) { var o = {}, k; for (k in plan.lst) o[k] = plan.lst[k]; for (k in own[i] || {}) o[k] = own[i][k]; return o; },
+      views: plan.views.map(function (v, i) { return { canvas: cv[i], cam: v.cam, over: v.over ? function (g, w, hh, at) { v.over(g, w, hh, function (q) { return at(q.charAt(q.length - 1)); }, { at: function (k) { return k; } }); } : null }; }),
+      ready: function () { if (my === tok) { plan.living = true; say("live"); } },
+      fail: function () { plan.fig = null; plan.living = false; plan.old = true; if (my === tok && el.isConnected) { next = plan; say("wait", "wait"); mount(); } } });
+    return true;
+  }
+  function free() { G.clearTimeout(freeId); tok++; if (cur && cur.fig) cur.fig.stop(); cur = null; next = null; freeId = G.setTimeout(drop, 400); } // short wait: the next screen of the lab may need the same patient
 
   /* ---------- drawing one plan ---------- */
   // Every change of state goes through here. The foot is turned here and not by feet.footDrop: that turns the LEFT foot up (24 December 2026).
@@ -225,7 +237,7 @@
     if (p.sway && still) lean(p, 99); if (p.turn) p.turn.wire(cv[0], redraw);
     say("live"); if (!first && G.performance) first = G.performance.now(); redraw();
   }
-  function redraw() { if (S3) S3.g.draw(); }
+  function redraw() { if (S3) S3.g.draw(); if (cur && cur.fig) cur.fig.redraw(); }
   function lean(p, t) { // degrees: a fall to one side, or a growing sway that ends in a fall back
     var s = p.sway, z = 0, x = 0, k = Math.PI / 180;
     if (s.fall) x = (s.fall === "R" ? 1 : -1) * 11 * lim(t / 1.4) * (2 - lim(t / 1.4));
@@ -271,7 +283,7 @@
   }
   // j.tool: where to strike, worked out by the lab on the patient as he sits: function (P) returning {at, n, h, to}.
   function play(j) { if (cur && cur.live && j) { put(cur.P, {}); cur.P.root.updateMatrixWorld(true); j.tool = j.aim && !L.reduced() ? j.aim(cur.P) : null; j.t = cur.t + (j.tool ? LEAD : 0); if (L.reduced()) { j.hold = true; j.t = cur.t - 1; } cur.kick = cur.last = j; redraw(); } }
-  function move(part) { if (cur && cur.live) { put(cur.P, part); if (!cur.el.closest(".sr.on")) redraw(); } }
+  function move(part) { if (cur && cur.living) { cur.lst = mix(null, cur.lst, 1); for (var k in part) cur.lst[k] = part[k]; cur.fig.redraw(); return; } if (cur && cur.live) { put(cur.P, part); if (!cur.el.closest(".sr.on")) redraw(); } }
   D.addEventListener("click", function (e) { if (S3 && e.target.closest && e.target.closest("[data-act=srview]")) G.setTimeout(redraw, 0); });
 
   G.NEURON_PATIENT = { state: STATE, gl: gl, box: box, mount: mount, free: free, play: play, move: move, mids: mids, redraw: redraw, STR: STR,

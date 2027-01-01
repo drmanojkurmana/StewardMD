@@ -5,6 +5,12 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-29 · The living patient: our own real-time face, no bought or scanned person
+- **Decision.** One renderer and three made-up people for Neûron, Otós and Ophthalmós ([[Living Patient]]). Head shapes are mixes from ICT-FaceKit (MIT, licence read in its repository); skin, iris and sclera are painted by our own code.
+- **Why.** The bar was a photoreal head with working signs. Ready-made realistic heads are scans of real people with unclear commercial terms, or MetaHumans, which need Unreal Engine to make. This route has a clear licence, works offline and is small.
+- **Trade-off.** Close-up skin is a step below a real scan. A MetaHuman could replace the head later: the signs and the screen do not depend on which head is used.
+- **Status.** Built, behind `smd_livingface`, content is a draft.
+
 ## 2026-12-27 · 3D onboarding: real places, live 3D, light worked out beforehand
 - **Decision.** Every building, room and tool is a true 3D shape in the page. Its light and surface come from pictures rendered offline (Blender Cycles) from many standpoints and laid onto the shapes, so the camera moves through one place without a cut. Owner: "not as a pictures but 3D model world", "keep shot continuous rather than adding a fade blur inbetween".
 - **Why.** Sunlight, bounce light and glass at the level of the owner's reference reel cannot be computed live on a phone, and still pictures were rejected.

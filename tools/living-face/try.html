@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/specialty.css"><style>body{margin:0;font-family:system-ui,sans-serif}.sp-root{position:fixed;inset:0;display:flex;flex-direction:column}</style><body><div class="sp-root" id="r"></div>
+<script>
+// A bare host with the same few calls the modules have, to look at the screen alone. ?k=n|p|o &lang=hi &do=<js>
+(function(){var q=new URLSearchParams(location.search),st={},I={ACTIONS:{},leave:function(){var f=st.onLeave;st.onLeave=null;if(f)f();},paint:function(h){document.getElementById("r").innerHTML=h;},top:function(b,t,s,r){return '<div class="sp-top"><button class="sp-back" aria-label="'+b+'">‹</button><div class="sp-title"><b>'+t+'</b><span>'+s+'</span></div>'+(r||'')+'</div>';},langBtn:function(){return "";},lang:function(){return q.get("lang")||"en";}};
+var L={add:function(l){L.list.push(l)},list:[],s:function(k){return k==="sub"?"Neurology":"Back"},record:function(){},toLabs:function(){}},h={_internal:I,_st:st,_labs:L};
+if((q.get("k")||"n")==="n")window.NEURON=h;else if(q.get("k")==="p")window.OTOS=h;else window.OPHTHALMOS={_internal:I,_st:st,_sims:[]};})();
+</script><script src="/living-exam.js"></script><script>
+(async function(){var q=new URLSearchParams(location.search),E=LIVING_EXAM;E.open(q.get("k")||"n");var T=E.test,t0=Date.now();while(!(T.U()&&(T.U().ready||T.U().err))&&Date.now()-t0<80000)await new Promise(r=>setTimeout(r,100));console.log("ready",Date.now()-t0,T.U().err||"");T.stop();var DO=T.DO,U=T.U();
+function step(sec){for(var i=0;i<sec*30;i++){T.stop();}var n=Math.round(sec*12),real=T.S().draw;T.S().draw=function(){return U.camN||real.apply(this,arguments)};for(i=0;i<n;i++)T.step(1/12);T.S().draw=real;U.dirty=true;T.step(1/60);U.dirty=true;T.step(1/60);T.stop();}
+window.step=step;try{(new Function("DO","U","step","M",q.get("do")||"step(1)"))(DO,U,step,LIVING_EXAM_MODEL);}catch(e){console.log(e.stack)}T.stop();document.title="ready";})();
+</script>

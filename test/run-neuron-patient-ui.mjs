@@ -14,6 +14,7 @@ const lang = (hi) => ev(`NEURON.close(); var p=JSON.parse(localStorage.getItem("
 const drawn = (ms) => ev(`var p=CanvasRenderingContext2D.prototype, f=p.drawImage, n=0; p.drawImage=function(){n++; return f.apply(this,arguments);}; await new Promise(function(r){setTimeout(r,${ms});}); p.drawImage=f; return n;`);
 // Redness of the bare shins in each half of the picture: mean red over green, times 100. Lost skin is painted red.
 const red = () => ev(`var c=document.querySelector("${S}.np-tall .np-cv canvas"), k=document.createElement("canvas"), n=[0,0], m=[0,0]; k.width=c.width; k.height=c.height; var g=k.getContext("2d"); g.drawImage(c,0,0); var d=g.getImageData(0,Math.round(k.height*0.7),k.width,Math.round(k.height*0.18)).data; for(var i=0;i<d.length;i+=4) if(d[i+3]>200 && d[i]>70 && d[i]>d[i+1]*1.25){ var z=i/4%k.width<k.width/2?0:1; n[z]+=d[i]/Math.max(1,d[i+1]); m[z]++; } return [Math.round(n[0]/Math.max(1,m[0])*100),Math.round(n[1]/Math.max(1,m[1])*100)];`);
+await h.call("Page.addScriptToEvaluateOnNewDocument", { source: "localStorage.setItem(\"smd_livingface\", \"0\")" }); // this file tests the older patient, the one behind the living face (run-living-exam-ui.mjs)
 await h.size(390, 844); await h.app("?neuron=1"); await h.theme(true); if (!ok(await h.labs(), "Labs tab")) await h.end();
 
 if (!only || only === "sides") {
