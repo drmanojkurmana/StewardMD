@@ -9,12 +9,14 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    strategy: { fail-fast: false, matrix: { ref: [9d7cf39d0a45ddca753f35c52c08674048340734, 73196130604474b502f2cab4609d80ee4848c66b], n: [1, 2, 3, 4] } }
     env:
       CHROME: /usr/bin/google-chrome
       CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
     steps:
       - uses: actions/checkout@v4
-        with: { ref: 9d7cf39d0a45ddca753f35c52c08674048340734 }
+        with: { ref: '${{ matrix.ref }}' }
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
+      - run: google-chrome --version
       - run: node --experimental-test-module-mocks test/run-opd-clinic-billing-ui.mjs
