@@ -120,7 +120,7 @@ const PRESS = (label, n) => `(${function (label, n) {
   return false;
 }})(${JSON.stringify(label)},${n})`;
 
-const INIT = `try{ if(!localStorage.getItem('__uic')){ localStorage.setItem('__uic','1'); ['smd_onboarded','smd_onboard_v2_done','smd_intro_seen','smd_boot_seen','stewardmd_guest_used','smd_opd_queue','smd_cme','smd_pglog','smd_surgx','smd_clinix','smd_tokos','smd_kardiox','smd_thorex','smd_sknx','smd_fundx'].forEach(function(k){localStorage.setItem(k,'1')}); localStorage.setItem('smd_onboarding_tour','0'); localStorage.setItem('smd_theme','${DARK ? 'dark' : 'light'}'); } localStorage.removeItem('smd_resume_route'); }catch(e){} window.confirm=function(){return false}; window.alert=function(){}; window.prompt=function(){return null}; window.open=function(){return null}; Object.defineProperty(Navigator.prototype,'maxTouchPoints',{get:function(){return 5}});`;
+const INIT = `try{ if(!localStorage.getItem('__uic')){ localStorage.setItem('__uic','1'); ['smd_onboarded','smd_onboard_v2_done','smd_intro_seen','smd_boot_seen','stewardmd_guest_used','smd_opd_queue','smd_cme','smd_pglog','smd_surgx','smd_clinix','smd_tokos','smd_kardiox','smd_thorex','smd_sknx','smd_fundx'].forEach(function(k){localStorage.setItem(k,'1')}); localStorage.setItem('smd_onboarding_tour','0'); localStorage.setItem('stewardmd_account',JSON.stringify({type:'google',name:'Dr Test',email:'qa@example.test'})); localStorage.setItem('smd_theme','${DARK ? 'dark' : 'light'}'); } localStorage.removeItem('smd_resume_route'); }catch(e){} if(localStorage.getItem('__uic')==='1')window.SMD_AUTH={currentUser:{uid:'qa',email:'qa@example.test',displayName:'Dr Test',emailVerified:true,providerData:[],getIdToken:function(){return Promise.resolve('test')}},onAuthStateChanged:function(f){setTimeout(function(){f(window.SMD_AUTH.currentUser)},50);return function(){}},onIdTokenChanged:function(f){return function(){}},signOut:function(){return Promise.resolve()}}; window.confirm=function(){return false}; window.alert=function(){}; window.prompt=function(){return null}; window.open=function(){return null}; Object.defineProperty(Navigator.prototype,'maxTouchPoints',{get:function(){return 5}});`;
 const CHROME_BITS = `(${function (ST, SB, DARK) {
   let d = document.getElementById('__uicbar'); if (d) d.remove(); d = document.createElement('div'); d.id = '__uicbar'; d.setAttribute('aria-hidden', 'true');
   d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none';
@@ -131,10 +131,11 @@ const browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio'
 const report = [];
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 34) || 'x';
 
-async function boot(ctxErr) {
+async function boot(ctxErr, act) {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, screen: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, colorScheme: DARK ? 'dark' : 'light', serviceWorkers: 'block' });
+  if (act === 'welcome') await ctx.addInitScript(`try{ if(!localStorage.getItem('__uic')) localStorage.setItem('__uic','w'); }catch(e){}`);
   await ctx.addInitScript(INIT);
-  await ctx.route((u) => u.origin !== ORIGIN, (r) => { const u = new URL(r.request().url()); if (r.request().method() === 'GET' && /(^|\.)(stewardmd\.in|stewardmd\.pages\.dev|gstatic\.com|googleapis\.com|jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|esm\.sh)$/.test(u.hostname) && !u.pathname.startsWith('/api/')) return r.continue(); return r.abort(); });
+  await ctx.route((u) => u.origin !== ORIGIN, (r) => { const u = new URL(r.request().url()); if (r.request().method() === 'GET' && /(^|\.)(stewardmd\.in|stewardmd\.pages\.dev|gstatic\.com|googleapis\.com|jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|esm\.sh)$/.test(u.hostname) && !u.pathname.startsWith('/api/') && !/firebasejs|identitytoolkit|firestore|securetoken|firebaseapp/.test(u.href)) return r.continue(); return r.abort(); });
   const page = await ctx.newPage(); page.setDefaultTimeout(20000);
   page.on('pageerror', (e) => ctxErr.push('exception: ' + String(e.message).slice(0, 160)));
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
@@ -145,14 +146,14 @@ async function boot(ctxErr) {
 async function load(page, keepGate) {
   await page.goto(ORIGIN + '/?tour=0', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.SMD_openRoute && window.SB, null, { timeout: 45000 });
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(500);
   await page.evaluate(([dark, keep]) => { if (!keep) ['introPoster', 'splash', 'accountGate', 'introOverlay', 'smdBootSplash'].forEach((k) => document.getElementById(k)?.remove()); document.body.classList.toggle('dark', dark); document.documentElement.classList.toggle('dark', dark); window.__errMark = 1; }, [DARK, keepGate]);
 }
 async function openAct(page, act) {
   if (act === 'billing') { await page.goto(ORIGIN + '/clinic-billing.html', { waitUntil: 'load' }); await page.waitForTimeout(1500); return; }
   if (act === 'welcome') return;
   await page.evaluate((a) => { if (a === 'home') return; const h = document.getElementById('homeV2') || document.body; const b = document.createElement('button'); b.setAttribute('data-act', a); b.style.cssText = 'position:fixed;left:-50px;top:0;width:1px;height:1px'; if (a === 'digest' || window.SMD_openRoute.length === undefined) return SMD_openRoute(a); h.appendChild(b); b.click(); b.remove(); }, act);
-  await settle(page, 1700);
+  await settle(page, 1200);
 }
 async function settle(page, ms) {
   await page.waitForTimeout(ms);
@@ -174,17 +175,17 @@ async function capture(page, act, path, errs, info) {
   await grab('');
   const scrolled = await page.evaluate(() => { let sc = null; for (let e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); e; e = e.parentElement) { const c = getComputedStyle(e); if ((/(auto|scroll)/.test(c.overflowY) || e === document.scrollingElement) && e.scrollHeight > e.clientHeight + 60) { sc = e; break; } } if (!sc) return 0; window.__sc = sc; const from = sc.scrollTop; sc.scrollTop = Math.min(sc.scrollHeight, from + innerHeight * 0.72); return sc.scrollHeight / sc.clientHeight; }).catch(() => 0);
   if (scrolled) {
-    await page.waitForTimeout(450); await grab('@s');
-    if (scrolled > 2.4 || path.length === 0) { await page.evaluate(() => { window.__sc.scrollTop = window.__sc.scrollHeight; }).catch(() => {}); await page.waitForTimeout(450); await grab('@end'); }
+    await page.waitForTimeout(300); await grab('@s');
+    if (scrolled > 2.4 || path.length === 0) { await page.evaluate(() => { window.__sc.scrollTop = window.__sc.scrollHeight; }).catch(() => {}); await page.waitForTimeout(300); await grab('@end'); }
     await page.evaluate(() => { window.__sc.scrollTop = 0; }).catch(() => {});
   }
   report.push(rec); return rec;
 }
 async function runAct(act) {
-  const errs = []; let { ctx, page } = await boot(errs); const t0 = Date.now(); let n = 0; const seen = new Set();
+  const errs = []; let { ctx, page } = await boot(errs, act); const t0 = Date.now(); let n = 0; const seen = new Set();
   const fresh = async (path) => {
     await load(page, act === 'welcome'); await openAct(page, act);
-    for (const [l, k] of path) { const ok = await page.evaluate(PRESS(l, k)); if (!ok) return false; await settle(page, 1100); }
+    for (const [l, k] of path) { const ok = await page.evaluate(PRESS(l, k)); if (!ok) return false; await settle(page, 800); }
     return true;
   };
   try {
@@ -198,7 +199,7 @@ async function runAct(act) {
           // Tabs of the same screen can be pressed in place; otherwise start again from the module's first screen.
           let ok = false; const par = path.slice(0, -1), last = path[path.length - 1];
           const here = clean && par.length === 0 ? true : false;
-          if (here) ok = await page.evaluate(PRESS(last[0], last[1])); if (ok) await settle(page, 1100);
+          if (here) ok = await page.evaluate(PRESS(last[0], last[1])); if (ok) await settle(page, 800);
           if (!ok) ok = await fresh(path);
           if (!ok) { clean = false; continue; }
           const info = await page.evaluate(CANDS); clean = info.root === base.root && info.cands.length > 2;
@@ -207,7 +208,7 @@ async function runAct(act) {
           if (act === 'home' || act === 'alltools' || act === 'hospital') { clean = false; continue; }
           if (path.length < DEPTH) { const old = new Set(base.cands.map((c) => c.label)); const kinds = {}; const next = info.cands.filter((c) => !old.has(c.label)).filter((c) => (kinds[c.k] = (kinds[c.k] || 0) + 1) <= (c.isTab ? 5 : 1)).slice(0, 5).map((c) => [...path, [c.label, c.n]]); queue = queue.concat(next); }
           if (info.root !== base.root) clean = false;
-        } catch (e) { clean = false; errs.push('step ' + JSON.stringify(path) + ': ' + String(e.message).slice(0, 100)); if (page.isClosed()) { ({ ctx, page } = await boot(errs)); } }
+        } catch (e) { clean = false; errs.push('step ' + JSON.stringify(path) + ': ' + String(e.message).slice(0, 100)); if (page.isClosed()) { ({ ctx, page } = await boot(errs, act)); } }
       }
       if (queue.length) report.push({ act, left: queue.length });
     }
