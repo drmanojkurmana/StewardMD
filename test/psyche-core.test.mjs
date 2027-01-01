@@ -5,10 +5,10 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 const C = createRequire(import.meta.url)("../psyche-core.js"), J = (f) => JSON.parse(readFileSync(f, "utf8"));
 
-test("clozapine: India 2025, EU, UK and US schedules give the interval for the week of treatment", () => {
+test("clozapine: India (product label), EU, UK and US schedules give the interval for the week of treatment", () => {
   const at = (r, d) => C.clzStep(r, d);
   for (const r of ["india", "eu", "uk", "us"]) assert.equal(at(r, 20).days, 7, r + " starts weekly");
-  assert.ok(at("india", 18 * 7 + 10).days >= 28 && at("india", 900).days >= 365); assert.equal(at("uk", 18 * 7 + 10).days, 14); assert.equal(at("us", 150).days, 7); assert.equal(at("us", 220).days, 14);
+  assert.ok(at("india", 18 * 7 + 10).days === 28 && at("india", 900).days === 28); assert.equal(at("uk", 18 * 7 + 10).days, 14); assert.equal(at("us", 150).days, 7); assert.equal(at("us", 220).days, 14);
 });
 test("digit, tower and trail tasks are fair", () => {
   for (let s = 1; s < 60; s++) {
@@ -59,7 +59,7 @@ test("Mental Healthcare Act: section and dated deadlines", () => {
   const d = (s, o) => Object.fromEntries(C.deadlines(s, 0, o).map((x) => [x.k, x.at / 86400000])); assert.equal(d("s89").s89board, 7); assert.equal(d("s89", { woman: true }).s89board, 3); assert.equal(d("s89").s89end, 30); assert.equal(d("s90").s90board, 7); assert.equal(d("s90").s90end, 90); assert.equal(d("s94").s94end, 3); assert.equal(d("s87").minorBoard, 3);
 });
 test("clozapine counts and missed doses, lithium bands, late paliperidone", () => {
-  assert.equal(C.clzAnc("uk", 1490), "ukStop"); assert.equal(C.clzAnc("uk", 1800), "ukAmber"); assert.equal(C.clzAnc("eu", 1200), "euMild"); assert.equal(C.clzAnc("eu", 900), "euStop"); assert.equal(C.clzAnc("us", 499), "usStop"); assert.equal(C.clzAnc("india", 1200), "euMild"); assert.equal(C.clzAnc("uk", 1.8 * 1000000), null);
+  assert.equal(C.clzAnc("uk", 1490), "ukStop"); assert.equal(C.clzAnc("uk", 1800), "ukAmber"); assert.equal(C.clzAnc("eu", 1200), "euMild"); assert.equal(C.clzAnc("eu", 900), "euStop"); assert.equal(C.clzAnc("us", 499), "usStop"); assert.equal(C.clzAnc("india", 1200), "ukStop"); assert.equal(C.clzAnc("india", 1700), "ukAmber"); assert.equal(C.clzStep("india", 125).words, "weekly"); assert.equal(C.clzStep("india", 900).days, 28); assert.equal(C.clzAnc("uk", 1.8 * 1000000), null);
   assert.equal(C.clzMissed("uk", 47), "resume"); assert.equal(C.clzMissed("uk", 49), "restart"); assert.equal(C.clzMissed("us", 40), "us1"); assert.equal(C.clzMissed("us", 60), "us2"); assert.equal(C.clzMissed("us", 80), "restart");
   assert.equal(C.liLevel(1.5), "toxic"); assert.equal(C.liLevel(1.3), "high"); assert.equal(C.liLevel(0.8), "in"); assert.equal(C.liLevel(0.9, true), "above");
   assert.equal(C.paliLate(42), "onTime"); assert.equal(C.paliLate(43), "twoDoses"); assert.equal(C.paliLate(183), "restart");

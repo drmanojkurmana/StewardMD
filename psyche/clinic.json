@@ -28,6 +28,11 @@
    "short": "UK SmPC 2026",
    "url": "https://www.medicines.org.uk/emc/product/15497/smpc"
   },
+  "inclz": {
+   "label": "Clozapine (Lozapin, Torrent): Indian product information (April 2022)",
+   "short": "India label 2022",
+   "url": "https://torrentpharma.com/assets/3090_e9b32566ef.pdf"
+  },
   "lilabel": {
    "label": "Lithium carbonate tablets: US product label",
    "short": "Lithium label",
@@ -89,6 +94,7 @@
    "india": {
     "t": "India",
     "refs": [
+     "inclz",
      "ips25"
     ],
     "rows": [
@@ -97,15 +103,11 @@
       "Every week"
      ],
      [
-      "Next 2 years",
-      "Every month"
-     ],
-     [
       "After that",
-      "Every year"
+      "At least every 4 weeks, for as long as treatment lasts"
      ]
     ],
-    "note": "The Indian Psychiatric Society gives the timing but no cut-offs, so the bands below are the European ones. It also asks for CRP every week for the first 4 weeks."
+    "note": "Timing and cut-offs are from the Indian product label. Stop as well if white cells fall below 3,000. The Indian Psychiatric Society (2025) gives no cut-offs: it asks for monthly counts for 2 years after week 18, then yearly, and for CRP every week for the first 4 weeks."
    },
    "eu": {
     "t": "Europe",
@@ -244,7 +246,7 @@
     "Two days missed (US label)."
    ]
   },
-  "gap": "A gap in tablets also resets the blood counts. In the UK, 3 days to 4 weeks missed after week 18 means weekly counts for 6 weeks; 4 weeks or more means weekly counts for 18 weeks. In Europe, 4 weeks or more means weekly counts again.",
+  "gap": "A gap in tablets also resets the blood counts. In India and the UK, 3 days to 4 weeks missed after week 18 means weekly counts for 6 weeks; 4 weeks or more means weekly counts for 18 weeks. In Europe, 4 weeks or more means weekly counts again.",
   "ben": "Benign ethnic neutropenia recorded",
   "watch": [
    "Bowels, at every visit",
@@ -267,8 +269,8 @@
    ],
    "in": [
     "ok",
-    "In the usual target",
-    "Carry on."
+    "Within the treatment range",
+    "Aim for 0.8 to 1.0 in acute mania and 0.6 to 0.8 for maintenance. Side effects rise with the level."
    ],
    "above": [
     "care",
@@ -288,12 +290,16 @@
   },
   "facts": [
    [
-    "Target, acute",
-    "0.6 to 1.2 mEq/L"
+    "Target, acute mania",
+    "0.8 to 1.0 mEq/L (up to 1.2 is accepted)"
    ],
    [
-    "Older adults",
-    "0.4 to 0.8 may be enough"
+    "Target, maintenance",
+    "0.6 to 0.8 mEq/L"
+   ],
+   [
+    "Older adults or other illness",
+    "0.6 to 0.8 in acute mania, 0.4 to 0.6 for maintenance"
    ],
    [
     "When to take blood",
