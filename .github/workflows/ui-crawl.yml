@@ -1,0 +1,46 @@
+name: UI crawl (temporary harness)
+on:
+  push:
+    branches: [ui-fix-harness]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { cfg: "${{ steps.c.outputs.cfg }}", matrix: "${{ steps.c.outputs.matrix }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          echo "cfg=$(jq -c . crawl/config.json)" >> $GITHUB_OUTPUT
+          echo "matrix=$(jq -c '{mode: .modes, shard: [range(.shards)]}' crawl/config.json)" >> $GITHUB_OUTPUT
+  crawl:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: h }
+      - uses: actions/checkout@v4
+        with: { path: app, ref: "${{ fromJSON(needs.plan.outputs.cfg).ref }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: cd h && npm install --no-save --no-audit --no-fund playwright-core
+      - run: cd h && env ${{ fromJSON(needs.plan.outputs.cfg).env }} APP=$GITHUB_WORKSPACE/app OUT=$GITHUB_WORKSPACE/out/${{ matrix.mode }} MODE=${{ matrix.mode }} SHARD=${{ matrix.shard }}/${{ fromJSON(needs.plan.outputs.cfg).shards }} node crawl/crawl.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "crawl-${{ matrix.mode }}-${{ matrix.shard }}", path: out, retention-days: 2 }
+  collect:
+    needs: [plan, crawl]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: crawl-*, merge-multiple: true }
+      - run: |
+          cd all && git init -q -b shots && git config user.name "ui-crawl" && git config user.email "ui-crawl@users.noreply.github.com"
+          git add -A && git commit -qm "[CF-Pages-Skip] UI crawl pictures (temporary, not app code)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots:refs/heads/${{ fromJSON(needs.plan.outputs.cfg).out }}

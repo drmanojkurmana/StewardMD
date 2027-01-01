@@ -1,0 +1,221 @@
+/* UI crawl: opens every module of the app at a phone or iPad size, presses its tabs, tiles and rows, takes a picture of
+ * every distinct screen and writes measured findings. Test harness only; never merged into the app.
+ * env: APP=<app checkout> OUT=<dir> MODE=<size-theme> SHARD=i/n ACTS=a,b DEPTH=2 CAP=36 PLAN=<json of paths to replay> DPR=1 */
+import http from 'node:http';
+import { readFile, existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { extname, join, normalize } from 'node:path';
+import { chromium } from 'playwright-core';
+
+const APP = process.env.APP, OUT = process.env.OUT, MODE = process.env.MODE || 'phone-light';
+const [SIZE, THEME] = [MODE.slice(0, MODE.lastIndexOf('-')), MODE.slice(MODE.lastIndexOf('-') + 1)];
+const SIZES = { phone: [393, 852, 59, 34], small: [360, 640, 24, 0], ipad: [820, 1180, 24, 20], ipadl: [1180, 820, 24, 20] };
+const [W, H, ST, SB] = SIZES[SIZE]; const DARK = THEME === 'dark';
+const DEPTH = +(process.env.DEPTH || 2), CAP = +(process.env.CAP || 36), DPR = +(process.env.DPR || 1), WORKERS = +(process.env.WORKERS || 4);
+const BUDGET = +(process.env.BUDGET || 900) * 1000, T0 = Date.now();
+mkdirSync(OUT, { recursive: true });
+const ALL = ['home', 'menu', 'alltools', 'hospital', 'drugmenu', 'dosing', 'startcase', 'reasoning', 'search', 'cases', 'calculators', 'guidelines', 'syndromes', 'drugs', 'interactions',
+  'govschemes', 'docs', 'review', 'kxinbox', 'speckit', 'icdsearch', 'dosecalc', 'research', 'neo', 'adultref', 'electrolytes', 'insulin', 'icu', 'ward', 'codeblue', 'queue', 'wardsynq', 'settings',
+  'atlas', 'ophthalmos', 'tokos', 'anatomotion', 'endolab', 'prep', 'psyche', 'osteon', 'acctools', 'neuron', 'otos', 'narke', 'kardiox', 'kxlearn', 'oncohome', 'oncotree', 'staging',
+  'prescription', 'prescriptionVerify', 'askai', 'antibiogram', 'about', 'aboutfacts', 'dictate', 'retinalscan', 'thorex', 'sknx', 'clinix', 'pglog', 'cme', 'surgx', 'connect', 'connectpatient',
+  'agentconnect', 'followcare', 'maitri', 'customizetools', 'digest', 'notifications', 'welcome', 'billing'];
+const only = (process.env.ACTS || '').split(',').filter(Boolean);
+const [si, sn] = (process.env.SHARD || '0/1').split('/').map(Number);
+const acts = (only.length ? only : ALL).filter((_, i) => i % sn === si);
+const PLAN = process.env.PLAN ? JSON.parse(readFileSync(process.env.PLAN, 'utf8')) : null; // {act: [[label, ...], ...]}
+
+const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.mjs': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.gz': 'application/gzip' };
+const server = http.createServer((req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (p.startsWith('/api/')) { res.writeHead(404, { 'content-type': 'application/json' }); res.end('{"error":"not_found"}'); return; }
+  let fp = join(APP, normalize(p === '/' ? '/index.html' : p).replace(/^(\.\.[/\\])+/, ''));
+  if (!existsSync(fp) && extname(p) && existsSync(join(APP, 'data', p))) fp = join(APP, 'data', p);
+  if (!existsSync(fp) && !extname(p) && existsSync(fp + '.html')) fp += '.html';
+  readFile(fp, (err, d) => { if (err) { res.writeHead(404); res.end('404'); return; } res.writeHead(200, { 'content-type': TYPES[extname(fp)] || 'application/octet-stream' }); res.end(d); });
+});
+await new Promise((r) => server.listen(0, r)); const ORIGIN = 'http://localhost:' + server.address().port;
+
+const src = readFileSync(join(APP, 'test/run-app-ui-audit.mjs'), 'utf8');
+const CHECKER = src.slice(src.indexOf('String.raw`') + 11, src.indexOf('}`;') + 1);
+
+/* More checks, in the page: bars and buttons under the clock or home line, text printed over text, near-empty screens, sideways scroll inside the screen. */
+const EXTRA = `(${function (ST, SB) {
+  const W = innerWidth, H = innerHeight, out = [];
+  const add = (k, s) => { if (!out.some((o) => o.k === k && o.s === s)) out.push({ k, s: String(s).slice(0, 170) }); };
+  const lab = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '') + ' "' + (el.innerText || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 40) + '"';
+  const top = (el, x, y) => { const h = document.elementFromPoint(x, y); return h && (h === el || el.contains(h) || h.contains(el)); };
+  const vis = (el) => { if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false; return true; };
+  const clipOf = (el) => { let l = 0, t = 0, r = W, b = H, sx = false; for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p); if (s.overflowX !== 'visible' || s.overflowY !== 'visible') { const q = p.getBoundingClientRect(); if (s.overflowX !== 'visible') { l = Math.max(l, q.left); r = Math.min(r, q.right); if (/auto|scroll/.test(s.overflowX) && p.scrollWidth > p.clientWidth + 2) sx = true; } if (s.overflowY !== 'visible') { t = Math.max(t, q.top); b = Math.min(b, q.bottom); } } } return { l, t, r, b, sx }; };
+  const leaves = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(), c = 0; n && c < 9000; n = walker.nextNode(), c++) {
+    const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (t.length < 2) continue;
+    const el = n.parentElement; if (!el || /SCRIPT|STYLE|NOSCRIPT|OPTION|TEXTAREA/.test(el.tagName) || el.closest('svg')) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect();
+    if (r.width < 4 || r.height < 6 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
+    if (!vis(el)) continue;
+    const cl = clipOf(el); const q = { l: Math.max(r.left, cl.l), t: Math.max(r.top, cl.t), r: Math.min(r.right, cl.r), b: Math.min(r.bottom, cl.b) };
+    if (q.r - q.l < 4 || q.b - q.t < 5) continue;
+    if (!top(el, Math.min(W - 1, (q.l + q.r) / 2), Math.min(H - 1, (q.t + q.b) / 2))) continue;
+    leaves.push({ el, q, t, r, cl, lines: [...rg.getClientRects()] });
+  }
+  if (leaves.reduce((a, x) => a + x.t.length, 0) < 25) add('empty', 'hardly any text on the screen');
+  for (const x of leaves) {
+    const fixed = (() => { for (let p = x.el; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/auto|scroll/.test(s.overflowY) && p.scrollHeight > p.clientHeight + 2 && p.scrollTop > 2) return false; } return true; })();
+    if (fixed && x.q.t < ST - 6 && ST > 0) add('notch', Math.round(x.q.t) + 'px from the top: ' + lab(x.el));
+    if (!x.cl.sx && x.r.right > x.cl.r + 3) add('cut', 'text cut at the right by ' + Math.round(x.r.right - x.cl.r) + 'px: ' + lab(x.el));
+    if (!x.cl.sx && x.q.r > W - 3) add('edge', 'text touches the right edge: ' + lab(x.el));
+    else if (!x.cl.sx && x.q.l < 3) add('edge', 'text touches the left edge: ' + lab(x.el));
+  }
+  for (let i = 0; i < leaves.length; i++) for (let j = i + 1; j < leaves.length && j < i + 60; j++) {
+    const a = leaves[i], b = leaves[j]; if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+    for (const p of a.lines.slice(0, 6)) for (const q of b.lines.slice(0, 6)) {
+      const w = Math.min(p.right, q.right) - Math.max(p.left, q.left), h = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
+      if (w > 6 && h > Math.min(p.height, q.height) * 0.45) add('overlap', lab(a.el) + ' over ' + lab(b.el));
+    }
+  }
+  document.querySelectorAll('button,a[href],[role=button],[role=tab],input,select').forEach((b) => {
+    const r = b.getBoundingClientRect(); if (r.width < 6 || r.height < 6 || !vis(b)) return;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2; if (cx < 0 || cx > W || cy < 0 || cy > H || !top(b, cx, cy)) return;
+    const s = clipOf(b); const scrolled = (() => { for (let p = b; p && p !== document.body; p = p.parentElement) if (p.scrollTop > 2) return true; return false; })();
+    if (ST && !scrolled && r.top < ST - 8 && cy < ST) add('notch', 'button ' + Math.round(r.top) + '..' + Math.round(r.bottom) + 'px from the top: ' + lab(b));
+    let scrollable = false; for (let p = b.parentElement; p && p !== document.body; p = p.parentElement) { const c = getComputedStyle(p); if (/auto|scroll/.test(c.overflowY) && p.scrollHeight > p.clientHeight + 2) { scrollable = true; break; } }
+    if (SB && !scrollable && r.bottom > H - 12) add('homebar', 'button under the home line: ' + lab(b));
+    if (b.matches('button') && b.scrollWidth > b.clientWidth + 2 && getComputedStyle(b).overflowX !== 'visible') add('btncut', 'button text wider than the button: ' + lab(b));
+  });
+  document.querySelectorAll('*').forEach((e) => { const c = getComputedStyle(e); if (/auto|scroll/.test(c.overflowY) && /auto|scroll/.test(c.overflowX) && e.clientHeight > H * 0.4 && e.scrollWidth > e.clientWidth + 3 && vis(e)) add('sideways', lab(e).slice(0, 60) + ' scrolls sideways ' + e.scrollWidth + '>' + e.clientWidth); });
+  return out;
+}})(${ST},${SB})`;
+
+/* Things to press on the screen in front: tabs first, then tiles, then one or two of each kind of row. */
+const CANDS = `(${function () {
+  const W = innerWidth, H = innerHeight;
+  const layer = (() => { let best = null; for (const [x, y] of [[W / 2, H / 2], [W / 2, H * .3], [W / 2, H * .75]]) { let c = null; for (let e = document.elementFromPoint(x, y); e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.position === 'fixed') { const r = e.getBoundingClientRect(); if (r.width > W * .5 && r.height > H * .3) c = e; } } if (c) { best = c; break; } } return best || document.body; })();
+  const bad = /^(back|close|done|cancel|home|delete|remove|sign ?out|log ?out|erase|reset|clear|call|share|print|export|download|upload|dismiss|go back|exit)\b|×|✕|whatsapp|reload|restart|update now|buy|pay|subscribe|mail/i;
+  const groups = {}, out = [];
+  const els = [...layer.querySelectorAll('button,a[href^="#"],[role=button],[role=tab],[data-act],[data-tab],summary,[onclick]')];
+  for (const el of els) {
+    const r = el.getBoundingClientRect(); if (r.width < 14 || r.height < 14) continue;
+    if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    if (el.disabled || el.getAttribute('aria-disabled') === 'true' || el.getAttribute('aria-selected') === 'true') continue;
+    if (layer === document.body && el.closest('[aria-hidden=true]')) continue;
+    const label = (el.getAttribute('aria-label') || el.innerText || el.title || '').replace(/\s+/g, ' ').trim().slice(0, 60); if (!label || bad.test(label)) continue;
+    const isTab = el.getAttribute('role') === 'tab' || el.hasAttribute('data-tab') || !!el.closest('nav,[role=tablist],[class*=tabs],[class*=tabbar],[class*=-nav]');
+    const cls = (isTab ? 'T:' : '') + el.tagName + '.' + String(el.className.baseVal ?? el.className).split(/\s+/).filter((c) => !/^(on|active|sel|selected|is-)/.test(c))[0] + '|' + (el.parentElement ? String(el.parentElement.className).split(/\s+/)[0] : '');
+    (groups[cls] = groups[cls] || []).push({ label, isTab, tile: r.width > 60 && r.height > 50, y: r.top, n: 0 });
+  }
+  const cnt = {};
+  for (const k in groups) { const g = groups[k], lim = g[0].isTab ? 14 : g.length <= 12 ? 12 : 3; for (const c of g.slice(0, lim)) out.push({ ...c, k }); }
+  for (const o of out) { o.n = cnt[o.label] = (cnt[o.label] ?? -1) + 1; }
+  out.sort((a, b) => (b.isTab - a.isTab) || (b.tile - a.tile) || (a.y - b.y));
+  const txt = (layer.innerText || '').replace(/\d+/g, '#').replace(/\s+/g, ' ').slice(0, 900);
+  return { root: layer.id || String(layer.className).split(' ')[0] || 'body', sig: (layer.id || layer.className || '') + '|' + txt, cands: out };
+}})()`;
+const PRESS = (label, n) => `(${function (label, n) {
+  const W = innerWidth, H = innerHeight;
+  const layer = (() => { for (const [x, y] of [[W / 2, H / 2], [W / 2, H * .3], [W / 2, H * .75]]) { let c = null; for (let e = document.elementFromPoint(x, y); e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.position === 'fixed') { const r = e.getBoundingClientRect(); if (r.width > W * .5 && r.height > H * .3) c = e; } } if (c) return c; } return document.body; })();
+  let k = 0; const els = [...layer.querySelectorAll('button,a[href^="#"],[role=button],[role=tab],[data-act],[data-tab],summary,[onclick]')];
+  for (const el of els) { const r = el.getBoundingClientRect(); if (r.width < 14 || r.height < 14) continue; if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    if ((el.getAttribute('aria-label') || el.innerText || el.title || '').replace(/\s+/g, ' ').trim().slice(0, 60) !== label) continue;
+    if (k++ === n) { el.scrollIntoView({ block: 'center', inline: 'center' }); el.click(); return true; } }
+  return false;
+}})(${JSON.stringify(label)},${n})`;
+
+const INIT = `try{ if(!localStorage.getItem('__uic')){ localStorage.setItem('__uic','1'); ['smd_onboarded','smd_onboard_v2_done','smd_intro_seen','smd_boot_seen','stewardmd_guest_used','smd_opd_queue','smd_cme','smd_pglog','smd_surgx','smd_clinix','smd_tokos','smd_kardiox','smd_thorex','smd_sknx','smd_fundx'].forEach(function(k){localStorage.setItem(k,'1')}); localStorage.setItem('smd_onboarding_tour','0'); localStorage.setItem('smd_theme','${DARK ? 'dark' : 'light'}'); } localStorage.removeItem('smd_resume_route'); }catch(e){} window.confirm=function(){return false}; window.alert=function(){}; window.prompt=function(){return null}; window.open=function(){return null}; Object.defineProperty(Navigator.prototype,'maxTouchPoints',{get:function(){return 5}});`;
+const CHROME_BITS = `(${function (ST, SB, DARK) {
+  let d = document.getElementById('__uicbar'); if (d) d.remove(); d = document.createElement('div'); d.id = '__uicbar'; d.setAttribute('aria-hidden', 'true');
+  d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none';
+  d.innerHTML = (ST >= 50 ? '<div style="position:absolute;top:11px;left:50%;width:120px;height:35px;margin-left:-60px;border-radius:20px;background:#000;border:1px solid #333"></div>' : '') + (SB ? '<div style="position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:' + (DARK ? '#fff' : '#000') + '"></div>' : '');
+  document.documentElement.appendChild(d); return 1; }})(${ST},${SB},${DARK})`;
+
+const browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const report = [];
+const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 34) || 'x';
+
+async function boot(ctxErr) {
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, screen: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, colorScheme: DARK ? 'dark' : 'light', serviceWorkers: 'block' });
+  await ctx.addInitScript(INIT);
+  await ctx.route((u) => u.origin !== ORIGIN, (r) => { const u = new URL(r.request().url()); if (r.request().method() === 'GET' && /(^|\.)(stewardmd\.in|stewardmd\.pages\.dev|gstatic\.com|googleapis\.com|jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|esm\.sh)$/.test(u.hostname) && !u.pathname.startsWith('/api/')) return r.continue(); return r.abort(); });
+  const page = await ctx.newPage(); page.setDefaultTimeout(20000);
+  page.on('pageerror', (e) => ctxErr.push('exception: ' + String(e.message).slice(0, 160)));
+  page.on('dialog', (d) => d.dismiss().catch(() => {}));
+  const cdp = await ctx.newCDPSession(page);
+  try { await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: ST, topMax: ST, bottom: SB, bottomMax: SB, left: 0, right: 0 } }); } catch (e) { ctxErr.push('insets: ' + e.message); }
+  return { ctx, page };
+}
+async function load(page, keepGate) {
+  await page.goto(ORIGIN + '/?tour=0', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.SMD_openRoute && window.SB, null, { timeout: 45000 });
+  await page.waitForTimeout(900);
+  await page.evaluate(([dark, keep]) => { if (!keep) ['introPoster', 'splash', 'accountGate', 'introOverlay', 'smdBootSplash'].forEach((k) => document.getElementById(k)?.remove()); document.body.classList.toggle('dark', dark); document.documentElement.classList.toggle('dark', dark); window.__errMark = 1; }, [DARK, keepGate]);
+}
+async function openAct(page, act) {
+  if (act === 'billing') { await page.goto(ORIGIN + '/clinic-billing.html', { waitUntil: 'load' }); await page.waitForTimeout(1500); return; }
+  if (act === 'welcome') return;
+  await page.evaluate((a) => { if (a === 'home') return; const h = document.getElementById('homeV2') || document.body; const b = document.createElement('button'); b.setAttribute('data-act', a); b.style.cssText = 'position:fixed;left:-50px;top:0;width:1px;height:1px'; if (a === 'digest' || window.SMD_openRoute.length === undefined) return SMD_openRoute(a); h.appendChild(b); b.click(); b.remove(); }, act);
+  await settle(page, 1700);
+}
+async function settle(page, ms) {
+  await page.waitForTimeout(ms);
+  await page.waitForFunction(() => !document.querySelector('.smd-ld-cover'), null, { timeout: 9000 }).catch(() => {});
+  await page.waitForTimeout(250);
+}
+async function capture(page, act, path, errs, info) {
+  const name = [act, ...path.map((p) => slug(p[0]) + (p[1] ? '~' + p[1] : ''))].join('__');
+  const rec = { act, path, name, root: info.root, issues: [], errs: errs.splice(0) };
+  const grab = async (suffix) => {
+    try {
+      await page.evaluate(CHECKER); const a = await page.evaluate('window.__uiAudit()'); const b = await page.evaluate(EXTRA);
+      for (const x of [...a.issues, ...b]) if (!rec.issues.some((y) => y.k === x.k && y.s === x.s)) rec.issues.push({ k: x.k, s: x.s, at: suffix || 'top' });
+    } catch (e) { rec.errs.push('check: ' + String(e.message).slice(0, 120)); }
+    await page.evaluate(CHROME_BITS).catch(() => {});
+    await page.screenshot({ path: join(OUT, `${name}${suffix}.jpg`), type: 'jpeg', quality: DPR > 1 ? 88 : 72, animations: 'disabled' }).catch((e) => rec.errs.push('shot: ' + String(e.message).slice(0, 80)));
+    await page.evaluate(() => document.getElementById('__uicbar')?.remove()).catch(() => {});
+  };
+  await grab('');
+  const scrolled = await page.evaluate(() => { let sc = null; for (let e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); e; e = e.parentElement) { const c = getComputedStyle(e); if ((/(auto|scroll)/.test(c.overflowY) || e === document.scrollingElement) && e.scrollHeight > e.clientHeight + 60) { sc = e; break; } } if (!sc) return 0; window.__sc = sc; const from = sc.scrollTop; sc.scrollTop = Math.min(sc.scrollHeight, from + innerHeight * 0.72); return sc.scrollHeight / sc.clientHeight; }).catch(() => 0);
+  if (scrolled) {
+    await page.waitForTimeout(450); await grab('@s');
+    if (scrolled > 2.4 || path.length === 0) { await page.evaluate(() => { window.__sc.scrollTop = window.__sc.scrollHeight; }).catch(() => {}); await page.waitForTimeout(450); await grab('@end'); }
+    await page.evaluate(() => { window.__sc.scrollTop = 0; }).catch(() => {});
+  }
+  report.push(rec); return rec;
+}
+async function runAct(act) {
+  const errs = []; let { ctx, page } = await boot(errs); const t0 = Date.now(); let n = 0; const seen = new Set();
+  const fresh = async (path) => {
+    await load(page, act === 'welcome'); await openAct(page, act);
+    for (const [l, k] of path) { const ok = await page.evaluate(PRESS(l, k)); if (!ok) return false; await settle(page, 1100); }
+    return true;
+  };
+  try {
+    if (PLAN) { for (const path of PLAN[act] || []) { try { const ok = await fresh(path); const info = await page.evaluate(CANDS); const r = await capture(page, act, path, errs, info); if (!ok) r.missed = true; } catch (e) { report.push({ act, path, failed: String(e.message).slice(0, 200) }); } } }
+    else {
+      await fresh([]); const base = await page.evaluate(CANDS); seen.add(base.sig); await capture(page, act, [], errs, base); n++;
+      let queue = base.cands.map((c) => [[c.label, c.n]]); let clean = true;
+      while (queue.length && n < CAP && Date.now() - T0 < BUDGET && Date.now() - t0 < 240000) {
+        const path = queue.shift();
+        try {
+          // Tabs of the same screen can be pressed in place; otherwise start again from the module's first screen.
+          let ok = false; const par = path.slice(0, -1), last = path[path.length - 1];
+          const here = clean && par.length === 0 ? true : false;
+          if (here) ok = await page.evaluate(PRESS(last[0], last[1])); if (ok) await settle(page, 1100);
+          if (!ok) ok = await fresh(path);
+          if (!ok) { clean = false; continue; }
+          const info = await page.evaluate(CANDS); clean = info.root === base.root && info.cands.length > 2;
+          if (seen.has(info.sig)) continue; seen.add(info.sig);
+          await capture(page, act, path, errs, info); n++;
+          if (act === 'home' || act === 'alltools' || act === 'hospital') { clean = false; continue; }
+          if (path.length < DEPTH) { const old = new Set(base.cands.map((c) => c.label)); const kinds = {}; const next = info.cands.filter((c) => !old.has(c.label)).filter((c) => (kinds[c.k] = (kinds[c.k] || 0) + 1) <= (c.isTab ? 5 : 1)).slice(0, 5).map((c) => [...path, [c.label, c.n]]); queue = queue.concat(next); }
+          if (info.root !== base.root) clean = false;
+        } catch (e) { clean = false; errs.push('step ' + JSON.stringify(path) + ': ' + String(e.message).slice(0, 100)); if (page.isClosed()) { ({ ctx, page } = await boot(errs)); } }
+      }
+      if (queue.length) report.push({ act, left: queue.length });
+    }
+  } catch (e) { report.push({ act, failed: String(e.message).slice(0, 300), errs }); }
+  await ctx.close().catch(() => {});
+  console.log(`${act}: ${n} screens, ${Math.round((Date.now() - t0) / 1000)}s`);
+}
+const q = acts.slice(); await Promise.all(Array.from({ length: WORKERS }, async () => { while (q.length) { const a = q.shift(); await runAct(a); } }));
+await browser.close(); server.close();
+writeFileSync(join(OUT, `report-${si}.json`), JSON.stringify({ mode: MODE, report }, null, 0));
+console.log('done', report.length, Math.round((Date.now() - T0) / 1000) + 's'); process.exit(0);
