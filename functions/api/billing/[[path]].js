@@ -20,7 +20,8 @@
  */
 import { identify, verifiedClaimsFor, cfAccessEmail } from "../../_fbauth.js";
 import { hitLimit, clientIp } from "../../_ratelimit.js";
-import { ownerOK, tokenMatch } from "../../_adminauth.js";
+import { ownerOK, tokenMatch, emailFromToken } from "../../_adminauth.js";
+import { institutionRoute, couponFallbackToSeat } from "../../_institution.js";
 import { requireAppCheck } from "../../_appcheck.js";
 import { entitlementFor, grantPro, revokePro, promoUntil, promoActive } from "../../_entitlement.js";
 import { markFirstSeen } from "../../_lifecycle.js";
@@ -778,7 +779,10 @@ export async function onRequest(context) {
         const uid = rawUid(await identify(request, env));
         if (!uid) return json({ error: "signin-required" }, 401);
         let body = {}; try { body = (await request.json()) || {}; } catch (e) {}
-        const r = await redeemCoupon(env, body.code, uid);
+        let r = await redeemCoupon(env, body.code, uid);
+        // Institution seat code typed into the same "Have a code?" box (owner decision 6): no new screen needed.
+        const inst = await couponFallbackToSeat(env, r, body.code, uid);
+        if (inst) return json(inst.body, inst.status);
         // PrepNucleus code: confirmation email on the first redeem only.
         if (r.ok && r.type === "prep" && !r.already) {
           const pv = r.prepPro || {};
@@ -818,6 +822,12 @@ export async function onRequest(context) {
       }
       if (seg === "costcap" && method === "POST") return json({ email, ok: await setUserCostCap(kv, email, body.inr) });   // inr null/"" clears → env/role default
       return json({ error: "bad-request", seg, sub, method }, 400);
+    }
+
+    // ---- institution seat licences (owner decision 6; flag INSTITUTION_SEATS_ON; logic in _institution.js) ----
+    if (seg === "institution") {
+      let who = null; try { who = emailFromToken((request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "")) || null; } catch (e) {}
+      return await institutionRoute(request, env, sub, { plans: plans(env), who, ownerOK: () => ownerOK(request, env), uid: async () => { const id = await identify(request, env); return typeof id === "string" && id.indexOf("fb:") === 0 ? id.slice(3) : null; } });
     }
 
     // ---- co-resident shared AI pool (owner-linked): both accounts of the ₹299 pair meter as one. ----
