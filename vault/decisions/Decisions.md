@@ -9,7 +9,7 @@ Dated architectural calls + why. Newest first. Keep each short: **decision · wh
 - **Decision.** Psychē's India setting uses the Indian clozapine label (Lozapin, April 2022): weekly counts for 18 weeks, then at least every 4 weeks, and stop below ANC 1500 or WBC 3000 (owner: "Indian label"). Lithium: 0.8 to 1.0 mEq/L in acute mania, 0.6 to 0.8 for maintenance, lower in older adults (IPS bipolar guideline, 2025 update).
 - **Why.** The society's 2025 schizophrenia guideline gives no cut-offs, and MaiK's stop warning already used the label's. The old protocol mixed UK timing with US cut-offs.
 - **Trade-off.** Stricter than Europe's 2025 rule (stop below 1000, yearly counts later). The schizophrenia protocol shows India, Europe and the USA on separate lines.
-- **Status.** In review. `kb/ai/maik-step-vec` has to be rebuilt on the Mac before the merge.
+- **Status.** Merged on the owner's yes. The new lines of `kb/ai/maik-step-vec` were made on a GitHub runner with the app's own search model and llama.cpp b11696; all other lines kept their vectors.
 
 ## 2026-12-29 · The living patient: our own real-time face, no bought or scanned person
 - **Decision.** One renderer and three made-up people for Neûron, Otós and Ophthalmós ([[Living Patient]]). Head shapes are mixes from ICT-FaceKit (MIT, licence read in its repository); skin, iris and sclera are painted by our own code.
