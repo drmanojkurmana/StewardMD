@@ -735,25 +735,29 @@
       grid.appendChild(c);
       return c;
     }
-    card("ml-action-primary", mlIco("search"), "Search Drug Index", "Find generic or brand medicines",
+    card("ml-action-primary", mlIco("search"), "Search Drug Index", "Generic or brand",
       { "data-ml-open": "index" }, function () { _openAdd = "index"; render(); });
     card("", mlIco("edit"), "Type / Paste list", "e.g. metformin 500 mg BD",
       { "data-ml-open": "paste" }, function () { _openAdd = "paste"; render(); });
     // Scan = on-device-first AI Vision (native ML Kit OCR) — hide on web.
-    if (window.SMD_IS_NATIVE) card("", mlIco("camera"), "Scan prescription", "Prescription, OPD ticket, case sheet, PDF",
+    if (window.SMD_IS_NATIVE) card("", mlIco("camera"), "Scan prescription", "Prescription or case sheet",
       { "data-ml-scan": "1" }, function () { startScan(); });
-    card("", mlIco("hospital"), "Ward Sync", "Import current medication chart",
-      { "data-ml-wardsync-card": "1" }, function () { wardPrimaryAction(); });
+    // ONE Ward Sync entry: this tile is the patient-select / chart-import action
+    // (same wardPrimaryAction the old duplicate card button called).
+    var ward = wardReadyState();
+    card("", mlIco("hospital"),
+      ward.ready ? "Ward Sync: " + ptInitials(ward.pt.name) : "Ward Sync",
+      ward.ready ? "Fetch medication history" : "Select patient, import chart",
+      { "data-ml-wardsync-card": "1", "data-ml-wardsync": "1",
+        "aria-label": ward.ready ? "Ward Sync: fetch medication history" : "Ward Sync: select patient and import chart" },
+      function () { wardPrimaryAction(); });
     container.appendChild(grid);
 
     // quick single-medicine typing entry (keeps a data-ml-open='manual' hook)
-    var typeLink = el("button", { cls: "ml-mini-btn", html: mlIco("plus") + " Type one medicine",
+    var typeLink = el("button", { cls: "ml-mini-btn ml-type-one", html: mlIco("plus") + " Type one medicine",
       attrs: { "data-ml-open": "manual", type: "button" }, });
-    typeLink.style.marginTop = "10px";
     typeLink.addEventListener("click", function () { _openAdd = "manual"; render(); });
     container.appendChild(typeLink);
-
-    renderWardCard(container);
   }
 
   function wardReadyState() {
@@ -772,25 +776,6 @@
       try { if (window.openGHIS) { window.openGHIS(); return; } } catch (e) {}
       toast("Open Ward Sync from the menu to pick a patient.");
     }
-  }
-  function renderWardCard(container) {
-    var w = wardReadyState();
-    var card = el("div", { cls: "ml-ward-card" });
-    card.appendChild(el("div", { cls: "ml-ward-ic", html: mlIco("hospital") }));
-    var body = el("div", { cls: "ml-ward-body" });
-    if (w.ready) {
-      body.appendChild(el("div", { cls: "ml-ward-t", text: "Ward Sync: " + ptInitials(w.pt.name) }));
-      body.appendChild(el("div", { cls: "ml-ward-d", text: "Last sync: not fetched" }));
-    } else {
-      body.appendChild(el("div", { cls: "ml-ward-t", text: "Ward Sync" }));
-      body.appendChild(el("div", { cls: "ml-ward-d", text: "Select a patient to import current medicines" }));
-    }
-    card.appendChild(body);
-    var btn = el("button", { cls: "ml-ward-btn", attrs: { "data-ml-wardsync": "1", type: "button" },
-      text: w.ready ? "Fetch medication history" : "Select patient" });
-    btn.addEventListener("click", wardPrimaryAction);
-    card.appendChild(btn);
-    container.appendChild(card);
   }
 
   /* ---- bottom-sheet primitive (rendered inside _root so it sits over the workspace) ---- */
@@ -1406,7 +1391,7 @@
       var head = el("div", { cls: "ml-empty-head" });
       head.appendChild(el("div", { cls: "ml-empty-title", text: "Medication list" }));
       head.appendChild(el("div", { cls: "ml-empty-sub",
-        text: "Add medicines from Drug Index, type a prescription, scan a case sheet, or import from Ward Sync." }));
+        text: "Choose how to add medicines." }));
       main.appendChild(head);
       renderActionGrid(main);
     } else {
@@ -1438,7 +1423,8 @@
       renderActionGrid(main, true);
     }
 
-    renderReviewAside(aside);
+    if (present > 0) renderReviewAside(aside);
+    else work.classList.add("ml-work-empty");
     work.appendChild(main); work.appendChild(aside);
     if (_checking) work.setAttribute("inert", "");
     _root.appendChild(work);
@@ -1792,7 +1778,7 @@
 ".ml-empty-head{margin:2px 0 12px}",
 ".ml-empty-title{font:800 18px var(--sans);color:var(--ink,#14202b)}",
 ".ml-empty-sub{font:500 13px var(--sans);color:var(--slate,#2d4356);margin-top:3px;line-height:1.45}",
-".ml-action-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}",
+".ml-action-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:1fr;gap:12px}.ml-type-one{width:100%;min-height:48px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-size:13px}",
 ".ml-action-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:var(--panel,#fff);border:1px solid var(--line,#d7dee3);border-radius:14px;padding:14px;cursor:pointer;transition:border-color .12s,box-shadow .12s;min-height:88px}",
 ".ml-action-card:hover{border-color:var(--teal,#0e6e63);box-shadow:0 2px 10px rgba(14,110,99,.08)}",
 ".ml-action-card:active{transform:scale(.99)}",
@@ -1863,7 +1849,7 @@
 ".ml-footer-inner{max-width:1240px;margin:0 auto}",
 ".ml-check-btn{width:100%;min-height:52px;background:var(--teal,#0e6e63);color:#fff;border:none;border-radius:13px;padding:14px;font:800 15px var(--sans);cursor:pointer;box-sizing:border-box;letter-spacing:.01em}",
 ".ml-check-btn:active{transform:scale(.995)}",
-".ml-check-btn:disabled{background:#c3d3ce;color:#eef4f2;cursor:not-allowed}",
+".ml-check-btn:disabled{background:var(--teal-soft,#e3f1ee);color:var(--teal,#0e6e63);cursor:not-allowed;box-shadow:inset 0 0 0 1px var(--teal,#0e6e63)}",
 ".ml-footer-hint{text-align:center;font:600 11.5px var(--sans);color:var(--slate-soft,#5a7184);margin-top:7px}",
 /* ---- bottom sheets ---- */
 ".ml-scrim{position:fixed;inset:0;z-index:40;background:rgba(8,18,26,.42);opacity:0;animation:mlfade .18s ease forwards}",

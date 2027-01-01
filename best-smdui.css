@@ -1311,6 +1311,130 @@ html body #miOverlay#miOverlay .ml-footer-hint{
   margin-top:var(--smd-space-8); font-size:12px; line-height:16px;
 }
 
+
+/* ---- Interactions clean-up 2027-01-02 (owner: "too dirty") ----
+   One Ward Sync tile (duplicate card removed in medlist.js), compact
+   collapsible advisory, equal tiles, no empty reviews card, readable
+   disabled CTA, iPad centred column. Measurement only. */
+html body #miOverlay#miOverlay .ddi-head{
+  gap:var(--smd-space-8);
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8))
+          var(--smd-margin-screen) var(--smd-space-8);
+}
+html body #miOverlay#miOverlay .ddi-head-title{
+  font-size:22px; line-height:28px; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+html body #miOverlay#miOverlay .ddi-head-sub{
+  margin-top:0; font-size:13px; line-height:18px; white-space:nowrap;
+}
+html body #miOverlay#miOverlay .ddi-patient{
+  height:36px; min-height:36px; margin:var(--smd-space-6) 0;
+  padding:0 var(--smd-space-12); display:inline-flex; align-items:center;
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+  cursor:pointer; font-family:inherit;
+}
+html body #miOverlay#miOverlay .ddi-advisory{
+  padding:var(--smd-space-8) var(--smd-margin-screen);
+  font-size:12px; line-height:16px; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+html body #miOverlay#miOverlay .ml-work{
+  max-width:840px; margin:0 auto; width:100%; box-sizing:border-box;
+  padding:var(--smd-space-16) var(--smd-margin-screen) var(--smd-space-24);
+  gap:var(--smd-section-gap);
+}
+html body #miOverlay#miOverlay .ml-work-empty{ grid-template-columns:minmax(0,1fr); }
+html body #miOverlay#miOverlay .ml-empty-head{ margin:0 0 var(--smd-space-12); }
+html body #miOverlay#miOverlay .ml-empty-title{ font-size:17px; line-height:22px; }
+html body #miOverlay#miOverlay .ml-empty-sub{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body #miOverlay#miOverlay .ml-action-grid{
+  gap:var(--smd-grid-gutter); grid-auto-rows:1fr;
+}
+html body #miOverlay#miOverlay .ml-action-card{
+  height:100%; min-height:96px; box-sizing:border-box;
+  gap:var(--smd-space-4); padding:var(--smd-card-pad);
+  border-radius:var(--smd-radius-card);
+}
+html body #miOverlay#miOverlay .ml-action-ic svg{ width:20px; height:20px; }
+html body #miOverlay#miOverlay .ml-action-t{ font-size:16px; line-height:22px; }
+html body #miOverlay#miOverlay .ml-action-d{ font-size:13px; line-height:18px; }
+html body #miOverlay#miOverlay .ml-action-grid-compact .ml-action-card{
+  min-height:var(--smd-touch); height:auto; padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-pill);
+}
+html body #miOverlay#miOverlay .ml-type-one{
+  width:100%; min-height:var(--smd-touch); margin-top:var(--smd-card-gap);
+  padding:0 var(--smd-space-16); display:flex; align-items:center;
+  justify-content:center; gap:var(--smd-space-8);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-list-count{ font-size:17px; line-height:22px; }
+html body #miOverlay#miOverlay .ml-footer{
+  padding:var(--smd-space-12) var(--smd-margin-screen)
+          calc(var(--smd-space-12) + env(safe-area-inset-bottom,0px));
+}
+html body #miOverlay#miOverlay .ml-footer-inner{ max-width:840px; margin:0 auto; }
+html body #miOverlay#miOverlay .ml-check-btn{
+  height:var(--smd-touch); min-height:var(--smd-touch);
+  padding:0 var(--smd-space-20); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+html body #miOverlay#miOverlay .ml-check-btn:disabled{
+  background:var(--teal-soft,#e3f1ee); color:var(--teal,#0e6e63);
+  box-shadow:inset 0 0 0 1px var(--teal,#0e6e63); opacity:1;
+}
+html body #miOverlay#miOverlay .ml-footer-hint{
+  margin-top:var(--smd-space-8); font-size:12px; line-height:16px;
+}
+/* iPad / tablet: 24px margins, content capped at 840 and centred,
+   four equal tiles across, CTA a normal primary button (not full-bleed). */
+@media (min-width:600px){
+  html body #miOverlay#miOverlay .ddi-head,
+  html body #miOverlay#miOverlay .ddi-advisory{
+    padding-left:max(var(--smd-margin-screen),calc((100vw - 840px)/2));
+    padding-right:max(var(--smd-margin-screen),calc((100vw - 840px)/2));
+  }
+  html body #miOverlay#miOverlay .ml-work{
+    padding:var(--smd-space-24) var(--smd-margin-screen) var(--smd-space-32);
+  }
+  html body #miOverlay#miOverlay .ml-action-grid:not(.ml-action-grid-compact){
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  html body #miOverlay#miOverlay .ml-action-grid:not(.ml-action-grid-compact) .ml-action-t{
+    min-height:44px;
+  }
+  html body #miOverlay#miOverlay .ml-footer-inner{
+    display:flex; align-items:center; justify-content:flex-end;
+    gap:var(--smd-space-16);
+  }
+  html body #miOverlay#miOverlay .ml-check-btn{
+    width:auto; min-width:240px; max-width:360px; flex:0 0 auto;
+  }
+  html body #miOverlay#miOverlay .ml-footer-hint{
+    order:-1; margin-top:0; text-align:right;
+  }
+}
+@media (min-width:900px){
+  html body #miOverlay#miOverlay .ml-work:not(.ml-work-empty){
+    grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);
+    gap:var(--smd-section-gap);
+  }
+}
+
+
+html body #miOverlay#miOverlay .ml-row{ padding:var(--smd-space-12) var(--smd-card-pad); }
+html body #miOverlay#miOverlay .ml-action-grid-compact .ml-action-card{
+  flex-direction:row; align-items:center; justify-content:center;
+  min-height:var(--smd-touch); height:auto;
+  gap:var(--smd-space-8); padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-pill);
+}
+html body #miOverlay#miOverlay .ml-action-grid-compact .ml-action-t{ font-size:13px; line-height:16px; }
+html body #miOverlay#miOverlay .ml-action-grid-compact .ml-action-ic svg{ width:16px; height:16px; }
+
 /* ---- Sheets / search / dose form: inputs 48 / r12 / 16px ---- */
 html body #miOverlay#miOverlay .ml-sheet{ border-radius:var(--smd-radius-sheet) var(--smd-radius-sheet) 0 0; }
 html body #miOverlay#miOverlay .ml-sheet-grip{ margin:var(--smd-space-8) auto var(--smd-space-4); }
