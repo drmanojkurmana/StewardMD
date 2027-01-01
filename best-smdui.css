@@ -4131,11 +4131,12 @@ html body #surgxRoot#surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn,
 html body #surgxRoot#surgxRoot .sgx-previewcard .sgx-btn{ min-height:var(--smd-touch); padding:0 var(--smd-space-20); font-size:15px; line-height:20px; }
 
 /* Forms: field gap 16, label gap 8, input 48/r12/16px type */
-html body #surgxRoot#surgxRoot .sgx-fld{ margin-bottom:var(--smd-space-16); }
+html body #surgxRoot#surgxRoot .sgx-fld:not(.sgx-notesec .sgx-fld){ margin-bottom:var(--smd-space-16); }
 html body #surgxRoot#surgxRoot .sgx-fld label{ gap:var(--smd-space-8); margin-bottom:var(--smd-space-8); font-size:13px; line-height:16px; }
 html body #surgxRoot#surgxRoot .sgx-fld .help{ margin:var(--smd-space-4) 0; font-size:13px; line-height:18px; }
-html body #surgxRoot#surgxRoot .sgx-fld input,
-html body #surgxRoot#surgxRoot .sgx-fld textarea{
+/* (the note editor's fields are borderless rows of one joined card: they keep their own padding, see below) */
+html body #surgxRoot#surgxRoot .sgx-fld input:not(.sgx-notewrap input),
+html body #surgxRoot#surgxRoot .sgx-fld textarea:not(.sgx-notewrap textarea){
   min-height:var(--smd-touch); padding:var(--smd-space-12);
   border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
 }

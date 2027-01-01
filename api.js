@@ -1906,6 +1906,8 @@
       ".db-hero{margin:-14px -14px 0;padding:calc(env(safe-area-inset-top) + 6px) 20px 16px;background:linear-gradient(180deg,var(--db-wash1) 0%,var(--db-wash2) 46%,transparent 100%);animation:dbLiv .55s cubic-bezier(.22,1,.36,1) both}",
       ".db-hero-top{display:flex;align-items:center;gap:12px;margin:0}",
       ".db-rx-logo{width:54px;height:50px;object-fit:contain;flex:none}",
+      // Dark mode: the deep indigo accent as TEXT was nearly invisible on black, so words and icons take a light tint of it.
+      "body:is(.dark,.v3-dark) .db-liv2 :is(.db-lede em,.db-sec-l,.db-hero-search .db-search-ic),body:is(.dark,.v3-dark) .db-liv2 .db-stats .db-stat-main b{color:color-mix(in srgb,var(--db-acc) 38%,#fff)}body:is(.dark,.v3-dark) .db-rx-logo{filter:brightness(1.7)}",
       "html body #dbOverlay#dbOverlay.db-float.db-hub .db-top{display:none!important}",
       "html body #dbOverlay#dbOverlay.db-float.db-hub .db-body{padding-top:6px!important;-webkit-mask-image:none;mask-image:none}",
       ".db-hero-x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 2px rgba(30,27,75,.12),0 0 0 1px rgba(30,27,75,.06);color:var(--ink,#171321);cursor:pointer}",
