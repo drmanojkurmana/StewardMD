@@ -4994,3 +4994,5 @@ html body #smdPrep#smdPrep.pn-root textarea.pn-in{ min-height:88px; padding-top:
 html body #smdPrep#smdPrep.pn-root textarea.pn-in.px-ta{ min-height:140px; }
 /* CliniX: section headings in the student look are sentence-case headings, not 12px labels. */
 html body #clinixRoot#clinixRoot.cx-pn .cx-sec-h{ font-size:17px; line-height:22px; }
+/* Settings: room for the search pill that floats at the bottom (it covered half of "About and legal"). */
+html body #sbrSettings#sbrSettings.sv2.sv2-apple .sv2-root .sv2-body{ padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)); }
