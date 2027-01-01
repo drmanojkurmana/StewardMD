@@ -3072,6 +3072,29 @@ export async function onRequest(context) {
     return json({ ok: true, email: email, tokens: await getUserProTokens(store, email) });
   }
 
+  // ResearchMD admin (owner, 2027-01-01): live switch + plan table, and one account's plan, credits and
+  // MaiK Tokens (functions/_rmd_admin.js). Plan prices/allowances are saved via /api/billing/admin/config.
+  if (seg === "admin/rmd-overview" || seg === "admin/rmd-user") {
+    const url = new URL(request.url);
+    if (!(await aiAdminAuthed(request, env, url))) return json({ error: "forbidden" }, 403);
+    const R = await import("../../_rmd_admin.js");
+    if (seg === "admin/rmd-overview") return json(await R.rmdOverview(env));
+    let b = {};
+    if (request.method === "POST") { try { b = (await request.json()) || {}; } catch (e) {} }
+    let uid = String(b.uid || url.searchParams.get("uid") || "").trim();
+    let email = String(b.email || url.searchParams.get("email") || "").trim().toLowerCase();
+    if (!uid && email) { const f = await lookupUidByEmail(env, email); uid = (f && f.uid) || ""; }
+    if (!uid) return json({ ok: false, error: "not_found" }, 404);
+    if (!email) { try { const u = await getUserRecord(env, uid); email = String((u && u.email) || "").toLowerCase(); } catch (e) {} }
+    if (request.method !== "POST") return json(await R.rmdUserView(env, uid, email));
+    const r = await R.rmdUserAction(env, uid, email, b);
+    if (r.ok) {
+      let actorId = "admin"; try { actorId = (await identify(request, env)).id; } catch (e) {}
+      try { await auditRecord(usageKv(env), "rmd-user", uid + ":" + b.action + (b.plan ? ":" + b.plan : "") + (b.days ? ":" + b.days + "d" : "") + (b.tokens ? ":" + b.tokens : ""), actorId, Date.now()); } catch (e) {}
+    }
+    return json(r.ok ? Object.assign(r, { view: await R.rmdUserView(env, uid, email) }) : r, r.ok ? 200 : 400);
+  }
+
   // User control (owner, 2026-10-08): newest sign-ups, and everything about one account. Read only;
   // every change goes through an existing owner-gated endpoint (functions/_admin_users.js header).
   if (seg === "admin/users-recent") {
