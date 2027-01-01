@@ -1,0 +1,46 @@
+name: UI before and after (temporary harness)
+on:
+  push:
+    branches: [ui-fix-harness]
+    paths: [crawl/pairs.json]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { cfg: "${{ steps.c.outputs.cfg }}", matrix: "${{ steps.c.outputs.matrix }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          echo "cfg=$(jq -c . crawl/pairs.json)" >> $GITHUB_OUTPUT
+          echo "matrix=$(jq -c '{r: .refs, mode: .modes, shard: [range(.shards)]}' crawl/pairs.json)" >> $GITHUB_OUTPUT
+  crawl:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: h }
+      - uses: actions/checkout@v4
+        with: { path: app, ref: "${{ matrix.r.ref }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: cd h && npm install --no-save --no-audit --no-fund playwright-core
+      - run: sudo apt-get install -y -qq fonts-noto-core >/dev/null 2>&1 || true
+      - run: cd h && env PLAN=crawl/plan.json ACTS=$(jq -r 'keys|join(",")' crawl/plan.json) DPR=2 WORKERS=2 APP=$GITHUB_WORKSPACE/app OUT=$GITHUB_WORKSPACE/out/${{ matrix.r.tag }}/${{ matrix.mode }} MODE=${{ matrix.mode }} SHARD=${{ matrix.shard }}/${{ fromJSON(needs.plan.outputs.cfg).shards }} node crawl/crawl.mjs
+      - name: Put the pictures on their own branch (not app code)
+        if: always()
+        env: { URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git", B: "${{ fromJSON(needs.plan.outputs.cfg).out }}" }
+        run: |
+          git config --global user.name "ui-crawl"; git config --global user.email "ui-crawl@users.noreply.github.com"
+          for i in $(seq 1 25); do
+            rm -rf p
+            if git clone -q --depth 1 -b "$B" "$URL" p 2>/dev/null; then :; else mkdir p && git -C p init -q -b "$B"; fi
+            cp -r out/. p/ && cd p && git add -A && git commit -qm "[CF-Pages-Skip] UI crawl pictures (temporary, not app code)"
+            if git push -q "$URL" HEAD:refs/heads/$B; then exit 0; fi
+            cd .. ; sleep $((RANDOM % 6 + 2))
+          done; exit 1

@@ -2,6 +2,7 @@ name: UI crawl (temporary harness)
 on:
   push:
     branches: [ui-fix-harness]
+    paths: [crawl/config.json]
 permissions:
   contents: write
 jobs:
