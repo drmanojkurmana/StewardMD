@@ -131,7 +131,7 @@ body.oph-lock { overflow: hidden; }
 
 /* ================= Clinic encounter layout (docs/DESIGN.md) ================= */
 .oph-pad { padding-left: 16px; padding-right: 16px; }
-.oph-mark { font-family: 'Bricolage Grotesque', var(--sans, system-ui), sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+.oph-mark { font-family: 'Bricolage Grotesque', inherit; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
 .oph-h2 { font-size: 13px; font-weight: 650; color: var(--op-mut); margin: 28px 0 10px; letter-spacing: 0; }
 .oph-h3 { font-size: 14px; font-weight: 650; margin: 16px 0 4px; color: var(--op-text); }
 .oph-wide { width: 100%; }

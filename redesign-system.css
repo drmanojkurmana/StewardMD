@@ -1517,3 +1517,6 @@ html.smd-noblur :is(#homeV2.rnav .rnav-stack::before, #dbOverlay::after) { conte
 html body #myCasesPanel:not(.open):not(#_):not(#_) .mcp-header { box-shadow: none !important; }
 /* "RadioAnatome" was cut on a small phone. */
 @media (max-width: 380px) { #homeV2#homeV2.rnav .rnav-grid .rnav-tile .rnav-tile-tt { font-size: 12.5px; letter-spacing: -.02em; } }
+
+/* Ophthalmos wordmark: ophthalmos.css is a byte copy of the module repo, and its font line there ("..., inherit") is dropped by browsers. */
+.oph-mark { font-family: 'Bricolage Grotesque', var(--sans, system-ui), sans-serif; }
