@@ -260,6 +260,12 @@
   line-height: 1.5;
   color: var(--cbp-ink, #f4f7fa);
 }
+/* No theme picked: match the live screen, which is light when the app is light. */
+body:not(.dark) #cbpRoot:not([data-cb-theme]) {
+  --cbp-bg: #f4f7fa; --cbp-surface: #ffffff; --cbp-ink: #101317; --cbp-muted: #4a5560; --cbp-line: #d5dbe3;
+  --cbp-accent: #2563eb; --cbp-accent-ink: #ffffff; --cbp-running: #2563eb; --cbp-due: #8a5a00; --cbp-overdue: #b91c1c;
+  --cbp-rosc: #17803a; --cbp-paused: #5b6b7a; color-scheme: light;
+}
 #cbpRoot .cbp-scrim { position: absolute; inset: 0; }
 #cbpRoot .cbp-sheet {
   position: relative;
@@ -294,6 +300,8 @@
   margin: 16px 0 8px; letter-spacing: 0.02em;
 }
 #cbpRoot .cbp-label:first-child { margin-top: 0; }
+#cbpRoot .cbp-sheet > .cbp-note { flex: none; margin: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--cbp-line, #343a40); }
+#cbpRoot .cbp-sheet > .cbp-body { padding-bottom: 20px; }
 #cbpRoot .cbp-note { font-size: 14px; color: var(--cbp-muted, #aab2bd); margin: 8px 0; }
 #cbpRoot .cbp-count { font-weight: 400; }
 #cbpRoot .cbp-sr {

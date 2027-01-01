@@ -3236,8 +3236,10 @@ html body #smdOncoTree#smdOncoTree .ot-picker-h{ margin:0 0 var(--smd-space-8); 
 html body #smdOncoTree#smdOncoTree .ot-picker-sub{
   margin:0 0 var(--smd-space-12); font-size:15px; line-height:22px;
 }
+/* Sticky block: its ground runs edge to edge, its contents keep the 16px margin of the cards below. */
 html body #smdOncoTree#smdOncoTree .ot-picker-controls{
-  padding:var(--smd-space-4) 0 var(--smd-space-12); margin-bottom:var(--smd-space-8);
+  margin:0 calc(-1 * var(--smd-margin-screen)) var(--smd-space-8);
+  padding:var(--smd-space-4) var(--smd-margin-screen) var(--smd-space-12);
 }
 html body #smdOncoTree#smdOncoTree .ot-search-box{
   height:var(--smd-touch); padding:0 var(--smd-space-12); gap:var(--smd-space-8);
@@ -4661,7 +4663,9 @@ html #ntfOverlay .mu-bar-t{ font-size:17px; line-height:22px; }
 html #ntfOverlay .mu-scroll{
   padding:var(--smd-space-12,12px) var(--smd-margin-screen,16px) calc(var(--smd-space-32,32px) + env(safe-area-inset-bottom,0px));
 }
-html #ntfOverlay .mu-chips, html #ntfOverlay .mu-filters{ gap:var(--smd-chip-gap,8px); padding:var(--smd-space-4,4px) 0 var(--smd-space-12,12px); }
+/* The row bleeds to the screen edge so the chips can scroll under it: the first chip keeps the 16px margin itself. */
+html #ntfOverlay .mu-filters{ gap:var(--smd-chip-gap,8px); padding:0; }
+html #ntfOverlay .mu-chips{ gap:var(--smd-chip-gap,8px); padding:var(--smd-space-4,4px) var(--smd-space-8,8px) var(--smd-space-12,12px) var(--smd-margin-screen,16px); }
 html #ntfOverlay .mu-chip{
   min-height:var(--smd-touch,48px); padding:0 var(--smd-space-16,16px);
   border-radius:var(--smd-radius-pill,999px); font-size:13px; line-height:16px;

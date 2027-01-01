@@ -1217,3 +1217,24 @@ html[data-appearance] body #maikSheet:not(#_):not(#_) .maik-side {
   background: var(--mk-bg, var(--panel, #ffffff)) !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
+
+/* 7. Light mode: a sheet over Home stays a light sheet. The glass material lets 40% of what is behind through, and behind a
+ *    sheet is the dark scrim, so More, All tools, Profile, Drugs and the specialty list turned a muddy grey with green
+ *    smears and their small grey text was hard to read. Light mode keeps the blur with a 94% panel. Dark mode, the tinted
+ *    styles and the phones with no blur (section 5) are unchanged. */
+html:is([data-appearance="liquid"], [data-appearance="frosted"]) body:not(.dark):not(.v3-dark) .hv-sheet:not(#_),
+html:is([data-appearance="liquid"], [data-appearance="frosted"]) body:not(.dark):not(.v3-dark) .sw-sheet:not(#_),
+html:is([data-appearance="liquid"], [data-appearance="frosted"]) body:not(.dark):not(.v3-dark) #miOverlay:not(#_) .ml-sheet,
+html:is([data-appearance="liquid"], [data-appearance="frosted"]) body:not(.dark):not(.v3-dark) #smdAfSheet:not(#_) > div[role="dialog"] {
+  background: color-mix(in srgb, var(--hpanel, var(--panel, #ffffff)) 94%, transparent) !important;
+}
+html:is([data-appearance="liquid"], [data-appearance="frosted"]) body:not(.dark):not(.v3-dark) :is(.rds-sheet, .rds-dialog):not(#_) {
+  background: color-mix(in srgb, var(--rds-surface, var(--panel, #ffffff)) 94%, transparent) !important;
+}
+
+/* 8. The prescription pad is a full working page, not a sheet: as glass it was 60% clear, so the verification notice and the
+ *    form sat on a grey blur of Home. It keeps its own solid ground in every appearance and theme. */
+html body #rxSheet:not(#_):not(#_) {
+  background: var(--rx-bg, var(--hpanel, #f5f5f7)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}

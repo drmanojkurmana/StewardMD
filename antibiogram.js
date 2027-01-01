@@ -2335,6 +2335,7 @@
       ".abg-cell-sym .abg-mk{width:15px;height:15px;vertical-align:middle}.abg-pro .abg-cell.no .abg-mk{width:13px;height:13px}",
       /* The app-wide appearance styles (appearance.css, data-appearance) turn every tab into its own glass
          tile. In the redesign the tabs are one segmented control: only the selected segment is raised. */
+      "html[data-appearance] #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tab{border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
       "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-tab:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
       "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-note{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}"
     ].join("") + (window.ABG_V2 ? window.ABG_V2.css : "") + (window.BC_UI ? window.BC_UI.css : "");
