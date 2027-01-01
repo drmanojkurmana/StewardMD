@@ -517,6 +517,11 @@
 
   // Shared line-icon accessor (window.ICONS catalog); guarded for load order, empty fallback.
   function mlIco(name, cls) { return (window.ICONS && ICONS.get) ? ICONS.get(name, cls || "ml-ico") : ""; }
+  // Premium icon set for this screen: the app's own SVG catalogue (home.js
+  // ICONS) — self-contained, crisp offline/native (an icon font degrades to
+  // ligature text there). Glyphs chosen to read instantly: list = paste a
+  // list, snapshot = scan a document, ward = patient chart, pills = one
+  // medicine. Treatment (size/stroke/duotone) lives in best-smdui.css.
 
   function fieldLine(med) {
     var parts = [];
@@ -726,34 +731,41 @@
   // No raw input is shown until an action is tapped.
   function renderActionGrid(container, compact) {
     var grid = el("div", { cls: "ml-action-grid" + (compact ? " ml-action-grid-compact" : "") });
-    function card(cls, ic, t, d, attrs, onClick) {
+    function row(cls, ic, t, d, attrs, onClick) {
       var c = el("button", { cls: "ml-action-card " + cls, attrs: Object.assign({ type: "button" }, attrs || {}) });
       c.appendChild(el("span", { cls: "ml-action-ic", html: ic }));
-      c.appendChild(el("span", { cls: "ml-action-t", text: t }));
-      c.appendChild(el("span", { cls: "ml-action-d", text: d }));
+      var tx = el("span", { cls: "ml-action-tx" });
+      tx.appendChild(el("span", { cls: "ml-action-t", text: t }));
+      tx.appendChild(el("span", { cls: "ml-action-d", text: d }));
+      c.appendChild(tx);
+      c.appendChild(el("span", { cls: "ml-action-chev", html: mlIco("chev") }));
       c.addEventListener("click", onClick);
       grid.appendChild(c);
       return c;
     }
-    card("ml-action-primary", mlIco("search"), "Search Drug Index", "Find generic or brand medicines",
-      { "data-ml-open": "index" }, function () { _openAdd = "index"; render(); });
-    card("", mlIco("edit"), "Type / Paste list", "e.g. metformin 500 mg BD",
+    // Hero: search is the primary way in, styled as the field it opens.
+    var hero = el("button", { cls: "ml-search-hero", attrs: { type: "button", "data-ml-open": "index",
+      "aria-label": "Search Drug Index by generic or brand name" } });
+    hero.appendChild(el("span", { cls: "ml-search-hero-ic", html: mlIco("search") }));
+    hero.appendChild(el("span", { cls: "ml-search-hero-t", text: "Search generic or brand name" }));
+    hero.addEventListener("click", function () { _openAdd = "index"; render(); });
+    container.appendChild(hero);
+    row("", mlIco("list"), "Type / Paste list", "e.g. metformin 500 mg BD",
       { "data-ml-open": "paste" }, function () { _openAdd = "paste"; render(); });
     // Scan = on-device-first AI Vision (native ML Kit OCR) — hide on web.
-    if (window.SMD_IS_NATIVE) card("", mlIco("camera"), "Scan prescription", "Prescription, OPD ticket, case sheet, PDF",
+    if (window.SMD_IS_NATIVE) row("", mlIco("snapshot"), "Scan prescription", "Prescription, OPD ticket or case sheet",
       { "data-ml-scan": "1" }, function () { startScan(); });
-    card("", mlIco("hospital"), "Ward Sync", "Import current medication chart",
-      { "data-ml-wardsync-card": "1" }, function () { wardPrimaryAction(); });
+    // ONE Ward Sync entry: patient-select / chart-import action.
+    var ward = wardReadyState();
+    row("", mlIco("ward"),
+      ward.ready ? "Ward Sync: " + ptInitials(ward.pt.name) : "Ward Sync",
+      ward.ready ? "Fetch medication history" : "Select patient, import chart",
+      { "data-ml-wardsync-card": "1", "data-ml-wardsync": "1",
+        "aria-label": ward.ready ? "Ward Sync: fetch medication history" : "Ward Sync: select patient and import chart" },
+      function () { wardPrimaryAction(); });
+    row("ml-type-one", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>', "Type one medicine", "Add a single medicine by name",
+      { "data-ml-open": "manual" }, function () { _openAdd = "manual"; render(); });
     container.appendChild(grid);
-
-    // quick single-medicine typing entry (keeps a data-ml-open='manual' hook)
-    var typeLink = el("button", { cls: "ml-mini-btn", html: mlIco("plus") + " Type one medicine",
-      attrs: { "data-ml-open": "manual", type: "button" }, });
-    typeLink.style.marginTop = "10px";
-    typeLink.addEventListener("click", function () { _openAdd = "manual"; render(); });
-    container.appendChild(typeLink);
-
-    renderWardCard(container);
   }
 
   function wardReadyState() {
@@ -772,25 +784,6 @@
       try { if (window.openGHIS) { window.openGHIS(); return; } } catch (e) {}
       toast("Open Ward Sync from the menu to pick a patient.");
     }
-  }
-  function renderWardCard(container) {
-    var w = wardReadyState();
-    var card = el("div", { cls: "ml-ward-card" });
-    card.appendChild(el("div", { cls: "ml-ward-ic", html: mlIco("hospital") }));
-    var body = el("div", { cls: "ml-ward-body" });
-    if (w.ready) {
-      body.appendChild(el("div", { cls: "ml-ward-t", text: "Ward Sync: " + ptInitials(w.pt.name) }));
-      body.appendChild(el("div", { cls: "ml-ward-d", text: "Last sync: not fetched" }));
-    } else {
-      body.appendChild(el("div", { cls: "ml-ward-t", text: "Ward Sync" }));
-      body.appendChild(el("div", { cls: "ml-ward-d", text: "Select a patient to import current medicines" }));
-    }
-    card.appendChild(body);
-    var btn = el("button", { cls: "ml-ward-btn", attrs: { "data-ml-wardsync": "1", type: "button" },
-      text: w.ready ? "Fetch medication history" : "Select patient" });
-    btn.addEventListener("click", wardPrimaryAction);
-    card.appendChild(btn);
-    container.appendChild(card);
   }
 
   /* ---- bottom-sheet primitive (rendered inside _root so it sits over the workspace) ---- */
@@ -1397,26 +1390,44 @@
       return (m.generic && String(m.generic).trim()) || (m.name && String(m.name).trim()) || (m.raw && String(m.raw).trim());
     }).length;
 
-    var work = el("div", { cls: "ml-work" });
+    var work = el("div", { cls: "ml-work" + (present > 0 ? " ml-work-populated" : " ml-work-empty") });
     var main = el("div", { cls: "ml-main" });
     var aside = el("div", { cls: "ml-aside" });
 
-    if (!list.length && !showUndoRow) {
-      // ---- empty state: heading + action grid (no raw input shown yet) ----
-      var head = el("div", { cls: "ml-empty-head" });
-      head.appendChild(el("div", { cls: "ml-empty-title", text: "Medication list" }));
-      head.appendChild(el("div", { cls: "ml-empty-sub",
-        text: "Add medicines from Drug Index, type a prescription, scan a case sheet, or import from Ward Sync." }));
-      main.appendChild(head);
-      renderActionGrid(main);
-    } else {
-      // ---- populated list ----
-      var lh = el("div", { cls: "ml-list-head" });
-      var countText = present + " medicine" + (present !== 1 ? "s" : "") + " selected";
-      lh.appendChild(el("div", { cls: "ml-list-count", text: resolved || clinicalList.length ? countText : "Medication list" }));
-      lh.appendChild(el("div", { cls: "ml-list-updated", text: "Last updated just now" }));
-      main.appendChild(lh);
+    // ---- left / first: add medicines (form first) ----
+    var head = el("div", { cls: "ml-empty-head" });
+    head.appendChild(el("div", { cls: "ml-eyebrow", text: "Medication list" }));
+    head.appendChild(el("div", { cls: "ml-empty-title",
+      text: present > 0 ? "Add another medicine" : "What is the patient taking?" }));
+    head.appendChild(el("div", { cls: "ml-empty-sub",
+      text: present > 0 ? "Search, paste, scan or import to build the list."
+                        : "Add at least two medicines to screen for interactions." }));
+    main.appendChild(head);
+    renderActionGrid(main, present > 0);
 
+    // ---- right / second: the list itself, designed even when empty ----
+    var panel = el("section", { cls: "ml-list-panel", attrs: { "aria-label": "Your medication list" } });
+    var lh = el("div", { cls: "ml-list-head" });
+    lh.appendChild(el("div", { cls: "ml-list-count", text: "Your list" }));
+    lh.appendChild(el("div", { cls: "ml-list-badge",
+      text: present + (present === 1 ? " medicine" : " medicines") }));
+    panel.appendChild(lh);
+    // Real progress toward the 2-medicine minimum, never a fake number.
+    var prog = el("div", { cls: "ml-progress", attrs: { "aria-hidden": "true" } });
+    var fill = el("div", { cls: "ml-progress-fill" });
+    fill.style.width = Math.min(100, present * 50) + "%";
+    prog.appendChild(fill);
+    panel.appendChild(prog);
+    panel.appendChild(el("div", { cls: "ml-progress-label",
+      text: present >= 2 ? "Ready to check" : present + " of 2 minimum added" }));
+
+    if (!list.length && !showUndoRow) {
+      var empty = el("div", { cls: "ml-list-empty" });
+      empty.appendChild(el("div", { cls: "ml-list-empty-t", text: "No medicines yet" }));
+      empty.appendChild(el("div", { cls: "ml-list-empty-d",
+        text: "Medicines you add appear here so you can review the list before checking." }));
+      panel.appendChild(empty);
+    } else {
       var actions = el("div", { cls: "ml-list-actions" });
       var addMore = el("button", { cls: "ml-mini-btn ml-mini-btn-primary", html: mlIco("plus") + " Add medicine", attrs: { type: "button", "data-ml-add-more": "1" } });
       addMore.addEventListener("click", function () { _openAdd = "index"; render(); });
@@ -1425,20 +1436,15 @@
       var saveBtn = el("button", { cls: "ml-mini-btn", text: "Save draft", attrs: { type: "button" } });
       saveBtn.addEventListener("click", function () { try { localStorage.setItem("smd_medlist_draft", JSON.stringify(getList())); } catch (_) {} toast("Draft saved"); });
       actions.appendChild(addMore); actions.appendChild(clearBtn); actions.appendChild(saveBtn);
-      main.appendChild(actions);
-
+      panel.appendChild(actions);
       var rows = el("div", { cls: "ml-rows", attrs: { id: "ml-cards" } });
       if (showUndoRow) rows.appendChild(renderMedCard(_lastRemoved.med));
       clinicalList.forEach(function (clinicalMed) { rows.appendChild(renderClinicalMedCard(clinicalMed)); });
-      main.appendChild(rows);
-
-      // "Import more" surfaces the action grid again beneath the list.
-      var moreLabel = el("div", { cls: "ml-search-label", text: "Add more" });
-      main.appendChild(moreLabel);
-      renderActionGrid(main, true);
+      panel.appendChild(rows);
     }
-
+    aside.appendChild(panel);
     renderReviewAside(aside);
+
     work.appendChild(main); work.appendChild(aside);
     if (_checking) work.setAttribute("inert", "");
     _root.appendChild(work);
@@ -1792,7 +1798,7 @@
 ".ml-empty-head{margin:2px 0 12px}",
 ".ml-empty-title{font:800 18px var(--sans);color:var(--ink,#14202b)}",
 ".ml-empty-sub{font:500 13px var(--sans);color:var(--slate,#2d4356);margin-top:3px;line-height:1.45}",
-".ml-action-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}",
+".ml-action-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:1fr;gap:12px}.ml-type-one{width:100%;min-height:48px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-size:13px}",
 ".ml-action-card{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:var(--panel,#fff);border:1px solid var(--line,#d7dee3);border-radius:14px;padding:14px;cursor:pointer;transition:border-color .12s,box-shadow .12s;min-height:88px}",
 ".ml-action-card:hover{border-color:var(--teal,#0e6e63);box-shadow:0 2px 10px rgba(14,110,99,.08)}",
 ".ml-action-card:active{transform:scale(.99)}",
@@ -1863,7 +1869,7 @@
 ".ml-footer-inner{max-width:1240px;margin:0 auto}",
 ".ml-check-btn{width:100%;min-height:52px;background:var(--teal,#0e6e63);color:#fff;border:none;border-radius:13px;padding:14px;font:800 15px var(--sans);cursor:pointer;box-sizing:border-box;letter-spacing:.01em}",
 ".ml-check-btn:active{transform:scale(.995)}",
-".ml-check-btn:disabled{background:#c3d3ce;color:#eef4f2;cursor:not-allowed}",
+".ml-check-btn:disabled{background:var(--teal-soft,#e3f1ee);color:var(--teal,#0e6e63);cursor:not-allowed;box-shadow:inset 0 0 0 1px var(--teal,#0e6e63)}",
 ".ml-footer-hint{text-align:center;font:600 11.5px var(--sans);color:var(--slate-soft,#5a7184);margin-top:7px}",
 /* ---- bottom sheets ---- */
 ".ml-scrim{position:fixed;inset:0;z-index:40;background:rgba(8,18,26,.42);opacity:0;animation:mlfade .18s ease forwards}",
