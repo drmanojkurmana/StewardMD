@@ -613,7 +613,7 @@
     }
     var hybrid = hybridReady();
     return '<div class="ie-seg">' +
-      '<div role="radiogroup" aria-label="Image engine" style="border:1px solid var(--line,#e2e8f0);border-radius:14px;overflow:hidden;background:var(--card,#fff);margin-bottom:8px">' +
+      '<div role="radiogroup" aria-label="Image engine" style="border:1px solid var(--line,#e2e8f0);border-radius:14px;overflow:hidden;background:var(--card,var(--panel,#fff));margin-bottom:8px">' +
       opt("device", hybrid ? "Hybrid" : "Private Device OCR", '<span style="font:700 9px/1 var(--sans,system-ui);background:#dcfce7;color:#166534;border-radius:5px;padding:2px 5px;vertical-align:middle">Free</span>',
         hybrid ? "Reads the image on this device, then double-checks any uncertain value before filling it in. The safest option." : "Uses Apple Vision on iPhone/iPad and ML Kit on Android. Image stays on this device.", true) +
       opt("ai", "AI Vision", '<span style="font:700 9px/1 var(--sans,system-ui);background:#fef3c7;color:#92400e;border-radius:5px;padding:2px 5px;vertical-align:middle">Pro</span>', "Uses secure cloud AI for better monitor and ventilator screen interpretation.", false) +
