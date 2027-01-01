@@ -1385,6 +1385,9 @@ html.cx-lock .mc-overlay { z-index: 1300; }
 
 #clinixRoot .cx-dx-search { margin: 4px 0 8px; }
 #clinixRoot .cx-dx-sysbar { margin-bottom: 8px; }
+/* Examination skills: search and filters line up with the list, not the screen edges */
+#clinixRoot .cx-pathhead + .cx-dx-search { margin: 4px 16px 8px; }
+html body #clinixRoot#clinixRoot #cxSkillChips { padding-left: 16px; padding-right: 16px; }
 #clinixRoot .cx-dxlist { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 #clinixRoot .cx-dxrow {
   display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 13px; min-height: 48px;

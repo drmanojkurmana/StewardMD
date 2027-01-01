@@ -2556,6 +2556,8 @@ html .ot-overlay .ot-h-actions > span.ot-hbtn[aria-hidden="true"] { display: non
 html .ot-overlay .ot-picker-tabs { overflow: hidden; }
 html .ot-overlay .ot-tab-chip { flex: 1 1 0; min-width: 0; padding: 0 4px; gap: 3px; font-size: 12.5px; }
 html .ot-overlay .ot-tab-chip .ot-chip-num { font-size: 10.5px; }
+/* Narrow phones: segments take the width their own label needs, so a count never touches the next label */
+@media (max-width: 400px) { html .ot-overlay .ot-tab-chip { flex: 1 1 auto; } }
 @media (max-width: 359px) { html .ot-overlay .ot-tab-chip .ot-chip-num { display: none; } }
 
 /* ── 2026-10-31 pass: collapsing header, segmented views, answered-steps list, calm step labels ── */
