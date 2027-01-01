@@ -3660,7 +3660,7 @@
     { kid: 1, now: /\brh(?:d)? ?-?neg\w*/i, all: /\banti-?d\b/i, and: /\b(?:baby|newborn|deliver\w*|postpartum)\b/i,
       say: "**Give anti-D within 72 hours of birth if the baby is Rh positive and the mother has no anti-D antibodies yet.**", from: [], ref: "Reference: standard emergency practice. This is not in the StewardMD Knowledge Base." },
     { now: /\bclozapine\b/i, all: /\b(?:wbc|tlc|white cells?|counts?)\D{0,8}(?:[12][ ,.]?\d{3}|[12]\.\d)\b|\banc\D{0,8}(?:\d{3}|1[ ,.]?[0-4]\d{2}|[01]\.\d)\b/i,
-      say: "**No. Stop clozapine and repeat the full count today: this may be agranulocytosis. Watch for fever and call the psychiatrist.**", from: [["schizophrenia-and-first-psychosis", /^on clozapine: mandatory baseline/i]] },
+      say: "**No. Stop clozapine and repeat the full count today: this may be agranulocytosis. Watch for fever and call the psychiatrist.**", from: [["schizophrenia-and-first-psychosis", /^clozapine cut-offs, india/i]] },
     { kid: 1, now: /\b(?:methotrexate|mtx)\b/i, all: /\b(?:daily|od|once a day|every day|roz|per day)\b/i, not: /\b(?:weekly|once a week|per week|a week|high[- ]dose|mg\/m2|intrathecal|folic acid (?:5 mg )?daily|leucovorin)\b/i,
       say: "**No. Low-dose methotrexate is taken once a WEEK. Daily dosing has killed patients. Stop it, and check the blood count, kidneys and liver today if any daily doses were taken.**", from: [["rheumatoid-arthritis", /^Methotrexate taken daily instead of/i]] },
     { kid: 1, now: /\b(?:ibuprofen|diclofenac|aceclofenac|naproxen|ketorolac|mefenamic|nimesulide|etoricoxib|indomet\w*|piroxicam|nsaids?)\b/i, and: /\bdengue\b/i, not: /\b(?:stop\w*|avoid\w*)\b/i,

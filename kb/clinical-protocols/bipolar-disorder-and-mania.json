@@ -42,7 +42,10 @@
    "items": [
     "Urine pregnancy test (mandatory in reproductive-age females), CBC, RFT/eGFR, serum electrolytes, LFT, TSH/free T4, fasting glucose/HbA1c, lipid profile, and baseline ECG.",
     "Urine toxicology screen if substance-induced mania suspected.",
-    "Monitoring: Lithium trough level (12 h post-dose; target 0.6 to 0.8 mEq/L maintenance, 0.8 to 1.2 acute) + eGFR/TSH/Ca every 3 to 6 months; Valproate LFT/CBC/level (50 to 100 mcg/mL)."
+    "Lithium level, acute mania: aim for 0.8 to 1.0 mEq/L in healthy adults, and 0.6 to 0.8 mEq/L in older adults or those with other illness (Indian Psychiatric Society, IPS, 2025). CANMAT 2018 and the US label accept up to 1.2 mEq/L; side effects rise with the level.",
+    "Lithium level, maintenance: aim for 0.6 to 0.8 mEq/L in healthy adults, and 0.4 to 0.6 mEq/L in older adults or those with other illness (IPS 2025).",
+    "Lithium blood tests: take the level 12 hours after the last dose, first at 5 days after starting or changing the dose. Once stable, level every 3 months in the first year, then every 6 months. eGFR, TSH and calcium every 3 to 6 months.",
+    "Valproate: LFT, CBC and level (50 to 100 mcg/mL)."
    ]
   },
   {
@@ -76,7 +79,7 @@
  "drugs": [
   {
    "name": "Lithium carbonate (1st-line mania/maintenance)",
-   "dose": "Start 300 mg PO BID-TID (or 400 mg SR nocte); titrate by 12-h trough to 0.6-0.8 mEq/L maintenance (0.8-1.2 mEq/L acute); typical 600-1,200 mg/day. Warn against NSAIDs, ACEi/ARBs, thiazides, and dehydration."
+   "dose": "Start 300 mg PO BID-TID (or 400 mg SR nocte); titrate by 12-h trough to 0.8-1.0 mEq/L in acute mania (0.6-0.8 if older or with other illness), then 0.6-0.8 mEq/L for maintenance (0.4-0.6 if older or with other illness); typical 600-1,200 mg/day. Warn against NSAIDs, ACEi/ARBs, thiazides, and dehydration."
   },
   {
    "name": "Olanzapine (1st-line acute mania)",
@@ -105,14 +108,32 @@
  ],
  "sources": [
   {
+   "org": "Indian Psychiatric Society",
+   "title": "Clinical practice guidelines for the management of bipolar disorder: 2025 update",
+   "year": 2026,
+   "url": "https://doi.org/10.4103/indianjpsychiatry_1186_25"
+  },
+  {
    "org": "NICE",
    "title": "Bipolar disorder: assessment and management (CG185)",
    "year": 2025,
    "url": "https://www.nice.org.uk/guidance/cg185"
+  },
+  {
+   "org": "CANMAT and ISBD",
+   "title": "2018 guidelines for the management of patients with bipolar disorder",
+   "year": 2018,
+   "url": "https://doi.org/10.1111/bdi.12609"
+  },
+  {
+   "org": "US FDA label (DailyMed)",
+   "title": "Lithium carbonate tablets: prescribing information",
+   "year": 2022,
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d20ed2aa-aa56-4709-9e7a-9243c71465c9"
   }
  ],
  "review": {
   "status": "ai_drafted",
-  "compiled": "2026-12-19"
+  "compiled": "2026-12-28"
  }
 }

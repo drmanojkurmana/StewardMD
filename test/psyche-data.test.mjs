@@ -29,7 +29,7 @@ test("the licence guide names licensed tests but holds none of their items, and 
   const all = tests.catalogue.flatMap((g) => g.i.map((x) => x.n)).join("|"); for (const n of ["MMPI", "Rorschach", "WAIS"]) assert.ok(all.includes(n), n);
   assert.ok(!/i cry easily|proverb/i.test(JSON.stringify(tests.catalogue)));
 });
-test("clinical lines never invent a clozapine rule for India: the schedule is the 2025 guideline's and is labelled", () => { const s = JSON.stringify(clinic.clz); assert.match(s, /India/); assert.match(s, /ips25/); });
+test("clinical lines never invent a clozapine rule for India: the schedule is the Indian product label's, with the 2025 guideline named beside it", () => { const s = JSON.stringify(clinic.clz); assert.match(s, /India/); assert.match(s, /ips25/); assert.match(s, /inclz/); });
 test("mental state cases: 22, the answer is among four options, both languages, all signs explained", () => {
   assert.equal(mse.items.length, 22); for (const c of mse.items) { assert.equal(new Set(c.o).size, 4, c.id); assert.ok(c.o.includes(c.a), c.id); assert.ok(HI.test(c.say.hi) && HI.test(c.why.hi), c.id); c.o.forEach((o) => assert.ok(mse.signs[o], o)); }
   assert.ok(mse.items.filter((c) => c.level === "mbbs").length >= 12);
