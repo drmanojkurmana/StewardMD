@@ -1,0 +1,251 @@
+{
+  "id": "pyonephrosis",
+  "name": "Pyonephrosis",
+  "hyTerms": [
+    "Ultrasound",
+    "CT",
+    "Blood tests",
+    "Culture of urine from the drained kidney",
+    "Diffusion MRI",
+    "DMSA or MAG3 scan after recovery",
+    "Sterile hydronephrosis",
+    "Acute pyelonephritis without obstruction",
+    "Renal or perinephric abscess",
+    "Xanthogranulomatous pyelonephritis",
+    "Emphysematous pyelonephritis",
+    "Sepsis care",
+    "Urgent drainage",
+    "Adjust antibiotics"
+  ],
+  "aliases": [
+    "infected obstructed kidney",
+    "pus in the kidney",
+    "infected hydronephrosis with pus"
+  ],
+  "class": "infective",
+  "system": "Nephrology / Urology",
+  "specialty": "Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pyonephrosis: An Updated Morphological Glimpse into the Contemporary Management of an Immemorial Pathology. Diagnostics, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Pus under pressure in a blocked kidney: a urological emergency",
+      "Fever with flank pain and a dilated collecting system needs urgent drainage as well as antibiotics",
+      "Stones are the usual blockage; E. coli is the commonest organism",
+      "Fever may be absent in diabetes or immunosuppression",
+      "Bladder urine culture misses the organism in about one to two thirds"
+    ],
+    "pathophysiology": "Obstruction by a stone, stricture, pelvi-ureteric junction narrowing or tumour traps infected urine. Pressure and infection destroy kidney tissue and can release bacteria into the blood.",
+    "additionalDifferentials": [
+      "Sterile hydronephrosis",
+      "Acute pyelonephritis without obstruction",
+      "Renal or perinephric abscess",
+      "Xanthogranulomatous pyelonephritis: Can mimic cancer",
+      "Emphysematous pyelonephritis: Gas in kidney tissue, often with diabetes"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound: First test; dilated system with echoes or layered debris, though a normal look does not exclude infection",
+      "CT: Shows the cause, thick renal pelvis wall, fat stranding or gas",
+      "Blood tests: White cells, CRP, creatinine, lactate and cultures",
+      "Culture of urine from the drained kidney: More reliable than bladder urine",
+      "Diffusion MRI: Can separate pus from clear fluid; small studies",
+      "DMSA or MAG3 scan after recovery: Measures remaining function"
+    ],
+    "redFlags": [
+      "Low blood pressure, confusion or raised lactate",
+      "Single kidney or kidney transplant",
+      "Pregnancy",
+      "Gas on imaging"
+    ],
+    "prognosis": "In one group with stone-related sepsis, 9 percent died with drainage against 19 percent without. Function may recover if drained early; a destroyed kidney may need removal.",
+    "pitfalls": [
+      "Relying on antibiotics alone",
+      "Excluding it because urine culture is negative",
+      "Being reassured by a normal temperature in diabetes"
+    ],
+    "management": [
+      "Sepsis care: Cultures, fluids and broad-spectrum antibiotics without delay",
+      "Urgent drainage: Percutaneous nephrostomy or ureteric stent; neither is proven better",
+      "Adjust antibiotics: To cultures from the kidney",
+      "Treat the blockage: Deal with the stone or narrowing that caused it",
+      "Nephrectomy: For a non-functioning, destroyed kidney"
+    ],
+    "references": [
+      "Pyonephrosis: An Updated Morphological Glimpse into the Contemporary Management of an Immemorial Pathology. Diagnostics, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13703377/"
+    ],
+    "crossLinks": [
+      "hydronephrosis",
+      "urinary_tract_obstruction",
+      "emphysematous_pyelonephritis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pyonephrosis: An Updated Morphological Glimpse into the Contemporary Management of an Immemorial Pathology. Diagnostics, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13703377/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pyonephrosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "First test; dilated system with echoes or layered debris, though a normal look does not exclude infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Shows the cause, thick renal pelvis wall, fat stranding or gas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood tests",
+          "cells": [
+            {
+              "text": "White cells, CRP, creatinine, lactate and cultures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Culture of urine from the drained kidney",
+          "cells": [
+            {
+              "text": "More reliable than bladder urine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diffusion MRI",
+          "cells": [
+            {
+              "text": "Can separate pus from clear fluid; small studies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "DMSA or MAG3 scan after recovery",
+          "cells": [
+            {
+              "text": "Measures remaining function"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pyonephrosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Xanthogranulomatous pyelonephritis",
+          "cells": [
+            {
+              "text": "Can mimic cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Emphysematous pyelonephritis",
+          "cells": [
+            {
+              "text": "Gas in kidney tissue, often with diabetes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pyonephrosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Sepsis care",
+          "cells": [
+            {
+              "text": "Cultures, fluids and broad-spectrum antibiotics without delay"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent drainage",
+          "cells": [
+            {
+              "text": "Percutaneous nephrostomy or ureteric stent; neither is proven better"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adjust antibiotics",
+          "cells": [
+            {
+              "text": "To cultures from the kidney"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the blockage",
+          "cells": [
+            {
+              "text": "Deal with the stone or narrowing that caused it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nephrectomy",
+          "cells": [
+            {
+              "text": "For a non-functioning, destroyed kidney"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

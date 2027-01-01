@@ -1,0 +1,279 @@
+{
+  "id": "alveolar_echinococcosis",
+  "name": "Alveolar echinococcosis",
+  "hyTerms": [
+    "Ultrasound",
+    "CT",
+    "MRI",
+    "Serology",
+    "Biopsy",
+    "Chest CT",
+    "FDG-PET",
+    "Cholangiocarcinoma",
+    "Liver metastases",
+    "Cystic echinococcosis",
+    "Haemangioma",
+    "Complete surgical removal",
+    "Albendazole",
+    "Mebendazole"
+  ],
+  "aliases": [
+    "Echinococcus multilocularis infection",
+    "AE echinococcosis",
+    "alveolar hydatid disease",
+    "fox tapeworm disease"
+  ],
+  "class": "infective",
+  "system": "Infection / Hepatobiliary",
+  "specialty": "Infectious Diseases / Hepatobiliary Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Alveolar echinococcosis. Current Opinion in Infectious Diseases, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Larvae of the fox tapeworm grow through the liver like a cancer",
+      "Symptoms appear years to decades after infection",
+      "More than 90 percent of cases occur in China; it also occurs in Central Asia and Europe",
+      "Never inject or drain it as if it were a hydatid cyst",
+      "Surgery with clear margins is the only cure; albendazole controls but does not kill the parasite"
+    ],
+    "pathophysiology": "People swallow eggs shed by foxes, coyotes or dogs, on raw produce, in water or after contact with dogs. The larvae form tiny vesicles that infiltrate the liver, bile ducts and vessels, and can spread to lung, bone or, rarely, brain.",
+    "additionalDifferentials": [
+      "Cholangiocarcinoma: Closest mimic",
+      "Liver metastases",
+      "Cystic echinococcosis: Imaging, not serology, separates the two",
+      "Haemangioma: Contrast ultrasound helps"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound: Irregular, often bright lesion that may mimic haemangioma",
+      "CT: Calcification and vessel involvement",
+      "MRI: Many tiny cysts on T2 images; most sensitive",
+      "Serology: ELISA then immunoblot; cannot by itself tell it from cystic disease",
+      "Biopsy: When imaging is suspicious but serology is negative or unclear",
+      "Chest CT: Lung is the commonest site of spread",
+      "FDG-PET: Shows activity; a cold scan does not mean the parasite is dead"
+    ],
+    "redFlags": [
+      "Painless jaundice",
+      "Cholangitis or liver abscess",
+      "Variceal bleeding or leg swelling from blocked veins"
+    ],
+    "prognosis": "Ranges from excellent after complete removal to poor when bile ducts and vessels are damaged. Inability to take a benzimidazole worsens the outlook.",
+    "pitfalls": [
+      "Mistaking it for liver cancer or a hydatid cyst",
+      "Stopping treatment because one scan is quiet",
+      "Not monitoring liver enzymes and blood counts"
+    ],
+    "management": [
+      "Complete surgical removal: Whenever possible, followed by about 2 years of albendazole",
+      "Albendazole: Long-term for disease that cannot be removed, with drug level monitoring",
+      "Mebendazole: If albendazole is not tolerated",
+      "Endoscopic biliary treatment: For blocked ducts",
+      "Liver transplantation: Last resort",
+      "Prevention: Wash hands, cook produce and deworm dogs monthly where the disease is found"
+    ],
+    "severityClassification": "WHO PNM system: P describes the mass in the liver, N involvement of neighbouring organs and M distant spread.",
+    "references": [
+      "Alveolar echinococcosis. Current Opinion in Infectious Diseases, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13566459/"
+    ],
+    "crossLinks": [
+      "cholangiocarcinoma",
+      "cysticercosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Alveolar echinococcosis. Current Opinion in Infectious Diseases, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13566459/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "alveolar_echinococcosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Irregular, often bright lesion that may mimic haemangioma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Calcification and vessel involvement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Many tiny cysts on T2 images; most sensitive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serology",
+          "cells": [
+            {
+              "text": "ELISA then immunoblot; cannot by itself tell it from cystic disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "When imaging is suspicious but serology is negative or unclear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest CT",
+          "cells": [
+            {
+              "text": "Lung is the commonest site of spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FDG-PET",
+          "cells": [
+            {
+              "text": "Shows activity; a cold scan does not mean the parasite is dead"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alveolar_echinococcosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Cholangiocarcinoma",
+          "cells": [
+            {
+              "text": "Closest mimic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cystic echinococcosis",
+          "cells": [
+            {
+              "text": "Imaging, not serology, separates the two"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemangioma",
+          "cells": [
+            {
+              "text": "Contrast ultrasound helps"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alveolar_echinococcosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Complete surgical removal",
+          "cells": [
+            {
+              "text": "Whenever possible, followed by about 2 years of albendazole"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Albendazole",
+          "cells": [
+            {
+              "text": "Long-term for disease that cannot be removed, with drug level monitoring"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mebendazole",
+          "cells": [
+            {
+              "text": "If albendazole is not tolerated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopic biliary treatment",
+          "cells": [
+            {
+              "text": "For blocked ducts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver transplantation",
+          "cells": [
+            {
+              "text": "Last resort"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Wash hands, cook produce and deworm dogs monthly where the disease is found"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

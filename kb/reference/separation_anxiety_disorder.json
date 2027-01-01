@@ -1,0 +1,226 @@
+{
+  "id": "separation_anxiety_disorder",
+  "name": "Separation anxiety disorder",
+  "hyTerms": [
+    "Clinical interview with child and parent",
+    "Questionnaire",
+    "Review of physical symptoms",
+    "School attendance record",
+    "Generalised anxiety disorder",
+    "Social anxiety disorder",
+    "Panic disorder",
+    "Bullying or learning difficulty",
+    "Cognitive behavioural therapy with graded separation",
+    "Parent training",
+    "Early planned return to school",
+    "SSRI"
+  ],
+  "aliases": [
+    "SAD separation anxiety",
+    "pathological separation anxiety",
+    "school refusal from separation anxiety"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Child and Adolescent Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Separation Anxiety Disorder in Youth: Phenomenology, Assessment, and Treatment. Psicologia Conductual, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Excessive fear of being apart from home or from a parent, beyond what is normal for age",
+      "Some separation fear is normal in toddlers and usually fades after about 30 months",
+      "About 4 percent of children are affected",
+      "Stomach ache, headache and nausea before school are common presentations",
+      "About three-quarters have some school refusal"
+    ],
+    "pathophysiology": "Temperament and family factors interact. Overprotective or intrusive parenting and insecure attachment raise the risk, and allowing the child to avoid separation reinforces the fear.",
+    "additionalDifferentials": [
+      "Generalised anxiety disorder: Often coexists",
+      "Social anxiety disorder: Often coexists",
+      "Panic disorder",
+      "Bullying or learning difficulty: Another reason to avoid school"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview with child and parent: Fear of harm to the parent, refusal to sleep alone, nightmares and distress at parting",
+      "Questionnaire: Anxiety scales help measure severity but do not make the diagnosis",
+      "Review of physical symptoms: Exclude a medical cause without repeated tests",
+      "School attendance record: Shows impact"
+    ],
+    "redFlags": [
+      "Prolonged absence from school",
+      "Suicidal thoughts",
+      "Abuse at home or school"
+    ],
+    "prognosis": "Most children respond to cognitive behavioural therapy, with benefit kept for years in follow-up studies. About a third of untreated clinical cases continue into adulthood.",
+    "pitfalls": [
+      "Repeated medical tests for stomach ache",
+      "Letting the child stay home indefinitely",
+      "Treating the child without involving the parents"
+    ],
+    "management": [
+      "Cognitive behavioural therapy with graded separation: First line; in one trial 66 percent lost the diagnosis against 5 percent on a waiting list",
+      "Parent training: Reduces accommodation and teaches calm, consistent partings",
+      "Early planned return to school: Agreed with teachers",
+      "SSRI: For those who do not respond to therapy; fluoxetine and fluvoxamine have trial evidence"
+    ],
+    "references": [
+      "Separation Anxiety Disorder in Youth: Phenomenology, Assessment, and Treatment. Psicologia Conductual, 2008. https://pmc.ncbi.nlm.nih.gov/articles/PMC2788956/"
+    ],
+    "crossLinks": [
+      "generalized_anxiety_disorder",
+      "panic_disorder",
+      "social_anxiety_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Separation Anxiety Disorder in Youth: Phenomenology, Assessment, and Treatment. Psicologia Conductual, 2008",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2788956/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "separation_anxiety_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview with child and parent",
+          "cells": [
+            {
+              "text": "Fear of harm to the parent, refusal to sleep alone, nightmares and distress at parting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Questionnaire",
+          "cells": [
+            {
+              "text": "Anxiety scales help measure severity but do not make the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review of physical symptoms",
+          "cells": [
+            {
+              "text": "Exclude a medical cause without repeated tests"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "School attendance record",
+          "cells": [
+            {
+              "text": "Shows impact"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "separation_anxiety_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Generalised anxiety disorder",
+          "cells": [
+            {
+              "text": "Often coexists"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Social anxiety disorder",
+          "cells": [
+            {
+              "text": "Often coexists"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bullying or learning difficulty",
+          "cells": [
+            {
+              "text": "Another reason to avoid school"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "separation_anxiety_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural therapy with graded separation",
+          "cells": [
+            {
+              "text": "First line; in one trial 66 percent lost the diagnosis against 5 percent on a waiting list"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Parent training",
+          "cells": [
+            {
+              "text": "Reduces accommodation and teaches calm, consistent partings"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Early planned return to school",
+          "cells": [
+            {
+              "text": "Agreed with teachers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SSRI",
+          "cells": [
+            {
+              "text": "For those who do not respond to therapy; fluoxetine and fluvoxamine have trial evidence"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

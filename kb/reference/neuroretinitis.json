@@ -1,0 +1,258 @@
+{
+  "id": "neuroretinitis",
+  "name": "Neuroretinitis",
+  "hyTerms": [
+    "Dilated fundus examination",
+    "OCT",
+    "Bartonella serology",
+    "Blood pressure",
+    "Syphilis, TB and Lyme tests",
+    "MRI",
+    "Hypertensive retinopathy",
+    "Papilloedema",
+    "Optic neuritis",
+    "Anterior ischaemic optic neuropathy",
+    "Treat the cause",
+    "Cat scratch disease",
+    "Single idiopathic attack",
+    "Recurrent idiopathic disease"
+  ],
+  "aliases": [
+    "optic disc oedema with macular star",
+    "Leber stellate neuroretinitis",
+    "cat scratch neuroretinitis"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology / Neurology",
+  "specialty": "Neuro-ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Neuroretinitis: a comprehensive review on aetiologies, clinical manifestations, and treatment options. Eye, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Swollen optic disc followed by a star of exudates at the macula",
+      "Cat scratch disease is the commonest known cause; up to half have no cause found",
+      "Usually painless loss of vision in one eye after a flu-like illness",
+      "The star may appear only as the disc swelling settles, so look again",
+      "It is not linked to multiple sclerosis in the way optic neuritis is"
+    ],
+    "pathophysiology": "Inflamed vessels of the optic disc leak protein-rich and fatty fluid into the outer retina. As fluid is absorbed, lipid remains in a star pattern around the fovea.",
+    "additionalDifferentials": [
+      "Hypertensive retinopathy: Both eyes with high blood pressure",
+      "Papilloedema: Raised intracranial pressure; usually both eyes",
+      "Optic neuritis: Pain on eye movement and no star",
+      "Anterior ischaemic optic neuropathy"
+    ],
+    "additionalInvestigations": [
+      "Dilated fundus examination: Disc swelling, macular star and sometimes white retinal spots",
+      "OCT: Fluid under the retina before the star appears",
+      "Bartonella serology: Repeat if the first test is negative and suspicion is high",
+      "Blood pressure: Severe hypertension looks similar",
+      "Syphilis, TB and Lyme tests: According to risk",
+      "MRI: When diagnosis is unclear; short enhancement where nerve meets the globe suggests cat scratch disease"
+    ],
+    "redFlags": [
+      "Very high blood pressure",
+      "Headache with both discs swollen",
+      "Immunocompromised patient",
+      "Repeat attacks"
+    ],
+    "prognosis": "Good in cat scratch disease, with about two-thirds reaching 20/40 or better in one group. Recurrent idiopathic disease leaves step-by-step visual field loss.",
+    "pitfalls": [
+      "Calling it optic neuritis and arranging only multiple sclerosis tests",
+      "Excluding cat scratch disease because there was no scratch or the first antibody test was negative"
+    ],
+    "management": [
+      "Treat the cause: Syphilis, TB, toxoplasmosis or other infection",
+      "Cat scratch disease: Often clears by itself; antibiotics mainly for immunocompromised or atypical cases, with weak evidence",
+      "Single idiopathic attack: Oral corticosteroid, with antibiotic cover while tests are awaited",
+      "Recurrent idiopathic disease: Azathioprine with or without low-dose steroid cut attacks by about 72 percent in one study",
+      "Pets: Flea control"
+    ],
+    "references": [
+      "Neuroretinitis: a comprehensive review on aetiologies, clinical manifestations, and treatment options. Eye, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11751447/"
+    ],
+    "crossLinks": [
+      "cat_scratch_disease",
+      "optic_neuritis",
+      "bartonellosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Neuroretinitis: a comprehensive review on aetiologies, clinical manifestations, and treatment options. Eye, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11751447/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "neuroretinitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dilated fundus examination",
+          "cells": [
+            {
+              "text": "Disc swelling, macular star and sometimes white retinal spots"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "OCT",
+          "cells": [
+            {
+              "text": "Fluid under the retina before the star appears"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bartonella serology",
+          "cells": [
+            {
+              "text": "Repeat if the first test is negative and suspicion is high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure",
+          "cells": [
+            {
+              "text": "Severe hypertension looks similar"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Syphilis, TB and Lyme tests",
+          "cells": [
+            {
+              "text": "According to risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "When diagnosis is unclear; short enhancement where nerve meets the globe suggests cat scratch disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "neuroretinitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Hypertensive retinopathy",
+          "cells": [
+            {
+              "text": "Both eyes with high blood pressure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Papilloedema",
+          "cells": [
+            {
+              "text": "Raised intracranial pressure; usually both eyes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Optic neuritis",
+          "cells": [
+            {
+              "text": "Pain on eye movement and no star"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "neuroretinitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Syphilis, TB, toxoplasmosis or other infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cat scratch disease",
+          "cells": [
+            {
+              "text": "Often clears by itself; antibiotics mainly for immunocompromised or atypical cases, with weak evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Single idiopathic attack",
+          "cells": [
+            {
+              "text": "Oral corticosteroid, with antibiotic cover while tests are awaited"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Recurrent idiopathic disease",
+          "cells": [
+            {
+              "text": "Azathioprine with or without low-dose steroid cut attacks by about 72 percent in one study"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pets",
+          "cells": [
+            {
+              "text": "Flea control"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

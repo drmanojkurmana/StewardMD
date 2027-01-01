@@ -1,0 +1,229 @@
+{
+  "id": "limbal_stem_cell_deficiency",
+  "name": "Limbal stem cell deficiency",
+  "hyTerms": [
+    "Slit lamp with fluorescein",
+    "Impression cytology",
+    "In vivo confocal microscopy",
+    "Anterior segment OCT",
+    "Corneal neovascularisation of other cause",
+    "Ocular surface squamous neoplasia",
+    "Pterygium",
+    "Severe dry eye or vitamin A deficiency",
+    "Remove the cause",
+    "Protect the surface",
+    "Medical care alone",
+    "Limbal stem cell transplant from the other eye",
+    "Donor limbal tissue",
+    "Keratoprosthesis"
+  ],
+  "aliases": [
+    "LSCD",
+    "limbal deficiency",
+    "conjunctivalisation of the cornea"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology (Cornea)",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Limbal Stem Cell Diseases. Experimental Eye Research, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Loss of the stem cells at the edge of the cornea lets conjunctiva grow over it, causing haze, pain and poor healing",
+      "Chemical and heat burns are leading causes; alkali is worse than acid",
+      "Other causes include Stevens-Johnson syndrome, mucous membrane pemphigoid, aniridia, contact lens wear and eye surgery",
+      "Late fluorescein staining in a whorl pattern is a typical sign",
+      "New corneal vessels alone do not prove the diagnosis"
+    ],
+    "pathophysiology": "Limbal stem cells renew the corneal surface and block conjunctival cells. When the cells or their supporting niche are damaged, conjunctival tissue spreads in, often in a spiral, with vessels, erosions and scarring.",
+    "additionalDifferentials": [
+      "Corneal neovascularisation of other cause",
+      "Ocular surface squamous neoplasia: May replace limbal function; often improves after treatment",
+      "Pterygium",
+      "Severe dry eye or vitamin A deficiency"
+    ],
+    "additionalInvestigations": [
+      "Slit lamp with fluorescein: Loss of limbal palisades, stippled late staining and whorled epithelium",
+      "Impression cytology: Goblet cells on the cornea confirm conjunctival spread",
+      "In vivo confocal microscopy: Abnormal basal cells and fewer nerves",
+      "Anterior segment OCT: Thin central and limbal epithelium"
+    ],
+    "redFlags": [
+      "Fresh chemical burn: irrigate at once",
+      "Non-healing epithelial defect with infiltrate",
+      "Thinning or perforation"
+    ],
+    "prognosis": "Mild disease, especially from contact lenses, may recover once the cause is removed. Limbal transplants from the patient's own eye improve the surface in about 85 percent; donor tissue succeeds in roughly 60 percent.",
+    "pitfalls": [
+      "Transplanting stem cells before dry eye, lid problems and inflammation are controlled",
+      "Diagnosing it from new corneal vessels alone"
+    ],
+    "management": [
+      "Remove the cause: Stop contact lenses or toxic drops and control inflammation",
+      "Protect the surface: Lubricants, serum drops, punctal occlusion or a scleral lens",
+      "Medical care alone: Usual choice for mild, partial disease",
+      "Limbal stem cell transplant from the other eye: For severe one-sided disease",
+      "Donor limbal tissue: For disease in both eyes; needs long-term immunosuppression",
+      "Keratoprosthesis: For severe disease in both eyes"
+    ],
+    "references": [
+      "Limbal Stem Cell Diseases. Experimental Eye Research, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8044031/"
+    ],
+    "crossLinks": [
+      "chemical_eye_injury",
+      "aniridia",
+      "mucous_membrane_pemphigoid"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Limbal Stem Cell Diseases. Experimental Eye Research, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8044031/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "limbal_stem_cell_deficiency-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Slit lamp with fluorescein",
+          "cells": [
+            {
+              "text": "Loss of limbal palisades, stippled late staining and whorled epithelium"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Impression cytology",
+          "cells": [
+            {
+              "text": "Goblet cells on the cornea confirm conjunctival spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "In vivo confocal microscopy",
+          "cells": [
+            {
+              "text": "Abnormal basal cells and fewer nerves"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anterior segment OCT",
+          "cells": [
+            {
+              "text": "Thin central and limbal epithelium"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "limbal_stem_cell_deficiency-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Ocular surface squamous neoplasia",
+          "cells": [
+            {
+              "text": "May replace limbal function; often improves after treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "limbal_stem_cell_deficiency-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove the cause",
+          "cells": [
+            {
+              "text": "Stop contact lenses or toxic drops and control inflammation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Protect the surface",
+          "cells": [
+            {
+              "text": "Lubricants, serum drops, punctal occlusion or a scleral lens"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medical care alone",
+          "cells": [
+            {
+              "text": "Usual choice for mild, partial disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Limbal stem cell transplant from the other eye",
+          "cells": [
+            {
+              "text": "For severe one-sided disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Donor limbal tissue",
+          "cells": [
+            {
+              "text": "For disease in both eyes; needs long-term immunosuppression"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Keratoprosthesis",
+          "cells": [
+            {
+              "text": "For severe disease in both eyes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

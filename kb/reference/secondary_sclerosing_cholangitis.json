@@ -1,0 +1,276 @@
+{
+  "id": "secondary_sclerosing_cholangitis",
+  "name": "Secondary sclerosing cholangitis",
+  "hyTerms": [
+    "Liver tests",
+    "MRCP",
+    "Serum IgG4",
+    "Eosinophil count, autoantibodies and HIV test",
+    "ERCP",
+    "Ultrasound",
+    "Primary sclerosing cholangitis",
+    "IgG4-related cholangitis",
+    "Cholangiocarcinoma",
+    "Sepsis-related cholestasis",
+    "Remove the cause",
+    "Endoscopic treatment",
+    "Antibiotics and drainage",
+    "Corticosteroid"
+  ],
+  "aliases": [
+    "SSC cholangitis",
+    "SSC-CIP",
+    "sclerosing cholangitis in critically ill patients",
+    "post-ICU cholangiopathy"
+  ],
+  "class": "non_infective",
+  "system": "Hepatobiliary",
+  "specialty": "Hepatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Secondary sclerosing cholangitis: contemporary etiologies, diagnostic pathways, and treatment strategies for clinicians. Translational Gastroenterology and Hepatology, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Scarring and narrowing of the bile ducts with an identifiable cause; exclude it before calling disease primary sclerosing cholangitis",
+      "Suspect it when ALP and GGT stay high after intensive care",
+      "Causes include shock and ventilation, infection, IgG4 disease, checkpoint inhibitors, ketamine, stones and arterial chemotherapy",
+      "A normal ultrasound does not exclude it; MRCP is the test of choice",
+      "IgG4-related disease responds to steroids, so it must not be missed"
+    ],
+    "pathophysiology": "Bile ducts rely on small arteries, so shock, vasopressors and high ventilator pressures can injure them. Shed lining forms casts that block ducts. Infection, immune attack, toxins and cancer reach the same end point of inflammation and fibrosis.",
+    "additionalDifferentials": [
+      "Primary sclerosing cholangitis: No cause found; beaded ducts",
+      "IgG4-related cholangitis: Long smooth strictures, often with autoimmune pancreatitis",
+      "Cholangiocarcinoma: Uneven stricture or mass; tissue needed",
+      "Sepsis-related cholestasis: Settles as the illness resolves"
+    ],
+    "additionalInvestigations": [
+      "Liver tests: ALP and GGT raised out of proportion to transaminases",
+      "MRCP: Strictures, casts and pattern clues; may be non-specific early",
+      "Serum IgG4: Above 135 mg/dL in about 84 percent of IgG4 disease",
+      "Eosinophil count, autoantibodies and HIV test: Point to other causes",
+      "ERCP: For treatment or tissue, not as the first test",
+      "Ultrasound: Sensitivity only about 30 to 40 percent"
+    ],
+    "redFlags": [
+      "Fever with jaundice: acute cholangitis",
+      "Bleeding, ascites or confusion",
+      "New dominant stricture or weight loss"
+    ],
+    "prognosis": "After critical illness the outlook is poor: about half die during the intensive care stay, and an estimated 15 to 50 percent of cases need a transplant. IgG4 disease does better.",
+    "pitfalls": [
+      "Blaming drugs or sepsis for lasting cholestasis after intensive care",
+      "Giving steroids before cancer is excluded",
+      "Trusting CA 19-9 in a jaundiced patient"
+    ],
+    "management": [
+      "Remove the cause: Stop checkpoint inhibitor or ketamine; clear stones; treat infection",
+      "Endoscopic treatment: Cast removal, dilation or stent for main strictures",
+      "Antibiotics and drainage: For cholangitis",
+      "Corticosteroid: For IgG4 or eosinophilic disease; about half relapse in IgG4 disease",
+      "Liver transplantation: Only definitive treatment for progressive disease after critical illness",
+      "Ursodeoxycholic acid: Supportive only"
+    ],
+    "references": [
+      "Secondary sclerosing cholangitis: contemporary etiologies, diagnostic pathways, and treatment strategies for clinicians. Translational Gastroenterology and Hepatology, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13467013/"
+    ],
+    "crossLinks": [
+      "cholangiocarcinoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Secondary sclerosing cholangitis: contemporary etiologies, diagnostic pathways, and treatment strategies for clinicians. Translational Gastroenterology and Hepatology, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13467013/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "secondary_sclerosing_cholangitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Liver tests",
+          "cells": [
+            {
+              "text": "ALP and GGT raised out of proportion to transaminases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRCP",
+          "cells": [
+            {
+              "text": "Strictures, casts and pattern clues; may be non-specific early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum IgG4",
+          "cells": [
+            {
+              "text": "Above 135 mg/dL in about 84 percent of IgG4 disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eosinophil count, autoantibodies and HIV test",
+          "cells": [
+            {
+              "text": "Point to other causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ERCP",
+          "cells": [
+            {
+              "text": "For treatment or tissue, not as the first test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Sensitivity only about 30 to 40 percent"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "secondary_sclerosing_cholangitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Primary sclerosing cholangitis",
+          "cells": [
+            {
+              "text": "No cause found; beaded ducts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "IgG4-related cholangitis",
+          "cells": [
+            {
+              "text": "Long smooth strictures, often with autoimmune pancreatitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cholangiocarcinoma",
+          "cells": [
+            {
+              "text": "Uneven stricture or mass; tissue needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sepsis-related cholestasis",
+          "cells": [
+            {
+              "text": "Settles as the illness resolves"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "secondary_sclerosing_cholangitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove the cause",
+          "cells": [
+            {
+              "text": "Stop checkpoint inhibitor or ketamine; clear stones; treat infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopic treatment",
+          "cells": [
+            {
+              "text": "Cast removal, dilation or stent for main strictures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics and drainage",
+          "cells": [
+            {
+              "text": "For cholangitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corticosteroid",
+          "cells": [
+            {
+              "text": "For IgG4 or eosinophilic disease; about half relapse in IgG4 disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver transplantation",
+          "cells": [
+            {
+              "text": "Only definitive treatment for progressive disease after critical illness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ursodeoxycholic acid",
+          "cells": [
+            {
+              "text": "Supportive only"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

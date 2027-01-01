@@ -1,0 +1,235 @@
+{
+  "id": "agoraphobia",
+  "name": "Agoraphobia",
+  "hyTerms": [
+    "Clinical interview",
+    "Medical review",
+    "Screen for other conditions",
+    "Panic disorder without agoraphobia",
+    "Social anxiety disorder",
+    "Specific phobia",
+    "Post-traumatic stress disorder",
+    "Medical cause of collapse or breathlessness",
+    "Cognitive behavioural therapy with exposure",
+    "SSRI or SNRI",
+    "Maintenance",
+    "Self-help and education",
+    "Aerobic exercise"
+  ],
+  "aliases": [
+    "fear of public places",
+    "panic disorder with agoraphobia"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "The Burden of Agoraphobia in Worsening Quality of Life in a Community Survey in Italy. Psychiatry Investigation, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Marked fear of at least two situations such as public transport, open or enclosed spaces, queues or crowds, or being out alone, lasting 6 months or more",
+      "The person avoids these places or needs a companion",
+      "Lifetime prevalence is about 1 to 1.5 percent, and about three-quarters also have panic disorder",
+      "DSM-5 treats it as a separate diagnosis from panic disorder",
+      "Exposure-based cognitive behavioural therapy is the key treatment"
+    ],
+    "pathophysiology": "Inherited vulnerability, childhood adversity or loss and overprotective parenting raise the risk. Avoidance brings short-term relief and so keeps the fear going.",
+    "additionalDifferentials": [
+      "Panic disorder without agoraphobia: Attacks without avoidance of places",
+      "Social anxiety disorder: Fear of judgement by others",
+      "Specific phobia: One object or situation",
+      "Post-traumatic stress disorder",
+      "Medical cause of collapse or breathlessness"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview: Feared situations, avoidance, panic attacks and impact",
+      "Medical review: Exclude heart, lung, thyroid and neurological disease as the history suggests",
+      "Screen for other conditions: Depression in about a third, other anxiety disorders and substance use"
+    ],
+    "redFlags": [
+      "Suicidal thoughts",
+      "Housebound or self-neglect",
+      "Alcohol or sedative use to cope"
+    ],
+    "prognosis": "Usually starts in the mid to late twenties. About 80 percent of treated anxiety disorders respond, but relapse follows in 15 to 50 percent when medicine for panic disorder is stopped.",
+    "pitfalls": [
+      "Starting long-term benzodiazepines",
+      "Accepting avoidance as personality",
+      "Missing depression"
+    ],
+    "management": [
+      "Cognitive behavioural therapy with exposure: Therapist-guided exposure works better than practising alone",
+      "SSRI or SNRI: Equal first choice; takes 1 to 6 weeks to work and may briefly increase anxiety",
+      "Maintenance: Continue for at least 6 to 12 months, then taper slowly",
+      "Self-help and education: Useful in primary care",
+      "Aerobic exercise: Add-on only"
+    ],
+    "references": [
+      "The Burden of Agoraphobia in Worsening Quality of Life in a Community Survey in Italy. Psychiatry Investigation, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8103017/",
+      "The Diagnosis and Treatment of Anxiety Disorders. Deutsches Arzteblatt International, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6206399/"
+    ],
+    "crossLinks": [
+      "panic_disorder",
+      "social_anxiety_disorder",
+      "generalized_anxiety_disorder",
+      "separation_anxiety_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "The Burden of Agoraphobia in Worsening Quality of Life in a Community Survey in Italy. Psychiatry Investigation, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8103017/"
+    },
+    {
+      "id": "c2",
+      "label": "The Diagnosis and Treatment of Anxiety Disorders. Deutsches Arzteblatt International, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6206399/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "agoraphobia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview",
+          "cells": [
+            {
+              "text": "Feared situations, avoidance, panic attacks and impact"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medical review",
+          "cells": [
+            {
+              "text": "Exclude heart, lung, thyroid and neurological disease as the history suggests"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Screen for other conditions",
+          "cells": [
+            {
+              "text": "Depression in about a third, other anxiety disorders and substance use"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "agoraphobia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Panic disorder without agoraphobia",
+          "cells": [
+            {
+              "text": "Attacks without avoidance of places"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Social anxiety disorder",
+          "cells": [
+            {
+              "text": "Fear of judgement by others"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specific phobia",
+          "cells": [
+            {
+              "text": "One object or situation"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "agoraphobia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural therapy with exposure",
+          "cells": [
+            {
+              "text": "Therapist-guided exposure works better than practising alone"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "SSRI or SNRI",
+          "cells": [
+            {
+              "text": "Equal first choice; takes 1 to 6 weeks to work and may briefly increase anxiety"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Maintenance",
+          "cells": [
+            {
+              "text": "Continue for at least 6 to 12 months, then taper slowly"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Self-help and education",
+          "cells": [
+            {
+              "text": "Useful in primary care"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Aerobic exercise",
+          "cells": [
+            {
+              "text": "Add-on only"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}
