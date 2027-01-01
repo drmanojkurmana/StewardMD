@@ -94,3 +94,5 @@ Ramsay Hunt, inferior turbinate, Little's area, septal haematoma, septal perfora
 - Compared by eye with the real photos in `otos/real`. **Not done:** a real phone, an ENT surgeon's review. Still a draft.
 
 See also [[Accessories]] (added 2026-12-27) for the Watch, AirPods, Pencil, camera and timeline tools that open from this module.
+
+Living patient, 2026-12-29: first lab in the list, and the eye strip of the Vertigo Lab. See [[Living Patient]].
