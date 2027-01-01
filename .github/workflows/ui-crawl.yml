@@ -30,17 +30,15 @@ jobs:
         with: { node-version: '22' }
       - run: cd h && npm install --no-save --no-audit --no-fund playwright-core
       - run: cd h && env ${{ fromJSON(needs.plan.outputs.cfg).env }} APP=$GITHUB_WORKSPACE/app OUT=$GITHUB_WORKSPACE/out/${{ matrix.mode }} MODE=${{ matrix.mode }} SHARD=${{ matrix.shard }}/${{ fromJSON(needs.plan.outputs.cfg).shards }} node crawl/crawl.mjs
-      - uses: actions/upload-artifact@v4
+      - name: Put the pictures on their own branch (not app code)
         if: always()
-        with: { name: "crawl-${{ matrix.mode }}-${{ matrix.shard }}", path: out, retention-days: 2 }
-  collect:
-    needs: [plan, crawl]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: all, pattern: crawl-*, merge-multiple: true }
-      - run: |
-          cd all && git init -q -b shots && git config user.name "ui-crawl" && git config user.email "ui-crawl@users.noreply.github.com"
-          git add -A && git commit -qm "[CF-Pages-Skip] UI crawl pictures (temporary, not app code)"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots:refs/heads/${{ fromJSON(needs.plan.outputs.cfg).out }}
+        env: { URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git", B: "${{ fromJSON(needs.plan.outputs.cfg).out }}" }
+        run: |
+          git config --global user.name "ui-crawl"; git config --global user.email "ui-crawl@users.noreply.github.com"
+          for i in $(seq 1 25); do
+            rm -rf p
+            if git clone -q --depth 1 -b "$B" "$URL" p 2>/dev/null; then :; else mkdir p && git -C p init -q -b "$B"; fi
+            cp -r out/. p/ && cd p && git add -A && git commit -qm "[CF-Pages-Skip] UI crawl pictures (temporary, not app code)"
+            if git push -q "$URL" HEAD:refs/heads/$B; then exit 0; fi
+            cd .. ; sleep $((RANDOM % 6 + 2))
+          done; exit 1
