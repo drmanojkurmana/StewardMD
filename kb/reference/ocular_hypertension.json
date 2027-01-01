@@ -1,0 +1,248 @@
+{
+  "id": "ocular_hypertension",
+  "name": "Ocular hypertension",
+  "hyTerms": [
+    "Repeated eye pressure",
+    "Corneal thickness",
+    "Gonioscopy",
+    "Optic nerve photographs and OCT",
+    "Visual field test",
+    "Medicine review",
+    "Primary open-angle glaucoma",
+    "Steroid-induced rise",
+    "Pseudoexfoliation or pigment dispersion",
+    "Early neovascular or uveitic glaucoma",
+    "Measurement error",
+    "Observation",
+    "Prostaglandin drops",
+    "Selective laser trabeculoplasty"
+  ],
+  "aliases": [
+    "raised intraocular pressure",
+    "high eye pressure",
+    "glaucoma suspect"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "American Academy of Ophthalmology EyeWiki. Ocular hypertension, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Eye pressure repeatedly above 21 mmHg with a normal optic nerve, normal field and open angle",
+      "It is a risk factor for glaucoma, not glaucoma itself",
+      "Without treatment about 1 in 10 develop glaucoma in 5 years, and drops halve that",
+      "Thin cornea, higher pressure, larger optic cup and older age raise the risk most",
+      "Steroid treatment can raise eye pressure"
+    ],
+    "pathophysiology": "Fluid drains more slowly through the trabecular meshwork while production stays normal, so pressure rises.",
+    "additionalDifferentials": [
+      "Primary open-angle glaucoma: Nerve or field damage",
+      "Steroid-induced rise",
+      "Pseudoexfoliation or pigment dispersion",
+      "Early neovascular or uveitic glaucoma",
+      "Measurement error: Poor technique, straining or time of day"
+    ],
+    "additionalInvestigations": [
+      "Repeated eye pressure: At different times of day",
+      "Corneal thickness: Thin corneas carry more risk",
+      "Gonioscopy: Confirms an open angle",
+      "Optic nerve photographs and OCT: Baseline for later comparison",
+      "Visual field test: Ideally two reliable tests",
+      "Medicine review: Steroids"
+    ],
+    "redFlags": [
+      "Several risk factors together",
+      "New optic nerve or field change"
+    ],
+    "prognosis": "Good with follow-up. Over about 20 years roughly 45 percent in one trial developed glaucoma, mostly late and mild.",
+    "pitfalls": [
+      "Treating everyone regardless of risk",
+      "Losing patients to follow-up"
+    ],
+    "management": [
+      "Observation: Low risk: pressure every 6 to 12 months with yearly nerve check",
+      "Prostaglandin drops: Usual first medicine for higher risk",
+      "Selective laser trabeculoplasty: Alternative first treatment",
+      "Stop or change steroid: If possible",
+      "Explain long-term review: No symptoms does not mean no risk"
+    ],
+    "references": [
+      "American Academy of Ophthalmology EyeWiki. Ocular hypertension, 2026. https://eyewiki.aao.org/Ocular_Hypertension"
+    ],
+    "crossLinks": [
+      "primary_open_angle_glaucoma",
+      "uveitic_glaucoma",
+      "pseudoexfoliation_glaucoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "American Academy of Ophthalmology EyeWiki. Ocular hypertension, 2026",
+      "kind": "web",
+      "url": "https://eyewiki.aao.org/Ocular_Hypertension"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ocular_hypertension-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Repeated eye pressure",
+          "cells": [
+            {
+              "text": "At different times of day"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal thickness",
+          "cells": [
+            {
+              "text": "Thin corneas carry more risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gonioscopy",
+          "cells": [
+            {
+              "text": "Confirms an open angle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Optic nerve photographs and OCT",
+          "cells": [
+            {
+              "text": "Baseline for later comparison"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Visual field test",
+          "cells": [
+            {
+              "text": "Ideally two reliable tests"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Steroids"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ocular_hypertension-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Primary open-angle glaucoma",
+          "cells": [
+            {
+              "text": "Nerve or field damage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Measurement error",
+          "cells": [
+            {
+              "text": "Poor technique, straining or time of day"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ocular_hypertension-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Observation",
+          "cells": [
+            {
+              "text": "Low risk: pressure every 6 to 12 months with yearly nerve check"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prostaglandin drops",
+          "cells": [
+            {
+              "text": "Usual first medicine for higher risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Selective laser trabeculoplasty",
+          "cells": [
+            {
+              "text": "Alternative first treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop or change steroid",
+          "cells": [
+            {
+              "text": "If possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Explain long-term review",
+          "cells": [
+            {
+              "text": "No symptoms does not mean no risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

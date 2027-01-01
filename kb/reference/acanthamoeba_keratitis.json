@@ -1,0 +1,216 @@
+{
+  "id": "acanthamoeba_keratitis",
+  "name": "Acanthamoeba keratitis",
+  "hyTerms": [
+    "Slit lamp examination",
+    "Corneal scraping",
+    "PCR",
+    "Confocal microscopy",
+    "Herpes simplex keratitis",
+    "Fungal keratitis",
+    "Bacterial keratitis",
+    "Urgent eye specialist care",
+    "Chlorhexidine or PHMB drops",
+    "Debridement",
+    "Corneal graft",
+    "Prevention"
+  ],
+  "aliases": [
+    "amoebic keratitis",
+    "amebic keratitis",
+    "contact lens amoeba infection"
+  ],
+  "class": "infective",
+  "system": "Ophthalmology / Infection",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Marie C, Petri WA. Amebic keratitis. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A rare, very painful corneal infection that threatens sight",
+      "More than 90 percent of cases are in contact lens users, above all with water contact or poor lens cleaning",
+      "Early disease looks like herpes simplex keratitis, and a ring-shaped infiltrate comes later",
+      "Red, painful eye in a lens wearer needs urgent eye review",
+      "Treatment takes 6 to 12 months"
+    ],
+    "pathophysiology": "Acanthamoeba lives in tap water, pools, soil and dust. It enters through tiny corneal defects and forms cysts that resist treatment.",
+    "additionalDifferentials": [
+      "Herpes simplex keratitis: Early branching lesion looks alike",
+      "Fungal keratitis",
+      "Bacterial keratitis"
+    ],
+    "additionalInvestigations": [
+      "Slit lamp examination: Branching surface lesions early, ring infiltrate later, with uveitis",
+      "Corneal scraping: Special stain and culture",
+      "PCR: Very sensitive and specific",
+      "Confocal microscopy: Shows cysts; needs expertise"
+    ],
+    "redFlags": [
+      "Falling vision",
+      "Ring infiltrate",
+      "Herpes treatment that is not working"
+    ],
+    "prognosis": "Good if caught while still on the surface. Relapse is common if treatment stops early, and some need a corneal graft.",
+    "pitfalls": [
+      "Treating as herpes for weeks",
+      "Stopping drops too soon"
+    ],
+    "management": [
+      "Urgent eye specialist care: Remove lenses at once",
+      "Chlorhexidine or PHMB drops: Intensive at first, then tapered over months; a diamidine may be added",
+      "Debridement: Removes infected surface and helps drops enter",
+      "Corneal graft: If medicine fails",
+      "Prevention: No water on lenses, no swimming or bathing in them, fresh solution and clean hands"
+    ],
+    "references": [
+      "Marie C, Petri WA. Amebic keratitis. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/infectious-diseases/extraintestinal-protozoa/amebic-keratitis"
+    ],
+    "crossLinks": [
+      "herpes_simplex_keratitis",
+      "fungal_keratitis",
+      "corneal_ulcer_keratitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Marie C, Petri WA. Amebic keratitis. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/infectious-diseases/extraintestinal-protozoa/amebic-keratitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acanthamoeba_keratitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Slit lamp examination",
+          "cells": [
+            {
+              "text": "Branching surface lesions early, ring infiltrate later, with uveitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal scraping",
+          "cells": [
+            {
+              "text": "Special stain and culture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PCR",
+          "cells": [
+            {
+              "text": "Very sensitive and specific"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Confocal microscopy",
+          "cells": [
+            {
+              "text": "Shows cysts; needs expertise"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acanthamoeba_keratitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Herpes simplex keratitis",
+          "cells": [
+            {
+              "text": "Early branching lesion looks alike"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acanthamoeba_keratitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Urgent eye specialist care",
+          "cells": [
+            {
+              "text": "Remove lenses at once"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chlorhexidine or PHMB drops",
+          "cells": [
+            {
+              "text": "Intensive at first, then tapered over months; a diamidine may be added"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Debridement",
+          "cells": [
+            {
+              "text": "Removes infected surface and helps drops enter"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corneal graft",
+          "cells": [
+            {
+              "text": "If medicine fails"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "No water on lenses, no swimming or bathing in them, fresh solution and clean hands"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

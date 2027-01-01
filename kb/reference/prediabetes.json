@@ -1,0 +1,217 @@
+{
+  "id": "prediabetes",
+  "name": "Prediabetes",
+  "hyTerms": [
+    "Fasting plasma glucose",
+    "Oral glucose tolerance test",
+    "HbA1c",
+    "Blood pressure and lipids",
+    "Type 2 diabetes",
+    "Stress or steroid hyperglycaemia",
+    "Gestational diabetes",
+    "Weight loss of 5 to 10 percent",
+    "At least 150 minutes of brisk activity a week",
+    "Metformin",
+    "Check blood pressure and lipids",
+    "Recheck glucose"
+  ],
+  "aliases": [
+    "impaired glucose tolerance",
+    "impaired fasting glucose",
+    "borderline diabetes",
+    "intermediate hyperglycaemia"
+  ],
+  "class": "non_infective",
+  "system": "Endocrine / Metabolic",
+  "specialty": "Endocrinology / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Rad Pour O, Dagogo-Jack S. Prediabetes as a therapeutic target. Clinical Chemistry, 2010",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Glucose above normal but below the level for diabetes",
+      "Fasting glucose 5.6 to 6.9 mmol/L or 2-hour glucose 7.8 to 11.0 mmol/L (American Diabetes Association)",
+      "No symptoms, so it is found by testing people at risk",
+      "Most would go on to diabetes over time, but losing 5 to 10 percent of weight with regular exercise cut the risk by about 58 percent",
+      "Heart and blood vessel risk is already raised"
+    ],
+    "pathophysiology": "Glucose control starts to fail, shown by a raised fasting value, a raised value after a glucose drink, or both. Heart risk rises steadily with glucose, even below the diabetes level.",
+    "additionalDifferentials": [
+      "Type 2 diabetes: Values above the diabetes cut-off",
+      "Stress or steroid hyperglycaemia",
+      "Gestational diabetes"
+    ],
+    "additionalInvestigations": [
+      "Fasting plasma glucose: First test",
+      "Oral glucose tolerance test: Finds cases that fasting glucose misses",
+      "HbA1c: Used for follow-up",
+      "Blood pressure and lipids: Overall risk"
+    ],
+    "redFlags": [
+      "Values in the diabetes range",
+      "Retinal change, which can already be present"
+    ],
+    "prognosis": "Without change, many develop type 2 diabetes within about 10 years.",
+    "pitfalls": [
+      "Saying it is only mild and needs nothing",
+      "Starting with a tablet and no lifestyle plan"
+    ],
+    "management": [
+      "Weight loss of 5 to 10 percent: Fewer calories and less saturated fat",
+      "At least 150 minutes of brisk activity a week: Spread over most days",
+      "Metformin: Consider in younger people with marked obesity or several risk factors; about half as effective as lifestyle",
+      "Check blood pressure and lipids: Heart risk is already raised",
+      "Recheck glucose: At least every year, or 6-monthly on metformin"
+    ],
+    "references": [
+      "Rad Pour O, Dagogo-Jack S. Prediabetes as a therapeutic target. Clinical Chemistry, 2010. https://pmc.ncbi.nlm.nih.gov/articles/PMC4395135"
+    ],
+    "crossLinks": [
+      "diabetes_mellitus",
+      "obesity",
+      "the_metabolic_syndrome",
+      "gestational_diabetes_mellitus"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Rad Pour O, Dagogo-Jack S. Prediabetes as a therapeutic target. Clinical Chemistry, 2010",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4395135"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "prediabetes-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Fasting plasma glucose",
+          "cells": [
+            {
+              "text": "First test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral glucose tolerance test",
+          "cells": [
+            {
+              "text": "Finds cases that fasting glucose misses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HbA1c",
+          "cells": [
+            {
+              "text": "Used for follow-up"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure and lipids",
+          "cells": [
+            {
+              "text": "Overall risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "prediabetes-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Type 2 diabetes",
+          "cells": [
+            {
+              "text": "Values above the diabetes cut-off"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "prediabetes-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Weight loss of 5 to 10 percent",
+          "cells": [
+            {
+              "text": "Fewer calories and less saturated fat"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "At least 150 minutes of brisk activity a week",
+          "cells": [
+            {
+              "text": "Spread over most days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Metformin",
+          "cells": [
+            {
+              "text": "Consider in younger people with marked obesity or several risk factors; about half as effective as lifestyle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check blood pressure and lipids",
+          "cells": [
+            {
+              "text": "Heart risk is already raised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Recheck glucose",
+          "cells": [
+            {
+              "text": "At least every year, or 6-monthly on metformin"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

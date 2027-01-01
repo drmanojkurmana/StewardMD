@@ -1,0 +1,246 @@
+{
+  "id": "konzo",
+  "name": "Konzo (cassava-related spastic paraparesis)",
+  "hyTerms": [
+    "Diet and outbreak history",
+    "Neurological examination",
+    "Urine thiocyanate",
+    "HTLV-1 and HIV tests, vitamin B12",
+    "Eye examination",
+    "MRI",
+    "Lathyrism",
+    "HTLV-1 associated myelopathy",
+    "Vitamin B12 deficiency",
+    "Spinal tuberculosis",
+    "Hereditary spastic paraplegia",
+    "Stop poorly processed cassava and improve the diet",
+    "Physiotherapy and walking aids",
+    "Tendon release surgery"
+  ],
+  "aliases": [
+    "cassava poisoning paralysis",
+    "mantakassa",
+    "cassava cyanide myelopathy"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Nutrition",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kashala-Abotnes E et al. Konzo: a distinct neurological disease associated with food (cassava) cyanogenic poisoning. Brain Research Bulletin, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden, permanent stiff weakness of both legs from living on poorly processed bitter cassava",
+      "Seen in poor rural parts of sub-Saharan Africa during drought, war or famine, mostly in children over 3 and women of childbearing age",
+      "Starts within days, often after a long walk, and then does not progress",
+      "Feeling, bladder and bowel are usually normal",
+      "There is no cure, so safe processing of cassava is the key"
+    ],
+    "pathophysiology": "Badly processed bitter cassava releases cyanide. With too little protein to clear it, cyanide and related chemicals are thought to injure the upper motor neurones. The exact mechanism is not settled.",
+    "additionalDifferentials": [
+      "Lathyrism: Grass pea diet",
+      "HTLV-1 associated myelopathy: Slowly progressive, often with sensory and bladder trouble",
+      "Vitamin B12 deficiency",
+      "Spinal tuberculosis",
+      "Hereditary spastic paraplegia"
+    ],
+    "additionalInvestigations": [
+      "Diet and outbreak history: Bitter cassava as staple, others affected nearby",
+      "Neurological examination: Same on both sides: brisk knee and ankle jerks and scissoring gait, with no sign of spinal disease",
+      "Urine thiocyanate: Shows cyanide exposure",
+      "HTLV-1 and HIV tests, vitamin B12: Exclude other causes",
+      "Eye examination: Optic nerve damage in some",
+      "MRI: Was normal in the few people scanned"
+    ],
+    "redFlags": [
+      "Slow progression, sensory loss or bladder trouble: look for another cause",
+      "Weak arms, slurred speech or falling vision",
+      "New cases in the same village"
+    ],
+    "prognosis": "Damage is permanent but does not progress. People can live for decades, and stiffness, pain and joint problems may build up later.",
+    "pitfalls": [
+      "Calling it polio or a spinal tumour without a diet history",
+      "Treating one child and missing the village"
+    ],
+    "management": [
+      "Stop poorly processed cassava and improve the diet: Prevents new cases",
+      "Physiotherapy and walking aids: Supportive",
+      "Tendon release surgery: Helped a few patients stand flat on the foot",
+      "Wetting method for cassava flour: Simple home step that lowers cyanide and was linked with fewer cases"
+    ],
+    "references": [
+      "Kashala-Abotnes E et al. Konzo: a distinct neurological disease associated with food (cassava) cyanogenic poisoning. Brain Research Bulletin, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6626527",
+      "Ngudi DD et al. Research on motor neuron diseases konzo and neurolathyrism. PLoS Neglected Tropical Diseases, 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3409111"
+    ],
+    "crossLinks": [
+      "lathyrism",
+      "htlv1_associated_myelopathy",
+      "hereditary_spastic_paraplegia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kashala-Abotnes E et al. Konzo: a distinct neurological disease associated with food (cassava) cyanogenic poisoning. Brain Research Bulletin, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6626527"
+    },
+    {
+      "id": "c2",
+      "label": "Ngudi DD et al. Research on motor neuron diseases konzo and neurolathyrism. PLoS Neglected Tropical Diseases, 2012",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3409111"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "konzo-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Diet and outbreak history",
+          "cells": [
+            {
+              "text": "Bitter cassava as staple, others affected nearby"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological examination",
+          "cells": [
+            {
+              "text": "Same on both sides: brisk knee and ankle jerks and scissoring gait, with no sign of spinal disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine thiocyanate",
+          "cells": [
+            {
+              "text": "Shows cyanide exposure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HTLV-1 and HIV tests, vitamin B12",
+          "cells": [
+            {
+              "text": "Exclude other causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "Optic nerve damage in some"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Was normal in the few people scanned"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "konzo-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Lathyrism",
+          "cells": [
+            {
+              "text": "Grass pea diet"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HTLV-1 associated myelopathy",
+          "cells": [
+            {
+              "text": "Slowly progressive, often with sensory and bladder trouble"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "konzo-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop poorly processed cassava and improve the diet",
+          "cells": [
+            {
+              "text": "Prevents new cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Physiotherapy and walking aids",
+          "cells": [
+            {
+              "text": "Supportive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tendon release surgery",
+          "cells": [
+            {
+              "text": "Helped a few patients stand flat on the foot"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wetting method for cassava flour",
+          "cells": [
+            {
+              "text": "Simple home step that lowers cyanide and was linked with fewer cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

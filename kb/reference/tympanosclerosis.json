@@ -1,0 +1,191 @@
+{
+  "id": "tympanosclerosis",
+  "name": "Tympanosclerosis",
+  "hyTerms": [
+    "Otoscopy",
+    "Hearing test",
+    "Endoscopy through the eardrum",
+    "Cholesteatoma",
+    "Otosclerosis",
+    "Other causes of conductive hearing loss",
+    "No treatment",
+    "Hearing aid",
+    "Ear surgery"
+  ],
+  "aliases": [
+    "myringosclerosis",
+    "chalk patches on eardrum",
+    "eardrum calcification"
+  ],
+  "class": "non_infective",
+  "system": "Ear, nose and throat",
+  "specialty": "ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tidy C. Tympanosclerosis. Patient.info Professional Reference, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Chalky white patches on the eardrum after ear infections or grommets",
+      "Usually harmless and found by chance",
+      "Seen in 11 to 37 percent of children after grommets",
+      "If it fixes the ear bones it causes conductive hearing loss that does not progress",
+      "White lying behind the drum suggests cholesteatoma instead"
+    ],
+    "pathophysiology": "Probably an abnormal healing response. Tissue in the drum, and sometimes around the ear bones, becomes calcified.",
+    "additionalDifferentials": [
+      "Cholesteatoma: White mass behind the drum",
+      "Otosclerosis: Family history makes it more likely",
+      "Other causes of conductive hearing loss"
+    ],
+    "additionalInvestigations": [
+      "Otoscopy: White plaques in the drum",
+      "Hearing test: If hearing loss is suspected; conductive pattern",
+      "Endoscopy through the eardrum: In some cases"
+    ],
+    "redFlags": [
+      "White mass behind the drum",
+      "Hearing that keeps getting worse"
+    ],
+    "prognosis": "Hearing is usually normal when only the drum is involved. Surgery for fixed bones often improves hearing, but results vary.",
+    "pitfalls": [
+      "Treating harmless plaques",
+      "Missing cholesteatoma"
+    ],
+    "management": [
+      "No treatment: If hearing is normal",
+      "Hearing aid: Simple and effective",
+      "Ear surgery: Removal of plaques and repair of the bone chain in selected cases; inner ear damage is a possible serious complication"
+    ],
+    "references": [
+      "Tidy C. Tympanosclerosis. Patient.info Professional Reference, 2025. https://patient.info/doctor/ear-nose-throat/tympanosclerosis"
+    ],
+    "crossLinks": [
+      "otosclerosis",
+      "cholesteatoma",
+      "otitis_media_with_effusion"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tidy C. Tympanosclerosis. Patient.info Professional Reference, 2025",
+      "kind": "web",
+      "url": "https://patient.info/doctor/ear-nose-throat/tympanosclerosis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tympanosclerosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Otoscopy",
+          "cells": [
+            {
+              "text": "White plaques in the drum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing test",
+          "cells": [
+            {
+              "text": "If hearing loss is suspected; conductive pattern"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopy through the eardrum",
+          "cells": [
+            {
+              "text": "In some cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tympanosclerosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Cholesteatoma",
+          "cells": [
+            {
+              "text": "White mass behind the drum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Otosclerosis",
+          "cells": [
+            {
+              "text": "Family history makes it more likely"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tympanosclerosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "If hearing is normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing aid",
+          "cells": [
+            {
+              "text": "Simple and effective"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ear surgery",
+          "cells": [
+            {
+              "text": "Removal of plaques and repair of the bone chain in selected cases; inner ear damage is a possible serious complication"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

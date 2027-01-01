@@ -1,0 +1,211 @@
+{
+  "id": "female_genital_tuberculosis",
+  "name": "Female genital tuberculosis",
+  "hyTerms": [
+    "Endometrial sample",
+    "Laparoscopy",
+    "Hysteroscopy",
+    "Ultrasound or hysterosalpingogram",
+    "Chest radiograph, ESR and Mantoux",
+    "Pelvic inflammatory disease",
+    "Endometriosis",
+    "Ovarian mass or cancer",
+    "Ectopic pregnancy",
+    "Asherman syndrome from another cause",
+    "TB treatment for 6 months",
+    "IVF with embryo transfer",
+    "Remove or block a swollen tube"
+  ],
+  "aliases": [
+    "genital tuberculosis",
+    "pelvic tuberculosis",
+    "tuberculous salpingitis",
+    "endometrial tuberculosis"
+  ],
+  "class": "infective",
+  "system": "Gynaecology / Infection",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tjahyadi D et al. Female genital tuberculosis. Infectious Diseases in Obstetrics and Gynecology, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A hidden cause of infertility wherever TB is common",
+      "The tubes are affected in nearly every case, usually both; the womb lining in over half",
+      "Many women have no symptoms; others have pelvic pain, scanty or heavy periods, or a pelvic mass",
+      "No single test is enough, so results are combined",
+      "Six months of TB treatment works as well as nine"
+    ],
+    "pathophysiology": "TB usually spreads through blood or lymph from the lungs and settles in the tubes, then the womb lining and ovaries. Scarring blocks the tubes and causes adhesions.",
+    "additionalDifferentials": [
+      "Pelvic inflammatory disease",
+      "Endometriosis",
+      "Ovarian mass or cancer",
+      "Ectopic pregnancy: TB can look like a ruptured ectopic",
+      "Asherman syndrome from another cause"
+    ],
+    "additionalInvestigations": [
+      "Endometrial sample: Histology, culture and GeneXpert or PCR; bacilli are few, so several samples may be needed",
+      "Laparoscopy: Tubercles, beaded or blocked tubes and adhesions",
+      "Hysteroscopy: Pale, scarred or shrunken cavity",
+      "Ultrasound or hysterosalpingogram: Blocked swollen tubes, thin lining or adhesions",
+      "Chest radiograph, ESR and Mantoux: Add to the picture; not proof"
+    ],
+    "redFlags": [
+      "Pelvic abscess or mass",
+      "Postmenopausal bleeding",
+      "Pregnancy, when TB can spread"
+    ],
+    "prognosis": "TB is usually cured, but fertility often stays poor because of scarring. IVF with ICSI is the main option when tubes are damaged, and results are worse if the womb lining is affected.",
+    "pitfalls": [
+      "Relying on one test, or on a positive Mantoux alone",
+      "Going ahead with IVF without checking for TB in high-risk women"
+    ],
+    "management": [
+      "TB treatment for 6 months: Four drugs for 2 months, then a continuation phase, by national programme",
+      "IVF with embryo transfer: For blocked tubes with a healthy womb lining",
+      "Remove or block a swollen tube: Before IVF, after TB treatment"
+    ],
+    "references": [
+      "Tjahyadi D et al. Female genital tuberculosis. Infectious Diseases in Obstetrics and Gynecology, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9699775"
+    ],
+    "crossLinks": [
+      "abdominal_tuberculosis",
+      "pelvic_inflammatory_disease",
+      "male_infertility",
+      "asherman_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tjahyadi D et al. Female genital tuberculosis. Infectious Diseases in Obstetrics and Gynecology, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9699775"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "female_genital_tuberculosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Endometrial sample",
+          "cells": [
+            {
+              "text": "Histology, culture and GeneXpert or PCR; bacilli are few, so several samples may be needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laparoscopy",
+          "cells": [
+            {
+              "text": "Tubercles, beaded or blocked tubes and adhesions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hysteroscopy",
+          "cells": [
+            {
+              "text": "Pale, scarred or shrunken cavity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound or hysterosalpingogram",
+          "cells": [
+            {
+              "text": "Blocked swollen tubes, thin lining or adhesions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest radiograph, ESR and Mantoux",
+          "cells": [
+            {
+              "text": "Add to the picture; not proof"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "female_genital_tuberculosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Ectopic pregnancy",
+          "cells": [
+            {
+              "text": "TB can look like a ruptured ectopic"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "female_genital_tuberculosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "TB treatment for 6 months",
+          "cells": [
+            {
+              "text": "Four drugs for 2 months, then a continuation phase, by national programme"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "IVF with embryo transfer",
+          "cells": [
+            {
+              "text": "For blocked tubes with a healthy womb lining"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Remove or block a swollen tube",
+          "cells": [
+            {
+              "text": "Before IVF, after TB treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

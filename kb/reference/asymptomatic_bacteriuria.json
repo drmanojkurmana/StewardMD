@@ -1,0 +1,225 @@
+{
+  "id": "asymptomatic_bacteriuria",
+  "name": "Asymptomatic bacteriuria",
+  "hyTerms": [
+    "Clean-catch urine culture",
+    "Early pregnancy urine culture",
+    "Culture before urological surgery",
+    "No test of cure or screening in others",
+    "Cystitis",
+    "Pyelonephritis",
+    "Contaminated sample",
+    "Catheter-associated infection",
+    "No antibiotic",
+    "Pregnancy",
+    "Before urological surgery with bleeding",
+    "Older person with confusion and no signs of infection"
+  ],
+  "aliases": [
+    "ASB",
+    "bacteria in urine without symptoms",
+    "positive urine culture without symptoms"
+  ],
+  "class": "infective",
+  "system": "Urology / Infection",
+  "specialty": "General Medicine / Obstetrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Colgan R et al. Asymptomatic bacteriuria. American Family Physician, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Bacteria in a properly taken urine sample from a person with no urinary symptoms",
+      "Treat only in pregnancy and before urological procedures that injure the lining",
+      "Common and harmless in older people, diabetes, spinal injury and anyone with a long-term catheter",
+      "Treating it in others adds antibiotic resistance and longer hospital stays without benefit",
+      "Confusion or a fall in an older person with no fever or urinary symptoms needs a search for other causes"
+    ],
+    "pathophysiology": "Bacteria live in the bladder without invading it. In pregnancy it more often leads to kidney infection.",
+    "additionalDifferentials": [
+      "Cystitis: Urinary symptoms present",
+      "Pyelonephritis",
+      "Contaminated sample: More than one organism",
+      "Catheter-associated infection: Signs of illness"
+    ],
+    "additionalInvestigations": [
+      "Clean-catch urine culture: At least 100,000 CFU/mL of one organism; two samples in women, one in men",
+      "Early pregnancy urine culture: For every pregnant woman",
+      "Culture before urological surgery: So the antibiotic can be matched",
+      "No test of cure or screening in others: Testing leads to needless treatment"
+    ],
+    "redFlags": [
+      "Fever or unstable circulation with no other cause",
+      "Any urinary symptom",
+      "Pregnancy"
+    ],
+    "prognosis": "Harmless in most people. Untreated in pregnancy, 20 to 35 percent develop kidney infection, against 1 to 4 percent when treated.",
+    "pitfalls": [
+      "Treating a positive culture in a well person",
+      "Blaming delirium on the urine without other evidence"
+    ],
+    "management": [
+      "No antibiotic: Most people, including those with diabetes or a catheter",
+      "Pregnancy: Short course of 4 to 7 days chosen by culture and stage of pregnancy",
+      "Before urological surgery with bleeding: One or two doses shortly before",
+      "Older person with confusion and no signs of infection: Look for other causes and watch closely"
+    ],
+    "references": [
+      "Colgan R et al. Asymptomatic bacteriuria. American Family Physician, 2020. https://www.aafp.org/afp/2020/0715/p99"
+    ],
+    "crossLinks": [
+      "CYSTITIS",
+      "PYELONEPHRITIS",
+      "CA_UTI"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Colgan R et al. Asymptomatic bacteriuria. American Family Physician, 2020",
+      "kind": "web",
+      "url": "https://www.aafp.org/afp/2020/0715/p99"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "asymptomatic_bacteriuria-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clean-catch urine culture",
+          "cells": [
+            {
+              "text": "At least 100,000 CFU/mL of one organism; two samples in women, one in men"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Early pregnancy urine culture",
+          "cells": [
+            {
+              "text": "For every pregnant woman"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Culture before urological surgery",
+          "cells": [
+            {
+              "text": "So the antibiotic can be matched"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No test of cure or screening in others",
+          "cells": [
+            {
+              "text": "Testing leads to needless treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "asymptomatic_bacteriuria-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Cystitis",
+          "cells": [
+            {
+              "text": "Urinary symptoms present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Contaminated sample",
+          "cells": [
+            {
+              "text": "More than one organism"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Catheter-associated infection",
+          "cells": [
+            {
+              "text": "Signs of illness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "asymptomatic_bacteriuria-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No antibiotic",
+          "cells": [
+            {
+              "text": "Most people, including those with diabetes or a catheter"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pregnancy",
+          "cells": [
+            {
+              "text": "Short course of 4 to 7 days chosen by culture and stage of pregnancy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Before urological surgery with bleeding",
+          "cells": [
+            {
+              "text": "One or two doses shortly before"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Older person with confusion and no signs of infection",
+          "cells": [
+            {
+              "text": "Look for other causes and watch closely"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
