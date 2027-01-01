@@ -19,7 +19,7 @@ on:
 # ota/known-hashes.json). A new ota-stage run (cancel-in-progress there) may still cancel a running prune: that is
 # safe, because the prune rewrites known-hashes.json before deleting anything, and the next prune finishes the job.
 concurrency:
-  group: ota-stage
+  group: ota-read-live
   cancel-in-progress: false
 
 jobs:
