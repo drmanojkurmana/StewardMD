@@ -244,3 +244,18 @@ Owner screenshot (Android, AITL page): "Fix UI looks ugly. And Scroll horizontal
   page itself still cannot move sideways), and `kbStripNav` adds prev/next arrow buttons beside the heading as a sure way
   through the row. If a swipe still fails on a phone, check the live WebView's computed touch-action on `.igl-strip-row`.
 - **Section chips**: visible pill 34 px inside the 44 px tap area, 13.5 px text.
+
+## Missing-disease project (2027-01-02, branch `kb-missing-diseases-1`)
+
+- Why pages were missing: the library was built from textbook topic lists and was never compared with a disease registry.
+  `kb/manifest` coverage counts only 484 diseases, so the gap was not visible.
+- Compared by name and exact synonym with MONDO (release 2026-12-01, CC BY 4.0, which carries Orphanet, OMIM and ICD
+  links). About 6,300 standalone terms still have no page; this is an upper limit, because some will merge.
+- 42 pages added, all `ai_drafted`. Their `citations` list only references that were opened for that page.
+- After adding pages, rebuild: `build-kb-enrichment.mjs`, `build-disease-ids.mjs`, `scripts/build-kb-table-index.mjs`,
+  `scripts/build-maik-source-names.mjs`, then bump the KB tokens in kb-loader.js, kb-v2-loader.js and dutypack-core.js.
+- Gotcha: a full `build-kb-v2.mjs` run changes 366 existing entries, because `kb/dist/v2` was edited after its last build
+  (commit b5198a2c, reference wording). Only the new entries were added to the buckets.
+- The two enrichment bundles are 23.0 and 21.7 MB against a 25 MiB limit, about 1,300 more pages of this size.
+  A third part, or on-demand loading, is needed before then.
+- `kb.disease-docs.json` and `kb.disease-vectors.ndjson` (MaiK meaning search) were not rebuilt; they need the embedding service.
