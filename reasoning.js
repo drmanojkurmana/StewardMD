@@ -5070,7 +5070,7 @@
         insertKbRedraw().then(function () {
           if (el.isConnected === false || _openRefId !== id) return;
           var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
-          if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { return SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown, strict: id || true }); }).then(function (n) { if (n) kbStripNav(kbRead); });
+          if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { return SMD_IMGLIB.strip(kbRead, [name], { skip: kbShown, strict: id || true }); }).then(function (n) { if (n) kbStripNav(kbRead); });
         });
       };
       if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("fig_viewer") && !SMD_LAZY_BOOT.loaded("fig_viewer")) {

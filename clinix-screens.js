@@ -731,8 +731,6 @@
       allIds.length ? Math.round((comp.mastered / allIds.length) * 100) : 0,
       comp.mastered + " of " + allIds.length + " skills mastered") + "</div>";
 
-    if (redrawFigsOn()) html += '<div class="cx-redraw-slot" data-rf-key="' + esc(d.id) + '"></div>';
-
     html += '<ol class="cx-rail">';
     for (var i = 0; i < pathway.length; i++) {
       var c = pathway[i];
@@ -777,6 +775,10 @@
     // Keep going: this topic's MCQs in PrepNucleus and Mark as learnt (clinix-habit.js).
     if (HB()) html += HB().diseaseHtml(d.id, habitCtx());
 
+    // Owner 2027-01-02: pictures and animations always last, never above the main
+    // numbered parts. Figure card here, picture strip appended after it below.
+    if (redrawFigsOn()) html += '<div class="cx-redraw-slot" data-rf-key="' + esc(d.id) + '"></div>';
+
     host.innerHTML = html;
     var rail = host.querySelector(".cx-rail");
     if (window.SMD_IMGLIB && SMD_IMGLIB.strip && rail && rail.parentNode === host) {
@@ -785,12 +787,11 @@
           if (!host.isConnected) return;
           var rfOwn = wireRedrawSlot(host, d.id);
           SMD_IMGLIB.strip(host, [d.name], {
-            before: rail,
             skip: rfOwn.length ? function (s) { return rfOwn.indexOf(String(s).split("/").pop()) >= 0; } : null
           });
         });
       } else {
-        SMD_IMGLIB.strip(host, [d.name], { before: rail });
+        SMD_IMGLIB.strip(host, [d.name]);
       }
     } else if (redrawFigsOn()) {
       wireRedrawSlot(host, d.id);
@@ -2899,8 +2900,6 @@
       '<button type="button" class="cx-btn cx-btn--primary cx-present-btn" data-act="cx-script-gen" data-id="' + esc(p.id) + '">' +
       ic("assignment") + '<span>Generate spoken script</span></button></div></div>';
 
-    if (redrawFigsOn()) html += '<div class="cx-sec cx-redraw-sec"><div class="cx-redraw-slot" data-rf-key="' + esc(p.id) + '"></div></div>';
-
     // Tabs
     var tabs = [
       { id: "redflags", label: "Red Flags & Vitals" },
@@ -3023,6 +3022,8 @@
     }
 
     html += '</div>';
+    // Owner 2027-01-02: figures always last, never above the main parts.
+    if (redrawFigsOn()) html += '<div class="cx-sec cx-redraw-sec"><div class="cx-redraw-slot" data-rf-key="' + esc(p.id) + '"></div></div>';
     host.innerHTML = html;
     wireRedrawSlot(host, p.id);
   }
