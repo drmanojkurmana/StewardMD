@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, r)); const ORIGIN = 'http://localhost:' + server.address().port;
 
 const src = readFileSync(join(APP, 'test/run-app-ui-audit.mjs'), 'utf8');
-const CHECKER = src.slice(src.indexOf('String.raw`') + 11, src.indexOf('}`;') + 1);
+const C0 = src.indexOf('const CHECKER = String.raw`') + 27; const CHECKER = '(()=>{' + src.slice(C0, src.indexOf('}`;', C0) + 1) + '; return 1;})()';
 
 /* More checks, in the page: bars and buttons under the clock or home line, text printed over text, near-empty screens, sideways scroll inside the screen. */
 const EXTRA = `(${function (ST, SB) {
@@ -87,6 +87,13 @@ const EXTRA = `(${function (ST, SB) {
 }})(${ST},${SB})`;
 
 /* Things to press on the screen in front: tabs first, then tiles, then one or two of each kind of row. */
+/* var(--x) with no fallback whose --x is empty on a visible element: that declaration is silently dropped. */
+const VARS = `(${function () {
+  const out = new Set(), seen = new Set();
+  const scan = (rules) => { for (const r of rules) { if (r.cssRules && !r.selectorText) { if (!r.media || matchMedia(r.media.mediaText).matches) scan(r.cssRules); continue; } if (!r.selectorText || !r.style) continue; const t = r.style.cssText; if (t.indexOf('var(') < 0) continue; const need = [...t.matchAll(/([\w-]+):[^;]*?var\(\s*(--[\w-]+)\s*\)/g)]; if (!need.length) continue; const sel = r.selectorText.replace(/::?(before|after|placeholder|-webkit-[\w-]+|active|hover|focus[\w-]*)/g, ''); let els; try { els = document.querySelectorAll(sel); } catch { continue; } for (const el of [...els].slice(0, 4)) { const b = el.getBoundingClientRect(); if (!b.width || b.top > innerHeight || b.bottom < 0) continue; const cs = getComputedStyle(el); for (const m of need) { const k = r.selectorText.slice(0, 80) + m[2]; if (seen.has(k)) continue; if (!cs.getPropertyValue(m[2]).trim()) { seen.add(k); out.add(m[2] + ' empty for ' + m[1] + ' on ' + r.selectorText.slice(0, 90)); } } } } };
+  for (const s of document.styleSheets) { try { scan(s.cssRules); } catch {} }
+  return [...out].slice(0, 20);
+}})()`;
 const CANDS = `(${function () {
   const W = innerWidth, H = innerHeight;
   const layer = (() => { let best = null; for (const [x, y] of [[W / 2, H / 2], [W / 2, H * .3], [W / 2, H * .75]]) { let c = null; for (let e = document.elementFromPoint(x, y); e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.position === 'fixed') { const r = e.getBoundingClientRect(); if (r.width > W * .5 && r.height > H * .3) c = e; } } if (c) { best = c; break; } } return best || document.body; })();
@@ -167,6 +174,7 @@ async function capture(page, act, path, errs, info) {
     try {
       await page.evaluate(CHECKER); const a = await page.evaluate('window.__uiAudit()'); const b = await page.evaluate(EXTRA);
       for (const x of [...a.issues, ...b]) if (!rec.issues.some((y) => y.k === x.k && y.s === x.s)) rec.issues.push({ k: x.k, s: x.s, at: suffix || 'top' });
+      if (!suffix) for (const v of await page.evaluate(VARS)) rec.issues.push({ k: 'var', s: v, at: 'top' });
     } catch (e) { rec.errs.push('check: ' + String(e.message).slice(0, 120)); }
     await page.evaluate(CHROME_BITS).catch(() => {});
     await page.screenshot({ path: join(OUT, `${name}${suffix}.jpg`), type: 'jpeg', quality: DPR > 1 ? 88 : 72, animations: 'disabled' }).catch((e) => rec.errs.push('shot: ' + String(e.message).slice(0, 80)));
