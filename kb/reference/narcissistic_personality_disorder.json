@@ -1,0 +1,210 @@
+{
+  "id": "narcissistic_personality_disorder",
+  "name": "Narcissistic personality disorder",
+  "hyTerms": [
+    "Clinical interview",
+    "At least five of nine features",
+    "Screen for depression, substance use and eating disorder",
+    "Bipolar disorder",
+    "Antisocial personality disorder",
+    "Histrionic personality disorder",
+    "Psychodynamic psychotherapy",
+    "Mentalisation-based or transference-focused therapy",
+    "Cognitive behavioural therapy",
+    "Treat coexisting illness"
+  ],
+  "aliases": [
+    "NPD",
+    "pathological narcissism"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zimmerman M. Narcissistic personality disorder. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting self-importance, need for admiration and lack of empathy, with fragile self-esteem underneath",
+      "Criticism or failure brings rage, contempt or withdrawal",
+      "Affects about 1 to 2 percent of people, more men",
+      "Often comes to care with depression",
+      "Cocaine and other substance use is common"
+    ],
+    "pathophysiology": "The cause is not known. There is probably a large inherited part, and either harsh criticism or too much praise in childhood may contribute.",
+    "additionalDifferentials": [
+      "Bipolar disorder: Inflated mood comes in episodes, not all the time",
+      "Antisocial personality disorder: Exploits others for gain rather than self-esteem",
+      "Histrionic personality disorder: Accepts any attention, even for being silly"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview: Long-standing pattern that began by early adulthood",
+      "At least five of nine features: Grandiosity, fantasies of success, feeling special, need for admiration, entitlement, exploiting others, lack of empathy, envy and arrogance",
+      "Screen for depression, substance use and eating disorder: Common"
+    ],
+    "redFlags": [
+      "Depression after a setback",
+      "Cocaine or alcohol use"
+    ],
+    "prognosis": "Treatment is slow, and the person may not see the need for it.",
+    "pitfalls": [
+      "Confronting the person harshly",
+      "Missing depression behind the confidence"
+    ],
+    "management": [
+      "Psychodynamic psychotherapy: Main approach",
+      "Mentalisation-based or transference-focused therapy: Adapted from treatment of borderline personality disorder",
+      "Cognitive behavioural therapy: Its focus on mastery may appeal",
+      "Treat coexisting illness: Depression or substance use"
+    ],
+    "references": [
+      "Zimmerman M. Narcissistic personality disorder. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/narcissistic-personality-disorder-npd"
+    ],
+    "crossLinks": [
+      "personality_disorders",
+      "bipolar_disorder",
+      "borderline_personality_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zimmerman M. Narcissistic personality disorder. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/narcissistic-personality-disorder-npd"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "narcissistic_personality_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview",
+          "cells": [
+            {
+              "text": "Long-standing pattern that began by early adulthood"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "At least five of nine features",
+          "cells": [
+            {
+              "text": "Grandiosity, fantasies of success, feeling special, need for admiration, entitlement, exploiting others, lack of empathy, envy and arrogance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for depression, substance use and eating disorder",
+          "cells": [
+            {
+              "text": "Common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "narcissistic_personality_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Bipolar disorder",
+          "cells": [
+            {
+              "text": "Inflated mood comes in episodes, not all the time"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antisocial personality disorder",
+          "cells": [
+            {
+              "text": "Exploits others for gain rather than self-esteem"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Histrionic personality disorder",
+          "cells": [
+            {
+              "text": "Accepts any attention, even for being silly"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "narcissistic_personality_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Psychodynamic psychotherapy",
+          "cells": [
+            {
+              "text": "Main approach"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mentalisation-based or transference-focused therapy",
+          "cells": [
+            {
+              "text": "Adapted from treatment of borderline personality disorder"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "Its focus on mastery may appeal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat coexisting illness",
+          "cells": [
+            {
+              "text": "Depression or substance use"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

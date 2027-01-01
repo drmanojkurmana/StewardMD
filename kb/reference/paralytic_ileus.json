@@ -1,0 +1,255 @@
+{
+  "id": "paralytic_ileus",
+  "name": "Paralytic ileus",
+  "hyTerms": [
+    "Examination",
+    "Potassium and other electrolytes",
+    "Abdominal radiograph",
+    "CT with contrast",
+    "Medicine review",
+    "Mechanical obstruction",
+    "Peritonitis after surgery",
+    "Acute colonic pseudo-obstruction (Ogilvie)",
+    "Pancreatitis, pneumonia or lower rib fracture",
+    "Nothing by mouth, stomach tube and fluids into a vein",
+    "Stop or cut down opioids and anticholinergics",
+    "Treat the cause",
+    "Colonoscopic decompression",
+    "Think again about surgery"
+  ],
+  "aliases": [
+    "adynamic ileus",
+    "postoperative ileus",
+    "functional bowel obstruction"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology / Surgery",
+  "specialty": "General Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ansari P. Ileus. MSD Manual Professional, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Bowel stops moving without any blockage, most often after abdominal surgery",
+      "Bloating, vomiting and no wind, with a quiet abdomen and little pain",
+      "After surgery the small bowel recovers in hours, the stomach in about a day and the colon in 2 to 3 days",
+      "Low potassium and opioids are common, fixable causes",
+      "Ileus beyond a week is probably a mechanical blockage"
+    ],
+    "pathophysiology": "Handling of the bowel, inflammation, blood behind the abdomen, salt imbalance or drugs switch off normal bowel waves.",
+    "additionalDifferentials": [
+      "Mechanical obstruction: Cramping pain",
+      "Peritonitis after surgery: Much small bowel gas",
+      "Acute colonic pseudo-obstruction (Ogilvie): Colon only",
+      "Pancreatitis, pneumonia or lower rib fracture: May be the cause"
+    ],
+    "additionalInvestigations": [
+      "Examination: Swollen, quiet abdomen; not tender unless there is inflammation",
+      "Potassium and other electrolytes: Correct them",
+      "Abdominal radiograph: Gas in small and large bowel; can look like blockage",
+      "CT with contrast: Tells ileus from blockage and may show the cause",
+      "Medicine review: Opioids, anticholinergics and calcium channel blockers"
+    ],
+    "redFlags": [
+      "Cramping pain or tenderness",
+      "Much small bowel gas after an operation: obstruction or peritonitis",
+      "No recovery within a week"
+    ],
+    "prognosis": "Usually settles in days once the cause is treated.",
+    "pitfalls": [
+      "Missing an obstruction after surgery",
+      "Continuing strong opioids"
+    ],
+    "management": [
+      "Nothing by mouth, stomach tube and fluids into a vein: With electrolytes; keep potassium well within the normal range",
+      "Stop or cut down opioids and anticholinergics: Use other pain relief",
+      "Treat the cause: Infection, bleeding or salt imbalance",
+      "Colonoscopic decompression: Ileus of the colon",
+      "Think again about surgery: If it lasts over a week"
+    ],
+    "references": [
+      "Ansari P. Ileus. MSD Manual Professional, 2024. https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/ileus"
+    ],
+    "crossLinks": [
+      "acute_intestinal_obstruction",
+      "ogilvie_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ansari P. Ileus. MSD Manual Professional, 2024",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/ileus"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "paralytic_ileus-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "Swollen, quiet abdomen; not tender unless there is inflammation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Potassium and other electrolytes",
+          "cells": [
+            {
+              "text": "Correct them"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Abdominal radiograph",
+          "cells": [
+            {
+              "text": "Gas in small and large bowel; can look like blockage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT with contrast",
+          "cells": [
+            {
+              "text": "Tells ileus from blockage and may show the cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Opioids, anticholinergics and calcium channel blockers"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "paralytic_ileus-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Mechanical obstruction",
+          "cells": [
+            {
+              "text": "Cramping pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Peritonitis after surgery",
+          "cells": [
+            {
+              "text": "Much small bowel gas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Acute colonic pseudo-obstruction (Ogilvie)",
+          "cells": [
+            {
+              "text": "Colon only"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pancreatitis, pneumonia or lower rib fracture",
+          "cells": [
+            {
+              "text": "May be the cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "paralytic_ileus-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Nothing by mouth, stomach tube and fluids into a vein",
+          "cells": [
+            {
+              "text": "With electrolytes; keep potassium well within the normal range"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop or cut down opioids and anticholinergics",
+          "cells": [
+            {
+              "text": "Use other pain relief"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Infection, bleeding or salt imbalance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Colonoscopic decompression",
+          "cells": [
+            {
+              "text": "Ileus of the colon"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Think again about surgery",
+          "cells": [
+            {
+              "text": "If it lasts over a week"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

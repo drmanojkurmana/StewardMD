@@ -5,17 +5,17 @@
     "Repeated eye pressure",
     "Corneal thickness",
     "Gonioscopy",
-    "Optic nerve photographs and OCT",
+    "Optic nerve check with photographs or OCT",
     "Visual field test",
     "Medicine review",
     "Primary open-angle glaucoma",
     "Steroid-induced rise",
-    "Pseudoexfoliation or pigment dispersion",
-    "Early neovascular or uveitic glaucoma",
-    "Measurement error",
-    "Observation",
-    "Prostaglandin drops",
-    "Selective laser trabeculoplasty"
+    "Raised pressure from uveitis, injury or new vessels",
+    "Falsely high reading",
+    "Work out the risk first",
+    "Selective laser trabeculoplasty",
+    "Pressure-lowering drops, usually a prostaglandin",
+    "Observation"
   ],
   "aliases": [
     "raised intraocular pressure",
@@ -27,55 +27,54 @@
   "specialty": "Ophthalmology",
   "referenceOnly": true,
   "reference": {
-    "source": "American Academy of Ophthalmology EyeWiki. Ocular hypertension, 2026",
+    "source": "Gordon MO, Kass MA. What we have learned from the Ocular Hypertension Treatment Study. American Journal of Ophthalmology, 2018",
     "sourceEdition": "as cited",
     "pages": null,
     "clinicalPearls": [
-      "Eye pressure repeatedly above 21 mmHg with a normal optic nerve, normal field and open angle",
+      "Eye pressure above 21 mmHg on two occasions with a normal optic nerve and visual field",
+      "Affects roughly 3 to 7 percent of people over 40",
       "It is a risk factor for glaucoma, not glaucoma itself",
-      "Without treatment about 1 in 10 develop glaucoma in 5 years, and drops halve that",
-      "Thin cornea, higher pressure, larger optic cup and older age raise the risk most",
-      "Steroid treatment can raise eye pressure"
+      "Without treatment about 1 in 10 develop glaucoma in 5 years, and eye drops more than halve that",
+      "Older age, higher pressure, thin cornea and a larger optic cup raise the risk"
     ],
-    "pathophysiology": "Fluid drains more slowly through the trabecular meshwork while production stays normal, so pressure rises.",
+    "pathophysiology": "Pressure inside the eye is raised, but tests show no nerve damage yet. Risk of glaucoma goes on building at a steady rate for at least 15 years.",
     "additionalDifferentials": [
       "Primary open-angle glaucoma: Nerve or field damage",
       "Steroid-induced rise",
-      "Pseudoexfoliation or pigment dispersion",
-      "Early neovascular or uveitic glaucoma",
-      "Measurement error: Poor technique, straining or time of day"
+      "Raised pressure from uveitis, injury or new vessels",
+      "Falsely high reading: Thick cornea"
     ],
     "additionalInvestigations": [
-      "Repeated eye pressure: At different times of day",
+      "Repeated eye pressure: Above 21 mmHg twice; a thick cornea can give a falsely high reading",
       "Corneal thickness: Thin corneas carry more risk",
       "Gonioscopy: Confirms an open angle",
-      "Optic nerve photographs and OCT: Baseline for later comparison",
-      "Visual field test: Ideally two reliable tests",
+      "Optic nerve check with photographs or OCT: Baseline for comparison",
+      "Visual field test: Needed as well: a third of early change shows here first",
       "Medicine review: Steroids"
     ],
     "redFlags": [
-      "Several risk factors together",
-      "New optic nerve or field change"
+      "New optic nerve or field change",
+      "Several risk factors together"
     ],
-    "prognosis": "Good with follow-up. Over about 20 years roughly 45 percent in one trial developed glaucoma, mostly late and mild.",
+    "prognosis": "Most people are at low risk and never lose sight. In the main trial 16 to 22 percent had glaucoma at 13 years.",
     "pitfalls": [
       "Treating everyone regardless of risk",
       "Losing patients to follow-up"
     ],
     "management": [
-      "Observation: Low risk: pressure every 6 to 12 months with yearly nerve check",
-      "Prostaglandin drops: Usual first medicine for higher risk",
-      "Selective laser trabeculoplasty: Alternative first treatment",
-      "Stop or change steroid: If possible",
-      "Explain long-term review: No symptoms does not mean no risk"
+      "Work out the risk first: Age, pressure, corneal thickness, optic cup and visual field",
+      "Selective laser trabeculoplasty: First choice in British guidance when pressure is 24 mmHg or more",
+      "Pressure-lowering drops, usually a prostaglandin: If laser is unwanted or unsuitable",
+      "Observation: Reasonable for low risk",
+      "Review every 6 to 12 months: Pressure, nerve and field"
     ],
     "references": [
-      "American Academy of Ophthalmology EyeWiki. Ocular hypertension, 2026. https://eyewiki.aao.org/Ocular_Hypertension"
+      "Gordon MO, Kass MA. What we have learned from the Ocular Hypertension Treatment Study. American Journal of Ophthalmology, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC5915899/",
+      "Jarvis S. Glaucoma and ocular hypertension. Patient.info Professional Reference, 2022. https://patient.info/doctor/glaucoma-and-ocular-hypertension"
     ],
     "crossLinks": [
       "primary_open_angle_glaucoma",
-      "uveitic_glaucoma",
-      "pseudoexfoliation_glaucoma"
+      "uveitic_glaucoma"
     ]
   },
   "review": {
@@ -88,9 +87,15 @@
   "citations": [
     {
       "id": "c1",
-      "label": "American Academy of Ophthalmology EyeWiki. Ocular hypertension, 2026",
+      "label": "Gordon MO, Kass MA. What we have learned from the Ocular Hypertension Treatment Study. American Journal of Ophthalmology, 2018",
       "kind": "web",
-      "url": "https://eyewiki.aao.org/Ocular_Hypertension"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5915899/"
+    },
+    {
+      "id": "c2",
+      "label": "Jarvis S. Glaucoma and ocular hypertension. Patient.info Professional Reference, 2022",
+      "kind": "web",
+      "url": "https://patient.info/doctor/glaucoma-and-ocular-hypertension"
     }
   ],
   "valueTables": [
@@ -107,7 +112,7 @@
           "parameter": "Repeated eye pressure",
           "cells": [
             {
-              "text": "At different times of day"
+              "text": "Above 21 mmHg twice; a thick cornea can give a falsely high reading"
             }
           ],
           "cite": "c1"
@@ -131,10 +136,10 @@
           "cite": "c1"
         },
         {
-          "parameter": "Optic nerve photographs and OCT",
+          "parameter": "Optic nerve check with photographs or OCT",
           "cells": [
             {
-              "text": "Baseline for later comparison"
+              "text": "Baseline for comparison"
             }
           ],
           "cite": "c1"
@@ -143,7 +148,7 @@
           "parameter": "Visual field test",
           "cells": [
             {
-              "text": "Ideally two reliable tests"
+              "text": "Needed as well: a third of early change shows here first"
             }
           ],
           "cite": "c1"
@@ -178,10 +183,10 @@
           "cite": "c1"
         },
         {
-          "parameter": "Measurement error",
+          "parameter": "Falsely high reading",
           "cells": [
             {
-              "text": "Poor technique, straining or time of day"
+              "text": "Thick cornea"
             }
           ],
           "cite": "c1"
@@ -198,19 +203,10 @@
       ],
       "rows": [
         {
-          "parameter": "Observation",
+          "parameter": "Work out the risk first",
           "cells": [
             {
-              "text": "Low risk: pressure every 6 to 12 months with yearly nerve check"
-            }
-          ],
-          "cite": "c1"
-        },
-        {
-          "parameter": "Prostaglandin drops",
-          "cells": [
-            {
-              "text": "Usual first medicine for higher risk"
+              "text": "Age, pressure, corneal thickness, optic cup and visual field"
             }
           ],
           "cite": "c1"
@@ -219,25 +215,34 @@
           "parameter": "Selective laser trabeculoplasty",
           "cells": [
             {
-              "text": "Alternative first treatment"
+              "text": "First choice in British guidance when pressure is 24 mmHg or more"
             }
           ],
           "cite": "c1"
         },
         {
-          "parameter": "Stop or change steroid",
+          "parameter": "Pressure-lowering drops, usually a prostaglandin",
           "cells": [
             {
-              "text": "If possible"
+              "text": "If laser is unwanted or unsuitable"
             }
           ],
           "cite": "c1"
         },
         {
-          "parameter": "Explain long-term review",
+          "parameter": "Observation",
           "cells": [
             {
-              "text": "No symptoms does not mean no risk"
+              "text": "Reasonable for low risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review every 6 to 12 months",
+          "cells": [
+            {
+              "text": "Pressure, nerve and field"
             }
           ],
           "cite": "c1"

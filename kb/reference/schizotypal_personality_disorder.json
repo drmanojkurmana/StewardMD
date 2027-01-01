@@ -1,0 +1,212 @@
+{
+  "id": "schizotypal_personality_disorder",
+  "name": "Schizotypal personality disorder",
+  "hyTerms": [
+    "Clinical interview",
+    "At least five of nine features",
+    "Ask about psychosis, mood and drug use",
+    "Schizophrenia",
+    "Bipolar disorder or depression with psychosis",
+    "Paranoid or schizoid personality disorder",
+    "Newer antipsychotic",
+    "Antidepressant",
+    "Cognitive behavioural therapy",
+    "Supportive psychotherapy"
+  ],
+  "aliases": [
+    "STPD",
+    "schizotypal disorder",
+    "latent schizophrenia"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zimmerman M. Schizotypal personality disorder. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Discomfort with close relationships together with odd beliefs, speech and behaviour",
+      "Magical thinking and feeling that events refer to oneself are typical, but not held as firm delusions",
+      "Social anxiety does not ease as people become familiar",
+      "Affects about 1 to 4 percent of people and is commoner in relatives of people with schizophrenia",
+      "More than half have had a major depression"
+    ],
+    "pathophysiology": "Thought to be mainly biological, as it shares brain changes with schizophrenia.",
+    "additionalDifferentials": [
+      "Schizophrenia: More severe, with delusions and hallucinations",
+      "Bipolar disorder or depression with psychosis: Delusions during mood episodes",
+      "Paranoid or schizoid personality disorder: No odd or disorganised thinking"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview: Long-standing pattern that began by early adulthood",
+      "At least five of nine features: Ideas of reference, odd beliefs, unusual perceptions, odd speech, suspicion, unsuitable or limited emotion, odd behaviour, no close friends and lasting social anxiety",
+      "Ask about psychosis, mood and drug use: Substance use and depression are common"
+    ],
+    "redFlags": [
+      "Firm delusions or hallucinations",
+      "Suicidal thoughts",
+      "Substance use"
+    ],
+    "prognosis": "Less likely to soften with age than most personality disorders.",
+    "pitfalls": [
+      "Missing depression",
+      "Missing substance use"
+    ],
+    "management": [
+      "Newer antipsychotic: Can lessen anxiety and psychotic-like symptoms",
+      "Antidepressant: May help social anxiety",
+      "Cognitive behavioural therapy: Social skills and managing anxiety",
+      "Supportive psychotherapy: Helps with relationships"
+    ],
+    "references": [
+      "Zimmerman M. Schizotypal personality disorder. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/schizotypal-personality-disorder-stpd"
+    ],
+    "crossLinks": [
+      "personality_disorders",
+      "schizophrenia",
+      "social_anxiety_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zimmerman M. Schizotypal personality disorder. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/schizotypal-personality-disorder-stpd"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "schizotypal_personality_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview",
+          "cells": [
+            {
+              "text": "Long-standing pattern that began by early adulthood"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "At least five of nine features",
+          "cells": [
+            {
+              "text": "Ideas of reference, odd beliefs, unusual perceptions, odd speech, suspicion, unsuitable or limited emotion, odd behaviour, no close friends and lasting social anxiety"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about psychosis, mood and drug use",
+          "cells": [
+            {
+              "text": "Substance use and depression are common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "schizotypal_personality_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Schizophrenia",
+          "cells": [
+            {
+              "text": "More severe, with delusions and hallucinations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bipolar disorder or depression with psychosis",
+          "cells": [
+            {
+              "text": "Delusions during mood episodes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Paranoid or schizoid personality disorder",
+          "cells": [
+            {
+              "text": "No odd or disorganised thinking"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "schizotypal_personality_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Newer antipsychotic",
+          "cells": [
+            {
+              "text": "Can lessen anxiety and psychotic-like symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antidepressant",
+          "cells": [
+            {
+              "text": "May help social anxiety"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "Social skills and managing anxiety"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Supportive psychotherapy",
+          "cells": [
+            {
+              "text": "Helps with relationships"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "id": "myeloid_sarcoma",
+  "name": "Myeloid sarcoma (chloroma)",
+  "hyTerms": [
+    "Tissue biopsy with a wide marker panel",
+    "Blood film and bone marrow with genetic tests",
+    "PET-CT, or MRI for brain and spine",
+    "Lymphoma",
+    "Ewing sarcoma or carcinoma",
+    "Blastic plasmacytoid dendritic cell neoplasm",
+    "Blood formation outside the marrow",
+    "Chemotherapy as for acute myeloid leukaemia",
+    "Radiotherapy",
+    "Targeted medicine",
+    "Stem cell transplant"
+  ],
+  "aliases": [
+    "chloroma",
+    "granulocytic sarcoma",
+    "extramedullary leukaemia"
+  ],
+  "class": "non_infective",
+  "system": "Haematology / Oncology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Myeloid sarcoma: more and less than a distinct entity. Annals of Hematology, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A solid lump of leukaemia cells outside the bone marrow",
+      "Can come before, with or after acute myeloid leukaemia, or be the first sign of relapse after transplant",
+      "Soft tissue, skin, bowel, nodes, bone and the nervous system can be affected",
+      "Often first mistaken for lymphoma or another cancer",
+      "Treat as acute myeloid leukaemia even if the marrow is normal"
+    ],
+    "pathophysiology": "Immature myeloid cells settle and grow in tissue and wipe out its normal structure.",
+    "additionalDifferentials": [
+      "Lymphoma: Commonest wrong diagnosis",
+      "Ewing sarcoma or carcinoma",
+      "Blastic plasmacytoid dendritic cell neoplasm",
+      "Blood formation outside the marrow: In myelofibrosis or after G-CSF"
+    ],
+    "additionalInvestigations": [
+      "Tissue biopsy with a wide marker panel: Needle sample is usually not enough; markers include myeloperoxidase, CD68, CD33, CD34 and CD117",
+      "Blood film and bone marrow with genetic tests: Look for leukaemia and treatable mutations",
+      "PET-CT, or MRI for brain and spine: Shows all sites"
+    ],
+    "redFlags": [
+      "Pressure on the brain or spinal cord",
+      "Abnormal blood count",
+      "New lump after a stem cell transplant"
+    ],
+    "prognosis": "Nearly all people develop acute myeloid leukaemia in the end without systemic treatment. Outcome depends on genetics, site and treatment.",
+    "pitfalls": [
+      "Removing the lump and giving no systemic treatment",
+      "Accepting a lymphoma diagnosis without myeloid markers"
+    ],
+    "management": [
+      "Chemotherapy as for acute myeloid leukaemia: Even with a normal marrow",
+      "Radiotherapy: Relieves symptoms at one site",
+      "Targeted medicine: By mutation, such as FLT3 or IDH; limited evidence",
+      "Stem cell transplant: Higher-risk or relapsed disease"
+    ],
+    "references": [
+      "Myeloid sarcoma: more and less than a distinct entity. Annals of Hematology, 2023. https://link.springer.com/article/10.1007/s00277-023-05288-1"
+    ],
+    "crossLinks": [
+      "acute_myeloid_leukemia",
+      "myelodysplastic_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Myeloid sarcoma: more and less than a distinct entity. Annals of Hematology, 2023",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1007/s00277-023-05288-1"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "myeloid_sarcoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Tissue biopsy with a wide marker panel",
+          "cells": [
+            {
+              "text": "Needle sample is usually not enough; markers include myeloperoxidase, CD68, CD33, CD34 and CD117"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood film and bone marrow with genetic tests",
+          "cells": [
+            {
+              "text": "Look for leukaemia and treatable mutations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PET-CT, or MRI for brain and spine",
+          "cells": [
+            {
+              "text": "Shows all sites"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "myeloid_sarcoma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Lymphoma",
+          "cells": [
+            {
+              "text": "Commonest wrong diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood formation outside the marrow",
+          "cells": [
+            {
+              "text": "In myelofibrosis or after G-CSF"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "myeloid_sarcoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Chemotherapy as for acute myeloid leukaemia",
+          "cells": [
+            {
+              "text": "Even with a normal marrow"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "Relieves symptoms at one site"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Targeted medicine",
+          "cells": [
+            {
+              "text": "By mutation, such as FLT3 or IDH; limited evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stem cell transplant",
+          "cells": [
+            {
+              "text": "Higher-risk or relapsed disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "id": "vertebrobasilar_insufficiency",
+  "name": "Vertebrobasilar insufficiency (posterior circulation ischaemia)",
+  "hyTerms": [
+    "MRI with diffusion and MR angiography",
+    "Urgent CT",
+    "ECG and echocardiogram",
+    "Blood pressure, glucose, lipids and ESR",
+    "Examination of eye movements, gait and cranial nerves",
+    "Inner ear disease",
+    "Orthostatic hypotension or arrhythmia",
+    "Migraine with brainstem aura",
+    "Multiple sclerosis",
+    "Cerebellopontine angle tumour",
+    "Stroke unit care",
+    "Antiplatelet medicine",
+    "Anticoagulant",
+    "Control blood pressure, lipids, diabetes and smoking"
+  ],
+  "aliases": [
+    "VBI",
+    "posterior circulation TIA",
+    "vertebral artery syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Vascular",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "McKechnie D. Vertebrobasilar insufficiency. Patient.info Professional Reference, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Poor blood flow to the brainstem, cerebellum and back of the brain, mostly from atheroma",
+      "Vertigo with double vision, slurred speech, unsteadiness or weakness is the usual clue",
+      "The term is vague: decide whether it is a transient attack, a stroke, or a flow problem such as subclavian steal",
+      "Attacks over days or weeks can come before a basilar artery stroke",
+      "Handle it with the same urgency as any other TIA or stroke"
+    ],
+    "pathophysiology": "Narrowed vertebral or basilar arteries, clots from the heart or aorta, or a tear in the artery cut the blood supply. Lack of flow from both vertebral arteries is usually needed for symptoms.",
+    "additionalDifferentials": [
+      "Inner ear disease",
+      "Orthostatic hypotension or arrhythmia",
+      "Migraine with brainstem aura",
+      "Multiple sclerosis",
+      "Cerebellopontine angle tumour"
+    ],
+    "additionalInvestigations": [
+      "MRI with diffusion and MR angiography: Preferred over CT",
+      "Urgent CT: If bleeding is possible or clot removal is considered",
+      "ECG and echocardiogram: Atrial fibrillation or other clot origin",
+      "Blood pressure, glucose, lipids and ESR: Risk factors and giant cell arteritis",
+      "Examination of eye movements, gait and cranial nerves: Localises the problem"
+    ],
+    "redFlags": [
+      "Falling consciousness or weakness in all limbs: basilar artery occlusion",
+      "New headache",
+      "Trouble swallowing"
+    ],
+    "prognosis": "Depends on the cause. Yearly stroke risk is about 8 to 11 percent with symptomatic narrowing inside the skull, and a blocked basilar artery is often fatal without treatment.",
+    "pitfalls": [
+      "Using the label without finding the cause",
+      "Lowering blood pressure too fast"
+    ],
+    "management": [
+      "Stroke unit care: New or ongoing symptoms; thrombolysis or clot removal if suitable",
+      "Antiplatelet medicine: Most non-cardiac causes, including artery tear",
+      "Anticoagulant: Atrial fibrillation",
+      "Control blood pressure, lipids, diabetes and smoking: Prevents stroke; avoid sharp falls in pressure early on",
+      "Stenting: Benefit uncertain"
+    ],
+    "references": [
+      "McKechnie D. Vertebrobasilar insufficiency. Patient.info Professional Reference, 2024. https://patient.info/doctor/neurology/vertebrobasilar-occlusion-and-vertebral-artery-syndrome"
+    ],
+    "crossLinks": [
+      "lateral_medullary_syndrome",
+      "cervical_artery_dissection",
+      "subclavian_steal_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "McKechnie D. Vertebrobasilar insufficiency. Patient.info Professional Reference, 2024",
+      "kind": "web",
+      "url": "https://patient.info/doctor/neurology/vertebrobasilar-occlusion-and-vertebral-artery-syndrome"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "vertebrobasilar_insufficiency-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI with diffusion and MR angiography",
+          "cells": [
+            {
+              "text": "Preferred over CT"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent CT",
+          "cells": [
+            {
+              "text": "If bleeding is possible or clot removal is considered"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG and echocardiogram",
+          "cells": [
+            {
+              "text": "Atrial fibrillation or other clot origin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure, glucose, lipids and ESR",
+          "cells": [
+            {
+              "text": "Risk factors and giant cell arteritis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination of eye movements, gait and cranial nerves",
+          "cells": [
+            {
+              "text": "Localises the problem"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vertebrobasilar_insufficiency-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stroke unit care",
+          "cells": [
+            {
+              "text": "New or ongoing symptoms; thrombolysis or clot removal if suitable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiplatelet medicine",
+          "cells": [
+            {
+              "text": "Most non-cardiac causes, including artery tear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anticoagulant",
+          "cells": [
+            {
+              "text": "Atrial fibrillation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Control blood pressure, lipids, diabetes and smoking",
+          "cells": [
+            {
+              "text": "Prevents stroke; avoid sharp falls in pressure early on"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stenting",
+          "cells": [
+            {
+              "text": "Benefit uncertain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

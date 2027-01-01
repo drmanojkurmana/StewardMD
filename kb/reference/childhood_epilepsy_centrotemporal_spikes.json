@@ -1,0 +1,222 @@
+{
+  "id": "childhood_epilepsy_centrotemporal_spikes",
+  "name": "Self-limited epilepsy with centrotemporal spikes (rolandic epilepsy)",
+  "hyTerms": [
+    "Description or video of a seizure",
+    "EEG with sleep",
+    "MRI",
+    "School progress",
+    "Structural focal epilepsy",
+    "Epileptic encephalopathy with spike-wave in sleep",
+    "Nocturnal parasomnia",
+    "Explain and give seizure first aid",
+    "Antiseizure medicine",
+    "School support",
+    "Repeat sleep EEG"
+  ],
+  "aliases": [
+    "benign rolandic epilepsy",
+    "BECTS",
+    "SeLECTS",
+    "rolandic epilepsy"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Paediatrics",
+  "specialty": "Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "International League Against Epilepsy. Self-limited epilepsy with centrotemporal spikes: diagnostic criteria. EpilepsyDiagnosis.org",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "The commonest epilepsy syndrome of childhood, usually starting between 3 and 13 years",
+      "Seizures come soon after falling asleep or before waking: one side of the face twitches, with drooling and trouble speaking",
+      "May spread to a full convulsion",
+      "Development and examination are normal",
+      "It stops by mid to late adolescence, and many children need no medicine"
+    ],
+    "pathophysiology": "A self-limited focal epilepsy of childhood with no structural brain cause. Spikes arise over the centrotemporal area and increase during sleep.",
+    "additionalDifferentials": [
+      "Structural focal epilepsy: Abnormal examination or MRI",
+      "Epileptic encephalopathy with spike-wave in sleep: Loss of skills",
+      "Nocturnal parasomnia"
+    ],
+    "additionalInvestigations": [
+      "Description or video of a seizure: Face, mouth and speech signs around sleep",
+      "EEG with sleep: High spikes over the centrotemporal area that increase in sleep",
+      "MRI: Not needed if all is typical",
+      "School progress: Reading, writing and behaviour problems are commoner"
+    ],
+    "redFlags": [
+      "Loss of language or other skills",
+      "Seizures every day or longer than 30 minutes",
+      "Start before 3 or after 14 years",
+      "Abnormal neurological examination"
+    ],
+    "prognosis": "Seizures stop by mid to late adolescence.",
+    "pitfalls": [
+      "Treating every child with medicine",
+      "Ignoring school difficulties because the epilepsy is called self-limited"
+    ],
+    "management": [
+      "Explain and give seizure first aid: Often all that is needed if seizures are few and only at night",
+      "Antiseizure medicine: Frequent, daytime or distressing seizures; levetiracetam, carbamazepine, oxcarbazepine, lamotrigine or sulthiame",
+      "School support: If learning is affected",
+      "Repeat sleep EEG: If skills are lost or learning falls"
+    ],
+    "references": [
+      "International League Against Epilepsy. Self-limited epilepsy with centrotemporal spikes: diagnostic criteria. EpilepsyDiagnosis.org. https://www.epilepsydiagnosis.org/syndrome/ects-diagcriteria.html",
+      "Pavone P et al. Self-limited focal epilepsies in childhood: how many and how to treat, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13304502"
+    ],
+    "crossLinks": [
+      "seizure_epilepsy",
+      "landau_kleffner_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "International League Against Epilepsy. Self-limited epilepsy with centrotemporal spikes: diagnostic criteria. EpilepsyDiagnosis.org",
+      "kind": "web",
+      "url": "https://www.epilepsydiagnosis.org/syndrome/ects-diagcriteria.html"
+    },
+    {
+      "id": "c2",
+      "label": "Pavone P et al. Self-limited focal epilepsies in childhood: how many and how to treat, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13304502"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "childhood_epilepsy_centrotemporal_spikes-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Description or video of a seizure",
+          "cells": [
+            {
+              "text": "Face, mouth and speech signs around sleep"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG with sleep",
+          "cells": [
+            {
+              "text": "High spikes over the centrotemporal area that increase in sleep"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Not needed if all is typical"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "School progress",
+          "cells": [
+            {
+              "text": "Reading, writing and behaviour problems are commoner"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "childhood_epilepsy_centrotemporal_spikes-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Structural focal epilepsy",
+          "cells": [
+            {
+              "text": "Abnormal examination or MRI"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Epileptic encephalopathy with spike-wave in sleep",
+          "cells": [
+            {
+              "text": "Loss of skills"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "childhood_epilepsy_centrotemporal_spikes-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain and give seizure first aid",
+          "cells": [
+            {
+              "text": "Often all that is needed if seizures are few and only at night"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiseizure medicine",
+          "cells": [
+            {
+              "text": "Frequent, daytime or distressing seizures; levetiracetam, carbamazepine, oxcarbazepine, lamotrigine or sulthiame"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "School support",
+          "cells": [
+            {
+              "text": "If learning is affected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat sleep EEG",
+          "cells": [
+            {
+              "text": "If skills are lost or learning falls"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
