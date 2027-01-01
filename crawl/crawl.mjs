@@ -160,11 +160,17 @@ async function openAct(page, act) {
   if (act === 'billing') { await page.goto(ORIGIN + '/clinic-billing.html', { waitUntil: 'load' }); await page.waitForTimeout(1500); return; }
   if (act === 'welcome') return;
   await page.evaluate((a) => { if (a === 'home') return; const h = document.getElementById('homeV2') || document.body; const b = document.createElement('button'); b.setAttribute('data-act', a); b.style.cssText = 'position:fixed;left:-50px;top:0;width:1px;height:1px'; if (a === 'digest' || window.SMD_openRoute.length === undefined) return SMD_openRoute(a); h.appendChild(b); b.click(); b.remove(); }, act);
-  await settle(page, 1200);
+  await settle(page, 1200, act === 'home' ? '' : 'homeV2');
 }
-async function settle(page, ms) {
-  await page.waitForTimeout(ms);
-  await page.waitForFunction(() => !document.querySelector('.smd-ld-cover'), null, { timeout: 9000 }).catch(() => {});
+const STATE = `(${function () { const W = innerWidth, H = innerHeight; let f = null; for (const [x, y] of [[W / 2, H / 2], [W / 2, H * .3], [W / 2, H * .75]]) { let c = null; for (let e = document.elementFromPoint(x, y); e && e !== document.body; e = e.parentElement) { if (getComputedStyle(e).position === 'fixed') { const r = e.getBoundingClientRect(); if (r.width > W * .5 && r.height > H * .3) c = e; } } if (c) { f = c; break; } } const l = f || document.body; return { root: l.id || String(l.className).split(' ')[0] || 'body', n: l.querySelectorAll('*').length, t: (l.innerText || '').length, ld: !!document.querySelector('.smd-ld-cover') }; }})()`;
+/* Wait until the screen in front stops changing (and, for a module being opened, is no longer Home). */
+async function settle(page, ms, leave) {
+  await page.waitForTimeout(Math.min(ms, 600)); const end = Date.now() + (leave ? 14000 : 6000); let prev = '', same = 0;
+  while (Date.now() < end) {
+    const s = await page.evaluate(STATE).catch(() => null); const k = s ? s.root + '|' + s.n + '|' + s.t : '';
+    if (s && !s.ld && k === prev && !(leave && s.root === leave) && s.t > 12) { if (++same >= 2) break; } else same = 0;
+    prev = k; await page.waitForTimeout(350);
+  }
   await page.waitForTimeout(250);
 }
 async function capture(page, act, path, errs, info) {
