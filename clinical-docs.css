@@ -153,3 +153,6 @@ body.dark #smdReview .pf-img img { background: #1a1a1a; border-color: #333; }
 #smdReview .pf-ctl select { min-height: 40px; }
 body.dark #smdReview .pf-crop-card { background: #141414; color: #eee; }
 #smdReview .pf-ctl .kit-seg.on { background: #0e6e63; color: #fff; border-color: #0e6e63; }
+
+/* The icon sat against the words in "Add a patient". */
+#smdDocs .kit-clear:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; }

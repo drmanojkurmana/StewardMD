@@ -1219,3 +1219,6 @@ body:not(.dark) #cblRoot .cbl-btn.cbl-primary {
   /* Quick settings: two to a row, so "Metronome" and "Training" are not cut to three letters. */
   #cblRoot .cbl-quick { grid-template-columns: 1fr 1fr; }
 }
+
+/* The blue gradient ends in a deep blue, where the dark default ink was hard to read on Start: white on the default themes. */
+#cblRoot:is(:not([data-cb-theme]), [data-cb-theme="night-shift"], [data-cb-theme="auto"]) .cbl-btn.cbl-primary { color: #fff; }

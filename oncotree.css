@@ -2696,3 +2696,27 @@ html .ot-overlay .ot-graph-pop::before { display: none; }
 /* Your path: the locate key joins the top row, so nothing floats over the cards */
 html .ot-overlay .ot-graph-focus .ot-graph-ctl { top: 12px; bottom: auto; }
 html .ot-overlay .ot-graph-focus .ot-gctl { width: 40px; height: 40px; }
+
+/* Guideline navigator, dark mode. The flowchart was drawn for light mode only: white toolbar, white cards and pale blue rows
+   on a dark screen. Same layout and same blue accents on dark grounds. */
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-toolbar { background: #15131f; border-bottom-color: rgba(255, 255, 255, .1); }
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-vp { background-color: #0e0b16; background-image: radial-gradient(rgba(255, 255, 255, .1) 1.2px, transparent 1.2px); }
+body:is(.dark, .v3-dark) .ot-overlay :is(.ot-nav-tb-btn, .ot-nav-zoom-group, .ot-nav-clear-btn) { background: #1c1929; border-color: rgba(255, 255, 255, .14); }
+body:is(.dark, .v3-dark) .ot-overlay :is(.ot-nav-tb-btn, .ot-nav-zbtn, .ot-nav-brand-t, .ot-nav-toggle-wrap) { color: #e8e6f0; border-color: rgba(255, 255, 255, .14); }
+body:is(.dark, .v3-dark) .ot-overlay :is(.ot-nav-tb-btn, .ot-nav-zbtn, .ot-nav-opt):hover { background: rgba(255, 255, 255, .07); }
+body:is(.dark, .v3-dark) .ot-overlay :is(.ot-nav-brand-v, .ot-nav-card-desc) { color: #b3aec4; }
+body:is(.dark, .v3-dark) .ot-overlay :is(.ot-nav-cur-node, .ot-nav-links-pill, .ot-nav-check-ic) { color: #90caf9; }
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-clear-btn { color: #ff9b94; }
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-card { background: #1a1726; border-color: rgba(255, 255, 255, .12); box-shadow: none; }
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-card.active { border-color: #64b5f6; }
+body:is(.dark, .v3-dark) .ot-overlay :is(.ot-nav-card-hd, .ot-nav-links-wrap, .ot-nav-modal-hd) { background: #211d30; border-color: rgba(255, 255, 255, .08); }
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-card-cat { color: color-mix(in srgb, var(--ot-nav-c, #1976d2) 45%, #fff); }
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-card-code { background: rgba(255, 255, 255, .1); color: #cfcbe0; }
+body:is(.dark, .v3-dark) .ot-overlay :is(.ot-nav-card-title, .ot-nav-opt-lbl, .ot-nav-modal-title) { color: #f4f2fa; }
+body:is(.dark, .v3-dark) .ot-overlay :is(.ot-nav-check-item, .ot-nav-modal-body) { color: #d6d2e4; }
+body:is(.dark, .v3-dark) .ot-overlay :is(.ot-nav-opt.selected, .ot-nav-links-btn) { background: rgba(100, 181, 246, .16); border-color: rgba(144, 202, 249, .5); }
+body:is(.dark, .v3-dark) .ot-overlay :is(.ot-nav-opt.selected .ot-nav-opt-lbl, .ot-nav-links-btn) { color: #cfe8ff; }
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-radio { background: transparent; border-color: #8f8aa3; }
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-radio.checked { border-color: #64b5f6; }
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-radio-dot { background: #64b5f6; }
+body:is(.dark, .v3-dark) .ot-overlay .ot-nav-modal { background: #1a1726; border-color: rgba(255, 255, 255, .12); }

@@ -1493,3 +1493,11 @@ body.dark #homeV2.rnav::after {
   visibility: visible !important;
   position: static !important;
 }
+
+/* Dark mode: --rds-primary-2 is a deep green meant for fills. As the label of a selected chip it sat on --rds-primary-soft, a
+   green just as dark, so the selected tab in Search ICD and Scheme Search read as blank (1.4:1). Labels take a light green. */
+html body:is(.dark, .v3-dark) .rds-chip.is-selected,
+html body.rds-on:is(.dark, .v3-dark) :is(.dx-chip.on, .dx-chip.sel, .dx-chip[aria-pressed="true"]),
+html body.rds-on:is(.dark, .v3-dark) :is(.icd-sys.on, .gs-tab.on, .icd-card-sys, .gs-pill) { color: #7fd6c6; }
+/* My Cases: its two buttons and the sync line were dim green on black. */
+body:is(.dark, .v3-dark) #mcpBody :is(#smdFindCaseBtn, #smdRecentCasesBtn) { color: #5fd3bd !important; }
