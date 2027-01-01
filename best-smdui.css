@@ -3240,6 +3240,7 @@ html body #smdOncoTree#smdOncoTree .ot-picker-sub{
 html body #smdOncoTree#smdOncoTree .ot-picker-controls{
   margin:0 calc(-1 * var(--smd-margin-screen)) var(--smd-space-8);
   padding:var(--smd-space-4) var(--smd-margin-screen) var(--smd-space-12);
+  box-sizing:border-box; width:calc(100% + 2 * var(--smd-margin-screen)); max-width:none;
 }
 html body #smdOncoTree#smdOncoTree .ot-search-box{
   height:var(--smd-touch); padding:0 var(--smd-space-12); gap:var(--smd-space-8);

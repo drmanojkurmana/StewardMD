@@ -74,7 +74,7 @@ html.psy-lift body .sbref-overlay, html.psy-lift body.ui-v2 .sbref-overlay { z-i
 .psy-root .psy-f textarea { resize: vertical; }
 .psy-root .psy-f.bad input { border-color: var(--sp-bad); }
 .psy-root .psy-find { position: relative; margin: 0 0 12px; }
-.psy-root .psy-find > :not(input):not(.smd-search-wrap) { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--sp-mut); }
+.psy-root .psy-find > :not(input):not(.smd-search-wrap) { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; z-index: 1; color: var(--sp-mut); }
 .psy-root .psy-find input { padding-left: 44px; }
 .psy-root .psy :is(button, input, select, textarea, a, summary):focus-visible, .psy-root .psy-svg g:focus-visible, .psy-root .psy-svg rect:focus-visible { outline: 3px solid var(--sp-acc); outline-offset: 2px; }
 .psy-root .psy-tick { display: flex; gap: 12px; align-items: flex-start; min-height: 48px; padding: 11px 0; border-bottom: 1px solid var(--sp-s2); }
