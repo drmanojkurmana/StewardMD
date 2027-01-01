@@ -3950,7 +3950,7 @@ html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-maitri-section{
   font-size:15px; line-height:20px;
 }
 
-/* BEST SMDUI P15 — CliniX (#clinixRoot, .cx-*/.cxh-*/.cxhs-*).
+/* BEST SMDUI P15 — CliniX (#clinixRoot, .cx-* / .cxh-* / .cxhs-*).
    Measurement only: spacing/radius/type/touch. No colour/background/shadow.
    Audit (clinix.css+clinix-habit.css+clinix-sounds.css, 1404 rules):
    351 off-scale spacing values (pad14 x74, pad10 x39, gap10 x32, mar14 x22),
@@ -4145,7 +4145,7 @@ html body #surgxRoot#surgxRoot .sgx-notesec .sgx-fld:only-of-type{ border-radius
 html body #surgxRoot#surgxRoot .sgx-notewrap .sgx-chip{ min-height:var(--smd-touch); padding:0 var(--smd-space-16); }
 html body #surgxRoot#surgxRoot .sgx-state .sgx-btn{ margin-top:var(--smd-space-16); }
 
-/* BEST SMDUI P17 — Settings/More (#sbrSettings .sv2-*/.sbr-* + #sbMenu drawer).
+/* BEST SMDUI P17 — Settings/More (#sbrSettings .sv2-* / .sbr-* + #sbMenu drawer).
    Measurement only. Audit (settings-ui.css+settings-v2.css 671 rules +
    sidebar-redesign.js injectCSS 213 rules): known 131 off-scale spacing /
    37 radii; recount 181+52 spacing values, 38+13 radii, 458 !important
@@ -4327,8 +4327,8 @@ html body #hvSheet#hvSheet .sup-back{ min-height:var(--smd-touch); padding:0 var
      H. Paywall #proPay (pro-paywall.js) — INLINE styles in JS, so only
         id-targeted !important measurement overrides can reach it; treat
         as provisional until inline styles move to a stylesheet.
-   Deliberately NOT in this section (see LONGTAIL.md): atlas (.atlas-*/
-   .a3d-* canvas stage), endolab (.edl-*/.ev-* sim stage), dictate
+   Deliberately NOT in this section (see LONGTAIL.md): atlas (.atlas-* /
+   .a3d-* canvas stage), endolab (.edl-* / .ev-* sim stage), dictate
    (mic → MaiK), clinic/billing (separate page + staff auth), cases
    (app.js shell), colleagues content (login-gated; shell is in B).
    ===================================================================== */

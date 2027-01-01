@@ -545,7 +545,7 @@ html body.rds-on .icu-tour {
 html body.rds-on #icuRoot .icu-chip { min-height: 44px; }
 
 /* --- Board 2d: Interaction-checker results + med-list builder (flag-gated) ---
-   Restyles THIS surface's own classes (medlist.js .ml-*/.mlr-*) onto the design
+   Restyles THIS surface's own classes (medlist.js .ml-* / .mlr-*) onto the design
    system. CSS only; severity semantics preserved (critical=red, major=urgent/
    orange, monitor=info/blue, duplicate=warning/amber). */
 html body.rds-on .mlr-summary-panel { border-radius: var(--rds-r); border-color: var(--rds-line); box-shadow: var(--rds-el-card); }
