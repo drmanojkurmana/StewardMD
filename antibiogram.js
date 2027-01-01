@@ -2338,6 +2338,9 @@
       /* The app-wide appearance styles (appearance.css, data-appearance) turn every tab into its own glass
          tile. In the redesign the tabs are one segmented control: only the selected segment is raised. */
       "html[data-appearance] #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tab{background:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      // These are underline tabs: the gliding key is the underline, not a grey blob behind the word.
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs>.smd-glide-pill{background:none!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs>.smd-glide-pill::after{inset:auto 0 0 0;height:2px;background:var(--ink);border-radius:2px}",
       "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-tab:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
       "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-note{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}"
     ].join("") + (window.ABG_V2 ? window.ABG_V2.css : "") + (window.BC_UI ? window.BC_UI.css : "");
