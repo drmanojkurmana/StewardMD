@@ -2180,6 +2180,7 @@
         (wards.length ? '<div class="tbl"><table><thead><tr><th>' + c.esc(T(c, "site.admin.wards.name", "Name")) + "</th><th>" + c.esc(T(c, "site.admin.wards.code", "Code")) + "</th><th>" + c.esc(T(c, "site.admin.wards.type", "Type")) + "</th><th>" + c.esc(T(c, "site.admin.wards.active", "Active")) + "</th><th></th></tr></thead><tbody>" +
           wards.map(function (w) { return '<tr data-ward-id="' + c.esc(w.id) + '"><td>' + c.esc(w.name) + "</td><td>" + c.esc(w.code) + "</td><td>" + c.esc(w.type) + "</td><td>" + c.esc(w.active ? T(c, "site.admin.yes", "yes") : T(c, "site.admin.no", "no")) + "</td>" +
             '<td><button class="btn ghost sm" type="button" data-ward-rename="' + c.esc(w.id) + '" data-ward-name="' + c.esc(w.name) + '">' + c.esc(T(c, "site.admin.wards.rename", "Rename")) + '</button> ' +
+            '<button class="btn ghost sm" type="button" data-ward-retype="' + c.esc(w.id) + '" data-ward-type="' + c.esc(w.type) + '">' + c.esc(T(c, "site.admin.wards.changeType", "Change type")) + '</button> ' +
             '<button class="btn ghost sm" type="button" data-ward-active="' + c.esc(w.id) + '" data-to="' + (w.active ? "0" : "1") + '">' + c.esc(w.active ? T(c, "site.admin.wards.deactivate", "Deactivate") : T(c, "site.admin.wards.reactivate", "Reactivate")) + "</button></td></tr>"; }).join("") +
           "</tbody></table></div>" : '<p class="quiet">' + c.esc(T(c, "site.admin.wards.none", "No wards yet.")) + "</p>") +
         '<h3>' + c.esc(T(c, "site.admin.wards.addTitle", "Add a ward")) + '</h3><div class="row"><label class="f"><span>' + c.esc(T(c, "site.admin.wards.name", "Name")) + '</span><input id="admWardName"></label>' +
@@ -2202,6 +2203,13 @@
         b.onclick = function () {
           var name = (window.prompt(T(c, "site.admin.wards.renamePrompt", "New name for this ward"), b.getAttribute("data-ward-name")) || "").trim();
           if (name) wardUpdate({ wardId: b.getAttribute("data-ward-rename"), name: name }, T(c, "site.admin.wards.renamed", "Ward renamed."));
+        };
+      });
+      // A ward's type could be given only while adding it, and the ward screen sends people here to set it (ward-class.js reads it on a move).
+      body.querySelectorAll("[data-ward-retype]").forEach(function (b) {
+        b.onclick = function () {
+          var type = (window.prompt(T(c, "site.admin.wards.typePrompt", "Type of this ward, for example ICU, NICU, maternity, paediatrics or medical"), b.getAttribute("data-ward-type")) || "").trim();
+          if (type) wardUpdate({ wardId: b.getAttribute("data-ward-retype"), type: type }, T(c, "site.admin.wards.typeChanged", "Ward type saved."));
         };
       });
       body.querySelectorAll("[data-ward-active]").forEach(function (b) {
