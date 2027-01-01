@@ -202,8 +202,13 @@ try {
     await type("vpr", "78");
     await ev(`var ok=document.querySelector('#sheet #ok'); ok.click(); return 1;`);
     await until(`return !document.getElementById('scrim').classList.contains('on') ? 'y' : null;`, 8000);
-    const tl = await H.api(`/timeline?sessionId=${encodeURIComponent(room0.sessionId)}&ticketId=${encodeURIComponent(vtT.id)}`, "GET", null, D(nurse));
-    const hit = tl && tl.ok && (tl.timeline.entries || []).some((e) => e.kind === "vitals" && String(e.text || "").indexOf("78") > -1);
+    // The sheet closes before its save reaches the server, so read the timeline until the entry is there (or 8 s pass).
+    let tl = null, hit = false;
+    for (const t0 = Date.now(); !hit && Date.now() - t0 < 8000; ) {
+      tl = await H.api(`/timeline?sessionId=${encodeURIComponent(room0.sessionId)}&ticketId=${encodeURIComponent(vtT.id)}`, "GET", null, D(nurse));
+      hit = !!(tl && tl.ok && tl.timeline && (tl.timeline.entries || []).some((e) => e.kind === "vitals" && String(e.text || "").indexOf("78") > -1));
+      if (!hit) await new Promise((r) => setTimeout(r, 200));
+    }
     return hit ? true : "no vitals entry on the timeline: " + JSON.stringify(tl).slice(0, 300);
   });
 
