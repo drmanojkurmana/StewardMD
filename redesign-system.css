@@ -1078,6 +1078,8 @@ html body.rds-on #csOverlay, html body.rds-on #eceOverlay, html body.rds-on #abg
   padding: 2px 5px; border-radius: 999px; color: #7a4a00; background: #ffd27a; border: 1px solid rgba(0,0,0,.08);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* A tile that is both new and not validated: the amber chip moves to the foot of the circle, or the two print over each other. */
+#homeV2.rnav .rnav-tile-new ~ .rnav-tile-beta { top: 50px; right: auto; left: 50%; transform: translateX(-50%); }
 
 /* ── APP SHELL FEEL (owner, 2026-09-24: "gives me html vibes, not an app feel") ──────────────────
    The tells of a web page inside a native shell, removed globally:

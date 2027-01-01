@@ -210,6 +210,7 @@
       ".smdt-rp-x{width:40px;height:40px;border:0;border-radius:11px;background:#f1f5f9;color:#334155;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}",
       ".smdt-rp-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 18px calc(40px + env(safe-area-inset-bottom))}",
       ".smdt-rp-h{font:600 26px/1.15 var(--sans,'Inter',system-ui,sans-serif);color:#0f172a;letter-spacing:-.3px}",
+      ".smdt-rp-list + .smdt-rp-h{margin-top:32px}",
       ".smdt-rp-p{font:500 14px/1.55 var(--sans,'Inter',system-ui,sans-serif);color:#64748b;margin:8px 0 20px}",
       ".smdt-rp-list{display:flex;flex-direction:column;gap:11px}",
       ".smdt-rp-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #eaeef2;border-radius:16px;padding:16px;text-align:left}",

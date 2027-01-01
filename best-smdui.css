@@ -2778,7 +2778,8 @@ html #icuRoot#icuRoot .icu-adddata{
 }
 
 /* ---- Scroll stack: 16px screen margin, 12px card gap ---- */
-html #icuRoot#icuRoot .icu-scroll{
+/* The v2 screens carry their own full-width header inside the scroller, so they keep zero side padding. */
+html #icuRoot#icuRoot .icu-scroll:not(.icu-v2-scroll){
   padding:var(--smd-space-12) var(--smd-margin-screen) calc(96px + env(safe-area-inset-bottom,0px));
 }
 html #icuRoot#icuRoot .icu-wrap{ gap:var(--smd-card-gap); }
@@ -4952,3 +4953,32 @@ html body #miOverlay#miOverlay:not(#_):not(#_) :is(.ml-row,.ml-row-grouped,.ml-r
   border-radius:0 !important; outline:0 !important;
 }
 html body #miOverlay#miOverlay .ml-rows{ border-top:1px solid var(--ddi-line) !important; }
+
+/* =====================================================================
+   VARIANTS KEEP THEIR OWN SPACING (owner 2027-01-02: "Many places ui is broken")
+   The measurement rules above use a doubled id, so they also beat the modules' own variant rules: full-bleed
+   screens got side gaps, joined lists came apart and small icon buttons were stretched. Each variant gets its own
+   value back here. :where() keeps these no stronger than the rule they answer, so nav-bar clearance still wins.
+   Guard: test/best-smdui-variants.test.mjs.
+   ===================================================================== */
+/* PrepNucleus: welcome steps, NoteBook reader and swipe feed draw edge to edge. */
+html body #smdPrep#smdPrep.pn-root .pn-body:where(.o2-app,.pv-feed){ padding:0; }
+html body #smdPrep#smdPrep.pn-root .pn-body:where(.st-body){ padding:0; gap:0; }
+html body #smdPrep#smdPrep.pn-root .pn-body:where(.pc-pgbody){ padding-bottom:0; }
+/* The sticky Next bar under an explanation sits on the bottom edge. */
+html body #smdPrep#smdPrep.pn-root .pn-run:has(> .pn-qw > .pn-fb + .pn-navrow){ padding-bottom:0; }
+html body #smdPrep#smdPrep.pn-root .pn-home > .pn-strip > .pn-row.pn-pl{ min-height:0; padding:0 0 13px; }
+html body #smdPrep#smdPrep.pn-root .pn-in:where(.pn-t2search){ padding:0; }
+html body #smdPrep#smdPrep.pn-root .pn-t2ctx .pn-link{ min-height:0; padding:0; font-size:inherit; line-height:inherit; }
+html body #smdPrep#smdPrep.pn-root .pn-sheet:where(.pa-chat){ gap:0; padding:6px 16px calc(10px + env(safe-area-inset-bottom,0px)); }
+/* OncoTree guideline navigator: the canvas owns the whole scroller. */
+html body #smdOncoTree#smdOncoTree .ot-scroll:where(.ot-scroll-nav){ padding:0; }
+/* CliniX figure grid: the grid gap is the only space between figures. */
+html body #clinixRoot#clinixRoot .cx-media:where(.cx-redraw-fig){ margin:0; }
+/* SurgX: rows that follow each other are one grouped list with hairlines, as surgx.css draws them. */
+html body #surgxRoot#surgxRoot .sgx-row:has(+ .sgx-row),
+html body #surgxRoot#surgxRoot .sgx-sec:has(+ .sgx-sec){ margin-bottom:0; border-bottom-left-radius:0; border-bottom-right-radius:0; }
+html body #surgxRoot#surgxRoot .sgx-row + .sgx-row,
+html body #surgxRoot#surgxRoot .sgx-sec + .sgx-sec{ border-top-left-radius:0; border-top-right-radius:0; }
+/* ResearchMD: the remove (x) button is a 48px icon, not a text pill. */
+html #researchMD#researchMD :is(.rmd-projects-screen,.rmd-p2-screen,.rmd-banner,.rmd-modal-footer) .rmd-btn.rmd-strobe-rm-btn{ padding:0; }
