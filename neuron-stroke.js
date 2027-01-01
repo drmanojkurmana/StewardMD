@@ -197,7 +197,7 @@
     if (id === "gaze") {
       g = gazeOf(f); return fig(f.coma ? PS.full({ face: PS.sFace(f, "rest") }) : PS.sitting(f), g.h.map(function (x, i) {
         var q = PS.sEyes(f, x); return { cam: f.coma ? "face" : "eyes", label: g.cap[i], cap: g.cap[i], before: function (P) { P.set(f.coma ? { eyes: q, face: { act: "rest", weak: PS.sFace(f).weak, lid: { R: 0, L: 0 } } } : { eyes: q }); if (f.coma) P.turn((1 - i) * 32); } };
-      }), was, { cls: f.coma ? "np-three" : "np-gaze" });
+      }), was, { cls: f.coma ? "np-three" : "np-gaze", old: f.coma });
     }
     if (id === "face" && !f.coma) return fig(PS.sitting(f), ["teeth", "brows"].map(function (a, i) { var t = I.t(FACES[i]), q = PS.sFace(f, a); return { cam: "face", label: t, cap: t, before: function (P) { P.set({ face: q }); } }; }), was, { cls: "np-two" });
     if (id === "ataxia" || id === "sens" || id === "ext") return fig(PS.lying(f), [{ cam: BED, label: name, rl: RL, over: marks(id, f) }], was, { cls: "np-bed", prop: "couch" });

@@ -164,7 +164,9 @@
   /* A figure that shows only the face or the eyes takes the lifelike face (living-exam.js). When that one cannot load, or is switched off, everything here goes on as before. */
   function alive(plan) { var E = G.LIVING_EXAM; return !!E && E.on() && E.gl() && !plan.old && !plan.skin && !plan.turn && !plan.sway && plan.views.every(isFace) && (plan.st.face || {}).act !== "tongue"; }
   function living(plan, my, el) {
-    if (!alive(plan)) return false; var E = G.LIVING_EXAM, cv = [].slice.call(el.querySelectorAll(".np-cv > canvas")), own = plan.views.map(function (v) { var x = null; if (v.before) v.before({ set: function (o) { x = o; } }); return x; });
+    if (!alive(plan)) return false; var E = G.LIVING_EXAM, cv = [].slice.call(el.querySelectorAll(".np-cv > canvas")), own, moves = false;
+    try { own = plan.views.map(function (v) { var x = null; if (v.before) v.before({ set: function (o) { x = o; }, turn: function () { moves = true; } }); return x; }); } catch (e) { moves = true; }
+    if (moves) { plan.old = true; return false; } // a view that also turns the head stays with the older patient, who can
     plan.lst = plan.st; if (S3) { G.clearTimeout(freeId); freeId = G.setTimeout(drop, 400); } // one 3D picture at a time
     plan.fig = E.figure({ who: plan.who.replace("-exam", ""), beat: plan.beat, state: function (i) { var o = {}, k; for (k in plan.lst) o[k] = plan.lst[k]; for (k in own[i] || {}) o[k] = own[i][k]; return o; },
       views: plan.views.map(function (v, i) { return { canvas: cv[i], cam: v.cam, over: v.over ? function (g, w, hh, at) { v.over(g, w, hh, function (q) { return at(q.charAt(q.length - 1)); }, { at: function (k) { return k; } }); } : null }; }),
