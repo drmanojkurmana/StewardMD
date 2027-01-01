@@ -1,0 +1,20 @@
+name: Same OPD check on main (temporary harness)
+on:
+  push:
+    branches: [ui-fix-harness]
+    paths: [.github/workflows/main-check.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: 9d7cf39d0a45ddca753f35c52c08674048340734 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: node --experimental-test-module-mocks test/run-opd-clinic-billing-ui.mjs
