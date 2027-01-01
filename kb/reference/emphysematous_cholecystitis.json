@@ -1,0 +1,213 @@
+{
+  "id": "emphysematous_cholecystitis",
+  "name": "Emphysematous cholecystitis",
+  "hyTerms": [
+    "CT abdomen",
+    "Ultrasound",
+    "Full blood count",
+    "Liver tests",
+    "Acute calculous cholecystitis",
+    "Enterobiliary fistula",
+    "Hepatic abscess",
+    "Retroperitoneal air",
+    "Resuscitation and broad-spectrum antibiotics",
+    "Urgent cholecystectomy",
+    "Percutaneous cholecystostomy"
+  ],
+  "aliases": [
+    "gas-forming cholecystitis",
+    "gaseous cholecystitis"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Surgery",
+  "specialty": "General Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Emphysematous cholecystitis: A deadly disguise of a common culprit, 2021 (PMC8222649)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Severe form of acute cholecystitis with gas in the gallbladder wall, lumen or biliary tree",
+      "Symptoms can look like ordinary cholecystitis and early liver tests may be normal",
+      "CT is the most sensitive and specific test",
+      "Ultrasound can miss it, and gallstones may be absent",
+      "Mortality is about 15 percent against 1.4 percent for uncomplicated cholecystitis, so treat it as a surgical emergency"
+    ],
+    "pathophysiology": "Poor blood supply to the gallbladder wall, often from atherosclerosis, combines with infection by gas-forming bacteria such as Clostridium perfringens, Klebsiella and Escherichia coli. Gallstones are not the usual cause. Older men with diabetes are typical patients, and perforation is about five times more frequent than in ordinary cholecystitis.",
+    "additionalDifferentials": [
+      "Acute calculous cholecystitis: No gas on CT",
+      "Enterobiliary fistula: Gas in the bile ducts for another reason",
+      "Hepatic abscess",
+      "Retroperitoneal air"
+    ],
+    "additionalInvestigations": [
+      "CT abdomen: Gas in the gallbladder wall, lumen or biliary tree",
+      "Ultrasound: May show only mild wall thickening",
+      "Full blood count: Raised white cells",
+      "Liver tests: Can be normal"
+    ],
+    "redFlags": [
+      "Sepsis or shock",
+      "Diabetes or immunosuppression with right upper abdominal pain",
+      "Peritonism suggesting perforation",
+      "Gas on imaging"
+    ],
+    "prognosis": "Cited mortality is about 15 percent. Recovery is possible even in high-risk patients when the gallbladder is drained early and removed later.",
+    "pitfalls": [
+      "Stopping at a bland ultrasound",
+      "Being reassured by normal liver tests",
+      "Delaying source control while antibiotics are tried"
+    ],
+    "management": [
+      "Resuscitation and broad-spectrum antibiotics: Start immediately",
+      "Urgent cholecystectomy: Standard treatment for patients fit for surgery",
+      "Percutaneous cholecystostomy: For patients too unwell for surgery, with later cholecystectomy"
+    ],
+    "references": [
+      "Emphysematous cholecystitis: A deadly disguise of a common culprit, 2021 (PMC8222649). https://pmc.ncbi.nlm.nih.gov/articles/PMC8222649/",
+      "Emphysematous cholecystitis. Tzu-Chi Medical Journal, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC5509178/"
+    ],
+    "crossLinks": [
+      "CHOLECYSTITIS",
+      "CHOLANGITIS",
+      "SEPSIS"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Emphysematous cholecystitis: A deadly disguise of a common culprit, 2021 (PMC8222649)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8222649/"
+    },
+    {
+      "id": "c2",
+      "label": "Emphysematous cholecystitis. Tzu-Chi Medical Journal, 2016",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5509178/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "emphysematous_cholecystitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT abdomen",
+          "cells": [
+            {
+              "text": "Gas in the gallbladder wall, lumen or biliary tree"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "May show only mild wall thickening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count",
+          "cells": [
+            {
+              "text": "Raised white cells"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver tests",
+          "cells": [
+            {
+              "text": "Can be normal"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "emphysematous_cholecystitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Acute calculous cholecystitis",
+          "cells": [
+            {
+              "text": "No gas on CT"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Enterobiliary fistula",
+          "cells": [
+            {
+              "text": "Gas in the bile ducts for another reason"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "emphysematous_cholecystitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Resuscitation and broad-spectrum antibiotics",
+          "cells": [
+            {
+              "text": "Start immediately"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent cholecystectomy",
+          "cells": [
+            {
+              "text": "Standard treatment for patients fit for surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Percutaneous cholecystostomy",
+          "cells": [
+            {
+              "text": "For patients too unwell for surgery, with later cholecystectomy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

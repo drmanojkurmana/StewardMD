@@ -1,0 +1,225 @@
+{
+  "id": "purpura_fulminans",
+  "name": "Purpura fulminans",
+  "hyTerms": [
+    "Coagulation screen, fibrinogen and D-dimer",
+    "Full blood count",
+    "Protein C, protein S and antithrombin",
+    "Blood and tissue cultures",
+    "Skin biopsy",
+    "Vasculitis",
+    "Thrombotic thrombocytopenic purpura",
+    "Warfarin-induced skin necrosis",
+    "Heparin-induced thrombocytopenia",
+    "Calciphylaxis",
+    "Necrotising fasciitis",
+    "Toxic epidermal necrolysis",
+    "Intensive care and immediate broad-spectrum antibiotics",
+    "Replace protein C"
+  ],
+  "aliases": [
+    "neonatal purpura fulminans",
+    "acute infectious purpura fulminans",
+    "symmetrical skin necrosis with DIC"
+  ],
+  "class": "non_infective",
+  "system": "Haematology / Critical care",
+  "specialty": "Haematology / Critical Care",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Purpura fulminans. DermNet (reviewed May 2025)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Rapidly spreading, painful, net-like purpura that progresses to skin necrosis, with disseminated intravascular coagulation",
+      "Three forms: neonatal from severe protein C or protein S deficiency, acute infectious with sepsis, and post-infectious from antibodies to protein S",
+      "Meningococcus and streptococcus are classic causes of the infectious form",
+      "Necrosis can develop within 24 to 48 hours",
+      "Treat as an emergency in intensive care before tests return"
+    ],
+    "pathophysiology": "Loss of natural anticoagulants, chiefly protein C and protein S, lets clot form in small skin vessels while platelets and clotting factors are used up. The deficiency may be inherited, used up in severe sepsis, or caused by an antibody that appears 7 to 10 days after an infection such as chickenpox. Skin, muscle and sometimes bone lose their blood supply.",
+    "additionalDifferentials": [
+      "Vasculitis",
+      "Thrombotic thrombocytopenic purpura",
+      "Warfarin-induced skin necrosis",
+      "Heparin-induced thrombocytopenia",
+      "Calciphylaxis",
+      "Necrotising fasciitis",
+      "Toxic epidermal necrolysis"
+    ],
+    "additionalInvestigations": [
+      "Coagulation screen, fibrinogen and D-dimer: Prolonged times, low fibrinogen and raised D-dimer",
+      "Full blood count: Low platelets",
+      "Protein C, protein S and antithrombin: Low levels; interpret with care during acute illness",
+      "Blood and tissue cultures: Identify the infection",
+      "Skin biopsy: Urgent, to exclude look-alikes"
+    ],
+    "redFlags": [
+      "Purpura spreading over hours",
+      "Shock or meningism",
+      "Black or blistering skin",
+      "Purpura in the first days of life"
+    ],
+    "prognosis": "The neonatal form is fatal without replacement treatment and then needs lifelong anticoagulation. Mortality is 20 to 60 percent when it complicates meningococcal disease, compared with about 15 percent in meningococcal disease without it. Survivors may lose digits or limbs.",
+    "pitfalls": [
+      "Waiting for cultures or biopsy before antibiotics",
+      "Sending a platelet count alone, without clotting tests and fibrinogen",
+      "Forgetting inherited protein C or S deficiency in a newborn"
+    ],
+    "management": [
+      "Intensive care and immediate broad-spectrum antibiotics: For the infectious form",
+      "Replace protein C: Concentrate, or fresh frozen plasma if unavailable",
+      "Anticoagulation: Usually heparin, with haematology advice and attention to bleeding",
+      "Wound care and surgery: Debridement; amputation only when necrosis is defined",
+      "Long-term anticoagulation or replacement: For inherited deficiency",
+      "Family testing and rehabilitation: After the acute illness"
+    ],
+    "references": [
+      "Purpura fulminans. DermNet (reviewed May 2025). https://dermnetnz.org/topics/purpura-fulminans"
+    ],
+    "crossLinks": [
+      "dic",
+      "protein_c_deficiency",
+      "protein_s_deficiency",
+      "SEPTIC_SHOCK"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Purpura fulminans. DermNet (reviewed May 2025)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/purpura-fulminans"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "purpura_fulminans-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Coagulation screen, fibrinogen and D-dimer",
+          "cells": [
+            {
+              "text": "Prolonged times, low fibrinogen and raised D-dimer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count",
+          "cells": [
+            {
+              "text": "Low platelets"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Protein C, protein S and antithrombin",
+          "cells": [
+            {
+              "text": "Low levels; interpret with care during acute illness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood and tissue cultures",
+          "cells": [
+            {
+              "text": "Identify the infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Urgent, to exclude look-alikes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "purpura_fulminans-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Intensive care and immediate broad-spectrum antibiotics",
+          "cells": [
+            {
+              "text": "For the infectious form"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Replace protein C",
+          "cells": [
+            {
+              "text": "Concentrate, or fresh frozen plasma if unavailable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anticoagulation",
+          "cells": [
+            {
+              "text": "Usually heparin, with haematology advice and attention to bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wound care and surgery",
+          "cells": [
+            {
+              "text": "Debridement; amputation only when necrosis is defined"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long-term anticoagulation or replacement",
+          "cells": [
+            {
+              "text": "For inherited deficiency"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family testing and rehabilitation",
+          "cells": [
+            {
+              "text": "After the acute illness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

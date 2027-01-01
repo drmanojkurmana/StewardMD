@@ -1,0 +1,187 @@
+{
+  "id": "twiddler_syndrome",
+  "name": "Twiddler syndrome",
+  "hyTerms": [
+    "Chest radiograph compared with the implant film",
+    "12-lead ECG",
+    "Device interrogation",
+    "Holter monitoring",
+    "Temporary pacing",
+    "Lead revision",
+    "Anchor the device",
+    "Education of patient and carers"
+  ],
+  "aliases": [
+    "Twiddler's syndrome",
+    "pacemaker twiddler syndrome",
+    "device generator rotation with lead dislodgement"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular / Devices",
+  "specialty": "Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "The pacemaker-twiddler's syndrome: an infrequent cause of pacemaker failure, 2016 (PMC4721019)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Failure of a pacemaker, defibrillator or neurostimulator because the generator has been turned in its pocket, coiling and displacing the lead",
+      "Most patients deny touching the device; manipulation can be deliberate or unconscious",
+      "Most cases appear within the first year after implantation, though one reported neurostimulator case came after more than 12 years",
+      "A chest radiograph makes the diagnosis by showing a coiled lead and a rotated generator",
+      "Older age, obesity, female sex, impaired cognition, loose subcutaneous tissue and a pocket too large for the device increase the risk",
+      "Quoted frequency varies widely, from about 0.07 to 7 percent"
+    ],
+    "pathophysiology": "Rotation of the generator inside a lax or oversized pocket winds the lead around the device. The lead shortens, its tip is pulled from the heart muscle and it may also fracture. Pacing or sensing then fails. In a defibrillator this can produce inappropriate shocks. A retracted lead may instead stimulate the diaphragm or the arm.",
+    "additionalDifferentials": [],
+    "additionalInvestigations": [
+      "Chest radiograph compared with the implant film: Coiled lead, displaced tip and rotated generator",
+      "12-lead ECG: Failure to capture or return of the underlying bradycardia",
+      "Device interrogation: Lead function and stored events",
+      "Holter monitoring: Clarifies the arrhythmia but cannot show the mechanical cause"
+    ],
+    "redFlags": [
+      "Syncope or dizziness in anyone with a pacemaker",
+      "Inappropriate defibrillator shocks",
+      "Hiccups, diaphragmatic contractions or rhythmic arm jerking after implantation",
+      "Profound bradycardia in a pacing-dependent patient"
+    ],
+    "prognosis": "Good once the lead is revised and the device is fixed, but the problem can recur if manipulation continues. References describe it as rare but potentially disastrous.",
+    "pitfalls": [
+      "Investigating syncope without a chest radiograph",
+      "Accepting a denial of manipulation as excluding the diagnosis",
+      "Replacing the lead without reducing the pocket or anchoring the generator"
+    ],
+    "management": [
+      "Temporary pacing: If bradycardia is causing symptoms",
+      "Lead revision: Uncoil and reposition, or replace the lead",
+      "Anchor the device: Smaller pocket and suture fixation of the generator to fascia",
+      "Education of patient and carers: Described as the most important preventive step"
+    ],
+    "references": [
+      "The pacemaker-twiddler's syndrome: an infrequent cause of pacemaker failure, 2016 (PMC4721019). https://pmc.ncbi.nlm.nih.gov/articles/PMC4721019/",
+      "Twiddler's Syndrome, 2024 (PMC11160408). https://pmc.ncbi.nlm.nih.gov/articles/PMC11160408/"
+    ],
+    "crossLinks": [
+      "complete_heart_block",
+      "atrioventricular_block"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "The pacemaker-twiddler's syndrome: an infrequent cause of pacemaker failure, 2016 (PMC4721019)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4721019/"
+    },
+    {
+      "id": "c2",
+      "label": "Twiddler's Syndrome, 2024 (PMC11160408)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11160408/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "twiddler_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chest radiograph compared with the implant film",
+          "cells": [
+            {
+              "text": "Coiled lead, displaced tip and rotated generator"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "12-lead ECG",
+          "cells": [
+            {
+              "text": "Failure to capture or return of the underlying bradycardia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Device interrogation",
+          "cells": [
+            {
+              "text": "Lead function and stored events"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Holter monitoring",
+          "cells": [
+            {
+              "text": "Clarifies the arrhythmia but cannot show the mechanical cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "twiddler_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Temporary pacing",
+          "cells": [
+            {
+              "text": "If bradycardia is causing symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lead revision",
+          "cells": [
+            {
+              "text": "Uncoil and reposition, or replace the lead"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anchor the device",
+          "cells": [
+            {
+              "text": "Smaller pocket and suture fixation of the generator to fascia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Education of patient and carers",
+          "cells": [
+            {
+              "text": "Described as the most important preventive step"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

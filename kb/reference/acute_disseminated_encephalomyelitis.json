@@ -1,0 +1,279 @@
+{
+  "id": "acute_disseminated_encephalomyelitis",
+  "name": "Acute disseminated encephalomyelitis",
+  "hyTerms": [
+    "MRI brain and spinal cord",
+    "CSF",
+    "Serum MOG antibodies",
+    "Tests for infection",
+    "Repeat MRI at about 3 months",
+    "Infectious encephalitis",
+    "Multiple sclerosis",
+    "Neuromyelitis optica spectrum disorder",
+    "Acute haemorrhagic leukoencephalitis",
+    "Empirical antimicrobials",
+    "High-dose intravenous methylprednisolone",
+    "Oral steroid taper",
+    "Intravenous immunoglobulin",
+    "Plasma exchange"
+  ],
+  "aliases": [
+    "ADEM",
+    "post-infectious encephalomyelitis",
+    "postinfectious demyelination"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Neuroimmunology",
+  "specialty": "Neurology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Acute Disseminated Encephalomyelitis (ADEM): Current View into Etiopathogenesis and Clinical Features, 2026 (PMC12938939)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Immune-mediated demyelination, usually in a child, with encephalopathy plus deficits from several sites",
+      "Encephalopathy is required for the diagnosis",
+      "An infection precedes 50 to 75 percent of childhood cases, usually by 1 to 2 weeks; vaccination is linked to no more than 5 percent and causality is unproven",
+      "Peak age is 3 to 7 years",
+      "MRI shows multiple large, poorly defined T2 lesions",
+      "MOG antibodies are common in children and mark a higher chance of relapse if they persist"
+    ],
+    "pathophysiology": "The immune system attacks central myelin, most likely after activation by an infection. Inflammation leads to patchy demyelination in the brain and sometimes the spinal cord. In many children antibodies to myelin oligodendrocyte glycoprotein are found, linking ADEM with MOG antibody-associated disease.",
+    "additionalDifferentials": [
+      "Infectious encephalitis: Must be excluded; treat until it is",
+      "Multiple sclerosis: Sharp-edged lesions, black holes and relapses",
+      "Neuromyelitis optica spectrum disorder",
+      "Acute haemorrhagic leukoencephalitis: Fulminant form with a fatality of about 47 percent"
+    ],
+    "additionalInvestigations": [
+      "MRI brain and spinal cord: Multiple large, blurred T2 and FLAIR lesions; a cord lesion may span three or more segments",
+      "CSF: Normal or mildly raised lymphocytes and protein; oligoclonal bands uncommon",
+      "Serum MOG antibodies: Recommended whenever ADEM is suspected",
+      "Tests for infection: Exclude viral and bacterial encephalitis",
+      "Repeat MRI at about 3 months: Documents recovery; new lesions raise the possibility of a relapsing disease"
+    ],
+    "redFlags": [
+      "Falling consciousness",
+      "Seizures",
+      "Signs of raised intracranial pressure",
+      "Rapidly progressive limb weakness or breathing difficulty"
+    ],
+    "prognosis": "Most children recover fully over weeks to months, though about a quarter report reduced quality of life, with attention affected most. Adults do worse: pooled mortality is 7.8 percent and nearly half have residual deficits. New symptoms within 3 months belong to the same episode; a further episode after that is multiphasic ADEM.",
+    "pitfalls": [
+      "Omitting empirical treatment for infection while waiting for results",
+      "Diagnosing ADEM without encephalopathy",
+      "Stopping steroids within 3 weeks, which is linked to recurrence",
+      "Labelling a first attack as multiple sclerosis"
+    ],
+    "management": [
+      "Empirical antimicrobials: Until infection is excluded",
+      "High-dose intravenous methylprednisolone: First line, for 3 to 5 days",
+      "Oral steroid taper: Over 4 to 6 weeks",
+      "Intravenous immunoglobulin: If response to steroids is inadequate",
+      "Plasma exchange: For severe or resistant disease",
+      "Decompressive craniectomy: Rarely, for fulminant swelling",
+      "Follow-up: Repeat MRI and MOG antibody review"
+    ],
+    "references": [
+      "Acute Disseminated Encephalomyelitis (ADEM): Current View into Etiopathogenesis and Clinical Features, 2026 (PMC12938939). https://pmc.ncbi.nlm.nih.gov/articles/PMC12938939/",
+      "Acute disseminated encephalomyelitis, radiology review (PMC8922979). https://pmc.ncbi.nlm.nih.gov/articles/PMC8922979/"
+    ],
+    "crossLinks": [
+      "ms",
+      "ENCEPHALITIS",
+      "mog_antibody_disease",
+      "neuromyelitis_optica"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Acute Disseminated Encephalomyelitis (ADEM): Current View into Etiopathogenesis and Clinical Features, 2026 (PMC12938939)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12938939/"
+    },
+    {
+      "id": "c2",
+      "label": "Acute disseminated encephalomyelitis, radiology review (PMC8922979)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8922979/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acute_disseminated_encephalomyelitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI brain and spinal cord",
+          "cells": [
+            {
+              "text": "Multiple large, blurred T2 and FLAIR lesions; a cord lesion may span three or more segments"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CSF",
+          "cells": [
+            {
+              "text": "Normal or mildly raised lymphocytes and protein; oligoclonal bands uncommon"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum MOG antibodies",
+          "cells": [
+            {
+              "text": "Recommended whenever ADEM is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tests for infection",
+          "cells": [
+            {
+              "text": "Exclude viral and bacterial encephalitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat MRI at about 3 months",
+          "cells": [
+            {
+              "text": "Documents recovery; new lesions raise the possibility of a relapsing disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_disseminated_encephalomyelitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Infectious encephalitis",
+          "cells": [
+            {
+              "text": "Must be excluded; treat until it is"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Multiple sclerosis",
+          "cells": [
+            {
+              "text": "Sharp-edged lesions, black holes and relapses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Acute haemorrhagic leukoencephalitis",
+          "cells": [
+            {
+              "text": "Fulminant form with a fatality of about 47 percent"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_disseminated_encephalomyelitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Empirical antimicrobials",
+          "cells": [
+            {
+              "text": "Until infection is excluded"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-dose intravenous methylprednisolone",
+          "cells": [
+            {
+              "text": "First line, for 3 to 5 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral steroid taper",
+          "cells": [
+            {
+              "text": "Over 4 to 6 weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intravenous immunoglobulin",
+          "cells": [
+            {
+              "text": "If response to steroids is inadequate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plasma exchange",
+          "cells": [
+            {
+              "text": "For severe or resistant disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Decompressive craniectomy",
+          "cells": [
+            {
+              "text": "Rarely, for fulminant swelling"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Repeat MRI and MOG antibody review"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

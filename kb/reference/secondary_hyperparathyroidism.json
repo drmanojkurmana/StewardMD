@@ -1,0 +1,230 @@
+{
+  "id": "secondary_hyperparathyroidism",
+  "name": "Secondary hyperparathyroidism",
+  "hyTerms": [
+    "PTH",
+    "Calcium and phosphate",
+    "25-hydroxyvitamin D",
+    "Creatinine and eGFR",
+    "Alkaline phosphatase",
+    "Primary hyperparathyroidism",
+    "Tertiary hyperparathyroidism",
+    "Vitamin D deficiency with normal kidneys",
+    "Limit dietary phosphate",
+    "Phosphate binders",
+    "Vitamin D",
+    "Cinacalcet or etelcalcetide",
+    "Parathyroidectomy",
+    "After surgery"
+  ],
+  "aliases": [
+    "SHPT",
+    "renal hyperparathyroidism",
+    "CKD-related hyperparathyroidism"
+  ],
+  "class": "non_infective",
+  "system": "Endocrine / Renal",
+  "specialty": "Nephrology / Endocrinology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Secondary Hyperparathyroidism in Chronic Kidney Disease: Pathophysiology and Management. Cureus, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Parathyroid glands overproduce hormone in response to low calcium, high phosphate or lack of active vitamin D; chronic kidney disease is a major cause",
+      "PTH is high and calcium is often low",
+      "Changes start early in kidney disease, often by stage 2",
+      "Fractures, vascular calcification and heart disease are the main harms",
+      "Phosphate control, vitamin D and calcimimetics come before surgery"
+    ],
+    "pathophysiology": "Falling kidney function reduces activation of vitamin D and phosphate excretion. FGF-23 rises early and lowers active vitamin D further. Low calcium and low active vitamin D stimulate the parathyroid glands, which enlarge and lose vitamin D and calcium-sensing receptors. They then respond less and less to treatment. Persistent high PTH increases bone turnover and contributes to vascular calcification.",
+    "additionalDifferentials": [
+      "Primary hyperparathyroidism",
+      "Tertiary hyperparathyroidism",
+      "Vitamin D deficiency with normal kidneys"
+    ],
+    "additionalInvestigations": [
+      "PTH: Raised. KDIGO 2017 suggests 2 to 9 times the upper normal limit in dialysis patients, while Japanese guidance is stricter",
+      "Calcium and phosphate: Calcium often low; phosphate high in advanced kidney disease",
+      "25-hydroxyvitamin D: Low level is a treatable contributor",
+      "Creatinine and eGFR: Identify and stage kidney disease",
+      "Alkaline phosphatase: Predicts coronary calcification, and hungry bone syndrome after surgery"
+    ],
+    "redFlags": [
+      "Painful purple or necrotic skin lesions suggesting calciphylaxis",
+      "Fracture after minor injury",
+      "High calcium on vitamin D treatment",
+      "Tetany or seizures after parathyroidectomy (hungry bone syndrome)"
+    ],
+    "prognosis": "Control improves biochemistry and symptoms, but fracture and cardiovascular risk remain high in advanced kidney disease. Between 30 and 50 percent of people with stage 5 disease have PTH above 300 pg/mL.",
+    "pitfalls": [
+      "Treating the PTH number without looking at calcium and phosphate",
+      "Pushing active vitamin D until calcium rises",
+      "Severe protein restriction to lower phosphate",
+      "Suppressing PTH too far with vitamin D analogues or calcimimetics"
+    ],
+    "management": [
+      "Limit dietary phosphate: Without severe protein restriction",
+      "Phosphate binders: For persistent high phosphate; calcium-based binders can raise calcium",
+      "Vitamin D: Correct deficiency; calcitriol or an analogue when PTH stays high, watching calcium and phosphate",
+      "Cinacalcet or etelcalcetide: Lowers PTH and calcium, mainly in dialysis patients",
+      "Parathyroidectomy: For severe disease not controlled by medicines, or persistent disease with high calcium after transplantation",
+      "After surgery: Monitor calcium closely for hungry bone syndrome, 5 to 8 percent"
+    ],
+    "references": [
+      "Secondary Hyperparathyroidism in Chronic Kidney Disease: Pathophysiology and Management. Cureus, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8362860/",
+      "Secondary hyperparathyroidism in chronic kidney disease: a narrative review focus on therapeutic strategy, 2024 (PMC11414656). https://pmc.ncbi.nlm.nih.gov/articles/PMC11414656/"
+    ],
+    "crossLinks": [
+      "ckd",
+      "vitamin_d_deficiency",
+      "calciphylaxis",
+      "primary_hyperparathyroidism",
+      "osteomalacia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Secondary Hyperparathyroidism in Chronic Kidney Disease: Pathophysiology and Management. Cureus, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362860/"
+    },
+    {
+      "id": "c2",
+      "label": "Secondary hyperparathyroidism in chronic kidney disease: a narrative review focus on therapeutic strategy, 2024 (PMC11414656)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11414656/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "secondary_hyperparathyroidism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "PTH",
+          "cells": [
+            {
+              "text": "Raised. KDIGO 2017 suggests 2 to 9 times the upper normal limit in dialysis patients, while Japanese guidance is stricter"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Calcium and phosphate",
+          "cells": [
+            {
+              "text": "Calcium often low; phosphate high in advanced kidney disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "25-hydroxyvitamin D",
+          "cells": [
+            {
+              "text": "Low level is a treatable contributor"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Creatinine and eGFR",
+          "cells": [
+            {
+              "text": "Identify and stage kidney disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Alkaline phosphatase",
+          "cells": [
+            {
+              "text": "Predicts coronary calcification, and hungry bone syndrome after surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "secondary_hyperparathyroidism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Limit dietary phosphate",
+          "cells": [
+            {
+              "text": "Without severe protein restriction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Phosphate binders",
+          "cells": [
+            {
+              "text": "For persistent high phosphate; calcium-based binders can raise calcium"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vitamin D",
+          "cells": [
+            {
+              "text": "Correct deficiency; calcitriol or an analogue when PTH stays high, watching calcium and phosphate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cinacalcet or etelcalcetide",
+          "cells": [
+            {
+              "text": "Lowers PTH and calcium, mainly in dialysis patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Parathyroidectomy",
+          "cells": [
+            {
+              "text": "For severe disease not controlled by medicines, or persistent disease with high calcium after transplantation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "After surgery",
+          "cells": [
+            {
+              "text": "Monitor calcium closely for hungry bone syndrome, 5 to 8 percent"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

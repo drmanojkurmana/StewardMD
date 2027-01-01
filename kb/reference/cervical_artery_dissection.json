@@ -1,0 +1,209 @@
+{
+  "id": "cervical_artery_dissection",
+  "name": "Cervical artery dissection (carotid and vertebral)",
+  "hyTerms": [
+    "CT angiography",
+    "High-resolution MRI",
+    "Ultrasound",
+    "Catheter angiography",
+    "Brain imaging",
+    "Migraine",
+    "Atherosclerotic carotid or vertebral disease",
+    "Subarachnoid haemorrhage",
+    "Musculoskeletal neck pain",
+    "Acute stroke care",
+    "Antithrombotic treatment",
+    "Endovascular treatment",
+    "Risk factor control"
+  ],
+  "aliases": [
+    "carotid artery dissection",
+    "vertebral artery dissection",
+    "internal carotid dissection",
+    "CAD stroke in the young",
+    "craniocervical dissection"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Stroke",
+  "specialty": "Neurology / Stroke Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Treatment of Cervical Artery Dissection: Antithrombotics, Thrombolysis, and Endovascular Therapy, 2017 (PMC5457766)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A tear in the wall of the carotid or vertebral artery; responsible for 2.5 percent of all strokes but 5 to 22 percent of strokes under the age of 45",
+      "Headache occurs in 70 to 80 percent and can come before the stroke",
+      "The full triad of one-sided head, face or neck pain, Horner syndrome and cerebral or retinal ischaemia is present in fewer than a third",
+      "Antiplatelet and anticoagulant treatment gave similar outcomes in the CADISS trial and in pooled data",
+      "Dissection is not a reason to withhold intravenous thrombolysis in an otherwise eligible patient, according to the cited review"
+    ],
+    "pathophysiology": "Blood enters the vessel wall through an intimal tear and forms an intramural haematoma. This narrows or blocks the artery, and clot forming at the tear can travel to the brain. Fibromuscular dysplasia, Ehlers-Danlos and Marfan syndromes, head or neck trauma, hypertension and raised cholesterol are associated. A link with neck manipulation has been reported but cause is unproven.",
+    "additionalDifferentials": [
+      "Migraine",
+      "Atherosclerotic carotid or vertebral disease",
+      "Subarachnoid haemorrhage",
+      "Musculoskeletal neck pain"
+    ],
+    "additionalInvestigations": [
+      "CT angiography: Irregular narrowing, wall thickening or occlusion; detected 96 percent of wall changes in the cited data",
+      "High-resolution MRI: Wall haematoma and clot; diffusion imaging shows early infarction",
+      "Ultrasound: Good for severe narrowing but misses over half of mild disease",
+      "Catheter angiography: Reference test when non-invasive imaging is unclear",
+      "Brain imaging: Ischaemic stroke and haemorrhage"
+    ],
+    "redFlags": [
+      "New one-sided neck or head pain with any neurological symptom",
+      "Horner syndrome with pain",
+      "Recent head or neck trauma with new neurological symptoms",
+      "Stroke in a person under 45"
+    ],
+    "prognosis": "Recurrent ischaemic stroke on antithrombotic treatment is uncommon, about 2 to 3 percent, mostly in the first 2 weeks. About 5 percent of dissections cause no symptoms.",
+    "pitfalls": [
+      "Treating neck pain with a Horner syndrome as musculoskeletal",
+      "Relying on ultrasound alone",
+      "Assuming that no symptoms of stroke means no dissection: headache may come first"
+    ],
+    "management": [
+      "Acute stroke care: Assess for intravenous thrombolysis within 4.5 hours",
+      "Antithrombotic treatment: Antiplatelet drug or anticoagulant, usually for 3 to 6 months; trials and pooled data showed no significant difference between them",
+      "Endovascular treatment: Reserved for recurrent ischaemia on treatment, contraindication to antithrombotics or selected pseudoaneurysms; no randomised trials",
+      "Risk factor control: Blood pressure and cholesterol"
+    ],
+    "references": [
+      "Treatment of Cervical Artery Dissection: Antithrombotics, Thrombolysis, and Endovascular Therapy, 2017 (PMC5457766). https://pmc.ncbi.nlm.nih.gov/articles/PMC5457766/",
+      "Cervical Artery Dissection and Choosing Appropriate Therapy, 2017 (PMC5965176). https://pmc.ncbi.nlm.nih.gov/articles/PMC5965176/"
+    ],
+    "crossLinks": [
+      "ischemic_stroke",
+      "tia",
+      "fibromuscular_dysplasia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Treatment of Cervical Artery Dissection: Antithrombotics, Thrombolysis, and Endovascular Therapy, 2017 (PMC5457766)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5457766/"
+    },
+    {
+      "id": "c2",
+      "label": "Cervical Artery Dissection and Choosing Appropriate Therapy, 2017 (PMC5965176)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5965176/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cervical_artery_dissection-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT angiography",
+          "cells": [
+            {
+              "text": "Irregular narrowing, wall thickening or occlusion; detected 96 percent of wall changes in the cited data"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-resolution MRI",
+          "cells": [
+            {
+              "text": "Wall haematoma and clot; diffusion imaging shows early infarction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Good for severe narrowing but misses over half of mild disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Catheter angiography",
+          "cells": [
+            {
+              "text": "Reference test when non-invasive imaging is unclear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain imaging",
+          "cells": [
+            {
+              "text": "Ischaemic stroke and haemorrhage"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cervical_artery_dissection-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Acute stroke care",
+          "cells": [
+            {
+              "text": "Assess for intravenous thrombolysis within 4.5 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antithrombotic treatment",
+          "cells": [
+            {
+              "text": "Antiplatelet drug or anticoagulant, usually for 3 to 6 months; trials and pooled data showed no significant difference between them"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endovascular treatment",
+          "cells": [
+            {
+              "text": "Reserved for recurrent ischaemia on treatment, contraindication to antithrombotics or selected pseudoaneurysms; no randomised trials"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Risk factor control",
+          "cells": [
+            {
+              "text": "Blood pressure and cholesterol"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

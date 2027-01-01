@@ -1,0 +1,281 @@
+{
+  "id": "herpes_simplex_encephalitis",
+  "name": "Herpes simplex encephalitis",
+  "hyTerms": [
+    "Lumbar puncture",
+    "CSF HSV PCR",
+    "MRI brain",
+    "CT head",
+    "EEG",
+    "CSF NMDA receptor antibodies",
+    "Autoimmune encephalitis",
+    "Other viral encephalitis",
+    "Brain tumour",
+    "Paraneoplastic encephalitis",
+    "Primary psychiatric illness",
+    "Intravenous aciclovir",
+    "When aciclovir can stop",
+    "Seizure control and airway protection"
+  ],
+  "aliases": [
+    "HSE",
+    "HSV encephalitis",
+    "herpes encephalitis",
+    "HSV-1 encephalitis"
+  ],
+  "class": "infective",
+  "system": "Nervous system / Infection",
+  "specialty": "Neurology / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diagnosis and Management of Infectious Encephalitis in Adults: EAN and ESCMID guidelines. European Journal of Neurology, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fever, headache, altered behaviour or consciousness and new seizures, usually from HSV-1 inflaming the temporal and frontal lobes",
+      "Start intravenous aciclovir on suspicion, ideally within 6 hours of arrival; do not wait for results",
+      "HSV PCR on CSF can be negative in the first 72 hours, so repeat the lumbar puncture if suspicion remains",
+      "MRI with diffusion and contrast is the preferred scan and should be done within 24 to 48 hours",
+      "Proven disease needs at least 14 days of intravenous aciclovir",
+      "New or returning symptoms after recovery may be autoimmune encephalitis, often with NMDA receptor antibodies"
+    ],
+    "pathophysiology": "HSV-1 is thought to reach the brain along the trigeminal or olfactory nerves, either in a first infection or by reactivation from the trigeminal ganglion. Viral injury and the immune response cause oedema and necrosis, typically in the medial temporal, orbitofrontal and insular cortex. About 2 to 4 people per million are affected each year.",
+    "additionalDifferentials": [
+      "Autoimmune encephalitis: Antibodies in CSF; may follow herpes encephalitis",
+      "Other viral encephalitis: Different virus on CSF testing",
+      "Brain tumour",
+      "Paraneoplastic encephalitis",
+      "Primary psychiatric illness: No fever, seizures or CSF inflammation"
+    ],
+    "additionalInvestigations": [
+      "Lumbar puncture: Raised white cells, often with red cells and raised protein",
+      "CSF HSV PCR: Confirms infection; repeat after 2 to 3 days if the first was early and negative",
+      "MRI brain: Asymmetrical high signal in the medial temporal, orbitofrontal and insular regions",
+      "CT head: May be normal for several days; used when MRI is not possible or before lumbar puncture if brain shift is suspected",
+      "EEG: If subtle or non-convulsive seizures are suspected",
+      "CSF NMDA receptor antibodies: If symptoms recur or worsen after treatment"
+    ],
+    "redFlags": [
+      "Falling consciousness",
+      "Prolonged or repeated seizures",
+      "Signs of raised intracranial pressure",
+      "New behavioural change or movement disorder weeks after treatment"
+    ],
+    "prognosis": "Early treatment lowers death and disability, but lasting memory, behavioural and seizure problems are common. Involvement of both temporal lobes carries a worse outcome. About one in five may develop post-infectious autoimmune encephalitis.",
+    "pitfalls": [
+      "Delaying aciclovir for a scan or lumbar puncture",
+      "Stopping aciclovir after one early negative PCR",
+      "Reading bizarre behaviour with fever as psychiatric",
+      "Blaming aciclovir resistance, which is very rare, before looking for autoimmune encephalitis"
+    ],
+    "management": [
+      "Intravenous aciclovir: Start at once; minimum 14 days when proven, and consider 21 to 28 days if immunocompromised or not improving",
+      "When aciclovir can stop: Only if CSF PCR taken more than 72 hours after onset is negative, CSF white cells are normal and MRI shows no temporal abnormality",
+      "Seizure control and airway protection: High-dependency or intensive care if consciousness falls",
+      "Corticosteroids: The 2026 European panel could not recommend for or against routine use",
+      "Immunotherapy: For proven post-infectious autoimmune encephalitis",
+      "Rehabilitation and follow-up: Arranged before discharge for every patient"
+    ],
+    "references": [
+      "Diagnosis and Management of Infectious Encephalitis in Adults: EAN and ESCMID guidelines. European Journal of Neurology, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13650609/",
+      "Herpes Simplex Encephalitis: Detection, Management, and Outcomes. Cureus, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9795415/"
+    ],
+    "crossLinks": [
+      "ENCEPHALITIS",
+      "herpes_simplex",
+      "anti_nmda_receptor_encephalitis",
+      "AUTOIMMUNE_ENCEPHALITIS"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diagnosis and Management of Infectious Encephalitis in Adults: EAN and ESCMID guidelines. European Journal of Neurology, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13650609/"
+    },
+    {
+      "id": "c2",
+      "label": "Herpes Simplex Encephalitis: Detection, Management, and Outcomes. Cureus, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9795415/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "herpes_simplex_encephalitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Lumbar puncture",
+          "cells": [
+            {
+              "text": "Raised white cells, often with red cells and raised protein"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CSF HSV PCR",
+          "cells": [
+            {
+              "text": "Confirms infection; repeat after 2 to 3 days if the first was early and negative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Asymmetrical high signal in the medial temporal, orbitofrontal and insular regions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT head",
+          "cells": [
+            {
+              "text": "May be normal for several days; used when MRI is not possible or before lumbar puncture if brain shift is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If subtle or non-convulsive seizures are suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CSF NMDA receptor antibodies",
+          "cells": [
+            {
+              "text": "If symptoms recur or worsen after treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "herpes_simplex_encephalitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Autoimmune encephalitis",
+          "cells": [
+            {
+              "text": "Antibodies in CSF; may follow herpes encephalitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Other viral encephalitis",
+          "cells": [
+            {
+              "text": "Different virus on CSF testing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Primary psychiatric illness",
+          "cells": [
+            {
+              "text": "No fever, seizures or CSF inflammation"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "herpes_simplex_encephalitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Intravenous aciclovir",
+          "cells": [
+            {
+              "text": "Start at once; minimum 14 days when proven, and consider 21 to 28 days if immunocompromised or not improving"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "When aciclovir can stop",
+          "cells": [
+            {
+              "text": "Only if CSF PCR taken more than 72 hours after onset is negative, CSF white cells are normal and MRI shows no temporal abnormality"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Seizure control and airway protection",
+          "cells": [
+            {
+              "text": "High-dependency or intensive care if consciousness falls"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corticosteroids",
+          "cells": [
+            {
+              "text": "The 2026 European panel could not recommend for or against routine use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immunotherapy",
+          "cells": [
+            {
+              "text": "For proven post-infectious autoimmune encephalitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rehabilitation and follow-up",
+          "cells": [
+            {
+              "text": "Arranged before discharge for every patient"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
