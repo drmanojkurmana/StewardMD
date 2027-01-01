@@ -63,10 +63,28 @@
   function gsIco(n, cls) { return (window.ICONS && ICONS.get) ? ICONS.get(n, cls || "gs-ico") : ""; }
   function inr(n) {
     var v = Number(n);
-    if (!isFinite(v) || v <= 0) return "";
+    // >= Rs 1 crore is never a real package price in this data - it is the
+    // concatenated-digits parse defect (Telangana, 2026-10-04). Same rule MaiK
+    // uses: show "Amount not stated", never the absurd number.
+    if (!isFinite(v) || v <= 0 || v >= 10000000) return "";
     return "₹" + v.toLocaleString("en-IN");
   }
   function g(o, k) { return (o && o[k] != null) ? o[k] : ""; }
+  // A field the source genuinely did not state: empty, or a placeholder the
+  // importer kept verbatim ("-", "NA", ...). Such fields are hidden, never
+  // shown as "-"/"not stated" - and never filled in by guessing (Telangana
+  // publishes no ICD code / rate tier for most rows; absence is the truth).
+  function present(v) {
+    if (v == null) return false;
+    var t = String(v).trim();
+    return t !== "" && !/^(-+|na|n\/a|null|xxx)$/i.test(t);
+  }
+  function pkgName(x) {
+    if (present(g(x, "treatment_name"))) return x.treatment_name;
+    if (present(g(x, "package_name"))) return x.package_name;
+    if (present(g(x, "treatment_code"))) return x.treatment_code;
+    return "Unnamed package";
+  }
 
   function api(path) {
     var headers = {};
@@ -476,33 +494,35 @@
   }
   // opts: { showState, showScheme, showSpeciality } - which context pills to show. Browse views
   // already filtered to one state/scheme so those pills would be redundant noise there; Search
-  // results span states so they need the pills instead. Code + amount + tier are always shown -
-  // they're the reason this tool exists.
+  // results span states so they need the pills instead. Amount is always shown (or honestly
+  // "Amount not stated"); code/tier only when the source actually states them.
   function rowHTML(x, opts) {
     opts = opts || {};
-    var amt = inr(x.package_amount), tier = g(x, "rate_tier"), code = g(x, "treatment_code");
+    var amt = inr(x.package_amount);
+    var tier = present(g(x, "rate_tier")) ? x.rate_tier : "";
+    var code = present(g(x, "treatment_code")) ? x.treatment_code : "";
     var pills = "";
-    if (opts.showScheme && g(x, "scheme")) pills += '<span class="gs-pill">' + esc(x.scheme) + '</span>';
-    if (opts.showState && g(x, "state")) pills += '<span class="gs-pill">' + esc(x.state) + '</span>';
-    if (opts.showSpeciality && g(x, "speciality_name")) pills += '<span class="gs-pill">' + esc(x.speciality_name) + '</span>';
+    if (opts.showScheme && present(g(x, "scheme"))) pills += '<span class="gs-pill">' + esc(x.scheme) + '</span>';
+    if (opts.showState && present(g(x, "state"))) pills += '<span class="gs-pill">' + esc(x.state) + '</span>';
+    if (opts.showSpeciality && present(g(x, "speciality_name"))) pills += '<span class="gs-pill">' + esc(x.speciality_name) + '</span>';
     if (U2) {
       // Name, then what it pays and at which tier, then the quiet context: code, scheme, state.
       return '<button type="button" class="gs-card" data-id="' + esc(x.package_id) + '"><span class="r2-main">' +
-        '<span class="gs-card-name">' + esc(g(x, "treatment_name")) + '</span>' +
+        '<span class="gs-card-name">' + esc(pkgName(x)) + '</span>' +
         '<span class="gs-amtrow">' +
           (amt ? '<span class="gs-amt">' + amt + '</span>' : '<span class="gs-amt unset">Amount not stated</span>') +
-          (tier ? '<span class="gs-tier">' + esc(tier) + '</span>' : '<span class="gs-tier unset">tier not stated</span>') +
+          (tier ? '<span class="gs-tier">' + esc(tier) + '</span>' : "") +
         '</span>' +
         ((code || pills) ? '<span class="gs-pills">' + (code ? '<span class="gs-card-code">' + esc(code) + '</span>' : "") + pills + '</span>' : "") +
         '</span>' + R.CHEV + '</button>';
     }
     return '<button type="button" class="gs-card" data-id="' + esc(x.package_id) + '">' +
       (code ? '<div class="gs-card-code">' + esc(code) + '</div>' : "") +
-      '<div class="gs-card-name">' + esc(g(x, "treatment_name")) + '</div>' +
+      '<div class="gs-card-name">' + esc(pkgName(x)) + '</div>' +
       (pills ? '<div class="gs-pills">' + pills + '</div>' : "") +
       '<div class="gs-amtrow">' +
         (amt ? '<span class="gs-amt">' + amt + '</span>' : '<span class="gs-amt unset">Amount not stated</span>') +
-        (tier ? '<span class="gs-tier">' + esc(tier) + '</span>' : '<span class="gs-tier unset">tier not stated</span>') +
+        (tier ? '<span class="gs-tier">' + esc(tier) + '</span>' : "") +
       '</div></button>';
   }
 
@@ -514,17 +534,17 @@
   }
   function cmpCardHTML(c) {
     var states = c.rows || [];
-    var name = (states[0] && states[0].treatment_name) || g(c, "treatment_name_normalised");
+    var name = states[0] ? pkgName(states[0]) : (present(g(c, "treatment_name_normalised")) ? c.treatment_name_normalised : "Unnamed package");
     return '<div class="gs-cmpcard"><div class="gs-cmpname">' + esc(name) + '</div>' +
       (states.length ? states.map(cmpRowHTML).join("") : '<div class="gs-hint">No states report this procedure.</div>') +
       '</div>';
   }
   function cmpRowHTML(s) {
-    var amt = inr(s.package_amount), tier = g(s, "rate_tier");
+    var amt = inr(s.package_amount), tier = present(g(s, "rate_tier")) ? s.rate_tier : "";
     return '<div class="gs-cmprow"><span class="gs-cmpstate">' + esc(g(s, "state")) + '</span>' +
-      (g(s, "treatment_code") ? '<span class="gs-pill gs-pill-code">' + esc(s.treatment_code) + '</span>' : "") +
+      (present(g(s, "treatment_code")) ? '<span class="gs-pill gs-pill-code">' + esc(s.treatment_code) + '</span>' : "") +
       (amt ? '<span class="gs-amt">' + amt + '</span>' : '<span class="gs-amt unset">Amount not stated</span>') +
-      (tier ? '<span class="gs-tier">' + esc(tier) + '</span>' : '<span class="gs-tier unset">tier not stated</span>') +
+      (tier ? '<span class="gs-tier">' + esc(tier) + '</span>' : "") +
       '</div>';
   }
 
@@ -578,12 +598,13 @@
     });
   }
   function kv(label, val, mono) {
-    if (val == null || val === "") return "";
+    if (!present(val)) return "";
     return '<div class="gs-kv' + (String(val).length > 40 ? " long" : "") + '"><b>' + esc(label) + '</b><span>' + (mono ? '<code>' + esc(val) + '</code>' : esc(val)) + '</span></div>';
   }
   function renderDetail(b, d) {
-    setTitle(U2 ? "Package" : (g(d, "treatment_name") || "Package detail"));
-    var amt = inr(d.package_amount), rider = inr(d.rider_amount), tier = g(d, "rate_tier");
+    setTitle(U2 ? "Package" : pkgName(d));
+    var amt = inr(d.package_amount), rider = inr(d.rider_amount);
+    var tier = present(g(d, "rate_tier")) ? d.rate_tier : "";
     var src = d.source || {};
     // The API may nest verification_status under source (matches the sources table) or flatten it
     // onto the package payload - read both. No status at all fails SAFE (shows the warning): this
@@ -591,15 +612,15 @@
     var vstatus = g(src, "verification_status") || g(d, "verification_status") || "";
     var unverified = vstatus !== "verified";
 
-    var html = '<div class="gs-dhead"><div class="gs-dname">' + esc(g(d, "treatment_name")) + '</div>' +
+    var html = '<div class="gs-dhead"><div class="gs-dname">' + esc(pkgName(d)) + '</div>' +
       '<div class="gs-pills">' +
-        (g(d, "scheme") ? '<span class="gs-pill">' + esc(d.scheme) + '</span>' : "") +
-        (g(d, "state") ? '<span class="gs-pill">' + esc(d.state) + '</span>' : "") +
-        (g(d, "version_label") ? '<span class="gs-pill">v' + esc(d.version_label) + '</span>' : "") +
+        (present(g(d, "scheme")) ? '<span class="gs-pill">' + esc(d.scheme) + '</span>' : "") +
+        (present(g(d, "state")) ? '<span class="gs-pill">' + esc(d.state) + '</span>' : "") +
+        (present(g(d, "version_label")) ? '<span class="gs-pill">v' + esc(d.version_label) + '</span>' : "") +
       '</div>' +
       '<div class="gs-amtrow gs-amtrow-d">' +
         (amt ? '<span class="gs-amt gs-amt-lg">' + amt + '</span>' : '<span class="gs-amt unset">Amount not stated</span>') +
-        (tier ? '<span class="gs-tier">' + esc(tier) + '</span>' : '<span class="gs-tier unset">tier not stated</span>') +
+        (tier ? '<span class="gs-tier">' + esc(tier) + '</span>' : "") +
       '</div></div>';
 
     if (unverified) {
@@ -607,22 +628,38 @@
         '<span>Unverified government reference data - confirm with the scheme portal before relying on it.</span></div>';
     }
 
-    html += '<div class="gs-sec"><div class="gs-sec-h">Codes</div>' +
-      kv("Speciality", (g(d, "speciality_code") ? d.speciality_code + " - " : "") + g(d, "speciality_name")) +
+    var specParts = [g(d, "speciality_code"), g(d, "speciality_name")].filter(present);
+    var codesHtml =
+      kv("Speciality", specParts.join(" - ")) +
       kv("Treatment code", g(d, "treatment_code"), true) +
       kv("Treatment type", g(d, "treatment_type")) +
       kv("Package code", g(d, "package_code"), true) +
       kv("Package name", g(d, "package_name")) +
-      kv("ICD code", g(d, "icd_code"), true) +
-      kv("ICHI code", g(d, "ichi_code"), true) +
-      '</div>';
+      kv("ICHI code", g(d, "ichi_code"), true);
+    if (codesHtml) html += '<div class="gs-sec"><div class="gs-sec-h">Codes</div>' + codesHtml + '</div>';
 
-    html += '<div class="gs-sec"><div class="gs-sec-h">Amount &amp; stay</div>' +
-      kv("Rate tier", tier || "not stated") +
+    // All applicable ICD codes (crosswalk, API icd_codes[]). Hidden entirely
+    // when the source published none - most packages today; never guessed.
+    var icdCodes = (d.icd_codes || []).filter(function (c) { return c && present(c.icd_code); });
+    if (icdCodes.length) {
+      html += '<div class="gs-sec"><div class="gs-sec-h">ICD codes</div><div class="gs-pills">' +
+        icdCodes.map(function (c) {
+          return '<span class="gs-pill gs-pill-code">' + esc(c.icd_code) +
+            (present(c.icd_system) && c.icd_system !== "source" ? ' <span class="gs-tier">' + esc(c.icd_system) + '</span>' : "") +
+            '</span>';
+        }).join("") + '</div></div>';
+    }
+
+    // Pre-authorisation: importers do not set preauth_required, so the schema
+    // default 0 means "unknown", not "not required" - only a truthy value is
+    // shown. Rate tier likewise only when the source publishes one.
+    var preauth = d.preauth_required === 1 || d.preauth_required === true || d.preauth_required === "1";
+    var amountHtml =
+      kv("Rate tier", tier) +
       (rider ? kv("Rider / top-up amount", rider) : "") +
-      kv("Length of stay", g(d, "los_days") ? d.los_days + " day" + (Number(d.los_days) === 1 ? "" : "s") : "") +
-      kv("Pre-authorisation", g(d, "preauth_required") ? "Required" : (d.preauth_required === 0 ? "Not required" : "")) +
-      '</div>';
+      kv("Length of stay", Number(d.los_days) > 0 ? d.los_days + " day" + (Number(d.los_days) === 1 ? "" : "s") : "") +
+      kv("Pre-authorisation", preauth ? "Required" : "");
+    if (amountHtml) html += '<div class="gs-sec"><div class="gs-sec-h">Amount &amp; stay</div>' + amountHtml + '</div>';
 
     var invHtml = kv("Pre-investigation", g(d, "pre_investigation")) + kv("Post-investigation", g(d, "post_investigation")) +
       kv("Eligibility", g(d, "eligibility")) + kv("Documentation", g(d, "documentation")) +
@@ -631,12 +668,21 @@
 
     var retrieved = "";
     try { var ts = Number(g(src, "retrieved_ts") || g(d, "retrieved_ts")); if (ts) retrieved = new Date(ts).toLocaleDateString("en-IN"); } catch (e) {}
-    html += '<div class="gs-sec"><div class="gs-sec-h">Reference</div><div class="gs-src">' +
-      esc(g(src, "authority") || g(d, "scheme_authority") || "Not stated") +
-      (unverified ? "" : '<span class="gs-verified">verified</span>') + '<br>' +
-      (g(src, "url") ? '<a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.url) + "</a><br>" : "") +
-      (retrieved ? "Retrieved " + esc(retrieved) : "") +
-      '</div></div>';
+    var authority = present(g(src, "authority")) ? src.authority
+      : (present(g(d, "scheme_authority")) ? d.scheme_authority : "");
+    var refParts = [];
+    if (authority || !unverified) {
+      refParts.push((authority ? esc(authority) : "") +
+        (unverified ? "" : '<span class="gs-verified">verified</span>'));
+    }
+    if (present(g(src, "url"))) {
+      refParts.push('<a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.url) + "</a>");
+    }
+    if (retrieved) refParts.push("Retrieved " + esc(retrieved));
+    if (refParts.length) {
+      html += '<div class="gs-sec"><div class="gs-sec-h">Reference</div><div class="gs-src">' +
+        refParts.join("<br>") + '</div></div>';
+    }
 
     b.innerHTML = html;
   }

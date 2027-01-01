@@ -15,7 +15,9 @@
  *   /api/schemes/jurisdictions              -> { jurisdictions:[{id,name,type,schemes,packages}] }
  *   /api/schemes/search?q=&state=&limit=    -> { results:[...packages] }         (state = jurisdiction id)
  *   /api/schemes/compare?q=                 -> { groups:[{treatment_name_normalised, rows:[...]}] }
- *   /api/schemes/package/<id>               -> full package row + source + version_label
+ *   /api/schemes/package/<id>               -> full package row + source + version_label + icd_codes[]
+ *   /api/schemes/by-icd?code=&system=&limit= -> { results:[...packages] }  (exact ICD code + its
+ *                                            children "<code>.x"; see _schemes_repo.js)
  *   /api/schemes/schemes?state=             -> { schemes:[{id,name,authority,packages}] }        (branches within a state)
  *   /api/schemes/specialities?state=&scheme= -> { specialities:[{code,name,packages}] }           (browse categories)
  *   /api/schemes/browse?state=&scheme=&speciality=&limit=&offset=
@@ -72,6 +74,7 @@ function formatPackageDetail(detail) {
   const out = Object.assign({}, detail.row);
   out.package_id = out.id; delete out.id;
   delete out.scheme_version_id; delete out.source_id;
+  out.icd_codes = detail.icd_codes || [];
   out.source = detail.source ? {
     url: detail.source.url || "", authority: detail.source.authority || "",
     retrieved_ts: detail.source.retrieved_ts || 0, verification_status: detail.source.verification_status || "unverified",
@@ -134,6 +137,15 @@ export async function onRequest(context) {
       const r = await repo.browsePackages(env, { jurisdictionId: stateId, schemeId, speciality, limit, offset });
       return { results: r.rows, total: r.total };
     });
+    return json(body, { cache: body.error ? "no-store" : PUB_CACHE });
+  }
+
+  if (head === "by-icd" && !parts[1]) {
+    const code = validQuery(url.searchParams.get("code"));
+    if (!code) return json({ error: "query_too_short" }, { status: 400 });
+    const system = repo.normIcdSystem(url.searchParams.get("system"));
+    const limit = repo.clampLimit(url.searchParams.get("limit"));
+    const body = await safeRead(request, env, { results: [] }, async () => ({ results: await repo.searchPackagesByIcd(env, { code, system, limit }) }));
     return json(body, { cache: body.error ? "no-store" : PUB_CACHE });
   }
 

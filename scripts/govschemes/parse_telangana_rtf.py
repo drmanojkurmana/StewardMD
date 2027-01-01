@@ -40,6 +40,34 @@ import sys, json, re
 SCODE_RE = re.compile(r"^[SM]\d")  # surgical (S-) AND medical-management (M-) code families
 TOPLEVEL_RE = re.compile(r"^[SM]\d+$")  # e.g. S1, S14, M2, M15 - no dot
 YESNO = {"yes": "Yes", "no": "No"}
+# Medical-management rows publish ward-tiered amounts as ONE text field, e.g.
+# "Routine Ward-2300 HDU-3800 ICU without Ventilator-8800 ICU with
+# Ventilator-10350" (verified on the official portal 2027-01-01; 183 medical
+# rows share that exact string). The old parser stripped non-digits and
+# concatenated the four amounts into 23003800880010350. Parse the pattern
+# explicitly: package_amount = Routine Ward base, rate_tier = the full
+# verbatim breakdown. Any OTHER multi-number amount is still rejected.
+TIER_RE = re.compile(
+    r"^Routine Ward\s*-\s*([\d,]+)\s+HDU\s*-\s*([\d,]+)\s+"
+    r"ICU without Ventilator\s*-\s*([\d,]+)\s+"
+    r"ICU with Ventilator\s*-\s*([\d,]+)$",
+    re.IGNORECASE,
+)
+
+
+def inr(n):
+    """Indian digit grouping (2,300 / 10,350 / 1,00,000)."""
+    s = str(int(n))
+    if len(s) <= 3:
+        return s
+    head, tail = s[:-3], s[-3:]
+    parts = []
+    while len(head) > 2:
+        parts.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        parts.insert(0, head)
+    return ",".join(parts + [tail])
 
 
 def is_blank(s):
@@ -145,10 +173,27 @@ def main():
             continue
 
         amount_raw = f_amount.strip()
-        amount_digits = re.sub(r"[^\d]", "", amount_raw)
-        if amount_digits == "":
+        # NEVER strip non-digits and concatenate: an amount field carrying
+        # several numbers (ward/ICU stay bands etc.) used to become one absurd
+        # mega-amount (23003800880010350 in the live Telangana import). Accept
+        # exactly one numeric token of at most 7 digits; anything else is a
+        # reported error row, not a guessed price.
+        tier_match = TIER_RE.match(amount_raw)
+        rate_tier = ""
+        if tier_match:
+            routine, hdu, icu_wo, icu_w = (int(v.replace(",", "")) for v in tier_match.groups())
+            amount_digits = str(routine)
+            rate_tier = (f"Routine Ward ₹{inr(routine)} · HDU ₹{inr(hdu)} · "
+                         f"ICU without Ventilator ₹{inr(icu_wo)} · "
+                         f"ICU with Ventilator ₹{inr(icu_w)}")
+        else:
+            amount_tokens = re.findall(r"\d[\d,]*", amount_raw)
+            amount_digits = amount_tokens[0].replace(",", "") if len(amount_tokens) == 1 else ""
+        if amount_digits == "" or len(amount_digits) > 7:
             errors.append({
-                "at_line": i, "reason": "empty/non-numeric package amount",
+                "at_line": i,
+                "reason": "package amount is not a single plausible number "
+                          "(multiple numeric tokens or >7 digits) - not concatenated",
                 "surgery_code": surgery_code, "name": name, "raw_amount": amount_raw,
             })
             i += consumed
@@ -161,6 +206,8 @@ def main():
             "preauth_evidence": f_preauth.strip(),
             "claim_evidence": f_claim.strip(),
             "package_amount": int(amount_digits),
+            "rate_tier": rate_tier,
+            "amount_raw": amount_raw,
             "reserved_for_government": YESNO[reserved_norm],
             "speciality_code": cur_top_code,
             "speciality_name": cur_top_name,

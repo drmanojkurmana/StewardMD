@@ -18,7 +18,8 @@
    API contract (same-origin Cloudflare Pages Functions, functions/api/icd/, field names verified
    against functions/_icd_repo.js):
      GET /api/icd/search?q=&system=&limit=  -> { results: [ { id, system, code, title, chapter, is_leaf } ] }
-     GET /api/icd/code/<id>                 -> { id, system, code, title, chapter, is_leaf }
+     GET /api/icd/code/<id>                 -> { id, system, code, title, chapter, is_leaf,
+                                                  scheme_packages: [...] }
    Every fetch fails safe (network error / non-2xx / bad JSON -> null); every screen shows
    explicit text on empty/error - never a blank panel.
    ========================================================================== */
@@ -419,6 +420,20 @@
       });
     });
   }
+  function schemePackagesHTML(d) {
+    var rows = (d && d.scheme_packages) || [];
+    if (!rows.length) return "";
+    var items = rows.map(function (x) {
+      var v = Number(x.package_amount);
+      var amt = (isFinite(v) && v > 0 && v < 10000000) ? "₹" + v.toLocaleString("en-IN") : "Amount not stated";
+      var name = g(x, "treatment_name") || g(x, "package_name") || g(x, "treatment_code") || "Unnamed package";
+      var ctx = [g(x, "treatment_code"), g(x, "scheme"), g(x, "state")].filter(Boolean).join(" · ");
+      return '<div class="icd-src"><b>' + esc(name) + '</b><br>' + esc(ctx) +
+        (ctx ? '<br>' : "") + esc(amt) +
+        (g(x, "rate_tier") ? ' · ' + esc(x.rate_tier) : "") + '</div>';
+    }).join("");
+    return '<div class="icd-dhead"><div class="icd-dname">Scheme packages for this code</div>' + items + '</div>';
+  }
   function detailHTML(d, isOffline) {
     var banner = isOffline ? offlineBannerHTML("Showing bundled code details; ICD service unreachable.") : "";
     if (U2) {
@@ -429,7 +444,8 @@
           (g(d, "chapter") ? '<div class="icd-card-ch">Chapter ' + esc(d.chapter) + '</div>' : "") +
         '</div>' +
         '<button type="button" class="r2-btn r2-primary" data-r2="copy">Copy code and name</button>' +
-        '<div class="icd-src">Reference: WHO ' + esc(g(d, "system")) + ' public reference release. Classification reference data, no patient information.</div>';
+        '<div class="icd-src">Reference: WHO ' + esc(g(d, "system")) + ' public reference release. Classification reference data, no patient information.</div>' +
+        schemePackagesHTML(d);
     }
     return banner + '<div class="icd-dhead">' +
         '<div class="icd-dcode">' + esc(g(d, "code")) + '<span class="icd-card-sys">' + esc(g(d, "system")) + '</span>' +
@@ -437,7 +453,8 @@
         '<div class="icd-dname">' + esc(g(d, "title")) + '</div>' +
         (g(d, "chapter") ? '<div class="icd-card-ch">Chapter/category ' + esc(d.chapter) + '</div>' : "") +
       '</div>' +
-      '<div class="icd-src">Reference: WHO ' + esc(g(d, "system")) + ' public reference release. Non-PHI classification reference data.</div>';
+      '<div class="icd-src">Reference: WHO ' + esc(g(d, "system")) + ' public reference release. Non-PHI classification reference data.</div>' +
+      schemePackagesHTML(d);
   }
   function openDetail(id) {
     if (splitOn() && root.querySelector("#icdResults")) { openDetailSplit(id); return; }

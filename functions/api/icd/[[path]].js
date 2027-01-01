@@ -9,9 +9,12 @@
  *
  * Routes (GET only):
  *   /api/icd/search?q=&system=&limit=   -> { results:[{id,system,code,title,chapter,is_leaf}] }
- *   /api/icd/code/<id>                  -> the single code row, or 404
+ *   /api/icd/code/<id>                  -> the single code row + scheme_packages[] (government
+ *                                          scheme packages applicable to this code, exact +
+ *                                          children; [] when none/unmapped), or 404
  */
 import * as repo from "../../_icd_repo.js";
+import * as schemesRepo from "../../_schemes_repo.js";
 import { cfAccessEmail, verifiedClaimsFor } from "../../_fbauth.js";
 import { verifyAppCheck } from "../../_appcheck.js";
 import { tokenMatch } from "../../_adminauth.js";
@@ -78,7 +81,14 @@ export async function onRequest(context) {
     const body = await safeRead(request, env, {}, async () => {
       const row = await repo.getCodeById(env, id);
       if (!row) { status = 404; return { error: "not_found" }; }
-      return row;
+      // Bidirectional crosswalk: scheme packages applicable to this ICD code.
+      // GOVSCHEMES_DB is a separate D1 binding; absent/error degrades to []
+      // (the code detail itself must never fail because schemes are down).
+      let schemePackages = [];
+      try {
+        schemePackages = await schemesRepo.searchPackagesByIcd(env, { code: row.code, system: row.system, limit: 40 });
+      } catch (e) { schemePackages = []; }
+      return Object.assign({}, row, { scheme_packages: schemePackages });
     });
     return json(body, { status, cache: (status === 200 && !body.error) ? PUB_CACHE : "no-store" });
   }
