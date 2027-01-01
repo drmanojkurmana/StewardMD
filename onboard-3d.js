@@ -24,7 +24,7 @@
   "use strict";
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
   var WORLD = true, READY_MS = 25000, SKIP_MS = 60000, ROLES = ["student", "intern", "resident", "consultant", "mo", "clinic"];
-  var SRC = "/onboard-3d-world.html?v=ob3w11", LITE = "/onboard-3d.html?v=ob3d2-capsule1", LIST = "/onboard-3d-pack.json?v=ob3w1";
+  var SRC = "/onboard-3d-world.html?v=ob3w11-uifix1", LITE = "/onboard-3d.html?v=ob3d2-capsule1", LIST = "/onboard-3d-pack.json?v=ob3w1";
   var MEDIA = "https://media.stewardmd.in/onboard-3d/", STORE = "smd-ob3d-v1", KEY = "https://stewardmd.in/__smd_ob3d/";
 
   /* ================= pure ================= */
