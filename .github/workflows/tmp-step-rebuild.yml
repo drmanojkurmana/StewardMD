@@ -1,0 +1,47 @@
+name: Temporary MaiK line index rebuild
+on:
+  push:
+    branches: [maik-step-rebuild-tmp]
+    paths: ['.github/workflows/tmp-step-rebuild.yml', 'scripts/tmp-step-rebuild.mjs']
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Search model (the app's pinned hash) and llama.cpp b11696 (the app's pinned version)
+        run: |
+          set -euo pipefail; mkdir -p "$RUNNER_TEMP/l"; cd "$RUNNER_TEMP/l"
+          curl -fsSL -o m.gguf "https://huggingface.co/unsloth/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-UD-Q5_K_XL.gguf?download=true"
+          echo "a9d7a3b7eb421113f05e964e10882676f10fff83811b7876d5bb983db7c7ac41  m.gguf" | sha256sum -c
+          curl -fsSL https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b11696 -o r.json
+          jq -r '.assets[]|select(.name|test("bin-ubuntu-x64"))|[.name,.digest,.browser_download_url]|@tsv' r.json | tee a.tsv
+          read -r NAME DIG URL < <(head -1 a.tsv); curl -fsSL -o "$NAME" "$URL"; echo "${DIG#sha256:}  $NAME" | sha256sum -c
+          mkdir x; case "$NAME" in *.zip) unzip -q "$NAME" -d x;; *) tar xf "$NAME" -C x;; esac
+      - name: Rebuild
+        run: |
+          set -euo pipefail; S=$(find "$RUNNER_TEMP/l/x" -name llama-server -type f | head -1); chmod +x "$S"
+          LD_LIBRARY_PATH=$(dirname "$S") "$S" -m "$RUNNER_TEMP/l/m.gguf" --embeddings --host 127.0.0.1 --port 8095 -c 8192 -np 4 -b 2048 -ub 2048 > "$RUNNER_TEMP/s.log" 2>&1 &
+          for i in $(seq 60); do curl -fs http://127.0.0.1:8095/health && break; sleep 2; done || true
+          node scripts/tmp-step-rebuild.mjs || { tail -40 "$RUNNER_TEMP/s.log"; exit 1; }
+          node --import ./test/_appcheck-standin.mjs test/maik-step.test.mjs | tail -12
+          git status --short; sha256sum kb/ai/maik-step-vec.*
+      - uses: actions/upload-artifact@v4
+        with: { name: step-vec, path: kb/ai/maik-step-vec.* }
+  commit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: step-vec, path: kb/ai }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kb/ai/maik-step-vec.json kb/ai/maik-step-vec.i8; git commit -m "MaiK line index: new lines of the bipolar and schizophrenia pages"; git push origin HEAD:maik-step-rebuild-tmp
