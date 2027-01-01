@@ -63,6 +63,7 @@ const EXTRA = `(${function (ST, SB) {
   for (const x of leaves) {
     const fixed = (() => { for (let p = x.el; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/auto|scroll/.test(s.overflowY) && p.scrollHeight > p.clientHeight + 2 && p.scrollTop > 2) return false; } return true; })();
     if (fixed && x.q.t < ST - 6 && ST > 0) add('notch', Math.round(x.q.t) + 'px from the top: ' + lab(x.el));
+    if (!fixed && ST >= 50 && x.q.t < ST - 12) add('under', 'scrolled text shows under the clock: ' + lab(x.el));
     if (!x.cl.sx && x.r.right > x.cl.r + 3) add('cut', 'text cut at the right by ' + Math.round(x.r.right - x.cl.r) + 'px: ' + lab(x.el));
     if (!x.cl.sx && x.q.r > W - 3) add('edge', 'text touches the right edge: ' + lab(x.el));
     else if (!x.cl.sx && x.q.l < 3) add('edge', 'text touches the left edge: ' + lab(x.el));
@@ -84,6 +85,7 @@ const EXTRA = `(${function (ST, SB) {
     if (b.matches('button') && b.scrollWidth > b.clientWidth + 2 && getComputedStyle(b).overflowX !== 'visible') add('btncut', 'button text wider than the button: ' + lab(b));
   });
   document.querySelectorAll('*').forEach((e) => { const c = getComputedStyle(e); if (/auto|scroll/.test(c.overflowY) && /auto|scroll/.test(c.overflowX) && e.clientHeight > H * 0.4 && e.scrollWidth > e.clientWidth + 3 && vis(e)) add('sideways', lab(e).slice(0, 60) + ' scrolls sideways ' + e.scrollWidth + '>' + e.clientWidth); });
+  document.querySelectorAll('*').forEach((e) => { const c = getComputedStyle(e); if (c.boxShadow === 'none' || !vis(e)) return; const r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40) return; if (r.left >= W - 1 || r.right <= 1 || r.top >= H - 1 || r.bottom <= 1) { const m = c.boxShadow.match(/(-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px/); const reach = m ? Math.abs(+m[1]) + Math.abs(+m[2]) + +m[3] : 0; const gap = Math.max(r.left - W, -r.right, r.top - H, -r.bottom); if (reach > gap + 4) add('offshadow', lab(e).slice(0, 80) + ' ' + c.boxShadow.slice(0, 60)); } });
   return out;
 }})(${ST},${SB})`;
 
@@ -124,7 +126,7 @@ const PRESS = (label, n) => `(${function (label, n) {
   let k = 0; const els = [...layer.querySelectorAll('button,a[href^="#"],[role=button],[role=tab],[data-act],[data-tab],summary,[onclick]')];
   for (const el of els) { const r = el.getBoundingClientRect(); if (r.width < 14 || r.height < 14) continue; if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     if ((el.getAttribute('aria-label') || el.innerText || el.title || '').replace(/\s+/g, ' ').trim().slice(0, 60) !== label) continue;
-    if (k++ === n) { el.scrollIntoView({ block: 'center', inline: 'center' }); el.click(); return true; } }
+    if (k++ === n) { el.scrollIntoView({ block: 'center', inline: 'nearest' }); el.click(); return true; } }
   return false;
 }})(${JSON.stringify(label)},${n})`;
 

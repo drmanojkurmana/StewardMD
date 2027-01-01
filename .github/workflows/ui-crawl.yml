@@ -29,6 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: cd h && npm install --no-save --no-audit --no-fund playwright-core
+      - run: sudo apt-get install -y -qq fonts-noto-core >/dev/null 2>&1 || true
       - run: cd h && env ${{ fromJSON(needs.plan.outputs.cfg).env }} APP=$GITHUB_WORKSPACE/app OUT=$GITHUB_WORKSPACE/out/${{ matrix.mode }} MODE=${{ matrix.mode }} SHARD=${{ matrix.shard }}/${{ fromJSON(needs.plan.outputs.cfg).shards }} node crawl/crawl.mjs
       - name: Put the pictures on their own branch (not app code)
         if: always()
