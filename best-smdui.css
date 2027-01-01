@@ -4548,6 +4548,8 @@ html #pglogRoot .pgl-hbtn, html #cmeRoot .cme-hbtn{
   min-width:var(--smd-touch,48px); min-height:var(--smd-touch,48px);
   border-radius:var(--smd-radius-inner,12px);
 }
+/* A header button that carries words is as wide as its words. */
+html #cmeRoot .cme-hbtn.cme-hbtn-pri{ width:auto; white-space:nowrap; padding:0 var(--smd-space-16,16px); }
 html #pglogRoot .pgl-htitle, html #cmeRoot .cme-htitle{ font-size:17px; line-height:22px; }
 html #pglogRoot .pgl-hsub, html #cmeRoot .cme-hsub{ font-size:13px; line-height:18px; }
 html #pglogRoot .pgl-wrap, html #cmeRoot .cme-wrap{
