@@ -15,11 +15,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - name: Search model (the app's pinned hash) and llama.cpp b11696 (the app's pinned version)
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           set -euo pipefail; mkdir -p "$RUNNER_TEMP/l"; cd "$RUNNER_TEMP/l"
           curl -fsSL -o m.gguf "https://huggingface.co/unsloth/embeddinggemma-2-GGUF/resolve/main/embeddinggemma-2-UD-Q5_K_XL.gguf?download=true"
           echo "a9d7a3b7eb421113f05e964e10882676f10fff83811b7876d5bb983db7c7ac41  m.gguf" | sha256sum -c
-          curl -fsSL https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b11696 -o r.json
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b11696 -o r.json
           jq -r '.assets[]|select(.name|test("bin-ubuntu-x64"))|[.name,.digest,.browser_download_url]|@tsv' r.json | tee a.tsv
           read -r NAME DIG URL < <(head -1 a.tsv); curl -fsSL -o "$NAME" "$URL"; echo "${DIG#sha256:}  $NAME" | sha256sum -c
           mkdir x; case "$NAME" in *.zip) unzip -q "$NAME" -d x;; *) tar xf "$NAME" -C x;; esac
