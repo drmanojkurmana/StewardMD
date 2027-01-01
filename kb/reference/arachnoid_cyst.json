@@ -1,0 +1,249 @@
+{
+  "id": "arachnoid_cyst",
+  "name": "Arachnoid cyst",
+  "hyTerms": [
+    "MRI",
+    "Diffusion-weighted MRI",
+    "Cine phase-contrast MRI",
+    "CT",
+    "EEG",
+    "Epidermoid cyst",
+    "Porencephalic cyst",
+    "Cystic tumour",
+    "Tarlov cyst or meningeal diverticulum",
+    "Observation",
+    "Treat seizures",
+    "Surgery",
+    "Endoscopic fenestration",
+    "Microsurgical fenestration"
+  ],
+  "aliases": [
+    "intracranial arachnoid cyst",
+    "spinal arachnoid cyst",
+    "leptomeningeal cyst"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Neurosurgery",
+  "specialty": "Neurosurgery / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "A Comprehensive Review of Arachnoid Cysts. Cureus, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Benign pocket of cerebrospinal fluid within the arachnoid, usually present from birth",
+      "Found in about 1 to 2 percent of people, more often in males, and usually by chance on a scan",
+      "Half or more lie in the Sylvian fissure",
+      "Between 80 and 90 percent stay the same size; enlargement is mostly in younger patients",
+      "Diffusion MRI separates it from an epidermoid cyst"
+    ],
+    "pathophysiology": "The arachnoid splits or duplicates during development and fluid collects between its layers. A one-way valve effect, osmotic gradients or small bleeds may explain those that grow. A minority follow injury, infection or surgery. Links with neurofibromatosis type 1 and Marfan syndrome are reported.",
+    "additionalDifferentials": [
+      "Epidermoid cyst: High signal on diffusion imaging",
+      "Porencephalic cyst",
+      "Cystic tumour",
+      "Tarlov cyst or meningeal diverticulum: Considered in the spine"
+    ],
+    "additionalInvestigations": [
+      "MRI: Well-defined, non-enhancing lesion with the same signal as cerebrospinal fluid on every sequence",
+      "Diffusion-weighted MRI: No restricted diffusion",
+      "Cine phase-contrast MRI: Shows whether the cyst communicates with the subarachnoid space",
+      "CT: Low-density lesion without enhancement; less sensitive",
+      "EEG: When seizures occur"
+    ],
+    "redFlags": [
+      "Headache with vomiting or papilloedema",
+      "New neurological deficit",
+      "Worsening after a minor head injury, suggesting rupture or bleeding",
+      "Limb weakness or sphincter change with a spinal cyst"
+    ],
+    "prognosis": "Excellent for most, who never need treatment. After surgery 73 to 82 percent report improvement, and 10 to 30 percent recur.",
+    "pitfalls": [
+      "Blaming common headache on an incidental cyst",
+      "Operating on a stable cyst without symptoms",
+      "Missing subdural bleeding after minor trauma"
+    ],
+    "management": [
+      "Observation: For cysts without symptoms; repeat MRI at 6 to 12 months, then less often if stable",
+      "Treat seizures: Antiseizure medicine first",
+      "Surgery: For hydrocephalus, resistant seizures, rupture or bleeding, cord compression or clear cognitive effect",
+      "Endoscopic fenestration: Less invasive, with more recurrence",
+      "Microsurgical fenestration: Less recurrence, with more morbidity",
+      "Cystoperitoneal shunt: When fenestration is not possible; carries shunt risks"
+    ],
+    "references": [
+      "A Comprehensive Review of Arachnoid Cysts. Cureus, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12151136/"
+    ],
+    "crossLinks": [
+      "marfan_syndrome",
+      "subdural"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "A Comprehensive Review of Arachnoid Cysts. Cureus, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12151136/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "arachnoid_cyst-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Well-defined, non-enhancing lesion with the same signal as cerebrospinal fluid on every sequence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diffusion-weighted MRI",
+          "cells": [
+            {
+              "text": "No restricted diffusion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cine phase-contrast MRI",
+          "cells": [
+            {
+              "text": "Shows whether the cyst communicates with the subarachnoid space"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Low-density lesion without enhancement; less sensitive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "When seizures occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "arachnoid_cyst-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Epidermoid cyst",
+          "cells": [
+            {
+              "text": "High signal on diffusion imaging"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tarlov cyst or meningeal diverticulum",
+          "cells": [
+            {
+              "text": "Considered in the spine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "arachnoid_cyst-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Observation",
+          "cells": [
+            {
+              "text": "For cysts without symptoms; repeat MRI at 6 to 12 months, then less often if stable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat seizures",
+          "cells": [
+            {
+              "text": "Antiseizure medicine first"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "For hydrocephalus, resistant seizures, rupture or bleeding, cord compression or clear cognitive effect"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopic fenestration",
+          "cells": [
+            {
+              "text": "Less invasive, with more recurrence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Microsurgical fenestration",
+          "cells": [
+            {
+              "text": "Less recurrence, with more morbidity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cystoperitoneal shunt",
+          "cells": [
+            {
+              "text": "When fenestration is not possible; carries shunt risks"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "id": "abdominal_tuberculosis",
+  "name": "Abdominal tuberculosis",
+  "hyTerms": [
+    "Ascitic fluid",
+    "Colonoscopy with multiple biopsies",
+    "Histology, acid-fast stain, culture and molecular testing",
+    "CT or ultrasound abdomen",
+    "Image-guided or endoscopic biopsy of nodes or omentum",
+    "Chest radiograph and HIV test",
+    "Crohn disease",
+    "Ovarian cancer",
+    "Colonic cancer or lymphoma",
+    "Cirrhotic ascites",
+    "Combination anti-tuberculosis treatment",
+    "Monitor response and liver function",
+    "Drug-resistant disease",
+    "Surgery"
+  ],
+  "aliases": [
+    "abdominal TB",
+    "intestinal TB",
+    "intestinal tuberculosis",
+    "tuberculous peritonitis",
+    "peritoneal tuberculosis",
+    "ileocaecal tuberculosis",
+    "tuberculous ascites",
+    "gastrointestinal tuberculosis"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Infectious disease",
+  "specialty": "Gastroenterology / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Index-TB Guidelines: Guidelines on extrapulmonary tuberculosis for India. Indian Journal of Medical Research, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tuberculosis of the peritoneum, bowel, abdominal nodes or solid organs; the peritoneum, nodes and ileocaecal region are affected most",
+      "In an Indian series of 58 adults, pain was present in about 62 percent and fever and distension in 43 percent each; only about 40 percent had constitutional symptoms",
+      "Ascitic fluid is typically lymphocytic with high protein, a low serum-ascites albumin gradient and raised adenosine deaminase",
+      "Intestinal disease can look almost identical to Crohn disease",
+      "Peritoneal disease with ascites, omental thickening and raised CA-125 can be mistaken for ovarian cancer"
+    ],
+    "pathophysiology": "Mycobacterium tuberculosis causes ulcers, nodules, thickening and strictures in the bowel, most often around the ileocaecal valve, and seeds the peritoneum and lymph nodes. Healing with fibrosis can narrow the bowel and cause obstruction.",
+    "additionalDifferentials": [
+      "Crohn disease: Aphthous ulcers with normal mucosa between, skip lesions and cobblestoning",
+      "Ovarian cancer: Ascites and omental cake with raised CA-125; histology decides",
+      "Colonic cancer or lymphoma: Histology decides",
+      "Cirrhotic ascites: High serum-ascites albumin gradient"
+    ],
+    "additionalInvestigations": [
+      "Ascitic fluid: Lymphocytes, high protein, low serum-ascites albumin gradient; adenosine deaminase above 32 U/L was used in the cited series",
+      "Colonoscopy with multiple biopsies: Circumferential ulcers, nodules, strictures and a deformed or gaping ileocaecal valve",
+      "Histology, acid-fast stain, culture and molecular testing: Confirms disease and detects drug resistance",
+      "CT or ultrasound abdomen: Ascites, nodes, omental disease and bowel thickening",
+      "Image-guided or endoscopic biopsy of nodes or omentum: Gives tissue when fluid is not diagnostic",
+      "Chest radiograph and HIV test"
+    ],
+    "redFlags": [
+      "Bowel obstruction",
+      "Peritonitis suggesting perforation",
+      "Jaundice or vomiting on treatment",
+      "No improvement on treatment: reconsider Crohn disease, cancer or drug resistance"
+    ],
+    "prognosis": "Most recover with medicines: 91 percent had complete resolution in the cited series and 3 percent died, both with disseminated disease. Some strictures open with medical treatment, others need surgery.",
+    "pitfalls": [
+      "Starting immunosuppression for presumed Crohn disease before excluding tuberculosis",
+      "Operating for presumed ovarian cancer without tissue",
+      "Excluding tuberculosis because smear is negative or the chest film is clear",
+      "Not checking liver function: drug-induced hepatitis occurred in about 1 in 10"
+    ],
+    "management": [
+      "Combination anti-tuberculosis treatment: 2 months of isoniazid, rifampicin, pyrazinamide and ethambutol, then isoniazid and rifampicin for 4 months; follow current national guidance",
+      "Monitor response and liver function: At planned visits",
+      "Drug-resistant disease: Specialist regimen guided by sensitivity testing",
+      "Surgery: For obstruction, perforation or a stricture that does not respond",
+      "Notify and screen contacts: Under the national programme"
+    ],
+    "references": [
+      "Index-TB Guidelines: Guidelines on extrapulmonary tuberculosis for India. Indian Journal of Medical Research, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5663158/",
+      "Abdominal tuberculosis in Indians: Still very pertinent. Journal of Clinical Tuberculosis and Other Mycobacterial Diseases, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6830178/"
+    ],
+    "crossLinks": [
+      "PULMONARY_TB",
+      "DISSEMINATED_TB",
+      "ibd_flare",
+      "ovarian_cancer"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Index-TB Guidelines: Guidelines on extrapulmonary tuberculosis for India. Indian Journal of Medical Research, 2017",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5663158/"
+    },
+    {
+      "id": "c2",
+      "label": "Abdominal tuberculosis in Indians: Still very pertinent. Journal of Clinical Tuberculosis and Other Mycobacterial Diseases, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6830178/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "abdominal_tuberculosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ascitic fluid",
+          "cells": [
+            {
+              "text": "Lymphocytes, high protein, low serum-ascites albumin gradient; adenosine deaminase above 32 U/L was used in the cited series"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Colonoscopy with multiple biopsies",
+          "cells": [
+            {
+              "text": "Circumferential ulcers, nodules, strictures and a deformed or gaping ileocaecal valve"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Histology, acid-fast stain, culture and molecular testing",
+          "cells": [
+            {
+              "text": "Confirms disease and detects drug resistance"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "CT or ultrasound abdomen",
+          "cells": [
+            {
+              "text": "Ascites, nodes, omental disease and bowel thickening"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Image-guided or endoscopic biopsy of nodes or omentum",
+          "cells": [
+            {
+              "text": "Gives tissue when fluid is not diagnostic"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "abdominal_tuberculosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Crohn disease",
+          "cells": [
+            {
+              "text": "Aphthous ulcers with normal mucosa between, skip lesions and cobblestoning"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Ovarian cancer",
+          "cells": [
+            {
+              "text": "Ascites and omental cake with raised CA-125; histology decides"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Colonic cancer or lymphoma",
+          "cells": [
+            {
+              "text": "Histology decides"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Cirrhotic ascites",
+          "cells": [
+            {
+              "text": "High serum-ascites albumin gradient"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "abdominal_tuberculosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Combination anti-tuberculosis treatment",
+          "cells": [
+            {
+              "text": "2 months of isoniazid, rifampicin, pyrazinamide and ethambutol, then isoniazid and rifampicin for 4 months; follow current national guidance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Monitor response and liver function",
+          "cells": [
+            {
+              "text": "At planned visits"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Drug-resistant disease",
+          "cells": [
+            {
+              "text": "Specialist regimen guided by sensitivity testing"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "For obstruction, perforation or a stricture that does not respond"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Notify and screen contacts",
+          "cells": [
+            {
+              "text": "Under the national programme"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

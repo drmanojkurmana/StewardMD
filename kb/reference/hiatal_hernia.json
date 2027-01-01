@@ -1,0 +1,238 @@
+{
+  "id": "hiatal_hernia",
+  "name": "Hiatal hernia",
+  "hyTerms": [
+    "Barium swallow",
+    "Upper endoscopy",
+    "High-resolution manometry",
+    "pH testing",
+    "CT",
+    "Full blood count and iron studies",
+    "Cardiac chest pain",
+    "Peptic ulcer disease",
+    "Achalasia and other motility disorders",
+    "Weight loss, raised bed head and no late meals",
+    "Proton pump inhibitor",
+    "Watchful waiting",
+    "Laparoscopic repair with fundoplication",
+    "Mesh"
+  ],
+  "aliases": [
+    "hiatus hernia",
+    "sliding hiatal hernia",
+    "paraesophageal hernia",
+    "paraoesophageal hernia",
+    "rolling hiatus hernia"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology / Surgery",
+  "specialty": "Gastroenterology / General Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "SAGES Guidelines for the Surgical Treatment of Hiatal Hernias",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Part of the stomach passes through the diaphragmatic hiatus into the chest",
+      "Type I (sliding) makes up more than 90 percent and is closely linked to reflux",
+      "Types II to IV are paraoesophageal and carry a risk of obstruction, volvulus and ischaemia",
+      "Excess weight and older age are the main risk factors",
+      "A large hernia can cause iron-deficiency anaemia, breathlessness or exercise intolerance without heartburn"
+    ],
+    "pathophysiology": "In type I the gastro-oesophageal junction moves above the hiatus and reflux is common. In type II the junction stays in place while the fundus herniates. Type III combines both, and type IV contains another organ as well. A stomach that rotates in the chest can obstruct or lose its blood supply.",
+    "additionalDifferentials": [
+      "Cardiac chest pain",
+      "Peptic ulcer disease",
+      "Achalasia and other motility disorders"
+    ],
+    "additionalInvestigations": [
+      "Barium swallow: Shows size and type; displacement above 2 cm is diagnostic",
+      "Upper endoscopy: Oesophagitis, Barrett's oesophagus and Cameron ulcers",
+      "High-resolution manometry: Separation of sphincter and diaphragm of 2 cm or more; assesses motility before surgery",
+      "pH testing: Documents acid reflux",
+      "CT: For suspected volvulus or perforation",
+      "Full blood count and iron studies: Iron deficiency from a large hernia"
+    ],
+    "redFlags": [
+      "Severe chest or upper abdominal pain with retching, or inability to swallow: possible gastric volvulus",
+      "Gastrointestinal bleeding or iron-deficiency anaemia",
+      "Progressive dysphagia",
+      "Weight loss"
+    ],
+    "prognosis": "Most sliding hernias are controlled with reflux treatment. Paraoesophageal hernias respond poorly to medicines. Recurrence after repair is well recognised, and short-term benefit from biological mesh was lost on longer follow-up.",
+    "pitfalls": [
+      "Repairing a sliding hernia in a person without reflux",
+      "Calling a paraoesophageal hernia symptom-free without asking about breathlessness and anaemia",
+      "Refusing surgery on age alone"
+    ],
+    "management": [
+      "Weight loss, raised bed head and no late meals: First step for reflux",
+      "Proton pump inhibitor: 8-week course, then the lowest effective dose",
+      "Watchful waiting: Reasonable for a truly symptom-free paraoesophageal hernia if the patient accepts the risk of volvulus",
+      "Laparoscopic repair with fundoplication: For symptomatic paraoesophageal hernia and for reflux that persists despite treatment; partial wrap if motility is poor",
+      "Mesh: No recommendation for or against; decide jointly",
+      "Emergency surgery: For obstruction, volvulus or ischaemia"
+    ],
+    "references": [
+      "SAGES Guidelines for the Surgical Treatment of Hiatal Hernias. https://www.sages.org/publications/guidelines/guidelines-for-the-surgical-treatment-of-hiatal-hernias/",
+      "The management of hiatal hernia: an update on diagnosis and treatment. Medicine and Pharmacy Reports, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6853045/"
+    ],
+    "crossLinks": [
+      "gerd_chest",
+      "gastric_volvulus"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "SAGES Guidelines for the Surgical Treatment of Hiatal Hernias",
+      "kind": "web",
+      "url": "https://www.sages.org/publications/guidelines/guidelines-for-the-surgical-treatment-of-hiatal-hernias/"
+    },
+    {
+      "id": "c2",
+      "label": "The management of hiatal hernia: an update on diagnosis and treatment. Medicine and Pharmacy Reports, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6853045/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hiatal_hernia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Barium swallow",
+          "cells": [
+            {
+              "text": "Shows size and type; displacement above 2 cm is diagnostic"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Upper endoscopy",
+          "cells": [
+            {
+              "text": "Oesophagitis, Barrett's oesophagus and Cameron ulcers"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "High-resolution manometry",
+          "cells": [
+            {
+              "text": "Separation of sphincter and diaphragm of 2 cm or more; assesses motility before surgery"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "pH testing",
+          "cells": [
+            {
+              "text": "Documents acid reflux"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "For suspected volvulus or perforation"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Full blood count and iron studies",
+          "cells": [
+            {
+              "text": "Iron deficiency from a large hernia"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "hiatal_hernia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Weight loss, raised bed head and no late meals",
+          "cells": [
+            {
+              "text": "First step for reflux"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Proton pump inhibitor",
+          "cells": [
+            {
+              "text": "8-week course, then the lowest effective dose"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Watchful waiting",
+          "cells": [
+            {
+              "text": "Reasonable for a truly symptom-free paraoesophageal hernia if the patient accepts the risk of volvulus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laparoscopic repair with fundoplication",
+          "cells": [
+            {
+              "text": "For symptomatic paraoesophageal hernia and for reflux that persists despite treatment; partial wrap if motility is poor"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mesh",
+          "cells": [
+            {
+              "text": "No recommendation for or against; decide jointly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Emergency surgery",
+          "cells": [
+            {
+              "text": "For obstruction, volvulus or ischaemia"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "id": "ortner_syndrome",
+  "name": "Ortner syndrome (cardiovocal syndrome)",
+  "hyTerms": [
+    "Laryngoscopy",
+    "Contrast CT of neck and chest",
+    "Chest radiograph",
+    "Echocardiography",
+    "ECG",
+    "Lung cancer involving the nerve",
+    "Laryngeal cancer",
+    "Laryngeal tuberculosis",
+    "Idiopathic vocal cord palsy",
+    "Treat the cause",
+    "Urgent vascular or cardiothoracic referral",
+    "Voice rehabilitation",
+    "Vocal cord medialisation or thyroplasty",
+    "Conservative care"
+  ],
+  "aliases": [
+    "Ortner's syndrome",
+    "cardiovocal syndrome",
+    "cardiovascular vocal cord palsy",
+    "left recurrent laryngeal nerve palsy of cardiac origin"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular / ENT",
+  "specialty": "Cardiology / ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ortner's syndrome: a systematic review of presentation, diagnosis and management. Intractable & Rare Diseases Research, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Hoarseness from left recurrent laryngeal nerve palsy caused by heart or great vessel disease",
+      "First described in 1897 with severe mitral stenosis; thoracic aortic aneurysm is now the leading association (41 percent of a 117-patient review), followed by pulmonary hypertension (35 percent)",
+      "The left nerve is vulnerable because it loops under the aortic arch beside the ligamentum arteriosum",
+      "New hoarseness with a known or possible thoracic aneurysm may warn of impending rupture",
+      "Voice improved in about 85 percent of patients who had surgery for the cause"
+    ],
+    "pathophysiology": "The left recurrent laryngeal nerve hooks around the aortic arch at the ligamentum arteriosum and can be squeezed between the aorta and the pulmonary artery. Aneurysm or dissection of the aorta, a dilated pulmonary artery from pulmonary hypertension, and an enlarged left atrium from mitral disease can all compress or stretch it. The left vocal cord then stops moving and the voice becomes hoarse.",
+    "additionalDifferentials": [
+      "Lung cancer involving the nerve: The commonest cause of unilateral palsy in one prospective series, 43 percent",
+      "Laryngeal cancer",
+      "Laryngeal tuberculosis",
+      "Idiopathic vocal cord palsy"
+    ],
+    "additionalInvestigations": [
+      "Laryngoscopy: Left vocal cord palsy",
+      "Contrast CT of neck and chest: Aneurysm, dissection, dilated pulmonary artery or a mass along the nerve",
+      "Chest radiograph: Wide mediastinum, cardiomegaly or prominent pulmonary artery",
+      "Echocardiography: Mitral valve disease, left atrial size, pulmonary pressure and ventricular function",
+      "ECG: Abnormal in about a third"
+    ],
+    "redFlags": [
+      "Hoarseness with chest or back pain, suggesting aortic dissection or aneurysm expansion",
+      "Haemoptysis",
+      "Dysphagia alongside hoarseness",
+      "Breathlessness with signs of pulmonary hypertension or heart failure"
+    ],
+    "prognosis": "Often reversible if the cause is treated early; recovery depends on how long and how severely the nerve has been compressed. Hoarseness linked to an aneurysm can precede rupture.",
+    "pitfalls": [
+      "Labelling hoarseness as laryngitis in a patient with heart disease",
+      "Stopping after laryngoscopy without imaging the chest",
+      "Assuming mitral stenosis when aneurysm is now more common"
+    ],
+    "management": [
+      "Treat the cause: Open or endovascular aortic repair, valve treatment, closure of a septal defect or treatment of pulmonary hypertension",
+      "Urgent vascular or cardiothoracic referral: When an aneurysm or dissection is found",
+      "Voice rehabilitation: Favoured over observation alone in one report",
+      "Vocal cord medialisation or thyroplasty: For persistent palsy",
+      "Conservative care: Used in about a third of reported patients when surgery was unsuitable or declined"
+    ],
+    "references": [
+      "Ortner's syndrome: a systematic review of presentation, diagnosis and management. Intractable & Rare Diseases Research, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10468413/",
+      "A Rare Cause of Ortner's Syndrome and a Case-Based Review of Literature. Indian Journal of Otolaryngology and Head & Neck Surgery, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8013204/"
+    ],
+    "crossLinks": [
+      "mitral_stenosis",
+      "aortic_dissection",
+      "aaa",
+      "thoracic_aortic_aneurysm",
+      "vocal_cord_paralysis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ortner's syndrome: a systematic review of presentation, diagnosis and management. Intractable & Rare Diseases Research, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10468413/"
+    },
+    {
+      "id": "c2",
+      "label": "A Rare Cause of Ortner's Syndrome and a Case-Based Review of Literature. Indian Journal of Otolaryngology and Head & Neck Surgery, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8013204/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ortner_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Laryngoscopy",
+          "cells": [
+            {
+              "text": "Left vocal cord palsy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Contrast CT of neck and chest",
+          "cells": [
+            {
+              "text": "Aneurysm, dissection, dilated pulmonary artery or a mass along the nerve"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "Wide mediastinum, cardiomegaly or prominent pulmonary artery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiography",
+          "cells": [
+            {
+              "text": "Mitral valve disease, left atrial size, pulmonary pressure and ventricular function"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Abnormal in about a third"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ortner_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Lung cancer involving the nerve",
+          "cells": [
+            {
+              "text": "The commonest cause of unilateral palsy in one prospective series, 43 percent"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "ortner_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Open or endovascular aortic repair, valve treatment, closure of a septal defect or treatment of pulmonary hypertension"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent vascular or cardiothoracic referral",
+          "cells": [
+            {
+              "text": "When an aneurysm or dissection is found"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Voice rehabilitation",
+          "cells": [
+            {
+              "text": "Favoured over observation alone in one report"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Vocal cord medialisation or thyroplasty",
+          "cells": [
+            {
+              "text": "For persistent palsy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Conservative care",
+          "cells": [
+            {
+              "text": "Used in about a third of reported patients when surgery was unsuitable or declined"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

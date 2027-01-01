@@ -1,0 +1,240 @@
+{
+  "id": "alice_in_wonderland_syndrome",
+  "name": "Alice in Wonderland syndrome",
+  "hyTerms": [
+    "Blood tests",
+    "EEG",
+    "MRI brain",
+    "CSF examination",
+    "Hallucinations",
+    "Migraine aura",
+    "Focal epilepsy",
+    "Stroke or tumour in the posterior cortex",
+    "Hallucinogen persisting perception disorder",
+    "Primary psychiatric disorder",
+    "Explain and reassure",
+    "Treat the cause",
+    "Avoid routine antipsychotics",
+    "Follow-up"
+  ],
+  "aliases": [
+    "AIWS",
+    "Todd syndrome",
+    "Lilliputian perception"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Alice in Wonderland syndrome: a systematic review. Neurology: Clinical Practice, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Brief distortions of how size, shape, distance, the body or time are perceived; the person is not hallucinating",
+      "Objects looking too small (micropsia, 59 percent) or too large (macropsia, 45 percent) are the commonest complaints in reported cases",
+      "Most reported patients are under 18. Infection, especially Epstein-Barr virus, is a leading cause in children; migraine is the leading cause in adults",
+      "Episodes usually last minutes to days",
+      "Brief micropsia or macropsia is common in healthy teenagers, about 6 percent in one survey",
+      "It has no agreed diagnostic criteria and is not listed in ICD-10 or DSM-5"
+    ],
+    "pathophysiology": "Most cases are thought to arise from disturbed function in cortical areas that build visual and body perception. Visual distortion points to the occipital visual areas and body distortion to the junction of the temporal, parietal and occipital lobes. Usually no structural lesion is found.",
+    "additionalDifferentials": [
+      "Hallucinations: Something is perceived that is not there, whereas here a real object is distorted",
+      "Migraine aura: A cause as well as a mimic",
+      "Focal epilepsy",
+      "Stroke or tumour in the posterior cortex",
+      "Hallucinogen persisting perception disorder: History of hallucinogen use",
+      "Primary psychiatric disorder"
+    ],
+    "additionalInvestigations": [
+      "Blood tests: Look for infection, including Epstein-Barr virus",
+      "EEG: Looks for epilepsy",
+      "MRI brain: Usually normal; excludes a focal lesion",
+      "CSF examination: If encephalitis is suspected"
+    ],
+    "redFlags": [
+      "Fever, drowsiness or confusion suggesting encephalitis",
+      "Any focal neurological deficit",
+      "Seizure",
+      "First episode in an older adult"
+    ],
+    "prognosis": "Full remission was reported in about 47 percent and partial or temporary remission in 11 percent. Symptoms tend to recur when the cause is migraine or epilepsy. Some patients later develop migraine.",
+    "pitfalls": [
+      "Mistaking perceptual distortion for psychosis",
+      "Starting antipsychotics, which are rarely helpful and may worsen distortion",
+      "Omitting a medication and substance history"
+    ],
+    "management": [
+      "Explain and reassure: Enough on its own in about half of clinical cases",
+      "Treat the cause: Migraine prevention, antiseizure medicine or treatment of infection as indicated",
+      "Avoid routine antipsychotics: Marginal benefit and possible worsening",
+      "Follow-up: Watch for migraine or epilepsy declaring itself"
+    ],
+    "references": [
+      "Alice in Wonderland syndrome: a systematic review. Neurology: Clinical Practice, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC4909520/",
+      "Alice in Wonderland Syndrome: A Clinical and Pathophysiological Review, 2016 (PMC5223006). https://pmc.ncbi.nlm.nih.gov/articles/PMC5223006/"
+    ],
+    "crossLinks": [
+      "migraine",
+      "seizure_epilepsy",
+      "infectious_mononucleosis",
+      "ENCEPHALITIS"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Alice in Wonderland syndrome: a systematic review. Neurology: Clinical Practice, 2016",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4909520/"
+    },
+    {
+      "id": "c2",
+      "label": "Alice in Wonderland Syndrome: A Clinical and Pathophysiological Review, 2016 (PMC5223006)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5223006/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "alice_in_wonderland_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood tests",
+          "cells": [
+            {
+              "text": "Look for infection, including Epstein-Barr virus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Looks for epilepsy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Usually normal; excludes a focal lesion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CSF examination",
+          "cells": [
+            {
+              "text": "If encephalitis is suspected"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "alice_in_wonderland_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Hallucinations",
+          "cells": [
+            {
+              "text": "Something is perceived that is not there, whereas here a real object is distorted"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Migraine aura",
+          "cells": [
+            {
+              "text": "A cause as well as a mimic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hallucinogen persisting perception disorder",
+          "cells": [
+            {
+              "text": "History of hallucinogen use"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alice_in_wonderland_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain and reassure",
+          "cells": [
+            {
+              "text": "Enough on its own in about half of clinical cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Migraine prevention, antiseizure medicine or treatment of infection as indicated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid routine antipsychotics",
+          "cells": [
+            {
+              "text": "Marginal benefit and possible worsening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Watch for migraine or epilepsy declaring itself"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

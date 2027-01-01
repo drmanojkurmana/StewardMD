@@ -1,0 +1,253 @@
+{
+  "id": "primary_amoebic_meningoencephalitis",
+  "name": "Primary amoebic meningoencephalitis (Naegleria fowleri)",
+  "hyTerms": [
+    "Lumbar puncture",
+    "Microscopy of fresh CSF and Giemsa or trichrome stain",
+    "Reference laboratory testing",
+    "MRI or CT brain",
+    "Bacterial meningitis",
+    "Viral encephalitis",
+    "Granulomatous amoebic encephalitis",
+    "Conventional amphotericin B",
+    "Add azithromycin, posaconazole, rifampicin and miltefosine",
+    "Dexamethasone",
+    "Control intracranial pressure",
+    "Call the national reference centre early",
+    "Prevention"
+  ],
+  "aliases": [
+    "PAM",
+    "primary amebic meningoencephalitis",
+    "Naegleria fowleri infection",
+    "brain-eating amoeba infection",
+    "Naegleria meningoencephalitis"
+  ],
+  "class": "infective",
+  "system": "Nervous system / Infection",
+  "specialty": "Infectious Diseases / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Clinical Care of Naegleria fowleri Infection. CDC (reviewed 6 November 2026)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Rapidly fatal infection of the brain caused by Naegleria fowleri, which enters through the nose with warm fresh water",
+      "Suspect it in meningitis with a recent history of swimming, diving or nasal rinsing with untreated water",
+      "Symptoms usually begin 2 to 8 days after exposure, sometimes within 24 hours",
+      "Early illness mimics bacterial meningitis, and CSF shows many neutrophils and may be blood-stained",
+      "Swallowing contaminated water does not cause it",
+      "Start combination treatment on suspicion: survivors are few and all received several drugs"
+    ],
+    "pathophysiology": "Water forced into the nose carries the amoeba to the nasal lining. It attaches, follows the olfactory nerve through the cribriform plate and reaches the olfactory bulbs and brain. Haemorrhagic necrosis of the olfactory bulbs and cortex follows, with a fast rise in intracranial pressure that is closely linked to death. The cribriform plate is more porous in children and young adults.",
+    "additionalDifferentials": [
+      "Bacterial meningitis: Same early picture; water exposure and amoebae in CSF point to PAM",
+      "Viral encephalitis",
+      "Granulomatous amoebic encephalitis"
+    ],
+    "additionalInvestigations": [
+      "Lumbar puncture: Very high neutrophil count, grey to red fluid and high opening pressure",
+      "Microscopy of fresh CSF and Giemsa or trichrome stain: Trophozoites; tell the laboratory what you suspect",
+      "Reference laboratory testing: Arrange urgently; CDC and national centres advise on specimens",
+      "MRI or CT brain: Abnormalities in several regions including the midbrain and subarachnoid space"
+    ],
+    "redFlags": [
+      "Meningitis after freshwater exposure",
+      "Bacterial-type CSF with no bacteria seen",
+      "Seizure, confusion or coma",
+      "Cranial nerve signs or loss of balance"
+    ],
+    "prognosis": "Nearly always fatal, usually 1 to 18 days after symptoms start. CDC lists five documented survivors in North America as of November 2026; one of the two 2013 survivors in the United States was left with brain damage.",
+    "pitfalls": [
+      "Not asking about water exposure or nasal rinsing",
+      "Stopping the search when Gram stain and culture are negative",
+      "Waiting for confirmation before treating",
+      "Choosing liposomal amphotericin B: CDC prefers the conventional form"
+    ],
+    "management": [
+      "Conventional amphotericin B: Intravenous and intrathecal, as in the CDC regimen",
+      "Add azithromycin, posaconazole, rifampicin and miltefosine: CDC recommends a combination; follow its current dosing table",
+      "Dexamethasone: Part of the CDC regimen",
+      "Control intracranial pressure: Intensive care with neurosurgical advice",
+      "Call the national reference centre early: For testing and drug supply",
+      "Prevention: Keep the head out of warm fresh water or use a nose clip; rinse the nose only with sterile, distilled, filtered or boiled water"
+    ],
+    "references": [
+      "Clinical Care of Naegleria fowleri Infection. CDC (reviewed 6 November 2026). https://www.cdc.gov/naegleria/hcp/clinical-care/index.html",
+      "Clinical Features of Naegleria fowleri Infection. CDC (updated 10 November 2026). https://www.cdc.gov/naegleria/hcp/clinical-signs/index.html",
+      "Naegleria fowleri Infections. CDC (reviewed 16 November 2026). https://www.cdc.gov/naegleria/about/index.html",
+      "Naegleria fowleri: Pathogenesis, Diagnosis, and Treatment Options. Antimicrobial Agents and Chemotherapy, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4604384/"
+    ],
+    "crossLinks": [
+      "acute_meningitis",
+      "amoebiasis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Clinical Care of Naegleria fowleri Infection. CDC (reviewed 6 November 2026)",
+      "kind": "web",
+      "url": "https://www.cdc.gov/naegleria/hcp/clinical-care/index.html"
+    },
+    {
+      "id": "c2",
+      "label": "Clinical Features of Naegleria fowleri Infection. CDC (updated 10 November 2026)",
+      "kind": "web",
+      "url": "https://www.cdc.gov/naegleria/hcp/clinical-signs/index.html"
+    },
+    {
+      "id": "c3",
+      "label": "Naegleria fowleri Infections. CDC (reviewed 16 November 2026)",
+      "kind": "web",
+      "url": "https://www.cdc.gov/naegleria/about/index.html"
+    },
+    {
+      "id": "c4",
+      "label": "Naegleria fowleri: Pathogenesis, Diagnosis, and Treatment Options. Antimicrobial Agents and Chemotherapy, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4604384/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "primary_amoebic_meningoencephalitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Lumbar puncture",
+          "cells": [
+            {
+              "text": "Very high neutrophil count, grey to red fluid and high opening pressure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Microscopy of fresh CSF and Giemsa or trichrome stain",
+          "cells": [
+            {
+              "text": "Trophozoites; tell the laboratory what you suspect"
+            }
+          ],
+          "cite": "c4"
+        },
+        {
+          "parameter": "Reference laboratory testing",
+          "cells": [
+            {
+              "text": "Arrange urgently; CDC and national centres advise on specimens"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI or CT brain",
+          "cells": [
+            {
+              "text": "Abnormalities in several regions including the midbrain and subarachnoid space"
+            }
+          ],
+          "cite": "c4"
+        }
+      ]
+    },
+    {
+      "id": "primary_amoebic_meningoencephalitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Bacterial meningitis",
+          "cells": [
+            {
+              "text": "Same early picture; water exposure and amoebae in CSF point to PAM"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "primary_amoebic_meningoencephalitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Conventional amphotericin B",
+          "cells": [
+            {
+              "text": "Intravenous and intrathecal, as in the CDC regimen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Add azithromycin, posaconazole, rifampicin and miltefosine",
+          "cells": [
+            {
+              "text": "CDC recommends a combination; follow its current dosing table"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dexamethasone",
+          "cells": [
+            {
+              "text": "Part of the CDC regimen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Control intracranial pressure",
+          "cells": [
+            {
+              "text": "Intensive care with neurosurgical advice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Call the national reference centre early",
+          "cells": [
+            {
+              "text": "For testing and drug supply"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Keep the head out of warm fresh water or use a nose clip; rinse the nose only with sterile, distilled, filtered or boiled water"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

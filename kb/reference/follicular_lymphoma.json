@@ -1,0 +1,279 @@
+{
+  "id": "follicular_lymphoma",
+  "name": "Follicular lymphoma",
+  "hyTerms": [
+    "Excisional lymph node biopsy",
+    "PET-CT",
+    "Bone marrow biopsy",
+    "HIV, hepatitis B and hepatitis C serology",
+    "FLIPI or related index",
+    "Aggressive B-cell lymphoma or transformed disease",
+    "Duodenal-type and paediatric-type follicular lymphoma",
+    "Reactive lymph node enlargement",
+    "Localised, low burden",
+    "Advanced, no symptoms, low burden",
+    "When to start treatment",
+    "High burden",
+    "Maintenance",
+    "Relapse"
+  ],
+  "aliases": [
+    "FL",
+    "follicular non-Hodgkin lymphoma",
+    "follicular centre lymphoma"
+  ],
+  "class": "non_infective",
+  "system": "Haematology / Oncology",
+  "specialty": "Haemato-oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Newly diagnosed and relapsed follicular lymphoma: EHA Clinical Practice Guidelines. HemaSphere, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Second commonest non-Hodgkin lymphoma in Western countries and the commonest indolent type (about 70 percent)",
+      "Usually affects people in their 60s; median survival from diagnosis probably exceeds 20 years",
+      "About 85 percent carry t(14;18), which drives overexpression of BCL2",
+      "An excision biopsy of a node is the standard test; fine-needle aspiration is discouraged",
+      "Advanced disease without symptoms and with low tumour burden can be safely observed",
+      "Progression within 2 years of treatment marks a high-risk group, and transformation to aggressive lymphoma must be ruled out by biopsy"
+    ],
+    "pathophysiology": "A malignancy of germinal-centre B cells. The t(14;18) translocation places BCL2 under abnormal control, so cells resist normal death and accumulate slowly. Further changes, often in epigenetic genes such as KMT2D, CREBBP and EZH2, are common but do not yet guide routine care. Some cases transform to an aggressive lymphoma.",
+    "additionalDifferentials": [
+      "Aggressive B-cell lymphoma or transformed disease: Fast growth, raised LDH or very high PET uptake; needs biopsy",
+      "Duodenal-type and paediatric-type follicular lymphoma: Related variants with an indolent course",
+      "Reactive lymph node enlargement"
+    ],
+    "additionalInvestigations": [
+      "Excisional lymph node biopsy: Follicular pattern on expert review; grade 3B (follicular large cell) is treated as aggressive lymphoma",
+      "PET-CT: Preferred for staging; high uptake should prompt a biopsy, since PET alone cannot prove transformation",
+      "Bone marrow biopsy: Confirms true stage I or II disease; may be omitted in clear stage III or IV without unexplained cytopenia",
+      "Full blood count, biochemistry, LDH, beta-2 microglobulin and immunoglobulins: Burden, marrow involvement and prognosis",
+      "HIV, hepatitis B and hepatitis C serology: Before treatment",
+      "FLIPI or related index: Estimates prognosis"
+    ],
+    "redFlags": [
+      "Rapid growth of one site or a rising LDH",
+      "Fever, night sweats or weight loss",
+      "Compression of an organ or symptomatic effusion",
+      "Haemoglobin below 10 g/dL or platelets below 100 from marrow or spleen involvement"
+    ],
+    "prognosis": "Many patients live as long as people of the same age without lymphoma. About 90 percent reach complete metabolic response after first treatment. Early progression after treatment is the most important adverse feature.",
+    "pitfalls": [
+      "Treating asymptomatic low-burden disease simply because it is stage IV",
+      "Relying on PET alone to diagnose transformation",
+      "Missing hepatitis B before anti-CD20 treatment",
+      "Not repeating the biopsy at relapse"
+    ],
+    "management": [
+      "Localised, low burden: Radiotherapy preferred; observation or rituximab are alternatives",
+      "Advanced, no symptoms, low burden: Active surveillance, or rituximab alone",
+      "When to start treatment: Node mass 7 cm or more, three or more sites of at least 3 cm, organ compression, symptomatic spleen or effusion, cytopenia, B symptoms or rapid progression",
+      "High burden: Rituximab or obinutuzumab with bendamustine, CHOP or CVP",
+      "Maintenance: Same anti-CD20 antibody after a response",
+      "Relapse: Repeat biopsy; lenalidomide with rituximab-based combinations for late relapse, treat early progression as aggressive disease",
+      "Third line and later: Bispecific antibodies or CAR-T cell therapy for suitable patients",
+      "Survivorship: Vaccination, infection prevention, cardiac monitoring and thyroid checks after neck radiotherapy"
+    ],
+    "references": [
+      "Newly diagnosed and relapsed follicular lymphoma: EHA Clinical Practice Guidelines. HemaSphere, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13680546/"
+    ],
+    "crossLinks": [
+      "non_hodgkin_lymphoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Newly diagnosed and relapsed follicular lymphoma: EHA Clinical Practice Guidelines. HemaSphere, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13680546/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "follicular_lymphoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Excisional lymph node biopsy",
+          "cells": [
+            {
+              "text": "Follicular pattern on expert review; grade 3B (follicular large cell) is treated as aggressive lymphoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PET-CT",
+          "cells": [
+            {
+              "text": "Preferred for staging; high uptake should prompt a biopsy, since PET alone cannot prove transformation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone marrow biopsy",
+          "cells": [
+            {
+              "text": "Confirms true stage I or II disease; may be omitted in clear stage III or IV without unexplained cytopenia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count, biochemistry, LDH, beta-2 microglobulin and immunoglobulins",
+          "cells": [
+            {
+              "text": "Burden, marrow involvement and prognosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HIV, hepatitis B and hepatitis C serology",
+          "cells": [
+            {
+              "text": "Before treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FLIPI or related index",
+          "cells": [
+            {
+              "text": "Estimates prognosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "follicular_lymphoma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Aggressive B-cell lymphoma or transformed disease",
+          "cells": [
+            {
+              "text": "Fast growth, raised LDH or very high PET uptake; needs biopsy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Duodenal-type and paediatric-type follicular lymphoma",
+          "cells": [
+            {
+              "text": "Related variants with an indolent course"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "follicular_lymphoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Localised, low burden",
+          "cells": [
+            {
+              "text": "Radiotherapy preferred; observation or rituximab are alternatives"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Advanced, no symptoms, low burden",
+          "cells": [
+            {
+              "text": "Active surveillance, or rituximab alone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "When to start treatment",
+          "cells": [
+            {
+              "text": "Node mass 7 cm or more, three or more sites of at least 3 cm, organ compression, symptomatic spleen or effusion, cytopenia, B symptoms or rapid progression"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High burden",
+          "cells": [
+            {
+              "text": "Rituximab or obinutuzumab with bendamustine, CHOP or CVP"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Maintenance",
+          "cells": [
+            {
+              "text": "Same anti-CD20 antibody after a response"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Relapse",
+          "cells": [
+            {
+              "text": "Repeat biopsy; lenalidomide with rituximab-based combinations for late relapse, treat early progression as aggressive disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Third line and later",
+          "cells": [
+            {
+              "text": "Bispecific antibodies or CAR-T cell therapy for suitable patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Survivorship",
+          "cells": [
+            {
+              "text": "Vaccination, infection prevention, cardiac monitoring and thyroid checks after neck radiotherapy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

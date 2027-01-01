@@ -1,0 +1,241 @@
+{
+  "id": "fragile_x_tremor_ataxia_syndrome",
+  "name": "Fragile X-associated tremor/ataxia syndrome",
+  "hyTerms": [
+    "FMR1 CGG repeat testing",
+    "MRI brain",
+    "Cognitive assessment",
+    "Sleep study",
+    "Parkinson disease",
+    "Neuronal intranuclear inclusion disease",
+    "Essential tremor",
+    "Multiple system atrophy",
+    "Spinocerebellar ataxia",
+    "Symptom treatment",
+    "Physiotherapy, occupational and speech therapy",
+    "Mental health care",
+    "Treat sleep apnoea",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "FXTAS",
+    "FMR1 premutation tremor ataxia"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Neurogenetics",
+  "specialty": "Neurology / Clinical Genetics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Comprehensive, multidisciplinary care for fragile X-associated tremor/ataxia syndrome, 2026 (PMC13043407)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Late-onset intention tremor and unsteady gait in a carrier of an FMR1 premutation (55 to 200 CGG repeats)",
+      "Risk in male carriers rises from about 40 percent in their 60s to 75 percent in their 80s; in female carriers it is about 20 percent",
+      "Parkinsonism, cognitive decline, anxiety and depression are common",
+      "Bright middle cerebellar peduncles on MRI are highly specific, and are seen in about 60 percent of affected men",
+      "Ask about a grandchild with fragile X syndrome and about early menopause in the family"
+    ],
+    "pathophysiology": "The premutation is a different disorder from fragile X syndrome, in which more than 200 repeats are present. In the premutation range the expanded gene damages nerve cells over many years, with inclusions in the brain and loss of white matter. The repeat can lengthen to a full mutation when passed on by a mother.",
+    "additionalDifferentials": [
+      "Parkinson disease: Commoner; lacks the FMR1 change, though both can coexist",
+      "Neuronal intranuclear inclusion disease: NOTCH2NLC testing",
+      "Essential tremor",
+      "Multiple system atrophy",
+      "Spinocerebellar ataxia"
+    ],
+    "additionalInvestigations": [
+      "FMR1 CGG repeat testing: 55 to 200 repeats",
+      "MRI brain: Bright middle cerebellar peduncles, splenium change (typical in women), atrophy and white matter disease",
+      "Cognitive assessment: Executive and memory decline",
+      "Sleep study: Sleep apnoea is worth treating"
+    ],
+    "redFlags": [
+      "Falls",
+      "Choking or dysphagia",
+      "Sudden decline with an infection",
+      "Suicidal thoughts"
+    ],
+    "prognosis": "Slowly progressive over years, usually earlier and faster in men. Infection can cause a sudden step down. No treatment alters the course.",
+    "pitfalls": [
+      "Diagnosing essential tremor or Parkinson disease without asking about the family",
+      "Ordering a fragile X test only in children",
+      "Using benzodiazepines or anticholinergics, which can worsen cognition and balance"
+    ],
+    "management": [
+      "Symptom treatment: Start centrally acting drugs at low dose",
+      "Physiotherapy, occupational and speech therapy: Falls prevention, swallowing and independence",
+      "Mental health care: Anxiety and depression may come before movement symptoms",
+      "Treat sleep apnoea: CPAP if confirmed",
+      "Genetic counselling: For the patient and at-risk relatives, including about primary ovarian insufficiency and fragile X syndrome in children",
+      "Advance care planning: Early, while the person can take part"
+    ],
+    "references": [
+      "Comprehensive, multidisciplinary care for fragile X-associated tremor/ataxia syndrome, 2026 (PMC13043407). https://pmc.ncbi.nlm.nih.gov/articles/PMC13043407/"
+    ],
+    "crossLinks": [
+      "fragile_x_syndrome",
+      "parkinsons_disease",
+      "essential_tremor",
+      "multiple_system_atrophy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Comprehensive, multidisciplinary care for fragile X-associated tremor/ataxia syndrome, 2026 (PMC13043407)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13043407/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fragile_x_tremor_ataxia_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "FMR1 CGG repeat testing",
+          "cells": [
+            {
+              "text": "55 to 200 repeats"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Bright middle cerebellar peduncles, splenium change (typical in women), atrophy and white matter disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive assessment",
+          "cells": [
+            {
+              "text": "Executive and memory decline"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sleep study",
+          "cells": [
+            {
+              "text": "Sleep apnoea is worth treating"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fragile_x_tremor_ataxia_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Parkinson disease",
+          "cells": [
+            {
+              "text": "Commoner; lacks the FMR1 change, though both can coexist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neuronal intranuclear inclusion disease",
+          "cells": [
+            {
+              "text": "NOTCH2NLC testing"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fragile_x_tremor_ataxia_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Symptom treatment",
+          "cells": [
+            {
+              "text": "Start centrally acting drugs at low dose"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Physiotherapy, occupational and speech therapy",
+          "cells": [
+            {
+              "text": "Falls prevention, swallowing and independence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mental health care",
+          "cells": [
+            {
+              "text": "Anxiety and depression may come before movement symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat sleep apnoea",
+          "cells": [
+            {
+              "text": "CPAP if confirmed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "For the patient and at-risk relatives, including about primary ovarian insufficiency and fragile X syndrome in children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Advance care planning",
+          "cells": [
+            {
+              "text": "Early, while the person can take part"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

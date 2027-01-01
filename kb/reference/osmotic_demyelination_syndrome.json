@@ -1,0 +1,257 @@
+{
+  "id": "osmotic_demyelination_syndrome",
+  "name": "Osmotic demyelination syndrome",
+  "hyTerms": [
+    "Serum sodium, repeated often during correction",
+    "Serum potassium",
+    "Urine output",
+    "MRI brain",
+    "CT head",
+    "Brainstem stroke",
+    "Persistent hyponatraemic encephalopathy",
+    "Wernicke encephalopathy",
+    "Prevention",
+    "Correct low potassium",
+    "If sodium is rising too fast",
+    "Supportive care",
+    "Rehabilitation",
+    "Unproven treatments"
+  ],
+  "aliases": [
+    "ODS",
+    "central pontine myelinolysis",
+    "CPM",
+    "extrapontine myelinolysis"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Metabolic",
+  "specialty": "Neurology / Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Central Pontine Myelinosis and Osmotic Demyelination Syndrome. Deutsches Arzteblatt International, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Loss of myelin in the pons, basal ganglia or thalamus, usually after chronic low sodium is corrected too fast",
+      "Two-phase course: the patient improves as sodium rises, then deteriorates 1 to 14 days later",
+      "Highest risk: sodium below 120 mmol/L for more than 48 hours, low potassium, malnutrition, alcohol excess and liver transplantation",
+      "References differ on the safe rate. A 2021 paper quotes guidelines as 8 to 10 mmol/L at most in the first 24 hours and 8 mmol/L a day after that; a 2019 review allows less than 12 mmol/L a day. The lower limit is the cautious choice, and extreme hyponatraemia needs slower correction still",
+      "A brisk water diuresis after saline or after stopping a thiazide is the usual reason for overshoot"
+    ],
+    "pathophysiology": "In chronic hyponatraemia brain cells adapt by losing solute. If plasma sodium then rises quickly, water leaves the cells faster than they can restore solute, and oligodendrocytes and myelin are injured. The central pons is affected most, but lesions also occur in the basal ganglia, thalamus and cerebellum.",
+    "additionalDifferentials": [
+      "Brainstem stroke: Sudden onset without preceding sodium correction",
+      "Persistent hyponatraemic encephalopathy: Sodium is still low",
+      "Wernicke encephalopathy"
+    ],
+    "additionalInvestigations": [
+      "Serum sodium, repeated often during correction: Detects an unsafe rise early",
+      "Serum potassium: Low potassium adds risk",
+      "Urine output: A sudden large diuresis warns of overcorrection",
+      "MRI brain: High T2 and FLAIR signal in the central pons or deep grey matter; repeat after 1 to 2 weeks if an early scan is normal",
+      "CT head: Insensitive, positive in about a quarter at first"
+    ],
+    "redFlags": [
+      "Dysarthria, dysphagia or limb weakness days after sodium correction",
+      "Sodium rise above the daily limit",
+      "Urine output rising sharply during treatment",
+      "Falling consciousness or a locked-in state"
+    ],
+    "prognosis": "Much better than once believed. About a third to half have a good outcome and 24 to 39 percent recover fully, but a third or more remain dependent or die. Initial sodium below 114 mmol/L, low potassium and reduced consciousness predict a worse course, as does liver transplantation.",
+    "pitfalls": [
+      "Checking sodium too rarely once treatment starts",
+      "Overlooking low potassium, which should be corrected first",
+      "Excluding the diagnosis on one early normal MRI"
+    ],
+    "management": [
+      "Prevention: Plan the correction limit before starting; measure sodium frequently",
+      "Correct low potassium: Treat it first when present",
+      "If sodium is rising too fast: Desmopressin with 5 percent glucose was used to slow the rise in the cited case; take senior advice",
+      "Supportive care: Airway protection, feeding support and prevention of complications",
+      "Rehabilitation: Recovery can continue for months",
+      "Unproven treatments: Steroids, plasma exchange, immunoglobulin and minocycline are experimental"
+    ],
+    "references": [
+      "Central Pontine Myelinosis and Osmotic Demyelination Syndrome. Deutsches Arzteblatt International, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6804268/",
+      "Osmotic demyelination syndrome and thoughts on its prevention. Journal of Nephrology, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8803789/"
+    ],
+    "crossLinks": [
+      "hyponatremia",
+      "wernicke",
+      "locked_in_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Central Pontine Myelinosis and Osmotic Demyelination Syndrome. Deutsches Arzteblatt International, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6804268/"
+    },
+    {
+      "id": "c2",
+      "label": "Osmotic demyelination syndrome and thoughts on its prevention. Journal of Nephrology, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8803789/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "osmotic_demyelination_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Serum sodium, repeated often during correction",
+          "cells": [
+            {
+              "text": "Detects an unsafe rise early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum potassium",
+          "cells": [
+            {
+              "text": "Low potassium adds risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine output",
+          "cells": [
+            {
+              "text": "A sudden large diuresis warns of overcorrection"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "High T2 and FLAIR signal in the central pons or deep grey matter; repeat after 1 to 2 weeks if an early scan is normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT head",
+          "cells": [
+            {
+              "text": "Insensitive, positive in about a quarter at first"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "osmotic_demyelination_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Brainstem stroke",
+          "cells": [
+            {
+              "text": "Sudden onset without preceding sodium correction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Persistent hyponatraemic encephalopathy",
+          "cells": [
+            {
+              "text": "Sodium is still low"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "osmotic_demyelination_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Plan the correction limit before starting; measure sodium frequently"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Correct low potassium",
+          "cells": [
+            {
+              "text": "Treat it first when present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "If sodium is rising too fast",
+          "cells": [
+            {
+              "text": "Desmopressin with 5 percent glucose was used to slow the rise in the cited case; take senior advice"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "Airway protection, feeding support and prevention of complications"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rehabilitation",
+          "cells": [
+            {
+              "text": "Recovery can continue for months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Unproven treatments",
+          "cells": [
+            {
+              "text": "Steroids, plasma exchange, immunoglobulin and minocycline are experimental"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

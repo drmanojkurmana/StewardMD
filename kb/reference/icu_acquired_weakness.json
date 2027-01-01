@@ -1,0 +1,264 @@
+{
+  "id": "icu_acquired_weakness",
+  "name": "ICU-acquired weakness (critical illness polyneuropathy and myopathy)",
+  "hyTerms": [
+    "MRC sum score in an awake patient",
+    "Hand grip strength",
+    "Nerve conduction studies and EMG",
+    "Diaphragm ultrasound",
+    "Direct muscle stimulation",
+    "Guillain-Barre syndrome",
+    "Myasthenia gravis",
+    "Spinal cord injury",
+    "Effect of sedatives or muscle relaxants",
+    "Treat sepsis and organ failure",
+    "Avoid high blood glucose",
+    "Lighten sedation",
+    "Delay parenteral nutrition",
+    "Early mobilisation and rehabilitation"
+  ],
+  "aliases": [
+    "ICUAW",
+    "critical illness polyneuropathy",
+    "critical illness myopathy",
+    "CIP",
+    "CIM",
+    "critical illness neuromyopathy"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Critical care",
+  "specialty": "Critical Care / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "ICU-acquired weakness. Intensive Care Medicine, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Symmetrical limb and breathing muscle weakness that develops during critical illness, from nerve damage, muscle damage or both",
+      "Median prevalence of about 43 percent across 31 studies",
+      "The face and eye muscles are spared, which helps separate it from other neuromuscular disease",
+      "MRC sum score below 48 out of 60 defines significant weakness and below 36 severe weakness",
+      "It is linked to failed weaning and longer ventilation",
+      "Prevention is the only proven strategy; no drug treats it"
+    ],
+    "pathophysiology": "Severe illness, especially sepsis and organ failure, injures peripheral nerve axons and muscle and speeds muscle breakdown. Immobility, high blood glucose, early parenteral nutrition, corticosteroids and prolonged ventilation add to the risk. Muscle loss can exceed 10 percent in the first week.",
+    "additionalDifferentials": [
+      "Guillain-Barre syndrome: Primary nerve disease to exclude; may itself be the reason for admission",
+      "Myasthenia gravis: Primary neuromuscular disease to exclude",
+      "Spinal cord injury",
+      "Effect of sedatives or muscle relaxants: Improves as the drug clears"
+    ],
+    "additionalInvestigations": [
+      "MRC sum score in an awake patient: Below 48 is significant, below 36 is severe",
+      "Hand grip strength: Below 11 kg in men or 7 kg in women suggests weakness",
+      "Nerve conduction studies and EMG: Neuropathy: low motor and sensory amplitudes. Myopathy: prolonged motor response with normal sensory responses",
+      "Diaphragm ultrasound: Thickening fraction below 20 percent or excursion below 11 mm",
+      "Direct muscle stimulation: Reduced excitability in myopathy, normal in neuropathy"
+    ],
+    "redFlags": [
+      "Failure to wean from ventilation",
+      "Asymmetrical weakness, sensory level or facial involvement: look for another cause",
+      "Weakness that was present before admission"
+    ],
+    "prognosis": "Associated with longer ventilation, longer stay and higher mortality. Recovery from the muscle form is near complete at one year, whereas 50 to 75 percent with combined nerve and muscle involvement have lasting weakness.",
+    "pitfalls": [
+      "Assessing strength while the patient is still sedated or delirious",
+      "Blaming sedation without examining limbs",
+      "Starting parenteral nutrition in the first week without a clear need",
+      "Discharging without a rehabilitation plan"
+    ],
+    "management": [
+      "Treat sepsis and organ failure: Removes the main driver",
+      "Avoid high blood glucose: Reduces nerve and muscle damage in trials",
+      "Lighten sedation: Daily interruption shortens ventilation",
+      "Delay parenteral nutrition: Beyond the first week when possible",
+      "Early mobilisation and rehabilitation: Few safety problems reported, though evidence of benefit is inconsistent",
+      "No specific drug: Immunoglobulin, growth hormone, glutamine and oxandrolone are not recommended routinely"
+    ],
+    "references": [
+      "ICU-acquired weakness. Intensive Care Medicine, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7224132/"
+    ],
+    "crossLinks": [
+      "gbs",
+      "myasthenic_crisis",
+      "SEPSIS",
+      "SEPTIC_SHOCK"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "ICU-acquired weakness. Intensive Care Medicine, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7224132/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "icu_acquired_weakness-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRC sum score in an awake patient",
+          "cells": [
+            {
+              "text": "Below 48 is significant, below 36 is severe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand grip strength",
+          "cells": [
+            {
+              "text": "Below 11 kg in men or 7 kg in women suggests weakness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nerve conduction studies and EMG",
+          "cells": [
+            {
+              "text": "Neuropathy: low motor and sensory amplitudes. Myopathy: prolonged motor response with normal sensory responses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diaphragm ultrasound",
+          "cells": [
+            {
+              "text": "Thickening fraction below 20 percent or excursion below 11 mm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Direct muscle stimulation",
+          "cells": [
+            {
+              "text": "Reduced excitability in myopathy, normal in neuropathy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "icu_acquired_weakness-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Guillain-Barre syndrome",
+          "cells": [
+            {
+              "text": "Primary nerve disease to exclude; may itself be the reason for admission"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Myasthenia gravis",
+          "cells": [
+            {
+              "text": "Primary neuromuscular disease to exclude"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Effect of sedatives or muscle relaxants",
+          "cells": [
+            {
+              "text": "Improves as the drug clears"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "icu_acquired_weakness-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat sepsis and organ failure",
+          "cells": [
+            {
+              "text": "Removes the main driver"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid high blood glucose",
+          "cells": [
+            {
+              "text": "Reduces nerve and muscle damage in trials"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lighten sedation",
+          "cells": [
+            {
+              "text": "Daily interruption shortens ventilation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Delay parenteral nutrition",
+          "cells": [
+            {
+              "text": "Beyond the first week when possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Early mobilisation and rehabilitation",
+          "cells": [
+            {
+              "text": "Few safety problems reported, though evidence of benefit is inconsistent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No specific drug",
+          "cells": [
+            {
+              "text": "Immunoglobulin, growth hormone, glutamine and oxandrolone are not recommended routinely"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

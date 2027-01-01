@@ -1,0 +1,282 @@
+{
+  "id": "medication_related_osteonecrosis_of_the_jaw",
+  "name": "Medication-related osteonecrosis of the jaw",
+  "hyTerms": [
+    "Oral examination",
+    "Panoramic radiograph",
+    "CT or cone-beam CT",
+    "MRI",
+    "Bone scan or SPECT-CT",
+    "Biopsy",
+    "Osteoradionecrosis",
+    "Jaw metastasis or primary cancer",
+    "Chronic osteomyelitis",
+    "Dental abscess or periodontal disease",
+    "Before treatment",
+    "Stage 0",
+    "Stage 1",
+    "Stage 2"
+  ],
+  "aliases": [
+    "MRONJ",
+    "osteonecrosis of the jaw",
+    "ONJ",
+    "bisphosphonate-related osteonecrosis of the jaw",
+    "BRONJ"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal / Dental",
+  "specialty": "Oral and Maxillofacial Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Medication-related osteonecrosis of the jaw: an evidence-based 2025 position statement from a Korean multidisciplinary task force",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Exposed or probeable jaw bone for more than 8 weeks in someone who has taken an antiresorptive drug, with no jaw radiotherapy or jaw cancer",
+      "Main drugs are bisphosphonates and denosumab; steroids and antiangiogenic cancer drugs add risk",
+      "It is rare in osteoporosis treatment (0.01 to 0.10 percent on bisphosphonates) and commoner in cancer doses (up to about 4 percent)",
+      "Tooth extraction is the trigger in up to 61 percent",
+      "Dental assessment and treatment before starting high-dose therapy cut incidence by about 77 percent in one cited cancer group"
+    ],
+    "pathophysiology": "Antiresorptive drugs suppress bone turnover, so the jaw repairs poorly after extraction, infection or pressure from dentures. Bone becomes exposed, infected and necrotic. Cancer, diabetes, steroid use, kidney disease, smoking and poor oral hygiene add to the risk.",
+    "additionalDifferentials": [
+      "Osteoradionecrosis: Previous radiotherapy to the jaw",
+      "Jaw metastasis or primary cancer: Must be excluded by definition",
+      "Chronic osteomyelitis",
+      "Dental abscess or periodontal disease"
+    ],
+    "additionalInvestigations": [
+      "Oral examination: Exposed bone, or bone felt through a fistula",
+      "Panoramic radiograph: Lytic change or sequestrum, often only in later stages",
+      "CT or cone-beam CT: Sclerosis, lysis and periosteal reaction",
+      "MRI: Marrow change, low on T1 and high on T2",
+      "Bone scan or SPECT-CT: Helps define the extent",
+      "Biopsy: Generally not recommended unless another diagnosis is suspected"
+    ],
+    "redFlags": [
+      "Pathological jaw fracture",
+      "Fistula to skin, nose or sinus",
+      "Spreading facial infection"
+    ],
+    "prognosis": "Surgery succeeds in about 60 to 90 percent, whereas conservative care heals between none and 54 percent. Recurrence is more likely with advanced stage, upper jaw disease and early return to strong antiresorptives.",
+    "pitfalls": [
+      "Extracting teeth without asking about injections for bone disease",
+      "Restarting a strong antiresorptive too soon after surgery",
+      "Relying on CTX blood levels, which are not recommended for risk assessment",
+      "Waiting for exposed bone before considering stage 0 disease"
+    ],
+    "management": [
+      "Before treatment: Dental review and completion of extractions",
+      "Stage 0: Pain relief, dental care and close review",
+      "Stage 1: Antimicrobial rinse and follow-up; early surgery can be considered",
+      "Stage 2: Oral antibiotics, rinse and surgical debridement or resection",
+      "Stage 3: As stage 2, with wider resection and possible reconstruction",
+      "Drug holiday: Decide with the prescriber; the cited statement gives timings by drug and restarts 6 to 8 weeks after surgery",
+      "Teriparatide: Best supported additional drug treatment",
+      "Follow-up: Oral examination every 6 to 12 months"
+    ],
+    "severityClassification": "Stage 0: no exposed bone but symptoms or radiographic change. Stage 1: exposed bone without symptoms or infection. Stage 2: exposed bone with pain and infection. Stage 3: stage 2 with extension beyond the alveolar bone, fracture, skin fistula or opening into the nose or sinus.",
+    "references": [
+      "Medication-related osteonecrosis of the jaw: an evidence-based 2025 position statement from a Korean multidisciplinary task force. https://pmc.ncbi.nlm.nih.gov/articles/PMC12766015/"
+    ],
+    "crossLinks": [
+      "osteoporosis",
+      "myeloma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Medication-related osteonecrosis of the jaw: an evidence-based 2025 position statement from a Korean multidisciplinary task force",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12766015/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "medication_related_osteonecrosis_of_the_jaw-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Oral examination",
+          "cells": [
+            {
+              "text": "Exposed bone, or bone felt through a fistula"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Panoramic radiograph",
+          "cells": [
+            {
+              "text": "Lytic change or sequestrum, often only in later stages"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or cone-beam CT",
+          "cells": [
+            {
+              "text": "Sclerosis, lysis and periosteal reaction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Marrow change, low on T1 and high on T2"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone scan or SPECT-CT",
+          "cells": [
+            {
+              "text": "Helps define the extent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Generally not recommended unless another diagnosis is suspected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "medication_related_osteonecrosis_of_the_jaw-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Osteoradionecrosis",
+          "cells": [
+            {
+              "text": "Previous radiotherapy to the jaw"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Jaw metastasis or primary cancer",
+          "cells": [
+            {
+              "text": "Must be excluded by definition"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "medication_related_osteonecrosis_of_the_jaw-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Before treatment",
+          "cells": [
+            {
+              "text": "Dental review and completion of extractions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stage 0",
+          "cells": [
+            {
+              "text": "Pain relief, dental care and close review"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stage 1",
+          "cells": [
+            {
+              "text": "Antimicrobial rinse and follow-up; early surgery can be considered"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stage 2",
+          "cells": [
+            {
+              "text": "Oral antibiotics, rinse and surgical debridement or resection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stage 3",
+          "cells": [
+            {
+              "text": "As stage 2, with wider resection and possible reconstruction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drug holiday",
+          "cells": [
+            {
+              "text": "Decide with the prescriber; the cited statement gives timings by drug and restarts 6 to 8 weeks after surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Teriparatide",
+          "cells": [
+            {
+              "text": "Best supported additional drug treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Oral examination every 6 to 12 months"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

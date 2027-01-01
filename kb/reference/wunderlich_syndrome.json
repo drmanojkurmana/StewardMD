@@ -1,0 +1,228 @@
+{
+  "id": "wunderlich_syndrome",
+  "name": "Wunderlich syndrome (spontaneous renal haemorrhage)",
+  "hyTerms": [
+    "Contrast-enhanced CT",
+    "Haemoglobin, repeated",
+    "Ultrasound",
+    "Angiography",
+    "MRI or contrast-enhanced ultrasound",
+    "Ruptured abdominal aortic aneurysm",
+    "Renal colic",
+    "Pyelonephritis",
+    "Resuscitate",
+    "Conservative care with close monitoring",
+    "Selective renal artery embolisation",
+    "Surgery, usually nephrectomy",
+    "Antibiotics",
+    "Look again for a tumour"
+  ],
+  "aliases": [
+    "spontaneous perirenal haemorrhage",
+    "spontaneous perinephric haematoma",
+    "spontaneous retroperitoneal renal bleed",
+    "nontraumatic renal haemorrhage"
+  ],
+  "class": "non_infective",
+  "system": "Urology / Renal",
+  "specialty": "Urology / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Analysis of 46 Cases of Spontaneous Perirenal Hemorrhage. Journal of Clinical Medicine, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Bleeding in or around the kidney without trauma",
+      "Tumour is the leading cause in cited series (57 to 65 percent), mainly angiomyolipoma and renal cell carcinoma; vascular disease, cysts, infection and anticoagulation account for others",
+      "Sudden flank pain is the constant feature, seen in 96 percent; the full Lenk triad of flank pain, flank mass and hypovolaemic shock appears in fewer than a quarter",
+      "Visible haematuria is uncommon (6.5 percent), so a clear urine does not exclude it",
+      "Angiomyolipomas larger than 40 mm are more likely to rupture"
+    ],
+    "pathophysiology": "A tumour, abnormal vessel, cyst or infected area bleeds into the kidney and then beneath the renal capsule or into the perirenal space. Patients on dialysis with acquired cystic disease and those taking antithrombotic drugs are also at risk. Continued bleeding produces hypovolaemic shock.",
+    "additionalDifferentials": [
+      "Ruptured abdominal aortic aneurysm",
+      "Renal colic",
+      "Pyelonephritis"
+    ],
+    "additionalInvestigations": [
+      "Contrast-enhanced CT: Main test: shows the haematoma and often the lesion",
+      "Haemoglobin, repeated: Falling value shows continued bleeding",
+      "Ultrasound: Rapid first look; confirm with CT",
+      "Angiography: If CT does not show the cause, and as the route to embolisation",
+      "MRI or contrast-enhanced ultrasound: When the cause is still unclear"
+    ],
+    "redFlags": [
+      "Systolic pressure below 90 mmHg (15 percent of events)",
+      "Falling haemoglobin",
+      "Palpable flank mass",
+      "Anticoagulant or antiplatelet treatment"
+    ],
+    "prognosis": "Outcome depends on the bleed and its cause. In a 46-event series most recent cases were managed without surgery, but four deaths were due to the haemorrhage or the underlying disease.",
+    "pitfalls": [
+      "Diagnosing renal colic without imaging an unwell patient",
+      "Waiting for the full triad",
+      "Calling a bleed idiopathic without considering a hidden renal cancer"
+    ],
+    "management": [
+      "Resuscitate: Intravenous fluid, blood products and analgesia",
+      "Conservative care with close monitoring: Suitable for stable patients; 63 percent in the later years of the series",
+      "Selective renal artery embolisation: For active bleeding",
+      "Surgery, usually nephrectomy: For instability or failure of other measures",
+      "Antibiotics: If infection is suspected",
+      "Look again for a tumour: Renal malignancy should always be considered when no cause is seen"
+    ],
+    "references": [
+      "Analysis of 46 Cases of Spontaneous Perirenal Hemorrhage. Journal of Clinical Medicine, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12072988/",
+      "Wunderlich Syndrome: A Seldom Presentation of a Relatively Ubiquitous Tumor. Cureus, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11015358/"
+    ],
+    "crossLinks": [
+      "renal_angiomyolipoma",
+      "renal_colic",
+      "hypovolemic_shock"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Analysis of 46 Cases of Spontaneous Perirenal Hemorrhage. Journal of Clinical Medicine, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12072988/"
+    },
+    {
+      "id": "c2",
+      "label": "Wunderlich Syndrome: A Seldom Presentation of a Relatively Ubiquitous Tumor. Cureus, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11015358/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "wunderlich_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Contrast-enhanced CT",
+          "cells": [
+            {
+              "text": "Main test: shows the haematoma and often the lesion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemoglobin, repeated",
+          "cells": [
+            {
+              "text": "Falling value shows continued bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Rapid first look; confirm with CT"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Angiography",
+          "cells": [
+            {
+              "text": "If CT does not show the cause, and as the route to embolisation"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "MRI or contrast-enhanced ultrasound",
+          "cells": [
+            {
+              "text": "When the cause is still unclear"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "wunderlich_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Resuscitate",
+          "cells": [
+            {
+              "text": "Intravenous fluid, blood products and analgesia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Conservative care with close monitoring",
+          "cells": [
+            {
+              "text": "Suitable for stable patients; 63 percent in the later years of the series"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Selective renal artery embolisation",
+          "cells": [
+            {
+              "text": "For active bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery, usually nephrectomy",
+          "cells": [
+            {
+              "text": "For instability or failure of other measures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics",
+          "cells": [
+            {
+              "text": "If infection is suspected"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Look again for a tumour",
+          "cells": [
+            {
+              "text": "Renal malignancy should always be considered when no cause is seen"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

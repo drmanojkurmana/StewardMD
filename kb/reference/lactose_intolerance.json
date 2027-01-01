@@ -1,0 +1,243 @@
+{
+  "id": "lactose_intolerance",
+  "name": "Lactose intolerance",
+  "hyTerms": [
+    "Hydrogen breath test",
+    "Lactose tolerance test",
+    "Genetic test",
+    "Duodenal biopsy lactase activity",
+    "Coeliac disease testing",
+    "Irritable bowel syndrome",
+    "Coeliac disease",
+    "Inflammatory bowel disease",
+    "Small intestinal bacterial overgrowth",
+    "Cow's milk protein allergy",
+    "Limit lactose to the tolerated amount",
+    "Lactase tablets",
+    "Keep up calcium, protein and vitamin D",
+    "Low-FODMAP diet"
+  ],
+  "aliases": [
+    "lactase deficiency",
+    "lactase non-persistence",
+    "lactose malabsorption",
+    "hypolactasia",
+    "milk intolerance"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Update on lactose malabsorption and intolerance: pathogenesis, diagnosis and clinical management. Gut, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Abdominal symptoms after lactose in a person who absorbs it poorly; poor absorption without symptoms is not intolerance",
+      "Loss of lactase after childhood is a normal trait in most of the world, about 68 percent overall",
+      "Most affected people tolerate about 12 g of lactose, roughly 250 mL of milk, and more when taken with food",
+      "Coeliac disease, infection and inflammatory bowel disease can cause a secondary, often reversible, form",
+      "Congenital lactase deficiency is very rare and causes severe diarrhoea and poor growth from birth"
+    ],
+    "pathophysiology": "Lactase in the small bowel splits lactose into glucose and galactose. When activity is low, lactose reaches the colon, draws in water and is fermented by bacteria to hydrogen, carbon dioxide, methane and short-chain fatty acids. Symptoms depend on the dose, gut transit and how sensitive the bowel is, which explains the overlap with irritable bowel syndrome.",
+    "additionalDifferentials": [
+      "Irritable bowel syndrome: Symptoms with many fermentable foods, not only lactose",
+      "Coeliac disease: Causes secondary deficiency that often recovers over 6 to 12 months on a gluten-free diet",
+      "Inflammatory bowel disease",
+      "Small intestinal bacterial overgrowth",
+      "Cow's milk protein allergy"
+    ],
+    "additionalInvestigations": [
+      "Hydrogen breath test: Preferred: a rise of 20 ppm or more within 3 hours of a lactose dose, with symptoms recorded",
+      "Lactose tolerance test: Small or absent rise in blood glucose; less accurate",
+      "Genetic test: Shows lactase non-persistence but misses secondary deficiency",
+      "Duodenal biopsy lactase activity: Invasive and patchy",
+      "Coeliac disease testing: When a secondary cause is possible"
+    ],
+    "redFlags": [
+      "Weight loss",
+      "Blood in stool",
+      "Anaemia",
+      "Persistent diarrhoea or poor growth in an infant"
+    ],
+    "prognosis": "Benign. Secondary deficiency usually improves when the bowel recovers; the inherited adult type is lifelong but manageable.",
+    "pitfalls": [
+      "Banning all dairy, which is rarely needed and may reduce calcium, protein and vitamin D intake",
+      "Attributing alarm symptoms to milk",
+      "Accepting a negative breath test in someone whose bacteria do not make hydrogen",
+      "Assuming a genetic result proves that lactose causes the symptoms"
+    ],
+    "management": [
+      "Limit lactose to the tolerated amount: Spread through the day and taken with meals; strict avoidance is unnecessary",
+      "Lactase tablets: Modest benefit",
+      "Keep up calcium, protein and vitamin D: From tolerated dairy or other foods",
+      "Low-FODMAP diet: When irritable bowel syndrome coexists",
+      "Treat the cause: For secondary deficiency"
+    ],
+    "references": [
+      "Update on lactose malabsorption and intolerance: pathogenesis, diagnosis and clinical management. Gut, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6839734/"
+    ],
+    "crossLinks": [
+      "ibs",
+      "small_intestinal_bacterial_overgrowth"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Update on lactose malabsorption and intolerance: pathogenesis, diagnosis and clinical management. Gut, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6839734/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lactose_intolerance-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hydrogen breath test",
+          "cells": [
+            {
+              "text": "Preferred: a rise of 20 ppm or more within 3 hours of a lactose dose, with symptoms recorded"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lactose tolerance test",
+          "cells": [
+            {
+              "text": "Small or absent rise in blood glucose; less accurate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic test",
+          "cells": [
+            {
+              "text": "Shows lactase non-persistence but misses secondary deficiency"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Duodenal biopsy lactase activity",
+          "cells": [
+            {
+              "text": "Invasive and patchy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Coeliac disease testing",
+          "cells": [
+            {
+              "text": "When a secondary cause is possible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lactose_intolerance-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Irritable bowel syndrome",
+          "cells": [
+            {
+              "text": "Symptoms with many fermentable foods, not only lactose"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Coeliac disease",
+          "cells": [
+            {
+              "text": "Causes secondary deficiency that often recovers over 6 to 12 months on a gluten-free diet"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lactose_intolerance-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Limit lactose to the tolerated amount",
+          "cells": [
+            {
+              "text": "Spread through the day and taken with meals; strict avoidance is unnecessary"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lactase tablets",
+          "cells": [
+            {
+              "text": "Modest benefit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Keep up calcium, protein and vitamin D",
+          "cells": [
+            {
+              "text": "From tolerated dairy or other foods"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Low-FODMAP diet",
+          "cells": [
+            {
+              "text": "When irritable bowel syndrome coexists"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "For secondary deficiency"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
