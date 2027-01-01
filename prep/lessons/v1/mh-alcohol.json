@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "mh-alcohol",
+ "subject": "mental-health",
+ "title": "Alcohol Use Disorders: Withdrawal and Recovery",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Dependence** is a syndrome of craving, impaired control, tolerance, withdrawal, relief drinking, salience and continued use despite harm. Morning shakes relieved by alcohol show physiological withdrawal and negative reinforcement. Biomarkers such as raised GGT or MCV indicate heavy use or harm but do not by themselves establish dependence; history and severity measures complete assessment.",
+   "say": "Dependence is a syndrome of craving, impaired control, tolerance, withdrawal, relief drinking, salience and continued use despite harm. Morning shakes relieved by alcohol show physiological withdrawal and negative reinforcement. Biomarkers such as raised GGT or MCV indicate heavy use or harm but do not by themselves establish dependence; history and severity measures complete assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Tolerance",
+      "Needing more for effect"
+     ],
+     [
+      "Withdrawal",
+      "Shakes, sweating, anxiety"
+     ],
+     [
+      "Relief drinking",
+      "Alcohol stops withdrawal"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Withdrawal physiology** reflects loss of GABA inhibition and glutamate excess after chronic alcohol exposure, causing tremor, sweating, tachycardia, anxiety, seizures and delirium tremens. Benzodiazepines cross-taper GABA activity and prevent complications, guided by symptom scores or fixed reducing regimens, with thiamine, electrolytes, fluids and observation for infection or head injury.",
+   "say": "Withdrawal physiology reflects loss of GABA inhibition and glutamate excess after chronic alcohol exposure, causing tremor, sweating, tachycardia, anxiety, seizures and delirium tremens. Benzodiazepines cross-taper GABA activity and prevent complications, guided by symptom scores or fixed reducing regimens, with thiamine, electrolytes, fluids and observation for infection or head injury.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stop or reduce alcohol"
+     },
+     {
+      "id": "b",
+      "label": "GABA falls, glutamate rises"
+     },
+     {
+      "id": "c",
+      "label": "Benzodiazepine cover, monitoring"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Delirium tremens** occurs forty-eight to seventy-two hours after stopping heavy drinking, with confusion, vivid hallucinations, fever, hypertension and profuse sweating, carrying significant mortality. Escalating benzodiazepines, careful fluids and electrolytes, thiamine, treatment of precipitants and high-dependency monitoring are required. Alcoholic hallucinosis by contrast preserves orientation with less autonomic disturbance.",
+   "say": "Delirium tremens occurs forty-eight to seventy-two hours after stopping heavy drinking, with confusion, vivid hallucinations, fever, hypertension and profuse sweating, carrying significant mortality. Escalating benzodiazepines, careful fluids and electrolytes, thiamine, treatment of precipitants and high-dependency monitoring are required. Alcoholic hallucinosis by contrast preserves orientation with less autonomic disturbance.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Delirium tremens",
+     "points": [
+      "Confusion, autonomic storm",
+      "High-dependency care"
+     ]
+    },
+    "right": {
+     "title": "Hallucinosis",
+     "points": [
+      "Clear orientation",
+      "Less autonomic upset"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Wernicke encephalopathy** from thiamine deficiency causes confusion, ataxia and eye signs such as nystagmus or ophthalmoplegia. Giving glucose without thiamine can precipitate it by increasing thiamine demand. High-dose parenteral B vitamins are urgent in suspected Wernicke or high-risk malnourished drinkers, alongside magnesium correction and nutrition, preventing Korsakoff amnesia with confabulation.",
+   "say": "Wernicke encephalopathy from thiamine deficiency causes confusion, ataxia and eye signs such as nystagmus or ophthalmoplegia. Giving glucose without thiamine can precipitate it by increasing thiamine demand. High-dose parenteral B vitamins are urgent in suspected Wernicke or high-risk malnourished drinkers, alongside magnesium correction and nutrition, preventing Korsakoff amnesia with confabulation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Thiamine deficiency"
+     },
+     {
+      "id": "b",
+      "label": "Confusion, ataxia, eye signs"
+     },
+     {
+      "id": "c",
+      "label": "Parenteral thiamine urgently"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Liver disease changes prescribing.** In severe hepatic impairment, diazepam and chlordiazepoxide accumulate through active metabolites and worsen encephalopathy. Lorazepam or oxazepam, glucuronidated without active metabolites, allow safer titration with close monitoring. Treat infection, electrolytes, gastrointestinal bleeding and thiamine deficiency in parallel, and assess variceal bleeding with vasoactive drugs, antibiotics and endoscopy.",
+   "say": "Liver disease changes prescribing. In severe hepatic impairment, diazepam and chlordiazepoxide accumulate through active metabolites and worsen encephalopathy. Lorazepam or oxazepam, glucuronidated without active metabolites, allow safer titration with close monitoring. Treat infection, electrolytes, gastrointestinal bleeding and thiamine deficiency in parallel, and assess variceal bleeding with vasoactive drugs, antibiotics and endoscopy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Severe liver disease",
+      "Lorazepam preferred"
+     ],
+     [
+      "Avoid accumulation",
+      "Diazepam, chlordiazepoxide caution"
+     ],
+     [
+      "Variceal bleed",
+      "Terlipressin, antibiotics, endoscopy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Relapse prevention** combines psychosocial therapy with pharmacotherapy. Acamprosate modulates glutamate and supports abstinence, naltrexone blocks opioid reward and reduces heavy drinking where opioids and significant liver disease are absent, and supervised disulfiram suits motivated patients who understand reaction risks. Benzodiazepines treat withdrawal, not long-term relapse, because dependence develops.",
+   "say": "Relapse prevention combines psychosocial therapy with pharmacotherapy. Acamprosate modulates glutamate and supports abstinence, naltrexone blocks opioid reward and reduces heavy drinking where opioids and significant liver disease are absent, and supervised disulfiram suits motivated patients who understand reaction risks. Benzodiazepines treat withdrawal, not long-term relapse, because dependence develops.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Acamprosate",
+     "points": [
+      "Abstinence maintenance",
+      "Glutamate modulation"
+     ]
+    },
+    "right": {
+     "title": "Naltrexone",
+     "points": [
+      "Reduces heavy drinking",
+      "Avoid with opioids"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Disulfiram caution** matters in cardiac disease, impulsive drinking and interacting drugs such as metronidazole. Inhibiting aldehyde dehydrogenase causes acetaldehyde accumulation if alcohol is taken, with flushing, vomiting, hypotension and possible arrhythmia or myocardial ischaemia. Hepatotoxicity and neuropathy also occur, so informed supervised adherence and medical review are essential before choosing it.",
+   "say": "Disulfiram caution matters in cardiac disease, impulsive drinking and interacting drugs such as metronidazole. Inhibiting aldehyde dehydrogenase causes acetaldehyde accumulation if alcohol is taken, with flushing, vomiting, hypotension and possible arrhythmia or myocardial ischaemia. Hepatotoxicity and neuropathy also occur, so informed supervised adherence and medical review are essential before choosing it.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Disulfiram plus alcohol"
+     },
+     {
+      "id": "b",
+      "label": "Acetaldehyde accumulates"
+     },
+     {
+      "id": "c",
+      "label": "Flushing, hypotension, cardiac risk"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pregnancy and safeguarding** need specialist planning. Alcohol risks fetal alcohol spectrum disorders, so abstinence is the goal, but abrupt unsupervised cessation in a dependent woman with withdrawal seizures endangers mother and fetus. Supervised detoxification, thiamine, obstetric monitoring, nutrition, relapse prevention and family or social support balance maternal and fetal safety.",
+   "say": "Pregnancy and safeguarding need specialist planning. Alcohol risks fetal alcohol spectrum disorders, so abstinence is the goal, but abrupt unsupervised cessation in a dependent woman with withdrawal seizures endangers mother and fetus. Supervised detoxification, thiamine, obstetric monitoring, nutrition, relapse prevention and family or social support balance maternal and fetal safety.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Goal",
+      "Abstinence in pregnancy"
+     ],
+     [
+      "Risk",
+      "Withdrawal seizures if abrupt"
+     ],
+     [
+      "Plan",
+      "Supervised detox, obstetric care"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are dependence is craving, tolerance, withdrawal and relief drinking; benzodiazepines prevent withdrawal seizures and delirium; thiamine precedes glucose in malnourished drinkers; lorazepam suits severe liver disease; and relapse prevention combines psychosocial therapy with acamprosate, naltrexone or carefully selected supervised disulfiram. Pregnancy needs supervised detoxification planning. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "say": "Key pearls are dependence is craving, tolerance, withdrawal and relief drinking; benzodiazepines prevent withdrawal seizures and delirium; thiamine precedes glucose in malnourished drinkers; lorazepam suits severe liver disease; and relapse prevention combines psychosocial therapy with acamprosate, naltrexone or carefully selected supervised disulfiram. Pregnancy needs supervised detoxification planning. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Assess dependence"
+     },
+     {
+      "id": "b",
+      "label": "Benzodiazepine withdrawal cover"
+     },
+     {
+      "id": "c",
+      "label": "Thiamine"
+     },
+     {
+      "id": "d",
+      "label": "Relapse prevention"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG115 Alcohol-use disorders",
+  "Maudsley Prescribing Guidelines in Psychiatry"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

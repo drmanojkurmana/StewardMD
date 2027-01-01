@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "ahs-stones",
+ "subject": "adult-health-surgery",
+ "title": "Urolithiasis: Stones and Obstruction",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Ureteric colic** is sudden colicky flank pain radiating to groin, with restlessness, vomiting and microscopic haematuria from stone trauma. CT KUB confirms size, site and obstruction. Small distal stones under five millimetres usually pass spontaneously with NSAID analgesia, antiemetics, fluids and safety-netting for fever, uncontrolled pain or vomiting.",
+   "say": "Ureteric colic is sudden colicky flank pain radiating to groin, with restlessness, vomiting and microscopic haematuria from stone trauma. CT KUB confirms size, site and obstruction. Small distal stones under five millimetres usually pass spontaneously with NSAID analgesia, antiemetics, fluids and safety-netting for fever, uncontrolled pain or vomiting.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Colicky flank pain"
+     },
+     {
+      "id": "b",
+      "label": "CT KUB"
+     },
+     {
+      "id": "c",
+      "label": "Analgesia, passage or intervention"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infected obstructed kidney** is a urological emergency: fever, flank pain, hypotension and obstructing stone with hydronephrosis mean pus under pressure driving sepsis. Cultures, broad-spectrum antibiotics and urgent decompression by retrograde stent or percutaneous nephrostomy achieve source control; definitive stone fragmentation waits until sepsis resolves and urine is sterile.",
+   "say": "Infected obstructed kidney is a urological emergency: fever, flank pain, hypotension and obstructing stone with hydronephrosis mean pus under pressure driving sepsis. Cultures, broad-spectrum antibiotics and urgent decompression by retrograde stent or percutaneous nephrostomy achieve source control; definitive stone fragmentation waits until sepsis resolves and urine is sterile.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Infected obstruction",
+     "points": [
+      "Fever, hydronephrosis, stone",
+      "Drain urgently"
+     ]
+    },
+    "right": {
+     "title": "Uncomplicated colic",
+     "points": [
+      "Pain controlled, afebrile",
+      "Conservative passage"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Stone prevention** targets urine supersaturation: fluid intake producing over two litres of urine daily, reduced sodium and animal protein, limited oxalate and normal dietary calcium, which binds gut oxalate. Thiazides reduce urinary calcium in hypercalciuric recurrent formers. Low-calcium diets paradoxically increase oxalate absorption and bone loss, so dietitian advice matters.",
+   "say": "Stone prevention targets urine supersaturation: fluid intake producing over two litres of urine daily, reduced sodium and animal protein, limited oxalate and normal dietary calcium, which binds gut oxalate. Thiazides reduce urinary calcium in hypercalciuric recurrent formers. Low-calcium diets paradoxically increase oxalate absorption and bone loss, so dietitian advice matters.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Fluids",
+      "Urine >2 litres/day"
+     ],
+     [
+      "Salt and protein",
+      "Moderate intake"
+     ],
+     [
+      "Dietary calcium",
+      "Normal, not restricted"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Staghorn stones** fill renal pelvis and calyces, often struvite from urease-producing Proteus with alkaline urine, harbouring bacteria within stone matrix. Percutaneous nephrolithotomy offers highest stone-free rates for large burden, sometimes combined with flexible ureteroscopy. Complete clearance plus infection control is the goal; antibiotics alone cannot sterilise bacteria embedded in stone.",
+   "say": "Staghorn stones fill renal pelvis and calyces, often struvite from urease-producing Proteus with alkaline urine, harbouring bacteria within stone matrix. Percutaneous nephrolithotomy offers highest stone-free rates for large burden, sometimes combined with flexible ureteroscopy. Complete clearance plus infection control is the goal; antibiotics alone cannot sterilise bacteria embedded in stone.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Staghorn burden"
+     },
+     {
+      "id": "b",
+      "label": "Percutaneous nephrolithotomy"
+     },
+     {
+      "id": "c",
+      "label": "Complete clearance, infection control"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Uric acid stones** form in acidic urine, are radiolucent on plain film but visible on CT, and associate with gout and metabolic syndrome. Raising urine pH to around six and a half to seven with potassium citrate increases urate solubility and can dissolve stones, alongside hydration, purine moderation and allopurinol for hyperuricaemia. Over-alkalinisation risks calcium phosphate stones.",
+   "say": "Uric acid stones form in acidic urine, are radiolucent on plain film but visible on CT, and associate with gout and metabolic syndrome. Raising urine pH to around six and a half to seven with potassium citrate increases urate solubility and can dissolve stones, alongside hydration, purine moderation and allopurinol for hyperuricaemia. Over-alkalinisation risks calcium phosphate stones.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Uric acid stone",
+     "points": [
+      "Acid urine, radiolucent",
+      "Alkalinise to dissolve"
+     ]
+    },
+    "right": {
+     "title": "Calcium oxalate",
+     "points": [
+      "Hypercalciuria, hyperoxaluria",
+      "Fluids, thiazide selected"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Pregnancy** complicates stone diagnosis because physiological hydronephrosis mimics obstruction and radiation should be minimised. Ultrasound is first-line, MRI without gadolinium helps when intervention is contemplated. Many stones pass conservatively; infected obstruction, renal impairment or intractable pain needs stent or nephrostomy. Shock wave lithotripsy is contraindicated in pregnancy.",
+   "say": "Pregnancy complicates stone diagnosis because physiological hydronephrosis mimics obstruction and radiation should be minimised. Ultrasound is first-line, MRI without gadolinium helps when intervention is contemplated. Many stones pass conservatively; infected obstruction, renal impairment or intractable pain needs stent or nephrostomy. Shock wave lithotripsy is contraindicated in pregnancy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Imaging",
+      "Ultrasound, then MRI"
+     ],
+     [
+      "Stable",
+      "Conservative passage"
+     ],
+     [
+      "Infected obstruction",
+      "Stent or nephrostomy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Definitive stone treatment** depends on size, site, density, anatomy and preference. Ureteroscopy with laser gives high stone-free rates for ureteric stones; shock wave lithotripsy is less invasive but may need repeat sessions and suits favourable anatomy. Persistent obstruction risks silent renal loss, stricture and infection, so indefinite waiting is unsafe for large proximal stones.",
+   "say": "Definitive stone treatment depends on size, site, density, anatomy and preference. Ureteroscopy with laser gives high stone-free rates for ureteric stones; shock wave lithotripsy is less invasive but may need repeat sessions and suits favourable anatomy. Persistent obstruction risks silent renal loss, stricture and infection, so indefinite waiting is unsafe for large proximal stones.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Persistent obstructing stone"
+     },
+     {
+      "id": "b",
+      "label": "Ureteroscopy or shock wave"
+     },
+     {
+      "id": "c",
+      "label": "Confirm stone-free, follow up"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special stone types** need metabolic evaluation. Cystine stones from cystinuria show hexagonal crystals and need very high fluids, alkalinisation and thiol drugs when recurrent. Solitary kidney obstruction with anuria and hyperkalaemia needs simultaneous potassium treatment, urgent decompression and dialysis planning; a bladder catheter cannot drain above a ureteric block.",
+   "say": "Special stone types need metabolic evaluation. Cystine stones from cystinuria show hexagonal crystals and need very high fluids, alkalinisation and thiol drugs when recurrent. Solitary kidney obstruction with anuria and hyperkalaemia needs simultaneous potassium treatment, urgent decompression and dialysis planning; a bladder catheter cannot drain above a ureteric block.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Cystine",
+      "Hexagonal crystals, alkalinise"
+     ],
+     [
+      "Solitary kidney obstruction",
+      "Anuria, hyperkalaemia, drain"
+     ],
+     [
+      "Recurrent stones",
+      "Metabolic workup"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are small distal stones often pass with NSAID analgesia, infected obstructed kidney needs urgent drainage before definitive fragmentation, staghorn burden needs percutaneous clearance, and prevention targets urine volume, salt, protein and metabolic causes. Pregnancy, solitary kidney and hyperkalaemia change imaging, urgency and drainage choices. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "say": "Key pearls are small distal stones often pass with NSAID analgesia, infected obstructed kidney needs urgent drainage before definitive fragmentation, staghorn burden needs percutaneous clearance, and prevention targets urine volume, salt, protein and metabolic causes. Pregnancy, solitary kidney and hyperkalaemia change imaging, urgency and drainage choices. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Colic and CT"
+     },
+     {
+      "id": "b",
+      "label": "Infected or obstructed"
+     },
+     {
+      "id": "c",
+      "label": "Drain, then clear stone"
+     },
+     {
+      "id": "d",
+      "label": "Prevent recurrence"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "EAU urolithiasis guidelines",
+  "NICE guideline NG118 Renal and ureteric stones"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

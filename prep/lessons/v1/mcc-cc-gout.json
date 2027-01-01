@@ -1,0 +1,192 @@
+{
+ "v": 1,
+ "module": "mcc-cc-gout",
+ "subject": "mcc-chronic-care",
+ "title": "Gout and Crystal Arthritis",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Gout** is monosodium urate crystal deposition from sustained hyperuricaemia, causing abrupt exquisitely painful monoarthritis, classically first toe podagra, often after alcohol, illness, surgery or diuretic change. Serum urate can be normal during flare. Hot swollen joint with fever still needs septic arthritis exclusion by aspiration where doubt exists.",
+   "say": "Gout is monosodium urate crystal deposition from sustained hyperuricaemia, causing abrupt exquisitely painful monoarthritis, classically first toe podagra, often after alcohol, illness, surgery or diuretic change. Serum urate can be normal during flare. Hot swollen joint with fever still needs septic arthritis exclusion by aspiration where doubt exists.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Crystal",
+      "Monosodium urate"
+     ],
+     [
+      "Flare",
+      "Abrupt podagra, exquisite pain"
+     ],
+     [
+      "Caution",
+      "Exclude septic arthritis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Risk factors** include male sex, postmenopausal status, obesity, alcohol especially beer and spirits, sugar-sweetened drinks, purine-rich foods, chronic kidney disease, hypertension, diuretics, low-dose aspirin, ciclosporin and genetic urate transporter variants. Cardiovascular, kidney and metabolic comorbidity travel with gout and need parallel assessment and treatment.",
+   "say": "Risk factors include male sex, postmenopausal status, obesity, alcohol especially beer and spirits, sugar-sweetened drinks, purine-rich foods, chronic kidney disease, hypertension, diuretics, low-dose aspirin, ciclosporin and genetic urate transporter variants. Cardiovascular, kidney and metabolic comorbidity travel with gout and need parallel assessment and treatment.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Urate production and excretion",
+     "Alcohol and diuretics",
+     "Kidney and metabolic risk",
+     "Cardiovascular review"
+    ]
+   }
+  },
+  {
+   "tx": "**Acute flare treatment** uses NSAID, low-dose colchicine early, or glucocorticoid oral or intra-articular, chosen by kidney, heart, gastrointestinal, diabetes and anticoagulant comorbidity. Rest, ice and elevation help. Colchicine hourly until diarrhoea is obsolete toxic dosing. Antibiotics only where infection suspected or proven after aspiration and cultures.",
+   "say": "Acute flare treatment uses NSAID, low-dose colchicine early, or glucocorticoid oral or intra-articular, chosen by kidney, heart, gastrointestinal, diabetes and anticoagulant comorbidity. Rest, ice and elevation help. Colchicine hourly until diarrhoea is obsolete toxic dosing. Antibiotics only where infection suspected or proven after aspiration and cultures.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Choose by comorbidity",
+     "points": [
+      "NSAID if kidney and gut allow",
+      "Steroid if NSAID unsafe"
+     ]
+    },
+    "right": {
+     "title": "Avoid",
+     "points": [
+      "Hourly colchicine to diarrhoea",
+      "Delaying sepsis aspiration"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Urate-lowering therapy** is indicated recurrent flares, tophi, erosions, urate stones or chronic kidney disease with gout. Allopurinol first-line, start low, titrate to serum urate target below 360 micromoles per litre, lower where tophi require, with flare prophylaxis three to six months. Fixed low dose without titration commonly under-treats.",
+   "say": "Urate-lowering therapy is indicated recurrent flares, tophi, erosions, urate stones or chronic kidney disease with gout. Allopurinol first-line, start low, titrate to serum urate target below 360 micromoles per litre, lower where tophi require, with flare prophylaxis three to six months. Fixed low dose without titration commonly under-treats.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Start allopurinol low",
+     "Titrate to urate target",
+     "Flare prophylaxis cover",
+     "Monitor kidney and liver"
+    ]
+   }
+  },
+  {
+   "tx": "**Allopurinol safety** includes rash warning, severe cutaneous adverse reaction risk with HLA-B star 58:01 in Han Chinese, Thai and Korean ancestry and kidney impairment, interactions azathioprine and mercaptopurine, and dose adjustment renal function without withholding titration. Febuxostat is alternative with cardiovascular history discussion and liver monitoring.",
+   "say": "Allopurinol safety includes rash warning, severe cutaneous adverse reaction risk with HLA-B star 58:01 in Han Chinese, Thai and Korean ancestry and kidney impairment, interactions azathioprine and mercaptopurine, and dose adjustment renal function without withholding titration. Febuxostat is alternative with cardiovascular history discussion and liver monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Warn",
+      "Rash, fever, mouth sores: stop, seek care"
+     ],
+     [
+      "Genetics",
+      "HLA-B*58:01 high-risk ancestry"
+     ],
+     [
+      "Interactions",
+      "Azathioprine, mercaptopurine"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lifestyle measures** support but rarely replace drug therapy where indications exist: weight loss, alcohol and sugary drink reduction, limiting purine-rich meat and seafood, adequate hydration, reviewing thiazide diuretics and considering losartan where hypertension therapy allows. Cherry products and supplements lack target-level evidence and must not delay urate lowering.",
+   "say": "Lifestyle measures support but rarely replace drug therapy where indications exist: weight loss, alcohol and sugary drink reduction, limiting purine-rich meat and seafood, adequate hydration, reviewing thiazide diuretics and considering losartan where hypertension therapy allows. Cherry products and supplements lack target-level evidence and must not delay urate lowering.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Reduce",
+      "Alcohol, sugary drinks, weight"
+     ],
+     [
+      "Review",
+      "Diuretics, aspirin indication"
+     ],
+     [
+      "Adjunct only",
+      "Diet and supplements"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tophi and erosions** signal chronic crystal burden needing sustained target control for dissolution over months to years. Refractory disease despite optimised xanthine oxidase inhibition needs rheumatology escalation: combination uricosuric where kidney and stone risk permit, or pegloticase in selected severe tophaceous disease with infusion and G6PD precautions.",
+   "say": "Tophi and erosions signal chronic crystal burden needing sustained target control for dissolution over months to years. Refractory disease despite optimised xanthine oxidase inhibition needs rheumatology escalation: combination uricosuric where kidney and stone risk permit, or pegloticase in selected severe tophaceous disease with infusion and G6PD precautions.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Sustained urate target",
+     "Tophi shrink slowly",
+     "Escalate refractory disease",
+     "Protect joints and skin"
+    ]
+   }
+  },
+  {
+   "tx": "**Calcium pyrophosphate disease** mimics gout in knees, wrists and symphysis with chondrocalcinosis and rhomboid positively birefringent crystals. No crystal-dissolving therapy exists; treat flares anti-inflammatory, consider low-dose colchicine prophylaxis, screen hyperparathyroidism, haemochromatosis, hypomagnesaemia and hypothyroidism in younger patients, and support joint function with physiotherapy.",
+   "say": "Calcium pyrophosphate disease mimics gout in knees, wrists and symphysis with chondrocalcinosis and rhomboid positively birefringent crystals. No crystal-dissolving therapy exists; treat flares anti-inflammatory, consider low-dose colchicine prophylaxis, screen hyperparathyroidism, haemochromatosis, hypomagnesaemia and hypothyroidism in younger patients, and support joint function with physiotherapy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Gout",
+     "points": [
+      "Needle-shaped urate crystals",
+      "Urate lowering dissolves burden"
+     ]
+    },
+    "right": {
+     "title": "CPPD",
+     "points": [
+      "Rhomboid calcium crystals",
+      "Anti-inflammatory control only"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** abrupt podagra is gout even when urate normal during flare, but fever or diagnostic doubt demands aspiration to exclude sepsis. Acute treatment chooses NSAID, low-dose colchicine or glucocorticoid by kidney, heart, gut and diabetes comorbidity. Recurrent flares, tophi, erosions or stones mandate urate lowering titrated to target with prophylaxis, not fixed low dose forever. Warn allopurinol rash, test HLA risk ancestry where indicated, review diuretics and alcohol, treat cardiovascular and kidney comorbidity, and remember calcium pyrophosphate disease has no dissolving therapy, only anti-inflammatory control.",
+   "say": "Exam synthesis: abrupt podagra is gout even when urate normal during flare, but fever or diagnostic doubt demands aspiration to exclude sepsis. Acute treatment chooses NSAID, low-dose colchicine or glucocorticoid by kidney, heart, gut and diabetes comorbidity. Recurrent flares, tophi, erosions or stones mandate urate lowering titrated to target with prophylaxis, not fixed low dose forever. Warn allopurinol rash, test HLA risk ancestry where indicated, review diuretics and alcohol, treat cardiovascular and kidney comorbidity, and remember calcium pyrophosphate disease has no dissolving therapy, only anti-inflammatory control.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Exclude sepsis",
+     "Treat flare by comorbidity",
+     "Titrate urate to target",
+     "Prophylaxis and comorbidity care"
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ACR Guideline for the Management of Gout",
+  "EULAR recommendations for the management of gout",
+  "Therapeutic Guidelines: Rheumatology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

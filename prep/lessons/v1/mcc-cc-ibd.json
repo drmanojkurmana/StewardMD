@@ -1,0 +1,204 @@
+{
+ "v": 1,
+ "module": "mcc-cc-ibd",
+ "subject": "mcc-chronic-care",
+ "title": "Inflammatory Bowel Disease: Crohn Disease and Ulcerative Colitis",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Ulcerative colitis** inflames colonic mucosa continuously from rectum proximally, causing bloody diarrhoea, urgency, tenesmus and cramping. **Crohn disease** can affect any gut segment transmurally with skip lesions, strictures, fistulas, abscesses, perianal disease, weight loss and malabsorption. Infection, including Clostridioides difficile, must be excluded during flares.",
+   "say": "Ulcerative colitis inflames colonic mucosa continuously from rectum proximally, causing bloody diarrhoea, urgency, tenesmus and cramping. Crohn disease can affect any gut segment transmurally with skip lesions, strictures, fistulas, abscesses, perianal disease, weight loss and malabsorption. Infection, including Clostridioides difficile, must be excluded during flares.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Ulcerative colitis",
+     "points": [
+      "Continuous colonic mucosa",
+      "Bloody diarrhoea, urgency"
+     ]
+    },
+    "right": {
+     "title": "Crohn disease",
+     "points": [
+      "Transmural, skip lesions",
+      "Stricture, fistula, malabsorption"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Assessment** integrates stool frequency, blood, pain, fever, weight, haemoglobin, CRP, albumin, iron, faecal calprotectin, endoscopy with biopsies, cross-sectional imaging for Crohn complications, vaccination, bone health, mood, fatigue and cancer surveillance needs. Treat-to-target aims clinical remission plus biomarker and endoscopic healing, not symptoms alone.",
+   "say": "Assessment integrates stool frequency, blood, pain, fever, weight, haemoglobin, CRP, albumin, iron, faecal calprotectin, endoscopy with biopsies, cross-sectional imaging for Crohn complications, vaccination, bone health, mood, fatigue and cancer surveillance needs. Treat-to-target aims clinical remission plus biomarker and endoscopic healing, not symptoms alone.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Symptoms and bloods",
+     "Calprotectin trend",
+     "Endoscopy or imaging",
+     "Target healing, review"
+    ]
+   }
+  },
+  {
+   "tx": "**Mesalazine** is foundation ulcerative colitis maintenance; combined oral and rectal therapy reaches distal colon best and adherence support restores control. Mesalazine lacks meaningful efficacy Crohn disease. Corticosteroids induce remission in both diseases but never maintain it; steroid dependence signals need escalation and cumulative bone, metabolic and infection harm review.",
+   "say": "Mesalazine is foundation ulcerative colitis maintenance; combined oral and rectal therapy reaches distal colon best and adherence support restores control. Mesalazine lacks meaningful efficacy Crohn disease. Corticosteroids induce remission in both diseases but never maintain it; steroid dependence signals need escalation and cumulative bone, metabolic and infection harm review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "UC",
+      "Oral plus rectal mesalazine"
+     ],
+     [
+      "Crohn",
+      "Mesalazine not maintenance"
+     ],
+     [
+      "Steroids",
+      "Induction only, taper plan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Acute severe ulcerative colitis** with frequent bloody stools, fever, tachycardia, anaemia and tenderness is emergency: admit, resuscitate, intravenous steroids, electrolytes, transfusion assessment, thromboprophylaxis, infection exclusion, surgical co-review, avoid antimotility drugs. Nonresponse by day three prompts rescue infliximab or ciclosporin versus colectomy decision without delay.",
+   "say": "Acute severe ulcerative colitis with frequent bloody stools, fever, tachycardia, anaemia and tenderness is emergency: admit, resuscitate, intravenous steroids, electrolytes, transfusion assessment, thromboprophylaxis, infection exclusion, surgical co-review, avoid antimotility drugs. Nonresponse by day three prompts rescue infliximab or ciclosporin versus colectomy decision without delay.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Admit and resuscitate",
+     "IV steroids, exclude infection",
+     "Day-three response check",
+     "Rescue therapy or colectomy"
+    ]
+   }
+  },
+  {
+   "tx": "**Crohn disease** with poor prognostic features needs early effective biologic or immunomodulator therapy to prevent stricturing, penetrating damage and surgery. Before immunosuppression screen tuberculosis, hepatitis B, varicella immunity, malignancy, vaccination, thiopurine metabolism where relevant, smoking status. Smoking cessation halves recurrence and improves treatment response.",
+   "say": "Crohn disease with poor prognostic features needs early effective biologic or immunomodulator therapy to prevent stricturing, penetrating damage and surgery. Before immunosuppression screen tuberculosis, hepatitis B, varicella immunity, malignancy, vaccination, thiopurine metabolism where relevant, smoking status. Smoking cessation halves recurrence and improves treatment response.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Early effective therapy",
+      "Prevent bowel damage"
+     ],
+     [
+      "Screen first",
+      "TB, hepatitis B, vaccines"
+     ],
+     [
+      "Stop smoking",
+      "Halves recurrence risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Perianal Crohn fistulas** need combined medical-surgical care: drain abscess, seton placement, MRI pelvis, biologic therapy typically anti-TNF based, antibiotics for sepsis, nutrition and smoking cessation. Antibiotics alone rarely close complex tracts. Proctectomy is last resort refractory destructive disease after sphincter-sparing options exhausted.",
+   "say": "Perianal Crohn fistulas need combined medical-surgical care: drain abscess, seton placement, MRI pelvis, biologic therapy typically anti-TNF based, antibiotics for sepsis, nutrition and smoking cessation. Antibiotics alone rarely close complex tracts. Proctectomy is last resort refractory destructive disease after sphincter-sparing options exhausted.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Drain sepsis",
+     "Seton and MRI",
+     "Biologic healing therapy",
+     "Surgical review"
+    ]
+   }
+  },
+  {
+   "tx": "**Long-term risks** include colorectal cancer with long-standing extensive colitis, especially primary sclerosing cholangitis needing annual surveillance, osteoporosis, anaemia, B12 and vitamin D deficiency after ileal disease or resection, kidney stones, gallstones, depression, fatigue and work disability. Vaccination, bone protection, nutrition and mental health are core care.",
+   "say": "Long-term risks include colorectal cancer with long-standing extensive colitis, especially primary sclerosing cholangitis needing annual surveillance, osteoporosis, anaemia, B12 and vitamin D deficiency after ileal disease or resection, kidney stones, gallstones, depression, fatigue and work disability. Vaccination, bone protection, nutrition and mental health are core care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Cancer",
+      "Surveillance, PSC annual"
+     ],
+     [
+      "Nutrition",
+      "Iron, B12, vitamin D"
+     ],
+     [
+      "Whole person",
+      "Bone, mood, fatigue, work"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pregnancy and surgery** planning: active disease harms pregnancy more than most maintenance therapies; methotrexate is teratogenic and stops before conception, folate supplemented, biologics usually continued specialist-guided. Colectomy cures ulcerative colitis colonic disease but pouchitis and fertility effects follow; Crohn surgery treats complications, not cure, recurrence prevention follows resection.",
+   "say": "Pregnancy and surgery planning: active disease harms pregnancy more than most maintenance therapies; methotrexate is teratogenic and stops before conception, folate supplemented, biologics usually continued specialist-guided. Colectomy cures ulcerative colitis colonic disease but pouchitis and fertility effects follow; Crohn surgery treats complications, not cure, recurrence prevention follows resection.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Pregnancy",
+     "points": [
+      "Control disease",
+      "Stop methotrexate preconception"
+     ]
+    },
+    "right": {
+     "title": "Surgery",
+     "points": [
+      "UC colectomy curative for colon",
+      "Crohn resection not curative"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** bloody urgency with continuous colonic disease is ulcerative colitis, transmural skip lesions with strictures, fistulas and malabsorption Crohn disease. Mesalazine maintains ulcerative colitis, combined oral and rectal best distally, while steroids only induce remission in either disease. Acute severe colitis needs admission, intravenous steroids, infection exclusion, surgical co-review and day-three rescue decision. Crohn poor-prognosis disease earns early effective therapy after tuberculosis and hepatitis screening. Long-term care covers cancer surveillance, especially primary sclerosing cholangitis, bone, nutrition, vaccination, fatigue, mood, pregnancy planning and smoking cessation. Shared decision-making sustains adherence through flares and remission alike.",
+   "say": "Exam synthesis: bloody urgency with continuous colonic disease is ulcerative colitis, transmural skip lesions with strictures, fistulas and malabsorption Crohn disease. Mesalazine maintains ulcerative colitis, combined oral and rectal best distally, while steroids only induce remission in either disease. Acute severe colitis needs admission, intravenous steroids, infection exclusion, surgical co-review and day-three rescue decision. Crohn poor-prognosis disease earns early effective therapy after tuberculosis and hepatitis screening. Long-term care covers cancer surveillance, especially primary sclerosing cholangitis, bone, nutrition, vaccination, fatigue, mood, pregnancy planning and smoking cessation. Shared decision-making sustains adherence through flares and remission alike.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Distinguish",
+      "Colonic continuous vs transmural skip"
+     ],
+     [
+      "Escalate",
+      "Steroid dependence, severe colitis"
+     ],
+     [
+      "Protect",
+      "Cancer, bone, nutrition, mood"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ACG Clinical Guideline: Ulcerative Colitis in Adults",
+  "ECCO Guidelines on Crohn’s Disease",
+  "Therapeutic Guidelines: Gastrointestinal"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

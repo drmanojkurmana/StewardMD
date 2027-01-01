@@ -1,0 +1,277 @@
+{
+ "v": 1,
+ "module": "mcc-ac-obstetric",
+ "subject": "mcc-acute-care",
+ "title": "Obstetric Emergencies: Haemorrhage, Hypertension and Collapse",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Postpartum haemorrhage** framework is tone, tissue, trauma and thrombin. Atonic boggy uterus needs massage, oxytocin, empty bladder, inspection of placenta and genital tract, large-bore access, crossmatch, major haemorrhage protocol and tranexamic acid within three hours. Resuscitation and cause treatment run simultaneously with obstetric, anaesthetic, haematology and theatre teams. Early warning scores, urine output, lactate, fibrinogen viscoelastic testing guide transfusion ratios calcium temperature acidosis correction.",
+   "say": "Postpartum haemorrhage framework is tone, tissue, trauma and thrombin. Atonic boggy uterus needs massage, oxytocin, empty bladder, inspection of placenta and genital tract, large-bore access, crossmatch, major haemorrhage protocol and tranexamic acid within three hours. Resuscitation and cause treatment run simultaneously with obstetric, anaesthetic, haematology and theatre teams. Early warning scores, urine output, lactate, fibrinogen viscoelastic testing guide transfusion ratios calcium temperature acidosis correction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Tone",
+      "Massage, oxytocics"
+     ],
+     [
+      "Tissue trauma",
+      "Placenta, lacerations"
+     ],
+     [
+      "Thrombin",
+      "Coagulopathy, blood products"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Severe pre-eclampsia** headache, visual disturbance, epigastric pain, hyperreflexia and severe hypertension threaten eclampsia, stroke, abruption and liver rupture. Urgent antihypertensive therapy, magnesium sulfate seizure prophylaxis, fluid caution, bloods, fetal assessment and expedited delivery planning follow stabilisation. HELLP adds haemolysis, liver injury and low platelets.",
+   "say": "Severe pre-eclampsia headache, visual disturbance, epigastric pain, hyperreflexia and severe hypertension threaten eclampsia, stroke, abruption and liver rupture. Urgent antihypertensive therapy, magnesium sulfate seizure prophylaxis, fluid caution, bloods, fetal assessment and expedited delivery planning follow stabilisation. HELLP adds haemolysis, liver injury and low platelets.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Severe hypertension"
+     },
+     {
+      "id": "b",
+      "label": "Control pressure"
+     },
+     {
+      "id": "c",
+      "label": "Magnesium sulfate"
+     },
+     {
+      "id": "d",
+      "label": "Plan delivery"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antepartum bleeding** patterns separate abruption painful tense uterus fetal distress shock, placenta praevia painless bleeding soft uterus low placenta, and vasa praevia fetal bleeding at membrane rupture. Digital vaginal examination is avoided in praevia before ultrasound and theatre readiness. Resuscitation, crossmatch, anti-D if Rh negative, fetal monitoring.",
+   "say": "Antepartum bleeding patterns separate abruption painful tense uterus fetal distress shock, placenta praevia painless bleeding soft uterus low placenta, and vasa praevia fetal bleeding at membrane rupture. Digital vaginal examination is avoided in praevia before ultrasound and theatre readiness. Resuscitation, crossmatch, anti-D if Rh negative, fetal monitoring.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Abruption",
+     "points": [
+      "Painful, woody uterus",
+      "Fetal distress, DIC risk"
+     ]
+    },
+    "right": {
+     "title": "Praevia",
+     "points": [
+      "Painless, soft uterus",
+      "Avoid digital examination"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Maternal collapse** causes include haemorrhage, embolism amniotic fluid or pulmonary, eclampsia, sepsis, anaesthetic complications and cardiac disease. Call obstetric emergency team, airway breathing circulation, left lateral tilt if pregnant, treat reversible causes, perimortem caesarean by five minutes if arrest and uterus above umbilicus without ROSC. Magnesium toxicity respiratory depression absent reflexes hypotension calcium gluconate antidote monitoring urine output renal function.",
+   "say": "Maternal collapse causes include haemorrhage, embolism amniotic fluid or pulmonary, eclampsia, sepsis, anaesthetic complications and cardiac disease. Call obstetric emergency team, airway breathing circulation, left lateral tilt if pregnant, treat reversible causes, perimortem caesarean by five minutes if arrest and uterus above umbilicus without ROSC. Magnesium toxicity respiratory depression absent reflexes hypotension calcium gluconate antidote monitoring urine output renal function.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Collapse recognised"
+     },
+     {
+      "id": "b",
+      "label": "Resuscitate, tilt left"
+     },
+     {
+      "id": "c",
+      "label": "Treat cause"
+     },
+     {
+      "id": "d",
+      "label": "Perimortem section if arrest"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Uterine rupture** in labour after caesarean presents pain, bleeding, fetal bradycardia and loss of station, needing immediate laparotomy delivery and haemorrhage control. Shoulder dystocia after head delivery needs help, McRoberts hyperflexed hips and suprapubic pressure, internal manoeuvres, never fundal pressure or forceful traction injuring brachial plexus.",
+   "say": "Uterine rupture in labour after caesarean presents pain, bleeding, fetal bradycardia and loss of station, needing immediate laparotomy delivery and haemorrhage control. Shoulder dystocia after head delivery needs help, McRoberts hyperflexed hips and suprapubic pressure, internal manoeuvres, never fundal pressure or forceful traction injuring brachial plexus.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Rupture",
+     "points": [
+      "Pain, bradycardia, station loss",
+      "Immediate laparotomy"
+     ]
+    },
+    "right": {
+     "title": "Shoulder dystocia",
+     "points": [
+      "McRoberts, suprapubic pressure",
+      "No fundal pressure"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Cord prolapse** compresses umbilical vessels causing fetal hypoxia: call emergency, manually elevate presenting part, maternal knee-chest or left lateral position, minimal cord handling kept warm moist, category-one caesarean unless vaginal delivery imminent. Bladder filling and tocolysis are adjuncts in some protocols while theatre prepares.",
+   "say": "Cord prolapse compresses umbilical vessels causing fetal hypoxia: call emergency, manually elevate presenting part, maternal knee-chest or left lateral position, minimal cord handling kept warm moist, category-one caesarean unless vaginal delivery imminent. Bladder filling and tocolysis are adjuncts in some protocols while theatre prepares.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cord prolapse"
+     },
+     {
+      "id": "b",
+      "label": "Elevate presenting part"
+     },
+     {
+      "id": "c",
+      "label": "Position mother"
+     },
+     {
+      "id": "d",
+      "label": "Urgent caesarean"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Genital tract sepsis** postpartum fever, uterine tenderness, offensive lochia, tachycardia and hypotension needs sepsis bundle cultures lactate broad antibiotics fluids and source assessment for retained products or abscess. Group A streptococcus can progress fulminantly. Mastitis, urinary infection, pneumonia and wound infection remain parallel sources to examine. Contraception, anaemia iron, mental health, infant feeding, safeguarding domestic abuse and social support complete postnatal recovery planning.",
+   "say": "Genital tract sepsis postpartum fever, uterine tenderness, offensive lochia, tachycardia and hypotension needs sepsis bundle cultures lactate broad antibiotics fluids and source assessment for retained products or abscess. Group A streptococcus can progress fulminantly. Mastitis, urinary infection, pneumonia and wound infection remain parallel sources to examine. Contraception, anaemia iron, mental health, infant feeding, safeguarding domestic abuse and social support complete postnatal recovery planning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Endometritis",
+      "Tender uterus, offensive lochia"
+     ],
+     [
+      "Sepsis bundle",
+      "Cultures, antibiotics, fluids"
+     ],
+     [
+      "Source",
+      "Retained products, abscess"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** bleeding pattern plus uterine tone localises antepartum cause; severe hypertension plus cerebral or hepatic symptoms is pre-eclampsia until proven otherwise; postpartum boggy uterus is atony first. Maternal resuscitation is fetal resuscitation, and early senior multidisciplinary help changes outcomes in every obstetric emergency.",
+   "say": "Exam synthesis: bleeding pattern plus uterine tone localises antepartum cause; severe hypertension plus cerebral or hepatic symptoms is pre-eclampsia until proven otherwise; postpartum boggy uterus is atony first. Maternal resuscitation is fetal resuscitation, and early senior multidisciplinary help changes outcomes in every obstetric emergency.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Mother first",
+     "points": [
+      "Airway, breathing, circulation",
+      "Left tilt, blood products"
+     ]
+    },
+    "right": {
+     "title": "Baby",
+     "points": [
+      "Monitoring after stabilisation",
+      "Delivery timing MDT"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Documentation and debrief** estimated blood loss measurement drapes weighing, uterotonic doses timing, blood products, placenta histology, perineal trauma repair, neonatal condition, maternal observations early warning scores. Psychological trauma birth experience partner support follow-up contraception future pregnancy planning recurrence prevention, incident review learning without blame culture. Simulation drills, blood product availability, theatre readiness and clear escalation thresholds prepare teams for rare catastrophic obstetric events.",
+   "say": "Documentation and debrief estimated blood loss measurement drapes weighing, uterotonic doses timing, blood products, placenta histology, perineal trauma repair, neonatal condition, maternal observations early warning scores. Psychological trauma birth experience partner support follow-up contraception future pregnancy planning recurrence prevention, incident review learning without blame culture. Simulation drills, blood product availability, theatre readiness and clear escalation thresholds prepare teams for rare catastrophic obstetric events.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Measure",
+      "Blood loss, observations"
+     ],
+     [
+      "Record",
+      "Drugs, products, placenta"
+     ],
+     [
+      "Follow-up",
+      "Debrief, future pregnancy plan"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "RCOG Green-top Guidelines on obstetric emergencies",
+  "NICE guideline NG133 Hypertension in pregnancy"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

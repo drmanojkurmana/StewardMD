@@ -1,0 +1,277 @@
+{
+ "v": 1,
+ "module": "mcc-ac-skin",
+ "subject": "mcc-acute-care",
+ "title": "Necrotising Infections, Cellulitis and Skin Emergencies",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Cellulitis** unilateral spreading erythema warmth pain fever lymphangitis portal entry insect bite ulcer tinea, usually streptococci Staphylococcus aureus. Antibiotics route severity allergy local guidance, elevation analgesia border marking review abscess necrosis. Bilateral chronic redness venous eczema lipodermatosclerosis usually, bilateral cellulitis rare and diagnosis reconsidered. Photographs consent border marking time review objective spread, pain score temperature pulse blood pressure lactate severity.",
+   "say": "Cellulitis unilateral spreading erythema warmth pain fever lymphangitis portal entry insect bite ulcer tinea, usually streptococci Staphylococcus aureus. Antibiotics route severity allergy local guidance, elevation analgesia border marking review abscess necrosis. Bilateral chronic redness venous eczema lipodermatosclerosis usually, bilateral cellulitis rare and diagnosis reconsidered. Photographs consent border marking time review objective spread, pain score temperature pulse blood pressure lactate severity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Unilateral",
+      "Hot, painful, spreading"
+     ],
+     [
+      "Systemic",
+      "Fever, lymphangitis"
+     ],
+     [
+      "Care",
+      "Antibiotics, elevation, mark border"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Erysipelas** superficial streptococcal cellulitis sharply demarcated raised fiery erythema fever face leg portal nasal vestibule toe web. Penicillin flucloxacillin guidance, analgesia elevation, monitor abscess sepsis orbital involvement facial disease. Rosacea chronic flushing papules afebrile, shingles dermatomal vesicles, contact dermatitis itchy exposure pattern.",
+   "say": "Erysipelas superficial streptococcal cellulitis sharply demarcated raised fiery erythema fever face leg portal nasal vestibule toe web. Penicillin flucloxacillin guidance, analgesia elevation, monitor abscess sepsis orbital involvement facial disease. Rosacea chronic flushing papules afebrile, shingles dermatomal vesicles, contact dermatitis itchy exposure pattern.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Erysipelas",
+     "points": [
+      "Demarcated, raised, fiery",
+      "Fever, streptococcal"
+     ]
+    },
+    "right": {
+     "title": "Mimics",
+     "points": [
+      "Rosacea, dermatitis",
+      "Shingles vesicles"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Abscess** fluctuant pus collection antibiotics penetrate poorly, incision drainage source control cultures surrounding cellulitis antibiotics sepsis assessment wound care. Injecting drug use endocarditis bacteraemia blood-borne virus testing vaccination addiction referral. Diabetic foot deep infection probe bone multidisciplinary imaging vascular offloading debridement decisions limb preservation.",
+   "say": "Abscess fluctuant pus collection antibiotics penetrate poorly, incision drainage source control cultures surrounding cellulitis antibiotics sepsis assessment wound care. Injecting drug use endocarditis bacteraemia blood-borne virus testing vaccination addiction referral. Diabetic foot deep infection probe bone multidisciplinary imaging vascular offloading debridement decisions limb preservation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Collection identified"
+     },
+     {
+      "id": "b",
+      "label": "Incision drainage"
+     },
+     {
+      "id": "c",
+      "label": "Cultures, antibiotics"
+     },
+     {
+      "id": "d",
+      "label": "Source and host assessed"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Necrotising fasciitis** pain out of proportion, rapid spread, bullae, crepitus, skin necrosis, shock, diabetes immunosuppression trauma. Immediate surgical exploration debridement broad antibiotics critical care resuscitation, imaging never delays theatre high suspicion. LRINEC laboratory score supports, normal score does not exclude fascial necrosis. Diabetes neuropathy arterial disease immune suppression alcohol injecting drug use bite wounds change organism coverage thresholds.",
+   "say": "Necrotising fasciitis pain out of proportion, rapid spread, bullae, crepitus, skin necrosis, shock, diabetes immunosuppression trauma. Immediate surgical exploration debridement broad antibiotics critical care resuscitation, imaging never delays theatre high suspicion. LRINEC laboratory score supports, normal score does not exclude fascial necrosis. Diabetes neuropathy arterial disease immune suppression alcohol injecting drug use bite wounds change organism coverage thresholds.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pain",
+      "Out of proportion"
+     ],
+     [
+      "Skin",
+      "Bullae, crepitus, necrosis"
+     ],
+     [
+      "Action",
+      "Theatre now, antibiotics, ICU"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Course interpretation** erythema may spread first twenty-four hours inflammation lag despite effective antibiotics while pain fever CRP improve; close border pain systemic monitoring distinguishes expected lag from abscess resistance wrong diagnosis necrosis. Mark timed review photographs consent, escalate pain toxicity bullae crepitus hypotension immediately.",
+   "say": "Course interpretation erythema may spread first twenty-four hours inflammation lag despite effective antibiotics while pain fever CRP improve; close border pain systemic monitoring distinguishes expected lag from abscess resistance wrong diagnosis necrosis. Mark timed review photographs consent, escalate pain toxicity bullae crepitus hypotension immediately.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Improving trajectory",
+     "points": [
+      "Pain fever CRP falling",
+      "Border lag possible"
+     ]
+    },
+    "right": {
+     "title": "Escalate",
+     "points": [
+      "Pain toxicity rising",
+      "Bullae, crepitus, shock"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Recurrent cellulitis** lymphoedema venous insufficiency toe-web tinea fissures ulcers eczema entry points. Treat fungal infection skin barrier emollients compression arterial assessment elevation exercise weight lymphoedema management, early self-start plan selected, prophylactic penicillin specialist frequent episodes despite measures resistance review.",
+   "say": "Recurrent cellulitis lymphoedema venous insufficiency toe-web tinea fissures ulcers eczema entry points. Treat fungal infection skin barrier emollients compression arterial assessment elevation exercise weight lymphoedema management, early self-start plan selected, prophylactic penicillin specialist frequent episodes despite measures resistance review.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Entry point treated"
+     },
+     {
+      "id": "b",
+      "label": "Skin barrier restored"
+     },
+     {
+      "id": "c",
+      "label": "Compression, elevation"
+     },
+     {
+      "id": "d",
+      "label": "Recurrence plan"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Inflammatory mimics** erythema nodosum tender shin nodules streptococcus sarcoid IBD pregnancy; pyoderma gangrenosum violaceous undermined ulcer pathergy IBD arthritis haematological disease dermatology immunosuppression avoid aggressive debridement. Vasculitis palpable purpura systemic organs, thrombosis swelling pain no fever lymphangitis, gout joint erythema urate crystals. Wound care dressings exudate odour pain, nutrition protein, glycaemic control, pressure offloading and vascular optimisation healing.",
+   "say": "Inflammatory mimics erythema nodosum tender shin nodules streptococcus sarcoid IBD pregnancy; pyoderma gangrenosum violaceous undermined ulcer pathergy IBD arthritis haematological disease dermatology immunosuppression avoid aggressive debridement. Vasculitis palpable purpura systemic organs, thrombosis swelling pain no fever lymphangitis, gout joint erythema urate crystals. Wound care dressings exudate odour pain, nutrition protein, glycaemic control, pressure offloading and vascular optimisation healing.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Erythema nodosum",
+      "Tender shin nodules"
+     ],
+     [
+      "Pyoderma",
+      "Violaceous undermined ulcer"
+     ],
+     [
+      "Vasculitis",
+      "Palpable purpura systemic"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hand infections** fight bite joint penetration septic arthritis flexor sheath Kanavel signs pain fusiform swelling flexed finger tenderness sheath, human oral flora urgent hand surgery washout antibiotics tetanus blood-borne virus assessment. Felon pulp space, paronychia nail fold, herpetic whitlow vesicles avoid incision. Escalation thresholds, senior review timing and clear documentation of response to treatment keep deteriorating patients visible to the whole team.",
+   "say": "Hand infections fight bite joint penetration septic arthritis flexor sheath Kanavel signs pain fusiform swelling flexed finger tenderness sheath, human oral flora urgent hand surgery washout antibiotics tetanus blood-borne virus assessment. Felon pulp space, paronychia nail fold, herpetic whitlow vesicles avoid incision. Escalation thresholds, senior review timing and clear documentation of response to treatment keep deteriorating patients visible to the whole team.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Fight bite",
+     "points": [
+      "Joint penetration risk",
+      "Hand surgery washout"
+     ]
+    },
+    "right": {
+     "title": "Flexor sheath",
+     "points": [
+      "Kanavel signs",
+      "Urgent drainage antibiotics"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Antibiotic stewardship** culture pus blood severe, allergy MRSA risk travel contacts, narrow therapy susceptibilities, intravenous oral switch afebrile improving, duration review, Clostridioides difficile tendon QT renal adverse effects counselling. Tetanus wound care, diabetes vascular neuropathy foot examination, smoking alcohol nutrition healing optimisation. Early surgical opinion pain toxicity rapid spread protects limb life; reassessment interval and escalation triggers must be explicit.",
+   "say": "Antibiotic stewardship culture pus blood severe, allergy MRSA risk travel contacts, narrow therapy susceptibilities, intravenous oral switch afebrile improving, duration review, Clostridioides difficile tendon QT renal adverse effects counselling. Tetanus wound care, diabetes vascular neuropathy foot examination, smoking alcohol nutrition healing optimisation. Early surgical opinion pain toxicity rapid spread protects limb life; reassessment interval and escalation triggers must be explicit.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Culture severe infection"
+     },
+     {
+      "id": "b",
+      "label": "Empiric local guidance"
+     },
+     {
+      "id": "c",
+      "label": "Narrow, switch oral"
+     },
+     {
+      "id": "d",
+      "label": "Review duration adverse effects"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG141 Cellulitis and erysipelas antimicrobial prescribing",
+  "British Association of Dermatologists guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

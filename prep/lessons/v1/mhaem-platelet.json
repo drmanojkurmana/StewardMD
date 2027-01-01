@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "mhaem-platelet",
+ "subject": "mrcp-haematology-oncology",
+ "title": "Platelet Disorders: ITP, TTP and HIT",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Thrombocytopenia assessment** bleeding mucocutaneous, petechiae, purpura, epistaxis, menorrhagia, intracranial/GI danger, platelet count trend, other cell lines, film schistocytes/blasts/giant platelets, spleen, drugs, heparin, pregnancy, infection, liver, autoimmune. Pseudothrombocytopenia EDTA clumping citrate sample. Coagulation distinguishes DIC/TTP/ITP patterns. In examinations, link thrombocytopenia assessment to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Thrombocytopenia assessment bleeding mucocutaneous, petechiae, purpura, epistaxis, menorrhagia, intracranial/GI danger, platelet count trend, other cell lines, film schistocytes/blasts/giant platelets, spleen, drugs, heparin, pregnancy, infection, liver, autoimmune. Pseudothrombocytopenia EDTA clumping citrate sample. Coagulation distinguishes DIC/TTP/ITP patterns. In examinations, link thrombocytopenia assessment to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Assess",
+      "Bleeding, trend, film, spleen"
+     ],
+     [
+      "Causes",
+      "Drugs, heparin, pregnancy, marrow"
+     ],
+     [
+      "Exclude",
+      "Pseudothrombocytopenia, DIC"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Immune thrombocytopenia** isolated platelet destruction/underproduction, normal spleen/other lines, secondary HIV, hepatitis, autoimmune, lymphoproliferative, drugs. Treat bleeding/count/procedure steroids, IVIG urgent rise, thrombopoietin agonists, rituximab, splenectomy chronic refractory vaccination. Avoid NSAID/IM injections, tranexamic mucosal, platelet transfusion life-threatening/procedure, pregnancy/neonatal planning. Clinically, immune thrombocytopenia should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Immune thrombocytopenia isolated platelet destruction/underproduction, normal spleen/other lines, secondary HIV, hepatitis, autoimmune, lymphoproliferative, drugs. Treat bleeding/count/procedure steroids, IVIG urgent rise, thrombopoietin agonists, rituximab, splenectomy chronic refractory vaccination. Avoid NSAID/IM injections, tranexamic mucosal, platelet transfusion life-threatening/procedure, pregnancy/neonatal planning. Clinically, immune thrombocytopenia should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pattern"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Chronic"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Thrombotic thrombocytopenic purpura** ADAMTS13 deficiency platelet microthrombi, MAHA schistocytes, thrombocytopenia, neuro/renal/cardiac ischaemia, coagulation normal. Plasma exchange urgent do not wait ADAMTS13, steroids, caplacizumab, rituximab pathway, folate, avoid platelet transfusion unless life-threatening. Relapse ADAMTS13 monitoring, pregnancy, triggers infection/drugs/autoimmune. Remember that thrombotic thrombocytopenic purpura decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Thrombotic thrombocytopenic purpura ADAMTS13 deficiency platelet microthrombi, MAHA schistocytes, thrombocytopenia, neuro/renal/cardiac ischaemia, coagulation normal. Plasma exchange urgent do not wait ADAMTS13, steroids, caplacizumab, rituximab pathway, folate, avoid platelet transfusion unless life-threatening. Relapse ADAMTS13 monitoring, pregnancy, triggers infection/drugs/autoimmune. Remember that thrombotic thrombocytopenic purpura decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Pattern",
+     "points": [
+      "MAHA, schistocytes, organ ischaemia",
+      "Plasma exchange urgent"
+     ]
+    },
+    "right": {
+     "title": "Avoid",
+     "points": [
+      "Platelet transfusion routine"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Haemolytic uraemic syndrome** Shiga toxin diarrhoea children renal failure MAHA/thrombocytopenia supportive, antibiotics/antimotility caution; atypical complement-mediated eculizumab/ravulizumab, meningococcal vaccination/prophylaxis, genetics/complement, transplant recurrence. Differentiate TTP ADAMTS13, DIC coagulation, malignant hypertension, scleroderma renal crisis, pregnancy HELLP/aHUS. The practical pearl is recognising haemolytic uraemic syndrome early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Haemolytic uraemic syndrome Shiga toxin diarrhoea children renal failure MAHA/thrombocytopenia supportive, antibiotics/antimotility caution; atypical complement-mediated eculizumab/ravulizumab, meningococcal vaccination/prophylaxis, genetics/complement, transplant recurrence. Differentiate TTP ADAMTS13, DIC coagulation, malignant hypertension, scleroderma renal crisis, pregnancy HELLP/aHUS. The practical pearl is recognising haemolytic uraemic syndrome early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "STEC",
+      "Diarrhoea, renal, supportive"
+     ],
+     [
+      "Atypical",
+      "Complement inhibition, vaccination"
+     ],
+     [
+      "Differentiate",
+      "TTP, DIC, HELLP"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Heparin-induced thrombocytopenia** platelet fall/thrombosis five-ten days heparin, 4Ts, PF4 antibodies/functional assay. Stop all heparin flushes/coated lines, non-heparin argatroban/fondaparinux/danaparoid renal/liver, avoid platelet transfusion/warfarin alone acute, transition warfarin platelet recovery overlap. Document allergy, future heparin avoidance cardiac surgery specialist. In examinations, link heparin-induced thrombocytopenia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Heparin-induced thrombocytopenia platelet fall/thrombosis five-ten days heparin, 4Ts, PF4 antibodies/functional assay. Stop all heparin flushes/coated lines, non-heparin argatroban/fondaparinux/danaparoid renal/liver, avoid platelet transfusion/warfarin alone acute, transition warfarin platelet recovery overlap. Document allergy, future heparin avoidance cardiac surgery specialist. In examinations, link heparin-induced thrombocytopenia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pattern"
+     },
+     {
+      "id": "b",
+      "label": "Act"
+     },
+     {
+      "id": "c",
+      "label": "Avoid"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**DIC** sepsis, malignancy, trauma, obstetric consumption platelets/fibrinogen, PT/APTT prolonged, D-dimer high, bleeding/microthrombosis. Treat cause, replace platelets/plasma/cryoprecipitate bleeding/procedure thresholds, anticoagulation thrombosis-predominant selected, ICU. Score ISTH, trend fibrinogen, schistocytes modest, liver disease mimic baseline coagulopathy. Clinically, dic should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "DIC sepsis, malignancy, trauma, obstetric consumption platelets/fibrinogen, PT/APTT prolonged, D-dimer high, bleeding/microthrombosis. Treat cause, replace platelets/plasma/cryoprecipitate bleeding/procedure thresholds, anticoagulation thrombosis-predominant selected, ICU. Score ISTH, trend fibrinogen, schistocytes modest, liver disease mimic baseline coagulopathy. Clinically, dic should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Pattern",
+     "points": [
+      "Consumption, fibrinogen low, D-dimer high",
+      "Cause, replace if bleeding"
+     ]
+    },
+    "right": {
+     "title": "ICU",
+     "points": [
+      "Organ support, trend labs"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Inherited platelet disorders** Bernard-Soulier giant platelets GPIb, Glanzmann GPIIb/IIIa aggregation failure, von Willebrand adhesion/factor VIII, storage pool, MYH9 macrothrombocytopenia kidney/hearing. Bleeding history, aggregometry, flow, genetics, dental/surgery tranexamic, desmopressin vWD, platelet transfusion/HLA alloimmunisation, recombinant VIIa selected. Avoid NSAIDs, childbirth planning. Remember that inherited platelet disorders decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Inherited platelet disorders Bernard-Soulier giant platelets GPIb, Glanzmann GPIIb/IIIa aggregation failure, von Willebrand adhesion/factor VIII, storage pool, MYH9 macrothrombocytopenia kidney/hearing. Bleeding history, aggregometry, flow, genetics, dental/surgery tranexamic, desmopressin vWD, platelet transfusion/HLA alloimmunisation, recombinant VIIa selected. Avoid NSAIDs, childbirth planning. Remember that inherited platelet disorders decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Bernard-Soulier",
+      "Giant, GPIb"
+     ],
+     [
+      "Glanzmann",
+      "GPIIb/IIIa aggregation"
+     ],
+     [
+      "vWD",
+      "Desmopressin, tranexamic, concentrate"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Procedures/pregnancy** platelet thresholds surgery/neuraxial by bleeding phenotype/count trend, ITP/gestational/pre-eclampsia/HELLP/TTP/aHUS differentiation, anaesthetic/haematology plan. IVIG/steroids ITP delivery, neonatal platelet cord count, avoid fetal scalp electrode/ventouse severe. Transfusion refractoriness HLA/HPA antibodies, matched platelets, bleeding source control. The practical pearl is recognising procedures/pregnancy early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Procedures/pregnancy platelet thresholds surgery/neuraxial by bleeding phenotype/count trend, ITP/gestational/pre-eclampsia/HELLP/TTP/aHUS differentiation, anaesthetic/haematology plan. IVIG/steroids ITP delivery, neonatal platelet cord count, avoid fetal scalp electrode/ventouse severe. Transfusion refractoriness HLA/HPA antibodies, matched platelets, bleeding source control. The practical pearl is recognising procedures/pregnancy early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Thresholds"
+     },
+     {
+      "id": "b",
+      "label": "Pregnancy"
+     },
+     {
+      "id": "c",
+      "label": "Neonate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British Society for Haematology ITP TTP HIT guidance",
+  "Hoffbrand Essential Haematology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

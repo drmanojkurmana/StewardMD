@@ -8321,6 +8321,612 @@
     "son-tls-cairo": 20,
     "son-vascular-access": 20
    }
+  },
+  "maikgold3": {
+   "adult-health-medicine": {
+    "ahm-acid-base": 9,
+    "ahm-af": 10,
+    "ahm-aged-care": 10,
+    "ahm-antimicrobial": 8,
+    "ahm-calcium": 10,
+    "ahm-cirrhosis": 9,
+    "ahm-dementia": 9,
+    "ahm-dka": 9,
+    "ahm-dyspepsia": 10,
+    "ahm-electrolytes": 10,
+    "ahm-epilepsy": 8,
+    "ahm-headache": 9,
+    "ahm-heart-failure": 9,
+    "ahm-hiv": 9,
+    "ahm-hypertension": 10,
+    "ahm-oncology": 9,
+    "ahm-palliative": 8,
+    "ahm-pe": 10,
+    "ahm-pericardial": 9,
+    "ahm-sepsis": 10,
+    "ahm-tb": 9,
+    "ahm-thyroid": 9,
+    "ahm-toxicology": 10,
+    "ahm-vte": 9
+   },
+   "adult-health-surgery": {
+    "ahs-anorectal": 10,
+    "ahs-burns": 10,
+    "ahs-chest-trauma": 9,
+    "ahs-colorectal": 8,
+    "ahs-hernia": 9,
+    "ahs-limb-ischaemia": 10,
+    "ahs-lower-limb": 8,
+    "ahs-neck": 10,
+    "ahs-paeds-surg": 8,
+    "ahs-prostate": 10,
+    "ahs-stones": 9,
+    "ahs-upper-limb": 9,
+    "ahs-venous": 8
+   },
+   "child-health": {
+    "ch-gastro": 8,
+    "ch-immunisation": 10,
+    "ch-neuro": 10,
+    "ch-resp-lower": 10,
+    "ch-safeguarding": 9,
+    "ch-safety": 9
+   },
+   "mcc-acute-care": {
+    "mcc-ac-acs": 8,
+    "mcc-ac-aki": 9,
+    "mcc-ac-aortic": 8,
+    "mcc-ac-arrhythmia": 9,
+    "mcc-ac-asthma": 8,
+    "mcc-ac-burns": 9,
+    "mcc-ac-colic": 9,
+    "mcc-ac-delirium": 9,
+    "mcc-ac-ectopic": 8,
+    "mcc-ac-ent": 9,
+    "mcc-ac-eye": 8,
+    "mcc-ac-glucose": 10,
+    "mcc-ac-headinjury": 10,
+    "mcc-ac-hf": 9,
+    "mcc-ac-obstetric": 10,
+    "mcc-ac-obstruction": 9,
+    "mcc-ac-pancreatitis": 8,
+    "mcc-ac-poisoning": 9,
+    "mcc-ac-psychiatric": 8,
+    "mcc-ac-pyelonephritis": 8,
+    "mcc-ac-rash": 9,
+    "mcc-ac-resus": 10,
+    "mcc-ac-skin": 9,
+    "mcc-ac-spine": 9,
+    "mcc-ac-withdrawal": 8
+   },
+   "mcc-chronic-care": {
+    "mcc-cc-af": 10,
+    "mcc-cc-anticoag": 10,
+    "mcc-cc-anxiety": 9,
+    "mcc-cc-dementia": 9,
+    "mcc-cc-epilepsy": 10,
+    "mcc-cc-gerd": 9,
+    "mcc-cc-geriatrics": 10,
+    "mcc-cc-gout": 10,
+    "mcc-cc-ibd": 9,
+    "mcc-cc-lipids": 10,
+    "mcc-cc-liver": 10,
+    "mcc-cc-oa": 10,
+    "mcc-cc-obesity": 9,
+    "mcc-cc-oncology": 8,
+    "mcc-cc-tb": 10,
+    "mcc-cc-thyroid": 10
+   },
+   "mcc-health-promotion": {
+    "mcc-hp-cervical": 8,
+    "mcc-hp-cvd": 9,
+    "mcc-hp-falls": 10,
+    "mcc-hp-hypertension-screen": 9,
+    "mcc-hp-mental-screen": 10,
+    "mcc-hp-newbornscreen": 9,
+    "mcc-hp-newcomers": 9,
+    "mcc-hp-sti": 9,
+    "mcc-hp-substance": 10,
+    "mcc-hp-travel": 10
+   },
+   "mcc-professional-behaviours": {
+    "mcc-pb-badnews": 10,
+    "mcc-pb-consent": 10,
+    "mcc-pb-disputes": 9,
+    "mcc-pb-diversity": 10,
+    "mcc-pb-grief": 9,
+    "mcc-pb-impairment": 9,
+    "mcc-pb-indigenous": 8,
+    "mcc-pb-interpreters": 8,
+    "mcc-pb-mentalhealthlaw": 8,
+    "mcc-pb-organ": 9,
+    "mcc-pb-records": 9,
+    "mcc-pb-rural": 8,
+    "mcc-pb-safety": 8,
+    "mcc-pb-stewardship": 9,
+    "mcc-pb-team": 8,
+    "mcc-pb-warn": 10
+   },
+   "medicine": {
+    "med-lab-interpretation": 10,
+    "med-osce-procedures": 10
+   },
+   "mental-health": {
+    "mh-alcohol": 9,
+    "mh-bipolar": 9,
+    "mh-eating": 8,
+    "mh-legal": 10,
+    "mh-medications": 9,
+    "mh-personality": 8,
+    "mh-rural": 8,
+    "mh-suicide": 9
+   },
+   "mrcp-basic-science": {
+    "mbsci-immunology": 10
+   },
+   "mrcp-cardiology": {
+    "mcard-valvular": 2
+   },
+   "mrcp-dermatology": {
+    "mderm-vasculitis": 1
+   },
+   "mrcp-endocrinology": {
+    "mendo-diab-emerg": 2
+   },
+   "mrcp-gastroenterology": {
+    "mgas-hepatitis": 3
+   },
+   "mrcp-haematology-oncology": {
+    "mhaem-acute-leuk": 5,
+    "mhaem-haemolysis": 5,
+    "mhaem-myeloma": 6,
+    "mhaem-platelet": 7
+   },
+   "mrcp-infectious-diseases": {
+    "minf-nosocomial": 7,
+    "minf-tb": 4
+   },
+   "mrcp-nephrology": {
+    "mneph-electrolytes": 1
+   },
+   "mrcp-neurology": {
+    "mneur-cns-infection": 2
+   },
+   "mrcp-ophthalmology": {
+    "mopht-amd": 1,
+    "mopht-diabetic": 3,
+    "mopht-glaucoma": 2
+   },
+   "mrcp-respiratory": {
+    "mresp-copd": 5,
+    "mresp-pe": 5,
+    "mresp-pleural-cancer": 5
+   },
+   "mrcp-statistics": {
+    "mstat-regression": 1
+   },
+   "mrcs-anaesthesia": {
+    "ans-cpr": 3,
+    "ans-intraop-complications": 5,
+    "ans-intubation": 8,
+    "ans-local-anaesthetics": 10,
+    "ans-monitoring": 4,
+    "ans-preop": 9
+   },
+   "mrcs-anatomy": {
+    "ana-connective-cartilage-bone": 1,
+    "ana-epithelium": 3,
+    "ana-gut-diaphragm": 6,
+    "ana-heart-vessels": 3,
+    "ana-nerve-injuries": 7,
+    "ana-orbit": 4,
+    "ana-skull-cranial-cavity": 9
+   },
+   "mrcs-ent": {
+    "ent-airway": 9,
+    "ent-ear-anatomy": 5,
+    "ent-epistaxis": 6,
+    "ent-facial-nerve": 10,
+    "ent-nasopharynx": 3,
+    "ent-otosclerosis": 6,
+    "ent-rhinitis-polyps": 3,
+    "ent-tonsils-adenoids": 8
+   },
+   "mrcs-medicine": {
+    "med-arrhythmias": 8,
+    "med-cirrhosis": 4,
+    "med-hiv": 8,
+    "med-ibd": 6,
+    "med-peptic-gi-bleed": 9,
+    "med-vasculitis-small": 8
+   },
+   "mrcs-microbiology": {
+    "mic-blood-tissue-protozoa": 2,
+    "mic-nematodes": 7,
+    "mic-superficial-subcutaneous-mycoses": 4,
+    "mic-systemic-opportunistic-mycoses": 2
+   },
+   "mrcs-orthopaedics": {
+    "ort-arthritis": 4,
+    "ort-benign-bone-tumours": 9,
+    "ort-forearm-wrist-injuries": 8,
+    "ort-hip-injuries": 9,
+    "ort-metabolic-bone": 10,
+    "ort-shoulder-arm-injuries": 3
+   },
+   "mrcs-pathology": {
+    "pat-plasma-cell-histiocytic": 3
+   },
+   "mrcs-pharmacology": {
+    "phm-anticoagulants": 7,
+    "phm-cytotoxic-anticancer": 2,
+    "phm-heart-failure": 3,
+    "phm-pharmacodynamics": 3
+   },
+   "mrcs-physiology": {
+    "phy-body-fluids": 8,
+    "phy-digestion-absorption": 2,
+    "phy-gfr": 7,
+    "phy-membrane-potentials": 5,
+    "phy-motility": 3,
+    "phy-sensory": 2,
+    "phy-tubular": 5
+   },
+   "mrcs-radiology": {
+    "rad-chest": 6,
+    "rad-musculoskeletal": 6,
+    "rad-neuroradiology": 3,
+    "rad-radiobiology": 4,
+    "rad-teletherapy": 10
+   },
+   "mrcs-surgery": {
+    "sur-thyroid": 1
+   },
+   "orthopaedics": {
+    "ort-neuromuscular": 4
+   },
+   "paediatrics": {
+    "ped-dose-calculation": 10
+   },
+   "pharmacology": {
+    "phm-high-alert-drugs": 10
+   },
+   "plab-anaesthesia": {
+    "ans-cpr": 5,
+    "ans-intraop-complications": 9,
+    "ans-intubation": 3,
+    "ans-preop": 5
+   },
+   "plab-anatomy": {
+    "ana-gut-diaphragm": 9,
+    "ana-heart-vessels": 8,
+    "ana-orbit": 9,
+    "ana-skull-cranial-cavity": 7
+   },
+   "plab-biochemistry": {
+    "bio-dna-replication-repair": 7,
+    "bio-specialised-products": 8,
+    "bio-water-soluble-vitamins": 3
+   },
+   "plab-ent": {
+    "ent-airway": 8,
+    "ent-ear-anatomy": 10,
+    "ent-epistaxis": 6,
+    "ent-nasopharynx": 5,
+    "ent-rhinitis-polyps": 7
+   },
+   "plab-forensic-medicine": {
+    "fmt-corrosive-metallic": 4,
+    "fmt-sexual-offences": 7
+   },
+   "plab-medicine": {
+    "med-acid-base": 3,
+    "med-cirrhosis": 6,
+    "med-ibd": 7
+   },
+   "plab-microbiology": {
+    "mic-antibodies-complement": 8,
+    "mic-herpesviruses": 7,
+    "mic-innate-antigens": 7,
+    "mic-systemic-opportunistic-mycoses": 10
+   },
+   "plab-obstetrics-gynaecology": {
+    "obg-anatomy-development": 6,
+    "obg-cervical-cancer": 2,
+    "obg-diagnosis-antenatal-care": 1,
+    "obg-maternal-physiology": 7,
+    "obg-placenta-fetus": 7
+   },
+   "plab-ophthalmology": {
+    "oph-anterior-uveitis": 1,
+    "oph-conjunctiva": 9
+   },
+   "plab-orthopaedics": {
+    "ort-arthritis": 10,
+    "ort-elbow-injuries": 7,
+    "ort-forearm-wrist-injuries": 7,
+    "ort-metabolic-bone": 8,
+    "ort-shoulder-arm-injuries": 7
+   },
+   "plab-paediatrics": {
+    "ped-chronic-respiratory": 9,
+    "ped-gi-disorders": 7
+   },
+   "plab-pathology": {
+    "pat-acute-inflammation": 9,
+    "pat-chronic-granulomatous": 9,
+    "pat-glomerular": 3,
+    "pat-mediators": 6
+   },
+   "plab-pharmacology": {
+    "phm-anticoagulants": 8,
+    "phm-cytotoxic-anticancer": 10
+   },
+   "plab-physiology": {
+    "phy-hypoxia-environment": 7,
+    "phy-membrane-potentials": 7
+   },
+   "plab-radiology": {
+    "rad-gi": 8,
+    "rad-neuroradiology": 6,
+    "rad-radiobiology": 10
+   },
+   "population-health-and-ethics": {
+    "phe-biostatistics": 8,
+    "phe-confidentiality": 8,
+    "phe-cultural": 9,
+    "phe-disclosure": 8,
+    "phe-driving": 10,
+    "phe-outbreak": 9,
+    "phe-rural": 8
+   },
+   "ss-cardiology": {
+    "sca-cardio-obstetrics-oncology": 7,
+    "sca-myocarditis": 7
+   },
+   "ss-critical-care": {
+    "scc-quality-icu": 10,
+    "scc-transfusion": 4,
+    "scc-viral-pandemic": 2
+   },
+   "ss-endocrine-surgery": {
+    "endsurg-adrenal-incidentaloma": 1,
+    "endsurg-adrenocortical-cancer": 1,
+    "endsurg-cushing-conn-adrenal": 1,
+    "endsurg-gep-net-surgery": 1,
+    "endsurg-insulinoma-pancreatic-net": 1,
+    "endsurg-intraop-pth-nerve-monitoring": 1,
+    "endsurg-men-hereditary-syndromes": 1,
+    "endsurg-neuroendocrine-liver-metastases": 1,
+    "endsurg-pheochromocytoma-paraganglioma": 1,
+    "endsurg-pituitary-transsphenoidal": 1,
+    "endsurg-primary-hyperparathyroidism": 1,
+    "endsurg-reoperative-neck-central": 1,
+    "endsurg-secondary-tertiary-parathyroid": 1,
+    "endsurg-thyroid-nodule-cancer": 1,
+    "endsurg-thyroidectomy-rln-complications": 1,
+    "endsurg-toxic-goitre-graves": 1
+   },
+   "ss-endocrinology": {
+    "sen-adrenal-incidentaloma-carcinoma": 10,
+    "sen-gep-neuroendocrine-tumours": 2,
+    "sen-metabolic-bone-disorders": 7,
+    "sen-thyroid-pregnancy": 7
+   },
+   "ss-gastroenterology": {
+    "sgi-eosinophilic-infectious-oesophagitis": 2,
+    "sgi-gastroparesis-dyspepsia": 10
+   },
+   "ss-general-medicine": {
+    "sgm-airway-procedures": 1,
+    "sgm-alcohol-liver": 5,
+    "sgm-arthritis-approach": 3,
+    "sgm-bradyarrhythmias": 4,
+    "sgm-bronchiectasis-cf": 8,
+    "sgm-burns-perioperative": 7,
+    "sgm-capacity-ethics": 10,
+    "sgm-cardiac-investigations": 4,
+    "sgm-cardio-oncology-pregnancy": 7,
+    "sgm-cup-sarcoma-skin": 8,
+    "sgm-cystic-hereditary-kidney": 7,
+    "sgm-dili": 3,
+    "sgm-functional-gi": 1,
+    "sgm-genomic-testing": 5,
+    "sgm-gi-systemic": 6,
+    "sgm-gi-vascular-motility": 3,
+    "sgm-hereditary-cancer": 10,
+    "sgm-hsct-cellular": 10,
+    "sgm-inborn-errors-adult": 6,
+    "sgm-infectious-arthritis": 5,
+    "sgm-iv-fluids": 3,
+    "sgm-kidney-systemic": 8,
+    "sgm-leprosy": 10,
+    "sgm-malnutrition-support": 5,
+    "sgm-men-endocrine-tumours": 10,
+    "sgm-metabolic-liver": 7,
+    "sgm-neuro-oncology-ophthalmology": 6,
+    "sgm-occupational-lung": 5,
+    "sgm-pharmacogenomics": 6,
+    "sgm-polypharmacy": 9,
+    "sgm-porphyria-amyloidosis": 10,
+    "sgm-posterior-pituitary": 5,
+    "sgm-renal-investigations": 2,
+    "sgm-renovascular": 1,
+    "sgm-reproductive-endo": 3,
+    "sgm-research-ethics-qi": 7,
+    "sgm-sarcoidosis": 6,
+    "sgm-secondary-hypertension": 3,
+    "sgm-sjogren-overlap": 8,
+    "sgm-skin-bone-device": 7,
+    "sgm-sleep-resp-failure": 3,
+    "sgm-somatic-sleep-eating": 10,
+    "sgm-spinal-cord": 8,
+    "sgm-stones-uti": 7,
+    "sgm-toxic-alcohols-metals": 4,
+    "sgm-transfusion-medicine": 3,
+    "sgm-vascular-liver-pregnancy": 7,
+    "sgm-wbc-histiocytic": 5,
+    "sgm-zoonoses-emerging": 10
+   },
+   "ss-hepatology": {
+    "shp-hepatopulmonary-cardiac": 8,
+    "shp-liver-infections": 4,
+    "shp-paediatric-systemic-liver": 4
+   },
+   "ss-infectious-diseases": {
+    "sid-antivirals": 1,
+    "sid-atypicals": 2,
+    "sid-fever-rash": 4,
+    "sid-gp-other": 2,
+    "sid-head-neck-eye": 4,
+    "sid-hiv-prevention": 2,
+    "sid-host-response": 6,
+    "sid-melioidosis": 6,
+    "sid-occupational": 2,
+    "sid-pregnancy-id": 9,
+    "sid-toxin-mediated": 6,
+    "sid-travel": 5
+   },
+   "ss-medical-genetics": {
+    "mgen-cancer-genetics": 1,
+    "mgen-cardiogenetics": 1,
+    "mgen-counselling-ethics-consent": 1,
+    "mgen-cytogenetics-karyotype": 1,
+    "mgen-dysmorphology-skeletal": 1,
+    "mgen-imprinting-epigenetics": 1,
+    "mgen-inheritance-pedigree": 1,
+    "mgen-microarray-cnv": 1,
+    "mgen-mitochondrial": 1,
+    "mgen-neurogenetics": 1,
+    "mgen-newborn-screening-iem": 1,
+    "mgen-pharmacogenomics": 1,
+    "mgen-population-carrier-screening": 1,
+    "mgen-prenatal-screening-diagnosis": 1,
+    "mgen-reproductive-pgt": 1,
+    "mgen-sequencing-variant-interpretation": 1
+   },
+   "ss-nephrology": {
+    "snp-ckd-nutrition-conservative": 3,
+    "snp-genetic-kidney-disorders": 6,
+    "snp-obstructive-uropathy": 4,
+    "snp-viral-kidney-disease": 10
+   },
+   "ss-neurology": {
+    "sne-autonomic-disorders": 10,
+    "sne-chronic-fungal-other-infections": 3,
+    "sne-epilepsy-special-populations": 3,
+    "sne-hereditary-neuropathies": 3,
+    "sne-lems-nmj-disorders": 3,
+    "sne-neurometabolic-storage": 6,
+    "sne-pupil-visual-pathway": 8,
+    "sne-spinal-muscular-atrophy": 4,
+    "sne-vascular-malformations": 5
+   },
+   "ss-paediatric-ctvs": {
+    "pctvs-alcapa-coronary": 1,
+    "pctvs-asd-vsd-pda": 1,
+    "pctvs-avsd": 1,
+    "pctvs-cath-hybrid-interventions": 1,
+    "pctvs-coarctation-arch": 1,
+    "pctvs-ebstein-tricuspid": 1,
+    "pctvs-ecmo-cardiac": 1,
+    "pctvs-hlhs-norwood": 1,
+    "pctvs-perioperative-icu": 1,
+    "pctvs-shunts-banding-palliation": 1,
+    "pctvs-single-ventricle-fontan": 1,
+    "pctvs-tapvc": 1,
+    "pctvs-tetralogy-fallot": 1,
+    "pctvs-tga-arterial-switch": 1,
+    "pctvs-truncus-pa-vsd": 1,
+    "pctvs-vascular-ring-tracheal": 1
+   },
+   "ss-pulmonology": {
+    "spu-mediastinum": 8,
+    "spu-neuromuscular": 9,
+    "spu-tobacco-environmental": 10
+   },
+   "ss-radiology": {
+    "srd-physics": 3
+   },
+   "ss-rheumatology-immunology": {
+    "srh-arthropathy-systemic": 5,
+    "srh-autoantibodies": 6,
+    "srh-cardiac-rheum": 10,
+    "srh-drug-induced-lupus": 3,
+    "srh-drug-monitoring": 10,
+    "srh-enteropathic": 8,
+    "srh-hypermobility": 7,
+    "srh-kawasaki": 10,
+    "srh-mctd-overlap": 7,
+    "srh-ocular-rheum": 8,
+    "srh-osteonecrosis": 4,
+    "srh-pediatric-rheum": 9,
+    "srh-polychondritis": 8,
+    "srh-vasculitis-mimics": 8
+   },
+   "ss-surgical-gastroenterology": {
+    "ssg-abdominal-trauma": 13,
+    "ssg-achalasia-motility-surgery": 13,
+    "ssg-acute-abdomen-peritonitis": 13,
+    "ssg-acute-pancreatitis-surgical": 13,
+    "ssg-anorectal-benign-surgery": 13,
+    "ssg-appendicitis-appendiceal-tumours": 13,
+    "ssg-bariatric-surgery": 13,
+    "ssg-benign-biliary-strictures": 13,
+    "ssg-benign-liver-lesions": 13,
+    "ssg-bile-duct-injury": 13,
+    "ssg-cholangiocarcinoma": 13,
+    "ssg-choledochal-cyst": 13,
+    "ssg-chronic-pancreatitis-surgery": 13,
+    "ssg-colorectal": 13,
+    "ssg-colorectal-cancer-surgery": 13,
+    "ssg-colorectal-liver-metastases": 13,
+    "ssg-crohns-surgical": 13,
+    "ssg-diverticular-disease-surgery": 13,
+    "ssg-eras-nutrition-leak": 13,
+    "ssg-gallbladder-cancer": 13,
+    "ssg-gallstone-cholecystectomy": 13,
+    "ssg-gastric-cancer-gist-surgery": 13,
+    "ssg-gerd-barrett-surgery": 13,
+    "ssg-gi-bleed-surgical": 13,
+    "ssg-gist-small-bowel-tumours": 13,
+    "ssg-hcc-surgery": 13,
+    "ssg-hereditary-polyposis": 13,
+    "ssg-hernia-emergency": 13,
+    "ssg-hpb": 13,
+    "ssg-hydatid-liver": 13,
+    "ssg-inguinal-hernia-surgery": 13,
+    "ssg-liver-abscess": 13,
+    "ssg-liver-anatomy-resection": 13,
+    "ssg-liver-transplant-basics": 13,
+    "ssg-liver-trauma": 13,
+    "ssg-mesenteric-ischaemia": 13,
+    "ssg-oesophageal-anatomy-physiology": 13,
+    "ssg-oesophageal-cancer-surgery": 13,
+    "ssg-oesophageal-perforation-caustic": 13,
+    "ssg-pancreatic-cancer-surgery": 13,
+    "ssg-pancreatic-cystic-neoplasms": 13,
+    "ssg-pancreatic-net-surgery": 13,
+    "ssg-pancreatic-trauma": 13,
+    "ssg-peptic-ulcer-surgery": 13,
+    "ssg-peritoneal-surface-malignancy": 13,
+    "ssg-portal-hypertension-surgery": 13,
+    "ssg-short-bowel-intestinal-failure": 13,
+    "ssg-small-bowel-obstruction": 13,
+    "ssg-spleen-surgery": 13,
+    "ssg-ulcerative-colitis-surgery": 13,
+    "ssg-upper-gi": 13,
+    "ssg-ventral-incisional-hernia": 13
+   },
+   "womens-health": {
+    "wh-antenatal": 10,
+    "wh-cervical": 10,
+    "wh-diabetes": 9,
+    "wh-hypertension": 10,
+    "wh-infections": 8,
+    "wh-pid": 10,
+    "wh-urogyn": 8
+   }
   }
  },
  "pools": {

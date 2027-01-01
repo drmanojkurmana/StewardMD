@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-hiv",
+ "subject": "adult-health-medicine",
+ "title": "HIV and Opportunistic Infections",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**HIV diagnosis** uses fourth-generation antigen/antibody testing, confirmatory pathways, viral load, CD4, resistance, hepatitis B/C, syphilis/STI, TB, renal, bone, cardiovascular, mental health and partner notification support. Early antiretroviral therapy all CD4 counts reduces AIDS, non-AIDS events and transmission. Combination regimens integrase inhibitor based commonly, interactions and adherence central long-term success. In examinations, link hiv diagnosis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "HIV diagnosis uses fourth-generation antigen/antibody testing, confirmatory pathways, viral load, CD4, resistance, hepatitis B/C, syphilis/STI, TB, renal, bone, cardiovascular, mental health and partner notification support. Early antiretroviral therapy all CD4 counts reduces AIDS, non-AIDS events and transmission. Combination regimens integrase inhibitor based commonly, interactions and adherence central long-term success. In examinations, link hiv diagnosis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Diagnose",
+      "Ag/Ab, viral load, CD4"
+     ],
+     [
+      "Screen",
+      "Hepatitis, TB, STI"
+     ],
+     [
+      "Treat",
+      "ART all CD4 counts"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**U equals U** sustained undetectable viral load eliminates sexual transmission, transforming counselling, stigma and prevention. Adherence, viral load monitoring, STI prevention, partner testing and PrEP when suppression unknown/not sustained remain important. Treatment as prevention complements condoms, harm reduction, needle exchange, PrEP/PEP and antenatal therapy preventing vertical transmission. Clinically, u equals u should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "U equals U sustained undetectable viral load eliminates sexual transmission, transforming counselling, stigma and prevention. Adherence, viral load monitoring, STI prevention, partner testing and PrEP when suppression unknown/not sustained remain important. Treatment as prevention complements condoms, harm reduction, needle exchange, PrEP/PEP and antenatal therapy preventing vertical transmission. Clinically, u equals u should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Principle"
+     },
+     {
+      "id": "b",
+      "label": "Maintain"
+     },
+     {
+      "id": "c",
+      "label": "Prevent"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Opportunistic infections** risk by CD4: PCP below 200, toxoplasma/cryptococcus/CMV below 100-50, TB any CD4. Prophylaxis co-trimoxazole PCP/toxoplasma, TB preventive after active exclusion, vaccinations, ART immune recovery stops prophylaxis thresholds. Fever, cough, headache, diarrhoea, visual symptoms advanced HIV need urgent organism-specific diagnosis rather than generic antibiotics alone. Remember that opportunistic infections decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Opportunistic infections risk by CD4: PCP below 200, toxoplasma/cryptococcus/CMV below 100-50, TB any CD4. Prophylaxis co-trimoxazole PCP/toxoplasma, TB preventive after active exclusion, vaccinations, ART immune recovery stops prophylaxis thresholds. Fever, cough, headache, diarrhoea, visual symptoms advanced HIV need urgent organism-specific diagnosis rather than generic antibiotics alone. Remember that opportunistic infections decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "CD4 200",
+     "points": [
+      "PCP prophylaxis",
+      "Toxo, crypto risk"
+     ]
+    },
+    "right": {
+     "title": "Any CD4",
+     "points": [
+      "TB assessment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Pneumocystis pneumonia** subacute dyspnoea, dry cough, exertional desaturation, diffuse infiltrates CD4 below 200. High-dose co-trimoxazole, steroids hypoxaemia, ART planning, induced sputum/BAL diagnosis, exclude bacterial/TB co-infection. Oxygen saturation walking test reveals severity; respiratory failure ICU ventilation and pneumothorax vigilance. The practical pearl is recognising pneumocystis pneumonia early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Pneumocystis pneumonia subacute dyspnoea, dry cough, exertional desaturation, diffuse infiltrates CD4 below 200. High-dose co-trimoxazole, steroids hypoxaemia, ART planning, induced sputum/BAL diagnosis, exclude bacterial/TB co-infection. Oxygen saturation walking test reveals severity; respiratory failure ICU ventilation and pneumothorax vigilance. The practical pearl is recognising pneumocystis pneumonia early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Features",
+      "Dry cough, exertional hypoxia"
+     ],
+     [
+      "Treat",
+      "Co-trimoxazole, steroids"
+     ],
+     [
+      "Diagnose",
+      "Sputum/BAL, imaging"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cryptococcal meningitis** headache, fever, raised pressure CD4 low, CSF antigen positive. Amphotericin plus flucytosine induction, fluconazole consolidation, therapeutic lumbar puncture pressure control, ART deferred weeks reduce IRIS mortality. Monitor renal/electrolytes amphotericin toxicity, visual/neurological status, antifungal adherence and secondary prophylaxis immune recovery. In examinations, link cryptococcal meningitis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Cryptococcal meningitis headache, fever, raised pressure CD4 low, CSF antigen positive. Amphotericin plus flucytosine induction, fluconazole consolidation, therapeutic lumbar puncture pressure control, ART deferred weeks reduce IRIS mortality. Monitor renal/electrolytes amphotericin toxicity, visual/neurological status, antifungal adherence and secondary prophylaxis immune recovery. In examinations, link cryptococcal meningitis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Diagnose"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Pressure"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tuberculosis** leading HIV opportunistic infection/death, pulmonary/extrapulmonary/disseminated low CD4, molecular sputum, culture, imaging, lymph node sampling, isolation. Early ART within two weeks very low CD4 except TB meningitis, rifampicin interactions ART adjustment, IRIS monitoring. Preventive therapy after active exclusion contacts/HIV, infection control and adherence support. Clinically, tuberculosis should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Tuberculosis leading HIV opportunistic infection/death, pulmonary/extrapulmonary/disseminated low CD4, molecular sputum, culture, imaging, lymph node sampling, isolation. Early ART within two weeks very low CD4 except TB meningitis, rifampicin interactions ART adjustment, IRIS monitoring. Preventive therapy after active exclusion contacts/HIV, infection control and adherence support. Clinically, tuberculosis should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Diagnose",
+     "points": [
+      "Molecular, culture, imaging",
+      "Early, interaction adjustment"
+     ]
+    },
+    "right": {
+     "title": "Prevent",
+     "points": [
+      "After active exclusion"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**IRIS** paradoxical inflammatory worsening weeks ART initiation as immunity recovers against TB, cryptococcus, CMV, toxoplasma antigen. Continue ART/antimicrobial usually, exclude relapse/resistance/new infection, steroids severe CNS/respiratory inflammation specialist. Timing, viral load fall/CD4 rise and organism context distinguish IRIS treatment failure or drug resistance. Remember that iris decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "IRIS paradoxical inflammatory worsening weeks ART initiation as immunity recovers against TB, cryptococcus, CMV, toxoplasma antigen. Continue ART/antimicrobial usually, exclude relapse/resistance/new infection, steroids severe CNS/respiratory inflammation specialist. Timing, viral load fall/CD4 rise and organism context distinguish IRIS treatment failure or drug resistance. Remember that iris decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Timing",
+      "Weeks after ART"
+     ],
+     [
+      "Continue",
+      "ART, antimicrobial"
+     ],
+     [
+      "Steroids",
+      "Severe inflammation specialist"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Coinfections** hepatitis B needs tenofovir plus emtricitabine/lamivudine dual activity, stopping flare risk; hepatitis C DAAs cure interactions ART; syphilis, HPV/cervical/anal cancer screening, cardiovascular/metabolic risk ageing HIV. Kidney/bone tenofovir, weight/integrase, lipids, smoking, mental health and substance use integrated long-term care beyond viral suppression. The practical pearl is recognising coinfections early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Coinfections hepatitis B needs tenofovir plus emtricitabine/lamivudine dual activity, stopping flare risk; hepatitis C DAAs cure interactions ART; syphilis, HPV/cervical/anal cancer screening, cardiovascular/metabolic risk ageing HIV. Kidney/bone tenofovir, weight/integrase, lipids, smoking, mental health and substance use integrated long-term care beyond viral suppression. The practical pearl is recognising coinfections early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "HBV"
+     },
+     {
+      "id": "b",
+      "label": "HCV"
+     },
+     {
+      "id": "c",
+      "label": "Ageing"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "BHIVA HIV treatment guidelines",
+  "WHO HIV guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

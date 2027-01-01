@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-toxicology",
+ "subject": "adult-health-medicine",
+ "title": "Poisoning and Overdose",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Poisoning assessment** ABC, glucose, temperature, ECG, pupils, skin, bowel sounds, toxidrome, agent/dose/time/co-ingestants, intent, mental health, collateral, containers. Resuscitation before antidote/decontamination, poisons centre advice, observation delayed toxicity paracetamol, lithium, modified-release, toxic alcohols. Activated charcoal early protected airway selected, whole bowel irrigation iron/lithium/modified-release specialist. In examinations, link poisoning assessment to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Poisoning assessment ABC, glucose, temperature, ECG, pupils, skin, bowel sounds, toxidrome, agent/dose/time/co-ingestants, intent, mental health, collateral, containers. Resuscitation before antidote/decontamination, poisons centre advice, observation delayed toxicity paracetamol, lithium, modified-release, toxic alcohols. Activated charcoal early protected airway selected, whole bowel irrigation iron/lithium/modified-release specialist. In examinations, link poisoning assessment to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Assess",
+      "ABC, glucose, ECG, toxidrome"
+     ],
+     [
+      "History",
+      "Agent, dose, time, intent"
+     ],
+     [
+      "Decontaminate",
+      "Charcoal early, airway protected"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Paracetamol** asymptomatic early, hepatic necrosis delayed, level timed nomogram, staggered/pregnancy/liver risk protocols. N-acetylcysteine glutathione replenishment early/late benefit, monitor liver, INR, renal, acid-base, encephalopathy transplant criteria. Charcoal within hour selected; salicylate co-ingestion levels, vomiting antiemetic NAC completion, psychiatric assessment intentional overdose. Clinically, paracetamol should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Paracetamol asymptomatic early, hepatic necrosis delayed, level timed nomogram, staggered/pregnancy/liver risk protocols. N-acetylcysteine glutathione replenishment early/late benefit, monitor liver, INR, renal, acid-base, encephalopathy transplant criteria. Charcoal within hour selected; salicylate co-ingestion levels, vomiting antiemetic NAC completion, psychiatric assessment intentional overdose. Clinically, paracetamol should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Antidote"
+     },
+     {
+      "id": "b",
+      "label": "Monitor"
+     },
+     {
+      "id": "c",
+      "label": "Escalate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Opioid/sedative** miosis, respiratory depression, reduced consciousness naloxone titrated ventilation, observation renarcotisation long-acting/methadone infusion. Benzodiazepine flumazenil seizure risk mixed/tricyclic/dependence, usually supportive airway. Alcohol withdrawal benzodiazepine, thiamine Wernicke, glucose, electrolytes; gamma-hydroxybutyrate coma/bradycardia supportive, withdrawal agitation specialist. Remember that opioid/sedative decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Opioid/sedative miosis, respiratory depression, reduced consciousness naloxone titrated ventilation, observation renarcotisation long-acting/methadone infusion. Benzodiazepine flumazenil seizure risk mixed/tricyclic/dependence, usually supportive airway. Alcohol withdrawal benzodiazepine, thiamine Wernicke, glucose, electrolytes; gamma-hydroxybutyrate coma/bradycardia supportive, withdrawal agitation specialist. Remember that opioid/sedative decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Opioid",
+     "points": [
+      "Naloxone ventilation",
+      "Supportive, flumazenil caution"
+     ]
+    },
+    "right": {
+     "title": "Alcohol",
+     "points": [
+      "Withdrawal, thiamine, electrolytes"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Cardiotoxic drugs** tricyclic QRS widening/seizures sodium bicarbonate, benzodiazepine, vasopressors, avoid physostigmine/phenytoin. Beta-blocker/calcium blocker bradycardia/hypotension atropine, calcium, glucagon, high-dose insulin euglycaemia, vasopressors, pacing/ECMO refractory. Digoxin Fab life-threatening arrhythmia/hyperkalaemia; cocaine benzodiazepine, cooling, avoid pure beta-blockade coronary vasospasm. The practical pearl is recognising cardiotoxic drugs early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Cardiotoxic drugs tricyclic QRS widening/seizures sodium bicarbonate, benzodiazepine, vasopressors, avoid physostigmine/phenytoin. Beta-blocker/calcium blocker bradycardia/hypotension atropine, calcium, glucagon, high-dose insulin euglycaemia, vasopressors, pacing/ECMO refractory. Digoxin Fab life-threatening arrhythmia/hyperkalaemia; cocaine benzodiazepine, cooling, avoid pure beta-blockade coronary vasospasm. The practical pearl is recognising cardiotoxic drugs early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "TCA",
+      "Bicarbonate QRS"
+     ],
+     [
+      "BB/CCB",
+      "Calcium, glucagon, insulin"
+     ],
+     [
+      "Digoxin",
+      "Fab fragments severe"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Metabolic poisons** salicylate tinnitus, hyperventilation, mixed acid-base, urinary alkalinisation, potassium, dialysis severe. Toxic alcohols ethylene glycol/methanol high anion/osmolal gap, fomepizole, cofactors, dialysis acidosis/renal/visual. Lithium tremor/ataxia/confusion/AKI fluids, serial levels, dialysis severe neuro/renal; iron deferoxamine severe, imaging retained tablets. In examinations, link metabolic poisons to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Metabolic poisons salicylate tinnitus, hyperventilation, mixed acid-base, urinary alkalinisation, potassium, dialysis severe. Toxic alcohols ethylene glycol/methanol high anion/osmolal gap, fomepizole, cofactors, dialysis acidosis/renal/visual. Lithium tremor/ataxia/confusion/AKI fluids, serial levels, dialysis severe neuro/renal; iron deferoxamine severe, imaging retained tablets. In examinations, link metabolic poisons to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Salicylate"
+     },
+     {
+      "id": "b",
+      "label": "Toxic alcohols"
+     },
+     {
+      "id": "c",
+      "label": "Lithium/iron"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cholinergic/anticholinergic** organophosphate SLUDGE, bronchorrhoea, miosis, fasciculations atropine, oxime early, decontamination, benzodiazepine seizures. Anticholinergic dry, flushed, dilated, urinary retention, delirium supportive benzodiazepine, physostigmine specialist selected no TCA/QRS. Serotonin syndrome clonus, hyperthermia, agitation stop serotonergic, benzodiazepine, cooling, cyproheptadine selected. Clinically, cholinergic/anticholinergic should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Cholinergic/anticholinergic organophosphate SLUDGE, bronchorrhoea, miosis, fasciculations atropine, oxime early, decontamination, benzodiazepine seizures. Anticholinergic dry, flushed, dilated, urinary retention, delirium supportive benzodiazepine, physostigmine specialist selected no TCA/QRS. Serotonin syndrome clonus, hyperthermia, agitation stop serotonergic, benzodiazepine, cooling, cyproheptadine selected. Clinically, cholinergic/anticholinergic should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Organophosphate",
+     "points": [
+      "Atropine, oxime",
+      "Dry, dilated, delirium"
+     ]
+    },
+    "right": {
+     "title": "Serotonin",
+     "points": [
+      "Clonus, hyperthermia, benzodiazepine"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Environmental** carbon monoxide headache/confusion, carboxyhaemoglobin, pulse oximetry falsely normal, high-flow oxygen, source removal, cardiac/neuro assessment, hyperbaric advice severe/pregnancy. Cyanide smoke inhalation, lactate, hydroxocobalamin; methaemoglobinaemia cyanosis saturation gap methylene blue G6PD caution. Snake/spider/marine envenomation local protocol antivenom, pressure immobilisation selected. Remember that environmental decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Environmental carbon monoxide headache/confusion, carboxyhaemoglobin, pulse oximetry falsely normal, high-flow oxygen, source removal, cardiac/neuro assessment, hyperbaric advice severe/pregnancy. Cyanide smoke inhalation, lactate, hydroxocobalamin; methaemoglobinaemia cyanosis saturation gap methylene blue G6PD caution. Snake/spider/marine envenomation local protocol antivenom, pressure immobilisation selected. Remember that environmental decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "CO",
+      "100% oxygen, source removal"
+     ],
+     [
+      "Cyanide",
+      "Hydroxocobalamin, lactate"
+     ],
+     [
+      "Methaemoglobin",
+      "Methylene blue caution"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Intent/self-harm** medical stabilisation, psychiatric assessment capacity, risk, safeguarding, substance use, social stressors, lethal means, follow-up crisis plan. Accidental paediatric ingestion weight/dose, delayed agents, safeguarding, poisons advice, observation. Documentation, collateral, antidote stock, staff decontamination chemical exposure, public health incidents. Compassionate non-judgemental care improves engagement/safety. The practical pearl is recognising intent/self-harm early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Intent/self-harm medical stabilisation, psychiatric assessment capacity, risk, safeguarding, substance use, social stressors, lethal means, follow-up crisis plan. Accidental paediatric ingestion weight/dose, delayed agents, safeguarding, poisons advice, observation. Documentation, collateral, antidote stock, staff decontamination chemical exposure, public health incidents. Compassionate non-judgemental care improves engagement/safety. The practical pearl is recognising intent/self-harm early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Assess"
+     },
+     {
+      "id": "b",
+      "label": "Children"
+     },
+     {
+      "id": "c",
+      "label": "Plan"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "TOXBASE National Poisons Information Service guidance",
+  "Goldfrank toxicology principles"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

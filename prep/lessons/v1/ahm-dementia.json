@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-dementia",
+ "subject": "adult-health-medicine",
+ "title": "Dementia and Delirium",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Dementia** is acquired cognitive decline interfering independence, from Alzheimer, vascular, Lewy body, frontotemporal or mixed disease. History from patient and informant, cognitive testing, function, mood, medicines, neurological examination, bloods and imaging selected by presentation distinguish subtype and reversible contributors. Diagnosis should trigger support, safety, driving, legal/financial planning and carer assessment. In examinations, link dementia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Dementia is acquired cognitive decline interfering independence, from Alzheimer, vascular, Lewy body, frontotemporal or mixed disease. History from patient and informant, cognitive testing, function, mood, medicines, neurological examination, bloods and imaging selected by presentation distinguish subtype and reversible contributors. Diagnosis should trigger support, safety, driving, legal/financial planning and carer assessment. In examinations, link dementia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Assess",
+      "Informant, cognition, function"
+     ],
+     [
+      "Exclude",
+      "Mood, drugs, metabolic"
+     ],
+     [
+      "Plan",
+      "Safety, driving, carers"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Alzheimer disease** begins insidious episodic memory loss, repeating questions, getting lost, later language, visuospatial and executive failure, with hippocampal atrophy. Cholinesterase inhibitors donepezil, rivastigmine, galantamine modestly help cognition/function; memantine moderate-severe disease. Monitor bradycardia, syncope, weight loss, vivid dreams and gastrointestinal effects, balancing benefit against adverse effects. Clinically, alzheimer disease should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Alzheimer disease begins insidious episodic memory loss, repeating questions, getting lost, later language, visuospatial and executive failure, with hippocampal atrophy. Cholinesterase inhibitors donepezil, rivastigmine, galantamine modestly help cognition/function; memantine moderate-severe disease. Monitor bradycardia, syncope, weight loss, vivid dreams and gastrointestinal effects, balancing benefit against adverse effects. Clinically, alzheimer disease should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pattern"
+     },
+     {
+      "id": "b",
+      "label": "Drugs"
+     },
+     {
+      "id": "c",
+      "label": "Monitor"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lewy body dementia** combines fluctuating attention, vivid visual hallucinations, REM sleep behaviour disorder and parkinsonism. Antipsychotics can cause severe neuroleptic sensitivity with worsened parkinsonism, confusion and death, so avoid or specialist-only. Cholinesterase inhibitors often help cognition and hallucinations; levodopa may improve motor features cautiously while watching psychosis and postural hypotension. Remember that lewy body dementia decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Lewy body dementia combines fluctuating attention, vivid visual hallucinations, REM sleep behaviour disorder and parkinsonism. Antipsychotics can cause severe neuroleptic sensitivity with worsened parkinsonism, confusion and death, so avoid or specialist-only. Cholinesterase inhibitors often help cognition and hallucinations; levodopa may improve motor features cautiously while watching psychosis and postural hypotension. Remember that lewy body dementia decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Features",
+     "points": [
+      "Fluctuation, hallucinations, REM behaviour",
+      "Antipsychotic sensitivity"
+     ]
+    },
+    "right": {
+     "title": "Help",
+     "points": [
+      "Cholinesterase inhibitors"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Vascular dementia** follows stroke or small vessel disease with executive slowing, gait disturbance, focal signs and stepwise decline. Prevention is secondary stroke care: blood pressure, diabetes, lipids, smoking, exercise, atrial fibrillation anticoagulation and antiplatelet/statin after ischaemic stroke as indicated. Mixed Alzheimer-vascular disease is common, so cognitive drugs may help selected patients. The practical pearl is recognising vascular dementia early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Vascular dementia follows stroke or small vessel disease with executive slowing, gait disturbance, focal signs and stepwise decline. Prevention is secondary stroke care: blood pressure, diabetes, lipids, smoking, exercise, atrial fibrillation anticoagulation and antiplatelet/statin after ischaemic stroke as indicated. Mixed Alzheimer-vascular disease is common, so cognitive drugs may help selected patients. The practical pearl is recognising vascular dementia early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pattern",
+      "Executive, stepwise, focal"
+     ],
+     [
+      "Prevent",
+      "Vascular risk control"
+     ],
+     [
+      "Mixed",
+      "Common in older adults"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Frontotemporal dementia** presents younger with disinhibition, apathy, loss empathy, hyperorality or primary progressive aphasia, memory spared early and frontal/anterior temporal atrophy. Cholinesterase inhibitors lack benefit and may worsen behaviour. Management is safety, routine, speech and occupational therapy, genetics counselling selected families, carer support and advance planning. In examinations, link frontotemporal dementia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Frontotemporal dementia presents younger with disinhibition, apathy, loss empathy, hyperorality or primary progressive aphasia, memory spared early and frontal/anterior temporal atrophy. Cholinesterase inhibitors lack benefit and may worsen behaviour. Management is safety, routine, speech and occupational therapy, genetics counselling selected families, carer support and advance planning. In examinations, link frontotemporal dementia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Behaviour"
+     },
+     {
+      "id": "b",
+      "label": "Language"
+     },
+     {
+      "id": "c",
+      "label": "Care"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Delirium** is acute fluctuating inattention and awareness from medical precipitants, often superimposed dementia and associated mortality. Search infection, dehydration, electrolytes, hypoxia, pain, retention, constipation and drugs; treat causes, orientate, hydrate, mobilise, glasses/hearing aids and sleep protection. Do not diagnose dementia during delirium; reassess cognition after recovery. Clinically, delirium should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Delirium is acute fluctuating inattention and awareness from medical precipitants, often superimposed dementia and associated mortality. Search infection, dehydration, electrolytes, hypoxia, pain, retention, constipation and drugs; treat causes, orientate, hydrate, mobilise, glasses/hearing aids and sleep protection. Do not diagnose dementia during delirium; reassess cognition after recovery. Clinically, delirium should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Recognise",
+     "points": [
+      "Acute inattention, fluctuation",
+      "Infection, drugs, retention"
+     ]
+    },
+    "right": {
+     "title": "Reassess",
+     "points": [
+      "Cognition after recovery"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Behavioural symptoms** need unmet-need assessment: pain, hunger, toilet, boredom, fear, environment, constipation or infection before medication. Person-centred de-escalation, routine, activity, lighting, music and carer strategies are first-line. Antipsychotics only severe distress/risk, lowest dose, time-limited, because stroke and mortality increase in dementia, especially Lewy body disease. Remember that behavioural symptoms decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Behavioural symptoms need unmet-need assessment: pain, hunger, toilet, boredom, fear, environment, constipation or infection before medication. Person-centred de-escalation, routine, activity, lighting, music and carer strategies are first-line. Antipsychotics only severe distress/risk, lowest dose, time-limited, because stroke and mortality increase in dementia, especially Lewy body disease. Remember that behavioural symptoms decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "First",
+      "Unmet needs, environment"
+     ],
+     [
+      "Strategies",
+      "Routine, activity, de-escalation"
+     ],
+     [
+      "Drugs",
+      "Severe risk only, review"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Safety planning** covers driving notification/assessment, cooking, medicines administration, finances, wandering, falls, safeguarding and carer strain. Capacity is decision-specific; support communication, involve attorneys/family appropriately and document advance wishes. Regular review anticipates progression, infections, swallowing, weight loss and end-of-life preferences, avoiding burdensome interventions that no longer serve goals. The practical pearl is recognising safety planning early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Safety planning covers driving notification/assessment, cooking, medicines administration, finances, wandering, falls, safeguarding and carer strain. Capacity is decision-specific; support communication, involve attorneys/family appropriately and document advance wishes. Regular review anticipates progression, infections, swallowing, weight loss and end-of-life preferences, avoiding burdensome interventions that no longer serve goals. The practical pearl is recognising safety planning early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Safety"
+     },
+     {
+      "id": "b",
+      "label": "Capacity"
+     },
+     {
+      "id": "c",
+      "label": "Review"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG97 dementia",
+  "NICE CG103 delirium"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

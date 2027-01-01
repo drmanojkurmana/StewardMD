@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "ahs-burns",
+ "subject": "adult-health-surgery",
+ "title": "Burns: Resuscitation, Airway and Wound Care",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**First priorities** are stopping the burning process, cooling with running water for twenty minutes, removing jewellery and contaminated clothing, and assessing airway, breathing and circulation. Facial burns, soot, singed nasal hairs, hoarseness or carbonaceous sputum suggest inhalation injury; airway oedema can progress rapidly, so early intubation by an experienced clinician is safer than waiting for obstruction.",
+   "say": "First priorities are stopping the burning process, cooling with running water for twenty minutes, removing jewellery and contaminated clothing, and assessing airway, breathing and circulation. Facial burns, soot, singed nasal hairs, hoarseness or carbonaceous sputum suggest inhalation injury; airway oedema can progress rapidly, so early intubation by an experienced clinician is safer than waiting for obstruction.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cool burn"
+     },
+     {
+      "id": "b",
+      "label": "Assess airway"
+     },
+     {
+      "id": "c",
+      "label": "Early intubation if inhalation injury"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Burn size and depth** guide fluids and referral. Use the Lund-Browder chart in children because proportions differ from adults, and exclude simple erythema from resuscitation area. Superficial burns are red and painful, partial-thickness burns blister, and full-thickness burns are white, brown or charred with reduced sensation. Reassess depth over forty-eight hours as wounds evolve.",
+   "say": "Burn size and depth guide fluids and referral. Use the Lund-Browder chart in children because proportions differ from adults, and exclude simple erythema from resuscitation area. Superficial burns are red and painful, partial-thickness burns blister, and full-thickness burns are white, brown or charred with reduced sensation. Reassess depth over forty-eight hours as wounds evolve.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Superficial",
+      "Red, painful, blanches"
+     ],
+     [
+      "Partial thickness",
+      "Blistered, moist, painful"
+     ],
+     [
+      "Full thickness",
+      "Leathery, insensate, non-blanching"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Fluid resuscitation** for large burns uses the Parkland formula as a starting estimate: four millilitres times weight in kilograms times percentage burn over twenty-four hours from time of injury, half in the first eight hours. Titrate warmed crystalloid to urine output around half a millilitre per kilogram per hour, perfusion, lactate and electrolytes, avoiding both burn shock and fluid creep.",
+   "say": "Fluid resuscitation for large burns uses the Parkland formula as a starting estimate: four millilitres times weight in kilograms times percentage burn over twenty-four hours from time of injury, half in the first eight hours. Titrate warmed crystalloid to urine output around half a millilitre per kilogram per hour, perfusion, lactate and electrolytes, avoiding both burn shock and fluid creep.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Estimate burn size"
+     },
+     {
+      "id": "b",
+      "label": "Parkland starting volume"
+     },
+     {
+      "id": "c",
+      "label": "Titrate to urine output"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Circumferential eschar** acts as a tourniquet as oedema forms beneath inelastic burned skin. A pale hand, sluggish capillary refill, weak Doppler pulse and increasing pain after forearm burn need urgent escharotomy through eschar into fat to restore perfusion. Fasciotomy is reserved for established muscle compartment syndrome from deep, electrical or prolonged ischaemic injury.",
+   "say": "Circumferential eschar acts as a tourniquet as oedema forms beneath inelastic burned skin. A pale hand, sluggish capillary refill, weak Doppler pulse and increasing pain after forearm burn need urgent escharotomy through eschar into fat to restore perfusion. Fasciotomy is reserved for established muscle compartment syndrome from deep, electrical or prolonged ischaemic injury.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Escharotomy",
+     "points": [
+      "Releases constricting eschar",
+      "Restores distal perfusion"
+     ]
+    },
+    "right": {
+     "title": "Fasciotomy",
+     "points": [
+      "Releases muscle compartments",
+      "For established compartment syndrome"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Electrical and chemical burns** deceive by surface appearance. High-voltage current causes deep muscle necrosis, rhabdomyolysis and pigment kidney injury despite small entry wounds, needing aggressive fluids, cardiac monitoring and compartment checks. Alkali causes liquefactive necrosis; remove clothing and irrigate copiously with water, never delaying irrigation to attempt chemical neutralisation.",
+   "say": "Electrical and chemical burns deceive by surface appearance. High-voltage current causes deep muscle necrosis, rhabdomyolysis and pigment kidney injury despite small entry wounds, needing aggressive fluids, cardiac monitoring and compartment checks. Alkali causes liquefactive necrosis; remove clothing and irrigate copiously with water, never delaying irrigation to attempt chemical neutralisation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Electrical",
+      "Deep muscle injury, myoglobinuria"
+     ],
+     [
+      "Alkali",
+      "Liquefactive necrosis, irrigate"
+     ],
+     [
+      "Acid",
+      "Coagulative necrosis, irrigate"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Referral to a burns centre** is needed for large burns, full-thickness injury, burns of face, hands, feet, genitals or joints, circumferential burns, inhalation injury, electrical or chemical burns, and vulnerable patients. Hand burns need elevation, non-adherent dressings, splinting in safe position and early mobilisation with hand therapy to prevent stiffness and contracture.",
+   "say": "Referral to a burns centre is needed for large burns, full-thickness injury, burns of face, hands, feet, genitals or joints, circumferential burns, inhalation injury, electrical or chemical burns, and vulnerable patients. Hand burns need elevation, non-adherent dressings, splinting in safe position and early mobilisation with hand therapy to prevent stiffness and contracture.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Assess size, depth, site"
+     },
+     {
+      "id": "b",
+      "label": "Refer specialist centre"
+     },
+     {
+      "id": "c",
+      "label": "Protect function early"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Burn wound sepsis** after initial resuscitation shows fever, tachycardia, falling platelets, glucose intolerance, wound discoloration or odour and haemodynamic instability. Fever alone is common from hypermetabolism, but this constellation needs cultures, broad-spectrum antimicrobials guided by local ecology, excision of infected eschar for source control and organ support in critical care.",
+   "say": "Burn wound sepsis after initial resuscitation shows fever, tachycardia, falling platelets, glucose intolerance, wound discoloration or odour and haemodynamic instability. Fever alone is common from hypermetabolism, but this constellation needs cultures, broad-spectrum antimicrobials guided by local ecology, excision of infected eschar for source control and organ support in critical care.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Hypermetabolism",
+     "points": [
+      "Fever, tachycardia",
+      "Wound looks unchanged"
+     ]
+    },
+    "right": {
+     "title": "Wound sepsis",
+     "points": [
+      "Falling platelets, instability",
+      "Discoloured, odorous wound"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Recovery** involves grafting deep burns, nutrition, physiotherapy, pressure garments, silicone, scar massage, itch control and psychological support. Hypertrophic scars and contractures evolve over months, limiting movement and sleep; combined scar therapy and splinting preserve range while surgical release or laser helps selected contractures later. Tetanus status, pain control and family education run throughout care.",
+   "say": "Recovery involves grafting deep burns, nutrition, physiotherapy, pressure garments, silicone, scar massage, itch control and psychological support. Hypertrophic scars and contractures evolve over months, limiting movement and sleep; combined scar therapy and splinting preserve range while surgical release or laser helps selected contractures later. Tetanus status, pain control and family education run throughout care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Scar",
+      "Pressure, silicone, massage"
+     ],
+     [
+      "Movement",
+      "Physiotherapy, splinting"
+     ],
+     [
+      "Mind",
+      "Itch, sleep, psychological support"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are cool early, protect the airway before oedema closes it, resuscitate by formula then titrate to urine output, release constricting eschar before perfusion is lost, and refer special sites or mechanisms early. Document size, depth, mechanism, tetanus status, analgesia and safeguarding context, especially in children, older adults and unexplained burn patterns.",
+   "say": "Key pearls are cool early, protect the airway before oedema closes it, resuscitate by formula then titrate to urine output, release constricting eschar before perfusion is lost, and refer special sites or mechanisms early. Document size, depth, mechanism, tetanus status, analgesia and safeguarding context, especially in children, older adults and unexplained burn patterns.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cool"
+     },
+     {
+      "id": "b",
+      "label": "Airway"
+     },
+     {
+      "id": "c",
+      "label": "Fluids titrated"
+     },
+     {
+      "id": "d",
+      "label": "Refer early"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "American Burn Association clinical practice guidelines",
+  "ATLS Advanced Trauma Life Support"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

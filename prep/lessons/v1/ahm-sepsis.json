@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-sepsis",
+ "subject": "adult-health-medicine",
+ "title": "Sepsis",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Sepsis** life-threatening organ dysfunction dysregulated host response infection, recognised fever/hypothermia, tachycardia, tachypnoea, confusion, oliguria, mottling, lactate, hypotension. qSOFA/SOFA/NEWS support but clinical suspicion drives action. Source lungs, urine, abdomen, skin/soft tissue, line, CNS, postpartum, neutropenic; cultures, lactate, imaging source search parallel resuscitation. In examinations, link sepsis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Sepsis life-threatening organ dysfunction dysregulated host response infection, recognised fever/hypothermia, tachycardia, tachypnoea, confusion, oliguria, mottling, lactate, hypotension. qSOFA/SOFA/NEWS support but clinical suspicion drives action. Source lungs, urine, abdomen, skin/soft tissue, line, CNS, postpartum, neutropenic; cultures, lactate, imaging source search parallel resuscitation. In examinations, link sepsis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Recognise",
+      "Organ dysfunction, lactate, confusion"
+     ],
+     [
+      "Sources",
+      "Lung, urine, abdomen, line"
+     ],
+     [
+      "Act",
+      "Parallel resuscitation, source search"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hour-one bundle** lactate, blood cultures before antibiotics no delay, broad-spectrum antimicrobials, balanced crystalloid hypotension/lactate, oxygen, vasopressors MAP below sixty-five despite fluids, urine output, reassessment. Early antibiotics/source control mortality benefit; allergy, resistance, prior cultures, local policy agent choice. Document times, escalation, goals/ceilings. Clinically, hour-one bundle should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Hour-one bundle lactate, blood cultures before antibiotics no delay, broad-spectrum antimicrobials, balanced crystalloid hypotension/lactate, oxygen, vasopressors MAP below sixty-five despite fluids, urine output, reassessment. Early antibiotics/source control mortality benefit; allergy, resistance, prior cultures, local policy agent choice. Document times, escalation, goals/ceilings. Clinically, hour-one bundle should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Bundle"
+     },
+     {
+      "id": "b",
+      "label": "Fluids"
+     },
+     {
+      "id": "c",
+      "label": "Pressor"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Septic shock** persistent hypotension vasopressor requirement lactate above two despite fluids, tissue hypoperfusion. Noradrenaline first-line, vasopressin/adrenaline adjunct, hydrocortisone ongoing vasopressor, arterial/central access, ICU, echo cardiac dysfunction, source control. Dopamine arrhythmia, oral midodrine inadequate; peripheral noradrenaline start should not delay central access. Remember that septic shock decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Septic shock persistent hypotension vasopressor requirement lactate above two despite fluids, tissue hypoperfusion. Noradrenaline first-line, vasopressin/adrenaline adjunct, hydrocortisone ongoing vasopressor, arterial/central access, ICU, echo cardiac dysfunction, source control. Dopamine arrhythmia, oral midodrine inadequate; peripheral noradrenaline start should not delay central access. Remember that septic shock decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Define",
+     "points": [
+      "Vasopressor, lactate, hypoperfusion",
+      "Noradrenaline"
+     ]
+    },
+    "right": {
+     "title": "Adjunct",
+     "points": [
+      "Vasopressin, hydrocortisone, ICU"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Source control** obstructed kidney stent/nephrostomy, abscess drainage, necrotising fasciitis debridement, infected line removal, empyema drainage, bowel perforation surgery, retained products evacuation. Antibiotics penetrate poorly obstructed/abscess/necrotic source; imaging/specialist intervention timing hours. Reassess failure fever/lactate/organ dysfunction resistant organism, undrained source, superinfection, non-infectious mimic. The practical pearl is recognising source control early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Source control obstructed kidney stent/nephrostomy, abscess drainage, necrotising fasciitis debridement, infected line removal, empyema drainage, bowel perforation surgery, retained products evacuation. Antibiotics penetrate poorly obstructed/abscess/necrotic source; imaging/specialist intervention timing hours. Reassess failure fever/lactate/organ dysfunction resistant organism, undrained source, superinfection, non-infectious mimic. The practical pearl is recognising source control early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Examples",
+      "Obstruction, abscess, necrosis, line"
+     ],
+     [
+      "Principle",
+      "Drain, debride, remove, decompress"
+     ],
+     [
+      "Failure",
+      "Undrained source, resistance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special hosts** neutropenic chemotherapy, asplenia, pregnancy/postpartum, neonates, elderly frailty, immunosuppression, diabetes, cirrhosis presentations atypical/blunted fever. Meningococcal purpura DIC immediate ceftriaxone; Group A streptococcal toxic shock clindamycin/IVIG specialist; necrotising infection surgery. Alert cards, vaccination, prophylaxis, early contact pathways high-risk patients. In examinations, link special hosts to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Special hosts neutropenic chemotherapy, asplenia, pregnancy/postpartum, neonates, elderly frailty, immunosuppression, diabetes, cirrhosis presentations atypical/blunted fever. Meningococcal purpura DIC immediate ceftriaxone; Group A streptococcal toxic shock clindamycin/IVIG specialist; necrotising infection surgery. Alert cards, vaccination, prophylaxis, early contact pathways high-risk patients. In examinations, link special hosts to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Hosts"
+     },
+     {
+      "id": "b",
+      "label": "Syndromes"
+     },
+     {
+      "id": "c",
+      "label": "Protect"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antimicrobial stewardship** initial broad cover, review forty-eight seventy-two hours cultures, de-escalate narrowest, IV-oral switch, duration syndrome/source/response, stop dates. Allergy de-labelling, renal dose, levels aminoglycoside/vancomycin, C. difficile, resistance, fungal risk. Delaying initial therapy stewardship failure; continuing broad fixed courses harm. Clinically, antimicrobial stewardship should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Antimicrobial stewardship initial broad cover, review forty-eight seventy-two hours cultures, de-escalate narrowest, IV-oral switch, duration syndrome/source/response, stop dates. Allergy de-labelling, renal dose, levels aminoglycoside/vancomycin, C. difficile, resistance, fungal risk. Delaying initial therapy stewardship failure; continuing broad fixed courses harm. Clinically, antimicrobial stewardship should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Start",
+     "points": [
+      "Broad, timely",
+      "48-72h cultures de-escalate"
+     ]
+    },
+    "right": {
+     "title": "Duration",
+     "points": [
+      "Syndrome, source, response"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Organ support** oxygen/ventilation ARDS lung-protective, fluids responsiveness/overload, AKI nephrotoxin review/dialysis indications, glucose, VTE/stress ulcer prophylaxis, nutrition, delirium, pressure care, physiotherapy. Lactate clearance, capillary refill, urine, mentation perfusion targets beyond MAP. Rehabilitation post-sepsis weakness, cognition, PTSD, readmission risk follow-up. Remember that organ support decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Organ support oxygen/ventilation ARDS lung-protective, fluids responsiveness/overload, AKI nephrotoxin review/dialysis indications, glucose, VTE/stress ulcer prophylaxis, nutrition, delirium, pressure care, physiotherapy. Lactate clearance, capillary refill, urine, mentation perfusion targets beyond MAP. Rehabilitation post-sepsis weakness, cognition, PTSD, readmission risk follow-up. Remember that organ support decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Support",
+      "Lung, kidney, glucose, VTE"
+     ],
+     [
+      "Perfusion",
+      "Lactate, refill, urine, mentation"
+     ],
+     [
+      "Recovery",
+      "Rehab, cognition, PTSD"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Goals and ceilings** sepsis treatment proportionate advance plans, frailty, dementia, metastatic disease, patient values, ICU/intubation preferences. Ward-based antibiotics/fluids/oxygen symptom control may align goals without escalation; dementia alone does not withhold proportionate therapy. Family communication, review response, palliative symptom control, DNACPR separate treatment ceilings. The practical pearl is recognising goals and ceilings early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Goals and ceilings sepsis treatment proportionate advance plans, frailty, dementia, metastatic disease, patient values, ICU/intubation preferences. Ward-based antibiotics/fluids/oxygen symptom control may align goals without escalation; dementia alone does not withhold proportionate therapy. Family communication, review response, palliative symptom control, DNACPR separate treatment ceilings. The practical pearl is recognising goals and ceilings early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Align"
+     },
+     {
+      "id": "b",
+      "label": "Options"
+     },
+     {
+      "id": "c",
+      "label": "Communicate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Surviving Sepsis Campaign guideline",
+  "NICE NG51 sepsis"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

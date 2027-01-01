@@ -1,0 +1,195 @@
+{
+ "v": 1,
+ "module": "mcc-cc-obesity",
+ "subject": "mcc-chronic-care",
+ "title": "Obesity: Chronic Disease Care, Drugs and Surgery",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Obesity** is chronic relapsing disease of appetite, energy expenditure, genetics, environment, medicines, sleep, mental health and socioeconomic drivers, not simple willpower failure. Assessment covers BMI, waist, weight trajectory, eating behaviour, activity, sleep apnoea, diabetes, lipids, pressure, fatty liver, osteoarthritis, fertility, mood, medicines causing gain and patient goals.",
+   "say": "Obesity is chronic relapsing disease of appetite, energy expenditure, genetics, environment, medicines, sleep, mental health and socioeconomic drivers, not simple willpower failure. Assessment covers BMI, waist, weight trajectory, eating behaviour, activity, sleep apnoea, diabetes, lipids, pressure, fatty liver, osteoarthritis, fertility, mood, medicines causing gain and patient goals.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Assess",
+      "BMI, waist, trajectory, comorbidity"
+     ],
+     [
+      "Drivers",
+      "Biology, environment, medicines, sleep"
+     ],
+     [
+      "Goals",
+      "Health and function, not appearance alone"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Foundation therapy** is structured nutrition, physical activity, resistance training to preserve muscle, sleep regularity, behavioural strategies, self-monitoring, environmental restructuring and relapse planning. Five to ten percent weight loss improves diabetes, pressure, fatty liver, sleep apnoea and joint pain; maintenance support matters because metabolic adaptation promotes regain.",
+   "say": "Foundation therapy is structured nutrition, physical activity, resistance training to preserve muscle, sleep regularity, behavioural strategies, self-monitoring, environmental restructuring and relapse planning. Five to ten percent weight loss improves diabetes, pressure, fatty liver, sleep apnoea and joint pain; maintenance support matters because metabolic adaptation promotes regain.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Nutrition plan",
+     "Activity plus resistance",
+     "Behaviour and sleep",
+     "Maintenance follow-up"
+    ]
+   }
+  },
+  {
+   "tx": "**Pharmacotherapy** is adjunct where BMI and comorbidity criteria met or lifestyle response insufficient. GLP-1 receptor agonists produce substantial weight and glycaemic benefit, cardiovascular outcome data selected agents, with nausea, vomiting, gallbladder, gastroparesis caution, pancreatitis history, medullary thyroid cancer contraindication, pregnancy avoidance and regain after stopping. Other agents suit selected phenotypes.",
+   "say": "Pharmacotherapy is adjunct where BMI and comorbidity criteria met or lifestyle response insufficient. GLP-1 receptor agonists produce substantial weight and glycaemic benefit, cardiovascular outcome data selected agents, with nausea, vomiting, gallbladder, gastroparesis caution, pancreatitis history, medullary thyroid cancer contraindication, pregnancy avoidance and regain after stopping. Other agents suit selected phenotypes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "GLP-1 therapy",
+      "Weight, glucose, cardiovascular benefit"
+     ],
+     [
+      "Warn",
+      "GI effects, gallbladder, pregnancy"
+     ],
+     [
+      "Plan",
+      "Long-term maintenance need"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Metabolic bariatric surgery** offers durable weight loss and diabetes remission severe obesity after multidisciplinary assessment: medical, surgical, dietetic, psychological, anaesthetic, smoking cessation, eating disorder screening, micronutrient baseline and lifelong supplementation and monitoring. Procedure choice balances reflux, diabetes, anatomy, risks dumping, deficiencies, revisional needs and pregnancy timing.",
+   "say": "Metabolic bariatric surgery offers durable weight loss and diabetes remission severe obesity after multidisciplinary assessment: medical, surgical, dietetic, psychological, anaesthetic, smoking cessation, eating disorder screening, micronutrient baseline and lifelong supplementation and monitoring. Procedure choice balances reflux, diabetes, anatomy, risks dumping, deficiencies, revisional needs and pregnancy timing.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Multidisciplinary assessment",
+     "Procedure selection",
+     "Nutrition and supplements",
+     "Lifelong follow-up"
+    ]
+   }
+  },
+  {
+   "tx": "**Medicine-induced gain** from antipsychotics, antidepressants, steroids, insulin, sulfonylureas, beta-blockers and some anticonvulsants needs proactive monitoring. Coordinate psychiatry or endocrine review, switch where relapse risk allows, add metformin or GLP-1 therapy selected cases, lifestyle programme. Never stop psychiatric medicine abruptly for weight alone.",
+   "say": "Medicine-induced gain from antipsychotics, antidepressants, steroids, insulin, sulfonylureas, beta-blockers and some anticonvulsants needs proactive monitoring. Coordinate psychiatry or endocrine review, switch where relapse risk allows, add metformin or GLP-1 therapy selected cases, lifestyle programme. Never stop psychiatric medicine abruptly for weight alone.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Monitor early",
+     "points": [
+      "Weight, glucose, lipids, pressure"
+     ]
+    },
+    "right": {
+     "title": "Act",
+     "points": [
+      "Switch if safe, add metabolic therapy",
+      "Never abrupt psychiatric cessation"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Older and sarcopenic obesity** needs fat loss while preserving muscle and bone: moderate deficit, high protein, resistance and balance training, vitamin D and osteoporosis review, gradual targets, grip and gait monitoring. Rapid restriction or appetite suppression without protein and loading accelerates frailty, falls and functional decline.",
+   "say": "Older and sarcopenic obesity needs fat loss while preserving muscle and bone: moderate deficit, high protein, resistance and balance training, vitamin D and osteoporosis review, gradual targets, grip and gait monitoring. Rapid restriction or appetite suppression without protein and loading accelerates frailty, falls and functional decline.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Protein",
+      "Adequate intake daily"
+     ],
+     [
+      "Loading",
+      "Resistance and balance training"
+     ],
+     [
+      "Monitor",
+      "Grip, gait, bone, falls"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Comorbidity wins** guide motivation: diabetes remission or medication reduction, blood pressure, sleep apnoea severity, fatty liver fibrosis risk, knee pain, fertility, breathlessness in obesity-related heart failure preserved ejection fraction. Screen depression, eating disorders, trauma, weight stigma experiences and internalised bias; respectful language and private weighing improve engagement.",
+   "say": "Comorbidity wins guide motivation: diabetes remission or medication reduction, blood pressure, sleep apnoea severity, fatty liver fibrosis risk, knee pain, fertility, breathlessness in obesity-related heart failure preserved ejection fraction. Screen depression, eating disorders, trauma, weight stigma experiences and internalised bias; respectful language and private weighing improve engagement.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Measure health gains",
+     "Screen mood and eating",
+     "Respectful language",
+     "Adjust comorbidity medicines"
+    ]
+   }
+  },
+  {
+   "tx": "**Maintenance and relapse** planning anticipates plateau from metabolic adaptation, not personal failure. Options include continued pharmacotherapy, dose or agent switch, intensified lifestyle, psychological support, surgery discussion, cost and supply planning. Unregulated online injections risk dose error, contamination, dehydration and kidney injury; regulated care and adverse-event reporting protect patients.",
+   "say": "Maintenance and relapse planning anticipates plateau from metabolic adaptation, not personal failure. Options include continued pharmacotherapy, dose or agent switch, intensified lifestyle, psychological support, surgery discussion, cost and supply planning. Unregulated online injections risk dose error, contamination, dehydration and kidney injury; regulated care and adverse-event reporting protect patients.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Plateau",
+      "Expected physiology"
+     ],
+     [
+      "Maintain",
+      "Drug, lifestyle, surgery options"
+     ],
+     [
+      "Avoid",
+      "Unregulated online products"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** obesity is chronic relapsing biology meeting environment, medicines, sleep and mental health, assessed by BMI, waist, trajectory and comorbidity, treated foundation nutrition, activity, resistance training, behaviour and maintenance support. GLP-1 therapy and metabolic surgery are escalations by criteria, preference and risk, with counselling gastrointestinal effects, gallbladder, pregnancy, contraindications, lifelong nutrition monitoring after surgery and regain after stopping drugs. Preserve muscle and bone in older adults, review weight-gaining medicines without abrupt psychiatric cessation, treat diabetes, apnoea, fatty liver, joint pain and mood, and measure health gains respectfully.",
+   "say": "Exam synthesis: obesity is chronic relapsing biology meeting environment, medicines, sleep and mental health, assessed by BMI, waist, trajectory and comorbidity, treated foundation nutrition, activity, resistance training, behaviour and maintenance support. GLP-1 therapy and metabolic surgery are escalations by criteria, preference and risk, with counselling gastrointestinal effects, gallbladder, pregnancy, contraindications, lifelong nutrition monitoring after surgery and regain after stopping drugs. Preserve muscle and bone in older adults, review weight-gaining medicines without abrupt psychiatric cessation, treat diabetes, apnoea, fatty liver, joint pain and mood, and measure health gains respectfully.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Assess drivers and comorbidity",
+     "Foundation lifestyle care",
+     "Drug or surgery escalation",
+     "Maintenance and relapse plan"
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Endocrine Society Pharmacological Management of Obesity Guideline",
+  "AACE Obesity Guidelines",
+  "Australian National Health and Medical Research Council obesity guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

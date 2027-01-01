@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "mh-eating",
+ "subject": "mental-health",
+ "title": "Eating Disorders: Recognition and Medical Risk",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Anorexia nervosa** combines significantly low weight, intense fear of weight gain, body image disturbance and restrictive or purging behaviours, with bradycardia, hypothermia, lanugo and amenorrhoea from starvation. Medical instability guides admission, supervised nutritional rehabilitation, electrolyte monitoring and specialist psychological therapy. Weight alone does not capture risk; rate of loss, vitals and bloods matter.",
+   "say": "Anorexia nervosa combines significantly low weight, intense fear of weight gain, body image disturbance and restrictive or purging behaviours, with bradycardia, hypothermia, lanugo and amenorrhoea from starvation. Medical instability guides admission, supervised nutritional rehabilitation, electrolyte monitoring and specialist psychological therapy. Weight alone does not capture risk; rate of loss, vitals and bloods matter.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core features",
+      "Low weight, fear of fatness"
+     ],
+     [
+      "Starvation signs",
+      "Bradycardia, hypothermia, lanugo"
+     ],
+     [
+      "Priority",
+      "Medical risk, renourishment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Refeeding syndrome** follows insulin surge when carbohydrate returns after starvation, driving phosphate, potassium and magnesium into cells and causing cardiac failure, oedema, respiratory weakness and arrhythmia. Prevention is gradual calorie increase, prophylactic electrolyte and thiamine replacement, close blood monitoring and ECG in high-risk patients, with urgent medical review if breathlessness develops.",
+   "say": "Refeeding syndrome follows insulin surge when carbohydrate returns after starvation, driving phosphate, potassium and magnesium into cells and causing cardiac failure, oedema, respiratory weakness and arrhythmia. Prevention is gradual calorie increase, prophylactic electrolyte and thiamine replacement, close blood monitoring and ECG in high-risk patients, with urgent medical review if breathlessness develops.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Starvation"
+     },
+     {
+      "id": "b",
+      "label": "Refeed carbohydrate"
+     },
+     {
+      "id": "c",
+      "label": "Electrolytes fall intracellularly"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bulimia nervosa** features recurrent binge eating with loss of control and compensatory vomiting, laxatives or excessive exercise, usually at normal weight, with self-evaluation tied to shape and weight. Vomiting causes hypokalaemic alkalosis, parotid swelling and dental erosion. CBT-E is first-line; fluoxetine can reduce binge-purge frequency as an adjunct with electrolyte monitoring.",
+   "say": "Bulimia nervosa features recurrent binge eating with loss of control and compensatory vomiting, laxatives or excessive exercise, usually at normal weight, with self-evaluation tied to shape and weight. Vomiting causes hypokalaemic alkalosis, parotid swelling and dental erosion. CBT-E is first-line; fluoxetine can reduce binge-purge frequency as an adjunct with electrolyte monitoring.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Bulimia",
+     "points": [
+      "Normal weight, binge-purge",
+      "CBT-E first-line"
+     ]
+    },
+    "right": {
+     "title": "Anorexia binge-purge",
+     "points": [
+      "Significantly low weight",
+      "Renourishment priority"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Binge eating disorder** is recurrent loss-of-control binges with distress and no regular compensatory behaviours, often with obesity and metabolic disease. CBT or guided self-help reduces binges; diabetes and weight management are coordinated without stigmatising dieting that triggers restriction-binge cycles. Medication such as lisdexamfetamine is specialist territory for moderate to severe cases in some settings.",
+   "say": "Binge eating disorder is recurrent loss-of-control binges with distress and no regular compensatory behaviours, often with obesity and metabolic disease. CBT or guided self-help reduces binges; diabetes and weight management are coordinated without stigmatising dieting that triggers restriction-binge cycles. Medication such as lisdexamfetamine is specialist territory for moderate to severe cases in some settings.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Loss-of-control binges"
+     },
+     {
+      "id": "b",
+      "label": "No regular compensation"
+     },
+     {
+      "id": "c",
+      "label": "CBT, metabolic care"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ARFID**, avoidant restrictive food intake disorder, is restrictive eating from sensory sensitivity, fear of aversive consequences or low interest in food, causing nutritional deficiency and psychosocial impairment without body image disturbance. Dietetic support, medical monitoring, graded exposure and family-based help adapted to neurodivergence treat deficiencies and widen food range gradually.",
+   "say": "ARFID, avoidant restrictive food intake disorder, is restrictive eating from sensory sensitivity, fear of aversive consequences or low interest in food, causing nutritional deficiency and psychosocial impairment without body image disturbance. Dietetic support, medical monitoring, graded exposure and family-based help adapted to neurodivergence treat deficiencies and widen food range gradually.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "ARFID drivers",
+      "Sensory, fear, low interest"
+     ],
+     [
+      "Absent",
+      "Fear of fatness"
+     ],
+     [
+      "Treatment",
+      "Dietitian, graded exposure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adolescent anorexia** responds best to family-based treatment, where parents temporarily take control of meals, externalise illness from the child, restore weight, then gradually return autonomy and address developmental issues. Medication has limited role for core symptoms, though comorbid anxiety or depression may need treatment. Medical and dietetic monitoring accompany therapy throughout.",
+   "say": "Adolescent anorexia responds best to family-based treatment, where parents temporarily take control of meals, externalise illness from the child, restore weight, then gradually return autonomy and address developmental issues. Medication has limited role for core symptoms, though comorbid anxiety or depression may need treatment. Medical and dietetic monitoring accompany therapy throughout.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Parents lead meals"
+     },
+     {
+      "id": "b",
+      "label": "Weight restoration"
+     },
+     {
+      "id": "c",
+      "label": "Return autonomy gradually"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Purging dangers** include hypokalaemia and hypomagnesaemia prolonging QT interval and risking torsades and sudden death, especially with bradycardia or QT-prolonging drugs. Palpitations with low potassium need ECG, electrolyte replacement, review of laxatives and diuretics and medical admission assessment before starting fluoxetine or other QT-affecting treatment for bulimia.",
+   "say": "Purging dangers include hypokalaemia and hypomagnesaemia prolonging QT interval and risking torsades and sudden death, especially with bradycardia or QT-prolonging drugs. Palpitations with low potassium need ECG, electrolyte replacement, review of laxatives and diuretics and medical admission assessment before starting fluoxetine or other QT-affecting treatment for bulimia.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Low potassium, long QT",
+     "points": [
+      "Cardiac monitoring",
+      "Replace K and Mg"
+     ]
+    },
+    "right": {
+     "title": "Stable electrolytes",
+     "points": [
+      "Outpatient therapy",
+      "Regular blood checks"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Male presentations** are under-recognised. Muscle dysmorphia shows perceived smallness despite leanness, drive for muscularity, compulsive training through injury, dietary rigidity, supplement or steroid use, stress fractures and low testosterone. Assessment covers weight history, behaviours, steroids, mood, suicide risk and medical complications, with specialist eating disorder or body dysmorphic disorder referral.",
+   "say": "Male presentations are under-recognised. Muscle dysmorphia shows perceived smallness despite leanness, drive for muscularity, compulsive training through injury, dietary rigidity, supplement or steroid use, stress fractures and low testosterone. Assessment covers weight history, behaviours, steroids, mood, suicide risk and medical complications, with specialist eating disorder or body dysmorphic disorder referral.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Perceived smallness",
+      "Despite muscular build"
+     ],
+     [
+      "Compulsion",
+      "Training through injury"
+     ],
+     [
+      "Harms",
+      "Fractures, low testosterone, steroids"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are anorexia medical risk is judged by vitals, bloods and rate of loss as well as weight; refeeding can kill through electrolyte shifts; bulimia usually occurs at normal weight and responds to CBT-E; ARFID lacks fear of fatness; and adolescent anorexia needs family-based renourishment. Purging with low potassium is a cardiac emergency.",
+   "say": "Key pearls are anorexia medical risk is judged by vitals, bloods and rate of loss as well as weight; refeeding can kill through electrolyte shifts; bulimia usually occurs at normal weight and responds to CBT-E; ARFID lacks fear of fatness; and adolescent anorexia needs family-based renourishment. Purging with low potassium is a cardiac emergency.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Assess medical risk"
+     },
+     {
+      "id": "b",
+      "label": "Renourish safely"
+     },
+     {
+      "id": "c",
+      "label": "Evidence-based therapy"
+     },
+     {
+      "id": "d",
+      "label": "Monitor electrolytes"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG69 Eating disorders",
+  "MARSIPAN guidance for severe anorexia nervosa"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

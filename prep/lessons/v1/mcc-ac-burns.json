@@ -1,0 +1,281 @@
+{
+ "v": 1,
+ "module": "mcc-ac-burns",
+ "subject": "mcc-acute-care",
+ "title": "Burns: Airway, Resuscitation and Wound Care",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Inhalation injury** threatens airway hours after exposure as oedema progresses. Soot around nostrils, singed nasal hairs, facial burns, hoarseness and carbonaceous sputum warn of supraglottic swelling; normal saturation does not exclude impending obstruction. Early intubation by experienced clinician before transfer, ideally with bronchoscopy grading, prevents impossible later airway. Carbon monoxide and cyanide poisoning accompany enclosed-space fires; co-oximetry lactate mental state guide high-flow oxygen toxicology advice.",
+   "say": "Inhalation injury threatens airway hours after exposure as oedema progresses. Soot around nostrils, singed nasal hairs, facial burns, hoarseness and carbonaceous sputum warn of supraglottic swelling; normal saturation does not exclude impending obstruction. Early intubation by experienced clinician before transfer, ideally with bronchoscopy grading, prevents impossible later airway. Carbon monoxide and cyanide poisoning accompany enclosed-space fires; co-oximetry lactate mental state guide high-flow oxygen toxicology advice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Warning signs",
+      "Soot, singed hairs, hoarseness"
+     ],
+     [
+      "Trap",
+      "Normal saturation reassurance"
+     ],
+     [
+      "Action",
+      "Early expert intubation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Burn size and depth** guide fluids and referral: rule of nines or Lund-Browder chart, palm as one percent, depth by appearance, sensation and blanching. Superficial partial thickness blisters and hurts; full thickness is white, charred or leathery and insensate. Photograph with consent, map areas, and reassess depth as injury evolves.",
+   "say": "Burn size and depth guide fluids and referral: rule of nines or Lund-Browder chart, palm as one percent, depth by appearance, sensation and blanching. Superficial partial thickness blisters and hurts; full thickness is white, charred or leathery and insensate. Photograph with consent, map areas, and reassess depth as injury evolves.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Estimate area"
+     },
+     {
+      "id": "b",
+      "label": "Assess depth"
+     },
+     {
+      "id": "c",
+      "label": "Map and photograph"
+     },
+     {
+      "id": "d",
+      "label": "Refer burns centre"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Fluid resuscitation** for major burns uses a formula estimate as starting rate, then titration to urine output, perfusion, lactate and electrolytes. Capillary leak causes hypovolaemia over first day; over-resuscitation causes compartment syndromes, pulmonary oedema and abdominal hypertension. Electrical burns need more fluid than surface area suggests due deep muscle injury.",
+   "say": "Fluid resuscitation for major burns uses a formula estimate as starting rate, then titration to urine output, perfusion, lactate and electrolytes. Capillary leak causes hypovolaemia over first day; over-resuscitation causes compartment syndromes, pulmonary oedema and abdominal hypertension. Electrical burns need more fluid than surface area suggests due deep muscle injury.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Start",
+      "Formula estimate"
+     ],
+     [
+      "Titrate",
+      "Urine output, perfusion"
+     ],
+     [
+      "Avoid",
+      "Rigid volume without endpoints"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Circumferential eschar** acts as tourniquet as oedema expands beneath inelastic burned skin, compromising limb or chest movement. Pain, tenseness, weakening pulse and reduced ventilation demand urgent escharotomy through burned tissue with surgical involvement, distinct from fasciotomy for deeper compartment syndrome. Waiting for pulse loss is dangerously late. Dressings cling film lengthwise, warm blankets and room temperature prevent evaporative heat loss during assessment and transfer.",
+   "say": "Circumferential eschar acts as tourniquet as oedema expands beneath inelastic burned skin, compromising limb or chest movement. Pain, tenseness, weakening pulse and reduced ventilation demand urgent escharotomy through burned tissue with surgical involvement, distinct from fasciotomy for deeper compartment syndrome. Waiting for pulse loss is dangerously late. Dressings cling film lengthwise, warm blankets and room temperature prevent evaporative heat loss during assessment and transfer.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Escharotomy",
+     "points": [
+      "Release inelastic eschar",
+      "Restore perfusion"
+     ]
+    },
+    "right": {
+     "title": "Fasciotomy",
+     "points": [
+      "Deep compartment syndrome",
+      "Muscle compartments opened"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Chemical and electrical injury** hide depth. Alkali eye burns need prolonged irrigation until pH normalises and urgent ophthalmology; neutralisation delays washing and adds heat. Electrical current travels deep vessels and muscle causing rhabdomyolysis, hyperkalaemia, compartment syndrome and arrhythmia despite small entry wounds, needing monitoring, fluids and surgical review.",
+   "say": "Chemical and electrical injury hide depth. Alkali eye burns need prolonged irrigation until pH normalises and urgent ophthalmology; neutralisation delays washing and adds heat. Electrical current travels deep vessels and muscle causing rhabdomyolysis, hyperkalaemia, compartment syndrome and arrhythmia despite small entry wounds, needing monitoring, fluids and surgical review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Alkali eye",
+      "Irrigate, ophthalmology"
+     ],
+     [
+      "Electrical",
+      "Deep necrosis, arrhythmia"
+     ],
+     [
+      "Both",
+      "Surface size misleads"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Safeguarding** is part of burn assessment in children: immersion scalds with tide lines, buttock or perineal distribution, symmetrical glove-stocking pattern, changing history or delay in presentation raise inflicted injury concern. Treat pain and burns, document verbatim, body-map, approved photography, and refer paediatrics, burns and safeguarding teams objectively.",
+   "say": "Safeguarding is part of burn assessment in children: immersion scalds with tide lines, buttock or perineal distribution, symmetrical glove-stocking pattern, changing history or delay in presentation raise inflicted injury concern. Treat pain and burns, document verbatim, body-map, approved photography, and refer paediatrics, burns and safeguarding teams objectively.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pattern recognised"
+     },
+     {
+      "id": "b",
+      "label": "Document carefully"
+     },
+     {
+      "id": "c",
+      "label": "Paediatrics referral"
+     },
+     {
+      "id": "d",
+      "label": "Safeguarding assessment"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infection and sepsis** after initial resuscitation show wound discoloration, conversion to deeper burn, graft loss, fever, tachycardia and rising lactate. Cultures, broad-spectrum antibiotics, surgical review for excision of infected tissue and critical care support are needed. Fever alone is common in burns; wound change discriminates invasive infection. Rehabilitation splinting pressure garments silicone scar massage physiotherapy occupational therapy psychology reconstructive surgery long-term recovery.",
+   "say": "Infection and sepsis after initial resuscitation show wound discoloration, conversion to deeper burn, graft loss, fever, tachycardia and rising lactate. Cultures, broad-spectrum antibiotics, surgical review for excision of infected tissue and critical care support are needed. Fever alone is common in burns; wound change discriminates invasive infection. Rehabilitation splinting pressure garments silicone scar massage physiotherapy occupational therapy psychology reconstructive surgery long-term recovery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Wound",
+      "Discoloration, graft loss"
+     ],
+     [
+      "Systemic",
+      "Fever, lactate, tachycardia"
+     ],
+     [
+      "Action",
+      "Cultures, antibiotics, surgery"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Function and temperature** preservation run throughout: warm room, warmed fluids and covering burns prevent hypothermic coagulopathy; hand burns need specialist referral, elevation, anti-deformity splinting and early therapy to prevent contracture. Analgesia, tetanus status, nutrition, thromboprophylaxis, eye care and psychological support complete multidisciplinary burns care.",
+   "say": "Function and temperature preservation run throughout: warm room, warmed fluids and covering burns prevent hypothermic coagulopathy; hand burns need specialist referral, elevation, anti-deformity splinting and early therapy to prevent contracture. Analgesia, tetanus status, nutrition, thromboprophylaxis, eye care and psychological support complete multidisciplinary burns care.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Warmth",
+     "points": [
+      "Warm room and fluids",
+      "Cover burns, minimise exposure"
+     ]
+    },
+    "right": {
+     "title": "Function",
+     "points": [
+      "Elevation, splinting",
+      "Early therapy mobilisation"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Referral thresholds** burns centre discussion face hands feet perineum joints, circumferential, electrical chemical, inhalation, extremes age, comorbidity, associated trauma, size depth uncertainty, safeguarding concern. Early photographs telemedicine, analgesia dressings cling film warmth fluids before transfer, nil by mouth theatre airway risk, tetanus immunisation status documented.",
+   "say": "Referral thresholds burns centre discussion face hands feet perineum joints, circumferential, electrical chemical, inhalation, extremes age, comorbidity, associated trauma, size depth uncertainty, safeguarding concern. Early photographs telemedicine, analgesia dressings cling film warmth fluids before transfer, nil by mouth theatre airway risk, tetanus immunisation status documented.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Special sites or mechanism"
+     },
+     {
+      "id": "b",
+      "label": "Photograph, discuss centre"
+     },
+     {
+      "id": "c",
+      "label": "Warm, analgesia, fluids"
+     },
+     {
+      "id": "d",
+      "label": "Transfer safely"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British Burn Association guidance",
+  "National Network for Burn Care referral criteria"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-dyspepsia",
+ "subject": "adult-health-medicine",
+ "title": "Dyspepsia and H. pylori",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Dyspepsia** is epigastric pain or burning, early satiety and postprandial fullness from functional dyspepsia, reflux, peptic ulcer, medicines or malignancy. Alarm features weight loss, anaemia, vomiting, dysphagia, mass or age with persistent symptoms mandate urgent endoscopy. Without alarms, test-and-treat H. pylori or acid suppression, review NSAIDs, alcohol, smoking and diet triggers. In examinations, link dyspepsia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Dyspepsia is epigastric pain or burning, early satiety and postprandial fullness from functional dyspepsia, reflux, peptic ulcer, medicines or malignancy. Alarm features weight loss, anaemia, vomiting, dysphagia, mass or age with persistent symptoms mandate urgent endoscopy. Without alarms, test-and-treat H. pylori or acid suppression, review NSAIDs, alcohol, smoking and diet triggers. In examinations, link dyspepsia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Alarm",
+      "Weight loss, anaemia, dysphagia"
+     ],
+     [
+      "No alarm",
+      "Test-and-treat, PPI"
+     ],
+     [
+      "Review",
+      "NSAIDs, alcohol, smoking"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**H. pylori** causes gastritis, peptic ulcer and gastric cancer risk. Diagnose urea breath test or stool antigen, withholding PPI and antibiotics to avoid false negatives; serology cannot confirm eradication. Treatment is clarithromycin-based or bismuth quadruple therapy by resistance/allergy, then confirm eradication at least four weeks after therapy off PPI. Clinically, h. pylori should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "H. pylori causes gastritis, peptic ulcer and gastric cancer risk. Diagnose urea breath test or stool antigen, withholding PPI and antibiotics to avoid false negatives; serology cannot confirm eradication. Treatment is clarithromycin-based or bismuth quadruple therapy by resistance/allergy, then confirm eradication at least four weeks after therapy off PPI. Clinically, h. pylori should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Diagnose"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Confirm"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Peptic ulcer** pain may be epigastric, nocturnal duodenal or food-related gastric, complicated bleeding, perforation or outlet obstruction. Eradicate H. pylori, stop NSAIDs, acid suppression and gastroprotection if antiplatelet/anticoagulant therapy continues. Gastric ulcers need biopsy and repeat endoscopy healing to exclude malignancy; duodenal ulcers rarely need healing endoscopy uncomplicated. Remember that peptic ulcer decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Peptic ulcer pain may be epigastric, nocturnal duodenal or food-related gastric, complicated bleeding, perforation or outlet obstruction. Eradicate H. pylori, stop NSAIDs, acid suppression and gastroprotection if antiplatelet/anticoagulant therapy continues. Gastric ulcers need biopsy and repeat endoscopy healing to exclude malignancy; duodenal ulcers rarely need healing endoscopy uncomplicated. Remember that peptic ulcer decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Causes",
+     "points": [
+      "H. pylori, NSAIDs",
+      "Bleed, perforation, obstruction"
+     ]
+    },
+    "right": {
+     "title": "Gastric ulcer",
+     "points": [
+      "Biopsy, healing endoscopy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Gastro-oesophageal reflux** causes heartburn, regurgitation worse lying flat, cough, laryngitis or dental erosion from sphincter relaxations, obesity and hiatus hernia. Weight loss, meal timing, smoking/alcohol reduction and time-limited PPI heal oesophagitis. Persistent, refractory or alarm symptoms need endoscopy, pH/manometry selected and surgery discussion only after objective testing. The practical pearl is recognising gastro-oesophageal reflux early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Gastro-oesophageal reflux causes heartburn, regurgitation worse lying flat, cough, laryngitis or dental erosion from sphincter relaxations, obesity and hiatus hernia. Weight loss, meal timing, smoking/alcohol reduction and time-limited PPI heal oesophagitis. Persistent, refractory or alarm symptoms need endoscopy, pH/manometry selected and surgery discussion only after objective testing. The practical pearl is recognising gastro-oesophageal reflux early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Features",
+      "Heartburn, regurgitation"
+     ],
+     [
+      "Treat",
+      "Weight, meals, PPI"
+     ],
+     [
+      "Refractory",
+      "Endoscopy, physiology, surgery assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Barrett oesophagus** is intestinal metaplasia from chronic reflux, premalignant for adenocarcinoma. Surveillance endoscopy intervals by segment length/dysplasia, acid suppression, smoking/weight control and endoscopic eradication for dysplasia in specialist centres. Progressive solid dysphagia, weight loss or irregular stricture needs biopsy excluding cancer, staging and multidisciplinary referral urgently. In examinations, link barrett oesophagus to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Barrett oesophagus is intestinal metaplasia from chronic reflux, premalignant for adenocarcinoma. Surveillance endoscopy intervals by segment length/dysplasia, acid suppression, smoking/weight control and endoscopic eradication for dysplasia in specialist centres. Progressive solid dysphagia, weight loss or irregular stricture needs biopsy excluding cancer, staging and multidisciplinary referral urgently. In examinations, link barrett oesophagus to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Risk"
+     },
+     {
+      "id": "b",
+      "label": "Survey"
+     },
+     {
+      "id": "c",
+      "label": "Red flag"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Functional dyspepsia** persists despite normal endoscopy and H. pylori exclusion, from visceral hypersensitivity, impaired gastric accommodation and brain-gut interaction. Explanation, diet/lifestyle, acid suppression trial, then neuromodulator for epigastric pain or prokinetic for postprandial distress selected, plus psychological support. Repeated endoscopy without new alarms and opioids worsen outcomes. Clinically, functional dyspepsia should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Functional dyspepsia persists despite normal endoscopy and H. pylori exclusion, from visceral hypersensitivity, impaired gastric accommodation and brain-gut interaction. Explanation, diet/lifestyle, acid suppression trial, then neuromodulator for epigastric pain or prokinetic for postprandial distress selected, plus psychological support. Repeated endoscopy without new alarms and opioids worsen outcomes. Clinically, functional dyspepsia should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Mechanism",
+     "points": [
+      "Hypersensitivity, brain-gut",
+      "Explanation, PPI, neuromodulator"
+     ]
+    },
+    "right": {
+     "title": "Avoid",
+     "points": [
+      "Opioids, repeated scopes"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Upper gastrointestinal bleeding** needs resuscitation, risk score, transfusion thresholds, IV PPI suspected ulcer, correction coagulopathy and urgent endoscopy haemostasis. Stop NSAIDs; antiplatelet/anticoagulant decisions balance rebleeding against stent or thrombotic risk with specialists. Variceal bleeding differs: vasoactive drugs, antibiotics, band ligation and portal hypertension management. Remember that upper gastrointestinal bleeding decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Upper gastrointestinal bleeding needs resuscitation, risk score, transfusion thresholds, IV PPI suspected ulcer, correction coagulopathy and urgent endoscopy haemostasis. Stop NSAIDs; antiplatelet/anticoagulant decisions balance rebleeding against stent or thrombotic risk with specialists. Variceal bleeding differs: vasoactive drugs, antibiotics, band ligation and portal hypertension management. Remember that upper gastrointestinal bleeding decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Resuscitate",
+      "Access, bloods, transfusion"
+     ],
+     [
+      "Endoscopy",
+      "Haemostasis"
+     ],
+     [
+      "Varices",
+      "Vasoactive, antibiotics, banding"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Mimics** include ovarian cancer bloating/early satiety, cardiac ischaemia epigastric pain, biliary/pancreatic disease, coeliac disease and medication effects. Persistent bloating older women needs pelvic assessment CA125/ultrasound; exertional epigastric pain ECG/troponin pathway. Reviewing the whole patient prevents anchoring on reflux while serious disease progresses untreated. The practical pearl is recognising mimics early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Mimics include ovarian cancer bloating/early satiety, cardiac ischaemia epigastric pain, biliary/pancreatic disease, coeliac disease and medication effects. Persistent bloating older women needs pelvic assessment CA125/ultrasound; exertional epigastric pain ECG/troponin pathway. Reviewing the whole patient prevents anchoring on reflux while serious disease progresses untreated. The practical pearl is recognising mimics early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ovarian"
+     },
+     {
+      "id": "b",
+      "label": "Cardiac"
+     },
+     {
+      "id": "c",
+      "label": "Principle"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG184 reflux and dyspepsia",
+  "ACG H. pylori guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

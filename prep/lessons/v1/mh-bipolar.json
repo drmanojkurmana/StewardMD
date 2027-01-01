@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "mh-bipolar",
+ "subject": "mental-health",
+ "title": "Bipolar Disorder: Mania, Depression and Maintenance",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Mania** is elevated or irritable mood with pressured speech, reduced need for sleep, grandiosity, distractibility and risky behaviour, sometimes with psychosis. Acute mania with risk needs urgent psychiatric care, often admission, antipsychotic treatment for agitation and psychosis, consideration of lithium or valproate, and stopping antidepressants that can worsen mania. Assess substances, thyroid and pregnancy.",
+   "say": "Mania is elevated or irritable mood with pressured speech, reduced need for sleep, grandiosity, distractibility and risky behaviour, sometimes with psychosis. Acute mania with risk needs urgent psychiatric care, often admission, antipsychotic treatment for agitation and psychosis, consideration of lithium or valproate, and stopping antidepressants that can worsen mania. Assess substances, thyroid and pregnancy.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Elevated mood, no sleep"
+     },
+     {
+      "id": "b",
+      "label": "Risk and psychosis assessment"
+     },
+     {
+      "id": "c",
+      "label": "Antimanic treatment, safety"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bipolar depression** differs from unipolar depression in treatment. Quetiapine has evidence for acute bipolar depression; lamotrigine helps prevention and some acute depression; olanzapine-fluoxetine is an option. Antidepressant monotherapy risks switch to mania or rapid cycling and is generally avoided or used only with antimanic cover in selected patients under specialist guidance.",
+   "say": "Bipolar depression differs from unipolar depression in treatment. Quetiapine has evidence for acute bipolar depression; lamotrigine helps prevention and some acute depression; olanzapine-fluoxetine is an option. Antidepressant monotherapy risks switch to mania or rapid cycling and is generally avoided or used only with antimanic cover in selected patients under specialist guidance.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Bipolar depression",
+     "points": [
+      "Quetiapine, lamotrigine options",
+      "Suicide risk plan"
+     ]
+    },
+    "right": {
+     "title": "Unipolar depression",
+     "points": [
+      "SSRI first-line often",
+      "Switch risk lower"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Lithium** is effective for mania and relapse prevention and reduces suicide risk, but has a narrow therapeutic index. Monitor levels, renal function, thyroid function, calcium, weight and hydration, and educate about dehydration, diarrhoea, fever and interacting NSAIDs, diuretics or ACE inhibitors. Toxicity shows coarse tremor, ataxia, confusion and gastrointestinal upset needing urgent treatment.",
+   "say": "Lithium is effective for mania and relapse prevention and reduces suicide risk, but has a narrow therapeutic index. Monitor levels, renal function, thyroid function, calcium, weight and hydration, and educate about dehydration, diarrhoea, fever and interacting NSAIDs, diuretics or ACE inhibitors. Toxicity shows coarse tremor, ataxia, confusion and gastrointestinal upset needing urgent treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Monitor",
+      "Levels, kidney, thyroid, calcium"
+     ],
+     [
+      "Toxicity",
+      "Coarse tremor, ataxia, confusion"
+     ],
+     [
+      "Interactions",
+      "NSAIDs, diuretics, dehydration"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Valproate** is effective for mania and maintenance but is highly teratogenic, causing major congenital malformations and neurodevelopmental disorders. Women who could become pregnant need pregnancy prevention programme conditions, contraception and specialist review to switch before conception where possible. Liver function, platelets, weight and interactions also need monitoring during treatment.",
+   "say": "Valproate is effective for mania and maintenance but is highly teratogenic, causing major congenital malformations and neurodevelopmental disorders. Women who could become pregnant need pregnancy prevention programme conditions, contraception and specialist review to switch before conception where possible. Liver function, platelets, weight and interactions also need monitoring during treatment.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Valproate effective"
+     },
+     {
+      "id": "b",
+      "label": "Teratogenic risk high"
+     },
+     {
+      "id": "c",
+      "label": "Contraception, preconception switch"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Rapid cycling**, four or more episodes in a year, is worsened by antidepressants, hypothyroidism, alcohol and substances, sleep disruption and non-adherence. Management reviews triggers, optimises lithium or adds lamotrigine or quetiapine by polarity, treats thyroid disease, supports abstinence and circadian regularity, and uses psychological relapse prevention rather than blind lithium escalation.",
+   "say": "Rapid cycling, four or more episodes in a year, is worsened by antidepressants, hypothyroidism, alcohol and substances, sleep disruption and non-adherence. Management reviews triggers, optimises lithium or adds lamotrigine or quetiapine by polarity, treats thyroid disease, supports abstinence and circadian regularity, and uses psychological relapse prevention rather than blind lithium escalation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Drivers",
+      "Antidepressants, thyroid, alcohol"
+     ],
+     [
+      "Sleep",
+      "Regular rhythm essential"
+     ],
+     [
+      "Treatment",
+      "Optimise stabiliser by polarity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antidepressant switch** is emergence of mania after starting antidepressant for depression, especially with family history of bipolar disorder: reduced need for sleep, grandiosity, pressured speech and paranoia. Stop the antidepressant, assess risk and psychosis, start antimanic treatment and arrange urgent psychiatry follow-up. Future antidepressants need caution and mood stabiliser cover.",
+   "say": "Antidepressant switch is emergence of mania after starting antidepressant for depression, especially with family history of bipolar disorder: reduced need for sleep, grandiosity, pressured speech and paranoia. Stop the antidepressant, assess risk and psychosis, start antimanic treatment and arrange urgent psychiatry follow-up. Future antidepressants need caution and mood stabiliser cover.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Switch to mania",
+     "points": [
+      "Grandiosity, little sleep",
+      "Stop antidepressant"
+     ]
+    },
+    "right": {
+     "title": "Serotonin syndrome",
+     "points": [
+      "Clonus, hyperthermia",
+      "Stop serotonergic drugs"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Maintenance choices** balance relapse polarity against organ risks. Lithium protects against mania and suicide but threatens kidney and thyroid; quetiapine prevents both poles with metabolic effects; olanzapine prevents mania with weight gain; lamotrigine prevents depressive relapse; carbamazepine needs sodium and interaction checks. Shared decision-making uses relapse history, comorbidity and patient preference.",
+   "say": "Maintenance choices balance relapse polarity against organ risks. Lithium protects against mania and suicide but threatens kidney and thyroid; quetiapine prevents both poles with metabolic effects; olanzapine prevents mania with weight gain; lamotrigine prevents depressive relapse; carbamazepine needs sodium and interaction checks. Shared decision-making uses relapse history, comorbidity and patient preference.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Lithium",
+      "Anti-manic, anti-suicidal"
+     ],
+     [
+      "Quetiapine",
+      "Both poles, metabolic"
+     ],
+     [
+      "Lamotrigine",
+      "Depressive relapse prevention"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Psychoeducation** improves recognition of prodromes, adherence, sleep and routine regulation and relapse prevention. Interpersonal and social rhythm therapy stabilises circadian routines, relevant to shift work, and family-focused therapy helps where family stress is high. Psychological therapy complements pharmacotherapy for recurrent severe episodes, with early warning sign plans shared with family and clinicians.",
+   "say": "Psychoeducation improves recognition of prodromes, adherence, sleep and routine regulation and relapse prevention. Interpersonal and social rhythm therapy stabilises circadian routines, relevant to shift work, and family-focused therapy helps where family stress is high. Psychological therapy complements pharmacotherapy for recurrent severe episodes, with early warning sign plans shared with family and clinicians.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Learn prodromes"
+     },
+     {
+      "id": "b",
+      "label": "Stabilise sleep and routine"
+     },
+     {
+      "id": "c",
+      "label": "Early action plan"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are mania needs antimanic treatment and safety containment, bipolar depression is not treated by antidepressant monotherapy, lithium needs level, kidney and thyroid monitoring, valproate is highly teratogenic, and rapid cycling drivers include antidepressants, thyroid disease, substances and sleep loss. Psychoeducation and rhythm stability reduce relapse alongside maintenance medication.",
+   "say": "Key pearls are mania needs antimanic treatment and safety containment, bipolar depression is not treated by antidepressant monotherapy, lithium needs level, kidney and thyroid monitoring, valproate is highly teratogenic, and rapid cycling drivers include antidepressants, thyroid disease, substances and sleep loss. Psychoeducation and rhythm stability reduce relapse alongside maintenance medication.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Polarity of episode"
+     },
+     {
+      "id": "b",
+      "label": "Treat mania or depression"
+     },
+     {
+      "id": "c",
+      "label": "Monitor drug harms"
+     },
+     {
+      "id": "d",
+      "label": "Prevent relapse"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG53 Bipolar disorder",
+  "Maudsley Prescribing Guidelines in Psychiatry"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

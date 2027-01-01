@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-vte",
+ "subject": "adult-health-medicine",
+ "title": "VTE and Anticoagulation",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Venous thromboembolism** DVT leg pain/swelling, PE dyspnoea/pleuritic/hypoxia, provoked surgery, immobility, cancer, pregnancy, oestrogen, prior VTE, thrombophilia. Clinical probability, D-dimer low/intermediate exclusion, ultrasound DVT, CTPA PE, anticoagulate high suspicion before imaging bleeding allows. Bilateral leg swelling, phlegmasia, upper limb line thrombosis specialist pathways. In examinations, link venous thromboembolism to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Venous thromboembolism DVT leg pain/swelling, PE dyspnoea/pleuritic/hypoxia, provoked surgery, immobility, cancer, pregnancy, oestrogen, prior VTE, thrombophilia. Clinical probability, D-dimer low/intermediate exclusion, ultrasound DVT, CTPA PE, anticoagulate high suspicion before imaging bleeding allows. Bilateral leg swelling, phlegmasia, upper limb line thrombosis specialist pathways. In examinations, link venous thromboembolism to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Features",
+      "Leg swelling, dyspnoea, pleuritic"
+     ],
+     [
+      "Stratify",
+      "Probability, D-dimer selected"
+     ],
+     [
+      "Image",
+      "Ultrasound, CTPA"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anticoagulant choice** DOAC standard most, LMWH pregnancy/cancer GI bleeding selected, warfarin APS triple-positive/mechanical valve/severe renal selected. Dose age, weight, renal, interactions CYP/P-gp, platelets, bleeding, adherence, reversal access. Baseline FBC, renal/liver, coagulation, pregnancy test where relevant, cancer clues unprovoked age-appropriate assessment. Clinically, anticoagulant choice should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Anticoagulant choice DOAC standard most, LMWH pregnancy/cancer GI bleeding selected, warfarin APS triple-positive/mechanical valve/severe renal selected. Dose age, weight, renal, interactions CYP/P-gp, platelets, bleeding, adherence, reversal access. Baseline FBC, renal/liver, coagulation, pregnancy test where relevant, cancer clues unprovoked age-appropriate assessment. Clinically, anticoagulant choice should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "DOAC"
+     },
+     {
+      "id": "b",
+      "label": "LMWH"
+     },
+     {
+      "id": "c",
+      "label": "Warfarin"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Duration** major transient provoked three months, minor/persistent/unprovoked extended discussion recurrence bleeding preference, cancer active treatment review, reduced-dose DOAC selected after six months. Post-thrombotic syndrome compression/exercise/skin, chronic thromboembolic PH breathlessness follow-up. Future prophylaxis surgery, pregnancy, hospitalisation, travel, oestrogen avoidance counselling. Remember that duration decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Duration major transient provoked three months, minor/persistent/unprovoked extended discussion recurrence bleeding preference, cancer active treatment review, reduced-dose DOAC selected after six months. Post-thrombotic syndrome compression/exercise/skin, chronic thromboembolic PH breathlessness follow-up. Future prophylaxis surgery, pregnancy, hospitalisation, travel, oestrogen avoidance counselling. Remember that duration decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Provoked major",
+     "points": [
+      "3 months",
+      "Extended discussion"
+     ]
+    },
+    "right": {
+     "title": "Cancer",
+     "points": [
+      "Active disease review"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Special populations** pregnancy LMWH delivery neuraxial timing; renal impairment dose/agent anti-Xa; obesity weight dosing; elderly falls bleeding review not automatic withholding; thrombocytopenia cancer dose thresholds. APS arterial/triple-positive warfarin, HIT stop heparin non-heparin anticoagulant, antiphospholipid pregnancy aspirin/LMWH obstetric haematology. The practical pearl is recognising special populations early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Special populations pregnancy LMWH delivery neuraxial timing; renal impairment dose/agent anti-Xa; obesity weight dosing; elderly falls bleeding review not automatic withholding; thrombocytopenia cancer dose thresholds. APS arterial/triple-positive warfarin, HIT stop heparin non-heparin anticoagulant, antiphospholipid pregnancy aspirin/LMWH obstetric haematology. The practical pearl is recognising special populations early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pregnancy",
+      "LMWH, delivery timing"
+     ],
+     [
+      "Renal/obesity",
+      "Dose, anti-Xa selected"
+     ],
+     [
+      "APS/HIT",
+      "Warfarin, non-heparin pathways"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bleeding management** resuscitate, stop anticoagulant, transfusion, source control, reversal vitamin K/PCC warfarin, idarucizumab dabigatran, andexanet/PCC Xa selected, protamine heparin. Restart timing clot age/recurrence versus rebleed, gastroprotection, BP, alcohol, NSAID/antiplatelet review, anaemia source. Minor bleeding adherence/dose/interactions, local measures, safety-netting. In examinations, link bleeding management to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Bleeding management resuscitate, stop anticoagulant, transfusion, source control, reversal vitamin K/PCC warfarin, idarucizumab dabigatran, andexanet/PCC Xa selected, protamine heparin. Restart timing clot age/recurrence versus rebleed, gastroprotection, BP, alcohol, NSAID/antiplatelet review, anaemia source. Minor bleeding adherence/dose/interactions, local measures, safety-netting. In examinations, link bleeding management to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Act"
+     },
+     {
+      "id": "b",
+      "label": "Reverse"
+     },
+     {
+      "id": "c",
+      "label": "Restart"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Perioperative management** thrombotic risk recent VTE/cancer/APS versus surgical bleeding, DOAC interruption renal/procedure, warfarin INR plan, bridging only high thrombotic mechanical valve/recent clot selected. Neuraxial anaesthesia anticoagulant intervals, postoperative prophylaxis mobilisation, mechanical methods, extended prophylaxis major cancer/orthopaedic surgery. Clinically, perioperative management should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Perioperative management thrombotic risk recent VTE/cancer/APS versus surgical bleeding, DOAC interruption renal/procedure, warfarin INR plan, bridging only high thrombotic mechanical valve/recent clot selected. Neuraxial anaesthesia anticoagulant intervals, postoperative prophylaxis mobilisation, mechanical methods, extended prophylaxis major cancer/orthopaedic surgery. Clinically, perioperative management should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Balance",
+     "points": [
+      "Clot versus surgical bleeding",
+      "DOAC renal/procedure timing"
+     ]
+    },
+    "right": {
+     "title": "Bridge",
+     "points": [
+      "High thrombotic selected only"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Prevention** hospital risk assessment immobility, surgery, cancer, prior VTE, pregnancy/postpartum, oestrogen, obesity, infection; pharmacological prophylaxis bleeding contraindications, anti-embolism stockings selected, early mobilisation hydration. Long travel movement, hydration, compression high-risk, aspirin not substitute anticoagulant prophylaxis high-risk. Reassess changing mobility/bleeding daily inpatient. Remember that prevention decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Prevention hospital risk assessment immobility, surgery, cancer, prior VTE, pregnancy/postpartum, oestrogen, obesity, infection; pharmacological prophylaxis bleeding contraindications, anti-embolism stockings selected, early mobilisation hydration. Long travel movement, hydration, compression high-risk, aspirin not substitute anticoagulant prophylaxis high-risk. Reassess changing mobility/bleeding daily inpatient. Remember that prevention decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Assess",
+      "Mobility, surgery, cancer, prior VTE"
+     ],
+     [
+      "Prevent",
+      "Pharmacological, mobilisation"
+     ],
+     [
+      "Reassess",
+      "Bleeding, mobility changes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Follow-up** symptoms recurrence, bleeding, adherence, renal function, BP, weight, interacting medicines, mood/anxiety, exercise rehabilitation, post-thrombotic leg care. Thrombophilia testing only management-changing selected young/unusual/family, not routine provoked older. Cancer screening unprovoked limited age-appropriate, extensive imaging symptoms/signs/labs directed. The practical pearl is recognising follow-up early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Follow-up symptoms recurrence, bleeding, adherence, renal function, BP, weight, interacting medicines, mood/anxiety, exercise rehabilitation, post-thrombotic leg care. Thrombophilia testing only management-changing selected young/unusual/family, not routine provoked older. Cancer screening unprovoked limited age-appropriate, extensive imaging symptoms/signs/labs directed. The practical pearl is recognising follow-up early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Review"
+     },
+     {
+      "id": "b",
+      "label": "Test"
+     },
+     {
+      "id": "c",
+      "label": "Screen"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG158 venous thromboembolism",
+  "ASH VTE guidelines"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

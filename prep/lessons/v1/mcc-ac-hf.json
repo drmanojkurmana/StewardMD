@@ -1,0 +1,277 @@
+{
+ "v": 1,
+ "module": "mcc-ac-hf",
+ "subject": "mcc-acute-care",
+ "title": "Acute Heart Failure: Decongestion and Shock",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Acute heart failure phenotypes** separate hypertensive pulmonary oedema with redistribution, normotensive congestion with fluid accumulation, and cardiogenic shock with hypoperfusion. Blood pressure, peripheries, lactate, urine output and lung findings classify quickly because treatments diverge: vasodilate, decongest, or support pump and perfusion in critical care. Natriuretic peptides support diagnosis but obesity lowers, renal failure atrial fibrillation sepsis raise concentrations interpretation context.",
+   "say": "Acute heart failure phenotypes separate hypertensive pulmonary oedema with redistribution, normotensive congestion with fluid accumulation, and cardiogenic shock with hypoperfusion. Blood pressure, peripheries, lactate, urine output and lung findings classify quickly because treatments diverge: vasodilate, decongest, or support pump and perfusion in critical care. Natriuretic peptides support diagnosis but obesity lowers, renal failure atrial fibrillation sepsis raise concentrations interpretation context.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Hypertensive",
+      "Vasodilate, diurese"
+     ],
+     [
+      "Congested",
+      "Loop diuretic, triggers"
+     ],
+     [
+      "Shock",
+      "Inotrope, critical care"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypertensive pulmonary oedema** needs upright posture, oxygen if hypoxaemic, intravenous furosemide and nitrate infusion reducing preload and afterload with close monitoring. CPAP recruits alveoli and unloads respiratory muscles when hypoxaemia or acidosis persists despite initial therapy, in monitored setting with intubation readiness if consciousness falls.",
+   "say": "Hypertensive pulmonary oedema needs upright posture, oxygen if hypoxaemic, intravenous furosemide and nitrate infusion reducing preload and afterload with close monitoring. CPAP recruits alveoli and unloads respiratory muscles when hypoxaemia or acidosis persists despite initial therapy, in monitored setting with intubation readiness if consciousness falls.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Sit upright"
+     },
+     {
+      "id": "b",
+      "label": "Furosemide, nitrate"
+     },
+     {
+      "id": "c",
+      "label": "CPAP if acidotic"
+     },
+     {
+      "id": "d",
+      "label": "Reassess gas and pressure"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Decongestion** titration follows weight, fluid balance, urine output, electrolytes and renal function daily. Rising creatinine during effective decongestion may reflect haemoconcentration rather than tubular injury; persistent congestion itself worsens renal function. Diuretic resistance strategies include dose escalation, infusion, thiazide addition and acetazolamide under specialist monitoring.",
+   "say": "Decongestion titration follows weight, fluid balance, urine output, electrolytes and renal function daily. Rising creatinine during effective decongestion may reflect haemoconcentration rather than tubular injury; persistent congestion itself worsens renal function. Diuretic resistance strategies include dose escalation, infusion, thiazide addition and acetazolamide under specialist monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Track",
+      "Weight, balance, urine"
+     ],
+     [
+      "Bloods",
+      "Potassium, sodium, creatinine"
+     ],
+     [
+      "Resistance",
+      "Escalate, combine, specialist"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Triggers** precipitate most admissions: ischaemia, arrhythmia especially rapid atrial fibrillation, hypertension, infection, anaemia, thyroid disease, NSAIDs, alcohol and missed medicines or salty diet. ECG, troponin context, natriuretic peptides, iron studies, thyroid function and echocardiography identify cause and phenotype while decongestion proceeds in parallel. Iron deficiency ferritin transferrin saturation assessment intravenous iron improves symptoms quality life hospitalisation selected patients.",
+   "say": "Triggers precipitate most admissions: ischaemia, arrhythmia especially rapid atrial fibrillation, hypertension, infection, anaemia, thyroid disease, NSAIDs, alcohol and missed medicines or salty diet. ECG, troponin context, natriuretic peptides, iron studies, thyroid function and echocardiography identify cause and phenotype while decongestion proceeds in parallel. Iron deficiency ferritin transferrin saturation assessment intravenous iron improves symptoms quality life hospitalisation selected patients.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Find trigger"
+     },
+     {
+      "id": "b",
+      "label": "Treat cause"
+     },
+     {
+      "id": "c",
+      "label": "Decongest"
+     },
+     {
+      "id": "d",
+      "label": "Optimise long-term therapy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardiogenic shock** is cold, hypotensive, oliguric congestion with lactic acidosis from pump failure, often infarction or arrhythmia. Critical care, arterial monitoring, noradrenaline or inotrope, reperfusion or rhythm treatment and mechanical support assessment are urgent. Large fluid boluses worsen pulmonary oedema when the left ventricle cannot handle preload.",
+   "say": "Cardiogenic shock is cold, hypotensive, oliguric congestion with lactic acidosis from pump failure, often infarction or arrhythmia. Critical care, arterial monitoring, noradrenaline or inotrope, reperfusion or rhythm treatment and mechanical support assessment are urgent. Large fluid boluses worsen pulmonary oedema when the left ventricle cannot handle preload.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Cardiogenic shock",
+     "points": [
+      "Cold, hypotensive, congested",
+      "Inotrope, treat cause"
+     ]
+    },
+    "right": {
+     "title": "Hypovolaemic shock",
+     "points": [
+      "Dry, tachycardic, flat neck veins",
+      "Fluid responsive"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Foundational HFrEF therapy** four pillars each improve outcomes: renin-angiotensin blockade or sacubitril-valsartan, evidence-based beta-blocker, mineralocorticoid antagonist and SGLT2 inhibitor, titrated with pressure, potassium and renal monitoring. Diuretics relieve congestion without mortality benefit. Starting or uptitrating before discharge improves implementation when euvolaemic and stable.",
+   "say": "Foundational HFrEF therapy four pillars each improve outcomes: renin-angiotensin blockade or sacubitril-valsartan, evidence-based beta-blocker, mineralocorticoid antagonist and SGLT2 inhibitor, titrated with pressure, potassium and renal monitoring. Diuretics relieve congestion without mortality benefit. Starting or uptitrating before discharge improves implementation when euvolaemic and stable.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pillar one",
+      "ARNI or ACE inhibitor"
+     ],
+     [
+      "Pillar two",
+      "Beta-blocker"
+     ],
+     [
+      "Pillars three four",
+      "MRA and SGLT2 inhibitor"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**HFpEF management** emphasises decongestion, blood pressure control, atrial fibrillation rate management, weight, diabetes and sleep apnoea treatment, with SGLT2 inhibitors reducing hospitalisation. Stiff ventricle tolerates preload reduction poorly, so diuresis is gentler with close renal monitoring. Amyloidosis, hypertrophic cardiomyopathy and constriction are specific causes to exclude. Vaccination influenza pneumococcal COVID, sleep apnoea, thyroid anaemia infection and medication adherence reviews prevent decompensation.",
+   "say": "HFpEF management emphasises decongestion, blood pressure control, atrial fibrillation rate management, weight, diabetes and sleep apnoea treatment, with SGLT2 inhibitors reducing hospitalisation. Stiff ventricle tolerates preload reduction poorly, so diuresis is gentler with close renal monitoring. Amyloidosis, hypertrophic cardiomyopathy and constriction are specific causes to exclude. Vaccination influenza pneumococcal COVID, sleep apnoea, thyroid anaemia infection and medication adherence reviews prevent decompensation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "HFpEF",
+     "points": [
+      "Stiff ventricle, congestion",
+      "Comorbidity control"
+     ]
+    },
+    "right": {
+     "title": "Exclude",
+     "points": [
+      "Amyloid, HCM",
+      "Constriction, valve disease"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Discharge planning** prevents readmission: euvolaemia achieved, oral diuretic dose stable, weights and action plan taught, electrolytes rechecked soon, iron deficiency treated, vaccinations, device assessment for ICD or resynchronisation where criteria met, and early heart failure nurse follow-up. Patients report weight gain, breathlessness or oedema before crisis recurs.",
+   "say": "Discharge planning prevents readmission: euvolaemia achieved, oral diuretic dose stable, weights and action plan taught, electrolytes rechecked soon, iron deficiency treated, vaccinations, device assessment for ICD or resynchronisation where criteria met, and early heart failure nurse follow-up. Patients report weight gain, breathlessness or oedema before crisis recurs.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Euvolaemic"
+     },
+     {
+      "id": "b",
+      "label": "Oral therapy stable"
+     },
+     {
+      "id": "c",
+      "label": "Action plan taught"
+     },
+     {
+      "id": "d",
+      "label": "Early follow-up bloods"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Advanced heart failure** refractory congestion low output renal dysfunction hypotension limiting therapy needs transplant ventricular assist device palliative care parallel planning specialist centre. Iron deficiency intravenous iron symptoms hospitalisation, sleep apnoea obesity diabetes hypertension alcohol cardiotoxic chemotherapy causes addressed, advance care preferences defibrillator deactivation discussions sensitively. Daily action plan weights, diuretic adjustment rules and rapid clinic access help patients seek help before severe congestion returns.",
+   "say": "Advanced heart failure refractory congestion low output renal dysfunction hypotension limiting therapy needs transplant ventricular assist device palliative care parallel planning specialist centre. Iron deficiency intravenous iron symptoms hospitalisation, sleep apnoea obesity diabetes hypertension alcohol cardiotoxic chemotherapy causes addressed, advance care preferences defibrillator deactivation discussions sensitively. Daily action plan weights, diuretic adjustment rules and rapid clinic access help patients seek help before severe congestion returns.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Advanced",
+     "points": [
+      "Transplant, VAD assessment",
+      "Iron, comorbidity treatment"
+     ]
+    },
+    "right": {
+     "title": "Parallel planning",
+     "points": [
+      "Symptoms, preferences",
+      "Device deactivation discussion"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC Guidelines for diagnosis and treatment of acute and chronic heart failure",
+  "NICE guideline NG106 Chronic heart failure"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

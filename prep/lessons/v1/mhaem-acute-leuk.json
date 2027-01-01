@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "mhaem-acute-leuk",
+ "subject": "mrcp-haematology-oncology",
+ "title": "Acute Leukaemias and Myelodysplasia",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Acute leukaemia** marrow failure anaemia, infection, bleeding, blasts blood/marrow, organ infiltration gum/skin/testes/CNS, leukostasis high WBC, DIC APL/monocytic. Urgent FBC, film, coagulation, renal/liver, LDH, urate, group/save, cultures, imaging, marrow morphology/flow/cytogenetics/molecular. Support transfusion, antimicrobials, hydration, TLS prophylaxis, fertility, central access, psychological. In examinations, link acute leukaemia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Acute leukaemia marrow failure anaemia, infection, bleeding, blasts blood/marrow, organ infiltration gum/skin/testes/CNS, leukostasis high WBC, DIC APL/monocytic. Urgent FBC, film, coagulation, renal/liver, LDH, urate, group/save, cultures, imaging, marrow morphology/flow/cytogenetics/molecular. Support transfusion, antimicrobials, hydration, TLS prophylaxis, fertility, central access, psychological. In examinations, link acute leukaemia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Features",
+      "Marrow failure, blasts, infiltration"
+     ],
+     [
+      "Tests",
+      "Flow, cytogenetics, molecular"
+     ],
+     [
+      "Support",
+      "Transfusion, antimicrobials, TLS prophylaxis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**AML** Auer rods, myeloperoxidase, monocytic gum/skin, genetics NPM1, FLT3, CEBPA, core-binding factor, TP53/adverse karyotype risk. Induction anthracycline/cytarabine fit, targeted FLT3/IDH/menin inhibitors mutations, venetoclax/hypomethylating unfit, consolidation/allogeneic transplant risk/remission measurable residual disease. APL ATRA/arsenic emergency DIC separate pathway. Clinically, aml should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "AML Auer rods, myeloperoxidase, monocytic gum/skin, genetics NPM1, FLT3, CEBPA, core-binding factor, TP53/adverse karyotype risk. Induction anthracycline/cytarabine fit, targeted FLT3/IDH/menin inhibitors mutations, venetoclax/hypomethylating unfit, consolidation/allogeneic transplant risk/remission measurable residual disease. APL ATRA/arsenic emergency DIC separate pathway. Clinically, aml should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Markers"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "APL"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ALL** lymphoblasts TdT, B/T lineage, mediastinal mass T-ALL, CNS/testicular sanctuary, hyperdiploid/ETV6 favourable, hypodiploid/BCR-ABL adverse, Philadelphia TKI. Multiagent induction, CNS prophylaxis intrathecal, asparaginase toxicity pancreatitis/thrombosis/liver, MRD risk, CAR-T/blinatumomab/inotuzumab relapsed B-ALL, transplant selected. Adolescent/young adult paediatric-inspired protocols. Remember that all decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "ALL lymphoblasts TdT, B/T lineage, mediastinal mass T-ALL, CNS/testicular sanctuary, hyperdiploid/ETV6 favourable, hypodiploid/BCR-ABL adverse, Philadelphia TKI. Multiagent induction, CNS prophylaxis intrathecal, asparaginase toxicity pancreatitis/thrombosis/liver, MRD risk, CAR-T/blinatumomab/inotuzumab relapsed B-ALL, transplant selected. Adolescent/young adult paediatric-inspired protocols. Remember that all decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Lineage",
+     "points": [
+      "B/T, TdT, genetics",
+      "CNS prophylaxis"
+     ]
+    },
+    "right": {
+     "title": "Salvage",
+     "points": [
+      "CAR-T, blinatumomab, inotuzumab"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Emergencies** leukostasis WBC high dyspnoea/confusion/retinal, hydroxyurea/leukapheresis selected induction; TLS hydration/rasburicase; DIC platelets/fibrinogen APL; neutropenic sepsis antibiotics hour; tumour airway/SVC mediastinal mass anaesthesia caution biopsy. Transfusion thresholds, irradiation CMV products transplant/immunosuppression, HLA typing siblings/donor search early. The practical pearl is recognising emergencies early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Emergencies leukostasis WBC high dyspnoea/confusion/retinal, hydroxyurea/leukapheresis selected induction; TLS hydration/rasburicase; DIC platelets/fibrinogen APL; neutropenic sepsis antibiotics hour; tumour airway/SVC mediastinal mass anaesthesia caution biopsy. Transfusion thresholds, irradiation CMV products transplant/immunosuppression, HLA typing siblings/donor search early. The practical pearl is recognising emergencies early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Leukostasis",
+      "Cytoreduce, induction"
+     ],
+     [
+      "TLS/DIC",
+      "Hydrate, rasburicase, replace"
+     ],
+     [
+      "Sepsis",
+      "Antibiotics within hour"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Myelodysplasia** clonal ineffective haematopoiesis cytopenias, dysplasia, blasts below AML threshold, ring sideroblasts SF3B1, del5q, TP53, IPSS-M molecular risk. Support transfusion/iron chelation, erythropoietin/luspatercept anaemia, lenalidomide del5q, hypomethylating higher risk, allogeneic transplant curative selected. Exclude B12, copper, alcohol, drugs, autoimmune marrow suppression. In examinations, link myelodysplasia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Myelodysplasia clonal ineffective haematopoiesis cytopenias, dysplasia, blasts below AML threshold, ring sideroblasts SF3B1, del5q, TP53, IPSS-M molecular risk. Support transfusion/iron chelation, erythropoietin/luspatercept anaemia, lenalidomide del5q, hypomethylating higher risk, allogeneic transplant curative selected. Exclude B12, copper, alcohol, drugs, autoimmune marrow suppression. In examinations, link myelodysplasia to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Features"
+     },
+     {
+      "id": "b",
+      "label": "Risk"
+     },
+     {
+      "id": "c",
+      "label": "Treat"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Supportive care** antimicrobial prophylaxis, antifungal, antiviral, PJP, vaccination timing, transfusion iron overload, central line infection, nutrition, mucositis, pain, fertility preservation, contraception chemotherapy teratogenicity. Psychosocial, financial, schooling/work, advance planning relapse/refractory, palliative parallel. Long-term cardiotoxicity, secondary malignancy, endocrine, neurocognitive survivorship monitoring. Clinically, supportive care should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Supportive care antimicrobial prophylaxis, antifungal, antiviral, PJP, vaccination timing, transfusion iron overload, central line infection, nutrition, mucositis, pain, fertility preservation, contraception chemotherapy teratogenicity. Psychosocial, financial, schooling/work, advance planning relapse/refractory, palliative parallel. Long-term cardiotoxicity, secondary malignancy, endocrine, neurocognitive survivorship monitoring. Clinically, supportive care should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Prevent",
+     "points": [
+      "Antimicrobial, antifungal, PJP prophylaxis",
+      "Fertility, nutrition, psychosocial"
+     ]
+    },
+    "right": {
+     "title": "Survivorship",
+     "points": [
+      "Heart, second cancer, endocrine"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Measurable residual disease** flow/molecular MRD after induction/consolidation predicts relapse, guides transplant, targeted maintenance, pre-emptive therapy. Sensitivity, sample quality, clonal haematopoiesis, germline predisposition DDX41, GATA2, RUNX1 family donor implications. Relapse salvage targeted, immunotherapy, transplant, trials, palliative goals. Remember that measurable residual disease decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Measurable residual disease flow/molecular MRD after induction/consolidation predicts relapse, guides transplant, targeted maintenance, pre-emptive therapy. Sensitivity, sample quality, clonal haematopoiesis, germline predisposition DDX41, GATA2, RUNX1 family donor implications. Relapse salvage targeted, immunotherapy, transplant, trials, palliative goals. Remember that measurable residual disease decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "MRD",
+      "Flow/molecular relapse prediction"
+     ],
+     [
+      "Guide",
+      "Transplant, maintenance, pre-emptive"
+     ],
+     [
+      "Germline",
+      "Family, donor implications"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diagnosis communication** urgent honest explanation, prognosis uncertainty genetics/MRD response, treatment intensity, ICU ceilings, fertility, trials, second opinion, family presence, interpreter. Consent chemotherapy infertility, infection, organ toxicity, transfusion, central line, transplant graft-versus-host. Advance planning if refractory, hospice/community, symptom control, bereavement support. The practical pearl is recognising diagnosis communication early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Diagnosis communication urgent honest explanation, prognosis uncertainty genetics/MRD response, treatment intensity, ICU ceilings, fertility, trials, second opinion, family presence, interpreter. Consent chemotherapy infertility, infection, organ toxicity, transfusion, central line, transplant graft-versus-host. Advance planning if refractory, hospice/community, symptom control, bereavement support. The practical pearl is recognising diagnosis communication early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Explain"
+     },
+     {
+      "id": "b",
+      "label": "Consent"
+     },
+     {
+      "id": "c",
+      "label": "Plan"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British Society for Haematology acute leukaemia guidelines",
+  "Hoffbrand Essential Haematology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

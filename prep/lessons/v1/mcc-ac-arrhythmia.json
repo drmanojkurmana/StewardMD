@@ -1,0 +1,281 @@
+{
+ "v": 1,
+ "module": "mcc-ac-arrhythmia",
+ "subject": "mcc-acute-care",
+ "title": "Arrhythmia Emergencies: Bradycardia, Tachycardia and Arrest Rhythms",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Stability decides speed.** Hypotension, chest pain, heart failure or reduced consciousness from any tachyarrhythmia mandates synchronised DC cardioversion with sedation and expert help, whatever the precise rhythm. Stable rhythms allow ECG analysis, vagal manoeuvres, drugs and expert advice. Always attach monitoring, defibrillator pads, intravenous access and check potassium, magnesium, calcium and ischaemia. Twelve-lead ECG during tachycardia, comparison sinus rhythm, QRS morphology axis concordance and capture beats refine mechanism before drugs.",
+   "say": "Stability decides speed. Hypotension, chest pain, heart failure or reduced consciousness from any tachyarrhythmia mandates synchronised DC cardioversion with sedation and expert help, whatever the precise rhythm. Stable rhythms allow ECG analysis, vagal manoeuvres, drugs and expert advice. Always attach monitoring, defibrillator pads, intravenous access and check potassium, magnesium, calcium and ischaemia. Twelve-lead ECG during tachycardia, comparison sinus rhythm, QRS morphology axis concordance and capture beats refine mechanism before drugs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Unstable tachycardia",
+      "Synchronised cardioversion"
+     ],
+     [
+      "Stable",
+      "ECG, vagal, drugs"
+     ],
+     [
+      "Always",
+      "Monitor, pads, electrolytes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Regular narrow-complex tachycardia** is usually AV nodal re-entry: vagal manoeuvres, then adenosine rapid bolus with ECG recording to terminate and reveal mechanism. Irregular narrow tachycardia suggests atrial fibrillation needing rate control and anticoagulation assessment. Pre-excited AF is irregular broad with varying width, where nodal blockers are dangerous.",
+   "say": "Regular narrow-complex tachycardia is usually AV nodal re-entry: vagal manoeuvres, then adenosine rapid bolus with ECG recording to terminate and reveal mechanism. Irregular narrow tachycardia suggests atrial fibrillation needing rate control and anticoagulation assessment. Pre-excited AF is irregular broad with varying width, where nodal blockers are dangerous.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Vagal manoeuvres"
+     },
+     {
+      "id": "b",
+      "label": "Adenosine bolus"
+     },
+     {
+      "id": "c",
+      "label": "Record ECG"
+     },
+     {
+      "id": "d",
+      "label": "Expert review"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Broad-complex tachycardia** in structural heart disease is ventricular tachycardia until proven otherwise; AV dissociation, capture and fusion beats confirm ventricular origin. Verapamil can collapse VT. Stable VT gets amiodarone and expert help, unstable VT synchronised cardioversion, and electrolytes, ischaemia and drug causes are corrected in parallel.",
+   "say": "Broad-complex tachycardia in structural heart disease is ventricular tachycardia until proven otherwise; AV dissociation, capture and fusion beats confirm ventricular origin. Verapamil can collapse VT. Stable VT gets amiodarone and expert help, unstable VT synchronised cardioversion, and electrolytes, ischaemia and drug causes are corrected in parallel.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Assume VT",
+     "points": [
+      "Scar, AV dissociation",
+      "Amiodarone or shock"
+     ]
+    },
+    "right": {
+     "title": "Avoid",
+     "points": [
+      "Verapamil in undifferentiated broad complex",
+      "Delay for old ECGs"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Symptomatic bradycardia** unresponsive to atropine needs transcutaneous pacing with sedation and analgesia while preparing transvenous pacing, especially broad escape or Mobitz type two infranodal block where atropine fails. Adrenaline or isoprenaline infusions bridge delays. Stop nodal blockers, treat hyperkalaemia, ischaemia, hypothyroidism and drug toxicity causes. Correct potassium above four and magnesium repletion reduces recurrence ventricular arrhythmias, torsades and digoxin toxicity susceptibility.",
+   "say": "Symptomatic bradycardia unresponsive to atropine needs transcutaneous pacing with sedation and analgesia while preparing transvenous pacing, especially broad escape or Mobitz type two infranodal block where atropine fails. Adrenaline or isoprenaline infusions bridge delays. Stop nodal blockers, treat hyperkalaemia, ischaemia, hypothyroidism and drug toxicity causes. Correct potassium above four and magnesium repletion reduces recurrence ventricular arrhythmias, torsades and digoxin toxicity susceptibility.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Atropine"
+     },
+     {
+      "id": "b",
+      "label": "No response"
+     },
+     {
+      "id": "c",
+      "label": "Transcutaneous pacing"
+     },
+     {
+      "id": "d",
+      "label": "Transvenous wire"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Torsades de pointes** follows QT prolongation from drugs, hypokalaemia or hypomagnesaemia, with twisting QRS around baseline. Stop culprit, give intravenous magnesium, correct potassium toward high-normal, and consider overdrive pacing or isoprenaline for recurrent pause-dependent episodes. Amiodarone prolongs QT further and worsens acquired long QT torsades.",
+   "say": "Torsades de pointes follows QT prolongation from drugs, hypokalaemia or hypomagnesaemia, with twisting QRS around baseline. Stop culprit, give intravenous magnesium, correct potassium toward high-normal, and consider overdrive pacing or isoprenaline for recurrent pause-dependent episodes. Amiodarone prolongs QT further and worsens acquired long QT torsades.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Stop",
+      "QT-prolonging drug"
+     ],
+     [
+      "Give",
+      "Magnesium, potassium"
+     ],
+     [
+      "Avoid",
+      "Amiodarone in acquired long QT"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pre-excited atrial fibrillation** conducts rapidly down an accessory pathway bypassing AV nodal delay. Blocking the node with verapamil, beta-blocker, digoxin or adenosine diverts impulses down the pathway, accelerating rate toward ventricular fibrillation. Stable patients need specialist procainamide; unstable patients immediate cardioversion. Irregularity and varying pre-excitation are clues.",
+   "say": "Pre-excited atrial fibrillation conducts rapidly down an accessory pathway bypassing AV nodal delay. Blocking the node with verapamil, beta-blocker, digoxin or adenosine diverts impulses down the pathway, accelerating rate toward ventricular fibrillation. Stable patients need specialist procainamide; unstable patients immediate cardioversion. Irregularity and varying pre-excitation are clues.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Avoid nodal blockers",
+     "points": [
+      "Verapamil, beta-blocker",
+      "Digoxin, adenosine"
+     ]
+    },
+    "right": {
+     "title": "Use",
+     "points": [
+      "Procainamide specialist",
+      "Cardioversion if unstable"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Atrial fibrillation management** pairs rate or rhythm strategy with stroke prevention by risk score, bleeding risk modification, and treating triggers such as sepsis, thyrotoxicosis, alcohol and heart failure. Beta-blocker or diltiazem control rate when no decompensated failure or pre-excitation; digoxin adjunct in heart failure or hypotension limits. Syncope driving, occupation heights machinery, swimming supervision and family sudden death history shape safety advice after discharge.",
+   "say": "Atrial fibrillation management pairs rate or rhythm strategy with stroke prevention by risk score, bleeding risk modification, and treating triggers such as sepsis, thyrotoxicosis, alcohol and heart failure. Beta-blocker or diltiazem control rate when no decompensated failure or pre-excitation; digoxin adjunct in heart failure or hypotension limits. Syncope driving, occupation heights machinery, swimming supervision and family sudden death history shape safety advice after discharge.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Rate",
+      "Beta-blocker or diltiazem"
+     ],
+     [
+      "Stroke",
+      "Anticoagulate by risk"
+     ],
+     [
+      "Triggers",
+      "Sepsis, thyroid, alcohol"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Post-arrest care** treats cause and prevents secondary brain injury: reperfusion for STEMI, oxygen titrated to normal saturation, normocapnia, perfusion support, glucose and seizure control, fever prevention with targeted temperature management. Neurological prognostication waits at least seventy-two hours until sedation and metabolic confounders clear, with family communication throughout.",
+   "say": "Post-arrest care treats cause and prevents secondary brain injury: reperfusion for STEMI, oxygen titrated to normal saturation, normocapnia, perfusion support, glucose and seizure control, fever prevention with targeted temperature management. Neurological prognostication waits at least seventy-two hours until sedation and metabolic confounders clear, with family communication throughout.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "ROSC"
+     },
+     {
+      "id": "b",
+      "label": "Treat cause"
+     },
+     {
+      "id": "c",
+      "label": "Physiology targets"
+     },
+     {
+      "id": "d",
+      "label": "Delayed prognostication"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Device and ablation follow-up** pacemaker indication symptom rhythm correlation, ICD secondary prevention ventricular arrhythmia, cardiac resynchronisation wide QRS heart failure, catheter ablation SVT flutter AF selected. Driving restrictions syncope arrhythmia device therapy licensing rules, anticoagulation stroke prevention, family screening inherited channelopathy cardiomyopathy sudden death complete care.",
+   "say": "Device and ablation follow-up pacemaker indication symptom rhythm correlation, ICD secondary prevention ventricular arrhythmia, cardiac resynchronisation wide QRS heart failure, catheter ablation SVT flutter AF selected. Driving restrictions syncope arrhythmia device therapy licensing rules, anticoagulation stroke prevention, family screening inherited channelopathy cardiomyopathy sudden death complete care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Devices",
+      "Pacemaker, ICD, CRT criteria"
+     ],
+     [
+      "Ablation",
+      "SVT, flutter, AF selected"
+     ],
+     [
+      "Safety",
+      "Driving, family screening"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Resuscitation Council UK Advanced Life Support guidance",
+  "ESC Guidelines on supraventricular tachycardia and ventricular arrhythmias"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

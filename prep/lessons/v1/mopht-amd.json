@@ -1,0 +1,260 @@
+{
+ "v": 1,
+ "module": "mopht-amd",
+ "subject": "mrcp-ophthalmology",
+ "title": "Age-Related Macular Degeneration",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Age-related macular degeneration** affects the macula, the central retina used for reading, driving and recognising faces. It is a leading cause of irreversible central vision loss in older adults. Smoking, age and family history increase risk. Peripheral vision is usually preserved, so patients rarely become completely blind, but central tasks become difficult and independence suffers greatly. Understanding the difference between slow dry change and sudden wet leakage is the key skill that protects sight in this condition.",
+   "say": "Age-related macular degeneration affects the macula, the central retina used for reading, driving and recognising faces. It is a leading cause of irreversible central vision loss in older adults. Smoking, age and family history increase risk. Peripheral vision is usually preserved, so patients rarely become completely blind, but central tasks become difficult and independence suffers greatly. Understanding the difference between slow dry change and sudden wet leakage is the key skill that protects sight in this condition.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Site",
+      "Macula, central retina"
+     ],
+     [
+      "Vision lost",
+      "Reading, faces, driving"
+     ],
+     [
+      "Vision kept",
+      "Peripheral navigation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Dry AMD** progresses slowly over years. Drusen, yellow deposits under the retina, accumulate and the retinal pigment epithelium gradually atrophies. Patients notice slow central blurring, needing brighter light and larger print. There is no injection therapy that restores dry AMD, so management centres on monitoring, smoking cessation, diet, supplements in selected stages and low-vision support.",
+   "say": "Dry AMD progresses slowly over years. Drusen, yellow deposits under the retina, accumulate and the retinal pigment epithelium gradually atrophies. Patients notice slow central blurring, needing brighter light and larger print. There is no injection therapy that restores dry AMD, so management centres on monitoring, smoking cessation, diet, supplements in selected stages and low-vision support.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Drusen accumulate"
+     },
+     {
+      "id": "b",
+      "label": "Pigment epithelium atrophies"
+     },
+     {
+      "id": "c",
+      "label": "Slow central blurring"
+     },
+     {
+      "id": "d",
+      "label": "Low-vision support"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Wet AMD** is different and urgent. Abnormal choroidal vessels grow under the macula and leak fluid or blood. Vision distorts over days to weeks: straight lines bend, words disappear, a central grey patch appears. This metamorphopsia with macular haemorrhage or subretinal fluid on OCT means urgent macular clinic referral for treatment assessment, ideally within days.",
+   "say": "Wet AMD is different and urgent. Abnormal choroidal vessels grow under the macula and leak fluid or blood. Vision distorts over days to weeks: straight lines bend, words disappear, a central grey patch appears. This metamorphopsia with macular haemorrhage or subretinal fluid on OCT means urgent macular clinic referral for treatment assessment, ideally within days.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Dry AMD",
+     "points": [
+      "Slow, years",
+      "Drusen and atrophy",
+      "No injections"
+     ]
+    },
+    "right": {
+     "title": "Wet AMD",
+     "points": [
+      "Fast, days to weeks",
+      "Leaking new vessels",
+      "Urgent anti-VEGF assessment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Anti-VEGF injections** into the vitreous block vascular endothelial growth factor, drying leaking vessels and preserving vision in wet AMD. Treatment starts promptly and continues with regular OCT-guided injections, often monthly at first. Delay costs photoreceptors permanently, so new distortion in an older patient should never wait for routine optometry review months later.",
+   "say": "Anti-VEGF injections into the vitreous block vascular endothelial growth factor, drying leaking vessels and preserving vision in wet AMD. Treatment starts promptly and continues with regular OCT-guided injections, often monthly at first. Delay costs photoreceptors permanently, so new distortion in an older patient should never wait for routine optometry review months later.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "New distortion"
+     },
+     {
+      "id": "b",
+      "label": "Urgent macular clinic"
+     },
+     {
+      "id": "c",
+      "label": "OCT confirms fluid"
+     },
+     {
+      "id": "d",
+      "label": "Anti-VEGF injections"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Amsler grid** self-monitoring helps patients detect change between visits. Cover one eye at a time, look at the central dot, and report new waviness, missing squares or blur immediately. Testing each eye separately matters because the better eye masks early change in the other. Education about this simple habit protects the second eye, which is at high risk.",
+   "say": "Amsler grid self-monitoring helps patients detect change between visits. Cover one eye at a time, look at the central dot, and report new waviness, missing squares or blur immediately. Testing each eye separately matters because the better eye masks early change in the other. Education about this simple habit protects the second eye, which is at high risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Amsler step",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Cover",
+      "One eye at a time"
+     ],
+     [
+      "Look",
+      "Central dot, reading glasses on"
+     ],
+     [
+      "Report",
+      "New waviness or missing area urgently"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Smoking cessation** is the strongest modifiable step. Continued smoking accelerates progression in both eyes and reduces treatment response. A diet rich in leafy greens, controlling blood pressure and lipids, and AREDS-type supplements for intermediate dry AMD in selected patients may slow progression, but supplements do not treat wet AMD or replace urgent referral when distortion appears.",
+   "say": "Smoking cessation is the strongest modifiable step. Continued smoking accelerates progression in both eyes and reduces treatment response. A diet rich in leafy greens, controlling blood pressure and lipids, and AREDS-type supplements for intermediate dry AMD in selected patients may slow progression, but supplements do not treat wet AMD or replace urgent referral when distortion appears.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Helps",
+     "points": [
+      "Stop smoking",
+      "Leafy-green rich diet",
+      "AREDS supplements if intermediate dry AMD"
+     ]
+    },
+    "right": {
+     "title": "Does not help",
+     "points": [
+      "Waiting with new distortion",
+      "Supplements instead of anti-VEGF",
+      "Continuing to smoke"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Differential diagnosis** matters because not every central blur is AMD. Cataract causes gradual generalised haze and glare without distortion. Diabetic macular oedema follows diabetes with retinal haemorrhages. Central retinal vein occlusion gives widespread haemorrhages. Posterior vitreous detachment causes floaters and flashes. Macular haemorrhage, drusen and subretinal fluid in an older smoker point specifically to wet AMD.",
+   "say": "Differential diagnosis matters because not every central blur is AMD. Cataract causes gradual generalised haze and glare without distortion. Diabetic macular oedema follows diabetes with retinal haemorrhages. Central retinal vein occlusion gives widespread haemorrhages. Posterior vitreous detachment causes floaters and flashes. Macular haemorrhage, drusen and subretinal fluid in an older smoker point specifically to wet AMD.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Condition",
+     "Distinguishing clue"
+    ],
+    "rows": [
+     [
+      "Cataract",
+      "Glare, generalised haze"
+     ],
+     [
+      "Diabetic oedema",
+      "Diabetes, retinal haemorrhages"
+     ],
+     [
+      "Wet AMD",
+      "Distortion, drusen, macular fluid"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Counselling and follow-up** complete care. Explain that injections preserve rather than restore vision, attendance burden is real, and both eyes need surveillance. Registering visual impairment, low-vision aids, lighting, magnification and driving advice protect independence and safety. The single most time-critical message remains simple: new central distortion in an older adult is wet AMD until proven otherwise.",
+   "say": "Counselling and follow-up complete care. Explain that injections preserve rather than restore vision, attendance burden is real, and both eyes need surveillance. Registering visual impairment, low-vision aids, lighting, magnification and driving advice protect independence and safety. The single most time-critical message remains simple: new central distortion in an older adult is wet AMD until proven otherwise.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Explain preserve, not restore"
+     },
+     {
+      "id": "b",
+      "label": "Attend injections and OCT"
+     },
+     {
+      "id": "c",
+      "label": "Monitor both eyes"
+     },
+     {
+      "id": "d",
+      "label": "Low-vision and driving support"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Royal College of Ophthalmologists guidance on age-related macular degeneration",
+  "NICE guideline on age-related macular degeneration"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

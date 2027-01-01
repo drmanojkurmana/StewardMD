@@ -1,0 +1,265 @@
+{
+ "v": 1,
+ "module": "mcc-ac-acs",
+ "subject": "mcc-acute-care",
+ "title": "Acute Coronary Syndromes: Recognition and Reperfusion",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Occlusion versus ischaemia** drives the first decision. ST elevation, posterior depression with tall R waves in V1 to V3, or concordant elevation in left bundle branch block signals acute coronary occlusion needing emergent reperfusion. Troponin confirms necrosis later and must never delay activation when pain and ECG already tell the story of an occluded artery. Serial ECGs during pain, continuous monitoring and defibrillator pads beside the patient capture dynamic occlusion and malignant arrhythmia before transfer.",
+   "say": "Occlusion versus ischaemia drives the first decision. ST elevation, posterior depression with tall R waves in V1 to V3, or concordant elevation in left bundle branch block signals acute coronary occlusion needing emergent reperfusion. Troponin confirms necrosis later and must never delay activation when pain and ECG already tell the story of an occluded artery. Serial ECGs during pain, continuous monitoring and defibrillator pads beside the patient capture dynamic occlusion and malignant arrhythmia before transfer.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "STEMI",
+      "Emergent reperfusion"
+     ],
+     [
+      "Posterior MI",
+      "STEMI equivalent"
+     ],
+     [
+      "LBBB concordance",
+      "Occlusion until proven otherwise"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Primary PCI** is preferred reperfusion for STEMI when timely, opening the culprit artery more reliably with less bleeding than thrombolysis. Aspirin loading, a P2Y12 inhibitor and anticoagulation follow local protocol during transfer. Thrombolysis is reserved when primary PCI cannot be delivered in time, with rescue PCI if reperfusion fails and pain or ST elevation persists.",
+   "say": "Primary PCI is preferred reperfusion for STEMI when timely, opening the culprit artery more reliably with less bleeding than thrombolysis. Aspirin loading, a P2Y12 inhibitor and anticoagulation follow local protocol during transfer. Thrombolysis is reserved when primary PCI cannot be delivered in time, with rescue PCI if reperfusion fails and pain or ST elevation persists.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pain + ECG"
+     },
+     {
+      "id": "b",
+      "label": "Activate cath lab"
+     },
+     {
+      "id": "c",
+      "label": "Primary PCI"
+     },
+     {
+      "id": "d",
+      "label": "Monitor complications"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**NSTE-ACS risk stratification** uses dynamic ECG changes, troponin trend, GRACE score, haemodynamics and recurrent pain. High-risk patients get early angiography within twenty-four hours; instability, refractory pain, arrhythmia or heart failure pushes immediate invasive strategy. Antiplatelet and anticoagulant therapy stabilise plaque while anatomy is defined for stenting or bypass surgery decisions.",
+   "say": "NSTE-ACS risk stratification uses dynamic ECG changes, troponin trend, GRACE score, haemodynamics and recurrent pain. High-risk patients get early angiography within twenty-four hours; instability, refractory pain, arrhythmia or heart failure pushes immediate invasive strategy. Antiplatelet and anticoagulant therapy stabilise plaque while anatomy is defined for stenting or bypass surgery decisions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "High risk",
+      "Angiography within 24 hours"
+     ],
+     [
+      "Unstable",
+      "Immediate invasive strategy"
+     ],
+     [
+      "Low risk",
+      "Selective testing"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Complications** declare themselves through rhythm, pressure and lungs. Inferior infarction causes AV block needing pacing support; anterior infarction causes pump failure and pulmonary oedema needing preload and afterload reduction. Ventricular arrhythmias, mechanical rupture and cardiogenic shock each demand immediate senior, cardiology and critical care involvement alongside treating the culprit lesion. Morphine is reserved severe pain anxiety because vomiting hypotension and delayed antiplatelet absorption can complicate reperfusion therapy.",
+   "say": "Complications declare themselves through rhythm, pressure and lungs. Inferior infarction causes AV block needing pacing support; anterior infarction causes pump failure and pulmonary oedema needing preload and afterload reduction. Ventricular arrhythmias, mechanical rupture and cardiogenic shock each demand immediate senior, cardiology and critical care involvement alongside treating the culprit lesion. Morphine is reserved severe pain anxiety because vomiting hypotension and delayed antiplatelet absorption can complicate reperfusion therapy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Bradycardia and block",
+     "points": [
+      "Atropine, pacing pads",
+      "Urgent reperfusion"
+     ]
+    },
+    "right": {
+     "title": "Pulmonary oedema",
+     "points": [
+      "Upright, diuretic, nitrate",
+      "Avoid fluids and acute beta-blockade"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Dual antiplatelet therapy** after stenting protects against stent thrombosis, which often causes large infarction or death. Bleeding is controlled at source, transfusion given when needed, and any interruption decided with cardiology balancing both lethal risks. NSAIDs are avoided for analgesia because they raise bleeding and cardiovascular events after infarction.",
+   "say": "Dual antiplatelet therapy after stenting protects against stent thrombosis, which often causes large infarction or death. Bleeding is controlled at source, transfusion given when needed, and any interruption decided with cardiology balancing both lethal risks. NSAIDs are avoided for analgesia because they raise bleeding and cardiovascular events after infarction.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stent placed"
+     },
+     {
+      "id": "b",
+      "label": "DAPT continued"
+     },
+     {
+      "id": "c",
+      "label": "Bleeding controlled"
+     },
+     {
+      "id": "d",
+      "label": "Cardiology decides interruption"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special precipitants** change drug choices. Cocaine causes sympathetic surge and coronary vasospasm; benzodiazepines blunt catecholamines, nitrates dilate coronaries, and early beta-blockade is avoided because unopposed alpha vasoconstriction may worsen spasm and hypertension. Anaemia, thyrotoxicosis, sepsis and tachyarrhythmia cause demand ischaemia needing treatment of the driver alongside cardiology assessment.",
+   "say": "Special precipitants change drug choices. Cocaine causes sympathetic surge and coronary vasospasm; benzodiazepines blunt catecholamines, nitrates dilate coronaries, and early beta-blockade is avoided because unopposed alpha vasoconstriction may worsen spasm and hypertension. Anaemia, thyrotoxicosis, sepsis and tachyarrhythmia cause demand ischaemia needing treatment of the driver alongside cardiology assessment.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Cocaine ACS",
+     "points": [
+      "Benzodiazepine, nitrate, aspirin",
+      "Avoid early beta-blocker"
+     ]
+    },
+    "right": {
+     "title": "Demand ischaemia",
+     "points": [
+      "Treat anaemia, sepsis, rate",
+      "Assess plaque rupture risk"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Secondary prevention** starts before discharge: antiplatelet therapy duration explained, high-intensity statin, beta-blocker and ACE inhibitor where indicated, smoking cessation, diabetes and blood pressure control, cardiac rehabilitation referral. Patients must understand stent thrombosis symptoms, bleeding precautions and why stopping antiplatelets without cardiology advice is dangerous even for dental or surgical procedures. Echocardiography after reperfusion assesses ejection fraction, mechanical complications, thrombus and valve disease guiding prognosis and device decisions.",
+   "say": "Secondary prevention starts before discharge: antiplatelet therapy duration explained, high-intensity statin, beta-blocker and ACE inhibitor where indicated, smoking cessation, diabetes and blood pressure control, cardiac rehabilitation referral. Patients must understand stent thrombosis symptoms, bleeding precautions and why stopping antiplatelets without cardiology advice is dangerous even for dental or surgical procedures. Echocardiography after reperfusion assesses ejection fraction, mechanical complications, thrombus and valve disease guiding prognosis and device decisions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Drugs",
+      "Antiplatelet, statin, ACE inhibitor"
+     ],
+     [
+      "Lifestyle",
+      "Smoking, activity, diet"
+     ],
+     [
+      "Rehab",
+      "Exercise, psychology, education"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** pain character plus ECG pattern decides reperfusion speed; troponin never gates STEMI activation. Posterior and LBBB occlusion patterns are the classic missed equivalents. Instability in NSTE-ACS means immediate invasive strategy, and fresh stents make premature antiplatelet cessation a potentially fatal error during any bleeding episode.",
+   "say": "Exam synthesis: pain character plus ECG pattern decides reperfusion speed; troponin never gates STEMI activation. Posterior and LBBB occlusion patterns are the classic missed equivalents. Instability in NSTE-ACS means immediate invasive strategy, and fresh stents make premature antiplatelet cessation a potentially fatal error during any bleeding episode.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Do not miss",
+     "points": [
+      "Posterior MI",
+      "Concordant LBBB",
+      "Unstable NSTE-ACS"
+     ]
+    },
+    "right": {
+     "title": "Do not delay",
+     "points": [
+      "Troponin result",
+      "Old ECG comparison",
+      "Pain settling alone"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Handover pitfalls** include forgetting posterior leads when V1 to V3 depression persists, attributing epigastric pain to reflux in diabetic or older patients, and giving beta-blocker to hypotensive bradycardic inferior infarction. State ECG pattern, pain onset, reperfusion plan, antiplatelet doses, allergies, bleeding risk and complications clearly to cardiology and receiving teams.",
+   "say": "Handover pitfalls include forgetting posterior leads when V1 to V3 depression persists, attributing epigastric pain to reflux in diabetic or older patients, and giving beta-blocker to hypotensive bradycardic inferior infarction. State ECG pattern, pain onset, reperfusion plan, antiplatelet doses, allergies, bleeding risk and complications clearly to cardiology and receiving teams.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Handover",
+      "Onset, ECG, drugs given"
+     ],
+     [
+      "Pitfalls",
+      "Posterior MI, epigastric pain"
+     ],
+     [
+      "Avoid",
+      "Beta-blocker in bradycardic shock"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC Guidelines for the management of acute coronary syndromes",
+  "NICE guideline NG185 Acute coronary syndromes"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "v": 1,
+ "module": "mcc-cc-geriatrics",
+ "subject": "mcc-chronic-care",
+ "title": "Frailty and Geriatric Assessment",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Frailty** is reduced physiological reserve across systems, shown by unintentional weight loss, exhaustion, weak grip, slow gait and low activity, or graded by clinical frailty scale from fitness to terminal illness. Frailty predicts falls, delirium, hospitalisation, disability and death better than age or single diseases alone.",
+   "say": "Frailty is reduced physiological reserve across systems, shown by unintentional weight loss, exhaustion, weak grip, slow gait and low activity, or graded by clinical frailty scale from fitness to terminal illness. Frailty predicts falls, delirium, hospitalisation, disability and death better than age or single diseases alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Phenotype",
+      "Weight loss, weakness, slowness"
+     ],
+     [
+      "Reserve",
+      "Poor recovery from stressors"
+     ],
+     [
+      "Predicts",
+      "Falls, delirium, disability"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Comprehensive geriatric assessment** examines medical problems, medicines, cognition, mood, function, mobility, falls, continence, nutrition, vision, hearing, oral health, social support, housing, finances and goals. Assessment only helps when linked to coordinated interventions, follow-up and communication across primary, hospital and community teams.",
+   "say": "Comprehensive geriatric assessment examines medical problems, medicines, cognition, mood, function, mobility, falls, continence, nutrition, vision, hearing, oral health, social support, housing, finances and goals. Assessment only helps when linked to coordinated interventions, follow-up and communication across primary, hospital and community teams.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Assess domains",
+     "Agree goals",
+     "Coordinate interventions",
+     "Review outcomes"
+    ]
+   }
+  },
+  {
+   "tx": "**Sarcopenia** is loss muscle mass, strength and performance from ageing, illness, inactivity, malnutrition and inflammation. Grip strength, chair-rise and gait speed screen function. Progressive resistance exercise, adequate protein and energy, vitamin D correction where deficient, dental and swallowing care, and treating pain or depression rebuild capacity.",
+   "say": "Sarcopenia is loss muscle mass, strength and performance from ageing, illness, inactivity, malnutrition and inflammation. Grip strength, chair-rise and gait speed screen function. Progressive resistance exercise, adequate protein and energy, vitamin D correction where deficient, dental and swallowing care, and treating pain or depression rebuild capacity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Screen",
+      "Grip, gait, chair rise"
+     ],
+     [
+      "Treat",
+      "Resistance exercise, protein"
+     ],
+     [
+      "Support",
+      "Dental, swallow, mood care"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Falls** are multifactorial: postural hypotension, sedating or antihypertensive medicines, sarcopenia, vision loss, foot problems, home hazards, arrhythmia and fear of falling. Multifactorial intervention combines strength and balance training, medication and blood pressure review, optometry, podiatry, home safety, vitamin D where deficient and osteoporosis treatment after fracture risk assessment.",
+   "say": "Falls are multifactorial: postural hypotension, sedating or antihypertensive medicines, sarcopenia, vision loss, foot problems, home hazards, arrhythmia and fear of falling. Multifactorial intervention combines strength and balance training, medication and blood pressure review, optometry, podiatry, home safety, vitamin D where deficient and osteoporosis treatment after fracture risk assessment.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Fall history",
+     "Medicines and posture",
+     "Strength and balance",
+     "Home and bone health"
+    ]
+   }
+  },
+  {
+   "tx": "**Polypharmacy** harm rises with anticholinergic and sedative burden causing confusion, constipation, retention, dry mouth and falls. Deprescribing reviews indication, benefit, harm, interactions, renal dose and patient priorities, tapering dependence-forming drugs and substituting safer options. One change at a time with monitoring distinguishes withdrawal from disease relapse.",
+   "say": "Polypharmacy harm rises with anticholinergic and sedative burden causing confusion, constipation, retention, dry mouth and falls. Deprescribing reviews indication, benefit, harm, interactions, renal dose and patient priorities, tapering dependence-forming drugs and substituting safer options. One change at a time with monitoring distinguishes withdrawal from disease relapse.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Deprescribe",
+     "points": [
+      "No indication or harm exceeds benefit",
+      "Taper and monitor"
+     ]
+    },
+    "right": {
+     "title": "Continue",
+     "points": [
+      "Clear benefit",
+      "Dose fits kidney and goals"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Targets relax** as frailty and limited life expectancy shift benefit-harm balance. Tight blood pressure and glucose control causing dizziness, falls or hypoglycaemia should ease; sulfonylureas and complex insulin regimens simplify. Heart failure, pain, breathlessness and function treatments often remain valuable. Decisions follow prognosis, burden and what matters most to the person.",
+   "say": "Targets relax as frailty and limited life expectancy shift benefit-harm balance. Tight blood pressure and glucose control causing dizziness, falls or hypoglycaemia should ease; sulfonylureas and complex insulin regimens simplify. Heart failure, pain, breathlessness and function treatments often remain valuable. Decisions follow prognosis, burden and what matters most to the person.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Relax",
+      "Tight pressure and glucose targets"
+     ],
+     [
+      "Simplify",
+      "Hypoglycaemia-prone regimens"
+     ],
+     [
+      "Prioritise",
+      "Symptoms, function, comfort"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Delirium prevention** in hospital includes orientation, daylight, sleep protection, hydration, early mobilisation, glasses and hearing aids, bowel and bladder care, pain control and medication review. Hip fracture care is orthogeriatric: early surgery, nerve-block analgesia, delirium prevention, rehabilitation and discharge planning. Restraints and routine sedatives worsen outcomes.",
+   "say": "Delirium prevention in hospital includes orientation, daylight, sleep protection, hydration, early mobilisation, glasses and hearing aids, bowel and bladder care, pain control and medication review. Hip fracture care is orthogeriatric: early surgery, nerve-block analgesia, delirium prevention, rehabilitation and discharge planning. Restraints and routine sedatives worsen outcomes.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Orient and mobilise",
+     "Hydrate, relieve pain",
+     "Sensory aids in place",
+     "Review sedating drugs"
+    ]
+   }
+  },
+  {
+   "tx": "**Carers and planning** sustain frail elders at home. Assess carer strain, health, sleep, finances and contingency if carer falls ill; arrange respite, home help and community services. Advance care planning documents goals, hospitalisation preferences, treatment limits, surrogate decision-maker and preferred place of care before crisis forces unwanted escalation.",
+   "say": "Carers and planning sustain frail elders at home. Assess carer strain, health, sleep, finances and contingency if carer falls ill; arrange respite, home help and community services. Advance care planning documents goals, hospitalisation preferences, treatment limits, surrogate decision-maker and preferred place of care before crisis forces unwanted escalation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Carer",
+      "Strain, health, respite"
+     ],
+     [
+      "Plan",
+      "Goals and treatment limits"
+     ],
+     [
+      "Share",
+      "Across care teams"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** frailty is multisystem reserve loss, not age alone, and comprehensive geriatric assessment only works when findings convert into coordinated interventions. Falls, delirium, incontinence, sarcopenia and carer breakdown are geriatric syndromes with multiple interacting causes: medicines, posture, vision, muscle, home hazards, cognition and social support. Deprescribe anticholinergic and sedative burden gradually, relax tight pressure and glucose targets where falls or hypoglycaemia appear, train strength and balance, feed protein, protect bone, support carers and document advance care goals before crisis admission decides by default.",
+   "say": "Exam synthesis: frailty is multisystem reserve loss, not age alone, and comprehensive geriatric assessment only works when findings convert into coordinated interventions. Falls, delirium, incontinence, sarcopenia and carer breakdown are geriatric syndromes with multiple interacting causes: medicines, posture, vision, muscle, home hazards, cognition and social support. Deprescribe anticholinergic and sedative burden gradually, relax tight pressure and glucose targets where falls or hypoglycaemia appear, train strength and balance, feed protein, protect bone, support carers and document advance care goals before crisis admission decides by default.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Syndromes",
+      "Falls, delirium, sarcopenia"
+     ],
+     [
+      "Intervene",
+      "Exercise, deprescribe, home safety"
+     ],
+     [
+      "Plan",
+      "Carer support, advance care"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British Geriatrics Society Comprehensive Geriatric Assessment guidance",
+  "Fried frailty phenotype and Rockwood Clinical Frailty Scale literature",
+  "Australian Commission on Safety and Quality in Health Care delirium and falls guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

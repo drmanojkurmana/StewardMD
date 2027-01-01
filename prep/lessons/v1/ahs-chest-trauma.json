@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "ahs-chest-trauma",
+ "subject": "adult-health-surgery",
+ "title": "Chest Trauma: Life-Threatening Injuries",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Primary survey** finds chest injuries that kill quickly: airway obstruction, tension pneumothorax, open pneumothorax, massive haemothorax, flail chest with contusion and cardiac tamponade. Oxygen, monitoring, large-bore access, blood products and immediate decompression or drainage take precedence over detailed imaging when physiology is collapsing. Reassess after every intervention because chest trauma evolves rapidly.",
+   "say": "Primary survey finds chest injuries that kill quickly: airway obstruction, tension pneumothorax, open pneumothorax, massive haemothorax, flail chest with contusion and cardiac tamponade. Oxygen, monitoring, large-bore access, blood products and immediate decompression or drainage take precedence over detailed imaging when physiology is collapsing. Reassess after every intervention because chest trauma evolves rapidly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Airway and oxygen"
+     },
+     {
+      "id": "b",
+      "label": "Find lethal chest injury"
+     },
+     {
+      "id": "c",
+      "label": "Decompress, drain, resuscitate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tension pneumothorax** is a clinical diagnosis: respiratory distress, absent breath sounds, hyperresonance, tracheal deviation away from the lesion and hypotension from obstructed venous return. Immediate finger thoracostomy or needle decompression followed by tube thoracostomy is lifesaving and must not wait for chest radiography or CT confirmation.",
+   "say": "Tension pneumothorax is a clinical diagnosis: respiratory distress, absent breath sounds, hyperresonance, tracheal deviation away from the lesion and hypotension from obstructed venous return. Immediate finger thoracostomy or needle decompression followed by tube thoracostomy is lifesaving and must not wait for chest radiography or CT confirmation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Tension",
+     "points": [
+      "Hyperresonant, hypotensive",
+      "Decompress immediately"
+     ]
+    },
+    "right": {
+     "title": "Simple pneumothorax",
+     "points": [
+      "Reduced breath sounds",
+      "Drain if large or symptomatic"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Massive haemothorax** shows dullness, absent breath sounds and shock. A chest drain evacuates blood, re-expands lung and quantifies loss; immediate output around fifteen hundred millilitres or ongoing loss above two hundred millilitres per hour with instability indicates thoracotomy for surgical control. Clamping the drain traps blood, worsens ventilation and hides continuing haemorrhage.",
+   "say": "Massive haemothorax shows dullness, absent breath sounds and shock. A chest drain evacuates blood, re-expands lung and quantifies loss; immediate output around fifteen hundred millilitres or ongoing loss above two hundred millilitres per hour with instability indicates thoracotomy for surgical control. Clamping the drain traps blood, worsens ventilation and hides continuing haemorrhage.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Initial output",
+      "Around 1500 mL: theatre"
+     ],
+     [
+      "Ongoing loss",
+      ">200 mL/hour: theatre"
+     ],
+     [
+      "Clamping",
+      "Avoid: traps blood, hides loss"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardiac tamponade** after penetrating trauma presents with hypotension, distended neck veins, muffled heart sounds and pericardial fluid on FAST, with clear lung fields. Fluids only buy minutes because blood restricts cardiac filling. Definitive care is operative decompression and cardiac repair; pericardiocentesis often fails when blood is clotted and must not delay theatre.",
+   "say": "Cardiac tamponade after penetrating trauma presents with hypotension, distended neck veins, muffled heart sounds and pericardial fluid on FAST, with clear lung fields. Fluids only buy minutes because blood restricts cardiac filling. Definitive care is operative decompression and cardiac repair; pericardiocentesis often fails when blood is clotted and must not delay theatre.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Penetrating wound"
+     },
+     {
+      "id": "b",
+      "label": "Tamponade physiology"
+     },
+     {
+      "id": "c",
+      "label": "Operative decompression and repair"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Rib fractures and flail chest** cause pain, splinting, atelectasis and pneumonia, especially in older patients with COPD. Multimodal analgesia with regional blocks such as serratus anterior or paravertebral enables deep breathing, coughing and mobilisation. Flail segment with pulmonary contusion and exhaustion needs intubation and lung-protective ventilation; rib fixation is an adjunct after stabilisation.",
+   "say": "Rib fractures and flail chest cause pain, splinting, atelectasis and pneumonia, especially in older patients with COPD. Multimodal analgesia with regional blocks such as serratus anterior or paravertebral enables deep breathing, coughing and mobilisation. Flail segment with pulmonary contusion and exhaustion needs intubation and lung-protective ventilation; rib fixation is an adjunct after stabilisation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pain",
+      "Regional block, multimodal"
+     ],
+     [
+      "Lung",
+      "Physiotherapy, mobilisation"
+     ],
+     [
+      "Flail + contusion",
+      "Ventilate if tiring or hypoxic"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Blunt aortic injury** follows deceleration shear at the isthmus and may show widened mediastinum, haemothorax or arm blood pressure difference. Stable patients need CT angiography of the chest to define intimal flap, pseudoaneurysm and anatomy for endovascular repair, with heart rate and blood pressure control to reduce wall stress while awaiting intervention.",
+   "say": "Blunt aortic injury follows deceleration shear at the isthmus and may show widened mediastinum, haemothorax or arm blood pressure difference. Stable patients need CT angiography of the chest to define intimal flap, pseudoaneurysm and anatomy for endovascular repair, with heart rate and blood pressure control to reduce wall stress while awaiting intervention.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Deceleration injury"
+     },
+     {
+      "id": "b",
+      "label": "CT angiography"
+     },
+     {
+      "id": "c",
+      "label": "Endovascular repair planning"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tracheobronchial disruption** is suspected with persistent massive air leak, failure of lung re-expansion and increasing surgical emphysema despite a patent drain. Bronchoscopy localises the tear, airway strategy may need selective intubation, and early surgical repair preserves lung. Extra drains may temporise but do not close a main bronchus injury.",
+   "say": "Tracheobronchial disruption is suspected with persistent massive air leak, failure of lung re-expansion and increasing surgical emphysema despite a patent drain. Bronchoscopy localises the tear, airway strategy may need selective intubation, and early surgical repair preserves lung. Extra drains may temporise but do not close a main bronchus injury.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Airway tear",
+     "points": [
+      "Massive persistent leak",
+      "Bronchoscopy, repair"
+     ]
+    },
+    "right": {
+     "title": "Contusion",
+     "points": [
+      "Hypoxia, infiltrate",
+      "Supportive ventilation"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Thoracoabdominal wounds** below the nipple line can cross the diaphragm into abdomen, injuring bowel, stomach, liver or spleen despite normal radiograph and negative FAST. Contrast CT, serial examination and often diagnostic laparoscopy or thoracoscopy evaluate trajectory, because missed diaphragmatic defects later herniate and hollow viscus injury causes peritonitis.",
+   "say": "Thoracoabdominal wounds below the nipple line can cross the diaphragm into abdomen, injuring bowel, stomach, liver or spleen despite normal radiograph and negative FAST. Contrast CT, serial examination and often diagnostic laparoscopy or thoracoscopy evaluate trajectory, because missed diaphragmatic defects later herniate and hollow viscus injury causes peritonitis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Wound below nipple line",
+      "Diaphragm at risk"
+     ],
+     [
+      "Normal X-ray/FAST",
+      "Does not exclude injury"
+     ],
+     [
+      "Evaluation",
+      "CT, laparoscopy or thoracoscopy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are treat tension pneumothorax and tamponade on clinical grounds without waiting for imaging, drain and quantify haemothorax, control rib fracture pain to protect ventilation, and suspect diaphragm, aorta and airway injuries from mechanism and persistent signs. Reassess physiology after every intervention and involve cardiothoracic surgery early for operative indications.",
+   "say": "Key pearls are treat tension pneumothorax and tamponade on clinical grounds without waiting for imaging, drain and quantify haemothorax, control rib fracture pain to protect ventilation, and suspect diaphragm, aorta and airway injuries from mechanism and persistent signs. Reassess physiology after every intervention and involve cardiothoracic surgery early for operative indications.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Clinical diagnosis"
+     },
+     {
+      "id": "b",
+      "label": "Decompress or drain"
+     },
+     {
+      "id": "c",
+      "label": "Reassess"
+     },
+     {
+      "id": "d",
+      "label": "Definitive repair"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ATLS Advanced Trauma Life Support",
+  "British Thoracic Society pleural disease guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

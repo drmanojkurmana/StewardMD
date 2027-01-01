@@ -1,0 +1,196 @@
+{
+ "v": 1,
+ "module": "mcc-cc-lipids",
+ "subject": "mcc-chronic-care",
+ "title": "Dyslipidaemia and Cardiovascular Risk Reduction",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Atherosclerotic risk** integrates LDL cholesterol exposure over time with blood pressure, smoking, diabetes, kidney disease, family history, lipoprotein(a), inflammation and social determinants. Lipid numbers alone do not decide therapy; absolute risk, age, comorbidity, patient preference and time horizon determine intensity and expected benefit.",
+   "say": "Atherosclerotic risk integrates LDL cholesterol exposure over time with blood pressure, smoking, diabetes, kidney disease, family history, lipoprotein(a), inflammation and social determinants. Lipid numbers alone do not decide therapy; absolute risk, age, comorbidity, patient preference and time horizon determine intensity and expected benefit.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "LDL",
+      "Cumulative arterial exposure"
+     ],
+     [
+      "Global risk",
+      "Pressure, smoking, diabetes, kidney"
+     ],
+     [
+      "Decide",
+      "Absolute benefit and preference"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Statins** inhibit HMG-CoA reductase, upregulate hepatic LDL receptors and reduce myocardial infarction, stroke and cardiovascular death proportionally LDL lowering. Muscle aches are common and usually manageable; severe myopathy and rhabdomyolysis rare, risk rises interactions CYP3A4 inhibitors, hypothyroidism, kidney failure and high dose. Diabetes risk small against vascular benefit high-risk patients.",
+   "say": "Statins inhibit HMG-CoA reductase, upregulate hepatic LDL receptors and reduce myocardial infarction, stroke and cardiovascular death proportionally LDL lowering. Muscle aches are common and usually manageable; severe myopathy and rhabdomyolysis rare, risk rises interactions CYP3A4 inhibitors, hypothyroidism, kidney failure and high dose. Diabetes risk small against vascular benefit high-risk patients.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Assess baseline risk",
+     "Start statin intensity by risk",
+     "Review muscle symptoms",
+     "Check lipids and adherence"
+    ]
+   }
+  },
+  {
+   "tx": "**Familial hypercholesterolaemia** causes very high LDL from birth, tendon xanthomata, corneal arcus young age and premature coronary disease, autosomal dominant LDL receptor pathway defects. Treatment needs high-intensity statin, ezetimibe, PCSK9 inhibitor referral often, lipoprotein(a) measurement, cascade genetic testing relatives and early treatment affected children.",
+   "say": "Familial hypercholesterolaemia causes very high LDL from birth, tendon xanthomata, corneal arcus young age and premature coronary disease, autosomal dominant LDL receptor pathway defects. Treatment needs high-intensity statin, ezetimibe, PCSK9 inhibitor referral often, lipoprotein(a) measurement, cascade genetic testing relatives and early treatment affected children.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Clues",
+      "Very high LDL, xanthomata, early family events"
+     ],
+     [
+      "Treat",
+      "Statin plus ezetimibe, PCSK9 pathway"
+     ],
+     [
+      "Family",
+      "Cascade testing relatives"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Escalation** after myocardial infarction or very high risk: maximise tolerated statin, add ezetimibe, then PCSK9 monoclonal antibody where LDL remains above threshold and eligibility met. Verify adherence, hypothyroidism, nephrotic syndrome, cholestasis and interacting drugs before labelling resistance. Bempedoic acid and inclisiran are additional options selected pathways.",
+   "say": "Escalation after myocardial infarction or very high risk: maximise tolerated statin, add ezetimibe, then PCSK9 monoclonal antibody where LDL remains above threshold and eligibility met. Verify adherence, hypothyroidism, nephrotic syndrome, cholestasis and interacting drugs before labelling resistance. Bempedoic acid and inclisiran are additional options selected pathways.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Max tolerated statin",
+     "Add ezetimibe",
+     "PCSK9 referral if above target",
+     "Recheck adherence and causes"
+    ]
+   }
+  },
+  {
+   "tx": "**Triglycerides** mark insulin resistance, alcohol, diabetes, hypothyroidism, kidney disease and medicines; severe elevation above roughly ten millimoles per litre risks pancreatitis. Management treats cause, alcohol abstinence, glycaemic control, fibrate where severe, very-low-fat diet acute phase, and cardiovascular risk with statin. HDL raising drugs have not improved outcomes.",
+   "say": "Triglycerides mark insulin resistance, alcohol, diabetes, hypothyroidism, kidney disease and medicines; severe elevation above roughly ten millimoles per litre risks pancreatitis. Management treats cause, alcohol abstinence, glycaemic control, fibrate where severe, very-low-fat diet acute phase, and cardiovascular risk with statin. HDL raising drugs have not improved outcomes.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Moderate triglycerides",
+     "points": [
+      "Metabolic risk marker",
+      "Statin and lifestyle"
+     ]
+    },
+    "right": {
+     "title": "Severe elevation",
+     "points": [
+      "Pancreatitis risk",
+      "Fibrate, alcohol stop, glucose control"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Lipoprotein(a)** is largely genetic independent risk factor atherosclerosis and aortic stenosis. No approved targeted outcome therapy yet; measure once in lifetime especially premature disease or family history, intensify LDL, pressure, smoking, diabetes and lifestyle control, cascade family awareness. Statin net benefit persists despite small lipoprotein(a) rise.",
+   "say": "Lipoprotein(a) is largely genetic independent risk factor atherosclerosis and aortic stenosis. No approved targeted outcome therapy yet; measure once in lifetime especially premature disease or family history, intensify LDL, pressure, smoking, diabetes and lifestyle control, cascade family awareness. Statin net benefit persists despite small lipoprotein(a) rise.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Measure",
+      "Once, premature disease or family history"
+     ],
+     [
+      "Treat",
+      "Intensify modifiable risks"
+     ],
+     [
+      "Counsel",
+      "Genetic, family implications"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special populations**: non-dialysis chronic kidney disease gains statin benefit; starting after dialysis weaker evidence. Pregnancy usually pauses statins with specialist exceptions homozygous familial disease. Frail elders primary prevention may deprescribe where time-to-benefit exceeds horizon or burden and muscle symptoms dominate. HIV, transplant and inflammatory disease need interaction-aware lipid care.",
+   "say": "Special populations: non-dialysis chronic kidney disease gains statin benefit; starting after dialysis weaker evidence. Pregnancy usually pauses statins with specialist exceptions homozygous familial disease. Frail elders primary prevention may deprescribe where time-to-benefit exceeds horizon or burden and muscle symptoms dominate. HIV, transplant and inflammatory disease need interaction-aware lipid care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "CKD",
+      "Statin before dialysis beneficial"
+     ],
+     [
+      "Pregnancy",
+      "Usually pause, specialist advice"
+     ],
+     [
+      "Frailty",
+      "Review time-to-benefit"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lifestyle foundation** remains Mediterranean or portfolio diet, replacing saturated with unsaturated fats, soluble fibre, plant sterols where appropriate, weight loss, aerobic and resistance exercise, smoking cessation, alcohol moderation, sleep apnoea treatment. Red yeast rice is unstandardised statin, not harmless alternative. Review lipids, liver enzymes where indicated, adherence and muscle symptoms periodically.",
+   "say": "Lifestyle foundation remains Mediterranean or portfolio diet, replacing saturated with unsaturated fats, soluble fibre, plant sterols where appropriate, weight loss, aerobic and resistance exercise, smoking cessation, alcohol moderation, sleep apnoea treatment. Red yeast rice is unstandardised statin, not harmless alternative. Review lipids, liver enzymes where indicated, adherence and muscle symptoms periodically.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Diet pattern",
+     "Activity and weight",
+     "Stop smoking",
+     "Review response and harms"
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** treat absolute cardiovascular risk, not lipid number alone. Statins lower LDL and events, ezetimibe then PCSK9 pathway closes residual risk after infarction or familial hypercholesterolaemia, where tendon xanthomata, very high LDL and premature family events demand cascade testing. Severe triglycerides threaten pancreatitis and need alcohol, glucose and fibrate pathway; moderate elevation marks metabolic risk. Lipoprotein(a) is genetic, measured once, managed by intensifying modifiable risks. Review muscle symptoms, interactions, kidney function, pregnancy plans and frailty time-to-benefit before continuing, escalating or deprescribing therapy.",
+   "say": "Exam synthesis: treat absolute cardiovascular risk, not lipid number alone. Statins lower LDL and events, ezetimibe then PCSK9 pathway closes residual risk after infarction or familial hypercholesterolaemia, where tendon xanthomata, very high LDL and premature family events demand cascade testing. Severe triglycerides threaten pancreatitis and need alcohol, glucose and fibrate pathway; moderate elevation marks metabolic risk. Lipoprotein(a) is genetic, measured once, managed by intensifying modifiable risks. Review muscle symptoms, interactions, kidney function, pregnancy plans and frailty time-to-benefit before continuing, escalating or deprescribing therapy.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Global risk",
+     "Statin intensity",
+     "Add ezetimibe, PCSK9 pathway",
+     "Review harms and adherence"
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC/EAS Guidelines for the management of dyslipidaemias",
+  "ACC/AHA Guideline on the Management of Blood Cholesterol",
+  "Australian National Heart Foundation lipid guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

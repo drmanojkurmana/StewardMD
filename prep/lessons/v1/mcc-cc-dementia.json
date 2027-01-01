@@ -1,0 +1,216 @@
+{
+ "v": 1,
+ "module": "mcc-cc-dementia",
+ "subject": "mcc-chronic-care",
+ "title": "Dementia: Diagnosis, Support and Safety",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Dementia** is acquired cognitive decline severe enough to impair daily function, not normal ageing and not delirium. History from patient and informant establishes onset, tempo, memory, language, executive function, behaviour, hallucinations, gait, continence, medicines, alcohol, mood and safety at home, driving, finances and cooking.",
+   "say": "Dementia is acquired cognitive decline severe enough to impair daily function, not normal ageing and not delirium. History from patient and informant establishes onset, tempo, memory, language, executive function, behaviour, hallucinations, gait, continence, medicines, alcohol, mood and safety at home, driving, finances and cooking.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Confirm",
+      "Cognitive plus functional decline"
+     ],
+     [
+      "Informant",
+      "Tempo and daily impact"
+     ],
+     [
+      "Safety",
+      "Driving, cooking, finances"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Alzheimer disease** usually begins insidiously with episodic memory failure, repeating questions, getting lost and word-finding difficulty, later executive and visuospatial problems. Hippocampal atrophy supports diagnosis. Vascular dementia follows strokes or small-vessel disease with executive slowing and stepwise change, while mixed disease is common in older adults.",
+   "say": "Alzheimer disease usually begins insidiously with episodic memory failure, repeating questions, getting lost and word-finding difficulty, later executive and visuospatial problems. Hippocampal atrophy supports diagnosis. Vascular dementia follows strokes or small-vessel disease with executive slowing and stepwise change, while mixed disease is common in older adults.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Alzheimer",
+     "points": [
+      "Amnestic onset",
+      "Hippocampal atrophy"
+     ]
+    },
+    "right": {
+     "title": "Vascular",
+     "points": [
+      "Executive slowing",
+      "Stepwise, focal signs"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Lewy body dementia** features fluctuating attention, vivid visual hallucinations, REM sleep behaviour disorder and parkinsonism, with severe sensitivity to antipsychotics causing rigidity, fever and death. Frontotemporal dementia begins with disinhibition, apathy, empathy loss, hyperorality or primary progressive aphasia, memory relatively spared early, frontal or anterior temporal atrophy on imaging.",
+   "say": "Lewy body dementia features fluctuating attention, vivid visual hallucinations, REM sleep behaviour disorder and parkinsonism, with severe sensitivity to antipsychotics causing rigidity, fever and death. Frontotemporal dementia begins with disinhibition, apathy, empathy loss, hyperorality or primary progressive aphasia, memory relatively spared early, frontal or anterior temporal atrophy on imaging.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Lewy body",
+      "Hallucinations, fluctuation, parkinsonism"
+     ],
+     [
+      "Frontotemporal",
+      "Behaviour or language first"
+     ],
+     [
+      "Caution",
+      "Antipsychotic sensitivity in Lewy body"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Assessment** includes cognition testing, neurological examination, mood, delirium screen, bloods for thyroid, B12, calcium, renal and liver function, medication anticholinergic review, and brain imaging to exclude tumour, subdural, hydrocephalus and vascular burden. Younger onset, rapid progression, focal signs or atypical features need specialist referral and further biomarkers or genetics assessment.",
+   "say": "Assessment includes cognition testing, neurological examination, mood, delirium screen, bloods for thyroid, B12, calcium, renal and liver function, medication anticholinergic review, and brain imaging to exclude tumour, subdural, hydrocephalus and vascular burden. Younger onset, rapid progression, focal signs or atypical features need specialist referral and further biomarkers or genetics assessment.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "History and informant",
+     "Cognition and examination",
+     "Bloods and imaging",
+     "Specialist if atypical"
+    ]
+   }
+  },
+  {
+   "tx": "**Delirium** superimposed on dementia is acute change with inattention and fluctuation from infection, retention, constipation, pain, dehydration, electrolytes or new sedating medicines. Treat causes, hydrate, mobilise, restore glasses and hearing aids, orient gently and avoid restraint. Antipsychotics are last resort for severe distress or danger, low dose, short duration.",
+   "say": "Delirium superimposed on dementia is acute change with inattention and fluctuation from infection, retention, constipation, pain, dehydration, electrolytes or new sedating medicines. Treat causes, hydrate, mobilise, restore glasses and hearing aids, orient gently and avoid restraint. Antipsychotics are last resort for severe distress or danger, low dose, short duration.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Clue",
+      "Acute inattention and fluctuation"
+     ],
+     [
+      "Search",
+      "Infection, retention, pain, drugs"
+     ],
+     [
+      "Avoid",
+      "Restraint, routine sedation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Treatment** combines explanation, carer support, cognitive stimulation, exercise, hearing and vision correction, vascular risk control, sleep and depression treatment, and deprescribing anticholinergics. Cholinesterase inhibitors help Alzheimer and Lewy body symptoms modestly, watching bradycardia, syncope, nausea and weight loss. Memantine suits moderate to severe Alzheimer disease in selected patients.",
+   "say": "Treatment combines explanation, carer support, cognitive stimulation, exercise, hearing and vision correction, vascular risk control, sleep and depression treatment, and deprescribing anticholinergics. Cholinesterase inhibitors help Alzheimer and Lewy body symptoms modestly, watching bradycardia, syncope, nausea and weight loss. Memantine suits moderate to severe Alzheimer disease in selected patients.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Support and stimulation",
+     "Vascular and sensory care",
+     "Cholinesterase inhibitor review",
+     "Carer plan"
+    ]
+   }
+  },
+  {
+   "tx": "**Behavioural symptoms** such as agitation, wandering or shouting usually signal pain, fear, boredom, toileting need, overstimulation or unmet communication. Use person-centred routines, music, activity, pain relief and environmental adjustment before medication. Assess driving objectively, home hazards, scams, medication supervision, legal capacity, enduring power of attorney and advance care planning early.",
+   "say": "Behavioural symptoms such as agitation, wandering or shouting usually signal pain, fear, boredom, toileting need, overstimulation or unmet communication. Use person-centred routines, music, activity, pain relief and environmental adjustment before medication. Assess driving objectively, home hazards, scams, medication supervision, legal capacity, enduring power of attorney and advance care planning early.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "First response",
+     "points": [
+      "Find trigger",
+      "Routine, activity, pain relief"
+     ]
+    },
+    "right": {
+     "title": "Last resort",
+     "points": [
+      "Low-dose antipsychotic",
+      "Short review, harm counselling"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Advanced dementia** brings swallowing failure, recurrent infections, weight loss and minimal speech. Tube feeding does not prevent aspiration or prolong life; careful hand feeding, mouth care, positioning and comfort-focused care align with prior wishes. Prognosis conversations, palliative support, carer respite and bereavement care complete humane long-term management.",
+   "say": "Advanced dementia brings swallowing failure, recurrent infections, weight loss and minimal speech. Tube feeding does not prevent aspiration or prolong life; careful hand feeding, mouth care, positioning and comfort-focused care align with prior wishes. Prognosis conversations, palliative support, carer respite and bereavement care complete humane long-term management.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Feeding",
+      "Careful hand feeding for comfort"
+     ],
+     [
+      "Goals",
+      "Prior wishes guide escalation"
+     ],
+     [
+      "Support",
+      "Palliative and carer care"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** amnestic insidious decline is Alzheimer disease, hallucinations with fluctuation, dream enactment and parkinsonism Lewy body dementia, behaviour or language first frontotemporal dementia, and executive slowing after strokes vascular dementia. Acute inattention means delirium until proven otherwise: search infection, retention, constipation, pain, dehydration and sedating medicines. Cholinesterase inhibitors help modestly but cause bradycardia, syncope and weight loss. Driving, finances, cooking, medication supervision, carer strain, legal planning and advance care wishes belong in every review, because safety and support determine quality of life as much as cognition score.",
+   "say": "Exam synthesis: amnestic insidious decline is Alzheimer disease, hallucinations with fluctuation, dream enactment and parkinsonism Lewy body dementia, behaviour or language first frontotemporal dementia, and executive slowing after strokes vascular dementia. Acute inattention means delirium until proven otherwise: search infection, retention, constipation, pain, dehydration and sedating medicines. Cholinesterase inhibitors help modestly but cause bradycardia, syncope and weight loss. Driving, finances, cooking, medication supervision, carer strain, legal planning and advance care wishes belong in every review, because safety and support determine quality of life as much as cognition score.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pattern",
+      "Memory, Lewy, frontal, vascular"
+     ],
+     [
+      "Acute change",
+      "Delirium search first"
+     ],
+     [
+      "Plan",
+      "Safety, carer, legal, advance care"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE Guideline NG97: Dementia",
+  "Australian Clinical Practice Guidelines for Dementia",
+  "Alzheimer’s Association diagnostic guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "mendo-diab-emerg",
+ "subject": "mrcp-endocrinology",
+ "title": "Diabetic Emergencies: DKA, HHS and Hypoglycaemia",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Diabetic ketoacidosis** insulin deficiency infection, omission, pump failure, new type 1, SGLT2 euglycaemic, pregnancy lower threshold; vomiting, abdominal pain, Kussmaul breathing, dehydration, ketones, acidosis. Fluids, fixed-rate insulin, potassium, hourly glucose/ketones, gas/electrolytes, precipitant, VTE prophylaxis, cerebral oedema vigilance children/young adults. In examinations, link diabetic ketoacidosis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Diabetic ketoacidosis insulin deficiency infection, omission, pump failure, new type 1, SGLT2 euglycaemic, pregnancy lower threshold; vomiting, abdominal pain, Kussmaul breathing, dehydration, ketones, acidosis. Fluids, fixed-rate insulin, potassium, hourly glucose/ketones, gas/electrolytes, precipitant, VTE prophylaxis, cerebral oedema vigilance children/young adults. In examinations, link diabetic ketoacidosis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Causes",
+      "Infection, omission, pump, SGLT2"
+     ],
+     [
+      "Features",
+      "Vomiting, Kussmaul, ketones, acidosis"
+     ],
+     [
+      "Treat",
+      "Fluids, insulin, potassium, monitoring"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Potassium in DKA** total-body depleted despite normal/high serum acidosis shift; insulin/fluids drive intracellular, hypokalaemia arrhythmia/respiratory weakness. Replace by level/urine output, hold insulin potassium below safe threshold urgent replacement ECG. Phosphate/magnesium, renal function, bicarbonate only extreme acidaemia haemodynamic compromise specialist, dextrose glucose falls continue insulin ketone clearance. Clinically, potassium in dka should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Potassium in DKA total-body depleted despite normal/high serum acidosis shift; insulin/fluids drive intracellular, hypokalaemia arrhythmia/respiratory weakness. Replace by level/urine output, hold insulin potassium below safe threshold urgent replacement ECG. Phosphate/magnesium, renal function, bicarbonate only extreme acidaemia haemodynamic compromise specialist, dextrose glucose falls continue insulin ketone clearance. Clinically, potassium in dka should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Total body"
+     },
+     {
+      "id": "b",
+      "label": "Insulin"
+     },
+     {
+      "id": "c",
+      "label": "Dextrose"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hyperosmolar hyperglycaemic state** type 2 infection, dehydration, glucose/osmolality very high, ketones minimal, drowsiness, AKI, thrombosis. Cautious isotonic fluids, gradual glucose/osmolality fall, low-dose insulin after fluids, electrolytes/osmolality hourly, anticoagulant prophylaxis, precipitant, foot/pressure care. Rapid correction cerebral oedema, hypokalaemia, sodium trajectory monitoring. Remember that hyperosmolar hyperglycaemic state decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Hyperosmolar hyperglycaemic state type 2 infection, dehydration, glucose/osmolality very high, ketones minimal, drowsiness, AKI, thrombosis. Cautious isotonic fluids, gradual glucose/osmolality fall, low-dose insulin after fluids, electrolytes/osmolality hourly, anticoagulant prophylaxis, precipitant, foot/pressure care. Rapid correction cerebral oedema, hypokalaemia, sodium trajectory monitoring. Remember that hyperosmolar hyperglycaemic state decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Features",
+     "points": [
+      "Hyperosmolality, dehydration, drowsiness",
+      "Fluids gradual correction"
+     ]
+    },
+    "right": {
+     "title": "Prevent",
+     "points": [
+      "Thrombosis, pressure damage"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Hypoglycaemia** adrenergic sweating/tremor, neuroglycopenic confusion/seizure/coma insulin, sulfonylurea, alcohol, renal failure, adrenal insufficiency, sepsis. Conscious swallow fast carbohydrate repeat, IM glucagon/IV glucose severe, long-acting carbohydrate, cause/regimen/driving review. Sulfonylurea recurrent prolonged observation dextrose/octreotide specialist; hypoglycaemia unawareness technology, structured education, targets relaxation frailty. The practical pearl is recognising hypoglycaemia early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Hypoglycaemia adrenergic sweating/tremor, neuroglycopenic confusion/seizure/coma insulin, sulfonylurea, alcohol, renal failure, adrenal insufficiency, sepsis. Conscious swallow fast carbohydrate repeat, IM glucagon/IV glucose severe, long-acting carbohydrate, cause/regimen/driving review. Sulfonylurea recurrent prolonged observation dextrose/octreotide specialist; hypoglycaemia unawareness technology, structured education, targets relaxation frailty. The practical pearl is recognising hypoglycaemia early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Recognise",
+      "Adrenergic, neuroglycopenic"
+     ],
+     [
+      "Treat",
+      "Fast carb, glucagon/IV glucose"
+     ],
+     [
+      "Review",
+      "Cause, driving, unawareness"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sick-day rules** never stop basal insulin illness, monitor glucose/ketones, fluids/carbohydrate, correction insulin, seek help vomiting, ketones, abdominal pain, rapid breathing, dehydration. Pump failure backup pens, ketone strips in date, SGLT2 stop acute illness/dehydration surgery, metformin/ACE/diuretic AKI review. Written plan, family, school/work, travel supplies. In examinations, link sick-day rules to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Sick-day rules never stop basal insulin illness, monitor glucose/ketones, fluids/carbohydrate, correction insulin, seek help vomiting, ketones, abdominal pain, rapid breathing, dehydration. Pump failure backup pens, ketone strips in date, SGLT2 stop acute illness/dehydration surgery, metformin/ACE/diuretic AKI review. Written plan, family, school/work, travel supplies. In examinations, link sick-day rules to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Basal"
+     },
+     {
+      "id": "b",
+      "label": "Monitor"
+     },
+     {
+      "id": "c",
+      "label": "Backup"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pregnancy emergencies** DKA lower glucose, fetal acidosis/death, urgent obstetric/diabetes, fluids/insulin/potassium, fetal monitoring gestation, steroids/tocolysis hyperglycaemia planning. Hypoglycaemia awareness pregnancy, targets, driving, glucagon partner training. Postpartum insulin requirements fall breastfeeding, contraception, thyroid/autoimmune screening type 1. Clinically, pregnancy emergencies should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Pregnancy emergencies DKA lower glucose, fetal acidosis/death, urgent obstetric/diabetes, fluids/insulin/potassium, fetal monitoring gestation, steroids/tocolysis hyperglycaemia planning. Hypoglycaemia awareness pregnancy, targets, driving, glucagon partner training. Postpartum insulin requirements fall breastfeeding, contraception, thyroid/autoimmune screening type 1. Clinically, pregnancy emergencies should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "DKA",
+     "points": [
+      "Lower threshold, fetal risk",
+      "Obstetric, diabetes, neonatal"
+     ]
+    },
+    "right": {
+     "title": "Postpartum",
+     "points": [
+      "Insulin fall, breastfeeding"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Technology** continuous glucose monitoring alarms, insulin pumps hybrid closed loop reduce hypoglycaemia/DKA selected, infusion set failure ketosis rapid, skin infection, data review. Ketone monitoring illness/pump alarms, backup injection, glucagon prescription, driving sensor rules jurisdiction. Technology access equity, education, psychological burden, alarm fatigue. Remember that technology decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Technology continuous glucose monitoring alarms, insulin pumps hybrid closed loop reduce hypoglycaemia/DKA selected, infusion set failure ketosis rapid, skin infection, data review. Ketone monitoring illness/pump alarms, backup injection, glucagon prescription, driving sensor rules jurisdiction. Technology access equity, education, psychological burden, alarm fatigue. Remember that technology decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "CGM",
+      "Alarms, trends, hypoglycaemia"
+     ],
+     [
+      "Pump",
+      "Set failure ketosis, backup"
+     ],
+     [
+      "Support",
+      "Education, equity, burden"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prevention/follow-up** precipitant infection, adherence, insulin storage/expiry, injection sites lipohypertrophy, eating disorders, alcohol, steroids, antipsychotics, access/affordability. Diabetes team, psychology, dietitian, structured education, annual complications, vaccination, cardiovascular/kidney protection. Recurrent DKA safeguarding, social determinants, health literacy, non-judgemental problem-solving. The practical pearl is recognising prevention/follow-up early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Prevention/follow-up precipitant infection, adherence, insulin storage/expiry, injection sites lipohypertrophy, eating disorders, alcohol, steroids, antipsychotics, access/affordability. Diabetes team, psychology, dietitian, structured education, annual complications, vaccination, cardiovascular/kidney protection. Recurrent DKA safeguarding, social determinants, health literacy, non-judgemental problem-solving. The practical pearl is recognising prevention/follow-up early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Precipitants"
+     },
+     {
+      "id": "b",
+      "label": "Team"
+     },
+     {
+      "id": "c",
+      "label": "Protect"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Joint British Diabetes Societies DKA HHS guidance",
+  "ADA Standards of Care"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

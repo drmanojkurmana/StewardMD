@@ -1,0 +1,229 @@
+{
+ "v": 1,
+ "module": "ahm-pericardial",
+ "subject": "adult-health-medicine",
+ "title": "Pericardial Disease",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Acute pericarditis** sharp pleuritic pain worse lying, relieved sitting forward, fever, rub, diffuse concave ST elevation/PR depression. NSAID plus colchicine, gastroprotection, exercise restriction resolution, echo effusion/tamponade, troponin myopericarditis. Causes viral/idiopathic, autoimmune, uraemia, TB, malignancy, post-MI/cardiac injury; targeted tests by clues, hospital high-risk fever, large effusion, immunocompromise. In examinations, link acute pericarditis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Acute pericarditis sharp pleuritic pain worse lying, relieved sitting forward, fever, rub, diffuse concave ST elevation/PR depression. NSAID plus colchicine, gastroprotection, exercise restriction resolution, echo effusion/tamponade, troponin myopericarditis. Causes viral/idiopathic, autoimmune, uraemia, TB, malignancy, post-MI/cardiac injury; targeted tests by clues, hospital high-risk fever, large effusion, immunocompromise. In examinations, link acute pericarditis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Features",
+      "Positional pain, rub, diffuse ECG"
+     ],
+     [
+      "Treat",
+      "NSAID, colchicine"
+     ],
+     [
+      "Assess",
+      "Echo, troponin, cause"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tamponade** effusion compresses chambers obstructive shock hypotension, raised JVP, muffled sounds, pulsus paradoxus, echo chamber collapse/respiratory variation. Urgent pericardiocentesis drainage imaging, fluids/vasopressors bridge, avoid diuretics/beta-blocker preload/compensatory tachycardia reduction. Cause malignancy, infection, uraemia, bleeding, post-procedure; fluid analysis cytology/culture/TB selected. Clinically, tamponade should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Tamponade effusion compresses chambers obstructive shock hypotension, raised JVP, muffled sounds, pulsus paradoxus, echo chamber collapse/respiratory variation. Urgent pericardiocentesis drainage imaging, fluids/vasopressors bridge, avoid diuretics/beta-blocker preload/compensatory tachycardia reduction. Cause malignancy, infection, uraemia, bleeding, post-procedure; fluid analysis cytology/culture/TB selected. Clinically, tamponade should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Features"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Avoid"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Constrictive pericarditis** rigid calcified pericardium diastolic limitation right failure oedema, ascites, Kussmaul sign, knock, equalised pressures, ventricular interdependence. TB, surgery, radiation, idiopathic causes; CT/MRI calcification/inflammation, catheter haemodynamics differentiate restriction amyloid. Diuretics palliation, pericardiectomy definitive selected, anti-inflammatory transient constriction. Remember that constrictive pericarditis decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Constrictive pericarditis rigid calcified pericardium diastolic limitation right failure oedema, ascites, Kussmaul sign, knock, equalised pressures, ventricular interdependence. TB, surgery, radiation, idiopathic causes; CT/MRI calcification/inflammation, catheter haemodynamics differentiate restriction amyloid. Diuretics palliation, pericardiectomy definitive selected, anti-inflammatory transient constriction. Remember that constrictive pericarditis decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Features",
+     "points": [
+      "Right failure, Kussmaul, calcification",
+      "Restriction amyloid"
+     ]
+    },
+    "right": {
+     "title": "Treat",
+     "points": [
+      "Pericardiectomy selected"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Recurrent pericarditis** autoinflammatory relapses pain, CRP, ECG/effusion despite NSAID/colchicine, steroid dependence. Colchicine duration, slow steroid taper, exercise restriction, IL-1 blockade anakinra/rilonacept refractory specialist, pericardiectomy last resort. Steroids early/high dose increase recurrence; treat cause autoimmune, autoinflammatory, infection, malignancy. Counsel flare action plan, CRP-guided therapy. The practical pearl is recognising recurrent pericarditis early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Recurrent pericarditis autoinflammatory relapses pain, CRP, ECG/effusion despite NSAID/colchicine, steroid dependence. Colchicine duration, slow steroid taper, exercise restriction, IL-1 blockade anakinra/rilonacept refractory specialist, pericardiectomy last resort. Steroids early/high dose increase recurrence; treat cause autoimmune, autoinflammatory, infection, malignancy. Counsel flare action plan, CRP-guided therapy. The practical pearl is recognising recurrent pericarditis early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pattern",
+      "Relapse, CRP, steroid dependence"
+     ],
+     [
+      "Treat",
+      "Colchicine, slow taper"
+     ],
+     [
+      "Refractory",
+      "IL-1 blockade specialist"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Myopericarditis** pericarditis plus troponin myocardial inflammation, EF preserved/reduced, arrhythmia risk. Cardiac MRI oedema/LGE, coronary exclusion risk, HF/arrhythmia monitoring, NSAID/colchicine pericardial component, exercise restriction months specialist clearance. Fulminant dysfunction, ventricular arrhythmia, heart block myocarditis pathway biopsy/immunosuppression causes giant cell, sarcoid, eosinophilic. In examinations, link myopericarditis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Myopericarditis pericarditis plus troponin myocardial inflammation, EF preserved/reduced, arrhythmia risk. Cardiac MRI oedema/LGE, coronary exclusion risk, HF/arrhythmia monitoring, NSAID/colchicine pericardial component, exercise restriction months specialist clearance. Fulminant dysfunction, ventricular arrhythmia, heart block myocarditis pathway biopsy/immunosuppression causes giant cell, sarcoid, eosinophilic. In examinations, link myopericarditis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Features"
+     },
+     {
+      "id": "b",
+      "label": "Restrict"
+     },
+     {
+      "id": "c",
+      "label": "Escalate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Specific causes** uraemic pericarditis dialysis intensification heparin caution haemorrhagic effusion; bacterial purulent toxic drainage/antibiotics; TB effusion/constriction anti-TB/steroids selected; lupus serositis disease activity therapy; post-MI early pericarditis versus Dressler weeks-months autoimmune. Large unexplained effusion fluid analysis malignancy/infection, normal BP does not exclude serious cause. Clinically, specific causes should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Specific causes uraemic pericarditis dialysis intensification heparin caution haemorrhagic effusion; bacterial purulent toxic drainage/antibiotics; TB effusion/constriction anti-TB/steroids selected; lupus serositis disease activity therapy; post-MI early pericarditis versus Dressler weeks-months autoimmune. Large unexplained effusion fluid analysis malignancy/infection, normal BP does not exclude serious cause. Clinically, specific causes should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Uraemic",
+     "points": [
+      "Dialysis, heparin caution",
+      "Drainage, antimicrobials"
+     ]
+    },
+    "right": {
+     "title": "Autoimmune",
+     "points": [
+      "Disease activity therapy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Effusion assessment** size, haemodynamics, respiratory variation, chamber collapse, IVC plethora, cause, rate accumulation determine urgency; chronic large effusion may tolerate, acute small haemopericardium tamponade. Echo first, CT/MRI tissue/pericardium, ECG low voltage/electrical alternans large effusion. Drainage diagnostic therapeutic selected, surgical window recurrent malignant/loculated. Remember that effusion assessment decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Effusion assessment size, haemodynamics, respiratory variation, chamber collapse, IVC plethora, cause, rate accumulation determine urgency; chronic large effusion may tolerate, acute small haemopericardium tamponade. Echo first, CT/MRI tissue/pericardium, ECG low voltage/electrical alternans large effusion. Drainage diagnostic therapeutic selected, surgical window recurrent malignant/loculated. Remember that effusion assessment decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Urgency",
+      "Haemodynamics, rate, cause"
+     ],
+     [
+      "Echo",
+      "Collapse, variation, IVC"
+     ],
+     [
+      "Drain",
+      "Therapeutic, diagnostic, window recurrent"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Follow-up** symptoms, CRP, ECG, echo effusion/constriction, medication adverse NSAID renal/GI, colchicine diarrhoea/interactions, steroid metabolic/bone. Vaccination/infection screen immunosuppression IL-1/steroids. Return sport/work graded inflammation resolved, chest pain action plan, pregnancy drug safety, driving syncope/arrhythmia rules. Multidisciplinary cardiology, rheumatology, infection, oncology cause-directed. The practical pearl is recognising follow-up early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Follow-up symptoms, CRP, ECG, echo effusion/constriction, medication adverse NSAID renal/GI, colchicine diarrhoea/interactions, steroid metabolic/bone. Vaccination/infection screen immunosuppression IL-1/steroids. Return sport/work graded inflammation resolved, chest pain action plan, pregnancy drug safety, driving syncope/arrhythmia rules. Multidisciplinary cardiology, rheumatology, infection, oncology cause-directed. The practical pearl is recognising follow-up early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Monitor"
+     },
+     {
+      "id": "b",
+      "label": "Return"
+     },
+     {
+      "id": "c",
+      "label": "Team"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC pericardial diseases guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

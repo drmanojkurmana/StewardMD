@@ -1,0 +1,281 @@
+{
+ "v": 1,
+ "module": "mcc-ac-resus",
+ "subject": "mcc-acute-care",
+ "title": "Cardiac Arrest and Resuscitation",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Recognition and CPR** unresponsive not breathing normally call help, start compressions centre chest rate depth recoil minimise interruptions, attach defibrillator pads, oxygen airway adjuncts without delaying compressions shock. Pulse check only trained brief, agonal gasps are not normal breathing. Team roles, timing, reversible causes allocated early. Compression fraction, peri-shock pause, ventilation rate and adrenaline timing are audited quality metrics linked survival outcomes.",
+   "say": "Recognition and CPR unresponsive not breathing normally call help, start compressions centre chest rate depth recoil minimise interruptions, attach defibrillator pads, oxygen airway adjuncts without delaying compressions shock. Pulse check only trained brief, agonal gasps are not normal breathing. Team roles, timing, reversible causes allocated early. Compression fraction, peri-shock pause, ventilation rate and adrenaline timing are audited quality metrics linked survival outcomes.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Unresponsive, abnormal breathing"
+     },
+     {
+      "id": "b",
+      "label": "Call help, compressions"
+     },
+     {
+      "id": "c",
+      "label": "Pads attached"
+     },
+     {
+      "id": "d",
+      "label": "Rhythm assessed"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Shockable rhythms** ventricular fibrillation pulseless ventricular tachycardia early defibrillation, CPR two-minute cycles, adrenaline after third shock, amiodarone consideration, treat ischaemia electrolytes. Charging during compressions, safety clear, resume immediately after shock without pulse check. Refractory VF specialist double sequential or vector change selected systems.",
+   "say": "Shockable rhythms ventricular fibrillation pulseless ventricular tachycardia early defibrillation, CPR two-minute cycles, adrenaline after third shock, amiodarone consideration, treat ischaemia electrolytes. Charging during compressions, safety clear, resume immediately after shock without pulse check. Refractory VF specialist double sequential or vector change selected systems.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "VF pulseless VT",
+      "Defibrillate early"
+     ],
+     [
+      "Adrenaline",
+      "After third shock"
+     ],
+     [
+      "Amiodarone",
+      "Refractory shockable rhythm"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Non-shockable rhythms** asystole pulseless electrical activity CPR adrenaline soon as possible repeated intervals, airway oxygenation, reversible cause search ultrasound history. Defibrillation does not restart asystole and interrupts compressions. Organised monitor rhythm without pulse is PEA, mechanical cause tamponade hypovolaemia tension pneumothorax embolism hypoxia.",
+   "say": "Non-shockable rhythms asystole pulseless electrical activity CPR adrenaline soon as possible repeated intervals, airway oxygenation, reversible cause search ultrasound history. Defibrillation does not restart asystole and interrupts compressions. Organised monitor rhythm without pulse is PEA, mechanical cause tamponade hypovolaemia tension pneumothorax embolism hypoxia.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Asystole PEA",
+     "points": [
+      "CPR, adrenaline",
+      "Cause search"
+     ]
+    },
+    "right": {
+     "title": "Not shock",
+     "points": [
+      "Defibrillation ineffective",
+      "Interruptions harm perfusion"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Reversible causes** four Hs hypoxia hypovolaemia hypo hyperkalaemia metabolic hypothermia, four Ts tamponade toxins tension pneumothorax thrombosis coronary pulmonary. Focused ultrasound, blood gas electrolytes glucose temperature, history drugs bleeding trauma pregnancy. Specific treatments fluids blood, decompression chest, pericardiocentesis, thrombolysis embolism, antidotes, warming, calcium hyperkalaemia. Pregnancy left uterine displacement, reversible causes eclampsia embolism haemorrhage, perimortem caesarean timing maternal resuscitation priority.",
+   "say": "Reversible causes four Hs hypoxia hypovolaemia hypo hyperkalaemia metabolic hypothermia, four Ts tamponade toxins tension pneumothorax thrombosis coronary pulmonary. Focused ultrasound, blood gas electrolytes glucose temperature, history drugs bleeding trauma pregnancy. Specific treatments fluids blood, decompression chest, pericardiocentesis, thrombolysis embolism, antidotes, warming, calcium hyperkalaemia. Pregnancy left uterine displacement, reversible causes eclampsia embolism haemorrhage, perimortem caesarean timing maternal resuscitation priority.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Hs",
+      "Hypoxia, volume, potassium, temperature"
+     ],
+     [
+      "Ts",
+      "Tamponade, toxins, tension, thrombosis"
+     ],
+     [
+      "Tests",
+      "Gas, glucose, ultrasound"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Airway ventilation** bag-mask oxygen, supraglottic airway or intubation experienced operator waveform capnography, ventilation rate avoid hyperventilation reducing venous return cerebral perfusion. End-tidal carbon dioxide quality compressions tube position ROSC abrupt rise. Gastric inflation aspiration suction, oxygen titration after ROSC normal saturation.",
+   "say": "Airway ventilation bag-mask oxygen, supraglottic airway or intubation experienced operator waveform capnography, ventilation rate avoid hyperventilation reducing venous return cerebral perfusion. End-tidal carbon dioxide quality compressions tube position ROSC abrupt rise. Gastric inflation aspiration suction, oxygen titration after ROSC normal saturation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Oxygenate ventilate"
+     },
+     {
+      "id": "b",
+      "label": "Capnography waveform"
+     },
+     {
+      "id": "c",
+      "label": "Compression quality"
+     },
+     {
+      "id": "d",
+      "label": "ROSC rise recognised"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Traumatic arrest** haemorrhage control, oxygenation, chest decompression tension physiology, pelvic binder, blood products, rapid surgery interventional radiology; compressions empty heart less effective, adrenaline secondary. Crystalloid excess dilutes clotting hypothermia acidosis coagulopathy. Resuscitative thoracotomy selected penetrating chest trauma recent signs life specialist centre.",
+   "say": "Traumatic arrest haemorrhage control, oxygenation, chest decompression tension physiology, pelvic binder, blood products, rapid surgery interventional radiology; compressions empty heart less effective, adrenaline secondary. Crystalloid excess dilutes clotting hypothermia acidosis coagulopathy. Resuscitative thoracotomy selected penetrating chest trauma recent signs life specialist centre.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Trauma priorities",
+     "points": [
+      "Stop bleeding, blood",
+      "Decompress chest, bind pelvis"
+     ]
+    },
+    "right": {
+     "title": "Avoid",
+     "points": [
+      "Crystalloid overload",
+      "Adrenaline alone delay"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Post-ROSC care** twelve-lead ECG reperfusion STEMI, oxygen saturation target normal, normocapnia, mean arterial pressure perfusion, glucose electrolytes, seizure treatment EEG, fever prevention targeted temperature, echocardiography cause. Neurological prognostication delayed seventy-two hours confounders cleared, family communication organ donation considerations if brain death pathways. Children weight-based defibrillation adrenaline fluids glucose, reversible hypoxia commonest cause, intraosseous access early paediatric arrest.",
+   "say": "Post-ROSC care twelve-lead ECG reperfusion STEMI, oxygen saturation target normal, normocapnia, mean arterial pressure perfusion, glucose electrolytes, seizure treatment EEG, fever prevention targeted temperature, echocardiography cause. Neurological prognostication delayed seventy-two hours confounders cleared, family communication organ donation considerations if brain death pathways. Children weight-based defibrillation adrenaline fluids glucose, reversible hypoxia commonest cause, intraosseous access early paediatric arrest.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "ROSC"
+     },
+     {
+      "id": "b",
+      "label": "ECG, reperfusion"
+     },
+     {
+      "id": "c",
+      "label": "Physiology targets"
+     },
+     {
+      "id": "d",
+      "label": "Delayed prognostication"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Decisions and survivors** valid DNACPR applicable decision respected while other care continues; doubt senior clarification. VF survivors cause evaluation coronary imaging rhythm inherited disease, ICD consideration no reversible cause, heart failure therapy psychological support driving licensing restrictions family screening where indicated. Escalation thresholds, senior review timing and clear documentation of response to treatment keep deteriorating patients visible to the whole team.",
+   "say": "Decisions and survivors valid DNACPR applicable decision respected while other care continues; doubt senior clarification. VF survivors cause evaluation coronary imaging rhythm inherited disease, ICD consideration no reversible cause, heart failure therapy psychological support driving licensing restrictions family screening where indicated. Escalation thresholds, senior review timing and clear documentation of response to treatment keep deteriorating patients visible to the whole team.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "DNACPR",
+      "Valid applicable respected"
+     ],
+     [
+      "Survivor",
+      "Cause, ICD assessment"
+     ],
+     [
+      "Recovery",
+      "Rehab, psychology, driving rules"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Team performance** closed-loop communication, compression quality feedback depth rate recoil interruptions, defibrillator charging safety, airway oxygenation, drug timing, reversible cause checklist, family presence supported, post-event debrief staff welfare. Simulation training equipment checks pads batteries suction oxygen airway trolley readiness determine real arrest performance. Debrief, family presence, staff welfare, equipment restocking and case review turn individual arrests into system learning and readiness.",
+   "say": "Team performance closed-loop communication, compression quality feedback depth rate recoil interruptions, defibrillator charging safety, airway oxygenation, drug timing, reversible cause checklist, family presence supported, post-event debrief staff welfare. Simulation training equipment checks pads batteries suction oxygen airway trolley readiness determine real arrest performance. Debrief, family presence, staff welfare, equipment restocking and case review turn individual arrests into system learning and readiness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Team",
+      "Roles, closed-loop communication"
+     ],
+     [
+      "Quality",
+      "Depth, rate, recoil, pauses"
+     ],
+     [
+      "After",
+      "Debrief, equipment, welfare"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Resuscitation Council UK Advanced Life Support guidance",
+  "European Resuscitation Council guidelines"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

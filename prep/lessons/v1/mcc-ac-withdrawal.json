@@ -1,0 +1,281 @@
+{
+ "v": 1,
+ "module": "mcc-ac-withdrawal",
+ "subject": "mcc-acute-care",
+ "title": "Alcohol and Drug Withdrawal",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Alcohol withdrawal physiology** chronic GABA enhancement downregulation glutamate upregulation; cessation tremor sweating tachycardia anxiety nausea insomnia seizures delirium tremens. Assess dependence quantity last drink previous seizures delirium, comorbidity infection electrolytes glucose, CIWA severity, thiamine nutrition, safeguarding, alcohol care team referral. Blood glucose, electrolytes, liver function, clotting, full blood count, infection screen and ECG baseline guide detox safety.",
+   "say": "Alcohol withdrawal physiology chronic GABA enhancement downregulation glutamate upregulation; cessation tremor sweating tachycardia anxiety nausea insomnia seizures delirium tremens. Assess dependence quantity last drink previous seizures delirium, comorbidity infection electrolytes glucose, CIWA severity, thiamine nutrition, safeguarding, alcohol care team referral. Blood glucose, electrolytes, liver function, clotting, full blood count, infection screen and ECG baseline guide detox safety.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Early",
+      "Tremor, sweating, tachycardia"
+     ],
+     [
+      "Severe",
+      "Seizures, delirium tremens"
+     ],
+     [
+      "Assess",
+      "Last drink, history, electrolytes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Benzodiazepine regimen** symptom-triggered or fixed reducing chlordiazepoxide, lorazepam hepatic impairment elderly shorter glucuronidation no active metabolites. Adequate loading high-risk previous seizures delirium, monitored setting, avoid oversedation respiratory depression falls. Antipsychotics lower seizure threshold do not prevent withdrawal; beta-blockers mask signs only adjunct specialist.",
+   "say": "Benzodiazepine regimen symptom-triggered or fixed reducing chlordiazepoxide, lorazepam hepatic impairment elderly shorter glucuronidation no active metabolites. Adequate loading high-risk previous seizures delirium, monitored setting, avoid oversedation respiratory depression falls. Antipsychotics lower seizure threshold do not prevent withdrawal; beta-blockers mask signs only adjunct specialist.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Assess severity"
+     },
+     {
+      "id": "b",
+      "label": "Benzodiazepine regimen"
+     },
+     {
+      "id": "c",
+      "label": "Monitor sedation vitals"
+     },
+     {
+      "id": "d",
+      "label": "Taper, relapse plan"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Wernicke encephalopathy** thiamine deficiency confusion ataxia ophthalmoplegia nystagmus triad often incomplete, vomiting malnutrition. Immediate parenteral thiamine before or with glucose, continue days, electrolytes magnesium phosphate potassium nutrition dietitian. Delay causes irreversible Korsakoff amnesia confabulation. Oral thiamine inadequate suspected Wernicke or high-risk malnourished.",
+   "say": "Wernicke encephalopathy thiamine deficiency confusion ataxia ophthalmoplegia nystagmus triad often incomplete, vomiting malnutrition. Immediate parenteral thiamine before or with glucose, continue days, electrolytes magnesium phosphate potassium nutrition dietitian. Delay causes irreversible Korsakoff amnesia confabulation. Oral thiamine inadequate suspected Wernicke or high-risk malnourished.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Wernicke",
+     "points": [
+      "Confusion, ataxia, eye signs",
+      "Parenteral thiamine now"
+     ]
+    },
+    "right": {
+     "title": "Korsakoff",
+     "points": [
+      "Chronic amnesia",
+      "Prevention by early treatment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Delirium tremens** two to four days abstinence delirium hallucinations fever autonomic storm hypertension tachycardia, mortality untreated. High-dependency monitoring benzodiazepines escalating, fluids electrolytes thiamine infection search, phenobarbital propofol refractory critical care. Alcoholic hallucinosis clear consciousness vitals near normal distinguishes, sepsis precipitates coexists. Capacity consent, mental health depression anxiety trauma suicide risk, safeguarding children domestic abuse housing support assessed.",
+   "say": "Delirium tremens two to four days abstinence delirium hallucinations fever autonomic storm hypertension tachycardia, mortality untreated. High-dependency monitoring benzodiazepines escalating, fluids electrolytes thiamine infection search, phenobarbital propofol refractory critical care. Alcoholic hallucinosis clear consciousness vitals near normal distinguishes, sepsis precipitates coexists. Capacity consent, mental health depression anxiety trauma suicide risk, safeguarding children domestic abuse housing support assessed.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Day two to four"
+     },
+     {
+      "id": "b",
+      "label": "Delirium autonomic storm"
+     },
+     {
+      "id": "c",
+      "label": "HDU benzodiazepines"
+     },
+     {
+      "id": "d",
+      "label": "Exclude sepsis"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Withdrawal seizures** twelve to forty-eight hours generalised cortical hyperexcitability predict delirium, benzodiazepine prevention treatment, phenytoin ineffective alcohol withdrawal. Assess head injury glucose electrolytes infection other substances, driving notification, monitored detox alcohol service. Long-term antiseizure medicine not automatic single provoked withdrawal seizure specialist review.",
+   "say": "Withdrawal seizures twelve to forty-eight hours generalised cortical hyperexcitability predict delirium, benzodiazepine prevention treatment, phenytoin ineffective alcohol withdrawal. Assess head injury glucose electrolytes infection other substances, driving notification, monitored detox alcohol service. Long-term antiseizure medicine not automatic single provoked withdrawal seizure specialist review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Timing",
+      "12 to 48 hours"
+     ],
+     [
+      "Treatment",
+      "Benzodiazepine, thiamine"
+     ],
+     [
+      "Avoid",
+      "Phenytoin reliance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Relapse prevention** detox alone does not cure dependence: acamprosate abstinence craving, naltrexone heavy drinking reward liver opioid considerations, disulfiram supervised deterrent consent cardiac hepatic screening, psychosocial mutual aid family housing employment. Liver monitoring nutrition vaccination cancer cardiovascular risk, naloxone opioid co-use harm reduction.",
+   "say": "Relapse prevention detox alone does not cure dependence: acamprosate abstinence craving, naltrexone heavy drinking reward liver opioid considerations, disulfiram supervised deterrent consent cardiac hepatic screening, psychosocial mutual aid family housing employment. Liver monitoring nutrition vaccination cancer cardiovascular risk, naloxone opioid co-use harm reduction.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Medicines",
+     "points": [
+      "Acamprosate, naltrexone",
+      "Disulfiram selected supervised"
+     ]
+    },
+    "right": {
+     "title": "Recovery",
+     "points": [
+      "Psychosocial support",
+      "Relapse plan, follow-up"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Opioid withdrawal** dilated pupils piloerection diarrhoea cramps yawning craving distressing rarely life-threatening adults, methadone buprenorphine substitution specialist stabilises receptors reduces illicit use mortality. Naloxone precipitates withdrawal, benzodiazepines sedation overdose risk. Pregnancy neonatal abstinence specialist, pain management tolerance hyperalgesia perioperative planning. Relapse is learning point not failure; rapid re-engagement, prescription review, mutual aid, family therapy improve recovery.",
+   "say": "Opioid withdrawal dilated pupils piloerection diarrhoea cramps yawning craving distressing rarely life-threatening adults, methadone buprenorphine substitution specialist stabilises receptors reduces illicit use mortality. Naloxone precipitates withdrawal, benzodiazepines sedation overdose risk. Pregnancy neonatal abstinence specialist, pain management tolerance hyperalgesia perioperative planning. Relapse is learning point not failure; rapid re-engagement, prescription review, mutual aid, family therapy improve recovery.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Withdrawal recognised"
+     },
+     {
+      "id": "b",
+      "label": "Substitution assessed"
+     },
+     {
+      "id": "c",
+      "label": "Symptomatic support"
+     },
+     {
+      "id": "d",
+      "label": "Addiction service engagement"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Benzodiazepine withdrawal** abrupt cessation anxiety insomnia tremor perceptual disturbance seizures fatal, reinstate equivalent long-acting taper slowly specialist psychological support seizure precautions. Alcohol cross-tolerance uncontrolled substitution dangerous. Z-drugs barbiturates similar dependence, pregnancy neonatal withdrawal, driving cognition falls elderly deprescribing gradual shared plan. Escalation thresholds, senior review timing and clear documentation of response to treatment keep deteriorating patients visible to the whole team.",
+   "say": "Benzodiazepine withdrawal abrupt cessation anxiety insomnia tremor perceptual disturbance seizures fatal, reinstate equivalent long-acting taper slowly specialist psychological support seizure precautions. Alcohol cross-tolerance uncontrolled substitution dangerous. Z-drugs barbiturates similar dependence, pregnancy neonatal withdrawal, driving cognition falls elderly deprescribing gradual shared plan. Escalation thresholds, senior review timing and clear documentation of response to treatment keep deteriorating patients visible to the whole team.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Abrupt stop",
+      "Seizure risk"
+     ],
+     [
+      "Stabilise",
+      "Equivalent long-acting agent"
+     ],
+     [
+      "Taper",
+      "Slow, supported, monitored"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nutrition and comorbidity** refeeding phosphate potassium magnesium thiamine dietitian, liver disease varices encephalopathy ascites, pancreatitis gastritis bleeding, cardiomyopathy hypertension diabetes, infection pneumonia tuberculosis, mental health suicide trauma safeguarding housing benefits. Vaccination hepatitis HIV testing sexual health, cancer screening, primary care alcohol care team continuity. Continuity primary care, alcohol care team, mental health, housing and family support determines whether detox becomes sustained recovery.",
+   "say": "Nutrition and comorbidity refeeding phosphate potassium magnesium thiamine dietitian, liver disease varices encephalopathy ascites, pancreatitis gastritis bleeding, cardiomyopathy hypertension diabetes, infection pneumonia tuberculosis, mental health suicide trauma safeguarding housing benefits. Vaccination hepatitis HIV testing sexual health, cancer screening, primary care alcohol care team continuity. Continuity primary care, alcohol care team, mental health, housing and family support determines whether detox becomes sustained recovery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Nutrition",
+      "Refeeding electrolytes, thiamine"
+     ],
+     [
+      "Organs",
+      "Liver, pancreas, heart, brain"
+     ],
+     [
+      "Continuity",
+      "GP, alcohol team, housing"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG115 Alcohol-use disorders",
+  "SIGN guidance on alcohol dependence"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

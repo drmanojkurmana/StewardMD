@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-af",
+ "subject": "adult-health-medicine",
+ "title": "Atrial Fibrillation and Stroke Prevention",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Atrial fibrillation** is disorganised atrial activity with irregular ventricular response, caused by hypertension, valve disease, heart failure, thyrotoxicosis, alcohol and ageing. Confirm with ECG showing absent P waves and irregularly irregular QRS. Assess symptoms, rate, blood pressure, heart failure, thyroid function, electrolytes and echocardiography for structural disease before choosing rate or rhythm strategy. In examinations, link atrial fibrillation to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Atrial fibrillation is disorganised atrial activity with irregular ventricular response, caused by hypertension, valve disease, heart failure, thyrotoxicosis, alcohol and ageing. Confirm with ECG showing absent P waves and irregularly irregular QRS. Assess symptoms, rate, blood pressure, heart failure, thyroid function, electrolytes and echocardiography for structural disease before choosing rate or rhythm strategy. In examinations, link atrial fibrillation to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Confirm",
+      "ECG irregularly irregular"
+     ],
+     [
+      "Assess",
+      "Rate, BP, heart failure"
+     ],
+     [
+      "Investigate",
+      "Thyroid, echo, electrolytes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Stroke prevention** uses CHA2DS2-VASc: heart failure, hypertension, age, diabetes, prior stroke, vascular disease and sex category. Anticoagulate most patients scoring two or more, individualise score one, and do not use aspirin for AF stroke prevention. Direct oral anticoagulants are preferred in non-valvular AF; warfarin remains mandatory for mechanical valves or moderate-severe mitral stenosis. Clinically, stroke prevention should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Stroke prevention uses CHA2DS2-VASc: heart failure, hypertension, age, diabetes, prior stroke, vascular disease and sex category. Anticoagulate most patients scoring two or more, individualise score one, and do not use aspirin for AF stroke prevention. Direct oral anticoagulants are preferred in non-valvular AF; warfarin remains mandatory for mechanical valves or moderate-severe mitral stenosis. Clinically, stroke prevention should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Score"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Warfarin"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bleeding risk** scores such as HAS-BLED identify modifiable factors rather than reasons to withhold anticoagulation. Control hypertension, reduce alcohol, stop unnecessary antiplatelets or NSAIDs, correct anaemia and ensure correct DOAC dosing by age, weight and renal function. Under-dosing increases stroke without proven safety benefit, while interacting drugs need review at every prescription change. Remember that bleeding risk decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Bleeding risk scores such as HAS-BLED identify modifiable factors rather than reasons to withhold anticoagulation. Control hypertension, reduce alcohol, stop unnecessary antiplatelets or NSAIDs, correct anaemia and ensure correct DOAC dosing by age, weight and renal function. Under-dosing increases stroke without proven safety benefit, while interacting drugs need review at every prescription change. Remember that bleeding risk decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Modify",
+     "points": [
+      "BP, alcohol, NSAIDs",
+      "Age, weight, creatinine"
+     ]
+    },
+    "right": {
+     "title": "Avoid",
+     "points": [
+      "Unlicensed dose reduction"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Rate control** aims symptom relief, usually resting rate below 110 if asymptomatic with preserved function, tighter if symptoms or tachycardia-mediated cardiomyopathy. Beta-blockers or non-dihydropyridine calcium blockers suit many patients, but calcium blockers harm reduced ejection fraction. Digoxin helps sedentary or hypotensive heart failure patients, with renal, potassium and level vigilance for toxicity. The practical pearl is recognising rate control early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Rate control aims symptom relief, usually resting rate below 110 if asymptomatic with preserved function, tighter if symptoms or tachycardia-mediated cardiomyopathy. Beta-blockers or non-dihydropyridine calcium blockers suit many patients, but calcium blockers harm reduced ejection fraction. Digoxin helps sedentary or hypotensive heart failure patients, with renal, potassium and level vigilance for toxicity. The practical pearl is recognising rate control early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Target",
+      "Symptoms and function"
+     ],
+     [
+      "HFrEF",
+      "Avoid verapamil/diltiazem"
+     ],
+     [
+      "Digoxin",
+      "Monitor level, potassium"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Rhythm control** suits symptomatic, younger, recent-onset or heart failure patients where sinus rhythm may improve outcomes. Options include cardioversion, antiarrhythmic drugs chosen by structural heart disease, and catheter ablation pulmonary vein isolation. Flecainide requires structurally normal heart; amiodarone is effective but organ toxicity limits long-term use, especially thyroid, lung, liver and eyes. In examinations, link rhythm control to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Rhythm control suits symptomatic, younger, recent-onset or heart failure patients where sinus rhythm may improve outcomes. Options include cardioversion, antiarrhythmic drugs chosen by structural heart disease, and catheter ablation pulmonary vein isolation. Flecainide requires structurally normal heart; amiodarone is effective but organ toxicity limits long-term use, especially thyroid, lung, liver and eyes. In examinations, link rhythm control to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Select"
+     },
+     {
+      "id": "b",
+      "label": "Ablation"
+     },
+     {
+      "id": "c",
+      "label": "Drugs"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardioversion** requires thromboembolism planning because atrial stunning can dislodge thrombus. If AF duration exceeds forty-eight hours or unknown, anticoagulate three weeks or exclude thrombus transoesophageally before cardioversion, then anticoagulate at least four weeks. Long-term anticoagulation follows stroke risk, not apparent rhythm success, because asymptomatic recurrence is common after ablation or drugs. Clinically, cardioversion should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Cardioversion requires thromboembolism planning because atrial stunning can dislodge thrombus. If AF duration exceeds forty-eight hours or unknown, anticoagulate three weeks or exclude thrombus transoesophageally before cardioversion, then anticoagulate at least four weeks. Long-term anticoagulation follows stroke risk, not apparent rhythm success, because asymptomatic recurrence is common after ablation or drugs. Clinically, cardioversion should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Before",
+     "points": [
+      "3 weeks or TOE",
+      "At least 4 weeks"
+     ]
+    },
+    "right": {
+     "title": "Long term",
+     "points": [
+      "By CHA2DS2-VASc"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Unstable AF** with hypotension, ischaemia, pulmonary oedema or reduced consciousness needs urgent synchronised DC cardioversion with sedation, not slow oral rate drugs. Stable rapid AF needs precipitant search: sepsis, thyrotoxicosis, pulmonary embolism, electrolytes, alcohol withdrawal and decompensated heart failure. Treating drivers often slows rate more safely than escalating AV nodal blockade alone. Remember that unstable af decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Unstable AF with hypotension, ischaemia, pulmonary oedema or reduced consciousness needs urgent synchronised DC cardioversion with sedation, not slow oral rate drugs. Stable rapid AF needs precipitant search: sepsis, thyrotoxicosis, pulmonary embolism, electrolytes, alcohol withdrawal and decompensated heart failure. Treating drivers often slows rate more safely than escalating AV nodal blockade alone. Remember that unstable af decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Unstable",
+      "Synchronised cardioversion"
+     ],
+     [
+      "Stable",
+      "Find precipitant"
+     ],
+     [
+      "Drivers",
+      "Sepsis, thyroid, PE"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Integrated care** follows ABC: anticoagulation, better symptom control, comorbidity optimisation. Weight loss, blood pressure, diabetes, sleep apnoea, alcohol reduction and exercise reduce AF burden and ablation recurrence. Review anticoagulant adherence, renal function, bleeding, rate, symptoms and patient preference regularly, because AF is chronic disease with changing stroke, bleeding and rhythm priorities. The practical pearl is recognising integrated care early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Integrated care follows ABC: anticoagulation, better symptom control, comorbidity optimisation. Weight loss, blood pressure, diabetes, sleep apnoea, alcohol reduction and exercise reduce AF burden and ablation recurrence. Review anticoagulant adherence, renal function, bleeding, rate, symptoms and patient preference regularly, because AF is chronic disease with changing stroke, bleeding and rhythm priorities. The practical pearl is recognising integrated care early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "label": "B"
+     },
+     {
+      "id": "c",
+      "label": "C"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC atrial fibrillation guideline",
+  "NICE NG196 atrial fibrillation"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

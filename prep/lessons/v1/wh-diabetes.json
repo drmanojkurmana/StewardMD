@@ -1,0 +1,256 @@
+{
+ "v": 1,
+ "module": "wh-diabetes",
+ "subject": "womens-health",
+ "title": "Diabetes in Pregnancy",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Diabetes in pregnancy** includes pre-existing type 1 or type 2 diabetes and gestational diabetes first recognised in pregnancy. Maternal hyperglycaemia crosses the placenta, driving fetal insulin secretion, overgrowth and stillbirth risk. Tight but safe glucose control, fetal surveillance and planned delivery timing are the pillars that have transformed outcomes for mother and baby.",
+   "say": "Diabetes in pregnancy includes pre-existing type 1 or type 2 diabetes and gestational diabetes first recognised in pregnancy. Maternal hyperglycaemia crosses the placenta, driving fetal insulin secretion, overgrowth and stillbirth risk. Tight but safe glucose control, fetal surveillance and planned delivery timing are the pillars that have transformed outcomes for mother and baby.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Type",
+     "Timing"
+    ],
+    "rows": [
+     [
+      "Pre-existing",
+      "Before pregnancy"
+     ],
+     [
+      "Gestational",
+      "First recognised in pregnancy"
+     ],
+     [
+      "Shared risk",
+      "Fetal overgrowth, stillbirth"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Preconception care** for pre-existing diabetes optimises HbA1c before conception, because first-trimester hyperglycaemia causes congenital anomalies, especially cardiac and neural tube defects. High-dose folic acid, stopping ACE inhibitors and statins, retinal and renal assessment, and contraception until control improves are essential. Unplanned pregnancy with poor control needs urgent specialist referral, not blame.",
+   "say": "Preconception care for pre-existing diabetes optimises HbA1c before conception, because first-trimester hyperglycaemia causes congenital anomalies, especially cardiac and neural tube defects. High-dose folic acid, stopping ACE inhibitors and statins, retinal and renal assessment, and contraception until control improves are essential. Unplanned pregnancy with poor control needs urgent specialist referral, not blame.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Optimise HbA1c"
+     },
+     {
+      "id": "b",
+      "label": "High-dose folate"
+     },
+     {
+      "id": "c",
+      "label": "Stop fetotoxic drugs"
+     },
+     {
+      "id": "d",
+      "label": "Eye and kidney checks"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Gestational diabetes** is diagnosed by oral glucose tolerance testing using pregnancy-specific thresholds lower than non-pregnant diabetes criteria, because fetal risk rises with maternal glycaemia. Risk factors include obesity, previous gestational diabetes, family history and certain ethnicities. Diagnosis triggers dietary therapy, glucose self-monitoring, growth scans and escalation to metformin or insulin if targets are missed.",
+   "say": "Gestational diabetes is diagnosed by oral glucose tolerance testing using pregnancy-specific thresholds lower than non-pregnant diabetes criteria, because fetal risk rises with maternal glycaemia. Risk factors include obesity, previous gestational diabetes, family history and certain ethnicities. Diagnosis triggers dietary therapy, glucose self-monitoring, growth scans and escalation to metformin or insulin if targets are missed.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Targets met",
+     "points": [
+      "Diet and monitoring",
+      "Growth surveillance"
+     ]
+    },
+    "right": {
+     "title": "Targets missed",
+     "points": [
+      "Add metformin or insulin",
+      "Closer fetal surveillance"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Fetal surveillance** tracks growth acceleration, polyhydramnios and wellbeing. Macrosomia raises shoulder dystocia and birth injury risk, while placental dysfunction in pre-existing diabetes can also restrict growth. Serial scans, umbilical Doppler where indicated, and delivery planning usually by thirty-eight to thirty-nine weeks in pre-existing diabetes balance stillbirth risk against prematurity and intervention burdens.",
+   "say": "Fetal surveillance tracks growth acceleration, polyhydramnios and wellbeing. Macrosomia raises shoulder dystocia and birth injury risk, while placental dysfunction in pre-existing diabetes can also restrict growth. Serial scans, umbilical Doppler where indicated, and delivery planning usually by thirty-eight to thirty-nine weeks in pre-existing diabetes balance stillbirth risk against prematurity and intervention burdens.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Finding",
+     "Concern"
+    ],
+    "rows": [
+     [
+      "Accelerated growth",
+      "Shoulder dystocia"
+     ],
+     [
+      "Polyhydramnios",
+      "Preterm labour, malpresentation"
+     ],
+     [
+      "Growth restriction",
+      "Placental dysfunction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Intrapartum care** maintains maternal glucose in target range, because intrapartum hyperglycaemia drives neonatal hypoglycaemia. Women with type 1 diabetes usually need variable-rate insulin infusion with dextrose fluids and hourly monitoring, especially if vomiting or ketotic. Ketoacidosis in pregnancy occurs at lower glucose levels and threatens the fetus, demanding urgent joint obstetric and diabetes care.",
+   "say": "Intrapartum care maintains maternal glucose in target range, because intrapartum hyperglycaemia drives neonatal hypoglycaemia. Women with type 1 diabetes usually need variable-rate insulin infusion with dextrose fluids and hourly monitoring, especially if vomiting or ketotic. Ketoacidosis in pregnancy occurs at lower glucose levels and threatens the fetus, demanding urgent joint obstetric and diabetes care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Labour begins"
+     },
+     {
+      "id": "b",
+      "label": "Hourly glucose checks"
+     },
+     {
+      "id": "c",
+      "label": "Insulin infusion if needed"
+     },
+     {
+      "id": "d",
+      "label": "Watch ketones closely"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**The newborn** of a diabetic mother risks hyperinsulinaemic hypoglycaemia once cord clamping removes maternal glucose supply. Early feeding, glucose monitoring and buccal dextrose gel or intravenous glucose by protocol prevent seizures and brain injury. Jitteriness with low glucose is symptomatic hypoglycaemia needing treatment and neonatal team involvement, never discharge home for observation.",
+   "say": "The newborn of a diabetic mother risks hyperinsulinaemic hypoglycaemia once cord clamping removes maternal glucose supply. Early feeding, glucose monitoring and buccal dextrose gel or intravenous glucose by protocol prevent seizures and brain injury. Jitteriness with low glucose is symptomatic hypoglycaemia needing treatment and neonatal team involvement, never discharge home for observation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Stable baby",
+     "points": [
+      "Early feeding",
+      "Glucose monitoring"
+     ]
+    },
+    "right": {
+     "title": "Hypoglycaemic baby",
+     "points": [
+      "Dextrose gel or IV glucose",
+      "Neonatal team care"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Postpartum follow-up** matters because gestational diabetes marks high future type 2 diabetes risk. Glucose testing after delivery, annual screening thereafter, weight and lifestyle support, and planning future pregnancies with early testing prevent or delay diabetes. Women with pre-existing diabetes need insulin dose reduction after birth, contraception advice and retinal follow-up, since retinopathy can progress postpartum.",
+   "say": "Postpartum follow-up matters because gestational diabetes marks high future type 2 diabetes risk. Glucose testing after delivery, annual screening thereafter, weight and lifestyle support, and planning future pregnancies with early testing prevent or delay diabetes. Women with pre-existing diabetes need insulin dose reduction after birth, contraception advice and retinal follow-up, since retinopathy can progress postpartum.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "After birth",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Gestational diabetes",
+      "Postpartum test, annual screening"
+     ],
+     [
+      "Pre-existing diabetes",
+      "Reduce insulin, eye follow-up"
+     ],
+     [
+      "Future pregnancy",
+      "Early testing, preconception care"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Counselling** should be honest and non-judgemental. Explain why glucose targets are tighter in pregnancy, that medication escalation reflects placental hormones rather than personal failure, and that surveillance and planned birth protect the baby. Shared decision-making about induction, caesarean for suspected macrosomia, and place of birth respects autonomy within safety boundaries agreed with specialist teams.",
+   "say": "Counselling should be honest and non-judgemental. Explain why glucose targets are tighter in pregnancy, that medication escalation reflects placental hormones rather than personal failure, and that surveillance and planned birth protect the baby. Shared decision-making about induction, caesarean for suspected macrosomia, and place of birth respects autonomy within safety boundaries agreed with specialist teams.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Explain tighter targets"
+     },
+     {
+      "id": "b",
+      "label": "Escalation is not failure"
+     },
+     {
+      "id": "c",
+      "label": "Plan birth together"
+     },
+     {
+      "id": "d",
+      "label": "Protect mother and baby"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline on diabetes in pregnancy",
+  "RCOG guidance on diabetes in pregnancy"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

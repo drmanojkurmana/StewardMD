@@ -1,0 +1,259 @@
+{
+ "v": 1,
+ "module": "mh-personality",
+ "subject": "mental-health",
+ "title": "Personality Disorders: Patterns and Care",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Personality disorder** is an enduring, pervasive pattern of inner experience and behaviour deviating from cultural expectations, beginning by adolescence or early adulthood and causing distress or impairment. Diagnosis needs longitudinal history, not a single crisis presentation, and assessment of trauma, neurodevelopmental disorders, substance use, mood, psychosis and risk to self and others.",
+   "say": "Personality disorder is an enduring, pervasive pattern of inner experience and behaviour deviating from cultural expectations, beginning by adolescence or early adulthood and causing distress or impairment. Diagnosis needs longitudinal history, not a single crisis presentation, and assessment of trauma, neurodevelopmental disorders, substance use, mood, psychosis and risk to self and others.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Enduring pattern"
+     },
+     {
+      "id": "b",
+      "label": "Pervasive across contexts"
+     },
+     {
+      "id": "c",
+      "label": "Distress or impairment"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Borderline personality disorder** features abandonment fears, unstable relationships and self-image, impulsivity, recurrent self-harm, chronic emptiness and intense anger. Dialectical behaviour therapy teaches emotion regulation and distress tolerance; mentalisation-based treatment improves understanding of mental states in self and others. Medication treats comorbid depression, anxiety or psychosis, not core personality traits.",
+   "say": "Borderline personality disorder features abandonment fears, unstable relationships and self-image, impulsivity, recurrent self-harm, chronic emptiness and intense anger. Dialectical behaviour therapy teaches emotion regulation and distress tolerance; mentalisation-based treatment improves understanding of mental states in self and others. Medication treats comorbid depression, anxiety or psychosis, not core personality traits.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core",
+      "Abandonment fear, emptiness"
+     ],
+     [
+      "Behaviour",
+      "Impulsivity, self-harm"
+     ],
+     [
+      "Therapy",
+      "DBT, mentalisation-based"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Crisis care** in borderline personality disorder balances validation with consistency. Every self-harm presentation needs respectful risk assessment because suicide risk is elevated, especially with depression, substance use and recent loss. Brief admissions can reinforce crisis behaviour; collaborative safety planning, crisis support, treating comorbidity and evidence-based therapy are preferred unless acute risk is unmanageable.",
+   "say": "Crisis care in borderline personality disorder balances validation with consistency. Every self-harm presentation needs respectful risk assessment because suicide risk is elevated, especially with depression, substance use and recent loss. Brief admissions can reinforce crisis behaviour; collaborative safety planning, crisis support, treating comorbidity and evidence-based therapy are preferred unless acute risk is unmanageable.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Helpful crisis care",
+     "points": [
+      "Safety plan, DBT skills",
+      "Consistent team response"
+     ]
+    },
+    "right": {
+     "title": "Unhelpful responses",
+     "points": [
+      "Dismiss as manipulative",
+      "Indefinite admission on demand"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Antisocial personality disorder** is disregard for rights of others since age fifteen, with deceit, impulsivity, aggression, irresponsibility and lack of remorse, plus conduct disorder evidence before fifteen. Assessment covers risk to others, substance use, trauma and treatable comorbidity; interventions focus on offending behaviour, anger, social functioning and clear boundaries within services.",
+   "say": "Antisocial personality disorder is disregard for rights of others since age fifteen, with deceit, impulsivity, aggression, irresponsibility and lack of remorse, plus conduct disorder evidence before fifteen. Assessment covers risk to others, substance use, trauma and treatable comorbidity; interventions focus on offending behaviour, anger, social functioning and clear boundaries within services.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Conduct disorder before 15"
+     },
+     {
+      "id": "b",
+      "label": "Adult antisocial pattern"
+     },
+     {
+      "id": "c",
+      "label": "Risk, boundaries, comorbidity"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Obsessive-compulsive personality** is perfectionism, orderliness, control and rigidity impairing flexibility and relationships, usually ego-syntonic, seen by the person as correct. This differs from obsessive-compulsive disorder, where intrusive unwanted obsessions and compulsions cause distress and are recognised as excessive. Psychotherapy addresses perfectionism; SSRIs treat OCD, not core personality traits.",
+   "say": "Obsessive-compulsive personality is perfectionism, orderliness, control and rigidity impairing flexibility and relationships, usually ego-syntonic, seen by the person as correct. This differs from obsessive-compulsive disorder, where intrusive unwanted obsessions and compulsions cause distress and are recognised as excessive. Psychotherapy addresses perfectionism; SSRIs treat OCD, not core personality traits.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "OC personality",
+     "points": [
+      "Ego-syntonic perfectionism",
+      "Rigidity, control"
+     ]
+    },
+    "right": {
+     "title": "OCD",
+     "points": [
+      "Intrusive obsessions",
+      "Compulsions to neutralise"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Avoidant, schizoid and dependent patterns** differ in social motivation. Avoidant people long for friendship but fear criticism and inadequacy; schizoid people prefer solitude with emotional detachment; dependent people cling to others for decisions and fear separation. Matching therapy to pattern, treating social anxiety or depression and graded exposure improve functioning.",
+   "say": "Avoidant, schizoid and dependent patterns differ in social motivation. Avoidant people long for friendship but fear criticism and inadequacy; schizoid people prefer solitude with emotional detachment; dependent people cling to others for decisions and fear separation. Matching therapy to pattern, treating social anxiety or depression and graded exposure improve functioning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Avoidant",
+      "Wants contact, fears rejection"
+     ],
+     [
+      "Schizoid",
+      "Prefers solitude, detached"
+     ],
+     [
+      "Dependent",
+      "Clings, fears separation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Team splitting** occurs when complex patients evoke rescuing responses in some clinicians and rejecting responses in others, especially with substance use and repeated emergency attendance. A shared formulation, consistent care plan, clear prescribing boundaries, de-escalation approach and risk management communicated respectfully reduce escalation while still assessing medical emergencies, withdrawal and suicide or violence risk.",
+   "say": "Team splitting occurs when complex patients evoke rescuing responses in some clinicians and rejecting responses in others, especially with substance use and repeated emergency attendance. A shared formulation, consistent care plan, clear prescribing boundaries, de-escalation approach and risk management communicated respectfully reduce escalation while still assessing medical emergencies, withdrawal and suicide or violence risk.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Shared formulation"
+     },
+     {
+      "id": "b",
+      "label": "Consistent boundaries"
+     },
+     {
+      "id": "c",
+      "label": "De-escalate, assess risk"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Engagement** with paranoid traits needs transparency, consistency, choice and involving trusted contacts, because confrontation escalates fear. Chest pain or other physical symptoms still need capacity assessment for refusal, clear risk explanation and safety netting. Mental Health Act detention requires mental disorder criteria and risk, not personality traits alone.",
+   "say": "Engagement with paranoid traits needs transparency, consistency, choice and involving trusted contacts, because confrontation escalates fear. Chest pain or other physical symptoms still need capacity assessment for refusal, clear risk explanation and safety netting. Mental Health Act detention requires mental disorder criteria and risk, not personality traits alone.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Build trust",
+     "points": [
+      "Transparent, consistent",
+      "Trusted person involved"
+     ]
+    },
+    "right": {
+     "title": "Escalate fear",
+     "points": [
+      "Coercion, collusion",
+      "Dismiss physical symptoms"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Key pearls** are personality disorder is enduring and pervasive, borderline patterns respond to DBT or mentalisation-based therapy, crisis care needs consistency without dismissal or indefinite admission, antisocial diagnosis requires childhood conduct history, and obsessive-compulsive personality differs from OCD. Shared team formulation and boundaries reduce splitting and escalation. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "say": "Key pearls are personality disorder is enduring and pervasive, borderline patterns respond to DBT or mentalisation-based therapy, crisis care needs consistency without dismissal or indefinite admission, antisocial diagnosis requires childhood conduct history, and obsessive-compulsive personality differs from OCD. Shared team formulation and boundaries reduce splitting and escalation. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Longitudinal pattern"
+     },
+     {
+      "id": "b",
+      "label": "Formulate risks and needs"
+     },
+     {
+      "id": "c",
+      "label": "Consistent therapy and boundaries"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guidance on borderline and antisocial personality disorder",
+  "Maudsley Prescribing Guidelines in Psychiatry"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

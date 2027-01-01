@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-heart-failure",
+ "subject": "adult-health-medicine",
+ "title": "Heart Failure",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Heart failure** is syndrome breathlessness, fatigue, fluid retention from cardiac structural/functional abnormality, classified reduced, mildly reduced or preserved ejection fraction. BNP, ECG, echo, renal function, iron, thyroid and cause assessment distinguish ischaemia, hypertension, valve disease, arrhythmia, cardiomyopathy and infiltration. Congestion signs JVP, oedema, gallop, crackles guide diuresis and urgency. In examinations, link heart failure to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Heart failure is syndrome breathlessness, fatigue, fluid retention from cardiac structural/functional abnormality, classified reduced, mildly reduced or preserved ejection fraction. BNP, ECG, echo, renal function, iron, thyroid and cause assessment distinguish ischaemia, hypertension, valve disease, arrhythmia, cardiomyopathy and infiltration. Congestion signs JVP, oedema, gallop, crackles guide diuresis and urgency. In examinations, link heart failure to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Classify",
+      "Reduced, preserved EF"
+     ],
+     [
+      "Tests",
+      "BNP, ECG, echo"
+     ],
+     [
+      "Causes",
+      "Ischaemia, valve, rhythm"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**HFrEF therapy** four pillars reduce death/hospitalisation: ARNI or ACE inhibitor, evidence beta-blocker, mineralocorticoid antagonist and SGLT2 inhibitor, titrated BP, renal, potassium. Diuretics relieve congestion, iron replacement deficiency, vaccination, exercise rehabilitation and comorbidity control add benefit. Start low, uptitrate, manage hyperkalaemia/AKI by review rather than permanent cessation all therapy. Clinically, hfref therapy should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "HFrEF therapy four pillars reduce death/hospitalisation: ARNI or ACE inhibitor, evidence beta-blocker, mineralocorticoid antagonist and SGLT2 inhibitor, titrated BP, renal, potassium. Diuretics relieve congestion, iron replacement deficiency, vaccination, exercise rehabilitation and comorbidity control add benefit. Start low, uptitrate, manage hyperkalaemia/AKI by review rather than permanent cessation all therapy. Clinically, hfref therapy should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pillars"
+     },
+     {
+      "id": "b",
+      "label": "Monitor"
+     },
+     {
+      "id": "c",
+      "label": "Support"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Acute pulmonary oedema** presents hypoxia, orthopnoea, pink frothy sputum, gallop, hypertension or shock. Sit up, oxygen, IV loop diuretic, nitrate if hypertensive, non-invasive ventilation hypoxaemic/acidotic distress, treat ACS, arrhythmia, hypertension, infection or non-adherence. Fluids and acute beta-blockade worsen congestion/output; cardiogenic shock needs inotropes, revascularisation, mechanical support assessment ICU. Remember that acute pulmonary oedema decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Acute pulmonary oedema presents hypoxia, orthopnoea, pink frothy sputum, gallop, hypertension or shock. Sit up, oxygen, IV loop diuretic, nitrate if hypertensive, non-invasive ventilation hypoxaemic/acidotic distress, treat ACS, arrhythmia, hypertension, infection or non-adherence. Fluids and acute beta-blockade worsen congestion/output; cardiogenic shock needs inotropes, revascularisation, mechanical support assessment ICU. Remember that acute pulmonary oedema decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Treat",
+     "points": [
+      "Oxygen, diuretic, nitrate",
+      "NIV if hypoxaemic"
+     ]
+    },
+    "right": {
+     "title": "Shock",
+     "points": [
+      "Inotropes, MCS assessment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**HFpEF** has breathlessness, congestion, preserved EF, hypertension, obesity, diabetes, AF, kidney disease and diastolic dysfunction. SGLT2 inhibitors reduce hospitalisation; diuretics congestion, BP/AF rate, weight, exercise, ischaemia and amyloid exclusion selected. ARNI/MRA may help selected phenotypes, but comorbidity and congestion control dominate, no therapy simply normalises diastolic function. The practical pearl is recognising hfpef early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "HFpEF has breathlessness, congestion, preserved EF, hypertension, obesity, diabetes, AF, kidney disease and diastolic dysfunction. SGLT2 inhibitors reduce hospitalisation; diuretics congestion, BP/AF rate, weight, exercise, ischaemia and amyloid exclusion selected. ARNI/MRA may help selected phenotypes, but comorbidity and congestion control dominate, no therapy simply normalises diastolic function. The practical pearl is recognising hfpef early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Phenotype",
+      "HTN, obesity, AF"
+     ],
+     [
+      "Treat",
+      "SGLT2, diuretic, comorbidity"
+     ],
+     [
+      "Exclude",
+      "Amyloid selected"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Devices** ICD primary prevention persistent EF thirty-five or less despite optimal therapy, life expectancy and preference, reduces arrhythmic death. CRT resynchronises wide QRS especially LBBB, NYHA II-IV, improving symptoms, remodelling and mortality. Assess rhythm, QRS morphology, scar, frailty, infection risk and deactivation preferences advance planning, pacing burden and follow-up remote monitoring. In examinations, link devices to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Devices ICD primary prevention persistent EF thirty-five or less despite optimal therapy, life expectancy and preference, reduces arrhythmic death. CRT resynchronises wide QRS especially LBBB, NYHA II-IV, improving symptoms, remodelling and mortality. Assess rhythm, QRS morphology, scar, frailty, infection risk and deactivation preferences advance planning, pacing burden and follow-up remote monitoring. In examinations, link devices to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "ICD"
+     },
+     {
+      "id": "b",
+      "label": "CRT"
+     },
+     {
+      "id": "c",
+      "label": "Plan"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Valve disease** severe aortic stenosis syncope, angina, breathlessness needs Heart Team surgical or transcatheter replacement; drugs do not open calcified valve. Severe mitral regurgitation, endocarditis, prosthetic dysfunction cause acute HF murmurs, echo urgent. Murmur plus decompensation, fever, emboli or new regurgitation should never be attributed chronic HF without valve imaging. Clinically, valve disease should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Valve disease severe aortic stenosis syncope, angina, breathlessness needs Heart Team surgical or transcatheter replacement; drugs do not open calcified valve. Severe mitral regurgitation, endocarditis, prosthetic dysfunction cause acute HF murmurs, echo urgent. Murmur plus decompensation, fever, emboli or new regurgitation should never be attributed chronic HF without valve imaging. Clinically, valve disease should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Aortic stenosis",
+     "points": [
+      "Replacement Heart Team",
+      "Urgent echo, surgery assessment"
+     ]
+    },
+    "right": {
+     "title": "Endocarditis",
+     "points": [
+      "Fever, murmur, emboli"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Self-management** daily weights, salt/fluid awareness, action plan temporary diuretic increase, early team contact, NSAID avoidance, vaccination, smoking/alcohol and activity. Weight gain two kilograms days, orthopnoea, oedema or reduced exercise tolerance signals congestion before pulmonary oedema. Palliative parallel planning addresses symptoms, admissions ceilings, ICD deactivation and hospice/community support advanced disease. Remember that self-management decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Self-management daily weights, salt/fluid awareness, action plan temporary diuretic increase, early team contact, NSAID avoidance, vaccination, smoking/alcohol and activity. Weight gain two kilograms days, orthopnoea, oedema or reduced exercise tolerance signals congestion before pulmonary oedema. Palliative parallel planning addresses symptoms, admissions ceilings, ICD deactivation and hospice/community support advanced disease. Remember that self-management decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Monitor",
+      "Daily weights, symptoms"
+     ],
+     [
+      "Act",
+      "Diuretic plan, contact team"
+     ],
+     [
+      "Advanced",
+      "Palliative parallel planning"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardiorenal syndrome** congestion, low output, RAAS activation and diuretics interact kidney function. Worsening creatinine during decongestion may reflect haemoconcentration, but hypotension, oliguria, hyperkalaemia or nephrotoxins need review. Balanced decongestion, stop NSAIDs, adjust RAAS/MRA doses, treat iron/anaemia and avoid both persistent congestion and overdiuresis, each worsening renal prognosis. The practical pearl is recognising cardiorenal syndrome early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Cardiorenal syndrome congestion, low output, RAAS activation and diuretics interact kidney function. Worsening creatinine during decongestion may reflect haemoconcentration, but hypotension, oliguria, hyperkalaemia or nephrotoxins need review. Balanced decongestion, stop NSAIDs, adjust RAAS/MRA doses, treat iron/anaemia and avoid both persistent congestion and overdiuresis, each worsening renal prognosis. The practical pearl is recognising cardiorenal syndrome early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Balance"
+     },
+     {
+      "id": "b",
+      "label": "Review"
+     },
+     {
+      "id": "c",
+      "label": "Avoid"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC heart failure guideline",
+  "NICE NG106 chronic heart failure"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

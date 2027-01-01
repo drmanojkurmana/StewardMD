@@ -1,0 +1,242 @@
+{
+ "v": 1,
+ "module": "wh-antenatal",
+ "subject": "womens-health",
+ "title": "Antenatal Care and Screening",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Antenatal care** aims to detect risk early, screen for conditions where intervention helps, and support informed choices throughout pregnancy. Booking ideally occurs by ten weeks, establishing gestation, medical and obstetric history, medicines, allergies, social context and safeguarding needs. Blood pressure, urine, body mass index and blood tests create the baseline against which later change is judged.",
+   "say": "Antenatal care aims to detect risk early, screen for conditions where intervention helps, and support informed choices throughout pregnancy. Booking ideally occurs by ten weeks, establishing gestation, medical and obstetric history, medicines, allergies, social context and safeguarding needs. Blood pressure, urine, body mass index and blood tests create the baseline against which later change is judged.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Booking element",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "History",
+      "Risk stratification"
+     ],
+     [
+      "BP and urine",
+      "Pre-eclampsia baseline"
+     ],
+     [
+      "Blood tests",
+      "Anaemia, infection, blood group"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Screening for Down syndrome** is offered, never imposed, with counselling about detection and false-positive rates. Combined testing at eleven to fourteen weeks uses nuchal translucency with serum markers; quadruple testing or cell-free DNA pathways follow local programmes. Screening estimates chance, diagnostic testing by chorionic villus sampling or amniocentesis confirms, carrying small miscarriage risks to discuss.",
+   "say": "Screening for Down syndrome is offered, never imposed, with counselling about detection and false-positive rates. Combined testing at eleven to fourteen weeks uses nuchal translucency with serum markers; quadruple testing or cell-free DNA pathways follow local programmes. Screening estimates chance, diagnostic testing by chorionic villus sampling or amniocentesis confirms, carrying small miscarriage risks to discuss.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Offer screening"
+     },
+     {
+      "id": "b",
+      "label": "Combined test 11-14 weeks"
+     },
+     {
+      "id": "c",
+      "label": "Higher chance result"
+     },
+     {
+      "id": "d",
+      "label": "Diagnostic test discussion"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**The anomaly scan** at eighteen to twenty-one weeks examines fetal anatomy, growth, placenta position and multiple pregnancy. Low-lying placenta usually migrates as the uterus grows, so third-trimester rescan decides persistence and delivery planning. Structural findings trigger fetal medicine referral, genetic counselling where relevant, and birth planning in a centre with appropriate neonatal support.",
+   "say": "The anomaly scan at eighteen to twenty-one weeks examines fetal anatomy, growth, placenta position and multiple pregnancy. Low-lying placenta usually migrates as the uterus grows, so third-trimester rescan decides persistence and delivery planning. Structural findings trigger fetal medicine referral, genetic counselling where relevant, and birth planning in a centre with appropriate neonatal support.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Scan finding",
+     "Next step"
+    ],
+    "rows": [
+     [
+      "Structural anomaly",
+      "Fetal medicine referral"
+     ],
+     [
+      "Low-lying placenta",
+      "Third-trimester rescan"
+     ],
+     [
+      "Growth concern",
+      "Serial growth surveillance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pre-eclampsia prevention** starts with risk assessment at booking. Previous pre-eclampsia, chronic hypertension, diabetes, renal or autoimmune disease and other factors prompt low-dose aspirin from twelve weeks taken in the evening. Blood pressure and urine surveillance at each visit, plus education about headache, visual change, epigastric pain and swelling, enable early detection of disease.",
+   "say": "Pre-eclampsia prevention starts with risk assessment at booking. Previous pre-eclampsia, chronic hypertension, diabetes, renal or autoimmune disease and other factors prompt low-dose aspirin from twelve weeks taken in the evening. Blood pressure and urine surveillance at each visit, plus education about headache, visual change, epigastric pain and swelling, enable early detection of disease.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Higher risk",
+     "points": [
+      "Previous pre-eclampsia",
+      "Chronic hypertension, diabetes"
+     ]
+    },
+    "right": {
+     "title": "Prevention",
+     "points": [
+      "Aspirin from 12 weeks",
+      "BP and urine surveillance"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Anaemia and infection screening** prevent avoidable harm. Iron deficiency is treated with oral iron, dietary advice and response checks, reserving intravenous iron for intolerance or severity. Screening for HIV, syphilis and hepatitis B enables treatment and neonatal prophylaxis. Asymptomatic bacteriuria is treated in pregnancy because ascending pyelonephritis threatens mother and fetus.",
+   "say": "Anaemia and infection screening prevent avoidable harm. Iron deficiency is treated with oral iron, dietary advice and response checks, reserving intravenous iron for intolerance or severity. Screening for HIV, syphilis and hepatitis B enables treatment and neonatal prophylaxis. Asymptomatic bacteriuria is treated in pregnancy because ascending pyelonephritis threatens mother and fetus.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Screen",
+     "Intervention"
+    ],
+    "rows": [
+     [
+      "Iron deficiency",
+      "Oral iron, recheck response"
+     ],
+     [
+      "HIV, syphilis, hepatitis B",
+      "Treat, protect newborn"
+     ],
+     [
+      "Bacteriuria",
+      "Antibiotics, test of cure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anti-D prophylaxis** protects future pregnancies. Rhesus-negative women without antibodies receive anti-D after potentially sensitising events, such as abdominal trauma or bleeding after twelve weeks, within seventy-two hours, with fetomaternal haemorrhage testing guiding dose. Routine antenatal prophylaxis and postnatal anti-D for a rhesus-positive baby complete prevention of alloimmunisation and haemolytic disease of the newborn.",
+   "say": "Anti-D prophylaxis protects future pregnancies. Rhesus-negative women without antibodies receive anti-D after potentially sensitising events, such as abdominal trauma or bleeding after twelve weeks, within seventy-two hours, with fetomaternal haemorrhage testing guiding dose. Routine antenatal prophylaxis and postnatal anti-D for a rhesus-positive baby complete prevention of alloimmunisation and haemolytic disease of the newborn.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Sensitising event"
+     },
+     {
+      "id": "b",
+      "label": "Check antibodies"
+     },
+     {
+      "id": "c",
+      "label": "Anti-D within 72 hours"
+     },
+     {
+      "id": "d",
+      "label": "Kleihauer guides dose"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Growth and movement surveillance** detects placental dysfunction. Symphysis-fundal height is plotted serially, and static growth, small measurements or reduced fetal movements prompt same-day assessment with growth ultrasound and Doppler. A reassuring CTG does not exclude growth restriction. Home Doppler devices give false reassurance and should never replace professional assessment of reduced movements.",
+   "say": "Growth and movement surveillance detects placental dysfunction. Symphysis-fundal height is plotted serially, and static growth, small measurements or reduced fetal movements prompt same-day assessment with growth ultrasound and Doppler. A reassuring CTG does not exclude growth restriction. Home Doppler devices give false reassurance and should never replace professional assessment of reduced movements.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Reassuring",
+     "points": [
+      "Normal growth trajectory",
+      "Normal movements"
+     ]
+    },
+    "right": {
+     "title": "Act same day",
+     "points": [
+      "Static fundal height",
+      "Reduced fetal movements"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Vaccination and lifestyle** advice complete antenatal care. Pertussis vaccination in pregnancy transfers antibodies protecting the newborn before infant immunisations; influenza and COVID vaccination protect mother and baby. Folic acid before conception and in early pregnancy prevents neural tube defects, higher dose for high-risk women. Smoking, alcohol and drug support, healthy weight and birth planning discussions finish holistic care.",
+   "say": "Vaccination and lifestyle advice complete antenatal care. Pertussis vaccination in pregnancy transfers antibodies protecting the newborn before infant immunisations; influenza and COVID vaccination protect mother and baby. Folic acid before conception and in early pregnancy prevents neural tube defects, higher dose for high-risk women. Smoking, alcohol and drug support, healthy weight and birth planning discussions finish holistic care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Intervention",
+     "Benefit"
+    ],
+    "rows": [
+     [
+      "Pertussis vaccine",
+      "Newborn antibody protection"
+     ],
+     [
+      "Folic acid",
+      "Neural tube defect prevention"
+     ],
+     [
+      "Smoking cessation",
+      "Growth and stillbirth risk down"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline on antenatal care",
+  "RCOG guidance on antenatal screening and pregnancy care"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

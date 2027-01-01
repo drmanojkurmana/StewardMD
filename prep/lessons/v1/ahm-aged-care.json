@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-aged-care",
+ "subject": "adult-health-medicine",
+ "title": "Aged Care: Falls and Frailty",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Falls** in older adults are multifactorial geriatric syndromes, not simply accidents. Ask about prodrome, syncope, palpitations, postural dizziness, injuries, fear of falling, home hazards, vision, footwear, alcohol and medicines. Examine gait, balance, muscle strength, cognition, lying-standing blood pressure, heart rhythm and feet, because one fall predicts fracture, dependence and institutionalisation. In examinations, link falls to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Falls in older adults are multifactorial geriatric syndromes, not simply accidents. Ask about prodrome, syncope, palpitations, postural dizziness, injuries, fear of falling, home hazards, vision, footwear, alcohol and medicines. Examine gait, balance, muscle strength, cognition, lying-standing blood pressure, heart rhythm and feet, because one fall predicts fracture, dependence and institutionalisation. In examinations, link falls to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Ask",
+      "Syncope, dizziness, hazards"
+     ],
+     [
+      "Examine",
+      "Gait, BP, cognition"
+     ],
+     [
+      "Risk",
+      "Fracture, dependence"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Culprit medicines** include sedatives, anticholinergics, opioids, antihypertensives, hypoglycaemics and psychotropics causing postural hypotension, confusion or hypoglycaemia. Deprescribe or dose-adjust with indication review, rather than adding drugs for adverse effects. Anticholinergic burden explains dry mouth, constipation, retention and delirium, and reducing it improves cognition, mobility and continence in frail patients. Clinically, culprit medicines should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Culprit medicines include sedatives, anticholinergics, opioids, antihypertensives, hypoglycaemics and psychotropics causing postural hypotension, confusion or hypoglycaemia. Deprescribe or dose-adjust with indication review, rather than adding drugs for adverse effects. Anticholinergic burden explains dry mouth, constipation, retention and delirium, and reducing it improves cognition, mobility and continence in frail patients. Clinically, culprit medicines should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Culprits"
+     },
+     {
+      "id": "b",
+      "label": "Effect"
+     },
+     {
+      "id": "c",
+      "label": "Action"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Frailty** is reduced reserve across muscle, cognition, nutrition and physiology, identified by gait speed, grip strength, weight loss, exhaustion and activity, or Clinical Frailty Scale. It predicts delirium, hospital harm and poor recovery better than age alone. Comprehensive geriatric assessment coordinates medical, functional, psychological, social and environmental domains around patient goals. Remember that frailty decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Frailty is reduced reserve across muscle, cognition, nutrition and physiology, identified by gait speed, grip strength, weight loss, exhaustion and activity, or Clinical Frailty Scale. It predicts delirium, hospital harm and poor recovery better than age alone. Comprehensive geriatric assessment coordinates medical, functional, psychological, social and environmental domains around patient goals. Remember that frailty decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Identify",
+     "points": [
+      "Gait, grip, weight loss",
+      "Delirium, poor recovery"
+     ]
+    },
+    "right": {
+     "title": "Assess",
+     "points": [
+      "Comprehensive geriatric assessment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Sarcopenia** treatment is progressive resistance exercise, balance training, adequate protein, vitamin D correction if deficient and treating underlying disease. Physiotherapy, occupational therapy home assessment, walking aids, vision correction and hazard removal reduce falls. Bed rest and prolonged immobilisation accelerate muscle loss, pressure damage, thrombosis and dependence, so early mobilisation is therapy. The practical pearl is recognising sarcopenia early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Sarcopenia treatment is progressive resistance exercise, balance training, adequate protein, vitamin D correction if deficient and treating underlying disease. Physiotherapy, occupational therapy home assessment, walking aids, vision correction and hazard removal reduce falls. Bed rest and prolonged immobilisation accelerate muscle loss, pressure damage, thrombosis and dependence, so early mobilisation is therapy. The practical pearl is recognising sarcopenia early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Train",
+      "Resistance and balance"
+     ],
+     [
+      "Feed",
+      "Protein, vitamin D"
+     ],
+     [
+      "Home",
+      "Aids, vision, hazards"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Delirium** is acute fluctuating inattention from infection, dehydration, electrolytes, pain, retention, constipation, hypoxia or drugs, superimposed often on dementia. Treat causes, hydrate, orientate, provide glasses/hearing aids, mobilise, protect sleep and involve family. Antipsychotics are reserved severe distress or danger, cautiously, because they increase stroke and mortality in dementia. In examinations, link delirium to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Delirium is acute fluctuating inattention from infection, dehydration, electrolytes, pain, retention, constipation, hypoxia or drugs, superimposed often on dementia. Treat causes, hydrate, orientate, provide glasses/hearing aids, mobilise, protect sleep and involve family. Antipsychotics are reserved severe distress or danger, cautiously, because they increase stroke and mortality in dementia. In examinations, link delirium to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Recognise"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Avoid"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bone health** after falls needs fracture risk assessment, DXA where appropriate, calcium/vitamin D, antiresorptive therapy for osteoporosis and hip fracture orthogeriatric care. Swallowing, renal function, dental health and adherence determine oral versus parenteral therapy. Preventing the next fracture is as important as treating the current injury in frail older adults. Clinically, bone health should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Bone health after falls needs fracture risk assessment, DXA where appropriate, calcium/vitamin D, antiresorptive therapy for osteoporosis and hip fracture orthogeriatric care. Swallowing, renal function, dental health and adherence determine oral versus parenteral therapy. Preventing the next fracture is as important as treating the current injury in frail older adults. Clinically, bone health should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Assess",
+     "points": [
+      "FRAX, DXA, vitamin D",
+      "Antiresorptive if indicated"
+     ]
+    },
+    "right": {
+     "title": "Hip fracture",
+     "points": [
+      "Orthogeriatric bundle"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Nutrition** screening with MUST, weight trend, dentition, mood, cognition, shopping/cooking ability and social isolation identifies malnutrition drivers. Dietitian input, food support, dental care, depression treatment and supplements where indicated prevent sarcopenia and pressure damage. Albumin reflects inflammation more than nutrition, so do not use it alone to judge feeding needs. Remember that nutrition decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Nutrition screening with MUST, weight trend, dentition, mood, cognition, shopping/cooking ability and social isolation identifies malnutrition drivers. Dietitian input, food support, dental care, depression treatment and supplements where indicated prevent sarcopenia and pressure damage. Albumin reflects inflammation more than nutrition, so do not use it alone to judge feeding needs. Remember that nutrition decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Screen",
+      "MUST, weight loss"
+     ],
+     [
+      "Causes",
+      "Teeth, mood, access"
+     ],
+     [
+      "Support",
+      "Dietitian, food help"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Advance care planning** explores values, preferred place of care, ceilings of treatment, resuscitation and emergency plans before crisis. Frailty trajectories include gradual decline, exacerbations and sudden deterioration; honest prognostic discussion supports proportionate investigations and admissions. Document and share plans across primary, hospital and community teams, reviewing after major health changes. The practical pearl is recognising advance care planning early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Advance care planning explores values, preferred place of care, ceilings of treatment, resuscitation and emergency plans before crisis. Frailty trajectories include gradual decline, exacerbations and sudden deterioration; honest prognostic discussion supports proportionate investigations and admissions. Document and share plans across primary, hospital and community teams, reviewing after major health changes. The practical pearl is recognising advance care planning early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Explore"
+     },
+     {
+      "id": "b",
+      "label": "Document"
+     },
+     {
+      "id": "c",
+      "label": "Share"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG94 falls in older people",
+  "British Geriatrics Society frailty guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}
