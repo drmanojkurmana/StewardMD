@@ -846,7 +846,7 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  padding: 14px 18px calc(28px + env(safe-area-inset-bottom, 0px));
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
 }
 
 /* Floating left parts rail (iPad / desktop only) */
@@ -1020,42 +1020,117 @@
   opacity: 0.55;
 }
 
-.as-removed-list {
+/* Removed structures: clean rows, name left, simple icon Restore right */
+.as-removed {
+  margin: 0 0 16px;
+}
+.as-removed-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.as-removed-label {
-  color: var(--as-text-3);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.as-removed-chip {
-  display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 48px;
-  padding: 0 6px 0 14px;
+}
+.as-removed-label {
+  color: var(--as-text-3);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.as-removed-count {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
   background: var(--as-active-bg);
   color: var(--as-text-2);
   font-size: 12px;
   font-weight: 600;
+  line-height: 16px;
 }
-
-.as-removed-chip button {
+.as-show-all {
+  margin-left: auto;
+  min-width: 48px;
   min-height: 48px;
-  padding: 0 12px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border: 0;
   border-radius: 999px;
-  background: var(--as-inv-bg);
-  color: var(--as-inv-ink);
-  font-size: 12px;
+  background: transparent;
+  color: var(--as-text);
+  font-size: 13px;
   font-weight: 600;
+  line-height: 16px;
+}
+.as-show-all svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+.as-show-all:active,
+.as-restore-btn:active {
+  background: var(--as-hover);
+}
+.as-removed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--as-line);
+}
+.as-removed-row {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0 4px 4px;
+  border-bottom: 1px solid var(--as-line);
+}
+.as-removed-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--as-text-2);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.as-restore-btn {
+  flex: 0 0 auto;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--as-line-strong);
+  border-radius: 999px;
+  background: var(--as-panel);
+  color: var(--as-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  transition: background-color 140ms var(--as-ease), transform 120ms var(--as-ease);
+}
+.as-restore-btn svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+.as-restore-btn:active {
+  transform: scale(0.97);
+}
+.as-btn-icon svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
 }
 
 .as-part-btn.is-active {

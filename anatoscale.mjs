@@ -870,7 +870,10 @@ function createRuntime() {
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
     prev: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>',
-    next: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>'
+    next: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>',
+    restore: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>',
+    remove: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
   };
 
   function initialTheme() {
@@ -1507,13 +1510,17 @@ function createRuntime() {
   function removedHtml() {
     const list = hiddenInScope();
     if (!list.length) return "";
-    // One compact row so the sheet actions stay visible above the fold.
-    return '<div class="as-removed-list"><span class="as-removed-label">Removed</span>' +
+    // Clean list rows: name left, one simple icon Restore button right.
+    return '<section class="as-removed" aria-label="Removed structures">' +
+      '<div class="as-removed-head"><span class="as-removed-label">Removed</span>' +
+      '<span class="as-removed-count">' + list.length + '</span>' +
+      '<button type="button" class="as-show-all" data-sheet-act="showAll" aria-label="Show all removed structures">' + ICO.eye + '<span>Show all</span></button></div>' +
+      '<ul class="as-removed-list">' +
       list.map((e) =>
-        '<span class="as-removed-chip"><span>' + esc(e.label) + '</span>' +
-        '<button type="button" data-restore="' + esc(hiddenEntryId(e)) + '" aria-label="Restore ' + esc(e.label) + '">Restore</button></span>'
+        '<li class="as-removed-row"><span class="as-removed-name">' + esc(e.label) + '</span>' +
+        '<button type="button" class="as-restore-btn" data-restore="' + esc(hiddenEntryId(e)) + '" aria-label="Restore ' + esc(e.label) + '" title="Restore ' + esc(e.label) + '">' + ICO.restore + '<span>Restore</span></button></li>'
       ).join("") +
-      '<button type="button" class="as-btn" data-sheet-act="showAll">Show all</button></div>';
+      '</ul></section>';
   }
 
   function applyWholeBodyVisibility() {
@@ -3359,7 +3366,7 @@ function createRuntime() {
           '<p class="as-summary">Inspect this structure in context, isolate it from neighboring organs, or move directly to regional dissection.</p>' +
           '<div class="as-btn-row">' +
           '<button type="button" class="as-btn' + (state.isolatedKey === sel.key ? " is-active" : "") + '" data-sheet-act="isolate">' + (state.isolatedKey === sel.key ? "Show others" : "Isolate") + "</button>" +
-          '<button type="button" class="as-btn" data-sheet-act="remove">Remove</button>' +
+          '<button type="button" class="as-btn as-btn-icon" data-sheet-act="remove" aria-label="Remove selected structure">' + ICO.remove + '<span>Remove</span></button>' +
           '<button type="button" class="as-btn" data-sheet-act="focus">Focus</button>' +
           '<button type="button" class="as-btn" data-sheet-act="clearSel">Reset</button>' +
           "</div>";
@@ -3393,7 +3400,7 @@ function createRuntime() {
           body += '<div class="as-meta-row">' + fmas.slice(0, 4).map((f) => '<span class="as-code">' + esc(f) + "</span>").join("") + "</div>";
           body += '<div class="as-btn-row">' +
             '<button type="button" class="as-btn' + (state.isolatedKey === sel.key ? " is-active" : "") + '" data-sheet-act="isolate">' + (state.isolatedKey === sel.key ? "Show others" : "Isolate") + "</button>" +
-            '<button type="button" class="as-btn" data-sheet-act="remove">Remove</button>' +
+            '<button type="button" class="as-btn as-btn-icon" data-sheet-act="remove" aria-label="Remove selected structure">' + ICO.remove + '<span>Remove</span></button>' +
             '<button type="button" class="as-btn" data-sheet-act="focus">Focus</button>' +
             '<button type="button" class="as-btn" data-sheet-act="clearSel">Reset</button>' +
             "</div>";
@@ -3443,7 +3450,7 @@ function createRuntime() {
         body += '<p class="as-summary">' + esc(summary) + "</p>";
         if (sel && sel.key && (sel.type === "mitoComplex" || sel.type === "subunit" || sel.type === "nucleo" || sel.type === "protein")) {
           body += '<div class="as-btn-row">' +
-            '<button type="button" class="as-btn" data-sheet-act="remove">Remove</button>' +
+            '<button type="button" class="as-btn as-btn-icon" data-sheet-act="remove" aria-label="Remove selected structure">' + ICO.remove + '<span>Remove</span></button>' +
             '<button type="button" class="as-btn" data-sheet-act="clearSel">Reset</button></div>';
         }
         if (meta.ligands && meta.ligands.length) {
