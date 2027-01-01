@@ -4982,3 +4982,8 @@ html body #surgxRoot#surgxRoot .sgx-row + .sgx-row,
 html body #surgxRoot#surgxRoot .sgx-sec + .sgx-sec{ border-top-left-radius:0; border-top-right-radius:0; }
 /* ResearchMD: the remove (x) button is a 48px icon, not a text pill. */
 html #researchMD#researchMD :is(.rmd-projects-screen,.rmd-p2-screen,.rmd-banner,.rmd-modal-footer) .rmd-btn.rmd-strobe-rm-btn{ padding:0; }
+/* PrepNucleus: a text box for several lines is not a one-line field. */
+html body #smdPrep#smdPrep.pn-root textarea.pn-in{ min-height:88px; padding-top:12px; padding-bottom:12px; }
+html body #smdPrep#smdPrep.pn-root textarea.pn-in.px-ta{ min-height:140px; }
+/* CliniX: section headings in the student look are sentence-case headings, not 12px labels. */
+html body #clinixRoot#clinixRoot.cx-pn .cx-sec-h{ font-size:17px; line-height:22px; }
