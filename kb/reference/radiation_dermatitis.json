@@ -1,0 +1,228 @@
+{
+  "id": "radiation_dermatitis",
+  "name": "Radiation dermatitis",
+  "hyTerms": [
+    "Clinical examination",
+    "Review of dose and medicines",
+    "Swab",
+    "Biopsy",
+    "Contact dermatitis",
+    "Skin infection",
+    "Drug eruption",
+    "Gentle skin care",
+    "Sun protection",
+    "Emollients and dressings",
+    "Topical corticosteroid",
+    "Severe reactions",
+    "Long-term skin checks"
+  ],
+  "aliases": [
+    "radiodermatitis",
+    "radiation burn",
+    "radiotherapy skin reaction",
+    "radiation recall dermatitis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Oncology",
+  "specialty": "Dermatology / Radiation Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Radiation dermatitis. DermNet (modified 20 November 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Skin injury confined sharply to the treated area, starting days to weeks after radiotherapy begins",
+      "It ranges from faint redness to moist peeling and, rarely, ulceration",
+      "Chronic change (thin fragile skin, visible vessels, hair loss) can appear years later",
+      "Cardiac catheter procedures with long screening can also cause it",
+      "Some chemotherapy drugs can bring the reaction back at an old treatment site (radiation recall)"
+    ],
+    "pathophysiology": "Radiation injures epidermal cells and the lining of small blood vessels and draws in inflammatory cells. High total or single doses, skin folds, obesity, poor nutrition, diabetes, connective tissue disease and drugs such as cetuximab increase the damage.",
+    "additionalDifferentials": [
+      "Contact dermatitis: From creams, dressings or tape",
+      "Skin infection",
+      "Drug eruption"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Change limited to the radiation field with a sharp edge",
+      "Review of dose and medicines: Checks the radiation plan and finds sensitising drugs",
+      "Swab: If infection is suspected",
+      "Biopsy: For a lasting ulcer or lump, to exclude skin cancer"
+    ],
+    "redFlags": [
+      "Full-thickness ulcer or dead skin",
+      "Fever or spreading redness",
+      "New lump or non-healing ulcer in old treated skin"
+    ],
+    "prognosis": "Chronic changes can begin from weeks to more than 10 years later. Late skin cancer, mostly basal cell carcinoma, can arise in treated skin.",
+    "pitfalls": [
+      "Applying cream just before a treatment session",
+      "Missing skin cancer in chronically damaged skin"
+    ],
+    "management": [
+      "Gentle skin care: Wash with a soap-free cleanser, pat dry and avoid perfume, deodorant and scratching",
+      "Sun protection: Clothing or SPF 50+ sunscreen",
+      "Emollients and dressings: After each session, for comfort",
+      "Topical corticosteroid: Sometimes used for 2 to 4 weeks; benefit is uncertain",
+      "Severe reactions: Wound care and discussion with the oncology team",
+      "Long-term skin checks: Look for late cancer"
+    ],
+    "severityClassification": "Acute grades: 1 faint redness or dry peeling; 2 brisk redness or patchy moist peeling in folds; 3 moist peeling beyond folds with pitting swelling; 4 necrosis or full-thickness ulcer.",
+    "references": [
+      "Radiation dermatitis. DermNet (modified 20 November 2024). https://dermnetnz.org/topics/radiation-dermatitis"
+    ],
+    "crossLinks": [
+      "basal_cell_carcinoma",
+      "contact_dermatitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Radiation dermatitis. DermNet (modified 20 November 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/radiation-dermatitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "radiation_dermatitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Change limited to the radiation field with a sharp edge"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review of dose and medicines",
+          "cells": [
+            {
+              "text": "Checks the radiation plan and finds sensitising drugs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Swab",
+          "cells": [
+            {
+              "text": "If infection is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "For a lasting ulcer or lump, to exclude skin cancer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "radiation_dermatitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Contact dermatitis",
+          "cells": [
+            {
+              "text": "From creams, dressings or tape"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "radiation_dermatitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Gentle skin care",
+          "cells": [
+            {
+              "text": "Wash with a soap-free cleanser, pat dry and avoid perfume, deodorant and scratching"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sun protection",
+          "cells": [
+            {
+              "text": "Clothing or SPF 50+ sunscreen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Emollients and dressings",
+          "cells": [
+            {
+              "text": "After each session, for comfort"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical corticosteroid",
+          "cells": [
+            {
+              "text": "Sometimes used for 2 to 4 weeks; benefit is uncertain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Severe reactions",
+          "cells": [
+            {
+              "text": "Wound care and discussion with the oncology team"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long-term skin checks",
+          "cells": [
+            {
+              "text": "Look for late cancer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
