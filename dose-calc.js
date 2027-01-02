@@ -374,7 +374,7 @@
     if (D.getElementById("dcCss")) return;
     var s = D.createElement("style"); s.id = "dcCss";
     s.textContent = [
-      "#doseCalc{--dc-bg:#f4f7f6;--dc-panel:#fff;--dc-ink:#12202a;--dc-mut:#5b6b75;--dc-line:#dce4e2;--dc-acc:#0f766e;--dc-acc-soft:#e3f2ef;--dc-warn:#9a5b00;--dc-warn-soft:#fff3dd;--dc-bad:#b42318;--dc-bad-soft:#fdecea;--dc-fill:rgba(118,118,128,.12);--dc-on:#fff;--dc-f:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;--dc-mono:ui-monospace,'SF Mono',Menlo,monospace;position:fixed;inset:0;z-index:10050;background:var(--dc-bg);color:var(--dc-ink);font:15px/1.45 var(--dc-f);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}",
+      "#doseCalc{--dc-bg:#f4f7f6;--dc-panel:#fff;--dc-ink:#12202a;--dc-mut:#5b6b75;--dc-line:#dce4e2;--dc-acc:#0f766e;--dc-acc-soft:#e3f2ef;--dc-warn:#9a5b00;--dc-warn-soft:#fff3dd;--dc-bad:#b42318;--dc-bad-soft:#fdecea;--dc-fill:rgba(118,118,128,.12);--dc-on:#fff;--dc-f:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;--dc-mono:ui-monospace,'SF Mono',Menlo,monospace;position:fixed;inset:0;z-index:2147481000;background:var(--dc-bg);color:var(--dc-ink);font:15px/1.45 var(--dc-f);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}",
       // The rule above sets display:flex, which beats the UA [hidden]{display:none}: without this line a
       // "closed" calculator stayed on screen and swallowed every tap (SMD-MSCQX9).
       "#doseCalc[hidden]{display:none!important}",
@@ -399,7 +399,7 @@
       "#doseCalc input:focus,#doseCalc select:focus{outline:none;box-shadow:none}",
       "#doseCalc .dc-req{color:var(--dc-bad)}",
       "#doseCalc .dc-age{display:flex;align-items:center;flex:1;min-width:0;gap:10px}#doseCalc .dc-age input{flex:1;min-width:0}#doseCalc .dc-age select{flex:0 0 78px;width:78px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' fill='none' stroke='%23808b90' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5l3.5-3.5L8 5M1 9l3.5 3.5L8 9'/%3E%3C/svg%3E\") right center no-repeat;color:var(--dc-acc);padding:0 14px 0 0;min-height:44px;border-radius:0;text-align:right;text-align-last:right}",
-      "#doseCalc .dc-seg{display:flex;flex:0 0 190px;background:var(--dc-fill);border-radius:9px;padding:2px}#doseCalc .dc-seg button{position:relative;flex:1;min-height:32px;border:0;border-radius:7px;background:none;color:var(--dc-ink);font:500 14px var(--dc-f);cursor:pointer;transition:background-color .16s ease-out,box-shadow .16s ease-out}#doseCalc .dc-seg button::after{content:'';position:absolute;inset:-6px 0}#doseCalc .dc-seg button[aria-pressed=true]{background:var(--dc-on);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.16)}#doseCalc button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}#doseCalc button:active{opacity:.65}",
+      "#doseCalc .dc-seg{display:flex;flex:0 0 190px;background:var(--dc-fill);border-radius:9px;padding:2px}#doseCalc .dc-seg button{position:relative;flex:1;min-height:48px;border:0;border-radius:7px;background:none;color:var(--dc-ink);font:500 14px var(--dc-f);cursor:pointer;transition:background-color .16s ease-out,box-shadow .16s ease-out}#doseCalc .dc-seg button::after{content:'';position:absolute;inset:-6px 0}#doseCalc .dc-seg button[aria-pressed=true]{background:var(--dc-on);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.16)}#doseCalc button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}#doseCalc button:active{opacity:.65}",
       "#doseCalc .dc-tog input{width:51px;height:31px;min-height:0;padding:0;border-radius:16px;flex:0 0 auto;position:relative;cursor:pointer;background:var(--dc-fill);transition:background-color .2s ease-out}#doseCalc .dc-tog input:checked{background:var(--dc-acc)}#doseCalc .dc-tog input::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:transform .22s cubic-bezier(.32,.72,0,1)}#doseCalc .dc-tog input:checked::after{transform:translateX(20px)}",
       "#doseCalc .dc-der{font:500 13px var(--dc-f);color:var(--dc-mut)}#doseCalc .dc-der b{color:var(--dc-ink);font-variant-numeric:tabular-nums}",
       "#doseCalc .dc-grid>.dc-full{flex-direction:column;align-items:stretch;gap:9px;padding:12px 16px}#doseCalc .dc-full .dc-seg{flex:none}",
@@ -783,7 +783,7 @@
       render();
       if (!S.drug && !opts.patient) { var w = D.getElementById("dc_weight"); if (w && !S.p.weight) w.focus(); }
     }).catch(function () {
-      var b = root.querySelector(".dc-body"); if (b) b.insertAdjacentHTML("beforeend", '<div class="dc-err">Could not load the drug database. Close and try again.</div>');
+      var b = root.querySelector(".dc-body"); if (b) { b.querySelectorAll(".dc-skel,.dc-skeleton").forEach(function (n) { n.remove(); }); b.insertAdjacentHTML("beforeend", '<div class="dc-err">Could not load the drug database. Check your connection, close and try again.</div>'); }
     });
   }
   function close() {
@@ -797,7 +797,7 @@
    * in our rules still opens the calculator with the name in the search box. */
   function buttonHTML(composition) {
     if (!on() || !composition) return "";
-    if (!D.getElementById("dcBtnCss")) { var s = D.createElement("style"); s.id = "dcBtnCss"; s.textContent = ".db-dose-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;margin-left:6px;border:1.5px solid #0f766e;color:#0f766e;background:transparent;border-radius:999px;font:600 13px -apple-system,system-ui,sans-serif;padding:6px 12px;min-height:34px;cursor:pointer}body.dark .db-dose-btn,body.v3-dark .db-dose-btn{border-color:#37b8a6;color:#37b8a6}"; D.head.appendChild(s); }
+    if (!D.getElementById("dcBtnCss")) { var s = D.createElement("style"); s.id = "dcBtnCss"; s.textContent = ".db-dose-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;margin-left:6px;border:1.5px solid #0f766e;color:#0f766e;background:transparent;border-radius:999px;font:600 13px -apple-system,system-ui,sans-serif;padding:6px 12px;min-height:48px;cursor:pointer}body.dark .db-dose-btn,body.v3-dark .db-dose-btn{border-color:#37b8a6;color:#37b8a6}"; D.head.appendChild(s); }
     return '<button type="button" class="db-dose-btn" data-dosecalc-drug="' + esc(composition) + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h1M14 12h1M9 16h1M14 16h1"/></svg><span>Dose for a patient</span></button>';
   }
   D.addEventListener("click", function (e) {
@@ -806,7 +806,7 @@
     e.preventDefault();
     open({ drug: b.getAttribute("data-dosecalc-drug"), source: "" });
   }, false);
-  D.addEventListener("keydown", function (e) { if (e.key === "Escape" && root && !root.hidden) close(); }, false);
+  D.addEventListener("keydown", function (e) { if (e.key === "Escape" && root && !root.hidden) { e.stopPropagation(); close(); } }, true);
 
   G.SMD_DOSECALC = { open: open, close: close, on: on, buttonHTML: buttonHTML, load: load, find: function (n) { return findDrug(n); }, has: function (n) { return !!findDrug(n); }, listPatients: listPatients, engine: ENGINE, FLAG: FLAG, FLAG3: FLAG3, v3: v3 };
 })(typeof window !== "undefined" ? window : globalThis);

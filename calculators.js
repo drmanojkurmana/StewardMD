@@ -9341,8 +9341,12 @@
   }
 
   document.addEventListener("keydown", function(e){
-    if(e.key==="Escape" && root && root.classList.contains("on")) close();
-  });
+    if(e.key==="Escape" && root && root.classList.contains("on")){
+      e.stopPropagation();
+      var v=root.querySelector("#mcCalcView");
+      if(v && !v.hidden && typeof closeCalcView==="function") closeCalcView(); else close();
+    }
+  }, true);
 
   function injectCSS(){
     if(document.getElementById("mc-styles")) return;
