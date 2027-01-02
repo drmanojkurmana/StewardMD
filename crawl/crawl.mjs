@@ -153,7 +153,7 @@ async function boot(ctxErr, act) {
   // A page that stops answering must not stop the run: every call has a limit, and the first one that runs out marks the page.
   const guard = (o, m, ms) => { const f = o[m].bind(o); o[m] = (...a) => page.__hung ? Promise.reject(new Error(page.__hung)) : Promise.race([f(...a), new Promise((_, j) => setTimeout(() => j(new Error('HUNG ' + m + ' ' + String(a[0]).replace(/\s+/g, ' ').slice(0, 60))), ms))]).catch((e) => { if (/^HUNG/.test(e.message)) page.__hung = page.__hung || e.message; throw e; }); };
   guard(page, 'evaluate', 25000); guard(page, 'screenshot', 25000); guard(page, 'setViewportSize', 12000);
-  const nc = ctx.newCDPSession.bind(ctx); ctx.newCDPSession = async (pg) => { const c = await nc(pg); guard(c, 'send', 10000); return c; };
+  const nc = ctx.newCDPSession.bind(ctx); ctx.newCDPSession = async (pg) => { const c = await nc(pg); const f = c.send.bind(c); c.send = (...a) => Promise.race([f(...a), new Promise((_, j) => setTimeout(() => j(new Error('slow ' + a[0])), 10000))]); return c; };
   const cl = ctx.close.bind(ctx); ctx.close = () => Promise.race([cl(), new Promise((r) => setTimeout(r, 8000))]);
   page.on('pageerror', (e) => ctxErr.push('exception: ' + String(e.message).slice(0, 160)));
   page.on('dialog', (d) => d.dismiss().catch(() => {}));
@@ -229,9 +229,9 @@ async function touchScroll(page) {
   const bad = []; const { out, cut } = await page.evaluate(SCROLLERS); bad.push(...cut);
   const cdp = await page.context().newCDPSession(page);
   for (const o of out) {
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: o.x, y: o.y }] });
-    for (let k = 1; k <= 8; k++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: o.x, y: o.y - k * 22 }] }); await page.waitForTimeout(16); }
-    await page.waitForTimeout(60); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(250);
+    await tap(cdp, { type: 'touchStart', touchPoints: [{ x: o.x, y: o.y }] });
+    for (let k = 1; k <= 8; k++) { await tap(cdp, { type: 'touchMove', touchPoints: [{ x: o.x, y: o.y - k * 22 }] }); await page.waitForTimeout(16); }
+    await page.waitForTimeout(60); await tap(cdp, { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(250);
     const moved = await page.evaluate((i) => window.__ts[i] ? window.__ts[i].scrollTop : -1, o.i);
     if (moved >= 0 && moved < 20) bad.push(`finger drag does not scroll ${o.s} at ${o.x},${o.y} (moved ${Math.round(moved)}) ${o.ta}`);
   }
@@ -263,12 +263,14 @@ async function capture(page, act, path, errs, info) {
   if (MORE) { for (const x of (page.__behind || []).splice(0)) rec.issues.push({ k: 'behind', s: x, at: 'press' }); await extra(page, rec, grab).catch((e) => rec.errs.push('extra: ' + String(e.message).slice(0, 120))); }
   report.push(rec); return rec;
 }
+// Chrome can hold back the answer to a touch for as long as no new frame is drawn, so the answer is not waited for.
+async function tap(c, a) { c.send('Input.dispatchTouchEvent', a).catch(() => {}); await new Promise((r) => setTimeout(r, 14)); }
 async function extra(page, rec, grab) {
   const root = async () => { const s = await page.evaluate(STATE).catch(() => null); return s ? s.root : ''; };
   // sliders: a finger drags each one a third of its length
   const sl = await page.evaluate('window.__sliders()'); const cdp = await page.context().newCDPSession(page);
   for (const o of sl) { const key = 'sl' + o.n; if (kbSeen.has(key)) continue; kbSeen.add(key); const d = Math.min(140, (o.vert ? o.h : o.w) * .35) * o.dir, at = (k) => ({ x: o.vert ? o.x : o.x + d * k / 8, y: o.vert ? o.y - d * k / 8 : o.y });
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [at(0)] }); for (let k = 1; k <= 8; k++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [at(k)] }); await page.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(150);
+    await tap(cdp, { type: 'touchStart', touchPoints: [at(0)] }); for (let k = 1; k <= 8; k++) { await tap(cdp, { type: 'touchMove', touchPoints: [at(k)] }); await page.waitForTimeout(16); } await tap(cdp, { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(150);
     const v = await page.evaluate(`window.__slv(${o.i})`); if (v !== null && v === o.v) rec.issues.push({ k: 'deadslider', s: o.n + ' stays at ' + v, at: 'touch' }); }
   await cdp.detach().catch(() => {});
   const r0 = await root();
