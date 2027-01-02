@@ -17,6 +17,7 @@ export default async ({ boot, load, openAct, settle, OUT, MODE, W, H, CHROME_BIT
       'behind-drugs': async () => { await route('docs'); await route('cases', 2500); await shot('behind-cases'); },
       'behind-interactions': async () => { await route('dosecalc'); await route('interactions', 6000); await shot('behind-interactions'); },
       'shared-case': async () => { await route('cases', 2000); await tap('Find shared case'); await shot('shared-case'); },
+      'behind-recent': async () => { await route('cases', 2000); await tap('Recent Cases'); await page.waitForTimeout(900); await shot('behind-recent'); },
       'behind-start-case': async () => { await route('docs'); await route('reasoning', 3000); await shot('behind-start-case'); },
       'logbook': async () => { await openAct(page, 'pglog'); await page.waitForTimeout(1500); await shot('logbook'); },
       'icu-empty': async () => { await openAct(page, 'icu'); await page.waitForTimeout(2500); await shot('icu-empty'); } },
