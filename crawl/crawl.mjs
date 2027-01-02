@@ -289,7 +289,7 @@ async function runAct(act) {
   await ctx.close().catch(() => {});
   console.log(`${act}: ${process.env.TOUCH ? 'tablet=' + tab + ' ' : ''}${n} screens, ${Math.round((Date.now() - t0) / 1000)}s`);
 }
-if (process.env.PROBE) { await (await import(process.env.PROBE)).default({ boot, load, openAct, settle, browser, OUT, MODE, W, H, DARK, CHROME_BITS, join }).catch((e) => console.log('PROBE FAILED', e)); await browser.close(); server.close(); process.exit(0); }
+if (process.env.PROBE) { await (await import(process.env.PROBE)).default({ acts, boot, load, openAct, settle, browser, OUT, MODE, W, H, DARK, CHROME_BITS, join }).catch((e) => console.log('PROBE FAILED', e)); await browser.close(); server.close(); process.exit(0); }
 const q = acts.slice(); await Promise.all(Array.from({ length: WORKERS }, async () => { while (q.length) { const a = q.shift(); await runAct(a); } }));
 await browser.close(); server.close();
 writeFileSync(join(OUT, `report-${si}.json`), JSON.stringify({ mode: MODE, report }, null, 0));
