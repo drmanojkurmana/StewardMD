@@ -3730,6 +3730,7 @@
 
     /* Search (16px prevents iOS zoom) */
     ".bc-search-wrap{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px;min-height:44px;transition:border-color 140ms ease}",
+    ".bc-wanted>.bc-search-wrap{margin-bottom:8px}",
     ".bc-search-wrap:focus-within{border-color:color-mix(in srgb,var(--ink) 32%,var(--line))}",
     ".bc-search-ic{display:flex;color:var(--mut)}.bc-search-ic svg{width:16px;height:16px}",
     ".bc-search-in{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:500 16px/1.3 var(--f);padding:7px 0;outline:none;box-shadow:none}",
