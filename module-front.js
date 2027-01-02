@@ -7,10 +7,15 @@
   "use strict";
   var D = G.document;
   var IDS = ["smdPrep", "smdOphthalmos", "smdTokos", "smdNarke", "smdNeuron", "smdOtos", "smdEndolab", "smdAtlas", "clinixRoot", "kardioxRoot", "surgxRoot",
-    "abgOverlay", "mcOverlay", "dbOverlay", "sbrefOverlay", "researchMD", "smdQueue", "icuRoot", "cblRoot", "ghisPanel"];
+    "abgOverlay", "mcOverlay", "dbOverlay", "sbrefOverlay", "researchMD", "smdQueue", "icuRoot", "cblRoot", "ghisPanel",
+    // Owner 2027-01-02 ("boxes that open behind another page"): every other full screen tool, so none can open behind one.
+    "abxWizard", "dxOverlay", "miOverlay", "doseCalc", "adultRef", "neoHub", "insulinRoot", "eceOverlay", "icdOverlay", "gsOverlay", "smdKit", "smdDocs", "smdReview", "smdShare",
+    "amRoot", "smdPsyche", "smdOsteon", "smdOncoHome", "smdOncoTree", "smdOncoStaging", "thorexRoot", "sknxRoot", "fundxRoot", "cmeRoot", "pglogRoot", "smdAcc"];
   var KEEP = { cblRoot: 1 };
   var ROUTE = { prep: "smdPrep", ophthalmos: "smdOphthalmos", tokos: "smdTokos", narke: "smdNarke", neuron: "smdNeuron", otos: "smdOtos", endolab: "smdEndolab", atlas: "smdAtlas", clinix: "clinixRoot",
-    kxlearn: "kardioxRoot", surgx: "surgxRoot", antibiogram: "abgOverlay", calculators: "mcOverlay", drugs: "dbOverlay", drugmenu: "dbOverlay", guidelines: "sbrefOverlay", research: "researchMD", queue: "smdQueue", icu: "icuRoot", codeblue: "cblRoot", ward: "ghisPanel" };
+    kxlearn: "kardioxRoot", surgx: "surgxRoot", antibiogram: "abgOverlay", calculators: "mcOverlay", drugs: "dbOverlay", drugmenu: "dbOverlay", guidelines: "sbrefOverlay", research: "researchMD", queue: "smdQueue", icu: "icuRoot", codeblue: "cblRoot", ward: "ghisPanel",
+    syndromes: "sbrefOverlay", interactions: "miOverlay", dosecalc: "doseCalc", adultref: "adultRef", neo: "neoHub", insulin: "insulinRoot", electrolytes: "eceOverlay", icdsearch: "icdOverlay", govschemes: "gsOverlay",
+    speckit: "smdKit", docs: "smdDocs", review: "smdReview", kxinbox: "smdShare", anatomotion: "amRoot", psyche: "smdPsyche", osteon: "smdOsteon", oncohome: "smdOncoHome", oncotree: "smdOncoTree", cme: "cmeRoot", pglog: "pglogRoot" };
   // An attribute, not a class: the Drugs screen rewrites its own className while it loads.
   var MARK = "data-smd-behind", owner = {}, seen = [], was = {}, t1 = 0, t2 = 0, asked = "", till = 0, tapped = "";
   /* cover(y, open, z) -> the ids that sit above y. open: ids in document order; z: id -> z-index. Pure. */
