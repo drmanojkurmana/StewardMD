@@ -1,0 +1,93 @@
+BASE {"interactions":"page","calculators":"#mcOverlay","drugs":"#dbOverlay","syndromes":"#sbrefOverlay","dosecalc":"#doseCalc","antibiogram":"#abgOverlay","adultref":"#adultRef","electrolytes":"#eceOverlay","insulin":"#insulinRoot","icu":"#icuRoot","ward":"#ghisPanel","queue":"#smdQueue","docs":"#smdDocs","search":"#usPanel","icdsearch":"#icdOverlay","speckit":"#smdKit","govschemes":"#gsOverlay","ophthalmos":"#smdOphthalmos","atlas":"#smdAtlas","tokos":"#smdTokos","guidelines":"#sbrefOverlay","endolab":"#smdEndolab","anatomotion":"#amRoot","psyche":"#smdPsyche","osteon":"#smdOsteon","neuron":"#smdNeuron","acctools":"#smdAcc","prep":"#smdPrep","otos":"#smdOtos","narke":"#smdNarke","kardiox":"#xaGate","oncohome":"#smdOncoHome","staging":"#smdOncoStaging","oncotree":"#smdOncoTree","prescription":"#rxSheet","neo":"#neoHub","research":"#researchMD","clinix":"#clinixRoot","surgx":"#surgxRoot","pglog":"#pglogRoot","cme":"#cmeRoot","askai":"#maikSheet","codeblue":"#cblRoot","thorex":"#xaGate","sknx":"#xaGate","startcase":"page","settings":"#sbrSettings","cases":"#myCasesPanel","reasoning":"#hvScrim","dictate":"#maikSheet","review":"#smdReview","kxinbox":"#smdShare","followcare":"#smdFollowCare","maitri":"#smdFollowCare"}
+antibiogram (#abgOverlay) opened over icu (#icuRoot): front is #icuRoot
+reasoning (#hvScrim) opened over icu (#icuRoot): front is #icuRoot
+reasoning (#hvScrim) opened over adultref (#adultRef): front is #adultRef
+syndromes (#sbrefOverlay) opened over sknx (#xaGate): front is #xaGate
+drugs (#dbOverlay) opened over sknx (#xaGate): front is #xaGate
+antibiogram (#abgOverlay) opened over sknx (#xaGate): front is #xaGate
+dosecalc (#doseCalc) opened over sknx (#xaGate): front is #xaGate
+adultref (#adultRef) opened over sknx (#xaGate): front is #xaGate
+electrolytes (#eceOverlay) opened over sknx (#xaGate): front is #xaGate
+insulin (#insulinRoot) opened over sknx (#xaGate): front is #xaGate
+icu (#icuRoot) opened over sknx (#xaGate): front is #xaGate
+ward (#ghisPanel) opened over sknx (#xaGate): front is #xaGate
+queue (#smdQueue) opened over sknx (#xaGate): front is #xaGate
+docs (#smdDocs) opened over sknx (#xaGate): front is #xaGate
+speckit (#smdKit) opened over sknx (#xaGate): front is #xaGate
+search (#usPanel) opened over sknx (#xaGate): front is #xaGate
+icdsearch (#icdOverlay) opened over sknx (#xaGate): front is #xaGate
+guidelines (#sbrefOverlay) opened over sknx (#xaGate): front is #xaGate
+govschemes (#gsOverlay) opened over sknx (#xaGate): front is #xaGate
+atlas (#smdAtlas) opened over sknx (#xaGate): front is #xaGate
+ophthalmos (#smdOphthalmos) opened over sknx (#xaGate): front is #xaGate
+tokos (#smdTokos) opened over sknx (#xaGate): front is #xaGate
+anatomotion (#amRoot) opened over sknx (#xaGate): front is #xaGate
+endolab (#smdEndolab) opened over sknx (#xaGate): front is #xaGate
+psyche (#smdPsyche) opened over sknx (#xaGate): front is #xaGate
+osteon (#smdOsteon) opened over sknx (#xaGate): front is #xaGate
+prep (#smdPrep) opened over sknx (#xaGate): front is #xaGate
+acctools (#smdAcc) opened over sknx (#xaGate): front is #xaGate
+neuron (#smdNeuron) opened over sknx (#xaGate): front is #xaGate
+otos (#smdOtos) opened over sknx (#xaGate): front is #xaGate
+narke (#smdNarke) opened over sknx (#xaGate): front is #xaGate
+oncohome (#smdOncoHome) opened over sknx (#xaGate): front is #xaGate
+oncotree (#smdOncoTree) opened over sknx (#xaGate): front is #xaGate
+staging (#smdOncoStaging) opened over sknx (#xaGate): front is #xaGate
+prescription (#rxSheet) opened over sknx (#xaGate): front is #xaGate
+neo (#neoHub) opened over sknx (#xaGate): front is #xaGate
+ERR sknx>askai Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+research (#researchMD) opened over sknx (#xaGate): front is #xaGate
+clinix (#clinixRoot) opened over sknx (#xaGate): front is #xaGate
+ERR sknx>pglog Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+surgx (#surgxRoot) opened over sknx (#xaGate): front is #xaGate
+ERR sknx>reasoning Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+cme (#cmeRoot) opened over sknx (#xaGate): front is #xaGate
+ERR sknx>dictate Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+codeblue (#cblRoot) opened over sknx (#xaGate): front is #xaGate
+ERR sknx>cases Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR sknx>followcare Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+settings (#sbrSettings) opened over sknx (#xaGate): front is #xaGate
+ERR sknx>maitri Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+kxinbox (#smdShare) opened over sknx (#xaGate): front is #xaGate
+ERR cme>syndromes Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+review (#smdReview) opened over sknx (#xaGate): front is #xaGate
+ERR cme>drugs Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>electrolytes Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>icu Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>docs Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>govschemes Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>atlas Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+search (#usPanel) opened over cme (#cmeRoot): front is #phvRoot
+ERR cme>tokos Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>psyche Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>neuron Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>otos Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>oncohome Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>prescription Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>neo Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>surgx Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>thorex Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>dictate Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>cases Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR cme>followcare Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+reasoning (#hvScrim) opened over cme (#cmeRoot): front is #cmeRoot
+ERR cme>maitri Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>dosecalc Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>icu Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>ward Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>search Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>guidelines Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>ophthalmos Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>endolab Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>osteon Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>otos Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>kardiox Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>staging Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>askai Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>surgx Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>thorex Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>dictate Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+ERR drugs>cases Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+reasoning (#hvScrim) opened over drugs (#dbOverlay): front is #dbOverlay
+ERR drugs>review Error: HUNG evaluate (a) => { const f = document.querySelector('[data-fx]') || (
+bad 47
