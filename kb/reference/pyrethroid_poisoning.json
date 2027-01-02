@@ -1,0 +1,233 @@
+{
+  "id": "pyrethroid_poisoning",
+  "name": "Pyrethroid poisoning",
+  "hyTerms": [
+    "Container or product name",
+    "Glasgow Coma Scale",
+    "Glucose",
+    "Blood gas, kidney function and ECG",
+    "Organophosphate poisoning",
+    "Other causes of fits",
+    "Airway, breathing and circulation",
+    "Wash skin with soap and water",
+    "Activated charcoal",
+    "Antiseizure medicine",
+    "Treat for organophosphate as well",
+    "Watch for at least 24 hours"
+  ],
+  "aliases": [
+    "mosquito repellent liquid poisoning",
+    "cypermethrin poisoning",
+    "pyrethroid insecticide poisoning",
+    "deltamethrin poisoning"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology",
+  "specialty": "Emergency Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ramchandra AM, Chacko B, Victor PJ. Pyrethroid poisoning. Indian Journal of Critical Care Medicine, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Burning or tingling of the face and skin after contact, which settles in 12 to 24 hours",
+      "Most people recover well with supportive care",
+      "After swallowing: nausea, vomiting and belly pain",
+      "Severe cases have drowsiness, fits or respiratory failure, nearly all within 24 hours",
+      "Many products also contain an organophosphate, so check the container"
+    ],
+    "pathophysiology": "Pyrethroids hold open the sodium channels of nerve and muscle, so cells fire again and again. Some types also act on chloride channels.",
+    "additionalDifferentials": [
+      "Organophosphate poisoning: Cholinergic signs may lead if the product is mixed",
+      "Other causes of fits"
+    ],
+    "additionalInvestigations": [
+      "Container or product name: Shows whether an organophosphate is mixed in",
+      "Glasgow Coma Scale: 13 or below predicts complications",
+      "Glucose: High values in people without diabetes predict complications",
+      "Blood gas, kidney function and ECG: Acidosis, kidney injury and abnormal rhythm"
+    ],
+    "redFlags": [
+      "Drowsiness or coma",
+      "Fits",
+      "Breathing difficulty or low blood pressure",
+      "Large amount, or mixed with an organophosphate"
+    ],
+    "prognosis": "Good for most. About 3 in 100 adults died in one Korean hospital series.",
+    "pitfalls": [
+      "Stomach washout, which risks solvent entering the lungs",
+      "Atropine given for drooling alone, which may make fits more likely"
+    ],
+    "management": [
+      "Airway, breathing and circulation: First; there is no antidote",
+      "Wash skin with soap and water: Skin contact",
+      "Activated charcoal: Only within an hour of swallowing",
+      "Antiseizure medicine: Fits",
+      "Treat for organophosphate as well: Mixed product with cholinergic signs",
+      "Watch for at least 24 hours: When most complications appear"
+    ],
+    "references": [
+      "Ramchandra AM, Chacko B, Victor PJ. Pyrethroid poisoning. Indian Journal of Critical Care Medicine, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6996658",
+      "Kim D, Moon J, Chun B. The initial hyperglycemia in acute type II pyrethroid poisoning. Journal of Korean Medical Science, 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4366955"
+    ],
+    "crossLinks": [
+      "organophosphate_poisoning",
+      "organochlorine_poisoning"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ramchandra AM, Chacko B, Victor PJ. Pyrethroid poisoning. Indian Journal of Critical Care Medicine, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6996658"
+    },
+    {
+      "id": "c2",
+      "label": "Kim D, Moon J, Chun B. The initial hyperglycemia in acute type II pyrethroid poisoning. Journal of Korean Medical Science, 2015",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366955"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pyrethroid_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Container or product name",
+          "cells": [
+            {
+              "text": "Shows whether an organophosphate is mixed in"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glasgow Coma Scale",
+          "cells": [
+            {
+              "text": "13 or below predicts complications"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Glucose",
+          "cells": [
+            {
+              "text": "High values in people without diabetes predict complications"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Blood gas, kidney function and ECG",
+          "cells": [
+            {
+              "text": "Acidosis, kidney injury and abnormal rhythm"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "pyrethroid_poisoning-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Organophosphate poisoning",
+          "cells": [
+            {
+              "text": "Cholinergic signs may lead if the product is mixed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pyrethroid_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Airway, breathing and circulation",
+          "cells": [
+            {
+              "text": "First; there is no antidote"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wash skin with soap and water",
+          "cells": [
+            {
+              "text": "Skin contact"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Activated charcoal",
+          "cells": [
+            {
+              "text": "Only within an hour of swallowing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiseizure medicine",
+          "cells": [
+            {
+              "text": "Fits"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat for organophosphate as well",
+          "cells": [
+            {
+              "text": "Mixed product with cholinergic signs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch for at least 24 hours",
+          "cells": [
+            {
+              "text": "When most complications appear"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

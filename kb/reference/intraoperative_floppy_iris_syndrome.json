@@ -1,0 +1,168 @@
+{
+  "id": "intraoperative_floppy_iris_syndrome",
+  "name": "Intraoperative floppy iris syndrome",
+  "hyTerms": [
+    "Medicine history",
+    "Size of the widened pupil before surgery",
+    "Small pupil from another cause",
+    "Plan ahead",
+    "Atropine drops before surgery",
+    "Adrenaline or phenylephrine inside the eye",
+    "Iris hooks or pupil ring",
+    "Ask the urologist and eye surgeon to share the plan"
+  ],
+  "aliases": [
+    "IFIS",
+    "floppy iris syndrome",
+    "tamsulosin eye surgery problem"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Christou CD, et al. Intraoperative floppy iris syndrome: updated perspectives. Clinical Ophthalmology, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Trouble during cataract surgery in people who take tamsulosin or similar medicines",
+      "Three signs: floppy billowing iris, iris slipping out through the cuts, and a pupil that keeps shrinking",
+      "Found in about 1 to 13 percent of cataract operations",
+      "Stopping tamsulosin for some days does not reliably prevent it",
+      "Ask about prostate medicines before every cataract operation, in women too"
+    ],
+    "pathophysiology": "Alpha-1 blockers relax the muscle that widens the pupil and may change it for good.",
+    "additionalDifferentials": [
+      "Small pupil from another cause"
+    ],
+    "additionalInvestigations": [
+      "Medicine history: Tamsulosin has the highest risk; also alfuzosin, doxazosin, silodosin, finasteride and some antipsychotics",
+      "Size of the widened pupil before surgery: A small pupil raises the risk"
+    ],
+    "redFlags": [
+      "Small pupil before surgery in someone on tamsulosin",
+      "Torn lens capsule or loss of vitreous during surgery"
+    ],
+    "prognosis": "Near-normal results when it is expected and planned for. Complications are more common when it comes as a surprise.",
+    "pitfalls": [
+      "Not telling the eye surgeon about tamsulosin, past or present",
+      "Stretching the pupil when the syndrome is expected"
+    ],
+    "management": [
+      "Plan ahead: Experienced surgeon and gentle technique with low fluid flow",
+      "Atropine drops before surgery: Helps keep the pupil wide",
+      "Adrenaline or phenylephrine inside the eye: During surgery",
+      "Iris hooks or pupil ring: Pupil stays small",
+      "Ask the urologist and eye surgeon to share the plan: Anyone on a prostate medicine who may need cataract surgery"
+    ],
+    "references": [
+      "Christou CD, et al. Intraoperative floppy iris syndrome: updated perspectives. Clinical Ophthalmology, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7039091"
+    ],
+    "crossLinks": [
+      "cataract_lens_surgery",
+      "benign_prostatic_hyperplasia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Christou CD, et al. Intraoperative floppy iris syndrome: updated perspectives. Clinical Ophthalmology, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039091"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "intraoperative_floppy_iris_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Medicine history",
+          "cells": [
+            {
+              "text": "Tamsulosin has the highest risk; also alfuzosin, doxazosin, silodosin, finasteride and some antipsychotics"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Size of the widened pupil before surgery",
+          "cells": [
+            {
+              "text": "A small pupil raises the risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "intraoperative_floppy_iris_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Plan ahead",
+          "cells": [
+            {
+              "text": "Experienced surgeon and gentle technique with low fluid flow"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Atropine drops before surgery",
+          "cells": [
+            {
+              "text": "Helps keep the pupil wide"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adrenaline or phenylephrine inside the eye",
+          "cells": [
+            {
+              "text": "During surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Iris hooks or pupil ring",
+          "cells": [
+            {
+              "text": "Pupil stays small"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask the urologist and eye surgeon to share the plan",
+          "cells": [
+            {
+              "text": "Anyone on a prostate medicine who may need cataract surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

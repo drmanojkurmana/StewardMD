@@ -1,0 +1,162 @@
+{
+  "id": "fatal_insomnia",
+  "name": "Fatal insomnia (familial and sporadic)",
+  "hyTerms": [
+    "PRNP gene test",
+    "Sleep study",
+    "FDG-PET or SPECT",
+    "MRI and spinal fluid prion tests",
+    "Creutzfeldt-Jakob disease",
+    "Other causes of rapid dementia with unsteadiness",
+    "Ordinary long-term insomnia",
+    "Supportive care",
+    "Genetic test"
+  ],
+  "aliases": [
+    "fatal familial insomnia",
+    "FFI",
+    "sporadic fatal insomnia"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Appleby B. Fatal insomnia. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A very rare prion disease that destroys sleep and is always fatal",
+      "The inherited form starts at about 40 years on average, but anywhere from the 20s to the 70s",
+      "Sleeplessness comes with memory loss, unsteadiness and later sweating, fast pulse and high blood pressure",
+      "In the non-inherited form sleep complaints may be missing at first",
+      "It is rare, so think of it only when sleep loss comes with these other signs"
+    ],
+    "pathophysiology": "Misfolded prion protein builds up, mainly damaging the thalamus. The inherited form comes from a dominant PRNP gene variant.",
+    "additionalDifferentials": [
+      "Creutzfeldt-Jakob disease",
+      "Other causes of rapid dementia with unsteadiness",
+      "Ordinary long-term insomnia"
+    ],
+    "additionalInvestigations": [
+      "PRNP gene test: Confirms the familial form",
+      "Sleep study: Loss of normal sleep stages",
+      "FDG-PET or SPECT: Low activity in the thalamus",
+      "MRI and spinal fluid prion tests: Often unhelpful or negative"
+    ],
+    "redFlags": [
+      "Rapid memory loss with unsteadiness",
+      "Fever, sweating, fast pulse and high blood pressure",
+      "Same illness in the family"
+    ],
+    "prognosis": "Fatal, usually within 1 to 6 years.",
+    "pitfalls": [
+      "Relying on MRI or spinal fluid tests",
+      "Missing the non-inherited form because sleep seems normal"
+    ],
+    "management": [
+      "Supportive care: No treatment changes the course",
+      "Genetic test: Confirms the family form"
+    ],
+    "references": [
+      "Appleby B. Fatal insomnia. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/neurologic-disorders/prion-diseases/fatal-insomnia"
+    ],
+    "crossLinks": [
+      "gerstmann_straussler_scheinker_disease",
+      "insomnia_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Appleby B. Fatal insomnia. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/neurologic-disorders/prion-diseases/fatal-insomnia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fatal_insomnia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "PRNP gene test",
+          "cells": [
+            {
+              "text": "Confirms the familial form"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sleep study",
+          "cells": [
+            {
+              "text": "Loss of normal sleep stages"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FDG-PET or SPECT",
+          "cells": [
+            {
+              "text": "Low activity in the thalamus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI and spinal fluid prion tests",
+          "cells": [
+            {
+              "text": "Often unhelpful or negative"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fatal_insomnia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "No treatment changes the course"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic test",
+          "cells": [
+            {
+              "text": "Confirms the family form"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

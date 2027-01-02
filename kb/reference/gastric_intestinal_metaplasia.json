@@ -1,0 +1,181 @@
+{
+  "id": "gastric_intestinal_metaplasia",
+  "name": "Gastric intestinal metaplasia",
+  "hyTerms": [
+    "Endoscopy with biopsies",
+    "Helicobacter pylori test",
+    "Family history of stomach cancer",
+    "Pathology report of complete or incomplete type",
+    "Autoimmune gastritis",
+    "Gastric dysplasia or early cancer",
+    "Clear Helicobacter pylori",
+    "No routine surveillance at low risk",
+    "Endoscopy every 3 to 5 years",
+    "Discuss the risks and limits of repeat endoscopy"
+  ],
+  "aliases": [
+    "intestinal metaplasia of stomach",
+    "GIM"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Gupta S et al. AGA clinical practice guidelines on management of gastric intestinal metaplasia. Gastroenterology, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Stomach lining replaced by intestine-type cells, usually found by chance on biopsy",
+      "Found in about 5 percent of people who have stomach biopsies",
+      "It is a step on the way to cancer, but the yearly risk is low, at about 0.16 percent",
+      "Test for and treat Helicobacter pylori in everyone who has it",
+      "Family history, incomplete type and spread to the stomach body raise the risk"
+    ],
+    "pathophysiology": "Long-standing inflammation, mostly from Helicobacter pylori, thins the lining. Intestine-type cells then replace it, and a few go on to dysplasia and cancer.",
+    "additionalDifferentials": [
+      "Autoimmune gastritis",
+      "Gastric dysplasia or early cancer"
+    ],
+    "additionalInvestigations": [
+      "Endoscopy with biopsies: Shows extent and type",
+      "Helicobacter pylori test: Everyone, and treat if positive",
+      "Family history of stomach cancer: Raises risk four to five times",
+      "Pathology report of complete or incomplete type: Incomplete type carries about three times the risk"
+    ],
+    "redFlags": [
+      "Dysplasia on biopsy",
+      "Parent, brother, sister or child with stomach cancer",
+      "Extensive or incomplete type"
+    ],
+    "prognosis": "Most never develop cancer, which occurs in about 1.6 percent over 10 years.",
+    "pitfalls": [
+      "Calling it cancer",
+      "Repeat endoscopy every year for everyone"
+    ],
+    "management": [
+      "Clear Helicobacter pylori: Strongest recommendation; lowers cancer risk by about a third",
+      "No routine surveillance at low risk: American guideline, based on weak evidence",
+      "Endoscopy every 3 to 5 years: Consider with high-risk features, by shared decision",
+      "Discuss the risks and limits of repeat endoscopy: People with higher risk"
+    ],
+    "references": [
+      "Gupta S et al. AGA clinical practice guidelines on management of gastric intestinal metaplasia. Gastroenterology, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7340330/"
+    ],
+    "crossLinks": [
+      "helicobacter_pylori_infection",
+      "autoimmune_gastritis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Gupta S et al. AGA clinical practice guidelines on management of gastric intestinal metaplasia. Gastroenterology, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7340330/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gastric_intestinal_metaplasia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Endoscopy with biopsies",
+          "cells": [
+            {
+              "text": "Shows extent and type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Helicobacter pylori test",
+          "cells": [
+            {
+              "text": "Everyone, and treat if positive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family history of stomach cancer",
+          "cells": [
+            {
+              "text": "Raises risk four to five times"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pathology report of complete or incomplete type",
+          "cells": [
+            {
+              "text": "Incomplete type carries about three times the risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gastric_intestinal_metaplasia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Clear Helicobacter pylori",
+          "cells": [
+            {
+              "text": "Strongest recommendation; lowers cancer risk by about a third"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No routine surveillance at low risk",
+          "cells": [
+            {
+              "text": "American guideline, based on weak evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopy every 3 to 5 years",
+          "cells": [
+            {
+              "text": "Consider with high-risk features, by shared decision"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Discuss the risks and limits of repeat endoscopy",
+          "cells": [
+            {
+              "text": "People with higher risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

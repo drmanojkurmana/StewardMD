@@ -1,0 +1,233 @@
+{
+  "id": "photosensitive_epilepsy",
+  "name": "Photosensitive epilepsy",
+  "hyTerms": [
+    "History of triggers",
+    "EEG with flashing light",
+    "Look for the epilepsy type",
+    "Video EEG",
+    "Juvenile myoclonic epilepsy",
+    "Non-epileptic attack",
+    "Migraine",
+    "Avoid known triggers",
+    "Screen habits",
+    "Sleep well and limit stress and stimulant drugs",
+    "Tinted lenses, sunglasses or a brimmed hat",
+    "Antiseizure medicine"
+  ],
+  "aliases": [
+    "flashing light epilepsy",
+    "video game epilepsy",
+    "reflex epilepsy",
+    "sunflower syndrome",
+    "visually provoked seizures"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kasteleijn-Nolst Trenite D, et al. Frequently asked questions and answers on visually-provoked (photosensitive) epilepsy. Epilepsy and Behavior Reports, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Seizures set off by flashing light or strong patterns, most often between 7 and 19 years of age",
+      "The commonest reflex epilepsy; about 2 percent of people with epilepsy have it",
+      "Flashes of 10 to 25 a second are the most risky",
+      "If caught by flashing light, cover one eye with the palm and look away; closing the eyes helps less",
+      "More than half grow out of it by adulthood"
+    ],
+    "pathophysiology": "The brain is over-sensitive to flicker, strong contrast or red flashes. Light reaching both eyes and filling much of the view raises the risk.",
+    "additionalDifferentials": [
+      "Juvenile myoclonic epilepsy: Often light-sensitive too",
+      "Non-epileptic attack: Video EEG",
+      "Migraine: Can occur in the same person"
+    ],
+    "additionalInvestigations": [
+      "History of triggers: Screens, games, sunlight through trees, or striped patterns",
+      "EEG with flashing light: Abnormal response supports it, but many people with that response never have seizures",
+      "Look for the epilepsy type: Juvenile myoclonic epilepsy and eyelid myoclonia are common partners",
+      "Video EEG: Doubtful attacks during gaming"
+    ],
+    "redFlags": [
+      "Seizures that go on in spite of avoiding triggers",
+      "Driving: local restrictions may apply"
+    ],
+    "prognosis": "Often limited in time, but medicine should be stopped only under medical supervision with an EEG.",
+    "pitfalls": [
+      "Calling an abnormal flash response a seizure disorder by itself",
+      "Stopping medicine because the attacks have gone"
+    ],
+    "management": [
+      "Avoid known triggers: First step",
+      "Screen habits: Sit well back, keep the room lit, lower brightness, take breaks and turn off autoplay",
+      "Sleep well and limit stress and stimulant drugs: Lower the risk",
+      "Tinted lenses, sunglasses or a brimmed hat: Help some people",
+      "Antiseizure medicine: If avoidance is not enough"
+    ],
+    "references": [
+      "Kasteleijn-Nolst Trenite D, et al. Frequently asked questions and answers on visually-provoked (photosensitive) epilepsy. Epilepsy and Behavior Reports, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC11995705"
+    ],
+    "crossLinks": [
+      "juvenile_myoclonic_epilepsy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kasteleijn-Nolst Trenite D, et al. Frequently asked questions and answers on visually-provoked (photosensitive) epilepsy. Epilepsy and Behavior Reports, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995705"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "photosensitive_epilepsy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History of triggers",
+          "cells": [
+            {
+              "text": "Screens, games, sunlight through trees, or striped patterns"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG with flashing light",
+          "cells": [
+            {
+              "text": "Abnormal response supports it, but many people with that response never have seizures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for the epilepsy type",
+          "cells": [
+            {
+              "text": "Juvenile myoclonic epilepsy and eyelid myoclonia are common partners"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Video EEG",
+          "cells": [
+            {
+              "text": "Doubtful attacks during gaming"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "photosensitive_epilepsy-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Juvenile myoclonic epilepsy",
+          "cells": [
+            {
+              "text": "Often light-sensitive too"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Non-epileptic attack",
+          "cells": [
+            {
+              "text": "Video EEG"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Migraine",
+          "cells": [
+            {
+              "text": "Can occur in the same person"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "photosensitive_epilepsy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Avoid known triggers",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen habits",
+          "cells": [
+            {
+              "text": "Sit well back, keep the room lit, lower brightness, take breaks and turn off autoplay"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sleep well and limit stress and stimulant drugs",
+          "cells": [
+            {
+              "text": "Lower the risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tinted lenses, sunglasses or a brimmed hat",
+          "cells": [
+            {
+              "text": "Help some people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiseizure medicine",
+          "cells": [
+            {
+              "text": "If avoidance is not enough"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "anisometropia",
+  "name": "Anisometropia",
+  "hyTerms": [
+    "Vision in each eye separately",
+    "Refraction after eye drops that relax focusing",
+    "Depth vision and squint test",
+    "Full eye examination",
+    "Squint amblyopia",
+    "Congenital cataract",
+    "Corneal disease",
+    "Glasses with full correction",
+    "Patch or atropine drops to the better eye",
+    "Contact lenses",
+    "Slow the growth of short sight",
+    "Refractive surgery"
+  ],
+  "aliases": [
+    "unequal refractive error",
+    "different power in each eye",
+    "anisometropic amblyopia"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology / Paediatrics",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Lee CW et al. Anisometropia in children: current understanding and clinical implications. Taiwan Journal of Ophthalmology, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A difference in glasses power between the two eyes of 1 dioptre or more",
+      "In a child the blurred eye can become lazy (amblyopia), though both eyes look normal",
+      "Long-sighted difference of 1.5 dioptres or more carries the most risk",
+      "It causes half to two thirds of amblyopia",
+      "Vision screening of each eye separately finds it"
+    ],
+    "pathophysiology": "One eye usually grows longer than the other. In early childhood the brain ignores the blurred image, and depth vision suffers.",
+    "additionalDifferentials": [
+      "Squint amblyopia: Eyes not straight",
+      "Congenital cataract: White or dull red reflex",
+      "Corneal disease"
+    ],
+    "additionalInvestigations": [
+      "Vision in each eye separately: Poor vision in one eye",
+      "Refraction after eye drops that relax focusing: Measures the difference",
+      "Depth vision and squint test: Often reduced",
+      "Full eye examination: Excludes cataract or corneal disease"
+    ],
+    "redFlags": [
+      "White pupil or absent red reflex",
+      "New squint",
+      "Poor vision not improved by glasses"
+    ],
+    "prognosis": "Good when found early. In infants it often improves by itself by preschool age.",
+    "pitfalls": [
+      "Testing with both eyes open only",
+      "Stopping follow-up once glasses are given"
+    ],
+    "management": [
+      "Glasses with full correction: First step",
+      "Patch or atropine drops to the better eye: If vision stays poor with glasses",
+      "Contact lenses: Large differences, or after cataract surgery",
+      "Slow the growth of short sight: Selected children with short sight in one eye",
+      "Refractive surgery: Not established in children"
+    ],
+    "references": [
+      "Lee CW et al. Anisometropia in children: current understanding and clinical implications. Taiwan Journal of Ophthalmology, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13431224/"
+    ],
+    "crossLinks": [
+      "amblyopia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Lee CW et al. Anisometropia in children: current understanding and clinical implications. Taiwan Journal of Ophthalmology, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13431224/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anisometropia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Vision in each eye separately",
+          "cells": [
+            {
+              "text": "Poor vision in one eye"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Refraction after eye drops that relax focusing",
+          "cells": [
+            {
+              "text": "Measures the difference"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Depth vision and squint test",
+          "cells": [
+            {
+              "text": "Often reduced"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full eye examination",
+          "cells": [
+            {
+              "text": "Excludes cataract or corneal disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anisometropia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Squint amblyopia",
+          "cells": [
+            {
+              "text": "Eyes not straight"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Congenital cataract",
+          "cells": [
+            {
+              "text": "White or dull red reflex"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anisometropia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Glasses with full correction",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Patch or atropine drops to the better eye",
+          "cells": [
+            {
+              "text": "If vision stays poor with glasses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Contact lenses",
+          "cells": [
+            {
+              "text": "Large differences, or after cataract surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Slow the growth of short sight",
+          "cells": [
+            {
+              "text": "Selected children with short sight in one eye"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Refractive surgery",
+          "cells": [
+            {
+              "text": "Not established in children"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

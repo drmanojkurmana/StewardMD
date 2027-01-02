@@ -1,0 +1,214 @@
+{
+  "id": "denture_stomatitis",
+  "name": "Denture stomatitis",
+  "hyTerms": [
+    "Look under the denture",
+    "Check the denture",
+    "Look for risk factors",
+    "Sore from an ill-fitting denture",
+    "Reaction to the denture material",
+    "Other oral candidiasis",
+    "Leave dentures out at night",
+    "Clean mouth and denture well, with a denture cleanser",
+    "Adjust or remake the denture",
+    "Antifungal gel, lozenge or mouthwash",
+    "Antifungal by mouth",
+    "Stop smoking and control diabetes"
+  ],
+  "aliases": [
+    "denture sore mouth",
+    "chronic atrophic candidiasis",
+    "denture related candidiasis"
+  ],
+  "class": "infective",
+  "system": "Dental / Infection",
+  "specialty": "Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Abuhajar E, et al. Management of chronic atrophic candidiasis (denture stomatitis): a narrative review. International Journal of Environmental Research and Public Health, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Red palate that matches the shape of the denture",
+      "Usually painless, though some people feel burning or have bad breath",
+      "Very common in denture wearers",
+      "Wearing dentures at night and poor cleaning are the main habits behind it",
+      "It comes back if only the antifungal is given"
+    ],
+    "pathophysiology": "Candida albicans grows as a film on the denture. Poor fit, rubbing, dry mouth, smoking and weak immunity add to it.",
+    "additionalDifferentials": [
+      "Sore from an ill-fitting denture: Local redness",
+      "Reaction to the denture material",
+      "Other oral candidiasis"
+    ],
+    "additionalInvestigations": [
+      "Look under the denture: Type 1 is local redness, type 2 is spread over the area, type 3 is a grainy overgrowth",
+      "Check the denture: Fit, age and cleanliness",
+      "Look for risk factors: Diabetes, steroids, antibiotics, dry mouth and smoking"
+    ],
+    "redFlags": [
+      "Cracks at the corners of the mouth or sore tongue: wider candida infection",
+      "Weak immune system or poorly controlled diabetes"
+    ],
+    "prognosis": "Good if the habits change. It often returns because the film stays on the denture.",
+    "pitfalls": [
+      "Treating the mouth but not the denture",
+      "Azole antifungal in someone on warfarin without checking"
+    ],
+    "management": [
+      "Leave dentures out at night: Everyone",
+      "Clean mouth and denture well, with a denture cleanser: Everyone",
+      "Adjust or remake the denture: Poor fit or old denture",
+      "Antifungal gel, lozenge or mouthwash: Main medicine",
+      "Antifungal by mouth: Local treatment failed or other illness",
+      "Stop smoking and control diabetes: Lowers recurrence"
+    ],
+    "references": [
+      "Abuhajar E, et al. Management of chronic atrophic candidiasis (denture stomatitis): a narrative review. International Journal of Environmental Research and Public Health, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC9967389"
+    ],
+    "crossLinks": [
+      "oral_candidiasis",
+      "angular_cheilitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Abuhajar E, et al. Management of chronic atrophic candidiasis (denture stomatitis): a narrative review. International Journal of Environmental Research and Public Health, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9967389"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "denture_stomatitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look under the denture",
+          "cells": [
+            {
+              "text": "Type 1 is local redness, type 2 is spread over the area, type 3 is a grainy overgrowth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check the denture",
+          "cells": [
+            {
+              "text": "Fit, age and cleanliness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for risk factors",
+          "cells": [
+            {
+              "text": "Diabetes, steroids, antibiotics, dry mouth and smoking"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "denture_stomatitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Sore from an ill-fitting denture",
+          "cells": [
+            {
+              "text": "Local redness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "denture_stomatitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Leave dentures out at night",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clean mouth and denture well, with a denture cleanser",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adjust or remake the denture",
+          "cells": [
+            {
+              "text": "Poor fit or old denture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antifungal gel, lozenge or mouthwash",
+          "cells": [
+            {
+              "text": "Main medicine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antifungal by mouth",
+          "cells": [
+            {
+              "text": "Local treatment failed or other illness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop smoking and control diabetes",
+          "cells": [
+            {
+              "text": "Lowers recurrence"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

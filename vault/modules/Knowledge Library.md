@@ -252,7 +252,7 @@ Owner screenshot (Android, AITL page): "Fix UI looks ugly. And Scroll horizontal
 - Compared by name and exact synonym with MONDO (release 2026-12-01, CC BY 4.0, which carries Orphanet, OMIM and ICD
   links). About 6,300 standalone terms still have no page; this is an upper limit, because some will merge.
 - 42 pages added, all `ai_drafted`. Their `citations` list only references that were opened for that page.
-- 45 more pages added on 2 Jan 2027 (second batch), same rules, all `ai_drafted` and not clinician-reviewed.
+- 272 more pages added on 2 Jan 2027 (batches two and three), same rules, all `ai_drafted` and not clinician-reviewed.
 - After adding pages, rebuild: `build-kb-enrichment.mjs`, `build-disease-ids.mjs`, `scripts/build-kb-table-index.mjs`,
   `scripts/build-maik-source-names.mjs`, then bump the KB tokens in kb-loader.js, kb-v2-loader.js and dutypack-core.js.
 - Gotcha: a full `build-kb-v2.mjs` run changes 366 existing entries, because `kb/dist/v2` was edited after its last build

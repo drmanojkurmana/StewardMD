@@ -1,0 +1,230 @@
+{
+  "id": "benzodiazepine_withdrawal",
+  "name": "Benzodiazepine dependence and withdrawal",
+  "hyTerms": [
+    "Medicine history",
+    "Earlier withdrawal",
+    "Mental health and sleep review",
+    "Other drugs and alcohol",
+    "Return of anxiety or insomnia",
+    "Alcohol withdrawal",
+    "Benzodiazepine use disorder",
+    "Gradual taper",
+    "Pause or slow down",
+    "Change to a longer-acting drug",
+    "Cognitive behavioural therapy",
+    "Hospital care",
+    "Avoid starting long courses"
+  ],
+  "aliases": [
+    "benzodiazepine withdrawal",
+    "benzodiazepine dependence",
+    "alprazolam dependence",
+    "sleeping pill dependence"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry / Toxicology",
+  "specialty": "Psychiatry / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Brunner E et al. Joint clinical practice guideline on benzodiazepine tapering. Journal of General Internal Medicine, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Regular use can cause physical dependence within weeks, even at prescribed doses",
+      "Sudden stopping can cause life-threatening withdrawal with seizures and delirium",
+      "Short-acting drugs such as alprazolam cause dependence fastest",
+      "Dependence is not the same as addiction; only about 1 to 2 percent of users have a use disorder",
+      "Slow, agreed reduction works best"
+    ],
+    "pathophysiology": "Brain receptors adapt to regular use. When the drug is removed quickly, the brain is left over-excited.",
+    "additionalDifferentials": [
+      "Return of anxiety or insomnia",
+      "Alcohol withdrawal",
+      "Benzodiazepine use disorder: Loss of control and harm"
+    ],
+    "additionalInvestigations": [
+      "Medicine history: Drug, amount, days a week, duration, alcohol and opioids",
+      "Earlier withdrawal: Past seizure or delirium predicts another",
+      "Mental health and sleep review: The original problem often returns",
+      "Other drugs and alcohol: Raise the risk"
+    ],
+    "redFlags": [
+      "Seizure or confusion",
+      "Taking opioids or much alcohol as well",
+      "Pregnancy",
+      "Severe loss of sleep in bipolar disorder"
+    ],
+    "prognosis": "Most people can stop with a slow plan, which may take months, or longer after years of use.",
+    "pitfalls": [
+      "Stopping suddenly",
+      "Flumazenil in a dependent person, which can cause seizures",
+      "Forcing a fixed schedule on everyone"
+    ],
+    "management": [
+      "Gradual taper: Cut by about 5 to 10 percent every 2 to 4 weeks, and not more than 25 percent in 2 weeks",
+      "Pause or slow down: If symptoms are troublesome",
+      "Change to a longer-acting drug: An option for some",
+      "Cognitive behavioural therapy: For anxiety or insomnia alongside",
+      "Hospital care: Severe withdrawal, past withdrawal seizures or unstable illness",
+      "Avoid starting long courses: Review the need at every prescription, at least every 3 months"
+    ],
+    "references": [
+      "Brunner E et al. Joint clinical practice guideline on benzodiazepine tapering. Journal of General Internal Medicine, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12463801"
+    ],
+    "crossLinks": [
+      "delirium_tremens",
+      "generalized_anxiety_disorder",
+      "insomnia_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Brunner E et al. Joint clinical practice guideline on benzodiazepine tapering. Journal of General Internal Medicine, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12463801"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "benzodiazepine_withdrawal-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Medicine history",
+          "cells": [
+            {
+              "text": "Drug, amount, days a week, duration, alcohol and opioids"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Earlier withdrawal",
+          "cells": [
+            {
+              "text": "Past seizure or delirium predicts another"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mental health and sleep review",
+          "cells": [
+            {
+              "text": "The original problem often returns"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Other drugs and alcohol",
+          "cells": [
+            {
+              "text": "Raise the risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "benzodiazepine_withdrawal-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Benzodiazepine use disorder",
+          "cells": [
+            {
+              "text": "Loss of control and harm"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "benzodiazepine_withdrawal-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Gradual taper",
+          "cells": [
+            {
+              "text": "Cut by about 5 to 10 percent every 2 to 4 weeks, and not more than 25 percent in 2 weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pause or slow down",
+          "cells": [
+            {
+              "text": "If symptoms are troublesome"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Change to a longer-acting drug",
+          "cells": [
+            {
+              "text": "An option for some"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "For anxiety or insomnia alongside"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital care",
+          "cells": [
+            {
+              "text": "Severe withdrawal, past withdrawal seizures or unstable illness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid starting long courses",
+          "cells": [
+            {
+              "text": "Review the need at every prescription, at least every 3 months"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

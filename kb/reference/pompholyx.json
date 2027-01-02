@@ -1,0 +1,231 @@
+{
+  "id": "pompholyx",
+  "name": "Pompholyx (dyshidrotic eczema)",
+  "hyTerms": [
+    "Clinical examination",
+    "Skin scrapings",
+    "Patch test",
+    "Skin biopsy",
+    "Tinea of the hand or foot",
+    "Irritant or allergic contact dermatitis",
+    "Palmoplantar pustulosis",
+    "Scabies",
+    "Bullous pemphigoid",
+    "Avoid triggers and use plenty of moisturiser",
+    "Strong steroid cream",
+    "Potassium permanganate soaks",
+    "Treat heavy sweating or infection",
+    "Short oral steroid course"
+  ],
+  "aliases": [
+    "dyshidrotic eczema",
+    "vesicular hand eczema",
+    "cheiropompholyx",
+    "pedopompholyx"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Jain MA, Jarrett P. Dyshidrotic eczema. DermNet, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Crops of tiny, deep, very itchy blisters on the palms, sides of the fingers or soles",
+      "Usually the same on both sides, and it peels in 2 to 3 weeks",
+      "Comes back again and again",
+      "Blisters on one hand or foot only suggest fungus, so take scrapings",
+      "Nickel, sweating, athlete's foot, smoking and a tendency to eczema are linked with it"
+    ],
+    "pathophysiology": "The cause is unknown. Blocked sweat glands are no longer thought to explain it.",
+    "additionalDifferentials": [
+      "Tinea of the hand or foot: Think of it when only one side is affected",
+      "Irritant or allergic contact dermatitis",
+      "Palmoplantar pustulosis",
+      "Scabies",
+      "Bullous pemphigoid"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Usually enough",
+      "Skin scrapings: If one-sided, to look for fungus",
+      "Patch test: Long-lasting or unusual cases",
+      "Skin biopsy: Seldom needed"
+    ],
+    "redFlags": [
+      "Pus, spreading redness or fever: infection",
+      "Nail fold infection with nail damage",
+      "Unable to work or walk"
+    ],
+    "prognosis": "Can come and go for a long time, but settles in time for many people.",
+    "pitfalls": [
+      "Missing fungal infection",
+      "Not asking about metal contact and work"
+    ],
+    "management": [
+      "Avoid triggers and use plenty of moisturiser: Every stage",
+      "Strong steroid cream: Flare",
+      "Potassium permanganate soaks: Wet, blistering stage",
+      "Treat heavy sweating or infection: If present",
+      "Short oral steroid course: For quick relief",
+      "Light treatment, immunosuppressant or dupilumab: Other options for long-lasting disease"
+    ],
+    "references": [
+      "Jain MA, Jarrett P. Dyshidrotic eczema. DermNet, 2023. https://dermnetnz.org/topics/dyshidrotic-eczema"
+    ],
+    "crossLinks": [
+      "contact_dermatitis",
+      "palmoplantar_pustulosis",
+      "dermatophytosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Jain MA, Jarrett P. Dyshidrotic eczema. DermNet, 2023",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/dyshidrotic-eczema"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pompholyx-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Usually enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin scrapings",
+          "cells": [
+            {
+              "text": "If one-sided, to look for fungus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Patch test",
+          "cells": [
+            {
+              "text": "Long-lasting or unusual cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Seldom needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pompholyx-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Tinea of the hand or foot",
+          "cells": [
+            {
+              "text": "Think of it when only one side is affected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pompholyx-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Avoid triggers and use plenty of moisturiser",
+          "cells": [
+            {
+              "text": "Every stage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Strong steroid cream",
+          "cells": [
+            {
+              "text": "Flare"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Potassium permanganate soaks",
+          "cells": [
+            {
+              "text": "Wet, blistering stage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat heavy sweating or infection",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Short oral steroid course",
+          "cells": [
+            {
+              "text": "For quick relief"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Light treatment, immunosuppressant or dupilumab",
+          "cells": [
+            {
+              "text": "Other options for long-lasting disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

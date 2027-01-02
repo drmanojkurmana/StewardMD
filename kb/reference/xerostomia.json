@@ -1,0 +1,211 @@
+{
+  "id": "xerostomia",
+  "name": "Dry mouth (xerostomia)",
+  "hyTerms": [
+    "Medicine review",
+    "Mouth and dental examination",
+    "Saliva flow test",
+    "Blood tests",
+    "Sjogren disease",
+    "Diabetes",
+    "Medicine side effect",
+    "Burning mouth syndrome",
+    "Head or neck nerve injury",
+    "Change the causing medicine",
+    "Sip water and chew sugar-free gum",
+    "Saliva substitute",
+    "Protect teeth",
+    "Avoid tobacco, alcohol and much caffeine"
+  ],
+  "aliases": [
+    "dry mouth",
+    "hyposalivation",
+    "reduced saliva"
+  ],
+  "class": "non_infective",
+  "system": "Oral",
+  "specialty": "Dentistry / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "National Institute of Dental and Craniofacial Research. Dry mouth, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Feeling of not having enough saliva, with trouble chewing, swallowing, tasting or speaking",
+      "Medicines are a common cause, including some for blood pressure, depression and bladder control",
+      "Sjogren disease, diabetes, HIV and radiotherapy to the head and neck are others",
+      "It is not a normal part of ageing",
+      "It leads to tooth decay and oral thrush"
+    ],
+    "pathophysiology": "Saliva moistens food, clears particles and protects teeth. Drugs, gland damage or nerve injury reduce its flow.",
+    "additionalDifferentials": [
+      "Sjogren disease",
+      "Diabetes",
+      "Medicine side effect",
+      "Burning mouth syndrome",
+      "Head or neck nerve injury"
+    ],
+    "additionalInvestigations": [
+      "Medicine review: First step",
+      "Mouth and dental examination: Decay, thrush, cracked tongue",
+      "Saliva flow test: Measures output",
+      "Blood tests: Glucose, HIV and Sjogren antibodies where suspected"
+    ],
+    "redFlags": [
+      "Repeated mouth or throat infection",
+      "Trouble swallowing",
+      "Fast tooth decay"
+    ],
+    "prognosis": "Depends on the cause. Changing a medicine often helps.",
+    "pitfalls": [
+      "Calling it old age",
+      "Ignoring the teeth, as decay is a common result"
+    ],
+    "management": [
+      "Change the causing medicine: With the prescriber",
+      "Sip water and chew sugar-free gum: Simple and useful",
+      "Saliva substitute: For comfort",
+      "Protect teeth: Good brushing and regular dental visits",
+      "Avoid tobacco, alcohol and much caffeine: They worsen dryness",
+      "Treat thrush and the underlying disease: As needed"
+    ],
+    "references": [
+      "National Institute of Dental and Craniofacial Research. Dry mouth, 2024. https://www.nidcr.nih.gov/health-info/dry-mouth"
+    ],
+    "crossLinks": [
+      "sj_gren_s_disease",
+      "oral_candidiasis",
+      "burning_mouth_syndrome",
+      "halitosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "National Institute of Dental and Craniofacial Research. Dry mouth, 2024",
+      "kind": "web",
+      "url": "https://www.nidcr.nih.gov/health-info/dry-mouth"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "xerostomia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mouth and dental examination",
+          "cells": [
+            {
+              "text": "Decay, thrush, cracked tongue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Saliva flow test",
+          "cells": [
+            {
+              "text": "Measures output"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood tests",
+          "cells": [
+            {
+              "text": "Glucose, HIV and Sjogren antibodies where suspected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "xerostomia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Change the causing medicine",
+          "cells": [
+            {
+              "text": "With the prescriber"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sip water and chew sugar-free gum",
+          "cells": [
+            {
+              "text": "Simple and useful"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Saliva substitute",
+          "cells": [
+            {
+              "text": "For comfort"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Protect teeth",
+          "cells": [
+            {
+              "text": "Good brushing and regular dental visits"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid tobacco, alcohol and much caffeine",
+          "cells": [
+            {
+              "text": "They worsen dryness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat thrush and the underlying disease",
+          "cells": [
+            {
+              "text": "As needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

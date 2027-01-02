@@ -1,0 +1,199 @@
+{
+  "id": "developmental_coordination_disorder",
+  "name": "Developmental coordination disorder (dyspraxia)",
+  "hyTerms": [
+    "Developmental, school and family history",
+    "Careful clinical examination",
+    "Standard movement test",
+    "Vision check",
+    "Screen for ADHD, autism, reading and mood problems",
+    "Cerebral palsy",
+    "Brain injury or degenerative disease",
+    "Intellectual disability",
+    "Lack of practice",
+    "Task-based training",
+    "Occupational therapy",
+    "Active video games",
+    "Support for confidence and coexisting conditions"
+  ],
+  "aliases": [
+    "dyspraxia",
+    "DCD",
+    "clumsy child syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics",
+  "specialty": "Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Blank R et al. International clinical practice recommendations on developmental coordination disorder. Developmental Medicine and Child Neurology, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Clumsiness far beyond what is expected for age that affects dressing, writing, sport and school",
+      "Affects about 5 to 6 percent of children, more boys",
+      "ADHD, autism, dyslexia and language disorder often go with it",
+      "It starts early in childhood and is not explained by brain or eye disease",
+      "Half or more still have difficulty as teenagers"
+    ],
+    "pathophysiology": "Planning movement in advance and making skills automatic are weaker, so the child relies on slow correction. The cause is not known.",
+    "additionalDifferentials": [
+      "Cerebral palsy",
+      "Brain injury or degenerative disease",
+      "Intellectual disability",
+      "Lack of practice"
+    ],
+    "additionalInvestigations": [
+      "Developmental, school and family history: Skills, effort and impact",
+      "Careful clinical examination: Excludes another cause",
+      "Standard movement test: Scored against children of the same age",
+      "Vision check: Poor sight can look the same",
+      "Screen for ADHD, autism, reading and mood problems: Common"
+    ],
+    "redFlags": [
+      "Loss of skills already learned",
+      "Signs of a neurological disease",
+      "Low mood or anxiety"
+    ],
+    "prognosis": "Lasts into the teens in 50 to 70 percent. Low activity, weight gain and poor self-esteem are risks that support can reduce.",
+    "pitfalls": [
+      "Calling the child lazy",
+      "Assuming every child grows out of it"
+    ],
+    "management": [
+      "Task-based training: Practise the real activity, in small steps",
+      "Occupational therapy: Guides practice at home and school",
+      "Active video games: Useful extra, not a replacement",
+      "Support for confidence and coexisting conditions: ADHD and anxiety"
+    ],
+    "references": [
+      "Blank R et al. International clinical practice recommendations on developmental coordination disorder. Developmental Medicine and Child Neurology, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6850610"
+    ],
+    "crossLinks": [
+      "adhd",
+      "autism_spectrum_disorder",
+      "dyslexia",
+      "cerebral_palsy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Blank R et al. International clinical practice recommendations on developmental coordination disorder. Developmental Medicine and Child Neurology, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6850610"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "developmental_coordination_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Developmental, school and family history",
+          "cells": [
+            {
+              "text": "Skills, effort and impact"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Careful clinical examination",
+          "cells": [
+            {
+              "text": "Excludes another cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Standard movement test",
+          "cells": [
+            {
+              "text": "Scored against children of the same age"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vision check",
+          "cells": [
+            {
+              "text": "Poor sight can look the same"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for ADHD, autism, reading and mood problems",
+          "cells": [
+            {
+              "text": "Common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "developmental_coordination_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Task-based training",
+          "cells": [
+            {
+              "text": "Practise the real activity, in small steps"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Occupational therapy",
+          "cells": [
+            {
+              "text": "Guides practice at home and school"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Active video games",
+          "cells": [
+            {
+              "text": "Useful extra, not a replacement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Support for confidence and coexisting conditions",
+          "cells": [
+            {
+              "text": "ADHD and anxiety"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "large_congenital_melanocytic_naevus",
+  "name": "Large and giant congenital melanocytic naevus",
+  "hyTerms": [
+    "Skin examination with measured photographs",
+    "Dermatoscope",
+    "MRI of brain and spine",
+    "Biopsy",
+    "Cafe-au-lait patch",
+    "Melanoma in the birthmark",
+    "Regular skin checks with photographs",
+    "Surgery",
+    "Remove any suspicious area at once",
+    "Child neurology"
+  ],
+  "aliases": [
+    "giant congenital naevus",
+    "bathing trunk naevus",
+    "giant hairy mole",
+    "large brown birthmark"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Paediatrics",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Oakley A, Raj G. Congenital melanocytic naevi. DermNet, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Large dark birthmark, expected to reach 20 cm or more in adult life, often hairy",
+      "Giant ones occur in about 1 in 20,000 births",
+      "Lifetime melanoma risk is about 5 to 10 percent for giant ones, and most of these melanomas appear by age 10",
+      "Pigment cells may also lie in the brain (neurocutaneous melanosis)",
+      "Marks over the spine and many small satellite marks raise the risk"
+    ],
+    "pathophysiology": "Pigment cells multiply too much before birth. The mark grows with the child and may darken or become hairy at puberty.",
+    "additionalDifferentials": [
+      "Cafe-au-lait patch",
+      "Melanoma in the birthmark: New lump, bleeding or quick change"
+    ],
+    "additionalInvestigations": [
+      "Skin examination with measured photographs: Repeat to find change",
+      "Dermatoscope: Usually an even globular pattern",
+      "MRI of brain and spine: Large mark over the spine, many satellites, or nerve symptoms",
+      "Biopsy: New lump or change"
+    ],
+    "redFlags": [
+      "New lump, ulcer or quick change",
+      "Headache, vomiting, fits or slow development"
+    ],
+    "prognosis": "The risk is highest with the largest marks. Melanoma in a giant mark is often found late and has a poor outlook.",
+    "pitfalls": [
+      "Partial removal without a plan, since it can make later checks harder",
+      "Ignoring a lump because the whole mark is dark"
+    ],
+    "management": [
+      "Regular skin checks with photographs: Everyone",
+      "Surgery: For looks, when checks are difficult, or after a change; discuss carefully",
+      "Remove any suspicious area at once: Possible melanoma",
+      "Child neurology: Nerve symptoms or abnormal MRI"
+    ],
+    "references": [
+      "Oakley A, Raj G. Congenital melanocytic naevi. DermNet, 2024. https://dermnetnz.org/topics/congenital-melanocytic-naevi"
+    ],
+    "crossLinks": [
+      "melanoma",
+      "neurocutaneous_melanosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Oakley A, Raj G. Congenital melanocytic naevi. DermNet, 2024",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/congenital-melanocytic-naevi"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "large_congenital_melanocytic_naevus-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin examination with measured photographs",
+          "cells": [
+            {
+              "text": "Repeat to find change"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dermatoscope",
+          "cells": [
+            {
+              "text": "Usually an even globular pattern"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI of brain and spine",
+          "cells": [
+            {
+              "text": "Large mark over the spine, many satellites, or nerve symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "New lump or change"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "large_congenital_melanocytic_naevus-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Melanoma in the birthmark",
+          "cells": [
+            {
+              "text": "New lump, bleeding or quick change"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "large_congenital_melanocytic_naevus-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Regular skin checks with photographs",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "For looks, when checks are difficult, or after a change; discuss carefully"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Remove any suspicious area at once",
+          "cells": [
+            {
+              "text": "Possible melanoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Child neurology",
+          "cells": [
+            {
+              "text": "Nerve symptoms or abnormal MRI"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

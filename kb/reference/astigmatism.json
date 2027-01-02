@@ -1,0 +1,147 @@
+{
+  "id": "astigmatism",
+  "name": "Astigmatism",
+  "hyTerms": [
+    "Dilated eye examination",
+    "Keratoconus",
+    "Short or long sight",
+    "Cataract",
+    "Corneal scar",
+    "Glasses or contact lenses",
+    "Surgery to reshape the cornea",
+    "No treatment"
+  ],
+  "aliases": [
+    "irregular corneal curve",
+    "cylindrical refractive error"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology / Optometry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "National Eye Institute. Astigmatism, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Blurred or distorted vision at all distances because the cornea or lens is unevenly curved",
+      "Often comes with short or long sight",
+      "Causes eye strain, headache, squinting and poor night vision",
+      "Mild cases need no treatment",
+      "It may follow an eye injury or surgery"
+    ],
+    "pathophysiology": "An eye surface that is more curved in one direction bends light unevenly, so there is no single point of focus.",
+    "additionalDifferentials": [
+      "Keratoconus",
+      "Short or long sight",
+      "Cataract",
+      "Corneal scar"
+    ],
+    "additionalInvestigations": [
+      "Dilated eye examination: The only way to confirm and measure it"
+    ],
+    "redFlags": [
+      "Sudden change in vision",
+      "Blurred vision after an eye injury"
+    ],
+    "prognosis": "Good. Glasses or contact lenses correct most cases. It cannot be prevented.",
+    "pitfalls": [
+      "Skipping eye tests in children because they do not complain"
+    ],
+    "management": [
+      "Glasses or contact lenses: Usual treatment",
+      "Surgery to reshape the cornea: An option",
+      "No treatment: If mild and without symptoms"
+    ],
+    "references": [
+      "National Eye Institute. Astigmatism, 2024. https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/astigmatism",
+      "National Eye Institute. Types of refractive errors, 2025. https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/types-refractive-errors"
+    ],
+    "crossLinks": [
+      "keratoconus",
+      "myopia",
+      "hypermetropia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "National Eye Institute. Astigmatism, 2024",
+      "kind": "web",
+      "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/astigmatism"
+    },
+    {
+      "id": "c2",
+      "label": "National Eye Institute. Types of refractive errors, 2025",
+      "kind": "web",
+      "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/types-refractive-errors"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "astigmatism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dilated eye examination",
+          "cells": [
+            {
+              "text": "The only way to confirm and measure it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "astigmatism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Glasses or contact lenses",
+          "cells": [
+            {
+              "text": "Usual treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery to reshape the cornea",
+          "cells": [
+            {
+              "text": "An option"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "If mild and without symptoms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

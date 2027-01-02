@@ -1,0 +1,296 @@
+{
+  "id": "acute_tubular_necrosis",
+  "name": "Acute tubular necrosis (acute tubular injury)",
+  "hyTerms": [
+    "Creatinine and electrolytes",
+    "Urine microscopy",
+    "Urine dipstick and protein",
+    "Ultrasound",
+    "Medicine and contrast review",
+    "Kidney biopsy",
+    "Prerenal kidney injury",
+    "Acute interstitial nephritis",
+    "Urinary obstruction",
+    "Glomerulonephritis",
+    "False rise in creatinine",
+    "Stop or replace the toxic drug",
+    "Restore circulation",
+    "Supportive care"
+  ],
+  "aliases": [
+    "ATN",
+    "acute tubular injury",
+    "toxic tubular injury",
+    "drug-induced acute tubular injury",
+    "ischaemic tubular necrosis"
+  ],
+  "class": "non_infective",
+  "system": "Nephrology",
+  "specialty": "Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Perazella MA, Rosner MH. Drug-induced acute kidney injury. Clinical Journal of the American Society of Nephrology, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Kidney injury from damage to tubule cells by poor blood flow, sepsis or toxins",
+      "Common culprit drugs: aminoglycosides, vancomycin (more so with piperacillin-tazobactam), cisplatin, amphotericin, tenofovir and contrast",
+      "Aminoglycoside and cisplatin injury usually shows after 5 to 7 days",
+      "Urine output may be normal or even high, so check creatinine",
+      "There is no specific drug treatment; remove the cause and protect the kidney while it heals"
+    ],
+    "pathophysiology": "Proximal tubule cells take up and concentrate drugs, and have high energy needs. Long or severe loss of blood flow does the same harm. Injury to mitochondria and oxidative stress lead to cell death. Sloughed cells and casts block tubules.",
+    "additionalDifferentials": [
+      "Prerenal kidney injury: Improves with fluid; bland urine or hyaline casts only",
+      "Acute interstitial nephritis: White cells in urine without infection in most cases",
+      "Urinary obstruction",
+      "Glomerulonephritis: Red cell casts",
+      "False rise in creatinine: Trimethoprim, cimetidine or cobicistat without real loss of function"
+    ],
+    "additionalInvestigations": [
+      "Creatinine and electrolytes: Rising creatinine, high potassium; low magnesium with cisplatin or aminoglycosides",
+      "Urine microscopy: Tubular cells and muddy brown granular casts strongly support it; repeat if kidney function does not recover",
+      "Urine dipstick and protein: Glucose in urine can show proximal tubule damage; red cell casts suggest glomerulonephritis",
+      "Ultrasound: Excludes obstruction",
+      "Medicine and contrast review: Dates of each exposure",
+      "Kidney biopsy: If the cause is unclear or recovery does not occur"
+    ],
+    "redFlags": [
+      "High potassium that does not respond to treatment",
+      "Fluid overload with low oxygen",
+      "Severe acidosis, confusion or pericarditis"
+    ],
+    "prognosis": "The phase of low urine output classically lasts 7 to 21 days, and a high-output phase can follow. Many recover, but recovery can be incomplete: only about half return to baseline after tenofovir injury. Chronic kidney disease may follow.",
+    "pitfalls": [
+      "Combining vancomycin with piperacillin-tazobactam without need",
+      "Giving repeated fluid to a patient who is already overloaded",
+      "Not adjusting drug doses"
+    ],
+    "management": [
+      "Stop or replace the toxic drug: And avoid other drugs that harm the kidney",
+      "Restore circulation: Small fluid boluses with reassessment if dry; stop once replete",
+      "Supportive care: Fluid balance, potassium, acid-base and nutrition",
+      "Dialysis: For refractory potassium, severe acidosis, fluid overload or uraemia",
+      "Prevention: Once-daily aminoglycoside, vancomycin levels, hydration and low-osmolar contrast",
+      "Follow-up: Check creatinine until stable, as chronic kidney disease can follow"
+    ],
+    "references": [
+      "Perazella MA, Rosner MH. Drug-induced acute kidney injury. Clinical Journal of the American Society of Nephrology, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9435983/",
+      "Fry AC, Farrington K. Management of acute renal failure. Postgraduate Medical Journal, 2006. https://pmc.ncbi.nlm.nih.gov/articles/PMC2596697",
+      "Gaggar P, Raju SB. Diagnostic utility of urine microscopy in kidney diseases. Indian Journal of Nephrology, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11303840/"
+    ],
+    "crossLinks": [
+      "aki",
+      "contrast_induced_nephropathy",
+      "tubulointerstitial_disease",
+      "rhabdo",
+      "hemolytic_uremic_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Perazella MA, Rosner MH. Drug-induced acute kidney injury. Clinical Journal of the American Society of Nephrology, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9435983/"
+    },
+    {
+      "id": "c2",
+      "label": "Fry AC, Farrington K. Management of acute renal failure. Postgraduate Medical Journal, 2006",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2596697"
+    },
+    {
+      "id": "c3",
+      "label": "Gaggar P, Raju SB. Diagnostic utility of urine microscopy in kidney diseases. Indian Journal of Nephrology, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11303840/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acute_tubular_necrosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Creatinine and electrolytes",
+          "cells": [
+            {
+              "text": "Rising creatinine, high potassium; low magnesium with cisplatin or aminoglycosides"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine microscopy",
+          "cells": [
+            {
+              "text": "Tubular cells and muddy brown granular casts strongly support it; repeat if kidney function does not recover"
+            }
+          ],
+          "cite": "c3"
+        },
+        {
+          "parameter": "Urine dipstick and protein",
+          "cells": [
+            {
+              "text": "Glucose in urine can show proximal tubule damage; red cell casts suggest glomerulonephritis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Excludes obstruction"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Medicine and contrast review",
+          "cells": [
+            {
+              "text": "Dates of each exposure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney biopsy",
+          "cells": [
+            {
+              "text": "If the cause is unclear or recovery does not occur"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_tubular_necrosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Prerenal kidney injury",
+          "cells": [
+            {
+              "text": "Improves with fluid; bland urine or hyaline casts only"
+            }
+          ],
+          "cite": "c3"
+        },
+        {
+          "parameter": "Acute interstitial nephritis",
+          "cells": [
+            {
+              "text": "White cells in urine without infection in most cases"
+            }
+          ],
+          "cite": "c3"
+        },
+        {
+          "parameter": "Glomerulonephritis",
+          "cells": [
+            {
+              "text": "Red cell casts"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "False rise in creatinine",
+          "cells": [
+            {
+              "text": "Trimethoprim, cimetidine or cobicistat without real loss of function"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_tubular_necrosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop or replace the toxic drug",
+          "cells": [
+            {
+              "text": "And avoid other drugs that harm the kidney"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Restore circulation",
+          "cells": [
+            {
+              "text": "Small fluid boluses with reassessment if dry; stop once replete"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "Fluid balance, potassium, acid-base and nutrition"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dialysis",
+          "cells": [
+            {
+              "text": "For refractory potassium, severe acidosis, fluid overload or uraemia"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Once-daily aminoglycoside, vancomycin levels, hydration and low-osmolar contrast"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Check creatinine until stable, as chronic kidney disease can follow"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "cradle_cap",
+  "name": "Cradle cap (infant seborrhoeic dermatitis)",
+  "hyTerms": [
+    "Clinical examination",
+    "Fungal culture",
+    "Atopic eczema",
+    "Psoriasis",
+    "Candida nappy rash",
+    "Scalp ringworm",
+    "Impetigo",
+    "Reassure the parents",
+    "Imidazole cream",
+    "Emollient in place of soap, and frequent nappy changes",
+    "Mild steroid cream",
+    "Specialist review"
+  ],
+  "aliases": [
+    "cradle cap",
+    "infantile seborrhoeic dermatitis",
+    "infant seborrheic dermatitis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Paediatrics",
+  "specialty": "Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Vakharia K, Tidy C. Infant seborrhoeic dermatitis. Patient.info, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Yellow, greasy, crusty scale on a young baby's scalp, mostly in the first six weeks of life",
+      "The baby is usually not itchy or upset",
+      "It can also affect the face, behind the ears, neck, armpits and groin, where the skin is redder",
+      "It clears by itself, mostly within 3 to 4 months",
+      "Scaling of the scalp in an older child is more likely to be fungal"
+    ],
+    "pathophysiology": "The skin reacts to Malassezia yeast where oil glands are many. Active oil glands in the newborn may add to it.",
+    "additionalDifferentials": [
+      "Atopic eczema: Can look alike when red and scaly",
+      "Psoriasis: Can look the same in a baby",
+      "Candida nappy rash",
+      "Scalp ringworm: Older child",
+      "Impetigo: Infected plaques"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Enough in most babies",
+      "Fungal culture: Seldom needed; neither a positive nor a negative result settles it"
+    ],
+    "redFlags": [
+      "Widespread rash in an unwell baby with diarrhoea, vomiting and anaemia (Leiner disease)",
+      "Severe or widespread rash: think of weak immunity",
+      "No better after 4 weeks of treatment"
+    ],
+    "prognosis": "Most babies recover fully. A few take 6 to 9 months or longer.",
+    "pitfalls": [
+      "Taking a positive fungal culture as proof",
+      "Missing ringworm in an older child"
+    ],
+    "management": [
+      "Reassure the parents: Everyone",
+      "Soften scale with emollient, brush gently and wash with shampoo: First step for the scalp",
+      "Imidazole cream: Up to 4 weeks if simple care fails",
+      "Emollient in place of soap, and frequent nappy changes: Body and nappy area",
+      "Mild steroid cream: Some cases in the nappy area",
+      "Specialist review: Severe, unclear or not improving"
+    ],
+    "references": [
+      "Vakharia K, Tidy C. Infant seborrhoeic dermatitis. Patient.info, 2022. https://patient.info/doctor/paediatrics/infant-seborrhoeic-dermatitis"
+    ],
+    "crossLinks": [
+      "seborrheic_dermatitis",
+      "atopic_dermatitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Vakharia K, Tidy C. Infant seborrhoeic dermatitis. Patient.info, 2022",
+      "kind": "web",
+      "url": "https://patient.info/doctor/paediatrics/infant-seborrhoeic-dermatitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cradle_cap-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Enough in most babies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fungal culture",
+          "cells": [
+            {
+              "text": "Seldom needed; neither a positive nor a negative result settles it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cradle_cap-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Atopic eczema",
+          "cells": [
+            {
+              "text": "Can look alike when red and scaly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Psoriasis",
+          "cells": [
+            {
+              "text": "Can look the same in a baby"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Scalp ringworm",
+          "cells": [
+            {
+              "text": "Older child"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Impetigo",
+          "cells": [
+            {
+              "text": "Infected plaques"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cradle_cap-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Reassure the parents",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Soften scale with emollient, brush gently and wash with shampoo",
+          "cells": [
+            {
+              "text": "First step for the scalp"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Imidazole cream",
+          "cells": [
+            {
+              "text": "Up to 4 weeks if simple care fails"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Emollient in place of soap, and frequent nappy changes",
+          "cells": [
+            {
+              "text": "Body and nappy area"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mild steroid cream",
+          "cells": [
+            {
+              "text": "Some cases in the nappy area"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specialist review",
+          "cells": [
+            {
+              "text": "Severe, unclear or not improving"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "hepatitis_a",
+  "name": "Hepatitis A",
+  "hyTerms": [
+    "Hepatitis A IgM antibody",
+    "RT-PCR for viral RNA",
+    "Liver tests",
+    "Hepatitis E",
+    "Acute hepatitis B or C",
+    "Drug-induced liver injury",
+    "Leptospirosis, dengue or malaria",
+    "Rest, fluids and nutrition",
+    "Avoid unnecessary medicines",
+    "Hospital care",
+    "Hand washing and safe food handling",
+    "Vaccination"
+  ],
+  "aliases": [
+    "HAV infection",
+    "infectious hepatitis",
+    "acute hepatitis A"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Infection",
+  "specialty": "Infectious Diseases / Gastroenterology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "WHO. Hepatitis A fact sheet, 28 July 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Short-lived liver infection spread by food, water or close contact contaminated with faeces",
+      "It never becomes chronic",
+      "Children under 6 usually have no symptoms, and only about 1 in 10 becomes jaundiced; illness gets worse with age",
+      "Incubation is usually 14 to 28 days",
+      "Hepatitis A IgM confirms recent infection"
+    ],
+    "pathophysiology": "The virus is swallowed, reaches the liver and causes inflammation. It survives well in the environment and in food. Recovery gives lifelong immunity.",
+    "additionalDifferentials": [
+      "Hepatitis E",
+      "Acute hepatitis B or C",
+      "Drug-induced liver injury",
+      "Leptospirosis, dengue or malaria"
+    ],
+    "additionalInvestigations": [
+      "Hepatitis A IgM antibody: Confirms the diagnosis",
+      "RT-PCR for viral RNA: Positive before antibodies appear; specialised laboratories",
+      "Liver tests: Follow recovery"
+    ],
+    "redFlags": [
+      "Confusion, drowsiness or bleeding: acute liver failure",
+      "Unable to keep fluids down",
+      "Illness in an older adult, as severity rises with age"
+    ],
+    "prognosis": "Nearly everyone recovers fully, though it can take weeks or months. Some relapse once and then recover. Very few die, from acute liver failure.",
+    "pitfalls": [
+      "Assuming jaundice is hepatitis A without a test, as it looks like any other acute hepatitis",
+      "Giving paracetamol or other drugs that can harm the liver without need"
+    ],
+    "management": [
+      "Rest, fluids and nutrition: No specific antiviral treatment",
+      "Avoid unnecessary medicines: Especially those that stress the liver",
+      "Hospital care: Only for severe illness or liver failure",
+      "Hand washing and safe food handling: Protects the household",
+      "Vaccination: Inactivated vaccine, from age 1"
+    ],
+    "references": [
+      "WHO. Hepatitis A fact sheet, 28 July 2026. https://www.who.int/news-room/fact-sheets/detail/hepatitis-a"
+    ],
+    "crossLinks": [
+      "hepatitis_e",
+      "hepatitis_b",
+      "hepatitis_c",
+      "hepatitis_cirrhosis_and_liver_failure"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "WHO. Hepatitis A fact sheet, 28 July 2026",
+      "kind": "web",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hepatitis_a-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hepatitis A IgM antibody",
+          "cells": [
+            {
+              "text": "Confirms the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "RT-PCR for viral RNA",
+          "cells": [
+            {
+              "text": "Positive before antibodies appear; specialised laboratories"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver tests",
+          "cells": [
+            {
+              "text": "Follow recovery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hepatitis_a-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Rest, fluids and nutrition",
+          "cells": [
+            {
+              "text": "No specific antiviral treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid unnecessary medicines",
+          "cells": [
+            {
+              "text": "Especially those that stress the liver"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital care",
+          "cells": [
+            {
+              "text": "Only for severe illness or liver failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand washing and safe food handling",
+          "cells": [
+            {
+              "text": "Protects the household"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vaccination",
+          "cells": [
+            {
+              "text": "Inactivated vaccine, from age 1"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

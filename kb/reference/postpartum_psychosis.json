@@ -1,0 +1,211 @@
+{
+  "id": "postpartum_psychosis",
+  "name": "Postpartum psychosis",
+  "hyTerms": [
+    "Urgent psychiatric assessment",
+    "Blood and urine tests, including thyroid function",
+    "Infection screen",
+    "Brain scan, EEG or spinal fluid",
+    "Postpartum depression",
+    "Delirium from infection",
+    "Thyroid or parathyroid disease",
+    "Autoimmune disease",
+    "Drug or alcohol effect",
+    "Admit the same day",
+    "Antipsychotic or benzodiazepine",
+    "Lithium",
+    "ECT",
+    "Support the family"
+  ],
+  "aliases": [
+    "puerperal psychosis",
+    "postnatal psychosis"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry / Obstetrics",
+  "specialty": "Perinatal Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Friedman SH et al. Postpartum psychosis. Current Psychiatry Reports, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A psychiatric emergency after about 1 to 2 in every 1,000 births",
+      "Usually starts suddenly within the first two weeks, often days 3 to 10",
+      "Sleeplessness, confusion, fast-changing mood and delusions about the baby are typical",
+      "Risk of suicide and of harm to the baby is real, so admit",
+      "Bipolar disorder or an earlier episode is the strongest risk factor, yet over 40 percent have no psychiatric history"
+    ],
+    "pathophysiology": "It is closely related to bipolar disorder. The sudden fall in hormones after birth, lost sleep and genetic risk probably trigger it together.",
+    "additionalDifferentials": [
+      "Postpartum depression",
+      "Delirium from infection",
+      "Thyroid or parathyroid disease",
+      "Autoimmune disease",
+      "Drug or alcohol effect"
+    ],
+    "additionalInvestigations": [
+      "Urgent psychiatric assessment: Ask directly about thoughts of harm to self and baby; symptoms come and go",
+      "Blood and urine tests, including thyroid function: Exclude medical causes",
+      "Infection screen: Fever or confusion",
+      "Brain scan, EEG or spinal fluid: Consider when the picture is not clear"
+    ],
+    "redFlags": [
+      "Any thought of harming herself or the baby",
+      "Delusions about the baby",
+      "Severe lack of sleep with confusion",
+      "Fever or neurological signs"
+    ],
+    "prognosis": "An episode can last weeks to months. Half to 80 percent have another psychiatric episode, often bipolar; about 4 in 10 have illness only around childbirth.",
+    "pitfalls": [
+      "Calling it tiredness or baby blues",
+      "Trusting one calm interview, as symptoms come and go",
+      "Missing a medical cause"
+    ],
+    "management": [
+      "Admit the same day: Mother and baby unit where available",
+      "Antipsychotic or benzodiazepine: Useful additions",
+      "Lithium: First choice for treatment and prevention; discuss breastfeeding",
+      "ECT: Effective when medicine fails",
+      "Support the family: Explain the illness and protect sleep",
+      "Plan the next pregnancy: Agree a medicine and sleep plan in advance"
+    ],
+    "references": [
+      "Friedman SH et al. Postpartum psychosis. Current Psychiatry Reports, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC9838449"
+    ],
+    "crossLinks": [
+      "postpartum_depression",
+      "bipolar_disorder",
+      "CEREBRAL_VENOUS_THROMBOSIS"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Friedman SH et al. Postpartum psychosis. Current Psychiatry Reports, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9838449"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "postpartum_psychosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Urgent psychiatric assessment",
+          "cells": [
+            {
+              "text": "Ask directly about thoughts of harm to self and baby; symptoms come and go"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood and urine tests, including thyroid function",
+          "cells": [
+            {
+              "text": "Exclude medical causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Infection screen",
+          "cells": [
+            {
+              "text": "Fever or confusion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain scan, EEG or spinal fluid",
+          "cells": [
+            {
+              "text": "Consider when the picture is not clear"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "postpartum_psychosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Admit the same day",
+          "cells": [
+            {
+              "text": "Mother and baby unit where available"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antipsychotic or benzodiazepine",
+          "cells": [
+            {
+              "text": "Useful additions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lithium",
+          "cells": [
+            {
+              "text": "First choice for treatment and prevention; discuss breastfeeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECT",
+          "cells": [
+            {
+              "text": "Effective when medicine fails"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Support the family",
+          "cells": [
+            {
+              "text": "Explain the illness and protect sleep"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plan the next pregnancy",
+          "cells": [
+            {
+              "text": "Agree a medicine and sleep plan in advance"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

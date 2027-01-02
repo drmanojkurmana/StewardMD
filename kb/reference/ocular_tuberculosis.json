@@ -1,0 +1,200 @@
+{
+  "id": "ocular_tuberculosis",
+  "name": "Ocular tuberculosis",
+  "hyTerms": [
+    "Full eye examination with imaging",
+    "Mantoux or interferon-gamma test",
+    "Chest CT",
+    "PCR of eye fluid",
+    "Tests for other causes of uveitis",
+    "Idiopathic multifocal choroiditis",
+    "Acute posterior multifocal placoid pigment epitheliopathy",
+    "Sarcoidosis",
+    "Syphilis",
+    "Full TB treatment",
+    "Oral steroid with TB cover",
+    "Steroid-sparing drug or eye implant",
+    "Follow-up"
+  ],
+  "aliases": [
+    "tuberculous uveitis",
+    "TB uveitis",
+    "tubercular choroiditis",
+    "eye tuberculosis"
+  ],
+  "class": "infective",
+  "system": "Ophthalmology / Infection",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Testi I et al. Ocular tuberculosis: where are we today? Indian Journal of Ophthalmology, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "TB in or around the eye, causing about 6 to 10 percent of uveitis in India",
+      "The back of the eye is affected most often: choroiditis, tuberculoma or retinal vein inflammation",
+      "Chest radiograph may be normal, so CT finds more evidence",
+      "Skin and blood TB tests cannot tell old from active infection",
+      "Eye disease can flare for a while after treatment starts"
+    ],
+    "pathophysiology": "TB bacilli reach the eye through the blood, or the eye reacts to TB elsewhere. Both direct infection and immune inflammation cause damage.",
+    "additionalDifferentials": [
+      "Idiopathic multifocal choroiditis",
+      "Acute posterior multifocal placoid pigment epitheliopathy",
+      "Sarcoidosis",
+      "Syphilis"
+    ],
+    "additionalInvestigations": [
+      "Full eye examination with imaging: Serpiginous-like choroiditis, nodules, sheathed veins or granulomatous front uveitis",
+      "Mantoux or interferon-gamma test: Supports it; false positives are common when suspicion is low",
+      "Chest CT: Old or active TB in about two-thirds",
+      "PCR of eye fluid: Specific but often negative",
+      "Tests for other causes of uveitis: Exclude mimics"
+    ],
+    "redFlags": [
+      "Falling vision",
+      "Vitreous haemorrhage or new vessels",
+      "Spread to the whole eye (panophthalmitis)"
+    ],
+    "prognosis": "About 84 percent had no recurrence after TB treatment in pooled studies. Vision can be lost if treatment is late.",
+    "pitfalls": [
+      "Giving steroids alone",
+      "Calling a flare after starting treatment a failure"
+    ],
+    "management": [
+      "Full TB treatment: Usually decided by the eye specialist with the TB team; length varies between centres",
+      "Oral steroid with TB cover: When inflammation threatens sight",
+      "Steroid-sparing drug or eye implant: Recurrent inflammation",
+      "Follow-up: Recurrence, macular swelling, new vessels and glaucoma"
+    ],
+    "references": [
+      "Testi I et al. Ocular tuberculosis: where are we today? Indian Journal of Ophthalmology, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7690544"
+    ],
+    "crossLinks": [
+      "PULMONARY_TB",
+      "sarcoidosis",
+      "retinal_vasculitis",
+      "serpiginous_choroiditis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Testi I et al. Ocular tuberculosis: where are we today? Indian Journal of Ophthalmology, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7690544"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ocular_tuberculosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full eye examination with imaging",
+          "cells": [
+            {
+              "text": "Serpiginous-like choroiditis, nodules, sheathed veins or granulomatous front uveitis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mantoux or interferon-gamma test",
+          "cells": [
+            {
+              "text": "Supports it; false positives are common when suspicion is low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest CT",
+          "cells": [
+            {
+              "text": "Old or active TB in about two-thirds"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PCR of eye fluid",
+          "cells": [
+            {
+              "text": "Specific but often negative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tests for other causes of uveitis",
+          "cells": [
+            {
+              "text": "Exclude mimics"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ocular_tuberculosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Full TB treatment",
+          "cells": [
+            {
+              "text": "Usually decided by the eye specialist with the TB team; length varies between centres"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral steroid with TB cover",
+          "cells": [
+            {
+              "text": "When inflammation threatens sight"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid-sparing drug or eye implant",
+          "cells": [
+            {
+              "text": "Recurrent inflammation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Recurrence, macular swelling, new vessels and glaucoma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

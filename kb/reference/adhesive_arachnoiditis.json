@@ -1,0 +1,201 @@
+{
+  "id": "adhesive_arachnoiditis",
+  "name": "Spinal adhesive arachnoiditis",
+  "hyTerms": [
+    "MRI of the spine",
+    "Neurological examination",
+    "Tests for TB and syphilis",
+    "Narrowing of the spinal canal",
+    "Spinal tumour",
+    "Pain relief and physiotherapy",
+    "Spinal cord stimulation",
+    "Baclofen pump",
+    "Surgery to free the cord or roots",
+    "Treat infection"
+  ],
+  "aliases": [
+    "arachnoiditis",
+    "chronic adhesive arachnoiditis",
+    "clumped nerve roots"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Orthopaedics",
+  "specialty": "Neurology / Neurosurgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Jurga S, et al. Spinal adhesive arachnoiditis: three case reports and review of literature. Acta Neurologica Belgica, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting back pain, nerve pain down the legs and weakness after spinal surgery, infection, bleeding or an injection into the spinal fluid",
+      "Nerve roots stick to each other or to the sac around them",
+      "MRI is the best test",
+      "There is no cure, so treat pain and keep the person moving",
+      "Bladder trouble or stiff legs mean the spinal cord is involved"
+    ],
+    "pathophysiology": "Inflammation of the thin membranes leaves scar tissue. The roots clump, and the cord can be tethered or form a fluid cavity.",
+    "additionalDifferentials": [
+      "Narrowing of the spinal canal: Common wrong label",
+      "Spinal tumour"
+    ],
+    "additionalInvestigations": [
+      "MRI of the spine: Clumped or stuck roots, cysts, and sometimes a cavity in the cord",
+      "Neurological examination: Root or cord signs",
+      "Tests for TB and syphilis: If infection is possible"
+    ],
+    "redFlags": [
+      "Loss of bladder or bowel control",
+      "Legs getting weaker",
+      "Numbness up to a level on the body"
+    ],
+    "prognosis": "Can be severe and permanent. Some people end up using a wheelchair.",
+    "pitfalls": [
+      "Expecting surgery to cure it, since scar often returns",
+      "Blaming canal narrowing without a good MRI"
+    ],
+    "management": [
+      "Pain relief and physiotherapy: Everyone",
+      "Spinal cord stimulation: Selected lasting pain",
+      "Baclofen pump: Severe stiffness",
+      "Surgery to free the cord or roots: Debated; scar often returns",
+      "Treat infection: If found"
+    ],
+    "references": [
+      "Jurga S, et al. Spinal adhesive arachnoiditis: three case reports and review of literature. Acta Neurologica Belgica, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC7937595"
+    ],
+    "crossLinks": [
+      "syringomyelia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Jurga S, et al. Spinal adhesive arachnoiditis: three case reports and review of literature. Acta Neurologica Belgica, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7937595"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "adhesive_arachnoiditis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI of the spine",
+          "cells": [
+            {
+              "text": "Clumped or stuck roots, cysts, and sometimes a cavity in the cord"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological examination",
+          "cells": [
+            {
+              "text": "Root or cord signs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tests for TB and syphilis",
+          "cells": [
+            {
+              "text": "If infection is possible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "adhesive_arachnoiditis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Narrowing of the spinal canal",
+          "cells": [
+            {
+              "text": "Common wrong label"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "adhesive_arachnoiditis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Pain relief and physiotherapy",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spinal cord stimulation",
+          "cells": [
+            {
+              "text": "Selected lasting pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Baclofen pump",
+          "cells": [
+            {
+              "text": "Severe stiffness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery to free the cord or roots",
+          "cells": [
+            {
+              "text": "Debated; scar often returns"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat infection",
+          "cells": [
+            {
+              "text": "If found"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

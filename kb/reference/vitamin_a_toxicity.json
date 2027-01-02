@@ -1,0 +1,235 @@
+{
+  "id": "vitamin_a_toxicity",
+  "name": "Vitamin A toxicity (hypervitaminosis A)",
+  "hyTerms": [
+    "History and examination",
+    "Fasting serum retinol",
+    "Serum calcium",
+    "Eye examination",
+    "Idiopathic intracranial hypertension",
+    "Carotenaemia",
+    "Hypothyroidism",
+    "Anorexia nervosa",
+    "Stop all vitamin A and retinoids",
+    "Treat raised skull pressure or high calcium",
+    "Review in pregnancy",
+    "Safe storage"
+  ],
+  "aliases": [
+    "hypervitaminosis A",
+    "vitamin A overdose",
+    "retinol toxicity"
+  ],
+  "class": "non_infective",
+  "system": "Nutrition / Metabolic",
+  "specialty": "General Medicine / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Johnson LE. Vitamin A toxicity. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Harm from too much vitamin A, either one large accidental dose in a child or months of high-dose supplements",
+      "Headache from raised pressure in the skull is common to both forms",
+      "Long-term clues are coarse thinning hair, lost eyebrows, dry rough skin, cracked lips and bone or joint pain",
+      "Megadoses or isotretinoin in pregnancy cause permanent birth defects",
+      "Yellow palms from eating many carrots (carotenaemia) is harmless and is not vitamin A toxicity"
+    ],
+    "pathophysiology": "The liver stores 80 to 90 percent of the body's vitamin A. When stores overflow, the excess affects the brain, skin, liver and bone.",
+    "additionalDifferentials": [
+      "Idiopathic intracranial hypertension: Vitamin A excess is one cause",
+      "Carotenaemia: Yellow skin with white eyes",
+      "Hypothyroidism: Can also cause carotene build-up",
+      "Anorexia nervosa: Can also cause carotene build-up"
+    ],
+    "additionalInvestigations": [
+      "History and examination: Makes the diagnosis; ask about supplements and acne treatment",
+      "Fasting serum retinol: Raised, but levels match poorly with severity",
+      "Serum calcium: Often high",
+      "Eye examination: If headache suggests raised skull pressure"
+    ],
+    "redFlags": [
+      "Severe headache",
+      "Drowsiness or vomiting in a child who swallowed tablets",
+      "Exposure in pregnancy",
+      "Fracture, above all in an older person"
+    ],
+    "prognosis": "Full recovery is usual after stopping. Long-term symptoms mostly clear in 1 to 4 weeks. Birth defects do not reverse.",
+    "pitfalls": [
+      "Not asking about supplements",
+      "Relying on a blood level alone"
+    ],
+    "management": [
+      "Stop all vitamin A and retinoids: Usually the only treatment needed",
+      "Treat raised skull pressure or high calcium: If present",
+      "Review in pregnancy: Specialist fetal assessment",
+      "Safe storage: Keep supplements away from children"
+    ],
+    "references": [
+      "Johnson LE. Vitamin A toxicity. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-a-toxicity"
+    ],
+    "crossLinks": [
+      "vitamin_d_toxicity",
+      "iih",
+      "hypercalcemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Johnson LE. Vitamin A toxicity. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-a-toxicity"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "vitamin_a_toxicity-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History and examination",
+          "cells": [
+            {
+              "text": "Makes the diagnosis; ask about supplements and acne treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fasting serum retinol",
+          "cells": [
+            {
+              "text": "Raised, but levels match poorly with severity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum calcium",
+          "cells": [
+            {
+              "text": "Often high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "If headache suggests raised skull pressure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_a_toxicity-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Idiopathic intracranial hypertension",
+          "cells": [
+            {
+              "text": "Vitamin A excess is one cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Carotenaemia",
+          "cells": [
+            {
+              "text": "Yellow skin with white eyes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hypothyroidism",
+          "cells": [
+            {
+              "text": "Can also cause carotene build-up"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anorexia nervosa",
+          "cells": [
+            {
+              "text": "Can also cause carotene build-up"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_a_toxicity-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop all vitamin A and retinoids",
+          "cells": [
+            {
+              "text": "Usually the only treatment needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat raised skull pressure or high calcium",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review in pregnancy",
+          "cells": [
+            {
+              "text": "Specialist fetal assessment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Safe storage",
+          "cells": [
+            {
+              "text": "Keep supplements away from children"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

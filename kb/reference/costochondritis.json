@@ -1,0 +1,230 @@
+{
+  "id": "costochondritis",
+  "name": "Costochondritis",
+  "hyTerms": [
+    "ECG",
+    "Chest radiograph",
+    "Troponin and risk score",
+    "Palpation and arm movement tests",
+    "Acute coronary syndrome",
+    "Pulmonary embolism",
+    "Pneumonia or pleurisy",
+    "Tietze syndrome",
+    "Shingles",
+    "Slipping rib syndrome",
+    "Reassurance and rest from triggers",
+    "Anti-inflammatory gel or tablets",
+    "Heat, lidocaine patch or capsaicin cream",
+    "Stretching and physiotherapy"
+  ],
+  "aliases": [
+    "costosternal syndrome",
+    "anterior chest wall syndrome",
+    "chest wall pain"
+  ],
+  "class": "non_infective",
+  "system": "Musculoskeletal",
+  "specialty": "General Medicine / Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mott T et al. Costochondritis: rapid evidence review. American Family Physician, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sharp or aching pain at the front of the chest where ribs meet cartilage, usually the second to fifth ribs",
+      "Pressing on the joints reproduces the pain, and there is no swelling",
+      "Worse with deep breaths, coughing and stretching",
+      "Chest wall tenderness does not rule out a heart attack",
+      "Swelling over one joint suggests Tietze syndrome"
+    ],
+    "pathophysiology": "The joints between rib, cartilage and breastbone are painful without swelling, heat or redness. No test or scan shows a specific change.",
+    "additionalDifferentials": [
+      "Acute coronary syndrome: Found in a proportion of people with a tender chest wall",
+      "Pulmonary embolism",
+      "Pneumonia or pleurisy",
+      "Tietze syndrome: Visible swelling, usually one side and second rib",
+      "Shingles",
+      "Slipping rib syndrome"
+    ],
+    "additionalInvestigations": [
+      "ECG: At least this in most adults with chest pain",
+      "Chest radiograph: If breathless or after injury",
+      "Troponin and risk score: If a heart cause is possible",
+      "Palpation and arm movement tests: Reproduce the pain"
+    ],
+    "redFlags": [
+      "Any feature of a heart, lung or aortic cause",
+      "Breathlessness",
+      "Heat, redness or swelling over a joint"
+    ],
+    "prognosis": "Good. About 9 in 10 settled within three weeks in one large study, and few had a recurrence within two years.",
+    "pitfalls": [
+      "Diagnosing it without an ECG in an adult at risk",
+      "Ordering repeated scans"
+    ],
+    "management": [
+      "Reassurance and rest from triggers: After excluding serious causes",
+      "Anti-inflammatory gel or tablets: First choice if safe",
+      "Heat, lidocaine patch or capsaicin cream: Options with limited evidence",
+      "Stretching and physiotherapy: For pain that lasts",
+      "Steroid injection: Rarely, for stubborn cases"
+    ],
+    "references": [
+      "Mott T et al. Costochondritis: rapid evidence review. American Family Physician, 2021. https://www.aafp.org/pubs/afp/issues/2021/0700/p73.html"
+    ],
+    "crossLinks": [
+      "tietze_syndrome",
+      "fibromyalgia",
+      "unstable_angina"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mott T et al. Costochondritis: rapid evidence review. American Family Physician, 2021",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2021/0700/p73.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "costochondritis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "At least this in most adults with chest pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "If breathless or after injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Troponin and risk score",
+          "cells": [
+            {
+              "text": "If a heart cause is possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Palpation and arm movement tests",
+          "cells": [
+            {
+              "text": "Reproduce the pain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "costochondritis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Acute coronary syndrome",
+          "cells": [
+            {
+              "text": "Found in a proportion of people with a tender chest wall"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tietze syndrome",
+          "cells": [
+            {
+              "text": "Visible swelling, usually one side and second rib"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "costochondritis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Reassurance and rest from triggers",
+          "cells": [
+            {
+              "text": "After excluding serious causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anti-inflammatory gel or tablets",
+          "cells": [
+            {
+              "text": "First choice if safe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heat, lidocaine patch or capsaicin cream",
+          "cells": [
+            {
+              "text": "Options with limited evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stretching and physiotherapy",
+          "cells": [
+            {
+              "text": "For pain that lasts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid injection",
+          "cells": [
+            {
+              "text": "Rarely, for stubborn cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

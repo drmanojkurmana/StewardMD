@@ -1,0 +1,227 @@
+{
+  "id": "bacterial_tracheitis",
+  "name": "Bacterial tracheitis",
+  "hyTerms": [
+    "Clinical suspicion",
+    "Laryngoscopy in a place ready for intubation",
+    "Culture of secretions",
+    "Neck radiograph",
+    "Viral croup",
+    "Epiglottitis",
+    "Diphtheria",
+    "Foreign body aspiration",
+    "Secure the airway",
+    "Intravenous antibiotics",
+    "Intensive care monitoring",
+    "Complete the course",
+    "Vaccination"
+  ],
+  "aliases": [
+    "bacterial croup",
+    "membranous croup",
+    "pseudomembranous croup"
+  ],
+  "class": "infective",
+  "system": "Respiratory / Paediatrics",
+  "specialty": "Paediatrics / ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Bhatia R. Bacterial tracheitis. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Rare but life-threatening infection of the windpipe, mostly in young children",
+      "Typical story: 1 to 3 days of a cold, then severe stridor; some start suddenly with high fever and look very ill",
+      "Poor response to nebulised adrenaline in supposed croup should raise suspicion",
+      "Staphylococcus aureus and group A streptococcus are the main bacteria",
+      "Thick pus and membranes can block the airway"
+    ],
+    "pathophysiology": "A virus, often influenza, damages the lining of the windpipe. Bacteria then invade, causing swelling, pus and a shaggy membrane below the vocal cords.",
+    "additionalDifferentials": [
+      "Viral croup: Usually responds to nebulised adrenaline",
+      "Epiglottitis: Drooling is more typical",
+      "Diphtheria",
+      "Foreign body aspiration"
+    ],
+    "additionalInvestigations": [
+      "Clinical suspicion: Do not delay airway care for tests",
+      "Laryngoscopy in a place ready for intubation: Confirms: pus, swelling and membrane below the cords",
+      "Culture of secretions: Guides antibiotics",
+      "Neck radiograph: Irregular narrowing below the cords, unlike the even steeple shape of croup"
+    ],
+    "redFlags": [
+      "Stridor at rest, exhaustion or blue colour",
+      "Choking on thick secretions",
+      "Low blood pressure: sepsis"
+    ],
+    "prognosis": "Most children recover fully with early airway care and antibiotics. Narrowing of the airway is uncommon.",
+    "pitfalls": [
+      "Calling it croup when the child is toxic",
+      "Looking at the throat where the airway cannot be secured"
+    ],
+    "management": [
+      "Secure the airway: Skilled team and controlled setting; intubation if needed",
+      "Intravenous antibiotics: Cover Staphylococcus aureus, including MRSA, and streptococci, then narrow by culture",
+      "Intensive care monitoring: Often for 2 to 3 days",
+      "Complete the course: At least 10 days",
+      "Vaccination: Pneumococcus and Haemophilus influenzae vaccines have made those causes rarer"
+    ],
+    "references": [
+      "Bhatia R. Bacterial tracheitis. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/pediatrics/respiratory-disorders-in-young-children/bacterial-tracheitis"
+    ],
+    "crossLinks": [
+      "croup",
+      "acute_epiglottitis",
+      "diphtheria"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Bhatia R. Bacterial tracheitis. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/pediatrics/respiratory-disorders-in-young-children/bacterial-tracheitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bacterial_tracheitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical suspicion",
+          "cells": [
+            {
+              "text": "Do not delay airway care for tests"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laryngoscopy in a place ready for intubation",
+          "cells": [
+            {
+              "text": "Confirms: pus, swelling and membrane below the cords"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Culture of secretions",
+          "cells": [
+            {
+              "text": "Guides antibiotics"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neck radiograph",
+          "cells": [
+            {
+              "text": "Irregular narrowing below the cords, unlike the even steeple shape of croup"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bacterial_tracheitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Viral croup",
+          "cells": [
+            {
+              "text": "Usually responds to nebulised adrenaline"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Epiglottitis",
+          "cells": [
+            {
+              "text": "Drooling is more typical"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bacterial_tracheitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Secure the airway",
+          "cells": [
+            {
+              "text": "Skilled team and controlled setting; intubation if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intravenous antibiotics",
+          "cells": [
+            {
+              "text": "Cover Staphylococcus aureus, including MRSA, and streptococci, then narrow by culture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intensive care monitoring",
+          "cells": [
+            {
+              "text": "Often for 2 to 3 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Complete the course",
+          "cells": [
+            {
+              "text": "At least 10 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vaccination",
+          "cells": [
+            {
+              "text": "Pneumococcus and Haemophilus influenzae vaccines have made those causes rarer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

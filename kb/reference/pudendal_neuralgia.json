@@ -1,0 +1,228 @@
+{
+  "id": "pudendal_neuralgia",
+  "name": "Pudendal neuralgia",
+  "hyTerms": [
+    "Nantes criteria",
+    "Diagnostic nerve block",
+    "MRI of pelvis",
+    "Nerve tests",
+    "Vulvodynia",
+    "Chronic prostatitis or pelvic pain syndrome",
+    "Coccydynia",
+    "Anal pain of another cause",
+    "Less sitting",
+    "Physiotherapy with TENS",
+    "Topical amitriptyline with estradiol",
+    "Pudendal nerve block",
+    "Pulsed radiofrequency or nerve stimulation",
+    "Surgical release"
+  ],
+  "aliases": [
+    "pudendal nerve entrapment",
+    "Alcock canal syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Pain",
+  "specialty": "Pain Medicine / Gynaecology / Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ahmed MS et al. The diagnosis and management of pudendal neuralgia. Pain and Therapy, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Burning or stabbing pain anywhere from the anus to the clitoris or penis",
+      "Worse on sitting, better on standing, and it does not wake the person at night",
+      "Examination shows no loss of feeling",
+      "Relief after a pudendal nerve block supports the diagnosis",
+      "Often missed or given another label, such as vulvodynia"
+    ],
+    "pathophysiology": "The pudendal nerve is trapped or irritated, usually between the pelvic ligaments or in the Alcock canal. Childbirth injury, cancer and obesity are other causes.",
+    "additionalDifferentials": [
+      "Vulvodynia",
+      "Chronic prostatitis or pelvic pain syndrome",
+      "Coccydynia: Pain only over the tailbone",
+      "Anal pain of another cause"
+    ],
+    "additionalInvestigations": [
+      "Nantes criteria: Site, sitting, no night waking, no sensory loss, relief with a block",
+      "Diagnostic nerve block: Supports it but is not perfect",
+      "MRI of pelvis: Supports it but does not prove it; another cause on imaging argues against",
+      "Nerve tests: Limited value"
+    ],
+    "redFlags": [
+      "Numbness in the area",
+      "Pain that wakes at night",
+      "A mass or other cause on imaging"
+    ],
+    "prognosis": "Variable. Blocks often help for a limited time, and evidence on long-term results is weak.",
+    "pitfalls": [
+      "Not asking whether sitting brings on the pain",
+      "Surgery before simpler treatment"
+    ],
+    "management": [
+      "Less sitting: Sitting brings on the pain",
+      "Physiotherapy with TENS: Better than physiotherapy alone in a trial",
+      "Topical amitriptyline with estradiol: Helped over half of women in one study",
+      "Pudendal nerve block: Adding steroid gave no clear gain in a trial",
+      "Pulsed radiofrequency or nerve stimulation: Resistant pain",
+      "Surgical release: Selected patients after other treatment fails"
+    ],
+    "references": [
+      "Ahmed MS et al. The diagnosis and management of pudendal neuralgia. Pain and Therapy, 2026. https://link.springer.com/10.1007/s40122-025-00803-w"
+    ],
+    "crossLinks": [
+      "vulvodynia",
+      "chronic_pelvic_pain_syndrome",
+      "coccydynia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ahmed MS et al. The diagnosis and management of pudendal neuralgia. Pain and Therapy, 2026",
+      "kind": "web",
+      "url": "https://link.springer.com/10.1007/s40122-025-00803-w"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pudendal_neuralgia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Nantes criteria",
+          "cells": [
+            {
+              "text": "Site, sitting, no night waking, no sensory loss, relief with a block"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diagnostic nerve block",
+          "cells": [
+            {
+              "text": "Supports it but is not perfect"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI of pelvis",
+          "cells": [
+            {
+              "text": "Supports it but does not prove it; another cause on imaging argues against"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nerve tests",
+          "cells": [
+            {
+              "text": "Limited value"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pudendal_neuralgia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Coccydynia",
+          "cells": [
+            {
+              "text": "Pain only over the tailbone"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pudendal_neuralgia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Less sitting",
+          "cells": [
+            {
+              "text": "Sitting brings on the pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Physiotherapy with TENS",
+          "cells": [
+            {
+              "text": "Better than physiotherapy alone in a trial"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical amitriptyline with estradiol",
+          "cells": [
+            {
+              "text": "Helped over half of women in one study"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pudendal nerve block",
+          "cells": [
+            {
+              "text": "Adding steroid gave no clear gain in a trial"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pulsed radiofrequency or nerve stimulation",
+          "cells": [
+            {
+              "text": "Resistant pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical release",
+          "cells": [
+            {
+              "text": "Selected patients after other treatment fails"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

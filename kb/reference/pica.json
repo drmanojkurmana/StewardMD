@@ -1,0 +1,225 @@
+{
+  "id": "pica",
+  "name": "Pica",
+  "hyTerms": [
+    "Blood count and iron studies",
+    "Blood lead",
+    "Stool examination",
+    "Abdominal radiograph or scan",
+    "Developmental and mental health review",
+    "Normal infant mouthing",
+    "Cultural or religious practice",
+    "Self-harm by swallowing objects",
+    "Factitious disorder",
+    "Correct iron and zinc deficiency",
+    "Behavioural approach",
+    "Treat complications"
+  ],
+  "aliases": [
+    "eating non-food items",
+    "geophagia",
+    "eating mud"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry / Nutrition",
+  "specialty": "Psychiatry / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Attia E, Walsh BT. Pica. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Eating non-food material such as clay, chalk, paper, hair or dirt for at least a month",
+      "Common in iron deficiency and pregnancy",
+      "Also seen with autism, intellectual disability and sometimes schizophrenia",
+      "Not diagnosed under 2 years, when mouthing objects is normal",
+      "Lead poisoning, worms and bowel obstruction are the main dangers"
+    ],
+    "pathophysiology": "The cause is unknown. Clay can bind iron and zinc and make deficiency worse.",
+    "additionalDifferentials": [
+      "Normal infant mouthing: Under 2 years",
+      "Cultural or religious practice: Not pica",
+      "Self-harm by swallowing objects: Different motive",
+      "Factitious disorder"
+    ],
+    "additionalInvestigations": [
+      "Blood count and iron studies: In every patient",
+      "Blood lead: If paint chips are eaten",
+      "Stool examination: Worms, if soil is eaten",
+      "Abdominal radiograph or scan: Pain, vomiting or constipation",
+      "Developmental and mental health review: Linked conditions"
+    ],
+    "redFlags": [
+      "Abdominal pain with vomiting: obstruction",
+      "Paint chips eaten: possible lead poisoning",
+      "Weight loss or severe anaemia"
+    ],
+    "prognosis": "Often clears in months, above all in children. It rarely affects social life by itself.",
+    "pitfalls": [
+      "Not checking iron and lead",
+      "Calling a cultural practice a disorder"
+    ],
+    "management": [
+      "Correct iron and zinc deficiency: According to tests",
+      "Behavioural approach: May help; little is known about specific treatment",
+      "Treat complications: Worms, lead poisoning or obstruction, which may need surgery"
+    ],
+    "references": [
+      "Attia E, Walsh BT. Pica. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/psychiatric-disorders/feeding-and-eating-disorders/pica"
+    ],
+    "crossLinks": [
+      "iron_deficiency_anemia",
+      "lead_poisoning",
+      "autism_spectrum_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Attia E, Walsh BT. Pica. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/feeding-and-eating-disorders/pica"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pica-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count and iron studies",
+          "cells": [
+            {
+              "text": "In every patient"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood lead",
+          "cells": [
+            {
+              "text": "If paint chips are eaten"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stool examination",
+          "cells": [
+            {
+              "text": "Worms, if soil is eaten"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Abdominal radiograph or scan",
+          "cells": [
+            {
+              "text": "Pain, vomiting or constipation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Developmental and mental health review",
+          "cells": [
+            {
+              "text": "Linked conditions"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pica-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Normal infant mouthing",
+          "cells": [
+            {
+              "text": "Under 2 years"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cultural or religious practice",
+          "cells": [
+            {
+              "text": "Not pica"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Self-harm by swallowing objects",
+          "cells": [
+            {
+              "text": "Different motive"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pica-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Correct iron and zinc deficiency",
+          "cells": [
+            {
+              "text": "According to tests"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Behavioural approach",
+          "cells": [
+            {
+              "text": "May help; little is known about specific treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat complications",
+          "cells": [
+            {
+              "text": "Worms, lead poisoning or obstruction, which may need surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

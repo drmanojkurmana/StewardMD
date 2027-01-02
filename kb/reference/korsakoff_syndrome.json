@@ -1,0 +1,242 @@
+{
+  "id": "korsakoff_syndrome",
+  "name": "Korsakoff syndrome (Wernicke-Korsakoff syndrome)",
+  "hyTerms": [
+    "Clinical memory assessment",
+    "Caine criteria for Wernicke encephalopathy",
+    "MRI brain",
+    "Magnesium and folate",
+    "Screen for depression and other causes of memory loss",
+    "Acute Wernicke encephalopathy",
+    "Alzheimer disease",
+    "Depression",
+    "Hypoxic brain injury",
+    "Transient global amnesia",
+    "High-dose parenteral thiamine",
+    "Correct magnesium and folate",
+    "Stop alcohol",
+    "Nutrition"
+  ],
+  "aliases": [
+    "Korsakoff psychosis",
+    "Wernicke-Korsakoff syndrome",
+    "alcohol amnestic disorder",
+    "Korsakov syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Psychiatry",
+  "specialty": "Neurology / Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Popa I et al. Korsakoff syndrome: an overlook (review). Experimental and Therapeutic Medicine, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting severe loss of new memory with apathy and confabulation, caused by thiamine deficiency",
+      "Usually follows Wernicke encephalopathy that was missed or undertreated",
+      "Alcohol is the main cause, but bariatric surgery, hyperemesis, cancer and anorexia nervosa can also lead to it",
+      "Few patients have the full triad of eye signs, ataxia and confusion",
+      "Give thiamine on suspicion, and before glucose"
+    ],
+    "pathophysiology": "Thiamine is needed for brain energy use. Its lack injures the mammillary bodies, thalamus, hippocampal circuits, frontal lobes and cerebellum. Alcohol reduces intake, absorption and use of thiamine.",
+    "additionalDifferentials": [
+      "Acute Wernicke encephalopathy",
+      "Alzheimer disease",
+      "Depression: Can be confused with its apathy, or coexist",
+      "Hypoxic brain injury",
+      "Transient global amnesia"
+    ],
+    "additionalInvestigations": [
+      "Clinical memory assessment: Poor new learning and recall, patchy past memory and impaired planning",
+      "Caine criteria for Wernicke encephalopathy: Two of: poor diet, eye signs, cerebellar signs, confusion or mild memory loss",
+      "MRI brain: May show change in the thalamus, mammillary bodies, cerebellum and frontal lobes",
+      "Magnesium and folate: Replace if low",
+      "Screen for depression and other causes of memory loss: Mood problems often coexist"
+    ],
+    "redFlags": [
+      "Confusion, unsteady gait or eye movement change in a malnourished person: treat as Wernicke encephalopathy now",
+      "Seizures or delirium during alcohol withdrawal",
+      "Repeated vomiting in pregnancy or after weight-loss surgery"
+    ],
+    "prognosis": "Often long-lasting, though memory can improve over time with abstinence, thiamine and rehabilitation. Outcome is reported to be better in people whose cause is not alcohol.",
+    "pitfalls": [
+      "Giving glucose before thiamine",
+      "Relying on oral thiamine at first",
+      "Assuming recovery is impossible"
+    ],
+    "management": [
+      "High-dose parenteral thiamine: At once when Wernicke encephalopathy is possible; then oral",
+      "Correct magnesium and folate: If low",
+      "Stop alcohol: With support for withdrawal and relapse prevention",
+      "Nutrition: Balanced diet and B vitamins",
+      "Cognitive rehabilitation: Diaries, phone reminders, routines and errorless learning",
+      "Long-term rehabilitation programme: For lasting memory loss"
+    ],
+    "references": [
+      "Popa I et al. Korsakoff syndrome: an overlook (review). Experimental and Therapeutic Medicine, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8383329/"
+    ],
+    "crossLinks": [
+      "wernicke",
+      "alcohol_use_disorder",
+      "alcohol_withdrawal"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Popa I et al. Korsakoff syndrome: an overlook (review). Experimental and Therapeutic Medicine, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8383329/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "korsakoff_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical memory assessment",
+          "cells": [
+            {
+              "text": "Poor new learning and recall, patchy past memory and impaired planning"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Caine criteria for Wernicke encephalopathy",
+          "cells": [
+            {
+              "text": "Two of: poor diet, eye signs, cerebellar signs, confusion or mild memory loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "May show change in the thalamus, mammillary bodies, cerebellum and frontal lobes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Magnesium and folate",
+          "cells": [
+            {
+              "text": "Replace if low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for depression and other causes of memory loss",
+          "cells": [
+            {
+              "text": "Mood problems often coexist"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "korsakoff_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Depression",
+          "cells": [
+            {
+              "text": "Can be confused with its apathy, or coexist"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "korsakoff_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "High-dose parenteral thiamine",
+          "cells": [
+            {
+              "text": "At once when Wernicke encephalopathy is possible; then oral"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Correct magnesium and folate",
+          "cells": [
+            {
+              "text": "If low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop alcohol",
+          "cells": [
+            {
+              "text": "With support for withdrawal and relapse prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nutrition",
+          "cells": [
+            {
+              "text": "Balanced diet and B vitamins"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive rehabilitation",
+          "cells": [
+            {
+              "text": "Diaries, phone reminders, routines and errorless learning"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long-term rehabilitation programme",
+          "cells": [
+            {
+              "text": "For lasting memory loss"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

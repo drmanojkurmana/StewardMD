@@ -1,0 +1,190 @@
+{
+  "id": "malocclusion",
+  "name": "Malocclusion (misaligned teeth)",
+  "hyTerms": [
+    "Look at the bite from each side with the back teeth closed",
+    "Look for a cause",
+    "Jaw fracture",
+    "Jaw joint disorder",
+    "Stop thumb sucking and keep space for adult teeth",
+    "Braces or clear aligners",
+    "Retainer",
+    "Grinding, crowns or onlays",
+    "Jaw surgery"
+  ],
+  "aliases": [
+    "crooked teeth",
+    "misaligned bite",
+    "overbite",
+    "underbite",
+    "crowded teeth"
+  ],
+  "class": "non_infective",
+  "system": "Dental",
+  "specialty": "Dentistry / Orthodontics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hennessy BJ. Malocclusion. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Upper and lower teeth do not meet properly",
+      "Mostly a mismatch between the size of jaws and teeth",
+      "Thumb sucking, early loss of milk teeth and injury also cause it",
+      "It can affect chewing, speech and looks, and raises the risk of decay and broken front teeth",
+      "Can be noticed as early as the first dental visit"
+    ],
+    "pathophysiology": "Small jaws or large teeth cause crowding. Habits, missing teeth or injury move teeth out of place.",
+    "additionalDifferentials": [
+      "Jaw fracture: Sudden change in the bite after injury",
+      "Jaw joint disorder"
+    ],
+    "additionalInvestigations": [
+      "Look at the bite from each side with the back teeth closed: Shows which teeth do not meet",
+      "Look for a cause: Habits, missing teeth, cleft palate or injury"
+    ],
+    "redFlags": [
+      "Sudden change in the bite after an injury"
+    ],
+    "prognosis": "Good with treatment, but teeth move back without a retainer.",
+    "pitfalls": [
+      "Ignoring early loss of milk teeth",
+      "Not wearing the retainer"
+    ],
+    "management": [
+      "Stop thumb sucking and keep space for adult teeth: Young children",
+      "Braces or clear aligners: Main treatment",
+      "Retainer: Full time at first, then at night for 2 to 3 years",
+      "Grinding, crowns or onlays: Minor contact problems",
+      "Jaw surgery: When braces alone are not enough"
+    ],
+    "references": [
+      "Hennessy BJ. Malocclusion. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/dental-disorders/symptoms-of-dental-and-oral-disorders/malocclusion"
+    ],
+    "crossLinks": [
+      "cleft_lip_palate"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hennessy BJ. Malocclusion. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/dental-disorders/symptoms-of-dental-and-oral-disorders/malocclusion"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "malocclusion-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at the bite from each side with the back teeth closed",
+          "cells": [
+            {
+              "text": "Shows which teeth do not meet"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for a cause",
+          "cells": [
+            {
+              "text": "Habits, missing teeth, cleft palate or injury"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "malocclusion-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Jaw fracture",
+          "cells": [
+            {
+              "text": "Sudden change in the bite after injury"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "malocclusion-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop thumb sucking and keep space for adult teeth",
+          "cells": [
+            {
+              "text": "Young children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Braces or clear aligners",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Retainer",
+          "cells": [
+            {
+              "text": "Full time at first, then at night for 2 to 3 years"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Grinding, crowns or onlays",
+          "cells": [
+            {
+              "text": "Minor contact problems"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Jaw surgery",
+          "cells": [
+            {
+              "text": "When braces alone are not enough"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

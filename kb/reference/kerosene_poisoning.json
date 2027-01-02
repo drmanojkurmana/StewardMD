@@ -1,0 +1,242 @@
+{
+  "id": "kerosene_poisoning",
+  "name": "Kerosene (hydrocarbon) poisoning",
+  "hyTerms": [
+    "Oxygen saturation",
+    "Chest radiograph",
+    "Blood gas",
+    "Blood count, electrolytes, liver and kidney tests",
+    "Bacterial pneumonia",
+    "Foreign body aspiration",
+    "Organophosphate poisoning",
+    "Asthma attack",
+    "Remove contaminated clothes and wash the skin",
+    "Oxygen",
+    "Inhaled bronchodilator",
+    "Early breathing support",
+    "Antibiotics",
+    "Observe for 6 hours"
+  ],
+  "aliases": [
+    "hydrocarbon poisoning",
+    "kerosene ingestion",
+    "hydrocarbon pneumonitis",
+    "paraffin poisoning"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology / Paediatrics",
+  "specialty": "Emergency Medicine / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kumar S. Kerosene, camphor, and naphthalene poisoning in children. Indian Journal of Critical Care Medicine, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Common accidental poisoning in children under 5, often from kerosene kept in drink bottles",
+      "The danger is aspiration into the lungs, even with less than 1 mL",
+      "Cough and fast breathing usually start within an hour, and nearly always within 6 hours",
+      "Never induce vomiting or wash out the stomach",
+      "A child who stays well with normal oxygen for 6 hours can usually go home"
+    ],
+    "pathophysiology": "Kerosene is thin and spreads easily. In the lungs it destroys surfactant and causes chemical pneumonitis and sometimes respiratory distress syndrome. Little is absorbed from the gut. Drowsiness or fits follow large exposure, or low oxygen.",
+    "additionalDifferentials": [
+      "Bacterial pneumonia: Fever lasting beyond 48 to 72 hours",
+      "Foreign body aspiration",
+      "Organophosphate poisoning",
+      "Asthma attack"
+    ],
+    "additionalInvestigations": [
+      "Oxygen saturation: On arrival and through the observation period",
+      "Chest radiograph: If symptoms are present; changes usually appear within 6 hours and may look normal at first",
+      "Blood gas: In breathing difficulty",
+      "Blood count, electrolytes, liver and kidney tests: In moderate or severe illness"
+    ],
+    "redFlags": [
+      "Grunting, fast breathing or blue lips",
+      "Drowsiness or seizures",
+      "Low oxygen despite treatment"
+    ],
+    "prognosis": "Fewer than 1 percent die. Illness may worsen for 24 to 48 hours before it improves. Radiograph changes last longer than symptoms.",
+    "pitfalls": [
+      "Inducing vomiting, stomach washout or charcoal",
+      "Giving steroids or preventive antibiotics, which have no clear benefit",
+      "Treating early fever as infection"
+    ],
+    "management": [
+      "Remove contaminated clothes and wash the skin: Use soap and water",
+      "Oxygen: For any breathing difficulty",
+      "Inhaled bronchodilator: For wheeze",
+      "Early breathing support: For severe distress or coma",
+      "Antibiotics: Only with good evidence of infection",
+      "Observe for 6 hours: Admit if symptoms are present or develop",
+      "Prevention: Locked storage and never in drink bottles"
+    ],
+    "references": [
+      "Kumar S. Kerosene, camphor, and naphthalene poisoning in children. Indian Journal of Critical Care Medicine, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6996713"
+    ],
+    "crossLinks": [
+      "aspiration_pneumonitis",
+      "ards",
+      "organophosphate_poisoning",
+      "caustic_ingestion"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kumar S. Kerosene, camphor, and naphthalene poisoning in children. Indian Journal of Critical Care Medicine, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6996713"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "kerosene_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Oxygen saturation",
+          "cells": [
+            {
+              "text": "On arrival and through the observation period"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "If symptoms are present; changes usually appear within 6 hours and may look normal at first"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood gas",
+          "cells": [
+            {
+              "text": "In breathing difficulty"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count, electrolytes, liver and kidney tests",
+          "cells": [
+            {
+              "text": "In moderate or severe illness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "kerosene_poisoning-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Bacterial pneumonia",
+          "cells": [
+            {
+              "text": "Fever lasting beyond 48 to 72 hours"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "kerosene_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove contaminated clothes and wash the skin",
+          "cells": [
+            {
+              "text": "Use soap and water"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oxygen",
+          "cells": [
+            {
+              "text": "For any breathing difficulty"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inhaled bronchodilator",
+          "cells": [
+            {
+              "text": "For wheeze"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Early breathing support",
+          "cells": [
+            {
+              "text": "For severe distress or coma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics",
+          "cells": [
+            {
+              "text": "Only with good evidence of infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Observe for 6 hours",
+          "cells": [
+            {
+              "text": "Admit if symptoms are present or develop"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Locked storage and never in drink bottles"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

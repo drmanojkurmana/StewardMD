@@ -1,0 +1,179 @@
+{
+  "id": "balanitis",
+  "name": "Balanitis and balanoposthitis",
+  "hyTerms": [
+    "Examination of penis and whole skin",
+    "Swab or other tests for infection",
+    "Fasting glucose and HbA1c",
+    "Ask about latex condoms, soaps and new medicines",
+    "Lichen sclerosus (balanitis xerotica obliterans)",
+    "Psoriasis or lichen planus",
+    "Fixed drug eruption",
+    "Syphilis, herpes or chancroid",
+    "Penile cancer",
+    "Gentle daily washing under the foreskin",
+    "Treat the cause",
+    "Circumcision"
+  ],
+  "aliases": [
+    "balanoposthitis",
+    "inflammation of the glans",
+    "posthitis"
+  ],
+  "class": "infective",
+  "system": "Urology / Dermatology",
+  "specialty": "Urology / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Shenot PJ. Balanitis, posthitis, and balanoposthitis. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Inflamed glans, foreskin or both, usually in an uncircumcised man",
+      "Poor hygiene is the commonest setting, and often no single cause is found",
+      "Candida is common, so check for diabetes",
+      "Skin diseases such as psoriasis, lichen planus and lichen sclerosus can look the same",
+      "A tight foreskin is both a cause and a result"
+    ],
+    "pathophysiology": "Secretions trapped under the foreskin encourage yeast and bacteria. Irritants, sexually transmitted infections and skin disease are other causes.",
+    "additionalDifferentials": [
+      "Lichen sclerosus (balanitis xerotica obliterans)",
+      "Psoriasis or lichen planus",
+      "Fixed drug eruption",
+      "Syphilis, herpes or chancroid",
+      "Penile cancer"
+    ],
+    "additionalInvestigations": [
+      "Examination of penis and whole skin: Shows skin disease elsewhere",
+      "Swab or other tests for infection: Candida and sexually transmitted infections",
+      "Fasting glucose and HbA1c: Diabetes",
+      "Ask about latex condoms, soaps and new medicines: Contact dermatitis or drug rash"
+    ],
+    "redFlags": [
+      "Foreskin stuck behind the glans (paraphimosis)",
+      "Ulcer or patch that does not heal",
+      "Foreskin that can no longer be pulled back"
+    ],
+    "prognosis": "Long-lasting disease can narrow the foreskin and is linked with penile cancer.",
+    "pitfalls": [
+      "Not testing for diabetes",
+      "Not looking for a skin disease or sexually transmitted infection"
+    ],
+    "management": [
+      "Gentle daily washing under the foreskin: Avoid irritant soap; saline rinses if needed",
+      "Treat the cause: Antifungal for candida, or treatment of the skin or sexual infection",
+      "Circumcision: If the foreskin stays tight after inflammation settles"
+    ],
+    "references": [
+      "Shenot PJ. Balanitis, posthitis, and balanoposthitis. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/genitourinary-disorders/penile-and-scrotal-disorders/balanitis-posthitis-and-balanoposthitis"
+    ],
+    "crossLinks": [
+      "phimosis",
+      "paraphimosis",
+      "balanitis_xerotica_obliterans",
+      "zoon_balanitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Shenot PJ. Balanitis, posthitis, and balanoposthitis. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/genitourinary-disorders/penile-and-scrotal-disorders/balanitis-posthitis-and-balanoposthitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "balanitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination of penis and whole skin",
+          "cells": [
+            {
+              "text": "Shows skin disease elsewhere"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Swab or other tests for infection",
+          "cells": [
+            {
+              "text": "Candida and sexually transmitted infections"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fasting glucose and HbA1c",
+          "cells": [
+            {
+              "text": "Diabetes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about latex condoms, soaps and new medicines",
+          "cells": [
+            {
+              "text": "Contact dermatitis or drug rash"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "balanitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Gentle daily washing under the foreskin",
+          "cells": [
+            {
+              "text": "Avoid irritant soap; saline rinses if needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Antifungal for candida, or treatment of the skin or sexual infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Circumcision",
+          "cells": [
+            {
+              "text": "If the foreskin stays tight after inflammation settles"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

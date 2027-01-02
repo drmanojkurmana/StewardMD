@@ -1,0 +1,200 @@
+{
+  "id": "lymphangitis",
+  "name": "Lymphangitis",
+  "hyTerms": [
+    "Clinical examination",
+    "White cell count",
+    "Blood culture",
+    "Filarial lymphangitis",
+    "Sporotrichosis, Nocardia or atypical mycobacteria",
+    "Antibiotic against streptococci",
+    "Treat the wound or cellulitis",
+    "Hospital care",
+    "Treat filariasis or another germ"
+  ],
+  "aliases": [
+    "red streak up the arm",
+    "infected lymph vessels",
+    "blood poisoning streak"
+  ],
+  "class": "infective",
+  "system": "Infection / Dermatology",
+  "specialty": "General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Passarelli PJ. Lymphangitis. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Warm, tender red streaks running up a limb from a wound towards the lymph nodes",
+      "Usually caused by streptococci entering through a cut or from cellulitis",
+      "Nodes in the armpit or groin are swollen and sore",
+      "Fever and chills can be worse than the skin suggests",
+      "Filarial worms are a common cause in some countries"
+    ],
+    "pathophysiology": "Infection spreads along lymph channels under the skin. People with lymphoedema are at special risk.",
+    "additionalDifferentials": [
+      "Filarial lymphangitis: Area with filariasis",
+      "Sporotrichosis, Nocardia or atypical mycobacteria: Poor response to usual antibiotics"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Enough in most people",
+      "White cell count: Often high",
+      "Blood culture: Very unwell, as bacteria can enter the blood"
+    ],
+    "redFlags": [
+      "High fever, chills or fast pulse",
+      "Pus, dead skin or ulcers along the streak",
+      "No response to antibiotics"
+    ],
+    "prognosis": "Most bacterial cases improve quickly with antibiotics.",
+    "pitfalls": [
+      "Underestimating a small skin sign in a very unwell person",
+      "Not looking for an unusual germ when treatment fails"
+    ],
+    "management": [
+      "Antibiotic against streptococci: Main treatment",
+      "Treat the wound or cellulitis: Everyone",
+      "Hospital care: Signs of sepsis",
+      "Treat filariasis or another germ: If found"
+    ],
+    "references": [
+      "Passarelli PJ. Lymphangitis. Merck Manual Professional, 2026. https://merckmanuals.com/professional/dermatologic-disorders/bacterial-skin-infections/lymphangitis"
+    ],
+    "crossLinks": [
+      "filariasis",
+      "CELLULITIS"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Passarelli PJ. Lymphangitis. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://merckmanuals.com/professional/dermatologic-disorders/bacterial-skin-infections/lymphangitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "lymphangitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Enough in most people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "White cell count",
+          "cells": [
+            {
+              "text": "Often high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood culture",
+          "cells": [
+            {
+              "text": "Very unwell, as bacteria can enter the blood"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lymphangitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Filarial lymphangitis",
+          "cells": [
+            {
+              "text": "Area with filariasis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sporotrichosis, Nocardia or atypical mycobacteria",
+          "cells": [
+            {
+              "text": "Poor response to usual antibiotics"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "lymphangitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antibiotic against streptococci",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the wound or cellulitis",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital care",
+          "cells": [
+            {
+              "text": "Signs of sepsis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat filariasis or another germ",
+          "cells": [
+            {
+              "text": "If found"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "id": "asthma",
+  "name": "Asthma",
+  "hyTerms": [
+    "Spirometry with reversibility",
+    "Peak flow diary for 2 weeks",
+    "Bronchial challenge test",
+    "FeNO and blood eosinophils",
+    "Symptom control and attack history",
+    "COPD",
+    "Occupational asthma",
+    "Cough variant asthma",
+    "Allergic bronchopulmonary aspergillosis",
+    "Steroid and formoterol combination inhaler",
+    "Alternative plan",
+    "Written action plan",
+    "Treat risk factors",
+    "Review"
+  ],
+  "aliases": [
+    "bronchial asthma",
+    "chronic asthma",
+    "asthma in adults"
+  ],
+  "class": "non_infective",
+  "system": "Respiratory",
+  "specialty": "Respiratory Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Levy ML et al. Key recommendations for primary care from the 2022 Global Initiative for Asthma (GINA) update. npj Primary Care Respiratory Medicine, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Wheeze, breathlessness, chest tightness and cough that vary over time, often worse at night or early morning",
+      "Confirm variable airflow before long-term treatment whenever possible",
+      "Every adult with asthma needs an inhaler that contains a steroid; a short-acting reliever alone raises the risk of severe attacks and death",
+      "Good day-to-day control does not remove the risk of a severe attack",
+      "Check inhaler technique and adherence before stepping up"
+    ],
+    "pathophysiology": "Long-term airway inflammation makes the airways twitchy, so they narrow with triggers such as colds, dust, smoke, pollen, animals and exercise. Family history and other allergies raise the risk.",
+    "additionalDifferentials": [
+      "COPD: Can coexist",
+      "Occupational asthma: Better away from work",
+      "Cough variant asthma",
+      "Allergic bronchopulmonary aspergillosis: Needs specialist review"
+    ],
+    "additionalInvestigations": [
+      "Spirometry with reversibility: FEV1 rises by more than 12 percent and 200 mL after a bronchodilator",
+      "Peak flow diary for 2 weeks: Average daily variation above 10 percent in adults",
+      "Bronchial challenge test: If spirometry is normal",
+      "FeNO and blood eosinophils: Support allergic-type inflammation but do not prove or exclude asthma",
+      "Symptom control and attack history: Ask about attacks in the past year"
+    ],
+    "redFlags": [
+      "Breathlessness at rest or an attack that is not easing: emergency care",
+      "Past life-threatening attack",
+      "Two or more oral steroid courses in a year",
+      "Asthma with a food allergy"
+    ],
+    "prognosis": "It cannot be cured, but most people can live a full, active life with the right inhalers. About 3 to 4 percent have severe asthma.",
+    "pitfalls": [
+      "Reliever-only treatment",
+      "Stepping up without checking technique",
+      "Never confirming the diagnosis"
+    ],
+    "management": [
+      "Steroid and formoterol combination inhaler: Preferred; as needed in mild asthma, and daily plus as needed in moderate to severe asthma",
+      "Alternative plan: Regular steroid inhaler with a separate short-acting reliever",
+      "Written action plan: For every patient",
+      "Treat risk factors: Smoking, obesity, reflux, rhinosinusitis and sleep apnoea",
+      "Review: Within 3 months of a change; step down after 2 to 3 months of good control",
+      "Refer: Unclear diagnosis, two or more oral steroid courses a year, work-related or severe asthma"
+    ],
+    "references": [
+      "Levy ML et al. Key recommendations for primary care from the 2022 Global Initiative for Asthma (GINA) update. npj Primary Care Respiratory Medicine, 2023. https://link.springer.com/10.1038/s41533-023-00330-1",
+      "WHO. Asthma fact sheet, 28 April 2026. https://www.who.int/news-room/fact-sheets/detail/asthma"
+    ],
+    "crossLinks": [
+      "asthma_exac",
+      "cough_variant_asthma",
+      "occupational_asthma",
+      "chronic_obstructive_pulmonary_disease",
+      "allergic_rhinitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Levy ML et al. Key recommendations for primary care from the 2022 Global Initiative for Asthma (GINA) update. npj Primary Care Respiratory Medicine, 2023",
+      "kind": "web",
+      "url": "https://link.springer.com/10.1038/s41533-023-00330-1"
+    },
+    {
+      "id": "c2",
+      "label": "WHO. Asthma fact sheet, 28 April 2026",
+      "kind": "web",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/asthma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "asthma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Spirometry with reversibility",
+          "cells": [
+            {
+              "text": "FEV1 rises by more than 12 percent and 200 mL after a bronchodilator"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Peak flow diary for 2 weeks",
+          "cells": [
+            {
+              "text": "Average daily variation above 10 percent in adults"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bronchial challenge test",
+          "cells": [
+            {
+              "text": "If spirometry is normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FeNO and blood eosinophils",
+          "cells": [
+            {
+              "text": "Support allergic-type inflammation but do not prove or exclude asthma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Symptom control and attack history",
+          "cells": [
+            {
+              "text": "Ask about attacks in the past year"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "asthma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "COPD",
+          "cells": [
+            {
+              "text": "Can coexist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Occupational asthma",
+          "cells": [
+            {
+              "text": "Better away from work"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Allergic bronchopulmonary aspergillosis",
+          "cells": [
+            {
+              "text": "Needs specialist review"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "asthma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Steroid and formoterol combination inhaler",
+          "cells": [
+            {
+              "text": "Preferred; as needed in mild asthma, and daily plus as needed in moderate to severe asthma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Alternative plan",
+          "cells": [
+            {
+              "text": "Regular steroid inhaler with a separate short-acting reliever"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Written action plan",
+          "cells": [
+            {
+              "text": "For every patient"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat risk factors",
+          "cells": [
+            {
+              "text": "Smoking, obesity, reflux, rhinosinusitis and sleep apnoea"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review",
+          "cells": [
+            {
+              "text": "Within 3 months of a change; step down after 2 to 3 months of good control"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Refer",
+          "cells": [
+            {
+              "text": "Unclear diagnosis, two or more oral steroid courses a year, work-related or severe asthma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

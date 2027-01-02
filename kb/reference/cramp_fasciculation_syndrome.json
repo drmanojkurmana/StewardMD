@@ -1,0 +1,201 @@
+{
+  "id": "cramp_fasciculation_syndrome",
+  "name": "Cramp-fasciculation syndrome",
+  "hyTerms": [
+    "Neurological examination",
+    "EMG and nerve conduction",
+    "Thyroid function and electrolytes",
+    "Motor neurone disease",
+    "Isaacs syndrome",
+    "Thyroid or salt disturbance",
+    "Explain and reassure",
+    "Less caffeine and stress, and enough rest",
+    "Carbamazepine, phenytoin or gabapentin",
+    "Treat sleep apnoea"
+  ],
+  "aliases": [
+    "benign fasciculation syndrome",
+    "benign cramps and twitching"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Leite MAA, et al. Another perspective on fasciculations. Neurology International, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Muscle cramps and twitching, mostly in the legs, with normal strength",
+      "Usually harmless",
+      "Exercise, stress, tiredness and caffeine make it worse",
+      "Twitching alone, without weakness or wasting, does not mean motor neurone disease",
+      "Check again over time, since a few cases later turn out to be motor neurone disease"
+    ],
+    "pathophysiology": "Motor nerves fire by themselves, without loss of nerve cells.",
+    "additionalDifferentials": [
+      "Motor neurone disease: Weakness, wasting or other nerve signs",
+      "Isaacs syndrome: Stiffness, sweating and continuous muscle activity; antibodies",
+      "Thyroid or salt disturbance"
+    ],
+    "additionalInvestigations": [
+      "Neurological examination: Normal strength",
+      "EMG and nerve conduction: Twitches only, with no nerve loss",
+      "Thyroid function and electrolytes: Treatable causes"
+    ],
+    "redFlags": [
+      "Weakness or wasting",
+      "Any other new nerve sign",
+      "Change on a repeat EMG"
+    ],
+    "prognosis": "Good. Some experts suggest follow-up for about 5 years before calling it benign.",
+    "pitfalls": [
+      "Telling a person with normal strength that it may be motor neurone disease",
+      "Never examining again"
+    ],
+    "management": [
+      "Explain and reassure: Often all that is needed",
+      "Less caffeine and stress, and enough rest: Lowers triggers",
+      "Carbamazepine, phenytoin or gabapentin: Troublesome cramps; partial relief",
+      "Treat sleep apnoea: If present"
+    ],
+    "references": [
+      "Leite MAA, et al. Another perspective on fasciculations. Neurology International, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4192433"
+    ],
+    "crossLinks": [
+      "amyotrophic_lateral_sclerosis",
+      "isaacs_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Leite MAA, et al. Another perspective on fasciculations. Neurology International, 2014",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4192433"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cramp_fasciculation_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Neurological examination",
+          "cells": [
+            {
+              "text": "Normal strength"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EMG and nerve conduction",
+          "cells": [
+            {
+              "text": "Twitches only, with no nerve loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid function and electrolytes",
+          "cells": [
+            {
+              "text": "Treatable causes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cramp_fasciculation_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Motor neurone disease",
+          "cells": [
+            {
+              "text": "Weakness, wasting or other nerve signs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Isaacs syndrome",
+          "cells": [
+            {
+              "text": "Stiffness, sweating and continuous muscle activity; antibodies"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cramp_fasciculation_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain and reassure",
+          "cells": [
+            {
+              "text": "Often all that is needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Less caffeine and stress, and enough rest",
+          "cells": [
+            {
+              "text": "Lowers triggers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Carbamazepine, phenytoin or gabapentin",
+          "cells": [
+            {
+              "text": "Troublesome cramps; partial relief"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat sleep apnoea",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

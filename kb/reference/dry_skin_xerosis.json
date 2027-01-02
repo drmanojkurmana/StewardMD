@@ -1,0 +1,209 @@
+{
+  "id": "dry_skin_xerosis",
+  "name": "Dry skin (xerosis)",
+  "hyTerms": [
+    "Clinical examination",
+    "Ask about bathing, soap and climate",
+    "Atopic dermatitis",
+    "Psoriasis",
+    "Ichthyosis",
+    "Ointment or oil-based cream, often",
+    "Shorter, less frequent washing in lukewarm water",
+    "Creams with ceramides, lactic acid or salicylic acid",
+    "Humidifier",
+    "Strong steroid cream"
+  ],
+  "aliases": [
+    "xeroderma",
+    "xerosis cutis",
+    "winter itch",
+    "asteatosis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Dinulos JGH. Xeroderma. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fine white flakes without redness",
+      "Commoner in older age, cold dry weather and eczema",
+      "Hot baths and harsh soap make it worse",
+      "Large fish-like scales suggest ichthyosis instead",
+      "Plenty of greasy moisturiser is the treatment"
+    ],
+    "pathophysiology": "Surface skin cells are shed too slowly and build up as flakes.",
+    "additionalDifferentials": [
+      "Atopic dermatitis: Red and inflamed",
+      "Psoriasis: Red and inflamed",
+      "Ichthyosis: Fish-like scales"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Enough in most people",
+      "Ask about bathing, soap and climate: Common causes"
+    ],
+    "redFlags": [
+      "Redness or inflammation: another skin disease or hand eczema"
+    ],
+    "prognosis": "Needs regular care, above all in cold dry weather.",
+    "pitfalls": [
+      "Water-based lotion alone for very dry skin",
+      "Hot water and harsh soap"
+    ],
+    "management": [
+      "Ointment or oil-based cream, often: Above all straight after washing",
+      "Shorter, less frequent washing in lukewarm water: No harsh soap",
+      "Creams with ceramides, lactic acid or salicylic acid: Can help",
+      "Humidifier: Dry rooms",
+      "Strong steroid cream: Sometimes needed if hand eczema develops"
+    ],
+    "references": [
+      "Dinulos JGH. Xeroderma. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/dermatologic-disorders/cornification-disorders/xeroderma"
+    ],
+    "crossLinks": [
+      "ichthyosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Dinulos JGH. Xeroderma. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/dermatologic-disorders/cornification-disorders/xeroderma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dry_skin_xerosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Enough in most people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about bathing, soap and climate",
+          "cells": [
+            {
+              "text": "Common causes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dry_skin_xerosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Atopic dermatitis",
+          "cells": [
+            {
+              "text": "Red and inflamed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Psoriasis",
+          "cells": [
+            {
+              "text": "Red and inflamed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ichthyosis",
+          "cells": [
+            {
+              "text": "Fish-like scales"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dry_skin_xerosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Ointment or oil-based cream, often",
+          "cells": [
+            {
+              "text": "Above all straight after washing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Shorter, less frequent washing in lukewarm water",
+          "cells": [
+            {
+              "text": "No harsh soap"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Creams with ceramides, lactic acid or salicylic acid",
+          "cells": [
+            {
+              "text": "Can help"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Humidifier",
+          "cells": [
+            {
+              "text": "Dry rooms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Strong steroid cream",
+          "cells": [
+            {
+              "text": "Sometimes needed if hand eczema develops"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

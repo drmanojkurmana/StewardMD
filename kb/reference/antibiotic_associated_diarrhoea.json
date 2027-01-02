@@ -1,0 +1,220 @@
+{
+  "id": "antibiotic_associated_diarrhoea",
+  "name": "Antibiotic-associated diarrhoea",
+  "hyTerms": [
+    "Stool test for Clostridioides difficile",
+    "Stool culture",
+    "Endoscopy",
+    "Clostridioides difficile colitis",
+    "Klebsiella oxytoca colitis",
+    "Inflammatory bowel disease",
+    "Stop the antibiotic",
+    "Fluids by mouth",
+    "Oral vancomycin or fidaxomicin",
+    "Probiotics",
+    "Use antibiotics only when needed"
+  ],
+  "aliases": [
+    "AAD",
+    "diarrhoea after antibiotics"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology / Infection",
+  "specialty": "General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Selvaraj V, Alsamman MA. Antibiotic-associated diarrhea. Brown Journal of Hospital Medicine, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Three or more loose stools a day starting with an antibiotic or up to 8 weeks later",
+      "Affects 5 to 35 percent of people who take antibiotics",
+      "Fewer than a third are due to Clostridioides difficile",
+      "Cases not caused by a germ start in the first 2 to 3 days and usually settle by themselves",
+      "Bloody diarrhoea after penicillin can be Klebsiella oxytoca colitis"
+    ],
+    "pathophysiology": "Antibiotics upset normal gut bacteria, speed up the bowel or draw in water. Harmful bacteria may then overgrow and make toxin.",
+    "additionalDifferentials": [
+      "Clostridioides difficile colitis: Older age and hospital stay raise the risk",
+      "Klebsiella oxytoca colitis: Bloody, during penicillin",
+      "Inflammatory bowel disease: Can occur together"
+    ],
+    "additionalInvestigations": [
+      "Stool test for Clostridioides difficile: Loose stool only",
+      "Stool culture: If another germ is likely",
+      "Endoscopy: Tests negative but still suspected, no response, or other bowel disease likely"
+    ],
+    "redFlags": [
+      "Blood in stool",
+      "High white cell count or severe colitis",
+      "Dehydration"
+    ],
+    "prognosis": "Most settle when the antibiotic stops.",
+    "pitfalls": [
+      "Repeating the stool test to prove cure",
+      "Assuming that every case is Clostridioides difficile"
+    ],
+    "management": [
+      "Stop the antibiotic: First step; often enough",
+      "Fluids by mouth: Everyone",
+      "Oral vancomycin or fidaxomicin: Proven Clostridioides difficile",
+      "Probiotics: Evidence conflicts",
+      "Use antibiotics only when needed: Prevention"
+    ],
+    "references": [
+      "Selvaraj V, Alsamman MA. Antibiotic-associated diarrhea. Brown Journal of Hospital Medicine, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC11878822/"
+    ],
+    "crossLinks": [
+      "C_DIFF"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Selvaraj V, Alsamman MA. Antibiotic-associated diarrhea. Brown Journal of Hospital Medicine, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878822/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "antibiotic_associated_diarrhoea-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Stool test for Clostridioides difficile",
+          "cells": [
+            {
+              "text": "Loose stool only"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stool culture",
+          "cells": [
+            {
+              "text": "If another germ is likely"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopy",
+          "cells": [
+            {
+              "text": "Tests negative but still suspected, no response, or other bowel disease likely"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "antibiotic_associated_diarrhoea-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Clostridioides difficile colitis",
+          "cells": [
+            {
+              "text": "Older age and hospital stay raise the risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Klebsiella oxytoca colitis",
+          "cells": [
+            {
+              "text": "Bloody, during penicillin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inflammatory bowel disease",
+          "cells": [
+            {
+              "text": "Can occur together"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "antibiotic_associated_diarrhoea-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop the antibiotic",
+          "cells": [
+            {
+              "text": "First step; often enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluids by mouth",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral vancomycin or fidaxomicin",
+          "cells": [
+            {
+              "text": "Proven Clostridioides difficile"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Probiotics",
+          "cells": [
+            {
+              "text": "Evidence conflicts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Use antibiotics only when needed",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

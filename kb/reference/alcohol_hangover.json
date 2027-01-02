@@ -1,0 +1,200 @@
+{
+  "id": "alcohol_hangover",
+  "name": "Alcohol hangover",
+  "hyTerms": [
+    "History and examination",
+    "Glucose",
+    "Alcohol withdrawal",
+    "Low blood sugar",
+    "Other causes of headache or vomiting",
+    "Rest and fluids without alcohol",
+    "Light carbohydrate food",
+    "Antacid",
+    "Anti-inflammatory tablet",
+    "Drink less"
+  ],
+  "aliases": [
+    "hangover",
+    "veisalgia"
+  ],
+  "class": "non_infective",
+  "system": "General Medicine / Toxicology",
+  "specialty": "General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Swift R, Davidson D. Alcohol hangover: mechanisms and mediators. Alcohol Health and Research World, 1998",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Headache, tiredness, thirst, sickness and poor concentration after one heavy drinking session",
+      "Starts as the alcohol level falls and peaks when it nears zero",
+      "Clears in 8 to 24 hours",
+      "Time is the only proven cure",
+      "Fits, hallucinations or symptoms that last for days mean alcohol withdrawal, not a hangover"
+    ],
+    "pathophysiology": "Fluid loss, stomach irritation, broken sleep and rebound activity of the nervous system all play a part. Dark drinks such as whisky, brandy and red wine hold more by-products that may add to it.",
+    "additionalDifferentials": [
+      "Alcohol withdrawal: Regular drinker; lasts days; shaking, fits or hallucinations",
+      "Low blood sugar: Long binge with little food",
+      "Other causes of headache or vomiting"
+    ],
+    "additionalInvestigations": [
+      "History and examination: Enough in most people",
+      "Glucose: After a long binge with little food"
+    ],
+    "redFlags": [
+      "Fit or hallucinations: alcohol withdrawal",
+      "Symptoms that last beyond a day"
+    ],
+    "prognosis": "Clears within a day. Skilled work can still be worse for 8 to 14 hours after heavy drinking.",
+    "pitfalls": [
+      "Paracetamol after heavy drinking, which is harder on the liver",
+      "Another drink in the morning"
+    ],
+    "management": [
+      "Rest and fluids without alcohol: Comfort",
+      "Light carbohydrate food: Suggested, not proven",
+      "Antacid: Sick or sore stomach",
+      "Anti-inflammatory tablet: Headache, with care as it irritates the stomach",
+      "Drink less: Best prevention; drinks with fewer by-products may help"
+    ],
+    "references": [
+      "Swift R, Davidson D. Alcohol hangover: mechanisms and mediators. Alcohol Health and Research World, 1998. https://pmc.ncbi.nlm.nih.gov/articles/PMC6761819/"
+    ],
+    "crossLinks": [
+      "alcohol_withdrawal",
+      "alcohol_use_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Swift R, Davidson D. Alcohol hangover: mechanisms and mediators. Alcohol Health and Research World, 1998",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761819/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "alcohol_hangover-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History and examination",
+          "cells": [
+            {
+              "text": "Enough in most people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glucose",
+          "cells": [
+            {
+              "text": "After a long binge with little food"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alcohol_hangover-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Alcohol withdrawal",
+          "cells": [
+            {
+              "text": "Regular drinker; lasts days; shaking, fits or hallucinations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Low blood sugar",
+          "cells": [
+            {
+              "text": "Long binge with little food"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alcohol_hangover-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Rest and fluids without alcohol",
+          "cells": [
+            {
+              "text": "Comfort"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Light carbohydrate food",
+          "cells": [
+            {
+              "text": "Suggested, not proven"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antacid",
+          "cells": [
+            {
+              "text": "Sick or sore stomach"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anti-inflammatory tablet",
+          "cells": [
+            {
+              "text": "Headache, with care as it irritates the stomach"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drink less",
+          "cells": [
+            {
+              "text": "Best prevention; drinks with fewer by-products may help"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "id": "paranoid_personality_disorder",
+  "name": "Paranoid personality disorder",
+  "hyTerms": [
+    "Clinical interview",
+    "At least four of seven features",
+    "Look for coexisting illness",
+    "Schizoid personality disorder",
+    "Schizotypal personality disorder",
+    "Borderline personality disorder",
+    "Antisocial personality disorder",
+    "Delusional disorder or schizophrenia",
+    "Build trust first",
+    "Cognitive behavioural therapy",
+    "Antidepressant or newer antipsychotic",
+    "Treat coexisting illness"
+  ],
+  "aliases": [
+    "PPD personality",
+    "suspicious personality"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zimmerman M. Paranoid personality disorder. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting, unjustified distrust of others, whose motives are read as harmful",
+      "Affects about 3 percent of people and is probably commoner in men",
+      "Holds grudges, reads insults into harmless remarks and doubts the loyalty of friends and partner",
+      "There are no fixed delusions or hallucinations",
+      "Seldom the only diagnosis: alcohol problems, social anxiety, PTSD and psychosis often coexist"
+    ],
+    "pathophysiology": "The cause is not known. It runs in some families, and emotional or physical abuse in childhood may play a part.",
+    "additionalDifferentials": [
+      "Schizoid personality disorder: Not interested in people rather than distrustful",
+      "Schizotypal personality disorder: Odd ideas, speech and behaviour",
+      "Borderline personality disorder: Suspicion comes and goes; dependent on others",
+      "Antisocial personality disorder: Exploits others",
+      "Delusional disorder or schizophrenia: Clear psychotic episodes"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview: Long-standing pattern that began by early adulthood",
+      "At least four of seven features: Suspicion of being used, doubts about loyalty, not confiding, reading threats into remarks, grudges, angry counterattack, and jealousy without cause",
+      "Look for coexisting illness: Alcohol use, PTSD, social anxiety and psychosis"
+    ],
+    "redFlags": [
+      "New fixed delusions or hallucinations: psychosis",
+      "Heavy alcohol use"
+    ],
+    "prognosis": "No treatment has been proven to change it, and suspicion makes treatment hard to start.",
+    "pitfalls": [
+      "Arguing with the suspicion",
+      "Missing a psychotic illness that began later in life"
+    ],
+    "management": [
+      "Build trust first: Accept any part of the suspicion that is valid",
+      "Cognitive behavioural therapy: Usual approach",
+      "Antidepressant or newer antipsychotic: For particular symptoms; no placebo-controlled trials",
+      "Treat coexisting illness: Alcohol, anxiety or PTSD"
+    ],
+    "references": [
+      "Zimmerman M. Paranoid personality disorder. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/paranoid-personality-disorder-ppd"
+    ],
+    "crossLinks": [
+      "personality_disorders",
+      "schizophrenia",
+      "othello_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zimmerman M. Paranoid personality disorder. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/paranoid-personality-disorder-ppd"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "paranoid_personality_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview",
+          "cells": [
+            {
+              "text": "Long-standing pattern that began by early adulthood"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "At least four of seven features",
+          "cells": [
+            {
+              "text": "Suspicion of being used, doubts about loyalty, not confiding, reading threats into remarks, grudges, angry counterattack, and jealousy without cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for coexisting illness",
+          "cells": [
+            {
+              "text": "Alcohol use, PTSD, social anxiety and psychosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "paranoid_personality_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Schizoid personality disorder",
+          "cells": [
+            {
+              "text": "Not interested in people rather than distrustful"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Schizotypal personality disorder",
+          "cells": [
+            {
+              "text": "Odd ideas, speech and behaviour"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Borderline personality disorder",
+          "cells": [
+            {
+              "text": "Suspicion comes and goes; dependent on others"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antisocial personality disorder",
+          "cells": [
+            {
+              "text": "Exploits others"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Delusional disorder or schizophrenia",
+          "cells": [
+            {
+              "text": "Clear psychotic episodes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "paranoid_personality_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Build trust first",
+          "cells": [
+            {
+              "text": "Accept any part of the suspicion that is valid"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "Usual approach"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antidepressant or newer antipsychotic",
+          "cells": [
+            {
+              "text": "For particular symptoms; no placebo-controlled trials"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat coexisting illness",
+          "cells": [
+            {
+              "text": "Alcohol, anxiety or PTSD"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

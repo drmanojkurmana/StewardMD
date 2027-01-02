@@ -1,0 +1,204 @@
+{
+  "id": "naphthalene_poisoning",
+  "name": "Naphthalene (mothball) poisoning",
+  "hyTerms": [
+    "Blood count, film and reticulocytes",
+    "Bilirubin, LDH and urine haemoglobin",
+    "Methaemoglobin level",
+    "G6PD",
+    "Kidney function",
+    "G6PD deficiency set off by another trigger",
+    "Other causes of haemolysis",
+    "Other causes of methaemoglobinaemia",
+    "Oxygen and fluids",
+    "Red cell transfusion",
+    "Methylene blue",
+    "Exchange transfusion",
+    "Watch for about a week"
+  ],
+  "aliases": [
+    "mothball poisoning",
+    "naphthalene ball ingestion"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology / Haematology",
+  "specialty": "Emergency Medicine / Toxicology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kapoor R, et al. Naphthalene poisoning. Indian Journal of Hematology and Blood Transfusion, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Dark urine, pallor and jaundice a day or two after swallowing mothballs",
+      "Red cells burst in the blood vessels, worst in people with G6PD deficiency",
+      "Blue colour with normal blood oxygen means methaemoglobinaemia",
+      "Ask about mothballs in any child with sudden haemolysis",
+      "Check G6PD before methylene blue"
+    ],
+    "pathophysiology": "Naphthalene is an oxidant. It uses up glutathione, damages the red cell wall and turns haemoglobin into methaemoglobin.",
+    "additionalDifferentials": [
+      "G6PD deficiency set off by another trigger",
+      "Other causes of haemolysis",
+      "Other causes of methaemoglobinaemia"
+    ],
+    "additionalInvestigations": [
+      "Blood count, film and reticulocytes: Falling haemoglobin, broken cells and spherocytes",
+      "Bilirubin, LDH and urine haemoglobin: Show haemolysis",
+      "Methaemoglobin level: If blue",
+      "G6PD: Before methylene blue",
+      "Kidney function: Haemoglobin can harm the kidney"
+    ],
+    "redFlags": [
+      "Cola-coloured urine",
+      "Blue colour or low oxygen reading",
+      "Confusion or drowsiness"
+    ],
+    "prognosis": "Good with early supportive care. Blood count may keep falling for several days.",
+    "pitfalls": [
+      "Stopping blood counts too early",
+      "Methylene blue in G6PD deficiency"
+    ],
+    "management": [
+      "Oxygen and fluids: Keep urine flowing",
+      "Red cell transfusion: Severe anaemia",
+      "Methylene blue: Significant methaemoglobinaemia with normal G6PD",
+      "Exchange transfusion: Massive haemolysis",
+      "Watch for about a week: Blood count may go on falling"
+    ],
+    "references": [
+      "Kapoor R, et al. Naphthalene poisoning. Indian Journal of Hematology and Blood Transfusion, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4192198/"
+    ],
+    "crossLinks": [
+      "acquired_methemoglobinemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kapoor R, et al. Naphthalene poisoning. Indian Journal of Hematology and Blood Transfusion, 2014",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4192198/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "naphthalene_poisoning-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count, film and reticulocytes",
+          "cells": [
+            {
+              "text": "Falling haemoglobin, broken cells and spherocytes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bilirubin, LDH and urine haemoglobin",
+          "cells": [
+            {
+              "text": "Show haemolysis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Methaemoglobin level",
+          "cells": [
+            {
+              "text": "If blue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "G6PD",
+          "cells": [
+            {
+              "text": "Before methylene blue"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney function",
+          "cells": [
+            {
+              "text": "Haemoglobin can harm the kidney"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "naphthalene_poisoning-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Oxygen and fluids",
+          "cells": [
+            {
+              "text": "Keep urine flowing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Red cell transfusion",
+          "cells": [
+            {
+              "text": "Severe anaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Methylene blue",
+          "cells": [
+            {
+              "text": "Significant methaemoglobinaemia with normal G6PD"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exchange transfusion",
+          "cells": [
+            {
+              "text": "Massive haemolysis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch for about a week",
+          "cells": [
+            {
+              "text": "Blood count may go on falling"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
