@@ -955,6 +955,9 @@ html.cx-lock .ghis-ward-fab { display: none !important; }
 /* ── embedded video (rights holder's own player) ──────────────────────────── */
 
 #clinixRoot .cx-media--embed { padding: 0; overflow: hidden; }
+/* The player had no size of its own, so it opened at the browser's default 300 by 150 inside a full-width card. */
+#clinixRoot .cx-embed-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+#clinixRoot .cx-embed-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
 /* A real video card: YouTube's own thumbnail, a play affordance, and an honest "opens in YouTube"
    badge. Not an iframe - see the note in clinix-screens.js showTurn() about Error 153. */
 #clinixRoot .cx-ytcard {

@@ -1164,8 +1164,8 @@ body.dark .ip-badge, html[data-appearance="dark"] .ip-badge { color:#1a1a2e; bac
 }
 #dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip-row .igl-media-box { aspect-ratio: 4 / 3; background: #f3f4f7; }
 #dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip-row .igl-strip-t {
-  min-height: calc(2 * 1.3em + 18px);
-  padding: 8px 10px 10px;
+  min-height: calc(2 * 1.3em + 8px);
+  padding: 8px 10px 0; margin-bottom: 10px;   /* as padding, half of a third line showed through */
   font: 500 13px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 
