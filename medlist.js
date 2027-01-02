@@ -501,6 +501,7 @@
   var _editingId = null, _checking = false, _checkSeq = 0;
   var _results = null;                        // last checkInteractions() result
   var _hideMinor = true;                      // results filter: hide minor findings by default
+  var _ctx = {};                              // patient context, in-memory only (never persisted)
 
   function el(tag, opts) {
     var e = document.createElement(tag);
@@ -1369,7 +1370,34 @@
     REVIEW_DIMENSIONS.forEach(function (d) { list.appendChild(el("div", { cls: "ml-review-chip", text: d })); });
     card.appendChild(list);
     card.appendChild(el("div", { cls: "ml-aside-note",
-      text: "Screens medication combinations. Patient-specific kidney function, QTc and electrolyte checks are not included." }));
+      text: "Add patient context so kidney, QTc, potassium, pregnancy and age rules can fire. Kept in memory only, never saved." }));
+    var form = el("div", { cls: "ml-ctx-form" });
+    function ctxField(label, key, type, placeholder) {
+      var wrap = el("label", { cls: "ml-ctx-field" });
+      wrap.appendChild(el("span", { cls: "ml-ctx-label", text: label }));
+      var input;
+      if (type === "pregnancy" || type === "hepatic") {
+        input = el("select", { cls: "ml-ctx-input", attrs: { "aria-label": label } });
+        var opts = type === "pregnancy" ? [["", "Not answered"], ["no", "No"], ["yes", "Yes"]]
+                                        : [["", "Not answered"], ["none", "None"], ["mild", "Mild / moderate"], ["severe", "Severe"]];
+        opts.forEach(function (o) { var op = el("option", { text: o[1], attrs: { value: o[0] } }); input.appendChild(op); });
+        input.value = _ctx[key] || "";
+      } else {
+        input = el("input", { cls: "ml-ctx-input", attrs: { type: "number", inputmode: "decimal", placeholder: placeholder || "", "aria-label": label } });
+        input.value = _ctx[key] != null ? _ctx[key] : "";
+      }
+      input.addEventListener("change", function () {
+        if (input.value === "") delete _ctx[key]; else _ctx[key] = input.value;
+      });
+      wrap.appendChild(input); form.appendChild(wrap);
+    }
+    ctxField("Age (years)", "age", "number", "e.g. 68");
+    ctxField("eGFR / CrCl", "egfr", "number", "e.g. 45");
+    ctxField("Potassium (mmol/L)", "potassium", "number", "e.g. 4.6");
+    ctxField("QTc (ms)", "qtcMs", "number", "e.g. 460");
+    ctxField("Pregnant?", "pregnancy", "pregnancy");
+    ctxField("Liver impairment", "hepatic", "hepatic");
+    card.appendChild(form);
     container.appendChild(card);
   }
 
@@ -1507,18 +1535,24 @@
     if (!window.INTERACTIONS || !window.INTERACTION_RULES || !window.INTERACTION_RULES.rules || !window.INTERACTION_RULES.rules.length) {
       toast("Interaction data unavailable. Reopen the app and retry."); return;
     }
-    _checking = true; var seq = ++_checkSeq; render();
+    // Offline-first: the local engine answers immediately. Brand-API resolution
+    // runs in the background and only ever ADDS checked medicines; a network
+    // failure can never block or fail the check.
+    var seq = ++_checkSeq;
+    _results = window.INTERACTIONS.checkInteractions(getList(), _ctx);
+    _view = "results"; _hideMinor = true;
+    try { if (_results && (_results.critical.length || _results.major.length) && window.SMD_HAPTICS) window.SMD_HAPTICS.warning(); } catch (e) {}
+    render();
     var timer;
-    var deadline = new Promise(function (_, reject) { timer = setTimeout(function () { reject(new Error("timeout")); }, 10000); });
-    Promise.race([resolveUnresolvedViaApi(seq), deadline]).then(function () {
-      if (seq !== _checkSeq) return;
-      _results = window.INTERACTIONS.checkInteractions(getList());
-      _view = "results"; _hideMinor = true;
-      // One buzz per completed check (not per re-render): a critical or major interaction is on screen.
-      try { if (_results && (_results.critical.length || _results.major.length) && window.SMD_HAPTICS) window.SMD_HAPTICS.warning(); } catch (e) {}
-    }).catch(function () {
-      if (seq === _checkSeq) { toast("Could not finish the check. Check your connection and retry."); try { if (window.SMD_HAPTICS) window.SMD_HAPTICS.error(); } catch (e) {} }
-    }).then(function () { clearTimeout(timer); if (seq === _checkSeq) { _checking = false; _checkSeq++; render(); } });
+    var deadline = new Promise(function (resolve) { timer = setTimeout(function () { resolve(0); }, 4000); });
+    Promise.race([resolveUnresolvedViaApi(seq), deadline]).then(function (resolved) {
+      clearTimeout(timer);
+      if (resolved > 0 && _view === "results") {
+        _results = window.INTERACTIONS.checkInteractions(getList(), _ctx);
+        render();
+        toast("Brand lookup finished: results updated");
+      }
+    }).catch(function () { clearTimeout(timer); });
   }
 
   function recheckAfterEdit() {
@@ -1699,15 +1733,22 @@
     var checkedN = cov.reviewedCount, submittedN = cov.submittedCount || res.reviewedCount;
     panel.appendChild(el("div", { cls: "mlr-summary-sub",
       text: "Limited rule screen: " + submittedN + " medicine" + (submittedN !== 1 ? "s" : "") + " submitted" }));
-    var monitorCount = res.monitor.filter(notDuplicate).length + res.moderate.filter(notDuplicate).length;
+    var minorCount = res.minor.filter(notDuplicate).length + res.monitor.filter(notDuplicate).length;
     var chips = el("div", { cls: "mlr-chips" });
     summaryChip(chips, "critical", "Critical", res.critical.length);
     summaryChip(chips, "major", "Major", res.major.length);
-    summaryChip(chips, "monitor", "Review", monitorCount);
-    summaryChip(chips, "duplicate", "Duplicate", (res.duplicates || []).length);
+    summaryChip(chips, "monitor", "Moderate", res.moderate.filter(notDuplicate).length);
+    summaryChip(chips, "duplicate", "Minor / monitor", minorCount);
     panel.appendChild(chips);
+    var assessed = (cov.contextAssessed || {});
+    var assessedNames = [["age","age"],["egfr","kidney function"],["potassium","potassium"],["qtc","QTc"],["pregnancy","pregnancy"],["hepatic","liver"]]
+      .filter(function (p) { return assessed[p[0]]; }).map(function (p) { return p[1]; });
+    var missingNames = [["age","age"],["egfr","kidney function"],["potassium","potassium"],["qtc","QTc"],["pregnancy","pregnancy"],["hepatic","liver"]]
+      .filter(function (p) { return !assessed[p[0]]; }).map(function (p) { return p[1]; });
     panel.appendChild(el("div", { cls: "ml-aside-note",
-      text: (window.SMD_DRUGS_SAFETY ? SMD_DRUGS_SAFETY.coverageText(SMD_DRUGS_SAFETY.coverage(window.INTERACTION_RULES)) + " " : "") + "Patient context not yet assessed here: kidney function, pregnancy, age, QTc, electrolytes and bleeding risk can change the answer." }));
+      text: (window.SMD_DRUGS_SAFETY ? SMD_DRUGS_SAFETY.coverageText(SMD_DRUGS_SAFETY.coverage(window.INTERACTION_RULES)) + " " : "") +
+        (assessedNames.length ? "Patient context assessed: " + assessedNames.join(", ") + ". " : "No patient context entered. ") +
+        (missingNames.length ? "Not assessed: " + missingNames.join(", ") + " - add these on the medication list screen, they can change the answer." : "All context fields assessed.") }));
     if (cov.datasetVersion) panel.appendChild(el("div", { cls: "mlr-dataset-note",
       text: "Interaction dataset " + cov.datasetVersion }));
     main.appendChild(panel);
@@ -1731,21 +1772,22 @@
     var backBtn = el("button", { cls: "mlr-filter-btn mlr-back-btn", text: "‹ Back to medicines", attrs: { id: "mlr-back", type: "button" } });
     backBtn.addEventListener("click", function () { _view = "list"; render(); });
     var toggle = el("button", { cls: "mlr-filter-btn", attrs: { id: "mlr-toggle-minor", type: "button" },
-      text: _hideMinor ? ("Show minor (" + res.minor.filter(notDuplicate).length + ")") : "Hide minor" });
+      text: _hideMinor ? ("Show minor (" + (res.minor.filter(notDuplicate).length + res.monitor.filter(notDuplicate).length) + ")") : "Hide minor" });
     toggle.addEventListener("click", function () { _hideMinor = !_hideMinor; render(); });
     filters.appendChild(backBtn); filters.appendChild(toggle);
     main.appendChild(filters);
 
     // ---- grouped sections (duplicates shown once, in their own section) ----
-    var minorFindings = _hideMinor ? [] : res.minor.filter(notDuplicate);
-    var monitoring = res.monitor.filter(notDuplicate).concat(res.moderate.filter(notDuplicate), minorFindings);
+    var minorFindings = _hideMinor ? [] : res.minor.filter(notDuplicate).concat(res.monitor.filter(notDuplicate));
+    var monitoring = res.moderate.filter(notDuplicate);
     resultsSection(main, "Critical: act now", res.critical);
     resultsSection(main, "Major: review before prescribing", res.major);
-    resultsSection(main, "Review required", monitoring);
+    resultsSection(main, "Moderate: review and monitor", monitoring);
+    resultsSection(main, "Minor / monitor", minorFindings);
     resultsSection(main, "Duplicate therapy", (res.duplicates || []).slice());
 
-    var anyShown = res.critical.length || res.major.length || monitoring.length || (res.duplicates || []).length;
-    if (!anyShown && res.minor.length) main.appendChild(el("div", { cls: "mlr-none", text: res.minor.length + " minor finding(s) hidden. Use Show minor to review them." }));
+    var anyShown = res.critical.length || res.major.length || monitoring.length || minorFindings.length || (res.duplicates || []).length;
+    if (!anyShown && (res.minor.length || res.monitor.length)) main.appendChild(el("div", { cls: "mlr-none", text: (res.minor.length + res.monitor.length) + " minor/monitor finding(s) hidden. Use Show minor to review them." }));
     if (!anyShown && !res.minor.length) {
       // NEVER show a reassuring "all clear" — absence of a rule is not proof of safety,
       // and it must read differently when some medicines could not be screened.
@@ -1861,7 +1903,7 @@
 /* ---- right aside (summary / pre-run) ---- */
 ".ml-aside-card{background:var(--panel,#fff);border:1px solid var(--line,#d7dee3);border-radius:14px;padding:14px 15px}",
 ".ml-aside-title{font:800 12px var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--slate,#2d4356);margin-bottom:9px}",
-".ml-review-list{display:flex;flex-wrap:wrap;gap:6px}",
+".ml-ctx-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} .ml-ctx-field{display:flex;flex-direction:column;gap:5px} .ml-ctx-label{font:650 12px var(--sans);color:var(--slate,#2d4356)} .ml-ctx-input{min-height:48px;border:1px solid var(--line,#d7dee3);border-radius:12px;padding:10px 12px;font:500 16px var(--sans);background:var(--panel,#fff);color:var(--ink,#14202b);box-sizing:border-box;width:100%} .mlr-filter-btn,.ml-mini-btn{min-height:48px} @media(min-width:1024px){.ml-work{max-width:1240px}} .ml-review-list{display:flex;flex-wrap:wrap;gap:6px}",
 ".ml-review-chip{font:600 11.5px var(--sans);color:var(--slate,#2d4356);background:var(--paper,#f6f7f5);border:1px solid var(--line,#d7dee3);border-radius:999px;padding:5px 10px}",
 ".ml-aside-note{font:500 11.5px var(--sans);color:var(--slate-soft,#5a7184);margin-top:10px;line-height:1.45}",
 /* ---- sticky footer CTA ---- */

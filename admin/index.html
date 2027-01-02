@@ -105,6 +105,7 @@
         <a data-p="verif">🩺 Verifications <span class="b" id="navVerif">0</span></a>
         <a data-p="colreports">🚩 Colleague reports <span class="b" id="navColReports">0</span></a>
         <a data-p="pro">💳 Payments &amp; Billing</a>
+        <a data-p="researchmd">📝 ResearchMD</a>
         <div class="grp">System</div>
         <a data-p="ota">🔄 App updates</a>
         <a data-p="push">📣 Push blast</a>
@@ -690,6 +691,25 @@
         </div>
       </div>
 
+      <!-- RESEARCHMD -->
+      <div class="pane" id="pane-researchmd" data-need-auth>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px"><b style="flex:1">ResearchMD plans</b><button class="ghost" id="rmReload" style="padding:7px 11px">Reload</button></div>
+          <div class="hint" style="margin:2px 0 10px">Off: ResearchMD works as before, with no paywall. On: drafting a paper needs a plan or an included Pro tier, and accounts with neither get one free preview. Changes reach every phone within about 30 seconds. Leave a box blank to use the default.</div>
+          <div id="rmCfg" class="hint">Loading…</div>
+          <div class="qa" style="margin-top:10px"><button class="primary" id="rmSave">Save changes</button></div>
+          <div class="msg" id="rmMsg"></div>
+        </div>
+        <div class="card">
+          <b>One account</b>
+          <div class="hint" style="margin:2px 0 8px">Look up a doctor by email or uid to see their ResearchMD plan, paper credits, papers and MaiK Tokens, and change them.</div>
+          <label for="rmWho">Email or uid</label>
+          <div style="display:flex;gap:8px"><input id="rmWho" placeholder="doctor@example.com" autocapitalize="off" spellcheck="false" style="flex:1"><button class="ghost" id="rmFind">Look up</button></div>
+          <div class="msg" id="rmUMsg"></div>
+          <div id="rmUser" style="margin-top:12px"></div>
+        </div>
+      </div>
+
       <!-- COLLEAGUE REPORTS -->
       <div class="pane" id="pane-colreports" data-need-auth>
         <div class="card"><b>Colleague reports</b><button class="ghost" id="colReportsReload" style="padding:7px 11px;float:right">Reload</button>
@@ -719,8 +739,8 @@
   var FB={apiKey:"AIzaSyCaqxRQfMtq95j0J_vLj7EF4sxrN0FhO0I",authDomain:"stewardmd-498ec.firebaseapp.com",projectId:"stewardmd-498ec",storageBucket:"stewardmd-498ec.firebasestorage.app",messagingSenderId:"911280405587",appId:"1:911280405587:web:d09038e15e98d69dc79aa6"};
   var auth=null; try{ firebase.initializeApp(FB); auth=firebase.auth(); }catch(e){}
   var vFilter="pending", activePane="overview", _aiStructured=null;
-  var PANES=["audit","overview","bugs","support","userctl","aictl","config","crashes","analytics","feedback","colreports","notif","sources","logs","verif","pro","ota","push","watch","ai","kardiox","xa","tenants","valrev"];
-  var TITLES={audit:"Admin activity",overview:"Overview",bugs:"Help & Support",support:"Support tickets",userctl:"User control",aictl:"AI control",config:"Remote config",crashes:"Crashes",analytics:"Usage analytics",feedback:"MaiK feedback",colreports:"Colleague reports",notif:"Publish & notify",sources:"Medical sources",logs:"Crawl logs",verif:"Doctor verifications",pro:"Payments & Billing",ota:"App updates (OTA)",push:"Push blast",watch:"Lab-watch",ai:"AI usage",kardiox:"KardiQ X training",xa:"Experimental Features",tenants:"Medical colleges",valrev:"Validation reviewers"};
+  var PANES=["audit","overview","bugs","support","userctl","aictl","config","crashes","analytics","feedback","colreports","researchmd","notif","sources","logs","verif","pro","ota","push","watch","ai","kardiox","xa","tenants","valrev"];
+  var TITLES={audit:"Admin activity",overview:"Overview",bugs:"Help & Support",support:"Support tickets",userctl:"User control",aictl:"AI control",config:"Remote config",crashes:"Crashes",analytics:"Usage analytics",feedback:"MaiK feedback",colreports:"Colleague reports",researchmd:"ResearchMD",notif:"Publish & notify",sources:"Medical sources",logs:"Crawl logs",verif:"Doctor verifications",pro:"Payments & Billing",ota:"App updates (OTA)",push:"Push blast",watch:"Lab-watch",ai:"AI usage",kardiox:"KardiQ X training",xa:"Experimental Features",tenants:"Medical colleges",valrev:"Validation reviewers"};
   var TYPE2CAT={guideline:"guideline",drug_approval:"approval",safety_alert:"safety",trial:"study",general:"general"};
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   function when(ts){ if(!ts)return""; if(typeof ts==="number"){var s=Math.floor((Date.now()-ts)/1000); if(s<3600)return Math.floor(s/60)+"m ago"; if(s<86400)return Math.floor(s/3600)+"h ago"; return new Date(ts).toLocaleDateString();} return String(ts).slice(0,16).replace("T"," "); }
@@ -941,6 +961,86 @@
     }).catch(function(){ say("bcMsg","err","Sign in first."); });
   }
   $("bcReload").onclick=bcLoad; $("bcSave").onclick=bcSave; $("bcClear").onclick=bcClearAll;
+  // ---- ResearchMD (owner, 2027-01-01): switch + plan table via billing config; one account via ai/admin/rmd-user ----
+  var RM_PLANS=[["starter","STARTER","RMD_STARTER_MONTHLY","per month"],["researcher","RESEARCHER","RMD_RESEARCHER_MONTHLY","per month"],["publisher","PUBLISHER","RMD_PUBLISHER_MONTHLY","per month"],["thesis","THESIS","RMD_THESIS_ONCE","once, 12 months"]];
+  var RM_TIERS=[["pro","PRO"],["physicianpro","PHYSICIANPRO"],["ultimate","ULTIMATE"]];
+  var _rmCfg={flags:{},prices:{}}, _rmView=null, _rmWho=null;
+  function rmNum(n){ return n==null?"":Number(n).toLocaleString("en-IN"); }
+  function rmIn(key,cur,dflt,w){ return '<input data-rm="'+key+'" value="'+esc(cur==null?"":cur)+'" placeholder="'+esc(dflt)+'" inputmode="numeric" style="width:'+(w||96)+'px;padding:5px">'; }
+  function rmLoad(){
+    Promise.all([api("/api/billing/admin/config"),api("/api/ai/admin/rmd-overview")]).then(function(r){
+      var c=r[0], o=r[1];
+      if(c.s!==200||o.s!==200){ $("rmCfg").innerHTML='<div class="hint">'+((c.s===401||o.s===403)?"Not an owner.":"Could not load.")+'</div>'; return; }
+      _rmCfg=(c.d&&c.d.cfg)||{flags:{},prices:{}}; _rmView=o.d; var f=_rmCfg.flags||{}, pr=_rmCfg.prices||{};
+      var cur=f.RMD_PLANS_ON==null?"":String(f.RMD_PLANS_ON);
+      function opt(v,l){ return '<option value="'+v+'"'+(cur===v?" selected":"")+'>'+l+'</option>'; }
+      var h='<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:2px 0 12px"><span style="flex:1 1 200px;font-size:13px"><b>Plans are '+(o.d.on?"ON":"OFF")+'</b> right now'+(o.d.source==="admin"?" (set here)":" (deployed default)")+'</span><select id="rmOn" aria-label="ResearchMD plans switch" style="padding:6px;width:auto">'+opt("","Default")+opt("1","On")+opt("0","Off")+'</select></div>';
+      h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="text-align:left"><th style="padding:4px 6px">Plan</th><th style="padding:4px 6px">Price ₹</th><th style="padding:4px 6px">Paper credits<br>/ month</th><th style="padding:4px 6px">MaiK Tokens<br>/ period</th></tr></thead><tbody>';
+      RM_PLANS.forEach(function(p){ var t=o.d.plans[p[0]]||{}; var pv=pr[p[2]]!=null?Math.round(+pr[p[2]]/100):"";
+        h+='<tr><td style="padding:4px 6px;white-space:nowrap">'+esc(t.label||p[0])+'<br><span class="hint">'+p[3]+'</span></td><td style="padding:4px 6px">'+rmIn("P:"+p[2],pv,Math.round((t.amount||0)/100),72)+'</td><td style="padding:4px 6px">'+(p[0]==="thesis"?'<span class="hint">1 thesis</span>':rmIn("F:RMD_CREDITS_"+p[1],f["RMD_CREDITS_"+p[1]],t.credits,52))+'</td><td style="padding:4px 6px">'+rmIn("F:RMD_MT_"+p[1],f["RMD_MT_"+p[1]],t.mt,96)+'</td></tr>'; });
+      RM_TIERS.forEach(function(p){ var t=o.d.included[p[0]]||{};
+        h+='<tr><td style="padding:4px 6px;white-space:nowrap">'+esc(t.label||p[0])+'<br><span class="hint">included</span></td><td style="padding:4px 6px"><span class="hint">in the tier</span></td><td style="padding:4px 6px">'+rmIn("F:RMD_CREDITS_"+p[1],f["RMD_CREDITS_"+p[1]],t.credits,52)+'</td><td style="padding:4px 6px">'+rmIn("F:RMD_MT_"+p[1],f["RMD_MT_"+p[1]],t.mt,96)+'</td></tr>'; });
+      h+='</tbody></table></div><div class="hint" style="margin-top:6px">Store prices (App Store, Google Play) are set in each store and do not change here; this price is the Razorpay one.</div>';
+      $("rmCfg").innerHTML=h;
+    }).catch(function(){ $("rmCfg").innerHTML='<div class="hint">Sign in first.</div>'; });
+  }
+  function rmSave(){
+    var flags={RMD_PLANS_ON:$("rmOn")?$("rmOn").value:""}, prices={}, bad=null;
+    $("rmCfg").querySelectorAll("[data-rm]").forEach(function(inp){ var k=inp.getAttribute("data-rm"), v=inp.value.replace(/[,\s]/g,""), n=+v;
+      if(v!==""&&!(isFinite(n)&&n>=0)){ bad=inp; return; }
+      if(k.indexOf("P:")===0) prices[k.slice(2)]=(v===""?"":String(Math.round(n*100))); else flags[k.slice(2)]=(v===""?"":String(Math.round(n))); });
+    if(bad){ say("rmMsg","err","Numbers only, 0 or more."); bad.focus(); return; }
+    if(flags.RMD_PLANS_ON==="1" && !(_rmView&&_rmView.on) && !confirm("Turn ResearchMD plans ON for everyone? Drafting papers will need a plan.")) return;
+    say("rmMsg","","Saving…");
+    api("/api/billing/admin/config",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prices:prices,flags:flags})}).then(function(x){
+      if(x.s!==200||!x.d.ok){ say("rmMsg","err",x.s===401?"Not an owner.":("Failed: "+((x.d&&x.d.error)||x.s))); return; }
+      say("rmMsg","ok","Saved. Live on every phone within about 30 seconds."); rmLoad();
+    }).catch(function(){ say("rmMsg","err","Sign in first."); });
+  }
+  function rmWhoBody(){ var v=$("rmWho").value.trim(); if(!v) return null; return (v.indexOf("@")<0&&v.length>=20)?{uid:v}:{email:v}; }
+  function rmFind(){
+    var w=rmWhoBody(); if(!w){ say("rmUMsg","err","Enter an email or uid."); return; }
+    _rmWho=w; say("rmUMsg","","Looking up…"); $("rmUser").innerHTML="";
+    api("/api/ai/admin/rmd-user?"+(w.uid?"uid="+encodeURIComponent(w.uid):"email="+encodeURIComponent(w.email))).then(function(x){
+      if(x.s===404){ say("rmUMsg","err","No account with that email or uid."); return; }
+      if(x.s!==200||!x.d.ok){ say("rmUMsg","err",x.s===403?"Not an owner.":"Could not load."); return; }
+      say("rmUMsg","",""); _rmWho={uid:x.d.uid}; rmRender(x.d);
+    }).catch(function(){ say("rmUMsg","err","Sign in first."); });
+  }
+  function rmDate(ms){ return ms?new Date(ms).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"-"; }
+  function rmRender(d){
+    var now=Date.now(), p=d.plan||{}, h='<div style="font-size:13px;margin-bottom:8px"><b>'+esc(d.email||d.uid)+'</b></div>';
+    h+='<div style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12.5px">';
+    h+='<span class="hint">Monthly plan</span><span>'+(p.rmdPlan&&p.rmdPlanExp>now?esc(p.rmdPlan)+' until '+rmDate(p.rmdPlanExp):"None")+'</span>';
+    h+='<span class="hint">Thesis pass</span><span>'+(p.rmdThesisExp>now?'Until '+rmDate(p.rmdThesisExp):"None")+'</span>';
+    h+='<span class="hint">MaiK Tokens</span><span>'+(d.walletMt==null?"-":rmNum(d.walletMt))+'</span>';
+    h+='<span class="hint">Free preview</span><span>'+(d.previewUsed?"Used":"Not used")+'</span>';
+    h+='<span class="hint">Papers</span><span>'+(d.papers||[]).length+'</span></div>';
+    if((d.holding||[]).length){ h+='<div style="margin-top:10px;font-size:12.5px"><b>Paying for papers now</b>'+d.holding.map(function(s){ return '<div>'+esc(s.label)+': '+s.creditsLeft+' of '+s.credits+' credits left'+(s.thesisLeft?', 1 thesis':'')+', '+rmNum(s.mtPerPeriod)+' MaiK Tokens per period, period ends '+rmDate(s.periodEnd)+'</div>'; }).join("")+'</div>'; }
+    else h+='<div class="hint" style="margin-top:10px">No plan and no included Pro tier.</div>';
+    var opts=RM_PLANS.map(function(x){ return '<option value="'+x[0]+'">'+esc(((_rmView&&_rmView.plans[x[0]])||{}).label||x[0])+'</option>'; }).join("");
+    h+='<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label for="rmGPlan" style="margin:0">Give</label><select id="rmGPlan" style="padding:6px;width:auto">'+opts+'</select><label for="rmGDays" style="margin:0">for</label><input id="rmGDays" value="30" inputmode="numeric" style="width:64px;padding:5px"> days<button class="primary" data-rma="give_plan">Give plan</button></div>';
+    h+='<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label for="rmTok" style="margin:0">Add</label><input id="rmTok" placeholder="100000" inputmode="numeric" style="width:110px;padding:5px"> MaiK Tokens<button class="ghost" data-rma="add_tokens">Add tokens</button></div>';
+    h+='<div class="qa" style="margin-top:10px"><button class="ghost" data-rma="reset_credits">Reset used credits</button><button class="ghost" data-rma="reset_preview">Give the free preview again</button>'+(p.rmdPlanExp>now?'<button class="ghost" data-rma="end_plan" data-plan="monthly" style="color:var(--red);border-color:var(--red)">End monthly plan</button>':'')+(p.rmdThesisExp>now?'<button class="ghost" data-rma="end_plan" data-plan="thesis" style="color:var(--red);border-color:var(--red)">End thesis pass</button>':'')+'</div>';
+    $("rmUser").innerHTML=h;
+  }
+  function rmAct(btn){
+    if(!_rmWho) return;
+    var a=btn.getAttribute("data-rma"), b=Object.assign({action:a},_rmWho);
+    if(a==="give_plan"){ b.plan=$("rmGPlan").value; b.days=+$("rmGDays").value; if(!(b.days>=1&&b.days<=730)){ say("rmUMsg","err","Days must be 1 to 730."); return; } }
+    if(a==="add_tokens"){ b.tokens=+String($("rmTok").value).replace(/[,\s]/g,""); if(!(b.tokens>=1)){ say("rmUMsg","err","Enter how many MaiK Tokens to add."); return; } }
+    if(a==="end_plan"){ b.plan=btn.getAttribute("data-plan"); if(!confirm("End this plan now?")) return; }
+    if(btn.disabled) return; btn.disabled=true; say("rmUMsg","","Saving…");
+    api("/api/ai/admin/rmd-user",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(x){
+      btn.disabled=false;
+      if(x.s!==200||!x.d.ok){ say("rmUMsg","err","Failed: "+((x.d&&x.d.error)||x.s)); return; }
+      say("rmUMsg","ok","Done."); rmRender(x.d.view);
+    }).catch(function(){ btn.disabled=false; say("rmUMsg","err","Sign in first."); });
+  }
+  $("rmReload").onclick=rmLoad; $("rmSave").onclick=rmSave; $("rmFind").onclick=rmFind;
+  $("rmWho").addEventListener("keydown",function(e){ if(e.key==="Enter") rmFind(); });
+  $("rmUser").addEventListener("click",function(e){ var t=e.target.closest("[data-rma]"); if(t) rmAct(t); });
+
 
   // ---- Pro subscriptions ----
   function proAct(spec){
@@ -1803,7 +1903,7 @@
   $("fbReload").onclick=fbLoad;
   $("fbClear").onclick=function(){ if(!confirm("Clear all MaiK feedback?"))return; api(AI+"/maik-feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}).then(function(){ fbLoad(); }); };
 
-  function refresh(pane){ if(!(auth&&auth.currentUser))return; if(pane==="audit")auditLoad(); else if(pane==="overview")ovLoad(); else if(pane==="support")supLoad(); else if(pane==="bugs")bugLoad(); else if(pane==="userctl")ucLoad(); else if(pane==="aictl")aicLoad(); else if(pane==="config")cfgLoad(); else if(pane==="crashes")crLoad(); else if(pane==="analytics")anLoad(); else if(pane==="feedback")fbLoad(); else if(pane==="colreports")colReportsLoad(); else if(pane==="notif")nLoad(); else if(pane==="sources")sLoad(); else if(pane==="logs")lLoad(); else if(pane==="verif")vLoad(); else if(pane==="ota")otaLoad(); else if(pane==="watch"){} else if(pane==="push")pStatus(); else if(pane==="ai")aiLoad(); else if(pane==="kardiox")kxLoad(); else if(pane==="xa")xaLoad(); else if(pane==="tenants")tnLoad(); else if(pane==="valrev")vrLoad(); else if(pane==="pro"){ try{ if(!$("etEmail").value) $("etEmail").value=(auth.currentUser.email||""); }catch(e){} try{ pbLoad(); }catch(e){} try{ bcLoad(); }catch(e){} try{ cpnLoad(); }catch(e){} } }
+  function refresh(pane){ if(!(auth&&auth.currentUser))return; if(pane==="audit")auditLoad(); else if(pane==="overview")ovLoad(); else if(pane==="support")supLoad(); else if(pane==="bugs")bugLoad(); else if(pane==="userctl")ucLoad(); else if(pane==="aictl")aicLoad(); else if(pane==="config")cfgLoad(); else if(pane==="crashes")crLoad(); else if(pane==="analytics")anLoad(); else if(pane==="feedback")fbLoad(); else if(pane==="colreports")colReportsLoad(); else if(pane==="researchmd")rmLoad(); else if(pane==="notif")nLoad(); else if(pane==="sources")sLoad(); else if(pane==="logs")lLoad(); else if(pane==="verif")vLoad(); else if(pane==="ota")otaLoad(); else if(pane==="watch"){} else if(pane==="push")pStatus(); else if(pane==="ai")aiLoad(); else if(pane==="kardiox")kxLoad(); else if(pane==="xa")xaLoad(); else if(pane==="tenants")tnLoad(); else if(pane==="valrev")vrLoad(); else if(pane==="pro"){ try{ if(!$("etEmail").value) $("etEmail").value=(auth.currentUser.email||""); }catch(e){} try{ pbLoad(); }catch(e){} try{ bcLoad(); }catch(e){} try{ cpnLoad(); }catch(e){} } }
 
 
   // ---- Validation reviewers (owner-managed email allowlist for /validation) ----
