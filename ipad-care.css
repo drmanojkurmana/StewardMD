@@ -226,5 +226,6 @@
   html.smd-tablet .oh-overlay div:has(> .oh-star-row ~ .oh-star-row ~ .oh-star-row) > :not(.oh-star-row) { grid-column: 1 / -1; }
   html.smd-tablet .oh-overlay div:has(> .oh-row ~ .oh-row ~ .oh-row) > .oh-row,
   html.smd-tablet .oh-overlay div:has(> .oh-star-row ~ .oh-star-row ~ .oh-star-row) > .oh-star-row { margin: 0; min-width: 0; }
+  html.smd-tablet .oh-overlay div:has(> .oh-row ~ .oh-row ~ .oh-row) > .oh-back-inline { justify-self: start; }
   html.smd-tablet .oh-overlay #stgResults#stgResults .oh-row { margin: 0 !important; border-width: 1px !important; border-radius: 14px !important; }
 }

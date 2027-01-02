@@ -187,7 +187,7 @@
   /* Add a photo and About Research: a form sheet over the question field, not a 1,150 px slab. */
   html.smd-tablet body #maikSheet#maikSheet#maikSheet.maik-polished .maik-attach-sheet { left: 0; right: 0; width: min(600px, calc(100% - 48px)); margin-inline: auto; padding: 8px 16px 16px; }
   /* Dictation mode opens above the microphone that opened it. */
-  html.smd-tablet body #maikSheet .maik-cmp .maik-eng { left: auto; right: max(28px, calc((100vw - 840px) / 2)); width: 280px; }
+  html.smd-tablet body #maikSheet#maikSheet#maikSheet .maik-cmp .maik-eng { left: auto; right: max(28px, calc((100vw - 840px) / 2)); width: 280px; }
   /* Search: the category strip is as wide as its categories. The 800 px padding inside the strip left a gap before
      "All" and pushed Syndromes, ICD codes and Settings off the end. */
   html.smd-tablet.us-on body .us-panel .us-chips { padding: 2px; margin-left: max(24px, env(safe-area-inset-left, 0px), calc(50% - 480px)); margin-right: max(24px, env(safe-area-inset-right, 0px), calc(50% - 480px)); }

@@ -150,6 +150,7 @@
 }
 @media (min-width: 1000px) {
   html.smd-tablet #eceOverlay .ece-scroll { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-content: start;
+    grid-template-rows: auto auto 1fr;   /* the long lab panel stretches the risk row, not the gap above it */
     padding-left: max(28px, calc((100% - 1240px) / 2)); padding-right: max(28px, calc((100% - 1240px) / 2)); }
   html.smd-tablet #eceOverlay .ece-scroll > * { max-width: none; margin-left: 0; margin-right: 0; min-width: 0; grid-column: 1 / -1; }
   html.smd-tablet #eceOverlay .ece-scroll > .ece-patient { grid-column: 1; grid-row: 2; }
@@ -225,5 +226,5 @@
 @media (min-width: 1000px) {
   /* Calculators, before one is opened: two columns across the screen instead of one 720 px list. */
   html.smd-tablet body #mcOverlay#mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2:not(.mc-split) :is(.mc-top.mc-top2, .mc-pin, .mc-list) { padding-left: max(24px, calc((100vw - 1100px) / 2)) !important; padding-right: max(24px, calc((100vw - 1100px) / 2)) !important; }
-  html.smd-tablet body #mcOverlay#mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2:not(.mc-split) .mc-grid.mc-group { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html.smd-tablet body #mcOverlay#mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2:not(.mc-split) .mc-grid.mc-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
