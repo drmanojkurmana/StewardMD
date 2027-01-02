@@ -213,10 +213,18 @@
   html.smd-tablet body #dgSheet.dg-sheet { inset: 0; margin: auto; width: min(600px, calc(100vw - 48px)); height: fit-content; max-height: min(88dvh, 860px); border: 1px solid var(--dg-line); border-radius: 20px; padding-bottom: 12px; transform: translateY(24px); }
   html.smd-tablet body #dgSheet.dg-sheet.on { transform: none; }
   html.smd-tablet body #dgSheet .dg-grab { visibility: hidden; }
+  /* SurgX lists two across: each row is a whole card. The phone's joined list left cards with square or open sides. */
+  html.smd-tablet body #surgxRoot#surgxRoot#surgxRoot .sgx-scroll > .sgx-wrap:has(> .sgx-row + .sgx-row) > .sgx-row,
+  html.smd-tablet body #surgxRoot#surgxRoot#surgxRoot .sgx-wrap:has(> .sgx-sec + .sgx-sec) > .sgx-sec { margin: 0 0 12px; border: 1px solid var(--sgx-line); border-radius: 16px; }
   /* Bedside tools: the tool list is two across. */
   html.smd-tablet #smdAcc .acc-body:has(> .acc-list) { max-width: 1080px; }
   html.smd-tablet #smdAcc .acc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   html.smd-tablet #smdAcc .acc-list > * { margin: 0; }
+}
+@media (min-width: 700px) {
+  /* OncoTree: the pathway summary and a footnote open as a centred card, not at the bottom edge. */
+  html.smd-tablet body #smdOncoTree .ot-fn-ov { align-items: center; padding: 24px; box-sizing: border-box; }
+  html.smd-tablet body #smdOncoTree#smdOncoTree#smdOncoTree .ot-fn-sheet { border-radius: 20px; }
 }
 @media (min-width: 1000px) {
   /* Oncology lists (diseases, protocols, CTCAE, immune toxicity, staging): rows two across instead of 1,130 px bars. */
