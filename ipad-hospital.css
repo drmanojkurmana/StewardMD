@@ -34,6 +34,13 @@
 @media (min-width: 700px) {
   html.smd-tablet #smdQueue .q-pause { width: auto; max-width: 360px; min-width: 220px; min-height: 44px; margin-left: auto; margin-right: auto; display: flex; align-items: center; justify-content: center; gap: 6px; }
 }
+/* The ward round and department lists ran one patient per line across the whole iPad: two a line. The rail beside an open
+   chart keeps one. */
+@media (min-width: 700px) {
+  html.smd-tablet #smdWard .w-wardrow:has(> .w-bed + .w-bed) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  html.smd-tablet #smdWard .w-wardrow:has(> .w-bed + .w-bed) > :not(.w-bed) { grid-column: 1 / -1; }
+  html.smd-tablet #smdWard .w-wardrow:has(> .w-bed + .w-bed) > .w-bed { border-top: 1px solid var(--outline-variant); }
+}
 /* Patient list beside the chart (ward.js wraps the chart in .w-ipad-split at 1000 px and wider on smd-tablet).
  * The rail is the same roster rows, the open patient highlighted; it scrolls on its own and stays in view. */
 @media (min-width: 1000px) {
@@ -69,12 +76,20 @@
   html.smd-tablet #ghisPanel #ghisPatientList.ghis-pt-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   html.smd-tablet #ghisPanel #ghisPatientList.ghis-pt-list > :not(.ghis-pt-card) { grid-column: 1 / -1; }
   html.smd-tablet #ghisPanel .ghis-pt-card { min-width: 0; }
+  /* The list is grouped by ward now, and each group had gone back to one row per line across the whole iPad. Two a line,
+     and one again when a patient is open beside the list. */
+  html.smd-tablet #ghisPanel .ghis-grp:has(> .ghis-row + .ghis-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.smd-tablet #ghisPanel .ghis-grp > .ghis-row:nth-child(2)::before { display: none; }
+  html.smd-tablet #ghisPanel .ghis-grp > .ghis-row:nth-child(even)::after { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; border-left: 1px solid var(--line, #e2e8f0); }
   /* Hospital picker tabs ("Select hospital" / "My Units") ran 1,334 px with a 660 px button each. */
   html.smd-tablet #ghisPanel #ghisHospital.ghis-body > div:first-child { max-width: 720px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
 }
 @media (min-width: 1000px) {
   html.smd-tablet #ghisPanel #ghisWard.ghis-body:has(> #ghisLabDrawer:not([style*="none"])) { max-width: 400px; margin-left: 0; margin-right: 0; border-right: 1px solid var(--line, #e2e8f0); }
   html.smd-tablet #ghisPanel #ghisWard.ghis-body:has(> #ghisLabDrawer:not([style*="none"])) #ghisPatientList.ghis-pt-list { grid-template-columns: minmax(0, 1fr); }
+  html.smd-tablet #ghisPanel #ghisWard.ghis-body:has(> #ghisLabDrawer:not([style*="none"])) .ghis-grp:has(> .ghis-row) { display: block; }
+  html.smd-tablet #ghisPanel #ghisWard.ghis-body:has(> #ghisLabDrawer:not([style*="none"])) .ghis-grp > .ghis-row:nth-child(2)::before { display: block; }
+  html.smd-tablet #ghisPanel #ghisWard.ghis-body:has(> #ghisLabDrawer:not([style*="none"])) .ghis-grp > .ghis-row:nth-child(even)::after { display: none; }
   html.smd-tablet #ghisPanel #ghisWard.ghis-body:has(> #ghisLabDrawer:not([style*="none"])) .ghis-filter-row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   /* 73 px = the Ward Sync header with 44 px buttons (14 + 44 + 14 + 1 px border). */
   html.smd-tablet #ghisPanel .ghis-lab-drawer { position: fixed; top: calc(73px + env(safe-area-inset-top, 0px)); left: 400px; right: 0; bottom: 0; inset: calc(73px + env(safe-area-inset-top, 0px)) 0 0 400px; z-index: 2; }

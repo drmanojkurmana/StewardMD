@@ -1,0 +1,24 @@
+/* ipad-turn.css: what an open page does when the iPad is turned, shares the screen or shows the keyboard (owner 2027-01-02:
+ * "layouts that break after the iPad is turned"). Several tools open a picked item beside their list from 1000 px wide. The
+ * columns live in ipad-care.css / ipad-clinical.css behind that width, but the markup stays when the iPad is turned upright, so
+ * the list was stacked above the item (or the item vanished) until it was opened again. Tablet only; phones never draw these. */
+@media (max-width: 999.98px) {
+  /* The item that was open stays on the screen, at full width. Back leads to the list, as it does upright. */
+  html.smd-tablet #surgxRoot .sgx-split-list,
+  html.smd-tablet #pglogRoot .pgl-split-list,
+  html.smd-tablet .fc-sheet.fcui2 .fc-split-list,
+  html.smd-tablet #smdWard .w-ipad-rail { display: none; }
+  /* Review desk has no Back of its own beside the list: keep both, one above the other. */
+  html.smd-tablet #smdReview .rv-split { display: flex; flex-direction: column; gap: 20px; }
+
+  /* ICD and Scheme Search: the list keeps the upper part, the picked code or package the lower part, each scrolling. */
+  html.smd-tablet #icdOverlay.icd-split.on, html.smd-tablet #gsOverlay.gs-split.on {
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); }
+  html.smd-tablet #icdOverlay.icd-split > .icd-body, html.smd-tablet #gsOverlay.gs-split > .gs-body { min-height: 0; }
+  html.smd-tablet #icdOverlay.icd-split > .icd-pane, html.smd-tablet #gsOverlay.gs-split > .gs-pane {
+    display: block; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; box-sizing: border-box; background: var(--panel, #fff);
+    border-top: 1px solid var(--line, #e5e5e0);
+    padding: 20px max(20px, calc((100% - 760px) / 2)) calc(32px + env(safe-area-inset-bottom, 0px)); }
+  html.smd-tablet #icdOverlay.icd-split .icd-card.sel, html.smd-tablet #gsOverlay.gs-split .gs-card.sel {
+    border-color: var(--teal, #0a9396); background: var(--teal-soft, #e0f2f1); }
+}

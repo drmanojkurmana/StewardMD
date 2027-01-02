@@ -1186,7 +1186,7 @@ html.cx-lock .ghis-ward-fab { display: none !important; }
 
 /* Landscape: the phone answered the prompt, so show the real table full width automatically and
    fold the hint away rather than making the reader tap after they already rotated. */
-@media (orientation: landscape) {
+@media (orientation: landscape), (min-width: 700px) {
   #clinixRoot .cx-rotate-hint { display: none; }
   #clinixRoot .cx-widewrap .cx-tablewrap--wide { display: block; margin-top: 0; }
   #clinixRoot .cx-tablewrap--wide .cx-table th,
