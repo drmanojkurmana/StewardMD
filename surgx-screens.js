@@ -877,8 +877,9 @@
   }
 
   var SECALL_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  function sectionEdges(nav) { nav.classList.toggle("past", nav.scrollLeft > 4); nav.classList.toggle("end", nav.scrollLeft + nav.clientWidth > nav.scrollWidth - 4); }
   function centreSection() {
-    try { var on = state.host.querySelector(".sgx-secbtn.on"), nav = on && on.parentNode; if (nav) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); } catch (e) {}
+    try { var on = state.host.querySelector(".sgx-secbtn.on"), nav = on && on.parentNode; if (nav) nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); if (nav) sectionEdges(nav); } catch (e) {}
   }
 
   function renderProcedure(p) {
@@ -959,7 +960,7 @@
 
   function renderStep(s, registry) {
     var h = '<div class="sgx-step' + (s.critical ? " crit" : "") + '"><div class="n">' + s.n + "</div><div class=\"b\">" +
-      '<div class="t">' + esc(s.title) + "</div>" + (s.critical ? '<div class="crittag">Critical step</div>' : "") +
+      '<div class="t">' + esc(s.title) + (s.critical ? '<span class="crittag">Critical step</span>' : "") + "</div>" +
       '<div class="w">' + rich(s.why) + "</div>";
     if (s.how.length) h += '<ol class="how">' + s.how.map(function (l) { return "<li>" + howLine(l) + "</li>"; }).join("") + "</ol>";
     if (s.emphasis) h += '<div class="emph">' + esc(s.emphasis) + "</div>";
@@ -2135,6 +2136,7 @@
   }
 
   function wire(rootEl) {
+    rootEl.addEventListener("scroll", function (e) { var n = e.target; if (n && n.classList && n.classList.contains("sgx-secnav")) sectionEdges(n); }, true);
     rootEl.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target.closest("[data-sgx]") : null;
       if (!t) return;

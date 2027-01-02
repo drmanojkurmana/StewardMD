@@ -434,13 +434,13 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
   font: 650 18px/1.3 var(--sgx-serif); letter-spacing: -.005em; color: var(--sgx-ink);
   display: flex; align-items: baseline; gap: 6px; text-wrap: balance;
 }
-#surgxRoot .sgx-step .crittag { margin-top: 2px; font: 650 13px/1.4 var(--sgx-text); color: var(--sgx-bad); }
+#surgxRoot .sgx-step .t { flex-wrap: wrap; }
+#surgxRoot .sgx-step .crittag { flex: 1 0 100%; display: block; font: 650 13px/1.4 var(--sgx-text); letter-spacing: 0; color: var(--sgx-bad); }
 /* Phone: the number sits beside the title only, so the text and the videos get the whole width. */
 @media (max-width: 699px) {
   #surgxRoot .sgx-step { display: block; }
   #surgxRoot .sgx-step .n { float: left; margin-right: 12px; }
   #surgxRoot .sgx-step .t { min-height: 32px; display: flow-root; padding-top: 4px; }
-  #surgxRoot .sgx-step .crittag { display: flow-root; }
   #surgxRoot .sgx-step .w { clear: both; padding-top: 2px; }
 }
 #surgxRoot .sgx-step .w { margin-top: 6px; font: italic 400 15.5px/1.55 var(--sgx-serif); color: var(--sgx-body); }
@@ -509,6 +509,8 @@ body.dark #surgxRoot, body.v3-dark #surgxRoot { --sgx-body: #C9D4DA; }
 /* App-owned full screen (surgx-screens.js fsOpen). The button sits over the player's own fullscreen
    button, which Android's WebView ignores. Semi-transparent so the frame under it still reads. */
 #surgxRoot .sgx-embed, #surgxRoot .sgx-pic { position: relative; }
+#surgxRoot .sgx-pic { min-height: 120px; }   /* still loading: its button must not sit on the text above */
+#surgxRoot .sgx-item .txt > .material-symbols-rounded, #surgxRoot .sgx-item .txt > svg { margin-right: 6px; }
 #surgxRoot .sgx-fs {
   position: absolute; right: 4px; bottom: 4px; z-index: 2; width: 44px; height: 44px; padding: 0;
   display: grid; place-items: center; border: 0; border-radius: 12px; cursor: pointer;
@@ -752,8 +754,11 @@ body.dark #surgxRoot .sgx-secs, body.v3-dark #surgxRoot .sgx-secs { box-shadow: 
 #surgxRoot .sgx-secbar { display: flex; align-items: flex-start; background: var(--sgx-room-top); border-bottom: 1px solid var(--sgx-line); }
 #surgxRoot .sgx-secnav {
   flex: 1 1 auto; min-width: 0; display: flex; padding: 0 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 20px), transparent);
+  --fl: 0px; --fr: 40px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
 }
+#surgxRoot .sgx-secnav.past { --fl: 40px; }   /* something lies off that edge */
+#surgxRoot .sgx-secnav.end { --fr: 0px; }
 #surgxRoot .sgx-secnav::-webkit-scrollbar { display: none; }
 #surgxRoot .sgx-secnav .sgx-secbtn {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin: 0 -2px; padding: 0 12px;
@@ -773,9 +778,9 @@ body.dark #surgxRoot .sgx-secs, body.v3-dark #surgxRoot .sgx-secs { box-shadow: 
 #surgxRoot .sgx-secbar.open .sgx-secbtn:not(.on) { background: none; box-shadow: none; }
 #surgxRoot .sgx-secbar.open .sgx-secbtn .n { min-width: 18px; }
 #surgxRoot .sgx-secbtn:focus-visible, #surgxRoot .sgx-nextsec:focus-visible, #surgxRoot .sgx-tosteps:focus-visible { outline: 2px solid var(--sgx-primary); outline-offset: 2px; }
-#surgxRoot .sgx-nextsec { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 54px; margin: 14px 0 4px; padding: 0 18px; border: none; border-radius: var(--sgx-r, 14px); background: var(--sgx-primary); color: #fff; font: 700 16px/1.2 var(--sgx-sans); text-align: left; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 6px 14px rgba(16,48,59,.16); }
+#surgxRoot .sgx-nextsec { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 54px; margin: 12px 0; padding: 0 18px; border: none; border-radius: var(--sgx-r, 14px); background: var(--sgx-primary); color: #fff; font: 700 16px/1.2 var(--sgx-sans); text-align: left; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 6px 14px rgba(16,48,59,.16); }
 #surgxRoot .sgx-nextsec:active { transform: translateY(1px); }
-#surgxRoot .sgx-tosteps { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin: 4px 0 8px; border: 1px solid var(--sgx-primary); border-radius: var(--sgx-r, 14px); background: transparent; color: var(--sgx-primary); font: 700 14.5px/1 var(--sgx-sans); cursor: pointer; }
+#surgxRoot .sgx-tosteps { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin: 0 0 12px; border: 1px solid var(--sgx-primary); border-radius: var(--sgx-r, 14px); background: transparent; color: var(--sgx-primary); font: 700 14.5px/1 var(--sgx-sans); cursor: pointer; }
 body.dark #surgxRoot .sgx-secbtn.on .ct, body.v3-dark #surgxRoot .sgx-secbtn.on .ct { color: #0b1a1d; }
 @media (prefers-reduced-motion: reduce) { #surgxRoot .sgx-secbtn, #surgxRoot .sgx-nextsec { transition: none; } }
 
@@ -789,6 +794,7 @@ body.dark #surgxRoot .sgx-secbtn.on .ct, body.v3-dark #surgxRoot .sgx-secbtn.on 
   html.smd-tablet #surgxRoot .sgx-secbar .sgx-secbtn:not(.on) { background: none; box-shadow: none; }
   html.smd-tablet #surgxRoot .sgx-secbar .sgx-secbtn .n { min-width: 18px; }
   html.smd-tablet #surgxRoot .sgx-secall { display: none; }
+  html.smd-tablet #surgxRoot .sgx-scroll > .sgx-secbar + .sgx-wrap { max-width: 860px; padding: 14px 20px 0 12px; }
 }
 
 /* ── note editor premium + Audio Scribe (owner 2026-12-20) ──────────────────
